@@ -98,8 +98,11 @@ directed costs.
 
 ## Law row declarations
 
-The `--tables` switch reproduces the law declarations between the
-row markers in `Uniform2752RetainedRankPacking.lean`. Order the four
+The `--tables` switch emits the selectors `t0` through `t13` in
+`Uniform2752RetainedArithmetic.lean` together with their certificates
+between the row markers in `Uniform2752RetainedRankPacking.lean`.
+Each selector occurs once, before its certificate in the output.
+Order the four
 books by their first occurrence. Within each book take the plain
 law first, then the forced laws by increasing supported position.
 Within a law the row number is cM+m, where M is 1 for the top book,

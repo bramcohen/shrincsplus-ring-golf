@@ -134,3 +134,41 @@ mass terms and all successor vectors, and compares each direction
 with the reference replay. Omit `--all` for the two cases with
 (e,j,b) equal to (33,2,0) and (1,35,1). They include both the
 largest timing case and the last possible date with no lower term.
+
+## Scalar certificates
+
+`Uniform2752RetainedArithmetic` computes a packed state for each
+of the two change flags and eight history flags. At every boundary
+`canonical` selects the same state by a literal flag index. This
+lets the kernel reuse the suffix when two histories reach the same
+state. The law selector and the price group use the same device.
+The dot product skips the layer calculation at zero successor digits.
+
+`Raw.sharedQuote_eq` in `Uniform2752RetainedRankPacking` proves that
+these choices preserve the integer quote. In particular the zero
+digit contributes a product with zero, and each branch of the two
+selectors uses the original table and price group. Applying the
+identity to both directions gives the hypothesis of `Raw.bracket`
+once their integer difference is bounded. The terminal values,
+mask payments, layers and successor vectors are computed from the
+input fields in each reduction.
+
+The three generator modes can be run from the repository root.
+
+```sh
+python3 -I -B docs/reduction/scripts/RetainedTariff2752.py --lean
+python3 -I -B docs/reduction/scripts/RetainedTariff2752.py --directions
+python3 -I -B docs/reduction/scripts/RetainedTariff2752.py --checks
+```
+
+The first two outputs are the tariff literals and the scalar
+equalities in `Uniform2752RetainedArithmetic`. Each direction
+has a separate kernel proof. For the first endpoint the lower
+scalar is zero by definition. The other 544 lower checks use the
+predecessor from the ordered endpoint set. The third output is the
+case split in `Uniform2752RetainedConcrete`. It checks the predecessor,
+tariff bounds and signed budget for each of the 612 supported pairs.
+`Clipped.price_bound` then applies the bracket to the row admitted
+by the retained count restriction. The physical cap and the word
+coverage premises remain explicit in `Recorded.early_quote` and
+`Recorded.middle_quote`.

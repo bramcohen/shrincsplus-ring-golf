@@ -87,10 +87,10 @@ data below 81,000 bytes, well under 32 MiB. The reference lists take 54,112 byte
 integer differences now used in `Uniform2752RetainedConcrete.lean`.
 They preserve both whole tick ceilings.
 
-The domination argument proves the budget given the inequalities for
-the individual directed costs. It does not turn the Python recurrence
-into a Lean proof of those inequalities. The physical cap used to cover
-ticket fibers is a separate input. In particular the signed difference
+The domination argument uses one directed cost inequality per active
+pair. The [backward calculation](RetainedBackward2752.md) supplies
+those inequalities for the clipped row below. The physical cap used
+to cover ticket fibers is a separate input. The signed difference
 of two actions has no assumed monotonicity in the tariff.
 
 ## The retained count restriction

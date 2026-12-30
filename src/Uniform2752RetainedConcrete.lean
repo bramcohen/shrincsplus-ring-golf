@@ -1237,3 +1237,5083 @@ theorem price_bound (a : Raw) (j e : ℕ) (hj : j < 36) (v : a.Valid)
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Clipped
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Recorded
+open Finset FirstCover FirstCover.Rank.Packed
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 24000000
+set_option maxRecDepth 50000
+set_option Elab.async false
+set_option exponentiation.threshold 1400
+
+def budget (j : ℕ) := if j < 26 then Compact.early else Compact.middle
+
+def Certified (e j : ℕ) (b : Bool) :=
+  let a := rates e j b
+  a.Valid ∧ a.quote j true e ≤ Compact.units e j b (budget j) +
+    if e = 1 then 0 else a.quote j false (past (fourth 1 29) e)
+
+theorem from_checked {e j : ℕ} {b : Bool} {p h l : ℕ}
+    (upper : (rates e j b).sharedQuote j true e = h)
+    (lower : (if e = 1 then 0 else (rates e j b).sharedQuote j false p) = l)
+    (prev : past (fourth 1 29) e = p)
+    (valid : (rates e j b).Valid)
+    (delta : h ≤ Compact.units e j b (budget j) + l) : Certified e j b := by
+  refine ⟨valid,?_⟩
+  rw [← Raw.sharedQuote_eq,← Raw.sharedQuote_eq,prev,upper,lower]
+  exact delta
+
+theorem certificate1_0_0 : Certified 1 0 false := by
+  refine from_checked upper1_0_0 lower1_0_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_1_0 : Certified 1 1 false := by
+  refine from_checked upper1_1_0 lower1_1_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_2_0 : Certified 1 2 false := by
+  refine from_checked upper1_2_0 lower1_2_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_3_0 : Certified 1 3 false := by
+  refine from_checked upper1_3_0 lower1_3_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_4_0 : Certified 1 4 false := by
+  refine from_checked upper1_4_0 lower1_4_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_4_1 : Certified 1 4 true := by
+  refine from_checked upper1_4_1 lower1_4_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_5_0 : Certified 1 5 false := by
+  refine from_checked upper1_5_0 lower1_5_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_5_1 : Certified 1 5 true := by
+  refine from_checked upper1_5_1 lower1_5_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_6_0 : Certified 1 6 false := by
+  refine from_checked upper1_6_0 lower1_6_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_6_1 : Certified 1 6 true := by
+  refine from_checked upper1_6_1 lower1_6_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_7_0 : Certified 1 7 false := by
+  refine from_checked upper1_7_0 lower1_7_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_7_1 : Certified 1 7 true := by
+  refine from_checked upper1_7_1 lower1_7_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_8_0 : Certified 1 8 false := by
+  refine from_checked upper1_8_0 lower1_8_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_8_1 : Certified 1 8 true := by
+  refine from_checked upper1_8_1 lower1_8_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_9_0 : Certified 1 9 false := by
+  refine from_checked upper1_9_0 lower1_9_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_9_1 : Certified 1 9 true := by
+  refine from_checked upper1_9_1 lower1_9_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_10_0 : Certified 1 10 false := by
+  refine from_checked upper1_10_0 lower1_10_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_10_1 : Certified 1 10 true := by
+  refine from_checked upper1_10_1 lower1_10_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_11_0 : Certified 1 11 false := by
+  refine from_checked upper1_11_0 lower1_11_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_11_1 : Certified 1 11 true := by
+  refine from_checked upper1_11_1 lower1_11_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_12_0 : Certified 1 12 false := by
+  refine from_checked upper1_12_0 lower1_12_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_12_1 : Certified 1 12 true := by
+  refine from_checked upper1_12_1 lower1_12_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_13_0 : Certified 1 13 false := by
+  refine from_checked upper1_13_0 lower1_13_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_13_1 : Certified 1 13 true := by
+  refine from_checked upper1_13_1 lower1_13_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_14_0 : Certified 1 14 false := by
+  refine from_checked upper1_14_0 lower1_14_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_14_1 : Certified 1 14 true := by
+  refine from_checked upper1_14_1 lower1_14_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_15_0 : Certified 1 15 false := by
+  refine from_checked upper1_15_0 lower1_15_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_15_1 : Certified 1 15 true := by
+  refine from_checked upper1_15_1 lower1_15_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_16_0 : Certified 1 16 false := by
+  refine from_checked upper1_16_0 lower1_16_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_16_1 : Certified 1 16 true := by
+  refine from_checked upper1_16_1 lower1_16_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_17_0 : Certified 1 17 false := by
+  refine from_checked upper1_17_0 lower1_17_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_17_1 : Certified 1 17 true := by
+  refine from_checked upper1_17_1 lower1_17_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_18_0 : Certified 1 18 false := by
+  refine from_checked upper1_18_0 lower1_18_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_18_1 : Certified 1 18 true := by
+  refine from_checked upper1_18_1 lower1_18_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_19_0 : Certified 1 19 false := by
+  refine from_checked upper1_19_0 lower1_19_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_19_1 : Certified 1 19 true := by
+  refine from_checked upper1_19_1 lower1_19_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_20_0 : Certified 1 20 false := by
+  refine from_checked upper1_20_0 lower1_20_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_20_1 : Certified 1 20 true := by
+  refine from_checked upper1_20_1 lower1_20_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_21_0 : Certified 1 21 false := by
+  refine from_checked upper1_21_0 lower1_21_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_21_1 : Certified 1 21 true := by
+  refine from_checked upper1_21_1 lower1_21_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_22_0 : Certified 1 22 false := by
+  refine from_checked upper1_22_0 lower1_22_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_22_1 : Certified 1 22 true := by
+  refine from_checked upper1_22_1 lower1_22_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_23_0 : Certified 1 23 false := by
+  refine from_checked upper1_23_0 lower1_23_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_23_1 : Certified 1 23 true := by
+  refine from_checked upper1_23_1 lower1_23_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_24_0 : Certified 1 24 false := by
+  refine from_checked upper1_24_0 lower1_24_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_24_1 : Certified 1 24 true := by
+  refine from_checked upper1_24_1 lower1_24_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_25_0 : Certified 1 25 false := by
+  refine from_checked upper1_25_0 lower1_25_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_25_1 : Certified 1 25 true := by
+  refine from_checked upper1_25_1 lower1_25_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_26_0 : Certified 1 26 false := by
+  refine from_checked upper1_26_0 lower1_26_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_26_1 : Certified 1 26 true := by
+  refine from_checked upper1_26_1 lower1_26_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_27_0 : Certified 1 27 false := by
+  refine from_checked upper1_27_0 lower1_27_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_27_1 : Certified 1 27 true := by
+  refine from_checked upper1_27_1 lower1_27_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_28_0 : Certified 1 28 false := by
+  refine from_checked upper1_28_0 lower1_28_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_28_1 : Certified 1 28 true := by
+  refine from_checked upper1_28_1 lower1_28_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_29_0 : Certified 1 29 false := by
+  refine from_checked upper1_29_0 lower1_29_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_29_1 : Certified 1 29 true := by
+  refine from_checked upper1_29_1 lower1_29_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_30_0 : Certified 1 30 false := by
+  refine from_checked upper1_30_0 lower1_30_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_30_1 : Certified 1 30 true := by
+  refine from_checked upper1_30_1 lower1_30_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_31_0 : Certified 1 31 false := by
+  refine from_checked upper1_31_0 lower1_31_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_31_1 : Certified 1 31 true := by
+  refine from_checked upper1_31_1 lower1_31_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_32_0 : Certified 1 32 false := by
+  refine from_checked upper1_32_0 lower1_32_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_32_1 : Certified 1 32 true := by
+  refine from_checked upper1_32_1 lower1_32_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_33_0 : Certified 1 33 false := by
+  refine from_checked upper1_33_0 lower1_33_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_33_1 : Certified 1 33 true := by
+  refine from_checked upper1_33_1 lower1_33_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_34_0 : Certified 1 34 false := by
+  refine from_checked upper1_34_0 lower1_34_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_34_1 : Certified 1 34 true := by
+  refine from_checked upper1_34_1 lower1_34_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_35_0 : Certified 1 35 false := by
+  refine from_checked upper1_35_0 lower1_35_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate1_35_1 : Certified 1 35 true := by
+  refine from_checked upper1_35_1 lower1_35_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_0_0 : Certified 2 0 false := by
+  refine from_checked upper2_0_0 lower2_0_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_1_0 : Certified 2 1 false := by
+  refine from_checked upper2_1_0 lower2_1_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_2_0 : Certified 2 2 false := by
+  refine from_checked upper2_2_0 lower2_2_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_3_0 : Certified 2 3 false := by
+  refine from_checked upper2_3_0 lower2_3_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_4_0 : Certified 2 4 false := by
+  refine from_checked upper2_4_0 lower2_4_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_4_1 : Certified 2 4 true := by
+  refine from_checked upper2_4_1 lower2_4_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_5_0 : Certified 2 5 false := by
+  refine from_checked upper2_5_0 lower2_5_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_5_1 : Certified 2 5 true := by
+  refine from_checked upper2_5_1 lower2_5_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_6_0 : Certified 2 6 false := by
+  refine from_checked upper2_6_0 lower2_6_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_6_1 : Certified 2 6 true := by
+  refine from_checked upper2_6_1 lower2_6_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_7_0 : Certified 2 7 false := by
+  refine from_checked upper2_7_0 lower2_7_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_7_1 : Certified 2 7 true := by
+  refine from_checked upper2_7_1 lower2_7_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_8_0 : Certified 2 8 false := by
+  refine from_checked upper2_8_0 lower2_8_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_8_1 : Certified 2 8 true := by
+  refine from_checked upper2_8_1 lower2_8_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_9_0 : Certified 2 9 false := by
+  refine from_checked upper2_9_0 lower2_9_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_9_1 : Certified 2 9 true := by
+  refine from_checked upper2_9_1 lower2_9_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_10_0 : Certified 2 10 false := by
+  refine from_checked upper2_10_0 lower2_10_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_10_1 : Certified 2 10 true := by
+  refine from_checked upper2_10_1 lower2_10_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_11_0 : Certified 2 11 false := by
+  refine from_checked upper2_11_0 lower2_11_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_11_1 : Certified 2 11 true := by
+  refine from_checked upper2_11_1 lower2_11_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_12_0 : Certified 2 12 false := by
+  refine from_checked upper2_12_0 lower2_12_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_12_1 : Certified 2 12 true := by
+  refine from_checked upper2_12_1 lower2_12_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_13_0 : Certified 2 13 false := by
+  refine from_checked upper2_13_0 lower2_13_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_13_1 : Certified 2 13 true := by
+  refine from_checked upper2_13_1 lower2_13_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_14_0 : Certified 2 14 false := by
+  refine from_checked upper2_14_0 lower2_14_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_14_1 : Certified 2 14 true := by
+  refine from_checked upper2_14_1 lower2_14_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_15_0 : Certified 2 15 false := by
+  refine from_checked upper2_15_0 lower2_15_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_15_1 : Certified 2 15 true := by
+  refine from_checked upper2_15_1 lower2_15_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_16_0 : Certified 2 16 false := by
+  refine from_checked upper2_16_0 lower2_16_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_16_1 : Certified 2 16 true := by
+  refine from_checked upper2_16_1 lower2_16_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_17_0 : Certified 2 17 false := by
+  refine from_checked upper2_17_0 lower2_17_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_17_1 : Certified 2 17 true := by
+  refine from_checked upper2_17_1 lower2_17_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_18_0 : Certified 2 18 false := by
+  refine from_checked upper2_18_0 lower2_18_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_18_1 : Certified 2 18 true := by
+  refine from_checked upper2_18_1 lower2_18_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_19_0 : Certified 2 19 false := by
+  refine from_checked upper2_19_0 lower2_19_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_19_1 : Certified 2 19 true := by
+  refine from_checked upper2_19_1 lower2_19_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_20_0 : Certified 2 20 false := by
+  refine from_checked upper2_20_0 lower2_20_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_20_1 : Certified 2 20 true := by
+  refine from_checked upper2_20_1 lower2_20_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_21_0 : Certified 2 21 false := by
+  refine from_checked upper2_21_0 lower2_21_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_21_1 : Certified 2 21 true := by
+  refine from_checked upper2_21_1 lower2_21_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_22_0 : Certified 2 22 false := by
+  refine from_checked upper2_22_0 lower2_22_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_22_1 : Certified 2 22 true := by
+  refine from_checked upper2_22_1 lower2_22_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_23_0 : Certified 2 23 false := by
+  refine from_checked upper2_23_0 lower2_23_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_23_1 : Certified 2 23 true := by
+  refine from_checked upper2_23_1 lower2_23_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_24_0 : Certified 2 24 false := by
+  refine from_checked upper2_24_0 lower2_24_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_24_1 : Certified 2 24 true := by
+  refine from_checked upper2_24_1 lower2_24_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_25_0 : Certified 2 25 false := by
+  refine from_checked upper2_25_0 lower2_25_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_25_1 : Certified 2 25 true := by
+  refine from_checked upper2_25_1 lower2_25_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_26_0 : Certified 2 26 false := by
+  refine from_checked upper2_26_0 lower2_26_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_26_1 : Certified 2 26 true := by
+  refine from_checked upper2_26_1 lower2_26_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_27_0 : Certified 2 27 false := by
+  refine from_checked upper2_27_0 lower2_27_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_27_1 : Certified 2 27 true := by
+  refine from_checked upper2_27_1 lower2_27_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_28_0 : Certified 2 28 false := by
+  refine from_checked upper2_28_0 lower2_28_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_28_1 : Certified 2 28 true := by
+  refine from_checked upper2_28_1 lower2_28_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_29_0 : Certified 2 29 false := by
+  refine from_checked upper2_29_0 lower2_29_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_29_1 : Certified 2 29 true := by
+  refine from_checked upper2_29_1 lower2_29_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_30_0 : Certified 2 30 false := by
+  refine from_checked upper2_30_0 lower2_30_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_30_1 : Certified 2 30 true := by
+  refine from_checked upper2_30_1 lower2_30_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_31_0 : Certified 2 31 false := by
+  refine from_checked upper2_31_0 lower2_31_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_31_1 : Certified 2 31 true := by
+  refine from_checked upper2_31_1 lower2_31_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_32_0 : Certified 2 32 false := by
+  refine from_checked upper2_32_0 lower2_32_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_32_1 : Certified 2 32 true := by
+  refine from_checked upper2_32_1 lower2_32_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_33_0 : Certified 2 33 false := by
+  refine from_checked upper2_33_0 lower2_33_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_33_1 : Certified 2 33 true := by
+  refine from_checked upper2_33_1 lower2_33_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_34_0 : Certified 2 34 false := by
+  refine from_checked upper2_34_0 lower2_34_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_34_1 : Certified 2 34 true := by
+  refine from_checked upper2_34_1 lower2_34_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_35_0 : Certified 2 35 false := by
+  refine from_checked upper2_35_0 lower2_35_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate2_35_1 : Certified 2 35 true := by
+  refine from_checked upper2_35_1 lower2_35_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_0_0 : Certified 3 0 false := by
+  refine from_checked upper3_0_0 lower3_0_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_1_0 : Certified 3 1 false := by
+  refine from_checked upper3_1_0 lower3_1_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_2_0 : Certified 3 2 false := by
+  refine from_checked upper3_2_0 lower3_2_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_3_0 : Certified 3 3 false := by
+  refine from_checked upper3_3_0 lower3_3_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_4_0 : Certified 3 4 false := by
+  refine from_checked upper3_4_0 lower3_4_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_4_1 : Certified 3 4 true := by
+  refine from_checked upper3_4_1 lower3_4_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_5_0 : Certified 3 5 false := by
+  refine from_checked upper3_5_0 lower3_5_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_5_1 : Certified 3 5 true := by
+  refine from_checked upper3_5_1 lower3_5_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_6_0 : Certified 3 6 false := by
+  refine from_checked upper3_6_0 lower3_6_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_6_1 : Certified 3 6 true := by
+  refine from_checked upper3_6_1 lower3_6_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_7_0 : Certified 3 7 false := by
+  refine from_checked upper3_7_0 lower3_7_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_7_1 : Certified 3 7 true := by
+  refine from_checked upper3_7_1 lower3_7_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_8_0 : Certified 3 8 false := by
+  refine from_checked upper3_8_0 lower3_8_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_8_1 : Certified 3 8 true := by
+  refine from_checked upper3_8_1 lower3_8_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_9_0 : Certified 3 9 false := by
+  refine from_checked upper3_9_0 lower3_9_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_9_1 : Certified 3 9 true := by
+  refine from_checked upper3_9_1 lower3_9_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_10_0 : Certified 3 10 false := by
+  refine from_checked upper3_10_0 lower3_10_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_10_1 : Certified 3 10 true := by
+  refine from_checked upper3_10_1 lower3_10_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_11_0 : Certified 3 11 false := by
+  refine from_checked upper3_11_0 lower3_11_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_11_1 : Certified 3 11 true := by
+  refine from_checked upper3_11_1 lower3_11_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_12_0 : Certified 3 12 false := by
+  refine from_checked upper3_12_0 lower3_12_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_12_1 : Certified 3 12 true := by
+  refine from_checked upper3_12_1 lower3_12_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_13_0 : Certified 3 13 false := by
+  refine from_checked upper3_13_0 lower3_13_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_13_1 : Certified 3 13 true := by
+  refine from_checked upper3_13_1 lower3_13_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_14_0 : Certified 3 14 false := by
+  refine from_checked upper3_14_0 lower3_14_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_14_1 : Certified 3 14 true := by
+  refine from_checked upper3_14_1 lower3_14_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_15_0 : Certified 3 15 false := by
+  refine from_checked upper3_15_0 lower3_15_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_15_1 : Certified 3 15 true := by
+  refine from_checked upper3_15_1 lower3_15_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_16_0 : Certified 3 16 false := by
+  refine from_checked upper3_16_0 lower3_16_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_16_1 : Certified 3 16 true := by
+  refine from_checked upper3_16_1 lower3_16_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_17_0 : Certified 3 17 false := by
+  refine from_checked upper3_17_0 lower3_17_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_17_1 : Certified 3 17 true := by
+  refine from_checked upper3_17_1 lower3_17_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_18_0 : Certified 3 18 false := by
+  refine from_checked upper3_18_0 lower3_18_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_18_1 : Certified 3 18 true := by
+  refine from_checked upper3_18_1 lower3_18_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_19_0 : Certified 3 19 false := by
+  refine from_checked upper3_19_0 lower3_19_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_19_1 : Certified 3 19 true := by
+  refine from_checked upper3_19_1 lower3_19_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_20_0 : Certified 3 20 false := by
+  refine from_checked upper3_20_0 lower3_20_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_20_1 : Certified 3 20 true := by
+  refine from_checked upper3_20_1 lower3_20_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_21_0 : Certified 3 21 false := by
+  refine from_checked upper3_21_0 lower3_21_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_21_1 : Certified 3 21 true := by
+  refine from_checked upper3_21_1 lower3_21_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_22_0 : Certified 3 22 false := by
+  refine from_checked upper3_22_0 lower3_22_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_22_1 : Certified 3 22 true := by
+  refine from_checked upper3_22_1 lower3_22_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_23_0 : Certified 3 23 false := by
+  refine from_checked upper3_23_0 lower3_23_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_23_1 : Certified 3 23 true := by
+  refine from_checked upper3_23_1 lower3_23_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_24_0 : Certified 3 24 false := by
+  refine from_checked upper3_24_0 lower3_24_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_24_1 : Certified 3 24 true := by
+  refine from_checked upper3_24_1 lower3_24_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_25_0 : Certified 3 25 false := by
+  refine from_checked upper3_25_0 lower3_25_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_25_1 : Certified 3 25 true := by
+  refine from_checked upper3_25_1 lower3_25_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_26_0 : Certified 3 26 false := by
+  refine from_checked upper3_26_0 lower3_26_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_26_1 : Certified 3 26 true := by
+  refine from_checked upper3_26_1 lower3_26_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_27_0 : Certified 3 27 false := by
+  refine from_checked upper3_27_0 lower3_27_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_27_1 : Certified 3 27 true := by
+  refine from_checked upper3_27_1 lower3_27_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_28_0 : Certified 3 28 false := by
+  refine from_checked upper3_28_0 lower3_28_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_28_1 : Certified 3 28 true := by
+  refine from_checked upper3_28_1 lower3_28_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_29_0 : Certified 3 29 false := by
+  refine from_checked upper3_29_0 lower3_29_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_29_1 : Certified 3 29 true := by
+  refine from_checked upper3_29_1 lower3_29_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_30_0 : Certified 3 30 false := by
+  refine from_checked upper3_30_0 lower3_30_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_30_1 : Certified 3 30 true := by
+  refine from_checked upper3_30_1 lower3_30_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_31_0 : Certified 3 31 false := by
+  refine from_checked upper3_31_0 lower3_31_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_31_1 : Certified 3 31 true := by
+  refine from_checked upper3_31_1 lower3_31_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_32_0 : Certified 3 32 false := by
+  refine from_checked upper3_32_0 lower3_32_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_32_1 : Certified 3 32 true := by
+  refine from_checked upper3_32_1 lower3_32_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_33_0 : Certified 3 33 false := by
+  refine from_checked upper3_33_0 lower3_33_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_33_1 : Certified 3 33 true := by
+  refine from_checked upper3_33_1 lower3_33_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_34_0 : Certified 3 34 false := by
+  refine from_checked upper3_34_0 lower3_34_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_34_1 : Certified 3 34 true := by
+  refine from_checked upper3_34_1 lower3_34_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_35_0 : Certified 3 35 false := by
+  refine from_checked upper3_35_0 lower3_35_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate3_35_1 : Certified 3 35 true := by
+  refine from_checked upper3_35_1 lower3_35_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_0_0 : Certified 4 0 false := by
+  refine from_checked upper4_0_0 lower4_0_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_1_0 : Certified 4 1 false := by
+  refine from_checked upper4_1_0 lower4_1_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_2_0 : Certified 4 2 false := by
+  refine from_checked upper4_2_0 lower4_2_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_3_0 : Certified 4 3 false := by
+  refine from_checked upper4_3_0 lower4_3_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_4_0 : Certified 4 4 false := by
+  refine from_checked upper4_4_0 lower4_4_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_4_1 : Certified 4 4 true := by
+  refine from_checked upper4_4_1 lower4_4_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_5_0 : Certified 4 5 false := by
+  refine from_checked upper4_5_0 lower4_5_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_5_1 : Certified 4 5 true := by
+  refine from_checked upper4_5_1 lower4_5_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_6_0 : Certified 4 6 false := by
+  refine from_checked upper4_6_0 lower4_6_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_6_1 : Certified 4 6 true := by
+  refine from_checked upper4_6_1 lower4_6_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_7_0 : Certified 4 7 false := by
+  refine from_checked upper4_7_0 lower4_7_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_7_1 : Certified 4 7 true := by
+  refine from_checked upper4_7_1 lower4_7_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_8_0 : Certified 4 8 false := by
+  refine from_checked upper4_8_0 lower4_8_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_8_1 : Certified 4 8 true := by
+  refine from_checked upper4_8_1 lower4_8_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_9_0 : Certified 4 9 false := by
+  refine from_checked upper4_9_0 lower4_9_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_9_1 : Certified 4 9 true := by
+  refine from_checked upper4_9_1 lower4_9_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_10_0 : Certified 4 10 false := by
+  refine from_checked upper4_10_0 lower4_10_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_10_1 : Certified 4 10 true := by
+  refine from_checked upper4_10_1 lower4_10_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_11_0 : Certified 4 11 false := by
+  refine from_checked upper4_11_0 lower4_11_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_11_1 : Certified 4 11 true := by
+  refine from_checked upper4_11_1 lower4_11_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_12_0 : Certified 4 12 false := by
+  refine from_checked upper4_12_0 lower4_12_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_12_1 : Certified 4 12 true := by
+  refine from_checked upper4_12_1 lower4_12_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_13_0 : Certified 4 13 false := by
+  refine from_checked upper4_13_0 lower4_13_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_13_1 : Certified 4 13 true := by
+  refine from_checked upper4_13_1 lower4_13_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_14_0 : Certified 4 14 false := by
+  refine from_checked upper4_14_0 lower4_14_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_14_1 : Certified 4 14 true := by
+  refine from_checked upper4_14_1 lower4_14_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_15_0 : Certified 4 15 false := by
+  refine from_checked upper4_15_0 lower4_15_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_15_1 : Certified 4 15 true := by
+  refine from_checked upper4_15_1 lower4_15_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_16_0 : Certified 4 16 false := by
+  refine from_checked upper4_16_0 lower4_16_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_16_1 : Certified 4 16 true := by
+  refine from_checked upper4_16_1 lower4_16_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_17_0 : Certified 4 17 false := by
+  refine from_checked upper4_17_0 lower4_17_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_17_1 : Certified 4 17 true := by
+  refine from_checked upper4_17_1 lower4_17_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_18_0 : Certified 4 18 false := by
+  refine from_checked upper4_18_0 lower4_18_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_18_1 : Certified 4 18 true := by
+  refine from_checked upper4_18_1 lower4_18_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_19_0 : Certified 4 19 false := by
+  refine from_checked upper4_19_0 lower4_19_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_19_1 : Certified 4 19 true := by
+  refine from_checked upper4_19_1 lower4_19_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_20_0 : Certified 4 20 false := by
+  refine from_checked upper4_20_0 lower4_20_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_20_1 : Certified 4 20 true := by
+  refine from_checked upper4_20_1 lower4_20_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_21_0 : Certified 4 21 false := by
+  refine from_checked upper4_21_0 lower4_21_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_21_1 : Certified 4 21 true := by
+  refine from_checked upper4_21_1 lower4_21_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_22_0 : Certified 4 22 false := by
+  refine from_checked upper4_22_0 lower4_22_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_22_1 : Certified 4 22 true := by
+  refine from_checked upper4_22_1 lower4_22_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_23_0 : Certified 4 23 false := by
+  refine from_checked upper4_23_0 lower4_23_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_23_1 : Certified 4 23 true := by
+  refine from_checked upper4_23_1 lower4_23_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_24_0 : Certified 4 24 false := by
+  refine from_checked upper4_24_0 lower4_24_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_24_1 : Certified 4 24 true := by
+  refine from_checked upper4_24_1 lower4_24_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_25_0 : Certified 4 25 false := by
+  refine from_checked upper4_25_0 lower4_25_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_25_1 : Certified 4 25 true := by
+  refine from_checked upper4_25_1 lower4_25_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_26_0 : Certified 4 26 false := by
+  refine from_checked upper4_26_0 lower4_26_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_26_1 : Certified 4 26 true := by
+  refine from_checked upper4_26_1 lower4_26_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_27_0 : Certified 4 27 false := by
+  refine from_checked upper4_27_0 lower4_27_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_27_1 : Certified 4 27 true := by
+  refine from_checked upper4_27_1 lower4_27_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_28_0 : Certified 4 28 false := by
+  refine from_checked upper4_28_0 lower4_28_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_28_1 : Certified 4 28 true := by
+  refine from_checked upper4_28_1 lower4_28_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_29_0 : Certified 4 29 false := by
+  refine from_checked upper4_29_0 lower4_29_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_29_1 : Certified 4 29 true := by
+  refine from_checked upper4_29_1 lower4_29_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_30_0 : Certified 4 30 false := by
+  refine from_checked upper4_30_0 lower4_30_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_30_1 : Certified 4 30 true := by
+  refine from_checked upper4_30_1 lower4_30_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_31_0 : Certified 4 31 false := by
+  refine from_checked upper4_31_0 lower4_31_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_31_1 : Certified 4 31 true := by
+  refine from_checked upper4_31_1 lower4_31_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_32_0 : Certified 4 32 false := by
+  refine from_checked upper4_32_0 lower4_32_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_32_1 : Certified 4 32 true := by
+  refine from_checked upper4_32_1 lower4_32_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_33_0 : Certified 4 33 false := by
+  refine from_checked upper4_33_0 lower4_33_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_33_1 : Certified 4 33 true := by
+  refine from_checked upper4_33_1 lower4_33_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_34_0 : Certified 4 34 false := by
+  refine from_checked upper4_34_0 lower4_34_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_34_1 : Certified 4 34 true := by
+  refine from_checked upper4_34_1 lower4_34_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_35_0 : Certified 4 35 false := by
+  refine from_checked upper4_35_0 lower4_35_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate4_35_1 : Certified 4 35 true := by
+  refine from_checked upper4_35_1 lower4_35_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_0_0 : Certified 5 0 false := by
+  refine from_checked upper5_0_0 lower5_0_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_1_0 : Certified 5 1 false := by
+  refine from_checked upper5_1_0 lower5_1_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_2_0 : Certified 5 2 false := by
+  refine from_checked upper5_2_0 lower5_2_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_3_0 : Certified 5 3 false := by
+  refine from_checked upper5_3_0 lower5_3_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_4_0 : Certified 5 4 false := by
+  refine from_checked upper5_4_0 lower5_4_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_4_1 : Certified 5 4 true := by
+  refine from_checked upper5_4_1 lower5_4_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_5_0 : Certified 5 5 false := by
+  refine from_checked upper5_5_0 lower5_5_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_5_1 : Certified 5 5 true := by
+  refine from_checked upper5_5_1 lower5_5_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_6_0 : Certified 5 6 false := by
+  refine from_checked upper5_6_0 lower5_6_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_6_1 : Certified 5 6 true := by
+  refine from_checked upper5_6_1 lower5_6_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_7_0 : Certified 5 7 false := by
+  refine from_checked upper5_7_0 lower5_7_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_7_1 : Certified 5 7 true := by
+  refine from_checked upper5_7_1 lower5_7_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_8_0 : Certified 5 8 false := by
+  refine from_checked upper5_8_0 lower5_8_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_8_1 : Certified 5 8 true := by
+  refine from_checked upper5_8_1 lower5_8_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_9_0 : Certified 5 9 false := by
+  refine from_checked upper5_9_0 lower5_9_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_9_1 : Certified 5 9 true := by
+  refine from_checked upper5_9_1 lower5_9_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_10_0 : Certified 5 10 false := by
+  refine from_checked upper5_10_0 lower5_10_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_10_1 : Certified 5 10 true := by
+  refine from_checked upper5_10_1 lower5_10_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_11_0 : Certified 5 11 false := by
+  refine from_checked upper5_11_0 lower5_11_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_11_1 : Certified 5 11 true := by
+  refine from_checked upper5_11_1 lower5_11_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_12_0 : Certified 5 12 false := by
+  refine from_checked upper5_12_0 lower5_12_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_12_1 : Certified 5 12 true := by
+  refine from_checked upper5_12_1 lower5_12_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_13_0 : Certified 5 13 false := by
+  refine from_checked upper5_13_0 lower5_13_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_13_1 : Certified 5 13 true := by
+  refine from_checked upper5_13_1 lower5_13_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_14_0 : Certified 5 14 false := by
+  refine from_checked upper5_14_0 lower5_14_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_14_1 : Certified 5 14 true := by
+  refine from_checked upper5_14_1 lower5_14_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_15_0 : Certified 5 15 false := by
+  refine from_checked upper5_15_0 lower5_15_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_15_1 : Certified 5 15 true := by
+  refine from_checked upper5_15_1 lower5_15_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_16_0 : Certified 5 16 false := by
+  refine from_checked upper5_16_0 lower5_16_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_16_1 : Certified 5 16 true := by
+  refine from_checked upper5_16_1 lower5_16_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_17_0 : Certified 5 17 false := by
+  refine from_checked upper5_17_0 lower5_17_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_17_1 : Certified 5 17 true := by
+  refine from_checked upper5_17_1 lower5_17_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_18_0 : Certified 5 18 false := by
+  refine from_checked upper5_18_0 lower5_18_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_18_1 : Certified 5 18 true := by
+  refine from_checked upper5_18_1 lower5_18_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_19_0 : Certified 5 19 false := by
+  refine from_checked upper5_19_0 lower5_19_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_19_1 : Certified 5 19 true := by
+  refine from_checked upper5_19_1 lower5_19_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_20_0 : Certified 5 20 false := by
+  refine from_checked upper5_20_0 lower5_20_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_20_1 : Certified 5 20 true := by
+  refine from_checked upper5_20_1 lower5_20_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_21_0 : Certified 5 21 false := by
+  refine from_checked upper5_21_0 lower5_21_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_21_1 : Certified 5 21 true := by
+  refine from_checked upper5_21_1 lower5_21_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_22_0 : Certified 5 22 false := by
+  refine from_checked upper5_22_0 lower5_22_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_22_1 : Certified 5 22 true := by
+  refine from_checked upper5_22_1 lower5_22_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_23_0 : Certified 5 23 false := by
+  refine from_checked upper5_23_0 lower5_23_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_23_1 : Certified 5 23 true := by
+  refine from_checked upper5_23_1 lower5_23_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_24_0 : Certified 5 24 false := by
+  refine from_checked upper5_24_0 lower5_24_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_24_1 : Certified 5 24 true := by
+  refine from_checked upper5_24_1 lower5_24_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_25_0 : Certified 5 25 false := by
+  refine from_checked upper5_25_0 lower5_25_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_25_1 : Certified 5 25 true := by
+  refine from_checked upper5_25_1 lower5_25_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_26_0 : Certified 5 26 false := by
+  refine from_checked upper5_26_0 lower5_26_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_26_1 : Certified 5 26 true := by
+  refine from_checked upper5_26_1 lower5_26_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_27_0 : Certified 5 27 false := by
+  refine from_checked upper5_27_0 lower5_27_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_27_1 : Certified 5 27 true := by
+  refine from_checked upper5_27_1 lower5_27_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_28_0 : Certified 5 28 false := by
+  refine from_checked upper5_28_0 lower5_28_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_28_1 : Certified 5 28 true := by
+  refine from_checked upper5_28_1 lower5_28_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_29_0 : Certified 5 29 false := by
+  refine from_checked upper5_29_0 lower5_29_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_29_1 : Certified 5 29 true := by
+  refine from_checked upper5_29_1 lower5_29_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_30_0 : Certified 5 30 false := by
+  refine from_checked upper5_30_0 lower5_30_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_30_1 : Certified 5 30 true := by
+  refine from_checked upper5_30_1 lower5_30_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_31_0 : Certified 5 31 false := by
+  refine from_checked upper5_31_0 lower5_31_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_31_1 : Certified 5 31 true := by
+  refine from_checked upper5_31_1 lower5_31_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_32_0 : Certified 5 32 false := by
+  refine from_checked upper5_32_0 lower5_32_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_32_1 : Certified 5 32 true := by
+  refine from_checked upper5_32_1 lower5_32_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_33_0 : Certified 5 33 false := by
+  refine from_checked upper5_33_0 lower5_33_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_33_1 : Certified 5 33 true := by
+  refine from_checked upper5_33_1 lower5_33_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_34_0 : Certified 5 34 false := by
+  refine from_checked upper5_34_0 lower5_34_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_34_1 : Certified 5 34 true := by
+  refine from_checked upper5_34_1 lower5_34_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_35_0 : Certified 5 35 false := by
+  refine from_checked upper5_35_0 lower5_35_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate5_35_1 : Certified 5 35 true := by
+  refine from_checked upper5_35_1 lower5_35_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_0_0 : Certified 8 0 false := by
+  refine from_checked upper8_0_0 lower8_0_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_1_0 : Certified 8 1 false := by
+  refine from_checked upper8_1_0 lower8_1_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_2_0 : Certified 8 2 false := by
+  refine from_checked upper8_2_0 lower8_2_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_3_0 : Certified 8 3 false := by
+  refine from_checked upper8_3_0 lower8_3_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_4_0 : Certified 8 4 false := by
+  refine from_checked upper8_4_0 lower8_4_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_4_1 : Certified 8 4 true := by
+  refine from_checked upper8_4_1 lower8_4_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_5_0 : Certified 8 5 false := by
+  refine from_checked upper8_5_0 lower8_5_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_5_1 : Certified 8 5 true := by
+  refine from_checked upper8_5_1 lower8_5_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_6_0 : Certified 8 6 false := by
+  refine from_checked upper8_6_0 lower8_6_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_6_1 : Certified 8 6 true := by
+  refine from_checked upper8_6_1 lower8_6_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_7_0 : Certified 8 7 false := by
+  refine from_checked upper8_7_0 lower8_7_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_7_1 : Certified 8 7 true := by
+  refine from_checked upper8_7_1 lower8_7_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_8_0 : Certified 8 8 false := by
+  refine from_checked upper8_8_0 lower8_8_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_8_1 : Certified 8 8 true := by
+  refine from_checked upper8_8_1 lower8_8_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_9_0 : Certified 8 9 false := by
+  refine from_checked upper8_9_0 lower8_9_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_9_1 : Certified 8 9 true := by
+  refine from_checked upper8_9_1 lower8_9_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_10_0 : Certified 8 10 false := by
+  refine from_checked upper8_10_0 lower8_10_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_10_1 : Certified 8 10 true := by
+  refine from_checked upper8_10_1 lower8_10_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_11_0 : Certified 8 11 false := by
+  refine from_checked upper8_11_0 lower8_11_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_11_1 : Certified 8 11 true := by
+  refine from_checked upper8_11_1 lower8_11_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_12_0 : Certified 8 12 false := by
+  refine from_checked upper8_12_0 lower8_12_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_12_1 : Certified 8 12 true := by
+  refine from_checked upper8_12_1 lower8_12_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_13_0 : Certified 8 13 false := by
+  refine from_checked upper8_13_0 lower8_13_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_13_1 : Certified 8 13 true := by
+  refine from_checked upper8_13_1 lower8_13_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_14_0 : Certified 8 14 false := by
+  refine from_checked upper8_14_0 lower8_14_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_14_1 : Certified 8 14 true := by
+  refine from_checked upper8_14_1 lower8_14_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_15_0 : Certified 8 15 false := by
+  refine from_checked upper8_15_0 lower8_15_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_15_1 : Certified 8 15 true := by
+  refine from_checked upper8_15_1 lower8_15_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_16_0 : Certified 8 16 false := by
+  refine from_checked upper8_16_0 lower8_16_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_16_1 : Certified 8 16 true := by
+  refine from_checked upper8_16_1 lower8_16_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_17_0 : Certified 8 17 false := by
+  refine from_checked upper8_17_0 lower8_17_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_17_1 : Certified 8 17 true := by
+  refine from_checked upper8_17_1 lower8_17_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_18_0 : Certified 8 18 false := by
+  refine from_checked upper8_18_0 lower8_18_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_18_1 : Certified 8 18 true := by
+  refine from_checked upper8_18_1 lower8_18_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_19_0 : Certified 8 19 false := by
+  refine from_checked upper8_19_0 lower8_19_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_19_1 : Certified 8 19 true := by
+  refine from_checked upper8_19_1 lower8_19_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_20_0 : Certified 8 20 false := by
+  refine from_checked upper8_20_0 lower8_20_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_20_1 : Certified 8 20 true := by
+  refine from_checked upper8_20_1 lower8_20_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_21_0 : Certified 8 21 false := by
+  refine from_checked upper8_21_0 lower8_21_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_21_1 : Certified 8 21 true := by
+  refine from_checked upper8_21_1 lower8_21_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_22_0 : Certified 8 22 false := by
+  refine from_checked upper8_22_0 lower8_22_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_22_1 : Certified 8 22 true := by
+  refine from_checked upper8_22_1 lower8_22_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_23_0 : Certified 8 23 false := by
+  refine from_checked upper8_23_0 lower8_23_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_23_1 : Certified 8 23 true := by
+  refine from_checked upper8_23_1 lower8_23_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_24_0 : Certified 8 24 false := by
+  refine from_checked upper8_24_0 lower8_24_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_24_1 : Certified 8 24 true := by
+  refine from_checked upper8_24_1 lower8_24_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_25_0 : Certified 8 25 false := by
+  refine from_checked upper8_25_0 lower8_25_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_25_1 : Certified 8 25 true := by
+  refine from_checked upper8_25_1 lower8_25_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_26_0 : Certified 8 26 false := by
+  refine from_checked upper8_26_0 lower8_26_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_26_1 : Certified 8 26 true := by
+  refine from_checked upper8_26_1 lower8_26_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_27_0 : Certified 8 27 false := by
+  refine from_checked upper8_27_0 lower8_27_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_27_1 : Certified 8 27 true := by
+  refine from_checked upper8_27_1 lower8_27_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_28_0 : Certified 8 28 false := by
+  refine from_checked upper8_28_0 lower8_28_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_28_1 : Certified 8 28 true := by
+  refine from_checked upper8_28_1 lower8_28_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_29_0 : Certified 8 29 false := by
+  refine from_checked upper8_29_0 lower8_29_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_29_1 : Certified 8 29 true := by
+  refine from_checked upper8_29_1 lower8_29_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_30_0 : Certified 8 30 false := by
+  refine from_checked upper8_30_0 lower8_30_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_30_1 : Certified 8 30 true := by
+  refine from_checked upper8_30_1 lower8_30_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_31_0 : Certified 8 31 false := by
+  refine from_checked upper8_31_0 lower8_31_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_31_1 : Certified 8 31 true := by
+  refine from_checked upper8_31_1 lower8_31_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_32_0 : Certified 8 32 false := by
+  refine from_checked upper8_32_0 lower8_32_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_32_1 : Certified 8 32 true := by
+  refine from_checked upper8_32_1 lower8_32_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_33_0 : Certified 8 33 false := by
+  refine from_checked upper8_33_0 lower8_33_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_33_1 : Certified 8 33 true := by
+  refine from_checked upper8_33_1 lower8_33_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_34_0 : Certified 8 34 false := by
+  refine from_checked upper8_34_0 lower8_34_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_34_1 : Certified 8 34 true := by
+  refine from_checked upper8_34_1 lower8_34_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_35_0 : Certified 8 35 false := by
+  refine from_checked upper8_35_0 lower8_35_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate8_35_1 : Certified 8 35 true := by
+  refine from_checked upper8_35_1 lower8_35_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_0_0 : Certified 13 0 false := by
+  refine from_checked upper13_0_0 lower13_0_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_1_0 : Certified 13 1 false := by
+  refine from_checked upper13_1_0 lower13_1_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_2_0 : Certified 13 2 false := by
+  refine from_checked upper13_2_0 lower13_2_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_3_0 : Certified 13 3 false := by
+  refine from_checked upper13_3_0 lower13_3_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_4_0 : Certified 13 4 false := by
+  refine from_checked upper13_4_0 lower13_4_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_4_1 : Certified 13 4 true := by
+  refine from_checked upper13_4_1 lower13_4_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_5_0 : Certified 13 5 false := by
+  refine from_checked upper13_5_0 lower13_5_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_5_1 : Certified 13 5 true := by
+  refine from_checked upper13_5_1 lower13_5_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_6_0 : Certified 13 6 false := by
+  refine from_checked upper13_6_0 lower13_6_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_6_1 : Certified 13 6 true := by
+  refine from_checked upper13_6_1 lower13_6_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_7_0 : Certified 13 7 false := by
+  refine from_checked upper13_7_0 lower13_7_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_7_1 : Certified 13 7 true := by
+  refine from_checked upper13_7_1 lower13_7_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_8_0 : Certified 13 8 false := by
+  refine from_checked upper13_8_0 lower13_8_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_8_1 : Certified 13 8 true := by
+  refine from_checked upper13_8_1 lower13_8_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_9_0 : Certified 13 9 false := by
+  refine from_checked upper13_9_0 lower13_9_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_9_1 : Certified 13 9 true := by
+  refine from_checked upper13_9_1 lower13_9_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_10_0 : Certified 13 10 false := by
+  refine from_checked upper13_10_0 lower13_10_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_10_1 : Certified 13 10 true := by
+  refine from_checked upper13_10_1 lower13_10_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_11_0 : Certified 13 11 false := by
+  refine from_checked upper13_11_0 lower13_11_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_11_1 : Certified 13 11 true := by
+  refine from_checked upper13_11_1 lower13_11_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_12_0 : Certified 13 12 false := by
+  refine from_checked upper13_12_0 lower13_12_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_12_1 : Certified 13 12 true := by
+  refine from_checked upper13_12_1 lower13_12_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_13_0 : Certified 13 13 false := by
+  refine from_checked upper13_13_0 lower13_13_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_13_1 : Certified 13 13 true := by
+  refine from_checked upper13_13_1 lower13_13_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_14_0 : Certified 13 14 false := by
+  refine from_checked upper13_14_0 lower13_14_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_14_1 : Certified 13 14 true := by
+  refine from_checked upper13_14_1 lower13_14_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_15_0 : Certified 13 15 false := by
+  refine from_checked upper13_15_0 lower13_15_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_15_1 : Certified 13 15 true := by
+  refine from_checked upper13_15_1 lower13_15_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_16_0 : Certified 13 16 false := by
+  refine from_checked upper13_16_0 lower13_16_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_16_1 : Certified 13 16 true := by
+  refine from_checked upper13_16_1 lower13_16_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_17_0 : Certified 13 17 false := by
+  refine from_checked upper13_17_0 lower13_17_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_17_1 : Certified 13 17 true := by
+  refine from_checked upper13_17_1 lower13_17_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_18_0 : Certified 13 18 false := by
+  refine from_checked upper13_18_0 lower13_18_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_18_1 : Certified 13 18 true := by
+  refine from_checked upper13_18_1 lower13_18_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_19_0 : Certified 13 19 false := by
+  refine from_checked upper13_19_0 lower13_19_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_19_1 : Certified 13 19 true := by
+  refine from_checked upper13_19_1 lower13_19_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_20_0 : Certified 13 20 false := by
+  refine from_checked upper13_20_0 lower13_20_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_20_1 : Certified 13 20 true := by
+  refine from_checked upper13_20_1 lower13_20_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_21_0 : Certified 13 21 false := by
+  refine from_checked upper13_21_0 lower13_21_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_21_1 : Certified 13 21 true := by
+  refine from_checked upper13_21_1 lower13_21_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_22_0 : Certified 13 22 false := by
+  refine from_checked upper13_22_0 lower13_22_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_22_1 : Certified 13 22 true := by
+  refine from_checked upper13_22_1 lower13_22_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_23_0 : Certified 13 23 false := by
+  refine from_checked upper13_23_0 lower13_23_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_23_1 : Certified 13 23 true := by
+  refine from_checked upper13_23_1 lower13_23_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_24_0 : Certified 13 24 false := by
+  refine from_checked upper13_24_0 lower13_24_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_24_1 : Certified 13 24 true := by
+  refine from_checked upper13_24_1 lower13_24_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_25_0 : Certified 13 25 false := by
+  refine from_checked upper13_25_0 lower13_25_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_25_1 : Certified 13 25 true := by
+  refine from_checked upper13_25_1 lower13_25_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_26_0 : Certified 13 26 false := by
+  refine from_checked upper13_26_0 lower13_26_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_26_1 : Certified 13 26 true := by
+  refine from_checked upper13_26_1 lower13_26_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_27_0 : Certified 13 27 false := by
+  refine from_checked upper13_27_0 lower13_27_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_27_1 : Certified 13 27 true := by
+  refine from_checked upper13_27_1 lower13_27_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_28_0 : Certified 13 28 false := by
+  refine from_checked upper13_28_0 lower13_28_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_28_1 : Certified 13 28 true := by
+  refine from_checked upper13_28_1 lower13_28_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_29_0 : Certified 13 29 false := by
+  refine from_checked upper13_29_0 lower13_29_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_29_1 : Certified 13 29 true := by
+  refine from_checked upper13_29_1 lower13_29_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_30_0 : Certified 13 30 false := by
+  refine from_checked upper13_30_0 lower13_30_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_30_1 : Certified 13 30 true := by
+  refine from_checked upper13_30_1 lower13_30_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_31_0 : Certified 13 31 false := by
+  refine from_checked upper13_31_0 lower13_31_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_31_1 : Certified 13 31 true := by
+  refine from_checked upper13_31_1 lower13_31_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_32_0 : Certified 13 32 false := by
+  refine from_checked upper13_32_0 lower13_32_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_32_1 : Certified 13 32 true := by
+  refine from_checked upper13_32_1 lower13_32_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_33_0 : Certified 13 33 false := by
+  refine from_checked upper13_33_0 lower13_33_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_33_1 : Certified 13 33 true := by
+  refine from_checked upper13_33_1 lower13_33_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_34_0 : Certified 13 34 false := by
+  refine from_checked upper13_34_0 lower13_34_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_34_1 : Certified 13 34 true := by
+  refine from_checked upper13_34_1 lower13_34_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_35_0 : Certified 13 35 false := by
+  refine from_checked upper13_35_0 lower13_35_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate13_35_1 : Certified 13 35 true := by
+  refine from_checked upper13_35_1 lower13_35_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_0_0 : Certified 20 0 false := by
+  refine from_checked upper20_0_0 lower20_0_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_1_0 : Certified 20 1 false := by
+  refine from_checked upper20_1_0 lower20_1_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_2_0 : Certified 20 2 false := by
+  refine from_checked upper20_2_0 lower20_2_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_3_0 : Certified 20 3 false := by
+  refine from_checked upper20_3_0 lower20_3_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_4_0 : Certified 20 4 false := by
+  refine from_checked upper20_4_0 lower20_4_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_4_1 : Certified 20 4 true := by
+  refine from_checked upper20_4_1 lower20_4_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_5_0 : Certified 20 5 false := by
+  refine from_checked upper20_5_0 lower20_5_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_5_1 : Certified 20 5 true := by
+  refine from_checked upper20_5_1 lower20_5_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_6_0 : Certified 20 6 false := by
+  refine from_checked upper20_6_0 lower20_6_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_6_1 : Certified 20 6 true := by
+  refine from_checked upper20_6_1 lower20_6_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_7_0 : Certified 20 7 false := by
+  refine from_checked upper20_7_0 lower20_7_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_7_1 : Certified 20 7 true := by
+  refine from_checked upper20_7_1 lower20_7_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_8_0 : Certified 20 8 false := by
+  refine from_checked upper20_8_0 lower20_8_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_8_1 : Certified 20 8 true := by
+  refine from_checked upper20_8_1 lower20_8_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_9_0 : Certified 20 9 false := by
+  refine from_checked upper20_9_0 lower20_9_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_9_1 : Certified 20 9 true := by
+  refine from_checked upper20_9_1 lower20_9_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_10_0 : Certified 20 10 false := by
+  refine from_checked upper20_10_0 lower20_10_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_10_1 : Certified 20 10 true := by
+  refine from_checked upper20_10_1 lower20_10_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_11_0 : Certified 20 11 false := by
+  refine from_checked upper20_11_0 lower20_11_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_11_1 : Certified 20 11 true := by
+  refine from_checked upper20_11_1 lower20_11_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_12_0 : Certified 20 12 false := by
+  refine from_checked upper20_12_0 lower20_12_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_12_1 : Certified 20 12 true := by
+  refine from_checked upper20_12_1 lower20_12_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_13_0 : Certified 20 13 false := by
+  refine from_checked upper20_13_0 lower20_13_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_13_1 : Certified 20 13 true := by
+  refine from_checked upper20_13_1 lower20_13_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_14_0 : Certified 20 14 false := by
+  refine from_checked upper20_14_0 lower20_14_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_14_1 : Certified 20 14 true := by
+  refine from_checked upper20_14_1 lower20_14_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_15_0 : Certified 20 15 false := by
+  refine from_checked upper20_15_0 lower20_15_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_15_1 : Certified 20 15 true := by
+  refine from_checked upper20_15_1 lower20_15_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_16_0 : Certified 20 16 false := by
+  refine from_checked upper20_16_0 lower20_16_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_16_1 : Certified 20 16 true := by
+  refine from_checked upper20_16_1 lower20_16_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_17_0 : Certified 20 17 false := by
+  refine from_checked upper20_17_0 lower20_17_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_17_1 : Certified 20 17 true := by
+  refine from_checked upper20_17_1 lower20_17_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_18_0 : Certified 20 18 false := by
+  refine from_checked upper20_18_0 lower20_18_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_18_1 : Certified 20 18 true := by
+  refine from_checked upper20_18_1 lower20_18_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_19_0 : Certified 20 19 false := by
+  refine from_checked upper20_19_0 lower20_19_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_19_1 : Certified 20 19 true := by
+  refine from_checked upper20_19_1 lower20_19_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_20_0 : Certified 20 20 false := by
+  refine from_checked upper20_20_0 lower20_20_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_20_1 : Certified 20 20 true := by
+  refine from_checked upper20_20_1 lower20_20_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_21_0 : Certified 20 21 false := by
+  refine from_checked upper20_21_0 lower20_21_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_21_1 : Certified 20 21 true := by
+  refine from_checked upper20_21_1 lower20_21_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_22_0 : Certified 20 22 false := by
+  refine from_checked upper20_22_0 lower20_22_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_22_1 : Certified 20 22 true := by
+  refine from_checked upper20_22_1 lower20_22_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_23_0 : Certified 20 23 false := by
+  refine from_checked upper20_23_0 lower20_23_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_23_1 : Certified 20 23 true := by
+  refine from_checked upper20_23_1 lower20_23_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_24_0 : Certified 20 24 false := by
+  refine from_checked upper20_24_0 lower20_24_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_24_1 : Certified 20 24 true := by
+  refine from_checked upper20_24_1 lower20_24_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_25_0 : Certified 20 25 false := by
+  refine from_checked upper20_25_0 lower20_25_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_25_1 : Certified 20 25 true := by
+  refine from_checked upper20_25_1 lower20_25_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_26_0 : Certified 20 26 false := by
+  refine from_checked upper20_26_0 lower20_26_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_26_1 : Certified 20 26 true := by
+  refine from_checked upper20_26_1 lower20_26_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_27_0 : Certified 20 27 false := by
+  refine from_checked upper20_27_0 lower20_27_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_27_1 : Certified 20 27 true := by
+  refine from_checked upper20_27_1 lower20_27_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_28_0 : Certified 20 28 false := by
+  refine from_checked upper20_28_0 lower20_28_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_28_1 : Certified 20 28 true := by
+  refine from_checked upper20_28_1 lower20_28_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_29_0 : Certified 20 29 false := by
+  refine from_checked upper20_29_0 lower20_29_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_29_1 : Certified 20 29 true := by
+  refine from_checked upper20_29_1 lower20_29_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_30_0 : Certified 20 30 false := by
+  refine from_checked upper20_30_0 lower20_30_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_30_1 : Certified 20 30 true := by
+  refine from_checked upper20_30_1 lower20_30_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_31_0 : Certified 20 31 false := by
+  refine from_checked upper20_31_0 lower20_31_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_31_1 : Certified 20 31 true := by
+  refine from_checked upper20_31_1 lower20_31_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_32_0 : Certified 20 32 false := by
+  refine from_checked upper20_32_0 lower20_32_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_32_1 : Certified 20 32 true := by
+  refine from_checked upper20_32_1 lower20_32_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_33_0 : Certified 20 33 false := by
+  refine from_checked upper20_33_0 lower20_33_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_33_1 : Certified 20 33 true := by
+  refine from_checked upper20_33_1 lower20_33_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_34_0 : Certified 20 34 false := by
+  refine from_checked upper20_34_0 lower20_34_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_34_1 : Certified 20 34 true := by
+  refine from_checked upper20_34_1 lower20_34_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_35_0 : Certified 20 35 false := by
+  refine from_checked upper20_35_0 lower20_35_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate20_35_1 : Certified 20 35 true := by
+  refine from_checked upper20_35_1 lower20_35_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_0_0 : Certified 33 0 false := by
+  refine from_checked upper33_0_0 lower33_0_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_1_0 : Certified 33 1 false := by
+  refine from_checked upper33_1_0 lower33_1_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_2_0 : Certified 33 2 false := by
+  refine from_checked upper33_2_0 lower33_2_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_3_0 : Certified 33 3 false := by
+  refine from_checked upper33_3_0 lower33_3_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_4_0 : Certified 33 4 false := by
+  refine from_checked upper33_4_0 lower33_4_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_4_1 : Certified 33 4 true := by
+  refine from_checked upper33_4_1 lower33_4_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_5_0 : Certified 33 5 false := by
+  refine from_checked upper33_5_0 lower33_5_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_5_1 : Certified 33 5 true := by
+  refine from_checked upper33_5_1 lower33_5_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_6_0 : Certified 33 6 false := by
+  refine from_checked upper33_6_0 lower33_6_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_6_1 : Certified 33 6 true := by
+  refine from_checked upper33_6_1 lower33_6_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_7_0 : Certified 33 7 false := by
+  refine from_checked upper33_7_0 lower33_7_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_7_1 : Certified 33 7 true := by
+  refine from_checked upper33_7_1 lower33_7_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_8_0 : Certified 33 8 false := by
+  refine from_checked upper33_8_0 lower33_8_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_8_1 : Certified 33 8 true := by
+  refine from_checked upper33_8_1 lower33_8_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_9_0 : Certified 33 9 false := by
+  refine from_checked upper33_9_0 lower33_9_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_9_1 : Certified 33 9 true := by
+  refine from_checked upper33_9_1 lower33_9_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_10_0 : Certified 33 10 false := by
+  refine from_checked upper33_10_0 lower33_10_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_10_1 : Certified 33 10 true := by
+  refine from_checked upper33_10_1 lower33_10_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_11_0 : Certified 33 11 false := by
+  refine from_checked upper33_11_0 lower33_11_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_11_1 : Certified 33 11 true := by
+  refine from_checked upper33_11_1 lower33_11_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_12_0 : Certified 33 12 false := by
+  refine from_checked upper33_12_0 lower33_12_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_12_1 : Certified 33 12 true := by
+  refine from_checked upper33_12_1 lower33_12_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_13_0 : Certified 33 13 false := by
+  refine from_checked upper33_13_0 lower33_13_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_13_1 : Certified 33 13 true := by
+  refine from_checked upper33_13_1 lower33_13_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_14_0 : Certified 33 14 false := by
+  refine from_checked upper33_14_0 lower33_14_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_14_1 : Certified 33 14 true := by
+  refine from_checked upper33_14_1 lower33_14_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_15_0 : Certified 33 15 false := by
+  refine from_checked upper33_15_0 lower33_15_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_15_1 : Certified 33 15 true := by
+  refine from_checked upper33_15_1 lower33_15_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_16_0 : Certified 33 16 false := by
+  refine from_checked upper33_16_0 lower33_16_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_16_1 : Certified 33 16 true := by
+  refine from_checked upper33_16_1 lower33_16_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_17_0 : Certified 33 17 false := by
+  refine from_checked upper33_17_0 lower33_17_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_17_1 : Certified 33 17 true := by
+  refine from_checked upper33_17_1 lower33_17_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_18_0 : Certified 33 18 false := by
+  refine from_checked upper33_18_0 lower33_18_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_18_1 : Certified 33 18 true := by
+  refine from_checked upper33_18_1 lower33_18_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_19_0 : Certified 33 19 false := by
+  refine from_checked upper33_19_0 lower33_19_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_19_1 : Certified 33 19 true := by
+  refine from_checked upper33_19_1 lower33_19_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_20_0 : Certified 33 20 false := by
+  refine from_checked upper33_20_0 lower33_20_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_20_1 : Certified 33 20 true := by
+  refine from_checked upper33_20_1 lower33_20_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_21_0 : Certified 33 21 false := by
+  refine from_checked upper33_21_0 lower33_21_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_21_1 : Certified 33 21 true := by
+  refine from_checked upper33_21_1 lower33_21_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_22_0 : Certified 33 22 false := by
+  refine from_checked upper33_22_0 lower33_22_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_22_1 : Certified 33 22 true := by
+  refine from_checked upper33_22_1 lower33_22_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_23_0 : Certified 33 23 false := by
+  refine from_checked upper33_23_0 lower33_23_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_23_1 : Certified 33 23 true := by
+  refine from_checked upper33_23_1 lower33_23_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_24_0 : Certified 33 24 false := by
+  refine from_checked upper33_24_0 lower33_24_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_24_1 : Certified 33 24 true := by
+  refine from_checked upper33_24_1 lower33_24_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_25_0 : Certified 33 25 false := by
+  refine from_checked upper33_25_0 lower33_25_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_25_1 : Certified 33 25 true := by
+  refine from_checked upper33_25_1 lower33_25_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_26_0 : Certified 33 26 false := by
+  refine from_checked upper33_26_0 lower33_26_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_26_1 : Certified 33 26 true := by
+  refine from_checked upper33_26_1 lower33_26_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_27_0 : Certified 33 27 false := by
+  refine from_checked upper33_27_0 lower33_27_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_27_1 : Certified 33 27 true := by
+  refine from_checked upper33_27_1 lower33_27_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_28_0 : Certified 33 28 false := by
+  refine from_checked upper33_28_0 lower33_28_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_28_1 : Certified 33 28 true := by
+  refine from_checked upper33_28_1 lower33_28_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_29_0 : Certified 33 29 false := by
+  refine from_checked upper33_29_0 lower33_29_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_29_1 : Certified 33 29 true := by
+  refine from_checked upper33_29_1 lower33_29_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_30_0 : Certified 33 30 false := by
+  refine from_checked upper33_30_0 lower33_30_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_30_1 : Certified 33 30 true := by
+  refine from_checked upper33_30_1 lower33_30_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_31_0 : Certified 33 31 false := by
+  refine from_checked upper33_31_0 lower33_31_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_31_1 : Certified 33 31 true := by
+  refine from_checked upper33_31_1 lower33_31_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_32_0 : Certified 33 32 false := by
+  refine from_checked upper33_32_0 lower33_32_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_32_1 : Certified 33 32 true := by
+  refine from_checked upper33_32_1 lower33_32_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_33_0 : Certified 33 33 false := by
+  refine from_checked upper33_33_0 lower33_33_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_33_1 : Certified 33 33 true := by
+  refine from_checked upper33_33_1 lower33_33_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_34_0 : Certified 33 34 false := by
+  refine from_checked upper33_34_0 lower33_34_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_34_1 : Certified 33 34 true := by
+  refine from_checked upper33_34_1 lower33_34_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_35_0 : Certified 33 35 false := by
+  refine from_checked upper33_35_0 lower33_35_0 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem certificate33_35_1 : Certified 33 35 true := by
+  refine from_checked upper33_35_1 lower33_35_1 ?_ ?_ ?_
+  · decide +kernel
+  · unfold Raw.Valid
+    decide +kernel
+  · decide +kernel
+
+theorem bucket1 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
+    Certified 1 j b := by
+  interval_cases j <;> cases b
+  · exact certificate1_0_0
+  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
+  · exact certificate1_1_0
+  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
+  · exact certificate1_2_0
+  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
+  · exact certificate1_3_0
+  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
+  · exact certificate1_4_0
+  · exact certificate1_4_1
+  · exact certificate1_5_0
+  · exact certificate1_5_1
+  · exact certificate1_6_0
+  · exact certificate1_6_1
+  · exact certificate1_7_0
+  · exact certificate1_7_1
+  · exact certificate1_8_0
+  · exact certificate1_8_1
+  · exact certificate1_9_0
+  · exact certificate1_9_1
+  · exact certificate1_10_0
+  · exact certificate1_10_1
+  · exact certificate1_11_0
+  · exact certificate1_11_1
+  · exact certificate1_12_0
+  · exact certificate1_12_1
+  · exact certificate1_13_0
+  · exact certificate1_13_1
+  · exact certificate1_14_0
+  · exact certificate1_14_1
+  · exact certificate1_15_0
+  · exact certificate1_15_1
+  · exact certificate1_16_0
+  · exact certificate1_16_1
+  · exact certificate1_17_0
+  · exact certificate1_17_1
+  · exact certificate1_18_0
+  · exact certificate1_18_1
+  · exact certificate1_19_0
+  · exact certificate1_19_1
+  · exact certificate1_20_0
+  · exact certificate1_20_1
+  · exact certificate1_21_0
+  · exact certificate1_21_1
+  · exact certificate1_22_0
+  · exact certificate1_22_1
+  · exact certificate1_23_0
+  · exact certificate1_23_1
+  · exact certificate1_24_0
+  · exact certificate1_24_1
+  · exact certificate1_25_0
+  · exact certificate1_25_1
+  · exact certificate1_26_0
+  · exact certificate1_26_1
+  · exact certificate1_27_0
+  · exact certificate1_27_1
+  · exact certificate1_28_0
+  · exact certificate1_28_1
+  · exact certificate1_29_0
+  · exact certificate1_29_1
+  · exact certificate1_30_0
+  · exact certificate1_30_1
+  · exact certificate1_31_0
+  · exact certificate1_31_1
+  · exact certificate1_32_0
+  · exact certificate1_32_1
+  · exact certificate1_33_0
+  · exact certificate1_33_1
+  · exact certificate1_34_0
+  · exact certificate1_34_1
+  · exact certificate1_35_0
+  · exact certificate1_35_1
+
+theorem bucket2 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
+    Certified 2 j b := by
+  interval_cases j <;> cases b
+  · exact certificate2_0_0
+  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
+  · exact certificate2_1_0
+  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
+  · exact certificate2_2_0
+  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
+  · exact certificate2_3_0
+  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
+  · exact certificate2_4_0
+  · exact certificate2_4_1
+  · exact certificate2_5_0
+  · exact certificate2_5_1
+  · exact certificate2_6_0
+  · exact certificate2_6_1
+  · exact certificate2_7_0
+  · exact certificate2_7_1
+  · exact certificate2_8_0
+  · exact certificate2_8_1
+  · exact certificate2_9_0
+  · exact certificate2_9_1
+  · exact certificate2_10_0
+  · exact certificate2_10_1
+  · exact certificate2_11_0
+  · exact certificate2_11_1
+  · exact certificate2_12_0
+  · exact certificate2_12_1
+  · exact certificate2_13_0
+  · exact certificate2_13_1
+  · exact certificate2_14_0
+  · exact certificate2_14_1
+  · exact certificate2_15_0
+  · exact certificate2_15_1
+  · exact certificate2_16_0
+  · exact certificate2_16_1
+  · exact certificate2_17_0
+  · exact certificate2_17_1
+  · exact certificate2_18_0
+  · exact certificate2_18_1
+  · exact certificate2_19_0
+  · exact certificate2_19_1
+  · exact certificate2_20_0
+  · exact certificate2_20_1
+  · exact certificate2_21_0
+  · exact certificate2_21_1
+  · exact certificate2_22_0
+  · exact certificate2_22_1
+  · exact certificate2_23_0
+  · exact certificate2_23_1
+  · exact certificate2_24_0
+  · exact certificate2_24_1
+  · exact certificate2_25_0
+  · exact certificate2_25_1
+  · exact certificate2_26_0
+  · exact certificate2_26_1
+  · exact certificate2_27_0
+  · exact certificate2_27_1
+  · exact certificate2_28_0
+  · exact certificate2_28_1
+  · exact certificate2_29_0
+  · exact certificate2_29_1
+  · exact certificate2_30_0
+  · exact certificate2_30_1
+  · exact certificate2_31_0
+  · exact certificate2_31_1
+  · exact certificate2_32_0
+  · exact certificate2_32_1
+  · exact certificate2_33_0
+  · exact certificate2_33_1
+  · exact certificate2_34_0
+  · exact certificate2_34_1
+  · exact certificate2_35_0
+  · exact certificate2_35_1
+
+theorem bucket3 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
+    Certified 3 j b := by
+  interval_cases j <;> cases b
+  · exact certificate3_0_0
+  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
+  · exact certificate3_1_0
+  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
+  · exact certificate3_2_0
+  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
+  · exact certificate3_3_0
+  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
+  · exact certificate3_4_0
+  · exact certificate3_4_1
+  · exact certificate3_5_0
+  · exact certificate3_5_1
+  · exact certificate3_6_0
+  · exact certificate3_6_1
+  · exact certificate3_7_0
+  · exact certificate3_7_1
+  · exact certificate3_8_0
+  · exact certificate3_8_1
+  · exact certificate3_9_0
+  · exact certificate3_9_1
+  · exact certificate3_10_0
+  · exact certificate3_10_1
+  · exact certificate3_11_0
+  · exact certificate3_11_1
+  · exact certificate3_12_0
+  · exact certificate3_12_1
+  · exact certificate3_13_0
+  · exact certificate3_13_1
+  · exact certificate3_14_0
+  · exact certificate3_14_1
+  · exact certificate3_15_0
+  · exact certificate3_15_1
+  · exact certificate3_16_0
+  · exact certificate3_16_1
+  · exact certificate3_17_0
+  · exact certificate3_17_1
+  · exact certificate3_18_0
+  · exact certificate3_18_1
+  · exact certificate3_19_0
+  · exact certificate3_19_1
+  · exact certificate3_20_0
+  · exact certificate3_20_1
+  · exact certificate3_21_0
+  · exact certificate3_21_1
+  · exact certificate3_22_0
+  · exact certificate3_22_1
+  · exact certificate3_23_0
+  · exact certificate3_23_1
+  · exact certificate3_24_0
+  · exact certificate3_24_1
+  · exact certificate3_25_0
+  · exact certificate3_25_1
+  · exact certificate3_26_0
+  · exact certificate3_26_1
+  · exact certificate3_27_0
+  · exact certificate3_27_1
+  · exact certificate3_28_0
+  · exact certificate3_28_1
+  · exact certificate3_29_0
+  · exact certificate3_29_1
+  · exact certificate3_30_0
+  · exact certificate3_30_1
+  · exact certificate3_31_0
+  · exact certificate3_31_1
+  · exact certificate3_32_0
+  · exact certificate3_32_1
+  · exact certificate3_33_0
+  · exact certificate3_33_1
+  · exact certificate3_34_0
+  · exact certificate3_34_1
+  · exact certificate3_35_0
+  · exact certificate3_35_1
+
+theorem bucket4 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
+    Certified 4 j b := by
+  interval_cases j <;> cases b
+  · exact certificate4_0_0
+  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
+  · exact certificate4_1_0
+  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
+  · exact certificate4_2_0
+  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
+  · exact certificate4_3_0
+  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
+  · exact certificate4_4_0
+  · exact certificate4_4_1
+  · exact certificate4_5_0
+  · exact certificate4_5_1
+  · exact certificate4_6_0
+  · exact certificate4_6_1
+  · exact certificate4_7_0
+  · exact certificate4_7_1
+  · exact certificate4_8_0
+  · exact certificate4_8_1
+  · exact certificate4_9_0
+  · exact certificate4_9_1
+  · exact certificate4_10_0
+  · exact certificate4_10_1
+  · exact certificate4_11_0
+  · exact certificate4_11_1
+  · exact certificate4_12_0
+  · exact certificate4_12_1
+  · exact certificate4_13_0
+  · exact certificate4_13_1
+  · exact certificate4_14_0
+  · exact certificate4_14_1
+  · exact certificate4_15_0
+  · exact certificate4_15_1
+  · exact certificate4_16_0
+  · exact certificate4_16_1
+  · exact certificate4_17_0
+  · exact certificate4_17_1
+  · exact certificate4_18_0
+  · exact certificate4_18_1
+  · exact certificate4_19_0
+  · exact certificate4_19_1
+  · exact certificate4_20_0
+  · exact certificate4_20_1
+  · exact certificate4_21_0
+  · exact certificate4_21_1
+  · exact certificate4_22_0
+  · exact certificate4_22_1
+  · exact certificate4_23_0
+  · exact certificate4_23_1
+  · exact certificate4_24_0
+  · exact certificate4_24_1
+  · exact certificate4_25_0
+  · exact certificate4_25_1
+  · exact certificate4_26_0
+  · exact certificate4_26_1
+  · exact certificate4_27_0
+  · exact certificate4_27_1
+  · exact certificate4_28_0
+  · exact certificate4_28_1
+  · exact certificate4_29_0
+  · exact certificate4_29_1
+  · exact certificate4_30_0
+  · exact certificate4_30_1
+  · exact certificate4_31_0
+  · exact certificate4_31_1
+  · exact certificate4_32_0
+  · exact certificate4_32_1
+  · exact certificate4_33_0
+  · exact certificate4_33_1
+  · exact certificate4_34_0
+  · exact certificate4_34_1
+  · exact certificate4_35_0
+  · exact certificate4_35_1
+
+theorem bucket5 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
+    Certified 5 j b := by
+  interval_cases j <;> cases b
+  · exact certificate5_0_0
+  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
+  · exact certificate5_1_0
+  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
+  · exact certificate5_2_0
+  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
+  · exact certificate5_3_0
+  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
+  · exact certificate5_4_0
+  · exact certificate5_4_1
+  · exact certificate5_5_0
+  · exact certificate5_5_1
+  · exact certificate5_6_0
+  · exact certificate5_6_1
+  · exact certificate5_7_0
+  · exact certificate5_7_1
+  · exact certificate5_8_0
+  · exact certificate5_8_1
+  · exact certificate5_9_0
+  · exact certificate5_9_1
+  · exact certificate5_10_0
+  · exact certificate5_10_1
+  · exact certificate5_11_0
+  · exact certificate5_11_1
+  · exact certificate5_12_0
+  · exact certificate5_12_1
+  · exact certificate5_13_0
+  · exact certificate5_13_1
+  · exact certificate5_14_0
+  · exact certificate5_14_1
+  · exact certificate5_15_0
+  · exact certificate5_15_1
+  · exact certificate5_16_0
+  · exact certificate5_16_1
+  · exact certificate5_17_0
+  · exact certificate5_17_1
+  · exact certificate5_18_0
+  · exact certificate5_18_1
+  · exact certificate5_19_0
+  · exact certificate5_19_1
+  · exact certificate5_20_0
+  · exact certificate5_20_1
+  · exact certificate5_21_0
+  · exact certificate5_21_1
+  · exact certificate5_22_0
+  · exact certificate5_22_1
+  · exact certificate5_23_0
+  · exact certificate5_23_1
+  · exact certificate5_24_0
+  · exact certificate5_24_1
+  · exact certificate5_25_0
+  · exact certificate5_25_1
+  · exact certificate5_26_0
+  · exact certificate5_26_1
+  · exact certificate5_27_0
+  · exact certificate5_27_1
+  · exact certificate5_28_0
+  · exact certificate5_28_1
+  · exact certificate5_29_0
+  · exact certificate5_29_1
+  · exact certificate5_30_0
+  · exact certificate5_30_1
+  · exact certificate5_31_0
+  · exact certificate5_31_1
+  · exact certificate5_32_0
+  · exact certificate5_32_1
+  · exact certificate5_33_0
+  · exact certificate5_33_1
+  · exact certificate5_34_0
+  · exact certificate5_34_1
+  · exact certificate5_35_0
+  · exact certificate5_35_1
+
+theorem bucket8 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
+    Certified 8 j b := by
+  interval_cases j <;> cases b
+  · exact certificate8_0_0
+  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
+  · exact certificate8_1_0
+  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
+  · exact certificate8_2_0
+  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
+  · exact certificate8_3_0
+  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
+  · exact certificate8_4_0
+  · exact certificate8_4_1
+  · exact certificate8_5_0
+  · exact certificate8_5_1
+  · exact certificate8_6_0
+  · exact certificate8_6_1
+  · exact certificate8_7_0
+  · exact certificate8_7_1
+  · exact certificate8_8_0
+  · exact certificate8_8_1
+  · exact certificate8_9_0
+  · exact certificate8_9_1
+  · exact certificate8_10_0
+  · exact certificate8_10_1
+  · exact certificate8_11_0
+  · exact certificate8_11_1
+  · exact certificate8_12_0
+  · exact certificate8_12_1
+  · exact certificate8_13_0
+  · exact certificate8_13_1
+  · exact certificate8_14_0
+  · exact certificate8_14_1
+  · exact certificate8_15_0
+  · exact certificate8_15_1
+  · exact certificate8_16_0
+  · exact certificate8_16_1
+  · exact certificate8_17_0
+  · exact certificate8_17_1
+  · exact certificate8_18_0
+  · exact certificate8_18_1
+  · exact certificate8_19_0
+  · exact certificate8_19_1
+  · exact certificate8_20_0
+  · exact certificate8_20_1
+  · exact certificate8_21_0
+  · exact certificate8_21_1
+  · exact certificate8_22_0
+  · exact certificate8_22_1
+  · exact certificate8_23_0
+  · exact certificate8_23_1
+  · exact certificate8_24_0
+  · exact certificate8_24_1
+  · exact certificate8_25_0
+  · exact certificate8_25_1
+  · exact certificate8_26_0
+  · exact certificate8_26_1
+  · exact certificate8_27_0
+  · exact certificate8_27_1
+  · exact certificate8_28_0
+  · exact certificate8_28_1
+  · exact certificate8_29_0
+  · exact certificate8_29_1
+  · exact certificate8_30_0
+  · exact certificate8_30_1
+  · exact certificate8_31_0
+  · exact certificate8_31_1
+  · exact certificate8_32_0
+  · exact certificate8_32_1
+  · exact certificate8_33_0
+  · exact certificate8_33_1
+  · exact certificate8_34_0
+  · exact certificate8_34_1
+  · exact certificate8_35_0
+  · exact certificate8_35_1
+
+theorem bucket13 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
+    Certified 13 j b := by
+  interval_cases j <;> cases b
+  · exact certificate13_0_0
+  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
+  · exact certificate13_1_0
+  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
+  · exact certificate13_2_0
+  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
+  · exact certificate13_3_0
+  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
+  · exact certificate13_4_0
+  · exact certificate13_4_1
+  · exact certificate13_5_0
+  · exact certificate13_5_1
+  · exact certificate13_6_0
+  · exact certificate13_6_1
+  · exact certificate13_7_0
+  · exact certificate13_7_1
+  · exact certificate13_8_0
+  · exact certificate13_8_1
+  · exact certificate13_9_0
+  · exact certificate13_9_1
+  · exact certificate13_10_0
+  · exact certificate13_10_1
+  · exact certificate13_11_0
+  · exact certificate13_11_1
+  · exact certificate13_12_0
+  · exact certificate13_12_1
+  · exact certificate13_13_0
+  · exact certificate13_13_1
+  · exact certificate13_14_0
+  · exact certificate13_14_1
+  · exact certificate13_15_0
+  · exact certificate13_15_1
+  · exact certificate13_16_0
+  · exact certificate13_16_1
+  · exact certificate13_17_0
+  · exact certificate13_17_1
+  · exact certificate13_18_0
+  · exact certificate13_18_1
+  · exact certificate13_19_0
+  · exact certificate13_19_1
+  · exact certificate13_20_0
+  · exact certificate13_20_1
+  · exact certificate13_21_0
+  · exact certificate13_21_1
+  · exact certificate13_22_0
+  · exact certificate13_22_1
+  · exact certificate13_23_0
+  · exact certificate13_23_1
+  · exact certificate13_24_0
+  · exact certificate13_24_1
+  · exact certificate13_25_0
+  · exact certificate13_25_1
+  · exact certificate13_26_0
+  · exact certificate13_26_1
+  · exact certificate13_27_0
+  · exact certificate13_27_1
+  · exact certificate13_28_0
+  · exact certificate13_28_1
+  · exact certificate13_29_0
+  · exact certificate13_29_1
+  · exact certificate13_30_0
+  · exact certificate13_30_1
+  · exact certificate13_31_0
+  · exact certificate13_31_1
+  · exact certificate13_32_0
+  · exact certificate13_32_1
+  · exact certificate13_33_0
+  · exact certificate13_33_1
+  · exact certificate13_34_0
+  · exact certificate13_34_1
+  · exact certificate13_35_0
+  · exact certificate13_35_1
+
+theorem bucket20 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
+    Certified 20 j b := by
+  interval_cases j <;> cases b
+  · exact certificate20_0_0
+  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
+  · exact certificate20_1_0
+  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
+  · exact certificate20_2_0
+  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
+  · exact certificate20_3_0
+  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
+  · exact certificate20_4_0
+  · exact certificate20_4_1
+  · exact certificate20_5_0
+  · exact certificate20_5_1
+  · exact certificate20_6_0
+  · exact certificate20_6_1
+  · exact certificate20_7_0
+  · exact certificate20_7_1
+  · exact certificate20_8_0
+  · exact certificate20_8_1
+  · exact certificate20_9_0
+  · exact certificate20_9_1
+  · exact certificate20_10_0
+  · exact certificate20_10_1
+  · exact certificate20_11_0
+  · exact certificate20_11_1
+  · exact certificate20_12_0
+  · exact certificate20_12_1
+  · exact certificate20_13_0
+  · exact certificate20_13_1
+  · exact certificate20_14_0
+  · exact certificate20_14_1
+  · exact certificate20_15_0
+  · exact certificate20_15_1
+  · exact certificate20_16_0
+  · exact certificate20_16_1
+  · exact certificate20_17_0
+  · exact certificate20_17_1
+  · exact certificate20_18_0
+  · exact certificate20_18_1
+  · exact certificate20_19_0
+  · exact certificate20_19_1
+  · exact certificate20_20_0
+  · exact certificate20_20_1
+  · exact certificate20_21_0
+  · exact certificate20_21_1
+  · exact certificate20_22_0
+  · exact certificate20_22_1
+  · exact certificate20_23_0
+  · exact certificate20_23_1
+  · exact certificate20_24_0
+  · exact certificate20_24_1
+  · exact certificate20_25_0
+  · exact certificate20_25_1
+  · exact certificate20_26_0
+  · exact certificate20_26_1
+  · exact certificate20_27_0
+  · exact certificate20_27_1
+  · exact certificate20_28_0
+  · exact certificate20_28_1
+  · exact certificate20_29_0
+  · exact certificate20_29_1
+  · exact certificate20_30_0
+  · exact certificate20_30_1
+  · exact certificate20_31_0
+  · exact certificate20_31_1
+  · exact certificate20_32_0
+  · exact certificate20_32_1
+  · exact certificate20_33_0
+  · exact certificate20_33_1
+  · exact certificate20_34_0
+  · exact certificate20_34_1
+  · exact certificate20_35_0
+  · exact certificate20_35_1
+
+theorem bucket33 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
+    Certified 33 j b := by
+  interval_cases j <;> cases b
+  · exact certificate33_0_0
+  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
+  · exact certificate33_1_0
+  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
+  · exact certificate33_2_0
+  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
+  · exact certificate33_3_0
+  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
+  · exact certificate33_4_0
+  · exact certificate33_4_1
+  · exact certificate33_5_0
+  · exact certificate33_5_1
+  · exact certificate33_6_0
+  · exact certificate33_6_1
+  · exact certificate33_7_0
+  · exact certificate33_7_1
+  · exact certificate33_8_0
+  · exact certificate33_8_1
+  · exact certificate33_9_0
+  · exact certificate33_9_1
+  · exact certificate33_10_0
+  · exact certificate33_10_1
+  · exact certificate33_11_0
+  · exact certificate33_11_1
+  · exact certificate33_12_0
+  · exact certificate33_12_1
+  · exact certificate33_13_0
+  · exact certificate33_13_1
+  · exact certificate33_14_0
+  · exact certificate33_14_1
+  · exact certificate33_15_0
+  · exact certificate33_15_1
+  · exact certificate33_16_0
+  · exact certificate33_16_1
+  · exact certificate33_17_0
+  · exact certificate33_17_1
+  · exact certificate33_18_0
+  · exact certificate33_18_1
+  · exact certificate33_19_0
+  · exact certificate33_19_1
+  · exact certificate33_20_0
+  · exact certificate33_20_1
+  · exact certificate33_21_0
+  · exact certificate33_21_1
+  · exact certificate33_22_0
+  · exact certificate33_22_1
+  · exact certificate33_23_0
+  · exact certificate33_23_1
+  · exact certificate33_24_0
+  · exact certificate33_24_1
+  · exact certificate33_25_0
+  · exact certificate33_25_1
+  · exact certificate33_26_0
+  · exact certificate33_26_1
+  · exact certificate33_27_0
+  · exact certificate33_27_1
+  · exact certificate33_28_0
+  · exact certificate33_28_1
+  · exact certificate33_29_0
+  · exact certificate33_29_1
+  · exact certificate33_30_0
+  · exact certificate33_30_1
+  · exact certificate33_31_0
+  · exact certificate33_31_1
+  · exact certificate33_32_0
+  · exact certificate33_32_1
+  · exact certificate33_33_0
+  · exact certificate33_33_1
+  · exact certificate33_34_0
+  · exact certificate33_34_1
+  · exact certificate33_35_0
+  · exact certificate33_35_1
+
+theorem all (e : ℕ) (he : e ∈ MiddleBand.endpoints false (fourth 1 29))
+    (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
+    Certified e j b := by
+  have h : e ∈ ({1,2,3,4,5,8,13,20,33} : Finset ℕ) :=
+    (show MiddleBand.endpoints false (fourth 1 29) = ({1,2,3,4,5,8,13,20,33} : Finset ℕ)
+      by decide +kernel) ▸ he
+  simp only [mem_insert,mem_singleton] at h
+  rcases h with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact bucket1 j hj b hb
+  · exact bucket2 j hj b hb
+  · exact bucket3 j hj b hb
+  · exact bucket4 j hj b hb
+  · exact bucket5 j hj b hb
+  · exact bucket8 j hj b hb
+  · exact bucket13 j hj b hb
+  · exact bucket20 j hj b hb
+  · exact bucket33 j hj b hb
+
+def price (e j : ℕ) (b : Bool) := (rates e j b).tariff
+
+theorem budget_bound (e : ℕ) (he : e ∈ MiddleBand.endpoints false (fourth 1 29))
+    (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
+    (Clipped.row ((price e j b).rates 1) (price e j b).initial 1 29 e j hj).directedCost
+      1 29 e ≤ Compact.amount 1 29 (budget j) e j b := by
+  have cert := all e he j hj b hb
+  have scale : Compact.denom 1 29 = 2^345 := by
+    unfold Compact.denom Event.width
+    norm_num
+  rw [Compact.amount,scale]
+  exact Clipped.price_bound _ j e hj cert.1 _ cert.2
+
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Recorded
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Recorded
+open Finset FirstCover SweepMatrix Contacts
+open FirstCover.UnionLaw FirstCover.Refresh Contacts.Sieve.Large
+open _root_.Short2755.Primary.RootGame.Alias29.Paths
+open Uniform2752InteriorBandTariff
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 16000
+
+theorem quoted {z u d : ℕ} {K : Consts} (vz : Wave.valid 29 z)
+    (book : Wave.Cyclic.Book 29 z u d) (hu : 0 < K.weight)
+    {J : Finset ℕ} (R : FirstCover.Rate) (valid : ∀ j ∈ J, j < 36)
+    (complete : ∀ j ∈ J, ∀ s, s < 36 → j < s →
+      Sieve.Later.Words.complete K 29 ((Wave.coverage 29 z u d).getD s 0) = true)
+    (physical : ∀ e ∈ MiddleBand.endpoints false (fourth 1 29), ∀ j ∈ J,
+      ∀ b, FirstCover.supported 1 j b →
+        (Concrete.spec (price e j b) (firstPlan 29 (R e j b)) K z u d).physicalCap 1 e j b)
+    (items : List Compact.Item) (eq : ∀ j ∈ J, budget j = items) :
+    FirstCover.Quoted 1 29 J R (Compact.amount 1 29 items) := by
+  refine Concrete.clipped_quote vz book hu R _ price valid complete physical ?_
+  intro e he j hj b hb
+  have h := budget_bound e he j (valid j hj) b hb
+  rw [eq j hj] at h
+  exact h
+
+theorem early_quote {z u d : ℕ} {K : Consts} (vz : Wave.valid 29 z)
+    (book : Wave.Cyclic.Book 29 z u d) (hu : 0 < K.weight) (R : FirstCover.Rate)
+    (complete : ∀ j ∈ range 26, ∀ s, s < 36 → j < s →
+      Sieve.Later.Words.complete K 29 ((Wave.coverage 29 z u d).getD s 0) = true)
+    (physical : ∀ e ∈ MiddleBand.endpoints false (fourth 1 29), ∀ j ∈ range 26,
+      ∀ b, FirstCover.supported 1 j b →
+        (Concrete.spec (price e j b) (firstPlan 29 (R e j b)) K z u d).physicalCap 1 e j b) :
+    FirstCover.Quoted 1 29 (range 26) R (Compact.amount 1 29 Compact.early) :=
+  quoted vz book hu R (fun _ hj => (mem_range.mp hj).trans (by decide)) complete physical _
+    fun _ hj => if_pos (mem_range.mp hj)
+
+theorem middle_quote {z u d : ℕ} {K : Consts} (vz : Wave.valid 29 z)
+    (book : Wave.Cyclic.Book 29 z u d) (hu : 0 < K.weight) (R : FirstCover.Rate)
+    (complete : ∀ j ∈ Ico 26 36, ∀ s, s < 36 → j < s →
+      Sieve.Later.Words.complete K 29 ((Wave.coverage 29 z u d).getD s 0) = true)
+    (physical : ∀ e ∈ MiddleBand.endpoints false (fourth 1 29), ∀ j ∈ Ico 26 36,
+      ∀ b, FirstCover.supported 1 j b →
+        (Concrete.spec (price e j b) (firstPlan 29 (R e j b)) K z u d).physicalCap 1 e j b) :
+    FirstCover.Quoted 1 29 (Ico 26 36) R (Compact.amount 1 29 Compact.middle) :=
+  quoted vz book hu R (fun _ hj => (mem_Ico.mp hj).2) complete physical _
+    fun _ hj => if_neg (not_lt.mpr (mem_Ico.mp hj).1)
+
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Recorded
