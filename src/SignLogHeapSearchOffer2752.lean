@@ -18,7 +18,7 @@ The deterministic lower search as an offer-loop search (`Offers.Search`, consume
 * `query_blocks`, `trail_blocks`: every search request is one block, so `B` is the trail length.
 * `quiet_span`: a quiet run of `k ≤ 1` steps is a span with no blocks and at most `4 k` cycles.
 * `Ready l I s b o`: a root seek of a heap `H` with `Shape`, `Links`, the tree word at `0xb2008`,
-  a positive credit, `2 F(H) + 2 ≤ b` and `potential H + 62 (slots s + 1) + 12·320 + 2627 ≤ o`.
+  a positive credit, `2 F(H) ≤ b` and `potential H + 62 (slots s + 1) + 12·320 + 2627 ≤ o`.
 * `search`: `FramedRuns l I h → Offers.Search h p l (Ready l I)`.
 
 Budgets: blocks by `trace_le` (a root end uses at most `2 F − 2 F'`), cycles by `cost_le`
@@ -136,7 +136,7 @@ theorem quiet_span {s t : MachineState} {k : ℕ}
 /-- A root seek ready for the offer loop. -/
 def Ready (l : Layer) (I : Inputs) (s : MachineState) (b o : ℕ) : Prop :=
   ∃ H, AtSeek l I H s ∧ Shape l H none ∧ Links l H ∧ H.active = 1 ∧
-    s.getMem 0xb2008 = I.tree ∧ 0 < slots s ∧ 2 * freeSlots l H + 2 ≤ b ∧
+    s.getMem 0xb2008 = I.tree ∧ 0 < slots s ∧ 2 * freeSlots l H ≤ b ∧
     potential l H + 62 * (slots s + 1) + (12 * 320 + 2616) ≤ o
 
 theorem real0 {H : Heap} {s : MachineState} (a : AtSeek l I H s) (sh : Shape l H none) :
@@ -156,7 +156,7 @@ theorem search (fr : FramedRuns l I h) : Search h p l (Ready l I) := by
   obtain ⟨n,t,d,stop,live,out,⟨w0,w8,w10,pres,pd,span⟩,dle⟩ := fr H s at0 sh
   set c : Config := ⟨H,.seek,ledger0⟩
   have r0 := real0 (h := h) at0 sh
-  obtain ⟨TB0,_⟩ := trace_le (books_true l) (fun _ _ r => r) r0 live stop
+  obtain ⟨TB0,TL⟩ := trace_le (books_true l) (fun _ _ r => r) r0 live stop
   have CB := cost_le (books_true l) (fun _ _ r => r) r0 one live stop
   have LK := links_reach (books_true l) (fun _ _ r => r) r0 lk live n le_rfl
   rw [trail_blocks] at span
@@ -186,7 +186,8 @@ theorem search (fr : FramedRuns l I h) : Search h p l (Ready l I) := by
   have slots_eq := tr.slots_eq
   refine ⟨u,(trail l I h c n).length,d + cq,b - (trail l I h c n).length,o - (d + cq),
     whole.weaken (by omega) (by omega) (by omega),?_,?_,tr,?_,stopU,?_⟩
-  · have := TB; split_ifs at this <;> omega
+  · have : (trail l I h c n).length ≤ 2 * freeSlots l H := TL
+    omega
   · have pc0 : potential l e.H ≥ 0 := Nat.zero_le _
     split_ifs at CB <;> omega
   · unfold pad; rw [umem,pd]
