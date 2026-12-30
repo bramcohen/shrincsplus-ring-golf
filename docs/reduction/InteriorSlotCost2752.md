@@ -570,3 +570,28 @@ Test both explicit tables and the same bandTables expression
 at every slot. Set a hard memory limit at the same threshold
 as the earlier probes. If needed split at multiples of four
 slots to preserve the within-block reuse.
+
+The combined check passed at 3.80 s for supplied tables, 4.66 s
+for computed tables, peak 1664464 KiB. Both closed tests used
+only propext. For computed tables this avoids the separate
+table equality and the table literal. Finish may still consume
+bandTables I sel directly by finishT_eq.
+
+### Unrolled digit windows
+
+To avoid recursion in the common column scans, use a fixed
+group of eight successive digit operations starting at an
+arbitrary index j, with an arbitrary initial maximum m. Each
+step is a primitive shift, remainder and maximum by truncated
+subtraction. Expanding the defining recurrence eight times
+identifies the new maximum with highest z w (j+8) when m is
+highest z w j. Begin at j = 0 and process one or eight windows.
+First truncate z modulo 2^(nw). When n ≤ N and N is 8 or 64,
+the first n digits are unchanged and the following N−n digits
+are zero. To see this, use division of a remainder by 2^(iw)
+with i < n, then reduce modulo 2^w, which divides 2^((n−i)w).
+When i ≥ n the truncated number is already below 2^(iw).
+This includes w = 0. Maxima of zero and a natural leave the
+natural unchanged. Handle n = 1 by direct remainder and n > 64
+by the original fold. Compare with the guarded packed variant
+which required a spare bit test and scalar fallback.
