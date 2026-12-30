@@ -1,0 +1,111 @@
+import SignLogHT3JoinRun2752
+
+/-!
+What the frame-5 cut keeps from the walk entry `r`, in `TopBatch.read` form
+(docs/reduction/SignLogHT3WalkReturnPlan2752.md, "Frame-5 handoff and the closing budget").
+
+* `CutOff f j d` : the frame-word offsets the walk never changes, with USED and STOP for `j ≤ f`.
+* `JAt.word` : at those offsets `read t = read r`.
+* `JAt.count`, `JAt.stepRead`, `JAt.curRead`, `JAt.lowStep`, `JAt.curAddr` : the counts and the
+  STEP/CUR words of the frames below the cut.
+* `JAt.completeRead` : the COMPLETE word of a finished frame.
+-/
+set_option autoImplicit false
+
+namespace Alias29.U2752.SignerLog.HT3Walk
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+
+variable {b pcv : Word} {r q t : MachineState} {M : Nat → Nat} {f : Nat}
+variable {c st : Nat → Nat} {cur : Nat → Word}
+
+def CutOff (f j d : Nat) : Prop :=
+  d = 0 ∨ (d = 8 ∧ 2 ≤ j) ∨ (d = 12 ∧ j < 412) ∨ d = 16 ∨ (d = 20 ∧ 2 ≤ j) ∨
+    (d = 48 ∧ 2 ≤ j) ∨ ((d = 52 ∨ d = 56) ∧ 2 ≤ j ∧ j ≤ f)
+
+theorem lo_keep (h : JAt b r M pcv f c st cur q t) {j : Nat} (j1 : 1 ≤ j) (hj : j < 824) (d : Nat)
+    (hd : d < 64) (h8 : d % 8 = 0) (h0 : d ≠ 0) (h24 : d ≠ 24) :
+    lo32 t (HT3Walk.frame j + BitVec.ofNat 64 d) = lo32 q (HT3Walk.frame j + BitVec.ofNat 64 d) ∧
+      hi32 t (HT3Walk.frame j + BitVec.ofNat 64 d) = hi32 q (HT3Walk.frame j + BitVec.ofNat 64 d) := by
+  have m := h.heap.static h.shape j1 hj d hd h8 h0 h24
+  unfold lo32 hi32; rw [m]; exact ⟨rfl, rfl⟩
+
+theorem JAt.word (h : JAt b r M pcv f c st cur q t) (sr : Shape r M) (outs : Outs r) {j d : Nat}
+    (j1 : 1 ≤ j) (hj : j < 824) (hd : CutOff f j d) :
+    TopBatch.read t ((HT3Walk.frame j).toNat + d) = TopBatch.read r ((HT3Walk.frame j).toNat + d) := by
+  have os : outStart q j = outStart r j := by
+    unfold outStart; rw [h.start j j1 hj]
+  rcases hd with rfl | ⟨rfl, j2⟩ | ⟨rfl, jt⟩ | rfl | ⟨rfl, j2⟩ | ⟨rfl, j2⟩ | ⟨e, j2, jf⟩
+  · rw [Nat.add_zero, read_start t hj, read_start r hj, h.heap.start j j1 hj, h.start j j1 hj]
+  · rw [read_frame t hj 8 (by decide), read_frame r hj 8 (by decide), word_lo t _ 8 rfl rfl,
+      word_lo r _ 8 rfl rfl, (lo_keep h j1 hj 8 (by decide) rfl (by decide) (by decide)).1]
+    have a : (lo32 q (HT3Walk.frame j + BitVec.ofNat 64 8)).toNat = listStart q j + 32 * cap j :=
+      h.shape.limit j j2 hj
+    have b' : (lo32 r (HT3Walk.frame j + BitVec.ofNat 64 8)).toNat = listStart r j + 32 * cap j :=
+      sr.limit j j2 hj
+    rw [a, b', h.start j j1 hj]
+  · rw [read_frame t hj 12 (by decide), read_frame r hj 12 (by decide), word_hi t _ 12 8 rfl rfl,
+      word_hi r _ 12 8 rfl rfl, (lo_keep h j1 hj 8 (by decide) rfl (by decide) (by decide)).2]
+    have a : hi32 q (HT3Walk.frame j + BitVec.ofNat 64 8) = _ := (h.shape.modulus j j1 jt).2
+    have b' : hi32 r (HT3Walk.frame j + BitVec.ofNat 64 8) = _ := (sr.modulus j j1 jt).2
+    rw [a, b']
+  · rw [read_frame t hj 16 (by decide), read_frame r hj 16 (by decide), word_lo t _ 16 rfl rfl,
+      word_lo r _ 16 rfl rfl, (lo_keep h j1 hj 16 (by decide) rfl (by decide) (by decide)).1]
+    have a : lo32 q (HT3Walk.frame j + BitVec.ofNat 64 16) = _ := h.shape.left j j1 hj
+    have b' : lo32 r (HT3Walk.frame j + BitVec.ofNat 64 16) = _ := sr.left j j1 hj
+    rw [a, b']
+  · rw [read_frame t hj 20 (by decide), read_frame r hj 20 (by decide), word_hi t _ 20 16 rfl rfl,
+      word_hi r _ 20 16 rfl rfl, (lo_keep h j1 hj 16 (by decide) rfl (by decide) (by decide)).2]
+    have a : hi32 q (HT3Walk.frame j + BitVec.ofNat 64 16) = _ := h.shape.parent j j2 hj
+    have b' : hi32 r (HT3Walk.frame j + BitVec.ofNat 64 16) = _ := sr.parent j j2 hj
+    rw [a, b']
+  · rw [h.mem.outW j j2 hj, outs.out j j2 hj, os]
+  · rcases e with rfl | rfl
+    · rw [(h.mem.fresh j j2 jf).1, outs.used j j2 hj, os]
+    · rw [(h.mem.fresh j j2 jf).2, outs.stop j j2 hj, os]
+
+theorem JAt.count (h : JAt b r M pcv f c st cur q t) {j : Nat} (j2 : 2 ≤ j) (jf : j ≤ f)
+    (hj : j < 824) :
+    TopBatch.read t ((HT3Walk.frame j).toNat + 4) = listStart r j + 32 * c j ∧ c j ≤ cap j := by
+  rw [read_end t hj, h.heap.finish j j2 jf hj, h.start j (by omega) hj]
+  exact ⟨rfl, h.heap.bound j j2 jf hj⟩
+
+theorem JAt.stepRead (h : JAt b r M pcv f c st cur q t) {j : Nat} (j1 : 1 ≤ j) (jf : j ≤ f)
+    (hj : j < 412) : TopBatch.read t ((HT3Walk.frame j).toNat + 24) = st j % 2^64 := by
+  rw [read_frame t (by omega) 24 (by decide), h.heap.step j j1 jf hj, BitVec.toNat_ofNat]
+
+theorem JAt.curRead (h : JAt b r M pcv f c st cur q t) {j : Nat} (j1 : 1 ≤ j) (jf : j ≤ f)
+    (hj : j < 412) : TopBatch.read t ((HT3Walk.frame j).toNat + 28) = (cur j).toNat := by
+  rw [read_frame t (by omega) 28 (by decide), h.heap.cursor j j1 jf hj]
+
+theorem JAt.lowStep (h : JAt b r M pcv f c st cur q t) {j : Nat} (j2 : 2 ≤ j) (jf : j < f) :
+    st j + (if cur j = 0 then 0 else 1) ≤ 2 * cap (2 * j) := h.low j j2 jf
+
+/-- A saved cursor below the cut is an aligned record address. -/
+theorem JAt.curAddr (h : JAt b r M pcv f c st cur q t) {j : Nat} (j2 : 2 ≤ j) (jf : j < f)
+    (hy : cur j ≠ 0) :
+    0x2060 ≤ (cur j).toNat ∧ (cur j).toNat % 8 = 0 ∧ (cur j).toNat ≤ 2^24 := by
+  have hf := h.hi
+  obtain ⟨_, i, _, _, i3, e⟩ := h.curOk j j2 (by omega) hy
+  have o2 : 2 ≤ otherChild j (st j) := by unfold otherChild; omega
+  have o3 : otherChild j (st j) < 824 := by unfold otherChild; omega
+  have lo := h.shape.listLo _ o2 o3
+  have al := h.shape.listAlign _ o2 o3
+  have tp := h.top _ o2 o3
+  have bd : c (otherChild j (st j)) ≤ cap (otherChild j (st j)) := by
+    by_cases ob : otherChild j (st j) ≤ f
+    · exact h.heap.bound _ o2 ob o3
+    · exact h.mem.bound _ (by omega) o3
+  rw [← h.start _ (by omega) o3] at e
+  omega
+
+theorem JAt.completeRead (h : JAt b r M pcv f c st cur q t) {j : Nat} (fj : f < j) (hj : j < 824) :
+    TopBatch.read t ((HT3Walk.frame j).toNat + 44) = listStart r j + 32 * c j ∧ c j ≤ cap j := by
+  rw [(h.mem.done j fj hj).complete, h.start j (by omega) hj]
+  exact ⟨rfl, h.mem.bound j fj hj⟩
+
+#print axioms JAt.word
+#print axioms JAt.curAddr
+
+end Alias29.U2752.SignerLog.HT3Walk
