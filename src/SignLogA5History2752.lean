@@ -1,3 +1,4 @@
+import SignLogA5Slots2752
 import LeafRetainedReveal
 import SignLogIndexedBootPaths2752
 import SignLogIndexedReports2752
@@ -82,6 +83,7 @@ def currentBank : Layer → MachineState → Prop
   | .ht0 => nextBank .ht1
 
 structure Launch (x : Paid) (d w : MachineState) : Prop where
+  siblings : PathWire.TopSiblings x.p d
   bank : TopBank w
   decode : Steps image x.t 310 424 d
   hit : AttachedEntry x.entry x.h x.old d x.n x.k x.a x.p
@@ -119,7 +121,8 @@ def handedStep (x : Paid) (d : MachineState) (l : Layer)
   readTarget z = y ∧ HasCounts z ∧
   ∃ stage : PathWire.Stage x.p (lower l) s z,
     stage.last = u ∧ Handed l stage ∧
-    sourceBounds x.p l stage.first stage.pairs ∧ TopBank z ∧ nextBank l z
+    sourceBounds x.p l stage.first stage.pairs ∧
+    PathWire.LowerSiblings x.p (lower l) stage.pairs stage.first ∧ TopBank z ∧ nextBank l z
 
 def priorTo (x : Paid) (d w : MachineState) : Layer → MachineState → Prop
   | .ht2, s => s = w
@@ -157,6 +160,7 @@ theorem history :
         (revealSteps .ht0 + advanceCost .ht0) ∧
       LowerFrame u z ∧ Attached.Route.Ring retryExtra x.old d x.p x.n x.k z ∧
       readTarget z = y ∧ HasCounts z ∧ TopBank z ∧ nextBank .ht0 z ∧
+      PathWire.Stored (PathWire.profile x.p) z ∧
       ∃ pr : PathWire.Prior x.p d z,
         pr.call2 = w ∧ pr.ring = z ∧ HeadTrail pr ∧ HeadTrail.Inputs pr ∧
         ∀ l, ∀ j, j < Attached.count l →
@@ -165,12 +169,14 @@ theorem history :
   intro x d w launch y u ready
   obtain ⟨s0,z,prev,finalStep⟩ := ready
   obtain ⟨y2,u2,s1,y1,u1,two,one⟩ := prev
-  obtain ⟨_,_,_,_,_,_,_,a2,_,h2,b2,_,_⟩ := two
-  obtain ⟨_,_,_,_,_,_,_,a1,_,h1,b1,_,_⟩ := one
-  obtain ⟨_,_,pre,fr,ring,target,tab,a0,_,h0,b0,top,bank⟩ := finalStep
+  obtain ⟨_,_,_,_,_,_,_,a2,_,h2,b2,slots2,_,_⟩ := two
+  obtain ⟨_,_,_,_,_,_,_,a1,_,h1,b1,slots1,_,_⟩ := one
+  obtain ⟨_,_,pre,fr,ring,target,tab,a0,_,h0,b0,slots0,top,bank⟩ := finalStep
   let pr : PathWire.Prior x.p d z :=
     ⟨w,s1,s0,z,launch.table,launch.top,launch.frame,a2,a1,a0,fun _ _ _ => rfl⟩
-  refine ⟨z,pre,fr,ring,target,tab,top,bank,pr,rfl,rfl,⟨h2,h1,h0,fun _ _ => rfl⟩,?_,?_⟩
+  have initial := PathWire.topPrefix launch.table launch.top launch.siblings
+  have saved := a0.store (a1.store (a2.store initial slots2) slots1) slots0
+  refine ⟨z,pre,fr,ring,target,tab,top,bank,saved,pr,rfl,rfl,⟨h2,h1,h0,fun _ _ => rfl⟩,?_,?_⟩
   · refine ⟨launch.blank,launch.other,?_,?_⟩
     · apply HeadTrail.four
       · exact b0.1

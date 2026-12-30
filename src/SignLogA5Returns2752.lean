@@ -42,7 +42,8 @@ def Aligned (x : Paid) (l : Layer) (y : ℕ) (t : MachineState) (qs : List Query
   (t.getReg .x10 = 1 ∧ ∃ b c a f,
     Selected x.h x.v l y (baseAt x.p l) (baseAt x.p l) b a qs ∧
     Selected x.h x.v l y (chosenAt x.p l) x.p c f qs ∧ SameCells l x.p c t f ∧ nextBank l t ∧
-    ∃ pairs, Picked x.p l pairs t ∧ sourceBounds x.p l t pairs)
+    ∃ pairs, Picked x.p l pairs t ∧ sourceBounds x.p l t pairs ∧
+      PathWire.LowerSiblings x.p (Attached.lower l) pairs t)
 
 theorem productOfReturns (entry : Entry x d w l y u s)
     (path : Prefix image x.h (stop l) s t i)
