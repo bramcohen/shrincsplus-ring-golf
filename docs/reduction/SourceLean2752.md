@@ -649,3 +649,5 @@ digit calculation, 2.977 seconds including startup and 400654336 bytes
 sampled peak. This measurement excludes generating the actual fees.
 
 [SourceWidePanel2752](../../src/SourceWidePanel2752.lean) uses one common reverse degree for the entire weighted rear sum.
+
+[SourceSpanDigit2752](../../src/SourceSpanDigit2752.lean) factors the fee and rear scans and extracts the full weighted cell sum using one division and one remainder.
