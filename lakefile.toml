@@ -2478,6 +2478,7 @@ globs = [
   "HT3LaunchSecondLeftKeep",
   "HT3LaunchSecondLiveKeep",
   "HT3LaunchSecondLoaded2752",
+  "HT3LaunchSecondLoadedState",
   "HT3LaunchSecondPair2752",
   "HT3LaunchSecondTable2752",
   "HT3LaunchSeekingHeader521",
