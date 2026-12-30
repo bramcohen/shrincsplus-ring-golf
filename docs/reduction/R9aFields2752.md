@@ -296,3 +296,6 @@ by OwnerFinish.input at 1 and 4 through 47, where expected and
 replacement both miss. Thus equality of the isolated typed returns
 gives equality of all low saved slots. This use of common requests is
 local to the owner segment and excludes the initial salt request.
+
+ReaderFieldsIsolated2752 uses arrived_of_prefix and stored_output to
+perform the glued comparison with one explicit terminal witness.
