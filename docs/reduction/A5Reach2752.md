@@ -175,3 +175,31 @@ lifted invariant, so the search proof is independent of the physical
 callback costs. It leaves the search steps, preservation on resume
 and selected records for the local invariant, plus SelectedCheck for
 semantic acceptance.
+
+## Block potential on the physical heap
+
+Assign weight 2 to each internal record slot, 51 to each tip record
+slot. This allows two blocks per record plus the 49-block menu
+allowance at tips. It is an accounting rule, not a claim that every
+tip transformation has already been connected to a menu trace.
+
+For height h put N = h.count. Sum w(j) (capacity(s,j) - c(j)) for
+1 ≤ j < 2N, where capacity is (limitAt - beginAt)/32 and w(j) is
+2 for j < N, 51 otherwise. Use the A5 Live.Reserve.total convention.
+An Update preserves every capacity by capKeep. At an append with
+room, available says c(j)+1 ≤ capacity(s,j), so bump consumes exactly
+w(j) by totalChange. An unchanged count vector preserves the sum even
+if the cursor moved.
+
+For a fresh installation, the rows starting at i = 1,2,4,...,N
+have width i, with common capacity z from LogRows.caps. By FitsRows
+either 2i ≤ N or i = N, so w is constant on that whole row. Sum
+i (w(i) z) and recurse at 2i. The three installed totals are 592776,
+542472 and 788936, respectively. The equality of capacities between
+allocation and the actual first seek follows at offsets 0 and 8 by
+the installed prior frame. For the ordinary rank pair the installation
+with itself in LogRows.alike to get zero cursors, then apply vacant
+and initialRank. The rank plus 40 per slot starts at most 430570489,
+leaving 31359940 of the seek cycle allowance for cycle corrections.
+The rank bounds instructions. Charging this same number of cycles
+without checking the instruction costs would be invalid.
