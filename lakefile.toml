@@ -4319,6 +4319,7 @@ globs = [
   "ReaderPhysicalRank2752",
   "ReaderPhysicalLive2752",
   "ReaderPhysicalHit2752",
+  "ReaderPhysicalAvailable2752",
   "ReaderPhysicalFills2752",
   "ReaderPhysicalLocal2752",
   "ReaderPhysicalReplay2752",
