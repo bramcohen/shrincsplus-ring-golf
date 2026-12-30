@@ -517,3 +517,6 @@ cell, word or panel sign equalities left to the caller.
 
 ReaderInstalledSalt2752 identifies the low-half salt query and
 recovers its decoded message and installed start on the full gate.
+
+ReaderInstalledPanel2752 builds the ticket-only signing menu, panel,
+all scan-cell equalities and the resulting InstalledAt instance.
