@@ -8,6 +8,10 @@ See R9aWriter2752.md. -/
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open _root_.Alias29.Contest
+open _root_.Alias29.U2752.SignerLog (sub layout_ok size_lt_limit)
+open _root_.Alias29.U2752.Issued.SplitSalt (ask)
+open Uniform2752.Loop (Loaded nonce nonce_index baseOf)
+open Short2755.Primary.RootGame.Alias29.External (Game config)
 open _root_.Alias29.U2752.LogCap (tailEntry Ready)
 open _root_.Alias29.U2752.SignerLog.CapIssue (Arrived)
 open _root_.Alias29.U2752.SignerLog.CapIssue.Writer
@@ -34,8 +38,43 @@ structure PanelData {K : Type} (w : Trial K) where
   H : DigTab
   panel : Panel size K
   room : 2^25 ≤ d.T
+  line : ∀ m (i : ℕ), d.line (r m) i = baseOf (tailEntry w.sk m) w.h + (i : SaltWire.Salt)
   sign : ∀ es m v, w.p.sign es m v =
     panel.payload (es.map (record (opening d r H))) m v (opening d r H m)
+
+namespace PanelData
+variable {K : Type} {w : Trial K}
+
+def installed (g : Game _root_.Alias29.Digest.Answer) (r : Starts) (H : DigTab)
+    (panel : Panel size K) {n : ℕ} (tape : Tp n)
+    (starts : ∀ m, r m = baseOf (tailEntry w.sk m) w.h)
+    (service : (panel.schemaAt H (opening (config g) r H)).service tape = w.p) :
+    PanelData w where
+  d := config g
+  r := r
+  H := H
+  panel := panel
+  room := by change 2^25 ≤ (2^26 : ℕ); decide
+  line := fun m i => congrArg (fun a : SaltWire.Salt => a + (i : SaltWire.Salt)) (starts m)
+  sign := by
+    intro es m v
+    exact congrArg (fun p : Service size (K × Coord) => p.sign es m v) service.symm
+
+theorem frame (b : PanelData w) (m : Message) (i : ℕ) (hi : i < 2^25) :
+    ask m (b.d.line (b.r m) i) = SaltWire.index (tailEntry w.sk m) w.h i := by
+  have loaded : Loaded (tailEntry w.sk m) m :=
+    (_root_.Alias29.Images.StartupGuard.initial_inputs sub w.sk m rfl rfl
+      layout_ok size_lt_limit).message
+  let n := 2^25 - 1 - i
+  have hn : n < 2^25 := by unfold n; omega
+  have q := nonce_index loaded (by decide : 2^25 ≤ 2^64) w.h n hn
+  rw [nonce,show 2^25 - 1 - n = i by unfold n; omega,
+    show 2^25 - (n+1) = i by unfold n; omega] at q
+  rw [b.line]
+  exact q
+
+#print axioms frame
+end PanelData
 
 namespace Trial
 variable {K : Type} (w : Trial K) (b : PanelData w)
@@ -59,8 +98,6 @@ def Prepared : Prop :=
     ∃ a : Plan, a.mark = mark ∧
       (∀ i, a.word i = w.h (SaltWire.index (tailEntry w.sk m) w.h i)) ∧
       (∀ i < 2^25, b.H (b.d.line (b.r m) i,m) = a.scan.cell i) ∧
-      (∀ i < 2^25, a.word i = w.h
-        (_root_.Alias29.U2752.Issued.SplitSalt.ask m (b.d.line (b.r m) i))) ∧
       (∀ i < 2^25, ∀ p, Uniform2752.Digest.pick a.mark (a.word i) = some p →
         w.kept (w.readPlace a i) → a.retained p = true) ∧
       Payments (tailEntry w.sk m) tree T w.h a (w.Offered b es m rel a)
@@ -71,7 +108,7 @@ theorem reply (boot : _root_.Alias29.U2752.SignFloor.BootGoal)
     (kept : w.kept (w.place m z)) :
     w.p.sign es m (currentView w.p w.x es m rel) = some z := by
   obtain ⟨T,tree,mark,s,run,halt,buf,arr,ready⟩ := from_result boot out
-  obtain ⟨a,rfl,words,cells,frames,live,payments⟩ := prep T tree mark s run halt arr ready
+  obtain ⟨a,rfl,words,cells,live,payments⟩ := prep T tree mark s run halt arr ready
   obtain ⟨i,j,fs,p,act,past,sel,s₀,y,k,r,f,atY,fields⟩ :=
     from_start run halt words payments arr ready
   have hi : i < 2^25 := by have := act.2; omega
@@ -80,7 +117,7 @@ theorem reply (boot : _root_.Alias29.U2752.SignFloor.BootGoal)
   have on : a.retained p = true := by
     apply live i hi p (selectPhys_some sel).1
     unfold place at kept
-    rw [salt,← frames i hi] at kept
+    rw [salt,b.frame m i hi,← words i] at kept
     exact kept
   have win := past.winner sel on b.d b.r b.H m (hi.trans_le b.room)
     (fun j hj => cells j (hj.trans_lt hi))
