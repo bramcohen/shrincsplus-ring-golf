@@ -462,3 +462,55 @@ predicate from the retained visit on the actual successfully issued key.
 
 ReaderInstalledActive2752 supplies panelOfActive, priorOfRows and
 splitOfRows, with visits demanded only at successful active signs.
+
+## Resolve the signing payload, salt starts and scan cells
+
+Replace the free signing payload by one computed from a fixed game g,
+a top mark μ, retained places A, ticket rows r, a full salt word per
+message s, and ordinary background h. For each salt-message pair
+(u,m) let y = h (msg u m) and define
+
+    digest μ A h (u,m) :=
+      (pick μ y).bind fun p => if held A p then some y.toFin else none
+
+and starts s m := SaltWire.start (s m). The signing function ignores
+the history and returns the packed row at the opening of m in
+config g, starts s and this digest table, or none on an absent
+opening or absent row. Use this as the payload field of the Menu.
+The argument of the ticket lookup retains the salt and answer, so
+one panel serves all signatures.
+
+First establish the exact wire identities for the actual sign entry.
+
+    theorem saltWire (sk : SecretKey) (m : Message) :
+        let q := SaltWire.seed (tailEntry sk m)
+        Salt q ∧ Gen sk q ∧ saltPayload q = m
+
+Use StartupGuard.initial_inputs to identify the low two key words
+and all four message words. block_toNat gives the sum
+2 + 2^64 (sk mod 2^128) + 2^192 m. The two short words and tag fit
+below bit 192. This gives the salt form, Gen by candA and the message
+by division and reduction modulo 2^256. Apply installed_salt followed
+by fullGate_genuine. If these sign-entry packets lie in D, Keeps
+transfers the same equality to the trial hash, proving
+
+    ∀ m, starts s m = baseOf (tailEntry w.sk m) w.h.
+
+For an OnDraw trial whose common layer has this signing function,
+its service sign projection at any view is definitionally the
+payload of TicketRow.panel rows base applied to the opening.
+This and the starts equality build PanelData w, with room 2^25
+by the length 2^26 of config and line by congruence under addition.
+
+For the resulting panel b, set μ = mark pair, A = w.kept. Then
+
+    ∀ i < 2^25, b.H (b.d.line (b.r m) i,m) =
+      (pick (mark pair) (answer (tailEntry w.sk m) w.h i)).bind fun p =>
+        if held w.kept p then some (answer (tailEntry w.sk m) w.h i).toFin else none.
+
+Indeed the ordinary answer at that message packet equals the
+destination answer by message_eq. PanelData.frame turns the latter
+into the actual indexed lookup. Substitute it in both positions
+of digest. Thus InstalledAt requires only height, token, top, boot
+and a successful visit witness for each kept place, with no line,
+cell, word or panel sign equalities left to the caller.
