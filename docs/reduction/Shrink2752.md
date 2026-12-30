@@ -2186,3 +2186,23 @@ in the two largest modules, 3 and 7.
 All 14,308 prices matched in the two pilots. The standalone decoder returned [11,10,10,12] on a short signed example. The two deployments and shared 505 bytes save 144,647 of 321,228 bytes. The two isolated audits compare every original vector. All 78 theorem reports are pending.
 
 Two identical runs for 3 7 1 2 0 6 5 4 recovered all 34,945 prices and matched the source inventory. Manifest SHA256 `2ed4642925f643b67ebaef7b96c5899d818964571be60e03508a5ccd03af1f2a`. Redirect the eight numbered Alias29Cost module names to Alias29Diff. All public names remain. Net 358,014 saved from 785,942 including 505 shared bytes. The remaining 53 theorem reports are pending.
+
+## Gather cells at the index boundary
+
+GatherIndex0 through GatherIndex5 consume only packetXYZ and
+packetXYZ_ok, once per pair (e,l) with e+l≤6 at each of six
+parameter choices. There are 168 such pairs with multiplicity.
+The original split pool files and their two forwarding modules
+are all internal to this boundary. Preserve one row module for
+each of the 42 shelf choices.
+
+For given u b e l materialize a tuple of four triples from
+PairLite.get at tags 0,1,2. Order the triples by (false,false),
+(false,true), (true,false), (true,true). Select by i then o
+and feed the three fields to trio. Case analysis on i,o leaves
+the original agrees comparison on each branch. Use decide +kernel
+to check it for the actual data produced. The pilot bridge
+compares each new packet with its old one for every tag, since
+trio returns the third field for all tags beyond 1. Keep each
+public packetXYZ_ok statement. No assumption about tags beyond
+2 in get is needed. Pilot shelves 50 and 40.
