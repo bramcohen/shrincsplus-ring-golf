@@ -812,3 +812,5 @@ Partitioning recursively by any prefix hash preserves the same value
 by partition_eq and append_eq, including hash collisions. This is a
 saving in digit and column counts. Larger pooled radices may offset
 it, so timing is required before choosing it as the default.
+
+[SourceBlockDigit2752](../../src/SourceBlockDigit2752.lean) proves pooled_eq at every digit for weighted batches, with no state validity hypotheses.
