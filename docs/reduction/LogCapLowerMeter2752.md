@@ -438,3 +438,21 @@ uses frame stride 64 and needs no assumption about record
 contents. The preserved HASH port registers and nonroot test
 give readiness for the matched pair without assuming it at
 the end of the scan.
+
+After END the six unchanged instructions beginning at seek
+word 18 return to the parent, select the sibling by toggling
+address bit 6, reload STEP and its parity, and start at the
+first sibling slot. Use the installed window and frame spans.
+At the first leaf the sibling is cut + 1 and its list is
+empty. The return reaches word 24 with STEP zero and a zero
+width scan, so the advancing branch is forced.
+
+The deep scan can mark the new entry and one old twin, both
+inside [START,END+32). At any other address except the active
+frame's END doubleword, use the scan relation and the pending
+store frame in sequence. Include the HASH scratch range only
+in the statement going all the way back before HASH. This
+preserves both independent banks, the other frame words and
+the mutable caller data. The low START half of the active
+frame is unchanged, the high half advances exactly 32, and
+x26 either stays unchanged or becomes one.
