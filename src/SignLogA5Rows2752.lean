@@ -1,4 +1,4 @@
-import SignLogA5RingSerial2752
+import SignLogA5RingRange2752
 import SignLogA5Stamp2752
 import SignLogRingTwinDescend2752
 
@@ -397,11 +397,12 @@ private structure TracedFinished (h : Hash) (d j : ℕ) (s t u v : MachineState)
   common : Common u v
   keep : Retain s t u v
   ready : ReadyPair d j u v
+  bounded : RowInput d (j+1) s → RowResult s u (j+1)
   hit : ∀ a, Selected d (j+1) s a → Agree u v a
 
 private theorem rowTrace (h : Hash) (l : Start d (j+1) s) (r : Start d (j+1) t)
     (x : s.pc = pc 63) (y : t.pc = pc 63) (eq : Common s t)
-    (ready : ReadyPair d (j+1) s t) (hj : j < 45) :
+    (ready : ReadyPair d (j+1) s t) (hj : j < 45) (low : 1 ≤ j) :
     ∃ u v, TracedFinished h d j s t u v := by
   obtain ⟨p,k,a,ka,px,pl,pm,pt⟩ := setup_exact x l hj
   obtain ⟨q,o,c,oc,qy,qr,qm,qt⟩ := setup_exact y r hj
@@ -423,10 +424,13 @@ private theorem rowTrace (h : Hash) (l : Start d (j+1) s) (r : Start d (j+1) t)
     (fun a _ => congrFun mf a)
   have last : Retain u v e f := kept me mf
   refine ⟨e,f,left.weaken (one_row (width_max _ _) ka),right.weaken (one_row (width_max _ _) oc),
-    pe,pf,re,rf,fl,fr,eq.move fl fr,((kept pm qm).trans body.keep).trans last,?_,?_⟩
+    pe,pf,re,rf,fl,fr,eq.move fl fr,((kept pm qm).trans body.keep).trans last,?_,?_,?_⟩
   · intro _
     exact ⟨(swap_radix pv fv).trans ((body.radix (width_pos _ _)).trans (swap_radix pu eu).symm),
       body.data.move last (buffer_ok _) (width_max _ _)⟩
+  · intro input
+    exact rowBounds input (by omega) hj pt pm me (swap_radix pu eu)
+      (body.bounded (input.setup pt))
   · rintro z ⟨i,hi,m,hm,hit⟩
     have matchAt : Hit p (initial i (j+1)) m z := by
       rw [Hit,pt.want,pt.guard,pl.path]
@@ -447,6 +451,7 @@ private structure TracedDescended (h : Hash) (d k : ℕ) (s t u v : MachineState
   common : Common u v
   keep : Retain s t u v
   data : BufferEq (w (buffer 2)) (width d 2) u v
+  bounded : RowInput d (k+1) s → RangeResult s u k
   hit : ∀ j, 2 ≤ j → j ≤ k+1 → ∀ a, Selected d j s a → Agree u v a
 
 private theorem descendTrace (h : Hash) (k : ℕ) (hk : k ≤ 44) (l : Start d (k+1) s) (r : Start d (k+1) t)
@@ -458,20 +463,24 @@ private theorem descendTrace (h : Hash) (k : ℕ) (hk : k ≤ 44) (l : Start d (
   | zero =>
     rw [if_neg (by decide)] at x y
     exact ⟨s,t,Stamped.refl h s,Stamped.refl h t,x,y,l,r,fun _ _ => rfl,fun _ _ => rfl,
-      eq,fun _ _ e => e,(ready (by decide)).2,fun j hj lt => False.elim (by omega)⟩
+      eq,fun _ _ e => e,(ready (by decide)).2,(fun _ => rangeZero s),fun j hj lt => False.elim (by omega)⟩
   | succ k ih =>
     rw [if_pos (by omega)] at x y
-    obtain ⟨u,v,first⟩ := rowTrace h l r x y eq ready (by omega)
+    obtain ⟨u,v,first⟩ := rowTrace h l r x y eq ready (by omega) (by omega)
     obtain ⟨p,q,last⟩ := ih (by omega) first.l first.r first.pc first.other first.common first.ready
     have left := first.left.trans last.left
     have right := first.right.trans last.right
     rw [first.frame.blocks_eq k (by omega)] at left right
     refine ⟨p,q,?_,?_,last.pc,last.other,last.l,last.r,first.frame.trans last.frame,
-      first.frame'.trans last.frame',last.common,first.keep.trans last.keep,last.data,?_⟩
+      first.frame'.trans last.frame',last.common,first.keep.trans last.keep,last.data,?_,?_⟩
     · rw [blocks]
       exact left.weaken (by unfold allowance;omega)
     · rw [blocks]
       exact right.weaken (by unfold allowance;omega)
+    · intro input
+      have row := first.bounded input
+      exact rangeSucc hk row (last.bounded
+        ⟨input.ok.move first.frame,input.last.move first.frame,fun _ => row.radix⟩)
     · intro j hj le z sel
       by_cases top : j = k+1+1
       · subst j
@@ -485,10 +494,11 @@ theorem descendStamped (h : Hash) (k : ℕ) (hk : k ≤ 44)
     (eq : Common s t) (ready : ReadyPair d (k+1) s t) :
     ∃ u v, Descended h d k s t u v ∧
       Stamped h s u (blocks s d k) (allowance k (blocks s d k)) ∧
-      Stamped h t v (blocks s d k) (allowance k (blocks s d k)) := by
+      Stamped h t v (blocks s d k) (allowance k (blocks s d k)) ∧
+      (RowInput d (k+1) s → RangeResult s u k) := by
   obtain ⟨u,v,both⟩ := descendTrace h k hk l r x y eq ready
   exact ⟨u,v,⟨both.left.bill,both.right.bill,both.pc,both.other,both.l,both.r,
-    both.frame,both.frame',both.common,both.keep,both.data,both.hit⟩,both.left,both.right⟩
+    both.frame,both.frame',both.common,both.keep,both.data,both.hit⟩,both.left,both.right,both.bounded⟩
 
 #print axioms descendStamped
 end Alias29.U2752.Signer.Scan.RingRows.Twin

@@ -1,3 +1,4 @@
+import SignHeadTransfer
 import SignLogA5Seek2752
 import SignLogRingPaidSearch2752
 
@@ -8,7 +9,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open Alias29.U2752.Signer.Scan
 open Alias29.Contest.SaltWire (Salt)
 open Uniform2752.Digest (Place)
-open Stores.RingMeta (SameInputs SameRows)
+open Stores.RingMeta (SameInputs SameRows digitAt)
 open Attached.Route (Ring height FixedHead)
 open RingRows.Twin (Legal Agree)
 open RowWindow (Charge)
@@ -30,6 +31,7 @@ structure TracedSearch (h : Hash) (p : Place) (a : BitVec 256) (sa : Salt)
   frame : LowerFrame s u
   high : highFrame s u
   modelHigh : highFrame t v
+  fields : ∀ k, RingFields k u
   trace : ∃ j, good h ownerStop (.leaf p) t v j ∧ j ≤ 33688579
 
 section
@@ -37,17 +39,18 @@ variable {s t u v old dec entry : MachineState} {n k d : ℕ} {sa : Salt} {p : P
 
 theorem tracedSearch (ring : Ring retryExtra old dec p n k s) (primed : Primed p a sa t)
     (eq : SameInputs s t) (base : OfferBase s t) (guard : t.getByte 5166 = s.getByte 5166)
-    (legal : Legal (height p).value.toNat s) (salt : SaltWords sa s)
+    (legal : Legal (height p).value.toNat s) (digit : (s.getByte (digitAt 45)).toNat ≤ 13)
+    (salt : SaltWords sa s)
     (seed : Seeded entry old) (other : Seeded entry t) (h : Hash) :
     ∃ u v, TracedSearch h p a sa s t u v := by
   have lo : 4 ≤ (height p).value.toNat := by cases height p <;> decide
   have hi : (height p).value.toNat ≤ 6 := by cases height p <;> decide
   have low : Seeded entry s :=
     fun x hx => (ring.extra x (.inl (.inr (.inl hx)))).trans (seed x hx)
-  obtain ⟨x,y,run,extra,modelExtra,trace⟩ := RingRows.Twin.clearTraced (d := (height p).value.toNat) (s := s) (t := t) h (RingRows.ringPosition ring)
+  obtain ⟨x,y,run,extra,modelExtra,fields,trace⟩ := RingRows.Twin.clearTraced (d := (height p).value.toNat) (s := s) (t := t) h (RingRows.ringPosition ring)
     ⟨ring.pc,ring.base,congrArg BitVec.toNat ring.height,ring.parameters.caps⟩
     ⟨primed.pc,primed.stack,congrArg BitVec.toNat primed.height,primed.parameters.caps⟩
-    lo hi eq guard low other legal
+    lo hi eq guard low other legal digit
   obtain ⟨u,lu,fu,ku,ex,_⟩ := seekQuiet (d := height p) h ring.parameters run.l
   obtain ⟨v,rv,fv,kv,mex,j,dry,jl⟩ := seekQuiet (d := height p) h primed.parameters run.r
   obtain ⟨_,_,data⟩ := run.copied
@@ -58,10 +61,14 @@ theorem tracedSearch (ring : Ring retryExtra old dec p n k s) (primed : Primed p
   have price := RingRows.LogCharge.price_bound lo hi
   obtain ⟨i,tr,il⟩ := trace
   have post : good h ownerStop (.leaf p) y v j := ⟨dry.1,[],dry.2,by simp⟩
+  have keptFields (k : Fin 4) : RingFields k u := by
+    intro m hm
+    rw [ku.inputs.triple m (by omega)]
+    exact fields k m hm
   refine ⟨u,v,⟨run.left.trans lu,run.right.trans rv,fu,fv,?_,base.seek fu.ready fv.ready,
     primed.seek fv.ready fv.storage,fix.move ku.inputs kv.inputs,labels.move hi ku kv⟩,
     seekFrame fu full,fun q hq => full q (.inr (.inr hq)),
-    fun q hq => (modelExtra.trans mex) q (.inr (.inr hq)),_,
+    fun q hq => (modelExtra.trans mex) q (.inr (.inr hq)),keptFields,_,
     goodTrans _ _ _ _ _ _ _ _ tr post,by omega⟩
   intro i hi j hj
   rw [fv.ready.records i hi,fu.ready.records i hi,eq.byte_eq i hi j hj]
@@ -92,8 +99,15 @@ theorem paidTraced {sk : SecretKey} {m : Message}
     owner_seed top.seed sa a p (readTarget s)
   have same : SameInputs s (z.setPC 0x69cc) :=
     ⟨eq.packedPos,eq.bitsWord,eq.row,eq.height,eq.caps,eq.digits⟩
+  have digit : (s.getByte (digitAt 45)).toNat ≤ 13 := by
+    let v := evalWithAnswerFn h (startup sk m)
+    have before : FieldConstants (pay v sa a p) :=
+      ((FieldConstants.initial (sk,m)).keep high).keep fun q hq => pay_above v sa a p q (by omega)
+    rw [← eq.digits 45 (by decide),MachineState.getByte,ownerStart,
+      install_low _ _ _ _ _ (by decide)]
+    exact RingDigits.decoder45 rfl before
   exact ⟨jump,tracedSearch ring primed same (base_of_ring ring eq pick rfl) guard
-    legal salt live.carry.seed (fun q hq => other q hq) h⟩
+    legal digit salt live.carry.seed (fun q hq => other q hq) h⟩
 
 #print axioms tracedSearch
 #print axioms paidTraced
