@@ -13,23 +13,31 @@ set_option maxHeartbeats 1500000
 def threeWords (w : Nat → BitVec 64) (a : Nat) :=
   (w (3*a)).toNat + 2^64 * (w (3*a+1)).toNat + 2^128 * (w (3*a+2)).toNat
 
+theorem limb_div (x : BitVec 64) (y : Nat) :
+    (x.toNat + 2^64*y)/2^64 = y := by
+  rw [Nat.add_mul_div_left _ _ (by decide),Nat.div_eq_of_lt x.isLt,Nat.zero_add]
+
+theorem limb_mod (x : BitVec 64) (y : Nat) :
+    (x.toNat + 2^64*y)%2^64 = x.toNat := by
+  rw [Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt x.isLt]
+
 theorem words_inverse (w : Nat → BitVec 64) (b : Nat) :
     w b = BitVec.ofNat 64 (threeWords w (b / 3) / 2^(64*(b%3))) := by
   generalize h : b / 3 = a
+  have z : threeWords w a = (w (3*a)).toNat +
+       2^64*((w (3*a+1)).toNat + 2^64*(w (3*a+2)).toNat) := by
+    rw [Nat.mul_add (2^64),← Nat.add_assoc,← Nat.mul_assoc (2^64)]
+    rfl
+  apply BitVec.eq_of_toNat_eq
+  rw [BitVec.toNat_ofNat,z]
   have r : b % 3 = 0 ∨ b % 3 = 1 ∨ b % 3 = 2 := by omega
-  rcases r with e|e|e
-  · rw [e,show b = 3*a by omega]
-    apply BitVec.eq_of_toNat_eq
-    rw [BitVec.toNat_ofNat,threeWords]
-    omega
-  · rw [e,show b = 3*a+1 by omega]
-    apply BitVec.eq_of_toNat_eq
-    rw [BitVec.toNat_ofNat,threeWords]
-    omega
-  · rw [e,show b = 3*a+2 by omega]
-    apply BitVec.eq_of_toNat_eq
-    rw [BitVec.toNat_ofNat,threeWords]
-    omega
+  have pos := (Nat.div_add_mod b 3).symm
+  rw [h] at pos
+  rcases r with e|e|e <;> rw [e] at pos
+  · rw [e,show b = 3*a from pos,Nat.mul_zero,Nat.pow_zero,Nat.div_one,limb_mod]
+  · rw [e,pos,Nat.mul_one,limb_div,limb_mod]
+  · rw [e,pos,show (2:Nat)^(64*2) = 2^64*2^64 by rfl,
+       ← Nat.div_div_eq_div_mul,limb_div,limb_div,Nat.mod_eq_of_lt (w _).isLt]
 
 theorem words_tagged {d : Nat} (t : Tri d) (j : Fin (leaves d)) (a : Fin 3) :
     threeWords (taggedWord t j.val) a.val = (t j a).val := by
@@ -59,6 +67,8 @@ theorem word_of_triple {d : ℕ} (t : Tri d) (j : Fin (leaves d)) (w : ℕ → B
   rw [words_inverse w b,tag]
   exact (words_inverse (taggedWord t j.val) b).symm
 
+#print axioms limb_div
+#print axioms limb_mod
 #print axioms words_inverse
 #print axioms words_tagged
 #print axioms word_of_triple
