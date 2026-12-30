@@ -497,3 +497,8 @@ history expansion, impossible-site suppression or the cutoff.
 the reduced state, terminal address and description trace. It proves
 the cardinality and supplies the exit-mark implication.
 [HistoryPayment](../../src/Uniform2752InteriorHistoryPayment.lean) turns full payment into marked payment.
+
+[HistoryFresh](../../src/Uniform2752InteriorHistoryFresh.lean) states
+FreshBound and proves the supported rational comparison by subtracting
+the excluded interval, with a separate unsupported case.
+[HistoryProgram](../../src/Uniform2752InteriorHistoryProgram.lean) specializes physical_program to the reduced state.
