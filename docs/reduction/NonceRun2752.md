@@ -191,3 +191,41 @@ membership. In the failure case apply induction on the identical
 history extension and add one to the index. This proves a common
 Fin 15 payment slot for signPayments. It requires no assertion about
 the outcome at p or about success on the second completion.
+
+## LaunchInputs for the real public sessions
+
+Let w be the clear witness and v the destination trial at the same
+seed and compiled tree. Require the two hashes to be the extensions
+of the paired PM tables and take their deleted tuple from that fibre.
+Choose a real sign at stop, with w.Agree stop, stop < w.N, and p in
+signPayments for its message. For earlier real signs the physical
+read obligation is that their queryList contains no deleted query.
+This is needed for internal sign reads only. For public reads require
+the quarter layout and genuine zeros on the witness schema, together
+with absence of first-operand releases before stop.
+
+Use the session projection of the two real walks as path. Release bits
+need not agree across copies. The boolean selects w or v. The initial
+sessions agree by the shared raw tree. The predicate deleted is
+deletedAt on the witness service. At each step strictly before stop,
+prefix_agree identifies the witness real session with that Run session.
+The done case does nothing. For an ask, a deleted query would give
+deletedAt at this very index, so Fibre.off gives the same answer.
+For a sign apply covered to its actual earlier queryList with Fibre.off.
+In both cases the same answer gives the same continuation and event.
+
+Define the destination relation Stamp on ordinal pairs and places
+by existence of a real sign with that first ordinal, whose message
+has that place at the second ordinal in signPayments. Two witnesses
+have the same time by signBefore, then the same message by injection
+of Raw.sign, then the same place by equality of list lookups. Thus
+atCall can use classical choice on this relation restricted to the
+marked subtype, returning none when the relation has no witness.
+
+Use the real issue count on w for the first ordinal and commonSlot
+for the second. At stop, session equality gives the same sign and
+the same prior issue count on v. The common slot proves Stamp and
+hence payment. This establishes LaunchInputs using schemaFirst and
+the witness Clear. The construction does not require that v itself
+be usable, Clear or terminal. The resulting real sign and ordinal
+identities on v also supply node and number for trialInputs.
