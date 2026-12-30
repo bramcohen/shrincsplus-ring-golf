@@ -1,3 +1,4 @@
+import Uniform2752RetainedRankPacking
 import Uniform2752LargeFirstShiftCost
 import Uniform2752RetainedSheet
 
@@ -1023,3 +1024,216 @@ theorem middle_bound {R : FirstCover.Rate}
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Compact
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Clipped
+open Finset FirstCover SweepMatrix Contacts Batch MiddleBand
+open _root_.Alias29.Digest (Ticket)
+open _root_.Short2755.Primary.RootGame.Alias29.Paths
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 12000
+
+def limit (z : Fin 11) := if z.val = 0 then 19 else 13
+
+def fits (t : FirstCover.Timeline) :=
+  ∀ z : Fin 11, (t.state z.succ).1.val < limit z
+
+theorem fits_record {q : ℕ} (k : Fin 3) (a : Bucket q) (r : Ticket) (j : ℕ)
+    (ok : allowed (MiddleBand.physical k q) a r) : fits (tapeRecord k a r j) := by
+  intro z
+  change boundaryCount k a r z.succ % 34 < limit z
+  rw [Nat.mod_eq_of_lt (boundary_limit k a r ok _),boundary_end]
+  unfold following limit
+  split
+  · exact lt_of_not_ge fun h => ok (.inr (.inl h))
+  · exact lt_of_not_ge fun h => ok (.inr (.inr (.inl ⟨_,h⟩)))
+
+theorem fixed_zero {q : ℕ} (P : FirstCover.Plan q) (k : Fin 3) (e j : ℕ)
+    (b : Bool) (t : FirstCover.Timeline) (bad : ¬ fits t) :
+    FirstCover.fixedValue P k e j b t = 0 := by
+  have none (a : Bucket q) (r : Ticket) :
+      ¬ ((prefixOK k j a r ∧ MiddleBand.atPeak k false (fourth k q) e a r) ∧
+        tapeRecord k a r j = t) := by
+    rintro ⟨⟨_,h⟩,eq⟩
+    exact bad (eq ▸ fits_record k a r j h.1)
+  simp only [FirstCover.fixedValue,none,if_false,avg,sum_const_zero,zero_div]
+
+def clip (z : Fin 11) (x : Entry) : Entry where
+  pay i h m := if h.1.val < limit z then x.pay i h m else 0
+  pos i h m := by split <;> first | exact x.pos .. | exact le_rfl
+
+def inputs (A : FirstCover.Inputs) : FirstCover.Inputs :=
+  {A with x := fun z => clip z (A.x z), y := fun z => clip z (A.y z)}
+
+theorem change (A : FirstCover.Inputs) (j : ℕ) (z : Fin 11) :
+    (inputs A).changeAt j z = clip z (A.changeAt j z) := by
+  unfold FirstCover.Inputs.changeAt
+  split
+  · simp [clip,emptyEntry]
+  · rfl
+
+theorem cut (z : Fin 11) (x : Entry) (k : Fin 3) (p e : ℕ) (b : Bool)
+    (i h : FirstState) (m : Fin 15) :
+    (clip z x).cut k z p e b i h m =
+      if h.1.val < limit z then x.cut k z p e b i h m else 0 := by
+  by_cases ok : h.1.val < limit z <;> simp [Entry.cut,clip,ok]
+
+theorem path (A : FirstCover.Inputs) (k : Fin 3) (q j p e : ℕ) (t : FirstCover.Timeline) :
+    pathBill k q ((inputs A).pieces k j p e) true
+      (fun i => A.guard (decide (4 ≤ i.2.val)) i.1) A.normal t =
+      if fits t then pathBill k q (A.pieces k j p e) true
+        (fun i => A.guard (decide (4 ≤ i.2.val)) i.1) A.normal t else 0 := by
+  let B := A.pieces k j p e
+  let L := (inputs A).pieces k j p e
+  let x := plainAt B t.state t.arrivals
+  let y := FirstCover.changeAt B t.state t.arrivals
+  let X := plainAt L t.state t.arrivals
+  let Y := FirstCover.changeAt L t.state t.arrivals
+  have px (z : Fin 11) : X z = if (t.state z.succ).1.val < limit z then x z else 0 :=
+    cut z (A.x z) k p e true _ _ _
+  have py (z : Fin 11) : Y z = if (t.state z.succ).1.val < limit z then y z else 0 := by
+    change ((inputs A).changeAt j z).cut k z p e true _ _ _ = _
+    rw [change,cut]
+    rfl
+  simp only [pathBill,history_product]
+  by_cases ok : fits t
+  · have ex : X = x := funext fun z => (px z).trans (if_pos (ok z))
+    have ey : Y = y := funext fun z => (py z).trans (if_pos (ok z))
+    unfold X L at ex
+    unfold Y L at ey
+    rw [if_pos ok,ex,ey]
+  · obtain ⟨z,hz⟩ := not_forall.mp ok
+    have x0 : X z = 0 := (px z).trans (if_neg hz)
+    have y0 : Y z = 0 := (py z).trans (if_neg hz)
+    have p0 : ∏ i, X i = 0 := prod_eq_zero (mem_univ z) x0
+    have s0 : specialSum X Y = 0 :=
+      sum_eq_zero fun i _ => prod_eq_zero (mem_univ z) (by simp [x0,y0])
+    unfold X L at p0
+    unfold X Y L at s0
+    rw [if_neg ok,p0,s0]
+    ring
+
+def row (r : FirstCover.Rates) (v : Front) (k : Fin 3) (q e j : ℕ) (hj : j < 36) :=
+  (inputs (r.inputs v j)).makeRow k j (past (fourth k q) e) e hj
+
+theorem contact {k : Fin 3} {q e j : ℕ} (P : FirstCover.Plan q) (b : Bool)
+    (he : e ∈ MiddleBand.endpoints false (fourth k q)) (hj : j < 36)
+    {r : FirstCover.Rates} {words : Fin 11 → List Rank.Letter}
+    (ok : ∀ z, Rank.realized (words z) (r.law z)) (v : Front)
+    (hg : ∀ d c, 0 ≤ r.guard d c)
+    (fixed : ∀ t, FirstCover.admissible k q e t →
+      FirstCover.fixedValue P k e j b t ≤ firstMass k q (t.state 0) *
+        scheduleBill r words v k q e j t) :
+    FirstCover.value P k e j b ≤ (row r v k q e j hj).cost k q e := by
+  refine built_contact P b he hj (inputs (r.inputs v j)) fun t ht => ?_
+  change _ ≤ pathBill k q ((inputs (r.inputs v j)).pieces k j (past (fourth k q) e) e)
+    true (fun i => (r.inputs v j).guard (decide (4 ≤ i.2.val)) i.1) (r.inputs v j).normal t
+  rw [path]
+  split
+  · refine (fixed t ht).trans ?_
+    unfold scheduleBill
+    rw [← factor_initial]
+    exact FirstCover.Rates.lower_history ok v k j (past (fourth k q) e) e (firstMass k q)
+      (firstMass_nonneg k q) hg t.state t.arrivals
+  · next bad => exact (fixed_zero P k e j b t bad).le
+
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Clipped
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Concrete
+open Finset FirstCover SweepMatrix Contacts
+open FirstCover.UnionLaw FirstCover.Refresh Contacts.Sieve.Large
+open _root_.Short2755.Primary.RootGame.Alias29.Paths
+open Uniform2752InteriorBandTariff
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 10000
+
+theorem clipped_quote {k : Fin 3} {q z u d : ℕ} {K : Consts}
+    (vz : Wave.valid q z) (book : Wave.Cyclic.Book q z u d) (hu : 0 < K.weight)
+    {J : Finset ℕ} (R : FirstCover.Rate) (limit : ℕ → ℕ → Bool → ℚ)
+    (price : ℕ → ℕ → Bool → Tariff) (valid : ∀ j ∈ J, j < 36)
+    (complete : ∀ j ∈ J, ∀ s, s < 36 → j < s →
+      Sieve.Later.Words.complete K q ((Wave.coverage q z u d).getD s 0) = true)
+    (physical : ∀ e ∈ MiddleBand.endpoints false (fourth k q), ∀ j ∈ J,
+      ∀ b, FirstCover.supported k j b →
+        (spec (price e j b) (firstPlan q (R e j b)) K z u d).physicalCap k e j b)
+    (budget : ∀ e ∈ MiddleBand.endpoints false (fourth k q), ∀ j, ∀ hj : j ∈ J,
+      ∀ b, FirstCover.supported k j b →
+        (Clipped.row ((price e j b).rates k) (price e j b).initial k q e j
+          (valid j hj)).directedCost k q e ≤ limit e j b) :
+    FirstCover.Quoted k q J R limit := by
+  intro e he j hj b hb
+  let p := price e j b
+  refine ⟨Clipped.row (p.rates k) p.initial k q e j (valid j hj),?_,budget e he j hj b hb⟩
+  exact Clipped.contact _ b he (valid j hj) (p.realized k) p.initial (p.guard0 k)
+    (fixed_bound p (firstPlan q (R e j b)) k e j b (valid j hj) vz book K hu
+      (complete j hj) (physical e he j hj b hb))
+
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Concrete
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Clipped
+open Finset FirstCover SweepMatrix FirstCover.Rank.Packed
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 20000
+
+theorem matrix_eq (z : Fin 11) (x : Entry) (p e : ℕ) (hp : p ≤ e) (up : Bool) :
+    matrix ((clip z x).layer 1 z p e) up = Raw.capRow z (if up then e else p) x := by
+  funext i h
+  rw [← Entry.layer_sum,Raw.capRow]
+  by_cases fit : h.1.val < limit z
+  · have fit' : h.1.val < toCount z := fit
+    rw [if_pos fit',sum_filter]
+    refine sum_congr rfl fun m _ => ?_
+    have mono : localCap 1 p z i h m → localCap 1 e z i h m :=
+      fun ok hz => (ok hz).trans hp
+    rw [cut,if_pos fit]
+    cases up
+    · by_cases ok : localCap 1 p z i h m
+      · simp [Entry.cut,ok,mono ok]
+      · simp [Entry.cut,ok]
+    · simp [Entry.cut]
+  · have fit' : ¬ h.1.val < toCount z := fit
+    simp [cut,fit,fit']
+
+def family (a : Raw) (j p e : ℕ) (z : Fin 11) :=
+  let A := inputs ((a.tariff.rates 1).inputs a.tariff.initial j)
+  (A.pieces 1 j p e z).block
+
+theorem represents (a : Raw) (j p e : ℕ) (hp : p ≤ e) (up : Bool) :
+    a.represents j up (if up then e else p) (family a j p e) := by
+  intro z
+  let r := a.tariff.rates 1
+  let v := a.tariff.initial
+  constructor
+  · exact matrix_eq z ((a.slots j z).ordinary j z) p e hp up
+  · change matrix (((inputs (r.inputs v j)).changeAt j z).layer 1 z p e) up = _
+    rw [change,matrix_eq z _ p e hp up]
+    funext i h
+    unfold Raw.capRow
+    split
+    · exact sum_congr rfl fun m _ => r.retained v j z i h m
+    · rfl
+
+theorem price_bound (a : Raw) (j e : ℕ) (hj : j < 36) (v : a.Valid)
+    (delta : ℕ) (ok : a.quote j true e ≤ delta +
+      if e = 1 then 0 else a.quote j false (past (fourth 1 29) e)) :
+    (row (a.tariff.rates 1) a.tariff.initial 1 29 e j hj).directedCost 1 29 e ≤
+      (delta : ℚ) / 2^345 := by
+  let p := past (fourth 1 29) e
+  have hp : p ≤ e := Finset.sup_le fun u hu => ((mem_filter.mp hu).2 : u < e).le
+  let A := inputs ((a.tariff.rates 1).inputs a.tariff.initial j)
+  refine a.bracket j v (by omega) e p (family a j p e) (represents a j p e hp true)
+    (represents a j p e hp false) (A.makeRow 1 j p e hj) ?_ rfl rfl delta ok
+  exact A.packed 1 j p e hj
+
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Clipped
