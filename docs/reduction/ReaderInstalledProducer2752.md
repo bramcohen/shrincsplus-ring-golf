@@ -1277,3 +1277,6 @@ and the input by §24, then apply the induction hypothesis. At the
 initial count 44 all three premises of Reached are empty. At count
 zero the result determines cell 0, cells 3 through 46 and the row-two
 buffer. This entails no statement about cells 1 or 2.
+
+ReaderInstalledReached2752 transcribes the induction as advanceLog and
+its full-length instance as reached. Queue verification pending.
