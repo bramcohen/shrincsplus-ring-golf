@@ -1124,3 +1124,42 @@ no equality of endpoints from unrelated existential runs is assumed.
 ReaderInstalledForwardLog2752 and ReaderInstalledForwardTrace2752
 transcribe the strengthened witness and descent. The original paired
 trace module remains unchanged. Queue verification pending.
+
+## 22. A prefix invariant for both stored coordinates
+
+```lean
+def firstNode (h : Hash) (s : MachineState) (j i n : ℕ) : Node :=
+  if s.getReg .x31 = 0 then
+    Unary.decode (h (pairQuery (s.getMem 4096) (w (initial i j+256*n))
+      (labelPair s j i).1 (labelPair s j i).2)) 131
+  else seedNode (h (Unary.query (s.getMem 4096) (w (initial i j) + w (256*35))
+    ⟨s.getMem 16,s.getMem 24,0⟩))
+
+structure ForwardData (h : Hash) (s t : MachineState) (j i n : ℕ) : Prop where
+  finalNode : labelAt t j i = closeAt h (s.getMem 4096) (w (initial i j))
+    (capRad s n n) n (firstNode h s j i n)
+  marked : ∀ m, m ≤ 46 → ∀ k, k ≤ n → target s j m (w (initial i j+256*k)) →
+    atWord t (cell m) = cutNode h (s.getMem 4096) (w (initial i j)) k n
+      (capRad s n n) (firstNode h s j i n)
+
+theorem ForwardLine.cells (line : ForwardLine h d j n s i t)
+    (hi : i ≤ 2049) (hj : j ≤ 45) (hn : n < 64)
+    (pad : s.getMem 4112 = 0) (cond : ColumnInput d j s) :
+    PrefixCells h d j n i s t ∧ ∀ c, c < i → ForwardData h s t j c n
+```
+
+On one column erase the extra fields to obtain ColumnWay. Identify the
+launch registers by ColumnStart.parent when x31 is zero, and actual
+when nonzero, using that enter preserves memory. The starting radix
+is 131 and 135 respectively. Frame preserves the header. The final
+buffer label therefore follows by saveRead and endValue. For a mark,
+use savedCell and cut after moving the target through Hold.
+
+Induct on the line, retaining PrefixCells via its existing step lemma.
+At the newest column the old prefix preserves both child labels by src,
+the secret words and header by frame, and x31 by guard. Hence both
+firstNode and capRad are unchanged. At an older column, preserve the
+buffer by ColumnWay.preserve. A second write to its marked slot would
+force equal serials by target.tag_unique, contradicting serial_ne under
+the stated bounds. The nonwrite part of ColumnWay.result now transports
+marked. No output equality is inverted.
