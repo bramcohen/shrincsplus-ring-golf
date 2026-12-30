@@ -1,3 +1,4 @@
+import SignLogA5Search2752
 import SignLogA5History2752
 import SignLogA5OwnerCuts2752
 import SignLogOwnerSearchPair2752
@@ -50,6 +51,11 @@ structure Front (x : Paid) (d w : MachineState) (y : ℕ) (u s a b : MachineStat
   salt : SaltWords x.r s
   jump : good x.h ownerStop (.leaf x.p) (model x y) ((model x y).setPC 0x69cc) 1
   pair : ComparedSearch x.h x.p x.a x.r s ((model x y).setPC 0x69cc) a b
+  lower : LowerFrame s a
+  bankAtSeek : TopBank a
+  choicesAtSeek : nextBank .ht0 a
+  permittedRun : ∃ j, good x.h ownerStop (.leaf x.p) ((model x y).setPC 0x69cc) b j ∧
+    j ≤ 33688579
   initial : InitialPair (height x.p) a b
   counts : countFrame s a
   left : ∃ i, Prefix image x.h ownerStop s a i ∧ i ≤ 33688579
@@ -67,18 +73,20 @@ theorem firstSeeks (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) :
     rw [fuel]
     obtain ⟨lo,hi⟩ := trail.salt.read launch.hit
     exact ⟨lo,hi,trail.blank launch.blank 0x70010 (by decide)⟩
-  have first := paid_search x.front x.scan x.paying launch.decode ring
+  have first := paidTraced x.front x.scan x.paying launch.decode ring
     (selectPhys_some x.selected).1 x.r salt
   dsimp only at first
   rw [target] at first
-  obtain ⟨_,a,b,run⟩ := first
+  obtain ⟨_,a,b,traced⟩ := first
+  have run := traced.pair
   have lo : 4 ≤ (height x.p).value.toNat := by cases height x.p <;> decide
   have hi : (height x.p).value.toNat ≤ 6 := by cases height x.p <;> decide
   have cost := RingRows.LogCharge.price_bound lo hi
   obtain ⟨i,left,il⟩ := run.left.prefixRun
   obtain ⟨j,right,jl⟩ := run.right.prefixRun
   refine ⟨s,a,b,pre,fr,tab,ring,target,top,bank,⟨pr,call,endAt,trail,inputs,marks⟩,
-    salt,goodJump _ _ _ rfl,run,run.initial,?_,⟨i,left,by omega⟩,j,right,by omega⟩
+    salt,goodJump _ _ _ rfl,run,traced.frame,traced.high.top top,
+    traced.high.next bank,traced.trace,run.initial,?_,⟨i,left,by omega⟩,j,right,by omega⟩
   intro q hq
   have := hq.bounds
   exact run.first.storage q (.inl (.inl (.inl (by omega))))
