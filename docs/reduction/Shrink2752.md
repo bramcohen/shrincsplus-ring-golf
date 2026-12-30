@@ -1778,3 +1778,5 @@ Use firstPlan and stageLe for Run17B10. At Run28B4 retain the previous
 Run28B5.below and Run28B5.bounded, and use trimLe at step 6. This yields
 the exact result under the new schedule without any assumption of
 equality to an old result.
+
+[ShrinkMaskAudit2752](../../src/ShrinkMaskAudit2752.lean) compares three-dimensional columns, including all defaults. The small standalone check reported [propext, Quot.sound] for both nine and total, with a 425,099,264 byte sampled peak. Queue validation pending.
