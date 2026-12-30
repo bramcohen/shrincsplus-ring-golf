@@ -64,3 +64,30 @@ the two applications using the singleton tree relation and
 the existing signing lemma. The generated key is needed only
 in the successful payment obligation. Keep this implication
 separate from the fixed segment cost certificate.
+
+## Linking to key generation
+
+Split on the same root search used in key generation. On a miss use the
+empty tree relation and the reached failure state. On a hit use the
+singleton relation of the returned tree and its mark. Substitute the key
+by pair_key and apply paid_rows at that very relation. This needs one
+case split and no enumeration. The frame proof only requires the boot
+step count plus 33 to fit CYCLE_LIMIT, independently of the estimate
+used to discharge that inequality.
+
+## Using the measured top search
+
+Use the observed heap walk on failure and the returned boot frame on
+success. This adds one map cancellation, one prefix composition and
+a numerical comparison of 7300652159 with the cycle limit. Neither
+branch requires a second search or the older, smaller price.
+
+If the search returns none, the map of scanFull.pair over fullPass
+returns none, so fullPass returned none. The status field then yields
+x10 equal to zero. Compose the seek and walk prefixes and prepend the
+four setup instructions as in top_miss. On success common_price and
+returned_of_price yield a particular returned tree. Project its boot
+frame and span, then use ready_of_frame. For that same tree specialize
+the counted supplies and decoded owner to each pair of scan counters.
+Pay.rows_with_decode gives exactly the rows used above. The output
+condition is only needed under that tree relation.
