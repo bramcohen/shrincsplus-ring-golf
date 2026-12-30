@@ -60,10 +60,12 @@ theorem one_exit (z : R) (a d : Fin 5) (I : Mask) :
       term below z a d I := by
   by_cases ad : a.val ≤ d.val
   · by_cases p : permitted I d
-    · simp only [pass_iff below z _ a d I ad,p,true_and,term,if_true,smul_ite,smul_zero]
-      rw [← sum_filter,sum_const,smul_smul,mul_comm _ (multiplicity a d)]
-      simp only [lower,nsmul_eq_mul,Polynomial.C_eq_natCast]
-    · simp [pass_iff below z _ a d I ad,p,term]
+    · simp only [fun y => pass_iff below z y a d I ad,p,true_and,term,if_true,nsmul_eq_mul,mul_ite,mul_zero]
+      rw [← sum_filter,sum_const]
+      rw [nsmul_eq_mul,Polynomial.C_eq_natCast]
+      simp only [lower,Nat.cast_mul,Nat.cast_id]
+      ring
+    · simp [fun y => pass_iff below z y a d I ad,p,term]
   · have e : multiplicity a d = 0 := by
       simp [multiplicity,show d.val ≠ 4 by omega,ad]
     simp [e,term]
