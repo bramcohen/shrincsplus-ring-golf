@@ -2184,3 +2184,5 @@ reconstructed list only. Check the whole vector lists independently
 in the two largest modules, 3 and 7.
 
 All 14,308 prices matched in the two pilots. The standalone decoder returned [11,10,10,12] on a short signed example. The two deployments and shared 505 bytes save 144,647 of 321,228 bytes. The two isolated audits compare every original vector. All 78 theorem reports are pending.
+
+Two identical runs for 3 7 1 2 0 6 5 4 recovered all 34,945 prices and matched the source inventory. Manifest SHA256 `2ed4642925f643b67ebaef7b96c5899d818964571be60e03508a5ccd03af1f2a`. Redirect the eight numbered Alias29Cost module names to Alias29Diff. All public names remain. Net 358,014 saved from 785,942 including 505 shared bytes. The remaining 53 theorem reports are pending.
