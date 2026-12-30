@@ -341,3 +341,32 @@ numerator and all its source transitions.
 [SourceFeeGrid2752](../../src/SourceFeeGrid2752.lean) proves the three rounded ticket bounds at the grouped shift while preserving the outer assignment divisor.
 
 [SourceFeePrices2752](../../src/SourceFeePrices2752.lean) proves Prices.Valid for rounded folded fees and bounds the installed commonPairRow by their price functional.
+
+### Exact integer contraction before polynomial packing
+
+For a feasible term set h=j+b, a=K−j, L=q−K−b−p. Require j≤K,
+c≤h, l≤L, K+b+p≤q and s≤a. The three lengths in thermalGrid_closed
+are then A=h−c, B=a−s+l, C=L−l. Their sum n=q−c−p−s.
+At c≥6 put T(c,0)=2^74 and T(c,i)=0 for i>0. Otherwise use tGrid.
+Then gridPrice(c,i)=T(c,i)256^i/2^74. Define
+
+    R = ∑ u≤A,v≤B,w≤C choose(A,u) choose(B,v) choose(C,w)
+        · 8^u · 4^v · 8^(n−u−v−w) · T(c,y+u+v+w).
+
+Here the powers denote ordinary integer exponentiation. The thermal
+price is exactly R·256^y/(2^74·8^n). To see this termwise multiply
+by 8^n, split n into the selected count r=u+v+w and n−r, and cancel
+8^r·256^r against 2048^r. No division by a variable coefficient occurs.
+
+With U the normalized fee integer, the product of the restored
+fee and the thermal price, divided by 2048^p, is therefore
+
+    U R · 8^c · 4^(a−s) / 2^(138+3q+2a−p).
+
+Indeed 256^y cancels 8y bits. The remaining exponent is
+138+5s+2p+3n, and adding 3c+2(a−s) yields the stated exponent.
+It is independent of the terminal choice, fee index and age mix.
+Multiplying by upper weights at shifts 32 and 32+8b gives exactly
+E=202+8b+2a+3q−p, at most 510 since a+b≤q≤28. This scalar identity
+retains y through q, so it requires no unproved vanishing of fees at
+indices outside the shorter packed range.
