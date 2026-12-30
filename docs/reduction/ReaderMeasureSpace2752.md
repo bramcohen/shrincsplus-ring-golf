@@ -824,3 +824,49 @@ coordinates. Policy.kept works for any larger set.
 
 ReaderMeasureFootStable2752 proves Policy.stable and freeze_eq.
 The entire partial table is invariant under off-record writes.
+
+## The physical producer
+
+The exterior takes the raw table r, private coin, and frozen
+partial table. Protect additionally every distinguished address
+of allSched at reference key zero. For the chain interpreter fill
+missing positions by zero and install r at the reference indexed
+coefficient requests. These requests are in the bank. Run the
+four-layer permutation on this table. Its true addresses and
+the value at each true address are determined before the column.
+At a classified address q of class k take phys to mean equality
+with the true address and liveLab to be liveOp at the true
+address. This proves PhysLive by substitution. Put the placed
+answer into W on chain addresses and the retained tree reply
+elsewhere. Use actualUpper for the domain. Use the examined
+middle lists of ReaderCandidates to obtain all four middle
+invariants, the quarter and recorded tables from the retained
+site data, and the annotated service functions at this record.
+Attach the physical gates to the service plan as usual.
+
+Let the extra independent array be indexed by D. At the selected
+column install the raw table at its actual seed, over the ordinary
+genuine replies assembled from the extra array and retained lifts.
+Extend by zero outside D. read_installed then recovers r on those
+addresses. The layer, annotated service and tree depend only on
+the exterior. The genuine replies may also use the column.
+
+Compose the finite chain involution with the record's rebase
+permutation on D. For a source d use the image exactly if d is
+unprotected and the image lies in the physical free set. This is
+an injection. For a rebase fixing classified packets the moved_free
+theorem identifies the free guard on each chain class. More
+generally the exact guard is decidable on the finite domain.
+Keeping the rejected slots implies agreement on the footprint,
+so freeze_eq proves that the entire exterior record, composed
+map and computed free set are unchanged. This derives Placement
+and Kept with no relational hypothesis on the producer. Complete
+the matching by the finite padding construction. The readback
+and common law apply to this very book.
+
+The record constructor receives application data on the frozen
+table, including examined lists, deep service data, retained
+replies, the rebase and availability functions. These inputs
+carry their own local meaning. The argument does not establish
+the PM law for arbitrary choices of them, or authorize the
+service to use the raw table as a public observation.
