@@ -293,3 +293,34 @@ installed rows. Computing g once per row also avoids a multiply at
 each recursive call.
 
 [ShrinkProfile2752](../../src/ShrinkProfile2752.lean) implements the quotient scan. The [isolated test generator](scripts/ShrinkProfile2752.py) takes the excluded directory and prints the single-file check of the 17B9 high entry (0,8,true), SHA-256 cf8fcbdd588502126527d676787fa57d5fd32ffc15eae07e7515ca0aa221c329. This 7857-byte file passed in 0.701 seconds including startup with 425181184 bytes sampled peak. The scan and reconstruction theorems use propext only. The installed equality used no axioms. This does not time downstream use or change any profile table.
+
+## Full-width simultaneous comparison without a spare bit
+
+For G and R the optional sentinel test in ReaderCostAudit needs a
+fallback on high fields. The following alternative uses one subtraction
+and a carry mask and accepts arbitrary full-width lanes.
+
+Write B=2^b. To test Y_i≤X_i for i<n, take X and Y truncated to n
+little-endian base-B fields and first require Y≤X. Put D=X−Y. Form
+M by OR of 1 shifted left by bj for j=0 through n. Check
+
+    ((D XOR Y XOR X) AND M) = 0.
+
+In D+Y=X the carry into bit k is the XOR of the three bits at k.
+Indeed after division by 2^k the quotient of the sum is the sum of
+the quotients plus either zero or one by Euclidean division. Its
+parity distinguishes these two possibilities. The mask forces the
+zero choice at every boundary bj. Subtract B times the quotient
+identity at j+1 from the one at j. This yields X_i=D_i+Y_i at i=j,
+hence the desired inequality. Conversely if every digit comparison
+passes, subtract termwise in the base-B expansions. All differences
+are legal digits and the resulting addition has no boundary carries.
+For a sound checker only the forward implication is required.
+
+Use X from fields 3..50 of tp.2 and Y from 4..51. The low padding
+check identifies field 3 with tp.1, so the conclusions are exactly
+the 48 monotonicity inequalities. No high-bit side condition, and
+no assumption about overflow above field 71. Test the two padding
+ends separately. For a step comparison the same method requires
+proof that scaling produced the intended individual digits before
+testing the packed comparison. No such scaling occurs in monotonicity.
