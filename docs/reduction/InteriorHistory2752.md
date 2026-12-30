@@ -715,3 +715,38 @@ nonempty alphabets.
 [HistoryTicket](../../src/Uniform2752InteriorHistoryTicket.lean)
 pulls the vector product back to the actual bucket and target draw,
 retaining the core, column and residual coordinates together.
+
+## 8. Separating turn 44 from the guard columns
+
+Fix a positive history after its label assignment, before averaging
+the enlarged event. Let U be the set of helper labels whose turn
+44 belongs to a positive turn prescription (a 45-contact). This set
+is fixed for that summand. Step B and the terminal separation of §2
+give two independence-of-input statements. For l in U no guard
+column test reads the helper's first column bit. For l outside U
+the tape prescriptions read only its first 44 turn bits. The
+target column stays intact. In particular this argument does not
+split an average using a set U chosen afresh from the averaged bits.
+
+Adjoin one unused independent fair bit per helper. For each helper
+use the following bijection on its non-vector coordinates and the
+adjoined bit. Keep the owner, first 44 turns, second column bit,
+rank and remaining bits. If l belongs to U, append the original
+first column bit to the tape, placing the adjoined bit in the
+column. Otherwise append the adjoined bit and leave the column
+alone. Reading off the first 44 tape bits and reversing that same
+choice gives the inverse. This produces an unrestricted uniform
+45-bit tape independent of a full uniform column for each helper.
+Neither test reads a replacement bit. Unused coordinates have
+average one, so no factor of two is gained or lost. This proves
+the following useful comparison for any fixed U. Write E for the
+bijection collecting the 45-bit tapes in b, everything else in r.
+If g(o) ≤ A(b) C(r) whenever E(o,d)=(b,r), then
+
+    avg g ≤ (avg A) (avg C).
+
+Indeed average over the unused vector d, transport across E, and
+factor the rectangular mean. Apply HistoryIntervals to A. For a
+label in U include turn 44 exactly once in that product. Keep
+the remaining terminal tests in C. The same argument works if
+g(o) is already a bound with the vector coordinates removed.
