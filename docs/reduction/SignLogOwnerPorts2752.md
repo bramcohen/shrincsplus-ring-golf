@@ -76,3 +76,30 @@ descendants use the additional invariant that every merge height in
 the subtree is below k. Apply the same interval argument to the two
 root children. The root itself contributes no nondraw merge. Thus
 number followed by Atom.cell supplies the full fixed embedding.
+
+## Uniform interval invariant for the transcription
+
+Measure left endpoints in quarter sites. At a row-one ring site use
+the site index, at a row-zero site twice the index, at tip four times
+the owner and at merge index times 2^(height+3). Use ranks 7−degree,
+15−degree, 16 and 17+height respectively. This folds the nonce site,
+the seven unary extensions and the merge-height induction into one
+invariant.
+
+```lean
+structure Named (P : Type) (i n rank : ℕ) where
+  run : P ↪ Atom
+  span : ∀ x, i ≤ (run x).start ∧ (run x).start < i+n
+  bound : ∀ x, (run x).rank ≤ rank
+```
+
+Two adjacent intervals of equal length and rank concatenate with
+doubled length. An injective new site with start i and rank exactly
+one greater than the bound extends a nonempty interval without
+aliasing any old site. The two operations suffice for number.
+The quarter leaf starts at rank 0, a completed quarter ends at 7,
+the half pair starts at 8 and ends after the unary steps at 15.
+A complete owner tip has length four and rank 16. Joining two
+subtrees of length 2^(k+2) and rank 16+k at parent j starts the new
+site at j·2^(k+3), exactly the left child start. The right start is
+one child length further. Its height field k gives rank 17+k.
