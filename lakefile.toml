@@ -22653,4 +22653,5 @@ globs = [
   "SignLogHeapRuleChildMiss2752",
   "SignLogHeapRootMatchCost2752",
   "SignLogHeapMeasure2752",
+  "SignLogHeapRank2752",
 ]
