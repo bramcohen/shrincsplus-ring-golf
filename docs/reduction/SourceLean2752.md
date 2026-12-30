@@ -899,3 +899,17 @@ weight of those rows from the radix bound.
 [SourceTailConstant2752](../../src/SourceTailConstant2752.lean) splits off all counts at least six as one scalar multiple of feeRead evaluated at zero.
 
 [SourceShortSpan2752](../../src/SourceShortSpan2752.lean) proves that retaining only c below six in the shifted extraction and adding the scalar tail recovers the original span digit.
+
+### Joint substitution of both short evaluators
+
+In packedRear substitute shortCost at each actual raw fee row, with
+h=j+b, a=K−j and T=q−K−b−p−l. shortCost_eq has precisely these
+indices, so this equality holds for both branches, including the
+nonempty-mask sum. Lift through the sums in packedCost and packedRead
+and the value of the front batch by function extensionality. The
+resulting direct numerator equals packedNat. Replace only packedNat
+in shiftRow by this expression. By congruence through List.all and
+shiftCertificate_eq the result is exactly numeratorCertificate.
+Its reduction to true would suffice for all 95 conditions by
+certificate_sound. No inference here needs a monotonicity property
+of either evaluator.
