@@ -1494,3 +1494,28 @@ and 1372800 comparisons, respectively. Output SHA256
 096bbde945f873a67a98959f8e9f965b5c347978121d2473e815876ea6d9a36f.
 This validates the simplification independently of the queue and
 does not evaluate the full direct or Walk certificate.
+
+### Contract selected hot rows before cold coefficients
+
+For fixed k,E,L,x,tx,inc,fst put c=k+E+L, b=q−c.
+Assume q≤28 and c+x≤q. The sector range is s=0,…,c, so s+b≤q.
+Thus shortLanes always takes its triangular branch at the updated
+state v with k replaced by c. Write the cold indices as
+i≤min(25,b−x), j≤b−x−i. For each i,j define the cell callback to be
+kernel at profile(v), i,j. It depends on no earlier counts or tags.
+Calling lastRow with this callback on profile(w) performs the
+entire weighted sum over sectors and masks at that cold index.
+The original lastRow equals the sum of these new values multiplied
+by cold(q,d,v,i,j). Indeed lastMask is linear in the cell value,
+including all skip cases. Pull the two finite sums through the
+sector and mask sums and then factor out the common cold coefficient.
+All menu ceilings stay inside kernel.
+
+The cold coefficient is identical for d=0,1 and identical for d=2,3,
+since d occurs there only in the test d.val≤1. Hence just two
+weighted terms are needed per i,j, with the sum of the two selected
+hot values in each term. Normalize the projected state before the
+sector and mask sums to allow reuse across y,z,ty,tz. If c+x>q,
+lastWeight already vanishes. At q>28 fall back to the original price.
+This is the two-array evaluation in WalkBill section 4 for exact
+naturals, including arbitrary states and both start modes.
