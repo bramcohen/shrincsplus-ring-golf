@@ -422,3 +422,40 @@ ReaderMeasureContext2752 supplies LocalRows for normalized Calls
 from Examined on equal contexts. same_key compares the actual gate
 and projected source. same_raw requires that the raw table is part
 of the fixed context.
+
+## Implementing the exchange without an assumed chart
+
+There is a direct alternative when the normalized source is the
+whole uniform assignment, using Block.finish at the root. Draw the
+record randomizers as independent private inputs before the table.
+A finite family of rational conditional kernels can always use
+such inputs by clearing denominators at all possible conditioning
+values and selecting from the resulting equal-sized arrays. In
+the actual book, use a uniform auxiliary array of spare letters on
+a fixed finite set J. Spare letters allow for free physical cells
+that have no normalized copy in D. All other independent choices
+may be stored in the early coin.
+
+A slot is either a D cell or a spare J cell. At fine index i use
+partial maps from slots to physical queries and back, inverse on
+their support. Require the domain on the physical side to equal
+the computed free set. Mark every slot mapping to a query as
+replaceable. Given f, replace each marked slot by f at its matched
+query. Leave all other slots unchanged and keep the raw table,
+coin and column literally unchanged. The price is unchanged by
+construction because the source table and the spare array are
+both uniform. The remaining routing condition is that replacing
+marked slots leaves both maps unchanged. The domain equality
+then gives stability of the computed free set.
+
+Look up the displaced word by the inverse map, with zero off the
+domain. Reading a replaced slot gives f by the two inverse laws.
+Performing the replacement again using displaced words restores
+all slots: on marked slots by inverse lookup, on every other slot
+by the identity update. Thus the direct construction proves all
+Copies laws, with no price, undo, permutation or cardinality
+assumptions. It gives the source readback at every matched D
+cell and equality off the matched cells. Compare this pair of
+tables by the examined-letter test. Slot matching is one-to-one:
+a normalized location shared by several uses is matched only
+once. The service must still use just the permitted projection.
