@@ -20,16 +20,16 @@ set_option maxHeartbeats 2000000
 variable {entry tree old decoded t w u : MachineState} {h : Hash} {mark : Mark}
     {fs : History Place} {i j a b : ℕ} {p : Place} {f : Stage} {T : Stages ℕ Unit}
 
-theorem retryIssued (scan : ScanAt entry tree h mark fs i j old)
+theorem retryRecorded (scan : ScanAt entry tree h mark fs i j old)
     (req : Request extra old decoded p (2^25-(i+1)) (26-(j+1)) .ht2 w)
     (agree : Agreement h w T p b)
     (bad : T.outcome h p = .inl f) (tab : HasCounts (runPrefix h w f).1)
     (bank : BankFrom tree (runPrefix h w f).1) :
-    Issued.Path h image True (KeptReady entry tree h mark (i+1) (j+1)) (runPrefix h w f).1 := by
+    Issued.Path h image True (ScanKept entry tree h mark ((p,f)::fs) (i+1) (j+1)) (runPrefix h w f).1 := by
   obtain ⟨cost,pc,fr,path⟩ := reached_end agree bad
   have live := scan.live
   unfold Active at live
-  refine refusalKept installed bank scan
+  refine SignerLog.CapIssue.refusalRecorded installed bank scan
     ⟨pc,saved_stage req fr f⟩ fr.stack ?_ ?_ ?_ ?_
   · have ix := req.index (by omega)
     rw [show 2^25 - (2^25-(i+1)) = i+1 by omega] at ix
@@ -54,5 +54,15 @@ theorem retryIssued (scan : ScanAt entry tree h mark fs i j old)
       · exact fr.mem _ (.inr (.inr (by decide)))
       · exact fr.mem _ (.inr (.inl (.inr pack)))
 
+theorem retryIssued (scan : ScanAt entry tree h mark fs i j old)
+    (req : Request extra old decoded p (2^25-(i+1)) (26-(j+1)) .ht2 w)
+    (agree : Agreement h w T p b)
+    (bad : T.outcome h p = .inl f) (tab : HasCounts (runPrefix h w f).1)
+    (bank : BankFrom tree (runPrefix h w f).1) :
+    Issued.Path h image True (KeptReady entry tree h mark (i+1) (j+1)) (runPrefix h w f).1 := by
+  exact (retryRecorded scan req agree bad tab bank).bind
+    fun _ next => .next ⟨(p,f)::fs,next⟩
+
+#print axioms retryRecorded
 #print axioms retryIssued
 end Alias29.U2752.LogCap

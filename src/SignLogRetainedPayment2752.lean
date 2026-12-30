@@ -53,11 +53,11 @@ theorem successStages {T : Stages ℕ Unit} {h : Hash} {p : Place}
     next => contradiction
   next => contradiction
 
-theorem Launch.successPath {x : Paid} {d w : MachineState}
+theorem Launch.successSelected {x : Paid} {d w : MachineState}
     (launch : Launch x d w) (paid : PaidKept x) :
     let T := (program x.v).S x.r x.a
     T.outcome x.h x.p = .inr () →
-      Issued.Path x.h image True (HaltResult x.entry x.h x.m (packetKey x.h x.roots) x.n) w := by
+      ∃ y, Arrived w x.h y ∧ SelectedAt x.entry x.h x.m (packetKey x.h x.roots) x.n y := by
   intro T ok
   let u := (treeRun x.h w .ht2).1
   let v := (treeRun x.h u .ht1).1
@@ -83,8 +83,16 @@ theorem Launch.successPath {x : Paid} {d w : MachineState}
   obtain ⟨h3,h2,h1,ownerHit⟩ := successStages ok
   obtain ⟨i,reached,selected⟩ := launch.ownerSelected paid (near h3 h2 h1) ownerHit
   have pre : Arrived w x.h z := arrivedRun x.h w .first
-  have refl : Arrived i x.h i := .next rfl
-  exact (pre.trans reached).continueWith (CapIssue.selected_path i selected refl)
+  exact ⟨i,pre.trans reached,selected⟩
+
+theorem Launch.successPath {x : Paid} {d w : MachineState}
+    (launch : Launch x d w) (paid : PaidKept x) :
+    let T := (program x.v).S x.r x.a
+    T.outcome x.h x.p = .inr () →
+      Issued.Path x.h image True (HaltResult x.entry x.h x.m (packetKey x.h x.roots) x.n) w := by
+  intro T ok
+  obtain ⟨i,pre,selected⟩ := launch.successSelected paid ok
+  exact pre.continueWith (CapIssue.selected_path i selected (.next rfl))
 
 theorem PaidKept.issuePath {x : Paid} (paid : PaidKept x) :
     Issued.Path x.h image True (fun s =>
@@ -107,6 +115,7 @@ theorem PaidKept.issuePath {x : Paid} (paid : PaidKept x) :
 #print axioms arrivedTree
 #print axioms arrivedRun
 #print axioms successStages
+#print axioms Launch.successSelected
 #print axioms Launch.successPath
 #print axioms PaidKept.issuePath
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
