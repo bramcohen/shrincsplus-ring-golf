@@ -28,17 +28,17 @@ from reaching root and identifying the first admitted salt, this requires
 no assumptions on memory or on the initial, intermediate or final states. -/
 theorem loaded_admitted (sk : SecretKey) (msg : Message) (h : Hash)
     {token : Mark} {blocks cycles n r : Nat} {p : Place}
-    (seek : let z := initialState images2752 .sign (sk,msg)
+    (seek : let z := initialState legacy2752 .sign (sk,msg)
       ∀ w i j, Runs .sign h z w i j 380724 → i ≤ 31226469 → j ≤ 89047881 →
         Launch.First sk h w → Alias29.U2752.Retained.Range h z w 0 389340 i → Root.Workspace z w →
         SamePads z w → ZeroPads w → ToRoot h w token blocks cycles)
     (slots : n+r+1 = 2^25)
-    (skip : let z := initialState images2752 .sign (sk,msg)
+    (skip : let z := initialState legacy2752 .sign (sk,msg)
       ∀ d, n < d → d ≤ n+r →
         Digest.select token [] (h (SaltWire.index z h (2^25 - (d+1)))) = none)
-    (hit : let z := initialState images2752 .sign (sk,msg)
+    (hit : let z := initialState legacy2752 .sign (sk,msg)
       Digest.select token [] (h (SaltWire.index z h (2^25 - (n+1)))) = some p) :
-    let z := initialState images2752 .sign (sk,msg)
+    let z := initialState legacy2752 .sign (sk,msg)
     ∃ t i c, Runs .sign h z t i c (380724 + blocks + 1 + (r+1)) ∧
       c ≤ 89047881 + cycles + 55655 + (378*(r+1) + 424) ∧
       Admitted z h token n 25 [] p t := by

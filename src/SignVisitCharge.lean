@@ -45,7 +45,7 @@ theorem charge (r : Piece image h post s cap) (bound : cap ≤ limit)
   obtain ⟨_,run⟩ := r
   exact charge_from run .refl (by omega) bound tail
 
-variable {input : ShrincsGolf.Input images2752.sizes .sign}
+variable {input : ShrincsGolf.Input legacy2752.sizes .sign}
     {mark : Mark} {loop : PaidLoop St (BitVec 256)}
 
 /-- The charge includes the salt query already made on the way to
@@ -68,8 +68,8 @@ def Remaining (z : MachineState) (h : Hash) (mark : Mark)
           Piece image h (after z h mark (inv z h mark) n b (loop.visit n b st a))
             t (loop.charge n b st a - 1 - j))
 
-theorem paid (rem : Remaining (initialState images2752 .sign input) h mark loop) :
-    let z := initialState images2752 .sign input
+theorem paid (rem : Remaining (initialState legacy2752 .sign input) h mark loop) :
+    let z := initialState legacy2752 .sign input
     PaidOnly z h mark (inv z h mark) loop := by
   intro z n k st old live i a p selected
   obtain ⟨budget,bound,body⟩ := rem n k st old live p selected

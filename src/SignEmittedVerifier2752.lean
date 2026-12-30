@@ -77,7 +77,7 @@ theorem Emitted.round_trip (out : f.Emitted h sig v c)
       ⟨.success,v,c,1⟩) ∧
     ∃ z : Decoded h m, z.digest.val = a ∧ Wire.fields z.fields = f.emittedFields h ∧
       ∀ pk : PublicKey,
-        let r := evalWithAnswerFn h (images2752.run .verify (m,pk,readBuffer v 80 2752))
+        let r := evalWithAnswerFn h (legacy2752.run .verify (m,pk,readBuffer v 80 2752))
         (r.output = some () ↔ candidate h z.digest z.fields pk = some pk) ∧
         (r.output = none ↔ candidate h z.digest z.fields pk ≠ some pk) ∧
         (r.output = some () → r.compressions = 2257) := by
