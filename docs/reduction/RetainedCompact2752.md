@@ -77,15 +77,15 @@ partial sum, spill or weight is used.
 
 ## Size and proof boundary
 
-The two lists of exact differences in endpoint, date, branch order take
+The two reference lists of exact differences in endpoint, date, branch order take
 40,824 bytes as compact decimal JSON including all delimiters, under
 0.04 MiB. Their integer payload alone takes 16,870 bytes with each
 integer stored in the minimum number of whole bytes. Even allowing 64
 extra bytes per entry for explicit indices and Lean punctuation keeps the
-data below 81,000 bytes, well under 32 MiB. The actual two Lean lists
-take 54,112 bytes. To reproduce the text between the two marker lines
-in `Uniform2752RetainedConcrete.lean`, run the command above with
-`--lean`.
+data below 81,000 bytes, well under 32 MiB. The reference lists take 54,112 bytes as Lean text. The
+[directed intervals](RetainedIntervals2752.md) give the larger
+integer differences now used in `Uniform2752RetainedConcrete.lean`.
+They preserve both whole tick ceilings.
 
 The domination argument proves the budget given the inequalities for
 the individual directed costs. It does not turn the Python recurrence
