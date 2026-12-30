@@ -39,10 +39,29 @@ theorem IssuedAt.origin (issued : IssuedAt hash g m k v t) (inv : Inventory t)
   · rw [issued.frame,site]; rfl
   apply childrenAt_of_rows inv lo hi mem
   intro q l al h away
-  unfold node at site
-  refine mem_of_halves ⟨al,by omega⟩ ?_ ?_
-  all_goals exact issued.kept _ ⟨by omega,by omega⟩ (.inr (by omega))
-    (by omega) (by omega) (by omega)
+  have endWord := Nat.le_trans h (by decide : 0x4d7210 ≤ 2^24)
+  have frameBound : g.f + 52 < 0xc0000 := by
+    rw [site]
+    exact Nat.lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_left
+      (Nat.mul_le_mul_left 64 (Nat.le_of_lt_succ hi)) 0x92000) 52) (by decide)
+  have half (z : Nat) (loZ : q.toNat ≤ z) (hiZ : z+4 ≤ q.toNat+8) (align : z%4 = 0) : read t z = read v z := by
+    have baseZ := Nat.le_trans l loZ
+    have bound := Nat.lt_of_lt_of_le frameBound baseZ
+    apply issued.kept z ⟨align,Nat.le_trans hiZ endWord⟩
+      (.inr (Nat.le_trans (by decide : 0x2060 ≤ 0xc0000) baseZ))
+      (Nat.ne_of_gt (Nat.lt_of_le_of_lt (Nat.add_le_add_left (by decide : 4 ≤ 52) _) bound))
+      (Nat.ne_of_gt bound)
+    rcases away with prior|later
+    · left
+      rw [← first]
+      exact Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_right (by decide : 0 < 4))
+        (Nat.le_trans hiZ prior)
+    · right
+      rw [out,size,Nat.add_assoc,← Nat.add_mul]
+      exact Nat.le_trans later loZ
+  have al4 : q.toNat%4 = 0 := by rw [← Nat.mod_mod_of_dvd _ (by decide : 4 ∣ 8),al]
+  exact mem_of_halves ⟨al,endWord⟩ (half q.toNat (Nat.le_refl _) (Nat.add_le_add_left (by decide) _) al4)
+    (half (q.toNat+4) (Nat.le_add_right _ _) (Nat.le_refl _) (by rw [Nat.add_mod_right,al4]))
 
 theorem TopArchive.batch (old : TopArchive hash r s) (inv : Inventory s)
     (fixed : StaticCopy r s) (lo : 2 ≤ j) (hi : j < 412)
