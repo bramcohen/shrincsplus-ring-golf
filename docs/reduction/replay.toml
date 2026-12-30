@@ -1,6 +1,10 @@
 # Each table names one Python script without .py. See README.md for replay modes.
 # Compare with the cited publication before changing an expected line.
 
+[RetainedFrontSieve2752]
+note = "RetainedFrontSieve2752.md"
+missing = "the per-rate and case modules are not yet all in src"
+
 [three_grid_aging]
 note = "ThreeGridAging.md"
 needs = ["GMP"]

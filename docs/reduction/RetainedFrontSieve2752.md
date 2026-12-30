@@ -85,3 +85,81 @@ cases with `b = false` use 20 distinct values of `r` in 30..66, each evaluated o
 * the extra part through `extra0_le … extra20_le` of
   `Uniform2752InteriorBandSieveBoundAll`, and `extra_le` with `ChOf c = []`
   for `c ∈ {8, 15, 16}`.
+
+## The certificate
+
+All data modules are written by `docs/reduction/scripts/RetainedFrontSieve2752.py`
+(`--write DIR`). `--check` regenerates them from the checkout and compares them with `src/`.
+The script reads only `Uniform2754WorkerThreeEarlySieve.py` and the column sources
+`Uniform2752InteriorBandSieveColData0..16`, `ColGroups` and `ColAll`.
+
+### Main part
+
+* `Uniform2752RetainedFrontGaps`: the literal `gaps()` table, with `gapList_eq : gapList M e = gapOf M e`
+  for `M < 34, e < 3` (through the packed `gapList_N`). It also has the shape checks of the literal
+  `bins(i)` rows: keys distinct and in range, columns of each series distinct and below 21.
+* `Uniform2752RetainedFrontWalk`: `partialW w q r caps i` walks the rows key by key. It keeps the running
+  maximum of the levels, as the `while` loop of the Python `sieve` does. The products over `(h, col)` go
+  in fields of `w` bits, field `21 h + col`.
+  `partialW_eq` says that it packs `partialRef`. `partial_field` says that when the width-`0` walk (the
+  sum of all fields) is below `2^w`, field `t` of the width-`w` walk is
+  `partialRef q r caps i (t / 21) (t % 21)`.
+* `Uniform2752RetainedFrontMain`: `mainChk` and `mainH_eq`. The check is that the width-0 walk is below
+  `2^320`, and that each term of `mainH` read from the width-320 walk is the literal. From these checks for
+  `i < 30`, `mainH 29 r caps h col` is the sum of the literals, where `caps29 = [289, 405, 637, 1101, 2029]`.
+* `Uniform2752RetainedFrontMainR<r>`: the literals, one `decide +kernel` per `i`, and
+  `mainH_tab : mainH 29 r caps29 h col = mainTab.getD (21 h + col) 0`.
+
+### Extra part
+
+`extra_le` of `Uniform2752InteriorBandSieveBound` bounds `extraRef q r caps i h c` by a weighted sum
+`Σ x.2 · Mg q r caps i h (gL x.1) (gP x.1)` over the column groups of `ChOf c`.
+`Mg` depends on the group only through its length and its menu
+`dedup (gP g).map (m, g', mandatory caps29 …)`, its key. This holds at `caps29`, because the
+mandatory part reads `caps.getD 0 0 = 289`. There are 15,582 groups and 2,991 keys.
+
+* `Uniform2752RetainedFrontMenus`, `…MenusCheck0..3`, `…MenusAll`: each group's key (`kofC`) and
+  each key's length and menu (`keyC`), with `grp_ok`, which says that every group of `NG = 15,582` has
+  the length and menu of its key.
+* `Uniform2752RetainedFrontExtra`, the generic part:
+  * `rhs_eq`: the right side of `extra_le` is `Σ_k A(k) · MK … k` for a weight tree `A` passing
+    `aggOK c A`.
+  * `mxP_eq`: the values of one key at all `(i, h)`, `i ≤ 5`, are fields `8 i + h` of one packed
+    number.
+  * `extra_sum_le`: the rounded extra terms of a column, summed over `i ≤ MAXM`, are at most a literal,
+    given `exChk`.
+  * `extra_empty`: they are 0 for the columns `8, 15, 16`, which have no chunks.
+* `Uniform2752RetainedFrontAgg0..3`: the weight trees `AW<c>` (8,032 pairs of column and key in all),
+  each with `agg<c> : aggOK c AW<c> = true`. They are r-independent.
+* `Uniform2752RetainedFrontExtraR<r>`: the literals `litE c` (8 entries per column), one `exChk` per
+  column, and `HRef_le : HRef 29 r caps29 h col ≤ mainTab.getD (21 h + col) 0 + look h (litE col)`.
+
+A Python check that is not part of the certificate found that the right side of `extra_le` equals the
+extra part of the Python `sieve` at all 1,008 `(h, col, i)` at `r = 30`, so the bound loses nothing
+there.
+
+### Rows and cases
+
+* `Uniform2752RetainedFrontBound`:
+  * `sieve_le`: for `K` with `capsOf 29 K = caps29` and `r` among the 20 rates, entry `z` of
+    sieve row `first` is at most `rowB r first z`, the maximum over `h` of the bound summed over
+    `f ≥ first`.
+  * `rowB_eq`: `rowB` is the literal `rowL`. The script checks that `rowL` is `sieve(29, r)` of the
+    Python.
+* `Uniform2752RetainedFrontSieve`: `caps_K29`, one `CaseOK` check per endpoint (the `b = true` closed
+  form, or the `b = false` row entry, is at most the stored front), and `front_le` as stated above.
+  It imports `Uniform2752RetainedConcrete` and `Uniform2752RetainedDated`.
+
+### Cost, measured one file at a time with cached imports
+
+| part | kernel | peak |
+|---|---|---|
+| Gaps | 128–143 s | 4.2 GB |
+| Walk, Main, Extra, Menus, MenusAll | under 15 s each | under 1 GB |
+| MenusCheck0..3 | 29, 37, 30, 71 s | 5.0 GB |
+| Agg0..3 | 42, 38, 45, 32 s | 6.6, 4.4, 5.9, 2.2 GB |
+| MainR<r>, per rate | about 125 s | 4.1 GB |
+| ExtraR<r>, per rate | about 70 s | 3.9 GB |
+
+The total is about 8 min r-independent plus about 65 min for the 20 rates. The source is about 0.6 MB
+r-independent plus 1.7 MB for the 20 rates.
