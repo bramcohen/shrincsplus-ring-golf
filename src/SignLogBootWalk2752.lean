@@ -40,14 +40,14 @@ def WalkReturn (r t : MachineState) : Prop :=
     (t.getReg .x10 ≠ 0 →
       EarlyOffer r t 0x1010 ∨
       ∃ s m n i j, HT3.Last.Ready s 0x5808 0x1010 m n ∧
-        HT3.Root.Accepted s t 0x1010 m n i j)
+        RootRows s m n ∧ HT3.Root.Accepted s t 0x1010 m n i j)
 
 variable {r s : MachineState} {h : Hash} {seed : BitVec 128} {sp : Word}
 
 theorem terminalLive (h : Hash) (pre : AtScanOrReturned 0x5808 0x1010 r s) :
     LiveSegment restricted h (WalkReturn r) s 0 412807025 := by
   rcases pre with ⟨written,scan|direct⟩
-  · obtain ⟨stack,m,n,ml,nl,ready⟩ := scan
+  · obtain ⟨stack,m,n,ml,nl,ready,rows⟩ := scan
     have bound : (8*n+6)*m+15 ≤ 412807025 :=
       Nat.add_le_add_right (Nat.mul_le_mul (show 8*n+6 ≤ 8*7183+6 by omega) ml) 15
     obtain ⟨x,sel⟩ := HT3.Last.pick s m n
@@ -61,7 +61,7 @@ theorem terminalLive (h : Hash) (pre : AtScanOrReturned 0x5808 0x1010 r s) :
     · obtain ⟨t,run,out⟩ := HT3.Root.accept liveBlocks.batch liveCall ready.toReady hit (ready.aligned i j hit)
       have done : WalkReturn r t :=
         ⟨written.read out.mem,out.pc.trans (by decide),
-          (out.regs .x2 (by decide)).trans stack,fun _ => .inr ⟨s,m,n,i,j,ready,out⟩⟩
+          (out.regs .x2 (by decide)).trans stack,fun _ => .inr ⟨s,m,n,i,j,ready,rows,out⟩⟩
       exact (LiveSegment.steps run (.next done)).weaken le_rfl
         ((HT3.Root.success_le hit).trans bound)
   · obtain ⟨v,out,stack,rest⟩ := direct

@@ -1,3 +1,4 @@
+import SignLogBootOutputs2752
 import SignLogHT3WalkBudget2752
 import SignLogTraversalBanks2752
 import HT3FinalRoot2752
@@ -2125,7 +2126,7 @@ theorem JAt.last_batch_writes (code : HT3.Matched.Blocks im rb)
     (h : JAt b r M (TopSeek.loc b 159) 2 c st cur q s)
     (ctrl : r.getReg .x3 = 0xb2000) (link : r.getMem 0xb2000 = ra) (hash : Hash) :
     ∃ t B O, ExtendsWrites s t ∧ LiveSegment im hash (Eq t) s B O ∧ B ≤ cap 2 ∧
-      O ≤ combinePrice 2 ∧ t.getReg .x2 = r.getReg .x2 ∧ ∃ m n, m ≤ 7183 ∧ n ≤ 7183 ∧ HT3.Last.Ready t rb ra m n := by
+      O ≤ combinePrice 2 ∧ t.getReg .x2 = r.getReg .x2 ∧ ∃ m n, m ≤ 7183 ∧ n ≤ 7183 ∧ HT3.Last.Ready t rb ra m n ∧ RootRows t m n := by
   obtain ⟨g, gf, ga, gr, gd, gc, _, gm, gn, inp⟩ := h.input
   have pc : s.pc = TopCombine.loc rb 300 := h.pc.trans hloc
   obtain ⟨t, ys, cc, o, bt, _, cyc, seg⟩ := HT3.FixedBatch.batchLive code pc inp hash
@@ -2141,7 +2142,7 @@ theorem JAt.last_batch_writes (code : HT3.Matched.Blocks im rb)
   refine ⟨t, cc.blocks, o, ext, seg, by omega, ?_,
     (bt.regs .x2 (by decide)).trans (h.regs .x2 (by decide)), _, n,
     (survivors_le ys).trans (hy.trans (gc.le.trans (cap_small 2))), hn,
-    HT3.Last.ready inp ctx bt⟩
+    HT3.Last.ready inp ctx bt, lastRows inp ctx bt⟩
   have s1 : HT3.Loop.setup g ≤ 11 := by unfold HT3.Loop.setup; split_ifs <;> omega
   have s2 : HT3.Loop.comparisons g ≤ (cap (2*2) + 1) * cap (2*2) := by
     unfold HT3.Loop.comparisons
@@ -2156,7 +2157,7 @@ theorem JAt.last_batch_writes (code : HT3.Matched.Blocks im rb)
 def AtScanOrReturned (rb ra : Word) (r t : MachineState) : Prop :=
   WalkWrites r t ∧
     ((t.getReg .x2 = r.getReg .x2 ∧ ∃ m n : Nat, m ≤ 7183 ∧ n ≤ 7183 ∧
-      HT3.Last.Ready t rb ra m n) ∨ EarlyOffer r t ra)
+      HT3.Last.Ready t rb ra m n ∧ RootRows t m n) ∨ EarlyOffer r t ra)
 
 #print axioms JAt.lazyPrice_bound
 #print axioms JAt.last_context

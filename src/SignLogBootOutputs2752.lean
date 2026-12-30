@@ -1,4 +1,6 @@
-import SignLogBootCaller2752
+import SignLogHT3WalkBudget2752
+import SignLogTraversalBanks2752
+import HT3FinalRoot2752
 
 /-! Output pointers are below the actual END. See SignLogBootOccupied2752.md. -/
 namespace Alias29.U2752.SignerLog.HT3Walk
@@ -110,4 +112,72 @@ theorem outputsTip (pool : Pool s) (lo : 2 ≤ j) (hi : j < 824)
 #print axioms outputsOfList
 #print axioms outputsBatch
 #print axioms outputsTip
+end Alias29.U2752.SignerLog.HT3Walk
+
+namespace Alias29.U2752.SignerLog.HT3Walk
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open TopBatch (read w survivors prepared)
+set_option autoImplicit false
+set_option maxRecDepth 18000
+set_option maxHeartbeats 2100000
+
+def RootRows (t : MachineState) (m n : Nat) : Prop :=
+  (OutputsAt t 2 → ∀ i < m, InList t 2 (HT3.Root.left t i)) ∧
+  (OutputsAt t 3 → ∀ j < n, InList t 3 (HT3.Root.right t j))
+
+theorem lastRows {s t : MachineState} {g : HT3.Loop.Layout} {m d n : Nat}
+    {im : Image} {b ra : Word} {ys : TopBatch.Items} {c : ExecCost}
+    (input : HT3.Loop.Input g 0x92040 m s) (ctx : HT3.Last.Context s g ra d n)
+    (out : HT3.Loop.Batch im b g 0x92040 m s t ys c) :
+    RootRows t (survivors ys).length n := by
+  have lo := ctx.heap
+  have addr := ctx.last
+  have x4 := out.cursor
+  rw [addr] at x4
+  have used := out.used
+  rw [addr] at used
+  have keep (z : Nat) (ok : TopBatch.Valid z) (low : 0x92050 ≤ z) (high : z ≤ 0x920f4)
+      (ne : z ≠ 0x92084) (ne' : z ≠ 0x920ac) (ne'' : z ≠ 0x920b4) :
+      read t z = read s z :=
+    out.unchanged z ok (by omega) (by omega) (by omega) (by omega) (by omega)
+  have kids := (keep 0x92050 (by unfold TopBatch.Valid; decide) le_rfl
+    (by decide) (by decide) (by decide) (by decide)).trans ctx.left
+  have start := input.out
+  rw [addr] at start
+  have l := (keep 0x920b0 (by unfold TopBatch.Valid; decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide)).trans start
+  have r := (keep 0x920f0 (by unfold TopBatch.Valid; decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide)).trans ctx.out
+  have re := (keep 0x920f4 (by unfold TopBatch.Valid; decide) (by decide)
+    le_rfl (by decide) (by decide) (by decide)).trans ctx.used
+  have child : TopCombine.child t = 0x92080 := by
+    rw [TopCombine.child,x4]
+    exact (TopBatch.word_read t 0x92050).trans (congrArg w kids)
+  have x28 : (prepared t).getReg .x28 = 0x92080 := child
+  have x29 : (prepared t).getReg .x29 = w (read t 0x920b0) := by
+    change TopCombine.read t (TopCombine.child t + 48) = _
+    rw [child]
+    exact TopBatch.word_read t 0x920b0
+  have rs : TopCombine.rightStart (prepared t) = w (read t 0x920f0) := by
+    rw [TopCombine.rightStart,x28]
+    exact TopBatch.word_read t 0x920f0
+  constructor
+  · intro arr i hi
+    rw [HT3.Root.left,TopCombine.lp,x29,TopCombine.addr,TopCombine.ptr,BitVec.add_zero,
+      show w (read t 0x920b0) + BitVec.ofNat 64 (4*i) = w (read t 0x920b0+4*i) from bv_ofNat_add _ _]
+    rw [TopBatch.word_read]
+    apply arr i
+    change read t 0x920b0 + 4*i < read t 0x920b4
+    omega
+  · intro arr i hi
+    rw [HT3.Root.right,TopCombine.rp,rs,TopCombine.addr,TopCombine.ptr,BitVec.add_zero,
+      show w (read t 0x920f0) + BitVec.ofNat 64 (4*i) = w (read t 0x920f0+4*i) from bv_ofNat_add _ _]
+    rw [TopBatch.word_read]
+    apply arr i
+    change read t 0x920f0 + 4*i < read t 0x920f4
+    omega
+
+#print axioms lastRows
 end Alias29.U2752.SignerLog.HT3Walk
