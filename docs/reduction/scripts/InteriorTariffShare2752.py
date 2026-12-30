@@ -1,4 +1,5 @@
 """Check the frozen tariff partition at each load and coverage."""
+from ast import literal_eval
 from collections import defaultdict
 from pathlib import Path
 import sys
@@ -25,6 +26,10 @@ def partition():
 def main():
     groups = partition()
     assert len(groups) == 48
+    lean = Path(__file__).resolve().parents[3] / 'src' / 'Uniform2752InteriorBandTariffRep.lean'
+    literal = lean.read_text().split('def shares : List Entry := ')[1].split(']')[0]+']'
+    expected = [((q,c), qs[0]) for (c,_),qs in sorted(groups.items()) for q in qs[1:]]
+    assert literal_eval(literal) == expected and len(expected) == 156
     seen = set()
     by_coverage = defaultdict(list)
     for (c, ds), qs in sorted(groups.items()):
