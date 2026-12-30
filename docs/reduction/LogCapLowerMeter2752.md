@@ -207,3 +207,38 @@ No memory changes and only x17 and x18 are written. A resumed
 match uses at most 38 ordinary instructions including reload and
 scan. A fresh match after returning from the child uses at most
 34, since the fresh reload costs 15.
+
+## Child trails
+
+Only the selected route is required by LowerCall.Stop. At height
+zero retain two valid cells. At height n+1 retain two valid cells
+and require the child pair of the one selected by route bit n+1
+to have the invariant at height n. That selected record must be
+in a list above 0xc0000. Unselected children require no recursive
+hypothesis. The shift in HT1 is handled by using Lower.bit at the
+actual row and the actual depth throughout.
+
+By induction unpack this invariant as a function on heights.
+At a successor update only the new top pair. For indices through n
+the old values are unchanged, including in all child equations
+except the new top edge, which is exactly the defining child
+read. This supplies both the child trail and the lower bounds
+needed by the callback. A frame preserving the selected child
+reads preserves the same invariant, by induction. In particular
+the callback preserves all such reads because adding 16 to a
+valid list cell neither wraps nor enters the spill range.
+
+## Offer from a nonempty suffix
+
+The root scan with a nonempty suffix must take the hit path.
+Compose its 14-step bound with the exact five-step orientation.
+At this cut both live records satisfy the entry bounds, and
+only the cursor word at 0x92058 changed. Consequently every
+linked path valid for the ordered pair before the scan remains
+valid afterwards. This suffices for Stop; in fact the path is
+needed only if the counter is positive and the veto is absent.
+Both banks and the tail survive orientation because the memory
+and root pointer stay fixed. The caller's link, control count,
+safe memory and refusal pad are disjoint from that single write.
+Keep the actual two steps proofs composable and handle the two
+orientations by choosing the ordered pair once.
