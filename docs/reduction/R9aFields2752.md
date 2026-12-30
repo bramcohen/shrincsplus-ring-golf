@@ -479,3 +479,7 @@ the first state does not supply link 2.
 ReaderFieldsTicket2752 defines the projected table, its panel, present
 and Sources.result. The salt comes directly from the key. The saved
 component has domain restricted by a proof of savedSlot.
+
+ReaderFieldsVisit2752 packages the reference comparison in SavedLink
+and the installed producer duties in Visit. Visit.same allows two
+different physical hashes and two different messages at one ticket.
