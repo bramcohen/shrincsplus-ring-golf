@@ -26,15 +26,15 @@ python3 -I -B tools/reader_time.py "$TSV"
 ```
 
 A **Check** line selects those commands by letter and names queue
-targets. In the worker checkout also run the following, setting MODULES
-to the concrete module names, including any changed helper and the named
-consumer. Submit separate jobs for successive commits. Use the worker
+targets. For tracked-only cards run the following in the worker checkout, using the expanded pilot lists from [cost_targets.py](../../tools/cost_targets.py).
+Set CARD to the card ID. The zsh array includes helpers and consumers. Submit separate jobs for successive commits. Use the worker
 queue path from onboarding.
 
 ```sh
 python3 -I -B tools/replay_notes.py --check
 git diff --check
-python3 -I -B "$BUILDQ/submit.py" "$NAME" "$PWD" "$(git rev-parse HEAD)" "$LABEL" $MODULES
+MODULES=("${(@f)$(python3 -I -B tools/cost_targets.py "$CARD")}")
+python3 -I -B "$BUILDQ/submit.py" "$NAME" "$PWD" "$(git rev-parse HEAD)" "$LABEL" "${MODULES[@]}"
 ```
 
 Include `#print axioms` for each delivered theorem. Report the commit,
@@ -48,6 +48,38 @@ per such card taking original and output directories as positional
 arguments. Read inputs without modifying them. For a generator chain
 feed the predecessor's output into the next pass. Preserve unmatched
 files. Assert the inventory counts before publishing a full run.
+
+Use the baseline closure_modules.tsv (SHA-256
+`585c04f2b5b4d91e28d2d160604e2ab4a4d963dece21ab42336d1d77a002fafa`)
+and the matching excluded-src inventory. Register every new tracked
+module in lakefile.toml globs, deleting retired names. Use the same
+options as its neighbors. Excluded job inputs are outside those globs.
+
+For F1..F4, B1, B2 and B4 the ordinary submit command cannot carry
+a replacement for an excluded input. Run the following after implementing
+the card generator. STAGE is a new empty private directory per pilot.
+The generator takes the extra manifest as the third argument and emits
+only those modules, using the two-character card prefix as its name.
+This command generates the pilot, unlike the counters above.
+
+```sh
+mkdir "$STAGE"
+python3 -I -B tools/cost_targets.py "$CARD" --stage > "$STAGE/modules"
+python3 -I -B "generators/Cost${CARD[1,2]}.py" "$EXCLUDED" "$STAGE" "$STAGE/modules"
+python3 -I -B tools/cost_targets.py "$CARD" > "$STAGE/targets"
+sed 's/^/import /' "$STAGE/targets" > "$STAGE/CostPilotProbe.lean"
+(cd "$STAGE" && LC_ALL=C shasum -a 256 *.lean > SHA256SUMS)
+```
+
+Check the emitted basenames against modules plus CostPilotProbe.
+Commit the generator, tracked source changes and digest manifest only.
+Send primary the full SHA, card, private stage location, targets and
+hashes for a primary-only src_dir queue job at that SHA. The queue
+copies those Lean files into the job, refreshes tracked names from
+the commit and resolves untouched exclusions via its ordinary extra
+source directories. Never put a tracked replacement in the overlay.
+The probe imports every target explicitly. Do not label a normal
+worker probe against old exclusions as a pilot result.
 
 Start with each stated pilot. Full counts below are for the inventory,
 not pilot savings or promised elapsed times. Do not add alternative or
@@ -121,7 +153,8 @@ pairLane at k−3 and use k−3+3=k. For monotonicity set X to fields
 
 Prove for X,Y<2^(144*48) that cmp X Y=true iff every field of X is
 ≤ the corresponding field of Y. Use R's final field argument.
-Define fastWF by these changes alone. **Keep** wf_ok_all by proving
+For comparison zero rewrite field 3 to top by the low padding
+check. Define fastWF by these changes alone. **Keep** wf_ok_all by proving
 `fastWF q S j b i = true → checkWellFormedAt q S j b i = true`
 and lifting via checkRange_zero and checkRange_of_forall.
 **Check** A and R, CStepG and CData. 23,809,056 reflexive comparisons
@@ -141,7 +174,14 @@ support of ρ and the checked pair equality to prove
     checkGuardAt q S g b r = true → checkGuardAt q S g b i = true
 
 under these hypotheses. Transport WF similarly. Enumerate the supported
-y=0 ranks once per q. **Keep** guard_ok and wf_ok_all at 11 and the
+y=0 ranks once per q. In PGuardQ12 define shared11 by the existing evaluated buildGuardBank
+expression with q=12, capN=9, stateByRank9 and gBankQ12. Prove
+`wf11 : checkRange 0 2002 (checkWellFormedAt 12 stateByRank9 11 shared11) = true`
+and `guard11 : checkRange 0 2002 (checkGuardAt 12 stateByRank9 gBankQ12 shared11) = true`.
+Defs imports PGuardQ12 and defines bank11 as shared11. StepG imports
+Defs and uses these proofs by definitional equality. On unsupported
+ranks both tests return true by unfolding.
+**Keep** guard_ok and wf_ok_all at 11 and the
 existing gBankQ equality. **Check** A, both StepG and Data modules.
 3,627,813 guard lanes → 664,734 plus rank and pair checks.
 
@@ -164,6 +204,28 @@ components. Induct as in termsAccFast_eq_termsAcc and copy the proof
 of checkStepFast_to_checkStep with this law replacing hcBank.
 Cache ro at (k,x+y,0,h,w) within a date and cell, proving equality
 by Nat.sub_sub. Never collapse x,y in addr.
+Define slots as List (ℕ × (ℕ × ℕ)) sorted by address, directory
+as List ℕ of length 32768, sentinel slots.length. Use getD with
+that sentinel, and getElem? for the slot. The validator tests directory
+length, every slot address <32768 and its pair by equality with
+cLeaf_3 address. Give StepB1, B1b, B2a, B2 the four consecutive
+half-open intervals [⌊i*n/4⌋,⌊(i+1)*n/4⌋) for n=slots.length,
+i=0..3. Split each interval into successive groups of at most 128
+with checkRange_join. Retain the existing rank slices in B2.
+For every s and tm, with slots validated and
+`lookup dir slots (addr s tm) = some p`, prove
+`p = cLeaf_3 (addr s tm)` by extracting the slot check at the
+successful index. Here lookup returns none on an out-of-bounds
+read or wrong address. An unsupported rank returns true before
+lookup. A failed term lookup returns false.
+
+Move the original dense definitions cLeaf_3, cBank_3, cN_3, cE_3
+and the 192 public cSub_eq_3_0..191 declarations verbatim to
+CDenseCompat importing CDefs and PCellCompact. Use a fresh name
+slotLeaf for cLeaf_3 in the new path. Retire the private dense
+192..255 proofs and dense assembly in B2. Keep the original public
+names in the same namespace in DenseCompat. Queue P4compat separately
+and never import it in the measured path.
 **Keep** step_block_3. **Check** T, CStepB2 and CData. Full rollout
 1,217,569 active leaves → 943,863, 421,985 offers lists → 136,271.
 
@@ -183,7 +245,12 @@ Given metadata, successor WF and scalar total A<B, prove for s<4
 where Y sums the products `((P%B^72)*W/B^19)%B^51` for successor
 panels P plus the repeated flat contribution. Use T's all-degree
 bound including discarded digits. Fall back on scalar failure.
-For the pilot import the existing StepG WF proof. P6 replaces this
+Use flatW*T*rep144 51 inside Y. For short lists sum each
+w times the 51-digit window of P starting at r, then extract each
+requested s. On A≥B compute the old 48-digit edgesAcc separately
+at each requested shift. For the pilot StepB1 imports StepG and uses
+`wf_ok_all 4 (by decide)`. The generic convolution helper imports
+PCellCommon, never StepG. P6 replaces this
 dependency with independent successor WF. **Keep** step_block_3.
 **Check** T, CDefs, CStepB2 and CData. 810,226 cores and 6,088,371
 mixed-width products versus 101,409,860 original shift terms.
@@ -203,7 +270,17 @@ WF and ap.1+2^68−1<R144. Prove equality to the rounded pair implies
 using T's descending-date proof. On guard failure check both original
 predicates. **Keep** step_block_10 and wf_ok_all by projections.
 **Check** T, CStepF, CStepG and CData. Roll out in descending date order
-with no step importing the aggregate StepG. Replaces 421,985 WF rows
+with no step importing the aggregate StepG. Name the per-cell theorem
+`wf_j : checkRange 0 2002 (checkWellFormedAt q S j bank_j) = true`
+with literal date suffix. F1 imports Defs for wf11, F publishes wf_10.
+Then E publishes 9, E1 publishes 8, D publishes 7, D1 publishes 6,
+C publishes 5, C1 publishes 4, B2 publishes 3, A publishes 2,1,0
+in that order. Each first slice imports the preceding publisher,
+in particular B1 imports C1 instead of StepG. StepG imports the
+publishers to assemble wf_ok_all, Data imports StepG. At unsupported
+ranks unfold both predicates. On failed numeric guards or pair mismatch
+use checkStepAt and checkWellFormedAt directly. Invalid metadata or
+address certificates fail validation. Replaces 421,985 WF rows
 and 20,255,280 inequalities when guards pass. Do not add P2's savings.
 
 ## Load
@@ -228,6 +305,13 @@ sizeAll. The new candidate coefficient for a+c≤6 is
 
     ∑ i=0..c, Y[i]*Z[a+c−i]*choose (a+c−i) a.
 
+In Suggest.eval build an immutable key map immediately before
+installing F for each j. Fold keys q j decoded with unfoldKey, threading
+the map through dates. Use (n,y,z,ty,tz,num 16 j,den 16 j) and store
+the pair of packed Y,Z. Capture the resulting map by value in the new
+pure F closure with the old U,F. Access field i as
+`(word >>> (256*i)) % 2^256`. For a miss, out-of-scope u,q,j, or
+a+c>6 call the original poly/coef. Use the map only in the host.
 Leave rare and broad unchanged. **Check** A, LA, LStage1, LJoin and
 LSizes. 244,200 requests → 16,764 within-load shapes. A checks all
 28 low coefficients on 6,214 distinct inputs.
@@ -241,8 +325,13 @@ n+y+z≤21, p,D as in L1 and a+c≤6. Expand Y(R^29) Z(R+R^29)
 with R=2^720, use degree ≤21 and coefficient sum ≤3841^21<2^256.
 Also prove `coef (pair 1 ^ N) a c = choose N c * choose (N-c) a`
 for a+c≤N≤21 by multinomial expansion, retaining higher degrees in
-rare and broad. **Keep** q5 by splitting leaves, rewriting only
-proved cases and evaluating the old test otherwise.
+rare and broad. Set p=num 16 j and D=den 16 j throughout. Define fastTest f'
+by Tree.test f' with f' the rewritten fastAt on valid decoded keys
+and f on all misses. Prove f'=f by funext and the coefficient
+lemmas, hence fastTest f' t=true → Tree.test f t=true for any t.
+**Keep** q5 by replacing every terminal decide proof in LStage5
+by this implication on its actual subtree and fast reduction.
+Keep Tree.join nodes intact. Do not also import alternative split files.
 **Check** A, LStage5, LJoin, LSizes. Replace extraction at exponent
 indices up to 609 in the product by two degree-six vectors. This
 moves the L1 shortcut into checked evaluation, without another claim
@@ -263,13 +352,23 @@ equality. On misses use the original test. Prove
     ∀ t, reuseTest aN legacy.tN t = true → Tree.test aN t = true
 
 under the above equality with legacy.cN=Tree.read legacy.aN legacy.tN,
-by induction and Tree.join. **Keep** q1LL, q1, q2, q3.
+by induction and Tree.join. Use hit : Tree → Nat → Option Nat, descending by < pivot, returning
+some word only for equal leaf keys, none otherwise. On a hit compare
+to the proposed word and fail on disagreement. On none use L4 if
+integrated, direct aN otherwise. The generic helper imports only
+Uniform2754Host. Stage1LL/LR/RL/RR import Alias29Check21B and LDefs.
+Stage2 imports Stage1 and Alias29Check21C. Stage3 imports Stage2 and
+Alias29Check21D. For stages 2 and 3 the four LL, LR, RL, RR subtrees
+are in the unsplit files in this closure. Replace terminal checks in
+those files, leaving the alternative split modules out. Prefix private
+copies of A2,A3,V1,C1,V2,C2 and prerequisites with reuseLocal.
+**Keep** q1LL, q1, q2, q3.
 **Check** T, LStage1LL, LStage1, LJoin, LSizes. Across q=15..21,
 39,501 of 104,181 first-three-date keys use legacy hits. Stop at N=3.
 
 ### L4 · Precompute group records
 
-**Depends** on none. **Files** Uniform2754LoadRecord (new), LStage4.
+**Depends** on none. **Files** Uniform2754LoadRecord (new), LRecords4 (new), LStage4.
 **Replace** groupDebt's non-tail total3 by a record per
 (q,j,k,x,y,tx,ty,a,c) within fixed U,F. Use the D_i,Z_i,H_i,L_i,J_i
 coefficients in T's group section, including the scalar-only case
@@ -286,7 +385,26 @@ prefix, build each record once, check its components by equality to
 the fold, then test all z,tz under it. Keep tree order by checking
 a directory from original leaf keys to records. Wrong keys fail.
 Only apply for q=15..21, u=16, Suggest.keys and t+x+y<11.
-Keep the exact original tail. **Keep** q4, then q1..q10.
+Define t=k+a+c, rem=min y (q−t−x), tz'=min ty rem. Check
+ty≤y, rem=y and tz'=ty before using a record. Keep the exact
+original tail. Add LRecords4 importing LDefs and Uniform2754LoadRecord.
+It owns one list of records per k=0..10, sorted lexicographically
+by (x,y,tx,ty,a,c). Within k the directory is a sorted list of
+(key,index) pairs. Use binary search, check key equality again in the
+record at index and reject any missing or mismatched required key.
+Validate consecutive 64-record slices against the original fold of
+all unscaled fields, including every D_i and O, with fixed q,j,U,F
+from a4. A single sampled multiplier is insufficient. Join slices to
+`valid4 : validRecords 16 21 7 (memo v3) (memo c3) records4 = true`.
+For any subtree t prove
+`validRecords 16 21 7 (memo v3) (memo c3) records4 = true → batchTest records4 t = true → Tree.test a4 t = true`
+where the first premise means the proposition proved by valid4.
+Induct over t, using the record equality per hit and the old leaf test
+outside scope. Stage4 imports LRecords4, replaces all terminal proofs
+and keeps its joins. For L5 let the record contain V and M checked
+against the D_i fold, with the same validator and lookup theorem.
+The generic LoadResidue arithmetic imports IntegerBase under its
+Alias29 prefix and is imported by LoadRecord. It has no cell imports. **Keep** q4, then q1..q10.
 **Check** T, LStage4, LJoin, LSizes. 23,408,700 unscaled edge requests
 → 2,608,956 inside 488,432 records, independent of L3.
 
@@ -447,3 +565,69 @@ piece retain those precise tests.
 prefix, then the q=30 entry and both first-width consumers. 35 sheets,
 19,126,652 bytes. Use the candidate interface in
 [the gate plan, S2](../Uniform2754GatePlan.md).
+
+## Exact staging and integration order
+
+The two lists emitted by `tools/cost_targets.py CARD --stage` and
+`tools/cost_targets.py CARD` are authoritative for the pilot inputs
+to overwrite and the probe imports respectively. Use aliases B1seven,
+B4Q34, B4Q44 for the named follow-on runs. Only the stage list gets
+generated. All other excluded files come from the original inventory.
+
+* **F1 and F2.** F1 uses original blocks and trees. For F2 stage the
+  eight N6 blocks at offsets 0,6,…,42 followed by the At0N48 tree on
+  each side, Early34/900 and Late34/500. Use original depots for the
+  isolated F2 measurement. For the combined measurement take the union
+  of F1 and F2 outputs. Both At0N184 trees consume the respective N48
+  results. Replay RimArithmeticFusionCompleted34.completed34 and
+  ChainRimAccepted. The other tree branches remain unchanged.
+* **F3.** Stage the seven matched inputs together. DefOneValues feeds
+  DefOne, DefDoubleValues feeds DefDouble, both DefShut tables feed
+  DefSide, DefCenter feeds EndCenter, EndLagValues feeds EndSecond,
+  EndLastValues feeds EndLast. All have prefix Uniform2754RimArithmetic.
+* **F4.** Stage EndExact78 and check all four RimArithmetic consumers
+  DoubleCheck, CenterCheck, OneCheck, MarginCheck and ChainRimBridge
+  with only the Uniform2754 prefix on the last.
+* **B1.** Stage both 17 and 28 for B9 first. Commit proof edits in
+  17B9OK, 28B9L, 28B9W and 28B9OK. Repeat B1seven replacing B9 by B7
+  only once the pilot is integrated. Do not alter H0,H2,H4.
+* **B2.** The source of the mask is the original excluded offers
+  columns in each parent, parsed by R's tables routine. Use a 729-word
+  array at (9*x+y)*9+z, each word with 18 little-endian 208-bit
+  digits, and a 3*(q+1) digit array at 3*k+f for the wide word.
+  Bound coordinates before indexing. An absent column is zero.
+  For the evaluated previous result, read a selected narrow digit
+  minus one only for w=false, f<3, k<6, x,y,z<9 and retained. Otherwise
+  use the wide digit when the original directOrWide selects wide,
+  f<3 and k≤q. On every other case call the original source at the
+  original arguments. Keep the original raw and result definitions
+  for the tests. PairedLowGenerate imports the common cache and
+  selection modules only. Each parent imports Generate and its own
+  original dependencies. At b=10 start from memo (fastFinish q).
+  For b<10 the isolated pilot reads the original next parent's result.
+  In the full run load the next parent's arrays in place of recursive
+  memo calls for the candidate. Proceed 10 down to 2 within q. No
+  parent imports an X or Done proof. At q=17 also retain the separate
+  W check. B2 owns parent generation, B3 owns all importer edits.
+  First test B2 with old X modules, then B3 with original parents,
+  finally stage B2 outputs over the B3 commit and probe both Done files.
+* **B3.** On the clean baseline run
+  `python3 -I -B tools/cost_targets.py merges "$TSV"` and save stdout
+  privately before editing. Each line gives old module, survivor and
+  importer. Append the bodies in emitted order to each survivor,
+  preserving namespace closures, deleting only redundant imports.
+  When old differs from survivor remove old from src and lakefile.toml,
+  replace the import in the specified Done module, and deduplicate
+  imports without sorting. For 28B4 use X0 for 0,1,2, X4 for 4,5,6
+  and X7 for 7,8. There is no X3. Verify 290 survivors over 198 parents
+  and 364 deletions on expansion. Replay each affected Done.
+* **B4.** Define ChainCompactHighQ30, ChainCompactHighQ34 and
+  ChainCompactHighQ44 importing ChainCompactHighFast. Each tag T
+  names Compact.Generated.sT. Project localWords i from sT.1[i]?,
+  tailWords i from sT.2.1[i]? with getD 0 and wideWord from sT.2.2.
+  The exact first-width consumers after the PairedHigh prefix are
+  BundleQ30B4Q30B3Q30B1U16Q30B1U32, BundleQ34B1U16Q34B1U32Q44B8Q44B7,
+  BundleQ44B2Q44B1U16Q44B1U32Q30B9, Q34B1U64Joined and Q44B1U64Joined.
+  Run Q30Entry, Q34Entry, Q44Entry respectively and Bind. Only the
+  selected q changes per pilot. Other q values in mixed bundles use
+  the original sources.
