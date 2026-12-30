@@ -7,9 +7,10 @@ import sys
 
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
-from RetainNumerators2752 import deck, digits, kind, read, refined, scale, streams, terms, young
+from RetainNumerators2752 import deck, digits, kind, read, refined, scale, streams, young
 from RetainPanelNumerators2752 import WIDTHS, terminal_fees
 from RetainTerminalTail2752 import by_count
+from RetainRankSeries2752 import ordinary
 
 
 def arrivals(u, b, q):
@@ -72,7 +73,7 @@ def tables(q, u):
             for (k, rem, tag, e, l, inc, seen), a in group.items():
                 c = k + e + l
                 a *= factors[k][e + l]
-                for h, s, t, v in terms(kind(u, b), k, e, l, inc, seen):
+                for h, s, t, v in ordinary(q, kind(u, b), k, e, l, inc, seen):
                     rows[h, s, c - s, x, rem, t, tx, tag] += a * v
             table.update((key, a) for key, a in rows.items() if a)
             del group, rows

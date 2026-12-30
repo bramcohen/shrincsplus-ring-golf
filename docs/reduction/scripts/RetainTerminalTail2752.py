@@ -8,7 +8,8 @@ import sys
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
 from Uniform2754WorkerThreeMenu import DEN, divisor, sleep, sparse
-from Uniform2754WorkerThreeWalkFees import G, cold, front, hot, rank, rear, selected
+from Uniform2754WorkerThreeWalkFees import G, cold, front, hot, rank, rear
+from RetainRankSeries2752 import terminal_row
 
 
 @cache
@@ -95,7 +96,7 @@ def by_count(q, k, minimum):
     @cache
     def joined(start, e, off, x, tx):
         parts = [Counter(), Counter()]
-        for (r, d, m, s), z in selected(start, e, k - start - e, off).items():
+        for (r, d, m, s), z in terminal_row(q, start, e, k - start - e, off).items():
             row = parts[d <= 1]
             for j, t in priced(r, d, m, s, x, tx).items():
                 if t:
