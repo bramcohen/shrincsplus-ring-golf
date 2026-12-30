@@ -9925,6 +9925,7 @@ globs = [
   "Uniform2752NonceTrialPaid",
   "Uniform2752NonceTrialService",
   "Uniform2752NonceTrialStep",
+  "Uniform2752NonceUndo",
   "Uniform2752NonceUnion",
   "Uniform2752NonceUpperMatch",
   "Uniform2752NonceUpperMenu",
