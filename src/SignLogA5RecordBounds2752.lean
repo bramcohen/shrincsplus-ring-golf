@@ -83,7 +83,8 @@ theorem edit_payload {rs : List Rec} {f : Rec → Rec} (keep : ∀ r, RecordOK l
     by_cases hi : i < rs.length
     · rcases List.mem_or_eq_of_mem_set m with mem | eq
       · exact old r mem
-      · rw [eq, List.getD_eq_getElem _ _ hi]
+      · rw [eq]
+        simp only [List.getD, List.getElem?_eq_getElem hi, Option.getD_some]
         exact keep _ (old _ (List.getElem_mem hi))
     · rw [List.set_eq_of_length_le (by omega)] at m
       exact old r m
@@ -94,7 +95,8 @@ theorem RecordsOK.tipped (ok : RecordsOK l H) (a : TipAt l I H s)
   change r ∈ ((Function.update H.frame H.active (tipFrame l H v tw)) j).recs at mem
   by_cases e : j = H.active
   · subst j
-    rw [Function.update_self, tipFrame] at mem
+    rw [Function.update_self] at mem
+    unfold tipFrame at mem
     rcases List.mem_append.mp mem with m | m
     · exact edit_payload (f := Rec.flagged) (fun _ h => h) (ok H.active) tw r m
     · rw [List.mem_singleton.mp m]
@@ -108,7 +110,8 @@ theorem RecordsOK.matched (ok : RecordsOK l H) (join : H.active < count l / 2)
   change r ∈ ((Function.update H.frame H.active (matchedFrame l H li ri v tw)) j).recs at mem
   by_cases e : j = H.active
   · subst j
-    rw [Function.update_self, matchedFrame] at mem
+    rw [Function.update_self] at mem
+    unfold matchedFrame at mem
     rcases List.mem_append.mp mem with m | m
     · exact edit_payload (f := Rec.flagged) (fun _ h => h) (ok H.active) tw r m
     · rw [List.mem_singleton.mp m]
@@ -122,7 +125,8 @@ theorem RecordsOK.appended (ok : RecordsOK l H) (join : H.active < count l / 2)
   change r ∈ ((Function.update H.frame H.active (appendedFrame l H li ri v)) j).recs at mem
   by_cases e : j = H.active
   · subst j
-    rw [Function.update_self, appendedFrame] at mem
+    rw [Function.update_self] at mem
+    unfold appendedFrame at mem
     rcases List.mem_append.mp mem with m | m
     · exact edit_payload (f := fun a => a.linked (recAddr l H.active H.top.recs.length))
         (fun _ h => h) (ok H.active) (tagIdx H.top (H.label l v)).getLast? r m
