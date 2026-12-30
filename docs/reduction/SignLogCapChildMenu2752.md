@@ -18,7 +18,10 @@ as before, a prefix on `SignerLog.image` with `ownerStop`, both certified
 halves at the state u with PC 0x6f60, and the cache invariant on return.
 The entry needs the installed values but does not require empty flags.
 The tip's successful list equation and freshness are separate hypotheses
-for identifying the stored record and ruling out a duplicate.
+for identifying the stored record and ruling out a duplicate. Carry
+`s.getReg .x26 = 0` separately from the caller's zero-twins invariant
+when applying `tipStored`. A scan miss preserves x26. The entry
+conditions alone allow a nonzero incoming value.
 
 ## Estimate
 
