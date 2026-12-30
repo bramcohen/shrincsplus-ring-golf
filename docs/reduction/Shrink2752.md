@@ -1857,3 +1857,19 @@ statements while avoiding second evaluation of raw during each test.
 [ShrinkMaskDigit2752](../../src/ShrinkMaskDigit2752.lean) proves pack_low and recover_digit. The small standalone check reported [propext] and [propext, Quot.sound] respectively at 419,823,616 bytes sampled peak. Integrated checks pending.
 
 [ShrinkMaskTests2752](../../src/ShrinkMaskTests2752.lean) derives wideTest, digit agreement, test and coherentCheck. The four standalone proofs with the preceding digit lemma as a parameter each reported [propext, Quot.sound]. Peak sampled memory was 438,599,680 bytes. Integrated reports pending.
+
+### Reusing every slice bound at the consumer
+
+For lo≤x<lo+n the implication
+`fitsSlice mask B lo n = true → fitsSlice mask B x 1 = true`
+uses j=x-lo, the in-range index of the larger test. The sole index of
+the singleton test is zero. Thus lo+j=x+0, and the entire two-coordinate
+Boolean at that position transfers without changing B or the mask.
+At each stage use the original disjoint slice partition of [0,9) to
+discharge this premise for every x. Apply coherent_of_fits once at the
+consumer. Each part statement follows from the corresponding slice
+bound by slice_of_fits, and broadOK follows from wideFits by wide_of_fits.
+All three opening inequalities and all steps of the induction to
+ReplayBound remain unchanged. Only the width propositions and openings
+need closed numerical evaluation. In particular no new parent imports
+a slice of its own output.
