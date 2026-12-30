@@ -91,3 +91,43 @@ startup. This test used the actual transposed columns, distinct
 synthetic 32-bit inputs, ordinary dates split two and two, and Python
 scalar reference sums. It excludes building the input rows, looking
 up results at each site and the rest of the rate calculation.
+
+## Packing the choices at one ordinary site
+
+For s ≥ 10 let a = (s−10)/4 with integer division. The valid dates
+span groups a through a−3. Negative dates have no contribution.
+At any ordinary request the block b is at least a, since s ≤ t+9
+in per, s ≤ j+9 at a front and b = s/4 at an arrival. Enable bit i
+for group a−i. The four-bit mask at flags f is
+
+    15 − ((2·(7−f)) shifted right by b−a).
+
+Indeed disabled bit k of the flags refers to group b−1−k, hence
+to bit 1+k−(b−a) if this lies in the mask.
+
+Use one base-2^48 digit per mask m = 0 through 15. For each lag
+contribution outside the joint maximum multiply its unmasked value
+by the constant with digit m equal to bit i of m. Here i is the
+distance of the lag's group from a. For the short lags use three
+constants with digit m indicating m mod 4 equal to 1, 2 or 3.
+Multiply by the three maxima, ordered newest group, preceding group
+and both. These products add without carries because the row sum
+including all long lags and early terms is below 8192. Digit m of
+the sum is exactly the requested transport. Dates below 10 use zero.
+The guard still uses its own two direct evaluations.
+
+The cost test adds a list of 46 packed site words and uses a shift
+and remainder after looking up the site and computing the mask.
+This removes all donor list indexing from subsequent ordinary calls.
+
+With a common list of 36 synthetic ten-coordinate donors, the
+synchronous Lean profiler (`Elab.async false`) reported **903 ms**
+type checking, including 865 ms for the ordinary sum of 3296
+requests and the remainder for the two guard requests. Peak RSS was
+518880 KiB. The ordinary test traverses every t from 0 through 43,
+all eight flags and t ≤ s < min(46,t+10), even at early and omitted
+slots. Its checked total is computed independently by the scalar
+lookup in the replay script. At this rate the two checks project to
+2.44 CPU hours across 9704 bands, excluding arrivals and fronts,
+tariffs, charges, proof integration and startup. This is a timing
+estimate on synthetic inputs, not a bound on the full build.
