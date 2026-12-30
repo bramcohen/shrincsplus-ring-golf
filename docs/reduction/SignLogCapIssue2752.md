@@ -108,3 +108,21 @@ new execution is needed. This preserves the identity of the
 returned tree even when different trees would yield the same
 mark. The paid progress fact used for a failure bound does
 not give the successful output buffer or verification suffix.
+
+## Nonrejecting prefixes and a failed top
+
+For any stop predicate the stopped interpreter prefix law
+at residual fuel zero identifies the final state with the
+first component of the run using exactly the prefix length.
+The stopped-path induction therefore gives an Arrived path
+to that state without using its exit code. This is valid
+for partial executions as well as halts.
+
+At sign entry the four setup words are unchanged. Execute
+them using the existing symbolic setup result at 0x1000.
+Compose with the physical tree prefix. If the endpoint is
+at 0x1010 with register x10 zero it supplies TopMiss and the
+two-instruction reject route already in the loop proof.
+This check uses one four-word code equality independent of
+the size of the tree. It needs no trace distinctness and no
+positive claim about the remaining fuel.
