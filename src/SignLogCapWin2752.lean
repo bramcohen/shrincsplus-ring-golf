@@ -33,7 +33,7 @@ private theorem debit_slots (more : count s ≠ 0) (debit : count t = count s - 
     apply Nat.pos_of_ne_zero
     intro e
     exact more (BitVec.eq_of_toNat_eq e)
-  unfold slots at le ⊢
+  unfold Attached.Route.LowerCall.slots at le ⊢
   rw [debit,BitVec.toNat_sub_of_le (show (1 : BitVec 32) ≤ count s from le),
     show (1 : BitVec 32).toNat = 1 from rfl]
   omega
@@ -50,7 +50,7 @@ theorem winning (env : Environment l s) (start : Stop p l s)
   rw [List.length_cons] at size
   have more : count s ≠ 0 := by
     intro zero
-    unfold slots at size
+    unfold Attached.Route.LowerCall.slots at size
     rw [zero,show (0 : BitVec 32).toNat = 0 from rfl] at size
     omega
   have pair := start.pair pc more
@@ -76,7 +76,7 @@ theorem winning (env : Environment l s) (start : Stop p l s)
   | last no empty _ =>
     rcases test with yes | ⟨_,nonempty,_⟩
     · exact absurd (no.symm.trans yes) (by decide)
-    have zero : slots t = 0 := by unfold slots; rw [done.debit,empty] <;> rfl
+    have zero : slots t = 0 := by unfold Attached.Route.LowerCall.slots; rw [done.debit,empty] <;> rfl
     cases xs with
     | nil => exact absurd rfl nonempty
     | cons => rw [List.length_cons] at size; omega
