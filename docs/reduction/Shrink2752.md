@@ -2298,3 +2298,30 @@ same argument preserves data, hence low at all indices.
 Both pilots round-tripped all 599 branch literals. The standalone decoder passed a repeated scale and literal example. Size 197,529 including 522 shared bytes, saving 399,546 from 597,075. Thirteen reports pending for the six original theorems and seven whole-function comparisons.
 
 Two runs in order InteriorPacked OverlapUnits OverlapLeft OverlapRight ExceptionTable DepleteWholeTable FutureTable DepleteTable InteriorWidth Base yielded identical trees. Manifest SHA256 `153542ef798cfa7439da95ab211dec74405064363c73f80887d8744eda5574a2`. All 1,179 literals and ten input hashes matched. Change OutsideTriple to OutsideStored for these nine suffixes, including internal imports. Change SmallBase to SmallSeed including in ShrinkSmallSeries2752. Net 719,814 saved of 1,062,069 after 522 shared bytes. The remaining 40 theorem reports and same_data are pending.
+
+## Assign histogram bins on first occurrence
+
+At each rank take quickProfile of testRank at the given mask.
+Pack the six fields in order left, mid, right, each stay then
+follow, in 20-bit slots. Traverse ranks starting with an empty
+list of distinct packed rows. Assign the index of the first equal
+row when present. Otherwise append the packed row and assign its
+old list length. Store each index in 11 bits, its count by adding
+one shifted by 11 times the index, and rows in 120-bit slots.
+Prefix invariant after j ranks: distinct rows in order of first
+occurrence, j assigned indices selecting those rows, and those
+indices counted with multiplicity. The new row case preserves
+all earlier indices since it only appends. The existing case does
+not change any row. Updating the selected count proves the count
+claim by induction. There are at most 2,025 ranks and hence all
+indices and counts fit 11 bits.
+
+Use the result as candidate data only. Keep the original size
+literal, the kernel slices checking every field and index,
+and the frequency proof by spectrum. Together these still prove
+Bucket.Good even without assuming a bound on computed profile
+fields. Check independently that every stored row is distinct,
+first occurrences yield consecutive indices, indices and counts
+repack exactly, and no high bits remain. Pilot U64B1N2At8 and
+U16B8N1At14, including equality of whole Bucket values in separate
+namespaces. This algorithm does not reorder the public catalogue.
