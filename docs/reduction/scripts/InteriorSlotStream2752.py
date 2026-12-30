@@ -1,7 +1,7 @@
 """Time a streaming 44-slot check. Pass j (1 or 15 for the reported runs).
 Run python3 -I -B docs/reduction/scripts/InteriorSlotStream2752.py 1 > Slots.lean
 The generated file uses one band (16,21,4,j,false), with fixed rational offsets.
-It is not part of the submission. See InteriorSlotCost2752.md.
+Add --finish for arrivals, fronts and guards. This is a timing test. See InteriorSlotCost2752.md.
 """
 import sys, math, ast
 from pathlib import Path
@@ -175,7 +175,8 @@ def gen():
         a, fee = F.price(q, c, y)
         vecs.append(a)
         return (a, fee)
-    chg = F.P.rates(u, q, e, j, tr, cover_price=observe).slots
+    ref = F.P.rates(u, q, e, j, tr, cover_price=observe)
+    chg = ref.slots
     sel = []
     for t in range(36):
         count = sum((bool(base[z]) for z in (t, t + 1)))
@@ -188,8 +189,36 @@ def gen():
     assert max(map(max, sel)) < 2 ** 31
     assert all((0 <= v < 2 ** 95 and 0 <= m < 2 ** 17 for row in chg for v, m in row))
     expected = pack([pack(ds, 32) + (pack([(v << 17) + m for v, m in row], 112) << 320) for ds, row in zip(sel + [[0] * 10] * 8, chg, strict=True)], 1216)
+    outputs = [f'o{i} <<< {1216*i}' for i in range(44)]
+    if '--finish' in sys.argv:
+        extras = [digit(site(i, i // 4), f) for f in [1, 3, 5, 7] for i in range(44)]
+        cut, stop = 4 * (j // 4) + 11, j + (3 if tr else 10)
+        for f in range(8):
+            for a, b in [(j+1, min(cut, stop)), (cut, stop)]:
+                vs = [expr(digit(site(i, j // 4), f)) for i in range(a, b)]
+                name = f'front{f}x{a}'
+                decl(name, maxlist(vs) if vs else '0')
+                extras.append(f'(({name} + 31) >>> 5)')
+        for f in [3, 7]:
+            def pick(lag):
+                return d(44-lag) if enabled(11, f, 44-lag) else '0'
+
+            name = f'guard{f}'
+            decl(name, reduce(plus(f'G{k} {pick(k+9)}' for k in range(5)), 130))
+            terms = [name, str(bias(44, True))]
+            for n, w, z in [(9, 3, 7), (10, 1, 3), (11, 0, 1)]:
+                terms.append(f'{w}*{digit(pick(n),0,32)} + {z}*{digit(pick(n),1,32)}')
+            for k in range(6):
+                if enabled(11, f, 30-k):
+                    terms.append(digit(f'l{30-k}', k))
+            extras.append(f'((({plus(terms)} >>> 20) + 31) >>> 5)')
+        correct = [v for row in ref.arrivals for v in row]
+        correct += [v for pair in ref.front for v in pair] + list(ref.guard)
+        assert len(extras) == len(correct) == 194 and max(correct) < 2**16
+        expected += pack(correct, 16) << (1216*44)
+        outputs.extend(f'({v}) <<< {1216*44+16*i}' for i,v in enumerate(extras))
     print('set_option profiler true')
-    print('theorem stream : ' + expr(plus((f'o{i} <<< {1216 * i}' for i in range(44)))) + ' = ' + hex(expected) + ' := by decide +kernel')
+    print('theorem stream : ' + expr(plus(outputs)) + ' = ' + hex(expected) + ' := by decide +kernel')
     print('end Timing')
 from contextlib import redirect_stdout
 import io, InteriorSlotCost2752 as I

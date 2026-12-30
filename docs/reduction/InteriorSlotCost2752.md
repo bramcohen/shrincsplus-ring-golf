@@ -229,3 +229,13 @@ two guard values in that order with 16 bits each. Use the
 single marked slot's separate 17-bit field only inside the
 44 slot records. This adds two packed maxima and no new
 ordinary tariff evaluations.
+
+With `--finish`, the kernel checked the 44 slots and all
+194 final values together. For j = 1, 15, 27 the profiler
+reported 798, 491, 214 ms respectively. The largest peak was
+748,960 KiB. The small reversals versus slot-only times reflect
+run-to-run variation. Scaling the central measurement by the
+ordinary count gives 1.35 hours. The site constant terms and
+tariff coefficients are still fixed before timing. The packed
+reference Nat is a test oracle only and must be replaced by
+feeding the rates directly to their consumer in production.
