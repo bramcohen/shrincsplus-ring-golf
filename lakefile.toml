@@ -2625,6 +2625,7 @@ globs = [
   "HT3LazyJoin131LeftBound",
   "HT3LazyJoin131PrependCross",
   "HT3LazyJoin131PrependLeft",
+  "HT3LazyJoin131RightBound",
   "HT3LazyJoin32CallerClean",
   "HT3LazyJoin32Empty",
   "HT3LazyJoin32List",
