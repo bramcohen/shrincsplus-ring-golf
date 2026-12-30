@@ -36,12 +36,12 @@ in Uniform2752KeygenPrefix. Neither key generation nor verification changes
 at the switch. The reader is data in Type, so use a noncomputable definition
 for its supplier. No variable, instance or placeholder may remain in X.
 
-**T, Sol after merging the correct files.** Use `w2-a5-integrate`
+**T, Sol after merging the correct files.** Use `bramcohen/w2-a5-integrate`
 `00eb9ae4b` (B) Images2752, SignLogCode2752 and SignLogImage2752 together.
 The exact glue is `have same : images2752 = SignerLog.sub := SignerLog.sub_eq.symm`.
 The code blob `b4e1506fb30` is the one in `w10-capsplit` `9c1dd1ff6`.
 That commit alone still defines images2752 with Signer.image, as do
-main and `opus-g1-sign-stack` `afd82582e` (G1). On those roots the
+main and `bramcohen/opus-g1-sign-stack` `afd82582e` (G1). On those roots the
 equality would give 7964 = 8006 by applying sign code length. Equal sizes
 do not transport a signing experiment. The older failure log also has
 8006 words, so length cannot identify the capped code.
@@ -75,7 +75,7 @@ theorem low2752 : 10^6 * (5713/4002 : ℚ) * tableCost repairRate ≤ 10375 :=
   comparisons, the latter the terminal walk receipts. Use the corrected
   ceiling and triangular support in [SourceReview](SourceReview2752.md).
   The large-load retained tables below bound a different expression.
-* **J, Sol for the final combination.** On `astra-w17-history-lean`
+* **J, Sol for the final combination.** On `bramcohen/astra-w17-history-lean`
   `fd8359741`, Uniform2752InteriorHistoryCertificate,
   `InteriorFold.Joint.History.joint_of_certificates families pays event cert wt total`
   gives `totalCost exactRows ≤ 4271/2`. Fix one kernel f, one
@@ -135,7 +135,7 @@ See [HeavyReview](HeavyReview2752.md) and [RetainedContact](RetainedContact2752.
 The supplier below only handles k = 1, i = 28 for H2 and H2m.
 Use `subst k` and `subst i` on this branch and apply
 `Recorded.first_bound_of_tables tables` and `Recorded.middle_bound_of_tables tables`
-in Uniform2752RetainedWireBounds on `w11-physical-supplier` `2c1b0c3c0`.
+in Uniform2752RetainedWireBounds on `bramcohen/w11-physical-supplier` `2c1b0c3c0`.
 In namespace LargePort.Retained.Recorded, open FirstCover.Tariff.Board.
 
 ```lean
@@ -146,8 +146,8 @@ theorem tables : Tables :=
 ```
 
 The two functions come from Uniform2752RetainedSelectionAll
-(`opus-e1-selection` `e9265d769`) and Uniform2752RetainedTransportAll
-(`opus-e1-transport` `1b6c24256`). The proof of endpoint membership
+(`bramcohen/opus-e1-selection` `e9265d769`) and Uniform2752RetainedTransportAll
+(`bramcohen/opus-e1-transport` `1b6c24256`). The proof of endpoint membership
 comes before j and the proof of j's bound before b. The missing front
 is exactly
 
@@ -160,7 +160,7 @@ is exactly
 For b = false, put r = firstRate e j false and z = i.val. Prove
 `capsOf 29 Q29.K = caps29` and `r ∈ rates20` on the supported cases.
 Use `sieve_le` and `rowB_eq` in Uniform2752RetainedFrontBound
-(`opus-d1-front-sieve` `3ebc95883`) with first = min (5-j) 2.
+(`bramcohen/opus-d1-front-sieve` `3ebc95883`) with first = min (5-j) 2.
 The remaining finite inequality is
 `(rowL r).getD (7 * min (5-j) 2 + z) 0 ≤ (price e j false).front i`.
 For b = true use the three-entry branch of upperRef directly, with
@@ -329,7 +329,7 @@ the sum is 725 / 2^142. The tail must hold for **each** sk and m.
 
 ### S11. All successful paths
 
-**Math.** On `opus-h1-s11` `63a354e81`, SignLogCapIssueStatement2752
+**Math.** On `bramcohen/opus-h1-s11` `63a354e81`, SignLogCapIssueStatement2752
 defines the exact missing `issue2752 : SignerLog.CapIssue.Statement`.
 
 ```lean
@@ -453,7 +453,7 @@ Check the startup image, register values and returned tree together.
 
 **Sol** for preservation once the physical walk is available. B
 SignLogBootBanks2752.startupOfBuilt supplies StartupBanks.
-SignLogWalkWrites2752.walk_all_writes (from `astra-w17-walk-writes-lean`
+SignLogWalkWrites2752.walk_all_writes (from `bramcohen/astra-w17-walk-writes-lean`
 `bc52340f2`) carries WalkWrites into the WalkEnd postcondition.
 Use it at the actual seek state w and the same tree. If the walk is
 replayed separately, identify endpoints by a deterministic prefix
@@ -519,7 +519,7 @@ The exact residual lemma is `∀ p l, RecordBounds p l`, i.e. for fixed p, l
 ```
 
 Transcribe the induction from SignLogA5RecordBounds2752.md on
-`astra-w17-record-bounds` `b1b848036`. The return contract is
+`bramcohen/astra-w17-record-bounds` `b1b848036`. The return contract is
 
 ```lean
 Launch x d w → Entry x d w l y u s → ∀ f : Hash, ∃ t i qs,
@@ -532,7 +532,7 @@ B SignLogLowerReturnBuild2752.Entry.commonBuild, SignLogLowerReturnSeek2752.comm
 SignLogLowerReturnLane2752.SeekStop.realize, SignLogLowerReturnLoop2752.together,
 SignLogLowerReturnEnd2752.SearchSpan.finish and SignLogLowerReturnResult2752.matchModels
 share one trace. Retain HeapFrameRun.frame_prefix and step_frame in this chain.
-Use the revised branch split in `astra-w18-step-lean` `dd59fc69c` for the
+Use the revised branch split in `bramcohen/astra-w18-step-lean` `dd59fc69c` for the
 x4/x6 BEQ. A test exploring both continuations needs a bound on both.
 In B SignLogA5Projected2752 apply `reportsAtHash out launch entry f` for
 `Reports f x.v s l y x.p (baseAt x.p l) (chosenAt x.p l) (reportSteps l)`
@@ -541,12 +541,12 @@ for x.h. Instantiating the latter first discards the required generality.
 
 ### Single execution for the resource proof
 
-**Sol.** W2 merged `opus-c1-cost27` `e20ed1265` at `d66107f28`.
+**Sol.** W2 merged `bramcohen/opus-c1-cost27` `e20ed1265` at `d66107f28`.
 Keep the SignLogHeapInstallLinks2752 import in SignLogHeapFrames2752
 to avoid the cycle through SignLogHeapLinks2752. Keep 2627 in
 SignLogHeapCostBound2752, distinct from 2616 for the physical miss.
 Use SignLogHeapInitialPrice2752.initial_search_room and the accounting
-in SignLogOfferSlack2752.md (`astra-w18-offer-price` `39a6747b8`).
+in SignLogOfferSlack2752.md (`bramcohen/astra-w18-offer-price` `39a6747b8`).
 The initial allowance includes setup, initial potential and
 62 times (credit + 1). The per-slot prices are 198 and 199.
 
@@ -576,7 +576,7 @@ a bound to PathWindow.setupCost, since rootSetup uses 403 + 74 times length.
 
 Use B SignLogA5History2752.history and SignLogA5Front2752
 `firstSeeks launch ready : ∃ s a b, Front x d w y u s a b`.
-At that very pair a,b apply `astra-w19-a5-permit` `1f176a9d4`
+At that very pair a,b apply `bramcohen/astra-w19-a5-permit` `1f176a9d4`
 SignLogA5OwnerRank2752
 
 ```lean
@@ -594,7 +594,7 @@ This last statement is Advances. **Sol** for B SignLogA5Budget2752
 Succeeds with 700000359+1 for some (), and Miss with 700000359,
 HasCounts and TopBank for none.
 
-**Math.** On `w12-cap-walk` `3ab196cc6` SignLogCapOwnerClose2752
+**Math.** On `bramcohen/w12-cap-walk` `3ab196cc6` SignLogCapOwnerClose2752
 LogCap.OwnerStart.owner takes Walk to OwnerWithDecode at z tree h mark i j.
 Prove Walk at those indices, namely
 
@@ -611,7 +611,7 @@ the low 32 bits of the cached pointers at both links, and
 Establish these facts on the reached state and preserve the provenance
 of the two cached children across insertions.
 
-On `w8-child-insert-b` `ed91b01d9` SignLogCapChildTargetOwner2752,
+On `bramcohen/w8-child-insert-b` `ed91b01d9` SignLogCapChildTargetOwner2752,
 Signer.Scan.Stores.Owner.LogRows.Installed.targetOwner takes BootPaths sk m,
 the top evaluation at h, the mark pick, Reached at ref and OwnerReturn
 at ref. Its conclusion is
