@@ -1406,3 +1406,5 @@ at most about 16 thousand bits per fixed triple instead of a
 13.7-million-bit packet at q=28. Its tradeoff is about 435 products
 per row if every triple is requested. Benchmark both dense and
 sparse triple use before choosing.
+
+[SourceFixedPowers2752](../../src/SourceFixedPowers2752.lean) proves the guarded slice identity. On a synthetic row with six entries (1021,141,103333,17771,17717,300123) and frequency 2025, summing j=7 across all 435 triples at q=28 took 89.7 ms versus 1.17 s, peaking at 434 versus 956 MB. Both tests matched the digit of 2025 times the 28th power of the sum without axioms.
