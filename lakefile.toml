@@ -2498,6 +2498,7 @@ globs = [
   "HT3LaunchVisits2752",
   "HT3LaunchWaiting1282752",
   "HT3LaunchWorkRetained",
+  "HT3LaunchWorkStack",
   "HT3LazyAdvancedLeftTip",
   "HT3LazyAdvancedPairHistory",
   "HT3LazyComparedBuiltDescent",
