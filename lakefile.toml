@@ -2482,6 +2482,7 @@ globs = [
   "HT3LaunchTransitionState",
   "HT3LaunchUp2752",
   "HT3LaunchVisitFullState",
+  "HT3LaunchVisitServiceFull",
   "HT3LaunchVisitStack",
   "HT3LaunchVisitState",
   "HT3LaunchVisitZeroNext",
