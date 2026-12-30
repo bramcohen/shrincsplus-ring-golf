@@ -75,3 +75,24 @@ order produced. A consumer needing random access or extra grouping
 must separately account for that cost. Memory scales poorly if the
 kernel retains the intermediate words. Avoid a single reduction
 containing all rows.
+
+### Arithmetic form of the proof
+
+A simpler read uses two consecutive extractions at radices T and X.
+For row size at most 620000 every linear value at X is bounded by
+620000 X, since X≥1. A fixed k+l+t≤28 therefore contributes at most
+(620000 X)^28. Even with all weights, 2025 (620000 X)^28 < X^29 = T.
+So the sum of words has no carry between T-digits. Apply Radix.extract
+at k and then the original j-digit read of the resulting fixed slice.
+The original slice_eq supplies the multinomial factor unchanged.
+This avoids proving any global digit guard by computing a word at
+all positions.
+
+For an unweighted row start with sum of (A(X)T)^k over 0≤k≤28.
+Use a geometric series or 29 iterations w ↦ 1+A(X)T w from zero.
+At each step from current length n+1 to n, the low part is below
+T^n by induction on n: append one digit bounded by T−1. The discarded
+term is a multiple of T^n. Thus truncating first and multiplying
+by the new linear value gives the intended next word. Perform t
+increments in C then l in B and weight only at the end. This gives
+a reusable row word indexed by (l,t), independent of k and j.
