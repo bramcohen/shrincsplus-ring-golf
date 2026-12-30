@@ -2,7 +2,9 @@
 
 Run python3 -I -B docs/reduction/scripts/RetainedRankPacking2752.py
 """
+import re
 import sys
+from collections import Counter
 from pathlib import Path
 from math import factorial
 
@@ -48,9 +50,46 @@ def inclusive(group, support, force, c, m, last):
     return row
 
 
+def profiles(book):
+    name, n = blocks.CH.BOOKS[book]
+    pattern = r"^def " + name + r" : Nat := 0x([0-9a-f]+)$"
+    packed = int(re.search(pattern, blocks.CH.alphabet(), re.M)[1], 16)
+    seq = [tuple((packed >> (16*i + 4*j)) % 16 for j in range(4)) for i in range(n)]
+    words = blocks.CH.words(book)
+    assert Counter(seq) == words
+    losses = {w: blocks.CH.losses(w, words) for w in words}
+    for d, group in enumerate(blocks.CH.profiles(book)):
+        index = {v: j for j, v in enumerate(group)}
+        assignments = {w: index[tuple(blocks.CH.profile(losses[w], d, r) for r in range(5))]
+                       for w in words}
+        ix = sum(assignments[w] << (12*i) for i, w in enumerate(seq))
+        assert Counter(assignments[w] for w in seq) == {index[v]: k for v, k in group.items()}
+        table = 0
+        for v, k in group.items():
+            assert 0 < k < 4096 and len(v) == 5
+            assert all(0 <= a < 65536 and 0 <= b < 65536 for a, b in v)
+            code = k + sum((a + 65536*b) << (12 + 32*i) for i, (a, b) in enumerate(v))
+            table += code << (172*index[v])
+        yield d, len(group), table, ix
+
+
+def emit():
+    for book, z in enumerate((0, 1, 2, 8)):
+        for d, n, table, ix in profiles(book):
+            mask = "{" + ",".join(str(i) for i in range(4) if d >> i & 1) + "}" if d else "∅"
+            key = f"{book}_{d}"
+            print(f"def data{key} : ℕ := {hex(table)}")
+            print(f"def indices{key} : ℕ := {hex(ix)}")
+            print(f"theorem valid{key} : checkProfile {z} {mask} {n} data{key} indices{key} = true := by")
+            print("  decide +kernel\n")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
+    if sys.argv[1:] == ["--profiles"]:
+        emit()
+        return
     assert blocks.FIELD == 328 and blocks.LAW == 2**320 and blocks.B == 2048
     assert 2025 * (16 * 2025)**34 * (64 * 2025)**14 < 2**800
     bound = sum(blocks.ceildiv(4**m * 2**320, 4096**m * factorial(m)) * 2048**m

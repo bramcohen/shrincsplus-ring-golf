@@ -150,3 +150,40 @@ is 2^759. Every coefficient is at most P(1), so extraction works
 in this fixed base as well. The script also compares the packed
 threshold calculation to direct helper counts at all 16 subsets
 for each of the 1,004 distinct targets across the four alphabets.
+
+## Checking the joint profiles
+
+Each mask for a book has a dictionary of k joint profiles. A profile
+carries a 12-bit multiplicity and five pairs of 16-bit coefficients,
+in order r=0..4. The four books have 663, 893, 1838 and 1559 total
+profiles over 16 masks. At 172 bits per profile the hex data take
+212979 bytes, plus an assignment of each occurrence to its profile.
+At 12 bits each the latter takes 191040 hex bytes. Profiles need not
+be distinct.
+
+For each occurrence i check that its assignment j is below k and
+that the five factors read from entry j equal the five fastForm
+values at base 2^800 for the actual target i. Check also that
+the sum over occurrences of 4096^j equals the base-4096 number
+with digits the k stored multiplicities. The actual count of any
+index is at most the alphabet size <=2048. Therefore there is no
+carry, and uniqueness of the digits gives equality of each count
+with its stored value. Every polynomial summand depends only on
+these five factors, hence grouping by assignment and weighting by
+these counts yields exactly the original polynomial at base 2^800.
+
+The occurrence check can skip an entry if a next entry exists and
+both the target word and the assigned index agree with that next
+entry. Induct from the end of the list. The last entry of each
+such run must still pass its five comparisons. The multiplicity
+calculation uses every assignment, including the skipped repeats.
+
+Reproduce the declarations between the profile markers with
+
+```sh
+python3 -I -B docs/reduction/scripts/RetainedRankPacking2752.py --profiles
+```
+
+The generated section takes 401,312 bytes. Each of the 64 checks
+has its own kernel proof. The tables supply inputs only. No
+backward vectors are stored in them.
