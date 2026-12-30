@@ -397,3 +397,9 @@ uses splitB with physicalBootGoal. Separately trialInputsB has the
 signature of trialInputs with Prepared replaced by PanelAt. Apply
 trialInputsFromWriter with trialWriterB on the prior node. In
 particular its panel argument does not require Clear.
+
+ReaderInstalledTrace2752 projects the full installed source to
+RunGrid.gate through tracedExpanded and runGate.
+
+ReaderInstalledSplit2752 uses a single PanelAt predicate for
+splitInstalled and trialInputsB with their respective time ranges.
