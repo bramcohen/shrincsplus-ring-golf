@@ -156,3 +156,38 @@ Consequently the first ordinal component identifies a unique sign
 index on a fixed destination, even if the same message is repeated.
 The sign step itself is excluded from the count, including when the
 execution ends immediately after that step.
+
+## Stop at the first payment, before testing the upper stages
+
+One can weaken the first launch further. A payment at p already
+fixes the selected place. Charge the first such payment, even when
+a later upper test in that visit rejects. All prior visits in that
+sign were elsewhere. All prior signs were active since the earliest
+payment is no later than the witnessing issue. Earlier grants cannot
+come from p, since issuance at p would require a payment there.
+
+For two completions of the same PM fibre, prove equality of the full
+top scan, salt and digest answer at every upward index. Indeed the
+deleted Atom has first word incompatible with KeyWord by Fields.not_key.
+Apply qall_root_layer and word_scan. The salt seed has no classified
+row by seed_row. With this seed fixed the stream query is identical
+and has tag 3, excluded by Fields.unframed. Thus its answer agrees.
+
+Define payments sk m h mark fuel i j fs as a chronological list.
+Return [] at zero fuel or outside Active i j. Otherwise selectPhys
+using answer at i. For a skip recurse at i+1 with one less fuel.
+For a selection q, prepend q and stop on success, or recurse at i+1,
+j+1 after prepending (q,failure stage) to fs. Use TargetStages.visit
+with the actual saltAt and answer. Define signPayments by taking the
+mark of the returned top pair, or [] on a miss, starting at zero
+counters with 2^25 fuel.
+
+If p occurs on the old list, there is a k with j+k < 15 and entry k
+equal to p in both lists. Induct on fuel. Inactive or empty lists
+cannot contain p. A skip invokes induction unchanged. At a selection
+of p take zero using Active. Otherwise otherVisit gives the same
+outcome, including the stage of a failure. Success contradicts
+membership. In the failure case apply induction on the identical
+history extension and add one to the index. This proves a common
+Fin 15 payment slot for signPayments. It requires no assertion about
+the outcome at p or about success on the second completion.
