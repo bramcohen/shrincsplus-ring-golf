@@ -7186,6 +7186,7 @@ globs = [
   "Uniform2752InteriorJointDesc",
   "Uniform2752InteriorJointFirst",
   "Uniform2752InteriorJointGuard",
+  "Uniform2752InteriorJointGuardPrivate",
   "Uniform2752InteriorJointPaths",
   "Uniform2752InteriorJointProduct",
   "Uniform2752InteriorJointSchedule",
