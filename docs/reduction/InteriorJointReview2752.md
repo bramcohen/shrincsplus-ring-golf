@@ -159,3 +159,45 @@ gives 2233195647. Scaling everything gives
 The cap is 4271·2^19 = 2239234048, leaving 6023742 ticks.
 This checks the totals from the stated pair ceilings independently
 of the unproved physical comparison and per-pair evaluation.
+
+## Smaller state and a necessary terminal correction
+
+The proposed raw address fails `physical_program.terminal` even at
+a state with change=1, flag=0, count=0 and zero guard. The premise
+requires change=0 for every state. Define the terminal predicate T
+by change=0, flag in {0,4}, count ≤ 12 and exceeded=false. Use
+
+    a b s = if b = 11 ∧ ¬ T s then ⟨0,0,0⟩ else raw s
+
+and guard zero off T. Assuming 0 ≤ physGuard 0 0 (a sum of
+nonnegative terms), the terminal inequality off T follows by
+nonnegativity. On T it is equality. Require every component step
+entering boundary 11 to vanish off T. Then the change to the
+address preserves `PhysicalStep.link` on its nonzero support and
+every `sideCost` by rewriting as a sum of indicators and splitting
+on zero weight. No entry address changes.
+
+Drop layer entirely. Take X = Fin 13 × Fin 8 × Fin 29 × Bool,
+6032 states instead of 72384. Each trace position already specifies
+the layer. For a formal reindexing, write i_b x = (b,x). Restrict
+init to i_0, guard to i_11, each mark and weight at b to
+(i_b s,i_(b+1) x), and project the trace pointwise. For a fixed
+projected trace there is exactly one correctly layered lift.
+All description traces are correctly layered, hence the fibers
+over the lift and projection agree. Products and marks agree
+termwise. Initial mass at count c comes from the single state
+(0,0,c,false) if c ≤ q, and otherwise from no states since
+choose q c = 0. Successor sums lose only zeros provided each
+component weight vanishes outside layer b+1. This removes a
+factor 12 from each state sum and 12^12 from the ambient trace
+cardinality. These are cardinalities, not kernel timing claims.
+
+Finally the local-mode remark in §3.4 item 1 reverses the change
+direction. Read `ChangeSource` with `PhysicalDate.ordinary.addr`
+and `PhysicalStep.link`. In forward time plain takes 0 to 0,
+old takes d to d, localOp takes d to 0. At the first block
+the incoming code is zero and each alternative emits its own
+continuation code (zero for a local operation). Use the stored
+flags lookup for old codes, requiring uniqueness. This agrees
+with item 2's carried interval and permits a nonzero code after
+the first block.
