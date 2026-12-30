@@ -176,3 +176,5 @@ These are sufficient checks and the floors introduce no assumption
 that a denominator divides the allowance.
 
 [SourceWalkEquality2752](../../src/SourceWalkEquality2752.lean) telescopes the fixed-denominator recurrence to equality for the actual widthCost.
+
+[SourceTargets2752](../../src/SourceTargets2752.lean) eliminates conversion premises and deduces the retain bound from just the direct and Walk numerator comparisons.
