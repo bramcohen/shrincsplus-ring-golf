@@ -66,3 +66,47 @@ function never observes tariffOf. Rewriting the fold by this
 function equality transfers the final equality from the
 modified inputs to the original rates, with no change to the
 descriptor computation or any data for individual slots.
+
+## Checks
+
+The prefix test on band zero compared both tables, all selected
+vectors and all charge rows, using 5.71 s and 1808560 KiB peak.
+The full proof scratch with the forward computation, charges,
+arrivals, fronts and guards took 4.89 s for the closed equality.
+The 57 axiom probes including earlier transport and finish
+results had only standard axioms. This combined file peaked
+at 7134992 KiB. The result ratesF_tariff only needs the price
+identity for the merged function g and the two table and
+descriptor identifications. It takes no per-band certificates.
+
+The smaller timing tests compare all 44 charge rows, 176
+arrivals, 16 front components and two guard values. They use
+the same definitions without the heavy proof imports. Each
+closed equality used only propext. All have u = 16 and e = 4.
+The cases exercise all four layouts and both triple settings,
+without assuming the cases belong to the frozen menu.
+
+| q | j | triple | kernel seconds | peak KiB |
+|---|---|---|---|---|
+| 21 | 1 | false | 5.03 | 1831024 |
+| 22 | 15 | true | 4.14 | 1631712 |
+| 26 | 27 | false | 2.73 | 1375344 |
+| 28 | 9 | true | 4.82 | 1777616 |
+
+To generate a probe, run
+`python3 -I -B docs/reduction/scripts/InteriorSlotState2752.py 21 4 1 0 GROUPS.lean`
+and check the output with Lean 4.33.1. The last numeric argument
+is the triple bit. Use the load's literal groups, one per line
+of the form `def G222 : Grouped := .inl (93, (...))`. For load
+21 the source is branch bramcohen/opus-h1-band4, file
+Uniform2752InteriorBandTariffGroup21.lean. For the other loads
+order the fees by first occurrence as in the same branch's
+Uniform2752InteriorBandTariffLit.py and Uniform2752InteriorBandTariffGroup.py.
+The probe uses empty fallback tariffs. It tests arithmetic
+agreement with Python. The supplied literals still require
+the separate group equality proofs for ratesF_tariff.
+
+The source savings do not settle the time gate. For example
+a flat 4.14 s per band would already take about 11.2 hours for
+9704 bands before the value computation. This projection uses
+one middle case and is not a bound.
