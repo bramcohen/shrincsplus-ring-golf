@@ -2546,3 +2546,5 @@ list sizes multiply the convolution of the two smaller count laws
 by choose(n,x) choose(m,y), then sum. At one residue the count is
 concentrated at nm. Truncating after index 79 preserves every lower
 coefficient since degrees are nonnegative.
+
+Redirect PortPairTab → PortPairNew and SearchCost → SearchRows. Including PairRows the modules use 17,211 bytes, saving 176,323 bytes. SHA256 for PairRows `2c388c4bfe2d42dfddf60a6ddc641b4e5d6e46e8cc07dda63578e0d361f4f335`, PortPairNew `f3cf80e64516e0eb15a0ede3a27b85a7e722f5540e428c7a846c720b587c7b0b`, SearchRows `180c1e6c9889da4690b28ed4737389087ef7b3c53b8b61e1f07e4f46a3211b6d`. Queue checks both whole-list identities as well as the original two theorems.
