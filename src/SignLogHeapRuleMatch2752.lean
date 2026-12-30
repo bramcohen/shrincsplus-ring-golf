@@ -22,7 +22,8 @@ This module gives the logical side of the existing machine lemma
   the logical heap only.
 
 * `Stored s t v n m tw` is the machine exit of the match as a plain memory and register
-  specification: END advanced by 32, the new record (`HT3.Matched.Record`), the flag of the new
+  specification: registers outside `x1 :: HT3.Matched.changed` kept (on the installed image the
+  append word is a helper call, which sets x1), END advanced by 32, the new record (`HT3.Matched.Record`), the flag of the new
   record, a twin `tw` below `n` whose +24 dword is `TopTwins.flag` of its old value,
   every other dword at or above 0x2060 kept apart from the active frame's first dword, the new
   slot and the twin cell, and the tree word kept.
@@ -30,8 +31,8 @@ This module gives the logical side of the existing machine lemma
   the resume word (`AtResume`), and `tw = firstTwin H.top.recs lo hi`, so the successor is a
   function of `H`, the operand slots and the reply `v`.
 
-The machine side, deriving `Stored` and the exact step bound `7n+51` from
-`SignerLog.Scan.PathWindow.nonroot`, is a separate module. There are no hypotheses beyond
+The machine side, deriving `Stored` and the step bound `7n+55` from
+`SignerLog.Scan.PathWindow.Matched.nonroot_new`, is a separate module. There are no hypotheses beyond
 `MatchAt`, `Stored` and `TwinSpec`. All facts about `s` are read from `Realizes`.
 -/
 
@@ -379,7 +380,7 @@ def TwinSpec (s : MachineState) (v : BitVec 256) (n : ℕ) : Option ℕ → Prop
 
 /-- What the machine leaves after a nonroot match, with `tw` the twin found. -/
 structure Stored (s t : MachineState) (v : BitVec 256) (n m : ℕ) (tw : Option ℕ) : Prop where
-  regs : RegsPreserved HT3.Matched.changed s t
+  regs : RegsPreserved (.x1 :: HT3.Matched.changed) s t
   veto : t.getReg .x26 = if tw.isSome then 1 else s.getReg .x26
   startEq : TopHash.start t = TopHash.start s
   endEq : (TopHash.slot t).toNat = (TopHash.slot s).toNat + 32
@@ -586,7 +587,7 @@ theorem MatchAt.source_keep (a : MatchAt l I H s li ri) (st : Stored s t v n m t
 theorem MatchAt.regs (a : MatchAt l I H s li ri) (st : Stored s t v n m tw) :
     Regs (H.matched l li ri v tw) t := by
   have r := a.here.real.regs
-  have k (x : Reg) (h : x ∉ HT3.Matched.changed) : t.getReg x = s.getReg x := st.regs x h
+  have k (x : Reg) (h : x ∉ .x1 :: HT3.Matched.changed) : t.getReg x = s.getReg x := st.regs x h
   refine ⟨(k _ (by decide)).trans r.state,(k _ (by decide)).trans r.control,
     (k _ (by decide)).trans r.mode,(k _ (by decide)).trans r.root,
     (k _ (by decide)).trans r.batch,(k _ (by decide)).trans r.packet,
