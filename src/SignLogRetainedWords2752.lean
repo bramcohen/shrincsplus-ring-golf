@@ -25,7 +25,6 @@ attribute [local irreducible] msg Alias29.Contest.SaltWire.index
 open Attached.Route (HeadFrame HeadTrail OwnerInputs)
 open PathWire (Span)
 open Alias29.Images.FieldTree (Node InMerkle)
-open Verifier (Last PathFull DrawEntry)
 open Verifier.Reference.Selected (leafWord)
 variable {x : Paid} {d w u z a b s t i : MachineState} {y : ℕ}
 
