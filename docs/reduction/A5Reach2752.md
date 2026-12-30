@@ -145,3 +145,33 @@ callback reserve is at most 193369778 ordinary for 1150000 slots.
 After reserving those blocks and cycles, the physical seek parts
 have 788936 blocks and 461930429 ordinary remaining. No assumption
 on random draw frequency entered this calculation.
+
+## Separating local seek transitions from callback accounting
+
+Fix the scan frame F and caller exit E (both predicates on states).
+Let S b o x describe a seek or interior search checkpoint, excluding
+callback costs. Initially b = 788936 and o = 461930429. Require only
+the following rules on S with F x and pad x < 14. Run a Charge of c
+blocks and d ordinary to v, returning one of
+
+1. E v, with c ≤ b and d ≤ o,
+2. F v and S b' o' v with unchanged slots and pad, c+b' ≤ b,
+   d+o' ≤ o and b'+o' < b+o,
+3. F v at a ready offer, unchanged slots and pad, same non-strict
+   inequalities on c,d,b',o'. Identify its owner row by the link.
+   Every Done with Resume restores S b' o' at its result. Every Done
+   with tag one has SelectedReturn there.
+
+The lifted invariant at total bounds B,O is the existence of b,o
+with S b o x, F x, pad x < 14, b + slots x ≤ B and o + C(x) ≤ O.
+Case 1 closes immediately. In case 2 use the exact lifted budgets
+at the successor. Equality of pad and slots preserves C, hence total
+strict descent. In case 3 compose cycleStep at v. A terminal return
+is paid by positivity of slots and the bound on its charge. On
+resume use exact lifted budgets again. One slot was consumed, so
+strict descent holds even if the seek itself was empty. The initial
+inequalities follow from FreshCounters. This proves Spends at the
+lifted invariant, so the search proof is independent of the physical
+callback costs. It leaves the search steps, preservation on resume
+and selected records for the local invariant, plus SelectedCheck for
+semantic acceptance.
