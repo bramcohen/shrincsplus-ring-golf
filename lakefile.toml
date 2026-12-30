@@ -2532,6 +2532,7 @@ globs = [
   "HT3LazyComparedParentLink",
   "HT3LazyComparedPersistent",
   "HT3LazyComparedReturnedFrame",
+  "HT3LazyComparedReturnedKeep",
   "HT3LazyComparedReturnedMode",
   "HT3LazyComparedReturnedRegs",
   "HT3LazyComparedReturnedTree",
