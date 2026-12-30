@@ -6,7 +6,6 @@ namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Alias29.U2752.KeygenPath (selfRunUntil)
-open Uniform2752.Reuse.Mask (Addr)
 open Uniform2752.Asked (calls calls_pure)
 open Issue (Prefix TracePrefix Endpoint)
 open scoped Classical
@@ -15,12 +14,12 @@ set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
 noncomputable section
 
-def good (h : Hash) (C : MachineState → Prop) (a : Addr)
+def good (h : Hash) (C : MachineState → Prop) (a : Uniform2752.Reuse.Mask.Addr)
     (s t : MachineState) (e : ℕ) : Prop :=
   Prefix image h C s t e ∧
   ∃ zs, TracePrefix h C s t e zs ∧ ∀ q ∈ zs, permitted a q
 
-def finished (h : Hash) (C : MachineState → Prop) (a : Addr)
+def finished (h : Hash) (C : MachineState → Prop) (a : Uniform2752.Reuse.Mask.Addr)
     (s : MachineState) : Prop :=
   ∃ t e, good h C a s t e ∧ Endpoint image C t ∧ e ≤ CYCLE_LIMIT
 
@@ -31,7 +30,7 @@ theorem goodTrans : ∀ h C a s t u i j,
   intro q mem
   exact (List.mem_append.mp mem).elim (hx q) (hy q)
 
-variable {h : Hash} {C : MachineState → Prop} {a : Addr} {s t : MachineState}
+variable {h : Hash} {C : MachineState → Prop} {a : Uniform2752.Reuse.Mask.Addr} {s t : MachineState}
 
 theorem goodRefl : good h C a s s 0 :=
   ⟨Prefix.refl,[],TracePrefix.refl,by simp⟩
@@ -71,7 +70,7 @@ theorem goodFinish : ∀ h C a s, finished h C a s →
   rw [eq]
   exact ok
 
-theorem goodLoop {h : Hash} {C : MachineState → Prop} {a : Addr}
+theorem goodLoop {h : Hash} {C : MachineState → Prop} {a : Uniform2752.Reuse.Mask.Addr}
     (P : ℕ → MachineState → ℕ → Prop)
     (step : ∀ n s b, P n s b →
       Endpoint image C s ∨
