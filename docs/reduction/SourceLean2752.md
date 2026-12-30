@@ -1410,3 +1410,16 @@ sparse triple use before choosing.
 [SourceFixedPowers2752](../../src/SourceFixedPowers2752.lean) proves the guarded slice identity. On a synthetic row with six entries (1021,141,103333,17771,17717,300123) and frequency 2025, summing j=7 across all 435 triples at q=28 took 89.7 ms versus 1.17 s, peaking at 434 versus 956 MB. Both tests matched the digit of 2025 times the 28th power of the sum without axioms.
 
 [SourceSliceRead2752](../../src/SourceSliceRead2752.lean) proves guarded column_eq for all buckets in both read modes. The installed 144 buckets contain 10100 rows, with maximum entry sum 615600 and maximum total frequency 2025, within the bounds.
+
+### Substitute guarded columns throughout a direct run
+
+For mask m, sum over the same list of 16 flags as signedAt.
+When mixSign(m,x)=0 use integer zero directly. Otherwise multiply
+by the guarded column converted to an integer. The previous lemma
+gives termwise equality in both cases. Hence numerator is unchanged.
+The two signed lanes use either the first numerator or the second
+minus the first. Their scales and upward rounding are unchanged.
+Substitute the resulting equal aTick and dTick functions in
+scatterPair, frontPeak and rearPeak. Equality of functions suffices
+even for the maxima and for zero-weight deposits. Thus every direct
+batch and the resulting Boolean are unchanged.
