@@ -8,6 +8,7 @@ open Alias29.U2752.LogCap (HasCounts)
 open Uniform2752.Digest (Place)
 open Issue (Prefix ownerStop haltRun)
 open Issue.Opening (Typed)
+open Alias29.U2752.Retained (Kept)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
@@ -16,19 +17,19 @@ def pairBudget (h : Hash) (p : Place) (s t : MachineState) (L R : ℕ) : Prop :=
   ∃ u w i j, Prefix image h ownerStop s u i ∧ good h ownerStop (.leaf p) t w j ∧
     ((Typed u ∧ Typed w ∧ i+84845 ≤ L ∧ j+84845 ≤ R) ∨
       ∃ k l, RetryCut u .owner k ∧ RetryCut w .owner l ∧
-        u.getReg .x2 = 0x18d0 ∧ LowerFrame s u ∧ countFrame s u ∧
+        u.getReg .x2 = 0x18d0 ∧ LowerFrame s u ∧ countFrame s u ∧ Kept s u ∧
         i+(k-45) ≤ L ∧ j+(l-45) ≤ R)
 
 theorem pairBudget.prepend {h : Hash} {p : Place} {s t a b : MachineState}
     {i j L R M N : ℕ} (tail : pairBudget h p a b L R)
-    (left : Prefix image h ownerStop s a i) (fr : LowerFrame s a) (cf : countFrame s a)
+    (left : Prefix image h ownerStop s a i) (fr : LowerFrame s a) (cf : countFrame s a) (kept : Kept s a)
     (right : good h ownerStop (.leaf p) t b j) (ml : i+L ≤ M) (nr : j+R ≤ N) :
     pairBudget h p s t M N := by
   obtain ⟨u,w,m,n,pl,pr,alt⟩ := tail
   refine ⟨u,w,i+m,j+n,left.trans pl,goodTrans h ownerStop (.leaf p) _ _ _ _ _ right pr,?_⟩
-  rcases alt with ⟨a,b,c,d⟩ | ⟨k,l,ck,cl,sp,f,g,c,d⟩
+  rcases alt with ⟨a,b,c,d⟩ | ⟨k,l,ck,cl,sp,f,g,kp,c,d⟩
   · exact .inl ⟨a,b,by omega,by omega⟩
-  · exact .inr ⟨k,l,ck,cl,sp,fr.trans f,countTrans _ _ _ cf g,by omega,by omega⟩
+  · exact .inr ⟨k,l,ck,cl,sp,fr.trans f,countTrans _ _ _ cf g,kept.trans kp,by omega,by omega⟩
 
 theorem ownerBodyFromSeeks {x : Paid} {d w u s a b : MachineState} {y : ℕ}
     (front : Front x d w y u s a b)
@@ -38,15 +39,15 @@ theorem ownerBodyFromSeeks {x : Paid} {d w u s a b : MachineState} {y : ℕ}
       Succeeds image x.h u (700000359+1)) ∧
     ((evalWithAnswerFn x.h (owner x.v x.r x.a x.p y)).2 = none →
       Miss u (haltRun x.h u).1 .owner (haltRun x.h u).2.steps 700000359 ∧
-      HasCounts (haltRun x.h u).1) := by
+      HasCounts (haltRun x.h u).1 ∧ TopBank (haltRun x.h u).1) := by
   obtain ⟨i,left,il⟩ := front.left
   obtain ⟨j,path,jl⟩ := front.permittedRun
   have room : 33688580 ≤ CYCLE_LIMIT := by decide
   have both := goodTrans x.h ownerStop (.leaf x.p) _ _ _ _ _ front.jump path
   have pair : pairBudget x.h x.p s (model x y) 700000000 CYCLE_LIMIT :=
-    tail.prepend left front.lower front.counts both (by omega) (by omega)
+    tail.prepend left front.lower front.counts front.kept both (by omega) (by omega)
   exact ownerBodyFromPair (v := x.v) (r := x.r) (a := x.a) (p := x.p) (y := y)
-    front.pre front.frame front.table pair
+    front.pre front.frame front.table front.topBank pair
 
 #print axioms pairBudget.prepend
 #print axioms ownerBodyFromSeeks
