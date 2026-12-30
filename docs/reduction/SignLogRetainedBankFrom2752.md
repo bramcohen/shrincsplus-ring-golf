@@ -9,14 +9,15 @@ retained arrays. We add the following invariant to the actual driver.
       small : TopBank s
       kept : Alias29.U2752.Retained.Kept tree s
 
-Use ScanB = ScanAt ∧ BankFrom tree s. The scan at selection supplies
-bankFrom : BankFrom tree old alongside Paid. Keep Paid itself unchanged
+Use a separate ScanKept = ScanAt ∧ BankFrom tree s. Its projection
+to ScanB retains ScanAt and small. The scan at selection supplies
+PaidKept x with field bankFrom : BankFrom x.tree x.old for that Paid. Keep Paid itself unchanged
 because arbitrary ScanAt inputs in the independent reachability theorem
 need no such premise. Within a visit carry BankFrom old s and compose
 its kept with bankFrom.kept when returning to the scan or reading a
 selected mark. For the initial move to the top output, Launch.bank
 already gives the bound there. All existing consumers of the magnitude
-bound may project small. The reference state at every ScanB is the
+bound may project small. The reference state at every ScanKept is the
 original tree argument of the scan.
 
 ## Initialization
@@ -58,7 +59,7 @@ in handedStep and hence through the final handoff to the ring.
 The owner failure composes the retained prefix, paired retry and
 ownerCutKept. Thus all four failure alternatives in launchVisit
 carry the same reference through runPrefix. The log and reentry
-frames in failure_exact and ScanB.reenter complete the inductive
+frames in failure_exact and ScanKept.reenter complete the inductive
 step. The decreasing fuel proof and scan costs are unchanged.
 
 In particular the successful upper callback of the selected HT2
