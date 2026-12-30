@@ -85,7 +85,7 @@ theorem OwnerView.halfPointer (view : OwnerView x A c L s)
   rw [← pow] at lt
   have atTip := (view.allPairs count lt (Nat.zero_le _)).choose lt (Nat.zero_le _)
   rw [ownerIndex,Nat.sub_zero,pow_zero,Nat.div_one,pow] at atTip
-  obtain ⟨t,_,_,_,B,N,_,field,_,_,_,_,kids,_,_,query⟩ :=
+  obtain ⟨t,_,_,_,B,N,_,field,_,_,_,_,kids,_,_,_,_,query⟩ :=
     view.origins.tipRead (j := h.count+o.val) view.lane.layout (by omega) (by omega) atTip
   let F := baseAt (h.count+o.val)
   let g := OwnerMenu.args t F B N

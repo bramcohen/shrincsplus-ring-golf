@@ -51,7 +51,8 @@ def TipRead (oracle : Hash) (p : Place) (h : Height) (L : Finset (Cache.Slot h))
     Lower.children t x = (Stores.Cached.ptr (args s (baseAt j) a i) s 0,
       Stores.Cached.ptr (args s (baseAt j) a i) s 1) ∧
     packCell t x = PathMerge.parent (reply oracle s z (baseAt j) a i) ∧
-    StoredTag (packCell t x) 256 (stamp t x) ∧ Cache.RootQuery L s z t (baseAt j) a i
+    StoredTag (packCell t x) 256 (stamp t x) ∧
+    i < tipLimit h ∧ Stores.Menu.High s t ∧ Cache.RootQuery L s z t (baseAt j) a i
 
 variable {x : Paid} {L : Finset (Cache.Slot h)}
 
@@ -64,7 +65,7 @@ theorem Origins.tipRead (o : Origins x h A c L t) (lay : Layout h A c t)
   obtain ⟨al,_,_,max⟩ := lay.span lo hi lt
   obtain ⟨d,u,born,after⟩ := o.ledger j lo hi i lt
   obtain ⟨e,s,rfl,rfl,_,branch⟩ := born
-  rcases branch with inner|⟨_,old,cut,pos,root⟩
+  rcases branch with inner|⟨_,old,cut,pos,high,root⟩
   · exact False.elim (Nat.not_lt.mpr leaf inner.2.1)
   obtain ⟨z,v,back,done,result,query⟩ := root.history
   have fresh : e j < bump e j 1 j := by rw [bump,if_pos rfl]; omega
@@ -73,7 +74,7 @@ theorem Origins.tipRead (o : Origins x h A c L t) (lay : Layout h A c t)
   let g := args s (baseAt j) (A j) (e j)
   have dest : g.dest = w (A j+32*e j) := rfl
   have packed : packCell t (w (A j+32*e j)) = packCell u g.dest := copy.packed
-  refine ⟨s,z,v,u,A j,e j,entry,num,pos,back,done,result,?_,?_,?_,query⟩
+  refine ⟨s,z,v,u,A j,e j,entry,num,pos,back,done,result,?_,?_,?_,cut.tipBound leaf hi,high,query⟩
   · obtain ⟨l,r⟩ := halves u al max 16 (.inl rfl)
     have left := result.left
     have right := result.right

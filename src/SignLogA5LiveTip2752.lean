@@ -75,6 +75,15 @@ structure AtTip (h : Height) (c : ℕ → ℕ) (s : MachineState) (j : ℕ) : Pr
   ptr : s.getReg .x4 = framePtr j
   room : endAt s j < limitAt s j
 
+theorem AtTip.tipBound (a : AtTip h c s j) (leaf : h.count ≤ j) (hi : j < 2*h.count) :
+    c j < tipLimit h := by
+  have occupied := (a.active.cells j ((width h).1.trans leaf) hi).count
+  have room := a.room
+  rw [a.space.tips j leaf hi,← occupied] at room
+  omega
+
+#print axioms AtTip.tipBound
+
 theorem AtTip.entry (a : AtTip h c s j) (l : Layout h A c s)
     (leaf : h.count ≤ j) (hi : j < 2*h.count) :
     OwnerMenu.Entry s h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j) ∧
