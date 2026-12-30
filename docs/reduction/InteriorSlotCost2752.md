@@ -161,3 +161,16 @@ each block of four slots, supplying the ten preceding donors
 at each cut. Those literals would have to be counted in the
 source budget. Fix the tariff descriptors and rational rounding
 constants before timing the circuit.
+
+### Comparisons and maximum root
+
+Use max(a,b) = (a−b)+b under natural subtraction. The fourth
+column has one lane of degree zero. Compute its rounded root
+first, take the maximum with the first (linear) root, and retain
+that value if its cube covers n₃. Otherwise the third root is
+strictly larger, so replace it by that root. Apply the square
+test to n₂ last. This removes the other root iterations when
+degree four wins. The column computation is still needed to
+form each threshold. Across the 204 load and coverage tariffs
+the count is at most 58 and the shift at most 157. This leaves
+three spare bits in a 160-bit digit and allows halving from 64.
