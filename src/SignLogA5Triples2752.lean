@@ -45,7 +45,7 @@ private theorem address (hf : f < leaves l) (hk : k < 9) :
   rw [LowerLeaf.All.triple_addr (hf.trans_le small) hk,source,LowerFrames.w,
     BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
 
-private theorem agreement (b : Leaf.Built l h s t) (c : Leaf.Built l h v w)
+theorem agreement (b : Leaf.Built l h s t) (c : Leaf.Built l h v w)
     (key : seedWords s = seedWords v) (tree : s.getReg .x11 = v.getReg .x11)
     (hf : f < leaves l) (hk : k < 9) : t.getMem (source f k) = w.getMem (source f k) := by
   obtain ⟨hg,hi⟩ := groupIndex hf
@@ -62,7 +62,7 @@ private theorem agreement (b : Leaf.Built l h s t) (c : Leaf.Built l h v w)
   exact (st1.word hi hk).trans ((LowerLeaf.batch_agree bat1 bat2 _ (Nat.zero_le _) hi k hk).trans
     (st2.word hi hk).symm)
 
-private theorem flags (b : Leaf.Built l h s t) (hf : f < leaves l)
+theorem flags (b : Leaf.Built l h s t) (hf : f < leaves l)
     (hk : k ∈ [2,5,8]) : (t.getMem (source f k)).toNat < 2 := by
   have k9 : k < 9 := by
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hk
@@ -76,7 +76,7 @@ private theorem flags (b : Leaf.Built l h s t) (hf : f < leaves l)
   rw [eq]
   exact bat.bits _ (Nat.zero_le _) hi k hk
 
-private theorem buildOne (h : Hash) (pc : s.pc = treePC l)
+theorem buildOne (h : Hash) (pc : s.pc = treePC l)
     (sp : s.getReg .x2 = 0x18d0) (link : s.getReg .x1 = resultPC l) :
     ∃ t u qs i, Builder h l s t qs ∧ LowerFrames.Leaf l (resultPC l) s u ∧
       Leaf.Built l h u t ∧ TracePrefix h (stop l) u t i qs := by
@@ -118,5 +118,8 @@ theorem builders (a : Addr) (h : Hash) (pc : s.pc = treePC l) (pc' : v.pc = tree
   exact ⟨t,w,qs,I,b1,b2,ok,⟨b1.tree,fun _ _ _ _ => rfl,bits⟩,
     b2.tree.trans tree.symm,fun _ hf _ hk => (agreement out1 out2 key' tree' hf hk).symm,bits⟩
 
+#print axioms buildOne
+#print axioms agreement
+#print axioms flags
 #print axioms builders
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
