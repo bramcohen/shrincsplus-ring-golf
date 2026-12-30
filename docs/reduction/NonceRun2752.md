@@ -229,3 +229,35 @@ hence payment. This establishes LaunchInputs using schemaFirst and
 the witness Clear. The construction does not require that v itself
 be usable, Clear or terminal. The resulting real sign and ordinal
 identities on v also supply node and number for trialInputs.
+
+## Coupling on worker 2's installed Draw
+
+For a usable copy of CappedGrid.Draw (99fe67f4f3), let H be Draw.oracle
+and h the empty-cache extension of Draw.lastTable. The trial uses h.
+The two agree on D by the usable branch of lastTable. They need not
+agree outside D.
+
+Take an extra finite domain for a compiled raw tree t and key sk.
+At done use the empty set. At ask include the query and the union of
+the children's domains over all 256-bit replies. At sign include the
+footprint of the installed signing program at that key and message
+and the union of all children's domains over optional signatures.
+This construction includes padding asks. The union is finite since
+the replies at both kinds of node have finite types. It may be
+included in the extra argument to Sampling.scope before sampling.
+
+If this domain lies in D, simultaneous induction on the public step
+proves that the real walks with H and h have identical full states and
+that the residual raw domain remains covered. At a sign use
+eval_on_footprint to identify the result. For an ask use membership
+of the query and pass to the actual child. The release update uses
+the same prior state. This works without any agreement with Run.
+
+At a trial identified with the usable draw's key, service, padded
+tree, labels and input event, apply coupled_gridP using Draw.hd and
+Draw.hk. Transport the agreement premise to the full oracle by the
+walk equality. The current request lies in the residual domain, so
+its answer transfers back as well. This gives the Coupled argument
+to trialInputs. The QData layout, release via Grant and prior panel
+preparation are separate inputs. In particular Ordinary.gateAtKey
+copies Q and zavail from Ordinary without fixing them.
