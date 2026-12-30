@@ -32,6 +32,41 @@ SignLogComplete2752, with the capped `SignerLog.sub` via `sub_eq`.
 | Key loss | Lean gives the conditional lost_bound and numerical comparison. SignLogTopLoss2752 gives the paper construction of the enlarged footprint and 411 draws. | Formalize the prefix invariance of the padded, deduplicated draws and delivery through recovery, including failed half-steps, to get EmptyRoot on every miss. No independence between sites is required. |
 | Per-message tail | W8 Lean gives the capped estimate, physical_stages and the conditional row and boot conversions. LogCompletenessReview2752 at 767316cd0 reviews the paper route. | At every covered enlargement prove nondraw order, event estimates and prepared execution for all four active rows. Show the actual boot and paid continuation imply stopping at the moving limit. Termination alone gives no such failure-event inclusion. |
 
+### Producers and the common key witness
+
+* Opus D1 supplies the tie. W2 supplies the following specialization.
+  Top2752KeygenTieFull is byte-identical at 47fc33371, W8 and main
+  1095d9782. Use it **at W8** together with SignLogComplete2752.
+  Take b = budgetOf (tie 0). Its four entries are 12,
+  380723 + 59570 + retryBlocks, 37602250 + 4·rootBound +
+  4·retrySteps + 0, and 104. None depends on sk. By retry_numbers,
+  retryBlocks ≤ 1000000 and retrySteps ≤ 14000000000. Thus at
+  rootBound = 2027799506 the bound in Keygen2752 is at most
+
+      130·(1440293 + 3) + 12 + 37602250 + 4·2027799506
+        + 4·14000000000 + 104 + 1 = 64336038871 < 68719476736.
+
+  Use tie_fits 0 for this strict inequality. For each sk apply
+  path_of_tie_log to tie sk and tie_hm sk. Its budget reduces to b.
+  This gives the path argument to images2752_complete_log directly.
+  Rewriting images2752 to sub by sub_eq gives exactly the run
+  argument to W9's issue_key_rows with the very same fits.
+  No comparison between signing runs is used.
+* Opus H1 supplies S11 trace evidence to W9's interface, with
+  W2's selected-field argument. W8 supplies the tail interface.
+  The outstanding physical obligations are listed above.
+* W2's [key-loss construction](SignLogTopLoss2752.md) supplies D,
+  covers, x and onMiss on paper. Use the actual table for the
+  canonical completion. Take delivered v = |O_v| on 2…823 and
+  zero elsewhere. This gives zero at index 1 on a miss, five at
+  leaves and the retained-pair
+  lower bound only when both children are full. These are precisely
+  the three clauses of Uniform2752TopKey.EmptyRoot. A fallback
+  public key proves keygen totality but does not remove this event
+  from the joint sign-failure analysis.
+
+### Assembly
+
 Here is the interface from S11 to the probability statement.
 
 1. Supply Keygen.Local at one common budget b with b.bound below
