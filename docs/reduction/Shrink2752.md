@@ -326,3 +326,31 @@ proof that scaling produced the intended individual digits before
 testing the packed comparison. No such scaling occurs in monotonicity.
 
 [ShrinkCarry2752](../../src/ShrinkCarry2752.lean) proves the forward implication, permitting extra upper digits when Y≤X. For monotone48 we can skip truncation since division by the extra field makes Y≤X automatic. The guarded standalone run took 2.903 s including startup and peaked at 447561728 bytes sampled. This measures proof checking, not StepG.
+
+### Checking the stored pair
+
+Use the old supportedB branch. On an active pair (T,P) retain T<B.
+For B=2^144 let rep(m)=(B^m−1)/(B−1). Check P % B^4 = T rep(4)
+and (P / B^52) % B^20 = field(51) rep(20), where field(i) is digit
+i of P. For any z<B the jth digit of z rep(m) is z for j<m,
+by expanding the geometric sum (or the existing rep144_eq_encode).
+Reduction modulo B^m preserves digits j<m, and dividing by B^52
+advances the digit index by 52. Hence the two tests imply the old
+low and high padding relations. For 4≤k<52 use field(k) itself.
+Apply monotone48, substituting T for field(3) on the first comparison.
+These give every conjunct of checkWellFormedAt at the same rank.
+
+The isolated arithmetic experiment used 128 descending panels with
+digits B−1−i−j·2^138 at fields 3+j for 0≤i<128 and 0≤j≤48.
+They cross the high bit. Write R=rep(49). The weighted index sum
+∑ j B^j equals (49 B^49−B R)/(B−1) by multiplying through by B−1.
+This constructs each panel without a 49-element loop. Lean reported
+18.5 ms for the packed comparison check and 543 ms for 48 individual
+shift, remainder and comparison tests per panel. A final-field
+increase by 2^139 at i=7 failed both tests. The run including startup
+took 2.976 seconds and sampled 542490624 bytes peak. The packed check
+and rejection depended on propext only, the scalar check on no axioms.
+This is an arithmetic microbenchmark without state lookup, padding,
+bank construction or guard checks. Do not extrapolate its ratio to G.
+
+[Benchmark generator](scripts/ShrinkCarryBench2752.py) stdout SHA-256 baadfa5e8bf47756e70c9b64822ba1a512231c6969ae4912b3584fdb0f8e49d0.
