@@ -1273,3 +1273,39 @@ the same bundle and stage induction proves equality for all loads.
 [SourceWideRun2752](../../src/SourceWideRun2752.lean) propagates the equality through every stage up to seven for all prices. A no-import dense synthetic check with 16 pairs of 29 digits and linear sector prices took 371 ms combined versus 890 ms split in separate kernel measurements. Both checks used no axioms.
 
 [SourceWideCertificate2752](../../src/SourceWideCertificate2752.lean) uses the combined emission in the single sufficient Boolean for all 95 comparisons. Reduction of this Boolean remains open.
+
+### Pool ordinary walks before stage five
+
+For b ≥ 5, num(u,b)=1 and den(u,b)=4096. Thus blockMass and incoming
+are width independent. In the narrow case kind(u,b) depends only on b,
+and in the broad case PairLite.calcTerm only uses u through starts(u,b)=0.
+Consequently both ordinaryPrice and freshPrice agree with their
+width-16 versions as functions, for every continuation price.
+
+For width i let X(i,b) be jointRun at b with configuration s(i),
+Y(i,b) its youngList at b, and c(i,b) its multiplier. Assume all loads
+equal q ≤ 28 and all widths at most 64. Start Z(5) with unionThree of
+X(i,5) using weights w(i). For b=5,6 apply jointMerge at 16 to Z(b)
+and the concatenation over i of scale(w(i)c(i,b),Y(i,b)), then
+radix-collect. For any F the resulting value is the sum of
+
+* the ordinaryPrice at 16 on Z(b), and
+* the three w(i)c(i,b) times the freshPrice at 16 on Y(i,b).
+
+Indeed after rendering, the fresh term is a linear valuation on entries.
+Split it across concatenation and scaling first. On each Y(i,b) use
+member_young at its original width to obtain the digit bound, then
+columns_eq at width 16. Equivalently compare the merged values for
+one young list at a time with empty ordinary input and use the
+width independence of the bill. The ordinary term follows by the same
+regular_value as for merged_scaled. Applying the induction hypothesis
+to the ordinary continuation shows value(F,Z(b+1)) equals the weighted
+sum of value(F,X(i,b+1)). The base follows from unionThree_eq.
+Fresh starts at seven still enter separately. No assertion of equality
+of list order or of width-specific starting populations is needed.
+
+The benefit depends on the size of w. For a very large combined vector,
+each destination may instead be computed by summing V(e) times the
+1363-bit digit of its cached basis word over e. This removes the wide
+multiplications in collected. Distribute the destination price over
+this sum and exchange e with the sector index to obtain wideEmit_eq.
