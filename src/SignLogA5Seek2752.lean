@@ -33,9 +33,10 @@ theorem extraInstalled (first : AtSelect d s u) (second : Dispatched d u t) :
 def FreshCounters (s : MachineState) : Prop :=
   Stores.OwnerOffer.count s = 1150000 ∧ s.getMem 0x18f8 = 0
 
-theorem seekQuiet (h : Hash) (a : Parameters s) (r : AtClear d.value.toNat s u) :
+theorem seekHeaders (h : Hash) (a : Parameters s) (r : AtClear d.value.toNat s u) :
     ∃ t, Charge h u t 0 28099 ∧ SearchStart d s t ∧ KeptCopy u t ∧
-      ExtraFrame u t ∧ FreshCounters t ∧ ∃ i, Dry h u t i ∧ i ≤ 28099 := by
+      ExtraFrame u t ∧ FreshCounters t ∧ Stores.Owner.LogRows.JoinHeaders.Installed d t ∧
+      ∃ i, Dry h u t i ∧ i ≤ 28099 := by
   have lim : d.count ≤ 64 := by cases d <;> decide
   have count : (u.getReg .x26).toNat = d.count := by rw [r.owners]; cases d <;> rfl
   obtain ⟨v,prep,pc,stack,mem,flags⟩ :=
@@ -50,9 +51,16 @@ theorem seekQuiet (h : Hash) (a : Parameters s) (r : AtClear d.value.toNat s u) 
   have pre := Issue.OwnerExit.stopped h run (by rw [endpc]; cases d <;> decide)
   have both := prep.trans (Quiet.ofSteps run pre)
   have cost : 4+384*d.count+(d.total+390) ≤ 28099 := by cases d <;> decide
+  have facts := Stores.Owner.LogRows.Counters.dispatchFacts start.pc start.stack start.depth run
   exact ⟨t,both.bill.weaken cost,search_start a ⟨u,r,start⟩ out,installed start out,
-    extraInstalled start out,⟨Stores.Owner.LogRows.Counters.dispatchCount start.pc start.stack start.depth run,
-      Stores.Owner.LogRows.Counters.dispatchPad out⟩,_,both.dry,cost⟩
+    extraInstalled start out,⟨facts.1,
+      Stores.Owner.LogRows.Counters.dispatchPad out⟩,facts.2,_,both.dry,cost⟩
+
+theorem seekQuiet (h : Hash) (a : Parameters s) (r : AtClear d.value.toNat s u) :
+    ∃ t, Charge h u t 0 28099 ∧ SearchStart d s t ∧ KeptCopy u t ∧
+      ExtraFrame u t ∧ FreshCounters t ∧ ∃ i, Dry h u t i ∧ i ≤ 28099 := by
+  obtain ⟨t,bill,start,copy,extra,fresh,_,dry⟩ := seekHeaders h a r
+  exact ⟨t,bill,start,copy,extra,fresh,dry⟩
 
 theorem seekFrame (out : SearchStart d s t) (extra : ExtraFrame s t) : LowerFrame s t := by
   apply LowerFrame.of_full
@@ -83,6 +91,7 @@ theorem seekFrame (out : SearchStart d s t) (extra : ExtraFrame s t) : LowerFram
     · exact out.ready.saved _ (by decide) (by decide) (by decide)
 
 #print axioms extraInstalled
+#print axioms seekHeaders
 #print axioms seekQuiet
 #print axioms seekFrame
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
