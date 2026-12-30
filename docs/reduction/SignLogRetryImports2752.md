@@ -23,6 +23,21 @@ it from a lower trace uses LowerFrame.failure in SignLogRetryTrace2752.
 A refusal extends the link through the nine-instruction return with
 unchanged memory, as in SignLogRetryRoute2752.
 
+For LowerTrace.handoff, the run gives the exit link. The handoff
+gives the ordinary lower frame facts. Supply the equality of path
+pads separately to LowerFrame.handoff. For example, at cursor 4,
+pad 31 is 0x71078 and the cursor address is 0x71080. That pad is
+neither below 0x70de0 nor at or above the cursor, so the first
+conjunct of Lower.Protected fails. The handoff's frame projection
+therefore cannot justify all pad equalities.
+
+At the execution site, the
+path frame before reveal gives the first equality by same_of_frame.
+The reveal and advance preserve every address in the pad interval
+by their memory bounds, giving the second equality by same_of_range.
+Transitivity gives the required equality across the whole run.
+This adds one proof argument and no execution steps.
+
 The remaining continuation proofs use the actual slot test at 0x1450
 and resume code at 0x11cc. The earlier proof tests against 26. The
 capped image tests against 15. Keep those continuation proofs separate

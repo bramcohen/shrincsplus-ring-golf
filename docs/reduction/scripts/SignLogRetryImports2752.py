@@ -35,3 +35,10 @@ for root in ("SignLogCapFailurePrefix2752", "SignLogCapRefusalPrefix2752",
     assert "SignLogJoin2752" not in deps, root
     assert "SignLogResumeContinuation2752" not in deps, root
     print(root, "independent of the earlier retry routine")
+
+# Lower.Protected alone does not cover all path pads.
+pad = 0x70D90 + 24 * 31
+cursor = 0x710E0 - 24 * 4
+assert (pad, cursor) == (0x71078, 0x71080)
+assert not (pad < 0x70DE0 or cursor <= pad)
+assert "LowerFrame.handoff out pads" in files["SignLogRetryTrace2752"]

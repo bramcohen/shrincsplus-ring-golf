@@ -27,8 +27,9 @@ theorem LowerTrace.trans (a : LowerTrace h s t j) (d : LowerTrace h t u k) :
     LowerTrace h s u (j+k) := ⟨a.link.trans d.link,a.frame.trans d.frame⟩
 
 theorem LowerTrace.handoff {l : Attached.Layer} {r i : ℕ} {pairs : Lower.Pairs}
-    (run : Steps image t j c u) (out : Attached.Handoff l r i pairs t u) :
-    LowerTrace h t u j := ⟨ExitLink.steps run,LowerFrame.handoff out⟩
+    (run : Steps image t j c u) (out : Attached.Handoff l r i pairs t u)
+    (pads : PathWire.SamePads t u) :
+    LowerTrace h t u j := ⟨ExitLink.steps run,LowerFrame.handoff out pads⟩
 
 inductive RetryCut (t : MachineState) : Stage → ℕ → Prop where
   | handler (f : Stage) (pc : t.pc = failurePC f) : RetryCut t f 45
