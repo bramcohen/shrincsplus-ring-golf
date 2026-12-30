@@ -9817,6 +9817,7 @@ globs = [
   "Uniform2752Network",
   "Uniform2752NetworkClash",
   "Uniform2752Node",
+  "Uniform2752NonceActiveRead",
   "Uniform2752NonceAllRows",
   "Uniform2752NonceArrayTail",
   "Uniform2752NonceAssembly",
