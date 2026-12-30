@@ -96,3 +96,7 @@ coordinates while retaining the entire fine index.
 
 ReaderMeasureCM2752.cm sums the actual Leaf weights at each exterior
 and column. marginal_total normalizes the exterior probability vector.
+
+ReaderMeasureFF2752.ff uses a dependent pair of the domain and its
+assignment, so equality transports along the free-set equality.
+The class predicate can select any union of entire fine indices.
