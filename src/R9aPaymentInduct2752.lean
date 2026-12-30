@@ -89,7 +89,8 @@ variable {d w y z : MachineState} {target : ℕ}
 
 theorem MatchCut.indexedReturnReceipt (cut : MatchCut x A c L s t j n k r)
     (child : j = 2 ∨ j = 3) (f : Front x d w target y z a b)
-    (launch : Launch x d w) (init : nextBank .ht0 x.v) (eq : h = height x.p)
+    (launch : Launch x d w)
+    (ready : nextReady x d w .ht0 target y) (init : nextBank .ht0 x.v) (eq : h = height x.p)
     (held : Held a b s t) (ih : SmallerReceipts x h a b B) (less : rank A c L s j - 40 < B) :
     Receipts x s t (rank A c L s j - 40) := by
   have old := cut.both
@@ -112,7 +113,7 @@ theorem MatchCut.indexedReturnReceipt (cut : MatchCut x A c L s t j n k r)
   have room := Reserve.floor A (bump c j 1) L u 1
   have more : Stores.OwnerOffer.count u ≠ 0 := by rw [amount]; exact old.more
   have same : slots u = slots s := congrArg BitVec.toNat amount
-  have path := pair.bucketReceipt f launch init eq room keep src sup rest one two more (by
+  have path := pair.bucketReceipt f launch ready init eq room keep src sup rest one two more (by
     intro i o held' ok ctx tables exit update
     have rankEq := Reserve.rankSame update A (bump c j 1) L 1
     have smaller : rank A (bump c j 1) L i 1 < B := by omega
@@ -125,13 +126,14 @@ theorem MatchCut.indexedReturnReceipt (cut : MatchCut x A c L s t j n k r)
 
 
 theorem keepMatch (f : Front x d w target y z a b) (launch : Launch x d w)
+    (ready : nextReady x d w .ht0 target y)
     (init : nextBank .ht0 x.v) (eq : h = height x.p) (ih : SmallerReceipts x h a b B) :
     KeepMatch x h a b B := by
   intro A c L s t j n k r held cut less
   by_cases deep : 4 ≤ j
   · exact cut.deepReturnReceipt deep held ih less
   have := cut.deep
-  exact cut.indexedReturnReceipt (by omega) f launch init eq held ih less
+  exact cut.indexedReturnReceipt (by omega) f launch ready init eq held ih less
 
 #print axioms keepMatch
 
@@ -219,7 +221,8 @@ variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {x : Paid} {a b : MachineStat
 variable {d w y z : MachineState} {target : ℕ}
 
 theorem Seeking.runReceipt (atNode : Seeking x A c L s t j) (f : Front x d w target y z a b)
-    (launch : Launch x d w) (init : nextBank .ht0 x.v) (eq : h = height x.p)
+    (launch : Launch x d w)
+    (ready : nextReady x d w .ht0 target y) (init : nextBank .ht0 x.v) (eq : h = height x.p)
     (held : Held a b s t) (ih : SmallerReceipts x h a b (rank A c L s j)) :
     Receipts x s t (rank A c L s j) := by
   have lo := atNode.lo
@@ -229,7 +232,7 @@ theorem Seeking.runReceipt (atNode : Seeking x A c L s t j) (f : Front x d w tar
     · cases atNode.rest j lo inner (by omega) with
       | idle l r => exact atNode.descendReceipt inner room l r ih held
       | paused deep draw seen l r =>
-        exact atNode.pausedReceipt inner room deep draw seen l r held ih (keepMatch f launch init eq ih)
+        exact atNode.pausedReceipt inner room deep draw seen l r held ih (keepMatch f launch ready init eq ih)
     · exact atNode.tipReceipt (by omega) (by omega) f held ih
   · exact atNode.fullReceipt eq (by omega) (by omega)
 
@@ -237,19 +240,22 @@ theorem Seeking.runReceipt (atNode : Seeking x A c L s t j) (f : Front x d w tar
 
 
 theorem receiptProgress (f : Front x d w target y z a b) (launch : Launch x d w)
+    (ready : nextReady x d w .ht0 target y)
     (init : nextBank .ht0 x.v) (eq : h = height x.p) : ReceiptProgress x h a b := by
   intro s t B ih held atCut
   cases atCut with
-  | seek node => exact node.runReceipt f launch init eq held ih
-  | fresh row => exact row.runReceipt held ih (keepMatch f launch init eq ih)
+  | seek node => exact node.runReceipt f launch ready init eq held ih
+  | fresh row => exact row.runReceipt held ih (keepMatch f launch ready init eq ih)
 
 #print axioms receiptProgress
 
 
-theorem pairedReceipts (f : Front x d w target y z a b) (launch : Launch x d w)
+theorem pairedReceipts (f : Front x d w target y z a b) (rows : OrdinaryRows x a)
+    (launch : Launch x d w)
+    (ready : nextReady x d w .ht0 target y)
     (init : nextBank .ht0 x.v) :
     receiptBudget x.h x.p (AtSelection x) a b 666311421 (CYCLE_LIMIT - 33688580) :=
-  initialReceipts f (receiptProgress f launch init rfl)
+  initialReceipts f rows (receiptProgress f launch ready init rfl)
 
 #print axioms pairedReceipts
 

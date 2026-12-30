@@ -40,6 +40,14 @@ theorem ReturnedOffer.offer {v : MachineState} (out : ReturnedOffer x v t) :
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,sel⟩ := out
   exact sel.offer
 
+theorem ReturnedOffer.keptHead {v : MachineState} (out : ReturnedOffer x v t) :
+    ∃ (d w u z a b right : MachineState) (y : ℕ) (r : Retained x d w z v t),
+      KeptHead r ∧ Front x d w y u z a b ∧ Launch x d w ∧ Held a b v right := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,sel⟩ := out
+  obtain ⟨d,w,y,u,z,a,b,launch,f,ready,right,h,c,keep,roots,reads,chosen⟩ := sel
+  obtain ⟨r,head⟩ := f.keptHead launch ready keep roots reads chosen.done chosen.hit
+  exact ⟨d,w,u,z,a,b,right,y,r,head,f,launch,keep⟩
+
 def FailedAt (x : Paid) (r : Row) (t : MachineState) : Prop :=
   Arrived x.t x.h t ∧
   LogCap.Back x.entry x.tree x.h (Signer.TopTokens.mark x.roots) x.fs x.i x.j x.p r t ∧
@@ -49,8 +57,8 @@ def FailedAt (x : Paid) (r : Row) (t : MachineState) : Prop :=
 theorem ringSplit (launch : Launch x d w) (cut : RingCut x d w u) :
     (∃ r t, FailedAt x r t) ∨ ∃ v t, ReturnedOffer x v t := by
   obtain ⟨past,ready,bits,h1⟩ := cut.facts
-  obtain ⟨s,a,b,f⟩ := firstSeeks launch ready
-  obtain ⟨t,v,i,j,left,right,alt⟩ := f.receipts launch
+  obtain ⟨s,a,b,f,rows⟩ := firstSeeksWithRows launch ready
+  obtain ⟨t,v,i,j,left,right,alt⟩ := f.receipts launch ready rows
   rcases alt with ⟨⟨q,n,m,pre,post,_,sel⟩,_⟩ |
     ⟨k,l,⟨c,eq⟩,other,sp,fr,cf,kept,_,room⟩
   · exact .inr ⟨q,t,d,w,u,s,a,b,launch,cut,f,n,m,pre,post,sel⟩
@@ -58,7 +66,7 @@ theorem ringSplit (launch : Launch x d w) (cut : RingCut x d w u) :
     obtain ⟨r,ownerRow,pc,zero⟩ := zeroCaller c
     have frame := (LogCap.ring_frame x.scan f.ring f.table).move (frameAtReturn fr cf) sp
     refine .inl ⟨r,t,join past (arrived_of_prefix (f.pre.trans left)),
-      frame.back x.scan ownerRow pc,zero,f.topBank.move kept,?_⟩
+      frame.back x.scan ownerRow pc,zero,(f.topBank.move kept).small,?_⟩
     have miss : ((stages x).r0 x.h x.p).2 = none := modelZero right other room
     change ((stages x).r3 x.h x.p).2.1 = true ∧ ((stages x).r2 x.h x.p).2.1 = true at bits
     change ((stages x).r1 x.h x.p).2.1 = true at h1
@@ -69,7 +77,7 @@ theorem launchSplit (launch : Launch x d w) (arr : Arrived x.t x.h w) :
   rcases chain launch arr with ⟨l,t,zero⟩ | ⟨u,cut⟩
   · obtain ⟨past,back,tag,bad⟩ := zero.facts
     obtain ⟨_,_,_,record,_⟩ := zero
-    exact .inl ⟨_,t,past,back,tag,record.top,bad⟩
+    exact .inl ⟨_,t,past,back,tag,record.top.small,bad⟩
   · exact ringSplit launch cut
 
 /-- A caller zero gives the failure of the restricted visit at this invocation.
@@ -88,6 +96,7 @@ theorem paidSplit (x : Paid) (bank : TopBank x.old) :
 
 #print axioms ReturnedOffer.arrived
 #print axioms ReturnedOffer.offer
+#print axioms ReturnedOffer.keptHead
 #print axioms ringSplit
 #print axioms launchSplit
 #print axioms paidSplit

@@ -28,7 +28,8 @@ variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {l r : MachineState} {x : Pai
   {xs ys : List Word} {q : Word}
 
 theorem receiptBucketContext {a b e w y z : MachineState} {target B : ℕ}
-    (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
+    (f : Front x e w target y z a b) (launch : Launch x e w)
+    (ready : nextReady x e w .ht0 target y) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
     (st : BucketState h c l r ys q) (live : Evidence A c L l r ys)
     (ctx : Context h x.p l r)
@@ -37,7 +38,7 @@ theorem receiptBucketContext {a b e w y z : MachineState} {target B : ℕ}
       Moved h c u v i j → Held a b i j → Sound A c L i j → Context h x.p i j →
       receiptBudget x.h x.p (AtSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
     receiptBudget x.h x.p (AtSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
-  apply receiptBucketReads f launch init eq room held st live
+  apply receiptBucketReads f launch ready init eq room held st live
   intro s t u v i j path now scan moved keep sound
   exact empty path now scan moved keep sound ((ctx.reach path).empty now scan moved)
 
@@ -71,7 +72,8 @@ variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {l r : MachineState} {x : Pai
   {xs ys : List Word} {q : Word}
 
 theorem receiptBucketDirectory {a b e w y z : MachineState} {target B : ℕ}
-    (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
+    (f : Front x e w target y z a b) (launch : Launch x e w)
+    (ready : nextReady x e w .ht0 target y) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
     (st : BucketState h c l r ys q) (live : Evidence A c L l r ys)
     (ctx : Context h x.p l r) (dir : Directory A c l r)
@@ -80,7 +82,7 @@ theorem receiptBucketDirectory {a b e w y z : MachineState} {target B : ℕ}
       Moved h c u v i j → Held a b i j → Sound A c L i j → Context h x.p i j → Directory A c i j →
       receiptBudget x.h x.p (AtSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
     receiptBudget x.h x.p (AtSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
-  apply receiptBucketContext f launch init eq room held st live ctx
+  apply receiptBucketContext f launch ready init eq room held st live ctx
   intro s t u v i j path now scan moved keep sound next
   exact empty path now scan moved keep sound next
     ((dir.reach live path).empty (live.reach path).book.left now scan moved)
@@ -115,7 +117,8 @@ variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {l r : MachineState} {x : Pai
   {xs ys : List Word} {q : Word}
 
 theorem receiptBucketExit {a b e w y z : MachineState} {target B : ℕ}
-    (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
+    (f : Front x e w target y z a b) (launch : Launch x e w)
+    (ready : nextReady x e w .ht0 target y) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
     (st : BucketState h c l r ys q) (live : Evidence A c L l r ys)
     (ctx : Context h x.p l r) (dir : Directory A c l r)
@@ -125,7 +128,7 @@ theorem receiptBucketExit {a b e w y z : MachineState} {target B : ℕ}
       Directory A c i j → RootExit x h A c i j → Update l i 1 0 →
       receiptBudget x.h x.p (AtSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
     receiptBudget x.h x.p (AtSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
-  apply receiptBucketDirectory f launch init eq room held st live ctx dir
+  apply receiptBucketDirectory f launch ready init eq room held st live ctx dir
   intro s t u v i j path now scan moved keep sound next tables
   exact empty keep sound next tables
     ((carry.reach path).exit eq small draw now scan moved (rest.reach path)) (rootEnd path now scan moved)
@@ -225,7 +228,8 @@ variable {x : Paid} {b d : MachineState} {m : ℕ}
 
 theorem IndexedPair.bucketReceipt {a b' e w y z : MachineState} {target B : ℕ}
     (pair : IndexedPair h A c L x.p b d s t j m k)
-    (f : Front x e w target y z a b') (launch : Launch x e w) (init : nextBank .ht0 x.v)
+    (f : Front x e w target y z a b') (launch : Launch x e w)
+    (ready : nextReady x e w .ht0 target y) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b' s t)
     (src : j = source 1 n) (sup : Supplied h (bump c j 1) s t 1 n)
     (rest : Resting h A (bump c j 1) s t 1)
@@ -239,7 +243,7 @@ theorem IndexedPair.bucketReceipt {a b' e w y z : MachineState} {target B : ℕ}
   obtain ⟨u,v,walk,enter,cut⟩ := rootPair eq sup.draw l r pair.sound pair.context pair.heads
     pair.directory rest pair.twins more
   obtain ⟨xs,q,st,live⟩ := cut.start
-  have path := receiptBucketExit f launch init eq room (walk.held held) st live cut.context cut.dir cut.rest
+  have path := receiptBucketExit f launch ready init eq room (walk.held held) st live cut.context cut.dir cut.rest
     cut.carry l.ready.row.small sup.draw (by
       intro i o keep ok ctx dir exit leave
       exact empty keep ok ctx dir exit (rootTrans enter leave))

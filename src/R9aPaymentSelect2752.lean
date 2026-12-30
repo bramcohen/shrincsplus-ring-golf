@@ -64,7 +64,8 @@ variable {x : Paid} {a b d w u z s t : MachineState} {y : ℕ}
   {h : Stores.Owner.Height} {c : ℕ → ℕ}
 
 theorem Front.offerPairReceipt {L R : ℕ} (f : Front x d w y u z a b)
-    (launch : Launch x d w) (init : nextBank .ht0 x.v)
+    (launch : Launch x d w)
+    (ready : nextReady x d w .ht0 y u) (init : nextBank .ht0 x.v)
     (k : Held a b s t) (p : Roots h c s t)
     (l : Station x.caller s) (r : Station x.caller t) (more : count s ≠ 0)
     (ml : 84845 ≤ L) (mr : 84845 ≤ R)
@@ -84,9 +85,9 @@ theorem Front.offerPairReceipt {L R : ℕ} (f : Front x d w y u z a b)
   apply agree.stepReceipt left right (f.offers.1.move k.left) (f.offers.2.move k.right) k.small ml mr
   · intro i j dn dn' hit hit'
     obtain ⟨v,v'⟩ := select i j dn dn' hit hit'
-    refine ⟨⟨d,w,y,u,z,a,b,launch,f,k.left,k.lh,
+    refine ⟨⟨d,w,y,u,z,a,b,launch,f,ready,t,h,c,k,p,v,
       ⟨ls,v.links,v.menu,v.small,v.bounds,dn,hit⟩⟩,?_⟩
-    exact (f.typed launch init k.left k.right k.lh k.rh
+    exact (f.typed (t := i) (v := j) launch init k.left k.right k.lh k.rh
       ⟨ls,v.links,v.menu,v.small,v.bounds,dn,hit⟩ ⟨rs,v'.links,v'.menu,v'.small,v'.bounds,dn',hit'⟩).2
   · intro i j dn dn' back back' dec lim num pads
     apply again i j dn dn' back back'
