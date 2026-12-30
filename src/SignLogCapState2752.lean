@@ -30,7 +30,7 @@ structure Carry (entry tree : MachineState) (h : Hash) (mark : Mark) (s : Machin
   high : ∀ x : Word, 0xff6000 ≤ x.toNat → s.getMem x = entry.getMem x
   seed : ∀ x : Word, x = 16 ∨ x = 24 → s.getMem x = entry.getMem x
   counts : allCounts (Bitmap.mem s)
-  stored : StoredRoot s mark
+  stored : StoredRoot tree s mark
   pads : PadZero s
 
 structure ScanAt (entry tree : MachineState) (h : Hash) (mark : Mark) (fs : History Place)
@@ -118,6 +118,7 @@ theorem StableWord.away {x : Word} (hx : StableWord x) :
 
 #print axioms Ready.active
 #print axioms Pay.active
+#print axioms Carry.of_counts
 #print axioms Carry.transfer
 #print axioms StableWord.away
 end Alias29.U2752.LogCap

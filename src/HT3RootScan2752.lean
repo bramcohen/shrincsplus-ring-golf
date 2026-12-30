@@ -15,7 +15,7 @@ set_option maxRecDepth 7500
 set_option maxHeartbeats 1600000
 
 variable {s t entry : MachineState} {m n i j : Nat} {ra : Word}
-variable {input : ShrincsGolf.Input images2752.sizes .sign}
+variable {input : ShrincsGolf.Input legacy2752.sizes .sign}
 
 def mark (s : MachineState) (i j : Nat) :=
   Signer.TopTokens.mark (Signer.Scan.chosenPair (chosen s i j))
@@ -49,11 +49,11 @@ theorem Accepted.chosen (out : Accepted s t ra m n i j)
     exact w.frame a valid
 
 theorem counts (h : Ready s 0x5808 0x1010 m n) (first : First (prepared s) m n i j)
-    (v : Readable s i j) (w : Workspace (initialState images2752 .sign input) s) :
+    (v : Readable s i j) (w : Workspace (initialState legacy2752 .sign input) s) :
     ∃ t k c, k ≤ successCost n i j + 51861 ∧ c ≤ successCost n i j + 51879 ∧
       Steps image s k c t ∧ (∃ start, Signer.Counts.Done start t) ∧
       (∀ x, 2 ≤ x → x < 824 → Signer.SaveTop.Saved s t (sources s i j) x) ∧
-      Signer.Scan.Counted (initialState images2752 .sign input) (mark s i j) t := by
+      Signer.Scan.Counted (initialState legacy2752 .sign input) (mark s i j) t := by
   obtain ⟨u,scan,out⟩ := accept TopBatch.signer_batch TopCall.signer h first (aligned v)
   have next := Signer.Entry.selected (t := u) out.pc (by rw [out.flag]; decide)
   obtain ⟨t,k,c,le,bound,run,done,saved,counted⟩ := (out.chosen v w).run_counts
@@ -64,8 +64,8 @@ theorem counts (h : Ready s 0x5808 0x1010 m n) (first : First (prepared s) m n i
 /-- From root combine through the seed call to the first live scan.
 Only the seed consumes a hash block after the batch has reached root. -/
 theorem live (h : Ready s 0x5808 0x1010 m n) (first : First (prepared s) m n i j)
-    (v : Readable s i j) (w : Workspace (initialState images2752 .sign input) s) (hash : Hash) :
-    let z := initialState images2752 .sign input
+    (v : Readable s i j) (w : Workspace (initialState legacy2752 .sign input) s) (hash : Hash) :
+    let z := initialState legacy2752 .sign input
     ∃ t k c, k ≤ successCost n i j + 55508 ∧ c ≤ successCost n i j + 55655 ∧
       Signer.Scan.Live z hash (mark s i j) (Signer.Scan.savedHistory z hash)
         (2^25) 26 ([],fun _ => 0) t ∧

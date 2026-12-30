@@ -20,7 +20,7 @@ attribute [local irreducible] SaltWire.index SaltWire.hide RingRows.price menuPr
 
 variable {entry tree old s t u : MachineState} {h : Hash} {mark : Mark}
   {p : Place} {n b j k : Nat} {a : BitVec 256} {st : St}
-  {input : ShrincsGolf.Input images2752.sizes .sign}
+  {input : ShrincsGolf.Input legacy2752.sizes .sign}
 
 
 variable {limit : Nat} {post : MachineState → Prop} {loop : PaidLoop St (BitVec 256)}
@@ -80,15 +80,15 @@ theorem cost_of_tasks {Out : Type} {T : Tariff}
     {visit : SaltWire.Salt → BitVec 256 → Place → OracleComp HashSpec (Stage ⊕ Out)}
     {blocks : Nat}
     (sk : SecretKey) (m : Message) (h : Hash) (fee : T.skip = 1)
-    (treeRun : let z := initialState images2752 .sign (sk,m)
+    (treeRun : let z := initialState legacy2752 .sign (sk,m)
             ∀ u, Entry.Invocation sk m z u →
               Piece image h (fun t => t.pc = 0x1010 ∧ (t.getReg .x10 ≠ 0 → Chosen z mark t))
                 u blocks)
     (fits : blocks + 1 ≤ T.setup)
-    (tasks : let z := initialState images2752 .sign (sk,m)
+    (tasks : let z := initialState legacy2752 .sign (sk,m)
             Tasks z h mark (bridge2 T mark visit m z (SaltWire.hide z h))) :
-    let z := initialState images2752 .sign (sk,m)
-    (evalWithAnswerFn h (images2752.run .sign (sk,m))).compressions ≤
+    let z := initialState legacy2752 .sign (sk,m)
+    (evalWithAnswerFn h (legacy2752.run .sign (sk,m))).compressions ≤
       PaidSign.count z h (2^25) 26 (bridge2 T mark visit m z (SaltWire.hide z h)) :=
   cost sk m h fee treeRun fits (paid (input := (sk,m)) (remaining tasks))
 
