@@ -299,3 +299,7 @@ local to the owner segment and excludes the initial salt request.
 
 ReaderFieldsIsolated2752 uses arrived_of_prefix and stored_output to
 perform the glued comparison with one explicit terminal witness.
+
+ReaderFieldsSaved2752 uses the original Front.trail and Held.left to
+prove the 110 saved-slot equations. The isolated first seek and the
+three entry states of one prior are the only sources in savedValue.
