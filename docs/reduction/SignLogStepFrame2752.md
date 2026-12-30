@@ -134,3 +134,31 @@ by projection or parallel declarations, are 100–160 for composition,
 150–250 for memory ranges and low stores, 200–350 for cycle witnesses,
 200–350 for the seven deterministic rules and 80–140 for iteration.
 Total 730–1250 depending on which intermediate tuples can be shared.
+
+## Caller strengthening
+
+In StepFrame insert, immediately before FixedSegment, the conjuncts
+
+    t.getMem 0x18f8 = s.getMem 0x18f8 ∧
+    (∀ x : Word, 0x800000 ≤ x.toNat → x.toNat < 0xff6000 →
+      t.getMem x = s.getMem x) ∧
+
+Use the stronger keep set x < 0x2000 or 0x2060 ≤ x < 0x80000
+or 0x800000 ≤ x. It contains Safe, pad and the entire bank. The
+saved head words remain separate. Derive Transfer from Preserved,
+HeadFrame.saved and Regs.state at the two endpoints. The middle
+saved word at 0xb2008 is the second part of HeadFrame.saved.
+
+For each layer define F(j) by linear interpolation of cumulative
+slot counts at schedule breakpoints. Starting at zero, each run
+of length m and capacity c adds mc. Hence F(j+1)=F(j)+capacity l j
+below count l. Induct with list_step from lists l 0 = 0xc0000 to
+obtain (lists l j).toNat = 0xc0000+72F(j). The final F and addresses
+are 98224 and 0x77e980 for HT0, 101520 and 0x7b8880 for HT1, 101064
+and 0x7b0840 for HT2. Nonnegative increments bound every prefix.
+This improves the earlier record bound to 0x800000 throughout,
+including the final link by the same 512-byte calculation.
+
+For callers needing a separate residual witness, take d equal to
+the ledger difference. The instruction inequality ensures
+d + start.L.steps ≤ end.L.steps without a subtraction side condition.
