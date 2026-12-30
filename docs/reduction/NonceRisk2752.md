@@ -318,3 +318,7 @@ peel rate, weighted step and event count.
 [NonceTails](../../src/Uniform2752NonceTails.lean) iterates the centered
 exposure steps, reverse row moments and occupancy bound. These results
 take their local moment or centered increment assumptions explicitly.
+
+[NonceRow](../../src/Uniform2752NonceRow.lean) evaluates fresh-table
+exponential products and bounds a bucket using only the atom bound
+and domain size.
