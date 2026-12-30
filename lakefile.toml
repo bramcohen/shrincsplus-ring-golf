@@ -3365,6 +3365,7 @@ globs = [
   "HT3RouteMarksState",
   "HT3RouteMarksTip",
   "HT3SignOverlayHidden",
+  "HT3WalkPickedChild",
   "HT3Workspace2752",
   "HT3WorkspaceFirst",
   "HT3WorkspaceFrame",
