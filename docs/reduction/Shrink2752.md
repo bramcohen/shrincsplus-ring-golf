@@ -1394,3 +1394,31 @@ of the recurrence itself. An identically zero prefix needs no
 special casing to prove the result.
 
 [ShrinkNatural2752](../../src/ShrinkNatural2752.lean) proves separate_value with the same pass and triangle conditions. Rotating all three checks in the synthetic test gave type-checking times in ms of 85.3, 304, 77.4 for separate, 101, 108, 106 for the original and 414, 490, 419 for signed. All used only propext. The median improved with natural coordinates but one trial was much slower. Keep the pilot unchanged until a full endpoint measurement.
+
+### F2 full support and comparison at all nine roots
+
+Use the exact jobs and offsets of each existing block and the
+same support concatenations in the same order. For each of 500,
+501, 502, 503, 511, 512, 513, 523, 900 let u be the entire list
+Adaptive.SupportK.routes and y the sum of the direct child answers
+bracketed to the left. The child spans must form a partition from
+zero to the original route length, including the final short block.
+Concatenating their certified statements by Direct.append gives
+Chain n w A T D support y. A definitional equality support = u
+proves ready for y. The same argument works one level deeper for
+the two intermediate 384-entry trees. It proves the exact support
+rather than just the number of jobs.
+
+For 900 use A = 179, the lookup table and c < 6. For 5ij use
+A = 56, the trim table and c+h+Adaptive.loss (i,j) ≤ n.
+On c+h ≤ n and the corresponding predicate, the two ready
+statements force y c h = answer c h by Direct.agree. Here answer
+is out34 in the early case and the old grid lookup at (i,j)
+in the late case. A second useful statement is independent of
+the old proof. Given an equality to any target function on that
+domain, rewrite the result field of ready by it and keep the safe
+field to obtain the original Chain conclusion for the target.
+This separates verification of the numerical interface from the
+composition of the 516 certificates. The comparison using old
+ready is an audit and cannot be used to claim independent closure
+of the old numerical interface.
