@@ -22,7 +22,7 @@ instance sliceMenu : Signer.MenuCode menuSlice :=
 variable {p : Word} {xs : List (BitVec 32)} {s t : MachineState} {b : Nat}
     {cut : MachineState → Prop}
 
-private theorem quiet_prefix (h : Hash) (q : Quiet image cut s t b) : Prefix image h cut s t b := by
+theorem quiet_prefix (h : Hash) (q : Quiet image cut s t b) : Prefix image h cut s t b := by
   induction q with
   | refl => exact .refl
   | @step s u t n i go op step _ ih =>

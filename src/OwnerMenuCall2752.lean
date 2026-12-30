@@ -131,10 +131,12 @@ private theorem same (e : EntryOn s p f a n) (call : Calling s t p f a n)
     rw [e.valid.dest_add _ (by decide),show (16 : Word).toNat = 16 from rfl] at other
     omega
 
-/-- The tip call and the whole menu, on any image holding the tip code at p and the menu. -/
-theorem front_on {im : Image} [MenuCode im] (hc : CodeAt im p OwnerTip.code)
+/-- The seven tip instructions on an image holding the tip code at p, then the whole
+menu on an image holding the menu. -/
+theorem front_split {tip im : Image} [MenuCode im] (hc : CodeAt tip p OwnerTip.code)
     (even : (p+28) &&& ~~~1#64 = p+28) (q : Hash) (e : EntryOn s p f a n) :
-    ∃ u v, MenuMiss.PathOn im q s u (halves s f a n) ∧ u.pc = 0x6f60 ∧ MenuMiss.PathOn im q u v 1 ∧
+    ∃ t u v, Steps tip s 7 7 t ∧ t.pc = 0x6da8 ∧
+      MenuMiss.PathOn im q t u (halves s f a n) ∧ u.pc = 0x6f60 ∧ MenuMiss.PathOn im q u v 1 ∧
       Back q s u v p f a n := by
   obtain ⟨t, first, c⟩ := OwnerTip.prepare hc e.pc e.toReady
   have arg : Cached.args t = args s f a n := by
@@ -154,15 +156,23 @@ theorem front_on {im : Image} [MenuCode im] (hc : CodeAt im p OwnerTip.code)
   have ptr (j : Nat) : Cached.ptr (args s f a n) t j = Cached.ptr (args s f a n) s j := by
     rw [Cached.ptr,Cached.ptr,MachineState.getByte,MachineState.getByte,
       MachineState.getMem,MachineState.getMem,c.mem]
-  have before := (MenuMiss.PathOn.steps first).trans head
+  have before := head
   simp only [Menu.halfPrice,ptr,MachineState.getMem,c.mem,Nat.zero_add] at before
   have left := out.left
   have right := out.right
   rw [ptr] at left right
   rw [Menu.rootRequest,ptr,ptr] at root
-  exact ⟨u,v,before,pc,tail,back,out.ports,saved,link,divisor.trans (c.keep _ (by decide)),
+  exact ⟨t,u,v,first,c.pc,before,pc,tail,back,out.ports,saved,link,divisor.trans (c.keep _ (by decide)),
     out.x26.trans (c.keep _ (by decide)),root,left,right,
     out.position.trans (congrFun c.mem _),same e c out⟩
+
+/-- The tip call and the whole menu, on one image holding both. -/
+theorem front_on {im : Image} [MenuCode im] (hc : CodeAt im p OwnerTip.code)
+    (even : (p+28) &&& ~~~1#64 = p+28) (q : Hash) (e : EntryOn s p f a n) :
+    ∃ u v, MenuMiss.PathOn im q s u (halves s f a n) ∧ u.pc = 0x6f60 ∧ MenuMiss.PathOn im q u v 1 ∧
+      Back q s u v p f a n := by
+  obtain ⟨t,u,v,first,_,head,pc,tail,back⟩ := front_split (im := im) hc even q e
+  exact ⟨u,v,by simpa using (MenuMiss.PathOn.steps first).trans head,pc,tail,back⟩
 
 theorem front (q : Hash) (e : Entry s p f a n) :
     ∃ u v, MenuMiss.Path q s u (halves s f a n) ∧ u.pc = 0x6f60 ∧ MenuMiss.Path q u v 1 ∧
@@ -170,6 +180,7 @@ theorem front (q : Hash) (e : Entry s p f a n) :
   obtain ⟨u,v,head,pc,tail,back⟩ := front_on e.site.code_at e.site.even q e.on
   exact ⟨u,v,head.piece,pc,tail.piece,back⟩
 
+#print axioms front_split
 #print axioms front_on
 #print axioms front
 
