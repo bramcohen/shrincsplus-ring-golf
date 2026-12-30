@@ -49,7 +49,7 @@ structure WriteTable (r : Retained x d w z s i) where
       (BitVec.ofNat 64 (Verifier.OwnerRoot.location r.a).val)
       (rawPair r 0 (r.nodes 0) dir m) (r.nodes 0 (m+1))
   columns : ∀ l v, DrawRead r l (r.pair l) v → Columns x.h r.a r.wire l v (Y l)
-  triples : r.triples Y
+  exports : r.exports Y
   first : PairWriteAt x.h (mergeHeader 2 3 ((leafIndex 3 (leafWord r.a 3)).toNat / 2)
       (shallow (profileIndex r.a) 3)) (Verifier.DrawEntry.tree r.a 3)
       (Verifier.TreeHead.children 3 (leafWord r.a 3) (r.tipAt Y 3) (BitVec.ofNat 128 (labels r.pr 3)))
@@ -62,7 +62,7 @@ structure WriteTable (r : Retained x d w z s i) where
 
 def WriteTable.records (c : WriteTable r) : CreationTable r := by
   refine ⟨c.A,c.M,c.Y,c.head,c.rows,c.ownerStart,c.ownerCompared.matched,c.topCompared.matched,
-    ?_,c.columns,c.triples,?_,?_⟩
+    ?_,c.columns,Retained.triplesOfExports c.exports,?_,?_⟩
   · intro m hm
     have got := pairParent (c.ring m hm)
     rw [mergeCircuit] at got
