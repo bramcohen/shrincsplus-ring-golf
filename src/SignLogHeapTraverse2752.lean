@@ -39,7 +39,7 @@ preserve it here; the row rules preserve it in `SignLogHeapRuleRow2752`.
 * `Inv`: an invariant on heap and ledger (the counting argument of H9), with one preservation
   hypothesis for each rule proven here: a seek head adds `head` (18 steps), a nonroot match adds
   a body with `7n` loop steps, a root-child append adds a body with `10b+5` loop steps, a
-  root-child miss adds `2616` loop steps.
+  root-child miss adds `2627` loop steps.
 
 The rules proven here are the seek dispatch (`seek_rule`), the nonroot match (`MatchAt.run`) and
 both root-child cases (`MatchAt.run_root`, `MatchAt.run_miss`).
@@ -146,7 +146,7 @@ structure Rules (l : Layer) (I : Inputs) (h : Hash) (Offer : Heap → MachineSta
     Inv (H.matched l li ri v tw) (L.add (body (7 * H.top.recs.length)))
   appendInv : ∀ H L li ri v, Inv H L →
     Inv (H.appended l li ri v) (L.add (body (10 * (tagIdx H.top (H.label l v)).length + 5)))
-  missInv : ∀ H L, Inv H L → Inv H (L.add (loopsOnly 2616))
+  missInv : ∀ H L, Inv H L → Inv H (L.add (loopsOnly 2627))
 
 variable {h : Hash} {Offer : Heap → MachineState → Prop} {Inv : Heap → Ledger → Prop}
   {H : Heap} {L : Ledger} {s : MachineState} {li ri : ℕ}
@@ -231,7 +231,7 @@ theorem match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l H n
         · exact .inr (nd.2 k hk tag e)
         · exact .inl e
       obtain ⟨t,k,pre,trace,cost,res,pc⟩ := a.run_miss one h dup
-      refine ⟨⟨H,.stopped,L.add (loopsOnly 2616)⟩,t,k,_,lex3_snd rfl (by simp [rank,weight]),
+      refine ⟨⟨H,.stopped,L.add (loopsOnly 2627)⟩,t,k,_,lex3_snd rfl (by simp [rank,weight]),
         ⟨.inl ⟨res,pc⟩,R.missInv H L inv,trivial⟩,pre,trace,?_⟩
       rw [Ledger.steps_add]; simp only [loopsOnly,Ledger.steps,fixedCost]; omega
 

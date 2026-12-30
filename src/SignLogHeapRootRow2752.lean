@@ -165,8 +165,8 @@ theorem RootAt.input (ch : Chain s (rootSlot s) xs d) : RootIn l s xs d := by
 
 /-- The root row: an exhausted chain advances STEP; a next address `y` is a hit with CUR its
 link. -/
-theorem RootAt.run (ch : Chain s (rootSlot s) xs d) :
-    ∃ t k, Plain l s t k ∧ k ≤ 27 ∧
+theorem RootAt.run_head (ch : Chain s (rootSlot s) xs d) :
+    ∃ t k, Plain l s t k ∧ k ≤ 27 ∧ HeadFrame s t ∧
       ((xs = [] ∧ AtSeek l I H.advanced t) ∨
        ∃ y W, xs = y :: W ∧ Realizes l I (H.cursored ((y + 28).truncate 32)) t ∧
          t.pc = matchedPC l ∧ t.getReg .x4 = addr 1 ∧
@@ -184,8 +184,8 @@ theorem RootAt.run (ch : Chain s (rootSlot s) xs d) :
       show byteOffset (24 : Word) / 4 = 0 by decide]
   refine ⟨t,k,pl,hk,?_⟩
   rcases out with ⟨xe,tpc,st,keep⟩ | ⟨y,W,xe,tpc,tm,x17,x18⟩
-  · left
-    refine ⟨xe,?_⟩
+  · rw [sa] at keep
+    refine ⟨HeadFrame.row hA.2 keep,.inl ⟨xe,?_⟩⟩
     rw [sa] at st
     have w0 : extractWord32 (t.getMem (addr H.active + 24)) 0 = BitVec.ofNat 32 (H.top.step + 1) := by
       rw [st,incWord,(WordMem.extractWord32_replaceWord32_other _ _).2,
@@ -200,9 +200,8 @@ theorem RootAt.run (ch : Chain s (rootSlot s) xs d) :
       omega
     have w1 : extractWord32 (t.getMem (addr H.active + 24)) 1 = 0 := by
       rw [st,incWord]; exact (WordMem.extractWord32_replaceWord32_same _ _).2
-    exact ⟨a.here.real.restate hA (fun x ne => keep x (by rw [sa]; exact ne)) kp w0 w1,tpc,hA,x4⟩
-  · right
-    have side : s.getReg .x14 = BitVec.ofNat 64 (H.top.step % 2) := by rw [a.sideReg,side_nat]
+    exact ⟨a.here.real.restate hA keep kp w0 w1,tpc,hA,x4⟩
+  · have side : s.getReg .x14 = BitVec.ofNat 64 (H.top.step % 2) := by rw [a.sideReg,side_nat]
     have ga : ∀ x, t.getMem x =
         (s.setWord32 (s.getReg .x4 + 28) ((y + 28).truncate 32)).getMem x := fun x => by
       simp only [MachineState.getMem,tm]
@@ -213,6 +212,7 @@ theorem RootAt.run (ch : Chain s (rootSlot s) xs d) :
     have a24 : addr H.active + 24 = (0x92040 : Word) + 24 := by rw [a.act,addr_one]
     have keep (x : Word) (ne : x ≠ addr H.active + 24) : t.getMem x = s.getMem x := by
       rw [ga,MachineState.getMem_setMem_ne (by rw [a24] at ne; exact ne)]
+    refine ⟨HeadFrame.row hA.2 keep,.inr ?_⟩
     have at24 : t.getMem (addr H.active + 24) =
         replaceWord32 (s.getMem (addr H.active + 24)) 1 ((y + 28).truncate 32) := by
       rw [a24,ga,MachineState.getMem_setMem_eq]
@@ -235,6 +235,19 @@ theorem RootAt.run (ch : Chain s (rootSlot s) xs d) :
       · have bz : (s.getReg .x14 != 0) = true := by rw [side,e]; decide
         rw [x18,bz,if_pos e,a.current]
         simp only [if_true]
+
+theorem RootAt.run (ch : Chain s (rootSlot s) xs d) :
+    ∃ t k, Plain l s t k ∧ k ≤ 27 ∧
+      ((xs = [] ∧ AtSeek l I H.advanced t) ∨
+       ∃ y W, xs = y :: W ∧ Realizes l I (H.cursored ((y + 28).truncate 32)) t ∧
+         t.pc = matchedPC l ∧ t.getReg .x4 = addr 1 ∧
+         t.getReg .x17 = (if H.top.step % 2 = 1 then y else recAddr l H.supplier (H.top.step / 2)) ∧
+         t.getReg .x18 = (if H.top.step % 2 = 1 then recAddr l H.supplier (H.top.step / 2) else y)) := by
+  obtain ⟨t,k,pl,hk,_,out⟩ := a.run_head ch
+  exact ⟨t,k,pl,hk,out⟩
+
+#print axioms RootAt.run_head
+#print axioms RootAt.run
 
 end Root
 

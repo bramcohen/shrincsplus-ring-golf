@@ -78,9 +78,9 @@ theorem Here.other (a : Here l I H s) (inner : H.active < count l / 2) :
   omega
 
 /-- Join entry: either the saved row (word 24) or the descent to the supplier. -/
-private theorem join_regs (a : Here l I H s) (pc : s.pc = loc (seekPC l) 6)
+private theorem join_regs_head (a : Here l I H s) (pc : s.pc = loc (seekPC l) 6)
     (inner : H.active < count l / 2) :
-    ∃ t, Plain l s t (if H.top.cur ≠ 0 then 9 else 12) ∧
+    ∃ t, Plain l s t (if H.top.cur ≠ 0 then 9 else 12) ∧ t.mem = s.mem ∧
       (if H.top.cur ≠ 0 then SeekEnd l I H t .row ∧ RowRegs H t else SeekEnd l I H t .descend) := by
   obtain ⟨t,run,next,ch⟩ := (LogHeap.Seek.shared l).join pc a.span
   have pl := seek_plain run
@@ -92,7 +92,7 @@ private theorem join_regs (a : Here l I H s) (pc : s.pc = loc (seekPC l) 6)
     have fr : t.getReg .x4 = s.getReg .x4 := by
       rw [ch.frame,if_pos (by simp [lv])]
     simp only [if_pos cur]
-    refine ⟨t,pl,⟨(kt fr).real,next,fr.trans a.frame⟩,ch.drawn.trans (a.draw inner),
+    refine ⟨t,pl,ch.mem,⟨(kt fr).real,next,fr.trans a.frame⟩,ch.drawn.trans (a.draw inner),
       ch.partner.trans (a.other inner),ch.step.trans a.field24,by rw [ch.bit,a.field24],
       ch.cursor.trans a.field28⟩
   · have lv : TopSeek.live s = false := by
@@ -105,7 +105,7 @@ private theorem join_regs (a : Here l I H s) (pc : s.pc = loc (seekPC l) 6)
       rw [ch.frame,if_neg (by simp [lv,bt])]
     simp only [if_neg cur]
     have hs : H.supplier < count l := by unfold Heap.supplier; omega
-    refine ⟨t,pl,⟨?_,?_,?_,?_⟩⟩
+    refine ⟨t,pl,ch.mem,⟨?_,?_,?_,?_⟩⟩
     · exact (a.real.congr ch.mem (keeps_kept ch.toKept)).descend
     · rw [next,loc,Nat.mul_zero,BitVec.add_zero]
     · have := a.active.1
@@ -113,9 +113,18 @@ private theorem join_regs (a : Here l I H s) (pc : s.pc = loc (seekPC l) 6)
       omega
     · rw [fr,a.draw inner]; rfl
 
+private theorem join_regs (a : Here l I H s) (pc : s.pc = loc (seekPC l) 6)
+    (inner : H.active < count l / 2) :
+    ∃ t, Plain l s t (if H.top.cur ≠ 0 then 9 else 12) ∧
+      (if H.top.cur ≠ 0 then SeekEnd l I H t .row ∧ RowRegs H t else SeekEnd l I H t .descend) := by
+  obtain ⟨t,pl,_,out⟩ := join_regs_head a pc inner
+  exact ⟨t,pl,out⟩
+
+#print axioms join_regs
+
 /-- Phase rule 1 with the row registers. -/
-theorem seek_rule_regs (at0 : AtSeek l I H s) :
-    ∃ t, Plain l s t (seekSteps l H) ∧ SeekEnd l I H t (seekCase l H) ∧
+theorem seek_rule_regs_head (at0 : AtSeek l I H s) :
+    ∃ t, Plain l s t (seekSteps l H) ∧ HeadFrame s t ∧ SeekEnd l I H t (seekCase l H) ∧
       (seekCase l H = .row → RowRegs H t) := by
   have a := at0.here
   have c4 := count_ge l
@@ -126,16 +135,16 @@ theorem seek_rule_regs (at0 : AtSeek l I H s) :
   · have rt : TopSeek.root s = true := a.root.2 r
     have inner : H.active < count l / 2 := by omega
     simp only [TopSeek.seekCost,LowerSeek.seekPC,rt,if_true] at pl next
-    obtain ⟨u,pu,eu⟩ := join_regs at1 next inner
+    obtain ⟨u,pu,mem,eu⟩ := join_regs_head at1 next inner
     have e1 : seekCase l H = if H.top.cur ≠ 0 then .row else .descend := by
       rw [seekCase,if_pos r]
     unfold seekSteps
     rw [e1]
     by_cases cur : H.top.cur ≠ 0
     · simp only [if_pos cur,if_pos r] at pu eu ⊢
-      exact ⟨u,pl.trans pu,eu.1,fun _ => eu.2⟩
+      exact ⟨u,pl.trans pu,HeadFrame.of_mem (mem.trans kp.mem),eu.1,fun _ => eu.2⟩
     · simp only [if_neg cur,if_pos r] at pu eu ⊢
-      exact ⟨u,pl.trans pu,eu,fun h => absurd h (by decide)⟩
+      exact ⟨u,pl.trans pu,HeadFrame.of_mem (mem.trans kp.mem),eu,fun h => absurd h (by decide)⟩
   have rt : TopSeek.root s = false := by
     cases e : TopSeek.root s
     · rfl
@@ -149,7 +158,7 @@ theorem seek_rule_regs (at0 : AtSeek l I H s) :
     have e1 : seekCase l H = .full := by rw [seekCase,if_neg r,if_pos f]
     unfold seekSteps
     rw [e1]
-    refine ⟨_,pl.trans (full_plain next),⟨?_,rfl⟩,fun h => absurd h (by decide)⟩
+    refine ⟨_,pl.trans (full_plain next),HeadFrame.of_mem kp.mem,⟨?_,rfl⟩,fun h => absurd h (by decide)⟩
     exact at1.real.congr rfl (keeps_pc _ _)
   have ft : TopSeek.full s = false := by
     cases e : TopSeek.full s
@@ -162,22 +171,32 @@ theorem seek_rule_regs (at0 : AtSeek l I H s) :
     have e1 : seekCase l H = .tip := by rw [seekCase,if_neg r,if_neg f,if_pos tp]
     unfold seekSteps
     rw [e1]
-    exact ⟨t,pl,⟨at1.real,next,at1.frame⟩,fun h => absurd h (by decide)⟩
+    exact ⟨t,pl,HeadFrame.of_mem kp.mem,⟨at1.real,next,at1.frame⟩,fun h => absurd h (by decide)⟩
   have tt : TopSeek.tip s = false := by
     cases e : TopSeek.tip s
     · rfl
     · exact absurd (a.tip.1 e) tp
   have inner : H.active < count l / 2 := by omega
   simp only [TopSeek.seekCost,LowerSeek.seekPC,rt,ft,tt,Bool.false_eq_true,if_false] at pl next
-  obtain ⟨u,pu,eu⟩ := join_regs at1 next inner
+  obtain ⟨u,pu,mem,eu⟩ := join_regs_head at1 next inner
   have e1 : seekCase l H = if H.top.cur ≠ 0 then .row else .descend := by
     rw [seekCase,if_neg r,if_neg f,if_neg tp]
   unfold seekSteps
   rw [e1]
   by_cases cur : H.top.cur ≠ 0
   · simp only [if_pos cur,if_neg r] at pu eu ⊢
-    exact ⟨u,pl.trans pu,eu.1,fun _ => eu.2⟩
+    exact ⟨u,pl.trans pu,HeadFrame.of_mem (mem.trans kp.mem),eu.1,fun _ => eu.2⟩
   · simp only [if_neg cur,if_neg r] at pu eu ⊢
-    exact ⟨u,pl.trans pu,eu,fun h => absurd h (by decide)⟩
+    exact ⟨u,pl.trans pu,HeadFrame.of_mem (mem.trans kp.mem),eu,fun h => absurd h (by decide)⟩
+
+theorem seek_rule_regs (at0 : AtSeek l I H s) :
+    ∃ t, Plain l s t (seekSteps l H) ∧ SeekEnd l I H t (seekCase l H) ∧
+      (seekCase l H = .row → RowRegs H t) := by
+  obtain ⟨t,pl,_,out⟩ := seek_rule_regs_head at0
+  exact ⟨t,pl,out⟩
+
+#print axioms join_regs_head
+#print axioms seek_rule_regs_head
+#print axioms seek_rule_regs
 
 end Alias29.U2752.LogHeap.Logical

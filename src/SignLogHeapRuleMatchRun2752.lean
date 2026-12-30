@@ -180,10 +180,10 @@ theorem MatchAt.deep_parent (a : MatchAt l I H s li ri) (d4 : 4 ≤ H.active) :
 /-- Phase rule 5 (nonroot), end to end: one run from the matched word of a join `a ≥ 4` makes the
 single call `pairQuery l I H li ri`, takes at most `7n+55` steps, and reaches the resume word
 realizing `H.matched` with the first twin. -/
-theorem MatchAt.run (a : MatchAt l I H s li ri) (d4 : 4 ≤ H.active) (h : Hash) :
+theorem MatchAt.run_head (a : MatchAt l I H s li ri) (d4 : 4 ≤ H.active) (h : Hash) :
     ∃ t k tw, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
       TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
-      k ≤ 7 * H.top.recs.length + 55 ∧
+      HeadFrame s t ∧ k ≤ 7 * H.top.recs.length + 55 ∧
       tw = firstTwin H.top.recs ((h (pairQuery l I H li ri)).extractLsb' 0 64)
         (TopHash.high (h (pairQuery l I H li ri))) ∧
       AtResume l I (H.matched l li ri (h (pairQuery l I H li ri)) tw) t H.top.recs.length := by
@@ -199,6 +199,19 @@ theorem MatchAt.run (a : MatchAt l I H s li ri) (d4 : 4 ≤ H.active) (h : Hash)
   have x8 : t.getReg .x8 = TopHash.slot s :=
     (A.regs .x8 (by decide) (by decide)).trans ins.slotReg
   obtain ⟨e,res⟩ := a.resume d4 st spec pc x8 x16
-  exact ⟨t,k,tw,pre,trace,cost,e,res⟩
+  exact ⟨t,k,tw,pre,trace,a.headFrame st,cost,e,res⟩
+
+theorem MatchAt.run (a : MatchAt l I H s li ri) (d4 : 4 ≤ H.active) (h : Hash) :
+    ∃ t k tw, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
+      k ≤ 7 * H.top.recs.length + 55 ∧
+      tw = firstTwin H.top.recs ((h (pairQuery l I H li ri)).extractLsb' 0 64)
+        (TopHash.high (h (pairQuery l I H li ri))) ∧
+      AtResume l I (H.matched l li ri (h (pairQuery l I H li ri)) tw) t H.top.recs.length := by
+  obtain ⟨t,k,tw,pre,tr,_,rest⟩ := a.run_head d4 h
+  exact ⟨t,k,tw,pre,tr,rest⟩
+
+#print axioms MatchAt.run_head
+#print axioms MatchAt.run
 
 end Alias29.U2752.LogHeap.Logical

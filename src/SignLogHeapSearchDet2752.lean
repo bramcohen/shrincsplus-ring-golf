@@ -19,11 +19,12 @@ are the note's `next` and `calls`).
   empty.
 * `Det l I h Offer Inv c s`: the step of a rule with these successors: the rank falls, and the
   image runs from `s` to a realization of `succ c`, with trace `queries c` and steps within the
-  ledger growth. `det_of` turns a `Step` witness with the right successor into `Det`.
+  ledger growth. `head_det_of` turns a `Step` witness with the right successor into `HeadDet`,
+  strengthening `Det` with preservation of the saved words (SignLogHeadFrame2752).
 * `det_seek_step`, `det_match_step`, `det_tip_step`, `det_row_step`, `det_resume_step`,
   `det_root_row_step`, `det_root_resume_step`: the phase rules of `SignLogHeapTraverse2752`,
   `SignLogHeapRuleTip2752`, `SignLogHeapRuleRow2752`, `SignLogHeapRuleResume2752` and
-  `SignLogHeapRootRow2752` with the same proofs, ending in `Det`.
+  `SignLogHeapRootRow2752`. Their `_head` variants give `HeadDet` before projection.
 * `RealS`: `Real` with the stop refinement `AtRootOffer` (a stopped heap at the root holds the
   offer), carried by every rule's successor: a Miss ends away from the root (`full_ne` at a Full
   seek, `a.two` at a refused append). `Outcome`: Miss with `active ≠ 1`, or `RootHit`.
@@ -65,7 +66,7 @@ structure Books (l : Layer) (Inv : Heap → Ledger → Prop) : Prop where
     Inv (H.matched l li ri v tw) (L.add (body (7 * H.top.recs.length)))
   appendInv : ∀ H L li ri v, Inv H L →
     Inv (H.appended l li ri v) (L.add (body (10 * (tagIdx H.top (H.label l v)).length + 5)))
-  missInv : ∀ H L, Inv H L → Inv H (L.add (loopsOnly 2616))
+  missInv : ∀ H L, Inv H L → Inv H (L.add (loopsOnly 2627))
   tipInv : ∀ H L v tw, Inv H L → Inv (H.tipped l v tw) (L.add (body (7 * H.top.recs.length)))
   rowAdv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook (H.rowEnd - H.curIdx l)))
   rowHit : ∀ H L i, Inv H L → i < H.rowEnd - H.curIdx l →
@@ -126,7 +127,7 @@ noncomputable def matchedNext (l : Layer) (I : Inputs) (h : Hash) (H : Heap) (li
   else if Fresh l H (h (pairQuery l I H li ri)) then
     ⟨H.appended l li ri (h (pairQuery l I H li ri)),.resume H.top.recs.length,
       L.add (body (10 * (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length + 5))⟩
-  else ⟨H,.stopped,L.add (loopsOnly 2616)⟩
+  else ⟨H,.stopped,L.add (loopsOnly 2627)⟩
 
 /-- The configuration each phase rule reaches. -/
 noncomputable def succ (l : Layer) (I : Inputs) (h : Hash) : Config → Config
@@ -178,6 +179,20 @@ def Det (l : Layer) (I : Inputs) (h : Hash) (Offer : Heap → MachineState → P
       TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k (queries l I h c) ∧
       k + c.L.steps ≤ (succ l I h c).L.steps
 
+/-- Retain the same machine witness and its preserved words together. -/
+def HeadDet (l : Layer) (I : Inputs) (h : Hash) (Offer : Heap → MachineState → Prop)
+    (Inv : Heap → Ledger → Prop) (c : Config) (s : MachineState) : Prop :=
+  lex3 (rank l) (succ l I h c) c ∧
+    ∃ t k, RealS l I Offer Inv (succ l I h c) t ∧
+      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k (queries l I h c) ∧
+      HeadFrame s t ∧ k + c.L.steps ≤ (succ l I h c).L.steps
+
+theorem HeadDet.forget {c : Config} (p : HeadDet l I h Offer Inv c s) :
+    Det l I h Offer Inv c s := by
+  obtain ⟨lt,t,k,r,pre,tr,_,cost⟩ := p
+  exact ⟨lt,t,k,r,pre,tr,cost⟩
+
 theorem det_of {c : Config}
     (w : ∃ c' t k qs, c' = succ l I h c ∧ qs = queries l I h c ∧ lex3 (rank l) c' c ∧
       Real l I Offer Inv c' t ∧ AtRootOffer Offer c' t ∧
@@ -188,10 +203,20 @@ theorem det_of {c : Config}
   subst e; subst q
   exact ⟨lt,t,k,⟨r,x⟩,p,tr,b⟩
 
-theorem det_seek_step (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none)
+theorem head_det_of {c : Config}
+    (w : ∃ c' t k qs, c' = succ l I h c ∧ qs = queries l I h c ∧ lex3 (rank l) c' c ∧
+      Real l I Offer Inv c' t ∧ AtRootOffer Offer c' t ∧
+      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k qs ∧
+      HeadFrame s t ∧ k + c.L.steps ≤ c'.L.steps) : HeadDet l I h Offer Inv c s := by
+  obtain ⟨c',t,k,qs,e,q,lt,r,x,p,tr,hf,b⟩ := w
+  subst e; subst q
+  exact ⟨lt,t,k,⟨r,x⟩,p,tr,hf,b⟩
+
+theorem det_seek_step_head (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none)
     (B : Books l Inv) :
-    Det l I h Offer Inv ⟨H,.seek,L⟩ s := by
-  obtain ⟨t,pl,fin,rr⟩ := seek_rule_regs at0
+    HeadDet l I h Offer Inv ⟨H,.seek,L⟩ s := by
+  obtain ⟨t,pl,hf,fin,rr⟩ := seek_rule_regs_head at0
   obtain ⟨pre,trace⟩ := pl.quiet.sound h
   have le := seekSteps_le l H
   have hs : seekSteps l H + L.steps ≤ (L.add head).steps := by
@@ -200,32 +225,32 @@ theorem det_seek_step (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H non
   generalize hc : seekCase l H = cs at fin rr
   cases cs with
   | full =>
-    exact det_of ⟨⟨H,.stopped,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,lex3_snd rfl (by simp [rank,weight]),
-      ⟨.inl fin,B.seekInv H L inv,trivial⟩,(fun _ e => absurd e (full_ne hc)),pre,trace,hs⟩
+    exact head_det_of ⟨⟨H,.stopped,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,lex3_snd rfl (by simp [rank,weight]),
+      ⟨.inl fin,B.seekInv H L inv,trivial⟩,(fun _ e => absurd e (full_ne hc)),pre,trace,hf,hs⟩
   | tip =>
-    exact det_of ⟨⟨H,.tip,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,lex3_snd rfl (by simp [rank,weight]),
-      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc⟩,B.seekInv H L inv,sh⟩,(by intro e; cases e),pre,trace,hs⟩
+    exact head_det_of ⟨⟨H,.tip,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,lex3_snd rfl (by simp [rank,weight]),
+      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc⟩,B.seekInv H L inv,sh⟩,(by intro e; cases e),pre,trace,hf,hs⟩
   | row =>
-    exact det_of ⟨⟨H,.row,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,lex3_snd rfl (by simp [rank,weight]),
-      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc,rr rfl⟩,B.seekInv H L inv,sh⟩,(by intro e; cases e),pre,trace,hs⟩
+    exact head_det_of ⟨⟨H,.row,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,lex3_snd rfl (by simp [rank,weight]),
+      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc,rr rfl⟩,B.seekInv H L inv,sh⟩,(by intro e; cases e),pre,trace,hf,hs⟩
   | descend =>
-    refine det_of ⟨⟨H.descend,.seek,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,?_,
-      ⟨fin,B.descendInv H L inv,sh.descend (descend_facts hc).1 (descend_facts hc).2⟩,(by intro e; cases e),pre,trace,hs⟩
+    refine head_det_of ⟨⟨H.descend,.seek,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,?_,
+      ⟨fin,B.descendInv H L inv,sh.descend (descend_facts hc).1 (descend_facts hc).2⟩,(by intro e; cases e),pre,trace,hf,hs⟩
     exact lex3_thd (remaining_descend (l := l) (H := H)) rfl (descend_active act.1 act.2)
 
-theorem det_match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l H none)
+theorem det_match_step_head (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l H none)
     (B : Books l Inv) :
-    Det l I h Offer Inv ⟨H,.matched li ri,L⟩ s := by
+    HeadDet l I h Offer Inv ⟨H,.matched li ri,L⟩ s := by
   have hA := a.here.active.2
   have room := a.room
   by_cases d4 : 4 ≤ H.active
-  · obtain ⟨t,k,tw,pre,trace,cost,twe,res⟩ := a.run d4 h
-    refine det_of ⟨⟨H.matched l li ri (h (pairQuery l I H li ri)) tw,.resume H.top.recs.length,
+  · obtain ⟨t,k,tw,pre,trace,hf,cost,twe,res⟩ := a.run_head d4 h
+    refine head_det_of ⟨⟨H.matched l li ri (h (pairQuery l I H li ri)) tw,.resume H.top.recs.length,
       L.add (body (7 * H.top.recs.length))⟩,t,k,_,
       (by rw [twe,succ_matched]; unfold matchedNext; rw [if_pos d4]),rfl,?_,
       ⟨res,B.matchInv H L li ri _ tw inv,
         sh.insert_update a.two (matchedFrame_length l H li ri _ tw) rfl rfl
-          (fun e => absurd e (by omega))⟩,(by intro e; cases e),pre,trace,?_⟩
+          (fun e => absurd e (by omega))⟩,(by intro e; cases e),pre,trace,hf,?_⟩
     · have := remaining_matched (l := l) (li := li) (ri := ri)
           (v := h (pairQuery l I H li ri)) (tw := tw) a.two hA room
       exact lex3_fst (show remaining l (H.matched l li ri (h (pairQuery l I H li ri)) tw) <
@@ -238,7 +263,7 @@ theorem det_match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l
           (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).tag = BitVec.ofNat 32 (H.label l v) →
           (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).lo ≠ v.extractLsb' 0 64 ∨
           (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).hi ≠ TopHash.high v
-    · obtain ⟨t,k,pre,trace,cost,res⟩ := a.run_root one h ok.1 ok.2
+    · obtain ⟨t,k,pre,trace,hf,cost,res⟩ := a.run_root_head one h ok.1 ok.2
       have tagA : H.active / 2 = 1 →
           ((appendedFrame l H li ri v).recs.getD H.top.recs.length ⟨0,0,0,0,0,0⟩).tag.toNat < 128 := by
         intro h1
@@ -248,12 +273,12 @@ theorem det_match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l
         simp only [List.getElem?_cons_zero,Option.getD_some,pairRec,BitVec.toNat_ofNat,h1]
         have := Nat.mod_lt (v.toNat % 2^120) mr.1
         omega
-      refine det_of ⟨⟨H.appended l li ri v,.resume H.top.recs.length,
+      refine head_det_of ⟨⟨H.appended l li ri v,.resume H.top.recs.length,
         L.add (body (10 * (tagIdx H.top (H.label l v)).length + 5))⟩,t,k,_,
         (by rw [succ_matched]; unfold matchedNext
             rw [if_neg d4,if_pos (show Fresh l H (h (pairQuery l I H li ri)) from ok)]),rfl,?_,
         ⟨res,B.appendInv H L li ri v inv,
-          sh.insert_update a.two (appended_len l H li ri v) rfl rfl tagA⟩,(by intro e; cases e),pre,trace,?_⟩
+          sh.insert_update a.two (appended_len l H li ri v) rfl rfl tagA⟩,(by intro e; cases e),pre,trace,hf,?_⟩
       · have := remaining_appended (l := l) (li := li) (ri := ri) (v := v) a.two hA room
         exact lex3_fst (show remaining l (H.appended l li ri v) < remaining l H by omega)
       · have cost' : k ≤ 10 * (tagIdx H.top (H.label l v)).length + 59 := cost
@@ -270,16 +295,16 @@ theorem det_match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l
         by_cases e : (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).lo = v.extractLsb' 0 64
         · exact .inr (nd.2 k hk tag e)
         · exact .inl e
-      obtain ⟨t,k,pre,trace,cost,res,pc⟩ := a.run_miss one h dup
-      refine det_of ⟨⟨H,.stopped,L.add (loopsOnly 2616)⟩,t,k,_,
+      obtain ⟨t,k,pre,trace,hf,cost,res,pc⟩ := a.run_miss_head one h dup
+      refine head_det_of ⟨⟨H,.stopped,L.add (loopsOnly 2627)⟩,t,k,_,
         (by rw [succ_matched]; unfold matchedNext
             rw [if_neg d4,if_neg (show ¬ Fresh l H (h (pairQuery l I H li ri)) from ok)]),rfl,lex3_snd rfl (by simp [rank,weight]),
-        ⟨.inl ⟨res,pc⟩,B.missInv H L inv,trivial⟩,(fun _ e => absurd (show H.active = 1 from e) (by have := a.two; omega)),pre,trace,?_⟩
+        ⟨.inl ⟨res,pc⟩,B.missInv H L inv,trivial⟩,(fun _ e => absurd (show H.active = 1 from e) (by have := a.two; omega)),pre,trace,hf,?_⟩
       rw [Ledger.steps_add]; simp only [loopsOnly,Ledger.steps,fixedCost]; omega
 
-theorem det_tip_step
+theorem det_tip_step_head
     (tipInv : ∀ H L v tw, Inv H L → Inv (H.tipped l v tw) (L.add (body (7 * H.top.recs.length))))
-    (re : Real l I Offer Inv ⟨H,.tip,L⟩ s) : Det l I h Offer Inv ⟨H,.tip,L⟩ s := by
+    (re : Real l I Offer Inv ⟨H,.tip,L⟩ s) : HeadDet l I h Offer Inv ⟨H,.tip,L⟩ s := by
   obtain ⟨⟨here,pc,c⟩,inv,sh⟩ := re
   have a := TipAt.of_case here pc c
   have r := a.ready
@@ -287,13 +312,20 @@ theorem det_tip_step
     SignerLog.Scan.PathWindow.tip_run h r
   have md := (r.space.move d.frame).2.2
   have ex := exit_of r d st0 sl md stored
+  have hf : HeadFrame s z := by
+    intro q lo hi _
+    have ha := a.here.active.2
+    have low := lists_low ha.le
+    have := LowerFrames.count_le l
+    exact a.keepAt ex rfl q (by omega) (by rw [addr_lt ha]; omega)
+      (.inl (by omega)) (fun i _ => by omega)
   have tw' := twin_of r d st0 twin
   obtain ⟨twe,res⟩ := a.resume ex tw' zpc
   have hA := a.here.active.2
-  refine det_of ⟨⟨H.tipped l (Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) tw,.resume H.top.recs.length,
+  refine head_det_of ⟨⟨H.tipped l (Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) tw,.resume H.top.recs.length,
     L.add (body (7 * H.top.recs.length))⟩,z,k,_,(by rw [twe,a.answer]; rfl),a.calls,?_,⟨res,tipInv H L _ tw inv,
       sh.insert_update a.two (tipFrame_length l H _ tw) rfl rfl
-        (fun e => absurd e (by have := a.tip; have := count_four l; omega))⟩,(by intro e; cases e),pre,trace,?_⟩
+        (fun e => absurd e (by have := a.tip; have := count_four l; omega))⟩,(by intro e; cases e),pre,trace,hf,?_⟩
   · have := remaining_tipped (l := l) (H := H)
       (v := Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) (tw := tw) a.two hA a.room
     exact lex3_fst (show remaining l (H.tipped l (Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) tw) <
@@ -303,12 +335,12 @@ theorem det_tip_step
     have cost' : k ≤ Signer.Scan.Attached.Route.LowerCall.Tip.drawSteps l + (7 * H.top.recs.length + 30) := cost
     rw [Ledger.steps_add]; simp only [body,Ledger.steps,fixedCost]; omega
 
-theorem det_row_step
+theorem det_row_step_head
     (advInv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook (H.rowEnd - H.curIdx l))))
     (hitInv : ∀ H L i, Inv H L → i < H.rowEnd - H.curIdx l →
       Inv (H.cursored ((recAddr l H.other (H.curIdx l + i + 1)).truncate 32)) (L.add (rowBook (i + 1))))
     (re : Real l I Offer Inv ⟨H,.row,L⟩ s) (deep : 2 ≤ H.active) :
-    Det l I h Offer Inv ⟨H,.row,L⟩ s := by
+    HeadDet l I h Offer Inv ⟨H,.row,L⟩ s := by
   obtain ⟨⟨here,pc,hc,rr⟩,inv,sh⟩ := re
   change Shape l H none at sh
   have hA := here.active
@@ -338,16 +370,16 @@ theorem det_row_step
   have a : RowAt l I H s c := by
     refine ⟨here,pc,deep,join,by omega,rr.drawn,rr.partner,rr.step,rr.side,?_,dr,cle,cpr,bd⟩
     rw [rr.cursor,ce',ze_trunc _ (by rw [rec_toNat ho cC]; omega)]
-  obtain ⟨t,k,pl,out⟩ := a.run_det
+  obtain ⟨t,k,pl,hf,out⟩ := a.run_det_head
   obtain ⟨pre,trace⟩ := pl.quiet.sound h
   have entry : RowEntry H none H.active := .inl ⟨rfl,rfl⟩
   rcases out with ⟨at1,hk,hne⟩ | ⟨i,hi,hlo,heq,m,hk⟩
   · have sh' : Shape l H.advanced none :=
       sh.advance entry (by omega) join mk (restate_next _ _ _)
         (by unfold Heap.advanced; rw [restate_self]; rfl) (by unfold Heap.advanced; rw [restate_self])
-    refine det_of ⟨⟨H.advanced,.seek,L.add (rowBook (H.rowEnd - c))⟩,t,k,[],
+    refine head_det_of ⟨⟨H.advanced,.seek,L.add (rowBook (H.rowEnd - c))⟩,t,k,[],
       (by rw [succ_row,if_pos deep,ci]; unfold rowNext
-          rw [(firstHit_none _ _).2 (fun j hj => by simpa using hne j hj)]),rfl,?_,⟨at1,?_,sh'⟩,(by intro e; cases e),pre,trace,?_⟩
+          rw [(firstHit_none _ _).2 (fun j hj => by simpa using hne j hj)]),rfl,?_,⟨at1,?_,sh'⟩,(by intro e; cases e),pre,trace,hf,?_⟩
     · have := remaining_advanced (l := l) (H := H) hA.1 join bd
       exact lex3_fst (show remaining l H.advanced < remaining l H by omega)
     · have := advInv H L inv; rwa [ci] at this
@@ -358,21 +390,21 @@ theorem det_row_step
         (by unfold Heap.cursored; rw [restate_self]; rfl) (c := c + i + 1) (by omega)
         (by change c + i + 1 ≤ H.rowEnd; omega)
         (by unfold Heap.cursored; rw [restate_self]; rfl) (rec_trunc_ne ho capO)
-    refine det_of ⟨⟨H.cursored ((recAddr l H.other (c + i + 1)).truncate 32),
+    refine head_det_of ⟨⟨H.cursored ((recAddr l H.other (c + i + 1)).truncate 32),
       .matched (H.hitLeft (c + i)) (H.hitRight (c + i)),L.add (rowBook (i + 1))⟩,t,k,[],
       (by rw [succ_row,if_pos deep,ci]; unfold rowNext
           rw [(firstHit_some _ _ _).2 ⟨hi,fun j hj => by simpa using hlo j hj,by simpa using heq⟩]),rfl,?_,
-      ⟨m,?_,sh'⟩,(by intro e; cases e),pre,trace,?_⟩
+      ⟨m,?_,sh'⟩,(by intro e; cases e),pre,trace,hf,?_⟩
     · exact lex3_snd (remaining_cursored (l := l) H _) (by simp [rank,weight])
     · have := hitInv H L i inv (by rw [ci]; exact hi); rwa [ci] at this
     · rw [Ledger.steps_add]; simp only [rowBook,Ledger.steps,fixedCost]; omega
 
-theorem det_resume_step
+theorem det_resume_step_head
     (advInv : ∀ H L, Inv H L → Inv H.popped.advanced (L.add (rowBook H.popped.rowEnd)))
     (hitInv : ∀ H L i, Inv H L → i < H.popped.rowEnd →
       Inv (H.popped.cursored ((recAddr l H.popped.other (i + 1)).truncate 32)) (L.add (rowBook (i + 1))))
     (re : Real l I Offer Inv ⟨H,.resume n,L⟩ s) (d4 : 4 ≤ H.active) :
-    Det l I h Offer Inv ⟨H,.resume n,L⟩ s := by
+    HeadDet l I h Offer Inv ⟨H,.resume n,L⟩ s := by
   obtain ⟨at0,inv,sh⟩ := re
   change AtResume l I H s n at at0
   change Shape l H (some n) at sh
@@ -383,22 +415,22 @@ theorem det_resume_step
   have ja : H.active / 2 < count l / 2 := by omega
   have mk : H.made (some n) (H.active / 2) := .inr ⟨rfl,rfl⟩
   have entry : RowEntry H (some n) (H.active / 2) := .inr ⟨rfl,two,rfl⟩
-  obtain ⟨u,pl0,a⟩ := resume_row at0 sh d4
+  obtain ⟨u,pl0,pop,a⟩ := resume_row_head at0 sh d4
   have bd := a.bound
   have pr := a.partners
   have ho := a.other_lt
   have rmO : (H.popped.frame H.popped.other).recs.length ≤ capacity l H.popped.other :=
     a.here.real.room _ (by unfold Heap.other; change 2 ≤ 2 * (H.active / 2) + _; omega) ho
-  obtain ⟨t,k,pl,out⟩ := a.run_det
+  obtain ⟨t,k,pl,hf,out⟩ := a.run_det_head
   obtain ⟨pre,trace⟩ := (pl0.trans pl).quiet.sound h
   rcases out with ⟨at1,hk,hne⟩ | ⟨i,hi,hlo,heq,m,hk⟩
   · have sh' : Shape l H.popped.advanced none :=
       sh.advance entry a1 ja mk (popped_next _ _ _)
         (by unfold Heap.advanced; rw [popped_self]; rfl) (by unfold Heap.advanced; rw [popped_self])
-    refine det_of ⟨⟨H.popped.advanced,.seek,L.add (rowBook H.popped.rowEnd)⟩,t,6 + k,[],
+    refine head_det_of ⟨⟨H.popped.advanced,.seek,L.add (rowBook H.popped.rowEnd)⟩,t,6 + k,[],
       (by rw [succ_resume,if_pos d4]; unfold rowNext
           rw [(firstHit_none _ _).2 (fun j hj => by simpa using hne j hj)]; rfl),rfl,?_,
-      ⟨at1,advInv H L inv,sh'⟩,(by intro e; cases e),pre,trace,?_⟩
+      ⟨at1,advInv H L inv,sh'⟩,(by intro e; cases e),pre,trace,pop.trans hf,?_⟩
     · have := remaining_advanced (l := l) (H := H.popped) a1 ja bd
       rw [remaining_popped] at this
       exact lex3_fst (show remaining l H.popped.advanced < remaining l H by omega)
@@ -410,11 +442,11 @@ theorem det_resume_step
         (by unfold Heap.cursored; rw [popped_self]; rfl) (c := 0 + i + 1) (by omega)
         (by change 0 + i + 1 ≤ H.popped.rowEnd; omega)
         (by unfold Heap.cursored; rw [popped_self]; rfl) (rec_trunc_ne ho capO)
-    refine det_of ⟨⟨H.popped.cursored ((recAddr l H.popped.other (0 + i + 1)).truncate 32),
+    refine head_det_of ⟨⟨H.popped.cursored ((recAddr l H.popped.other (0 + i + 1)).truncate 32),
       .matched (H.popped.hitLeft (0 + i)) (H.popped.hitRight (0 + i)),L.add (rowBook (i + 1))⟩,
       t,6 + k,[],
       (by rw [succ_resume,if_pos d4]; unfold rowNext
-          rw [(firstHit_some _ _ _).2 ⟨hi,fun j hj => by simpa using hlo j hj,by simpa using heq⟩]),rfl,?_,⟨m,?_,sh'⟩,(by intro e; cases e),pre,trace,?_⟩
+          rw [(firstHit_some _ _ _).2 ⟨hi,fun j hj => by simpa using hlo j hj,by simpa using heq⟩]),rfl,?_,⟨m,?_,sh'⟩,(by intro e; cases e),pre,trace,pop.trans hf,?_⟩
     · refine lex3_snd ?_ (by simp [rank,weight])
       change remaining l (H.popped.cursored _) = remaining l H
       rw [remaining_cursored,remaining_popped]
@@ -422,12 +454,12 @@ theorem det_resume_step
       rw [e]; exact hitInv H L i inv (by omega)
     · rw [Ledger.steps_add]; simp only [rowBook,Ledger.steps,fixedCost]; omega
 
-theorem det_root_row_step
+theorem det_root_row_step_head
     (advInv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook 0)))
     (hitInv : ∀ H L cu, Inv H L → Inv (H.cursored cu) (L.add (rowBook 0)))
     (offer : ∀ H t, RootHit l I H t → Offer H t)
     (re : Real l I Offer Inv ⟨H,.row,L⟩ s) (one : H.active = 1) :
-    Det l I h Offer Inv ⟨H,.row,L⟩ s := by
+    HeadDet l I h Offer Inv ⟨H,.row,L⟩ s := by
   obtain ⟨⟨here,pc,hc,rr⟩,inv,sh⟩ := re
   change Shape l H none at sh
   have t1 : H.top = H.frame 1 := by unfold Heap.top; rw [one]
@@ -466,7 +498,7 @@ theorem det_root_row_step
       rw [z]; omega
     unfold rootSlot; rw [if_neg nz,sv]
   rw [← slot] at ch'
-  obtain ⟨t,k,pl0,hk,out⟩ := a.run ch'
+  obtain ⟨t,k,pl0,hk,hf,out⟩ := a.run_head ch'
   obtain ⟨pre,trace⟩ := pl0.quiet.sound h
   have entry : RowEntry H none 1 := .inl ⟨rfl,one.symm⟩
   have rn (st : ℕ) (cu : BitVec 32) : RowNext H (H.restate st cu) 1 := by
@@ -476,9 +508,9 @@ theorem det_root_row_step
       sh.advance entry le_rfl hc2 mk (rn _ _)
         (by unfold Heap.advanced; rw [restate_one one]; show H.top.step + 1 = _; rw [t1])
         (by unfold Heap.advanced; rw [restate_one one])
-    refine det_of ⟨⟨H.advanced,.seek,L.add (rowBook 0)⟩,t,k,[],
+    refine head_det_of ⟨⟨H.advanced,.seek,L.add (rowBook 0)⟩,t,k,[],
       (by rw [succ_row,if_neg (by omega)]; unfold rootNext
-          rw [rootRest_row pl roomP cz split ce,xn]; rfl),rfl,?_,⟨at1,advInv H L inv,sh'⟩,(by intro e; cases e),pre,trace,?_⟩
+          rw [rootRest_row pl roomP cz split ce,xn]; rfl),rfl,?_,⟨at1,advInv H L inv,sh'⟩,(by intro e; cases e),pre,trace,hf,?_⟩
     · have := remaining_advanced (l := l) (H := H) (by omega) (by rw [one]; exact hc2)
         (by rw [one,t1]; exact bd)
       exact lex3_fst (show remaining l H.advanced < remaining l H by omega)
@@ -492,19 +524,19 @@ theorem det_root_row_step
       sh.rootHit entry mk (rn _ _)
         (by unfold Heap.cursored; rw [restate_one one]; show H.top.step = _; rw [t1]) split'
         (by unfold Heap.cursored; rw [restate_one one]) ynz
-    refine det_of ⟨⟨H.cursored ((y + 28).truncate 32),.stopped,L.add (rowBook 0)⟩,t,k,[],
+    refine head_det_of ⟨⟨H.cursored ((y + 28).truncate 32),.stopped,L.add (rowBook 0)⟩,t,k,[],
       (by rw [succ_row,if_neg (by omega)]; unfold rootNext
           rw [rootRest_row pl roomP cz split ce]; rfl),rfl,?_,
-      ⟨.inr (offer _ t (a.hit ym real tpc x4 x17 x18 sh')),hitInv H L _ inv,trivial⟩,(fun _ _ => offer _ t (a.hit ym real tpc x4 x17 x18 sh')),pre,trace,?_⟩
+      ⟨.inr (offer _ t (a.hit ym real tpc x4 x17 x18 sh')),hitInv H L _ inv,trivial⟩,(fun _ _ => offer _ t (a.hit ym real tpc x4 x17 x18 sh')),pre,trace,hf,?_⟩
     · exact lex3_snd (remaining_cursored (l := l) H _) (by simp [rank,weight])
     · rw [Ledger.steps_add]; simp only [rowBook,Ledger.steps,fixedCost]; omega
 
-theorem det_root_resume_step
+theorem det_root_resume_step_head
     (advInv : ∀ H L, Inv H L → Inv H.popped.advanced (L.add (rowBook 0)))
     (hitInv : ∀ H L cu, Inv H L → Inv (H.popped.cursored cu) (L.add (rowBook 0)))
     (offer : ∀ H t, RootHit l I H t → Offer H t)
     (re : Real l I Offer Inv ⟨H,.resume n,L⟩ s) (low : H.active < 4) :
-    Det l I h Offer Inv ⟨H,.resume n,L⟩ s := by
+    HeadDet l I h Offer Inv ⟨H,.resume n,L⟩ s := by
   obtain ⟨at0,inv,sh⟩ := re
   change AtResume l I H s n at at0
   change Shape l H (some n) at sh
@@ -571,7 +603,7 @@ theorem det_root_resume_step
     rfl
   have ch' : Chain u (rootSlot u) (tagged l (H.frame (H.pa 1)) (H.pa 1) H.rootTag) d := by
     rw [slot]; exact ch
-  obtain ⟨t,k,pl0,hk,out⟩ := a.run ch'
+  obtain ⟨t,k,pl0,hk,hf,out⟩ := a.run_head ch'
   obtain ⟨pre,trace⟩ := (pln.trans pl0).quiet.sound h
   have entry : RowEntry H (some n) 1 := .inr ⟨rfl,two,half.symm⟩
   have rn (st : ℕ) (cu : BitVec 32) : RowNext H (H.popped.restate st cu) 1 := by
@@ -583,10 +615,10 @@ theorem det_root_resume_step
       sh.advance entry le_rfl hc2 mk (rn _ _)
         (by unfold Heap.advanced; rw [po]; show H.popped.top.step + 1 = _; rw [pt])
         (by unfold Heap.advanced; rw [po])
-    refine det_of ⟨⟨H.popped.advanced,.seek,L.add (rowBook 0)⟩,t,6 + k,[],
+    refine head_det_of ⟨⟨H.popped.advanced,.seek,L.add (rowBook 0)⟩,t,6 + k,[],
       (by rw [succ_resume,if_neg (by omega)]; unfold rootNext
           rw [rootRest_zero (H := H.popped) c01,show H.popped.rootChain l = [] from xn]; rfl),rfl,?_,
-      ⟨at1,advInv H L inv,sh'⟩,(by intro e; cases e),pre,trace,?_⟩
+      ⟨at1,advInv H L inv,sh'⟩,(by intro e; cases e),pre,trace,(HeadFrame.of_mem kp.mem).trans hf,?_⟩
     · have := remaining_advanced (l := l) (H := H.popped) (by rw [pact]) (by rw [pact]; exact hc2)
         (by rw [pact,pt]; exact bd)
       rw [remaining_popped] at this
@@ -602,10 +634,10 @@ theorem det_root_resume_step
         (by unfold Heap.cursored; rw [po]; show H.popped.top.step = _; rw [pt]) split'
         (by unfold Heap.cursored; rw [po]) ynz
     have ym' : y ∈ tagged l (H.popped.frame (H.popped.pa 1)) (H.popped.pa 1) H.popped.rootTag := ym
-    refine det_of ⟨⟨H.popped.cursored ((y + 28).truncate 32),.stopped,L.add (rowBook 0)⟩,t,6 + k,[],
+    refine head_det_of ⟨⟨H.popped.cursored ((y + 28).truncate 32),.stopped,L.add (rowBook 0)⟩,t,6 + k,[],
       (by rw [succ_resume,if_neg (by omega)]; unfold rootNext
           rw [rootRest_zero (H := H.popped) c01,show H.popped.rootChain l = y :: W from xe]; rfl),rfl,?_,
-      ⟨.inr (offer _ t (a.hit ym' realT tpc x4' x17 x18 sh')),hitInv H L _ inv,trivial⟩,(fun _ _ => offer _ t (a.hit ym' realT tpc x4' x17 x18 sh')),pre,trace,?_⟩
+      ⟨.inr (offer _ t (a.hit ym' realT tpc x4' x17 x18 sh')),hitInv H L _ inv,trivial⟩,(fun _ _ => offer _ t (a.hit ym' realT tpc x4' x17 x18 sh')),pre,trace,(HeadFrame.of_mem kp.mem).trans hf,?_⟩
     · refine lex3_snd ?_ (by simp [rank,weight])
       change remaining l (H.popped.cursored _) = remaining l H
       rw [remaining_cursored,remaining_popped]
@@ -624,6 +656,74 @@ theorem RootHit.same {I₁ I₂ : Inputs} {t₁ t₂ : MachineState} (r₁ : Roo
   have e := link_inj pl room m₁ m₂ (c₁.symm.trans c₂)
   subst e
   exact ⟨a₁.trans a₂.symm,b₁.trans b₂.symm⟩
+
+/-- One nonterminal step preserves the saved words on its actual prefix. -/
+theorem head_step (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H t)
+    (c : Config) (s : MachineState) (r : RealS l I Offer Inv c s)
+    (nd : c.phase ≠ .stopped) : HeadDet l I h Offer Inv c s := by
+    rcases c with ⟨H,ph,L⟩
+    rcases r with ⟨⟨pr,inv,sh⟩,_⟩
+    cases ph with
+    | seek => exact det_seek_step_head pr inv sh B
+    | tip => exact det_tip_step_head B.tipInv ⟨pr,inv,sh⟩
+    | row =>
+      by_cases d : 2 ≤ H.active
+      · exact det_row_step_head B.rowAdv B.rowHit ⟨pr,inv,sh⟩ d
+      · have a1 : 1 ≤ H.active := pr.1.active.1
+        exact det_root_row_step_head B.rootAdv B.rootHit offer ⟨pr,inv,sh⟩ (by omega)
+    | matched li ri => exact det_match_step_head pr inv sh B
+    | resume n =>
+      by_cases d : 4 ≤ H.active
+      · exact det_resume_step_head B.resAdv B.resHit ⟨pr,inv,sh⟩ d
+      · exact det_root_resume_step_head B.rootResAdv B.rootResHit offer ⟨pr,inv,sh⟩ (by omega)
+    | stopped => exact absurd rfl nd
+
+theorem det_seek_step (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none)
+    (B : Books l Inv) :
+    Det l I h Offer Inv ⟨H,.seek,L⟩ s :=
+  HeadDet.forget (det_seek_step_head at0 inv sh B)
+
+theorem det_match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l H none)
+    (B : Books l Inv) :
+    Det l I h Offer Inv ⟨H,.matched li ri,L⟩ s :=
+  HeadDet.forget (det_match_step_head a inv sh B)
+
+theorem det_tip_step
+    (tipInv : ∀ H L v tw, Inv H L → Inv (H.tipped l v tw) (L.add (body (7 * H.top.recs.length))))
+    (re : Real l I Offer Inv ⟨H,.tip,L⟩ s) : Det l I h Offer Inv ⟨H,.tip,L⟩ s :=
+  HeadDet.forget (det_tip_step_head tipInv re)
+
+theorem det_row_step
+    (advInv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook (H.rowEnd - H.curIdx l))))
+    (hitInv : ∀ H L i, Inv H L → i < H.rowEnd - H.curIdx l →
+      Inv (H.cursored ((recAddr l H.other (H.curIdx l + i + 1)).truncate 32)) (L.add (rowBook (i + 1))))
+    (re : Real l I Offer Inv ⟨H,.row,L⟩ s) (deep : 2 ≤ H.active) :
+    Det l I h Offer Inv ⟨H,.row,L⟩ s :=
+  HeadDet.forget (det_row_step_head advInv hitInv re deep)
+
+theorem det_resume_step
+    (advInv : ∀ H L, Inv H L → Inv H.popped.advanced (L.add (rowBook H.popped.rowEnd)))
+    (hitInv : ∀ H L i, Inv H L → i < H.popped.rowEnd →
+      Inv (H.popped.cursored ((recAddr l H.popped.other (i + 1)).truncate 32)) (L.add (rowBook (i + 1))))
+    (re : Real l I Offer Inv ⟨H,.resume n,L⟩ s) (d4 : 4 ≤ H.active) :
+    Det l I h Offer Inv ⟨H,.resume n,L⟩ s :=
+  HeadDet.forget (det_resume_step_head advInv hitInv re d4)
+
+theorem det_root_row_step
+    (advInv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook 0)))
+    (hitInv : ∀ H L cu, Inv H L → Inv (H.cursored cu) (L.add (rowBook 0)))
+    (offer : ∀ H t, RootHit l I H t → Offer H t)
+    (re : Real l I Offer Inv ⟨H,.row,L⟩ s) (one : H.active = 1) :
+    Det l I h Offer Inv ⟨H,.row,L⟩ s :=
+  HeadDet.forget (det_root_row_step_head advInv hitInv offer re one)
+
+theorem det_root_resume_step
+    (advInv : ∀ H L, Inv H L → Inv H.popped.advanced (L.add (rowBook 0)))
+    (hitInv : ∀ H L cu, Inv H L → Inv (H.popped.cursored cu) (L.add (rowBook 0)))
+    (offer : ∀ H t, RootHit l I H t → Offer H t)
+    (re : Real l I Offer Inv ⟨H,.resume n,L⟩ s) (low : H.active < 4) :
+    Det l I h Offer Inv ⟨H,.resume n,L⟩ s :=
+  HeadDet.forget (det_root_resume_step_head advInv hitInv offer re low)
 
 /-- The deterministic phase system of one search. -/
 noncomputable def detPhases (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H t) :
@@ -652,6 +752,21 @@ noncomputable def detPhases (B : Books l Inv) (offer : ∀ H t, RootHit l I H t 
       · exact det_resume_step B.resAdv B.resHit ⟨pr,inv,sh⟩ d
       · exact det_root_resume_step B.rootResAdv B.rootResHit offer ⟨pr,inv,sh⟩ (by omega)
     | stopped => exact absurd rfl nd
+
+/-- Keep the starting state fixed throughout the existing phase induction. -/
+noncomputable def headPhases (start : MachineState) (B : Books l Inv)
+    (offer : ∀ H t, RootHit l I H t → Offer H t) : DetPhases l h where
+  C := Config
+  Real := fun c t => RealS l I Offer Inv c t ∧ HeadFrame start t
+  Done := fun c => c.phase = .stopped
+  lt := lex3 (rank l)
+  wf := lex3_wf (rank l)
+  spent := fun c => c.L.steps
+  next := succ l I h
+  calls := queries l I h
+  rule c s r nd := by
+    obtain ⟨lt,t,k,real,pre,tr,hf,cost⟩ := head_step (h := h) B offer c s r.1 nd
+    exact ⟨lt,t,k,⟨real,r.2.trans hf⟩,pre,tr,cost⟩
 
 /-- The queries of the first `n` steps from `c`: `queries (succ^[m] c)` for `m < n`, in order. -/
 noncomputable def trail (l : Layer) (I : Inputs) (h : Hash) : Config → ℕ → List Query
@@ -710,6 +825,27 @@ theorem search_det (B : Books l Inv) (at0 : AtSeek l I H s) (inv : Inv H L) (sh 
   obtain ⟨o,iv⟩ := stopped_out dn r
   exact ⟨n,t,k,dn,mn,o,iv,p,by rw [← trail_eq B (fun _ _ x => x)]; exact tr,b⟩
 
+theorem head_trail_eq (start : MachineState) (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H t) (c : Config) (n : ℕ) :
+    (headPhases (I := I) (h := h) start B offer).trail c n = trail l I h c n := by
+  induction n generalizing c with
+  | zero => rfl
+  | succ n ih => exact congrArg (queries l I h c ++ ·) (ih (succ l I h c))
+
+/-- The deterministic search with the aligned saved-word frame. -/
+theorem search_det_head (B : Books l Inv) (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none) :
+    ∃ n t k, ((succ l I h)^[n] ⟨H,.seek,L⟩).phase = .stopped ∧
+      (∀ m < n, ((succ l I h)^[m] ⟨H,.seek,L⟩).phase ≠ .stopped) ∧
+      Outcome l I ((succ l I h)^[n] ⟨H,.seek,L⟩).H t ∧
+      Inv ((succ l I h)^[n] ⟨H,.seek,L⟩).H ((succ l I h)^[n] ⟨H,.seek,L⟩).L ∧
+      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k (trail l I h ⟨H,.seek,L⟩ n) ∧
+      HeadFrame s t ∧ k + L.steps ≤ ((succ l I h)^[n] ⟨H,.seek,L⟩).L.steps := by
+  obtain ⟨n,t,k,dn,mn,⟨r,hf⟩,p,tr,b⟩ :=
+    (headPhases (I := I) (h := h) (Offer := RootHit l I) s B (fun _ _ x => x)).run ⟨H,.seek,L⟩ s
+      ⟨⟨⟨at0,inv,sh⟩,fun e => by cases e⟩,fun _ _ _ _ => rfl⟩
+  obtain ⟨o,iv⟩ := stopped_out dn r
+  exact ⟨n,t,k,dn,mn,o,iv,p,by rw [← head_trail_eq s B (fun _ _ x => x)]; exact tr,hf,b⟩
+
 /-- Two realizations of one seek configuration: the same stopping index, end configuration and
 query list, and the same end case (both Miss, or both root hits with the same pair); separate end
 states, lengths and step bounds. -/
@@ -735,5 +871,28 @@ theorem search_pair (B : Books l Inv) {s₁ s₂ : MachineState} (at₁ : AtSeek
   have o₁ := (stopped_out dn r₁).1
   have o₂ := (stopped_out dn r₂).1
   exact ⟨n,t₁,k₁,t₂,k₂,dn,o₁,o₂,Outcome.sync o₁ o₂,p₁,tr₁,b₁,p₂,tr₂,b₂⟩
+
+#print axioms headPhases
+#print axioms HeadDet.forget
+#print axioms head_det_of
+#print axioms head_step
+#print axioms head_trail_eq
+#print axioms search_det_head
+#print axioms search_det
+#print axioms search_pair
+#print axioms det_seek_step
+#print axioms det_seek_step_head
+#print axioms det_match_step
+#print axioms det_match_step_head
+#print axioms det_tip_step
+#print axioms det_tip_step_head
+#print axioms det_row_step
+#print axioms det_row_step_head
+#print axioms det_resume_step
+#print axioms det_resume_step_head
+#print axioms det_root_row_step
+#print axioms det_root_row_step_head
+#print axioms det_root_resume_step
+#print axioms det_root_resume_step_head
 
 end Alias29.U2752.LogHeap.Logical.Traverse
