@@ -41,3 +41,30 @@ For dot, recurse in lockstep on the two lists, returning
 zero when either ends. The primitive form agrees by induction
 on the first list and case split on the second. The bound
 checks and uncompressed fallback are unchanged.
+
+## Four chunks
+
+The primitive operations alone give a modest saving on the
+first band. The 36 short triples went from 602 to 513 ms.
+The delayed rows went from 180 to 141 ms. Most short time
+therefore remains.
+
+For an ordinary site s define aᵢ = source v s (10+i) for
+i = 0 through 3, dropping two initial entries in each row.
+Check once per row that the result has length eight and every
+entry is below 2^32. Otherwise use the original triple.
+Split colN into four chunks of length eight, verifying each
+length and their concatenation once. Compute the four dot
+products zᵢ of these chunks with the corresponding row.
+At the exact lengths, dot distributes over simultaneous
+concatenation by induction on the first left list. A disabled
+row becomes eight zeros and hence has zero dot product.
+Therefore for each of the three choices of block masks
+the full dot equals the sum of those zᵢ whose pick test
+selects the row. The length bound 32 and the scalar input
+test of run now hold by the four row tests. Apply reduceN
+with depth six to the three sums. This shares four row
+checks and four dot products across all three mask choices
+instead of checking 96 scalar operands and computing 96
+products independently. The check still admits arbitrary
+donor lists through the fallback.
