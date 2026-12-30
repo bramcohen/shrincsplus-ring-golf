@@ -989,3 +989,5 @@ proofs, which remain available in the original modules.
 [ShrinkTrieTerms2752](../../src/ShrinkTrieTerms2752.lean) identifies the weighted sum at every checked list with the dense sum.
 
 [ShrinkTrieRange2752](../../src/ShrinkTrieRange2752.lean) recovers the original step conclusion from audit, metadata, rank inverse and sparse step checks.
+
+ShrinkTriePopulate2752 generates a candidate only. The StepB2Sparse2752Defs probe checks its top eight levels for cell (12,16) at date 3.
