@@ -1427,3 +1427,7 @@ lines = ["Guard coefficients 65 strict and 65 private", "Core fields 1535152 tai
 [RetainedSelection2752]
 note = "RetainedSelectionCheck2752.md"
 lines = ["selection rows 10134 fails 0", "least excess total 2.2542e-30 direct 3.4963e-12 other 1.6181e-11 marked 4.5026e-09"]
+
+[RetainedSelectionTables2752]
+note = "RetainedSelectionCheck2752.md"
+lines = ["selection tables 11 match 11"]

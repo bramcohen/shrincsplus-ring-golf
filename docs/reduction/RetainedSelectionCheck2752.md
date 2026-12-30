@@ -54,3 +54,18 @@ In all, `marked` comes to 3.6 × 10^7 (row, k, key) products of 100- to
 there are 10,126 distinct (s, quotes, fee). The kernel time of that has not
 been measured. A one-row probe should come before the choice of module
 split, and before any paper reduction of `marked`.
+
+## Lean check
+
+[RetainedSelectionTables2752.py](scripts/RetainedSelectionTables2752.py) writes
+the eleven modules `Uniform2752RetainedSelectionTab<c>`. Run without
+arguments, it checks them instead. Each module holds the literal of
+`SelCheck.table (polynomial TK 29 c)` and proves that equality by
+`decide +kernel`.
+
+`Uniform2752RetainedSelectionCheck` bounds `column` by the term list
+(`Later.majorant`), so the four Selection inequalities follow from natural
+number comparisons over the table (`selection_of`). `Uniform2752RetainedSelectionRows<e>`
+checks every row of one endpoint, and `Uniform2752RetainedSelectionAll`
+assembles `selection_all`. Everything is exact: the only scale is the
+`2^144` common denominator.
