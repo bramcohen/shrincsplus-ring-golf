@@ -85,8 +85,7 @@ theorem ordinary_return (r : Returned h s u a) (ra : s.getMem 0x100000 = h.link)
 
 theorem stopped_return {k : ℕ} (g : Hash) (run : Moved u t k) (done : Stores.OwnerOffer.Callback.Done h s t a) :
     Prefix image g ownerStop u t k := by
-  obtain ⟨_,steps⟩ := run
-  apply TargetStages.Issue.OwnerExit.stopped g steps
+  apply TargetStages.Issue.OwnerExit.stopped g run
   cases done.exit with
   | stop _ back | last _ _ back | veto _ _ back | select _ _ back _ =>
     rw [back.1]; cases h <;> decide
