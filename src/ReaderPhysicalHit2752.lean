@@ -32,17 +32,22 @@ structure Reached (x : Paid) (a i t : MachineState) : Prop where
   common : ∃ e n m, Endpoint image ownerStop e ∧ Prefix image x.h ownerStop i e n ∧
     Prefix image x.h ownerStop t e m
 
+def ModelRun (x : Paid) (j : MachineState) : Prop :=
+  Typed j ∧ ∃ n, good x.h ownerStop (.leaf x.p)
+    (model x (Payment.result x .ht0).2.2) j n
+
 structure CallbackAt (x : Paid) (a b i s : MachineState) (h : Stores.Owner.Height)
-    (c : ℕ → ℕ) : Prop where
+    (A c : ℕ → ℕ) (L : Finset (Cache.Slot h)) : Prop where
   height : h = Attached.Route.height x.p
   run : ∃ v t, ReturnedOffer x v t ∧ Reached x a i t
-  peer : ∃ other, Held a b s other ∧ Roots h c s other
+  peer : ∃ other j, Held a b s other ∧ Roots h c s other ∧ Live.Book A c L s other ∧
+    Done x.caller other j (x.h (query other)) ∧ j.getReg .x10 = 1 ∧ ModelRun x j
   reads : OfferReads x s
   done : Done x.caller s i (x.h (query s))
   accepted : i.getReg .x10 = 1
 
 theorem CallbackAt.selected {x : Paid} {a b i s : MachineState} {h : Stores.Owner.Height}
-    {c : ℕ → ℕ} (hit : CallbackAt x a b i s h c) :
+    {A c : ℕ → ℕ} {L : Finset (Cache.Slot h)} (hit : CallbackAt x a b i s h A c L) :
     status s (x.h (query s)) = 1 ∧ ¬ Veto s ∧ Children s (regs s) i := by
   have ok := hit.accepted
   cases hit.done.exit with
@@ -52,9 +57,9 @@ theorem CallbackAt.selected {x : Paid} {a b i s : MachineState} {h : Stores.Owne
   | veto _ _ back => exact False.elim ((by decide : (1 : BitVec 64) ≠ 0) (ok.symm.trans back.2))
   | select yes good _ children => exact ⟨yes,good,children⟩
 
-theorem ReturnedOffer.reachedHit {x : Paid} {v t : MachineState}
+theorem ReturnedOffer.pairedHit {x : Paid} {v t : MachineState}
     (out : ReturnedOffer x v t) :
-    ∃ a b m, Live.Hit x a b m ∧ Reached x a m t := by
+    ∃ a b m j, Live.PairedHit x a b m j ∧ ModelRun x j ∧ Reached x a m t := by
   have offer := out.offer
   obtain ⟨path,⟨l,r,n,ps,fields⟩,_⟩ := PathWire.Selected.witness offer
   have typed : Typed t := ⟨l,r,n,ps,PathWire.profile x.p,offer.ok.head.attach path,fields⟩
@@ -63,13 +68,16 @@ theorem ReturnedOffer.reachedHit {x : Paid} {v t : MachineState}
   have full := ((front.pre.trans pre).trans post).trans pack
   obtain ⟨z,a,b,f,rows⟩ := firstSeeksWithRows launch cut.facts.2.1
   obtain ⟨_,start,_⟩ := f.left
-  obtain ⟨m,_,_,_,real,_,alt⟩ := Live.pairedSeeksHit f rows launch (startupBanksOfPaid x).2
-  rcases alt with ⟨success,_⟩ | ⟨k,_,retry,_⟩
+  obtain ⟨m,j,_,_,real,right,alt⟩ := Live.pairedSeeksHit f rows launch (startupBanksOfPaid x).2
+  rcases alt with ⟨success,typedRight,_⟩ | ⟨k,_,retry,_⟩
   · have pathTo := (f.pre.trans start).trans real
     obtain ⟨e,_,tail,_,last,_⟩ := packed x.h m success.1
     have eq := sameOwnerEnd full endpoint (pathTo.trans tail) last
     subst e
-    exact ⟨a,b,m,success.2,⟨_,real⟩,join cut.facts.1 (arrived_of_prefix pathTo),
+    obtain ⟨_,toSeek,_⟩ := f.permittedRun
+    have initial := goodTrans x.h ownerStop (.leaf x.p) _ _ _ _ _ f.jump toSeek
+    have modelPath := goodTrans x.h ownerStop (.leaf x.p) _ _ _ _ _ initial right
+    exact ⟨a,b,m,j,success.2,⟨typedRight,_,modelPath⟩,⟨_,real⟩,join cut.facts.1 (arrived_of_prefix pathTo),
       success.1,(typedUnique pathTo ((front.pre.trans pre).trans post) success.1 typed).1,
       endState,_,_,endpoint,tail,pack⟩
   · obtain ⟨stop,tail,_,pc,_⟩ := ownerCut x.h m k retry
@@ -77,6 +85,14 @@ theorem ReturnedOffer.reachedHit {x : Paid} {v t : MachineState}
     have eq := sameOwnerEnd full endpoint (((f.pre.trans start).trans real).trans tail) last
     rw [eq,log_not_issued stop pc] at yes
     contradiction
+
+theorem ReturnedOffer.reachedHit {x : Paid} {v t : MachineState}
+    (out : ReturnedOffer x v t) :
+    ∃ a b m, Live.Hit x a b m ∧ Reached x a m t := by
+  obtain ⟨a,b,m,_,pair,_,run⟩ := out.pairedHit
+  exact ⟨a,b,m,pair.left,run⟩
+
+#print axioms ReturnedOffer.pairedHit
 
 theorem ReturnedOffer.liveHit {x : Paid} {v t : MachineState}
     (out : ReturnedOffer x v t) :
@@ -110,7 +126,7 @@ theorem snapshotSize (p : P) : (width p).owners = (height p).count := by
 def Snapshot.Realized {p : P} (r : Snapshot p) (sk : SecretKey) (q : Hash) : Prop :=
   Chain.Header p r.header ∧ History q p r.before r.kept r.after ∧
     ∃ (x : Paid) (a b i : MachineState) (A c : ℕ → ℕ),
-      x.sk = sk ∧ x.h = q ∧ x.p = p ∧ CallbackAt x a b i r.after r.height c ∧
+      x.sk = sk ∧ x.h = q ∧ x.p = p ∧ CallbackAt x a b i r.after r.height A c r.kept ∧
       Live.OwnerView x A c r.kept r.after ∧ OrdinaryRows x r.before ∧
       ∃ d w z s i₀, Nonempty (Retained x d w z s i₀)
 
@@ -118,10 +134,10 @@ theorem snapshotOfOffer {sk : SecretKey} {q : Hash} {p : P} (out : Offered sk q 
     ∃ r : Snapshot p, r.Realized sk q := by
   obtain ⟨x,v,t,rfl,rfl,rfl,_,receipt⟩ := out
   obtain ⟨d,w,_,z,_,_,_,_,ret,_⟩ := receipt.keptHead
-  obtain ⟨a,b,i,hit,run⟩ := receipt.reachedHit
-  obtain ⟨h,A,c,L,s,other,eq,view,held,roots,reads,done,yes⟩ := hit
-  have keep : CallbackAt x a b i s h c :=
-    ⟨eq,⟨v,t,receipt,run⟩,⟨other,held,roots⟩,reads,done,yes⟩
+  obtain ⟨a,b,i,j,hit,modelRun,run⟩ := receipt.pairedHit
+  obtain ⟨h,A,c,L,s,other,eq,view,held,roots,reads,done,yes,book,otherDone,ok⟩ := hit
+  have keep : CallbackAt x a b i s h A c L :=
+    ⟨eq,⟨v,t,receipt,run⟩,⟨other,j,held,roots,book,otherDone,ok,modelRun⟩,reads,done,yes⟩
   obtain ⟨before,hist,ordinary,_⟩ := view.origins.history
   let H := BitVec.ofNat 64 (256 * Packets.pos x.p + 231)
   have tag : Chain.Header x.p H := by

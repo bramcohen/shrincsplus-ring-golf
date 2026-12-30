@@ -147,14 +147,15 @@ theorem Evidence.empty (a : Evidence A c L s t []) (st : BucketState h c s t [] 
   exact (a.toSound.off f g scan.frames).off (advanced node moved.left).1
     (advanced node' moved.right).1 moved.inv
 
-def OnHit (P : MachineState → Prop) (x : Paid) (h : Height) (c : ℕ → ℕ) (q : Word)
+def OnHit (P : MachineState → MachineState → Prop) (x : Paid) (h : Height) (c : ℕ → ℕ) (q : Word)
     (a b l r : MachineState) (ys : List Word) : Prop :=
-  ∀ {s t u v i p xs}, Reach x h c q l r ys s t (p::xs) →
+  ∀ {s t u v i j p xs}, Reach x h c q l r ys s t (p::xs) →
     BucketState h c s t (p::xs) q → RootScan x.h x.p h c s t u v (p::xs) q →
-    Held a b (atOffer h u) (atOffer h v) → answered x h u i →
-    i.getReg .x10 = 1 → OfferReads x (atOffer h u) → Issue.Opening.Typed i → P i
+    Held a b (atOffer h u) (atOffer h v) → answered x h u i → answered x h v j →
+    i.getReg .x10 = 1 → j.getReg .x10 = 1 →
+    OfferReads x (atOffer h u) → Issue.Opening.Typed i → P i j
 
-theorem bucketReads {P : MachineState → Prop} {a b e w y z : MachineState} {target B : ℕ}
+theorem bucketReads {P : MachineState → MachineState → Prop} {a b e w y z : MachineState} {target B : ℕ}
     (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
     (st : BucketState h c l r ys q) (live : Evidence A c L l r ys)
@@ -165,9 +166,9 @@ theorem bucketReads {P : MachineState → Prop} {a b e w y z : MachineState} {ta
       pairBudgetFor P x.h x.p i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
     pairBudgetFor P x.h x.p l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
   refine bucketLoop f launch init (by rw [eq,x.rootTree_eq]) ⟨?_,?_⟩ room held st
-  · intro s t u v i j p xs path now scan keep done _ hit _
+  · intro s t u v i j p xs path now scan keep done other hit also
     have reads := (live.reach path).hit eq now scan
-    exact ⟨reads,post path now scan keep done hit reads.1⟩
+    exact ⟨reads,post path now scan keep done other hit also reads.1⟩
   · intro s t u v i j path now scan moved keep
     exact empty path now scan moved keep ((live.reach path).empty now scan moved)
 

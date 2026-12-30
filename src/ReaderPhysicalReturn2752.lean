@@ -18,7 +18,7 @@ set_option maxRecDepth 20000
 namespace CallbackAt
 variable {x : Paid} {h : Height} {a b i s : MachineState} {A c : ℕ → ℕ}
     {L : Finset (Slot h)} {K : Fin 4} {R m : ℕ}
-    (hit : CallbackAt x a b i s h c) (view : OwnerView x A c L s)
+    (hit : CallbackAt x a b i s h A c L) (view : OwnerView x A c L s)
 
 include hit in
 theorem flags (z : Slot h) : Hot s z ↔ Hot i z := by

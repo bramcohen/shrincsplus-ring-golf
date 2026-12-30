@@ -13,7 +13,7 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
 
-theorem pairBudgetFor.weaken {P : MachineState → Prop} {h : Hash} {p : Place} {s t : MachineState} {L R M N : ℕ}
+theorem pairBudgetFor.weaken {P : MachineState → MachineState → Prop} {h : Hash} {p : Place} {s t : MachineState} {L R M N : ℕ}
     (f : pairBudgetFor P h p s t L R) (l : L ≤ M) (r : R ≤ N) : pairBudgetFor P h p s t M N := by
   obtain ⟨u,v,i,j,left,right,alt⟩ := f
   refine ⟨u,v,i,j,left,right,?_⟩

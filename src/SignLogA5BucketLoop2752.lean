@@ -13,7 +13,7 @@ set_option autoImplicit false
 set_option maxRecDepth 26000
 set_option maxHeartbeats 3000000
 
-variable {P : MachineState → Prop} {x : Paid} {d : Height} {c : ℕ → ℕ} {q : Word}
+variable {P : MachineState → MachineState → Prop} {x : Paid} {d : Height} {c : ℕ → ℕ} {q : Word}
   {a b l r e w z y : MachineState} {target B : ℕ} {ys : List Word}
 
 theorem loop (f : Front x e w target y z a b) (launch : Launch x e w)

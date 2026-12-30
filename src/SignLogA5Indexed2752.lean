@@ -50,7 +50,7 @@ theorem Pending.miss (f : Pending h A c j b s a) (eq : h = height x.p)
 theorem IndexedRow.control (row : IndexedRow h A c b u j n k) (ctrl : Control x b) :
     Control x u := ⟨row.ctrl.trans ctrl.ctrl,row.link.trans ctrl.link⟩
 
-theorem Context.indexed {P : MachineState → Prop} {B : ℕ} (ctx : Context h x.p s t) (eq : h = height x.p)
+theorem Context.indexed {P : MachineState → MachineState → Prop} {B : ℕ} (ctx : Context h x.p s t) (eq : h = height x.p)
     (ok : Sound A c L s t) (heads : HeadRoom s) (dir : Directory A c s t)
     (l : MatchedRow h A c b s j n k r) (m : MatchedRow h A c d t j n k r)
     (child : j = 2 ∨ j = 3) (draw : Drawn c j n)

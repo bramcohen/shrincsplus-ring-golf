@@ -13,16 +13,16 @@ set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
 
-def pairBudgetFor (P : MachineState → Prop) (h : Hash) (p : Place) (s t : MachineState) (L R : ℕ) : Prop :=
+def pairBudgetFor (P : MachineState → MachineState → Prop) (h : Hash) (p : Place) (s t : MachineState) (L R : ℕ) : Prop :=
   ∃ u w i j, Prefix image h ownerStop s u i ∧ good h ownerStop (.leaf p) t w j ∧
-    ((P u ∧ Typed w ∧ i+84845 ≤ L ∧ j+84845 ≤ R) ∨
+    ((P u w ∧ Typed w ∧ i+84845 ≤ L ∧ j+84845 ≤ R) ∨
       ∃ k l, RetryCut u .owner k ∧ RetryCut w .owner l ∧
         u.getReg .x2 = 0x18d0 ∧ LowerFrame s u ∧ countFrame s u ∧ Kept s u ∧
         i+(k-45) ≤ L ∧ j+(l-45) ≤ R)
 
-abbrev pairBudget := pairBudgetFor Typed
+abbrev pairBudget := pairBudgetFor (fun i _ => Typed i)
 
-theorem pairBudgetFor.prepend {P : MachineState → Prop} {h : Hash} {p : Place} {s t a b : MachineState}
+theorem pairBudgetFor.prepend {P : MachineState → MachineState → Prop} {h : Hash} {p : Place} {s t a b : MachineState}
     {i j L R M N : ℕ} (tail : pairBudgetFor P h p a b L R)
     (left : Prefix image h ownerStop s a i) (fr : LowerFrame s a) (cf : countFrame s a) (kept : Kept s a)
     (right : good h ownerStop (.leaf p) t b j) (ml : i+L ≤ M) (nr : j+R ≤ N) :

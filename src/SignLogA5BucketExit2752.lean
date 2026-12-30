@@ -41,21 +41,36 @@ def Hit (x : Paid) (a b i : MachineState) : Prop :=
     h = height x.p ∧ OwnerView x A c L s ∧ Held a b s t ∧ Roots h c s t ∧
     OfferReads x s ∧ Done x.caller s i (x.h (query s)) ∧ i.getReg .x10 = 1
 
-def SuccessAt (x : Paid) (a b i : MachineState) : Prop :=
-  Issue.Opening.Typed i ∧ Hit x a b i
+/-- ReaderPhysicalPaired2752.md. The two actual callback returns share one book. -/
+def PairedHit (x : Paid) (a b i j : MachineState) : Prop :=
+  ∃ (h : Height) (A c : ℕ → ℕ) (L : Finset (Slot h)) (s t : MachineState),
+    h = height x.p ∧ OwnerView x A c L s ∧ Held a b s t ∧ Roots h c s t ∧
+    OfferReads x s ∧ Done x.caller s i (x.h (query s)) ∧ i.getReg .x10 = 1 ∧
+    Book A c L s t ∧ Done x.caller t j (x.h (query t)) ∧ j.getReg .x10 = 1
+
+theorem PairedHit.left {a b i j : MachineState} (pair : PairedHit x a b i j) :
+    Hit x a b i := by
+  obtain ⟨d,E,n,M,y,z,eq,view,held,roots,reads,done,hit,_⟩ := pair
+  exact ⟨d,E,n,M,y,z,eq,view,held,roots,reads,done,hit⟩
+
+#print axioms PairedHit.left
+
+def SuccessAt (x : Paid) (a b i j : MachineState) : Prop :=
+  Issue.Opening.Typed i ∧ PairedHit x a b i j
 
 theorem Origins.onHit {a b : MachineState} (origins : Origins x h A c L l)
     (live : Evidence A c L l r ys) (eq : h = height x.p) :
     OnHit (SuccessAt x a b) x h c q a b l r ys := by
-  intro s t u v i p xs path now scan keep done hit reads typed
+  intro s t u v i j p xs path now scan keep done other hit also reads typed
   have pass := now.right.row.paid.trans now.left.row.paid.symm
   have bit := now.right.bit.trans ((congrArg side now.step).trans now.left.bit.symm)
   obtain ⟨_,roots,_,_⟩ := scan.offer now.left.caller now.right.caller now.drawn pass bit
     now.source now.twins
   have tree : rootTree h = x.caller := by rw [eq,x.rootTree_eq]
-  unfold answered at done
-  rw [tree] at done
-  exact ⟨typed,h,A,c,L,_,_,eq,origins.view live path now scan,keep,roots,reads,done,hit⟩
+  unfold answered at done other
+  rw [tree] at done other
+  exact ⟨typed,h,A,c,L,_,_,eq,origins.view live path now scan,keep,roots,reads,done,hit,
+    (live.reach path).pairedBook (x := x) now scan,other,also⟩
 
 #print axioms Origins.onHit
 
