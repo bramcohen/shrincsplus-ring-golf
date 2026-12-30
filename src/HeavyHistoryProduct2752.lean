@@ -43,7 +43,7 @@ theorem total_eq :
   calc
     _ = ∑ x : History l f, ∏ z, g z (x z) := by
       refine sum_congr rfl fun x _ => ?_
-      exact (prod_mul_distrib ..).symm
+      simp only [g,prod_mul_distrib,price,plan]
     _ = ∏ z, ∑ x, g z x := (Fintype.prod_sum g).symm
     _ = _ := prod_congr rfl fun z _ => entry v k j z (l z) (f z) (a z) (b z)
 

@@ -34,7 +34,7 @@ def reflected (x : Bits 7) (i : Fin 6) := if !(x 0) then !(x i.succ) else x i.su
 theorem physical_bit (k : Fin 3) (r : Ticket) (j : ℕ) (hj : j < 36) (i : Fin 6) :
     reflected (take j hj (Reentry.draw k r).1.2) i =
       (firstFrame k r j).turnBit (Event.turn r (j+i.val+1)) := by
-  rw [Nat.add_assoc]
+  simp only [Nat.add_assoc]
   rfl
 
 theorem take_mean (j : ℕ) (hj : j < 36) (P : Bits 7 → ℚ) :

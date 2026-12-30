@@ -31,8 +31,7 @@ theorem sum_valid (ok : valid v k z l f) :
   have eq : (univ.filter fun x => x ∈ pool v k z l f b) = pool v k z l f b := by
     ext x
     simp only [mem_filter,mem_univ,true_and]
-  rw [eq]
-  rfl
+  rw [eq] <;> rfl
 
 theorem entry :
     (∑ x, fee v k j z l f a b x * (block v k z l f).cost) =
@@ -40,10 +39,13 @@ theorem entry :
   rw [← sum_mul,exact_bill v k j z l f a b,raw]
   dsimp only
   by_cases ok : valid v k z l f
-  · rw [if_pos ok,sum_valid v k j z l f a b ok,volume_eq,sum_mul]
+  · unfold valid at ok
+    rw [if_pos ok,sum_valid v k j z l f a b ok,volume_eq,sum_mul]
     refine sum_congr rfl fun M _ => ?_
     ring
-  rw [if_neg ok]
+  have bad := ok
+  unfold valid at bad
+  rw [if_neg bad]
   simp only [fee,ok,false_and,if_false,sum_const_zero,zero_mul]
 
 #print axioms sum_valid

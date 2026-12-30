@@ -30,10 +30,10 @@ def start (l : ↥(participants p w s)) : Fin 5 :=
 
 theorem start_first (l : ↥(participants p w s)) :
     first p w l.val s (start p w s l) := by
-  have mem : start p w s l ∈ visits p w s l.val := min'_mem _ _
+  have mem : start p w s l ∈ visits p w s l.val := min'_mem (visits p w s l.val) (mem_filter.mp l.property).2
   refine ⟨(mem_filter.mp mem).2,fun i hi eq => ?_⟩
   let j : Fin 5 := ⟨i,by omega⟩
-  have le : start p w s l ≤ j := min'_le _ _ (mem_filter.mpr ⟨mem_univ _,eq⟩)
+  have le : start p w s l ≤ j := min'_le (visits p w s l.val) j (mem_filter.mpr ⟨mem_univ _,eq⟩)
   exact Nat.not_le_of_gt hi le
 
 #print axioms present

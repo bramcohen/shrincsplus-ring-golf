@@ -22,9 +22,8 @@ def share : ℚ := 2^readTotal b x / 16^Fintype.card L
 
 theorem share_eq : share b x =
     Read.weight (fun i => (x i).1) (fun _ => b) (fun i => (x i).2.2) := by
-  rw [Read.weight]
-  simp only [paddingWeight,prod_div_distrib,prod_pow_eq_pow_sum,prod_const,card_univ]
-  rfl
+  simp only [share,readTotal,Read.weight,paddingWeight,prod_div_distrib,
+    prod_pow_eq_pow_sum,prod_const,card_univ]
 
 theorem same_read (p : L → Read.Word) (h : p ∈ pads b x) :
     readTotal b (replaceBits x p) = readTotal b x := by
@@ -37,8 +36,7 @@ theorem share_sum (S : Finset (L → Draw R)) (ok : ∀ p ∈ pads b x, replaceB
   calc
     _ = ∑ _p ∈ pads b x, share b x := by
       refine sum_congr rfl fun p hp => ?_
-      rw [share,same_read b x p hp]
-      rfl
+      simp only [share,same_read b x p hp]
     _ = 1 := by
       rw [sum_const,nsmul_eq_mul,share_eq]
       exact family_unit (fun i => (x i).1) (fun _ => b) (fun i => (x i).2.2)

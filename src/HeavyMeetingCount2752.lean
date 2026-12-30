@@ -23,7 +23,7 @@ variable {L : Type} [Fintype L] (e : L ≃ ↥(labels k a r z))
 open Reentry.MiddleBand
 open _root_.Uniform2752.Spill (hits)
 
-def ends (l : Fin q) :=
+abbrev ends (l : Fin q) :=
   (Event.path k (a l)).site (4*z.val+4) = (Event.path k r).site (4*z.val+4)
 
 theorem end_count :

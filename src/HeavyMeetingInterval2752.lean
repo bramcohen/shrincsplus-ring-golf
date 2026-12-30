@@ -37,7 +37,7 @@ theorem interval_iff (h : first p w l s a) (i : ℕ) (hi : i ≤ 4) :
   | zero =>
     by_cases e : a.val = 0
     · simpa [e] using h.1
-    simp [h.2 0 (by omega),show ¬ a.val ≤ 0 by omega]
+    exact iff_of_false (h.2 0 (by omega)) (fun z => by omega)
   | succ i ih =>
     rcases lt_trichotomy (i+1) a.val with lt|eq|gt
     · exact iff_of_false (h.2 _ lt) (fun z => by omega)

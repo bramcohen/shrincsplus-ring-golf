@@ -32,7 +32,7 @@ theorem project_mean (P : Slice J → ℚ) :
 
 theorem slice_card :
     Fintype.card (Slice J) = ∏ z : Fin 11, radix z.val ^ Fintype.card (J z) := by
-  simp only [Slice,Ranked,Fintype.card_pi,Fintype.card_fun,Fintype.card_fin]
+  simp only [Slice,Ranked,Fintype.card_pi,Fintype.card_fun,Fintype.card_fin,prod_const,card_univ]
 
 theorem project_le (G : Strip I → ℚ) (P : Slice J → ℚ)
     (h : ∀ y, G y ≤ P (selectRanks e y)) :

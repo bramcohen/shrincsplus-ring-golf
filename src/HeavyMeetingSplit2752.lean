@@ -44,14 +44,15 @@ theorem labels_eq :
   rw [mem_union]
   constructor
   · intro h
-    rw [← show (draw k a r z ⟨l,h⟩).1 = 0 ↔ l ∈ initial k a r z from zero_iff _ _ _ _ _,
-      show l ∈ incoming k a r z ↔ (draw k a r z ⟨l,h⟩).1 ≠ 0 from starts_in _ _ _ _ _]
+    rw [← show (draw k a r z ⟨l,h⟩).1 = 0 ↔ l ∈ initial k a r z from zero_iff k a r z ⟨l,h⟩,
+      show l ∈ incoming k a r z ↔ (draw k a r z ⟨l,h⟩).1 ≠ 0 from starts_in k a r z ⟨l,h⟩]
     exact em _
   rintro (h|h)
   · simp only [initial,hits,visit,mem_filter,mem_univ,true_and] at h
     exact present (Event.tapes k a) (Event.path k r) (4*z.val) (l:=l) (i:=0) (by decide) h
   obtain ⟨i,hi⟩ := (incoming_iff k a r z l).mp h
-  have e := (mem_filter.mp hi).2.2
+  have e : (Event.path k (a l)).site (4*z.val+i.val+1) =
+      (Event.path k r).site (4*z.val+i.val+1) := (mem_filter.mp hi).2.2
   rw [Nat.add_assoc] at e
   exact present (Event.tapes k a) (Event.path k r) (4*z.val) (l:=l) (i:=i.val+1) (by omega) e
 

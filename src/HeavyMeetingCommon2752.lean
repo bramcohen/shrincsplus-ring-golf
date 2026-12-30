@@ -30,7 +30,7 @@ theorem common_eq :
   constructor
   · intro h l hl
     have mem : l ∈ labels k a r z :=
-      present (Event.tapes k a) (Event.path k r) (4*z.val) (i:=i.val) (by omega) hl
+      present (Event.tapes k a) (Event.path k r) (4*z.val) (l:=l) (i:=i.val) (by omega) hl
     have u := h (e.symm ⟨l,mem⟩)
     rw [e.apply_symm_apply] at u
     exact u hl

@@ -45,7 +45,10 @@ theorem mix_le (P Q : Values) (le : ∀ f a, used v j f a → P f a ≤ Q f a) :
 
 theorem mix_scale (P : Values) (u : ℚ) :
     mix v j (fun f a => u * P f a) = u * mix v j P := by
-  simp only [mix,mul_add,mul_sum,mul_left_comm u]
+  simp only [mix,mul_add,mul_sum]
+  apply congrArg₂ (· + ·) (mul_left_comm _ _ _)
+  exact sum_congr rfl fun z _ => sum_congr rfl fun i _ =>
+    congrArg₂ (· + ·) (mul_left_comm _ _ _) (mul_left_comm _ _ _)
 
 theorem pre_mix (q : ℕ) (hj : j < 36) :
     preGuard v k q j l = initial k q (l 0).fromState * mix v j (total v k j l) :=
