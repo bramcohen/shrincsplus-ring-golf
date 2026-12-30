@@ -1348,3 +1348,30 @@ the pair packet at that operand gives the second formula.
 
 ReaderInstalledPacket2752 implements the eight-word calculation and
 the zero-right-operand specialization. Queue verification pending.
+
+## 28. Exact equality with a deep query
+
+```lean
+theorem pairDeep (l : Loc) (x y : Lab) {hd lane : BitVec 64}
+    (head : hd.toNat = 231 + l.1.val * 2^8)
+    (tag : lane.toNat = Bottom.serial l.2.1 l.2.2.1 l.2.2.2) :
+    pairQuery hd lane (Unpack.node x.val) (Unpack.node y.val) =
+      deepQuery (l,x,y)
+
+theorem unaryDeep (l : Loc) (x : Lab) {hd lane : BitVec 64}
+    (head : hd.toNat = 231 + l.1.val * 2^8)
+    (tag : lane.toNat = Bottom.serial l.2.1 l.2.2.1 l.2.2.2) :
+    Unary.query hd lane (Unpack.node x.val) = deepQuery (l,x,0)
+```
+
+A Lab has value below 2^129. The three limbs loaded by Unpack.node
+therefore have high limb below two and amount equal to the value by
+ordinary quotient and remainder. Substitute these facts into §27,
+together with the header and lane equations. The result is the value
+of Bottom.packet. Its range bound and the zero block index give the
+dependent query equality by query_eq.
+
+For row j, column i, degree k in Bottom, the lane can equivalently be
+w (initial i j + 256*k) or Unary.tag (w (initial i j)) k. Both have
+value (k+1)*256 + i*2^14 + j*2^26, which fits in 64 bits by the row,
+column and degree bounds. This includes the seed lane at k = 35.
