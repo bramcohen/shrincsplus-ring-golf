@@ -2305,6 +2305,7 @@ globs = [
   "HT3LaunchAskingFullFinished",
   "HT3LaunchAskingFullState",
   "HT3LaunchAskingPersistentState",
+  "HT3LaunchAskingServiceState",
   "HT3LaunchAtRangeState",
   "HT3LaunchAtScanState",
   "HT3LaunchBalanceTurnState",
