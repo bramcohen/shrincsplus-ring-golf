@@ -343,3 +343,39 @@ ReaderOwnerSeek2752 uses the child branch's dispatchInstalled
 verbatim and supplies FixedBoot.seek. InstalledCut unfolds to the
 type of Installation there. The copy, bank and ROM conclusions refer
 to the same t as the prefix of length at most 33688580.
+
+### Installing on layoutDeep
+
+Put J D p = (layoutDeep D).leaf.J p. For each p let rho be an
+equivalence of J D p depending on the old table x only through
+
+    ∀ d ∈ (layoutDeep D).leaf.F p,
+      (∀ j, (layoutDeep D).leaf.block p j ≠ d) → x d = y d
+
+This is the interface for the R1 exterior permutation. On an arbitrary
+query q read zero outside D or outside the leaf fibre. On that fibre
+use x at block p (rho p x j) for j the proof-carrying coordinate
+of q. This is determined on F by the displayed condition and own.
+After installation of v the displayed condition holds by install_off.
+The read becomes v (rho p x j) by placement freshness.
+
+Use the inclusion of R D 0 p into J D p followed by rho p x, called inc.
+Define draw = hdr.draw.trans inc. Lift the embedding Atom.cell by
+mapping a complement point j to inc j with its nonmembership proof
+obtained by cancelling inc. This proves both required laws in §1 with
+no surjectivity condition on the inclusion. The exact target statement
+for the composition uses A the resulting Isolated instance, h the
+header, one the one-block domain assumption and e the lifted atom map.
+
+    (ready : ∀ v : J D p → Ans,
+      let z := ((drawSplit draw).equiv v).1
+      let f := A.norm p (((layoutDeep D).leaf.place p).install x v)
+      let M := model w ((number hw load).trans e)
+      (∀ a : Atom, f (a.query p) = z (e a)) →
+      (M.rootOf z).Good 0 → ¬ M.ovfOf z →
+      Prepared f (A.carry p x) (response p f)
+        ((M.rootOf z).order 0) (A.start p (A.carry p x))) :
+    OwnerFacts A.row p x
+
+Supply the atom law to ready, rewrite response by the draw law and
+apply Isolated.facts. All choices of coordinates precede v.
