@@ -596,3 +596,45 @@ Pass.transfer preserves the stronger continuation. For the next
 entry choose this exact z by unpacking handedStep and applying
 banksOfStep as in entryOfIncoming. This avoids any choice of a
 second physical path with potentially different endpoints.
+
+### Physical owner receipts
+
+Strengthen the left prefix of receiptBudget h p P s t L R to
+good h ownerStop (.leaf p) s u i. Keep the right proof and the two
+cases of the receipt unchanged. This is a simultaneous invariant of
+the existing induction, with no new assumption on the model.
+Prepending two good runs uses goodTrans. In the selected case
+prepend just the prefix projection to the path to the selected
+callback. The budget inequalities and every rank decrease are
+unchanged.
+
+Here are the introduction cases that justify this strengthening.
+
+* OwnerWalk needs the same good conclusion on the left as on the
+  right. Both ordinary constructors have a left Steps proof ending
+  outside the exit windows, hence the stopped prefix with empty
+  trace by drySteps. In childPair and matchPair keep the singleton
+  trace produced by the left entry lemma. The request equality is
+  oriented from the right request to the left. Rewrite the permission
+  of the right singleton by this equality. These cover the ordinary
+  and joining transitions of the owner traversal.
+* The miss return has two dry runs. Give each its empty list. In the
+  offer case goodTotal is already used on both sides at the same
+  address. Keep its first result in each of the failure, selection
+  and continuation cases, projecting it only to split at selection.
+* At the front, use the physical rowsTraced output at the original
+  installed header. Concatenate with the empty list from seekHeaders.
+  This applies both to the basic clear and the variant retaining a
+  copied log. Keep the 33688579 bound and re-expose the old prefix
+  projection for consumers. The model alone has an extra jump.
+
+Thus from a RingCut with recurrence after its HT0 reveal, obtain
+recurrence at the endpoint of the owner receipt whenever x.p ≠ p.
+Indeed, Front.pre and the reveal prefix start at the same state,
+have the same stop and length 359, so applying both at extra fuel
+zero identifies the starts of the owner search. A deleted packet
+has address leaf p by packetRow. Permission at leaf x.p implies
+x.p = p by injectivity, a contradiction. Apply throughTrace.
+The two resulting cases are FailedAt with recurrence or ReturnedOffer
+with recurrence at the selected callback return. The latter still
+requires a separate argument for the instructions after selection.
