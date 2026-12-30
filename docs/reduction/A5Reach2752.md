@@ -291,3 +291,29 @@ at the match cut, with the other potential terms unchanged. Prepend
 the charge to the match continuation. Thus the only remaining turns
 are a nonfull tip and a MatchCut. No paired prefix is inverted to
 obtain the physical cycles.
+
+## MatchCut away from the indexed root children
+
+For 4 ≤ j < h.count, pay the single physical owner match by
+Charge of one block and 7 c(j) + 72 ordinary cycles. Retain the
+installed Steps in pair_prep' (13 at cost 13), then charge HASH
+at the actual packet, mkQuery 1. At the resulting state reply_new
+supplies 33 steps at cost 51. Retain the slice_run and transfer
+Steps projections in scan_new: the scan costs k ≤ 7 c(j) + 2
+and the finish costs charge(x7) ≤ 6. The sum is the claimed bound.
+All prefixes stop at the same states as their charges. This is the
+owner version of the lower-layer nonroot_paid computation, using
+the capped dispatch addresses.
+
+Use the same physical MatchedRow twice in operands and tables.
+There is only one call to the charged run. Its stored output and
+TwinSpec give Sound.stored on both sides with identical twin index.
+WriteAt.stable transports the frame, Held and counters. Move both
+descriptors by Transfer.update. The existing deepReturn argument
+now builds a NewRow at j/2 with the incremented count vector,
+having popped the spine and updated the suspended cursor. By
+chargeDeep the next rank plus suffix and 7 c(j)+55 fits in the
+old rank minus 40. heapDebit gives exactly two units at this
+internal index, hence a saving of 78 ordinary cycles pays the
+17-cycle difference. One hash block fits in two and gives strict
+descent. This leaves j=2,3 (indexed return) and tip with room.
