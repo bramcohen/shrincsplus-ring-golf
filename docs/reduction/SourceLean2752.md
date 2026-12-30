@@ -1481,3 +1481,16 @@ the front.
 [SourceZeroPeak2752](../../src/SourceZeroPeak2752.lean) identifies front and rear maxima with the zero late-count price throughout the certified degree and index range, retaining the original maxima outside it.
 
 [SourceZeroCertificate2752](../../src/SourceZeroCertificate2752.lean) specializes the single sufficient Boolean to use zero late counts for both installed terminal peaks. The reduction of zeroPeakCertificate to true remains open.
+
+### Independent peak audit
+
+[SourceZeroPeak2752.py](scripts/SourceZeroPeak2752.py) checks all
+degrees 0…28, entry counts 0…min(q,25), output counts 0…q, 16 masks
+and all nonzero late counts against the corresponding zero count.
+It uses the existing independent rank generators at shift 500 and
+checks each front flag separately, including the right endpoint.
+The 268320 front and 134160 rear reference prices passed 2745600
+and 1372800 comparisons, respectively. Output SHA256
+096bbde945f873a67a98959f8e9f965b5c347978121d2473e815876ea6d9a36f.
+This validates the simplification independently of the queue and
+does not evaluate the full direct or Walk certificate.
