@@ -546,6 +546,53 @@ For example for mode i+1, add the bounds for ages z ≥ i with
 weight 2^(6−i)/128. No further reserve enters the outgoing mixture
 or the length-eleven path product.
 
+## 10. Fresh intervals with variable owners
+
+A fresh interval has an extra input. Its starting owner is still
+random. In §8 a single fixed A can test arrival at y from a fixed
+x, but applying that formula with a different x for every draw
+would require another argument. Even with no tape bits this matters.
+With two equally likely owners and destination 0, the average of
+the length-zero endpoint test is 1/2. Inserting the fixed start 1
+would give the false upper bound 0.
+
+Keep the fixed intervals D and fixed U of §8. Let r be the entire
+guard data including all owners, and v its visible projection.
+Allow the interval functions wᵢ(v,word) to depend on v. Suppose
+the cover on original inputs is
+
+    rest(o) ≤ C(v) ∏ᵢ wᵢ(v, original word of interval i).
+
+The same projection and read equalities as in §8 transport this
+to all adjoined bits. Transport the average by E and exchange the
+two finite sums so that r is outermost. Apply interval independence
+at each fixed r to obtain
+
+    avg rest ≤ avgᵣ [ C(v) ∏ᵢ avg_word wᵢ(v,word) ].
+
+No exchange of a maximum with a sum is used. In particular only
+the word probabilities for fresh intervals need depend on helper
+owners. Owners never affect D or the choice of U.
+
+For each r bound the integrand by K(r') ∏ₗ hₗ(ownerₗ), where r'
+keeps all helper columns, residual bits and the whole target.
+The helper split is a direct product, so the upper bound averages
+to (avg K) ∏ₗ avg hₗ. The common target owner in the histories
+is fixed by the external data, with its equality test in K.
+For an initial center use hₗ(x) = [x = target]. Otherwise take
+hₗ(x) = [x ≠ target] Fₗ(x), with Fₗ equal to one if unused or
+the fresh word probability for the first contact. Multiplication
+by u per label replaces these two means by 1 and
+
+    (u−1) avg_{x ≠ target} Fₗ(x)
+
+respectively. For an endpoint, the last mean is the product-space
+mean in owner_cost by summing the word first. This yields exactly
+one factor u−1 per noncenter even for labels with many later
+contacts. The pointwise factorization still requires the record
+argument of §2. Two different fresh intervals on a single label
+cannot in general be averaged over independent owners.
+
 ## Lean interface and remaining inputs
 
 Start at [HistoryCertificate](../../src/Uniform2752InteriorHistoryCertificate.lean).
