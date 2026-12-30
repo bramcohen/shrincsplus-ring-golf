@@ -2295,6 +2295,7 @@ globs = [
   "HT3LaunchAppendedState",
   "HT3LaunchAskingFullState",
   "HT3LaunchAtRangeState",
+  "HT3LaunchAtScanState",
   "HT3LaunchBalanceTurnState",
   "HT3LaunchBound2752",
   "HT3LaunchBranchFields2752",
