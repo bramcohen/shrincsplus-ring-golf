@@ -55,10 +55,10 @@ theorem pair_value (l : Layer) (H : Heap) (i j : ℕ) (v : BitVec 256)
 theorem tip_value (l : Layer) (v : BitVec 256) (lk lab flag : BitVec 32) :
     value (tipRec l v lk lab flag) =
       (if layerNumber l = 0 then (OwnerModel.labelDec v).val else (UpperModel.shortDec v).val) := by
-  cases l
-  · exact packed v 56 (.inr rfl)
-  · exact packed v 55 (.inl rfl)
-  · exact packed v 55 (.inl rfl)
+  cases l with
+  | ht0 => exact packed v 56 (.inr rfl)
+  | ht1 => exact packed v 55 (.inl rfl)
+  | ht2 => exact packed v 55 (.inl rfl)
 
 theorem value_eq (r s : Rec) : value r = value s ↔ r.lo = s.lo ∧ r.hi = s.hi := by
   unfold value

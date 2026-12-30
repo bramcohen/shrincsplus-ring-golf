@@ -71,10 +71,10 @@ theorem tip_answer (u : Loaded l I p) (a : TipAt l I H s) (h : Hash) :
     tipAnswerH l I h H = readTip (layerNumber l) (h ∘ Atom.query (load I) (layerNumber l) p)
       (leaf a) (nonce a) := by
   rw [tipAnswerH,first_query u a]
-  cases l
-  · rfl
-  · simp only [reply,second_query u a] <;> rfl
-  · simp only [reply,second_query u a] <;> rfl
+  cases l with
+  | ht0 => rfl
+  | ht1 => simp only [reply,second_query u a] <;> rfl
+  | ht2 => simp only [reply,second_query u a] <;> rfl
 
 theorem pair_query (u : Loaded l I p) (H : Heap) (i j d : ℕ) (hd : d < height l)
     (internal : H.active < count l / 2) (lo : 2^d ≤ H.active) (hi : H.active < 2^(d+1))
