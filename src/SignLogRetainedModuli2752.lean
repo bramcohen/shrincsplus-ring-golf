@@ -86,11 +86,63 @@ theorem edgeRange (p : Place) (l : Layer) :
 def wireSlot (l : Layer) (k : Fin 4) (m : ℕ) : Fin 36 :=
   ⟨((start k (lowerGroup (lower l))).val + m) % 36,Nat.mod_lt _ (by decide)⟩
 
+-- SignLogEdgeBands2752.md
+private theorem plainSafe : ∀ m : Fin 9,
+    band .ht0 (512 / 2^(m.val+2)) (1023 / 2^(m.val+2)) = true := by decide +kernel
+
+private theorem evenSafe : ∀ m : Fin 9,
+    band .ht1 (1024 / 2^(m.val+2)) (1983 / 2^(m.val+2)) = true := by decide +kernel
+
+private theorem oddSafe : ∀ m : Fin 9,
+    band .ht1 (992 / 2^(m.val+2)) (1023 / 2^(m.val+2)) = true := by decide +kernel
+
+theorem edgeSafe (l : Layer) (k : Fin 4) (m : Fin 9) :
+    band l (edgeLo l k / 2^(m.val+2)) (edgeHi l k / 2^(m.val+2)) = true := by
+  cases l with
+  | ht0 | ht2 => exact plainSafe m
+  | ht1 =>
+    unfold edgeLo edgeHi
+    by_cases e : k.val % 2 = 0
+    · rw [if_pos e,if_pos e]
+      exact evenSafe m
+    · rw [if_neg e,if_neg e]
+      exact oddSafe m
+
+private theorem edgeSlice (l : Layer) (k : Fin 4) :
+    let s := (Verifier.PathBudget.start k (lowerGroup (lower l))).val
+    let n := Verifier.PathBudget.width k (lowerGroup (lower l))
+    s+n ≤ 36 ∧ ((Verifier.moduli k.val).drop s).take n =
+      List.ofFn (fun j : Fin n => LogHeap.modulus l (edgeLo l k / 2^(j.val+2))) := by
+  have cases4 : ∀ t : Fin 4, t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 := by decide
+  rcases cases4 k with rfl|rfl|rfl|rfl <;> cases l <;> exact ⟨by decide,rfl⟩
+
+#print axioms edgeSlice
+
+private theorem edgeValue (l : Layer) : ∀ k : Fin 4, ∀ m : Fin 9,
+    m.val < Verifier.PathBudget.width k (lowerGroup (lower l)) →
+    LogHeap.modulus l (edgeLo l k / 2^(m.val+2)) = Wire.pathMod k (wireSlot l k m.val) := by
+  intro k m hm
+  obtain ⟨bound,eq⟩ := edgeSlice l k
+  have ix := Nat.lt_of_lt_of_le (Nat.add_lt_add_left hm _) bound
+  have lookup := congrArg (fun xs : List Nat => xs[m.val]?) eq
+  rw [List.getElem?_take_of_lt hm,List.getElem?_drop,List.getElem?_ofFn,dif_pos hm] at lookup
+  unfold Wire.pathMod wireSlot
+  rw [List.getD_eq_getElem?_getD]
+  change _ = ((Verifier.moduli k.val)[((Verifier.PathBudget.start k (lowerGroup (lower l))).val + m.val)%36]?).getD 0
+  rw [Nat.mod_eq_of_lt ix,lookup]
+  rfl
+
+#print axioms plainSafe
+#print axioms evenSafe
+#print axioms oddSafe
+#print axioms edgeSafe
+#print axioms edgeValue
+
 theorem edgeCheck (l : Layer) : ∀ k : Fin 4, ∀ m : Fin 9,
     m.val < Verifier.PathBudget.width k (lowerGroup (lower l)) →
     band l (edgeLo l k / 2^(m.val+2)) (edgeHi l k / 2^(m.val+2)) = true ∧
     LogHeap.modulus l (edgeLo l k / 2^(m.val+2)) = Wire.pathMod k (wireSlot l k m.val) := by
-  cases l <;> decide +kernel
+  exact fun k m hm => ⟨edgeSafe l k m,edgeValue l k m hm⟩
 
 theorem walkMod (p : Place) (l : Layer) {m : ℕ} {j : Fin 36}
     (hm : m < Verifier.PathBudget.width (profile p) (lowerGroup (lower l)))
