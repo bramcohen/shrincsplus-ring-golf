@@ -750,3 +750,9 @@ factor the rectangular mean. Apply HistoryIntervals to A. For a
 label in U include turn 44 exactly once in that product. Keep
 the remaining terminal tests in C. The same argument works if
 g(o) is already a bound with the vector coordinates removed.
+
+[HistoryTurn](../../src/Uniform2752InteriorHistoryTurn.lean)
+implements the augmented draw and proves the early, last and column
+bit projections and the mean comparison. [HistoryProduct](../../src/Uniform2752InteriorHistoryProduct.lean)
+combines it with disjoint intervals and the actual vector law into
+a single bound on the positive prescriptions of one assignment.
