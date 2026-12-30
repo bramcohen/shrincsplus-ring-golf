@@ -389,3 +389,8 @@ the actual ones by compute_deep. outside gives the retained read law.
 [NonceGate](../../src/Uniform2752NonceGate.lean) applies all_five at
 each tuple index and uses first_read for an arbitrary placement gate.
 gateCoverage needs a fresh ask witness only at the least deleted read.
+
+[NonceRecords](../../src/Uniform2752NonceRecords.lean) applies
+LocalRecord.replay using outside at each visited query. The classifier
+must exhibit a changed retained predicate for a purported new non-middle
+event. Merely distinguishing two service tapes does not supply it.
