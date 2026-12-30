@@ -36,7 +36,7 @@ def table(name, length):
 
 
 def certificate(b, data):
-    if b != 2:
+    if b not in (2, 8):
         return f"theorem rankTable{b} : tableCheck {b} packedRank{b} = true := by decide +kernel"
 
     # Separate kernel reductions keep the cache bounded on the larger alphabet.
