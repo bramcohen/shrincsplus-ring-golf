@@ -19,7 +19,7 @@ set_option maxHeartbeats 1600000
 
 def reserve (i j : ℕ) := 471*(2^25-i) + 2839000000*(15-j)
 
-theorem reserve_room : 4416150000 + reserve 0 0 ≤ CYCLE_LIMIT := by
+theorem reserve_room : 7300652159 + reserve 0 0 ≤ CYCLE_LIMIT := by
   unfold reserve
   decide +kernel
 

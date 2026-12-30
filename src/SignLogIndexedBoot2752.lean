@@ -26,12 +26,12 @@ variable {sk : SecretKey} {m : Message} {h : Hash} {tree : MachineState} {p : No
 
 theorem BootFrame.front
     (d : BootFrame (tailEntry sk m) tree h p (evalWithAnswerFn h (bothRun sk m)).1)
-    (room : (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ 4416150000)
+    (room : (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ 7300652159)
     (safe : ∀ q ∈ calls h (bothRun sk m), common q)
     (span : BootSpan (tailEntry sk m) (evalWithAnswerFn h (bothRun sk m)).1)
     (pair : evalWithAnswerFn h (root scanFull sk) = some p) :
     IndexedFront sk m tree h (mark p) ∧ Started sk m h (evalWithAnswerFn h (startup sk m)) := by
-  have limit := room.trans (show 4416150000 ≤ CYCLE_LIMIT by decide +kernel)
+  have limit := room.trans (show 7300652159 ≤ CYCLE_LIMIT by decide +kernel)
   obtain ⟨same,_⟩ := boot_before_scan d.pc (by omega)
   have frame : BootFrame (tailEntry sk m) tree h p (bootRun sk m h).1 := by rw [same]; exact d
   obtain ⟨l,r⟩ := Top.root_small h sk pair
@@ -44,7 +44,7 @@ theorem BootFrame.front
 def BootPaths (sk : SecretKey) (m : Message) : Prop :=
   ∀ (h : Hash) (p : Node × Node), evalWithAnswerFn h (root scanFull sk) = some p →
     ∃ tree, BootFrame (tailEntry sk m) tree h p (evalWithAnswerFn h (bothRun sk m)).1 ∧
-      (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ 4416150000 ∧
+      (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ 7300652159 ∧
       (∀ q ∈ calls h (bothRun sk m), common q) ∧
       BootSpan (tailEntry sk m) (evalWithAnswerFn h (bothRun sk m)).1 ∧
       (Started sk m h (evalWithAnswerFn h (startup sk m)) →

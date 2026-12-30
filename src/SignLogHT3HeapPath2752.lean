@@ -25,11 +25,11 @@ variable {E : MachineState} {sk : SecretKey} {h : Hash}
 theorem returned_path {post : MachineState → Prop}
     (blocks : HT3.Matched.Blocks image 0x5808) (rc : TopCall.Code image 0x5808)
     (size : image.code.length = 8006) (arrival : Arrival E sk h)
-    (price : FixedSegment image h post (Signer.Entry.treeState E) 609051 4408522852)
+    (price : FixedSegment image h post (Signer.Entry.treeState E) 609051 7299987591)
     (ends : ∀ v, post v → v.pc = 0x1010)
     (ok : evalWithAnswerFn h (root scanFull sk) = some p) :
     ∃ (t : MachineState) (n : ℕ), t.pc = 0x1010 ∧ t.getReg .x10 ≠ 0 ∧ chosenPair t = p ∧
-      Chosen E (mark p) t ∧ Front E t ∧ n ≤ 4416094483 ∧
+      Chosen E (mark p) t ∧ Front E t ∧ n ≤ 7300596642 ∧
       Path h topCut (Signer.Entry.treeState E) t n (calls h (root scanFull sk)) := by
   obtain ⟨L,s,d,front,seek,path⟩ := arrival
   have sim := walk (top_blocks blocks) (top_call rc) seek

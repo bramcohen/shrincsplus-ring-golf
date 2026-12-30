@@ -51,9 +51,9 @@ theorem top_priced {post : MachineState → Prop} {qs : List Query}
     (start : Path h topCut u s d qs) (size : image.code.length = 8006)
     (sim : SimRun topWindow s A M P)
     (ret : ∀ t a c, P t a c → c.steps ≤ M → t.pc = 0x1010)
-    (price : FixedSegment image h post u 609051 4408522852)
+    (price : FixedSegment image h post u 609051 7299987591)
     (ends : ∀ v, post v → v.pc = 0x1010) :
-    ∃ t c k, P t (evalWithAnswerFn h A) c ∧ c.steps ≤ M ∧ k ≤ 4416094483 ∧
+    ∃ t c k, P t (evalWithAnswerFn h A) c ∧ c.steps ≤ M ∧ k ≤ 7300596642 ∧
       Path h topCut u t k (qs ++ calls h A) := by
   obtain ⟨t,c,n,ok,le,_,path⟩ := top_path h size sim ret
   have all := start.trans path

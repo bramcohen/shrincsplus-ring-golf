@@ -33,7 +33,7 @@ theorem top_of_front (pc : tree.pc = 0x1010)
     exact front q (by omega)
 
 theorem returned_of_price {post : MachineState → Prop}
-    (price : FixedSegment image h post (Signer.Entry.treeState (tailEntry sk m)) 609051 4408522852)
+    (price : FixedSegment image h post (Signer.Entry.treeState (tailEntry sk m)) 609051 7299987591)
     (ends : ∀ v, post v → v.pc = 0x1010)
     (ok : evalWithAnswerFn h (root scanFull sk) = some p) :
     ∃ tree, Returned sk m h p tree := by

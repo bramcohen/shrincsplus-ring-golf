@@ -25,10 +25,10 @@ theorem owner_startup {sk : SecretKey} {m : Message} {h : Hash}
     {tree : MachineState} {p : Node × Node}
     (frame : LogCap.BootFrame (LogCap.tailEntry sk m) tree h p
       (evalWithAnswerFn h (LogCap.bothRun sk m)).1)
-    (room : (evalWithAnswerFn h (LogCap.bothRun sk m)).2.steps + 33 ≤ 4416150000)
+    (room : (evalWithAnswerFn h (LogCap.bothRun sk m)).2.steps + 33 ≤ 7300652159)
     (span : LogCap.BootSpan (LogCap.tailEntry sk m) (evalWithAnswerFn h (LogCap.bothRun sk m)).1) :
     OwnerStartup sk m h := by
-  have limit := room.trans (show 4416150000 ≤ CYCLE_LIMIT by decide +kernel)
+  have limit := room.trans (show 7300652159 ≤ CYCLE_LIMIT by decide +kernel)
   have start := LogCap.startup_eq_first frame.pc limit frame.state frame.counter frame.paid
   refine ⟨?_,?_,?_⟩
   · rw [start]

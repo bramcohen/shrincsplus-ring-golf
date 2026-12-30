@@ -38,7 +38,7 @@ theorem Returned.of_top_back {sk : SecretKey} {m : Message} {h : Hash}
     (back : TopBack (tailEntry sk m) w (mark p) tree)
     (hit : tree.getReg .x10 ≠ 0) (pair : chosenPair tree = p)
     (span : BootSpan (tailEntry sk m) tree)
-    (price : n ≤ 4416094483)
+    (price : n ≤ 7300596642)
     (path : Prefix image h either (Signer.Entry.treeState (tailEntry sk m)) tree n)
     (trace : TracePrefix h either (Signer.Entry.treeState (tailEntry sk m)) tree n
       (calls h (root scanFull sk))) :

@@ -32,7 +32,7 @@ theorem launch_ready (paths : LogCap.BootPaths sk m)
       (evalWithAnswerFn g (launch sk m)) := by
   obtain ⟨p,pair,eq⟩ := marked_pair sk mark g good
   obtain ⟨tree,d,room,safe,span,_⟩ := paths g p pair
-  have limit := room.trans (show 4416150000 ≤ CYCLE_LIMIT by decide +kernel)
+  have limit := room.trans (show 7300652159 ≤ CYCLE_LIMIT by decide +kernel)
   obtain ⟨same,_⟩ := boot_before_scan d.pc (by omega)
   have frame : LogCap.BootFrame (LogCap.tailEntry sk m) tree g p (bootRun sk m g).1 := by
     rw [same]

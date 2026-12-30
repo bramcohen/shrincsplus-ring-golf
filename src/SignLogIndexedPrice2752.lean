@@ -23,7 +23,7 @@ def PaidAfterBoot (sk : SecretKey) (m : Message) : Prop :=
 
 theorem paths_of_price
     (price : ∀ h : Hash, ∃ post : MachineState → Prop,
-      FixedSegment image h post (Signer.Entry.treeState (tailEntry sk m)) 609051 4408522852 ∧
+      FixedSegment image h post (Signer.Entry.treeState (tailEntry sk m)) 609051 7299987591 ∧
       ∀ v, post v → v.pc = 0x1010)
     (paid : PaidAfterBoot sk m) : BootPaths sk m := by
   refine paths ?_ paid
@@ -34,7 +34,7 @@ theorem paths_of_price
 theorem cover_of_top_price
     (price : ∀ h : Hash, ∃ tree tag,
       FixedSegment image h (TopBack (tailEntry sk m) tree tag)
-        (Signer.Entry.treeState (tailEntry sk m)) 609051 4408522852)
+        (Signer.Entry.treeState (tailEntry sk m)) 609051 7299987591)
     (paid : PaidAfterBoot sk m) : CapActualCover sub visit sk m := by
   refine (paths_of_price ?_ paid).actualCover
   intro h

@@ -75,13 +75,13 @@ structure Returned (sk : SecretKey) (m : Message) (h : Hash) (p : Node × Node)
   log : tree.getMem LOG = 0
   words : ∀ x : Word, x = 16 ∨ x = 24 → tree.getMem x = (tailEntry sk m).getMem x
   span : BootSpan (tailEntry sk m) tree
-  trace : ∃ n qs, n ≤ 4416094483 ∧
+  trace : ∃ n qs, n ≤ 7300596642 ∧
     Prefix image h either (Signer.Entry.treeState (tailEntry sk m)) tree n ∧
     TracePrefix h either (Signer.Entry.treeState (tailEntry sk m)) tree n qs ∧ ∀ q ∈ qs, common q
 
 theorem Returned.boot (d : Returned sk m h p tree) :
     BootFrame (tailEntry sk m) tree h p (evalWithAnswerFn h (bothRun sk m)).1 ∧
-      (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ 4416150000 ∧
+      (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ 7300652159 ∧
       (∀ q ∈ calls h (bothRun sk m), common q) ∧
       BootSpan (tailEntry sk m) (evalWithAnswerFn h (bothRun sk m)).1 := by
   obtain ⟨n,qs,cap,top,trace,ok⟩ := d.trace
@@ -92,9 +92,9 @@ theorem Returned.boot (d : Returned sk m h p tree) :
   have step := ((p0.trans top).trans p1).trans post
   have logs := ((q0.trans trace).trans q1).trans queries
   let total := 4 + n + 1 + (j+3619)
-  have budget : total + 33 ≤ 4416150000 := by unfold total; omega
+  have budget : total + 33 ≤ 7300652159 := by unfold total; omega
   have small : total ≤ CYCLE_LIMIT := by
-    have : 4416150000 ≤ CYCLE_LIMIT := by decide +kernel
+    have : 7300652159 ≤ CYCLE_LIMIT := by decide +kernel
     omega
   have done : either u := .inl frame.pc
   have reached := step.finish (.inl done) small

@@ -66,8 +66,8 @@ theorem path_of_sim (h : Hash) (code : CodeAt image p xs)
 
 theorem Path.priced {post : MachineState → Prop}
     (path : Path h cut s t n qs)
-    (price : FixedSegment image h post s 609051 4408522852)
-    (ends : ∀ v, post v → v.pc = 0x1010) : n ≤ 4416094483 :=
+    (price : FixedSegment image h post s 609051 7299987591)
+    (ends : ∀ v, post v → v.pc = 0x1010) : n ≤ 7300596642 :=
   (path.live.priced price ends).trans (by decide)
 
 #print axioms Path.trans

@@ -23,14 +23,14 @@ set_option maxHeartbeats 2000000
 
 def IndexedFront (sk : SecretKey) (m : Message) (tree : MachineState) (h : Hash)
     (mark : Mark) : Prop :=
-  ∃ s, ExitLink image h (tailEntry sk m) s 4416150000 ∧
+  ∃ s, ExitLink image h (tailEntry sk m) s 7300652159 ∧
     ScanAt (tailEntry sk m) tree h mark [] 0 0 s
 
 variable {sk : SecretKey} {m : Message} {tree : MachineState} {h : Hash} {mark : Mark}
 
 theorem IndexedFront.of_ready
     (d : Ready (tailEntry sk m) tree h mark 0 0 (evalWithAnswerFn h (startup sk m)))
-    (cost : frontSteps sk m h ≤ 4416150000) : IndexedFront sk m tree h mark := by
+    (cost : frontSteps sk m h ≤ 7300652159) : IndexedFront sk m tree h mark := by
   obtain ⟨fs,scan⟩ := d
   have empty : fs = [] := List.length_eq_zero_iff.mp scan.length
   subst fs
@@ -44,7 +44,7 @@ theorem IndexedFront.of_boot
     (ix : (bootRun sk m h).1.getMem 0x18d0 = 0) (paid : (bootRun sk m h).1.getMem 0x18d8 = 0)
     (both : SignerLog.Scan.Both [] (bootRun sk m h).1)
     (d : Carry (tailEntry sk m) tree h mark (bootRun sk m h).1)
-    (cost : (bootRun sk m h).2.steps + 33 ≤ 4416150000) :
+    (cost : (bootRun sk m h).2.steps + 33 ≤ 7300652159) :
     IndexedFront sk m tree h mark := by
   obtain ⟨fs,scan⟩ := boot_ready state ix paid both d
   have empty : fs = [] := List.length_eq_zero_iff.mp scan.length

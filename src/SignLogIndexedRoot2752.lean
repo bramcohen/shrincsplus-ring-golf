@@ -24,14 +24,14 @@ variable {sk : SecretKey} {m : Message} {h : Hash} {tree : MachineState} {mark :
 
 theorem indexed_start
     (order : bootStop (evalWithAnswerFn h (bothRun sk m)).1)
-    (room : (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ 4416150000)
+    (room : (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ 7300652159)
     (safe : ∀ q ∈ calls h (bothRun sk m), common q)
     (state : (bootRun sk m h).1.getReg .x2 = 0x18d0)
     (ix : (bootRun sk m h).1.getMem 0x18d0 = 0) (paid : (bootRun sk m h).1.getMem 0x18d8 = 0)
     (both : Both [] (bootRun sk m h).1)
     (d : Carry (tailEntry sk m) tree h mark (bootRun sk m h).1) :
     IndexedFront sk m tree h mark ∧ Started sk m h (evalWithAnswerFn h (startup sk m)) := by
-  have limit := room.trans (show 4416150000 ≤ CYCLE_LIMIT by decide +kernel)
+  have limit := room.trans (show 7300652159 ≤ CYCLE_LIMIT by decide +kernel)
   obtain ⟨ready,steps,trace⟩ := boot_front order limit state ix paid both d
   obtain ⟨_,same⟩ := boot_before_scan order (by omega)
   refine ⟨IndexedFront.of_ready ready (by rw [steps,same]; exact room),?_,rfl⟩
