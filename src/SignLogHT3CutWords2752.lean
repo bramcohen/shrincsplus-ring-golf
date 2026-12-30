@@ -118,4 +118,30 @@ theorem JAt.completeRead (h : JAt b r M pcv f c st cur q t) {j : Nat} (fj : f < 
 #print axioms JAt.word
 #print axioms JAt.curAddr
 
+
+/-- `q` is a frame word, frames 1–823, at an offset the walk keeps up to the frame-5 cut. -/
+def CutAddr (q : Nat) : Prop :=
+  0x92040 ≤ q ∧ q < 0x92000 + 64 * 824 ∧ CutOff 5 ((q - 0x92000) / 64) ((q - 0x92000) % 64)
+
+instance (q : Nat) : Decidable (CutAddr q) := by unfold CutAddr CutOff; infer_instance
+
+/-- At the frame-5 cut every `CutAddr` word reads as at the walk entry. -/
+theorem cut_read (ht : JAt b r M pcv 5 c st cur q t) (sr : Shape r M) (outs : Outs r) {a : Nat}
+    (ha : CutAddr a) : TopBatch.read t a = TopBatch.read r a := by
+  obtain ⟨lo, hi, off⟩ := ha
+  have e : a = (HT3Walk.frame ((a - 0x92000) / 64)).toNat + (a - 0x92000) % 64 := by
+    rw [frame_nat (by omega)]; omega
+  rw [e]
+  exact ht.word sr outs (by omega) (by omega) off
+
+/-- The frame words the launch's address lists name are all `CutAddr`. -/
+theorem cut_lists : ∀ a ∈ [0x9204c, 0x92050, 0x92080, 0x92088, 0x92090, 0x92094, 0x920b0,
+    0x920b4, 0x920b8, 0x920c0, 0x920d0, 0x920d4, 0x920f0, 0x920f8, 0x92130, 0x92170, 0x921b0,
+    0x921f0, 0x920f4, 0x9208c, 0x920c8, 0x92100, 0x92110, 0x92114, 0x92134, 0x92138, 0x92140,
+    0x92230, 0x92270, 0x92108, 0x92150, 0x92154, 0x92174, 0x92178, 0x922b0, 0x922f0, 0x92180,
+    0x921c0, 0x92200, 0x92240], CutAddr a := by decide
+
+#print axioms cut_read
+#print axioms cut_lists
+
 end Alias29.U2752.SignerLog.HT3Walk
