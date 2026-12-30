@@ -1378,3 +1378,33 @@ column and degree bounds. This includes the seed lane at k = 35.
 
 ReaderInstalledQuery2752 implements both packet equalities and the two
 serial formulas. Queue verification pending.
+
+## 29. Local reads of the installed table
+
+Only three proper shapes are needed. Define the following predicate
+on the installed projection u and physical hash H.
+
+```lean
+structure Genuine (H : Hash) (sk : SecretKey) (u : Loc → Lab) : Prop where
+  seed : ∀ l, form l = .seed →
+    Unpack.node (u l).val = seedNode (H (deepQuery (seedCell sk l)))
+  unary : ∀ l a, form l = .unary a →
+    Unpack.node (u l).val = Unary.decode (H (deepQuery (l,u a,0)))
+      (if l.2.1.val = 45 ∧ l.2.2.2.val = 34 then 135 else 131)
+  pair : ∀ l a b, form l = .pair a b →
+    Unpack.node (u l).val = Unary.decode (H (deepQuery (l,u a,u b))) 131
+
+theorem genuine (a : Attached d S h sk G) (keep : Keeps G D H)
+    (cover : ∀ c, deepQuery c ∈ D) : Genuine H sk (U S h)
+```
+
+At a seed unfold U once. The seed branch of reply selects S l, which
+is readSeed on the physical query, and §26 converts firstWord.
+At each of the two remaining shapes, form excludes the seed indices
+because the prototype enables every site. Thus §26 applies. The
+installed reply equals h at the genuine packet, which readDeep
+identifies with H on exactly this packet. Unfold operands and gen
+using kind (proto u) l = form l. For unary the genuine pair is
+(u a,0), and for binary it is (u a,u b). A binary location has row
+below 45 by the pair branch of kind, hence its decoder radix is 131.
+This calculation never requires a value for an out-of-range cell.
