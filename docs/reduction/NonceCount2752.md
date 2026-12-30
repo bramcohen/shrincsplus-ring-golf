@@ -369,3 +369,31 @@ with the grid answer at the corresponding gate packet. Apply
 Block.rankEvidence. The cache of a member is fixed even if there
 are several columns projecting to that member. Only equality to
 the particular block projection in the current trial is needed.
+
+### Carrying all seed outputs
+
+The old Computed alone cannot determine the result at row 45.
+For example take both target registers x29 and x31 equal to 1,
+j = 45 and i = 0. Every candidate tag for k up to 35 is larger
+than 1 without wrap. The parent premise is false and no read
+premise holds. The final buffer can therefore contain either zero
+or one under that predicate. This is a counterexample to inference
+from the predicate alone, not to correctness of execution.
+
+Retain one extra implication in ColumnStart. When x31 is nonzero,
+there is a port v with x4 equal to w (initial i j), whose words
+4096, 4112, 16, 24 equal those at the column start. The output
+register triple is exactly the readSeed result on the answer at
+seed.res.toState v. Indeed take v immediately after enter. In
+seedsTrace retain the defining equality of the left endpoint, by
+reflexivity, before existential elimination. For the zero branch
+the new implication is vacuous.
+
+In Computed retain the same witness with conclusion that closing
+this triple at radix 135 from n steps gives labelAt t j i.
+Series.endValue, the old radix equality and saveRead prove this
+without assuming a target. The prefix induction transports the
+new column's four input words and header by Frame, and its guard
+by guard. For older columns transport only the output by preserve.
+This strengthens all Line.cells consumers without changing their
+execution hypotheses or any step cost.
