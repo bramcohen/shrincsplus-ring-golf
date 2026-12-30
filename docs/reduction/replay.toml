@@ -1427,4 +1427,4 @@ lines = ["Guard coefficients 65 strict and 65 private", "Core fields 1535152 tai
 
 [ReaderIssueTransitions2752]
 note = "ReaderIssueTransitions2752.md"
-lines = ["first walks [1022, 2974, 1534, 798, 1598, 3198]", "84 installed callback cases passed"]
+lines = ["first walks [1022, 2974, 1534, 798, 1598, 3198]", "84 installed callback cases passed, 12 ordinary resumes passed, owner menu calls [1176, 690, 579]"]

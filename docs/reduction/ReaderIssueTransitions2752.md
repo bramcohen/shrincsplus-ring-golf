@@ -224,3 +224,19 @@ contents are zero and the subsequent STEP advance. All 84 cases
 passed. These are local regression checks. They do not enumerate
 possible heaps, prove the symbolic invariants in Lean or require
 a signing key.
+
+The replay also exercises both supplier parities at descriptor
+four in every row. Starting just past an earlier partner it skips
+a different tag, commits the last matching pair, returns at seek
+word 18, then resumes at the one-past cursor. All twelve cases
+advanced STEP with no further partner read required. These local
+fixtures specify the live operands for this transition only.
+
+For each owner width it starts one dirty menu at the last owner,
+runs the installed clear and evaluates all 616, 274 or 211 tickets
+with zero row-two inputs and capture degrees 3 and 4. Supply the
+position at **both** 4320 and 8200. The menu reads the former when
+forming its chain header and restores the latter. The replay
+checks each ordered query and returned endpoint, both child links
+and all final live flags, stored triples and cache links. The
+resulting call totals were 1176, 690 and 579 respectively.
