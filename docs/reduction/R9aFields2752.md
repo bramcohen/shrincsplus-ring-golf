@@ -1,0 +1,112 @@
+# R9a field assembly on one retained visit
+
+Base 0bc29f3e1, with SignLogRetainedHead2752 at 1ab5c7da2 and the
+Offered statement at 0e6085813. This is a local physical reconstruction.
+There is a separate service identification obligation below.
+
+## Quantifiers and boundary
+
+Fix the successful paid command, with all the arguments to
+`Front.keptHead`. Eliminate its existential **once** to get r and h.
+Use r.offer, its state s, returned state i and profile k = profileIndex r.a.
+Use the actual salt σ = CapIssue.salt x.entry x.h x.n. Write U for
+the owner tip computed from x.rowIndex, observed k x.rowIndex s and s,
+and A for x.h (query s). Write B j for (PackValue.triple s.mem j).toNat.
+
+For a numeric array V : ℕ → ℕ define
+`render k V o` by testing OwnerFinish.Ranges V. On success hV return
+some (Wire.pack (hV.head.attach (o.fields k))), otherwise none.
+Here o : Selected.Opp is a vector of bounded sibling values. Values of
+V outside [0,144) are immaterial. The local target, for the array below, is
+
+```lean
+∀ path, Tail k x.rowIndex (observed k x.rowIndex s) i path →
+  ∃ v : Wire.Sig2752 k, render k V r.o = some (Wire.pack v) ∧
+    VerifierRelease.Fields v (r.offer.ok.head.attach path)
+```
+
+The same v works before quantifying over path. The array uses no Tail,
+packed answer or winning output. It does use physical source reads.
+To substitute the actual panel call, one must show its payload on the
+recorded history, message, merged view and lookup computes this render.
+PanelData.sign alone cannot imply this. Panel.payload can be constantly
+none with a matching constantly-none sign function. At any retained offer,
+Selected.witness supplies a Tail and none cannot equal some (pack v).
+This is an obstruction to the unconditional local implication, without
+asserting existence of a global trial meeting additional service laws.
+
+## Constructing the numeric array
+
+Use the following disjoint writes, with the default B. Each equation
+is with OwnerFinish.input x.rowIndex (observed k x.rowIndex s) s A,
+called I. In particular no hypothesis of equality with a typed mark is needed.
+
+* At 0 put σ.val. Project the salt equation of Selected.witness r.offer.
+  By Ranges.head its left side is I 0. At 1 retain B 1.
+* At 2 and 3 put the bytes of the records at the half sibling of U.x17
+  and quarter sibling of half U, respectively, in U. In expected the
+  winning interval misses both, and replacement takes its first and
+  second branches. At 4 through 47 retain B. Thus for mark j < 46,
+  j = 0, 1 select those two records and j = 2 through 45 select B (2+j).
+  These are the physical bank reads. Identifying B with a separately
+  simulated bank still requires that bank's read invariant.
+* At 48+j for j < 21 use the bytes of lowerValue U (winningMark A j).
+  This is input_winning. The index d satisfies d + decoded A j = 53
+  by winningMark_bank. Do not read a stale pre-callback triple here.
+  At 69+j for j < 22, 91+j for j < 21 and 112+j for j < 22 use
+  the saved triple B at that index. All miss expected and replacement.
+  These intervals abut since 48+21=69, 69+22=91, 91+21=112, 112+22=134.
+  Their union with the first interval is [48,134). At 133 use lastTip
+  (120 low bits, radix 262). The other 85 indices are exactly 2+j
+  with 46 ≤ j < 131. No identification of the last tip with a mark
+  having a different split is needed.
+* At 134+l use (HeadTrail.nonces r.pr l).toNat by h.nonce. At 138
+  use the 32-bit word at quarter U + 48. Ranges.nonce_zero follows
+  from I 138 < 5 by decomposing the two shifts by 64. Thus input_nonce
+  applies even without a zero-pad premise. At 139 use Top.quotient
+  x.across by r.quotient with the original Front, Launch, Held and
+  RootWordsAt x.roots x.old. At 140+l use HeadTrail.labels r.pr l
+  divided by newCT l.val by h.quotient. In all these projections
+  r.wire reduces to the same head attached to r.o.fields k.
+
+For the default cases, unfold expected and replacement. After excluding
+2, 3, [48,69) and 138 both return none, so getD returns the triple.
+The enumeration proves V j = I j for every j < 144. Transport each of
+the eight Ranges bounds along this equation, including 133 separately.
+Project head.attach, use the equation at each index and the path result
+below to construct Fields. This also proves the successful branch of
+render, with no range premise imposed on the service output.
+
+## The descending cursor
+
+Set a = k.val % 2 and b = k.val / 2. SignPathCursor.top_count identifies
+the physical HT3 count with topCount k = 7-b after omitting the special
+top sibling. lower_count identifies the next counts with 8,9-a,8.
+owner_height identifies the last height with OwnerPath.height (owner k).
+For k = 0,1,2,3 this is respectively 4,5,5,6 by owner and height,
+hence 4+a+b. The special leaf siblings are already in 140 through 143.
+
+After n ordinary writes the cursor is 180-n and the initialized suffix
+is [180-n,180). Initially empty, it is preserved by a special write.
+An ordinary write puts its value at 179-n, strictly below every earlier
+position and at least 144 since n < 36. Thus it extends the suffix
+by exactly one and leaves prior slots untouched. The consecutive cursor
+endpoints are 180, 173+b, 165+b, 156+a+b, 148+a+b, 144.
+The corresponding path index is 35-n, not n. The four possible counts
+sum to 36 in every profile (five blocks per profile).
+
+The source version of this induction is already available in
+SignLogActualSiblings2752 and SignLogSelectedSources2752. For each
+j, tail_sources supplies an Earlier.Source and identifies the path cell
+with Wire.pathField k j of that source. r.source identifies its value
+with r.o.val j on the same prior, after r.idx. Proof irrelevance removes
+the bound proof. This is exactly r.unique, so rewrite any supplied Tail
+to r.o.fields k. No existential choice of a second history is valid here.
+
+## Remaining integration
+
+A service-side replay must obtain the selected records, saved triples,
+nonce, winning marks, roots and siblings from its allowed observations.
+The theorem does not establish measurability or grant availability by
+letting the panel inspect private machine state. Nor does it provide
+Arrived, the plan, or failed-index exclusions in Prepared.
