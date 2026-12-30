@@ -2588,6 +2588,7 @@ globs = [
   "HT3LazyCross65LimitWord",
   "HT3LazyCross65Node",
   "HT3LazyCross65Start",
+  "HT3LazyCrossed130Waiting32",
   "HT3LazyDown131LimitWord",
   "HT3LazyDown131Node",
   "HT3LazyDown131Start",
