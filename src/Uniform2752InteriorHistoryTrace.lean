@@ -8,13 +8,14 @@ import Uniform2752InteriorBandPhysicalStep
 
 open scoped Classical
 set_option autoImplicit false
+set_option maxHeartbeats 800000
+noncomputable section
 
 /-! InteriorHistory2752. Time is the path index. A change is carried only
 between the first block and the block consuming that change. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
 open Finset Bands
-noncomputable section
-set_option maxHeartbeats 800000
+section
 
 abbrev State := Fin 13 × Fin 8 × Fin 29 × Bool
 
@@ -84,9 +85,7 @@ end
 /-! The entering change is nonzero strictly after the first block
 and up to and including the block consuming the change. The actual
 branch can still be local when this interval is empty. -/
-noncomputable section
-open Finset Bands
-set_option maxHeartbeats 800000
+section
 
 open InteriorFoldRecur
 
@@ -147,9 +146,7 @@ end
 
 /-! The trace-fiber obligation of InteriorHistory2752 and its connection
 to the marked payment used by BandProof. -/
-noncomputable section
-open Finset Bands
-set_option maxHeartbeats 800000
+section
 
 open Short2755.Primary.RootGame.Alias29.Reentry
 open Contacts Paths Batch
@@ -176,9 +173,7 @@ end
 
 /-! The terminal address correction is invisible on admissible
 traces and on all row contributions with nonzero weight. -/
-noncomputable section
-open Finset Bands
-set_option maxHeartbeats 800000
+section
 
 open Uniform2752InteriorBandTargets Uniform2752InteriorBandValue
 
@@ -247,3 +242,4 @@ def terminal_step {phys : PhysicalRow} {p : Inputs} {c : ℕ} {fi : FlagIn} {op 
 #print axioms side_unchanged
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
+end

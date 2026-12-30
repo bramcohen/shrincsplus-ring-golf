@@ -4,13 +4,14 @@ import Uniform2752InteriorHistoryMatch
 
 open scoped Classical
 set_option autoImplicit false
+set_option maxHeartbeats 800000
+noncomputable section
 
 /-! BandPort2752 §2 at the split-share handoff. The numerical
 hypothesis concerns the sum over cases, before rounding. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
 open Finset Bands
-noncomputable section
-set_option maxHeartbeats 800000
+section
 
 open Short2755.Primary.RootGame.Alias29.Reentry
 open Contacts Paths Batch
@@ -94,9 +95,7 @@ end
 /-! A slice fixes the external token data and sums over monomials
 and labels together. Slices may use different layouts. The cover
 is pointwise on original draws and may overlap after relaxation. -/
-noncomputable section
-open Finset Bands
-set_option maxHeartbeats 800000
+section
 
 open Short2755.Primary.RootGame.Alias29.Reentry
 open Contacts Paths Batch RootElim
@@ -166,9 +165,7 @@ end
 
 /-! Interface between the pointwise slice cover and the full trace
 bound. Each block tuple can have its own set of external slices. -/
-noncomputable section
-open Finset Bands
-set_option maxHeartbeats 800000
+section
 
 open Short2755.Primary.RootGame.Alias29.Reentry
 open Contacts Paths Batch InteriorFoldRecur
@@ -214,10 +211,7 @@ end
 
 /-! Conditional interface for the selected grid. Only traces with a
 supported description require a physical history decomposition. -/
-noncomputable section
-open Finset Bands
-set_option maxHeartbeats 800000
-
+section
 
 open Short2755.Primary.RootGame.Alias29.Reentry
 open Contacts Paths Batch InteriorFoldRecur Bands.Boundary
@@ -296,3 +290,4 @@ theorem joint_of_certificates (families : ∀ k q, Family k q)
 #print axioms joint_of_certificates
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
+end

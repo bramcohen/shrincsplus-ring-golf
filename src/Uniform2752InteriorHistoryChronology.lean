@@ -4,13 +4,14 @@ import Mathlib
 
 open scoped Classical
 set_option autoImplicit false
+set_option maxHeartbeats 800000
+noncomputable section
 
 /-! InteriorHistory2752 §7. A permutation of the extra arrivals
 determines a date string and one permutation per date. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Arrival
 open Finset
-noncomputable section
-set_option maxHeartbeats 800000
+section
 variable {D : Type} [Fintype D] [DecidableEq D] {m : ℕ}
 
 abbrev StringAt (m : ℕ) (D : Type) := Fin m → D
@@ -67,9 +68,7 @@ end
 
 /-! Sum canonical arrival strings with their dated factorials before
 using the all-strings bound. Only the sorting permutation is read. -/
-noncomputable section
-open Finset
-set_option maxHeartbeats 800000
+section
 variable {D : Type} [Fintype D] [DecidableEq D] {m : ℕ}
 variable (p : StringAt m D → Equiv.Perm (Fin m))
 
@@ -112,9 +111,7 @@ end
 
 /-! Chronological sorting with ties, for the compulsory and ordinary
 arrival laws. In either case only the extras enter the factorial. -/
-noncomputable section
-open Finset
-set_option maxHeartbeats 800000
+section
 variable {D : Type} [LinearOrder D] {m : ℕ}
 
 theorem sorted_le (x y : StringAt m D) (hx : Monotone x) (hy : Monotone y)
@@ -172,3 +169,4 @@ theorem ordered_ordinary (price : D → ℚ) (P c B : ℚ)
 #print axioms ordered_ordinary
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Arrival
+end

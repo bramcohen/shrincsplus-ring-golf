@@ -4,14 +4,15 @@ import Uniform2752InteriorHistoryProgram
 
 open scoped Classical
 set_option autoImplicit false
+set_option maxHeartbeats 800000
+noncomputable section
 
 /-! An exact regrouping of whole trace fibers. History indices may
 depend on the original draw. All upper bounds are taken after that
 regrouping, so different permitted labelings never cost a supremum. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
 open Finset Bands
-noncomputable section
-set_option maxHeartbeats 800000
+section
 
 open Short2755.Primary.RootGame.Alias29.Reentry
 open Contacts Paths Batch InteriorFoldRecur
@@ -78,10 +79,7 @@ end
 
 /-! Carrying survivors requires only fibrewise injectivity of the
 suffix code, even when the indexing order depends on the prefix. -/
-noncomputable section
-open Finset Bands
-set_option maxHeartbeats 800000
-
+section
 
 variable {X Y Z : Type} [Fintype Y]
 
@@ -118,9 +116,7 @@ theorem carry (S : Finset X) (first : X → Y) (rest : X → Z)
 end
 
 /-! The scaled schedule comparison for a single selected case. -/
-noncomputable section
-open Finset Bands
-set_option maxHeartbeats 800000
+section
 
 open Short2755.Primary.RootGame.Alias29.Reentry
 open Contacts Paths Batch InteriorFoldRecur Bands.Boundary
@@ -189,3 +185,4 @@ theorem schedule_bound {p : Inputs} {phys : PhysicalRow} {H : ℕ → ℕ → �
 #print axioms schedule_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
+end

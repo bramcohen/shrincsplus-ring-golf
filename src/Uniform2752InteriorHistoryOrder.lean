@@ -4,13 +4,14 @@ import Uniform2752InteriorHistoryReplay
 
 open scoped Classical
 set_option autoImplicit false
+set_option maxHeartbeats 800000
+noncomputable section
 
 /-! A numerical key for the stable block reordering. Only post-first
 requests still in their own block can cross another contact. -/
 namespace Short2755.Primary.RootGame.Alias29.Contacts.BandOrder
 open Finset
-noncomputable section
-set_option maxHeartbeats 800000
+section
 
 open BandSites
 
@@ -93,9 +94,7 @@ end
 /-! Exclusion sets common to all completions of the same prefix.
 The end-center case uses two different arguments on either side
 of the block boundary. -/
-noncomputable section
-open Finset
-set_option maxHeartbeats 800000
+section
 
 variable {Λ ι : Type} {tape : Tape Λ} {target : ℕ → Fin 2049}
     {s a : ℕ} {z : Fin 2049}
@@ -156,3 +155,4 @@ theorem impossible {E : Finset Λ} [Fintype Λ] {d : ℕ}
 #print axioms impossible
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.BandOrder
+end

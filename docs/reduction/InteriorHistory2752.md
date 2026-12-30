@@ -628,7 +628,9 @@ Within a cell enumerate h from zero to min(length v,after+1)
 exclusive. At each position use the exact test in tailCell and
 charge zero if the output is none. This sum is the list bill,
 since filterMap either preserves one occurrence or skips it and
-zipIdx assigns a distinct index to every coefficient. The
+zipIdx assigns a distinct index to every coefficient. Removing
+the head shifts the local index down by one and the starting
+index up by one, preserving the emitted index. The
 divisibility check and tail_ratio of §6 apply separately to each
 surviving position. No injectivity of the compressed row key
 or sign condition on L is needed for the identity. In HistoryTail,

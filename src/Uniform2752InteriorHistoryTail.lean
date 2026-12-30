@@ -5,13 +5,14 @@ import Uniform2752InteriorBandInitialMass
 
 open scoped Classical
 set_option autoImplicit false
+set_option maxHeartbeats 800000
+noncomputable section
+open Finset
 
 /-! Read the concrete tail recurrence as the weighted distribution
 of survivor counts. The two branches are exit and survival. -/
 namespace Uniform2752InteriorBandCore
-open Finset
-noncomputable section
-set_option maxHeartbeats 800000
+section
 
 theorem step_zero (v : List ℕ) (x y : ℕ) :
     (step v x y).getD 0 0 = v.getD 0 0 * x := by
@@ -73,9 +74,7 @@ end
 
 /-! One of sixteen four-turn words keeps an entering token.
 An arrival on local day i has 2^(i+1) irrelevant bits. -/
-noncomputable section
-open Finset
-set_option maxHeartbeats 800000
+section
 
 def stays (t : ℕ) (r : Fin 16) : Bool := decide (r.val < t)
 
@@ -120,9 +119,7 @@ end
 
 /-! The coefficient emitted by tailCell is exact at every admitted
 nonzero survivor count when the divisibility test passes. -/
-noncomputable section
-open Finset
-set_option maxHeartbeats 800000
+section
 
 def tailDiv (K : Consts) (T : TailIn) (forced c m : ℕ) :=
   16^(c+m+forced) * K.ratio^(c-T.k) * (2*K.b*K.u)^m * fact m
@@ -191,9 +188,8 @@ theorem cell_mem {K : Consts} {T : TailIn} {f c m h : ℕ} {v : List ℕ}
 end
 /-! Keep list multiplicities when different entering counts and
 survivor counts compress to the same row key. -/
-noncomputable section
-open Finset Uniform2752InteriorBandMatrix
-set_option maxHeartbeats 800000
+section
+open Uniform2752InteriorBandMatrix
 
 def rowBill (L : TailRow → ℚ) (xs : List TailRow) := (xs.map L).sum
 
@@ -242,9 +238,8 @@ theorem tail_bill (K : Consts) (T : TailIn) (L : TailRow → ℚ) :
 #print axioms tail_bill
 end
 
-noncomputable section
-open Finset Uniform2752InteriorBandMatrix
-set_option maxHeartbeats 800000
+section
+open Uniform2752InteriorBandMatrix
 
 theorem indexed_bill (L : TailRow → ℚ) (emit : ℕ × ℕ → Option TailRow)
     (v : List ℕ) (s : ℕ) :
@@ -254,12 +249,10 @@ theorem indexed_bill (L : TailRow → ℚ) (emit : ℕ × ℕ → Option TailRow
   | nil => simp [rowBill]
   | cons a v ih =>
     rw [List.length_cons,sum_range_succ',add_comm,List.zipIdx_cons,List.filterMap_cons]
-    have same : ∀ i : ℕ, s+(i+1) = s+1+i := by intro i; omega
-    simp only [same,Nat.add_zero,List.getD_eq_getElem?_getD,List.getElem?_cons_succ,
-      List.getElem?_cons_zero,Option.getD_some]
-    have t := ih (s+1)
-    simp only [List.getD_eq_getElem?_getD] at t
-    rw [← t]
+    have same (i : ℕ) : s+(i+1) = s+1+i := by rw [Nat.add_assoc s 1 i,Nat.add_comm i 1]
+    have get (i : ℕ) : (a::v).getD (i+1) 0 = v.getD i 0 := rfl
+    simp only [same,get,Nat.add_zero,show (a::v).getD 0 0 = a from rfl]
+    rw [← ih (s+1)]
     cases emit (a,s) <;> simp [rowBill]
 
 def emitRow (K : Consts) (T : TailIn) (f c m : ℕ) (p : ℕ × ℕ) : Option TailRow :=
@@ -293,9 +286,8 @@ end Uniform2752InteriorBandCore
 /-! The tail allowance covers a partition of the word probabilities.
 Both sides use the same mask total. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
-open Finset Bands
-noncomputable section
-set_option maxHeartbeats 800000
+open Bands
+section
 
 open Bands.Boundary
 
@@ -340,3 +332,4 @@ theorem center_sum (q u c : ℕ) :
 #print axioms center_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
+end

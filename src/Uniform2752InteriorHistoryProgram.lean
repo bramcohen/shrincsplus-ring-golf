@@ -4,12 +4,13 @@ import Uniform2752InteriorBandPhysicalStep
 
 open scoped Classical
 set_option autoImplicit false
+set_option maxHeartbeats 800000
+noncomputable section
 
 /-! Initial and terminal obligations for the layer-free trace. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
 open Finset Bands
-noncomputable section
-set_option maxHeartbeats 800000
+section
 
 open Bands.Boundary Uniform2752InteriorBandTargets
 
@@ -78,9 +79,7 @@ end
 
 /-! One handoff multiplier for a whole trace, independent of how many
 local alternatives lead to the same successor. -/
-noncomputable section
-open Finset Bands
-set_option maxHeartbeats 800000
+section
 
 open InteriorFoldRecur Uniform2752InteriorBandValue Uniform2752InteriorBandTargets
 open Short2755.Primary.RootGame.Alias29.Reentry
@@ -148,9 +147,7 @@ end
 
 /-! Scale only the first block. The constituent physical steps retain
 their exact continuation and side fees. -/
-noncomputable section
-open Finset Bands
-set_option maxHeartbeats 800000
+section
 
 open Bands.Boundary Uniform2752InteriorBandTargets Uniform2752InteriorBandValue
 
@@ -200,10 +197,7 @@ end
 /-! Pool uncompressed incoming counts after multiplying each
 successor by its own scale ratio. The same pool pays either side
 and their sum. -/
-noncomputable section
-open Finset Bands
-set_option maxHeartbeats 800000
-
+section
 
 open Bands.Boundary Uniform2752InteriorBandTargets Uniform2752InteriorBandValue
 
@@ -271,3 +265,4 @@ theorem scale_up (b c : ℕ) (x : ℚ) : x ≤ scale b c * (x / scale b c) := by
 #print axioms scale_up
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
+end

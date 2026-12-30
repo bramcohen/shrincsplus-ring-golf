@@ -4,13 +4,14 @@ import Uniform2752InteriorHistoryTransport
 
 open scoped Classical
 set_option autoImplicit false
+set_option maxHeartbeats 1200000
+noncomputable section
+open Finset
 
 /-! A matched head has only one possible next label at a live prefix.
 For an unmatched site a common exclusion set suffices. -/
 namespace Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model
-open Finset
-noncomputable section
-set_option maxHeartbeats 1200000
+section
 variable {ι ρ : Type} [Fintype ι] [Fintype ρ] [LinearOrder ρ]
     {M : Model ι ρ} {H : ρ → ℚ} {P : ι → ℚ} {v : ρ}
 
@@ -144,9 +145,8 @@ end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model
 
 namespace Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct.Frame
-open Finset BandSites RootElim
-noncomputable section
-set_option maxHeartbeats 1200000
+open BandSites RootElim
+section
 
 variable {ι Ω Λ : Type} [Fintype ι] [Fintype Λ] {f : Frame} {L : Layout ι}
     {A R : Finset Slot} {H : Slot → ℚ} {P b : ι → ℚ}
@@ -191,9 +191,8 @@ end
 
 /-! Apply selection discounts and derive the first-marker falling cap
 from a single directional site inequality on live sites. -/
-noncomputable section
-open Finset BandSites RootElim BandOrder
-set_option maxHeartbeats 1200000
+section
+open BandSites RootElim BandOrder
 
 variable {ι Ω Λ : Type} [Fintype ι] [Fintype Λ] {f : Frame} {L : Layout ι}
     {A R : Finset Slot} {H H' : Slot → ℚ} {P Q b : ι → ℚ}
@@ -239,3 +238,4 @@ theorem discounted (eq : f.t = L.first)
 #print axioms discounted
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct.Frame
+end
