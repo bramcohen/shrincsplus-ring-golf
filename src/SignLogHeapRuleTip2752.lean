@@ -720,7 +720,7 @@ variable {Offer : Heap → MachineState → Prop} {Inv : Heap → Ledger → Pro
 theorem tip_step
     (tipInv : ∀ H L v tw, Inv H L → Inv (H.tipped l v tw) (L.add (body (7 * H.top.recs.length))))
     (re : Real l I Offer Inv ⟨H,.tip,L⟩ s) : Step l I h Offer Inv ⟨H,.tip,L⟩ s := by
-  obtain ⟨⟨here,pc,c⟩,inv⟩ := re
+  obtain ⟨⟨here,pc,c⟩,inv,sh⟩ := re
   have a := TipAt.of_case here pc c
   have r := a.ready
   obtain ⟨t,z,k,tw,pre,trace,cost,zpc,d,st0,sl,stored,twin⟩ :=
@@ -731,7 +731,8 @@ theorem tip_step
   obtain ⟨_,res⟩ := a.resume ex tw' zpc
   have hA := a.here.active.2
   refine ⟨⟨H.tipped l (Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) tw,.resume H.top.recs.length,
-    L.add (body (7 * H.top.recs.length))⟩,z,k,_,?_,⟨res,tipInv H L _ tw inv⟩,pre,trace,?_⟩
+    L.add (body (7 * H.top.recs.length))⟩,z,k,_,?_,⟨res,tipInv H L _ tw inv,
+      sh.insert_update a.two (tipFrame_length l H _ tw) rfl rfl⟩,pre,trace,?_⟩
   · have := remaining_tipped (l := l) (H := H)
       (v := Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) (tw := tw) a.two hA a.room
     exact lex3_fst (show remaining l (H.tipped l (Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) tw) <

@@ -3,6 +3,7 @@ import SignLogSeekRowRun2752
 import SignLogHeapRuleMatch2752
 import SignLogHeapRank2752
 import SignLogHeapTraverse2752
+import SignLogHeapShape2752
 
 /-!
 Phase rule 4 of the paid traversal, below the root: one row (cost plan H4, logical side).
@@ -23,21 +24,15 @@ Phase rule 4 of the paid traversal, below the root: one row (cost plan H4, logic
   read. Rank: an advance lowers `remaining` (`remaining_advanced`); a hit keeps it and lowers the
   phase weight.
 
-Hypotheses of `row_step`, all named:
-* `shape`: `Inv H L → seekCase l H = .row → 2 ≤ H.active → RowShape l H`. `RowShape` holds when
-  the drawn record exists, `STEP < 2·capacity(2a) + 1`, and CUR is a partner slot `c ≤ rowEnd ≤`
-  the partner count. The lock-step order of the traversal (each STEP draws record `STEP/2` of
-  child `2a + STEP mod 2` after every earlier record of the other child) gives it. Its
-  preservation is ledger-side math, like the other `Inv` hypotheses.
-* `advInv`, `hitInv`: the invariant after an advance or a hit, with the booked ledger.
+What the row reads (the drawn record, the partner count, the STEP bound and the saved CUR slot
+`c ≤ rowEnd`) comes from `Shape l H none`, carried by `Real` (`Shape.row_facts`, `Shape.cursor`).
+The successor shapes are `Shape.advance` and `Shape.hit` with the entry `a = H.active`.
 
-Satisfiability: `shape` and `advInv` hold for `Inv := fun H _ => seekCase l H = .row →
-2 ≤ H.active → RowShape l H` (an advanced heap has CUR 0, so it is not in its row case). `hitInv`
-holds for it at every heap in its row case, since a hit moves CUR from slot `c` to
-`c + i + 1 ≤ rowEnd`. It fails for that `Inv` at heaps outside their row case, so the three are
-met together by the traversal invariant, which carries the shape at every reachable heap. That
-invariant, with the counting, is the open H9 item. The root row (active
-frame 1, through the indexed helper scan) is not covered here.
+Hypotheses of `row_step`, both named and both ledger-only:
+* `advInv`, `hitInv`: the invariant `Inv` after an advance or a hit, with the booked ledger.
+
+They are jointly satisfiable, by `Inv` always true. The root row (active frame 1, through the
+indexed helper scan) is not covered here.
 -/
 
 namespace Alias29.U2752.LogHeap.Logical
@@ -454,14 +449,6 @@ theorem RowAt.run (a : RowAt l I H s c) :
 
 end Row
 
-/-- What a row at a join below the root needs of the heap: the drawn record exists, STEP is in
-range, and CUR is a partner slot `c` with `c ≤ rowEnd ≤` the partner count. -/
-def RowShape (l : Layer) (H : Heap) : Prop :=
-  H.top.step / 2 < (H.frame H.supplier).recs.length ∧
-  H.top.step < 2 * capacity l (2 * H.active) + 1 ∧
-  ∃ c, H.top.cur = (recAddr l H.other c).truncate 32 ∧ c ≤ H.rowEnd ∧
-    H.rowEnd ≤ (H.frame H.other).recs.length
-
 /-- The partner slot index CUR points at. -/
 def Heap.curIdx (l : Layer) (H : Heap) : ℕ := (H.top.cur.toNat - (lists l H.other).toNat) / 32
 
@@ -474,6 +461,26 @@ theorem curIdx_eq {c : ℕ} (ho : H.other < count l) (hc : c ≤ capacity l H.ot
   rw [Nat.mod_eq_of_lt (by omega)]
   omega
 
+/-- A restate changes only the active frame and keeps its records. -/
+theorem restate_next (H : Heap) (st : ℕ) (cu : BitVec 32) : RowNext H (H.restate st cu) H.active :=
+  ⟨rfl,fun j e => by rw [restate_frame,if_neg e],restate_recs H st cu H.active⟩
+
+theorem restate_self (H : Heap) (st : ℕ) (cu : BitVec 32) :
+    (H.restate st cu).frame H.active = ⟨H.top.recs,st,cu⟩ := by
+  rw [restate_frame,if_pos rfl]
+
+/-- A record address below the capacity is a nonzero 32-bit word. -/
+theorem rec_trunc_ne {j c : ℕ} (hj : j < count l) (hc : c ≤ capacity l j) :
+    (recAddr l j c).truncate 32 ≠ 0 := by
+  intro e
+  have fit := lists_fit (l := l) hj
+  have lo := lists_low (l := l) (j := j) (by omega)
+  have v := congrArg BitVec.toNat e
+  rw [BitVec.truncate_eq_setWidth,BitVec.toNat_setWidth,rec_toNat hj hc,
+    Nat.mod_eq_of_lt (by omega)] at v
+  have z : BitVec.toNat (0 : BitVec 32) = 0 := rfl
+  omega
+
 namespace Traverse
 variable {h : Hash} {Offer : Heap → MachineState → Prop} {Inv : Heap → Ledger → Prop} {L : Ledger}
 
@@ -482,14 +489,13 @@ def rowBook (n : ℕ) : Ledger := ⟨0,1,0,0,4 * n⟩
 
 /-- The `row` rule below the root. -/
 theorem row_step
-    (shape : ∀ H L, Inv H L → seekCase l H = .row → 2 ≤ H.active → RowShape l H)
     (advInv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook (H.rowEnd - H.curIdx l))))
     (hitInv : ∀ H L i, Inv H L → i < H.rowEnd - H.curIdx l →
       Inv (H.cursored ((recAddr l H.other (H.curIdx l + i + 1)).truncate 32)) (L.add (rowBook (i + 1))))
     (re : Real l I Offer Inv ⟨H,.row,L⟩ s) (deep : 2 ≤ H.active) :
     Step l I h Offer Inv ⟨H,.row,L⟩ s := by
-  obtain ⟨⟨here,pc,hc,rr⟩,inv⟩ := re
-  obtain ⟨dr,bd,c,ce,cle,cpr⟩ := shape H L inv hc deep
+  obtain ⟨⟨here,pc,hc,rr⟩,inv,sh⟩ := re
+  change Shape l H none at sh
   have hA := here.active
   have one : H.active ≠ 1 := by omega
   have nf : ¬ capacity l H.active ≤ H.top.recs.length := by
@@ -497,26 +503,47 @@ theorem row_step
   have nt : ¬ count l / 2 ≤ H.active := by
     intro f; unfold seekCase at hc; rw [if_neg one,if_neg nf,if_pos f] at hc; cases hc
   have join : H.active < count l / 2 := by omega
+  have cz : H.top.cur ≠ 0 := row_cur hc
+  have mk : H.made none H.active := (made_none H H.active).2 cz
+  have room2 : (H.frame (2 * H.active)).recs.length ≤ capacity l (2 * H.active) :=
+    here.real.room _ (by omega) (by omega)
+  obtain ⟨dr,pr,bd⟩ := sh.row_facts (a := H.active) (by omega) join mk room2
+  obtain ⟨c,c1,c2,ce⟩ := sh.cursor H.active (by omega) join cz
   have ho : H.other < count l := by unfold Heap.other; omega
   have rmO : (H.frame H.other).recs.length ≤ capacity l H.other :=
     here.real.room _ (by unfold Heap.other; omega) ho
+  have cpr : H.rowEnd ≤ (H.frame H.other).recs.length := by
+    have : (H.frame H.other).recs.length = H.rowEnd := pr
+    omega
+  have cle : c ≤ H.rowEnd := c2
   have cC : c ≤ capacity l H.other := by omega
-  have ci := curIdx_eq ho cC ce
+  have ce' : H.top.cur = (recAddr l H.other c).truncate 32 := ce
+  have ci := curIdx_eq ho cC ce'
   have fitO := lists_fit (l := l) ho
   have a : RowAt l I H s c := by
     refine ⟨here,pc,deep,join,by omega,rr.drawn,rr.partner,rr.step,rr.side,?_,dr,cle,cpr,bd⟩
-    rw [rr.cursor,ce,ze_trunc _ (by rw [rec_toNat ho cC]; omega)]
+    rw [rr.cursor,ce',ze_trunc _ (by rw [rec_toNat ho cC]; omega)]
   obtain ⟨t,k,pl,out⟩ := a.run
   obtain ⟨pre,trace⟩ := pl.quiet.sound h
+  have entry : RowEntry H none H.active := .inl ⟨rfl,rfl⟩
   rcases out with ⟨at1,hk⟩ | ⟨i,hi,m,hk⟩
-  · refine ⟨⟨H.advanced,.seek,L.add (rowBook (H.rowEnd - c))⟩,t,k,[],?_,⟨at1,?_⟩,pre,trace,?_⟩
+  · have sh' : Shape l H.advanced none :=
+      sh.advance entry (by omega) join mk (restate_next _ _ _)
+        (by unfold Heap.advanced; rw [restate_self]; rfl) (by unfold Heap.advanced; rw [restate_self])
+    refine ⟨⟨H.advanced,.seek,L.add (rowBook (H.rowEnd - c))⟩,t,k,[],?_,⟨at1,?_,sh'⟩,pre,trace,?_⟩
     · have := remaining_advanced (l := l) (H := H) hA.1 join bd
       exact lex3_fst (show remaining l H.advanced < remaining l H by omega)
     · have := advInv H L inv; rwa [ci] at this
     · rw [Ledger.steps_add]; simp only [rowBook,Ledger.steps,fixedCost]; omega
-  · refine ⟨⟨H.cursored ((recAddr l H.other (c + i + 1)).truncate 32),
+  · have capO : c + i + 1 ≤ capacity l H.other := by omega
+    have sh' : Shape l (H.cursored ((recAddr l H.other (c + i + 1)).truncate 32)) none :=
+      sh.hit entry (by omega) join mk (restate_next _ _ _)
+        (by unfold Heap.cursored; rw [restate_self]; rfl) (c := c + i + 1) (by omega)
+        (by change c + i + 1 ≤ H.rowEnd; omega)
+        (by unfold Heap.cursored; rw [restate_self]; rfl) (rec_trunc_ne ho capO)
+    refine ⟨⟨H.cursored ((recAddr l H.other (c + i + 1)).truncate 32),
       .matched (H.hitLeft (c + i)) (H.hitRight (c + i)),L.add (rowBook (i + 1))⟩,t,k,[],?_,
-      ⟨m,?_⟩,pre,trace,?_⟩
+      ⟨m,?_,sh'⟩,pre,trace,?_⟩
     · exact lex3_snd (remaining_cursored (l := l) H _) (by simp [rank,weight])
     · have := hitInv H L i inv (by rw [ci]; exact hi); rwa [ci] at this
     · rw [Ledger.steps_add]; simp only [rowBook,Ledger.steps,fixedCost]; omega

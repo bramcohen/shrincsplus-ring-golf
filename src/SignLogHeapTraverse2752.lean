@@ -2,7 +2,7 @@ import SignLogHeapRank2752
 import SignLogHeapRuleChildMiss2752
 import SignLogHeapRootMatchCost2752
 import SignLogHeapRuleChildRun2752
-import SignLogHeapSeekRegs2752
+import SignLogHeapShape2752
 
 /-!
 The run of one search, assembled from the phase rules (cost plan H8, instantiation of
@@ -23,6 +23,11 @@ machine realization `PhaseReal`:
 The rank is `(remaining l H, weight, count l − H.active)` in the lexicographic order `lex3`, with
 weights stopped 0, matched and tip 1, row 2, seek 3, resume 4.
 
+`Real` is `PhaseReal`, the ledger invariant `Inv`, and the heap shape `ShapeOf` of
+`SignLogHeapShape2752`: `Shape l H (some n)` at `resume n`, nothing at `stopped`, and
+`Shape l H none` at every other phase. The seek dispatch, the descent and the three insertions
+preserve it here; the row rules preserve it in `SignLogHeapRuleRow2752`.
+
 `Rules` holds the hypotheses.
 * `tip`, `row`, `resume`: one rule each for the phases whose machine rules are not in Lean yet
   (H3-H5). Each takes a realized configuration of its phase to a realized configuration of lower
@@ -39,13 +44,14 @@ weights stopped 0, matched and tip 1, row 2, seek 3, resume 4.
 The rules proven here are the seek dispatch (`seek_rule`), the nonroot match (`MatchAt.run`) and
 both root-child cases (`MatchAt.run_root`, `MatchAt.run_miss`).
 
-* `search_run`: from `AtSeek l I H s` with `Inv H L`, the run reaches a stopped configuration,
+* `search_run`: from `AtSeek l I H s` with `Inv H L` and `Shape l H none`, the run reaches a stopped configuration,
   a state `t` at Miss or at the offer, realizing a heap `H'` with `Inv H' L'`, in `k` steps with
   `k + L.steps ≤ L'.steps`, making the hash calls `qs`.
 
 The hypotheses are jointly satisfiable: with `Inv` always true, `Offer` always true and the three
 rules sending every configuration to `stopped`, all fields hold (stopped has rank weight 0 at the same
-heap). They are the rule statements H3-H5 still owed and the H9 counting argument.
+heap). They are the rule statements H3-H5 still owed and the H9 counting argument. The start shape
+`Shape l H none` holds at the empty heap at the root (every length, STEP and CUR zero).
 -/
 
 namespace Alias29.U2752.LogHeap.Logical.Traverse
@@ -109,9 +115,16 @@ def PhaseReal (l : Layer) (I : Inputs) (Offer : Heap → MachineState → Prop) 
   | .resume n => AtResume l I c.H s n
   | .stopped => (Realizes l I c.H s ∧ s.pc = LogHeads.missPC l) ∨ Offer c.H s
 
+/-- The heap shape each phase carries. -/
+def ShapeOf (l : Layer) (c : Config) : Prop :=
+  match c.phase with
+  | .resume n => Shape l c.H (some n)
+  | .stopped => True
+  | _ => Shape l c.H none
+
 def Real (l : Layer) (I : Inputs) (Offer : Heap → MachineState → Prop)
     (Inv : Heap → Ledger → Prop) (c : Config) (s : MachineState) : Prop :=
-  PhaseReal l I Offer c s ∧ Inv c.H c.L
+  PhaseReal l I Offer c s ∧ Inv c.H c.L ∧ ShapeOf l c
 
 /-- A step of a rule: a stopped prefix to a realized configuration of lower rank. -/
 def Step (l : Layer) (I : Inputs) (h : Hash) (Offer : Heap → MachineState → Prop)
@@ -138,7 +151,8 @@ structure Rules (l : Layer) (I : Inputs) (h : Hash) (Offer : Heap → MachineSta
 variable {h : Hash} {Offer : Heap → MachineState → Prop} {Inv : Heap → Ledger → Prop}
   {H : Heap} {L : Ledger} {s : MachineState} {li ri : ℕ}
 
-theorem seek_step (at0 : AtSeek l I H s) (inv : Inv H L) (R : Rules l I h Offer Inv) :
+theorem seek_step (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none)
+    (R : Rules l I h Offer Inv) :
     Step l I h Offer Inv ⟨H,.seek,L⟩ s := by
   obtain ⟨t,pl,fin,rr⟩ := seek_rule_regs at0
   obtain ⟨pre,trace⟩ := pl.quiet.sound h
@@ -150,18 +164,20 @@ theorem seek_step (at0 : AtSeek l I H s) (inv : Inv H L) (R : Rules l I h Offer 
   cases cs with
   | full =>
     exact ⟨⟨H,.stopped,L.add head⟩,t,_,[],lex3_snd rfl (by simp [rank,weight]),
-      ⟨.inl fin,R.seekInv H L inv⟩,pre,trace,hs⟩
+      ⟨.inl fin,R.seekInv H L inv,trivial⟩,pre,trace,hs⟩
   | tip =>
     exact ⟨⟨H,.tip,L.add head⟩,t,_,[],lex3_snd rfl (by simp [rank,weight]),
-      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc⟩,R.seekInv H L inv⟩,pre,trace,hs⟩
+      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc⟩,R.seekInv H L inv,sh⟩,pre,trace,hs⟩
   | row =>
     exact ⟨⟨H,.row,L.add head⟩,t,_,[],lex3_snd rfl (by simp [rank,weight]),
-      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc,rr rfl⟩,R.seekInv H L inv⟩,pre,trace,hs⟩
+      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc,rr rfl⟩,R.seekInv H L inv,sh⟩,pre,trace,hs⟩
   | descend =>
-    refine ⟨⟨H.descend,.seek,L.add head⟩,t,_,[],?_,⟨fin,R.descendInv H L inv⟩,pre,trace,hs⟩
+    refine ⟨⟨H.descend,.seek,L.add head⟩,t,_,[],?_,
+      ⟨fin,R.descendInv H L inv,sh.descend (descend_facts hc).1 (descend_facts hc).2⟩,pre,trace,hs⟩
     exact lex3_thd (remaining_descend (l := l) (H := H)) rfl (descend_active act.1 act.2)
 
-theorem match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (R : Rules l I h Offer Inv) :
+theorem match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l H none)
+    (R : Rules l I h Offer Inv) :
     Step l I h Offer Inv ⟨H,.matched li ri,L⟩ s := by
   have hA := a.here.active.2
   have room := a.room
@@ -169,7 +185,8 @@ theorem match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (R : Rules l I h 
   · obtain ⟨t,k,tw,pre,trace,cost,_,res⟩ := a.run d4 h
     refine ⟨⟨H.matched l li ri (h (pairQuery l I H li ri)) tw,.resume H.top.recs.length,
       L.add (body (7 * H.top.recs.length))⟩,t,k,_,?_,
-      ⟨res,R.matchInv H L li ri _ tw inv⟩,pre,trace,?_⟩
+      ⟨res,R.matchInv H L li ri _ tw inv,
+        sh.insert_update a.two (matchedFrame_length l H li ri _ tw) rfl rfl⟩,pre,trace,?_⟩
     · have := remaining_matched (l := l) (li := li) (ri := ri)
           (v := h (pairQuery l I H li ri)) (tw := tw) a.two hA room
       exact lex3_fst (show remaining l (H.matched l li ri (h (pairQuery l I H li ri)) tw) <
@@ -185,7 +202,8 @@ theorem match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (R : Rules l I h 
     · obtain ⟨t,k,pre,trace,cost,res⟩ := a.run_root one h ok.1 ok.2
       refine ⟨⟨H.appended l li ri v,.resume H.top.recs.length,
         L.add (body (10 * (tagIdx H.top (H.label l v)).length + 5))⟩,t,k,_,?_,
-        ⟨res,R.appendInv H L li ri v inv⟩,pre,trace,?_⟩
+        ⟨res,R.appendInv H L li ri v inv,
+          sh.insert_update a.two (appended_len l H li ri v) rfl rfl⟩,pre,trace,?_⟩
       · have := remaining_appended (l := l) (li := li) (ri := ri) (v := v) a.two hA room
         exact lex3_fst (show remaining l (H.appended l li ri v) < remaining l H by omega)
       · have cost' : k ≤ 10 * (tagIdx H.top (H.label l v)).length + 59 := cost
@@ -204,7 +222,7 @@ theorem match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (R : Rules l I h 
         · exact .inl e
       obtain ⟨t,k,pre,trace,cost,res,pc⟩ := a.run_miss one h dup
       refine ⟨⟨H,.stopped,L.add (loopsOnly 2616)⟩,t,k,_,lex3_snd rfl (by simp [rank,weight]),
-        ⟨.inl ⟨res,pc⟩,R.missInv H L inv⟩,pre,trace,?_⟩
+        ⟨.inl ⟨res,pc⟩,R.missInv H L inv,trivial⟩,pre,trace,?_⟩
       rw [Ledger.steps_add]; simp only [loopsOnly,Ledger.steps,fixedCost]; omega
 
 /-- The phase system of one search. -/
@@ -216,24 +234,24 @@ def phases (R : Rules l I h Offer Inv) : Phases l h where
   wf := lex3_wf (rank l)
   spent := fun c => c.L.steps
   rule := by
-    rintro ⟨H,ph,L⟩ s ⟨pr,inv⟩ nd
+    rintro ⟨H,ph,L⟩ s ⟨pr,inv,sh⟩ nd
     cases ph with
-    | seek => exact seek_step pr inv R
-    | tip => exact R.tip H L s ⟨pr,inv⟩
-    | row => exact R.row H L s ⟨pr,inv⟩
-    | matched li ri => exact match_step pr inv R
-    | resume n => exact R.resume H L n s ⟨pr,inv⟩
+    | seek => exact seek_step pr inv sh R
+    | tip => exact R.tip H L s ⟨pr,inv,sh⟩
+    | row => exact R.row H L s ⟨pr,inv,sh⟩
+    | matched li ri => exact match_step pr inv sh R
+    | resume n => exact R.resume H L n s ⟨pr,inv,sh⟩
     | stopped => exact absurd rfl nd
 
 /-- The run of one search from a seek reaches Miss or the offer. -/
 theorem search_run (R : Rules l I h Offer Inv) {H : Heap} {L : Ledger} {s : MachineState}
-    (at0 : AtSeek l I H s) (inv : Inv H L) :
+    (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none) :
     ∃ H' L' t k qs, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
       TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k qs ∧
       ((Realizes l I H' t ∧ t.pc = LogHeads.missPC l) ∨ Offer H' t) ∧ Inv H' L' ∧
       k + L.steps ≤ L'.steps := by
-  obtain ⟨⟨H',ph,L'⟩,t,k,qs,d,⟨pr,inv'⟩,pre,trace,le⟩ :=
-    (phases R).run ⟨H,.seek,L⟩ s ⟨at0,inv⟩
+  obtain ⟨⟨H',ph,L'⟩,t,k,qs,d,⟨pr,inv',_⟩,pre,trace,le⟩ :=
+    (phases R).run ⟨H,.seek,L⟩ s ⟨at0,inv,sh⟩
   change ph = .stopped at d
   subst d
   exact ⟨H',L',t,k,qs,pre,trace,pr,inv',le⟩
