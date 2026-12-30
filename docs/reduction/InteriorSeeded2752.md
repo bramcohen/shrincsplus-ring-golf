@@ -51,3 +51,15 @@ Suppose the base records the correct initial count, terminal count at most 12 an
 ## Least terminal vector
 
 For a rational terminal function R(c) set v(i) to the maximum of the natural ceilings of R(c) times 2^200 divided by scale(11,c), over c ≤ 12 mapping to i under index(11,c). The five entries are (v(i),0). For each c the corresponding term is in the maximum, so multiplying by its positive scale proves Terminal.full. Conversely any valid natural vector has that entry at least the specified ceiling for each c in the fibre, hence dominates v. This works without assuming R monotone. The ceiling equals the ceiling after first rounding R(c) times 2^200 up, because the scale 16^(c−4) with truncated subtraction is an integer. Both ceilings are ≤ a natural n exactly when the original amount is ≤ scale times n. Consequently this recovers exactly the four low entries and one compressed high entry of the numerical recipe. Specialize to guardRate at flags 0 and 4. Equality with a precomputed input vector or a componentwise lower bound is still required when plugging in that input.
+
+## Physical block invariant
+
+Use Helpers.site on the actual bucket and target. Let C(t) be the set of labels at the target at turn t, A(t) the labels satisfying Helpers.ArrivesAt, and E(t) = C(t) minus C(t+1). The two preimages of a target child are its parent with the same bit and the parent shifted by 1024 plus the target bit modulo 2049 with the opposite bit. Thus A(t) = C(t+1) minus C(t).
+
+From equal sites at turn t, after d steps both sites are the same translated base plus a word below 2^d modulo 2049. Induct by doubling the common base and appending a bit to each word. For d ≤ 10 the difference in words has absolute value at most 1023, so it cannot be 1024 or 1025 modulo 2049. An arrival is impossible at such a turn. This argument deliberately does not assert that the two sites remain equal.
+
+In a four-turn block starting at t put U equal to the union of its arrivals and V to the union of its exits. Arrival sets are pairwise disjoint because a prior arrival puts the label in the next centre set. They avoid C(t) by the same argument. For each prefix of the block, V and the current centre set partition C(t) union U. Induct by removing exits from the current set and adding arrivals disjoint from the entire old union. Each new exit set is disjoint from previous exits. Consequently
+
+    |C(t)| + |U| = |V| + |C(t+4)|.
+
+The block's U is exactly the fourth spill hit set. On Helpers.A it has size at most 14. Each dated set, including after removal of a compulsory arrival, therefore has size at most 14. The terminal centre count is at most 12 by the third spill test at index 9. The initial count and each exit count are at most q by inclusion in Fin q. The rolling flag always ends at zero or four since the last two updates append zero. Use the actual initial and boundary centres and V for blockExits. This gives DrawBounds and the exact exit count needed by seededLimit without a separate cardinality assumption on initially labelled tokens.
