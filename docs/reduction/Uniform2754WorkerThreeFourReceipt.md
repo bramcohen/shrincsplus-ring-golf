@@ -1,5 +1,9 @@
 # The four retained layers in the common receipt
 
+> **Walk update.** The terminal input T used below has been superseded. The
+> resulting numerical four-layer total needs a new comparison.
+> See [Refined Walk bills](Uniform2754WorkerThreeWalkBill2752.md).
+
 **Paper bound on the repaired rate.** Take `ChainRim.guide` and
 **F = 1,062.628088447 µG**, before the 0.123 fee. The argument uses the
 26 direct witnesses and the paper terminal inequalities below. The
