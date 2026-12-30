@@ -1625,3 +1625,51 @@ ticket, and the execution witness enters only the correctness proof.
 ReaderInstalledFill2752 implements the ticket extension, preserves
 Aligned and supplies the SavedLink implication. Queue verification
 pending.
+
+## 37. Upper saved fields from selected bank placements
+
+An upper record carries a screened answer and the primitive cuts of
+that answer. Use a total bank function with arbitrary defaults outside
+those cuts. Only the specific cut below is ever read.
+
+```lean
+structure UpperMarks where
+  answer : Layer → BitVec 256
+  bank : Layer → ℕ → ℕ → Reveal.Record
+
+def selectedDigit (l : Layer) (a : BitVec 256) (j : ℕ) :=
+  if h : j < Attached.count l then
+    decoded (parent l) a ⟨j,by
+      have len : (layer (parent l).idx).plain + 9 = Attached.count l := by cases l <;> decide
+      omega⟩
+  else 0
+
+def UpperMarks.cut (m : UpperMarks) (l : Layer) (j : ℕ) :=
+  Attached.width l j - 1 - selectedDigit l (m.answer l) j
+
+def UpperMarks.field (m : UpperMarks) (l : Layer) (j : ℕ) :=
+  (OwnerCodec.bytes (m.bank l j (m.cut l j))).toNat
+```
+
+At a successful callback with this answer, selected_iff supplies drawn
+and Completed.output identifies the loaded digit with selectedDigit
+by the commutation of 8*j and j*8. For layer ht0 use the three words
+starting at bank.one + 24*(43*j + cut), and for ht1 the three at
+bank.two + 24*(54*j + cut). For ht2 use the split bank at index
+Top.offset leaf j + cut with the leaf from address 0x1100 and the
+third lane zero-extended from 32 bits. Call the resulting record
+placed l t j cut. Define AlignedUpper m l t to require a completed
+callback to t with answer m.answer l, status one, and equality of
+m.bank l j (m.cut l j) to placed l t j (m.cut l j) for each j in
+range. By the digit equality and the source formulas, this placed
+record equals markValue l t j. Thus
+
+```lean
+theorem AlignedUpper.read (ok : AlignedUpper m l t) (j : ℕ)
+    (hj : j < Attached.count l) :
+    m.field l j = (OwnerCodec.bytes (markValue l t j)).toNat
+```
+
+This step proves the projection conditional on matching the selected
+answer and placement. It does not assert an independent permission
+to inspect a bank, or infer a bank from the eventual signature.
