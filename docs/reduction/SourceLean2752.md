@@ -257,3 +257,5 @@ its value on x is exactly c times the full fresh value on oneTicket
 plus the ordinary evaluation on tail(x). This includes c=0 and
 the empty list. There is no need to commute a fresh push past
 an ordinary one.
+
+[SourceTicketRelation2752](../../src/SourceTicketRelation2752.lean) transports a relation closed under sums and charge through many, cook and iLayer, and proves iLayer additivity.
