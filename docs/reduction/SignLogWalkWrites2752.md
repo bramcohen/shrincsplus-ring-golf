@@ -230,3 +230,51 @@ final potential. Thus the suffix costs at most 33,208 blocks and
 and weakening for the early branch. This gives the stated totals
 and leaves 643,696,875 ordinary cycles under the 4,318,522,852
 walk allowance in launch_bind, before the scan and its continuation.
+
+## Installed-input specialization
+
+For the fixed-batch construction take SignLogHT3FixedBatch2752 at
+446beba66 (same file at f1e31ea26). Its Reports at hash h supplies
+t, xs, c, o, the Loop.Batch, and FixedSegment ending at that t with
+c.blocks and o, where c.cycles = o + 130*c.blocks. This is the
+batch supplier used above.
+
+The entry corollary `walk_loaded_writes` keeps the six code arguments
+seek, tips, twins, batch, comb and ret of walk_from_writes, fixing
+b = 0x5a3c and rb = 0x5808. For any seed, ra, sp, r and hash h its
+remaining implication is
+
+```lean
+HT3.Launch.Loaded .sign h seed ra sp r →
+  FixedSegment im h (AtScanOrReturned 0x5808 ra r) r 132938 3674825977
+```
+
+In particular no extra assumption of empty output arrays is needed.
+Write a for the loaded witness. The three code equalities reduce to
+equalities at 0x5cb8, 0x5dc8 and 0x5cbc, respectively. Use a.pc,
+a.last, a.link, a.initial.1.control.link.ctrl and Layout.walkRegisters
+for the register and link premises. In HT3.Launch.Layout take walkShape,
+walkHeap, initialCount and initialStep. The initial functions give hc
+and hst by reduction.
+
+For j from 2 through 823 use walkStart and walkCapacity to rewrite
+listStart and cap to start and capacity. The allocation lemma gives
+the floor 0xc0000 and top bound 0x4d7210, hence the required 24-bit
+bound. For j < k, apply Layout.mono at j+1 ≤ k and expand start (j+1)
+to obtain the full 72-byte separation. In Written, 0xb2000 is above
+the ports and both possible frame words by frame_nat and frame_add_nat,
+and strictly below every list by the floor. Thus free holds.
+
+For Outs.out and Outs.stop use Heap.pool with walkHeap and a at
+the very first seek. Convert node j back to (frame j).toNat and
+use 68 = 64 + 4. For Outs.used one must read the **upper** half
+of the same dword as out. Unpack a.trace and record.snapshot.init
+as in Heap.pool. At frame j offset 48 the aligned dword differs
+from addr 512 and addr 256 + 24 by reduction modulo 64. Its address
+is within the installed frames even for j = 823. Apply par.keep
+and the snapshot memory equality there. In readAt at offset 52
+the aligned offset is 48, so this transports the high half, too.
+Apply TopSeek.word_eq_getWord32, the readback field used in
+HT3FrameRead2752 (equal to the truncated output pointer), outputWord
+and roundtrip using allocation. This gives start j + 64*capacity j,
+as required. Pool alone would leave this high half unconstrained.
