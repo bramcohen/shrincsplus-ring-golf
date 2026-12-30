@@ -6791,6 +6791,7 @@ globs = [
   "Uniform2752InteriorBandBudget",
   "Uniform2752InteriorBandByDate",
   "Uniform2752InteriorBandCapacity",
+  "Uniform2752InteriorBandCapsLit",
   "Uniform2752InteriorBandCapsRef",
   "Uniform2752InteriorBandCatalog",
   "Uniform2752InteriorBandCatalogPayment",
