@@ -61,14 +61,14 @@ theorem fiber_payment (g : Program State)
     (code : Desc k q → Bucket q → Ticket → ∀ i, B i)
     (w : ∀ i, B i → ℚ) (pos : ∀ i t, 0 ≤ w i t)
     (localBound : ∀ i, ∑ t, w i t ≤ rowWeight u g i)
-    (external : 0 ≤ g.init u.1 * g.guard (vert u.1 u.2 (Fin.last 11)))
+    (guardPos : 0 ≤ g.init u.1 * g.guard (vert u.1 u.2 (Fin.last 11)))
     (grouped : ∀ z, portion F c u code z ≤
       (g.init u.1 * g.guard (vert u.1 u.2 (Fin.last 11))) * ∏ i, w i (z i)) :
     (∑ x ∈ members F c u, fee F x) ≤ g.product u := by
   rw [← sum_portions F c u code]
   refine (sum_le_sum fun z _ => grouped z).trans ?_
   rw [← mul_sum]
-  exact (mul_le_mul_of_nonneg_left (block_product u g w pos localBound) external).trans_eq
+  exact (mul_le_mul_of_nonneg_left (block_product u g w pos localBound) guardPos).trans_eq
     (by unfold Program.product; ring)
 
 #print axioms sum_parts

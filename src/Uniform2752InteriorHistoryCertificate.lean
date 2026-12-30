@@ -184,7 +184,7 @@ structure Slices (F : Family k q) (c : Case) (g : Program State)
   cost : (∀ i, B i) → X → ℚ
   cover : ∀ z a r, parts F c u code z a r ≤ ∑ x ∈ active z, draw z x a r
   slices : ∀ z, ∀ x ∈ active z, normalized k (draw z x) ≤ cost z x
-  external : ∀ z, ∑ x ∈ active z, cost z x ≤
+  slicePayment : ∀ z, ∑ x ∈ active z, cost z x ≤
     (g.init u.1 * g.guard (vert u.1 u.2 (Fin.last 11))) * ∏ i, w i (z i)
 
 theorem full_of_slices {n : ℕ} {G : ℕ → ℕ → ℚ} {w : ℕ → State → State → ℚ}
@@ -204,7 +204,7 @@ theorem full_of_slices {n : ℕ} {G : ℕ → ℕ → ℚ} {w : ℕ → State �
       · exact mul_nonneg (pos _ _) (by positivity)
       · exact le_rfl
   · intro z
-    exact (normalized_cover (k := k) (s.cover z) (s.slices z)).trans (s.external z)
+    exact (normalized_cover (k := k) (s.cover z) (s.slices z)).trans (s.slicePayment z)
 
 #print axioms full_of_slices
 end
