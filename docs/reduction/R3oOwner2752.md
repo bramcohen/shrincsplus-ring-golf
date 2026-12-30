@@ -250,3 +250,9 @@ to see each losing callback resume on the suffix and the first winning
 one return one. The initial slot counter is 1150000 as in FreshCounters,
 not the historical 722181. The latter is only the priced prefix and
 success uses at most that many draws.
+
+The first transcription is ReaderOwnerIssue2752. RootModel.owner_short
+accepts the slot count and two old profile witnesses from the owner kit.
+ownerOfOrders packages the loss and successful full order implication
+as OwnerFacts. The machine comparison and concrete R1 fields remain
+separate from this adapter.
