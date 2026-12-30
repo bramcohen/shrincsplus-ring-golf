@@ -3383,6 +3383,7 @@ globs = [
   "HT3WalkAcceptedRightInList",
   "HT3WalkAcceptedRightSlot",
   "HT3WalkCallerBelowPacket",
+  "HT3WalkFillTwinOffer",
   "HT3WalkFinishedJoinNodes",
   "HT3WalkFinishedLists",
   "HT3WalkFinishedTipNodes",
