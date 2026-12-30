@@ -144,7 +144,7 @@ theorem match_insert (seekCode : CodeAt im b TopSeek.code)
   have rv := Records.after_pair rt shape ht hv lo hj memKeep old new0 new1 sides.1 sides.2
   have regs (i : Reg) (hi : i ∉ storeScratch) : v.getReg i = t.getReg i :=
     Store.regs ⟨RegsPreserved.refl _ _, rfl⟩ saved exit i hi
-  refine ⟨v, kk, FixedSegment.steps run path, hkk, ?_, ?_, ?_, hv, rv⟩
+  refine ⟨v, kk, FixedSegment.steps run path.fixed, hkk, ?_, ?_, ?_, hv, rv⟩
   · rw [vpc, tr .x7 (by decide), mode, loc_resume]
   · rw [exit.regs .x4 (by decide)]
     obtain ⟨p, parsed, _, entry⟩ := saved
