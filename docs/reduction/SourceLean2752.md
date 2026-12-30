@@ -232,3 +232,28 @@ is `c5acede6d8480f99dbf317df8d1c1f1687cbd7ba8bd61289cb21c21f9551d81d`.
 [SourceRowContent2752](../../src/SourceRowContent2752.lean) implements scaled emissions and proves divisibility and the dot identity, including all-zero rows.
 
 [SourceContentProof2752](../../src/SourceContentProof2752.lean) equates the content-reduced score with the exact natural total by induction on continuation observations.
+
+## Relational induction for rear tickets
+
+For any relation on Tickets closed under finite sums and common
+chargeN, assume each pair of same-index operators preserves the
+relation. Then cook with the same recipe preserves it between the two
+operator families. Induct on fuel for arbitrary h,k, with the two
+suffixes fixed. In the draw case apply induction, then the operator,
+charge and sum. In the split case apply the operators repeatedly
+to the suffix or lower child and again charge and sum. All returns
+of the suffix are immediate. Inducting on the list gives iLayer.
+
+For rear take R(x,y) to mean x=y and x(0,s,j)=0 for all s,j.
+Each lateI can be paired with an operator using rateTicket at n=1
+everywhere. At degree zero both outputs vanish. At degree one the
+inputs vanish. Higher degrees see the same rate by definition,
+and both empty supports return zero. Thus any suffix with zero
+constant slice sees only the ordinary rates. For a triangular x
+let c=x(0,0,0) and let tail(x) zero out the degree-zero slice.
+Then x=chargeN c oneTicket + tail(x) by support. The additivity
+of iLayer follows by list induction from PreservesAdd.cooked, so
+its value on x is exactly c times the full fresh value on oneTicket
+plus the ordinary evaluation on tail(x). This includes c=0 and
+the empty list. There is no need to commute a fresh push past
+an ordinary one.
