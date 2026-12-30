@@ -323,3 +323,19 @@ and its high half clears on exhaustion. On a hit the low half
 stays fixed and the high half becomes the address just beyond
 the visited partners. Carry the actual write and register facts
 through the preliminary steps, allowing x1 for the new call.
+
+## Connecting the cursor to the row budget
+
+Let the supplier and peer rows have the common capacity D.
+At step t below 2D the supplier index is t/2 and the peer
+length is N = t/2+t%2. For a saved peer index r ≤ N the
+incoming cursor names record r, including the exclusive end.
+The two start reads and the step registers make current and
+limit exactly the supplier record and the peer record N.
+The half-step bound implies both shifts fit. The suffix span
+has length 32(N−r) by record_num. A visit at offset v uses
+record r+v. The hit cursor is therefore record r+v with
+v positive, and exhaustion has r+v=N. The prior ordinal
+start(t)+r plus v is at most start(t+1) and reaches it on
+exhaustion. Apply the row theorem with these identities and
+use the sibling product bound proved above.
