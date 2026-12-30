@@ -44,3 +44,21 @@ no heap condition is needed. Require the flag to match the option.
    half of the parent link otherwise. Thus both physical words at every
    source agree. This includes the opposite tip at each leaf and both
    quotient sources. No relation between unused memory cells is needed.
+
+## Discharging occupancy on an installed call
+
+Use an installed witness indexed by sk,m,h, the return t and the list qs
+of search queries. Its fields are a CommonPrefix from treeState (tailEntry
+sk m) to some s, and a TopCompletion for the evaluated leaves from s to t
+with qs. Such a witness exists by beforeTip and completeTop, using loaded
+to identify the key. The search list excludes the leaf-builder prefix.
+
+Compose the two paths to get a returnedPC prefix of length N. Independently
+pricedReturn gives a joint-cut prefix of length K. Project by dualTrace
+and apply Prefix.finish to both at N+K. Both stop at the first return, so
+the states coincide by projection to the first component. Use the resulting
+FirstSeek and WalkReturn to derive Inventory via installedBatchInsertion.
+For a hit recover both InList facts by the two cases of Inventory.selected
+before it forgets them. This discharges all three physical hypotheses of
+topSourceDeterminism for any installed witness. The second witness only
+needs its TopCompletion and agreement on the common search requests.
