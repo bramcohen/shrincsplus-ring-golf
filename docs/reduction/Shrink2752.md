@@ -2580,3 +2580,5 @@ Apply the same identity at lengths 77 and 78 for the guards, using
 the signed power sums in twoGuard_checked and sideGuard_checked.
 Keep the weight histograms and both original tests. Each replacement
 pair has a separate bridge comparing both complete lists by rfl.
+
+OneData → OneMade pilot saves 77,003 bytes. SHA256 `bc64b2b8720b5cf4f2bcceb018a30ef633da42362574702d744d692ba347d862`. The added inputs already occur in OneStep and One.
