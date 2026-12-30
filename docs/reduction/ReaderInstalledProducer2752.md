@@ -1077,3 +1077,46 @@ seed reply is used.
 
 ReaderInstalledSeed2752 transcribes the packet and reply lemmas and
 combines them in seedRead. Queue verification pending.
+
+## 21. Forward descent at the stamped endpoints
+
+Work in Twin. Use ForwardColumnStart extending ColumnStart with
+
+```lean
+  actual : s.getReg .x31 ≠ 0 → SeedRead h (enter.res.toState s) t ∧
+    (enter.res.toState s).getReg .x4 = w (initial i j)
+```
+
+Define ForwardColumnWay, ForwardLine, ForwardRowWay, ForwardDescentLog
+by the respective definitions in SignLogRingReadRaw2752 with ColumnStart
+and Series replaced by their forward extensions, recursively using the
+forward objects in each constructor. The exact public conclusion is
+
+```lean
+theorem descendForward (h : Hash) (k : ℕ) (hk : k ≤ 44)
+    (l : Start d (k+1) s) (r : Start d (k+1) t)
+    (x : s.pc = if 2 ≤ k+1 then pc 63 else pc 218)
+    (y : t.pc = if 2 ≤ k+1 then pc 63 else pc 218)
+    (eq : Common s t) (ready : ReadyPair d (k+1) s t) :
+    ∃ u v, Descended h d k s t u v ∧
+      Stamped h s u (blocks s d k) (allowance k (blocks s d k)) ∧
+      Stamped h t v (blocks s d k) (allowance k (blocks s d k)) ∧
+      (RowInput d (k+1) s → RangeResult s u k) ∧ ForwardDescentLog h d k s u
+```
+
+Repeat the simultaneous construction of SignLogRingReadTrace2752 in
+a separate module because the old existential discards the new data.
+In the seed call, retain seedRead on the left in addition to the paired
+value agreement. At launch, enter computes the base by shifting the
+column index and adding the lane. Record that equality together with
+the read. In the pair case the guard is zero and actual follows by
+contradiction. At chain length zero apply ForwardSeries.zero to the
+turn. At positive length pass the decremented serial and preserved
+path and pad to the recursive call. Apply ForwardSeries.succ to the
+turn, link and recursive witness. Column saving retains this very
+launch and chain. The prefix induction adjoins that column at index i
+and ends at width d j. Setup and swap frame the resulting line and
+the descending induction prepends this row to the recursive log.
+The costs are identical since each strengthening records a property
+of an existing transition without adding a transition. In particular
+no equality of endpoints from unrelated existential runs is assumed.
