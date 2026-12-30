@@ -2437,6 +2437,7 @@ globs = [
   "HT3LaunchStopStack",
   "HT3LaunchStopState",
   "HT3LaunchTable2752",
+  "HT3LaunchTallyFullState",
   "HT3LaunchTallyRetained",
   "HT3LaunchThird2752",
   "HT3LaunchThirdCall",
