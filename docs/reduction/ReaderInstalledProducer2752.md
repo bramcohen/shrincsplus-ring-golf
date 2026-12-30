@@ -456,3 +456,6 @@ w.fits and a last-writer proof obtained by sign_step and replyB
 on this single active node. Requiring visits at inactive or failing
 signs would be unnecessary. For the prior-sign consumer use
 trialWriterB directly with the same panel proof.
+
+ReaderInstalledOutput2752 derives the full returned-offer field
+predicate from the retained visit on the actual successfully issued key.
