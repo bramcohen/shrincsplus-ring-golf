@@ -304,3 +304,7 @@ event on the resulting Population.
 ReaderMeasureRows2752.Space.Rows uses one copy fibre at the reference
 column for each exterior. location gives both projections of each
 cell and row_sum proves the total for any rational statistic.
+
+ReaderMeasureMean2752.Space.mean gives the exact gridMean identity.
+Common.cell_layer, cell_key and cell_destination give the actual
+gate and gridDestP equations on this uniform population.
