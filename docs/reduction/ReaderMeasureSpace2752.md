@@ -884,3 +884,7 @@ raw table at the genuine indexed requests.
 
 ReaderMeasureMatch2752.Factory.placement and Factory.kept
 discharge both matching obligations from the same snapshot.
+
+ReaderMeasureAccept2752 separates the reference chain key from
+the destination column. chain_send derives each unprotected
+chain match when the rebase fixes its moved address.
