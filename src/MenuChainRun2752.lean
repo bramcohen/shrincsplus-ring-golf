@@ -276,8 +276,14 @@ theorem piece (q : Hash) (h : Ready s hdr base d nonce dest) :
   obtain ⟨t, path, done⟩ := run (im := im) q h
   exact ⟨t, _, ⟨259,path.fixed⟩, done⟩
 
+theorem exact (q : Hash) (h : Ready s hdr base d nonce dest) :
+    ∃ t pair, MenuRun im q s t 8 ∧ Done s t hdr dest pair := by
+  obtain ⟨t, path, done⟩ := run (im := im) q h
+  exact ⟨t, _, path.run, done⟩
+
 #print axioms run
 #print axioms piece
+#print axioms exact
 
 end
 

@@ -166,8 +166,9 @@ theorem front_on {im : Image} [MenuCode im] (hc : CodeAt im p OwnerTip.code)
 
 theorem front (q : Hash) (e : Entry s p f a n) :
     ∃ u v, MenuMiss.Path q s u (halves s f a n) ∧ u.pc = 0x6f60 ∧ MenuMiss.Path q u v 1 ∧
-      Back q s u v p f a n :=
-  front_on e.site.code_at e.site.even q e.on
+      Back q s u v p f a n := by
+  obtain ⟨u,v,head,pc,tail,back⟩ := front_on e.site.code_at e.site.even q e.on
+  exact ⟨u,v,head.piece,pc,tail.piece,back⟩
 
 #print axioms front_on
 #print axioms front

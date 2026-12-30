@@ -339,25 +339,30 @@ theorem index (hp : s.pc = pc (10+26*j)) (r : Live o i k hdr s) (hj : j < 2)
 variable {q : Hash}
 
 def Chains (im : Image) (q : Hash) := ∀ {s hdr base d n dst}, MenuChain.Ready s hdr base d n dst →
-  ∃ t pair, PaidSign.Piece im q (Eq t) s 8 ∧ MenuChain.Done s t hdr dst pair
+  ∃ t pair, MenuRun im q s t 8 ∧ MenuChain.Done s t hdr dst pair
 
-def PathOn (im : Image) (q : Hash) (s t : MachineState) (b : Nat) := PaidSign.Piece im q (Eq t) s b
+/-- An exact menu path on any image holding the menu. -/
+def PathOn (im : Image) (q : Hash) (s t : MachineState) (b : Nat) := MenuRun im q s t b
 
-abbrev Path (q : Hash) (s t : MachineState) (b : Nat) := PathOn image q s t b
+/-- The signer's paid path, as before. -/
+def Path (q : Hash) (s t : MachineState) (b : Nat) := PaidSign.Piece image q (Eq t) s b
 
 theorem PathOn.steps {a b : Nat} (p : Steps im s a b t) : PathOn im q s t 0 :=
-  ⟨_,.steps p (.next rfl)⟩
+  MenuRun.steps p MenuRun.refl
 
 theorem PathOn.trans {a b : Nat} (p : PathOn im q s t a) (g : PathOn im q t u b) :
-    PathOn im q s u (a+b) := by
+    PathOn im q s u (a+b) := MenuRun.trans p g
+
+theorem PathOn.piece {b : Nat} (p : PathOn im q s t b) : PaidSign.Piece im q (Eq t) s b :=
+  MenuRun.piece p
+
+theorem Path.steps {a b : Nat} (p : Steps image s a b t) : Path q s t 0 :=
+  ⟨_,.steps p (.next rfl)⟩
+
+theorem Path.trans {a b : Nat} (p : Path q s t a) (g : Path q t u b) : Path q s u (a+b) := by
   refine PaidSign.Piece.bind p ?_
   rintro _ rfl
   exact g
-
-theorem Path.steps {a b : Nat} (p : Steps image s a b t) : Path q s t 0 := PathOn.steps p
-
-theorem Path.trans {a b : Nat} (p : Path q s t a) (g : Path q t u b) : Path q s u (a+b) :=
-  PathOn.trans p g
 
 theorem Cell.span (c : Cell o i x) : MenuChain.Span x 64 ∧ 0x2060 ≤ x.toNat := by
   obtain ⟨ho,al,lo,hi,_⟩ := c
@@ -701,10 +706,8 @@ theorem piece (chains : Chains im q) (r : Input o i k s) (hp : s.pc = 0x6e30)
     (hn : ∀ j < 2, nonce s k j < 5) (hd : ∀ j < 2, degree s j ≤ 7) :
     PaidSign.Piece im q (Filled o i k s) s 24 := by
   obtain ⟨t,b,h,path,out⟩ := fill chains r hp key hn hd
-  have run : PaidSign.Piece im q (Filled o i k s) s (b+0) := by
-    refine PaidSign.Piece.bind path ?_
-    rintro _ rfl
-    exact ⟨0,.next out⟩
+  have run : PaidSign.Piece im q (Filled o i k s) s (b+0) :=
+    MenuRun.bind path ⟨0,.next out⟩
   obtain ⟨_,fixed⟩ := run
   exact ⟨_,fixed.weaken (by omega) le_rfl⟩
 

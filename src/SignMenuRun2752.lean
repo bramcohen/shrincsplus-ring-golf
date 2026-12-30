@@ -116,11 +116,11 @@ private theorem miss (q : Hash) (pc : t.pc = 0x6e30) (v : Valid g)
       c.src,c.len,c.dst,c.base.trans (ownerBase g),c.side,x.trans (selected v hi s)⟩
   have key : t.getReg .x8 = MenuMiss.w k := y.trans (MenuMiss.byte _)
   have bt := (write_stable v hi w).bounds v b
-  have chains : MenuMiss.Chains im q := fun h => MenuChain.piece q h
-  obtain ⟨u,n,choice,⟨o,path⟩,done⟩ :=
+  have chains : MenuMiss.Chains im q := fun h => MenuChain.exact q h
+  obtain ⟨u,n,choice,path,done⟩ :=
     MenuMiss.fill chains r pc key (bt.nonce k hk) bt.degree
   obtain ⟨side,reg⟩ := returned c done
-  exact ⟨u,⟨o,path.weaken (by omega) le_rfl⟩,done.pc,side,done.precise,reg⟩
+  exact ⟨u,MenuRun.weaken path (by omega),done.pc,side,done.precise,reg⟩
 
 private structure Advanced (g : Args) (i : Nat) (s t : MachineState) : Prop where
   pc : t.pc = if i = 0 then 0x6e00 else 0x6f60
@@ -305,7 +305,7 @@ theorem call_walk (q : Hash) (pc : s.pc = 0x6da8) (p : Ports s)
   have call : PathOn im q a (writeHash a (q (hashInput a))) 1 := by
     have one : (hashInput a).blocks = 1 := by rw [op.input]; rfl
     rw [← one,← Nat.add_zero (hashInput a).blocks]
-    exact ⟨0,.hash op.op op.mode op.valid (.next rfl)⟩
+    exact MenuRun.hash op.op op.mode op.valid MenuRun.refl
   obtain ⟨t,et,out,r27⟩ := Cached.answer_walk (im := im) pa v ca (q (hashInput a))
   refine ⟨u,t,head,ready.pc,((PathOn.steps ea).trans call).trans (.steps et),
     combine v ready fa xa.x26 out,?_,r27.trans (xa.x27.trans ready.walk.x27)⟩
@@ -326,9 +326,7 @@ theorem priced (q : Hash) (pc : s.pc = 0x6da8) (p : Ports s)
     PaidSign.Piece im q (Returned (Cached.args s) s) s (price (Cached.args s) s) := by
   obtain ⟨u,t,head,_,tail,out,_⟩ := call (im := im) q pc p v bounds
   have piece : PaidSign.Piece im q (Returned (Cached.args s) s) s (price (Cached.args s) s + 0) := by
-    refine PaidSign.Piece.bind (head.trans tail) ?_
-    rintro _ rfl
-    exact ⟨0,.next out⟩
+    exact MenuRun.bind (head.trans tail) ⟨0,.next out⟩
   exact piece
 
 theorem price_cases (g : Args) (s : MachineState) :

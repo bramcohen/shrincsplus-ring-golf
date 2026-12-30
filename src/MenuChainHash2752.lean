@@ -123,6 +123,15 @@ theorem Path.fixed (path : Path im q s n b c t) : FixedSegment im q (Eq t) s b c
     rintro _ rfl
     exact right
 
+/-- The chain path is exact: it reaches its end state. -/
+theorem Path.run (path : Path im q s n b c t) : MenuRun im q s t b := by
+  induction path with
+  | steps run => exact .steps run .refl
+  | request op mode valid one =>
+    have r := MenuRun.hash (q := q) op mode valid (MenuRun.refl (im := im))
+    rwa [one] at r
+  | trans _ _ left right => exact left.trans right
+
 theorem Path.cost {i j k : Nat} (path : Path im q s n b c t)
     (a : n = i) (r : b = j) (z : c = k) : Path im q s i j k t := by
   rwa [← a, ← r, ← z]
