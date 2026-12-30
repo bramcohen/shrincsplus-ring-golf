@@ -2161,3 +2161,24 @@ step, including transposed cuts. The two pilots are Early0 and Late1.
 Pilots Early0 and Late1 agree at all 88 prefix comparisons using integer arithmetic. The original public statements are unchanged. The modules occupy 25,140 bytes in place of 137,491. All 32 theorem reports pending.
 
 All 252 section answers, 232 prefix sums and 28 step literals were read in order. Every prefix matched the sum of sections and all step values matched the named late theorems. Full tree twice identical, manifest SHA256 `84cdff85725cdf383c83a1f059930173894dffe930f3115bc193d2684a03464b` in order Early0 Late1 Late0 Late2 Late3 Saved. Change Stripe to Totals in the LateN, Saved and Early0 imports only, including internal imports. Probes retain their old dependencies for isolation. All six save 255,670 of 324,593 bytes. Eighty further reports pending.
+
+## Alias29 cost vectors
+
+Compress the input vectors only. Keep the noncomputable checker
+and all lev, root and fee statements and proofs unchanged.
+Use x and y for the most recent and preceding prices, initially
+both S = 2^64. For the next price v define d = (v + y) − 2x
+in integers. Encode 2d if d is nonnegative and −2d−1 otherwise.
+Store each group of eight encoded values at their maximum bit
+length, preceded by that length as a seven-bit field. Check the
+length is below 128. The last group may be short.
+
+The remainder modulo 128 recovers the width. Taking the low w
+bits then shifting right by w recovers each encoded value, even
+for w=0. At even code e recover v as 2x+e/2−y. At odd e use
+2x−(e/2+1)−y. Neither natural subtraction truncates a valid value
+since the expression is v≥0 and y≥0. Update (x,y) to (v,x).
+Induction on the remaining length proves list equality, which
+also preserves full and every level check. Use eval% for the
+reconstructed list only. Check the whole vector lists independently
+in the two largest modules, 3 and 7.
