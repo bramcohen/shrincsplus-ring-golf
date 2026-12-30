@@ -818,3 +818,30 @@ it, so timing is required before choosing it as the default.
 [SourcePrefixColumns2752](../../src/SourcePrefixColumns2752.lean) proves preservation of every column price for one guarded prefix group. A small standalone model checked swap, fixed and align with a scalar digit oracle.
 
 [SourcePrefixRadix2752](../../src/SourcePrefixRadix2752.lean) extends the guarded pooling result to arbitrary batches and appends fresh inputs, independent of hash collisions.
+
+The optional --profile flag of [SourceRowContent2752.py](scripts/SourceRowContent2752.py)
+reports regular candidate slots, pooled candidate slots and input states.
+The second list counts individual digit bits, individual input word bits,
+pooled digit bits with and without removing common factors (raw first),
+then pooled input word bits in the same order. Use the bit length of
+the coefficient sum per block and reserve 1+(q+1)(q-k-x) positions
+for each input word. These are capacity estimates, not measured memory.
+Concatenating stdout for loads 6 then 9, each with --profile and default
+width 16, gives SHA256
+`cdbe0e3021d1d680a08396f273720e6eb31499e3407033a560004cd41ee28c93`.
+At load 9 block 6, candidate slots fall from 579378 to 63692 but
+input capacities rise from 16830488 to 2059104578 bits (882298142
+after removing common factors). Keep this route optional.
+
+### Dynamic bit positions for individual blocks
+
+For a single state take d = log2(blockMass w u b q 1 1) + 1.
+By Nat.lt_log2_self the total coefficient mass is strictly below
+2^d. Apply packed_digit to the same block polynomial as above.
+Rewriting (2^d)^r as 2^(d*r) converts division into a right shift
+by d*r. Reducing modulo 2^d gives exactly incoming u b q w r by
+block_coeff, for every r. Replace just this vector in regularColumns.
+Function extensionality gives equality of lists, so all subsequent
+folds and sorting are unchanged. Unlike the pooled version the width
+does not depend on the incoming weight. This also works without an
+upper limit on q or any tag premise.

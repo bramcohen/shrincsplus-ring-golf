@@ -10,13 +10,62 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from RetainForward2752 import deck, digits, kind, refined, scale, streams, terms, young
 
 
+def mass(u, b, n, y, z, ty, tz):
+    """Evaluate the block at E = L = 1."""
+    den, num = scale(u, b)
+    early = late = 1
+
+    def factor(age, tag, c):
+        if tag == 3 and c == 2:
+            c = 1
+        if age == 2:
+            a, h = (2 * c if c == 4 else 0), 2 * c
+        else:
+            a, h = 2 * c, 2
+        return 1 + a * (den // 4096) * early + h * (den // 4096) * late
+
+    result = (1 + num * (early + late)) ** (n - y - z)
+    for age, tag, size in ((2, ty, y), (3, tz, z)):
+        erased = 2 if tag == 3 else tag
+        count = min(erased, size)
+        bonus = int(erased == 2)
+        assert bonus <= count
+        result *= factor(age, tag, 1) ** (size - count)
+        result *= factor(age, tag, 2) ** (count - bonus)
+        result *= factor(age, tag, 4) ** bonus
+    return result
+
+
+def measure(table, u, b, q):
+    buckets = defaultdict(list)
+    for (i, k, x, y, z, tx, ty, tz), m in table.items():
+        buckets[i, k, x, y, tx, ty].append((z, tz, m))
+    totals = [0] * 6
+    counts = [0] * 3
+    for (_, k, x, y, _, ty), zs in buckets.items():
+        n = q - k - x
+        slots = (n + 1) * (n + 2) // 2
+        counts[0] += slots * len(zs)
+        counts[1] += slots
+        scales = [mass(u, b, n, y, z, ty, tz) for z, tz, _ in zs]
+        g = gcd(*(w for _, _, w in zs)) or 1
+        for j, d in enumerate((1, g)):
+            bits = sum(v * (w // d) for v, (_, _, w) in zip(scales, zs)).bit_length()
+            totals[2+j] += slots * bits
+            totals[4+j] += bits * len(zs) * (1 + (q + 1) * n)
+        totals[0] += slots * sum(v.bit_length() for v in scales)
+        totals[1] += sum(v.bit_length() for v in scales) * (1 + (q + 1) * n)
+        counts[2] += len(zs)
+    print(q, u, b, counts, totals, flush=True)
+
+
 def calls(n, largest):
     if largest <= 2**590:
         return 1
     return 2 if largest < 2**1180 else n + 1
 
 
-def trial(q, u):
+def trial(q, u, profile=False):
     table = {}
     a = 1
     original = reduced = 0
@@ -31,6 +80,8 @@ def trial(q, u):
                 key = k, x, tx, rem, ty if rem else 0, e + l, inc, seen
                 groups[key][e] += d * mass
 
+        if profile:
+            measure(table, u, b, q)
         for (inc, k, x, y, z, tx, ty, tz), mass in table.items():
             word = refined(u, b, q - k - x, y, z, ty, tz, q)
             scatter(k, x, y, tx, ty, word, 16 * q, mass, inc, 1)
@@ -62,5 +113,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("load", type=int, choices=range(6, 29))
     parser.add_argument("--width", type=int, choices=(16, 32, 64), default=16)
+    parser.add_argument("--profile", action="store_true")
     args = parser.parse_args()
-    trial(args.load, args.width)
+    trial(args.load, args.width, args.profile)
