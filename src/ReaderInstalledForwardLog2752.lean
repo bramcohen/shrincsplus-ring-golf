@@ -36,7 +36,7 @@ inductive ForwardLine (h : Hash) (d j n : ℕ) (s : MachineState) : ℕ → Mach
 
 structure ForwardRowWay (h : Hash) (d j : ℕ) (s t : MachineState) : Prop where
   frame : Frame s t
-  turn : ∃ a e, a.mem = s.mem ∧ Tags j s a ∧ t.mem = e.mem ∧
+  turn : ∃ a e, a.mem = s.mem ∧ LogCharge.Tags j s a ∧ t.mem = e.mem ∧
     ForwardLine h d j (degree s j) a (width d j) e ∧ (RowInput d j s → RowResult s t j)
 
 inductive ForwardDescentLog (h : Hash) (d : ℕ) : ℕ → MachineState → MachineState → Prop
