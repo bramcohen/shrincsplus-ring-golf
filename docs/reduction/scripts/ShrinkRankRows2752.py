@@ -20,8 +20,8 @@ out.mkdir(parents=True,exist_ok=True)
 base=bases(source)
 assert len(base)==16 and all(len(v)==315 for v in base)
 for i in sys.argv[3:]:
- old='Uniform2754RimArithmeticReducedStripe'+i
- new='Uniform2754RimArithmeticReducedPacked'+i
+ old='Uniform2754RimArithmeticReduced'+(i if i.startswith('Bank') else 'Stripe'+i)
+ new='Uniform2754RimArithmeticReduced'+('Rank'+i[4:] if i.startswith('Bank') else 'Packed'+i)
  raw=(source/(old+'.lean')).read_bytes()
  names=[]
  def rebuild(m):
@@ -29,12 +29,12 @@ for i in sys.argv[3:]:
   assert ast.literal_eval(l)==values(base,int(p),int(n))
   names.append(name)
   return f'def {name} : Record := ⟨frontPattern {p}, {n}, eval% rankRows (quickRanks (frontPattern {p})) {n}⟩'
- text=re.sub(r'def (rStripe\d+) : Record := ⟨frontPattern (\d+), (\d+), (\[.*\])⟩',rebuild,raw.decode())
- assert len(names)==text.count('def bStripe')>0
+ text=re.sub(r'def (r(?:Stripe|Bank)\d+) : Record := ⟨frontPattern (\d+), (\d+), (\[.*\])⟩',rebuild,raw.decode())
+ assert len(names)==text.count('def bBank' if i.startswith('Bank') else 'def bStripe')>0
  text=text.replace('import Uniform2754RimArithmeticReducedCore','import ShrinkRankRows2752')
  (out/(new+'.lean')).write_text(text)
  print(i,hashlib.sha256(raw).hexdigest(),hashlib.sha256(text.encode()).hexdigest(),len(raw),len(text.encode()),len(names))
- if i in ('1','4'):
+ if i in ('1','4') or i.startswith('Bank'):
   ns=text.splitlines()[2].split()[1]
   audit='import '+old+'\n'+text.replace(ns,ns+'.Trial'+i)
   original=','.join(names)

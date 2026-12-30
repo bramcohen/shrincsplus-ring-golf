@@ -2631,3 +2631,10 @@ Induction on q then recovers the original word by adding the
 rest shifted by 160 at each step and shifting once more for digit
 zero. Keep the default zero branch. Compare both sets of 84 words
 and retain the three width tests and direct theorem for each.
+
+Bank0 through Bank3 → Rank0 through Rank3. All 288 records match independently. Saving 71,461 bytes after charging the shared code once to the earlier stripes. Output SHA256 in index order
+
+    850b665cefa968c6592619170c778495ffb530125c05a0aba5a0df85b8515e2c
+    318fa24d0700303341ccf0fa875242e61b7f08a1e19b36e064e4999f6ac898bd
+    6b799cc6473962ba82c10884f502287bfea2768dc0d5c5128b9fa2c3c2bd3632
+    365a43c65c44c842b70e16254eb76f4721af83b111f3c11d6ad5b4c5d759cfdc
