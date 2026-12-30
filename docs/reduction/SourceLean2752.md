@@ -1143,3 +1143,5 @@ correlations and both binomial transforms by two short sums per mask
 and one extraction across all masks.
 
 [SourceSleepIndex2752](../../src/SourceSleepIndex2752.lean) identifies the two-rate sleepy recurrence with a reverse-price coefficient at N−y.
+
+[SourceTariffIndex2752](../../src/SourceTariffIndex2752.lean) identifies the central coefficient with the complete pre-ceiling tariff sum using tariffNum_eq.

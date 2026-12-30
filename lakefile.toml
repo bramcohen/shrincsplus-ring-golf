@@ -5479,6 +5479,7 @@ globs = [
   "SourceSpanDigit2752",
   "SourceTailConstant2752",
   "SourceTargets2752",
+  "SourceTariffIndex2752",
   "SourceTerminal2752",
   "SourceThermal2752",
   "SourceThermalDigit2752",
