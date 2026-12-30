@@ -15,7 +15,7 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
 
-open Stores.Owner.LogRows (AtSave committed Tagged)
+open Stores.Owner.LogRows (committed Tagged)
 open Alias29.U2752.LogHeads.Append (pointer)
 variable {h : Height} {s t u v : MachineState} {A c : ℕ → ℕ} {j b n : ℕ}
   {q : Word} {a : BitVec 32} {L : Finset (Slot h)}

@@ -23,7 +23,7 @@ open TopSeek (word)
 
 variable {h : Height} {s t u v : MachineState} {j i k n : ℕ} {p : Place}
 
-open Stores.Owner.LogRows (AtSave committed committed_update)
+open Stores.Owner.LogRows (committed committed_update)
 variable {A c : ℕ → ℕ} {q : Word} {x : BitVec 32} {L : Finset (Slot h)}
   {b d : MachineState} {a : BitVec 256}
 
