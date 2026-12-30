@@ -798,3 +798,8 @@ Rewrite the two arrivals by the secret, message and hash equations.
 The returned-offer certificate is now the only search trace needed to
 relate a retained output to the installed numeric row. The table remains
 fixed before this proof, independently of which callbacks were reached.
+
+ReaderInstalledOrders2752 and ReaderInstalledPaid2752 transcribe §14
+through paidHit. The latter uses the actual paid scan with its bank and
+leaves only the physical retained-row comparison at that callback. Queue
+verification is pending.
