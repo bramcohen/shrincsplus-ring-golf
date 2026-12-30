@@ -1429,3 +1429,43 @@ batch and the resulting Boolean are unchanged.
 [SourceSliceDirect2752](../../src/SourceSliceDirect2752.lean) substitutes the smaller histogram evaluation in direct transitions, front prices and final prices, preserving batches exactly.
 
 [SourceSliceCertificate2752](../../src/SourceSliceCertificate2752.lean) uses the fixed powers in sliceCertificate for all direct checks alongside adaptiveWidths. The remaining premise of slice_sound is sliceCertificate = true.
+
+### The zero late-count maximizer on both terminal books
+
+Fix u,b,m,k,l,t,j. Put H = Fin k ⊕ (Fin l ⊕ Fin t). Give the first
+block status centered, the other two pending. Choose the latter
+two blocks. Give the last block the late flag D, others false.
+Here D is a Boolean parameter, independent of any release-layer
+realizability. The product of lines is powers with total l+t and
+late count t if D, zero otherwise, by factoring the three products.
+Use the continuation F(i) = 1 if i=j and 0 otherwise. For j≤k+l+t,
+unpack identifies its evaluation with the axis coefficient.
+
+The lineSum proof applies with arbitrary chosen and late flags
+(the step using gateEq and eligibility is not part of lineSum).
+It expresses that evaluation as a sum over the SAME runs r for both D.
+Each term is cut(D,r) times tariff(n,r) times the nonnegative
+History2754.coeff (coeffNN) times F at the live count. By the
+definition of gate, cut(true,r) ≤ cut(false,r). All unit fees
+are nonnegative. Thus the same comparison holds for the plain
+n=1 sum and n=0 sum. For the true split lane take the difference
+of n=2 and n=0 sums BEFORE comparing. The common multiplier is then
+(tariff(2,r)−tariff(0,r))/2, nonnegative by factorwise monotonicity.
+This proves both splitTag inequalities and the plain inequality with
+(l,t) replaced by (l+t,0) on the right. It does not infer monotonicity
+of a difference from separate monotonicity.
+
+For a listed catalogue with q=k+l+t≤28 and j≤q, Listed.exact
+identifies the signed numerator with unitScale times this rational
+coefficient. For split true use laneScale = 2·unitScale on both
+sides. Both scales are positive but need not coincide. For d>0,
+upwards(z,d,U)≤a iff z·U≤d·a for natural a. Indeed if z≤0 the
+answer is immediate, otherwise the left side is
+floor((zU+d−1)/d)≤a iff zU+d−1<d(a+1). Thus the rounded integer
+prices have the same ordering. Suppression of the true lane at j=q
+is identical for all t. Summing the two lane inequalities gives the
+front claim. Induction on peakNat now replaces both maxima by t=0.
+Use the installed certificates allRanks and HistU16B8N1.checked and
+fall back to the original peak outside q≤28 and j≤q. This removes
+the entire t loop and allows the two-line short packet throughout
+the front.
