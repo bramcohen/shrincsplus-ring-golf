@@ -1104,3 +1104,40 @@ into lastPrice for both branches of unionScore.
 [SourceLaneKernel2752](../../src/SourceLaneKernel2752.lean) proves the normalized hot kernel agrees on the supported triangle, directly using tariffNum at A−t−k.
 
 [SourceLaneUnion2752](../../src/SourceLaneUnion2752.lean) replaces both terminal price branches by the supported dot and proves equality on every input, with the original fallback elsewhere.
+
+### A single central coefficient for the entire Walk tariff
+
+Set N=D+a+L+on and assume z≤L. Write H=2048+8X, C₀=2048+X
+and S(n,f)=∑_{i≤n} f(i)X^i. Reverse each price column T(j,·)
+at N, giving R_j=S(N,i↦T(j,N−i)). The proposed natural polynomial is
+
+    F_v = ∑_{i≤a} descend(a,i) H^(a−i) S(D+i,B(v,i,·))
+    G_v = ∑_{j≤on} P(v,j) 2048^j H^(on−j) R_j
+    M   = C₀^(L−z) H^z ∑_{v<masks} F_v G_v.
+
+The coefficient of X^N in M is exactly Products.tariffNum at z.
+This handles arbitrary tickets, prices, masks and ledger, including
+any clipping in basePrice. The ceiling is applied only after the
+whole contraction.
+
+Proof. For y+n≤N, k≤n, the coefficient at N−y of
+C₀^(n−k) H^k R_j is sleepy(T j,n,k,y). Induct on n, generalizing
+k,y. At zero use the reversed coefficient. For k=0 peel one C₀.
+For k>0 peel one H. The constant part multiplies by 2048 and the X
+part contributes 1 or 8 at N−(y+1), exactly the two recursive terms.
+In the successor case y<N so no lower coefficient is lost.
+Distribute products through all finite sums. For fixed v,i,y,j the
+ticket monomial shifts the requested coefficient to N−y. Take
+n=L+(a−i)+(on−j), k=z+(a−i)+(on−j). Then n−k=L−z, k≤n and
+y+n≤N since y≤D+i. Apply the induction. The remaining scalars
+are precisely descend(a,i) B(v,i,y) P(v,j) 2048^j, so
+RetainTariffProof2752.tariffNum_eq finishes.
+
+For evaluation set b=log2(M(1))+1, U=2^b. Evaluate the displayed
+formula at U, shift right bN places, reduce modulo U. packed_digit
+gives the coefficient with no carry assumption beyond the chosen b.
+The factored callback has N=q and z=A−t−k≤b₀−p−D=L where b₀ is
+the lane budget, by i+j+A≤b₀. Here i,j denote the two cold indices.
+This replaces the intermediate sleep triangles, lifted front,
+correlations and both binomial transforms by two short sums per mask
+and one extraction across all masks.
