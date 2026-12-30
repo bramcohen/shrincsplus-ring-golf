@@ -34,7 +34,9 @@ theorem decodeColumn (s : Slot) (d : Fin 8) (ok : VariableSlot s)
     (sector : (if s.row = 0 then s.site % 2 else 2 + s.site % 4) = t.val)
     (step : 7 - s.degree = d.val) :
     Block.decode p s = some ⟨o,t,d⟩ := by
-  have small := owner.trans_lt o.isLt
+  have small : s.site / (if s.row = 0 then 2 else 4) < (width p).owners := by
+    rw [owner]
+    exact o.isLt
   unfold Block.decode
   rw [if_pos ok]
   dsimp only

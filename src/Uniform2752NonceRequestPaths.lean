@@ -45,8 +45,7 @@ theorem quarterMembers (h : 2 ≤ t.val) (i : Rank p t) (mem : yes.choose.2.2.pr
   apply trailMembers vis yes active i mem H 1 (siteIndex p (qs o t h)) (qs o t h).isLt
     (project (v (cell o h i))) (fun d _ => decodeQ o h d)
   intro d
-  rw [eq,labels,dif_neg (Nat.not_lt.mpr h)]
-  rfl
+  rw [eq,labels,dif_neg (Nat.not_lt.mpr h)] <;> rfl
 
 include vis act active eq cover in
 theorem rankMembers (i : Rank p t) (mem : yes.choose.2.2.present o t i) :
@@ -69,8 +68,7 @@ theorem rankMembers (i : Rank p t) (mem : yes.choose.2.2.present o t i) :
       apply trailMembers vis yes active i mem H 0 (halfSite (hs o t h)) fit
         (project (H (pairRead o H v h i))) (decodeH o h)
       intro d
-      rw [eq,labels,dif_pos h]
-      rfl
+      rw [eq,labels,dif_pos h] <;> rfl
   · rename_i no
     exact quarterMembers vis active yes eq cover (Nat.le_of_not_lt no) i mem
 
