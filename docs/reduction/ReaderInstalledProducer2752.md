@@ -1759,3 +1759,6 @@ r.o.small. All remaining equalities are direct by unfolding collect.
 In the bank case substitute q.answer before matching winningMark.
 This is the numeric projection step. Identification of placed records
 with the selected menu and upper records is a separate obligation.
+
+ReaderInstalledPieces2752 transcribes the partial numerical conversion,
+including the check on all 36 sibling values. Queue verification pending.
