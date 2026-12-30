@@ -531,3 +531,10 @@ the total bound to budgets on extendible unmatched prefixes.
 restricts the first quote to attainable dates.
 [HistoryExit](../../src/Uniform2752InteriorHistoryExit.lean)
 bounds the immediate exit by its single reserved unit.
+
+[HistoryOrder](../../src/Uniform2752InteriorHistoryOrder.lean)
+implements stable postponement by a numeric rank, preserving each
+label's order under the frame condition.
+[HistoryExclusions](../../src/Uniform2752InteriorHistoryExclusions.lean)
+gives earlier, later and extra exclusions, prefix invariance of
+named token images and the full-label impossibility test.
