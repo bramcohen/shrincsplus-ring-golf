@@ -300,3 +300,7 @@ the FF test to ordinary uniform row indices.
 ReaderMeasureInteger2752 clears the product of denominators once.
 integral gives every rational statistic and count_event every
 event on the resulting Population.
+
+ReaderMeasureRows2752.Space.Rows uses one copy fibre at the reference
+column for each exterior. location gives both projections of each
+cell and row_sum proves the total for any rational statistic.

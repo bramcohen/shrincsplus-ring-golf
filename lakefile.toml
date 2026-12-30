@@ -4217,6 +4217,7 @@ globs = [
   "ReaderMeasurePhysical2752",
   "ReaderMeasurePoint2752",
   "ReaderMeasureRep2752",
+  "ReaderMeasureRows2752",
   "ReaderMeasureSchedule2752",
   "ReaderMeasureSource2752",
   "ReaderMeasureSpace2752",
