@@ -108,3 +108,33 @@ The drop and add columns are changes to project imports, including
 replaced facades. Missing records suppress changes in affected
 closures. Roots that reach an incomplete record cannot give a full
 inventory. Reject any such incomplete report as a closure estimate.
+
+## Static route estimate without build artifacts
+
+For planning before a complete queue manifest exists, use a second
+observation model. Read tracked text at a pinned revision, restricted
+to the library globs in lakefile.toml. Follow the import header lines
+from the supplied roots. Strip comments (including nested comments)
+and strings. Match the final component of each declaration against
+identifier components in the consumer body, restricted to its old
+ancestors. Retain all possible owners in a collision, including for
+field notation. This intentionally overcounts common short names.
+Treat anonymous instances, global attributes, syntax and opaque
+inputs as risks. Pin their carriers rather than delete a path on
+negative lexical evidence alone. Preserve unavailable project leaves
+at the boundary and show which closures reach them. This is a text
+estimate, not a check of whether a Lean import is valid.
+
+Apply the same frontier proof to these observed owners. Weight known
+modules by UTF-8 source bytes and opaque leaves by recorded bytes
+where available. For each module m use the number of distinct route
+modules whose original closure strictly contains m as a reload proxy.
+Compute those reverse sets from roots towards dependencies by union
+of each parent's set and the parent singleton. A shared descendant
+counts once regardless of how many paths reach it. In particular the
+proxy for a root with no importers is zero. Rank standalone candidates
+by local removed bytes times this count. Also report the simultaneous
+ranking. These proxy scores are for prioritization and are not
+additive predictions of whole-route savings. A descendant may still
+load an object through another branch. Keep snapshots separate since
+the same module name can denote different source on the two branches.
