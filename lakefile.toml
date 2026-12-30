@@ -4673,6 +4673,7 @@ globs = [
   "ShrincsGolfCandidate.Bgs4.Security.WaveD.WaveDKernel",
   "ShrinkCarry2752",
   "ShrinkDepot2752",
+  "ShrinkEarlyReuse2752",
   "ShrinkExactRows2752",
   "ShrinkGuardAt2752",
   "ShrinkGuardDot2752",

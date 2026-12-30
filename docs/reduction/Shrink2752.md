@@ -818,3 +818,5 @@ the function equality once at the root to deliver the same q1.
 At later depths use the corresponding A2 or A3 after the preceding
 stage has been certified. The generic argument does not assume
 that any particular lookup is a hit.
+
+[ShrinkEarlyReuse2752](../../src/ShrinkEarlyReuse2752.lean) transports the filtered old read on depths one to three. The standalone filtered_eq check used propext and Quot.sound.
