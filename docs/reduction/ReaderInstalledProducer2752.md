@@ -266,3 +266,78 @@ This packages exactly the facts consumed at the old source visit.
 
 ReaderInstalledSource2752 constructs the recordAt function and proves
 attachedExpanded on every usable column after the full refill.
+
+## Read the zeros from the destination
+
+Work with Attached d S h sk G. Require that D contains every
+deepQuery c and every tag-3 message query. These are the extra
+blocks of SignLogInstalledGridSource2752. Write
+
+    seedCell (sk : SecretKey) (l : Loc) : DCell :=
+      (l, ⟨sk.toNat / 2^128, by have := sk.isLt; omega⟩, 0)
+
+For any Δ the decoder satisfies
+
+    theorem decode (Δ : Deep CappedWriter.size Empty) (c : DCell)
+        (ok : kind Δ c.1 ≠ .out) : deepAt Δ (deepQuery c) = some c
+
+The natural value of the encoded word is cellVal c by the packet
+bound. The decoder has c as a witness. Any choice has the same packet.
+Bottom.packet_indices_eq recovers all location indices. After these
+are identified, equality of y + 2^129 x follows by cancellation.
+Both y fields are below 2^129, so both operands agree. For a seed
+location its row and degree are 45 and 35 by kind. Therefore
+
+    theorem seed_gen (sk : SecretKey) (l : Loc) (seed : form l = .seed) :
+        Gen sk (deepQuery (seedCell sk l))
+
+Byte 231 excludes Salt and Coef. Bottom follows from the recovered
+indices. Division of the packet by 2^383 yields the high half of sk,
+since the second operand is zero and the lower header lies below it.
+
+Let H be a destination hash agreeing with G.T outside
+freeP G.fams G.Δ G.sk on D. Then
+
+    theorem readSeed (l : Loc) (seed : form l = .seed) :
+        H (deepQuery (seedCell sk l)) = S l
+    theorem readDeep (l : Loc) (ok : form l ≠ .out) (ns : form l ≠ .seed) :
+        H (packet (U S h) l) = h (packet (U S h) l)
+
+The first follows by Gen, decode and Attached.seeds. For the second,
+decode with operands gen. Neither FreeDeep alternative holds.
+GateDisj excludes FreeGate. Use Prescribed at G and reduce reply
+to the ordinary word. The same off-free comparison at a message
+query gives H q = h q. Byte 3 excludes deep and both recorded and
+upper cells by recorded_low and upper_low. Apply gate_none_low
+and low_bg. Equality on all these messages transports tickets by
+extensionality, and then available by rewriting the dependent type.
+
+For OnDraw w B ω i j the off-free comparison with H = w.h holds
+on D by the definition of lastTable. Rewrite layer and key by hd
+and hk. At an address outside freeP the adaptive schedule cannot
+have chosen that address by its inN field, so dest_same applies.
+
+For f : DeepDomain D → BitVec 256 let deepHash f read f at each
+query in this subtype and zero elsewhere. Define
+
+    compute (secret : C → SecretKey) (p : P) (b : C)
+        (f : DeepDomain D → BitVec 256) : Zeros p
+
+by evaluating U with hash deepHash f and seed reply at l equal to
+deepHash f (deepQuery (seedCell (secret b) l)), and reading the two
+children at each site through locator. This uses only the retained
+secret and deep replies. For secret b = sk and a table t with
+extend D ∅ t = H, deepHash from its restriction agrees with H on
+every encoded deep packet. Use labels_eq for the nonseed reads,
+then apply the same induction with h fixed and seed arrays equal
+on seed locations by readSeed. Thus
+
+    deepAtPlace p (compute secret p) b t = siteZeros G locator p.
+
+At an old visit on this draw, transport the suffix across w.N = N
+and rewrite the service and event using OnDraw and hd. The quarter
+shape, disjointness and layout follow by Attached. Use the displayed
+equality at the source witness for zeros. For hidden apply §1 to
+each i < stop ≤ j using the old First j p and transported release
+function with w.P = d.point. This gives QuarterGate on the old row.
+No usability is required of the target.
