@@ -71,3 +71,40 @@ output is the very same pack by the final writer, encoding
 and profile lemmas. Rewrite the given parse along this equality.
 These proofs use one option split and two applications of
 raw_exact, independently of the 22,016-bit buffer width.
+
+## Installed image and the public key
+
+Use the capped image on bramcohen/w8-cap-active, files
+SignLogCode2752.lean and SignLogCapInstalled2752.lean.
+The checked installation supplies the six resume windows.
+Use Keygen.Local.run with the same submission, key and hash.
+This costs one root case split and one option-map reduction,
+with no new evaluation of the tree. The default key packets
+on a failed tree are important. A successful keygen result
+does not imply that the top search found a pair.
+
+Split on the result of the full root search. On none require
+a reached zero return at 0x1010. Take the empty tree relation.
+Boot follows by its left disjunct, and a paid visit would
+need a proof of false. On some p, the keygen path yields the
+public key obtained by hashing the narrowed pair p, by
+injectivity of some. Use a single returned tree and mark p
+as the relation. Supply the Ready fact at startup for that
+tree and require return paths only on that tree, at this
+concrete key. Rewrite the key using the keygen equality,
+instantiate the relation by conjunction of two equalities,
+and substitute in the reached-entry obligation. This supplies
+Starts Visits, hence the issue statement by installed.
+
+Startup returns exactly the state component of selfRunUntil
+at 0x1238. For a supplied BootFrame before the 33-step resume
+and the associated boot span, use the ordered-pair size lemma
+for both quotient bounds. The frame gives the two zero
+counters, stack pointer, bitmap, empty log, tables, paths and
+tokens. The span gives the zero pad. Transfer these along
+boot_before_scan and apply boot_front. Project its first
+conclusion and unfold startup by the bind and pure laws. No
+new execution is needed. This preserves the identity of the
+returned tree even when different trees would yield the same
+mark. The paid progress fact used for a failure bound does
+not give the successful output buffer or verification suffix.
