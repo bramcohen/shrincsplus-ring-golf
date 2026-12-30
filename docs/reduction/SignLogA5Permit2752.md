@@ -49,3 +49,30 @@ choose the actual queryTrace as its own witness and use Clean for its
 membership premise. Pure result wrappers add no calls by calls_bind
 and calls_pure. This does not supply the local packet classifications,
 the installed step witnesses, or the comparison to the retry run.
+
+## Recovering the list from a step bound
+
+The sheet asks for one TracePrefix per path. With SignLogCanonCalls2752
+on the pinned traversal revision, the following equivalent form avoids
+threading lists through loops. Fix h, C, a, s, t, e as in good.
+
+```lean
+theorem goodIff :
+    good h C a s t e ↔
+      Prefix image h C s t e ∧ Canon.Good image C h (permitted a) s e
+
+theorem goodOfBound {b : ℕ} (path : Prefix image h C s t e) (room : e ≤ b)
+    (allowed : Canon.Good image C h (permitted a) s b) :
+    good h C a s t e
+```
+
+Write L and E for Canon.L and Canon.E at image, C and h. At residual
+fuel zero the trace equality forces zs = L s e because the suffix
+is pure. Conversely Prefix at zero implies E s e = t by projecting
+the state. Canon.calls_split e s k now gives TracePrefix with L s e
+after commuting k+e. Thus check permissions on the canonical list
+alone. If permissions hold to b ≥ e, take the first projection of
+Canon.good_of_split at e + (b-e). No bound on calls beyond b or
+hypothesis about endpoint t is needed. In the reverse direction
+permissions up to e alone cannot certify a longer run unless its
+suffix is also controlled. This is why goodFinish retains Endpoint.
