@@ -496,3 +496,5 @@ This removes the recursive enumeration of whole histories, though
 ticket and menu evaluation still requires separate sharing.
 
 [SourceScatter2752](../../src/SourceScatter2752.lean) expands one direct scan into weighted successor batches and proves valuation equals the natural continuation.
+
+[SourceBatch2752](../../src/SourceBatch2752.lean) replaces all recursive prefix histories with a single sparse batch per width and load shared across all four positions.
