@@ -945,3 +945,8 @@ and MenuRows for rs at the chosen rebuild function. Apply recorded to
 MenuRows and combine with the first conclusion by runGrid. The two
 uses of the inverse member therefore agree even when the queried ticket
 and the trial depend on earlier signature replies.
+
+ReaderInstalledLookupGrid2752 transcribes routeRows, ofLookup and
+lookupGrid. Queue verification is pending. The proof still needs the
+per-member lookup with its projected value agreement, as well as the
+physical order, menu, scan, coverage and destination hypotheses.
