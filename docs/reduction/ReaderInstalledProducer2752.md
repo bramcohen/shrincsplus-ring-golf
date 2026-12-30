@@ -1784,3 +1784,6 @@ each projected row with the projected tail. Finally drop the seed proof
 and reuse the same metadata, descent endpoints, last output and kept
 copy, projecting only the descent. All four maps preserve the endpoints,
 so the ordinary row proof can use the very same front as the marks.
+
+Transcribed all four projections in ReaderInstalledErase2752. Queue
+verification pending.
