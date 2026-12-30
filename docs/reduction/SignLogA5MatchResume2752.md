@@ -1,13 +1,12 @@
 # Actual resume at word 18 after a deep match
 
-Keep the port witness from insert_sharp's Inserted.receipt alongside
-Stored. Stored alone does not control x10, x11 and x12. In a
-Stored successor, setting x10 to zero preserves every field since
-it is in changed, yet destroys Ports.src. The receipt has Ports
-at the restored state. Transport all five registers through Agree,
-which excludes only x1 and x9. The same agreement gives the actual
-PC. The base, root and pass follow from Stored.regs and the active
-hit. Together with WriteAt.update these facts give Active after
+Stored.regs excludes only x1, TopHash.clobber and x26 from its
+preservation guarantee. TopHash.clobber lists x8, x9 and x13
+through x19. Thus x5, x10, x11, x12 and x27 all survive and
+give the five Ports fields from the active hit. The PC follows
+from the agreement with the restored state. The base, root
+and pass also follow from Stored.regs and the active hit.
+Together with WriteAt.update these facts give Active after
 bumping c j by one. Update.first and Update.field 8 transfer Spacing.
 
 Keep the suspended row in the supplying frame. Its packed STEP
