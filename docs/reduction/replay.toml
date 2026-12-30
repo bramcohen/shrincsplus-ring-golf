@@ -1894,3 +1894,12 @@ note = "RetainForward2752.md"
 args = ["6", "192"]
 line_count = 22
 sha256 = "2ee112af688e1f2cfe4af27ea4a4ae7882eb4c501fe4fd83e4db6b1622a8b2ed"
+
+[RetainFrontBridge2752]
+note = "RetainFrontBridge2752.md"
+lines = ["80 height checks, 1576 first-slot positions with positive credit", "distinct pairs 14"]
+
+[RetainWarmLink2752]
+note = "RetainWarmLink2752.md"
+lines = ["118 positive fields, 43122 literal width positions, 64 suffixes, 16 rear masks"]
+
