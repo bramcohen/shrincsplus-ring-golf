@@ -606,3 +606,9 @@ the if, or can be dropped in the probe since both branches are now
 definitionally the same. At 8 and 10 retain the old conversion from
 9. The bridge statement for each profile is Verified at the original
 parameters, which suffices for stageLe on the original domain.
+
+The two [B9](../../src/Uniform2754PairedLowProfile28B9OKClosed2752.lean)
+and [B7](../../src/Uniform2754PairedLowProfile28B7OKClosed2752.lean)
+probes use ClosedProfile namespaces to coexist with the original
+profiles. They test all four Verified statements and the conversions
+to the remaining b values with the original high comparisons.
