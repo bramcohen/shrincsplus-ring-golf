@@ -1,0 +1,139 @@
+# Keeping the paid search at 2,752
+
+## Approach
+
+Work at the quantifiers of `Trial.Prepared` in
+`bramcohen/astra-w18-r9a`, src/ReaderWriterActive2752.lean.
+Use one actual paid execution up to its first failed caller or its
+selected offer. Save the prefixes before projecting to the public
+signing result. This supplies a physical record for comparison and for
+the field proof, even if the scan never returns to the same place.
+
+## Estimate
+
+The physical split is exact conditional on the search transitions.
+There are three lower requests, at most three successful handoffs and
+at most one owner entry per payment. At the owner, the number of
+iterations is at most the remaining number of instructions on the
+given successful trace. A seek consumes at least one. A callback
+consumes a nonnegative number. Thus even a zero-length callback
+cannot prevent termination. No numerical error term is needed.
+
+Two qualifications matter. First, a successful final halt can follow
+a failed payment, so the cut-free premise of `layer_ok` is unavailable.
+Second, a physical zero alone gives no equation for a restricted model
+run. That part needs the comparison on the very search just retained.
+A constant false retained set would also lose the kept implication.
+
+## Proof
+
+Fix the key, message, hash, boot tree, mark and successful halt T.
+Use the real answer at absolute i and the panel line as salt. Use
+`planOfRetained` from `bramcohen/astra-w17-r9a-owner`,
+src/R9aTraversal2752.lean, with its root and boot evidence. For an
+installed retained set K on physical places take its Boolean indicator.
+Alternatively it suffices for this message to take the image
+
+    {p | ∃ i < 2^25, pick mark (word i) = some p ∧
+                       kept (read P (word i).toFin).1}.
+
+Membership follows by giving i, its bound, the bare pick and the kept
+proof. The two place types need no identification. To use this image,
+the installation must give a successful picked witness at each such
+image point. Eliminate membership and apply that law at its witnessing
+index. This supplies the live premise of the plan. The message-cell
+equations at this plan are a separate installation dependency. If a
+larger installed K is used, the same argument needs image inclusion
+and the witness law on all of K.
+
+For each invocation in `Writer.Payments` keep the old scan state,
+history, selection and paid successor u. Compose the arrival from
+entry with the actual HASH at the scan and the given steps from reply
+to u. The suffix from u to T is given. Use `launch_arrive` from
+`bramcohen/opus-h1-s11`, src/SignLogCapIssueLaunch2752.lean. Keep the
+decoded entry, first request, table, salt equality and both arrivals.
+The request counters are 2^25-(i+1) and 26-(j+1). The guard j < 15
+does not change the second counter.
+
+At request s for layer l apply `Offers.request_steps` to that request,
+its counts and its `SearchAfter`. Keep all three inputs together with
+the returned report at t, preservation and output counts. Keep the
+span, whose path projects to an instruction prefix and a query prefix
+with the same endpoints and length. Projecting the instruction prefix
+gives arrival from s to t. Peel it from the given suffix by determinism
+and compose it with the prefix from u. Split the report tag.
+
+* Four gives a rejecting path by `lower_back` and `four_path`.
+  The arrival at T and `halt_post` make that impossible.
+* Zero gives `Back` by the same lower return lemma. Stop here, retaining
+  this entire record with every earlier successful record.
+* One gives actual steps and a handoff by `PathWindow.report`. Keep
+  the pair data, handoff, following checkpoint and steps. Transport
+  counts by `handoff_counts` and salt by preservation and
+  `SameSalt.lower`. Compose and peel the steps. Repeat at the following
+  request or pass the ring to the owner.
+
+The resulting alternatives have respectively zero, one or two
+successful handoffs followed by a zero, or all three followed by a
+ring. Adjacent records share a state variable. This rules out
+combining an operand from one invocation with a return from another.
+
+At the ring obtain the failure frame by `ring_frame`. Index a finite
+owner history by its first and current state. Start with the empty
+history. Extend by the actual positive seek and, for an offer, its
+callback prefix and result. Carry the seek invariant at a resume.
+Flatten the given arrival with `Ticks.of_path`. Induct strongly on
+the remaining ticks using `Positive.lt` for the seek and `Ticks.peel`
+for the callback. Keep the endpoint of each segment on the same
+suffix to T. For a caller exit use its owner row and frame.
+Four contradicts the halt as above. Zero gives `OwnerFrame.back`
+and the owner stage. On selection retain the offer at its actual
+salt, with its arrival from u and the history leading to it. Compose
+with the prefix from entry. This argument needs the physical seek,
+resume and selected-offer constructions before their projections.
+
+For comparison let B3, B2, B1 be the success bits of r3, r2, r1 in
+the target stages at this salt, word and place. The needed local
+comparisons are the following.
+
+| Physical record | Earlier bits true | Required model fact |
+| --- | --- | --- |
+| HT2 | none | B3 is true exactly on tag one |
+| HT1 | B3 | B2 is true exactly on tag one |
+| HT0 | B3, B2 | B1 is true exactly on tag one |
+| owner zero | B3, B2, B1 | r0 returns none |
+
+It suffices to prove these on the unmasked program at the startup
+state and use `Started.result` with `Reached` for the outcome.
+For a lower row the tag implications of `Retry.MatchReport` give
+the two directions once the input target and base run are identified.
+Use its chosen-target equation on the actual handoff for the next row.
+Induction through the saved ones gives precisely the earlier bits in
+the table. A zero contradicts tag one, hence the corresponding bit
+is false. Unfold `Stages.outcome` through those tests, or the final
+none, and use `compose_eval`. The result is the failed stage at this
+row. Pair it with `selectPhys_some` to obtain the plan's failure
+predicate. This proves the left payment disjunct without any premise
+about earlier misses.
+
+On selection the offer and arrival are unconditional. Only inside
+the retained implication apply the service field comparison for
+every compatible tail at the same offer. This supplies the right
+payment disjunct, including when the winning place is inactive.
+Together with the installed cells and the image argument this is
+the required preparation.
+
+## Lean cost and remaining inputs
+
+Split the development into single-row extraction, three-row composition,
+owner induction, stage evaluation and panel assembly. Use proposition
+records for prefixes and keep machine evaluation opaque. Each layer
+uses one already proved step theorem. Only the tick argument recurses.
+No enumeration of words, histories or places is needed. Check modules
+separately with the project resource limits.
+
+The physical searches, comparison of their tags and targets with
+the model, installation witnesses, and service field comparison are
+distinct obligations. A statement conditional on these inputs does
+not establish their existence. In particular neither a row supply
+alone nor the final packed output recovers the retained records.
