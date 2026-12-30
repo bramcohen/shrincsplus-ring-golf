@@ -66,7 +66,7 @@ structure CacheEvidence where
       (runTrial rows Q sites back inside z).h q) →
     let s := indexAt rows Q sites back ⟨y.1,uy⟩
     let t := indexAt rows Q sites back ⟨z.1,uz⟩
-    ∀ r, r ≠ p → Supplier.Agrees r (cache s) (cache t) (hide s) (hide t)
+    ∀ r, r ≠ p → (cache s).active r → Supplier.Agrees r (cache s) (cache t) (hide s) (hide t)
 
 variable (basis : UpperBasis C) (hb : Bank.book ⊆ D)
     (origin : UpperRows rows Q sites back base basis)
@@ -79,8 +79,17 @@ theorem cacheOfSupplier : CacheLocal rows Q sites back inside base := by
   have right := ev.supplied z uz
   dsimp only at left right
   rw [eq] at left
-  exact left.matchOf right rfl (ev.agree y z uy uz p eq same)
-    (upperLocal rows Q sites back inside base basis hb origin y z uy uz p eq same)
+  have forward := ev.agree y z uy uz p eq same
+  have backward := ev.agree z y uz uy p eq.symm (fun q mem away => (same q mem away).symm)
+  refine ⟨rfl,left.profile.trans right.profile.symm,left.cap.trans right.cap.symm,?_,?_,
+    upperLocal rows Q sites back inside base basis hb origin y z uy uz p eq same⟩
+  · intro r ne
+    rw [left.active,right.active]
+    exact ⟨fun yes => (forward r ne yes).active.mp yes,
+      fun yes => (backward r ne yes).active.mp yes⟩
+  · intro r ne yes s pos
+    rw [left.active] at yes
+    exact (forward r ne yes).picked pos left right
 
 include hb origin ev in
 theorem menusOfSupplier (w : carrier rows Q sites × Half × Half)
