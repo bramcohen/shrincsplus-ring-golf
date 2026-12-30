@@ -17,7 +17,7 @@ set_option maxHeartbeats 2200000
 set_option maxRecDepth 16000
 
 variable {p : P} {o : Owner p} {t : Fin 6} {i : Rank p t} {zeros : Zeros p}
-  {H ptr : Word} {s a : MachineState} {child : Bool → Fill} {q : Hash}
+  {H ptr : BitVec 64} {s a : MachineState} {child : Bool → Fill} {q : Hash}
 
 theorem physicalHeader (tag : Chain.Header p H) :
     H.toNat = 231 + (widen (packed p)).val * 2^8 := by
@@ -35,7 +35,7 @@ theorem halfRank (h : t.val < 2) (tag : Chain.Header p H)
   change o.val*2^15 + t.val*2^14 + 256 = 256 + (2*o.val+t.val)*2^14 + 0*2^26
   omega
 
-def quarterAtRank (a : MachineState) (H : Word) (o : Owner p) (h : 2 ≤ t.val)
+def quarterAtRank (a : MachineState) (H : BitVec 64) (o : Owner p) (h : 2 ≤ t.val)
     (i : Rank p t) : Fill :=
   quarterFill a H o.val ⟨(t.val-2)/2,by omega⟩ ⟨(t.val-2)%2,by omega⟩ (cell o h i).2
 
