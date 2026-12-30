@@ -367,3 +367,26 @@ at this index. Equality of both rectangle coordinates follows by
 congruence and Fin.ext. Remove the two failed branches of pick using
 the given some equality. Thus the place used by Trial at a selected
 message word is fixed without assuming agreement of layout functions.
+
+## Removing the seed and place side conditions
+
+Let a be the visit at p with equal reader points. For every message
+and signature the salt query has first word 3. Every deleted cell has
+a first word different from 3 by Atom.fields.unframed. Thus a.hashEq
+identifies both salt answers and both Trial.place projections. The
+first inactive place is unkept on the old trial. Any kept earlier reply
+therefore has place r distinct from p. It suffices to give the old and
+new kept tests at r by the same isolated evaluation away from p.
+Observation.unchanged at index zero then gives KeepEarlier. The same
+argument works for a conjunction of tests on the four addresses of r.
+
+At an agreeing index u before a.stop, use transferred, the old prefix
+agreement and the new agreement. Both Run projections to the public
+node and event list are equal. If seedAt holds on the new run, transport
+the ask with its continuation and history to the old run, supplying
+the old release state. The cache miss is unchanged and Gen holds by
+the shared seed. Then gen_list contradicts the old Clear. Hence the
+only observation still needed for PriorData.observe is for an actual
+new E u away from the middle marker. In the old direction identification
+of the observed test with an old E u suffices. No classification of
+new seed events by an oracle computation is required.
