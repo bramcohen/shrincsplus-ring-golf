@@ -171,3 +171,39 @@ initial suffix comes from a bank with that length bound. The
 following lemmas specialize the scan result using these bounds
 and the link-fit proof for live records. They need only one case
 split on scan exhaustion.
+
+The preceding JAL only changes x1 and the PC. At the installed
+calls this gives at most 2568 and 14 ordinary steps respectively.
+The inserted branch returns to appendPC+48, the miss branch to
+appendPC+628, the partner branch to scanPC+24 and exhaustion to
+scanPC+52. In each case the low bit cleared by JALR was already
+zero. Check these four equalities per layer as closed constants
+and transport the resident memory invariant across the JAL.
+
+## Reload from the root
+
+At the seek PC with a nonzero saved cursor, the existing
+reload_resumed_with_step lemma reaches word 38 after 19
+instructions. This is the scan call in each layer. The current
+supplier is at its first address plus 32 times the half-step
+quotient. With the recorded start and an in-range quotient this
+is a live record and its label load is valid. The peer limit
+is only needed when the saved cursor is zero. Memory is unchanged,
+and the restored x4 points back at the root, so a held suffix
+stays held. Thus a resumed scan costs at most 19+14=33 before
+orientation. The remaining 23 of the 56-cycle allowance can
+cover the orientation. Use the three installed code slices
+for each layer, then apply the reload and scan lemmas symbolically.
+
+## Orientation
+
+After a hit, the side test selects either three instructions
+copying the supplier to x17 and subtracting 32 into x18 before
+jumping, or the reversed placement and jump. The common root
+branch reaches the offer PC. Each side therefore takes exactly
+five ordinary instructions. Use the instruction proof from
+SignLogCapRoute2752 with unit cycle checks for all five steps.
+No memory changes and only x17 and x18 are written. A resumed
+match uses at most 38 ordinary instructions including reload and
+scan. A fresh match after returning from the child uses at most
+34, since the fresh reload costs 15.
