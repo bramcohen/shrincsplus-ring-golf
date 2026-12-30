@@ -542,3 +542,34 @@ Clear to give a successful reply, signRead to turn query membership
 into recurrence, and throughStartup with that boot's Started proof.
 The root cannot be absent as in issuedPay. Thus the only remaining
 read premise concerns one physical payment with a different place.
+
+## Lower heap queries on the physical path
+
+For any x : Paid and launch, let l be one of HT2, HT1, HT0.
+For a fixed Entry x d w l y u s prove there is a report t such that
+Payment.Search x d w l y u s t holds and every recurring deleted
+packet at s recurs at t. The quantifier over t comes before the
+packet. Using only Search.aligned would lose the physical trace.
+
+Use entry.commonBuild with the actual hash x.h. Retain both the
+builder path and its TracePrefix with list qs. The setupSeek path has
+empty list. Invoke together once at the physical initial heap after
+setup, retaining its path and TracePrefix with list rs. The same
+together witnesses supply both model comparisons for matchModels.
+Consequently this particular report has all Search fields by the
+same arithmetic and recordBounds as lowerReturnsOfRecords. On the
+physical side, concatenate traces with lists qs, empty, rs. Both
+nonempty lists satisfy heapAllowed for this place and layer. At
+a deleted packet packetRow gives the leaf address. Permission would
+identify it with a top, suffix or branch address by the three cases
+of judgeIndex. Disjoint constructors exclude this. Apply throughTrace
+to the three paths to obtain the assertion. No assumption that the
+other place differs is needed in these three layers.
+
+For the transition to the next layer retain this Search when using
+Search.carry. The pre-entry reveal and the post-report path are
+distinct from the heap computation. It suffices to supply their
+query implications separately, only on actual incoming states and
+successful handoffs. Iterate the three reports as in Payment.chain,
+threading recurrence alongside Chain. At a zero use Zero.facts.
+At three successes use RingCut.facts for the owner.
