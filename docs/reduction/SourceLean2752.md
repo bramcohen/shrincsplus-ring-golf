@@ -1079,3 +1079,5 @@ to q−b+i+A−k since p=i+t≤b and s+p≤q. Then p+D≤b,
 q−b+p≤H and H+D≤q by the triangle bounds. In particular the
 factored tariff cannot take its fallback on a surviving term
 in this case. No claim about s+b>q is necessary.
+
+[SourceLaneIndices2752](../../src/SourceLaneIndices2752.lean) proves the factored domain and simplified recent-count index for every supported summand. Standalone check passed.
