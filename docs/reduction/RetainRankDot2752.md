@@ -81,3 +81,66 @@ with the existing stretch multiplier in the broad case.
 At degree 28 this replaces 29 basis tests per lookup with one.
 It changes no packed digits and requires no reduction of actual
 matrix entries in Lean.
+
+## Short signed sums in the ordinary step
+
+Use the signed projection from RetainRankAxes2752 at the first and
+middle blocks as well. The positive-center grids are at most 1,400
+and 2,952 points respectively. Only the narrow branch (e+l ≤ 5)
+requires this substitution. Each matrix has eight Boolean triples
+per output tag. For tags zero and one, seven of the triples vanish
+before evaluating the guard, since they have a nonempty paid word
+and only tags two and three can then be returned. Keeping only
+the false triple in each of these two cases reduces 32 quote
+positions across four tags to 18. No numerical test is needed.
+
+For a block b with Law b, replace the signed sum inside the guard
+by shortRank. Equality of the entire code follows by exactRank
+through the same natural conversion and leaves the guard unchanged.
+Apply this at all blocks using allBooks. When the tag is below two
+the omitted seven quotes each have some one of a,c,r true, so
+each term is zero by the two tag tests irrespective of the outer
+paid condition. Otherwise use all eight quotes. Substitution gives
+equality of the resulting matrix and hence of its widening at the
+canonical width and block. The cache wrappers apply the same
+functions to the same arguments and preserve this equality.
+
+Replace the lookup in the ordinary vector sum and its basis case.
+This leaves both the single and split row emitters unchanged by
+function equality. For more limbs, substitute the same bill
+equality on each limb. When the limb guard fails, substitute the
+row and basis equalities in the three fallback branches. Thus
+the entire vector is equal as a list, so the existing bundle and
+mass proofs can use it by rewriting. Only the book support proof
+needs the full mathematical imports, and it is supplied when the
+forward pass is assembled.
+
+### A first-block check at the matrix radix
+
+Use width 16, k = 1, e = l = 0, both incoming flags false, output
+flag true and tag zero. Only the empty paid word remains. Its
+output mask selects the fourth coordinate. The weight of each
+surviving center is therefore eight times the sixteen from the
+four unreserved factors, times the signed projection mass.
+Writing each center as A + B R, sum 128 times each coefficient
+with sign (−1)^(population−1) over projections containing that
+coordinate. The first book gives 4,744,960 and 773,248. This tests
+one short matrix entry at R = 2^512 with at most 1,400 positions,
+562 having both nonzero mass and nonzero center after sign tests.
+It does not require widening, computing the other tags or listing
+any of the rank polynomials as numerical input.
+
+The following local probe passed in 8.21 seconds at 959,332,352
+resident bytes.
+
+```lean
+import RetainRankDispatch2752
+open RetainPacked2752
+set_option maxHeartbeats 1000000
+set_option maxRecDepth 12000
+set_option exponentiation.threshold 65536
+theorem firstAxis :
+    RankDispatch.matrixAt 16 1 1 0 0 false false true 0 = 4744960 + 773248 * 2^512 := by
+  decide +kernel
+#print axioms firstAxis
+```
