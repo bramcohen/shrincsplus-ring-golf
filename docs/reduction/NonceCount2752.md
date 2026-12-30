@@ -530,3 +530,52 @@ MachineBlocks needs only the cache equality to the projection
 of the physical blocks with their valid pointer requests, plus
 the ordinary bank inclusion. No equality between two selected
 witnesses, or between their scan prefixes, enters this argument.
+
+### Extract only at inactive places
+
+The stronger physical cache specialization above is useful for
+a fixed key. It should not be assumed for a presecret member.
+For instance a single member with two usable columns cannot
+equal both a cache with success false and a cache with success
+true at p. This is a type-level obstruction to inferring whole
+cache equality from supply. It asserts no such pair of actual
+executions. The population proof uses ranks only after unkept
+has given inactivity.
+
+For an inactive p use the record in Physical menu §3.4 and
+PlayerInputs2752. On the quarter cells with genuine site operands,
+Q.Presc holds. Indeed the two operands are the ordinary U labels
+by attachment, and the pnonce test is vacuous by fits_unique
+and inactivity. For any ring at the same packed position with
+row zero or degree less than seven, Q cannot decode by ring
+injectivity. M cannot decode either, since either kind would
+give an active place at that position. Thus the cell is in R by
+ring_block. Require the ordinary recorded predicate there, as
+specified by the inactive record. For both families use the
+same gateAt argument as upperRead, now at index zero or two.
+Gate disjointness excludes free deep cells and prescription
+excludes free gate cells. Keeps and placement give the ordinary
+word on the trial.
+
+Let L p Z h be the vector of ordered labels at all ranks using
+the ordinary ring answers and the tuple read with zeros Z.
+Each unary step and half join has this same position and is
+nonquarter. Induction on the trail and substitution at the join
+show L is unchanged by the trial, using the quarter equality
+for the initial tuple. Only this one place is compared.
+
+Select a retained snapshot and witness hash before choosing any
+column. Specifically take any realization with the same vector
+L, allowing both the witness key and hash to vary. Use the empty
+unsuccessful fallback if none exists. This is a function of the
+vector alone, with no dependence on the later trial key. An
+actual offer on an inactive trial is such a realization by
+snapshotOfOffer and the vector equality. Conversely for any
+retained realization, readRank and realOperands give every live
+fill's label at its own hash. Equality of vectors transfers the
+values at all ordered ranks, preserving duplicate multiplicities.
+Thus the member cache can use the retained list of live ranks,
+with a separate pointer choice. Its success and label fields
+alone are needed here. The selected pointer, visit requests,
+hide agreement and active-branch locality remain separate
+obligations. No uniqueness of successful witness is used.
