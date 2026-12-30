@@ -1338,3 +1338,5 @@ the key by multiplication with a fixed odd constant before descending
 to put variation in the high bits. All three obey the same invariant.
 Measure kernel costs of scan, split and singleton handling before
 choosing a replacement.
+
+[SourceAdaptive2752](../../src/SourceAdaptive2752.lean) preserves every batch valuation with adaptive splitting. For 64 synthetic entries keyed by 131072j + j mod 5 with j = 17i mod m, m=64,16, the 27-bit reference took 265,140 ms and adaptive took 54.1,70.3 ms. The standalone checks used no axioms for radix and only propext for adaptive.

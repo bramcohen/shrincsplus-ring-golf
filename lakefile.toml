@@ -5432,6 +5432,7 @@ globs = [
   "SmallMoment",
   "SmallStep",
   "SmallWindow",
+  "SourceAdaptive2752",
   "SourceBatch2752",
   "SourceBinomial2752",
   "SourceBinomialScan2752",
