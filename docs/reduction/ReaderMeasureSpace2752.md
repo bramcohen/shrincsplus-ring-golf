@@ -269,3 +269,30 @@ early draw, one suffix and column-dependent completion functions.
 hΔ, hk and destination now have no gate identification hypotheses.
 The Grid type is an index. A probability calculation need only
 integrate the selected column, not sample the product of all columns.
+
+## One denominator and a reference column
+
+The common grid needs no separate denominator for each conditional
+completion. Use a single positive integer L clearing all leaf weights
+and make count(b)=L μ(b) copies of leaf b. Form the finite type X of
+these copies. The sum of the counts is L. At each fixed exterior e,
+the copies in column j have cardinality L p(e)/M by CM. It follows
+that these types are equipotent for all j, including at zero mass.
+
+For each e use the column (0,0) as reference. Put Ω equal to the
+dependent sum over e of its reference copies. Reindex that reference
+fibre to the fibre at j using any equivalence of equal cardinalities.
+For every j this gives an equivalence Ω to all copies of column j,
+preserving exterior. In particular Ω × Column is equivalent to X.
+Keep the common suffix, labeling, service and tree of e, using the
+reindexed copy to supply each column's auxiliary data and free words.
+The gate and destination equations above apply literally at that copy.
+
+For a rational leaf statistic f, sum f over Ω and both halves. The
+bijection gives the sum over X, hence L times the weighted leaf sum.
+Apply this also to the constant one, or use cardinalities to see that
+card Ω times M equals L. Dividing gives precisely gridMean. This
+handles arbitrary joint tests of source and destination, and does
+not condition the free-fibre argument on the exterior.
+In particular the same construction carries all CM projections and
+the FF test to ordinary uniform row indices.
