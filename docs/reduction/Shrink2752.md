@@ -2422,3 +2422,5 @@ row length separately preserves all leading and trailing zeroes
 and hence lookup at every index. Keep certified and coverAll with
 all original conclusions. The two book pilots compare four entire
 ledgers. The third module applies the same method to archive.
+
+The two pilots round-tripped all 7,599 ledger entries. The standalone decoder returned [6,40] for a 53-bit and 98-bit example. Both books total 117,282 bytes plus 365 shared, saving 157,081. Eight reports pending across the two pairs of price theorems and four ledger comparisons.
