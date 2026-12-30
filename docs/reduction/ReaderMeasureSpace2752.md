@@ -888,3 +888,25 @@ discharge both matching obligations from the same snapshot.
 ReaderMeasureAccept2752 separates the reference chain key from
 the destination column. chain_send derives each unprotected
 chain match when the rebase fixes its moved address.
+
+## Cost scan of the counting proofs
+
+None of the original 21 modules uses a decision procedure to
+enumerate a layout, column, row, tape, or physical assignment.
+All four proof-time decide calls are comparisons with four.
+The only fin_cases is on the four families. Sums are regrouped
+by Fintype lemmas, never evaluated. The residual risk is arithmetic
+normalization in the presence of large cardinality expressions,
+not the size of an enumerated domain.
+
+For a nonzero rational h cancel h times (x/h) directly. In the
+tape calculation write x/(h t) as (x/t)/h first. The same identity
+with h as the last denominator removes the fibre cardinality in
+the layout sum. For the grid divide h times the whole sum by h.
+Reassociate products for the two integer-count identities. For
+the key sampler rearrange reciprocals using only the four scalar
+parameters L, n, S and Y. The identity
+(1/n/L) ((1/S)(1/Y)) = (1/(L n S))(1/Y)
+uses no nonzero assumptions on L and n in a totalized field.
+This keeps the coefficient image and the large finite sums out
+of the normalization procedure.
