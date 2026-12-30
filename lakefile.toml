@@ -2629,6 +2629,7 @@ globs = [
   "HT3LazyJoin65PrependLeft",
   "HT3LazyJoin65Slot",
   "HT3LazyJoin65StartClean",
+  "HT3LazyJoinBank",
   "HT3LazyMiss32Finish",
   "HT3LazyMiss32Left",
   "HT3LazyMiss32Limit",
