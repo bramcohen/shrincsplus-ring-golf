@@ -1103,3 +1103,36 @@ of the address by four, preserving all other coordinates.
 StepB2Convolved2752Part0 through Part3 reuse the exact sparse candidate and four-residue slices. Each slice includes all four shifts, so the quotient key is shared within a kernel check. Only the validation formula changes.
 
 [Uniform2752FinalPProductCell12_16StepB2Convolved2752](../../src/Uniform2752FinalPProductCell12_16StepB2Convolved2752.lean) recovers the original step_block_3 using the existing StepG date-four proof, sparse reads, shared offers and whole-core products.
+
+### A shared scalar alternative to wide multiplication
+
+Run `python3 -I -B docs/reduction/scripts/ShrinkConvolve2752.py`.
+Stdout SHA256 is
+`f02b472996690babe4a9688f2a004b25a65122693cbed410bcf8da77a03e42b8`.
+For (12,16), date 3, this uses the real shift and flat weights and
+all requested ranks, with synthetic monotone 72-digit padded panels.
+There are 49,230 edge visits before sharing and 23,744 after,
+357,458 original scalar shifts and 16,563 nonempty wide products.
+All 4,604 requested pairs agree between three algorithms, including
+826 zeros. The maximum scalar uses 131 bits. The median of three
+Python CPU runs was 393 ms direct, 339 ms wide and 181 ms shared
+scalar, with weights already unpacked. This is an arithmetic test,
+not kernel timing or verification of the actual successor bank.
+
+The third algorithm uses Z' = ∑ w floor(P/B^r) over all nonflat
+terms. Keep the same A and C. Apply the preceding Cut proof to
+
+    X' = B^19 Z' + C U(70).
+
+For each r the low s digits of floor(P/B^r) are bounded by T,
+as are the next 48, since r+s+48 ≤ 70. The two Euclidean
+splits give the required Cut at 19+s after scaling the low
+remainder by B^19. The middle quotient is P/B^(r+s) by repeated
+division. Summation, flat contributions and fallback are unchanged.
+In code use shifts for multiplication and division by powers of B
+and mask only once. The independent script uses C U(70) directly
+at offset s, equivalent because U(70) / B^19 = U(51), and U(70)
+and U(51) agree modulo B^51. There is no need to discard any
+high digits before accumulating. This removes all wide products,
+retains sharing across the four shifts and requires no precomputed
+W. Evaluate each core once per group of requested shifts.
