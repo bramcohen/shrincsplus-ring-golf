@@ -9991,6 +9991,7 @@ globs = [
   "Uniform2752NonceUsable",
   "Uniform2752NonceVectorView",
   "Uniform2752NonceVisitMembers",
+  "Uniform2752NonceVisitOperands",
   "Uniform2752NonceVisitSlots",
   "Uniform2752OfferClass",
   "Uniform2752OfferPieces",
