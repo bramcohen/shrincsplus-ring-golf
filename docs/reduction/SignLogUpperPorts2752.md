@@ -69,3 +69,31 @@ This yields the same sum types as htZero, htOne and htTwo by reduction.
 Compose number and Atom.cell to specialize model_events. Every read
 equals the corresponding projected installed answer by extend_read,
 fresh and the packet row. Machine order realization remains separate.
+
+## Return interface
+
+Use W8's SignLogCapMachine2752, with raw in place of oracleAt. Set
+layer k to ht0, ht1 or ht2, so rowIndex (layer k) = index k. To avoid
+transport of split spaces quantify over l : Layer with equality
+rowIndex l = index k and eliminate the equality on a separate index.
+The remaining UpperAt hypothesis at a fixed header, exterior and stage
+is the existence of a fixed load and a fixed carry c : Fin (newCT i.val)
+such that for each installed v, good root and clear overflow imply
+
+```lean
+Offers.Prepared (rowHash p l g) (basePlace p l) l c
+  (fun j => rowHash p l g (packet i.val (digit p i) (upperDigits p i) (payload j)))
+  ((tree.rootOf z).order i)
+  (start (evalWithAnswerFn g (launch sk m)) (basePlace p l)
+    (rowTarget sk m sa a (extend D ∅ u) p l) l)
+```
+
+Here i = rowIndex l, g = raw u v, z is the nondraw projection,
+tree is the upper model on the composed embedding. A carry depending
+on z alone also suffices. By packet_projected the draw function in this
+formula equals the raw one. Apply Prepared.failure, fits_credit and
+lower_miss to contradict a winning order in Works. Instantiate separately
+at the three layers to make the index equality definitional. Along with
+OwnerAt.works this supplies Installed by the four cases on i. Only the
+actual prepared executions remain in this interface, with the same
+top, pick and reference reach hypotheses as Installed.
