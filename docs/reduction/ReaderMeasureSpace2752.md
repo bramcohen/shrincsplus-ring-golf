@@ -157,3 +157,8 @@ index while fixing the secret, including the raw and dummy table.
 ReaderMeasureSource2752.dummy_mass evaluates the preliminary projection
 on Space.Leaf. source_rep transports it by any permutation preserving
 leaf prices. The identity gives the unpermuted statement.
+
+ReaderMeasurePhysical2752.Book specializes the same extension to
+Physical.Data at SignerLog.sub.sizes. freeP is computed at the actual
+secret. Site.install, Book.read, Book.after and Book.invariant identify
+the installed table, assignment and destination on that space.
