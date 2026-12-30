@@ -1210,3 +1210,39 @@ for b ≤ 1, reduction cannot increase it, and the remainder is < 2049.
 ReaderInstalledEquations2752 transcribes the node interface, the cut
 and endpoint reductions, and the child range lemma. Queue verification
 pending.
+
+## 24. Evaluate a row at its physical sites
+
+```lean
+def BufferAt (A : Accepted) (V : Nodes) (j : ℕ) (s : MachineState) : Prop :=
+  ∀ i, i < width (Forward.depth A) j → labelAt s j i = V j i 0
+
+structure Landing (A : Accepted) (V : Nodes) (j : ℕ) (t : MachineState) : Prop where
+  buffer : BufferAt A V j t
+  mate : atWord t (cell (j+1)) = V j (other A j) (Forward.value A j)
+  guard : j = 45 → atWord t (cell 0) = V 45 (active A 45) (Forward.value A 46+13)
+
+theorem Equations.layer (eq : Equations h A lo hi V) (low : 2 ≤ j) (high : j ≤ 45)
+    (row : ForwardRowWay h (Forward.depth A) j s t)
+    (input : RowInput (Forward.depth A) j s) (p : Params A s)
+    (left : s.getMem 16 = lo) (right : s.getMem 24 = hi)
+    (prev : j < 45 → BufferAt A V (j+1) s) :
+    Landing A V j t ∧ LayerAt h A j s t ∧ RowInput (Forward.depth A) (j-1) t
+```
+
+Write u and v for the endpoints of the line inside the row. Setup
+preserves memory and gives the guard tag at row 45, zero elsewhere.
+Thus degree equals chainLen and capRad at the starting degree equals
+inputRad. At row 45 firstNode uses the two preserved words and seed.
+Below it, childInside and prev identify the ordered pair, so use pair.
+Substitute these three identities and the preserved header in §22.
+For every column the endpoint follows from cutZero and §23 at k = 0,
+and the selected cell follows from §23 at its own degree. Swap preserves
+memory, so both equalities transfer to t.
+
+Use Forward.in_row for both selected columns. The sibling degree fits
+by digit_le, using 13 ≤ 35 at the top. Its tag is Tags.want composed
+with Params.mate. The guard digit is at most 22 so adding 13 fits 35,
+and Tags.guard followed by Params.guard identifies the active tag.
+Apply endLayer to the very same PrefixCells for the untouched slots.
+Use the row bound and frame to pass RowInput to the next row.
