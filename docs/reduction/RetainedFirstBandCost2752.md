@@ -15,3 +15,14 @@ merge_word lemma to the two fields and tag 0x3200. The result is
 so the field masks and the truncation to 40 bits in mergeHeader
 do nothing. This gives the first parent identity with two symbolic
 intervals in place of 412 closed kernel reductions.
+
+## Local packing calculation
+
+For branches without the upper header lemmas, reorder the three
+disjuncts as (tag OR (i shifted by 16)) OR (e shifted by 28).
+For words x and y with x below 2^d and y times 2^d below 2^64,
+conversion to naturals removes the shift modulus. The disjoint
+low bits give x + y times 2^d by nat_lor_eq_add_of_shift.
+Apply this first at 16 with tag = 12800 and i < 1024. The result
+is below 2^28, so apply it again at 28 with e ≤ 1. This proves
+the same merge_word identity locally.
