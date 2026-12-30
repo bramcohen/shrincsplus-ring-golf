@@ -10,7 +10,7 @@ sys.path.insert(0, str(here))
 from RetainNumerators2752 import deck, digits, kind, read, refined, scale, streams, young
 from RetainPanelNumerators2752 import WIDTHS, terminal_fees
 from RetainTerminalTail2752 import by_count
-from RetainRankSeries2752 import ordinary
+from RetainPairedRows2752 import expand
 
 
 def arrivals(u, b, q):
@@ -69,12 +69,7 @@ def tables(q, u):
                     group[k, rem, ty if rem else 0, e, l, 0, 0] += d * extra
             peak = max(peak, len(group))
             count += len(group)
-            rows = defaultdict(int)
-            for (k, rem, tag, e, l, inc, seen), a in group.items():
-                c = k + e + l
-                a *= factors[k][e + l]
-                for h, s, t, v in ordinary(q, kind(u, b), k, e, l, inc, seen):
-                    rows[h, s, c - s, x, rem, t, tx, tag] += a * v
+            rows = expand(q, kind(u, b), factors, x, tx, group)
             table.update((key, a) for key, a in rows.items() if a)
             del group, rows
         lookup.cache_clear()
