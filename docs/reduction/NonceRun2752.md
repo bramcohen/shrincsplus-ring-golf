@@ -573,3 +573,26 @@ query implications separately, only on actual incoming states and
 successful handoffs. Iterate the three reports as in Payment.chain,
 threading recurrence alongside Chain. At a zero use Zero.facts.
 At three successes use RingCut.facts for the owner.
+
+### Ordinary instructions around a successful search
+
+For any Inside s, Steps Signer.image s n c t implies
+Steps SignerLog.image s n c t. Induct on the steps. With a path
+instruction the fetched opcode agrees by validated, and move carries
+the link invariant (including the divider return). With a reveal
+instruction, reveal_valid gives fetch agreement and Direct.move keeps
+the next PC in revealWindows. An ecall contradicts ordinaryStep in
+this second case. Thus the induction needs neither a stop nor an
+endpoint condition.
+
+Strengthen Search.pass so its continuation is ∃ z, HandedAt ... v z
+together with recurrence at both v and z, given recurrence at t.
+Use the very same witnesses from to_reveal_framed, Inputs.reveal
+and Attached.advance. Prepend the three instructions of selected_both,
+start the path invariant at the lower entry and apply the lemma.
+Restart it in the reveal window at successPC and apply it to copy
+followed by advance. Both transfers now use throughSteps directly.
+Pass.transfer preserves the stronger continuation. For the next
+entry choose this exact z by unpacking handedStep and applying
+banksOfStep as in entryOfIncoming. This avoids any choice of a
+second physical path with potentially different endpoints.
