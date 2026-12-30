@@ -331,3 +331,6 @@ bounded changes, including the scaled square budget.
 preimage tests per label, one occupancy test per label and one clipped
 tail. firstComparison converts a distinct-input estimate to the rational
 argument of goodMap.
+
+[NonceClip](../../src/Uniform2752NonceClip.lean) proves the deterministic
+change bound by summing the two changed bucket indicators.
