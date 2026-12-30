@@ -464,3 +464,39 @@ caller words, either counter, or the saved return. Compose this
 with the single parent STEP update to retain Transfer and the
 pad equality at the first return to parent seek. The prefix
 budget is 103 + 6 + 18 = 127 ordinary and the original tip blocks.
+
+## Accumulating charges during search
+
+Record two counters per sibling pair for the number of produced
+records on the left and right, including a pending last record.
+For a deeper pair also keep the cumulative partner index from
+the row lemma. Use the sum of the lengths for the linear part
+of the cost. A new record of either side pays two blocks and
+512 ordinary. The root pair also pays 2560 per record. Each
+deeper pair pays seven times the sum of the two triangular
+numbers and four times its cumulative partner index. A hit can
+change both a producing pair and the scan in a different pair.
+Add the charges in either order, with no machine step between
+the two accounting changes.
+
+The lengths are bounded by the equal sibling capacities and
+the partner index by their square. Hence these accumulated
+charges use at most two blocks per available slot and leave
+252 ordinary per available slot out of the 764 linear allowance.
+This split permits 160 per installed slot, with 92 more for
+launch, frame changes and the last unfinished descent. The
+512 covers the planned 64, 48, 64, 96 and 200 allowances with
+40 to spare. The extra eight instructions of indexed append
+and three of END fit in the save allowance. The root scan
+orientation reserve remains separate.
+
+At a deep row with live cursor index r and current supplier
+step t, require swept to equal start(t)+r. If v partners are
+inspected, the row lemma bounds the new index by start(t+1)
+and the latter by the squared capacity. Update swept by v,
+leaving the lengths untouched. A miss returns the next index
+exactly at start(t+1). On a hit leave the index at start(t)+r+v
+and use the new record charge of the parent frame. This charge
+pays the matched pair through the actual save. A step
+increment with v = 0 has no quadratic charge, so it uses the
+linear allowance of the just completed supplier step.
