@@ -1499,3 +1499,6 @@ The result is the expansion of Physical.packed. Finally commute the
 OR in Unpack.tag, put 231 in the low byte and apply joinAt once more.
 The coordinate fits in the remaining 56 bits. This supplies the
 header premise of §31 without any assumption about the endpoint.
+
+ReaderInstalledRealize2752 and ReaderInstalledHeader2752 implement
+Genuine.equations and deepHeader. Queue verification pending.
