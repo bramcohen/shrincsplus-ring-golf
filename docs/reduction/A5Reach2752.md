@@ -262,3 +262,32 @@ the exit proved above. The remaining minimal-budget turns are
 (i) tip with room, (ii) interior node paused on a recorded peer,
 (iii) fresh row. The split is exhaustive by Resting at the current
 index, and the root cannot be full or paused.
+
+## One deep scan for both fresh and suspended rows
+
+All FrameWord locations lie in OwnerPass.ownerRegion by the saved
+word cases, the two pad intervals, CountCell.bounds and history_band.
+So StableWords transports OwnerFrame given the new stack pointer;
+its quiet projection transports Held, slots and pad. If a zero-block
+Charge of d cycles takes s to u keeping slots and pad, prepend it
+to a Turn at u whenever the ordinary allowance at u plus d fits.
+Compose Charge.trans, keep the final branch and its budgets fixed,
+and use transitivity on the two counter equalities. This also works
+when the tail ends at an offer.
+
+Use Deep.choose just once on the physical state. For NewRow use
+Deep.fresh (19 + price cycles), for paused use Paused.restore and
+Deep.suspended (tests j + 22 + price cycles). Both overheads are at
+most 28. The Steps evidence is on the installed image and the
+endpoint PC is outside the stop window by Outcome.dest. Use the
+same Outcome on both sides. Its stable frame, the active output of
+Both.scan, scanUpdate and heapSame give the needed transports
+including an unchanged H. On no match, advance the cursor, use
+Resting.exhausted and return to Seeking at the same j. ScanBalance.empty
+pays the whole positive charge so the next Turn budget decreases
+strictly. On a match, build MatchCut with the same source and result
+on both sides. ScanBalance.hit pays the scan followed by rank - 40
+at the match cut, with the other potential terms unchanged. Prepend
+the charge to the match continuation. Thus the only remaining turns
+are a nonfull tip and a MatchCut. No paired prefix is inverted to
+obtain the physical cycles.
