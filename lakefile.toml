@@ -5433,6 +5433,7 @@ globs = [
   "SmallStep",
   "SmallWindow",
   "SourceBatch2752",
+  "SourceBinomial2752",
   "SourceBlockDigit2752",
   "SourceCertificate2752",
   "SourceColumns2752",

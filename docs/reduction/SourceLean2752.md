@@ -990,3 +990,5 @@ and scatterPair_eq. The old arithmetic argument is i+(u+v)+z,
 equal by associativity. The first dual scan is unchanged. The
 number of potential callback calls per i,p drops from
 (A+1)(B+1)(n+1) to A+B+n+1 before any zero skipping.
+
+[SourceBinomial2752](../../src/SourceBinomial2752.lean) proves the closed product evaluation and each extracted prefix digit for n at most q.
