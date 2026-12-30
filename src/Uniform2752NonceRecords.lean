@@ -41,20 +41,28 @@ theorem RecordRun.agree {D : Finset Query} {B S : Type} {p : P}
     r.old r.newTable r.left r.right r.init r.len r.oldStep r.newStep
     (fun i hi q hq => outside r.hb p r.deep r.same q (r.misses i hi q hq))
 
-/-- The unchanged case uses the same event predicate on each endpoint.
-The predicate can include the common public history as a parameter. -/
-inductive RetainedEvent (p : P) : Prop where
-  | changed {D : Finset Query} {B S : Type} (r : RecordRun D B S p)
-      (test : S → Prop) (clear : ¬ test (r.left r.len)) (fires : test (r.right r.len))
+/-- Build the two event predicates before testing whether a hit occurred.
+The test can include the common public history at each index. -/
+structure RecordTests (p : P) where
+  D : Finset Query
+  B : Type
+  S : Type
+  run : RecordRun D B S p
+  test : ℕ → S → Prop
 
-theorem RetainedEvent.impossible {p : P} (e : RetainedEvent p) : False := by
-  cases e with
-  | changed r test clear fires =>
-    rw [← r.agree r.len le_rfl] at fires
-    exact clear fires
+def RecordTests.before {p : P} (r : RecordTests p) (u : ℕ) :=
+  r.test u (r.run.left r.run.len)
+
+def RecordTests.after {p : P} (r : RecordTests p) (u : ℕ) :=
+  r.test u (r.run.right r.run.len)
+
+theorem RecordTests.same {p : P} (r : RecordTests p) : r.before = r.after := by
+  funext u
+  unfold before after
+  rw [r.run.agree r.run.len le_rfl]
 
 #print axioms RecordRun.agree
-#print axioms RetainedEvent.impossible
+#print axioms RecordTests.same
 end
 end Uniform2752.Reader.PM
 
@@ -64,11 +72,16 @@ open Uniform2752.Reader.PM
 set_option autoImplicit false
 
 theorem localRecordRecovery {M : Type} {N : ℕ} (s : ServiceData M N) (place : M → P)
+    (records : ∀ p, RecordTests (place p))
+    (clear : ∀ p u, u < (s.atSign p).val → s.agree p u → s.fresh p u →
+      ¬ (records p).before u)
     (classify : ∀ p u, u < (s.atSign p).val → s.agree p u → s.fresh p u →
-      s.input p u → s.hit p u ∨ RetainedEvent (place p)) :
+      s.input p u → s.hit p u ∨ (records p).after u) :
     ∀ p u, u < (s.atSign p).val → s.agree p u → s.fresh p u → s.input p u → s.hit p u := by
   intro p u lt eq ask event
-  exact (classify p u lt eq ask event).elim id (fun e => e.impossible.elim)
+  have h := classify p u lt eq ask event
+  rw [← (records p).same] at h
+  exact h.resolve_right (clear p u lt eq ask)
 
 #print axioms localRecordRecovery
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce

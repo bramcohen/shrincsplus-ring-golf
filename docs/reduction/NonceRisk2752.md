@@ -391,6 +391,9 @@ each tuple index and uses first_read for an arbitrary placement gate.
 gateCoverage needs a fresh ask witness only at the least deleted read.
 
 [NonceRecords](../../src/Uniform2752NonceRecords.lean) applies
-LocalRecord.replay using outside at each visited query. The classifier
-must exhibit a changed retained predicate for a purported new non-middle
-event. Merely distinguishing two service tapes does not supply it.
+LocalRecord.replay applies on the common retained read set. Define the
+test predicates on both endpoints before observing the service event.
+[NonceInputs](../../src/Uniform2752NonceInputs.lean) constructs RealFacts
+and ServiceFacts from the first query, old Clear and classification of
+new inputs into a middle hit or a retained test. This leaves the
+classification and read-set proofs explicit.
