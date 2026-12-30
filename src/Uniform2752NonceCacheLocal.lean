@@ -37,6 +37,26 @@ open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
 
+section
+variable {X C P H V : Type} (useRow : X → Prop) (base : X → C) (snap : P → X → H)
+    (row : ∀ x, useRow x → V) (matchesRow : P → V → V → Prop)
+    (locality : ∀ y z uy uz p, base y = base z → snap p y = snap p z →
+      matchesRow p (row y uy) (row z uz)) (w : X) (uw : useRow w)
+include locality uw in
+theorem chooseObserved : ∃ f : C → P → H → V, ∀ y uy p,
+    matchesRow p (row y uy) (f (base y) p (snap p y)) := by
+  have ex (b : C) (p : P) (a : H) : ∃ v, ∀ y uy, base y = b → snap p y = a →
+      matchesRow p (row y uy) v := by
+    by_cases ok : ∃ z, useRow z ∧ base z = b ∧ snap p z = a
+    · obtain ⟨z,uz,rfl,rfl⟩ := ok
+      exact ⟨row z uz,fun y uy => locality y z uy uz p⟩
+    · exact ⟨row w uw,fun y uy h e => False.elim (ok ⟨y,uy,h,e⟩)⟩
+  exact ⟨fun b p a => (ex b p a).choose,fun y uy p =>
+    (ex (base y) p (snap p y)).choose_spec y uy rfl rfl⟩
+
+#print axioms chooseObserved
+end
+
 namespace SignedRow
 variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
@@ -65,26 +85,19 @@ theorem menuOfCache (locality : CacheLocal rows Q sites back inside base)
     (uw : (installedDraw rows Q sites back).usable w.1) :
     ∃ rebuild, MenuRows rows Q sites back inside base rebuild := by
   let tr := runTrial rows Q sites back inside
-  let U := {z : carrier rows Q sites × Half × Half //
-    (installedDraw rows Q sites back).usable z.1}
-  let fitsRow := fun (b : C) (p : P) (H : Hash) (z : U) =>
-    base z.val = b ∧ snapshot p D (tr z.val).h = H
-  let pick := fun (b : C) (p : P) (H : Hash) =>
-    if h : ∃ z, fitsRow b p H z then Classical.choose h else (⟨w,uw⟩ : U)
-  refine ⟨fun b p H => cacheMenu rows Q sites back (pick b p H).val (pick b p H).property, ?_⟩
-  intro y uy p
-  let H := snapshot p D (tr y).h
-  let z := pick (base y) p H
-  have ex : ∃ z, fitsRow (base y) p H z := ⟨⟨y,uy⟩,rfl,rfl⟩
-  have hz : fitsRow (base y) p H z := by
-    dsimp only [z,pick]
-    rw [dif_pos ex]
-    exact Classical.choose_spec ex
-  have eq : ∀ q ∈ D, Away p q → (tr y).h q = (tr z.val).h q := by
+  let obs := fun (p : P) (z : carrier rows Q sites × Half × Half) => snapshot p D (tr z).h
+  let val := cacheMenu rows Q sites back
+  have agree : ∀ y z uy uz p, base y = base z → obs p y = obs p z →
+      MenuMatch p (val y uy) (val z uz) := by
+    intro y z uy uz p b e
+    apply locality y z uy uz p b
     intro q mem away
-    have e := congrFun hz.2.symm q
-    simpa only [H,snapshot,if_pos (And.intro mem away)] using e
-  have m := locality y z.val uy z.property p hz.1.symm eq
+    simpa only [obs,snapshot,if_pos (And.intro mem away)] using congrFun e q
+  obtain ⟨f,hf⟩ := chooseObserved (fun z : carrier rows Q sites × Half × Half => (installedDraw rows Q sites back).usable z.1)
+    base obs val MenuMatch agree w uw
+  refine ⟨f,?_⟩
+  intro y uy p
+  have m := hf y uy p
   exact ⟨m.point,m.profile,m.cap,m.active,m.picked,m.upper⟩
 
 #print axioms cacheMenu
