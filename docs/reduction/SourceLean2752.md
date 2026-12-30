@@ -945,3 +945,17 @@ an arithmetic microbenchmark, with no claim about the total price
 of the inputs or a universal speedup.
 
 [SourceHorner2752](../../src/SourceHorner2752.lean) uses Horner folds for the two inner series and proves equality to shortCost at every input.
+
+### Correction to the prefix continuation
+
+The pairedStep in commonPrefix calls Cohorts.planned. Its callback
+takes exactly (i+j+l,i,p), where (i,p) comes from the first dual
+scan, (j,w) from the second and l from the free scan. The second hit
+count w has already affected the second scan weight and is discarded
+only at the callback. The initial transcription used the different
+five-argument Offset.planned at plan_eq and overapplied scatterPair.
+That is ill-typed. Use Cohorts.planned and three arguments throughout
+both evaluations. In plan_eq the last use of free_eq at l now needs
+only the pointwise identity at (i+j+l,i,p). The second dual scan
+still sums all w. Neither the paired state transition nor its charges
+change.
