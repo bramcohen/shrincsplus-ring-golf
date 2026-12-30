@@ -538,3 +538,9 @@ label's order under the frame condition.
 [HistoryExclusions](../../src/Uniform2752InteriorHistoryExclusions.lean)
 gives earlier, later and extra exclusions, prefix invariance of
 named token images and the full-label impossibility test.
+
+[HistoryFiber](../../src/Uniform2752InteriorHistoryFiber.lean) regroups
+the ticket averages by draw-dependent history indices and proves the
+block product comparison from local sums.
+[HistoryTail](../../src/Uniform2752InteriorHistoryTail.lean) proves
+the shared mask allowance and the initial subset sum.
