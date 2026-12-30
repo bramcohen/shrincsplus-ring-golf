@@ -268,6 +268,62 @@ For HT3 separately compare the top scan, including its recovery
 pass, on common triples and common answers. No lower-layer result
 here establishes that comparison.
 
+### 3.1 A direct transcription using completed prefixes
+
+For invocation i retain its original total hash hᵢ and start sᵢ.
+Let C be the caller cut, tᵢ the terminal state, nᵢ the number of
+steps and Zᵢ the ordered list of raw Query values. Take Prefix
+image hᵢ C sᵢ tᵢ nᵢ and TracePrefix hᵢ C sᵢ tᵢ nᵢ Zᵢ with C tᵢ.
+Put Dᵢ = Zᵢ.toFinset. The recorded map is the restriction of hᵢ
+to precisely Dᵢ. If recorded in block coordinates, use the injective
+map j ↦ (block a j).val from the fixed block to raw queries. By
+coverage each query in either list has a preimage. For a common
+query, injectivity equates the two preimages. Thus the intersection
+hypothesis gives h₁ q = h₂ q whenever q ∈ Z₁ and q ∈ Z₂. Repetitions
+in one list all refer to the same answer.
+
+With classical membership define the total Hash by
+
+    h q = if q ∈ Z₁ then h₁ q else h₂ q.
+
+It extends the union, choosing the second original hash off the
+union. On Z₁ simplify by membership. On Z₂ split membership in Z₁.
+Use the preceding equality in the positive branch and reflexivity
+in the negative branch. No equality between the two domains is
+required at this point.
+
+Fix either i. For arbitrary k put
+P = selfRunUntil image C (k+nᵢ) sᵢ. TracePrefix at k gives
+calls hᵢ P = Zᵢ because C tᵢ makes the suffix pure at every fuel
+(split k into zero and successor). Rewrite by this equation to
+obtain ∀ q ∈ calls hᵢ P, h q = hᵢ q. Apply both
+
+* Uniform2752.Asked.eval_on_calls hᵢ h P from Uniform2752AskedReads,
+* Uniform2752.Asked.calls_on_calls hᵢ h P from Uniform2752IssuedFrame.
+
+The first transports observe, including steps. The second preserves
+the ordered list including multiplicities. On the right sides of
+Prefix and TracePrefix the residual execution at tᵢ is pure for
+both hashes. Rewriting both sides therefore gives the same Prefix
+and TracePrefix under h for every k. This argument applies to the
+whole completed call. At a nonterminal internal cut one cannot
+assume that arbitrary residual queries belong to the recorded list.
+
+Apply the common-h comparison at the two original starts, retaining
+their individual frames. When matching its completed run to the
+transported one on side i use fuel max(nᵢ,n′ᵢ) and residuals equal
+to that maximum minus the respective lengths. Both endpoints satisfy
+C, so observe gives equality of the endpoints and lengths on that
+side and calls gives equality of the two lists. No equality of the
+two sides' execution times is needed. The comparison now gives
+Z₁ = Z₂, equal returns and equal selected data on success. Apply
+congrArg List.toFinset for the domains, substitute that equality
+and use function extensionality with the intersection equation
+for the maps. For two cylinders containing the same block assignment
+the intersection equation follows by transitivity through that
+assignment. A completed zero on this block versus a successful
+cylinder would force equal returns, a contradiction.
+
 ## 4. Additional A5 obligations
 
 1. At each actually paid visit derive the physical, base and
