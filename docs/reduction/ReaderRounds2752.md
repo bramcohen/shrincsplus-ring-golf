@@ -48,3 +48,25 @@ equal registers and equal child links and opposite words. In
 particular the opposite tip values coincide pointwise. The argument
 also gives disjoint success and failure cylinders, since a common
 completion would force equal return words.
+
+## Entry interface
+
+Index a completion from the post-builder state by the pre-builder
+caller and I. Include the actual silent setup prefix, its SeekEntry
+and the completed rounds at the seek. For paid Entry witnesses,
+callbackDigit and callbackUpper applied to SeekEntry.frame read the
+digit and shifted parent at the seek. Equality of addr (judgeIndex l)
+is equality of the last coordinate, suffix or branch, respectively.
+Projection gives equality of both readings and also of treeNumber.
+Read c by readTarget in the physical caller. Transport that word by the
+frame and the zero pads by SeekEntry.pad. SeekEntry.credit equates the
+low counts. This proves Side without an assumption on the cursor.
+
+Only the in-range triples need agree. For paired post-builder states
+choose I.tree from the first builder's saved tree and I.triple from
+its source words. The other builder saved the same tree by physicalTree
+and address equality. By input agreement it realizes the same I on
+all leaves and all nine words per leaf. The two upper-bit bounds
+for Shared can equally use the first builder's flag proof, since both
+are statements about I alone. Thus both installations may use this I
+without constraining memory outside the array.
