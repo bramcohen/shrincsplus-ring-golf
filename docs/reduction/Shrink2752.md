@@ -993,3 +993,5 @@ proofs, which remain available in the original modules.
 ShrinkTriePopulate2752 generates a candidate only. The StepB2Sparse2752Defs probe checks its top eight levels for cell (12,16) at date 3.
 
 StepB2Sparse2752Part0 through Part3 check the 256 residual tries in groups of four.
+
+[Uniform2752FinalPProductCell12_16StepB2Sparse2752](../../src/Uniform2752FinalPProductCell12_16StepB2Sparse2752.lean) proves the original step_block_3 statement in SparseProbe using the sparse audit and all 42 rank slices.
