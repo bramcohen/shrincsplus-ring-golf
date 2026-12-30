@@ -344,3 +344,6 @@ No usability is required of the target.
 
 ReaderInstalledDecode2752 verifies both deep operands and the genuine
 seed query at the high half of the column key.
+
+ReaderInstalledRead2752 transfers the seed and genuine nonseed words
+to a destination agreeing on the nonfree portion of D.
