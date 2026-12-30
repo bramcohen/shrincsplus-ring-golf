@@ -352,3 +352,32 @@ inequality, with no restriction on earlier degrees.
 count cases for chainBound from pushforward product laws. Different
 inputs use the full conditional product at fixed opposite labels.
 The nonce case needs just one maximum atom and the other total mass.
+
+## Connecting the physical suppliers
+
+Specialize π and v to [the PM branch](https://github.com/bramcohen/shrincsplus-ring-golf/commit/5ea23b00ae416fb83233b5f15a3545316090ba07).
+Use quarter_book on the domain inclusion, and define deep by a function
+on the deep restriction. compute_deep identifies its masked and genuine
+values. The zero-tuple cell count in physical_pm is exactly mult, so
+hI takes its sum identity directly. Equality of retained projections
+gives equal erased tables, hence equal replies away from the tuple
+by erasing neither side at that query.
+
+On [the menu branch](https://github.com/bramcohen/shrincsplus-ring-golf/commit/664edcad449f7959bb46bd9c3a3c55c70c3ab109)
+specialize Data.all_five to the actual PM packet using siteIndex.
+For a general placement gate, first_read gives the input event at a
+fresh real ask with an unreleased first operand. Only the earliest
+deleted read needs this implication. Before it the cache contains
+no copy of this address. LocalRecord.replay transports every isolated
+record computation whose visited reads avoid deletion. For a fresh
+service input, eliminate the unchanged-event case by Clear, using
+the resulting equality to identify the old record. A changed middle
+test at p is charged directly. Recovery of verifier cuts alone would
+not imply agreement of the service gates.
+
+The remaining inputs include the actual grid equivalence and installed
+book domain, the physical deep algorithm's dependence only on DeepDomain,
+the first-read trace and grants, activity, comparison-table exposure,
+record read sets and event classification, per-command writer and
+coupling premises, launch counters and padding. These are distinct
+from the finite sum, decoding and deterministic replay identities.
