@@ -406,3 +406,22 @@ spare. The physical callback itself is already charged by
 LocalSeek.lift. For selection use Evidence.hit and the physical
 owner route and records at the offered state, then selected_iff,
 OwnerFinish.returned and OwnerFinish.ready for SelectedReturn.
+
+### SelectedReturn without the earlier sibling list
+
+The local-turn inputs suffice even for a Ring not supplied with
+the earlier handoff history. The intermediate assertion is only
+SelectedReturn. In SavedSlots.route use just the index and path
+fields. Recompute the index from Paid.paying, the answer at 4160
+and the given 310-step decoder via the attached equalities, as in
+Launch.ownerRowWord. Ring.fields carries 4368 and Ring.cursor
+gives the owner cursor at 0x1908. AtSeek.fields and AtSeek.saved
+carry these two words through installation. Held.left preserves
+both at the offer. Header.of_seek uses Ring.table through storage,
+then Header.move along Held.left. This supplies every field of
+OwnerFinish.Route using the offered Pair and Linked. MenuLinks.opening
+gives Records. On x10=1 use Done.selected_iff and the returned
+and ready lemmas, with PathWire.total, to package SelectedReturn.
+This proof does not imply Typed, which still requires the actual
+earlier sibling witnesses and the range checks on the successful
+execution.
