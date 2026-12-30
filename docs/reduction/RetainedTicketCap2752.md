@@ -82,9 +82,9 @@ Boolean average.
 
 ## Remaining obligations
 
-The per-history inequality above is the budget field of `Tariff.Records`.
-It requires the chronological, matching and root estimates of
-[RetainedContact §§3–6](RetainedContact2752.md). The decomposition
-by tape and mask in `Concrete.Assigned` also requires the actual
-near-label assignment. A record comparison alone does not supply
-these inputs.
+`Concrete.physical_of_chronological` supplies the tape and mask
+decomposition, including the near-label assignment. Its remaining
+hypothesis `Concrete.chronological` requires the per-history budget
+for the normal account and for each near account separately.
+These are the chronological, matching and root estimates of
+[RetainedContact §§3–6](RetainedContact2752.md).
