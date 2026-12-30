@@ -45,7 +45,7 @@ private theorem outside (s : MachineState) (a : Word) (ha : OutsideTree a) :
   simp only [List.mem_cons,List.not_mem_nil,or_false] at h
   rcases h with e|e|e|e <;> rw [e]
   · exact ha.1
-  all_goals rintro rfl; exact absurd ha.2.1 (by decide)
+  all_goals rintro rfl; exact absurd ha.2.1 (by simp only [Addr.eval]; decide)
 
 def Beyond (a : Word) := a.toNat < 0x104000 ∨ 0x800200 ≤ a.toNat
 
