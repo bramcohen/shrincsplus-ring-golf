@@ -132,3 +132,17 @@ I parsed MatrixCheck's literal definitions and compared the construction against
 | Cheap.terminal(g,False), strict growth in §3.1 | 10831328076850225188022 |
 
 Use the first row only for reproducing MatrixCheck.value_eq. The second uses identical triple mixing and changes the terminal vectors. This was a Python check of the recipes against the fixture, with no Lean build or kernel timing.
+
+## Which terminal pays J3
+
+**Use Cheap.terminal(g,False) for J3. The 2,224,520,771-tick allowance stands.** It is a sum of pooled upper bounds. In Uniform2754WorkerThreeInteriorCheap.py the affine profile is Profile(20,False,2224525675). Its value function passes profile.private to terminal at both guards. Uniform2754WorkerThreeSplitAudit2752.py, affine_rows, pools these affine numerators by width and load before applying one ceiling per pair. I compared the first 25 rows of the [SplitAudit table](Uniform2754WorkerThreeSplitAudit2752.md) to §4.4 of [InteriorJointClosure](InteriorJointClosure2752.md). All 75 entries agree. Their sum is 2,220,768,243. Adding the 3,752,528 spill gives the stated allowance. The 4,904 saving against 2,224,525,675 comes from pooling. The benchmark still has to establish the 75 inequalities for the unpacked kernel.
+
+I also replayed **all selected bands of (16,4)** in Python, holding Cheap.blend and the selected predecessors fixed. For each numerator sum S I computed ceil(J.weights()[16,4] × S / (16^4 × 2^200)).
+
+| Evaluator and terminal | S | Ticks |
+|---|---:|---:|
+| Fold.value with legacy Fold.terminal | 14930709677604882407364006 | 3,172 |
+| Fold.value with strict Cheap.terminal(g,False) | 13961085326280090662392264 | 2,966 |
+| Cheap.value with affine profile | 13963018984659526964262015 | 2,967 |
+
+The legacy choice already exceeds cs75 0 4 by 205 ticks. The strict unpacked evaluation fits with one tick left. Keep 2,967 as this pair's allowance.
