@@ -28,6 +28,7 @@ open Stores.Owner.LogRows (rootTag)
 structure OwnerView (x : Paid) (A c : ℕ → ℕ) (L : Finset (Cache.Slot h)) (s : MachineState) : Prop where
   origins : Origins x h A c L s
   lane : Live.Lane A c L s
+  hot : ∀ z, Cache.Hot s z ↔ z ∈ L
   first : At A c 2 (s.getReg .x17)
   second : At A c 3 (s.getReg .x18)
   keys : rootTag (s.getMem (s.getReg .x17)) = rootTag (s.getMem (s.getReg .x18))
@@ -44,7 +45,7 @@ theorem Evidence.view (live : Evidence A c L s t (ptr::xs))
   have bit : u.getReg .x14 = s.getReg .x14 := scan.out.left.regs .x14 (by unfold scratch; decide)
   obtain ⟨first,_,_,_⟩ := scan.out.next ptr xs rfl
   have order := live.order ptr (by simp)
-  refine ⟨born.offer live.book.left st scan,(book.lanes fit).1,?_,?_,?_⟩
+  refine ⟨born.offer live.book.left st scan,(book.lanes fit).1,book.cache.left,?_,?_,?_⟩
   · change At A c 2 (orderedLeft u)
     rw [orderedLeft,first,BitVec.add_sub_cancel,draw,bit]
     exact order.1

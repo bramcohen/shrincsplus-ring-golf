@@ -63,3 +63,35 @@ Hit and OwnerView. A proof about the Hit alone does not identify
 that view. Also fixed join replies and carry cannot be inferred from
 the labels by definition. Thus the trace lemma is conditional until
 the realization and choice problems are resolved.
+
+## Restrict correctness to table vectors
+
+The initial Lean Certified required correctness on every abstract
+array T. That quantifier is too strong. Take two ranks at a single
+quarter site, one present and one absent. Preserve all present
+entries. Set step zero of the absent rank equal to step zero of the
+present rank, and step one different, for example choosing 1 if
+the present step is 0 and 0 otherwise. The two unary calls have
+the same row, position, site, degree and argument. A single table
+cannot produce the two different step-one projections. Thus
+resultAt on the modified vector is none. Plan.transfer would
+preserve the original successful result, a contradiction. This
+counterexample applies whenever such an active partial site occurs.
+
+In fact this deterministic implication holds for either kind of
+site, since both hValue and qValue apply eval to a common trail
+starting at their respective step-zero projections. At step one
+substitution of the equal initial projections suffices.
+
+For controlReplay require evaluation on the observed input and on
+physical trial vectors only. The latter have the form
+
+```lean
+vectorAt p (physicalZeros sk q p) q
+```
+
+for a key sk and table q. The trial uses exactly this expression.
+No assumption about unrealizable arrays is needed. The original
+input is covered directly by the first evaluation equation. The
+choice of an existentially realizing reading across different
+physical completions remains a separate problem.
