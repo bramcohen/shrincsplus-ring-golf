@@ -9831,6 +9831,7 @@ globs = [
   "Uniform2752NonceColumnMenu",
   "Uniform2752NonceCompare",
   "Uniform2752NonceCounted",
+  "Uniform2752NonceDeepAddress",
   "Uniform2752NonceDiagonal",
   "Uniform2752NonceDraw",
   "Uniform2752NonceDrawCharge",
