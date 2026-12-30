@@ -57,19 +57,22 @@ theorem ownerRange (lt : R < 2^(OwnerPath.top (PathWire.owner K)+1)) (le : m ≤
     Nat.pow_le_pow_right (by decide) (by omega)
   have offset := ownerOffset lt (show m ≤ OwnerPath.top (PathWire.owner K)+1 by omega)
   rw [ownerIndex,(routeFacts K).2.1]
-  refine ⟨by omega,by omega,?_⟩
+  have upper := Nat.add_lt_add_left offset (2^(OwnerPath.top (PathWire.owner K)+1-m))
+  rw [← Nat.two_mul] at upper
+  refine ⟨Nat.le_trans min (Nat.le_add_right _ _),
+    Nat.lt_of_lt_of_le upper (Nat.mul_le_mul_left 2 max),?_⟩
   intro pos
   have small : 2^(OwnerPath.top (PathWire.owner K)+1-m+1) ≤ 2^(OwnerPath.top (PathWire.owner K)+1) :=
     Nat.pow_le_pow_right (by decide) (by omega)
-  rw [pow_succ] at small
-  omega
+  rw [Nat.pow_succ,Nat.mul_comm _ 2] at small
+  exact Nat.lt_of_lt_of_le upper small
 
 theorem ownerStep (K : Fin 4) (R : ℕ) (le : m ≤ OwnerPath.top (PathWire.owner K)) :
     ownerIndex K R m = 2*ownerIndex K R (m+1) + R / 2^m % 2 := by
   have div : R / 2^(m+1) = R / 2^m / 2 := by rw [pow_succ,Nat.div_div_eq_div_mul]
   unfold ownerIndex
-  rw [div,show OwnerPath.top (PathWire.owner K)+1-m = OwnerPath.top (PathWire.owner K)+1-(m+1)+1 by omega,pow_succ]
-  omega
+  rw [div,show OwnerPath.top (PathWire.owner K)+1-m = OwnerPath.top (PathWire.owner K)+1-(m+1)+1 by omega,
+    Nat.pow_succ,Nat.mul_add,Nat.add_assoc,Nat.div_add_mod,Nat.mul_comm _ 2]
 
 theorem ownerBit (lt : R < 2^(OwnerPath.top (PathWire.owner K)+1)) (le : m ≤ OwnerPath.top (PathWire.owner K)) :
     OwnerPath.bit R m = 0 ↔ R / 2^m % 2 = 0 := by
