@@ -96,3 +96,57 @@ Check the extreme legal numbers of old runs and free arrivals for each
 book and compulsory position, using all outgoing counts. The 11,424
 resulting exact-mask fields agree with the integer recurrence. The Lean
 identity treats all counts and all support masks.
+
+## From the fields to slot costs
+
+Fix the incoming and outgoing states and a set of allowed total
+arrival counts in 0 through 14. Intersect with feasibility for the
+chosen compulsory position. Removing the compulsory count is now
+injective on this set, since all remaining totals are at least f.
+Use its image as the summation set for the 328-bit fields. Each
+extracted field divided by 2^320 equals the corresponding sum of
+`Law.pay` over the original allowed totals. Infeasible totals had
+zero cost. This works for either cut of an exit bracket.
+
+For the ordinary operator multiply these sums by the cost of the
+miss mask and sum over passing masks. For a changed block multiply
+the free sum by the price with the fee erased, and add the forced
+sums with the original price and compulsory-position masses. The
+pass predicate always uses the original mask, including for a free
+change. Distributivity and commuting finite sums justify this order.
+
+## Computing a helper count without a quadratic scan
+
+Keep the alphabet in its existing order, with a 16-bit field per
+word. Write R = 65536, n for the number of words and T = (R^n−1)/(R−1).
+For a coordinate j, shift the alphabet right by 4j and mask with 15T.
+The resulting field i contains the jth digit of word i. For a
+threshold t between 0 and 16 subtract these digits from (15+t)T.
+Each field lies between 0 and 31, so there is no borrow. Retain
+only bit 4 with the mask 16T. It is set exactly when the original
+digit is strictly less than t. Threshold 16 imposes no restriction.
+
+Take the bitwise intersection of these four packed comparisons.
+Reducing modulo 65535 sums the remaining fields since R is 1
+modulo R−1. There are at most 2048 words, so this sum is at most
+32768. Division by 16 gives the exact count, with repeated digit
+words included. An inclusive stay test imposes thresholds at the
+positions in D at or after its start. A stop at d requires d outside
+D and imposes thresholds only from the start up to but excluding d.
+These are the same helper tests used in the linear factors above.
+
+For evaluating the outer sum, take the least significant word of
+the alphabet as a target and divide the alphabet by R to advance.
+After i divisions the low word is exactly the word used at index i
+by the signature code. Iterate for n steps, including any leading
+zero words. Summing one summand per target this way gives the same
+polynomial as the grouped formula by distributivity. In particular
+the base chosen at argument 1 also agrees, so both methods extract
+the same coefficient at every carry index.
+
+For reusing the result across carry indices, take the same base
+2^800 throughout. The bound at n = 2048, c = 33, m = 14 and f = 1
+is 2^759. Every coefficient is at most P(1), so extraction works
+in this fixed base as well. The script also compares the packed
+threshold calculation to direct helper counts at all 16 subsets
+for each of the 1,004 distinct targets across the four alphabets.

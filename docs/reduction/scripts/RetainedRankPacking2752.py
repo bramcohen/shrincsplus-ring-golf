@@ -10,6 +10,24 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from Uniform2754WorkerThreeEarly import blocks as blocks
 
 
+def check_rectangles(book, words):
+    # Repeated words need not be adjacent for this comparison.
+    n = sum(words.values())
+    ones = (65536**n - 1) // 65535
+    data = sum(sum(d << (4*j) for j, d in enumerate(word)) << (16*i)
+               for i, word in enumerate(words.elements()))
+    flags = [[((15+t)*ones - ((data >> (4*j)) & (15*ones))) & (16*ones)
+              for t in range(17)] for j in range(4)]
+    for target in words:
+        expected = blocks.CH.losses(target, words)
+        for mask in range(16):
+            match = 16*ones
+            for j, digit in enumerate(target):
+                match &= flags[j][digit if mask >> j & 1 else 16]
+            assert match % 65535 == 16*expected[mask], (book, target, mask)
+    return 16*len(words)
+
+
 def inclusive(group, support, force, c, m, last):
     # The five start positions retain their joint distribution over targets.
     def evaluate(base):
@@ -39,12 +57,13 @@ def main():
                 for m in range(15))
     assert bound < 2**328
     print("field bound", bound)
-    checked = 0
+    checked = rectangles = 0
     for book, support in enumerate((0, 12, 15, 15)):
         n, first, last = blocks.sizes(book)
         words = blocks.CH.words(book)
         assert sum(words.values()) == n
         print("book", book, "words", n, "unique", len(words))
+        rectangles += check_rectangles(book, words)
         profiles = blocks.CH.profiles(book)
         for force in [-1, *(i for i in range(4) if support >> i & 1)]:
             law = blocks.law(book, support, force)
@@ -57,6 +76,7 @@ def main():
                         digits = [blocks.ceildiv(x * 2**320, den) for x in exact]
                         assert sum(x << (328 * i) for i, x in enumerate(digits)) == law[c][h][m]
                         checked += len(digits)
+    print("matched threshold counts", rectangles)
     print("matched mask fields", checked)
 
 
