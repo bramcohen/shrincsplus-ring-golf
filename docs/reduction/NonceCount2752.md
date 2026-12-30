@@ -579,3 +579,20 @@ with a separate pointer choice. Its success and label fields
 alone are needed here. The selected pointer, visit requests,
 hide agreement and active-branch locality remain separate
 obligations. No uniqueness of successful witness is used.
+
+### Installing the vector before expansion
+
+For each member compute L from its seed function and the ordinary
+table. Give a request provider the lifted label lists lookup L,
+so all request indices are intrinsically members. Install success
+and labels from L, keeping the provider's chosen labels, unary
+and binary requests and their read functions. Extend the recorded
+predicate by precisely the ring queries at inactive positions
+whose row is zero or whose degree is below seven. This changes
+no active position by injectivity of widened packed positions.
+The menu edits do not affect seed or ordinary table. Therefore
+the vector recomputed on sourceRows is definitionally L, and
+RecordsLeaf follows by the new disjunct. Combine ranksOfVector
+with sourceBefore and inactivePopulation. The remaining SourceData
+concerns the base fields and away agreement, not the implication
+from issue to cache success or the injection of list positions.
