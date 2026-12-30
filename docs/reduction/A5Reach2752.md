@@ -368,3 +368,41 @@ and rankSame and heapSame transport the root budget. This leaves
 rank at one plus 18 at the bucket head, with all slot and heap
 credits intact. The next obligation is the bucket scan on a
 diagonal RootBucket with the draw and n+1 < 2^21.
+
+## Resuming a physical root bucket
+
+Extend State by a suspended bucket. At return y let u be the
+reloaded state. Require a physical Charge (0,19) y→u, StableWords
+and stack at u, a diagonal RootBucket at u with the draw and small
+row index. The budgets at y are heapBlocks at u and ordinary
+computed at y with rank at u plus 37. This does not assume a
+seek at y. Stable words preserve slots and pad, hence the prefix
+rule gives this turn from the rank-plus-18 bucket turn at u.
+Keep the latter as a separate Remaining obligation.
+
+To implement that turn, run both_scans on two copies and retain
+the first Steps path (≤14). Duplicate its Result, pc, empty and
+next fields in Scanned, and obtain both suffixes from that Result.
+For [] take the single four-step advance, duplicate the Write
+in Moved and transport Evidence, Context, Directory and RootCarry
+through the empty exit. rootEnd preserves rank and heapBlocks.
+Enter the ordinary root seek, with strict decrease 18.
+
+For a cons, offerSteps costs five more, giving ≤19. Use the
+station, occupied roots, held tables, and nonzero count for Ready.
+The continuation allowance at the offer is the same heap budget
+and rank + 39 + 40*(slots−1) + 39*heapBlocks. Since slots is
+positive, that leaves exactly 19 ordinary cycles for the prefix.
+For Done and Resume, the callback pc excludes all other exit
+constructors. Apply creditResume with cost parameter zero to
+recover pad < 14 and the slot debit. Preserved.callback yields
+Held. Duplicate the same Done and Resume in Reach.next from
+Reach.start, so Evidence.reach, Context.reach, Directory.reach,
+Resting.reach and RootCarry.reach give the next RootBucket.
+The Restart.active run witnesses the 19 reload steps. rootPath
+preserves the heap and rank to that reloaded state. With slots
+decreased by one the suspended checkpoint fits with two cycles
+spare. The physical callback itself is already charged by
+LocalSeek.lift. For selection use Evidence.hit and the physical
+owner route and records at the offered state, then selected_iff,
+OwnerFinish.returned and OwnerFinish.ready for SelectedReturn.
