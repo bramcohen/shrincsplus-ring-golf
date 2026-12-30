@@ -39,7 +39,9 @@ theorem AlignedAt.current (eq : AlignedAt d j s t)
 
 theorem firstCall (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
     (x : s.pc = pc 91) (y : t.pc = pc 91) (eq : AlignedAt d j s t) (hi : i < width d j) :
-    ∃ u v, Begun h s t u v (initial i j) n := by
+    ∃ u v, Begun h s t u v (initial i j) n ∧
+      Preserves s u ∧ Preserves t v ∧ (ColumnInput d j s → SerialBound j n u) ∧
+      (ColumnInput d j t → SerialBound j n v) := by
   obtain ⟨a,f,p,base⟩ := begin_column h l x
   obtain ⟨c,g,q,other⟩ := begin_column h r y
   let m := enter.res.toState s
@@ -68,29 +70,41 @@ theorem firstCall (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
       rw [sv,other,cap,w_add,tag]
     have left := f.trans fu
     have right := g.trans gv
-    obtain ⟨w₁,w₂,call⟩ := pairCall h (left.port l.port) (right.port r.port) pu pv
+    obtain ⟨w₁,w₂,call,lr,rrad⟩ := pairCall h (left.port l.port) (right.port r.port) pu pv
       (eq.common.move left.mem right.mem) tag' vals.toValue vals.r16 vals.r17 vals.r18
     have lu := Charge.steps h iu (by rw [p]; decide) (by rw [p]; decide) (by omega)
     have rv := Charge.steps h iv (by rw [q]; decide) (by rw [q]; decide) (by omega)
     have ll := left.trans call.l.toHold
     have rr := right.trans call.r.toHold
-    refine ⟨_,_,((a.trans lu).trans call.left).weaken (by omega),
+    refine ⟨_,_,⟨((a.trans lu).trans call.left).weaken (by omega),
       ((c.trans rv).trans call.right).weaken (by omega),ll,rr,call.l.next,call.r.next,
       call.l.base.trans (bu.trans base),call.l.tag.trans tag,
       eq.current ll rr call.value ?_ (call.r.tag.trans call.l.tag.symm),
-      highKeep ((first.trans (kept mu.mem mv.mem)).trans call.kept)⟩
+      highKeep ((first.trans (kept mu.mem mv.mem)).trans call.kept)⟩,
+      Preserves.frame (fun a ha _ => (call.frame a (by omega)).trans (congrFun mu.mem a)),
+      Preserves.frame (fun a ha _ => (call.other a (by omega)).trans (congrFun mv.mem a)),
+      fun cond => lr j n (mu.radix.trans (cond.pair zero)),
+      fun cond => rrad j n (mv.radix.trans (cond.pair (eq.guard.mpr zero)))⟩
     rw [call.r.base,bv,other,call.l.base,bu,base]
   next nz =>
-    obtain ⟨u,v,call⟩ := seedCall h (f.port l.port) (g.port r.port)
+    obtain ⟨u,v,call,lr,rrad⟩ := seedCall h (f.port l.port) (g.port r.port)
       (p.trans (if_neg nz)) (q.trans (if_neg nz)) (eq.common.move f.mem g.mem)
       (other.trans base.symm)
     have ll := f.trans call.l.toHold
     have rr := g.trans call.r.toHold
-    refine ⟨_,_,(a.trans call.left).weaken (by decide),(c.trans call.right).weaken (by decide),
+    refine ⟨_,_,⟨(a.trans call.left).weaken (by decide),(c.trans call.right).weaken (by decide),
       ll,rr,call.l.next,call.r.next,call.l.base.trans base,?_,
-      eq.current ll rr call.value ?_ (call.r.tag.trans call.l.tag.symm),highKeep (first.trans call.kept)⟩
+      eq.current ll rr call.value ?_ (call.r.tag.trans call.l.tag.symm),highKeep (first.trans call.kept)⟩,
+      Preserves.frame (fun a ha _ => call.frame a (by omega)),
+      Preserves.frame (fun a ha _ => call.other a (by omega)),?_,?_⟩
     · rw [call.l.tag,base,w_add,choice]
     · rw [call.r.base,other,call.l.base,base]
+    · intro cond
+      rw [cond.seed nz,choice]
+      exact lr
+    · intro cond
+      rw [cond.seed (fun e => nz (eq.guard.mp e)),choice]
+      exact rrad
 
 #print axioms AlignedAt.current
 #print axioms firstCall

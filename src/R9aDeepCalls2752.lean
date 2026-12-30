@@ -1,4 +1,5 @@
 import SignLogRingTwinDescend2752
+import SignLogA5RingRange2752
 
 /-! See R9aDeep2752.md. -/
 noncomputable section
@@ -43,38 +44,45 @@ variable {s t : MachineState}
 
 theorem seedCall (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 94) (y : t.pc = pc 94)
     (eq : Fixed s t) (base : t.getReg .x4 = s.getReg .x4) :
-    ∃ u v, Calls h s t u v (s.getReg .x4 + w (256*35)) 24 := by
+    ∃ u v, Calls h s t u v (s.getReg .x4 + w (256*35)) 24 ∧ SerialBound 45 35 u ∧ SerialBound 45 35 v := by
   obtain ⟨a,b,c⟩ := seed_exact x l h
   obtain ⟨d,e,f⟩ := seed_exact y r h
   rw [base] at e
   have same := seedQ l r eq.header eq.pad eq.low eq.high base
   have ans := reply (s := seed.res.toState s) (t := seed.res.toState t) h
     ⟨l.mode,l.input,l.len,l.output⟩ ⟨r.mode,r.input,r.len,r.output⟩ same
-  exact ⟨_,_,a,d,b,e,c,f,eq.move b.mem e.mem,ans.seed_value⟩
+  exact ⟨_,_,⟨a,d,b,e,c,f,eq.move b.mem e.mem,ans.seed_value⟩,seedBound _,seedBound _⟩
 
 theorem pairCall (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 136) (y : t.pc = pc 136)
     (eq : Fixed s t) (serial : t.getReg .x28 = s.getReg .x28) (first : Value s t)
     (e16 : t.getReg .x16 = s.getReg .x16) (e17 : t.getReg .x17 = s.getReg .x17)
     (e18 : t.getReg .x18 = s.getReg .x18) :
-    ∃ u v, Calls h s t u v (s.getReg .x28) 34 := by
+    ∃ u v, Calls h s t u v (s.getReg .x28) 34 ∧
+      (∀ j n, s.getReg .x3 = 131 → SerialBound j n u) ∧
+      (∀ j n, t.getReg .x3 = 131 → SerialBound j n v) := by
   obtain ⟨a,b,c⟩ := pair_exact x l h
   obtain ⟨d,e,f⟩ := pair_exact y r h
   rw [serial] at e
   have same := pairQ l r eq.header eq.pad serial first.low first.mid first.high e16 e17 e18
   have ans := reply (s := pair.res.toState s) (t := pair.res.toState t) h
     ⟨l.mode,l.input,l.len,l.output⟩ ⟨r.mode,r.input,r.len,r.output⟩ same
-  exact ⟨_,_,a,d,b,e,c,f,eq.move b.mem e.mem,ans.pair_value first.radix⟩
+  exact ⟨_,_,⟨a,d,b,e,c,f,eq.move b.mem e.mem,ans.pair_value first.radix⟩,
+    fun j n rad => pairBound j n (s := answer h (pair.res.toState s)) rad,
+    fun j n rad => pairBound j n (s := answer h (pair.res.toState t)) rad⟩
 
 theorem linkCall (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 168) (y : t.pc = pc 168)
     (eq : Fixed s t) (serial : t.getReg .x28 = s.getReg .x28) (first : Value s t) :
-    ∃ u v, Calls h s t u v (s.getReg .x28 - 256) 27 := by
+    ∃ u v, Calls h s t u v (s.getReg .x28 - 256) 27 ∧
+      (∀ j n, SerialBound j (n+1) s → SerialBound j n u) ∧
+      (∀ j n, SerialBound j (n+1) t → SerialBound j n v) := by
   obtain ⟨a,b,c⟩ := link_exact x l h
   obtain ⟨d,e,f⟩ := link_exact y r h
   rw [serial] at e
   have same := linkQ l r eq.header eq.pad serial first.low first.mid first.high
   have ans := reply (s := link.res.toState s) (t := link.res.toState t) h
     ⟨l.mode,l.input,l.len,l.output⟩ ⟨r.mode,r.input,r.len,r.output⟩ same
-  exact ⟨_,_,a,d,b,e,c,f,eq.move b.mem e.mem,ans.link_value first.radix⟩
+  exact ⟨_,_,⟨a,d,b,e,c,f,eq.move b.mem e.mem,ans.link_value first.radix⟩,
+    fun _ _ bound => bound.link h,fun _ _ bound => bound.link h⟩
 
 
 theorem Calls.kept {h : Hash} {tag : Word} {cost : ℕ} {u v : MachineState}

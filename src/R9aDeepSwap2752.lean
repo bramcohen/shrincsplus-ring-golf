@@ -41,6 +41,8 @@ structure Swapped (h : Hash) (d j : ℕ) (s t u v : MachineState) : Prop where
   common : Fixed u v
   keep : HighKeep s t u v
   ready : ReadyPair d j u v
+  bounded : 2 ≤ j+1 → RowInput d (j+1) s → RowResult s u (j+1)
+  bounded' : 2 ≤ j+1 → RowInput d (j+1) t → RowResult t v (j+1)
 
 theorem oneRow (h : Hash) (l : Start d (j+1) s) (r : Start d (j+1) t)
     (x : s.pc = pc 63) (y : t.pc = pc 63) (eq : Fixed s t)
@@ -66,10 +68,17 @@ theorem oneRow (h : Hash) (l : Start d (j+1) s) (r : Start d (j+1) t)
     (fun a _ => congrFun mf a)
   have last : Retain u v e f := kept me mf
   refine ⟨e,f,left.weaken (one_row (width_max _ _) ka),right.weaken (one_row (width_max _ _) oc),
-    pe,pf,re,rf,fl,fr,eq.move fl fr,((highKeep (kept pm qm)).trans body.keep).trans (highKeep last),?_⟩
+    pe,pf,re,rf,fl,fr,eq.move fl fr,((highKeep (kept pm qm)).trans body.keep).trans (highKeep last),?_,?_,?_⟩
   · intro _
     exact ⟨(swap_radix pv fv).trans ((body.radix (width_pos _ _)).trans (swap_radix pu eu).symm),
       body.data.move last (buffer_ok _) (width_max _ _)⟩
+  · intro lo input
+    exact rowBounds input lo hj pt pm me (swap_radix pu eu)
+      (body.bounded (input.setup pt))
+  · intro lo input
+    apply rowBounds input lo hj qt qm mf (swap_radix pv fv)
+    rw [eq.cap (j+1) hj]
+    exact body.bounded' (input.setup qt)
 
 #print axioms alignRows
 #print axioms oneRow

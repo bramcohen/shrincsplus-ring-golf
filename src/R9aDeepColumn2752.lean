@@ -41,11 +41,17 @@ structure AdvancedAt (h : Hash) (d j i n : ℕ) (s t u v : MachineState) : Prop 
   keep : HighKeep s t u v
   radix : v.getReg .x3 = u.getReg .x3
   write : ∀ a, Lane (source (w (buffer j)) i) a → Agree u v a
+  want : u.getReg .x29 = s.getReg .x29
+  guard : u.getReg .x31 = s.getReg .x31
+  want' : v.getReg .x29 = t.getReg .x29
+  guard' : v.getReg .x31 = t.getReg .x31
+  bounded : ColumnInput d j s → SerialResult s u (initial i j) j n
+  bounded' : ColumnInput d j t → SerialResult t v (initial i j) j n
 
 theorem oneColumn (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
     (x : s.pc = pc 91) (y : t.pc = pc 91) (eq : AlignedAt d j s t)
     (hi : i < width d j) (hj : j ≤ 45) : ∃ u v, AdvancedAt h d j i n s t u v := by
-  obtain ⟨a,c,beg⟩ := firstCall h l r x y eq hi
+  obtain ⟨a,c,beg,prior,otherPrior,radl,radr⟩ := firstCall h l r x y eq hi
   have fit : initial i j + 256*n < 2^64 := by
     have := width_max d j
     have := l.bound
@@ -61,7 +67,9 @@ theorem oneColumn (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
   have allKeep := (beg.keep.trans run.keep).trans (highKeep keep)
   refine ⟨_,_,((beg.left.trans run.left).trans lu).weaken (by omega),
     ((beg.right.trans run.right).trans rv).weaken (by omega),pu,pv,site,other,
-    ll.mem.trans frame,rr.mem.trans frame',?_,allKeep,run.current.value.radix,write⟩
+    ll.mem.trans frame,rr.mem.trans frame',?_,allKeep,run.current.value.radix,write,
+    ll.reg .x29 (by decide),ll.reg .x31 (by decide),
+    rr.reg .x29 (by decide),rr.reg .x31 (by decide),?_,?_⟩
   · refine ⟨run.current.common.move frame frame',?_,?_⟩
     · change f.getReg .x31 = 0 ↔ e.getReg .x31 = 0
       rw [rr.reg .x31 (by decide),ll.reg .x31 (by decide)]
@@ -69,6 +77,24 @@ theorem oneColumn (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
     intro z
     have zero : s.getReg .x31 = 0 := (ll.reg .x31 (by decide)).symm.trans z
     exact ⟨run.current.value.radix, allKeep.bufferEq (eq.child zero).2 (width_max _ _)⟩
+  · intro cond
+    have serial := run.bounded j hj (l.keep beg.l).path
+      (by rw [beg.l.reg .x29 (by decide)]; exact fun top => cond.skip top i hi) (radl cond)
+    have last := saveBounds (l.keep ll) hi
+    refine ⟨serial.radix,(prior.trans serial.keep).trans last,?_,?_⟩
+    · intro m hm hit
+      exact last _ (by omega) (serial.path m hm (hit.trans (beg.l.reg .x29 (by decide)).symm))
+    · intro m hm hit
+      exact last _ (by decide) (serial.guard m hm (hit.trans (beg.l.reg .x31 (by decide)).symm))
+  · intro cond
+    have serial := run.bounded' j hj (r.keep beg.r).path
+      (by rw [beg.r.reg .x29 (by decide)]; exact fun top => cond.skip top i hi) (radr cond)
+    have last := saveBounds (r.keep rr) hi
+    refine ⟨serial.radix,(otherPrior.trans serial.keep).trans last,?_,?_⟩
+    · intro m hm hit
+      exact last _ (by omega) (serial.path m hm (hit.trans (beg.r.reg .x29 (by decide)).symm))
+    · intro m hm hit
+      exact last _ (by decide) (serial.guard m hm (hit.trans (beg.r.reg .x31 (by decide)).symm))
 
 #print axioms HighKeep.bufferEq
 #print axioms oneColumn

@@ -30,6 +30,8 @@ structure Down (h : Hash) (d k : ℕ) (s t u v : MachineState) : Prop where
   common : Fixed u v
   keep : HighKeep s t u v
   data : BufferEq (w (buffer 2)) (width d 2) u v
+  bounded : RowInput d (k+1) s → RangeResult s u k
+  bounded' : RowInput d (k+1) t → RangeResult t v k
 
 theorem toLabels (h : Hash) (k : ℕ) (hk : k ≤ 44) (l : Start d (k+1) s) (r : Start d (k+1) t)
     (x : s.pc = if 2 ≤ k+1 then pc 63 else pc 218)
@@ -40,7 +42,7 @@ theorem toLabels (h : Hash) (k : ℕ) (hk : k ≤ 44) (l : Start d (k+1) s) (r :
   | zero =>
     rw [if_neg (by decide)] at x y
     exact ⟨s,t,empty_charge h s,empty_charge h t,x,y,l,r,fun _ _ => rfl,fun _ _ => rfl,
-      eq,fun _ _ e => e,(ready (by decide)).2⟩
+      eq,fun _ _ e => e,(ready (by decide)).2,(fun _ => rangeZero s),(fun _ => rangeZero t)⟩
   | succ k ih =>
     rw [if_pos (by omega)] at x y
     obtain ⟨u,v,first⟩ := oneRow h l r x y eq ready (by omega)
@@ -49,11 +51,19 @@ theorem toLabels (h : Hash) (k : ℕ) (hk : k ≤ 44) (l : Start d (k+1) s) (r :
     have right := first.right.trans last.right
     rw [first.frame.blocks_eq k (by omega)] at left right
     refine ⟨p,q,?_,?_,last.pc,last.other,last.l,last.r,first.frame.trans last.frame,
-      first.frame'.trans last.frame',last.common,first.keep.trans last.keep,last.data⟩
+      first.frame'.trans last.frame',last.common,first.keep.trans last.keep,last.data,?_,?_⟩
     · rw [blocks]
       exact left.weaken (by unfold allowance;omega)
     · rw [blocks]
       exact right.weaken (by unfold allowance;omega)
+    · intro input
+      have row := first.bounded (by omega) input
+      exact rangeSucc hk row (last.bounded
+        ⟨input.ok.move first.frame,input.last.move first.frame,fun _ => row.radix⟩)
+    · intro input
+      have row := first.bounded' (by omega) input
+      exact rangeSucc hk row (last.bounded'
+        ⟨input.ok.move first.frame',input.last.move first.frame',fun _ => row.radix⟩)
 
 theorem deepRows (h : Hash) (l : Start d 45 s) (r : Start d 45 t)
     (x : s.pc = pc 63) (y : t.pc = pc 63) (eq : Fixed s t) :

@@ -20,6 +20,8 @@ structure Ended (h : Hash) (s t u v : MachineState) (b n : ℕ) : Prop where
   r : Hold t v
   current : Running u v
   keep : HighKeep s t u v
+  bounded : SerialRun s u b n
+  bounded' : SerialRun t v b n
 
 variable {s t u v : MachineState} {b d j i n : ℕ}
 
@@ -40,10 +42,11 @@ theorem serialRun (h : Hash) (cur : Running s t) (ps : s.pc = pc 193) (pt : t.pc
     cases n with
     | zero =>
       have endpc := dest.trans (if_neg (by decide))
-      refine ⟨u,v,lu,rv,endpc,same.trans endpc,first.toHold,second.toHold,next,keep⟩
+      refine ⟨u,v,lu,rv,endpc,same.trans endpc,first.toHold,second.toHold,next,keep,
+        serialZero first y,serialZero second (cur.serial.trans y)⟩
     | succ n =>
       have step := dest.trans (if_pos (by omega))
-      obtain ⟨i,j,call⟩ := linkCall h (first.port l) (second.port r) step (same.trans step)
+      obtain ⟨i,j,call,lr,rr⟩ := linkCall h (first.port l) (second.port r) step (same.trans step)
         next.common next.serial next.value
       have li := first.toHold.trans call.l.toHold
       have rj := second.toHold.trans call.r.toHold
@@ -64,7 +67,9 @@ theorem serialRun (h : Hash) (cur : Running s t) (ps : s.pc = pc 193) (pt : t.pc
       have right := (rv.trans call.right).trans out.right
       rw [show 0+1+n = n+1 by omega] at left right
       refine ⟨z,q,left.weaken (by omega),right.weaken (by omega),out.pc,out.other,
-        li.trans out.l,rj.trans out.r,out.current,keep.trans tail⟩
+        li.trans out.l,rj.trans out.r,out.current,keep.trans tail,
+        serialSucc first y li call.frame (fun j => lr j n) out.bounded,
+        serialSucc second (cur.serial.trans y) rj call.other (fun j => rr j n) out.bounded'⟩
 
 #print axioms serialRun
 end Alias29.U2752.Signer.Scan.RingRows.Twin.Cross
