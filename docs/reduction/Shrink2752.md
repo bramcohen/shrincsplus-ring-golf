@@ -1138,3 +1138,5 @@ retains sharing across the four shifts and requires no precomputed
 W. Evaluate each core once per group of requested shifts.
 
 [ShrinkScalarCut2752](../../src/ShrinkScalarCut2752.lean) bounds the discarded digits after dividing each panel before multiplication.
+
+[ShrinkScalarList2752](../../src/ShrinkScalarList2752.lean) forms one unmasked weighted sum of pre-shifted panels for all requested shifts.
