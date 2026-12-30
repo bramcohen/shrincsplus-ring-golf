@@ -1,0 +1,9 @@
+# Physical measure review — case 3b
+
+**Pass at paper level.** [49f302d5c9](https://github.com/bramcohen/shrincsplus-ring-golf/blob/49f302d5c9/docs/reduction/ReaderMeasureProof2752.md#L333) resolves the remaining hold from [the recheck](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4f61a3888bc701f8b4419c111fb53942775126d1/docs/reduction/ReaderMeasureRecheck2752.md). No additional fee.
+
+Line 334 takes the marginal over coefficient layouts by summing all raw representatives at each layout first. This uses the service on the source side and [UpperLaw](Uniform2754WorkerThreeUpperLaw.md). For a candidate slot, line 336 fixes only the other groups and independent exterior data. Read Δ in that list as the deep bank. Recompute the upper service addresses from the varying coefficients. The full service as a function on arbitrary histories need not stay fixed.
+
+All columns share the group of g leaves, including the last short group. The point 22r+c+1 is injective on its slots. At most 2g distinct points are released before the test. Unavailability means the tested point is new. Agreement on the ordered prior openings suffices for exact prefix replay, since unavailable starts fall through to the tape and each available start has a fixed evaluation. Thus the eligible class is the full interpolation fibre. Its size is F^(2g+1−t) and imposing the guessed field value leaves F^(2g−t) choices. Invalid guesses contribute zero.
+
+The revised lines 41, 252 and 325–327 also correct cls, retain ρ for R9 exchange, and use the final endpoint W−1. The revised Python script passed. It reads the prescribed family word separately, includes the schedule function in the coarse key and checks the ordered polynomial classes over the five-element field. The actual layout marginal remains a mathematical input to that finite example.
