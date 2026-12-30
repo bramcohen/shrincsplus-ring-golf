@@ -9926,6 +9926,7 @@ globs = [
   "Uniform2752NonceSquareTable",
   "Uniform2752NonceStages",
   "Uniform2752NonceStamp",
+  "Uniform2752NonceStoredOperands",
   "Uniform2752NonceSupplier",
   "Uniform2752NonceTails",
   "Uniform2752NonceTarget",
