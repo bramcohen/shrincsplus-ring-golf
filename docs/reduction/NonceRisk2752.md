@@ -280,3 +280,8 @@ two embeddings into middle hits and padding using the 15-call ordinal.
 
 [NonceTransfer](../../src/Uniform2752NonceTransfer.lean) records the
 owners on the named local hypotheses and proves onBound and offBound.
+
+[NonceGrid.hK](../../src/Uniform2752NonceGrid.lean) sums both cases.
+Use R = S = Fin (2^128) for hI and hK and simplify Fintype.card_fin.
+Both use the identical projected witness. The gate wrappers themselves
+remain on the separate integration branch.
