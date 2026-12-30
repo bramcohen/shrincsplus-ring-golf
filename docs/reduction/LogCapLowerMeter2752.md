@@ -510,3 +510,43 @@ linear record allowance remain after reserving the return,
 as 77 + 11 + 400 ≤ 512. Count the record even on terminal
 indexed failure. When the scan exhausts, pay the 18 from the
 completed supplier step, no record is produced.
+
+## Child links on the selected path
+
+Let d be the route depth and r the route number after the HT1
+adjustment. At remaining depth n the parent frame is
+
+    J(n) = 2^(d−n) + floor(r / 2^(n+1)).
+
+It starts at J(d) = 1 and J(n) is twice J(n+1) plus bit n+1
+of r. At depth zero J(0) is below count/2. For HT0 and HT2
+it is at most 511. At HT1 it is at most 991 for r below 960
+on the long route, and at most 511 on the short route after
+subtracting 480. Every parent encountered is therefore internal.
+This check avoids a uniform depth assumption for HT1.
+
+Require each live record in an internal frame to have live
+children in its two child frames in left-right order. Starting
+with a pair at frames 2 and 3, induct down the selected path.
+The chosen record at each positive remaining depth is in the
+next internal frame, so its two pointers give the next pair.
+At zero only the two cells themselves need to be valid.
+
+An empty collection satisfies the link condition vacuously.
+A scan changes no lengths, and any operation preserving the
+child words of occupied internal entries transports the condition.
+For insertion, all old links point to records which remain live.
+The new slot is the only additional case. On an internal save
+require its two child words to name a pair in the pre-insertion
+collection. On a tip save there is no additional obligation.
+This argument allows earlier flags and bucket links to change.
+
+Distinct live or pending records occupy disjoint 32-byte
+intervals. In the same row subtract their indices and use
+stride 32. In different rows the earlier interval ends before
+the next row starts since the installed stride is 72 times
+capacity. Consequently a +16 link word in a live record cannot
+alias +24 in any record, including itself. The fresh slot is
+not live before its store, so every earlier +16 word survives
+the entire store. Read the new +16 word as the two zero-extended
+child pointers, both fitting 32 bits by arena bounds.
