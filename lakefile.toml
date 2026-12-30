@@ -4309,6 +4309,7 @@ globs = [
   "ReaderInstalledDecode2752",
   "ReaderInstalledDeep2752",
   "ReaderInstalledEntry2752",
+  "ReaderInstalledEquations2752",
   "ReaderInstalledEvidence2752",
   "ReaderInstalledExpanded2752",
   "ReaderInstalledForward2752",

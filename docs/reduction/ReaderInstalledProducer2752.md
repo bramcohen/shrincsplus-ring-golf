@@ -1206,3 +1206,7 @@ the final buffer without any inverse operation on hash outputs.
 For the next row, both reduced children of a column in range are in
 range. Indeed 2*i+b is strictly below twice the old power of two
 for b ≤ 1, reduction cannot increase it, and the remainder is < 2049.
+
+ReaderInstalledEquations2752 transcribes the node interface, the cut
+and endpoint reductions, and the child range lemma. Queue verification
+pending.
