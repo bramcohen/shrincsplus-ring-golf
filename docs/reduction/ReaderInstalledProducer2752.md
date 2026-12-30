@@ -229,3 +229,6 @@ applies. For each usable row take h = extend D ∅ u.val.2.2.1, giving
 the agreement field by evaluation on D. This constructs recordAt.
 The genuine overrides and capacity proof belong to the subsequent
 column placement, as explained in §2.
+
+ReaderInstalledMiddle2752 proves transport of the examined-list laws
+and the word equality at each matching candidate.
