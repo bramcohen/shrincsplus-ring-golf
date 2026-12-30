@@ -36,16 +36,18 @@ bucket buffers can hold stale data from earlier calls, but the search never read
 and every record read goes through the logical heap. So occupied slots of earlier visits do not
 enter the search.
 
-Lean (`SignLogHeapCommon2752`, no hypotheses beyond the agreement):
+Lean (`SignLogHeapTwoHash2752`, no hypotheses beyond the agreement):
 
-* `step_common`: hashes that agree on the requests both make at a configuration give the same
-  requests and the same successor.
-* `run_common`, `trail_add`: the same for `n` steps; trails split at any step.
-* `stop_common`: two runs from one configuration, each stopped first at `nᵢ`, under hashes that
-  agree on the common requests of the two trails, have `n₁ = n₂`, the same trail and the same end
+* `tip_answer_congr`, `step_congr`: hashes that agree on the requests both make at a
+  configuration give the same requests and the same successor.
+* `trail_add`, `queries_mem`: trails split at any step, and the requests of step `m < n` lie in
+  `trail c n`.
+* `two_hash`: two runs from one configuration, each stopped first at `nᵢ`, under hashes that
+  agree on the common requests of the two traces, have `n₁ = n₂`, the same trace and the same end
   configuration.
-* `outcome_kind`: the end case is fixed by the end heap (`RootHit ↔ active = 1`). With
-  `Outcome.sync`, both ends miss, or both are root hits with the same `x17`, `x18`.
+* `Outcome.sync` (`SignLogHeapSearchDet2752`): at one end heap both ends miss, or both are root
+  hits with the same `x17`, `x18`. The case is fixed by the heap (`RootHit` has `active = 1`, a
+  miss has `active ≠ 1`).
 
 ### 2.2 The offer callback
 
@@ -64,7 +66,7 @@ this call builds. The live-state claim is correct for the lower tree calls on th
 
 ## 3. Remaining work
 
-* **Lean, lower calls.** Lift `stop_common` through the offer rounds. Per round, the heap, `PAD`
+* **Lean, lower calls.** Lift `two_hash` through the offer rounds. Per round, the heap, `PAD`
   and the counter at the next root seek are a function of `I`, the header words, `TARGET`, the
   previous `PAD` and counter, and the answers. That needs a logical round function with its link to
   `Offers.Search` / `Again` (`SignLogHeapSearchOffer2752`), then the two-state corollary: same
