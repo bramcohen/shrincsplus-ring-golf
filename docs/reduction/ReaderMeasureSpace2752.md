@@ -414,3 +414,6 @@ for the pair of zero-extended blocks at the reference carry.
 Apply exit_eq and the mask induction. This discharges LocalRows
 for the chart exchange without comparing secret keys or post-swap
 service histories.
+
+ReaderMeasureSplit2752.Split.copies implements the replacement laws
+by equivalence. context and same_column are explicit on its permutation.
