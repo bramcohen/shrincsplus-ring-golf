@@ -9824,6 +9824,7 @@ globs = [
   "Uniform2752NonceArrayTail",
   "Uniform2752NonceAssembly",
   "Uniform2752NonceAtom",
+  "Uniform2752NonceAwayVector",
   "Uniform2752NonceBankPay",
   "Uniform2752NonceBlockRanks",
   "Uniform2752NonceBranchPath",
