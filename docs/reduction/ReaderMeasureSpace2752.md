@@ -100,3 +100,49 @@ and column. marginal_total normalizes the exterior probability vector.
 ReaderMeasureFF2752.ff uses a dependent pair of the domain and its
 assignment, so equality transports along the free-set equality.
 The class predicate can select any union of entire fine indices.
+
+## Keeping the same leaves for the source
+
+Here is a way to avoid a second independent sample space in the
+representation proof. Augment the exterior by unused dummy words.
+Start with the decorated normalized source tree of TagLaw with
+secret type Unit, retaining the raw table, coins and all decorations.
+Draws over the layout image and over each layout fibre are normalized
+by Root.split. A Block is normalized by summing its point statement
+over all values. Thus Root.weight gives an early Draw. Its projection
+to (raw, dummy source) has mass Root.point with the trivial secret.
+Neither a sampled secret nor a physical completion is needed here.
+
+Append the two halves, conditional auxiliaries, free assignment
+and suffix by Space.draw. As a preliminary projection read the raw
+and dummy source from early and use the actual key of the two halves.
+The encoding is injective by key_lo and key_hi, hence bijective by
+the cardinality computation. Group first by fine index, eliminate
+auxiliaries by normalization and pick the unique column. This divides
+the early point mass by card SecretKey, exactly Root.point at the
+requested key. Transfer by sampler_point. This proves Represents
+on the actual Leaf type before any identification of free words.
+
+Now exchange dummy source words at the normalized copies of the
+physical free positions with the free assignment. Keep all copies
+on a shared cell synchronized. A sufficient local interface is a
+weight-preserving permutation of leaves whose preliminary projection
+after the permutation is the required source. For inverse placement
+maps that are fixed by replacement on the free set the exchange is
+its own inverse. Each changed normalized word and each free word
+costs the same factor, and all dependent decoration weights must be
+constant along that exchange. Thus the leaf price is unchanged.
+Reindex the filtered source sum by the permutation to obtain the
+same point probabilities. This proves the source claim with no
+independence assumption between source and exterior. For usability
+it suffices that the normalized failure decision before exchange is
+column-independent and unchanged by the exchange. The service may
+only use the permitted record projection of the augmented exterior.
+Dummy words give no additional inputs to a gate.
+
+For the concrete exchange it is enough to split a dummy table into
+outside and inside coordinates by an equivalence, reindex inside by
+the normalizing map, and swap the latter with w. When the map is
+adaptive, require that the split and the non-word decorations are
+unchanged by this replacement. This is a local stability obligation,
+not an assumption of the distributional conclusion.
