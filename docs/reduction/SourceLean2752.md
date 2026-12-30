@@ -1141,3 +1141,5 @@ the lane budget, by i+j+A≤b₀. Here i,j denote the two cold indices.
 This replaces the intermediate sleep triangles, lifted front,
 correlations and both binomial transforms by two short sums per mask
 and one extraction across all masks.
+
+[SourceSleepIndex2752](../../src/SourceSleepIndex2752.lean) identifies the two-rate sleepy recurrence with a reverse-price coefficient at N−y.
