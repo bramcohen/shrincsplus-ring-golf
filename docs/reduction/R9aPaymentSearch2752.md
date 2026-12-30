@@ -228,3 +228,26 @@ This specialization applies to the search with both actual and model
 operands in the A5 front. The independent positive-seek induction is
 also useful for a search supplied one callback at a time. Its generic
 transition hypotheses alone do not provide the model comparison.
+
+## The concrete kept predicate
+
+At h = 197 and T = 75723 the two place aliases both expand to
+S0 (Fin 512). The good tests coincide since 29 times 197 is 5713.
+Project the accepted answer to its two low coordinates and the joined
+input (i,j,k) of widths 4992, 2160 and 5713. The parsers have the
+same limb split, quotient and low token at this point. In the signer
+layout the rectangle index is
+
+    i + 4992 * (j + 2160 * (k % 29)).
+
+In the reader it is
+
+    (k % 29) * 10782720 + j * 4992 + i.
+
+These naturals agree by distributivity. Applying point at that same
+index gives both weighted coordinates, while the two low coordinates
+are unchanged. Thus every bare pick of p makes the reader return p.
+Use the indicator of the installed kept predicate on these places
+and rewrite by this equality to prove the kept implication. The
+successful picked visit for each kept place is still a separate
+installation input. No enumeration of the 256-bit domain is needed.
