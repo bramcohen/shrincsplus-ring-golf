@@ -699,3 +699,9 @@ checks, physical row, mix and date checks, recursion and evaluation.
 The concrete family, slice and physical witnesses and per-pair
 numerical comparisons remain external. None of those follows from
 the arithmetic of the tick sum alone.
+
+[HistoryTerminal](../../src/Uniform2752InteriorHistoryTerminal.lean)
+proves the last change and flag restrictions for the description
+trace. With the final center cap it satisfies goodEnd. A step
+vanishing off that support transfers from the raw address to addr
+without changing any side cost.
