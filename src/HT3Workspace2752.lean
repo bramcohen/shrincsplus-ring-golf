@@ -65,10 +65,10 @@ theorem CallerState.move (a : CallerState entry s) (stack : t.getReg .x2 = s.get
 /-- The exact instruction count at the 412-leaf return aligns the
 recorded cut with the call from the contest loader. -/
 theorem LeafReturn.packer
-    (a : LeafReturn sk h (initialState images2752 .sign (sk,msg)) s n c)
+    (a : LeafReturn sk h (initialState legacy2752 .sign (sk,msg)) s n c)
     (q : Word) (lo : 0x70000 ≤ q.toNat) (hi : q.toNat < 0x710e0) :
-    s.getMem q = (initialState images2752 .sign (sk,msg)).getMem q := by
-  let z := initialState images2752 .sign (sk,msg)
+    s.getMem q = (initialState legacy2752 .sign (sk,msg)).getMem q := by
+  let z := initialState legacy2752 .sign (sk,msg)
   let w := Signer.Entry.treeState z
   obtain ⟨start,inv⟩ := Signer.Entry.start sk msg
   have key : readBuffer w 0 32 = sk := (Prod.mk.inj (show
@@ -91,8 +91,8 @@ theorem LeafReturn.packer
 /-- The same caller data at the first parent, tip 516, the two sides
 of the comparison, and the resumed traversal. -/
 theorem Signer64.callerStates
-    (r : Signer64 sk h (initialState images2752 .sign (sk,msg)) s v x z y p q i j n) :
-    let entry := initialState images2752 .sign (sk,msg)
+    (r : Signer64 sk h (initialState legacy2752 .sign (sk,msg)) s v x z y p q i j n) :
+    let entry := initialState legacy2752 .sign (sk,msg)
     CallerState entry s ∧ CallerState entry v ∧ CallerState entry x ∧
       CallerState entry z ∧ CallerState entry y := by
   intro entry
@@ -112,7 +112,7 @@ theorem Signer64.callerStates
 /-- Both exits keep all previous timing, mark and value statements.
 No choice of continuation or data-dependent condition is assumed. -/
 theorem signer_route64_workspace (sk : SecretKey) (msg : Message) (h : Hash) :
-    let entry := initialState images2752 .sign (sk,msg)
+    let entry := initialState legacy2752 .sign (sk,msg)
     ∃ s v x z y p q i j n, Signer64 sk h entry s v x z y p q i j n ∧ CallerState entry y := by
   obtain ⟨_,_,_,_,_,_,_,_,_,_,r⟩ := signer_route64_values sk msg h
   exact ⟨_,_,_,_,_,_,_,_,_,_,r,r.callerStates.2.2.2.2⟩

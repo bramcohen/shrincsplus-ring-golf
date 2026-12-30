@@ -21,12 +21,12 @@ theorem pad_nat (i : Fin 36) : (pad i).toNat = 0x70d90 + 24*i.val := by
     show (16 : Word).toNat = 16 from rfl]
   omega
 
-theorem initial_zero (input : ShrincsGolf.Input images2752.sizes .sign) :
-    ZeroPads (initialState images2752 .sign input) := by
+theorem initial_zero (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    ZeroPads (initialState legacy2752 .sign input) := by
   intro i
-  have hd : dataBase (images2752.image .sign) = 0xff6000 := base_eq
-  have hl : (images2752.image .sign).data.length = 40960 := data_length
-  exact initialState_sign_getMem_zero images2752 input _ rfl rfl (by rw [pad_nat]; omega)
+  have hd : dataBase (legacy2752.image .sign) = 0xff6000 := base_eq
+  have hl : (legacy2752.image .sign).data.length = 40960 := data_length
+  exact initialState_sign_getMem_zero legacy2752 input _ rfl rfl (by rw [pad_nat]; omega)
     (by rw [hd,pad_nat]; omega) (by rw [hd,hl]; decide)
 
 theorem field_size (k : Fin 4) (i : Fin 36) :

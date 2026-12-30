@@ -95,14 +95,14 @@ theorem empty (zero : ∀ a, Region a → s.getMem a = 0) : inv [] (mem s) := by
   intro p
   simp [MachineState.getByte, zero _ (region3 p), zero _ (region2 p), extractByte, third, second]
 
-theorem initial (input : ShrincsGolf.Input images2752.sizes .sign) :
-    inv [] (mem (initialState images2752 .sign input)) := by
+theorem initial (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    inv [] (mem (initialState legacy2752 .sign input)) := by
   apply empty
   intro a ha
   unfold Region at ha
-  have hd : dataBase (images2752.image .sign) = 0xff6000 := base_eq
-  have hl : (images2752.image .sign).data.length = 40960 := data_length
-  exact initialState_sign_getMem_zero images2752 input a rfl rfl (by omega)
+  have hd : dataBase (legacy2752.image .sign) = 0xff6000 := base_eq
+  have hl : (legacy2752.image .sign).data.length = 40960 := data_length
+  exact initialState_sign_getMem_zero legacy2752 input a rfl rfl (by omega)
     (by rw [hd]; omega) (by rw [hd, hl]; decide)
 
 theorem mask_bit (p : Place) (i : Nat) :

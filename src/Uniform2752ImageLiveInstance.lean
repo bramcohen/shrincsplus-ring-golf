@@ -3,10 +3,11 @@ import Images2752
 import SignImagePlan2752
 
 /-!
-# Item 17e: the `LiveImage` instance at the 2,752 submission
+# Item 17e: the `LiveImage` instance at the earlier 2,752 submission `legacy2752`
 
-Statement. `image2752 I : LiveImage images2752 sk m lost mark visit (2^25) 26` (with
-`images2752.image .sign = Signer.image`, the 72,816-byte image of `SignImage2752`), built from
+Statement. `image2752 I : LiveImage legacy2752 sk m lost mark visit (2^25) 26` (with
+`legacy2752.image .sign = Signer.image`, the 72,816-byte image of `SignImage2752`; since 29 Dec
+`images2752` carries `SignerLog.image`, so this instance is stated on `legacy2752`), built from
 the named inputs `I : Inputs sk m lost mark visit`. Counter-free `LiveImage` is used rather than
 `CandidateImage`, because the 2,752 signer keeps its PAID count in memory, not in the counter
 registers x18–x20 that `CandidateImage.head`/`bodies` assume (docs/SignerImage2752Run.md;
@@ -38,7 +39,7 @@ satisfied, degenerately, at `lost := pure true` (no hash is outside the key even
 real image.
 
 Side theorem `loader_2752`: the four loader facts of `initial_inputs` (key offset 0, message offset
-48, layout valid, image small) hold for `images2752`, from `Admission2752.layout` and
+48, layout valid, image small) hold for `legacy2752`, from `Admission2752.layout` and
 `Signer.layout_ok`/`Signer.size_lt_limit`; so `run_failure_2752` is `run_failure_le_of_live` at
 the instance with only the `Signing` frame left.
 -/
@@ -57,7 +58,7 @@ noncomputable section
 set_option autoImplicit false
 
 /-- The 2,752 submission's sign image is `Signer.image`. -/
-theorem sign_image : images2752.image .sign = Signer.image := rfl
+theorem sign_image : legacy2752.image .sign = Signer.image := rfl
 
 /-- The named inputs of the instance: the image's attempt prices, its machine run, and two read
 facts of the visit model. -/
@@ -71,22 +72,22 @@ structure Inputs {Out : Type} (sk : SecretKey) (m : Message)
   hb : attB ≤ Alias29.Cycles.attempt
   ho : attO ≤ Alias29.Cycles.attemptAux
   machine : ∀ h : Hash, evalWithAnswerFn h lost = false →
-    LiveMachine (images2752.image .sign) h (Signer.Plan.plan finish attB attO) (2^25) 26
+    LiveMachine (legacy2752.image .sign) h (Signer.Plan.plan finish attB attO) (2^25) 26
       (Uniform2752.Loop.visitAt (job mark visit) m
-        (SaltWire.start (h (SaltWire.seed (initialState images2752 .sign (sk,m))))) (2^25) h)
+        (SaltWire.start (h (SaltWire.seed (initialState legacy2752 .sign (sk,m))))) (2^25) h)
       (fun n _ fs => Uniform2752.Loop.issuedOf (job mark visit) m
-        (SaltWire.start (h (SaltWire.seed (initialState images2752 .sign (sk,m))))) (2^25) h n fs)
-      [] (initialState images2752 .sign (sk,m))
+        (SaltWire.start (h (SaltWire.seed (initialState legacy2752 .sign (sk,m))))) (2^25) h n fs)
+      [] (initialState legacy2752 .sign (sk,m))
   window : ∀ h : Hash, evalWithAnswerFn h lost = false → ∀ n < 2^25,
     ∀ (a : BitVec 256) (p : Digest.Place),
     ∀ q ∈ footprint (liftM (visit (nonce (SaltWire.start
-        (h (SaltWire.seed (initialState images2752 .sign (sk,m))))) (2^25) n) a p) :
+        (h (SaltWire.seed (initialState legacy2752 .sign (sk,m))))) (2^25) n) a p) :
         OracleComp World (Stage ⊕ Out)),
-      q ∈ Set.range (SaltWire.message (initialState images2752 .sign (sk,m))) →
-      ∃ j : ℕ, j < 2^25 - n ∧ q = SaltWire.message (initialState images2752 .sign (sk,m))
-        (SaltWire.start (h (SaltWire.seed (initialState images2752 .sign (sk,m)))) + (j : Salt))
+      q ∈ Set.range (SaltWire.message (initialState legacy2752 .sign (sk,m))) →
+      ∃ j : ℕ, j < 2^25 - n ∧ q = SaltWire.message (initialState legacy2752 .sign (sk,m))
+        (SaltWire.start (h (SaltWire.seed (initialState legacy2752 .sign (sk,m)))) + (j : Salt))
   key_sep : ∀ q ∈ footprint (liftM lost : OracleComp World Bool),
-    q ∉ Set.range (SaltWire.message (initialState images2752 .sign (sk,m)))
+    q ∉ Set.range (SaltWire.message (initialState legacy2752 .sign (sk,m)))
 
 variable {Out : Type} {sk : SecretKey} {m : Message}
   {lost : OracleComp HashSpec Bool} {mark : Digest.Mark}
@@ -100,7 +101,7 @@ def footSet (sk : SecretKey) (m : Message)
   {q | ∃ (h : Hash) (salt : Salt) (a : BitVec 256),
     evalWithAnswerFn h (visit salt a p) = Sum.inl st ∧
     q ∈ Uniform2752.Asked.calls h (visit salt a p) ∧
-    q ∉ Set.range (SaltWire.message (initialState images2752 .sign (sk,m)))}
+    q ∉ Set.range (SaltWire.message (initialState legacy2752 .sign (sk,m)))}
 
 /-- The actual issue-read set: non-message queries called by some run of `visit _ _ p` that
 issues. -/
@@ -110,7 +111,7 @@ def okSet (sk : SecretKey) (m : Message)
   {q | ∃ (h : Hash) (salt : Salt) (a : BitVec 256) (b : Out),
     evalWithAnswerFn h (visit salt a p) = Sum.inr b ∧
     q ∈ Uniform2752.Asked.calls h (visit salt a p) ∧
-    q ∉ Set.range (SaltWire.message (initialState images2752 .sign (sk,m)))}
+    q ∉ Set.range (SaltWire.message (initialState legacy2752 .sign (sk,m)))}
 
 /-- The actual base set: the footprint of the key event. -/
 def baseSet (lost : OracleComp HashSpec Bool) : Set Query :=
@@ -118,7 +119,7 @@ def baseSet (lost : OracleComp HashSpec Bool) : Set Query :=
 
 /-- Item 17e: the `LiveImage` of the 2,752 signer at `fuel = 2^25`, `slots = 26`. -/
 def image2752 (I : Inputs sk m lost mark visit) :
-    LiveImage images2752 sk m lost mark visit (2^25) 26 where
+    LiveImage legacy2752 sk m lost mark visit (2^25) 26 where
   plan := Signer.Plan.plan I.finish I.attB I.attO
   fuel_pos := Signer.Plan.counters.1
   slots_pos := Signer.Plan.counters.2.1
@@ -144,31 +145,31 @@ theorem image2752_reads (I : Inputs sk m lost mark visit) :
 
 /-- The loader facts of `initial_inputs` for the 2,752 submission. -/
 theorem loader_2752 :
-    images2752.layout.secretKey = 0 ∧ images2752.layout.message = 48 ∧
-      LayoutValid images2752.layout images2752.sizes (images2752.image .sign) ∧
-      (images2752.image .sign).byteSize < MAX_PROGRAM_BYTES :=
+    legacy2752.layout.secretKey = 0 ∧ legacy2752.layout.message = 48 ∧
+      LayoutValid legacy2752.layout legacy2752.sizes (legacy2752.image .sign) ∧
+      (legacy2752.image .sign).byteSize < MAX_PROGRAM_BYTES :=
   ⟨rfl, rfl, Signer.layout_ok, Signer.size_lt_limit⟩
 
 /-- `Loaded` at the 2,752 signing start state. -/
 theorem loaded_2752 (sk : SecretKey) (m : Message) :
-    Uniform2752.Loop.Loaded (initialState images2752 .sign (sk,m)) m :=
-  (initial_inputs images2752 sk m loader_2752.1 loader_2752.2.1 loader_2752.2.2.1
+    Uniform2752.Loop.Loaded (initialState legacy2752 .sign (sk,m)) m :=
+  (initial_inputs legacy2752 sk m loader_2752.1 loader_2752.2.1 loader_2752.2.2.1
     loader_2752.2.2.2).message
 
 /-- Cost of the 2,752 sign run outside the key event, from the instance. -/
 theorem cost_2752 (I : Inputs sk m lost mark visit) {h : Hash}
     (hl : evalWithAnswerFn h lost = false) :
-    (evalWithAnswerFn h (images2752.run .sign (sk,m))).compressions ≤
+    (evalWithAnswerFn h (legacy2752.run .sign (sk,m))).compressions ≤
         (Signer.Plan.plan I.finish I.attB I.attO).blocks.total (2^25) 26 ∧
-      (evalWithAnswerFn h (images2752.run .sign (sk,m))).cycles ≤
+      (evalWithAnswerFn h (legacy2752.run .sign (sk,m))).cycles ≤
         (Signer.Plan.plan I.finish I.attB I.attO).cycles (2^25) 26 :=
   ImageLive.cost_of_live (image2752 I) hl
 
 /-- The joint failure bound of the 2,752 signer: only the `Signing` frame is left. -/
 theorem run_failure_2752 (I : Inputs sk m lost mark visit)
-    (frame : Uniform2752.RetryPrefix.Signing images2752 sk m lost (job mark visit) (2^25) 26) :
+    (frame : Uniform2752.RetryPrefix.Signing legacy2752 sk m lost (job mark visit) (2^25) 26) :
     Pr[fun z => z.1 = false ∧ z.2.output = none |
-      withRandomOracle (withKeyEvent lost (images2752.run .sign (sk,m)))] ≤
+      withRandomOracle (withKeyEvent lost (legacy2752.run .sign (sk,m)))] ≤
         (1 : ENNReal) / 2^395 :=
   ImageLive.run_failure_le_of_live (image2752 I) frame loader_2752.1 loader_2752.2.1
     loader_2752.2.2.1 loader_2752.2.2.2

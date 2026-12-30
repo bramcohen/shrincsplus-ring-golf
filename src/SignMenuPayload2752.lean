@@ -45,9 +45,9 @@ open Stores.Menu (payloadMemory payloadStable payload_iff)
 
 /-- The counting-table output frame includes every payload word.
 Narrowing, the seed spill and resume all stay below these words. -/
-theorem Counted.menu_first (input : ShrincsGolf.Input images2752.sizes .sign)
-    (d : Counted (initialState images2752 .sign input) mark s) (h : Hash) :
-    let z := initialState images2752 .sign input
+theorem Counted.menu_first (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (d : Counted (initialState legacy2752 .sign input) mark s) (h : Hash) :
+    let z := initialState legacy2752 .sign input
     FixedSegment image h (Live z h mark (withMemory z h (payloadMemory z))
       (2^25) 26 ([],fun _ => 0)) s 1 3646 := by
   intro z
@@ -81,9 +81,9 @@ theorem Counted.first_with_payload (d : Counted entry mark s) (initial : BeforeS
   intro t v done high live
   exact live.add_memory ⟨init t v done high,d.payload_after_rows done high⟩
 
-theorem Live.menu_attached (input : ShrincsGolf.Input images2752.sizes .sign)
+theorem Live.menu_attached (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (live : Live entry h mark (withMemory entry h P) (n+1) (k+1) st s)
-    (saved : ∀ m, P m → payloadMemory (initialState images2752 .sign input) m)
+    (saved : ∀ m, P m → payloadMemory (initialState legacy2752 .sign input) m)
     (select : Digest.select mark st.1 a = some p)
     (pay : Paying s t (2^25 - (n+1)) a p) :
     ∃ u, Steps image t 310 424 u ∧ AttachedEntry entry h s u n k a p ∧
