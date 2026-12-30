@@ -2,7 +2,7 @@ from fractions import Fraction as F
 from hashlib import sha256
 from pathlib import Path
 import re
-import sys
+from argparse import ArgumentParser
 
 
 def read_code(path):
@@ -35,24 +35,53 @@ def ledger(entry, scan, attempt, finish):
     return value
 
 
+def signer(path, name):
+    pattern = (rf"^def {name} : Submission :=\s*submission Keygen\.Image2752\.image "
+               r"([\w.]+) Verifier\.image\s*$")
+    value, = re.findall(pattern, path.read_text(), re.MULTILINE)
+    return value
+
+
+def selection(src, strict):
+    assert signer(src / "SignLogImage2752.lean", "sub") == "image"
+    images = src / "Images2752.lean"
+    current = signer(images, "images2752")
+    assert current in ("Signer.image", "SignerLog.image")
+    packed = src / "SignLogCode2752.lean"
+    if packed.exists():
+        assert digest(read_code(packed)) == CAP
+        if current == "SignerLog.image":
+            assert signer(images, "legacy2752") == "Signer.image"
+            print("rebound, both select capped signer")
+            return
+        print("split, images2752 still legacy")
+    else:
+        assert current == "Signer.image"
+        assert digest(read_code(src / "SignLogImage2752.lean")) == OLD
+        print("pre-split, images2752 legacy and sub uncapped")
+    if strict:
+        raise SystemExit("Expected both submissions to select the capped signer")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Enable assertions")
-    src = Path(__file__).resolve().parents[3] / "src"
-    if len(sys.argv) > 3:
-        raise SystemExit("Expected optional capped code and old log files")
-    if len(sys.argv) > 1 or (src / "SignLogCode2752.lean").exists():
-        cap = read_code(Path(sys.argv[1]) if len(sys.argv) > 1 else src / "SignLogCode2752.lean")
+    parser = ArgumentParser()
+    parser.add_argument("--src", type=Path, default=Path(__file__).resolve().parents[3] / "src")
+    parser.add_argument("--require-rebind", action="store_true")
+    parser.add_argument("cap", type=Path, nargs="?")
+    parser.add_argument("old", type=Path, nargs="?")
+    args = parser.parse_args()
+    selection(args.src, args.require_rebind)
+    if args.cap:
+        cap = read_code(args.cap)
         assert digest(cap) == CAP
         print("capped code", CAP)
-        if len(sys.argv) == 3:
-            old = read_code(Path(sys.argv[2]))
+        if args.old:
+            old = read_code(args.old)
             assert digest(old) == OLD
             assert sum(a != b for a, b in zip(cap, old, strict=True)) == 80
             print("80 changed words")
-    else:
-        assert digest(read_code(src / "SignLogImage2752.lean")) == OLD
-        print("pre-split code only, supply SignLogCode2752.lean to check cap")
     blocks = ledger(650000, 1, 9000000, 0)
     ordinary = ledger(4415500000, 470, 2830000000, 1000000)
     assert (blocks, ordinary) == (139844304, 48837822880)

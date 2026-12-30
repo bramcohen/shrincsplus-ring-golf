@@ -178,3 +178,17 @@ with python3 -I -B. It reads the split image if present. For the
 pre-split SignLogImage2752.lean as its two arguments. The digest
 covers instruction words only. Program selection and proof premises
 are separate checks.
+
+The planned order is the split first, then selection of SignerLog.image
+in Images2752 while preserving Signer.image in legacy2752. After both
+changes run
+
+    python3 -I -B docs/reduction/scripts/LogCapAlignment2752.py --require-rebind
+
+This requires both source definitions to select the capped image and
+checks the legacy selection. Without the flag the script also accepts
+and labels the pre-split and intermediate states. Use --src to point
+at another source directory. The positional image comparison is
+independent of that selection check. This is a regression check on
+literal definitions. At the final definitions the Lean equality
+follows by unfolding both submissions and reflexivity.
