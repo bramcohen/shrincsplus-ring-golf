@@ -803,3 +803,45 @@ kind, miss, deepAt and U. The rebuilt quarter family has identical
 isQ, zeros, Z and release, even if its recorded answer is different.
 Thus its Hit and decode are unchanged. No profile or cap agreement
 is inferred from an arbitrary table: these are menu inputs.
+
+### Replaying only the selected menu entries
+
+Define packetPlace q to be the unique r-place if q is a ringQuery
+whose header fits that place, and a fixed place otherwise. Ring
+injectivity followed by fits_unique proves uniqueness. If
+packetPlace q ≠ p, every ring encoding q that fits any place fits
+a place different from p. For two menus agreeing on active flags
+off p this transfers valid in both directions. The remaining
+unary and half conditions are header tests. Thus kind agrees for
+every such encoding. A successful middle decoder returns an
+encoding with unary or half kind. The other decoder has this
+witness, so cannot return none. Its chosen encoding is the same
+by ring injectivity. Apply the reverse implication for the case
+where only the second decoder returns some.
+
+Once a ring is decoded, its nextSlot and both child slots have
+the same position as the ring itself. Require the same selected
+index at each relevant slot of a different place, and equality
+of val, E and hidden for the index obtained by getD dummy there.
+For unary, if the selector is some j then getD gives j. For half
+the two selectors are exactly these getD indices. Thus SameSlot
+holds with no condition on the source or answer lists. In particular
+repainting the candidate words cannot change this test.
+
+For upper cells, the earlier cells equality in SameFields can be
+weakened. Hit implies chain. Every installed upper family includes
+all chain cells irrespective of its keep flags, by the left
+disjunct of UpperSet.mem. Require availability and both operands
+only on these cells. The decoded chain tag itself is a fixed
+function of the query. This also covers the additional finalizer
+cells in SignedRow.compiled without any equality of keep flags.
+
+The recipe builds a menu from base, p and snapshot. It uses
+sampled secret at the snapshot, and the menu's layer, quarter,
+release, middle, hidden and upper fields. For the physical menu
+use Attached plus the actual middle, hidden and upper projections.
+The saved-label and saved-release proofs give the first three
+components using common point, profile and cap. The selected-slot
+and upper tests above give the rest. Apply the equalities in both
+directions to obtain Recorded, with the off-place active condition
+also giving its flag field by trialKept.
