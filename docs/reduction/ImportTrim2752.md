@@ -325,3 +325,24 @@ savings is involved. These counts can be repriced independently
 using the measured size of each compiled object. Apply this argument
 separately on each snapshot. A cross-snapshot shortlist needs to
 use the same original header and deletions from both accepted plans.
+
+### Batch substitutions on the integration snapshot
+
+Use the union of both security roots and the signer roots on
+`cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f`. Unlike deletion, a
+substitution can create a new path that a later change relies on.
+Check the complete proposed set each time. Each new edge points
+to a strict ancestor in the old graph. Thus the old order is still
+topological, and induction gives the exact new closure by adjoining
+each vertex to the union of the new closures of its proposed imports.
+Reject a tentative edit if any vertex loses a required owner or any
+external dependency. Test both unchanged and changed consumers.
+This checks the final set only. If an edge has to be restored, adding
+it alongside the new edges preserves reachability. Replacing a whole
+header with the original warrants running the check again.
+
+On the approved 100 names from `074ebb0e`, the signer inventory
+alone flags 76 isolated suggestions for downstream losses. Restoring
+owners leaves 56 headers unchanged, two with zero estimated local
+saving, and 42 with positive estimated local saving. The owner test
+is a lexical screen. It cannot certify that Lean will elaborate.
