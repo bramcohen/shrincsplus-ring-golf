@@ -1,7 +1,4 @@
-import Uniform2752InteriorBandSiteBill
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+import Uniform2752InteriorBandFreshBasic
 
 /-! InteriorHistory2752 §2. Count all owner intervals and remove one.
 The lower bound by q applies only at a supported date. -/
@@ -32,35 +29,15 @@ theorem unsupported_zero {u q s : ℕ} (h : u * 2^s ≤ 1024) :
 
 theorem fresh_bound {u q s : ℕ} (hu : 2 ≤ u) (hq : 0 < q) (live : 1024 < u * 2^s) :
     FreshBound u q s := by
-  let hits := (u * 2^s + 2048) / 2049 - 2^s / 2049
-  let d := (u-1) * 2^s
-  have dp : 0 < d := Nat.mul_pos (by omega) (by positivity)
-  have dr : 0 < (d : ℚ) := by exact_mod_cast dp
-  have qr : 0 < (q : ℚ) := by exact_mod_cast hq
-  have both : (q : ℚ) ≤ value (basic u q s) ∧
-      (q : ℚ) * 2048 * hits ≤ value (basic u q s) * d := by
-    rw [basic, if_neg (Nat.not_le_of_lt live)]
-    change (q : ℚ) ≤ value (if q*d ≥ q*2048*hits then (q,1) else (q*2048*hits,d)) ∧
-      (q : ℚ)*2048*hits ≤ value (if q*d ≥ q*2048*hits then (q,1) else (q*2048*hits,d)) * d
-    split
-    · rename_i h
-      simp only [value,Nat.cast_one,div_one,le_refl,true_and]
-      exact_mod_cast h
-    · rename_i h
-      simp only [value,Nat.cast_mul]
-      constructor
-      · apply (le_div_iff₀ dr).mpr
-        exact_mod_cast (Nat.lt_of_not_ge h).le
-      · rw [div_mul_cancel₀ _ dr.ne']
-  refine ⟨both.1, fun x _ y hy => ?_⟩
-  have hit : (freshHits u x s y : ℚ) ≤ hits := by
-    exact_mod_cast freshHits_le u x s y hy
-  have de : ((u-1 : ℕ) : ℚ) * 2^s = (d : ℚ) := by simp [d]
-  rw [de]
-  apply (div_le_div_iff₀ dr qr).mpr
-  refine le_trans ?_ both.2
-  rw [mul_comm _ (q : ℚ), ← mul_assoc]
-  exact mul_le_mul_of_nonneg_left hit (by positivity)
+  unfold FreshBound
+  rw [Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh.basic_max hu live]
+  refine ⟨le_max_left _ _,fun x _ y hy => ?_⟩
+  rw [le_div_iff₀ (by positivity),div_mul_eq_mul_div,mul_comm _ (q:ℚ),← mul_assoc]
+  refine le_trans ?_ (le_max_right _ _)
+  rw [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
+  exact div_le_div_of_nonneg_right
+    (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (freshHits_le u x s y hy)) (by positivity))
+    (by positivity)
 
 #print axioms freshHits_le
 #print axioms unsupported_zero
