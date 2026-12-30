@@ -1100,3 +1100,5 @@ Apply this fast path only if q≤28, A≤b and s+b≤q. The old lanePrice
 handles other inputs. The resulting function equals lanePrice of
 Products.factored everywhere. Function equality allows substitution
 into lastPrice for both branches of unionScore.
+
+[SourceLaneKernel2752](../../src/SourceLaneKernel2752.lean) proves the normalized hot kernel agrees on the supported triangle, directly using tariffNum at A−t−k.

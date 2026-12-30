@@ -5451,6 +5451,7 @@ globs = [
   "SourceHorner2752",
   "SourceJointCost2752",
   "SourceLaneIndices2752",
+  "SourceLaneKernel2752",
   "SourceLanePeaks2752",
   "SourceLaneTriangle2752",
   "SourceMaskPrice2752",
