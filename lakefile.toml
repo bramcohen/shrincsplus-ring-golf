@@ -5449,6 +5449,8 @@ globs = [
   "SourceMoments2752",
   "SourceNatural2752",
   "SourcePackedCost2752",
+  "SourcePilotDirect2752",
+  "SourcePilotWalk2752",
   "SourcePool2752",
   "SourcePrefix2752",
   "SourcePulse2752",

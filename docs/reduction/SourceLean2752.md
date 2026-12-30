@@ -779,3 +779,5 @@ opaque operation calls for an executable equivalent of that operation,
 and resource failure calls for reducing the underlying procedure
 before increasing load. Keep either failure distinct from a failed
 numerical inequality. Neither pilot alone implies a larger load.
+
+[Direct pilot](../../src/SourcePilotDirect2752.lean) and [Walk pilot](../../src/SourcePilotWalk2752.lean) attempt those two tests. Both are unvalidated diagnostics.
