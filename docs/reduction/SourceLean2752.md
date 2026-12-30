@@ -816,3 +816,5 @@ it, so timing is required before choosing it as the default.
 [SourceBlockDigit2752](../../src/SourceBlockDigit2752.lean) proves pooled_eq at every digit for weighted batches, with no state validity hypotheses.
 
 [SourcePrefixColumns2752](../../src/SourcePrefixColumns2752.lean) proves preservation of every column price for one guarded prefix group. A small standalone model checked swap, fixed and align with a scalar digit oracle.
+
+[SourcePrefixRadix2752](../../src/SourcePrefixRadix2752.lean) extends the guarded pooling result to arbitrary batches and appends fresh inputs, independent of hash collisions.
