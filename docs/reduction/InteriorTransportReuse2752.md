@@ -224,3 +224,30 @@ and failed size checks use the direct formula with verified
 transposed tables. The proof of the lookup is symbolic in the donor
 list. Only the seven multipliers and sixteen mask codes need small
 constant comparisons.
+
+## Explicit tables for separately checked slots
+
+Across multiple independent kernel checks use an explicit table in
+place of the implicit sixteen-way cache. The certificate supplies
+a pair. Its first component has 36 triples indexed by s−10 for
+10 ≤ s ≤ 45. The triple holds joint maxima for newest only,
+preceding only and both. The second component has 36 rows indexed
+by donor date t with six maxima each in lag order 14 through 19.
+This needs 324 scalar entries and no packed overflow test. The
+same block argument applies directly to the three cases. If no
+block is enabled all 32 short prices are zero. Invalid dates and
+disabled long terms have eight zero prices. The two early terms
+are read directly from the selected donor rows. Outside the range
+of the short table and at a guard call, use the original site.
+
+Compute the tables from the complete donor list with the unguarded
+table FN. Each valid date below 36 reads its donor with default
+zero10 even on a shorter list. For perT the largest requested s is
+t+9, hence on every valid lag s−n < t. The full list agrees with
+the prefix of length t there. Replacing site calls under the slot
+maps therefore gives per on the prefix. For finishT no truncation
+is needed. Substitute the site equalities under the arrival and
+front maps, leaving guard calls unchanged. The arguments need no
+certificate for the donor sizes because the scalar fallback of
+the column evaluator applies. These equalities hold before the
+caller rewrites the computed tables to the supplied literal.
