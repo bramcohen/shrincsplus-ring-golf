@@ -1,4 +1,4 @@
-import Uniform2752InteriorBandLane
+import Uniform2752InteriorBandLanePair
 
 /-! Parallel maxima at an arbitrary stride. See InteriorTransportReuse2752. -/
 namespace Uniform2752InteriorBandLane
