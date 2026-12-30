@@ -32,6 +32,12 @@ structure RootWordsAt (p : Node × Node) (v : MachineState) : Prop where
   left : HT3.value (v.getMem 5008) (v.getMem 5016) = Top.quotient p.1
   right : HT3.value (v.getMem 5024) (v.getMem 5032) = Top.quotient p.2
 
+theorem Paid.rootWords (x : Paid) : RootWordsAt x.roots x.old := by
+  obtain ⟨p,⟨_,same⟩,stored,_,_⟩ := x.scan.carry.stored
+  have eq : p = x.roots := same.symm.trans x.returned.pair
+  subst p
+  exact ⟨stored.leftQuotient,stored.rightQuotient⟩
+
 theorem RootWordsAt.boot {e tr : MachineState} {h : Hash} {p : Node × Node}
     (f : LogCap.BootFrame e tr h p s) : RootWordsAt p s :=
   ⟨f.tokens.leftQuotient,f.tokens.rightQuotient⟩
@@ -103,6 +109,7 @@ theorem Retained.quotient (r : Retained x d w z s i)
 #print axioms Paid.across
 #print axioms Retained.wire
 
+#print axioms Paid.rootWords
 #print axioms RootWordsAt.boot
 #print axioms RootWordsAt.move
 #print axioms RootWordsAt.saved

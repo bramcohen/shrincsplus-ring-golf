@@ -54,7 +54,7 @@ theorem seed_run (pc : s.pc = 0x1154) (state : s.getReg .x2 = 0x18d0)
 
 theorem counted {prev : MachineState} (built : Signer.Counts.Done prev s)
     (d : Counted z mark s) (initial : BeforeSeed z z)
-    (stored : StoredRoot s mark) (pads : PadZero s)
+    (stored : StoredRoot tree s mark) (pads : PadZero s)
     (zero : s.getMem LOG = 0) (saved : SavedPath.Data tree s)
     (words : ∀ x : Word, x = 16 ∨ x = 24 → s.getMem x = z.getMem x) (h : Hash) :
     FixedSegment image h (LogCap.Ready z tree h mark 0 0) s 1 3651 := by
@@ -102,7 +102,7 @@ theorem counted {prev : MachineState} (built : Signer.Counts.Done prev s)
   refine .steps run ((seed_run pc base pre h).bind (b' := 0) (o' := 33) ?_)
   intro v eq
   cases eq
-  have root : StoredRoot u mark := by
+  have root : StoredRoot tree u mark := by
     apply stored.transfer
     intro x hx
     have range : 4992 ≤ x.toNat ∧ x.toNat < 5040 := by

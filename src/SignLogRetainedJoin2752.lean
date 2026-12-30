@@ -40,7 +40,7 @@ theorem CreationTable.joined (c : CreationTable r) (f : Front x d w y u z a b)
         D (c.R 0 0) (r.endpoint c.R 0) (r.tipAt c.Y) (fun l => r.endpoint c.R l.succ)
         (labels r.pr) (x.across.setWidth 128) := by
   choose D reads using c.draws f k
-  obtain ⟨bound,field,mark,low,key⟩ := r.terminal f launch k c.rootWords c.last
+  obtain ⟨bound,field,mark,low,key⟩ := r.terminal f launch k x.rootWords c.last
   obtain ⟨last,initial⟩ := MatchedAt.handoffRead (l := 0) (c.matchesAt 0)
     (Verifier.LoadedPath.direction r.a)
   refine ⟨D,(c.rows.first c.fit).trans c.ownerStart,c.climb,last,initial.trans c.ownerPair,

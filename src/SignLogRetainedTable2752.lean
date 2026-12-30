@@ -50,7 +50,6 @@ structure CreationTable (r : Retained x d w z s i) where
   M : Table
   Y : Fin 4 → PairWrite.Ends
   head : KeptHead r
-  rootWords : RootWordsAt x.roots x.old
   base : C 0 = s
   upper : ∀ l : Fin 4, l ≠ 0 → ∃ (h : Tree) (out : MachineState), upperIndex h = l ∧
     CallbackAddress (C l) r.a (upperIndex h) ∧

@@ -29,6 +29,7 @@ theorem BootFrame.front
     (room : (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ 4416150000)
     (safe : ∀ q ∈ calls h (bothRun sk m), common q)
     (span : BootSpan (tailEntry sk m) (evalWithAnswerFn h (bothRun sk m)).1)
+    (chosen : chosenPair tree = p)
     (pair : evalWithAnswerFn h (root scanFull sk) = some p) :
     IndexedFront sk m tree h (mark p) ∧ Started sk m h (evalWithAnswerFn h (startup sk m)) := by
   have limit := room.trans (show 4416150000 ≤ CYCLE_LIMIT by decide +kernel)
@@ -39,11 +40,11 @@ theorem BootFrame.front
   exact indexed_start d.pc room safe frame.state frame.counter frame.paid
     ⟨frame.bitmap,logInv_nil frame.log⟩
     ⟨frame.saved,frame.table,frame.tokens.tokens,frame.path,frame.high,frame.seed,frame.counts,
-      ⟨p,rfl,frame.tokens,Top.quotient_lt l,Top.quotient_lt r⟩,pads⟩
+      ⟨p,⟨rfl,chosen⟩,frame.tokens,Top.quotient_lt l,Top.quotient_lt r⟩,pads⟩
 
 def BootPaths (sk : SecretKey) (m : Message) : Prop :=
   ∀ (h : Hash) (p : Node × Node), evalWithAnswerFn h (root scanFull sk) = some p →
-    ∃ tree, BootFrame (tailEntry sk m) tree h p (evalWithAnswerFn h (bothRun sk m)).1 ∧
+    ∃ tree, chosenPair tree = p ∧ BootFrame (tailEntry sk m) tree h p (evalWithAnswerFn h (bothRun sk m)).1 ∧
       (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ 4416150000 ∧
       (∀ q ∈ calls h (bothRun sk m), common q) ∧
       BootSpan (tailEntry sk m) (evalWithAnswerFn h (bothRun sk m)).1 ∧
@@ -54,11 +55,12 @@ theorem BootPaths.stops (paths : BootPaths sk m) (h : Hash) (p : Node × Node)
     (pair : evalWithAnswerFn h (root scanFull sk) = some p)
     (miss : (evalWithAnswerFn h (SignerLog.sub.run .sign (sk,m))).output = none) :
     stopped (capDriver (jobPhys (mark p) (visit sk m)) m (tailEntry sk m)) 0 0 [] h = 1 := by
-  obtain ⟨tree,frame,room,safe,span,paid⟩ := paths h p pair
-  obtain ⟨front,start⟩ := frame.front room safe span pair
+  obtain ⟨tree,chosen,frame,room,safe,span,paid⟩ := paths h p pair
+  obtain ⟨front,start⟩ := frame.front room safe span chosen pair
   exact front.stops (paid start) miss
 
 #print axioms BootFrame.front
+#print axioms BootPaths
 #print axioms BootPaths.stops
 end
 end Alias29.U2752.LogCap
