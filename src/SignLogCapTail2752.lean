@@ -662,7 +662,7 @@ theorem hasCappedRows_of_all
   obtain ⟨E, subE, ok⟩ := enlarge D
   exact ⟨E, subE, ok, ⟨fp E ok⟩⟩
 
-/-- Minimal machine-cover structure (for referee / `opus-c1`): under a root pair `p`, a failed
+/-- Minimal machine-cover structure: under a root pair `p`, a failed
 sign run implies `gaveUpCap` on `(jobPhys (Signer.TopTokens.mark p) (visit sk m))`. -/
 structure CapActualCover
     (sub : Submission)
