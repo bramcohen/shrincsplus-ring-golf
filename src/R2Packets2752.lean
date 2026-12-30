@@ -16,12 +16,13 @@ open Uniform2752.Digest (Place)
 open Uniform2752.GiveUp.LogRows.Orders (Label)
 open Uniform2752.GiveUp.LogRows.Orders.OwnerModel (Atom position widen)
 open Alias29.U2752.MaskClasses (joinWords joinPacket join_match)
-open ShrincsGolfCandidate.S2795.Wire (mkQuery)
+open ShrincsGolfCandidate.S2795.Wire (mkQuery packWords)
 
 private theorem mergeSum (w : Nat → BitVec 64) :
     mkQuery 1 (by decide) w =
-      (⟨0,BitVec.ofNat 512 (∑ j ∈ Finset.range 8, (w j).toNat * 2 ^ (64 * j))⟩ : Query) :=
-  rfl
+      (⟨0,BitVec.ofNat 512 (∑ j ∈ Finset.range 8, (w j).toNat * 2 ^ (64 * j))⟩ : Query) := by
+  unfold mkQuery packWords
+  rw [BitVec.cast_ofNat] <;> rfl
 
 theorem join_matches_atom (p : Place) (h : Fin 5) (i : Fin 32) (x y : Label) :
     joinPacket h.val i.val (position p).val x.val y.val = Atom.query p (.merge h i x y) := by
