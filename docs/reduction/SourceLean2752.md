@@ -469,3 +469,28 @@ recurrence is too expensive to use directly for full kernel evaluation.
 [SourceRoots2752](../../src/SourceRoots2752.lean) expresses the installed direct bound as a sum of three natural width numerators over positive units.
 
 [SourceNatural2752](../../src/SourceNatural2752.lean) reduces the retain bound to 26 direct integer comparisons and 69 compressed Walk score comparisons.
+
+### Sparse direct evaluation shared over all four positions
+
+Transpose the natural prefix into weighted lists of Marked states.
+Interpret a batch X by value F X = ∑(s,w)∈X w F(s) with multiplicity.
+For branch weights w(i) concatenate scaled children over i≤n, dropping
+zero-weight branches. Induction on n and scale_eq give the weighted
+sum of their values. Perform the two marked scans, free scan, cutoff,
+then the ordinary and flagged successor singletons with their aTick
+weights. By the branch identity, valuation of this emission at F
+is exactly the one-step natural continuation with F on successors.
+
+Initialize one batch per width and load using positive i with
+choose(q,i)(u−1)^(q−i). Advance a batch at stage 7−(p+1) by expanding
+each entry with its emission and collecting equal states using radix.
+Induct on p with an arbitrary incoming batch. By radix_eq and expand_eq
+the final valuation with terminal T is the initial valuation with
+prefixNat T p. This does not require an injectivity proof about the
+radix code because push still checks equality of states. Use four
+five-bit count fields followed by three flag bits for the index.
+Finally sum the four terminal values on one shared final batch.
+Neither transition nor initial mass depends on d, so none of the
+seven transitions need repeating across the four positions.
+This removes the recursive enumeration of whole histories, though
+ticket and menu evaluation still requires separate sharing.
