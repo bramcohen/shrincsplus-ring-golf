@@ -987,3 +987,5 @@ proofs, which remain available in the original modules.
 [ShrinkTrieJoin2752](../../src/ShrinkTrieJoin2752.lean) joins all residue class audits. The isolated audit_join theorem used propext and Quot.sound.
 
 [ShrinkTrieTerms2752](../../src/ShrinkTrieTerms2752.lean) identifies the weighted sum at every checked list with the dense sum.
+
+[ShrinkTrieRange2752](../../src/ShrinkTrieRange2752.lean) recovers the original step conclusion from audit, metadata, rank inverse and sparse step checks.
