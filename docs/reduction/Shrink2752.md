@@ -1780,3 +1780,5 @@ the exact result under the new schedule without any assumption of
 equality to an old result.
 
 [ShrinkMaskAudit2752](../../src/ShrinkMaskAudit2752.lean) compares three-dimensional columns, including all defaults. The small standalone check reported [propext, Quot.sound] for both nine and total, with a 425,099,264 byte sampled peak. Queue validation pending.
+
+[ShrinkRunAudit2752.py](scripts/ShrinkRunAudit2752.py) takes a fresh output directory. Two identical runs yielded 22 modules with manifest SHA256 `b2a813f608ed1407806f3f8f8121acf9d952b20d8dfb05712fcf5189bf1f35de`. Each Total module states unconditional equality for offers, enormous and result. The two Consumer modules use localOK and broadOK. The 28B4 pilot still imports Run28Done for the previous schedule and bounds. This tests a single stage. All 28 theorem reports are pending.
