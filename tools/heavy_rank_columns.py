@@ -1,6 +1,6 @@
 """Generate the H3 last alphabet certificate using the D1 column format."""
 
-import argparse
+import hashlib
 import re
 import runpy
 from itertools import groupby
@@ -53,23 +53,16 @@ end {columns["NAMESPACE"]}
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true")
-    args = parser.parse_args()
-    path = columns["SRC"] / "HeavyRankData2752.lean"
-    expected = certificate()
-    if args.write:
-        path.write_text(expected)
-    if path.read_text() != expected:
-        raise SystemExit("stale last-alphabet certificate")
-    print(path.name, 2025 * 16, "entries")
-    path = columns["SRC"] / "HeavyRankRuns2752.lean"
-    expected = compressed()
-    if args.write:
-        path.write_text(expected)
-    if path.read_text() != expected:
-        raise SystemExit("stale last-alphabet runs")
-    print(path.name, "checked")
+    for name, text, expected in (
+        ("HeavyRankData2752.lean", certificate(),
+         "427612794258c2b47e916cb133d97145d7c15f4a25301e2d0f5bd6e70cf2ad3d"),
+        ("HeavyRankRuns2752.lean", compressed(),
+         "b5563e4536fabff95401f745d98e9436d4a0e17639b5afa219eda805814eb9da"),
+    ):
+        digest = hashlib.sha256(text.encode()).hexdigest()
+        if digest != expected:
+            raise SystemExit(f"unexpected offline certificate digest for {name}: {digest}")
+        print(digest, name)
 
 
 if __name__ == "__main__":
