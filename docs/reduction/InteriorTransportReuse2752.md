@@ -191,3 +191,36 @@ for each of the six long maxima as well as for the short table.
 The separate version uses up to 18 rounds per donor before sharing,
 and permits testing the ordinary lookup independently of six-way
 interleaving.
+
+## Unconditional lookup proof
+
+To avoid a domain premise on the caller, cache an upper bound next
+to each packed word. Use a list of terms (kind, value) with seven
+kinds. Four correspond to a single active block at distance 0,1,2,3
+from the newest block. Three correspond to the nonempty masks on
+the newest two blocks. Each kind has a constant multiplier with
+16 zero-or-one digits. Multiply by value and sum. The simultaneous
+upper bound is the sum of all values. If it is at least 2^48, take
+the direct packed-dot route instead. Otherwise linearity of Wide.vec
+and digitVec prove the lookup equals the sum of the active terms.
+This check needs no global hypothesis on donor sizes.
+
+At site s set a = (s−10)/4, using natural subtraction. For each
+n in [10,19], i = a−(s−n)/4 is below four and a−i = (s−n)/4.
+For n in [10,13] it is below two. Read the four enabled bits at
+a, a−1, a−2, a−3 directly from take's disabling predicate. This
+also works near zero, where unavailable dates contribute zero and
+some bits duplicate one another. Encode the bits as a number below
+16. The short term at the low two bits uses the corresponding
+masked four rows. When both bits are off the dot with the empty
+selection prices of four zero rows vanishes. This follows by
+induction on the coefficient row. For later lags compute the
+unmasked maximum once per lag and source. Each disabled row has
+maximum zero by the same argument. Treat the first two linear
+terms as lag 10 and lag 11 contributions. Substituting these
+identities into the fixed six-step fold proves the cache formula.
+The finite cache contains sites 0 through 45. Guards, larger sites
+and failed size checks use the direct formula with verified
+transposed tables. The proof of the lookup is symbolic in the donor
+list. Only the seven multipliers and sixteen mask codes need small
+constant comparisons.
