@@ -22,7 +22,7 @@ open Uniform2752.Digest (Place)
 variable {p : Option ℕ}
 
 def Unchanged (s u : MachineState) :=
-  ∀ z : Word, z.toNat < 0x101000 ∨ 0x103000 ≤ z.toNat → u.getMem z = s.getMem z
+  ∀ z : Word, (0x80000 ≤ z.toNat ∧ z.toNat < 0x100000) ∨ 0x103000 ≤ z.toNat → u.getMem z = s.getMem z
 
 theorem Layout.cursor (a : Layout h A c s) (lo : 1 ≤ j) (hi : j < h.count)
     (out : Deep.Outcome h s u j n k p) : Layout h A c u := by
@@ -40,8 +40,8 @@ theorem Layout.same (a : Layout h A c s) (mem : u.mem = s.mem) : Layout h A c u 
 
 theorem Book.transport (a : Book A c L s t) (l : Layout h A c u) (r : Layout h A c v)
     (one : Unchanged s u) (two : Unchanged t v) : Book A c L u v := by
-  have left : Cache.Keep L s u := Cache.Keep.region L (fun z _ hi => one z (.inl (by omega)))
-  have right : Cache.Keep L t v := Cache.Keep.region L (fun z _ hi => two z (.inl (by omega)))
+  have left : Cache.Keep L s u := Cache.Keep.region L (fun z lo hi => one z (.inl ⟨lo,hi⟩))
+  have right : Cache.Keep L t v := Cache.Keep.region L (fun z lo hi => two z (.inl ⟨lo,hi⟩))
   refine ⟨l,r,a.cache.move left right,?_⟩
   intro j lo hi i lt
   obtain ⟨al,min,_,lim⟩ := a.left.span lo hi lt
@@ -64,7 +64,7 @@ theorem Book.scan (a : Book A c L s t) (lo : 1 ≤ j) (hi : j < h.count)
     Book A c L u v := by
   have := Stores.Owner.Heap.width h
   exact a.transport (a.left.cursor lo hi l) (a.right.cursor lo hi r)
-    (fun z hz => l.change.outside (by omega) z hz) (fun z hz => r.change.outside (by omega) z hz)
+    (fun z hz => l.change.outside (by omega) z (by omega)) (fun z hz => r.change.outside (by omega) z (by omega))
 
 theorem Book.fresh (a : Book A c L s t) (q : Hash) (dest : Place)
     (lo : 1 < j) (hi : j < h.count) (draw : Drawn c j n)

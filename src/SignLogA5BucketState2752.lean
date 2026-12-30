@@ -59,11 +59,12 @@ theorem resumedPositive {l : Tree} (done : Done l s i a) (go : Resume l s i) : c
   | select _ _ back _ => exact False.elim (ne back.1)
   | resume _ more _ => rw [done.debit]; exact more
 
-theorem BucketState.next (st : BucketState d c s t (p::xs) q)
+theorem BucketState.nextWithSource (st : BucketState d c s t (p::xs) q)
     (scan : RootScan h place d c s t u v (p::xs) q)
     (dl : Done (rootTree d) (atOffer d u) i a) (dr : Done (rootTree d) (atOffer d v) j b)
     (gl : Resume (rootTree d) (atOffer d u) i) (gr : Resume (rootTree d) (atOffer d v) j) :
     OwnerWalk h place i j (reload d i) (reload d j) 19 ∧
+    (reload d i).getReg .x20 = s.getReg .x20 ∧
     BucketState d c (reload d i) (reload d j) xs q := by
   have root := st.left.caller.scan.root
   have off : OffCursor s u ∧ OffCursor t v := scan.out.off root
@@ -93,13 +94,23 @@ theorem BucketState.next (st : BucketState d c s t (p::xs) q)
   have right : HeapKept v (reload d j) := callbackHeap dr
   have src : (reload d i).getReg .x20 = s.getReg .x20 := first.source
   have src' : (reload d j).getReg .x20 = t.getReg .x20 := second.source
-  refine ⟨walk h place first.active second.active,keepInventory left right scan.frames,l,r,chain,other,
+  refine ⟨walk h place first.active second.active,src,keepInventory left right scan.frames,l,r,chain,other,
     ?_,?_,src'.trans (st.source.trans src.symm),second.step.trans (st.step.trans first.step.symm),
     second.twins.trans (st.twins.trans first.twins.symm),resumedPositive dl gl⟩
   · rw [src]
     exact (keepOccupied left).mpr (cursorLive off.1 st.drawn)
   · exact fun x hx => (keepOccupied left).mpr (scan.live x (by simp [hx]))
 
+theorem BucketState.next (st : BucketState d c s t (p::xs) q)
+    (scan : RootScan h place d c s t u v (p::xs) q)
+    (dl : Done (rootTree d) (atOffer d u) i a) (dr : Done (rootTree d) (atOffer d v) j b)
+    (gl : Resume (rootTree d) (atOffer d u) i) (gr : Resume (rootTree d) (atOffer d v) j) :
+    OwnerWalk h place i j (reload d i) (reload d j) 19 ∧
+    BucketState d c (reload d i) (reload d j) xs q := by
+  obtain ⟨walk,_,state⟩ := st.nextWithSource scan dl dr gl gr
+  exact ⟨walk,state⟩
+
+#print axioms BucketState.nextWithSource
 #print axioms Restart.lane
 #print axioms resumedPositive
 #print axioms BucketState.next
