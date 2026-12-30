@@ -2261,3 +2261,5 @@ pass proofs and verified, including the original field size checks.
 An independent integer calculation found exactly the old words at
 every one of the 21 nonterminal positions of orders 28 and 27.
 Use function equality in both pilots to cover the default branches.
+
+The two pilots occupy 9,098 bytes including the 556-byte shared producer, saving 72,584 bytes. The independent integer implementation starts from each terminal word and uses its own reconstructed successors. Twelve theorem reports pending for the two sameWord, eight pass checks and two verified statements.
