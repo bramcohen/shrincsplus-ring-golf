@@ -1808,3 +1808,22 @@ These use functions at kernel reduction time. A compiled evaluator
 would also need caching across layers for efficient replay.
 
 [ShrinkRunChains2752.py](scripts/ShrinkRunChains2752.py) takes the excluded directory, the mask transcript and a fresh output directory, optionally followed by q values. Two runs for all q matched, with sorted digest manifest SHA256 `aa764631eab8aa24444dc1c35a26d4bdc8a11f63b2382d55a2c3ad356e9bb33e`. The 920 original files occupy 42,033,500 bytes. The new 920 occupy 923,036 plus 996 shared. [ShrinkRunVerify2752.py](scripts/ShrinkRunVerify2752.py) takes the excluded and output directories. It decoded 76,378 columns by repeated division, matched 202,493 picks at all three flags and verified slice coverage and 66 opening statements. No raw rate evaluation is claimed. The 17 and 28 pilots are a byte-identical subset with manifest `42f869b60370773c6af5ee57298e09704bb54bc3ad177bb0b3a24bdf58190c6c`, 111 files and 97,240 bytes replacing 4,652,514. All 252 reports are pending.
+
+### Staging B2 without repeated column generation
+
+For a ternary function C on naturals let the array entry at i<729 be
+C (i/81) ((i/9)%9) (i%9). Read entry 81*x+9*y+z for x,y,z<9,
+falling back to C x y z otherwise. The exact statement is
+`(materialize C).read = C` by function extensionality. In the box the
+index is at most 728 and division with remainder recovers all three
+coordinates. For misses the claim follows by definition. Preserve the
+array length in the structure so that no unchecked indexing is needed.
+
+At each stage materialize the proposed columns using the current raw
+rate and pair the array with the wide word. Apply the original layer to
+the read function, raw and that word. By the read equality this is the
+original generated result for every q, mask and raw, including inputs
+outside any tested box. Thus replacing any stage preserves the next
+one by congruence even before the numerical guards are checked. In a
+compiled evaluation bind the structure once and reuse it. A synthetic
+workload timing this lookup measures the storage strategy only.
