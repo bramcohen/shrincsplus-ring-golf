@@ -414,3 +414,21 @@ corrected version passed all three. Proportional to ordinary
 flags the middle case suggests 1.58 h, or 2.48 h assigning
 the first timing to all bands. These are separate runs so
 the smaller timings do not imply a negative finish cost.
+
+### Scalar transport specialization
+
+First eliminate the list fold for the six delayed terms.
+Write the six additions in increasing k order starting at zero.
+At sites 10 through 45 both clamped indices s−10 and s−11
+are below 36. Choose each donor entry by the same enabled test
+as the short and delayed rows. For a block index i form
+d = b−i with natural subtraction. Disabled means exactly
+1 ≤ d ≤ 3 and bit d−1 of f is zero. The bit is
+(f div 2^(d−1)) mod 2. Thus only primitive comparisons,
+division and a remainder are needed, without nested decidable
+conjunctions. The six delayed values are zero when s < 14+k.
+Otherwise their indices are automatically at most 31. Retain
+the general fallback after site 45. This substitution changes
+no tables and has no assumption on the supplied donor lengths.
+It should remove one range traversal per flag per site and
+simplify 10 enable tests. Compare on the same six tests.
