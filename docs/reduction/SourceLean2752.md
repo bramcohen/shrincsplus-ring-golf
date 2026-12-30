@@ -395,3 +395,5 @@ over j and c, retaining the exact A and D peaks as coefficients.
 For the grouped call bounds on r,n,a,b imply K+b+p+l≤q whenever
 the incoming marked state has k+i≤q. The cutoff at 26 stays outside
 the entire sum, so no upper-bound convention is needed there.
+
+[SourceMaskPrice2752](../../src/SourceMaskPrice2752.lean) sums the integer contraction across fee choices and arbitrary mask weights with the exact empty-mask split.
