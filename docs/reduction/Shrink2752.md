@@ -2401,3 +2401,5 @@ compose the equalities. This proves equality for all rates including
 the fallback, without weakening the domain to cached entries.
 The two new modules include checked, so they also replace the
 small Half and Check wrappers.
+
+Replace Q6Half and Q6Check imports in Seven by Q6S3 and Q6S6 and Q6M6 in Q6Prefix by Q6S6. On the width projection the mask helpers are already present. The two files use 2,090 bytes and caller edits remove five more, saving 358,585 of 360,670. Six reports pending including the two equality proofs. SHA256 for the two outputs in order is `2140749b0b100343ab0fb42a171f917dceee7a8e92f646601a5f5c293cf51fa5` and `5b1445d594aa8b61b1bbfeb8ef90a354c6a7e7d02dcbfb59dfc7ca59fa6a8ad7`.
