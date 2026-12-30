@@ -152,7 +152,7 @@ theorem result_root (fr : FramedRuns l (inputsOf l s) h) (fits : Fits l)
     ready.mem 0xb2008 (by decide) (by decide) (.inr (by cases l <;> decide))
   have init : Ready l (inputsOf l s) t (2 * totalRecords l) (work l - (40 + rootSetup l)) := by
     refine ⟨H₀,at0,shape_zero l,links_zero l,rfl,tree,by rw [sl]; exact pos,
-      by rw [free_total],?_⟩
+      le_of_eq (by rw [free_total]),?_⟩
     rw [potential_zero,sl]
     unfold Fits at fits
     omega

@@ -166,13 +166,11 @@ theorem offerSearch (fr : FramedRuns l I h) : Search h p l (Ready l I) := by
   have z : ledger0.steps = 0 := rfl
   rw [z] at dle CB
   -- the end of the search to the offer interface
-  have trailH : t.pc = matchedPC l → ¬ Signer.Scan.Stores.UpperOffer.Callback.Veto t →
-      ∃ pairs, Signer.Scan.Attached.Route.LowerCall.Trail p l pairs t := by
+  obtain ⟨u,k,q,kle,stopU,rg,mem,which⟩ := Outcome.stop (p := p) out (by
     intro pc _
     rcases out with ⟨_,mp,_⟩ | rh
     · rw [mp] at pc; exact absurd pc (by cases l <;> decide)
-    · exact trail_of_links p rh LK
-  obtain ⟨u,k,q,kle,stopU,rg,mem,which⟩ := Outcome.stop (p := p) out trailH
+    · exact trail_of_links p rh LK)
   obtain ⟨cq,qspan,cqle⟩ := quiet_span (h := h) q
   have whole := span.thenSpan qspan
   have xs : t.getReg .x2 = 0x18d0 := by
@@ -183,7 +181,9 @@ theorem offerSearch (fr : FramedRuns l I h) : Search h p l (Ready l I) := by
     unfold MachineState.getMem; rw [mem]
   have tr : Transfer s u := ⟨(rg .x2).trans (xs.trans at0.real.regs.state.symm),
     (umem _).trans w0,(umem _).trans w10,fun x hx => (umem x).trans (pres x hx)⟩
-  have slots_eq := tr.slots_eq
+  have slots_eq : slots u = slots s := by
+    change (extractWord32 (u.getMem 0xb2010) 0).toNat = (extractWord32 (s.getMem 0xb2010) 0).toNat
+    rw [tr.count]
   refine ⟨u,(trail l I h c n).length,d + cq,b - (trail l I h c n).length,o - (d + cq),
     whole.weaken (by omega) (by omega) (by omega),?_,?_,tr,?_,stopU,?_⟩
   · have : (trail l I h c n).length ≤ 2 * freeSlots l H := TL
