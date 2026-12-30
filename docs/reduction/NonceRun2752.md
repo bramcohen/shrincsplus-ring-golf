@@ -406,3 +406,16 @@ banked proof need only apply replyB to the real successful signature,
 then sign_step and trialNext. The original trialWriter still gives
 the same conclusion whenever the stronger Prepared proof is available.
 All other fields of ServiceInputs and both counting steps are unchanged.
+
+## One projection for both population inequalities
+
+Take base z = (idx z).1 and table z = destination a F ψ sd cover r idx z.
+Then keptProjection is definitionally the projection in physicalIssue.
+Let I o i j be (trial (o,i,j)).I. The implication from I to existence
+of a clearIssue is just the definition of Trial.I. Use physicalIssue
+with this implication and the active-tuple, exceptional-set and good-map
+estimates. Rewrite both cardinals of Half to 2^128. Apply runCharge with
+the same base, table and clearIssue. The very same function Kc, namely
+places of this projection with marked clearIssue, witnesses both hI and
+hK in ReaderPopulationGates2752. This step supplies no independent
+bounds on rare, goodMap or the middle count.
