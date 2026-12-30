@@ -317,3 +317,38 @@ on the six installed rows, the median elapsed time per pass over five
 batches of 50 passes was 0.53 ms shared versus 4.82 ms independent,
 with equal outputs. The counts apply to the arithmetic recurrence.
 Lean kernel performance remains unmeasured.
+
+## Existing support results and budget effect
+
+In the front argument alone one can weaken support to
+∀ n j, n < j → x n 0 j = 0. No other s is read in the recurrence
+at s=0. The common triangular hypothesis works for both sides.
+It is exactly [WarmExtent2752.Fits false](../../src/WarmExtent2752.lean#L9)
+at every degree. The same file's outside proves the result for raw.
+[WarmShare2752.within](../../src/WarmShare2752.lean#L66) preserves
+the invariant for any supported suffix, and
+[WarmChain2752.supported](../../src/WarmChain2752.lean#L70)
+gives it for every stack. The following specialization needs no new
+support induction on the warm side.
+
+```lean
+open WarmChain2752 WarmCookFee2752 in
+example (ss : List Slot) (small : ∀ s ∈ ss, s.root ≤ 512) :
+    ∀ n, WarmExtent2752.Fits false n (schedule ss n) := by
+  rw [schedule_eq ss small]
+  exact supported ss
+```
+
+This is a proposed statement and proof, not a build result.
+[WarmCookFee2752.first and last](../../src/WarmCookFee2752.lean)
+already specialize schedule_eq to the front and rear lists.
+Apply the same argument to any suffix by restricting small to its
+members. These are theorems about WarmCook2752, so a direct proof
+for the separate MenuDP.cook function still needs the support
+induction above or a pointwise equality bridge.
+
+The support restriction excludes no reachable row and the corrected
+height-zero branch agrees with the evaluator. Changing the fuel
+description does not change a single root value. Thus these corrections
+add 0 µG and preserve the reported 1432−(1016.574+114.847) ≈ 300.58 µG
+conditional room. This conclusion concerns the change in cost only.
