@@ -1832,4 +1832,4 @@ sha256 = "35d9ea26b40767c6b01b54904405837fe0c226bb9cbec283636d1185e31b79a5"
 
 [reader_marker_2752]
 note = "ReaderMarker2752.md"
-missing = "manifest entry not yet supplied by the owner"
+lines = ["Prefix comparisons 972", "Slot assignments 729"]
