@@ -555,3 +555,5 @@ collection eliminates n before the cell charges. No shape bounds or
 numeric inequalities are assumed for these identities.
 
 [SourceColumns2752](../../src/SourceColumns2752.lean) collects mixed counts and binomial columns once per load across first masks.
+
+[SourceFront2752](../../src/SourceFront2752.lean) eliminates the front multiplicity before pricing the rear cells.
