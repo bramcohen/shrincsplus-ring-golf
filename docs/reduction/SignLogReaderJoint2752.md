@@ -253,3 +253,14 @@ Only presence of the final value is compared. A failed owner has
 no final value and a retained owner has one, a contradiction.
 Use four small stage cases, one common carry calculation and a
 single application to each record via Prefix.source.
+
+The owner premise can be localized further. In the owner case
+only, the retained place is exactly the failed place. Require a
+successful visit for a retained place on an earlier actual pick
+of that place. Use this with the index from Prefix.source.
+For the three upper cases any retained successful witness still
+suffices. Thus no universal owner law on arbitrary invalid
+answers is needed. For installation it suffices to decode the
+destination background at each framed cell of the scan and
+test the retained bare pick there. Compose this local identity
+with the raw-answer equality before invoking the opening theorem.
