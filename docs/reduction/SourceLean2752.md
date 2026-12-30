@@ -613,3 +613,5 @@ two linear scans per radix and three powers in place of
 (q+1)(A+1)(B+1)(C+1) inner products per s.
 
 [SourceThermalSeries2752](../../src/SourceThermalSeries2752.lean) peels the coefficient shifts and evaluates the three thermal lines by ordinary integer powers.
+
+[SourceThermalIndex2752](../../src/SourceThermalIndex2752.lean) proves that a single coefficient reads the full fee-weighted thermal contraction.
