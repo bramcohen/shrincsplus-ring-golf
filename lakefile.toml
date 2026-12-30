@@ -4702,6 +4702,7 @@ globs = [
   "ShrinkMaskCache2752",
   "ShrinkMaskColumns2752",
   "ShrinkMaskDigit2752",
+  "ShrinkMaskTests2752",
   "ShrinkMetaBank2752",
   "ShrinkMetaRange2752",
   "ShrinkNatural2752",
