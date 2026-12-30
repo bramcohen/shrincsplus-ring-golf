@@ -506,3 +506,39 @@ remaining fuel. If the trace omits q, the same implication holds.
 The hash calls counted here are really the physical ones. A trace
 available only on a different initial state needs a separate argument
 to use it on this execution.
+
+## Where an internal read can occur
+
+Fix a deleted packet q of p. After startup carry the recurring-query
+predicate along the induction used in bankPay. At ScanB call the
+physical twelve preparation steps, the tag-3 hash and the reply
+steps. The hash cannot be q by the first-word comparison. The two
+ordinary blocks have empty prefix lists. Thus recurrence reaches the
+post-dispatch state, whether the next branch is a skip or a visit.
+
+For a failed visit, strengthen Back.zero_banked to keep recurrence
+at its endpoint. The zero caller path, failure log write and the
+slot guard with optional resume are each Steps and have empty query
+lists. Use throughSteps three times. Keep the arrived proof alongside
+the recurrence, so live_cut excludes the rejection endpoint by the
+original successful halt.
+
+At a selection equal to p, membership is immediate from the list
+head. Otherwise the only extra physical premise needed is a split at
+this selected visit. With q recurring at the paid entry, obtain a
+FailedAt with the matching model failure and q recurring at the zero
+caller, or a successful halt reached with q still recurring there.
+The second alternative contradicts noHaltRead, so it suffices to
+prove only the first conclusion under the recurring-query premise.
+The split is existential to allow the actual path to choose the
+endpoint. In particular it does not demand a permission theorem for
+every possible witness of a weakened Arrived proposition.
+
+Induct with the same n, i, j, fs, ScanB and arrival as bankPay.
+For skips use the recursive result directly, for failures use cons
+membership of the tail after rewriting the actual model failure.
+Take the initial scan from arrivedBank, using honest_outputs on
+Clear to give a successful reply, signRead to turn query membership
+into recurrence, and throughStartup with that boot's Started proof.
+The root cannot be absent as in issuedPay. Thus the only remaining
+read premise concerns one physical payment with a different place.
