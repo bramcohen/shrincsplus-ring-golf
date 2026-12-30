@@ -30,6 +30,22 @@ theorem owner_jump (s : MachineState) (h : Hash) (pc : s.pc = 0x20ac) :
   rw [pc]
   rfl
 
+private theorem profile_link (p : Place) : HT3.word (OwnerPath.height (PathWire.owner (PathWire.profile p))) =
+      (Attached.Route.height p).value := by
+    simp only [Attached.Route.height,PathWire.profile,Stores.profileNumber]
+    split_ifs <;> rfl
+
+private theorem installed_parameters (d : MachineState) (target cursor : ℕ) (pc : Word)
+    (p : Place) (params : Parameters d)
+    (height : d.getMem 4376 = (Attached.Route.height p).value)
+    (base : d.getReg .x2 = 0x18d0) :
+    Parameters (install d target cursor pc) ∧
+      (install d target cursor pc).getMem 4376 = (Attached.Route.height p).value ∧
+      (install d target cursor pc).getReg .x2 = 0x18d0 := by
+  refine ⟨params.keep ?_ rfl, height, base⟩
+  intro x lo
+  exact install_above d target cursor pc x (by omega)
+
 theorem owner_parameters (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (keep : High (initialState legacy2752 .sign input) v)
     (sa : Salt) (a : BitVec 256) (p : Place) (target : ℕ) :
@@ -47,13 +63,8 @@ theorem owner_parameters (input : ShrincsGolf.Input legacy2752.sizes .sign)
   rw [eq] at degrees height base
   have params : Parameters (decode u) := Parameters.of_loaded input
     (keep.trans fun x lo => decode_above v sa a p x (by omega)) degrees
-  have link : HT3.word (OwnerPath.height (PathWire.owner (PathWire.profile p))) =
-      (Attached.Route.height p).value := by
-    simp only [Attached.Route.height,PathWire.profile,Stores.profileNumber]
-    split_ifs <;> rfl
-  refine ⟨params.keep ?_ rfl,height.trans link,base⟩
-  intro x lo
-  exact install_above _ _ _ _ x (by omega)
+  rw [ownerStart]
+  exact installed_parameters _ _ _ _ p params (height.trans (profile_link p)) base
 
 #print axioms owner_jump
 #print axioms owner_parameters
