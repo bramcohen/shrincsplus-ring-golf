@@ -465,3 +465,5 @@ recurrence is too expensive to use directly for full kernel evaluation.
 [SourceScans2752](../../src/SourceScans2752.lean) proves the stage-rate table and exact natural dual and free scans with a state-independent denominator.
 
 [SourcePrefix2752](../../src/SourcePrefix2752.lean) gives an exact natural evaluation of commonPrefix for any terminal table at 1278 bits, with positive common scale.
+
+[SourceRoots2752](../../src/SourceRoots2752.lean) expresses the installed direct bound as a sum of three natural width numerators over positive units.
