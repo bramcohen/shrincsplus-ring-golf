@@ -33,7 +33,7 @@ theorem badFirst (bad : ∀ k : ℕ, k < 42 →
   rfl
 
 theorem badHandoff (bad : z.getMem 0x70a90 = 2) : ¬ handedStep x d .ht2 s y u z := by
-  rintro ⟨_,_,_,_,_,_,_,stage,_,hand,bounds,_,_⟩
+  rintro ⟨_,_,_,_,_,_,_,stage,_,hand,bounds,_,_,_⟩
   have written := hand.after.marks 0 (by decide)
   have hi : (Attached.markValue .ht2 stage.first 0).third = 2 :=
     written.2.2.symm.trans bad

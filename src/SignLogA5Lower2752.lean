@@ -132,7 +132,7 @@ private theorem handHigh {r k : ℕ} {pairs : Lower.Pairs} {t : MachineState}
 
 theorem banksOfStep {t : MachineState} (a : handedStep x d l s y u t) :
     TopBank t ∧ nextBank l t := by
-  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,b,c⟩ := a
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,b,c⟩ := a
   exact ⟨b,c⟩
 
 structure Entry (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
@@ -153,7 +153,8 @@ def ProductAt (x : Paid) (l : Layer) (y : ℕ) (s : MachineState) : Prop :=
     Report retryExtra x.p l s t ∧ HasCounts t ∧ TopBank t ∧
     MatchReport x.h x.v t l y x.p (baseAt x.p l) (chosenAt x.p l) ∧
     (t.getReg .x10 = 1 → nextBank l t ∧ PathWire.Span s t ∧ HeadFrame s t ∧
-      ∃ pairs, Picked x.p l pairs t ∧ sourceBounds x.p l t pairs)
+      ∃ pairs, Picked x.p l pairs t ∧ sourceBounds x.p l t pairs ∧
+        PathWire.LowerSiblings x.p (lower l) pairs t)
 
 theorem entryOfIncoming (launch : Launch x d w) (inc : incoming x d w l y u) :
     ∃ s, Entry x d w l y u s := by
@@ -186,7 +187,7 @@ theorem lowerBodyFromReport (a : Entry x d w l y u s) (r : ProductAt x l y s) :
   refine ⟨base,?_⟩
   by_cases yes : (evalWithAnswerFn x.h (run x.v l y (baseAt x.p l))).1.pc = successPC l
   · obtain ⟨one,sub,eq⟩ := matchR.1 yes
-    obtain ⟨bank,span,head,pairs,pick,bounds⟩ := keep one
+    obtain ⟨bank,span,head,pairs,pick,bounds,slots⟩ := keep one
     have prev := a.req.toSaved.move rep.frame rep.base
     have input := pick.inputs prev ((rep.selected one).1.trans a.req.cursor)
     obtain ⟨v,j,tree,price,out,mid⟩ := PathWindow.cut_framed x.h input rep.back one
@@ -210,7 +211,7 @@ theorem lowerBodyFromReport (a : Entry x d w l y u s) (r : ProductAt x l y s) :
       ⟨t,v,pairs,prev.table,span,out,mid,reveal⟩
     refine ⟨compare_of_paths (fun _ => ?_) (fun no => (no yes).elim) small,?_⟩
     · exact ⟨sub,v,k+i+j,full,cost,⟨s,z,a.prior,same,tabV,post,last,next,
-        carry.trans same,tabZ,stage,rfl,⟨head,hand⟩,bounds,high.top top,high.next bank⟩,frame⟩
+        carry.trans same,tabZ,stage,rfl,⟨head,hand⟩,bounds,slots,high.top top,high.next bank⟩,frame⟩
     · rw [(full.result (cost.trans small)).1]
       exact ⟨tabV,treeHigh.top top⟩
   · have zero := matchR.2 yes

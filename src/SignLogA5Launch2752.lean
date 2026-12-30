@@ -20,8 +20,8 @@ set_option maxHeartbeats 2200000
 structure TopBounds (tree : MachineState) : Prop where
   nonce : ∀ i : ℕ, 412 ≤ i → i < 824 →
     (extractWord32 (tree.getMem (SaveTop.source tree i + 16)) 0).toNat < 5
-  sibling : ∀ r : ℕ, r < 412 →
-    let a := SaveTop.source tree (HT3.sibling r 0)
+  sibling : ∀ i : ℕ, 2 ≤ i → i < 824 →
+    let a := SaveTop.source tree i
     HT3.value (tree.getMem a) (tree.getMem (a+8)) < 131 * 2^120
 
 variable {tree : MachineState} {c : VT × VT}
@@ -57,14 +57,13 @@ theorem boundsOfRoots (roots : Roots tree c) : TopBounds tree := by
       rw [Original] at orig
       have := orig.2.2.1
       omega
-  · intro r hr
-    obtain ⟨lo,hi⟩ := HT3.sibling_bounds hr (Nat.zero_le _)
+  · intro i lo hi
     obtain ⟨v,orig⟩ := sourceAt roots _ lo hi
     have lab := Original.label orig
     have b := lab.bound
     rw [← lab.read,Signer.TopTokens.child,BitVec.toNat_setWidth_of_le (by decide),
       BitVec.toNat_append,← Nat.shiftLeft_add_eq_or_of_lt
-        (tree.getMem (SaveTop.source tree (HT3.sibling r 0))).isLt,
+        (tree.getMem (SaveTop.source tree i)).isLt,
       Nat.shiftLeft_eq,Nat.add_comm] at b
     exact b
 
@@ -83,7 +82,21 @@ private theorem decodedBounds {d : MachineState} (bounds : TopBounds tree)
     change HT3.value (d.getMem (SaveTop.slot (HT3.sibling r 0)))
       (d.getMem (SaveTop.slot (HT3.sibling r 0)+8)) < _
     rw [peer.low,peer.high]
-    exact bounds.sibling r hr
+    exact bounds.sibling _ lo hi
+
+theorem decodedSiblings {p : Place} {d : MachineState} (bounds : TopBounds tree)
+    (saved : SavedPath.Data tree d) : PathWire.TopSiblings p d := by
+  intro j hj
+  have count := PathWire.top_count p
+  let depth := PathWire.topCount (PathWire.profile p) - (j+1) + 1
+  have lim : depth ≤ HT3.top p.2.2.2.val := by unfold depth; omega
+  obtain ⟨lo,hi⟩ := HT3.sibling_bounds p.2.2.2.isLt lim
+  have peer := saved.saved _ lo hi
+  let a := SaveTop.slot (HT3.sibling p.2.2.2.val depth)
+  change HT3.value (d.getMem a) (d.getMem (a+8)) < _
+  unfold a
+  rw [peer.low,peer.high]
+  exact bounds.sibling _ lo hi
 
 theorem launchOfBounds (x : Paid) (bank : TopBank x.old) (bounds : TopBounds x.tree) :
     ∃ d w z c, Steps image x.t z c w ∧ z ≤ 5833 ∧ c ≤ 6058 ∧ Launch x d w := by
@@ -95,7 +108,7 @@ theorem launchOfBounds (x : Paid) (bank : TopBank x.old) (bounds : TopBounds x.t
     decode hit out path
   obtain ⟨nonce,label⟩ := decodedBounds bounds saved _ x.p.2.2.2.isLt
   refine ⟨d,w,_,_,decode.trans walk,by omega,by omega,
-    bank.move ((HT3.Opening.attached_kept hit).trans (HT3.Opening.output_kept out)),
+    decodedSiblings bounds saved,bank.move ((HT3.Opening.attached_kept hit).trans (HT3.Opening.output_kept out)),
     decode,hit,saved.table,out,path,
     req,?_,?_,?_,?_,nonce,label⟩
   · exact allCounts.preserve carry.counts fun q hq =>
@@ -117,5 +130,6 @@ theorem launchOfBounds (x : Paid) (bank : TopBank x.old) (bounds : TopBounds x.t
       exact lt_of_eq_of_lt stored.leftQuotient left
 
 #print axioms boundsOfRoots
+#print axioms decodedSiblings
 #print axioms launchOfBounds
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
