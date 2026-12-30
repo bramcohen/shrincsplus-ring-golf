@@ -1181,3 +1181,5 @@ including the scalar hypothesis. This avoids a circular use of
 aggregate well-formedness as an input to the new step.
 
 [ShrinkPacked2752](../../src/ShrinkPacked2752.lean) transports the masked scale comparison to general CellCommon pairs.
+
+[ShrinkJoint2752](../../src/ShrinkJoint2752.lean) obtains both the sparse step check and the original well-formedness range from one validation pass.
