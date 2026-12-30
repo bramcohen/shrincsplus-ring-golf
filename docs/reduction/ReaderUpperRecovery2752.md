@@ -2,10 +2,14 @@
 
 ## Proposed Lean statements
 
-Main `8f7215455`, with the interfaces of ReaderStepsOff2752 and ReaderBytes2752
-at `23348c9ae`. These are statement targets for transcription. Use the opens
-of ReaderStepsOff2752 for the path and of ReaderBytes2752 for fields. The
-blocks specify theorem types, with proofs below. No new axiom is needed.
+These blocks specify theorem targets with paper proofs. ReaderStepsOff2752
+and ReaderBytes2752 are proposed interfaces, absent from main. The former
+revision reference could not be resolved. The concrete inputs are
+[Verifier.Reference.Decoded](../../src/VerifierTyped2752.lean) and
+[Wire.Sig2752](../../src/Wire2752Sig.lean). The namespace
+`Alias29.U2752.Verifier.Bind`, the predicate `BoundTo` and the theorem
+`bind_accepted` below are also proposals. The signed continuation requires
+their implementation and proof before it can be used on main.
 
 First isolate the reverse dependency problem. Number columns by naturals.
 `same c j` compares **full nodes at depth j from the endpoint**, so
@@ -81,7 +85,7 @@ theorem upper (P : Alias29.U2754.DigestP.Point)
 Here `fields l` records agreement with the selected data at the leaf,
 including its nonce, cuts, ordinary siblings and carry. At l=3 retain
 the opposite top operand too. `ownerFields` records the owner siblings.
-The next statement specifies their exact use. Work in
+The next statement specifies their exact use in the proposed namespace
 `Alias29.U2752.Verifier.Bind`. The upper continuation takes a specific
 issued signature with the same message and salt after transporting its
 profile. Its ordinary path includes the owner segment. The final four
@@ -268,7 +272,7 @@ For l=0 first use the opened projection. The HT0 address through that
 leaf is the full place p₀, so it is active (atZero). Apply the active
 owner draw test of [PhysicalMenu §5](Uniform2754WorkerThreePhysicalMenu.md)
 and the R free law at the actual first read. The result is a recorded
-draw. **Correction to R9 §3.1:** even a valid offer with layer and leaf
+draw. As in R9 §3.1, even a valid offer with layer and leaf
 both zero fails `Physical.upperOffer` because it requires 0 < layer.
 The family-3 argument cannot cover that instance.
 
@@ -322,7 +326,7 @@ signedBound as follows.
   same-salt hypothesis for salt. No implication from Event.Mem back to
   literal equality is used.
 
-This constructs BoundTo and hence bind_accepted for the particular log
-entry. For an unsigned frame stop at StartAt and use the observed-frame
+This supplies the fields of the proposed BoundTo. Applying the proposed
+bind_accepted would then identify the bytes for the particular log entry. For an unsigned frame stop at StartAt and use the observed-frame
 signal route. Neither branch asserts that a release at a real first read
 persists at an arbitrary trial history.
