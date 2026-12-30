@@ -2719,6 +2719,7 @@ globs = [
   "HT3LazySpare128",
   "HT3LazyStep64Keep",
   "HT3LazyTip521List",
+  "HT3LazyTip522Clean",
   "HT3LazyTip522LimitWord",
   "HT3LazyTip522List",
   "HT3LazyTip522NodeClean",
