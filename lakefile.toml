@@ -2835,6 +2835,7 @@ globs = [
   "HT3LiveCompared256StartAligned",
   "HT3LiveCompared256StartSlot",
   "HT3LiveContinuedRetained",
+  "HT3LiveCrossLabel",
   "HT3LiveCrossLabelApart",
   "HT3LiveCrossLink",
   "HT3LiveCrossLinkApart",
