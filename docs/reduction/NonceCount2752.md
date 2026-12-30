@@ -397,3 +397,26 @@ new column's four input words and header by Frame, and its guard
 by guard. For older columns transport only the output by preserve.
 This strengthens all Line.cells consumers without changing their
 execution hypotheses or any step cost.
+
+### All columns in the descent
+
+Fix the initial metadata state a and a candidate family N j i of
+machine triples. Assume the seed equation for all seed ports
+framed from a, and the parentAt recurrence on rows 2 through 44,
+with header Unpack.tag A and degree Forward.rowCap j. Prove from
+DescentLog h (Forward.depth A) k s t, k ≤ 44, Params A s,
+Frame a s and RowInput at k+1 that matching N at row k+2
+(if k+2 ≤ 45) implies matching N at row 2. Matching quantifies
+over every index strictly below the physical width.
+
+For step k+2 use Line.cells. At 45 use fresh, composing frames
+through the row turn whose entering memory is unchanged. Below
+45 use parent with zero guard and Params.count. Each child index
+(2i+b) mod 2049 fits the next width. It is below 2049 by reduction
+and below twice the previous power bound because i was strictly
+below that bound. Thus both child labels agree with N, even on
+the wrap at 2049. Transport through unchanged exit memory.
+Carry the frame, parameters and next row input as in RowRead.run.
+At k = 0 use the incoming equality. At k = 44 there is no incoming
+obligation. Finally copiedLabel transfers all indices below
+8 times 2^d to the corresponding ordinaryNode, since d ≤ 6.
