@@ -1,3 +1,4 @@
+import LeafRetainedReveal
 import SignLogOwnerOutcome2752
 import SignLogCapTables2752
 import SignLogA5Permit2752
@@ -16,6 +17,7 @@ open Uniform2754.Calls.Digest (Stage)
 open Refusal (Row returned)
 open Issue (Prefix TracePrefix ownerStop)
 open Issue.Opening
+open Alias29.U2752.Retained (Kept)
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2000000
@@ -123,27 +125,27 @@ private theorem ownerHeight (r : Row) (owner : failedStage r = .owner) :
 private theorem cutAt {s : MachineState} {f : Stage} {k : ℕ}
     (h : Hash) (cut : RetryCut s f k) (owner : f = .owner) :
     ∃ t, Dry h s t (k-45) ∧ t.pc = 0x8ce8 ∧ t.getReg .x2 = s.getReg .x2 ∧
-      LowerFrame s t ∧ countFrame s t := by
+      LowerFrame s t ∧ countFrame s t ∧ Kept s t := by
   cases cut with
   | handler stage pc =>
     subst stage
-    exact ⟨s,Dry.refl,pc,rfl,⟨fun _ _ => rfl,fun _ _ => rfl⟩,fun _ _ => rfl⟩
+    exact ⟨s,Dry.refl,pc,rfl,⟨fun _ _ => rfl,fun _ _ => rfl⟩,fun _ _ => rfl,fun _ _ => rfl⟩
   | zero r pc zero =>
     obtain ⟨l,same⟩ := ownerHeight r owner
     exact ⟨missed s,dryMiss miss_code branch_code l s h (pc.trans same) zero,
-      rfl,rfl,⟨fun _ _ => rfl,fun _ _ => rfl⟩,fun _ _ => rfl⟩
+      rfl,rfl,⟨fun _ _ => rfl,fun _ _ => rfl⟩,fun _ _ => rfl,fun _ _ => rfl⟩
   | refused r pc four base link =>
     obtain ⟨l,same⟩ := ownerHeight r owner
     have beginPath := drySteps (refusal_return (h := h) r pc four base link)
       (r.returns pc four base link)
     have last := dryMiss miss_code branch_code l (returned r s) h same rfl
-    exact ⟨_,beginPath.trans last,rfl,rfl,⟨fun _ _ => rfl,fun _ _ => rfl⟩,fun _ _ => rfl⟩
+    exact ⟨_,beginPath.trans last,rfl,rfl,⟨fun _ _ => rfl,fun _ _ => rfl⟩,fun _ _ => rfl,fun _ _ => rfl⟩
 
-theorem ownerCut (h : Hash) (s : MachineState) (k : ℕ) (cut : RetryCut s .owner k) :
+theorem ownerCutKept (h : Hash) (s : MachineState) (k : ℕ) (cut : RetryCut s .owner k) :
     ∃ t, Prefix image h ownerStop s t (k-45) ∧
       TracePrefix h ownerStop s t (k-45) [] ∧
       t.pc = 0x8ce8 ∧ t.getReg .x2 = s.getReg .x2 ∧
-      LowerFrame s t ∧ countFrame s t := by
+      LowerFrame s t ∧ countFrame s t ∧ Kept s t := by
   obtain ⟨t,run,out⟩ := cutAt h cut rfl
   exact ⟨t,run.1,run.2,out⟩
 
@@ -153,5 +155,14 @@ theorem ownerCut (h : Hash) (s : MachineState) (k : ℕ) (cut : RetryCut s .owne
 #print axioms Dry.trans
 #print axioms Dry.ordinary
 #print axioms drySteps
+theorem ownerCut (h : Hash) (s : MachineState) (k : ℕ) (cut : RetryCut s .owner k) :
+    ∃ t, Prefix image h ownerStop s t (k-45) ∧
+      TracePrefix h ownerStop s t (k-45) [] ∧
+      t.pc = 0x8ce8 ∧ t.getReg .x2 = s.getReg .x2 ∧
+      LowerFrame s t ∧ countFrame s t := by
+  obtain ⟨t,pre,tr,pc,base,fr,cf,_⟩ := ownerCutKept h s k cut
+  exact ⟨t,pre,tr,pc,base,fr,cf⟩
+
+#print axioms ownerCutKept
 #print axioms ownerCut
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
