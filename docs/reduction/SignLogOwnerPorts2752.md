@@ -103,3 +103,44 @@ A complete owner tip has length four and rank 16. Joining two
 subtrees of length 2^(k+2) and rank 16+k at parent j starts the new
 site at j·2^(k+3), exactly the left child start. The right start is
 one child length further. Its height field k gives rank 17+k.
+
+## Installed pass
+
+In Alias29.U2752.InstalledRows use the following specialization of
+the owner supplier. Here response p f j is the answer under f at
+the header packet with payload j, and mask p g is Asked.projected
+(permitted (.leaf p)) g. ReadyOrder is the expansion of
+LogCap.OwnerPass.Prepared, importing only SignLogOwnerFirstPass2752.
+
+```lean
+def ReadyOrder (f : Hash) (c : Fin (newCT 0)) (read : Index → Ans)
+    (xs : List Index) (start : MachineState) : Prop :=
+  ∃ l I s n b, Ordered f l c read I ∧ I s b xs ∧ Prefix image f ownerStop start s n ∧
+    pad s = 0 ∧ xs.length ≤ slots s ∧ n+b+12265*xs.length+84845 ≤ CYCLE_LIMIT
+
+def OwnerAt {D : Finset Query} {p : Place}
+    (hdr : Header D 0 p (digit p 0) (upperDigits p 0))
+    (one : ∀ q : Query, q.1 = 0 → q ∈ D)
+    (sk : SecretKey) (m : Message) (sa : Salt) (a : BitVec 256) (u : D → Ans) : Prop :=
+  ∃ (w : ℕ) (hw : w = 16 ∨ w = 32 ∨ w = 64) (load : Inputs) (c : Fin (newCT 0)),
+    let tree := OwnerModel.model w ((number hw load).trans (Atom.cell hdr one))
+    ∀ v : LogRows.R D 0 p → Ans,
+      let z := ((drawSplit hdr.draw).equiv v).1
+      let g := raw (i := 0) (p := p) u v
+      let f := mask p g
+      (tree.rootOf z).Good 0 → ¬ tree.ovfOf z →
+      ReadyOrder f c (response p f) ((tree.rootOf z).order 0)
+        (ownerStart (evalWithAnswerFn g (launch sk m)) sa a p
+          ((S sk m sa a).r1 (extend D ∅ u) p).2.2)
+```
+
+Choose the constant carry c and use model_events at the composed
+embedding. By Header.member every judge packet belongs to the owner
+row. Its first word has low byte 4, so it is permitted. Thus the
+masked and raw response functions agree. A localFailure at index
+zero expands by segment, evaluation of bind and restrict_eval into
+none on the isolated owner at precisely this launch and operand.
+Ordered.loss with ReadyOrder implies lost = true, contradicting the
+given false result. This supplies Works. In particular neither the
+draws nor their nondraw complement determine c. The order is computed
+from the one fixed load and z, independent of the draws.
