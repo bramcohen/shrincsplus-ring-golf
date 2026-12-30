@@ -314,3 +314,7 @@ exp k = (exp 1)^k ≥ 2^k.
 
 [NonceExp](../../src/Uniform2752NonceExp.lean) supplies the elementary
 peel rate, weighted step and event count.
+
+[NonceTails](../../src/Uniform2752NonceTails.lean) iterates the centered
+exposure steps, reverse row moments and occupancy bound. These results
+take their local moment or centered increment assumptions explicitly.
