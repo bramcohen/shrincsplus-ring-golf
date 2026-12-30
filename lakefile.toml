@@ -9902,6 +9902,7 @@ globs = [
   "Uniform2752NonceOverwrite",
   "Uniform2752NoncePacketPlace",
   "Uniform2752NoncePaidInputs",
+  "Uniform2752NoncePairMembers",
   "Uniform2752NoncePairs",
   "Uniform2752NoncePayments",
   "Uniform2752NoncePhysical",
