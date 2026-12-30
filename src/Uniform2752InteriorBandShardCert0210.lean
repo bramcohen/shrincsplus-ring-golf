@@ -1,4 +1,5 @@
 import Uniform2752InteriorBandRates
+import Uniform2752InteriorBandTableEval
 import Uniform2752InteriorBandTariffCheck
 import Uniform2752InteriorBandTransportCheck
 import Uniform2752InteriorBandTransportCheckG
@@ -12,6 +13,7 @@ import Uniform2752InteriorBandTariffLit21c228
 import Uniform2752InteriorBandTariffLit21c231
 import Uniform2752InteriorBandTariffLit21c233
 import Uniform2752InteriorBandTariffLit21c235
+import Uniform2752InteriorBandTariffMerge21
 
 /-! The selection-vector certificates of shard (0,21,0), checked with the rates
 imports only: literal coverage and allowances of load 21 (`cover21`, `direct0`,
@@ -74,6 +76,10 @@ def inputsL (c : Bool × Nat × Nat) : Uniform2752InteriorBandRates.Inputs :=
   ⟨16, 21, e, j, t, direct0, cover21, tar21,
    fun guard => if guard then Uniform2752InteriorBandTransportCheckG.FG else Uniform2752InteriorBandTransportCheck.FN⟩
 
+/-- The reuse tables of band `n`. -/
+def tabAt (n : Nat) : List (Nat × Nat × Nat) × List (List Nat) :=
+  Uniform2752InteriorBandSel0210.tabs.getD n ([], [])
+
 /-- Band `n` of the shard: its case, predecessor and certificate. -/
 def bandAt (n : Nat) : (Bool × Nat × Nat) × Nat × List (List Nat) :=
   let x := Uniform2752InteriorBandSel0210.cases.getD n (0, 0, 0)
@@ -90,5 +96,68 @@ theorem cert_of_certB {c : Bool × Nat × Nat} {sel : List (List Nat)} (h : cert
   unfold certB at h
   simp only [Bool.and_eq_true, beq_iff_eq, List.all_eq_true, List.mem_range] at h
   exact ⟨h.1, fun t ht => h.2 t ht⟩
+
+/-! The same tariffs with merged fee terms (Uniform2752InteriorBandFeeMerge): equal
+prices, 93 fee terms in place of 1,224. -/
+
+def mfees : Nat → List Uniform2752InteriorBandPrice.Fee
+  | 221 => Uniform2752InteriorBandTariffMerge21.M221
+  | 222 => Uniform2752InteriorBandTariffMerge21.M222
+  | 223 => Uniform2752InteriorBandTariffMerge21.M223
+  | 224 => Uniform2752InteriorBandTariffMerge21.M224
+  | 226 => Uniform2752InteriorBandTariffMerge21.M226
+  | 228 => Uniform2752InteriorBandTariffMerge21.M228
+  | 231 => Uniform2752InteriorBandTariffMerge21.M231
+  | 233 => Uniform2752InteriorBandTariffMerge21.M233
+  | 235 => Uniform2752InteriorBandTariffMerge21.M235
+  | c => Uniform2752InteriorBandFeeMerge.merge (tar21 c).fees
+
+theorem mfees_eq (c : Nat) : Uniform2752InteriorBandFeeMerge.merge (tar21 c).fees = mfees c := by
+  unfold mfees
+  split
+  · exact Uniform2752InteriorBandTariffMerge21.M221_eq
+  · exact Uniform2752InteriorBandTariffMerge21.M222_eq
+  · exact Uniform2752InteriorBandTariffMerge21.M223_eq
+  · exact Uniform2752InteriorBandTariffMerge21.M224_eq
+  · exact Uniform2752InteriorBandTariffMerge21.M226_eq
+  · exact Uniform2752InteriorBandTariffMerge21.M228_eq
+  · exact Uniform2752InteriorBandTariffMerge21.M231_eq
+  · exact Uniform2752InteriorBandTariffMerge21.M233_eq
+  · exact Uniform2752InteriorBandTariffMerge21.M235_eq
+  · rfl
+
+def tar21M (c : Nat) : Uniform2752InteriorBandPrice.Tariff := ⟨mfees c, (tar21 c).columns⟩
+
+theorem tar21M_price (c : Nat) (y : List Nat) :
+    Uniform2752InteriorBandPrice.price PK (tar21M c) y = Uniform2752InteriorBandPrice.price PK (tar21 c) y :=
+  Uniform2752InteriorBandFeeMerge.price_lit PK (tar21 c) (mfees c) (mfees_eq c) y
+
+/-- `inputsL` with the merged tariffs. -/
+def inputsM (c : Bool × Nat × Nat) : Uniform2752InteriorBandRates.Inputs :=
+  { inputsL c with tariffOf := tar21M }
+
+theorem perT_tariff (K : Uniform2752InteriorBandRates.Consts) (P : Uniform2752InteriorBandPrice.Consts)
+    (I : Uniform2752InteriorBandRates.Inputs) (g : Nat → Uniform2752InteriorBandPrice.Tariff)
+    (hg : ∀ c y, Uniform2752InteriorBandPrice.price P (g c) y = Uniform2752InteriorBandPrice.price P (I.tariffOf c) y)
+    (T : Uniform2752InteriorBandRates.Tables) (sel : List (List Nat)) (t : Nat) :
+    Uniform2752InteriorBandRates.perT K P { I with tariffOf := g } T sel t =
+      Uniform2752InteriorBandRates.perT K P I T sel t := by
+  have hs : Uniform2752InteriorBandRates.siteT K { I with tariffOf := g } T sel =
+      Uniform2752InteriorBandRates.siteT K I T sel := rfl
+  unfold Uniform2752InteriorBandRates.perT
+  simp only [hs, hg]
+
+theorem perT_M (c : Bool × Nat × Nat) (T : Uniform2752InteriorBandRates.Tables) (sel : List (List Nat)) (t : Nat) :
+    Uniform2752InteriorBandRates.perT RK PK (inputsM c) T sel t =
+      Uniform2752InteriorBandRates.perT RK PK (inputsL c) T sel t := by
+  have h : (inputsL c).tariffOf = tar21 := by obtain ⟨tr, e, j⟩ := c; rfl
+  exact perT_tariff RK PK (inputsL c) tar21M (fun c' y => by rw [h]; exact tar21M_price c' y) T sel t
+
+/-- The certificate check with the transport reuse tables `T` (InteriorTransportReuse2752) and the merged tariffs:
+the tables are those of the band, and every slot holds its vector. -/
+def certT (c : Bool × Nat × Nat) (sel : List (List Nat)) (T : Uniform2752InteriorBandRates.Tables) : Bool :=
+  Uniform2752InteriorBandRates.bandTables (inputsL c) sel == T && sel.length == 36 && (List.range 36).all fun t =>
+    sel.getD t Uniform2752InteriorBandRates.zero10 ==
+      Uniform2752InteriorBandRates.zmax ((Uniform2752InteriorBandRates.perT RK PK (inputsM c) T sel t).map (·.1))
 
 end Uniform2752InteriorBandShardCert0210

@@ -108,8 +108,10 @@ def main(repo, out):
         "def cases : List (Nat × Nat × Nat) := " + lst("(%d, %d, %d)" % c for c in cases),
         "",
     ]
+    import InteriorTransportReuse2752 as R
     seen = {}
     names = []
+    tabs = []
     for e, j, p in cases:
         key = (e, j)
         if key not in seen:
@@ -117,8 +119,12 @@ def main(repo, out):
             vs = sel(16, 21, e, j, False)
             assert len(vs) == 36
             lines.append("def %s : List (List Nat) := %s" % (seen[key], lst(lst(map(str, v)) for v in vs)))
+            lines.append("def tab_%d_%d : List (Nat × Nat × Nat) × List (List Nat) := %s" % (e, j, R.lean_tables([tuple(v) for v in vs])))
         names.append(seen[key])
-    lines += ["", "def sels : List (List (List Nat)) := " + lst(names), "", "end Uniform2752InteriorBandSel0210", ""]
+        tabs.append("tab_%d_%d" % key)
+    lines += ["", "def sels : List (List (List Nat)) := " + lst(names), "",
+              "def tabs : List (List (Nat × Nat × Nat) × List (List Nat)) := " + lst(tabs), "",
+              "end Uniform2752InteriorBandSel0210", ""]
     Path(out).write_text("\n".join(lines))
 
 
