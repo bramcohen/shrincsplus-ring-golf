@@ -1028,3 +1028,5 @@ Pointwise rewriting in checkRange gives the same range theorem.
 [ShrinkTrieOffers2752](../../src/ShrinkTrieOffers2752.lean) shares raw offers at a four-coordinate key. The standalone offers_eq check used propext and Quot.sound with choose treated as opaque.
 
 [ShrinkTrieCache2752](../../src/ShrinkTrieCache2752.lean) gives equality of the shared checker and the sparse checker as functions of rank.
+
+[Uniform2752FinalPProductCell12_16StepB2Cached2752](../../src/Uniform2752FinalPProductCell12_16StepB2Cached2752.lean) runs the same slices with shared offers for a separate timing comparison.
