@@ -1502,3 +1502,28 @@ header premise of §31 without any assumption about the endpoint.
 
 ReaderInstalledRealize2752 and ReaderInstalledHeader2752 implement
 Genuine.equations and deepHeader. Queue verification pending.
+
+## 33. Numeric low fields at the isolated seek
+
+```lean
+def lowNumber (A : Accepted) (V : Nodes) (i : ℕ) :=
+  if i = 1 then RootWords.amount (V 45 (active A 45) (Forward.value A 46+13))
+  else RootWords.amount (V (i-2) (other A (i-2)) (Forward.value A (i-2)))
+
+theorem Reached.low (done : Reached A V 0 t) (out : Row2.Output t v d)
+    (kept : KeptCopy v a) (fixed : FixedHead a b)
+    (i : ℕ) (hi : i = 1 ∨ 4 ≤ i ∧ i < 48) :
+    (triple b.mem i).toNat = lowNumber A V i
+```
+
+The lane order in triple is high, middle, low, hence its natural
+value is RootWords.amount of ordinaryNode at the packer address. This
+uses the two append formulas with disjoint shifts by 128 and 64.
+Apply FixedHead from the isolated seek back to the actual seek,
+then KeptCopy.inputs.triple back to the copy endpoint. For field 1
+use Row2.Output.field, copyWords, and the final guard of §25.
+For 4 through 47 set j = i-2, so 2 ≤ j ≤ 45. The destination is
+Row2.dst .siblings (j-2) and the source is cell (j+1) by cellSlot
+and slot_source. Apply copyWords and Reached.marks at j. The only
+uses of b are in the equality proof. The function lowNumber needs
+just the accepted digest and the exposed node table.
