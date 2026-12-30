@@ -57,6 +57,8 @@ structure Front (x : Paid) (d w : MachineState) (y : ℕ) (u s a b : MachineStat
   bankAtSeek : TopBank a
   isolated : highFrame x.v b
   fresh : FreshCounters a ∧ FreshCounters b
+  headers : Stores.Owner.LogRows.JoinHeaders.Installed (height x.p) a ∧
+    Stores.Owner.LogRows.JoinHeaders.Installed (height x.p) b
   ringFields : ∀ k, RingFields k a
   choicesAtSeek : nextBank .ht0 a
   permittedRun : ∃ j, good x.h ownerStop (.leaf x.p) ((model x y).setPC 0x69cc) b j ∧
@@ -93,7 +95,7 @@ theorem firstSeeks (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) :
     salt,goodJump _ _ _ rfl,run,traced.frame,
     .of_frame (fun q hq => traced.high q ((by decide : 0x800000 ≤ 0x830000).trans hq.1)),
     traced.high.top top,
-    ?_,traced.fresh,traced.fields,traced.high.next bank,traced.trace,run.initial,?_,⟨i,left,by omega⟩,j,right,by omega⟩
+    ?_,traced.fresh,traced.headers,traced.fields,traced.high.next bank,traced.trace,run.initial,?_,⟨i,left,by omega⟩,j,right,by omega⟩
   · intro q hq
     have lo : 0x70678 ≤ q.toNat := by omega
     refine (traced.modelHigh q hq).trans ?_
