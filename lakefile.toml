@@ -5474,6 +5474,7 @@ globs = [
   "SourceLateEntries2752",
   "SourceLateFlags2752",
   "SourceLatePool2752",
+  "SourceLoadProjection2752",
   "SourceLowTariff2752",
   "SourceMaskPrice2752",
   "SourceMaskSum2752",
