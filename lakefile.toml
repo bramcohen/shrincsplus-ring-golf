@@ -4700,6 +4700,7 @@ globs = [
   "ShrinkProtoLeaf2752",
   "ShrinkScalarCore2752",
   "ShrinkScalarCut2752",
+  "ShrinkScalarLeaf2752",
   "ShrinkScalarList2752",
   "ShrinkScalarRead2752",
   "ShrinkScale2752",

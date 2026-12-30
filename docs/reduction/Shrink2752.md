@@ -1144,3 +1144,5 @@ W. Evaluate each core once per group of requested shifts.
 [ShrinkScalarCore2752](../../src/ShrinkScalarCore2752.lean) combines pre-shifted sums and flat mass across all edges.
 
 [ShrinkScalarRead2752](../../src/ShrinkScalarRead2752.lean) extracts with shifts and one mask and retains the overflow fallback.
+
+[ShrinkScalarLeaf2752](../../src/ShrinkScalarLeaf2752.lean) gives equality of date-three leaf functions for the shared scalar checker.
