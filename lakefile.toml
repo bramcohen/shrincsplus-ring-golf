@@ -2398,6 +2398,7 @@ globs = [
   "HT3LaunchPairAppendSavedFrame",
   "HT3LaunchPairAppendState",
   "HT3LaunchPairReturnStack",
+  "HT3LaunchPairRunState",
   "HT3LaunchParentFields2752",
   "HT3LaunchParkedState",
   "HT3LaunchPartner2752",
