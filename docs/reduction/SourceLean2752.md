@@ -498,3 +498,27 @@ ticket and menu evaluation still requires separate sharing.
 [SourceScatter2752](../../src/SourceScatter2752.lean) expands one direct scan into weighted successor batches and proves valuation equals the natural continuation.
 
 [SourceBatch2752](../../src/SourceBatch2752.lean) replaces all recursive prefix histories with a single sparse batch per width and load shared across all four positions.
+
+### Pool the three widths after stage two
+
+For k=0,1,2 let U_k=rootUnit(k,q) and w_k=widthAtom(k) pooled(k,q)
+times the other two U values. All four position sums now use the
+same denominator directDen. Compute the first three sparse moves
+at b=0,1,2 for each width separately. Scale the resulting batches
+by their w_k, concatenate and radix-collect. Run the last four
+moves just once at k=0 on this pooled batch, then sum the four
+position values.
+
+Indeed shelf is independent of u at every b≥2, so aTick at those
+stages is independent of u. In particular all frontPeak and hence
+all terminalNat functions at fixed d agree. For p≤4 induct on p
+to compare prefixNat at k and at 0 pointwise on every state. A
+successor has b=7−p≥3 where ratio is independent too, so the two
+planNat calls and their inputs agree. The valuation of the last
+four moves therefore has the same continuation on every input
+batch. By radix_eq, append_eq and scale_eq it distributes over
+the weighted concatenation. On each of the three parts move_eq
+and unfolding just the first three moves recover the original
+rootNat. Distribute the finite position sum and rearrange natural
+multiplication to obtain directNat. This pools before the largest
+batches without moving a width-dependent free rate across the join.
