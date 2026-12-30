@@ -15,6 +15,8 @@ Child links of the lower heap and the caller's trail at a root hit (`SignLogHeap
 * `slot_children`: under `Realizes` and `Links`, the children of a slot of an internal frame
   `j` are slots of frames `2j` and `2j+1`.
 * `RootHit.root_slots`: at a root hit `x17` is a slot of frame 2 and `x18` a slot of frame 3.
+* `pairsOf`, `trail_pairs`, `pairs_slots`: the explicit pairs, their trail and that every
+  member of a pair at a level `≤ depth` is a slot.
 * `trail_of_links`: at a root hit with `Links`, every place has a child trail
   (`∃ pairs, Trail p l pairs t`). No veto or count hypothesis is used.
 
@@ -199,8 +201,17 @@ theorem chain_slots (r : RootHit l I H t) (lk : Links l H) (p : Place) :
     rw [hm]
     exact this
 
-theorem trail_of_links (p : Place) (r : RootHit l I H t) (lk : Links l H) :
-    ∃ pairs, Trail p l pairs t := by
+/-- The pairs of the trail at `t`: level `j` is `chain` at `depth − j`. -/
+def pairsOf (l : Layer) (p : Place) (t : MachineState) : Signer.Scan.Lower.Pairs :=
+  fun j => chain l p t (Signer.Scan.Attached.Route.depth p l - j)
+
+theorem pairs_slots (r : RootHit l I H t) (lk : Links l H) (p : Place) {j : ℕ}
+    (hj : j ≤ Signer.Scan.Attached.Route.depth p l) :
+    (∃ i, Slot l H i (pairsOf l p t j).1) ∧ (∃ i, Slot l H i (pairsOf l p t j).2) :=
+  ⟨⟨_,(chain_slots r lk p _ (Nat.sub_le _ j)).1⟩,⟨_,(chain_slots r lk p _ (Nat.sub_le _ j)).2⟩⟩
+
+theorem trail_pairs (p : Place) (r : RootHit l I H t) (lk : Links l H) :
+    Trail p l (pairsOf l p t) t := by
   have cs := chain_slots r lk p
   have ent : ∀ i, i ≤ Signer.Scan.Attached.Route.depth p l →
       Signer.Scan.Stores.UpperOffer.Entry (chain l p t i).1 ∧
@@ -211,7 +222,7 @@ theorem trail_of_links (p : Place) (r : RootHit l I H t) (lk : Links l H) :
     unfold Signer.Scan.Stores.UpperOffer.Entry at e
     unfold Signer.Scan.Lower.Cell
     omega
-  refine ⟨fun j => chain l p t (Signer.Scan.Attached.Route.depth p l - j),?_,?_,⟨?_,?_,?_⟩,?_⟩
+  refine ⟨?_,?_,⟨?_,?_,?_⟩,?_⟩
   · show t.getReg .x17 = (chain l p t (Signer.Scan.Attached.Route.depth p l -
       Signer.Scan.Attached.Route.depth p l)).1
     rw [Nat.sub_self]; rfl
@@ -251,5 +262,8 @@ theorem trail_of_links (p : Place) (r : RootHit l I H t) (lk : Links l H) :
     split_ifs
     · exact e.1.1
     · exact e.2.1
+
+theorem trail_of_links (p : Place) (r : RootHit l I H t) (lk : Links l H) :
+    ∃ pairs, Trail p l pairs t := ⟨_,trail_pairs p r lk⟩
 
 end Alias29.U2752.LogHeap.Logical
