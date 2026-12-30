@@ -647,3 +647,7 @@ deductions on the extras only.
 constructs the invariant sort and applies both arrival laws.
 [HistoryCarry](../../src/Uniform2752InteriorHistoryCarry.lean)
 proves the suffix comparison for a prefix-dependent order.
+
+[HistoryPool](../../src/Uniform2752InteriorHistoryPool.lean)
+pools incoming counts with the same index, preserves all three Fits
+inequalities and constructs the PhysicalStep using per-count ratios.

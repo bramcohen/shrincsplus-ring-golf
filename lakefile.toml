@@ -7488,6 +7488,7 @@ globs = [
   "Uniform2752InteriorHistoryOrder",
   "Uniform2752InteriorHistoryPairs",
   "Uniform2752InteriorHistoryPayment",
+  "Uniform2752InteriorHistoryPool",
   "Uniform2752InteriorHistoryPrefix",
   "Uniform2752InteriorHistoryProgram",
   "Uniform2752InteriorHistoryRecords",
