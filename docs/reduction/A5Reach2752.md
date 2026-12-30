@@ -234,3 +234,31 @@ steps from the suffix at offset 55. Their output is the appropriate
 owner caller with tag zero. Memory and stack give the same failure
 frame. The rank floor pays the eight cycles. Neither case needs
 a paired continuation nor an isolated query trace.
+
+## Two budgets on the diagonal
+
+For a diagonal Live.Seeking or Live.NewRow use the Live balance M
+(rank or rank + suffix), the physical heap balance H above, and
+the exact number s of callback slots. Use H and M + 40s + 39H
+as lower bounds on the two budgets in S. Keep Held from the initial
+physical seek on both sides. At startup the ordinary requirement is
+at most 430570489 + 39·788936 = 461338993. Thus there are 591436
+unused cycles. This choice gives a local allowance of 1989 excess
+cycles for a tip append or 78 for a non-tip append, even when that
+append uses fewer actual hash blocks than its weight. An ordinary
+unmodified descent consumes none of this allowance. These are local
+sufficient budgets; checking the actual charges is still necessary.
+
+Factor the conclusion of LocalSeek at a specific state and budgets
+as Turn. A Turn is monotone in its two input budgets: the witness,
+charge and successor budgets stay fixed and the inequalities relax,
+including strict decrease. Thus prove the active transitions only
+at their minimal input budgets. For the empty-heap case obtain Held
+from the count tables of the carried frame and FreshCounters. For
+a waiting descent apply Held.quiet twice to the preserved memory.
+Use the exact lifted bounds at the child to obtain strict descent
+from the positive tests + 12 charge. For a full nonroot node use
+the exit proved above. The remaining minimal-budget turns are
+(i) tip with room, (ii) interior node paused on a recorded peer,
+(iii) fresh row. The split is exhaustive by Resting at the current
+index, and the root cannot be full or paused.
