@@ -1329,3 +1329,40 @@ the shared helper and Depot substitutions. This measures only the
 answers on the original domains and are outside the replacement.
 There are 164 axiom reports in the generated files and two more
 in the comparison modules. Queue validation is pending.
+
+### One power per nonempty pruned sum
+
+In the direct endpoint evaluator write B = 32400, N = n−c and
+m = h+1−s, using natural subtraction. Keep Adaptive.prune's
+pair f exactly, including the three key applications. Define
+d f = choose(h,f) · (↑(pair f).1 − ↑(pair f).2) in ℤ.
+The two natural sums combine by Fusion.diff and the cast of a
+product. Thus the target is scan m (fun f => B^(N-f) * d f).
+
+For any signed sequence g put H 0 = 0 and H (k+1) = B·H k + g k.
+The precise induction for every m ≤ N+1 is
+
+    scan m (fun i => B^(N-i) * g i) = B^(N+1-m) * H m.
+
+At zero both sides vanish. For k+1 ≤ N+1 we have k ≤ N, hence
+N+1−k = (N−k)+1 and N+1−(k+1) = N−k. Substitute the previous
+prefix, expand the successor power, and distribute B^(N−k).
+This proves the step regardless of signs. The length condition
+matters because truncated subtraction would otherwise leave a
+power of one on successive terms. For example N = 0, m = 2,
+g 0 = 1 and g 1 = 0 give 1 on the left and B on the right.
+The Chain domain c+h ≤ n gives h ≤ N and m ≤ h+1 as needed.
+Return zero immediately at m = 0. The result then equals prune
+on this domain without needing quiet. Quiet remains part of pass
+when using single_eq to identify the original job value.
+
+For a syntactic count take s from each of the 48 pass statements
+per lane, and sum m and the indicator m>0 over each offset and
+0 ≤ h ≤ 34−c. For c = 0 through 5 in Early this gives 145254
+terms and 8988 nonempty sums. For c = 0 through 34 in Late this
+gives 334738 and 28094 before the extra need restriction. This
+changes one power per term to one power per nonempty sum plus
+one multiplication by B per term. These counts ignore sharing
+and do not establish a kernel speedup. As a separate arithmetic
+check, for 0 ≤ h ≤ N ≤ 34 all 7770 nonempty prefixes agreed
+with g i = choose(h,i) · (−1)^i · (i³+N+1).
