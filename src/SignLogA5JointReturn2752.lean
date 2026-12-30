@@ -1,3 +1,4 @@
+import SignLogA5Joint2752
 import SignLogA5DualTrace2752
 
 /-! Retain both banks up to the physical top return. See SignLogA5Startup2752.md. -/
@@ -9,7 +10,7 @@ open SignerLog (image sub)
 open SignerLog.Scan.CapBootRange (either)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open SignerLog.HT3Walk (WalkReturn walk_loaded_writes liveBlocks liveCall terminalLive)
-open SignerLog.HT3Clear (firstCut withinFirstCut cutSite dualTrace boundedJoint)
+open SignerLog.HT3Clear (firstCut withinFirstCut cutSite dualTrace boundedJoint CommonPrefix)
 open Signer.Scan (Chosen chosenPair)
 open Signer.Scan.HT3.Opening (Roots)
 set_option autoImplicit false
@@ -18,19 +19,24 @@ set_option maxHeartbeats 2400000
 
 open SignerLog.Scan.TargetStages.Retry.A5 (BootZero StartupBanks)
 
-theorem jointSeek (sk : SecretKey) (m : Message) (h : Hash) : ∃ r, FirstSeek sk m h r ∧ StartupBanks r := by
+theorem tracedSeek (sk : SecretKey) (m : Message) (h : Hash) :
+    ∃ r i, FirstSeek sk m h r ∧ StartupBanks r ∧ CommonPrefix h (treeState (tailEntry sk m)) r i := by
   have inputs : (readBuffer (initialState sub .sign (sk,m)) 0 32,
       readBuffer (initialState sub .sign (sk,m)) 48 32) = (sk,m) :=
     (loaded (kg := Keygen.Image2752.image) (sg := image) (vf := Verifier.image)
       .sign (sk,m) SignerLog.size_lt_limit).inputs
   have key : readBuffer (treeState (tailEntry sk m)) 0 32 = sk := (Prod.mk.inj inputs).1
-  obtain ⟨r,i,j,stay,run,steps,cycles,a,mem,banks⟩ :=
+  obtain ⟨r,i,j,stay,run,steps,cycles,a,mem,banks,trace⟩ :=
     boundedJoint (s := treeState (tailEntry sk m)) rfl rfl key h
   have base : dataBase (sub.image .sign) = 0xff6000 := SignerLog.base_eq
   have len : (sub.image .sign).data.length = 40960 := Signer.data_length
   have empty := BootZero.initial sub (sk,m) rfl rfl (by rw [base]; decide)
     (by rw [base,len]; decide)
-  exact ⟨r,⟨a,mem,i,j,stay,run,steps,cycles⟩,banks empty⟩
+  exact ⟨r,i,⟨a,mem,i,j,stay,run,steps,cycles⟩,banks empty,trace⟩
+
+theorem jointSeek (sk : SecretKey) (m : Message) (h : Hash) : ∃ r, FirstSeek sk m h r ∧ StartupBanks r := by
+  obtain ⟨r,_,first,banks,_⟩ := tracedSeek sk m h
+  exact ⟨r,first,banks⟩
 
 theorem pricedReturn (sk : SecretKey) (m : Message) (h : Hash) :
     ∃ r t n, FirstSeek sk m h r ∧ WalkReturn r t ∧ n ≤ 4118992405 ∧
@@ -56,6 +62,7 @@ theorem jointReturn (sk : SecretKey) (m : Message) (h : Hash) :
   exact ⟨r,t,n,first,walk,cap,(dualTrace path).1,banks⟩
 
 #print axioms pricedReturn
+#print axioms tracedSeek
 #print axioms jointSeek
 #print axioms jointReturn
 end Alias29.U2752.LogCap.BootProof

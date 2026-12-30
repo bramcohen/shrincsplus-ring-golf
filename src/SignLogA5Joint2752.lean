@@ -1,3 +1,4 @@
+import SignLogA5SeekCalls2752
 import SignLogBootComplete2752
 import SignLogStartupBanks2752
 
@@ -55,7 +56,7 @@ theorem boundedJoint {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getReg .x11
     ∃ w i j, Within h s i ∧ LeafMark.Runs .sign h s w i j 380724 ∧
       i ≤ 31226465 ∧ j ≤ 89047877 ∧
       HT3.Launch.Loaded .sign h (sk.extractLsb' 128 128) (s.getReg .x1) (s.getReg .x2) w ∧
-      BootCaller s w ∧ (BootZero s → StartupBanks w) := by
+      BootCaller s w ∧ (BootZero s → StartupBanks w) ∧ CommonPrefix h s w i := by
   obtain ⟨v,entry,out⟩ := call.call pc
   obtain ⟨front,beginRun⟩ := restrict_run (h := h) (s := s) (t := v) (k := 4) (c := 4) (b := 0)
     (by intro fuel; rw [entry.execute,evalWithAnswerFn_map])
@@ -79,7 +80,7 @@ theorem boundedJoint {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getReg .x11
     (front.join beginRun inner).join (LeafAll.join beginRun builder) (back.join post tail),
     LeafAll.join (LeafAll.join beginRun builder) (LeafAll.join post finish),
     by omega,by omega,⟨atSeek,done.stack.trans (record.stack.trans (d.stack.trans (out.regs _ (by decide)))),
-    saved,v,t,u,x,y,z,d,hx,hy,hz,same,?_,done⟩,?_,?_⟩
+    saved,v,t,u,x,y,z,d,hx,hy,hz,same,?_,done⟩,?_,?_,?_⟩
   · rw [← same]
     exact record
   · intro q safe
@@ -92,6 +93,11 @@ theorem boundedJoint {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getReg .x11
     have early := banks_at_return (t := t) (h := h) pc zero key boot
       ⟨_,_,LeafAll.join beginRun builder⟩ ret
     exact early.move (HT3.Launch.bank_first above done)
+  · have leaf := commonBuilder (sk := sk) d inner builder rfl
+    have recordPath := commonRecord (n := i) (c := j) (s := t) (t := u) (h := h)
+      (P := fun u a => u.pc = 0x5b40+308 ∧ Stored t u a ∧
+        HT3.FirstEntry.AboveRecord t u ∧ HT3.FirstEntry.BelowHeap t u) run path
+    exact ((commonSteps entry).trans leaf).trans (recordPath.trans (commonSteps last))
 
 #print axioms boundedJoint
 end Alias29.U2752.SignerLog.HT3Clear
