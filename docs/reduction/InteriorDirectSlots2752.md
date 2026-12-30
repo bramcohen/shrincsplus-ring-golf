@@ -97,3 +97,17 @@ At other lengths both select the original fallback verbatim.
 Rewriting this evaluation function at layout 93 then leaves
 priceF unchanged on every grouped input. No assumptions on
 the width or the sizes of coefficients are used.
+
+The load 21 check took 3.71 and 3.73 s versus 4.23 and 4.25 s
+for the shared guard alone. Apply the identical argument to
+the other layouts. The four-column and eight-fee-input arities
+are the same in each case. Use separate modules so each proof
+checks only one layout. To lift to arbitrary shapes split the
+match in the new function first. Its negative branch uses the
+old evaluation directly. In the positive branch substitute
+the given shape and reduce. To lift to arbitrary descriptors
+rewrite the four equalities in the positive Sum branch and
+retain the original price in the negative branch. Substitution
+in tenSite and then the fold gives equality for arbitrary
+inputs. The expected gain scales with the ordinary call count,
+so at j = 27 the corresponding saving may only be 0.12 s.
