@@ -32,7 +32,8 @@ justifies the degree cut used for this last sum.
 
 The table gives the bit length of the positive difference between
 the published numerator and the exact numerator at each width.
-It can be reproduced with the script above and one load argument.
+Use the script above for loads 6 through 15 and the panel script
+below for load 16. Each accepts the load as its argument.
 
 | Load | Width 16 | Width 32 | Width 64 |
 | ---: | ---: | ---: | ---: |
@@ -46,6 +47,7 @@ It can be reproduced with the script above and one load argument.
 | 13 | 3138 | 3191 | 3242 |
 | 14 | 3345 | 3402 | 3457 |
 | 15 | 3551 | 3612 | 3671 |
+| 16 | 3758 | 3823 | 3886 |
 
 ## Streaming the terminal contraction by destination count
 
@@ -92,3 +94,7 @@ implementation. Peak resident memory reported by time -l went from
 reindexRows in RetainDiagonal2752 (in namespace RetainPacked2752.FloorLane)
 and RetainDiagonalPrice2752's diagonal_eq cover the within-source
 identity, without relying on the cross-source cache layout.
+
+At load 16 the panel run took 3094.59 seconds elapsed and used
+2,405,892,096 bytes maximum resident memory for all three widths.
+Each exact numerator was positive and strictly below its cap.
