@@ -5432,6 +5432,7 @@ globs = [
   "SmallMoment",
   "SmallStep",
   "SmallWindow",
+  "SourceMoments2752",
   "SourceTicketLinear2752",
   "SourceTicketSupport2752",
   "SourceTopLoss2752",

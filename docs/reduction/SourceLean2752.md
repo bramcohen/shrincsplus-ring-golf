@@ -111,3 +111,5 @@ contain 159 entries. Their total difference count is 2,036. A first
 kernel check of the shared arithmetic should take seconds rather than
 requiring a search over all paths. The generic proof does not evaluate
 the entire ledger.
+
+[SourceMoments2752](../../src/SourceMoments2752.lean) derives the exact scaled moment ceilings from the shared signed recurrence.
