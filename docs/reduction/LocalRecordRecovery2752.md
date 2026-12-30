@@ -195,3 +195,5 @@ Path.follows and Sibling. This derives the saved-tree premise of
 Recovery.start and yields the ordered sibling equality at every
 depth, even if the operand values are equal. The finite induction
 also covers n=0 without presuming an intervening join.
+
+[LocalRecordOwner2752](../../src/LocalRecordOwner2752.lean) derives both labels and all ordered siblings from local packet steps.

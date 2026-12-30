@@ -3918,6 +3918,7 @@ globs = [
   "LocalLane",
   "LocalRecordBinding2752",
   "LocalRecordCuts2752",
+  "LocalRecordOwner2752",
   "LocalRecordStart2752",
   "LowBalance2752",
   "LowerFold",
