@@ -328,3 +328,37 @@ assembly is the implication from successful execute to ToScan
 above (Boot suffices). The rest of the decomposition uses the
 local physical lemmas listed here. It does not assume an issuance
 or verification theorem.
+
+## Connecting the two shared startup suppliers
+
+The following adapter keeps the two interfaces used in TopAssembly2752
+and SignLogCapIssueKey2752. It introduces no independent boot work for
+F. In Alias29.U2752.SignFloor use the exact expansion of CapIssue.TopMiss
+to keep the verifier and keygen modules out of the prerequisites.
+
+```lean
+theorem bootOfTop
+    (found : ∀ (sk : SecretKey) (m : Message) (h : Hash) (p : Node × Node),
+      evalWithAnswerFn h (Top.root Top.scanFull sk) = some p →
+      ∃ tree, LogCap.BootProof.Returned sk m h p tree)
+    (noneFound : ∀ (sk : SecretKey) (m : Message) (h : Hash),
+      evalWithAnswerFn h (Top.root Top.scanFull sk) = none →
+      ∃ t, SignerLog.CapIssue.Arrived (LogCap.tailEntry sk m) h t ∧
+        t.pc = 0x1010 ∧ t.getReg .x10 = 0) :
+    BootGoal
+```
+
+Fix sk, m, h and split on the option result at this h. The miss
+supplier is exactly the left disjunct. On a pair p obtain the tree
+from found, then use Returned.boot for the BootFrame at bothRun,
+its step limit and BootSpan. Take the decisions in BootFrame.front
+up to the call to indexed_start. Explicitly, boot_before_scan
+identifies the bootRun endpoint with the first component of bothRun.
+Transfer BootFrame and the pad words along this equality. The two
+root_small bounds give Top.quotient_lt for the token fields of
+Carry. The bitmap and empty log give Both for the empty history.
+Apply boot_front with these facts and the same 33-step allowance.
+Its first conjunct is Ready at evalWithAnswerFn h (startup sk m).
+Expanding the final pure projection of startup gives exactly the
+state in Boot's right disjunct. Use the same tree, mark p and True.
+This avoids extracting an endpoint from an arbitrary ExitLink.
