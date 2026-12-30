@@ -1688,3 +1688,44 @@ planned. A consumer that evaluates a chunk may pay extra time recomputing
 lists, so successful length probes alone would not validate deployment.
 
 The [bank](../../src/Uniform2754RimArithmeticScaleBankInterface2752.lean) and [job](../../src/Uniform2754RimArithmeticScaleJobInterface2752.lean) interfaces add 415 and 2,858 bytes, bringing the proposed deployment to 5,528 bytes before import-line edits. Submit each separately to keep comparison names distinct. All 18 interface theorem reports are pending.
+
+### B2 compatibility with direct profile rows
+
+Take any rate function B, any columns C and any natural V. Write H for
+`∀ x : Fin 9, test B C x.val 1 = true` and W for
+`wideTest q B V = true`. The exact statement is
+
+    layer q B C V = Free2752.layerFree (retained C) B.
+
+Unfold the left hand side through packed, use memoEq, then checkLookup H
+and carryEq W. The remaining directOrWide expression is the expansion of
+the right hand side by memoEq. In particular, given two checked pairs for
+the same B and q and equality of their retained functions, their layers
+agree. The two sets of tests do **not** by themselves imply equal picks.
+C identically zero passes every local test. For B identically zero, a
+second C with a single 1 at x=y=z=0 also passes but retains k=0 there.
+Even coherence can be added to this example by setting all three low
+digits to 1. A proof comparing picks must cover the full function or
+restrict its conclusion to the tested box.
+
+For a candidate use the stored selection bit at 6*((9*x+y)*9+z)+k.
+At x,y,z below nine put B false f k x y z + 1 in digit 3*k+f if selected,
+zero otherwise, for k below six and f below three. Outside this box return
+zero. For the wide number, use B true f k 0 0 0 at 3*k+f for k≤q. Reject
+any digit ≥2^208. Pack a finite sequence by starting at zero and adding
+the low digit to the remaining word shifted left 208 bits. Induction on
+the sequence gives the low remainder and shifted tail, so taking digit
+3*k+f recovers that entry. A selected digit is nonzero. Retain the
+original coherence check, all local test slices and the wide test. The
+preceding equality then permits an audit against the uncached rate with
+the new pick. Equality with the original layer additionally requires
+the original tests and pick comparison. These statements are independent
+of the implementation of B, including which Verified profile supplies it.
+
+Run [ShrinkPicks2752.py](scripts/ShrinkPicks2752.py) with the excluded
+source directory and excluded.tsv from ShrinkExcluded2752. Optional third
+argument writes the masks to a fresh file. The 198 parents (9 stage,
+189 trimStage) have 202,493 selected rows, each with all three digits
+nonzero. All other triples are zero. The 208,484-byte mask transcript has
+SHA256 `49441b1542a4f6e1318f9d1953f229f045e52fa6521541bc955800b70a74dd3e`.
+This checks the old literals and their dimensions, not the raw prices.
