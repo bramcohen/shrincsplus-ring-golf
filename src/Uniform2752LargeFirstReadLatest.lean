@@ -20,6 +20,12 @@ variable [Subsingleton N] {n : ℕ} (e : Fin n ≃ Visits t c P N)
     (sorted : Monotone (fun z => priority (b.loc (e z))))
     (i : I) (hi : i ∈ D)
 
+/-- A final ordinary tip may be read at 45, but never from a
+label at the center at 44. -/
+def centerStop (a : Visits t c P N) : Prop :=
+  ∀ i ∈ D, (paths45 k (b.tape i) (b.pick a i)).site 44 = (Event.path k r).site 44 →
+    (b.loc a).start ≤ 44
+
 include sorted hi
 
 theorem prior_gap (u a : Visits t c P N) (lt : e.symm u < e.symm a)
@@ -50,12 +56,21 @@ theorem replaced (u v a : Visits t c P N)
 
 theorem latest_exit (u : Runs t c) (a : Visits t c P N)
     (last : latest b.pick e i (.inr (.inl u)) a)
-    (fresh : (b.loc a).continued = false) (stop : (b.loc a).start ≤ 44) :
+    (fresh : (b.loc a).continued = false) (stop : b.centerStop D a) :
     b.out (.inr (.inl u)) := by
   by_contra stay
   have lt := b.prior_gap D h e sorted i hi _ _ last.1 last.2.1 fresh
+  have early : (p.runPoint k t r c x u).finish < 44 := by
+    by_contra! late
+    have time := le_antisymm (p.run_stop k t r c x u) late
+    have hit := (p.run_witness k t r S c (b.labels i) x (b.naming i) b.fallback
+      (b.tape i) (h.active i hi) u).2.1.trans (not_ne_iff.mp stay)
+    rw [time] at hit
+    apply (lt.trans_le (stop i hi ?_)).not_ge late
+    rw [← last.2.1]
+    exact Fin.ext hit
   obtain ⟨j,eq,time⟩ := p.next_entry k t r S c (b.labels i) x (b.naming i) b.fallback
-    (b.tape i) (h.active i hi) u stay (lt.trans_le stop)
+    (b.tape i) (h.active i hi) u stay early
   exact b.replaced D h e sorted i hi (.inr (.inl u)) (.inr (.inl (.inl j))) a time.symm eq.symm rfl
     (p.run_times k t r c x (.inl j)).2.1 last fresh
 

@@ -27,7 +27,7 @@ structure Paid : Prop where
   forced : ∀ a, (b.loc a).continued = true →
     1 / 2^((b.loc a).finish-(b.loc a).start) ≤ base a
   point : ∀ a, (b.loc a).continued = false →
-    (b.loc a).start ≤ 44 ∧ ∃ g : Bool, (g = true → (b.loc a).start = 44) ∧
+    b.centerStop D a ∧ ∃ g : Bool, (g = true → (b.loc a).start = 44) ∧
     target (Event.path k r) (b.loc a) g ∧ ∃ R,
       Deduction b.pick e D a R ∧ b.priceAt m a g R.card ≤ base a
   donor : ∀ a, (b.loc a).continued = false → ∀ i ∈ D, ∀ z, latest b.pick e i (.inl z) a →

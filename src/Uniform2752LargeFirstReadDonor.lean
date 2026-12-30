@@ -53,7 +53,8 @@ theorem allowed_of_ne [DecidableEq P] [DecidableEq N] (u a : Visits t c P N) (ne
 /-- A point excluded from the source pool is either terminal or
 immediately overwritten by a run on the same label. -/
 def closed (z : P) (i : I) :=
-  44 ≤ (b.point z).finish ∨
+  (∀ a, (b.loc a).continued = false → b.obs z i = b.pick a i →
+    (b.loc a).start ≤ (b.point z).finish) ∨
   ∃ y, (b.point z).finish = (b.loc y).start ∧ b.obs z i = b.pick y i ∧
     (b.loc y).continued = true ∧ (b.loc y).start < (b.loc y).finish
 

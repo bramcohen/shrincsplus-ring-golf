@@ -41,7 +41,7 @@ variable [Subsingleton N] {n : ℕ} (e : Fin n ≃ Visits t c P N)
 include h sorted in
 theorem cover_pair (edge : Visits t c P N → Visits t c P N → ℚ)
     (nn : ∀ y, 0 ≤ edge y a)
-    (stop : (b.loc a).start ≤ 44) (fresh : (b.loc a).continued = false)
+    (stop : b.centerStop D a) (fresh : (b.loc a).continued = false)
     (dest : target (Event.path k r) (b.loc a) g)
     (points : ∀ i ∈ D, ∀ z, latest b.pick e i (.inl z) a →
       (leg (b.point z) (b.loc a)).delta / 2^((b.loc a).finish-(b.loc a).start) ≤ edge (.inl z) a)

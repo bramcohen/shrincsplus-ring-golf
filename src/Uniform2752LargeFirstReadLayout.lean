@@ -22,7 +22,7 @@ variable [Fintype P] [Fintype N] [DecidableEq P] [DecidableEq N] [Subsingleton N
 /-- M is the first-marker group. A contains the points still available
 to serve as matching sources after their own observation. -/
 structure Layout : Prop where
-  stop : ∀ z, (b.point z).start ≤ 44
+  stop : ∀ z, b.centerStop D (.inl z)
   endAt : ∀ z, guard z = true → (b.point z).start = 44
   frame : ∀ z, target (Event.path k r) (b.point z) (guard z)
   first : ∀ i ∈ D, Set.InjOn (fun z => b.obs z i) ↑M

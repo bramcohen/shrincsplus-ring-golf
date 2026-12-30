@@ -22,10 +22,11 @@ variable (layout : b.Layout D M A guard) (sorted : Monotone (fun z => priority (
 
 include layout h in
 theorem stop_fresh (a : Visits t c P N) (no : (b.loc a).continued = false) :
-    (b.loc a).start ≤ 44 := by
+    b.centerStop D a := by
   rcases a with z|u|n
   · exact layout.stop z
-  · exact (p.run_times k t r c x u).2.1.le.trans (p.run_stop k t r c x u)
+  · intro _ _ _
+    exact (p.run_times k t r c x u).2.1.le.trans (p.run_stop k t r c x u)
   exact Bool.noConfusion (show true = false from no)
 
 include layout sorted h in
@@ -50,7 +51,7 @@ theorem paid : b.Paid D e m (b.rateAt e m M guard) (b.donor A) := by
       exact Bool.noConfusion (show true = false from no)
     exact Bool.noConfusion (show true = false from no)
   intro a no i hi z last
-  exact b.allowed_point D h e sorted A layout.closed a (b.stop_fresh D h M A guard layout a no)
+  exact b.allowed_point D h e sorted A layout.closed a
     no i hi z last
 
 #print axioms paid
