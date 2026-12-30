@@ -1,5 +1,11 @@
 # Load six in the terminal sum
 
+> **Walk update.** The admission formula in §3 describes the original
+> replay. With refined admission all 8,358 seed and 57,456 transfer checks
+> still pass and all 252 stored counters agree. The coarser bound here
+> keeps its menu hypotheses.
+> See [Refined Walk bills](Uniform2754WorkerThreeWalkBill2752.md).
+
 **Paper bound, unrefereed.** Assume `WideFinal.SmallLane.Prices 6 ceiling6`
 as specified in §1. Then **joined 5 ≤ 1.217718108 µG**. Here 5 is
 the zero-based load index. This is the term of

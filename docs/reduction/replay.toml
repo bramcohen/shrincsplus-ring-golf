@@ -254,6 +254,12 @@ note = "DeepFinal.md"
 needs = ["Boost"]
 lines = ["45 114961936", "99a8bed1ddc2cc5e4c68e8559d7111d612ff74d9fea196ad3d2b2a80fde23c4a f7eae39c6c3c10473ff8d3d6f143600ae3a8ea93353756c679bf6b27c37b9a06 114961936 816 205"]
 
+[heavy_review]
+note = "HeavyReview2752.md"
+needs = ["Boost"]
+line_count = 4
+sha256 = "0c289935da83ffb639e71f0d1fcec1467b57a27cabcd82219387abdcd0670cb5"
+
 [deep_final_tables]
 note = "DeepFinal.md"
 lines = ["Matched 45 direct rows and 1128 terminal entries", "Matched final generations through degree 45 at heights 2 to 9"]
@@ -320,7 +326,7 @@ lines = ["retry True code 955d7e95a00bbb87c045ea7448fe2069c636a1e6f1a8fcae43256b
 
 [fs_owner_limits]
 note = "FSOwnerLimits2752.md"
-lines = ["all 120", "Verifier modules 249"]
+missing = "scans the live src tree, so its counts grow with main (all 120 / Verifier modules 249 at 305d12972f, all 172 / 257 on 30 Dec); not a fixed replay"
 
 [fs_owner_order]
 note = "FSOwnerOrder2752.md"
@@ -1424,3 +1430,402 @@ lines = ["1988 4 4935362373082652805254709"]
 note = "Uniform2754WorkerThreeInteriorCheap.md"
 lines = ["Guard coefficients 65 strict and 65 private", "Core fields 1535152 tail fields 155322"]
 
+
+[BandAffine2752]
+note = "BandAffine2752.md"
+line_count = 3
+sha256 = "162ea82d0f2937f93753f3f4eb06e93b851492565aab22747c714fa26f644845"
+
+[BandBalance2752]
+note = "BandBalance2752.md"
+line_count = 2
+sha256 = "193276c8ad5fb3bb638491d6ffb2afcee6ac3c43cf1566b579c463bfdf138195"
+
+[BandCover2752]
+note = "BandCover2752.md"
+line_count = 1
+sha256 = "fa48571132d0d186dad30c66ed99f977b387fe62a9c1dfa56a564abebc105cc1"
+
+[BandGuardClosed2752]
+note = "BandGuardClosed2752.md"
+line_count = 1
+sha256 = "4d0da2c53d57f880cdc65942a5d45e99b46a5815e5c6d93418ca4d16f7d4ca40"
+
+[BandPacked2752]
+note = "BandPacked2752.md"
+line_count = 1
+sha256 = "d343083fa02ab414cbaf321422e7461957c4b5c941143e92fa49100bda50fad7"
+
+[BandPairs2752]
+note = "BandPort2752.md"
+missing = "generated affine and part0 through part3 directories for --work"
+
+[BandRebalance2752]
+note = "BandRebalance2752.md"
+line_count = 6
+sha256 = "1d33d269098e3fc0eee4a869c3adf4cc07bf35fc519c1d2ecdc055272056570d"
+
+[BandSieve2752]
+note = "BandSieve2752.md"
+line_count = 2
+sha256 = "335a26c506fbc69507250b383d37e5d19bb229867772ff47ef36d0e2bee85399"
+
+[CompleteBand2752]
+note = "CompleteBand2752.md"
+args = ["22"]
+line_count = 4
+sha256 = "06ea0b4452972bf7cb0c598c8171b28272646fd1f965f28aba613042b673c503"
+
+[d1_anchors_2752]
+note = "D1Anchors2752.md"
+args = ["9", "10"]
+line_count = 8
+sha256 = "5b6de49b5883f7ec82940bb09cebbf90a998b8b6ed559620cbfd55d10b67acce"
+
+[d1_area_bands_2752]
+note = "D1AreaBands2752.md"
+line_count = 4
+sha256 = "35fbd2493d9cc402f41d5f001b7eb581c37c7d588e36666229a48fd3430f2316"
+
+[d1_book_proofs_2752]
+note = "D1Book2752.md"
+line_count = 1
+sha256 = "680d487814cea071731a896388094e5f17ef01e9293125b95738c1c0f4a0f5b2"
+
+[d1_book_replay_2752]
+note = "D1Book2752.md"
+line_count = 51
+
+[d1_book_sources_2752]
+note = "D1Book2752.md"
+line_count = 2
+sha256 = "4ce2a4bd8fb802068dae585e9bf5ae7c7759e863e48c8db2f2163ff3ced24d3f"
+
+[d1_end_zeta_2752]
+note = "D1EndZeta2752.md"
+line_count = 1
+sha256 = "15bdaefd930f93b225d5c5ef47f7437bab7fe291ca4812416c30251b405bc043"
+
+[d1_fields_2752]
+note = "D1Fields2752.md"
+line_count = 1
+sha256 = "138758e322738c9504535458597d8002f5a559b49a028c321526b07710d39df0"
+
+[d1_marker_pair_2752]
+note = "D1MarkerPair2752.md"
+line_count = 1
+sha256 = "610e3af254365de1bd15f21fffe7db21a49ca1be1d03f114868d5f7308369455"
+
+[d1_round_2752]
+note = "D1Round2752.md"
+line_count = 1
+sha256 = "f9021590577ba20c8a536db26489016de86b9325ee06aaeeced1d41f54700d94"
+
+[d1_wave_2752]
+note = "D1Wave2752.md"
+line_count = 1
+sha256 = "feb80b6c5c31de2963e6fdacaedcd88317004c25cded8538ba62cc3e0e7d8588"
+
+[deep_other_2752]
+note = "DeepOther2752.md"
+line_count = 1
+sha256 = "7749f26254bc89998c56d54332f1cea4c8647ba686047c47c224c60b4498b29f"
+
+[KeygenCallFloor2752]
+note = "KeygenCallFloor2752.md"
+line_count = 2
+sha256 = "91de50a827b76a507326a6242437ebbdf1f4dd4c5e0e897463ba63ae5ddc245c"
+
+[LargeSums2752]
+note = "LargeSums2752.md"
+line_count = 11
+sha256 = "fac0b357a924351a55ae3edc8a7a4f71f64ebfb0ea9ca694ac393e8c3ba6ed93"
+
+[LegacyImages2752]
+uncited = true
+
+[reader_input_laws_2752]
+note = "ReaderInputLaws2752.md"
+line_count = 1
+sha256 = "f79bb75f51d4c1993d1c612b095d91b41771e3f10b5830d74628a68b263c82e9"
+
+[reader_population_path_2752]
+note = "ReaderPopulationPath2752.md"
+line_count = 1
+sha256 = "0efbec9c0637f1e480098d538dc9760fa3938140ab64700fd6c5e289590b1aa7"
+
+[reader_step_fees_2752]
+note = "ReaderStepFees2752.md"
+line_count = 1
+sha256 = "9c1213227414508538ae8367d19700d5cfa108e9be1e01546e1e92d31e009288"
+
+[ReaderExchange2752]
+note = "ReaderExchange2752.md"
+line_count = 2
+sha256 = "5538177f0a7236067099eaaf00b3b77f3dc65e64e429d7eaa3196639d02ccd22"
+
+[ReaderFirstPass2752]
+note = "ReaderFirstPass2752.md"
+line_count = 3
+sha256 = "0eeaaccc14f60bc3d32e6170c067b4997f9343cb7c737f16776a4380ea07aecb"
+
+[ReaderMeasureProof2752]
+note = "ReaderMeasureProof2752.md"
+line_count = 1
+sha256 = "e9cfd3bb5b3a43426f7928e1b906f4087181430d337743d6211514c79df91b67"
+
+[ReaderR9Proof2752]
+note = "ReaderR9Proof2752.md"
+line_count = 1
+sha256 = "132189c30631ab25a6550012696636240903b1eedc9bff13d4efaf2e9722ed69"
+
+[ReaderRowsShortLog2752]
+note = "ReaderShortListsLog2752.md"
+line_count = 15
+sha256 = "2713be75159bb2fcf460e731f3f4df9388b1a7f2c6dd4ab6ad22b94239fe9383"
+
+[ReaderTop2752]
+note = "ReaderTop2752.md"
+line_count = 1
+sha256 = "7f6860bd80db9b1889a2d9e54886660900ebb6109b04405bf05abc6c6c3331d4"
+
+[RetainAudit2752]
+note = "RetainJoint2752.md"
+missing = "menus file from the RetainDelta2752 reproduction"
+
+[RetainCost2752]
+note = "RetainCost2752.md"
+line_count = 6
+sha256 = "8f6fab946bc25c40bb36a1611b8c0e3ae871fb48bc240c19cf27f315e4789391"
+
+[RetainDirect2752]
+note = "RetainDelta2752.md"
+missing = "NumPy and the lane arrays and table of the RetainDelta2752 reproduction"
+
+[retained_h1]
+note = "RetainedH12752.md"
+line_count = 2
+sha256 = "4b7f64677e26b8cf43f3c7ef5eba2b519e8a132aa89d38561353387a3783908d"
+
+[RetainedTerminal2752]
+note = "RetainedTerminal2752.md"
+line_count = 29
+sha256 = "4b3412c943dab0882e9697f8b4acfc23e5b62c4b99d960b7e7cd533f9093a872"
+
+[RetainGrid2752]
+note = "RetainGrid2752.md"
+missing = "grid stream from the compiled RetainGrouped2752.cpp on the RetainDelta2752 books"
+
+[RetainGrouped2752]
+note = "RetainGrouped2752.md"
+line_count = 2
+sha256 = "ebfa930a3378a5c5e69c84b5a1f8334de353e55c9d4266ca31daa6f734e947e7"
+
+[RetainInputs2752]
+note = "RetainDelta2752.md"
+args = ["moments"]
+line_count = 1
+sha256 = "01d73d5a93de51d48e3e64a6929a1b6a772e06736b60b1da381d96b40cdcf59e"
+
+[RetainJoint2752]
+note = "RetainJoint2752.md"
+missing = "upper endpoint file from the compiled RetainDelta2752.cpp pass"
+
+[RetainJointPort2752]
+note = "RetainJointPort2752.md"
+args = ["--emit"]
+line_count = 211
+sha256 = "f0a575f028a57504e3cd509d852b3713e4358fcfafcf699d87fac21143d8b1cf"
+
+[RetainJointTables2752]
+note = "Ledger2752.md"
+missing = "upper endpoint file from the compiled RetainDelta2752.cpp pass"
+
+[RetainLanes2752]
+note = "RetainDelta2752.md"
+missing = "NumPy and about 293 MiB of scratch lane arrays"
+
+[RetainObligations2752]
+note = "RetainObligations2752.md"
+line_count = 29
+sha256 = "64a2aa24051259af6c5a85f25c49547fe29a70beae6321a240381578c7ec6385"
+
+[RetainReachPrice2752]
+note = "RetainReachPrice2752.md"
+missing = "src/Uniform2752RetainAssembly.lean, which is not on main"
+
+[RetainReplay2752]
+note = "RetainReplay2752.md"
+line_count = 13
+sha256 = "5617b0b19eb18cc860254d1a0b7c907638632ebc595c116e46946e021793dc15"
+
+[RetainSource2752]
+note = "RetainSource2752.md"
+line_count = 1
+sha256 = "dacd8880abe99f0393f46490e8f7d230b6c149d0ace7b6cab6ff5eed39ac1279"
+
+[RetainSum2752]
+note = "RetainDelta2752.md"
+missing = "lower and upper endpoint files from the compiled RetainDelta2752.cpp pass"
+
+[RetainWidthProduct2752]
+note = "RetainWidthProduct2752.md"
+line_count = 1
+sha256 = "2d570e656bcb9d60b02267079bc1db23aa416f80f2a7ef44ca393fd6c9904685"
+
+[SignLogCapFreshDescend2752]
+note = "SignLogCapFreshDescend2752.md"
+line_count = 1
+sha256 = "95ddd571aec8d24d2c19f4b6acd48a1ac6e1c75c6edff2e0fcfd169d40c45356"
+
+[SignLogCapFreshDraw2752]
+note = "SignLogCapFreshDraw2752.md"
+line_count = 1
+sha256 = "75ef6cd36b793bdfbdc9ee4d6be9ef0e380a634652fa1810df9d7071ff93a99a"
+
+[SignLogCapPads2752]
+uncited = true
+
+[SignLogHT3Adapter2752]
+note = "SignLogHT3AdapterCost2752.md"
+line_count = 1
+sha256 = "a7296b15b41adb57118f38f5536d5ea9e10b32d791f742bb4a3202714d12206d"
+
+[SignLogHT3Bounds2752]
+note = "SignLogHT3Bounds2752.md"
+line_count = 1
+sha256 = "ce6a7ff87ed308fcc5b2ada2fce4d58b6570aadcf7b52330a286aea352bc76be"
+
+[SignLogHT3Clear2752]
+note = "SignLogHT3Clear2752.md"
+line_count = 2
+sha256 = "0cc964ae24be08379d5a82ab74e0c3d92199a071396b608bf93282dd87a8d0bf"
+
+[SignLogHT3Launch2752]
+note = "SignLogHT3Launch2752.md"
+line_count = 1
+sha256 = "7559a7eea8ca0d84c2e27bbcda94e82205f63de80b19dae73d794c9df11aed45"
+
+[SignLogHT3Loaded2752]
+uncited = true
+
+[SignLogHT3Offsets2752]
+uncited = true
+
+[SignLogHT3Span2752]
+uncited = true
+
+[SignLogHT3Window2752]
+note = "SignLogHT3Window2752.md"
+line_count = 1
+sha256 = "1242ab61c5019039c591aa3acd83f90810415db7786ab93aa14d39dc2430af6b"
+
+[test_d1_anchors_2752]
+note = "D1Anchors2752.md"
+stream = "stderr"
+line_count = 5
+
+[ThreeQuiet2752]
+note = "ThreeQuiet2752.md"
+line_count = 2
+sha256 = "001e81457555368723c8b0b94a31df52842636b38adb7a7e309e30535a3b5637"
+
+[TicketChainBound2752]
+note = "TicketChainBound2752.md"
+args = ["--table", "3", "16"]
+line_count = 20
+
+[Uniform2752InteriorBandEnds]
+note = "Uniform2752InteriorBandEnds.md"
+line_count = 226
+sha256 = "0dae47278ea627c075c3c047731610d578ed97a0152003686f150546071dff88"
+
+[Uniform2754WorkerThreeGroupedPair2752]
+note = "Uniform2754WorkerThreeGroupedPair2752.md"
+args = ["--load", "10"]
+line_count = 1
+sha256 = "309ee7a88dde160afc9fe01ad5e77b9ff8290e56b42e952be47104b9e614cfc3"
+
+[Uniform2754WorkerThreeGroupedPairCheck2752]
+note = "Uniform2754WorkerThreeGroupedPair2752.md"
+args = ["--load", "10"]
+line_count = 1
+sha256 = "309ee7a88dde160afc9fe01ad5e77b9ff8290e56b42e952be47104b9e614cfc3"
+
+[Uniform2754WorkerThreeHighTerminal2752]
+note = "Uniform2754WorkerThreeHighTerminal2752.md"
+needs = ["c++"]
+line_count = 14
+sha256 = "a03bf7e79adf457f1acabfc3714635e947bf4524690f9d03677d4bb5b2bc1f27"
+
+[Uniform2754WorkerThreeLogCap2752]
+note = "Uniform2754WorkerThreeLogCap2752.md"
+args = ["--words"]
+line_count = 95
+sha256 = "b8ec2055cee8b1787e814c5f33a1ef504279210a7d0239a4d7531669605ee2cb"
+
+[Uniform2754WorkerThreeLogTail2752]
+note = "Uniform2754WorkerThreeLogTail2752.md"
+line_count = 21
+sha256 = "08000d1c076c3b893eb88bfd6cca252805609ae1b3f422cb8f1f7fc3ff6b7684"
+
+[Uniform2754WorkerThreeLogTermination2752]
+note = "Uniform2754WorkerThreeLogTermination2752.md"
+line_count = 9
+sha256 = "0c953e5bdf8d0575ec3428f1d1305469e388e0ec0098a14c647f07080335dd2d"
+
+[Uniform2754WorkerThreeRetainedH12752]
+note = "Uniform2754WorkerThreeRetainedH12752.md"
+args = ["--sweep"]
+line_count = 9
+sha256 = "d4fe65b1583fa9a1a912c18740e7f5603cb4581285874cad2ce38141efb0a2af"
+
+[Uniform2754WorkerThreeRetainSat2752]
+note = "Uniform2754WorkerThreeRetainSat2752.md"
+args = ["--refine27", "--load", "27"]
+line_count = 1
+sha256 = "892c2193485b116bccca8de162307a1fa650a7bd04d38b5afd571e947d93ed7b"
+
+[Uniform2754WorkerThreeRetainSatCheck2752]
+note = "Uniform2754WorkerThreeRetainSat2752.md"
+line_count = 9
+sha256 = "3efc04cd9e86a1cd8b33b4c417b744ce842b5928e2249462ba714d30a0b4c7a5"
+
+[Uniform2754WorkerThreeSplitAudit2752]
+note = "Uniform2754WorkerThreeSplitAudit2752.md"
+lines = ["Interior pairs 75 old 2530580843 pooled affine 2224520771 saved 4904", "Capped Early 390189040 room 2 large_note 520025277"]
+
+[Uniform2754WorkerThreeWalkBill2752]
+note = "Uniform2754WorkerThreeWalkBill2752.md"
+needs = ["c++"]
+line_count = 27
+sha256 = "9db85128145d69401ac2017940e6fc2139c3d00e9f278ea12e1c436a48957bb3"
+
+[Uniform2754WorkerThreeWalkExact2752]
+note = "Uniform2754WorkerThreeWalkBill2752.md"
+line_count = 29
+sha256 = "fb40640d6a036e17132c3fe3033fedf528830bea28cf55fc526bc1d2bded397a"
+
+[WalkPort2752]
+note = "WalkPort2752.md"
+line_count = 1
+sha256 = "a6efd2cf889bb9466cfd6ee4d62df41d59bcf116657593e32fb8fe32c8ed9e27"
+
+[warm_stages_2752]
+note = "WarmStages2752.md"
+line_count = 20
+sha256 = "90668731b4d3cbf1315cfbf60e8a2d2f2742506ca954617f0c9e9e3b5076ac6c"
+
+[RetainRankAxes2752]
+note = "RetainRankAxes2752.md"
+line_count = 8
+sha256 = "1fb03a060d4d30b4e39bd705f83b10e6e297ab94ba60e70224ac637906a77a59"
+
+[SourceReview2752]
+note = "SourceReview2752.md"
+lines = ["51838aec60796eeaa1de2d97efbed5d63ec6034c5ec7a1d7420862b3d720ab4c"]
+
+[RetainRankPlan2752]
+note = "RetainRankPlan2752.md"
+line_count = 4
+sha256 = "35d9ea26b40767c6b01b54904405837fe0c226bb9cbec283636d1185e31b79a5"
