@@ -5433,6 +5433,7 @@ globs = [
   "SmallStep",
   "SmallWindow",
   "SourceBatch2752",
+  "SourceColumns2752",
   "SourceContentProof2752",
   "SourceContraction2752",
   "SourceDirectRow2752",

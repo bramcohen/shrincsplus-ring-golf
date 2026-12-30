@@ -553,3 +553,5 @@ interchange j and b and distribute the peak into the c,v sums, obtaining
 the column evaluation even when b≥26 since that term is zero. The last
 collection eliminates n before the cell charges. No shape bounds or
 numeric inequalities are assumed for these identities.
+
+[SourceColumns2752](../../src/SourceColumns2752.lean) collects mixed counts and binomial columns once per load across first masks.
