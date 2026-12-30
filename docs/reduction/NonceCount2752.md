@@ -441,3 +441,40 @@ supply field. Retain the away agreement hypothesis at the source
 projections. Use beforeSource on the two other base fields, and
 ranksOfBlocks on the trial blocks. There are no other changes
 to the two bounds or to the trial measure.
+
+### Machine interpretation of the installed deep recursion
+
+Use the canonical triple L(x) of a 129-bit label, splitting at
+bits 64 and 128. The top limb is less than two. Projecting L(x)
+returns x, and L of the projection of any triple with small top
+limb returns the triple. Both are division with remainder twice.
+For a HASH answer w and radix r in {131,135}, let d be bits
+128 through 191 reduced mod r. The three limbs of Unary.decode
+are w mod 2^64, bits 64 through 120 plus (d mod 128) times
+2^57, and d / 128. The middle OR is a sum because the lower
+part is below 2^57. This is exactly L of w mod 2^121 plus
+d times 2^121. At the seed reader use L of w mod 2^128.
+
+Take N j i = L(U(p,j,i,0)) for legal j and i, arbitrary outside.
+With header 231 + 256p, base i times 2^14 + j times 2^26 + 256
+and offset 256e the two machine words are exactly the header and
+Bottom.serial. Neither wraps since p is a position, i < 2049,
+j ≤ 45 and e < 36. The eight-limb packing calculation from
+address applies unchanged with Bottom.packet, using smallness
+for the right triple. By menuPair and menuUnary the pair and
+unary calls therefore read deepQuery at their exact operands.
+
+Fix S and h, using U S h. For e ≤ cap j with j < 45 or e ≤ 34
+with j = 45, ordinary closing from e and L(U(p,j,i,e)) gives
+N j i. Induct on e. In the successor case the next lower location
+has unary form by the strict cap inequality. Its degree cannot
+be 34 on row 45. Unfold U once, use the unary packet identity
+and the radix 131 formula, then the induction hypothesis.
+For rows below 45 the cap agrees with Forward.rowCap. At that
+degree the form is pair, the two successor locations being the
+wrapped children at degree zero. Apply the pair identity and
+radix 131, then ordinary closing. At row 45 degree 35 the form
+is seed. When the observed seed word is S at this location, the
+reader gives L(U(p,45,i,35)). Degree 34 is unary and the special
+radix 135 formula applies there. Finish by ordinary closing at 34.
+In particular the right high limb stays small all the way down.
