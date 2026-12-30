@@ -57,10 +57,21 @@ theorem limbsUnique (n : Unary.Node) (small : n.high.toNat < 2) :
   cases n with
   | mk lo mid hi =>
     change hi.toNat < 2 at small
-    have := lo.isLt
-    have := mid.isLt
-    simp only [limbs,tripleVal,asTriple]
-    congr 1 <;> apply BitVec.eq_of_toNat_eq <;> rw [BitVec.toNat_ofNat] <;> omega
+    have packed : (projectTriple (asTriple (Unary.Node.mk lo mid hi))).val =
+        lo.toNat + (mid.toNat + hi.toNat * 2^64) * 2^64 := by
+      rw [tripleVal,asTriple]
+      change lo.toNat + mid.toNat * 2^64 + hi.toNat % 2 * 2^128 = _
+      rw [Nat.mod_eq_of_lt small,Nat.add_mul,Nat.mul_assoc,← Nat.add_assoc]
+      <;> rfl
+    simp only [limbs,packed]
+    congr 1 <;> apply BitVec.eq_of_toNat_eq <;> rw [BitVec.toNat_ofNat]
+    · rw [Nat.add_mul_mod_self_right,Nat.mod_eq_of_lt lo.isLt]
+    · rw [Nat.add_mul_div_right _ _ (by decide),Nat.div_eq_of_lt lo.isLt,Nat.zero_add,
+        Nat.add_mul_mod_self_right,Nat.mod_eq_of_lt mid.isLt]
+    · rw [show (2:Nat)^128 = 2^64 * 2^64 by decide,← Nat.div_div_eq_div_mul,
+        Nat.add_mul_div_right _ _ (by decide),Nat.div_eq_of_lt lo.isLt,Nat.zero_add,
+        Nat.add_mul_div_right _ _ (by decide),Nat.div_eq_of_lt mid.isLt,Nat.zero_add,
+        Nat.mod_eq_of_lt hi.isLt]
 
 theorem decode131 (a : Word) :
     Unary.decode a 131 = limbs (Uniform2754.Menu.Transport.encode (Uniform2754.Menu.label a.toFin)) := by
