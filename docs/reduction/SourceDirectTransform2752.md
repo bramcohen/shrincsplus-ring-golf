@@ -146,3 +146,16 @@ to the scalar value at one with the same reduction. This tests
 the arithmetic rate only. It supplies no premise of the proof.
 The direct comparisons still require their terminal valuations and
 the Walk checks are separate.
+
+### Synthetic arithmetic check
+
+For the indicated profile, adding i to each packed factor (and its
+value at one) for i=0,…,2047 took 167 ms for the 2048 products and
+checksum. Multiplying the first packed factor by 1+i mod 8, meaning
+1+(i mod 8), before those additions took 52.5 ms for i=0,…,511.
+Both kernel checks used no axioms. Sampled process-group peaks were
+470712320 and 383664128 bytes respectively. At these rates the
+3505104 products would take 286–359 s excluding construction,
+grouping into panels, rounding and the terminal calculation. The
+residue test checks the arithmetic scale only. A full panel needs a
+radix chosen for the sum of products.
