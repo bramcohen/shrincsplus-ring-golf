@@ -335,3 +335,5 @@ falling factorial and thermalGrid, and sum as in intPrices_valid.
 This gives a Prices.Valid instance, hence a direct upper bound by
 commonPairRow_le_P. The remaining comparison uses the grouped
 numerator and all its source transitions.
+
+[SourceFeeTables2752](../../src/SourceFeeTables2752.lean) reconstructs the four actual coarse and fine ticket maxima from single-slot folds.
