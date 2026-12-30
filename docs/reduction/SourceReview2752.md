@@ -298,3 +298,22 @@ occur in the flatMap/filter of pairsB, and mapping back to their slots
 is a left inverse. Consequently matchesKept ≤ length pairsB before
 take. Extra dummy slots and cross-side ties can only remove counted
 pairs. The inequality is pointwise, including on repeated-query tables.
+
+## Smaller price checker
+
+For row c start with only the first n=29−c entries. Emit the positive
+part of the head, then replace the signed row by zipWith (λ a b ↦
+b−256a) row row.tail until empty. After i iterations the list equals
+the first n−i entries of RimBridge.power i on the full signed row.
+The base case is take n. In the step every output j<n−i−1 uses only
+inputs j and j+1, which are in the induction prefix. Apply RimBridge.step
+at j. Thus no missing final neighbor is read. The positive part is
+taken for emission only.
+
+This needs Σ choose(n,2) = 2,036 differences across n=24…29.
+Even trimming each independent power i to its first i+1 inputs would
+need Σ choose(n+1,3) = 18,815 differences. In a Python integer trial
+on the six installed rows, the median elapsed time per pass over five
+batches of 50 passes was 0.53 ms shared versus 4.82 ms independent,
+with equal outputs. The counts apply to the arithmetic recurrence.
+Lean kernel performance remains unmeasured.
