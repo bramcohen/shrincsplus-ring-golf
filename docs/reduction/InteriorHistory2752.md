@@ -513,3 +513,10 @@ HistoryFirst imports HistoryScale for the common multiplier.
 first payment to the pruned model and windowed quote.
 [HistorySweep](../../src/Uniform2752InteriorHistorySweep.lean) compares
 a contact sum to Model.total and applies the ranked staged bound.
+
+[HistoryPrefix](../../src/Uniform2752InteriorHistoryPrefix.lean) uses
+a masked prefix to select a simultaneous bound on all its live
+extensions, with zero weights on dead prefixes.
+[HistoryReplay](../../src/Uniform2752InteriorHistoryReplay.lean)
+constructs an Assignment from those budgets and bounds the sum
+of histories by its amount.
