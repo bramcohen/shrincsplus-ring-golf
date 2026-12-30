@@ -42,3 +42,32 @@ same vector branches for counts zero, one and two.
 For every flag the original ceiling and maximum are
 therefore unchanged. At t = j retain the fixed row.
 For ordinary or terminal slots use the existing formulas.
+
+## Direct slot measurements
+
+The load 21 and load 26 closed checks took 4.81 s and 2.38 s
+respectively (1,648,704 and 1,205,200 KiB process peaks). Both
+checks compared the whole result with the reference literals.
+The first timing is within run-to-run variation of the previous
+version. There is no demonstrated general speedup here.
+
+## Sharing a guarded word
+
+Move the flag-independent tests out of the eight reads. There
+are up to 2,720 ordinary site reads for j = 1, with only 340
+different triples of slot, site and block. The intended saving
+is seven conjunction evaluations per triple. At a few tens of
+microseconds each this might save around 0.1 s. Check it on
+the same load before changing any callers.
+
+Use a natural number tag. Zero means to compute the scalar
+fallback, one means a zero word, and any valid packed word z
+is represented by z+1. If the basic numerator vanishes, return
+one, since both the scalar fallback and the reference return
+zero. Otherwise test the original conjunction without f < 8.
+When it holds, return z+1. Decoding a positive tag with f < 8
+gives exactly the original read since (z+1)−1 = z. At f ≥ 8 or
+a zero tag use the scalar fallback. This also agrees at a zero
+basic numerator. The resulting site function agrees for every
+input, hence by extensionality it can replace the site function
+in all three branches of the slot definition and in the fold.
