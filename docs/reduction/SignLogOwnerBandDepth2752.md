@@ -26,3 +26,9 @@ below 5. Thus 1536 + 65536·i + 2^28·m fits in 40 bits and the header
 is mergeHeader 6 0 i m. Apply the modulus identity under the truncation
 and extension in rowKey. This reduces 136 index checks to 16 checks.
 Compare the cost with direct enumeration before changing the proof.
+
+A standalone model with the original recursions, short modulus lists and
+dummy row payloads measured 107 ms of type checking for enumeration and
+65 ms for the depth proof. Peak sampled process group memory was 417 MB
+and 437 MB respectively. These are comparison measurements for the
+isolated model. The project version uses the original row data.

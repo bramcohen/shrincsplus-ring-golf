@@ -34,12 +34,82 @@ theorem ownerEnds : ∀ K : Fin 4, ownerMod K 0 = 256 ∧
     ownerMod K (OwnerPath.top (PathWire.owner K)) = 128 ∧ rowKey (routeHeight K) 1 = 128 := by
   decide +kernel
 
+-- SignLogOwnerBandDepth2752.md
+private theorem bandDepth {d m i b : Nat} {rs : List Stores.Owner.Row} {ms : List Nat}
+    (size : rs.length = d+m+2) (off : i < b*2^d) :
+    Stores.Owner.LogRows.JoinHeaders.header rs b (b*2^d+i) = Stores.Owner.LogRows.JoinHeaders.initialWord (m+1) + Stores.atByte (i*65536) ∧
+      Stores.Owner.Heap.rowModulus ms b (b*2^d+i) = Stores.Owner.Heap.rowModulus ms b (b*2^d) := by
+  induction d generalizing b rs ms with
+  | zero =>
+    simp only [Nat.pow_zero,Nat.mul_one] at off ⊢
+    cases rs with
+    | nil => exact (Nat.succ_ne_zero _ size.symm).elim
+    | cons r rs =>
+      have len : rs.length = m+1 := by
+        rw [Nat.zero_add] at size
+        exact Nat.succ.inj size
+      have hi : b+i < 2*b := by rw [Nat.two_mul]; exact Nat.add_lt_add_left off _
+      have lo : b < 2*b := Nat.lt_of_le_of_lt (Nat.le_add_right _ _) hi
+      constructor
+      · rw [Stores.Owner.LogRows.JoinHeaders.header,if_pos hi,len,Nat.add_sub_cancel_left]
+      · cases ms with
+        | nil => rfl
+        | cons x xs => rw [Stores.Owner.Heap.rowModulus,Stores.Owner.Heap.rowModulus,if_pos hi,if_pos lo]
+  | succ d ih =>
+    rw [show b*2^(d+1) = 2*b*2^d by rw [Nat.pow_succ,← Nat.mul_assoc, Nat.mul_comm _ 2, Nat.mul_assoc]] at off ⊢
+    have le : 2*b ≤ 2*b*2^d := Nat.le_mul_of_pos_right _ (Nat.two_pow_pos d)
+    cases rs with
+    | nil => exact (Nat.succ_ne_zero _ size.symm).elim
+    | cons r rs =>
+      have len : rs.length = d+m+2 := by
+        rw [Nat.succ_add] at size
+        exact Nat.succ.inj size
+      have skip : ¬ 2*b*2^d+i < 2*b := Nat.not_lt_of_ge (Nat.le_trans le (Nat.le_add_right _ _))
+      rw [Stores.Owner.LogRows.JoinHeaders.header,if_neg skip]
+      refine ⟨(ih (ms := ms) len off).1,?_⟩
+      cases ms with
+      | nil => rfl
+      | cons x xs =>
+        rw [Stores.Owner.Heap.rowModulus,Stores.Owner.Heap.rowModulus,if_neg skip,if_neg (Nat.not_lt_of_ge le)]
+        exact (ih (ms := xs) len off).2
+
+private theorem bandCases : ∀ K : Fin 4, ∀ m : Fin 5, m.val < OwnerPath.top (PathWire.owner K) →
+    let d := OwnerPath.top (PathWire.owner K) - m.val
+    (Stores.Owner.LogRows.rows (routeHeight K)).length = d+m.val+2 ∧
+      2^d ≤ 32 ∧ rowKey (routeHeight K) (2^d) = ownerMod K m.val := by
+  decide +kernel
+
+private theorem bandWord {i m : Nat} (hi : i < 32) (hm : m < 5) :
+    Stores.Owner.LogRows.JoinHeaders.initialWord (m+1) + Stores.atByte (i*65536) = mergeHeader 6 0 i m := by
+  unfold Stores.Owner.LogRows.JoinHeaders.initialWord Stores.atByte mergeHeader
+  rw [Nat.add_sub_cancel,Nat.mod_eq_of_lt (show i < 4096 from Nat.lt_of_lt_of_le hi (by decide)),
+    Nat.mod_eq_of_lt (show m < 32 from Nat.lt_of_lt_of_le hm (by decide)),BitVec.toNat_ofNat,
+    Nat.mod_eq_of_lt (Nat.lt_of_le_of_lt
+      (Nat.add_le_add (Nat.add_le_add_left (Nat.mul_le_mul_right _ (Nat.le_of_lt_succ hi)) _)
+        (Nat.mul_le_mul_right _ (Nat.le_of_lt_succ hm))) (by decide)),← BitVec.ofNat_add]
+  change BitVec.ofNat 64 (2^28*m + 1536 + i*65536) =
+    BitVec.ofNat 64 (1536 + i*65536 + m*2^28)
+  rw [Nat.add_assoc,Nat.add_comm (2^28*m),Nat.mul_comm (2^28) m]
+
+#print axioms bandDepth
+#print axioms bandCases
+#print axioms bandWord
+
 theorem ownerBands (K : Fin 4) : ∀ m : Fin 5, m.val < OwnerPath.top (PathWire.owner K) →
     ∀ i : Fin (2^(OwnerPath.top (PathWire.owner K)-m.val)),
       let j := 2^(OwnerPath.top (PathWire.owner K)-m.val) + i.val
       ownerHeader (routeHeight K) j = mergeHeader 6 0 i.val m.val ∧
       rowKey (routeHeight K) j = ownerMod K m.val := by
-  fin_cases K <;> decide +kernel
+  intro m hm i
+  obtain ⟨size,hi,first⟩ := bandCases K m hm
+  have off : i.val < 1*2^(OwnerPath.top (PathWire.owner K)-m.val) := by rw [Nat.one_mul]; exact i.isLt
+  obtain ⟨head,key⟩ := bandDepth (ms := Stores.Owner.moduli (routeHeight K)) size off
+  rw [Nat.one_mul] at head key
+  constructor
+  · exact head.trans (bandWord (Nat.lt_of_lt_of_le i.isLt hi) m.isLt)
+  · unfold rowKey at first ⊢
+    rw [key]
+    exact first
 
 theorem paidBands (x : Paid) (lt : m < OwnerPath.top (PathWire.owner (profile x.p))) :
     ownerHeader (height x.p) (paidRow x (m+1)) = mergeHeader 6 0 (x.rowIndex / 2^(m+1)) m ∧

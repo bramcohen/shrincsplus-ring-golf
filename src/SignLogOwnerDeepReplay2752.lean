@@ -64,7 +64,10 @@ theorem deepOutside {q : Query} (one : q.1 = 0) (tag : Alias29.U2752.SignerLog.S
   have kind : classifyWords (Alias29.U2752.SignerLog.Scan.TargetStages.Packets.w0 q) (Alias29.U2752.SignerLog.Scan.TargetStages.Packets.w1 q) = .other := by
     unfold classifyWords
     dsimp only
-    rw [if_pos tag,if_neg (by omega),if_neg (by omega),if_neg (by omega)]
+    have notOne := Nat.ne_of_gt high
+    have zero := Nat.ne_of_gt (Nat.lt_trans (by decide : 0 < 1) high)
+    rw [if_pos tag,if_neg (fun a => notOne a.2),if_neg (fun a => zero a.2),
+      if_neg (fun a => Nat.not_lt_of_ge high a.2.2)]
   apply Alias29.U2752.SignerLog.Scan.TargetStages.Packets.row_none one (by omega)
   · rw [kind]; rfl
   · simp [offerWords,tag]
