@@ -288,3 +288,5 @@ For triangular factors only a,b≤i and s−a,j−b≤n−i can contribute.
 At s=0 the a sum has a single term, giving the front formula.
 Thus this stronger representation implies the proposed truncated
 identities without silently dropping unsupported coefficients.
+
+[SourceTicketProduct2752](../../src/SourceTicketProduct2752.lean) proves the full coefficient product commutes with X, S and Y shifts and every constant push.

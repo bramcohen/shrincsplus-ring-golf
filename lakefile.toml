@@ -5438,6 +5438,7 @@ globs = [
   "SourceTargets2752",
   "SourceTicketFresh2752",
   "SourceTicketLinear2752",
+  "SourceTicketProduct2752",
   "SourceTicketRelation2752",
   "SourceTicketSupport2752",
   "SourceTopLoss2752",
