@@ -299,3 +299,29 @@ saves 13,807 bytes at each of 3,464 loads, or 47,827,448 bytes.
 The strongest isolated deletion-only estimate is 6,384,459 bytes
 for Uniform2752FinalPCoreQuotaV2. In each case the actual compiled
 object sizes and successful elaboration are still unknown.
+
+### A common plan for an arbitrary subset of approved deletions
+
+Single-edit evidence need not compose. If D uses A via L and R
+and both arms can drop A in isolation, doing both can strand D.
+Take positive deletion-only groups in descending isolated cold
+saving, breaking ties by module name. Test a group against all groups
+already accepted by recomputing reachability in dependency order.
+Retain it only if every consumer still reaches all its original
+required project owners and all original external roots. This yields
+a feasible plan by induction. A rejected group can never become
+feasible by further deletions, so the plan is maximal among the
+tested groups, not necessarily optimal in bytes. It is also valid
+for any subset of its individual deletions because restoring old
+edges only increases reachability. This last claim does not extend
+to substitutions that introduce new edges.
+
+For a final per-object price list, for each consumer take its old
+closure minus its closure in the common plan. Count an object once
+per such difference containing it. The sum over objects of count
+times size equals the sum of bytes avoided over consumers by
+interchanging two finite sums. No addition of overlapping isolated
+savings is involved. These counts can be repriced independently
+using the measured size of each compiled object. Apply this argument
+separately on each snapshot. A cross-snapshot shortlist needs to
+use the same original header and deletions from both accepted plans.
