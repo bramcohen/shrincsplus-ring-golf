@@ -118,3 +118,29 @@ the full marginal. They do not alone construct Physical.Data or FF
 from a program trace, or identify a separately supplied population
 with that enumeration. These joins must use the same recorded history
 and the same raw table. No Lean validation is claimed by this note.
+
+## Completed copies without a destination-law assumption
+
+At b1-completion, ReaderCompletionBase2752.places_reader has, at
+fixed raw replica, coins and key halves j, a split ψ : X ≃ K × C(j)
+of the uniform input X = D → BitVec 256. The whole copy vector W
+stores one completion at every exterior and pair. For each k the
+selected coordinate has type C(j). Write aₖ for its projection.
+Fix any permutation Fₖ of C(j). It can be identity on unusable k
+and the conjugated exchange on usable k. Then for every G,
+
+    |C(j)| ∑ k,w G (ψ⁻¹(k,Fₖ(aₖ w))) = |W| ∑ x G x.
+
+For each k split W by Equiv.piSplitAt into C(j) × Wₖ. Sum out Wₖ
+and reindex by Fₖ. Multiplication by |C(j)| gives the common factor
+|W|, independent of k. Sum over k and reindex by ψ. This does not
+condition on the selected coordinate. Apply it twice to the two
+tuple indicators composed with Images.install. By installed_flat the
+right sides agree. Cancel the positive |C(j)|, then sum over raw
+replica, coins and halves without needing equal |C(j)| across j.
+The count at the zero tuple therefore supplies an integer multiplicity
+on the actual completed product. This proves the weighted identity
+also for any bijective reindexing of that product. In particular a
+step that permutes the suffix jointly with the table must include the
+suffix in the completion or in the discarded coordinates, never fix
+a suffix value during that step.
