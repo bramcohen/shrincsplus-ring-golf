@@ -9944,6 +9944,7 @@ globs = [
   "Uniform2752NonceStamp",
   "Uniform2752NonceStoredOperands",
   "Uniform2752NonceSupplier",
+  "Uniform2752NonceSupplierBlocks",
   "Uniform2752NonceTails",
   "Uniform2752NonceTarget",
   "Uniform2752NonceTrail",
