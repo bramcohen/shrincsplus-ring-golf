@@ -1,0 +1,74 @@
+import SignLogHT3WalkTip2752
+
+/-!
+The tip visit in any mode (docs/reduction/SignLogHT3WalkReturnPlan2752.md, "Descent design").
+
+* `tip_event_any` : `tip_event` without the mode-zero hypothesis; the twin scan returns to
+  `TopTwins.target` of the mode.
+* `target_one` : in mode one that target is the seek, so a batch tip insertion loops to seek.
+-/
+set_option autoImplicit false
+
+namespace Alias29.U2752.SignerLog.HT3Walk
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open Uniform2752.JoinLabel
+
+variable {im : Image} {b : Word} {s t : MachineState} {m n : Nat}
+
+theorem tip_event_any (seek : CodeAt im b TopSeek.code)
+    (tips : CodeAt im (TopSeek.loc b 65) TopHash.code)
+    (twins : CodeAt im (TopSeek.loc b 65 + 308) TopTwins.code)
+    (pc : s.pc = b) (nr : s.getReg .x4 ≠ s.getReg .x6)
+    (span : TopSeek.Span (s.getReg .x4) 64)
+    (room : (TopSeek.word s (s.getReg .x4) 4).ult (TopSeek.word s (s.getReg .x4) 8) = true)
+    (tip : TopSeek.word s (s.getReg .x4) 16 = 0)
+    (ready : TopHash.TipReady s) (space : TopHash.Space s) (fit : Fits m)
+    (eq : TopHash.modulus s = divisor m)
+    (aligned : (TopHash.start s).toNat % 8 = 0)
+    (entries : (TopHash.start s).toNat + 32*n = (TopHash.slot s).toNat)
+    (slotRoom : (TopHash.slot s).toNat + 32 ≤ MEMORY_BYTES)
+    (frameAligned : (s.getReg .x4).toNat % 8 = 0)
+    (before : (s.getReg .x4).toNat + 8 ≤ (TopHash.start s).toNat)
+    (hash : Hash) :
+    ∃ t u v k, FixedSegment im hash (Eq v) s 1 (6+(79+k)) ∧ k ≤ 7*n+8 ∧
+      TopTwins.Exit u v n (TopSeek.loc b 65 + 308) ∧
+      v.pc = TopTwins.target (TopSeek.loc b 65 + 308) (s.getReg .x7) ∧
+      TopSeek.Kept s t ∧ t.getReg .x4 = s.getReg .x4 ∧
+      TopHash.Saved t u (hash (hashInput (TopHash.tipState t (TopSeek.loc b 65))))
+        (TopHash.nonce t) 0 m := by
+  obtain ⟨t, visit, tpc, frame, keep⟩ := TopSeek.seek seek pc span
+  have r0 : TopSeek.root s = false := by
+    rw [TopSeek.root]; exact beq_eq_false_iff_ne.mpr nr
+  have f0 : TopSeek.full s = false := by
+    rw [TopSeek.full, TopSeek.field, TopSeek.field, room]; rfl
+  have t1 : TopSeek.tip s = true := by
+    rw [TopSeek.tip, TopSeek.field, tip]; rfl
+  simp only [TopSeek.seekPC, TopSeek.seekCost, r0, f0, t1, Bool.false_eq_true, if_false,
+    if_true] at visit tpc
+  have regs : ∀ r ∈ viewRegs, t.getReg r = s.getReg r := by
+    intro r hr
+    simp only [viewRegs, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact frame
+    all_goals exact keep.regs _ (by decide)
+  obtain ⟨vt, vs, vm⟩ := same_view keep.mem regs
+  obtain ⟨u, path, upc, saved⟩ := tip_saved (vt ready) tips tpc (vs space) fit (vm.trans eq) hash
+  have g (p : Word) : t.getMem p = s.getMem p := by
+    simp only [MachineState.getMem, keep.mem]
+  have st : TopHash.start t = TopHash.start s := by rw [TopHash.start, TopHash.start, frame, g]
+  have sl : TopHash.slot t = TopHash.slot s := by rw [TopHash.slot, TopHash.slot, frame, g]
+  obtain ⟨lay, x7u⟩ := saved_layout saved (by rw [frame]; exact ready.nodeFrame.lo)
+    (by rw [st]; exact aligned) (by rw [st, sl]; exact entries) (by rw [sl]; exact slotRoom)
+    (by rw [frame]; exact frameAligned) (by rw [frame, st]; exact before)
+  obtain ⟨v, k, path2, le, exit⟩ := then_twins path twins upc lay
+  refine ⟨t, u, v, k, FixedSegment.steps visit path2, le, exit, ?_, keep, frame, saved⟩
+  rw [exit.pc, x7u, keep.regs .x7 (by decide)]
+theorem target_one (b : Word) : TopTwins.target (TopSeek.loc b 65 + 308) 1 = b := by
+  rw [TopTwins.target, if_neg (by decide), if_pos rfl]; simp only [TopSeek.loc]; bv_omega
+
+#print axioms tip_event_any
+#print axioms target_one
+
+end Alias29.U2752.SignerLog.HT3Walk
