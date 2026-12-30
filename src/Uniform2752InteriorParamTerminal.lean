@@ -28,6 +28,8 @@ def compressed (R : ℕ → ℚ) : Vec :=
 theorem read_cell (R : ℕ → ℚ) (i : ℕ) (hi : i < 5) :
     qat (qvec (compressed R)) i = ((cell R i : ℚ),0) := by
   rw [qat_qvec]
+  have cases5 : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by omega
+  rcases cases5 with rfl|rfl|rfl|rfl|rfl <;> simp [compressed,List.getD]
 
 theorem compressed_valid (R : ℕ → ℚ) : Terminal (compressed R) R := by
   have len : width 11 ≤ (compressed R).length := by
