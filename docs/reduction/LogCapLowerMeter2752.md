@@ -367,3 +367,17 @@ HT2. Their postcondition is the original reduced state relation,
 including nonce, preserved frame and tree word. Use local
 CodeAt checks and the old call and reply facts, with the
 instruction proof and argument validity established separately.
+
+## Insertion in lazy mode
+
+The installed word 42 calls the append helper. Separate words
+0 through 41, 43 through 53 and 54 through 56. A nonroot pair
+uses 13 ordinary instructions to prepare one block and 28 more
+instructions costing 46 ordinary through the pending stores.
+At depth two or more the call plus four helper instructions
+replace the old single load of START. The twin scan takes at
+most 7n + 2 for n earlier slots. With x7 zero the END update
+and branch take three more cycles to seek word 18. This gives
+69 + 7n ordinary cycles for the pair or 42 + 7n after leaf
+reduction. At depth one the indexed append replaces the twin
+scan and returns directly to the END store or misses.
