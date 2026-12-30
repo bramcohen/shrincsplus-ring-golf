@@ -101,3 +101,28 @@ comparison lanes per second even the 10481514 inputs alone would
 correspond to 32 seconds per mode per width per stage. This proxy
 does not establish the 30 minute target. Estimate 20–45 kB for
 the row identity, rank transpose and clip, before the evaluator.
+
+## Bridge to RetainPacked2752.blockMass
+
+Fix w,u,b,q,E,H and write d=q−w.k−w.x−w.y, a=den u b /4096,
+v=2a, F=1+num u b (E+H), B=1+v(E+H). Write Y for the unchanged
+age-two palette in blockMass. For each z change only w.z and w.tz.
+For weights w₀,w₁,w₂,w₃ on the four tags define G(z) as the sum
+of the four weighted blockMass values, using only tag zero at z=0.
+Then for any family of weights indexed by z,
+
+    sum_{z≤d} G(z) = Y · (oldest B v F weights d).read E.
+
+Indeed trim at age two is independent of the replaced fields.
+The three possible age-three linear forms are B, B+vE and B+3vE
+by enter at slots zero and two. At z=0 the ordinary palette is
+one. At z=1 the four palette values are B, B+vE, B+3vE, B+3vE.
+At z=j+2 they are B^(j+2), B^(j+1)(B+vE),
+B^j(B+vE)(B+3vE), B^(j+1)(B+3vE). In the last case trim changes
+the apparent factor B+vE into B. Hence G(z) is Y F^(d−z) times
+explicitAge at z. Summing and using the Horner invariant proves
+the formula. This is an evaluation identity for common E,H.
+The individual incoming radices depend on z and its tag. One
+must justify a common radix or compare polynomial coefficients
+before using this equality on incoming digits. Estimate 5–12 kB
+and seconds of generic theorem checking for this bridge.
