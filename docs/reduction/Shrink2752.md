@@ -734,3 +734,5 @@ tuples per load. Use the larger key list to populate a shared cache.
 The corresponding address range is [0,21296), allowing holes.
 
 [ShrinkLoad2752](../../src/ShrinkLoad2752.lean) constructs the seven rows and proves recover_address. Standalone axioms were propext, Classical.choice, Quot.sound. A diagnostic checked 469,392 coefficients across all six loads against the original poly. At q=21 the new triangle loop took 262 ms, and the same loop with the old computation and all comparisons took 4,270 ms. These are evaluator timings only.
+
+[ShrinkLoadCache2752](../../src/ShrinkLoadCache2752.lean) fills 2,794 entries at q=21 in the evaluator. On an empty cache, empty_reader recovers the original polynomial by Nat.sub_sub with standalone axiom propext. Only the width-16 loads from 16 through 21 populate the cache.
