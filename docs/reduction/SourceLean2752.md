@@ -1199,3 +1199,5 @@ P₀ and add this scalar **before** applying tariffCeil. This also
 handles on<6 with an empty tail and z at either endpoint. In the
 per-mask loop skip the constant-ticket calculation on zero tail.
 The new packed part needs no reversed price series above rank five.
+
+[SourceRankTail2752](../../src/SourceRankTail2752.lean) reduces sleepy to a pulse for all ranks at least six and isolates the tail mass at a fixed ticket index.
