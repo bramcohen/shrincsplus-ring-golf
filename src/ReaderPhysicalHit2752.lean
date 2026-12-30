@@ -70,7 +70,7 @@ def Snapshot.Realized {p : P} (r : Snapshot p) (sk : SecretKey) (q : Hash) : Pro
 theorem snapshotOfOffer {sk : SecretKey} {q : Hash} {p : P} (out : Offered sk q p) :
     ∃ r : Snapshot p, r.Realized sk q := by
   obtain ⟨x,v,t,rfl,rfl,rfl,_,receipt⟩ := out
-  obtain ⟨d,w,_,z,_,_,_,_,_,ret,_⟩ := receipt.keptHead
+  obtain ⟨d,w,_,z,_,_,_,_,ret,_⟩ := receipt.keptHead
   obtain ⟨a,b,i,hit⟩ := receipt.liveHit
   have keep := hit
   obtain ⟨h,A,c,L,s,_,eq,view,_⟩ := hit
