@@ -263,3 +263,6 @@ are reflexive and the seed clause is installed_seed. Through fullGate
 use fullGate_genuine. Hence for the expanded template they hold on
 the member given by the first projection of the inverse link.
 This packages exactly the facts consumed at the old source visit.
+
+ReaderInstalledSource2752 constructs the recordAt function and proves
+attachedExpanded on every usable column after the full refill.
