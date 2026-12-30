@@ -49,12 +49,12 @@ on the failed execution.
 ## Scope of the certificate
 
 The use of an arbitrary existential witness in matchesAt does not
-prove the first fact. For example, take two Boolean ranks. Allow
-two readings for each input, both visiting only rank zero, with
+prove the first fact. For example, take three Boolean ranks. Allow
+two readings for each input, both visiting ranks zero and one, with
 different selected outputs. Choosing the output by the unused bit
-is permitted by these existential conditions. Inputs (0,0) and
-(0,1) replay on their respective visited sets against the same
-trial (0,0), yet the chosen outputs differ. This is a counterexample
+is permitted by these existential conditions. Inputs (0,1,0) and
+(0,1,1) replay on their respective visited sets against the same
+trial (0,1,0), yet the chosen outputs differ. This is a counterexample
 to a deduction from abstract replay and existence alone, not an
 example of two actual signer executions. In the signer the control
 certificate must identify the chosen view with the chronological
