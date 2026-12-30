@@ -45,3 +45,42 @@ the resulting equality of index pairs. The ROM readback uses these
 same indexed tickets. No equality of captured marks is required.
 The two lists and injectivity are conditional on physical success,
 so this construction makes no claim of uniqueness on a constant tape.
+
+## The seven links and the half index
+
+Use an answer function a on Atom, concretely z after the fixed cell
+embedding. Define U(row,site,k,x) to be menuDec of the answer at the
+unary atom with degree k, nonce zero, first endpoint x and second
+endpoint zero. Define finish(x) by applying U successively at 6 down
+to 0. The composition acts on a single endpoint and has no parameter
+for the capture digit.
+
+Invert one successful unaryStep. Its only success branch has a
+successful child list and the output is exactly its map under the
+new site. Apply this seven times, inverting the outer site first.
+The left projection of each addSite is the previous embedding and
+the right projection is the unary atom. Thus for a Named.finish
+embedding and any fixed injection of atoms, the base evaluation
+succeeds and its list mapped under finish is the final list.
+
+For a quarter site j, invert singleTip after the seven links.
+Its five values are indexed by nonce in Fin 5. Each is menuDec at
+ring row one, site j, degree seven, the given nonce and the two input
+loads, followed by finish at row one. For a half site j, invert its
+seven links and then square_inv with both child bounds five.
+Apply the quarter formula to the children at 2j and 2j+1 and cancel
+List.ofFn. The queue prefix of length halves w is List.ofFn of
+tickets w. Indeed its length is halves w by queue_length and the
+width cases, and its entry at any index is definitionally the ticket
+after dropping the take proof. Map the paired read and then finish
+through ofFn. This identifies the endpoint at every half index as
+the degree-seven, zero-nonce ring read at row zero on the two indexed
+quarter values followed by finish at row zero.
+
+Apply the same prefix argument with rootLength and rootTickets at
+the tip. Use congruence of the Named.run projection under transport
+of its interval index. That projection has no dependency on the
+interval, so substitution of the equality proves this congruence.
+This avoids treating the arithmetic casts in tipAt as definitional.
+The tip result consists of the two explicit half functions, injection
+of the selected pair, and the ofFn list of labelDec on the tip atoms.
