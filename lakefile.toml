@@ -4287,6 +4287,7 @@ globs = [
   "ReaderInstalledDeep2752",
   "ReaderInstalledGrant2752",
   "ReaderInstalledHistory2752",
+  "ReaderInstalledMessage2752",
   "ReaderInstalledMiddle2752",
   "ReaderInstalledOrdinary2752",
   "ReaderInstalledRead2752",
