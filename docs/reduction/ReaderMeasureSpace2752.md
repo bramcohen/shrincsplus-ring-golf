@@ -629,3 +629,37 @@ invariance, hence stability of the guarded proposal.
 ReaderMeasureProducer2752.Direct.produce converts a free-set
 computation on the source oracle to Placement. protected_read
 and readback give the two local coordinate tests for this producer.
+
+## Chain complement stability from actual ordered queries
+
+The reads field of an abstract Sched does not suffice to freeze
+the permutation using only distinguished words. Take two steps,
+a spare cell v in class zero and two class-one cells a,b. Choose
+the second true address to be a or b according to the value at v.
+The reads field holds but varying v changes the swap. Use instead
+the ordered-program construction of Uniform2752ReaderProgram.
+
+On the final placed table every classified query q in the trace
+has answer x(d0 j), where cls q = some j. Indeed q occurs at some
+index k in the filtered trace. ordered_get gives j = k, the length
+hypothesis gives k < n, and placed_tp gives that very answer.
+For two normalized tables agree on the distinguished words and
+on unclassified queries of the first placed trace. Induct on the
+oracle program with the invariant that classified queries of each
+remaining trace have their prescribed answers. At a query the head
+is common. For a classified head compare both answers with the
+distinguished word. Otherwise placed_off and the unclassified
+hypothesis give equality. Continue in the identical branch. Hence
+the placed traces, including all true addresses, agree.
+
+For a query in class k < n the only step that can change it is k.
+Stable after k and placed_off before k reduce its final value to
+the original value at swap(tp k final,d0 k) q. The address at step
+k is the final one by reads and stability of earlier classes.
+The swap stays in class k, since both endpoints do. Use this swap
+on every such class and identity elsewhere. The result is an
+involution, fixed across the two runs by trace equality. In
+particular it bijects the source complement of d0 with the
+physical complement of the true address in each class. This gives
+the unique proposal on chain complements, including the displaced
+true location, from one-sided data.
