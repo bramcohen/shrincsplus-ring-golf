@@ -90,3 +90,46 @@ Apply FirstAsk.seen with the actual history and continuation. In
 particular the chosen packet may be any of the five nonces. This
 implication is independent of Clear, so it also applies to a prefix
 in which a deleted cell really is queried.
+
+## Service walk on the destination
+
+Use CappedWriter.Trial w from 0e6085813. Its programs are machinePrograms
+SignerLog.sub. The tree is the compiled underCap adversary with 3115008
+star queries before each sign. For marked places M, an injection
+place : M → P, their real sign indices atSign : M → Fin w.N, and a
+middle decoder md,hid,loc, define trialService : ServiceData M w.N
+as follows. All observations use this one destination Run.
+
+* Star, IsSign and Mid are the three predicates on Run. The decoder
+  sends Marker.middlePlace through the partial inverse of place. A hit
+  means the middle place is some (place p).
+* Agreement is w.Agree, the full real and service states including
+  releases. Fresh means an ask with an empty cache. Input is w.E or
+  a fresh Gen query. The latter disjunct is needed because the
+  destination need not itself be Clear.
+
+Here are the exact local inferences for ServiceInputs. For any u below
+the selected sign with agreement, an earlier active issue and a prepared
+panel give agreement at u+1. Use Trial.reply on that invocation and
+physicalBootGoal, then sign_step. On a fresh ask with no input, use
+Coupled at the destination to identify its answer. This holds for the
+actual grid by coupled_gridP. On any other nonsign a difference would
+give a fresh ask by diff_done and diff_ask. At zero the states are
+definitionally identical. For a middle hit, split middlePlace on Mid.
+The negative branch is impossible. Injectivity identifies the decoded
+mark in the positive branch.
+
+If agreement holds through the chosen real sign, the service is at the
+same sign. Apply pad_room at that service index and put b = j-(i-3115008)
+for each index of the preceding block. IsSign and Star are disjoint by
+the raw node constructors. Equal indices give equal numbers of previous
+issues on the one real history. Use this number as the first ordinal.
+
+For the record part, the tests before and after must come from the
+same isolated program. A clear left observation rules out the first.
+The input classification splits at the marked middle cell, with the
+remaining event evaluated on the right record. RecordRun.agree then
+rules out that alternative. Activity, physical panel preparation, the
+chosen sign indices and the identification of the nonmiddle tests with
+the isolated observations require separate proofs. In particular a
+global Clear assumption at the destination would be invalid here.
