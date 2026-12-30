@@ -33,7 +33,7 @@ bounds before callback credit are 2617 for failure and 2613
 plus continuation for success.
 
 For each successful endpoint retain the two component
-witnesses Pending and Linked and register preservation for
+witnesses Pending and Linked. From the pending cut onward preserve
 x2 through x8, x10 through x12 and x26 (plus any preserved
 hash port). Rebuild Active using the final inventory. The
 pending stores miss frame j+24 and the helper store is in
