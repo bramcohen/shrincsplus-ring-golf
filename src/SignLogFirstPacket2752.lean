@@ -1,4 +1,5 @@
 import SignLogInstaller2752
+import SignLogLowerFrame2752
 import SignLowerPacket
 
 /-! See docs/reduction/SignLogFirstPacket2752.md. -/
@@ -163,16 +164,5 @@ theorem packet_run (h : Hash) (f : LogHeap.First l s t) :
   rw [atHash.input] at a d
   exact ⟨x.trans a,y.trans d,LowerFrame.of_full fun p hp =>
     LogHeap.Packet.reply_frame f _ p (away_packet hp)⟩
-
-theorem open_first_hash (h : Hash)
-    (req : Attached.Route.Request retryExtra old decoded p n b l s) :
-    ∃ a t v k qs, Prefix image h (stop l) s (replied l h t v) (k+31) ∧
-      TracePrefix h (stop l) s (replied l h t v) (k+31) (qs ++ [query l t]) ∧
-      qs.length = LowerLeaf.All.blocks l ∧ k ≤ 4 + leafSteps l + 10 + setupCost l ∧
-      LowerFrames.Leaf l (resultPC l) s a ∧ Leaf.Built l h a t ∧ LogHeap.First l t v ∧
-      LowerFrame s (replied l h t v) := by
-  obtain ⟨a,t,v,k,qs,x,y,len,cap,lead,out,first,_,_,_,fr⟩ := open_tip h req
-  obtain ⟨z,w,last⟩ := packet_run h first
-  exact ⟨a,t,v,k,qs,x.trans z,y.trans w,len,cap,lead,out,first,fr.trans last⟩
 
 end Alias29.U2752.SignerLog.Scan.PathWindow
