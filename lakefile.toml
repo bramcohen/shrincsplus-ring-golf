@@ -9882,6 +9882,7 @@ globs = [
   "Uniform2752NonceLaunch",
   "Uniform2752NonceLeafVector",
   "Uniform2752NonceLimb",
+  "Uniform2752NonceLiveProjection",
   "Uniform2752NonceLocalZeros",
   "Uniform2752NonceMachineAddress",
   "Uniform2752NonceMachineFill",
