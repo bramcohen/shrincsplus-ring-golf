@@ -4315,6 +4315,7 @@ globs = [
   "ReaderInstalledOutput2752",
   "ReaderInstalledQuarter2752",
   "ReaderInstalledRead2752",
+  "ReaderInstalledSalt2752",
   "ReaderInstalledSource2752",
   "ReaderInstalledSplit2752",
   "ReaderInstalledTrace2752",

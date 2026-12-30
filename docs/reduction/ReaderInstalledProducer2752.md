@@ -514,3 +514,6 @@ into the actual indexed lookup. Substitute it in both positions
 of digest. Thus InstalledAt requires only height, token, top, boot
 and a successful visit witness for each kept place, with no line,
 cell, word or panel sign equalities left to the caller.
+
+ReaderInstalledSalt2752 identifies the low-half salt query and
+recovers its decoded message and installed start on the full gate.
