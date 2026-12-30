@@ -21,6 +21,7 @@ theorem Inside.no_stop (here : Inside l s) (r : Word) :
   rw [here.active]
   have range : 0x3000 ≤ s.pc.toNat ∧ s.pc.toNat < 0x6000 := by
     have low : 0x3000 ≤ (base l).toNat := by cases l <;> decide
+    have middle : 0x3000 ≤ (tailPC l).toNat + 100 := by cases l <;> decide
     have high : (tailPC l).toNat + 284 ≤ 0x6000 := by cases l <;> decide
     rcases here with a | ⟨a,_⟩
     · simp only [body,decide_eq_true_eq] at a
