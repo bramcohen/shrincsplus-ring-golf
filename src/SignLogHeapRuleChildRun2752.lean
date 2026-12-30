@@ -36,7 +36,7 @@ set_option maxHeartbeats 3000000
 variable {l : Layer} {I : Inputs} {H : Heap} {s : MachineState} {li ri : ℕ}
 
 /-- Phase rules 5 and 6 at a root child, end to end. -/
-theorem MatchAt.run_root (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
+theorem MatchAt.run_root_head (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
     (few : (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length < 256)
     (fresh : ∀ k, k < H.top.recs.length →
       (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).tag = BitVec.ofNat 32 (H.label l (h (pairQuery l I H li ri))) →
@@ -44,7 +44,7 @@ theorem MatchAt.run_root (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.a
       (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).hi ≠ TopHash.high (h (pairQuery l I H li ri))) :
     ∃ t k, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
       TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
-      k ≤ 10 * (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length + 59 ∧
+      HeadFrame s t ∧ k ≤ 10 * (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length + 59 ∧
       AtResume l I (H.appended l li ri (h (pairQuery l I H li ri))) t H.top.recs.length := by
   have rq := a.request
   let v := h (pairQuery l I H li ri)
@@ -149,11 +149,33 @@ theorem MatchAt.run_root (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.a
   have e : Appended l I H s u t li ri v d :=
     ⟨a,one,st,regs,by rw [mem,a.here.slot two],chain⟩
   have x7 : s.getReg .x7 = 0 := a.here.real.regs.batch
-  refine ⟨t,k,pre,trace,?_,⟨e.realizes,?_,⟨two,hA⟩,?_,?_,?_⟩⟩
+  have hf : HeadFrame s t := by
+    refine (a.headFrame e.st).trans ?_
+    intro q _ hi al
+    have base := lists_low hA.le
+    have lower := e.lay.dlo
+    exact e.kd' al (.inl (by omega))
+  refine ⟨t,k,pre,trace,hf,?_,⟨e.realizes,?_,⟨two,hA⟩,?_,?_,?_⟩⟩
   · rw [tagged_eq,List.length_map] at cost; exact cost
   · rw [tpc,x7]; rfl
   · exact ((regs .x4 (by decide)).trans st.x4).trans a.here.frame
   · rw [tx8,a.here.slot two]; rfl
   · rw [tx16,x7,if_pos rfl,a.here.slot two]; rfl
+
+theorem MatchAt.run_root (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
+    (few : (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length < 256)
+    (fresh : ∀ k, k < H.top.recs.length →
+      (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).tag = BitVec.ofNat 32 (H.label l (h (pairQuery l I H li ri))) →
+      (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).lo ≠ (h (pairQuery l I H li ri)).extractLsb' 0 64 ∨
+      (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).hi ≠ TopHash.high (h (pairQuery l I H li ri))) :
+    ∃ t k, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
+      k ≤ 10 * (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length + 59 ∧
+      AtResume l I (H.appended l li ri (h (pairQuery l I H li ri))) t H.top.recs.length := by
+  obtain ⟨t,k,pre,tr,_,rest⟩ := a.run_root_head one h few fresh
+  exact ⟨t,k,pre,tr,rest⟩
+
+#print axioms MatchAt.run_root_head
+#print axioms MatchAt.run_root
 
 end Alias29.U2752.LogHeap.Logical

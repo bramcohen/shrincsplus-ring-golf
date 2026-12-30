@@ -35,10 +35,10 @@ does not quantify over arbitrary runs starting at a search PC.
 
 ## 2. Export one fact before erasing each machine witness
 
-Insert HeadFrame s t in the conjunction under the existing existential
-of each machine rule. Retain the other results on the very same t.
-The two callers of the older traversal that discard the frame can
-simply skip that field. The following are all the memory arguments.
+Add a variant ending in _head to each machine rule. Insert HeadFrame s t
+under the existing existential and retain the other results on the
+very same t. Each original rule projects away this field, so older
+callers keep their original signatures. The following are all the memory arguments.
 
 * The two branches of join_regs have ch.mem. Compose that equality
   with kp.mem from visit in seek_rule_regs. The tip dispatch ends
@@ -83,7 +83,7 @@ theorem head_step (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer 
 ```
 
 Use the existing seven deterministic proofs and dispatch once.
-Erase the frame in detPhases.rule, preserving Det, detPhases,
+Erase the frame before detPhases.rule, preserving Det, detPhases,
 search_det and search_pair. For the stronger run instead take
 Real c t := RealS l I Offer Inv c t ∧ HeadFrame start t, with
 all the other fields identical. Concatenate the frames inside
@@ -103,8 +103,9 @@ theorem search_det_head (B : Books l Inv) (at0 : AtSeek l I H s)
       HeadFrame s t ∧ k + L.steps ≤ ((succ l I h)^[n] ⟨H,.seek,L⟩).L.steps
 ```
 
-Estimated net addition is 120–170 Lean lines, with about 60 further
-lines changed in place for tuple construction and destructuring.
+The initial estimate was 120–170 net lines for the strengthened proof.
+The additive version uses 311 net lines including compatibility
+statements and 43 axiom probes. All prior signatures are retained.
 This reuses the local machine proofs without replaying any instruction.
 The edits touch the rule modules on the traversal branch. The pure
 heap, ledger, query list, cost and logical transition are unchanged.
