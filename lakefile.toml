@@ -2319,6 +2319,7 @@ globs = [
   "HT3LaunchExhaustedState",
   "HT3LaunchFifth2752",
   "HT3LaunchFifthLoaded2752",
+  "HT3LaunchFirstAdvanced",
   "HT3LaunchFirstHeader2752",
   "HT3LaunchFirstRouteWorkspace",
   "HT3LaunchFirstSeekState",
