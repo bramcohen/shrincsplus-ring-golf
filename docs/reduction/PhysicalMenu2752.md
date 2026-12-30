@@ -436,3 +436,5 @@ reads offsets 0, 8 and 16. The +24 capture is outside both loads.
 The two register equations are local facts of the proof of halfCall.
 An application needing them at the intermediate state must expose
 that step, since the return statement itself only retains Points.
+
+[ReaderMenuMarginal2752](../../src/ReaderMenuMarginal2752.lean) applies partial_eM and proves cover and charge for each step from one marginal, live events and active counts.
