@@ -37,13 +37,13 @@ theorem oriented_price (h : Hash) (env : Environment l s) (start : Stop p l s)
   · obtain ⟨t,r,c,back,zero,sp,mem⟩ := miss h short start.ctrl env.link
     obtain ⟨o,run⟩ := recover r c
     have := max_cycles run
-    exact ⟨t,o+0,(FixedSegment.steps run (.next rfl)).weaken (by decide) le_rfl,
+    exact ⟨t,o+0,(FixedSegment.steps run (FixedSegment.next (post := fun w => w = t) rfl)).weaken (by decide) le_rfl,
       .inl ⟨.miss env (back.trans (link l).symm) zero sp mem,by omega⟩⟩
   by_cases empty : count s = 0
   · obtain ⟨t,r,c,back,zero,sp,mem⟩ := exhausted h pc start.ctrl env.link empty
     obtain ⟨o,run⟩ := recover r c
     have := max_cycles run
-    exact ⟨t,o+0,(FixedSegment.steps run (.next rfl)).weaken (by decide) le_rfl,
+    exact ⟨t,o+0,(FixedSegment.steps run (FixedSegment.next (post := fun w => w = t) rfl)).weaken (by decide) le_rfl,
       .inl ⟨.miss env (back.trans (link l).symm) zero sp mem,by omega⟩⟩
   obtain ⟨u,_,_,entry,out⟩ := priced_enter h pc start.ctrl env.state empty (start.pair pc empty)
   obtain ⟨v,j,c,body,d,cap,missCost,_⟩ := OfferPath.afterAnswer l out env.state
