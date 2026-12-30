@@ -311,3 +311,27 @@ at the q-dependent due. Thus no warm programme, reordering of slots
 or off-by-one convention on a root is needed in the reconstruction.
 
 [SourceTicketFold2752](../../src/SourceTicketFold2752.lean) reconstructs stackFees, initialFees and finalRows from single-slot tables, including the isolated-mask case.
+
+### Pay the assignment divisor exactly once
+
+In commonPairRowP the group already divides by 2048^p. The replay
+grid instead stores a fee *after* division. To install a replay
+integer in Prices, use g=64+5s+2p+8y and for a fee bound N/2^D set
+
+    U = feeGrid N (D+11p) g,       price = (U/2^g) · 2048^p.
+
+Dividing both sides of N/2^D ≤ price by 2048^p gives precisely
+le_feeGrid, since 2048^p=2^(11p). Using U/2^g directly would already
+fail at N=1, D=0, p=1, s=y=0. Here the fee is 1 and the latter
+price is 1/2048. For coarse nonempty and fine use feeNum with
+D=84q+11s. For coarse empty use feeUnitNum and D=42q. In the
+nonempty bound fix s first and supply zMax at that s to fee_le_num.
+There is no maximum over s. For fine use the actual lateClass and
+limitOf in zClass. Replace each occurrence of initialRows by the
+sum of first at the two installed roots and each finalRows by last.
+The tables agree by first_eq and last_eq, even under the filters
+and maxima. Multiply these three fee bounds by the nonnegative
+falling factorial and thermalGrid, and sum as in intPrices_valid.
+This gives a Prices.Valid instance, hence a direct upper bound by
+commonPairRow_le_P. The remaining comparison uses the grouped
+numerator and all its source transitions.
