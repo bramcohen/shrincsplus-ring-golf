@@ -48,7 +48,7 @@ theorem Loaded.right_draw_full (r : Loaded m h seed ra sp s) :
   have twins : CodeAt m.image (seek m + 0x238) TopTwins.code := by
     cases m with
     | keygen => exact TopTwins.keygen
-    | sign => exact TopTwins.signer
+    | sign => exact TopTwins.signerLegacy
   have code : CodeAt m.image (seek m) TopSeek.code := by
     cases m with
     | keygen => exact TopSeek.keygen
@@ -118,4 +118,5 @@ theorem Loaded.right_draw (r : Loaded m h seed ra sp s) :
   exact ⟨v,k,path,le,pc,d⟩
 
 #print axioms Loaded.right_draw
+#print axioms Loaded.right_draw_full
 end Alias29.U2752.HT3.Launch

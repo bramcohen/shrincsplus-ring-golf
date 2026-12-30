@@ -77,7 +77,7 @@ theorem ThirdSeek.entry (a : ThirdSeek m h s v) (r : Loaded m h seed ra sp s) :
   have code : CodeAt m.image (rightPC m) TopHash.code := by
     cases m with
     | keygen => exact TopHash.keygen
-    | sign => exact TopHash.signer
+    | sign => exact TopHash.signerLegacy
   have sim := tip.ready.saved code tip.pc tip.space (m := 1) (by unfold Fits; decide) tip.modulus
   rw [tip.words a,tip.nonce] at sim
   obtain ⟨u,path,here,saved⟩ := TreeLeaf.fixed_prefix (cost := ⟨62,209,1,1⟩)

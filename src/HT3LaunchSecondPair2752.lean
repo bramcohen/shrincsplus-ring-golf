@@ -59,7 +59,7 @@ theorem FourthSeek.second_pair (a : FourthSeek m h s v k) (r : Loaded m h seed r
   have twins : CodeAt m.image (seek m + 0x238) TopTwins.code := by
     cases m with
     | keygen => exact TopTwins.keygen
-    | sign => exact TopTwins.signer
+    | sign => exact TopTwins.signerLegacy
   have code : CodeAt m.image (seek m) TopSeek.code := by
     cases m with
     | keygen => exact TopSeek.keygen

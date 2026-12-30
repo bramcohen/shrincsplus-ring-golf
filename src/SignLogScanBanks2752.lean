@@ -1,6 +1,7 @@
 import SignLogTopBank2752
 import SignLogCapRestore2752
 import LowerLeafRanges
+import LowerLeafStore
 import SignOwnerSources
 import SignHistoryAttached
 import SignHT3Strip
@@ -104,12 +105,13 @@ theorem BankFrame.of_path (f : HT3.PathFrame s t) : BankFrame s t := by
   intro n hn
   have small : (HT3.dst (n+1)).toNat ≤ 0x710e0 := by
     rw [HT3.dst,HT3.word,BitVec.toNat_ofNat]
-    omega
+    exact (Nat.mod_le _ _).trans (Nat.sub_le _ _)
   constructor
   · rintro rfl
     omega
   · rintro rfl
-    rw [BitVec.toNat_add] at lo
+    rw [BitVec.toNat_add, show (8 : Word).toNat = 8 from rfl] at lo
+    have bound := lo.trans (Nat.mod_le _ _)
     omega
 
 theorem bankOutside {q : Word} (lo : 0x800000 ≤ q.toNat) : Outside q := by
