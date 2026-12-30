@@ -42,7 +42,7 @@ open Finset
 open _root_.Alias29.U2754.Images (request unpackCoefficients install RawTable select gather read_installed)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 
-open _root_.Alias29.Contest (SaltWire.Salt)
+open _root_.Alias29.Contest.SaltWire (Salt)
 open ReaderService (TicketRow)
 open TicketRow (Key Table)
 
