@@ -564,3 +564,19 @@ R4.rep, CM and FF at once. Placement.answer identifies matched
 coordinates. The only extra mask check is Kept on the original
 book. The construction does not assert that a particular producer
 already supplies the required physical records.
+
+## FF at the grid interface
+
+Let G(i,T) be any rational test of the pre-assignment fine index
+and a full physical table. Evaluate it in each copied grid cell
+on gridDestP. Replace that address function pointwise by
+destFull of the cell schedule, cell table and realized suffix,
+using cell_destination and Book.after in reverse. Apply Space.mean
+to this composite leaf function. Now Book.invariant removes the
+exchange. The result is the weighted sum of G(i,T) for the original
+physical tables. This includes a restriction to D, the old private
+coin, a chosen column or a test of the exterior mask before suffix
+draw. No test on the original suffix or w is allowed as a separate
+input to G in this last step. There is no averaging over fresh coins
+and no PM assumption. On the right only the pre-exchange physical
+marginal remains to be provided by PM.
