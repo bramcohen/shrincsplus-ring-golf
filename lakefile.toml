@@ -9887,6 +9887,7 @@ globs = [
   "Uniform2752NonceTrialStep",
   "Uniform2752NonceUnion",
   "Uniform2752NonceUpperMatch",
+  "Uniform2752NonceUpperTrace",
   "Uniform2752NonceUpperWalk",
   "Uniform2752NonceUsable",
   "Uniform2752OfferClass",
