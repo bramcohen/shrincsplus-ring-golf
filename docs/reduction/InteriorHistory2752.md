@@ -642,3 +642,8 @@ encodes the sorting permutation by a string and within-date ties.
 [HistorySort](../../src/Uniform2752InteriorHistorySort.lean)
 uses this to recover the all-strings divisor with chronological
 deductions on the extras only.
+
+[HistoryChronology](../../src/Uniform2752InteriorHistoryChronology.lean)
+constructs the invariant sort and applies both arrival laws.
+[HistoryCarry](../../src/Uniform2752InteriorHistoryCarry.lean)
+proves the suffix comparison for a prefix-dependent order.

@@ -7471,6 +7471,8 @@ globs = [
   "Uniform2752InteriorFoldTicks_q8",
   "Uniform2752InteriorFoldTicks_q9",
   "Uniform2752InteriorHistoryBridge",
+  "Uniform2752InteriorHistoryCarry",
+  "Uniform2752InteriorHistoryChronology",
   "Uniform2752InteriorHistoryContact",
   "Uniform2752InteriorHistoryCut",
   "Uniform2752InteriorHistoryDiscount",
