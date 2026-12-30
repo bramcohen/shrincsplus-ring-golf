@@ -11,6 +11,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Shortage (Ans)
+open Alias29.U2752 (legacy2752)
 open Alias29.Contest.SaltWire (Salt)
 open Alias29.U2752.Signer.Scan.Attached.Route (height)
 open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (Installed)
