@@ -156,3 +156,46 @@ history and merged view. Existential elimination separates the arrived
 Offer from the retained buffer equality, which is independent of the
 witness. Function extensionality and propositional extensionality then
 substitute this equivalent predicate into Payments.
+
+## A panel from a fixed family of retained calls
+
+Fix the exterior first. Index by a type J *all* supported retained calls
+over all compatible completions, including all relevant tapes and starts.
+An index j supplies a public argument c j (annotated history, message,
+view, lookup) and a terminal T j. Write B j for returned (T j).
+A panel agreeing on the family exists iff
+
+    ∀ j k, c j = c k → B j = B k.
+
+Necessity follows by applying its payload to equal arguments. For
+sufficiency, at argument u test ∃ j, c j = u. Return none on failure.
+On success choose such a j and return B j. When u = c k the test
+succeeds, and the displayed implication gives B k regardless of choice.
+Update just payload in a base Panel. This is a single function on the
+public arguments, fixed before specializing schemaAt. In particular
+there is no selection of a new panel after seeing a tape. A table for
+only one completion would give no such conclusion.
+
+A sufficient local test avoids comparing final states. Supply each j
+with a profile, Reads and Opp as in KeptHead.buffer. For equal c require
+equal profiles, equal Opp values pointwise, and equal Reads at salt,
+left, right, winning bank, four nonces, ring, root, four leaves, plus
+equal saved triples **only** at 1, [4,48), [69,91), [91,112), [112,134).
+For n < 144 split Reads.array at its guards. Every explicit branch
+uses a listed component. The complement is exactly those five saved
+ranges, by linear arithmetic. Hence the two numeric arrays coincide
+below 144. Opp equality follows by function extensionality and proof
+irrelevance. To compare render, use numeric with the second ranges
+proof and first array, then same_bytes. The ranges proof on a retained
+call is obtained by collect_eq and r.offer.ok. Alternatively use the
+existence of a successful render from KeptHead.assemble to rule out the
+failed test. Rewriting both renders by KeptHead.buffer proves the
+displayed implication. This test suffices even if the unused buffer,
+stale HT0, nonce pads and all unselected bank cells differ.
+
+The test is sufficient only. No injectivity of the quotient map from
+raw siblings is asserted. Proving the test on the entire installed
+family still requires the selected-record and grant identification
+from ReaderServiceRule §1. The construction makes no assertion about
+arbitrary unsupported successes, and must use the full family if the
+result is to be a single service for the experiment.
