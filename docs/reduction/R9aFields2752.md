@@ -146,3 +146,7 @@ the panel globally by arbitrary private final states would require a
 proof of independence of the chosen run at equal panel arguments.
 
 ReaderFieldsBuffer2752 proves all_paths and fields_iff for any arrived offer.
+
+ReaderFieldsRetained2752 gives KeptHead.assemble (one reconstructed
+vector before the universal Tail) and KeptHead.buffer (the render
+equals the issued bytes). The physical arguments are explicit.
