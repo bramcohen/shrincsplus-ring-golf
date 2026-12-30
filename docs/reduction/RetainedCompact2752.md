@@ -82,7 +82,10 @@ The two lists of exact differences in endpoint, date, branch order take
 0.04 MiB. Their integer payload alone takes 16,870 bytes with each
 integer stored in the minimum number of whole bytes. Even allowing 64
 extra bytes per entry for explicit indices and Lean punctuation keeps the
-data below 81,000 bytes, well under 32 MiB.
+data below 81,000 bytes, well under 32 MiB. The actual two Lean lists
+take 54,112 bytes. To reproduce the text between the two marker lines
+in `Uniform2752RetainedConcrete.lean`, run the command above with
+`--lean`.
 
 The domination argument proves the budget given the inequalities for
 the individual directed costs. It does not turn the Python recurrence

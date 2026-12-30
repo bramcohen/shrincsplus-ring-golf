@@ -34,7 +34,7 @@ def active(row):
     return [table[key] for key in expected]
 
 
-def check(row, w):
+def check(row, w, *, report=True):
     mid = row["middle"]
     target = 1367699 if mid else 46833664
     spill = 0 if mid else B.spill(32, 29)
@@ -51,10 +51,25 @@ def check(row, w):
     for t in (tight - 1, tight, target):
         cap = D * (t / w - spill)
         assert (top * cap.denominator <= cap.numerator) == (t >= tight)
+    if not report:
+        return deltas
     print("middle" if mid else "early", len(pairs), "upper", upper, "lower", lower)
     print("delta", top, "ceiling", tight, "target", target)
     print("millionths", int(value * 10**6), ceil(value * 10**6))
     return deltas
+
+
+def emit(rows):
+    for row in sorted(rows, key=lambda r: r["middle"]):
+        mid = row["middle"]
+        name = "middle" if mid else "early"
+        dates = range(26, 36) if mid else range(26)
+        keys = [(e, j, b) for e in ENDS for j in dates for b in (0, 1) if not b or j >= 4]
+        values = [f"    ⟨{e},{j},{str(bool(b)).lower()},{h-l}⟩"
+                  for (e, j, b), (h, l) in zip(keys, active(row), strict=True)]
+        print(f"def {name} : List Item := [")
+        print(",\n".join(values) + "]")
+        print()
 
 
 def main():
@@ -62,6 +77,7 @@ def main():
         raise RuntimeError("Run with assertions enabled")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", nargs="?", type=Path)
+    parser.add_argument("--lean", action="store_true", help="print both Lean lists")
     args = parser.parse_args()
     w = early.weights()[32, 29]
     if args.cache:
@@ -70,7 +86,10 @@ def main():
     else:
         rows = list(replay(32, 29, w))
     assert sorted(r["middle"] for r in rows) == [False, True]
-    data = [check(r, w) for r in sorted(rows, key=lambda r: r["middle"])]
+    data = [check(r, w, report=not args.lean) for r in sorted(rows, key=lambda r: r["middle"])]
+    if args.lean:
+        emit(rows)
+        return
     print("decimal bytes", len(json.dumps(data, separators=(",", ":")).encode()))
     print("packed bytes", sum((v.bit_length() + 7) // 8 for band in data for v in band))
 
