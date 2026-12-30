@@ -569,3 +569,9 @@ fresh owner prices, in their respective normalization.
 [HistoryIntervals](../../src/Uniform2752InteriorHistoryIntervals.lean)
 reduces the tape injection to disjointness of half-open intervals
 on each individual helper label.
+
+[HistoryRecords](../../src/Uniform2752InteriorHistoryRecords.lean)
+constructs the latest earlier occurrence from the masked prefix and
+proves the fresh, unique and last-record characterizations.
+[HistorySources](../../src/Uniform2752InteriorHistorySources.lean)
+converts between that function and the matching record hypotheses.
