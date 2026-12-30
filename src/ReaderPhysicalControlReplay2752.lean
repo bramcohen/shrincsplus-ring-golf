@@ -52,7 +52,10 @@ open Count.Vectors (Plan)
 
 def Certified (L : Count.Vectors) (p : P) : Prop :=
   ∃ (a : Plan p) (yes : L.success p), a.covered L yes ∧
-    ∀ T, a.run T = resultAt p T
+    a.run (L p) = resultAt p (L p) ∧
+    ∀ (sk : SecretKey) (q : Hash),
+      let T := Count.vectorAt p (Count.physicalZeros sk q p) q
+      a.run T = resultAt p T
 
 theorem controlReplay (hb : Bank.book ⊆ D) (visit : LiveVisits rows Q)
     (recLeaf : ∀ (t : Member F T a D R) (p : P), ¬ (rows t).menu.active p →
@@ -73,10 +76,10 @@ theorem controlReplay (hb : Bank.book ⊆ D) (visit : LiveVisits rows Q)
     attachedExpanded (prepare (compiled rows Q)) sites (Q-6) back ω z.2.1 z.2.2
   have keep : Keeps G D (runTrial rows Q sites back inside z).h := lastKeeps B ω z.2.1 z.2.2
   by_cases active : (rows t).menu.active p
-  · obtain ⟨a,yes,path,correct⟩ := cert t p active
+  · obtain ⟨a,yes,path,observed,correct⟩ := cert t p active
     have replay := replayAt rows Q sites back inside hb visit recLeaf z u p
-    exact (correct (ordinaryVector rows t p)).symm.trans
-      ((a.transfer yes path (replay yes)).trans (correct _))
+    exact observed.symm.trans ((a.transfer yes path (replay yes)).trans
+      (correct (key z.2.1 z.2.2) (runTrial rows Q sites back inside z).h))
   · have off : ¬ (compiled rows Q t).menu.active p := active
     exact congrArg (resultAt p) (inactiveVector attach keep hb off (recLeaf t p active)).symm
 

@@ -23,6 +23,33 @@ def resultAt (p : P) (T : LocalLabels p) : ControlResult p :=
 
 variable {p : P} {L M : Vectors} {T U : LocalLabels p}
 
+theorem stepOne {sk : ShrincsGolf.SecretKey} {q : ShrincsGolf.Hash}
+    (table : vectorAt p (physicalZeros sk q p) q = T)
+    (o : Owner p) (t : Fin 6) (i j : Rank p t)
+    (eq : T o t 0 i = T o t 0 j) : T o t 1 i = T o t 1 j := by
+  subst T
+  unfold vectorAt labels at eq ⊢
+  by_cases h : t.val < 2
+  · simp only [dif_pos h,hValue,Fin.val_zero,Fin.val_one,trail,eval,
+      List.foldr_nil,List.foldr_cons] at eq ⊢
+    rw [eq]
+  · simp only [dif_neg h,qValue,Fin.val_zero,Fin.val_one,trail,eval,
+      List.foldr_nil,List.foldr_cons] at eq ⊢
+    rw [eq]
+
+theorem impossibleStep (o : Owner p) (t : Fin 6) (i j : Rank p t)
+    (eq : T o t 0 i = T o t 0 j) (ne : T o t 1 i ≠ T o t 1 j) :
+    resultAt p T = none := by
+  unfold resultAt
+  split
+  · rename_i yes
+    obtain ⟨a,_,table⟩ := yes
+    exact (ne (stepOne (sk := a.1) (q := a.2.1) table o t i j eq)).elim
+  · rfl
+
+#print axioms stepOne
+#print axioms impossibleStep
+
 theorem resultEq (L : Vectors) (p : P) :
     resultAt p (L p) = if e : L.success p then
       some (e.choose.2.2.present,e.choose.2.2.pick) else none := rfl
