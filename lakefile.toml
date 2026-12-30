@@ -5467,6 +5467,7 @@ globs = [
   "SourceFixedPowers2752",
   "SourceFlagOrder2752",
   "SourceFreshBasis2752",
+  "SourceFreshWord2752",
   "SourceFront2752",
   "SourceFused2752",
   "SourceFusedMove2752",
