@@ -9827,6 +9827,7 @@ globs = [
   "Uniform2752NonceEvent",
   "Uniform2752NonceExp",
   "Uniform2752NonceExposure",
+  "Uniform2752NonceExtract",
   "Uniform2752NonceFields",
   "Uniform2752NonceFirst",
   "Uniform2752NonceFirstRead",
