@@ -873,3 +873,7 @@ service to use the raw table as a public observation.
 
 ReaderMeasureRecord2752 forms the protected indexed reference
 and recovers the raw table at every column by gather_at.
+
+ReaderMeasureFamilies2752 builds Physical.Data. Examined supplies
+the four middle facts, and the upper live equality is substitution
+at the actual true packet.
