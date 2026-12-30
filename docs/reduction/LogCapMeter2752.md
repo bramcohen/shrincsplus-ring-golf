@@ -130,3 +130,14 @@ walk bound including a possible final failed fetch of
 All multipliers in the composition are constants. Keep the
 frame sums opaque until the final inequality, and sum each
 range once with an arbitrary function of both prices.
+
+## Interface
+
+BootProof.walk_price uses the actual matched and call code
+certificates of SignerLog.image and stops at 0x1010. Prepending
+signer_seek gives tree_price at 557373 blocks and 6749766421
+ordinary cycles. Weaken to common_price at 609051 and 7299987591.
+The expanded BootProof.paths_of_price can take that price with
+postcondition PC = 0x1010. For Reserve.Witness use packed_metered,
+which uses the same price and the first return argument. Neither
+implication needs an execution annotation by WalkPrice.Bill.
