@@ -33,6 +33,7 @@ def HalfBorn (q : Hash) (p : Place) (a : MachineState) (L : Finset (Slot h))
   ∃ (o : Fin h.count) (i : Fin 2) (k : Fin 25) (l r : Fin 5) (hdr : Word) (b c d : MachineState),
     x = halfSlot o i k ∧ Chain.Header p hdr ∧ KeptCopy a b ∧
     quarterSlot o i 0 l ∈ L ∧ quarterSlot o i 1 r ∈ L ∧
+    Signer.MenuMiss.nonce b k.val 0 = l.val ∧ Signer.MenuMiss.nonce b k.val 1 = r.val ∧
     HalfPath.Linked o i k l r b ∧ c.mem = b.mem ∧
     c.getReg .x6 = HalfPath.child o i 0 l ∧ c.getReg .x7 = HalfPath.child o i 1 r ∧
     Done c d hdr (addrOf x) (spec q c hdr (parent o.val i.val) (degree b 0) 0) ∧
@@ -56,8 +57,8 @@ theorem History.weaken (old : History q p a L s) (sub : L ⊆ M)
   rcases old.born x hx with e|e
   · obtain ⟨o,i,j,n,k,hdr,b,c,d,eq,tag,cp,arm,out,r⟩ := e
     exact .inl ⟨o,i,j,n,k,hdr,b,c,d,eq,tag,cp,arm,out,joinCell r (keep x hx)⟩
-  · obtain ⟨o,i,k,l,r,hdr,b,c,d,eq,tag,cp,hl,hr,pt,mem,lx,rx,out,y,z,w⟩ := e
-    exact .inr ⟨o,i,k,l,r,hdr,b,c,d,eq,tag,cp,sub hl,sub hr,pt,mem,lx,rx,out,
+  · obtain ⟨o,i,k,l,r,hdr,b,c,d,eq,tag,cp,hl,hr,nl,nr,pt,mem,lx,rx,out,y,z,w⟩ := e
+    exact .inr ⟨o,i,k,l,r,hdr,b,c,d,eq,tag,cp,sub hl,sub hr,nl,nr,pt,mem,lx,rx,out,
       joinCell y (keep x hx),joinCell z (keep _ hl),joinCell w (keep _ hr)⟩
 
 theorem History.move (old : History q p a L s) (copy : KeptCopy s u)

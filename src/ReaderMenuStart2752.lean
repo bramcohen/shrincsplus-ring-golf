@@ -61,7 +61,7 @@ theorem OwnerView.rowsStart (view : OwnerView x A c L s) (eq : h = height x.p)
       PathMerge.parent (x.h (Verifier.OwnerRoot.request
         (payloadAt r.a (rowPair r.a U M 0) (rowFit (r := r) rows)))) = r.nodes 0 0 := by
   obtain ⟨a,hist,ordinary,d₀,w₀,y,u,z₀,v,front⟩ := view.origins.history
-  obtain ⟨t,Z,_,_,B,N,_,field,offer,_,_,_,kids,parent,_,q⟩ := view.tipSite eq
+  obtain ⟨t,Z,_,_,B,N,_,field,offer,_,_,_,kids,parent,_,_,_,q⟩ := view.tipSite eq
   let F := Stores.Owner.Heap.baseAt (h.count+x.rowIndex)
   let g := OwnerMenu.args t F B N
   have name : g.owner = w x.rowIndex := by

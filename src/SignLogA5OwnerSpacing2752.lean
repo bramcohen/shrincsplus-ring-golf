@@ -81,10 +81,46 @@ theorem rowSpacing (nodes : Nodes cs i a s) (fit : FitsRows cs i a n) :
     · obtain ⟨start,rest⟩ := tail j (by omega) hi
       exact ⟨by omega,rest⟩
 
+/-- Exact capacity of one leaf list. See ReaderPhysicalCapacity2752.md. -/
+def tipLimit : Height → ℕ
+  | .four => 616
+  | .five => 274
+  | .six => 211
+
+private theorem nextAllocation
+    (row : Nodes (c::cs) i a s ∧ FitsRows (c::cs) i a n) :
+    Nodes cs (2*i) (rowEnd a c i) s ∧ FitsRows cs (2*i) (rowEnd a c i) n := by
+  obtain ⟨nodes,fit⟩ := row
+  rw [Nodes] at nodes
+  rw [FitsRows] at fit
+  exact ⟨nodes.2,fit.2.2.2.2⟩
+
+private theorem lastAllocation (row : Nodes [c] i a s ∧ FitsRows [c] i a n)
+    (lt : j < i) : limitAt s (i+j) = beginAt s (i+j) + 32*c := by
+  obtain ⟨nodes,fit⟩ := row
+  rw [FitsRows] at fit
+  exact (frameInterval nodes fit.2.2.1 lt).2
+
+theorem allocatedTips (nodes : Nodes (caps d) 1 0x104000 s)
+    (lo : d.count ≤ j) (hi : j < 2*d.count) :
+    limitAt s j = beginAt s j + 32*tipLimit d := by
+  obtain ⟨r,rfl⟩ := Nat.exists_eq_add_of_le lo
+  have lt : r < d.count := by omega
+  have alloc := And.intro nodes (fits d)
+  change Nodes (0 :: 12250 :: 2640 :: 1250 :: (Stores.Owner.capacity d).drop 4) 1 0x104000 s ∧
+    FitsRows (0 :: 12250 :: 2640 :: 1250 :: (Stores.Owner.capacity d).drop 4) 1 0x104000 d.count at alloc
+  have tail := nextAllocation (nextAllocation (nextAllocation (nextAllocation alloc)))
+  cases d <;> simp only [Stores.Owner.capacity,List.cons_append,List.nil_append,
+    List.drop_succ_cons,List.drop_zero] at tail
+  · exact lastAllocation tail lt
+  · exact lastAllocation (nextAllocation tail) lt
+  · exact lastAllocation (nextAllocation (nextAllocation tail)) lt
+
 structure Spacing (d : Height) (s : MachineState) : Prop where
   ordered : ∀ j k, 1 ≤ j → j < k → k < 2*d.count →
     2*limitAt s j ≤ beginAt s j + beginAt s k
   indexed : ∀ j, j = 2 ∨ j = 3 → limitAt s j = beginAt s j + 32*12250
+  tips : ∀ j, d.count ≤ j → j < 2*d.count → limitAt s j = beginAt s j + 32*tipLimit d
 
 theorem Spacing.move (f : Spacing d s)
     (eq : ∀ j, 1 ≤ j → j < 2*d.count →
@@ -98,6 +134,10 @@ theorem Spacing.move (f : Spacing d s)
     obtain ⟨a,b⟩ := eq j (by omega) (by omega)
     rw [a,b]
     exact f.indexed j child
+  · intro j lo hi
+    obtain ⟨a,b⟩ := eq j ((Stores.Owner.Heap.width d).1.trans lo) hi
+    rw [a,b]
+    exact f.tips j lo hi
 
 theorem allocatedSpacing (nodes : Nodes (caps d) 1 0x104000 s) : Spacing d s := by
   have all := rowSpacing nodes (fits d)
@@ -111,6 +151,7 @@ theorem allocatedSpacing (nodes : Nodes (caps d) 1 0x104000 s) : Spacing d s := 
     have eq := (frameInterval nodes.2 (by decide) lt).2
     change limitAt s (2+r) = beginAt s (2+r) + 32*12250 at eq
     exact eq
+  · exact fun _ lo hi => allocatedTips nodes lo hi
 
 theorem initialSpacing (start : SearchStart d s t) : Spacing d t := by
   obtain ⟨_,ready,_⟩ := start.installed
@@ -128,6 +169,9 @@ theorem initialSpacing (start : SearchStart d s t) : Spacing d t := by
 
 #print axioms frameInterval
 #print axioms rowSpacing
+#print axioms nextAllocation
+#print axioms lastAllocation
+#print axioms allocatedTips
 #print axioms Spacing.move
 #print axioms allocatedSpacing
 #print axioms initialSpacing
