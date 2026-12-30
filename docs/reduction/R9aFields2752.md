@@ -520,3 +520,7 @@ at construction: PRF 1, chain and tree 0, ring 231, root and join 0
 and offer 4 modulo 256 are all distinct from 2. Ordinary steps add
 no query. Concatenation preserves the invariant by list membership.
 Keep the startup separate because it really does ask the seed.
+
+ReaderFieldsTrace2752 records seed_permitted, both lowRun constructors
+and common_except_seed. The latter accepts any predicate of exceptional
+positions beyond message frames.

@@ -4201,6 +4201,7 @@ globs = [
   "ReaderFieldsSources2752",
   "ReaderFieldsTemplate2752",
   "ReaderFieldsTicket2752",
+  "ReaderFieldsTrace2752",
   "ReaderFieldsVisit2752",
   "ReaderFirstIssue2752",
   "ReaderFirstOccurrence2752",
