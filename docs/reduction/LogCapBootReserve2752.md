@@ -29,3 +29,12 @@ need the enlarged allowance to fit under the interpreter limit.
 Retain the existing kernel comparisons, symbolic path inductions
 and linear arithmetic. The three replacements affect only the
 price and fuel constants. No row price or interpreter limit changes.
+
+## Applying the measured price
+
+For each fixed hash use the postcondition that the program counter
+is 0x1010. The segment in BootProof.common_price has exactly the
+two widened allowances. The implication required by paths_of_price
+is then identity. Applying BootPaths.actualCover leaves only
+PaidAfterBoot for the indexed cover. This composition adds no
+execution steps and requires no new numeric reduction.
