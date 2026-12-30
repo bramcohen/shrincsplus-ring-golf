@@ -7473,6 +7473,7 @@ globs = [
   "Uniform2752InteriorHistoryBridge",
   "Uniform2752InteriorHistoryContact",
   "Uniform2752InteriorHistoryCut",
+  "Uniform2752InteriorHistoryDiscount",
   "Uniform2752InteriorHistoryExclusions",
   "Uniform2752InteriorHistoryExit",
   "Uniform2752InteriorHistoryFiber",

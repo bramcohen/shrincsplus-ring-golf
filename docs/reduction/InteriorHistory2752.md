@@ -585,3 +585,7 @@ HistoryMatch uses the falling cap only at live sites. At a dead
 site the base and **pruned** incoming prices vanish. Requiring the
 unpruned bound there would be too strong. For example one ordinary
 incoming term of value one already exceeds a zero falling cap.
+
+[HistoryDiscount](../../src/Uniform2752InteriorHistoryDiscount.lean)
+derives the falling cap from the same live budget and early or late
+price bounds, then applies selection discounts to the history sum.
