@@ -759,3 +759,8 @@ ranks. All four public statements use the original cell definitions.
 The same argument is uniform across cells with cap 9, so only the
 bank names and parameters change. It does not apply to a different
 cap without a separate reverse check at that cap.
+
+[ShrinkStepRange2752](../../src/ShrinkStepRange2752.lean) transports
+the complete range. [Cell12_16](../../src/Uniform2752FinalPProductCell12_16StepGClosed2752.lean)
+checks 252 date slices and 63 guard slices. The Closed namespace
+keeps the probe separate from the original four theorems.
