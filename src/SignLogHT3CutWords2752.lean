@@ -144,4 +144,73 @@ theorem cut_lists : ∀ a ∈ [0x9204c, 0x92050, 0x92080, 0x92088, 0x92090, 0x92
 #print axioms cut_read
 #print axioms cut_lists
 
+
+/-! Frame facts at a cut in plain addresses, as the launch's layouts read them. -/
+
+theorem JAt.startAt (h : JAt b r M pcv f c st cur q t) {j : Nat} (j1 : 1 ≤ j) (hj : j < 824) :
+    TopBatch.read t (0x92000 + 64 * j) = listStart r j := by
+  rw [← frame_nat (j := j) (by omega), read_start t hj, h.heap.start j j1 hj, h.start j j1 hj]
+
+theorem JAt.countAt (h : JAt b r M pcv f c st cur q t) {j : Nat} (j2 : 2 ≤ j) (jf : j ≤ f)
+    (hj : j < 824) :
+    TopBatch.read t (0x92000 + 64 * j + 4) = listStart r j + 32 * c j ∧ c j ≤ cap j := by
+  rw [← frame_nat (j := j) (by omega)]; exact h.count j2 jf hj
+
+/-- A completed child's list, as the resume levels read it. -/
+theorem JAt.kidList (h : JAt b r M pcv f c st cur q t) {j : Nat} (fj : f < j) (hj : j < 824) :
+    ∃ i ≤ cap j, TopBatch.read t (0x92000 + 64 * j + 44) =
+      TopBatch.read t (0x92000 + 64 * j) + 32 * i := by
+  have e := h.completeRead fj hj
+  rw [frame_nat (by omega)] at e
+  refine ⟨c j, e.2, ?_⟩
+  rw [e.1, h.startAt (by omega) hj]
+
+/-- A completed child's outputs: the USED word and the rows. -/
+theorem JAt.childOut (h : JAt b r M pcv f c st cur q t) (outs : Outs r) {k : Nat} (fk : f < k)
+    (hk : k < 824) :
+    ∃ n ≤ cap k, TopBatch.read t (0x92000 + 64 * k + 52) =
+        TopBatch.read r (0x92000 + 64 * k + 48) + 4 * n ∧
+      ∀ i < n, TopHash.Span (TopBatch.w (TopBatch.read t
+        (TopBatch.read r (0x92000 + 64 * k + 48) + 4 * i))) 32 := by
+  have lo := h.lo
+  obtain ⟨ys, len, _, used, rows⟩ := child_facts h fk hk
+  have os : outStart q k = TopBatch.read r (0x92000 + 64 * k + 48) := by
+    rw [← frame_nat (j := k) (by omega), outs.out k (by omega) hk]
+    unfold outStart; rw [h.start k (by omega) hk]
+  rw [os, frame_nat (by omega)] at used
+  rw [os] at rows
+  exact ⟨ys.length, len, used, rows⟩
+
+/-- A saved join below the cut: its step and cursor words. -/
+theorem JAt.savedJoin (h : JAt b r M pcv f c st cur q t) {j : Nat} (j2 : 2 ≤ j) (jf : j < f) :
+    TopBatch.read t (0x92000 + 64 * j + 24) ≤ 2 * cap (2 * j) ∧
+      (TopBatch.read t (0x92000 + 64 * j + 28) = 0 ∨
+        (TopBatch.read t (0x92000 + 64 * j + 24) < 2 * cap (2 * j) ∧
+          0x2060 ≤ TopBatch.read t (0x92000 + 64 * j + 28) ∧
+          TopBatch.read t (0x92000 + 64 * j + 28) % 8 = 0 ∧
+          TopBatch.read t (0x92000 + 64 * j + 28) ≤ 2^24 ∧
+          ∃ i, TopBatch.read t (0x92000 + 64 * j + 28) =
+            listStart r (otherChild j (st j)) + 32 * i)) := by
+  have hf := h.hi
+  have sr := h.stepRead (j := j) (by omega) (by omega) (by omega)
+  have cr := h.curRead (j := j) (by omega) (by omega) (by omega)
+  rw [frame_nat (by omega)] at sr cr
+  rw [sr, cr]
+  have low := h.lowStep j2 jf
+  have m : st j % 2^64 ≤ st j := Nat.mod_le _ _
+  by_cases hy : cur j = 0
+  · rw [if_pos hy] at low
+    exact ⟨by omega, .inl (by rw [hy]; rfl)⟩
+  · rw [if_neg hy] at low
+    obtain ⟨a1, a2, a3⟩ := h.curAddr j2 jf hy
+    obtain ⟨i, _, e⟩ := h.curForm j2 jf hy
+    exact ⟨by omega, .inr ⟨by omega, a1, a2, a3, i, e⟩⟩
+
+theorem otherChild_cases (j x : Nat) : otherChild j x = 2 * j ∨ otherChild j x = 2 * j + 1 := by
+  unfold otherChild; omega
+
+#print axioms JAt.kidList
+#print axioms JAt.childOut
+#print axioms JAt.savedJoin
+
 end Alias29.U2752.SignerLog.HT3Walk
