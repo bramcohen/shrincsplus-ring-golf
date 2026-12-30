@@ -2029,3 +2029,5 @@ proves `ClosedTables.candidate78 = candidate78` by reduction of the
 3,160 literal products. Substitution in the checked bound recovers
 the original statement with the original lookup. The five direct
 callers only need the new import. The audit stays outside deployment.
+
+All 3,160 products matched the original integers independently. The 1,917,126-byte ledger, 628-byte Share2752 module and five 9-byte edits save 755,085 bytes from 2,672,884. The deployment and audit each have two pending theorem reports.
