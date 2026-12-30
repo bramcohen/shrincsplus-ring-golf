@@ -34,7 +34,7 @@ def parse_chain(text, name):
     for m in re.finditer(r'if j = (\d+) then (\(if b then (\S+) else (\S+?)\)|(\S+)) else', body):
         j = int(m.group(1))
         table[j] = (m.group(3), m.group(4)) if m.group(3) else (m.group(5), m.group(5))
-    tail = body.rsplit('else', 1)[1].strip()
+    tail = re.split(r'\belse\s*\n', body)[-1].strip()
     m = re.fullmatch(r'\(if b then (\S+) else (\S+?)\)', tail)
     default = (m.group(1), m.group(2)) if m else (tail, tail)
     def f(j, b):
