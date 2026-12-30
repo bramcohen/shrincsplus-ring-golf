@@ -418,3 +418,60 @@ interfaces, TracedSearch with a reference template and Front.
 ReaderFieldsJoint2752.saved_pair joins low_projection to upper_pair,
 with Front.callbackTrail supplying a prior at each physical callback.
 LowRun records the common-start trace through model selection.
+
+## Preparation choice after audit
+
+Use the installed family, indexed more narrowly by the current ticket.
+Discard fixedPanel for this application. The message and salt seed
+coordinates are holes at the end of ReaderPreparation §1. Filling them
+before the ticket experiment would change the order of conditioning.
+
+Here is the precise factorization. Freeze the exposed record in that
+section. For each present ticket apply the routing and status tests of
+ReaderServiceRule §1 and form the cuts granted by that ticket alone.
+For a qualifying ticket store only the profile, the 144 head reads
+(restricted to savedSlot in the saved component), and the 36 ordinary
+sibling quotients. Take absence on a missing ticket, missing requirement
+or invalid route. The salt is the first component of the ticket.
+This is a table of projections, indexed over *all possible* tickets.
+It need not be enumerated. No test for occurrence in the actual run
+or for the existence of a physical completion is allowed. In particular
+do not index the earlier generic install by just successful physical
+executions. Such support could itself reveal a hidden bit.
+
+Why the smaller index suffices for Offered: the current issue is
+included before assembling the reply. Each primitive supplying one
+of its cuts already belongs to the closure of that singleton. Closure
+is monotone, and previous grants do not modify the label at a site.
+For this use we require the installed producer to identify the selected
+site on the accepted path as in R9aWriter, including current availability.
+Offered imposes no equation at a discarded place. This argument
+concerns payload only, leaving the panel's other functions unchanged.
+
+More formally let a row be represented in the proof by a reference
+owner callback and a HeadTrail. Erase that witness to numeric reads
+before installation. For a retained visit supply the following links.
+
+1. The non-saved coordinates, profile and sibling quotients have the
+   recorded values. These are the half, quarter, winning bank and
+   nonce reads, top and tip quotients and ordered ordinary sources
+   enumerated in the preceding construction.
+2. The record and physical owner have LowRun from one template at
+   the same profile. Each common query is answered by the same
+   prescribed word. A successful recorded upper callback at each
+   first state has the same answer as the physical one, with its
+   selected incoming words placed at the recorded addresses.
+
+By saved_pair the two callbacks agree at every savedSlot. Replacing
+the complement by zero is harmless by Agree.values. Apply Agree.packed
+with the physical assembly as its range witness. KeptHead.buffer now
+identifies the table result with returned T. Two visits linked to one
+row thus return the same bytes by transitivity, even with different
+histories, starts or completions. Apply offered_iff at each visit.
+The panel function takes only the numeric projection and ticket.
+Changing witnesses, secret completion, starts, options or tape while
+holding this projection fixed leaves every payload unchanged, including
+on unsupported calls. This is the installed preparation interface.
+The links are producer duties, separate from the panel definition.
+In particular an existential upper return without identification of
+the first state does not supply link 2.
