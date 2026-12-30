@@ -292,3 +292,20 @@ identities without silently dropping unsupported coefficients.
 [SourceTicketProduct2752](../../src/SourceTicketProduct2752.lean) proves the full coefficient product commutes with X, S and Y shifts and every constant push.
 
 [SourceTicketFactors2752](../../src/SourceTicketFactors2752.lean) factors constant recipes and front layers, and proves the fresh plus ordinary product formula for rear layers.
+
+### Single-slot reconstruction of installed tables
+
+Define a slot multiplier as iLayer on a singleton list with suffix
+oneTicket. The front fold starts with oneTicket and replaces a suffix
+z by the slot multiplier ⋆ z. The rear fold starts with oneTicket
+and replaces z by z(0,0,0) times the fresh slot plus the ordinary
+slot ⋆ tailPart(z). In each induction on the list, use front or rear
+on the singleton with suffix equal to the original remaining layer.
+Unfolding iLayer twice gives exactly the desired cons. Triangular.layer
+supplies the suffix premise for rear. This proves equality of every
+entry for either fold. For initialFees apply cook_factor also at the
+outer stamps call and leave the far anchor and precision outside.
+For finalRows retain the original isolated-mask branch, using a fresh
+singleton at the h-dependent due, and otherwise take the rear fold
+at the q-dependent due. Thus no warm programme, reordering of slots
+or off-by-one convention on a root is needed in the reconstruction.
