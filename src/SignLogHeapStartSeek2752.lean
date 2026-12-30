@@ -21,7 +21,8 @@ both root children's 128 bucket heads are zero.
 * `shape_zero`: `Shape l H₀ none`.
 * `start_pair`: two stage entries at `resumePC l` with the same `Source` inputs, on one hash `h`:
   the same stopping index `n`, end configuration `succ^[n] ⟨H₀,.seek,L₀⟩` (Miss or `RootHit`) and
-  query list `trail l I h ⟨H₀,.seek,L₀⟩ n`, from setup through the search. End states and lengths
+  query list `trail l I h ⟨H₀,.seek,L₀⟩ n`, from setup through the search, and the same end case
+  (both Miss, or both root hits with the same `x17`, `x18`). End states and lengths
   stay per run. This is `search_pair` with `Inv` always true (`books_true`).
 
 Hypotheses of `startSeek`: `pc : s.pc = resumePC l`, `x2 : s.getReg .x2 = 0x18d0` (the state
@@ -191,25 +192,28 @@ theorem startSeek (h : Hash) (pc : s.pc = resumePC l) (x2 : s.getReg .x2 = 0x18d
     ⟨start_real ready x2 src,exit.pc,⟨le_rfl,count_one l⟩,?_⟩⟩
   rw [exit.root]; rfl
 
-/-- Two stage entries with the same inputs: same end configuration and same query list. -/
+/-- Two stage entries with the same inputs: same end configuration, same end case and same query
+list. -/
 theorem start_pair (h : Hash) {s₁ s₂ : MachineState}
     (pc₁ : s₁.pc = resumePC l) (x₁ : s₁.getReg .x2 = 0x18d0) (src₁ : Source l I s₁)
     (pc₂ : s₂.pc = resumePC l) (x₂ : s₂.getReg .x2 = 0x18d0) (src₂ : Source l I s₂) :
-    ∃ n, ((Traverse.succ l I h)^[n] ⟨H₀,.seek,L₀⟩).phase = .stopped ∧
-      (∃ t k, ((Realizes l I ((Traverse.succ l I h)^[n] ⟨H₀,.seek,L₀⟩).H t ∧ t.pc = LogHeads.missPC l) ∨
-          RootHit l I ((Traverse.succ l I h)^[n] ⟨H₀,.seek,L₀⟩).H t) ∧
-        Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s₁ t k ∧
-        TracePrefix h (SignerLog.Scan.TargetStages.stop l) s₁ t k
-          (Traverse.trail l I h ⟨H₀,.seek,L₀⟩ n)) ∧
-      (∃ t k, ((Realizes l I ((Traverse.succ l I h)^[n] ⟨H₀,.seek,L₀⟩).H t ∧ t.pc = LogHeads.missPC l) ∨
-          RootHit l I ((Traverse.succ l I h)^[n] ⟨H₀,.seek,L₀⟩).H t) ∧
-        Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s₂ t k ∧
-        TracePrefix h (SignerLog.Scan.TargetStages.stop l) s₂ t k
-          (Traverse.trail l I h ⟨H₀,.seek,L₀⟩ n)) := by
+    ∃ n t₁ k₁ t₂ k₂, ((Traverse.succ l I h)^[n] ⟨H₀,.seek,L₀⟩).phase = .stopped ∧
+      Traverse.Outcome l I ((Traverse.succ l I h)^[n] ⟨H₀,.seek,L₀⟩).H t₁ ∧
+      Traverse.Outcome l I ((Traverse.succ l I h)^[n] ⟨H₀,.seek,L₀⟩).H t₂ ∧
+      ((t₁.pc = LogHeads.missPC l ∧ t₂.pc = LogHeads.missPC l) ∨
+        (RootHit l I ((Traverse.succ l I h)^[n] ⟨H₀,.seek,L₀⟩).H t₁ ∧
+          RootHit l I ((Traverse.succ l I h)^[n] ⟨H₀,.seek,L₀⟩).H t₂ ∧
+          t₁.getReg .x17 = t₂.getReg .x17 ∧ t₁.getReg .x18 = t₂.getReg .x18)) ∧
+      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s₁ t₁ k₁ ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s₁ t₁ k₁
+        (Traverse.trail l I h ⟨H₀,.seek,L₀⟩ n) ∧
+      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s₂ t₂ k₂ ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s₂ t₂ k₂
+        (Traverse.trail l I h ⟨H₀,.seek,L₀⟩ n) := by
   obtain ⟨u₁,b₁,p₁,q₁,_,_,a₁⟩ := startSeek h pc₁ x₁ src₁
   obtain ⟨u₂,b₂,p₂,q₂,_,_,a₂⟩ := startSeek h pc₂ x₂ src₂
-  obtain ⟨n,dn,⟨t₁,k₁,o₁,pp₁,tr₁,_⟩,⟨t₂,k₂,o₂,pp₂,tr₂,_⟩⟩ :=
+  obtain ⟨n,t₁,k₁,t₂,k₂,dn,o₁,o₂,sy,pp₁,tr₁,_,pp₂,tr₂,_⟩ :=
     Traverse.search_pair (h := h) (Traverse.books_true l) a₁ a₂ (L := L₀) trivial (shape_zero l)
-  exact ⟨n,dn,⟨t₁,b₁ + k₁,o₁,p₁.trans pp₁,q₁.trans tr₁⟩,⟨t₂,b₂ + k₂,o₂,p₂.trans pp₂,q₂.trans tr₂⟩⟩
+  exact ⟨n,t₁,b₁ + k₁,t₂,b₂ + k₂,dn,o₁,o₂,sy,p₁.trans pp₁,q₁.trans tr₁,p₂.trans pp₂,q₂.trans tr₂⟩
 
 end Alias29.U2752.LogHeap.Logical

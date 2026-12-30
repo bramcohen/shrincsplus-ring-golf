@@ -24,11 +24,15 @@ are the note's `next` and `calls`).
   `det_root_row_step`, `det_root_resume_step`: the phase rules of `SignLogHeapTraverse2752`,
   `SignLogHeapRuleTip2752`, `SignLogHeapRuleRow2752`, `SignLogHeapRuleResume2752` and
   `SignLogHeapRootRow2752` with the same proofs, ending in `Det`.
+* `RealS`: `Real` with the stop refinement `AtRootOffer` (a stopped heap at the root holds the
+  offer), carried by every rule's successor: a Miss ends away from the root (`full_ne` at a Full
+  seek, `a.two` at a refused append). `Outcome`: Miss with `active ≠ 1`, or `RootHit`.
+  `Outcome.sync`: two outcomes at one heap are both Miss or both root hits with the same pair.
 * `detPhases`: the `DetPhases` instance. `search_det`: one search from a seek stops at the first
   index `n` with `(succ^[n] c).phase = stopped`, at Miss or an offer, with the trace
   `trail l I h c n` (the queries of `succ^[m] c` for `m < n`). `search_pair`: two realizations of the same seek configuration stop at the same
-  configuration (heap, stop case, ledger) and emit the same query list; end states, lengths and
-  step bounds stay per run. `RootHit.same`: at a root hit the returned pair `x17`, `x18` is a
+  configuration (heap, ledger), end in the same case (both Miss, or both root hits with the same
+  `x17`, `x18`) and emit the same query list; end states, lengths and step bounds stay per run. `RootHit.same`: at a root hit the returned pair `x17`, `x18` is a
   function of the end heap, so the two runs return the same pair.
 
 Named hypotheses: `Books l Inv`, the ledger preservation of each booked transition (the hypotheses
@@ -150,24 +154,39 @@ theorem succ_matched : succ l I h ⟨H,.matched li ri,L⟩ = matchedNext l I h H
 theorem succ_resume : succ l I h ⟨H,.resume n,L⟩ =
     if 4 ≤ H.active then rowNext l H.popped 0 L else rootNext l H.popped L := rfl
 
+/-- A stopped configuration at the root holds the offer: a Miss never ends at the root. -/
+def AtRootOffer (Offer : Heap → MachineState → Prop) (c : Config) (t : MachineState) : Prop :=
+  c.phase = .stopped → c.H.active = 1 → Offer c.H t
+
+/-- `Real` with the stop refinement `AtRootOffer`. -/
+def RealS (l : Layer) (I : Inputs) (Offer : Heap → MachineState → Prop)
+    (Inv : Heap → Ledger → Prop) (c : Config) (t : MachineState) : Prop :=
+  Real l I Offer Inv c t ∧ AtRootOffer Offer c t
+
+theorem full_ne (hc : seekCase l H = .full) : H.active ≠ 1 := by
+  intro h1
+  unfold seekCase at hc
+  rw [if_pos h1] at hc
+  split_ifs at hc <;> cases hc
+
 /-- A rule step with the determined successor and queries. -/
 def Det (l : Layer) (I : Inputs) (h : Hash) (Offer : Heap → MachineState → Prop)
     (Inv : Heap → Ledger → Prop) (c : Config) (s : MachineState) : Prop :=
   lex3 (rank l) (succ l I h c) c ∧
-    ∃ t k, Real l I Offer Inv (succ l I h c) t ∧
+    ∃ t k, RealS l I Offer Inv (succ l I h c) t ∧
       Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
       TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k (queries l I h c) ∧
       k + c.L.steps ≤ (succ l I h c).L.steps
 
 theorem det_of {c : Config}
     (w : ∃ c' t k qs, c' = succ l I h c ∧ qs = queries l I h c ∧ lex3 (rank l) c' c ∧
-      Real l I Offer Inv c' t ∧
+      Real l I Offer Inv c' t ∧ AtRootOffer Offer c' t ∧
       Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
       TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k qs ∧
       k + c.L.steps ≤ c'.L.steps) : Det l I h Offer Inv c s := by
-  obtain ⟨c',t,k,qs,e,q,lt,r,p,tr,b⟩ := w
+  obtain ⟨c',t,k,qs,e,q,lt,r,x,p,tr,b⟩ := w
   subst e; subst q
-  exact ⟨lt,t,k,r,p,tr,b⟩
+  exact ⟨lt,t,k,⟨r,x⟩,p,tr,b⟩
 
 theorem det_seek_step (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none)
     (B : Books l Inv) :
@@ -182,16 +201,16 @@ theorem det_seek_step (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H non
   cases cs with
   | full =>
     exact det_of ⟨⟨H,.stopped,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,lex3_snd rfl (by simp [rank,weight]),
-      ⟨.inl fin,B.seekInv H L inv,trivial⟩,pre,trace,hs⟩
+      ⟨.inl fin,B.seekInv H L inv,trivial⟩,(fun _ e => absurd e (full_ne hc)),pre,trace,hs⟩
   | tip =>
     exact det_of ⟨⟨H,.tip,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,lex3_snd rfl (by simp [rank,weight]),
-      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc⟩,B.seekInv H L inv,sh⟩,pre,trace,hs⟩
+      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc⟩,B.seekInv H L inv,sh⟩,(by intro e; cases e),pre,trace,hs⟩
   | row =>
     exact det_of ⟨⟨H,.row,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,lex3_snd rfl (by simp [rank,weight]),
-      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc,rr rfl⟩,B.seekInv H L inv,sh⟩,pre,trace,hs⟩
+      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc,rr rfl⟩,B.seekInv H L inv,sh⟩,(by intro e; cases e),pre,trace,hs⟩
   | descend =>
     refine det_of ⟨⟨H.descend,.seek,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,?_,
-      ⟨fin,B.descendInv H L inv,sh.descend (descend_facts hc).1 (descend_facts hc).2⟩,pre,trace,hs⟩
+      ⟨fin,B.descendInv H L inv,sh.descend (descend_facts hc).1 (descend_facts hc).2⟩,(by intro e; cases e),pre,trace,hs⟩
     exact lex3_thd (remaining_descend (l := l) (H := H)) rfl (descend_active act.1 act.2)
 
 theorem det_match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l H none)
@@ -206,7 +225,7 @@ theorem det_match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l
       (by rw [twe,succ_matched]; unfold matchedNext; rw [if_pos d4]),rfl,?_,
       ⟨res,B.matchInv H L li ri _ tw inv,
         sh.insert_update a.two (matchedFrame_length l H li ri _ tw) rfl rfl
-          (fun e => absurd e (by omega))⟩,pre,trace,?_⟩
+          (fun e => absurd e (by omega))⟩,(by intro e; cases e),pre,trace,?_⟩
     · have := remaining_matched (l := l) (li := li) (ri := ri)
           (v := h (pairQuery l I H li ri)) (tw := tw) a.two hA room
       exact lex3_fst (show remaining l (H.matched l li ri (h (pairQuery l I H li ri)) tw) <
@@ -234,7 +253,7 @@ theorem det_match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l
         (by rw [succ_matched]; unfold matchedNext
             rw [if_neg d4,if_pos (show Fresh l H (h (pairQuery l I H li ri)) from ok)]),rfl,?_,
         ⟨res,B.appendInv H L li ri v inv,
-          sh.insert_update a.two (appended_len l H li ri v) rfl rfl tagA⟩,pre,trace,?_⟩
+          sh.insert_update a.two (appended_len l H li ri v) rfl rfl tagA⟩,(by intro e; cases e),pre,trace,?_⟩
       · have := remaining_appended (l := l) (li := li) (ri := ri) (v := v) a.two hA room
         exact lex3_fst (show remaining l (H.appended l li ri v) < remaining l H by omega)
       · have cost' : k ≤ 10 * (tagIdx H.top (H.label l v)).length + 59 := cost
@@ -255,7 +274,7 @@ theorem det_match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l
       refine det_of ⟨⟨H,.stopped,L.add (loopsOnly 2616)⟩,t,k,_,
         (by rw [succ_matched]; unfold matchedNext
             rw [if_neg d4,if_neg (show ¬ Fresh l H (h (pairQuery l I H li ri)) from ok)]),rfl,lex3_snd rfl (by simp [rank,weight]),
-        ⟨.inl ⟨res,pc⟩,B.missInv H L inv,trivial⟩,pre,trace,?_⟩
+        ⟨.inl ⟨res,pc⟩,B.missInv H L inv,trivial⟩,(fun _ e => absurd (show H.active = 1 from e) (by have := a.two; omega)),pre,trace,?_⟩
       rw [Ledger.steps_add]; simp only [loopsOnly,Ledger.steps,fixedCost]; omega
 
 theorem det_tip_step
@@ -274,7 +293,7 @@ theorem det_tip_step
   refine det_of ⟨⟨H.tipped l (Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) tw,.resume H.top.recs.length,
     L.add (body (7 * H.top.recs.length))⟩,z,k,_,(by rw [twe,a.answer]; rfl),a.calls,?_,⟨res,tipInv H L _ tw inv,
       sh.insert_update a.two (tipFrame_length l H _ tw) rfl rfl
-        (fun e => absurd e (by have := a.tip; have := count_four l; omega))⟩,pre,trace,?_⟩
+        (fun e => absurd e (by have := a.tip; have := count_four l; omega))⟩,(by intro e; cases e),pre,trace,?_⟩
   · have := remaining_tipped (l := l) (H := H)
       (v := Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) (tw := tw) a.two hA a.room
     exact lex3_fst (show remaining l (H.tipped l (Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) tw) <
@@ -328,7 +347,7 @@ theorem det_row_step
         (by unfold Heap.advanced; rw [restate_self]; rfl) (by unfold Heap.advanced; rw [restate_self])
     refine det_of ⟨⟨H.advanced,.seek,L.add (rowBook (H.rowEnd - c))⟩,t,k,[],
       (by rw [succ_row,if_pos deep,ci]; unfold rowNext
-          rw [(firstHit_none _ _).2 (fun j hj => by simpa using hne j hj)]),rfl,?_,⟨at1,?_,sh'⟩,pre,trace,?_⟩
+          rw [(firstHit_none _ _).2 (fun j hj => by simpa using hne j hj)]),rfl,?_,⟨at1,?_,sh'⟩,(by intro e; cases e),pre,trace,?_⟩
     · have := remaining_advanced (l := l) (H := H) hA.1 join bd
       exact lex3_fst (show remaining l H.advanced < remaining l H by omega)
     · have := advInv H L inv; rwa [ci] at this
@@ -343,7 +362,7 @@ theorem det_row_step
       .matched (H.hitLeft (c + i)) (H.hitRight (c + i)),L.add (rowBook (i + 1))⟩,t,k,[],
       (by rw [succ_row,if_pos deep,ci]; unfold rowNext
           rw [(firstHit_some _ _ _).2 ⟨hi,fun j hj => by simpa using hlo j hj,by simpa using heq⟩]),rfl,?_,
-      ⟨m,?_,sh'⟩,pre,trace,?_⟩
+      ⟨m,?_,sh'⟩,(by intro e; cases e),pre,trace,?_⟩
     · exact lex3_snd (remaining_cursored (l := l) H _) (by simp [rank,weight])
     · have := hitInv H L i inv (by rw [ci]; exact hi); rwa [ci] at this
     · rw [Ledger.steps_add]; simp only [rowBook,Ledger.steps,fixedCost]; omega
@@ -379,7 +398,7 @@ theorem det_resume_step
     refine det_of ⟨⟨H.popped.advanced,.seek,L.add (rowBook H.popped.rowEnd)⟩,t,6 + k,[],
       (by rw [succ_resume,if_pos d4]; unfold rowNext
           rw [(firstHit_none _ _).2 (fun j hj => by simpa using hne j hj)]; rfl),rfl,?_,
-      ⟨at1,advInv H L inv,sh'⟩,pre,trace,?_⟩
+      ⟨at1,advInv H L inv,sh'⟩,(by intro e; cases e),pre,trace,?_⟩
     · have := remaining_advanced (l := l) (H := H.popped) a1 ja bd
       rw [remaining_popped] at this
       exact lex3_fst (show remaining l H.popped.advanced < remaining l H by omega)
@@ -395,7 +414,7 @@ theorem det_resume_step
       .matched (H.popped.hitLeft (0 + i)) (H.popped.hitRight (0 + i)),L.add (rowBook (i + 1))⟩,
       t,6 + k,[],
       (by rw [succ_resume,if_pos d4]; unfold rowNext
-          rw [(firstHit_some _ _ _).2 ⟨hi,fun j hj => by simpa using hlo j hj,by simpa using heq⟩]),rfl,?_,⟨m,?_,sh'⟩,pre,trace,?_⟩
+          rw [(firstHit_some _ _ _).2 ⟨hi,fun j hj => by simpa using hlo j hj,by simpa using heq⟩]),rfl,?_,⟨m,?_,sh'⟩,(by intro e; cases e),pre,trace,?_⟩
     · refine lex3_snd ?_ (by simp [rank,weight])
       change remaining l (H.popped.cursored _) = remaining l H
       rw [remaining_cursored,remaining_popped]
@@ -459,7 +478,7 @@ theorem det_root_row_step
         (by unfold Heap.advanced; rw [restate_one one])
     refine det_of ⟨⟨H.advanced,.seek,L.add (rowBook 0)⟩,t,k,[],
       (by rw [succ_row,if_neg (by omega)]; unfold rootNext
-          rw [rootRest_row pl roomP cz split ce,xn]; rfl),rfl,?_,⟨at1,advInv H L inv,sh'⟩,pre,trace,?_⟩
+          rw [rootRest_row pl roomP cz split ce,xn]; rfl),rfl,?_,⟨at1,advInv H L inv,sh'⟩,(by intro e; cases e),pre,trace,?_⟩
     · have := remaining_advanced (l := l) (H := H) (by omega) (by rw [one]; exact hc2)
         (by rw [one,t1]; exact bd)
       exact lex3_fst (show remaining l H.advanced < remaining l H by omega)
@@ -476,7 +495,7 @@ theorem det_root_row_step
     refine det_of ⟨⟨H.cursored ((y + 28).truncate 32),.stopped,L.add (rowBook 0)⟩,t,k,[],
       (by rw [succ_row,if_neg (by omega)]; unfold rootNext
           rw [rootRest_row pl roomP cz split ce]; rfl),rfl,?_,
-      ⟨.inr (offer _ t (a.hit ym real tpc x4 x17 x18 sh')),hitInv H L _ inv,trivial⟩,pre,trace,?_⟩
+      ⟨.inr (offer _ t (a.hit ym real tpc x4 x17 x18 sh')),hitInv H L _ inv,trivial⟩,(fun _ _ => offer _ t (a.hit ym real tpc x4 x17 x18 sh')),pre,trace,?_⟩
     · exact lex3_snd (remaining_cursored (l := l) H _) (by simp [rank,weight])
     · rw [Ledger.steps_add]; simp only [rowBook,Ledger.steps,fixedCost]; omega
 
@@ -567,7 +586,7 @@ theorem det_root_resume_step
     refine det_of ⟨⟨H.popped.advanced,.seek,L.add (rowBook 0)⟩,t,6 + k,[],
       (by rw [succ_resume,if_neg (by omega)]; unfold rootNext
           rw [rootRest_zero (H := H.popped) c01,show H.popped.rootChain l = [] from xn]; rfl),rfl,?_,
-      ⟨at1,advInv H L inv,sh'⟩,pre,trace,?_⟩
+      ⟨at1,advInv H L inv,sh'⟩,(by intro e; cases e),pre,trace,?_⟩
     · have := remaining_advanced (l := l) (H := H.popped) (by rw [pact]) (by rw [pact]; exact hc2)
         (by rw [pact,pt]; exact bd)
       rw [remaining_popped] at this
@@ -586,7 +605,7 @@ theorem det_root_resume_step
     refine det_of ⟨⟨H.popped.cursored ((y + 28).truncate 32),.stopped,L.add (rowBook 0)⟩,t,6 + k,[],
       (by rw [succ_resume,if_neg (by omega)]; unfold rootNext
           rw [rootRest_zero (H := H.popped) c01,show H.popped.rootChain l = y :: W from xe]; rfl),rfl,?_,
-      ⟨.inr (offer _ t (a.hit ym' realT tpc x4' x17 x18 sh')),hitInv H L _ inv,trivial⟩,pre,trace,?_⟩
+      ⟨.inr (offer _ t (a.hit ym' realT tpc x4' x17 x18 sh')),hitInv H L _ inv,trivial⟩,(fun _ _ => offer _ t (a.hit ym' realT tpc x4' x17 x18 sh')),pre,trace,?_⟩
     · refine lex3_snd ?_ (by simp [rank,weight])
       change remaining l (H.popped.cursored _) = remaining l H
       rw [remaining_cursored,remaining_popped]
@@ -610,7 +629,7 @@ theorem RootHit.same {I₁ I₂ : Inputs} {t₁ t₂ : MachineState} (r₁ : Roo
 noncomputable def detPhases (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H t) :
     DetPhases l h where
   C := Config
-  Real := Real l I Offer Inv
+  Real := RealS l I Offer Inv
   Done := fun c => c.phase = .stopped
   lt := lex3 (rank l)
   wf := lex3_wf (rank l)
@@ -618,7 +637,7 @@ noncomputable def detPhases (B : Books l Inv) (offer : ∀ H t, RootHit l I H t 
   next := succ l I h
   calls := queries l I h
   rule := by
-    rintro ⟨H,ph,L⟩ s ⟨pr,inv,sh⟩ nd
+    rintro ⟨H,ph,L⟩ s ⟨⟨pr,inv,sh⟩,_⟩ nd
     cases ph with
     | seek => exact det_seek_step pr inv sh B
     | tip => exact det_tip_step B.tipInv ⟨pr,inv,sh⟩
@@ -645,52 +664,76 @@ theorem trail_eq (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H
   | zero => rfl
   | succ n ih => exact congrArg (queries l I h c ++ ·) (ih (succ l I h c))
 
-theorem stopped_out {c : Config} (d : c.phase = .stopped) (r : Real l I Offer Inv c t) :
-    ((Realizes l I c.H t ∧ t.pc = LogHeads.missPC l) ∨ Offer c.H t) ∧ Inv c.H c.L := by
+theorem stopped_out {c : Config} (d : c.phase = .stopped) (r : RealS l I Offer Inv c t) :
+    ((Realizes l I c.H t ∧ t.pc = LogHeads.missPC l ∧ c.H.active ≠ 1) ∨ Offer c.H t) ∧
+      Inv c.H c.L := by
+  obtain ⟨r,x⟩ := r
   rcases c with ⟨H,ph,L⟩
   change ph = .stopped at d
   subst d
-  exact ⟨r.1,r.2.1⟩
+  refine ⟨?_,r.2.1⟩
+  by_cases a1 : H.active = 1
+  · exact .inr (x rfl a1)
+  · rcases r.1 with m | o
+    · exact .inl ⟨m.1,m.2,a1⟩
+    · exact .inr o
+
+/-- The end of one search: a Miss away from the root, or a root hit. -/
+def Outcome (l : Layer) (I : Inputs) (H : Heap) (t : MachineState) : Prop :=
+  (Realizes l I H t ∧ t.pc = LogHeads.missPC l ∧ H.active ≠ 1) ∨ RootHit l I H t
+
+/-- Two ends at one heap: both Miss, or both root hits with the same pair. -/
+theorem Outcome.sync {I₁ I₂ : Inputs} {t₁ t₂ : MachineState} (o₁ : Outcome l I₁ H t₁)
+    (o₂ : Outcome l I₂ H t₂) :
+    (t₁.pc = LogHeads.missPC l ∧ t₂.pc = LogHeads.missPC l) ∨
+      (RootHit l I₁ H t₁ ∧ RootHit l I₂ H t₂ ∧
+        t₁.getReg .x17 = t₂.getReg .x17 ∧ t₁.getReg .x18 = t₂.getReg .x18) := by
+  rcases o₁ with ⟨_,m₁,a₁⟩ | r₁ <;> rcases o₂ with ⟨_,m₂,a₂⟩ | r₂
+  · exact .inl ⟨m₁,m₂⟩
+  · exact absurd r₂.act a₁
+  · exact absurd r₁.act a₂
+  · exact .inr ⟨r₁,r₂,RootHit.same r₁ r₂⟩
 
 /-- One search from a seek, deterministic form: the end configuration is `succ^[n]` of the start,
 `n` the first stopping index, and the trace is `trail l I h c n`. -/
 theorem search_det (B : Books l Inv) (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none) :
     ∃ n t k, ((succ l I h)^[n] ⟨H,.seek,L⟩).phase = .stopped ∧
       (∀ m < n, ((succ l I h)^[m] ⟨H,.seek,L⟩).phase ≠ .stopped) ∧
-      ((Realizes l I ((succ l I h)^[n] ⟨H,.seek,L⟩).H t ∧ t.pc = LogHeads.missPC l) ∨
-        RootHit l I ((succ l I h)^[n] ⟨H,.seek,L⟩).H t) ∧
+      Outcome l I ((succ l I h)^[n] ⟨H,.seek,L⟩).H t ∧
       Inv ((succ l I h)^[n] ⟨H,.seek,L⟩).H ((succ l I h)^[n] ⟨H,.seek,L⟩).L ∧
       Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
-      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k
-        (trail l I h ⟨H,.seek,L⟩ n) ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k (trail l I h ⟨H,.seek,L⟩ n) ∧
       k + L.steps ≤ ((succ l I h)^[n] ⟨H,.seek,L⟩).L.steps := by
   obtain ⟨n,t,k,dn,mn,r,p,tr,b⟩ :=
     (detPhases (I := I) (h := h) (Offer := RootHit l I) B (fun _ _ x => x)).run ⟨H,.seek,L⟩ s
-      ⟨at0,inv,sh⟩
+      ⟨⟨at0,inv,sh⟩,fun e => by cases e⟩
   obtain ⟨o,iv⟩ := stopped_out dn r
   exact ⟨n,t,k,dn,mn,o,iv,p,by rw [← trail_eq B (fun _ _ x => x)]; exact tr,b⟩
 
 /-- Two realizations of one seek configuration: the same stopping index, end configuration and
-query list; separate end states, lengths and step bounds. -/
+query list, and the same end case (both Miss, or both root hits with the same pair); separate end
+states, lengths and step bounds. -/
 theorem search_pair (B : Books l Inv) {s₁ s₂ : MachineState} (at₁ : AtSeek l I H s₁)
     (at₂ : AtSeek l I H s₂) (inv : Inv H L) (sh : Shape l H none) :
-    ∃ n, ((succ l I h)^[n] ⟨H,.seek,L⟩).phase = .stopped ∧
-      (∃ t k, ((Realizes l I ((succ l I h)^[n] ⟨H,.seek,L⟩).H t ∧ t.pc = LogHeads.missPC l) ∨
-          RootHit l I ((succ l I h)^[n] ⟨H,.seek,L⟩).H t) ∧
-        Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s₁ t k ∧
-        TracePrefix h (SignerLog.Scan.TargetStages.stop l) s₁ t k
-          (trail l I h ⟨H,.seek,L⟩ n) ∧
-        k + L.steps ≤ ((succ l I h)^[n] ⟨H,.seek,L⟩).L.steps) ∧
-      (∃ t k, ((Realizes l I ((succ l I h)^[n] ⟨H,.seek,L⟩).H t ∧ t.pc = LogHeads.missPC l) ∨
-          RootHit l I ((succ l I h)^[n] ⟨H,.seek,L⟩).H t) ∧
-        Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s₂ t k ∧
-        TracePrefix h (SignerLog.Scan.TargetStages.stop l) s₂ t k
-          (trail l I h ⟨H,.seek,L⟩ n) ∧
-        k + L.steps ≤ ((succ l I h)^[n] ⟨H,.seek,L⟩).L.steps) := by
+    ∃ n t₁ k₁ t₂ k₂, ((succ l I h)^[n] ⟨H,.seek,L⟩).phase = .stopped ∧
+      Outcome l I ((succ l I h)^[n] ⟨H,.seek,L⟩).H t₁ ∧
+      Outcome l I ((succ l I h)^[n] ⟨H,.seek,L⟩).H t₂ ∧
+      ((t₁.pc = LogHeads.missPC l ∧ t₂.pc = LogHeads.missPC l) ∨
+        (RootHit l I ((succ l I h)^[n] ⟨H,.seek,L⟩).H t₁ ∧
+          RootHit l I ((succ l I h)^[n] ⟨H,.seek,L⟩).H t₂ ∧
+          t₁.getReg .x17 = t₂.getReg .x17 ∧ t₁.getReg .x18 = t₂.getReg .x18)) ∧
+      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s₁ t₁ k₁ ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s₁ t₁ k₁ (trail l I h ⟨H,.seek,L⟩ n) ∧
+      k₁ + L.steps ≤ ((succ l I h)^[n] ⟨H,.seek,L⟩).L.steps ∧
+      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s₂ t₂ k₂ ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s₂ t₂ k₂ (trail l I h ⟨H,.seek,L⟩ n) ∧
+      k₂ + L.steps ≤ ((succ l I h)^[n] ⟨H,.seek,L⟩).L.steps := by
   obtain ⟨n,dn,⟨t₁,k₁,r₁,p₁,tr₁,b₁⟩,⟨t₂,k₂,r₂,p₂,tr₂,b₂⟩⟩ :=
     (detPhases (I := I) (h := h) (Offer := RootHit l I) B (fun _ _ x => x)).pair ⟨H,.seek,L⟩
-      (s₁ := s₁) (s₂ := s₂) ⟨at₁,inv,sh⟩ ⟨at₂,inv,sh⟩
+      (s₁ := s₁) (s₂ := s₂) ⟨⟨at₁,inv,sh⟩,fun e => by cases e⟩ ⟨⟨at₂,inv,sh⟩,fun e => by cases e⟩
   rw [trail_eq B (fun _ _ x => x)] at tr₁ tr₂
-  exact ⟨n,dn,⟨t₁,k₁,(stopped_out dn r₁).1,p₁,tr₁,b₁⟩,⟨t₂,k₂,(stopped_out dn r₂).1,p₂,tr₂,b₂⟩⟩
+  have o₁ := (stopped_out dn r₁).1
+  have o₂ := (stopped_out dn r₂).1
+  exact ⟨n,t₁,k₁,t₂,k₂,dn,o₁,o₂,Outcome.sync o₁ o₂,p₁,tr₁,b₁,p₂,tr₂,b₂⟩
 
 end Alias29.U2752.LogHeap.Logical.Traverse
