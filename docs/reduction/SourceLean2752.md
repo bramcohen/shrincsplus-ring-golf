@@ -961,3 +961,32 @@ still sums all w. Neither the paired state transition nor its charges
 change.
 
 [SourceScans2752](../../src/SourceScans2752.lean) and [SourceScatter2752](../../src/SourceScatter2752.lean) now use this same three-argument callback in plan_eq and scatter_eq. The previous submissions have been superseded.
+
+### One binomial word for the last three prefix counts
+
+Fix the first dual scan outputs i,p. Let A=s.three,
+B=s.base.three−s.three and n=q−s.base.size. The next three indices
+u≤A, v≤B and z≤n affect the continuation only through t=u+v+z.
+Their combined polynomial is
+
+    P(X)=(1+4X)^A (1+2X)^B (d+rX)^n d^(q−n).
+
+Indeed its binomial expansion has weights choose(A,u)4^u,
+choose(B,v)2^v, choose(n,z)r^z d^(q−z) multiplied together at
+X^(u+v+z). Here n≤q and z≤n, so the exponent split holds even if
+d=0. There is no need for s.three≤s.base.three. Use A+B+n as the
+degree bound, without replacing A+B by s.base.three on bad states.
+
+Take b=log2(P(1))+1. Evaluate the four factors once at X=2^b.
+The digit at offset bt of width b is the coefficient by packed_digit.
+For an arbitrary continuation G sum digit(t) G(t) for t≤A+B+n.
+Expand the coefficient of the formal triple sum using coeff_C_mul
+and coeff_X_pow and commute the t sum inside. Only t=u+v+z remains,
+which lies in range. This recovers the old nested scans exactly.
+For the dense evaluation take G(t)=pairNat(...,i+t,i,p).
+For the sparse evaluation use a single branch on t with those
+digit weights and scatterPair(...,i+t,i,p), then apply branch_eq
+and scatterPair_eq. The old arithmetic argument is i+(u+v)+z,
+equal by associativity. The first dual scan is unchanged. The
+number of potential callback calls per i,p drops from
+(A+1)(B+1)(n+1) to A+B+n+1 before any zero skipping.
