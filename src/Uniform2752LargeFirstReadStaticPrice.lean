@@ -1,6 +1,6 @@
 import Uniform2752LargeFirstReadZeroCost
 import Uniform2752LargeFirstReadNearCost
-import Uniform2752LargeFirstReadRejected
+import Uniform2752LargeFirstReadRoom
 
 /-! The weighted sums below contain no enumeration of positions,
 label choices or tape bits. The inequalities are stated separately
@@ -24,7 +24,7 @@ def staticPrice (c : Change) (front : ℚ) (d : ℕ) (β : ℚ)
     (cost : ∀ M, p.History k t c → PriceList P k j r M) : Prop :=
   ∀ y, let M := p.historyMask k t (Event.path k r) c y
     p.shiftCost k q j t h (Event.path k r) c y = p.appliedCost k q j t h c M →
-    passing j t M → taggedPrice P k j K T D r M d β (cost M y) ≤
+    passing j t M → room q t → taggedPrice P k j K T D r M d β (cost M y) ≤
       front * ((p.terminalRate t : ℚ) / 2048)^h * (∏ z, p.netPrice k t c j z (M z)) *
         ∏ a, (1 / (p.volume k t r c y a : ℚ))
 
@@ -40,7 +40,9 @@ theorem normal_price
   intro y M ok
   by_cases test : passing j t M
   case neg => exact rejected P p k j t S K T δ D r M _ _ _ _ _ _ _ _ y test
-  refine ⟨zeroCost P p k j t S δ r M y fallback b,?_,bound y ok test⟩
+  by_cases fit : room q t
+  case neg => exact crowded P p k j t S K T δ D r M _ _ _ _ _ _ _ _ y p.initial.zero0 fit
+  refine ⟨zeroCost P p k j t S δ r M y fallback b,?_,bound y ok test fit⟩
   intro xs hx tag m hm a ha
   exact zero_bound P p k j t S δ r M y fallback b xs m a T early (en xs hx) tag hm ha adm
 
@@ -54,7 +56,9 @@ theorem exit_price (d : Fin 6) (exit : Bool)
   intro c y M ok
   by_cases test : passing j t M
   case neg => exact rejected P p k j t S K T δ D r M _ _ _ _ _ _ _ _ y test
-  refine ⟨nearCost P p k j t S δ r M d exit y fallback b,?_,bound y ok test⟩
+  by_cases fit : room q t
+  case neg => exact crowded P p k j t S K T δ D r M _ _ _ _ _ _ _ _ y (div_nonneg (p.initial.mass0 d) (by norm_num)) fit
+  refine ⟨nearCost P p k j t S δ r M d exit y fallback b,?_,bound y ok test fit⟩
   intro xs hx tag m hm a ha
   exact near_bound P p k j t S δ r M d exit y fallback b xs m a T early (en xs hx) tag hm ha adm
 
