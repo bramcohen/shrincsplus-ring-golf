@@ -169,3 +169,6 @@ and the symmetric honest output identifies this with the sign
 machine reply. Apply sign_step and trialNext at u. No clear
 hypothesis about a later portion of the trial enters this argument.
 The displayed panel witnesses remain required at the earlier sign.
+
+ReaderInstalledWriter2752 supplies trialWriterB at one sign. The
+corresponding whole-trial consumer is Trial.splitB in R9aPaymentReply2752.
