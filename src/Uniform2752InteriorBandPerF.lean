@@ -1,0 +1,59 @@
+import Uniform2752InteriorBandGrouped
+import Uniform2752InteriorBandReuse
+
+/-! Descriptor substitution for a complete slot. See InteriorSlotCost2752.md. -/
+namespace Uniform2752InteriorBandRates
+open Uniform2752InteriorBandTransport Uniform2752InteriorBandTransportCheck
+set_option autoImplicit false
+
+abbrev Descriptor := Nat → Uniform2752InteriorBandPrice.Grouped
+
+def descOf (I : Inputs) : Descriptor :=
+  fun c => Uniform2752InteriorBandPrice.group (I.tariffOf c)
+
+theorem descOf_eq (I : Inputs) (D : Descriptor)
+    (h : ∀ c, Uniform2752InteriorBandPrice.group (I.tariffOf c) = D c) :
+    D = descOf I := funext fun c => (h c).symm
+
+def perFT (K : Consts) (P : Uniform2752InteriorBandPrice.Consts) (I : Inputs) (D : Descriptor) (T : Tables) (sel : List (List Nat)) (t : Nat) :
+    List (List Nat × (Nat × Nat)) :=
+  let block := t / 4
+  if t = I.j then List.replicate 8 (zero10, (K.cost, K.unit))
+  else
+    (List.range 8).map fun flags =>
+      let stop := if t < I.j then t + 2 else min 46 (t + 10)
+      let v := (List.range (stop - t)).map fun i => siteT K I T sel (t + i) block flags false
+      if t < I.j then
+        let count := (v.filter (· ≠ 0)).length
+        let a := (if count = 2 then [K.alpha / 2, K.alpha / 2] else [0, if count = 0 then 0 else K.alpha]) ++
+          List.replicate 8 0
+        (a, (cdiv (vmax v * count * K.cost) K.unit, vmax v))
+      else if t ≤ 35 then
+        let x := v.getD 9 0 :: (List.range 7).map fun i => max (v.getD (8 - i) 0) (v.getD (9 - i) 0)
+        let y := ((v.take 2) ++ x).map (max K.u)
+        let r := Uniform2752InteriorBandPrice.priceF P (D (I.cover.getD t 0)) y
+        (r.1, (r.2, vmax v))
+      else
+        (zero10, (complete K.cost K.unit (44 - t) (vmax (v.drop 2)) + cdiv ((v.take 2).foldl (· + ·) 0 * K.cost) K.unit,
+          vmax v))
+
+theorem perFT_eq (K : Consts) (P : Uniform2752InteriorBandPrice.Consts) (I : Inputs)
+    (D : Descriptor) (T : Tables) (sel : List (List Nat)) (t : Nat) (hD : D = descOf I) :
+    perFT K P I D T sel t = perT K P I T sel t := by
+  rw [hD]
+  simp only [perFT,perT,descOf,Uniform2752InteriorBandPrice.price_grouped]
+
+def perF (K : Consts) (P : Uniform2752InteriorBandPrice.Consts) (I : Inputs)
+    (D : Descriptor) (sel : List (List Nat)) (t : Nat) :=
+  perFT K P I D (bandTables I sel) sel t
+
+theorem perF_eq (K : Consts) (P : Uniform2752InteriorBandPrice.Consts) (I : Inputs)
+    (D : Descriptor) (sel : List (List Nat)) (t : Nat)
+    (hn : I.tables false = FN) (hD : D = descOf I) :
+    perF K P I D sel t = per K P I (sel.take t) t := by
+  rw [perF,perFT_eq K P I D _ sel t hD,perT_eq K P I sel t hn]
+
+#print axioms descOf_eq
+#print axioms perFT_eq
+#print axioms perF_eq
+end Uniform2752InteriorBandRates
