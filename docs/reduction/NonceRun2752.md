@@ -261,3 +261,33 @@ its answer transfers back as well. This gives the Coupled argument
 to trialInputs. The QData layout, release via Grant and prior panel
 preparation are separate inputs. In particular Ordinary.gateAtKey
 copies Q and zavail from Ordinary without fixing them.
+
+## Active signs and the marker count
+
+At each marked place take the witness copy with Trial.First iStar p,
+Clear and the same retained projection. The chosen stop satisfies
+stop ≤ iStar. Let u < stop be a sign on the agreeing destination.
+Transfer its session to the witness by transferred. The witness agrees
+with its own service through stop, so this is a witness service sign
+at u. First makes it active. The earlier sign queryList exclusion and
+covered give the same installed signature byte for byte. To obtain
+activity at the destination, the only remaining mask condition is
+preservation of the kept status of that earlier signature. No condition
+is needed on the signature issued at iStar. For the other service inputs
+use the destination sign and issue number from reachedSign and
+reachedNumber. The grid has a common public limit, so stop fits on both
+copies.
+
+For an observation supplied by a fixed test on an isolated computation,
+use isolatedTests at the same PM fibre. Its before predicate reduces
+to the test of the old evaluation, and after to the test of the new
+evaluation, by eliminating the option equality. In particular these
+predicates cannot be chosen separately according to a stopping proof.
+
+For a usable copy, onBound now pays 119808 per marked place from the
+actual starCount and middleCount. Rewrite cardinalities via Marker.count
+and remove the True guard. For an unusable copy apply offBound to
+publicLaunch.real. Apply grid_slots and places_card to obtain hK with
+zero service charges off the usable set. The pointwise proof permits a
+different trial type at each copy and uses the actual w.N at that copy.
+Only OnDraw at usable copies is needed to relate this to the grid N.
