@@ -547,3 +547,6 @@ on a table containing the extra spare words.
 
 ReaderMeasurePartial2752 constructs the inverse of a partial
 injection and the completed injection on the enlarged array.
+
+ReaderMeasureRange2752 proves that the completed slot map
+is present precisely on the prescribed free set.
