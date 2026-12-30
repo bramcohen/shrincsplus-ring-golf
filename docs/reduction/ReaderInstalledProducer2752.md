@@ -1762,3 +1762,25 @@ with the selected menu and upper records is a separate obligation.
 
 ReaderInstalledPieces2752 transcribes the partial numerical conversion,
 including the check on all 36 sibling values. Queue verification pending.
+
+## 40. Forgetting the extra marks
+
+For the first seek use a single witness throughout. The strengthened trace
+supplies the ordinary row hypotheses of the receipt argument by projection.
+These are the four implications (all indices universally quantified).
+
+```lean
+ForwardLine h d j n s i t → Line h d j n s i t
+ForwardRowWay h d j s t → RowWay h d j s t
+ForwardDescentLog h d j s t → DescentLog h d j s t
+ForwardStored h p entry s t → StoredLog h p s t
+```
+
+Induct on the column list. Zero stays zero and a successor appends
+the column from §22 after erasing its extra data. Preserve both boundary
+states in the row turn, applying the first implication to the line
+between them. Induct on descent, keeping the identity case and composing
+each projected row with the projected tail. Finally drop the seed proof
+and reuse the same metadata, descent endpoints, last output and kept
+copy, projecting only the descent. All four maps preserve the endpoints,
+so the ordinary row proof can use the very same front as the marks.
