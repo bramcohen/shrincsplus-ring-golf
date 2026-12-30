@@ -1284,3 +1284,11 @@ tables from source. The eventual cost of reducing these answers
 in numeric consumers remains to be measured separately.
 
 [ShrinkTrim2752](../../src/ShrinkTrim2752.lean) gives the two-job chain, append law and agreement at every demanded input.
+
+Run `python3 -I -B docs/reduction/scripts/ShrinkTrim2752.py EXCLUDED TSV OUT`
+with a fresh destination. Two independent generations gave the same
+516 modules, 455 blocks and 61 trees, and SHA256SUMS hash
+`84ae1338461b70655554564f9af55267d5632ae0db74afeb25d509abdad1ff50`.
+For 1,357 pairs the 318,095,477 bytes become 1,424,315 bytes plus
+1,979 bytes for ShrinkTrim2752. The nine final consumers are outside
+this count. Generated proofs have not been run through those consumers.
