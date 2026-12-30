@@ -803,3 +803,57 @@ ReaderInstalledOrders2752 and ReaderInstalledPaid2752 transcribe §14
 through paidHit. The latter uses the actual paid scan with its bank and
 leaves only the physical retained-row comparison at that callback. Queue
 verification is pending.
+
+## 15. From retained records and orders to PriorEvidence
+
+Keep the table fixed as in R9aFields2752. The receipt at a selected
+callback supplies the following proof-only data.
+
+```lean
+def TraceHead (x : Paid) (s i : MachineState) : Prop :=
+  ∃ (d w u z a b t : MachineState) (y : ℕ) (r : Retained x d w z s i),
+    KeptHead r ∧ Front x d w y u z a b ∧ Launch x d w ∧ Held a b s t
+```
+
+The transport goal is `∀ x s i, ReturnedOffer x s i → TraceHead x s i`.
+At the hit of Front.offerPairReceipt the induction has Held, Roots, the
+left OfferReads, Done, and the success register. Thread nextReady from
+RingCut.facts through the search, unchanged on every resume. With this
+one extra argument Front.keptHead constructs r and its head. Package them
+with the same Front and Launch in the successful selection predicate.
+All the prefix and budget lemmas transport that predicate intact. No
+choice of ticket or subsequent execution enters the induction.
+
+For fixed w, m and rows require the following comparison at a retained
+physical callback, with q = (x.r,x.a.toFin).
+
+```lean
+∀ (x : Paid), x.sk = w.sk → x.m = m → x.h = w.h → w.kept x.p →
+  ∀ d v u z a b s t i y (r : Retained x d v z s i),
+    ReturnedOffer x s i → Arrived x.entry x.h i →
+    KeptHead r → Front x d v y u z a b → Launch x d v → Held a b s t →
+    ∃ row, rows q = some row ∧
+      row.Sources q (profileIndex r.a) r.reads r.o ∧ SavedLink row x.h s
+```
+
+These are exactly the projection and common-trace obligations on the
+numeric ticket table. They make no assertion about terminal memory or
+returned bytes. Apply paidHit to each terminal T. Decompose its offer by
+the transport goal, apply the comparison and rewrite the ticket. Together
+with Paid.rootWords and the arrivals this is Visit by construction, giving
+OutputRows. For a matched signer at the actual top pair, use OrderAt to
+get the live witnesses. Obtain the boot tree via topAgreement and apply
+Match.install and the previous OutputRows argument. This proves Evidence.
+In particular
+
+```lean
+(∀ x s i, ReturnedOffer x s i → TraceHead x s i) →
+  PhysicalPrior rows Q sites back inside →
+  PriorEvidence rows Q sites back inside
+```
+
+under the domain, scan and message hypotheses of §13. PhysicalPrior has
+the same active prefix quantification, requiring just OrderAt on kept
+places and the above comparison at the actual sign message. Use runMatch
+on that usable column and apply the Evidence result. Neither the row
+nor its support is selected by looking at successful executions.
