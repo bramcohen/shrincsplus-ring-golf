@@ -22,27 +22,34 @@ variable {l : Tree} {s t : MachineState} {h : Hash} {p : Place}
 def offerFrame (s t : MachineState) : Prop :=
   ∀ q, Away q → q ≠ 0x2008 → t.getMem q = s.getMem q
 
-private theorem frameWord (fr : offerFrame s t) (q : Word)
-    (range : q.toNat < 0x18f8 ∨ (0x1900 ≤ q.toNat ∧ q.toNat < 0x1928) ∨
+def ownerRegion (q : Word) : Prop :=
+  q.toNat < 0x18f8 ∨ (0x1900 ≤ q.toNat ∧ q.toNat < 0x1928) ∨
       (0x10000 ≤ q.toNat ∧ q.toNat < 0x40000) ∨
-      (0x48000 ≤ q.toNat ∧ q.toNat < 0x80000) ∨ 0x800000 ≤ q.toNat) :
-    t.getMem q = s.getMem q := by
+      (0x48000 ≤ q.toNat ∧ q.toNat < 0x80000) ∨ 0x800000 ≤ q.toNat
+
+def regionFrame (s t : MachineState) : Prop :=
+  ∀ q, ownerRegion q → t.getMem q = s.getMem q
+
+theorem offerFrame.region (fr : offerFrame s t) : regionFrame s t := by
+  intro q range
+  unfold ownerRegion at range
   refine fr q ⟨by unfold Outside; omega,by omega,by omega,?_⟩ ?_ <;>
     rintro rfl <;> exact absurd range (by decide)
 
 theorem offerFrame.low (fr : offerFrame s t) : Attached.Route.OwnerInputs s t :=
-  fun q hq => frameWord fr q (by omega)
+  fun q hq => fr.region q (by unfold ownerRegion; omega)
 
 theorem offerFrame.high (fr : offerFrame s t) : highFrame s t :=
-  fun q hq => frameWord fr q (by omega)
+  fun q hq => fr.region q (by unfold ownerRegion; omega)
 
 theorem offerFrame.counts (fr : offerFrame s t) : countFrame s t :=
-  fun q hq => frameWord fr q (by have := hq.bounds; omega)
+  fun q hq => fr.region q (by unfold ownerRegion; have := hq.bounds; omega)
 
-theorem offerFrame.lower (fr : offerFrame s t) : LowerFrame s t := by
+theorem regionFrame.lower (fr : regionFrame s t) : LowerFrame s t := by
   apply LowerFrame.of_full
   intro q hq
-  apply frameWord fr
+  apply fr
+  unfold ownerRegion
   rcases hq with (low|high)|bitmap|extra|counter|fields
   · simp only [List.mem_cons,List.not_mem_nil,or_false] at low
     rcases low with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide
@@ -63,6 +70,8 @@ theorem offerFrame.lower (fr : offerFrame s t) : LowerFrame s t := by
     · omega
     · omega
     · decide
+
+theorem offerFrame.lower (fr : offerFrame s t) : LowerFrame s t := fr.region.lower
 
 theorem dryRefused (h : Hash) (pc : s.pc = l.pc 22)
     (four : s.getReg .x10 = 4) (ra : s.getMem 0x100000 = l.link) :
@@ -110,6 +119,8 @@ theorem Ready.goodTotal (ready : Ready l s) (loc : OfferAt p s) (h : Hash) :
   intro q away _
   exact (show t.getMem q = v.getMem q by rw [MachineState.getMem,mem]; rfl).trans (r.frame q away)
 
+#print axioms offerFrame.region
+#print axioms regionFrame.lower
 #print axioms offerFrame.low
 #print axioms offerFrame.high
 #print axioms offerFrame.counts
