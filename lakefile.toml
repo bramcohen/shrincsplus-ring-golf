@@ -3377,6 +3377,7 @@ globs = [
   "HT3WalkOccupiedOfNodes",
   "HT3WalkRecordsOfNodes",
   "HT3WalkSlotSourceLabel",
+  "HT3WalkSourceRightSlot",
   "HT3Workspace2752",
   "HT3WorkspaceFirst",
   "HT3WorkspaceFrame",
