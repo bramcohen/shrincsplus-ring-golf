@@ -1,6 +1,7 @@
 import SignLogHT3JoinRead2752
 import SignLogHT3JoinMatch2752
 import SignLogHT3JoinDispatch2752
+import SignLogHT3JoinOk2752
 
 /-!
 The join-phase invariant (docs/reduction/SignLogHT3WalkReturnPlan2752.md, "Join phase design").
@@ -17,11 +18,6 @@ namespace Alias29.U2752.SignerLog.HT3Walk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-
-/-- The saved-cursor facts of a join. -/
-def CurOk (r : MachineState) (c st : Nat → Nat) (cur : Nat → Word) (j : Nat) : Prop :=
-  cur j ≠ 0 → st j < stepCap j ∧ ∃ i, 1 ≤ i ∧ i ≤ owed (st j) ∧ i ≤ c (otherChild j (st j)) ∧
-    (cur j).toNat = listStart r (otherChild j (st j)) + 32 * i
 
 /-- The registers the join phase keeps: `kept` without x28, which the combine uses. -/
 def jkept : List Reg := [.x2, .x3, .x5, .x6, .x10, .x11, .x12, .x27]
@@ -47,8 +43,9 @@ structure JAt (b : Word) (r : MachineState) (M : Nat → Nat) (pcv : Word) (f : 
   start : ∀ j, 1 ≤ j → j < 824 → listStart q j = listStart r j
   free : ¬ Written q 0xb2000
   link : q.getMem 0xb2000 = r.getMem 0xb2000
-  stepOk : ∀ j, 1 ≤ j → j ≤ f → st j ≤ stepCap j
-  curOk : ∀ j, 1 ≤ j → j ≤ f → CurOk r c st cur j
+  stepOk : ∀ j, 2 ≤ j → j ≤ f → st j ≤ stepCap j
+  curOk : ∀ j, 2 ≤ j → j ≤ f → CurOk r c st cur j
+  low : ∀ j, 2 ≤ j → j < f → LowOk st cur j
 
 variable {b : Word} {r q s t : MachineState} {M : Nat → Nat} {pcv pcv' : Word} {f : Nat}
 variable {c st c' st' : Nat → Nat} {cur cur' : Nat → Word}
@@ -66,13 +63,16 @@ theorem JAt.move (h : JAt b r M pcv f c st cur q s) (pc : t.pc = pcv')
     (heap : HeapUpTo f q t c' st' cur') (keep : LazyKeep q s t f)
     (regs : ∀ i, i ∈ jkept → t.getReg i = s.getReg i) (x7 : t.getReg .x7 = s.getReg .x7)
     (ptr : t.getReg .x4 = frame f) (same : ∀ j, f < j → c' j = c j)
-    (stepOk : ∀ j, 1 ≤ j → j ≤ f → st' j ≤ stepCap j)
-    (curOk : ∀ j, 1 ≤ j → j ≤ f → CurOk r c' st' cur' j) :
+    (stepOk : ∀ j, 2 ≤ j → j ≤ f → st' j ≤ stepCap j)
+    (curOk : ∀ j, 2 ≤ j → j ≤ f → CurOk r c' st' cur' j)
+    (stOff : ∀ j, j ≠ f → st' j = st j) (curOff : ∀ j, j ≠ f → cur' j = cur j) :
     JAt b r M pcv' f c' st' cur' q t :=
   ⟨pc, x7.trans h.mode, ptr, h.lo, h.hi, heap, h.shape, h.apart, h.top, h.above,
     h.mem.move keep h.shape h.apart h.top h.lo (by have := h.hi; omega) same,
     fun i hi => (regs i hi).trans (h.regs i hi), h.rootReg, h.ports, h.start, h.free, h.link,
-    stepOk, curOk⟩
+    stepOk, curOk, fun j a b' => by
+      have l := h.low j a b'; unfold LowOk at l ⊢
+      rw [stOff j (by omega), curOff j (by omega)]; exact l⟩
 
 /-- `CurOk` after a change at `f` only. -/
 theorem curOk_other {j : Nat} (h : CurOk r c st cur j) (hj : j < f)

@@ -1,4 +1,4 @@
-import SignLogHT3WalkRun2752
+import SignLogHT3JoinOk2752
 import TopReturn2752
 
 /-!
@@ -66,7 +66,7 @@ structure RootOffer (b rb ra : Word) (r : MachineState) (M : Nat → Nat) (c st 
   fitsLeft : TopCall.Fits (v.getReg .x17)
   fitsRight : TopCall.Fits (v.getReg .x18)
   records : Records v
-  heap : ∃ cur, Heap r v c st cur
+  heap : ∃ cur, Heap r v c st cur ∧ JoinsOk r c st cur
   regs : ∀ i ∈ kept, v.getReg i = r.getReg i
 
 theorem Exit.root_offer (seekCode : CodeAt im b TopSeek.code)
@@ -166,7 +166,8 @@ theorem Exit.root_offer (seekCode : CodeAt im b TopSeek.code)
   have p2 : TopCall.Fits (v.getReg .x18) := by rw [g]; exact f2
   have kr : ∀ i ∈ kept, v.getReg i = r.getReg i := fun i hi => by
     rw [g, tr i (kept_safe hi), keep.regs i (kept_safe hi)]; exact inv.regs i hi
-  exact ⟨v, run.trans br, ⟨hb, m7, m26, sv, l2, l3, p1, p2, rt.congr vm, ⟨_, ht.congr vm⟩, kr⟩⟩
+  exact ⟨v, run.trans br, ⟨hb, m7, m26, sv, l2, l3, p1, p2, rt.congr vm,
+    ⟨_, ht.congr vm, (inv.joinsOk (fun k' e => by cases e; exact root)).root _⟩, kr⟩⟩
 
 theorem RootOffer.selected (ret : TopCall.Code im rb) {v : MachineState}
     (h : RootOffer b rb ra r M c st u v) (flag : u.getReg .x26 = 0) :

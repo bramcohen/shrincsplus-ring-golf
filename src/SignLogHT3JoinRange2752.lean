@@ -109,6 +109,7 @@ theorem JAt.range (code : CodeAt im b TopSeek.code)
           (by rw [vregs .x7 (by decide) (by decide), keepT.regs .x7 (by decide),
             keep.regs .x7 (by decide)])
           vptr (fun j hj => Function.update_of_ne (by omega) _ _) h.stepOk (fun j a b' => ?_)
+          (fun _ _ => rfl) (fun j e => Function.update_of_ne e _ _)
         by_cases e : j = f
         · rw [e]
           intro _

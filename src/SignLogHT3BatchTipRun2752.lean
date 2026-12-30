@@ -40,33 +40,37 @@ theorem Snap.tips (seek : CodeAt im b TopSeek.code)
     (batch : CodeAt im (TopSeek.loc b 159) TopBatch.code) (hash : Hash)
     (post : MachineState → Prop) (B K : Nat) (c₀ : Nat → Nat)
     (cont : ∀ c q u, Snap b r M 411 c st cur q u → (∀ j, j < 412 → c j = c₀ j) →
-      FixedSegment im hash post u B K) :
+      (∀ j, 411 < j → j < 824 → c j = cap j) → FixedSegment im hash post u B K) :
     ∀ f c q s, Snap b r M f c st cur q s → (∀ j, j < 412 → c j = c₀ j) →
+      (∀ j, f < j → j < 824 → c j = cap j) →
       FixedSegment im hash post s (tipBlocks f c + B) (tipPrice f c + K) := by
   intro f
   induction f with
   | zero => intro c q s h; exact absurd h.lo (by omega)
   | succ f ihf =>
-    intro c q s h hc
+    intro c q s h hc hfull
     by_cases base : f + 1 = 411
     · have h' := h; rw [base] at h'
       unfold tipBlocks tipPrice; rw [base, tipSet_411, tipSet_411]
-      simpa using cont c q s h' hc
+      simpa using cont c q s h' hc (fun j a b' => hfull j (by omega) b')
     have lo : 412 ≤ f + 1 := by have := h.lo; omega
     have mem : f + 1 ∈ tipSet (f+1) := by unfold tipSet; exact Finset.mem_Ico.mpr ⟨lo, by omega⟩
     suffices key : ∀ d c q s, cap (f+1) - c (f+1) = d → Snap b r M (f+1) c st cur q s →
-        (∀ j, j < 412 → c j = c₀ j) →
+        (∀ j, j < 412 → c j = c₀ j) → (∀ j, f + 1 < j → j < 824 → c j = cap j) →
         FixedSegment im hash post s (tipBlocks (f+1) c + B) (tipPrice (f+1) c + K) from
-      key _ c q s rfl h hc
+      key _ c q s rfl h hc hfull
     intro d
     induction d with
     | zero =>
-      intro c q s hd h hc
+      intro c q s hd h hc hfull
       have full : c (f+1) = cap (f+1) := by
         have := h.heap.bound (f+1) (by omega) h.hi; omega
       obtain ⟨u, n, run, hn, h'⟩ := h.finish seek batch lo full
       rw [Nat.add_sub_cancel] at h'
-      have tail := ihf c u u h' hc
+      have tail := ihf c u u h' hc (fun j a b' => by
+        by_cases e : j = f + 1
+        · rw [e]; exact full
+        · exact hfull j (by omega) b')
       have e1 := tipSet_succ lo (fun j => cap j - c j)
       have e2 := tipSet_succ lo (fun j => recLeft (cap j) (c j) + 90)
       have c5 : cap (f+1) = 5 := cap_tip lo
@@ -74,11 +78,12 @@ theorem Snap.tips (seek : CodeAt im b TopSeek.code)
       rw [e1, e2]
       exact (FixedSegment.steps run tail).weaken (by omega) (by omega)
     | succ d ihd =>
-      intro c q s hd h hc
+      intro c q s hd h hc hfull
       have room : c (f+1) < cap (f+1) := by omega
       obtain ⟨v, o, seg, ho, h'⟩ := h.insert seek tips twins lo room hash
       have tail := ihd _ q v (by rw [Function.update_self]; omega) h'
         (fun j hj => by rw [Function.update_of_ne (by omega)]; exact hc j hj)
+        (fun j a b' => by rw [Function.update_of_ne (by omega)]; exact hfull j a b')
       have e1 := sum_update' (tipSet (f+1)) (fun i x => cap i - x) c mem (c (f+1) + 1)
       have e2 := sum_update' (tipSet (f+1)) (fun i x => recLeft (cap i) x + 90) c mem (c (f+1) + 1)
       have r1 : recLeft (cap (f+1)) (c (f+1)) = recLeft (cap (f+1)) (c (f+1) + 1) + recCost (c (f+1)) := by

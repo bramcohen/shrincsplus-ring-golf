@@ -58,7 +58,7 @@ theorem JAt.frame (code : CodeAt im b TopSeek.code)
     (twins : CodeAt im (TopSeek.loc b 65 + 308) TopTwins.code)
     (comb : HT3.Matched.Blocks im rb) (hloc : TopSeek.loc b 159 = TopCombine.loc rb 300)
     (h : JAt b r M b f c st cur q s) (f3 : 3 ≤ f) (hash : Hash) :
-    ∃ t c' st' cur' q' B O, FixedSegment im hash (Eq t) s B O ∧ B ≤ 2 * cap f ∧
+    ∃ t c' st' cur' q' B O, FixedSegment im hash (Eq t) s B O ∧ B + c f ≤ 2 * cap f ∧
       O ≤ jPot r f c st cur + 25 + combinePrice f ∧
       JAt b r M b (f-1) c' st' cur' q' t ∧
       ∀ j, j ≠ f → c' j = c j ∧ st' j = st j ∧ cur' j = cur j := by
@@ -73,7 +73,17 @@ theorem JAt.frame (code : CodeAt im b TopSeek.code)
 def downPrice (r : MachineState) (f : Nat) (c st : Nat → Nat) (cur : Nat → Word) : Nat :=
   (∑ j ∈ Finset.Ico 6 (f+1), (jPot r j c st cur + 25 + combinePrice j)) + (jPot r 5 c st cur + 25)
 
-def downBlocks (f : Nat) : Nat := (∑ j ∈ Finset.Ico 6 (f+1), 2 * cap j) + cap 5
+def downBlocks (f : Nat) (c : Nat → Nat) : Nat :=
+  (∑ j ∈ Finset.Ico 6 (f+1), (2 * cap j - c j)) + (cap 5 - c 5)
+
+theorem downBlocks_congr {f : Nat} {c c' : Nat → Nat} (same : ∀ j, j ≤ f → c' j = c j) (h5 : 5 ≤ f) :
+    downBlocks f c' = downBlocks f c := by
+  unfold downBlocks
+  rw [same 5 (by omega)]
+  · congr 1
+    refine Finset.sum_congr rfl fun j hj => ?_
+    have := (Finset.mem_Ico.mp hj).2
+    rw [same j (by omega)]
 
 theorem downPrice_congr {f : Nat} {c st c' st' : Nat → Nat} {cur cur' : Nat → Word}
     (same : ∀ j, j ≠ f → c' j = c j ∧ st' j = st j ∧ cur' j = cur j) (h5 : 5 < f) :
@@ -96,7 +106,7 @@ theorem JAt.down (code : CodeAt im b TopSeek.code)
     (hash : Hash) :
     ∀ d f (c st : Nat → Nat) (cur : Nat → Word) (q s : MachineState), f = 5 + d →
       JAt b r M b f c st cur q s →
-      ∃ t c' st' cur' q' B O, FixedSegment im hash (Eq t) s B O ∧ B ≤ downBlocks f ∧
+      ∃ t c' st' cur' q' B O, FixedSegment im hash (Eq t) s B O ∧ B ≤ downBlocks f c ∧
         O ≤ downPrice r f c st cur ∧ JAt b r M (TopSeek.loc b 159) 5 c' st' cur' q' t ∧
         (c' 5 = cap 5 ∨ (cur' 5 = 0 ∧ c' 10 + c' 11 ≤ st' 5)) := by
   intro d
@@ -124,14 +134,15 @@ theorem JAt.down (code : CodeAt im b TopSeek.code)
       rw [show f + 1 = (f - 1 + 1) + 1 by omega, Finset.sum_Ico_succ_top (by omega)]
       rw [show f - 1 + 1 = f by omega]
       ring
-    have sb : downBlocks f = downBlocks (f-1) + 2 * cap f := by
+    have bc := downBlocks_congr (f := f-1) (c := c) (c' := c') (fun j hj => (same j (by omega)).1) (by omega)
+    have sb : downBlocks f c = downBlocks (f-1) c + (2 * cap f - c f) := by
       unfold downBlocks
       rw [show f + 1 = (f - 1 + 1) + 1 by omega, Finset.sum_Ico_succ_top (by omega)]
       rw [show f - 1 + 1 = f by omega]
       ring
     refine ⟨t, c'', st'', cur'', q'', B₁ + B₂, O₁ + O₂, seg₁.bind (fun v e => e ▸ seg₂), ?_, ?_,
       ht, fin⟩
-    · rw [sb]; omega
+    · rw [sb, ← bc]; omega
     · rw [sp, ← pc]; omega
 
 #print axioms JAt.combine

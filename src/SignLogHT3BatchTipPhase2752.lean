@@ -93,10 +93,10 @@ theorem Snap.insert (seek : CodeAt im b TopSeek.code)
     have tj := h.top j (by omega) hj
     have aj := h.shape.listAlign j (by omega) hj
     have jN := frame_nat (j := j) (by omega)
-    rcases hx with rfl | rfl | ⟨x1, x2⟩
+    rcases hx with rfl | rfl | ⟨i, hi, rfl⟩
     · exact frameRead j hj 44 (by decide) (by decide)
     · exact frameRead j hj 52 (by decide) (by decide)
-    · unfold outStart at x1 x2
+    · unfold outStart
       apply rd _ (by omega) (by omega) (by omega) (.inr (by omega))
   · obtain ⟨a1, a2, a3, a4, a5⟩ := h.ports
     exact ⟨(vregs .x5 (by decide)).trans a1, (vregs .x10 (by decide)).trans a2,

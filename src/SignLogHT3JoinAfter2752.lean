@@ -275,7 +275,8 @@ theorem JAt.after (h : JAt b r M (TopSeek.loc b 159) f c st cur q s) (f3 : 3 ≤
   refine ⟨?_, ?_, ?_, by omega, by omega, heap, shape, fun j k a b' c' => ?_, fun j a b' => ?_,
     fun j a b' => ?_, mem, fun i hi => (bt.regs i ((kept_batch i hi))).trans (h.regs i hi),
     h.rootReg, h.ports, fun j a b' => (ls j a b').trans (h.start j a b'), freeT, linkT,
-    fun j a b' => h.stepOk j a (by omega), fun j a b' => h.curOk j a (by omega)⟩
+    fun j a b' => h.stepOk j a (by omega), fun j a b' => h.curOk j a (by omega),
+    fun j a b' => h.low j a (by omega)⟩
   · rw [bt.pc, if_neg nr, seekEq]
   · rw [bt.mode, if_neg nr]
   · rw [bt.cursor, wf]

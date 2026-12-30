@@ -37,7 +37,7 @@ theorem JAt.kept_move (h : JAt b r M pcv f c st cur q s) (keep : Kept s u) (pc :
     (ptr : u.getReg .x4 = frame f) : JAt b r M pcv' f c st cur q u :=
   h.move pc (h.heap.congr keep.mem) (LazyKeep.of_mem keep.mem)
     (fun i hi => keep.regs i (kept_safe (jkept_kept i hi))) (keep.regs .x7 (by decide)) ptr (fun _ _ => rfl)
-    h.stepOk h.curOk
+    h.stepOk h.curOk (fun _ _ => rfl) (fun _ _ => rfl)
 
 /-- The frame words of `f` at the seek. -/
 structure FrameWords (q s : MachineState) (f : Nat) (c st : Nat → Nat) (cur : Nat → Word) : Prop where
@@ -158,7 +158,8 @@ theorem JAt.advance (code : CodeAt im b TopSeek.code) (h : JAt b r M b f c st cu
   have keepT : LazyKeep q s t f := fun a _ h24 _ _ => by
     rw [w.keep a (by rw [sa]; exact h24)]; simp only [MachineState.getMem, keep.mem]
   refine ⟨t, run, h.move tpc ht keepT (fun i hi => ?_) ?_ (by rw [w.frame, x4]) (fun _ _ => rfl)
-    (fun j a b' => ?_) (fun j a b' => ?_)⟩
+    (fun j a b' => ?_) (fun j a b' => ?_) (fun j e => Function.update_of_ne e _ _)
+    (fun j e => Function.update_of_ne e _ _)⟩
   · rw [w.regs i (kept_safe (jkept_kept i hi)), keep.regs i (kept_safe (jkept_kept i hi))]
   · rw [w.regs .x7 (by decide), keep.regs .x7 (by decide)]
   · by_cases e : j = f
