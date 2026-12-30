@@ -425,3 +425,45 @@ and ready lemmas, with PathWire.total, to package SelectedReturn.
 This proof does not imply Typed, which still requires the actual
 earlier sibling witnesses and the range checks on the successful
 execution.
+
+## Metering the physical owner tip
+
+Retain the existing good path of length n and attach Charge with
+b blocks and n+d ordinary cycles. Compose by adding all three
+indices and reassociating the ordinary sum. A pure Steps segment
+of length n and cost c uses b=0 and d=c−n since Steps.le_cycles.
+Weaken either upper bound as needed. For a chain Path with exactly
+one request, strengthen Chain.single by retaining the request's
+one-block equation and c = c_before + c_after. The induction
+adds ordinary costs on the zero-block side. Chain.sameCall then
+identifies the prepared site. Transfer the two Steps runs with
+Walk.ownerSteps, preserving their costs, and use the installed
+ECALL in FixedSegment.hash between them. Its stopped prefix is
+the very same good path, with n ≤ 1+c.
+
+This gives chain start (44,1,2) and unary (25,1,2), in the order
+(length,blocks,excess). Check and exit have zero excess. Induct
+on remaining degree iterations n: tail has (steps d n,n,2*n)
+by mark_price, hence a full chain (243,8,16). A quarter test is
+(11,0,3) from 1/1, 8/11, 2/2. Its cold arm adds (15,0,0) and
+one chain. Thus each quarter uses at most 8 blocks and 19 excess.
+Two quarters plus half init (9,0,0), join (11,0,0) and one chain
+give 24 blocks and 54 excess. The hot branch uses neither.
+Side test (12,0,3) and advance (4,0,0) bring one side to 24
+blocks and 57 excess. Setup (29,0,0), both sides and the root
+(23/23, one single-block call, 26/29) give 49 blocks and 116
+excess. The final tip resume has no excess. All original cache
+inclusions and length inequalities are unchanged.
+
+On identical starting states the two good prefixes of common
+length have identical endpoints by evaluating both Prefix
+equations at k=0 and projecting the state. Thus the updated Book,
+Extended and OwnerWalk are diagonal. Obtain OfferAt at installation
+from the two ring coordinates and transport through Held. Apply
+tipTest once (six ordinary), then the metered Book.tipRun. The
+original rankTip covers length including the six tests. heapDebit
+gives 51 blocks and 1989 auxiliary cycles, enough for 49 and 116.
+The returned parent is fresh by the same spine pop and update as
+tipReturn. Thus this checkpoint decreases strictly. Combined with
+fromTip and onSelected this gives LocalTurns on every installed
+Ring without a Front or any second run assumption.
