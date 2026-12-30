@@ -1,57 +1,63 @@
-import SignLogOwnerPhysical2752
-import SignLogOwnerReferenceCarry2752
-import SignLogS11Owner2752
+import SignLogOwnerHeads2752
+import SignLogCode2752
 
-/-! See SignLogOwnerRows2752.md. -/
-noncomputable section
-namespace Alias29.U2752.InstalledRows
-open scoped Classical
+/-! Revised row constants for the three owner heights in the capped signer.
+See SignLogRingComparison2752.md. -/
+namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
 set_option autoImplicit false
-set_option maxRecDepth 22000
-set_option maxHeartbeats 2400000
+set_option maxRecDepth 24000
+set_option maxHeartbeats 2600000
 
-open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64
-open Alias29.Contest (extend)
-open Alias29.U2752.Signer.Scan.Stores.Owner (Height)
-open Alias29.U2752.Signer.Scan.Attached.Route (height)
-open Alias29.U2752.SignerLog.Scan.TargetStages (S LaunchSupply)
-open Uniform2752.GiveUp.LogRows (header drawSplit)
-open Uniform2752.GiveUp.LogRows.Orders.OwnerModel (Inputs number Atom ReadsAtoms)
-open Uniform2752.GiveUp.LogRows.Orders.OwnerModel.OwnerLayer (fixedPorts)
-open Uniform2752.CountScreen (newCT)
+def caps (h : Height) : List Nat := [0,12250,2640,1250] ++ (capacity h).drop 4
 
-theorem physicalNumber (H : Height) (L : Inputs)
-    (hw : H.count = 16 ∨ H.count = 32 ∨ H.count = 64) :
-    number hw L = fixedPorts L H := by
-  cases H <;> rfl
+def rows (h : Height) : List Row :=
+  match h.rows with
+  | a::b::c::d::rest =>
+      a :: ⟨b.setup.take 1 ++ [0x00060837,0xb4080813,0x0000c8b7,0xf6888893] ++
+        b.setup.drop 5,false⟩ ::
+      ⟨c.setup.take 1 ++ [0x00015837,0xa0080813,0x000038b7,0x94088893] ++
+        c.setup.drop 5,false⟩ ::
+      ⟨d.setup.take 1 ++ [0x0000a837,0xc4080813,0x000018b7,0x38888893] ++
+        d.setup.drop 5,false⟩ :: rest
+  | _ => []
 
-theorem physicalOwners (sk : SecretKey) (m : Message) : OwnerRows sk m := by
-  intro D _ one u pair top sa a p pick reach
-  have paths : LaunchSupply sk m := .of_returned fun g y pairEq =>
-    (LogCap.BootProof.topAgreement sk m g y pairEq).returned
-  obtain ⟨tree,ret⟩ := (LogCap.BootProof.topAgreement sk m _ _ top).returned
-  let c : Fin (newCT 0) := ⟨((S sk m sa a).r1 (extend D ∅ u) p).2.2,
-    SignerLog.Scan.TargetStages.Carry.ownerReferenceBound paths top reach⟩
-  obtain ⟨L,prepare⟩ :=
-    SignerLog.Scan.TargetStages.Isolated.actualReady ret top pick sa c
-  have width : (height p).count = 16 ∨ (height p).count = 32 ∨ (height p).count = 64 := by
-    cases height p <;> decide
-  let hdr := header (p := p) (i := 0) (fun _ => one _ rfl)
-  refine ⟨(height p).count,width,L,c,?_⟩
-  rw [physicalNumber (height p) L width]
-  refine fun v good ok => ?_
-  let z := ((drawSplit hdr.draw).equiv v).1
-  let f := mask p (raw (i := 0) (p := p) u v)
-  have read : ReadsAtoms p f (z ∘ Atom.cell hdr one) := cell_read hdr one u v
-  have ready := prepare f (Signer.Scan.RingRows.Twin.installedOutside (p := p) u v)
-    (Atom.cell hdr one) z read good ok
-  have start := (ret.initialIssue top).2.1
-  have launchEq := (SignerLog.Scan.TargetStages.Carry.launch_eq
-    (i := 0) (p := p) sk m u v).trans start.launch_eq.1
-  rw [← launchEq] at ready
-  exact ready
+def prologue : Code := setup.take 3 ++ [0x00119437,0xc3040413] ++ setup.drop 5
 
-#print axioms physicalNumber
-#print axioms physicalOwners
-end Alias29.U2752.InstalledRows
-end
+def call : Height → BitVec 32
+  | .four => 0xc60fc0ef
+  | .five => 0xc7dfb0ef
+  | .six => 0xc18fb0ef
+
+def finish (h : Height) : Code := h.finish.take 2 ++ [call h] ++ h.finish.drop 3
+
+def strip (h : Height) : Code := prologue ++ (rowsCode (rows h) 1 ++ finish h)
+
+theorem image_at (h : Height) : CodeAt SignerLog.image h.entry (strip h) := by
+  cases h <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
+
+theorem heads_at : CodeAt SignerLog.image 0x3be8 LogHeads.code :=
+  CodeAt.of_take (by decide) (by decide) (by decide) rfl
+
+theorem valid (h : Height) : rowsValid (rows h) 1 := by
+  cases h <;> repeat' first | refine And.intro (by decide) ⟨⟨⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩,?_⟩ | exact True.intro
+
+theorem layout (h : Height) : Schedule (rows h) (caps h) 1 := by
+  cases h <;> repeat' first | refine And.intro rfl ⟨rfl,rfl,?_⟩ | exact True.intro
+
+theorem fields (h : Height) : SetupFields (rows h) (moduli h) := by
+  cases h <;> repeat' first | refine And.intro (And.intro rfl ?_) ?_ | exact True.intro
+  all_goals intro e; first | rfl | contradiction
+
+theorem unchanged_cost (h : Height) : rowsCost (rows h) 1 = rowsCost h.rows 1 := by
+  cases h <;> rfl
+
+#print axioms image_at
+#print axioms heads_at
+#print axioms valid
+#print axioms layout
+#print axioms fields
+#print axioms unchanged_cost
+end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

@@ -1,4 +1,4 @@
-import SignLogOwnerRows2752
+import SignLogOwnerPhysicalRows2752
 
 /-! See SignLogOwnerRows2752.md. -/
 noncomputable section
