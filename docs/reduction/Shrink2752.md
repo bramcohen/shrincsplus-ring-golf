@@ -2159,3 +2159,5 @@ the old literal. The same proof save_eq therefore checks for every
 step, including transposed cuts. The two pilots are Early0 and Late1.
 
 Pilots Early0 and Late1 agree at all 88 prefix comparisons using integer arithmetic. The original public statements are unchanged. The modules occupy 25,140 bytes in place of 137,491. All 32 theorem reports pending.
+
+All 252 section answers, 232 prefix sums and 28 step literals were read in order. Every prefix matched the sum of sections and all step values matched the named late theorems. Full tree twice identical, manifest SHA256 `84cdff85725cdf383c83a1f059930173894dffe930f3115bc193d2684a03464b` in order Early0 Late1 Late0 Late2 Late3 Saved. Change Stripe to Totals in the LateN, Saved and Early0 imports only, including internal imports. Probes retain their old dependencies for isolation. All six save 255,670 of 324,593 bytes. Eighty further reports pending.
