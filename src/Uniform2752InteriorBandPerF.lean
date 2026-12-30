@@ -1,3 +1,4 @@
+import Uniform2752InteriorBandTenSite
 import Uniform2752InteriorBandSiteF
 import Uniform2752InteriorBandGrouped
 import Uniform2752InteriorBandReuse
@@ -30,10 +31,7 @@ def perFT (K : Consts) (P : Uniform2752InteriorBandPrice.Consts) (I : Inputs) (D
           List.replicate 8 0
         (a, (cdiv (vmax v * count * K.cost) K.unit, vmax v))
       else if t ≤ 35 then
-        let x := v.getD 9 0 :: (List.range 7).map fun i => max (v.getD (8 - i) 0) (v.getD (9 - i) 0)
-        let y := ((v.take 2) ++ x).map (max K.u)
-        let r := Uniform2752InteriorBandPrice.priceF P (D (I.cover.getD t 0)) y
-        (r.1, (r.2, vmax v))
+        tenSite K P (D (I.cover.getD t 0)) (fun i => siteF K I T sel (t+i) block flags)
       else
         (zero10, (complete K.cost K.unit (44 - t) (vmax (v.drop 2)) + cdiv ((v.take 2).foldl (· + ·) 0 * K.cost) K.unit,
           vmax v))
@@ -42,7 +40,17 @@ theorem perFT_eq (K : Consts) (P : Uniform2752InteriorBandPrice.Consts) (I : Inp
     (D : Descriptor) (T : Tables) (sel : List (List Nat)) (t : Nat) (hD : D = descOf I) :
     perFT K P I D T sel t = perT K P I T sel t := by
   rw [hD]
-  simp only [perFT,perT,siteF_eq,descOf,Uniform2752InteriorBandPrice.price_grouped]
+  simp only [perFT,perT,siteF_eq,descOf]
+  split
+  · rfl
+  apply List.map_congr_left
+  intro f _
+  split
+  · rfl
+  · split
+    · have n : min 46 (t+10) - t = 10 := by omega
+      simp only [tenSite_eq,Uniform2752InteriorBandPrice.price_grouped,n]
+    · rfl
 
 def perF (K : Consts) (P : Uniform2752InteriorBandPrice.Consts) (I : Inputs)
     (D : Descriptor) (sel : List (List Nat)) (t : Nat) :=

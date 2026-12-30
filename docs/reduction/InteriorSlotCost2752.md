@@ -438,7 +438,7 @@ simplify 10 enable tests. Compare on the same six tests.
 The scalar test passed. With supplied tables the checks at
 t = 15 and 17 fell to 196 and 205 ms. The ordinary branch
 has t ≤ 35 and j < t. Thus min(46,t+10)−t is exactly 10.
-Name the site values a through k (omitting i). The first two
+Name the site values a through k (omitting g). The first two
 tariff inputs are a,b and the third is k. The seven remaining
 ones are the maxima of adjacent pairs in reverse order,
 ending at c,d. Apply the lower bound u to each of these ten
