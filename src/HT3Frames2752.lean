@@ -23,13 +23,50 @@ def lists : Nat → Word
   | j+1 => advance j (lists j)
 
 /-- x13 starts at 1, and doubles exactly at a power of two. Only
-internal nodes read the level. The decrement at 512 wraps. -/
+internal nodes read the level. The decrement at 512 wraps.
+See HT3FrameDepth2752.md. -/
 private theorem depths : ∀ i : Fin 823,
     let j := i.val
     let d := origin j <<< (1 : Nat)
     if w (j+1) = d then origin (j+1) = d ∧ level (j+1) = level j + (-1#64)
     else origin (j+1) = origin j ∧ level (j+1) = level j := by
-  decide +kernel
+  intro i
+  let j := i.val
+  have bound : j < 823 := i.isLt
+  change if w (j+1) = origin j <<< (1 : Nat) then
+      origin (j+1) = origin j <<< (1 : Nat) ∧ level (j+1) = level j + (-1#64)
+    else origin (j+1) = origin j ∧ level (j+1) = level j
+  by_cases zero : j = 0
+  · rw [zero]
+    decide
+  have lo := Nat.log2_self_le zero
+  have hi := Nat.lt_log2_self (n := j)
+  have shift : (origin j <<< (1 : Nat)).toNat = 2^(j.log2+1) := by
+    rw [BitVec.toNat_shiftLeft,origin,w,BitVec.toNat_ofNat,
+      Nat.mod_eq_of_lt (show 2^j.log2 < 2^64 by omega),
+      Nat.shiftLeft_eq,Nat.pow_succ _ j.log2,Nat.mod_eq_of_lt (by omega)]
+  have next : (w (j+1)).toNat = j+1 := by
+    rw [w,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
+  split
+  · rename_i eq
+    have same : j+1 = 2^(j.log2+1) := by rw [← next,eq,shift]
+    have log : (j+1).log2 = j.log2+1 := by
+      apply (Nat.log2_eq_iff (Nat.succ_ne_zero j)).2
+      rw [← same, Nat.pow_succ _ (j.log2+1),← same]
+      omega
+    constructor
+    · rw [origin,log,← same,eq]
+    · rw [level,level,log,w,BitVec.ofNat_add,BitVec.sub_eq_add_neg,BitVec.neg_add,
+        BitVec.sub_eq_add_neg,BitVec.sub_eq_add_neg,BitVec.add_assoc]
+  · rename_i ne
+    have diff : j+1 ≠ 2^(j.log2+1) := fun h => ne
+      (BitVec.eq_of_toNat_eq (next.trans (h.trans shift.symm)))
+    have log : (j+1).log2 = j.log2 :=
+      (Nat.log2_eq_iff (Nat.succ_ne_zero j)).2 ⟨Nat.le_succ_of_le lo,by omega⟩
+    rw [origin,level,log]
+    exact ⟨rfl,rfl⟩
+
+#print axioms depths
 
 variable {s t u : MachineState} {j : Nat}
 
