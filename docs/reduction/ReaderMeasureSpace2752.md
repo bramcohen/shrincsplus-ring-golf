@@ -149,3 +149,7 @@ not an assumption of the distributional conclusion.
 
 ReaderMeasureEarly2752 normalizes blocks, layout fibres and earlyDraw
 using the layout equivalence and the pointwise block equation.
+
+ReaderMeasureColumn2752 uses Seed.key_lo and key_hi for the actual
+column encoding. Space.secret_mass retains any event on the early
+index while fixing the secret, including the raw and dummy table.
