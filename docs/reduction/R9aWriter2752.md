@@ -388,3 +388,45 @@ present. Apply same_bytes and the physical packed output equation
 in sign_step to discharge lastWriter. This proves the five R9a
 projections under the stated installed producer dependencies, with
 the actual selected witness available for the later R9b history.
+
+## Constructing Plan.excludes from ReplayFacts
+
+Here is a more precise interface for the exclusion step. Use
+[SignRowsReplay](../../src/SignRowsReplay2752.lean) at the same h
+on the two visits. For a word stream a and salts sa define
+
+    failed i f := ∃ p, pick mark (a i) = some p ∧
+      evalWithAnswerFn h (visit (sa i) (a i) p) = Sum.inl f.
+
+For each retained v supply one (t,b,o) with
+evalWithAnswerFn h (visit t b v) = Sum.inr o. By compose and
+Stages.compose_eval the two evaluations are outcomes. The exact
+target for arbitrary visits at p and v is
+
+~~~lean
+(fail : (S u y).outcome h p = Sum.inl f)
+(good : (S t b).outcome h v = Sum.inr o)
+(same : addrEq f v p) : False
+~~~
+
+Use this one local owner input in addition to ReplayFacts. For a
+retained p and any two tickets at p passing all three higher stages,
+the two r0 option presence bits coincide. In fact a one-way
+implication from the witness ticket to the failed ticket suffices.
+No owner equation is required for a nonretained place.
+
+Expand good in order. A false flag would give inl, and after three
+true flags a missing owner value would do the same. Retain the three
+flag equalities and the presence bit. For third use ok3 at v,p.
+For second rewrite the input of r2 at v to the input at p by carry3
+before ok2. For first use shares_up 1 2 for carry3 and rewrite
+the incoming r2 result by carry2 at the common input before ok1.
+In each case Phys.failed supplies false at p, contradicting true
+at v. For owner substitute v=p. Stages.passed on fail supplies
+the other three flags. Transfer presence and eliminate the none
+arm in the expansion of fail. This proof specializes only five
+ReplayFacts projections after compose and never invokes a change
+of tape. Finally at a failed index the two bare picks identify p
+by option injection. A retained v would give good and the displayed
+contradiction. This constructs the excludes field without making
+it an additional assumption on every failed index.
