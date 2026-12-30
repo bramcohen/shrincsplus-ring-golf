@@ -174,9 +174,24 @@ p = d−b assignments. Their multiplicity choose(d,b) stays outside
 the fee.
 
 Fix the first output j ≤ K. Write a = K−j, h = j+b, L = q−K−d.
-Use the same A(K,n,j,M) and D(h,b,c,v) as
-[RetainGrouped](RetainGrouped2752.md#one-choice-three-destinations),
-including the sum of last ranks from six before taking the maximum.
+Use A(K,n,j,M) from
+[RetainGrouped](RetainGrouped2752.md#one-choice-three-destinations).
+For D(h,b,c,v) take the peak **at each last output C**. If
+V₈(v,j,b,t,C) is the numerator of
+[finalLane](../../src/Uniform2754ChainRimAction.lean) at shift 500,
+store the following integer at shift 32+8b
+
+    d(v,c) = ceil(∑_{0≤C≤h, min(C,6)=c} max_{0≤t≤b} V₈(v,j,b,t,C)
+                  / 2^(468−8b)).
+
+For C ≥ 6, [saturated](../../src/Uniform2754ChainRimWarmKernel.lean)
+reduces the price mix to the same pulse at every C. All the other
+menu factors are independent of C. Thus one may add the peaks and
+round once. This holds for the maximum of the responses over
+each rear class as well.
+This order also bounds the maximum of the sums in RetainGrouped.
+It requires no common maximizing t.
+
 At K < 5 and h < 6 keep all 15 first masks M and 16 last masks v.
 In the remaining region take the maximum of the front coefficients
 over M at K. Split the rear choices as follows.
@@ -291,6 +306,14 @@ safe and the digit read is exact. Apply choose(d,b) after extraction.
    lemmas required by the grouped route. Keep the 26 cutoff on both
    scans and the factor 2048^(−p) on the assignments. Check the
    mask maxima before applying any ceiling to U.
+
+   For a coarse bound defined by a maximum of whole responses,
+   bound each admissible response in its own rear class first.
+   The coefficient maxima in §3 give such bounds by positivity.
+   Divide the response by 2048^p for comparison with the fee,
+   which already includes that divisor. The factor a↓s and the
+   price mix are outside the fee. In the fine case distribute
+   the sum over v without taking a maximum.
 3. Identify the selection bytes, pad and ticket recurrences,
    [sharedRaw](../../src/Uniform2754ChainRimWarmMasks.lean) and
    [joint](../../src/Uniform2754ChainRimWarmLibrary.lean). Split
@@ -338,6 +361,12 @@ integer ceiling and hexadecimal N(q). For all loads the SHA-256
 of the 26 ASCII lines including their final line feeds is
 
     010f49ab0e7b8bac5861187c2ce22435c42a65eee5cf771eea9c847f71e82ae3
+
+For the last book alone run the second command with `--last`.
+It verifies that t = 0 attains the maximum in all 134,160 output
+rows, with 1,372,800 comparisons against t > 0. It also checks
+each rounded entry against the t = 0 sum. For these inputs the
+two orders of summation and maximization therefore agree.
 
 The second calculation keeps (u−1)^F in the first state and
 divides by (u−1)^e when applying the second lane at each width.
