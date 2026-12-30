@@ -9888,6 +9888,7 @@ globs = [
   "Uniform2752NonceUnion",
   "Uniform2752NonceUpperMatch",
   "Uniform2752NonceUpperMenu",
+  "Uniform2752NonceUpperMix",
   "Uniform2752NonceUpperTrace",
   "Uniform2752NonceUpperWalk",
   "Uniform2752NonceUsable",
