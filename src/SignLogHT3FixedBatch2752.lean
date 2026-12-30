@@ -70,7 +70,7 @@ inductive Exact (oracle : Hash) (im : Image) (b : Word) (g : Layout) (p m : Nat)
       (pc : s.pc = loc b 240) (live : Live g p m n s xs i j) (pair : TopHash.PairReady s)
       (call : TopHash.Call im s (TopHash.pairState s (loc b 206)) 13 (TopHash.pairWords s))
       (a : BitVec 256) (actual : a = oracle (TopHash.packet (TopHash.pairWords s)))
-      (tags : Loop.SameLabels s)
+      (tags : Loop.SameLabels s) (kept : Loop.Keep g s t)
       (reply : Steps im (writeHash (TopHash.pairState s (loc b 206)) a) k (k+18) u)
       (saved : Matched.Appended b s u a n m)
       (cost : ∃ z ≤ 7*n+8, k = 29+z+Matched.writeCost s)
@@ -213,7 +213,7 @@ theorem request (code : Matched.Blocks im b) (pc : s.pc = loc b 240) (pair : Top
   refine LiveReports.before st after ?_ ?_
   · rw [Loop.refresh_length]; exact Nat.add_le_add_right le _
   rintro t ys c ⟨out,trace⟩
-  refine ⟨?_,.insert pc v pair call a actual tags st saved cost trace⟩
+  refine ⟨?_,.insert pc v pair call a actual tags (frame.trans out.frame) st saved cost trace⟩
   have count := out.blocks
   rw [Loop.refresh_length] at count
   have eq := out.endEq
