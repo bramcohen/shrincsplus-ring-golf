@@ -284,12 +284,30 @@ def check_call_floors_scans_replay_and_cursor() -> None:
             7 - b_3, 8, 9 - a_1, 8, 4 + a_1 + b_3,
         )
 
-        # Top-down signer events: special writes go to 139 and 143..140 without moving c_cur;
-        # ordinary turns decrement c_cur before storing (reversing each layer's bottom-up list).
+        # Top-down signer events: each field is a 24-byte PackValue.triple (offsets 0, 8, 16)
+        # at PackValue.addr(i) = 0x70000 + 24 * i ([0x70000, 0x710e0)).
+        # Special writes go to 139 (0x70d08) and 143..140 (0x70d68..0x70d20) without moving c_cur / p_cur;
+        # ordinary turns decrement c_cur by 1 and physical pointer p_cur by 24 bytes before storing!
+        def pack_addr(field_idx: int) -> int:
+            return 0x70000 + 24 * field_idx
+
         slots: dict[int, tuple[str, int]] = {}
+        mem_words: dict[int, tuple[int, int]] = {}  # byte_addr -> (field_idx, limb_k)
         c_cur = 180
-        slots[139] = ("special_top", 75723)  # cursor unchanged!
-        assert c_cur == 180
+        p_cur = pack_addr(180)
+        assert p_cur == 0x710E0  # SignHT3Walk.dst 0
+
+        def write_triple(field_idx: int, tag_name: str, mod_val: int) -> None:
+            base = pack_addr(field_idx)
+            slots[field_idx] = (tag_name, mod_val)
+            for limb_off in (0, 8, 16):
+                addr = base + limb_off
+                assert 0x70000 <= addr < 0x710E0
+                assert addr not in mem_words, f"Triple collision at {hex(addr)}"
+                mem_words[addr] = (field_idx, limb_off)
+
+        write_triple(139, "special_top", 75723)  # cursor unchanged!
+        assert c_cur == 180 and p_cur == 0x710E0
         for layer_idx, (lname, bottom_up_mods) in enumerate([
             ("ht3", ht3_moduli),
             ("ht2", ht2_moduli),
@@ -299,15 +317,20 @@ def check_call_floors_scans_replay_and_cursor() -> None:
             ell = 3 - layer_idx
             for mod_m in reversed(bottom_up_mods):
                 c_cur -= 1
-                slots[c_cur] = (f"ord_{lname}", mod_m)
-            # Special leaf-handoff sibling goes to fixed slot 140 + ell, leaving c_cur unchanged!
-            slots[140 + ell] = (f"special_leaf_{lname}", [54398, 55563, 55713, 55304][ell])
-        assert c_cur == 148 + a_1 + b_3
+                p_cur -= 24
+                assert p_cur == pack_addr(c_cur)
+                write_triple(c_cur, f"ord_{lname}", mod_m)
+            # Special leaf-handoff sibling goes to fixed slot 140 + ell, leaving c_cur & p_cur unchanged!
+            write_triple(140 + ell, f"special_leaf_{lname}", [54398, 55563, 55713, 55304][ell])
+        assert c_cur == 148 + a_1 + b_3 and p_cur == pack_addr(148 + a_1 + b_3)
         for mod_m in reversed(owner_moduli):
             c_cur -= 1
-            slots[c_cur] = ("ord_owner", mod_m)
-        assert c_cur == 144, f"Final cursor {c_cur} != 144 at profile {(a_1, b_3)}"
+            p_cur -= 24
+            assert p_cur == pack_addr(c_cur)
+            write_triple(c_cur, "ord_owner", mod_m)
+        assert c_cur == 144 and p_cur == 0x70D80, f"Final cursor {(c_cur, hex(p_cur))} != (144, 0x70d80)"
         assert sorted(slots.keys()) == list(range(139, 180))
+        assert len(mem_words) == 41 * 3  # 41 fields (139..179) * 3 words each, all disjoint!
 
         # Verifier forward cursor 144 -> 180 reads owner, HT0, HT1, HT2, HT3 in exact bottom-up order!
         verifier_forward = [slots[idx][1] for idx in range(144, 180)]
