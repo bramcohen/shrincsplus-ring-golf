@@ -273,3 +273,38 @@ Use the full donor vector at site evaluations, with the
 already verified transport substitution perT_eq to restrict
 the inputs to the prefix. No rounding or index hypothesis is
 imposed on the caller. Keep finishT_eq at the final consumer.
+
+### Four layouts with literal coefficients
+
+The 48 distinct tariffs in InteriorTariffShare2752 have four
+ordered key layouts after merging equal fee terms. For fee
+lengths 93, 87, 82 and 77 respectively the numbers of tariffs
+are 33, 8, 6 and 1. The first has column lengths 29,14,5,1
+and the others 27,13,5,1. Each layout stores just coefficients,
+counts and shifts in a fixed tuple, padded with zero as needed.
+Enumerate in the order of the merged fee list, then in column
+order with count and shift before each coefficient list.
+Expand by restoring the fixed keys. To recognize a tariff, read
+its coefficients in that order and compare the expansion with
+the supplied tariff, testing each column as a triple. On failure
+use a literal copy of the tariff in the original evaluator.
+Equality of expansions, rather than a statistical invariant of
+the 48 examples, is sufficient for the substitution theorem.
+
+Compute the fee and each packed column value by an unrolled
+left fold. For the proof keep the literal leading 1 of prodAt
+and the leading 0 of the accumulator. Thus the expression is
+definitionally the original fold, with shared scalar operands.
+A column sum z, count n and shift w need no bit-size hypothesis
+if the maximum is taken by n iterations of
+
+    m ← max(m, z mod 2^w),    z ← z div 2^w.
+
+Induct on n or append a last digit, using iterated division
+by powers of two to recover digit i. This exact form is also
+a fallback for coefficients at arbitrary input sizes. Take
+the maximum root in the order 4, 1, 3, 2, using raiseRoot
+for the last three. Associativity and commutativity of maximum
+recover the reference order. The same literal descriptor is
+valid for all calls at a fixed coverage. In the common valid
+case no membership search over the monomial lists is performed.
