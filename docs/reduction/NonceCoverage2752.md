@@ -85,3 +85,5 @@ and genuineness of the deleted packet to supply the left equality.
 It would be false to infer a hit from routing alone: with both
 children available neither missing-side test holds. This lemma does
 not establish the population inequalities without the marker counts.
+
+[NonceCoverage2752](../../src/NonceCoverage2752.lean) gives both physical routing lemmas and the first-read implication for placement gates.
