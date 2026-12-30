@@ -42,12 +42,32 @@ come from start.search.ready.parameters. The separate premise Choices
 is used for executing the openings.
 
 Require, at each fixed j, injectivity of k ↦ T(j,k) on Fin C(j).
-Equivalently one may supply distinct ordered pairs of the two encoded
-half values at distinct indices, with the high words each below two.
-Words 2 through 5 then recover the low and middle words, and bits 40
-and 41 of word 0 recover the high words. Here only the implication
-from distinct encoded pairs to distinct packets needs the high-word
-bound. This is a condition on the menu and its computed values.
+Equivalently one may supply distinct ordered pairs of encoded half
+values at distinct indices. Here is why the two shifted fields used
+in this equivalence cannot overlap.
+
+The endpoint is the **first** projection in MenuChainSpec2752.walk.
+For every 256-bit reply a, SignLogCapChildMark2752.replyMark proves
+MarkBound (unpack a). In particular the high word times 2^128 is at
+most the full triple, which is below 131 × 2^121 < 2 × 2^128. Thus
+the high word is below two. This applies to every absorb. Induct on
+the remaining walk length with the invariant that the input triple
+has high word below two. At zero the first projection is the input.
+At a successor the first projection is the recursive endpoint from
+a new absorb, so the same bound holds regardless of the selected
+degree. In SignLogCapChildChains2752, chain starts from an absorb
+and halfValue is a chain. This proves the bound for both halves.
+The mark lemma for the second projection alone would not suffice.
+
+Consequently word 0 as a natural number is exactly
+1280 + l.hi.toNat × 2^40 + r.hi.toNat × 2^41. Quotient and remainder
+recover the two bits. Words 2 through 5 recover the low and middle
+words. Conversely equal ordered pairs give identical queries at the
+same position and owner. See endpointHigh and halfHigh in
+SignLogCapChildEndpointHigh2752 and the packet equivalence in
+SignLogCapChildTipDistinct2752.
+
+Pair injectivity is a condition on the menu and its computed values.
 Distinct byte pairs alone do not prove it. Neither Start nor the
 range bound Choices supplies this condition. Keep it explicit for
 TreeModel.singleTip. Repeated final answers are allowed by this
