@@ -2017,3 +2017,5 @@ Use disjoint imports for the audit and deployment to avoid a name
 collision. Retain FusionRun and EndIntervalBridge in scope. This
 saves the two Data files and one entire grid independently of
 whether the retained 28 rows can be shortened further.
+
+Both pilots retain identical private declarations and grid expressions. Fresh28 SHA256 `9b6b96fd5152c8a0c5f717c6e4fc77191bdb42e6eb782d57596abc2b8c049d14`. The two Only modules and Fresh28 total 691,445 bytes against 5,792,831, saving 5,101,386 on the F2 projection. Replace all 74 direct imports. Four audit reports pending.
