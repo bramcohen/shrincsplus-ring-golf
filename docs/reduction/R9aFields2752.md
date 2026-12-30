@@ -150,3 +150,9 @@ ReaderFieldsBuffer2752 proves all_paths and fields_iff for any arrived offer.
 ReaderFieldsRetained2752 gives KeptHead.assemble (one reconstructed
 vector before the universal Tail) and KeptHead.buffer (the render
 equals the issued bytes). The physical arguments are explicit.
+
+ReaderFieldsOffered2752 specializes fields_iff at the exact annotated
+history and merged view. Existential elimination separates the arrived
+Offer from the retained buffer equality, which is independent of the
+witness. Function extensionality and propositional extensionality then
+substitute this equivalent predicate into Payments.
