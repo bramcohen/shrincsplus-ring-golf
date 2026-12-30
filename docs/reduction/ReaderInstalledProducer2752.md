@@ -1827,3 +1827,7 @@ the ordinary rows. The zero case and launch failure keep the original
 failure proof. In the selected case pack the first conjunct into
 ReturnedOffer using the given prefix split and keep the second beside
 it. The argument uses no uniqueness claim about fronts or callbacks.
+
+ReaderInstalledReceiptSelect through ReaderInstalledReceiptSplit specialize
+the R9aPayment induction in separate modules. All use the shared generic
+receiptBudget. Verification of the specialization is pending.
