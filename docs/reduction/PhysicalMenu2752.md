@@ -276,3 +276,56 @@ inequality. Multiplying by a nonnegative frozen-context weight and
 summing gives the same bound for a mixture of boxes.
 
 [ReaderPartialProbe2752](../../src/ReaderPartialProbe2752.lean) transcribes this finite-sum lemma. The physical premise is `StableAt`.
+
+## Machine endpoint and grid interfaces
+
+On the existing `Signer.MenuChain` types, use independent label streams
+`L : ℕ → Triple` for each completed slot and each run. The exact local
+premises and result are
+
+```lean
+def Follows (q : Hash) (s : MachineState) (hdr : Word) (base nonce : ℕ)
+    (L : ℕ → Triple) : Prop :=
+  absorb q hdr (pairTag base nonce) (load s (s.getReg .x6))
+    (load s (s.getReg .x7)) = L 7 ∧
+  ∀ n < 7, absorb q hdr (serial base n) (L (n+1)) zero = L n
+
+theorem installed (h : Follows q s hdr base nonce L) (hd : d ≤ 7)
+    (done : Done s t hdr dest (spec q s hdr base d nonce)) :
+    load t dest = L 0 ∧ load t (dest+24) = L d
+```
+
+For n ≤ 7 and d ≤ n prove walk at L n equals (L 0,L d).
+At zero d is zero. At successor n+1 the unary premise gives L n.
+If d=n+1 the saved value is immediate but the recursive endpoint is
+still needed. Prove the first projection independently for arbitrary d
+by descent on n, then use it in this branch. Otherwise d ≤ n and
+the pair follows by induction. Apply the pair premise and Done.root
+and Done.mark. Two applications of installed give the replacement
+fields for Payload, indexed by slot x with streams S and T:
+
+    leftRoot  : load s (addrOf x) = S x 0
+    rightRoot : load t (addrOf x) = T x 0
+    halfZero  : 20 ≤ x.2.val → S x 0 = T x 0
+
+At halves recover the old root equality by transitivity in reverse
+order. Keep both Small fields. For a quarter key (o,a,b,v), require
+each low link word to equal v. For a half key (o,a,h), require for
+each b membership of (o,a,b,P(h)[b]) in the live set and equality
+of each projected link to that slot's address. This implies the old
+Meta by choosing that slot, and is monotone under live set inclusion.
+These are proposed additional record fields for a separate replay
+relation. General A5 users still have their original equality relation.
+
+For the grid use one context c per frozen exterior **and step**,
+with its own finite D(c), exclusions, nonnegative scale and partial
+probe. Equivalently one may put the step outside the context and
+sum the resulting inequality over steps. With H(c) the sum of weights
+on wins and T(c) the sum on eligible points, the two accounting inputs
+are upper coverage of the grid M sum by ∑ scale(c) H(c), and lower
+coverage of the grid Z sum by ∑ scale(c) T(c). They follow from
+the union indicator bound, the source marginal and the one test per
+charged step above. No individual grid point must pay for its own hit.
+Apply partial_average separately at c, multiply by scale(c), then sum
+and factor the common ceiling. It equals readerGamma by the definitions
+of Menu.m and readerM. This gives the exact eM type even for empty D(c).
