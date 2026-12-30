@@ -5437,6 +5437,7 @@ globs = [
   "SourceAdaptiveCertificate2752",
   "SourceAdaptiveMove2752",
   "SourceAdaptiveRun2752",
+  "SourceAgeBlock2752",
   "SourceAgeClip2752",
   "SourceAgeRows2752",
   "SourceAxisOrder2752",
