@@ -167,3 +167,46 @@ ReaderMeasureSwap2752.Copies gives the local read, replacement,
 domain, price, locality and undo laws. Copies.twice saves displaced
 words without casts by restricting a full assignment at the new
 index. exchanged_rep applies the resulting permutation.
+
+## CM for the actual LogRows mask
+
+Use Uniform2752ReaderRowsLog with Calls D, indexed by the sign
+image of SignerLog.sub. These rows are independent of the sampled
+raw table and secret. Independence alone does not imply invariance
+under changing source words. Here is the precise replacement test.
+
+For two blocks at a fixed input allow equality or a common successful
+partial record matched by both. Cylinders.select_of_success gives
+the same selected output. Paid.separate excludes zero on *both*
+blocks, including zeros with any other witness. This proves both
+output and failure agreement. A singleton needs only reflexivity.
+For a disabled row both its child projection and its W test are
+empty independently of either block.
+
+Hold the endpoint triples tau fixed. Start with the matching HT3
+record or singleton. This gives equal rec3. At an enabled Step
+the preceding output and tau determine the entire tag, including
+the carry at its designated index. Apply the comparison above at
+this tag. In order this gives equal top W and suffix input, equal
+suffix W and branch input, and equal branch W and rec0. The same
+induction works on default parents by the disabled case. Thus t in
+Uo₀ agrees, including the default carry. At a clear owner require
+equal exit-one status at that carry under the allowed replacement
+of the normalized owner block. This is the only owner-local test.
+
+Now UpperRow.mem_field and mem_leafField from the two Mask witness
+files eliminate the counterfactual existential. Extensionality gives
+equal top, suffix and branch finsets. A leaf survives precisely under
+the three clearances and the owner W decision. Therefore the actual
+productFail masks agree, including usable and strong. Apply at each
+leaf using its dummy table as reference. The common exterior mask
+reads that table only, with no secret key argument. Each deposited
+table agrees with it by the preceding replacement test.
+
+The abstract Calls.ownerExitOne is a free predicate. No theorem
+can infer stability of that predicate from the upper cylinders alone.
+For example let it test whether the first word of a nonempty owner
+block is zero. With identical upper blocks and all upper zero tests
+false, replacing that word by one changes leaf membership. The actual
+isolated trace proof must identify the locally permitted replacements
+or supply the exit-one equivalence.
