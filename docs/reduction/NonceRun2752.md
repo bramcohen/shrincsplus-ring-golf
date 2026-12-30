@@ -1,0 +1,311 @@
+# Nonce replay on the installed signer
+
+The statements use SignerLog.sub, the target stages at 3dd9a2d99,
+the PM destination of ReaderPMPhysical2752, and the LocalRecord replay
+from LocalRecordCuts2752. The starting interface is
+[NonceRisk2752](NonceRisk2752.md). This note distinguishes an isolated
+record from the public service prefix.
+
+## Exact deletion addresses
+
+For p : FitsCert.P, z : Zeros p, j : Nonces p, prove
+
+    packetRow : row2752 (ringQuery (packets p z j)) = some (.leaf p).
+
+The packet is definitionally the query of OwnerModel.Atom.ring with
+row 1, site siteIndex p j.1, degree 7, nonce j.2 and the two labels
+z j.1. In particular Keys.pos and Physical.packed have identical
+nested radix expressions. Apply Atom.row. This includes all five
+nonces and does not depend on a successful or examined menu.
+
+## A RecordRun for a target computation
+
+Fix hb : Bank.book ⊆ D and a PM fibre equation
+
+    retain (quarter_book hb) p deep b old =
+      retain (quarter_book hb) p deep c newTable.
+
+Write Away p q for row2752 q ≠ some (.leaf p). For any
+program x : OracleComp HashSpec α with QAll (Away p) x, construct
+
+    isolatedRun : RecordRun D B (Option α) p.
+
+Use a complete isolated evaluation as a single transition. Initially
+there is no output. The next state is some (evalWithAnswerFn h x),
+where h extends the given table with empty cache and zero elsewhere.
+Read all coordinates in D satisfying Away p. These form a conservative
+support. Every actual query belongs to the footprint and hence is away.
+Agreement of tables on the support implies agreement of extended hashes
+on every call, including outside D. Apply eval_on_calls. Any deleted
+coordinate in the support contradicts packetRow. Now RecordRun.agree at
+one gives equality of the two outputs by injectivity of some. This
+supplies the locality, initialization, step and misses fields directly.
+
+Concrete instances are the three upper stages s3, s2, s1 of S sk m sa a
+with any incoming carries, and s0 at any place other than p. The
+stage3 through stage0 guards force a classified read to have exactly
+their address. None of the three upper constructors is a leaf.
+For a whole visit at r ≠ p, ownRows forces a classified read to be
+addr i.val r for one of four indices. Only index zero is a leaf and
+would force r = p. Thus a whole visit there is an isolated record,
+including startup and all intermediate dependencies. At p this argument
+only covers the upper stages. In particular it must not be applied to
+the owner at p.
+
+These instances are for arbitrary equal retained projections. Taking
+the tables to be destination copies and deep to be deepAtPlace gives
+the same cells as physicalIssue by actualCells. RecordTests uses an
+arbitrary fixed test on the common output, with the time index as its
+other input. There is no condition on which branch the computation took.
+
+## A first public request in Run
+
+Use the gate G, the service of its own schema and tape d, raw tree t and
+label vector x. A quarter locator L takes the packed position and the
+site index to the two required zero locations. Require the address
+identity G.Q.zeros r = L r.p r.site for quarter packets. This identity
+is a property of the gate layout, independent of history. Define
+
+    siteZeros p i = (G.Q.Z left, G.Q.Z right)
+      where (left,right) = L (widen (packed p)) (siteIndex p i)
+    deletedAt p i = ∃ j es, Ask service t x i
+      (ringQuery (packets p (siteZeros p) j)) es
+    releasedAt p i = ∃ j, G.zavail (Run service t x i).1.2
+      (G.Q.zeros (packets p (siteZeros p) j)).1 = true
+
+For each i with deletedAt p i and no earlier deletion prove
+
+    FirstAsk p (releasedAt p i)
+      (InputEvent G.Δ x t d (OtherEvent G.fams G.Δ x t d) i).
+
+For any fixed query q, induction on i proves that no earlier Ask of q
+implies an empty cache lookup in Run at i. The initial history is empty.
+A done step preserves it. An issue adds a nonread event. An ask adds
+a read of a different query, since equality would give the prohibited
+Ask at the immediately preceding index. This proves freshness for the
+chosen j without needing an extra trace field. The operand equality is
+the first projection of the locator identity. Unavailability of the
+first operand follows by inserting j into releasedAt if it is available.
+Apply FirstAsk.seen with the actual history and continuation. In
+particular the chosen packet may be any of the five nonces. This
+implication is independent of Clear, so it also applies to a prefix
+in which a deleted cell really is queried.
+
+## Service walk on the destination
+
+Use CappedWriter.Trial w from 0e6085813. Its programs are machinePrograms
+SignerLog.sub. The tree is the compiled underCap adversary with 3115008
+star queries before each sign. For marked places M, an injection
+place : M → P, their real sign indices atSign : M → Fin w.N, and a
+middle decoder md,hid,loc, define trialService : ServiceData M w.N
+as follows. All observations use this one destination Run.
+
+* Star, IsSign and Mid are the three predicates on Run. The decoder
+  sends Marker.middlePlace through the partial inverse of place. A hit
+  means the middle place is some (place p).
+* Agreement is w.Agree, the full real and service states including
+  releases. Fresh means an ask with an empty cache. Input is w.E or
+  a fresh Gen query. The latter disjunct is needed because the
+  destination need not itself be Clear.
+
+Here are the exact local inferences for ServiceInputs. For any u below
+the selected sign with agreement, an earlier active issue and a prepared
+panel give agreement at u+1. Use Trial.reply on that invocation and
+physicalBootGoal, then sign_step. On a fresh ask with no input, use
+Coupled at the destination to identify its answer. This holds for the
+actual grid by coupled_gridP. On any other nonsign a difference would
+give a fresh ask by diff_done and diff_ask. At zero the states are
+definitionally identical. For a middle hit, split middlePlace on Mid.
+The negative branch is impossible. Injectivity identifies the decoded
+mark in the positive branch.
+
+If agreement holds through the chosen real sign, the service is at the
+same sign. Apply pad_room at that service index and put b = j-(i-3115008)
+for each index of the preceding block. IsSign and Star are disjoint by
+the raw node constructors. Equal indices give equal numbers of previous
+issues on the one real history. Use this number as the first ordinal.
+
+For the record part, the tests before and after must come from the
+same isolated program. A clear left observation rules out the first.
+The input classification splits at the marked middle cell, with the
+remaining event evaluated on the right record. RecordRun.agree then
+rules out that alternative. Activity, physical panel preparation, the
+chosen sign indices and the identification of the nonmiddle tests with
+the isolated observations require separate proofs. In particular a
+global Clear assumption at the destination would be invalid here.
+
+## Physical sign ordinals
+
+For a Trial w let realOrdinal w i count issue events in the history of
+the real walk at i. Prove
+
+    realSign w i → realOrdinal w i < 2^40
+    i < j → realSign w i → realOrdinal w i < realOrdinal w j.
+
+The compiled underCap tree is Safe at 2^40 by under_safe. Padding
+preserves Safe. At every real step there is a residual allowance l
+with realOrdinal w i + l = 2^40 and the current raw tree Safe at l.
+The initial history is empty. A done node leaves the assertion
+unchanged, an ask adds no issue and Safe holds for the actual answer.
+At a sign the zero allowance contradicts Safe. The successor case adds
+one issue and passes the predecessor allowance to the actual child.
+Thus the issue count is nondecreasing and increases strictly after
+a sign. No success or usability hypothesis is used.
+
+Consequently the first ordinal component identifies a unique sign
+index on a fixed destination, even if the same message is repeated.
+The sign step itself is excluded from the count, including when the
+execution ends immediately after that step.
+
+## Stop at the first payment, before testing the upper stages
+
+One can weaken the first launch further. A payment at p already
+fixes the selected place. Charge the first such payment, even when
+a later upper test in that visit rejects. All prior visits in that
+sign were elsewhere. All prior signs were active since the earliest
+payment is no later than the witnessing issue. Earlier grants cannot
+come from p, since issuance at p would require a payment there.
+
+For two completions of the same PM fibre, prove equality of the full
+top scan, salt and digest answer at every upward index. Indeed the
+deleted Atom has first word incompatible with KeyWord by Fields.not_key.
+Apply qall_root_layer and word_scan. The salt seed has no classified
+row by seed_row. With this seed fixed the stream query is identical
+and has tag 3, excluded by Fields.unframed. Thus its answer agrees.
+
+Define payments sk m h mark fuel i j fs as a chronological list.
+Return [] at zero fuel or outside Active i j. Otherwise selectPhys
+using answer at i. For a skip recurse at i+1 with one less fuel.
+For a selection q, prepend q and stop on success, or recurse at i+1,
+j+1 after prepending (q,failure stage) to fs. Use TargetStages.visit
+with the actual saltAt and answer. Define signPayments by taking the
+mark of the returned top pair, or [] on a miss, starting at zero
+counters with 2^25 fuel.
+
+If p occurs on the old list, there is a k with j+k < 15 and entry k
+equal to p in both lists. Induct on fuel. Inactive or empty lists
+cannot contain p. A skip invokes induction unchanged. At a selection
+of p take zero using Active. Otherwise otherVisit gives the same
+outcome, including the stage of a failure. Success contradicts
+membership. In the failure case apply induction on the identical
+history extension and add one to the index. This proves a common
+Fin 15 payment slot for signPayments. It requires no assertion about
+the outcome at p or about success on the second completion.
+
+## LaunchInputs for the real public sessions
+
+Let w be the clear witness and v the destination trial at the same
+seed and compiled tree. Require the two hashes to be the extensions
+of the paired PM tables and take their deleted tuple from that fibre.
+Choose a real sign at stop, with w.Agree stop, stop < w.N, and p in
+signPayments for its message. For earlier real signs the physical
+read obligation is that their queryList contains no deleted query.
+This is needed for internal sign reads only. For public reads require
+the quarter layout and genuine zeros on the witness schema, together
+with absence of first-operand releases before stop.
+
+Use the session projection of the two real walks as path. Release bits
+need not agree across copies. The boolean selects w or v. The initial
+sessions agree by the shared raw tree. The predicate deleted is
+deletedAt on the witness service. At each step strictly before stop,
+prefix_agree identifies the witness real session with that Run session.
+The done case does nothing. For an ask, a deleted query would give
+deletedAt at this very index, so Fibre.off gives the same answer.
+For a sign apply covered to its actual earlier queryList with Fibre.off.
+In both cases the same answer gives the same continuation and event.
+
+Define the destination relation Stamp on ordinal pairs and places
+by existence of a real sign with that first ordinal, whose message
+has that place at the second ordinal in signPayments. Two witnesses
+have the same time by signBefore, then the same message by injection
+of Raw.sign, then the same place by equality of list lookups. Thus
+atCall can use classical choice on this relation restricted to the
+marked subtype, returning none when the relation has no witness.
+
+Use the real issue count on w for the first ordinal and commonSlot
+for the second. At stop, session equality gives the same sign and
+the same prior issue count on v. The common slot proves Stamp and
+hence payment. This establishes LaunchInputs using schemaFirst and
+the witness Clear. The construction does not require that v itself
+be usable, Clear or terminal. The resulting real sign and ordinal
+identities on v also supply node and number for trialInputs.
+
+## Coupling on worker 2's installed Draw
+
+For a usable copy of CappedGrid.Draw (99fe67f4f3), let H be Draw.oracle
+and h the empty-cache extension of Draw.lastTable. The trial uses h.
+The two agree on D by the usable branch of lastTable. They need not
+agree outside D.
+
+Take an extra finite domain for a compiled raw tree t and key sk.
+At done use the empty set. At ask include the query and the union of
+the children's domains over all 256-bit replies. At sign include the
+footprint of the installed signing program at that key and message
+and the union of all children's domains over optional signatures.
+This construction includes padding asks. The union is finite since
+the replies at both kinds of node have finite types. It may be
+included in the extra argument to Sampling.scope before sampling.
+
+If this domain lies in D, simultaneous induction on the public step
+proves that the real walks with H and h have identical full states and
+that the residual raw domain remains covered. At a sign use
+eval_on_footprint to identify the result. For an ask use membership
+of the query and pass to the actual child. The release update uses
+the same prior state. This works without any agreement with Run.
+
+At a trial identified with the usable draw's key, service, padded
+tree, labels and input event, apply coupled_gridP using Draw.hd and
+Draw.hk. Transport the agreement premise to the full oracle by the
+walk equality. The current request lies in the residual domain, so
+its answer transfers back as well. This gives the Coupled argument
+to trialInputs. The QData layout, release via Grant and prior panel
+preparation are separate inputs. In particular Ordinary.gateAtKey
+copies Q and zavail from Ordinary without fixing them.
+
+## Active signs and the marker count
+
+At each marked place take the witness copy with Trial.First iStar p,
+Clear and the same retained projection. The chosen stop satisfies
+stop ≤ iStar. Let u < stop be a sign on the agreeing destination.
+Transfer its session to the witness by transferred. The witness agrees
+with its own service through stop, so this is a witness service sign
+at u. First makes it active. The earlier sign queryList exclusion and
+covered give the same installed signature byte for byte. To obtain
+activity at the destination, the only remaining mask condition is
+preservation of the kept status of that earlier signature. No condition
+is needed on the signature issued at iStar. For the other service inputs
+use the destination sign and issue number from reachedSign and
+reachedNumber. The grid has a common public limit, so stop fits on both
+copies.
+
+For an observation supplied by a fixed test on an isolated computation,
+use isolatedTests at the same PM fibre. Its before predicate reduces
+to the test of the old evaluation, and after to the test of the new
+evaluation, by eliminating the option equality. In particular these
+predicates cannot be chosen separately according to a stopping proof.
+
+For a usable copy, onBound now pays 119808 per marked place from the
+actual starCount and middleCount. Rewrite cardinalities via Marker.count
+and remove the True guard. For an unusable copy apply offBound to
+publicLaunch.real. Apply grid_slots and places_card to obtain hK with
+zero service charges off the usable set. The pointwise proof permits a
+different trial type at each copy and uses the actual w.N at that copy.
+Only OnDraw at usable copies is needed to relate this to the grid N.
+
+## Grant input from the clear trial
+
+For w.First j p and any i ≤ j prove
+
+    ∀ m v, Event.issue m v ∈ (Run w.p w.tree w.x i).1.2 →
+      ∃ sig, v = some sig ∧ w.kept (w.place m sig) ∧ w.place m sig ≠ p.
+
+First, p is not kept. Otherwise the signature and real sign result
+in AtPlace would give Active j. Any other decomposition of the sign
+node at j uses the same message by injectivity. Next apply first_issue
+using agreement through i, inherited from First. It locates a sign
+at u < i with real reply v. This index is strictly below j even if
+i = j, so First gives Active u. Apply activity to this occurrence.
+The real result identifies v with the kept signature, whose place
+therefore differs from p. This argument also excludes empty replies
+and applies to repeated messages. It is independent of the gate layout
+and precedes the proof of QuarterGate.hidden.

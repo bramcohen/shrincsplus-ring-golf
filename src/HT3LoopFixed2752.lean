@@ -118,7 +118,7 @@ private theorem run_fixed (code : Matched.Blocks mode.image b) (pc : s.pc = loc 
     cases dest with
     | again here live count drop => exact ih here live (by omega)
     | done here ready fields => exact finish_fixed code here ready fields fuel
-    | request here pair live right =>
+    | request here pair live right _ =>
       have drop := TopBatch.Next.next_col (i := i) right
       exact issue_fixed code here pair h live (fun _ _ next cur => ih next cur (by omega))
 
@@ -196,6 +196,7 @@ theorem signer_fixed (pc : s.pc = 0x5cb8) (h : Input g p m s) (hash : Hash) :
       Runs .sign hash s t c.steps c.cycles c.blocks :=
   full_fixed (mode := .sign) Matched.signer pc h hash
 
+#print axioms run_fixed
 #print axioms full_fixed
 #print axioms keygen_fixed
 #print axioms signer_fixed

@@ -122,9 +122,9 @@ private theorem Live.add_counts (live : Live entry h mark (savedHistory entry h)
 
 /-- Supply the decoder table from the actual selected path. The input
 workspace is zero by the initial-state theorem used in `Chosen.run_table`. -/
-theorem Chosen.execute_table {input : ShrincsGolf.Input images2752.sizes .sign}
-    (d : Chosen (initialState images2752 .sign input) mark s) (h : Hash) :
-    let z := initialState images2752 .sign input
+theorem Chosen.execute_table {input : ShrincsGolf.Input legacy2752.sizes .sign}
+    (d : Chosen (initialState legacy2752 .sign input) mark s) (h : Hash) :
+    let z := initialState legacy2752 .sign input
     ∃ v j c, j ≤ 55507 ∧ c ≤ 55654 ∧
       Live z h mark (withCounts z h) (2^25) 26 ([],fun _ => 0) v ∧
       ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel + j) (s.setPC 0x1018)) =
@@ -156,15 +156,15 @@ theorem Chosen.cost_table {Out : Type} {T : Tariff}
     {visit : SaltWire.Salt → BitVec 256 → Place → OracleComp HashSpec (Stage ⊕ Out)}
     {blocks : Nat}
     (sk : SecretKey) (m : Message) (h : Hash) (fee : T.skip = 1)
-    (tree : let z := initialState images2752 .sign (sk,m)
+    (tree : let z := initialState legacy2752 .sign (sk,m)
             ∀ u, Entry.Invocation sk m z u →
               Piece image h (fun t => t.pc = 0x1010 ∧ (t.getReg .x10 ≠ 0 → Chosen z mark t))
                 u blocks)
     (fits : blocks + 1 ≤ T.setup)
-    (paid : let z := initialState images2752 .sign (sk,m)
+    (paid : let z := initialState legacy2752 .sign (sk,m)
             PaidOnly z h mark (withCounts z h) (bridge2 T mark visit m z (SaltWire.hide z h))) :
-    let z := initialState images2752 .sign (sk,m)
-    (evalWithAnswerFn h (images2752.run .sign (sk,m))).compressions ≤
+    let z := initialState legacy2752 .sign (sk,m)
+    (evalWithAnswerFn h (legacy2752.run .sign (sk,m))).compressions ≤
       PaidSign.count z h (2^25) 26 (bridge2 T mark visit m z (SaltWire.hide z h)) := by
   apply PaidOnly.cost sk m h fee (records_withCounts _ _) _ paid
   refine Entry.startup sk m tree ?_ fits

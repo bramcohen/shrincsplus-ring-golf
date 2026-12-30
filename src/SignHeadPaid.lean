@@ -24,7 +24,7 @@ attribute [local irreducible] SaltWire.index SaltWire.hide RingRows.price
 
 variable {entry tree old d s u : MachineState} {h : Hash} {S : OpenScan} {t : Top2752 S.toScan}
   {p : Place} {n b : Nat} {a : BitVec 256} {st : St} {seek : Layer → Nat}
-  {input : ShrincsGolf.Input images2752.sizes .sign}
+  {input : ShrincsGolf.Input legacy2752.sizes .sign}
 
 /-- The HT3 and lower projections are on the same live machine.
 Keep the original tree for both the successful walk and its cache. -/
@@ -60,13 +60,13 @@ theorem SavedHead.sources {f : SaltRecords p a old d u}
     OwnerFinish.SourceBounds k (OwnerCodec.tip j ps s) :=
   keep.sources (f := f) r.seen (r.inputs lower) r.hit earlier opening
 
-theorem SavedScan.to_owner (scan : SavedScan (initialState images2752 .sign input) tree old
+theorem SavedScan.to_owner (scan : SavedScan (initialState legacy2752 .sign input) tree old
       S t h (n+1) (b+1) st) (z : Blank tree)
     (select : Digest.select (TopTokens.mark (S.pair t.out)) st.1 a = some p)
     (pay : Paying old s (2^25 - (n+1)) a p)
-    (search : Searches h (initialState images2752 .sign input) tree old
+    (search : Searches h (initialState legacy2752 .sign input) tree old
       (TopTokens.mark (S.pair t.out)) p n b seek) :
-    let entry := initialState images2752 .sign input
+    let entry := initialState legacy2752 .sign input
     let mark := TopTokens.mark (S.pair t.out)
     let limit := lowerPrice seek + RingRows.price (height p).value.toNat 44
     Piece image h (Endpoint h s limit (fun v =>

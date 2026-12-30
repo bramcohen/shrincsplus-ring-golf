@@ -22,7 +22,7 @@ attribute [local irreducible] SaltWire.index SaltWire.hide
 
 variable {entry tree old s t u : MachineState} {h : Hash} {mark : Mark}
   {p : Place} {n b j k : Nat} {a : BitVec 256} {st : St}
-  {input : ShrincsGolf.Input images2752.sizes .sign}
+  {input : ShrincsGolf.Input legacy2752.sizes .sign}
 
 theorem Path.append (front : Path h s t j) (back : Path h t u k) : Path h s u (j+k) := by
   induction back with

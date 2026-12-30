@@ -1,4 +1,4 @@
-import Images2752
+import LegacyImages2752
 import IssuedSaltQuery2752
 
 /-! The raw issued wire on the installed images.
@@ -14,17 +14,17 @@ abbrev Body := Salt × Issued.SplitSalt.Payload
 def layout : Issued.SplitSalt.Layout :=
   ⟨0, 64, 64, 28, by decide, by decide, by decide, by decide⟩
 
-def wire : Issued.Wire images2752.sizes.signature Salt Body :=
+def wire : Issued.Wire legacy2752.sizes.signature Salt Body :=
   Issued.SplitSalt.wire layout Issued.SplitSalt.raw
 
 def accepts (h : Hash) (m : Message) (pk : PublicKey) (b : Body) (digest : BitVec 256) : Prop :=
-  Issued.Path h (images2752.image .verify) False (fun x =>
-    Issued.QueryAt (images2752.image .verify) (Issued.SplitSalt.ask m b.1) x ∧
-    Issued.Path h (images2752.image .verify) False (Issued.Halt (images2752.image .verify))
-      (writeHash x digest)) (initialState images2752 .verify (m, pk, wire.pack b))
+  Issued.Path h (legacy2752.image .verify) False (fun x =>
+    Issued.QueryAt (legacy2752.image .verify) (Issued.SplitSalt.ask m b.1) x ∧
+    Issued.Path h (legacy2752.image .verify) False (Issued.Halt (legacy2752.image .verify))
+      (writeHash x digest)) (initialState legacy2752 .verify (m, pk, wire.pack b))
 
 theorem verify (h : Hash) (m : Message) (pk : PublicKey) :
-    Issued.Verify images2752 wire h m pk (Issued.SplitSalt.ask m) (accepts h m pk) := by
+    Issued.Verify legacy2752 wire h m pk (Issued.SplitSalt.ask m) (accepts h m pk) := by
   intro buf b parsed ok
   have packed : wire.pack b = buf := (Issued.SplitSalt.raw_exact layout buf b).mp parsed
   have salt : wire.salt buf = b.1 :=

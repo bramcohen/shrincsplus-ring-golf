@@ -1,0 +1,74 @@
+import SignLogLowerReturnLead2752
+import SignLogBuilderBanks2752
+
+/-! One physical build for both model calls. Quantifying over the model
+after choosing the physical state fixes its triples and query list. -/
+namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open Alias29.U2752.Signer.Scan
+open Attached (Layer resultPC)
+open Alias29.U2752.LogHeap.Logical (Inputs leaves source)
+open Alias29.U2752.LogHeap.Logical.Traverse (heapAllowed judgeIndex treeNumber)
+open Uniform2752.Digest (Place)
+open LowerLeaf (seedWords)
+open Issue (Prefix TracePrefix)
+set_option autoImplicit false
+set_option maxRecDepth 22000
+set_option maxHeartbeats 2400000
+
+variable {x : Paid} {s d w u : MachineState} {l : Layer} {y : ℕ}
+
+theorem Entry.physicalTree (entry : Entry x d w l y u s) :
+    (s.getReg .x11).toNat = treeNumber x.p l := by
+  rw [entry.req.treeIndex,entry.req.fields 4320 (by unfold Attached.Route.Fields; decide),
+    BitVec.toNat_ushiftRight,packed_pos entry.req.coords,Nat.shiftRight_eq_div_pow]
+  have := x.p.1.isLt
+  have := x.p.2.1.isLt
+  have := x.p.2.2.1.isLt
+  cases l <;> simp only [treeNumber,Keys.pos,Attached.Route.shift] <;> omega
+
+def ModelBuild (x : Paid) (s : MachineState) (l : Layer) (y : ℕ) (h : Hash)
+    (qs : List Query) (I : Inputs) (p : Place) : Prop :=
+  ∃ v z n, SameCall h l s (start x.v p y l) v n ∧ n ≤ 5523 ∧
+    CallSide l s v ∧ LogCap.HasCounts v ∧ ModelFields x p v ∧ Builder h l v z qs ∧ Shared l I z ∧
+    ∃ i, Prefix image h (stop l) (start x.v p y l) z (n+(4+i)) ∧
+      TracePrefix h (stop l) (start x.v p y l) z (n+(4+i)) qs ∧ i ≤ leafSteps l
+
+theorem Entry.commonBuild (entry : Entry x d w l y u s) (launch : Launch x d w) (h : Hash) :
+    ∃ t qs I, Builder h l s t qs ∧ Shared l I t ∧ I.tree.toNat = treeNumber x.p l ∧
+      TopBank t ∧ incomingBank l t ∧ nextBank l t ∧ heapAllowed x.p l qs ∧
+      ModelBuild x s l y h qs I (baseAt x.p l) ∧ ModelBuild x s l y h qs I (chosenAt x.p l) := by
+  obtain ⟨t,r,qs,i,b1,e1,out1,tr1⟩ := buildOne h entry.req.pc entry.req.base entry.req.link
+  obtain ⟨top,prev,fresh⟩ := Leaf.requestBanks entry.req e1 out1 entry.top.small entry.current
+  let I : Inputs := ⟨fun f k => t.getMem (source f k),s.getReg .x11⟩
+  have bits : ∀ f, f < leaves l → ∀ k ∈ [2,5,8], (I.triple f k).toNat < 2 :=
+    fun _ hf _ hk => flags out1 hf hk
+  have model (p : Place) (which : p = baseAt x.p l ∨ p = chosenAt x.p l) :
+      heapAllowed x.p l qs ∧ ModelBuild x s l y h qs I p := by
+    obtain ⟨v,n,call,lim,side,counts,fields⟩ := entry.isolated launch h which
+    obtain ⟨z,g,rs,j,b2,e2,out2,tr2⟩ := buildOne h call.pc call.stack call.link
+    have key' : seedWords r = seedWords g := by
+      unfold seedWords
+      rw [e1.mem 24 (by decide) (by decide),e1.mem 16 (by decide) (by decide),
+        e2.mem 24 (by decide) (by decide),e2.mem 16 (by decide) (by decide)]
+      exact call.seed
+    have tree' := (e1.kept .x11 (by decide)).trans
+      (call.tree.trans (e2.kept .x11 (by decide)).symm)
+    have p1 : r.pc = LowerLeaf.base l := e1.pc.trans (by cases l <;> rfl)
+    have p2 : g.pc = LowerLeaf.base l := e2.pc.trans (by cases l <;> rfl)
+    obtain ⟨same,ok⟩ := LowerLeaf.installedQueries (addr (judgeIndex l) x.p) p1 p2
+      ((e1.kept _ (by decide)).trans entry.req.base)
+      ((e2.kept _ (by decide)).trans call.stack) tree' key' tr1 tr2 b1.length b2.length
+    subst rs
+    have shared : Shared l I z :=
+      ⟨b2.tree.trans call.tree.symm,
+        fun _ hf _ hk => (agreement out1 out2 key' tree' hf hk).symm,bits⟩
+    obtain ⟨k,path,tr,cap⟩ := b2.path
+    exact ⟨ok,v,z,n,call,lim,side,counts,fields,b2,shared,k,call.path.trans path,call.trace.trans tr,cap⟩
+  obtain ⟨allowed,left⟩ := model _ (.inl rfl)
+  exact ⟨t,qs,I,b1,⟨b1.tree,fun _ _ _ _ => rfl,bits⟩,entry.physicalTree,
+    top,prev,fresh,allowed,left,(model _ (.inr rfl)).2⟩
+
+#print axioms Entry.physicalTree
+#print axioms Entry.commonBuild
+end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

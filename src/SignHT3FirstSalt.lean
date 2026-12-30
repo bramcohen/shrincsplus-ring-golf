@@ -19,14 +19,14 @@ open Alias29.U2752.Top (Top2752)
 open Alias29.U2752.HT3.Root (Accepted Readable Workspace accept aligned successCost)
 
 variable {s tree : MachineState} {S : OpenScan} {t : Top2752 S.toScan}
-  {h : Hash} {m n i j : ℕ} {input : ShrincsGolf.Input images2752.sizes .sign}
+  {h : Hash} {m n i j : ℕ} {input : ShrincsGolf.Input legacy2752.sizes .sign}
 
 /-- Include the seed query, all digest queries, and the final reject. -/
 theorem Roots.skipped (roots : Roots tree (S.chosen t.out))
     (state : tree.getReg .x2 = 0x18d0)
     (frame : ∀ a, StartupWord a ∨ (0x10000 ≤ a.toNat ∧ a.toNat < 0x40000) →
-      tree.getMem a = (initialState images2752 .sign input).getMem a)
-    (skip : ∀ l, l < 2^25 → selection (initialState images2752 .sign input) h
+      tree.getMem a = (initialState legacy2752 .sign input).getMem a)
+    (skip : ∀ l, l < 2^25 → selection (initialState legacy2752 .sign input) h
       (TopTokens.mark (S.pair t.out)) l = none) :
     ∃ last k c, last.pc = 0x136c ∧ k ≤ 55507 + 249*2^25 + 3 ∧ c ≤ 55654 + 378*2^25 + 3 ∧
       ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel+k) (tree.setPC 0x1018)) =
@@ -46,8 +46,8 @@ start at the root scan and use the same fixed HASH. -/
 theorem Roots.from_root_total (roots : Roots (Alias29.U2752.HT3.Root.chosen s i j) (S.chosen t.out))
     (ready : Alias29.U2752.HT3.Root.Ready s 0x5808 0x1010 m n)
     (first : TopCombine.First (TopBatch.prepared s) m n i j)
-    (space : Workspace (initialState images2752 .sign input) s) (h : Hash) :
-    let z := initialState images2752 .sign input
+    (space : Workspace (initialState legacy2752 .sign input) s) (h : Hash) :
+    let z := initialState legacy2752 .sign input
     let mark := TopTokens.mark (S.pair t.out)
     let cost := successCost n i j
     ∃ tree, Accepted s tree 0x1010 m n i j ∧ Roots tree (S.chosen t.out) ∧
@@ -61,7 +61,7 @@ theorem Roots.from_root_total (roots : Roots (Alias29.U2752.HT3.Root.chosen s i 
           c ≤ cost + 55658 + 378*2^25 ∧
           ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel+k) s) =
             ⟨.failure,halt last,c,1+2^25⟩)) := by
-  rcases first_or_none (initialState images2752 .sign input) h (TopTokens.mark (S.pair t.out))
+  rcases first_or_none (initialState legacy2752 .sign input) h (TopTokens.mark (S.pair t.out))
       with ⟨r,p,found⟩ | skipped
   · obtain ⟨tree,v,k,c,out,data,done,hk,hc,path⟩ :=
       roots.from_root_preserved (h := h) ready first space found.limit found.skip found.hit

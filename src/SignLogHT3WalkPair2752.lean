@@ -6,7 +6,7 @@ The pair insertion after a match, in any image holding the hash and twin code
 (docs/reduction/HT3FirstPassWalk2752.md, event 4).
 
 * `pair_insert` : from the pair entry `base+136` with `PairReady`, `Space` and the list shape, one
-  HASH, the store and the twin scan reach the twin exit, as an exact-endpoint `FixedSegment` of
+  HASH, the store and the twin scan reach the twin exit, as an exact-endpoint `LiveSegment` of
   one block and at most `60 + 7n + 8` ordinary cycles.
 * `Heap.store_inputs` : at a nonroot frame with room, `Space`, the modulus and the list shape
   hold.
@@ -32,7 +32,7 @@ theorem pair_insert (hc : CodeAt im base TopHash.code) (twins : CodeAt im (base+
     (slotRoom : (TopHash.slot s).toNat + 32 ≤ MEMORY_BYTES)
     (frameAligned : (s.getReg .x4).toNat % 8 = 0)
     (before : (s.getReg .x4).toNat + 8 ≤ (TopHash.start s).toNat) (hash : Hash) :
-    ∃ u v k, FixedSegment im hash (Eq v) s 1 (60+k) ∧ k ≤ 7*n+8 ∧
+    ∃ u v k, LiveSegment im hash (Eq v) s 1 (60+k) ∧ k ≤ 7*n+8 ∧
       TopTwins.Exit u v n (base+308) ∧ v.pc = TopTwins.target (base+308) (s.getReg .x7) ∧
       TopHash.Saved s u (hash (hashInput (TopHash.pairState s base))) (s.getReg .x17)
         (s.getReg .x18) m := by
