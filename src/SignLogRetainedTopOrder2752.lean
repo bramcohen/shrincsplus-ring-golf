@@ -28,10 +28,11 @@ structure TopRun (x : Paid) (d a t : MachineState) : Prop where
   first : FirstSeek x.sk x.m x.h a
   boot : TopStart x.h (x.sk.extractLsb' 128 128) a
   walk : WalkCopy x.h a t d
+  kept : Alias29.U2752.Retained.Kept a x.tree
 
 theorem Launch.topRun (launch : Launch x d w) : ∃ a t, TopRun x d a t := by
-  obtain ⟨a,t,first,boot,walk⟩ := SignerLog.HT3Walk.walkCopy launch
-  exact ⟨a,t,first,boot,walk⟩
+  obtain ⟨a,t,first,boot,walk,kept⟩ := SignerLog.HT3Walk.walkCopy launch
+  exact ⟨a,t,first,boot,walk,kept⟩
 
 theorem topTurn (p : Place) (le : j ≤ HT3.top p.2.2.2.val) :
     (HT3.word (HT3.key p.2.2.2.val) >>> j).toNat % 2 = 0 ↔

@@ -1,3 +1,4 @@
+import SignLogRetainedBankBase2752
 import SignLogScanBanks2752
 import SignLogRetainedSuccess2752
 import SignLogRetainedResume2752
@@ -97,6 +98,7 @@ structure StageReturn (x : Paid) (d : MachineState) (l : Layer)
   req : Request retryExtra x.old d x.p x.n x.k l s
   keep : Attached.Route.LowerCall.Preserved s t
   call : SelectedUpper x.h l t
+  bankFrom : BankFrom x.old t
   archive : ArchiveAt x.h x.p l s t
 
 def handedStep (x : Paid) (d : MachineState) (l : Layer)
@@ -109,7 +111,7 @@ def handedStep (x : Paid) (d : MachineState) (l : Layer)
   ∃ stage : PathWire.Stage x.p (lower l) s z,
     (stage.last = u ∧ StageReturn x d l s stage.first ∧ Attached.Route.Picked x.p l stage.pairs stage.first) ∧ Handed l stage ∧
     sourceBounds x.p l stage.first stage.pairs ∧
-    PathWire.LowerSiblings x.p (lower l) stage.pairs stage.first ∧ TopBank z ∧ nextBank l z
+    PathWire.LowerSiblings x.p (lower l) stage.pairs stage.first ∧ BankFrom x.old z ∧ nextBank l z
 
 def priorTo (x : Paid) (d w : MachineState) : Layer → MachineState → Prop
   | .ht2, s => s = w
@@ -146,7 +148,7 @@ theorem history :
     ∃ z, Prefix image x.h ownerStop u z
         (revealSteps .ht0 + advanceCost .ht0) ∧
       LowerFrame u z ∧ Attached.Route.Ring retryExtra x.old d x.p x.n x.k z ∧
-      readTarget z = y ∧ HasCounts z ∧ TopBank z ∧ nextBank .ht0 z ∧
+      readTarget z = y ∧ HasCounts z ∧ BankFrom x.old z ∧ nextBank .ht0 z ∧
       PathWire.Stored (PathWire.profile x.p) z ∧
       ∃ pr : PathWire.Prior x.p d z,
         pr.call2 = w ∧ pr.ring = z ∧ HeadTrail pr ∧ HeadTrail.Inputs pr ∧

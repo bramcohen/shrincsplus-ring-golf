@@ -42,7 +42,7 @@ structure Front (x : Paid) (d w : MachineState) (y : ℕ) (u s a b : MachineStat
   table : HasCounts s
   ring : Ring retryExtra x.old d x.p x.n x.k s
   target : readTarget s = y
-  topBank : TopBank s
+  topBank : BankFrom x.old s
   choices : nextBank .ht0 s
   stored : PathWire.Stored (PathWire.profile x.p) s
   trail : ∃ pr : PathWire.Prior x.p d s, pr.call2 = w ∧ pr.ring = s ∧
@@ -95,7 +95,7 @@ theorem firstSeeks (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) :
   refine ⟨s,a,b,pre,fr,tab,ring,target,top,bank,stored,⟨pr,call,endAt,trail,inputs,marks⟩,
     salt,goodJump _ _ _ rfl,run,traced.frame,
     .of_frame (fun q hq => traced.high q ((by decide : 0x800000 ≤ 0x830000).trans hq.1)),
-    traced.high,traced.high.top top,
+    traced.high,traced.high.top top.small,
     ?_,traced.fresh,traced.headers,traced.fields,traced.high.next bank,traced.trace,run.initial,?_,⟨i,left,by omega⟩,j,right,by omega⟩
   · intro q hq
     have lo : 0x70678 ≤ q.toNat := by omega

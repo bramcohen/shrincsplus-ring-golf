@@ -68,6 +68,17 @@ theorem matchModels (entry : Entry x d w l y u s) (bounds : RecordBounds x.p l)
       fun _ => ⟨frame _ (by unfold Safe; decide),pairs,pick⟩⟩,
       .inr ⟨physical.one,b,c,a,f,first,second,same,fresh,pairs,pick,⟨source,finish.2,arc⟩,siblings⟩⟩
 
+theorem Builder.retained {h : Hash} {l : Layer} {s t : MachineState} {qs : List Query}
+    (build : Builder h l s t qs) : Alias29.U2752.Retained.Kept s t := by
+  obtain ⟨u,lead,built⟩ := build.cut
+  apply Alias29.U2752.Retained.Kept.of_frame
+  intro q hq
+  have low := hq.1
+  refine Eq.trans (built.fixed q (.inr (.inr (.inr low)))) ?_
+  apply lead.mem <;> rintro rfl <;> exact absurd low (by decide)
+
+#print axioms Builder.retained
+
 theorem lowerReturnsOfRecords (bounds : RecordBounds x.p l) : LowerReturns x d w l y u s := by
   intro launch entry f
   obtain ⟨t,qs,I,build,shared,tree,top,prev,fresh,allow,left,right⟩ :=
@@ -85,7 +96,8 @@ theorem lowerReturnsOfRecords (bounds : RecordBounds x.p l) : LowerReturns x d w
     (banks.lower fresh) shared.2.2 ⟨t,qs,build,shared,banks.buffer⟩ tree valid run.result base chosen
   obtain ⟨i,path,_,cap⟩ := build.path
   obtain ⟨k,search,_,cost⟩ := run.path
-  refine ⟨v,_,qs ++ rs,path.trans (setup.trans search),?_,rep,frame,banks.top top,
+  refine ⟨v,_,qs ++ rs,path.trans (setup.trans search),?_,rep,frame,
+    (entry.top.move build.retained).extend banks,
     allowJoin allow ok,aligned⟩
   have enough := Retry.request_room x.p l
   unfold Retry.allowance

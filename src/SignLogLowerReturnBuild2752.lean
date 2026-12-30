@@ -39,7 +39,7 @@ theorem Entry.commonBuild (entry : Entry x d w l y u s) (launch : Launch x d w) 
       TopBank t ∧ incomingBank l t ∧ nextBank l t ∧ heapAllowed x.p l qs ∧
       ModelBuild x s l y h qs I (baseAt x.p l) ∧ ModelBuild x s l y h qs I (chosenAt x.p l) := by
   obtain ⟨t,r,qs,i,b1,e1,out1,tr1⟩ := buildOne h entry.req.pc entry.req.base entry.req.link
-  obtain ⟨top,prev,fresh⟩ := Leaf.requestBanks entry.req e1 out1 entry.top entry.current
+  obtain ⟨top,prev,fresh⟩ := Leaf.requestBanks entry.req e1 out1 entry.top.small entry.current
   let I : Inputs := ⟨fun f k => t.getMem (source f k),s.getReg .x11⟩
   have bits : ∀ f, f < leaves l → ∀ k ∈ [2,5,8], (I.triple f k).toNat < 2 :=
     fun _ hf _ hk => flags out1 hf hk

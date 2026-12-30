@@ -19,7 +19,7 @@ theorem ownerBodyBank {x : Paid} {d w u : MachineState} {y : ℕ}
       Succeeds image x.h u (700000359+1)) ∧
     ((evalWithAnswerFn x.h (owner x.v x.r x.a x.p y)).2 = none →
       Miss u (haltRun x.h u).1 .owner (haltRun x.h u).2.steps 700000359 ∧
-      HasCounts (haltRun x.h u).1 ∧ TopBank (haltRun x.h u).1) := by
+      HasCounts (haltRun x.h u).1 ∧ BankFrom x.old (haltRun x.h u).1) := by
   obtain ⟨s,a,b,f⟩ := firstSeeks launch ready
   exact ownerBodyFromSeeks f (Live.pairedSeeks f launch init)
 

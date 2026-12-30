@@ -108,13 +108,13 @@ private theorem handHigh {r k : ℕ} {pairs : Lower.Pairs} {t : MachineState}
     by rintro rfl; exact absurd hq (by decide),.inr (by omega)⟩
 
 theorem banksOfStep {t : MachineState} (a : handedStep x d l s y u t) :
-    TopBank t ∧ nextBank l t := by
+    BankFrom x.old t ∧ nextBank l t := by
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,b,c⟩ := a
   exact ⟨b,c⟩
 
 structure Entry (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
     (u s : MachineState) : Prop where
-  top : TopBank s
+  top : BankFrom x.old s
   current : incomingBank l s
   prior : priorTo x d w l s
   req : Request retryExtra x.old d x.p x.n x.k l s
@@ -127,7 +127,7 @@ def ProductAt (x : Paid) (l : Layer) (y : ℕ) (s : MachineState) : Prop :=
   finished x.h (stop l) (addr (judgeIndex l) x.p) (start x.v (baseAt x.p l) y l) ∧
   ∃ t i, Prefix image x.h (stop l) s t i ∧
     i + (684 * Attached.Route.depth x.p l + 682) ≤ reportSteps l ∧
-    Report retryExtra x.p l s t ∧ HasCounts t ∧ TopBank t ∧
+    Report retryExtra x.p l s t ∧ HasCounts t ∧ BankFrom x.old t ∧
     MatchReport x.h x.v t l y x.p (baseAt x.p l) (chosenAt x.p l) ∧
     (t.getReg .x10 = 1 → nextBank l t ∧ PathWire.Span s t ∧ (HeadFrame s t ∧ Attached.Route.LowerCall.Preserved s t) ∧
       ∃ pairs, Picked x.p l pairs t ∧ (sourceBounds x.p l t pairs ∧ SelectedUpper x.h l t ∧ ArchiveAt x.h x.p l s t) ∧
@@ -138,7 +138,7 @@ theorem entryOfIncoming (launch : Launch x d w) (inc : incoming x d w l y u) :
   cases l with
   | ht2 =>
     obtain ⟨rfl,rfl⟩ := inc
-    exact ⟨w,launch.bank,launch.bank,rfl,launch.request,launch.counts,⟨0,Prefix.refl,by decide⟩,
+    exact ⟨w,⟨launch.bank,((BankFrame.attached launch.hit).trans (.of_path launch.frame)).kept⟩,launch.bank,rfl,launch.request,launch.counts,⟨0,Prefix.refl,by decide⟩,
       ⟨fun _ _ => rfl,fun _ _ => rfl⟩,.inl ⟨rfl,rfl⟩⟩
   | ht1 =>
     obtain ⟨v,z,prev,step⟩ := inc
@@ -156,7 +156,7 @@ theorem lowerBodyFromReport (a : Entry x d w l y u s) (r : ProductAt x l y s) :
     finished x.h (stop l) (addr (judgeIndex l) x.p) (start x.v (baseAt x.p l) y l) ∧
     Compare x.h x.v u l y (baseAt x.p l) (chosenAt x.p l)
       (nextReady x d w l) (allowance l) ∧ HasCounts (treeRun x.h u l).1 ∧
-      TopBank (treeRun x.h u l).1 := by
+      BankFrom x.old (treeRun x.h u l).1 := by
   obtain ⟨base,t,i,runP,budget,rep,tab,top,matchR,keep⟩ := r
   obtain ⟨k,pre,room⟩ := a.pre
   have path := pre.trans runP
@@ -188,9 +188,9 @@ theorem lowerBodyFromReport (a : Entry x d w l y u s) (r : ProductAt x l y s) :
       ⟨t,v,pairs,prev.table,span,out,mid,reveal⟩
     refine ⟨compare_of_paths (fun _ => ?_) (fun no => (no yes).elim) small,?_⟩
     · exact ⟨sub,v,k+i+j,full,cost,⟨s,z,a.prior,same,tabV,post,last,next,
-        carry.trans same,tabZ,stage,⟨rfl,⟨a.req,kept,call,archive⟩,pick⟩,⟨head,hand⟩,bounds,slots,high.top top,high.next bank⟩,frame⟩
+        carry.trans same,tabZ,stage,⟨rfl,⟨a.req,kept,call,top,archive⟩,pick⟩,⟨head,hand⟩,bounds,slots,top.extend (fun q lo _ => high q lo),high.next bank⟩,frame⟩
     · rw [(full.result (cost.trans small)).1]
-      exact ⟨tabV,treeHigh.top top⟩
+      exact ⟨tabV,top.extend (fun q lo _ => treeHigh q lo)⟩
   · have zero := matchR.2 yes
     have cost : k+i+4 ≤ allowance l := by omega
     obtain ⟨v,pv,fail⟩ := report_miss path a.frame rep zero cost
@@ -204,7 +204,7 @@ theorem lowerBodyFromReport (a : Entry x d w l y u s) (r : ProductAt x l y s) :
     have state : (treeRun x.h u l).1 = z := congrArg Prod.fst endZ
     rw [state]
     have high : highFrame t z := fun q _ => mem q
-    exact ⟨allCounts.preserve tab (fun q _ => mem q),high.top top⟩
+    exact ⟨allCounts.preserve tab (fun q _ => mem q),top.extend (fun q lo _ => high q lo)⟩
 
 #print axioms PathWindow.suffixCounted
 #print axioms highFrame.top

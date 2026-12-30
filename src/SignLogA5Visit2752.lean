@@ -15,10 +15,10 @@ set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 3200000
 
-theorem launchVisit {x : Paid} {d w : MachineState} (launch : Launch x d w) :
+theorem launchVisitFrom {x : Paid} {d w : MachineState} (launch : Launch x d w) :
     let T := (program x.v).S x.r x.a
     Reached x.h T x.p ∧ ComparedVisit x.h w T x.p 2794000000 ∧
-      ∀ f, T.outcome x.h x.p = .inl f → TopBank (runPrefix x.h w f).1 := by
+      ∀ f, T.outcome x.h x.p = .inl f → BankFrom x.old (runPrefix x.h w f).1 := by
   intro T
   let u := (treeRun x.h w .ht2).1
   let v := (treeRun x.h u .ht1).1
@@ -70,10 +70,10 @@ theorem launchVisit {x : Paid} {d w : MachineState} (launch : Launch x d w) :
       obtain ⟨_,yes,no⟩ := ownerBodyBank launch inc init
       exact ⟨yes,fun bad => (no bad).1⟩) (by decide +kernel)
   have kept : ∀ f, T.outcome x.h x.p = .inl f →
-      HasCounts (runPrefix x.h w f).1 ∧ TopBank (runPrefix x.h w f).1 := by
+      HasCounts (runPrefix x.h w f).1 ∧ BankFrom x.old (runPrefix x.h w f).1 := by
     intro f bad
     refine of_stages (T := T) (h := x.h) (p := x.p)
-      (P := fun j => HasCounts (runPrefix x.h w j).1 ∧ TopBank (runPrefix x.h w j).1)
+      (P := fun j => HasCounts (runPrefix x.h w j).1 ∧ BankFrom x.old (runPrefix x.h w j).1)
       ?_ ?_ ?_ ?_ bad
     · exact fun _ => third.2.2
     · exact fun h3 _ => (second h3).2.2
@@ -82,5 +82,13 @@ theorem launchVisit {x : Paid} {d w : MachineState} (launch : Launch x d w) :
       exact ((ownerBodyBank launch (near h3 h2 h1) init).2.2 no).2
   exact ⟨clean,⟨both.1,both.2,fun f e => (kept f e).1⟩,fun f e => (kept f e).2⟩
 
+theorem launchVisit {x : Paid} {d w : MachineState} (launch : Launch x d w) :
+    let T := (program x.v).S x.r x.a
+    Reached x.h T x.p ∧ ComparedVisit x.h w T x.p 2794000000 ∧
+      ∀ f, T.outcome x.h x.p = .inl f → TopBank (runPrefix x.h w f).1 := by
+  obtain ⟨reach,comp,keep⟩ := launchVisitFrom launch
+  exact ⟨reach,comp,fun f bad => (keep f bad).small⟩
+
+#print axioms launchVisitFrom
 #print axioms launchVisit
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

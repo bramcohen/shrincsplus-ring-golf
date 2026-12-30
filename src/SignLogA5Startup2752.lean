@@ -62,6 +62,31 @@ theorem jointHit : HitData := by
     Signer.Scan.HT3.Opening.roots_of_cells
       (hitCellsOfBatch installedBatchInsertion sk m h r t n first walk le pre flag)⟩
 
+theorem keptChoice {μ : Uniform2752.Digest.Mark}
+    (chosen : Signer.Scan.Chosen (tailEntry sk m) μ t)
+    (cap : n ≤ 4416094483)
+    (path : Prefix image h either (Signer.Entry.treeState (tailEntry sk m)) t n)
+    (pc : t.pc = 0x1010) (hit : t.getReg .x10 ≠ 0) :
+    Alias29.U2752.Retained.Kept t (evalWithAnswerFn h (bothRun sk m)).1 := by
+  have pre := ((enter_quiet sk m).sound h).1.trans path
+  have limit : 4416150000 ≤ CYCLE_LIMIT := by decide +kernel
+  obtain ⟨u,j,bound,post,stop,kept⟩ := frameAfterChoice (input := (sk,m)) h chosen
+  have run := (pre.trans ((leave_quiet pc hit).sound h).1).trans post
+  have done : either u := .inl stop
+  have reached := run.finish (.inl done) (show 4+n+1+(j+3619) ≤ CYCLE_LIMIT by omega)
+  have state : (evalWithAnswerFn h (bothRun sk m)).1 = u := congrArg Prod.fst reached
+  rw [state]
+  exact kept.kept
+
+theorem Returned.keptBoot {p : Alias29.Images.FieldTree.Node × Alias29.Images.FieldTree.Node}
+    (ret : Returned sk m h p t) :
+    Alias29.U2752.Retained.Kept t (evalWithAnswerFn h (bothRun sk m)).1 := by
+  obtain ⟨n,_,cap,path,_⟩ := ret.trace
+  exact keptChoice ret.chosen cap path ret.pc ret.hit
+
+#print axioms keptChoice
+#print axioms Returned.keptBoot
+
 theorem banksAtBoot {sk : SecretKey} {m : Message} {h : Hash}
     (ok : bootStop (evalWithAnswerFn h (bothRun sk m)).1) :
     StartupBanks (evalWithAnswerFn h (bothRun sk m)).1 := by

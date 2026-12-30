@@ -18,7 +18,7 @@ theorem lowerBodyBank {x : Paid} {d w u : MachineState} {l : Layer} {y : ℕ}
     finished x.h (stop l) (addr (judgeIndex l) x.p) (start x.v (baseAt x.p l) y l) ∧
     Compare x.h x.v u l y (baseAt x.p l) (chosenAt x.p l)
       (nextReady x d w l) (allowance l) ∧ HasCounts (treeRun x.h u l).1 ∧
-      TopBank (treeRun x.h u l).1 := by
+      BankFrom x.old (treeRun x.h u l).1 := by
   obtain ⟨s,entry⟩ := entryOfIncoming launch inc
   exact lowerBodyFromReport entry (entryProduct launch entry)
 

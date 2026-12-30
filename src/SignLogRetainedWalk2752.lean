@@ -64,7 +64,8 @@ structure WalkCopy (h : Hash) (r t d : MachineState) : Prop where
 
 theorem walkCopy {x : Paid} (launch : Launch x d w) :
     ∃ r t, FirstSeek x.sk x.m x.h r ∧
-      HT3Clear.TopStart x.h (x.sk.extractLsb' 128 128) r ∧ WalkCopy x.h r t d := by
+      HT3Clear.TopStart x.h (x.sk.extractLsb' 128 128) r ∧ WalkCopy x.h r t d ∧
+      Alias29.U2752.Retained.Kept r x.tree := by
   obtain ⟨old,_,_,_⟩ := x.returned.boot
   obtain ⟨r,t,n,first,top,walk,cap,path,_⟩ := jointReturnTop x.sk x.m x.h
   have pre := ((enter_quiet x.sk x.m).sound x.h).1.trans path
@@ -83,7 +84,11 @@ theorem walkCopy {x : Paid} (launch : Launch x d w) :
   have saved := sameCopy frame.path base (launch.hit.saved x.scan.carry.path)
   have inv := walk.1.inventory installedBatchInsertion (initialInventory first.loaded)
   obtain ⟨left,right,tags⟩ := walk.children hit inv
-  exact ⟨r,t,first,top,walk,hit,saved,inv,tags,source_mem inv.records left right⟩
+  have ht := keptChoice (sk := x.sk) (m := x.m) chosen (by omega : n ≤ 4416094483) path walk.2.1 hit
+  have atBoot := x.returned.keptBoot
+  have toT := walk.1.writes.fromSeek first.loaded
+  exact ⟨r,t,first,top,⟨walk,hit,saved,inv,tags,source_mem inv.records left right⟩,
+    toT.kept.trans fun i hi => (atBoot i hi).symm.trans (ht i hi)⟩
 
 #print axioms sameCopy
 #print axioms WalkReturn.children

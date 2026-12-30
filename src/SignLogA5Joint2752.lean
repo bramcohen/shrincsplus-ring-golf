@@ -1,3 +1,4 @@
+import SignLogRetainedBankBase2752
 import SignLogA5SeekCalls2752
 import SignLogBootComplete2752
 import SignLogStartupBanks2752
@@ -55,7 +56,7 @@ structure TopStart (h : Hash) (seed : BitVec 128) (r : MachineState) : Prop wher
   tree : r.getMem 0x2008 = 0
   opening : ∃ t u, Stored t u (h (TopHash.packet (words t))) ∧
     HT3.FirstEntry.Parent u r ∧ HT3.FirstEntry.BelowHeap t u ∧ t.getMem 0xb2008 = 0
-  builder : ∃ s t, LeafAll.Returned .sign h seed s t ∧
+  builder : ∃ s t, LeafAll.Returned .sign h seed s t ∧ Alias29.U2752.Retained.Kept t r ∧
     ∀ q : Word, 0x80000 ≤ q.toNat → q.toNat < 0x92000 → r.getMem q = t.getMem q
 
 theorem boundedJoint {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getReg .x11 = 0)
@@ -99,7 +100,7 @@ theorem boundedJoint {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getReg .x11
     omega
   · refine ⟨(done.keep 0x2008 (by decide) (by decide)).trans
       (tree.trans (d.saved.2.trans (out.index.trans zero))),
-      ⟨t,u,record,done,below,d.saved.2.trans (out.index.trans zero)⟩,v,t,d,?_⟩
+      ⟨t,u,record,done,below,d.saved.2.trans (out.index.trans zero)⟩,v,t,d,(HT3.Launch.bank_first above done).kept,?_⟩
     intro q lo hi
     apply Eq.trans _ (below q (.inr (by omega)))
     apply done.keep

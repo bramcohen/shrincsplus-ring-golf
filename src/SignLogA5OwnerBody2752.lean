@@ -22,17 +22,17 @@ def pairedCounted (h : Hash) (p : Place) (s t : MachineState) (b : ℕ) : Prop :
         u.getReg .x2 = 0x18d0 ∧ LowerFrame s u ∧ countFrame s u ∧ Kept s u ∧
         i+(k-45) ≤ b ∧ j+(l-45) ≤ CYCLE_LIMIT)
 
-theorem ownerBodyFromPair {h : Hash} {u s v : MachineState}
+theorem ownerBodyFromPair {tree : MachineState} {h : Hash} {u s v : MachineState}
     {p : Place} {r : Salt} {a : BitVec 256} {y : ℕ}
     (pre : Prefix image h ownerStop u s 359) (fr : LowerFrame u s)
-    (ok : HasCounts s) (bank : TopBank s)
+    (ok : HasCounts s) (bank : BankFrom tree s)
     (pair : pairedCounted h p s (ownerStart v r a p y) 700000000) :
     finished h ownerStop (.leaf p) (ownerStart v r a p y) ∧
     ((evalWithAnswerFn h (owner v r a p y)).2 = some () →
       Succeeds image h u (700000359+1)) ∧
     ((evalWithAnswerFn h (owner v r a p y)).2 = none →
       Miss u (haltRun h u).1 .owner (haltRun h u).2.steps 700000359 ∧
-      HasCounts (haltRun h u).1 ∧ TopBank (haltRun h u).1) := by
+      HasCounts (haltRun h u).1 ∧ BankFrom tree (haltRun h u).1) := by
   have small : 700000359 ≤ CYCLE_LIMIT := by decide
   obtain ⟨x,w,i,j,left,right,alt⟩ := pair
   rcases alt with ⟨tx,tw,cost,room⟩ | ⟨k,l,cx,cw,stack,frame,cf,kept,cost,room⟩

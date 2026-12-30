@@ -39,7 +39,7 @@ theorem ownerBodyFromSeeks {x : Paid} {d w u s a b : MachineState} {y : ℕ}
       Succeeds image x.h u (700000359+1)) ∧
     ((evalWithAnswerFn x.h (owner x.v x.r x.a x.p y)).2 = none →
       Miss u (haltRun x.h u).1 .owner (haltRun x.h u).2.steps 700000359 ∧
-      HasCounts (haltRun x.h u).1 ∧ TopBank (haltRun x.h u).1) := by
+      HasCounts (haltRun x.h u).1 ∧ BankFrom x.old (haltRun x.h u).1) := by
   obtain ⟨i,left,il⟩ := front.left
   obtain ⟨j,path,jl⟩ := front.permittedRun
   have room : 33688580 ≤ CYCLE_LIMIT := by decide

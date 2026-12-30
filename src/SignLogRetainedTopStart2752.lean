@@ -50,7 +50,7 @@ theorem StaticCopy.treeZero (copy : StaticCopy r v) (boot : TopStart hash seed r
 
 theorem StaticCopy.written (copy : StaticCopy r v) (boot : TopStart hash seed r)
     (bound : n < 412) : LeafAll.Written .sign hash v (n/12) (n%12) := by
-  obtain ⟨s,t,done,saved⟩ := boot.builder
+  obtain ⟨s,t,done,_,saved⟩ := boot.builder
   obtain ⟨a,b,out,words⟩ := done.written n bound
   refine ⟨a,b,out,?_⟩
   intro k lt
