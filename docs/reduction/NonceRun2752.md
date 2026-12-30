@@ -742,3 +742,37 @@ upper membership, chain, release and operands, and for queries away
 from the middle marker p the middle decoder and the selected label
 data. Equality of the full candidate answer arrays, the actual
 signing function and the background hash would be too strong.
+
+### Assembly on the installed draw
+
+Use Installed.trial at the actual destination table with pk the
+keygen evaluation (default zero), also on the complement of usable.
+Assume base determines coins and both secret halves, the trial
+sites are in D, and the installed tree is the trial compilation
+on usable rows. The common condition follows from Fibre.keygen,
+the pay condition from trialPoint and installedPay on all copies.
+The same argument works for any trial with the indicated hash,
+common property, point, onDraw and off identities.
+
+For a marked witness at z choose y,j by AtSource. Source usability
+is forced by Clear and the all-true event on unusable rows. Use
+Traced at y, the secret at its base and the trial hash to form
+quarterGate. Retain the equality of its G with the actual gate at
+y: substitute the size equality in OnDraw, then the projection is
+definitionally that gate. Choose this gate together with the source
+index, usability, old trial equality and base equality. Choosing
+only a QuarterGate would hide which gate's fields to replay.
+
+Use a recipe indexed by base and marked place that computes the
+view and the off-place retained flags from the finite snapshot.
+The per-copy installation conditions compare the reconstructed
+fields with the installed gate at that copy in both directions,
+and require flag agreement only away from the marked place.
+Instantiate at y and z, rewriting base y to base z. The source
+implication uses reconstructed-to-installed, the target implication
+installed-to-reconstructed. The fixed point identifies the two
+trial parameters. Applying localFacts with these witnesses,
+the actual draw, and one signer transition for every active node
+constructs RunGrid.facts. In particular neither the recipe nor its
+per-copy correctness statement needs the index of a previous visit
+or a proof about the occurrence of an input event.
