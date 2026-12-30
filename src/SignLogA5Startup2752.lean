@@ -70,12 +70,12 @@ theorem banksAtBoot {sk : SecretKey} {m : Message} {h : Hash}
   have limit : 4416150000 ≤ CYCLE_LIMIT := by decide +kernel
   by_cases zero : t.getReg .x10 = 0
   · exact (missExcludesBoot pre (by omega) walk.2.1 zero ok).elim
-  obtain ⟨chosen,log,words,_⟩ := jointHit sk m h r t n first walk cap path zero
-  obtain ⟨u,j,bound,post,_,frame,kept⟩ :=
-    banksAfterChoice (input := (sk,m)) h chosen rfl log words banks
+  have chosen := (jointHit sk m h r t n first walk cap path zero).1
+  obtain ⟨u,j,bound,post,stop,kept⟩ :=
+    banksAfterChoice (input := (sk,m)) h chosen banks
   have run := (pre.trans ((leave_quiet walk.2.1 zero).sound h).1).trans post
   let total := 4 + n + 1 + (j+3619)
-  have done : either u := .inl frame.pc
+  have done : either u := .inl stop
   have reached := run.finish (.inl done) (show total ≤ CYCLE_LIMIT by unfold total; omega)
   have state : (evalWithAnswerFn h (bothRun sk m)).1 = u := congrArg Prod.fst reached
   rw [state]
