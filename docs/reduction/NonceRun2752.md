@@ -937,3 +937,22 @@ queries it is by construction. Compose the two transports. This
 gives UpperMatch with no condition on off-trace chain answers
 of the ordinary tables. It does not select a middle menu or
 infer the input invariant from unrestricted rows.
+
+### Composition with ReaderPhysicalSupplier2752
+
+Take the cache and hidden predicate at the original Member. Take
+profile and cap at the base. Require Supplier.Supplied at every
+usable row's cacheMenu and Supplier.Agrees at each other place
+for two usable rows of equal base and off-place trial answers.
+Call this pair of requirements CacheEvidence. The extracted cache
+and its selected value are supplied by the run, never chosen
+by the reconstruction proof.
+
+Given UpperRows, use upperLocal on those two rows. Rewrite the
+second profile and cap along the base equality. The two points
+are both point2752 by construction. Apply Supplied.matchOf to
+the two witnesses, point equality, Agrees and UpperMatch. This
+gives CacheLocal. Then menuOfCache gives MenuRows whenever there
+is a usable row. Applying cacheGrid directly covers the empty
+case too. These implications leave the physical extraction of
+CacheEvidence and the ordinary upper origin explicit.
