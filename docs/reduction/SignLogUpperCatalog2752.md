@@ -6,7 +6,7 @@ the local interface can avoid quantifying over histories.
 
 ```lean
 structure Catalog (l : Layer) (I : Inputs) (h : Hash) (M : ℕ → List Label)
-    extends Sizes l M : Prop where
+    : Prop extends Sizes l M where
   distinct : ∀ j, 2 ≤ j → j < count l → (M j).Nodup
   buckets : ∀ j, j = 2 ∨ j = 3 → ∀ k,
     Bounded (LogHeap.modulus l (j/2)) ((M j).take k)
