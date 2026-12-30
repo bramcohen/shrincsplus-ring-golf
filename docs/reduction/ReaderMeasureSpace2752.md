@@ -218,3 +218,6 @@ decision and the carried record for the child.
 ReaderMeasureDescent2752.Replacement follows Calls D through rec3,
 the three paid rows and rec0. Only a clear owner requires the local
 exit equivalence, at the carry computed on the reference table.
+
+ReaderMeasureMask2752.Replacement.same_failure gives equality of all
+four actual productFail components across the two source keys.
