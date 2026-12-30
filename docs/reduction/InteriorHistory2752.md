@@ -552,3 +552,8 @@ to obtain the scaled schedule comparison for a selected case.
 [HistoryMatch](../../src/Uniform2752InteriorHistoryMatch.lean)
 bounds the positive contact product by the staged fee and the
 remaining site prices, using separate budgets for live and dead sites.
+
+[HistoryPairs](../../src/Uniform2752InteriorHistoryPairs.lean)
+applies the scaled comparison to the family cover and the 75 pair
+ceilings. PairBound and the sum of the supplied ceilings are inputs.
+The spill sum comes from InteriorFoldSpill.
