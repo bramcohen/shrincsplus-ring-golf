@@ -45,3 +45,24 @@ rows. Finish physical_owner_ready with ownerCallback and the stopped
 prefix plus initial potential bounded by 700000000. RingFields and
 Choices concern this very seek. This does not identify roots across
 different hashes.
+
+## Constructing the normalized inputs
+
+For a successful pick use pay_args and decoded' on the 310 instructions
+of paid_decode. Installation writes 0x18f0, 0x18f8 and 0x1908, disjoint
+from the decoded fields (4320 through 4376, 5120 through 5167 and
+0x1900). Neither changing the PC nor these writes change FieldsAt.
+Assume the half-decode table at boot. Its cells lie in
+[0x28200, 0x40000), disjoint from the six payment writes and the
+three installation writes. The decode frame covers this whole range.
+Thus the table holds after the initial jump.
+
+Given Primed at the jump destination, concatenate owner_jump, to_clear,
+select_start and the installed search. The prefix length is bounded by
+
+    1 + 807293 + 32853187 + 24580 + 3519 = 33688580.
+
+Here 807293 is price_bound for the 44 rows. The minimum room over
+heights 4, 5 and 6 is 78854328. This proves the required prefix plus
+potential bound for the resulting seek. The boot state is arbitrary
+and the hash used for the prefix can be chosen independently of it.
