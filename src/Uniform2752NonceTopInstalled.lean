@@ -72,7 +72,7 @@ def memberScan (t : Member F T a D R) :=
 def scanInput (t : Member F T a D R) : SignedRow Supplier.Var :=
   let m := rows t
   let held := TopReplay.keptScan t.val.2.1.1 (ordinaryHash t)
-  {m with signing := {m.signing with pair := (memberScan t).getD m.signing.pair},
+  {m with signing := {m.signing with pair := (memberScan t).getD (0,0)},
           input := {m.input with keep := fun q => m.input.keep q ∨ held q,
                                  fixed := fun q => m.input.fixed q ∨ held q}}
 
@@ -93,20 +93,11 @@ theorem scanOptional (ω : {w // (installedDraw (scanRows rows rules hb) Q sites
     (installedCoeff rs Q sites back ω i j) rfl
     (fun _ mem => ⟨.inl (.inr mem),.inl (.inr mem)⟩)
 
-def ScanSuccess (F : J → Failures) (T : Tags J Z) (a : Adversary size)
-    (D : Finset Query) (R : Type) :=
-  ∀ t : Member F T a D R, (memberScan t).isSome = true
-
-theorem scanOfMembers (ok : ScanSuccess F T a D R)
+theorem scanOfMembers
     (ω : {w // (installedDraw (scanRows rows rules hb) Q sites back).usable w}) (i j : Half) :
     scanAt (scanRows rows rules hb) Q sites back ω i j := by
-  let t := indexAt (scanRows rows rules hb) Q sites back ω
-  obtain ⟨x,eq⟩ := Option.isSome_iff_exists.mp (ok t)
-  unfold scanAt
-  rw [scanOptional rows rules hb Q sites back ω i j]
-  change memberScan t = some ((memberScan t).getD (rows t).signing.pair)
-  rw [eq]
-  rfl
+  exact congrArg (fun x : Option (Node × Node) => x.getD (0,0))
+    (scanOptional rows rules hb Q sites back ω i j)
 
 #print axioms installedCoeff
 #print axioms scanOptional

@@ -44,6 +44,25 @@ variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
 
+theorem actualDefaultPacket {sk : SecretKey} {H h : Hash} {p : Node × Node}
+    (top : (evalWithAnswerFn H (Top.root Top.scanFull sk)).getD (0,0) = p)
+    (agree : ∀ q ∈ rootCells h p, H q = h q) : actualKey sk H = packetKey h p := by
+  have run : Keygen.Local SignerLog.sub (KeygenTie.budgetOf (KeygenTie.tie sk)) KeygenTie.plan sk :=
+    KeygenTie.path_of_tie_at (KeygenTie.tie sk) rfl (KeygenTie.tie_hm sk)
+  have out := (run.run (KeygenTie.tie_fits sk) H).1
+  have input : (evalWithAnswerFn H (KeygenTie.plan.tree sk)).getD KeygenTie.plan.fallback =
+      KeygenTie.narrow p := by
+    rw [KeygenTie.model,evalWithAnswerFn_map,← top]
+    cases evalWithAnswerFn H (Top.root Top.scanFull sk) <;> rfl
+  rw [input] at out
+  have first := agree (merge (KeygenTie.narrow p)) (by simp [rootCells])
+  have second := agree (repeatQ 0 (h (merge (KeygenTie.narrow p)))) (by simp [rootCells])
+  have third := agree (repeatQ 1 (h (repeatQ 0 (h (merge (KeygenTie.narrow p)))))) (by simp [rootCells])
+  simp only [actualKey,programs,machinePrograms,evalWithAnswerFn_map,out]
+  change evalWithAnswerFn H (root (KeygenTie.narrow p)) = evalWithAnswerFn h (root (KeygenTie.narrow p))
+  simp only [root,repeats,evalWithAnswerFn_bind,evalWithAnswerFn_pure,evalWithAnswerFn_hQuery,
+    first,second,third]
+
 def compiled (u : Member F T a D R) : SignedRow V :=
   let r := rows u
   let h := extend D ∅ u.val.2.2.1
@@ -64,9 +83,9 @@ abbrev indexAt := member (compiled rows Q) sites (Q-6) back ω
 def retained : P → Prop := (rows (indexAt rows Q sites back ω)).menu.active
 
 def scanAt : Prop :=
-  evalWithAnswerFn (extend D ∅ ((installedDraw rows Q sites back).lastTable ω.val i j))
-    (Top.root Top.scanFull (key i j)) =
-    some (rows (indexAt rows Q sites back ω)).signing.pair
+  (evalWithAnswerFn (extend D ∅ ((installedDraw rows Q sites back).lastTable ω.val i j))
+    (Top.root Top.scanFull (key i j))).getD (0,0) =
+    (rows (indexAt rows Q sites back ω)).signing.pair
 
 theorem generated (hb : Bank.book ⊆ D) (top : scanAt rows Q sites back ω i j) :
     let u := indexAt rows Q sites back ω
@@ -78,7 +97,7 @@ theorem generated (hb : Bank.book ⊆ D) (top : scanAt rows Q sites back ω i j)
   have atRow : Attached (prepare (compiled rows Q) u).menu (rows u).seed h
       (key i j) (B.gate ω i j) :=
     attachedExpanded (prepare (compiled rows Q)) sites (Q-6) back ω i j
-  exact actualPacket (H := extend D ∅ (B.lastTable ω.val i j)) (sk := key i j)
+  exact actualDefaultPacket (H := extend D ∅ (B.lastTable ω.val i j)) (sk := key i j)
     (p := (rows u).signing.pair) top (rootRead atRow (lastKeeps B ω i j) hb _
       (fun _ m => ⟨.inr m,.inr m⟩))
 
@@ -108,6 +127,7 @@ theorem runMatch (hb : Bank.book ⊆ D) (top : scanAt rows Q sites back ω i j)
     (trialKept a Q (installedDraw rows Q sites back) inside (drawKey (installedDraw rows Q sites back)) (retained rows Q sites back)
       (ω.val,i,j) ω.property)
 
+#print axioms actualDefaultPacket
 #print axioms generated
 #print axioms grid
 #print axioms runMatch

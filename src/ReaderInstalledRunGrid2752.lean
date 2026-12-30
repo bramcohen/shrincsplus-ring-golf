@@ -1,3 +1,6 @@
+import SignLogS11Miss2752
+import SignLogBootComplete2752
+import ReaderWriterReceipt2752
 import ReaderInstalledCompiled2752
 import Uniform2752NonceRecipe
 
@@ -40,6 +43,28 @@ open _root_.Uniform2752.Reader.Prep (Tags)
 open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
 
 namespace SignedRow
+open _root_.Alias29.U2752.SignerLog.CapIssue.Writer (from_result)
+open _root_.Alias29.U2752.SignerLog.History (im)
+open _root_.Alias29.U2752.LogCap.BootProof (physicalBootGoal outerMiss)
+
+theorem activeTop {w : Trial Empty} {t : ℕ} {p : Node × Node}
+    (act : w.Active t) (sign : IsSign w.p w.tree w.x t)
+    (eq : (evalWithAnswerFn w.h (Top.root Top.scanFull w.sk)).getD (0,0) = p) :
+    evalWithAnswerFn w.h (Top.root Top.scanFull w.sk) = some p := by
+  obtain ⟨m,k,es,rel,node⟩ := sign
+  obtain ⟨z,out,_⟩ := act m k es rel node
+  cases top : evalWithAnswerFn w.h (Top.root Top.scanFull w.sk) with
+  | none =>
+    obtain ⟨T,_,_,_,run,halt,_,_,_⟩ := from_result physicalBootGoal out
+    obtain ⟨t,arr,pc,bad⟩ := outerMiss w.sk m w.h top
+    have miss : Issued.Path w.h im True (fun _ => False) t := SignerLog.CapIssue.miss pc bad
+    exact ((arr.peel run halt).halt_post halt miss fun _ e => e.elim).elim
+  | some pair =>
+    rw [top] at eq
+    exact congrArg some (show pair = p from eq)
+
+#print axioms activeTop
+
 variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (rows : Member F T a D R → SignedRow V) (Q : ℕ)
@@ -73,7 +98,7 @@ theorem advance (data : PriorEvidence rows Q sites back inside)
   have scan := top ω z.2.1 z.2.2
   have x := runMatch rows Q sites back ω z.2.1 z.2.2 inside hb scan
     (fun m => hb (Bank.included (saltWire (key z.2.1 z.2.2) m).1.1)) messages
-  exact x.prior rfl scan (data z u t lt ag act sign) ag act sign
+  exact x.prior rfl (activeTop act sign scan) (data z u t lt ag act sign) ag act sign
 
 include messages top in
 def runGrid {C : Type} (base : carrier rows Q sites × Half × Half → C)
