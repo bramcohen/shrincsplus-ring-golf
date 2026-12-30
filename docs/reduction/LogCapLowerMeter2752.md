@@ -67,3 +67,25 @@ and the links of live records. Induct on each chain to transport it,
 including the zero at the final link. The same argument applies to
 a suspended suffix. All proofs are symbolic in the address map
 and use one application of the existing bounded walk per insertion.
+
+## Resuming a root sweep
+
+While the opposite child stays fixed, keep the suffix at the selected
+slot and membership of each remaining address in that child. At the
+first scan the saved cursor is zero, so the bucket determines this
+suffix. On a hit the 13-step scan writes the address of the first
+record's link to the cursor. That address fits in 32 bits and is
+nonzero. The cursor store is disjoint from each live link, so the
+tail at the new selected slot survives. A suspension need preserve
+only that nonzero saved cursor and the live links, including the link
+at which the suffix starts. For an empty suffix the same scan
+advances with unchanged memory. This yields a strict descent on
+suffix length without inspecting the hash. Use the machine scan and
+tail lemmas once each, with symbolic link preservation.
+
+The entry at 0x3c54 reads the parent and prepares the head slot
+in seven further instructions on the indexed path. The entry lemma
+already incorporates this charge. Apply the same insertion argument
+at its loaded state, where the only register change is x9. The chain,
+new record pointer and return register are unchanged. Thus the cost
+from this PC through either return is at most 2567.
