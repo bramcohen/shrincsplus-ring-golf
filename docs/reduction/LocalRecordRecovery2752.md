@@ -163,3 +163,5 @@ trace membership, quotient and writer premises are not discharged
 merely by this induction.
 
 [LocalRecordCuts2752](../../src/LocalRecordCuts2752.lean) implements replay, column recovery and identification of a passing recorded packet.
+
+[LocalRecordStart2752](../../src/LocalRecordStart2752.lean) separates the positive-layer and active-owner membership premises.
