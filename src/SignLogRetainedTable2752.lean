@@ -1,5 +1,5 @@
 import SignLogRetainedEdges2752
-import SignLogRetainedTipRead2752
+import SignLogRetainedTips2752
 import SignLogLinkedRows2752
 
 /-! See SignLogRetainedJoin2752.md. -/
@@ -35,9 +35,6 @@ open Stores.UpperOffer (Tree)
 open Stores.UpperOffer.Callback (Completed Back)
 variable {r : Retained x d w z s i}
 
-def Retained.tipAt (r : Retained x d w z s i) (Y : Fin 4 → PairWrite.Ends) (l : Fin 4) :=
-  (LeafAnswer.node l (evalWithAnswerFn x.h (tipPacket r.a r.wire l (Y l)).run)).extractLsb' 0 128
-
 def Retained.endpoint (r : Retained x d w z s i) (R : Fin 5 → ℕ → BitVec 128) (g : Fin 5) :=
   R g (repeats (profileIndex r.a) g)
 
@@ -53,7 +50,7 @@ structure CreationTable (r : Retained x d w z s i) where
   topMatches : MatchedAt r 4 (r.nodes 4)
   owner : OwnerMade r (r.nodes 0) (Verifier.OwnerRoot.location r.a).val (Verifier.LoadedPath.direction r.a)
   columns : ∀ l v, DrawRead r l (r.pair l) v → Columns x.h r.a r.wire l v (Y l)
-  tips : ∀ l : Attached.Layer, r.tipAt Y (wireIndex l) = r.tipCell l
+  triples : r.triples Y
   topLeaf : Verifier.TreeHead.result x.h (profileIndex r.a) 3 (leafWord r.a 3)
     (Verifier.DrawEntry.tree r.a 3) (r.tipAt Y 3) (BitVec.ofNat 128 (labels r.pr 3)) = r.nodes 4 0
   topTree : TreeMade r 4 (r.nodes 4) (treeKind 3) (Verifier.DrawEntry.tree r.a 3)
@@ -68,7 +65,7 @@ theorem CreationTable.leaves (c : CreationTable r) : ∀ l : Fin 4,
       Verifier.TreeHead.result x.h (profileIndex r.a) (wireIndex l) (leafWord r.a (wireIndex l))
         (Verifier.DrawEntry.tree r.a (wireIndex l)) (r.tipAt c.Y (wireIndex l))
         (BitVec.ofNat 128 (labels r.pr (wireIndex l))) = r.nodes (wireIndex l).succ 0 := by
-    rw [c.tips]
+    rw [c.head.fromTriples c.triples]
     exact low l
   apply HeadTrail.four
   · exact eq .ht0
@@ -106,7 +103,6 @@ theorem CreationTable.path (c : CreationTable r) (l : Fin 4) :
   rw [Edges,c.leaves l]
   exact fold
 
-#print axioms Retained.tipAt
 #print axioms Retained.endpoint
 
 #print axioms CreationTable.leaves
