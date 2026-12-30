@@ -1187,3 +1187,5 @@ aggregate well-formedness as an input to the new step.
 [Uniform2752FinalPProductCell12_16JointWF42752](../../src/Uniform2752FinalPProductCell12_16JointWF42752.lean) establishes date four independently in 21 slices.
 
 [Uniform2752FinalPProductCell12_16StepB2Joint2752](../../src/Uniform2752FinalPProductCell12_16StepB2Joint2752.lean) establishes both date-three conclusions in the original 42 rank slices, with no StepG dependency.
+
+StepGJoint2752 assembles the twelve dates. DataJoint2752 gives both receipts and the two original table constructors under the same scalar assumptions in JointProbe.
