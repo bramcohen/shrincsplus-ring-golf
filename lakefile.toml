@@ -4226,6 +4226,7 @@ globs = [
   "ReaderPlacement2752",
   "ReaderPopSuppliers2752",
   "ReaderPopulation2752",
+  "ReaderPopulationGates2752",
   "ReaderResidual2752",
   "ReaderSignal2752",
   "ReaderSupply2752",
