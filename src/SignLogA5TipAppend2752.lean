@@ -29,7 +29,7 @@ theorem extendOld (row : Row L s t b) (sub : L ⊆ M) {m : Option ℕ}
   obtain ⟨z,hz,half,l,r⟩ := row.links j hj
   exact ⟨z,sub hz,half,(x.links j hj).trans l,(y.links j hj).trans r⟩
 
-private theorem linkAt (e : Entry s p f a n) (j : ℕ) (hj : j < 2) :
+theorem linkAt (e : Entry s p f a n) (j : ℕ) (hj : j < 2) :
     (args s f a n).link j = w (a+32*n+4*j+16) := by
   have := e.room
   apply BitVec.eq_of_toNat_eq
@@ -116,6 +116,7 @@ theorem run (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
     out,sub,by omega⟩
 
 #print axioms extendOld
+#print axioms linkAt
 #print axioms appendNew
 #print axioms commitPair
 #print axioms run
