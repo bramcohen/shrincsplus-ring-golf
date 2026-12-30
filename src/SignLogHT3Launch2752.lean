@@ -1,8 +1,7 @@
 import SignLogHT3Builder2752
 import SignLogTopCallCode
 import SignLogTopFramesCode
-import SignLogTopHashCode
-import SignLogTopTwinsCode
+import SignHT3LegacyCode2752
 import SignLogFirstTip
 import HT3Launch2752
 import HT3HeapKept
@@ -41,11 +40,13 @@ theorem signer {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getReg .x11 = 0)
   obtain ⟨t,builder,d⟩ := tree out.pc ((out.regs _ (by decide)).trans zero) (out.seed key) h
   have ret : t.pc = 0x5808 + 0x10 := by rw [d.pc,out.ra]; rfl
   obtain ⟨i,j,hi,hj,run⟩ :=
-    HT3.FirstEntry.exact_run top_call_code ret top_hash_code installed
+    HT3.FirstEntry.exact_run top_call_code ret
+      (SignerLog.codeAt TopHash.signerLegacy (by decide +kernel)) installed
   obtain ⟨u,path,here,record⟩ := TreeLeaf.fixed_prefix
     (cost := ⟨i,j,1,1⟩) (P := fun u a => u.pc = 0x5b40+308 ∧ Stored t u a) run h
   obtain ⟨w,k,last,le,atSeek,done⟩ :=
-    HT3.FirstEntry.resume top_twins_code top_seek_code rfl here record
+    HT3.FirstEntry.resume (SignerLog.codeAt TopTwins.signerLegacy (by decide +kernel))
+      top_seek_code rfl here record
   obtain ⟨x,y,z,hx,hy,hz,same⟩ := payload_eq d (out.index.trans zero)
   have saved := (done.keep 0xb2000 (by decide) (by decide)).trans
     (record.link.trans (d.saved.1.trans out.saved))

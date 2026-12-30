@@ -12,10 +12,8 @@ under this range condition.
 ## Estimate and replay
 
 Run `python3 -I -B docs/reduction/scripts/SignLogHT3Clear2752.py`.
-Of the 7,964 shared words, 134 change in the capped image and 54 in
-the earlier log image. The script checks the image digest and exact
-change list for the available version. Neither list touches the
-645-word region. The extra 42 words are beyond it. The data at
+Of the 7,964 shared words, 54 change in the original failure-log image
+and 134 in the split capped image. Both leave the 645-word region unchanged. The extra 42 words are beyond it. The data at
 0xff6000 is the same 40,960-byte list by construction. The synthetic
 replay takes 31,217,558 instructions with 380,724 one-block calls.
 It visits 502 distinct PCs and reads no data from the image payload.
