@@ -17,7 +17,7 @@ profile one respectively. Check each of these two representatives for
 nine shifts. At the extra unused shift of the shorter list both endpoints
 become zero, so the stronger threshold statement still holds.
 
-This replaces 100 active comparisons of pairs of endpoints across the
+This replaces 98 active comparisons of pairs of endpoints across the
 threshold lists by 27. Keep the second conjunct under the width condition
 and use the original profile in wireSlot. For example, HT0 and HT2
 have different moduli at their first active slots even though their
