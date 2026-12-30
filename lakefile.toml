@@ -3426,6 +3426,7 @@ globs = [
   "HT3WalkRecordsOfNodes",
   "HT3WalkRecoveryChild",
   "HT3WalkRecoveryNoRows",
+  "HT3WalkRecoveryReady",
   "HT3WalkRetryFrame",
   "HT3WalkRetryRightRep",
   "HT3WalkReturnCallerState",
