@@ -1477,3 +1477,5 @@ the front.
 [SourceAxisOrder2752](../../src/SourceAxisOrder2752.lean) specializes the two run comparisons to an individual axis coefficient, giving plain_le and split_le for both flags.
 
 [SourceRoundOrder2752](../../src/SourceRoundOrder2752.lean) proves minimality of upward rounding and compares rounded finalCost and splitPrice even with different denominators.
+
+[SourceZeroPeak2752](../../src/SourceZeroPeak2752.lean) identifies front and rear maxima with the zero late-count price throughout the certified degree and index range, retaining the original maxima outside it.
