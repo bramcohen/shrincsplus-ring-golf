@@ -144,3 +144,5 @@ from from_offer, specialize the original conclusion there, and apply
 same_bytes. This equivalence only applies at retained offers. Defining
 the panel globally by arbitrary private final states would require a
 proof of independence of the chosen run at equal panel arguments.
+
+ReaderFieldsBuffer2752 proves all_paths and fields_iff for any arrived offer.
