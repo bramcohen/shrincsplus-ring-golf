@@ -19,6 +19,19 @@ queries of everyMessageSucceeds. On a retained table use
 to pass from the finite restriction to actual sign success and
 the bytes read back on the full hash.
 
+### Status at the cited revisions
+
+“Lean” below identifies source declarations. I have not built the
+combined branches. The target is `images2752_complete_tie` in
+SignLogComplete2752, with the capped `SignerLog.sub` via `sub_eq`.
+
+| Input | Available evidence | Remaining obligation |
+| --- | --- | --- |
+| Common key path and budget | Lean at opus-d1-keytie 47fc33371, Top2752KeygenTieFull, gives `tie sk`, `tie_hm`, `tie_fits`. Top2752KeygenTie agrees with W8. | Take b to be budgetOf at any fixed key. All numeric projections used by budgetOf are constant in sk, so hb is reflexive after unfolding. Transport to the log image as in step 1. No further estimate. |
+| Issuance and verification | W9 Lean gives the conditional `issue_key_rows`, the halt adapters and the common verifier. SignLogS11Fields2752 gives the paper argument for selected records and packing. | Prove the actual startup split and paid execution. Identify the winning records, salt and bytes with those in the successful halt. Include physical rejection on every inactive successor. A proof for reference candidates alone leaves this implication open. |
+| Key loss | Lean gives the conditional lost_bound and numerical comparison. SignLogTopLoss2752 gives the paper construction of the enlarged footprint and 411 draws. | Formalize the prefix invariance of the padded, deduplicated draws and delivery through recovery, including failed half-steps, to get EmptyRoot on every miss. No independence between sites is required. |
+| Per-message tail | W8 Lean gives the capped estimate, physical_stages and the conditional row and boot conversions. LogCompletenessReview2752 at 767316cd0 reviews the paper route. | At every covered enlargement prove nondraw order, event estimates and prepared execution for all four active rows. Show the actual boot and paid continuation imply stopping at the moving limit. Termination alone gives no such failure-event inclusion. |
+
 Here is the interface from S11 to the probability statement.
 
 1. Supply Keygen.Local at one common budget b with b.bound below
@@ -76,8 +89,8 @@ Apply Submission.frames_only_budget and completeness_of_lost_key_run.
 Equivalently apply images2752_complete_log or images2752_complete_tie
 with CapIssue.Statement, the shared verification premise and this
 tail, rewriting by sub_eq. The argument is conditional on the named
-machine and probability witnesses. The local trace, key tie, loss
-construction and capped rows and boot paths must still be supplied.
+machine and probability witnesses. The local trace, loss construction and
+capped rows and boot paths still require witnesses at this image.
 
 **Why the rows wrapper cannot simply be substituted.** At the W8
 pin SignLogCompleteRows2752 calls SignLogMarkTail2752.TargetStages.tail.
@@ -91,6 +104,11 @@ above uses the moving limits and its own stop event throughout.
 LogCap.Components.assembly alone does not yield that probability.
 
 ## 2. The exact chronological read lemma
+
+The consumer is `installed_population`’s descent premise through
+`descentK_reader`. The message occurrence in terminal history supplies
+the signal and the earliest uncached reads locate the local gates
+for `StepsOff`. Statistical completeness does not use this lemma.
 
 A successful verifier alone need not have a prior issue in the
 public history. Indeed the standalone run on any honestly generated
