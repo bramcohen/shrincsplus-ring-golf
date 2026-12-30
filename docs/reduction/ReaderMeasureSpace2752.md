@@ -214,3 +214,7 @@ or supply the exit-one equivalence.
 ReaderMeasureCylinder2752.Step.preserve requires the cylinder link
 only at the actual enabled tag. It compares both the all-witness
 decision and the carried record for the child.
+
+ReaderMeasureDescent2752.Replacement follows Calls D through rec3,
+the three paid rows and rec0. Only a clear owner requires the local
+exit equivalence, at the carry computed on the reference table.

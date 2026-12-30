@@ -4206,6 +4206,7 @@ globs = [
   "ReaderMeasureCM2752",
   "ReaderMeasureColumn2752",
   "ReaderMeasureCylinder2752",
+  "ReaderMeasureDescent2752",
   "ReaderMeasureEarly2752",
   "ReaderMeasureFF2752",
   "ReaderMeasurePhysical2752",
