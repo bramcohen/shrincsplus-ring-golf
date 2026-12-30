@@ -1,3 +1,4 @@
+import Uniform2752InteriorBandLaneRuntime
 import Uniform2754IncompleteSideEligibility
 
 /-! Guarded differences for the exact transport tables.
@@ -6,11 +7,6 @@ namespace Uniform2752InteriorBandLane
 open Uniform2754.SideEval.Wide
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-
-def pair (w g x y : Nat) :=
-  let d := g+x-y
-  let t := d &&& g
-  y + (d &&& (t - (t >>> w)))
 
 variable {w n : Nat} {x y : Nat → Nat}
 

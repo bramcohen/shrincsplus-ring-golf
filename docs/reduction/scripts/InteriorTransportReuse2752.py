@@ -115,6 +115,32 @@ def requests(j, triple):
             yield s, j//4, f, False, True
 
 
+def band_tables(sel):
+    """Return the 36 triples and 36 rows of six for bandTables with FN."""
+    assert len(sel) == 36
+    assert all(len(row) == 10 and min(row) >= 0 for row in sel)
+
+    def maximum(rows, prices):
+        return max(product(row, prices) for row in rows)
+
+    def short(s, mask):
+        a = (s-10)//4
+        prices = []
+        for t in range(s-10, s-14, -1):
+            row = sel[t] if t >= 0 and (mask >> (a-t//4)) & 1 else ZERO
+            prices.extend(row[2:])
+        return maximum(N, prices)
+
+    triples = [tuple(short(s, m) for m in (1, 2, 3)) for s in range(10, 46)]
+    later = [[maximum(rows, x[2:]) for rows in L] for x in sel]
+    return triples, later
+
+
+def lean_tables(sel):
+    """A Lean expression of type Uniform2752InteriorBandRates.Tables."""
+    return str(band_tables(sel))
+
+
 def check(u, q, e, j, triple):
     calls = []
     original = F.X.transport
@@ -141,8 +167,17 @@ def check(u, q, e, j, triple):
             else:
                 assert x == ZERO
     site = compile_band(sel)
-    for (s, b, f, g, _), (_, _, value) in zip(keys, calls, strict=True):
+    triples, later = band_tables(sel)
+    for (s, b, f, g, _), (_, rows, value) in zip(keys, calls, strict=True):
         assert site(s, b, f, g) == value
+        if not g and 10 <= s < 46:
+            a = (s-10)//4
+            m = enabled(b, f, a) + 2*enabled(b, f, max(0, a-1))
+            short = (0, *triples[s-10])[m]
+            late = sum(later[t][k] for k in range(6) if 0 <= (t := s-14-k) < 36
+                       and enabled(b, f, t//4))
+            early = rows[1][0] + 3*rows[1][1] + rows[2][1]
+            assert early + short + late == value
     print((u, q, e, j, triple), len(calls), "scalar comparisons passed")
 
 

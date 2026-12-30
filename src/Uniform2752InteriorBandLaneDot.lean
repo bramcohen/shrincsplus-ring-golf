@@ -97,9 +97,6 @@ theorem get_le_iff (hn : a.length ≤ n) :
     · simpa [List.getD,hi] using h _ (List.getElem_mem hi)
     simp [List.getD, List.getElem?_eq_none (Nat.le_of_not_gt hi)]
 
-def best (k : Nat) (cols a : List Nat) :=
-  digit 48 0 (reduce 47 1 k (dot a cols))
-
 theorem best_eq {k : Nat} (length : rs.length ≤ 2^k)
     (small : ∀ r ∈ rs, r.sum ≤ 4040) (ha : a.length ≤ m) (ok : ∀ u ∈ a, u < 2^32) :
     best k (columns m rs) a = maxdot rs a := by
@@ -113,7 +110,7 @@ theorem best_eq {k : Nat} (length : rs.length ≤ 2^k)
   suffices h : ∀ b, best k (columns m rs) a ≤ b ↔ maxdot rs a ≤ b from
     le_antisymm ((h _).mpr le_rfl) ((h _).mp le_rfl)
   intro b
-  rw [best,dot_columns ha,packed_vec len,reduce_le bound (by decide),maxdot_iff]
+  rw [best,show fieldAt 48 0 = digit 48 0 from rfl,dot_columns ha,packed_vec len,reduce_le bound (by decide),maxdot_iff]
   simpa [List.mem_map] using (get_le_iff (b := b) len)
 
 #print axioms best_eq

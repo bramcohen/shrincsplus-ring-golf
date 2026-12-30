@@ -6,13 +6,6 @@ open Uniform2754.SideEval.Wide Finset Alias29.Radix
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
 
-def half (w n z : Nat) :=
-  pair w (2^w * ones (w+1) n) (z % 2^(n*(w+1))) (z >>> (n*(w+1)))
-
-def reduce (w d : Nat) : Nat → Nat → Nat
-  | 0, z => z
-  | k+1, z => reduce w d k (half w (d*2^k) z)
-
 variable {w n d k i : Nat} {x : Nat → Nat}
 
 theorem split_vec (w n : Nat) (x : Nat → Nat) :
@@ -31,7 +24,8 @@ theorem half_eq (hx : ∀ i < n+n, x i < 2^w) :
   have low (i) (hi : i < n) := hx i (by omega)
   have small : vec (w+1) n x < 2^(n*(w+1)) :=
     vecBound (fun i hi => by have := low i hi; rw [pow_succ]; omega)
-  rw [half,split_vec,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt small,
+  unfold half
+  rw [show stripe (w+1) n = ones (w+1) n from rfl,split_vec,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt small,
     Nat.shiftRight_eq_div_pow,Nat.add_mul_div_left _ _ (by positivity),
     Nat.div_eq_of_lt small,zero_add,onesEq _ _ (by omega),times]
   simp only [mul_one]
