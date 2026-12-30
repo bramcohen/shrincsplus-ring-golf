@@ -193,6 +193,7 @@ def analyze(records, roots=(), pin=(), reloads=None, review=0):
 
     if review:
         review_edits(rows,review,order,records,deps,before,bit,extern,demands,cost,mods)
+        joint_deletions(rows,order,records,deps,before,bit,extern,demands,cost,mods)
     return rows
 
 
@@ -264,6 +265,59 @@ def review_edits(rows, limit, order, records, deps, before, bit, extern, demands
             row[label+'_once'] = sum(cost(bits)*count for bits,count in impact.items())
 
 
+def joint_deletions(rows, order, records, deps, before, bit, extern, demands, cost, mods):
+    """Accept whole deletion groups greedily while preserving every route demand."""
+    by_name = {r['module']:r for r in rows}
+    route = [m for m in order if m in by_name]
+    current = {m:deps[m] for m in route}
+    accepted = before
+    for r in rows:
+        r.update(joint_delete=[],joint_conflict='',joint_bytes=0,joint_loads_avoided=0,
+                 object_bytes=records[r['module']].size)
+    groups = [r for r in rows if r.get('delete_once',0)>0]
+    for r in sorted(groups,key=lambda r:(-r['delete_once'],r['module'])):
+        m = r['module']
+        old = current[m]
+        current[m] = tuple(u for u in old if u not in r['delete'])
+        # Only m changed. If the new header still covers all old external
+        # dependencies, every parent inherits the same external set as before.
+        direct = set(records[m].imports)-set(old)
+        if extern[m] != direct.union(*(extern[u] for u in current[m])):
+            raise AssertionError('lost external dependency: '+m)
+        trial = {}
+        for v in route:
+            scope = join(trial[u] for u in current[v])
+            if demands[v] & ~scope:
+                r['joint_conflict'] = v
+                current[m] = old
+                break
+            trial[v] = scope | bit[v]
+        else:
+            accepted = trial
+            r['joint_delete'] = r['delete']
+    counts = Counter()
+    for m in route:
+        delta = before[m] ^ accepted[m]
+        by_name[m]['joint_bytes'] = cost(delta)
+        counts[delta] += 1
+    for mask,n in counts.items():
+        for u in mods(mask):
+            by_name[u]['joint_loads_avoided'] += n
+    if sum(r['joint_bytes'] for r in rows) != sum(
+            r['joint_loads_avoided']*r['object_bytes'] for r in rows):
+        raise AssertionError('inconsistent load counts')
+
+
+def joint_tables(rows, dest):
+    with (dest/'joint.tsv').open('x') as out:
+        w = csv.writer(out,delimiter='\t',lineterminator='\n')
+        w.writerow(['module','delete','conflict','isolated_bytes','accepted_delete'])
+        for r in sorted(rows,key=lambda r:(-r['delete_once'],r['module'])):
+            if r['delete_once']:
+                w.writerow([r['module'],' '.join(r['delete']),r['joint_conflict'],
+                            r['delete_once'],' '.join(r['joint_delete'])])
+
+
 def review_table(rows, path):
     fields = ['module','trace','loads','local_bytes','blocked_count','blocked_examples',
               'downstream','safe_bytes','safe_score','safe_affected','safe_once','safe_objects',
@@ -280,6 +334,14 @@ def write_report(rows, dest):
     reviewed = [r for r in rows if 'safe_score' in r]
     if reviewed:
         review_table(reviewed,dest/'downstream.tsv')
+        joint_tables(reviewed,dest)
+        with (dest/'joint_prices.tsv').open('x') as out:
+            w = csv.writer(out,delimiter='\t',lineterminator='\n')
+            w.writerow(['module','loads_avoided','object_bytes','aggregate_bytes'])
+            for r in sorted(rows,key=lambda r:(-r['joint_loads_avoided']*r['object_bytes'],r['module'])):
+                n = r['joint_loads_avoided']
+                if n:
+                    w.writerow([r['module'],n,r['object_bytes'],n*r['object_bytes']])
     fields = [k for k in rows[0] if all(k in r for r in rows)]
     for name,order in [('ranked',rows),('standalone',sorted(rows,key=lambda r:(-r['local_score'],r['module'])))]:
         with (dest/(name+'.tsv')).open('x') as f:
@@ -309,7 +371,22 @@ def verify_losses():
             v=str(i)
             g[v]=Record(i+1,im,dict.fromkeys(x for x in sorted(a) if rng.randrange(4)==0))
             base[v]=a|{v}
-        for row in analyze(g,review=1000):
+        rows = analyze(g,review=1000)
+        cuts = {r['module']:set(r['joint_delete']) for r in rows}
+        def joint_check(extra=None):
+            reach = {}
+            for m,r in g.items():
+                removed = cuts[m] if not extra or m!=extra['module'] else set(extra['delete'])
+                reach[m] = {m}.union(*(reach[u] for u in r.imports if u not in removed))
+                if set(r.uses)-reach[m]:
+                    return None
+            return Counter(u for m in g for u in base[m]-reach[m])
+        counts = joint_check()
+        assert counts is not None
+        for row in rows:
+            assert counts[row['module']]==row['joint_loads_avoided']
+            if row['joint_conflict']:
+                assert joint_check(row) is None
             if 'downstream' not in row: continue
             n+=1
             a=row['module']
@@ -402,6 +479,9 @@ def fixture():
     assert x['delete_affected']==4 and x['safe_once']==12
     graph = {'A':rec(3,'',''),'B':rec(7,'',''),'L':rec(11,'A B','B'),
              'R':rec(13,'A B','B'),'D':rec(17,'L R','L R A')}
+    together = {r['module']:r for r in analyze(graph,review=20)}
+    assert together['L']['joint_delete']==['A'] and together['R']['joint_conflict']=='D'
+    assert together['A']['joint_loads_avoided']==1 and together['L']['joint_bytes']==3
     for arm in ['L','R']:
         assert audit_batch(graph,{arm:('B',)})==[('A',1,3,3)]
     try:

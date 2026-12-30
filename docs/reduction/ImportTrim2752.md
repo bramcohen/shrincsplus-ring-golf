@@ -389,3 +389,29 @@ Alias29AdaptivePrices (3,492 avoided loads), NetFinish (5,722),
 and Uniform2754OrdinaryHistoryPremiumExit (3,466). They account
 for 82,352,700 aggregate source bytes together. These figures
 assume one rebuild of every route module on the pinned revision.
+
+### Replaying the simultaneous deletion screen
+
+Use the same integration revision, signer base and four roots as
+the 38-file audit, with `--review 10000` in place of `--audit TIP`.
+The new output joint.tsv records proposed groups in priority order.
+Use only accepted_delete for the simultaneous plan. A nonempty
+conflict names the first consumer losing an observed dependency
+in the chosen topological order. The counters in joint_prices.tsv
+are for the entire accepted plan on the unmodified snapshot. They
+must not be added to the 38-file audit. Reprice a subset from
+scratch if a smaller set of groups is selected.
+
+The self-test compares simultaneous loads for all 150 seeded graphs
+to a separate set walk and retries each rejected group on the final
+plan. The two-arm fixture in particular accepts the L deletion and
+rejects R because D would lose A. The fixture also checks that the
+surviving saving for A is exactly one load.
+
+On the 11,564-module integration inventory, 118 of 119 groups
+passed together. Uniform2754OutsideTripleFinish would cut a path
+needed by SignLogComplete2752. The accepted groups affect 147
+objects and save 26,628,412 aggregate source bytes under the stated
+model. SHA256 digests for joint.tsv and joint_prices.tsv are
+`eafd7409aae19ae5654795e7810c929df7a5065f367156bd1fba49c91aae80fe`
+and `356b7adeba873f93ade53cc4813a35e97089bbfa101a446084d484bee4b08fc8`.
