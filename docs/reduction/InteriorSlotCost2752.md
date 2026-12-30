@@ -405,3 +405,12 @@ maximum of each part, with zero for an empty range. For guards
 use block 11 and the same donor words and long-lag maxima,
 with the separate guard bias at site 44. These formulas append
 194 16-bit values to the same 44 outputs.
+
+With --finish the same three checks took 919,571,252 ms,
+769232 KiB peak, 8.81 s including startup and elaboration.
+At j = 27 the guard bias includes direct allowance 17,
+since 44−27 = 17. Omitting it failed just this case. The
+corrected version passed all three. Proportional to ordinary
+flags the middle case suggests 1.58 h, or 2.48 h assigning
+the first timing to all bands. These are separate runs so
+the smaller timings do not imply a negative finish cost.

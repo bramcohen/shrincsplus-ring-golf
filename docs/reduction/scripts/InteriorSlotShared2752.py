@@ -1,7 +1,7 @@
 """Generate a single parameterized 44-slot Lean timing probe.
 
 Run python3 -I -B docs/reduction/scripts/InteriorSlotShared2752.py > Shared.lean
-See InteriorSlotCost2752.md for assumptions and scope.
+Add --finish for 194 more outputs. See InteriorSlotCost2752.md for assumptions and scope.
 """
 import io
 import math
@@ -15,7 +15,7 @@ import InteriorSlotStream2752 as S
 from InteriorSlotStream2752 import P, digit, expr, maxlist, pack, plus, reduce
 
 rep = pack([1]*8)
-refs = re.compile(r'\b(?:[odl]\d+|(?:dot|sh|w)\d+_\d+)\b')
+refs = re.compile(r'\b(?:[odl]\d+|front\d+x\d+|guard\d+|(?:dot|sh|w)\d+_\d+)\b')
 
 
 def emit(name, body):
@@ -44,7 +44,7 @@ def short(i):
 
 
 def circuit():
-    print('structure Band where\n  j : Nat\n  bias : Nat → Nat\n  price : ' + ' → '.join(['Nat']*12))
+    print('structure Band where\n  j : Nat\n  triple : Bool\n  guardBias : Nat\n  bias : Nat → Nat\n  price : ' + ' → '.join(['Nat']*12))
     seen = set()
     made = set()
 
@@ -96,7 +96,44 @@ def circuit():
                           f'let m{f} := max a{f} (max {vs[0]} {vs[1]})']
             lines.append(expr(plus(f'((c{f} <<< 17) + m{f}) <<< {320+112*f}' for f in range(8))))
             emit(f'o{t}', '\n  '.join(lines))
-    emit('output', expr(plus(f'o{i} <<< {1216*i}' for i in range(44))))
+    outputs = [f'o{i} <<< {1216*i}' for i in range(44)]
+    if finish:
+        extras = [digit(site(i//4,i),f) for f in [1,3,5,7] for i in range(44)]
+        print('def frontSite (B : Band) (s : Nat) : Nat :=')
+        for b in range(7):
+            print(f'  if B.j / 4 = {b} then')
+            for r in range(1,13):
+                print(f'    if s = {4*b+r} then {site(b,4*b+r)} B else')
+            print('    0 else')
+        print('  0')
+        for f in range(8):
+            for side in range(2):
+                vs = []
+                for i in range(1,10):
+                    test = 's < cut' if side == 0 else 'cut ≤ s'
+                    v = expr(digit('word',f))
+                    vs.append(f'(let s := B.j + {i}; let word := frontSite B s; if s < stop ∧ {test} then {v} else 0)')
+                name = f'front{f}x{side}'
+                emit(name,'\n  let cut := B.j / 4 * 4 + 11\n  let stop := B.j + (if B.triple then 3 else 10)\n  ' + maxlist(vs))
+                extras.append(f'(({name} + 31) >>> 5)')
+        for f in [3,7]:
+            def enabled(i):
+                return mask(11,i) >> (48*f) & 1
+
+            def pick(n):
+                return donor(44-n) if enabled(44-n) else '0'
+
+            emit(f'guard{f}',reduce(plus(f'G{k} {pick(k+9)}' for k in range(5)),130))
+            terms = [f'guard{f}','guardBias']
+            for n,w,z in [(9,3,7),(10,1,3),(11,0,1)]:
+                terms.append(f'{w}*{digit(pick(n),0,32)} + {z}*{digit(pick(n),1,32)}')
+            for k in range(6):
+                if enabled(30-k):
+                    terms.append(digit(f'l{30-k}',k))
+            extras.append(f'((({plus(terms)} >>> 20) + 31) >>> 5)')
+        assert len(extras) == 194
+        outputs.extend(f'({v}) <<< {1216*44+16*i}' for i,v in enumerate(extras))
+    emit('output', expr(plus(outputs)).replace('guardBias','B.guardBias'))
 
 
 def samples():
@@ -116,16 +153,18 @@ def samples():
                 print(f'  if s = {s} then {math.ceil(v*2**25)+2**20-1} else')
         print('  0')
         buf = io.StringIO()
-        sys.argv[1:] = [str(j)]
+        sys.argv[1:] = [str(j)] + (['--finish'] if finish else [])
         with redirect_stdout(buf):
             S.gen()
         expected = buf.getvalue().split(' = ')[-1].split(' :=')[0]
         assert expected.startswith('0x')
-        checks.append(f'theorem shared{j} : output ⟨{j},offset{j},tariffAt⟩ = {expected} := by decide +kernel')
+        gb = math.ceil((base[44]+12+(direct[44-j] if 10 <= 44-j <= 19 else 0))*2**25)+2**20-1
+        checks.append(f'theorem shared{j} : output ⟨{j},false,{gb},offset{j},tariffAt⟩ = {expected} := by decide +kernel')
     print('set_option profiler true\n' + '\n'.join(checks) + '\nend Timing')
 
 
 if __name__ == '__main__':
+    finish = '--finish' in sys.argv
     out = io.StringIO()
     with redirect_stdout(out):
         print(S.mkprice())
