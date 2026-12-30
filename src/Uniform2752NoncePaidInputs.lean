@@ -25,9 +25,8 @@ structure PriorData (v : Trial K) (place : M → P)
   room : ∀ q, (h q).stop < v.N
   first : ∀ q, ∃ j, (h q).stop ≤ j ∧ (h q).old.First j (place q)
   kept : ∀ q, KeepEarlier (h q)
-  b : PanelData v
-  panel : ∀ q u, u < (h q).stop → v.Agree u →
-    ∀ m k es rel, Run v.p v.tree v.x u = ((Raw.sign m k,es),rel) → v.Prepared b es m rel
+  write : ∀ q u, u < (h q).stop → v.Agree u → v.Active u →
+    IsSign v.p v.tree v.x u → v.Agree (u+1)
   obs : ∀ q, Observation (place q)
   oldEvent : ∀ q u, u < (h q).stop → v.Agree u → freshAt v u →
     (obs q).seen (h q).old.h u → (h q).old.E u ∨ seedAt (h q).old u
@@ -46,8 +45,8 @@ theorem paidInputs :
     ServiceInputs (publicPaths place h g)
       (trialService w place (fun q => ⟨_,data.room q⟩) md hid loc) place
       (fun q => (data.obs q).records (h q)) := by
-  refine trialInputs w _ place inj _ md hid loc _ coupling data.b
-    (reachedSign place h g inj) (reachedNumber place h g inj) ?_ data.panel ?_ ?_
+  refine trialInputsFromWriter w _ place inj _ md hid loc _ coupling
+    (reachedSign place h g inj) (reachedNumber place h g inj) ?_ data.write ?_ ?_
   · intro q u lt ag _
     exact priorActive (h q) (data.first q) (data.kept q) lt
       (transferred place h g inj q u (Nat.le_of_lt lt)) ag

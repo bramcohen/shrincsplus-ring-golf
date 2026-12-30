@@ -24,9 +24,8 @@ structure LocalFacts (v : Trial K) (place : M → P)
   point : ∀ q, (h q).old.P = v.P
   retain : ∀ q r, r ≠ place q → ∃ o : Observation (place q),
     ((h q).old.kept r → o.seen (h q).old.h 0) ∧ (o.seen v.h 0 → v.kept r)
-  b : PanelData v
-  panel : ∀ q u, u < (h q).stop → v.Agree u →
-    ∀ m k es rel, Run v.p v.tree v.x u = ((Raw.sign m k,es),rel) → v.Prepared b es m rel
+  write : ∀ q u, u < (h q).stop → v.Agree u → v.Active u →
+    IsSign v.p v.tree v.x u → v.Agree (u+1)
   obs : ∀ q, Observation (place q)
   source : ∀ q u, u < (h q).stop → v.Agree u → freshAt v u →
     (obs q).seen (h q).old.h u → (h q).old.E u
@@ -45,8 +44,7 @@ def classified (place : M → P) (h : ∀ q, VisitWitness w D C (place q))
     intro q
     obtain ⟨j,_,e⟩ := first q
     exact keptEarlier (h q) (d.point q) e (d.retain q)
-  b := d.b
-  panel := d.panel
+  write := d.write
   obs := d.obs
   oldEvent := fun q u lt ag fresh e => Or.inl (d.source q u lt ag fresh e)
   observe := by
