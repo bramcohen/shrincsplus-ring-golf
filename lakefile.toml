@@ -2604,6 +2604,7 @@ globs = [
   "HT3LazyFirstSlot",
   "HT3LazyFoundLeftSlot",
   "HT3LazyFoundRightSlot",
+  "HT3LazyGroup131Survives32",
   "HT3LazyHitBlocks",
   "HT3LazyHitRun",
   "HT3LazyJoin130CallerClean",
