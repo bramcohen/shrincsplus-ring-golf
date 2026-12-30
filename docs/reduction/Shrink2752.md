@@ -1146,3 +1146,5 @@ W. Evaluate each core once per group of requested shifts.
 [ShrinkScalarRead2752](../../src/ShrinkScalarRead2752.lean) extracts with shifts and one mask and retains the overflow fallback.
 
 [ShrinkScalarLeaf2752](../../src/ShrinkScalarLeaf2752.lean) gives equality of date-three leaf functions for the shared scalar checker.
+
+StepB2Scalar2752 runs the shared scalar audit on the same candidate, rank slices and residue groups as StepB2Convolved2752 and proves the same step_block_3 statement.
