@@ -214,7 +214,9 @@ and USED, and each child output pointer's span in its complete prefix. The filte
 decrements to `f−1` and keeps mode one. `JSnap (f−1)` follows, with `f` now `Done`.
 
 **Static per-frame charge.** `F_f = setup + 8(D_f+1)D_f + (7C_f+16)C_f + insertionCost C_f C_f
-+ 10 + 500`, summed over `5..411`. The paper total is 235.7M, already in the 1,024.5M.
++ 10 + 500`, summed over `5..411`. (Corrected 30 Dec: this formula sums to 387.4M, not the
+235.7M first written here. The bound actually used is `combinePrice`, 277.0M over `6..411`;
+see "Frame-5 handoff and the closing budget".)
 
 **Handoff.** `JSnap 5` (frame 5 in mode one, before its lazy completion) is translated into
 worker 9's `Low.Handoff` (`pc = 0x5cb8` = `loc 159` …). Check first: worker 9's handoff is at
@@ -272,5 +274,6 @@ against `cap − c_start`. So `b + blocks z ≤ 380,724 + 59,570 + Σ_{2..411} c
 `Batch.amortized`. Worker 9's `phi z` is antitone in the counts. At its worst (all counts 0) it is
 3,145,764,721, which leaves `4,408,522,852 − phi − 190,000,000 = 1,072,758,131` for everything up
 to the cut. The use is 31.2M (signer to `r`), plus `mu₀ ≤ 698,789,090`, plus `S`, about 1,007.1M,
-which leaves about 65.6M. (The 235.7M figure for `F_f` earlier in this note does not match its own
-formula, which gives 387.4M over frames 5 to 411. The bound used here is `combinePrice`.)
+which leaves about 65.6M. (The bound used here is `combinePrice`. The earlier `F_f` figure is corrected above.) This
+`S + 28,763 = 277,123,004` is worker 9's `X`, and it meets their no-residual-credit criterion
+`X ≤ 283,969,041`.
