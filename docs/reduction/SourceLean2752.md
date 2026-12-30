@@ -1021,3 +1021,5 @@ preserves the all-load Boolean by pooledNat_eq and packedNat_eq
 through the existing jointNat equality.
 
 [SourceFusedMove2752](../../src/SourceFusedMove2752.lean) specifies the continuation explicitly in fusedScatter_eq and proves the first three and remaining four stages preserve valuations.
+
+[SourceFused2752](../../src/SourceFused2752.lean) connects the fused seven stages and Horner cells to the shifted Walk check. fused_sound still requires the Boolean evaluation.
