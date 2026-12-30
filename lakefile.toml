@@ -9868,6 +9868,7 @@ globs = [
   "Uniform2752NonceIssuedPay",
   "Uniform2752NonceKeygen",
   "Uniform2752NonceLaunch",
+  "Uniform2752NonceLeafVector",
   "Uniform2752NonceLimb",
   "Uniform2752NonceLocalZeros",
   "Uniform2752NonceMachineAddress",
