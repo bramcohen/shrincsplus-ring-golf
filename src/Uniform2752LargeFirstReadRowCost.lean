@@ -30,7 +30,7 @@ variable (hide : G → Prop) (m : ℕ)
 def rowOrder := (Retained.Prefix.enumerate (fun v => priority ((row).loc v))).choose
 
 def rowCost : ℚ :=
-  if (row).OnTime then
+  if (row).OnTime ∧ Fintype.card G ≤ q then
     (row).bill (rowOrder (p := p) (x := x) (S := S) (r := r) (A := A)
     age src endSite fallback labels date near) m (firstGroup G (↥A) h)
       (usable G (↥A) h hide) isGuard
@@ -51,7 +51,9 @@ theorem row_count [Fintype L] (hq : 0 < q) (adm : FirstCover.admissible k q m t)
     by_cases ne : D.Nonempty
     · obtain ⟨i,hi⟩ := ne
       obtain ⟨valid,layout⟩ := tests ⟨i,hi⟩
-      exact (late ((row).on_time D valid isGuard i hi layout.frame layout.endAt)).elim
+      have size := Fintype.card_le_of_injective i.2.2 i.2.2.injective
+      rw [Fintype.card_fin] at size
+      exact (late ⟨(row).on_time D valid isGuard i hi layout.frame layout.endAt,size⟩).elim
     simp [not_nonempty_iff_eq_empty.mp ne]
   exact (row).count D _ m _ _ _ hq adm
     (Retained.Prefix.enumerate (fun v => priority ((row).loc v))).choose_spec
