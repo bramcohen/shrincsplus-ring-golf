@@ -4874,6 +4874,7 @@ globs = [
   "SignLogA5Supply2752",
   "SignLogA5Suspended2752",
   "SignLogA5Tagged2752",
+  "SignLogA5Tail2752",
   "SignLogA5TipAppend2752",
   "SignLogA5TipCut2752",
   "SignLogA5TipFinish2752",
