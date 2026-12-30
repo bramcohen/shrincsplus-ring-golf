@@ -53,7 +53,33 @@ def topWords (a : MachineState) (f : Nat) (n : Word) : Nat → Word
 
 theorem topTipLayout : ∀ f : Fin 412,
     Alias29.U2752.HT3.Frames.leafNo (HT3.leaf f.val) = f.val ∧
-      savedHeader (HT3.leaf f.val) = topBase f.val := by decide +kernel
+      savedHeader (HT3.leaf f.val) = topBase f.val := by
+  -- RetainedTopLeafCost2752.md
+  intro f
+  have bound := f.isLt
+  have lo := (HT3.leaf_bounds bound).1
+  have number : Alias29.U2752.HT3.Frames.leafNo (HT3.leaf f.val) = f.val := by
+    unfold Alias29.U2752.HT3.Frames.leafNo HT3.leaf
+    split_ifs <;> omega
+  refine ⟨number,?_⟩
+  have idx : Alias29.U2752.HT3.Frames.leaf (HT3.leaf f.val)
+      (Alias29.U2752.HT3.Frames.origin (HT3.leaf f.val)) = BitVec.ofNat 64 f.val := by
+    unfold Alias29.U2752.HT3.Frames.leaf Alias29.U2752.HT3.Frames.origin HT3.leaf
+    by_cases deep : f.val < 312
+    · have lg : Nat.log2 (f.val + 512) = 9 :=
+        (Nat.log2_eq_iff (by omega)).2 ⟨by omega,by omega⟩
+      rw [if_pos deep,if_neg (by omega),lg]
+      apply BitVec.eq_of_toNat_eq
+      simp only [Alias29.U2752.HT3.Frames.w,BitVec.toNat_sub,BitVec.toNat_ofNat]
+      omega
+    · rw [if_neg deep,if_pos (by omega)]
+      apply BitVec.eq_of_toNat_eq
+      simp only [Alias29.U2752.HT3.Frames.w,BitVec.toNat_add,BitVec.toNat_ofNat,
+        show (-100#64).toNat = 18446744073709551516 by decide]
+      omega
+  rw [savedHeader,Alias29.U2752.HT3.Frames.header,if_neg (Nat.not_lt.mpr lo),idx,BitVec.or_comm]
+  exact bv_or_shift_eq_add (a := 256 + 3*2^12) (b := f.val) (k := 16)
+    (by decide) (by decide) (by omega)
 
 theorem topNonceShift (q : Word) :
     ((q.truncate 32).zeroExtend 64 <<< (33:Nat)) = q <<< (33:Nat) := by
