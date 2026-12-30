@@ -651,7 +651,7 @@ HistoryCertificate.full_of_slices sums directly by the tuple of
 block choices. To price a slice, supply the support injection, a positive product
 estimate for each assignment and the matching comparison. Concrete
 witnesses for these inputs and the numerical pair comparisons remain
-slicePayment.
+external. The field `slicePayment` bounds the sum over active slices.
 
 | Part | Lean statements |
 | --- | --- |
