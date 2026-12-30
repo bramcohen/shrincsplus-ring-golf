@@ -663,3 +663,6 @@ particular it bijects the source complement of d0 with the
 physical complement of the true address in each class. This gives
 the unique proposal on chain complements, including the displaced
 true location, from one-sided data.
+
+ReaderMeasureOrdered2752 proves the feed invariant and the
+synchronous trace comparison.
