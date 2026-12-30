@@ -303,3 +303,38 @@ perform the glued comparison with one explicit terminal witness.
 ReaderFieldsSaved2752 uses the original Front.trail and Held.left to
 prove the 110 saved-slot equations. The isolated first seek and the
 three entry states of one prior are the only sources in savedValue.
+
+## A common owner entry despite different salt starts
+
+Fix sk and m. Take any one reference startup oracle g satisfying
+OwnerStartup sk m g. For a paid physical visit under h, let the
+isolated template be v = evalWithAnswerFn g (startup sk m). The
+comparison following a successful lower handoff may use v even if
+h and g differ on the seed query. In particular the template is
+chosen once for both visits. To see this, factor A5.paidTraced at
+the entrance to tracedSearch. Its only startup inputs are
+
+1. the high-memory identity of v against initialState,
+2. the seed **words** in v (the two unchanged memory inputs),
+3. OwnerStartup.primed, giving Primed after the initial jump.
+
+The latter's jump is one ordinary instruction by owner_jump. Reprove
+the jump under h and keep Primed, which contains no oracle. For
+paid_inputs_guard use the actual paid trace under h but the high
+identity from g. This proves SameInputs and guard-byte equality.
+Use legal_owner, legal_left, the digit-45 bound from the constants
+at v, and owner_seed at v. Apply tracedSearch with h for both
+searches. This builds the physical seek and the normalized seek
+together, including the prefix trace on the normalized side. No
+hypothesis about h on the initial seed request is used.
+
+Thus equal tickets, place and incoming target give literally equal
+normalized starts for two runs on the same sk,m. Each normalized
+prefix still uses its own physical oracle. If the two normalized
+prefixes have equal lengths and agree on common permitted requests,
+replay_glue and observation at zero identify the normalized first
+seeks. For unequal lengths the normalization alone does not give
+equal first seeks. One may instead use the typed endpoint argument
+above after continuing both searches. The existential paired seeks
+must be threaded through the subsequent callbacks. They cannot be
+substituted for a separately chosen Front without a uniqueness proof.
