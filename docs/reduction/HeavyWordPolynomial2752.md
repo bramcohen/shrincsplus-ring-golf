@@ -50,9 +50,26 @@ commutes the signed inversion with the target sum. Consequently
 taking the natural part of the result loses nothing.
 
 The direction and rank denominator per block with L total draws is
-N·(16N)^L. The exact count includes all supported arrival choices,
-so it need not be at most this denominator. For the enhanced word
+N·(16N)^L. For the actual word price first multiply this denominator
+by 4096^l·l!, where l is the number of ordinary arrivals. This
+order reproduces FirstCover.Law.pay at af03faba05. The count
+already includes all supported arrival choices. For the enhanced word
 use ceil(2^320·count / denominator)/2^320. The upper error is
 strictly below 2^−320. For the ordinary word keep exact division.
 Use the same choice throughout a bracket. Only nonnegative factors
 can be multiplied into these inequalities.
+
+
+## Ordered starts and feasibility
+
+Use the disjoint index type Fin C ⊕ (Fin l ⊕ Fin b), where b is
+one for a compulsory draw and zero otherwise. Its cardinality
+is C+m if b≤m and l=m−b. The three start sets are the singleton
+zero, all supported i+1, and the compulsory singleton i+1.
+The shift i ↦ i+1 is injective. The cap for a block transition
+vanishes unless b≤m, h≤C+m, any compulsory turn is supported,
+and empty support implies m=0. In particular forcing at zero
+arrivals costs zero. Otherwise multiply the rounded word by
+(p−C) falling l, with natural subtraction and empty product one.
+These conventions follow the earlier FirstCover.Law. The updated
+row at 7ffe19d081 takes matrices as input.
