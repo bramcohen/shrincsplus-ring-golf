@@ -89,3 +89,7 @@ and redraw_point by the indicator test, with generic classifier.
 ReaderMeasureRep2752.sampler_point evaluates the actual key sampler.
 represents and prepared_direct require no Marginal witness. As in
 TagLaw, they take any decorated block tree and selector draw.
+
+ReaderMeasureSpace2752.Space.draw gives a positive normalized draw
+with Column the two actual 128-bit halves. group removes both uniform
+coordinates while retaining the entire fine index.
