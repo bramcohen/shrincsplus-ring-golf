@@ -5432,6 +5432,7 @@ globs = [
   "SmallMoment",
   "SmallStep",
   "SmallWindow",
+  "SourceTopLoss2752",
   "Sparse",
   "Split",
   "SplitCost",

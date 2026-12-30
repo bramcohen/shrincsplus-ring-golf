@@ -82,3 +82,5 @@ has a defensible kernel-time estimate before measuring the first
 certificate of each kind. Avoid reducing the full nested rational
 sums with decide. The row evaluator comparisons and the certificate
 checks remain distinct work even when the final budgets are closed.
+
+[SourceTopLoss2752](../../src/SourceTopLoss2752.lean) specializes the proved plan loss bound to capPlan.
