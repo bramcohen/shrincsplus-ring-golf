@@ -381,3 +381,7 @@ the first-read trace and grants, activity, comparison-table exposure,
 record read sets and event classification, per-command writer and
 coupling premises, launch counters and padding. These are distinct
 from the finite sum, decoding and deterministic replay identities.
+
+[NoncePhysical.physicalIssue](../../src/Uniform2752NoncePhysical.lean)
+uses physical_pm directly. actualCells rewrites the masked zeros to
+the actual ones by compute_deep. outside gives the retained read law.
