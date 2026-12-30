@@ -48,4 +48,9 @@ def scanning (l : Tree) (s : M) (n : Counts) (i t r : Nat) :=
   s.getReg .x20 = slot l (2*i+t%2) (t/2) ∧
   s.getReg .x22 = slot l (opp i t) (widthAt t)
 
+def entries (l : Tree) (n : Counts) (i : Nat) :=
+  (List.range (n i)).map (slot l i)
+def chainAt (l : Tree) (s : M) (n : Counts) (i : Nat) (z : Word) :=
+  (entries l n i).filter (fun q => rd s (q+24) == z)
+
 end Alias29.U2752.LogHeads.Bucket.Site.S11
