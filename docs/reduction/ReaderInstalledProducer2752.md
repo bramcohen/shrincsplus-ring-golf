@@ -1676,3 +1676,36 @@ to inspect a bank, or infer a bank from the eventual signature.
 
 ReaderInstalledUpperMarks2752 transcribes the selected digit, bank
 addresses and equality of each upper field. Queue verification pending.
+
+## 38. Remove saved coordinates from the remaining supplier
+
+Use a record Parts with upper : UpperMarks and the seven non-saved
+fields of Values in §16. Let Parts.values copy those seven fields
+and populate saved by the three cases n < 91, n < 112, and otherwise,
+using upper.field on ht0 at n-69, ht1 at n-91, and ht2 at n-112.
+The early placeholder is replaced by fillLow before any use. Define
+
+```lean
+abbrev Supply := Uniform2752.Digest.Place → TicketRow.Key → Option Parts
+
+def assemble (u : Loc → Lab) (get : Supply) : Lookup :=
+  fillLow u (fun p q => (get p q).map Parts.values)
+
+theorem assemble_hit {get : Supply} {part : Parts}
+    (hit : get x.p (ticket x) = some part)
+    (out : ReturnedOffer x s i) (r : Retained x d v z s i) (head : KeptHead r)
+    (log : LoggedAt x s) (g : Genuine x.h x.sk U₀)
+    (agree : Aligned r part.values)
+    (upper : ∀ l, AlignedUpper part.upper l (r.pr.first (Attached.lower l))) :
+    ∃ data, assemble U₀ get x.p (ticket x) = some data ∧ Aligned r data ∧
+      SavedLink (data.row x.roots x.p) x.h s
+```
+
+For a saved index at least 48, savedSlot implies 69 ≤ n < 134.
+Each case of the definition subtracts its own offset. The resulting
+index fits the count of that layer, and adding fieldOf returns n.
+Use KeptHead.fixedMark followed by §37 to identify the stored number.
+Hence §36 applies, giving all saved equalities and the actual trace.
+The map on the partial lookup preserves absence and converts the
+specified hit by fillLow_hit. Aligned.fillLow transfers the other seven
+coordinates since none is altered by either saved computation.
