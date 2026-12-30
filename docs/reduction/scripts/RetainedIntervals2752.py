@@ -8,26 +8,28 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import RetainedCompact2752 as compact
 
 B = compact.B
-WIDTH = 54
-FIELD = WIDTH + 9
 
 
-def code(x):
-    e = max(0, x.bit_length() - WIDTH)
+def width(c, m):
+    return max(8, 62 - 3*c - 2*m)
+
+
+def code(x, w):
+    e = max(0, x.bit_length() - w)
     assert 0 <= e < 512
-    return (e << WIDTH) + (x >> e)
+    return (e << w) + (x >> e)
 
 
-def expand(x, up):
-    e, q = divmod(code(x), 1 << WIDTH)
+def expand(x, w, up):
+    e, q = divmod(code(x, w), 1 << w)
     low = q << e
     high = ((q + 1) << e) - 1
     assert low <= x <= high <= 2*x
     return high if up else low
 
 
-def packed(v, up):
-    return sum(expand((v >> (B.FIELD*i)) & B.MASK, up) << (B.FIELD*i) for i in range(16))
+def packed(v, w, up):
+    return sum(expand((v >> (B.FIELD*i)) & B.MASK, w, up) << (B.FIELD*i) for i in range(16))
 
 
 def witnesses():
@@ -35,7 +37,8 @@ def witnesses():
         for force in [-1, *(i for i in range(4) if mask >> i & 1)]:
             for c, row in enumerate(B.law(book, mask, force)):
                 for m in range(len(row[0])):
-                    codes = sum(code((col[m] >> (B.FIELD*i)) & B.MASK) << (FIELD*(16*h+i))
+                    w = width(c, m)
+                    codes = sum(code((col[m] >> (B.FIELD*i)) & B.MASK, w) << ((w+9)*(16*h+i))
                                 for h, col in enumerate(row) for i in range(16))
                     yield book, force, c, m, codes
 
@@ -46,8 +49,8 @@ def replay(weight):
 
     @cache
     def table(up, book, mask, force):
-        return [[[packed(x, up) for x in col] for col in row]
-                for row in law(book, mask, force)]
+        return [[[packed(x, width(c, m), up) for m, x in enumerate(col)] for col in row]
+                for c, row in enumerate(law(book, mask, force))]
 
     @lru_cache(maxsize=2048)
     def layers(up, *args):

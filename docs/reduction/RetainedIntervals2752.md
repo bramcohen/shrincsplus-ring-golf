@@ -3,8 +3,9 @@
 ## Approach
 
 Use the same integer ceilings as [the rank recurrence](RetainedRankPacking2752.md).
-For a nonnegative ceiling x take e = max(0, bitlength(x) − 54) and
-q = floor(x / 2^e). Store q in the low 54 bits of a field and e in
+For input carry c and free arrival count m, take w = max(8, 62 − 3c − 2m).
+For a nonnegative ceiling x take e = max(0, bitlength(x) − w) and
+q = floor(x / 2^e). Store q in the low w bits of a field and e in
 the next nine. The interval endpoints are
 
     l = q 2^e,    u = (q+1) 2^e − 1.
@@ -17,18 +18,21 @@ the guards and all rounding directions of [the compact comparison](RetainedCompa
 
 The original weighted upper and lower sums before cancellation are
 each about 3.27 × 10^13 ticks early and 5.41 × 10^10 ticks in the
-middle. A nonzero e gives relative error below 2^−53. Eleven blocks
-at this scale suggest under 0.081 ticks of early error. The estimate
-omits the intermediate rounding steps. Direct integer replay, with
+middle. For the original trial with a fixed width of 54,
+the early price rose by about 0.0284 ticks. To save space, use more
+bits for small c and m, where the arrivals carry more weight, and
+fewer bits farther out. The relative error is below 2^(1−w) whenever
+e is positive. This local estimate alone cannot bound the total.
+Direct integer replay, with
 every upper and lower endpoint compared to the original, gives the
 following bounds in millionths of a tick including the early spill.
 
 | Band | Floor | Ceiling | Whole tick ceiling |
 | --- | ---: | ---: | ---: |
-| Early | 46833662807899 | 46833662807900 | 46833663 |
-| Middle | 1367698588481 | 1367698588482 | 1367699 |
+| Early | 46833662924867 | 46833662924868 | 46833663 |
+| Middle | 1367698588853 | 1367698588854 | 1367699 |
 
-There are 2,697 rows. The 54-bit format needs 7,790,246
+There are 2,697 rows. The adaptive format needs 4,344,314
 hexadecimal digits after dropping implicit leading zero fields.
 Each row is one natural number. Binary literals would require four
 characters per hexadecimal digit. Base-64 text would need a separate
@@ -79,8 +83,8 @@ The script verifies both endpoints separately on all 612 active pairs.
 The difference totals before dividing by 2^345 are
 
 ```text
-early   2441705540800360326957194023340469208425489542148418369803624754507426543
-middle  71434555565702921203072125718748550197572470896993934017015195993742651
+early   2441705546909605384469514990907566187494641019679349121496971999757279338
+middle  71434555585103025171376485554085017953889905880126394283189245598887388
 ```
 
 Use `--lean` to reproduce the two lists between the interval markers
