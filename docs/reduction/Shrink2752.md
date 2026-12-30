@@ -866,3 +866,10 @@ does not include the cost of Finset or bank navigation.
 [ShrinkGuardRow2752](../../src/ShrinkGuardRow2752.lean) proves equality to the original guard test through the two weighted sums and the suffix invariant.
 
 [ShrinkGuardSweep2752](../../src/ShrinkGuardSweep2752.lean) transports the single scan through all six canonical arguments and the full schedule.
+
+The eleven other ranked StepG probes use sweepNine. Across all
+twelve probes a source comparison checked the four public declarations
+against each corresponding original and counted 331 kernel reductions
+per cell, including the sixteen radial subtrees. The guard and edge
+banks still come from their original producers. No timing claims
+follow from the declaration counts.
