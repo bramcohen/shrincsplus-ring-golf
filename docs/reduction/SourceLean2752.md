@@ -1573,3 +1573,5 @@ Keep the original reads over this shifted variant. A second option
 uses digitAt of the pointwise sum directly. Its radix is
 f(1)+g(1)+1, sufficient by the same packed_digit argument. It needs
 neither log2 nor two divisions.
+
+[SourceMaskSum2752](../../src/SourceMaskSum2752.lean) proves equality of one natural-radix digit and the two separate mask digits for every sector. The same degree-28 probe took 13.1, 13.4, 14.0 ms with this variant and used no axioms.
