@@ -464,3 +464,13 @@ therefore agree at s < 46. At other s keep the original flag.
 This permits reuse across the eight occurrences at the first
 four slots, four repetitions in the next four, and two in the
 next four. Compare timings at the same slots, adding 6 and 10.
+
+Applying the class at each site still constructs eight unequal
+arguments before reduction. Instead map the slot function
+over the literal list 0 repeated eight times, 0,1 repeated
+four times, or 0,1,2,3 twice. For b ≥ 3 keep the full range.
+These lists are exactly map (flagClass b) on range 8. In each
+branch observe that every site index used when b ≤ 2 is
+strictly below 46, as t < 12 then gives t+10 < 22. Thus changing
+the whole map is valid even for unrestricted j. For b ≥ 3
+the class map is the identity without a bound on the site.
