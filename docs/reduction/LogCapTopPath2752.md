@@ -56,3 +56,27 @@ Keep the heap descent behind State.down. The only repeated work in
 the source is the last bind at each choice, with the larger result
 predicate. No traversal over concrete inputs or unrolling of the
 walk budget is needed.
+
+## A potential for the two passes
+
+Use the event prices of [WalkReturn](SignLogHT3WalkReturn2752.md).
+Group the two child nodes of each join into one bill. The schedule
+gives both nodes size d equal to the child field at the parent.
+At a node with i insertions and u uses, spend
+
+    4 i (i − 1) + 8 d u + 1500 (i + u).
+
+The marginal at insertion i is 8i + 1500, so a twin scan up to i
+older entries fits. A use has up to d complete entries to inspect.
+At i ≤ 2d and u ≤ d the node total is at most 24 d² + 4500 d.
+The two children together use at most 4d blocks.
+
+For the join itself use the lazy and combine ordinals from WalkReturn.
+Charge 5 and 9 per unit of ordinal advance respectively and 1500
+per draw or row opened. At most d² in each ordinal, 2d draws
+and d rows give 14 d² + 4500 d. Thus sum 62 d² + 13500 d over
+the 411 parents, plus 1500 per frame including the spare. This
+groups accounting recipients independently of execution order.
+The proof sums a generic function of d on ten constant ranges,
+then instantiates it for both prices. The bounds on intermediate
+counters are enough even when the root returns early.
