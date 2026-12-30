@@ -681,3 +681,8 @@ proves the first implication. In the second, coins are definitionally the
 inverse member's sample. Substitute the key identity in treeAt and apply
 §11 onDraw. This argument still needs the physical top hypothesis and
 the column histogram for these particular amended menus.
+
+Transcription in ReaderInstalledKey2752, ReaderInstalledRoot2752 and
+ReaderInstalledCompiled2752 uses Bank.book ⊆ D for the three root sites,
+by the upper header lemma. SignedRow.runMatch also supplies the exact
+active set and the actual signed menu. Queue verification pending.
