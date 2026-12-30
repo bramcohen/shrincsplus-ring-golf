@@ -1591,3 +1591,5 @@ all_append. Repeat on either side. The two minimal nonempty probes
 are the direct comparison at index 2 and the width comparison at
 index 5. They separately test arithmetic and are not a proof for
 the remaining loads.
+
+[SourceMaskPrice2752](../../src/SourceMaskPrice2752.lean) substitutes the single digit in both cold sums while preserving the full terminal price.
