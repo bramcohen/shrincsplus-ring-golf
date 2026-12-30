@@ -49,6 +49,7 @@ for defs in sorted(src.glob(prefix+'*Defs.lean')):
 namespace {ns}.BatchProbe
 open Uniform2754.ChainDetailed.Product.CellCommon
 open Uniform2754.ChainDetailed.Product.CellCommon.Sparse
+open Uniform2754.ChainDetailed.Product.SharedEBank (sharedEBank)
 set_option autoImplicit false
 set_option Elab.async false
 set_option exponentiation.threshold 100000

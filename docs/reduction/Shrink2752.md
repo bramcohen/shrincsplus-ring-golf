@@ -1231,14 +1231,16 @@ Run `python3 -I -B docs/reduction/scripts/ShrinkBatch2752.py OUT`
 from the repository root with a fresh output directory. Optionally
 append cell names such as `12_16`. Two full runs produced identical
 Lean texts and SHA256SUMS with SHA256
-`8e7ae2ebc67d07bc4a71f56ec315fc9b104c05687dc4eac45c8868adaedb3a91`.
+`ea4cf528a841c507792c39848fef27b474eeb76f49396d64a5ec42cd89dc94ee`.
 The 37 cells have 407 step statements. The generator copies the
 exact statement of each step_block from the corresponding old file.
 The original Step and Data modules occupy 5,798,107 bytes. Their
-518 replacements total 1,021,080 bytes. Charging 68,047 bytes for
+518 replacements total 1,052,345 bytes. Charging 68,047 bytes for
 41 helper sources including alternate routes leaves a projected
-saving of 4,708,980 bytes. Defs is unchanged. This is a substitution
+saving of 4,677,715 bytes. Defs is unchanged. This is a substitution
 estimate, not a measured submission closure. It requires dropping the
 old modules from that closure. Their public auxiliary declarations
 remain on the original paths. Only cell 12_16 is committed as a probe,
 under BatchProbe through the Data receipt. Kernel results are pending.
+
+The regenerated headers explicitly bring sharedEBank into scope in each step statement. Both generation runs and byte counts above include the correction.
