@@ -1,6 +1,6 @@
 import SignLogRetainedTopArchive2752
 
-/-! See SignLogRetainedTopFields2752.md. -/
+/-! See SignLogRetainedTopFields2752.md and SignLogRetainedFixedRead2752.md. -/
 noncomputable section
 namespace Alias29.U2752.SignerLog.HT3Walk
 open scoped Classical
@@ -70,6 +70,26 @@ theorem initialFields (a : HT3.Launch.Loaded .sign hash seed ra sp r)
     exact (congrArg (fun x : BitVec 32 => x.zeroExtend 64) (fields.triple tip)).trans
       (roundtrip (by unfold leafNo; split <;> omega))
 
+private theorem frameRead {j k : Nat} (hi : j < 824) (small : k < 64)
+    (aligned : k % 4 = 0)
+    (field : k = 12 ∨ k = 20 ∨ k = 32 ∨ k = 36 ∨ k = 40) :
+    FixedRead (0x92000 + 64*j + k) := by
+  have rem : (0x92000 + 64*j + k) % 64 = k := by
+    rw [Nat.add_mod,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt small,
+      show 0x92000 % 64 = 0 from rfl,Nat.zero_add,Nat.mod_eq_of_lt small]
+  have bound := Nat.add_le_add (Nat.add_le_add_left (Nat.mul_le_mul_left 64
+    (Nat.le_of_lt_succ hi)) 0x92000) (Nat.le_of_lt_succ small)
+  refine ⟨⟨?_,Nat.le_trans (Nat.add_le_add_right bound 4) (by decide)⟩,
+    Nat.le_trans (by decide : 0x80000 ≤ 0x92000) (Nat.le_trans
+      (Nat.le_add_right _ _) (Nat.le_add_right _ _)),Nat.lt_of_le_of_lt bound (by decide),?_⟩
+  · rw [← Nat.mod_mod_of_dvd _ (by decide : 4 ∣ 64),rem,aligned]
+  · rw [rem]
+    right
+    right
+    rcases field with e | e
+    · exact .inl e
+    · exact .inr (.inr e)
+
 theorem StaticCopy.requestFields (copy : StaticCopy r v)
     (a : HT3.Launch.Loaded .sign hash seed ra sp r)
     (lo : 1 ≤ j) (hi : j < 824) : RequestFields v j := by
@@ -77,9 +97,7 @@ theorem StaticCopy.requestFields (copy : StaticCopy r v)
   have same (k : Nat) (hk : k = 12 ∨ k = 20 ∨ k = 40) :
       TopSeek.word v (addr j) k = TopSeek.word r (addr j) k := by
     have e := copy.fields (node j+k) (by
-      unfold FixedRead Valid node
-      refine ⟨⟨by omega,by omega⟩,by omega,by omega,?_⟩
-      omega)
+      rcases hk with rfl|rfl|rfl <;> exact frameRead hi (by decide) (by decide) (by decide))
     rw [readAt v hi,readAt r hi] at e
     exact BitVec.eq_of_toNat_eq e
   refine ⟨(same 12 (by decide)).trans prev.modulus,(same 20 (by decide)).trans prev.parent,
@@ -89,13 +107,12 @@ theorem StaticCopy.requestFields (copy : StaticCopy r v)
   · exact ⟨by omega,by omega⟩
   · apply copy.fields
     rw [nat]
-    unfold FixedRead Valid
-    exact ⟨⟨by omega,by omega⟩,by omega,by omega,by omega⟩
+    exact frameRead (k := 32) hi (by decide) (by decide) (by decide)
   · apply copy.fields
     rw [nat]
-    unfold FixedRead Valid
-    exact ⟨⟨by omega,by omega⟩,by omega,by omega,by omega⟩
+    exact frameRead (k := 36) hi (by decide) (by decide) (by decide)
 
+#print axioms frameRead
 #print axioms initialFields
 #print axioms StaticCopy.requestFields
 end Alias29.U2752.SignerLog.HT3Walk
