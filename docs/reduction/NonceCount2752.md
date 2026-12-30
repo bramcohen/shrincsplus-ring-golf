@@ -715,3 +715,44 @@ This constructor makes no assertion that a separately supplied
 menu has those examinations or that its other obligations survive
 a change in the examination predicate. They must use the installed
 source throughout.
+
+## Hidden slots on the two owner rows
+
+Use the opening-grant rule directly at the slot coordinates.
+The deep location type starts at row two, so it cannot name
+either owner row. For a member t let g be its ordinary extension.
+At history es and slot x declare release if there exist a position
+p with x.p = widen (packed p), a site i : Fin 2049 with
+i.val = x.site and a round n such that
+
+    Grant (profile p) (fun t : ↥(tickets point2752 g es p) => t.val)
+      cap n x.row i x.degree.
+
+Define hide to be the negation of this statement. The cache
+separately checks validity. For a variable slot the site exists
+since x.site < 256. It is unique by Fin.ext, and the matching
+position is unique by position_inj. Thus at any slot of the given
+position and site the test is exactly nonmembership at all rounds
+for that position and site. No rescaling of the half degree occurs
+since the slot already carries the physical degree.
+
+For each usable trial and each salt and message, Attached and
+lastKeeps give equality of the trial digest reply to the ordinary
+reply by message_eq and msg_low. For two trials agreeing off one
+leaf these replies are equal between trials as well. Each digest
+packet belongs to D by message coverage and is away by frame_msg
+and framedAway. Compose the three equalities and use extensionality
+in the ticket definition, retaining the same history, message,
+signature and position. Rewrite the entire ticket set before
+forming the dependent ticket type of Grant. With equal profile
+and cap at equal bases, the resulting hide predicates are equal
+as functions of the history and slot. This proves even the
+unrestricted equality needed to specialize TraceData.hidden.
+
+Install this hide together with examinedInput before forming
+the cache. The row seed and the examination predicate are unchanged,
+so examinedVisits applies definitionally. TraceData.live and
+liveSource now give SourceData from the four base fields and the
+active control certificate. This comparison is for arbitrary
+histories. It does not require deciding which signatures occurred
+on either real run or equating the full ordinary tables.
