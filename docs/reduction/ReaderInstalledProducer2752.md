@@ -2075,3 +2075,37 @@ is never transferred as an owner observation.
 
 ReaderInstalledFirstOrder2752 transcribes mask, launch, upper,
 pass and order transport. Verification pending.
+
+## 49. Discover the common carry at the final callback
+
+Work on the model side of the paired search. Store the order backwards
+from its selected event. The intermediate assertion is
+
+```lean
+def OrderTrace (h : Hash) (p : Place) (l : Tree) (s : MachineState) (n : ℕ) : Prop :=
+  ∃ c b xs, (s.getMem 0x18f0).toNat = c.val ∧ b ≤ n ∧
+    OwnerSequence (mask p h) l c (response p (mask p h)) s b xs
+```
+
+Here c has type Fin (newCT 0). The number n is the actual elapsed
+length, an upper bound for the noncallback cost b.
+
+* A selected callback of length j with its good prefix, Done, nonzero
+  count, OfferAt, x10 equal to one and Typed return gives OrderTrace
+  at its input with bound j. Selection implies status one, hence drawn.
+  The stored target equals a remainder modulo newCT 0 and so determines
+  a legal c. Apply §46 with an empty initial prefix and §45 hit.
+* A resumed callback with the same prefix, count, location and Done
+  hypotheses and a tail OrderTrace at its return of bound n gives
+  OrderTrace at its input of bound j+n. Done.frame preserves 0x18f0.
+  Use the tail carry, §46 with an empty initial prefix, and §45 next.
+  Both callback cases use the measured j ≤ 12265.
+* A good prefix of length i with StableWords and a tail OrderTrace of
+  bound n gives OrderTrace at its start of bound i+n. The region
+  preserves the carry and the quiet fields preserve slots and pad.
+  Prepend the masked prefix to the first event, raising its cost by i
+  and leaving every index unchanged. Both sequence constructors have a
+  first event. Reassociate the cost in the resumed case.
+
+This obtains one carry from the successful end even when no range
+bound on a speculative input target has been supplied.
