@@ -4826,6 +4826,7 @@ globs = [
   "SignLogCapSeed2752",
   "SignLogCapSeeded2752",
   "SignLogCapSeek2752",
+  "SignLogCapSeekHitWrite2752",
   "SignLogCapSelected2752",
   "SignLogCapSkip2752",
   "SignLogCapSlotCouple2752",
