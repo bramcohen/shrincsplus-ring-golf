@@ -40,8 +40,16 @@ paying state and the first `Request`. The chosen tree, count tables
 and high payload come from the live scan. This supplies both inputs
 to [loaded_pair](../src/SignRouteTipAtPair.lean).
 
+[`VisitData.to_ht2_pair_exact`](../src/SignVisitHT2Pair.lean) keeps
+the instruction and cycle counts on the same execution. The
+[selected scan](../src/SignHistoryTrace.lean) costs at most 378
+cycles. The HT3 opening adds at most 6,058 cycles and the
+[matched HT2 pair](SignRouteTipSibling.md) adds at most 124,931,449.
+Together they take at most 124,937,885 cycles, starting before
+the selected salt and stopping before the parent HASH.
+
 The same execution reaches the first matched HT2 pair at `0x50f8`
-within 570,416 HASH blocks. That includes the salt, at most 570,411
+in exactly 570,416 HASH blocks. That includes the salt, 570,411
 blocks for the leaf builder and two blocks for each tip. The offer
 counter is still 1,328,199. The [decoded row](../src/SignHT3OpenPath.lean)
 is stored at `0x2008`, the original seed words remain at 16 and 24,

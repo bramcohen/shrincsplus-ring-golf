@@ -1,6 +1,6 @@
 # Closing security at 2,752 bytes
 
-Snapshot `6589d4c931`. The finish line is a declaration with type
+Snapshot `137de36078`. The finish line is a declaration with type
 `Alias29.U2752.images2752.Security` in an ordinary Lean import, with
 no assumptions on the reader, the machine, or numerical comparisons.
 The [ledger](Ledger2752.md) stops one implication earlier. Its reader
@@ -41,19 +41,29 @@ the ledger in their table order. They map to the following IDs.
 ## Honest input and call floors
 
 [ReaderTop §1](ReaderTop2752.md) needs a bound on the joint test of
-**all** messages for each secret. To make the dependency concrete,
-use [honest_of_limits](../../src/Assembly2752Limits.lean) and take
-its first projection. This is sufficient. A direct proof of the
-same completeness statement could omit the budget work in that route.
+**all** messages for each secret. Apply
+[completeness_of_lost_key_run](../../src/Uniform2754CompletenessLostKeyRun.lean)
+directly. Its inputs are keygen totality, agreement on successful
+outputs, the lost event and its probability bound, the joint tail
+outside that event and the sum budget. This is the direct case of
+[honest_of_limits](../../src/Assembly2752Limits.lean) with only the
+premises needed for completeness. Taking the first projection after
+constructing all three evidence records would still require their
+other fields.
+
+Field numbers follow [TopInputs](TopInputs2752.md). The security
+route uses **K1–K4, S1–S2, S8–S12, A2–A4 and the direct inputs of A5**.
+The cost and termination fields have separate consumers in the full
+certificate.
 
 | ID | Target and status | Owner | Size | Dependencies and discharge |
 |---|---|---|---|---|
-| K | Main [KeyEvidence](../../src/Assembly2752.lean) at images2752 | keygen scan | L | [K1–K7](TopInputs2752.md). Use [KeygenTie.plan](../../src/Top2752KeygenTie.lean). Supply leaves, first, picked and retry, the step inequality and cycle fit. Give a common budget, path and covering table. K7 follows by the equivalence below. |
-| S | Main [SignEvidence](../../src/Assembly2752Limits.lean) at images2752 | signing evidence | L | [S1–S12](TopInputs2752.md). A counter in memory may supply the loop invariant. Supply SignLoop.Checked, register and cycle bounds, one issued wire with matching query and acceptance predicate, signing and verification on the actual images. |
-| A | Main [AverageEvidence](../../src/Assembly2752.lean) at images2752 | security assembly | L | K, S. Instantiate AverageSign, lost, eK, key and FailureEvidence. Use the direct tail and budget or the split small, covers and early fields. |
-| C | Local `images2752_complete` in `SecurityClose2752.lean` | security assembly | S | K, S, A. Project `(honest_of_limits k m a).1` at the submitted images. |
+| K | Main [Keygen.total_and_terminates](../../src/Keygen2752.lean), first projection | keygen scan | L | K1–K4. Supply a plan, common budget, cycle fit and local paths. With [path_of_tie_at](../../src/Top2752KeygenEvidence.lean) supply leaves, first, picked and retry, equality of budgets and the step inequality for each secret. |
+| S | Main [Issued.verify_sign](../../src/IssuedSignatures.lean) | signing evidence | L | S1–S2 and S8–S12. Give fuel, slots, wire, query, accepts, issue and verify. Use [limits_proved](../../src/VerifierLimits2752.lean) for verification cycles. A counter in memory may support the signing invariant. |
+| A | Direct lost-key and joint tail bounds | security assembly | L | K, S. A2–A4 and direct A5. Choose lost, eK, eT. Bound lost for every key and joint non-lost signing failure for every key and message on the same oracle. Require eK + 2²⁵⁶ eT ≤ FAILURE. |
+| C | Local `images2752_complete` in `SecurityClose2752.lean` | security assembly | S | K, S, A. Use the direct theorem above on the fixed images. No AverageSign model or compression moment enters this proof. |
 | G | Port [KeygenFloor.keygen_prefix and hkg](KeygenPrefixPort2752.md) | key prefix | L | Count the loader, both chain HASH sites, PRF groups and first parent. Give [hkg_of_prefix](../../src/Uniform2752KeygenFloor.lean) a PrefixCalls witness for 380724 calls within fuel for every hash and secret. |
-| F | Missing `successful_sign_calls` in `SignCallFloor2752.lean` | floor analysis, then signing floor Lean | L | [LaunchPrice §2](Uniform2754WorkerThreeLaunchPrice.md) and [ReaderPath §2](ReaderPath2752.md). Each counted successful sign contributes at least 3217187 raw calls, repeats included. Obtain this on the retained execution, including the launch and carry path. |
+| F | Port [successful sign call floor](Uniform2754WorkerThreeSignCallFloor2752.md) | floor analysis, then signing floor Lean | L | [ReaderPath §2](ReaderPath2752.md). Each counted successful sign contributes at least 3217187 raw calls, repeats included. Obtain this on the retained execution. |
 
 ## Reader
 
@@ -126,11 +136,10 @@ does not turn a named assumption into a proved fact.
 
 | Input on the selected route | Discharging row |
 |---|---|
-| KeyEvidence.plan, budget, fits, path, table, covers, cost and Keygen.Local | K. Apply [Local.budget_iff](../../src/KeygenTreeMoment.lean) in the forward direction to keygen_moment_of_tie at each secret, with the chosen table and cover. This gives K7 directly. No uniform 395260 cap is needed. |
-| SignEvidence.fuel, slots, slots_fit, prices, registers, sign_path, sign_room, wire, query, accepts, issue, verify | S. Use Issued.Signing and Issued.Verify on the same wire. |
-| AverageEvidence.model, lost, eK, key, failures and FailureEvidence.direct or split | A, then C for the deletion bound. |
-| [Plan.lost_bound](../../src/Uniform2752TopKey.lean) inputs D, covers, draws and onMiss | A, coordinated with K. Use the same tree and the event that it returns none. The moment bound in KeyEvidence.cost alone does not prove the shared key probability. |
-| [PaidSign.Evidence](../../src/PaidSignAverage.lean) and [JointSeamAvg.Family](../../src/Uniform2752JointSeamAvg.lean) for the direct route | A, coordinated with S. Supply paths, valid and initial ≤ 2¹⁶ for the signing model. For each secret and message supply CandidateImage, Loaded and FreshVisitAvg for the same lost event. [evidence_direct](../../src/Uniform2752KeyFailure.lean) then combines 717/2¹⁴² and the 2⁻³⁹⁵ tail. |
+| Keygen.Plan, Budget, fits, Local | K. The keygen output must exist even on fallback. |
+| fuel, slots, wire, query, accepts, issue, verify | S. The same parameters must serve Issued.Signing and Issued.Verify. The wire can use full buffers as both types with stamp t b = t, salt and pack identity and parse = some. Defining accepts by the verifier path makes S12 immediate by parse injectivity. S11 must then establish that very path for each issued buffer and reach the correct query. |
+| [Plan.lost_bound](../../src/Uniform2752TopKey.lean) inputs D, covers, draws and onMiss | A, coordinated with K. Use the event that the tree returns none. This probability bound needs a cover of its own even when dropping K5–K7. |
+| [JointSeamAvg.tail_all](../../src/Uniform2752JointSeamAvg.lean) and [key_direct](../../src/Uniform2752KeyFailure.lean) | A, coordinated with S. Supply Family for the same lost event, including CandidateImage, Loaded and FreshVisitAvg at each secret and message. With eK = 717/2¹⁴² and eT = 2⁻³⁹⁵ the sum is 725/2¹⁴². Use frames_only_budget after key_direct. |
 | PrefixCalls and the prefix argument of hkg_of_prefix | G. [CSeg](KeygenPrefixPort2752.md) is proposed. Preserve calls in exact simulation cuts. |
 | Reader2752, its Fintype and DecidableEq fields, RowsPremise, Comparison | R assembles R1–R6 and R11. R5 supplies record, bt, bs, bb, bo, rec_top, rec_suffix, rec_branch, rec_owner, B, keep, joint and its two laws. R6 supplies all finite instances. |
 | UpperRow.enabled_hi, e_hi and OwnerRow.t_hi, nb_F | R1 for each secret and raw table, including off support. |
@@ -158,6 +167,22 @@ does not turn a named assumption into a proved fact.
 is a separate structure with nonneg, stable, base, request, work
 and loss fields. If used for the signing failure estimate, supply
 it under A. It cannot discharge LargePort.Physical.
+
+## Additional obligations for the full certificate
+
+* K5–K7 follow on the shared [KeygenTie](../../src/Top2752KeygenEvidence.lean)
+  route using the footprint and [Local.budget_iff](../../src/KeygenTreeMoment.lean)
+  applied to keygen_moment_of_tie. No uniform 395260 cap is needed.
+* S3–S7 supply signing termination. Choosing fuel and slots equal to
+  one still constrains S11. Using a false ready predicate in
+  [SignLoop.Checked](../../src/SignLoopTermination.lean) makes Local
+  vacuous but requires the entry segment to cover the whole run
+  within its prices. It does not provide the Issued.Signing path.
+* A1 supplies the signing moment. In [AverageSign](../../src/SignAverageMoment.lean)
+  take the union of the message footprints as queries and the exact
+  compression count as count. This supplies queries, covers, count
+  and dominates. The moment remains to prove. The split route also
+  needs a joint cover and the early failure estimate.
 
 ## Separate routes
 

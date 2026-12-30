@@ -1,5 +1,10 @@
 # Completing the terminal sum on the natural deck
 
+> **Walk update.** The corrected Walk ceilings for loads 20–28 sum to
+> 79.723114921 µG. With all earlier loads, using the three paid bounds at
+> 3–5, the terminal total is 114.847216979 µG.
+> See [Refined Walk bills](Uniform2754WorkerThreeWalkBill2752.md).
+
 **Paper result, unrefereed.** On the [midpoint definitions](https://github.com/bramcohen/shrincsplus-ring-golf/tree/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src)
 and the input identifications in [Walk §1](Uniform2754WorkerThreeWalk.md),
 the terminal charge `dutyPrice (naturalDeck gridUnit)` is at most
