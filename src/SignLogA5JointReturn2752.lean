@@ -1,4 +1,4 @@
-import SignLogA5Joint2752
+import SignLogA5DualTrace2752
 
 /-! Retain both banks up to the physical top return. See SignLogA5Startup2752.md. -/
 namespace Alias29.U2752.LogCap.BootProof
@@ -8,8 +8,8 @@ open Signer.Entry (treeState)
 open SignerLog (image sub)
 open SignerLog.Scan.CapBootRange (either)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
-open SignerLog.HT3Walk (WalkReturn loadedReturn)
-open SignerLog.HT3Clear (Within withinPrefix boundedJoint BootCaller)
+open SignerLog.HT3Walk (WalkReturn walk_loaded_writes liveBlocks liveCall terminalLive)
+open SignerLog.HT3Clear (firstCut withinFirstCut cutSite dualTrace boundedJoint)
 open Signer.Scan (Chosen chosenPair)
 open Signer.Scan.HT3.Opening (Roots)
 set_option autoImplicit false
@@ -32,21 +32,30 @@ theorem jointSeek (sk : SecretKey) (m : Message) (h : Hash) : ∃ r, FirstSeek s
     (by rw [base,len]; decide)
   exact ⟨r,⟨a,mem,i,j,stay,run,steps,cycles⟩,banks empty⟩
 
-theorem jointReturn (sk : SecretKey) (m : Message) (h : Hash) :
+theorem pricedReturn (sk : SecretKey) (m : Message) (h : Hash) :
     ∃ r t n, FirstSeek sk m h r ∧ WalkReturn r t ∧ n ≤ 4118992405 ∧
-      Prefix image h either (treeState (tailEntry sk m)) t n ∧ StartupBanks t := by
+      Prefix image h firstCut (treeState (tailEntry sk m)) t n ∧ StartupBanks t := by
   obtain ⟨r,first,banks⟩ := jointSeek sk m h
   obtain ⟨i,j,stay,run,steps,_⟩ := first.run
   have cut := run 0
   rw [Nat.zero_add,evaluated_execute_zero] at cut
   have old : evalWithAnswerFn h (Riscv.execute Signer.image i (treeState (tailEntry sk m))) =
       { exit := .unfinished, state := r, cycles := j, compressions := 380724 } := cut
-  have start := withinPrefix stay (by rw [old] <;> rfl)
+  have start := withinFirstCut stay (by rw [old] <;> rfl)
   rw [old] at start
-  obtain ⟨t,k,finish,room,path⟩ := loadedReturn first.loaded
+  have walk := walk_loaded_writes liveBlocks.scan liveBlocks.hash liveBlocks.twins
+    liveBlocks.batch.batch liveBlocks liveCall first.loaded
+  obtain ⟨t,k,finish,room,path⟩ := (walk.bind (terminalLive h)).toPrefix cutSite
   exact ⟨r,t,i+k,first,finish,by omega,start.trans path,
     banks.move (finish.1.writes.fromSeek first.loaded)⟩
 
+theorem jointReturn (sk : SecretKey) (m : Message) (h : Hash) :
+    ∃ r t n, FirstSeek sk m h r ∧ WalkReturn r t ∧ n ≤ 4118992405 ∧
+      Prefix image h either (treeState (tailEntry sk m)) t n ∧ StartupBanks t := by
+  obtain ⟨r,t,n,first,walk,cap,path,banks⟩ := pricedReturn sk m h
+  exact ⟨r,t,n,first,walk,cap,(dualTrace path).1,banks⟩
+
+#print axioms pricedReturn
 #print axioms jointSeek
 #print axioms jointReturn
 end Alias29.U2752.LogCap.BootProof
