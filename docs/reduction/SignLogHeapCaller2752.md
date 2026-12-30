@@ -1,7 +1,7 @@
 # Lower search caller and return invariant
 
 Addendum to SignLogHeapBounded2752 §§3–6 and ChildSlotUse2752,
-against opus-c1 traversal 3015b148f. Proposed statements and
+against `bramcohen/opus-c1-traversal` at `3015b148f`. Proposed statements and
 preservation proofs on paper. Use the Logical namespace and opens
 of StartSeek, RootOffer and OfferSync, plus LowerCall, Offers and
 the route names in SignMenuRouteFrame. Qualify the logical Inputs
