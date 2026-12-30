@@ -1595,3 +1595,5 @@ the remaining loads.
 [SourceRankPrice2752](../../src/SourceRankPrice2752.lean) substitutes the single digit in both cold sums while preserving the full terminal price.
 
 [SourceFinalCheck2752](../../src/SourceFinalCheck2752.lean) derives retain_final from one Boolean hypothesis and proves split_check for any interval boundary.
+
+[SourceFinalDirect2752](../../src/SourceFinalDirect2752.lean) and [SourceFinalWalk2752](../../src/SourceFinalWalk2752.lean) test q=3 direct and q=6 widths with kernel reduction. Both are feasibility probes pending queue results.
