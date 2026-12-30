@@ -1,4 +1,4 @@
-import VerificationFixedHash
+import SignLogLiveSegment2752
 import HT3LoopFull2752
 
 /-! See docs/reduction/SignLogHT3FixedBatch2752.md. Adapted from HT3FinalState2752 and HT3FinalWalk2752. -/
@@ -52,9 +52,44 @@ theorem Reports.ask {bound : Nat} (call : TopHash.Call im s t 13 (TopHash.pairWo
     rw [← blocks]
     exact .steps call.prep (.hash call.op call.ports.mode call.valid path)
 
+def LiveReports (im : Image) (s : MachineState) (limit : Nat)
+    (P : MachineState → Items → ExecCost → Prop) :=
+  ∀ h : Hash, ∃ t xs c o, P t xs c ∧ c.steps ≤ limit ∧
+    c.cycles = o + 130*c.blocks ∧ LiveSegment im h (Eq t) s c.blocks o
+
+theorem LiveReports.endAt (st : Steps im s k w t) (le : k ≤ limit)
+    (out : P t xs ⟨k,w,0,0⟩) : LiveReports im s limit P := by
+  intro h
+  exact ⟨t,xs,_,w,out,le,rfl,.steps st (.next rfl)⟩
+
+theorem LiveReports.before {bound : Nat} (st : Steps im s k w t) (tail : LiveReports im t limit P)
+    (le : k+limit ≤ bound) (out : ∀ u xs c, P u xs c → Q u xs ((ExecCost.mk k w 0 0).add c)) :
+    LiveReports im s bound Q := by
+  intro h
+  obtain ⟨u,zs,c,o,post,steps,price,path⟩ := tail h
+  refine ⟨u,zs,_,w+o,out _ _ _ post,?_,?_,?_⟩
+  · exact (Nat.add_le_add_left steps k).trans le
+  · simp only [ExecCost.add,Nat.zero_add,price,Nat.add_assoc]
+  · simpa only [ExecCost.add,Nat.zero_add] using LiveSegment.steps st path
+
+theorem LiveReports.ask {bound : Nat} (call : TopHash.Call im s t 13 (TopHash.pairWords s))
+    (le : 14+limit ≤ bound)
+    (tail : ∀ a, LiveReports im (writeHash t a) limit
+      (fun u xs c => P u xs ((ExecCost.mk 14 143 1 1).add c))) :
+    LiveReports im s bound P := by
+  intro h
+  obtain ⟨u,zs,c,o,post,steps,price,path⟩ := tail (h (hashInput t)) h
+  refine ⟨u,zs,_,13+o,post,?_,?_,?_⟩
+  · exact (Nat.add_le_add_left steps 14).trans le
+  · simp only [ExecCost.add]; omega
+  · have blocks : (hashInput t).blocks = 1 := by rw [call.input]; rfl
+    change LiveSegment im h (Eq u) s (1+c.blocks) (13+o)
+    rw [← blocks]
+    exact .steps call.prep (.hash call.op call.ports.mode call.valid path)
+
 abbrev Walk (im : Image) (b : Word) (g : Loop.Layout) (p m n fuel : Nat)
     (s : MachineState) (xs : Items) :=
-  Reports im s (price g fuel (g.cap-xs.length)) (Post im b g p m n fuel s xs)
+  LiveReports im s (price g fuel (g.cap-xs.length)) (Post im b g p m n fuel s xs)
 
 theorem filter (code : Matched.Blocks im b) (pc : s.pc = loc b 351)
     (v : TopBatch.Next.Ready g s xs) (fields : Loop.Fields g p m n s) (fuel : Nat) :
@@ -64,7 +99,7 @@ theorem filter (code : Matched.Blocks im b) (pc : s.pc = loc b 351)
   have keep : RegsPreserved Loop.changed s t :=
     fun q ne => done.regs q (fun e => ne
       ((by decide : ∀ r ∈ [Reg.x4,.x7,.x8,.x9,.x13,.x14,.x15],r ∈ Loop.changed) _ e))
-  refine Reports.endAt (xs := xs) run (by unfold price; omega) ?_
+  refine LiveReports.endAt (xs := xs) run (by unfold price; omega) ?_
   refine ⟨⟨by rw [done.pc,x6,TopBatch.combinePC],done.cursor,
     by rw [done.mode,v.ctl.mode,x6],done.used,done.data,v.size,?_,rfl,rfl⟩,
     keep,Loop.ordinary frame,Nat.zero_le _,?_,.finish pc v fields run done⟩
@@ -84,7 +119,7 @@ theorem turn (pc : s.pc = loc b 324) (v : Live g p m n s xs i j)
   have size := act.extendsList.length_le
   have mono := Nat.mul_le_mul_left (7*(g.r+g.cap)+58)
     (show g.cap-ys.length ≤ g.cap-xs.length by omega)
-  refine Reports.before run cont (by unfold price; rw [Nat.mul_succ]; omega) ?_
+  refine LiveReports.before run cont (by unfold price; rw [Nat.mul_succ]; omega) ?_
   intro u zs c out
   have cy := out.cycles
   have limit := out.blocks
@@ -100,7 +135,7 @@ theorem turn (pc : s.pc = loc b 324) (v : Live g p m n s xs i j)
     unfold price at bound ⊢
     rw [Nat.mul_succ]; omega
 
-#print axioms Reports.ask
+#print axioms LiveReports.ask
 #print axioms filter
 #print axioms turn
 end Alias29.U2752.HT3.FixedBatch
@@ -129,7 +164,7 @@ theorem request (code : Matched.Blocks im b) (pc : s.pc = loc b 240) (pair : Top
   have call := pair.call code.hash here
   have room := v.cur.room
   let budget := 7*(g.r+g.cap)+44 + price g fuel (g.cap-(xs.length+1))
-  refine Reports.ask call (limit := budget) ?_ ?_
+  refine LiveReports.ask call (limit := budget) ?_ ?_
   · unfold budget price
     rw [show g.cap-xs.length = g.cap-(xs.length+1)+1 by omega,Nat.mul_succ]; omega
   intro a
@@ -139,7 +174,7 @@ theorem request (code : Matched.Blocks im b) (pc : s.pc = loc b 240) (pair : Top
     rcases result with ⟨next,cur⟩ | ⟨next,_⟩
     · exact cont _ _ next ⟨cur,fields,limit⟩
     · exact filter code next ready fields fuel
-  refine Reports.before st after ?_ ?_
+  refine LiveReports.before st after ?_ ?_
   · rw [Loop.refresh_length]; exact Nat.add_le_add_right le _
   intro t ys c out
   have count := out.blocks
@@ -206,10 +241,10 @@ theorem begin_walk (code : Matched.Blocks im b) (pc : s.pc = loc b 300) (h : Loo
     rw [setup,if_neg live]
     exact ⟨v,st.trans jump,regs,mem,filter code rfl buf (h.fields regs mem) _⟩
 
-theorem batch (code : Matched.Blocks im b) (pc : s.pc = loc b 300) (h : Loop.Input g p m s) :
-    Reports im s (Loop.budget g g.cap) (Loop.Batch im b g p m s) := by
+theorem batchLive (code : Matched.Blocks im b) (pc : s.pc = loc b 300) (h : Loop.Input g p m s) :
+    LiveReports im s (Loop.budget g g.cap) (Loop.Batch im b g p m s) := by
   obtain ⟨u,st,regs,mem,sim⟩ := begin_walk code pc h
-  refine Reports.before st sim le_rfl ?_
+  refine LiveReports.before st sim le_rfl ?_
   intro t ys c out
   have frame : Loop.Keep g (completed s g.f) t :=
     fun z valid pkt ne used away => (out.frame z valid pkt ne used away).trans (read_congr mem _)
@@ -238,5 +273,16 @@ theorem batch (code : Matched.Blocks im b) (pc : s.pc = loc b 300) (h : Loop.Inp
 
 #print axioms request
 #print axioms walk
+theorem batch (code : Matched.Blocks im b) (pc : s.pc = loc b 300) (h : Loop.Input g p m s) :
+    Reports im s (Loop.budget g g.cap) (Loop.Batch im b g p m s) := by
+  intro hash
+  obtain ⟨t,ys,c,o,bt,bound,price,path⟩ := batchLive code pc h hash
+  exact ⟨t,ys,c,o,bt,bound,price,path.fixed⟩
+
+#print axioms Reports.ask
+#print axioms LiveReports.endAt
+#print axioms LiveReports.before
+#print axioms begin_walk
+#print axioms batchLive
 #print axioms batch
 end Alias29.U2752.HT3.FixedBatch
