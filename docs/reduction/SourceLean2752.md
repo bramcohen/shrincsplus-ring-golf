@@ -90,3 +90,5 @@ checks remain distinct work even when the final budgets are closed.
 [SourceTicketSupport2752](../../src/SourceTicketSupport2752.lean) proves support for arbitrary cook fuel and both installed front and rear rows.
 
 [SourceTicketLinear2752](../../src/SourceTicketLinear2752.lean) transports sums and natural scalar multiples through cook, including degree-dependent pushes.
+
+[SourceWalkArithmetic2752](../../src/SourceWalkArithmetic2752.lean) checks dyadic sum, product and rescaling by integer comparisons.
