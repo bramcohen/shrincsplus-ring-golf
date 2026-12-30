@@ -5490,6 +5490,7 @@ globs = [
   "SourceRoots2752",
   "SourceRoundOrder2752",
   "SourceRowContent2752",
+  "SourceScanCertificate2752",
   "SourceScans2752",
   "SourceScatter2752",
   "SourceSelectedCertificate2752",

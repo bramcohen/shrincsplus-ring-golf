@@ -1542,3 +1542,5 @@ read. Zero entries can skip the entire selected price. This extends
 to arbitrary final callbacks since the discarded multiplier is zero.
 
 [SourceEntryTriangle2752](../../src/SourceEntryTriangle2752.lean) proves entryScan_eq for an arbitrary callback. At q=28 on four synthetic windows (k=2,7,12,17 and x=3, y=z=2 with tags 1,2,3), a callback cancelling the denominator powers gave the expected mass in 90.3 ms versus 367 ms for the square. Both standalone kernel checks used no axioms.
+
+[SourceScanCertificate2752](../../src/SourceScanCertificate2752.lean) connects entryScan to the full Boolean scanCertificate, equivalent to selectedCertificate. The reduction of scanCertificate remains open.
