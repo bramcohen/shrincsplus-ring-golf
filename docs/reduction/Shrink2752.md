@@ -985,3 +985,5 @@ proofs, which remain available in the original modules.
 [ShrinkTrie2752](../../src/ShrinkTrie2752.lean) checks only present subtrees. The isolated hit_value theorem used propext and Quot.sound.
 
 [ShrinkTrieJoin2752](../../src/ShrinkTrieJoin2752.lean) joins all residue class audits. The isolated audit_join theorem used propext and Quot.sound.
+
+[ShrinkTrieTerms2752](../../src/ShrinkTrieTerms2752.lean) identifies the weighted sum at every checked list with the dense sum.
