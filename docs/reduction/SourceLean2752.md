@@ -897,3 +897,5 @@ packing any reversed price series for c≥6. It also removes the
 weight of those rows from the radix bound.
 
 [SourceTailConstant2752](../../src/SourceTailConstant2752.lean) splits off all counts at least six as one scalar multiple of feeRead evaluated at zero.
+
+[SourceShortSpan2752](../../src/SourceShortSpan2752.lean) proves that retaining only c below six in the shifted extraction and adding the scalar tail recovers the original span digit.
