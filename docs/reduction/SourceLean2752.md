@@ -1147,3 +1147,30 @@ and one extraction across all masks.
 [SourceTariffIndex2752](../../src/SourceTariffIndex2752.lean) identifies the central coefficient with the complete pre-ceiling tariff sum using tariffNum_eq.
 
 [SourceTariffDigit2752](../../src/SourceTariffDigit2752.lean) reads the whole pre-ceiling tariff as one digit at a sufficient power of two and skips zero rank weights.
+
+### Selecting the central coefficient in the all-load check
+
+A standalone Lean model compared tariffDigit with tariffNum using
+B(v,i,y)=floor((2^500+v+i)/(1+y)), P(v,j)=floor((2^200+v)/(1+j)),
+T(j,y)=floor((2^2350+j)/(1+y)). For two masks the sampled kernel
+times in ms were as follows. Each timed reduction checked the residue
+modulo 10^10 against a Python evaluation.
+
+| D,a,on,L,z | old | digit |
+|---|---:|---:|
+| 1,1,2,2,1 | 93 | 21.2 |
+| 3,2,4,3,2 | 117 | 25.8 |
+| 5,6,9,8,5 | 408 | 46.2 |
+
+For 16 masks on the last tuple a separate decide +kernel theorem
+checked full natural equality in 1.42 s kernel time, sampled process
+peak 793591808 bytes. All seven checks reported no axioms.
+The inputs are synthetic and dense. Actual bank costs remain open.
+
+Inside quoteAt take z=A−t−k and L=b−(i+t)−(j+k).
+Since i+j+A≤b, z≤L. Replace tariffNum by tariffDigit using
+tariffDigit_eq before applying tariffCeil. The existing quoteAt_eq
+then goes through unchanged. By laneUnion_eq this substitution
+preserves shiftWidths. Replacing shiftWidths by that expression
+in fusedRow gives the same Boolean on every load, and hence the
+same implication to the 95 inequalities.
