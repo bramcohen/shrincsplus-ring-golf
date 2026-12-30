@@ -7495,6 +7495,7 @@ globs = [
   "Uniform2752InteriorHistoryTail",
   "Uniform2752InteriorHistoryTape",
   "Uniform2752InteriorHistoryTrace",
+  "Uniform2752InteriorHistoryTransport",
   "Uniform2752InteriorHistoryWindow",
   "Uniform2752InteriorJointDesc",
   "Uniform2752InteriorJointFirst",

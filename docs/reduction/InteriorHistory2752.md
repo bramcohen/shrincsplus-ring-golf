@@ -575,3 +575,8 @@ constructs the latest earlier occurrence from the masked prefix and
 proves the fresh, unique and last-record characterizations.
 [HistorySources](../../src/Uniform2752InteriorHistorySources.lean)
 converts between that function and the matching record hypotheses.
+
+[HistoryTransport](../../src/Uniform2752InteriorHistoryTransport.lean)
+keeps the full numerical allowance in site_bill, separates the
+windowed quote from the exit unit and derives the live budget
+from a fast transport bound for the ordinary roots.
