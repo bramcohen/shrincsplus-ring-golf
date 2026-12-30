@@ -1239,3 +1239,5 @@ or after content removal. No new correctness claim about the
 matrix or its packed digit widths is needed. For e≤n the basis
 word simplifies to cacheLane for n≤5 and matrix times stretch for
 n>5 by the singleton sum identity.
+
+[SourceWideDigit2752](../../src/SourceWideDigit2752.lean) proves that a single widened word recovers every sector of a weighted sum of arbitrary basis words without a mass cap.
