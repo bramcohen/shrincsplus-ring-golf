@@ -22,7 +22,8 @@ theorem regroup {Z : Type} [Fintype Z] (f : Z → I → I → ℝ) :
 theorem bucketProduct :
     (∑ y, mass u g y * mass w g y) =
       ∑ i, ∑ j, if g i = g j then u i * w j else 0 := by
-  simp only [mass,sum_mul,mul_sum]
+  simp only [mass,sum_mul]
+  simp only [mul_sum]
   rw [regroup]
   refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
   rw [sum_eq_single (g i)]

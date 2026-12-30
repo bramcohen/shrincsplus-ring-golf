@@ -9872,6 +9872,7 @@ globs = [
   "Uniform2752NonceReplayFields",
   "Uniform2752NonceRisk",
   "Uniform2752NonceRow",
+  "Uniform2752NonceRowBound",
   "Uniform2752NonceRunGrid",
   "Uniform2752NonceRunPopulation",
   "Uniform2752NonceScanWords",
