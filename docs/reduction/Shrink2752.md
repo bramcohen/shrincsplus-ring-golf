@@ -663,3 +663,5 @@ the original bounded pairs_eq and a pairs_zero above the bound.
 [Center](../../src/Uniform2754RimArithmeticDefCenterClosed2752.lean)
 also checks the two projections. This variant replaces the seven V
 files emitted by --tables when individual pair names are unused.
+
+[ShrinkProto2752](../../src/ShrinkProto2752.lean) implements the delta decoder and the branch congruence fork. The standalone fork theorem uses no axioms. A 64-read constant-row kernel test took 163 ms.
