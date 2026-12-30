@@ -721,3 +721,53 @@ a chain pointer in its cursor, while lower rows store a list
 address and track a numeric sweep count. End-of-list is a
 valid nonzero resume cursor, so the numeric offset may equal
 the full partner length.
+
+Once a child returns there are floor(d/2)+1 live entries
+on that side. The capacity bound gives d < twice the child
+capacity, so d+1 fits the low 32 bits of the scan word.
+A match replaces the high half with the next partner address,
+also fitting 32 bits, without changing the step. An exhausted
+scan stores d+1 and clears the high half. Positions at the
+end of the partner list are below the arena ceiling by the
+same capacity argument as the limit.
+
+## Scan state between calls
+
+For each internal nonroot row there are two persistent cases.
+An idle row has a zero cursor, the lengths before a draw and
+swept count start(d). A suspended row has a cursor at partner
+record r, lengths after the draw and swept count start(d)+r.
+Starting from empty lists all such rows are idle at zero.
+A match installs the suspended case at r+v. Exhaustion installs
+idle at d+1. Both statements follow from the scan charge,
+the control-word writes and the two length transitions.
+
+During the return of a child the parent temporarily has its
+old control word and one additional child. Retain the other
+rows and handle the parent at offset zero with the same
+scan lemma. For every different row, the scan write is at a
+different address and neither of its child lengths changes.
+The root uses a separate invariant for its bucket cursor.
+
+For resumption at a saved position the cursor is nonzero
+by the arena lower bound, including when r equals width.
+When returning from a child, the parent instead begins with
+r=0 and the address of record zero in its partner. These
+two paths enter word 24 with identical register conventions.
+They give the row bounds from the child frame spans, the
+list bases and the post-draw length inequality. No bound on
+the number of hash replies is used to determine the step.
+
+## Common search state
+
+Combine the frame readback and arena with the control base,
+root, lazy mode and five hash port values. A register-only
+change by the seek routine preserves all these fields.
+The scan-state store changes the sweep count but no length.
+A successful save increments one length and returns to word
+18. The callback restores the root, pass and radix from the
+snapshot and reinitializes the remaining ports. Its memory
+guarantee preserves the frame readback and both indexed
+banks. Keep the step and cursor of each internal row as
+separate conditions so a nonroot child can return while its
+parent is between the idle and scanning cases.
