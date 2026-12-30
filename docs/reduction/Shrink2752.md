@@ -2457,3 +2457,28 @@ The End module already imports the sparse book, so the new direct
 dependency on it adds no module to the closure.
 
 Redirect EndData to EndSeed and EndIntervalOutput to EndIntervalResult including F2 callers. EndSeed uses the same sparse book as End. Saving 246,026 of 250,558 bytes. SHA256 in that order `0886873de856ac6321f589be22f865d8cf5aa2523fd4a86302048390471f5b23` and `4ccedb5c774b00bc6a20caf1aa884c7bb38988de992093b4d537f2a7f68761c2`. Four equality reports and nine existing interval theorem reports pending.
+
+## High words from the stages
+
+For a two-argument rate table g and last index q, put N=3(q+1).
+Start at zero and fold right over indices 0 through N−1, sending
+(i,r) to g (i%3) (i/3) + (r <<< 208). After processing the suffix
+starting at j the result is the sum over i≥j, i<N of the corresponding
+rate times 2^(208(i−j)). This follows by shifting the suffix sum one
+place and adding the new constant coefficient. Thus if the coefficients
+fit, reading position 3k+f at f<3 and k≤q returns exactly g f k.
+For the actual caches avoid any assumption about fit by comparing
+the entire natural number with the literal, including unused bits.
+The existing kernel checks of the reads remain in force.
+
+Generate only candidate numerals with eval%. In order use the terminal
+function g11, then g10 or stage10, then stage9 down to stage2, then
+the three stageU functions, each using the preceding cached table as
+before. For q=73 the first two belong to Kernel, the rest to Run.
+For q=50 all belong to MediumRun. Pilot the two q=73 Kernel words.
+The isolated bridge for each group has type
+`[Trial.z11, Trial.z10] = [z11, z10]` with the corresponding list
+of names for other groups, by rfl. Since the definitions consume
+only prior words, replacing earlier groups by definitionally equal
+words preserves every later stage. No comparison module belongs to
+the deployment graph.
