@@ -84,7 +84,7 @@ theorem rowSpacing (nodes : Nodes cs i a s) (fit : FitsRows cs i a n) :
 structure Spacing (d : Height) (s : MachineState) : Prop where
   ordered : ∀ j k, 1 ≤ j → j < k → k < 2*d.count →
     2*limitAt s j ≤ beginAt s j + beginAt s k
-  indexed : ∀ j, j = 2 ∨ j = 3 → beginAt s j + 512 ≤ limitAt s j
+  indexed : ∀ j, j = 2 ∨ j = 3 → limitAt s j = beginAt s j + 32*12250
 
 theorem Spacing.move (f : Spacing d s)
     (eq : ∀ j, 1 ≤ j → j < 2*d.count →
@@ -110,7 +110,7 @@ theorem allocatedSpacing (nodes : Nodes (caps d) 1 0x104000 s) : Spacing d s := 
     obtain ⟨r,lt,rfl⟩ : ∃ r, r < 2 ∧ j = 2+r := ⟨j-2,by omega,by omega⟩
     have eq := (frameInterval nodes.2 (by decide) lt).2
     change limitAt s (2+r) = beginAt s (2+r) + 32*12250 at eq
-    omega
+    exact eq
 
 theorem initialSpacing (start : SearchStart d s t) : Spacing d t := by
   obtain ⟨_,ready,_⟩ := start.installed
