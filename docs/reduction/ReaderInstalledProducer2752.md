@@ -904,3 +904,8 @@ ReaderInstalledRoute2752 builds the table and ReaderInstalledLookup2752
 proves Routed.numeric for it. The lookup may depend on the frozen menu
 and ticket. Projected still requires a saved-slot comparison and the
 listed non-routing values. Queue verification is pending.
+
+ReaderInstalledRecover2752 completes the trace transport in §15 by
+ReturnedOffer.keptHead on the banked payment receipt. SignedRow.ofPhysical
+therefore needs no separate TraceHead input. The physical order and
+numeric comparison obligations remain. Queue verification is pending.
