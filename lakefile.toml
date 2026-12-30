@@ -2288,6 +2288,7 @@ globs = [
   "HT3LaunchAfterAppend2752",
   "HT3LaunchAfterAppendCalls",
   "HT3LaunchAfterAppendLoaded2752",
+  "HT3LaunchAfterRefillStack",
   "HT3LaunchAfterRefillState",
   "HT3LaunchAgainState",
   "HT3LaunchAppend2752",
