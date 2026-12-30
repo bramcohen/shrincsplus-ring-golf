@@ -77,6 +77,7 @@ structure RootExit (x : Paid) (h : Height) (A c : ℕ → ℕ) (u v : MachineSta
   rest : Resting h A c u v 0
   heads : HeadRoom u
   twins : v.getReg .x26 = u.getReg .x26
+  more : Stores.OwnerOffer.count u ≠ 0
   lanes : ∃ s t, ExitLane x h c s u ∧ ExitLane x h c t v
 
 theorem RootCarry.exit (a : RootCarry h s t n) (eq : h = height x.p)
@@ -86,8 +87,12 @@ theorem RootCarry.exit (a : RootCarry h s t n) (eq : h = height x.p)
   obtain ⟨f,g⟩ := scan.out.off st.left.caller.scan.root
   have left := exitLane eq st.left a.left a.space scan.out.left f moved.left moved.pc moved.inv.left
   have right := exitLane eq st.right a.right a.other scan.out.right g moved.right moved.pc' moved.inv.right
-  exact ⟨a.rest small draw st scan moved rest,left.heads a.heads,
-    right.twins.trans (st.twins.trans left.twins.symm),s,t,left,right⟩
+  refine ⟨a.rest small draw st scan moved rest,left.heads a.heads,
+    right.twins.trans (st.twins.trans left.twins.symm),?_,s,t,left,right⟩
+  have node : u.getReg .x4 = 0x101040 :=
+    (scan.out.left.regs .x4 (by unfold scratch; decide)).trans st.left.caller.scan.root
+  rw [(cursorStable (advanced node moved.left).1).quiet.number,(cursorStable f).quiet.number]
+  exact st.more
 
 #print axioms exitLane
 #print axioms RootCarry.exit

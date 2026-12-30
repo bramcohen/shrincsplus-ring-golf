@@ -98,6 +98,33 @@ theorem loadRun (a : AtRow h s t j n k) (b : Lazy.Row s j n k) (deep : 1 < j) :
   exact ⟨_,(first.trans call).trans last,keptLink h shared,pc,d.frame.trans a.ptr,
     d.step.trans a.step,d.side.trans a.side,d.cursor.trans a.cursor,dr,key,stop⟩
 
+/-! See SignLogA5RootStart2752.md. -/
+structure AtHead (h : Height) (s u : MachineState) (n : ℕ) : Prop extends Kept s u where
+  pc : u.pc = h.seek+152
+  ptr : u.getReg .x4 = framePtr 1
+  peerPtr : u.getReg .x8 = framePtr (peer 1 n)
+  step : u.getReg .x13 = atByte n
+  bit : u.getReg .x14 = atByte (n%2)
+  addr : u.getReg .x20 = drawn s 1 n
+
+theorem rootRange (b : Lazy.Row s 1 n 0) (pc : s.pc = loc h.seek 18)
+    (child : s.getReg .x4 = framePtr (source 1 n))
+    (link : word s (framePtr (source 1 n)) 20 = framePtr 1) :
+    ∃ u, Steps image s 15 15 u ∧ AtHead h s u n := by
+  obtain ⟨t,back,a⟩ := returning b.toParent pc child link
+  obtain ⟨u,test,here,d⟩ := h.site.shared.range a.pc
+    (by rw [a.other]; exact b.children.2) (by rw [a.draw]; exact b.children.1)
+  have lazy : batch t = false := by rw [batch,a.regs _ (by decide),b.pass]; rfl
+  rw [rowCost,lazy] at test
+  rw [rowPC,lazy] at here
+  have ok : Walk.ownerCheck (enter h) 9 t.pc := by rw [a.pc]; cases h <;> decide +kernel
+  have run := Walk.ownerSteps (old h) (new h) ok test le_rfl
+  refine ⟨u,back.trans run,a.toKept.trans d.toKept,here,d.frame.trans a.ptr,
+    d.other.trans a.other,d.step.trans a.step,d.side.trans a.side,?_⟩
+  rw [d.drawPtr,current,disp a b,startAt,a.draw,TopSeek.first,MachineState.getMem,a.mem]
+  rfl
+
+#print axioms rootRange
 #print axioms rowLink
 #print axioms returning
 #print axioms loadRun
