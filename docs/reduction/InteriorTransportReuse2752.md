@@ -54,9 +54,14 @@ are the comparisons x[i] ≥ y[i]. Mask by G to get t. The digits
 of t−(t shifted right by 47) are zero or 2^47−1. Selecting the low
 bits of x with that mask and the other bits from y yields the digit
 maxima. At each round split after the ceiling of half the remaining
-rows and pad the high half with zeros. Induction on the rounds,
-tracking the maximum in each residue class of the stride, gives
-the claimed reductions. For each original request substitute the
+rows and pad the high half with zeros. For each column keep a partition of
+the original row indices. Initially each row represents its singleton.
+Merging two rows takes the union of their disjoint sets and the
+maximum over that union. A padded row represents the empty set
+with value zero. The last row therefore takes the whole maximum.
+For example, after 130 → 65 → 33 the partition need not be into
+residues modulo 33. Only the fixed column is preserved throughout.
+The Lean proof below pads once to a power of two before halving. For each original request substitute the
 appropriate short and long results and leave the early terms in
 place. Pointwise equality extends through per, step and finish by
 congruence and induction on the prefix length.
