@@ -663,3 +663,31 @@ failure alternative. This constructs VisitRead for every CutCell,
 and bankSupport constructs RunGrid.pay given just the installed
 height and token count at each trial. First is unused in this
 particular field.
+
+### Common tree on a retained fibre
+
+Correction to the common-base condition above, prompted by the
+installed row construction. Fixing coins, secret key and raw words
+alone does not in general fix the compiled tree. For example, let
+the adversary branch on the public key. Hold the top result and
+the first two finalization hashes fixed, and vary the last output
+between 0 and 1 when this cell is free. The public key formula
+pkSumOf + 5*(answer mod PK_MOD) gives two different public keys.
+Hence the common condition is now indexed by p and assumes
+keptProjection p y = keptProjection p z. This is exactly the
+equality provided to sourceVisit. The base projection still gives
+the seed and coins. No independence of the public key is needed.
+
+Fibre.keygen states equality of the two actual machinePrograms
+keygen evaluations for SignerLog.sub with the same secret key.
+Instantiate KeygenTie.path_of_tie_at and Local.run on both hashes.
+The model tree results agree by Fibre.top, so the narrowed pair
+with fallback is common, even if the scan returns none. On this
+pair Pk.root makes a merge call and repeats 0 and 1. Their classes
+are pkMerge, pkRepeat0 and pkRepeat1 by the classifier. Each has
+row different from leaf p. Fibre.off and packetRow identify the
+first answers and hence the second inputs, then the second answers
+and third inputs, then the final answers. The two pkRootOf results
+are equal. If the trial stores the public key computed in this
+way, compile and pad preserve equality given the same adversary,
+coins and cap.
