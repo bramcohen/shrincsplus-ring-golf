@@ -19,7 +19,7 @@ def law (x : Word → I) (i : I) : ℝ :=
 
 theorem lawNonneg (x : Word → I) (i : I) : 0 ≤ law x i := by unfold law; positivity
 
-theorem group (x : Word → I) (f : I → ℝ) :
+theorem sumByLaw (x : Word → I) (f : I → ℝ) :
     (∑ a : Word, f (x a)) = Fintype.card Word * ∑ i, law x i * f i := by
   have pos : (Fintype.card Word : ℝ) ≠ 0 := by norm_num [Word,Fintype.card_bitVec]
   rw [← sum_fiberwise (s := univ) (g := x) (f := fun a => f (x a)),mul_sum]
@@ -31,7 +31,7 @@ theorem group (x : Word → I) (f : I → ℝ) :
   field_simp
 
 theorem lawTotal (x : Word → I) : ∑ i, law x i = 1 := by
-  have h := group x (fun _ => 1)
+  have h := sumByLaw x (fun _ => 1)
   simp only [sum_const,card_univ,nsmul_eq_mul,mul_one] at h
   have pos : (Fintype.card Word : ℝ) ≠ 0 := by norm_num [Word,Fintype.card_bitVec]
   exact mul_left_cancel₀ pos (h.symm.trans (mul_one _).symm)
@@ -39,11 +39,11 @@ theorem lawTotal (x : Word → I) : ∑ i, law x i = 1 := by
 theorem pairSum (x y : Word → I) (f : I → I → ℝ) :
     (∑ a : Word, ∑ b : Word, f (x a) (y b)) =
     Fintype.card Word * (Fintype.card Word * ∑ i, ∑ j, law x i * law y j * f i j) := by
-  rw [group x (fun i => ∑ b : Word, f i (y b))]
+  rw [sumByLaw x (fun i => ∑ b : Word, f i (y b))]
   congr 1
   rw [mul_sum]
   refine sum_congr rfl fun i _ => ?_
-  rw [group y (f i),mul_left_comm (law x i),mul_sum]
+  rw [sumByLaw y (f i),mul_left_comm (law x i),mul_sum]
   simp only [mul_sum,mul_assoc]
 
 theorem differentPrice {p : P} (i j : Nonces p) (ne : i ≠ j) (E : Tuple p → Prop)
@@ -68,7 +68,7 @@ theorem differentPrice {p : P} (i j : Nonces p) (ne : i ≠ j) (E : Tuple p → 
   simpa [test,cost,offDiag,mul_ite] using low v
 
 #print axioms lawNonneg
-#print axioms group
+#print axioms sumByLaw
 #print axioms lawTotal
 #print axioms pairSum
 #print axioms differentPrice

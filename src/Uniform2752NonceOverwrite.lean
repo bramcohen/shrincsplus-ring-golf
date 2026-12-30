@@ -34,7 +34,7 @@ theorem twice (ne : i ≠ j) : Function.Involutive (switch i j) := by
   rintro ⟨v,a,b⟩
   change (put i j (put i j v a b) (v i) (v j),put i j v a b i,put i j v a b j) = (v,a,b)
   rw [putLeft,putRight i j ne]
-  apply Prod.ext _ rfl
+  refine Prod.ext ?_ rfl
   funext k
   by_cases h : k = i
   · subst k; exact putLeft _ _ _ _ _
