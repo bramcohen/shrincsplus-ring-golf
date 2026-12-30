@@ -507,3 +507,4 @@ the excluded interval, with a separate unsupported case.
 the path and charge identities and the scaled kernel bound.
 [HistoryFirst](../../src/Uniform2752InteriorHistoryFirst.lean) applies
 the rate change at one physical date.
+HistoryFirst imports HistoryScale for the common multiplier.
