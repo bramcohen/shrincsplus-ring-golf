@@ -932,3 +932,52 @@ Use [cap seven](../../src/Uniform2752FinalPProductCell7_16StepAClosed2752.lean),
 [cap eight](../../src/Uniform2752FinalPProductCell8_16StepAClosed2752.lean)
 and [cap nine](../../src/Uniform2752FinalPProductCell12_16StepDClosed2752.lean)
 as probes. No original consumer has been switched by the generator.
+
+### Sparse contract trie
+
+For the P4 pilot use the existing least-significant-bit-first PairBank
+as the address directory. A present zero pair must be stored as
+.zero 0 0, distinct from .empty. At depth d count a hit only if nav
+after exactly d bits reaches a .zero node. Check a subtree against a
+function F, base l, stride s and remaining depth d as follows.
+
+* At zero depth .empty succeeds, .zero a b requires (a,b)=F(l),
+  and a branch fails.
+* At positive depth .empty succeeds, a premature .zero fails and
+  a branch requires both children with stride 2s and bases l,l+s.
+
+For i<2^d a hit and a successful check imply get i = F(l+s·i).
+At d=0 the only possible i is zero. At d+1 divide i by two,
+select the indicated child, and use the induction hypothesis at
+i/2. The parity decomposition of i gives exactly l+s·i.
+This argument uses no uniqueness or completeness assumption on
+a proposed trie.
+
+For parallel checking, at k prefix bits assume canonTop k and
+the check at each subtree nav k i, i<2^k, with base l+s·i,
+stride s·2^k and remaining depth d. These imply the whole check
+at k+d. Induct on k. An empty tree succeeds, and a premature leaf
+contradicts canonTop. On a branch partition the checks by even and
+odd i. Their bases are l+2s·j and (l+s)+2s·j, respectively.
+This is precisely the pair of smaller induction hypotheses.
+For cell 12/16 date 3 use k=8,d=7. Each of 256 checks visits
+at most 128 full-depth leaves and skips empty subtrees.
+
+Form the candidate presence mask by unioning one bit per contractIdx
+on every supported rank and term. Build the trie by recursion to
+depth 15, using mkBit on branches, .empty for unset bits, and
+.zero for every requested value. The checker independently requires
+a hit on every actual term and checkTermFastOk including its address
+bound. Failed lookups reject even if the intended value is zero.
+Unsupported ranks keep the old true branch. No mask correctness
+theorem is required because both validation and lookup are checked.
+
+On the term list, the hit lemma gives equality to the dense bank
+by PairBank.build_get at each bounded address. Induct on the terms
+to identify both components of termsAccFast, retaining the original
+k,x,y in contractIdx. Thus a successful sparse step test with the
+hit condition implies the original fast test with the canonical
+dense bank. Apply checkStepFast_to_checkStep with bank equality rfl,
+the rank inverse and shared_metadata. This proof never reduces
+the dense bank. It has no dependency on the old public subtree
+proofs, which remain available in the original modules.
