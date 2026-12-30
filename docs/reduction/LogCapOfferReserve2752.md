@@ -45,3 +45,18 @@ on the three layers only to check the short code windows. Use
 symbolic natural subtraction for the common prefix and linear
 arithmetic for the budget. Keep trace and instruction claims
 out of the fixed-hash induction.
+
+## Supplying a counted row
+
+Use built to pay the entry instructions and builder residual.
+Initialize the search only on the actual leaf pair and First
+returned by begin_search. Include the 40 plus setupCost charge
+in work. The initial credit is positive and the pad zero, so
+the fixed loop applies. The two identities of ceilings give
+the search prices. Compose preservation across the builder,
+setup and all suspensions before projecting to a Report and
+Tables. The final FixedSegment uses Eq t, so reverse the
+orientation of the last equality when binding. Apply accounting
+once per layer. This reduces CountedSupply to an oriented search
+invariant and its initial bounds. No assumption about any
+unreachable caller is needed.
