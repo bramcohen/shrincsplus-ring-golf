@@ -1755,3 +1755,26 @@ as premises and use same_layer. The measured payload and width checks
 alone do not discharge this final pick equality.
 
 [ShrinkRun2752.py](scripts/ShrinkRun2752.py) takes the excluded directory, mask transcript and a fresh directory. Two runs produced identical 18-file trees of 12,537 bytes. The SHA256 of the ordered file digest manifest is `b728ba56f009baa633359881f104e04b33ffe32d623f5dd2028b7c97990c3de7`. The two parents shrink from 578,826 to 3,303 bytes plus the 996-byte [shared packer](../../src/ShrinkMaskColumns2752.lean). The two comparisons with the old results are conditional as specified above. All 32 theorem reports are pending.
+
+### Unconditional pilot comparison
+
+Prove equality of the full columns, a stronger condition than equal
+retention. On x,y,z<9 compare the two packed naturals directly by
+nine closed checks indexed by x, each ranging over 81 pairs. This also
+compares all high bits. For any natural x either x<9 or x=t+9. In the
+second case the original literal dispatch returns zero, as does the
+explicit box guard. For small x and large y specialize x to one of
+0 through 8, and for small x,y and large z specialize both x and y.
+All remaining default equations have a variable plus nine in the
+first large coordinate. This needs no assertion about test results
+outside their domain. Split three times and use function extensionality.
+A separate natural equality compares the two wide numbers. Substituting
+both equalities under layer proves equality of results since raw is
+unchanged. Neither side needs a price bound for this comparison.
+
+For the actual proof consumers also use digits to derive bounded via
+layerBound, and localOK and broadOK to derive below via layerLe.
+Use firstPlan and stageLe for Run17B10. At Run28B4 retain the previous
+Run28B5.below and Run28B5.bounded, and use trimLe at step 6. This yields
+the exact result under the new schedule without any assumption of
+equality to an old result.
