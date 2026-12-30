@@ -1148,3 +1148,34 @@ W. Evaluate each core once per group of requested shifts.
 [ShrinkScalarLeaf2752](../../src/ShrinkScalarLeaf2752.lean) gives equality of date-three leaf functions for the shared scalar checker.
 
 StepB2Scalar2752 runs the shared scalar audit on the same candidate, rank slices and residue groups as StepB2Convolved2752 and proves the same step_block_3 statement.
+
+### Fuse packed comparisons and current well-formedness
+
+For generic CellCommon the proof of the cap-six panel comparison
+uses no cap-specific fact. Use fits on the masked scale of the
+current panel, with the former 48 inequalities as the fallback.
+The implication and absorption proof give equality for arbitrary
+accumulator and current pair. This is independent of any claim about
+how the bank was generated or rounded.
+
+On each rank conjoin quickWellFormedAt for the current pair and
+cachedStep with that packed comparison. At unsupported ranks both
+return true. At supported ranks the former implies the exact current
+well-formedness check. The latter equals sparseStep by the panel
+identity and cached_eq. Project both by checkRange_zero and
+checkRange_of_forall. With the audited sparse bank, rank inverse
+and shared metadata, sparse_range gives the original step range
+and the other projection gives the well-formedness range. Thus the
+same 42 slices can certify both statements at date three. The former
+scalar comparison fallback preserves equality even when a current
+lane needs more than 76 bits.
+
+For cell (12,16), isolate date four from the StepGClosed probe,
+certify its 21 intervals once, and use that theorem in scalarLeaf_eq.
+Join the checks on the sparse candidate as in StepB2Scalar2752.
+In StepG combine the two new date projections with the remaining
+ten dates, retaining the fee and guard proofs. In Data use this
+StepG and the new date-three step with the original other steps.
+The receipt and both table types keep exactly their old parameters,
+including the scalar hypothesis. This avoids a circular use of
+aggregate well-formedness as an input to the new step.
