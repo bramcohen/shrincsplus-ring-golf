@@ -1641,3 +1641,5 @@ Basis types. None of the equalities compares mere list lengths.
 This is a producer substitution only. The sum of source sizes
 does not measure numerical evaluation cost, and any consumer that
 reads individual literal names needs a formula there as well.
+
+The eight direct bank producers reduce 2,467,184 bytes to 12,375 before their audit. [ShrinkBankAudit2752](../../src/ShrinkBankAudit2752.lean) compares the five selectors, AB lookup, the weighted compressed sum and the reduced rank list. The lag comparison proceeds by induction over the input with the preceding bit generalized. All eight old dispatches have sixteen entries. Kernel results pending.
