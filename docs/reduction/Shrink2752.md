@@ -2609,3 +2609,25 @@ Pilot U4 and U6 before U5, checking all the reconstructed lists.
 JointBase22 → JointRows22 saves 71,105 bytes with SHA256 `9d989aadf6f8e7d5c3ae589841abeee11121aa2b9eabe9d0b7165a0914252b47`. The bridge compares all 138 positions of the enclosing rectangle, including 15 outside the triangle.
 
 Redirect U4, U6 and U5 to V4, V6 and V5. All 9,134 entries round-trip. Net saving 96,511 bytes with the shared decoder already charged. SHA256 in this order `90f99fd743f99f6f4da6155ecbf1538fee72958c921182b5f07b9d7ad530d0fb`, `c77d19b7331b69c15069656c20dd4848b2e915f0fd442e3ab9778d225109b7c3`, `cb7f73f3edf318bb7dac28dcdcd26860b1fe009276612aec80998d95b5d7315e`.
+
+## Four bank records and detailed prices
+
+The earlier stripe argument uses only frontPattern, the degree and
+the checked rank formula, all unchanged for each rBank record. Apply
+the identical rankRows expression to Bank0 and Bank1 first, then to
+Bank2 and Bank3. Compare each new record list to the old by rfl and
+retain every Good witness.
+
+For each of the 84 words per detailed table, digit zero vanishes
+and no digit above q is used. For each digit x at positions 1 to q
+write t for its trailing zero count and b for the bit length after
+removing those zeros, with both zero at x=0. Both fit eight bits
+because the slot width is 160. Store t, b, then the b bits of x
+shifted down by t, consecutively starting at the low end.
+Read the two bytes, take the next b bits and shift left by t.
+The residue modulo 2^b excludes all subsequent digits. Removing
+16+b bits leaves exactly the encoding of the remaining digits.
+Induction on q then recovers the original word by adding the
+rest shifted by 160 at each step and shifting once more for digit
+zero. Keep the default zero branch. Compare both sets of 84 words
+and retain the three width tests and direct theorem for each.
