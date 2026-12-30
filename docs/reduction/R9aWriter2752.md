@@ -430,3 +430,47 @@ of tape. Finally at a failed index the two bare picks identify p
 by option injection. A retained v would give good and the displayed
 contradiction. This constructs the excludes field without making
 it an additional assumption on every failed index.
+
+## Numbering directly from the classifier
+
+For the number and seenClass targets of
+[ReaderIndexedPackets](ReaderIndexedPackets2752.md) one can omit
+the inverse by division. Use the actual order theorem good_all
+as a surjectivity certificate. In particular the proof uses the
+compiled scheduler even for the last index.
+
+For a valid Ix a, nest its number in the half-open intervals
+bounded by successive chain offsets, leaf multiples, tree multiples
+and layer starts. For the chain use offL_succ and a.hs. Enlarge
+to perLeaf by offL_mono at c+1 ≤ chainsL. Apply monotonicity of
+multiplication at i+1 ≤ htN and t+1 ≤ treesL. By the four endpoint
+equations in the table above, each layer ends at the next start,
+with layer zero ending at total. These bounds show a.num < total.
+For equal numbers disjoint layer intervals force the same layer.
+In one layer strictly ordered tree indices would give disjoint tree
+intervals by monotonicity. The same argument fixes the leaf index
+and then the chain by offL_mono. Cancel the common base to determine
+the step and use proof irrelevance.
+
+Conversely take k < total. Fix any sk and oracle, for instance zero.
+By good_all the classified list has an entry q at k, and ordered_get
+gives cls q = some k. Split classifyQuery q. All constructors except
+wotsChain have clsK none. In that case the false branch of the guard
+is also impossible. Use its five conjuncts as the Ix bounds and
+inject some to get a.num = k. This argument proves number at all
+indices without a search and without unfolding allTrees.
+
+In fact on every tape x the following stronger occurrence test holds
+at any q with cls q = some k.
+
+~~~lean
+(classified cls (queryList x (allTrees sk)))[i]? = some q ↔
+  i = k ∧ k < total ∧ (allSched sk).tp k x = q
+~~~
+
+Use ordered_get and the classified length in the forward direction,
+then compute getD on some. Conversely k < total makes the lookup
+some and the tp equality determines its value. Membership in the
+unfiltered list is equivalent to existence of such i since the
+given q passes the filter. This gives seenClass and explicitly
+identifies the unique classified occurrence.
