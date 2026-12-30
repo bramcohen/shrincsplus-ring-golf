@@ -557,3 +557,7 @@ remaining site prices, using separate budgets for live and dead sites.
 applies the scaled comparison to the family cover and the 75 pair
 ceilings. PairBound and the sum of the supplied ceilings are inputs.
 The spill sum comes from InteriorFoldSpill.
+
+[HistoryTape](../../src/Uniform2752InteriorHistoryTape.lean) splits
+disjoint turn intervals on any finite tape, including the unused
+complement, and prices prescribed words and endpoint tests.

@@ -7489,6 +7489,7 @@ globs = [
   "Uniform2752InteriorHistoryScale",
   "Uniform2752InteriorHistorySweep",
   "Uniform2752InteriorHistoryTail",
+  "Uniform2752InteriorHistoryTape",
   "Uniform2752InteriorHistoryTrace",
   "Uniform2752InteriorHistoryWindow",
   "Uniform2752InteriorJointDesc",
