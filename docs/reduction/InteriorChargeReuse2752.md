@@ -46,3 +46,19 @@ tariff, transport and donor vectors. Compare the three results by
 kernel reduction separately under synchronous profiling and avoid
 expanding any unrelated band. In the connecting proof, switch to
 the table equalities symbolically and rewrite under List.map.
+
+## Probe result
+
+With (u,q,e,j,triple) = (16,21,3,7,false), t = 21, an explicit
+donor table and a literal tariff for coverage 223, the three checked
+expressions were zmax of the first projection, the list of second
+projections and the pair of these two. They agreed with the Python
+data. A synchronous Lean 4.33.1 run in that order gave 1020, 390
+and 755 ms. Reversing the order gave 957 ms for the pair, 391 ms
+for charges and 579 ms for selection. Repeating an identical
+declaration in the same file is unreliable for timing because of
+kernel caching. In these two first evaluations, the pair does not
+give a consistent saving large enough to justify storing every
+charge list just for this comparison. Use the explicit transport
+table in both passes. Keep a charge literal if useful downstream,
+for example when several separate matrix checks force the prices.
