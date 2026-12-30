@@ -599,6 +599,40 @@ perform the one-label normalizations for u > 1. The product in
 center_set_mass extracts (u−1)^(q−|C|) before center_sum counts
 the choices of C.
 
+## 11. Multiplicity in the tail enumeration
+
+The membership statement cell_mem alone does not suffice when
+different triples (c,m,h) compress to the same row. Two copies
+of a row charged one each have list sum two and set sum one.
+The following identity keeps every position in Core.tail.
+
+For any rational test L of a row write bill(xs) for the sum
+of L over the list xs. Let v₀ be the optional forced polynomial,
+E the entering step with coefficients (15,1), and A the extra
+step with coefficients (xx,zz) read from the support bits as in
+Core.tail. Put C = min(before+1,29) and M = extraLimit. Then
+
+    bill(tail K T)
+      = ∑ c<C ∑ m<M bill(tailCell K T forced c m (A^m (E^c v₀))).
+
+For either fold write R(i,v) for its emitted row list and P for
+its update of v. Starting at ([],v), after n steps the second
+component is P^n v and the first component has bill equal to
+the sum over i<n of bill(R(i,P^i v)). At n=0 this is immediate.
+The last element of range(n+1) is n, so append additivity of
+bill and one application of P prove the successor step. Apply
+this first to entering counts, then to extras at that starting
+polynomial. Neither update depends on the emitted rows.
+
+Within a cell enumerate h from zero to min(length v,after+1)
+exclusive. At each position use the exact test in tailCell and
+charge zero if the output is none. This sum is the list bill,
+since filterMap either preserves one occurrence or skips it and
+zipIdx assigns a distinct index to every coefficient. The
+divisibility check and tail_ratio of §6 apply separately to each
+surviving position. No injectivity of the compressed row key
+or sign condition on L is needed for the identity.
+
 ## Lean interface and remaining inputs
 
 Start at [HistoryCertificate](../../src/Uniform2752InteriorHistoryCertificate.lean).
