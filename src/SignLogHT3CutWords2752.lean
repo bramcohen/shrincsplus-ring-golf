@@ -8,6 +8,7 @@ What the frame-5 cut keeps from the walk entry `r`, in `TopBatch.read` form
 * `JAt.word` : at those offsets `read t = read r`.
 * `JAt.count`, `JAt.stepRead`, `JAt.curRead`, `JAt.lowStep`, `JAt.curAddr` : the counts and the
   STEP/CUR words of the frames below the cut.
+* `JAt.curForm` : a saved cursor below the cut is `START + 32 i` of the partner child.
 * `JAt.completeRead` : the COMPLETE word of a finished frame.
 -/
 set_option autoImplicit false
@@ -99,6 +100,15 @@ theorem JAt.curAddr (h : JAt b r M pcv f c st cur q t) {j : Nat} (j2 : 2 ≤ j) 
     · exact h.mem.bound _ (by omega) o3
   rw [← h.start _ (by omega) o3] at e
   omega
+
+/-- A saved cursor below the cut points at a record of the partner child. -/
+theorem JAt.curForm (h : JAt b r M pcv f c st cur q t) {j : Nat} (j2 : 2 ≤ j) (jf : j < f)
+    (hy : cur j ≠ 0) :
+    ∃ i, i ≤ c (otherChild j (st j)) ∧
+      (cur j).toNat = listStart r (otherChild j (st j)) + 32 * i := by
+  have hf := h.hi
+  obtain ⟨_, i, _, _, i3, e⟩ := h.curOk j j2 (by omega) hy
+  exact ⟨i, i3, e⟩
 
 theorem JAt.completeRead (h : JAt b r M pcv f c st cur q t) {j : Nat} (fj : f < j) (hj : j < 824) :
     TopBatch.read t ((HT3Walk.frame j).toNat + 44) = listStart r j + 32 * c j ∧ c j ≤ cap j := by

@@ -30,10 +30,11 @@ theorem read_static (heap : Heap r v c st cur) (shape : Shape r M) {j : Nat} (lo
     omega
   rw [a]; exact heap.static shape lo hj d hd h8 h0 h24
 
-theorem Snap.of_start (h : Start b r M c st v) (root : r.getReg .x6 = frame 1)
+theorem Snap.of_start {cur₀ : Nat → Word} (h : Start b r M c st cur₀ v) (root : r.getReg .x6 = frame 1)
     (ports : TopHash.Ports r) (outs : Outs r) (above : ∀ j, 2 ≤ j → j < 824 → 0xc0000 ≤ listStart r j)
-    (free : ¬ Written r 0xb2000) : ∃ cur, Snap b r M 823 c st cur v v ∧ JoinsOk r c st cur := by
-  obtain ⟨cur, heap, jo⟩ := h.heap
+    (free : ¬ Written r 0xb2000) :
+    ∃ cur, Snap b r M 823 c st cur v v ∧ JoinsOk r c st cur ∧ ∀ j, 2 ≤ j → cur j = cur₀ j := by
+  obtain ⟨cur, heap, jo, ag⟩ := h.heap
   have sh := h.shape
   have ls (j : Nat) (j1 : 1 ≤ j) (hj : j < 824) : listStart v j = listStart r j := heap.start j j1 hj
   have os (j : Nat) (j1 : 1 ≤ j) (hj : j < 824) : outStart v j = outStart r j := by
@@ -79,7 +80,7 @@ theorem Snap.of_start (h : Start b r M c st v) (root : r.getReg .x6 = frame 1)
     h.records, ⟨(k .x5 (by simp [kept])).trans a1, (k .x10 (by simp [kept])).trans a2,
       (k .x11 (by simp [kept])).trans a3, (k .x12 (by simp [kept])).trans a4,
       (k .x27 (by simp [kept])).trans a5⟩, (k .x6 (by simp [kept])).trans root, h.regs, ls,
-    heap.outside _ free⟩, jo⟩
+    heap.outside _ free⟩, jo, ag⟩
   · rw [ls j (by omega) (by omega), ls k' (by omega) c']; exact outs.apart j k' a b c'
   · rw [ls j (by omega) b]; exact outs.top j a b
   · rw [ls j (by omega) b]; exact above j a b

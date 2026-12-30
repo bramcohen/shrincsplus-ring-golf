@@ -264,9 +264,11 @@ The counts and lists come from these:
 
 **Blocks.** Per join frame, `B + c f ≤ 2 cap f`: the lazy part fills to `cap f`, and the combine
 adds at most `cap f`. So the walk's blocks after `r` are at most `β(c_start) + Σ_{6..411} cap`
-= 59,570 + 12,476. Worker 9 adds `blocks z = Σ_{2..5}(2 cap − n)`. Every insertion is counted once
-against `cap − c_start`. So `b + blocks z ≤ 380,724 + 59,570 + Σ_{2..411} cap = 470,120`, against
-499,864 in `Fits`.
+= 59,570 + 40,160. Worker 9 adds `blocks z = Σ_{2..5}(2 cap − n)`. Every insertion is counted once
+against `cap − c_start`. So `b + blocks z ≤ 380,724 + 59,570 + Σ_{2..411} cap = 497,804`, against
+499,864 in `Fits`. Under worker 9's `launch_bind`, the walk from `r` has 228,327 blocks, and
+`β + Σ_{6..411} cap + max blocks z = 59,570 + 40,160 + 34,700 = 134,430` fits with room. (An
+earlier figure of 12,476 for `Σ_{6..411} cap` was a mis-sum. `joinBlocks_eq` proves 40,160.)
 
 **Ordinary cost.** The second pass costs the residual `mu` plus a static
 `S = 90·412 + Σ_{6..411}(combinePrice j + 25) + 25 = 277,094,241`. Here

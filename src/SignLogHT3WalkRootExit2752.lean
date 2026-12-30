@@ -56,7 +56,7 @@ theorem inList_congr {s t : MachineState} {k : Nat} {p : Word} (mem : t.mem = s.
 
 /-- The state at the root offer. -/
 structure RootOffer (b rb ra : Word) (r : MachineState) (M : Nat → Nat) (c st : Nat → Nat)
-    (s v : MachineState) : Prop where
+    (cur : Nat → Word) (s v : MachineState) : Prop where
   pc : v.pc = rb + 0x5c0
   mode : v.getReg .x7 = 0
   flag : v.getReg .x26 = s.getReg .x26
@@ -66,7 +66,7 @@ structure RootOffer (b rb ra : Word) (r : MachineState) (M : Nat → Nat) (c st 
   fitsLeft : TopCall.Fits (v.getReg .x17)
   fitsRight : TopCall.Fits (v.getReg .x18)
   records : Records v
-  heap : ∃ cur, Heap r v c st cur ∧ JoinsOk r c st cur
+  heap : ∃ cur', Heap r v c st cur' ∧ JoinsOk r c st cur' ∧ ∀ j, 2 ≤ j → cur' j = cur j
   regs : ∀ i ∈ kept, v.getReg i = r.getReg i
 
 theorem Exit.root_offer (seekCode : CodeAt im b TopSeek.code)
@@ -75,7 +75,7 @@ theorem Exit.root_offer (seekCode : CodeAt im b TopSeek.code)
     {k : Nat} {i : Nat}
     (inv : Inv b r M (.resume k) s c st cur) (root : k / 2 = 1) (keep : Kept s u)
     (pc : u.pc = loc b 43) (at43 : MatchAt r u 1 (st 1) (i+1)) (hi : i < owed (st 1)) :
-    ∃ v, Steps im u 6 6 v ∧ RootOffer b rb ra r M c st u v := by
+    ∃ v, Steps im u 6 6 v ∧ RootOffer b rb ra r M c st cur u v := by
   have rcv := inv.received k rfl
   have child : k = drawChild 1 (st 1) := by have e := rcv.child; rw [root] at e; exact e
   have count : c k = st 1 / 2 + 1 := by have e := rcv.count; rw [root] at e; exact e
@@ -167,10 +167,11 @@ theorem Exit.root_offer (seekCode : CodeAt im b TopSeek.code)
   have kr : ∀ i ∈ kept, v.getReg i = r.getReg i := fun i hi => by
     rw [g, tr i (kept_safe hi), keep.regs i (kept_safe hi)]; exact inv.regs i hi
   exact ⟨v, run.trans br, ⟨hb, m7, m26, sv, l2, l3, p1, p2, rt.congr vm,
-    ⟨_, ht.congr vm, (inv.joinsOk (fun k' e => by cases e; exact root)).root _⟩, kr⟩⟩
+    ⟨_, ht.congr vm, (inv.joinsOk (fun k' e => by cases e; exact root)).root _,
+      fun j hj => Function.update_of_ne (by omega) _ _⟩, kr⟩⟩
 
 theorem RootOffer.selected (ret : TopCall.Code im rb) {v : MachineState}
-    (h : RootOffer b rb ra r M c st u v) (flag : u.getReg .x26 = 0) :
+    (h : RootOffer b rb ra r M c st cur u v) (flag : u.getReg .x26 = 0) :
     ∃ t, Steps im v 10 10 t ∧ TopCall.Returned v t ra 1 (TopCall.pair v) := by
   have run := TopCall.Code.offer ret h.pc
   have done : ¬ (v.getReg .x7 = 0 ∧ v.getReg .x26 ≠ 0) := by
@@ -180,7 +181,7 @@ theorem RootOffer.selected (ret : TopCall.Code im rb) {v : MachineState}
   exact this
 
 theorem RootOffer.restart (ret : TopCall.Code im rb) {v : MachineState}
-    (h : RootOffer b rb ra r M c st u v) (flag : u.getReg .x26 ≠ 0) :
+    (h : RootOffer b rb ra r M c st cur u v) (flag : u.getReg .x26 ≠ 0) :
     Steps im v 2 2 (v.setPC (rb + 0x4b4)) := by
   have run := TopCall.Code.offer ret h.pc
   rw [TopCall.offerCost, if_pos h.mode, TopCall.offerPC, if_pos ⟨h.mode, by rw [h.flag]; exact flag⟩]
