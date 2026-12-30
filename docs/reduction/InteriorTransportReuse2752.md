@@ -131,3 +131,12 @@ lookup in the replay script. At this rate the two checks project to
 2.44 CPU hours across 9704 bands, excluding arrivals and fronts,
 tariffs, charges, proof integration and startup. This is a timing
 estimate on synthetic inputs, not a bound on the full build.
+
+To reproduce the timing, redirect the output of
+`python3 -I -B docs/reduction/scripts/InteriorTransportBench2752.py`
+to a fresh scratch Lean file and run Lean on that file alone.
+The standalone version specializes the guard to site 44. Its
+synchronous run took 1.06 seconds of profiler type checking and
+518368 KiB peak RSS. Both checked sums use only propext. The probe
+compares sums, so it measures cost without certifying the pointwise
+identity. The separate Python replay checks individual requests.
