@@ -292,3 +292,34 @@ up to the offer. In particular this retains x27, the radix for
 further hash calls. On refusal the restored snapshot supplies x27
 and the remaining hash ports are set by the resume block. Without
 a callback the same register preservation applies through advance.
+
+## Charging deeper rows
+
+Word 38 is a call on the installed image. On nonroot frames
+the callee loads the tag and returns through x1. Count the
+call and the three callee steps explicitly. In particular x1
+is scratch here. From word 39 onward use the unchanged slices
+of TopSeekPartner. For i unequal records followed by a match
+the step count is 4i+9, including the matched record and the
+five-step save and orientation. With n unequal records and no
+match it is 4n+5, including the final advance. Both are exactly
+four times the number of visited partners plus five. This
+distinction matters when a row is suspended before its end.
+
+Use the least matching index when one exists. The preceding
+records differ, the hit is in range, and the saved cursor is
+one record past the match. With no match the final cursor
+equals the exclusive limit. Relocate the short symbolic
+instruction proofs from TopSeekPartner on Window.segment,
+checking only slices outside word 38. Preserve the cursor
+and write invariants in the induction over unequal records.
+
+With mode zero the range setup from word 24 takes nine steps
+and uses the unclipped end. The helper contributes four.
+Including the final five from the partner test gives exactly
+18+4v where v is n on exhaustion and i+1 on a hit at index i.
+The updated doubleword is at frame+24. Its low half increments
+and its high half clears on exhaustion. On a hit the low half
+stays fixed and the high half becomes the address just beyond
+the visited partners. Carry the actual write and register facts
+through the preliminary steps, allowing x1 for the new call.
