@@ -862,3 +862,5 @@ without axioms, was 22.4 for two recursive power sums, 44.3 for
 nested suffix functions, 18.2 for an explicit starting index and
 15.3 for the length-indexed scan. Use the last. This comparison
 does not include the cost of Finset or bank navigation.
+
+[ShrinkGuardRow2752](../../src/ShrinkGuardRow2752.lean) proves equality to the original guard test through the two weighted sums and the suffix invariant.

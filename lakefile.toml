@@ -4680,6 +4680,7 @@ globs = [
   "ShrinkGuardKey2752",
   "ShrinkGuardNine2752",
   "ShrinkGuardOrder2752",
+  "ShrinkGuardRow2752",
   "ShrinkGuardSlice2752",
   "ShrinkLoad2752",
   "ShrinkLoadCache2752",
