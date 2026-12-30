@@ -58,6 +58,11 @@ structure ReadsGrid (s : MachineState) (D : Finset Query) (n : ℕ) (h g : Hash)
 
 def gridTape (h : Hash) (j : Fin (2^25)) : Ans := h (index s h j.val)
 
+/-- Transport a read through seed equality before specializing to the finite table. -/
+private theorem read_index (h g k : Hash) (i : ℕ) (word : h (seed s) = k (seed s)) :
+    g (index s h i) = g (index s k i) :=
+  congrArg (fun a => g (stream s a (BitVec.ofNat 64 i))) word
+
 private theorem visible_grid (h g : Hash) (hs : seed s ∈ D)
     (eq : ∀ e : D, u e = h e.val)
     (vis : Refresh.Visible s n (u,gridTape s h) g) :
@@ -65,13 +70,8 @@ private theorem visible_grid (h g : Hash) (hs : seed s ∈ D)
   have onD (e : D) : extend D ∅ u e.val = h e.val := (readD u e).trans (eq e)
   refine ⟨fun e off => (vis.outside e.val off).trans (onD e), ?_⟩
   intro j lt
-  have same : index s (extend D ∅ u) j.val = index s h j.val := by
-    have word : extend D ∅ u (seed s) = h (seed s) := onD ⟨_,hs⟩
-    unfold index
-    rw [word]
-  have salt : g (index s (extend D ∅ u) j.val) = h (index s h j.val) := vis.salt j lt
-  rw [same] at salt
-  exact salt
+  have word : h (seed s) = extend D ∅ u (seed s) := (onD ⟨_,hs⟩).symm
+  exact (read_index s h g (extend D ∅ u) j.val word).trans (vis.salt j lt)
 
 theorem retry_grid (h : Hash) (hs : seed s ∈ D) :
     ReadsGrid s D n h (RetryPrefix.table s ((fun e : D => h e.val),gridTape s h)) :=
@@ -99,6 +99,8 @@ theorem installed_grid (h : Hash) (hs : seed s ∈ D) (k : Fin 4) (q : Place) :
 #print axioms oracle_row
 #print axioms oracle_other
 #print axioms oracle_row_iff
+#print axioms read_index
+#print axioms visible_grid
 #print axioms retry_grid
 #print axioms installed_grid
 end
