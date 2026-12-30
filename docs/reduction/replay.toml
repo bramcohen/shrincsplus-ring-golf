@@ -1903,3 +1903,9 @@ lines = ["80 height checks, 1576 first-slot positions with positive credit", "di
 note = "RetainWarmLink2752.md"
 lines = ["118 positive fields, 43122 literal width positions, 64 suffixes, 16 rear masks"]
 
+
+[RetainLastProjection2752]
+note = "RetainLastProjection2752.md"
+line_count = 1
+sha256 = "2e765ea4a5afa4a9a59520d9da01a164e976a3a2852631a52ff00a394b51f62c"
+
