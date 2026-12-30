@@ -308,3 +308,17 @@ for the last three. Associativity and commutativity of maximum
 recover the reference order. The same literal descriptor is
 valid for all calls at a fixed coverage. In the common valid
 case no membership search over the monomial lists is performed.
+
+### Explicit transport option
+
+Factor the substitution into two equalities. First leave the
+table T arbitrary on both sides and replace the sole ordinary
+price application by its descriptor evaluation. Extensional
+equality of the descriptor lookup suffices for this step,
+including out-of-domain coverages through the literal fallback.
+Second substitute bandTables I sel for T and use perT_eq.
+A caller with explicit tables may use the first step and
+rewrite a checked table equality once, sharing it across slots.
+The second interface computes the tables on demand. Both have
+the same logical inputs at the final equality and neither makes
+a running-time claim for this intermediate implementation.
