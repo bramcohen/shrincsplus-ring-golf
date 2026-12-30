@@ -21,8 +21,26 @@ def OffersAt (p : Place) (l : Layer) (s : MachineState) :=
   ∀ v, Preserved s v → permitted (SignerLog.Scan.TargetStages.addr (judgeIndex l) p)
     (query (parent l) v)
 
+inductive Produced (l : Layer) (I : Inputs) : Heap → Prop
+  | empty : Produced l I H₀
+  | step {c : Config} {s : MachineState} (h : Hash) :
+      Produced l I c.H → Live l I c s → c.phase ≠ .stopped → Produced l I (succ l I h c).H
+
+theorem Produced.last {n : ℕ} (made : Produced l I H) (at0 : AtSeek l I H s)
+    (shape : Shape l H none) (charge : SeekStop l I h (fun _ _ => True) ⟨H,.seek,L₀⟩ n) :
+    Produced l I ((succ l I h)^[n] ⟨H,.seek,L₀⟩).H := by
+  let D := detPhases (I := I) (h := h) (Offer := RootHit l I) (books_true l) (fun _ _ x => x)
+  have init : D.Real ⟨H,.seek,L₀⟩ s := ⟨⟨at0,trivial,shape⟩,fun e => by cases e⟩
+  exact (D.reach (fun c => Produced l I c.H)
+    (fun _ _ r nd m => Produced.step h m r nd) (c := ⟨H,.seek,L₀⟩) (s := s)
+      init made charge.early n le_rfl).1
+
+def ValidTag (l : Layer) (I : Inputs) : Option Heap → Prop
+  | none => True
+  | some G => Produced l I G
+
 def Together (p : Place) (l : Layer) (I : Inputs) (h : Hash) (H : Heap) (s : MachineState) :=
-  ∃ tag qs t, FinishRun l I h H s tag qs t ∧ heapAllowed p l qs ∧
+  ∃ tag qs t, ValidTag l I tag ∧ FinishRun l I h H s tag qs t ∧ heapAllowed p l qs ∧
     ∀ b, AtSeek l I H b → Caller l I b → Side l s b →
       ∃ v, FinishRun l I h H b tag qs v
 
@@ -39,7 +57,7 @@ theorem SearchSpan.hit (r : SearchSpan l I h G qs L M s t k) (one : G.active = 1
 
 theorem together (h : Hash) (tree : I.tree.toNat = treeNumber p l)
     (at0 : AtSeek l I H s) (cs : Caller l I s) (permit : OffersAt p l s)
-    (shape : Shape l H none) (one : H.active = 1) (links : Links l H) :
+    (shape : Shape l H none) (one : H.active = 1) (links : Links l H) (made : Produced l I H) :
     Together p l I h H s := by
   obtain ⟨n,charge,_⟩ := commonSeek (L := L₀) h (books_true l) at0 trivial shape one links
   let start : Config := ⟨H,.seek,L₀⟩
@@ -54,7 +72,7 @@ theorem together (h : Hash) (tree : I.tree.toNat = treeNumber p l)
   by_cases active : last.H.active = 1
   case neg =>
     obtain ⟨v,done⟩ := r.fail cost active
-    refine ⟨none,qs,v,done,allow,?_⟩
+    refine ⟨none,qs,v,trivial,done,allow,?_⟩
     intro b seek cb _
     obtain ⟨y,i,other⟩ := run b seek cb
     exact other.fail cost active
@@ -79,10 +97,16 @@ theorem together (h : Hash) (tree : I.tree.toNat = treeNumber p l)
     obtain ⟨c,z,m,action⟩ := rootAction h rh other.caller.env other.caller.pos
     obtain ⟨eq,_,resp,nextSide⟩ := pairedTurn p lk hit rh act action (r.frame.side other.frame sd)
     exact ⟨y,i,c,z,m,other,rh,action,eq,resp,nextSide⟩
+  have built : Produced l I last.H := made.last at0 shape charge
   cases mode : turn last.H v with
   | done tag =>
     rw [mode] at mine
-    refine ⟨tag,calls,v,r.finish cost active act mine,ok,?_⟩
+    have valid : ValidTag l I tag := by
+      unfold turn at mode
+      split_ifs at mode <;> cases mode
+      · exact trivial
+      · exact built
+    refine ⟨tag,calls,v,valid,r.finish cost active act mine,ok,?_⟩
     intro b seek cb sd
     obtain ⟨y,i,c,z,m,other,rh,action,eq,resp,_⟩ := peer b seek cb sd
     rw [mode] at resp
@@ -94,9 +118,9 @@ theorem together (h : Hash) (tree : I.tree.toNat = treeNumber p l)
     have first := r.repeatAt cost hit act mine
     have nextPermit : OffersAt p l v := fun w fr =>
       permit w (first.frame.trans fr)
-    obtain ⟨tag,rs,w,tail,allowTail,models⟩ := together h tree first.seek first.caller
-      nextPermit hit.shape active lk
-    refine ⟨tag,calls ++ rs,w,first.append tail,allowJoin ok allowTail,?_⟩
+    obtain ⟨tag,rs,w,valid,tail,allowTail,models⟩ := together h tree first.seek first.caller
+      nextPermit hit.shape active lk built
+    refine ⟨tag,calls ++ rs,w,valid,first.append tail,allowJoin ok allowTail,?_⟩
     intro b seek cb sd
     obtain ⟨y,i,c,z,m,other,rh,action,eq,resp,nextSide⟩ := peer b seek cb sd
     rw [mode] at resp
@@ -108,6 +132,7 @@ theorem together (h : Hash) (tree : I.tree.toNat = treeNumber p l)
 termination_by slots s
 decreasing_by exact first.smaller
 
+#print axioms Produced.last
 #print axioms allowJoin
 #print axioms SearchSpan.hit
 #print axioms together

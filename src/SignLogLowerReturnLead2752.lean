@@ -88,20 +88,30 @@ theorem install_cursor (m : MachineState) (a b : ℕ) (pc : Word) :
   simp only [install,MachineState.getMem_setPC,MachineState.writeWords]
   rw [MachineState.getMem_setMem_eq]
 
+structure ModelFields (x : Paid) (p : Place) (t : MachineState) : Prop where
+  low : ∀ q : Word, q.toNat < 0x18f0 → t.getMem q = (modelDecode x p).getMem q
+  table : PathData.Table t
+
+theorem install_high (m : MachineState) (a b : ℕ) (pc : Word)
+    (q : Word) (hi : 0xffb300 ≤ q.toNat) : (install m a b pc).getMem q = m.getMem q := by
+  simp only [install,MachineState.getMem_setPC,MachineState.writeWords]
+  iterate 3 rw [MachineState.getMem_setMem_ne (by rintro rfl; exact absurd hi (by decide))]
+
 theorem Entry.isolated (entry : Entry x d w l y u s) (launch : Launch x d w) (h : Hash)
     (which : p = baseAt x.p l ∨ p = chosenAt x.p l) :
     ∃ t n, SameCall h l s (start x.v p y l) t n ∧ n ≤ 5523 ∧
-      CallSide l s t ∧ LogCap.HasCounts t := by
+      CallSide l s t ∧ LogCap.HasCounts t ∧ ModelFields x p t := by
   by_cases lower : l = .ht2
   · subst l
     obtain ⟨t,n,c,call,lim,_,_,out,_⟩ := entry.topCall h which
-    refine ⟨t,n,call,lim,entry.modelSide which ?_ (entry.topTarget launch which out)
-      call.pad out.path,?_⟩
-    · intro q lo
+    have low : ∀ q : Word, q.toNat < 0x18f0 → t.getMem q = (modelDecode x p).getMem q := by
+      intro q lo
       apply out.frame
       refine ⟨.inl (by omega),?_⟩
       simp only [List.mem_cons,List.not_mem_nil,or_false]
       rintro (e|e|e|e|e|e|e|e) <;> rw [e] at lo <;> exact absurd lo (by decide)
+    refine ⟨t,n,call,lim,entry.modelSide which low (entry.topTarget launch which out)
+      call.pad out.path,?_,low,?_⟩
     · apply allCounts.preserve (x.modelCounts p)
       intro q cell
       have hq := cell.bounds
@@ -109,13 +119,20 @@ theorem Entry.isolated (entry : Entry x d w l y u s) (launch : Launch x d w) (h 
       refine ⟨.inl (by omega),?_⟩
       simp only [List.mem_cons,List.not_mem_nil,or_false]
       rintro (e|e|e|e|e|e|e|e) <;> rw [e] at hq <;> exact absurd hq (by decide)
+    · apply (x.topData p y).table.transfer
+      intro q hi _
+      apply out.frame
+      refine ⟨.inr (by omega),?_⟩
+      simp only [List.mem_cons,List.not_mem_nil,or_false]
+      rintro (e|e|e|e|e|e|e|e) <;> rw [e] at hi <;> exact absurd hi (by decide)
   obtain ⟨t,call,mem⟩ := entry.revealCall h lower which
-  refine ⟨t,4,call,by decide,entry.modelSide which ?_ ?_ call.pad ?_,?_⟩
-  · intro q lo
+  have low : ∀ q : Word, q.toNat < 0x18f0 → t.getMem q = (modelDecode x p).getMem q := by
+    intro q lo
     rw [mem q (by rintro rfl; exact absurd lo (by decide))]
     cases l with
     | ht2 => contradiction
     | ht1 | ht0 => exact install_low _ _ _ _ _ lo
+  refine ⟨t,4,call,by decide,entry.modelSide which low ?_ call.pad ?_,?_,low,?_⟩
   · have ty := entry.target.resolve_left (fun e => lower e.1)
     rw [mem 0x18f0 (by decide)]
     cases l with
@@ -132,7 +149,14 @@ theorem Entry.isolated (entry : Entry x d w l y u s) (launch : Launch x d w) (h 
     cases l with
     | ht2 => contradiction
     | ht1 | ht0 => exact install_counts _ _ _ _ q cell
+  · apply (x.topData p y).table.transfer
+    intro q hi _
+    rw [mem q (by rintro rfl; exact absurd hi (by decide))]
+    cases l with
+    | ht2 => contradiction
+    | ht1 | ht0 => exact install_high _ _ _ _ q hi
 
+#print axioms install_high
 #print axioms Paid.modelCounts
 #print axioms Entry.modelSide
 #print axioms install_counts

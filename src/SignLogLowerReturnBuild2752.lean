@@ -30,7 +30,7 @@ theorem Entry.physicalTree (entry : Entry x d w l y u s) :
 def ModelBuild (x : Paid) (s : MachineState) (l : Layer) (y : ℕ) (h : Hash)
     (qs : List Query) (I : Inputs) (p : Place) : Prop :=
   ∃ v z n, SameCall h l s (start x.v p y l) v n ∧ n ≤ 5523 ∧
-    CallSide l s v ∧ LogCap.HasCounts v ∧ Builder h l v z qs ∧ Shared l I z ∧
+    CallSide l s v ∧ LogCap.HasCounts v ∧ ModelFields x p v ∧ Builder h l v z qs ∧ Shared l I z ∧
     ∃ i, Prefix image h (stop l) (start x.v p y l) z (n+(4+i)) ∧
       TracePrefix h (stop l) (start x.v p y l) z (n+(4+i)) qs ∧ i ≤ leafSteps l
 
@@ -45,7 +45,7 @@ theorem Entry.commonBuild (entry : Entry x d w l y u s) (launch : Launch x d w) 
     fun _ hf _ hk => flags out1 hf hk
   have model (p : Place) (which : p = baseAt x.p l ∨ p = chosenAt x.p l) :
       heapAllowed x.p l qs ∧ ModelBuild x s l y h qs I p := by
-    obtain ⟨v,n,call,lim,side,counts⟩ := entry.isolated launch h which
+    obtain ⟨v,n,call,lim,side,counts,fields⟩ := entry.isolated launch h which
     obtain ⟨z,g,rs,j,b2,e2,out2,tr2⟩ := buildOne h call.pc call.stack call.link
     have key' : seedWords r = seedWords g := by
       unfold seedWords
@@ -64,7 +64,7 @@ theorem Entry.commonBuild (entry : Entry x d w l y u s) (launch : Launch x d w) 
       ⟨b2.tree.trans call.tree.symm,
         fun _ hf _ hk => (agreement out1 out2 key' tree' hf hk).symm,bits⟩
     obtain ⟨k,path,tr,cap⟩ := b2.path
-    exact ⟨ok,v,z,n,call,lim,side,counts,b2,shared,k,call.path.trans path,call.trace.trans tr,cap⟩
+    exact ⟨ok,v,z,n,call,lim,side,counts,fields,b2,shared,k,call.path.trans path,call.trace.trans tr,cap⟩
   obtain ⟨allowed,left⟩ := model _ (.inl rfl)
   exact ⟨t,qs,I,b1,⟨b1.tree,fun _ _ _ _ => rfl,bits⟩,entry.physicalTree,
     top,prev,fresh,allowed,left,(model _ (.inr rfl)).2⟩
