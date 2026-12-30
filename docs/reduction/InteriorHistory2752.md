@@ -651,3 +651,12 @@ proves the suffix comparison for a prefix-dependent order.
 [HistoryPool](../../src/Uniform2752InteriorHistoryPool.lean)
 pools incoming counts with the same index, preserves all three Fits
 inequalities and constructs the PhysicalStep using per-count ratios.
+
+[HistoryPolynomial](../../src/Uniform2752InteriorHistoryPolynomial.lean)
+reads Core.step at zero and each successor, and proves that it
+extends a finite survivor-count distribution by a token with given
+total exit and stay weights.
+
+[HistoryToken](../../src/Uniform2752InteriorHistoryToken.lean)
+specializes the distribution to entering tokens, forced arrivals
+and independent extra dates over a supported set.
