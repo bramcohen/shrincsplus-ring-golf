@@ -65,9 +65,9 @@ theorem test (p : s.pc = 0x2230) (row : Row s j v) (hj : j ≤ 435) :
       (t.getReg .x15).toNat = count 10 (435-j) := by
   obtain ⟨t,e,pc,k,h,x,y⟩ := load p row hj
   obtain ⟨n,hn,f⟩ := rowBranches.run pc
-  have bs : SignerLog.Scan.Walk.Placed Signer.image [(0x2240,region 0x2240 3)] :=
+  have bs : SignerLog.Scan.Walk.Placed Signer.image [(0x2240,region 0x2240 12)] :=
     ⟨CodeAt.of_take (by decide) (by decide) (by decide) rfl,trivial⟩
-  have dst : SignerLog.Scan.Walk.Placed SignerLog.image [(0x2240,region 0x2240 3)] :=
+  have dst : SignerLog.Scan.Walk.Placed SignerLog.image [(0x2240,region 0x2240 12)] :=
     ⟨CodeAt.of_take (by decide) (by decide) (by decide) rfl,trivial⟩
   have f := SignerLog.Scan.Walk.ownerSteps bs dst (k := 3)
     (by rw [pc]; decide +kernel) f hn
