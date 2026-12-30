@@ -1,5 +1,7 @@
 import SignLogAppendSite2752
 import SignRouteTipSlot
+import SignLogSlice2752
+import SignLogSegments2752
 
 /-!
 The lower entry store (`TopHash.store`, 18 words) ends at the append word `appendPC l`. That word
@@ -89,6 +91,7 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
 open Signer.Scan.Attached.Route.LowerCall.Tip (codeBase site)
 open TopHash (headed stored Space)
+open SignerLog.Scan.PathWindow (Quiet slice slice_at slice_run)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
@@ -170,6 +173,91 @@ theorem store_new (space : Space s) (pc : s.pc = codeBase l + 236)
     rw [pe,TopHash.headed_regs s _ .x6 (by decide)]
     exact deep
   refine ⟨(space.head (head_new l) pc).trans (step_new hp v20 (headed_valid space _) deep'),?_⟩
+  rw [← stored_eq space pc]
+  exact agree l _
+
+
+theorem Quiet.join {im : Image} {cut : MachineState → Prop} {s t u : MachineState} {k m : Nat}
+    (a : Quiet im cut s t k) (b : Quiet im cut t u m) : Quiet im cut s u (k+m) := by
+  induction a with
+  | refl => rw [Nat.zero_add]; exact b
+  | step go op step _ ih => rw [Nat.add_right_comm]; exact .step go op step (ih b)
+
+def jalWord (l : Layer) : BitVec 32 := LowerFrames.choose l 0x0cc000ef 0xdb8ff0ef 0xab5fe0ef
+
+theorem jal_site (l : Layer) : CodeAt SignerLog.image (appendPC l) [jalWord l] := by
+  cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
+
+theorem call_slice {w : MachineState} (pc : w.pc = appendPC l) :
+    Steps (slice (appendPC l) [jalWord l]) w 1 1 (appending l w) := by
+  have here : CodeAt (slice (appendPC l) [jalWord l]) (appendPC l) [jalWord l] :=
+    slice_at (by cases l <;> decide) (by cases l <;> decide) (by cases l <;> decide)
+  cases l with
+  | ht0 =>
+    refine Append.one (m := .jal .x1 (0x3c54 - appendPC .ht0))
+      (CodeAt.fetch_at here 0 _ rfl w (by rw [pc]; exact (BitVec.add_zero _).symm)) rfl rfl ?_
+    rw [Micro.exec,pc]
+    rfl
+  | ht1 =>
+    refine Append.one (m := .jal .x1 (0x3c54 - appendPC .ht1))
+      (CodeAt.fetch_at here 0 _ rfl w (by rw [pc]; exact (BitVec.add_zero _).symm)) rfl rfl ?_
+    rw [Micro.exec,pc]
+    rfl
+  | ht2 =>
+    refine Append.one (m := .jal .x1 (0x3c54 - appendPC .ht2))
+      (CodeAt.fetch_at here 0 _ rfl w (by rw [pc]; exact (BitVec.add_zero _).symm)) rfl rfl ?_
+    rw [Micro.exec,pc]
+    rfl
+
+/-- `store_new` with the run free of stop states. -/
+theorem store_plain (space : Space s) (pc : s.pc = codeBase l + 236)
+    (deep : TopHash.parent s ≠ s.getReg .x6) :
+    Steps SignerLog.image s 22 37 (newNext l (headed s (codeBase l))) ∧
+      Quiet SignerLog.image (SignerLog.Scan.TargetStages.stop l) s
+        (newNext l (headed s (codeBase l))) 22 ∧
+      Agree (stored s (codeBase l)) (newNext l (headed s (codeBase l))) := by
+  have hp : (headed s (codeBase l)).pc = appendPC l := (TopHash.headed_pc _ _).trans (append_at l)
+  have small : MEMORY_BYTES < 2^64 := by decide
+  have hi := space.nodeFrame.hi
+  let w := headed s (codeBase l)
+  have v20 : accessValid ((appending l w).getReg .x4 + 20) 4 = true := by
+    rw [appending_x4,headed_x4]
+    exact space.nodeFrame.valid 20 4 (by decide) (by decide) (by decide)
+  have v4 : accessValid ((appending l w).getReg .x4) 4 = true := by
+    rw [appending_x4]; exact headed_valid space _
+  have deep' : Append.parent (appending l w) ≠ (appending l w).getReg .x6 := by
+    rw [parent_appending,appending_x6]
+    rw [parent_bridge _ (by rw [headed_x4]; exact space.nodeFrame.align)
+      (by rw [headed_x4]; omega)]
+    have pe : TopHash.parent w = TopHash.parent s := by
+      unfold TopHash.parent
+      rw [headed_x4,TopHash.headed_mem space _ 16 (by decide)]
+    rw [pe,TopHash.headed_regs s _ .x6 (by decide)]
+    exact deep
+  have c1 : ∀ u : MachineState, (codeBase l + 236).toNat ≤ u.pc.toNat →
+      u.pc.toNat < (codeBase l + 236).toNat + 4 * ((TopHash.code.drop 59).take 17).length →
+      ¬ SignerLog.Scan.TargetStages.stop l u := by
+    intro u lo hi
+    have band := And.intro lo hi
+    rintro (e|e|e) <;> rw [e] at band <;> cases l <;> exact absurd band (by decide)
+  have c2 : ∀ u : MachineState, (appendPC l).toNat ≤ u.pc.toNat →
+      u.pc.toNat < (appendPC l).toNat + 4 * [jalWord l].length →
+      ¬ SignerLog.Scan.TargetStages.stop l u := by
+    intro u lo hi
+    have band := And.intro lo hi
+    rintro (e|e|e) <;> rw [e] at band <;> cases l <;> exact absurd band (by decide)
+  have c3 : ∀ u : MachineState, (0x3c54 : Word).toNat ≤ u.pc.toNat →
+      u.pc.toNat < (0x3c54 : Word).toNat + 4 * Append.entryWords.length →
+      ¬ SignerLog.Scan.TargetStages.stop l u := by
+    intro u lo hi
+    have band := And.intro lo hi
+    rintro (e|e|e) <;> rw [e] at band <;> cases l <;> exact absurd band (by decide)
+  have r1 := slice_run (head_new l) c1 (space.head (slice_at (by cases l <;> decide)
+    (by cases l <;> decide) (by cases l <;> decide)) pc)
+  have r2 := slice_run (jal_site l) c2 (call_slice hp)
+  have r3 := slice_run Append.entrySite c3 (Append.deeper (s := appending l w)
+    (slice_at (by decide) (by decide) (by decide)) rfl v20 v4 deep')
+  refine ⟨(r1.1.trans r2.1).trans r3.1,Quiet.join (Quiet.join r1.2 r2.2) r3.2,?_⟩
   rw [← stored_eq space pc]
   exact agree l _
 
