@@ -408,3 +408,6 @@ the cons case prepends exactly two elements. Read the same bytes
 in initialState by initialState_sign_getByte_data, then use High at
 the aligned words. Thus the computation is linear in the table size
 rather than repeatedly indexing the whole image.
+
+ReaderOwnerTickets2752 states these results as Menu.Rom.root_read
+and Menu.Rom.half_read, using the two ticket lists directly.
