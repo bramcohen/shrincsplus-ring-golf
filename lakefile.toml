@@ -52,13 +52,6 @@ rev = "v4.33.1"
 name = "ShrincsGolf"
 srcDir = "src"
 roots = ["ShrincsGolf"]
-globs = ["ShrincsGolf.*"]
-leanOptions = { autoImplicit = false }
-
-[[lean_lib]]
-name = "Uniform2754"
-srcDir = "src"
-roots = ["Uniform2754Roots"]
 globs = [
   "Active",
   "ActiveCells",
@@ -4203,6 +4196,7 @@ globs = [
   "ReaderGridPPop2752",
   "ReaderIssueDomain2752",
   "ReaderLiveFees2752",
+  "ReaderMeasurePoint2752",
   "ReaderMiddleGate2752",
   "ReaderPath2752",
   "ReaderPathPop2752",

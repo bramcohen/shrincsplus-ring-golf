@@ -82,3 +82,6 @@ explicitly prevents using unrelated equal-mass spaces for the tests.
 The local construction must also show that unexamined assignments
 are genuinely free and that service data descend to the designated
 exterior.
+
+ReaderMeasurePoint2752 proves product_point by the two singleton sums
+and redraw_point by the indicator test, with generic classifier.
