@@ -32,7 +32,9 @@ allows **385,682** groups per i. At G=400 the left side is 34,818 U. Even if a s
 
 The same test with 66048 in place of 256 allows **1,494** groups per i. Count any additional short splits explicitly. There is no need for both stages in pure (b).
 
-Each H is below 2^211. Thus a passing R is below 2^62. Pack 64-bit digits, checking fit before packing or adding. In the existing packed ceiling take the larger divisor d U with a corresponding numerator bias d U−1. Check the temporary lane width for that bias. Alternatively compute the existing ceiling, then take the upper quotient by U, since ceil(ceil(x)/U) = ceil(x/U). Mask after individual shifts to prevent neighbouring lanes entering the result. For an addition of bounded partial sums, nonnegativity and final fit imply that no earlier lane carries.
+Each H is below 2^211. Thus a passing R is below 2^62. Pack 64-bit digits, checking fit before packing or adding. In the existing packed ceiling take the larger divisor d U with a corresponding numerator bias d U−1. Check the temporary lane width for that bias. Alternatively compute the existing ceiling, then take the upper quotient by U, since ceil(ceil(x)/U) = ceil(x/U). Mask after individual shifts to prevent neighbouring lanes entering the result.
+
+**Prevent carries during accumulation.** Decode the digits and add them as natural numbers, or widen each lane by at least ceil(log₂(max(1,n))) bits before adding n unsigned digits. For an in-place 64-bit packed fold, start each lane at zero and require each incoming digit and each accumulator to be strictly below 2^63. Two such values sum to less than 2^64, so that addition cannot carry. Check every resulting lane is below 2^63 before continuing, including at the final step. A check on the final packed digits alone misses overflow. For example six copies of 3·2^60 give 18·2^60, leaving 2^61 in the low lane and carrying one to its neighbour. Perform the final scaled comparison in exact arithmetic.
 
 ## Size and replay
 
