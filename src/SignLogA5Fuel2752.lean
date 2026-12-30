@@ -6,7 +6,8 @@ open SignerLog.Scan.TargetStages.Retry.A5 (ScanB TopBank SelectedB)
 open ShrincsGolf OracleComp RiscvZkvm.Rv64
 open Signer.Scan (Paying)
 open SignerLog.Scan (ExitLink Succeeds Both FailureAt')
-open Uniform2752 Uniform2752.GiveUp.Phys (selectPhys)
+open Uniform2752
+open Uniform2752.GiveUp.Phys (selectPhys)
 open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
 open Uniform2754.Calls.Digest (Stage)
