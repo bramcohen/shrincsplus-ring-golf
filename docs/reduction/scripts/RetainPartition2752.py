@@ -7,10 +7,11 @@ import sys
 
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
-from RetainNumerators2752 import deck, digits, kind, read, refined, scale, streams, young
+from RetainNumerators2752 import deck, digits, kind, read, scale, streams
 from RetainPanelNumerators2752 import WIDTHS, terminal_fees
 from RetainTerminalTail2752 import by_count
 from RetainPairedRows2752 import expand
+from RetainArrivalShift2752 import shifted, fresh_words
 
 
 def arrivals(u, b, q):
@@ -19,7 +20,7 @@ def arrivals(u, b, q):
 
     @lru_cache(maxsize=4096)
     def lookup(n, y, z, ty, tz):
-        w = refined.__wrapped__(u, b, n, y, z, ty, tz, q)
+        w = shifted(u, b, n, y, z, ty, tz, q)
         raw = w.to_bytes((w.bit_length() + 7) // 8, "little")
         rows = []
         for r in range(n + 1):
@@ -46,7 +47,7 @@ def tables(q, u):
             (inc, k, x, y, z, tx, ty, tz), amount = table.popitem()
             old[x, tx].append((inc, k, y, z, ty, tz, amount))
         fresh = defaultdict(list)
-        for k, x, y, tx, ty, word, width in young(u, b, prefix[b - 1], q):
+        for k, x, y, tx, ty, word, width in fresh_words(u, b, prefix[b - 1], q):
             fresh[x, tx].append((k, y, ty, word, width))
         den, _ = scale(u, b)
         radix = 16 * (255 if b == 1 else 1445)
