@@ -462,3 +462,8 @@ once. The service must still use just the permitted projection.
 
 ReaderMeasurePairing2752 proves lookup, restoration and locality
 for any partially matched array. Unmatched letters are preserved.
+
+ReaderMeasureDirect2752 takes the full uniform source block
+and one spare array. Refilling both preserves the fine price
+definitionally, even when the set of free addresses depends on
+the contents.
