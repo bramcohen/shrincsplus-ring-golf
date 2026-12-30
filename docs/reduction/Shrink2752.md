@@ -1526,3 +1526,20 @@ for every route. Packaging several row proofs in one file changes
 neither the count nor the induction. A last module supplies the
 nine panels to completed34_of_panels. None of these generated
 certificates may call an archived Trim comparison.
+
+Run [ShrinkTrimSlice2752.py](scripts/ShrinkTrimSlice2752.py) with
+`--out DIR` for a fresh output directory. With no destination it
+checks coverage and prints the metrics and SHA256 of SHA256SUMS
+without writing files. For the default width and batch of four
+the output is
+
+    9 routes, 286 rows, 4590 cells, 84 modules, 378371 bytes
+    3a9055edef2ad7632622cdc6a7c4039e5b79ec621e81e188c99bbb77e58300a1
+
+Setting both options to 1, 8 or 35 yields the same ordered cells
+in 296, 51 or 19 modules respectively. The default last group
+for 500 covers the three rows c=32,33,34 with 3,2,1 cells. It
+includes the smallest nonempty row and needs no original Trim
+tree proof. Generation alone does not validate a numerical leaf.
+
+[ShrinkTrimSlice2752](../../src/ShrinkTrimSlice2752.lean) supplies cells_append, panel_cons and panel_nil. The first six independent cells use [the last three rows of 500](../../src/ShrinkTrimB500At32Slice2752.lean).

@@ -1909,3 +1909,6 @@ note = "RetainLastProjection2752.md"
 line_count = 1
 sha256 = "2e765ea4a5afa4a9a59520d9da01a164e976a3a2852631a52ff00a394b51f62c"
 
+[ShrinkTrimSlice2752]
+note = "Shrink2752.md"
+lines = ["9 routes, 286 rows, 4590 cells, 84 modules, 378371 bytes", "3a9055edef2ad7632622cdc6a7c4039e5b79ec621e81e188c99bbb77e58300a1"]
