@@ -72,3 +72,20 @@ hence both its salt and verification at packetKey h roots. This
 couples the opening to the same offer and bytes, without identifying
 the service panel output with those bytes. That further equality
 requires the panel fields or a separate payload proof.
+
+## Retention alone
+
+Equivalently for the application one can require K p and
+`∀ q, K q = true → ¬ excluded fs q`. The latter is the map safety
+hypothesis used by Ledger.plan. In that case apply Ledger.planPast
+with K itself, then Plan.Past.winner with the cell agreement and
+Winner.lookup. This avoids any assumption about success of retained
+visits. The local version above is an alternative when the integration
+provides ticket-specific success witnesses.
+
+The first retained payment need not be the first payment. For example,
+let a first ticket pick x with an owner failure, then a second ticket
+pick a different y and succeed. Retain y alone. There are two payments
+and the opening is the second one. Retaining x too would violate map
+safety and move the opening to the first ticket. Consequently the
+winning retention bit by itself cannot replace the safety condition.
