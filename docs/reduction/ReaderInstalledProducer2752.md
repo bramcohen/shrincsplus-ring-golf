@@ -520,3 +520,42 @@ recovers its decoded message and installed start on the full gate.
 
 ReaderInstalledPanel2752 builds the ticket-only signing menu, panel,
 all scan-cell equalities and the resulting InstalledAt instance.
+
+## Expanded signing row and boot
+
+An actual signed row consists of a Signing, a Menu before replacing
+the payload, a seed array and a tree. Set its point to point2752.
+Use Signing.menu on the extension of the ordinary words at the
+member and use the salt array from that very Signing. On the
+expanded source, at the inverse-link member t.1, attachedExpanded
+is the row field of Signing.Match. The salt field is saltFull
+applied to the same ordinary record, raw table and swapped
+auxiliary cells in the definition of Template.expanded. Hence
+
+    OnDraw w B ω i j → (∀ m, saltQuery (key i j) m ∈ D) →
+      (∀ u m, msg u m ∈ D) → w.kept = row.menu.active →
+      row.signing.Match row.menu h w B ω i j row.seed
+
+where h is the ordinary extension there. Taking w.P = point2752
+also discharges the point identification of Traced.
+
+Given x : r.Match d h w B ω i j S and w.P = point2752 define
+
+    Evidence r w m :=
+      (∀ p, w.kept p → ∃ t, Witness w.sk m (mark r.pair) w.h p t) ∧
+      OutputRows w r.rows m.
+
+If evalWithAnswerFn w.h (root scanFull w.sk) = some r.pair,
+topAgreement applied at any m gives a TopAgreement whose returned
+lemma supplies the boot tree. There is no need to assume a boot
+trace in addition to this top equality. The height and token are
+197 and 75723 by the point identity. Use Match.install and the first
+component of Evidence, then pair this with its second component to
+obtain ActiveRows at the node. Thus with an Evidence supplier at the
+actual node we obtain
+
+    w.Agree i → w.Active i → IsSign w.p w.tree w.x i → w.Agree (i+1)
+
+by priorOfRows, and the same suppliers at the active clear nodes
+give SignSplitKG by splitOfRows. Both applications use reflexivity
+for the ticket panel.
