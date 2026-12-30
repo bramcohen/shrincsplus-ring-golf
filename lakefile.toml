@@ -4292,6 +4292,7 @@ globs = [
   "ReaderInstalledRead2752",
   "ReaderInstalledSource2752",
   "ReaderInstalledWriter2752",
+  "ReaderInstalledZeros2752",
   "ReaderIssueDomain2752",
   "ReaderLiveFees2752",
   "ReaderMeasureAccept2752",

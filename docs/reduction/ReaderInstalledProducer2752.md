@@ -347,3 +347,6 @@ seed query at the high half of the column key.
 
 ReaderInstalledRead2752 transfers the seed and genuine nonseed words
 to a destination agreeing on the nonfree portion of D.
+
+ReaderInstalledZeros2752 constructs compute on the deep subtable and
+recovers both actual operands for the packet family at a place.
