@@ -1245,3 +1245,25 @@ n>5 by the singleton sum identity.
 [SourceWideEmit2752](../../src/SourceWideEmit2752.lean) proves wideEmit_eq for every destination valuation, including the reset at s=c.
 
 [SourceWideFallback2752](../../src/SourceWideFallback2752.lean) replaces the large fallback only and proves wideVec_eq without a load or mass hypothesis.
+
+### Collect split rows after reading their digits
+
+Run SourceRowContent2752.py with --wide at loads 6, 9, 12 in that order
+(default width 16). Concatenated stdout SHA256 is
+38429665417920ce72bd188ad33181912e6194570fe7871403ba3ad80aea8384.
+The largest reduced entries have 600, 826, 1056 bits respectively.
+No row reaches the basis fallback here. Combining both halves instead
+would reduce the 10050, 57038, 198736 row emissions to 10042, 48869,
+152469, counting nonempty input rows before dropping zero outputs.
+
+For the split case keep the cached low and high bill words A and B.
+For each tag and sector s send a single coefficient
+read(1363,s,A) + 2^590 read(1363,s,B), skipping the entire tag if
+both words vanish. This addition is outside the packed word and
+requires no carry hypothesis. The destination depends only on s,
+the common window, tag, flag and load. Distributing its price over
+the two summands and commuting the common outside multiplier with
+2^590 recovers cachedSplit for every price. For larger entries use
+wideVec and for smaller entries use the original cached row. Consequently
+this substitution also commutes with the common content factor, and
+the same bundle and stage induction proves equality for all loads.

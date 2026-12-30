@@ -65,10 +65,11 @@ def calls(n, largest):
     return 2 if largest < 2**1180 else n + 1
 
 
-def trial(q, u, profile=False):
+def trial(q, u, profile=False, wide=False):
     table = {}
     a = 1
     original = reduced = 0
+    counts = [0] * 6
     for b, prefix in enumerate(streams(u, q), 1):
         if b > 6:
             break
@@ -98,6 +99,15 @@ def trial(q, u, profile=False):
             largest = max(row.values())
             original += calls(n, largest)
             reduced += calls(n, largest // g)
+            if wide:
+                call_count = calls(n, largest // g)
+                big = largest // g >= 2**1180
+                counts[0] += 1
+                counts[1] += big
+                counts[2] += 1 if big else call_count
+                counts[3] += (k + n + 1) * call_count
+                counts[4] += (k + n + 1) * (1 if big else call_count)
+                counts[5] = max(counts[5], (largest // g).bit_length())
             factor = den ** (q - n) * radix ** (q - k - n)
             for e, entry in row.items():
                 m, r = divmod(entry, g)
@@ -107,6 +117,8 @@ def trial(q, u, profile=False):
         a *= den**q * 8 * radix ** (q + 1)
         assert a * deck(u, b + 1, q) == deck(u, 1, q)
     print(q, u, original, reduced)
+    if wide:
+        print(q, u, *counts)
 
 
 if __name__ == "__main__":
@@ -114,5 +126,6 @@ if __name__ == "__main__":
     parser.add_argument("load", type=int, choices=range(6, 29))
     parser.add_argument("--width", type=int, choices=(16, 32, 64), default=16)
     parser.add_argument("--profile", action="store_true")
+    parser.add_argument("--wide", action="store_true")
     args = parser.parse_args()
-    trial(args.load, args.width, args.profile)
+    trial(args.load, args.width, args.profile, args.wide)
