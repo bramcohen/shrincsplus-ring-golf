@@ -24,7 +24,6 @@ attribute [local irreducible] msg Alias29.Contest.SaltWire.index
 open Attached.Route (HeadFrame HeadTrail OwnerInputs)
 open PathWire (Span)
 open Alias29.Images.FieldTree (Node InMerkle)
-open Verifier (Last PathFull DrawEntry)
 open Verifier.Reference.Selected (leafWord)
 variable {x : Paid} {d w u z a b s t i : MachineState} {y : ℕ}
 open Verifier.PathBudget (leafIndex cutoff repeats)
@@ -70,12 +69,12 @@ theorem topRepeat (p : Uniform2752.Digest.Place) :
   split_ifs <;> omega
 
 theorem topParity (p : Uniform2752.Digest.Place) :
-    (PathFull.direction (profile p) 3 (BitVec.ofNat 64 p.2.2.2.val)).toNat % 2 = 0 ↔
+    (Verifier.PathFull.direction (profile p) 3 (BitVec.ofNat 64 p.2.2.2.val)).toNat % 2 = 0 ↔
       p.2.2.2.val < 256 := by
   have lt : p.2.2.2.val < 412 := p.2.2.2.isLt
   have sm : (BitVec.ofNat 64 p.2.2.2.val).toNat = p.2.2.2.val := by
     rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
-  rw [PathFull.direction,topRepeat,leafIndex,sm,show cutoff 3 = 312 by decide +kernel]
+  rw [Verifier.PathFull.direction,topRepeat,leafIndex,sm,show cutoff 3 = 312 by decide +kernel]
   split
   · rw [BitVec.toNat_ushiftRight,BitVec.toNat_ushiftRight,sm,
         Nat.shiftRight_eq_div_pow,Nat.shiftRight_eq_div_pow]
@@ -86,12 +85,12 @@ theorem topParity (p : Uniform2752.Digest.Place) :
     omega
 
 theorem Retained.order (r : Retained x d w z s i) :
-    Last.ordered (PathFull.direction (profileIndex r.a) 3 (leafWord r.a 3))
+    Verifier.Last.ordered (Verifier.PathFull.direction (profileIndex r.a) 3 (leafWord r.a 3))
       (x.along.setWidth 128) (x.across.setWidth 128) = KeygenTie.narrow x.roots := by
   have leaf : leafWord r.a 3 = BitVec.ofNat 64 x.p.2.2.2.val := by
     change BitVec.ofNat 64 (layout r.a).1.1.2.2.2.val = _
     rw [r.place]
-  rw [Last.ordered,r.idx,leaf,topParity]
+  rw [Verifier.Last.ordered,r.idx,leaf,topParity]
   unfold Paid.along Paid.across
   split <;> rfl
 
@@ -110,8 +109,8 @@ theorem Retained.terminal (r : Retained x d w z s i)
     r.wire.top.val = v.toNat / 2^19 / (5 * 75723) ∧
     (layout r.a).2.val = v.toNat / 2^19 / 5 % 75723 ∧
     e.toNat % 2^19 = v.toNat % 2^19 ∧
-    evalWithAnswerFn x.h (Alias29.Images.Pk.root (Last.ordered
-      (PathFull.direction (profileIndex r.a) 3 (leafWord r.a 3)) e v)) =
+    evalWithAnswerFn x.h (Alias29.Images.Pk.root (Verifier.Last.ordered
+      (Verifier.PathFull.direction (profileIndex r.a) 3 (leafWord r.a 3)) e v)) =
       CapIssue.packetKey x.h x.roots := by
   obtain ⟨left,right,lo⟩ := x.rootSides
   dsimp only

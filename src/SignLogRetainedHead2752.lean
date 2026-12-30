@@ -1,4 +1,5 @@
 import SignLogRetainedTop2752
+import SignHeadTargets
 import SignLogLinkedColumns2752
 
 /-! See SignLogRetainedHead2752.md. -/
@@ -23,13 +24,11 @@ attribute [local irreducible] msg Alias29.Contest.SaltWire.index
 open Attached.Route (HeadFrame HeadTrail OwnerInputs)
 open PathWire (Span)
 open Alias29.Images.FieldTree (Node InMerkle)
-open Verifier (Last PathFull DrawEntry)
 open Verifier.Reference.Selected (leafWord)
 variable {x : Paid} {d w u z a b s t i : MachineState} {y : ℕ}
 open Issue (Prefix ownerStop)
 open HeadTrail (labels nonces divisor)
 open Uniform2752.CountScreen (newCT)
-open Verifier (LayerCheck)
 
 theorem Front.headPrior (f : Front x d w y u z a b)
     (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) :
@@ -67,7 +66,9 @@ theorem Front.headPrior (f : Front x d w y u z a b)
 structure KeptHead (r : Retained x d w z s i) : Prop where
   nonce : ∀ l, (r.wire.leafNonce l).val = (nonces r.pr l).toNat
   quotient : ∀ l, (r.wire.leaf l).val = labels r.pr l / newCT l.val
-  bound : ∀ l, labels r.pr l < LayerCheck.radix l
+  bound : ∀ l, labels r.pr l < Verifier.LayerCheck.radix l
+  target : ∀ l, (HeadTrail.targetState r.pr l).getMem 0x18f0 =
+    BitVec.ofNat 64 (labels r.pr l % newCT l.val)
 
 theorem Retained.nonceInput (r : Retained x d w z s i) :
     ∀ l : Fin 4, (r.wire.leafNonce l).val =
@@ -102,7 +103,7 @@ theorem Front.keptHead {h : Stores.Owner.Height} {c : ℕ → ℕ}
     exact uniq
   let r : Retained x d w z s i :=
     ⟨A,dig,pl,mk,idx,x.reply_eq.trans dig,moved,o,c2,ring,src,offer,unique⟩
-  refine ⟨r,?_,?_,?_⟩
+  refine ⟨r,?_,?_,?_,?_⟩
   · intro l
     rw [r.nonceInput,atS.nonce_value data.pads]
     revert l
@@ -116,6 +117,11 @@ theorem Front.keptHead {h : Stores.Owner.Height} {c : ℕ → ℕ}
     · exact data.first 1
     · exact data.first 2
     · exact data.first 3
+  · apply HeadTrail.four
+    · exact atS.target_newCT 0
+    · exact atS.target_newCT 1
+    · exact atS.target_newCT 2
+    · exact atS.target_newCT 3
 
 open Verifier.Reference.Selected (Columns Win tipPacket)
 open Uniform2752.CountScreen (layer)
