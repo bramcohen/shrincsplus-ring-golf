@@ -814,3 +814,6 @@ of a data-dependent set or a second execution.
 
 ReaderMeasureNeed2752 derives upper retention and its stability
 from common, including failed and absent cases.
+
+ReaderMeasureOwnerNeed2752 identifies all live indices in both
+directions and preserves the exact set of observed row positions.
