@@ -399,3 +399,27 @@ the entire sum, so no upper-bound convention is needed there.
 [SourceMaskPrice2752](../../src/SourceMaskPrice2752.lean) sums the integer contraction across fee choices and arbitrary mask weights with the exact empty-mask split.
 
 [SourceGrouped2752](../../src/SourceGrouped2752.lean) rewrites the actual pairGroupedP on feasible states into cell numerators while retaining exact lane peaks and the cutoff.
+
+### Exact dyadic terminal path
+
+An alternative for the pre-grouping terminal evaluator is to keep both
+installed lanes at their native 500 bits. This avoids the need to
+prove a separate inequality about saturation and grouping of peaks.
+In particular no rounding of individual c≥6 terms is introduced.
+Take raw numerators by removing the division in lanes and finalLane,
+respecting the forbidden true flag at the right endpoint. Compute
+the peak by maximum on naturals starting at zero. By induction it
+commutes with division by the common positive scale, including when
+the two flag numerators are added before maximizing.
+
+At q≤28 and j≤K≤q, cellShift ≤ 138+5·28 = 278.
+Multiply cellNat by 2^(278−cellShift). With the two lane numerators
+all terms now have one denominator, 2^1278. Sum first over v and c,
+multiply by the front peak, then sum over j. This natural bill is
+exactly the rational bill times 2^1278. The zero branch stays zero.
+The remaining grouped weights are naturals, so pulling out the same
+denominator through the four sums gives an exact terminal table.
+Substitute its quotient into commonPrefix using commonPrefix_mono
+on Sound states. This gives an upper bound on commonPairRow by
+transitivity from FoldFees.upper and evaluates the terminal part
+without rational arithmetic. It does not yet evaluate the prefix.
