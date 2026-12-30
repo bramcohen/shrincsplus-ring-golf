@@ -74,3 +74,10 @@ liveRate requires strict support.
 [ParamSlice](../../src/Uniform2752InteriorParamSlice.lean) packages
 each active draw with its own history type and proves Slices.slices
 from the positive draw comparison, transition data and matching cap.
+
+[ParamTrace.stepE](../../src/Uniform2752InteriorParamTrace.lean) is
+the marked trace conclusion for each of the 6032 states at each
+boundary. RowsAt contains only supported traces. mandatoryRow keeps
+the compulsory factor outside the factorial, ordinaryRow isolates
+the first extra, and emptyRow charges one empty string. These laws
+are available to establish the block localBound in TokenRows.
