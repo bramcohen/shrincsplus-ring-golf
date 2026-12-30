@@ -33,6 +33,14 @@ structure RequestFields (v : MachineState) (j : Nat) : Prop where
   triple : 412 ≤ j → TopSeek.word v (addr j) 40 =
     HT3.Frames.w (0x80000 + 72 * leafNo j)
 
+private theorem frameOffset {j k : Nat} (hi : j < 824) (small : k < 64) :
+    (0x92000 + 64*j + k) % 64 = k ∧ 0x92000 + 64*j + k ≤ 0x9edff := by
+  constructor
+  · rw [Nat.add_mod,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt small,
+      show 0x92000 % 64 = 0 from rfl,Nat.zero_add,Nat.mod_eq_of_lt small]
+  · exact Nat.add_le_add (Nat.add_le_add_left (Nat.mul_le_mul_left 64
+      (Nat.le_of_lt_succ hi)) 0x92000) (Nat.le_of_lt_succ small)
+
 theorem initialFields (a : HT3.Launch.Loaded .sign hash seed ra sp r)
     (lo : 1 ≤ j) (hi : j < 824) : RequestFields r j := by
   obtain ⟨_,_,u,_,_,_,_,_,_,_,_,record,par⟩ := a.trace
@@ -40,22 +48,35 @@ theorem initialFields (a : HT3.Launch.Loaded .sign hash seed ra sp r)
   have fields := init.readback j lo hi
   have fixed (d : Nat) (hd : d = 8 ∨ d = 16 ∨ d = 32 ∨ d = 40) :
       r.getMem (addr j + BitVec.ofNat 64 d) = v.getMem (addr j + BitVec.ofNat 64 d) := by
-    have nat := frame_add_nat hi d (by omega)
+    have facts : d < 64 ∧ d ≠ 0 ∧ d ≠ 24 := by
+      rcases hd with rfl|rfl|rfl|rfl <;> decide
+    have nat := frame_add_nat hi d facts.1
     change (addr j + BitVec.ofNat 64 d).toNat = _ at nat
+    have rem : (addr j + BitVec.ofNat 64 d).toNat % 64 = d := by
+      rw [nat]
+      exact (frameOffset hi facts.1).1
     have ne : addr j + BitVec.ofNat 64 d ≠ addr 512 := by
       intro bad
-      rw [bad,HT3.Frames.addr_nat (by decide)] at nat
-      omega
+      rw [bad] at rem
+      exact facts.2.1 rem.symm
     have other : addr j + BitVec.ofNat 64 d ≠ addr 256 + 24 := by
       intro bad
-      rw [bad,show addr 256 + 24 = (0x96018 : Word) from rfl] at nat
-      change 0x96018 = 0x92000 + 64*j + d at nat
-      omega
-    exact (par.keep _ ne other).trans (mem _ (by omega) (by omega))
-  have al : (addr j).toNat % 8 = 0 := by rw [HT3.Frames.addr_nat (by omega)]; omega
+      rw [bad] at rem
+      exact facts.2.2 rem.symm
+    have lower : 0x92040 ≤ (addr j + BitVec.ofNat 64 d).toNat := by
+      rw [nat]
+      exact Nat.le_trans (Nat.add_le_add_left (Nat.mul_le_mul_left 64 lo) 0x92000)
+        (Nat.le_add_right _ _)
+    have upper : (addr j + BitVec.ofNat 64 d).toNat < 0x9ee00 := by
+      rw [nat]
+      exact Nat.lt_of_le_of_lt (frameOffset hi facts.1).2 (by decide)
+    exact (par.keep _ ne other).trans (mem _ lower upper)
+  have al : (addr j).toNat % 8 = 0 := by
+    rw [HT3.Frames.addr_nat (Nat.le_of_lt hi),← Nat.mod_mod_of_dvd _ (by decide : 8 ∣ 64),
+      Nat.add_mul_mod_self_left] <;> rfl
   have same (k : Nat) (hk : k = 12 ∨ k = 20 ∨ k = 40) :
       TopSeek.word r (addr j) k = TopSeek.word v (addr j) k := by
-    have e := fixed (k/8*8) (by omega)
+    have e := fixed (k/8*8) (by rcases hk with rfl|rfl|rfl <;> decide)
     have align : alignToDword (BitVec.ofNat 64 k) = BitVec.ofNat 64 (k/8*8) := by
       rcases hk with rfl|rfl|rfl <;> rfl
     rw [TopSeek.word,TopSeek.word,align,e]
@@ -74,11 +95,7 @@ private theorem frameRead {j k : Nat} (hi : j < 824) (small : k < 64)
     (aligned : k % 4 = 0)
     (field : k = 12 ∨ k = 20 ∨ k = 32 ∨ k = 36 ∨ k = 40) :
     FixedRead (0x92000 + 64*j + k) := by
-  have rem : (0x92000 + 64*j + k) % 64 = k := by
-    rw [Nat.add_mod,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt small,
-      show 0x92000 % 64 = 0 from rfl,Nat.zero_add,Nat.mod_eq_of_lt small]
-  have bound := Nat.add_le_add (Nat.add_le_add_left (Nat.mul_le_mul_left 64
-    (Nat.le_of_lt_succ hi)) 0x92000) (Nat.le_of_lt_succ small)
+  obtain ⟨rem,bound⟩ := frameOffset hi small
   refine ⟨⟨?_,Nat.le_trans (Nat.add_le_add_right bound 4) (by decide)⟩,
     Nat.le_trans (by decide : 0x80000 ≤ 0x92000) (Nat.le_trans
       (Nat.le_add_right _ _) (Nat.le_add_right _ _)),Nat.lt_of_le_of_lt bound (by decide),?_⟩
@@ -112,6 +129,7 @@ theorem StaticCopy.requestFields (copy : StaticCopy r v)
     rw [nat]
     exact frameRead (k := 36) hi (by decide) (by decide) (by decide)
 
+#print axioms frameOffset
 #print axioms frameRead
 #print axioms initialFields
 #print axioms StaticCopy.requestFields
