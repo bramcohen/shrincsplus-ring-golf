@@ -1713,3 +1713,49 @@ coordinates since none is altered by either saved computation.
 ReaderInstalledParts2752 transcribes Parts.upperRead and assemble_hit.
 It sets the placeholder below 69 to zero before fillLow. Queue
 verification pending.
+
+## 39. Project the remaining numeric coordinates from records
+
+```lean
+structure Pieces where
+  upper : UpperMarks
+  half : Reveal.Record
+  quarter : Reveal.Record
+  answer : BitVec 256
+  bank : Fin 21 → ℕ → Reveal.Record
+  ring : BitVec 32
+  nonce : Fin 4 → BitVec 64
+  tip : Fin 4 → BitVec 64 × BitVec 64
+  path : Fin 36 → BitVec 64 × BitVec 64
+```
+
+For the owner read the winning bank entry at 53 minus the digit
+decoded from answer in each of the 21 columns. Convert each record
+by OwnerCodec.bytes and toNat, including the opposite half and
+quarter. Take the selected quarter nonce as a 32-bit word, and the
+four leaf nonces as zero extended words. For each tip use HT3.value
+on the two limbs divided by newCT of that layer. For each ordinary
+sibling use HT3.value without division. Reject if any sibling is at
+least 131 times 2^120. These operations define Pieces.parts : Option
+Parts without consulting a machine state. The bank can default away
+from the single selected index of each column.
+
+For r a retained callback, let u be the tip state in Retained.reads.
+Require Matches r q to identify q.half and q.quarter with the records
+at the two opposite pointers in u, q.answer with the answer at the
+owner query, q.bank at each specified cut with the three words
+starting at 0x800000 + 24*(54*j + cut) in u, q.ring with the word
+at quarter u + 48, q.nonce with HeadTrail.nonces, the values of q.tip
+with HeadTrail.labels and q.path with sibling r. Then
+
+```lean
+theorem Matches.project (matchAt : Matches r q) :
+    ∃ part, q.parts = some part ∧ part.upper = q.upper ∧ Aligned r part.values
+```
+
+The rejection test passes because r.source at the actual earlier
+source identifies each computed sibling with r.o.val, which satisfies
+r.o.small. All remaining equalities are direct by unfolding collect.
+In the bank case substitute q.answer before matching winningMark.
+This is the numeric projection step. Identification of placed records
+with the selected menu and upper records is a separate obligation.
