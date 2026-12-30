@@ -1831,3 +1831,39 @@ it. The argument uses no uniqueness claim about fronts or callbacks.
 ReaderInstalledReceiptSelect through ReaderInstalledReceiptSplit specialize
 the R9aPayment induction in separate modules. All use the shared generic
 receiptBudget. Verification of the specialization is pending.
+
+## 42. From a fixed table of pieces to a returned row
+
+Keep the extra log through the second banked scan. In the successful
+arm of §14 insert LoggedAt x s immediately after ReturnedOffer x s t
+in both callbackAt and HitAt, calling the strengthened predicates
+loggedCallbackAt and LoggedHitAt. Use §41 at the paid step. Failure
+still supplies the same refusal and zero. On success neither the salt
+calculation nor the read of the place changes, so the stronger hit
+is at precisely the issued ticket.
+
+```lean
+abbrev Catalog := Place → TicketRow.Key → Option Pieces
+def supply (get : Catalog) : Supply := fun p q => (get p q).bind Pieces.parts
+def Placed (w : Trial Empty) (m : Message) (get : Catalog) : Prop :=
+  ∀ (x : Paid), x.sk = w.sk → x.m = m → x.h = w.h → w.kept x.p →
+    ∀ d v z s i (r : Retained x d v z s i),
+      ReturnedOffer x s i → LoggedAt x s → Arrived x.entry x.h i → KeptHead r →
+      ∃ q, get x.p (ticket x) = some q ∧ Matches r q ∧
+        ∀ l, AlignedUpper q.upper l (r.pr.first (Attached.lower l))
+
+theorem outputOfCatalog (d : w.InstalledAt b m pair tree)
+    (scan : evalWithAnswerFn w.h (Top.root Top.scanFull w.sk) = some pair)
+    (g : Genuine w.h w.sk U₀) (placed : Placed w m get) :
+    OutputRows w (table pair w.kept (assemble U₀ (supply get))) m
+```
+
+For each output apply the strengthened hit, unpack the retained head
+of its returned offer and specialize placement there. Project the pieces
+by §39. The option bind succeeds and preserves the upper marks. Transport
+genuineness by the key and hash equalities, then §38 gives both alignment
+and the saved link. The two successful top scans have the same result.
+Routing therefore installs this row at the issued key, and §16 gives
+its sources. Package the original terminal and callback arrivals in
+the visit. This leaves raw placement as a separate obligation on a
+catalog fixed before the scan.
