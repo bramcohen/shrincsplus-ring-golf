@@ -172,3 +172,463 @@ The displayed panel witnesses remain required at the earlier sign.
 
 ReaderInstalledWriter2752 supplies trialWriterB at one sign. The
 corresponding whole-trial consumer is Trial.splitB in R9aPaymentReply2752.
+
+## Ordinary four-family record
+
+Inputs for each eligible row are its ordinary word array extended to
+a hash h, seed replies S, the digest point, profile and cap functions,
+the active predicate, examined nonce predicate and Physical.Examined
+middle visit lists, hidden-variable test, recorded domain predicate,
+upper chain packet and operand maps, fixed and retained upper domains,
+upper release test, and signing payload on history and message.
+These inputs describe the physical execution. No gate, placement,
+family disjointness or prescribed-word proof is an input.
+
+For any middle record M replace each candidate c at r by
+
+    paint h M r c := (c.1, if M.Match r c then h (ringQuery r) else 0).
+
+Write middle h M for this list map with all other fields unchanged.
+An unmatched candidate cannot be selected and needs no table read.
+The precise transport statements are
+
+    theorem varSel (v : VarSel M) : VarSel (middle h M)
+    theorem fixedIn (v : FixedIn M) : FixedIn (middle h M)
+    theorem uniqueM (v : UniqueM M) : UniqueM (middle h M)
+    theorem candWord : CandWord (middle h M) h
+
+For each list membership take a preimage under paint. Source lists,
+source values, kind and selection are unchanged. Thus the first two
+follow by applying the old implications, ValOut is unchanged, and
+any two matching images have matching preimages. Apply uniqueness
+to these preimages then congruence of paint. The true branch of
+paint gives the last statement. Apply this to Examined.data active.
+
+Set Q.isQ to isQuarter, zeros to locator on position and site, and Z
+to U S h. Require the examined nonce at each fitting active place,
+which includes all five nonces when inactive by fits_unique. Use
+the release test available for deep and Q. Take recordedData on the
+residual owner cells and upperData on actualUpper. Test a live chain
+by equality with its physical packet. Applying the operand function
+to this equality proves PhysLive. Every quarter, recorded, or upper
+word is h on its actual encoding. With these definitions, for
+d : Menu V containing the listed physical data, obtain
+
+    def Menu.ordinary (d : Menu V) (S : Loc → BitVec 256) (h : Hash) :
+        Ordinary CappedWriter.size Empty V
+    theorem Menu.disjoint (d : Menu V) (S : Loc → BitVec 256) (h : Hash) :
+        FamDisj (d.ordinary S h).families
+
+Use base with the stated availability, gateOther on these families
+and h, and the signing payload. Empty has no tape coordinate.
+Prescribed is unchanged. Apply tableword4 to the three definitional
+word equalities and candWord. The quarter and middle decoders only
+use isQ and kind, so Physical.separate remains applicable. The other
+three separations are no_decode, no_ring and apart. Thus fams4_disj
+applies. For each usable row take h = extend D ∅ u.val.2.2.1, giving
+the agreement field by evaluation on D. This constructs recordAt.
+The genuine overrides and capacity proof belong to the subsequent
+column placement, as explained in §2.
+
+ReaderInstalledMiddle2752 proves transport of the examined-list laws
+and the word equality at each matching candidate.
+
+ReaderInstalledOrdinary2752 constructs Menu.ordinary and proves
+disjointness on the physical domains.
+
+## Column source and projection to the old visit
+
+Define a physical Row V by menu : Menu V, seed : Loc → BitVec 256,
+salt : Message → BitVec 256 and tree : Raw CappedWriter.size Bool.
+For rows : Member F T a D R → Row V take
+
+    def source (rows : Member F T a D R → Row V) :
+        GenuineSource F T a D R Empty V
+
+with recordAt u = (rows u).menu.ordinary (rows u).seed
+(extend D ∅ u.val.2.2.1), the same seed in seedAt, the same salt
+and tree, and labels by empty elimination. The ordinary background
+is definitionally the extension. No agreement of ordinary background
+with genuine seed replies is asserted.
+
+Use a cell description with menu, seed S and hash h. For gate G
+at secret sk require equality of its Δ, Q, zavail and families with
+those of this ordinary record, G.sk = sk and
+
+    ∀ q, Gen sk q → ∀ c, deepAt G.Δ q = some c → c.2.2.val = 0 →
+      G.T q = S c.1.
+
+Call these properties Attached. On the installedGate all equalities
+are reflexive and the seed clause is installed_seed. Through fullGate
+use fullGate_genuine. Hence for the expanded template they hold on
+the member given by the first projection of the inverse link.
+This packages exactly the facts consumed at the old source visit.
+
+ReaderInstalledSource2752 constructs the recordAt function and proves
+attachedExpanded on every usable column after the full refill.
+
+## Read the zeros from the destination
+
+Work with Attached d S h sk G. Require that D contains every
+deepQuery c and every tag-3 message query. These are the extra
+blocks of SignLogInstalledGridSource2752. Write
+
+    seedCell (sk : SecretKey) (l : Loc) : DCell :=
+      (l, ⟨sk.toNat / 2^128, by have := sk.isLt; omega⟩, 0)
+
+For any Δ the decoder satisfies
+
+    theorem decode (Δ : Deep CappedWriter.size Empty) (c : DCell)
+        (ok : kind Δ c.1 ≠ .out) : deepAt Δ (deepQuery c) = some c
+
+The natural value of the encoded word is cellVal c by the packet
+bound. The decoder has c as a witness. Any choice has the same packet.
+Bottom.packet_indices_eq recovers all location indices. After these
+are identified, equality of y + 2^129 x follows by cancellation.
+Both y fields are below 2^129, so both operands agree. For a seed
+location its row and degree are 45 and 35 by kind. Therefore
+
+    theorem seed_gen (sk : SecretKey) (l : Loc) (seed : form l = .seed) :
+        Gen sk (deepQuery (seedCell sk l))
+
+Byte 231 excludes Salt and Coef. Bottom follows from the recovered
+indices. Division of the packet by 2^383 yields the high half of sk,
+since the second operand is zero and the lower header lies below it.
+
+Let H be a destination hash agreeing with G.T outside
+freeP G.fams G.Δ G.sk on D. Then
+
+    theorem readSeed (l : Loc) (seed : form l = .seed) :
+        H (deepQuery (seedCell sk l)) = S l
+    theorem readDeep (l : Loc) (ok : form l ≠ .out) (ns : form l ≠ .seed) :
+        H (packet (U S h) l) = h (packet (U S h) l)
+
+The first follows by Gen, decode and Attached.seeds. For the second,
+decode with operands gen. Neither FreeDeep alternative holds.
+GateDisj excludes FreeGate. Use Prescribed at G and reduce reply
+to the ordinary word. The same off-free comparison at a message
+query gives H q = h q. Byte 3 excludes deep and both recorded and
+upper cells by recorded_low and upper_low. Apply gate_none_low
+and low_bg. Equality on all these messages transports tickets by
+extensionality, and then available by rewriting the dependent type.
+
+For OnDraw w B ω i j the off-free comparison with H = w.h holds
+on D by the definition of lastTable. Rewrite layer and key by hd
+and hk. At an address outside freeP the adaptive schedule cannot
+have chosen that address by its inN field, so dest_same applies.
+
+For f : DeepDomain D → BitVec 256 let deepHash f read f at each
+query in this subtype and zero elsewhere. Define
+
+    compute (secret : C → SecretKey) (p : P) (b : C)
+        (f : DeepDomain D → BitVec 256) : Zeros p
+
+by evaluating U with hash deepHash f and seed reply at l equal to
+deepHash f (deepQuery (seedCell (secret b) l)), and reading the two
+children at each site through locator. This uses only the retained
+secret and deep replies. For secret b = sk and a table t with
+extend D ∅ t = H, deepHash from its restriction agrees with H on
+every encoded deep packet. Use labels_eq for the nonseed reads,
+then apply the same induction with h fixed and seed arrays equal
+on seed locations by readSeed. Thus
+
+    deepAtPlace p (compute secret p) b t = siteZeros G locator p.
+
+At an old visit on this draw, transport the suffix across w.N = N
+and rewrite the service and event using OnDraw and hd. The quarter
+shape, disjointness and layout follow by Attached. Use the displayed
+equality at the source witness for zeros. For hidden apply §1 to
+each i < stop ≤ j using the old First j p and transported release
+function with w.P = d.point. This gives QuarterGate on the old row.
+No usability is required of the target.
+
+ReaderInstalledDecode2752 verifies both deep operands and the genuine
+seed query at the high half of the column key.
+
+ReaderInstalledRead2752 transfers the seed and genuine nonseed words
+to a destination agreeing on the nonfree portion of D.
+
+ReaderInstalledZeros2752 constructs compute on the deep subtable and
+recovers both actual operands for the packet family at a place.
+
+ReaderInstalledMessage2752 transports the grant predicate to the
+destination by identifying every issued digest answer.
+
+ReaderInstalledQuarter2752 supplies the old QuarterGate on a usable
+draw including the suffix, event, layout, both zeros and hidden field.
+
+## RunGrid and the two writer consumers
+
+For B : Draw Ω Empty V N D, baseOf : Ω × Half × Half → C,
+table and trial on the same product and secret : C → SecretKey, set
+
+    Traced B trial := ∀ y (u : B.usable y.1), ∃ d S h,
+      Attached d S h (key y.2.1 y.2.2) (B.gate ⟨y.1,u⟩ y.2.1 y.2.2) ∧
+      (trial y).P = d.point.
+
+This follows from attachedExpanded and the digest-point identification
+for the member at the inverse link. Assume deep and message coverage,
+the RunGrid hash and grid clauses, secret (baseOf y) = (trial y).sk,
+and every time is an event on unusable rows. Then construct
+
+    ∀ z p (a : VisitWitness (trial z) D C p),
+      AtSource baseOf table (compute secret) trial z a → QuarterGate a V.
+
+Take an old y and j supplied by AtSource. If y is unusable then
+a.clear excludes the mandatory event at a.stop < a.old.N. Thus
+apply grid and Traced on y, rewrite the trial to a.old and apply
+quarterGate using the hash equality on y, its secret obtained from
+OnDraw.seed and the given old pair equality. Classical choice out of
+Nonempty supplies the record without eliminating a proposition into
+data. No identification of the source with the target is used.
+
+For R9a let PanelAt w b es m rel be the existential in trialWriterB.
+Given this predicate at every signing node in InputsB, introduce the
+node, select its witnesses and apply preparedB. Thus the consumer
+
+    theorem splitInstalled (w : Trial K) (b : PanelData w)
+        (input : ∀ i < w.N, w.Clear → w.Agree i →
+          ∀ m k es rel, Run w.p w.tree w.x i = ((Raw.sign m k,es),rel) →
+            PanelAt w b es m rel) :
+        SignSplitKG programs w.sk w.h w.p w.tree w.x (fun _ => 1) w.Keep w.E
+          (ILaunch programs w.sk w.h w.p w.tree w.x w.N w.E w.Active w.Fits) False w.N
+
+uses splitB with physicalBootGoal. Separately trialInputsB has the
+signature of trialInputs with Prepared replaced by PanelAt. Apply
+trialInputsFromWriter with trialWriterB on the prior node. In
+particular its panel argument does not require Clear.
+
+ReaderInstalledTrace2752 projects the full installed source to
+RunGrid.gate through tracedExpanded and runGate.
+
+ReaderInstalledSplit2752 uses a single PanelAt predicate for
+splitInstalled and trialInputsB with their respective time ranges.
+
+## One retained output suffices for every reached offer
+
+The banked field service appears to need an independent physical visit
+for every paid record and path. It suffices to give one visit at the
+actual successful retained output. For fixed w and m let
+
+    issuedKey w m z :=
+      let r := Signer.IssueWire.wire.salt z
+      (r, (w.h (Issued.SplitSalt.ask m r)).toFin)
+
+and define OutputRows w rows m by
+
+    ∀ z, evalWithAnswerFn w.h (programs .sign (w.sk,m)) = some z →
+      w.kept (w.place m z) →
+      ∀ T, Arrived (tailEntry w.sk m) w.h T → Issued.Halt im T →
+        readOutput sub.sizes sub.layout .sign T = z →
+          Visit rows (issuedKey w m z) T.
+
+This is the retained physical visit of R9aFields2752. Its hypotheses
+only concern a successful kept call and its actual terminal state.
+The panel table is fixed before the call. Its payload does not read
+the run witness. Use the following implication with the installed
+scan plan d.plan.
+
+    theorem fieldsOfOutput (w : Trial K) (b : PanelData w)
+        (es : History size) (m : Message) (rel : K × Coord → Bool)
+        (rows : TicketRow.Table) (base : Panel size K)
+        (panel : b.panel = TicketRow.panel rows base)
+        {pair tree} (d : w.InstalledAt b m pair tree)
+        (visits : OutputRows w rows m) {z : Signature size}
+        (out : evalWithAnswerFn w.h (programs .sign (w.sk,m)) = some z)
+        (kept : w.kept (w.place m z)) :
+        w.FieldsAtReturn b es m rel d.plan
+
+Apply from_result physicalBootGoal to get the actual halted state T
+with returned bytes z and take its one visit. For an arbitrary x in
+FieldsAtReturn use x.scan.live to get x.i < 2^25. The hypothesis
+Arrived at the offer and from_offer on this same T identify the
+salt of z with b.d.line (b.r m) x.i. Consequently the second
+component of the key is d.plan.scan.answer x.i by PanelData.frame
+and the definition of planOfRetained. The payload on this argument
+is returned T by Visit.result. Apply fields_iff on the same T to
+handle every attached path. No comparison of two paid runs or
+induction over failed offers is needed here.
+
+At each active sign take the successful kept z supplied by activity.
+Thus PanelAt follows from the installed scan and OutputRows at that
+message. For the clear-trial split use signSplitKG_launch with
+w.fits and a last-writer proof obtained by sign_step and replyB
+on this single active node. Requiring visits at inactive or failing
+signs would be unnecessary. For the prior-sign consumer use
+trialWriterB directly with the same panel proof.
+
+ReaderInstalledOutput2752 derives the full returned-offer field
+predicate from the retained visit on the actual successfully issued key.
+
+ReaderInstalledActive2752 supplies panelOfActive, priorOfRows and
+splitOfRows, with visits demanded only at successful active signs.
+
+## Resolve the signing payload, salt starts and scan cells
+
+Replace the free signing payload by one computed from a fixed game g,
+a top mark μ, retained places A, ticket rows r, a full salt word per
+message s, and ordinary background h. For each salt-message pair
+(u,m) let y = h (msg u m) and define
+
+    digest μ A h (u,m) :=
+      (pick μ y).bind fun p => if held A p then some y.toFin else none
+
+and starts s m := SaltWire.start (s m). The signing function ignores
+the history and returns the packed row at the opening of m in
+config g, starts s and this digest table, or none on an absent
+opening or absent row. Use this as the payload field of the Menu.
+The argument of the ticket lookup retains the salt and answer, so
+one panel serves all signatures.
+
+First establish the exact wire identities for the actual sign entry.
+
+    theorem saltWire (sk : SecretKey) (m : Message) :
+        let q := SaltWire.seed (tailEntry sk m)
+        Salt q ∧ Gen sk q ∧ saltPayload q = m
+
+Use StartupGuard.initial_inputs to identify the low two key words
+and all four message words. block_toNat gives the sum
+2 + 2^64 (sk mod 2^128) + 2^192 m. The two short words and tag fit
+below bit 192. This gives the salt form, Gen by candA and the message
+by division and reduction modulo 2^256. Apply installed_salt followed
+by fullGate_genuine. If these sign-entry packets lie in D, Keeps
+transfers the same equality to the trial hash, proving
+
+    ∀ m, starts s m = baseOf (tailEntry w.sk m) w.h.
+
+For an OnDraw trial whose common layer has this signing function,
+its service sign projection at any view is definitionally the
+payload of TicketRow.panel rows base applied to the opening.
+This and the starts equality build PanelData w, with room 2^25
+by the length 2^26 of config and line by congruence under addition.
+
+For the resulting panel b, set μ = mark pair, A = w.kept. Then
+
+    ∀ i < 2^25, b.H (b.d.line (b.r m) i,m) =
+      (pick (mark pair) (answer (tailEntry w.sk m) w.h i)).bind fun p =>
+        if held w.kept p then some (answer (tailEntry w.sk m) w.h i).toFin else none.
+
+Indeed the ordinary answer at that message packet equals the
+destination answer by message_eq. PanelData.frame turns the latter
+into the actual indexed lookup. Substitute it in both positions
+of digest. Thus InstalledAt requires only height, token, top, boot
+and a successful visit witness for each kept place, with no line,
+cell, word or panel sign equalities left to the caller.
+
+ReaderInstalledSalt2752 identifies the low-half salt query and
+recovers its decoded message and installed start on the full gate.
+
+ReaderInstalledPanel2752 builds the ticket-only signing menu, panel,
+all scan-cell equalities and the resulting InstalledAt instance.
+
+## Expanded signing row and boot
+
+An actual signed row consists of a Signing, a Menu before replacing
+the payload, a seed array and a tree. Set its point to point2752.
+Use Signing.menu on the extension of the ordinary words at the
+member and use the salt array from that very Signing. On the
+expanded source, at the inverse-link member t.1, attachedExpanded
+is the row field of Signing.Match. The salt field is saltFull
+applied to the same ordinary record, raw table and swapped
+auxiliary cells in the definition of Template.expanded. Hence
+
+    OnDraw w B ω i j → (∀ m, saltQuery (key i j) m ∈ D) →
+      (∀ u m, msg u m ∈ D) → w.kept = row.menu.active →
+      row.signing.Match row.menu h w B ω i j row.seed
+
+where h is the ordinary extension there. Taking w.P = point2752
+also discharges the point identification of Traced.
+
+Given x : r.Match d h w B ω i j S and w.P = point2752 define
+
+    Evidence r w m :=
+      (∀ p, w.kept p → ∃ t, Witness w.sk m (mark r.pair) w.h p t) ∧
+      OutputRows w r.rows m.
+
+If evalWithAnswerFn w.h (root scanFull w.sk) = some r.pair,
+topAgreement applied at any m gives a TopAgreement whose returned
+lemma supplies the boot tree. There is no need to assume a boot
+trace in addition to this top equality. The height and token are
+197 and 75723 by the point identity. Use Match.install and the first
+component of Evidence, then pair this with its second component to
+obtain ActiveRows at the node. Thus with an Evidence supplier at the
+actual node we obtain
+
+    w.Agree i → w.Active i → IsSign w.p w.tree w.x i → w.Agree (i+1)
+
+by priorOfRows, and the same suppliers at the active clear nodes
+give SignSplitKG by splitOfRows. Both applications use reflexivity
+for the ticket panel.
+
+ReaderInstalledEvidence2752 supplies Match.prior and Match.split,
+obtaining the boot from topAgreement without an extra tree witness.
+
+ReaderInstalledExpanded2752 supplies SignedRow.trace for runGate
+and SignedRow.signingMatch for the two banked consumers at the
+same member of the expanded source.
+
+## Actual trials on the expanded draw
+
+Fix adversary a and cap Q. For any coins c and public key k define
+
+    treeAt a Q c k := ReaderService.pad starQuery 3115008
+      (compile programs (underCap a (Q-2)) c k).
+
+Take trialSites a Q to be the union of the honest footprints over
+all secret keys and messages and the rawScope sets of treeAt over
+all secret keys, public keys and indices in (coinSample a).I. This
+is finite even though Coins is a function space. Call the first
+union honestQueries. Include trialSites in extra before forming
+scope a extra. Then
+
+    theorem honest_mem (sk : SecretKey) (m : Message) (h : Hash)
+        (q : Query) (hit : q ∈ queryList h (sub.honest sk m)) :
+        q ∈ trialSites a Q
+    theorem tree_mem (sk : SecretKey) (c : (coinSample a).I) (k : PublicKey) :
+        rawScope sk (treeAt a Q ((coinSample a).out c) k) ⊆ trialSites a Q
+
+by calls_subset_footprint (calls and queryList use the same fold)
+and injection into the unions.
+
+For B : Draw Ω Empty V (Q-6) D with trialSites a Q ⊆ D take the
+trial at z = (o,i,j) with sk = key i j, h = extend D ∅ (B.lastTable o i j),
+D, c = B.coins o, adv = a, cap Q and P = point2752. On a usable o
+take the actual gridServiceP, B.labels and gridIEP and set kept to
+the active predicate at the inverse-link member. Off the usable
+set take the constant zero service, the unique labels, True for E
+and False for kept. Give the public key by a function on all copies.
+The application uses the common prepared key on usable rows and
+allows a separate fallback on other copies. For this trial construction
+
+    theorem onDraw (u : B.usable z.1)
+        (same : treeAt a Q (B.coins z.1) (pk z) = B.tree ⟨z.1,u⟩)
+        (coin : ∃ c, B.coins z.1 = (coinSample a).out c) :
+        OnDraw (trial z) B ⟨z.1,u⟩ z.2.1 z.2.2
+
+by reducing the usable branches and tree_mem. The height and token
+fields and equality of P on any two copies are reflexive. The hash
+identification with a physical destination follows by rewriting a
+table equality. Two trials with equal secrets, coins and public keys
+have equal secrets, trees and lengths by congruence.
+
+To realize same, build SignedRow.tree at member u with the actual
+coinAt T a D R u.val and public key packetKey h pair, where h is
+the ordinary extension at u and pair is the signing row's top pair.
+The inverse link extracts the member without modifying the coin
+index. Thus the coins equality reduces to reflexivity and the
+outer usable key is that same packetKey. Use the active predicate
+of that member. This supplies OnDraw and kept for signingMatch.
+
+Caution about the older RunGrid.common premise. The base of the
+physical PM law retaining just raw, secret and player coins need
+not determine the public key. For example fix the two top nodes
+and change the root merge answer on an otherwise identical table.
+A player branching on the changed public key bit can issue different
+first queries. This address is outside the quarter tuple. Thus the
+erased-table equality supplied at an actual paired visit is relevant
+to a common-tree proof. The unconditional claim for base alone
+does not follow from the nonce projection law.
+
+ReaderInstalledSites2752 and ReaderInstalledTrial2752 supply the
+finite trial requests, total trial family, OnDraw, point and kept
+identities, unusable event and tree congruence.
