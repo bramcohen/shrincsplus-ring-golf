@@ -860,3 +860,12 @@ Otherwise it stops at a callback. Every resumption has the
 same lengths, frame readback, remaining chain and account.
 The identical cycle argument applies to a resumed chain,
 with its larger entry allowance.
+
+The initial leaf gives the entry invariant with at most
+2C blocks and ordinary balance at most work−200000. Substituting
+the three setup sizes verifies 40+setupCost ≤ 200000. The
+offer loop's padding count is the natural value of the
+preserved padding word. Thus the segment and initial entry
+instantiate OrientedSearch and OrientedAfter, and the
+existing oriented supply theorem applies uniformly to the
+three layers.
