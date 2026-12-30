@@ -901,3 +901,39 @@ step. Apply allSched_tp and the definition of kth. For two rows
 with the same base the secret is the same, so chainPacket agrees
 on every query. Applying the fixed decoder and the common release
 function proves UpperMatch before compilation.
+
+### Transport of a pre-column upper packet
+
+The preceding locality calculation at the trial hash alone does
+not justify computing a pre-column family there. The family must
+be fixed before the column exists. Use a reference secret (zero
+in ReaderMeasureFamilies) and fix the unclassified responses by
+the base, e.g. the normalized indexed coefficient installation.
+For a hash x form mix b x, taking x on every classified query
+and the common reference answers on unclassified queries.
+
+The input invariant on the pre-column menu is that on classified
+q its packet is UpperWalk.packet at the reference key and mix b h
+where h is the ordinary table. Operand and release are functions
+of the base. No agreement on the remaining menu fields is needed.
+
+Let L be queryList of allTrees on mix b h. On any classified q
+in L with cls q = some k, filter L by successful classification
+and locate q at some index j of the filtered list. By ordered_get
+and good_all the class at this position is j, hence j=k. Thus
+allSched_tp returns q at k. The input invariant implies q is its
+own chainPacket, so U.Presc holds. This query belongs to D by
+the bank bound. Applying upperRead to the attached gate and
+Keeps gives H q = h q at the final hash. On unclassified queries
+both mixed tables use the same reference answers. Induct on the
+program using only agreement on L, first identifying the head
+and then following the same branch. This identifies the mixed
+query lists and therefore every selected chainPacket.
+
+Finally for two usable trials with the same base and off-place
+hashes, mix b H and mix b H' agree on all cells. On classified
+queries this follows from common support and hG, on unclassified
+queries it is by construction. Compose the two transports. This
+gives UpperMatch with no condition on off-trace chain answers
+of the ordinary tables. It does not select a middle menu or
+infer the input invariant from unrestricted rows.
