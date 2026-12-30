@@ -116,3 +116,31 @@ range transfer. The path argument is the common Opp vector.
 
 ReaderFieldsSources2752 proves collect_eq by distinguishing the two
 records, winning range, nonce ranges and saved triples.
+
+## Binding the returned buffer
+
+For a terminal state T define returned T = some (readOutput sub.sizes
+sub.layout .sign T). Suppose T and the selected post-callback state i
+are both Arrived from the same entry with the same hash and T is halted.
+ReaderWriterReceipt2752.from_offer yields a path p with Tail and the
+equality of the read buffer to pack (r.offer.ok.head.attach p).
+Rewrite p by r.unique. By numeric applied to collect_eq obtain v with
+render = some (pack v) and Fields v r.wire. Apply same_bytes to the
+latter and compose the two byte equalities. This proves render =
+returned T, with no assumption on payload. For every other Tail q,
+r.unique q rewrites q to the same vector. This proves the requested
+existential for returned T and, by substitution, for any call reducing
+to render. The substitution requires a rule for that call.
+
+Even without Retained the buffer version holds for every Offer. Two
+Tails agree pointwise by transitivity through the same pathField and
+Fin.ext. By function extensionality they are equal. Therefore from_offer
+gives the byte equality for every Tail, and the attached signature itself
+witnesses Fields by reflexivity. This isolates the exact service obligation
+in Trial.Offered. Replace its inner conclusion by the equality of the
+actual panel call with returned T (keeping the same arrival and offer).
+In one direction use this buffer argument. In reverse choose the path
+from from_offer, specialize the original conclusion there, and apply
+same_bytes. This equivalence only applies at retained offers. Defining
+the panel globally by arbitrary private final states would require a
+proof of independence of the chosen run at equal panel arguments.
