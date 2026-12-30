@@ -226,6 +226,16 @@ def verify_r1_packets_and_draw_split():
 # 3. R2 Exact Slot Counts, Repeat Pairs, Root-Child Bucket Overflow & Rates.loss l Margins
 # ---------------------------------------------------------------------------
 
+def strict_exponent(x: Fraction) -> int:
+    """Return the least integer e with x < 2**e, including exact powers of two."""
+    assert x > 0
+    e = x.numerator.bit_length() - x.denominator.bit_length()
+    if x >= Fraction(2) ** e:
+        e += 1
+    assert Fraction(2) ** (e - 1) <= x < Fraction(2) ** e
+    return e
+
+
 def pow_up_rational(x: Fraction, exp: int, prec_bits: int = 192) -> Fraction:
     """Upward-rounded binary powering to multiples of 2^(-prec_bits), matching PhysPrefix.powUp."""
     scale = 1 << prec_bits
@@ -373,7 +383,7 @@ def verify_r2_rates_and_margins():
         assert total_short_pr <= total_short_pr_new < rates_loss[ell]
         slack = rates_loss[ell] - total_short_pr
         print(f"  ell={ell} (HT{ell-1}): T_slots(old/new)={ts_o}/{ts_n} | repPairs(old/new)={rp_o}/{rp_n} (<2^28) | "
-              f"delta_old<2^{d_old.numerator.bit_length()-d_old.denominator.bit_length()} | slack_below_Rates.loss={float(slack):.3e}")
+              f"delta_old<2^{strict_exponent(d_old)} | delta_new<2^{strict_exponent(d_new)} | slack_below_Rates.loss={float(slack):.3e}")
 
     print("=== R2 Owner Rows (ell=0, widths n=16, 32, 64) ===")
     expected_owner_units = {16: 39, 32: 17, 64: 27}
@@ -401,7 +411,7 @@ def verify_r2_rates_and_margins():
         assert total_short_pr <= total_short_pr_new < rates_loss[0]
         slack = rates_loss[0] - total_short_pr
         print(f"  n={n_ow:2d}: T_slots(old/new)={ts_o}/{ts_n} | repPairs(old/new)={rp_o}/{rp_n} (<2^28) | "
-              f"delta_old<2^{d_old.numerator.bit_length()-d_old.denominator.bit_length()} | slack_below_Rates.loss={float(slack):.3e}")
+              f"delta_old<2^{strict_exponent(d_old)} | delta_new<2^{strict_exponent(d_new)} | slack_below_Rates.loss={float(slack):.3e}")
 
 
 # ---------------------------------------------------------------------------
@@ -436,7 +446,7 @@ def sim_capped_log_root(raw_L0: list, raw_L1: list, raw_R0: list, raw_R1: list,
                         old_c1: int, new_c1: int, m0: int,
                         u0_old: int, u0_new: int, bucket_cap: int):
     """Simulates a 2-level SignLogCode2752 tree with:
-       - enlarged capacities (new_c2 > old_c2, new_c1 > old_c1, u0_new > u0_old),
+       - installed capacities at least as large as the reference capacities,
        - `Full -> Miss` at nonroot frames,
        - deeper `x26` twin veto,
        - root-child per-residue linked bucket chains (`0x3be8/0x3c18/0x3c54`) with `bucket_cap`
@@ -570,7 +580,22 @@ def sim_capped_log_root(raw_L0: list, raw_L1: list, raw_R0: list, raw_R1: list,
 
 
 def verify_prefix_simulation():
-    # Deterministic PRNG sweep over 2,000 synthetic trees with old_c < new_c and small bucket cap
+    # Force the very last match in both squares. Every nonroot frame
+    # can end full without a single demand at an out-of-range index.
+    assert not sim_capped_log_root(
+        *(list(range(16)) for _ in range(4)),
+        old_c2=16, new_c2=16, m1=1,
+        old_c1=256, new_c1=256, m0=1,
+        u0_old=256**2, u0_new=256**2, bucket_cap=256,
+    )
+    # With 257 distinct records of the same tag the static check must fail.
+    assert sim_capped_log_root(
+        *(list(range(17)) for _ in range(4)),
+        old_c2=17, new_c2=17, m1=1,
+        old_c1=257, new_c1=257, m0=1,
+        u0_old=257**2, u0_new=257**2, bucket_cap=256,
+    )
+    # Deterministic PRNG sweep over 2,500 synthetic trees with both equal and enlarged capacities and small bucket cap
     state = 0x123456789ABCDEF1
     def next_u32():
         nonlocal state
@@ -591,6 +616,12 @@ def verify_prefix_simulation():
             old_c1=5, new_c1=8, m0=3,
             u0_old=4, u0_new=7, bucket_cap=3,
         )
+        same_width = sim_capped_log_root(
+            *arrs, old_c2=5, new_c2=5, m1=2,
+            old_c1=5, new_c1=5, m0=3,
+            u0_old=4, u0_new=4, bucket_cap=3,
+        )
+        assert same_width == sh
         if sh:
             short_tested += 1
         else:

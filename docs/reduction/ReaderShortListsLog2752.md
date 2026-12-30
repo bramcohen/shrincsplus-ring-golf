@@ -48,24 +48,19 @@ new `CapsHT` or `Shortage` tables** while keeping `R3` (`issue`) true on the
    `9270/...` at HT1, `10988/...` at HT2), **adjoining the root-child 256-bucket
    overflow event** (`> 256` entries in one residue bucket among those
    $\text{oldCap}_1(\ell) \in \{9667, 10611, 9270, 10988\}$ root-child entries).
-   Whenever `¬ short nd`, the lazy alternating demand loop of `SignerLog`
-   (including `SignLogCode2752`'s bucket-chain partner scan at `0x3c18` and
-   bucket append at `0x3c54`) reaches offer `(data ℓ).offers` **before ever
-   requesting index $\text{oldCap}(d)$ at any depth $d$** (since
-   $\text{oldCap}(d) \le \text{newCap}(d)$ everywhere), never triggers
-   `Full -> Miss`, bucket overflow, or `x26` twin veto, and emits the exact same
-   `(data ℓ).offers` ordered root pairs!
+   On `¬ short nd`, every demand through the old offer prefix uses
+   an index below the old capacity. The actual traversal agrees
+   with this prefix until the judge stops or the prefix ends.
 2. **Exact slack inside `Rates.loss ℓ` (Theorem 3.4):** At $\ell \in \{2, 3\}$
-   (`HT1`, `HT2`), the root-child bucket overflow probabilities are $< 2^{-80}$
-   and $< 2^{-75}$, which exceed `JoinTails.Cover.other_le` ($2^{-86}$) if routed
-   through `Cover.other`, **but are $> 2^{22}\times$ smaller than the spare
-   headroom inside `JoinTails.any_short_le`**
-   ($2^{-38} - 255 \cdot 1023 / 2^{56} = 1279 / 2^{56} > 2^{-48}$ at `HT1`;
+   (`HT1`, `HT2`), the moment bounds for root-child overflow are
+   below $2^{-79}$ and $2^{-74}$ respectively. Charge them to
+   the spare numerator of `JoinTails.any_short_le`
+   ($2^{-38} - 255 \cdot 1023 / 2^{56} = 1279 / 2^{56} > 2^{-48}$ at `HT1`,
    $2^{-44} - 255 \cdot 1023 / 2^{62} = 1279 / 2^{62} > 2^{-54}$ at `HT2`).
    Applying `JoinTails.any_short_le` and `Uniform2754.Shortage` directly discharges
    `loss` on all four layers by `linarith` / `norm_num` with zero new certificates.
 
-All numbers, packet bijections, and prefix simulations are verified by
+The arithmetic checks, packet examples and finite prefix simulations are in
 [ReaderRowsShortLog2752.py](scripts/ReaderRowsShortLog2752.py).
 
 ---
@@ -258,38 +253,67 @@ the root-child 256-bucket check adjoined for `SignLogCode2752`):
 
 ### Theorem 2.2 (Old-width prefix equivalence on `SignerLog`)
 
-Suppose `¬ short nd`. Compare the static list `pairs nd h` above with the dynamic
-demand-driven execution of `SignerLog` (`SignLogCode2752` with enlarged caps
-`12250/2640/1250`, `11800/2540`, offer caps `1,150,000 / 1,100,000`, `Full -> Miss`,
-and root-child bucket index `0x3be8/0x3c18/0x3c54`, or `SignLogImage2752` with
-linear partner scan) through its first $u_0 = (\text{data }\ell).\text{offers}$
-root offers:
+Suppose `¬ short nd`. On the 80-word capped image, the first
+$u_0 = (\text{data }\ell).\text{offers}$ candidate pairs of the
+traversal with continuing callbacks are exactly `pairs nd h`.
+A real execution can select or reach the refusal limit earlier.
+Its offers agree up to and including that stopping offer. This
+statement concerns pair order and supply. It does not assume
+that a successful call runs to its offer cap.
 
-1. Because `rootPairs` (built from $L_1, R_1$ of length $c_1 = \text{oldCap}_1(\ell)$)
-   already has length $\ge u_0$, the root reaches offer $u_0$ at a half-step
-   $\text{STEP} = 2j + b < 2 c_1$, so neither root child is ever asked for more
-   than $c_1 \le \text{newCap}_1(\ell)$ entries.
-2. Inductively down the heap, because every internal node $k$ produces at least
-   $\text{oldCap}(k)$ distinct entries within $2 \cdot \text{oldCap}(\text{child}(k))$
-   half-steps, no node $k$ is ever asked for entry $\text{oldCap}(k) \le \text{newCap}(k)$,
-   so `END < LIMIT` holds at every non-root frame (`Full` is never entered), and
-   every generated list is a prefix of the `Nodup` list of §2.2 (`x26` stays `0`,
-   and no root-child twin ever occurs).
-3. At each of the two root children (`LEFT` and `LEFT + 64`), `Init` (`0x3be8`)
-   clears a fixed **128-word (512-byte) head-pointer table** at
-   `[LIMIT(frame), LIMIT(frame) + 512)` (`0x11c300 / 0x1eb9c0` in `HT0`,
-   `0x1086c0 / 0x1ab5f0` in `HT1`, `0x115d80 / 0x1d6fe0` in `HT2`, and
-   `0x163b40 / 0x23b090` in `Owner 16/32/64`), of which `Scan` (`0x3c18`) and
-   `Append` (`0x3c54`) index the first
-   **$m_0(\ell) = (\text{data }\ell).\text{modulus} \in \{128, 124, 78, 90\}$
-   active residue buckets** via `LIMIT(frame) + 4 · label` for
-   $\text{label} = (\text{val} \bmod 2^{120}) \bmod m_0(\ell) < m_0(\ell) \le 128$
-   (slots $m_0(\ell) \dots 127$ remain unused at `0` when $m_0(\ell) < 128$).
-   Because at most $c_1$ entries are inserted, step 3 guarantees that every
-   active bucket $r < m_0(\ell)$ holds at most `256` entries (`x17` in `0x3c54`
-   never decrements to `0`), and each bucket chain holds the exact subsequence
-   of prior entries of residue $r$ in emission order, so `Scan` at `0x3c18`
-   yields the exact same ordered pairs as `disc` on $L_1, R_1$. $\square$
+Use the old reference lists at every site, with installed addresses
+computed at the new widths. The changed widths and the indexed
+scan are detailed in [ReaderIssueBuckets §§1,3](ReaderIssueBuckets2752.md).
+Prove the following stronger induction on subtree height. After
+any $r$ completed requests at a nonroot node, $0 ≤ r ≤ u$ for its
+old capacity $u$, the committed prefix is exactly the first $r$
+reference entries. Its suspended state points to the next
+unconsumed comparison. If $r<u$, one further demand returns entry
+$r$ (zero-based) and restores this assertion with $r+1$.
+
+* A demand starts with `END = START + 32r`, hence `END < LIMIT`
+  since $r<u≤u_{new}$. A save may end at equality when the two
+  capacities coincide. There is no demand from the parent for
+  index $u$. The strict inequality is needed only at the demand
+  test. It need not hold in every suspended frame.
+* Tips use the same nonce and source words. At a double tip use
+  the same first answer in the second packet. For owner tips
+  retain the menu invariant of ReaderIssueBuckets §3. A cache hit
+  reads the result already computed for that exact slot. A cold
+  slot is marked live after its operands, links and result have
+  been installed. This preserves earlier menu witnesses.
+* At a join let the old child capacity be $m$. Just before a new
+  half-step $2j+b$ the child lengths are $(j,j)$ for $b=0$ and
+  $(j+1,j)$ for $b=1$. Ask the indicated child for entry $j$.
+  Scan the frozen opposite prefix of length $j+b$ in order,
+  keeping left and right orientation. At each match advance the
+  cursor **before** yielding. On resumption continue that suffix
+  with the same supplier, without a second child demand. Only
+  exhaustion advances the half-step. This is exactly the
+  enumeration in `disc`. Since the old square has at least $u$
+  matches, the next match for $r<u$ occurs at a half-step
+  strictly below $2m$. Thus every new child request has $j<m$
+  and the height hypothesis applies, including during a run of
+  empty scans. The unchanged packet fields and reply give the
+  next reference value. Nodup excludes the deeper twin flag and
+  any root-child twin.
+* At the root use the same argument with $m=c_1$ and $u=u_0$.
+  Maintain one null-terminated chain per tag, initially empty,
+  containing exactly the increasing subsequence of committed
+  slots with that tag. Appending a reference entry encounters
+  at most 255 previous members, since its own occurrence is in
+  the tested list of at most 256 for that tag. Thus the 256th
+  unequal comparison cannot occur. Splice at the null tail.
+  While scanning, save the consumed entry's link address before
+  calling the judge. On continuation the preserved opposite
+  chain gives exactly the next member, even when that pointer
+  is null. This enumerates the same matches as the linear
+  comparison, in the same order.
+
+In particular the last required root match occurs before half-step
+$2c_1$. Larger physical capacities and extra offer credit cannot
+interleave another pair into this prefix. The assertion stops
+there, with no restriction on what an extended traversal does next.
 
 ---
 
@@ -324,6 +348,52 @@ independent of the draw factor `Fin (2^256)`) and coupling through the first sto
 gives
 
 $$\text{pr}\big(\text{fun } v : R.J\;a \to \text{Ans} \Rightarrow \text{short } (\text{sp.equiv } v).1\big) = \text{pr}_{\omega \in \text{Fin } T_{\text{slot}} \to \text{Ans}}\big(\text{short}_{\text{slot}}(\omega)\big).$$
+
+**Transfer through the stop.** Fix the row input before drawing
+the nondraw table. Reserve the entire slot array in advance,
+including unused slots. Use the deterministic construction of
+§2 for this comparison, not the order of the signer's lazy
+requests. Stop both evaluations at the same first failed test or
+completion. For a feasible terminal transcript with $r$ replies,
+recompute its addresses in order. Before reply $t$, earlier replies
+determine the next site, its matching pair, its packet and whether
+a stop occurred. The packet separation above applies also to
+the call whose reply causes a repeat. No freshness is required
+*after* a repeat. In particular a shortage can stop the construction
+before some sites have issued a single query.
+
+The tables giving this transcript are exactly those fixing the
+$r$ recomputed distinct coordinates to the listed replies. One
+inclusion is by reading the table. For the converse, induct on
+the replies, including each deterministic test between calls and
+the terminal test. The same characterization holds using the
+corresponding $r$ reserved coordinates on the slot array. Each
+cylinder therefore has probability $2^{-256r}$ on its own space.
+Different terminal transcripts are disjoint, even at different
+lengths, because the stop decision is deterministic. Summation
+gives equality of stopped laws, including the cause of the first
+failure. This is [LocalRows §3.1](Uniform2754WorkerThreeLocalRows.md)
+applied to the added test.
+
+If overflow is the first failed test, its 257 witnesses belong to
+the corresponding side's fixed prospective slots. Every such slot
+has the same low 120 bits as its retained join value. Completing
+the slot array arbitrarily preserves these witnesses. Hence the
+probability of this first failure is bounded by the *unconditional*
+probability of `E_ovf` in Lemma 3.2. Earlier shortages and repeats
+are covered separately. In Lean the one-sided route is
+`pr_coupled_le` in SignLogCapSlotCouple2752 with `ovf_transfer`
+in SignLogCapNondraw2752 at the corresponding model and widths.
+Its hypothesis includes Good. Use this implication on the good
+branch and charge its complement separately.
+
+Only the prospective indicators at fixed distinct slots for one
+side and residue are independent Bernoulli variables. Conditional
+on any feasible prefix before a fresh request the next reply is
+uniform, by the same cylinder ratio. Conditioning on *later*
+survival or on Nodup of the completed list need not preserve
+independence. The moment calculation below does neither. No
+independence between different residues is used.
 
 ### Lemma 3.2 (Four unconditioned events on `Fin T_slot → Ans`)
 
@@ -408,10 +478,14 @@ $\text{newCap}_1(\ell)$):
 
 | Layer `ℓ` | Tree | `m_0` | `oldCap_1` (`newCap_1`) | `δ_old(ℓ)` | `δ_new(ℓ)` | `deltaCap ℓ` ceiling |
 |---:|---|---:|---:|---|---|---|
-| `0` | Owner 16/32/64 | `128` | `9667` (`12250`) | `< 2^-141` | `< 2^-111` | `1 / 2^111` |
-| `1` | HT0 | `124` | `10611` (`11800`) | `< 2^-127` | `< 2^-112` | `1 / 2^112` |
-| `2` | HT1 | `78` | `9270` (`9270`) | `< 2^-80` | `< 2^-80` | `1 / 2^79` |
-| `3` | HT2 | `90` | `10988` (`10988`) | `< 2^-75` | `< 2^-75` | `1 / 2^74` |
+| `0` | Owner 16/32/64 | `128` | `9667` (`12250`) | `< 2^-140` | `< 2^-111` | `1 / 2^111` |
+| `1` | HT0 | `124` | `10611` (`11800`) | `< 2^-126` | `< 2^-112` | `1 / 2^112` |
+| `2` | HT1 | `78` | `9270` (`9270`) | `< 2^-79` | `< 2^-79` | `1 / 2^79` |
+| `3` | HT2 | `90` | `10988` (`10988`) | `< 2^-74` | `< 2^-74` | `1 / 2^74` |
+
+The displayed strict upper powers use exact rational comparison.
+The difference of numerator and denominator bit lengths alone
+can underestimate the required exponent by one.
 
 ### Theorem 3.4 (`loss` fits unmodified `Rates.loss ℓ` with zero new certificates)
 
