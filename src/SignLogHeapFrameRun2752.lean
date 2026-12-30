@@ -12,16 +12,6 @@ set_option maxHeartbeats 1800000
 variable {l : Layer} {I : Inputs} {H : Heap} {s : MachineState} {h : Hash}
   {Offer : Heap → MachineState → Prop} {Inv : Heap → Ledger → Prop} {L : Ledger}
 
-def FrameDet (l : Layer) (I : Inputs) (h : Hash) (Offer : Heap → MachineState → Prop)
-    (Inv : Heap → Ledger → Prop) (c : Config) (s : MachineState) : Prop :=
-  let u := succ l I h c
-  lex3 (rank l) u c ∧
-    ∃ t k, RealS l I Offer Inv u t ∧
-      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
-      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k (queries l I h c) ∧
-      StepFrame h s t (queries l I h c) (u.L.steps - c.L.steps) ∧
-      k + c.L.steps ≤ u.L.steps
-
 def FrameRules (l : Layer) (I : Inputs) (h : Hash) (Offer : Heap → MachineState → Prop)
     (Inv : Heap → Ledger → Prop) : Prop :=
   ∀ c s, RealS l I Offer Inv c s → c.phase ≠ .stopped → FrameDet l I h Offer Inv c s
@@ -66,6 +56,48 @@ theorem search_frame_of_rules (B : Books l Inv) (rules : FrameRules l I h (RootH
   obtain ⟨o,iv⟩ := stopped_out dn r
   exact ⟨n,t,k,dn,mn,o,iv,p,tr,frame,b⟩
 
+theorem search_det_frame (B : Books l Inv) (h : Hash)
+    (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none) :
+    ∃ n t k, ((succ l I h)^[n] ⟨H,.seek,L⟩).phase = .stopped ∧
+      (∀ m < n, ((succ l I h)^[m] ⟨H,.seek,L⟩).phase ≠ .stopped) ∧
+      Outcome l I ((succ l I h)^[n] ⟨H,.seek,L⟩).H t ∧
+      Inv ((succ l I h)^[n] ⟨H,.seek,L⟩).H ((succ l I h)^[n] ⟨H,.seek,L⟩).L ∧
+      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k (trail l I h ⟨H,.seek,L⟩ n) ∧
+      StepFrame h s t (trail l I h ⟨H,.seek,L⟩ n)
+        (((succ l I h)^[n] ⟨H,.seek,L⟩).L.steps - L.steps) ∧
+      k + L.steps ≤ ((succ l I h)^[n] ⟨H,.seek,L⟩).L.steps :=
+  search_frame_of_rules B (step_frame B (fun _ _ x => x)) at0 inv sh
+
+theorem step_paid (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H t)
+    (c : Config) (s : MachineState) (r : RealS l I Offer Inv c s)
+    (nd : c.phase ≠ .stopped) :
+    ∃ t k d, RealS l I Offer Inv (succ l I h c) t ∧
+      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k (queries l I h c) ∧
+      StepFrame h s t (queries l I h c) d ∧
+      k + c.L.steps ≤ (succ l I h c).L.steps ∧ d + c.L.steps ≤ (succ l I h c).L.steps := by
+  obtain ⟨_,t,k,real,p,q,f,b⟩ := step_frame (h := h) B offer c s r nd
+  exact ⟨t,k,_,real,p,q,f,b,by omega⟩
+
+theorem search_det_paid (B : Books l Inv) (h : Hash)
+    (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none) :
+    ∃ n t k d, ((succ l I h)^[n] ⟨H,.seek,L⟩).phase = .stopped ∧
+      (∀ m < n, ((succ l I h)^[m] ⟨H,.seek,L⟩).phase ≠ .stopped) ∧
+      Outcome l I ((succ l I h)^[n] ⟨H,.seek,L⟩).H t ∧
+      Inv ((succ l I h)^[n] ⟨H,.seek,L⟩).H ((succ l I h)^[n] ⟨H,.seek,L⟩).L ∧
+      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k (trail l I h ⟨H,.seek,L⟩ n) ∧
+      StepFrame h s t (trail l I h ⟨H,.seek,L⟩ n)
+        d ∧
+      d + L.steps ≤ ((succ l I h)^[n] ⟨H,.seek,L⟩).L.steps ∧
+      k + L.steps ≤ ((succ l I h)^[n] ⟨H,.seek,L⟩).L.steps := by
+  obtain ⟨n,t,k,dn,mn,o,iv,p,tr,f,b⟩ := search_det_frame B h at0 inv sh
+  exact ⟨n,t,k,_,dn,mn,o,iv,p,tr,f,by omega,b⟩
+
+#print axioms step_paid
+#print axioms search_det_paid
+#print axioms search_det_frame
 #print axioms frame_prefix
 #print axioms search_frame_of_rules
 end Alias29.U2752.LogHeap.Logical.Traverse

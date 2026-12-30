@@ -86,8 +86,8 @@ theorem RowAt.tag_eq (a : RowAt l I H s c) {i : ℕ} (hi : i < H.rowEnd - c)
   rw [a.drawn_label,a.part_label hi] at e
   exact (ze32_inj e).symm
 
-theorem RowAt.run_det_head (a : RowAt l I H s c) :
-    ∃ t k, Plain l s t k ∧ HeadFrame s t ∧
+theorem RowAt.run_det_frame (a : RowAt l I H s c) :
+    ∃ t k, Plain l s t k ∧ Traverse.SearchKeep s t ∧
       ((AtSeek l I H.advanced t ∧ k = 4 * (H.rowEnd - c) + 18 ∧
           ∀ j < H.rowEnd - c, H.partTag (c + j) ≠ H.drawnTag) ∨
        ∃ i < H.rowEnd - c, (∀ j < i, H.partTag (c + j) ≠ H.drawnTag) ∧ H.partTag (c + i) = H.drawnTag ∧
@@ -111,7 +111,7 @@ theorem RowAt.run_det_head (a : RowAt l I H s c) :
       a.here.real.step _ hA.1 hA.2
     rw [← old,w32 (addr_span (l := l) hA.2).1 s 24,show alignToDword (24 : Word) = 24 by decide,
       show byteOffset (24 : Word) / 4 = 0 by decide]
-  refine ⟨t,k,pl,HeadFrame.row hA.2 keep,?_⟩
+  refine ⟨t,k,pl,Traverse.SearchKeep.row hA.2 keep,?_⟩
   rcases out with ⟨skip,tpc,st,hk⟩ | ⟨i,hi,skip,leq,tpc,st,x17,x18,hk⟩
   · left
     rw [sa] at st
@@ -193,6 +193,18 @@ theorem RowAt.run_det_head (a : RowAt l I H s c) :
         simp only [if_true]
         have : H.supplier = H.lc + 1 := by unfold Heap.supplier Heap.lc; omega
         rw [a.current,this]
+
+theorem RowAt.run_det_head (a : RowAt l I H s c) :
+    ∃ t k, Plain l s t k ∧ HeadFrame s t ∧
+      ((AtSeek l I H.advanced t ∧ k = 4 * (H.rowEnd - c) + 18 ∧
+          ∀ j < H.rowEnd - c, H.partTag (c + j) ≠ H.drawnTag) ∨
+       ∃ i < H.rowEnd - c, (∀ j < i, H.partTag (c + j) ≠ H.drawnTag) ∧ H.partTag (c + i) = H.drawnTag ∧
+         MatchAt l I (H.cursored ((recAddr l H.other (c + i + 1)).truncate 32)) t
+           (H.hitLeft (c + i)) (H.hitRight (c + i)) ∧ k = 4 * i + 22) := by
+  obtain ⟨t,k,pl,mem,out⟩ := a.run_det_frame
+  exact ⟨t,k,pl,mem.1,out⟩
+
+#print axioms RowAt.run_det_frame
 
 theorem RowAt.run_det (a : RowAt l I H s c) :
     ∃ t k, Plain l s t k ∧

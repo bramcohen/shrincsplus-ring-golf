@@ -1,3 +1,4 @@
+import VerificationFixedHash
 import SignLogTipSave2752
 import OwnerMatched2752
 
@@ -83,9 +84,21 @@ theorem pair_prep' (pc : s.pc = loc (seekPC l) (matched l)) (ready : PairReady s
     cases l <;> decide +kernel
   exact .step go op step (Walk.transfer l (head_old l) (head_new l) ok run le_rfl).2
 
-theorem pair_call' (h : Hash) (pc : s.pc = loc (seekPC l) (matched l)) (ready : PairReady s) :
+theorem fixed_tail {d b k c limit : Nat}
+    (start : FixedSegment image h (Eq u) s b d) (run : Steps image u k c t)
+    (le : d+c ≤ limit) : FixedSegment image h (Eq t) s b limit := by
+  have last : FixedSegment image h (Eq t) u 0 c := by
+    simpa only [Nat.add_zero] using
+      (FixedSegment.steps run (FixedSegment.next (h := h) (post := Eq t) rfl))
+  exact (start.bind (b' := 0) (o' := c) (final := Eq t) (fun _ e => e ▸ last)).weaken
+    (by omega) le
+
+#print axioms fixed_tail
+
+theorem pair_call_paid (h : Hash) (pc : s.pc = loc (seekPC l) (matched l)) (ready : PairReady s) :
     let u := writeHash (pairState s (codeBase l)) (h (request s))
-    Prefix image h (stop l) s u 14 ∧ TracePrefix h (stop l) s u 14 [request s] := by
+    Prefix image h (stop l) s u 14 ∧ TracePrefix h (stop l) s u 14 [request s] ∧
+      FixedSegment image h (Eq u) s (request s).blocks 13 := by
   have prep := (pair_prep' pc ready).sound h
   have call := ready.call_shared (Tip.site l).pair (pc.trans at_entry.symm)
   have op : fetch image (pairState s (codeBase l)) = some (.base .ECALL) := by
@@ -102,12 +115,27 @@ theorem pair_call' (h : Hash) (pc : s.pc = loc (seekPC l) (matched l)) (ready : 
   have trace := TracePrefix.hash (h := h) go op call.ports.mode call.valid
   have input : hashInput (pairState s (codeBase l)) = request s := call.input
   rw [input] at ask trace
-  exact ⟨prep.1.trans ask,prep.2.trans trace⟩
+  have test : Walk.test (headBlocks l) 13 s.pc := by rw [pc]; cases l <;> decide +kernel
+  have run := (Walk.transfer l (head_old l) (head_new l) test call.prep le_rfl).1
+  refine ⟨prep.1.trans ask,prep.2.trans trace,?_⟩
+  have paid := FixedSegment.steps run (FixedSegment.hash op call.ports.mode call.valid
+    (FixedSegment.next (h := h) (post := Eq _) rfl))
+  rw [input,Nat.add_zero,Nat.add_zero] at paid
+  exact paid
 
-theorem scan_new (oracle : Hash) (pc : s.pc = loc (seekPC l) (matched l+43))
+#print axioms pair_call_paid
+
+theorem pair_call' (h : Hash) (pc : s.pc = loc (seekPC l) (matched l)) (ready : PairReady s) :
+    let u := writeHash (pairState s (codeBase l)) (h (request s))
+    Prefix image h (stop l) s u 14 ∧ TracePrefix h (stop l) s u 14 [request s] := by
+  obtain ⟨p,q,_⟩ := pair_call_paid h pc ready
+  exact ⟨p,q⟩
+
+theorem scan_new_paid (oracle : Hash) (pc : s.pc = loc (seekPC l) (matched l+43))
     (h : TopTwins.Layout s n) :
     ∃ t k, Prefix image oracle (stop l) s t (k+charge (s.getReg .x7)) ∧
       TracePrefix oracle (stop l) s t (k+charge (s.getReg .x7)) [] ∧ k ≤ 7*n+2 ∧
+      Steps image s (k+charge (s.getReg .x7)) (k+charge (s.getReg .x7)) t ∧
       OwnerMatched.Scanned (seekPC l) (matched l) s t n := by
   let base := loc (seekPC l) (matched l+43)
   let xs := TopTwins.code.take 11
@@ -131,13 +159,13 @@ theorem scan_new (oracle : Hash) (pc : s.pc = loc (seekPC l) (matched l+43))
   have pos : u.pc = loc (seekPC l) (matched l+54) := atEnd.trans (OwnerMatched.shift 11)
   obtain ⟨t,steps,w⟩ := OwnerMatched.finish (Tip.site l) pos frame
   have ok : Walk.test (tailBlocks l) 6 u.pc := by rw [pos]; cases l <;> decide +kernel
-  have done := (Walk.transfer l (tail_old l) (tail_new l) ok steps (charge_le' _)).2
-  rw [kept .x7 (by decide)] at done
+  obtain ⟨finish,done⟩ := (Walk.transfer l (tail_old l) (tail_new l) ok steps (charge_le' _))
+  rw [kept .x7 (by decide)] at done finish
   obtain ⟨r,c⟩ := done.sound oracle
   have word : t.getMem (s.getReg .x4) = endWord s := by
     rw [w.mem,kept .x4 (by decide),if_pos rfl,endWord,endWord,
       kept .x4 (by decide),kept .x8 (by decide),h.unchanged out]
-  refine ⟨t,k,p.trans r,q.trans c,bound,by rw [w.pc,kept .x7 (by decide)],
+  refine ⟨t,k,p.trans r,q.trans c,bound,((slice_run placed clear loop).1.trans finish),by rw [w.pc,kept .x7 (by decide)],
     kept.trans w.regs (fun _ h => h) (by decide),?_,?_,?_,u,out,w.regs _ (by decide),?_⟩
   · rw [w.cursor,kept .x7 (by decide),kept .x8 (by decide)]
   · rw [word,endWord]
@@ -151,6 +179,16 @@ theorem scan_new (oracle : Hash) (pc : s.pc = loc (seekPC l) (matched l+43))
     rfl
   · intro z hz
     rw [w.mem,kept .x4 (by decide),if_neg hz]
+
+#print axioms scan_new_paid
+
+theorem scan_new (oracle : Hash) (pc : s.pc = loc (seekPC l) (matched l+43))
+    (h : TopTwins.Layout s n) :
+    ∃ t k, Prefix image oracle (stop l) s t (k+charge (s.getReg .x7)) ∧
+      TracePrefix oracle (stop l) s t (k+charge (s.getReg .x7)) [] ∧ k ≤ 7*n+2 ∧
+      OwnerMatched.Scanned (seekPC l) (matched l) s t n := by
+  obtain ⟨t,k,p,q,b,_,r⟩ := scan_new_paid oracle pc h
+  exact ⟨t,k,p,q,b,r⟩
 
 /-- `t` with x1 and x9 set back to their values in `v`. -/
 def restore (v t : MachineState) : MachineState :=

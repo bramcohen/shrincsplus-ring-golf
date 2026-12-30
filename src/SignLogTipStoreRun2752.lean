@@ -94,8 +94,9 @@ theorem Pending.pc (p : Pending l a n t) : t.pc = codeBase l + 236 :=
   p.parsed.pc.trans (by cases l <;> rfl)
 
 /-- The store site, the twin scan and the END update on the installed image. -/
-theorem tip_scan (h : Hash) (p : Pending l a n t) :
+theorem tip_scan_paid (h : Hash) (p : Pending l a n t) :
     ∃ z k, Prefix image h (stop l) t z k ∧ TracePrefix h (stop l) t z k [] ∧ k ≤ 7*n+30 ∧
+      FixedSegment image h (Eq z) t 0 (7*n+45) ∧
       OwnerMatched.Scanned (seekPC l) (matched l) (stored t (codeBase l))
         (restore (stored t (codeBase l)) z) n ∧
       Agree (restore (stored t (codeBase l)) z) z := by
@@ -104,10 +105,21 @@ theorem tip_scan (h : Hash) (p : Pending l a n t) :
   have regs := stored_regs (l := l) t
   have pc' : (LogHeads.newNext l (TopHash.headed t (codeBase l))).pc = loc (seekPC l) (matched l + 43) := by
     rw [A.pc]; cases l <;> rfl
-  obtain ⟨z,k,last,trace,bound,done⟩ := scan_new h pc' (layout_agree A p.layout)
-  refine ⟨z,_,x.trans last,y.trans trace,?_,scanned_restore A done,restore_agree _ z⟩
+  obtain ⟨z,k,last,trace,bound,scan,done⟩ := Matched.scan_new_paid h pc' (layout_agree A p.layout)
   have := charge_le' ((LogHeads.newNext l (TopHash.headed t (codeBase l))).getReg .x7)
-  omega
+  refine ⟨z,_,x.trans last,y.trans trace,by omega,?_,scanned_restore A done,restore_agree _ z⟩
+  exact (FixedSegment.steps (run.trans scan) (FixedSegment.next (h := h) (post := Eq z) rfl)).weaken
+    le_rfl (by omega)
+
+#print axioms tip_scan_paid
+
+theorem tip_scan (h : Hash) (p : Pending l a n t) :
+    ∃ z k, Prefix image h (stop l) t z k ∧ TracePrefix h (stop l) t z k [] ∧ k ≤ 7*n+30 ∧
+      OwnerMatched.Scanned (seekPC l) (matched l) (stored t (codeBase l))
+        (restore (stored t (codeBase l)) z) n ∧
+      Agree (restore (stored t (codeBase l)) z) z := by
+  obtain ⟨z,k,p',q,b,_,r⟩ := tip_scan_paid h p
+  exact ⟨z,k,p',q,b,r⟩
 
 /-- The first earlier slot holding the reply's two limbs, or none. -/
 def equal (l : Layer) (t : MachineState) (a : BitVec 256) (i : Nat) : Prop :=
@@ -134,7 +146,7 @@ structure TipStored (l : Layer) (t z : MachineState) (a : BitVec 256) (n : Nat) 
   twinLt : ∀ i, tw = some i → i < n
   twin : ∀ i, tw = some i →
     z.getMem (HT3.Matched.old t i + 24) = TopTwins.flag (t.getMem (HT3.Matched.old t i + 24))
-  keep : ∀ x : Word, 0x2060 ≤ x.toNat → x ≠ t.getReg .x4 →
+  keep : ∀ x : Word, (x.toNat < 0x2000 ∨ 0x2060 ≤ x.toNat) → x ≠ t.getReg .x4 →
     (x.toNat < (slot t).toNat ∨ (slot t).toNat + 32 ≤ x.toNat) →
     (∀ i, tw = some i → x ≠ HT3.Matched.old t i + 24) → z.getMem x = t.getMem x
   tree : z.getMem 0x2008 = t.getMem 0x2008
@@ -168,10 +180,11 @@ theorem TipStored.agree {r : MachineState} {tw : Option Nat} (st : TipStored l t
   · rw [A.regs .x16 (by decide) (by decide)]; exact st.cursor
 
 /-- The tip store with its exit: the resume word, the new record and the first twin. -/
-theorem tip_stored (h : Hash) (p : Pending l a n t) (low : 0x2060 ≤ (t.getReg .x4).toNat) :
+theorem tip_stored_paid (h : Hash) (p : Pending l a n t) (low : 0x2060 ≤ (t.getReg .x4).toNat) :
     ∃ z k tw, Prefix image h (stop l) t z k ∧ TracePrefix h (stop l) t z k [] ∧ k ≤ 7*n+30 ∧
+      FixedSegment image h (Eq z) t 0 (7*n+45) ∧
       z.pc = loc (seekPC l) 18 ∧ TipStored l t z a n tw ∧ TipTwin l t a n tw := by
-  obtain ⟨z,k,run,trace,bound,d,A⟩ := tip_scan h p
+  obtain ⟨z,k,run,trace,bound,paid,d,A⟩ := tip_scan_paid h p
   let v := stored t (codeBase l)
   let r := restore v z
   have vr := stored_regs (l := l) t
@@ -300,8 +313,16 @@ theorem tip_stored (h : Hash) (p : Pending l a n t) (low : 0x2060 ≤ (t.getReg 
         vkeep _ (.inl (by change 0x2008 < _; omega))]
     · exact (d.regs .x8 (by decide)).trans mk0
     · rw [d.cursor,hv7,p.batch,if_pos rfl,mk0]
-  refine ⟨z,k,tw,run,trace,bound,?_,st.agree A,spec⟩
+  refine ⟨z,k,tw,run,trace,bound,paid,?_,st.agree A,spec⟩
   have zr : z.pc = r.pc := rfl
   rw [zr,d.pc,OwnerMatched.destination,hv7,p.batch,if_pos rfl]
+
+#print axioms tip_stored_paid
+
+theorem tip_stored (h : Hash) (p : Pending l a n t) (low : 0x2060 ≤ (t.getReg .x4).toNat) :
+    ∃ z k tw, Prefix image h (stop l) t z k ∧ TracePrefix h (stop l) t z k [] ∧ k ≤ 7*n+30 ∧
+      z.pc = loc (seekPC l) 18 ∧ TipStored l t z a n tw ∧ TipTwin l t a n tw := by
+  obtain ⟨z,k,tw,p',q,b,_,r⟩ := tip_stored_paid h p low
+  exact ⟨z,k,tw,p',q,b,r⟩
 
 end Alias29.U2752.SignerLog.Scan.PathWindow.TipStore

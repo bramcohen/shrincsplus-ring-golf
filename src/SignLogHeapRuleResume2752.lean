@@ -115,8 +115,8 @@ theorem first_slot (r : Realizes l I H s) (h1 : 1 ≤ j) (hj : j < count l) :
 theorem popped_top (H : Heap) : H.popped.top = H.frame (H.active / 2) := rfl
 
 /-- The row at the popped parent. -/
-theorem resume_row_head (at0 : AtResume l I H s n) (sh : Shape l H (some n)) (d4 : 4 ≤ H.active) :
-    ∃ t, Plain l s t 6 ∧ HeadFrame s t ∧ RowAt l I H.popped t 0 := by
+theorem resume_row_frame (at0 : AtResume l I H s n) (sh : Shape l H (some n)) (d4 : 4 ≤ H.active) :
+    ∃ t, Plain l s t 6 ∧ Traverse.SearchKeep s t ∧ RowAt l I H.popped t 0 := by
   obtain ⟨two,dA,c0,rmA,len⟩ := sh.resume_facts
   have hA := at0.active
   have hA2 := hA.2
@@ -144,7 +144,7 @@ theorem resume_row_head (at0 : AtResume l I H s n) (sh : Shape l H (some n)) (d4
   have supE : H.popped.supplier = H.active := by
     unfold Heap.supplier; rw [popped_top]; exact dA'.symm
   have othE : H.popped.other = H.pa (H.active / 2) := rfl
-  refine ⟨t,pln,HeadFrame.of_mem kp.mem,⟨⟨real,⟨a1,(by change H.active / 2 < count l; omega)⟩,x4.trans pa⟩,pc,(by change 2 ≤ H.active / 2; omega),ja,
+  refine ⟨t,pln,Traverse.SearchKeep.of_mem kp.mem,⟨⟨real,⟨a1,(by change H.active / 2 < count l; omega)⟩,x4.trans pa⟩,pc,(by change 2 ≤ H.active / 2; omega),ja,
     ?_,?_,?_,?_,?_,?_,?_,Nat.zero_le _,?_,bd⟩⟩
   · change (H.frame (H.active / 2)).recs.length < _
     exact rmA (by omega)
@@ -156,6 +156,13 @@ theorem resume_row_head (at0 : AtResume l I H s n) (sh : Shape l H (some n)) (d4
   · rw [supE]; exact dA ▸ dr
   · change Heap.rowEnd _ ≤ (H.frame (H.pa (H.active / 2))).recs.length
     unfold Heap.rowEnd; rw [popped_top,pr]
+
+theorem resume_row_head (at0 : AtResume l I H s n) (sh : Shape l H (some n)) (d4 : 4 ≤ H.active) :
+    ∃ t, Plain l s t 6 ∧ HeadFrame s t ∧ RowAt l I H.popped t 0 := by
+  obtain ⟨t,pl,mem,out⟩ := resume_row_frame at0 sh d4
+  exact ⟨t,pl,mem.1,out⟩
+
+#print axioms resume_row_frame
 
 theorem resume_row (at0 : AtResume l I H s n) (sh : Shape l H (some n)) (d4 : 4 ≤ H.active) :
     ∃ t, Plain l s t 6 ∧ RowAt l I H.popped t 0 := by
