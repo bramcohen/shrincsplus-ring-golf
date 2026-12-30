@@ -49,34 +49,51 @@ private theorem firstMergeWord (x y z : Word) (hx : x.toNat < 1024) (hy : y.toNa
 #print axioms firstJoinWord
 #print axioms firstMergeWord
 
-private theorem firstAtDepth {j d i e : ℕ} (hi : j < 412)
+-- RetainedFrameFields2752.md
+private theorem frameFields {j d e : Nat} (lo : 2^d ≤ j) (up : j < 2^(d+1))
+    (depth : d + e = 8) :
+    Alias29.U2752.HT3.Frames.w j - Alias29.U2752.HT3.Frames.origin j =
+      BitVec.ofNat 64 (j - 2^d) ∧ Alias29.U2752.HT3.Frames.level j = BitVec.ofNat 64 e := by
+  have lg : j.log2 = d := (Nat.log2_eq_iff
+    (Nat.ne_of_gt (Nat.lt_of_lt_of_le (Nat.two_pow_pos d) lo))).2 ⟨lo,up⟩
+  have cancel {a b c : Nat} (sum : c + b = a) :
+      BitVec.ofNat 64 a - BitVec.ofNat 64 b = BitVec.ofNat 64 c := by
+    rw [← sum,BitVec.ofNat_add,BitVec.add_sub_cancel]
+  rw [Alias29.U2752.HT3.Frames.origin,Alias29.U2752.HT3.Frames.level,lg]
+  exact ⟨cancel (Nat.sub_add_cancel lo),cancel ((Nat.add_comm e d).trans depth)⟩
+
+#print axioms frameFields
+
+private theorem firstAtDepth {j d i e : Nat} (hi : j < 412)
     (lo : 2^d ≤ j) (up : j < 2^(d+1)) (off : j - 2^d = i)
     (depth : d + e = 8) (small : e ≤ 1) :
     savedHeader j = mergeHeader 2 3 i e := by
-  have pos := Nat.two_pow_pos d
-  have lg : Nat.log2 j = d := (Nat.log2_eq_iff (by omega)).2 ⟨lo,up⟩
-  have index : (Alias29.U2752.HT3.Frames.w j -
-      Alias29.U2752.HT3.Frames.origin j).toNat = i := by
-    rw [Alias29.U2752.HT3.Frames.origin,lg,BitVec.toNat_sub]
-    simp only [Alias29.U2752.HT3.Frames.w,BitVec.toNat_ofNat]
-    omega
-  have level : (Alias29.U2752.HT3.Frames.level j).toNat = e := by
-    rw [Alias29.U2752.HT3.Frames.level,lg,BitVec.toNat_sub,
-      show (8#64).toNat = 8 from rfl]
-    simp only [Alias29.U2752.HT3.Frames.w,BitVec.toNat_ofNat]
-    omega
+  obtain ⟨index,level⟩ := frameFields lo up depth
+  rw [off] at index
+  have bound := Nat.lt_of_le_of_lt (Nat.sub_le j (2^d)) hi
+  rw [off] at bound
+  have idx : (BitVec.ofNat 64 i).toNat = i := Nat.mod_eq_of_lt
+    (Nat.lt_trans bound (by decide : 412 < 2^64))
+  have lev : (BitVec.ofNat 64 e).toNat = e := Nat.mod_eq_of_lt
+    (Nat.lt_of_le_of_lt small (by decide : 1 < 2^64))
+  have code : 12800 + 65536*i + 2^28*e < 2^40 :=
+    Nat.lt_of_le_of_lt (Nat.add_le_add
+      (Nat.add_le_add_left (Nat.mul_le_mul_left 65536 (Nat.le_of_lt bound)) 12800)
+      (Nat.mul_le_mul_left (2^28) small)) (by decide)
   apply BitVec.eq_of_toNat_eq
-  rw [savedHeader,Alias29.U2752.HT3.Frames.header,if_pos hi,
-    firstMergeWord
-      (Alias29.U2752.HT3.Frames.w j - Alias29.U2752.HT3.Frames.origin j)
-      (Alias29.U2752.HT3.Frames.level j) 0x3200 (by rw [index]; omega)
-      (by rw [level]; omega) (by decide),index,level,
+  rw [savedHeader,Alias29.U2752.HT3.Frames.header,if_pos hi,index,level,
+    firstMergeWord (BitVec.ofNat 64 i) (BitVec.ofNat 64 e) 0x3200
+      (by rw [idx]; exact Nat.lt_trans bound (by decide))
+      (by rw [lev]; exact Nat.lt_of_le_of_lt small (by decide)) (by decide),idx,lev,
     show (0x3200 : Word).toNat = 12800 from rfl,mergeHeader,
-    BitVec.toNat_ofNat,BitVec.toNat_ofNat]
-  omega
+    BitVec.toNat_ofNat,BitVec.toNat_ofNat,
+    Nat.mod_eq_of_lt (Nat.lt_trans bound (by decide : 412 < 4096)),
+    Nat.mod_eq_of_lt (Nat.lt_of_le_of_lt small (by decide : 1 < 32)),
+    Nat.mul_comm i,Nat.mul_comm e]
+  change _ = ((12800 + 65536*i + 2^28*e) % 2^40) % 2^64
+  rw [Nat.mod_eq_of_lt code,Nat.mod_eq_of_lt (Nat.lt_trans code (by decide))]
 
 #print axioms firstAtDepth
-
 theorem firstTopBand : ∀ f : Fin 412,
     savedHeader (HT3.node f.val 1) =
       mergeHeader 2 3 (HT3.key f.val / 2) (if f.val < 312 then 0 else 1) := by
@@ -113,21 +130,7 @@ private theorem topRanges (K : Fin 4) : ∀ m : Fin 7, m.val < topCount K →
 private theorem topAtDepth {j d m : Nat} {K : Fin 4} (lo : 2^d ≤ j)
     (up : j < 2^(d+1)) (cap : j < 412) (depth : d + (shallow K 3 + 1 + m) = 8) :
     savedHeader j = parentHeader K m (j - 2^d) := by
-  have pos := Nat.two_pow_pos d
-  have lg : Nat.log2 j = d := (Nat.log2_eq_iff (by omega)).2 ⟨lo,up⟩
-  have idx : Alias29.U2752.HT3.Frames.w j - Alias29.U2752.HT3.Frames.origin j =
-      BitVec.ofNat 64 (j - 2^d) := by
-    apply BitVec.eq_of_toNat_eq
-    rw [Alias29.U2752.HT3.Frames.origin,lg,BitVec.toNat_sub]
-    simp only [Alias29.U2752.HT3.Frames.w,BitVec.toNat_ofNat]
-    omega
-  have lev : Alias29.U2752.HT3.Frames.level j =
-      BitVec.ofNat 64 (shallow K 3 + 1 + m) := by
-    apply BitVec.eq_of_toNat_eq
-    rw [Alias29.U2752.HT3.Frames.level,lg,BitVec.toNat_sub,
-      show (8#64).toNat = 8 from rfl]
-    simp only [Alias29.U2752.HT3.Frames.w,BitVec.toNat_ofNat]
-    omega
+  obtain ⟨idx,lev⟩ := frameFields lo up depth
   rw [savedHeader,Alias29.U2752.HT3.Frames.header,if_pos cap,idx,lev,
     show BitVec.ofNat 64 (shallow K 3 + 1 + m) =
       BitVec.ofNat 64 (shallow K 3 + 1) + BitVec.ofNat 64 m from BitVec.ofNat_add ..,
