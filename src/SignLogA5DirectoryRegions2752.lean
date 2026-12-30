@@ -40,6 +40,14 @@ theorem Reads.region (layout : Layout h A c s) (child : k = 2 ∨ k = 3)
   have size : 3 < h.count := by cases h <;> decide
   have f := layout.inv.cells k (by omega) (by omega)
   constructor
+  · intro x hx
+    obtain ⟨i,lt,rfl⟩ := hx.index layout child
+    have addr := (f.records le_rfl).addr lt.le
+    have := f.count
+    apply keep
+    left
+    unfold beginAt at *
+    omega
   · intro i
     obtain ⟨low,high,al⟩ := f.head_range
     have pos : (headPtr s k).toNat = limitAt s k := rfl

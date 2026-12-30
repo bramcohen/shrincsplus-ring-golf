@@ -30,13 +30,16 @@ open Alias29.U2752.LogHeads.Append (Chain pointer)
 variable {A c e : ℕ → ℕ} {x y q : Word} {xs : List Word}
   {items : Fin 128 → List Word} {ends : Fin 128 → Word}
 
+def Keyed (s : MachineState) (items : Fin 128 → List Word) :=
+  ∀ i, ∀ x ∈ items i, Stores.Owner.LogRows.rootTag (s.getMem x) = i
+
 def Directory (A c : ℕ → ℕ) (s t : MachineState) :=
   ∀ j, j = 2 ∨ j = 3 → ∃ items ends, Buckets s t (cells (headPtr s j)) items ends ∧
-    ∀ i, ∀ x ∈ items i, At A c j x
+    (∀ i, ∀ x ∈ items i, At A c j x) ∧ Keyed s items
 
 theorem initialDirectory (a : InitialPair h s t) (A : ℕ → ℕ) :
     Directory A (fun _ => 0) s t :=
-  fun j hj => ⟨_,_,a.buckets j hj,by simp⟩
+  fun j hj => ⟨_,_,a.buckets j hj,by simp,by simp [Keyed]⟩
 
 theorem At.index (a : At A c j x) (l : Layout h A c s) (child : j = 2 ∨ j = 3) :
     ∃ i < c j, x = Lazy.record s j i := by
@@ -60,6 +63,7 @@ theorem chainMove (chain : Chain s x xs q) (first : pointer u x = pointer s x)
       (ih (next x (by simp)) (fun y hy => next y (by simp [hy])))
 
 structure Reads (A c : ℕ → ℕ) (j : ℕ) (base : Word) (s u : MachineState) : Prop where
+  low : ∀ x, At A c j x → u.getMem x = s.getMem x
   cellsEq : ∀ i, pointer u (cells base i) = pointer s (cells base i)
   links : ∀ x, At A c j x → pointer u (x+28) = pointer s (x+28)
 
@@ -77,10 +81,12 @@ theorem Directory.move (dir : Directory A c s t) (more : ∀ j, c j ≤ e j)
     (right : ∀ j, j = 2 ∨ j = 3 → Reads A c j (headPtr s j) t v) :
     Directory A e u v := by
   intro j child
-  obtain ⟨items,ends,table,live⟩ := dir j child
+  obtain ⟨items,ends,table,live,keys⟩ := dir j child
   rw [head j child]
   exact ⟨items,ends,moveTable table live (left j child) (right j child),
-    fun i x hx => (live i x hx).more (more j)⟩
+    fun i x hx => (live i x hx).more (more j),fun i x hx => by
+      rw [(left j child).low x (live i x hx)]
+      exact keys i x hx⟩
 
 theorem Reads.high (l : Layout h A c s) (child : j = 2 ∨ j = 3)
     (keep : ∀ z : Word, 0x104000 ≤ z.toNat → v.getMem z = t.getMem z) :
@@ -89,6 +95,11 @@ theorem Reads.high (l : Layout h A c s) (child : j = 2 ∨ j = 3)
   have ptr (z : Word) (hz : 0x104000 ≤ z.toNat) : pointer v z = pointer t z := by
     rw [pointer,pointer,getWord32_eq,getWord32_eq,keep _ (by rw [alignToDword_toNat]; omega)]
   constructor
+  · rintro _ ⟨i,lt,rfl⟩
+    obtain ⟨_,min,_,max⟩ := l.span (j := j) (by omega) (by omega) lt
+    apply keep
+    rw [small (by omega)]
+    exact min
   · intro i
     obtain ⟨low,high,_⟩ := (l.inv.cells j (by omega) (by omega)).head_range
     apply ptr

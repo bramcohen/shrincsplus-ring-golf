@@ -37,7 +37,10 @@ variable {tag : Fin 128}
 theorem Directory.insert (dir : Directory A c s t) (space : Spacing h s)
     (lay : Layout h A c s) (child : j = 2 ∨ j = 3) (entry : AtAppend h c s j tag)
     (table : Buckets s t (cells (headPtr s j)) items ends)
-    (live : ∀ i, ∀ x ∈ items i, At A c j x) (help : HeapOnly s u)
+    (live : ∀ i, ∀ x ∈ items i, At A c j x) (keys : Keyed s items)
+    (fresh : Stores.Owner.LogRows.rootTag (s.getMem (s.getReg .x8)) = tag)
+    (preserve : ∀ k, k = 2 ∨ k = 3 → ∀ x, At A (bump c j 1) k x → u.getMem x = s.getMem x)
+    (help : HeapOnly s u)
     (out : Appended (loaded (appending h s)) (loaded (appending h t)) u v (ends tag) (items tag))
     (changed : Buckets u v (cells (headPtr s j))
       (fun i => if i = tag then items tag ++ [s.getReg .x8] else items i)
@@ -47,26 +50,35 @@ theorem Directory.insert (dir : Directory A c s t) (space : Spacing h s)
   have size : 3 < h.count := by cases h <;> decide
   have head : headPtr u k = headPtr s k := help.update.field (show k < 128 by omega) 8 (.inl rfl)
   have more (m : ℕ) : c m ≤ bump c j 1 m := by unfold bump; split <;> omega
+  have move (m : ℕ) (row : m = 2 ∨ m = 3) (i : Fin 128) (x : Word)
+      (live : At A (bump c j 1) m x)
+      (key : Stores.Owner.LogRows.rootTag (s.getMem x) = i) :
+      At A (bump c j 1) m x ∧ Stores.Owner.LogRows.rootTag (u.getMem x) = i :=
+    ⟨live,by rw [preserve m row x live,key]⟩
   rw [head]
   by_cases ne : k = j
   · subst k
     refine ⟨_,_,changed,?_⟩
+    suffices good : ∀ i, ∀ x ∈ (if i = tag then items tag ++ [s.getReg .x8] else items i),
+        At A (bump c j 1) j x ∧ Stores.Owner.LogRows.rootTag (u.getMem x) = i from
+      ⟨fun i x hx => (good i x hx).1,fun i x hx => (good i x hx).2⟩
     intro i x hx
     by_cases eq : i = tag
     · subst i
       rw [if_pos rfl,List.mem_append,List.mem_singleton] at hx
       rcases hx with old | rfl
-      · exact (live tag x old).more (more j)
-      · refine ⟨c j,by unfold bump; simp,?_⟩
+      · exact move j child tag x ((live tag x old).more (more j)) (keys tag x old)
+      · refine move j child tag _ ⟨c j,by unfold bump; simp,?_⟩ fresh
         rw [entry.addr]
         exact lay.address (by omega) (by omega) le_rfl
     · rw [if_neg eq] at hx
-      exact (live i x hx).more (more j)
-  · obtain ⟨lists,last,b,used⟩ := dir k other
+      exact move j child i x ((live i x hx).more (more j)) (keys i x hx)
+  · obtain ⟨lists,last,b,used,oldKeys⟩ := dir k other
     have keep := space.opposite lay.inv child other (Ne.symm ne) (table.left tag) (table.right tag)
       (fun x hx => (live tag x hx).index lay child) b
       (fun i x hx => (used i x hx).index lay other) out
-    exact ⟨_,_,keep,fun i x hx => (used i x hx).more (more k)⟩
+    exact ⟨_,_,keep,fun i x hx => (used i x hx).more (more k),
+      fun i x hx => (move k other i x ((used i x hx).more (more k)) (oldKeys i x hx)).2⟩
 
 theorem saveAway (a : AtSave h s j n) (hi : j < 128) (z : Word) (hz : 0x104000 ≤ z.toNat) :
     (committed h s).getMem z = s.getMem z := by
@@ -89,10 +101,12 @@ theorem Directory.afterSave (dir : Directory A (bump c j 1) u v)
   have f := committed_update (inv.cells j (by omega) (by omega)) bound l.node l.addr l.room
   have head : headPtr (committed h u) k = headPtr u k :=
     f.field (show k < 128 by omega) 8 (.inl rfl)
-  obtain ⟨lists,last,table,live⟩ := dir k other
+  obtain ⟨lists,last,table,live,keys⟩ := dir k other
   rw [← head] at table
   exact ⟨_,_,moveTable table live (.high layout other (saveAway l bound))
-    (.high layout other (saveAway r bound)),live⟩
+    (.high layout other (saveAway r bound)),live,fun i x hx => by
+      rw [(Reads.high layout other (saveAway l bound)).low x (live i x hx)]
+      exact keys i x hx⟩
 
 #print axioms Directory.insert
 #print axioms saveAway

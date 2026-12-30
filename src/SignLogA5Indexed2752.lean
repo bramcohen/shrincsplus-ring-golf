@@ -65,7 +65,7 @@ theorem Context.indexed {B : ℕ} (ctx : Context h x.p s t) (eq : h = height x.p
     pairBudget x.h x.p s t (B+2613+credit s) (B+2613+credit t) := by
   obtain ⟨i,o,enter,st⟩ := ctx.childPair ok x.h l m child draw room same
   have tables := dir.pending ctx.desc st l.space m.space
-  obtain ⟨items,ends,table,live⟩ := tables j child
+  obtain ⟨items,ends,table,live,keys⟩ := tables j child
   have head := headUpdate heads st.left.unchanged
   obtain ⟨u,v,walk,lu,rv,out,yes,no⟩ := headWrite x.h x.p head st.sound.book.frames child
     st.first st.second st.low st.high (st.context.desc.head child) st.left.roomAfter table
@@ -74,7 +74,7 @@ theorem Context.indexed {B : ℕ} (ctx : Context h x.p s t) (eq : h = height x.p
     by rw [show B+2613 = B+3+2568+42 by omega]; exact enter.prepend (walk.prepend tail)
   by_cases accept : Accept i (items (childTag (x.h (request s)))) 256
   · obtain ⟨pc,changed⟩ := yes accept
-    obtain ⟨save,⟨q',val,term,link⟩,pair⟩ := st.accepted x.h l m draw head tables table live lu rv out accept pc changed
+    obtain ⟨save,⟨q',val,term,link⟩,pair⟩ := st.accepted x.h l m draw head tables table live keys lu rv out accept pc changed
     exact save.prepend (next (save.held (walk.held (enter.held keep)))
       (pair.left.control one) (pair.right.control two)
       (save.left.quiet.number.trans (walk.left.quiet.number.trans enter.left.quiet.number))

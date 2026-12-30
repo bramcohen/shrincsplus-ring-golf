@@ -44,7 +44,7 @@ theorem rootSelect (ok : Sound A c L s t) (dir : Directory A c s t)
     (desc : Descriptors h p s t) (d : Drawn c 1 n)
     (l : Supply h s (peer 1 n) (supplier A n)) (r : Supply h t (peer 1 n) (supplier A n))
     (one : Reload.Lane h s) (two : Reload.Lane h t)
-    (step : field t 24 = field s 24) (twins : t.getReg .x26 = s.getReg .x26)
+    (number : (field s 24).toNat = n) (step : field t 24 = field s 24) (twins : t.getReg .x26 = s.getReg .x26)
     (more : Stores.OwnerOffer.count s ≠ 0) :
     ∃ xs q, Reload.BucketState h c s t xs q ∧ Evidence A c L s t xs := by
   have size : 3 < h.count := by cases h <;> decide
@@ -53,7 +53,7 @@ theorem rootSelect (ok : Sound A c L s t) (dir : Directory A c s t)
   have bound : peer 1 n < 128 := by omega
   have atSrc := supplierAt A d
   have used := atSrc.occupied ok.book.left (by omega) (by omega)
-  obtain ⟨items,ends,table,live⟩ := dir _ child
+  obtain ⟨items,ends,table,live,keys⟩ := dir _ child
   obtain ⟨x,y⟩ := common_tag ok.book.frames.live used l.tag r.tag l.source r.source
   let tag := rootTag (s.getMem (supplier A n))
   have right := table.right tag
@@ -61,9 +61,28 @@ theorem rootSelect (ok : Sound A c L s t) (dir : Directory A c s t)
   refine ⟨items tag,ends tag,⟨ok.book.frames,one,two,
     scan_at bound l.child l.start x (table.left tag),scan_at bound r.child r.start y right,
     ?_,fun z hz => (live tag z hz).occupied ok.book.left (by omega) (by omega),
-    r.source.trans l.source.symm,step,twins,more⟩,ok,?_,fun z hz => (live tag z hz).levelZero child⟩
+    r.source.trans l.source.symm,step,twins,more⟩,ok,?_,fun z hz => (live tag z hz).levelZero child,?_,?_⟩
   · rw [l.source]; exact used
   · rw [l.source]; exact atSrc.levelZero src
+  · intro z hz
+    have atPeer := live tag z hz
+    have bit : s.getReg .x14 = 0 ↔ n%2 = 0 := by
+      rw [one.bit,← BitVec.toNat_inj,TopSeek.side,BitVec.toNat_and,number,
+        show (1 : Word).toNat = 1 from rfl,Nat.and_one_is_mod] <;> rfl
+    rw [l.source,RootOrder]
+    rcases show n%2 = 0 ∨ n%2 = 1 by omega with even|odd
+    · rw [if_pos (bit.mpr even),if_pos (bit.mpr even)]
+      rw [source,even] at atSrc
+      rw [peer,even] at atPeer
+      exact ⟨atSrc,atPeer⟩
+    · have ne : s.getReg .x14 ≠ 0 := fun e => by have := bit.mp e; omega
+      rw [if_neg ne,if_neg ne]
+      rw [source,odd] at atSrc
+      rw [peer,odd] at atPeer
+      exact ⟨atPeer,atSrc⟩
+  · intro z hz
+    rw [l.source]
+    exact keys tag z hz
 
 #print axioms supplierAt
 #print axioms drawnSupplier

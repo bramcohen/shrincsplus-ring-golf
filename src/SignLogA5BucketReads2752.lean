@@ -1,3 +1,4 @@
+import SignLogOwnerRootTag2752
 import SignLogA5OfferReads2752
 import SignLogA5BucketLoop2752
 
@@ -68,22 +69,48 @@ theorem Sound.callback (a : Sound A c L u v) (f : answered x h u i) (g : answere
   exact ⟨a.book.transport (a.book.left.keep one) (a.book.right.keep two)
     (unchangedAnswer f) (unchangedAnswer g),a.fit.transport a.book.left (unchangedAnswer f)⟩
 
+open Stores.Owner.LogRows (rootTag)
+
+theorem Level.low (a : Level A c 0 p) (lay : Layout h A c s) : 0x104000 ≤ p.toNat := by
+  obtain ⟨k,lo,hi,i,lt,rfl⟩ := a
+  have size : 3 < h.count := by cases h <;> decide
+  change 2 ≤ k at lo
+  change k < 4 at hi
+  obtain ⟨_,min,_,max⟩ := lay.span (j := k) (by omega) (by omega) lt
+  rw [small (by omega)]
+  exact min
+
+def RootOrder (A c : ℕ → ℕ) (bit a b : Word) :=
+  At A c 2 (if bit = 0 then a else b) ∧ At A c 3 (if bit = 0 then b else a)
+
 structure Evidence (A c : ℕ → ℕ) (L : Finset (Slot h)) (s t : MachineState)
     (xs : List Word) : Prop extends Sound A c L s t where
   supplier : Level A c 0 (s.getReg .x20)
   live : ∀ z ∈ xs, Level A c 0 z
+  order : ∀ z ∈ xs, RootOrder A c (s.getReg .x14) (s.getReg .x20) z
+  keys : ∀ z ∈ xs, rootTag (s.getMem z) = rootTag (s.getMem (s.getReg .x20))
 
 theorem Evidence.reach (a : Evidence A c L l r ys) (path : Reach x h c q l r ys s t xs) :
     Evidence A c L s t xs := by
   induction path with
   | start => exact a
   | next before st scan left right gl gr ih =>
-    obtain ⟨_,src,_⟩ := st.nextWithSource scan left right gl gr
+    obtain ⟨step,_,src,nextState⟩ := st.nextWithStep scan left right gl gr
     obtain ⟨f,g⟩ := scan.out.off st.left.caller.scan.root
     refine ⟨(ih.toSound.off f g scan.frames).callback left right,?_,fun z hz =>
-      ih.live z (by simp [hz])⟩
-    rw [src]
-    exact ih.supplier
+      ih.live z (by simp [hz]),?_,?_⟩
+    · rw [src]
+      exact ih.supplier
+    · intro z hz
+      rw [nextState.left.bit,step,← st.left.bit,src]
+      exact ih.order z (by simp [hz])
+    · intro z hz
+      have mem := ih.live z (by simp [hz])
+      have keep (x : Word) (hx : Level A c 0 x) :=
+        (unchangedAnswer left x (.inr (by have := hx.low ih.book.left; omega))).trans
+          (unchangedOff f x (.inr (by have := hx.low ih.book.left; omega)))
+      rw [src,keep z mem,keep _ ih.supplier]
+      exact ih.keys z (by simp [hz])
 
 theorem Evidence.hit (a : Evidence A c L s t (p::xs)) (eq : h = height x.p)
     (st : BucketState h c s t (p::xs) q) (scan : RootScan x.h x.p h c s t u v (p::xs) q) :
@@ -135,6 +162,7 @@ theorem bucketReads {a b e w y z : MachineState} {target B : ℕ}
   · intro s t u v i j path now scan moved keep
     exact empty path now scan moved keep ((live.reach path).empty now scan moved)
 
+#print axioms Level.low
 #print axioms Layout.off
 #print axioms unchangedOff
 #print axioms Sound.off

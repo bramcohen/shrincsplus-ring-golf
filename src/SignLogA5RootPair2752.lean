@@ -81,7 +81,8 @@ theorem rootPair (eq : h = height x.p) (d : Drawn c 1 n)
   have tables := dir.off ok.book.left a b
   have live := ok.off a b (ok.book.same f.mem g.mem).frames
   refine ⟨u,v,walk,offUpdate a,a,⟨?_,ports,ports',l.space.update (offUpdate a),r.space.update (offUpdate b),
-    heads.scan a⟩,next,tables,rest.off a b,rootSelect live tables next.desc d one two left right ?_ ?_ ?_⟩
+    heads.scan a⟩,next,tables,rest.off a b,rootSelect live tables next.desc d one two left right ?_ ?_ ?_ ?_⟩
+  · rw [headField f]; exact l.ready.row.step
   · rw [headField f]; exact l.ready.row.step
   · rw [headField g,headField f,r.ready.row.index,l.ready.row.index]
   · exact (g.regs _ (by decide)).trans (twins.trans (f.regs _ (by decide)).symm)
