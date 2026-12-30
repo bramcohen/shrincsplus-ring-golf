@@ -1246,3 +1246,7 @@ with Params.mate. The guard digit is at most 22 so adding 13 fits 35,
 and Tags.guard followed by Params.guard identifies the active tag.
 Apply endLayer to the very same PrefixCells for the untouched slots.
 Use the row bound and frame to pass RowInput to the next row.
+
+ReaderInstalledLanding2752 transcribes launchNode and layer. The
+equations relate the same table to every output column and mark.
+Queue verification pending.
