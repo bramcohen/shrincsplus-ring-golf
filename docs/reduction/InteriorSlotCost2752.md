@@ -338,3 +338,24 @@ computing the ceiling, retaining the full basic and direct
 contributions. This removes up to three full table scans per
 flag in an ordinary early window. Prove the zero identity once
 symbolically so no literal transport table is needed in the proof.
+
+### Checked digit reduction at the original width
+
+In all 272 ordinary calls of the first test band, the largest
+digit in each of the first three columns has at least one spare
+bit. The last column has a single digit, with no spare bit.
+For one digit use the remainder directly. Otherwise choose
+a power of two N covering the count n, with N = 8 or 64.
+When n > 64 or w = 0 retain the exact fold. First truncate z
+to n digits. Test that masking with the repeated w−1 low bits
+in N lanes leaves the truncated word unchanged. On failure use
+the exact fold. This test is precisely guardIff in
+Uniform2754IncompleteSideDigitVec.lean, so on success all N
+digits are below 2^(w−1). The last N−n digits vanish. Expand
+the word as a vector by vecDigit and apply reduce_le with d = 1,
+k = log₂ N and comparison width w−1. The result is at most b
+iff all n original digits are at most b. This is the same
+predicate as for the exact fold by induction on n, including
+n = 0. Equality follows by antisymmetry. This replaces 93 digit
+visits on the representative load by 15 packed reductions and
+three guards, with no change to the literal coefficients.
