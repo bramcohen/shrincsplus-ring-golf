@@ -5465,6 +5465,7 @@ globs = [
   "SourceShiftBlock2752",
   "SourceShiftCertificate2752",
   "SourceSpanDigit2752",
+  "SourceTailConstant2752",
   "SourceTargets2752",
   "SourceTerminal2752",
   "SourceThermal2752",

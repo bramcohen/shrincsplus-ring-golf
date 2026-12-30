@@ -895,3 +895,5 @@ modulo B reads the desired coefficient. Adding the scalar above
 restores the full spanDigit by splitting the c sum. This avoids
 packing any reversed price series for c≥6. It also removes the
 weight of those rows from the radix bound.
+
+[SourceTailConstant2752](../../src/SourceTailConstant2752.lean) splits off all counts at least six as one scalar multiple of feeRead evaluated at zero.
