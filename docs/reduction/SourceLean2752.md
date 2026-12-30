@@ -1102,3 +1102,5 @@ Products.factored everywhere. Function equality allows substitution
 into lastPrice for both branches of unionScore.
 
 [SourceLaneKernel2752](../../src/SourceLaneKernel2752.lean) proves the normalized hot kernel agrees on the supported triangle, directly using tariffNum at A−t−k.
+
+[SourceLaneUnion2752](../../src/SourceLaneUnion2752.lean) replaces both terminal price branches by the supported dot and proves equality on every input, with the original fallback elsewhere.
