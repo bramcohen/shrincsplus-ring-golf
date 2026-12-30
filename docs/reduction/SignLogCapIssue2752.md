@@ -47,3 +47,27 @@ service payload. The parse alone does not determine the writer.
 Apply the placed last-writer implication to this supplier at
 the same key and oracle, after recovering the parse from the
 issuance statement. No inversion of verifier acceptance is used.
+
+## Using the issue statement before proving physical paths
+
+At the current sign state include the current grant in the
+visible reply. Let R be the optional service signature. For
+the actual successful machine output z, supply the following
+writer obligation for every b. If z parses to b and b satisfies
+the verifier predicate on the exact framed digest of z, then
+R bound through wire.parse is some b. This asks for equality
+of both the salt and the remaining payload. Merely exhibiting
+an accepted body would not suffice.
+
+Issuance supplies such a b by the parsed-buffer result. R
+cannot be absent. If it contains y, raw_exact gives both
+wire.pack b = y and wire.pack b = z. Hence y = z. Now the
+sign-step equivalence proves equality of the two successor
+states. Destructure the actual sign in the placed implication,
+keeping its guards and current grant. Conversely the existing
+physical writer evidence yields the required parsed reply:
+the service reply is the pack of its signature and the machine
+output is the very same pack by the final writer, encoding
+and profile lemmas. Rewrite the given parse along this equality.
+These proofs use one option split and two applications of
+raw_exact, independently of the 22,016-bit buffer width.
