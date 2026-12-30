@@ -776,3 +776,30 @@ the actual draw, and one signer transition for every active node
 constructs RunGrid.facts. In particular neither the recipe nor its
 per-copy correctness statement needs the index of a previous visit
 or a proof about the occurrence of an input event.
+
+### Reconstructing the deep and quarter fields
+
+For every p, the snapshot contains every deepQuery c and every
+message query msg r m in D. Framed queries have no row because
+the classifier returns framed and offerOf returns none. This
+settles messages by frame_msg. For an unframed deep query the
+low byte of word zero is 231 and the six-bit row in word one is
+between 2 and 45. Indeed word one is the packed natural divided
+by 2^64 modulo 2^64, and dividing it by 2^26 modulo 64 therefore
+reads the field at offset 90. Use Bottom.row_field and the bounds
+on the row. This gives deepPlace and thus deep_row_none.
+
+On an attached usable gate whose installed table H keeps prescribed
+cells, put h' = snapshot p D H. Recompute U (sampled sk h') h'.
+The seed agreement follows from readSeed on each seedCell, and
+on every nonseed genuine operand the answer agrees by readDeep.
+Apply seed_congr and labels_eq, in this order, to identify all
+deep labels. For availability first apply release_eq, then replace
+the hashes in tickets using agreement at all framed messages.
+This holds for every history with fixed profile and cap, since the
+membership proof uses just the hash of the issued message with
+its signature salt. The rebuilt layer therefore uses the same
+kind, miss, deepAt and U. The rebuilt quarter family has identical
+isQ, zeros, Z and release, even if its recorded answer is different.
+Thus its Hit and decode are unchanged. No profile or cap agreement
+is inferred from an arbitrary table: these are menu inputs.
