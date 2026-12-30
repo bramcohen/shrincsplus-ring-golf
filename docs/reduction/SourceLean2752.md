@@ -259,3 +259,5 @@ the empty list. There is no need to commute a fresh push past
 an ordinary one.
 
 [SourceTicketRelation2752](../../src/SourceTicketRelation2752.lean) transports a relation closed under sums and charge through many, cook and iLayer, and proves iLayer additivity.
+
+[SourceTicketFresh2752](../../src/SourceTicketFresh2752.lean) proves the rear fresh and ordinary decomposition for arbitrary triangular suffixes, including empty supports and layers.
