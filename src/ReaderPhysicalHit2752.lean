@@ -48,7 +48,7 @@ open ShrincsGolf RiscvZkvm.Rv64
 open Short2755.Primary.RootGame.FitsCert (P)
 open _root_.Alias29.U2752.Signer.Scan.Attached.Route (height)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (Packets)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Chain Live OrdinaryRows Front)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Chain Live OrdinaryRows Front Retained)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (History)
 noncomputable section
 set_option autoImplicit false
@@ -65,22 +65,23 @@ def Snapshot.Realized {p : P} (r : Snapshot p) (sk : SecretKey) (q : Hash) : Pro
     ∃ (x : Paid) (a b i : MachineState) (A c : ℕ → ℕ),
       x.sk = sk ∧ x.h = q ∧ x.p = p ∧ Live.Hit x a b i ∧
       Live.OwnerView x A c r.kept r.after ∧ OrdinaryRows x r.before ∧
-      ∃ d w y u z b₀, Front x d w y u z r.before b₀
+      ∃ d w z s i₀, Nonempty (Retained x d w z s i₀)
 
 theorem snapshotOfOffer {sk : SecretKey} {q : Hash} {p : P} (out : Offered sk q p) :
     ∃ r : Snapshot p, r.Realized sk q := by
   obtain ⟨x,v,t,rfl,rfl,rfl,_,receipt⟩ := out
+  obtain ⟨d,w,_,z,_,_,_,_,_,ret,_⟩ := receipt.keptHead
   obtain ⟨a,b,i,hit⟩ := receipt.liveHit
   have keep := hit
   obtain ⟨h,A,c,L,s,_,eq,view,_⟩ := hit
-  obtain ⟨before,hist,ordinary,front⟩ := view.origins.history
+  obtain ⟨before,hist,ordinary,_⟩ := view.origins.history
   let H := BitVec.ofNat 64 (256 * Packets.pos x.p + 231)
   have tag : Chain.Header x.p H := by
     have bound := Packets.pos_lt x.p
     unfold Chain.Header H
     rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
   have size : (width x.p).owners = h.count := eq.symm ▸ snapshotSize x.p
-  exact ⟨⟨h,size,before,s,H,L⟩,tag,hist,x,a,b,i,A,c,rfl,rfl,rfl,keep,view,ordinary,front⟩
+  exact ⟨⟨h,size,before,s,H,L⟩,tag,hist,x,a,b,i,A,c,rfl,rfl,rfl,keep,view,ordinary,d,w,z,v,t,⟨ret⟩⟩
 
 #print axioms snapshotSize
 #print axioms snapshotOfOffer
