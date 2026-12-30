@@ -1524,4 +1524,6 @@ naturals, including arbitrary states and both start modes.
 
 [SourceSelectedRow2752](../../src/SourceSelectedRow2752.lean) moves the sum over all sectors and masks inside each hot row, preserving the original lastRow valuation.
 
-[SourceTwoCold2752](../../src/SourceTwoCold2752.lean) combines the four tag prices into two cold sums and recovers the full previous price for arbitrary states. At q=28, counting x-tag choices as one at zero and four otherwise, summing k+E+L+x≤28 gives 130355 projected keys. Including y,z and their tags with total count at most 28 gives 55659787 keys. These are domain counts per starting mode, not measured runtime.
+[SourceTwoCold2752](../../src/SourceTwoCold2752.lean) combines the four tag prices into two cold sums and recovers the full previous price for arbitrary states. At q=28, counting x-tag choices as one at zero and four otherwise, summing k+E+L+x≤28 gives 130355 projected keys. The restricted simplex k+x+E+L+y+z≤28 has 55659787 keys including older counts and tags. The actual two constraints k+x+E+L≤28 and k+x+y+z≤28 allow 316240331. For each k,x, multiply tags(x) by (n+1)(n+2)/2 times the sum of tags(y) tags(z) for y+z≤n, where n=28−k−x. These are domain counts per starting mode, not measured runtime.
+
+[SourceSelectedCertificate2752](../../src/SourceSelectedCertificate2752.lean) uses both cold sums for ordinary and fresh starts and both zero-count maxima in the single Boolean selectedCertificate. The check itself remains open.

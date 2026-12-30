@@ -5491,6 +5491,7 @@ globs = [
   "SourceRowContent2752",
   "SourceScans2752",
   "SourceScatter2752",
+  "SourceSelectedCertificate2752",
   "SourceSelectedRow2752",
   "SourceShiftBlock2752",
   "SourceShiftCertificate2752",
