@@ -85,3 +85,7 @@ exterior.
 
 ReaderMeasurePoint2752 proves product_point by the two singleton sums
 and redraw_point by the indicator test, with generic classifier.
+
+ReaderMeasureRep2752.sampler_point evaluates the actual key sampler.
+represents and prepared_direct require no Marginal witness. As in
+TagLaw, they take any decorated block tree and selector draw.
