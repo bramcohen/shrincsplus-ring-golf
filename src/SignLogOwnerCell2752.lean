@@ -47,7 +47,8 @@ theorem tip_kind {w : ℕ} (t : ℕ) (tag : w % 65536 = 1280) :
   have k : w / 256 % 16 = 5 := by omega
   have m : w ≠ 0x80003200 := by omega
   have r : w % 2^33 ≠ 0x80003a00 := by omega
-  simp [classifyWords,low,k,m,r]
+  have r' : w % 8589934592 ≠ 0x80003a00 := by omega
+  simp [classifyWords,low,k,m,r,r']
 
 theorem merge_kind {w : ℕ} (t : ℕ) (tag : w % 65536 = 1536) :
     classifyWords w t = .bgsMerkle (w / 2^28 % 32) (w / 65536 % 4096) := by
@@ -55,7 +56,8 @@ theorem merge_kind {w : ℕ} (t : ℕ) (tag : w % 65536 = 1536) :
   have k : w / 256 % 16 = 6 := by omega
   have m : w ≠ 0x80003200 := by omega
   have r : w % 2^33 ≠ 0x80003a00 := by omega
-  simp [classifyWords,low,k,m,r]
+  have r' : w % 8589934592 ≠ 0x80003a00 := by omega
+  simp [classifyWords,low,k,m,r,r']
 
 theorem Fields.locate {q : Query} {n : ℕ} (d : Fields n (firstWord q) (secondWord q)) :
     let k := classifyWords (firstWord q) (secondWord q)
