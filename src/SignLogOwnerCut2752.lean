@@ -28,7 +28,7 @@ theorem owner_cut (h : Hash) (cut : RetryCut s f k) (owner : f = .owner) :
       t.getReg .x2 = s.getReg .x2 ∧ LowerFrame s t := by
   cases cut with
   | handler stage pc =>
-    subst stage
+    rw [owner] at pc
     exact ⟨s,Prefix.refl,pc,rfl,fun _ _ => rfl,fun _ _ => rfl⟩
   | zero r pc zero =>
     obtain ⟨l,same⟩ := owner_height r owner
