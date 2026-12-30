@@ -28,7 +28,7 @@ structure SeekStop (l : Layer) (I : Inputs) (h : Hash) (Inv : Heap → Ledger �
     2 * freeSlots l c.H + (if ((succ l I h)^[n] c).H.active = 1 then 0 else 2)
   cost : ((succ l I h)^[n] c).L.steps + potential l ((succ l I h)^[n] c).H ≤
     c.L.steps + potential l c.H + 58 +
-      (if ((succ l I h)^[n] c).H.active = 1 then 0 else 12 * 320 + 2616)
+      (if ((succ l I h)^[n] c).H.active = 1 then 0 else 12 * 320 + 2627)
 
 def SeekRun (l : Layer) (I : Inputs) (h : Hash) (Inv : Heap → Ledger → Prop)
     (c : Config) (n : ℕ) (s : MachineState) : Prop :=
@@ -50,7 +50,9 @@ theorem commonSeek (h : Hash) (B : Books l Inv) (at0 : AtSeek l I H s)
   have links := links_reach (c := c) (h := h) (s := s) B offer init lk early n le_rfl
   obtain ⟨space,len⟩ := trace_le (c := c) (h := h) (s := s) B offer init early dn
   have cost := cost_le (H := H) (L := L) (h := h) (s := s) B offer init one early dn
-  refine ⟨n,⟨dn,early,r.1.2.1,links,allowed,len,space,cost⟩,?_⟩
+  refine ⟨n,⟨dn,early,r.1.2.1,links,allowed,len,space,le_trans cost ?_⟩,?_⟩
+  · apply Nat.add_le_add_left
+    split <;> decide
   intro v av
   obtain ⟨m,w,j,dm,before,out,path,tr,cap,_⟩ := taggedSearch l I h Inv H L v B av inv sh
   have eq : m = n := by
