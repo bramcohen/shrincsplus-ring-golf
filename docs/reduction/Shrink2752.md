@@ -1468,3 +1468,5 @@ archived original by transfer applied to the numerical equation.
 Thus the remaining interface consists of nine pointwise equations
 restricted to the stated domains. The audit itself retains the old
 route proofs.
+
+[ShrinkTrimInterface2752](../../src/ShrinkTrimInterface2752.lean) takes exactly the nine equations on the required domains. [ShrinkTrimConsumerAudit2752](../../src/ShrinkTrimConsumerAudit2752.lean) discharges them from the comparison modules. The independent numerical proof is still outstanding.
