@@ -1345,3 +1345,6 @@ quotient in the next word recombine, and the fit bounds remove both
 high-limb truncations. This yields the stated two offsets. In the
 unary packet the right operand is zero, so equality of all words with
 the pair packet at that operand gives the second formula.
+
+ReaderInstalledPacket2752 implements the eight-word calculation and
+the zero-right-operand specialization. Queue verification pending.
