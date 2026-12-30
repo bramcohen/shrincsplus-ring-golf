@@ -56,3 +56,19 @@ remaining 52464 words can use direct calls to X. Estimate 6–13 kB
 of source for the two cases and list substitution. This concerns
 the fresh prescriptions only. It makes no claim that the ordinary
 Walk states satisfy the clip guard.
+
+### Kernel arithmetic probe
+
+Use q=24, x+k=12, d=9, y=3, ty=1, bits=366, u=2 and a=1.
+Take the 32 constant values C=2^132+17i+3 for i=0,…,31.
+Read the residue of their word sum modulo 2^366−1. At R=H=1
+the scalar multiplying sum C is
+
+    (3^9 + 12 (5^9−3^9)/2) 3² 5.
+
+The kernel checked all three residues without axioms. The original
+store plus packed calculation took 64.2 ms, directAge 42.8 ms,
+and the factored calculation 2.82 ms. Sampled process-group peaks
+were 457392128, 433242112 and 428834816 bytes respectively.
+The factored test uses one syntactically shared word. This measures
+reuse within a profile, excluding setup evaluation and rank costs.
