@@ -96,7 +96,7 @@ theorem Front.throughFirst (front : Front x d w y u z a b) (I : OwnerInv)
     (later : ∀ s t n, Held a b s t → I s t n →
       Phase x a b (FromRoot (height x.p) a b I) s t n) :
     Advances x a b (FromRoot (height x.p) a b I) := by
-  apply front.fromRoot I _ later
+  refine front.fromRoot I ?_ later
   intro s t held l r
   obtain ⟨v,v',len,rank,walk,jump,paid,less⟩ := front.firstAppend held l r
   exact .move walk (.later (enter _ _ _ jump)) paid less
