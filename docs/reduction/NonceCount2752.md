@@ -596,3 +596,21 @@ RecordsLeaf follows by the new disjunct. Combine ranksOfVector
 with sourceBefore and inactivePopulation. The remaining SourceData
 concerns the base fields and away agreement, not the implication
 from issue to cache success or the injection of list positions.
+
+### Agreement only from an active record
+
+MenuMatch tests slotInfo only under activity on the left. Thus
+the following strictly weaker input suffices for supplier locality.
+For two usable columns with the same base agreeing away from p,
+and a distinct r, require Supplier.Agrees at r only if the left
+cache is active at r. Then active on the left implies active on
+the right by Agrees.active. Apply the hypothesis to the reversed
+pair of columns for the converse, reversing the base equality
+and each answer equality. For the picked field apply Agrees.picked
+to the forward instance, converting activity through Supplied.
+All other fields use the previous point, profile, cap and upper
+proofs. In particular no pointer or hide function of two inactive
+records needs to coincide. This removes a genuinely extraneous
+condition: two unsuccessful empty caches with different chosen
+values are both inactive, all selected names are absent and
+neither chosen value is observable, but Agrees.chosen fails.
