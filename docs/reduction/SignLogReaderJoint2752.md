@@ -229,3 +229,27 @@ gives Winner at this index. Selection is deterministic at the
 actual message answers. This induction uses no probability law.
 Use one symbolic fuel induction and one prefix extension lemma
 per branch, with no unfolding of the hash or the image.
+
+### Exclusions from staged visits
+
+For a retained place p require a witness salt and answer for
+which the staged path at p succeeds on the destination. For a
+failed record q use the actual salt and answer supplied by the
+prefix. The three upper flags of p are true. At a shared third
+address the third flag of q agrees by ReplayFacts.ok3. At a
+shared second address first apply carry3 at the second address,
+then ok2 to the common operand. At a shared first address project
+to the second, transport carry3 and then carry2, then apply ok1.
+Each contradicts failure at its respective stage, by expanding
+Stages.outcome at the failed record. No need to compare lower
+values at a higher address.
+
+At an owner match the places coincide. Require the owner success
+bit to be independent of the salt and answer at fixed place on
+this destination, evaluated after computing the actual incoming
+carry on each side. This is a distinct input from ReplayFacts.
+It must include the fixed remainder and all quarter requests.
+Only presence of the final value is compared. A failed owner has
+no final value and a retained owner has one, a contradiction.
+Use four small stage cases, one common carry calculation and a
+single application to each record via Prefix.source.
