@@ -918,3 +918,17 @@ projection. Its type is equality of propositions. The predicate,
 theorem and all tested domains are unchanged.
 
 [ShrinkMetaBank2752](../../src/ShrinkMetaBank2752.lean) checks all 675 addresses on sharedEBank and provides the interval theorem plus the exact cap-nine interface.
+
+Run `python3 -I -B docs/reduction/scripts/ShrinkMeta2752.py "$NEW"`
+from the repo root with a fresh destination. The generated 339
+replacement files keep the original theorem names and statements.
+Two runs produced SHA256SUMS digest
+`9305e14e348596fb377d37893d12f2859643b62ef2f66642d8b292b9e1821790`.
+The 407 cap-nine sites cover 2,444,442 positions. The theorem also
+covers all 22 sites at caps seven and eight, adding 26,136 and
+42,471 positions respectively. In total 429 range reductions over
+2,513,049 positions become applications of one 675-group check.
+Use [cap seven](../../src/Uniform2752FinalPProductCell7_16StepAClosed2752.lean),
+[cap eight](../../src/Uniform2752FinalPProductCell8_16StepAClosed2752.lean)
+and [cap nine](../../src/Uniform2752FinalPProductCell12_16StepDClosed2752.lean)
+as probes. No original consumer has been switched by the generator.
