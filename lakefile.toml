@@ -2253,6 +2253,7 @@ globs = [
   "HT3FrameFiveSeek2752",
   "HT3FrameFiveTransfer2752",
   "HT3FrameInstall2752",
+  "HT3FrameParentCursorApart",
   "HT3FrameRead2752",
   "HT3FrameRows2752",
   "HT3Frames2752",
