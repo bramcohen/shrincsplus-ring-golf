@@ -68,8 +68,8 @@ private theorem topWindow :
   refine (congrArg (List.take 510) (skip 96 _)).trans ?_
   decide +kernel
 
-theorem Top.initial (input : ShrincsGolf.Input images2752.sizes .sign) :
-    Top (initialState images2752 .sign input) := by
+theorem Top.initial (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    Top (initialState legacy2752 .sign input) := by
   have h := initial_data input
   rw [← List.take_append_drop (96*256) image.data] at h
   have p := h.right
@@ -147,8 +147,8 @@ theorem Top.attached (h : Top s) (hp : s.pc = 0x13c0) (b : s.getReg .x2 = 0x18d0
     congrArg (fun p => p.2.1) ret.2
   exact x.trans b
 
-theorem Degrees.from_loaded (input : ShrincsGolf.Input images2752.sizes .sign)
-    (keep : High (initialState images2752 .sign input) s)
+theorem Degrees.from_loaded (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (keep : High (initialState legacy2752 .sign input) s)
     (hp : s.pc = 0x13c0) (b : s.getReg .x2 = 0x18d0)
     (run : Steps image s 310 424 t) : Degrees t :=
   ((Top.initial input).keep keep).attached hp b run

@@ -73,8 +73,8 @@ assumption about saved limbs, or verifier parse is needed. -/
 theorem paid_to_return
     (live : Live entry q mark (withMemory entry q P) (n+1) (b+1) st old)
     (stable : Stable P A) (support : ∀ x, A x → RingRows.Storage x)
-    (input : ShrincsGolf.Input images2752.sizes .sign)
-    (high : Stores.Menu.High (initialState images2752 .sign input) old)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (high : Stores.Menu.High (initialState legacy2752 .sign input) old)
     (loaded : Loop.Loaded entry m)
     (heap : HT3.Children old) (calls : SaltCalls q budget A old p n b) :
     let ans := q (SaltWire.index entry q (2^25 - (n+1)))
