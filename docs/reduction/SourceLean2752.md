@@ -1309,3 +1309,5 @@ each destination may instead be computed by summing V(e) times the
 1363-bit digit of its cached basis word over e. This removes the wide
 multiplications in collected. Distribute the destination price over
 this sum and exchange e with the sector index to obtain wideEmit_eq.
+
+[SourceLate2752](../../src/SourceLate2752.lean) identifies all ordinary and fresh continuation prices with the width-16 prices from stage five onward.
