@@ -9898,6 +9898,7 @@ globs = [
   "Uniform2752NonceSupplier",
   "Uniform2752NonceTails",
   "Uniform2752NonceTarget",
+  "Uniform2752NonceTrail",
   "Uniform2752NonceTransfer",
   "Uniform2752NonceTrial",
   "Uniform2752NonceTrialPaid",
