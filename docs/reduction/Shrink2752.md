@@ -2208,3 +2208,5 @@ public packetXYZ_ok statement. No assumption about tags beyond
 2 in get is needed. Pilot shelves 50 and 40.
 
 Shelves 50 and 40 cost 3,186 bytes plus 549 shared vs 77,984 bytes before. All 14 public theorems retain their original statements. The two separate audits include 14 function comparisons by cases. All 28 reports pending.
+
+All 46 original modules matched inventory hashes. Two runs for keys 00 through 56 in shelf order produced identical trees, manifest SHA256 `5c5dd30778f80da1587c9fe3e13b30a8d49fa4a0391a97b579a1664d15b59d14`. Rename GatherPool to GatherQuad in the 42 GatherIndex imports. The split front and back modules are no longer needed. The 42 new row modules cost 41,454 bytes plus 549 shared, saving 548,589 of 590,592 including tracked rows. All 168 public packet statements matched the old headers. 154 additional reports pending.
