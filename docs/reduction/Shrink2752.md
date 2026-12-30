@@ -1595,3 +1595,5 @@ ones. This counts summands before sharing. It says nothing about
 time per summand or the fixed cost of pass.
 
 [ShrinkTrimWindow2752](../../src/ShrinkTrimWindow2752.lean) proves run_window with independent degrees and numerator_window from restricted late and early certificates. It uses the same degree 34 constants as before.
+
+[ShrinkTrimRestricted2752](../../src/ShrinkTrimRestricted2752.lean) uses a filtered early row and late panels of radius 28−loss. [ShrinkTrimWindows2752](../../src/ShrinkTrimWindows2752.lean) instantiates all nine direct roots and yields the second projection required by priceEq.
