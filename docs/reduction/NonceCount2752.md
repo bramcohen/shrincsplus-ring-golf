@@ -267,3 +267,25 @@ unary serial or 1792 plus nonce times 2^32 for the pair, gives
 exactly Ring.serial. A half right input is a previous unpack, so
 its high word is below two. The initial quarter right input
 requires the corresponding bound on the loaded child.
+
+### Square lookup in the submitted image
+
+The byte lookup for half rank i and child b reads 0xffb400 +
+2i + b.toNat. The sign image starts its data at 0xff6000, so
+the table starts 84 blocks of size 256 into the data. Strip
+those blocks by induction on the block count before reducing.
+For i in Fin 25 and b in Bool check the byte at 2i + b.toNat
+against Width.coord i b by kernel computation on that suffix.
+This checks all 50 entries including the change of side at the
+corner of each square. initialState_sign_getByte_data then gives
+the equality on actual sign inputs, using the submitted log image
+and its layout and size lemmas. It transfers through equality
+of memory at the aligned doubleword of that byte. Consequently
+a half birth whose two quarter lookups read the table pulls the
+two ordered child ranks, without assuming uniqueness of labels.
+
+To form each cache label list enumerate a finite set of visited
+ranks in a given slot once. The map from a list index to the
+rank is injective by nodup of the enumeration, independently
+of any collisions among its images. Replaying fills at the
+enumerated ranks proves the value equation for Extracts.
