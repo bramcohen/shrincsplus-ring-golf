@@ -7024,6 +7024,7 @@ globs = [
   "Uniform2752InteriorBandShape",
   "Uniform2752InteriorBandShapeCheck",
   "Uniform2752InteriorBandShapeProd",
+  "Uniform2752InteriorBandShardMemo",
   "Uniform2752InteriorBandShortEntry",
   "Uniform2752InteriorBandShortItem",
   "Uniform2752InteriorBandShortMass",
