@@ -54,13 +54,20 @@ theorem full_iff {c n : ℕ} (v : (Fin c → X) × (Fin n → Y)) :
 
 def count (c n : ℕ) := (recover (powers f g c n) ∅).toNat
 
+theorem signed_eq (c n : ℕ) :
+    recover (powers f g c n) ∅ =
+      ((univ.filter fun v : (Fin c → X) × (Fin n → Y) => covers f g v).card : ℤ) := by
+  rw [funext (powers_eq f g c n),exact_count]
+  simp only [full_iff]
+
 theorem count_eq (c n : ℕ) :
     count f g c n =
       (univ.filter fun v : (Fin c → X) × (Fin n → Y) => covers f g v).card := by
-  simp_rw [count,powers_eq,exact_count,full_iff,Int.toNat_natCast]
+  rw [count,signed_eq,Int.toNat_natCast]
 
 #print axioms powers_eq
 #print axioms full_iff
+#print axioms signed_eq
 #print axioms count_eq
 end GuardPower
 end
