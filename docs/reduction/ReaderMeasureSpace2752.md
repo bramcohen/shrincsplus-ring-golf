@@ -381,3 +381,36 @@ ReaderMeasureOwner2752.normalized retains the four upper call
 projections, using the first return on the zero-extended block for
 ownerExitOne. exit_eq now needs only the observed row letters.
 The normalized start and retry predicates are explicit parameters.
+
+## A coordinate system for implementing Copies
+
+A convenient sufficient condition for the local replacement laws is
+a decomposition of the fine index into a context r and dummy words
+on N(r). Include in r all nonvarying data, the column, the raw table,
+the routing and all outside values. The forward map extracts the
+normalized copies in their physical order. Its inverse puts them
+back in normalized order. Require the price to depend only on r.
+Require the computed free set and column to be respectively N(r)
+and the column read from r. These are equalities on fine indices,
+before any suffix or free draw.
+
+For an assignment f on queries define put by retaining r and inserting
+the restriction of f to N(r). Define old on N(r) by reading the dummy
+words, with zero elsewhere. Reading back, preserving the domain,
+price and column and undoing replacement are the two inverse laws.
+Locality is extensionality on N(r). In particular the secret of the
+R4 key after exchange is exactly the secret of the current gate.
+The raw table is preserved whenever it is a function of r. To
+prove the local replacement tests one may now work at fixed r and
+vary only its dummy words. The real free assignment becomes the
+normalized source on these cells, while the old values cost no
+extra probability. No ordering of classes after the exchange
+enters this proof.
+
+For a family of charts at the same physical book, establish the
+endpoint equalities and common upper cylinders at two values of
+the dummy words of one chart. At each clear owner, exhibit Fixed
+for the pair of zero-extended blocks at the reference carry.
+Apply exit_eq and the mask induction. This discharges LocalRows
+for the chart exchange without comparing secret keys or post-swap
+service histories.
