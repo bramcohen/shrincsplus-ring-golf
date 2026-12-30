@@ -724,3 +724,7 @@ d0 k. Thus a proposal using this permutation on chain classes
 passes the free-address guard precisely at the required slots.
 Its uniqueness follows from the involution. Other families must
 use disjoint ranges if combined in the same proposal.
+
+ReaderMeasureGateFree2752 proves free_gate for any selected gate,
+free_upper for the entire upper family and free_chain for its
+chain packets.
