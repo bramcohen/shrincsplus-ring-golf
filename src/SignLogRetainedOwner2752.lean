@@ -1,3 +1,4 @@
+import SignLogRingReadBase2752
 import ReaderOwnerRootAt2752
 import SignLogA5DescriptorReach2752
 import SignLogRetainedLedger2752
@@ -41,14 +42,14 @@ def OwnerBorn (oracle : Hash) (p : Place) (h : Height) (A : ℕ → ℕ)
 
 structure Origins (x : Paid) (h : Height) (A c : ℕ → ℕ) (L : Finset (Cache.Slot h))
     (s : MachineState) : Prop where
-  history : ∃ a, Cache.History x.h x.p a L s ∧ ∃ d w y u z b, Front x d w y u z a b
+  history : ∃ a, Cache.History x.h x.p a L s ∧ OrdinaryRows x a ∧ ∃ d w y u z b, Front x d w y u z a b
   ledger : Ledger h A (OwnerBorn x.h x.p h A L s) c s
 
 variable {x : Paid} {L M : Finset (Cache.Slot h)}
 
 theorem Origins.empty {d₀ w₀ y z₀ b₀ : MachineState} {target : ℕ}
-    (front : Front x d₀ w₀ target y z₀ s b₀) : Origins x h A (fun _ => 0) ∅ s :=
-  ⟨⟨s,Cache.History.empty x.h x.p s,d₀,w₀,target,y,z₀,b₀,front⟩,Ledger.initial⟩
+    (front : Front x d₀ w₀ target y z₀ s b₀) (rows : OrdinaryRows x s) : Origins x h A (fun _ => 0) ∅ s :=
+  ⟨⟨s,Cache.History.empty x.h x.p s,rows,d₀,w₀,target,y,z₀,b₀,front⟩,Ledger.initial⟩
 
 theorem Origins.remap (o : Origins x h A c L s) (g : Cache.Growth x.h x.p L M s t) :
     Ledger h A (OwnerBorn x.h x.p h A M t) c s := by

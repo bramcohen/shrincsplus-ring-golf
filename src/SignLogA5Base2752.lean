@@ -36,11 +36,11 @@ theorem startControl (start : SearchStart (height x.p) s t) : Control x t := by
   generalize height x.p = h
   cases h <;> rfl
 
-theorem startBoth (f : Front x d w target y z a b) :
+theorem startBoth (f : Front x d w target y z a b) (rows : OrdinaryRows x a) :
     Both x (beginAt a) (fun _ => 0) (∅ : Finset (Slot (height x.p))) a b := by
   obtain ⟨l,r⟩ := f.vacant
   have cache := Cache.empty f.pair.first.ready.clear f.pair.second.ready.clear
-  refine ⟨Origins.empty f,⟨empty f.initial.frames cache,valuesEmpty _ _ _⟩,
+  refine ⟨Origins.empty f rows,⟨empty f.initial.frames cache,valuesEmpty _ _ _⟩,
     ⟨descriptors f,f.menuData f.held f.pair.labels⟩,initialDirectory f.initial _,l.heads,
     l.root.ready.active,r.root.ready.active,l.spacing,r.spacing,
     startControl f.pair.first,startControl f.pair.second,
@@ -48,11 +48,11 @@ theorem startBoth (f : Front x d w target y z a b) :
   rw [f.fresh.1.1]
   decide
 
-theorem startSeek (f : Front x d w target y z a b) :
+theorem startSeek (f : Front x d w target y z a b) (rows : OrdinaryRows x a) :
     Seeking x (beginAt a) (fun _ => 0) (∅ : Finset (Slot (height x.p))) a b 1 := by
   obtain ⟨l,r⟩ := f.vacant
   have := width (height x.p)
-  exact ⟨startBoth f,le_rfl,by omega,l.root.pc,r.root.pc,l.root.ptr,r.root.ptr,
+  exact ⟨startBoth f rows,le_rfl,by omega,l.root.pc,r.root.pc,l.root.ptr,r.root.ptr,
     .root,initialResting l r _⟩
 
 def Progress (x : Paid) (h : Height) (a b : MachineState) :=
@@ -65,10 +65,10 @@ theorem Progress.run (p : Progress x h a b) (B : ℕ) :
     intro s t held state
     exact p (by intro i j M lt keep next; exact ih M lt keep next) held state
 
-theorem initialBudget (f : Front x d w target y z a b)
+theorem initialBudget (f : Front x d w target y z a b) (rows : OrdinaryRows x a)
     (p : Progress x (height x.p) a b) :
     pairBudget x.h x.p a b 666311421 (CYCLE_LIMIT - 33688580) := by
-  have path := p.run _ f.held (.seek (startSeek f))
+  have path := p.run _ f.held (.seek (startSeek f rows))
   have limit := Reserve.initialRank f.pair.first f.vacant.1 (beginAt a)
   unfold Within at path
   rw [f.fresh.1.amount.1,f.fresh.1.amount.2.2,f.fresh.2.amount.2.2] at path

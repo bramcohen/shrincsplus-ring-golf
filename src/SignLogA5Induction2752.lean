@@ -52,10 +52,10 @@ theorem progress (f : Front x d w target y z a b) (launch : Launch x d w)
   | seek node => exact node.run f launch init eq held ih
   | fresh row => exact row.run held ih (handleMatch f launch init eq ih)
 
-theorem pairedSeeks (f : Front x d w target y z a b) (launch : Launch x d w)
+theorem pairedSeeks (f : Front x d w target y z a b) (rows : OrdinaryRows x a) (launch : Launch x d w)
     (init : nextBank .ht0 x.v) :
     pairBudget x.h x.p a b 666311421 (CYCLE_LIMIT - 33688580) :=
-  initialBudget f (progress f launch init rfl)
+  initialBudget f rows (progress f launch init rfl)
 
 #print axioms Seeking.run
 #print axioms progress

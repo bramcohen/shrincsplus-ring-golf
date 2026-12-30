@@ -1,3 +1,4 @@
+import SignLogRingReadSeek2752
 import SignLogA5Induction2752
 
 /-! See SignLogA5Induction2752.md. -/
@@ -20,8 +21,8 @@ theorem ownerBodyBank {x : Paid} {d w u : MachineState} {y : ℕ}
     ((evalWithAnswerFn x.h (owner x.v x.r x.a x.p y)).2 = none →
       Miss u (haltRun x.h u).1 .owner (haltRun x.h u).2.steps 700000359 ∧
       HasCounts (haltRun x.h u).1 ∧ BankFrom x.old (haltRun x.h u).1) := by
-  obtain ⟨s,a,b,f⟩ := firstSeeks launch ready
-  exact ownerBodyFromSeeks f (Live.pairedSeeks f launch init)
+  obtain ⟨s,a,b,f,rows⟩ := firstSeeksWithRows launch ready
+  exact ownerBodyFromSeeks f (Live.pairedSeeks f rows launch init)
 
 #print axioms ownerBodyBank
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
