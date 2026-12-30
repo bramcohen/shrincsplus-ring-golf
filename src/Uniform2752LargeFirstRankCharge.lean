@@ -37,6 +37,7 @@ theorem rank_charge (p : Tariff) (k : Fin 3) (j : ℕ) (t : Timeline) (r : Ticke
   refine le_trans (tape_rank_sum k r v b t counts F).le ?_
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   obtain ⟨E,inj,he⟩ := p.encode_history k j t r v b c labels counts fits
+  letI : DecidableEq (p.History k t c) := Classical.typeDecidableEq _
   have sub : univ.image E ⊆ univ.filter (p.compatible k t r v c labels) := by
     intro x hx
     obtain ⟨w,_,rfl⟩ := mem_image.mp hx
