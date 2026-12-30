@@ -1222,3 +1222,5 @@ statements available on their original paths, outside this probe.
 [ShrinkStops2752](../../src/ShrinkStops2752.lean) joins separately checked slices. A standalone 2,002-rank arithmetic example with 32 auxiliary decisions checked without axioms.
 
 [ShrinkBatch2752](../../src/ShrinkBatch2752.lean) derives both original statements for any cap-nine cell outside date three from 64 subtree checks and 2,002 row checks.
+
+[ShrinkBatchThree2752](../../src/ShrinkBatchThree2752.lean) handles the deeper date-three bank from the preceding date-four certificate.
