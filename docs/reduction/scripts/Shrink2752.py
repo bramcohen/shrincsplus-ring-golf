@@ -5,6 +5,7 @@ from decimal import Decimal
 from math import gcd
 import re
 import sys
+import subprocess
 
 
 def natural(text):
@@ -156,10 +157,33 @@ def saving(root, m, src):
     return sum(len(old)-len(rhs) for _, old, rhs in pairs)
 
 
-def rankings(root, tsv):
+def audit_sizes(root, rows, rev):
+    """Check a fixed inventory against a git tree and generated file sizes."""
+    assert re.fullmatch('[0-9a-f]{40}', rev)
+    tree = subprocess.check_output(['git', 'ls-tree', '-rl', rev, 'src'], text=True)
+    sizes = {}
+    for line in tree.splitlines():
+        info, name = line.split('\t', 1)
+        if name.endswith('.lean'):
+            sizes[name[4:-5].replace('/', '.')] = int(info.split()[-1])
+    assert len({r['module'] for r in rows}) == len(rows)
+    for row in rows:
+        m = row['module']
+        assert re.fullmatch(r'[a-zA-Z0-9_.]+', m)
+        if row['kind'] == 'main':
+            size = sizes[m]
+        else:
+            assert row['kind'] == 'excluded' and m not in sizes
+            size = (root / (m + '.lean')).stat().st_size
+        assert size == int(row['bytes']), m
+
+
+def rankings(root, tsv, rev=None):
     with tsv.open() as f:
         rows = list(csv.DictReader(f, delimiter='\t'))
     assert len(rows) == 9671 and sum(int(r['bytes']) for r in rows) == 542586301
+    if rev is not None:
+        audit_sizes(root, rows, rev)
     big = sorted(rows, key=lambda r: -int(r['bytes']))[:20]
     saved = 0
     for row in big:
@@ -183,5 +207,5 @@ def rankings(root, tsv):
 
 if __name__ == '__main__':
     profiles(Path(sys.argv[1]))
-    if len(sys.argv) == 3:
-        rankings(Path(sys.argv[1]), Path(sys.argv[2]))
+    if len(sys.argv) in (3, 4):
+        rankings(Path(sys.argv[1]), Path(sys.argv[2]), *sys.argv[3:])

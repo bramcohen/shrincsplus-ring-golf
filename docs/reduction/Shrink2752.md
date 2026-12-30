@@ -403,3 +403,15 @@ cross-field carries during formation. The safety proof does not
 depend on proving 1024 bits adequate in advance. This is an
 alternative to transporting guard checks between ranks and can be
 combined with that transport on the representatives only.
+
+### Replay at bbb9c7dc8
+
+Run the same script from the checkout root, with the generated source
+directory and the original 30 December 13:00 UTC inventory, appending
+`bbb9c7dc8b3e96918b6b80a92b235cb0d129bff8` as the third argument.
+The optional argument checks every inventory entry by byte size against
+the indicated git tree (8,629 modules) or generated directory (1,042).
+All 9,671 match. The ranking output still hashes to
+`ed6523d59abe2efcd97f69774c452cd44a71f70e43f773c9ab63329c35a21f69`.
+This checks the fixed inventory only. It does not establish unchanged
+contents at equal length, discover new dependencies or refresh timings.
