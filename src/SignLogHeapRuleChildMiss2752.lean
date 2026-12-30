@@ -372,7 +372,7 @@ theorem MatchAt.realizes_keep (a : MatchAt l I H s li ri)
 
 /-- Phase rule 5 at a root child when the helper misses: the bucket of the reply holds 256
 records or one with the reply's limbs. The run ends at the miss word, still realizing `H`. -/
-theorem MatchAt.run_miss (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
+theorem MatchAt.run_miss_head (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
     (dup : 256 ≤ (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length ∨
       ∃ k, k < H.top.recs.length ∧
         (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).tag = BitVec.ofNat 32 (H.label l (h (pairQuery l I H li ri))) ∧
@@ -380,7 +380,7 @@ theorem MatchAt.run_miss (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.a
         (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).hi = TopHash.high (h (pairQuery l I H li ri))) :
     ∃ t k, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
       TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
-      k ≤ 2616 ∧ Realizes l I H t ∧ t.pc = LogHeads.missPC l := by
+      HeadFrame s t ∧ k ≤ 2616 ∧ Realizes l I H t ∧ t.pc = LogHeads.missPC l := by
   have rq := a.request
   let v := h (pairQuery l I H li ri)
   have hv : @Eq (BitVec 256) (h (OwnerMatched.request s)) (h (pairQuery l I H li ri)) := by rw [rq]
@@ -468,7 +468,26 @@ theorem MatchAt.run_miss (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.a
     SignerLog.Scan.PathWindow.Matched.root_miss (l := l) h a.pc a.ready a.table near a.low_frame
       chain' cells dup'
   rw [rq] at trace
-  refine ⟨t,k,pre,trace,cost,a.realizes_keep (fun z lo out => keep z lo (by rw [slotN]; exact out))
+  have hf : HeadFrame s t := by
+    intro q lo hi _
+    have base := lists_low hA.le
+    exact keep q (by omega) (.inl (by rw [slotN]; omega))
+  refine ⟨t,k,pre,trace,hf,cost,a.realizes_keep (fun z lo out => keep z lo (by rw [slotN]; exact out))
     tree same,tpc⟩
+
+theorem MatchAt.run_miss (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
+    (dup : 256 ≤ (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length ∨
+      ∃ k, k < H.top.recs.length ∧
+        (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).tag = BitVec.ofNat 32 (H.label l (h (pairQuery l I H li ri))) ∧
+        (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).lo = (h (pairQuery l I H li ri)).extractLsb' 0 64 ∧
+        (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).hi = TopHash.high (h (pairQuery l I H li ri))) :
+    ∃ t k, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
+      k ≤ 2616 ∧ Realizes l I H t ∧ t.pc = LogHeads.missPC l := by
+  obtain ⟨t,k,pre,tr,_,rest⟩ := a.run_miss_head one h dup
+  exact ⟨t,k,pre,tr,rest⟩
+
+#print axioms MatchAt.run_miss_head
+#print axioms MatchAt.run_miss
 
 end Alias29.U2752.LogHeap.Logical

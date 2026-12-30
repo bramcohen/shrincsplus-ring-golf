@@ -461,6 +461,17 @@ theorem frame_off {j : ℕ} {off : Word} (hj : j < count l) (ho : off.toNat < 64
   rw [BitVec.toNat_add,addr_lt hj]
   omega
 
+theorem HeadFrame.row (hj : j < count l)
+    (keep : ∀ q, q ≠ addr j + 24 → t.getMem q = s.getMem q) : HeadFrame s t := by
+  intro q lo _ _
+  apply keep
+  rintro rfl
+  have := LowerFrames.count_le l
+  rw [frame_off hj (by decide),show (24 : Word).toNat = 24 from rfl] at lo
+  omega
+
+#print axioms HeadFrame.row
+
 theorem rec_off {j k : ℕ} {off : Word} (hj : j < count l) (hk : k < capacity l j) (ho : off.toNat < 32) :
     (recAddr l j k + off).toNat = (lists l j).toNat + 32 * k + off.toNat := by
   have := lists_fit hj
@@ -509,6 +520,17 @@ theorem MatchAt.keepAt (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
   apply nt i e
   rw [q,rec_off a.here.active.2 (by omega) (by decide)]
   rfl
+
+theorem MatchAt.headFrame (a : MatchAt l I H s li ri)
+    (st : Stored s t v H.top.recs.length m tw) : HeadFrame s t := by
+  intro q lo hi _
+  have ha := a.here.active.2
+  have base := lists_low ha.le
+  have := LowerFrames.count_le l
+  exact a.keepAt st rfl q (by omega) (by rw [addr_lt ha]; omega)
+    (.inl (by omega)) (fun i _ => by omega)
+
+#print axioms MatchAt.headFrame
 
 theorem MatchAt.frame_keep (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) {off : Word} (ho : off.toNat < 64)
