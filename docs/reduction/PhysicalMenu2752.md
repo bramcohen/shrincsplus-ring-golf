@@ -389,3 +389,38 @@ The only use of L is membership of this child. Thus the metadata
 transports by inclusion and either fresh completion can enlarge L.
 
 [PhysicalMenuPayload2752](../../src/PhysicalMenuPayload2752.lean) gives fill, link monotonicity and projection to the earlier metadata conditions.
+
+## Using a single grid marginal
+
+For each context keep the whole sequence of requests. Use one label
+box for all the steps of that context. The reader can change the tested
+coordinate from step to step. Write g(c,x) for the destination
+population index (including the pair) and assume for every rational
+observable f on that index the source marginal identity
+
+    ∑ ω a s f(ω,a,s) = ∑ c scale(c) ∑ x∈box(c) weight(c,x) f(g(c,x)).
+
+This is an input about the population, independent of the choice of
+tests. Include unused copies with no live requests and the zero charge
+extension. If using a normalized probability space, multiply all scales
+by the total grid cardinality. A destination determined using extra
+choices can be handled by retaining their independent random seeds in
+the context, provided they do not change the probe replay premises.
+
+For each i and allowed x, if the actual live middle event holds,
+the request is active and has M.Hit. The correspondence between val
+and encode x gives a winning probe by Request.hit. For that step
+a nonempty probe incurs one middle charge. Therefore M evaluated
+at g is bounded by the sum of win indicators (union bound) and Z
+at g dominates the sum of nonempty-probe indicators. These are
+pointwise implications, with no rate in either premise.
+
+Apply the marginal first to M. At fixed c replace the integrand by
+the win sum using nonnegativity of weights. Commute the two finite
+sums. Each inner sum over x is the filtered win mass. Request.stable
+and partial_average bound it by the filtered test mass times ceiling.
+Commute back, then apply the pointwise charge bound. Multiply by
+the nonnegative scale, sum and apply the same marginal to Z in
+reverse. This gives eM using a single transport identity rather than
+two aggregate inequalities. It needs no selection made at a dummy
+step and does not condition the exterior on the future history.
