@@ -42,9 +42,9 @@ theorem side_dispatch (side : SideFrame s u) (sel : AtSelect d u v)
   exact (a.frame x ⟨ne,.inl (by omega),.inl (by omega)⟩ (.inl (by omega))).trans
     ((mem x pad).trans ((sel.frame x (.inl low)).trans (side x hx)))
 
-theorem physical (a : ScanAt z tree h mark fs i j old)
+theorem physical_tight (a : ScanAt z tree h mark fs i j old)
     (r : Ring extra old dec p (2^25-(i+1)) (26-(j+1)) s) (tab : HasCounts s) :
-    FixedSegment image h (Start z tree h mark fs i j p s) s 807293 45051910 := by
+    FixedSegment image h (Start z tree h mark fs i j p s) s 807293 32881286 := by
   have lo : 4 ≤ (height p).value.toNat := by cases height p <;> decide
   have hi : (height p).value.toNat ≤ 6 := by cases height p <;> decide
   obtain ⟨u,path,done,side⟩ := to_clear_side h r.pc r.base (congrArg BitVec.toNat r.height)
@@ -65,6 +65,12 @@ theorem physical (a : ScanAt z tree h mark fs i j old)
     (fun w e => by change w = v at e; subst w; exact last)
   exact joined.weaken (price_bound lo hi) (by decide)
 
+theorem physical (a : ScanAt z tree h mark fs i j old)
+    (r : Ring extra old dec p (2^25-(i+1)) (26-(j+1)) s) (tab : HasCounts s) :
+    FixedSegment image h (Start z tree h mark fs i j p s) s 807293 45051910 := by
+  exact (physical_tight a r tab).weaken le_rfl (by decide)
+
 #print axioms side_dispatch
+#print axioms physical_tight
 #print axioms physical
 end Alias29.U2752.LogCap.OwnerStart

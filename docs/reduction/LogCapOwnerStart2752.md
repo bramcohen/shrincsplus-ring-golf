@@ -53,3 +53,36 @@ Keep the charged rows, dispatch, search composition and retry
 projections separate. The address cases require only fixed comparisons
 and arithmetic. Use the installed steps once and retain the original
 budget by weakening after composition.
+
+## Closing either return
+
+### Approach and estimate
+
+Compose the setup with one search including every interleaved cache
+operation, then close either status. Reclaim the 12170624 ordinary
+cycles left by the setup. This allows 1938936 blocks and 655300207
+ordinary for the search, including root callbacks.
+
+### Proof
+
+The middle segment may return a selected owner with a ready opening.
+Apply `selected_segment` to the installed opening layout and tail
+code with the common reject path. This spends zero blocks and 84945
+ordinary. Alternatively recover the caller PC, stack, retry state
+and status 0 or 4. In each height the link is the caller PC of the
+corresponding failure row. Apply `Retry.back` and `Back.exit` with
+the installed windows. Its charge of 54 ordinary fits the same reserve.
+There is one endpoint per execution.
+
+The totals are 807293 + 1938936 = 2746229 blocks and
+32881286 + 655300207 + 84945 = 688266438 ordinary. The middle allowance
+covers 2 × 63620 + 1150000 search blocks and 13504 × 49 menu blocks.
+After 603699008 ordinary search, 13504 × 2630 menu and 14 × 65536 draw
+allowance, 15168175 ordinary remain for control. The bound is conditional
+on a single charged search from the installed state to one of the
+two returns. No additional cost for decoding is charged here.
+
+### Lean cost
+
+Eliminate the two endpoint cases before binding the setup to the search.
+The final composition uses two segment binds and closed arithmetic.
