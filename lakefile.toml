@@ -5489,6 +5489,7 @@ globs = [
   "SourcePrefixColumns2752",
   "SourcePrefixRadix2752",
   "SourcePriceStep2752",
+  "SourceProjectedCheck2752",
   "SourcePulse2752",
   "SourceQuick2752",
   "SourceRankPrice2752",
