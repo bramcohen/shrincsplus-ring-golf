@@ -79,12 +79,19 @@ theorem sel_unique (r k : Nat) (hr : r < 61) (hk : k ≤ KOf q m c) (h : InStage
   have := h2 (by omega)
   omega
 
+/-- The reference levels of the profile at rate `r`. -/
+def refLevels (q i m g : Nat) (c : Int) (r : Nat) : List Nat :=
+  match small q r m c g with
+  | some t => levels i t
+  | none => []
+
 /-- At its own stage the reference row value is the row of `levels`. -/
 theorem refRow_sel (i r jj : Nat) (hr : r < 61) (feas : ¬ (q < m ∨ (8 * (q - m) : Int) < c))
     (hjj : jj < CUT + 1 - min i CUT) :
     refRow i m g c (sel q m g c r) r (min i CUT + jj) =
-      (match small q r m c g with | some t => levels i t | none => []).getD jj 0 := by
+      (refLevels q i m g c r).getD jj 0 := by
   obtain ⟨h1, h2, h3⟩ := sel_spec q m g c r hr
+  unfold refLevels
   rw [small_eq q r m g c _ hr feas h1 h2 h3]
   dsimp only
   rw [levels_eq, List.getD_eq_getElem _ _ (by simpa using hjj), List.getElem_map, List.getElem_range]
