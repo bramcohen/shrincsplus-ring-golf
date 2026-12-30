@@ -107,3 +107,37 @@ above; `halt_post` stays for the last step, t = T.
 3. O2, O4, O5, then the pack (`TypedSig.halt`) and `halt_post`.
 4. O3, the search induction: the largest new piece.
 5. Worker 2's candidate composition for the verifier half.
+
+## Seek invariant J (draft statement for review)
+
+Done in Lean so far: `owner_search` (SignLogCapIssueOwnerLoop2752) and
+`callback_exits` (SignLogCapIssueCallback2752), with J abstract. The existing
+FirstPass Lean (Point, Checkpoint, Arrival, ChildSteps) takes its data
+invariant X : OwnerData as a parameter. No module defines X concretely, so J's
+data part is new. Proposed shape, using the trace spec's B and the ChildInsert
+note's X(k,s,m) without the potential m (the bounded induction needs none):
+
+    J x := OwnerFrame z tree h mark fs i j p x ∧ B x ∧
+      ∃ k, k < 24500 ∧ Point l p c a sa k x ∧ Seek k x
+
+    Seek k x :=
+      Ports x ∧          -- ChildInsert "Interface": x27 = 131, (x5,x10,x11,x12) =
+                         -- (0,0x2000,64,0x2040), words 0x2008 and 0x100008 = word 4320
+      Installed x ∧      -- static frame fields LIMIT, LEFT, PARENT, MOD, HEADER or tip
+                         -- number, per the (H, depth) capacity and modulus table
+      Suspended x ∧      -- per nonroot frame: occupied first-run prefix with END,
+                         -- STEP and CUR, the pending supplier stack and earlier-partner
+                         -- positions ("Suspension invariant")
+      Banks k x ∧        -- depth one: planted lists at ceil(k/2), floor(k/2); head and
+                         -- next chain per tag ("Storage and the tip case")
+      Cache x ∧          -- each nonzero flag at +56 certifies its chain at h
+      Trees x ∧          -- EntryTree at each committed record, Allocated P, child
+                         -- occurrences with tag equation and payload; for a tip the
+                         -- menu requests, nonce and chain values
+      Twins x            -- the actual twin flags
+
+Open points: (1) Suspended refers to the successful lists R of "Which lists are
+being executed". The trace spec rules out Good, so in the bounded statement
+Suspended must name the actual stored records rather than R. (2) Each component
+needs a move lemma across the seek steps and across Done and Resume. Each
+component is a new definition, so the statements need a strong-model author.
