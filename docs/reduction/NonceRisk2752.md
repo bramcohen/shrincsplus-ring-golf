@@ -274,3 +274,6 @@ tuple. It applies activity before summing, retaining the full fibre.
 [NonceReplay](../../src/Uniform2752NonceReplay.lean) separates strict
 real-prefix exclusion from service agreement until a middle hit.
 The predicates are indexed by execution step on the two paths.
+
+[NonceSlots.charge](../../src/Uniform2752NonceSlots.lean) builds the
+two embeddings into middle hits and padding using the 15-call ordinal.
