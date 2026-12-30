@@ -1218,3 +1218,5 @@ The final assembly uses the well-formedness projections at dates
 the respective step projections. The original receipt theorem then
 applies without new assumptions. Keep the dense public helper
 statements available on their original paths, outside this probe.
+
+[ShrinkStops2752](../../src/ShrinkStops2752.lean) joins separately checked slices. A standalone 2,002-rank arithmetic example with 32 auxiliary decisions checked without axioms.

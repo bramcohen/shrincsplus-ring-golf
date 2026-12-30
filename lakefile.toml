@@ -4710,6 +4710,7 @@ globs = [
   "ShrinkSix2752",
   "ShrinkSlice2752",
   "ShrinkStepRange2752",
+  "ShrinkStops2752",
   "ShrinkTrie2752",
   "ShrinkTrieCache2752",
   "ShrinkTrieJoin2752",
