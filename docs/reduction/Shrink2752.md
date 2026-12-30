@@ -1030,3 +1030,54 @@ Pointwise rewriting in checkRange gives the same range theorem.
 [ShrinkTrieCache2752](../../src/ShrinkTrieCache2752.lean) gives equality of the shared checker and the sparse checker as functions of rank.
 
 [Uniform2752FinalPProductCell12_16StepB2Cached2752](../../src/Uniform2752FinalPProductCell12_16StepB2Cached2752.lean) runs the same slices with shared offers for a separate timing comparison.
+
+### One final division for a whole contract core
+
+This variant of ReaderTime's P5 moves the quotient and mask past
+the sum of edges. Use B=2^144, U(n)=1+B+…+B^(n−1), U(0)=0.
+For each edge let (T,P) be its successor, F its flat weight and
+D the list of shift-weight pairs (r,w). Store or compute the pair
+
+    M = ∑ w,    W = ∑ w B^(19−r).
+
+Over all edges compute three natural numbers, independent of s,
+
+    A = ∑ (F+M)T,    C = ∑ FT,    Z = ∑ PW.
+
+Define X = Z+C U(70). For s<4 and A<B return
+(A,(X / B^(19+s)) % B^48). If A≥B retain the original edgesAcc.
+All stored shifts must satisfy r<20 and all 72 low digits of each
+P must be ≤T. These follow from checkContractMeta and successor
+well-formedness for active cores. No bound on digits ≥72 is needed.
+
+Here is the exact invariant. Define Cut(B,d,X,A,Y) to mean
+
+    ∃ L H, X = L+B^d (Y+B^48 H), L ≤ A U(d), Y ≤ A U(48).
+
+Cuts add componentwise and scale by a natural, without bounds on
+the total A. When A<B, both bounds are strict against their
+respective powers since (B−1)U(n)+1=B^n. Division and remainder
+therefore give exactly Y, even if the high parts are very large.
+
+For any n with the first n digits of P bounded by T,
+P % B^n ≤ T U(n). Induct on n by peeling off the least digit,
+using U(n+1)=1+B U(n). Apply the result at n=r+s and again to
+P/B^(r+s) at n=48. The last needed digit is at most 69. Splitting
+twice by Euclidean division and multiplying by B^(19−r) proves
+
+    Cut(B,19+s,P B^(19−r),T,(P / B^(r+s)) % B^48).
+
+Indeed the low remainder scales by B^(19−r) and
+B^a U(b) ≤ U(a+b) by U(a+b)=U(a)+B^a U(b). Scale by w and
+add by induction on D. This proves the cut for PW with scalar MT
+and the exact second component of shiftsAcc, including repeated
+shifts and empty lists. Its first component is MT by the same
+induction. For a flat term split U(70) first at d=19+s and then
+at 48 using 70=d+48+(3−s). Scale by FT. Add all cuts by induction
+on the edge list, obtaining the stated X with scalar A and output
+precisely edgesAcc's second component. The original panelOnes is
+U(48) and panelMask_eq_mod converts its bit mask. The argument
+also covers T=0 and zero weights. Neither intermediate truncation
+nor a hypothesis about non-overflow of the unused high digits
+is required. In a sparse audit evaluate the core at the quotient
+of the address by four, preserving all other coordinates.
