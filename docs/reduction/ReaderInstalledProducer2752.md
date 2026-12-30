@@ -140,3 +140,32 @@ address.
 
 ReaderInstalledDeep2752 gives the recursion, the ordinary Prescribed
 proof, and invariance of U under edits outside the genuine reads.
+
+## The earlier active sign
+
+Use the banked service of R9aPaymentPanel2752. The unbanked
+Prepared interface quantifies over every ready scan and the payments
+premise only exposes ScanAt. The banked payment induction uses ScanB
+with the extra bank invariant. Keeping the actual initial scan from
+the installed boot avoids any claim that an arbitrary ScanAt implies
+that invariant. The required observation for the nonce proof is the
+successor equality at one sign, so only this instance is needed.
+
+    theorem trialWriterB (w : Trial K) (b : PanelData w) {u : ℕ}
+        (ag : w.Agree u) (active : w.Active u)
+        (panel : ∀ m k es rel, Run w.p w.tree w.x u = ((Raw.sign m k,es),rel) →
+          ∃ pair tree, ∃ d : w.InstalledAt b m pair tree,
+            w.FieldsAtReturn b es m rel d.plan)
+        (sign : IsSign w.p w.tree w.x u) : w.Agree (u+1)
+
+Decompose sign once and use that exact node in active and panel.
+The installation gives the actual top and boot, retained witnesses,
+and digest scan cells. The fields concern precisely its plan. Apply
+preparedB, which obtains the banked first scan from this boot and
+uses the failed or returned alternative for each paid visit. Apply
+replyB with physicalBootGoal to the successful retained signature
+from active. Its result identifies the panel reply with some z,
+and the symmetric honest output identifies this with the sign
+machine reply. Apply sign_step and trialNext at u. No clear
+hypothesis about a later portion of the trial enters this argument.
+The displayed panel witnesses remain required at the earlier sign.
