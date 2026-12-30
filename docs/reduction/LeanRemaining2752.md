@@ -58,7 +58,7 @@ are under `bramcohen/` with the prefix omitted for readability.
 
 | ID | Main | Exact required result | Branch | Next proof |
 |---|---|---|---|---|
-| T | Missing | `images2752 = SignerLog.sub` | B, H1s, W8 | Port Images2752 and SignLogImage2752 together. Use `SignerLog.sub_eq.symm`. Main uses Signer.image. Keep the old definition under legacy2752. Neither G1 nor w10-capsplit at 9c1dd1ff6 closes T. Size equality alone cannot transfer the experiment. |
+| T | Missing | `images2752 = SignerLog.sub` | B, H1s, W8 | Port Images2752 and SignLogImage2752 together. Use `SignerLog.sub_eq.symm`. Main uses Signer.image. Keep one copy of legacy2752. B defines it and the four legacy2752_* lemmas in both Images2752 and LegacyImages2752. If keeping the block in Images2752, reduce LegacyImages2752 to a re-export. Neither G1 nor w10-capsplit at 9c1dd1ff6 closes T. Size equality alone cannot transfer the experiment. |
 | G | Proved | `∀ h sk, 380724 ≤ Alias29.Contest.calls h (Alias29.Contest.machinePrograms images2752 .keygen sk)` | — | KeygenFloor.hkg in Uniform2752KeygenPrefix. Keygen unchanged by T. |
 | X0 | Proved | `RankStepHoldsNarrow` and chosen root costs | — | Uniform2752FinalPProductRankSlicesAll and RootCostV5N. The 40 Product and 44 Aligned cells need no new supplier. |
 | R | Stated | `∀ (a : ShrincsGolf.Adversary images2752.sizes) (Q : ℕ), 380724 ≤ Q → Q - 2 ≤ 2^127 → Reader2752 a Q` | B for T | Sol after R1–R11. Apply LogReader.ofRecord with the same four rows, RowFactors and T. |
