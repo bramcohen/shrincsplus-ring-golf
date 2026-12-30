@@ -1163,3 +1163,7 @@ buffer by ColumnWay.preserve. A second write to its marked slot would
 force equal serials by target.tag_unique, contradicting serial_ne under
 the stated bounds. The nonwrite part of ColumnWay.result now transports
 marked. No output equality is inverted.
+
+ReaderInstalledForwardLine2752 implements the prefix invariant by
+projecting each forward column to the existing column theorem for
+nonwrites. Queue verification pending.
