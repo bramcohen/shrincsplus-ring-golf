@@ -743,3 +743,58 @@ proof, and adding the signing function changes only the menu payload.
 ReaderInstalledRunGrid2752 transcribes §13.1 as gateFields, advance and
 runGrid. The queue check is pending. PriorEvidence refers to usable active
 sign steps, including steps on a trajectory that may fail later.
+
+## 14. Recover the paid callback without assuming a prepared reply
+
+It suffices at each retained place to have upper success and one winning
+physical order at a picked word. Specifically, let OrderAt w m p pair mean
+
+```lean
+Passed (S w.sk m 0 0) w.h p ∧
+∃ sa a, pick (mark pair) a = some p ∧ WinningOrder w.sk m w.h p sa a
+```
+
+For PickedOrders take salt zero and the word from picked_at. In general
+WinningOrder.successful at this word and salt supplies Witness. This
+uses a single order at a place, with no assertion that the entire menu
+wins for every salt. Match.install now gives InstalledAt for the active
+message via topAgreement, independently of the callback payload.
+
+For `d : w.InstalledAt b m pair tree` and a reached successful T, use a
+second instance of the banked payment induction. Choose its output
+predicate at i,p to be
+
+```lean
+∃ (x : Paid) (s t : MachineState),
+  x.sk = w.sk ∧ x.m = m ∧ x.h = w.h ∧ x.i = i ∧ x.p = p ∧
+  x.a = d.plan.word i ∧ x.r = b.d.line (b.r m) i ∧
+  ReturnedOffer x s t ∧ Arrived (tailEntry w.sk m) w.h t
+```
+
+The boot arrival supplies both the initial bank and startup. At a paid
+step form x from the scan and the payment. Apply paidSplit with that
+bank. A zero supplies the failure required by PaymentsB, by selectPhys_some
+and the failed visit. A success supplies x, the callback, and its arrival
+by composing the scan advance with ReturnedOffer.arrived. The salt
+equation is panelSalt at the active index. Apply from_banked at T.
+No offered-fields lemma enters this induction.
+
+For the actual retained signature z the result is
+
+```lean
+∀ T, Arrived (tailEntry w.sk m) w.h T → Issued.Halt im T →
+  readOutput sub.sizes sub.layout .sign T = z →
+  ∃ (x : Paid) (s t : MachineState),
+    x.sk = w.sk ∧ x.m = m ∧ x.h = w.h ∧ w.kept x.p ∧
+    issuedKey w m z = (x.r,x.a.toFin) ∧
+    ReturnedOffer x s t ∧ Arrived x.entry x.h t ∧
+    Arrived x.entry x.h T ∧ Issued.Halt im T
+```
+
+Use from_offer at the arrival to read the salt from z. Rewrite the ask
+using b.frame at the same index. This gives the displayed ticket identity,
+and read_pick at the selected word gives the place, hence retention.
+Rewrite the two arrivals by the secret, message and hash equations.
+The returned-offer certificate is now the only search trace needed to
+relate a retained output to the installed numeric row. The table remains
+fixed before this proof, independently of which callbacks were reached.
