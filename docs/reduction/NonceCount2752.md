@@ -892,3 +892,44 @@ the signing row when present. The scan-success obligation is now
 on a member before any choice of halves, with no claim that every
 arbitrary normalized table succeeds. The added upper sets are
 part of the template before taking any column room premise.
+
+### An optional scan suffices on the full carrier
+
+The previous sufficient hypothesis ScanSuccess asks too much of eligibility.
+For any eligible ticket, replacing its ordinary table by any table leaves
+the ticket eligible. In particular the option case `none` cannot be ruled
+out by that test. At the interface, take a missing result and pair (0,0).
+The equation `none = some (0,0)` is false, yet the compiled key uses
+exactly that pair by KeygenTie.plan. This is a counterexample for the
+option interface, without an assertion of realizability for a particular
+physical hash table.
+
+Use instead
+
+    scanAt := (evalWithAnswerFn H (Top.root Top.scanFull sk)).getD (0,0)
+                = r.signing.pair
+
+and set the pair in scanInput to (memberScan t).getD (0,0).
+Applying getD to scanOptional proves scanAt on every column without any
+success premise. For generated, prove actualDefaultPacket, the statement
+of actualPacket with the changed scan equation. Substitute the defaulted
+pair. By Keygen.Local.run the root input is the optional narrow image
+with default (0,0). This equals the narrow image of the defaulted pair by
+the two option cases, since narrow preserves zero. Replay the same three
+root cells as in actualPacket. Hence grid and runMatch still hold.
+
+For advance let w be the actual trial, and extract a message from IsSign.
+Active gives a successful signature at that message. The following
+implication is independent of the installed row.
+
+    activeTop (act : w.Active t) (sign : IsSign w.p w.tree w.x t)
+      (eq : (evalWithAnswerFn w.h (Top.root Top.scanFull w.sk)).getD (0,0) = p) :
+      evalWithAnswerFn w.h (Top.root Top.scanFull w.sk) = some p
+
+In the some case this follows by substitution. In the none case use
+from_result physicalBootGoal on the successful signature. As in issuedOffer,
+outerMiss gives a reached state with the missing result flag. CapIssue.miss
+gives a path from there with impossible successful postcondition. Peel the
+reached prefix from the successful run and apply halt_post to contradict
+that postcondition. Thus Match.prior still receives genuine success.
+Neither inactive columns nor failed signing paths require a boot witness.
