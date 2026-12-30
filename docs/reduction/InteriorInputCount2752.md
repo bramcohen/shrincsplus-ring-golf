@@ -78,9 +78,36 @@ are insufficient to justify reuse.
 | Complete sequences of vector identifiers | 9,704 | 9,704 |
 
 Even free indexing of the masked keys would eliminate only
-12.36% of ordinary calls in this scheme. Some are already
+12.35% of ordinary calls in this scheme. Some are already
 shared by the existing flag classes at blocks zero to two.
 The large reduction in early prefixes applies to two-site
 charges which never call the tariff evaluator.
 
 Run `python3 -I -B docs/reduction/scripts/InteriorPrefixCount2752.py`.
+
+## Actual numeric equality at price calls
+
+The structural comparison is deliberately conservative. Replay
+the entire plan with a wrapper around the ordinary price call.
+First intern equal tariffs as above. Store the tariff identifier
+and all ten rounded inputs as eleven unsigned 16-bit integers.
+The packing checks the range, so the key is injective and
+Python set equality compares all its bytes. Retain the reference
+price for every call, including hits, to avoid changing the
+forward selection. This measures the possible reuse by a cache
+of whole price calls with arbitrary sharing across bands.
+It excludes sites, transport tables, fronts, guards, early and
+terminal charges, and the cost of proving cache hits.
+
+The replay gives **1,041,457 distinct calls in 1,589,312**
+(65.53% distinct). At a nominal 7.9 hours, scaling the entire
+run by this ratio would still give 5.18 hours. This optimistic
+model assumes uniform cost and free global cache hits. In fact
+even a hit needs all ten inputs. Using the measured 3.94 s
+and 1.89 s at 34 and 8 ordinary slots as a two-point fit gives
+1.26 s per band plus 0.079 s per ordinary slot. Scaling only
+the latter term gives about 6.25 hours, before load keys. These
+are estimates. Neither calculation establishes a lower bound
+on a different arithmetic implementation.
+
+Run `python3 -I -B docs/reduction/scripts/InteriorPriceCount2752.py`.
