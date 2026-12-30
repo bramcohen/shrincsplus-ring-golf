@@ -54,11 +54,11 @@ structure WriteTable (r : Retained x d w z s i) where
       (shallow (profileIndex r.a) l)) (Verifier.DrawEntry.tree r.a l)
       (Verifier.TreeHead.children l (leafWord r.a l) (r.tipAt Y l) (BitVec.ofNat 128 (labels r.pr l)))
       (r.nodes l.succ 0)
-  later : ∀ (l : Fin 4) m, m < repeats (profileIndex r.a) l.succ →
-    PairWriteAt x.h (foldHeader (treeKind l) (r.dirAt l >>> m)
-      (BitVec.ofNat 64 (shallow (profileIndex r.a) l + 1) + BitVec.ofNat 64 m))
-      (Verifier.DrawEntry.tree r.a l) (rawPair r l.succ (r.nodes l.succ) (r.dirAt l) m)
-      (r.nodes l.succ (m+1))
+  later : ∀ m, m < repeats (profileIndex r.a) 4 →
+    PairWriteAt x.h (foldHeader (treeKind 3) (r.dirAt 3 >>> m)
+      (BitVec.ofNat 64 (shallow (profileIndex r.a) 3 + 1) + BitVec.ofNat 64 m))
+      (Verifier.DrawEntry.tree r.a 3) (rawPair r 4 (r.nodes 4) (r.dirAt 3) m)
+      (r.nodes 4 (m+1))
 
 def WriteTable.records (c : WriteTable r) : CreationTable r := by
   refine ⟨c.A,c.M,c.Y,c.head,c.rows,c.ownerStart,c.ownerCompared.matched,c.topCompared.matched,
@@ -75,8 +75,8 @@ def WriteTable.records (c : WriteTable r) : CreationTable r := by
     rw [BitVec.ofNat_toNat] at eq
     rw [eq] at got
     exact got.symm
-  · intro l m hm
-    have got := pairParent (c.later l m hm)
+  · intro m hm
+    have got := pairParent (c.later m hm)
     rw [mergeFold] at got
     exact got
 

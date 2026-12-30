@@ -1,5 +1,5 @@
 import SignLogRetainedEdges2752
-import SignLogRetainedMatched2752
+import SignLogRetainedTrees2752
 import SignLogLinkedRows2752
 
 /-! See SignLogRetainedJoin2752.md. -/
@@ -55,8 +55,11 @@ structure CreationTable (r : Retained x d w z s i) where
   columns : ∀ l v, DrawRead r l (r.pair l) v → Columns x.h r.a r.wire l v (Y l)
   leaves : ∀ l : Fin 4, Verifier.TreeHead.result x.h (profileIndex r.a) l (leafWord r.a l)
     (Verifier.DrawEntry.tree r.a l) (r.tipAt Y l) (BitVec.ofNat 128 (labels r.pr l)) = r.nodes l.succ 0
-  trees : ∀ l : Fin 4, TreeMade r l.succ (r.nodes l.succ) (treeKind l) (Verifier.DrawEntry.tree r.a l)
-    (r.dirAt l) (BitVec.ofNat 64 (shallow (profileIndex r.a) l + 1))
+  topTree : TreeMade r 4 (r.nodes 4) (treeKind 3) (Verifier.DrawEntry.tree r.a 3)
+    (r.dirAt 3) (BitVec.ofNat 64 (shallow (profileIndex r.a) 3 + 1))
+
+theorem CreationTable.trees (c : CreationTable r) : ∀ l : Fin 4, TreeMade r l.succ (r.nodes l.succ) (treeKind l) (Verifier.DrawEntry.tree r.a l)
+    (r.dirAt l) (BitVec.ofNat 64 (shallow (profileIndex r.a) l + 1)) := c.head.allTrees c.topTree
 
 theorem CreationTable.matchesAt (c : CreationTable r) : ∀ g, MatchedAt r g (r.nodes g) :=
   c.head.allMatched c.ownerMatches c.topMatches
@@ -88,6 +91,7 @@ theorem CreationTable.path (c : CreationTable r) (l : Fin 4) :
 #print axioms Retained.tipAt
 #print axioms Retained.endpoint
 
+#print axioms CreationTable.trees
 #print axioms CreationTable.matchesAt
 #print axioms CreationTable.draws
 #print axioms CreationTable.climb

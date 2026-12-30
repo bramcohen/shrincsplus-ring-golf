@@ -15,7 +15,7 @@ variable {l : Layer} {I : Inputs} {H G K : Heap} {s : MachineState} {h : Hash}
   {j k li ri : ℕ} {c : Config}
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (packCell mergeWords StoredTag)
 open LowerFrames (count)
-open Signer.Scan (Lower)
+open Alias29.U2752.Signer.Scan
 variable {t : MachineState} {a : Word} {tag : BitVec 32}
 open Attached (lower)
 open Attached.Route (Picked depth row)
