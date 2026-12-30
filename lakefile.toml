@@ -22650,4 +22650,5 @@ globs = [
   "SignLogHeapRuleMatchRun2752",
   "SignLogMatchedRoot2752",
   "SignLogHeapRuleChildRun2752",
+  "SignLogHeapRuleChildMiss2752",
 ]
