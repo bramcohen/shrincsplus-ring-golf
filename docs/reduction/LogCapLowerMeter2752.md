@@ -242,3 +242,32 @@ and root pointer stay fixed. The caller's link, control count,
 safe memory and refusal pad are disjoint from that single write.
 Keep the actual two steps proofs composable and handle the two
 orientations by choosing the ordered pair once.
+
+## Empty suffix
+
+Exhaustion takes the advance branch at seek word 51 in at most
+14 steps. The root controls and step register survive the scan
+and its memory is unchanged. The four-step advance increments
+the low counter and clears the high cursor at 0x92058.
+Thus the two banks, caller, count and refusal pad survive, and
+the root is fresh for the next half-step. The bound on the next
+step follows from the root capacity. This costs at most 18
+ordinary from the scan call, or 37 from the resume PC. Apply
+advance_half_step and use a shared memory relation for states
+differing only at 0x92058.
+
+## Composing consecutive matches
+
+Keep the two resident banks, root step, supplier base, and a
+linked path for each partner remaining in the suffix. A hit
+changes only the cursor. The supplier base is read at 0x92080
+or 0x920c0 and is preserved by that store and the callback.
+The step field, left link, mode and root registers survive the
+callback by its frame and restored snapshot. All remaining
+paths read only high record cells. On Again, drop the first
+partner, transport the remaining paths and apply the reload.
+Together with the previous case this gives the two alternatives
+at a resumed seek, a fresh root in at most 37 instructions or
+another offer in at most 38. Neither alternative increases the
+remaining suffix length. Only the offer case can recur without
+advancing the root, and that case consumes a partner.
