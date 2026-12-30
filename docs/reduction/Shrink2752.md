@@ -1665,3 +1665,24 @@ so removing the four pair caches from its closure also requires redirecting
 that dependency. The thirteen original files total 686,159 bytes.
 
 The direct modules occupy 510 and 1,745 bytes. The separate 3,778-byte [audit](../../src/ShrinkScaleAudit2752.lean) checks all four banks, nine ordered lists and nine lengths. The 33 theorem reports await the kernel.
+
+### Scale deployment boundary
+
+There are 24 edges into the thirteen files from 21 consumers. The four
+bank edges all start at ScaleBanks. Replace those imports with one module
+defining the same four public names as aliases of ScaleDirect.bankH.
+Redirect the twenty job edges to one interface retaining the ScaleFront
+import and the nine public job names. For public B, K use
+`(ScaleDirect.jobs_initial B K u).symm` to prove the old equation
+`jobs B K u = namedJobs`, where namedJobs unfolds to the direct producer.
+This proof works on either side of the ScaleBanks edit. The required
+lengths at 900, 501, 502, 503 are respectively 456, 656, 672, 684.
+StreamCell independently evaluates 500. Check all nine lengths directly
+with kernel reduction so none depends on a retired list.
+
+The two interfaces are replacement-only. Each exports names intentionally
+shared with the corresponding originals, so keep them out of the comparison
+modules. In a deployment remove all 24 edges together. Private sources must
+be redirected before they are overlaid. No change to a caller body is
+planned. A consumer that evaluates a chunk may pay extra time recomputing
+lists, so successful length probes alone would not validate deployment.
