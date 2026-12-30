@@ -665,3 +665,5 @@ also checks the two projections. This variant replaces the seven V
 files emitted by --tables when individual pair names are unused.
 
 [ShrinkProto2752](../../src/ShrinkProto2752.lean) implements the delta decoder and the branch congruence fork. The standalone fork theorem uses no axioms. A 64-read constant-row kernel test took 163 ms.
+
+[ShrinkProtoLeaf2752](../../src/ShrinkProtoLeaf2752.lean) lifts the 64 residue comparisons to an arbitrary index. A standalone three-leaf comparison using the fieldAt formula checked without axioms.
