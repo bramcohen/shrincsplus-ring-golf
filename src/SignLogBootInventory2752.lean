@@ -74,6 +74,16 @@ set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
+theorem childBelow {lo hi : Word} {a : BitVec 256}
+    (value : lo.toNat + 2^64 * hi.toNat =
+      a.toNat % 2^120 + (a.extractLsb' 128 64).toNat % 131 * 2^120) :
+    (Signer.TopTokens.child lo hi).toNat < 131 * 2^120 := by
+  rw [Signer.TopTokens.child,BitVec.toNat_setWidth_of_le (by decide),BitVec.toNat_append,
+    ← Nat.shiftLeft_add_eq_or_of_lt lo.isLt,Nat.shiftLeft_eq]
+  omega
+
+#print axioms childBelow
+
 theorem initialInventory {s : MachineState} {seed : BitVec 128} {h : Hash} {ra sp : Word}
     (a : Loaded .sign h seed ra sp s) : Inventory s := by
   have shape := walkShape a
@@ -104,18 +114,11 @@ theorem initialInventory {s : MachineState} {seed : BitVec 128} {h : Hash} {ra s
     omega
   · intro j lo hi p mem
     obtain ⟨rfl,rfl⟩ := onlySlot lo hi mem
-    obtain ⟨_,_,u,_,_,_,_,_,_,_,_,record,par⟩ := a.trace
-    constructor
-    · rw [Signer.TopTokens.child,BitVec.toNat_setWidth_of_le (by decide),BitVec.toNat_append,
-        ← Nat.shiftLeft_add_eq_or_of_lt (s.getMem 0x4bbb50).isLt,Nat.shiftLeft_eq,
-        par.keep 0x4bbb50 (by decide) (by decide),
-        show (0x4bbb50 : Word) + 8 = 0x4bbb58 from rfl,par.keep 0x4bbb58 (by decide) (by decide)]
-      have value := record.value
-      omega
-    · intro _
-      rw [show (0x4bbb50 : Word) + 16 = 0x4bbb60 from rfl,
-        par.keep 0x4bbb60 (by decide) (by decide),record.nonce]
-      decide
+    obtain ⟨_,_,_,_,_,_,_,value,_⟩ := a.readback
+    refine ⟨childBelow value,fun _ => ?_⟩
+    change (extractWord32 (s.getMem 0x4bbb60) 0).toNat < 5
+    rw [a.nonce]
+    decide
   · intro j lo hi
     have stop := heap.finish j lo hi
     have bound := heap.bound j lo hi

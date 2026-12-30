@@ -46,9 +46,9 @@ theorem twinData (exit : TopTwins.Exit u v n base) (hi : j < 824)
 theorem nonceBound (ptr : s.getReg .x4 = frame j) (tip : 412 ≤ j) (room : n < cap j)
     (count : listEnd s j = listStart s j + 32*n) : ((TopHash.nonce s).truncate 32).toNat < 5 := by
   have stop : (TopHash.slot s).toNat = listStart s j + 32*n := by
-    rw [TopHash.slot,ptr,toNat_zext32,← count]; rfl
+    rw [TopHash.slot,ptr,toNat_zext32,← count] <;> rfl
   have first : (TopHash.start s).toNat = listStart s j := by
-    rw [TopHash.start,ptr,toNat_zext32]; rfl
+    rw [TopHash.start,ptr,toNat_zext32] <;> rfl
   have val : (TopHash.nonce s).toNat = n := by
     change ((TopHash.slot s - TopHash.start s) >>> (5 : Nat)).toNat = n
     rw [BitVec.toNat_ushiftRight,BitVec.toNat_sub_of_le (by rw [BitVec.le_def,first,stop]; omega),
@@ -90,9 +90,9 @@ theorem Inventory.created (inv : Inventory s) (lo : 2 ≤ j) (hi : j < 824)
   obtain ⟨a,l,r,m,⟨p,parsed,pslot,entry⟩,tip,pair⟩ := fresh.fields inv lo hi ptr room count
   have first := inv.pool.first lo hi
   have slotN : (TopHash.slot s).toNat = start j + 32*n := by
-    rw [TopHash.slot,ptr,toNat_zext32,← first,← count]; rfl
+    rw [TopHash.slot,ptr,toNat_zext32,← first,← count] <;> rfl
   have startN : (TopHash.start s).toNat = start j := by
-    rw [TopHash.start,ptr,toNat_zext32,← first]; rfl
+    rw [TopHash.start,ptr,toNat_zext32,← first] <;> rfl
   have x4p : p.getReg .x4 = s.getReg .x4 := parsed.regs .x4 (by decide)
   have x4 : u.getReg .x4 = frame j := ((entry.kept .x4 (by decide)).trans x4p).trans ptr
   have x8 : (u.getReg .x8).toNat = start j + 32*n := by rw [entry.out,pslot,slotN]
@@ -118,10 +118,7 @@ theorem Inventory.created (inv : Inventory s) (lo : 2 ≤ j) (hi : j < 824)
     unfold Payload
     rw [zero,keep 8 (by decide),keep 16 (by decide),same]
     refine ⟨?_,by rw [entry.left]; exact tip,?_⟩
-    · rw [Signer.TopTokens.child,BitVec.toNat_setWidth_of_le (by decide),BitVec.toNat_append,
-        ← Nat.shiftLeft_add_eq_or_of_lt (u.getMem (TopHash.slot p)).isLt,Nat.shiftLeft_eq]
-      have value := entry.value
-      omega
+    · exact childBelow entry.value
     · intro hj b hb
       have source := pair hj b hb
       rcases (show b = 0 ∨ b = 1 by omega) with rfl|rfl
@@ -169,9 +166,9 @@ theorem Inventory.put (inv : Inventory s) (ptr : s.getReg .x4 = frame j)
   have first' := pool.first lo hi
   have firstT := h.pool.first lo hi
   have slotN : (TopHash.slot s).toNat = listStart s j + 32*n := by
-    rw [TopHash.slot,ptr,toNat_zext32,← count]; rfl
+    rw [TopHash.slot,ptr,toNat_zext32,← count] <;> rfl
   have startN : (TopHash.start s).toNat = listStart s j := by
-    rw [TopHash.start,ptr,toNat_zext32]; rfl
+    rw [TopHash.start,ptr,toNat_zext32] <;> rfl
   obtain ⟨low,high⟩ := allocation hi
   have capEq := walkCapacity lo
   have keep := store_mem_at (r := s) ptr hi room store slotN startN (by omega) (by omega)

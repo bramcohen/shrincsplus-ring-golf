@@ -30,12 +30,11 @@ theorem Inventory.children (inv : Inventory s) (lo : 2 ≤ j) (hi : j < 412)
     (∀ i < g.m, InList s (2*j) (w (read s (g.row i)))) ∧
     (∀ i < g.n, InList s (2*j+1) (w (read s (g.col i)))) := by
   have left : read s (node (2*j)+48) = g.l := by rw [← kids,input.leftStart]
-  have stop : read s (node (2*j)+52) = g.l+4*g.m := by rw [← kids,input.leftEnd]; rfl
+  have stop : read s (node (2*j)+52) = g.l+4*g.m := by rw [← kids,input.leftEnd] <;> rfl
   have right : read s (node (2*j+1)+48) = g.q := by
     rw [show node (2*j+1)+48 = g.kids+112 by rw [kids]; unfold node; omega,input.rightStart]
   have last : read s (node (2*j+1)+52) = g.q+4*g.n := by
-    rw [show node (2*j+1)+52 = g.kids+116 by rw [kids]; unfold node; omega,input.rightEnd]
-    rfl
+    rw [show node (2*j+1)+52 = g.kids+116 by rw [kids]; unfold node; omega,input.rightEnd] <;> rfl
   constructor
   · intro i lt
     have h := inv.outputs (2*j) (by omega) (by omega) i (by omega)

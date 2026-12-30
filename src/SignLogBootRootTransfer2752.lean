@@ -5,6 +5,8 @@ import SignLogIndexedBootProof2752
 See SignLogPhysicalBoot2752.md. -/
 namespace Alias29.U2752.Signer.Scan.HT3.Opening
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images.FieldTree (Node)
 open Alias29.Images.FieldTree.Sr (VT)
 set_option autoImplicit false

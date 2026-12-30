@@ -111,7 +111,7 @@ theorem topReturn (sk : SecretKey) (m : Message) (h : Hash) :
   rw [Nat.zero_add,evaluated_execute_zero] at cut
   have old : evalWithAnswerFn h (Riscv.execute Signer.image i (treeState (tailEntry sk m))) =
       { exit := .unfinished, state := r, cycles := j, compressions := 380724 } := cut
-  have start := withinPrefix stay (by rw [old]; rfl)
+  have start := withinPrefix stay (by rw [old] <;> rfl)
   rw [old] at start
   obtain ⟨t,k,finish,room,path⟩ := loadedReturn first.loaded
   exact ⟨r,t,i+k,first,finish,by omega,start.trans path⟩
