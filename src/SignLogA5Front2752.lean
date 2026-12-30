@@ -41,6 +41,8 @@ structure Front (x : Paid) (d w : MachineState) (y : ℕ) (u s a b : MachineStat
   table : HasCounts s
   ring : Ring retryExtra x.old d x.p x.n x.k s
   target : readTarget s = y
+  topBank : TopBank s
+  choices : nextBank .ht0 s
   trail : ∃ pr : PathWire.Prior x.p d s, pr.call2 = w ∧ pr.ring = s ∧
     HeadTrail pr ∧ HeadTrail.Inputs pr ∧
     ∀ l, ∀ j, j < Attached.count l →
@@ -55,7 +57,7 @@ structure Front (x : Paid) (d w : MachineState) (y : ℕ) (u s a b : MachineStat
 
 theorem firstSeeks (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) :
     ∃ s a b, Front x d w y u s a b := by
-  obtain ⟨s,pre,fr,ring,target,tab,pr,call,endAt,trail,inputs,marks⟩ :=
+  obtain ⟨s,pre,fr,ring,target,tab,top,bank,pr,call,endAt,trail,inputs,marks⟩ :=
     history x d w launch y u ready
   have salt : SaltWords x.r s := by
     have fuel : Uniform2752.GiveUp.Phys.LogCapPrefix.remFuel x.i = x.n := by
@@ -75,7 +77,7 @@ theorem firstSeeks (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) :
   have cost := RingRows.LogCharge.price_bound lo hi
   obtain ⟨i,left,il⟩ := run.left.prefixRun
   obtain ⟨j,right,jl⟩ := run.right.prefixRun
-  refine ⟨s,a,b,pre,fr,tab,ring,target,⟨pr,call,endAt,trail,inputs,marks⟩,
+  refine ⟨s,a,b,pre,fr,tab,ring,target,top,bank,⟨pr,call,endAt,trail,inputs,marks⟩,
     salt,goodJump _ _ _ rfl,run,run.initial,?_,⟨i,left,by omega⟩,j,right,by omega⟩
   intro q hq
   have := hq.bounds

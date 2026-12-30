@@ -10,14 +10,6 @@ set_option maxRecDepth 16000
 
 variable {s t z u d : MachineState} {x : Paid} {y : ℕ}
 
-def TopBank (s : MachineState) : Prop :=
-  ∀ k, k < 389340 → (OwnerCodec.bytes (Alias29.U2752.Retained.read s k)).toNat < 2^121 * 131
-
-theorem TopBank.move (b : TopBank s) (kept : Alias29.U2752.Retained.Kept s t) : TopBank t := by
-  intro k hk
-  rw [kept k hk]
-  exact b k hk
-
 theorem TopBank.marks (b : TopBank s) (leaf : (s.getMem 0x1100).toNat < 412)
     (j : ℕ) (hj : j < Attached.count .ht2) :
     (OwnerCodec.bytes (Attached.markValue .ht2 s j)).toNat < 2^121 * 131 := by
@@ -41,13 +33,12 @@ theorem badFirst (bad : ∀ k : ℕ, k < 42 →
   rfl
 
 theorem badHandoff (bad : z.getMem 0x70a90 = 2) : ¬ handedStep x d .ht2 s y u z := by
-  rintro ⟨_,_,_,_,_,_,_,stage,_,hand,bounds⟩
+  rintro ⟨_,_,_,_,_,_,_,stage,_,hand,bounds,_,_⟩
   have written := hand.after.marks 0 (by decide)
   have hi : (Attached.markValue .ht2 stage.first 0).third = 2 :=
     written.2.2.symm.trans bad
   exact highTwo _ hi (bounds.2.2 0 (by decide))
 
-#print axioms TopBank.move
 #print axioms TopBank.marks
 #print axioms badFirst
 #print axioms badHandoff
