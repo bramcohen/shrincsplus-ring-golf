@@ -4697,6 +4697,7 @@ globs = [
   "ShrinkSlice2752",
   "ShrinkStepRange2752",
   "ShrinkTrie2752",
+  "ShrinkTrieJoin2752",
   "ShrinkWellFormed2752",
   "Sibling",
   "SiblingAtoms",
