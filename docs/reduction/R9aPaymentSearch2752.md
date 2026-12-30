@@ -183,3 +183,48 @@ TopBank in addition to ScanAt. An actual banked induction preserves
 it at retries by `retryProgressB`. An application at the universal
 quantifiers of Payments must still obtain TopBank on every arrival
 to which it applies, or give an independent comparison there.
+
+## Banked scan and owner return
+
+To carry the bound at each reached payment, strengthen the scan
+induction itself. Use the same ScanB as the banked signer. At boot
+start at the actual returned tree and use the bank bound there.
+Follow the boot steps to the first scan while keeping its arrival.
+The bank is preserved by the frames of the direct and marked skip,
+as in `Banks.direct_exact` and `Banks.marked_exact`. On the physical
+zero branch require TopBank at that caller. The four caller steps
+leave memory unchanged, and the failure write only changes history
+addresses. Its frame therefore preserves the bank. Instantiate the
+AfterWrite continuation with ScanB on the extended list, using
+`ScanB.reenter` at the restored scan. This gives a literal prefix to
+the new cut, including the rejection alternative when the guard
+closes. The successful halt eliminates that alternative. The same
+fuel induction on the remaining absolute indices proves Selected
+with exactly the original Plan.Past, payment ordinals and scan cells.
+The banked payment and preparation hypotheses suffice to repeat the
+reply theorem. This proves no claim about a hypothetical unbanked
+arrival outside the induction.
+
+At the owner keep the paired search before the typed projection.
+Use the same finite induction as `A5.Live.pairedSeeks` in
+src/SignLogA5Induction2752.lean. Strengthen its budget conclusion.
+On failure both local retry cuts have parameter 49. This holds
+at the heap miss and at the failed callback by construction. The
+only possible constructor at 49 is a zero at the caller. On success
+retain the physical offer input, the chosen callback, its owner
+inputs and high frame. The two stored salt limbs at the ring come
+from Front.salt. SearchStart.storage preserves their addresses and
+OwnerInputs preserves them to the offer. Apply the saved slots and
+header at that operand, the physical choice bound at the high frame,
+and the source ranges at the selected menu. Together with the
+chosen callback these give Offer at the actual salt. Preserve the
+witness under prefix composition. The size induction and all step
+bounds are unchanged since these facts concern the same endpoints.
+A paired zero in the reference run implies the absence of issuance
+by the owner cut and log result lemmas. Combined with the earlier
+three true flags this identifies the owner failure of the visit.
+
+This specialization applies to the search with both actual and model
+operands in the A5 front. The independent positive-seek induction is
+also useful for a search supplied one callback at a time. Its generic
+transition hypotheses alone do not provide the model comparison.
