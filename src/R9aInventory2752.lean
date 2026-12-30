@@ -18,7 +18,7 @@ open Uniform2752.Digest (Place Mark pick)
 open Alias29.U2752.Signer.Scan
 open Attached.Route (height)
 open Stores.Owner.LogRows (alike paired heads_zero)
-open Retry.A5 (FreshCounters seekQuiet)
+open Retry.A5 (FreshCounters seekHeaders)
 open Issue (Prefix ownerStop)
 open RingRows.Twin.Cross (toClear)
 attribute [local irreducible] RingRows.price
@@ -53,6 +53,8 @@ structure SeekPair (h : Hash) (p : Place) (sa sb : Salt) (a b : BitVec 256)
   offer : OfferBase u v
   labels : SameLabels (height p).value.toNat u v
   fresh : FreshCounters u ∧ FreshCounters v
+  headers : Stores.Owner.LogRows.JoinHeaders.Installed (height p) u ∧
+    Stores.Owner.LogRows.JoinHeaders.Installed (height p) v
   inventory : InitialPair (height p) u v
 
 theorem commonSeek (h : Hash) {entry : MachineState}
@@ -65,14 +67,14 @@ theorem commonSeek (h : Hash) {entry : MachineState}
     ⟨l.pc,l.stack,congrArg BitVec.toNat l.height,l.parameters.caps⟩
     ⟨r.pc,r.stack,congrArg BitVec.toNat r.height,r.parameters.caps⟩
     lo hi offer.pos seed other
-  obtain ⟨u,lu,fu,ku,_,lc,_⟩ := seekQuiet (d := height p) h l.parameters run.l
-  obtain ⟨v,rv,fv,kv,_,rc,_⟩ := seekQuiet (d := height p) h r.parameters run.r
+  obtain ⟨u,lu,fu,ku,_,lc,lh,_⟩ := seekHeaders (d := height p) h l.parameters run.l
+  obtain ⟨v,rv,fv,kv,_,rc,rh,_⟩ := seekHeaders (d := height p) h r.parameters run.r
   have base := offer.seek fu.ready fv.ready
   have price := RingRows.LogCharge.price_bound lo hi
   obtain ⟨i,pre,bound⟩ := (run.left.trans lu).prefixRun
   obtain ⟨j,post,limit⟩ := (run.right.trans rv).prefixRun
   exact ⟨u,v,⟨i,pre,by omega⟩,⟨j,post,by omega⟩,fu,fv,l.seek fu.ready fu.storage,
-    r.seek fv.ready fv.storage,base,run.labels.move hi ku kv,⟨lc,rc⟩,initial fu fv base⟩
+    r.seek fv.ready fv.storage,base,run.labels.move hi ku kv,⟨lc,rc⟩,⟨lh,rh⟩,initial fu fv base⟩
 
 #print axioms initial
 #print axioms commonSeek
