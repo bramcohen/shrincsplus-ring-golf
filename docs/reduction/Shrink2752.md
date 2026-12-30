@@ -1440,3 +1440,31 @@ Route 502 covers 406 jobs. Its 78 additional archived files (49,451,070 bytes) b
 Route 523 covers 286 jobs. Its 54 additional archived files (34,354,358 bytes) become 149,649 bytes plus 2,315 bytes for the full root. The separate comparison is 1,027 bytes. The new modules request 494 axiom reports.
 
 Route 900 covers 184 jobs. Its 26 additional archived files (8,552,354 bytes) become 69,138 bytes plus 1,844 bytes for the full root. The separate comparison is 981 bytes. The new modules request 238 axiom reports.
+
+### Combined count and consumer boundary
+
+At a2e1806bc all 516 closed files still match the previously
+recorded generator digest byte for byte. There are 4,648 axiom
+queries in them, 27 in the nine direct roots and 20 in the eleven
+audit modules. The latter occupy 10,905 bytes. The roots occupy
+19,107. With the shared 1,979-byte helper the counter in
+`--substitution` mode now charges 1,445,401 bytes against 318,124,208
+for 525 original files. The 35-file set and these 525 names are
+disjoint. The joint estimate is therefore 143,604,957 bytes, still
+well above 32 MiB. This is a conditional substitution count. It
+does not charge any additional numerical proof needed below or
+retained dependencies of the old proofs.
+
+For the final audit, let E be the 900 original theorem and
+Lij the 5ij original theorems obtained via transfer. The latter
+eight, in order 00, 01, 02, 03, 11, 12, 13, 23, give
+LateChains 34 1024 Early34.grid by the constructor used in
+Completed34. Each late target unfolds to the corresponding
+Cap.lookup. E has type EarlyChain 34 1568 Early34.grid out34
+because the moved grid agrees by unfolding. Then checked34 E L
+gives MixedUpper and the same numerator identity on c < 6,
+c+h ≤ 28. For an independent proof replace each use of the
+archived original by transfer applied to the numerical equation.
+Thus the remaining interface consists of nine pointwise equations
+restricted to the stated domains. The audit itself retains the old
+route proofs.

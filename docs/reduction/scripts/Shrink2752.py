@@ -385,7 +385,17 @@ def substitution(inventory):
     new = sum(Path('src', m+'.lean').stat().st_size for m in replacements)
     saved = sum(old.values()) - new
     print('old', sum(old.values()), 'new', new, 'saved', saved)
-    print('projected', sum(int(r['bytes']) for r in rows)-saved)
+    inventory_size = sum(int(r['bytes']) for r in rows)
+    print('projected', inventory_size-saved)
+    trim = {r['module']: int(r['bytes']) for r in rows if re.fullmatch(
+        r'Uniform2754RimArithmeticFusion(Early|Late)34Trim(Block|Tree)\d+At\d+N\d+', r['module'])}
+    assert len(trim)==525 and not names.intersection(trim)
+    direct = [Path('src',m+'Closed2752.lean') for m in sorted(trim)]
+    direct.append(Path('src/ShrinkTrim2752.lean'))
+    direct_size = sum(p.stat().st_size for p in direct)
+    diff = sum(trim.values())-direct_size
+    print('Trim including roots',sum(trim.values()),'direct',direct_size,'difference',diff)
+    print('combined projected',inventory_size-saved-diff)
 
 
 if __name__ == '__main__':
