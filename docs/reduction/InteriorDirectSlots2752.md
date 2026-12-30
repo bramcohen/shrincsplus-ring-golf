@@ -71,3 +71,29 @@ a zero tag use the scalar fallback. This also agrees at a zero
 basic numerator. The resulting site function agrees for every
 input, hence by extensionality it can replace the site function
 in all three branches of the slot definition and in the fold.
+
+### Measurements and price argument experiment
+
+Sharing the site guard passed the same two comparisons at
+4.23 s and 2.07 s, with peaks of 1,610,432 and 1,180,080 KiB.
+The change includes the direct donor fold. Compare against
+ratesN as well as ratesD because the timing spread is large.
+
+The next isolated comparison is local to layout 93. Its
+amount uses eight list reads and its column values use up to
+twelve. This is at most 5,440 reads for 272 calls on load 21.
+Eliminating them could save a few tenths of a second. Try a
+single proof of equality on the full input shape before
+replicating the calculation for the other layouts.
+
+For a list literal of length eight, the expression getD i 0
+reduces to the indicated argument at i from zero to seven.
+The analogous rule holds for the four column maxima. Replace
+each read using this reduction, keeping all nested additions
+and multiplications in the original order. At the ten-entry
+input and eight-entry shape, both fixed price matches select
+their first branch and hence agree by definitional equality.
+At other lengths both select the original fallback verbatim.
+Rewriting this evaluation function at layout 93 then leaves
+priceF unchanged on every grouped input. No assumptions on
+the width or the sizes of coefficients are used.
