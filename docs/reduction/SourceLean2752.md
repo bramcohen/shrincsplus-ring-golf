@@ -994,3 +994,28 @@ number of potential callback calls per i,p drops from
 [SourceBinomial2752](../../src/SourceBinomial2752.lean) proves the closed product evaluation and each extracted prefix digit for n at most q.
 
 [SourceBinomialScan2752](../../src/SourceBinomialScan2752.lean) proves prefix_fold by exchanging finite sums, then proves the fused scatter has identical value under every continuation.
+
+### Carrying the binomial word through the shared prefix
+
+The standalone q=28 scan benchmark uses r/d=481/480 and
+G(t)=floor((2^500+i)/(t+1)) for cases i=0,1,2. At (A,B,n) equal
+to (0,5,15), (1,7,12), (1,1,3) the old kernels took 10.3, 15.6,
+1.71 ms and fused kernels 3.02, 3.04, 1.88 ms. All six matched
+the independently summed integers without axioms, peak process
+RSS sampled at 430751744 bytes. This tests the arithmetic in
+isolation, including the small case where it loses.
+
+Batch equality would be too strong because the two scans emit in
+different orders. Instead use equality of value for every natural
+continuation. A step first expands by fusedScatter and then groups
+by stateCode. By radix_eq, expand_eq and fusedScatter_eq its value
+at F is the value on the input at s ↦ value F (scatter s).
+Apply that identity three times at stages 4,5,6 in reverse valuation
+order to recover startThree. By append_eq and scale_eq the same
+equivalence holds at pooledStart. Induction on p proves the resulting
+last p fused steps value at T equals the initial value at prefixNat
+with length p, by scatter_eq. Taking p=4 gives the pooledEnd
+valuation at every T. Apply this to terminalNat, using jointRead_eq
+to price the columns. Replacing the direct numerator by this sum
+preserves the all-load Boolean by pooledNat_eq and packedNat_eq
+through the existing jointNat equality.
