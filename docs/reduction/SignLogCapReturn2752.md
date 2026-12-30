@@ -4,7 +4,7 @@
 
 At the result PC move the saved launch facts through the report
 frame. Use the spare retained addresses to cover the selected path,
-two seed words and log entries.
+two seed words, log entries, zero pads and root quotients.
 
 ## Estimate
 
@@ -23,4 +23,5 @@ exactly the saved word required at the third-stage handler.
 
 The count-table premise is supplied at the report endpoint.
 Carry.of_counts uses it alongside the ordinary retained words.
-The extra path, seed and log predicate is unchanged.
+The two forms of the extra address predicate agree by definition.
+See SignLogCapPads2752.md for the additional packer words.

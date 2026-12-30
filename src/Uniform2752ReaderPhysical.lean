@@ -56,6 +56,7 @@ variable (D : Finset ShrincsGolf.Query)
 
 def physicalReader (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127)
     (domain : runDomain2752 a ⊆ D)
+    {K : Type} (κ : ShrincsGolf.SecretKey → K) (fact : RowFactors (D := D) κ Ut Us Ub Uo)
     (ft : ∀ ρ sk t x, UpperFacts (Ut ρ sk) t x 3)
     (fs : ∀ ρ sk s x, UpperFacts (Us ρ sk) s x 2)
     (fb : ∀ ρ sk b x, UpperFacts (Ub ρ sk) b x 1)
@@ -76,7 +77,7 @@ def physicalReader (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127)
   let f := productFail (L2752 D) (W2752 Ut Us Ub Uo)
   let b₀ := Classical.choice (active_exists f T rep hu full
     (law_of_facts Ut Us Ub Uo ft fs fb fo))
-  exact preparedReader a Q D Ut Us Ub Uo low hi domain ft fs fb fo rows T rep hu full
+  exact preparedReader a Q D Ut Us Ub Uo low hi domain κ fact ft fs fb fo rows T rep hu full
     (slots T a Q panels b₀) rfl (fun b => (panels b).paid (machinePrograms images2752) a (Q-2))
     (bounds b₀) transfer
 

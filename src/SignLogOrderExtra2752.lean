@@ -23,7 +23,7 @@ theorem owner_extra {u : ℕ} {g : Ω → Prop} (h : Owner 1150000 (extraOwner u
     pr g ≤ 1 / 8192 := by
   refine h.bound.trans ?_
   by_cases e : u = 16
-  · simp only [extraOwner, if_pos e, loss, short]
+  · simp only [extraOwner, if_pos e, loss, short, mul_zero, add_zero]
     have t := joinO0
     have a := joinO1
     have b := joinO2
@@ -33,7 +33,7 @@ theorem owner_extra {u : ℕ} {g : Ω → Prop} (h : Owner 1150000 (extraOwner u
         (pT (Fin 512) 1250 1250 2640 + 2 * pT (Fin 256) 616 616 1250)) ≤ 1 / 8192
     norm_num at t a b c
     linarith
-  · simp only [extraOwner, if_neg e, loss, short]
+  · simp only [extraOwner, if_neg e, loss, short, mul_zero, add_zero]
     have t := joinO0
     have a := joinO1
     have b := joinO2
@@ -108,7 +108,7 @@ theorem ht0_extra {g here l r : Ω → Prop}
   have h := top.le.trans (root_bound I J (by decide) sep hl hr)
   refine (pr_mono cover).trans ((pr_or _ _).trans
     ((add_le_add h ((pr_or _ _).trans (add_le_add left.bound right.bound))).trans ?_))
-  simp only [extraHT, loss, short]
+  simp only [extraHT, loss, short, mul_zero, add_zero]
   let pair := pT (Fin 512) 2540 2540 11800 + 2 * pT (Fin 512) 1214 1214 2540
   change pT (Fin 124) 11800 11800 1100000 + 23600 * 124 / ↑((2:ℕ)^120) +
     (pair + pair) ≤ 1 / 8192

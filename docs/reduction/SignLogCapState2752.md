@@ -20,7 +20,9 @@ The header, seed registers, x25 and x26 establish the salt and guard
 conditions. Use the target registers and the persistent memory
 separately so a failure can restore registers after the tree has
 clobbered them. The retry words cover the saved message, high tables
-and both marks. Add the low seeds and the saved path addresses.
+and both marks. Add the low seeds, the saved path addresses and the packer
+words from SignLogCapPads2752.md. The six root words preserve both
+the marks and the quotient equations. Each pad stays zero.
 The bitmap and log require a separate frame, since a failure updates
 one of them. The history length equals j throughout each scan.
 

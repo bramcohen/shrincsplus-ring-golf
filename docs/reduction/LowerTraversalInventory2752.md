@@ -232,10 +232,8 @@ by reading they still claim the **old** words:
   The old `Shared.scan` is the 1-step label load at index 38, which is now `jal scan`.
 * **Downstream** of G1–G4: `first_save`, `to_sibling`, `DrawnPair.insert`, `first_pair`, `nonroot`,
   `MatchedPair.parent`, `open_parent`, `grand_seek`, `row_run` and `seek_row`.
-* **Build evidence.** The last queue builds I found of the probe set
-  (`lead-build/buildq/done/20261229T154321-bramcohen-w8-grand1.json` at 15fb5730 and
-  `…161049-…grand2.json` at 0d58e644) are at SHAs that, by `merge-base`, do not include the cap
-  commit. I could not resolve 0d58e644 locally.
+* **Build evidence.** The last builds I found of the probe set (at 15fb5730 and at 0d58e644)
+  are at SHAs that, by `merge-base`, do not include the cap commit. I could not resolve 0d58e644 locally.
 * **Replacement pieces that exist.** At index 38, `scan_call` + `Scan.deeper` (1 + 3 steps,
   x21 = label) replace the old 1-step label load. In the save tail, `append_call` +
   `Append.deeper` (1 + 4 steps, x16 := START(x4)) replace the old `lwu x16,0(x4)`. This matches

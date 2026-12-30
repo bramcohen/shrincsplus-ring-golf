@@ -38,3 +38,21 @@ a single visit suffices even when some upper stages are shared.
 Apply RetryPrefix.Signing.joint with the actual loaded message, domain
 cover, visible message reads and good-key output-none implication. These
 machine-specific premises are separate from the prefix calculation.
+
+## Capped execution and checking cost
+
+The 26-attempt calculation above belongs to the earlier selector.
+For the capped signer use the moving limit and the 15-payment
+potential in [the termination proof](Uniform2754WorkerThreeLogTermination2752.md),
+sections 5 and 6. The replay lemmas retain the visit and row addresses
+as parameters. A concrete stage model still has to supply the guarded
+visit and the execution evidence.
+
+Keep the four row inequalities in `CapRowBounds2752` and import their
+proofs in the prefix argument. Use the existing rounded repeated
+squaring bounds with 14 or 21 levels. This avoids reducing powers by
+one multiplication per offer. The potential argument is induction on
+the counter process. It does not tabulate the 2^25 salt indices.
+Use the generic prefix and replay lemmas once per stage, with the
+history as a variable. The image-specific stage proof then only needs
+to identify the same row and common-query predicates.

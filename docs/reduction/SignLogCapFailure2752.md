@@ -17,6 +17,6 @@ ordinary cycles with no additional hash.
 History length equals the old paid count, strictly below fifteen,
 so the twenty-six-entry log has room. The write footprint lies in
 [0x58000,0x70000). The stack counters, retained path, constants,
-seed and message lie outside. The new history has length j+1 and
+seed, message, pads and root quotients lie outside. The new history has length j+1 and
 the same order bound relative to i+1. The retry lemma handles the
 slot limit and the weighted counter limit.
