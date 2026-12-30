@@ -65,3 +65,75 @@ final gathered set. This lemma addresses the strict past at the mark.
 
 ReaderInstalledGrant2752 transcribes the locator, ticket predicate,
 closure and exclusion up to the first inactive sign.
+
+## Genuine seed installation and ordinary deep recursion
+
+The stronger physical interpretation of Background.template is false
+for unrestricted ordinary arrays. Take one row-45 degree-35 location,
+and two secret high halves 0 and 1. Give the corresponding two seed
+packets, with second operand zero, replies 0 and 1 in the ordinary
+array. The packet byte is 231 while request has byte 1. Ordinary.off
+therefore preserves each reply in both columns. At the matching column
+the seed is genuine, so refill also preserves it. A common U at this
+location cannot equal both low words. This does not contradict Place,
+which only prescribes the nonseed deep packets. Use the genuine seed
+override of SignLogInstalledGridSource2752 at installation. Keep the
+full seed reply S : Loc → BitVec 256 fixed across columns.
+
+For ordinary h : Hash use proto u : Deep CappedWriter.size Empty with
+siteOK everywhere and labels u. Its remaining fields are irrelevant
+to kind and gen. Write form l = kind (proto (fun _ => 0)) l. Define
+
+    height l = 36 * (45 - l.2.1.val) + (35 - l.2.2.2.val)
+    operands u l = gen (proto u) l
+    packet u l = deepQuery (l, operands u l)
+
+The exact decrease statements are
+
+    theorem unary_lt {l a : Loc} (e : form l = .unary a) :
+        height a < height l
+    theorem pair_lt {l a b : Loc} (e : form l = .pair a b) :
+        height a < height l ∧ height b < height l
+
+Unfold kind. In a unary branch the row is unchanged and the degree
+grows by one below its cap, which is at most 35. In a pair branch
+the row grows by one below 45 and the new degrees are zero. Thus
+the row term decreases by 36 and at most 35 is added back.
+
+Set reply S h u l to S l for a seed, zero for out, and h (packet u l)
+otherwise. Compute U S h by well-founded recursion on height. The
+functional uses the already computed labels on strictly smaller
+locations and zero elsewhere. By the two inequalities and the
+definition of gen this truncation preserves both operands. Hence
+
+    theorem unfoldU (S : Loc → BitVec 256) (h : Hash) (l : Loc) :
+        U S h l = ReaderService.Account.deepOperand l
+          (reply S h (U S h) l).toFin
+
+This uses firstWord at a seed, guardWord on its immediate unary
+parent and the ordinary encoded projection otherwise. In particular
+the recursive labels are the results of the actual nonseed lookups.
+Set base S h to proto (U S h) with bg := h and D l _ :=
+reply S h (U S h) l. Then
+
+    theorem prescribed (S : Loc → BitVec 256) (h : Hash) :
+        Prescribed (base S h) h
+
+by prescribed_canon, since the only two exceptional branches are
+excluded by its premises. Changing avail, sign, grant or other does
+not affect this proof.
+
+The useful asymmetric locality statement is
+
+    theorem labels_eq (S : Loc → BitVec 256) (h g : Hash)
+        (same : ∀ l, form l ≠ .out → form l ≠ .seed →
+          h (packet (U S h) l) = g (packet (U S h) l)) :
+        U S h = U S g
+
+Use well-founded induction on the same height. At every location
+the operands agree by the induction hypotheses on children. For a
+seed or an invalid location the reply is constant. Otherwise apply
+same at the old packet and rewrite by equality of operands. Project
+both sides using unfoldU. This argument never asks for agreement on
+a discarded packet and therefore survives adaptive choice of its
+address.
