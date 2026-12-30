@@ -141,6 +141,14 @@ shortage or a repeated retained value as specified below.
 All comparisons for repetition are within one list. Do not
 inspect a draw word while making the lists.
 
+For SignerLog also declare `short` on the 257th occurrence
+of any one tag within either child list of the root. The tag
+is the low 120 bits reduced modulo the root modulus. Count
+the two lists separately. Use the reference lengths throughout
+§§2–5, including the original offer count, even where the
+installed capacity increased. This extra stop is decided
+before the judge and uses only P.
+
 ### 2.1 Sources of entries
 
 * For HT take the [actual bands](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/ht3_image_2752.py#L440-L455).
@@ -257,7 +265,7 @@ the previous comparisons.
 
 ### 3.2 Which events to sum
 
-On the full independent arrays, take two kinds of events.
+On the full independent arrays, take the following events.
 
 * Count a repeat of low 119 bits within any retained list.
   For a list of length u this has probability at most
@@ -269,6 +277,9 @@ On the full independent arrays, take two kinds of events.
   exactly those entries. Which pairs a child used to get
   its values is irrelevant, since the independent array
   is indexed in **output order**.
+* For SignerLog count a tag with at least 257 occurrences on
+  either full prospective root-child list. A prefix crossing
+  this threshold also crosses it on the full array.
 
 A first stop implies at least one of these events. A repeat
 can happen after computing only part of its list, with the
@@ -339,7 +350,7 @@ contributes `2^(d+1) binom(m,2)`, multiplied by eight when
 b=0 to include **every degree**. The first three depth contributions are shared across
 widths. Each pair count is below 2²⁸. Hence
 
-    Pr[short] ≤ 39 · 1023 / 2^46 + 2^−91 < 39 / 2^36.
+    Pr[shortage or repeat] ≤ 39 · 1023 / 2^46 + 2^−91 < 39 / 2^36.
 
 Here all the owner block functions are being resampled.
 A stronger estimate with most of those functions held fixed
@@ -347,10 +358,55 @@ would be a different question. This direct count accounts
 for dependent menu inputs without assuming that a list of
 owner tips is independent on the physical table.
 
+### 3.5 SignerLog bucket stop
+
+Use [IssueBuckets §§1–2](ReaderIssueBuckets2752.md) on the
+unconditioned arrays of §3.2. For length n and modulus d
+the two lists together cost at most 2nd/2^120 < 2^−98 for
+incomplete residues, plus 2^−v for uniform tags. With
+A=258(d−1), put
+
+    L = 2^v · 2d · choose(n,257) · (d−1)^(n−257) · A
+    R = d^n · (A−(n−257)).
+
+The [shifted bit lengths](ReaderCrossChecks2752.md) prove L<R
+except for the equal lengths at HT0. For (n,d,v)=(10611,124,159)
+integer division gives
+
+    floor(10L / 2^73746) = 6278871463570635519
+    floor( 9R / 2^73746) = 6663328599020809869.
+
+The strict order of these quotients proves 10L<9R.
+
+For the owner the enlarged short probability is at most
+
+    39 · 1023 / 2^46 + 2^−91 + 2^−98 + 2^−191 < 39 / 2^36.
+
+For HT0, HT1, HT2 use e=41,46,52 respectively. Open the
+proof of §3.3 at [any_short_le](../../src/Uniform2752JoinTails.lean)
+before the weakening in Cover.priced_le. Include the existing
+remainder and the bucket event there, keeping repeats separate.
+
+    255 · 1023 / 2^(e+10) + 2^−87 + 2^−98 + 2^−79 < 2^(8−e).
+
+Indeed 262144−255·1023=1279 and the last three terms scaled
+by 2^(e+10) sum to less than one. Thus the §3.3 table still
+covers shortage together with bucket overflow. The repeat
+allowance stays unchanged. Use this estimate only once if the
+larger LogCap lists also cover this stop.
+
 ## 4. Supply the offers without entering the second pass
 
 Assume §2 completes without declaring `short`. Start in
 phase x7 = 0 and use the local steps of premises 1–2.
+
+For SignerLog apply [the indexed prefix induction](ReaderIssueBuckets2752.md)
+at the root. Before any required insertion its tag has at most
+255 earlier entries. Distinctness excludes an equal pair and
+the chain reaches its null tail before the 256th unequal
+comparison. The increasing chain returns matching partners
+in the order of §2.2. This supplies the same first u offers
+for the nonshort case of §5.
 
 **Prefix claim.** Requests from the parent for up to u
 successive outputs of a nonroot frame return the corresponding

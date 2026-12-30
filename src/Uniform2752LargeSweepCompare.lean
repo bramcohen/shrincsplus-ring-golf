@@ -1,0 +1,50 @@
+import Uniform2752LargeSweepCumulant
+import Uniform2752LargeSweepDifference
+
+set_option autoImplicit false
+namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor
+open Finset
+noncomputable section
+
+def ordinary (r : ℚ) (ws : List ℚ) (z : ℚ) (k : ℕ) :=
+  weighted r (fun t => t^k) ws z
+
+theorem incr_mix (r w a b : ℚ) (m n : ℕ → ℚ) (k : ℕ) :
+    incr r w (fun j => a * m j + b * n j) k =
+      a * incr r w m k + b * incr r w n k := by
+  simp only [incr,mul_sum,← sum_add_distrib]
+  exact sum_congr rfl fun i _ => by ring
+
+theorem incr_ordinary (r w : ℚ) (ws : List ℚ) (z : ℚ) (k : ℕ) :
+    incr r w (ordinary r ws z) k =
+      r/2048 * (ordinary r ws (z+2048*w) k - ordinary r ws z k) := by
+  induction ws generalizing z with
+  | nil => exact incr_power r w z k
+  | cons x xs ih =>
+    have eq (t : ℚ) : ordinary r (x::xs) t = fun j =>
+        (1-r/2048)*ordinary r xs t j + r/2048*ordinary r xs (t+2048*x) j := rfl
+    rw [eq,eq,incr_mix,ih,ih,add_right_comm z (2048*x)]
+    ring
+
+theorem chosen_ordinary (r : ℚ) (ws sites : List ℚ) (z : ℚ) (k : ℕ) :
+    chosen r (ordinary r ws z) sites.reverse k =
+      mixed r (fun t => ordinary r ws t k) sites z := by
+  induction sites generalizing z with
+  | nil => rfl
+  | cons w xs ih =>
+    rw [List.reverse_cons,chosen_append]
+    have eq : chosen r (ordinary r ws z) [w] =
+        (fun j => r/2048 * (ordinary r ws (z+2048*w) j - ordinary r ws z j)) :=
+      funext (incr_ordinary r w ws z)
+    rw [eq,chosen_sub r (r/2048) (ordinary r ws (z+2048*w)) (ordinary r ws z)]
+    rw [ih,ih,mixed]
+
+theorem checked_moment (r : ℚ) (ws sites : List ℚ) (k : ℕ) (hk : k ≤ 4) :
+    chosen r (ordinary r ws 0) sites k =
+      mixed r (fun t => cumulant r ws t k) sites.reverse 0 := by
+  simpa only [List.reverse_reverse,ordinary,weighted_raw r ws _ k hk] using
+    chosen_ordinary r ws sites.reverse 0 k
+
+#print axioms checked_moment
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor
