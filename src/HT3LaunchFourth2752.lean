@@ -35,7 +35,7 @@ theorem ThirdEntry.up (e : ThirdEntry m h s v u) (a : ThirdSeek m h s v)
   have twins : CodeAt m.image (seek m + 0x238) TopTwins.code := by
     cases m with
     | keygen => exact TopTwins.keygen
-    | sign => exact TopTwins.signer
+    | sign => exact TopTwins.signerLegacy
   have code : Shared m.image (seek m) := by
     left
     cases m with

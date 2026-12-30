@@ -18,7 +18,7 @@ theorem ThirdEntry.empty_steps {m : Mode} {h : Hash} {s v u : MachineState}
   have twins : CodeAt m.image (seek m + 0x238) TopTwins.code := by
     cases m with
     | keygen => exact TopTwins.keygen
-    | sign => exact TopTwins.signer
+    | sign => exact TopTwins.signerLegacy
   have ready : TopTwins.Layout u 0 := by
     refine ⟨⟨?_,?_,?_⟩,?_,?_⟩ <;> simp only [e.cursor,e.slot,e.frame] <;> decide
   exact empty_twins ready twins e.pc (ThirdEntry.zero_mode a e)

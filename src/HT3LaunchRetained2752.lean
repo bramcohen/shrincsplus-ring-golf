@@ -47,12 +47,12 @@ theorem first_tip (h : Hash) (pc : t.pc = 0x5818) :
     ∃ u w i j k, Runs .sign h t u i j 1 ∧ i ≤ 61149 ∧ j ≤ 61296 ∧
       u.pc = 0x5c74 ∧ Stored t u (answer h t) ∧ AboveRecord t u ∧
       Steps Signer.image u k k w ∧ k ≤ 29 ∧ w.pc = seek .sign ∧ Parent u w := by
-  obtain ⟨i,j,hi,hj,run⟩ := FirstEntry.exact_run_frame TopCall.signer pc TopHash.signer
+  obtain ⟨i,j,hi,hj,run⟩ := FirstEntry.exact_run_frame TopCall.signer pc TopHash.signerLegacy
     Frames.signer_firstTip
   obtain ⟨u,path,here,store,frame⟩ := TreeLeaf.fixed_prefix
     (cost := ⟨i,j,1,1⟩)
     (P := fun u a => u.pc = 0x5c74 ∧ Stored t u a ∧ AboveRecord t u) run h
-  obtain ⟨w,k,scans,le,parent,done⟩ := FirstEntry.resume TopTwins.signer TopSeek.signer
+  obtain ⟨w,k,scans,le,parent,done⟩ := FirstEntry.resume TopTwins.signerLegacy TopSeek.signer
     rfl here store
   exact ⟨u,w,i,j,k,path,hi,hj,here,store,frame,scans,le,parent,done⟩
 
