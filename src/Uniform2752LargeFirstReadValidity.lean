@@ -29,15 +29,20 @@ theorem valid_of_schedule
     (forced : ∀ i ∈ D, ∀ a, ∃ z, (b.point z).start = (p.fixedPoint k t r c x a).start ∧
       ∀ j ∈ D, b.obs z j = fixedLabel c (b.labels j) b.fallback a)
     (declined : ∀ i ∈ D, ∀ n, ∃ z, (b.point z).start = b.date n ∧ ∀ j ∈ D, b.obs z j = b.near n j)
-    (safe : ∀ i ∈ D, ∀ z, b.Safe i z) : b.Valid D := by
+    (safe : ∀ i ∈ D, ∀ z, (b.point z).start < 44 → b.Safe i z) : b.Valid D := by
   have far : ∀ i ∈ D, ∀ z, Donor.distant (Event.path k r) (b.point z).start
       ((paths45 k (b.tape i) (b.obs z i)).site (b.point z).start).val := by
     intro i hi z
     rw [(observe i hi z).1]
     exact b.far_of_frame guard z (frame z)
+  have early (z : P) (a : Extras t c)
+      (eq : (b.point z).start = (p.extraPoint k t r c x a).start) : (b.point z).start < 44 := by
+    rw [eq]
+    exact (p.run_times k t r c x (.inr (.inl a))).2.1.trans_le
+      (p.run_stop k t r c x (.inr (.inl a)))
   exact ⟨pt,stop,active,observe,decline,separate,
     fun i hi z => distant_ne _ _ _ (far i hi z),
-    fun i hi z => b.different_of_safe i (active i hi) z (safe i hi z),
+    fun i hi z a eq => b.different_of_safe i (active i hi) z (safe i hi z (early z a eq)) a eq,
     fun i hi z => far_time k r (b.tape i) _ _ (far i hi z),
     fun i hi => b.later_of_active i (active i hi),forced,declined⟩
 
