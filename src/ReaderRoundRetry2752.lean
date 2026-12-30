@@ -74,6 +74,10 @@ theorem recoverySlots (h : SignRootAt 0x5808 T A H t) :
     rw [pick, hh]
     have ptrL := kid_ptr (by decide) inp.left hi
     have ptrR := kid_ptr (by decide) inp.right hj
+    have li := inp.left.idx _ (List.getElem_mem hi)
+    have rj := inp.right.idx _ (List.getElem_mem hj)
+    have bl := inp.left.node.bound
+    have br := inp.right.node.bound
     have cl := inp.left.cap
     have cr := inp.right.cap
     have A2 := (out_facts 2 (by decide)).1
