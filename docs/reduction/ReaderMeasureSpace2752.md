@@ -544,3 +544,6 @@ unchanged. The Kept test uses just the original undefined positions
 of f. This gives Routes and local_rows without asking for a spare
 bound, a surjectivity lemma for source coordinates, or any condition
 on a table containing the extra spare words.
+
+ReaderMeasurePartial2752 constructs the inverse of a partial
+injection and the completed injection on the enlarged array.
