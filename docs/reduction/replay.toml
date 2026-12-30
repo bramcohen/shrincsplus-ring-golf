@@ -1,6 +1,38 @@
 # Each table names one Python script without .py. See README.md for replay modes.
 # Compare with the cited publication before changing an expected line.
 
+[RetainedBackward2752]
+note = "RetainedBackward2752.md"
+lines = ["2 packed pairs agree"]
+
+[RetainedCompact2752]
+note = "RetainedCompact2752.md"
+line_count = 8
+sha256 = "14f0e7620491b88c274bd549d5a7a76958fcd75a2bfd872a87c7be294c78d7fe"
+
+[RetainedGuardCounts2752]
+note = "RetainedGuardCounts2752.md"
+lines = ["65 counts matched, largest 1368019557080543648308299429252988282416409188366295348"]
+
+[RetainedIntervals2752]
+note = "RetainedIntervals2752.md"
+line_count = 7
+sha256 = "a1464de48eecd82c0b004b6a50f2f77155b1eb01f3c9a3cce4838f28b7f451f2"
+
+[RetainedQuoteReplay2752]
+note = "RetainedCompact2752.md"
+line_count = 102
+sha256 = "b4006f1b98ff9499be784aacd925e9a44132c7ea120315af7a03a60f3ffae1fd"
+
+[RetainedRankPacking2752]
+note = "RetainedRankPacking2752.md"
+line_count = 7
+sha256 = "12444c2e5fb8eb5c933abefbbc84ae56ce8eff8dc4b81acf2eebad2342dccca7"
+
+[RetainedTariff2752]
+note = "RetainedCompact2752.md"
+lines = ["612 tariffs, 59 distinct front vectors", "all 53856 block prices preserved"]
+
 [three_grid_aging]
 note = "ThreeGridAging.md"
 needs = ["GMP"]
