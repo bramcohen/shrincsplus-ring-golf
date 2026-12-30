@@ -324,3 +324,5 @@ no assumption about overflow above field 71. Test the two padding
 ends separately. For a step comparison the same method requires
 proof that scaling produced the intended individual digits before
 testing the packed comparison. No such scaling occurs in monotonicity.
+
+[ShrinkCarry2752](../../src/ShrinkCarry2752.lean) proves the forward implication, permitting extra upper digits when Y≤X. For monotone48 we can skip truncation since division by the extra field makes Y≤X automatic. The guarded standalone run took 2.903 s including startup and peaked at 447561728 bytes sampled. This measures proof checking, not StepG.
