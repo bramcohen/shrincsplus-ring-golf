@@ -62,3 +62,7 @@ comparison must hold simultaneously on the specified live fibre.
 
 [ParamCredit](../../src/Uniform2752InteriorParamCredit.lean) proves
 the simultaneous exit sum and Scaled envelope at a live prefix.
+
+[ParamPrefix](../../src/Uniform2752InteriorParamPrefix.lean) constructs
+Histories.Prefix from Local and Geometry. Local is requested only at an
+extendible nonhead. Its transition test is for one completion at a time.
