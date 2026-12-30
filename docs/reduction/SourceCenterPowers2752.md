@@ -61,3 +61,17 @@ Budget 10–25 kB of new source for this lemma, specialized update
 and lookup substitution. This excludes aggregation and the rest
 of the 95 checks. Test the kernel time on a single row before
 using this layout.
+
+### Standalone timing
+
+With geometric division, kernel type checking took 21.7 ms per row
+using one multiply per update, 26.3 ms with the shift and two smaller
+products, and 120 ms for the direct triple sum. For eight rows with
+the first entry increased by 0,…,7 the ordinary packed version took
+197 ms and the sampled process-group peak was 554598400 bytes.
+All four residue checks used no axioms. At 197/8 ms the 4129 middle
+rows alone project to 102 seconds. The test sums the words in the
+order produced. A consumer needing random access or extra grouping
+must separately account for that cost. Memory scales poorly if the
+kernel retains the intermediate words. Avoid a single reduction
+containing all rows.
