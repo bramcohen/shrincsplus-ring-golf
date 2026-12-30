@@ -1,4 +1,3 @@
-import SignLogUpperHeaders2752
 import SignLogRetainedTopRoute2752
 
 /-! See SignLogRetainedTopRoute2752.md. -/
@@ -31,6 +30,25 @@ def parentHeader (K : Fin 4) (m i : Nat) : Word :=
     ((BitVec.ofNat 64 (shallow K 3 + 1) + BitVec.ofNat 64 m) <<< 28)
 
 -- RetainedFirstBandCost2752.md
+private theorem firstJoinWord (x y : Word) (d : ℕ) (lo : x.toNat < 2^d)
+    (hi : y.toNat * 2^d < 2^64) :
+    (x ||| (y <<< d)).toNat = x.toNat + y.toNat * 2^d := by
+  rw [BitVec.toNat_or,BitVec.toNat_shiftLeft,Nat.mod_eq_of_lt (by rw [Nat.shiftLeft_eq]; exact hi),
+    ShrincsGolfCandidate.S2795.Machine.Base.nat_lor_eq_add_of_shift lo]
+
+private theorem firstMergeWord (x y z : Word) (hx : x.toNat < 1024) (hy : y.toNat < 10)
+    (hz : z.toNat < 65536) :
+    ((x <<< (16 : ℕ)) ||| (y <<< (28 : ℕ)) ||| z).toNat =
+      z.toNat + 65536*x.toNat + 2^28*y.toNat := by
+  rw [BitVec.or_assoc,BitVec.or_comm (y <<< (28 : ℕ)),← BitVec.or_assoc,
+    BitVec.or_comm (x <<< (16 : ℕ))]
+  have e := firstJoinWord z x 16 hz (by omega)
+  rw [firstJoinWord (z ||| (x <<< (16 : ℕ))) y 28 (by rw [e]; omega) (by omega),e]
+  omega
+
+#print axioms firstJoinWord
+#print axioms firstMergeWord
+
 private theorem firstAtDepth {j d i e : ℕ} (hi : j < 412)
     (lo : 2^d ≤ j) (up : j < 2^(d+1)) (off : j - 2^d = i)
     (depth : d + e = 8) (small : e ≤ 1) :
@@ -49,7 +67,7 @@ private theorem firstAtDepth {j d i e : ℕ} (hi : j < 412)
     omega
   apply BitVec.eq_of_toNat_eq
   rw [savedHeader,Alias29.U2752.HT3.Frames.header,if_pos hi,
-    Alias29.U2752.LogHeap.Logical.Upper.merge_word
+    firstMergeWord
       (Alias29.U2752.HT3.Frames.w j - Alias29.U2752.HT3.Frames.origin j)
       (Alias29.U2752.HT3.Frames.level j) 0x3200 (by rw [index]; omega)
       (by rw [level]; omega) (by decide),index,level,
