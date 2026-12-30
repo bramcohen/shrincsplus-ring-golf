@@ -1933,3 +1933,6 @@ be one, so the second alternative provides the tail at the incremented
 pad. Since r is below 14 there is no wrap and this is exactly the
 predecessor budget consumed by lost. The argument concerns status.
 A successful exit must separately exclude a veto to use the order.
+
+ReaderInstalledWin2752 transcribes reversePlay and winOfStatus.
+Verification pending.

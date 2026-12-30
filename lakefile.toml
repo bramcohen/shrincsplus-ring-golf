@@ -4372,6 +4372,7 @@ globs = [
   "ReaderInstalledTrace2752",
   "ReaderInstalledTrial2752",
   "ReaderInstalledUpperMarks2752",
+  "ReaderInstalledWin2752",
   "ReaderInstalledWriter2752",
   "ReaderInstalledZeros2752",
   "ReaderIssueDomain2752",
