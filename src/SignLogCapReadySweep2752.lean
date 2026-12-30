@@ -1,6 +1,8 @@
 import SignLogCapChildReady2752
+import SignLogCapMenuRebase2752
 
-/-! See docs/reduction/SignLogCapChildInsert2752.md, "Interface at the next seek". -/
+/-! See docs/reduction/SignLogCapChildInsert2752.md, "Interface at the next seek".
+See also docs/reduction/SignLogCapMenuRebase2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores.OwnerOffer (Tree Entry count query)
@@ -29,14 +31,15 @@ theorem OwnerBlock.readyBoundary
     (small : (TopSeek.field s 24).toNat+1 < 2^32) :
     ∃ t i, Prefix image h ownerStop u t i ∧ i+reserve ≤ budget ∧
       pad t = pad u ∧ slots t = slots u ∧ Boundary (.owner l) s t ∧
-      Control l p c t ∧ Fixed s t ∧ ChildReady t := by
+      Control l p c t ∧ Fixed s t ∧ ChildReady t ∧ ChildInsert.MenuSame s t := by
   obtain ⟨w,qs,t,i,path,room,refusals,credit,seen,scan,frame,adv⟩ := a.next
   have area := seen.protectedArea (owner_returns h l)
   obtain ⟨control,keep⟩ := frame.control.exit adv
   have first := seen.remaining ptr
   exact ⟨t,i,path,room,refusals,credit,area.boundary root scan.row frame.twins adv small,
     control,(fun q hq => (keep q hq).trans (first.fixed q hq)),
-    (seen.childReady ready).advance scan.zone.root adv⟩
+    (seen.childReady ready).advance scan.zone.root adv,
+    (ChildInsert.reachMenu seen).trans (ChildInsert.advanceMenu scan.zone.root adv)⟩
 
 theorem Fresh.readySweep (fresh : Fresh (.owner l) s b y ps d xs)
     (pre : Prefix image h ownerStop u s n) (budgetOk : n+15+38*xs.length+(18+reserve) ≤ budget)
@@ -46,7 +49,7 @@ theorem Fresh.readySweep (fresh : Fresh (.owner l) s b y ps d xs)
     (partners : Partners p a (raised s) b ps) (small : (TopSeek.field (raised s) 24).toNat+1 < 2^32)
     (finish : ∀ v m t i, Prefix image h ownerStop v t i → i+reserve ≤ m →
       pad t = pad v → slots t = slots v → Boundary (.owner l) (raised s) t →
-      Control l p c t → Fixed (raised s) t → ChildReady t → P (v,m)) :
+      Control l p c t → Fixed (raised s) t → ChildReady t → ChildInsert.MenuSame (raised s) t → P (v,m)) :
     ∃ B, Sweep (ownerModel h p l c (fun w => Context p a sa w ∧
       (status w (h (query w)) = 1 → Selection p a w))) h ownerStop
       (fun x => pack (ordered b x y)) P B ∧ B (u,budget) xs := by
@@ -58,10 +61,10 @@ theorem Fresh.readySweep (fresh : Fresh (.owner l) s b y ps d xs)
   refine ⟨_,(owner_block (reserve := 18+reserve) sel).sweep ?_,
     owner_start (s := (u,budget)) (pre.trans path) budgetOk ?_ ?_ scan frame ptr⟩
   · rintro ⟨v,m⟩ last
-    obtain ⟨t,i,walk,room,padEq,slotsEq,exit,control,stay,result⟩ :=
+    obtain ⟨t,i,walk,room,padEq,slotsEq,exit,control,stay,result,menu⟩ :=
       last.readyBoundary (ready.reload get) frame.node ptr (by rw [get.same.bit]; exact small)
     exact finish v m t i walk room padEq slotsEq (exit.before get) control
-      (fun q hq => (stay q hq).trans (fixed q hq)) result
+      (fun q hq => (stay q hq).trans (fixed q hq)) result ((ChildInsert.reloadMenu get).trans menu)
   · refine Eq.trans ?_ refusals
     unfold pad MachineState.getMem
     rw [get.mem]

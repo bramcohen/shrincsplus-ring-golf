@@ -1,6 +1,7 @@
 import SignLogCapReadyArrival2752
 
-/-! See docs/reduction/SignLogCapChildInsert2752.md, "Interface at the next seek". -/
+/-! See docs/reduction/SignLogCapChildInsert2752.md, "Interface at the next seek".
+See also docs/reduction/SignLogCapMenuRebase2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores.OwnerOffer (Tree)
@@ -35,6 +36,7 @@ theorem TwoBanks.readyArrival (banks : TwoBanks P l p (raised u) b xs ys) (pool 
       BitVec.ofNat 64 (rowTag 0 y).val)
     (ready : ChildReady (raised u))
     (next : ∀ t, Boundary (.owner l) (raised u) t → Fixed (raised u) t → ChildReady t →
+      ChildInsert.MenuSame (raised u) t →
       TwoBanks P l p t b xs ys → X (ordinal b j+1) t reserve) :
     ReadyArrival h l p c a sa X (ordinal b j) b y (group (rowTag 0) (rowTag 0 y) ys) s m := by
   have opp : Resident l p (raised u) (!b) ys := by
@@ -42,6 +44,6 @@ theorem TwoBanks.readyArrival (banks : TwoBanks P l p (raised u) b xs ys) (pool 
     exact other.resident
   obtain ⟨ps,d,fresh,tree,others⟩ := opp.scan pick bound pc node current data tag
   exact ⟨u,i,reserve,ps,d,path,budget,refusals,credit,fresh,ctrl,ctx,pick.step,tree,others,ready,
-    fun t out fixed result => next t out fixed result (banks.move pool out fixed)⟩
+    fun t out fixed result menu => next t out fixed result menu (banks.move pool out fixed)⟩
 
 end Alias29.U2752.LogHeads.Bucket.Site

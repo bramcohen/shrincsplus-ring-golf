@@ -1,7 +1,8 @@
 import SignLogCapChildCutBank2752
 import SignLogCapChildCutArrival2752
 
-/-! See docs/reduction/SignLogCapChildInsert2752.md, "Root cut and continuation". -/
+/-! See docs/reduction/SignLogCapChildInsert2752.md, "Root cut and continuation".
+See also docs/reduction/SignLogCapMenuRebase2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -44,6 +45,7 @@ theorem Insertion.bankArrival {H i r : Nat} {L : ChildInsert.Layout H} {A : Word
     (next : ∀ t, Inserted (.owner l) s t (ends (rowTag 0 y)) →
       ∀ w, Boundary (.owner l) (raised ((Site.owner l).returned t)) w →
       Fixed (raised ((Site.owner l).returned t)) w → ChildReady w →
+      ChildInsert.MenuSame (raised ((Site.owner l).returned t)) w →
       TwoBanks L.occupiedSpace l p w b (xs.take (j+1)) ys → X (ordinal b j+1) w reserve) :
     ReadyArrival h l p c a sa X (ordinal b j) b y (group (rowTag 0) (rowTag 0 y) ys) start m := by
   have slot : L.occupiedSpace (TopHash.slot t) := addr ▸ call.area.root

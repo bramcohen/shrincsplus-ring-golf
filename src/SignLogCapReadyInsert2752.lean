@@ -1,7 +1,8 @@
 import SignLogCapReadyBank2752
 import SignLogCapInsertionArrival2752
 
-/-! See docs/reduction/SignLogCapChildInsert2752.md, "Interface at the next seek". -/
+/-! See docs/reduction/SignLogCapChildInsert2752.md, "Interface at the next seek".
+See also docs/reduction/SignLogCapMenuRebase2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -38,6 +39,7 @@ theorem Insertion.readyArrival (call : Insertion P l p c b j y s) (pool : Pool P
     (next : ∀ t, Inserted (.owner l) s t (ends (rowTag 0 y)) →
       ∀ w, Boundary (.owner l) (raised ((Site.owner l).returned t)) w →
       Fixed (raised ((Site.owner l).returned t)) w → ChildReady w →
+      ChildInsert.MenuSame (raised ((Site.owner l).returned t)) w →
       TwoBanks P l p w b (xs.take (j+1)) ys → X (ordinal b j+1) w reserve) :
     ReadyArrival h l p c a sa X (ordinal b j) b y (group (rowTag 0) (rowTag 0 y) ys) start m := by
   obtain ⟨v,i,run,cost,ins,ours,theirs,tree,data,tag⟩ :=

@@ -4553,6 +4553,7 @@ globs = [
   "SignLogCapChildPool2752",
   "SignLogCapChildRange2752",
   "SignLogCapChildReady2752",
+  "SignLogCapChildRebased2752",
   "SignLogCapChildRegions2752",
   "SignLogCapChildReserve2752",
   "SignLogCapChildReturn2752",

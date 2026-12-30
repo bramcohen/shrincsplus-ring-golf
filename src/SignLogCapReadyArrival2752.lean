@@ -1,6 +1,7 @@
 import SignLogCapReadySweep2752
 
-/-! See docs/reduction/SignLogCapChildInsert2752.md, "Interface at the next seek". -/
+/-! See docs/reduction/SignLogCapChildInsert2752.md, "Interface at the next seek".
+See also docs/reduction/SignLogCapMenuRebase2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores.OwnerOffer (Tree query)
@@ -30,7 +31,8 @@ def ReadyArrival (h : Hash) (l : Tree) (p : Place) (c : Fin (newCT 0)) (a : BitV
     EntryTree (raised u) (top (Signer.Scan.PathWire.owner (profile p))) (source (raised u)) ∧
     (∀ q ∈ ps, EntryTree (raised u) (top (Signer.Scan.PathWire.owner (profile p))) q) ∧
     ChildReady (raised u) ∧
-    ∀ t, Boundary (.owner l) (raised u) t → Fixed (raised u) t → ChildReady t → X (k+1) t reserve
+    ∀ t, Boundary (.owner l) (raised u) t → Fixed (raised u) t → ChildReady t →
+      ChildInsert.MenuSame (raised u) t → X (k+1) t reserve
 
 variable {h : Hash} {l : Tree} {p : Place} {c : Fin (newCT 0)} {a : BitVec 256}
     {sa : Salt} {k : Nat} {X : OwnerData} {b : Bool} {y : RowLabel} {xs : List RowLabel}
@@ -48,9 +50,9 @@ theorem Checkpoint.readySweep (init : Checkpoint h l p c a sa X k u)
   refine fresh.readySweep (reserve := reserve) (budget := u.2) (pre.trans path) (by omega)
     (refEq.trans refusals) (creditEq.trans credit) ctrl ctx ready
     (partners_of_trees a b cur others) (by omega) ?_
-  intro w avail t len preRun budget same eq out control fixed result
+  intro w avail t len preRun budget same eq out control fixed result menu
   exact ⟨t,len,reserve,preRun,budget,same,eq,
     ⟨out.pc,out.ref,out.mode,by rw [out.next,index],out.clear,control,ctx.move fixed.inputs⟩,
-    keep t out fixed result⟩
+    keep t out fixed result menu⟩
 
 end Alias29.U2752.LogHeads.Bucket.Site

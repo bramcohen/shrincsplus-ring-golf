@@ -1,7 +1,8 @@
 import SignLogCapChildBankArrival2752
 import SignLogCapChildCounted2752
 
-/-! See docs/reduction/SignLogCapChildInsert2752.md, "Root cut and continuation". -/
+/-! See docs/reduction/SignLogCapChildInsert2752.md, "Root cut and continuation".
+See also docs/reduction/SignLogCapMenuRebase2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -51,6 +52,7 @@ theorem Layout.arrival
       ∀ u, Inserted (.owner l) t u (ends (rowTag 0 y)) →
       ∀ w, Boundary (.owner l) (raised ((Site.owner l).returned u)) w →
       Fixed (raised ((Site.owner l).returned u)) w → ChildReady w →
+      ChildInsert.MenuSame (raised ((Site.owner l).returned u)) w →
       TwoBanks L.occupiedSpace l p w b (xs.take (j+1)) ys → X (ordinal b j+1) w reserve) :
     ReadyArrival h l p c a sa X (ordinal b j) b y (group (rowTag 0) (rowTag 0 y) ys) start m := by
   have room : count i < L.cap i := by omega
