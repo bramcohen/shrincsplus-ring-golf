@@ -2361,6 +2361,7 @@ globs = [
   "HT3LaunchFourthSeekState",
   "HT3LaunchFourthStore2752",
   "HT3LaunchFourthTip2752",
+  "HT3LaunchFrameParentWord",
   "HT3LaunchGroup1292752",
   "HT3LaunchGroupCompare2752",
   "HT3LaunchGroupDecision2752",
