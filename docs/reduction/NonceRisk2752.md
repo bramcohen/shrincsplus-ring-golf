@@ -391,9 +391,32 @@ each tuple index and uses first_read for an arbitrary placement gate.
 gateCoverage needs a fresh ask witness only at the least deleted read.
 
 [NonceRecords](../../src/Uniform2752NonceRecords.lean) applies
-LocalRecord.replay applies on the common retained read set. Define the
+LocalRecord.replay on the common retained read set. Define the
 test predicates on both endpoints before observing the service event.
 [NonceInputs](../../src/Uniform2752NonceInputs.lean) constructs RealFacts
 and ServiceFacts from the first query, old Clear and classification of
 new inputs into a middle hit or a retained test. This leaves the
 classification and read-set proofs explicit.
+
+### Integration checklist
+
+[NonceInstalled.installedK](../../src/Uniform2752NonceInstalled.lean)
+uses the marked subtype's place in both fields. Use the same projection
+and issue event as physicalIssue. The following data remain parameters.
+
+* Supply the destination product index, installation and exchange
+  equivalences, domain inclusion and physical deep computation. The
+  zero-tuple multiplicity is derived, with no separate PM sum premise.
+* Give the issue cover, R3o activity, and the product-law and exposure
+  identifications for rare and goodMap. The numerical inequalities
+  alone do not identify the physical comparisons.
+* Instantiate the first ask with its exact run step, cache state,
+  shape, disjointness, genuine first operand and grant locality.
+  Supply witness Clear, internal trace separation, initial agreement,
+  deterministic transitions and the bounded payment ordinals.
+* Supply each isolated record's read set and avoidance, deterministic
+  transition, initial state and both traces. Classify fresh events
+  using common prior grants and old Clear. The per-invocation writer,
+  fresh coupling step, other deterministic steps, sign ordinals,
+  paid padding, middle decoding, count domination and unusable fraction
+  remain explicit in ServiceInputs and installedK.
