@@ -34,6 +34,24 @@ def check(src):
     assert [pc for pc, op in controls.items() if op == 0x73] == [0x6fbc, 0x70a4, 0x7110]
     for p in sites:
         assert [word(p + 4*j) for j in range(25)] == [word(sites[0] + 4*j) for j in range(25)]
+    def rank(p):
+        if p < 0x7028 or p >= 0x7164:
+            return 0
+        if p < 0x70d8:
+            return 7 + (0x70d8 - p)//4
+        if p <= 0x713c:
+            return 7 + (0x713c - p)//4
+        return (0x7164 - p)//4
+
+    for pc in range(0x7028, 0x7164, 4):
+        op = word(pc) & 127
+        if op == 0x67:
+            assert rank(pc) == 1
+        else:
+            if op in (0x63, 0x6f):
+                assert rank(pc) <= rank(target(pc)) + 1
+            if op != 0x6f:
+                assert rank(pc) <= rank(pc+4) + 1
     for degree in range(8):
         chain = 31 + 1 + 12 + 7*(14+1+10) + sum(2 + 3*(degree == j) for j in range(8)) + 5
         assert chain == 243

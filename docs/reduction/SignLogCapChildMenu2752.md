@@ -144,3 +144,34 @@ Run `python3 -I -B docs/reduction/scripts/SignLogCapChildMenu2752.py`.
 The check compares the four code windows, validates the direct
 control targets and recomputes the path counts. It does not execute
 the signer or certify the initial installation.
+
+## Keeping the existing chain witnesses
+
+The pair and unary run theorems already return counted paths. To
+transport these without opening their private reductions, use a lower
+bound R(p) on the number of instructions to leave the chain. Set R to
+zero outside the word range 0x7028 through 0x7160. Inside, use the
+following values, with PC differences divided by four as natural numbers.
+
+| Source PC p | R(p) |
+| --- | --- |
+| 0x7028 through 0x70d4 | 7 + (0x70d8 − p)/4 |
+| 0x70d8 through 0x7138 | 7 + (0x713c − p)/4 |
+| 0x713c | 7 |
+| 0x7140 through 0x7160 | (0x7164 − p)/4 |
+
+Only the source words matter. Every step at a positive rank has
+R(source) ≤ 1 + R(target). Straight instructions and HASH advance by
+four. The jump at 0x70d4 lands on rank 7. From 0x713c the two ranks
+are 9 and 6. From 0x714c they are 5 and 32. The indirect return has
+rank one, so its target is unrestricted. Check this inequality against
+the decoded instructions, including both possible branch targets.
+
+For any counted path of length k at most the starting rank, induction
+gives the installed prefix and R(start) ≤ k + R(end). In a concatenation
+the first inequality at the intermediate state supplies the remaining
+budget. Ordinary runs use step induction. The initial 44 steps start
+at rank 51, the 25 unary steps at rank 32, the two or five degree
+instructions at rank 7, and the five exit instructions at rank 5.
+Use this lemma separately at each cut in the degree induction. Do
+not apply the rank test to the complete 243-step path.
