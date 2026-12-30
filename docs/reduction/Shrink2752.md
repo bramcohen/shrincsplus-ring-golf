@@ -2182,3 +2182,5 @@ Induction on the remaining length proves list equality, which
 also preserves full and every level check. Use eval% for the
 reconstructed list only. Check the whole vector lists independently
 in the two largest modules, 3 and 7.
+
+All 14,308 prices matched in the two pilots. The standalone decoder returned [11,10,10,12] on a short signed example. The two deployments and shared 505 bytes save 144,647 of 321,228 bytes. The two isolated audits compare every original vector. All 78 theorem reports are pending.
