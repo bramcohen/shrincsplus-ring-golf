@@ -3390,6 +3390,7 @@ globs = [
   "HT3WalkFinishedJoinNodes",
   "HT3WalkFinishedLayout",
   "HT3WalkFinishedLists",
+  "HT3WalkFinishedOccupied",
   "HT3WalkFinishedRecords",
   "HT3WalkFinishedTipNodes",
   "HT3WalkInListFits",
