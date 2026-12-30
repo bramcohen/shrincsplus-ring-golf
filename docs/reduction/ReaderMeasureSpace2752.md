@@ -774,3 +774,40 @@ ReaderMeasureChainFree2752.moved_free applies this gate test
 to the allSched permutation assuming the two per-class fields,
 membership of the class in the chain domain and identification
 of phys with the true packet.
+
+## Computing the common retained record
+
+Fix the actual Calls and owner entry and retry predicates. Form a set
+K(x) of source coordinates, defined before the column. It contains
+any specified additional fixed coordinates, all endpoints at levels
+below four and the following observations.
+
+For a cylinder system on the current block v, retain coordinate j
+if every successful record matching v has a word at j. On failure
+this retains the whole block. On success common identifies any two
+matching records, since their common positions agree with v. Hence
+this retains precisely the defined positions of the unique record.
+If y agrees there, that same record matches y. Uniqueness on y
+then proves the retained predicates equal. For a failed block use
+equality on the whole block. Apply this rule to HT3 and to each
+present tag at HT2 through HT0. At absent tags no positions are
+needed for the mask. Extra service requirements can be retained
+separately.
+
+For each clear owner retain exactly the row positions read at live
+indices, as in the first-retry argument. This proves Kept for K(x)
+by construction. For y agreeing on K(x), Kept.replace supplies
+equal previous records, hence equal tags by equal endpoints. Thus
+the same upper coordinates are retained. Clearance and carry also
+agree. For each clear owner the states at entry agree. At every
+original live index the extended tables agree on its query list.
+Every smaller index is live, so prefix replay preserves all earlier
+hits and retry tests. This proves forward liveness. The earlier
+live_back gives reverse liveness. Query-list replay now identifies
+the retained row positions in both directions. Consequently K(y)
+equals K(x), including when no call returns.
+
+Freeze the record as the partial table which stores x(d) at d in
+K(x) and none elsewhere. Keeping the original support therefore
+preserves the entire partial table. This avoids assuming stability
+of a data-dependent set or a second execution.
