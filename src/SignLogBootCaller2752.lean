@@ -72,8 +72,9 @@ theorem WalkWrites.caller (path : WalkWrites r s) (init : Pool r) : BootCaller r
     · obtain ⟨align,bound⟩ := valid
       refine Eq.trans ?_ ih
       refine mem_of_halves ⟨align,bound⟩ ?_ ?_
-      all_goals exact done.words _ ⟨by omega,by omega⟩ (by unfold node; omega)
-        (by unfold node; omega) (by omega)
+      all_goals
+        exact done.words _ ⟨by omega,by omega⟩ (by unfold node; omega)
+          (by unfold node; omega) (by omega)
     · exact (steps_outside run valid).trans ih
 
 #print axioms Pool.putCaller

@@ -75,9 +75,11 @@ theorem KeptHead.carry (head : KeptHead r) (f : Front x d w y u z a b)
     have start := head.zeroHigh.buffer .ht0
     rw [r.ring] at start
     exact carryBuffer start (carryBuffer (f.throughRing.buffer .ht0) (k.lh.buffer .ht0))
-  | ht1 => exact carryBuffer (head.oneHigh.buffer .ht1)
+  | ht1 =>
+    exact carryBuffer (head.oneHigh.buffer .ht1)
       (head.stages.zero.otherBuffer (by decide))
-  | ht2 => exact carryBuffer (head.twoHigh.buffer .ht2)
+  | ht2 =>
+    exact carryBuffer (head.twoHigh.buffer .ht2)
       (head.stages.one.otherBuffer (by decide))
 
 #print axioms Retained.revealAt
