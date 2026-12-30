@@ -1,13 +1,201 @@
+import Uniform2752InteriorBandCore
+import Mathlib
 import Uniform2752InteriorBandEntryRow
 import Uniform2752InteriorBandInitialMass
+
+open scoped Classical
+set_option autoImplicit false
+
+/-! Read the concrete tail recurrence as the weighted distribution
+of survivor counts. The two branches are exit and survival. -/
+namespace Uniform2752InteriorBandCore
+open Finset
+noncomputable section
+set_option maxHeartbeats 800000
+
+theorem step_zero (v : List ℕ) (x y : ℕ) :
+    (step v x y).getD 0 0 = v.getD 0 0 * x := by
+  cases v
+  · exact (Nat.zero_mul x).symm
+  · rfl
+
+theorem step_succ (v : List ℕ) (x y h : ℕ) :
+    (step v x y).getD (h+1) 0 = v.getD (h+1) 0 * x + v.getD h 0 * y := by
+  induction h generalizing v with
+  | zero =>
+    cases v with
+    | nil => simp [step,List.getD_eq_getElem?_getD]
+    | cons a v => cases v <;> rfl
+  | succ h ih =>
+    cases v with
+    | nil => simp [step,List.getD_eq_getElem?_getD]
+    | cons a v =>
+      cases v with
+      | nil => simp [step,List.getD_eq_getElem?_getD]
+      | cons b v => exact ih (b::v)
+
+variable {X Y : Type} [Fintype X] [Fintype Y]
+
+def Profile (v : List ℕ) (count : X → ℕ) (mass : X → ℕ) : Prop :=
+  ∀ h, (∑ a, if count a = h then mass a else 0) = v.getD h 0
+
+theorem empty_profile : Profile [1] (fun _ : Unit => 0) (fun _ => 1) := by
+  intro h
+  cases h <;> simp [List.getD_eq_getElem?_getD]
+
+theorem Profile.extend {v : List ℕ} {count mass : X → ℕ}
+    (old : Profile v count mass) (survives : Y → Bool) (w : Y → ℕ)
+    {x y : ℕ} (exit : (∑ b, if survives b then 0 else w b) = x)
+    (stay : (∑ b, if survives b then w b else 0) = y) :
+    Profile (step v x y) (fun p : X × Y => count p.1 + (survives p.2).toNat)
+      (fun p => mass p.1 * w p.2) := by
+  intro h
+  rw [Fintype.sum_prod_type]
+  cases h with
+  | zero =>
+    rw [step_zero,← old 0,← exit,sum_mul]
+    refine sum_congr rfl fun a _ => ?_
+    rw [mul_sum]
+    refine sum_congr rfl fun b _ => ?_
+    cases e : survives b <;> simp [e,ite_mul]
+  | succ h =>
+    rw [step_succ,← old (h+1),← old h,← exit,← stay,sum_mul,sum_mul,← sum_add_distrib]
+    refine sum_congr rfl fun a _ => ?_
+    rw [mul_sum,mul_sum,← sum_add_distrib]
+    refine sum_congr rfl fun b _ => ?_
+    cases e : survives b <;> simp [e,ite_mul]
+
+#print axioms step_zero
+#print axioms step_succ
+#print axioms empty_profile
+#print axioms Profile.extend
+end
+
+/-! One of sixteen four-turn words keeps an entering token.
+An arrival on local day i has 2^(i+1) irrelevant bits. -/
+noncomputable section
+open Finset
+set_option maxHeartbeats 800000
+
+def stays (t : ℕ) (r : Fin 16) : Bool := decide (r.val < t)
+
+theorem branch_counts : ∀ t : Fin 17,
+    (∑ r : Fin 16, if stays t.val r then 0 else (1 : ℕ)) = 16-t.val ∧
+    (∑ r : Fin 16, if stays t.val r then (1 : ℕ) else 0) = t.val := by
+  decide +kernel
+
+variable {X : Type} [Fintype X] {v : List ℕ} {count mass : X → ℕ}
+
+theorem Profile.entering (old : Profile v count mass) :
+    Profile (step v 15 1) (fun p : X × Fin 16 => count p.1 + (stays 1 p.2).toNat)
+      (fun p => mass p.1 * 1) :=
+  old.extend (stays 1) (fun _ => 1) (branch_counts 1).1 (branch_counts 1).2
+
+def keep (i : Fin 4) : Fin 17 := ⟨2*2^i.val,by
+  have small : 2^i.val ≤ 8 := Nat.pow_le_pow_right (by decide) (show i.val ≤ 3 by omega)
+  omega⟩
+
+theorem Profile.forced (old : Profile v count mass) (i : Fin 4) :
+    Profile (step v (16-2*2^i.val) (2*2^i.val))
+      (fun p : X × Fin 16 => count p.1 + (stays (keep i).val p.2).toNat)
+      (fun p => mass p.1 * 1) :=
+  old.extend (stays (keep i).val) (fun _ => 1) (branch_counts (keep i)).1 (branch_counts (keep i)).2
+
+theorem Profile.extra (old : Profile v count mass) (S : Finset (Fin 4)) :
+    Profile (step v (∑ i : ↥S, 16-(keep i.val).val) (∑ i : ↥S, (keep i.val).val))
+      (fun p : X × (↥S × Fin 16) => count p.1 + (stays (keep p.2.1.val).val p.2.2).toNat)
+      (fun p => mass p.1 * 1) := by
+  refine old.extend (fun p : ↥S × Fin 16 => stays (keep p.1.val).val p.2)
+    (fun _ => 1) ?_ ?_
+  · rw [Fintype.sum_prod_type]
+    exact sum_congr rfl fun i _ => (branch_counts (keep i.val)).1
+  · rw [Fintype.sum_prod_type]
+    exact sum_congr rfl fun i _ => (branch_counts (keep i.val)).2
+
+#print axioms branch_counts
+#print axioms Profile.entering
+#print axioms Profile.forced
+#print axioms Profile.extra
+end
+
+/-! The coefficient emitted by tailCell is exact at every admitted
+nonzero survivor count when the divisibility test passes. -/
+noncomputable section
+open Finset
+set_option maxHeartbeats 800000
+
+def tailDiv (K : Consts) (T : TailIn) (forced c m : ℕ) :=
+  16^(c+m+forced) * K.ratio^(c-T.k) * (2*K.b*K.u)^m * fact m
+
+def tailNumerator (K : Consts) (T : TailIn) (forced c m h coeff : ℕ) :=
+  K.mass / tailDiv K T forced c m * coeff * K.ratio^(h-T.l)
+
+def forcedCount (T : TailIn) : ℕ := if T.force ≠ 0 then 1 else 0
+
+def extraLimit (T : TailIn) : ℕ := if T.support ≠ 0 then 15 - forcedCount T else 1
+
+theorem test_divides {K : Consts} {T : TailIn} {c m : ℕ} (checked : tailExact K T = true)
+    (hc : c < min (T.before+1) 29) (hm : m < extraLimit T) (large : T.k ≤ c ∨ K.small ≤ m) :
+    tailDiv K T (forcedCount T) c m ∣ K.mass := by
+  change ((List.range (min (T.before+1) 29)).all fun a =>
+    (List.range (extraLimit T)).all fun n =>
+      !(T.k ≤ a ∨ K.small ≤ n) ||
+        K.mass % tailDiv K T (forcedCount T) a n == 0) = true at checked
+  have eq := List.all_eq_true.mp (List.all_eq_true.mp checked c (List.mem_range.mpr hc))
+    m (List.mem_range.mpr hm)
+  exact Nat.dvd_of_mod_eq_zero (by simpa [large] using eq)
+
+theorem fact_eq (m : ℕ) : fact m = m.factorial := by
+  induction m with
+  | zero => rfl
+  | succ n ih => rw [fact,Nat.factorial_succ,ih]
+
+theorem tail_ratio {K : Consts} {T : TailIn} {f c m : ℕ}
+    (pos : 0 < K.mass) (exactDiv : tailDiv K T f c m ∣ K.mass) (h coeff : ℕ) :
+    (tailNumerator K T f c m h coeff : ℚ) / K.mass =
+      (coeff : ℚ) * K.ratio^(h-T.l) / tailDiv K T f c m := by
+  have den : 0 < tailDiv K T f c m  := by
+    by_contra! bad
+    have zero := Nat.eq_zero_of_le_zero bad
+    rw [zero,zero_dvd_iff] at exactDiv
+    exact pos.ne' exactDiv
+  rw [div_eq_div_iff (by positivity) (by positivity)]
+  exact_mod_cast (show tailNumerator K T f c m h coeff * tailDiv K T f c m =
+      coeff * K.ratio^(h-T.l) * K.mass by
+    unfold tailNumerator
+    calc
+      _ = coeff * K.ratio^(h-T.l) *
+          (K.mass / tailDiv K T f c m * tailDiv K T f c m) := by ring
+      _ = _ := by rw [Nat.div_mul_cancel exactDiv])
+
+theorem cell_mem {K : Consts} {T : TailIn} {f c m h : ℕ} {v : List ℕ}
+    (large : T.k ≤ c ∨ K.small ≤ m) (after : h ≤ T.after)
+    (nonzero : v.getD h 0 ≠ 0) (hi : c+m+f-h ≤ T.hi) :
+    (min c T.k,min h T.l,(if T.lo = 0 ∨ T.lo < c+m+f-h then 1 else 0),
+      [(m,tailNumerator K T f c m h (v.getD h 0))]) ∈ tailCell K T f c m v := by
+  have len : h < v.length := by
+    by_contra! bad
+    exact nonzero (by simp [List.getD_eq_getElem?_getD,List.getElem?_eq_none bad])
+  have take : h < (v.take (T.after+1)).length := by rw [List.length_take]; omega
+  have atH : (v.take (T.after+1))[h]? = some (v.getD h 0) := by
+    rw [List.getElem?_eq_getElem take,List.getElem_take,List.getD_eq_getElem _ _ len]
+  rw [tailCell,if_pos large]
+  refine List.mem_filterMap.mpr ⟨(v.getD h 0,h),?_,?_⟩
+  · simpa [List.mem_zipIdx_iff_getElem?] using atH
+  · exact if_pos ⟨nonzero,hi⟩
+
+#print axioms test_divides
+#print axioms fact_eq
+#print axioms tail_ratio
+#print axioms cell_mem
+end
+end Uniform2752InteriorBandCore
 
 /-! The tail allowance covers a partition of the word probabilities.
 Both sides use the same mask total. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
 open Finset Bands
-open scoped Classical
 noncomputable section
-set_option autoImplicit false
 set_option maxHeartbeats 800000
 
 open Bands.Boundary

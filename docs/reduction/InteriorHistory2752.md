@@ -429,168 +429,6 @@ flags lookup for old codes, requiring uniqueness. This agrees
 with item 2's carried interval and permits a nonzero code after
 the first block.
 
-## Transcription boundaries and checks
-
-In the Rates namespace the arithmetic target of §2 can be stated
-without a ticket type. Write the number of hits in [0,n) as
-`(n + 2048 - y) / 2049`. With the natural operations below, the
-difference of prefix counts is the excluded owner's exact count.
-
-```lean
-def nh (n y : ℕ) := (n + 2048 - y) / 2049
-
-def freshHits (u x s y : ℕ) :=
-  nh (u * 2^s) y - (nh ((x+1) * 2^s) y - nh (x * 2^s) y)
-
--- proposition for the live branch
-def FreshBound (u q s : ℕ) : Prop :=
-  (q : ℚ) ≤ value (basic u q s) ∧
-  ∀ x < u, ∀ y < 2049,
-    2048 * (freshHits u x s y : ℚ) / (((u-1 : ℕ) : ℚ) * 2^s) ≤
-      value (basic u q s) / q
-```
-
-Prove FreshBound for 2 ≤ u, 0 < q and 1024 < u * 2^s by §2.
-I checked the hit inequality on all 9,277,872 supported tuples
-(k,s,x,y) for k<3, s≤45, x<u, y<2049 by integer prefix counts.
-The proof is independent of q after cancellation.
-
-The target before Program.trace_pay in Bands notation, with the
-concrete family and trace substituted, is
-
-```lean
-def FullPayment {I X : Type} {k : Fin 3} {q : ℕ}
-    (p : PathsAt I k q) (c : Case) (g : Program X)
-    (tr : I → Program.Trace X 11) : Prop :=
-  ∀ u : Program.Trace X 11,
-    (∑ i ∈ p.members selected c with tr i = u,
-      avg (fun a => avg (p.mass i a)) *
-        ((16 * 2^k.val : ℚ)^q * 2^200)) ≤ g.product u
-```
-
-Use classical decidability for the trace filter. For tail rows
-with multiple entering counts mapping to the same index, define
-the physical pair as the **sum** over those counts with the
-individual scale ratios. The summand for the current count is
-bounded componentwise by that sum. Core.tailCell likewise adds
-the compressed contributions, so the total constraint is preserved.
-
-Use [Handoff](InteriorHandoff2752.md) once at the first block.
-Divide each outgoing weight there and the physical rate by
-257/256, extending rates by zero outside alternatives. Divide
-the fee in FullPayment by the same factor. Every length-eleven
-path contains this date once. Apply BandProof.bound and multiply
-back before summing pair costs. This gives a scaled comparison,
-not the original unscaled Sound predicate. Use images2752_low_bill
-with J=4271/2.
-
-I re-added the 25 rows of Joint closure §4.4. Pair ceilings sum
-to 2,220,768,243 and spill to 3,752,528. The unchanged sum
-2,224,520,771 times 257 is 256·2,233,210,305 + 67, giving
-2,233,210,306 after the ceiling. The margin to 4,271·2^19
-is **6,023,742 ticks**. No extra price is needed for the
-history expansion, impossible-site suppression or the cutoff.
-
-## Transcription
-
-[HistoryTrace](../../src/Uniform2752InteriorHistoryTrace.lean) defines
-the reduced state, terminal address and description trace. It proves
-the cardinality and supplies the exit-mark implication.
-[HistoryPayment](../../src/Uniform2752InteriorHistoryPayment.lean) turns full payment into marked payment.
-
-[HistoryFresh](../../src/Uniform2752InteriorHistoryFresh.lean) states
-FreshBound and proves the supported rational comparison by subtracting
-the excluded interval, with a separate unsupported case.
-[HistoryProgram](../../src/Uniform2752InteriorHistoryProgram.lean) specializes physical_program to the reduced state.
-
-[HistoryScale](../../src/Uniform2752InteriorHistoryScale.lean) proves
-the path and charge identities and the scaled kernel bound.
-[HistoryFirst](../../src/Uniform2752InteriorHistoryFirst.lean) applies
-the rate change at one physical date.
-HistoryFirst imports HistoryScale for the common multiplier.
-
-[HistoryCut](../../src/Uniform2752InteriorHistoryCut.lean) transfers
-first payment to the pruned model and windowed quote.
-[HistorySweep](../../src/Uniform2752InteriorHistorySweep.lean) compares
-Model.total to the ranked staged bound. The contact comparison
-is in HistoryMatch.
-
-[HistoryPrefix](../../src/Uniform2752InteriorHistoryPrefix.lean) uses
-a masked prefix to select a simultaneous bound on all its live
-extensions, with zero weights on dead prefixes.
-[HistoryReplay](../../src/Uniform2752InteriorHistoryReplay.lean)
-constructs an Assignment from those budgets and bounds the sum
-of histories by its amount.
-
-[HistoryHeads](../../src/Uniform2752InteriorHistoryHeads.lean)
-handles forced heads and live nonheads.
-[HistoryLinks](../../src/Uniform2752InteriorHistoryLinks.lean)
-derives the forced labels from stored last records and reduces
-the total bound to budgets on extendible unmatched prefixes.
-
-[HistoryWindow](../../src/Uniform2752InteriorHistoryWindow.lean)
-restricts the first quote to attainable dates.
-[HistoryExit](../../src/Uniform2752InteriorHistoryExit.lean)
-bounds the immediate exit by its single reserved unit.
-
-[HistoryOrder](../../src/Uniform2752InteriorHistoryOrder.lean)
-implements stable postponement by a numeric rank, preserving each
-label's order under the frame condition.
-[HistoryExclusions](../../src/Uniform2752InteriorHistoryExclusions.lean)
-gives earlier, later and extra exclusions, prefix invariance of
-named token images and the full-label impossibility test.
-
-[HistoryFiber](../../src/Uniform2752InteriorHistoryFiber.lean) regroups
-the ticket averages by draw-dependent history indices and proves the
-block product comparison from local sums.
-[HistoryTail](../../src/Uniform2752InteriorHistoryTail.lean) proves
-the shared mask allowance and the initial subset sum.
-
-[HistoryBridge](../../src/Uniform2752InteriorHistoryBridge.lean)
-combines the per-trace block decompositions and physical row checks
-to obtain the scaled schedule comparison for a selected case.
-
-[HistoryMatch](../../src/Uniform2752InteriorHistoryMatch.lean)
-bounds the positive contact product by the staged fee and the
-remaining site prices, using separate budgets for live and dead sites.
-
-[HistoryPairs](../../src/Uniform2752InteriorHistoryPairs.lean)
-applies the scaled comparison to the family cover and the 75 pair
-ceilings. PairBound and the sum of the supplied ceilings are inputs.
-The spill sum comes from InteriorFoldSpill.
-
-[HistoryTape](../../src/Uniform2752InteriorHistoryTape.lean) splits
-disjoint turn intervals on any finite tape, including the unused
-complement, and prices prescribed words and endpoint tests.
-
-[HistoryContact](../../src/Uniform2752InteriorHistoryContact.lean)
-bounds the resulting endpoint averages by the released edge and
-fresh owner prices, in their respective normalization.
-
-[HistoryIntervals](../../src/Uniform2752InteriorHistoryIntervals.lean)
-reduces the tape injection to disjointness of half-open intervals
-on each individual helper label.
-
-[HistoryRecords](../../src/Uniform2752InteriorHistoryRecords.lean)
-constructs the latest earlier occurrence from the masked prefix and
-proves the fresh, unique and last-record characterizations.
-[HistorySources](../../src/Uniform2752InteriorHistorySources.lean)
-converts between that function and the matching record hypotheses.
-
-[HistoryTransport](../../src/Uniform2752InteriorHistoryTransport.lean)
-keeps the full numerical allowance in site_bill, separates the
-windowed quote from the exit unit and derives the live budget
-from a fast transport bound for the ordinary roots.
-
-HistoryMatch uses the falling cap only at live sites. At a dead
-site the base and **pruned** incoming prices vanish. Requiring the
-unpruned bound there would be too strong. For example one ordinary
-incoming term of value one already exceeds a zero falling cap.
-
-[HistoryDiscount](../../src/Uniform2752InteriorHistoryDiscount.lean)
-derives the falling cap from the same live budget and early or late
-price bounds, then applies selection discounts to the history sum.
-
 ## 7. Finite implementation of sorting and token carry
 
 Here are more precise statements for the two reindexings of §6.
@@ -638,84 +476,6 @@ to the product comparison of HistoryFiber. The latter only needs
 an injection into the full tuple space, since infeasible tuples
 have zero preimage weight.
 
-[HistoryStrings](../../src/Uniform2752InteriorHistoryStrings.lean)
-encodes the sorting permutation by a string and within-date ties.
-[HistorySort](../../src/Uniform2752InteriorHistorySort.lean)
-uses this to recover the all-strings divisor with chronological
-deductions on the extras only.
-
-[HistoryChronology](../../src/Uniform2752InteriorHistoryChronology.lean)
-constructs the invariant sort and applies both arrival laws.
-[HistoryCarry](../../src/Uniform2752InteriorHistoryCarry.lean)
-proves the suffix comparison for a prefix-dependent order.
-
-[HistoryPool](../../src/Uniform2752InteriorHistoryPool.lean)
-pools incoming counts with the same index, preserves all three Fits
-inequalities and constructs the PhysicalStep using per-count ratios.
-
-[HistoryPolynomial](../../src/Uniform2752InteriorHistoryPolynomial.lean)
-reads Core.step at zero and each successor, and proves that it
-extends a finite survivor-count distribution by a token with given
-total exit and stay weights.
-
-[HistoryToken](../../src/Uniform2752InteriorHistoryToken.lean)
-specializes the distribution to entering tokens, forced arrivals
-and independent extra dates over a supported set.
-
-[HistoryTailCell](../../src/Uniform2752InteriorHistoryTailCell.lean)
-extracts divisibility from tailExact, proves the compressed ratio
-and locates each admitted nonzero coefficient in tailCell.
-
-[HistoryNear](../../src/Uniform2752InteriorHistoryNear.lean)
-computes the prefix and endpoint probabilities after orientation,
-and the corresponding units of the denominator 128.
-
-[HistoryMix](../../src/Uniform2752InteriorHistoryMix.lean)
-identifies the three rational age sums with the integer numerators
-used by FirstTerms.exact_mix.
-
-[HistoryLocal](../../src/Uniform2752InteriorHistoryLocal.lean)
-constructs the simultaneous nonhead budget from fresh, capped or
-exit transition bounds. Both exit records are read from the common
-prefix before choosing a label.
-
-[HistoryAllowance](../../src/Uniform2752InteriorHistoryAllowance.lean)
-sums those exit charges using adjusted block counts and the single
-near endpoint, also when no separate exit occurs.
-
-[HistorySlices](../../src/Uniform2752InteriorHistorySlices.lean)
-charges supported descriptions by injection before taking an
-unconditional average, then applies the matched product comparison.
-[HistoryAssembly](../../src/Uniform2752InteriorHistoryAssembly.lean)
-assembles these pointwise covers into the Blocks premise of
-schedule_bound, allowing a different external index set per tuple.
-
-[HistoryCertificate](../../src/Uniform2752InteriorHistoryCertificate.lean)
-is the conditional interface. Use joint_of_certificates with
-Family.Pays and the event inclusion, a Certificate for each selected
-case, PairBound for the same kernel and the tick sum. The per-case
-certificate needs slice data only on supported traces, the two end
-checks, physical row, mix and date checks, recursion and evaluation.
-The concrete family, slice and physical witnesses and per-pair
-numerical comparisons remain external. None of those follows from
-the arithmetic of the tick sum alone.
-
-[HistoryTerminal](../../src/Uniform2752InteriorHistoryTerminal.lean)
-proves the last change and flag restrictions for the description
-trace. With the final center cap it satisfies goodEnd. A step
-vanishing off that support transfers from the raw address to addr
-without changing any side cost.
-
-[HistoryVectors](../../src/Uniform2752InteriorHistoryVectors.lean)
-factors the actual Vector11 average into block probabilities. Each
-block uses its own injection into helper labels and one shared
-target digit. HistoryTape.avg_restrict now allows arbitrary finite
-nonempty alphabets.
-
-[HistoryTicket](../../src/Uniform2752InteriorHistoryTicket.lean)
-pulls the vector product back to the actual bucket and target draw,
-retaining the core, column and residual coordinates together.
-
 ## 8. Separating turn 44 from the guard columns
 
 Fix a positive history after its label assignment, before averaging
@@ -751,15 +511,34 @@ label in U include turn 44 exactly once in that product. Keep
 the remaining terminal tests in C. The same argument works if
 g(o) is already a bound with the vector coordinates removed.
 
-[HistoryTurn](../../src/Uniform2752InteriorHistoryTurn.lean)
-implements the augmented draw and proves the early, last and column
-bit projections and the mean comparison. [HistoryProduct](../../src/Uniform2752InteriorHistoryProduct.lean)
-combines it with disjoint intervals and the actual vector law into
-a single bound on the positive prescriptions of one assignment.
+## Lean interface and remaining inputs
 
-[HistoryResidues](../../src/Uniform2752InteriorHistoryResidues.lean)
-identifies the exact fresh numerator with the cardinality of
-Fresh.ownerPairs via quotient and remainder.
-[HistoryCarried](../../src/Uniform2752InteriorHistoryCarried.lean)
-reads the trace vertex at an arbitrary boundary and proves the
-free, compulsory and no-change intervals and their forward rules.
+Start at [HistoryCertificate](../../src/Uniform2752InteriorHistoryCertificate.lean).
+Its joint_of_certificates takes Family.Pays and event inclusion,
+a Certificate per selected case, PairBound for the same kernel and
+the sum of the ceilings. The case requires physical checks, recurrence,
+evaluation and a decomposition into slices for every supported trace.
+To price a slice, supply the support injection, a positive product
+estimate for each assignment and the matching comparison. Concrete
+witnesses for these inputs and the numerical pair comparisons remain
+external.
+
+| Part | Lean statements |
+| --- | --- |
+| Description and mark | [HistoryTrace](../../src/Uniform2752InteriorHistoryTrace.lean) gives the 6,032 states, change intervals, trace vertices, terminal support and address correction. |
+| Helper coordinates | [HistoryTape](../../src/Uniform2752InteriorHistoryTape.lean) separates the vector digits, transports the ticket average and prices disjoint turn intervals. |
+| Positive event | [HistoryProduct](../../src/Uniform2752InteriorHistoryProduct.lean) proves the augmented tape comparison and combines the vector and turn products. It also converts near probabilities to the three first-term numerators. |
+| Endpoint rates | [HistoryFresh](../../src/Uniform2752InteriorHistoryFresh.lean) identifies fresh owner pairs with the residue count and bounds fresh and released averages. |
+| Contact order | [HistoryOrder](../../src/Uniform2752InteriorHistoryOrder.lean) gives the numeric rank, crossing argument and prefix exclusions. |
+| Prefix expansion | [HistoryReplay](../../src/Uniform2752InteriorHistoryReplay.lean) recovers latest occurrences, constructs the assignment and compares the expanded sum to its amount. |
+| Nonhead step | [HistoryLocal](../../src/Uniform2752InteriorHistoryLocal.lean) uses the common prefix records and combines ordinary and separate exit allowances. |
+| Site budget | [HistoryTransport](../../src/Uniform2752InteriorHistoryTransport.lean) restricts the quote to live destinations in the payment window and splits the numerical fee between quote and exit. |
+| Matching | [HistoryMatch](../../src/Uniform2752InteriorHistoryMatch.lean) handles forced heads and obtains (1) from the live site budget, ranked fee and discount bounds. |
+| Extra lists | [HistoryChronology](../../src/Uniform2752InteriorHistoryChronology.lean) accounts for ties and applies the ordinary and compulsory laws in chronological order. |
+| Tail | [HistoryTail](../../src/Uniform2752InteriorHistoryTail.lean) gives the shared mask budget, center sum, survivor recurrence and tailCell coefficient. |
+| Physical program | [HistoryProgram](../../src/Uniform2752InteriorHistoryProgram.lean) pools count rows with scale ratios, checks the endpoints and charges the handoff once. |
+| Trace payment | [HistoryBridge](../../src/Uniform2752InteriorHistoryBridge.lean) regroups by draw-dependent histories, carries survivors and derives the scaled schedule comparison. |
+
+The falling cap in HistoryMatch applies only at live sites. At a
+dead site the base and pruned incoming prices vanish. For example
+an unpruned incoming term of one would already exceed a zero cap.

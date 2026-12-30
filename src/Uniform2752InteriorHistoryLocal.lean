@@ -1,15 +1,63 @@
-import Uniform2752InteriorHistoryHeads
-import Uniform2752InteriorHistoryRecords
-import Uniform2752InteriorHistoryExit
+import Uniform2752InteriorBandExitStep
+import Uniform2752InteriorBandAllowances
+import Uniform2752InteriorHistoryMatch
+import Uniform2752InteriorHistoryReplay
+
+open scoped Classical
+set_option autoImplicit false
+
+/-! The single immediate exit following a non-arriving near witness
+uses the separate exit unit, including at guard date 44. -/
+namespace Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh
+open Finset Sieve.Large.Direct.Frame
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+noncomputable section
+
+theorem single_exit {j i x s z : ℕ} {triple guard : Bool}
+    (hj : j ≤ 27) (age : i ≤ 5) (short : triple = true → i ≤ 1)
+    (atGuard : guard = true → s = 44)
+    (sep : reaches x (s-(j+i+2)) z → (if guard then 9 else 10) ≤ s-(j+i+2)) :
+    surcharge s z (some (x,j+i+1)) ≤ exitUnit triple (s-j) := by
+  have ten : reaches x (s-(j+i+1+1)) z → 10 ≤ s-(j+i+1+1) := by
+    intro reach
+    cases guard
+    · exact sep reach
+    · have := atGuard rfl
+      omega
+  rw [surcharge]
+  by_cases big : 1 < exitCost x (j+i+1) s z
+  · obtain ⟨whereAt,cap⟩ := cost_support (g := false) ten big
+    simp only [exitsAt,Bool.false_eq_true,false_and,or_false] at whereAt
+    have inRange : 12 ≤ s-j ∧ s-j < (if triple then 14 else 18) := by
+      cases triple
+      · simp only [Bool.false_eq_true,if_false]; omega
+      · have := short rfl
+        simp only [if_true]; omega
+    rw [exitUnit,if_pos inRange]
+    norm_num at cap
+    exact max_le (by linarith) zero_le_one
+  · rw [max_eq_right (sub_nonpos.mpr (not_lt.mp big))]
+    unfold exitUnit
+    split <;> norm_num
+
+theorem extra_sum {Λ : Type} [Fintype Λ] {a e : Λ → ℚ} {A unit : ℚ}
+    (main : ∑ l, a l ≤ A) (l₀ : Λ) (only : ∀ l, l ≠ l₀ → e l = 0)
+    (bound : e l₀ ≤ unit) :
+    ∑ l, (a l + e l) ≤ A + unit := by
+  rw [sum_add_distrib]
+  apply add_le_add main
+  rw [sum_eq_single_of_mem l₀ (mem_univ _) (fun l _ ne => only l ne)]
+  exact bound
+
+#print axioms single_exit
+#print axioms extra_sum
+end
 
 /-! At an unmatched site use a common cap for fresh and capped
 released transitions. Charge each recorded exit at most once over
 all extensions of the prefix. -/
-namespace Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh
-open Finset
-open scoped Classical
 noncomputable section
-set_option autoImplicit false
+open Finset
 
 abbrev Exit := Option (ℕ × ℕ)
 
@@ -45,9 +93,7 @@ end Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh
 
 namespace Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model
 open Finset
-open scoped Classical
 noncomputable section
-set_option autoImplicit false
 set_option maxHeartbeats 1200000
 variable {ι ρ : Type} [Fintype ι] [Fintype ρ] [LinearOrder ρ]
     {M : Model ι ρ} {H : ρ → ℚ} {P : ι → ℚ} {v : ρ}
@@ -97,3 +143,44 @@ theorem local_budget {y : ι} {f : ι → Λ} (free : ∀ t ∈ I, (c t).2 y = n
 end Histories
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model
+
+/-! Supply the common exit allowance for the prefix. Only one
+label may have a separate immediate exit. -/
+namespace Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh
+open Finset Uniform2752InteriorBandRates Sieve.Large.Direct.Frame
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+noncomputable section
+set_option maxHeartbeats 800000
+
+variable {Λ : Type} [Fintype Λ]
+
+theorem allowance (I : Inputs) (k : Fin 3) (width : I.u = 16 ↔ k = 0)
+    (E : Fin 9 → Finset Λ)
+    (limit : Reentry.InteriorFold.Bands.adjusted k (fun b => (E b).card) ≤ I.e)
+    (s z : ℕ) (g triple : Bool) (hs : s ≤ 45) (guard : g = true → s = 44)
+    (last separate : Λ → Exit)
+    (record : ∀ l x t, last l = some (x,t) → ∀ b : Fin 9, t / 4 = b.val → l ∈ E b)
+    (sep : ∀ l x t, last l = some (x,t) → reaches x (s-(t+1)) z →
+      (if g then 9 else 10) ≤ s-(t+1))
+    (hj : I.j ≤ 27) (l₀ : Λ) (only : ∀ l, l ≠ l₀ → separate l = none)
+    (near : ∀ x t, separate l₀ = some (x,t) →
+      ∃ i, i ≤ 5 ∧ (triple = true → i ≤ 1) ∧ t = I.j+i+1 ∧
+        (reaches x (s-(I.j+i+2)) z → (if g then 9 else 10) ≤ s-(I.j+i+2))) :
+    ∑ l, (surcharge s z (last l) + surcharge s z (separate l)) ≤
+      (extra I s g : ℚ) + exitUnit triple (s-I.j) := by
+  refine extra_sum (exit_sum I k width E limit s z g hs guard last record sep) l₀ ?_ ?_
+  · intro l ne
+    rw [only l ne,surcharge]
+  · cases eq : separate l₀ with
+    | none =>
+      rw [surcharge]
+      unfold exitUnit
+      split <;> norm_num
+    | some p =>
+      obtain ⟨x,t⟩ := p
+      obtain ⟨i,age,short,rfl,fit⟩ := near x t eq
+      exact single_exit hj age short guard fit
+
+#print axioms allowance
+end
+end Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh
