@@ -3408,6 +3408,7 @@ globs = [
   "HT3WalkJoinDescending",
   "HT3WalkJoinDraws",
   "HT3WalkJoinLeftPtr",
+  "HT3WalkJoinOutputReads",
   "HT3WalkJoinPending",
   "HT3WalkJoinRightPtr",
   "HT3WalkJoinSaved",
