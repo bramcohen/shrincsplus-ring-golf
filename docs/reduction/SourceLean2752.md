@@ -1145,3 +1145,5 @@ and one extraction across all masks.
 [SourceSleepIndex2752](../../src/SourceSleepIndex2752.lean) identifies the two-rate sleepy recurrence with a reverse-price coefficient at N−y.
 
 [SourceTariffIndex2752](../../src/SourceTariffIndex2752.lean) identifies the central coefficient with the complete pre-ceiling tariff sum using tariffNum_eq.
+
+[SourceTariffDigit2752](../../src/SourceTariffDigit2752.lean) reads the whole pre-ceiling tariff as one digit at a sufficient power of two and skips zero rank weights.
