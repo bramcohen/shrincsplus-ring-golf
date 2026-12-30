@@ -73,7 +73,7 @@ theorem Descriptors.matchPair (f : Descriptors h p s t) (ok : Sound A c L s t) (
     (deep : 4 ≤ j) (hi : j < h.count) (draw : Drawn c j n)
     (room : endAt s j < limitAt s j) (same : t.getReg .x26 = s.getReg .x26) :
     ∃ u v, OwnerWalk oracle p s t u v (7*c j+55) ∧ Sound A (bump c j 1) L u v ∧
-      Returned h c s u j n (k+r+1) ∧ Returned h c t v j n (k+r+1) ∧
+      Returned h A c s u j n (k+r+1) ∧ Returned h A c t v j n (k+r+1) ∧
       v.getReg .x26 = u.getReg .x26 ∧ Descriptors h p u v := by
   have header := f.left.headers j (by omega) hi
   have tag : (s.getMem (framePtr j+32)).toNat % 4096 = 1536 := by
