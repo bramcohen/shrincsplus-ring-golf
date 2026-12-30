@@ -113,3 +113,6 @@ Arrived, the plan, or failed-index exclusions in Prepared.
 
 ReaderFieldsRender2752 gives the five cursor equations and numeric
 range transfer. The path argument is the common Opp vector.
+
+ReaderFieldsSources2752 proves collect_eq by distinguishing the two
+records, winning range, nonce ranges and saved triples.
