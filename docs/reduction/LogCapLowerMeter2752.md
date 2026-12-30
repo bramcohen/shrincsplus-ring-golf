@@ -393,3 +393,48 @@ END − START = 32n supplies the twin loop layout. Keep x1 and
 x9 outside the preservation claim since the append call writes
 both. This works for a leaf or a pair without assumptions on
 the returned limbs.
+
+## Successful indexed append
+
+At the tag return, word 54 of the matched block, the chain has
+already been extended. Finish takes three ordinary cycles in
+lazy mode. END changes the single doubleword at the child frame
+below 0xc0000. Every bank head and live link reads an aligned
+doubleword at or above 0xc0000, so both bank witnesses survive.
+Together with the indexed append this costs at most 2571 after
+the pending entry. The failure path never writes END.
+
+## Table at a free nonroot frame
+
+For a frame j with 2 ≤ j < count, its parent j/2 is below the
+first tip. Each possible modulus there is positive and at most
+512. For moduli at most 256 the remainder of 2^64 is less than
+256, and for 512 it is zero. Thus the label arithmetic applies.
+The frame at 0x92000 + 64j and its parent lie entirely below
+0xc0000. Read START, END, PARENT and the parent modulus from
+the live frame. If END addresses record n with n below capacity,
+that slot has 32 aligned bytes and END = START + 32n without
+wraparound. These facts give the table and both frame spans
+used by the store, including when the frame is a tip.
+
+At the first leaf, use the two installed Fields witnesses for
+the cut and its parent. Both bounds of the empty list extend
+back to the same address because the arena lies below 2^32.
+The cut is a power of two at least 512, the parent is not the
+root, its modulus is one, and the first triple begins at
+0x80000. Thus the leaf theorem with n = 0 applies without an
+additional readiness premise. Its scan cannot encounter a
+twin, so the saturated 103 ordinary allowance suffices through
+the return to seek.
+
+On a successful deep partner scan, the chosen pointer lies in
+the peer prefix of width floor(step/2) + step mod 2. Its other
+input is record floor(step/2) in the draw row. The step bound
+puts both within capacity, so either orientation gives two
+aligned HASH sources. The scan writes only STEP/CUR at frame
+offset 24. START and END at 0, PARENT at 16 and the parent
+modulus at its offset 8 therefore survive. This last separation
+uses frame stride 64 and needs no assumption about record
+contents. The preserved HASH port registers and nonroot test
+give readiness for the matched pair without assuming it at
+the end of the scan.
