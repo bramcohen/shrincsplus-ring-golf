@@ -5433,6 +5433,7 @@ globs = [
   "SmallStep",
   "SmallWindow",
   "SourceAdaptive2752",
+  "SourceAdaptiveBundle2752",
   "SourceBatch2752",
   "SourceBinomial2752",
   "SourceBinomialScan2752",
