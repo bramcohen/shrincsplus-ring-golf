@@ -11,7 +11,7 @@ from RetainForward2752 import deck, digits, kind, refined, scale, streams, termi
 from RetainUpperTarget2752 import read
 
 
-def exact(q, u, fee):
+def exact(q, u, fee, inspect_groups=None):
     """Merge contributions at the common stage-one denominator."""
     prefix = list(streams(u, q))
     extra = 1
@@ -32,6 +32,8 @@ def exact(q, u, fee):
         for k, x, y, tx, ty, word, width in young(u, b, prefix[b - 1], q):
             insert(k, x, y, tx, ty, word, width, extra, 0, 0)
 
+        if inspect_groups is not None:
+            inspect_groups(b, group)
         rows = defaultdict(int)
         den, _ = scale(u, b)
         radix = 16 * (255 if b == 1 else 1445)

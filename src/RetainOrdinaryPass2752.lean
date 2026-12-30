@@ -1,3 +1,4 @@
+import RetainRankLimbVector2752
 import RetainOrdinaryBundle2752
 import RetainThresholds2752
 
@@ -8,16 +9,16 @@ set_option autoImplicit false
 set_option maxHeartbeats 900000
 
 def merge (u d q : ℕ) (xs : Batch Output) (ys : Batch Entry) :=
-  bundle rowIndex 26 (RankDot.vector u d q)
+  bundle rowIndex 26 (RankLimbs.vector u d q)
     (collectOld u d q xs ++ expand (freshColumns q) ys) ++ expand (regularRest u d q) xs
 
 theorem merge_eq (u d q : ℕ) (hd : d ≤ 7) (hq : q ≤ 28) (F : Price)
     (xs : Batch Output) (ys : Batch Entry) :
     value (priceAt F) (merge u d q xs ys) = value (priceAt F) (merged u d q xs ys) := by
   have hdots (cs : Batch Column) :
-      value (priceAt F) (bundle rowIndex 26 (RankDot.vector u d q) cs) =
-      value (priceAt F) (renderRows u d q cs) := by
-    rw [← cachedRows_eq, cachedRows, bundle, bundle, RankDot.render_eq]
+      value (priceAt F) (bundle rowIndex 26 (RankLimbs.vector u d q) cs) =
+      value (priceAt F) (renderRows u d q cs) :=
+    RankLimbs.rows_eq u d q F hd hq cs
   rw [merge, merged, append_eq, append_eq, hdots, render_eq u d q F hd hq,
     render_eq u d q F hd hq, append_eq, append_eq, collectOld_eq]
 
