@@ -201,3 +201,31 @@ large grid imports. In the population proof rewrite the product
 sum once, sum the marker estimate once and keep powers symbolic.
 The path and placed consumers require no enumeration of keys,
 tapes, histories, places or fields.
+
+### Capped scan extraction
+
+Use the successful evaluation of loopCapAux with jobPhys, destination
+hash h and salt base b. For absolute index i write y i for
+h (msg (b+i) m). Define paid i l by a bare pick p at y i and a
+visit at (b+i,y i,p) returning a failure of stage l. On a skipped
+index this potential visit is never needed. Use the four address
+classes addrEq from PhysSelect, encoded as the set of places
+sharing the address. The four equivalence proofs reduce to
+equality of the place or its last three, two or one components.
+
+Carry a prefix invariant at (i,j,fs) with j = length fs. Every
+record (p,l) in fs comes from an index u < i at which a selected
+visit returned failure l at p. Each v < i has the missed proof
+of §2. This holds at (0,0,[]). Induct on remaining fuel with
+these parameters generalized. Zero fuel and a failed moving
+limit return none. In a skip with a bare pick, the filter supplies
+a record at the same address. Its earlier index is supplied by
+the prefix. In a retry prepend the newly established record,
+advance both counters and let the recursive guard test the new
+limit. In a success retain the exact index, record list, guard,
+selected place, visit output and prefix. Thus a retained success
+plus the installed cell law and the exclusion of paid failures
+gives Winner at this index. Selection is deterministic at the
+actual message answers. This induction uses no probability law.
+Use one symbolic fuel induction and one prefix extension lemma
+per branch, with no unfolding of the hash or the image.
