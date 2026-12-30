@@ -1,6 +1,6 @@
 import SignLogRetainedBatchBorn2752
 
-/-! See SignLogRetainedStatic2752.md and SignLogRetainedFrameWrites2752.md. -/
+/-! See SignLogRetainedStatic2752.md, SignLogRetainedFrameWrites2752.md and SignLogRetainedAligned2752.md. -/
 noncomputable section
 namespace Alias29.U2752.SignerLog.HT3Walk
 open scoped Classical
@@ -32,6 +32,45 @@ theorem StaticCopy.trans (a : StaticCopy r s) (b : StaticCopy s t) : StaticCopy 
 theorem StaticCopy.same (mem : t.mem = s.mem) : StaticCopy s t :=
   ⟨by simp only [MachineState.getMem,mem],fun z _ => TopBatch.read_congr mem z⟩
 
+private def disjointField (k : Nat) : Prop :=
+  ¬ (k = 8 ∨ k = 12 ∨ k = 16 ∨ k = 20 ∨ k = 32 ∨ k = 36 ∨ k = 40)
+
+private theorem avoidField {z f j : Nat} (fixed : FixedRead z) (site : f = node j)
+    (k : Nat) (small : k < 64) (away : disjointField k) : z ≠ f + k := by
+  intro eq
+  have base : 0x92000 ≤ z := by
+    rw [eq,site]
+    exact Nat.le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _)
+  have rem : z % 64 = k := by
+    rw [eq,site,node,Nat.add_mod,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt small,
+      show 0x92000 % 64 = 0 from rfl,Nat.zero_add,Nat.mod_eq_of_lt small]
+  have options := fixed.2.2.2.resolve_left (Nat.not_lt_of_ge base)
+  rw [rem] at options
+  exact away options
+
+private theorem frameAligned {z : Nat} (fixed : FixedRead z) (j : Nat) :
+    z - z % 8 ≠ node j ∧ z - z % 8 ≠ node j + 24 := by
+  have ranges : ∀ r : Fin 8, disjointField r.val ∧
+      24 + r.val < 64 ∧ disjointField (24 + r.val) := by
+    unfold disjointField
+    decide +kernel
+  have lt := Nat.mod_lt z (by decide : 0 < 8)
+  obtain ⟨front,small,back⟩ := ranges ⟨_,lt⟩
+  have add := (Nat.sub_add_cancel (Nat.mod_le z 8)).symm
+  constructor
+  · intro first
+    rw [first] at add
+    exact avoidField fixed (j := j) rfl _ (Nat.lt_trans lt (by decide)) front add
+  · intro cursor
+    rw [cursor,Nat.add_assoc] at add
+    exact avoidField fixed (j := j) rfl _ small back add
+
+private theorem frameWrites {z f j : Nat} (fixed : FixedRead z) (site : f = node j) :
+    z ≠ f + 4 ∧ z ≠ f + 44 ∧ z ≠ f + 52 := by
+  exact ⟨avoidField fixed site 4 (by decide) (by unfold disjointField; decide),
+    avoidField fixed site 44 (by decide) (by unfold disjointField; decide),
+    avoidField fixed site 52 (by decide) (by unfold disjointField; decide)⟩
+
 theorem StaticCopy.cursor {x : Word} (ptr : s.getReg .x4 = frame j)
     (hi : j < 824) (save : TopSeek.Write s t x) : StaticCopy s t := by
   have keep (q : Word) (ne : q.toNat ≠ node j+24) : t.getMem q = s.getMem q := by
@@ -41,12 +80,11 @@ theorem StaticCopy.cursor {x : Word} (ptr : s.getReg .x4 = frame j)
     rw [frame_add_nat hi 24 (by decide)] at ne
     exact ne rfl
   refine ⟨keep _ (by change 0x2008 ≠ node j+24; unfold node; omega),?_⟩
-  rintro z ⟨_,lo,upper,field⟩
+  intro z hz
   apply read_of_word
   apply keep
-  rw [align_nat (by omega)]
-  unfold node
-  omega
+  rw [align_nat (Nat.lt_trans hz.2.2.1 (by decide))]
+  exact (frameAligned hz j).2
 
 theorem storeOutside (inv : Inventory s) (ptr : s.getReg .x4 = frame j)
     (lo : 2 ≤ j) (hi : j < 824) (room : n < cap j)
@@ -73,31 +111,24 @@ theorem StaticCopy.put (inv : Inventory s) (ptr : s.getReg .x4 = frame j)
   have fj := frame_nat (j := j) (by omega)
   refine ⟨keep _ (ne_of_apply_ne BitVec.toNat (by omega)) (.inr rfl)
     (by unfold listArea; omega),?_⟩
-  rintro z ⟨_,low,upper,field⟩
-  have pos := align_nat (n := z) (by omega)
+  intro z hz
+  have pos := align_nat (n := z) (Nat.lt_trans hz.2.2.1 (by decide))
   apply read_of_word
   apply keep
-  · exact ne_of_apply_ne BitVec.toNat (by omega)
-  · left; unfold portArea; omega
-  · unfold listArea; omega
-
-private theorem frameWrites {z f j : Nat} (fixed : FixedRead z) (site : f = node j) :
-    z ≠ f + 4 ∧ z ≠ f + 44 ∧ z ≠ f + 52 := by
-  have avoid (k : Nat) (small : k < 64)
-      (away : ¬ (k = 8 ∨ k = 12 ∨ k = 16 ∨ k = 20 ∨ k = 32 ∨ k = 36 ∨ k = 40)) :
-      z ≠ f + k := by
-    intro eq
-    have base : 0x92000 ≤ z := by
-      rw [eq,site]
-      exact Nat.le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _)
-    have rem : z % 64 = k := by
-      rw [eq,site,node,Nat.add_mod,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt small,
-        show 0x92000 % 64 = 0 from rfl,Nat.zero_add,Nat.mod_eq_of_lt small]
-    have options := fixed.2.2.2.resolve_left (Nat.not_lt_of_ge base)
-    rw [rem] at options
-    exact away options
-  exact ⟨avoid 4 (by decide) (by decide),avoid 44 (by decide) (by decide),
-    avoid 52 (by decide) (by decide)⟩
+  · apply ne_of_apply_ne BitVec.toNat
+    rw [pos,fj]
+    exact (frameAligned hz j).1
+  · left
+    have low := hz.2.1
+    unfold portArea
+    omega
+  · intro inside
+    have below := Nat.lt_of_le_of_lt (Nat.sub_le z (z % 8)) hz.2.2.1
+    rw [← pos] at below
+    have ge := inside.1
+    rw [first] at ge
+    exact Nat.not_lt_of_ge (Nat.le_trans (by decide : 0x9ee00 ≤ 0xc0000)
+      (Nat.le_trans base ge)) below
 
 theorem StaticCopy.tip (inv : Inventory s) (lo : 2 ≤ j) (hi : j < 824)
     (input : TopBatch.Tip s (node j) a n d)
@@ -151,6 +182,8 @@ theorem IssuedAt.staticCopy (issued : IssuedAt hash g m k v t) (endCopy : Static
     ne used (.inl (Nat.lt_of_lt_of_le hz.2.2.1
       (Nat.le_trans (by decide : 0x9ee00 ≤ 0xc0000) base)))).symm
 
+#print axioms avoidField
+#print axioms frameAligned
 #print axioms frameWrites
 #print axioms StaticCopy.trans
 #print axioms StaticCopy.same
