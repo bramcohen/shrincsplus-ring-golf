@@ -64,8 +64,9 @@ Repeat OwnerStartup.primed directly. Use owner_parameters and
 PathData.loaded.transfer on unchanged ROM above 0xff6000,
 startup_buffers on [0x70678,0x710e0), and salt_start on the unchanged
 zero word 0x70010. This gives Primed at start.setPC 0x69cc.
-legal_owner gives Legal there, including the digit 45 bound by unfolding
-limit. Seeded holds with the entry itself. Extend f by zero away from
+legal_owner gives Legal there. Its limit at 45 is 35, so use
+RingDigits.decoder45 on the preserved FieldConstants for the additional
+bound of 13, as in paidTraced. Seeded holds with the entry itself. Extend f by zero away from
 the normalized row, including seed and deep ring calls. Deep rows 2..45
 have row none, and seed packets are outside the leaf. This extension
 implements zero base without modifying the seek state after execution.
@@ -317,3 +318,23 @@ with the inverse packet specified in §2.
 ReaderOwnerBoot2752 supplies fixedBoot, dummyPick and FixedBoot.primed
 (including Legal and emptyChoices at the initial jump). These inputs
 are independent of the visits of the signer.
+
+### Retaining one installed cut
+
+In the proof of seekQuiet replace dispatch by dispatchInstalled.
+Keep its extra witness w, the entry pc, steps, Ready, stack and
+position, deriving the entry link by ready.link.symm.trans seek.ready.link.
+This is precisely Installation from SignLogCapOwnerStart2752. Retain
+installed start out and extraInstalled start out at the same time.
+The result used here has the following type, where InstalledCut is
+definitionally Installation, with the same fields in the same order.
+
+    ∃ t, Charge h u t 0 28099 ∧ SearchStart d s t ∧ KeptCopy u t ∧
+      ExtraFrame u t ∧ InstalledCut d t
+
+Take the left output of clearTraced. Transport fields by
+kept.inputs.triple and the empty bank and ROM by composition of
+the two ExtraFrames above 0x800000. The charge from clearTraced
+is at most 807293+32853187. Add 28099 and the single jump to get
+33688580. This retains every witness at the very same seek and
+does not require equality between existentially chosen states.
