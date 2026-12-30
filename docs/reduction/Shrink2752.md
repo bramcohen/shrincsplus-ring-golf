@@ -875,3 +875,36 @@ banks still come from their original producers. No timing claims
 follow from the declaration counts.
 
 [ShrinkLoadAudit2752](../../src/ShrinkLoadAudit2752.lean) replays all actual key loops for loads 16 through 21 as an evaluator diagnostic. The standalone run counted 40,700 keys and 2,794 distinct rows at every load. It found no missing rows, extra rows or differing coefficients. At q=21 the cache and 1,139,600 lane reads with tag, recovery and checksum work took 1,921 ms. This is not a full module timing or a kernel proof.
+
+### Contract metadata from one edge invariant
+
+The seven representatives in [P1](CostTasks2752.md) can be avoided
+entirely. For a bank E check just this condition over 5·3·9·5=675
+addresses. At index ((s·3+r)·9+k)·5+m every edge e must have
+e.a+e.b≤k+m and all shift indices below 20. Here s is the compact
+shape number. This suffices for all q, all u, every state bank,
+j≤10 and capN=min q 9. There is no inverse-rank premise.
+
+Take an active core (k,x,y,m,role,older). Then k≤8, m≤4, role<3,
+k+m≤8 and k+x+y+m+older≤capN. The compact shape index is below
+five by its definition. Thus the selected edge satisfies the invariant.
+The successor is (k+m−e.a−e.b, y+e.b, e.a, x, older). Its first
+coordinate is at most eight and its total is exactly the old total,
+since neither subtraction underflows. The total bound gives the
+remaining q restriction on the first coordinate too.
+
+For j=0 the active clause forces x=older=0 as required at date 1.
+For j=1 it forces older=0 as required at date 2. For j=2,10 the
+successor dates 3,11 have no further restriction. For 3≤j≤9
+either older=0 or older=capN−k−x−y−m. In the second case the sum
+is capN, so older is the residual after the first four successor
+coordinates as well. This proves support in every case. Inactive
+cores and out-of-range ranks pass directly. Therefore the entire
+range check follows for any interval by List.all_eq_true.
+
+Independent raw-word audit of sharedRawRankGroup found 234 populated
+groups, 5,138 edges, 37,904 shifts and k+m−e.a−e.b between 0 and 8.
+Use the actual materialized sharedEBank for the Lean test. Its equality
+to the intended bank remains the existing producer obligation.
+The frozen remainder counter reproduced SHA-256
+`547a8e1c7b947fe829b420026314aada1934aac11bd58aa50cba7b71fe581218`.
