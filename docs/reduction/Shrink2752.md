@@ -1950,3 +1950,5 @@ the original FirstRow. Neither this inference nor any stage uses
 equivalence of candidate algorithms. With those FirstRow and stage
 conclusions the unmodified flight proofs give joined, whence
 `largeBill (during (scaled bothRate)) * 10^6 ≤ 109` by within109.
+
+[ShrinkHighEntries2752](../../src/ShrinkHighEntries2752.lean) compares the five entry lists at q=30 and q=34. All 167 natural entries matched the corresponding Caps branches byte for byte, 5,361 raw list bytes before replacing the expressions. Five integrated reports pending.
