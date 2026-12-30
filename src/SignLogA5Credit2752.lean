@@ -33,7 +33,7 @@ theorem Ready.reserve (ready : Ready l s) (small : pad s < 14) : 12265 ≤ credi
   unfold credit
   omega
 
-theorem Ready.spent (ready : Ready l s) (done : Done l s t a) :
+theorem Ready.spent (ready : Ready l s) (done : Stores.OwnerOffer.Callback.Done l s t a) :
     slots t + 1 = slots s := by
   have one := ready.positive
   unfold slots at one ⊢
@@ -41,7 +41,7 @@ theorem Ready.spent (ready : Ready l s) (done : Done l s t a) :
     show (1 : BitVec 32).toNat = 1 from rfl]
   omega
 
-theorem creditResume (ready : Ready l s) (done : Done l s t a)
+theorem creditResume (ready : Ready l s) (done : Stores.OwnerOffer.Callback.Done l s t a)
     (zero : status s a = 0) (small : pad s < 14)
     (total : j ≤ 12265) (cheap : ¬ drawn s a → j ≤ 138) :
     j + credit t ≤ credit s ∧ slots t + 1 = slots s ∧ pad t < 14 := by
@@ -70,7 +70,7 @@ theorem creditResume (ready : Ready l s) (done : Done l s t a)
     omega
 
 theorem OfferAgreement.after (agree : OfferAgreement s u)
-    (first : Done l s t (h (query s))) (second : Done l u v (h (query u))) :
+    (first : Stores.OwnerOffer.Callback.Done l s t (h (query s))) (second : Stores.OwnerOffer.Callback.Done l u v (h (query u))) :
     count v = count t ∧ v.getMem 0x18f8 = t.getMem 0x18f8 := by
   have eq : drawn u (h (query s)) ↔ drawn s (h (query s)) := by
     unfold drawn

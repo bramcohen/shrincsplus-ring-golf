@@ -62,7 +62,7 @@ theorem headData (a : Deep.AtHead h s u n) (row : Alias29.U2752.Signer.Scan.Stor
   · rw [dr,Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat (by unfold source; omega)]
     unfold source
     omega
-  · rw [a.addr,supply,dr,headField a,row.index,a.shift,first,MachineState.getMem,a.mem]
+  · rw [a.addr,supply,dr,headField a,row.index,a.shift,TopSeek.first,MachineState.getMem,a.mem]
     rfl
 
 theorem headLane (a : Deep.AtHead h s u n) (row : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s 1 n 0)

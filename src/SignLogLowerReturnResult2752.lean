@@ -24,16 +24,16 @@ def RecordBounds (p : Place) (l : Layer) : Prop :=
     (∀ f, f < leaves l → ∀ k ∈ [2,5,8], (I.triple f k).toNat < 2) →
     Produced l I G → Won l I G t →
     ∃ pairs, Picked p l pairs t ∧
-      (Lower.nonce t (Lower.chosen (lower l) (row p l) 0 pairs)).toNat <
+      (Lower.nonce t (Lower.chosen (lower l) (Attached.Route.row p l) 0 pairs)).toNat <
         Wire.leafNonceR (wireIndex l) ∧
-      Lower.label (lower l) (row p l) pairs t < 131 * 2^HeadTrail.width (wireIndex l) ∧
+      Lower.label (lower l) (Attached.Route.row p l) pairs t < 131 * 2^HeadTrail.width (wireIndex l) ∧
       PathWire.LowerSiblings p (lower l) pairs t
 
 variable {x : Paid} {s d w u v t b c : MachineState} {l : Layer} {y : ℕ}
   {h : Hash} {I : Inputs} {tag : Option Heap} {qs : List Query}
 
 theorem matchModels (entry : Entry x d w l y u s) (bounds : RecordBounds x.p l)
-    (frame : Preserved s t) (prev : incomingBank l t) (fresh : nextBank l t)
+    (frame : Attached.Route.LowerCall.Preserved s t) (prev : incomingBank l t) (fresh : nextBank l t)
     (bits : ∀ f, f < leaves l → ∀ k ∈ [2,5,8], (I.triple f k).toNat < 2)
     (built : ∃ st calls, Builder h l s st calls ∧ Shared l I st ∧ (∀ m, LowerLeaf.All.Buffer m st t))
     (tree : I.tree.toNat = treeNumber x.p l) (valid : ValidTag l I h tag) (finish : FinishAt h l I tag t)

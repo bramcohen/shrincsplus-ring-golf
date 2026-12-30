@@ -71,16 +71,16 @@ structure Pending (l : Layer) (a : BitVec 256) (n : Nat) (t : MachineState) : Pr
   parsed : Tip.Parsed l t a
   batch : t.getReg .x7 = 0
   space : TopHash.Space t
-  before : (t.getReg .x4).toNat + 64 ≤ (start t).toNat
-  aligned : (start t).toNat % 8 = 0
-  count : (start t).toNat + 32*n = (slot t).toNat
+  before : (t.getReg .x4).toNat + 64 ≤ (TopHash.start t).toNat
+  aligned : (TopHash.start t).toNat % 8 = 0
+  count : (TopHash.start t).toNat + 32*n = (slot t).toNat
   deep : TopHash.parent t ≠ t.getReg .x6
 
 theorem Pending.layout (p : Pending l a n t) : TopTwins.Layout (stored t (codeBase l)) n := by
   let v := stored t (codeBase l)
   have regs := stored_regs (l := l) t
   have f : v.getReg .x8 = slot t := rfl
-  have c : v.getReg .x16 = start t := rfl
+  have c : v.getReg .x16 = TopHash.start t := rfl
   have frame : v.getReg .x4 = t.getReg .x4 := regs _ (by decide)
   have := p.before
   refine ⟨⟨?_,?_,?_⟩,?_,?_⟩
@@ -136,7 +136,7 @@ def TipTwin (l : Layer) (t : MachineState) (a : BitVec 256) (n : Nat) : Option N
 structure TipStored (l : Layer) (t z : MachineState) (a : BitVec 256) (n : Nat) (tw : Option Nat) : Prop where
   regs : RegsPreserved (.x1 :: HT3.Matched.changed) t z
   veto : z.getReg .x26 = if tw.isSome then 1 else t.getReg .x26
-  startEq : start z = start t
+  startEq : TopHash.start z = TopHash.start t
   endEq : (slot z).toNat = (slot t).toNat + 32
   lo : z.getMem (slot t) = a.extractLsb' 0 64
   hi : z.getMem (slot t + 8) = Tip.high l a
@@ -206,13 +206,13 @@ theorem tip_stored_paid (h : Hash) (p : Pending l a n t) (low : 0x2060 ≤ (t.ge
     rw [BitVec.toNat_add_of_lt (by change (slot t).toNat + 16 < 2^64; omega)]; rfl
   have s24 : (slot t + 24).toNat = (slot t).toNat + 24 := by
     rw [BitVec.toNat_add_of_lt (by change (slot t).toNat + 24 < 2^64; omega)]; rfl
-  have oldN (i : Nat) (hi : i < n) : (HT3.Matched.old t i).toNat = (start t).toNat + 32*i := by
+  have oldN (i : Nat) (hi : i < n) : (HT3.Matched.old t i).toNat = (TopHash.start t).toNat + 32*i := by
     rw [HT3.Matched.old,BitVec.toNat_add,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega : 32*i < 2^64),
       Nat.mod_eq_of_lt (by omega)]
-  have old8 (i : Nat) (hi : i < n) : (HT3.Matched.old t i + 8).toNat = (start t).toNat + 32*i + 8 := by
+  have old8 (i : Nat) (hi : i < n) : (HT3.Matched.old t i + 8).toNat = (TopHash.start t).toNat + 32*i + 8 := by
     have := oldN i hi
     rw [BitVec.toNat_add_of_lt (by change (HT3.Matched.old t i).toNat + 8 < 2^64; omega),this]; rfl
-  have old24 (i : Nat) (hi : i < n) : (HT3.Matched.old t i + 24).toNat = (start t).toNat + 32*i + 24 := by
+  have old24 (i : Nat) (hi : i < n) : (HT3.Matched.old t i + 24).toNat = (TopHash.start t).toNat + 32*i + 24 := by
     have := oldN i hi
     rw [BitVec.toNat_add_of_lt (by change (HT3.Matched.old t i).toNat + 24 < 2^64; omega),this]; rfl
   have vkeep (x : Word) (gap : x.toNat < (slot t).toNat ∨ (slot t).toNat + 32 ≤ x.toNat) :
@@ -329,4 +329,6 @@ theorem tip_stored (h : Hash) (p : Pending l a n t) (low : 0x2060 ≤ (t.getReg 
 
 #print axioms tip_stored
 
+#print axioms stored_regs
+#print axioms Pending.layout
 end Alias29.U2752.SignerLog.Scan.PathWindow.TipStore

@@ -57,7 +57,7 @@ theorem Descriptors.tip (f : Descriptors h p s t) (a : Book A c L s t)
     {q : Hash} {len : ℕ} (walk : OwnerWalk q p s t u v len)
     (leaf : h.count ≤ j) (hi : j < 2*h.count) (l : AtTip h c s j) (z : AtTip h c t j)
     (left : OfferAt p s) (right : OfferAt p t)
-    (out : Append.Extended q M s t u v h.tip (baseAt j) (A j) (c j)) :
+    (out : Append.Extended q M s t u v h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j)) :
     Descriptors h p u v := by
   have := width h
   obtain ⟨_,_,x,y,_⟩ := out.calls

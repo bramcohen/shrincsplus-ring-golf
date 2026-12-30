@@ -69,7 +69,7 @@ structure Finished (h : Height) (A c : ℕ → ℕ) (j : ℕ) (b s u : MachineSt
     u.getReg r = s.getReg r
 
 theorem Pending.finish (d : Pending h A c j b s a) (helper : HeapOnly s t)
-    (save : AtSave h t j (c j)) (out : Outcome (loaded (appending h s)) t q xs 256)
+    (save : AtSave h t j (c j)) (out : Outcome (Alias29.U2752.LogHeads.Append.loaded (appending h s)) t q xs 256)
     (mem : t.mem = (s.setWord32 q z).mem) :
     Finished h A c j b s (committed h t) a q z := by
   have := d.child

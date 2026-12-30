@@ -42,7 +42,7 @@ theorem restart (caller : ScanCaller d s) (row : RowData s)
     (run : LogHeads.Scan.Result (scanning d s) u) (off : OffCursor s u)
     (store : u.mem = (s.setWord32 0x10105c ((x+28).truncate 32)).mem)
     (e : Stores.OwnerOffer.Entry x) (used : ∀ p ∈ xs, Stores.OwnerOffer.Entry p)
-    (chain : Chain u (selected u) xs q) (pos : selected u = x+28)
+    (chain : Chain u (Alias29.U2752.LogHeads.Scan.selected u) xs q) (pos : Alias29.U2752.LogHeads.Scan.selected u = x+28)
     (done : Done (rootTree d) (atOffer d u) t a)
     (go : Resume (rootTree d) (atOffer d u) t) :
     Restart d s t x xs q := by
@@ -73,7 +73,7 @@ theorem restart (caller : ScanCaller d s) (row : RowData s)
       intro eq
       rw [eq] at high
       exact absurd high (by decide)
-    rw [row.source,supply,supply,left,same,first,first,keep _ lo,off _ ne]
+    rw [row.source,supply,supply,left,same,TopSeek.first,TopSeek.first,keep _ lo,off _ ne]
   have bound := (record_link e).1
   have nz : field t 28 ≠ 0 := by
     rw [cursor]
@@ -91,7 +91,7 @@ theorem restart (caller : ScanCaller d s) (row : RowData s)
       (run.regs .x26 (by unfold scratch; decide))
 
 theorem Restart.next (f : Restart d s t x xs q) (e : Stores.OwnerOffer.Entry (s.getReg .x20)) :
-    ScanCaller d (reload d t) ∧ Chain (reload d t) (selected (reload d t)) xs q :=
+    ScanCaller d (reload d t) ∧ Chain (reload d t) (Alias29.U2752.LogHeads.Scan.selected (reload d t)) xs q :=
   f.active.scan (by rw [f.source]; exact e) f.chain f.ctrl f.stack f.link
 
 #print axioms restart

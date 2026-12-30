@@ -70,7 +70,7 @@ theorem Directory.tip (dir : Directory A c s t) (f : Descriptors h p s t)
     (book : Book A c L s t) (la : OfferAt p s)
     {oracle : Hash} {len : ℕ} (walk : OwnerWalk oracle p s t u v len)
     (leaf : h.count ≤ j) (hi : j < 2*h.count) (l : AtTip h c s j) (r : AtTip h c t j)
-    (out : Append.Extended oracle M s t u v h.tip (baseAt j) (A j) (c j)) :
+    (out : Append.Extended oracle M s t u v h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j)) :
     Directory A (bump c j 1) u v := by
   have := width h
   obtain ⟨_,_,one,two,_⟩ := out.calls

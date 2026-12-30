@@ -54,7 +54,7 @@ theorem Staged.accepted (st : Staged h A c L p j b d s t a) (oracle : Hash)
     (draw : Drawn c j n) (heads : HeadRoom s) (dir : Directory A c s t)
     (table : Buckets s t (cells (headPtr s j)) items ends)
     (live : ∀ i, ∀ x ∈ items i, At A c j x) (keys : Keyed s items) (one : HeapOnly s u) (two : HeapOnly t v)
-    (out : Appended (loaded (appending h s)) (loaded (appending h t)) u v
+    (out : Appended (Alias29.U2752.LogHeads.Append.loaded (appending h s)) (Alias29.U2752.LogHeads.Append.loaded (appending h t)) u v
       (ends (childTag a)) (items (childTag a))) (ok : Accept s (items (childTag a)) 256)
     (pc : u.pc = h.seek+576)
     (changed : Buckets u v (cells (headPtr s j))

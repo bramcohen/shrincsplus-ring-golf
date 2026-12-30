@@ -75,7 +75,7 @@ theorem offerFrame.lower (fr : offerFrame s t) : LowerFrame s t := fr.region.low
 
 theorem dryRefused (h : Hash) (pc : s.pc = l.pc 22)
     (four : s.getReg .x10 = 4) (ra : s.getMem 0x100000 = l.link) :
-    ∃ t, Dry h s t 17 ∧ Back l t 0 ∧ t.getReg .x2 = s.getReg .x2 ∧ t.mem = s.mem := by
+    ∃ t, Dry h s t 17 ∧ Stores.OwnerOffer.Callback.Back l t 0 ∧ t.getReg .x2 = s.getReg .x2 ∧ t.mem = s.mem := by
   obtain ⟨u,_,pre,pos,zero,_,f⟩ := restored pc
   let v := u.setPC (l.pc 55)
   have step : ordinaryStep u (.base (.BEQ .x9 .x0 80)) = some v := by
@@ -94,7 +94,7 @@ theorem dryRefused (h : Hash) (pc : s.pc = l.pc 22)
   exact ⟨t,drySteps prefixRun runAll,⟨back,flag⟩,sp.trans f.state,mem.trans f.mem⟩
 
 def response (l : Tree) (s t : MachineState) (a : BitVec 256) : Prop :=
-  (status s a = 4 ∧ Back l t 0) ∨
+  (status s a = 4 ∧ Stores.OwnerOffer.Callback.Back l t 0) ∨
   ((status s a = 0 ∨ status s a = 1) ∧ Done l s t a)
 
 theorem Ready.goodTotal (ready : Ready l s) (loc : OfferAt p s) (h : Hash) :

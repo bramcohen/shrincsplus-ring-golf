@@ -17,7 +17,7 @@ variable {h : Height} {s t : MachineState} {xs : List Word} {q : Word}
 theorem both_appends (pc : s.pc = h.seek+528) (other : t.pc = h.seek+528)
     (l : Indexed (appending h s) xs q) (r : Indexed (appending h t) xs q)
     (a : Candidates (appending h s) (appending h t) xs) :
-    ∃ u v i j, Steps image s i i u ∧ Steps image t j j v ∧ i ≤ 2568 ∧ j ≤ 2568 ∧
+    ∃ u v i j, Steps SignerLog.image s i i u ∧ Steps SignerLog.image t j j v ∧ i ≤ 2568 ∧ j ≤ 2568 ∧
       Appended (loaded (appending h s)) (loaded (appending h t)) u v q xs ∧
       (Accept s xs 256 → u.pc = h.seek+576) ∧ (¬ Accept s xs 256 → u.pc = h.miss) := by
   obtain ⟨u,v,i,j,first,second,li,rj,out⟩ := paired_entry a l r
@@ -28,7 +28,7 @@ theorem both_scans (pc : s.pc = h.seek+152) (other : t.pc = h.seek+152)
     (l : LogHeads.Scan.Ready (scanning h s)) (r : LogHeads.Scan.Ready (scanning h t))
     (node : t.getReg .x4 = s.getReg .x4)
     (a : Chain s (selected s) xs q) (b : Chain t (selected t) xs q) :
-    ∃ u v i j, Steps image s i i u ∧ Steps image t j j v ∧ i ≤ 14 ∧ j ≤ 14 ∧
+    ∃ u v i j, Steps SignerLog.image s i i u ∧ Steps SignerLog.image t j j v ∧ i ≤ 14 ∧ j ≤ 14 ∧
       Scanned (scanning h s) (scanning h t) u v xs ∧
       u.pc = (if xs = [] then h.seek+204 else h.seek+176) := by
   have left : Chain (scanning h s) (selected (scanning h s)) xs q :=

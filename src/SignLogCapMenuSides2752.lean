@@ -73,7 +73,7 @@ theorem ownerBase (g : Args) : g.base = MenuMiss.w (MenuMiss.menu g.owner.toNat)
   rw [MenuMiss.menu,show g.owner.toNat*2^13+0x80000 = 0x80000+8192*g.owner.toNat by omega]
 
 theorem selected (v : Valid g) (hi : i < 2) (s : MachineState) :
-    ptr g s i = MenuMiss.half g.owner.toNat i (s.getByte (g.table i)).toNat := by
+    Cached.ptr g s i = MenuMiss.half g.owner.toNat i (s.getByte (g.table i)).toNat := by
   have := v.owner
   apply BitVec.eq_of_toNat_eq
   rw [Cached.ptr,v.half_nat hi,MenuMiss.half,MenuMiss.w,MenuMiss.menu,
@@ -124,7 +124,7 @@ theorem read_link (v : Valid g) (f : MenuMiss.FrameAt g.owner.toNat i s t)
   omega
 
 theorem Advanced.word (a : Advanced g i s t) (v : Valid g) (hi : i < 2) :
-    t.getWord32 (g.link i) = (ptr g s i).truncate 32 := by
+    t.getWord32 (g.link i) = (Cached.ptr g s i).truncate 32 := by
   obtain ⟨u,w,f⟩ := a.mem
   exact (read_link v f i hi).trans w.word
 
@@ -154,4 +154,6 @@ theorem Advanced.frozen (a : Advanced g i s t) (v : Valid g) (hi : i < 2)
   obtain ⟨_,w,mem⟩ := a.mem
   exact (frozenWrite v hi w f).move mem.frame v.owner
 
+#print axioms selected
+#print axioms Advanced.word
 end Alias29.U2752.Signer.Scan.Stores.Menu.Physical

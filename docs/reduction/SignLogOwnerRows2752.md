@@ -45,3 +45,10 @@ defines Prepared and Reached for different stages. The retained chain uses
 PairWrite.Ends for the vector and Attached.Route.row for the numeric row.
 Use qualified names for the nested namespaces Lazy, Tip, Batch and Keys.
 These qualifications preserve the equations above.
+
+The scan and append call sites and the full-menu exit use SignerLog.image.
+Use that name explicitly inside Signer.Scan.Stores.Owner.LogRows, where
+Signer.image denotes the earlier program. Callback transitions use
+Stores.OwnerOffer.Callback.Done. The prepared order reads OfferWire.answer
+and the two half-menu links use Cached.ptr. The instruction, frame and
+budget hypotheses are unchanged.

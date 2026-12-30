@@ -41,7 +41,7 @@ theorem Directory.insert (dir : Directory A c s t) (space : Spacing h s)
     (fresh : Stores.Owner.LogRows.rootTag (s.getMem (s.getReg .x8)) = tag)
     (preserve : ∀ k, k = 2 ∨ k = 3 → ∀ x, At A (bump c j 1) k x → u.getMem x = s.getMem x)
     (help : HeapOnly s u)
-    (out : Appended (loaded (appending h s)) (loaded (appending h t)) u v (ends tag) (items tag))
+    (out : Appended (Alias29.U2752.LogHeads.Append.loaded (appending h s)) (Alias29.U2752.LogHeads.Append.loaded (appending h t)) u v (ends tag) (items tag))
     (changed : Buckets u v (cells (headPtr s j))
       (fun i => if i = tag then items tag ++ [s.getReg .x8] else items i)
       (fun i => if i = tag then s.getReg .x8+28 else ends i)) :

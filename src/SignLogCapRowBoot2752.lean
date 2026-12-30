@@ -33,16 +33,16 @@ theorem launch_ready (paths : LogCap.BootPaths sk m)
   obtain ⟨p,pair,eq⟩ := marked_pair sk mark g good
   obtain ⟨tree,d,room,safe,span,_⟩ := paths g p pair
   have limit := room.trans (show 4416150000 ≤ CYCLE_LIMIT by decide +kernel)
-  obtain ⟨same,_⟩ := boot_before_scan d.pc (by omega)
-  have frame : LogCap.BootFrame (LogCap.tailEntry sk m) tree g p (bootRun sk m g).1 := by
+  obtain ⟨same,_⟩ := LogCap.boot_before_scan d.pc (by omega)
+  have frame : LogCap.BootFrame (LogCap.tailEntry sk m) tree g p (LogCap.bootRun sk m g).1 := by
     rw [same]
     exact d
   have start := (d.front room safe span pair).2
   obtain ⟨l,r⟩ := Top.root_small g sk pair
-  have pads : LogCap.PadZero (bootRun sk m g).1 := by rw [same]; exact span.pads
+  have pads : LogCap.PadZero (LogCap.bootRun sk m g).1 := by rw [same]; exact span.pads
   refine ⟨tree,?_⟩
   rw [start.launch_eq.1,← eq]
-  exact (boot_front (tree := tree) (mark := Signer.TopTokens.mark p) d.pc limit
+  exact (LogCap.boot_front (tree := tree) (mark := Signer.TopTokens.mark p) d.pc limit
     frame.state frame.counter frame.paid ⟨frame.bitmap,logInv_nil frame.log⟩
     ⟨frame.saved,frame.table,frame.tokens.tokens,frame.path,frame.high,frame.seed,frame.counts,
       ⟨p,⟨rfl,frame.identity⟩,frame.tokens,Top.quotient_lt l,Top.quotient_lt r⟩,pads⟩).1

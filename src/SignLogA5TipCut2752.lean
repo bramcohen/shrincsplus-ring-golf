@@ -52,8 +52,8 @@ theorem tipTest (active : Active h s c) (pc : s.pc = h.seek) (ptr : s.getReg .x4
 theorem menuParams (start : SearchStart h s t) (keep : OwnerInputs t u) : Stores.Menu.Parameters u :=
   start.ready.parameters.keep (fun z hz => keep z (.inr (.inr (.inr hz)))) (keep _ (by decide))
 
-theorem tipControl {q : Hash} (e : Alias29.U2752.Signer.OwnerMenu.Entry s h.tip (baseAt j) (A j) (c j))
-    (out : Alias29.U2752.Signer.OwnerMenu.Result q s t u h.tip (baseAt j) (A j) (c j))
+theorem tipControl {q : Hash} (e : Alias29.U2752.Signer.OwnerMenu.Entry s h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j))
+    (out : Alias29.U2752.Signer.OwnerMenu.Result q s t u h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j))
     (ctrl : Control x s) : Control x u := by
   have := e.frame_lo
   have := e.apart
@@ -78,7 +78,7 @@ structure TipOut (x : Paid) (h : Height) (c : ℕ → ℕ) (s u : MachineState) 
 
 theorem AtTip.finish (l : AtTip h c s j) (lay : Layout h A c s)
     (leaf : h.count ≤ j) (hi : j < 2*h.count) (ctrl : Control x s)
-    (out : Alias29.U2752.Signer.OwnerMenu.Result x.h s t u h.tip (baseAt j) (A j) (c j)) : TipOut x h c s u j := by
+    (out : Alias29.U2752.Signer.OwnerMenu.Result x.h s t u h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j)) : TipOut x h c s u j := by
   have := width h
   have e := (l.entry lay leaf hi).1
   have up := menu_update (j := j) (by omega) e out

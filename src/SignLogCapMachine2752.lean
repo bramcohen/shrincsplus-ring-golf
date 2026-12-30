@@ -39,7 +39,7 @@ def LowerMachine (hdr : Header D (rowIndex l) p b c) (s : MachineState) (n : ℕ
       let g := oracleAt s n u tape v
       let f := rowHash p l g
       (root z).Good (rowIndex l) → ¬ ovf z →
-      Prepared f (basePlace p l) l (carry z)
+      Offers.Prepared f (basePlace p l) l (carry z)
         (fun j => f (OfferClass.packet (rowIndex l).val b c (payload j)))
         ((root z).order (rowIndex l))
         (start (evalWithAnswerFn g (launch sk m)) (basePlace p l)

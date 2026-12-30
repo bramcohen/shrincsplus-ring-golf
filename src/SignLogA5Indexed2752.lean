@@ -38,7 +38,7 @@ structure Control (x : Paid) (s : MachineState) : Prop where
 
 theorem Pending.miss (f : Pending h A c j b s a) (eq : h = height x.p)
     (ctrl : Control x b) (before : Active h b c) (helper : HeapOnly s u)
-    (out : Outcome (loaded (appending h s)) u q xs 256) (pc : u.pc = h.miss) :
+    (out : Outcome (Alias29.U2752.LogHeads.Append.loaded (appending h s)) u q xs 256) (pc : u.pc = h.miss) :
     MissSite x.caller u := by
   have reg : u.getReg .x3 = s.getReg .x3 := out.regs .x3 (by unfold clobber; decide)
   have sp : u.getReg .x2 = s.getReg .x2 := out.regs .x2 (by unfold clobber; decide)

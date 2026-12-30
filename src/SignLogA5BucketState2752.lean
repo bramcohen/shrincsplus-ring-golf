@@ -30,8 +30,8 @@ structure BucketState (d : Height) (c : ℕ → ℕ) (s t : MachineState)
   inv : PairedInventory d c s t
   left : Lane d s
   right : Lane d t
-  first : Chain s (selected s) xs q
-  second : Chain t (selected t) xs q
+  first : Chain s (Alias29.U2752.LogHeads.Scan.selected s) xs q
+  second : Chain t (Alias29.U2752.LogHeads.Scan.selected t) xs q
   drawn : Occupied d c s (s.getReg .x20)
   live : ∀ p ∈ xs, Occupied d c s p
   source : t.getReg .x20 = s.getReg .x20
@@ -44,7 +44,7 @@ variable {s t u v i j : MachineState} {d : Height} {c : ℕ → ℕ} {xs : List 
 
 theorem Restart.lane (z : Restart d s i p xs q) (l : Lane d s)
     (e : Stores.OwnerOffer.Entry (s.getReg .x20)) :
-    Lane d (reload d i) ∧ Chain (reload d i) (selected (reload d i)) xs q := by
+    Lane d (reload d i) ∧ Chain (reload d i) (Alias29.U2752.LogHeads.Scan.selected (reload d i)) xs q := by
   obtain ⟨caller,chain⟩ := z.next e
   have high : 0x101080 ≤ (TopSeek.draw i).toNat := by rw [z.drawEq]; exact l.row.high
   exact ⟨⟨caller,⟨z.active.paid,z.active.supplier,z.active.opposite,high,rfl⟩,rfl,rfl⟩,chain⟩

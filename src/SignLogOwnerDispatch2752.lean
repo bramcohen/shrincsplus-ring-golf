@@ -13,7 +13,7 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 1800000
 
-def dispatched (l : Height) (s : MachineState) := (s.setReg .x6 4).setPC (entry l)
+def dispatched (l : Height) (s : MachineState) := (s.setReg .x6 4).setPC (Alias29.U2752.Signer.Scan.OwnerPath.entry l)
 
 structure Branches (im : Image) : Prop where
   test : ∀ l : Height, CodeAt im (OwnerPath.resume l) [0x00400313,0x00651463]

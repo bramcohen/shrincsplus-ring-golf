@@ -21,7 +21,7 @@ open Deep (linked)
 variable {h : Height} {s t u v : MachineState} {A c : ℕ → ℕ} {L : Finset (Slot h)}
   {j n k r : ℕ}
 
-theorem matchReady (hit : Hit h (linked h s) u j n k r) (row : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k)
+theorem matchReady (hit : Hit h (Deep.linked h s) u j n k r) (row : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k)
     (lo : 1 < j) (ports : TopHash.Ports s) : TopHash.PairReady u :=
   hit.ready (Deep.rowLink h row) lo
     ⟨ports.mode,ports.src,ports.bytes,ports.dst,ports.radix⟩
@@ -29,13 +29,13 @@ theorem matchReady (hit : Hit h (linked h s) u j n k r) (row : Alias29.U2752.Sig
 def operand (A : ℕ → ℕ) (j n i e : ℕ) :=
   w (A (2*j+e) + 32*(if n%2 = e then n/2 else i))
 
-theorem Layout.operands (a : Layout h A c u) (hit : Hit h (linked h s) u j n k r)
+theorem Layout.operands (a : Layout h A c u) (hit : Hit h (Deep.linked h s) u j n k r)
     (lo : 1 < j) (hi : j < h.count) (d : Drawn c j n) :
     u.getReg .x17 = operand A j n (k+r) 0 ∧ u.getReg .x18 = operand A j n (k+r) 1 ∧
     At A c (2*j) (u.getReg .x17) ∧ At A c (2*j+1) (u.getReg .x18) := by
   have := Stores.Owner.Heap.width h
   have recEq (m i : ℕ) (low : 1 ≤ m) (high : m < 2*h.count) (lt : i < c m) :
-      record (linked h s) m i = w (A m+32*i) := by
+      record (Deep.linked h s) m i = w (A m+32*i) := by
     rw [← a.address low high lt.le,record,record,hit.first (by omega) (show m < 128 by omega)]
   have ds : n/2 < c (source j n) := by rw [d.fromCount]; omega
   have dp : k+r < c (peer j n) := by rw [d.otherCount]; exact hit.bound
@@ -57,7 +57,7 @@ structure Operands (A c : ℕ → ℕ) (j : ℕ) (u v : MachineState) : Prop whe
   second : v.getReg .x18 = u.getReg .x18
 
 theorem Book.operands (a : Book A c L u v)
-    (l : Hit h (linked h s) u j n k r) (b : Hit h (linked h t) v j n k r)
+    (l : Hit h (Deep.linked h s) u j n k r) (b : Hit h (Deep.linked h t) v j n k r)
     (lo : 1 < j) (hi : j < h.count) (d : Drawn c j n) : Operands A c j u v := by
   obtain ⟨x,y,p,q⟩ := a.left.operands l lo hi d
   obtain ⟨x',y',_,_⟩ := a.right.operands b lo hi d

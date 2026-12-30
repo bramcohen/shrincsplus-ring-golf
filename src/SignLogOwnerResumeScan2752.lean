@@ -34,12 +34,12 @@ structure AfterScan (h : Hash) (d : Height) (c : Nat → Nat) (s t u v : Machine
   out : Scanned (scanning d s) (scanning d t) u v xs
   pc : u.pc = (if xs = [] then d.seek+204 else d.seek+176)
   frames : PairedInventory d c u v
-  tail : ∀ x ys, xs = x::ys → selected u = x+28 ∧ selected v = x+28 ∧
-    Chain u (selected u) ys q ∧ Chain v (selected v) ys q
+  tail : ∀ x ys, xs = x::ys → Alias29.U2752.LogHeads.Scan.selected u = x+28 ∧ Alias29.U2752.LogHeads.Scan.selected v = x+28 ∧
+    Chain u (Alias29.U2752.LogHeads.Scan.selected u) ys q ∧ Chain v (Alias29.U2752.LogHeads.Scan.selected v) ys q
 
 theorem resume_scan (h : Hash) (frames : PairedInventory d c s t)
     (l : AtScan d s) (r : AtScan d t)
-    (a : Chain s (selected s) xs q) (b : Chain t (selected t) xs q)
+    (a : Chain s (Alias29.U2752.LogHeads.Scan.selected s) xs q) (b : Chain t (Alias29.U2752.LogHeads.Scan.selected t) xs q)
     (live : ∀ x ∈ xs, Occupied d c s x) :
     ∃ u v, AfterScan h d c s t u v xs q := by
   obtain ⟨u,v,left,right,out,pc⟩ :=
