@@ -1019,3 +1019,5 @@ valuation at every T. Apply this to terminalNat, using jointRead_eq
 to price the columns. Replacing the direct numerator by this sum
 preserves the all-load Boolean by pooledNat_eq and packedNat_eq
 through the existing jointNat equality.
+
+[SourceFusedMove2752](../../src/SourceFusedMove2752.lean) specifies the continuation explicitly in fusedScatter_eq and proves the first three and remaining four stages preserve valuations.

@@ -54,7 +54,11 @@ theorem fusedScatter_eq (F : Marked → ℕ) (P : Shelf) (k : Fin 3) (q : ℕ) (
     (s : Marked) :
     value F (fusedScatter P k q b s) = value F (scatter P k q b s) := by
   simp only [fusedScatter, dualBatch_eq, branch_eq, scatterPair_eq, scatter_eq, planNat]
-  simp only [prefix_fold _ _ _ q _ _ (Nat.sub_le q s.base.size), dualNat, Nat.add_assoc]
+  have hv (i p : ℕ) := prefix_fold s.three (s.base.three-s.three)
+    (q-s.base.size) q (ratio k b).1 (ratio k b).2 (Nat.sub_le q s.base.size)
+      (fun t => pairNat P k b s F (i+t) i p)
+  simp only [hv, dualNat]
+  simp only [Nat.add_assoc]
 
 #print axioms exchange3
 #print axioms prefix_fold
