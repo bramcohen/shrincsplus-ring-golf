@@ -189,3 +189,50 @@ identification, the local machine transitions and judge specification.
 It does not construct Loaded, the zero-to-PaidMiss witness, or the
 owner installation from an arbitrary execution, and makes no assertion
 about demands after offer B.
+
+## Lean consumer audit and price
+
+Source review at main `0bc29f3e1` and astra-w17-r2-indicators
+`29014e53f`. The three core files SignLogOrders, SignLogCapNondraw
+and SignLogCapDescendant agree across these revisions. All module
+names below omit 2752. The rejected implication, even with the
+quantifier restricted to the first B offers, is
+
+    ¬ flagged M z → ∀ nonroot v, ∀ index j requested at v, j < oldCap v.
+
+The replacement is j < length(A(v)) ≤ newCap(v), plus j < oldWidth
+for immediate root children through B. For the **full** Root.order
+only the first inequality chain is guaranteed. To see that the same
+induction serves this longer list, replace the root strip bound 2m
+by stopStep L R on the raw lists and B by the minimum of installed
+credit and the number of hits through that stop. By rootOf_order_eq_stopped
+this gives exactly Root.order, even when one side ends early. A
+successful lost test stops at a hit in that list. No claim of progress
+past the last hit is needed.
+
+| Consumer on main and retained on the worker branch | Width fact actually used |
+|---|---|
+| SignLogOrders Root.square, draws_prefix, unique, size, priced, full and the two fromOrders adapters | Root square restriction, prefix monotonicity, Nodup and number of offers. No child machine state. |
+| SignLogCapNondraw phys_spec, joinNode_mod_one_no_oldShort, joinNode_oldShort_owner, joinNode_fixed_short, old_transfer and old slot embeddings | Lower bound on successful lengths. A short actual scan is short on the contained old square. Embeddings index prospective slots. |
+| Same file, joinNode_extraShort_owner, unchanged_extraShort_empty, rootOf_nodup, good_no_twins, rootOf_order_eq_stopped, ovf_transfer, extra_transfer, capEvents_owner/ht0/ht12 and capLocal/Reached_of_rootModel | Actual stopped lists, whole raw bucket test and separate enlarged deficit event. Equality of widths is used only where supplied. |
+| SignLogCapDescendant unchanged_evalPhys_length, unaryStep_descendant, joinNode_descendant, halfStep_child_bounds, joinNode_halfStep_even/odd, joinNode_prefix_at_halfStep, joinNode_lazy_demand_decomp, good_descendants and not_ovf_prefix_bucket_le | Exact length requires oldCap = newCap. Otherwise the bounds are oldCap ≤ length ≤ newCap. The half-step lemmas use actual lengths. Bucket bounds pass to every prefix. |
+| SignLogCapOrders Root.minimum, CapEvents, CapLocal, CapReached.priced, SignLogCapPriced and SignLogCapSlotCouple | Oold counts offers. Good gives the minimum. A separate deficit test handles extra offers when Ncap differs. Failure uses the full order. |
+
+| Worker branch consumers | Width fact actually used |
+|---|---|
+| R2Indicators, R2Coupling, R2RootSlots old_width_eq, oldSlots, slot_label, prefix_transfer, rootCoupling and prefix_overflow_le | Fixed prospective root-child slots. Prefix overflow alone would not justify the whole enlarged order. R2Enlarged instead charges raw overflow. |
+| SignLogOwnerFits/Recode/Shape and SignLogUpperShape/Trees, SignLogUpperRoot tracked_join, constants and root_upper, R2Models reader_owner_join/sides and R3uLive sides_ready/model_ready | Shape metadata and projection of short events onto fixed sites. No upper bound on a physical request by an old cap. |
+| R2Enlarged fullCoupling and flagged_bound, R2Price upper_sharp, owner_sharp, reader_upper and reader_owner | In particular upper_sharp takes only Upper k E, even for an abstract sample space. Fixed.cover bounds that event. The application uses rootOldShortSlot via old_transfer, never the converse. |
+| R2Lists unflagged_good, readerLists, readerLists_order, upperListsOfRoot, ownerListsOfRoot and R2Payload wireLists_order | Exactly the priced prefix. readerLists_order uses Root.size, unique and priced on the same enlarged root, with no equality to a recursively old evaluation. |
+| R3uOrder wire_success, R3uStep stepFacts and R3uRows | False exhaustion on the priced prefix implies false lost on the full order by failed_take. The inactive case needs no traversal. |
+| R3uStep LiveRow.completed and R3uLive machineLive | **Full stopped order**, not merely the priced prefix. completed takes Good, no raw overflow and false lost on order and excludes zero. machineLive supplies it via model_no_miss and the given zero witness. |
+| SignLogUpperBandMixed model_lists, SignLogUpperRootLists root_lists, R3uMiss model_no_miss and catalog_no_miss, R3uExit installed_no_miss | good_descendants supplies the actual L,R. parts_root uses their successful evaluations. not_ovf_prefix_bucket_le protects every insertion. The final List.take_prefix embeds order into the catalog's allPairs. fits_credit and the two competing exits finish the contradiction. |
+| SignLogCapMachine LowerMachine, SignLogCapOwnerMachine OwnerMachine and SignLogInstalledUpper/Owner UpperAt, OwnerAt and their works projections | Full order supplied or required, with actual machine readiness. Neither an old-width bound nor its converse is a field. |
+
+**Price change = 0 µG.** No listed Lean consumer uses the rejected
+implication. Keep the existing flagged event, raw overflow allowance,
+repeat allowance, Rates.loss and enlarged deficit budgets. The gap is
+in transferring the old-square prose to the enlarged test. In particular
+do not replace the full-order premise of completed with an assertion
+about the first B offers without also changing its caller. The remaining
+physical input obligations are independent of this distinction.
