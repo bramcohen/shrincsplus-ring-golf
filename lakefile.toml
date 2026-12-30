@@ -3384,6 +3384,7 @@ globs = [
   "HT3WalkSlotInList",
   "HT3WalkSlotSourceLabel",
   "HT3WalkSlotValue",
+  "HT3WalkSourceLeftSlot",
   "HT3WalkSourceRightSlot",
   "HT3Workspace2752",
   "HT3WorkspaceFirst",
