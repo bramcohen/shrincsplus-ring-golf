@@ -1,3 +1,4 @@
+import SignLogA5RootPair2752
 import SignLogA5ReachFull2752
 
 /-! Two budgets on the physical diagonal. See A5Reach2752.md. -/
@@ -20,7 +21,14 @@ abbrev exitAt (x : Paid) := LogCap.CallerExit x.entry x.tree x.h (mark x.roots) 
 
 def ordinary (b m : ℕ) (s : MachineState) : ℕ := m + 40 * slots s + 39 * b
 
+structure Suspended (x : Paid) (h : Height) (s : MachineState) (b m : ℕ) : Prop where
+  pending : ∃ (A c : ℕ → ℕ) (L : Finset (Slot h)) (u : MachineState) (n : ℕ),
+    Charge x.h s u 0 19 ∧ StableWords s u ∧ u.getReg .x2 = 0x18d0 ∧
+    RootBucket x h A c L u u n ∧ n+1 < 2^21 ∧ Stores.Owner.Heap.Drawn c 1 n ∧
+    b = heapBlocks h u c ∧ m = rank A c L u 1 + 37
+
 inductive State (x : Paid) (h : Height) (s : MachineState) : ℕ → ℕ → Prop where
+  | resume {b m : ℕ} (r : Suspended x h s b m) : State x h s b m
   | seek {A c : ℕ → ℕ} {L : Finset (Slot h)} {j : ℕ} (node : Seeking x A c L s s j) :
       State x h s (heapBlocks h s c) (rank A c L s j)
   | fresh {A c : ℕ → ℕ} {L : Finset (Slot h)} {j n : ℕ} (row : NewRow x A c L s s j n) :

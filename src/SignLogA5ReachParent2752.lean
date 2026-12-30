@@ -52,8 +52,8 @@ def Indexed (x : Paid) (h : Height) (a : MachineState) : Prop :=
     Held a a u u → frame x u → MatchCut x A c L u u j n k r → j = 2 ∨ j = 3 →
     minimal x h a u c (rank A c L u j - 40)
 
-theorem seekCases (tip : OnTip x h a) (indexed : Indexed x h a) : Remaining x h a := by
-  apply remaining tip
+theorem seekCases (back : OnResume x h a) (tip : OnTip x h a) (indexed : Indexed x h a) : Remaining x h a := by
+  apply remaining back tip
   intro A c L s j n k r held fr cut
   by_cases deep : 4 ≤ j
   · exact deepMatch held fr cut deep

@@ -19,8 +19,8 @@ def OnTip (x : Paid) (h : Height) (a : MachineState) : Prop :=
     endAt s j < limitAt s j → minimal x h a s c (rank A c L s j)
 
 theorem remaining {x : Paid} {h : Height} {a : MachineState}
-    (tip : OnTip x h a) (hit : OnMatch x h a) : Remaining x h a := by
-  refine ⟨tip,?_,?_⟩
+    (back : OnResume x h a) (tip : OnTip x h a) (hit : OnMatch x h a) : Remaining x h a := by
+  refine ⟨back,tip,?_,?_⟩
   · intro A c L s j n k node held fr deep hi room draw seen paused
     have f := node.both
     have openAt := (f.openAt node.lo node.hi (.inr room)).1

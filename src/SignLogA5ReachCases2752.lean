@@ -32,7 +32,12 @@ theorem waiting (w : Seeking x A c L s s j) (held : Held a a s s) (fr : frame x 
   refine ⟨u,0,Lazy.tests j+12,run,.inr ⟨fu,num,pads,B,ordinary B M u,?_,?_,
     .inl ⟨afterU,?_⟩⟩⟩ <;> simp only [ordinary,B,M] <;> omega
 
+def OnResume (x : Paid) (h : Height) (a : MachineState) : Prop :=
+  ∀ {s b m}, Suspended x h s b m → Held a a s s → frame x s →
+    Turn x h a s b (ordinary b m s)
+
 structure Remaining (x : Paid) (h : Height) (a : MachineState) : Prop where
+  resume : OnResume x h a
   tip : ∀ {A c : ℕ → ℕ} {L : Finset (Slot h)} {s j},
     Seeking x A c L s s j → Held a a s s → frame x s → h.count ≤ j →
     endAt s j < limitAt s j → minimal x h a s c (rank A c L s j)
@@ -49,6 +54,7 @@ theorem Remaining.localSeek (steps : Remaining x h a) (eq : h = height x.p) :
   rintro B O s ⟨held,b,m,state,hb,ho⟩ fr _
   suffices Turn x h a s b (ordinary b m s) from this.raise hb ho
   cases state with
+  | resume r => exact steps.resume r held fr
   | fresh row => exact steps.fresh row held fr
   | @seek A c L j node =>
     have lo := node.lo
