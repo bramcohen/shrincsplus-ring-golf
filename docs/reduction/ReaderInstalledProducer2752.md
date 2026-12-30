@@ -1408,3 +1408,6 @@ using kind (proto u) l = form l. For unary the genuine pair is
 (u a,0), and for binary it is (u a,u b). A binary location has row
 below 45 by the pair branch of kind, hence its decoder radix is 131.
 This calculation never requires a value for an out-of-range cell.
+
+ReaderInstalledGenuine2752 transcribes the three local equations from
+the installed reader. Queue verification pending.
