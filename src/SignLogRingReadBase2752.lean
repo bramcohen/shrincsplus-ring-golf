@@ -28,6 +28,7 @@ structure OrdinaryRows (x : Paid) (a : MachineState) : Prop where
       (RingWalk.parent x.h r.a D 1 (ordinaryNode a P,ordinaryNode a (P+32))) ∧
       (∀ j, j < 2 → Signer.MenuMiss.degree a j = Forward.value r.a j) ∧
       x.rowIndex = Forward.seed r.a ∧
-      D.header.toNat = 256 * Packets.pos x.p + 231
+      D.header.toNat = 256 * Packets.pos x.p + 231 ∧
+      (s.getByte 0x1444).toNat = l ∧ (s.getByte 0x144c).toNat = j
 
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
