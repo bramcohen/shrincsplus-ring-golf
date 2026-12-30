@@ -594,7 +594,11 @@ argument of §2. Two different fresh intervals on a single label
 cannot in general be averaged over independent owners.
 
 HistoryProduct.original_cover and owner_product give the two
-comparisons. HistoryFresh.center_mass, off_mass and fresh_mass
+comparisons. The combined positive_product now takes w as a function
+of the visible data. It requires the original word cover and the
+pointwise owner bound on afterWords, in addition to the vector
+cover. The fixed-function form tape_bound remains available when
+the interval tests are independent of r. HistoryFresh.center_mass, off_mass and fresh_mass
 perform the one-label normalizations for u > 1. The product in
 center_set_mass extracts (u−1)^(q−|C|) before center_sum counts
 the choices of C.

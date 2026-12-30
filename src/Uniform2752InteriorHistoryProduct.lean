@@ -92,17 +92,28 @@ theorem fixed_read (x : NonVector k) (d used : Bool) (j : Fin 45)
 def readsLast {I : Type} (D : Intervals I (Fin q) 45) (l : Fin q) : Bool :=
   decide (∃ i, D.label i = l ∧ ∃ j : Fin (D.len i), D.start i + j.val = 44)
 
+variable {I : Type} [Fintype I]
+
+def OriginalCover (D : Intervals I (Fin q) 45) (rest : Outside k q → ℚ)
+    (w : GuardData k q → ∀ i, Bits (D.len i) → ℚ) (C : GuardData k q → ℚ) : Prop :=
+  ∀ o,
+    let v := visible (readsLast D) (original o)
+    rest o ≤ (∏ i, w v i (fun j =>
+         let x := o.1 (D.label i)
+         lastBit (x.2.1.1,x.1.2) (D.slot ⟨i,j⟩).2)) * C v
+
+def afterWords (D : Intervals I (Fin q) 45)
+    (w : GuardData k q → ∀ i, Bits (D.len i) → ℚ) (C : GuardData k q → ℚ)
+    (r : GuardData k q) :=
+  let v := visible (readsLast D) r
+  (∏ i, avg (w v i)) * C v
+
 /-- Average the words before the helper owners. Interval functions
 may read the visible remainder, while the sites come from D alone. -/
-theorem original_cover {I : Type} [Fintype I] (D : Intervals I (Fin q) 45)
+theorem original_cover (D : Intervals I (Fin q) 45)
     (rest : Outside k q → ℚ) (w : GuardData k q → ∀ i, Bits (D.len i) → ℚ)
-    (C : GuardData k q → ℚ)
-    (cover : ∀ o, let v := visible (readsLast D) (original o);
-      rest o ≤ (∏ i, w v i (fun j =>
-        let x := o.1 (D.label i)
-        lastBit (x.2.1.1,x.1.2) (D.slot ⟨i,j⟩).2)) * C v) :
-    avg rest ≤ avg (fun r => let v := visible (readsLast D) r;
-      (∏ i, avg (w v i)) * C v) := by
+    (C : GuardData k q → ℚ) (cover : OriginalCover D rest w C) :
+    avg rest ≤ avg (afterWords D w C) := by
   let F := fun (r : GuardData k q) (b : Fin q → Bits 45) =>
     let v := visible (readsLast D) r
     (∏ i, w v i (fun j => b (D.label i) (D.slot ⟨i,j⟩).2)) * C v
@@ -121,7 +132,7 @@ theorem original_cover {I : Type} [Fintype I] (D : Intervals I (Fin q) 45)
   refine (avg_transport E (Function.uncurry F)).trans ?_
   rw [avg_prod]
   refine congrArg avg (funext fun r => ?_)
-  dsimp only [Function.uncurry,F]
+  dsimp only [Function.uncurry,F,afterWords]
   rw [avg_times]
   exact congrArg (· * C (visible (readsLast D) r)) (D.factors (w (visible (readsLast D) r)))
 
@@ -135,20 +146,25 @@ def splitOwners (k : Fin 3) (q : ℕ) :
   left_inv _ := rfl
   right_inv _ := rfl
 
+theorem avg_rectangle {X Y : Type} [Fintype X] [Fintype Y] (A : X → ℚ) (C : Y → ℚ) :
+    avg (fun z : X × Y => A z.1 * C z.2) = avg A * avg C := by
+  rw [avg_prod]
+  have inner (x : X) : avg (fun y => A x * C y) = A x * avg C := by
+    unfold avg
+    rw [← mul_sum,mul_div_assoc]
+  simp_rw [inner]
+  exact avg_times A _
+
+#print axioms avg_rectangle
+
 theorem owner_product (g : GuardData k q → ℚ)
     (h : Fin q → Fin (Event.width k) → ℚ) (K : Columns k q → ℚ)
     (bound : ∀ r, g r ≤ (∏ l, h l (r.1 l).1) * K (splitOwners k q r).2) :
     avg g ≤ (∏ l, avg (h l)) * avg K := by
-  let f := fun z : (Fin q → Fin (Event.width k)) × Columns k q =>
-    (∏ l, h l (z.1 l)) * K z.2
-  refine (avg_mono bound).trans_eq ((avg_transport (splitOwners k q) f).trans ?_)
-  rw [avg_prod]
-  have inner (x : Fin q → Fin (Event.width k)) :
-      avg (fun y => f (x,y)) = (∏ l, h l (x l)) * avg K := by
-    unfold avg f
-    rw [← mul_sum,mul_div_assoc]
-  simp_rw [inner]
-  rw [avg_times,avg_factors h]
+  let A := fun x : Fin q → Fin (Event.width k) => ∏ l, h l (x l)
+  refine (avg_mono bound).trans_eq ?_
+  refine (avg_transport (splitOwners k q) (fun z => A z.1 * K z.2)).trans ?_
+  exact (avg_rectangle A K).trans (congrArg (· * avg K) (avg_factors h))
 
 #print axioms owner_product
 #print axioms visible_eq
@@ -162,32 +178,17 @@ theorem tape_bound (used : Fin q → Bool) (g : Outside k q → ℚ)
   rw [← avg_fst (Y := Bits q) g]
   refine (avg_mono (fun p : Outside k q × Bits q => cover p.1 p.2)).trans_eq ?_
   refine (avg_transport (augmented k used) (fun z => A z.1 * C z.2)).trans ?_
-  rw [avg_prod]
-  have inner (b : Fin q → Bits 45) : avg (fun r => A b * C r) = A b * avg C := by
-    unfold avg
-    rw [← mul_sum,mul_div_assoc]
-  simp_rw [inner]
-  exact avg_times A _
+  exact avg_rectangle A C
 
 #print axioms tape_early
 #print axioms tape_last
 #print axioms column_first
 #print axioms tape_bound
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Law
 
-/-! The positive-prescription comparison for one fixed assignment.
-Keep the complete target and guard-column data together until the
-last expectation. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Law
-open Finset Contacts PhysicalRanks Paths Batch
-open _root_.Alias29.Digest (Ticket)
-noncomputable section
-set_option maxHeartbeats 1000000
+variable {T : Fin 11 → Type} [∀ i, Fintype (T i)]
 
-variable {k : Fin 3} {q : ℕ} {T : Fin 11 → Type} [∀ i, Fintype (T i)]
-    {I : Type} [Fintype I]
-
+/-- Interval tests may depend on the visible guard data, including owners.
+The owner estimate is required after taking each word average. -/
 theorem positive_product (label : Outside k q → ∀ i, T i → Fin q)
     (inj : ∀ o i, Function.Injective (label o i))
     (test : ∀ i, Digit i → (T i → Digit i) → ℚ)
@@ -195,16 +196,15 @@ theorem positive_product (label : Outside k q → ∀ i, T i → Fin q)
     (g : Bucket q → Ticket → ℚ) (rest : Outside k q → ℚ)
     (vectors : ∀ o a r, Function.uncurry g ((splitAll k q).symm (o,a,r)) ≤
       (∏ i, test i (r i) (fun x => a (label o i x) i)) * rest o)
-    (used : Fin q → Bool) (D : Intervals I (Fin q) 45)
-    (w : ∀ i, Bits (D.len i) → ℚ) (C : GuardData k q → ℚ)
-    (turns : ∀ o d, let z := augmented k used (o,d);
-      rest o ≤ (∏ i, w i (fun j => z.1 (D.label i)
-        ⟨D.start i + j.val,(Nat.add_lt_add_left j.isLt _).trans_le (D.stop i)⟩)) * C z.2) :
-    avg (fun a => avg (g a)) ≤ ((∏ i, avg (w i)) * avg C) *
+    (D : Intervals I (Fin q) 45)
+    (w : GuardData k q → ∀ i, Bits (D.len i) → ℚ) (C : GuardData k q → ℚ)
+    (turns : OriginalCover D rest w C)
+    (h : Fin q → Fin (Event.width k) → ℚ) (K : Columns k q → ℚ)
+    (owners : ∀ r, afterWords D w C r ≤ (∏ l, h l (r.1 l).1) * K (splitOwners k q r).2) :
+    avg (fun a => avg (g a)) ≤ ((∏ l, avg (h l)) * avg K) *
       ∏ i, avg (fun v : T i → Digit i => avg (fun t => test i t v)) := by
   refine (vector_bound label inj test g rest vectors).trans (mul_le_mul_of_nonneg_right ?_ ?_)
-  · rw [← D.factors w]
-    exact tape_bound used rest _ C turns
+  · exact (original_cover D rest w C turns).trans (owner_product _ h K owners)
   · refine prod_nonneg fun i _ => ?_
     unfold avg
     exact div_nonneg (sum_nonneg fun v _ => div_nonneg
