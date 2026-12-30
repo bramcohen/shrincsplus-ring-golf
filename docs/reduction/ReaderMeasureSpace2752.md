@@ -622,3 +622,6 @@ as a premise.
 
 ReaderMeasureProposal2752 gives the exact acceptance criterion,
 injectivity and exclusion of all reads.
+
+ReaderMeasureProcedure2752 proves both output and trace
+invariance, hence stability of the guarded proposal.
