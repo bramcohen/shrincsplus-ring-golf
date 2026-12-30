@@ -3371,6 +3371,7 @@ globs = [
   "HT3RouteMarksState",
   "HT3RouteMarksTip",
   "HT3SignOverlayHidden",
+  "HT3WalkAcceptedLeftSlot",
   "HT3WalkAcceptedReadable",
   "HT3WalkInListMove",
   "HT3WalkListsOfNodes",
