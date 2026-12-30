@@ -1,4 +1,4 @@
-import SignLogCapSeekLayout2752
+import SignLogCapSeekCache2752
 import SignLogCapForest2752
 import SignLogCapFixed2752
 import SignLogCapTreeFrame2752
@@ -14,7 +14,7 @@ import SignHT0Return
 import SignLogOwnerOrdered2752
 
 /-! The physical owner seek invariant J for S11: Ports, Installed, Choices, Suspended,
-Banks, Cache, Trees and Twins (the address layout is in SignLogCapSeekLayout2752); the stack-hole predicates waiting and scanning; the move
+Banks, Cache, Trees and Twins (the address layout, suspension, cache and twin blocks are in SignLogCapSeekLayout2752, SignLogCapSeekSuspend2752 and SignLogCapSeekCache2752); the stack-hole predicates waiting and scanning; the move
 propositions; and J, Offer and resume_move. Definitions only, transcribed verbatim
 from the Lean blocks of docs/reduction/SignLogSeekInvariant2752.md on
 bramcohen/astra-w18-seek (cf959cc9fa). The proofs of the move propositions come in
@@ -57,46 +57,6 @@ def Choices (s : M) : Prop :=
   ∀ j d, (OwnerCodec.bytes (Reveal.lowerValue s (OwnerFinish.bank j d))).toNat
     < 2^121 * 131
 
-def tag (l : Tree) (s : M) (i j : Nat) := rd s (slot l i j+24)
-def opp (i t : Nat) := 2*i+1-t%2
-def widthAt (t : Nat) := (t+1)/2
-def orient (t r : Nat) : Nat × Nat :=
-  if t%2 = 0 then (t/2,r) else (r,t/2)
-def agrees (l : Tree) (s : M) (i : Nat) (ab : Nat × Nat) :=
-  tag l s (2*i) ab.1 == tag l s (2*i+1) ab.2
-def batch (l : Tree) (s : M) (i t r : Nat) :=
-  ((List.range r).map (orient t)).filter (agrees l s i)
-def emitted (l : Tree) (s : M) (i t r : Nat) :=
-  (List.range t).flatMap (fun a => batch l s i a (widthAt a)) ++
-    batch l s i t r
-def sizes (n : Counts) (i k : Nat) :=
-  n (2*i) = (k+1)/2 ∧ n (2*i+1) = k/2
-def linked (l : Tree) (s : M) (i j : Nat) (ab : Nat × Nat) :=
-  rd s (slot l i j+16) = slot l (2*i) ab.1 ∧
-  rd s (slot l i j+20) = slot l (2*i+1) ab.2
-def matchesAt (l : Tree) (s : M) (n : Counts) (i t r : Nat) :=
-  let es := emitted l s i t r
-  es.length = n i ∧ ∀ j ab, es[j]? = some ab → linked l s i j ab
-def parked (l : Tree) (s : M) (n : Counts) (i : Nat) :=
-  (n i = 0 ∧ sizes n i 0 ∧ rd s (fr i+24) = 0 ∧ rd s (fr i+28) = 0) ∨
-  ∃ t r : Nat, sizes n i (t+1) ∧ r < widthAt t ∧
-    agrees l s i (orient t r) = true ∧
-    rd s (fr i+24) = w t ∧ rd s (fr i+28) = slot l (opp i t) (r+1) ∧
-    matchesAt l s n i t (r+1)
-def Suspended (l : Tree) (n : Counts) (s : M) :=
-  ∀ i, node l i → n i ≤ cap l i ∧ rd s (fr i+4) = slot l i (n i) ∧
-    (i < 2^height l → parked l s n i)
-
-def waiting (l : Tree) (s : M) (n : Counts) (i t : Nat) :=
-  sizes n i t ∧ matchesAt l s n i t 0 ∧
-  rd s (fr i+24) = w t ∧ rd s (fr i+28) = 0
-def scanning (l : Tree) (s : M) (n : Counts) (i t r : Nat) :=
-  sizes n i (t+1) ∧ matchesAt l s n i t r ∧ r ≤ widthAt t ∧
-  rd s (fr i+24) = w t ∧
-  s.getReg .x16 = slot l (opp i t) r ∧
-  s.getReg .x20 = slot l (2*i+t%2) (t/2) ∧
-  s.getReg .x22 = slot l (opp i t) (widthAt t)
-
 def entries (l : Tree) (n : Counts) (i : Nat) :=
   (List.range (n i)).map (slot l i)
 def chainAt (l : Tree) (s : M) (n : Counts) (i : Nat) (z : Word) :=
@@ -110,53 +70,6 @@ def Banks (l : Tree) (p : Place) (n : Counts) (k : Nat) (s : M) :=
         (fun z => chainAt l s n i (w z.val)) ds ∧
       ∀ z : Fin 128, (chainAt l s n i (w z.val)).length ≤ 256
 
-def quarter (o b e a : Nat) := w (0x80000+8192*o+64*(5*(2*b+e)+a))
-def half (o b k : Nat) := w (0x80000+8192*o+64*(20+25*b+k))
-def chainVal (h : Hash) (u : M) (base d a : Nat) (x y : Triple) :=
-  let z := (u.getMem 4320 <<< (8 : Nat)) ||| 231
-  Signer.MenuChain.walk h z base d 7
-    (Signer.MenuChain.absorb h z (Signer.MenuChain.pairTag base a) x y)
-def qval (h : Hash) (u : M) (o b e a : Nat) :=
-  let r := 4*o+2*b+e
-  let x := w (0x44000+64*r)
-  chainVal h u (2^26+256+r*2^14) (byteAt u 5121) a
-    (load u x) (load u (x+32))
-def hval (h : Hash) (u : M) (o b k : Nat) :=
-  let q := fun e => (qval h u o b e (idx u k e)).1
-  chainVal h u (256+o*2^15+b*2^14) (byteAt u 5120) 0 (q 0) (q 1)
-def hot (s : M) (x : Word) := s.getMem (x+56) ≠ 0
-def holdsVal (s : M) (x : Word) (v : Triple × Triple) :=
-  load s x = v.1 ∧ load s (x+24) = v.2
-def Cache (l : Tree) (h : Hash) (u s : M) :=
-  ∀ o < 2^height l, ∀ b < 2,
-    (∀ e < 2, ∀ a < 5, let x := quarter o b e a;
-      hot s x → rd s (x+48) = w a ∧ holdsVal s x (qval h u o b e a)) ∧
-    (∀ k < 25, let x := half o b k;
-      hot s x → holdsVal s x (hval h u o b k) ∧
-        ∀ e < 2, let y := quarter o b e (idx u k e);
-          rd s (x+w (48+4*e)) = y ∧ hot s y)
-
-def digest (h : Hash) (a b c d e f : Word) :=
-  let z := h (mkQuery 1 le_rfl (fun (i : Nat) => match i with
-    | 0 => a | 1 => b | 2 => c | 3 => d | 4 => e | 5 => f | _ => 0))
-  z.toNat % 2^120 + 2^120 * ((z.extractLsb' 128 64).toNat % 131)
-def valueAt (s : M) (x : Word) :=
-  (s.getMem x).toNat + 2^64 * (s.getMem (x+8)).toNat
-def tipEq (h : Hash) (u s : M) (o j : Nat) (x : Word) :=
-  let v := fun b => (hval h u o b (idx u j b)).1
-  let a := v 0
-  let b := v 1
-  (∀ c < 2, let y := half o c (idx u j c);
-    rd s (x+w (16+4*c)) = y ∧ hot s y) ∧
-  valueAt s x = digest h (0x500 ||| (a.hi <<< (40 : Nat)) ||| (b.hi <<< (41 : Nat)))
-    (u.getMem 4320 ||| w (o*2^48)) a.lo a.mid b.lo b.mid
-def joinEq (l : Tree) (h : Hash) (u s : M) (n : Counts) (i j : Nat) :=
-  ∃ a < n (2*i), ∃ b < n (2*i+1),
-    linked l s i j (a,b) ∧ agrees l s i (a,b) = true ∧
-    let x := slot l (2*i) a
-    let y := slot l (2*i+1) b
-    valueAt s (slot l i j) = digest h (hdr l i) (u.getMem 4320)
-      (s.getMem x) (s.getMem (x+8)) (s.getMem y) (s.getMem (y+8))
 def Trees (l : Tree) (h : Hash) (u : M) (n : Counts) (s : M) :=
   ∀ i, node l i → ∀ j < n i,
     let x := slot l i j
@@ -165,20 +78,6 @@ def Trees (l : Tree) (h : Hash) (u : M) (n : Counts) (s : M) :=
     tag l s i j = w (valueAt s x % md l (i/2)) ∧
     (if i < 2^height l then joinEq l h u s n i j
      else tipEq h u s (i-2^height l) j x)
-
-def duplicateAt (l : Tree) (s : M) (n : Counts) (i j : Nat) :=
-  ∃ a < n i, a ≠ j ∧ valueAt s (slot l i a) = valueAt s (slot l i j)
-def decideTwin (l : Tree) (s : M) (n : Counts) (i j : Nat) :=
-  (List.range (n i)).any (fun a =>
-    a != j && valueAt s (slot l i a) == valueAt s (slot l i j))
-def Twins (l : Tree) (n : Counts) (s : M) :=
-  (∀ i, node l i → ∀ j < n i,
-    if i < 4 then ¬ duplicateAt l s n i j
-    else rd s (slot l i j+28) =
-      (if decideTwin l s n i j then 1 else 0)) ∧
-  (s.getReg .x26 = 0 ∨ s.getReg .x26 = 1) ∧
-  (s.getReg .x26 = 1 ↔ ∃ i, node l i ∧ 4 ≤ i ∧
-    ∃ j < n i, duplicateAt l s n i j)
 
 def Keep (s t : M) :=
   Fixed s t ∧

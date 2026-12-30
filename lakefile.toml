@@ -4567,6 +4567,8 @@ globs = [
   "SignLogCapIssueSelected2752",
   "SignLogCapIssueToRing2752",
   "SignLogCapSeekLayout2752",
+  "SignLogCapSeekSuspend2752",
+  "SignLogCapSeekCache2752",
   "SignLogCapSeekInvariant2752",
   "SignLogCapSeekWords2752",
   "SignLogCapSeekBounds2752",
