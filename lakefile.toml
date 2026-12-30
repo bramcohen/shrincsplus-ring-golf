@@ -4586,6 +4586,7 @@ globs = [
   "SignLogCapSeekPair2752",
   "SignLogCapSeekPairSite2752",
   "SignLogCapSeekTwin2752",
+  "SignLogCapMenuCode2752",
   "SignLogCapSeekMoves2752",
   "SignLogCapSeekResume2752",
   "SignLogCapIssueLaunch2752",

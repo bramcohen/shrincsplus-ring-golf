@@ -39,16 +39,34 @@ structure Entry (s : MachineState) (p : Word) (f a n : Nat) : Prop
   table : Menu.Table s
   degree : ∀ j < 2, MenuMiss.degree s j ≤ 7
 
+/-- An entry at any tip address p, for any image holding the tip code there. -/
+structure EntryOn (s : MachineState) (p : Word) (f a n : Nat) : Prop
+    extends OwnerTip.Ready s f a n where
+  pc : s.pc = p
+  frame_lo : 0x101000 ≤ f
+  list_lo : 0x104000 ≤ a
+  list_hi : a+32*n+32 ≤ 0x800000
+  owner : read s (f+40) < 64
+  count : n < 616
+  ports : Cached.Ports s
+  table : Menu.Table s
+  degree : ∀ j < 2, MenuMiss.degree s j ≤ 7
+
+theorem Entry.on (e : Entry s p f a n) : EntryOn s p f a n :=
+  ⟨e.toReady,e.pc,e.frame_lo,e.list_lo,e.list_hi,e.owner,e.count,e.ports,e.table,e.degree⟩
+
 def args (s : MachineState) (f a n : Nat) : Cached.Args :=
   ⟨w (a+32*n), w (read s (f+40)), w (32*n)⟩
 
-theorem Entry.valid (e : Entry s p f a n) : Cached.Valid (args s f a n) := by
+theorem EntryOn.valid (e : EntryOn s p f a n) : Cached.Valid (args s f a n) := by
   have lo := e.list_lo
   have hi := e.list_hi
   have al := e.records
   have own := e.owner
   have cnt := e.count
   constructor <;> dsimp only [args] <;> rw [small (by omega)] <;> omega
+
+theorem Entry.valid (e : Entry s p f a n) : Cached.Valid (args s f a n) := e.on.valid
 
 def halves (s : MachineState) (f a n : Nat) :=
   Menu.halfPrice (args s f a n) s 0 + Menu.halfPrice (args s f a n) s 1
@@ -84,18 +102,18 @@ structure Back (q : Hash) (s u v : MachineState) (p : Word) (f a n : Nat) : Prop
     (z.toNat < a+32*n ∨ a+32*n+24 ≤ z.toNat) → v.getMem z = s.getMem z
 
 private theorem preserved (call : Calling s t p f a n) (out : Menu.Returned (Cached.args t) t v)
-    (e : Entry s p f a n) :
+    (e : EntryOn s p f a n) (even : (p+28) &&& ~~~1#64 = p+28) :
     OwnerTip.Returned v p f a n ∧ Saved s v ∧ v.getReg .x1 = p+28 := by
   have regs := out.registers
   simp only [Cached.regs, Prod.mk.injEq] at regs
   obtain ⟨h1,h3,h4,h6,h7,h8,h9,h28,h29,h30,h31⟩ := regs
-  refine ⟨call.returned e.toReady out.pc e.site.even h4 h8 h9,?_,h1.trans call.link⟩
+  refine ⟨call.returned e.toReady out.pc even h4 h8 h9,?_,h1.trans call.link⟩
   intro r hr
   simp only [List.mem_cons,List.not_mem_nil,or_false] at hr
   rcases hr with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;>
     exact Eq.trans (by assumption) (call.keep _ (by decide))
 
-private theorem same (e : Entry s p f a n) (call : Calling s t p f a n)
+private theorem same (e : EntryOn s p f a n) (call : Calling s t p f a n)
     (out : Menu.Returned (args s f a n) t v) (z : Word) (away : Outside s f z)
     (other : z.toNat < a+32*n ∨ a+32*n+24 ≤ z.toNat) : v.getMem z = s.getMem z := by
   have own := e.owner
@@ -113,10 +131,12 @@ private theorem same (e : Entry s p f a n) (call : Calling s t p f a n)
     rw [e.valid.dest_add _ (by decide),show (16 : Word).toNat = 16 from rfl] at other
     omega
 
-theorem front (q : Hash) (e : Entry s p f a n) :
-    ∃ u v, MenuMiss.Path q s u (halves s f a n) ∧ u.pc = 0x6f60 ∧ MenuMiss.Path q u v 1 ∧
+/-- The tip call and the whole menu, on any image holding the tip code at p and the menu. -/
+theorem front_on {im : Image} [MenuCode im] (hc : CodeAt im p OwnerTip.code)
+    (even : (p+28) &&& ~~~1#64 = p+28) (q : Hash) (e : EntryOn s p f a n) :
+    ∃ u v, MenuMiss.PathOn im q s u (halves s f a n) ∧ u.pc = 0x6f60 ∧ MenuMiss.PathOn im q u v 1 ∧
       Back q s u v p f a n := by
-  obtain ⟨t, first, c⟩ := OwnerTip.prepare e.site.code_at e.pc e.toReady
+  obtain ⟨t, first, c⟩ := OwnerTip.prepare hc e.pc e.toReady
   have arg : Cached.args t = args s f a n := by
     rw [Cached.args, c.dst, c.owner, c.offset]
     rfl
@@ -128,13 +148,13 @@ theorem front (q : Hash) (e : Entry s p f a n) :
   have deg (j : Nat) (hj : j < 2) : MenuMiss.degree t j ≤ 7 := by
     rw [MenuMiss.degree,MachineState.getMem,c.mem]
     exact e.degree j hj
-  obtain ⟨u,v,head,pc,tail,out,root,divisor⟩ := Menu.call_walk q c.pc ports valid (table.bounds valid deg)
-  obtain ⟨back,saved,link⟩ := preserved c out e
+  obtain ⟨u,v,head,pc,tail,out,root,divisor⟩ := Menu.call_walk (im := im) q c.pc ports valid (table.bounds valid deg)
+  obtain ⟨back,saved,link⟩ := preserved c out e even
   rw [arg] at head out root
   have ptr (j : Nat) : Cached.ptr (args s f a n) t j = Cached.ptr (args s f a n) s j := by
     rw [Cached.ptr,Cached.ptr,MachineState.getByte,MachineState.getByte,
       MachineState.getMem,MachineState.getMem,c.mem]
-  have before := (MenuMiss.Path.steps first).trans head
+  have before := (MenuMiss.PathOn.steps first).trans head
   simp only [Menu.halfPrice,ptr,MachineState.getMem,c.mem,Nat.zero_add] at before
   have left := out.left
   have right := out.right
@@ -144,6 +164,12 @@ theorem front (q : Hash) (e : Entry s p f a n) :
     out.x26.trans (c.keep _ (by decide)),root,left,right,
     out.position.trans (congrFun c.mem _),same e c out⟩
 
+theorem front (q : Hash) (e : Entry s p f a n) :
+    ∃ u v, MenuMiss.Path q s u (halves s f a n) ∧ u.pc = 0x6f60 ∧ MenuMiss.Path q u v 1 ∧
+      Back q s u v p f a n :=
+  front_on e.site.code_at e.site.even q e.on
+
+#print axioms front_on
 #print axioms front
 
 end Alias29.U2752.Signer.OwnerMenu
