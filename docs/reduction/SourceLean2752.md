@@ -372,3 +372,5 @@ retains y through q, so it requires no unproved vanishing of fees at
 indices outside the shorter packed range.
 
 [SourceThermal2752](../../src/SourceThermal2752.lean) evaluates thermalGrid by an exact natural triple binomial sum including the saturated pulse.
+
+[SourceContraction2752](../../src/SourceContraction2752.lean) aligns normalized thermal and fee terms and both lane shifts at denominator 2^512 with the uniform 510 exponent bound.
