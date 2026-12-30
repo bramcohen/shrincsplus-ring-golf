@@ -669,3 +669,6 @@ synchronous trace comparison.
 
 ReaderMeasurePermutation2752 constructs the involution and proves
 the complement and distinguished-coordinate equations.
+
+ReaderMeasureMove2752 proves placed_value on every cell including
+the displaced location and cells outside the schedule.
