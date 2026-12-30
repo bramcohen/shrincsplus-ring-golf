@@ -115,3 +115,37 @@ Apply the common transport, then comparison, then rare. A test
 index can depend on the site, degree and the two possible fixed
 opposite inputs. These are union indices, not random restrictions
 of the fresh rows.
+
+## Ordered grids and all comparisons at once
+
+Use MenuRisk.Width.Test and its sector lengths for the owner
+count at p. An index contains the owner, the sector among two
+halves and four quarters, an ordered pair of distinct ranks, and
+the position in the chain. Define repeat by existence of Width.equal.
+Apply Width.prior and MenuRisk.earliest to get an equality with
+distinct input. This descent may go from a half to a quarter.
+Width.tests and budget_le give at most 119808 such indices for
+each place. There are at most 2^37 places, by multiplying the
+four widths 512,992,512,412. Index exceptional arrays by place,
+test and two opposite labels. Some indices need no array. Even
+including them gives at most 2^37 times 119808 times the square
+of the alphabet size, below 2^320. The event bad is existence
+of a failing comparison at any assigned index. Apply rare using
+Comparison.price per populated index and zero for an unused one.
+
+For each first test the remaining deterministic identification
+takes one of two forms. A quarter at position zero implies equal
+projections of the two different entries. Otherwise fix an
+arbitrary tuple v, before replacing the two differing entries.
+Choose the array indexed by the two opposite labels computed from
+v, which therefore does not depend on the replacement a,b.
+The two inputs are the prior path maps applied separately to a
+and b, followed by their injections into this array. They are
+distinct and have equal row outputs when the first test holds.
+The array size may depend on the opposite labels. Apply pairSum
+inside the fixed-v sum before using fresh, so no common domain
+for two different v is needed. Outside bad its offDiag is at
+most fee by definition. This gives the bound for this first
+test, hence goodMap by the ordered index count. Here the word
+tuple itself is the physical PM tuple, and the lists must be
+evaluated as functions of the retained projection and this tuple.
