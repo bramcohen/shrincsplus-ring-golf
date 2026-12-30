@@ -220,7 +220,65 @@ def tracked_table(rows, out):
 
 SCALE='7c68225ebe88913eb88fa0e7249563b40dca1496'
 
-def stage_projection(rows,seen,total):
+WIDTH='c62a59a2c601966b1edf6add5b43aab7539e0e99'
+
+def width_projection(rows,seen,total,width):
+    """Redirect all external imports and export replayN in its original namespace."""
+    prefix='Uniform2754PairedLowRun'
+    old={m for m in seen if m.startswith(prefix)}
+    assert len(old)==920
+    replacement={}
+    manifest=[]
+    namespace_delta=0
+    def add(m,text):
+        deps=re.findall(r'^import (\S+)',text,re.M)
+        deps=[d.removesuffix('Closed2752') if d.startswith('Uniform2754PairedLowProfile')
+              else d for d in deps]
+        assert m not in rows and m not in replacement
+        replacement[m]=dict(origin='src',bytes=len(text.encode()),imports=' '.join(deps))
+    for f in width.glob('*.lean'):
+        data=f.read_bytes()
+        manifest.append(f'{hashlib.sha256(data).hexdigest()} {f.stem}\n')
+        text=data.decode().replace('.PairedLow.WidthReplay\n','.PairedLow\n')
+        namespace_delta+=len(text.encode())-len(data)
+        add(f.stem,text)
+    digest=hashlib.sha256(''.join(sorted(manifest)).encode()).hexdigest()
+    assert digest=='449500a52ccddd5f60100049ba70fdb640c768549893cd0ca895c437acf79556'
+    for label in ('Cut','Tests','Digit','Columns'):
+        m='ShrinkMask'+label+'2752'
+        add(m,git('show',WIDTH+':src/'+m+'.lean'))
+    overlay=rows.copy()
+    overlay.update(replacement)
+    edges=callers=delta=0
+    for m in seen.intersection(rows)-old:
+        deps=rows[m]['imports'].split()
+        targets=old.intersection(deps)
+        if not targets:
+            continue
+        text=git('show',BASE+':src/'+m+'.lean')
+        assert hashlib.sha256(text.encode()).hexdigest()==rows[m]['sha256']
+        callers+=1
+        for t in targets:
+            assert t.endswith('Done')
+            new=t.replace('LowRun','LowWidthRun')+'Closed2752'
+            assert new in replacement and text.count('import '+t+'\n')==1
+            edges+=1
+            deps[deps.index(t)]=new
+            delta+=len(new)-len(t)
+            text=text.replace('import '+t+'\n','import '+new+'\n')
+        overlay[m]=dict(rows[m],bytes=len(text.encode()),imports=' '.join(deps))
+    assert (callers,edges)==(6,38)
+    order=set(TopologicalSorter({m:r['imports'].split() for m,r in overlay.items()}).static_order())
+    assert order==set(overlay)
+    after,extra=projection(overlay)
+    assert seen-after==old and after-seen==set(replacement)
+    size=sum(r['bytes'] for m,r in overlay.items() if m in after)+sum(extra.values())
+    private=sum(r['bytes'] for m,r in overlay.items() if m in after and r['origin']!='src')
+    print('width callers',callers,'edges',edges,'imports',delta,'namespace',namespace_delta)
+    print('width saving',total-size,'left',size,'private',private,'gap',size-CAP)
+
+
+def stage_projection(rows,seen,total,width):
     """Budget the next substitutions by module name. Charge full replacement text."""
     rim='Uniform2754RimArithmetic'
     profiles=['Uniform2754PairedLowProfile'+q+'B'+b+t for q in ('17','28') for b in '79'
@@ -247,9 +305,11 @@ def stage_projection(rows,seen,total):
         print(label,'replaced',len(modules),'pruned',len(seen-after),'added',len(after-seen),
               'net saving',total-size,'left',size,'private',private,'gap',size-CAP)
         seen,total=after,size
+    if width is not None:
+        width_projection(overlay,seen,total,width)
 
 
-def scale_projection(rows,base,seen,projected):
+def scale_projection(rows,base,seen,projected,width):
     """Count exact import edits on top of the F2 projection, including private callers."""
     prefix='Uniform2754RimArithmeticScale'
     redirects={prefix+'Bank'+h:prefix+'BankInterface2752' for h in '9753'}
@@ -296,10 +356,10 @@ def scale_projection(rows,base,seen,projected):
     private=sum(r['bytes'] for m,r in updated.items() if m in after and r['origin']!='src')
     print('scale redirects',edges,'callers',callers,'import delta',delta,'net saving',projected-total)
     print('F2 and scale',len(after),total,'private left',private,'gap',total-CAP)
-    stage_projection(updated,after,total)
+    stage_projection(updated,after,total,width)
 
 
-def report(rows,base,out):
+def report(rows,base,out,width):
     seen,added=projection(rows)
     if OLD in seen or NEW not in seen:
         raise ValueError("producer was not redirected")
@@ -345,7 +405,7 @@ def report(rows,base,out):
                                         if r['origin']=='src'),reverse=True)[:k]))
     print('added',len(added),new,'private left',kept,'gap',kept-CAP)
     print('projected',len(seen),projected,'gap',projected-CAP)
-    scale_projection(rows,base,seen,projected)
+    scale_projection(rows,base,seen,projected,width)
     for path in sorted(out.glob('*.tsv')):
         print(path.name,hashlib.sha256(path.read_bytes()).hexdigest())
 
@@ -354,5 +414,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('base',type=Path,help='parent of the private source directories')
     p.add_argument('out',type=Path)
+    p.add_argument('--width',type=Path,help='full ShrinkRunWidth2752 tree')
     args=p.parse_args()
-    report(inventory(args.base),args.base,args.out)
+    report(inventory(args.base),args.base,args.out,args.width)

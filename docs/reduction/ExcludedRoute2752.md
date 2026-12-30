@@ -145,3 +145,24 @@ Each was used only by its OK module. Both helper files are charged once.
 The remaining gap is 117,646,660 bytes. This projection leaves the entire
 41,626,468-byte B2 family in place. All stages reconstruct both routes
 and require every designated replacement to remain reachable.
+
+### B2 deployment with width proofs
+
+Generate the full trees with ShrinkPicks2752, ShrinkRunChains2752 and
+ShrinkRunWidth2752 as in [Shrink2752](Shrink2752.md). Append
+`--width DIR` to the inventory command with the last output directory.
+The script verifies the sorted manifest and charges all four shared
+helpers from `c62a59a2c601966b1edf6add5b43aab7539e0e99`. This projection
+uses the preceding profile substitution.
+
+Only six tracked modules import the Run family from outside, all via
+Done. They are Uniform2754RetainedLedger, Uniform2754Limited,
+Uniform2754Remaining, Uniform2754TightLedger, Uniform2754RaisedLedger
+and Uniform2754PairedLowComplete. Redirecting 38 imports costs 570 bytes.
+Restoring the public namespace of the 22 replay theorems removes 528
+bytes. The new stages have distinct names. Exactly 920 files leave the
+two-root graph and 224 enter. Net saving is 42,033,500 minus 795,428
+minus 6,170 minus 42, or 41,231,860 bytes. The conditional combined
+route has 109,969,232 bytes, including 59,380,912 private bytes. The
+gap to 32 MiB is 76,414,800 bytes. This uses all 22 generated chains.
+Only 17 and 28 are queued as pilots. The inventory digests are unchanged.
