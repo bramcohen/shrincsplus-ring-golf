@@ -612,3 +612,9 @@ and [B7](../../src/Uniform2754PairedLowProfile28B7OKClosed2752.lean)
 probes use ClosedProfile namespaces to coexist with the original
 profiles. They test all four Verified statements and the conversions
 to the remaining b values with the original high comparisons.
+
+The [early](../../src/Uniform2754RimArithmeticFusionDepotEarly34Closed2752.lean)
+and [late](../../src/Uniform2754RimArithmeticFusionDepotLate34Closed2752.lean)
+probes use ClosedEarly34 and ClosedLate34. Their available theorems
+target the original domains with the original lookup and trim tables.
+The early path retains grid_shelf as a separate test.
