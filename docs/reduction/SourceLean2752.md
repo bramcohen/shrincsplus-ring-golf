@@ -943,3 +943,5 @@ Replace that inner sum in both feeRead and shortRead, then use
 their equalities under shortSpan, shortDigit and shortCost. This is
 an arithmetic microbenchmark, with no claim about the total price
 of the inputs or a universal speedup.
+
+[SourceHorner2752](../../src/SourceHorner2752.lean) uses Horner folds for the two inner series and proves equality to shortCost at every input.
