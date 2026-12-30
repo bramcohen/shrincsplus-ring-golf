@@ -43,7 +43,7 @@ theorem Frames.miss (a : Frames h s c v) (lo : 2 ≤ j) (hi : j < h.count)
     (ready : ChildReady s) (fr : Frozen entry s) (cache : CacheOK g entry s) :
     ∃ u, Prefix SignerLog.image g ownerStop t u (4*(count n-k)+36) ∧ u.pc = l.seek ∧
       u.getReg .x4 = framePtr (drawIndex j (n+1)) ∧
-      u.getReg .x6 = 0x101040 ∧ u.getReg .x7 = 0 ∧ u.getReg .x26 = 0 ∧
+      u.getReg .x6 = 0x101040 ∧ u.getReg .x7 = 0 ∧ u.getReg .x26 = 0 ∧ u.getReg .x3 = s.getReg .x3 ∧
       ChildReady u ∧ Frozen entry u ∧ CacheOK g entry u ∧ ControlMemory s u ∧
       Frames h u c v ∧ (word u (framePtr j) 24).toNat = n+1 ∧ word u (framePtr j) 28 = 0 ∧
       (∀ z, z ≠ framePtr j+24 → u.getMem z = s.getMem z) ∧
@@ -69,7 +69,7 @@ theorem Frames.miss (a : Frames h s c v) (lo : 2 ≤ j) (hi : j < h.count)
     exact keep z (by omega)
   have small := row.row.small
   refine ⟨u,run,pc,node,(regs _ (by decide)).trans root,(regs _ (by decide)).trans mode,
-    (regs _ (by decide)).trans clear,
+    (regs _ (by decide)).trans clear,regs .x3 (by decide),
     Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.readyStep ready regs (fun z hz => keep z (by omega)),
     fun z hz => (keep z (by omega)).trans (fr z hz),?_,?_,a.cursor lo high mem,?_,cur,mem,?_,?_,next⟩
   · exact (Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.frameSilent

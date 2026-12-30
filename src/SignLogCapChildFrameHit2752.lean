@@ -56,7 +56,7 @@ theorem Frames.hit (a : Frames h s c v) (lo : 2 ≤ j) (hi : j < h.count)
     (position : s.getMem 0x2008 = pos) :
     ∃ u r, r < zs.length ∧ Prefix SignerLog.image g ownerStop t u (4*r+22) ∧
       u.pc = TopSeek.loc l.seek 90 ∧ u.getReg .x4 = framePtr j ∧
-      u.getReg .x6 = 0x101040 ∧ u.getReg .x7 = 0 ∧ u.getReg .x26 = 0 ∧
+      u.getReg .x6 = 0x101040 ∧ u.getReg .x7 = 0 ∧ u.getReg .x26 = 0 ∧ u.getReg .x3 = s.getReg .x3 ∧
       ChildReady u ∧ Frozen entry u ∧ CacheOK g entry u ∧ ControlMemory s u ∧
       Frames h u c v ∧ SavedIndex (childLayout h) u j n (k+r+1) ∧
       Held ((childLayout h).used c) u (remaining h j-1) (u.getReg .x17) ∧
@@ -72,7 +72,7 @@ theorem Frames.hit (a : Frames h s c v) (lo : 2 ≤ j) (hi : j < h.count)
   obtain ⟨u,r,hr,_,run,pc,node,index,cur,ru,fu,cu,ctrl,left,right,mem,regs,reply,atStep,_,tail,next⟩ :=
     row.hit atRow g batch eq live head ready fr cache (a.fields.header _ _ height first last) position
   exact ⟨u,r,hr,run,pc,node,(regs _ (by decide)).trans root,(regs _ (by decide)).trans mode,
-    (regs _ (by decide)).trans clear,ru,fu,cu,ctrl,a.cursor lo (by omega) mem,
+    (regs _ (by decide)).trans clear,regs .x3 (by decide),ru,fu,cu,ctrl,a.cursor lo (by omega) mem,
     row.save index cur,left,right,reply,atStep,tail,next,mem⟩
 
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
