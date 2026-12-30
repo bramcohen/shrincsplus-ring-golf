@@ -37,8 +37,8 @@ theorem side_dispatch (side : SideFrame s u) (sel : AtSelect d u v)
   obtain ⟨w,a,_,_,_,_,mem⟩ := out.tree
   intro x hx
   have low : x.toNat < 0x80000 := by unfold SideWord at hx; omega
-  have ne : x ≠ 0x2008 := by rintro rfl; exact absurd hx (by decide)
-  have pad : x ≠ 0x18f8 := by rintro rfl; exact absurd hx (by decide)
+  have ne : x ≠ 0x2008 := by rintro rfl; exact absurd hx (by unfold SideWord; decide)
+  have pad : x ≠ 0x18f8 := by rintro rfl; exact absurd hx (by unfold SideWord; decide)
   exact (a.frame x ⟨ne,.inl (by omega),.inl (by omega)⟩ (.inl (by omega))).trans
     ((mem x pad).trans ((sel.frame x (.inl low)).trans (side x hx)))
 
