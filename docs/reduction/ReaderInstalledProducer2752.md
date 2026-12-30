@@ -1588,3 +1588,36 @@ about what happened to its later selected menu fields.
 
 ReaderInstalledPaidLow2752 transcribes Paid.privateWords and
 ForwardStored.low. Queue verification pending.
+
+## 36. Fill the low fields before routing tickets
+
+```lean
+def Values.fillLow (v : Values) (u : Loc → Lab) (A : Accepted) : Values :=
+  { v with saved := fun j hj => if j < 48 then lowNumber A (asNodes u (deepPosition A)) j
+    else v.saved j hj }
+
+def fillLow (u : Loc → Lab) (get : Lookup) : Lookup := fun p q =>
+  if ok : Uniform2752.Digest.good (BitVec.ofFin q.2) then
+    (get p q).map (fun v => v.fillLow u ⟨BitVec.ofFin q.2,ok⟩)
+  else none
+
+def LoggedAt (x : Paid) (s : MachineState) : Prop :=
+  ∃ d v y u z a b t, Front x d v y u z a b ∧ Launch x d v ∧
+    ForwardStored x.h x.p x.entry z a ∧ Held a b s t
+
+theorem LoggedAt.link (log : LoggedAt x s) (out : ReturnedOffer x s i)
+    (r : Retained x d v z s i) (g : Genuine x.h x.sk U₀) (data : Values)
+    (upper : ∀ j hj, 48 ≤ j → data.saved j hj = (triple s.mem j).toNat) :
+    SavedLink ((data.fillLow U₀ r.a).row x.roots x.p) x.h s
+```
+
+The accepted digest is obtained from the ticket answer by the partial
+parser. On the paid ticket it is r.a by r.digest and subtype equality,
+so a previous hit maps to the updated record. All fields of Aligned are
+unchanged definitionally. For the link use the full trace equivalence
+of §18. At a low saved slot, unpack LoggedAt, apply §35 with this
+retained record, and transfer by Front.lowSaved on its own Held witness.
+No equality between the front in LoggedAt and a separately supplied
+front is needed. The remaining slots are the given upper values.
+Thus the lookup extension depends only on the installed labels and the
+ticket, and the execution witness enters only the correctness proof.
