@@ -38,5 +38,25 @@ theorem hit_parked (top : i < 2^height l) (sc : scanning l s n i t r)
   · rw [agrees_tags hl hr fit]; exact hit
   · exact commit_matches mt' fit hit hl hr old new count
 
+/-- An empty park is waiting at t = 0. -/
+theorem empty_waiting (z : n i = 0) (sz : sizes n i 0) (st : rd s (fr i+24) = 0)
+    (cu : rd s (fr i+28) = 0) : waiting l s n i 0 := by
+  refine ⟨sz,⟨?_,fun j ab hj => ?_⟩,st,cu⟩
+  · show (emitted l s i 0 0).length = n i
+    rw [emitted_zero_zero,z]; rfl
+  · change (emitted l s i 0 0)[j]? = some ab at hj
+    rw [emitted_zero_zero] at hj
+    simp at hj
+
+/-- A parked frame resumed from its saved cursor is scanning at r+1. -/
+theorem parked_scanning {T R : ℕ} (sz : sizes n i (T+1)) (rlt : R < widthAt T)
+    (mt : matchesAt l s n i T (R+1)) (st : rd s (fr i+24) = w T)
+    (x16 : s.getReg .x16 = slot l (opp i T) (R+1))
+    (x20 : s.getReg .x20 = slot l (2*i+T%2) (T/2))
+    (x22 : s.getReg .x22 = slot l (opp i T) (widthAt T)) :
+    scanning l s n i T (R+1) :=
+  ⟨sz,mt,rlt,st,x16,x20,x22⟩
+
 #print axioms hit_parked
+#print axioms empty_waiting
 end Alias29.U2752.LogHeads.Bucket.Site.S11
