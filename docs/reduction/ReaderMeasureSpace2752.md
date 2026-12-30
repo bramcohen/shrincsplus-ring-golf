@@ -474,3 +474,33 @@ free set and preserving that matching under its own writes.
 ReaderMeasureReadback2752 proves raw, key, matched physical
 answer and untouched source identities for this projection.
 Its rows theorem supplies the local premise of joint.
+
+## One-sided support test and first retry
+
+For a fixed fine index put K(d) iff the matching leaves source
+slot d alone. Run only the original table x. To check each
+endpoint keep its three input coordinates. For HT3 and for
+each upper call at its actual present tag, either keep the
+block or exhibit a successful record matching x all of whose
+some positions lie in K. A missing tag requires no test. The
+existing cylinder comparison follows for every y agreeing on
+K by rewriting only those some positions. This also handles
+a failed block by retaining its entire input.
+
+For a clear owner define Live(h,i) to mean that strictly before
+i there is neither a hit nor an R event on a prefix. Require
+retention of the row letters queried through i only when
+Live(h,i), including i itself. No information beyond a retry
+is needed, even in a run that never hits. For every i, strong
+induction gives Live(h,i) iff Live(g,i). Indeed at a live later
+index every smaller index is live on the same side. By the
+induction hypothesis the earlier index is live on the original
+side, so its read agreement transfers both the hit and every
+retry-prefix test in either direction. Equivalently one can
+compare candidate first hits directly. For a first hit on g,
+induct up to that hit to recover liveness on h. For a first
+hit on h the read agreement is already available through it.
+Thus first is unchanged. This proves Replacement directly
+with a weaker owner premise than the earlier Fixed test.
+Neither the second table nor its eventual outcomes occur
+in any of these support checks.
