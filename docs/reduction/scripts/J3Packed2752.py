@@ -222,6 +222,8 @@ def census():
                 caps = [v for v in menu[m] if v<q]+[q]
                 for e,prev in zip(caps,[0]+caps):
                     cnt['bands'] += 1
+                    cnt['ordinary'] += 8*(35-j)
+                    cnt['representatives'] += sum(1<<min(3,x//4) for x in range(j+1,36))
                     for block in range(11):
                         book = 0 if not block else 1 if block==1 else 2 if block<8 else 3
                         ss = base[4*block:4*block+4]
@@ -267,9 +269,54 @@ def check():
     print('matching matrices',calls)
 
 
+def replay(pair):
+    plan = (Path(__file__).resolve().parents[3]/'src/Uniform2752InteriorBandPlan.lean').read_text()
+    menu = [[],[4],[2,6],[1,3,7],[1,2,4,8],[1,2,3,6,12]]
+    codes = {(int(k),int(q)):(int(a,16),int(b,16)) for k,q,a,b in re.findall(
+        r"\| (\d), (\d+) => \((0x[0-9a-f]+), (0x[0-9a-f]+)\)",plan)}
+    ref = F.matrix
+    cases = [(0,21,False,1),(1,4,True,4),(2,28,False,27),(0,12,True,11)]
+    if pair:
+        k,q = pair
+        cases = [(k,q,t,j) for t in (False,True) for j in range(5-k if t else 1,28)]
+    ops = bands = 0
+    for k,q,t,j in cases:
+        u = 16<<k
+        m = codes[k,q][t]//6**j%6
+        caps = [v for v in menu[m] if v<q]+[q]
+        for e,prev in zip(caps,[0]+caps):
+            prices = F.P.rates(u,q,e,j,t,cover_price=F.price)
+            args = u,q,j,t,e,prev,prices
+            ans = F.value(*args)
+            count = 0
+            def compare(*a,**kw):
+                nonlocal count
+                r = packed(*a,**kw)
+                assert r == tuple(tuple(sorted(row)) for row in ref(*a,**kw))
+                count += 1
+                return r
+            try:
+                F.matrix = compare
+                assert F.value(*args) == ans
+            finally:
+                F.matrix = ref
+            ops += count
+            bands += 1
+            if bands == 1:
+                print('first band',args[:-1],count,ans,flush=True)
+    print('matching bands',bands,'matching operator calls',ops)
+
+
 if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--sample', action='store_true')
+    parser.add_argument('--pair', nargs=2, type=int, metavar=('K', 'Q'))
+    options = parser.parse_args()
     sizes()
     certify()
     carry()
     census()
     check()
+    if options.sample or options.pair:
+        replay(options.pair)

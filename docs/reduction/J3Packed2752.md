@@ -234,3 +234,47 @@ and propagation on one band before committing to all 138 shards.
 The original 24 GiB memory and 32 MiB source limits apply to the
 combined submission. This calculation does not establish that the
 rest of that submission fits.
+
+## 6. Frozen rates and whole-band checks
+
+Run the script with `--sample` for 10 bands over four date/branch
+groups, or `--pair 0 21` for the full 241 bands of the largest pair.
+The former matched 1,052 operator calls and the latter matched 29,642.
+For each call the script compares every matrix row after sorting by exit.
+It also compares the final Fold.value after replacing every operator
+by the packed implementation. The first (0,21) band has e=4, prev=0,
+j=1 on the ordinary branch and 79 operator calls. Its final integer is
+194657940910629411223581811575628090852935757500.
+These are Python tests with the exact tariff and selection construction.
+
+**Cost sensitivity.** The first band calls 34 ordinary slots at eight
+flags. The rowFlags repetitions reduce those 272 calls to 218 distinct
+(slot, flag class) pairs before any price collisions. The frozen schedule
+has 1,589,312 ordinary calls, 1,522,921 after this reduction. Scaling
+3.71 seconds by 1,522,921/218 gives 7.20 thread-hours. A fixed component
+per band would push that linear model toward 10.00 thread-hours.
+Coverage layout and cache behavior vary, so neither endpoint is a bound.
+The sample in InteriorSlotCost2752 at 42d0f1a2ae had 11,348 distinct
+price inputs in 13,264 calls. A global exact-price dictionary alone
+looks unlikely to remove the bulk of this cost.
+
+For planning use the following explicit sensitivity model for matrix
+work. Allow 8 primitive arithmetic operations per weighted term including
+the factorial weight recurrence, 6 per split stage (two digit slices,
+shift, scalar multiply, add and an index), 2 per paired Horner position.
+That gives about 166,500 primitives per band before fees, cap cuts,
+assembly and propagation. Allow another equal amount for those operations
+as a scenario. At the 2 and 4 microsecond assumptions of InteriorSlotCost2752
+this is 0.67 to 1.33 seconds per band, or 1.8 to 3.6 thread-hours.
+With one second per validation slice the combined rates, matrix and
+validation model is **9.15 to 13.75 thread-hours**. Elaboration, imports
+and the rest of J3 still have to fit. This is already too expensive for
+a small fraction of a 20 thread-hour closure. The primitive timings
+come from a planning assumption, and wide multiplication, proof overhead
+or repeated reductions could make this substantially slower. Benchmark
+one declaration before multiplying this design across the plan.
+
+For example, a two thread-hour allocation with 544 seconds reserved for
+table checks would allow only 0.686 seconds per band for everything else.
+Even the low combined scenario above would require about a fivefold
+reduction. The 24 GiB cap limits the memory of concurrent checks together.
