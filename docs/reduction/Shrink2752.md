@@ -545,3 +545,22 @@ SHA-256 is `25c05b19c3c40db08cd76e29bfe260ff4656c6416511a016b04d3a858dcb569b`.
     824430d1a26deb2cb3078a265e44c97fbd262c4835914951b3aaf04e56f29aa9 Uniform2754PairedLowProfile17B9.lean 60257
     369644cf74c94b158075d3341e7f459bf28097b9392b68119db7c4d2a12d2413 Uniform2754PairedLowProfile28B7.lean 233379
     5fd8a4b2c5aab58701157c75a123d343f5dd65e8473e28a4929d04898b695d90 Uniform2754PairedLowProfile28B9.lean 233770
+
+### Depot implementation and the early grid
+
+Early Grid34 uses Early34Data in grid_shelf. Referencing Grid34 from
+Data would create a cycle. Move only the private grid literals and
+the definition of grid into Early34Data before page0, with the same
+namespace. Keep grid_shelf in Grid34 and retain its full comparison,
+including the reversed keys. Use the interval bridge in both Data
+producers. The late shelf takes trim directly.
+
+For arbitrary T, n, w and column v, define page as map of
+shelf n w T v over range (n+1). For P : Shelf and e giving equality
+of that column on j≤n, List.map_congr_left and mem_range give the
+same list for P. Mapping the same optional lookup and default over
+this equality gives the same read for arbitrary j. This includes
+out-of-range reads. For an old depot use e = available at a domain
+member. For the replacement depot take P = shelf n w T everywhere
+and e by reflexivity. This only replaces the stored columns. Keep
+the later fits, sums, grid_shelf and expected checks.
