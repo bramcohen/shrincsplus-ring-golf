@@ -1185,3 +1185,5 @@ aggregate well-formedness as an input to the new step.
 [ShrinkJoint2752](../../src/ShrinkJoint2752.lean) obtains both the sparse step check and the original well-formedness range from one validation pass.
 
 [Uniform2752FinalPProductCell12_16JointWF42752](../../src/Uniform2752FinalPProductCell12_16JointWF42752.lean) establishes date four independently in 21 slices.
+
+[Uniform2752FinalPProductCell12_16StepB2Joint2752](../../src/Uniform2752FinalPProductCell12_16StepB2Joint2752.lean) establishes both date-three conclusions in the original 42 rank slices, with no StepG dependency.
