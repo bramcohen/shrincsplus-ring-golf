@@ -28,7 +28,7 @@ theorem keygen (pc : s.pc = 0x15f8) (h : Loop.Input g 0x92040 m s)
   obtain ⟨tree,run⟩ := reach Matched.keygen TopCall.keygen pc h ctx
   refine ⟨tree,run.conseq le_rfl ?_⟩
   intro t x c out _
-  exact ⟨out,Keygen.Image2752.finish Signer.image Verifier.image t _ out.pc out.nodes⟩
+  exact ⟨out,Keygen.Image2752.finish (images2752.image .sign) Verifier.image t _ out.pc out.nodes⟩
 
 def Done (g : Loop.Layout) (n : Nat) (e : Execution) (pk : PublicKey) (blocks calls : Nat) :=
   e.exit = .success ∧ readBuffer e.state images2752.layout.publicKey 16 = pk ∧
