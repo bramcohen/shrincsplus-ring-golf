@@ -11,25 +11,31 @@ B = compact.B
 
 
 def width(c, m):
-    return max(8, 62 - 3*c - 2*m)
+    return max(8, 62 - 3*c - 2*m) + 8
 
 
-def code(x, w):
-    e = max(0, x.bit_length() - w)
-    assert 0 <= e < 512
-    return (e << w) + (x >> e)
-
-
-def expand(x, w, up):
-    e, q = divmod(code(x, w), 1 << w)
-    low = q << e
-    high = ((q + 1) << e) - 1
-    assert low <= x <= high <= 2*x
-    return high if up else low
+def group(v, w):
+    cells = [(v >> (B.FIELD*i)) & B.MASK for i in range(16)]
+    e = max(0, max(cells).bit_length() - w)
+    assert e < 512
+    fields = sum(((x >> e) + (bool(x) << w)) << ((w+1)*i)
+                 for i, x in enumerate(cells))
+    return fields + (e << (16*(w+1)))
 
 
 def packed(v, w, up):
-    return sum(expand((v >> (B.FIELD*i)) & B.MASK, w, up) << (B.FIELD*i) for i in range(16))
+    row = group(v, w)
+    e = row >> (16*(w+1))
+    out = 0
+    for i in range(16):
+        x = (v >> (B.FIELD*i)) & B.MASK
+        field = (row >> ((w+1)*i)) & ((1 << (w+1))-1)
+        flag, q = divmod(field, 1 << w)
+        low = q << e
+        high = low + flag*((1 << e)-1)
+        assert low <= x <= high and flag == bool(x)
+        out += (high if up else low) << (B.FIELD*i)
+    return out
 
 
 def witnesses():
@@ -38,8 +44,8 @@ def witnesses():
             for c, row in enumerate(B.law(book, mask, force)):
                 for m in range(len(row[0])):
                     w = width(c, m)
-                    codes = sum(code((col[m] >> (B.FIELD*i)) & B.MASK, w) << ((w+9)*(16*h+i))
-                                for h, col in enumerate(row) for i in range(16))
+                    codes = sum(group(col[m], w) << ((16*(w+1)+9)*h)
+                                for h, col in enumerate(row))
                     yield book, force, c, m, codes
 
 
