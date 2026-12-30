@@ -4702,6 +4702,7 @@ globs = [
   "ShrinkMetaRange2752",
   "ShrinkNatural2752",
   "ShrinkPacked2752",
+  "ShrinkPicks2752",
   "ShrinkProfile2752",
   "ShrinkProto2752",
   "ShrinkProtoLeaf2752",

@@ -1729,3 +1729,5 @@ argument writes the masks to a fresh file. The 198 parents (9 stage,
 nonzero. All other triples are zero. The 208,484-byte mask transcript has
 SHA256 `49441b1542a4f6e1318f9d1953f229f045e52fa6521541bc955800b70a74dd3e`.
 This checks the old literals and their dimensions, not the raw prices.
+
+[ShrinkPicks2752](../../src/ShrinkPicks2752.lean) removes packed data after both tests and compares checked layers under an explicit equality of picks. Two reports pending.
