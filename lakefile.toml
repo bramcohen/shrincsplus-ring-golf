@@ -9819,6 +9819,7 @@ globs = [
   "Uniform2752Node",
   "Uniform2752NonceActivePath",
   "Uniform2752NonceActiveRead",
+  "Uniform2752NonceActiveVector",
   "Uniform2752NonceAllRows",
   "Uniform2752NonceArrayTail",
   "Uniform2752NonceAssembly",
