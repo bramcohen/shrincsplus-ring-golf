@@ -691,3 +691,54 @@ and third inputs, then the final answers. The two pkRootOf results
 are equal. If the trial stores the public key computed in this
 way, compile and pad preserve equality given the same adversary,
 coins and cap.
+
+### Which fields must be replayed for the event
+
+Use a view of a gate consisting of Δ, the quarter decoder and
+zero fields, zavail, M, hid and the upper family. At a public
+query q with history es let the local predicate be the disjunction
+
+* deepAt Δ q = some c and miss Δ es c = some (μ, Δ.U μ)
+* Q.decode q = some r and Q.Hit zavail es r
+* q belongs to the upper cells and U.Hit es q
+* loc q ≠ p and M.decode q = some r and M.Hit hid es r.
+
+All unbound witnesses are existential. In particular the condition
+loc q ≠ p guards only the middle case. No stored answer word or
+currently visible release vector appears in this predicate.
+
+The old gate is disjoint. For any fresh public ask at that gate,
+the predicate implies InputEvent. The first case is the deep
+disjunct. For the other three apply gateAt_of_decode at the actual
+family index 0, 3 or 1. For index 3 the decoded cell is the subtype
+of q with its membership proof. The family Hit fields ignore the
+release vector, so this supplies OtherEvent at the actual release
+vector without comparing it to the release vector on the new side.
+
+Conversely, at a target input event, other_event_cases4 gives exactly
+the quarter, middle and upper alternatives in addition to deep.
+In the middle alternative use Marker.middle_identified on this ask.
+If the marker is not p then loc q ≠ p. Thus the predicate holds at
+the target whenever the marker is not p. This direction does not
+require disjointness of the target families.
+
+For the common test use the query and public history of the old
+Run at i, checking cached = none. The source implication then uses
+its own Run directly. For the target implication transfer only the
+first projection of Run by prefix_agree, transferred and target
+agreement, rebuilding the old Ask with the old second projection.
+This suffices even if the two vectors of released labels differ.
+
+To obtain a literal RecordRun, read a finite list of table cells
+whose rows are not leaf p, returning the hash function equal to
+their answers on the list and zero elsewhere. Induct on the list,
+extending the returned function at its head. Every branch satisfies
+QAll (Away p) and duplicate cells agree. Use isolatedRun on this
+program. Evaluate the above predicate on fields reconstructed from
+this restricted function, and test off-place activity on the same
+record. The required installation equalities are local: deep decode,
+miss and labels, quarter decode, zeros, labels and availability,
+upper membership, chain, release and operands, and for queries away
+from the middle marker p the middle decoder and the selected label
+data. Equality of the full candidate answer arrays, the actual
+signing function and the background hash would be too strong.
