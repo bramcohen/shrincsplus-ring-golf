@@ -1523,3 +1523,5 @@ naturals, including arbitrary states and both start modes.
 [SourceColdSum2752](../../src/SourceColdSum2752.lean) factors each guarded terminal cell into a linear sum over cold indices with a callback using the projected state.
 
 [SourceSelectedRow2752](../../src/SourceSelectedRow2752.lean) moves the sum over all sectors and masks inside each hot row, preserving the original lastRow valuation.
+
+[SourceTwoCold2752](../../src/SourceTwoCold2752.lean) combines the four tag prices into two cold sums and recovers the full previous price for arbitrary states. At q=28, counting x-tag choices as one at zero and four otherwise, summing k+E+L+x≤28 gives 130355 projected keys. Including y,z and their tags with total count at most 28 gives 55659787 keys. These are domain counts per starting mode, not measured runtime.
