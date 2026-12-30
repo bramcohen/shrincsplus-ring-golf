@@ -2354,3 +2354,32 @@ six fused modules without changing declaration names.
 Cuts 00 and 01 shrink from 340,687 to 2,757 bytes, preserving the reverse 10 check as well. The independent signed summation consumed 4,483 terms. All 21 reports pending including two isolated data and pages comparisons.
 
 Two runs for 00 01 02 11 12 22 matched all twelve source hashes and generated identical trees. Manifest SHA256 `776b5d29d7831467df797a642284783f03b6760d441bc0cb0e2f903e2bf6d2f5`. The 9,099 original terms reproduced all 420 page components. Redirect PagesNN to SheetNN in EndReducedGuard. The combined saving is 963,638 of 971,909 bytes. Thirty additional reports pending.
+
+## Combined route projection through 6c16af5cc
+
+Run ShrinkExcluded2752.py with the full width tree as above. After the
+earlier width estimate, expand the F2 imports, use the pinned replacement
+sources and apply redirects throughout the closure, including new
+callers. Measure edits by the byte length difference of module names,
+then check that the resulting source graph admits a topological order.
+This projection retains the earlier assumptions on deployment names
+for profiles, banks, values and width. It excludes test and audit roots.
+It has no bearing on whether the Lean declarations elaborate or how
+long they take to check.
+
+Two complete runs produced identical files. There are 9,560 reachable
+modules, 498 removed and 501 added relative to the width stage, and
+933 subsequent changed import edges. The four legacy scale bank imports
+were already dealt with at the previous stage. Of the 66,981,221
+projected bytes, 3,184,699 remain private across 83 modules. The saving
+since the width stage is 42,988,011 bytes. The remaining gap to 32 MiB
+is 33,426,789 bytes. Even omitting every remaining private byte would
+leave 30,242,090 bytes to cut. The top ten remaining source sizes
+include several replacement modules as well as the original tracked
+tables, so work on both kinds is needed.
+
+SHA256 for the new output files follows.
+
+    69a8fa1aadea5f08b41e947e50be4da665df1f178a8987e4e7969aded30963fe  redirects.tsv
+    e24f09b7bdb315e767d8811095cab649226a65df245bae9cc7493db5b73bf7f4  remaining.tsv
+    87f04ef0bb1207b9b27e1a58c930be2c6dbd6365f474856f0fdf7bcc8b263210  sizes.tsv

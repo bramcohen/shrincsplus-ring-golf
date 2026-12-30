@@ -222,7 +222,7 @@ SCALE='7c68225ebe88913eb88fa0e7249563b40dca1496'
 
 WIDTH='c62a59a2c601966b1edf6add5b43aab7539e0e99'
 
-def width_projection(rows,seen,total,width):
+def width_projection(rows,seen,total,width,out):
     """Redirect all external imports and export replayN in its original namespace."""
     prefix='Uniform2754PairedLowRun'
     old={m for m in seen if m.startswith(prefix)}
@@ -276,9 +276,95 @@ def width_projection(rows,seen,total,width):
     private=sum(r['bytes'] for m,r in overlay.items() if m in after and r['origin']!='src')
     print('width callers',callers,'edges',edges,'imports',delta,'namespace',namespace_delta)
     print('width saving',total-size,'left',size,'private',private,'gap',size-CAP)
+    extended_projection(overlay,after,extra,size,out)
 
 
-def stage_projection(rows,seen,total,width):
+RECENT='6c16af5cc481509032dbdd973a00c914807829da'
+
+
+def extended_projection(rows,after,extra,total,out):
+    """Charge redirects in both old and replacement modules, excluding all audit roots."""
+    pairs={OLD:NEW}
+    def swap(prefix,a,b,suffixes=('',)):
+        for s in suffixes:
+            pairs[prefix+a+s]=prefix+b+s
+    u='Uniform2754'
+    rim=u+'RimArithmetic'
+    low=u+'PairedLow'
+    swap(u,'PairedHighDuoSchedule','PairedHighDuoSchedulePacked2752')
+    swap(u,'ChainCompactStore','ChainCompactStoreWords2752')
+    swap(rim,'EndIntervalGrid','EndIntervalOnly',['28','34'])
+    swap(rim,'EndExact78','EndExact78Share2752')
+    swap(rim+'ScaleAdaptive','Support','Compact','900 500 501 502 503 511 512 513 523'.split())
+    swap(low,'Vector','SixRow')
+    swap(low,'DigitTest','DigitCore')
+    swap(u+'ChainCompact','Rows','Bits','012345')
+    swap(rim+'Reduced','Stripe','Packed','012345')
+    swap(rim+'Reduced','Stripe','Totals','Early0 Late0 Late1 Late2 Late3 Saved'.split())
+    swap('Alias29','Cost','Diff','01234567')
+    swap('Alias29ContactsPairGather','Pool','Quad',[a+b for a in '012345' for b in '0123456'])
+    swap(u+'Small','Plane','Built','012345')
+    swap(u+'Small','Q','V',map(str,range(1,29)))
+    swap(u+'Small','Base','Seed')
+    swing='InteriorPacked OverlapUnits OverlapLeft OverlapRight ExceptionTable DepleteWholeTable FutureTable DepleteTable InteriorWidth'
+    swap(u+'Outside','Triple','Stored',swing.split())
+    swap(u+'ChainRim','Hist','Bins',[m.split('ChainRimHist')[1] for m in rows if m.startswith(u+'ChainRimHistU') and rows[m]['origin']!='src'])
+    swap(rim+'EndReduced','Pages','Sheet','00 01 02 11 12 22'.split())
+    scale=rim+'Scale'
+    for name in ('EarlyBank','StreamBank','ReducedJobs01','ReducedJobs02','ReducedJobs03',
+                 'AdaptiveJobs11','AdaptiveJobs12','AdaptiveJobs13','AdaptiveJobs23'):
+        pairs[scale+name]=scale+'JobInterface2752'
+    pairs.update({scale+'Bank'+h:scale+'BankInterface2752' for h in '9753'})
+    changes=[]
+    final={}
+    todo=list(ROOTS)
+    with subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE) as cat:
+        while todo:
+            m=todo.pop()
+            if m in final:
+                continue
+            if m in rows:
+                r=rows[m]
+            else:
+                ref=F2 if m in extra else RECENT
+                cat.stdin.write((ref+':src/'+m+'.lean\n').encode())
+                cat.stdin.flush()
+                meta=cat.stdout.readline().split()
+                if len(meta)!=3:
+                    raise ValueError((m,ref))
+                data=cat.stdout.read(int(meta[2]))
+                assert cat.stdout.read(1)==b'\n'
+                if m in extra:
+                    assert len(data)==extra[m]
+                deps=[d for d in re.findall(r'^import (\S+)',data.decode(),re.M) if d.split('.')[0] not in EXTERNAL]
+                r=dict(origin='src',imports=' '.join(deps),bytes=len(data))
+            deps=[]
+            size=r['bytes']
+            for d in r['imports'].split():
+                new=pairs.get(d,d)
+                if new!=d:
+                    delta=len(new)-len(d)
+                    changes.append((m,d,new,delta))
+                    size+=delta
+                deps.append(new)
+            final[m]=dict(r,bytes=size,imports=' '.join(deps))
+            todo.extend(deps)
+        cat.stdin.close()
+    order=set(TopologicalSorter({m:r['imports'].split() for m,r in final.items()}).static_order())
+    assert order==set(final)
+    assert not set(pairs).intersection(order)
+    remaining=sorted(((-r['bytes'],m,r['origin']) for m,r in final.items() if r['origin']!='src'))
+    size=sum(r['bytes'] for r in final.values())
+    private=-sum(x for x,m,k in remaining)
+    print('extended',len(final),'removed',len(after-order),'added',len(order-after),'edges',len(changes))
+    print('extended saving',total-size,'left',size,'private',len(remaining),private,'gap',size-CAP)
+    print('inactive redirects',sorted(set(pairs)-{old for _,old,_,_ in changes}))
+    (out/'remaining.tsv').write_text('module\tbytes\torigin\n'+''.join(f'{m}\t{-x}\t{k}\n' for x,m,k in remaining))
+    (out/'redirects.tsv').write_text('caller\told\tnew\tdelta\n'+''.join(f'{m}\t{d}\t{n}\t{x}\n' for m,d,n,x in sorted(changes)))
+    (out/'sizes.tsv').write_text('module\tbytes\torigin\n'+''.join(f"{m}\t{r['bytes']}\t{r['origin']}\n" for m,r in sorted(final.items())))
+
+
+def stage_projection(rows,seen,total,width,out):
     """Budget the next substitutions by module name. Charge full replacement text."""
     rim='Uniform2754RimArithmetic'
     profiles=['Uniform2754PairedLowProfile'+q+'B'+b+t for q in ('17','28') for b in '79'
@@ -306,10 +392,10 @@ def stage_projection(rows,seen,total,width):
               'net saving',total-size,'left',size,'private',private,'gap',size-CAP)
         seen,total=after,size
     if width is not None:
-        width_projection(overlay,seen,total,width)
+        width_projection(overlay,seen,total,width,out)
 
 
-def scale_projection(rows,base,seen,projected,width):
+def scale_projection(rows,base,seen,projected,width,out):
     """Count exact import edits on top of the F2 projection, including private callers."""
     prefix='Uniform2754RimArithmeticScale'
     redirects={prefix+'Bank'+h:prefix+'BankInterface2752' for h in '9753'}
@@ -356,7 +442,7 @@ def scale_projection(rows,base,seen,projected,width):
     private=sum(r['bytes'] for m,r in updated.items() if m in after and r['origin']!='src')
     print('scale redirects',edges,'callers',callers,'import delta',delta,'net saving',projected-total)
     print('F2 and scale',len(after),total,'private left',private,'gap',total-CAP)
-    stage_projection(updated,after,total,width)
+    stage_projection(updated,after,total,width,out)
 
 
 def report(rows,base,out,width):
@@ -405,7 +491,7 @@ def report(rows,base,out,width):
                                         if r['origin']=='src'),reverse=True)[:k]))
     print('added',len(added),new,'private left',kept,'gap',kept-CAP)
     print('projected',len(seen),projected,'gap',projected-CAP)
-    scale_projection(rows,base,seen,projected,width)
+    scale_projection(rows,base,seen,projected,width,out)
     for path in sorted(out.glob('*.tsv')):
         print(path.name,hashlib.sha256(path.read_bytes()).hexdigest())
 
