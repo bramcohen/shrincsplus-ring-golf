@@ -47,14 +47,16 @@ def tipCalls (l : Layer) (h : Hash) (s : MachineState) : List Query :=
   let q := TopHash.packet (tipWords s)
   q :: extraCalls l (writeHash (tipState s (tipPC l)) (h q)) (h q)
 
-theorem tip_draw (h : Hash) (pc : s.pc = tipPC l) (e : TipReady s) :
+theorem tip_draw_paid (h : Hash) (pc : s.pc = tipPC l) (e : TipReady s) :
     ∃ t, Prefix image h (stop l) s t (Tip.drawSteps l) ∧
       TracePrefix h (stop l) s t (Tip.drawSteps l) (tipCalls l h s) ∧
+      FixedSegment image h (Eq t) s ((tipCalls l h s).map (fun q => q.blocks)).sum 61 ∧
       Tip.Draw.Reduced h l s t ∧ LowerFrame s t := by
   have call := Tip.Draw.issue pc e
   have ok : Walk.test (tipCode l) 30 s.pc := by rw [pc]; cases l <;> decide +kernel
-  have prep := (Walk.transfer l (im := image) (tip_old l) ⟨tip_new l,trivial⟩
-    ok call.prep le_rfl).2.sound h
+  obtain ⟨run,quiet⟩ := (Walk.transfer l (im := image) (tip_old l) ⟨tip_new l,trivial⟩
+    ok call.prep le_rfl)
+  have prep := quiet.sound h
   have go : ¬ stop l (tipState s (tipPC l)) := by
     have here : (tipState s (tipPC l)).pc = tipPC l + 120 := rfl
     unfold stop
@@ -73,7 +75,7 @@ theorem tip_draw (h : Hash) (pc : s.pc = tipPC l) (e : TipReady s) :
     rw [BitVec.add_assoc]
     rfl
   have ready : Tip.Answer z a := ⟨ans.mode,ans.src,ans.bytes,ans.dst,ans.radix,ans.words⟩
-  obtain ⟨t,path,qs,out,after⟩ := tip_reply h pos ready
+  obtain ⟨t,path,qs,paid,out,after⟩ := tip_reply_paid h pos ready
   have index : z.getMem 0x2008 = s.getMem 0x2008 := frame.tree
   have tag : z.getReg .x9 = tipHeader s := rfl
   rw [index,tag] at out
@@ -83,9 +85,23 @@ theorem tip_draw (h : Hash) (pc : s.pc = tipPC l) (e : TipReady s) :
     intro x hx
     exact after.keep x (by simp only [TopHash.clobber,Tip.clobber,List.mem_cons,
       List.not_mem_nil] at hx ⊢; tauto)
-  exact ⟨t,prep.1.trans (ask.trans path),prep.2.trans (trace.trans qs),
+  refine ⟨t,prep.1.trans (ask.trans path),prep.2.trans (trace.trans qs),?_,
     ⟨out,(after.keep .x17 (by decide)).trans rfl,full⟩,
     LowerFrame.of_full fun x hx => full.mem x (away_packet hx)⟩
+  unfold tipCalls
+  rw [← call.input]
+  refine FixedSegment.steps (o := 31) run (FixedSegment.hash op call.ports.mode call.valid ?_)
+  rw [call.input]
+  exact paid
+
+#print axioms tip_draw_paid
+
+theorem tip_draw (h : Hash) (pc : s.pc = tipPC l) (e : TipReady s) :
+    ∃ t, Prefix image h (stop l) s t (Tip.drawSteps l) ∧
+      TracePrefix h (stop l) s t (Tip.drawSteps l) (tipCalls l h s) ∧
+      Tip.Draw.Reduced h l s t ∧ LowerFrame s t := by
+  obtain ⟨t,p,q,_,r⟩ := tip_draw_paid h pc e
+  exact ⟨t,p,q,r⟩
 
 /-- The tip word of a frame holding `n` records. -/
 structure Ready (l : Layer) (n : Nat) (s : MachineState) : Prop where
@@ -123,18 +139,32 @@ theorem Ready.pending (r : Ready l n s) (d : Tip.Draw.Reduced h l s t) :
   · rw [par,e6]; exact r.deep
 
 /-- One tip, from the tip word to the resume word. -/
+theorem tip_run_paid (h : Hash) (r : Ready l n s) :
+    ∃ t z k tw, Prefix image h (stop l) s z k ∧ TracePrefix h (stop l) s z k (tipCalls l h s) ∧
+      FixedSegment image h (Eq z) s ((tipCalls l h s).map (fun q => q.blocks)).sum (7*n+106) ∧
+      k ≤ Tip.drawSteps l + (7*n+30) ∧ z.pc = loc (seekPC l) 18 ∧
+      Tip.Draw.Reduced h l s t ∧ start t = start s ∧ slot t = slot s ∧
+      TipStore.TipStored l t z (Tip.Draw.answer l h s) n tw ∧
+      TipStore.TipTwin l t (Tip.Draw.answer l h s) n tw := by
+  obtain ⟨t,p1,q1,draw,d,_⟩ := tip_draw_paid h r.pc r.tip
+  obtain ⟨p,low,st,sl⟩ := r.pending d
+  obtain ⟨z,k,tw,p2,q2,bound,store,pc,stored,twin⟩ := TipStore.tip_stored_paid h p low
+  have calls : tipCalls l h s ++ [] = tipCalls l h s := List.append_nil _
+  have q := q1.trans q2
+  rw [calls] at q
+  refine ⟨t,z,_,tw,p1.trans p2,q,?_,by omega,pc,d,st,sl,stored,twin⟩
+  exact (draw.bind (final := Eq z) (b' := 0) (o' := 7*n+45) (fun _ e => e ▸ store)).weaken
+    (by omega) (by omega)
+
+#print axioms tip_run_paid
+
 theorem tip_run (h : Hash) (r : Ready l n s) :
     ∃ t z k tw, Prefix image h (stop l) s z k ∧ TracePrefix h (stop l) s z k (tipCalls l h s) ∧
       k ≤ Tip.drawSteps l + (7*n+30) ∧ z.pc = loc (seekPC l) 18 ∧
       Tip.Draw.Reduced h l s t ∧ start t = start s ∧ slot t = slot s ∧
       TipStore.TipStored l t z (Tip.Draw.answer l h s) n tw ∧
       TipStore.TipTwin l t (Tip.Draw.answer l h s) n tw := by
-  obtain ⟨t,p1,q1,d,_⟩ := tip_draw h r.pc r.tip
-  obtain ⟨p,low,st,sl⟩ := r.pending d
-  obtain ⟨z,k,tw,p2,q2,bound,pc,stored,twin⟩ := TipStore.tip_stored h p low
-  have calls : tipCalls l h s ++ [] = tipCalls l h s := List.append_nil _
-  have q := q1.trans q2
-  rw [calls] at q
-  exact ⟨t,z,_,tw,p1.trans p2,q,by omega,pc,d,st,sl,stored,twin⟩
+  obtain ⟨t,z,k,tw,p,q,_,rest⟩ := tip_run_paid h r
+  exact ⟨t,z,k,tw,p,q,rest⟩
 
 end Alias29.U2752.SignerLog.Scan.PathWindow

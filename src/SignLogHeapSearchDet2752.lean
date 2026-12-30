@@ -242,6 +242,18 @@ theorem head_det_of {c : Config}
   subst e; subst q
   exact ⟨lt,t,k,⟨r,x⟩,p,tr,hf,b⟩
 
+theorem frame_det_of {c : Config}
+    (w : ∃ c' t k qs, c' = succ l I h c ∧ qs = queries l I h c ∧ lex3 (rank l) c' c ∧
+      Real l I Offer Inv c' t ∧ AtRootOffer Offer c' t ∧
+      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k qs ∧
+      StepFrame h s t qs (c'.L.steps - c.L.steps) ∧ k + c.L.steps ≤ c'.L.steps) : FrameDet l I h Offer Inv c s := by
+  obtain ⟨c',t,k,qs,e,q,lt,r,x,p,tr,hf,b⟩ := w
+  subst e; subst q
+  exact ⟨lt,t,k,⟨r,x⟩,p,tr,hf,b⟩
+
+#print axioms frame_det_of
+
 theorem det_seek_step_frame (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none)
     (B : Books l Inv) :
     FrameDet l I h Offer Inv ⟨H,.seek,L⟩ s := by
@@ -276,19 +288,19 @@ theorem det_seek_step_head (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l 
 
 #print axioms det_seek_step_frame
 
-theorem det_match_step_head (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l H none)
+theorem det_match_step_frame (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l H none)
     (B : Books l Inv) :
-    HeadDet l I h Offer Inv ⟨H,.matched li ri,L⟩ s := by
+    FrameDet l I h Offer Inv ⟨H,.matched li ri,L⟩ s := by
   have hA := a.here.active.2
   have room := a.room
   by_cases d4 : 4 ≤ H.active
-  · obtain ⟨t,k,tw,pre,trace,hf,cost,twe,res⟩ := a.run_head d4 h
-    refine head_det_of ⟨⟨H.matched l li ri (h (pairQuery l I H li ri)) tw,.resume H.top.recs.length,
+  · obtain ⟨t,k,tw,pre,trace,hf,cost,twe,res⟩ := a.run_frame d4 h
+    refine frame_det_of ⟨⟨H.matched l li ri (h (pairQuery l I H li ri)) tw,.resume H.top.recs.length,
       L.add (body (7 * H.top.recs.length))⟩,t,k,_,
       (by rw [twe,succ_matched]; unfold matchedNext; rw [if_pos d4]),rfl,?_,
       ⟨res,B.matchInv H L li ri _ tw inv,
         sh.insert_update a.two (matchedFrame_length l H li ri _ tw) rfl rfl
-          (fun e => absurd e (by omega))⟩,(by intro e; cases e),pre,trace,hf,?_⟩
+          (fun e => absurd e (by omega))⟩,(by intro e; cases e),pre,trace,hf.weaken (by rw [Ledger.steps_add]; simp only [body,loopsOnly,Ledger.steps,fixedCost]; omega),?_⟩
     · have := remaining_matched (l := l) (li := li) (ri := ri)
           (v := h (pairQuery l I H li ri)) (tw := tw) a.two hA room
       exact lex3_fst (show remaining l (H.matched l li ri (h (pairQuery l I H li ri)) tw) <
@@ -301,7 +313,7 @@ theorem det_match_step_head (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Sh
           (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).tag = BitVec.ofNat 32 (H.label l v) →
           (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).lo ≠ v.extractLsb' 0 64 ∨
           (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).hi ≠ TopHash.high v
-    · obtain ⟨t,k,pre,trace,hf,cost,res⟩ := a.run_root_head one h ok.1 ok.2
+    · obtain ⟨t,k,pre,trace,hf,cost,res⟩ := a.run_root_frame one h ok.1 ok.2
       have tagA : H.active / 2 = 1 →
           ((appendedFrame l H li ri v).recs.getD H.top.recs.length ⟨0,0,0,0,0,0⟩).tag.toNat < 128 := by
         intro h1
@@ -311,12 +323,12 @@ theorem det_match_step_head (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Sh
         simp only [List.getElem?_cons_zero,Option.getD_some,pairRec,BitVec.toNat_ofNat,h1]
         have := Nat.mod_lt (v.toNat % 2^120) mr.1
         omega
-      refine head_det_of ⟨⟨H.appended l li ri v,.resume H.top.recs.length,
+      refine frame_det_of ⟨⟨H.appended l li ri v,.resume H.top.recs.length,
         L.add (body (10 * (tagIdx H.top (H.label l v)).length + 5))⟩,t,k,_,
         (by rw [succ_matched]; unfold matchedNext
             rw [if_neg d4,if_pos (show Fresh l H (h (pairQuery l I H li ri)) from ok)]),rfl,?_,
         ⟨res,B.appendInv H L li ri v inv,
-          sh.insert_update a.two (appended_len l H li ri v) rfl rfl tagA⟩,(by intro e; cases e),pre,trace,hf,?_⟩
+          sh.insert_update a.two (appended_len l H li ri v) rfl rfl tagA⟩,(by intro e; cases e),pre,trace,hf.weaken (by rw [Ledger.steps_add]; simp only [body,loopsOnly,Ledger.steps,fixedCost]; omega),?_⟩
       · have := remaining_appended (l := l) (li := li) (ri := ri) (v := v) a.two hA room
         exact lex3_fst (show remaining l (H.appended l li ri v) < remaining l H by omega)
       · have cost' : k ≤ 10 * (tagIdx H.top (H.label l v)).length + 59 := cost
@@ -333,21 +345,28 @@ theorem det_match_step_head (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Sh
         by_cases e : (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).lo = v.extractLsb' 0 64
         · exact .inr (nd.2 k hk tag e)
         · exact .inl e
-      obtain ⟨t,k,pre,trace,hf,cost,res,pc⟩ := a.run_miss_head one h dup
-      refine head_det_of ⟨⟨H,.stopped,L.add (loopsOnly 2627)⟩,t,k,_,
+      obtain ⟨t,k,pre,trace,hf,cost,res,pc⟩ := a.run_miss_frame one h dup
+      refine frame_det_of ⟨⟨H,.stopped,L.add (loopsOnly 2627)⟩,t,k,_,
         (by rw [succ_matched]; unfold matchedNext
             rw [if_neg d4,if_neg (show ¬ Fresh l H (h (pairQuery l I H li ri)) from ok)]),rfl,lex3_snd rfl (by simp [rank,weight]),
-        ⟨.inl ⟨res,pc⟩,B.missInv H L inv,trivial⟩,(fun _ e => absurd (show H.active = 1 from e) (by have := a.two; omega)),pre,trace,hf,?_⟩
+        ⟨.inl ⟨res,pc⟩,B.missInv H L inv,trivial⟩,(fun _ e => absurd (show H.active = 1 from e) (by have := a.two; omega)),pre,trace,hf.weaken (by rw [Ledger.steps_add]; simp only [body,loopsOnly,Ledger.steps,fixedCost]; omega),?_⟩
       rw [Ledger.steps_add]; simp only [loopsOnly,Ledger.steps,fixedCost]; omega
 
-theorem det_tip_step_head
+#print axioms det_match_step_frame
+
+theorem det_match_step_head (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l H none)
+    (B : Books l Inv) :
+    HeadDet l I h Offer Inv ⟨H,.matched li ri,L⟩ s :=
+  FrameDet.head (det_match_step_frame a inv sh B)
+
+theorem det_tip_step_frame
     (tipInv : ∀ H L v tw, Inv H L → Inv (H.tipped l v tw) (L.add (body (7 * H.top.recs.length))))
-    (re : Real l I Offer Inv ⟨H,.tip,L⟩ s) : HeadDet l I h Offer Inv ⟨H,.tip,L⟩ s := by
+    (re : Real l I Offer Inv ⟨H,.tip,L⟩ s) : FrameDet l I h Offer Inv ⟨H,.tip,L⟩ s := by
   obtain ⟨⟨here,pc,c⟩,inv,sh⟩ := re
   have a := TipAt.of_case here pc c
   have r := a.ready
-  obtain ⟨t,z,k,tw,pre,trace,cost,zpc,d,st0,sl,stored,twin⟩ :=
-    SignerLog.Scan.PathWindow.tip_run h r
+  obtain ⟨t,z,k,tw,pre,trace,paid,cost,zpc,d,st0,sl,stored,twin⟩ :=
+    SignerLog.Scan.PathWindow.tip_run_paid h r
   have md := (r.space.move d.frame).2.2
   have ex := exit_of r d st0 sl md stored
   have hf : HeadFrame s z := by
@@ -357,13 +376,15 @@ theorem det_tip_step_head
     have := LowerFrames.count_le l
     exact a.keepAt ex rfl q (by omega) (by rw [addr_lt ha]; omega)
       (.inl (by omega)) (fun i _ => by omega)
+  have framed : StepFrame h s z (SignerLog.Scan.PathWindow.tipCalls l h s)
+      (7 * H.top.recs.length + 106) := StepFrame.of_run hf (a.searchMemory ex) paid
   have tw' := twin_of r d st0 twin
   obtain ⟨twe,res⟩ := a.resume ex tw' zpc
   have hA := a.here.active.2
-  refine head_det_of ⟨⟨H.tipped l (Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) tw,.resume H.top.recs.length,
+  refine frame_det_of ⟨⟨H.tipped l (Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) tw,.resume H.top.recs.length,
     L.add (body (7 * H.top.recs.length))⟩,z,k,_,(by rw [twe,a.answer]; rfl),a.calls,?_,⟨res,tipInv H L _ tw inv,
       sh.insert_update a.two (tipFrame_length l H _ tw) rfl rfl
-        (fun e => absurd e (by have := a.tip; have := count_four l; omega))⟩,(by intro e; cases e),pre,trace,hf,?_⟩
+        (fun e => absurd e (by have := a.tip; have := count_four l; omega))⟩,(by intro e; cases e),pre,trace,framed.weaken (by rw [Ledger.steps_add]; simp only [body,Ledger.steps,fixedCost]; omega),?_⟩
   · have := remaining_tipped (l := l) (H := H)
       (v := Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) (tw := tw) a.two hA a.room
     exact lex3_fst (show remaining l (H.tipped l (Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) tw) <
@@ -372,6 +393,13 @@ theorem det_tip_step_head
       cases l <;> decide
     have cost' : k ≤ Signer.Scan.Attached.Route.LowerCall.Tip.drawSteps l + (7 * H.top.recs.length + 30) := cost
     rw [Ledger.steps_add]; simp only [body,Ledger.steps,fixedCost]; omega
+
+#print axioms det_tip_step_frame
+
+theorem det_tip_step_head
+    (tipInv : ∀ H L v tw, Inv H L → Inv (H.tipped l v tw) (L.add (body (7 * H.top.recs.length))))
+    (re : Real l I Offer Inv ⟨H,.tip,L⟩ s) : HeadDet l I h Offer Inv ⟨H,.tip,L⟩ s :=
+  FrameDet.head (det_tip_step_frame tipInv re)
 
 theorem det_row_step_frame
     (advInv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook (H.rowEnd - H.curIdx l))))
@@ -763,6 +791,28 @@ theorem head_step (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer 
       · exact det_resume_step_head B.resAdv B.resHit ⟨pr,inv,sh⟩ d
       · exact det_root_resume_step_head B.rootResAdv B.rootResHit offer ⟨pr,inv,sh⟩ (by omega)
     | stopped => exact absurd rfl nd
+
+theorem step_frame (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H t)
+    (c : Config) (s : MachineState) (r : RealS l I Offer Inv c s)
+    (nd : c.phase ≠ .stopped) : FrameDet l I h Offer Inv c s := by
+    rcases c with ⟨H,ph,L⟩
+    rcases r with ⟨⟨pr,inv,sh⟩,_⟩
+    cases ph with
+    | seek => exact det_seek_step_frame pr inv sh B
+    | tip => exact det_tip_step_frame B.tipInv ⟨pr,inv,sh⟩
+    | row =>
+      by_cases d : 2 ≤ H.active
+      · exact det_row_step_frame B.rowAdv B.rowHit ⟨pr,inv,sh⟩ d
+      · have a1 : 1 ≤ H.active := pr.1.active.1
+        exact det_root_row_step_frame B.rootAdv B.rootHit offer ⟨pr,inv,sh⟩ (by omega)
+    | matched li ri => exact det_match_step_frame pr inv sh B
+    | resume n =>
+      by_cases d : 4 ≤ H.active
+      · exact det_resume_step_frame B.resAdv B.resHit ⟨pr,inv,sh⟩ d
+      · exact det_root_resume_step_frame B.rootResAdv B.rootResHit offer ⟨pr,inv,sh⟩ (by omega)
+    | stopped => exact absurd rfl nd
+
+#print axioms step_frame
 
 theorem det_seek_step (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none)
     (B : Books l Inv) :

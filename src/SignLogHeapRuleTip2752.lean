@@ -199,7 +199,7 @@ structure TipExit (l : Layer) (s t : MachineState) (v : BitVec 256) (n : ℕ) (l
   twinLt : ∀ i, tw = some i → i < n
   twin : ∀ i, tw = some i →
     t.getMem (HT3.Matched.old s i + 24) = TopTwins.flag (s.getMem (HT3.Matched.old s i + 24))
-  keep : ∀ x : Word, 0x2060 ≤ x.toNat → x ≠ s.getReg .x4 →
+  keep : ∀ x : Word, (x.toNat < 0x2000 ∨ 0x2060 ≤ x.toNat) → x ≠ s.getReg .x4 →
     (x.toNat < (TopHash.slot s).toNat ∨ (TopHash.slot s).toNat + 32 ≤ x.toNat) →
     (∀ i, tw = some i → x ≠ HT3.Matched.old s i + 24) → t.getMem x = s.getMem x
   tree : t.getMem 0x2008 = s.getMem 0x2008
@@ -246,7 +246,7 @@ theorem exit_of (r : SignerLog.Scan.PathWindow.Ready l n s) (d : Signer.Scan.Att
     rw [oe] at q
     rw [q,f.mem _ (.inr (by change _ ≤ (HT3.Matched.old s i + BitVec.ofNat 64 24).toNat; omega))]
   · rw [st.keep x lo (by rw [e4]; exact nx) (by rw [sl]; exact gap) (fun i e => by rw [oe]; exact tw' i e),
-      f.mem x (.inr lo)]
+      f.mem x lo]
   · rw [← sl]; exact st.record
   · rw [← sl]; exact st.cursor
 
@@ -330,8 +330,8 @@ theorem TipAt.slotN (a : TipAt l I H s) :
   rw [a.here.slot a.two,rec_toNat a.here.active.2 (by have := a.room; omega)]
 
 /-- The basic keep rule, in terms of the logical layout. -/
-theorem TipAt.keepAt (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
-    (hn : n = H.top.recs.length) (z : Word) (lo : 0x2060 ≤ z.toNat)
+theorem TipAt.keepAway (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
+    (hn : n = H.top.recs.length) (z : Word) (lo : z.toNat < 0x2000 ∨ 0x2060 ≤ z.toNat)
     (nx : z.toNat ≠ (addr H.active).toNat)
     (out : z.toNat < (lists l H.active).toNat + 32 * n ∨
       (lists l H.active).toNat + 32 * n + 32 ≤ z.toNat)
@@ -346,6 +346,33 @@ theorem TipAt.keepAt (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
   apply nt i e
   rw [q,rec_off a.here.active.2 (by omega) (by decide)]
   rfl
+
+#print axioms TipAt.keepAway
+
+theorem TipAt.keepAt (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
+    (hn : n = H.top.recs.length) (z : Word) (lo : 0x2060 ≤ z.toNat)
+    (nx : z.toNat ≠ (addr H.active).toNat)
+    (out : z.toNat < (lists l H.active).toNat + 32 * n ∨
+      (lists l H.active).toNat + 32 * n + 32 ≤ z.toNat)
+    (nt : ∀ i, tw = some i → z.toNat ≠ (lists l H.active).toNat + 32 * i + 24) :
+    t.getMem z = s.getMem z := by
+  exact a.keepAway st hn z (.inr lo) nx out nt
+
+theorem TipAt.searchMemory (a : TipAt l I H s)
+    (st : TipExit l s t v H.top.recs.length lk lab tw) : Traverse.SearchMemory s t := by
+  intro z hz
+  have ha := a.here.active.2
+  have base := lists_low ha.le
+  have ct := LowerFrames.count_le l
+  have room := a.room
+  have bank := Traverse.list_bank (l := l) (j := H.active + 1) ha
+  rw [list_step ha] at bank
+  refine a.keepAway st rfl z (by omega) (by rw [addr_lt ha]; omega) (by omega) ?_
+  intro i e
+  have := st.twinLt i e
+  omega
+
+#print axioms TipAt.searchMemory
 
 theorem TipAt.frame_keep (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) {off : Word} (ho : off.toNat < 64)
