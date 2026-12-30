@@ -3381,6 +3381,7 @@ globs = [
   "HT3WalkAcceptedReadable",
   "HT3WalkAcceptedRightInList",
   "HT3WalkAcceptedRightSlot",
+  "HT3WalkCallerBelowPacket",
   "HT3WalkFinishedLists",
   "HT3WalkInListFits",
   "HT3WalkInListMove",
