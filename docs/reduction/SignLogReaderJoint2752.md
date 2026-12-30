@@ -278,3 +278,23 @@ Identify this with the deep background by hb and with the
 sheet selector using frame_msg. At a grid point rewrite the
 given deep and key equalities once. No induction on the
 adaptive schedule or expansion of its free-cell set is needed.
+
+### One placed sign
+
+Specialize to the empty-coordinate site plan. At a usable grid
+point let the physical supplier give the successful capped visit,
+stage replay facts, the local retained laws and the pack witnesses.
+Keep one fixed mark, keep predicate and decoder on those cells.
+The decoder maps a raw word to the answer for its retained pick.
+For each option z actually used at a line l require that decoding
+the selector word for (l,z), with the same bare and retained
+filters, gives z. This is only a support condition, since an
+arbitrary option need not have a preimage. The common salt line
+and siteWord identify the raw word. Thus the installed condition
+of Success.winner follows. Use the decoded answer at the winning
+word for the site payload, with the annotation of the actual
+history. The trace supplies the pack entry fields and return.
+The resulting Evidence at the exact grid destination feeds
+LogStep.placed through siteService. Keep the adapters as small
+separate declarations so the kernel never compares two expanded
+machine programs.
