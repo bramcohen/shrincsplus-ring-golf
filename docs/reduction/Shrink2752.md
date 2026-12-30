@@ -354,3 +354,5 @@ This is an arithmetic microbenchmark without state lookup, padding,
 bank construction or guard checks. Do not extrapolate its ratio to G.
 
 [Benchmark generator](scripts/ShrinkCarryBench2752.py) stdout SHA-256 baadfa5e8bf47756e70c9b64822ba1a512231c6969ae4912b3584fdb0f8e49d0.
+
+[ShrinkWellFormed2752](../../src/ShrinkWellFormed2752.lean) links the two padding checks and the full-width comparison to the original checkWellFormedAt at an arbitrary rank. No generated consumer has been changed.
