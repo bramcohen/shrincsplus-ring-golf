@@ -9833,6 +9833,7 @@ globs = [
   "Uniform2752NonceExposure",
   "Uniform2752NonceExtract",
   "Uniform2752NonceFields",
+  "Uniform2752NonceFillPath",
   "Uniform2752NonceFirst",
   "Uniform2752NonceFirstRead",
   "Uniform2752NonceFixedLabels",
