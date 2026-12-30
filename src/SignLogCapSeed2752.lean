@@ -108,7 +108,9 @@ theorem counted {prev : MachineState} (built : Signer.Counts.Done prev s)
     have range : 4992 ≤ x.toNat ∧ x.toNat < 5040 := by
       simp only [RootQuotientWord,List.mem_cons,List.not_mem_nil,or_false] at hx
       rcases hx with (rfl|rfl)|(rfl|rfl|rfl|rfl) <;> decide
-    exact (ready.frame x (by omega) (by omega) (by omega)).trans (keep x (by omega))
+    have ne : x ≠ 0x18e0 ∧ x ≠ 0x18e8 := by
+      constructor <;> rintro rfl <;> exact absurd range (by decide)
+    exact (ready.frame x (by omega) ne.1 ne.2).trans (keep x (by omega))
   have blank : PadZero u := by
     intro x hx
     have := hx.bounds
