@@ -2112,3 +2112,34 @@ bound on a speculative input target has been supplied.
 
 ReaderInstalledOrderTrace2752 transcribes the three order trace steps
 and both prefix extension lemmas. Verification pending.
+
+## 50. Keep the model order beside the physical receipt
+
+For a fixed caller tree define orderBudget h p tree P s t L R by
+receiptBudget h p P s t L R with the successful Typed w replaced by
+
+```lean
+Typed w ∧ OrderTrace h p tree t j
+```
+
+Here t is the original model state and j the exact model length of
+that receipt. The retry arm is unchanged. A prepend with model prefix
+of length k from v to t now needs just one additional premise
+
+```lean
+∀ n, OrderTrace h p tree t n → OrderTrace h p tree v (k+n)
+```
+
+Apply it to the success arm and copy the physical prefix split and
+all frame and cost calculations as in receiptBudget.prepend. Weakening
+changes neither trace. A paired owner walk has a StableWords proof on
+the right, giving this premise by §49. A heap zero has no order to
+produce.
+
+For the paired callback apply goodTotal on both sides. Retry uses the
+ordinary retry cuts. On selection, retain the right Done and x10
+equation and the Typed proof from the continuation. Use OrderTrace.selected
+with the measured right prefix. On resume use OrderTrace.resume with
+the same measured prefix and the right Done and Resume proofs. The
+credit drops are exactly those of stepReceipt. Thus this strengthening
+requires no extra budget and no predicate about unseen callbacks.
