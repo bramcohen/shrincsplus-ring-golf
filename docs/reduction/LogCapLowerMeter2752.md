@@ -271,3 +271,24 @@ at a resumed seek, a fresh root in at most 37 instructions or
 another offer in at most 38. Neither alternative increases the
 remaining suffix length. Only the offer case can recur without
 advancing the root, and that case consumes a partner.
+
+## Fresh child return
+
+At seek word 18 keep the supplier and peer banks, supplier
+start, zero root cursor, return link and live supplier index.
+The child must supply a stored label below 128 and the peer's
+limit must be its head base. Apply child_return_fresh_scan.
+The 15-step run preserves memory and gives x20 as the supplier
+address. Its label and the peer limit therefore select exactly
+the corresponding shifted head. The initial suffix is the full
+chain at that head and has length at most the peer count.
+A trail for every live peer suffices for the selected suffix.
+This proof uses one closed bound on either peer frame and the
+symbolic resident bank and memory lemmas. No distribution or
+uniqueness of labels is required.
+
+Also retain the registers outside the seek scratch set and x1
+up to the offer. In particular this retains x27, the radix for
+further hash calls. On refusal the restored snapshot supplies x27
+and the remaining hash ports are set by the resume block. Without
+a callback the same register preservation applies through advance.

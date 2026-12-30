@@ -42,12 +42,13 @@ theorem prepend (keep : Kept s t) (tr : Transfer t u) :
 theorem Pending.offer (a : Pending p l step j n k m s (y::xs) d) :
     ∃ t cost, Steps SignerLog.image s cost cost t ∧ cost ≤ 38 ∧
       Transfer s t ∧ t.getMem 0x18f8 = s.getMem 0x18f8 ∧ Stop p l t ∧
-      ExceptRoot s t ∧
+      ExceptRoot s t ∧ (∀ z : Reg, z ∉ .x1 :: TopSeek.scratch → t.getReg z = s.getReg z) ∧
       ∀ h u, Again h l t u → Pending p l step j n k m u xs d := by
   obtain ⟨v,run,keep,scan,ptr,start,suf⟩ := a.ready
-  obtain ⟨t,c,back,cost,tr,pad,stop,e,again⟩ := start.hit scan ptr suf
+  obtain ⟨t,c,back,cost,tr,pad,stop,e,regs,again⟩ := start.hit scan ptr suf
   exact ⟨t,_,run.trans back,by omega,prepend keep tr,pad.trans (congrFun keep.mem _),stop,
-    fun w hw => (e w hw).trans (congrFun keep.mem _),again⟩
+    fun w hw => (e w hw).trans (congrFun keep.mem _),
+    fun z hz => (regs z hz).trans (keep.regs z (fun h => hz (List.mem_cons_of_mem _ h))),again⟩
 
 theorem Pending.advance (a : Pending p l step j n k m s [] d) (small : step+1 < 2^32) :
     ∃ t cost, Steps SignerLog.image s cost cost t ∧ cost ≤ 37 ∧ t.pc = seekPC l ∧
