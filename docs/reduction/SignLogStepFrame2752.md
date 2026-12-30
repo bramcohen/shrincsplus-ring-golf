@@ -28,8 +28,8 @@ upper bound 2567 gives the sufficient residual bound 2627.
 
 ## Statement
 
-Keep the old ledger and expose the correction only on the terminal
-nonroot edge. For a full seek this is harmless slack. In the following
+Use loopsOnly 2627 on the indexed miss in both the logical successor
+and the ledger hypotheses. Keep every other booking unchanged. In the following
 schema image denotes SignerLog.image, and variables have the types
 in SignLogHeapSearchDet2752.
 
@@ -40,9 +40,6 @@ def StepFrame (h : Hash) (s t : MachineState) (qs : List Query) (d : ℕ) : Prop
   HeadFrame s t ∧ Preserved s t ∧
     FixedSegment SignerLog.image h (Eq t) s (queryBlocks qs) d
 
-def extra (c : Config) : ℕ :=
-  if c.phase = .stopped ∧ c.H.active ≠ 1 then 11 else 0
-
 def FrameDet (l : Layer) (I : Inputs) (h : Hash) (Offer : Heap → MachineState → Prop)
     (Inv : Heap → Ledger → Prop) (c : Config) (s : MachineState) : Prop :=
   let u := succ l I h c
@@ -50,7 +47,7 @@ def FrameDet (l : Layer) (I : Inputs) (h : Hash) (Offer : Heap → MachineState 
     ∃ t k, RealS l I Offer Inv u t ∧
       Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
       TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k (queries l I h c) ∧
-      StepFrame h s t (queries l I h c) (u.L.steps - c.L.steps + extra u) ∧
+      StepFrame h s t (queries l I h c) (u.L.steps - c.L.steps) ∧
       k + c.L.steps ≤ u.L.steps
 
 theorem step_frame (B : Books l Inv)
@@ -67,7 +64,7 @@ theorem search_det_frame (B : Books l Inv) (at0 : AtSeek l I H s)
              Outcome l I u.H t ∧ Inv u.H u.L ∧
              Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
              TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k (trail l I h c n) ∧
-             StepFrame h s t (trail l I h c n) (u.L.steps - L.steps + extra u) ∧
+             StepFrame h s t (trail l I h c n) (u.L.steps - L.steps) ∧
              k + L.steps ≤ u.L.steps
 ~~~
 
@@ -77,7 +74,7 @@ TracePrefix identify the actual endpoint and calls.
 
 ## Construction before erasure
 
-Use open scoped Classical for the phase test. A local store fact
+A local store fact
 takes any word x outside [0x2000,0x2060), unequal to the frame base,
 outside the fresh slot and unequal to every old flag actually written.
 Do not impose alignment on Safe words.
@@ -123,15 +120,14 @@ Do not impose alignment on Safe words.
 
 Use FixedSegment.bind at Eq and queryBlocks_append. Run induction
 on the length of the live prefix with the source generalized.
-For a successor with nonempty tail, its first destination is live,
-so extra is zero there. For a singleton stop after the first edge,
-using the identity suffix with zero charge. Ledger monotonicity from
+For a successor apply
+the induction hypothesis at the next state. Ledger monotonicity from
 each step bound makes the differences telescope. Use search_det for
 the first stopping index, reconstruct the framed run at that index
 and apply stopped_out to its own endpoint. This avoids equating
-existential machine witnesses. For the cost theorem the nonroot
-slack 12·320−760 exceeds 11 even after allowing the 18 difference
-in phase normalization.
+existential machine witnesses. The cost theorem must use the revised
+miss debit. The 12·320−760 slack covers the change in the overall
+estimate, including the 18 difference in phase normalization.
 
 Estimated additional Lean lines, retaining older theorem signatures
 by projection or parallel declarations, are 100–160 for composition,
