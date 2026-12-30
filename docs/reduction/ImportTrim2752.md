@@ -213,3 +213,41 @@ SHA256 of top100.tsv is
 These hashes cover the text-mode analysis, with no timings or local
 paths. The top three are Uniform2754DrawPScale, ModelRows and
 Uniform2752FinalPCoreQuotaV2. None is a validated edit.
+
+### Protecting downstream consumers of an isolated change
+
+The local frontier preserves the owner's own references. A module
+further up the route might use a declaration that was exported
+through this module only. The following second pass handles exactly
+that issue for one edited module at a time. It can also find a
+deletion-only alternative. It does not grant approval to edit.
+
+For target m, temporarily remove all its outgoing project edges.
+Let L(v) be the set of objects lost at consumer v in this experiment.
+Set L(m)=C(m) minus m. Visit importers in dependency order. At
+a vertex v other than m, take the union of the losses of its imports
+then subtract the union of the surviving closures of its imports.
+This is exactly L(v), by distributing set difference over the union
+of the old closures. Skip vertices with no incoming loss. In a
+diamond the two arms may both rely on m. Treating each arm as an
+independent bypass for the other would be unsound.
+
+For any replacement header with retained project closure K contained
+in C(m) minus m, the true loss at each v is L(v) minus K. Indeed any
+old path avoiding m survives. Paths to m are unchanged and every
+vertex that reached m can reach all of K. Thus the necessary and
+sufficient project demand at m for **all** consumers is the union
+of U(v) intersect L(v) over all v including m. Restore the maximal
+members of this demand under old reachability to obtain the minimum
+project closure for this single edit. Sum sizes of the residual
+losses over all affected vertices to estimate the isolated gain if
+each is loaded once. This accounts for bypasses, unlike multiplying
+the local gain by the number of potential reloads.
+
+For a deletion-only variant start with all direct imports. Try
+dropping them in descending closure cost, accepting the deletion
+only if the other closures still cover the demand and every inherited
+external root. A failed deletion cannot succeed after further
+deletions, so the result is inclusion-minimal. There is no claim of
+minimum cardinality among subsets of the original header. Neither
+isolated variant can be applied in bulk on this evidence alone.
