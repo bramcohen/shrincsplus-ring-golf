@@ -36,7 +36,13 @@ private theorem visitFlags (sk : SecretKey) (m : Message) (h : Hash)
   generalize ((S sk m sa a).r2 h p).2.1 = Y
   generalize ((S sk m sa a).r1 h p).2.1 = Z
   generalize ((S sk m sa a).r0 h p).2 = last
-  cases X <;> cases Y <;> cases Z <;> cases last <;> simp
+  cases X
+  · simp
+  cases Y
+  · simp
+  cases Z
+  · simp
+  cases last <;> simp
 
 theorem upperSharedFailure
     (bad : evalWithAnswerFn h (visit sk m sa a p) = Sum.inl f)
@@ -73,13 +79,8 @@ private theorem nested (rp : addrEq f r p) (rq : addrEq g r q)
     (fresh : ¬ addrEq g p q) : f ≠ Stage.owner ∧ addrEq f q p := by
   cases f <;> cases g <;> simp only [addrEq] at rp rq fresh ⊢
   all_goals first
-    | exact (fresh (rp.symm.trans rq)).elim
-    | exact (fresh ((congrArg Prod.snd rp).symm.trans rq)).elim
-    | exact (fresh ((congrArg (fun t => t.2.2) rp).symm.trans rq)).elim
-    | exact (fresh ((congrArg (fun t => t.2.2.2) rp).symm.trans rq)).elim
-    | exact ⟨(by intro e; cases e),(congrArg Prod.snd rq).symm.trans rp⟩
-    | exact ⟨(by intro e; cases e),(congrArg (fun t => t.2.2) rq).symm.trans rp⟩
-    | exact ⟨(by intro e; cases e),(congrArg (fun t => t.2.2.2) rq).symm.trans rp⟩
+    | exact (fresh (by rw [← rp,← rq])).elim
+    | exact ⟨(by intro e; cases e),(by rw [← rq,rp])⟩
 
 theorem failuresApart
     (left : evalWithAnswerFn h (visit sk m sa a p) = Sum.inl f)
