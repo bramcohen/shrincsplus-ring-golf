@@ -1292,3 +1292,31 @@ with a fresh destination. Two independent generations gave the same
 For 1,357 pairs the 318,095,477 bytes become 1,424,315 bytes plus
 1,979 bytes for ShrinkTrim2752. The nine final consumers are outside
 this count. Generated proofs have not been run through those consumers.
+
+### First 48 entries in each F2 lane
+
+Fix the original Early34.TrimTree900At0N48 and the generated
+ClosedEarly34.TrimTree900At0N48. For every c,h with c+h ≤ n
+and c < 6 the two answers agree. For Late34.TrimTree500At0N48
+and ClosedLate34.TrimTree500At0N48 use c+h ≤ n and
+c+h+Adaptive.loss (0,0) ≤ n instead. Both claims are restricted
+to the domain of the original Chain.
+
+In each case the two segment proofs have support equal to the
+first 48 entries of the same route, and hence the same ordered
+list of jobs including duplicates. The two tables must coincide
+and the need predicates agree. With these identifications fixed,
+the result field of either certificate reduces the same mapped sum
+to its answer for every permitted pair. Use the first equality
+backwards and the second forwards, exactly Direct.agree. The
+comparison is independent of the choice of quiet offsets and of
+how the 48 entries were grouped. No reduction of either numerical
+answer at a variable argument is needed.
+
+For the consumer-facing statement one can avoid importing the
+old answer entirely. Re-express the new segment with the old
+parameters n,w,table and need and the generated answer. It then
+has the type required by the next Chain.join. The comparison
+module importing both versions is an audit only, excluded from
+the proposed smaller closure. In particular a cached build of this
+audit is not a size measurement for the replacement.
