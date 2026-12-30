@@ -771,3 +771,92 @@ guarantee preserves the frame readback and both indexed
 banks. Keep the step and cursor of each internal row as
 separate conditions so a nonroot child can return while its
 parent is between the idle and scanning cases.
+
+## Assembling the search
+
+Use two remaining balances. The block balance is twice the
+number of unfilled slots. The ordinary balance at depth d and
+phase f is work minus the account cost minus 200000 minus
+64d+f (subtract the whole sum). The fixed 200000 covers 40
+and setupCost in every layer. The account bound leaves at
+least 252 times the total number of slots, so even using the
+loose depth bound 1984 and a phase up to 38, more than 1000
+ordinary units remain. This keeps natural subtraction exact.
+
+| Point | Depth | Phase |
+| --- | ---: | ---: |
+| Fresh root | 0 | 38 |
+| Pending root callback | 0 | 38 |
+| Seek nonroot | d | 0 |
+| Start leaf | d | 6 |
+| Start partner scan | d | 16 |
+| Draw after an exhausted scan | d | 34 |
+| Saved child returning to parent | d−1 | 0 |
+
+Fresh root descent takes 13, within 64−38. A fresh nonroot
+descent takes 18, even after phase 34. A resumed scan takes
+15 to enter, and a child return takes six. Both fit phase 16.
+An unsuccessful scan pays 4v from the account and 18 from the
+phase change. A successful scan pays for its hash and save
+and keeps 400 spare, enough to remove one level and reset
+phase 16. A tip costs 103+7n against a credit of 512+7n,
+again enough to remove a level and reset the phase. A full
+row costs five and ends the run. A failed indexed append
+uses the same bound as successful production then stops.
+
+From a returning indexed child the cycle costs at most 34
+and exits to the fresh root or to a callback, both phase 38.
+From a pending callback the cycle costs at most 38, covered
+by the separate 56 of orientation allowance, and needs no
+phase change. Only the initial leaf and pending callbacks
+are external entry points. Between those entries induct on
+the strictly decreasing ordinary balance, composing fixed
+segments and the transfer and padding equalities.
+
+For the induction use a segment ending at the next stop.
+It carries the balances left for every possible resumed
+state. Prepending a segment adds its two costs, composes the
+two transfer relations and preserves the padding word by
+transitivity. A terminal miss may discard all remaining
+balance since resumption there is impossible. The search
+claim is stronger than required in that the segment itself
+does not need the environment until the callback.
+
+A stack records the idle ancestors of the current frame.
+At the root require only a zero cursor and the two lengths,
+since its comparisons are charged by the separate bucket
+budget. At every other ancestor require idle and a free
+output slot. Push when descending, and pop the immediate
+parent before accounting for the child's new slot. Every
+earlier ancestor has smaller index than this parent. Its
+own sweep count and both child lengths are unchanged.
+
+The stack starts with depth one at a supplier of the root.
+Each descent at least doubles the frame index, so the
+weaker bound depth ≤ index is inductive and suffices for
+the balance estimates. The installed first leaf has index
+512 or 1024. For the initial stack follow the even child
+at every step from the root, using the empty length map,
+zero scan words and positivity of nonroot capacities.
+
+Group the induction cases by the program counter and phase.
+At a nonroot seek all rows are persistent. After a failed
+scan the current row is specifically idle. At word 24 every
+other row is persistent and the current row is scanning.
+On a successful return to word 18 pop the stack and carry
+the parent's zero control cursor, new lengths and, for a
+nonroot parent, its free slot and sweep equation. For the
+root carry the tag read from the freshly stored child at
+index floor(d/2). The sibling lengths identify this index
+without any assumption on the saved hash value.
+
+At index one the stack has depth zero. The saved label is
+at offset 24 of the supplier record numbered floor(d/2).
+Frame readback supplies the child and peer addresses and
+the peer limit. The two resident banks and the forest give
+the root scan preconditions. If the selected chain is empty,
+the cycle increments the root step and swaps the two roles.
+Otherwise it stops at a callback. Every resumption has the
+same lengths, frame readback, remaining chain and account.
+The identical cycle argument applies to a resumed chain,
+with its larger entry allowance.
