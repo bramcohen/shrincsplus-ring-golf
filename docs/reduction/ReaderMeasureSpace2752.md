@@ -369,3 +369,10 @@ instantiated by this normalized first-return predicate.
 
 ReaderMeasurePrefix2752.exact_prefix and prefix_iff eliminate the
 universal tail from the existing Prefix, on any image and stop.
+
+ReaderMeasureReturn2752.first_iff transfers the first return for
+sub.image .sign with an arbitrary retry predicate. The comparison
+is semantic in the image. Base 97915e250 still has the earlier
+SignerLog image, so this is not a reachability assertion about
+an instruction offset on that base. Use the capped image for
+identification with the R3o witness.
