@@ -34,6 +34,16 @@ theorem salt_eq_ticket (z : MachineState) (h : Hash) (i : Nat) :
     salt z h (2^25-(i+1)) = saltAt z h i := by
   exact congrArg (salt z h) (show 2^25-(i+1) = 2^25 - 1 - i by omega)
 
+theorem ticketQuery (sk : SecretKey) (m : Message) (h : Hash) (hi : i < 2^25) :
+    msg (saltAt (tailEntry sk m) h i) m =
+      Alias29.Contest.SaltWire.index (tailEntry sk m) h i := by
+  have loaded : Uniform2752.Loop.Loaded (tailEntry sk m) m :=
+    (Alias29.Images.StartupGuard.initial_inputs sub sk m rfl rfl layout_ok size_lt_limit).message
+  have eq := Uniform2752.Loop.nonce_index loaded (by decide : 2^25 ≤ 2^64) h
+    (2^25 - 1 - i) (by omega)
+  rw [show 2^25 - (2^25 - 1 - i + 1) = i by omega] at eq
+  exact eq
+
 def AtOffer (sk : SecretKey) (m : Message) (h : Hash) (roots : Node × Node)
     (buf : Bytes 2752) (i : Nat) : Prop :=
   let z := tailEntry sk m
@@ -52,13 +62,7 @@ theorem ofSelected (out : evalWithAnswerFn h (machinePrograms sub .sign (sk,m)) 
   unfold SelectedAt at sel
   rw [salt_eq_ticket] at sel
   obtain ⟨a,s,row,f,reply,prod⟩ := sel
-  have loaded : Uniform2752.Loop.Loaded (tailEntry sk m) m :=
-    (Alias29.Images.StartupGuard.initial_inputs sub sk m rfl rfl layout_ok size_lt_limit).message
-  have eq := Uniform2752.Loop.nonce_index loaded (by decide : 2^25 ≤ 2^64) h
-    (2^25 - 1 - i) (by omega)
-  rw [show 2^25 - (2^25 - 1 - i + 1) = i by omega] at eq
-  have query : msg (saltAt (tailEntry sk m) h i) m =
-      Alias29.Contest.SaltWire.index (tailEntry sk m) h i := eq
+  have query := ticketQuery sk m h hi
   rw [ZMod.natCast_zmod_val,query] at reply
   obtain ⟨path,typed,_,_,tail⟩ := witness f
   have ty : TypedSig y (profileIndex a) (f.ok.head.attach path) := typed
@@ -83,9 +87,7 @@ theorem receiptOfResult (out : evalWithAnswerFn h (machinePrograms sub .sign (sk
   obtain ⟨roots,tree,T,top,_,_,_,bytes,selected⟩ := selectedOfResult out
   obtain ⟨i,j,fs,p,s,y,tr,scan,_,sel,yes,atY,chosen,stop⟩ := selected
   obtain ⟨L,d⟩ := tr.ledger
-  have bound : i < 2^25 := by
-    have := scan.1.live.2
-    omega
+  have bound : i < 2^25 := Nat.lt_of_le_of_lt (Nat.le_add_right _ _) scan.1.live.2
   have done := stop.2
   rw [bytes] at done
   refine ⟨roots,i,j,fs,p,L,top,scan.1.live,tr,d,sel,yes,
@@ -97,6 +99,7 @@ theorem receiptOfResult (out : evalWithAnswerFn h (machinePrograms sub .sign (sk
 #print axioms AtOffer
 
 #print axioms salt_eq_ticket
+#print axioms ticketQuery
 #print axioms ofSelected
 #print axioms receiptOfResult
 end Alias29.U2752.SignerLog.CapIssue.Recorded

@@ -17,7 +17,7 @@ open _root_.Alias29.U2752.Verifier.Descriptors (profileIndex)
 open _root_.Alias29.U2752.Verifier.Reference.Selected (Producer)
 open _root_.Alias29.U2752.Signer.Scan.PathWire.Selected (Offer Tail)
 open _root_.Alias29.U2752.Signer.Scan.PathWire (observed)
-open _root_.Alias29.U2752.SignerLog (sub layout_ok size_lt_limit)
+open _root_.Alias29.U2752.SignerLog (sub)
 open _root_.Alias29.U2752.SignerLog.CapIssue (Arrived packetKey)
 open _root_.Alias29.U2752.SignerLog.CapIssue.Recorded
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (visit)
@@ -52,13 +52,7 @@ theorem physicalOfOffer (hi : i < 2^25) (hit : AtOffer sk m h roots buf i)
     (eq : saltAt (tailEntry sk m) h i = saltOf d)
     (cmp : OfferLiterals sk roots d S) : Physical sk d S (some buf) := by
   obtain ⟨a,s,u,row,f,_,reply,arr,prod,_⟩ := hit
-  have loaded : Uniform2752.Loop.Loaded (tailEntry sk m) m :=
-    (_root_.Alias29.Images.StartupGuard.initial_inputs sub sk m rfl rfl layout_ok size_lt_limit).message
-  have idx := Uniform2752.Loop.nonce_index loaded (by decide : 2^25 ≤ 2^64) h
-    (2^25 - 1 - i) (by omega)
-  rw [show 2^25 - (2^25 - 1 - i + 1) = i by omega] at idx
-  have query : msg (saltAt (tailEntry sk m) h i) m =
-      _root_.Alias29.Contest.SaltWire.index (tailEntry sk m) h i := idx
+  have query := ticketQuery sk m h hi
   rw [eq] at query
   have same : a = d.digest := by
     apply Subtype.ext
@@ -79,9 +73,7 @@ theorem physicalOfSalt (out : evalWithAnswerFn h (machinePrograms sub .sign (sk,
     (cmp : ∀ roots, evalWithAnswerFn h (root scanFull sk) = some roots →
       OfferLiterals sk roots d S) : Physical sk d S (some buf) := by
   obtain ⟨roots,i,_,_,_,_,top,live,_,_,_,_,hit,stamp,_⟩ := receiptOfResult out
-  have hi : i < 2^25 := by
-    have := live.2
-    omega
+  have hi : i < 2^25 := Nat.lt_of_le_of_lt (Nat.le_add_right _ _) live.2
   exact physicalOfOffer hi hit (stamp.symm.trans eq) (cmp roots top)
 
 def InstalledPrefix (sk : SecretKey) (m : Message) (h : Hash)
@@ -109,9 +101,7 @@ theorem physicalOfResult (out : evalWithAnswerFn h (machinePrograms sub .sign (s
     | some a =>
       rw [slot,Option.map_some] at op
       exact congrArg Prod.fst (Option.some.inj op.symm)
-  have hi : i < 2^25 := by
-    have := live.2
-    omega
+  have hi : i < 2^25 := Nat.lt_of_le_of_lt (Nat.le_add_right _ _) live.2
   exact physicalOfOffer hi hit eq (cmp roots top)
 #print axioms OfferLiterals
 #print axioms InstalledPrefix
