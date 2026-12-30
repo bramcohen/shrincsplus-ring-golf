@@ -347,3 +347,8 @@ the installed records must still instantiate these structures.
 input directly from chain comparisons. An equal half argument descends
 to a quarter zero. Otherwise the test retains just the preceding input
 inequality, with no restriction on earlier degrees.
+
+[NoncePairs](../../src/Uniform2752NoncePairs.lean) supplies the two
+count cases for chainBound from pushforward product laws. Different
+inputs use the full conditional product at fixed opposite labels.
+The nonce case needs just one maximum atom and the other total mass.
