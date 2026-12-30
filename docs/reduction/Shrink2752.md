@@ -439,3 +439,31 @@ mean an insufficient radix. The existing guard theorem would still
 hold and quickGuardAt would still be equivalent by its fallback.
 
 [ShrinkGuardSlice2752](../../src/ShrinkGuardSlice2752.lean) compares the first installed guard interval and transports a successful packed test to the scalar goal. The two reductions are diagnostics pending validation.
+
+### A guard key with no representative lookup
+
+Define the six arguments of an installed guard comparison as
+(k, x+y, h, w, top, panel), keeping q and the guard bank fixed.
+For any state s and any actual pair tp use state
+s' = (s.k,s.x+s.y,0,s.h,s.w) and the **same** tp. Then
+
+    weights q s' = weights q s
+    guardDen q s' = guardDen q s.
+
+Both follow by the natural identity (a−x)−y = a−(x+y), including
+underflow. Since k is unchanged, the five bank rows agree. Thus the
+entire Boolean test is unchanged. Apply canonNat to all six arguments
+before this test, with canonNat_eq at each position. Retain the
+original support test on s. This proves equality to packedGuardAt
+for every rank, without assuming that any second bank pair is equal
+to the first. For distinct pairs the keys remain distinct.
+
+For buildGuardBank itself, two supported in-range input indices with
+the same first four arguments also have equal pre-build leaf values.
+Indeed guardNumWith agrees by bankDot, hence the same ceiling at
+every lane, so congruence of foldl and padPanel gives equality of the
+leaf. This explains the possible reuse without assuming it for
+arbitrary evaluated banks. For cap 9 and q at least 9 there are
+choose(13,4)−1 = 714 first-four keys (nonnegative quadruples with
+sum at most 9, except k=9). Kernel caching is local to the reduction,
+so measure larger intervals as well as single small slices.
