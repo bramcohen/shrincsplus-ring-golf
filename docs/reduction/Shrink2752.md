@@ -1101,3 +1101,5 @@ of the address by four, preserving all other coordinates.
 [ShrinkLeaf2752](../../src/ShrinkLeaf2752.lean) identifies the full date-three leaf function, including inactive shifts and out-of-range addresses.
 
 StepB2Convolved2752Part0 through Part3 reuse the exact sparse candidate and four-residue slices. Each slice includes all four shifts, so the quotient key is shared within a kernel check. Only the validation formula changes.
+
+[Uniform2752FinalPProductCell12_16StepB2Convolved2752](../../src/Uniform2752FinalPProductCell12_16StepB2Convolved2752.lean) recovers the original step_block_3 using the existing StepG date-four proof, sparse reads, shared offers and whole-core products.
