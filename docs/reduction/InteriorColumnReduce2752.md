@@ -52,3 +52,22 @@ are for timing only. They do not prove that site evaluation
 produces the supplied arguments. Interpret the comparison as
 a guide to which phase to optimize, since literal inputs also
 change the cost of expression comparison.
+
+## Isolated price result and argument evaluation
+
+All 272 donor vectors and fees passed in one check at 1.51 s
+(1,128,912 KiB process peak). Against the 3.85 s full band,
+this leaves appreciable cost outside the isolated price calls.
+
+Next test passing the ten already rounded natural arguments
+by case analysis. For a natural x and continuation f, split
+x+1 with value f x at zero and f n at successor n. This is
+definitionally f x since x+1 is the successor of x. At a
+closed input, reduction of the arithmetic addition may expose
+a literal to the continuation, so that equal arguments can
+share the calculation. Nest ten such calls at the price
+boundary. Replacing the resulting function by the original
+one is justified by the same equality ten times. In the best
+case the 272 calls can collapse to the distinct price tuples
+for this band. Even if 20% coincide this saves only 0.30 s
+at the measured price rate. Test before extending the scheme.
