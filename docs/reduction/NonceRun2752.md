@@ -57,3 +57,36 @@ the tables to be destination copies and deep to be deepAtPlace gives
 the same cells as physicalIssue by actualCells. RecordTests uses an
 arbitrary fixed test on the common output, with the time index as its
 other input. There is no condition on which branch the computation took.
+
+## A first public request in Run
+
+Use the gate G, the service of its own schema and tape d, raw tree t and
+label vector x. A quarter locator L takes the packed position and the
+site index to the two required zero locations. Require the address
+identity G.Q.zeros r = L r.p r.site for quarter packets. This identity
+is a property of the gate layout, independent of history. Define
+
+    siteZeros p i = (G.Q.Z left, G.Q.Z right)
+      where (left,right) = L (widen (packed p)) (siteIndex p i)
+    deletedAt p i = ∃ j es, Ask service t x i
+      (ringQuery (packets p (siteZeros p) j)) es
+    releasedAt p i = ∃ j, G.zavail (Run service t x i).1.2
+      (G.Q.zeros (packets p (siteZeros p) j)).1 = true
+
+For each i with deletedAt p i and no earlier deletion prove
+
+    FirstAsk p (releasedAt p i)
+      (InputEvent G.Δ x t d (OtherEvent G.fams G.Δ x t d) i).
+
+For any fixed query q, induction on i proves that no earlier Ask of q
+implies an empty cache lookup in Run at i. The initial history is empty.
+A done step preserves it. An issue adds a nonread event. An ask adds
+a read of a different query, since equality would give the prohibited
+Ask at the immediately preceding index. This proves freshness for the
+chosen j without needing an extra trace field. The operand equality is
+the first projection of the locator identity. Unavailability of the
+first operand follows by inserting j into releasedAt if it is available.
+Apply FirstAsk.seen with the actual history and continuation. In
+particular the chosen packet may be any of the five nonces. This
+implication is independent of Clear, so it also applies to a prefix
+in which a deleted cell really is queried.
