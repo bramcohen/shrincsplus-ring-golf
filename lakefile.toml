@@ -2605,6 +2605,7 @@ globs = [
   "HT3LazyDown263LimitWord",
   "HT3LazyDown263Node",
   "HT3LazyDown263Room",
+  "HT3LazyDown263Start",
   "HT3LazyDraw64Slot",
   "HT3LazyEmptySlot",
   "HT3LazyFirstChild",
