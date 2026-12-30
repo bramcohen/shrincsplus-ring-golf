@@ -45,3 +45,19 @@ bound still holds independently.
 The same induction works with a per-date witness that the dropped
 sublist has value at most B_t D_t. This separates the linear loss
 argument from the population invariants for the growth estimate.
+
+## A single finite condition
+
+For any cut, take top(d) to be the maximum of zero and the prices
+of d over the joint grid. This maximum is nonnegative and bounds
+each price. It is at most the replay's possibly larger bound obtained
+by maximizing off and carried charges separately, since that bound
+dominates every summand's price. Apply price_loss with N' above and
+multiply by the nonnegative W/2^256. Sum by min(8,d−3), apply the
+natural ceiling to each of the nine groups, and sum once. Therefore
+it suffices at each installed cell to exhibit a cut for which this
+single natural number is at most dateCap. This condition contains
+only arithmetic and finite combinatorial sums. The maximum can avoid
+a separate monotonicity lemma when the entire grid is evaluated.
+This does not claim that a naive kernel computation on the prefix
+layers is feasible.
