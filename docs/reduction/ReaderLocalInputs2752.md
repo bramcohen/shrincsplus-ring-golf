@@ -17,7 +17,7 @@ On main `Images2752.images2752` uses `Signer.image` (72,816 bytes).
 `LogReader.ofRecord` is impossible here. Congruence on the sign byte
 length would give 72816 = 72984. The common size result does not imply
 equality of the sign programs. The 26-slot log is itself distinct from
-the 80-substitution cap image (`9c1dd1ff6`, w10-capsplit, digest prefix
+the 80-substitution cap image (`9c1dd1ff6`, `bramcohen/w10-capsplit`, digest prefix
 `eb9d8170`). Instantiate all results against one final root. In particular,
 `LogCap.Active`, the moving limit and `Local.run` / `terminates` in
 SignLogCapTermination2752 do not change the definition of the sign image.
@@ -44,7 +44,7 @@ SignLogCapTermination2752 do not change the definition of the sign image.
   `W_congr` in MaskUpperWitness and MaskOwnerWitness, `endpoint_fixed`,
   `tau_fixed`, `top_fixed` in ReaderEndpoints and the isolated calls
   `Ut₀`, `Us₀`, `Ub₀`, `Uo₀`, `nb_install` in ReaderRowsLog (all with
-  Uniform2752 prefix). Branch b1-prep `24322b5aa` has `invocation_unique`
+  Uniform2752 prefix). Branch `bramcohen/b1-prep` `24322b5aa` has `invocation_unique`
   and a row view with `fixed_top`, `fixed_suffix`, `fixed_branch`, `fixed_leaf`.
   **Premise.** Two completed upper calls agreeing on the intersection of
   their requests must have identical requests, result and opponent for the
@@ -53,7 +53,7 @@ SignLogCapTermination2752 do not change the definition of the sign image.
   transfer to the successful cylinder for *every* witness. A fixed invocation
   or a single chosen witness is insufficient. See paper work at `b4dd52192`
   and ReaderCappedRowsProof at `4d6de39d8`.
-* **Owner cache.** Branch w2-r3-demand `488133658` gives `productive`,
+* **Owner cache.** Branch `bramcohen/w2-r3-demand` `488133658` gives `productive`,
   `rows_supply`, `supply` and ReaderIssueMenu2752's `hit`, `preserve`,
   `fill`, `warm`, `quarter`, `after_two`, `half`, `rootWords`, `rootQuery`,
   `requests`. ReaderIssueLiveCache at `fcc68d1de` has `QStep.keep`,
@@ -83,7 +83,7 @@ SignLogCapTermination2752 do not change the definition of the sign image.
    has `cls_step`, `cls_prfL`, `good_all`, `allSched_n`, `allSched_tp`,
    `all_placed`, `placed_off_chain`, `placed_offer`. ReaderPhysicalSchedule
    gives `finiteSchedule`, `placed_extension`, `placed_sum`, `placed_fibre`.
-   On b1-prep, `5e7db403b` and `b5a5d0081` give `tp_form`, `tp_link`,
+   On `bramcohen/b1-prep`, `5e7db403b` and `b5a5d0081` give `tp_form`, `tp_link`,
    `tp_link_placed`, `tp_index`. See also `placed_block` at `e07ee69f7`
    and `compose_tp`, `compose_placed`, `placed_prf` at `569432c2d`.
    **Premise.** Prove exact `tp k = P k` in ReaderPhysicalPlaces §2 and
@@ -104,7 +104,7 @@ SignLogCapTermination2752 do not change the definition of the sign image.
    `Leaves.Represents`, `mass`, `ev_eq`, `Tags`, `rect`, `xi_none_of_live`,
    `expect` (Uniform2752ReaderPreparation), `tag_total`, `prepared_comparison`,
    `source_average`, `prepared_top` (ReaderTags) and `exchange_fill`,
-   `exchange_sum`, `exchange_mixture` (ReaderExchange). Branch b1-completion
+   `exchange_sum`, `exchange_mixture` (ReaderExchange). Branch `bramcohen/b1-completion`
    `9f32b6531` adds `installed_bind`, `rawRep`, `tapeRep`, `places_base`,
    `places_reader`, `places_split`, `key_law`, `atom_count`, `dst_injective`,
    `dst_spec`, `source_factor`, `completed_count`, `count_compare`.
@@ -159,7 +159,7 @@ explicit image and parameter reconciliation before it can fill those slots.
   `not_diff_sign_of_eq`, `decoderP_eq_of_usable`, `salt_step_ne`,
   `ewalk_first_present`, `opening_eq_of_salt_line`, `emitted_pack_eq`,
   `lastWriter_channel` and `lastWriter_grid` given writer evidence.
-  Branch w9-reader-ready `0a3671a1f` and w2-reader-local `1014d882c`
+  Branch `bramcohen/w9-reader-ready` `0a3671a1f` and `bramcohen/w2-reader-local` `1014d882c`
   have SignLogReaderCap2752 `successful`, `extract` for the ideal loop,
   `Success.localSupply`, `Trace.latest`, `Trace.writers`,
   `Writers.atIndex`, `inputs_eq`, `wire`, `gridLastWriter`.
@@ -216,7 +216,7 @@ Uniform2752ReaderPopulation results. The R9 branch adds ReaderResidual2752
 
 Main ReaderGrid2752 `coupled_grid`, `signSplitKG_mono`, `cnt_four`,
 ReaderGridP2752 `coupled_gridP` and Uniform2752ReaderPopulationPath
-`installed_population` give the conditional assembly. Branch w2-r9-grid
+`installed_population` give the conditional assembly. Branch `bramcohen/w2-r9-grid`
 `297b9de89` has `installedPath2752_gates_pop` and
 `installedPath2752_place_pop`. See also `residual_pop` on the R9 branch
 and `installedPath2752_place_assembled_pop`, `hI_pop_of_dest_fibers`,
@@ -224,11 +224,26 @@ and `installedPath2752_place_assembled_pop`, `hI_pop_of_dest_fibers`,
 overlap. The two partitions count the same copies with their multiplicities.
 Fixing an exterior first fixes the tape and loses the linked estimate.
 
-## Assignment check
+## Follow-up on the three exposed interfaces
 
-The most exposed interfaces without a complete constructor in these sources
-are exact indexed chain equality, upper recovery supplying both start and
-BoundTo, and projected marker stability supplying both the charge injection
-and the deletion partition. Good-map concentration is an additional counting
-proof even after stability. Branch provenance above does not establish
-ownership of any of these remaining proofs.
+The following statement targets and paper proofs are available for audit.
+The links pin the notes independently of their landing order. The Lean
+premises above remain open until the proofs and physical instances land.
+
+* [R7 indexed packets](https://github.com/bramcohen/shrincsplus-ring-golf/blob/465b5e3145203b5f4ab8c3bd04f39460813803be/docs/reduction/ReaderIndexedPackets2752.md)
+  uses occurrence in the full trace before applying each reply equation.
+  The same induction proves equality on the placed table and after edits
+  preserving just the requested PRF and true packet words. The image still
+  has to realize the ideal leaf evaluation.
+* [R9 upper recovery](https://github.com/bramcohen/shrincsplus-ring-golf/blob/48291300bde25f03eaf0daf874ffb1da402b9628/docs/reduction/ReaderUpperRecovery2752.md)
+  uses strict column order for reverse coverage. Apply the recorded owner
+  draw rule at HT0, where upperOffer fails. StartAt needs the accepted
+  read trace, selection, R1, R7 and the release rules. For BoundTo retain
+  lower operand equalities, the signed witness and S11. Event.Mem by itself
+  supplies no field equality.
+* [R9 projected markers](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b32e265ea4f2ab5ac131c847203cc876e47c609b/docs/reduction/ReaderProjectedMarkers2752.md)
+  separates real replay from service replay through the padding block,
+  constructs both injections and splits the full destination population.
+  It derives both finite map tails and the 119808 f union bound. Remaining
+  physical inputs include the common installed measure, pre-launch read
+  separation, earlier active writer agreement and the owner activity test.
