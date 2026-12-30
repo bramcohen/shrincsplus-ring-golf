@@ -70,3 +70,9 @@ all leaves and all nine words per leaf. The two upper-bit bounds
 for Shared can equally use the first builder's flag proof, since both
 are statements about I alone. Thus both installations may use this I
 without constraining memory outside the array.
+
+To compare independently constructed witnesses, choose the same padding
+convention in each call. Define liveInputs l t to read the saved tree
+and the in-range source words of the post-builder state t, with value
+zero off the rectangle f < leaves l, k < 9. Equality of the functional
+inputs then follows by extensionality. This changes no physical word.
