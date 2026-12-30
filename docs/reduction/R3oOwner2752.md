@@ -411,3 +411,30 @@ rather than repeatedly indexing the whole image.
 
 ReaderOwnerTickets2752 states these results as Menu.Rom.root_read
 and Menu.Rom.half_read, using the two ticket lists directly.
+
+### Exposing the adaptive tip witnesses
+
+For the proof in §3 use the following lemma. Here h = halves w,
+n = rootCount w and the embedding e has source TipPorts.
+
+    ((tip h n).build e).tree.evalPhys z = some xs →
+      ∃ l r : Fin h → Endpoint,
+        ((half h).build (lhs (lhs e))).tree.evalPhys z = some (List.ofFn l) ∧
+        ((half h).build (rhs (lhs e))).tree.evalPhys z = some (List.ofFn r) ∧
+        Function.Injective l ∧ Function.Injective r ∧
+        Function.Injective (fun j : Fin n =>
+          (l (rootTickets w j).1, r (rootTickets w j).2)) ∧
+        xs = (((rootQueue w).take n).map fun ij =>
+          labelDec (z (rhs e (l ij.1,r ij.2))))
+
+Invert the outer Option.map from recode and then the evalPhys match
+at the zero-bit join. For the children use phys_spec, with oldCap
+and newCap both equal to h by Fits. Express each list by get with
+a cast of its index bound. List.nodup_ofFn gives injectivity.
+Consequently stopStep is 2h. Use List.ofFn_eq_map and Wire.discovered
+to pull both child maps through disc, then commute take and map.
+The decoder composition is shrink_widen. Equality of two selected
+pairs cancels l and r, then rootTickets. This proof applies for any
+fixed e, including those obtained by composing number with the
+normalized atom embedding. It does not postulate independent replies
+at adaptively chosen sites.
