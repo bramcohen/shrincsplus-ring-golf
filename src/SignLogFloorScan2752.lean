@@ -77,6 +77,7 @@ theorem paid_fill (x : ShrincsGolf.Input SignerLog.sub.sizes .sign)
   exact ⟨t,all⟩
 
 theorem scan_floor {sk : SecretKey} {m : Message} {fuel : Nat}
+    {i j : Nat} {fs : History Place} {s : MachineState}
     (d : ScanAt (tailEntry sk m) tree h mark fs i j s)
     (ok : (evalWithAnswerFn h (Riscv.execute image fuel s)).exit = .success) :
     2838648 ≤ calls h (Riscv.execute image fuel s) := by

@@ -15,11 +15,11 @@ set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 3200000
 
-variable {l : Layer} {I : Inputs} {H : Heap} {s : MachineState} {h : Hash}
+variable {l : Layer} {I : Inputs}
 
 /-- Project the recursion of together onto the actual request. The query
 permission and second model are needed only for the coupled conclusion. -/
-theorem physicalFinish (p : Place) (at0 : AtSeek l I H s)
+theorem physicalFinish {H : Heap} {s : MachineState} {h : Hash} (p : Place) (at0 : AtSeek l I H s)
     (cs : Caller l I s) (shape : Shape l H none) (one : H.active = 1)
     (links : Links l H) :
     ∃ tag qs t, FinishRun l I h H s tag qs t := by
