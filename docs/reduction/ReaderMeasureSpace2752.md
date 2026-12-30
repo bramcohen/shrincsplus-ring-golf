@@ -696,3 +696,6 @@ finiteSchedule with the source at the restricted permutation,
 pointwise, even when different letters have equal values.
 The statement is about the ideal chain program. Its correspondence
 to executed instruction traces is a separate machine obligation.
+
+ReaderMeasureLayers2752 specializes stability to allTrees and
+restricts the address involution to D for Bank.book ⊆ D.
