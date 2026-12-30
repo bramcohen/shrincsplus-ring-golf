@@ -381,3 +381,15 @@ and branch take three more cycles to seek word 18. This gives
 69 + 7n ordinary cycles for the pair or 42 + 7n after leaf
 reduction. At depth one the indexed append replaces the twin
 scan and returns directly to the END store or misses.
+
+The first 17 stores and arithmetic instructions have the same
+memory result as the old 18-instruction fragment. Read back all
+four doublewords before any helper access. They are the two
+limbs, the two links and the label with zero high half. A
+64-byte node separated from END is therefore unchanged at
+offsets 0 and 16. This gives the helper's parent test and START
+load. The resumed x16 is START, x8 is the old END, and
+END − START = 32n supplies the twin loop layout. Keep x1 and
+x9 outside the preservation claim since the append call writes
+both. This works for a leaf or a pair without assumptions on
+the returned limbs.
