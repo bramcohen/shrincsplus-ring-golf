@@ -2428,3 +2428,30 @@ The two pilots round-tripped all 7,599 ledger entries. The standalone decoder re
 Both runs in order Book SparseBook Archive gave identical output and matched the input hashes. Manifest SHA256 `6890b91a4aae2f6605bac16ee3af6e53d084e210b3f857e3ee014d439b4f1298`. All 10,759 integers reproduced. Rename Rolling to Encoded in imports for these three modules, including both imports in the archive. Net saving 276,289 of 444,946 bytes. Four additional reports pending for same_archive, twoCovered, threeCovered and noLoss.
 
 The same store induction applies at depth zero. Passing 0 to ShrinkStoreWords2752.py reproduced both tag chunks and ten prototype chunks twice. Manifest SHA256 `a1f00f0b6a83b20690521f08e71568a8985926eaf7d160f37e6f125ea0c282d0`. Rename CompactStoreRoot to CompactStoreSeed in StoreWords2752, DetailedMeanMatch and DetailedMatch. The decoder is already shared. Net 61,402 saved from 162,175. Three pending audit reports compare tags, prototypes and the entire root store.
+
+## Recover the interval output and endpoint ledgers
+
+For n=28,34 and c=0 through 5, take the first n+1−c entries of
+candidate78 row c. Divide each numerator by
+(1020·32400²)^(78−n) in the naturals, then embed it into the
+integers. This recovers the old output exactly when multiplication
+back by that power yields the old numerator. Both sizes passed
+the multiplication check at every entry, 159 and 195 respectively.
+Keep the original compare checks, agreements and final deployment
+theorems and compare both out functions in isolation.
+
+For the separate endpoint ledgers the guess that every endpoint
+is the reduced fraction u/2^128 for u in sparseReceipt is false.
+At (1,0) the stored endpoint is 272861/3071728980000000, whereas
+u=30227206737625072013703454645 and
+
+    u * 3071728980000000 − 272861 * 2^128 = 722406153904384.
+
+This difference is positive and below the denominator, so the
+original outward test holds. Preserve that exact fraction.
+For the other 3,159 positions put g=gcd(u,2^128), then use u/g
+and 2^128/g. Both divisions are exact and the pair is coprime,
+including 0/1 at u=0. All those positions matched the original
+numerator and denominator lists. Pilot both entire ledgers.
+The End module already imports the sparse book, so the new direct
+dependency on it adds no module to the closure.
