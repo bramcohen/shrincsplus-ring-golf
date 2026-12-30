@@ -7474,6 +7474,7 @@ globs = [
   "Uniform2752InteriorHistoryAssembly",
   "Uniform2752InteriorHistoryBridge",
   "Uniform2752InteriorHistoryCarry",
+  "Uniform2752InteriorHistoryCertificate",
   "Uniform2752InteriorHistoryChronology",
   "Uniform2752InteriorHistoryContact",
   "Uniform2752InteriorHistoryCut",

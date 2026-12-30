@@ -688,3 +688,13 @@ unconditional average, then applies the matched product comparison.
 [HistoryAssembly](../../src/Uniform2752InteriorHistoryAssembly.lean)
 assembles these pointwise covers into the Blocks premise of
 schedule_bound, allowing a different external index set per tuple.
+
+[HistoryCertificate](../../src/Uniform2752InteriorHistoryCertificate.lean)
+is the conditional interface. Use joint_of_certificates with
+Family.Pays and the event inclusion, a Certificate for each selected
+case, PairBound for the same kernel and the tick sum. The per-case
+certificate needs slice data only on supported traces, the two end
+checks, physical row, mix and date checks, recursion and evaluation.
+The concrete family, slice and physical witnesses and per-pair
+numerical comparisons remain external. None of those follows from
+the arithmetic of the tick sum alone.
