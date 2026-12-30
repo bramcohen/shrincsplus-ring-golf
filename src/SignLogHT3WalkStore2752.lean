@@ -38,13 +38,13 @@ theorem slot_nat_of (heap : Heap r s c st cur) (ptr : s.getReg .x4 = frame j)
 
 /-- Local form for the second pass, when already filtered children
 need no longer satisfy the lazy heap invariant. -/
-theorem store_mem_at {n : Nat} (ptr : s.getReg .x4 = frame j)
+theorem store_mem_tree {n : Nat} (ptr : s.getReg .x4 = frame j)
     (hj : j < 824) (room : n < cap j) (e : Store s t u v n base)
     (slotN : (TopHash.slot s).toNat = listStart r j + 32 * n)
     (startN : (TopHash.start s).toNat = listStart r j)
     (llo : 0x9ee00 ≤ listStart r j)
     (ltop : listStart r j + 32 * cap j ≤ 0xff6000) :
-    ∀ q, q ≠ frame j → ¬ portArea q → ¬ listArea r j q → v.getMem q = s.getMem q := by
+    ∀ q, q ≠ frame j → (¬ portArea q ∨ q = 0x2008) → ¬ listArea r j q → v.getMem q = s.getMem q := by
   intro q nf np nl
   obtain ⟨a, l, rr, m, p, parsed, pslot, entry⟩ := e.saved
   have gt (q : Word) : t.getMem q = s.getMem q := by simp only [MachineState.getMem, e.mem]
@@ -87,9 +87,20 @@ theorem store_mem_at {n : Nat} (ptr : s.getReg .x4 = frame j)
     rw [pslot, slotT, slotN]
     omega
   have pt : p.getMem q = t.getMem q := by
-    apply parsed.mem
-    unfold portArea at np; omega
+    rcases np with np|rfl
+    · apply parsed.mem
+      unfold portArea at np; omega
+    · exact parsed.tree
   rw [vw, wu, up, pt, gt]
+
+theorem store_mem_at {n : Nat} (ptr : s.getReg .x4 = frame j)
+    (hj : j < 824) (room : n < cap j) (e : Store s t u v n base)
+    (slotN : (TopHash.slot s).toNat = listStart r j + 32 * n)
+    (startN : (TopHash.start s).toNat = listStart r j)
+    (llo : 0x9ee00 ≤ listStart r j)
+    (ltop : listStart r j + 32 * cap j ≤ 0xff6000) :
+    ∀ q, q ≠ frame j → ¬ portArea q → ¬ listArea r j q → v.getMem q = s.getMem q := by
+  fun q ne np nl => store_mem_tree ptr hj room e slotN startN llo ltop q ne (.inl np) nl
 
 theorem store_mem (heap : Heap r s c st cur) (shape : Shape r M) (ptr : s.getReg .x4 = frame j)
     (lo : 2 ≤ j) (hj : j < 824) (room : c j < cap j) (e : Store s t u v (c j) base) :
@@ -170,6 +181,7 @@ theorem Heap.after_store (heap : Heap r s c st cur) (shape : Shape r M)
     rw [keep q nf np nl]
     exact heap.outside q nw
 
+#print axioms store_mem_tree
 #print axioms store_mem_at
 #print axioms store_mem
 #print axioms Heap.after_store
