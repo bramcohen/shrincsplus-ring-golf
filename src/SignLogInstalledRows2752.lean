@@ -72,11 +72,10 @@ theorem price (work : Installed sk m) (cover : LogCapTail.Covers D)
     refine ⟨carry,fun z => ¬ (root z).Good i,ovf,
       fun z => ((root z).order i).length < Ncap i.val,fun z => (root z).order i,
       fun z g _ => (root z).unique i (of_not_not g),events.old,?_,?_,
-      fun z g _ => (root z).minimum i (of_not_not g),fun _ _ _ e => le_of_not_gt e,?_⟩
+      fun z g _ => (root z).minimum i (of_not_not g),fun _ _ _ e => le_of_not_gt e,fun v good ok bad => ?_⟩
     · simpa only [not_not] using events.bucket
     · simpa only [not_not] using events.extra
-    · intro v good ok bad
-      rw [packet_eq h s n u tape v]
+    · rw [packet_eq h s n u tape v]
       apply (show ∀ b : Bool, b ≠ false → b = true by decide)
       intro no
       exact issue v (of_not_not good) ok no (move v bad).2
