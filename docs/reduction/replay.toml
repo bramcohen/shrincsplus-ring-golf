@@ -1665,6 +1665,16 @@ note = "RetainWitnessReplay2752.md"
 args = ["1", "1"]
 line_count = 25
 sha256 = "877d62f228e5f6799ce7dd4c6c0b3d830dd9785ec6d9da42051bee6371952378"
+[RetainForward2752]
+note = "RetainForward2752.md"
+args = ["6", "192"]
+line_count = 22
+sha256 = "2ee112af688e1f2cfe4af27ea4a4ae7882eb4c501fe4fd83e4db6b1622a8b2ed"
+
+[RetainUpperTarget2752]
+note = "RetainUpperTarget2752.md"
+line_count = 1
+sha256 = "7889a19fc7aac268999d3c28b2328b2424a77bd5578a1c638ce3927d0a3304b1"
 
 [RetainGrid2752]
 note = "RetainGrid2752.md"
@@ -1891,12 +1901,6 @@ lines = ["Prefix comparisons 972", "Slot assignments 729"]
 [reader_coordinates_2752]
 note = "ReaderCoordinates2752.md"
 lines = ["Membership cases 8, left/right selections [892, 190] shared opposite cell 388"]
-
-[RetainForward2752]
-note = "RetainForward2752.md"
-args = ["6", "192"]
-line_count = 22
-sha256 = "2ee112af688e1f2cfe4af27ea4a4ae7882eb4c501fe4fd83e4db6b1622a8b2ed"
 
 [RetainFrontBridge2752]
 note = "RetainFrontBridge2752.md"
