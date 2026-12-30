@@ -403,3 +403,56 @@ RunGrid.gate through tracedExpanded and runGate.
 
 ReaderInstalledSplit2752 uses a single PanelAt predicate for
 splitInstalled and trialInputsB with their respective time ranges.
+
+## One retained output suffices for every reached offer
+
+The banked field service appears to need an independent physical visit
+for every paid record and path. It suffices to give one visit at the
+actual successful retained output. For fixed w and m let
+
+    issuedKey w m z :=
+      let r := Signer.IssueWire.wire.salt z
+      (r, (w.h (Issued.SplitSalt.ask m r)).toFin)
+
+and define OutputRows w rows m by
+
+    ∀ z, evalWithAnswerFn w.h (programs .sign (w.sk,m)) = some z →
+      w.kept (w.place m z) →
+      ∀ T, Arrived (tailEntry w.sk m) w.h T → Issued.Halt im T →
+        readOutput sub.sizes sub.layout .sign T = z →
+          Visit rows (issuedKey w m z) T.
+
+This is the retained physical visit of R9aFields2752. Its hypotheses
+only concern a successful kept call and its actual terminal state.
+The panel table is fixed before the call. Its payload does not read
+the run witness. Use the following implication with the installed
+scan plan d.plan.
+
+    theorem fieldsOfOutput (w : Trial K) (b : PanelData w)
+        (es : History size) (m : Message) (rel : K × Coord → Bool)
+        (rows : TicketRow.Table) (base : Panel size K)
+        (panel : b.panel = TicketRow.panel rows base)
+        {pair tree} (d : w.InstalledAt b m pair tree)
+        (visits : OutputRows w rows m) {z : Signature size}
+        (out : evalWithAnswerFn w.h (programs .sign (w.sk,m)) = some z)
+        (kept : w.kept (w.place m z)) :
+        w.FieldsAtReturn b es m rel d.plan
+
+Apply from_result physicalBootGoal to get the actual halted state T
+with returned bytes z and take its one visit. For an arbitrary x in
+FieldsAtReturn use x.scan.live to get x.i < 2^25. The hypothesis
+Arrived at the offer and from_offer on this same T identify the
+salt of z with b.d.line (b.r m) x.i. Consequently the second
+component of the key is d.plan.scan.answer x.i by PanelData.frame
+and the definition of planOfRetained. The payload on this argument
+is returned T by Visit.result. Apply fields_iff on the same T to
+handle every attached path. No comparison of two paid runs or
+induction over failed offers is needed here.
+
+At each active sign take the successful kept z supplied by activity.
+Thus PanelAt follows from the installed scan and OutputRows at that
+message. For the clear-trial split use signSplitKG_launch with
+w.fits and a last-writer proof obtained by sign_step and replyB
+on this single active node. Requiring visits at inactive or failing
+signs would be unnecessary. For the prior-sign consumer use
+trialWriterB directly with the same panel proof.
