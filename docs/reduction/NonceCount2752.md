@@ -353,3 +353,246 @@ menu preserves all three fields definitionally, as does the change
 of point in SignedRow.menu. It suffices that the row's raw table
 and release function agree with those of its base. No equality
 between a pre-existing arbitrary menu and this menu is inferred.
+
+### Connecting the gate to the PM tuple
+
+Fix a usable trial, an issued place and its supplier block. The
+actual offer follows by atPlaceOffer. The block reports success
+for this reachable offer. For its retained fills use the zeros of
+the gate, at locator. To read the PM grid use the destination
+identity and trial hash definition, restricting to the bank at
+each ring packet. For the tuple apply actualCells with the deep
+computation at the base. The operand identity is Installed.zeros
+at the attached expanded row, using lastKeeps and keyAt. Replacing
+the computed zeros by siteZeros now identifies each nonce word
+with the grid answer at the corresponding gate packet. Apply
+Block.rankEvidence. The cache of a member is fixed even if there
+are several columns projecting to that member. Only equality to
+the particular block projection in the current trial is needed.
+
+### Carrying all seed outputs
+
+The old Computed alone cannot determine the result at row 45.
+For example take both target registers x29 and x31 equal to 1,
+j = 45 and i = 0. Every candidate tag for k up to 35 is larger
+than 1 without wrap. The parent premise is false and no read
+premise holds. The final buffer can therefore contain either zero
+or one under that predicate. This is a counterexample to inference
+from the predicate alone, not to correctness of execution.
+
+Retain one extra implication in ColumnStart. When x31 is nonzero,
+there is a port v with x4 equal to w (initial i j), whose words
+4096, 4112, 16, 24 equal those at the column start. The output
+register triple is exactly the readSeed result on the answer at
+seed.res.toState v. Indeed take v immediately after enter. In
+seedsTrace retain the defining equality of the left endpoint, by
+reflexivity, before existential elimination. For the zero branch
+the new implication is vacuous.
+
+In Computed retain the same witness with conclusion that closing
+this triple at radix 135 from n steps gives labelAt t j i.
+Series.endValue, the old radix equality and saveRead prove this
+without assuming a target. The prefix induction transports the
+new column's four input words and header by Frame, and its guard
+by guard. For older columns transport only the output by preserve.
+This strengthens all Line.cells consumers without changing their
+execution hypotheses or any step cost.
+
+### All columns in the descent
+
+Fix the initial metadata state a and a candidate family N j i of
+machine triples. Assume the seed equation for all seed ports
+framed from a, and the parentAt recurrence on rows 2 through 44,
+with header Unpack.tag A and degree Forward.rowCap j. Prove from
+DescentLog h (Forward.depth A) k s t, k ≤ 44, Params A s,
+Frame a s and RowInput at k+1 that matching N at row k+2
+(if k+2 ≤ 45) implies matching N at row 2. Matching quantifies
+over every index strictly below the physical width.
+
+For step k+2 use Line.cells. At 45 use fresh, composing frames
+through the row turn whose entering memory is unchanged. Below
+45 use parent with zero guard and Params.count. Each child index
+(2i+b) mod 2049 fits the next width. It is below 2049 by reduction
+and below twice the previous power bound because i was strictly
+below that bound. Thus both child labels agree with N, even on
+the wrap at 2049. Transport through unchanged exit memory.
+Carry the frame, parameters and next row input as in RowRead.run.
+At k = 0 use the incoming equality. At k = 44 there is no incoming
+obligation. Finally copiedLabel transfers all indices below
+8 times 2^d to the corresponding ordinaryNode, since d ≤ 6.
+
+### Quarter reads and the population bound
+
+For quarter index t ≥ 2 put e = t - 2 and c = 4o + e.
+The machine computes 4o + 2(e/2) + e%2, exactly c. Its two
+loads at 0x44000 + 64c and that address plus 32 are the row
+copy destinations at 2c and 2c+1. Both indices fit the copy
+because c < 4 owners and owners = 2^depth. Thus matching triples
+N at row two suffice for Snapshot.Operands whenever the right
+high limb is below two and projecting those two triples gives
+the site zeros. This uses ordered positions, so repeated labels
+need no special case.
+
+For the source population specialize measuredPopulation to
+sourceRows. The cache and hide are projections of the source.
+Use profile and cap fixed by the base and require agreement with
+the member on usable columns. Then MenuSource.supplied gives the
+supply field. Retain the away agreement hypothesis at the source
+projections. Use beforeSource on the two other base fields, and
+ranksOfBlocks on the trial blocks. There are no other changes
+to the two bounds or to the trial measure.
+
+### Machine interpretation of the installed deep recursion
+
+Use the canonical triple L(x) of a 129-bit label, splitting at
+bits 64 and 128. The top limb is less than two. Projecting L(x)
+returns x, and L of the projection of any triple with small top
+limb returns the triple. Both are division with remainder twice.
+For a HASH answer w and radix r in {131,135}, let d be bits
+128 through 191 reduced mod r. The three limbs of Unary.decode
+are w mod 2^64, bits 64 through 120 plus (d mod 128) times
+2^57, and d / 128. The middle OR is a sum because the lower
+part is below 2^57. This is exactly L of w mod 2^121 plus
+d times 2^121. At the seed reader use L of w mod 2^128.
+
+Take N j i = L(U(p,j,i,0)) for legal j and i, arbitrary outside.
+With header 231 + 256p, base i times 2^14 + j times 2^26 + 256
+and offset 256e the two machine words are exactly the header and
+Bottom.serial. Neither wraps since p is a position, i < 2049,
+j ≤ 45 and e < 36. The eight-limb packing calculation from
+address applies unchanged with Bottom.packet, using smallness
+for the right triple. By menuPair and menuUnary the pair and
+unary calls therefore read deepQuery at their exact operands.
+
+Fix S and h, using U S h. For e ≤ cap j with j < 45 or e ≤ 34
+with j = 45, ordinary closing from e and L(U(p,j,i,e)) gives
+N j i. Induct on e. In the successor case the next lower location
+has unary form by the strict cap inequality. Its degree cannot
+be 34 on row 45. Unfold U once, use the unary packet identity
+and the radix 131 formula, then the induction hypothesis.
+For rows below 45 the cap agrees with Forward.rowCap. At that
+degree the form is pair, the two successor locations being the
+wrapped children at degree zero. Apply the pair identity and
+radix 131, then ordinary closing. At row 45 degree 35 the form
+is seed. When the observed seed word is S at this location, the
+reader gives L(U(p,45,i,35)). Degree 34 is unary and the special
+radix 135 formula applies there. Finish by ordinary closing at 34.
+In particular the right high limb stays small all the way down.
+
+### Seed port at the actual offer
+
+Let a be the ordinary metadata output at the front of the
+retained search. At offsets 16 and 24 use, in reverse temporal
+order, SeedPort.frame, Ordinary.outside, Front.ring.extra,
+Paid.scan.carry.seed and StartupGuard.initial_inputs at key
+indices 2 and 3. These give precisely limbs 128 and 192 of sk.
+Together with zero they are L of floor(sk/2^128). Params and
+the same frame give word 4112 zero and word 4096 the retained
+tag. Retained.rowHeader gives its numeric value.
+
+The seed block at instructions 94 through 113 loads those two
+words, clears the third limb and adds 0x2300 to x4. The input
+words are header, this new tag, three zeros, then lo shifted left
+63, lo shifted right one OR mid shifted left 63, and mid shifted
+right one. Thus this is Unary.query for the key triple at degree
+35. Its address is deepQuery (seedCell sk l) by unaryAt. After
+the call, instructions 114 through 118 read the two low reply
+limbs and clear the third. Therefore seedClose applies with
+S = sampled sk h. The AllRows proof now yields both copied
+operands of every realized quarter, for the hash of that witness.
+This conclusion does not assume equality with a different hash.
+
+### Transfer to the trial and construction of MachineBlocks
+
+Every deep packet at widen (packed p) is permitted for leaf p.
+Use the canonical triples for its two arbitrary operands and the
+serial of its location. By deepAddress this is exactly the menu
+query, and Chain.allowed applies to the physical header. All such
+queries belong to the bank regardless of whether their form is
+active. For g and q with LocalReads D p g q, prove equality of
+U (sampled sk g) g l and U (sampled sk q) q l for every l at
+this position by induction on Installed.height. A seed uses
+the deep packet with the key operand and out uses zero. Every
+unary or pair dependency preserves the position and strictly
+decreases height. Thus the generated operands agree, and the
+hashes agree on the resulting query. This proves equality of
+physicalZeros without requiring agreement at another position.
+
+On the actual trial, seed_congr with readSeed and labels_eq
+with readDeep identify physicalZeros with the attached gate's
+siteZeros. For a successful physicalBlock unfold ofRetained.
+The empty branch contradicts success. The chosen retained
+snapshot gives operands at its witness hash by realOperands.
+Transfer those zeros as above, apply readRank to membership
+in the filtered live set and transport by AtRank.transfer.
+The offer implication is Block.success_of_offered. Therefore
+MachineBlocks needs only the cache equality to the projection
+of the physical blocks with their valid pointer requests, plus
+the ordinary bank inclusion. No equality between two selected
+witnesses, or between their scan prefixes, enters this argument.
+
+### Extract only at inactive places
+
+The stronger physical cache specialization above is useful for
+a fixed key. It should not be assumed for a presecret member.
+For instance a single member with two usable columns cannot
+equal both a cache with success false and a cache with success
+true at p. This is a type-level obstruction to inferring whole
+cache equality from supply. It asserts no such pair of actual
+executions. The population proof uses ranks only after unkept
+has given inactivity.
+
+For an inactive p use the record in Physical menu §3.4 and
+PlayerInputs2752. On the quarter cells with genuine site operands,
+Q.Presc holds. Indeed the two operands are the ordinary U labels
+by attachment, and the pnonce test is vacuous by fits_unique
+and inactivity. For any ring at the same packed position with
+row zero or degree less than seven, Q cannot decode by ring
+injectivity. M cannot decode either, since either kind would
+give an active place at that position. Thus the cell is in R by
+ring_block. Require the ordinary recorded predicate there, as
+specified by the inactive record. For both families use the
+same gateAt argument as upperRead, now at index zero or two.
+Gate disjointness excludes free deep cells and prescription
+excludes free gate cells. Keeps and placement give the ordinary
+word on the trial.
+
+Let L p Z h be the vector of ordered labels at all ranks using
+the ordinary ring answers and the tuple read with zeros Z.
+Each unary step and half join has this same position and is
+nonquarter. Induction on the trail and substitution at the join
+show L is unchanged by the trial, using the quarter equality
+for the initial tuple. Only this one place is compared.
+
+Select a retained snapshot and witness hash before choosing any
+column. Specifically take any realization with the same vector
+L, allowing both the witness key and hash to vary. Use the empty
+unsuccessful fallback if none exists. This is a function of the
+vector alone, with no dependence on the later trial key. An
+actual offer on an inactive trial is such a realization by
+snapshotOfOffer and the vector equality. Conversely for any
+retained realization, readRank and realOperands give every live
+fill's label at its own hash. Equality of vectors transfers the
+values at all ordered ranks, preserving duplicate multiplicities.
+Thus the member cache can use the retained list of live ranks,
+with a separate pointer choice. Its success and label fields
+alone are needed here. The selected pointer, visit requests,
+hide agreement and active-branch locality remain separate
+obligations. No uniqueness of successful witness is used.
+
+### Installing the vector before expansion
+
+For each member compute L from its seed function and the ordinary
+table. Give a request provider the lifted label lists lookup L,
+so all request indices are intrinsically members. Install success
+and labels from L, keeping the provider's chosen labels, unary
+and binary requests and their read functions. Extend the recorded
+predicate by precisely the ring queries at inactive positions
+whose row is zero or whose degree is below seven. This changes
+no active position by injectivity of widened packed positions.
+The menu edits do not affect seed or ordinary table. Therefore
+the vector recomputed on sourceRows is definitionally L, and
+RecordsLeaf follows by the new disjunct. Combine ranksOfVector
+with sourceBefore and inactivePopulation. The remaining SourceData
+concerns the base fields and away agreement, not the implication
+from issue to cache success or the injection of list positions.
