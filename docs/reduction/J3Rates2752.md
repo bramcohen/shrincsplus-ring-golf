@@ -235,3 +235,23 @@ a triple. Measure the cost of selecting the tariff as well as the
 arithmetic. A successful probe must check all decoded coordinates
 against a reference, including failure indicators. Do not substitute
 a sum or hash equality for fieldwise equality.
+
+## 6. Independent graph replay
+
+[J3RatesGraph2752.py](scripts/J3RatesGraph2752.py) reads the JN, JG and
+LN literals on main. It evaluates the packed graph from the basic sites,
+direct allowances and tariffs. It compares every rate field with the
+original Fold call. The two runs below matched all 90 sampled bands and
+all 241 bands of (0,21), respectively.
+
+```
+python3 -I -B docs/reduction/scripts/J3RatesGraph2752.py
+python3 -I -B docs/reduction/scripts/J3RatesGraph2752.py --pair 0 21
+```
+
+The `--all` option exercises all bands. Comparison covers each slot's
+eight (fee, maximum) pairs, all arrivals, both front components per
+flag and both guard values. The graph reuses the tariff inputs, basic
+fractions and exact fallback root. It recomputes the controller,
+transport, column reductions, ceilings, terminal charges and finish.
+The separate J3Rates2752.py checks the fee identity before the ceiling.
