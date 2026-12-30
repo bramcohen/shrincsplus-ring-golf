@@ -81,32 +81,42 @@ theorem scan_floor {sk : SecretKey} {m : Message} {fuel : Nat}
     (d : ScanAt (tailEntry sk m) tree h mark fs i j s)
     (ok : (evalWithAnswerFn h (Riscv.execute image fuel s)).exit = .success) :
     2838648 ≤ calls h (Riscv.execute image fuel s) := by
-  let z := tailEntry sk m
-  have q := LogCap.call d
-  obtain ⟨r,c,v,run,_,out⟩ := dispatch d
-  have path : Span h s v 1 :=
-    ((Span.steps h q.prep).trans (Span.hash h q.atHash)).trans (Span.steps h run)
-  obtain ⟨f,win,price⟩ := path.peel ok
-  have sub : calls h (Riscv.execute image f v) ≤ calls h (Riscv.execute image fuel s) :=
-    (Nat.le_add_left _ _).trans price
-  have more : i < (2^25) := lt_of_le_of_lt (Nat.le_add_right _ _) d.live.2
-  refine le_trans ?_ sub
-  rcases out with (again|closed)|⟨p,sel,pay⟩
-  · obtain ⟨gs,next⟩ := again
-    exact scan_floor next win
-  · exact (no_success win (rejectPath closed.2)).elim
-  · by_cases reach : Reaches v h (Cut (Ready z tree h mark) (i+1) (j+1))
-    · obtain ⟨w,arr,cut⟩ := reach
-      have seg : Span h v w 0 := Span.ofPath arr
-      obtain ⟨g,won,paid⟩ := seg.peel win
-      rw [Nat.zero_add] at paid
-      rcases cut with ⟨gs,next⟩ | closed
-      · exact (scan_floor next won).trans paid
-      · exact (no_success won (rejectPath closed.2)).elim
-    · obtain ⟨w,seg⟩ := paid_fill (z := tailEntry sk m) (sk,m) rfl d sel pay reach
-      exact seg.floor win
-termination_by (2^25) - i
-decreasing_by all_goals omega
+  suffices ∀ r i j fs s fuel, 2^25 ≤ i+r →
+      ScanAt (tailEntry sk m) tree h mark fs i j s →
+      (evalWithAnswerFn h (Riscv.execute image fuel s)).exit = .success →
+      2838648 ≤ calls h (Riscv.execute image fuel s) from
+    this (2^25) i j fs s fuel (Nat.le_add_left _ _) d ok
+  intro r
+  induction r with
+  | zero =>
+    intro i j fs s fuel le scan _
+    exact False.elim ((Nat.not_lt_of_ge le) (Nat.lt_of_le_of_lt (Nat.le_add_right _ _) scan.live.2))
+  | succ n ih =>
+    intro i j fs s fuel le d ok
+    have step : 2^25 ≤ i+1+n := by rw [Nat.add_right_comm]; exact le
+    let z := tailEntry sk m
+    have q := LogCap.call d
+    obtain ⟨r,c,v,run,_,out⟩ := dispatch d
+    have path : Span h s v 1 :=
+      ((Span.steps h q.prep).trans (Span.hash h q.atHash)).trans (Span.steps h run)
+    obtain ⟨f,win,price⟩ := path.peel ok
+    have sub : calls h (Riscv.execute image f v) ≤ calls h (Riscv.execute image fuel s) :=
+      (Nat.le_add_left _ _).trans price
+    refine le_trans ?_ sub
+    rcases out with (again|closed)|⟨p,sel,pay⟩
+    · obtain ⟨gs,next⟩ := again
+      exact ih _ _ _ _ _ step next win
+    · exact (no_success win (rejectPath closed.2)).elim
+    · by_cases reach : Reaches v h (Cut (Ready z tree h mark) (i+1) (j+1))
+      · obtain ⟨w,arr,cut⟩ := reach
+        have seg : Span h v w 0 := Span.ofPath arr
+        obtain ⟨g,won,paid⟩ := seg.peel win
+        rw [Nat.zero_add] at paid
+        rcases cut with ⟨gs,next⟩ | closed
+        · exact (ih _ _ _ _ _ step next won).trans paid
+        · exact (no_success won (rejectPath closed.2)).elim
+      · obtain ⟨w,seg⟩ := paid_fill (z := tailEntry sk m) (sk,m) rfl d sel pay reach
+        exact seg.floor win
 
 #print axioms no_success
 #print axioms advance

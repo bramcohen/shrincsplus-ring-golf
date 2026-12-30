@@ -23,34 +23,43 @@ theorem physicalFinish {H : Heap} {s : MachineState} {h : Hash} (p : Place) (at0
     (cs : Caller l I s) (shape : Shape l H none) (one : H.active = 1)
     (links : Links l H) :
     ∃ tag qs t, FinishRun l I h H s tag qs t := by
-  obtain ⟨n,charge,_⟩ := commonSeek (L := L₀) h (books_true l) at0 trivial shape one links
-  let start : Config := ⟨H,.seek,L₀⟩
-  let last := (succ l I h)^[n] start
-  let qs := trail l I h start n
-  have run : ∃ t k, SearchSpan l I h last.H qs L₀ last.L s t k :=
-    charge.realize (books_true l) trivial shape at0 cs
-  have cost : SearchCost l H last.H L₀ last.L := charge.cost
-  obtain ⟨t,k,r⟩ := run
-  by_cases active : last.H.active = 1
-  case neg =>
-    obtain ⟨v,done⟩ := r.fail cost active
-    exact ⟨none,qs,v,done⟩
-  have hit := r.hit active
-  obtain ⟨u,v,j,act⟩ := rootAction h hit r.caller.env r.caller.pos
-  have lk : Links l last.H := charge.links
-  have mine := (pairedTurn p lk hit hit act act (Side.refl l t)).2.1
-  cases mode : turn last.H v with
-  | done tag =>
-    rw [mode] at mine
-    exact ⟨tag,_,v,r.finish cost active act mine⟩
-  | more =>
-    rw [mode] at mine
-    have first := r.repeatAt cost hit act mine
-    obtain ⟨tag,rs,w,tail⟩ := physicalFinish (h := h) p first.seek first.caller
-      hit.shape active lk
-    exact ⟨tag,_,w,first.append tail⟩
-termination_by slots s
-decreasing_by exact first.smaller
+  suffices ∀ r H s, slots s ≤ r → AtSeek l I H s → Caller l I s →
+      Shape l H none → H.active = 1 → Links l H →
+      ∃ tag qs t, FinishRun l I h H s tag qs t from
+    this (slots s) H s le_rfl at0 cs shape one links
+  intro r
+  induction r with
+  | zero =>
+    intro H s le _ cs
+    exact False.elim ((Nat.not_lt_of_ge le) cs.pos)
+  | succ budget ih =>
+    intro H s le at0 cs shape one links
+    obtain ⟨n,charge,_⟩ := commonSeek (L := L₀) h (books_true l) at0 trivial shape one links
+    let start : Config := ⟨H,.seek,L₀⟩
+    let last := (succ l I h)^[n] start
+    let qs := trail l I h start n
+    have run : ∃ t k, SearchSpan l I h last.H qs L₀ last.L s t k :=
+      charge.realize (books_true l) trivial shape at0 cs
+    have cost : SearchCost l H last.H L₀ last.L := charge.cost
+    obtain ⟨t,k,r⟩ := run
+    by_cases active : last.H.active = 1
+    case neg =>
+      obtain ⟨v,done⟩ := r.fail cost active
+      exact ⟨none,qs,v,done⟩
+    have hit := r.hit active
+    obtain ⟨u,v,j,act⟩ := rootAction h hit r.caller.env r.caller.pos
+    have lk : Links l last.H := charge.links
+    have mine := (pairedTurn p lk hit hit act act (Side.refl l t)).2.1
+    cases mode : turn last.H v with
+    | done tag =>
+      rw [mode] at mine
+      exact ⟨tag,_,v,r.finish cost active act mine⟩
+    | more =>
+      rw [mode] at mine
+      have first := r.repeatAt cost hit act mine
+      have less : slots v ≤ budget := Nat.le_of_lt_succ (Nat.lt_of_lt_of_le first.smaller le)
+      obtain ⟨tag,rs,w,tail⟩ := ih _ _ less first.seek first.caller hit.shape active lk
+      exact ⟨tag,_,w,first.append tail⟩
 
 #print axioms physicalFinish
 end Alias29.U2752.LogHeap.Logical.Traverse
