@@ -27,7 +27,7 @@ theorem Stores.RingMeta.SameRows.move (rows : SameRows s t)
   rw [right _ (.inl low),l _ (.inl low)]
   exact rows i hi j hj
 
-theorem Stores.RingMeta.SameRows.selector (rows : SameRows s t) (q : Row) :
+theorem Stores.RingMeta.SameRows.selector (rows : SameRows s t) (q : Reveal.Opening.Row) :
     t.getByte q.slot = s.getByte q.slot := by
   cases q
   · exact rows 0 (by decide) 4 (by decide)
