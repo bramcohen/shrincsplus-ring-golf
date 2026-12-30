@@ -37,8 +37,15 @@ theorem StableWords.kept (f : StableWords s t) : Kept s t :=
 structure OwnerWalk (h : Hash) (p : Place) (s t u v : MachineState) (n : ℕ) : Prop where
   left : StableWords s u
   right : StableWords t v
-  physical : ∃ i, Prefix image h ownerStop s u i ∧ i ≤ n
+  physicalRun : ∃ i, good h ownerStop (.leaf p) s u i ∧ i ≤ n
   modelRun : ∃ j, good h ownerStop (.leaf p) t v j ∧ j ≤ n
+
+theorem OwnerWalk.physical (f : OwnerWalk h p s t u v n) :
+    ∃ i, Prefix image h ownerStop s u i ∧ i ≤ n := by
+  obtain ⟨i,path,le⟩ := f.physicalRun
+  exact ⟨i,path.1,le⟩
+
+#print axioms OwnerWalk.physical
 
 theorem OwnerWalk.ordinary {i j : ℕ} (h : Hash) (p : Place)
     (left : StableWords s u) (right : StableWords t v)
@@ -46,7 +53,8 @@ theorem OwnerWalk.ordinary {i j : ℕ} (h : Hash) (p : Place)
     (out : ¬ Direct.inside Issue.OwnerExit.windows u.pc) (same : v.pc = u.pc) :
     OwnerWalk h p s t u v n := by
   have dry := drySteps (Issue.OwnerExit.stopped h r (by rw [same]; exact out)) r
-  exact ⟨left,right,⟨i,Issue.OwnerExit.stopped h l out,li⟩,j,⟨dry.1,[],dry.2,by simp⟩,rj⟩
+  have first := drySteps (Issue.OwnerExit.stopped h l out) l
+  exact ⟨left,right,⟨i,⟨first.1,[],first.2,by simp⟩,li⟩,j,⟨dry.1,[],dry.2,by simp⟩,rj⟩
 
 theorem OwnerWalk.held (f : OwnerWalk h p s t u v n) (k : Held a b s t) :
     Held a b u v := k.quiet f.left.quiet f.right.quiet

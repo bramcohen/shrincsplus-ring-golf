@@ -89,7 +89,7 @@ theorem Front.firstAppend (front : Front x d w y u z a b) (held : Held a b s t)
     owner (fun _ hk => False.elim (by omega)) pass pass' (zero'.trans zero.symm)
   obtain ⟨i,j,X,Y,_⟩ := out.calls
   exact ⟨l,r,len,firstRank H M,⟨(tipPreserves cold.entry X).1,(tipPreserves entry Y).1,
-    ⟨len,one.1,le_rfl⟩,len,two,le_rfl⟩,⟨s,t,M,held,left,right,start,out,rfl⟩,firstPrice M len price⟩
+    ⟨len,one,le_rfl⟩,len,two,le_rfl⟩,⟨s,t,M,held,left,right,start,out,rfl⟩,firstPrice M len price⟩
 
 theorem Front.throughFirst (front : Front x d w y u z a b) (I : OwnerInv)
     (enter : ∀ s t n, FirstReturn x a b s t n → I s t n)
