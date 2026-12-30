@@ -2350,3 +2350,5 @@ length and equal entries by substitution in page at each d. Check
 whole-list equality by reduction as well. EndReducedGuard is the
 only direct caller outside the twelve inputs and can import the
 six fused modules without changing declaration names.
+
+Cuts 00 and 01 shrink from 340,687 to 2,757 bytes, preserving the reverse 10 check as well. The independent signed summation consumed 4,483 terms. All 21 reports pending including two isolated data and pages comparisons.
