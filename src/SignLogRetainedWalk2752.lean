@@ -63,9 +63,10 @@ structure WalkCopy (h : Hash) (r t d : MachineState) : Prop where
   source : ∀ j, 2 ≤ j → j < 824 → InList t j (Signer.SaveTop.source t j)
 
 theorem walkCopy {x : Paid} (launch : Launch x d w) :
-    ∃ r t, FirstSeek x.sk x.m x.h r ∧ WalkCopy x.h r t d := by
+    ∃ r t, FirstSeek x.sk x.m x.h r ∧
+      HT3Clear.TopStart x.h (x.sk.extractLsb' 128 128) r ∧ WalkCopy x.h r t d := by
   obtain ⟨old,_,_,_⟩ := x.returned.boot
-  obtain ⟨r,t,n,first,walk,cap,path,_⟩ := jointReturn x.sk x.m x.h
+  obtain ⟨r,t,n,first,top,walk,cap,path,_⟩ := jointReturnTop x.sk x.m x.h
   have pre := ((enter_quiet x.sk x.m).sound x.h).1.trans path
   have limit : 4416150000 ≤ CYCLE_LIMIT := by decide +kernel
   have hit : t.getReg .x10 ≠ 0 :=
@@ -82,7 +83,7 @@ theorem walkCopy {x : Paid} (launch : Launch x d w) :
   have saved := sameCopy frame.path base (launch.hit.saved x.scan.carry.path)
   have inv := walk.1.inventory installedBatchInsertion (initialInventory first.loaded)
   obtain ⟨left,right,tags⟩ := walk.children hit inv
-  exact ⟨r,t,first,walk,hit,saved,inv,tags,source_mem inv.records left right⟩
+  exact ⟨r,t,first,top,walk,hit,saved,inv,tags,source_mem inv.records left right⟩
 
 #print axioms sameCopy
 #print axioms WalkReturn.children
