@@ -134,7 +134,8 @@ variable {s t u v : MachineState} {b d j i n : ℕ}
 
 open Alias29.U2752.SignerLog.Scan.TargetStages (metadata_run)
 open Alias29.U2752.SignerLog.Scan (Seeded)
-open Stores.RingMeta (SameInputs)
+open Stores.RingMeta (SameInputs digitAt)
+open Alias29.U2752.SignerLog.Scan.TargetStages (RingFields)
 open LogCharge (ExtraFrame RowTrace rowsTraced blocks_price)
 attribute [local irreducible] price
 
@@ -144,21 +145,24 @@ open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (ownerStop)
 open Uniform2752.Digest (Place)
 theorem clearTraced (h : Hash) {p : Place} (pos : (s.getMem 4320).toNat = Packets.pos p) {entry : MachineState} (l : Entry d s) (r : Entry d t)
     (lo : 4 ≤ d) (hi : d ≤ 6) (eq : SameInputs s t) (guard : t.getByte 5166 = s.getByte 5166)
-    (seed : Seeded entry s) (other : Seeded entry t) (legal : Legal d s) :
-    ∃ u v, Cleared h d s t u v ∧ ExtraFrame s u ∧ ExtraFrame t v ∧ RowTrace h p d t v := by
+    (seed : Seeded entry s) (other : Seeded entry t) (legal : Legal d s)
+    (digit : (s.getByte (digitAt 45)).toNat ≤ 13) :
+    ∃ u v, Cleared h d s t u v ∧ ExtraFrame s u ∧ ExtraFrame t v ∧ (∀ k, RingFields k u) ∧ RowTrace h p d t v := by
   obtain ⟨a,i,first⟩ := metadata_run l.pc h
   obtain ⟨b,j,second⟩ := metadata_run r.pc h
   have start := LogCharge.initial first.data l.state l.height lo hi
   have next := LogCharge.initial second.data r.state r.height lo hi
   have common := Common.start eq guard seed other first.data second.data
-  obtain ⟨x,y,rows,left,right⟩ := descendStamped h 44 (by decide) start next first.data.entry second.data.entry
+  obtain ⟨x,y,rows,left,right,bounds⟩ := descendStamped h 44 (by decide) start next first.data.entry second.data.entry
     common (fun ne => (ne rfl).elim)
   have pos2 : (t.getMem 4320).toNat = Packets.pos p := by rw [eq.packedPos,pos]
   rw [blocks_price first.data l.caps 44 le_rfl] at left right
   obtain ⟨u,lu,cu,ou,extra,_⟩ := rowsTraced h lo hi first (installedHeader first.data pos) left rows.pc rows.l rows.frame
   obtain ⟨v,rv,cv,ov,otherFrame,trace⟩ := rowsTraced h lo hi second (installedHeader second.data pos2) right rows.other rows.r rows.frame'
   have ok := coverage legal hi l.caps first.data
-  exact ⟨u,v,⟨lu,rv,cu,cv,x,y,rows.copied ok ou ov⟩,extra,otherFrame,trace⟩
+  have copied := (bounds ⟨ok,lastDigit digit first.data,fun ne => (ne rfl).elim⟩).copy
+  exact ⟨u,v,⟨lu,rv,cu,cv,x,y,rows.copied ok ou ov⟩,extra,otherFrame,
+    fun k => copied.fields k ou.field ou.sibling,trace⟩
 
 #print axioms clearTraced
 end Alias29.U2752.Signer.Scan.RingRows.Twin

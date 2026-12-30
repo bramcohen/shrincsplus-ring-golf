@@ -40,10 +40,11 @@ structure ChosenOffer (x : Paid) (s t : MachineState) : Prop where
 
 theorem Front.typed {x : Paid} {d w u s a b l r t v : MachineState} {y : ℕ}
     (f : Front x d w y u s a b) (launch : Launch x d w) (init : nextBank .ht0 x.v)
-    (ring : RingFields (profile x.p) a) (left : OwnerInputs a l) (right : OwnerInputs b r)
+    (left : OwnerInputs a l) (right : OwnerInputs b r)
     (lh : highFrame a l) (rh : highFrame b r)
     (first : ChosenOffer x l t) (second : ChosenOffer x r v) :
     Typed t ∧ Typed v := by
+  have ring := f.ringFields (profile x.p)
   obtain ⟨physical,model⟩ := f.choicePair init lh rh
   have bounds := f.sources launch ring left (first.bounds.opening physical)
   exact ⟨((f.saved launch).menu left).typed (hash := x.h) (f.header left) first.done
