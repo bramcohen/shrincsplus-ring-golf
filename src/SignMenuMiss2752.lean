@@ -3,6 +3,7 @@ import Alias29StartBase
 import SignImage2752
 import WordMem
 import MenuChainSpec2752
+import SignMenuCode2752
 
 /-! The half-record miss arm of menu() in generators/sign_image_2752.py.
 The two quarter checks differ at the load, quarter number and link
@@ -13,6 +14,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.WordMem
 set_option autoImplicit false
+variable {im : Image} [MenuCode im]
 set_option maxRecDepth 8500
 set_option maxHeartbeats 800000
 
@@ -35,15 +37,15 @@ def code : List (BitVec 32) :=
    0x01820233,0x10020213,0x00000c13,0x0dc000ef]
 
 set_option maxRecDepth 20000 in
-theorem code_at : CodeAt image 0x6e30 code :=
-  CodeAt.of_take (by decide) (by decide) (by decide) rfl
+theorem code_at : CodeAt im 0x6e30 code :=
+  MenuCode.piece 34 _ _ (by decide) (by decide) (by decide)
 
 def w (x : Nat) := BitVec.ofNat 64 x
 def pc (p : Nat) := 0x6e30#64 + w (4*p)
 def part (p len : Nat) := (code.drop p).take len
 
-theorem here (p len : Nat) (fits : p+len ≤ 72) : CodeAt image (pc p) (part p len) :=
-  CodeAt.sub code_at p len fits
+theorem here (p len : Nat) (fits : p+len ≤ 72) : CodeAt im (pc p) (part p len) :=
+  CodeAt.sub (code_at (im := im)) p len fits
 
 shrincs_block init := symRun {} (part 0 9) (pc 0) 9
 shrincs_block index0 := symRun {} (part 10 8) (pc 10) 8
@@ -211,9 +213,9 @@ theorem FrameAt.nonce_eq (f : FrameAt o i s t) (ho : o < 64) (hk : k < 25) (hj :
     nonce t k j = nonce s k j := f.frame.nonce_eq ho hk hj
 
 theorem prepare (hp : s.pc = pc 0) (r : Input o i k s) (key : s.getReg .x8 = w k) :
-    ∃ t, Steps image s 9 9 t ∧ t.pc = pc 9 ∧ Live o i k (header s) t ∧
+    ∃ t, Steps im s 9 9 t ∧ t.pc = pc 9 ∧ Live o i k (header s) t ∧
       RegsPreserved (.x8 :: scratch) s t ∧ FrameAt o i s t := by
-  have a := symRun_sound init (here 0 9 (by decide)) s hp (by
+  have a := symRun_sound init (here (im := im) 0 9 (by decide)) s hp (by
     simp only [Result.obligs,init.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,r.state,r.src]
     decide)
   let t := init.res.toState s
@@ -235,13 +237,13 @@ theorem prepare (hp : s.pc = pc 0) (r : Input o i k s) (key : s.getReg .x8 = w k
       if_neg (by rintro rfl; exact absurd small (by decide))]
 
 theorem load (hp : s.pc = pc (9+26*j)) (r : Live o i k hdr s) (hj : j < 2) :
-    ∃ t, Steps image s 1 1 t ∧ t.pc = pc (10+26*j) ∧ t.getReg .x24 = w (nonce s k j) ∧
+    ∃ t, Steps im s 1 1 t ∧ t.pc = pc (10+26*j) ∧ t.getReg .x24 = w (nonce s k j) ∧
       Hold o i s t ∧ t.mem = s.mem := by
   have ok : accessValid (s.getReg .x8 + w j) 1 = true := by
     have hk := r.hk
     rw [r.ix]
     apply accessValid_of_nat <;> simp only [table,w,BitVec.toNat_add,BitVec.toNat_ofNat,MEMORY_BYTES] <;> omega
-  have a : Steps image s 1 1 ((s.setReg .x24
+  have a : Steps im s 1 1 ((s.setReg .x24
       ((s.getByte (s.getReg .x8+w j)).zeroExtend 64)).setPC (s.pc+4#64)) := by
     obtain rfl|rfl : j=0 ∨ j=1 := by omega
     · exact Steps.of_lbu (off:=0) (((here 9 1 (by decide)).fetch s hp).trans rfl) ok
@@ -279,13 +281,13 @@ theorem changed {x : Word} (c : Cell o i x) {f : Word → Word}
 theorem index (hp : s.pc = pc (10+26*j)) (r : Live o i k hdr s) (hj : j < 2)
     (key : s.getReg .x24 = w n) :
     let t := (update j).toState s
-    Steps image s 8 11 t ∧ t.pc = pc (18+26*j) ∧ t.getReg .x4 = w (2*i+j) ∧
+    Steps im s 8 11 t ∧ t.pc = pc (18+26*j) ∧ t.getReg .x4 = w (2*i+j) ∧
     t.getReg .x22 = quarter o i j n ∧ t.getReg .x24 = w n ∧ Hold o i s t ∧
     t.getMem (links o i k) = replaceWord32 (s.getMem (links o i k)) j
       ((quarter o i j n).truncate 32) := by
   intro t
   have c := half_cell r.ho r.hi r.hk
-  have st : Steps image s 8 11 t := by
+  have st : Steps im s 8 11 t := by
     obtain rfl | rfl : j=0 ∨ j=1 := by omega
     · exact symRun_sound index0 (here 10 8 (by decide)) s hp (by
         simp only [Result.obligs,index0.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,r.ptr,c.aligned,
@@ -336,18 +338,26 @@ theorem index (hp : s.pc = pc (10+26*j)) (r : Live o i k hdr s) (hj : j < 2)
 
 variable {q : Hash}
 
-def Chains (q : Hash) := ∀ {s hdr base d n dst}, MenuChain.Ready s hdr base d n dst →
-  ∃ t pair, PaidSign.Piece image q (Eq t) s 8 ∧ MenuChain.Done s t hdr dst pair
+def Chains (im : Image) (q : Hash) := ∀ {s hdr base d n dst}, MenuChain.Ready s hdr base d n dst →
+  ∃ t pair, PaidSign.Piece im q (Eq t) s 8 ∧ MenuChain.Done s t hdr dst pair
 
-def Path (q : Hash) (s t : MachineState) (b : Nat) := PaidSign.Piece image q (Eq t) s b
+def PathOn (im : Image) (q : Hash) (s t : MachineState) (b : Nat) := PaidSign.Piece im q (Eq t) s b
 
-theorem Path.steps {a b : Nat} (p : Steps image s a b t) : Path q s t 0 :=
+abbrev Path (q : Hash) (s t : MachineState) (b : Nat) := PathOn image q s t b
+
+theorem PathOn.steps {a b : Nat} (p : Steps im s a b t) : PathOn im q s t 0 :=
   ⟨_,.steps p (.next rfl)⟩
 
-theorem Path.trans {a b : Nat} (p : Path q s t a) (g : Path q t u b) : Path q s u (a+b) := by
+theorem PathOn.trans {a b : Nat} (p : PathOn im q s t a) (g : PathOn im q t u b) :
+    PathOn im q s u (a+b) := by
   refine PaidSign.Piece.bind p ?_
   rintro _ rfl
   exact g
+
+theorem Path.steps {a b : Nat} (p : Steps image s a b t) : Path q s t 0 := PathOn.steps p
+
+theorem Path.trans {a b : Nat} (p : Path q s t a) (g : Path q t u b) : Path q s u (a+b) :=
+  PathOn.trans p g
 
 theorem Cell.span (c : Cell o i x) : MenuChain.Span x 64 ∧ 0x2060 ≤ x.toNat := by
   obtain ⟨ho,al,lo,hi,_⟩ := c
@@ -387,12 +397,12 @@ theorem Quarter.cell (x : Quarter o i k j n hdr s) : Cell o i (quarter o i j n) 
   quarter_cell x.ho x.hi x.hj x.hn
 
 private theorem probe (r : Quarter o i k j n hdr s) (hp : s.pc = pc (18+26*j)) :
-    ∃ t, Steps image s 2 2 t ∧
+    ∃ t, Steps im s 2 2 t ∧
       t.pc = (if s.getMem (quarter o i j n + 56) = 0 then pc (20+26*j) else pc (35+26*j)) ∧
       Quarter o i k j n hdr t ∧ Hold o i s t ∧ t.mem = s.mem := by
   let t := (test j).toState s
   have hj := r.hj
-  have a : Steps image s 2 2 t := by
+  have a : Steps im s 2 2 t := by
     obtain rfl | rfl : j=0 ∨ j=1 := by omega
     · exact symRun_sound check0 (here 18 2 (by decide)) s hp (by
         change accessValid (s.getReg .x22 + 56#64) 8 = true
@@ -418,12 +428,12 @@ private theorem probe (r : Quarter o i k j n hdr s) (hp : s.pc = pc (18+26*j)) :
     all_goals first | exact r.pos | exact r.dstQ | exact r.key | rfl
 
 private theorem save (r : Quarter o i k j n hdr s) (hp : s.pc = pc (20+26*j)) :
-    ∃ t, Steps image s 1 1 t ∧ t.pc = pc (21+26*j) ∧ Quarter o i k j n hdr t ∧
+    ∃ t, Steps im s 1 1 t ∧ t.pc = pc (21+26*j) ∧ Quarter o i k j n hdr t ∧
       Hold o i s t ∧ t.getMem (links o i k) = s.getMem (links o i k) ∧
       extractWord32 (t.getMem (quarter o i j n + w 48)) 0 = (w n).truncate 32 := by
   let t := (mark j).toState s
   have hj := r.hj
-  have a : Steps image s 1 1 t := by
+  have a : Steps im s 1 1 t := by
     obtain rfl | rfl : j=0 ∨ j=1 := by omega
     · exact symRun_sound mark0 (here 20 1 (by decide)) s hp (by
         simp only [Result.obligs,mark0.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,r.dstQ,
@@ -477,11 +487,11 @@ theorem degreeLoad (r : s.getReg .x2 = 0x18d0) (j : Nat) :
 
 private theorem start (r : Quarter o i k j n hdr s) (hp : s.pc = pc (21+26*j))
     (hd : degree s 1 ≤ 7) :
-    ∃ t, Steps image s 14 14 t ∧ MenuChain.Ready t hdr (serial o i j) (degree s 1) n
+    ∃ t, Steps im s 14 14 t ∧ MenuChain.Ready t hdr (serial o i j) (degree s 1) n
       (quarter o i j n) ∧ t.getReg .x1 = pc (35+26*j) ∧ Hold o i s t ∧ t.mem = s.mem := by
   let t := (launch j).toState s
   have hj := r.hj
-  have a : Steps image s 14 14 t := by
+  have a : Steps im s 14 14 t := by
     obtain rfl | rfl : j=0 ∨ j=1 := by omega
     · exact symRun_sound launch0 (here 21 14 (by decide)) s hp (by
         simp only [Result.obligs,launch0.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,r.state]
@@ -543,20 +553,20 @@ private theorem start (r : Quarter o i k j n hdr s) (hp : s.pc = pc (21+26*j))
   · obtain rfl | rfl : j=0 ∨ j=1 := by omega
     all_goals rfl
 
-private theorem resolve (chains : Chains q) (r : Quarter o i k j n hdr s)
+private theorem resolve (chains : Chains im q) (r : Quarter o i k j n hdr s)
     (hp : s.pc = pc (18+26*j)) (hd : degree s 1 ≤ 7) :
-    ∃ t b, (b = 0 ∨ b = 8) ∧ Path q s t b ∧ t.pc = pc (35+26*j) ∧ Hold o i s t ∧
+    ∃ t b, (b = 0 ∨ b = 8) ∧ PathOn im q s t b ∧ t.pc = pc (35+26*j) ∧ Hold o i s t ∧
       t.getMem (links o i k) = s.getMem (links o i k) ∧
       t.getMem (quarter o i j n + 56) ≠ 0 := by
-  obtain ⟨a,ea,pa,ra,ha,ma⟩ := probe r hp
+  obtain ⟨a,ea,pa,ra,ha,ma⟩ := probe (im := im) r hp
   split at pa
   next miss =>
-    obtain ⟨b,eb,pb,rb,hb,mb,_⟩ := save ra pa
+    obtain ⟨b,eb,pb,rb,hb,mb,_⟩ := save (im := im) ra pa
     have db : degree b 1 ≤ 7 := by rw [(ha.trans hb).mem.degree_eq]; exact hd
-    obtain ⟨c,ec,ready,ret,hc,mc⟩ := start rb pb db
+    obtain ⟨c,ec,ready,ret,hc,mc⟩ := start (im := im) rb pb db
     obtain ⟨t,pair,seg,out⟩ := chains ready
     have h := after_call r.cell ready.ports out
-    refine ⟨t,8,.inr rfl,(Path.steps ((ea.trans eb).trans ec)).trans seg,out.pc.trans ret,
+    refine ⟨t,8,.inr rfl,(PathOn.steps ((ea.trans eb).trans ec)).trans seg,out.pc.trans ret,
       ((ha.trans hb).trans hc).trans h,?_,?_⟩
     · have apart : (quarter o i j n).toNat+64 ≤ (links o i k).toNat :=
         separate r.ho r.hi r.hk r.hj r.hn
@@ -573,21 +583,21 @@ private theorem resolve (chains : Chains q) (r : Quarter o i k j n hdr s)
     · rw [MachineState.getMem,ma]; rfl
     · rw [MachineState.getMem,ma]; exact hit
 
-theorem quarterCall (chains : Chains q) (r : Live o i k hdr s)
+theorem quarterCall (chains : Chains im q) (r : Live o i k hdr s)
     (hp : s.pc = pc (9+26*j)) (hj : j < 2) (key : nonce s k j = n) (hn : n < 5)
     (hd : degree s 1 ≤ 7) :
-    ∃ t b, (b = 0 ∨ b = 8) ∧ Path q s t b ∧ t.pc = pc (35+26*j) ∧ Hold o i s t ∧
+    ∃ t b, (b = 0 ∨ b = 8) ∧ PathOn im q s t b ∧ t.pc = pc (35+26*j) ∧ Hold o i s t ∧
       t.getMem (links o i k) = replaceWord32 (s.getMem (links o i k)) j
         ((quarter o i j n).truncate 32) ∧ t.getMem (quarter o i j n + 56) ≠ 0 := by
-  obtain ⟨a,ea,pa,key',ha,ma⟩ := load hp r hj
+  obtain ⟨a,ea,pa,key',ha,ma⟩ := load (im := im) hp r hj
   rw [key] at key'
-  obtain ⟨eb,pb,pos,dst,key'',hb,mb⟩ := index pa (r.keep ha) hj key'
+  obtain ⟨eb,pb,pos,dst,key'',hb,mb⟩ := index (im := im) pa (r.keep ha) hj key'
   have g := ha.trans hb
   have qtr : Quarter o i k j n hdr ((update j).toState a) :=
     ⟨r.keep g,pos,dst,key'',hj,hn⟩
   obtain ⟨t,b,c,seg,pt,ht,out,flag⟩ := resolve chains qtr pb (by rw [g.mem.degree_eq]; exact hd)
   refine ⟨_,b,c,?_,pt,g.trans ht,out.trans (mb.trans ?_),flag⟩
-  · simpa only [Nat.zero_add] using (Path.steps (ea.trans eb)).trans seg
+  · simpa only [Nat.zero_add] using (PathOn.steps (ea.trans eb)).trans seg
   · rw [MachineState.getMem,ma]; rfl
 
 #print axioms quarterCall
@@ -606,12 +616,12 @@ theorem Cell.load32 (c : Cell o i x) : (x.truncate 32).zeroExtend 64 = x := by
   simp only [BitVec.toNat_setWidth]
   omega
 
-theorem halfCall (chains : Chains q) (r : Live o i k hdr s) (hp : s.pc = pc 61)
+theorem halfCall (chains : Chains im q) (r : Live o i k hdr s) (hp : s.pc = pc 61)
     (hd : degree s 0 ≤ 7) (cx : Cell o i x) (cy : Cell o i y) (p : Points o i k s x y) :
-    ∃ t, Path q s t 8 ∧ t.pc = 0x6f50 ∧ Hold o i s t ∧ Points o i k t x y ∧
+    ∃ t, PathOn im q s t 8 ∧ t.pc = 0x6f50 ∧ Hold o i s t ∧ Points o i k t x y ∧
       t.getMem (half o i k + 56) = 131 := by
   have c := half_cell r.ho r.hi r.hk
-  have a := symRun_sound join (here 61 11 (by decide)) s hp (by
+  have a := symRun_sound join (here (im := im) 61 11 (by decide)) s hp (by
     simp only [Result.obligs,join.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,r.state,r.ptr,c.aligned,
       true_and]
     repeat' first | apply And.intro | exact c.valid _ _ (by decide) (by decide) (by decide) | decide)
@@ -639,7 +649,7 @@ theorem halfCall (chains : Chains q) (r : Live o i k hdr s) (hp : s.pc = pc 61)
       omega
   obtain ⟨t,pair,b,out⟩ := chains ready
   have f := after_call c ready.ports out
-  refine ⟨_,(Path.steps a).trans b,out.pc,hold.trans f,?_,out.flag⟩
+  refine ⟨_,(PathOn.steps a).trans b,out.pc,hold.trans f,?_,out.flag⟩
   have l : t.getMem (links o i k) = s.getMem (links o i k) := out.links
   rw [Points,l]
   exact p
@@ -657,11 +667,11 @@ structure Filled (o i k : Nat) (s t : MachineState) : Prop where
   links : Points o i k t (left s o i k) (right s o i k)
   flag : t.getMem (half o i k + 56) = 131
 
-theorem fill (chains : Chains q) (r : Input o i k s) (hp : s.pc = 0x6e30)
+theorem fill (chains : Chains im q) (r : Input o i k s) (hp : s.pc = 0x6e30)
     (key : s.getReg .x8 = w k)
     (hn : ∀ j < 2, nonce s k j < 5) (hd : ∀ j < 2, degree s j ≤ 7) :
-    ∃ t b, (b = 8 ∨ b = 16 ∨ b = 24) ∧ Path q s t b ∧ Filled o i k s t := by
-  obtain ⟨a,ea,pa,ra,ga,ma⟩ := prepare hp r key
+    ∃ t b, (b = 8 ∨ b = 16 ∨ b = 24) ∧ PathOn im q s t b ∧ Filled o i k s t := by
+  obtain ⟨a,ea,pa,ra,ga,ma⟩ := prepare (im := im) hp r key
   obtain ⟨b,l,bl,eb,pb,hb,mb,_⟩ := quarterCall chains ra pa (j:=0) (by decide)
     (ma.nonce_eq r.ho r.hk (by decide)) (hn _ (by decide))
     (by rw [ma.degree_eq];exact hd _ (by decide))
@@ -680,18 +690,18 @@ theorem fill (chains : Chains q) (r : Input o i k s) (hp : s.pc = 0x6e30)
     (quarter_cell r.ho r.hi (show 0<2 by decide) (hn _ (by decide)))
     (quarter_cell r.ho r.hi (show 1<2 by decide) (hn _ (by decide))) p
   have both := h.trans ht
-  refine ⟨_,_,?_,(((Path.steps ea).trans eb).trans ec).trans et,
+  refine ⟨_,_,?_,(((PathOn.steps ea).trans eb).trans ec).trans et,
     pt,?_,(ma.trans both.mem).frame,ma.trans both.mem,both.head.trans ra.head,both.pad.trans ra.pad,links,flag⟩
   · omega
   · intro a ha
     exact (both.reg a (fun h => ha (List.mem_cons_of_mem _ h))).trans (ga a ha)
 
-theorem piece (chains : Chains q) (r : Input o i k s) (hp : s.pc = 0x6e30)
+theorem piece (chains : Chains im q) (r : Input o i k s) (hp : s.pc = 0x6e30)
     (key : s.getReg .x8 = w k)
     (hn : ∀ j < 2, nonce s k j < 5) (hd : ∀ j < 2, degree s j ≤ 7) :
-    PaidSign.Piece image q (Filled o i k s) s 24 := by
+    PaidSign.Piece im q (Filled o i k s) s 24 := by
   obtain ⟨t,b,h,path,out⟩ := fill chains r hp key hn hd
-  have run : PaidSign.Piece image q (Filled o i k s) s (b+0) := by
+  have run : PaidSign.Piece im q (Filled o i k s) s (b+0) := by
     refine PaidSign.Piece.bind path ?_
     rintro _ rfl
     exact ⟨0,.next out⟩

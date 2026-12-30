@@ -1,4 +1,5 @@
 import MenuChainSpec2752
+import SignMenuCode2752
 
 /-! Executable owner-menu chain from 0x7028 through the return at 0x7160. -/
 
@@ -8,6 +9,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open ShrincsGolfCandidate.S2795.Scheme ShrincsGolfCandidate.S2795.Wire
 set_option autoImplicit false
+variable {im : Image} [MenuCode im]
 set_option maxRecDepth 10000
 set_option maxHeartbeats 800000
 
@@ -27,8 +29,8 @@ def code : List (BitVec 32) :=
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 2000000 in
-theorem code_at : CodeAt image 28712 code :=
-  CodeAt.of_take (by decide) (by decide) (by decide) rfl
+theorem code_at : CodeAt im 28712 code :=
+  MenuCode.piece 160 _ _ (by decide) (by decide) (by decide)
 
 def part (k n : Nat) := (code.drop k).take n
 

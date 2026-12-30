@@ -1,6 +1,7 @@
 import SignMenuCachedLinks
 import EvaluatedHashStep
 import IssuedPaths
+import SignMenuCode2752
 
 /-! Reload the two saved pointers and send the ordered pair of
 cached endpoints to HASH. -/
@@ -10,6 +11,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Issued
 set_option autoImplicit false
+variable {im : Image} [MenuCode im]
 set_option maxRecDepth 22000
 section
 set_option maxHeartbeats 1800000
@@ -20,8 +22,8 @@ def rootCode : List (BitVec 32) :=
    0x0083b883, 0x0103b903, 0x02879793, 0x02991913, 0x0127e333, 0x50036313,
    0x00653023, 0x00d53823, 0x00e53c23, 0x03053023, 0x03153423, 0x00000073]
 
-theorem root_at : CodeAt image 0x6f60 rootCode :=
-  CodeAt.of_take (by decide) (by decide) (by decide) rfl
+theorem root_at : CodeAt im 0x6f60 rootCode :=
+  MenuCode.piece 110 _ _ (by decide) (by decide) (by decide)
 
 shrincs_block header := symRun {} (rootCode.take 6) 0x6f60#64 6
 shrincs_block packet := symRun {} (rootCode.drop 8) 0x6f80#64 16
@@ -55,11 +57,11 @@ theorem Frame.read {p : Word} (f : Frame s t) (a : Half p) (k : Word) (small : k
   rw [a.add _ small]; omega
 
 private theorem begin_root (pc : s.pc = 0x6f60) (c : Ready g s) :
-    ∃ t, Steps image s 6 6 t ∧ t.pc = 0x6f78 ∧ Ready g t ∧ Frame s t ∧
+    ∃ t, Steps im s 6 6 t ∧ t.pc = 0x6f78 ∧ Ready g t ∧ Frame s t ∧
       t.getMem 0x2008 = s.getMem 4320 ||| (g.owner <<< (48 : Nat)) ∧
       t.getMem 0x2030 = 0 ∧ t.getMem 0x2038 = 0 ∧
       WalkRegs s t := by
-  have code : CodeAt image 0x6f60 (rootCode.take 6) := CodeAt.sub root_at 0 6 (by decide)
+  have code : CodeAt im 0x6f60 (rootCode.take 6) := CodeAt.sub (root_at (im := im)) 0 6 (by decide)
   have ok : header.res.obligs s := by
     simp only [Result.obligs,header.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,c.state,c.src]
     decide
@@ -75,7 +77,7 @@ private theorem begin_root (pc : s.pc = 0x6f60) (c : Ready g s) :
     rfl
 
 private theorem read_links (pc : s.pc = 0x6f78) (v : Valid g) (c : Ready g s) :
-    ∃ t, Steps image s 2 2 t ∧ t.pc = 0x6f80 ∧ Ready g t ∧ t.mem = s.mem ∧
+    ∃ t, Steps im s 2 2 t ∧ t.pc = 0x6f80 ∧ Ready g t ∧ t.mem = s.mem ∧
       t.getReg .x6 = (s.getWord32 (g.link 0)).zeroExtend 64 ∧
       t.getReg .x7 = (s.getWord32 (g.link 1)).zeroExtend 64 ∧
       WalkRegs s t := by
@@ -88,10 +90,10 @@ private theorem read_links (pc : s.pc = 0x6f78) (v : Valid g) (c : Ready g s) :
     · unfold MEMORY_BYTES; omega
     · omega
   let u := (s.setReg .x6 ((s.getWord32 (s.getReg .x20 + 16)).zeroExtend 64)).setPC 0x6f7c
-  have op : fetch image s = some (.base (.LWU .x6 .x20 16)) :=
-    (CodeAt.fetch_at root_at 6 _ rfl s pc).trans rfl
-  have op' : fetch image u = some (.base (.LWU .x7 .x20 20)) :=
-    (CodeAt.fetch_at root_at 7 _ rfl u rfl).trans rfl
+  have op : fetch im s = some (.base (.LWU .x6 .x20 16)) :=
+    (CodeAt.fetch_at (root_at (im := im)) 6 _ rfl s pc).trans rfl
+  have op' : fetch im u = some (.base (.LWU .x7 .x20 20)) :=
+    (CodeAt.fetch_at (root_at (im := im)) 7 _ rfl u rfl).trans rfl
   let t := (u.setReg .x7 ((s.getWord32 (s.getReg .x20 + 20)).zeroExtend 64)).setPC 0x6f80
   have q : ordinaryStep s (.base (.LWU .x6 .x20 16)) = some u := by
     rw [classify_sound (m := .load .wu .x6 .x20 16) rfl,Micro.exec,LoadKind.width,
@@ -121,10 +123,10 @@ structure Packet (s t : MachineState) (l r : Word) : Prop where
 
 private theorem pack (pc : s.pc = 0x6f80) (c : Ready g s) {l r : Word}
     (left : s.getReg .x6 = l) (right : s.getReg .x7 = r) (hl : Half l) (hr : Half r) :
-    ∃ t, Steps image s 15 15 t ∧ fetch image t = some (.base .ECALL) ∧
+    ∃ t, Steps im s 15 15 t ∧ fetch im t = some (.base .ECALL) ∧
       t.pc = 0x6fbc ∧ Ready g t ∧ Packet s t l r ∧
       WalkRegs s t := by
-  have code : CodeAt image 0x6f80 (rootCode.drop 8) := CodeAt.sub root_at 8 16 (by decide)
+  have code : CodeAt im 0x6f80 (rootCode.drop 8) := CodeAt.sub (root_at (im := im)) 8 16 (by decide)
   have ok : packet.res.obligs s := by
     simp only [Result.obligs,packet.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,left,right,c.src]
     repeat' first | constructor | decide | exact hl.valid _ (by decide) (by decide)
@@ -164,15 +166,15 @@ theorem root_packet_walk (pc : s.pc = 0x6f60) (v : Valid g) (c : Ready g s) {l r
     (hl : Half l) (hr : Half r)
     (left : s.getWord32 (g.link 0) = l.truncate 32)
     (right : s.getWord32 (g.link 1) = r.truncate 32) :
-    ∃ t, Steps image s 23 23 t ∧ QueryAt image (query s g l r) t ∧
+    ∃ t, Steps im s 23 23 t ∧ QueryAt im (query s g l r) t ∧
       t.pc = 0x6fbc ∧ Ready g t ∧ Frame s t ∧
       WalkRegs s t := by
-  obtain ⟨a,run,p,d,f,pos,zero₁,zero₂,ra⟩ := begin_root pc c
-  obtain ⟨b,q,j,e,m,x,y,rb⟩ := read_links p v d
+  obtain ⟨a,run,p,d,f,pos,zero₁,zero₂,ra⟩ := begin_root (im := im) pc c
+  obtain ⟨b,q,j,e,m,x,y,rb⟩ := read_links (im := im) p v d
   have same : Frame s b := fun z hz => (congrFun m z).trans (f z hz)
   rw [f.link v (by decide),left,hl.full] at x
   rw [f.link v (by decide),right,hr.full] at y
-  obtain ⟨t,w,op,k,h,z,rt⟩ := pack j e x y hl hr
+  obtain ⟨t,w,op,k,h,z,rt⟩ := pack (im := im) j e x y hl hr
   refine ⟨t,(run.trans q).trans w,⟨op,h.mode,?_,?_⟩,k,h,?_,rt.trans (rb.trans ra)⟩
   · exact hashArgumentsValid_of t 0x2000 0x2040 1 h.src h.len h.dst
       (by decide) (by decide) (by decide) (by decide) (by decide)
@@ -199,10 +201,10 @@ theorem root_packet (pc : s.pc = 0x6f60) (v : Valid g) (c : Ready g s) {l r : Wo
     (hl : Half l) (hr : Half r)
     (left : s.getWord32 (g.link 0) = l.truncate 32)
     (right : s.getWord32 (g.link 1) = r.truncate 32) :
-    ∃ t, Steps image s 23 23 t ∧ QueryAt image (query s g l r) t ∧
+    ∃ t, Steps im s 23 23 t ∧ QueryAt im (query s g l r) t ∧
       t.pc = 0x6fbc ∧ Ready g t ∧ Frame s t ∧
       t.getReg .x26 = s.getReg .x26 := by
-  obtain ⟨t,run,query,pc,ready,frame,x⟩ := root_packet_walk pc v c hl hr left right
+  obtain ⟨t,run,query,pc,ready,frame,x⟩ := root_packet_walk (im := im) pc v c hl hr left right
   exact ⟨t,run,query,pc,ready,frame,x.x26⟩
 
 #print axioms root_packet
@@ -221,8 +223,8 @@ def replyCode : List (BitVec 32) :=
    0x07813383, 0x08013403, 0x08813483, 0x09013e03, 0x09813e83, 0x0a013f03,
    0x0a813f83, 0x00008067]
 
-theorem reply_at : CodeAt image 0x6fc0 replyCode :=
-  CodeAt.of_take (by decide) (by decide) (by decide) rfl
+theorem reply_at : CodeAt im 0x6fc0 replyCode :=
+  MenuCode.piece 134 _ _ (by decide) (by decide) (by decide)
 
 shrincs_block reduce := symRun {} (replyCode.take 12) 0x6fc0#64 12
 shrincs_block restore := symRun {noAlias := true} (replyCode.drop 12) 0x6ff0#64 14
@@ -253,10 +255,10 @@ private theorem compute (pc : s.pc = 0x6fc0) (v : Valid g) (c : Ready g s)
     (zero : s.getMem 0x2040 = a.extractLsb' 0 64)
     (one : s.getMem 0x2048 = a.extractLsb' 64 64)
     (two : s.getMem 0x2050 = a.extractLsb' 128 64) :
-    ∃ t, Steps image s 12 15 t ∧ t.pc = 0x6ff0 ∧ Ready g t ∧ Root g a t ∧
+    ∃ t, Steps im s 12 15 t ∧ t.pc = 0x6ff0 ∧ Ready g t ∧ Root g a t ∧
       (∀ z, z ≠ g.dest → z ≠ g.dest+8 → t.getMem z = s.getMem z) ∧
       WalkRegs s t := by
-  have code : CodeAt image 0x6fc0 (replyCode.take 12) := CodeAt.sub reply_at 0 12 (by decide)
+  have code : CodeAt im 0x6fc0 (replyCode.take 12) := CodeAt.sub (reply_at (im := im)) 0 12 (by decide)
   have ok : reduce.res.obligs s := by
     simp only [Result.obligs,reduce.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,c.dst,c.dest]
     repeat' first | constructor | decide | exact v.dest_valid _ (by decide) (by decide)
@@ -281,11 +283,11 @@ private theorem compute (pc : s.pc = 0x6fc0) (v : Valid g) (c : Ready g s)
     rfl
 
 private theorem leave (pc : s.pc = 0x6ff0) (c : Ready g s) :
-    ∃ t, Steps image s 14 14 t ∧ t.pc = s.getMem 0x1928 &&& ~~~1#64 ∧
+    ∃ t, Steps im s 14 14 t ∧ t.pc = s.getMem 0x1928 &&& ~~~1#64 ∧
       Ports t ∧ regs t = saved s ∧ t.getReg .x15 = s.getReg .x15 ∧
       t.getReg .x16 = s.getReg .x16 ∧ t.getMem 0x2008 = s.getMem 4320 ∧ Frame s t ∧
       WalkRegs s t := by
-  have code : CodeAt image 0x6ff0 (replyCode.drop 12) := CodeAt.sub reply_at 12 14 (by decide)
+  have code : CodeAt im 0x6ff0 (replyCode.drop 12) := CodeAt.sub (reply_at (im := im)) 12 14 (by decide)
   have ok : restore.res.obligs s := by
     simp only [Result.obligs,restore.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,c.state,c.src]
     decide
@@ -324,13 +326,13 @@ theorem Valid.low (v : Valid g) (z : Word) (hz : z.toNat < 0x2000) : Away g z :=
     omega
 
 theorem answer_walk (pc : s.pc = 0x6fbc) (v : Valid g) (c : Ready g s) (a : BitVec 256) :
-    ∃ t, Steps image (writeHash s a) 26 29 t ∧ Completed g s t a ∧ t.getReg .x27 = s.getReg .x27 := by
+    ∃ t, Steps im (writeHash s a) 26 29 t ∧ Completed g s t a ∧ t.getReg .x27 = s.getReg .x27 := by
   have start : (writeHash s a).pc = 0x6fc0 := congrArg (· + 4) pc
   have rep : Ready g (writeHash s a) :=
     ⟨⟨c.state,c.mode,c.src,c.len,c.dst⟩,c.radix,c.owner,c.base,c.dest⟩
-  obtain ⟨u,r,p,h,q,m,ru⟩ := compute (a := a) start v rep (by rw [writeHash,c.dst]; rfl)
+  obtain ⟨u,r,p,h,q,m,ru⟩ := compute (im := im) (a := a) start v rep (by rw [writeHash,c.dst]; rfl)
     (by rw [writeHash,c.dst]; rfl) (by rw [writeHash,c.dst]; rfl)
-  obtain ⟨t,w,k,d,e,x,y,b,f,rt⟩ := leave p h
+  obtain ⟨t,w,k,d,e,x,y,b,f,rt⟩ := leave (im := im) p h
   have frame (z : Word) (hz : OutsidePacket z) (away : Away g z) : u.getMem z = s.getMem z :=
     (m z away.1 away.2).trans (hash_frame c a z hz)
   have low (z : Word) (hz : z.toNat < 0x2000) : u.getMem z = s.getMem z :=
@@ -345,8 +347,8 @@ theorem answer_walk (pc : s.pc = 0x6fbc) (v : Valid g) (c : Ready g s) (a : BitV
   · exact (f _ (.inr (by rw [v.dest_add _ (by decide)]; have := v.lo; omega))).trans q.second
 
 theorem answer (pc : s.pc = 0x6fbc) (v : Valid g) (c : Ready g s) (a : BitVec 256) :
-    ∃ t, Steps image (writeHash s a) 26 29 t ∧ Completed g s t a := by
-  obtain ⟨t,run,done,_⟩ := answer_walk pc v c a
+    ∃ t, Steps im (writeHash s a) 26 29 t ∧ Completed g s t a := by
+  obtain ⟨t,run,done,_⟩ := answer_walk (im := im) pc v c a
   exact ⟨t,run,done⟩
 
 #print axioms answer
@@ -467,14 +469,14 @@ HASH and a REMU. The continuation begins after the return jump. -/
 theorem through_cached (pc : s.pc = 0x6da8) (p : Ports s) (v : Valid (args s))
     (left : Hit (args s) s 0) (right : Hit (args s) s 1) (hash : Hash) :
     ∃ u, Returned (args s) s u (hash (rootQuery s)) ∧ ∀ fuel,
-      evalWithAnswerFn hash (Riscv.execute image (fuel + 104) s) =
-        (evalWithAnswerFn hash (Riscv.execute image fuel u)).charge 242 1 := by
-  obtain ⟨t,r,linked⟩ := both pc p v left right
+      evalWithAnswerFn hash (Riscv.execute im (fuel + 104) s) =
+        (evalWithAnswerFn hash (Riscv.execute im fuel u)).charge 242 1 := by
+  obtain ⟨t,r,linked⟩ := both (im := im) pc p v left right
   have hl := v.half (show 0 < 2 by decide) s
   have hr := v.half (show 1 < 2 by decide) s
-  obtain ⟨z,q,op,j,c,f,reg⟩ := root_packet linked.pc v linked.ready hl hr linked.left linked.right
+  obtain ⟨z,q,op,j,c,f,reg⟩ := root_packet (im := im) linked.pc v linked.ready hl hr linked.left linked.right
   have input : hashInput z = rootQuery s := op.input.trans (linked.frame.query v hl hr)
-  obtain ⟨u,w,out⟩ := answer j v c (hash (rootQuery s))
+  obtain ⟨u,w,out⟩ := answer (im := im) j v c (hash (rootQuery s))
   refine ⟨u,combine v linked f reg out,?_⟩
   intro fuel
   rw [show fuel + 104 = fuel + 26 + 1 + (54+23) from rfl,(r.trans q).execute,

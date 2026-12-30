@@ -3,6 +3,7 @@ import SignInitialData
 import SignMenuMiss2752
 import SignMenuCachedRoot
 import MenuChainRun2752
+import SignMenuCode2752
 
 /-! Entry, both side lookups, the root HASH and the return from the
 2,752-byte signer's owner menu. All calls use the same answer function.
@@ -12,8 +13,9 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Cached (Args Valid Ports ptr)
-open MenuMiss (Path)
+open MenuMiss (Path PathOn)
 set_option autoImplicit false
+variable {im : Image} [MenuCode im]
 set_option maxRecDepth 8500
 set_option maxHeartbeats 900000
 
@@ -105,7 +107,7 @@ private theorem returned {k : Nat} (c : Cached.Side g i s)
 private theorem miss (q : Hash) (pc : t.pc = 0x6e30) (v : Valid g)
     (b : Bounds g s) (hi : i < 2) (c : Cached.Side g i t) (w : Cached.Write g i s t)
     (x : t.getReg .x31 = ptr g s i) (y : t.getReg .x8 = (s.getByte (g.table i)).zeroExtend 64) :
-    ∃ u, Path q t u 24 ∧ u.pc = 0x6f50 ∧ Cached.Side g i u ∧
+    ∃ u, PathOn im q t u 24 ∧ u.pc = 0x6f50 ∧ Cached.Side g i u ∧
       MenuMiss.FrameAt g.owner.toNat i t u ∧ Cached.WalkRegs t u := by
   let k := (s.getByte (g.table i)).toNat
   have hk : k < 25 := b.half_index i hi
@@ -114,7 +116,7 @@ private theorem miss (q : Hash) (pc : t.pc = 0x6e30) (v : Valid g)
       c.src,c.len,c.dst,c.base.trans (ownerBase g),c.side,x.trans (selected v hi s)⟩
   have key : t.getReg .x8 = MenuMiss.w k := y.trans (MenuMiss.byte _)
   have bt := (write_stable v hi w).bounds v b
-  have chains : MenuMiss.Chains q := fun h => MenuChain.piece q h
+  have chains : MenuMiss.Chains im q := fun h => MenuChain.piece q h
   obtain ⟨u,n,choice,⟨o,path⟩,done⟩ :=
     MenuMiss.fill chains r pc key (bt.nonce k hk) bt.degree
   obtain ⟨side,reg⟩ := returned c done
@@ -128,18 +130,18 @@ private structure Advanced (g : Args) (i : Nat) (s t : MachineState) : Prop wher
 
 private theorem advance (q : Hash) (pc : s.pc = 0x6e00) (v : Valid g)
     (b : Bounds g s) (hi : i < 2) (c : Cached.Side g i s) :
-    ∃ t, Path q s t (halfPrice g s i) ∧ Advanced g i s t := by
-  obtain ⟨a,ea,pa,ca,w,x,y,xa⟩ := Cached.side_walk pc v c hi
-  have route : ∃ u, Path q a u (halfPrice g s i) ∧ u.pc = 0x6f50 ∧ Cached.Side g i u ∧
+    ∃ t, PathOn im q s t (halfPrice g s i) ∧ Advanced g i s t := by
+  obtain ⟨a,ea,pa,ca,w,x,y,xa⟩ := Cached.side_walk (im := im) pc v c hi
+  have route : ∃ u, PathOn im q a u (halfPrice g s i) ∧ u.pc = 0x6f50 ∧ Cached.Side g i u ∧
       MenuMiss.FrameAt g.owner.toNat i a u ∧ Cached.WalkRegs a u := by
     unfold halfPrice
     split
     next cold => exact miss q (pa.trans (if_pos cold)) v b hi ca w x y
     next hot => exact ⟨a,.steps (Steps.refl _),pa.trans (if_neg hot),ca,fun _ _ => rfl,⟨rfl,rfl⟩⟩
   obtain ⟨u,run,pu,cu,f,xu⟩ := route
-  obtain ⟨t,et,pt,ct,m,xt⟩ := Cached.next_walk pu cu hi
+  obtain ⟨t,et,pt,ct,m,xt⟩ := Cached.next_walk (im := im) pu cu hi
   refine ⟨_,?_,pt,ct,⟨a,w,?_⟩,xt.trans (xu.trans xa)⟩
-  · simpa only [Nat.zero_add,Nat.add_zero] using ((Path.steps ea).trans run).trans (.steps et)
+  · simpa only [Nat.zero_add,Nat.add_zero] using ((PathOn.steps ea).trans run).trans (.steps et)
   · intro z hz
     exact (congrFun m z).trans (f z hz)
 
@@ -214,10 +216,10 @@ private structure Linked (g : Args) (s t : MachineState) : Prop where
 
 private theorem linked (q : Hash) (pc : s.pc = 0x6da8) (p : Ports s)
     (v : Valid (Cached.args s)) (bounds : Bounds (Cached.args s) s) :
-    ∃ t, Path q s t (halfPrice (Cached.args s) s 0 + halfPrice (Cached.args s) s 1) ∧
+    ∃ t, PathOn im q s t (halfPrice (Cached.args s) s 0 + halfPrice (Cached.args s) s 1) ∧
       Linked (Cached.args s) s t := by
   let g := Cached.args s
-  obtain ⟨a,r,pa,ca,sa,ma,xa⟩ := Cached.prepare_walk pc p
+  obtain ⟨a,r,pa,ca,sa,ma,xa⟩ := Cached.prepare_walk (im := im) pc p
   have f : Stable s a := fun z hz => ma z (by omega)
   have paid (j : Nat) (hj : j < 2) : halfPrice g a j = halfPrice g s j := by
     have h := v.half hj s
@@ -227,14 +229,14 @@ private theorem linked (q : Hash) (pc : s.pc = 0x6da8) (p : Ports s)
     have := h.lo
     omega
   have ba := f.bounds v bounds
-  obtain ⟨b,eb,hb⟩ := advance q pa v ba (by decide) ca
+  obtain ⟨b,eb,hb⟩ := advance (im := im) q pa v ba (by decide) ca
   have fb := hb.stable v (by decide)
-  obtain ⟨t,et,ht⟩ := advance q (hb.pc.trans rfl) v (fb.bounds v ba) (by decide) hb.side
+  obtain ⟨t,et,ht⟩ := advance (im := im) q (hb.pc.trans rfl) v (fb.bounds v ba) (by decide) hb.side
   rw [hb.right v,paid 1 (by decide)] at et
   rw [paid 0 (by decide)] at eb
   refine ⟨_,?_,ht.pc.trans rfl,ht.side.toReady,(ht.saved v (by decide)).trans
     ((hb.saved v (by decide)).trans sa),?_,?_,?_,ht.walk.trans (hb.walk.trans xa)⟩
-  · simpa only [Nat.zero_add] using ((Path.steps r).trans eb).trans et
+  · simpa only [Nat.zero_add] using ((PathOn.steps r).trans eb).trans et
   · rw [ht.preserve v,hb.word v (by decide),f.ptr v (by decide)]
   · rw [ht.word v (by decide),fb.ptr v (by decide),f.ptr v (by decide)]
   · intro z hz ok outside
@@ -293,19 +295,19 @@ def rootRequest (g : Args) (s u : MachineState) :=
 
 theorem call_walk (q : Hash) (pc : s.pc = 0x6da8) (p : Ports s)
     (v : Valid (Cached.args s)) (bounds : Bounds (Cached.args s) s) :
-    ∃ u t, Path q s u (halfPrice (Cached.args s) s 0 + halfPrice (Cached.args s) s 1) ∧
-      u.pc = 0x6f60 ∧ Path q u t 1 ∧ Returned (Cached.args s) s t ∧
+    ∃ u t, PathOn im q s u (halfPrice (Cached.args s) s 0 + halfPrice (Cached.args s) s 1) ∧
+      u.pc = 0x6f60 ∧ PathOn im q u t 1 ∧ Returned (Cached.args s) s t ∧
       Cached.Root (Cached.args s) (q (rootRequest (Cached.args s) s u)) t ∧
       t.getReg .x27 = s.getReg .x27 := by
-  obtain ⟨u,head,ready⟩ := linked q pc p v bounds
-  obtain ⟨a,ea,op,pa,ca,fa,xa⟩ := Cached.root_packet_walk ready.pc v ready.ready
+  obtain ⟨u,head,ready⟩ := linked (im := im) q pc p v bounds
+  obtain ⟨a,ea,op,pa,ca,fa,xa⟩ := Cached.root_packet_walk (im := im) ready.pc v ready.ready
     (v.half (show 0<2 by decide) s) (v.half (show 1<2 by decide) s) ready.left ready.right
-  have call : Path q a (writeHash a (q (hashInput a))) 1 := by
+  have call : PathOn im q a (writeHash a (q (hashInput a))) 1 := by
     have one : (hashInput a).blocks = 1 := by rw [op.input]; rfl
     rw [← one,← Nat.add_zero (hashInput a).blocks]
     exact ⟨0,.hash op.op op.mode op.valid (.next rfl)⟩
-  obtain ⟨t,et,out,r27⟩ := Cached.answer_walk pa v ca (q (hashInput a))
-  refine ⟨u,t,head,ready.pc,((Path.steps ea).trans call).trans (.steps et),
+  obtain ⟨t,et,out,r27⟩ := Cached.answer_walk (im := im) pa v ca (q (hashInput a))
+  refine ⟨u,t,head,ready.pc,((PathOn.steps ea).trans call).trans (.steps et),
     combine v ready fa xa.x26 out,?_,r27.trans (xa.x27.trans ready.walk.x27)⟩
   have query : hashInput a = rootRequest (Cached.args s) s u := op.input
   rw [← query]
@@ -313,17 +315,17 @@ theorem call_walk (q : Hash) (pc : s.pc = 0x6da8) (p : Ports s)
 
 theorem call (q : Hash) (pc : s.pc = 0x6da8) (p : Ports s)
     (v : Valid (Cached.args s)) (bounds : Bounds (Cached.args s) s) :
-    ∃ u t, Path q s u (halfPrice (Cached.args s) s 0 + halfPrice (Cached.args s) s 1) ∧
-      u.pc = 0x6f60 ∧ Path q u t 1 ∧ Returned (Cached.args s) s t ∧
+    ∃ u t, PathOn im q s u (halfPrice (Cached.args s) s 0 + halfPrice (Cached.args s) s 1) ∧
+      u.pc = 0x6f60 ∧ PathOn im q u t 1 ∧ Returned (Cached.args s) s t ∧
       Cached.Root (Cached.args s) (q (rootRequest (Cached.args s) s u)) t := by
-  obtain ⟨u,t,head,pc,tail,out,root,_⟩ := call_walk q pc p v bounds
+  obtain ⟨u,t,head,pc,tail,out,root,_⟩ := call_walk (im := im) q pc p v bounds
   exact ⟨u,t,head,pc,tail,out,root⟩
 
 theorem priced (q : Hash) (pc : s.pc = 0x6da8) (p : Ports s)
     (v : Valid (Cached.args s)) (bounds : Bounds (Cached.args s) s) :
-    PaidSign.Piece image q (Returned (Cached.args s) s) s (price (Cached.args s) s) := by
-  obtain ⟨u,t,head,_,tail,out,_⟩ := call q pc p v bounds
-  have piece : PaidSign.Piece image q (Returned (Cached.args s) s) s (price (Cached.args s) s + 0) := by
+    PaidSign.Piece im q (Returned (Cached.args s) s) s (price (Cached.args s) s) := by
+  obtain ⟨u,t,head,_,tail,out,_⟩ := call (im := im) q pc p v bounds
+  have piece : PaidSign.Piece im q (Returned (Cached.args s) s) s (price (Cached.args s) s + 0) := by
     refine PaidSign.Piece.bind (head.trans tail) ?_
     rintro _ rfl
     exact ⟨0,.next out⟩
@@ -348,8 +350,8 @@ theorem price_cold (l : ¬ Cached.Hit g s 0) (r : ¬ Cached.Hit g s 1) : price g
 
 theorem piece (q : Hash) (pc : s.pc = 0x6da8) (p : Ports s)
     (v : Valid (Cached.args s)) (bounds : Bounds (Cached.args s) s) :
-    PaidSign.Piece image q (Returned (Cached.args s) s) s 49 := by
-  obtain ⟨o,path⟩ := priced q pc p v bounds
+    PaidSign.Piece im q (Returned (Cached.args s) s) s 49 := by
+  obtain ⟨o,path⟩ := priced (im := im) q pc p v bounds
   have := price_cases (Cached.args s) s
   exact ⟨o,path.weaken (by omega) le_rfl⟩
 
