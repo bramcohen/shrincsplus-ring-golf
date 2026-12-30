@@ -520,3 +520,9 @@ extensions, with zero weights on dead prefixes.
 [HistoryReplay](../../src/Uniform2752InteriorHistoryReplay.lean)
 constructs an Assignment from those budgets and bounds the sum
 of histories by its amount.
+
+[HistoryHeads](../../src/Uniform2752InteriorHistoryHeads.lean)
+handles forced heads and live nonheads.
+[HistoryLinks](../../src/Uniform2752InteriorHistoryLinks.lean)
+derives the forced labels from stored last records and reduces
+the total bound to budgets on extendible unmatched prefixes.
