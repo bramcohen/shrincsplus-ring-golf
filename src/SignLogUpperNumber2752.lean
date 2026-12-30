@@ -67,9 +67,8 @@ def shallow (j : ℕ) (lo : 960 ≤ block 1 j) (hi : block 1 (j+1) ≤ 1024) :
 
 def finish {A B : Type} {h : ℕ} (L : AtPos A h 0) (R : AtPos B h 1) :
     (A ⊕ B) ↪ Atom := by
-  unfold AtPos at *
-  rw [show block h 1 = block h 0 + 2^h by simp [block]] at R
-  exact (L.glue R).run
+  let right := R.reindex (show block h 1 = block h 0 + 2^h by simp [block]) rfl
+  exact (L.glue right).run
 
 def numberZero : Ports 0 ↪ Atom :=
   finish (growAt (by decide) plain 8 0 (by decide) (by decide) (by decide))

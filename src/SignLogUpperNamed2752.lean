@@ -95,17 +95,25 @@ theorem block_succ (h j : ℕ) : block h (j+1) = block h j + 2^h := by
 
 abbrev Branch (X Y : Type) := (X ⊕ Y) ⊕ (Label × Label)
 
+/-- Reindex the interval without transporting the port embedding. -/
+def Named.reindex {i' n' : ℕ} (a : Named A i n r) (base : i = i') (len : n = n') :
+    Named A i' n' r where
+  run := a.run
+  bound := a.bound
+  span := by rw [← base,← len]; exact a.span
+
+theorem Named.reindex_run {i' n' : ℕ} (a : Named A i n r) (base : i = i') (len : n = n') :
+    (a.reindex base len).run = a.run := rfl
+
 def combine (h j : ℕ) (hh : h < 10) (hj : j < 1024)
     (L : AtPos A h (2*j)) (R : AtPos B h (2*j+1)) : AtPos (Branch A B) (h+1) j := by
-  unfold AtPos at *
-  rw [block_left] at L
-  rw [block_right] at R
+  let left := L.reindex (block_left h j) rfl
+  let right := R.reindex (block_right h j) rfl
   let call : (Label × Label) ↪ Atom :=
     ⟨fun p => .merge ⟨h,hh⟩ ⟨j,hj⟩ p.1 p.2,by rintro ⟨a,b⟩ ⟨c,d⟩ e; cases e; rfl⟩
-  have pair := (L.glue R).addSite (by have := Nat.two_pow_pos h; omega) call
+  let pair := (left.glue right).addSite (by have := Nat.two_pow_pos h; omega) call
     (fun _ => rfl) (fun _ => rfl)
-  rw [show 2^h + 2^h = (2:ℕ)^(h+1) by rw [Nat.pow_succ,Nat.mul_two]] at pair
-  exact pair
+  exact pair.reindex rfl (show 2^h + 2^h = (2:ℕ)^(h+1) by rw [Nat.pow_succ,Nat.mul_two])
 
 def grow (P : Type) : ℕ → Type
   | 0 => P
@@ -134,6 +142,7 @@ def growAt {P : Type} {b lo hi : ℕ} (cap : hi ≤ 1024)
       (growAt cap leaf d (2*j) (by omega) (by rw [block_left]; exact l) mid)
       (growAt cap leaf d (2*j+1) (by omega) (by rw [block_right]; exact Nat.le_trans l (Nat.le_add_right _ _)) endR)
 
+#print axioms Named.reindex_run
 #print axioms block_left
 #print axioms block_right
 #print axioms block_succ
