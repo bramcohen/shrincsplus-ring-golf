@@ -24,8 +24,8 @@ structure Search (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
     i + Retry.allowance x.p l ≤ reportSteps l
   report : Report retryExtra x.p l s t
   kept : Preserved s t
-  top : TopBank t
-  aligned : ∃ qs, heapAllowed x.p l qs ∧ Aligned x l y t qs
+  top : BankFrom x.old t
+  aligned : ∃ qs, heapAllowed x.p l qs ∧ Aligned x l y s t qs
 
 theorem search (launch : Launch x d w) (inc : incoming x d w l y u) :
     ∃ s t, Search x d w l y u s t := by
@@ -48,7 +48,8 @@ theorem Search.compare (r : Search x d w l y u s t) :
 
 theorem Search.selected (r : Search x d w l y u s t) (one : t.getReg .x10 = 1) :
     nextBank l t ∧ PathWire.Span s t ∧ HeadFrame s t ∧
-      ∃ pairs, Picked x.p l pairs t ∧ sourceBounds x.p l t pairs ∧
+      ∃ pairs, Picked x.p l pairs t ∧
+        (sourceBounds x.p l t pairs ∧ SelectedUpper x.h l t ∧ ArchiveAt x.h x.p l s t) ∧
         PathWire.LowerSiblings x.p (lower l) pairs t := by
   obtain ⟨_,_,a⟩ := r.aligned
   rcases a with ⟨zero,_⟩ | ⟨_,_,_,_,_,_,_,_,bank,bounds⟩

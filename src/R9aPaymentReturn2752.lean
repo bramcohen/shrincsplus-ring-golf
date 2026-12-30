@@ -1,6 +1,9 @@
 import R9aPaymentInduct2752
+import SignLogRingReadSeek2752
+import SignLogRetainedHead2752
 import R9aPaymentChain2752
 import SignLogSelectedWitness2752
+import SignLogPhysicalOffer2752
 import SignLogCapIssueRingFrame2752
 
 /-! See docs/reduction/R9aPaymentSearch2752.md. -/
@@ -22,21 +25,14 @@ variable {x : Paid} {s t u d w z a b : MachineState} {y : ℕ}
 
 theorem AtSelection.offer (sel : AtSelection x s t) :
     Offer s t (profile x.p) x.rowIndex x.h x.r := by
-  obtain ⟨d,w,y,u,z,a,b,launch,f,low,high,chosen⟩ := sel
-  have ring := f.ringFields (profile x.p)
-  have bank := high.next f.choicesAtSeek
-  have bounds := f.sources launch ring low (chosen.bounds.opening bank)
-  refine ⟨(f.saved launch).menu low,f.header low,chosen.done,chosen.hit,chosen.pair,
-    chosen.links,chosen.menu,chosen.small,bounds.ranges _,?_,?_⟩
-  · exact (low _ (by decide)).trans
-      ((f.pair.first.storage _ (.inr (.inl (by decide)))).trans f.salt.lo)
-  · exact (low _ (by decide)).trans
-      ((f.pair.first.storage _ (.inr (.inl (by decide)))).trans f.salt.hi)
+  obtain ⟨d,w,y,u,z,a,b,launch,f,_,_,_,_,keep,roots,reads,chosen⟩ := sel
+  exact f.physicalOffer launch keep roots reads chosen.done chosen.hit
 
-theorem Front.receipts (f : Front x d w y u s a b) (launch : Launch x d w) :
+theorem Front.receipts (f : Front x d w y u s a b) (launch : Launch x d w)
+    (ready : nextReady x d w .ht0 y u) (rows : OrdinaryRows x a) :
     receiptBudget x.h x.p (AtSelection x) s (model x y) 700000000 CYCLE_LIMIT := by
-  have tail := Live.pairedReceipts f launch (startupBanksOfPaid x).2
-  obtain ⟨i,left,il⟩ := f.actual
+  have tail := Live.pairedReceipts f rows launch ready (startupBanksOfPaid x).2
+  obtain ⟨i,left,il⟩ := f.actualTrace
   obtain ⟨j,path,jl⟩ := f.permittedRun
   have room : 33688580 ≤ CYCLE_LIMIT := by decide
   have both := goodTrans x.h ownerStop (.leaf x.p) _ _ _ _ _ f.jump path

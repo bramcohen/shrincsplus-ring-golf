@@ -44,6 +44,7 @@ variable {x : Paid} {d : Height} {c : ℕ → ℕ} {q : Word}
   {a b l r e w z y : MachineState} {target B : ℕ} {ys : List Word}
 
 theorem receiptLoop (f : Front x e w target y z a b) (launch : Launch x e w)
+    (ready : nextReady x e w .ht0 target y)
     (init : nextBank .ht0 x.v) (tree : rootTree d = x.caller)
     (cont : ReceiptCallbacks x d c q a b l r ys B) (room : 84845 ≤ B)
     (s t : MachineState) (xs : List Word) (reach : Reach x d c q l r ys s t xs)
@@ -82,7 +83,7 @@ theorem receiptLoop (f : Front x e w target y z a b) (launch : Launch x e w)
     have enough : 84845 ≤ L := by unfold L; omega
     have offer : receiptBudget x.h x.p (AtSelection x) (atOffer d u) (atOffer d v)
         (L + credit (atOffer d u)) (L + credit (atOffer d v)) := by
-      apply f.offerPairReceipt launch init keep roots left right more enough enough
+      apply f.offerPairReceipt launch ready init keep roots left right more enough enough
       · intro i j dl dr hit hit'
         rw [← tree] at dl dr
         exact cont.hit reach st scan keep dl dr hit hit'
@@ -99,11 +100,12 @@ theorem receiptLoop (f : Front x e w target y z a b) (launch : Launch x e w)
 
 
 theorem receiptBucketLoop (f : Front x e w target y z a b) (launch : Launch x e w)
+    (ready : nextReady x e w .ht0 target y)
     (init : nextBank .ht0 x.v) (tree : rootTree d = x.caller)
     (cont : ReceiptCallbacks x d c q a b l r ys B) (room : 84845 ≤ B)
     (held : Held a b l r) (st : BucketState d c l r ys q) :
     receiptBudget x.h x.p (AtSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) :=
-  receiptLoop f launch init tree cont room l r ys .start held st
+  receiptLoop f launch ready init tree cont room l r ys .start held st
 
 #print axioms receiptBucketLoop
 
@@ -133,7 +135,8 @@ variable {h : Height} {A c : ℕ → ℕ} {L : Finset (Slot h)}
   {s t u v i j l r : MachineState} {x : Paid} {p q : Word} {xs ys : List Word}
 
 theorem receiptBucketReads {a b e w y z : MachineState} {target B : ℕ}
-    (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
+    (f : Front x e w target y z a b) (launch : Launch x e w)
+    (ready : nextReady x e w .ht0 target y) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
     (st : BucketState h c l r ys q) (live : Evidence A c L l r ys)
     (empty : ∀ {s t u v i j}, Reach x h c q l r ys s t [] →
@@ -141,7 +144,7 @@ theorem receiptBucketReads {a b e w y z : MachineState} {target B : ℕ}
       Moved h c u v i j → Held a b i j → Sound A c L i j →
       receiptBudget x.h x.p (AtSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
     receiptBudget x.h x.p (AtSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
-  refine receiptBucketLoop f launch init (by rw [eq,x.rootTree_eq]) ⟨?_,?_⟩ room held st
+  refine receiptBucketLoop f launch ready init (by rw [eq,x.rootTree_eq]) ⟨?_,?_⟩ room held st
   · intro s t u v i j p xs path now scan _ _ _ _ _
     exact (live.reach path).hit eq now scan
   · intro s t u v i j path now scan moved keep

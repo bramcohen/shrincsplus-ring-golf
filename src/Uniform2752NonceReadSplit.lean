@@ -44,10 +44,10 @@ theorem readRing (launch : Launch x d w) (cut : RingCut x d w u)
     (∃ r t, FailedAt x r t ∧ recurs image x.h q t) ∨
     ∃ v t, ReturnedOffer x v t ∧ recurs image x.h q t := by
   obtain ⟨past,ready,bits,h1⟩ := cut.facts
-  obtain ⟨s,a,b,f⟩ := firstSeeks launch ready
+  obtain ⟨s,a,b,f,rows⟩ := firstSeeksWithRows launch ready
   have eq : z = s := (congrArg Prod.fst (pre 0)).symm.trans (congrArg Prod.fst (f.pre 0))
   subst z
-  obtain ⟨t,v,i,j,left,right,alt⟩ := f.receipts launch
+  obtain ⟨t,v,i,j,left,right,alt⟩ := f.receipts launch ready rows
   have rt := ownerReads left del ne read
   rcases alt with ⟨⟨q,n,m,pre,post,_,sel⟩,_⟩ |
     ⟨k,l,⟨c,eq⟩,other,sp,fr,cf,kept,_,room⟩
@@ -56,7 +56,7 @@ theorem readRing (launch : Launch x d w) (cut : RingCut x d w u)
     obtain ⟨r,ownerRow,pc,zero⟩ := zeroCaller c
     have frame := (LogCap.ring_frame x.scan f.ring f.table).move (frameAtReturn fr cf) sp
     refine .inl ⟨r,t,⟨join past (arrived_of_prefix (f.pre.trans left.1)),
-      frame.back x.scan ownerRow pc,zero,f.topBank.move kept,?_⟩,rt⟩
+      frame.back x.scan ownerRow pc,zero,(f.topBank.move kept).small,?_⟩,rt⟩
     have miss : ((stages x).r0 x.h x.p).2 = none := modelZero right other room
     change ((stages x).r3 x.h x.p).2.1 = true ∧ ((stages x).r2 x.h x.p).2.1 = true at bits
     change ((stages x).r1 x.h x.p).2.1 = true at h1
@@ -75,7 +75,7 @@ theorem readPaid (x : Paid) (bank : TopBank x.old)
         with ⟨l,t,zero,rt⟩|⟨u,z,cut,_,rz,pre⟩
     · obtain ⟨past,back,tag,bad⟩ := zero.facts
       obtain ⟨_,_,_,record,_⟩ := zero
-      exact .inl ⟨_,t,⟨past,back,tag,record.top,bad⟩,rt⟩
+      exact .inl ⟨_,t,⟨past,back,tag,record.top.small,bad⟩,rt⟩
     · exact readRing launch cut del ne pre rz
   rcases outcome with ⟨r,t,fail,rt⟩|out
   · have clean := (launchVisit launch).1

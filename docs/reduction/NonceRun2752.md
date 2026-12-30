@@ -776,3 +776,287 @@ the actual draw, and one signer transition for every active node
 constructs RunGrid.facts. In particular neither the recipe nor its
 per-copy correctness statement needs the index of a previous visit
 or a proof about the occurrence of an input event.
+
+### Reconstructing the deep and quarter fields
+
+For every p, the snapshot contains every deepQuery c and every
+message query msg r m in D. Framed queries have no row because
+the classifier returns framed and offerOf returns none. This
+settles messages by frame_msg. For an unframed deep query the
+low byte of word zero is 231 and the six-bit row in word one is
+between 2 and 45. Indeed word one is the packed natural divided
+by 2^64 modulo 2^64, and dividing it by 2^26 modulo 64 therefore
+reads the field at offset 90. Use Bottom.row_field and the bounds
+on the row. This gives deepPlace and thus deep_row_none.
+
+On an attached usable gate whose installed table H keeps prescribed
+cells, put h' = snapshot p D H. Recompute U (sampled sk h') h'.
+The seed agreement follows from readSeed on each seedCell, and
+on every nonseed genuine operand the answer agrees by readDeep.
+Apply seed_congr and labels_eq, in this order, to identify all
+deep labels. For availability first apply release_eq, then replace
+the hashes in tickets using agreement at all framed messages.
+This holds for every history with fixed profile and cap, since the
+membership proof uses just the hash of the issued message with
+its signature salt. The rebuilt layer therefore uses the same
+kind, miss, deepAt and U. The rebuilt quarter family has identical
+isQ, zeros, Z and release, even if its recorded answer is different.
+Thus its Hit and decode are unchanged. No profile or cap agreement
+is inferred from an arbitrary table: these are menu inputs.
+
+### Replaying only the selected menu entries
+
+Define packetPlace q to be the unique r-place if q is a ringQuery
+whose header fits that place, and a fixed place otherwise. Ring
+injectivity followed by fits_unique proves uniqueness. If
+packetPlace q ≠ p, every ring encoding q that fits any place fits
+a place different from p. For two menus agreeing on active flags
+off p this transfers valid in both directions. The remaining
+unary and half conditions are header tests. Thus kind agrees for
+every such encoding. A successful middle decoder returns an
+encoding with unary or half kind. The other decoder has this
+witness, so cannot return none. Its chosen encoding is the same
+by ring injectivity. Apply the reverse implication for the case
+where only the second decoder returns some.
+
+Once a ring is decoded, its nextSlot and both child slots have
+the same position as the ring itself. Require the same selected
+index at each relevant slot of a different place, and equality
+of val, E and hidden for the index obtained by getD dummy there.
+For unary, if the selector is some j then getD gives j. For half
+the two selectors are exactly these getD indices. Thus SameSlot
+holds with no condition on the source or answer lists. In particular
+repainting the candidate words cannot change this test.
+
+For upper cells, the earlier cells equality in SameFields can be
+weakened. Hit implies chain. Every installed upper family includes
+all chain cells irrespective of its keep flags, by the left
+disjunct of UpperSet.mem. Require availability and both operands
+only on these cells. The decoded chain tag itself is a fixed
+function of the query. This also covers the additional finalizer
+cells in SignedRow.compiled without any equality of keep flags.
+
+The recipe builds a menu from base, p and snapshot. It uses
+sampled secret at the snapshot, and the menu's layer, quarter,
+release, middle, hidden and upper fields. For the physical menu
+use Attached plus the actual middle, hidden and upper projections.
+The saved-label and saved-release proofs give the first three
+components using common point, profile and cap. The selected-slot
+and upper tests above give the rest. Apply the equalities in both
+directions to obtain Recorded, with the off-place active condition
+also giving its flag field by trialKept.
+
+### From pairwise cache locality to the grid
+
+For usable copies y,z write r(y),r(z) for the original signed rows
+at their inverse-link indices. Assume that if base y = base z and
+the two final trial hashes agree on q in D away from p, then
+MenuMatch p holds from r(y).menu to r(z).menu. This is a condition
+on the cache before compilation. Compilation changes only tree,
+keep and fixed. The chain predicate ignores keep and all the
+projections in MenuMatch are unchanged.
+
+Fix a usable copy w. At b,p,H choose any usable z with base z = b
+and snapshot p D of its trial hash equal to H. Return the original
+menu at z if there is such a z, and the original menu at w otherwise.
+At the observation of y the set contains y, so the chosen z has
+the same base and snapshot as y. Evaluation at each q in D away
+from p gives the required hash agreement. Pairwise locality now
+gives MenuRows. In particular the construction does not require
+that the masked hash itself be a possible complete execution.
+
+If there is no usable w, assemble the grid directly. Its hash,
+common, payment and source gate are the usual ones. Both the grid
+witness and the local replay conclusion take a usable copy as
+input, so follow by contradiction. This avoids requiring any
+inhabitant of V or of the menu type in an empty population.
+
+### Locality of the upper family
+
+Use the operand decoder of ReaderPhysicalPlaces §3 on the three
+wire words, reduced modulo 2^129. At a classified query of index k
+use (allSched sk).tp k H, evaluated at the final trial hash H,
+as chainPacket. Elsewhere use q itself. The release rule may be
+any fixed function of base, history and query. This is the locality
+claim only. Identification of this rule with actual grant decisions
+is a separate obligation.
+
+Every query in allTrees sk lies in G2752. Indeed cls_step gives
+a successful classification, which by cases on the packet kind
+requires wotsChain. Induct on remaining steps with st+n < width,
+then on remaining chains with c+k ≤ chainsL. The starting width
+is positive by its three cases. Coefficient refresh uses only
+wirePrf calls, hence is also in G by classify_prf, seqM induction
+and bind. Induct up the leaves with i+k ≤ htN, up the trees
+with t+k ≤ treesL, then compose the four layers. These are
+bounds on every possible run, with no assumptions on the words.
+
+For any q in G2752 the frame and nonzero first-coordinate branches
+of classifyQuery are impossible. Hence q is in Bank.book and hG
+gives Away p q for every p. Off-place agreement on D containing
+Bank.book therefore suffices for the hashes to agree throughout
+allTrees sk. Induction on the oracle computation now identifies
+queryList, since both runs follow the same answer branch at every
+step. Apply allSched_tp and the definition of kth. For two rows
+with the same base the secret is the same, so chainPacket agrees
+on every query. Applying the fixed decoder and the common release
+function proves UpperMatch before compilation.
+
+### Transport of a pre-column upper packet
+
+The preceding locality calculation at the trial hash alone does
+not justify computing a pre-column family there. The family must
+be fixed before the column exists. Use a reference secret (zero
+in ReaderMeasureFamilies) and fix the unclassified responses by
+the base, e.g. the normalized indexed coefficient installation.
+For a hash x form mix b x, taking x on every classified query
+and the common reference answers on unclassified queries.
+
+The input invariant on the pre-column menu is that on classified
+q its packet is UpperWalk.packet at the reference key and mix b h
+where h is the ordinary table. Operand and release are functions
+of the base. No agreement on the remaining menu fields is needed.
+
+Let L be queryList of allTrees on mix b h. On any classified q
+in L with cls q = some k, filter L by successful classification
+and locate q at some index j of the filtered list. By ordered_get
+and good_all the class at this position is j, hence j=k. Thus
+allSched_tp returns q at k. The input invariant implies q is its
+own chainPacket, so U.Presc holds. This query belongs to D by
+the bank bound. Applying upperRead to the attached gate and
+Keeps gives H q = h q at the final hash. On unclassified queries
+both mixed tables use the same reference answers. Induct on the
+program using only agreement on L, first identifying the head
+and then following the same branch. This identifies the mixed
+query lists and therefore every selected chainPacket.
+
+Finally for two usable trials with the same base and off-place
+hashes, mix b H and mix b H' agree on all cells. On classified
+queries this follows from common support and hG, on unclassified
+queries it is by construction. Compose the two transports. This
+gives UpperMatch with no condition on off-trace chain answers
+of the ordinary tables. It does not select a middle menu or
+infer the input invariant from unrestricted rows.
+
+### Composition with ReaderPhysicalSupplier2752
+
+Take the cache and hidden predicate at the original Member. Take
+profile and cap at the base. Require Supplier.Supplied at every
+usable row's cacheMenu and Supplier.Agrees at each other place
+for two usable rows of equal base and off-place trial answers.
+Call this pair of requirements CacheEvidence. The extracted cache
+and its selected value are supplied by the run, never chosen
+by the reconstruction proof.
+
+Given UpperRows, use upperLocal on those two rows. Rewrite the
+second profile and cap along the base equality. The two points
+are both point2752 by construction. Apply Supplied.matchOf to
+the two witnesses, point equality, Agrees and UpperMatch. This
+gives CacheLocal. Then menuOfCache gives MenuRows whenever there
+is a usable row. Applying cacheGrid directly covers the empty
+case too. These implications leave the physical extraction of
+CacheEvidence and the ordinary upper origin explicit.
+
+### Factoring out the choice proof
+
+For a type X of copies with usable subset U, base b, observation
+s(p,x), value v(x) defined on U and arbitrary relation R(p), suppose
+v(y) and v(z) are related in that order whenever both are usable
+with equal bases and observations. For each triple (a,p,h) there
+is a value t related on the right to every v(y) with b(y)=a and
+s(p,y)=h. If the fibre is inhabited, use v(z) for any witness and
+apply the premise. Otherwise take v(w) for the fixed usable w and
+eliminate the impossible y. Choose t as a function of the triple.
+This version avoids dependent selection of a subtype in the large
+signed row expression. No equivalence laws on R are used.
+
+In menuOfCache take R to be MenuMatch and s the masked trial hash.
+Evaluating equality of s at a query in D away from p gives precisely
+the locality premise. Convert the left value from the ordinary menu
+to the compiled menu as above, using the same six projections.
+
+### Recovering the upper origin from a measurement snapshot
+
+For Snapshot u of ReaderMeasureFamilies2752, only u.raw is needed
+from the base for the reference hash. Use key zero. At request
+(seed128 0) a set the reference answer to scatter u.raw a, otherwise
+zero. This is well defined by distinct. In u.placed the answer at
+each such request is the same. Indeed cls_prfL gives none, hence
+placed_off removes the placement. For the remaining installed hash
+use Snapshot.gather_at followed by injectivity of gather.
+
+Strengthen support of allTrees sk to the following disjunction on
+each query. Either it is classified, or it is request (seed128 sk) a
+for some valid Address a. Each chain step is classified by cls_step
+with the earlier bounds. In the refresh branch i < htN l implies
+i/12 < (htN l + 11)/12 = nGrps l. The four cases of l identify
+treesL l with trees at the corresponding Fin 4. Induct through seqM
+with initial index j and length n satisfying j+n ≤ grpCalls l g.
+Its head gives the final bounded call index for Address. Compose
+through walkL, treeSeq and allTrees as in the support proof.
+
+Now assume only that the pre-column chainPacket is u.packet, the
+ordinary table h gives u.placed on actual physical chain cells,
+and u.raw is the raw table of the base. On the query list for
+u.placed, every classified q is physical by ordered_get as above,
+so mix ref h agrees there. Each other query is an indexed request
+by the strengthened support, and the preceding calculation gives
+agreement there too. Therefore the query lists coincide. Applying
+kth identifies the two packet maps. Together with the supplied
+operand and release functions this yields UpperOrigin, without
+repeating any assumption about the packet on the mixed hash.
+
+## Counting the projected menu
+
+The three remaining hypotheses of signedPopulation are activity,
+rare and goodMap. Activity says every clear first inactive sign at p
+causes a repeat in the full comparison lists for its actual tuple.
+Rare bounds the number of exceptional destination copies by the
+population divided by 2^1500. GoodMap bounds the fraction of
+completions with a repeat on each remaining projected fibre by
+119808 / 2^128. The PM law alone gives no activity implication.
+For example take one successful place and a supplied cache with
+success false and empty lists on every slot. Its active predicate
+is false and there is no duplicate. Hence the extraction must
+identify success at a winning place before using inactivity.
+
+### The physical projection's atom count
+
+For a 256-bit answer a write u for the low 121 bits, v for bits
+121 through 127, t for bits 128 through 191, and w for bits 192
+through 255. The actual menuDec is u + (t mod 131) times 2^121.
+Use the label type Fin (131 times 2^121), with the same natural
+value as menuDec. In one label fibre, map a to the triple
+(v, t div 131, w). This is injective since the label recovers u
+and t mod 131, and concatenating the four fields recovers a.
+The second entry has fewer than (2^64+130) div 131 possible
+indices or exactly this many. Thus an atom has at most
+
+    B = 2^7 ((2^64+130) div 131) 2^64
+
+preimages. Write m = B / 2^256. Exact integer multiplication gives
+m ≤ (63/64) fee and (131 times 2^121) m ≤ 1 + 2^(-56).
+Summing the atom bound on the label subset gives its cardinality
+times B for the number of words mapping into it.
+
+### Two fresh coordinates
+
+For distinct i,j in Nonces p and tuple v, overwrite i,j with a,b.
+On tuples times two words exchange those two old entries with a,b.
+The operation is an involution by evaluating at i, j and elsewhere.
+Thus for any event E, its number of tuples times the square of the
+word count equals the sum over v of the number of pairs a,b making
+E true after overwrite. In particular a bound on this inner count
+uniform in v is a probability bound on E on the entire fibre.
+On each fixed v, a quarter degree-seven equality costs at most m:
+for each a, at most B values of b project to its label.
+
+More generally let X,Y map the two words separately into an input
+type I, at fixed v. Define u,w to be their fibre cardinalities
+divided by the word count. Grouping first by X and then by Y gives
+the exact fraction of pairs with X a ≠ Y b and g (X a) = g (Y b)
+as offDiag u w g. Therefore an offDiag bound of fee for each v
+suffices for every event implying this comparison after overwrite.
+Opposite-site labels are fixed in this calculation only when their
+two coordinates are untouched. There is no conditioning on earlier
+tests or on membership in the success set.
