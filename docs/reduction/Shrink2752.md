@@ -1087,3 +1087,5 @@ of the address by four, preserving all other coordinates.
 [ShrinkCut2752](../../src/ShrinkCut2752.lean) proves additive and scalar closure of Cut, then exact extraction when the accumulated scalar is below the radix.
 
 [ShrinkWindow2752](../../src/ShrinkWindow2752.lean) proves the low remainder bound and both shifted and flat windows for any radix.
+
+[ShrinkShiftList2752](../../src/ShrinkShiftList2752.lean) turns all the shifts of a single edge into a weighted product and a mass.
