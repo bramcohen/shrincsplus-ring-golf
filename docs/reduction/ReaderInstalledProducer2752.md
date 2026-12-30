@@ -62,3 +62,6 @@ ticket sets by extensionality, then rewrite the dependent Grant index.
 The earlier signing service still needs the relation of these digest
 answers to successful panel openings to transport releases to the
 final gathered set. This lemma addresses the strict past at the mark.
+
+ReaderInstalledGrant2752 transcribes the locator, ticket predicate,
+closure and exclusion up to the first inactive sign.
