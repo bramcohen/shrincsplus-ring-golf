@@ -341,3 +341,6 @@ equality at the source witness for zeros. For hidden apply §1 to
 each i < stop ≤ j using the old First j p and transported release
 function with w.P = d.point. This gives QuarterGate on the old row.
 No usability is required of the target.
+
+ReaderInstalledDecode2752 verifies both deep operands and the genuine
+seed query at the high half of the column key.
