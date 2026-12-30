@@ -2047,3 +2047,6 @@ and in the payment arm option injectivity identifies the paid place.
 Use the actual dispatch state for Paid and keep the startup bank.
 For any p apply picked_at to obtain such an a. This proves no success
 claim after payment, which can still fail at any rejecting stage.
+
+ReaderInstalledFirstPaid2752 transcribes firstPaid and firstPaidAt.
+Verification pending.
