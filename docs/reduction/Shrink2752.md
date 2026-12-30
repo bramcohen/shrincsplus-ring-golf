@@ -1753,3 +1753,5 @@ generated pick and no column lookup. To compare to the original
 result, take the original tests and equality of the full pick functions
 as premises and use same_layer. The measured payload and width checks
 alone do not discharge this final pick equality.
+
+[ShrinkRun2752.py](scripts/ShrinkRun2752.py) takes the excluded directory, mask transcript and a fresh directory. Two runs produced identical 18-file trees of 12,537 bytes. The SHA256 of the ordered file digest manifest is `b728ba56f009baa633359881f104e04b33ffe32d623f5dd2028b7c97990c3de7`. The two parents shrink from 578,826 to 3,303 bytes plus the 996-byte [shared packer](../../src/ShrinkMaskColumns2752.lean). The two comparisons with the old results are conditional as specified above. All 32 theorem reports are pending.
