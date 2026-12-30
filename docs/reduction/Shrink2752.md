@@ -1993,3 +1993,27 @@ needs to redirect the ten incoming dependencies.
 [ShrinkStoreWords2752.py](scripts/ShrinkStoreWords2752.py) takes the excluded directory, a fresh output directory and optional depth numbers. The two default pilots round-trip 206 tag chunks and 100 prototype chunks. Both runs matched with sorted manifest SHA256 `c6c7fcb612cc200ffb64929636c3ba8025cff126773ad24958697c8442a6f2ee`. Stores 3 and 9 drop from 3,034,967 to 1,724,030 bytes before the 1,328-byte decoder. The decoder typechecked standalone. [ShrinkStoreAudit2752](../../src/ShrinkStoreAudit2752.lean) compares four entire functions. All four reports pending.
 
 Passing depths 1 through 10 twice produced identical trees, manifest SHA256 `aebe18c25ca1cdcfe1fcf106736b2f87eaed8757e031ebb9a473ab31c3bc57cb`. All 741 tag and 393 prototype chunks round-tripped. All originals matched the pinned inventory. The ten modules shrink by 4,763,996 bytes. Charge 1,328 for the decoder, 261 additional directory bytes and 27 for redirecting imports in CompactFullFirst, SupportPages and DetailedFinish. Net saving 4,762,380 bytes. The directory preserves public names, so use it separately from the old directory. The remaining sixteen table comparisons and three root theorem reports are pending.
+
+## Share both early grids after replacing F2
+
+The F2 projection retains the original Early34.grid through 72
+slice imports and EndIntervalAggregate. It also includes the same
+table in ClosedEarly34. The latter has its own shelf proof.
+Early28.grid has one direct importing module, EndIntervalAggregate.
+The old Data files only supply the page side of the old grid_shelf
+comparisons on these routes. The slices compare the actual lookup
+with the late answer independently. Do not drop those comparisons.
+
+Use ClosedEarly34.grid directly and copy the private rows and grid
+definition verbatim at 28 into a fresh namespace. For each n prove
+`sameGrid : FreshN.grid = EarlyN.grid` by reflexivity in a separate
+audit importing the original. Then
+`congrArg (Cap.lookup 3 n) sameGrid` proves agreement at every cut,
+including out-of-range queries. This uses equality of all entries
+and the list shapes, with no claim about estimates at other inputs.
+In deployment expose EarlyN.grid as a reducible abbreviation of
+FreshN.grid. Redirect GridN imports to OnlyN, preserving their length.
+Use disjoint imports for the audit and deployment to avoid a name
+collision. Retain FusionRun and EndIntervalBridge in scope. This
+saves the two Data files and one entire grid independently of
+whether the retained 28 rows can be shortened further.
