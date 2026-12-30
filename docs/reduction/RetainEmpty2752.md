@@ -62,3 +62,14 @@ entries took 16.32 seconds together, with 1,708,097,536 bytes maximum
 resident memory. A separate check proved the seven supplied entries
 equal to the corresponding differences of the first candidate78 row.
 These are individual checks of the calculation, not a width bound.
+
+A final local probe joined the two word checks, the ledger check and
+the contraction using emptyNarrow and packedTables_eq. Its conclusion
+was equality of the displayed integer with
+
+    reverseFee 6 (RimArithmetic.candidate78.take 6) (tables 6) 0 1 0 6 0 0 0 0 6
+
+on the original tables. The proof used propext, Classical.choice and
+Quot.sound. The join took 78.32 seconds including imports and used
+7,880,212,480 bytes maximum resident memory. Only the general lemmas
+are in the proof stack. The numerical probe tests one tariff.
