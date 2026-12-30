@@ -16,10 +16,11 @@ open Short2755.Primary.RootGame.Alias29.Paths
 def strict (z : Fin 11) (a y : Fin (radix z.val)) (i : Fin 4) :=
   decide (digitAt z.val y i.val < digitAt z.val a i.val)
 
-def denominator (z : Fin 11) (n : ℕ) := radix z.val * (16 * radix z.val)^n
+def denominator (z : Fin 11) (n l : ℕ) := radix z.val * (16 * radix z.val)^n * 4096^l * l.factorial
 
-theorem denom_pos (z : Fin 11) (n : ℕ) : 0 < denominator z n := by
+theorem denom_pos (z : Fin 11) (n l : ℕ) : 0 < denominator z n l := by
   have := (limits z.val).1
+  have hf := Nat.factorial_pos l
   unfold denominator
   positivity
 
@@ -41,18 +42,18 @@ theorem rounded_lt (enhanced : Bool) (x : ℚ) :
     exact Int.ceil_lt_add_one _
   exact lt_add_of_pos_right _ (by positivity)
 
-variable {L : Type} [Fintype L] (z : Fin 11) (S : L → Finset (Fin 5))
+variable {L : Type} [Fintype L] (z : Fin 11) (S : L → Finset (Fin 5)) (l : ℕ)
 
 def wordPrice (enhanced : Bool) (h : ℕ) (M : Mask) :=
-  rounded enhanced ((exactWords (strict z) S h M : ℚ) / denominator z (Fintype.card L))
+  rounded enhanced ((exactWords (strict z) S h M : ℚ) / denominator z (Fintype.card L) l)
 
 theorem word_nn (enhanced : Bool) (h : ℕ) (M : Mask) :
-    0 ≤ wordPrice z S enhanced h M :=
+    0 ≤ wordPrice z S l enhanced h M :=
   le_trans (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) (rounded_le _ _)
 
 theorem word_bound (enhanced : Bool) (b : Word) (h : ℕ) (M : Mask) :
-    (physicalWords (strict z) S b h M : ℚ) / denominator z (Fintype.card L) ≤
-      wordPrice z S enhanced h M := by
+    (physicalWords (strict z) S b h M : ℚ) / denominator z (Fintype.card L) l ≤
+      wordPrice z S l enhanced h M := by
   rw [wordPrice,exact_eq (strict z) S b]
   exact rounded_le _ _
 
