@@ -146,3 +146,6 @@ the normalizing map, and swap the latter with w. When the map is
 adaptive, require that the split and the non-word decorations are
 unchanged by this replacement. This is a local stability obligation,
 not an assumption of the distributional conclusion.
+
+ReaderMeasureEarly2752 normalizes blocks, layout fibres and earlyDraw
+using the layout equivalence and the pointwise block equation.
