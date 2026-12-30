@@ -511,6 +511,35 @@ label in U include turn 44 exactly once in that product. Keep
 the remaining terminal tests in C. The same argument works if
 g(o) is already a bound with the vector coordinates removed.
 
+## 9. Exact reserve for the first-date handoff
+
+The rate check in scaled_first needs the cap before dividing by
+257/256. Here is a small sufficient integer test for the optional
+outer ceilings in [Handoff](InteriorHandoff2752.md). For one fixed
+coordinate H and one fixed candidate h let tₛ be the integer shares
+and Nₛ/dₛ the rational contributions. Assume positive denominators,
+65535 Nₛ ≤ tₛ dₛ H for every shard, and ∑ tₛ ≤ 65790. The local
+test for an additive reserve R in the same units is
+
+    65792 R ≤ H.
+
+The share checks imply ∑ Nₛ/dₛ ≤ 65790 H/65535 = 258 H/257.
+Now 257/256 − 258/257 = 1/65792, so the reserve fits. The test
+also works at H = 0, where it forces R = 0. For the full reserve
+of 105 units, H ≥ 6,908,160 suffices. At H = 6,908,159 the share
+inequalities alone do not imply room for all 105 units: use shares
+65535 and 255 with denominators 65535 and numerators tₛH. This
+shows sharpness for the abstract inequalities, without claiming
+this pair occurs in the physical data.
+
+Apply the comparison for every h before taking a maximum or using
+the bound of a particular h. Each mode numerator is a nonnegative
+linear combination of these coordinates, with coefficients given
+by §6. Consequently the same multiplier bounds the combined rate.
+For example for mode i+1, add the bounds for ages z ≥ i with
+weight 2^(6−i)/128. No further reserve enters the outgoing mixture
+or the length-eleven path product.
+
 ## Lean interface and remaining inputs
 
 Start at [HistoryCertificate](../../src/Uniform2752InteriorHistoryCertificate.lean).
