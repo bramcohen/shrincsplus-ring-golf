@@ -49,7 +49,7 @@ theorem rootExtension (pc : s.pc = TopSeek.loc l.seek 90)
       Insertion Q l p c b j (decoded (h (request s))) t ∧
       ChildReady t ∧ CacheOK h entry t ∧ Frozen entry t ∧ ControlMemory s t ∧
       OccupiedFrame P s t ∧ Held Q t (i+1) (TopHash.slot s) ∧
-      t.getReg .x8 = TopHash.slot s ∧ Append.pointer t (t.getReg .x8+28) = 0 := by
+      t.getReg .x8 = TopHash.slot s ∧ Append.pointer t (t.getReg .x8+28) = 0 ∧ PairMemory s t := by
   obtain ⟨t,run,trace,ins,key,fresh,receipt⟩ := atInsert h pc pair table
   have same : PairMemory s t := pairMemory fresh rfl valid
   have ft := same.frozen fr
@@ -68,7 +68,7 @@ theorem rootExtension (pc : s.pc = TopSeek.loc l.seek 90)
   have ctrl := cutControl root.ctrl same.controls (cutKept fresh .x3 (by decide))
     (cutKept fresh .x2 (by decide)) (cutKept fresh .x26 (by decide))
   refine ⟨t,run,trace,?_,cutReady fresh receipt same ready,ct,ft,same.controls,keep,tree,
-    address,by rw [address]; exact tail⟩
+    address,(by rw [address]; exact tail),same⟩
   refine ⟨ins,frame.trans root.node,(cutParent same root.node frame).trans (near.trans x6.symm),
     x6.trans root.installed.root,mode.trans root.mode,lf.trans root.left,
     by rw [ix]; exact root.index,cl.trans root.clear,ctrl,
