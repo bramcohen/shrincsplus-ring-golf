@@ -58,6 +58,3 @@ theorem termination_of_witness {A : Type} (key : KeyEvidence images2752 A)
 #print axioms Witness.local_run
 #print axioms termination_of_witness
 end Alias29.U2752.LogCap
-git grep -n 'def Witness\|structure Witness\|theorem termination_of_witness' -- 'src/SignLogCap*.lean'|head
-git grep -n 'CodeAt image 0x1000 Signer.Entry.callCode' -- 'src/*lean'|head -5
-date -u
