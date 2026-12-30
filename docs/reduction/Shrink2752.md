@@ -356,3 +356,17 @@ bank construction or guard checks. Do not extrapolate its ratio to G.
 [Benchmark generator](scripts/ShrinkCarryBench2752.py) stdout SHA-256 baadfa5e8bf47756e70c9b64822ba1a512231c6969ae4912b3584fdb0f8e49d0.
 
 [ShrinkWellFormed2752](../../src/ShrinkWellFormed2752.lean) links the two padding checks and the full-width comparison to the original checkWellFormedAt at an arbitrary rank. No generated consumer has been changed.
+
+### One installed StepG slice
+
+For (q,u)=(12,16) use the original bank11_12_16 and stateBankCell
+on the first old interval [0,100). In general a quick checkRange on
+[a,b) gives the ordinary checkRange on the same interval. Unfold
+List.all and at each d in range(b−a) apply quickWellFormedAt_sound
+at rank a+d. This also handles a≥b, where the range is empty.
+For the pilot time both Boolean checks independently in the same
+module. Use only the quick result to produce the ordinary conclusion
+by the interval lemma. The original Boolean check is a timing control
+and should be omitted in a production substitution. All joins can then
+keep their original statements. This slice by itself says nothing about
+the other ranks or the guard.
