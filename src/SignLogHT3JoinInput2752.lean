@@ -60,6 +60,7 @@ theorem divisor_nat {m : Nat} (h : Fits m) : (divisor m).toNat = m := by
 theorem JAt.input (h : JAt b r M pcv f c st cur q s) :
     ∃ g : HT3.Loop.Layout, g.f = (frame f).toNat ∧ g.a = listStart q f ∧ g.r = c f ∧
       g.d = outStart q f ∧ g.cap = cap f ∧ g.kids = (frame (2*f)).toNat ∧
+      g.m ≤ cap (2*f) ∧ g.n ≤ cap (2*f+1) ∧
       HT3.Loop.Input g (frame (f/2)).toNat (M (f/2)) s := by
   have lo := h.lo; have hf := h.hi
   have FN (j : Nat) (hj : j < 824) : (frame j).toNat = 0x92000 + 64*j := frame_nat (by omega)
@@ -107,7 +108,7 @@ theorem JAt.input (h : JAt b r M pcv f c st cur q s) :
       ⟨by omega, by unfold outStart; omega⟩, ⟨by unfold outStart; omega, by unfold outStart; omega⟩,
       ⟨by unfold outStart; omega, by unfold outStart; omega, by unfold outStart; omega⟩,
       ⟨by unfold outStart; omega, by unfold outStart; omega, by unfold outStart; omega⟩⟩
-  refine ⟨g, rfl, rfl, rfl, rfl, rfl, rfl, ⟨⟨⟨by show 0x2060 ≤ (frame (f/2)).toNat; omega,
+  refine ⟨g, rfl, rfl, rfl, rfl, rfl, rfl, lenL, lenR, ⟨⟨⟨by show 0x2060 ≤ (frame (f/2)).toNat; omega,
     by show (frame (f/2)).toNat % 8 = 0; omega,
     by show (frame (f/2)).toNat + 64 ≤ (frame f).toNat; omega⟩,
     ⟨by show (frame f).toNat % 8 = 0; omega, la⟩,
