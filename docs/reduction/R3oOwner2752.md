@@ -384,3 +384,27 @@ ReaderOwnerLayout2752 implements this composition as Basis.facts.
 Basis.exterior and Basis.high concern only the permutation and carry.
 The remaining ready premise supplies machine execution on a good
 nonoverflowing tree, given the proved packet readbacks.
+
+### Exact pair-table readback
+
+Use Wire.tickets and Wire.rootTickets directly to express P in Lean.
+Write byte s j for (s.getByte (MenuMiss.w (0xffb400+j))).toNat.
+
+    def Reads {n : ℕ} (s : MachineState) (j : ℕ) (pair : Fin n × Fin n) :=
+      byte s (2*j) = pair.1.val ∧ byte s (2*j+1) = pair.2.val
+
+    theorem root_read (high : High (initialState legacy2752 .sign input) t)
+        (w : Width) (j : Fin (rootCount w)) : Reads t j.val (rootTickets w j)
+    theorem half_read (high : High (initialState legacy2752 .sign input) t)
+        (w : Width) (j : Fin (halves w)) : Reads t j.val (tickets w j)
+
+Drop 84 ROM blocks by the skip lemma of SignMenuRun. Check the
+prefix of 2·rootCount bytes against flattening the corresponding
+rootQueue prefix, each pair contributing the list of its two values.
+Check the first 50 against queue in the same way. These are four
+closed list equalities. For any pair list, induction on its index
+shows that flattening moves the two entries to 2j and 2j+1, since
+the cons case prepends exactly two elements. Read the same bytes
+in initialState by initialState_sign_getByte_data, then use High at
+the aligned words. Thus the computation is linear in the table size
+rather than repeatedly indexing the whole image.
