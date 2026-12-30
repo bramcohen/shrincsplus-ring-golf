@@ -255,3 +255,44 @@ set of supported calls established by the physical preparation.
 
 ReaderFieldsDeterminism2752 provides the fixed-oracle panel for all
 calls and common_queries for two oracle computations.
+
+## Comparing saved triples without comparing scratch memory
+
+Consider Front x d w y u z a b and Held a b s t at the callback.
+The relevant guard and deep marks equal the triples of **b**, the
+isolated first seek. Indeed f.pair.fixed holds between a and b.
+Transport by FixedHead.move with Held.left and the identity on b.
+Consequently every one of the 45 low saved slots is independent of
+all steps between first seek and callback, on the physical side.
+There is no need for equal callback counters.
+
+For 69 through 133 unpack f.trail at z. Move that same HeadTrail
+first to a by f.pair.first.storage, then to s by Held.left. At
+layer l and j < count l use triple_mark to read the revealed record
+from the first state of that layer. These states do not change under
+Prior.move. Dispatch n < 91 to ht0 with j=n-69, n < 112 to ht1 with
+j=n-91, and the rest to ht2 with j=n-112. This yields all 65 saved
+upper triples from the three selected reveal sources. The layer name
+here is the child handoff, one below the wire layer.
+
+To compare the isolated results one can avoid requiring equal step
+counts. Take two Prefix and TracePrefix executions from the same
+isolated start up to typed returns of the same profile. Require hash
+agreement only on their common queries. Replay both under Issue.glue.
+By evaluating the prefix at zero and using CapIssue.stopped each
+endpoint is Arrived under that hash. TypedSig.halt works with *any*
+hash, so continue both endpoints under the glued hash to successful
+halts. Arrived.halt_post identifies the halts. The two stored output
+equations now equate their packed signatures. Wire.pack_injective
+gives equality of the typed signatures. This covers even differing
+numbers of rejected callbacks. No equality of the model's zeroed
+upper fields with physical upper fields is implied. The comparison
+uses only the projection that was transferred to the isolated run.
+
+In particular the lower read projection transfers if two isolated
+returns are attached to offers, with the same early triples as their
+respective physical searches. Recover guard and marks 2 through 45
+by OwnerFinish.input at 1 and 4 through 47, where expected and
+replacement both miss. Thus equality of the isolated typed returns
+gives equality of all low saved slots. This use of common requests is
+local to the owner segment and excludes the initial salt request.
