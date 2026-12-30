@@ -22647,4 +22647,5 @@ globs = [
   "SignLogStoreSite2752",
   "SignLogKeepBand2752",
   "SignLogMatchedWalk2752",
+  "SignLogHeapRuleMatchRun2752",
 ]
