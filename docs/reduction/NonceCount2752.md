@@ -756,3 +756,58 @@ liveSource now give SourceData from the four base fields and the
 active control certificate. This comparison is for arbitrary
 histories. It does not require deciding which signatures occurred
 on either real run or equating the full ordinary tables.
+
+## The actual completed column index
+
+Let P be the compiled template, N = Q - 6 and Ω = P.space N.
+Use the scope of the installed grid with extra domain equal to
+the union of the bank, trialSites and the image of all salt and
+message pairs under msg. Scope inclusion gives the three
+coverages and scope_request gives all coefficient addresses.
+No bound here relies on a particular cardinality of this extra set.
+
+Take the column room inequality of P against originalAt, for
+example from ColumnLaw.room. At each pair i,j the fillFallback
+permutation π on LocalPool preserves the private tape and sends
+the placed rows to original rows with the same before table.
+Define back w i j as the original table of π w. As in
+Template.realize, P.before_eq then identifies the before table
+on every expanded point w with the installed table of
+P.poolIndex N π w, including on the fallback branch. Private
+tapes agree. Keep this equivalence instead of taking only
+its pushforward probabilities.
+
+Use Draw.free with P.fibres to get a second permutation ρ on Ω
+with before (ρ w) = lastTable w and coins (ρ w) = coins w.
+Thus e i j = ρ.trans (P.poolIndex N π) is an equivalence to
+
+    Pool a D (Tickets T.p × R × Tables D × Tp N × P.spare).
+
+For any draw with such e and these two readout identities, take
+the grid base to consist of the two halves, the raw ticket,
+the coin ticket and the entire residual factor of the pool.
+The ordinary table coordinate is the only remaining coordinate.
+Use L = Unit, W = Tab D, A b = Tab D, Aux b l = Unit, the
+identity permutation, and the two trivial product splittings.
+Send (w,i,j) to this base, unit and the ordinary table of e i j w.
+To invert, put the unchanged three factors around the table in
+pool order and apply (e i j).symm. Both inverse equations follow
+from the corresponding equivalence laws at the recovered halves.
+By reduction completed returns the ordinary table, so destination
+is the last table on the nose. Projection of the base gives
+the secret key. Equal bases give equal private tapes via the
+coin ticket, without identifying the input w.
+
+On a usable w, the raw ticket value is the actual member's raw
+table. Indeed read the installed table at every coefficient
+address and gather. On one side read_installed returns the raw
+ticket. On the other, request_gen and lastKeeps reduce the last
+reply to the expanded gate at this address. fullGate_genuine
+drops the extra free words and Ordinary.installed_raw recovers the
+member's table. Thus the first GrantData field is automatic
+when the input uses the member raw table. Finally P.hasSpare
+and Nonempty R give Nonempty P.aux. Under T.Represents keys
+apply carrier_count to this auxiliary type. Usability reduces
+to ready by definition, giving the exact size premise with
+ε = lostMass F T independently of the fallback. No selection of
+a fallback by this argument supplies the room inequality itself.
