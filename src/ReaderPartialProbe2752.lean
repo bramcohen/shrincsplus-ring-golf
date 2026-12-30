@@ -7,7 +7,8 @@ open Finset
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
-set_option maxHeartbeats 600000
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 22000
 set_option exponentiation.threshold 550
 
 variable {D : Type} [Fintype D] [DecidableEq D]
@@ -36,11 +37,15 @@ theorem partial_average (small : ∀ i, (E i).card ≤ 24)
       edit q p ∈ box E ∧ r (edit q p) ≠ none ∧
       (⟨Function.update (edit q p) (q (edit q p)).1 (q (edit q p)).2,
         edit q p (q (edit q p)).1⟩ : Pair D) = p := by
-    obtain ⟨hx,j,hj⟩ := mem_filter.mp (mem_sigma.mp hp).1
+    unfold starts at hp
+    rw [mem_sigma, mem_filter] at hp
+    obtain ⟨⟨hx,j,hj⟩,hu⟩ := hp
     have hq : q p.1 = (j,p.1 j) := by simp [q,hj]
     have valid : edit q p ∈ box E := by
       apply legal E q
-      exact mem_sigma.mpr ⟨mem_filter.mpr ⟨hx,by simp [hit,hq]⟩,(mem_sigma.mp hp).2⟩
+      unfold edits
+      rw [mem_sigma, mem_filter]
+      exact ⟨⟨hx,by simp [hit,hq]⟩,hu⟩
     have eq := stable p.1 hx j (p.1 j) hj (edit q p) valid (by
       intro k hk
       simp [edit,hq,Function.update_of_ne hk])
