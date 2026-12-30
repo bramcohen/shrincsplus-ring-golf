@@ -1873,3 +1873,5 @@ All three opening inequalities and all steps of the induction to
 ReplayBound remain unchanged. Only the width propositions and openings
 need closed numerical evaluation. In particular no new parent imports
 a slice of its own output.
+
+[ShrinkMaskCut2752](../../src/ShrinkMaskCut2752.lean) isolates the requested singleton at x-lo. The standalone fits_at reported [propext, Quot.sound] with sampled peak 422,723,584 bytes. Integrated report pending.
