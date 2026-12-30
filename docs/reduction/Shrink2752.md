@@ -2234,3 +2234,5 @@ kernel checks. Pilot planes 4 and 5 with whole-function equality
 and substitution in the old checkedPlane theorem. The new producer
 depends on ChainBinsLookup, which reaches SmallBase but no SmallPlane.
 Do not use this producer as an input to SmallBase.
+
+The two pilots retain 168 branches. Verified original bit lengths and absence of nonzero codes with zero magnitude. Total 8,325 bytes including 783 shared in place of 369,871. Four reports pending for samePlane and trialPlane at 4 and 5.
