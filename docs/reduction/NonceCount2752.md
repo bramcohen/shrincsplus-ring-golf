@@ -241,3 +241,29 @@ two quarter endpoints at the ranks given by Width.coord. Hence a
 list indexed injectively by those ranks satisfies Extracts when
 its entries are those fills at the common degree. This separates
 the packet address and rank facts from the decoding arithmetic.
+
+### Address of a fill
+
+For a 64-bit word u the natural value of u shifted left 62
+is (u mod 4) times 2^62, and for shift 63 it is (u mod 2)
+times 2^63. In either case bitwise or with a lower field of
+value smaller than the shift factor is addition. Use these
+identities on the eight words of MenuChain.packet. In word five
+the contribution from y.hi is y.hi times 2^62 since y.hi < 2.
+This leaves bit 63 free for x.lo. That bound is essential, since
+a second bit of y.hi there could change the low bit of x.
+No analogous assumption on x is needed.
+
+Weighting words by successive powers of 2^64, words three through
+five give y.lo plus 2^64 y.mid plus 2^128 y.hi, shifted by 254,
+and words five through seven give the analogous value of x with
+x.hi reduced modulo two, shifted by 383. This follows by grouping
+each low remainder with its upper quotient. Word two vanishes,
+word one gives serial times 2^64 and word zero is the header.
+Thus the query equals ringQuery on these operands, provided header
+and serial match. In a unary read y is zero. Substituting base
+256 + site times 2^14 + row times 2^26, adding 256e for the
+unary serial or 1792 plus nonce times 2^32 for the pair, gives
+exactly Ring.serial. A half right input is a previous unpack, so
+its high word is below two. The initial quarter right input
+requires the corresponding bound on the loaded child.
