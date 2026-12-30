@@ -1521,3 +1521,5 @@ This is the two-array evaluation in WalkBill section 4 for exact
 naturals, including arbitrary states and both start modes.
 
 [SourceColdSum2752](../../src/SourceColdSum2752.lean) factors each guarded terminal cell into a linear sum over cold indices with a callback using the projected state.
+
+[SourceSelectedRow2752](../../src/SourceSelectedRow2752.lean) moves the sum over all sectors and masks inside each hot row, preserving the original lastRow valuation.
