@@ -1093,3 +1093,5 @@ of the address by four, preserving all other coordinates.
 [ShrinkCutCons2752](../../src/ShrinkCutCons2752.lean) adds a flat contribution and a shifted product to the tail, and identifies the original masks and repeated digits.
 
 [ShrinkCore2752](../../src/ShrinkCore2752.lean) establishes the core cut and exact scalar for arbitrary edge lists under the digit and shift bounds.
+
+[ShrinkConvolve2752](../../src/ShrinkConvolve2752.lean) preserves edgesAcc exactly, including the fallback for a scalar at or above the radix.
