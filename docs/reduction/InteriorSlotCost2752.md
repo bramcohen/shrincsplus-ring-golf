@@ -432,3 +432,22 @@ the general fallback after site 45. This substitution changes
 no tables and has no assumption on the supplied donor lengths.
 It should remove one range traversal per flag per site and
 simplify 10 enable tests. Compare on the same six tests.
+
+### The ten ordinary inputs
+
+The scalar test passed. With supplied tables the checks at
+t = 15 and 17 fell to 196 and 205 ms. The ordinary branch
+has t ≤ 35 and j < t. Thus min(46,t+10)−t is exactly 10.
+Name the site values a through k (omitting i). The first two
+tariff inputs are a,b and the third is k. The seven remaining
+ones are the maxima of adjacent pairs in reverse order,
+ending at c,d. Apply the lower bound u to each of these ten
+inputs. The charge maximum remains the maximum of all ten
+original numbers, before applying the lower bound. Use
+max(a,b) = (a−b)+b to represent every maximum with two
+primitive operations. By expanding the literal ranges of
+lengths seven and ten, the expression then agrees term by
+term with perT. Only the ordinary branch changes. This
+eliminates fifteen indexed reads of the site list per flag
+and allows the ten site expressions to be shared by both
+the maximum and price computations.
