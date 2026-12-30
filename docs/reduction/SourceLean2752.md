@@ -688,3 +688,5 @@ Apply splitWidths directly in the same structural bound as source_joined,
 then use the same three small loads and refinedSum as source_walk.
 This needs just 23 pooled Walk comparisons. It does not imply the
 69 separate width bounds.
+
+[SourceWalkUnion2752](../../src/SourceWalkUnion2752.lean) collects three weighted width lists separately for the direct and ordinary stage-seven tariffs.
