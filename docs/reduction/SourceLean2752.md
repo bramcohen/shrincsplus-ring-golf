@@ -467,3 +467,5 @@ recurrence is too expensive to use directly for full kernel evaluation.
 [SourcePrefix2752](../../src/SourcePrefix2752.lean) gives an exact natural evaluation of commonPrefix for any terminal table at 1278 bits, with positive common scale.
 
 [SourceRoots2752](../../src/SourceRoots2752.lean) expresses the installed direct bound as a sum of three natural width numerators over positive units.
+
+[SourceNatural2752](../../src/SourceNatural2752.lean) reduces the retain bound to 26 direct integer comparisons and 69 compressed Walk score comparisons.

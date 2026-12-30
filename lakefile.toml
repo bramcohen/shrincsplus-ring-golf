@@ -5442,6 +5442,7 @@ globs = [
   "SourceLanePeaks2752",
   "SourceMaskPrice2752",
   "SourceMoments2752",
+  "SourceNatural2752",
   "SourcePrefix2752",
   "SourceRoots2752",
   "SourceRowContent2752",
