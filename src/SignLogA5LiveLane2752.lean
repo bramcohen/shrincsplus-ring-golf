@@ -36,7 +36,7 @@ structure Lane (A c : ℕ → ℕ) (L : Finset (Slot h)) (s : MachineState) : Pr
 
 theorem Book.lanes (a : Book A c L s t) (ok : Values h A c s) : Lane A c L s ∧ Lane A c L t := by
   constructor
-  · refine ⟨a.left,ok,?_,?_,fun z hz => (a.cache.live z hz).marks.2.1,
+  · refine ⟨a.left,ok,?_,?_,fun z hz => (a.cache.live z hz).marks.1,
       fun z hz q => ((a.cache.live z hz).nonce q).2.1⟩
     · intro j lo hi i lt e he
       obtain ⟨x,good,left,_⟩ := (a.rows j lo hi i lt).child a.left lo he
@@ -44,7 +44,7 @@ theorem Book.lanes (a : Book A c L s t) (ok : Values h A c s) : Lane A c L s ∧
     · intro z hz half side
       obtain ⟨y,hy,lt,left,_⟩ := (a.cache.live z hz).children half side
       exact ⟨y,hy,lt,left⟩
-  · refine ⟨a.right,a.values ok,?_,?_,fun z hz => (a.cache.live z hz).marks.2.2,
+  · refine ⟨a.right,a.values ok,?_,?_,fun z hz => (a.cache.live z hz).marks.2,
       fun z hz q => ((a.cache.live z hz).nonce q).2.2⟩
     · intro j lo hi i lt e he
       obtain ⟨x,good,_,right⟩ := (a.rows j lo hi i lt).child a.left lo he
