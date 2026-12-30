@@ -96,3 +96,31 @@ term is a multiple of T^n. Thus truncating first and multiplying
 by the new linear value gives the intended next word. Perform t
 increments in C then l in B and weight only at the end. This gives
 a reusable row word indexed by (l,t), independent of k and j.
+
+### Guarded bucket substitution and read costs
+
+Use the two centerGrow recursions with centerSeed as in the arithmetic
+proof. Sum the weighted centerWords before selecting k. The sum is
+an ordinary fold of the same natural weights used by Bucket.slim.
+By rangeFold the aggregate is the sum in centerWords_read.
+Since T=2^16240, the k-digit is (sum >>> (16240 k)) mod T by
+Nat.shiftRight_eq_div_pow and pow_mul. This is an optional replacement
+of slim inside the existing guard. On failure retain the old fallback
+read. Any choice depending on q or bucket size only preserves the
+same column, by the two guarded identities. Use the new path only
+for loads at least 12 and groups of at least eight rows in this
+trial. These are scheduling choices and need no numerical premise.
+
+The timings above covered arithmetic in production order only. For
+random access by (l,t), summing the 435 weighted words took 61.9 ms
+for one synthetic row with centerGrow and centerSeed. Reading every
+k separately by division then summing took 2.58 s. A shift and
+mask took 222 ms and a shift with remainder 276 ms. For eight rows
+with frequency 253 and first entry 1021+i, i=0,…,7, the same
+checksum across all triples took 764 ms after summing rows first
+with shift and remainder. The direct triple sum took 1.28 s.
+The two eight-row probes used no axioms. Peak sampled process-group
+memory rose from 805306368 to 1017511936 bytes. This timing would
+give 394 s for 4129 rows in groups of eight. The relative size of
+the groups and how expressions are shared by callers matter.
+This is not a budget estimate for all 95 comparisons.
