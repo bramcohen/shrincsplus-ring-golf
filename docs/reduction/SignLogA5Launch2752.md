@@ -47,3 +47,28 @@ Retain the outputs of initial_request and ht2_counts_word on the
 actual path. Add 310 and 424 to the two walk bounds. No successful
 halt is assumed. To remove TopBounds in launchGoal one still needs
 the HT3 boot producer for the tree identified by Returned.trace.
+
+## HT3 boot handoff
+
+In SignLogA5BootGoal2752 use the following exact obligations.
+
+```lean
+def topBoundsGoal : Prop := ∀ x : Paid, TopBounds x.tree
+
+def returnedBoundsGoal : Prop :=
+  ∀ sk m h roots tree, LogCap.BootProof.Returned sk m h roots tree → TopBounds tree
+
+def returnedRootsGoal : Prop :=
+  ∀ sk m h roots tree, LogCap.BootProof.Returned sk m h roots tree →
+    ∃ c, HT3.Opening.Roots tree c
+
+theorem boundsFromReturnedRoots (pr : returnedRootsGoal) : returnedBoundsGoal
+theorem boundsFromReturned (pr : returnedBoundsGoal) : topBoundsGoal
+theorem launchFromBoot (pr : topBoundsGoal) : launchGoal
+```
+
+Only topBoundsGoal is required. The other propositions give sufficient
+alternatives. Project x.returned for the actual tree, use boundsOfRoots
+on the existential witness if needed, then apply launchOfBounds at x.
+The Roots of SignRouteRootFields specifies allocation limits for lower
+trees. SignHT3SavedSource uses HT3.Opening.Roots as an input.
