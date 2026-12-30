@@ -47,10 +47,10 @@ variable {xs : List Arc} {ys : List Marker} (pos : Positions l N f xs ys m)
   (mark : Option (Fin m))
 open NearArc Target
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry (size)
-variable (e : Enumerated xs) (small : ∀ z ∈ ys, inside z)
+variable (e : Enumerated xs) (small : ∀ z ∈ ys, Contacts.Sieve.Small.inside z)
 
 include e small in
-theorem coordinate (a : Pick xs ys) :
+theorem pick_coordinate (a : Pick xs ys) :
     0 ≤ coordX xs ys a ∧ coordX xs ys a ≤ size (pickAge xs ys a) ∧
     (pickAge xs ys a = 8 → 0 < coordX xs ys a) ∧
     (coordX xs ys a = size (pickAge xs ys a) →
@@ -83,7 +83,7 @@ end Book
 end Menus
 end MarkerTerms
 
-#print axioms MarkerTerms.Menus.Book.Run.coordinate
+#print axioms MarkerTerms.Menus.Book.Run.pick_coordinate
 #print axioms MarkerTerms.Menus.Book.Run.right_unique
 end WordTariff.Histories
 end

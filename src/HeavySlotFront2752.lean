@@ -46,7 +46,7 @@ variable {xs : List Arc} {ys : List Marker} (pos : Positions l N f xs ys m)
   (mark : Option (Fin m))
 open NearArc Target
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry (size)
-variable (e : Enumerated xs) (small : ∀ z ∈ ys, inside z)
+variable (e : Enumerated xs) (small : ∀ z ∈ ys, Contacts.Sieve.Small.inside z)
 
 def FirstRoles (ord : Fin m ≃ ↥(A ∪ R)) :=
   ∀ a, ∃ i, (W.layout.atSite (ord (pos.marker a)).val).role = .first W.layout.first i ∧
@@ -59,7 +59,7 @@ theorem at_front (group : Boundary W k l N x f B h T t b R A J names u pos)
     (a : Pick xs ys) :
     Front W k l N f B h T t b R A J names u p (pos.marker a) := by
   obtain ⟨i,role,hi⟩ := roles a
-  obtain ⟨lo,up,strict,last⟩ := coordinate e small a
+  obtain ⟨lo,up,strict,last⟩ := pick_coordinate e small a
   refine ⟨i,role,coordX xs ys a,lo,by rw [hi]; exact up,?_,?_,?_⟩
   · rw [hi]
     exact (pin a).2

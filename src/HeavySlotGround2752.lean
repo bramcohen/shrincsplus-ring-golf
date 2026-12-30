@@ -46,7 +46,7 @@ variable {xs : List Arc} {ys : List Marker} (pos : Positions l N f xs ys m)
   (mark : Option (Fin m))
 open NearArc Target
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry (size)
-variable (e : Enumerated xs) (small : ∀ z ∈ ys, inside z)
+variable (e : Enumerated xs) (small : ∀ z ∈ ys, Contacts.Sieve.Small.inside z)
 variable (ord : Fin m ≃ ↥(A ∪ R))
 variable (M : Fin 11 → Words.Mask) (cs : List (Code X))
 variable (I : Uniform2752InteriorBandRates.Inputs) (D : X → ℕ)
@@ -57,7 +57,7 @@ structure Ground : Prop where
   early : W.layout.first.val < 36
   mode : Modes W k l N x f free B h T near J early
   enum : Enumerated xs
-  inside_all : ∀ z ∈ ys, inside z
+  inside_all : ∀ z ∈ ys, Contacts.Sieve.Small.inside z
   own : W.Owned
   choice : (xs,ys) ∈ W.choices
   sink : ∀ i ∈ R, (W.layout.atSite i).role.root = none
