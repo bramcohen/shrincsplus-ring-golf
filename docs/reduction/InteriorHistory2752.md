@@ -589,3 +589,50 @@ incoming term of value one already exceeds a zero falling cap.
 [HistoryDiscount](../../src/Uniform2752InteriorHistoryDiscount.lean)
 derives the falling cap from the same live budget and early or late
 price bounds, then applies selection discounts to the history sum.
+
+## 7. Finite implementation of sorting and token carry
+
+Here are more precise statements for the two reindexings of §6.
+Write X = Fin m → D for a string of dates, σ for a permutation of
+Fin m, and sort x for x composed with a chosen sorting permutation
+p(x). Only sort(x ∘ σ) = sort x is needed. The image of sort
+is the set of canonical strings. For each canonical string a put
+
+    M(a) = ∏ d, (card {i | a i = d})!
+    F(a) = {x | sort x = a}.
+
+For a nonnegative weight W on the canonical strings, the direction
+needed in Arrival.law_bound is
+
+    ∑ a ∈ image sort, W(a)/M(a) ≤ ∑ x, W(sort x)/m!.
+
+Indeed send σ to x = a ∘ σ and τ = σ ∘ p(x). Since sort a = a,
+we have x ∈ F(a) and a ∘ τ = a. Restrict τ and its inverse to
+each date fibre. Together these permutations and x recover σ by
+composition with the inverse of p(x). Thus m! ≤ |F(a)| M(a).
+Multiply through by W(a) and sum by fibres. This inequality alone
+suffices, even without the reverse injection in BandWordCount.
+Take W after summing the run choices carried by each fixed list.
+The product of dated prices after deductions is evaluated in
+sorted order. Unsorted run weights agree after permuting their
+coordinates, so every right-hand term has the required rank rule.
+A common factor such as (2B)^(−m) may be applied on both sides.
+
+For the carry step keep a finite set S of full histories, a first
+choice x(h) and a remaining history r(h) with (x,r) injective on S.
+For each x let T(x) contain the image of its fibre under r. Assume
+
+    0 ≤ w(x), 0 ≤ v(x,r), cost(h) ≤ w(x(h)) v(x(h),r(h)),
+    ∑ r ∈ T(x), v(x,r) ≤ V.
+
+Regroup by x. Within each fibre replace histories by their distinct
+images, enlarge to T(x), apply the suffix bound V, and sum to get
+(∑ x, w(x)) V. This uses injectivity only within a fixed x, so
+the order inherited from each preceding choice need not be shared
+across choices. A different enumeration is an equivalence of
+the remaining choices, preserving the sum by change of variables.
+The empty suffix uses the single empty history of weight one.
+Iterate for eleven blocks, or send the complete tuple of choices
+to the product comparison of HistoryFiber. The latter only needs
+an injection into the full tuple space, since infeasible tuples
+have zero preimage weight.
