@@ -845,3 +845,28 @@ components using common point, profile and cap. The selected-slot
 and upper tests above give the rest. Apply the equalities in both
 directions to obtain Recorded, with the off-place active condition
 also giving its flag field by trialKept.
+
+### From pairwise cache locality to the grid
+
+For usable copies y,z write r(y),r(z) for the original signed rows
+at their inverse-link indices. Assume that if base y = base z and
+the two final trial hashes agree on q in D away from p, then
+MenuMatch p holds from r(y).menu to r(z).menu. This is a condition
+on the cache before compilation. Compilation changes only tree,
+keep and fixed. The chain predicate ignores keep and all the
+projections in MenuMatch are unchanged.
+
+Fix a usable copy w. At b,p,H choose any usable z with base z = b
+and snapshot p D of its trial hash equal to H. Return the original
+menu at z if there is such a z, and the original menu at w otherwise.
+At the observation of y the set contains y, so the chosen z has
+the same base and snapshot as y. Evaluation at each q in D away
+from p gives the required hash agreement. Pairwise locality now
+gives MenuRows. In particular the construction does not require
+that the masked hash itself be a possible complete execution.
+
+If there is no usable w, assemble the grid directly. Its hash,
+common, payment and source gate are the usual ones. Both the grid
+witness and the local replay conclusion take a usable copy as
+input, so follow by contradiction. This avoids requiring any
+inhabitant of V or of the menu type in an empty population.
