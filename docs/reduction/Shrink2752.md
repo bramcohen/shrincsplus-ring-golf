@@ -1607,3 +1607,37 @@ pairs with their route identifiers. The generated modules include
 uses the resulting identity in priceEq and the original acceptance
 argument. The full degree 34 proof is separate. Both sets of
 numerical checks await kernel validation.
+
+### Exact bank elimination
+
+The eight Exact banks entries in ExcludedRoute2752 contain 128
+literal lists. There is no need to introduce that many separate
+replacement definitions. In the five producers one, double,
+shutTarget, shutSide and lag, the archived bank_eq proves
+
+    ∀ p : List Bool, bank p = data p.
+
+The explicit clauses cover all sixteen four-bit patterns and the
+fallback computes data p on every other length. Use data itself
+as the new bank. The same equation now follows by reflexivity.
+The evaluation statement follows by the same rewrite and the
+existing packedAB_eval or corresponding weighted theorem.
+A bridge to the original bank follows by symmetry of its bank_eq.
+This keeps the order and multiplicity of terms, even where
+different bit patterns give duplicate results.
+
+For AB the corresponding equation is abLookup_compute. Define
+abLookup by computeAB. For Compress set abCompressed bits to
+abCompact (abLookup bits). Its old and new results agree by
+abCompressed_compact and congruence of abCompact applied to
+abLookup_compute. Keep the proof about weighted sums of the
+compacted list. For Reduced the input is four Bools and the
+lookup result contains a private structure type. Replace lookup
+by raw and keep the projection calculation in quickRanks_eq.
+Compare the two observable List RankAtom outputs by transitivity
+through fastRanks rather than identifying separately declared
+Basis types. None of the equalities compares mere list lengths.
+
+This is a producer substitution only. The sum of source sizes
+does not measure numerical evaluation cost, and any consumer that
+reads individual literal names needs a formula there as well.
