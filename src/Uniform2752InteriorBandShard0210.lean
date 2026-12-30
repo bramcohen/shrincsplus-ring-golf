@@ -7,11 +7,12 @@ form). `inputsL_eq`: the literal band inputs of ShardCert0210 are
 `bandRateInputs 0 21`. `evalCert_eq`: given the certificate (`certB`), the
 evaluation with the certified prices is `evalBand`. `evalCertT_eq`: the same
 with the transport reuse tables `T` and merged tariffs (`certT`, `pricesT`).
-`evalCertC_eq`: the same with literal charge rows `C` (`certTC`, `pricesC`). -/
+`evalCertC_eq`: the same with literal charge rows `C` (`certTC`, `pricesC`);
+`evalCertF_eq` from `certF`, the same check through the grouped descriptors. -/
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands
 open Short2755.Primary.RootGame.Alias29.Contacts
-open Uniform2752InteriorBandShardCert0210 (inputsL inputsM cover21 direct0 tar21 tar21_eq certB cert_of_certB certT certTC slotOK perT_M)
+open Uniform2752InteriorBandShardCert0210 (inputsL inputsM cover21 direct0 tar21 tar21_eq certB cert_of_certB certT certTC slotOK perT_M certF certF_eq)
 noncomputable section
 set_option autoImplicit false
 
@@ -143,6 +144,12 @@ theorem evalCertC_eq (c : Case) (hc : c.1 = false) (prev : ℕ) (sel : List (Lis
     unfold evalCertC evalCert
     rw [e]
   rw [e2, evalCert_of_cert c hc prev sel hc0]
+
+/-- `evalCertC_eq` from the check through the grouped descriptors. -/
+theorem evalCertF_eq (c : Case) (hc : c.1 = false) (prev : ℕ) (sel : List (List ℕ))
+    (T : Uniform2752InteriorBandRates.Tables) (C : List (List (ℕ × ℕ))) (h : certF c sel T C = true) :
+    evalCertC c prev sel T C = evalBand 0 21 c prev :=
+  evalCertC_eq c hc prev sel T C (by rw [← certF_eq]; exact h)
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands
