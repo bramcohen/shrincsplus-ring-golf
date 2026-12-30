@@ -140,3 +140,30 @@ synchronous run took 1.06 seconds of profiler type checking and
 518368 KiB peak RSS. Both checked sums use only propext. The probe
 compares sums, so it measures cost without certifying the pointwise
 identity. The separate Python replay checks individual requests.
+
+## Parametric lane proof
+
+Use Wide.vec of width w+1 with H = 2^w. Write D = G+x−y for
+the guarded difference, where G repeats H. The equivalent selector
+
+    t = D AND G
+    y + (D AND (t − (t shifted right by w)))
+
+avoids two XOR operations. At a digit with x ≥ y the low bits of
+D are x−y, and otherwise the mask is zero. For the proof use
+Wide.plus, minus, times and band. The guarded digits lie in [0,2H).
+Testing the H bit gives H times the vector of comparison indicators,
+so shifting right by w recovers that whole vector by exact division.
+Subtracting it gives the repeated low masks. No shift distribution
+lemma for arbitrary packed digits is required.
+
+For a stride d pad the input with zero scores to d·2^k digits.
+Split a vector of length n+n at n by the finite sum addition formula,
+factoring out 2^(n·(w+1)) in the second sum. Wide.vecBound on the
+first half justifies division and remainder. Apply the selector, then
+recurse at k−1. For each final digit i < d, prove the output is an
+upper bound for every input digit at i+d·j with j < 2^k and is
+attained by one such digit. In the successor case use the two halves
+at j and j+2^(k−1), choosing the larger for attainment. Padding
+does not affect a nonnegative maximum. This uses one symbolic
+induction, with depths 6, 8 and 3 for the actual three tables.
