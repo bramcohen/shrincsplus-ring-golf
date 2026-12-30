@@ -1271,3 +1271,5 @@ the same bundle and stage induction proves equality for all loads.
 [SourceWideSplit2752](../../src/SourceWideSplit2752.lean) combines both halves at each destination and proves equality for every output price.
 
 [SourceWideRun2752](../../src/SourceWideRun2752.lean) propagates the equality through every stage up to seven for all prices. A no-import dense synthetic check with 16 pairs of 29 digits and linear sector prices took 371 ms combined versus 890 ms split in separate kernel measurements. Both checks used no axioms.
+
+[SourceWideCertificate2752](../../src/SourceWideCertificate2752.lean) uses the combined emission in the single sufficient Boolean for all 95 comparisons. Reduction of this Boolean remains open.
