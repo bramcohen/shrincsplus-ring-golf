@@ -334,3 +334,11 @@ argument of goodMap.
 
 [NonceClip](../../src/Uniform2752NonceClip.lean) proves the deterministic
 change bound by summing the two changed bucket indicators.
+
+[NonceAssembly](../../src/Uniform2752NonceAssembly.lean) imports the
+whole transcription. issueBound and hK are the population entry points.
+MapFacts records the three per-test tail conclusions needed after
+transport to the destination population. RepeatFacts indexes the
+first equalities by Fin 119808, filling unused slots with false. Actual
+row exposure, fibre identifications, and the first-equality cover for
+the installed records must still instantiate these structures.
