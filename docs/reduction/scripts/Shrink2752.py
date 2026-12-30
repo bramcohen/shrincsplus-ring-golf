@@ -121,7 +121,7 @@ def restore(word, group):
     return out
 
 
-def compact(src, group):
+def compact(src, group, words=None):
     line = src.split('def protos')[1].splitlines()[0]
     assert '(i%64)' in line
     saved = 0
@@ -139,8 +139,73 @@ def compact(src, group):
         for i in range(64):
             tail = packed >> ((offsets >> (16*i)) % 65536)
             assert restore(tail, group) == (chunk >> (1029*i)) % (1 << 1029)
-        saved += len(token) - len(f'(restore {group} {hex(offsets)} {hex(packed)} (i%64))')
+        expr = f'(restore {group} {hex(offsets)} {hex(packed)} (i%64))'
+        if words is not None:
+            words.append(expr)
+        saved += len(token) - len(expr)
     return saved
+
+
+def stores(root, dest):
+    for depth in (3, 4, 9):
+        base = f'Uniform2754ChainCompactStore{depth}'
+        src = (root / (base+'.lean')).read_text()
+        group = max((4, 6), key=lambda n: compact(src, n))
+        words = []
+        compact(src, group, words)
+        raw = src.split('def protos (i : ℕ) := fieldAt 1029 ')[1].splitlines()[0]
+        tree = raw.removesuffix(' (i%64)')
+        assert tree != raw
+        it = iter(words)
+        new = re.sub('0x[0-9a-f]+', lambda m: next(it), tree)
+        assert next(it, None) is None
+        ns = f'Uniform2754.ChainCompact.Page.Dataset.ClosedB{depth}'
+        out = ('import ShrinkProto2752\n' + src.replace(f'Dataset.B{depth}', f'Dataset.ClosedB{depth}')
+               .replace('fieldAt 1029 ' + raw, new)
+               .replace('def protos', 'open ShrinkProto2752 (restore)\ndef protos'))
+        assert 'fieldAt 1029 ' not in out
+        emit(dest, base+'Closed2752.lean', out)
+        tokens = iter(re.findall(r'if i < (\d+)|0x[0-9a-f]+', tree))
+
+        def prove(indent):
+            k = next(tokens)
+            if not k:
+                return [indent + 'refine ShrinkProto2752.leaf i _ _ _ _ ?_',
+                        indent + 'decide +kernel']
+            result = [indent + f'refine ShrinkProto2752.fork i {k} (fun z => fieldAt 1029 z (i%64)) ?_ ?_']
+            for _ in range(2):
+                branch = prove(indent+'  ')
+                branch[0] = indent + '· ' + branch[0][len(indent)+2:]
+                result.extend(branch)
+            return result
+
+        proof = '\n'.join(prove('  '))
+        assert next(tokens, None) is None and proof.count('decide +kernel') == len(words)
+        old = f'Uniform2754.ChainCompact.Page.Dataset.B{depth}'
+        bridge = f"""import {base}
+import {base}Closed2752
+import ShrinkProtoLeaf2752
+
+namespace {ns}
+set_option maxRecDepth 24000
+set_option maxHeartbeats 16000000
+set_option exponentiation.threshold 180000
+
+theorem protos_eq (i : Nat) : protos i = {old}.protos i := by
+  unfold protos {old}.protos
+{proof}
+
+theorem lookup_eq (k slot : Nat) : lookup k slot = {old}.lookup k slot :=
+  protos_eq (base k + slot)
+
+theorem read_eq (q u i : Nat) : read q u i = {old}.read q u i := rfl
+
+#print axioms protos_eq
+#print axioms lookup_eq
+#print axioms read_eq
+end {ns}
+"""
+        emit(dest, base+'Bridge2752.lean', bridge)
 
 
 def saving(root, m, src):
@@ -305,6 +370,11 @@ def rankings(root, tsv, rev=None):
 
 
 if __name__ == '__main__':
+    if len(sys.argv) == 4 and sys.argv[1] == '--stores':
+        dest = Path(sys.argv[3])
+        dest.mkdir()
+        stores(Path(sys.argv[2]), dest)
+        sys.exit(0)
     if len(sys.argv) == 4 and sys.argv[1] == '--tables':
         dest = Path(sys.argv[3])
         dest.mkdir()

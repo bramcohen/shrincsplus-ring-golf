@@ -667,3 +667,22 @@ files emitted by --tables when individual pair names are unused.
 [ShrinkProto2752](../../src/ShrinkProto2752.lean) implements the delta decoder and the branch congruence fork. The standalone fork theorem uses no axioms. A 64-read constant-row kernel test took 163 ms.
 
 [ShrinkProtoLeaf2752](../../src/ShrinkProtoLeaf2752.lean) lifts the 64 residue comparisons to an arbitrary index. A standalone three-leaf comparison using the fieldAt formula checked without axioms.
+
+Run the generator with `--stores` and a fresh destination. The three
+Closed modules total 3,763,868 bytes versus 4,621,371 originally.
+With ShrinkProto2752 the saving is 856,716 bytes. The Bridge modules
+import both versions for audit only. Production would use just the
+closed versions and still run price checks. The generator checks
+8,512 row decodes. Stdout SHA-256
+`b14a47f2ea93e55e45d44c479d10e814ead3fc65131a595dac30690d0bd33939`.
+
+    64a4ec4d97466cfec048461d60d7e1ae649a472113e4c06aeb7de3b59246b8f8 Uniform2754ChainCompactStore3Closed2752.lean 1435686
+    430271405ea83a7f701ad99c038e8765417416abe3ba9db3925110a14b4bdbea Uniform2754ChainCompactStore3Bridge2752.lean 6488
+    064d873b4b959fa0454ff49103d1cea5bec0791eeb700cf5f19f3f5f78cc163d Uniform2754ChainCompactStore4Closed2752.lean 1416800
+    637d3ebed77269bc87b969ad10e4fcefd38684b11d1c08d3242eb3f54591f7e6 Uniform2754ChainCompactStore4Bridge2752.lean 6136
+    e8bb59dc2d91e8bee7165a7b03cb756b8f24c71ea7fbae902c71646bd7187b8c Uniform2754ChainCompactStore9Closed2752.lean 911382
+    b9ad635a82436a44bcec9d544acaafa4d49d35b21154eeafdd747f5b824c22d5 Uniform2754ChainCompactStore9Bridge2752.lean 11774
+
+Each Bridge checks protos_eq for all natural indices and derives
+lookup_eq and read_eq. These are queue probes. The full kernel cost
+has not been measured.
