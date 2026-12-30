@@ -88,3 +88,36 @@ hypothesis `Concrete.chronological` requires the per-history budget
 for the normal account and for each near account separately.
 These are the chronological, matching and root estimates of
 [RetainedContact §§3–6](RetainedContact2752.md).
+
+## Counting the moves in a block
+
+Fix the history, tape, compulsory label (if any) and ordering of
+additional labels. A draw has a set of observed coordinates, including
+the divergent bit if it diverges before the end of the block. For an
+observed set of size L, the matching fill has multiplicity zero if
+there is any disagreement there, and multiplicity 2^L otherwise.
+Indeed the xor value off the set is forced, and the value on the set
+is ignored. An independent prefix pad leaves the observed set alone
+and contributes 16 choices. These facts apply also to L = 0.
+
+Write C for the entering count, m for all arrivals, f for the number
+of compulsory arrivals (zero or one) and l = m − f with natural
+subtraction. There are l+1 prefix pads. Even a missing compulsory
+draw has a fill and a pad. Thus after removing the pad volume, each
+valid ordering contributes the product of the powers 2^L, times 16
+when the compulsory draw is absent. The only further test on the
+ordered arrivals is the equality of their recorded and requested
+turns. Summing the valid orderings over the blocks factors by
+independence of the fills.
+
+On the price side, after removing the same pad volume, multiply the
+direction price by 16^(C+l+1) l! for the fills and permutations.
+The result is
+
+    16^(l+1−m) · (p−C)_l / 4096^l.
+
+This equality needs no positive lower bound on p−C. The exponent is
+nonnegative since f ≤ 1. When m ≥ f, it is exactly 1−f, accounting
+for the same unused compulsory fill as on the counting side. Keeping
+the exponent as l+1−m lets the price identity apply before checking
+feasibility.
