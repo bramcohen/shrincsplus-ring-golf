@@ -32,9 +32,9 @@ theorem base :
 
 variable (hj : j < 36)
 
-def prefix (m : ℕ) := zeros (take j hj (Reentry.draw k r).1.2) m = true
+def zeroPrefix (m : ℕ) := zeros (take j hj (Reentry.draw k r).1.2) m = true
 
-theorem zero_bit {m : ℕ} (hm : m < 6) (h : prefix k r j hj (m+1)) :
+theorem zero_bit {m : ℕ} (hm : m < 6) (h : zeroPrefix k r j hj (m+1)) :
     (firstFrame k r j).turnBit false = (Event.path k r).dir (j+1+m) := by
   have hz := (zeros_iff _ _).mp h m (by omega)
   unfold turnAt at hz
@@ -45,13 +45,13 @@ theorem zero_bit {m : ℕ} (hm : m < 6) (h : prefix k r j hj (m+1)) :
   cases e : (firstFrame k r j).reverse <;> cases b : Event.turn r (j+m+1) <;>
     simp [FrameOf.turnBit,e,b] at hz ⊢
 
-theorem at_size {m : ℕ} (hm : m ≤ 6) (h : prefix k r j hj m) :
+theorem at_size {m : ℕ} (hm : m ≤ 6) (h : zeroPrefix k r j hj m) :
     (firstFrame k r j).atSite m ((Event.path k r).site (j+1+m)) (Geometry.size m) := by
   induction m with
   | zero => simpa [Geometry.size] using base k r j
   | succ m ih =>
-    have hp : prefix k r j hj m := by
-      unfold prefix at *
+    have hp : zeroPrefix k r j hj m := by
+      unfold zeroPrefix at h ⊢
       rw [zeros,Bool.and_eq_true] at h
       exact h.1
     have hs := (firstFrame k r j).stepSite (ih (by omega) hp) false
