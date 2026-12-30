@@ -32,6 +32,7 @@ structure Descriptors (h : Height) (p : Place) (s t : MachineState) : Prop where
   left : Fixed h p s
   right : Fixed h p t
   limits : ∀ i, 1 ≤ i → i < 2*h.count → limitAt t i = limitAt s i
+  root : word s (framePtr 1) 12 = Uniform2752.JoinLabel.divisor 128
   divisors : ∀ i, 1 ≤ i → i < h.count → word t (framePtr i) 12 = word s (framePtr i) 12
 
 theorem firstFixed (start : SearchStart h s t) (hdr : JoinHeaders.Installed h t)
@@ -40,10 +41,18 @@ theorem firstFixed (start : SearchStart h s t) (hdr : JoinHeaders.Installed h t)
   have tree := (congrArg BitVec.toNat eq).trans atPos.pos
   exact ⟨hdr,(congrArg BitVec.toNat (ready.position.trans ready.posCopy.symm)).trans tree,tree⟩
 
+theorem rootAt (start : SearchStart h s t) :
+    word t (framePtr 1) 12 = Uniform2752.JoinLabel.divisor 128 := by
+  obtain ⟨_,ready,_⟩ := start.installed
+  have e := (ready.innerAt 1 le_rfl (by cases h <;> decide)).modulus
+  have m : Stores.Owner.Heap.rowModulus (Stores.Owner.moduli h) 1 1 = 128 := by cases h <;> rfl
+  rw [m] at e
+  exact congrArg (BitVec.zeroExtend 64) e
+
 theorem descriptors {x : Paid} {d w a b : MachineState} {y : ℕ}
     (f : Front x d w y a b s t) : Descriptors (height x.p) x.p s t :=
   ⟨firstFixed f.pair.first f.headers.1 f.offers.1,firstFixed f.pair.second f.headers.2 f.offers.2,
-    fun i lo hi => congrArg BitVec.toNat (f.initial.limits i lo hi),f.initial.divisors⟩
+    fun i lo hi => congrArg BitVec.toNat (f.initial.limits i lo hi),rootAt f.pair.first,f.initial.divisors⟩
 
 def StaticWords (h : Height) (s u : MachineState) :=
   ∀ i, 1 ≤ i → i < 2*h.count → ∀ z : Word, z = 8 ∨ z = 32 →
@@ -75,6 +84,7 @@ theorem Descriptors.move (d : Descriptors h p s t) (l : Transfer h s u) (r : Tra
     Descriptors h p u v :=
   ⟨d.left.move l,d.right.move r,
     fun i lo hi => (r.limit lo hi).trans ((d.limits i lo hi).trans (l.limit lo hi).symm),
+    (l.divisor (i := 1) le_rfl (by cases h <;> decide)).trans d.root,
     fun i lo hi => (r.divisor lo hi).trans ((d.divisors i lo hi).trans (l.divisor lo hi).symm)⟩
 
 theorem spanStatic (hi : i < 128) (z : Word) (off : z = 8 ∨ z = 32) :
@@ -110,6 +120,7 @@ theorem Transfer.scan (hi : j < 128) (l : Lazy.Change (Deep.linked h s) u j) :
   omega
 
 #print axioms firstFixed
+#print axioms rootAt
 #print axioms descriptors
 #print axioms Fixed.move
 #print axioms Transfer.limit
