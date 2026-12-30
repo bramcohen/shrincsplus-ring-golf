@@ -415,3 +415,5 @@ All 9,671 match. The ranking output still hashes to
 `ed6523d59abe2efcd97f69774c452cd44a71f70e43f773c9ab63329c35a21f69`.
 This checks the fixed inventory only. It does not establish unchanged
 contents at equal length, discover new dependencies or refresh timings.
+
+[ShrinkGuardDot2752](../../src/ShrinkGuardDot2752.lean) proves the 49 simultaneous dot bounds from the protected comparison and both mass checks.
