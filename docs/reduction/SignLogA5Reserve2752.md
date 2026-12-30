@@ -65,5 +65,5 @@ rate throughout. The remaining rows start at width at least
 383289376, 364848416 and 373708256. At the root all cursors
 are zero. Adding 108, 267 times 4480, 84845 and 40 times
 1150000 gives at most 430570489. Adding 158869778 leaves
-76971154 spare within 666311421. This argument requires no
+76871154 spare within 666311421. This argument requires no
 a priori bound on total visits, suffix lengths or retries.
