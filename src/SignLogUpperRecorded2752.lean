@@ -41,7 +41,8 @@ theorem self_cover {α : Type} (h : Hash) (f : OracleComp HashSpec α) :
       Within {x | x ∈ q :: queryTrace h (k (h q))} h (k (h q))
     exact ⟨(List.mem_cons_self ..),within_mono (fun _ hx => List.mem_cons_of_mem _ hx) _ (ih (h q))⟩
 
-theorem record_bound {L : Type} (p : Place) (l : Layer) (low : l ≠ .ht0)
+-- SignLogOwnerReferenceCarry2752.md
+theorem recordBoundEvery {L : Type} (p : Place) (l : Layer)
     (u : Addr) (f : L → Place) (i j : L)
     (base : f i = basePlace p l) (chosen : f j = chosenAt p l) (y : ℕ)
     (ready : LogCap.Ready (initialState sub .sign (sk,m)) tree h mark 0 0
@@ -60,10 +61,20 @@ theorem record_bound {L : Type} (p : Place) (l : Layer) (low : l ≠ .ht0)
   have again : evalWithAnswerFn G F = evalWithAnswerFn H F :=
     replay H F (fun _ => 0) F (self_cover H F)
   have yes : (evalWithAnswerFn G F).1.pc = successPC l := by rw [again,success]
-  have b := paired_bound ready p l low G y yes
+  have b := pairedBoundEvery ready p l G y yes
   simp only [stage,AddressStages.select_eval,segment,evalWithAnswerFn_bind,restrict_eval,
     fromLeaf,evalWithAnswerFn_pure,base,chosen]
   exact b
+
+theorem record_bound {L : Type} (p : Place) (l : Layer) (low : l ≠ .ht0)
+    (u : Addr) (f : L → Place) (i j : L)
+    (base : f i = basePlace p l) (chosen : f j = chosenAt p l) (y : ℕ)
+    (ready : LogCap.Ready (initialState sub .sign (sk,m)) tree h mark 0 0
+      (evalWithAnswerFn h (launch sk m))) :
+    let stage := evalWithAnswerFn h (AddressStages.selectLeaf (segment sk m u
+      (fun v => fromLeaf (fun x => run v l y (f x)) i l)) j)
+    stage.2.1 = true → stage.2.2 < Lower.divisor (lower l) :=
+  recordBoundEvery p l u f i j base chosen y ready
 
 theorem previous_bound (ready : LogCap.Ready (initialState sub .sign (sk,m)) tree h mark 0 0
       (evalWithAnswerFn h (launch sk m)))
@@ -79,6 +90,7 @@ theorem previous_bound (ready : LogCap.Ready (initialState sub .sign (sk,m)) tre
       0 p.2.1 rfl rfl ((S sk m sa a).r3 h p).2.2 ready (reach.second (by decide))
 
 #print axioms self_cover
+#print axioms recordBoundEvery
 #print axioms record_bound
 #print axioms previous_bound
 end Alias29.U2752.SignerLog.Scan.TargetStages.Carry

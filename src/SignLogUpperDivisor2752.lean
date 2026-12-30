@@ -61,13 +61,14 @@ theorem won_bound {I : Inputs} {G : Heap} (req : Req v p l s)
   rw [eq,path_target out]
   exact Nat.mod_lt _ (by cases l <;> decide)
 
-theorem paired_bound {tree : MachineState} {mark : Mark} {input : ShrincsGolf.Input sub.sizes .sign}
+-- SignLogOwnerReferenceCarry2752.md
+theorem pairedBoundEvery {tree : MachineState} {mark : Mark} {input : ShrincsGolf.Input sub.sizes .sign}
     (ready : LogCap.Ready (initialState sub .sign input) tree g mark 0 0 v)
-    (p : Place) (l : Layer) (low : l ≠ .ht0) (h : Hash) (y : ℕ)
+    (p : Place) (l : Layer) (h : Hash) (y : ℕ)
     (ok : (evalWithAnswerFn h (run v l y (basePlace p l))).1.pc = successPC l) :
     readTarget (evalWithAnswerFn h (run v l y (chosenAt p l))).1 <
       Lower.divisor (lower l) := by
-  obtain ⟨s,t,a,b,same⟩ := paired ready p l low h y
+  obtain ⟨s,t,a,b,same⟩ := pairedEvery ready p l h y
   obtain ⟨I,tag,u,w,left,right,x,z⟩ := paired_out a b same
   cases tag with
   | none =>
@@ -76,7 +77,16 @@ theorem paired_bound {tree : MachineState} {mark : Mark} {input : ShrincsGolf.In
     exact absurd ok (Retry.base_zero path x.1 x.2.1 (by omega))
   | some G => exact won_bound (I := I) (G := G) b.2.1 right z
 
+theorem paired_bound {tree : MachineState} {mark : Mark} {input : ShrincsGolf.Input sub.sizes .sign}
+    (ready : LogCap.Ready (initialState sub .sign input) tree g mark 0 0 v)
+    (p : Place) (l : Layer) (low : l ≠ .ht0) (h : Hash) (y : ℕ)
+    (ok : (evalWithAnswerFn h (run v l y (basePlace p l))).1.pc = successPC l) :
+    readTarget (evalWithAnswerFn h (run v l y (chosenAt p l))).1 <
+      Lower.divisor (lower l) :=
+  pairedBoundEvery ready p l h y ok
+
 #print axioms paired_out
 #print axioms won_bound
+#print axioms pairedBoundEvery
 #print axioms paired_bound
 end Alias29.U2752.SignerLog.Scan.TargetStages.Carry
