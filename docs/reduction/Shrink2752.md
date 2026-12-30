@@ -2638,3 +2638,5 @@ Bank0 through Bank3 → Rank0 through Rank3. All 288 records match independently
     318fa24d0700303341ccf0fa875242e61b7f08a1e19b36e064e4999f6ac898bd
     6b799cc6473962ba82c10884f502287bfea2768dc0d5c5128b9fa2c3c2bd3632
     365a43c65c44c842b70e16254eb76f4721af83b111f3c11d6ad5b4c5d759cfdc
+
+Mean → Odds and Data → Bits. All 168 packed words round-trip. Net saving 41,012 bytes after the shared reader. SHA256 `72bf668269d21574faebdec0558994f8fd64248c9857f1b1320b71f92c9a7053` and `40cf027bd62dba35ec358d8149bd96aeffa561a24afab9623e6bc8f302b43b10`.
