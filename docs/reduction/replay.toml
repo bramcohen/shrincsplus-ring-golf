@@ -1424,3 +1424,7 @@ lines = ["1988 4 4935362373082652805254709"]
 note = "Uniform2754WorkerThreeInteriorCheap.md"
 lines = ["Guard coefficients 65 strict and 65 private", "Core fields 1535152 tail fields 155322"]
 
+
+[ReaderRowsShortLog2752]
+note = "ReaderShortListsLog2752.md"
+lines = ["  ell=3 (HT2): T_slots(old/new)=105160/105160 | repPairs(old/new)=144008104/144008104 (<2^28) | delta_old<2^-74 | delta_new<2^-74 | slack_below_Rates.loss=2.773e-16", "ALL R1 & R2 SIGNERLOG CHECKS PASSED."]
