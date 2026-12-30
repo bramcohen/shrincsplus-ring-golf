@@ -14,6 +14,8 @@ One HT3 insertion as a fixed-hash segment, in any image holding the shared hash 
   twin exit (resume, seek or use, by x7).
 -/
 set_option autoImplicit false
+set_option maxRecDepth 22000
+set_option maxHeartbeats 2400000
 
 namespace Alias29.U2752.SignerLog.HT3Walk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
