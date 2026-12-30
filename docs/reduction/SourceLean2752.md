@@ -845,3 +845,5 @@ Function extensionality gives equality of lists, so all subsequent
 folds and sorting are unchanged. Unlike the pooled version the width
 does not depend on the incoming weight. This also works without an
 upper limit on q or any tag premise.
+
+[SourceShiftBlock2752](../../src/SourceShiftBlock2752.lean) replaces individual incoming digits with exact shifts and proves equality of the whole forward batch at every step.
