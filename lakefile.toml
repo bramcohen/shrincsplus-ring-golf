@@ -2437,6 +2437,7 @@ globs = [
   "HT3LaunchRightStore2752",
   "HT3LaunchRiseStack",
   "HT3LaunchRoundExhaustedState",
+  "HT3LaunchRoundStack",
   "HT3LaunchRoundState",
   "HT3LaunchRoute2752",
   "HT3LaunchRouteLoaded2752",
