@@ -1593,3 +1593,5 @@ index 5. They separately test arithmetic and are not a proof for
 the remaining loads.
 
 [SourceRankPrice2752](../../src/SourceRankPrice2752.lean) substitutes the single digit in both cold sums while preserving the full terminal price.
+
+[SourceFinalCheck2752](../../src/SourceFinalCheck2752.lean) derives retain_final from one Boolean hypothesis and proves split_check for any interval boundary.
