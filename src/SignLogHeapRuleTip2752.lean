@@ -89,7 +89,7 @@ theorem TipAt.of_case (a : Here l I H s) (pc : s.pc = loc (seekPC l) 65)
 
 theorem count_big (l : Layer) : 1024 ≤ count l := by cases l <;> decide
 
-theorem count_even (l : Layer) : count l % 2 = 0 := by cases l <;> decide
+private theorem tip_count_even (l : Layer) : count l % 2 = 0 := by cases l <;> decide
 
 theorem TipAt.four (a : TipAt l I H s) : 4 ≤ H.active := by
   have := a.tip; have := count_big l; omega
@@ -100,7 +100,7 @@ theorem TipAt.pmod (a : TipAt l I H s) : LogHeap.modulus l (H.active / 2) ≠ 0 
   intro e
   have t := (LogHeap.tip_test l (H.active / 2)).1 (by rw [e]; rfl)
   have := a.here.active.2
-  have := count_even l
+  have := tip_count_even l
   omega
 
 theorem tri_nat {f : ℕ} (hf : f < 992) : (72 * w f + 0x80000 : Word).toNat = 72 * f + 0x80000 := by
