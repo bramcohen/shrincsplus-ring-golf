@@ -317,3 +317,29 @@ old rank minus 40. heapDebit gives exactly two units at this
 internal index, hence a saving of 78 ordinary cycles pays the
 17-cycle difference. One hash block fits in two and gives strict
 descent. This leaves j=2,3 (indexed return) and tip with room.
+
+## Indexed append on one state
+
+At j=2,3 the physical child stops before the bucket append. Keep
+physicalCall and the Steps projections in atInsert. The reply
+costs 14 and the store head 32, giving 13+14+32 = 59 ordinary and
+one block. Feed this same Pending twice to the Staged constructor;
+the duplicate layout, fields and controls are equal by reflexivity.
+For the append select one of both_appends' actual Steps paths
+(i ≤ 2568, ordinary i). On the diagonal its Appended.left can be
+used twice: construct Appended with equal end states by duplicating
+the left equality in saved and miss. Thus the two copies of the
+bucket table after the update are at one physical state as well.
+No equality of the two existential path lengths is required.
+
+At refusal use Pending.miss then the three installed miss steps.
+At success save the end pointer with commitSteps at cost three and
+use Staged.accepted for the updated IndexedPair. In either case
+the total is one block and at most 2630 ordinary. The refusal
+fits directly by the rank floor (even at rank minus 40). On success
+chargeIndexed pays 2613 and leaves 33 before the new root rank.
+Two units of heap potential were consumed, giving 78 auxiliary cycles
+of which 17 pay the difference. There is a spare block and 61
+extra cycles beyond the root allowance. The stack at the committed
+state follows from IndexedRow.active and the stable words compose
+through all three segments.
