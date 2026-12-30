@@ -339,3 +339,16 @@ v positive, and exhaustion has r+v=N. The prior ordinal
 start(t)+r plus v is at most start(t+1) and reaches it on
 exhaustion. Apply the row theorem with these identities and
 use the sibling product bound proved above.
+
+## Dispatch on a nonroot frame
+
+Use the installed seek test. A full list takes four steps to
+the full branch and one unconditional jump to the parent miss.
+The control register is preserved, so this is a Stop at which
+Again is impossible. A nonfull leaf takes six steps to word 65.
+A nonfull internal frame takes six steps to the join, then
+nine more to word 24 with a saved cursor or twelve more to
+the child seek without one. These read-only paths preserve
+the exact frame, step and side expressions from the initial
+state until the join selects the child. Use the window lemmas
+and compare the three full and miss addresses as closed words.
