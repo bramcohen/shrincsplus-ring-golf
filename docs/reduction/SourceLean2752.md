@@ -230,3 +230,5 @@ SHA-256 of the two stdout lines in load order, including final LF,
 is `c5acede6d8480f99dbf317df8d1c1f1687cbd7ba8bd61289cb21c21f9551d81d`.
 
 [SourceRowContent2752](../../src/SourceRowContent2752.lean) implements scaled emissions and proves divisibility and the dot identity, including all-zero rows.
+
+[SourceContentProof2752](../../src/SourceContentProof2752.lean) equates the content-reduced score with the exact natural total by induction on continuation observations.

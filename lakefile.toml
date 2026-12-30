@@ -5432,6 +5432,7 @@ globs = [
   "SmallMoment",
   "SmallStep",
   "SmallWindow",
+  "SourceContentProof2752",
   "SourceMoments2752",
   "SourceRowContent2752",
   "SourceTargets2752",
