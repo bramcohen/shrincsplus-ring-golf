@@ -1,5 +1,6 @@
 import SignLogCapSeekInvariant2752
 import SignLogCapSeekWords2752
+import SignLogCapSeekTwinMove2752
 
 /-! Proofs of the move propositions of the S11 seek invariant
 (docs/reduction/SignLogSeekInvariant2752.md on bramcohen/astra-w18-seek): ports and
@@ -47,6 +48,18 @@ theorem installed_move_holds (l : Tree) (u s t : M) : installed_move l u s t := 
     · rw [if_neg top] at rest ⊢
       exact ⟨(R 16 (by decide) (by omega)).trans rest.1,(R 40 (by decide) (by omega)).trans rest.2⟩
 
+/-- Keep gives the slot-and-frame keep: Fixed covers memory from 0x104000 up. -/
+theorem Keep.slot {s t : M} (k : Keep s t) : SlotKeep s t :=
+  ⟨fun q b => k.1 q (by unfold fixedAddr; omega),k.2.1⟩
+
+theorem suspended_move_holds (l : Tree) (n : Counts) (s t : M) : suspended_move l n s t :=
+  fun hs k => Suspended.move k.slot hs
+
+theorem twins_move_holds (l : Tree) (n : Counts) (s t : M) : twins_move l n s t :=
+  fun hs tw k => Twins.move k.slot k.2.2.2.2 hs tw
+
 #print axioms ports_move_holds
+#print axioms suspended_move_holds
+#print axioms twins_move_holds
 #print axioms installed_move_holds
 end Alias29.U2752.LogHeads.Bucket.Site.S11
