@@ -70,3 +70,41 @@ A replacement may also change elaboration by changing import order.
 Review these separately and validate the full affected route in the
 build queue after approval. The replay fixture checks the graph
 algorithm only, without reading project source files.
+
+## Running the report
+
+Run the small replay with
+`python3 -I -B tools/replay_notes.py ImportTrim2752`.
+It checks a diamond with uneven reloads, a missing index, an
+external dependency, a pinned interface, an owner that must be
+introduced after another module drops it, and all 729 assignments
+of absent, used or unused edges to an ordered four-node graph.
+
+For a queue-produced route manifest, run
+
+```sh
+python3 -I -B docs/reduction/scripts/ImportTrim2752.py \
+  --manifest "$JOB/MANIFEST.tsv" --cache "$CACHE" --out "$OUT"
+```
+
+Use a fresh destination. Without roots the report covers the entire
+manifest. Repeat `--root Name` for a union of closures and `--pin Name`
+to retain a module's direct imports. An optional `--history JOB_DIR ...`
+counts completed invocations with a module log and a build row in
+each distinct queue job directory, including failed compilations.
+The same module name counts across traces. Modules with no such
+observations receive zero weight. For cold-build estimates omit it.
+The cache layout is the queue's trace-indexed fresh directory.
+Indexes and objects must match the same manifest trace. The tool
+does not look for a newer object with the same name.
+
+Read ranked.tsv for the simultaneous ranking, standalone.tsv for
+the local ranking and proposals.jsonl for machine-readable arrays.
+The minimal column retains external imports and explicitly restores
+any vanished direct external roots inherited from old ancestors.
+These external names do not contribute to project byte scores.
+The unused column ignores protected edges and tests observed owners.
+The drop and add columns are changes to project imports, including
+replaced facades. Missing records suppress changes in affected
+closures. Roots that reach an incomplete record cannot give a full
+inventory. Reject any such incomplete report as a closure estimate.

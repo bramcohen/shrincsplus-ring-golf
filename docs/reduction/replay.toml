@@ -1928,3 +1928,8 @@ note = "RetainDemand2752.md"
 line_count = 4
 sha256 = "b72604c184dd15a0dd0a39143a4c7bda2a44ccf23cf7fe756bc54e714dd1573b"
 
+
+[ImportTrim2752]
+note = "ImportTrim2752.md"
+args = ["--self-test"]
+lines = ["diamond: 10 modules, 91 byte-loads at E, 39 at D, 62 at F", "729 ordered graphs: closure, reachability and frontier checks passed"]
