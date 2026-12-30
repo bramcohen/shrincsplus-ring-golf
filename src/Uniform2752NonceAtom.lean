@@ -28,14 +28,30 @@ def spare (a : Word) : Spare :=
 
 theorem identify {a b : Word} (h : project a = project b) (e : spare a = spare b) :
     a = b := by
+  have join {x y n : ℕ} (lo : x % n = y % n) (hi : x / n = y / n) : x = y := by
+    calc
+      x = x % n + n * (x / n) := (Nat.mod_add_div x n).symm
+      _ = y % n + n * (y / n) := by rw [lo,hi]
+      _ = y := Nat.mod_add_div y n
   have hv := congrArg (fun s : Spare => s.1.val) e
   have ht := congrArg (fun s : Spare => s.2.1.val) e
   have hw := congrArg (fun s : Spare => s.2.2.val) e
-  have hx := congrArg Fin.val h
-  clear h e
-  simp only [project,spare,middle,BitVec.extractLsb'_toNat,Nat.shiftRight_eq_div_pow] at hv ht hw hx
+  have low := congrArg (fun s : Alphabet => s.val % 2^121) h
+  have rem := congrArg (fun s : Alphabet => s.val / 2^121) h
+  simp only [project,Nat.add_mul_mod_self_right,Nat.mod_mod] at low
+  have pos : 0 < (2:ℕ)^121 := by decide
+  simp only [project,Nat.add_mul_div_right _ _ pos,
+    Nat.div_eq_of_lt (Nat.mod_lt _ pos),Nat.zero_add] at rem
+  have mid : middle a = middle b := join rem ht
+  simp only [middle,BitVec.extractLsb'_toNat,Nat.shiftRight_eq_div_pow] at mid
   apply BitVec.eq_of_toNat_eq
-  omega
+  apply join (n := 2^128)
+  · apply join (n := 2^121) _ hv
+    rw [show (2:ℕ)^128 = 2^121 * 2^7 from rfl,Nat.mod_mul_right_mod,Nat.mod_mul_right_mod]
+    exact low
+  · apply join mid
+    rw [Nat.div_div_eq_div_mul,Nat.div_div_eq_div_mul]
+    exact hw
 
 theorem physical (a : Word) : (project a).val = (menuDec a).val := rfl
 

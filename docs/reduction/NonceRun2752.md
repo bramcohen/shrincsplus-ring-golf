@@ -1077,3 +1077,10 @@ Apply recover, then replace u.raw by the base coefficient table.
 This proves UpperRows for the supplied row menus. No stability
 condition on the mixed query list is required. Transport to the
 last table remains the existing upperTransport argument.
+
+The identify proof now applies Nat.mod_add_div at the three
+splits (131, 2^121 and 2^128), reading the two parts of the
+label by remainder and division. The standalone check of the
+same field decomposition reduced profiled type checking from
+135 ms to 50.9 ms, with peak RSS below 690 MB in both runs.
+These measurements are for the isolated lemma only.
