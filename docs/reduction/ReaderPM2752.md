@@ -144,3 +144,26 @@ also for any bijective reindexing of that product. In particular a
 step that permutes the suffix jointly with the table must include the
 suffix in the completion or in the discarded coordinates, never fix
 a suffix value during that step.
+
+## The retained projection for the physical quarter tuple
+
+At p use J = Fin (4 * owners p) × Fin 5. Cast the first coordinate
+to Fin 256 using owner_cases, which includes the equality case 256.
+For a pair of zero labels per site use Wire.quarter at widen (packed p).
+Its site and nonce fields recover the index, giving a ring embedding.
+Each such packet satisfies Physical.quarter_ok. Assume D contains
+the quarter queries, as follows for the full book.
+
+Read the deep data first through the table obtained by zeroing every
+valid quarter cell (at all positions). This operation is only an
+argument to the zero computation. A computation using deep rows
+2 through 45 cannot notice the change by ring_row, since every valid
+quarter has row 1. Let e be the resulting embedding into D.
+Retain the base index data, the computed labels and the original table
+with only range e erased. Return the original table restricted to e
+as the tuple. On a fibre with given labels use exactly their e in
+grid_pm. Changing the tuple keeps the table with all quarters zeroed,
+hence the labels and e. It also keeps the final erased table, proving
+keep. Equality of the retained labels identifies the actual read with
+the fixed e, proving read. This proof uses neither cache activity nor
+a decision about which nonces are examined.
