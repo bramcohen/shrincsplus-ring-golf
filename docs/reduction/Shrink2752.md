@@ -1643,3 +1643,23 @@ does not measure numerical evaluation cost, and any consumer that
 reads individual literal names needs a formula there as well.
 
 The eight direct bank producers reduce 2,467,184 bytes to 12,375 before their audit. [ShrinkBankAudit2752](../../src/ShrinkBankAudit2752.lean) compares the five selectors, AB lookup, the weighted compressed sum and the reduced rank list. The lag comparison proceeds by induction over the input with the preceding bit generalized. All eight old dispatches have sixteen entries. Kernel results pending.
+
+### Eliminating the scale pair caches
+
+For every natural H and B : Bank H the exact statement is
+`B = initial H`. Apply Subtype.ext to the equality of functions B.property,
+since the right projection is definitionally rows [H,H-1]. This compares
+the entire lookup, including cuts outside the packed tables. Thus at any cut
+u and any K : Bank (H-2) we have
+`jobs (initial H) (initial (H-2)) u = jobs B K u` by replacing B and K.
+This is ordered list equality with both signed histograms intact. No
+sorting invariant or extensional equality of the final sum is needed.
+
+Use initial at heights 9, 7, 5, 3. For the first pair use cut 00. For the
+second use 00, 01, 02, 03, 11, 12, 13, 23. Define the nine lists directly
+by jobs. In a separate audit module compose the preceding identity with
+each old list equation, then apply congruence of length to recover the old
+counts. These length checks depend on the original imports and measure
+compatibility only. The current Stream module reaches ScaleBanks via Replay,
+so removing the four pair caches from its closure also requires redirecting
+that dependency. The thirteen original files total 686,159 bytes.
