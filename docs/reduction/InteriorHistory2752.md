@@ -548,3 +548,7 @@ the shared mask allowance and the initial subset sum.
 [HistoryBridge](../../src/Uniform2752InteriorHistoryBridge.lean)
 combines the per-trace block decompositions and physical row checks
 to obtain the scaled schedule comparison for a selected case.
+
+[HistoryMatch](../../src/Uniform2752InteriorHistoryMatch.lean)
+bounds the positive contact product by the staged fee and the
+remaining site prices, using separate budgets for live and dead sites.
