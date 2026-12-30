@@ -41,7 +41,7 @@ private theorem debited (pc : s.pc = (parent l).base) (more : count s ≠ 0)
   | veto _ _ back => exact .inl (closed back (.inl rfl))
   | resume _ more go =>
     refine .inr ⟨⟨out,go,out.debit.symm ▸ more,pc⟩,?_⟩
-    unfold slots at le ⊢
+    unfold Attached.Route.LowerCall.slots at le ⊢
     rw [out.debit,BitVec.toNat_sub_of_le (show (1 : BitVec 32) ≤ Stores.UpperOffer.count s from le),
       show (1 : BitVec 32).toNat = 1 from rfl]
     omega

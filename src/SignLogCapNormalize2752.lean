@@ -80,11 +80,6 @@ theorem zero_first (base : t.getReg .x2 = 0x18d0) (args : Arguments t a p)
   · exact ⟨⟨args.row,args.slot⟩,args.valid,args.token,args.column⟩
   · rw [raw,low]
 
-#print axioms coordinates
-#print axioms profile_writes
-#print axioms finish_profile
-#print axioms decoded_body
-#print axioms zero_first
 end Alias29.U2752.Signer.Scan.Stores.Normalized
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages
@@ -157,9 +152,5 @@ theorem canonical_saved {v : MachineState} (input : ShrincsGolf.Input sub.sizes 
     intro x lo _
     exact (decode_above v 0 a p x (by omega)).trans (high x (by omega))
 
-#print axioms canonical_coords
-#print axioms count_frame
-#print axioms before_install
-#print axioms canonical_saved
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages

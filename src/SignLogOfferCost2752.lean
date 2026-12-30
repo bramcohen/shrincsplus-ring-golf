@@ -51,7 +51,8 @@ private theorem ordinary_of_empty (cost : observe image h cut n s = (t,n))
           rw [one] at done
           have tail : observe image h cut n v = (t,n) := by
             apply Prod.ext
-            · exact congrArg Prod.fst done
+            · have first := congrArg Prod.fst done
+              exact first
             · have e : 1 + (observe image h cut n v).2 = n+1 := congrArg Prod.snd done
               change (observe image h cut n v).2 = n
               omega

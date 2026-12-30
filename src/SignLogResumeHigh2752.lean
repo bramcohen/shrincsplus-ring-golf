@@ -1,4 +1,4 @@
-import SignLogResumePath2752
+import SignLogResumeContinuation2752
 
 namespace Alias29.U2752.SignerLog.Scan
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
