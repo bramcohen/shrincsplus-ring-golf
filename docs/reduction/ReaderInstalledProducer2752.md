@@ -1905,3 +1905,6 @@ of Evidence. Use this theorem in runGrid together with the same recorded
 menu and coin equations as §17. The label and piece functions are
 evaluated solely on the inverse member, including when multiple
 columns have that same member.
+
+ReaderInstalledCatalogGrid2752 transcribes ofCatalog and catalogGrid.
+Verification pending.
