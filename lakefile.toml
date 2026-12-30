@@ -3392,6 +3392,7 @@ globs = [
   "HT3WalkRecoveryChild",
   "HT3WalkReturnedPair",
   "HT3WalkReturnedWorkspace",
+  "HT3WalkRootReturnCallerState",
   "HT3WalkSlotInList",
   "HT3WalkSlotSourceLabel",
   "HT3WalkSlotValue",
