@@ -1,5 +1,5 @@
 import SignLogRetainedEdges2752
-import SignLogRetainedChain2752
+import SignLogRetainedPlainLaw2752
 import SignLogLinkedRows2752
 
 /-! See SignLogRetainedJoin2752.md. -/
