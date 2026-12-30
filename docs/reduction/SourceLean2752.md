@@ -1176,3 +1176,26 @@ in fusedRow gives the same Boolean on every load, and hence the
 same implication to the 95 inequalities.
 
 [SourceCentral2752](../../src/SourceCentral2752.lean) selects the central digit in SourceLaneKernel2752 and propagates its equality through both Walk branches to central_sound. The remaining numerical goal is centralCertificate = true.
+
+### Removing the high ranks from the central Walk digit
+
+Take T=basePrice(ledger), K=(1020·32400²)^79. For j≥6 one has
+T(j,y)=K if y=0 and zero otherwise. Hence for all n,k,y,
+
+    sleepy(T j,n,k,y) = 2048^n · (if y=0 then K else 0).
+
+Induct on n with arbitrary k,y. The y+1 term is zero even in the
+k=0 branch. Thus the high ranks only see B(v,i,0). In tariffNum_eq
+split P into P₀ equal to P on j<6 and zero elsewhere, plus the
+complement. For j≤on, the factor 2048^j multiplies 2048 raised to
+L+(a−i)+(on−j). This gives 2048^(L+on) times 2048^(a−i), with
+no dependence on j. The entire high contribution therefore equals
+
+    K · 2048^(L+on) · ∑_{v<masks} tail(v) ticketRead(D,a,B,v,0),
+
+where tail(v) is the sum of P(v,j) on 6≤j≤on. Indeed readSeries
+at zero returns the constant term. Compute tariffDigit only with
+P₀ and add this scalar **before** applying tariffCeil. This also
+handles on<6 with an empty tail and z at either endpoint. In the
+per-mask loop skip the constant-ticket calculation on zero tail.
+The new packed part needs no reversed price series above rank five.
