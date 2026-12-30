@@ -374,3 +374,24 @@ indices outside the shorter packed range.
 [SourceThermal2752](../../src/SourceThermal2752.lean) evaluates thermalGrid by an exact natural triple binomial sum including the saturated pulse.
 
 [SourceContraction2752](../../src/SourceContraction2752.lean) aligns normalized thermal and fee terms and both lane shifts at denominator 2^512 with the uniform 510 exponent bound.
+
+### From one term to a full mask price
+
+Represent a raw fee table by (s,y) ↦ (N,D) before the normalized
+rounding. For fixed q,K,j,b,c,p,l define cellNat as the double sum
+over s≤K−j and y≤q of the natural numerator in normalized times
+the falling factorial (K−j)↓s. By distributing division through the
+two finite sums the price divided by 2048^p is exactly cellNat divided
+by 2^cellShift. In pairRearP use the fine table if K<5 and j+b<6.
+Otherwise use the empty table for v=∅ and the coarse table for every
+other v. Distribute the coarse sum times its shared price and use
+add_sum_erase to recover a sum over all masks. Thus for arbitrary
+rear weights D(v), even without a sign hypothesis,
+
+    pairRearP / 2048^p = ∑ v D(v) · cellNat(v) / 2^cellShift.
+
+Every c≤j+b satisfies the same exponent. In pairBillP distribute
+over j and c, retaining the exact A and D peaks as coefficients.
+For the grouped call bounds on r,n,a,b imply K+b+p+l≤q whenever
+the incoming marked state has k+i≤q. The cutoff at 26 stays outside
+the entire sum, so no upper-bound convention is needed there.
