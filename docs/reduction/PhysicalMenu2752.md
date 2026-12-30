@@ -465,3 +465,5 @@ no variable j occurs since j is hidden. Mapping srcVal agrees entry by
 entry, so Match agrees. Either both find? calls stop and emit identical
 words, or they both pass to the induction hypothesis on the tails.
 This argument places no restriction on words behind a skipped input.
+
+[ReaderMenuPrefix2752](../../src/ReaderMenuPrefix2752.lean) derives Request.stable for table-indexed PublicRun from initial, grant, local next and read laws plus hidden-mask soundness.
