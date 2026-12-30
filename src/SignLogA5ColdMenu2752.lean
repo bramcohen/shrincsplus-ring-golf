@@ -10,7 +10,7 @@ open Alias29.U2752.Signer
 open Alias29.U2752.Signer.Scan
 open Stores
 open Stores.Owner (Height)
-open Stores.Owner.Heap (baseAt beginAt width)
+open Stores.Owner.Heap (beginAt width)
 open Attached.Route (height)
 open Alias29.U2752.LogCap.OwnerPass (offerFrame)
 open Stores.OwnerOffer (Outside)
@@ -56,12 +56,12 @@ theorem callbackCopy (f : offerFrame s t) : KeptCopy s t := by
     rintro rfl <;> exact absurd lo (by decide)
 
 def firstArgs (h : Height) (s : MachineState) :=
-  OwnerMenu.args s (baseAt h.count) (beginAt s h.count) 0
+  OwnerMenu.args s (Stores.Owner.Heap.baseAt h.count) (beginAt s h.count) 0
 
 structure ColdMenu (h : Height) (s : MachineState) : Prop where
   params : Menu.Parameters s
-  entry : OwnerMenu.Entry s h.tip (baseAt h.count) (beginAt s h.count) 0
-  number : OwnerTip.read s (baseAt h.count+40) = 0
+  entry : OwnerMenu.Entry s h.tip (Stores.Owner.Heap.baseAt h.count) (beginAt s h.count) 0
+  number : OwnerTip.read s (Stores.Owner.Heap.baseAt h.count+40) = 0
   clear : ∀ o, o < h.count → Menu.Clear o s
   miss : ∀ j, j < 2 → ¬ Cached.Hit (firstArgs h s) s j
   price : Menu.price (firstArgs h s) s = 49

@@ -56,7 +56,7 @@ theorem pairedAdvance (h : Hash) (p : Place) (hi : i < 2)
     pc,eq,side,side',mem,mem',reg,reg'⟩
 
 open Stores.Owner (Height)
-open Stores.Owner.Heap (baseAt beginAt)
+open Stores.Owner.Heap (beginAt)
 variable {d : Height}
 
 structure Cold (d : Height) (s t : MachineState) : Prop where
@@ -65,7 +65,7 @@ structure Cold (d : Height) (s t : MachineState) : Prop where
   index : t.getReg .x8 = (s.getByte ((firstArgs d s).table 0)).zeroExtend 64
   regs : WalkRegs s t
   stable : StableWords s t
-  path : ∃ w, Setup s w d.tip (baseAt d.count) (beginAt s d.count) 0 ∧
+  path : ∃ w, Setup s w d.tip (Stores.Owner.Heap.baseAt d.count) (beginAt s d.count) 0 ∧
     Tested (firstArgs d s) 0 w t
 
 theorem cold (e : ColdMenu d s) :
