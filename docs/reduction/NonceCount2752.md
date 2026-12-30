@@ -289,3 +289,67 @@ ranks in a given slot once. The map from a list index to the
 rank is injective by nodup of the enumeration, independently
 of any collisions among its images. Replaying fills at the
 enumerated ranks proves the value equation for Extracts.
+
+### Successful physical offer at an issued place
+
+Use the predicate Offered sk h p saying there is a Paid record x
+with x.sk = sk, x.h = h and x.p = p, a prefix from the actual
+initial state for x.m to x.t, and a ReturnedOffer from that paid
+record. Only the original sign path is relevant. The existence of
+a payment alone would also allow a failed visit.
+
+For a successful sign reply use from_result to get the actual
+terminal buffer, arrival and halt. A missing top contradicts the
+halt by outerMiss. For a returned top follow the banked scan by
+induction on the remaining number of indices 2^25-i. At zero
+the live bound is impossible. At a miss advance the index with
+live_cut, retaining the prefix. On a payment name x at this
+dispatch. In the failure arm of paidSplit extend the prefix by
+the failure and the zero return, then apply live_cut and the
+induction hypothesis. In the other arm the current prefix and
+ReturnedOffer are exactly the desired witnesses. Apply from_offer
+to the continuation to the terminal buffer, and selectedPlace to
+its salt equality to identify the place. Substitution into
+Trial.AtPlace gives Offered at the requested place. All replies
+are evaluated on the trial hash. A supplied cache must use the
+physical success of its place, since an arbitrary cache can set
+success to false independently of this path.
+
+### Constructing the pre-column snapshot from the ordinary table
+
+Supplied by itself does not imply BeforeColumns. For example,
+install any cache on a menu whose operand is constantly one.
+Supplied holds by Cache.installed, yet upperOperand at the zero
+query is zero. The construction must set the upper fields of the
+input to install. We do so before any secret column is chosen.
+
+Let x be the ordinary extended table, r the row's coefficient
+table, and y = mix (rawRef r) x. In every class k below total
+swap its distinguished address with tp k y. At a finite address
+d retain x at the swapped address. All other addresses are
+unchanged. Give this snapshot raw r. The private coin plays no
+role in the packet selection. This is a witness for BeforeColumns,
+with no claim about its law under a different sampling procedure.
+
+The installed reference at classified addresses equals this
+retained answer, since requests overwritten by install have no
+class. In particular at d0 k the reference answer is x (tp k y).
+Hence the normalized placed walk and y are both fed the sequence
+k ↦ x (tp k y). For y use fixed at each query actually on its
+list. For the placed walk use Chain.fed. Off the classes, each
+visited address on that walk is a coefficient request by listed,
+so placedAt supplies equality with y. Chain.same gives identical
+query lists and thus identical tp functions. The address permutation
+used by placement is therefore the very swap used to construct
+the retained answers. Because the permutation preserves classes
+and squares to the identity, every ordinary classified entry equals
+the reference at its moved address, including when the true and
+distinguished addresses coincide. This proves the table part even
+away from true cells.
+
+Set the operand and release functions and the snapshot packet map
+in the menu on which the supplier installs its cache. The installed
+menu preserves all three fields definitionally, as does the change
+of point in SignedRow.menu. It suffices that the row's raw table
+and release function agree with those of its base. No equality
+between a pre-existing arbitrary menu and this menu is inferred.
