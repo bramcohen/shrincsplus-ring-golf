@@ -2377,6 +2377,7 @@ globs = [
   "HT3LaunchPairAppendState",
   "HT3LaunchPairReturnStack",
   "HT3LaunchParentFields2752",
+  "HT3LaunchParkedState",
   "HT3LaunchPartner2752",
   "HT3LaunchProgressRetained",
   "HT3LaunchRefill1282752",
