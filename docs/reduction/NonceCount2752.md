@@ -188,3 +188,29 @@ out equality of the preceding labels. These are precisely the packet
 inequalities needed above. Position seven of the half may be included
 as an auxiliary comparison. Only the actual variable slots are needed
 for the implication from a repeated cache label.
+
+### Returning to the retained PM projection and cache
+
+For a retained triple take the table in the third component and
+read ring packets through the bank inclusion. The erased addresses
+are quarter pairs, all at row one and degree seven. Every stepPort
+has degree at most six and joinPacket has row zero. Thus injectivity
+of ringQuery and induction on the unary trail give exactly the full
+ordered labels for **every** replacement tuple, including at the two
+child tips of every half. Define rep by repeatsAt on these retained
+lists and use the physical catalog for bad. This proves rare and
+goodMap independently of the owner cache implementation.
+
+For activity the precise additional physical facts are success at the
+first issued place and the following rank extraction for its local
+variable slots. For each list there is one owner, sector and position
+and an injection of list indices into that sector's ranks whose
+ordered labels widen to the corresponding entries. This also permits
+empty lists and lists in a different order. With no repeated test at
+the actual tuple, equal entries imply equal ranks, by testing the
+smaller and larger rank if they differ. Injectivity gives equal
+indices and hence Nodup. Success and Nodup give cache activity.
+A clear first issue must be usable by trialOff, and trialKept and
+Supplied identify this activity with kept, contradicting unkept.
+This deduction needs no counting assumption on the cache. Extraction
+and success are genuine signer facts, not consequences of Supplied.
