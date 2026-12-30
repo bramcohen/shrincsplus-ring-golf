@@ -32,7 +32,7 @@ theorem afterAnswer (out : Answered h s u a) (base : s.getReg .x2 = 0x18d0)
     ∃ t d c, Travel z u d c t ∧ Decision h s t a ∧ c ≤ 12179 ∧
       (¬ drawn h s a → c ≤ 73) ∧ (drawn h s a → c ≤ hitCost h a) := by
   have hpad : u.getMem 0x18f8 = s.getMem 0x18f8 :=
-    out.frame _ (by unfold Outside; decide) (by decide)
+    out.frame _ (by unfold Stores.UpperOffer.Outside; decide) (by decide)
   obtain ⟨w,d,c,e,_,le,save,miss|hit⟩ := draw z out.pc out.dst (out.state.trans base)
   · obtain ⟨no,cost,_,pc,zero,_⟩ := miss
     have none := mt (matched out).mpr no
@@ -45,7 +45,7 @@ theorem afterAnswer (out : Answered h s u a) (base : s.getReg .x2 = 0x18d0)
     rw [refusals,if_neg (fun z => none z.1),save.mem,hpad]
   obtain ⟨yes,_,split⟩ := hit
   have good := (matched out).mp yes
-  have idx : OfferUpper.rank h u = index h a := by
+  have idx : OfferUpper.rank h u = Stores.UpperOffer.Callback.index h a := by
     rw [OfferUpper.rank,OfferZero.reply out.reply]; rfl
   obtain ⟨v,n,k,f,price,fill,digits⟩ := decodeRows z (halves_run z) h split.pc
     (table_at_split out save tab) split.left split.right (split.index.trans idx) (small h a)

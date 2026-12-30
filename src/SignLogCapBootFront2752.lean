@@ -66,7 +66,7 @@ theorem scan_suffix (h : Hash) (pc : s.pc = 0x11cc) (state : s.getReg .x2 = 0x18
     change s.getMem (s.getReg .x2) = _
     rw [state,ix] <;> rfl
   have bound : (restored (resumed s)).getReg .x26 = limit 0 :=
-    returned_limit (s := called s) state (by rw [paid]; rfl) (by decide)
+    returned_limit (s := called s) state (by change (s.getMem 0x18d8).toNat = 0; rw [paid]; rfl) (by decide)
   have last : Steps (slice 0x1360 exitCode) (restored (resumed s)) 1 1 (firstScan s) :=
     guard_step (i := 0) (j := 0) (slice_at (by decide) (by decide) (by decide)) rfl
       (by decide) (by decide) count bound

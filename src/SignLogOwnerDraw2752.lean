@@ -69,12 +69,12 @@ theorem divide (p : s.pc = 0x2134) (src : s.getReg .x12 = 0x4040) :
       (t.getReg .x6).toNat = quotient s ∧ pair t = rank s := by
   obtain ⟨t,e,pc,keep,q,num,z⟩ := approx p src
   obtain ⟨k,hk,f⟩ := drawBranches.run pc
-  have bs : SignerLog.Scan.Walk.Placed Signer.image [(0x21cc,region 0x21cc 3)] :=
+  have bs : SignerLog.Scan.Walk.Placed Signer.image [(0x21cc,region 0x21cc 10)] :=
     ⟨CodeAt.of_take (by decide) (by decide) (by decide) rfl,trivial⟩
-  have dst : SignerLog.Scan.Walk.Placed SignerLog.image [(0x21cc,region 0x21cc 3)] :=
+  have dst : SignerLog.Scan.Walk.Placed SignerLog.image [(0x21cc,region 0x21cc 10)] :=
     ⟨CodeAt.of_take (by decide) (by decide) (by decide) rfl,trivial⟩
   have f := SignerLog.Scan.Walk.ownerSteps bs dst (k := 3)
-    (by rw [pc]; decide +kernel) f hn
+    (by rw [pc]; decide +kernel) f hk
   rw [num] at f
   have eq := (DrawResidual.residual (l:=0) (by decide) (input s)).2.2
   rw [eq] at z

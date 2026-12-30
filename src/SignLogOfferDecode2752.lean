@@ -126,7 +126,7 @@ theorem decodeRows (body : Halves z) (l : Level) (pc : s.pc = l.splitPC) (tab : 
     (x8 : s.getReg .x8 = l.left) (x9 : s.getReg .x9 = l.right) (v : pair s = r)
     (small : r < newNX l.idx) :
     ∃ t d c, Travel z s d c t ∧ c ≤ 3070 + 20*(selected l r).1 ∧
-      Filled l s t ∧ Output l t r := by
+      Filled l s t ∧ UpperDecode.Output l t r := by
   obtain ⟨w,_,_,f,le,pw,a,endRow,div⟩ := findRow z pc (start tab x8 x9 v) small
   obtain ⟨hj,lt,_⟩ := selected_spec small
   obtain ⟨x,_,_,g,lg,px,b,regs⟩ := divideRow z pw endRow div hj lt

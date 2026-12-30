@@ -19,15 +19,15 @@ variable {s t d old : MachineState} {p : Place} {a : BitVec 256}
 
 namespace OwnerCodec
 
-theorem typed_walk (entry : Returned (owner (profile p)) r (ownerStart (profile p)) ps s)
+theorem typed_walk (entry : Returned (owner (PathWire.profile p)) r (ownerStart (PathWire.profile p)) ps s)
     (prior : Earlier p s)
     (bound : ∀ i x, prior.Source r ps i x → HT3.value x.1 x.2 < 131 * 2^120)
     (z : ZeroPads s) (ready : Reveal.Opening.Ready (tip r ps s))
-    (prof : s.getMem 0x1900 = HT3.word (profile p).val)
+    (prof : s.getMem 0x1900 = HT3.word (PathWire.profile p).val)
     {head : Head} (common : head.agrees r ps s) : Typed s := by
   obtain ⟨u,_,_,_,_,_,out⟩ := entry.opening
   obtain ⟨path,spec⟩ := (prior.complete out).triples bound (pads out z)
-  have tail (i : Fin 36) : (pathField (owner (profile p)) r ps s (144+i.val)).toNat =
+  have tail (i : Fin 36) : (pathField (owner (PathWire.profile p)) r ps s (144+i.val)).toNat =
       (path i).val := by
     rw [← afterPath out (PathWire.total _) (by omega)]
     exact (spec i).1

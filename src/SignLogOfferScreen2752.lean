@@ -52,15 +52,15 @@ theorem returnStop {n c : Nat} (pc : s.pc = refusePC l + 20)
 
 theorem finishScreen (l : Layer) (atPC : entry.pc = entryPC l) (base : entry.getReg .x2 = 0x18d0)
     (even : (entry.getReg .x31).toNat % 2 = 0) :
-    ∃ t, Travel z entry (cost l (digits entry)) (cost l (digits entry)) t ∧ Done l entry t := by
+    ∃ t, Travel z entry (UpperScreen.cost l (digits entry)) (UpperScreen.cost l (digits entry)) t ∧ Done l entry t := by
   obtain ⟨s,r,out,last⟩ := screened z l atPC
   have h : (s.getReg .x1).toNat % 2 = 0 := by rw [out.link,even]
-  unfold cost
+  unfold UpperScreen.cost
   by_cases yes : passed l (digits entry)
   · rw [if_pos yes] at last ⊢
     refine ⟨_,r.trans (returnYes z last (finish last h (.inr (.inl rfl)) (yes_at l)) le_rfl),
       ⟨out.link,out.link,out.base,?_,?_⟩⟩
-    · rw [answer,if_pos yes]; rfl
+    · rw [UpperScreen.answer,if_pos yes]; rfl
     · intro a
       simp only [yes,not_true_eq_false,and_false,if_false]
       exact out.mem a
@@ -77,10 +77,10 @@ theorem finishScreen (l : Layer) (atPC : entry.pc = entryPC l) (base : entry.get
   · rw [if_pos more] at exit
     refine ⟨_,r.trans (q.trans (returnNo z exit (finish exit e (.inl rfl) (no_at l)) le_rfl)),
       ⟨link',link',b.trans out.base,?_,f⟩⟩
-    rw [answer,if_neg yes,if_pos more]; rfl
+    rw [UpperScreen.answer,if_neg yes,if_pos more]; rfl
   · rw [if_neg more] at exit
     refine ⟨_,r.trans (q.trans (returnStop z exit (finish exit e (.inr (.inr rfl)) (stop_at l)) le_rfl)),
       ⟨link',link',b.trans out.base,?_,f⟩⟩
-    rw [answer,if_neg yes,if_neg more]; rfl
+    rw [UpperScreen.answer,if_neg yes,if_neg more]; rfl
 
 end Alias29.U2752.SignerLog.Scan.OfferPath

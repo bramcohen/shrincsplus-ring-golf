@@ -1,5 +1,5 @@
 import SignLogBootCover2752
-import SignLogResumePath2752
+import SignLogResumeContinuation2752
 
 /-! See SignLogCountedProgress2752. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages

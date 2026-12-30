@@ -10,7 +10,7 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Alias29.Contest.SaltWire (Salt)
 open Uniform2752.Digest (Place)
-open PackValue (triple)
+open Signer.PackValue (triple)
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
@@ -29,6 +29,10 @@ theorem salt_initial (input : ShrincsGolf.Input legacy2752.sizes .sign) :
   exact initialState_sign_getMem_zero legacy2752 input 0x70010 rfl rfl (by decide)
     (by rw [base]; decide) (by rw [base,len]; decide)
 
+private theorem installed_salt (s : MachineState) (target cursor : ℕ) (pc : Word)
+    (h : SaltWords sa s) : SaltWords sa (install s target cursor pc) :=
+  ⟨h.lo, h.hi, h.pad⟩
+
 theorem salt_start (pad : v.getMem 0x70010 = 0) (sa : Salt) (a : BitVec 256)
     (p : Place) (target : ℕ) : SaltWords sa (ownerStart v sa a p target) := by
   let u := pay v sa a p
@@ -36,9 +40,11 @@ theorem salt_start (pad : v.getMem 0x70010 = 0) (sa : Salt) (a : BitVec 256)
   have eq : w = decode u := Stores.attached_eq' (s := u) rfl rfl run
   have clear : w.getMem 0x70010 = u.getMem 0x70010 :=
     Stores.attached_frame' (t := u) rfl rfl run _ (by unfold Stores.Unwritten Alias29.Images.Fields.Outside; decide)
-  rw [eq] at lo hi clear
-  refine ⟨lo,hi,clear.trans ?_⟩
-  exact pad
+  rw [ownerStart]
+  apply installed_salt
+  change SaltWords sa (decode u)
+  rw [← eq]
+  exact ⟨lo, hi, clear.trans pad⟩
 
 theorem SaltWords.seek (salt : SaltWords sa s)
     (save : ∀ x, RingRows.InputStorage x → t.getMem x = s.getMem x) : SaltWords sa t :=

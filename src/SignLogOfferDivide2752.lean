@@ -36,15 +36,14 @@ open Alias29.Images.Startup (CODE_divmod_128_64)
 
 theorem fromSlice {p : Word} {xs : List (BitVec 32)} {k c : Nat}
     (atCode : CodeAt SignerLog.image p xs)
-    (low : 0x151c ≤ p.toNat) (high : p.toNat + 4*xs.length ≤ 0x2100)
+    (clearPC : ∀ w : MachineState, stop z w →
+      ¬ (p.toNat ≤ w.pc.toNat ∧ w.pc.toNat < p.toNat + 4 * xs.length))
     (run : Steps (slice p xs) s k c t) : Travel z s k c t := by
   suffices clear : ∀ w : MachineState, p.toNat ≤ w.pc.toNat →
       w.pc.toNat < p.toNat + 4 * xs.length → ¬ stop z w by
     obtain ⟨steps,q⟩ := slice_run atCode clear run
     exact ⟨run.le_cycles,steps,q⟩
-  intro w lo hi
-  have band : 0x151c ≤ w.pc.toNat ∧ w.pc.toNat < 0x2100 := by omega
-  rintro (e|e|e) <;> rw [e] at band <;> cases z <;> exact absurd band (by decide)
+  exact fun w lo hi stopped => clearPC w stopped ⟨lo,hi⟩
 
 private theorem callDiv (p : s.pc = l.splitPC + 56) :
     ∃ t, Steps program s 4 4 t ∧ t.pc = 0x151c ∧ t.getReg .x1 = firstPC l ∧
@@ -77,7 +76,9 @@ theorem divideRow (p : s.pc = l.splitPC + 56) (row : Row l s j v)
   have here : CodeAt SignerLog.image 0x151c CODE_divmod_128_64 :=
     CodeAt.of_take (by decide) (by decide) (by decide) rfl
   have e := jumpDiv z p e le_rfl
-  have f := fromSlice z here (by decide) (by decide) f
+  have f := fromSlice z here (by
+    intro w stopped
+    rcases stopped with e|e|e <;> rw [e] <;> cases z <;> decide) f
   have val : (s.getReg .x11).toNat + (s.getReg .x12).toNat * 2^64 = v := by
     rw [Nat.add_comm]; exact row.index
   have fit := (s.getMem (ptr (leftBase l) 11 j)).isLt

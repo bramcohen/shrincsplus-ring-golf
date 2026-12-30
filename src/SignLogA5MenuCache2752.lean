@@ -31,7 +31,7 @@ theorem Meta.mono {a b : Word} (meta : Meta L x a b) (sub : L ⊆ M) : Meta M x 
 
 structure Payload (L : Finset (Slot d)) (x : Slot d) (s t : MachineState) : Prop where
   root : load t (addrOf x) = load s (addrOf x)
-  mark : load t (addrOf x+24) = load s (addrOf x+24)
+  otherSmall : Small (load t (addrOf x+24))
   small : Small (load s (addrOf x+24))
   meta : Meta L x (s.getMem (addrOf x+48)) (t.getMem (addrOf x+48))
 
@@ -64,7 +64,7 @@ theorem Unchanged.mark (a : Unchanged s t x) :
 
 theorem Payload.move (p : Payload L x s t) (sub : L ⊆ M)
     (l : Unchanged s u x) (r : Unchanged t v x) : Payload M x u v := by
-  refine ⟨r.root.trans (p.root.trans l.root.symm),r.mark.trans (p.mark.trans l.mark.symm),
+  refine ⟨r.root.trans (p.root.trans l.root.symm),by rw [r.mark]; exact p.otherSmall,
     by rw [l.mark]; exact p.small,?_⟩
   rw [l 48 (by decide),r 48 (by decide)]
   exact p.meta.mono sub
@@ -134,21 +134,30 @@ private theorem newFlags (flags : ∀ z, Hot s z ↔ z ∈ L)
   · rw [Finset.mem_insert,or_iff_right eq,Hot,outside out eq 56 (by decide)]
     exact flags z
 
-theorem Paired.fill (p : Paired L s t) (cold : x ∉ L)
-    (l : Done s u hdr (addrOf x) pair) (r : Done t v hdr (addrOf x) pair)
-    (small : Small pair.2)
+theorem Paired.fillAcross {other : Triple × Triple} (p : Paired L s t) (cold : x ∉ L)
+    (l : Done s u hdr (addrOf x) pair) (r : Done t v hdr (addrOf x) other)
+    (eq : other.1 = pair.1) (small : Small pair.2) (bound : Small other.2)
     (meta : Meta L x (s.getMem (addrOf x+48)) (t.getMem (addrOf x+48))) :
     Paired (insert x L) u v ∧ credit (insert x L) + 267 = credit L := by
   have sub : L ⊆ insert x L := fun _ h => Finset.mem_insert.mpr (.inr h)
   refine ⟨⟨newFlags p.left l,newFlags p.right r,?_⟩,consume cold⟩
   intro z hz
   rcases Finset.mem_insert.mp hz with rfl|used
-  · refine ⟨r.root.trans l.root.symm,r.mark.trans l.mark.symm,by rw [l.mark]; exact small,?_⟩
+  · refine ⟨r.root.trans (eq.trans l.root.symm),by rw [r.mark]; exact bound,
+      by rw [l.mark]; exact small,?_⟩
     rw [l.links,r.links]
     exact meta.mono sub
   · have ne : z ≠ x := by rintro rfl; contradiction
     exact (p.live z used).move sub (outside l ne) (outside r ne)
 
+theorem Paired.fill (p : Paired L s t) (cold : x ∉ L)
+    (l : Done s u hdr (addrOf x) pair) (r : Done t v hdr (addrOf x) pair)
+    (small : Small pair.2)
+    (meta : Meta L x (s.getMem (addrOf x+48)) (t.getMem (addrOf x+48))) :
+    Paired (insert x L) u v ∧ credit (insert x L) + 267 = credit L :=
+  p.fillAcross cold l r rfl small small meta
+
+#print axioms Paired.fillAcross
 #print axioms Meta.mono
 #print axioms empty
 #print axioms Unchanged.root

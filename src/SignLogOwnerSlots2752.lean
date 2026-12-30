@@ -5,7 +5,7 @@ import SignOwnerWalk
 untouched slots may be zero. No earlier execution witness is required. -/
 namespace Alias29.U2752.Signer.Scan.PathWire
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open HT3 (low high value)
+open Alias29.U2752.Signer.Scan.HT3 (low high value word)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening (Typed)
 set_option autoImplicit false
 set_option maxRecDepth 18000
@@ -21,7 +21,9 @@ theorem stored_zero (zero : ∀ j, j < ownerStart k → words s (addr (slot j)) 
     Stored k s := by
   intro j hj
   have pos := (Wire.pathField k (slot j) 0 (by decide)).isLt
-  exact ⟨⟨0,by omega⟩,zero j hj⟩
+  refine ⟨⟨0, by omega⟩, ?_⟩
+  rw [zero j hj]
+  simp [low, high, word]
 
 def Siblings (k : Fin 4) (r : ℕ) (ps : Lower.Pairs) (s : MachineState) :=
   ∀ q, q ≤ OwnerPath.top (owner k) →

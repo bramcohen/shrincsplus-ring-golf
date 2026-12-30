@@ -20,21 +20,21 @@ set_option maxHeartbeats 2000000
 
 variable {l : Layer} {p : Place} {s old decoded u : MachineState} {h : Hash} {n k : Nat}
 
-private def launchWords (l : Layer) : PathWindow.Walk.Blocks :=
+private def launchWords (l : Layer) : Walk.Blocks :=
   [(treePC l,[0x000b21b7,0x0011b023,0x00b1b423,
     LowerFrames.choose l 0x6b4000ef 0x724000ef 0x6fc000ef])]
 
 private theorem entry_prefix (pc : s.pc = treePC l) (run : Steps image s 4 4 u) (h : Hash) :
     Prefix image h (stop l) s u 4 ∧ TracePrefix h (stop l) s u 4 [] := by
-  have site : PathWindow.Walk.Placed image (launchWords l) := by
+  have site : Walk.Placed image (launchWords l) := by
     unfold launchWords
-    rw [PathWindow.Walk.Placed]
+    rw [Walk.Placed]
     refine ⟨?_,True.intro⟩
     cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
-  have valid : PathWindow.Walk.test (launchWords l) 4 s.pc := by
+  have valid : Walk.test (launchWords l) 4 s.pc := by
     rw [pc]
     cases l <;> decide +kernel
-  exact PathWindow.Quiet.sound h (PathWindow.Walk.transfer l site site valid run le_rfl).2
+  exact PathWindow.Quiet.sound h (Walk.transfer l site site valid run le_rfl).2
 
 theorem builder_span (req : Request LogCap.extra old decoded p n k l s) (h : Hash) :
     ∃ u v, LowerFrames.Leaf l (resultPC l) s u ∧ Leaf.Built l h u v ∧

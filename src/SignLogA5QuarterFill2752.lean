@@ -53,15 +53,15 @@ private theorem fill (q : Hash) {p : Place} (tag : Chain.Header p hdr)
     (Cache.Keep.coldStore (t := v) cold (by rw [quarterAddr]; exact r.away))
   have same := heldData data left.ho l.hold r.hold
   obtain ⟨xl,xr⟩ := same.loads o.isLt i.isLt j.isLt
-  have eq := Chain.sameSpec (s := u) (t := v) q hdr (serial o.val i.val j.val) (degree s 1) n.val
+  have eq := Chain.sameRoot (s := u) (t := v) q hdr (serial o.val i.val j.val) (degree s 1) (degree t 1) n.val
     (by rw [l.left,r.left]; exact xl) (by rw [l.right,r.right]; exact xr)
   obtain ⟨a,pathA,outA⟩ := Chain.run q l.ready tag (l.dryLink j.isLt)
   obtain ⟨b,pathB,outB⟩ := Chain.run q r.ready tag (r.dryLink j.isLt)
   obtain ⟨pa,ha,ma⟩ := l.finish left outA
   obtain ⟨pb,hb,mb⟩ := r.finish right outB
-  rw [data.degrees 1 (by decide),eq] at outB
   rw [← quarterAddr o i j n] at outA outB
-  have cert := stage.fill cold outA outB (Cache.smallSpec _ _ _ _ _ _) (meta l r)
+  have cert := stage.fillAcross cold outA outB eq (Cache.smallSpec _ _ _ _ _ _)
+      (Cache.smallSpec _ _ _ _ _ _) (meta l r)
   exact ⟨a,b,pathA,pathB,cert.1,pa,pb,ha,hb,ma,mb⟩
 
 theorem coldRun (q : Hash) {p : Place} (tag : Chain.Header p hdr)
@@ -76,10 +76,11 @@ theorem coldRun (q : Hash) {p : Place} (tag : Chain.Header p hdr)
       a.getMem (links o.val i.val k.val) = s.getMem (links o.val i.val k.val) ∧
       b.getMem (links o.val i.val k.val) = t.getMem (links o.val i.val k.val) := by
   obtain ⟨u,pre,l⟩ := arm q p left lp hd
-  obtain ⟨v,pre',r⟩ := arm q p right rp (by rw [data.degrees 1 (by decide)]; exact hd)
+  obtain ⟨v,pre',r⟩ := arm q p right rp (data.degrees 1 (by decide))
   obtain ⟨a,b,post,post',rest⟩ := fill q tag data cache cold left right l r
   exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre post,goodTrans _ _ _ _ _ _ _ _ pre' post',rest⟩
 
 #print axioms heldData
+#print axioms fill
 #print axioms coldRun
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.QuarterPath

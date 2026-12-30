@@ -19,27 +19,19 @@ variable {s t u v : MachineState} {h : Height} {o i j k : ℕ}
 structure MenuData (h : Height) (s t : MachineState) : Prop where
   labels : SameLabels h.value.toNat s t
   high : Stores.Menu.High s t
-  degrees : ∀ j, j < 2 → degree t j = degree s j
+  degrees : Stores.Menu.Degrees t
 
 theorem Front.menuData {x : Paid} {a b d w z m : MachineState} {y : ℕ}
     (f : Front x d w y z m a b) (held : Held a b s t)
     (labels : SameLabels (height x.p).value.toNat s t) : MenuData (height x.p) s t := by
-  refine ⟨labels,f.commonTable held,?_⟩
-  intro j hj
-  have digit := f.pair.rows j (by omega) 6 (by decide)
-  rw [f.pair.first.ready.digit j (by omega),f.pair.second.ready.digit j (by omega)] at digit
-  rw [degree,degree,held.left 5120 (by decide),held.right 5120 (by decide)]
-  obtain rfl|rfl : j = 0 ∨ j = 1 := by omega
-  all_goals exact congrArg BitVec.toNat digit
+  exact ⟨labels,f.commonTable held,f.pair.second.ready.parameters.digits.keep (held.right 5120 (by decide))⟩
 
 theorem MenuData.move (f : MenuData h s t) (l : KeptCopy s u) (r : KeptCopy t v) :
     MenuData h u v := by
   refine ⟨f.labels.move (by cases h <;> decide) l r,?_,?_⟩
   · intro a ha
     exact (r.inputs a (by omega)).trans ((f.high a ha).trans (l.inputs a (by omega)).symm)
-  · intro j hj
-    rw [degree,degree,r.inputs 5120 (by decide),l.inputs 5120 (by decide)]
-    exact f.degrees j hj
+  · exact f.degrees.keep (r.inputs 5120 (by decide))
 
 theorem MenuData.loads (f : MenuData h s t) (ho : o < h.count) (hi : i < 2) (hj : j < 2) :
     load t (row o i j) = load s (row o i j) ∧
