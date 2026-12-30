@@ -40,7 +40,7 @@ theorem OfferAgreement.statusEq (agree : OfferAgreement s u) (h : Hash) :
 
 def branches (l : Tree) (s t : MachineState) (a : BitVec 256) : Prop :=
   if status s a = 1 ∧ ¬ Veto s then Done l s t a ∧ t.getReg .x10 = 1
-  else if status s a = 0 ∧ count s - 1 ≠ 0 then Done l s t a ∧ Resume l s t
+  else if status s a = 0 ∧ count s - 1 ≠ 0 then Done l s t a ∧ Resume l s t ∧ status s a = 0
   else Back l t 0
 
 theorem response.casesAt (r : response l s t a) : branches l s t a := by
@@ -58,7 +58,7 @@ theorem response.casesAt (r : response l s t a) : branches l s t a := by
     exact back
   | resume zero more go =>
     rw [if_neg (fun x => absurd (zero.symm.trans x.1) (by decide)),if_pos ⟨zero,more⟩]
-    exact ⟨done,go⟩
+    exact ⟨done,go,zero⟩
   | veto yes bad back =>
     rw [if_neg (fun x => x.2 bad),if_neg (fun x => absurd (yes.symm.trans x.1) (by decide))]
     exact back
@@ -76,7 +76,7 @@ theorem OfferAgreement.paired (agree : OfferAgreement s u)
     (first : response l s t (h (query s))) (second : response l u v (h (query u))) :
     (RetryCut t .owner 49 ∧ RetryCut v .owner 49) ∨
     (Done l s t (h (query s)) ∧ Done l u v (h (query u)) ∧
-      ((t.getReg .x10 = 1 ∧ v.getReg .x10 = 1) ∨ (Resume l s t ∧ Resume l u v))) := by
+      ((t.getReg .x10 = 1 ∧ v.getReg .x10 = 1) ∨ (Resume l s t ∧ Resume l u v ∧ status s (h (query s)) = 0))) := by
   have x := first.casesAt
   have y := second.casesAt
   unfold branches at x y
@@ -87,7 +87,7 @@ theorem OfferAgreement.paired (agree : OfferAgreement s u)
   rw [if_neg yes] at x y
   by_cases again : status s (h (query s)) = 0 ∧ count s - 1 ≠ 0
   · rw [if_pos again] at x y
-    exact .inr ⟨x.1,y.1,.inr ⟨x.2,y.2⟩⟩
+    exact .inr ⟨x.1,y.1,.inr ⟨x.2.1,y.2.1,x.2.2⟩⟩
   rw [if_neg again] at x y
   exact .inl ⟨retryOfBack x,retryOfBack y⟩
 
