@@ -625,3 +625,7 @@ injectivity and exclusion of all reads.
 
 ReaderMeasureProcedure2752 proves both output and trace
 invariance, hence stability of the guarded proposal.
+
+ReaderMeasureProducer2752.Direct.produce converts a free-set
+computation on the source oracle to Placement. protected_read
+and readback give the two local coordinate tests for this producer.
