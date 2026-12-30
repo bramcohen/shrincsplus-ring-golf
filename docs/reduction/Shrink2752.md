@@ -1189,3 +1189,32 @@ aggregate well-formedness as an input to the new step.
 [Uniform2752FinalPProductCell12_16StepB2Joint2752](../../src/Uniform2752FinalPProductCell12_16StepB2Joint2752.lean) establishes both date-three conclusions in the original 42 rank slices, with no StepG dependency.
 
 StepGJoint2752 assembles the twelve dates. DataJoint2752 gives both receipts and the two original table constructors under the same scalar assumptions in JointProbe.
+
+### Compact joint certificates outside date three
+
+Consider any q≥9, j≤10 with j≠3 and any u, mask, radii, quota
+and bank family. The prescribed depth is 13. For a candidate t
+build the mark set and populate as before, with depth 13 and the
+original contractLeaf (no convolution). Check canonTop 6. Audit
+64 residual subtrees at depth 7, stride 64, base i and root
+t.nav 6 i. Apply audit_join with d=7, k=6, lo=0 and st=1,
+so its hypothesis is exactly the aggregate of those 64 checks.
+Apply split_joint at 2002, use the sparse range implication,
+checkRankInv9_ok and shared_metadata9. This supplies both original
+statements under the same hypotheses, with no cross-date induction
+outside the date-three dependency already described. Date three
+can use the same joint rows with the convolved or scalar audit.
+
+To reduce source bytes write stops(n,w) for positive multiples
+of w up to n followed by n. An equal final pair gives an empty
+range and hence true. Use checkRange_of_cuts with lo=0, proving
+the ordering by reduction and the conjunction by splitting off
+each left check until True. Each equality is a separate kernel
+decision. This argument needs neither a custom tactic nor trusted
+generation of sorted cuts. An incorrect final point cannot typecheck
+against checkRange 0 n. The grouping affects checking cost only.
+The final assembly uses the well-formedness projections at dates
+0 through 10, the date-11 well-formedness and guard argument, and
+the respective step projections. The original receipt theorem then
+applies without new assumptions. Keep the dense public helper
+statements available on their original paths, outside this probe.
