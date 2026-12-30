@@ -1925,3 +1925,5 @@ or its identical replacement. Equality audits are separate from the
 production graph. Later sheets at q=34 and 44 use D=8 and 10. At b=1
 all widths use the same b=2 sheet, and the local table has only six
 entries. The b=2 output uses just one z position.
+
+[ShrinkHigh2752.py](scripts/ShrinkHigh2752.py) accepts the excluded directory and fresh destination. Two default runs yielded the same 21 files, manifest SHA256 `68b032791d89d999288e911c6299e89dd6a5148b5a6bed3fb24990c956233b70`. The two pilot Data modules and generator total 1,752 bytes. The independent check files add 1,105 versus the original checks after isolating B9 from its bundle. Net pilot saving 1,485,395 before shared generator dependencies, excluding the audit. [HighRange.read_range](../../src/ShrinkHighRange2752.lean) reported [propext, Quot.sound] standalone. The 62 integrated reports are pending.
