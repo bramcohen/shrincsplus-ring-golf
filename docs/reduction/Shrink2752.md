@@ -623,3 +623,37 @@ The early path retains grid_shelf as a separate test.
 uses the factored ledger in the original crossTest. The
 [ClosedMatrix.slab9_eq](../../src/Uniform2754PairedLowMatrixClosed2752.lean)
 bridge is unconditional, including the former explicit rectangle.
+
+### Direct pair selectors and prototype bridges
+
+In the seven V probes replace the entire selector by
+`if c ≤ bound then pair c else (0,0)`. For c≤bound the positive
+branch is exactly the old pairs_eq target. For larger c the negative
+branch gives the same zero pair as the final wildcard. The named
+intermediate literals have no external uses in the surveyed Rim
+modules. In Center recover the odd/even read by rewriting with the
+selector theorem and splitting on odd. This drops the case trees
+as well as the literals. The generator above retains intermediate
+names as a fallback.
+
+For C the decoder state is (previous value, width, remaining word).
+Store the initial bit separately. At step j from 0 through 47 read
+a width exactly when j modulo the group size is zero. Otherwise
+reuse the width. Read the next drop and shift past it. Its difference
+from the previous value, subtracted as previous minus drop, equals
+the next value by monotonicity. This is the induction step for the
+state invariant after j drops. On zero remaining steps the last
+value is the remaining packed row. Otherwise emit the previous value
+plus the recursive tail shifted by 21. The result is the original
+row by induction on the remaining count. Check every encoded row
+against the source integer in the generator.
+
+For a Lean bridge compare the two protos on indices below the final
+chunk boundary N. For i≥N both trees take only right branches, since
+all thresholds are below N. Each final leaf depends only on i%64.
+Thus reducing i to N-64+i%64 gives the same result for both trees
+when N is a positive multiple of 64. The generator can avoid a
+large symbolic tree proof by comparing the two leaves for each of
+the 64 residues per chunk, and composing those proofs at each if
+using congruence. Applying the resulting equality at base k + slot
+gives lookup equality without a slot bound. Read uses unchanged tags.
