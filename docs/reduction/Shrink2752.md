@@ -742,3 +742,20 @@ Suggest.eval and passes it only to quickStep. The original candidate
 elaborator and all Tree.test proofs are unchanged. The first queued
 target Load21A exercises candidate production and w0 only. Downstream
 stages still require independent kernel checks.
+
+### Full StepG probe
+
+For q=12 and width 16 leave both bank derivations unchanged. At date
+j prove checkRange 0 2002 for quickWellFormedAt with the same 21
+intervals. Project each rank with checkRange_zero, use
+quickWellFormedAt_sound, then reassemble by checkRange_of_forall.
+The twelve cases for j now give exactly wf_ok_all. At date 11 check
+scheduled 9 stateByRank9 applied to keyedAt in the same 63 intervals.
+The global guardsNine implication applies after concatenation, since
+no single interval is asserted to be invariant under the permutation.
+The resulting guard_ok is for the original predicate and original
+ranks. All four public statements use the original cell definitions.
+
+The same argument is uniform across cells with cap 9, so only the
+bank names and parameters change. It does not apply to a different
+cap without a separate reverse check at that cap.
