@@ -2429,6 +2429,7 @@ globs = [
   "HT3LaunchPickedState",
   "HT3LaunchProgressRetained",
   "HT3LaunchProgressStopRange",
+  "HT3LaunchReady64State",
   "HT3LaunchRefill1282752",
   "HT3LaunchRefill2752",
   "HT3LaunchRefillCompare2752",
