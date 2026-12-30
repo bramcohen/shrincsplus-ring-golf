@@ -233,4 +233,18 @@ theorem certF_eq (c : Bool × Nat × Nat) (sel : List (List Nat)) (T : Uniform27
   have : slotF c sel T C = slotOK c sel T C := funext (slotF_eq c sel T C)
   rw [this]
 
+/-- `slotF` with the reuse tables computed from the band (no table literal). -/
+def slotP (c : Bool × Nat × Nat) (sel : List (List Nat)) (C : List (List (Nat × Nat))) (t : Nat) : Bool :=
+  slotF c sel (Uniform2752InteriorBandRates.bandTables (inputsL c) sel) C t
+
+/-- The combined check of a band with computed tables: 36 vectors and 44 charge rows. -/
+def certP (c : Bool × Nat × Nat) (sel : List (List Nat)) (C : List (List (Nat × Nat))) : Bool :=
+  sel.length == 36 && C.length == 44 && (List.range 44).all (slotP c sel C)
+
+theorem certP_eq (c : Bool × Nat × Nat) (sel : List (List Nat)) (C : List (List (Nat × Nat))) :
+    certP c sel C = certTC c sel (Uniform2752InteriorBandRates.bandTables (inputsL c) sel) C := by
+  rw [← certF_eq]
+  unfold certP certF slotP
+  simp only [beq_self_eq_true, Bool.true_and]
+
 end Uniform2752InteriorBandShardCert0210
