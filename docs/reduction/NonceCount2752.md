@@ -420,3 +420,24 @@ Carry the frame, parameters and next row input as in RowRead.run.
 At k = 0 use the incoming equality. At k = 44 there is no incoming
 obligation. Finally copiedLabel transfers all indices below
 8 times 2^d to the corresponding ordinaryNode, since d ≤ 6.
+
+### Quarter reads and the population bound
+
+For quarter index t ≥ 2 put e = t - 2 and c = 4o + e.
+The machine computes 4o + 2(e/2) + e%2, exactly c. Its two
+loads at 0x44000 + 64c and that address plus 32 are the row
+copy destinations at 2c and 2c+1. Both indices fit the copy
+because c < 4 owners and owners = 2^depth. Thus matching triples
+N at row two suffice for Snapshot.Operands whenever the right
+high limb is below two and projecting those two triples gives
+the site zeros. This uses ordered positions, so repeated labels
+need no special case.
+
+For the source population specialize measuredPopulation to
+sourceRows. The cache and hide are projections of the source.
+Use profile and cap fixed by the base and require agreement with
+the member on usable columns. Then MenuSource.supplied gives the
+supply field. Retain the away agreement hypothesis at the source
+projections. Use beforeSource on the two other base fields, and
+ranksOfBlocks on the trial blocks. There are no other changes
+to the two bounds or to the trial measure.
