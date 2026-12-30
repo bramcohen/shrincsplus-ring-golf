@@ -1282,3 +1282,5 @@ use the original Depot, and for substitution use the Closed Depot
 where the shelf is defined directly. This removes the pair and sum
 tables from source. The eventual cost of reducing these answers
 in numeric consumers remains to be measured separately.
+
+[ShrinkTrim2752](../../src/ShrinkTrim2752.lean) gives the two-job chain, append law and agreement at every demanded input.
