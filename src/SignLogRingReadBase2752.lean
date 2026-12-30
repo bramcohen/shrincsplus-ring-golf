@@ -1,3 +1,4 @@
+import SignLogRingReadSearch2752
 import SignLogRetainedWords2752
 import VerifierRingWalk2752
 import SignLogA5QuarterInputs2752
@@ -18,6 +19,7 @@ noncomputable def ordinaryNode (a : MachineState) (p : BitVec 64) : Verifier.Una
 wire later, so the two shallow marks and the quarter nonce are shared
 parameters of the two sides. -/
 structure OrdinaryRows (x : Paid) (a : MachineState) : Prop where
+  logged : ∃ d w y u z b, Front x d w y u z a b ∧ Launch x d w ∧ StoredLog x.h x.p z a
   result : ∀ {d w z s i b u d₀ w₀ z₀ : MachineState} {y : ℕ} (r : Retained x d w z s i),
     Front x d₀ w₀ y u z₀ a b → KeptCopy a s →
     let D := RingWalk.fields r.a r.wire
