@@ -26,8 +26,7 @@ open _root_.Alias29.Images.FieldTree (or57')
 
 
 open Physical (Slot nextSlot child)
-open Installed (MiddleVisit Supplier.Var Menu)
-variable {p : P} {L : Vectors} {m : Menu Var} {g : Hash} {o : Owner p} {t : Fin 6}
+variable {p : P} {L : Vectors} {o : Owner p} {t : Fin 6}
 
 theorem Vectors.projectedMem (yes : L.success p) {s : Slot} (pos : s.p = widen (packed p))
     {d : Fin 8} (dec : Block.decode p s = some ⟨o,t,d⟩)
