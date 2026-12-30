@@ -73,3 +73,21 @@ comparisons per band. Keep the columns as shared Nat literals and
 verify transposition once against the small tables. Avoid reducing
 table definitions inside a site. Time the arithmetic separately
 from list indexing and the rest of the band certificate.
+
+## Checks and timing
+
+Run `python3 -I -B docs/reduction/scripts/InteriorTransportReuse2752.py`.
+It reads JN, JG and LN from the Lean tables and reconstructs the selected
+donors from the ordered requests of three scalar rate evaluations, one
+per width. It checks the active dates against the repeated observations
+and compares every requested transport value. All 2838 comparisons
+passed.
+
+In Lean 4.33.1 an isolated arithmetic test using Init and three
+`decide +kernel` checks used 102 ms of profiler type checking time
+for the three checks. With profiling on the entire file the reading
+was 111 ms. Whole process times were 4.17 and 3.64 seconds including
+startup. This test used the actual transposed columns, distinct
+synthetic 32-bit inputs, ordinary dates split two and two, and Python
+scalar reference sums. It excludes building the input rows, looking
+up results at each site and the rest of the rate calculation.
