@@ -37,7 +37,7 @@ def keptProjection (p : P) (z : Z) :=
 
 theorem sourceVisit
     (hash : ∀ y, (trial y).h = extend D ∅ (table y))
-    (common : ∀ y z, base y = base z →
+    (common : ∀ p y z, keptProjection base table hb compute p y = keptProjection base table hb compute p z →
       (trial y).sk = (trial z).sk ∧ (trial y).tree = (trial z).tree ∧ (trial y).N = (trial z).N)
     (pay : ∀ y j p, (trial y).Clear → (trial y).First j p →
       PaySupport (trial y) p (deepAtPlace p (compute p) (base y) (table y)) j)
@@ -49,7 +49,7 @@ theorem sourceVisit
         a.pair.zeros = deepAtPlace p (compute p) (base y) (table y) := by
   obtain ⟨y,⟨clear,j,first⟩,eq⟩ := mark
   have same : base y = base z := congrArg Prod.fst eq
-  obtain ⟨seed,tree,len⟩ := common y z same
+  obtain ⟨seed,tree,len⟩ := common p y z eq
   let r : Fibre B p (table y) (table z) :=
     ⟨hb,deepAtPlace p (compute p),base y,base z,eq⟩
   have zeros : r.zeros = deepAtPlace p (compute p) (base y) (table y) :=
