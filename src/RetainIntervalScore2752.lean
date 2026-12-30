@@ -1,3 +1,4 @@
+import RetainRankPlan2752
 import RetainRankSupport2752
 import RetainMaskRows2752
 import RetainOrdinaryPass2752
@@ -42,6 +43,19 @@ theorem intervalCheck (H : ReaderHints) (t : Fin 28) (i : Fin 3)
     (h : intervalScore H t i ≤ upper t i) : withinPublished t i := by
   rw [intervalScore_eq] at h
   exact h
+
+def sparseHints (q : Nat) : ReaderHints where
+  front := fun _ _ _ _ _ D _ s => RetainRankPlan2752.hint D s.root (WarmChain2752.fees s)
+  rear := fun _ _ _ D s => RetainRankPlan2752.hint D s.root (WarmChain2752.fees s)
+  four := fun l m _ D i =>
+    RetainRankPlan2752.hint D (RetainRearFields2752.root q (Ordinary2754.cap q) i.val
+      (RetainShiftPack2752.actual q l m)) (RetainShiftPack2752.fees q i.val)
+
+def sparseScore (t : Fin 28) (i : Fin 3) := intervalScore (sparseHints (t.val+1)) t i
+
+theorem sparseCheck (t : Fin 28) (i : Fin 3) (h : sparseScore t i ≤ upper t i) :
+    withinPublished t i :=
+  intervalCheck (sparseHints (t.val+1)) t i h
 
 end Terminal
 end
