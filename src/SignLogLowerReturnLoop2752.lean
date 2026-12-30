@@ -1,4 +1,5 @@
 import SignLogLowerReturnRound2752
+import SignLogRetainedReach2752
 
 /-! Synchronize every model with one fixed physical execution. Resumption
 strictly decreases the physical credit. Each model pays for its own paths. -/
@@ -35,12 +36,12 @@ theorem Produced.last {n : ℕ} (made : Produced l I H) (at0 : AtSeek l I H s)
     (fun _ _ r nd m => Produced.step h m r nd) (c := ⟨H,.seek,L₀⟩) (s := s)
       init made charge.early n le_rfl).1
 
-def ValidTag (l : Layer) (I : Inputs) : Option Heap → Prop
+def ValidTag (l : Layer) (I : Inputs) (h : Hash) : Option Heap → Prop
   | none => True
-  | some G => Produced l I G
+  | some G => Produced l I G ∧ Archive l I h G
 
 def Together (p : Place) (l : Layer) (I : Inputs) (h : Hash) (H : Heap) (s : MachineState) :=
-  ∃ tag qs t, ValidTag l I tag ∧ FinishRun l I h H s tag qs t ∧ heapAllowed p l qs ∧
+  ∃ tag qs t, ValidTag l I h tag ∧ FinishRun l I h H s tag qs t ∧ heapAllowed p l qs ∧
     ∀ b, AtSeek l I H b → Caller l I b → Side l s b →
       ∃ v, FinishRun l I h H b tag qs v
 
@@ -57,7 +58,8 @@ theorem SearchSpan.hit (r : SearchSpan l I h G qs L M s t k) (one : G.active = 1
 
 theorem together {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat = treeNumber p l)
     (at0 : AtSeek l I H s) (cs : Caller l I s) (permit : OffersAt p l s)
-    (shape : Shape l H none) (one : H.active = 1) (links : Links l H) (made : Produced l I H) :
+    (shape : Shape l H none) (one : H.active = 1) (links : Links l H) (made : Produced l I H)
+    (archive : Archive l I h H) :
     Together p l I h H s := by
   obtain ⟨n,charge,_⟩ := commonSeek (L := L₀) h (books_true l) at0 trivial shape one links
   let start : Config := ⟨H,.seek,L₀⟩
@@ -98,14 +100,15 @@ theorem together {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat =
     obtain ⟨eq,_,resp,nextSide⟩ := pairedTurn p lk hit rh act action (r.frame.side other.frame sd)
     exact ⟨y,i,c,z,m,other,rh,action,eq,resp,nextSide⟩
   have built : Produced l I last.H := made.last at0 shape charge
+  have saved : Archive l I h last.H := archive.search at0 shape charge.early
   cases mode : turn last.H v with
   | done tag =>
     rw [mode] at mine
-    have valid : ValidTag l I tag := by
+    have valid : ValidTag l I h tag := by
       unfold turn at mode
       split_ifs at mode <;> cases mode
       · exact trivial
-      · exact built
+      · exact ⟨built,saved⟩
     refine ⟨tag,calls,v,valid,r.finish cost active act mine,ok,?_⟩
     intro b seek cb sd
     obtain ⟨y,i,c,z,m,other,rh,action,eq,resp,_⟩ := peer b seek cb sd
@@ -119,7 +122,7 @@ theorem together {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat =
     have nextPermit : OffersAt p l v := fun w fr =>
       permit w (first.frame.trans fr)
     obtain ⟨tag,rs,w,valid,tail,allowTail,models⟩ := together h tree first.seek first.caller
-      nextPermit hit.shape active lk built
+      nextPermit hit.shape active lk built saved
     refine ⟨tag,calls ++ rs,w,valid,first.append tail,allowJoin ok allowTail,?_⟩
     intro b seek cb sd
     obtain ⟨y,i,c,z,m,other,rh,action,eq,resp,nextSide⟩ := peer b seek cb sd
@@ -135,5 +138,7 @@ decreasing_by exact first.smaller
 #print axioms Produced.last
 #print axioms allowJoin
 #print axioms SearchSpan.hit
+#print axioms ValidTag
+#print axioms Together
 #print axioms together
 end Alias29.U2752.LogHeap.Logical.Traverse

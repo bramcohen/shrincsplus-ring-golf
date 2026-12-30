@@ -1,5 +1,6 @@
 import SignLogScanBanks2752
 import SignLogRetainedSuccess2752
+import SignLogRetainedResume2752
 import SignLogA5Slots2752
 import LeafRetainedReveal
 import SignLogIndexedBootPaths2752
@@ -96,6 +97,7 @@ structure StageReturn (x : Paid) (d : MachineState) (l : Layer)
   req : Request retryExtra x.old d x.p x.n x.k l s
   keep : Attached.Route.LowerCall.Preserved s t
   call : SelectedUpper x.h l t
+  archive : ArchiveAt x.h x.p l s t
 
 def handedStep (x : Paid) (d : MachineState) (l : Layer)
     (s : MachineState) (y : ℕ) (u z : MachineState) : Prop :=

@@ -21,7 +21,7 @@ def LowerReturns (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
     ∃ t i qs, Prefix image f (stop l) s t i ∧
       i + Retry.allowance x.p l ≤ reportSteps l ∧
       Report retryExtra x.p l s t ∧ Preserved s t ∧ TopBank t ∧
-      heapAllowed x.p l qs ∧ AlignedAt f x l y t qs
+      heapAllowed x.p l qs ∧ AlignedAt f x l y s t qs
 
 variable {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
 
