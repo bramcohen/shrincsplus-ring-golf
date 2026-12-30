@@ -289,3 +289,25 @@ remain on the separate integration branch.
 [NonceUnion](../../src/Uniform2752NonceUnion.lean) reduces rare and
 goodMap to individual comparison bounds. menuCounts checks the numeric
 caps given the six projection sizes for each width.
+
+## Elementary exponential certificate for transcription
+
+For a finite uniform sample use unnormalized sums. Let Rᵢ be the
+conditional mean after i entries. On each prefix fibre the next
+increment has sum zero, and λ times its absolute value is bounded
+by λbᵢ ≤ 2^150 · 2^53 · 2^−256 < 1/2. For x ≤ 1/2,
+
+    exp x ≤ 1/(1−x) ≤ 1+x+2x².
+
+The first inequality follows by multiplying exp(−x) ≥ 1−x by
+exp x. For the second, clearing the positive denominator leaves
+x²(1−2x) ≥ 0. Apply this with x = λ(Rᵢ₊₁−Rᵢ). Summing cancels
+the linear term on each fibre, even weighted by exp(λ(Rᵢ−R₀)),
+which is constant there. Therefore the next exponential sum is
+at most the previous one times exp(2(λbᵢ)²). This variant of
+the chord estimate gives log moment ≤ 8 instead of 2, still
+sufficient since 65536−8 ≥ 4095. For the reverse preimage peel
+use the first inequality alone at t ≤ 1/128, giving
+exp t−1 ≤ 128t/127. In either case if ∑ exp X ≤ C exp a
+and X ≥ a+k on the event, its count is at most C/2^k since
+exp k = (exp 1)^k ≥ 2^k.
