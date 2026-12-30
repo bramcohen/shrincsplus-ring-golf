@@ -459,3 +459,6 @@ cell and equality off the matched cells. Compare this pair of
 tables by the examined-letter test. Slot matching is one-to-one:
 a normalized location shared by several uses is matched only
 once. The service must still use just the permitted projection.
+
+ReaderMeasurePairing2752 proves lookup, restoration and locality
+for any partially matched array. Unmatched letters are preserved.
