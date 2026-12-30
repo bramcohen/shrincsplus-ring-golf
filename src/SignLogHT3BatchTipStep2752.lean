@@ -223,7 +223,9 @@ theorem Snap.finish (seek : CodeAt im b TopSeek.code)
       · rw [osU j (by omega) b']; exact fin.used
       · rw [osU j (by omega) b']; exact fin.data
       · intro p hp
-        rw [lsU j (by omega) b', ← full]; exact survivor_slot hp
+        rw [lsU j (by omega) b', ← full]
+        obtain ⟨i, hi, e⟩ := survivor_slot hp
+        exact ⟨i, by omega, e⟩
   · -- records
     intro j a b' p hp k hk
     have hj : j < 824 := by omega

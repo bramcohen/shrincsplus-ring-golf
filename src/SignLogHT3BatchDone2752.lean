@@ -6,7 +6,8 @@ The finished frames of the second pass (docs/reduction/SignLogHT3WalkReturnPlan2
 OUT and USED at `+52` one word past the last output; every output is a record of its complete
 prefix.
 
-* `Done q s j n` : the finished facts at `j`, `n` complete records, about the reference `q`.
+* `Done q s j n` : the finished facts at `j`, `n` complete records, about the reference `q`;
+  the output points at records below `2·cap j` (a join's combine extends past COMPLETE).
 * `doneRegion q j x` : the 32-bit words those facts read.
 * `Done.transport` : a state agreeing on the region keeps the facts.
 * `read_of_word` : `read` depends only on the aligned word it reads from.
@@ -24,11 +25,11 @@ structure Done (q s : MachineState) (j n : Nat) : Prop where
   complete : TopBatch.read s ((frame j).toNat + 44) = listStart q j + 32 * n
   out : ∃ ys : List Nat, ys.length ≤ cap j ∧
     TopBatch.read s ((frame j).toNat + 52) = outStart q j + 4 * ys.length ∧
-    TopBatch.Output s (outStart q j) ys ∧ ∀ p ∈ ys, ∃ i, i < n ∧ p = listStart q j + 32 * i
+    TopBatch.Output s (outStart q j) ys ∧ ∀ p ∈ ys, ∃ i, i < 2 * cap j ∧ p = listStart q j + 32 * i
 
 def doneRegion (q : MachineState) (j x : Nat) : Prop :=
   x = (frame j).toNat + 44 ∨ x = (frame j).toNat + 52 ∨
-    (outStart q j ≤ x ∧ x < outStart q j + 4 * cap j)
+    ∃ i, i < cap j ∧ x = outStart q j + 4 * i
 
 theorem Output.transport {d : Nat} {ys : List Nat} (h : TopBatch.Output s d ys)
     (agree : ∀ i, i < ys.length → TopBatch.read t (d + 4*i) = TopBatch.read s (d + 4*i)) :
@@ -47,7 +48,7 @@ theorem Done.transport {j n : Nat} (h : Done q s j n)
   obtain ⟨ys, len, used, data, slots⟩ := h.out
   refine ⟨(agree _ (.inl rfl)).trans h.complete, ys, len,
     (agree _ (.inr (.inl rfl))).trans used,
-    Output.transport data fun i hi => agree _ (.inr (.inr ⟨by omega, by omega⟩)), slots⟩
+    Output.transport data fun i hi => agree _ (.inr (.inr ⟨i, by omega, rfl⟩)), slots⟩
 
 theorem read_of_word {n : Nat} (h : t.getMem (alignToDword (TopBatch.w n)) =
     s.getMem (alignToDword (TopBatch.w n))) : TopBatch.read t n = TopBatch.read s n := by
