@@ -504,3 +504,6 @@ Thus first is unchanged. This proves Replacement directly
 with a weaker owner premise than the earlier Fixed test.
 Neither the second table nor its eventual outcomes occur
 in any of these support checks.
+
+ReaderMeasureLive2752 proves liveness backwards and first-hit
+equivalence with agreement required only at original live indices.

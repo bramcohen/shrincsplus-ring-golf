@@ -4216,6 +4216,7 @@ globs = [
   "ReaderMeasureGrid2752",
   "ReaderMeasureInteger2752",
   "ReaderMeasureJoint2752",
+  "ReaderMeasureLive2752",
   "ReaderMeasureMask2752",
   "ReaderMeasureMean2752",
   "ReaderMeasureOwner2752",
