@@ -54,10 +54,22 @@ theorem decode135 (a : Word) :
   change Unary.Node.mk (a.extractLsb' 0 64) (bot ||| (r <<< (57:Nat))) (r >>> (7:Nat)) =
     Unary.Node.mk (BitVec.ofNat 64 v) (BitVec.ofNat 64 (v / 2^64)) (BitVec.ofNat 64 (v / 2^128))
   have mid := or57' r bot small
-  congr 1 <;> apply BitVec.eq_of_toNat_eq <;>
-    simp only [mid,bot,m,v,BitVec.extractLsb'_toNat,BitVec.toNat_ofNat,
-      BitVec.toNat_ushiftRight,BitVec.toNat_shiftLeft,Nat.shiftRight_eq_div_pow,Nat.shiftLeft_eq,
-      rad] <;> omega
+  rw [BitVec.extractLsb'_toNat,Nat.shiftRight_eq_div_pow] at rad
+  have top : v / 2^128 = r.toNat / 128 := by
+    unfold v
+    rw [show (2:Nat)^128 = 2^121 * 128 by decide] at *
+    rw [← Nat.div_div_eq_div_mul, Nat.add_mul_div_right _ _ (by decide),
+      Nat.div_eq_of_lt (Nat.mod_lt _ (by decide)),Nat.zero_add,rad]
+  congr 1 <;> apply BitVec.eq_of_toNat_eq
+  · simp only [v,BitVec.extractLsb'_toNat,BitVec.toNat_ofNat,Nat.shiftRight_eq_div_pow]
+    omega
+  · rw [mid,BitVec.toNat_ofNat]
+    simp only [bot,m,v,BitVec.extractLsb'_toNat,BitVec.toNat_ushiftRight,BitVec.toNat_shiftLeft,
+      Nat.shiftRight_eq_div_pow,Nat.shiftLeft_eq,rad]
+    omega
+  · rw [BitVec.toNat_ushiftRight,Nat.shiftRight_eq_div_pow,BitVec.toNat_ofNat,top]
+    have := r.isLt
+    omega
 
 theorem decodeSeed (a : Word) :
     Unary.Node.mk (a.extractLsb' 0 64) (a.extractLsb' 64 64) 0 =
@@ -65,7 +77,7 @@ theorem decodeSeed (a : Word) :
   change _ = Unary.Node.mk (BitVec.ofNat 64 (a.toNat % 2^128))
     (BitVec.ofNat 64 (a.toNat % 2^128 / 2^64)) (BitVec.ofNat 64 (a.toNat % 2^128 / 2^128))
   congr 1 <;> apply BitVec.eq_of_toNat_eq <;>
-    simp only [BitVec.extractLsb'_toNat,BitVec.toNat_ofNat,BitVec.toNat_zero,Nat.shiftRight_eq_div_pow] <;>
+    simp only [BitVec.extractLsb'_toNat,BitVec.toNat_ofNat,show (0 : Limb).toNat = 0 from rfl,Nat.shiftRight_eq_div_pow] <;>
     omega
 
 #print axioms decode135

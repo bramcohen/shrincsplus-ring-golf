@@ -64,7 +64,7 @@ theorem portKey (f : Front x d w₀ y u z a b) (meta : Stores.RingMeta.Ordinary 
   have := x.sk.isLt
   congr 1 <;> apply BitVec.eq_of_toNat_eq <;>
     simp only [BitVec.extractLsb'_toNat,Nat.shiftRight_eq_div_pow,BitVec.toNat_ofNat,
-      BitVec.toNat_zero] <;> omega
+      show (0 : Limb).toNat = 0 from rfl] <;> omega
 
 theorem portRead (h : Hash) (sk : SecretKey) (p : Position) (hd : Limb)
     (head : hd.toNat = 231+p.val*2^8) (i : Site)
