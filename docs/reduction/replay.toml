@@ -1844,4 +1844,6 @@ lines = ["Membership cases 8, left/right selections [892, 190] shared opposite c
 
 [RetainForward2752]
 note = "RetainForward2752.md"
-missing = "manifest entry not yet supplied by the owner"
+args = ["6", "192"]
+line_count = 22
+sha256 = "2ee112af688e1f2cfe4af27ea4a4ae7882eb4c501fe4fd83e4db6b1622a8b2ed"
