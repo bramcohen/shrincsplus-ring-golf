@@ -142,7 +142,7 @@ private theorem parentTest (a : Parent s j n) (pc : s.pc = h.seek)
     rw [tests,if_neg top]
     exact ⟨_,run,next,pos.trans ptr,keep⟩
 
-private theorem parentJoin (a : Parent s j n) (pc : s.pc = h.seek)
+theorem parentJoin (a : Parent s j n) (pc : s.pc = h.seek)
     (ptr : s.getReg .x4 = framePtr j) (room : openAt s j) :
     ∃ t, Steps image s (tests j + joinCost s) (tests j + joinCost s) t ∧
       t.pc = loc h.seek (joinPC s) ∧ Kept s t ∧
@@ -184,5 +184,6 @@ theorem descendRun (a : Parent s j n) (pc : s.pc = h.seek)
 #print axioms seekRun
 #print axioms joinRun
 #print axioms nodeTest
+#print axioms parentJoin
 #print axioms descendRun
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.First
