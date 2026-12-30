@@ -5454,6 +5454,7 @@ globs = [
   "SourcePilotWalk2752",
   "SourcePool2752",
   "SourcePrefix2752",
+  "SourcePrefixColumns2752",
   "SourcePulse2752",
   "SourceRearMasks2752",
   "SourceRoots2752",
