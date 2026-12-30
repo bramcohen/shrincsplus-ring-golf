@@ -9985,6 +9985,7 @@ globs = [
   "Uniform2752NonceTails",
   "Uniform2752NonceTarget",
   "Uniform2752NonceTopCoeff",
+  "Uniform2752NonceTopKind",
   "Uniform2752NonceTopLeaves",
   "Uniform2752NonceTopStep",
   "Uniform2752NonceTopTrace",
