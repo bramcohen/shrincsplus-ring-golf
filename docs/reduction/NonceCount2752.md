@@ -289,3 +289,28 @@ ranks in a given slot once. The map from a list index to the
 rank is injective by nodup of the enumeration, independently
 of any collisions among its images. Replaying fills at the
 enumerated ranks proves the value equation for Extracts.
+
+### Successful physical offer at an issued place
+
+Use the predicate Offered sk h p saying there is a Paid record x
+with x.sk = sk, x.h = h and x.p = p, a prefix from the actual
+initial state for x.m to x.t, and a ReturnedOffer from that paid
+record. Only the original sign path is relevant. The existence of
+a payment alone would also allow a failed visit.
+
+For a successful sign reply use from_result to get the actual
+terminal buffer, arrival and halt. A missing top contradicts the
+halt by outerMiss. For a returned top follow the banked scan by
+induction on the remaining number of indices 2^25-i. At zero
+the live bound is impossible. At a miss advance the index with
+live_cut, retaining the prefix. On a payment name x at this
+dispatch. In the failure arm of paidSplit extend the prefix by
+the failure and the zero return, then apply live_cut and the
+induction hypothesis. In the other arm the current prefix and
+ReturnedOffer are exactly the desired witnesses. Apply from_offer
+to the continuation to the terminal buffer, and selectedPlace to
+its salt equality to identify the place. Substitution into
+Trial.AtPlace gives Offered at the requested place. All replies
+are evaluated on the trial hash. A supplied cache must use the
+physical success of its place, since an arbitrary cache can set
+success to false independently of this path.
