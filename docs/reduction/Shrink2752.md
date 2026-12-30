@@ -2383,3 +2383,21 @@ SHA256 for the new output files follows.
     69a8fa1aadea5f08b41e947e50be4da665df1f178a8987e4e7969aded30963fe  redirects.tsv
     e24f09b7bdb315e767d8811095cab649226a65df245bae9cc7493db5b73bf7f4  remaining.tsv
     87f04ef0bb1207b9b27e1a58c930be2c6dbd6365f474856f0fdf7bcc8b263210  sizes.tsv
+
+## Reuse the width proof for both order-six checkpoints
+
+For the two private columns at stages 3 and 6 decode the 18
+208-bit digits per word. For every (x,y,z,k) either all three
+digits are nonzero or all three vanish. Both tables give the
+same bit mask, 1,211 occupied groups over 480 columns. Use
+MaskColumns.offers with precisely this mask and each old base,
+feeding the first new edge into the second restart. A fitsSlice
+check over 0 through 8 implies the original test by slice_of_fits.
+Hence lookupEq gives equality of the first edge with its base.
+The original first edge equals that same base by its old check.
+Substitute their equality into restart to get equality of the
+second bases. Apply lookupEq at both second checkpoints and
+compose the equalities. This proves equality for all rates including
+the fallback, without weakening the domain to cached entries.
+The two new modules include checked, so they also replace the
+small Half and Check wrappers.
