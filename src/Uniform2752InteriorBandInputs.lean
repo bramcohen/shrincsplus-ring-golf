@@ -115,13 +115,16 @@ def blockSrc (k : Fin 3) (q : ℕ) (c : Case) (prev : ℕ)
     return (⟨f,plain,pieces.flatten,mix⟩ : Uniform2752InteriorBandMatrix.FlagSrc)
   return ⟨decide (b=j/4),flags⟩
 
-def matrixInputs (k : Fin 3) (q : ℕ) (c : Case) (prev : ℕ) : Option Inputs := do
-  let p := Uniform2752InteriorBandRates.rates RK PK (bandRateInputs k q c)
+def matrixInputsWith (k : Fin 3) (q : ℕ) (c : Case) (prev : ℕ) (p : Uniform2752InteriorBandRates.Rates) :
+    Option Inputs := do
   let blocks ← (List.range 11).reverse.mapM (blockSrc k q c prev p)
   let a ← terminalVec (p.guard.getD 0 0)
   let z ← terminalVec (p.guard.getD 1 0)
   return ⟨CK.mass*(2^88)^4, 2^231, a, z, blocks.map (Uniform2752InteriorBandMatrix.toBlock MK),
           (List.range 29).map (Boundary.binomial (unitOf k) q)⟩
+
+def matrixInputs (k : Fin 3) (q : ℕ) (c : Case) (prev : ℕ) : Option Inputs :=
+  matrixInputsWith k q c prev (Uniform2752InteriorBandRates.rates RK PK (bandRateInputs k q c))
 
 def evalBand (k : Fin 3) (q : ℕ) (c : Case) (prev : ℕ) : Option ℕ :=
   (matrixInputs k q c prev).bind Inputs.roundedValue
