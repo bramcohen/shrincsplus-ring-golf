@@ -65,7 +65,7 @@ theorem OwnerMachine.local_order {hdr : Header D 0 p b c}
       (fun j => ownerHash p g (OfferClass.packet 0 b c (payload j))) :=
     funext fun j => (packet_projected hdr g (payload j)).symm
   unfold g at eq
-  rw [eq]
+  erw [eq]
   obtain ⟨l,I,start,j,d,order,init,pre,zero,size,room⟩ := steps v ok clear
   change (evalWithAnswerFn g (segment sk m (.leaf p)
     (fun w => owner w sa a p ((S sk m sa a).r1 ref p).2.2))).2 = none at bad

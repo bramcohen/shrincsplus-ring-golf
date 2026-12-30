@@ -38,11 +38,11 @@ theorem Context.move (ctx : Context p a sa s) (keep : OwnerInputs s t) : Context
   exact ctx.ring i hi
 
 theorem Context.callback (ctx : Context p a sa s) {reply : BitVec 256}
-    (done : Done l s t reply) : Context p a sa t := by
+    (done : Signer.Scan.Stores.OwnerOffer.Callback.Done l s t reply) : Context p a sa t := by
   apply ctx.move
   intro x hx
   apply done.frame
-  · unfold Away Outside
+  · unfold Away Stores.OwnerOffer.Outside
     refine ⟨by omega,by omega,by omega,?_⟩
     rintro rfl
     exact absurd hx (by decide)
@@ -65,7 +65,7 @@ def Walks (h : Hash) (p : Place) (a : BitVec 256) (c : Fin (newCT 0)) (f : ι �
     pad u = pad s ∧ slots u = slots s ∧ Ready (caller p) u ∧
     (u.getMem 0x18f0).toNat = c.val ∧ h (query u) = f x ∧
     (status u (h (query u)) = 1 → ¬ Veto u ∧ Selection p a u) ∧
-    ∀ t, Done (caller p) u t (h (query u)) → Resume (caller p) u t → I t left xs
+    ∀ t, Stores.OwnerOffer.Callback.Done (caller p) u t (h (query u)) → Resume (caller p) u t → I t left xs
 
 theorem Walks.ordered (walk : Walks h p a c f I) (sa : Salt) :
     Ordered h (caller p) c f (fun s b xs => I s b xs ∧ Context p a sa s) := by

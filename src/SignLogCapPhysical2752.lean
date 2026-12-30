@@ -58,7 +58,7 @@ def PhysicalRows (sk : SecretKey) (m : Message) (mark : Digest.Mark) (cover : Co
       let tape := Function.update x.2 (Refresh.pos (2^25) n) a
       let sa := Loop.nonce (Loop.baseOf z (extend D ∅ u)) (2^25) n
       let ref := oracleAt (i := k) (p := p) z n u tape (fun _ => 0)
-      Reached k p (S sk m sa a) ref → RowMachine sk m cover p k n u tape sa a ref
+      LogRows.Reached k p (S sk m sa a) ref → RowMachine sk m cover p k n u tape sa a ref
 
 theorem PhysicalRows.search (work : PhysicalRows sk m mark cover) :
     CapSearch sk m mark cover :=
