@@ -54,16 +54,18 @@ theorem IndexedPair.bucket {a b' e w y z : MachineState} {target B : ℕ}
     (rest : Resting h A (bump c j 1) s t 1)
     (left : Control x s) (right : Control x t) (more : Stores.OwnerOffer.count s ≠ 0)
     (empty : ∀ {i o}, Held a b' i o → Sound A (bump c j 1) L i o → Context h x.p i o →
-      Directory A (bump c j 1) i o → RootExit x h A (bump c j 1) i o →
+      Directory A (bump c j 1) i o → RootExit x h A (bump c j 1) i o → Update s i 1 0 →
       pairBudget x.h x.p i o (B+40*slots i+credit i) (B+40*slots i+credit o)) :
     pairBudget x.h x.p s t (B+33+40*slots s+credit s) (B+33+40*slots s+credit t) := by
   have l := pair.left.root src sup.draw sup.step sup.zero left
   have r := pair.right.root src sup.draw sup.other sup.zero' right
-  obtain ⟨u,v,walk,cut⟩ := rootPair eq sup.draw l r pair.sound pair.context pair.heads
+  obtain ⟨u,v,walk,enter,cut⟩ := rootPair eq sup.draw l r pair.sound pair.context pair.heads
     pair.directory rest pair.twins more
   obtain ⟨xs,q,st,live⟩ := cut.start
   have path := bucketExit f launch init eq room (walk.held held) st live cut.context cut.dir cut.rest
-    cut.carry l.ready.row.small sup.draw empty
+    cut.carry l.ready.row.small sup.draw (by
+      intro i o keep ok ctx dir exit leave
+      exact empty keep ok ctx dir exit (rootTrans enter leave))
   have same : slots u = slots s := congrArg BitVec.toNat walk.left.quiet.number
   exact (walk.prepend path).weaken (by omega) (by omega)
 

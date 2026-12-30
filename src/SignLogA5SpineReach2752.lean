@@ -59,6 +59,29 @@ theorem initialResting (a : Vacant h s) (b : Vacant h t) (A : ℕ → ℕ) :
     Resting h A (fun _ => 0) s t 0 :=
   fun _ lo hi _ => .idle (a.waiting _ lo hi) (b.waiting _ lo hi)
 
+theorem rootTrans (a : Update s t 1 0) (b : Update t u 1 0) : Update s u 1 0 :=
+  ⟨by decide,b.start.trans a.start,by rw [b.finish,a.finish,Nat.mul_zero,Nat.add_zero],
+    fun z lo hi ne diff => (b.keep z lo hi ne diff).trans (a.keep z lo hi ne diff)⟩
+
+theorem rootPath (path : Reach x h c q l r ys s t xs) : Update l s 1 0 := by
+  induction path with
+  | start => exact offUpdate (fun _ _ => rfl)
+  | next before st scan left right gl gr ih =>
+    have off := (scan.out.off st.left.caller.scan.root).1
+    exact rootTrans (rootTrans ih (offUpdate off)) (heapFrame (callbackHeap left))
+
+theorem rootEnd {i j : MachineState} (path : Reach x h c q l r ys s t [])
+    (st : BucketState h c s t [] q) (scan : RootScan x.h x.p h c s t u v [] q)
+    (moved : Moved h c u v i j) : Update l i 1 0 := by
+  have off := (scan.out.off st.left.caller.scan.root).1
+  have node : u.getReg .x4 = 0x101040 :=
+    (scan.out.left.regs .x4 (by unfold scratch; decide)).trans st.left.caller.scan.root
+  exact rootTrans (rootTrans (rootPath path) (offUpdate off))
+    (offUpdate (advanced node moved.left).1)
+
+#print axioms rootTrans
+#print axioms rootPath
+#print axioms rootEnd
 #print axioms heapFrame
 #print axioms Resting.reach
 #print axioms Resting.empty
