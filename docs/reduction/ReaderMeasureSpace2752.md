@@ -558,3 +558,9 @@ splitting the sum index.
 
 ReaderMeasureCompletion2752 proves completed matching stability
 and supplies Routes from the partial placement on the original book.
+
+ReaderMeasurePlaced2752 is the entry point. Placement.law gives
+R4.rep, CM and FF at once. Placement.answer identifies matched
+coordinates. The only extra mask check is Kept on the original
+book. The construction does not assert that a particular producer
+already supplies the required physical records.

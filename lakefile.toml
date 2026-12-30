@@ -4226,6 +4226,7 @@ globs = [
   "ReaderMeasurePairing2752",
   "ReaderMeasurePartial2752",
   "ReaderMeasurePhysical2752",
+  "ReaderMeasurePlaced2752",
   "ReaderMeasurePoint2752",
   "ReaderMeasurePrefix2752",
   "ReaderMeasureRange2752",
