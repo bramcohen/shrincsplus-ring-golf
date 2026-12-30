@@ -35,7 +35,12 @@ theorem factor_eq (z : R) (I : Mask) (a d : Fin 5) (x : ℕ) :
 
 theorem evaluate_eq (I : Mask) (x : ℕ) :
     evaluate below S I x = (total below S I).eval x := by
-  simp only [total,evaluate,block,lane,eval_finsetSum,eval_prod,factor_eq]
+  have e (s : Finset L) (g : L → Polynomial ℕ) :
+      (∏ l ∈ s, g l).eval x = ∏ l ∈ s, (g l).eval x := by
+    induction s using Finset.induction_on with
+    | empty => simp
+    | @insert i s hi ih => rw [prod_insert hi,prod_insert hi,eval_mul,ih]
+  simp only [total,evaluate,block,lane,eval_finsetSum,e,factor_eq]
 
 def inclusive (h : ℕ) (I : Mask) :=
   let base := evaluate below S I 1 + 1
