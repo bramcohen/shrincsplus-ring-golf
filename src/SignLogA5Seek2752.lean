@@ -1,3 +1,4 @@
+import SignLogA5OwnerCounters2752
 import SignLogA5Clear2752
 import SignLogA5Lower2752
 import SignLogRingAfterClear2752
@@ -29,9 +30,12 @@ theorem extraInstalled (first : AtSelect d s u) (second : Dispatched d u t) :
   · exact tree.frame q ⟨by rintro rfl; exact absurd hq (by decide),by omega,by omega⟩
       (by unfold Beyond; omega)
 
+def FreshCounters (s : MachineState) : Prop :=
+  Stores.OwnerOffer.count s = 1150000 ∧ s.getMem 0x18f8 = 0
+
 theorem seekQuiet (h : Hash) (a : Parameters s) (r : AtClear d.value.toNat s u) :
     ∃ t, Charge h u t 0 28099 ∧ SearchStart d s t ∧ KeptCopy u t ∧
-      ExtraFrame u t ∧ ∃ i, Dry h u t i ∧ i ≤ 28099 := by
+      ExtraFrame u t ∧ FreshCounters t ∧ ∃ i, Dry h u t i ∧ i ≤ 28099 := by
   have lim : d.count ≤ 64 := by cases d <;> decide
   have count : (u.getReg .x26).toNat = d.count := by rw [r.owners]; cases d <;> rfl
   obtain ⟨v,prep,pc,stack,mem,flags⟩ :=
@@ -47,7 +51,8 @@ theorem seekQuiet (h : Hash) (a : Parameters s) (r : AtClear d.value.toNat s u) 
   have both := prep.trans (Quiet.ofSteps run pre)
   have cost : 4+384*d.count+(d.total+390) ≤ 28099 := by cases d <;> decide
   exact ⟨t,both.bill.weaken cost,search_start a ⟨u,r,start⟩ out,installed start out,
-    extraInstalled start out,_,both.dry,cost⟩
+    extraInstalled start out,⟨Stores.Owner.LogRows.Counters.dispatchCount start.pc start.stack start.depth run,
+      Stores.Owner.LogRows.Counters.dispatchPad out⟩,_,both.dry,cost⟩
 
 theorem seekFrame (out : SearchStart d s t) (extra : ExtraFrame s t) : LowerFrame s t := by
   apply LowerFrame.of_full
