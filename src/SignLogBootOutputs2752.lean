@@ -47,7 +47,7 @@ theorem History.occupied {xs : TopBatch.Items}
       exact ⟨i,by omega,eq⟩
     · exact ⟨_,Nat.lt_succ_self _,rfl⟩
 
-theorem batchOccupied (batch : HT3.Loop.Batch im b g p m s t ys cc)
+theorem batchOutputOccupied (batch : HT3.Loop.Batch im b g p m s t ys cc)
     {x : Nat} (sel : x ∈ survivors ys) : ∃ i < g.r + cc.blocks, x = g.a + 32*i := by
   obtain ⟨u,c,_,tr,rfl⟩ := batch.trace
   obtain ⟨v,hv⟩ := mem_survivors' sel
@@ -88,7 +88,7 @@ theorem outputsBatch (pool : Pool s) (lo : 2 ≤ j) (hi : j < 824)
   rw [site] at used stop
   exact outputsOfList (out'.trans out.symm) used batch.output
     ((readStart t hi).symm.trans (first'.trans first.symm))
-    ((readEndAt t hi).symm.trans stop) (fun _ hx => batchOccupied batch hx)
+    ((readEndAt t hi).symm.trans stop) (fun _ hx => batchOutputOccupied batch hx)
 
 theorem outputsTip (pool : Pool s) (lo : 2 ≤ j) (hi : j < 824)
     (input : TopBatch.Tip s (node j) a n d)
@@ -107,7 +107,7 @@ theorem outputsTip (pool : Pool s) (lo : 2 ≤ j) (hi : j < 824)
     ((readEndAt t hi).symm.trans (same.trans input.last)) (fun _ hx => survivor_slot hx)
 
 #print axioms History.occupied
-#print axioms batchOccupied
+#print axioms batchOutputOccupied
 #print axioms readEndAt
 #print axioms outputsOfList
 #print axioms outputsBatch

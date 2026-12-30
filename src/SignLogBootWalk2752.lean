@@ -36,7 +36,7 @@ theorem liveSite (s : MachineState) (i : Instruction) (op : fetch restricted s =
 
 /-- Retain the actual scan indices on the late hit and the offer on the early one. -/
 def WalkReturn (r t : MachineState) : Prop :=
-  WalkWrites r t ∧ t.pc = 0x1010 ∧ t.getReg .x2 = r.getReg .x2 ∧
+  BootEvents r t ∧ t.pc = 0x1010 ∧ t.getReg .x2 = r.getReg .x2 ∧
     (t.getReg .x10 ≠ 0 →
       EarlyOffer r t 0x1010 ∨
       ∃ s m n i j, HT3.Last.Ready s 0x5808 0x1010 m n ∧

@@ -97,7 +97,7 @@ set_option maxHeartbeats 2400000
 theorem returnCaller {sk : SecretKey} {m : Message} {h : Hash} {r t : MachineState}
     (a : FirstSeek sk m h r) (b : WalkReturn r t) : BootCaller (tailEntry sk m) t := by
   have pool := (HT3.Launch.Layout.walkHeap a.loaded).pool a.loaded
-  exact fun q hq => (b.1.caller pool q hq).trans (a.caller q hq)
+  exact fun q hq => (b.1.writes.caller pool q hq).trans (a.caller q hq)
 
 def HitRecords : Prop :=
   ∀ sk m h r t n, FirstSeek sk m h r → WalkReturn r t → n ≤ 4118992405 →
