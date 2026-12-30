@@ -9919,6 +9919,7 @@ globs = [
   "Uniform2752NonceSnapshotDeep",
   "Uniform2752NonceSnapshotLabels",
   "Uniform2752NonceSource",
+  "Uniform2752NonceSourceData",
   "Uniform2752NonceSourceRow",
   "Uniform2752NonceSplice",
   "Uniform2752NonceSquareTable",
