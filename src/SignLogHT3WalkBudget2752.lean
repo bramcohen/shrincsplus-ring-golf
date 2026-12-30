@@ -1,4 +1,5 @@
 import SignLogHT3WalkAll2752
+import SignLogHT3WalkStart2752
 
 /-!
 The walk's static charges in closed form (docs/reduction/SignLogHT3WalkReturnPlan2752.md,
@@ -8,10 +9,15 @@ The walk's static charges in closed form (docs/reduction/SignLogHT3WalkReturnPla
 * `walkStatic_eq` : `walkStatic = 277,094,241`.
 * `joinBlocks_eq` : `joinBlocks = 40,160`.
 * `walkSlack_eq` : `walkSlack = 277,123,004`.
+* `walk_from` : from the walk entry, a `FixedSegment` to `WalkEnd` within 99,730 blocks and
+  975,912,094 ordinary cycles (`β ≤ 59,570`, `mu ≤ 698,789,090`).
 -/
 set_option autoImplicit false
 
 namespace Alias29.U2752.SignerLog.HT3Walk
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
 
 theorem sum_piece (g : Nat → Nat) {a b : Nat} (v : Nat) (hc : ∀ j, a ≤ j → j < b → g j = v) :
     ∑ j ∈ Finset.Ico a b, g j = (b - a) * v := by
@@ -152,6 +158,33 @@ theorem joinBlocks_eq : joinBlocks = 40160 := by
 theorem walkSlack_eq : walkSlack = 277123004 := by
   unfold walkSlack; rw [walkStatic_eq]
 
+variable {im : Image} {b rb ra : Word} {r : MachineState} {M : Nat → Nat} {c₀ st₀ : Nat → Nat}
+
+/-- The walk from its entry `r` (first parent seek, frame 256, mode zero) in fixed numbers. -/
+theorem walk_from (seek : CodeAt im b TopSeek.code)
+    (tips : CodeAt im (TopSeek.loc b 65) TopHash.code)
+    (twins : CodeAt im (TopSeek.loc b 65 + 308) TopTwins.code)
+    (batch : CodeAt im (TopSeek.loc b 159) TopBatch.code)
+    (comb : HT3.Matched.Blocks im rb) (hloc : TopSeek.loc b 159 = TopCombine.loc rb 300)
+    (ret : TopCall.Code im rb) (hoff : TopSeek.loc b 65 + 648 = rb + 0x5c0)
+    (hres : rb + 0x4b4 = TopSeek.loc b 159 + 4) (hash : Hash)
+    (shape : Shape r M) (hc : ∀ j, c₀ j = if j = 512 then 1 else 0)
+    (hst : ∀ j, st₀ j = if j = 256 then 1 else 0) (heap : Heap r r c₀ st₀ (fun _ => 0))
+    (pc : r.pc = b) (x4 : r.getReg .x4 = frame 256) (x6 : r.getReg .x6 = frame 1)
+    (x7 : r.getReg .x7 = 0) (ports : TopHash.Ports r)
+    (x28 : r.getReg .x28 = frame 823) (ctrl : r.getReg .x3 = 0xb2000)
+    (link : r.getMem 0xb2000 = ra) (free : ¬ Written r 0xb2000) (outs : Outs r)
+    (above : ∀ j, 2 ≤ j → j < 824 → 0xc0000 ≤ listStart r j) :
+    FixedSegment im hash (WalkEnd b r M ra) r 99730 975912094 := by
+  have inv := Inv.start shape hc hst heap pc x4 x6 x7 ports
+  have hb := beta_le c₀
+  have hm := mu_le inv
+  have w := walk_all seek tips twins batch comb hloc ret hoff hres hash x28 ctrl link free x6 ports
+    outs above inv
+  rw [joinBlocks_eq, walkSlack_eq] at w
+  exact w.weaken (by omega) (by omega)
+
+#print axioms walk_from
 #print axioms walkStatic_eq
 #print axioms joinBlocks_eq
 
