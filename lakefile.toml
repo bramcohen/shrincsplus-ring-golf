@@ -9823,6 +9823,7 @@ globs = [
   "Uniform2752NonceCache",
   "Uniform2752NonceCacheGrid",
   "Uniform2752NonceCacheLocal",
+  "Uniform2752NonceCanonical",
   "Uniform2752NonceCatalog",
   "Uniform2752NonceCellRow",
   "Uniform2752NonceClassify",
