@@ -2296,3 +2296,5 @@ the kernel proofs on all public conclusions. For SmallBase the
 same argument preserves data, hence low at all indices.
 
 Both pilots round-tripped all 599 branch literals. The standalone decoder passed a repeated scale and literal example. Size 197,529 including 522 shared bytes, saving 399,546 from 597,075. Thirteen reports pending for the six original theorems and seven whole-function comparisons.
+
+Two runs in order InteriorPacked OverlapUnits OverlapLeft OverlapRight ExceptionTable DepleteWholeTable FutureTable DepleteTable InteriorWidth Base yielded identical trees. Manifest SHA256 `153542ef798cfa7439da95ab211dec74405064363c73f80887d8744eda5574a2`. All 1,179 literals and ten input hashes matched. Change OutsideTriple to OutsideStored for these nine suffixes, including internal imports. Change SmallBase to SmallSeed including in ShrinkSmallSeries2752. Net 719,814 saved of 1,062,069 after 522 shared bytes. The remaining 40 theorem reports and same_data are pending.
