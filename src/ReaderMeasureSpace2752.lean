@@ -44,7 +44,7 @@ theorem group (f : s.Fine → ℚ) :
   refine sum_congr rfl fun i _ => ?_
   have hp : (Fintype.card (s.Pair n i) : ℚ) ≠ 0 := by positivity
   simp only [wt,sum_const,card_univ,nsmul_eq_mul]
-  field_simp
+  rw [← mul_assoc,mul_div_cancel₀ _ hp]
 
 theorem price_total : ∑ i, s.price i = 1 := by
   rw [Fintype.sum_sigma]
@@ -53,7 +53,7 @@ theorem price_total : ∑ i, s.price i = 1 := by
   rw [Fintype.sum_sigma]
   simp only [price,← mul_sum,Draw.total,mul_one,sum_const,card_univ,nsmul_eq_mul]
   have hp : (Fintype.card Column : ℚ) ≠ 0 := by positivity
-  field_simp
+  exact mul_div_cancel₀ _ hp
 
 theorem unit : ∑ b, s.wt n b = 1 := by
   have h := s.group n (fun _ => 1)

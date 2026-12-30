@@ -34,12 +34,12 @@ theorem layout_total : ∑ a, Root.prior f (a,()) = 1 := by
       rw [Root.fibre,x.property,Fintype.card_subtype]
     simp only [Root.prior,count,Fintype.card_unit,Nat.cast_one,mul_one,
       sum_const,card_univ,nsmul_eq_mul]
-    field_simp
+    rw [div_mul_eq_div_div,mul_div_cancel₀ _ hp]
   change (∑ u : Root.Layout f, ∑ x : Root.Raw f u, Root.prior f (x.val,())) = _
   simp_rw [inner]
   rw [sum_const,card_univ,nsmul_eq_mul,Fintype.card_coe]
   change (Root.layouts f : ℚ) * (1 / Root.layouts f) = 1
-  field_simp
+  exact mul_div_cancel₀ _ hl
 
 variable {Y : Type} [Fintype Y] [DecidableEq Y] [Nonempty Y]
     (coin : Draw) (tree : A × Unit → coin.I → Block Y)

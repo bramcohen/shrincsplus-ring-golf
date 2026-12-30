@@ -6,7 +6,7 @@ open ShrincsGolf Alias29.U2754.Images Alias29.Shortage
 open Alias29.Contest (tableDraw tableSampler)
 open Short2755.Primary.RootGame.Alias29.External
 open Uniform2752.Reuse.Mask (avgKeys nu)
-open Uniform2752.Machine (installedDraw layouts_nonempty)
+open Uniform2752.Machine (installedDraw)
 open OracleComp OracleSpec OracleComp.EvalDist
 open scoped Classical ENNReal
 noncomputable section
@@ -26,16 +26,15 @@ theorem original_point (sk : SecretKey) (y : D → Ans) :
   rw [product_point,probOutput_uniformSample,tableDraw,
     @probOutput_uniformSample _ (tableSampler D)]
 
+theorem scalar_point (L n S Y : ℝ) :
+    1 / n / L * (1 / S * (1 / Y)) = 1 / (L * n * S) * (1 / Y) := by
+  simp only [div_eq_mul_inv,mul_inv_rev,one_mul]
+  ac_rfl
+
 theorem sampler_point (k : Key D) :
     Pr[= k | avgKeys nu (Experiment.original D)] = ENNReal.ofReal (atom D k : ℝ) := by
   rcases k with ⟨r,sk,y⟩
   rw [product_point,original_point,nu,installedDraw,redraw_point,← point_eq]
-  have hl : 0 < (Root.layouts unpackCoefficients : ℝ) :=
-    by exact_mod_cast Finset.card_pos.mpr layouts_nonempty
-  have hf : 0 < (Root.fibre unpackCoefficients r : ℝ) := by
-    have h : 0 < Root.fibre unpackCoefficients r :=
-      Finset.card_pos.mpr ⟨r,Finset.mem_filter.mpr ⟨Finset.mem_univ _,rfl⟩⟩
-    exact_mod_cast h
   have hs : 0 < (Fintype.card SecretKey : ℝ) := by exact_mod_cast Fintype.card_pos
   have hy : 0 < (Fintype.card (D → Ans) : ℝ) := by exact_mod_cast Fintype.card_pos
   simp only [Root.point,Root.prior,Rat.cast_mul,Rat.cast_div,Rat.cast_natCast,Rat.cast_one]
@@ -44,8 +43,7 @@ theorem sampler_point (k : Key D) :
     rw [ENNReal.ofReal_div_of_pos hn,ENNReal.ofReal_one,ENNReal.ofReal_natCast,one_div]
   rw [inv _ hs,inv _ hy,← ENNReal.ofReal_mul (by positivity),
     ← ENNReal.ofReal_mul (by positivity)]
-  congr 1
-  field_simp
+  exact congrArg ENNReal.ofReal (scalar_point _ _ _ _)
 
 variable (coin : Draw) (tree : RawTable × SecretKey → coin.I → Block (D → Ans))
 
@@ -63,6 +61,7 @@ theorem prepared_direct (usable : Key D → Prop)
   ⟨represents D coin tree, Leaves.hu _ usable sel, Leaves.full _ usable sel⟩
 
 #print axioms original_point
+#print axioms scalar_point
 #print axioms sampler_point
 #print axioms represents
 #print axioms prepared_direct

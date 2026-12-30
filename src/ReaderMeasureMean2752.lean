@@ -29,7 +29,7 @@ theorem Space.mean (s : Space) (n : ℕ) (g : s.Leaf n → ℚ) :
   have sums := s.row_sum n g
   simp only [Fintype.sum_prod_type] at sums
   rw [gridMean,cost,sums]
-  field_simp
+  exact mul_div_cancel_left₀ _ hp
 
 namespace Common
 variable {d : Draw} {V : Type} (m : Common d V) (n : ℕ)

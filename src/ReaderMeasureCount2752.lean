@@ -29,7 +29,7 @@ theorem Space.count_rows (s : Space) (n : ℕ) (P : s.Exterior n → Prop) :
   rw [Fintype.card_subtype]
   have hp : (Fintype.card Column : ℚ) ≠ 0 := by positivity
   apply mul_left_cancel₀ hp
-  exact total.trans (by ring)
+  exact total.trans (by ac_rfl)
 
 variable {D : Finset Query} (hb : Bank.book ⊆ D) (C : Calls D)
     (coin : Draw) (tree : RawTable × Unit → coin.I → Block (D → Ans))

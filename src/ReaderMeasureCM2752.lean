@@ -22,7 +22,7 @@ theorem marginal_total : ∑ e, s.marginal n e = 1 := by
   intro a _
   simp only [marginal,sum_const,card_univ,nsmul_eq_mul]
   have h : (Fintype.card (Tape n) : ℚ) ≠ 0 := by positivity
-  field_simp
+  exact mul_div_cancel₀ _ h
 
 theorem one_tape (i : s.Fine) (d : Tape n) :
     (∑ z : s.Pair n i, if z.2 = d then s.wt n ⟨i,z⟩ else 0) =
@@ -31,8 +31,9 @@ theorem one_tape (i : s.Fine) (d : Tape n) :
   simp only [wt,Fintype.card_prod,Nat.cast_mul,ite_mul,sum_ite_eq',mem_univ,
     if_true,sum_const,card_univ,nsmul_eq_mul]
   have hw : (Fintype.card (Words (s.cells i)) : ℚ) ≠ 0 := by positivity
-  have hd : (Fintype.card (Tape n) : ℚ) ≠ 0 := by positivity
-  field_simp
+  rw [mul_comm (Fintype.card (Words (s.cells i)) : ℚ) (Fintype.card (Tape n) : ℚ),
+    div_mul_eq_div_div,
+    mul_div_cancel₀ _ hw]
 
 theorem cm (e : s.Exterior n) (j : Column) :
     (∑ b : s.Leaf n, if s.exterior n b = e ∧ s.column n b = j then s.wt n b else 0) =

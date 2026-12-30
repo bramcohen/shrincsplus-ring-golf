@@ -910,3 +910,8 @@ parameters L, n, S and Y. The identity
 uses no nonzero assumptions on L and n in a totalized field.
 This keeps the coefficient image and the large finite sums out
 of the normalization procedure.
+
+The first 21 modules now contain zero field_simp and zero ring
+calls. The scalar point identity is isolated in TagLaw.scalar_point.
+This is a static cost reduction. Peak memory and kernel times
+remain to be measured in the queue.

@@ -27,7 +27,7 @@ theorem count_cast (b : d.I) : (count d b : ℚ) = denominator d * d.wt b := by
   unfold count denominator
   rw [← mul_prod_erase univ (fun x => (d.wt x).den) (mem_univ b),
     Nat.cast_mul,Nat.cast_mul,h,← Rat.mul_den_eq_num]
-  ring
+  ac_rfl
 
 theorem integral (g : d.I → ℚ) :
     (∑ x : Population d, g x.1) = denominator d * ∑ b, d.wt b * g b := by
