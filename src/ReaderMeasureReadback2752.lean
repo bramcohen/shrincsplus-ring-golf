@@ -1,13 +1,11 @@
 import ReaderMeasureRoutes2752
+import ReaderMeasureJoint2752
 
 /-! Read the projected source at a matched or an untouched coordinate.
 See ReaderMeasureSpace2752. -/
 namespace Uniform2752.Reader.Prep.Measure.Direct.Routes
 open ShrincsGolf Alias29.Shortage Alias29.U2754.Images
 open Alias29.U2752.Coupled (fillFree)
-open RiscvZkvm.Rv64 Short2755.Primary.RootGame.FitsCert
-open Uniform2752.Reuse.Mask Uniform2752.Reuse.Mask.LogRows
-open Uniform2752.CountScreen (newCT)
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
@@ -40,20 +38,9 @@ theorem untouched (b : m.book.space.Leaf n) (d : D)
     ((r.projection n).key b).2.2 d = b.1.1.2.2 d :=
   (r.link b.1).untouched (m.words b.1) (fillFree (r.old b.1) b.2.1) h
 
-theorem rows (hb : Bank.book ⊆ D) (C : Calls D) (R : MachineState → ℕ → Prop)
-    (entry : P → Fin (newCT 0) → MachineState)
-    (check : ∀ (i : m.Index) (y : D → Ans),
-      (∀ d : D, (r.link i).send (.inl d) = none → y d = i.1.2.2 d) →
-      Examined hb C R entry i.1.2.2 y) :
-    LocalRows hb (Owner.normalized R entry C) coin (fullTree D coin) m.book n r.copies := by
-  intro b
-  exact Examined.replacement hb C R entry
-    (check b.1 ((r.projection n).key b).2.2 (r.untouched n b))
-
 #print axioms same_key
 #print axioms same_raw
 #print axioms matched
 #print axioms untouched
-#print axioms rows
 end
 end Uniform2752.Reader.Prep.Measure.Direct.Routes

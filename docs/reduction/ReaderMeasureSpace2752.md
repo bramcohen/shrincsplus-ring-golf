@@ -473,7 +473,7 @@ free set and preserving that matching under its own writes.
 
 ReaderMeasureReadback2752 proves raw, key, matched physical
 answer and untouched source identities for this projection.
-Its rows theorem supplies the local premise of joint.
+The Routes.rows theorem in ReaderMeasureContext2752 supplies the local premise of joint.
 
 ## One-sided support test and first retry
 
@@ -583,3 +583,9 @@ marginal remains to be provided by PM.
 
 ReaderMeasureDestination2752.Common.physical_mean performs
 the exchange at gridDestP for arbitrary rational tests of this form.
+
+The two-sided Routes.rows adapter is now in ReaderMeasureContext2752
+with the optional split-coordinate proofs. ReaderMeasurePlaced2752
+uses only the one-sided path. This removes 155 source lines from
+that path including the two optional modules. The prefix proof
+now states the invalid-call test and step arithmetic explicitly.

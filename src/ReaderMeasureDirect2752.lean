@@ -1,15 +1,13 @@
 import ReaderMeasurePairing2752
 import ReaderMeasureGrid2752
-import ReaderMeasureContext2752
 
 /-! Direct uniform source and spare words, ReaderMeasureSpace2752. -/
 namespace Uniform2752.Reader.Prep.Measure
 open ShrincsGolf Alias29.Shortage
 open Alias29.U2752.SignerLog (sub)
-open Alias29.U2752.Coupled (dest fillFree)
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
-open Uniform2754.Compiler.Tape.ReaderService (Desk SitePlan Lookup)
+open Uniform2754.Compiler.Tape.ReaderService (SitePlan Lookup)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (Data)
 open Short2755.Primary.RootGame.Alias29.External.Projection (DigTab)
 open scoped Classical

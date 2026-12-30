@@ -1,7 +1,6 @@
-import ReaderMeasureGate2752
+import ReaderMeasureReadback2752
 import ReaderMeasureSplit2752
 import ReaderMeasureOwner2752
-import ReaderMeasureJoint2752
 
 /-! Local checks on a common context imply the physical mask and key links.
 See ReaderMeasureSpace2752. -/
@@ -38,6 +37,23 @@ theorem Examined.replacement {x y : D → Ans} (h : Examined hb C R entry x y) :
     Replacement hb (Owner.normalized R entry C) x y :=
   ⟨h.endpoints,h.ht3,h.ht2,h.ht1,h.ht0,
     fun p on => Owner.exit_eq R entry C (ownerCarry hb C p x) (h.letters p on)⟩
+
+namespace Direct.Routes
+variable {coin : Draw} {J V : Type} [Fintype J]
+    {m : Direct D coin J V} (r : Routes m) (n : ℕ)
+
+theorem rows (hb : Bank.book ⊆ D) (C : Calls D) (R : MachineState → ℕ → Prop)
+    (entry : P → Fin (newCT 0) → MachineState)
+    (check : ∀ (i : m.Index) (y : D → Ans),
+      (∀ d : D, (r.link i).send (.inl d) = none → y d = i.1.2.2 d) →
+      Examined hb C R entry i.1.2.2 y) :
+    LocalRows hb (Owner.normalized R entry C) coin (fullTree D coin) m.book n r.copies := by
+  intro b
+  exact Examined.replacement hb C R entry
+    (check b.1 ((r.projection n).key b).2.2 (r.untouched n b))
+
+#print axioms rows
+end Direct.Routes
 
 variable (coin : Draw) (tree : RawTable × Unit → coin.I → Block (D → Ans))
     {V : Type} (B : Book (start D coin tree) V) (n : ℕ)

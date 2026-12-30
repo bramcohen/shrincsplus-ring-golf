@@ -35,7 +35,9 @@ theorem first_step (obs : observe im h stop (n+1) s = (t,n+1)) :
       unfold observe
       rw [selfRunUntil,if_neg go,hf]
       dsimp only
-      rw [if_neg (by simpa using ok)] <;> rfl
+      have bad : ¬ (decide (s.getReg .x5 = 0) && hashArgumentsValid s) = true := by
+        simpa using ok
+      rw [if_neg bad] <;> rfl
     cases ho : ordinaryStep s i with
     | some u => exact ⟨u,Prefix.ordinary go hf ho⟩
     | none =>
@@ -68,8 +70,8 @@ theorem exact_prefix :
       intro e
       obtain ⟨u,path⟩ := first_step e
       have pair := Prod.mk.inj ((path n).symm.trans e)
-      have next : observe im h stop n u = (t,n) :=
-        Prod.ext pair.1 (by have := pair.2; simp only at this ⊢; omega)
+      have count : 1 + (observe im h stop n u).2 = n+1 := pair.2
+      have next : observe im h stop n u = (t,n) := Prod.ext pair.1 (by omega)
       rw [show n+1 = 1+n by omega]
       exact path.trans (ih next)
 
