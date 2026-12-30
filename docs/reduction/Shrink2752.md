@@ -2031,3 +2031,27 @@ the original statement with the original lookup. The five direct
 callers only need the new import. The audit stays outside deployment.
 
 All 3,160 products matched the original integers independently. The 1,917,126-byte ledger, 628-byte Share2752 module and five 9-byte edits save 755,085 bytes from 2,672,884. The deployment and audit each have two pending theorem reports.
+
+## Reconstruct adaptive support endpoints
+
+For each left list L of histogram pairs, expand every (i,x) in the
+first histogram against every ((u,j),y) in the second. Address the
+contribution x*y by (ascending u,i+j). Sort the addresses, add
+adjacent coefficients at each address and drop zero totals. The
+result R has the same weighted sum for any function of the address.
+Indeed distributivity gives the expansion, permutation preserves the
+sum, and replacing two terms by their sum at a common address
+preserves evaluation. Sorting by the lexicographic triple uses no
+address bound. In particular there is no carry from the degree to a cut.
+
+Use this algorithm only to supply endpoint lists. For every old left
+list, keep the original Certified proof of verifyRoute by kernel
+reduction on the supplied list. Keep the comparison with the sorted
+job lines and use covered with ready_cert exactly as before. Thus the
+proof of Covers is independent of the evaluator. Retain every public
+rightN definition because the trim blocks reference individual lists.
+In isolated pilot namespaces prove `sameRoutes : Packed.routes =
+Support.routes` by reduction and substitute in routes_ok. Check the
+individual right lists against the original in the generator too.
+The first pilots are 900 and 503. An independent integer reconstruction
+matched all 16,904 and 14,552 nonzero endpoints respectively.
