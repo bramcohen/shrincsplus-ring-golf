@@ -1812,4 +1812,5 @@ sha256 = "90668731b4d3cbf1315cfbf60e8a2d2f2742506ca954617f0c9e9e3b5076ac6c"
 
 [RetainRankAxes2752]
 note = "RetainRankAxes2752.md"
-missing = "script not yet committed; owner adds it with a replay entry"
+line_count = 8
+sha256 = "1fb03a060d4d30b4e39bd705f83b10e6e297ab94ba60e70224ac637906a77a59"
