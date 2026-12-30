@@ -1,0 +1,120 @@
+# Closed arithmetic for interior band slots at 2,752
+
+## Approach
+
+Keep the exact ticks. Account for 44 slots, including their
+charges, and the 36 ten-entry selection vectors. Use a common
+straight-line arithmetic function for each slot type. Compare
+tariffs once per load and coverage, then feed their coefficient
+tuples to this function. No per-band literals for charges,
+transport tables or root witnesses are required. Reference code
+is in branch bramcohen/opus-h1-band3, files BandTransportCost2752.md,
+Uniform2752InteriorBandShardCert0210.lean and
+Uniform2752InteriorBandSel0210.lean.
+
+## Estimate before Lean
+
+The frozen plan has 9,704 bands, with exactly 1,589,312
+ordinary price calls (8 times the sum of 35−j). There are
+6,054 different (u,q,j,e) tuples before considering triple.
+The direct allowances and front bounds use triple, so quotienting
+by those tuples alone is unsound. Even allowing this optimistic
+saving would leave over 43 hours from 25.8 seconds per band.
+In a systematic sample of every 109th band 11,348 of 13,264
+ordinary input keys (q,c,y) were distinct. The fee's first
+two operands matter only by their sum, but this saved no keys.
+Column winners occurred at degrees 2, 3 and 4. Dropping a degree
+without a check would require an independent dominance proof.
+
+Target 1,000 primitive arithmetic operations per ordinary call,
+40,000 for the flag and site arithmetic per band, 25,000 for
+transport, 10,000 for terminal and early charges. At an estimated
+two microseconds per primitive this gives 0.48 s per average
+band or 1.29 h for the 9,704. At four microseconds this is 2.58 h.
+These are arithmetic estimates, excluding elaboration, proofs of
+tariff normalization, the value computation and the rest of the
+build. A literal-slot benchmark must test the estimate before
+starting a formalization.
+
+## Math for the proof
+
+Write A = 2^25, U = 32, B = A/U = 2^20. For a nonzero basic
+term and the exact augmented rational v (including direct
+allowances), the price with transport T is
+
+    (T + ceil(A v) + B − 1) div B.
+
+For each integer z, the result is at most z iff T + A v ≤ B z.
+The equivalence uses integrality of T and B z. Zero basic terms
+are replaced by zero. The additive constant is common to all
+flags and blocks. For a fixed block and site form eight lanes,
+one per flag, as in InteriorTransportReuse2752. Use the actual
+enabled masks on the newest two donor blocks for the short
+triple, and the single-block masks for early terms and the six
+long maxima. Multiply each amount by the constant whose lanes
+are the mask bits, then add the replicated rounding constant.
+Check that the sum of the nonnegative scalar addends is below
+the lane radix. A single right shift by 20 and a mask clearing
+the high 20 bits of each lane performs all eight divisions.
+Zero slots outside the date range before forming the products.
+There are at most 13 sites per four-slot block, 143 in all.
+Within a block the site at t+9 uses donors only through t−1.
+Thus a rolling window adds one new site per slot after the first
+and starts afresh every four slots.
+
+The price is a fixed polynomial and four column maxima. Merge
+like monomials by adding their coefficients. The fee terms
+have at most four variables, with variables 6,7 and at most one
+of 0 through 5 present in a term. Precompute the powers through
+four of each variable. For each fixed pair of exponents of 6,7
+multiply their product by the sum of the remaining pure-power
+terms. The grouped polynomial equals the merged fee sum by
+distributivity. For column r the remaining degree is at most
+4−r in four variables. Evaluate the packed linear combination
+with shared monomials. When the four inputs are below UNIT the
+existing column bound prevents overflow. Use a guard bit above
+each lane and zero padding to the next power of two. The
+halving comparison of InteriorTransportReuse2752 computes the
+exact maximum. The guard width and coefficients are constants
+of the tariff. A common width may be used if each original
+bound is checked before repacking.
+
+Let n be the positive integer argument of a degree-r root.
+Start z at 2^ceil(bitLength(n)/r). Use a fixed number of steps
+
+    z ← ((r−1) z + n div z^(r−1)) div r.
+
+Test the result and its successor by the two inequalities
+(y−1)^r < n ≤ y^r. These characterize the binary-search result
+by the invariant lo^r < n ≤ hi^r with initial hi sufficient
+and the interval width at least halved up to rounding. If
+neither candidate works, use the original search. For n = 0
+return 1 and for r = 1 and n positive return n. No convergence
+hypothesis is required. A second option is to certify the
+maximum of the four roots with a single candidate y. Check
+all four upper inequalities at y and at least one strict lower
+inequality at y−1, treating the all-zero case separately.
+
+For a terminal height greater than one and positive r put
+p = r / UNIT, w = v / p. The recurrence is
+
+    w' = p + 2 p w + w²,   w₀ = 0.
+
+A denominator UNIT^d at step d' becomes UNIT^(2d) at the next
+step after initializing w₁ = p. Use shifts for powers of UNIT.
+At the end take ceil(COST p w). At height one use the special
+ceil(COST p) instead. At r = 0 the original expression returns
+zero, including the zero-denominator case under Nat division.
+
+## Kernel cost design
+
+Use fully applied Nat expressions in fixed arities. Avoid lists
+of monomials, foldl, getD, zip, array construction and equality
+of lists on the hot path. Test an actual tariff on actual flag
+vectors, including root checks, donor ceilings and the fee.
+Check groups of at most eight flags separately in the probe,
+adding the ten outputs at disjoint bit offsets for comparison
+with the independent Python reference. Measure the proof check
+with asynchronous elaboration disabled. The timing probe only
+measures arithmetic. The eventual proof needs equality of each
+coordinate and the uncompressed representation.
