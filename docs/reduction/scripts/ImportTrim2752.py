@@ -8,10 +8,9 @@ from graphlib import TopologicalSorter
 import json
 from pathlib import Path
 import re
-import sys
 
 # Same external boundaries as the queue. Costs below are local object costs only.
-EXTERNAL = {'Lean','Init','Std','Mathlib','Batteries','Aesop','Qq','Plausible',
+EXTERNAL = {'VCVio','RiscvZkvm','Lean','Init','Std','Mathlib','Batteries','Aesop','Qq','Plausible',
             'ProofWidgets','ImportGraph','LeanSearchClient','ShrincsGolf','ShrincsGolfCandidate'}
 
 
@@ -22,6 +21,7 @@ class Record:
     uses: dict = field(default_factory=dict)
     special: bool = False
     problem: str = ''
+    aggregator: bool = False
     trace: str = ''
 
 
@@ -143,6 +143,7 @@ def analyze(records, roots=(), pin=(), reloads=None):
         extern[m] = ext.union(*(extern[u] for u in old))
         reason = (r.problem or ('unknown-dependency' if missing or unresolved or unreachable else '')
                   or ('incomplete-ancestor' if bad else '') or ('pinned' if m in pin else '')
+                  or ('aggregator' if r.aggregator else '')
                   or ('special-import' if r.special else '')
                   or ('no-local-uses' if old and not owners else ''))
         keep = set(old) if reason else set()
@@ -157,7 +158,13 @@ def analyze(records, roots=(), pin=(), reloads=None):
         if a != required | below or a & ~b:
             raise AssertionError(m)
         after[m] = a | bit[m]
-        local = join(before[u] for u in front)
+        old_below = join(before[u] ^ bit[u] for u in need)
+        solo = keep | {u for u in need if not (old_below & bit[u])}
+        local = join(before[u] for u in solo)
+        if local != join(before[u] for u in front):
+            raise AssertionError('standalone mismatch: '+m)
+        standalone = [u for u in r.imports if u in ext or u in solo]
+        standalone += sorted((solo-set(old)) | (extern[m]-ext-set().union(*(extern[u] for u in solo))))
         lost_ext = extern[m]-ext-set().union(*(extern[u] for u in front))
         # Restore vanished external roots explicitly. These carry no project bytes.
         proposal = [u for u in r.imports if u in ext or u in front]
@@ -173,7 +180,10 @@ def analyze(records, roots=(), pin=(), reloads=None):
                           removed_bytes=saved,score=saved*runs,local_bytes=direct,
                           local_score=direct*runs,imports=list(r.imports),minimal=proposal,
                           unused=unused,drop=cut,add=sorted(front-set(old)),
-                          restore_external=sorted(lost_ext),owners=sorted(owners),
+                          restore_external=sorted(lost_ext),owner_count=len(owners),
+                          standalone=standalone,local_drop=[u for u in old if u not in solo],
+                          local_add=[u for u in standalone if u not in r.imports],
+                          objects=mods(b ^ local),
                           incomplete=sorted(bad)[:8],unknown=sorted(missing|unreachable|unresolved))
     selected = join(before[u] for u in roots) if roots else (1<<len(order))-1
     return sorted((results[m] for m in mods(selected)),key=lambda x:(-x['score'],-x['local_score'],x['module']))
@@ -193,7 +203,7 @@ def write_report(rows, dest):
             print(json.dumps(r,sort_keys=True,ensure_ascii=False),file=f)
     print('modules',len(rows),'changes',sum(r['imports']!=r['minimal'] for r in rows),
           'incomplete',sum(bool(r['incomplete']) for r in rows))
-    print('mapped bytes times loads',sum(r['old_bytes']*r['loads'] for r in rows),
+    print('weighted bytes',sum(r['old_bytes']*r['loads'] for r in rows),
           'projected removal',sum(r['score'] for r in rows))
 
 
@@ -245,7 +255,195 @@ def fixture():
             if graph[m].uses:
                 for dep in row['minimal']:
                     assert dep not in set().union(*(closure[u] for u in row['minimal'] if u!=dep))
+    assert by['D']['standalone']==['L']
+    text = ('/- example /- nested -/ import Dummy -/\nimport A B\n-- import C\n'
+            'theorem N.proof : True := by trivial\n#check "falsePositive"')
+    im, defs, refs, special, effect = scan_text(text)
+    assert im==('A','B') and defs=={'proof'} and 'falsePositive' not in refs
+    assert not special and not effect
+    empty = {'A':rec(2),'B':rec(1),'C':rec(3,'A B')}
+    lexical(empty, dict(A={'a'},B={'b'},C=set()),dict.fromkeys(empty,set()),{'A'}, {})
+    assert next(row for row in analyze(empty) if row['module']=='C')['minimal']==['A','B']
+    mini = {'A':rec(1),'B':rec(2,'A'),'C':rec(4,'A'),'D':rec(8,'B C')}
+    counts, _ = lexical(mini,dict(A={'x'},B={'y'},C={'y'},D=set()),
+                        dict(A=set(),B={'x'},C={'x'},D={'y'}),set(),{})
+    assert counts=={'A':3,'B':1,'C':1,'D':0} and set(mini['D'].uses)=={'B','C'}
     print('729 ordered graphs: closure, reachability and frontier checks passed')
+
+
+# Pure source inventory. No Lean commands or compiler calls.
+def clean(text):
+    out = []
+    pos = depth = 0
+    scan = re.compile(r'/-|-/|--[^\n]*|"(?:[^"\\]|\\.)*"')
+    nested = re.compile(r'/-|-/')
+    while match := (nested if depth else scan).search(text,pos):
+        if not depth:
+            out.append(text[pos:match.start()])
+        tok = match.group()
+        if tok == '/-':
+            depth += 1
+        elif depth and tok == '-/':
+            depth -= 1
+        if not depth:
+            out.append(' ')
+        pos = match.end()
+    if depth:
+        raise ValueError('unterminated comment')
+    return ''.join(out)+text[pos:]
+
+
+IDENT = r"(?:[^\W\d]|_)[\w'!?₀-₉]*"
+HEADER = re.compile(r'(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?(.+)')
+DECL = re.compile(r'\b(?:def|abbrev|theorem|lemma|structure|class|inductive|instance|opaque|axiom|alias)\s+('
+                  +IDENT+r'(?:\.'+IDENT+r')*)')
+EFFECT = re.compile(r'\b(?:instance|syntax|notation|infix[rl]?|prefix|postfix|macro_rules|macro|elab|export|attribute|initialize|deriving)\b|@\[')
+WORDS = re.compile(IDENT)
+
+
+def scan_text(text):
+    body = clean(text)
+    deps = []
+    special = False
+    lines = body.splitlines()
+    start = len(lines)
+    for i,line in enumerate(lines):
+        line = line.strip()
+        if not line or line in ('module','prelude'):
+            special |= bool(line)
+            continue
+        m = HEADER.fullmatch(line)
+        if not m:
+            start = i
+            break
+        special |= not line.startswith('import ') or line.startswith('import all ')
+        deps.extend(m[1].replace('«','').replace('»','').split())
+    body = '\n'.join(lines[start:])
+    defs = {s.split('.')[-1] for s in DECL.findall(body)}
+    # Include fields and constructors for projection and dot notation.
+    if re.search(r'\b(?:structure|class|inductive)\b',body):
+        defs.update(re.findall(r'(?m)^[ \t]+(?:\|[ \t]*)?('+IDENT+r')[ \t]*(?::|\(|$)',body))
+    words = set(WORDS.findall(body))
+    return tuple(dict.fromkeys(deps)),defs,words,special,bool(EFFECT.search(body))
+
+
+def source_graph(revision, roots, base=None):
+    import io
+    import subprocess
+    import tomllib
+
+    def git(*args):
+        return subprocess.check_output(['git',*args])
+
+    rev = git('rev-parse','--verify','--end-of-options',revision+'^{commit}').decode().strip()
+    blobs = {}
+    for entry in git('ls-tree','-r','-z',rev,'--','src').split(b'\0'):
+        if entry.endswith(b'.lean'):
+            info,path = entry.decode().split('\t',1)
+            blobs[path[4:-5].replace('/','.')] = info.split()[2]
+    config = tomllib.loads(git('show',rev+':lakefile.toml').decode())
+    globs = {x for lib in config['lean_lib'] for x in lib.get('globs',[])}
+    prefixes = tuple(x[:-1] for x in globs if x.endswith('*'))
+    modules = {m for m in blobs if m in globs or m.startswith(prefixes)}
+    excluded = {r['module']:int(r['bytes']) for r in csv.DictReader(
+        io.StringIO(git('show',rev+':tables/EXCLUDED.csv').decode()))}
+    todo = set(roots)
+    if base:
+        prior = git('rev-parse','--verify','--end-of-options',base+'^{commit}').decode().strip()
+        changed = git('diff','--name-only',prior+'...'+rev,'--','src').decode().splitlines()
+        changed = sorted(f[4:-5].replace('/','.') for f in changed if f.endswith('.lean'))
+    else:
+        changed = []
+    notes = {}
+    records,decls,words,effects = {},{}, {},set()
+    with subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE) as cat:
+        def read(m):
+            cat.stdin.write((blobs[m]+'\n').encode())
+            cat.stdin.flush()
+            header = cat.stdout.readline().split()
+            data = cat.stdout.read(int(header[2]))
+            if cat.stdout.read(1)!=b'\n':
+                raise ValueError('short git read')
+            return data
+        for m in changed:
+            if m in modules and (m.startswith('SignLog') or re.search(
+                    r'\bSignerLog\.sub\b|open SignerLog\s*\([^)]*\bsub\b',clean(read(m).decode()))):
+                todo.add(m)
+        if not todo or todo-modules:
+            raise ValueError('missing roots in library: '+str(sorted(todo-modules)))
+        selected = sorted(todo)
+        queue = list(selected)
+        while queue:
+            m = queue.pop()
+            if m in records:
+                continue
+            if m not in modules:
+                records[m] = Record(excluded.get(m,0),special=True)
+                decls[m], words[m] = set(),set()
+                effects.add(m)
+                notes[m] = 'excluded' if m in excluded else 'unlisted'
+                continue
+            data = read(m)
+            im,defs,refs,special,risk = scan_text(data.decode())
+            records[m] = Record(len(data),im,special=special,trace=blobs[m])
+            decls[m],words[m] = defs,refs
+            if risk:
+                effects.add(m)
+            queue.extend(u for u in im if u in modules or u.split('.')[0] not in EXTERNAL)
+        cat.stdin.close()
+    return records,decls,words,effects,notes,selected,rev
+
+
+def lexical(records, decls, words, effects, notes):
+    deps = {m:[u for u in records[m].imports if u in records] for m in sorted(records)}
+    order = list(TopologicalSorter(deps).static_order())
+    bits = {m:1<<i for i,m in enumerate(order)}
+    protected = join(bits[m] for m in effects)
+    opaque = join(bits[m] for m in notes)
+    exports, up, down = {}, {}, dict.fromkeys(order,0)
+    for m in order:
+        for name in decls[m]:
+            exports[name] = exports.get(name,0)|bits[m]
+    annotations = {}
+    for m in order:
+        scope = join(up[u] for u in deps[m])
+        up[m] = scope | bits[m]
+        lexical_owners = scope & join(exports.get(x,0) for x in words[m])
+        fixed = scope & protected
+        records[m].aggregator = bool(deps[m]) and not lexical_owners
+        records[m].uses = dict.fromkeys(order[i] for i in indices(lexical_owners|fixed))
+        annotations[m] = dict(lexical_owners=lexical_owners.bit_count(),
+                              protected_owners=fixed.bit_count(),
+                              opaque_ancestors=(scope & opaque).bit_count(),
+                              boundary=notes.get(m,''))
+    for m in reversed(order):
+        for u in deps[m]:
+            down[u] |= down[m] | bits[m]
+    return {m:v.bit_count() for m,v in down.items()}, annotations
+
+
+def combine(dirs, dest):
+    best = {}
+    for d in dirs:
+        rev = (d/'roots.txt').read_text().splitlines()[0]
+        with (d/'proposals.jsonl').open() as fp:
+            for line in fp:
+                r = json.loads(line)
+                m = r['module']
+                score = r['local_score']
+                if score and (m not in best or best[m]['local_score']<score):
+                    best[m] = dict(revision=rev,**r)
+    rows = sorted(best.values(),key=lambda r:(-r['local_score'],r['module']))[:100]
+    dest.mkdir()
+    (dest/'top100.txt').write_text(''.join(r['module']+'\n' for r in rows))
+    fields = ['module','revision','loads','local_bytes','local_score','unused','local_drop',
+              'local_add','standalone','opaque_ancestors','objects']
+    with (dest/'top100.tsv').open('x') as fp:
+        writer = csv.writer(fp,delimiter='\t',lineterminator='\n')
+        writer.writerow(fields)
+        for r in rows:
+            writer.writerow([' '.join(r[k]) if isinstance(r[k],list) else r[k] for k in fields])
+    print(len(rows),'candidates from',len(best),'positive scores')
 
 
 def main():
@@ -257,7 +455,26 @@ def main():
     p.add_argument('--pin',action='append',default=[])
     p.add_argument('--history',type=Path,nargs='+',metavar='JOB_DIR')
     p.add_argument('--self-test',action='store_true')
+    p.add_argument('--combine',nargs='+',type=Path)
+    p.add_argument('--revision')
+    p.add_argument('--signer-since')
     args = p.parse_args()
+    if args.combine:
+        if not args.out:
+            p.error('specify --out')
+        return combine(args.combine,args.out)
+    if args.revision:
+        if args.out is None or args.manifest or args.history or args.cache:
+            p.error('static mode requires --out and no queue paths')
+        records,defs,refs,effects,notes,selected,rev = source_graph(args.revision,args.root,args.signer_since)
+        runs,annotations = lexical(records,defs,refs,effects,notes)
+        rows = analyze(records,selected,args.pin,runs)
+        for r in rows:
+            r.update(annotations[r['module']])
+        write_report(rows,args.out)
+        (args.out/'roots.txt').write_text(rev+'\n'+'\n'.join(selected)+'\n')
+        print(rev,len(selected),'roots',len(notes),'opaque leaves')
+        return
     if args.self_test:
         fixture()
         return

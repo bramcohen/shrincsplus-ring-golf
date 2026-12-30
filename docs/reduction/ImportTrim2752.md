@@ -138,3 +138,78 @@ ranking. These proxy scores are for prioritization and are not
 additive predictions of whole-route savings. A descendant may still
 load an object through another branch. Keep snapshots separate since
 the same module name can denote different source on the two branches.
+
+### Static replay
+
+Run from the repository root with both commits present. These read
+Git objects without switching branches. Each output directory must
+be new.
+
+```sh
+script=docs/reduction/scripts/ImportTrim2752.py
+main=9e49e37411e82af919109d37cd6b01186480f8ca
+side=cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f
+python3 -I -B "$script" --revision "$main" \
+  --root SecurityClose2752 --root SecurityBands2752 --out "$MAIN_OUT"
+python3 -I -B "$script" --revision "$side" --signer-since "$main" \
+  --root SignLogCapSubmission2752 --root SignLogCompleteRows2752 --out "$SIDE_OUT"
+python3 -I -B "$script" --combine "$MAIN_OUT" "$SIDE_OUT" --out "$REPORT"
+```
+
+The integration scope deliberately includes changed SignLog modules
+and changed modules spelling SignerLog.sub or opening sub from that
+namespace, computed from the merge base. This includes side proofs
+not yet wired to a single final theorem. The concrete root lists
+are in roots.txt. Both snapshots retain the unavailable excluded
+leaves listed in tables/EXCLUDED.csv. That is a boundary in the
+source graph, not a claim those modules themselves have no imports.
+
+For simultaneous edits use minimal, drop and add. For independent
+review use standalone, local_drop and local_add. These two frontiers
+can differ even when their standalone byte estimates agree. Suppose
+L imports A and B but only uses B. A consumer of L also uses A.
+It can keep L alone for an isolated edit. In the simultaneous plan
+it needs A explicitly because L drops A. The objects column lists
+the project modules lost from this consumer's closure by an isolated
+edit. For real sizes, sum the bytes of those objects, not the bytes
+of the consumer. The combined report deduplicates module names using
+the larger local score, breaking ties by the first supplied snapshot.
+It records the winning revision. This avoids adding two estimates
+for overlapping routes.
+
+The static mode also protects any module with project imports and
+no lexical owner. Two concrete examples are Alias29PkCore and
+Alias29PkMath. Each is a deliberate aggregation point with no
+declarations of its own. Merely retaining modules with global
+attributes would have broken that intent. The fixture tests an
+aggregation point where one import carries a global effect and a
+second import does not. Both stay. The unused column treats the
+protected effect carriers as required, so this column is a lower
+estimate of unused imports. Lexical matching can still miss implicit
+dependencies or fail to see a public aggregation intent in a file
+that also contains declarations.
+
+The compact report is a list of alternatives to review. In
+particular, a high score may entail replacing one broad import
+with many narrower imports. Prioritize local_drop with empty
+local_add when trying a small first batch. Do not concurrently
+apply several independent standalone proposals without checking
+their joint reachability. The simultaneous frontier addresses
+observed owners only and still needs queued verification.
+
+### Recorded static run
+
+| Snapshot | Roots | Nodes | Excluded leaves | Changed project headers proposed | Positive standalone scores |
+|---|---:|---:|---:|---:|---:|
+| Main | 2 | 9,497 | 485 | 2,727 | 1,282 |
+| Signer | 870 | 11,562 | 485 | 3,532 | 1,564 |
+
+The combined shortlist contains 100 consumers and 1,979 distinct
+objects removed across those alternatives. Three candidates only
+delete imports. Six reach excluded leaves. SHA256 of top100.txt is
+`074ebb0e07dfe1900dbae23dda073d52aa54b00577dad084f158c2d934f47be4`.
+SHA256 of top100.tsv is
+`2694af218401c5595dd5dbdb53bcecfb5d89167207b907d00361f1e1575e687f`.
+These hashes cover the text-mode analysis, with no timings or local
+paths. The top three are Uniform2754DrawPScale, ModelRows and
+Uniform2752FinalPCoreQuotaV2. None is a validated edit.
