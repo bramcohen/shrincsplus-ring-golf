@@ -1,3 +1,4 @@
+import RetainFreshDirect2752
 import RetainRankSupport2752
 import RetainRankLimbVector2752
 import RetainOrdinaryBundle2752
@@ -27,7 +28,7 @@ def groupedMass (s : Config) : ℕ → Batch Output
   | 0 => []
   | b+1 => if b = 0 then [] else
       radix stateIndex 27 (merge s.u b s.q (groupedMass s b)
-        (scale (Products.multiplier s.u s.q b) (youngList s.u b s.q (mass s (b-1)))))
+        (scale (Products.multiplier s.u s.q b) (FreshDirect.fresh s b)))
 
 theorem groupedMass_eq (s : Config) (hu : s.u ≤ 64) (hq : s.q ≤ 28)
     (b : ℕ) (hb : b ≤ 7) (F : Price) :
@@ -38,7 +39,7 @@ theorem groupedMass_eq (s : Config) (hu : s.u ≤ 64) (hq : s.q ≤ 28)
     rw [groupedMass, Products.common]
     split
     · rfl
-    rw [radix_eq, radix_eq, merge_eq _ _ _ (by omega) hq, Products.inject, cachedMerged_eq,
+    rw [FreshDirect.fresh_eq, radix_eq, radix_eq, merge_eq _ _ _ (by omega) hq, Products.inject, cachedMerged_eq,
       merged_scaled _ _ _ _ F hu (by omega) hq, merged_scaled _ _ _ _ F hu (by omega) hq]
     exact congrArg (fun x => x + Products.multiplier s.u s.q b *
       value (freshPrice s.u b s.q F) (youngList s.u b s.q (mass s (b-1))))
