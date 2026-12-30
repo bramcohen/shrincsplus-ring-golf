@@ -1,3 +1,4 @@
+import SignLogHT3SelectedRoots2752
 import SignLogBootLaunch2752
 
 /-! Physical caller memory, per SignLogBootCaller2752.md. -/
@@ -129,6 +130,19 @@ theorem hitOfRecords (records : HitRecords) : HitData := by
   · intro q lo hi
     exact frame q (.inr (.inl (by omega)))
 
+def HitCells : Prop :=
+  ∀ sk m h r t n, FirstSeek sk m h r → WalkReturn r t → n ≤ 4118992405 →
+    Prefix image h either (Signer.Entry.treeState (tailEntry sk m)) t n → t.getReg .x10 ≠ 0 →
+    Signer.Scan.HT3.Opening.SelectedCells t
+
+theorem physicalOfCells (cells : HitCells) : PhysicalTop := by
+  apply physicalOfHit
+  apply hitOfRecords
+  intro sk m h r t n first walk le pre flag
+  exact ⟨walk.2.2.1.trans first.loaded.stack,
+    Signer.Scan.HT3.Opening.roots_of_cells (cells sk m h r t n first walk le pre flag)⟩
+
+#print axioms physicalOfCells
 #print axioms returnCaller
 #print axioms hitOfRecords
 end Alias29.U2752.LogCap.BootProof
