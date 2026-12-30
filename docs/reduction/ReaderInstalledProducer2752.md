@@ -1041,3 +1041,7 @@ radix used by the hash. These equations give the recursive clause.
 The existing stamp, completion and non-write conclusions are unchanged.
 This leaves the initial node, particularly the seed at degree 35, as a
 separate launch obligation.
+
+Transcription in ReaderInstalledForward2752 puts the extra field on
+ForwardSeries extending Series. Its zero and successor proofs project to
+the unchanged column proofs. Queue verification pending.
