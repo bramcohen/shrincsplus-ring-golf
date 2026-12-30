@@ -1575,3 +1575,19 @@ f(1)+g(1)+1, sufficient by the same packed_digit argument. It needs
 neither log2 nor two divisions.
 
 [SourceMaskSum2752](../../src/SourceMaskSum2752.lean) proves equality of one natural-radix digit and the two separate mask digits for every sector. The same degree-28 probe took 13.1, 13.4, 14.0 ms with this variant and used no axioms.
+
+### Final certificate interface
+
+Replace only the sum of two digit reads in maskWeight by one.
+Function extensionality gives the old lastMask, lastRow, rowPlane,
+twoCold and scanPrice in that order. The row Boolean still consists
+of the direct comparison when q≥3 and the three protected width
+comparisons when q≥6. Thus one all over finRange 28 is sufficient
+for retain_of_numerators. To check independent intervals without
+duplicating any rows or hardcoding a table, split that list at an
+arbitrary offset n into take n and drop n. The original all is
+true iff both resulting alls are true by take_append_drop and
+all_append. Repeat on either side. The two minimal nonempty probes
+are the direct comparison at index 2 and the width comparison at
+index 5. They separately test arithmetic and are not a proof for
+the remaining loads.
