@@ -1097,3 +1097,5 @@ of the address by four, preserving all other coordinates.
 [ShrinkConvolve2752](../../src/ShrinkConvolve2752.lean) preserves edgesAcc exactly, including the fallback for a scalar at or above the radix.
 
 [ShrinkDigit2752](../../src/ShrinkDigit2752.lean) uses only the next date’s well-formedness and the current metadata to establish the convolution hypotheses.
+
+[ShrinkLeaf2752](../../src/ShrinkLeaf2752.lean) identifies the full date-three leaf function, including inactive shifts and out-of-range addresses.
