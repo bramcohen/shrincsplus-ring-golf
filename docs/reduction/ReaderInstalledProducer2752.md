@@ -1558,3 +1558,7 @@ by LogCap.tailEntry sk m, which is definitionally x.entry. At history
 and the final front constructor retain this same witness alongside the
 traced search. This gives a simultaneous existential, without asserting
 that every witness of Front already stores this additional data.
+
+ReaderInstalledForwardClear2752, ReaderInstalledForwardSearch2752 and
+ReaderInstalledForwardStart2752 carry the same forward witness to the
+paid seek. Queue verification pending.
