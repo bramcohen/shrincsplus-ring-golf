@@ -147,3 +147,5 @@ digits. It can subsequently be evaluated by a sparse population
 induction without changing this target.
 
 [SourceWalkExact2752](../../src/SourceWalkExact2752.lean) proves ForwardBound and the exact combined mass identity at the first population unit.
+
+[SourceWalkReceipt2752](../../src/SourceWalkReceipt2752.lean) reduces WidthRows to 69 bounds on exact natural totals and their integer budgets, proving positivity for all loads.
