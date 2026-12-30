@@ -437,3 +437,5 @@ by packed_sound, using List.all_eq_true on the same range. Compare
 against the scalar reduction on that interval. A packed failure could
 mean an insufficient radix. The existing guard theorem would still
 hold and quickGuardAt would still be equivalent by its fallback.
+
+[ShrinkGuardSlice2752](../../src/ShrinkGuardSlice2752.lean) compares the first installed guard interval and transports a successful packed test to the scalar goal. The two reductions are diagnostics pending validation.
