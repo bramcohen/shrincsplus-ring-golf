@@ -43,6 +43,43 @@ def witnesses():
                     yield book, force, c, m, codes
 
 
+def emit_table(key, book, force, values):
+    def tree(a, b):
+        if a+1 == b:
+            return hex(values[a])
+        mid = (a+b)//2
+        return f"(if i < {mid} then {tree(a, mid)} else {tree(mid, b)})"
+    size, before, after = B.sizes(book)
+    count = len(values)
+    m = count // (before+1)
+    assert m * (before+1) == count
+    f = "none" if force == -1 else f"(some {force})"
+    print(f"def t{key} (i : ℕ) : ℕ := {tree(0, count)}")
+    print(f"def r{key} := cell poly{book} {size} {after+1} {m} {f} t{key}")
+    def join(a, b):
+        if b-a <= 4:
+            label = f"s{key}_{a}"
+            print(f"theorem {label} : segment r{key} {a} {b-a} = true := by decide +kernel")
+            return label
+        k = (a+b)//2
+        return f"(@segment_append r{key} {a} {k-a} {b-k} {join(a, k)} {join(k, b)})"
+    a = 0
+    term = join(a, count)
+    print(f"theorem checked{key} : segment r{key} {a} {count-a} = true :=")
+    print(f"  {term}\n")
+
+def tables():
+    groups = {}
+    for book, force, c, m, codes in witnesses():
+        values = groups.setdefault((book, force), [])
+        order = 1 if book == 0 else 15 - int(force >= 0)
+        assert len(values) == c*order + m
+        values.append(codes)
+    assert len(groups) == 14
+    for key, ((book, force), values) in enumerate(groups.items()):
+        emit_table(key, book, force, values)
+
+
 def replay(weight):
     # The layer cache needs a separate key for each direction.
     law, layer, value = B.law, B.layer, B.value
@@ -79,7 +116,11 @@ def main():
         raise RuntimeError("Run with assertions enabled")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean", action="store_true")
+    parser.add_argument("--tables", action="store_true")
     args = parser.parse_args()
+    if args.tables:
+        tables()
+        return
     assert 2*sum(B.ceildiv(B.LAW * 4**k, 4096**k * B.factorial(k)) * 2048**k
                  for k in range(15)) < 1 << B.FIELD
     w = compact.early.weights()[32, 29]

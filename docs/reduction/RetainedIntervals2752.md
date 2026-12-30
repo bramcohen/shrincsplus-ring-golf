@@ -92,3 +92,16 @@ in `Uniform2752RetainedConcrete.lean`. The aggregate comparisons in
 `early_budget` and `middle_budget` use these larger differences.
 Checking those comparisons alone does not prove any of the individual
 directed costs.
+
+## Law row declarations
+
+The `--tables` switch reproduces the law declarations between the
+row markers in `Uniform2752RetainedRankPacking.lean`. Order the four
+books by their first occurrence. Within each book take the plain
+law first, then the forced laws by increasing supported position.
+Within a law the row number is cM+m, where M is 1 for the top book,
+15 for each other plain law and 14 for a forced law. A balanced
+tree selects the codes for that row. Prove consecutive segments of
+at most four rows by kernel reduction. Adjacent segment proofs
+compose by splitting the range at their common boundary. The 14
+completed segments thus check every allowed c and m in each table.
