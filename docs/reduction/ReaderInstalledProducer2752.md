@@ -1448,3 +1448,54 @@ unreachable by these typed reads.
 
 ReaderInstalledIndices2752 transcribes the index and call-shape
 lemmas. Queue verification pending.
+
+## 31. The installed table realizes the forward equations
+
+```lean
+def privateLab (sk : SecretKey) : Lab :=
+  ⟨sk.toNat / 2^128,by have := sk.isLt; omega⟩
+
+theorem Genuine.equations (g : Genuine H sk u) (A : Accepted) (p : Position)
+    (head : (Unpack.tag A).toNat = 231 + p.val * 2^8) :
+    Equations H A (Unpack.node (privateLab sk).val).lo
+      (Unpack.node (privateLab sk).val).mid (asNodes u p)
+```
+
+Use the typed indices of §30. Each column in range gives a Site by
+width_max. At row 45 degree 35, privateLab is exactly the first
+operand of seedCell. Its third limb is zero since the high half of
+the key is below 2^128. Apply unaryDeep with deepTag and then the
+seed equation of §29.
+
+For row j below 45, replace chainLen by the typed cap. Both entries
+of childrenAt are asNodes_read at degree zero for Bottom.child false
+and true, respectively. Their indices agree definitionally since the
+Boolean increments are zero and one. Apply pairDeep with deepLane,
+then use formPair and Genuine.pair.
+
+Strictly below the cap, k and k+1 both fit the degree type. Apply
+asNodes_read to each. The physical input radix at k+1 is 135 exactly
+when j = 45 and k = 34. Thus unaryDeep with deepTag followed by
+formUnary and Genuine.unary gives the remaining equation. Combining
+with §25 evaluates the physical marks without a choice of table
+depending on the completed run.
+
+## 32. Header of the physical node table
+
+```lean
+def deepPosition (A : Accepted) : Position :=
+  widen (Physical.packed (RingDigits.positions A))
+
+theorem deepHeader (A : Accepted) :
+    (Unpack.tag A).toNat = 231 + (deepPosition A).val * 2^8
+```
+
+The memory view at 4320 joins the four coordinate words at offsets
+0, 9, 19 and 28. Their ranges are 512, 992, 512 and 412 respectively.
+Thus the partial sums are below 2^9, 2^19, 2^28 and 2^37. At each
+join apply §27 joinAt with the previous partial sum in the low bits.
+The upper coordinate fits in the remaining width so its modulus drops.
+The result is the expansion of Physical.packed. Finally commute the
+OR in Unpack.tag, put 231 in the low byte and apply joinAt once more.
+The coordinate fits in the remaining 56 bits. This supplies the
+header premise of §31 without any assumption about the endpoint.
