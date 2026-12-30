@@ -99,7 +99,10 @@ theorem Retained.ownerDir (r : Retained x d w z s i) :
   rw [route,h,PathWire.ownerRow,r.digest,← low]
   have div : 2^OwnerPath.height (PathWire.owner (profile x.p)) ∣ 64 :=
     (show ∀ k : Fin 4, 2^OwnerPath.height (PathWire.owner k) ∣ 64 by decide +kernel) _
-  have same : ∀ n : ℕ, n / 2^29 % 64 = n % 2^64 / 2^29 % 64 := by intro n; omega
+  have same : ∀ n : ℕ, n / 2^29 % 64 = n % 2^64 / 2^29 % 64 := by
+    intro n
+    have dv : 2^29 * 64 ∣ (2^64 : Nat) := ⟨2^29,rfl⟩
+    rw [← Nat.mod_mul_right_div_self,← Nat.mod_mul_right_div_self,Nat.mod_mod_of_dvd n dv]
   rw [same,
     Nat.mod_mod_of_dvd _ div]
 
@@ -117,16 +120,14 @@ theorem Retained.directionZero (r : Retained x d w z s i) :
   change leafIndex 0 (HT3.word (layout r.a).1.1.1.val) = HT3.word x.p.1.val
   rw [r.place,leafIndex,show cutoff 0 = 512 by decide +kernel,if_pos]
   rw [HT3.word,BitVec.toNat_ofNat]
-  have h : x.p.1.val < 512 := x.p.1.isLt
-  omega
+  exact Nat.lt_of_le_of_lt (Nat.mod_le _ _) x.p.1.isLt
 
 theorem Retained.directionTwo (r : Retained x d w z s i) :
     leafIndex 2 (leafWord r.a 2) = HT3.word (Lower.route .ht2 (PathWire.row x.p .ht2)) := by
   change leafIndex 2 (HT3.word (layout r.a).1.1.2.2.1.val) = HT3.word x.p.2.2.1.val
   rw [r.place,leafIndex,show cutoff 2 = 512 by decide +kernel,if_pos]
   rw [HT3.word,BitVec.toNat_ofNat]
-  have h : x.p.2.2.1.val < 512 := x.p.2.2.1.isLt
-  omega
+  exact Nat.lt_of_le_of_lt (Nat.mod_le _ _) x.p.2.2.1.isLt
 
 theorem Retained.directionOne (r : Retained x d w z s i) :
     leafIndex 1 (leafWord r.a 1) = HT3.word (Lower.route .ht1 (PathWire.row x.p .ht1)) := by
@@ -134,14 +135,17 @@ theorem Retained.directionOne (r : Retained x d w z s i) :
     HT3.word (if x.p.2.1.val < 960 then x.p.2.1.val else x.p.2.1.val - 480)
   have h : x.p.2.1.val < 992 := x.p.2.1.isLt
   have hv : (HT3.word x.p.2.1.val).toNat = x.p.2.1.val := by
-    rw [HT3.word,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
+    rw [HT3.word,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (Nat.lt_of_lt_of_le h (by decide))]
   rw [r.place,leafIndex,show cutoff 1 = 960 by decide +kernel,hv]
   split
   · rfl
-  · apply BitVec.eq_of_toNat_eq
-    rw [BitVec.toNat_sub,hv,show (BitVec.ofNat 64 960 >>> (1:ℕ)).toNat = 480 by rfl,
-      HT3.word,BitVec.toNat_ofNat]
-    omega
+  · rename_i deep
+    have le : 480 ≤ x.p.2.1.val := Nat.le_trans (by decide : 480 ≤ 960) (Nat.le_of_not_gt deep)
+    have add : HT3.word x.p.2.1.val = HT3.word (x.p.2.1.val - 480) + HT3.word 480 := by
+      unfold HT3.word
+      rw [← BitVec.ofNat_add,Nat.sub_add_cancel le]
+    rw [add]
+    exact BitVec.add_sub_cancel _ _
 
 theorem Retained.lowerOrder (r : Retained x d w z s i) (l : Lower.Layer) (j : Fin 4)
     (dir : leafIndex j (leafWord r.a j) = HT3.word (Lower.route l (PathWire.row x.p l)))
