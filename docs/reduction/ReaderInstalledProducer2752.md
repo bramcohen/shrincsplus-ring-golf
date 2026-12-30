@@ -1980,3 +1980,35 @@ does not infer a first-pass win from an arbitrary successful signature.
 
 ReaderInstalledSequence2752 transcribes the event sequence and
 winningOfSequence. Verification pending.
+
+## 46. Masked steps from actual owner prefixes
+
+Let offerIndex u be the inverse of payload on the four consecutive
+owner query words at offsets 2 through 5. It does not depend on a
+proposed traversal order.
+
+```lean
+theorem OfferAt.packetEq (loc : OfferAt p u) :
+    query u = OfferClass.packet 0 (digit p 0) (upperDigits p 0) (payload (offerIndex u))
+
+theorem good.masked (run : good h ownerStop (.leaf p) s t n) :
+    Prefix image (mask p h) ownerStop s t n
+
+theorem physicalEvent (pre : good h ownerStop (.leaf p) s u i)
+    (same : pad u = pad s) (credit : slots u = slots s)
+    (more : count u ≠ 0) (carry : (u.getMem 0x18f0).toNat = c.val)
+    (loc : OfferAt p u) (path : good h ownerStop (.leaf p) u t j)
+    (bound : j ≤ 12265) (done : Done l u t (h (query u))) :
+    OwnerEvent (mask p h) l c (response p (mask p h)) s u t (offerIndex u) i
+```
+
+For the first word the low twelve bits of the shifted tag are zero.
+OR with four adds four, without overflow by the tag bound. The next
+word is the packed position divided by 512. The least digit is below
+512 and disappears, leaving the three upper digits. The next four
+words follow by inversion, and later words are zero. To replay either
+prefix open its actual trace and apply Issue.replay since projection
+preserves every permitted reply. For Done itself use OfferAt.allowed
+at the callback. Finally the packet identity identifies the masked
+reply with response at the computed index. No comparison between the
+two hashes on unobserved packets is needed.
