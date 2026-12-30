@@ -524,3 +524,12 @@ Keep the startup separate because it really does ask the seed.
 ReaderFieldsTrace2752 records seed_permitted, both lowRun constructors
 and common_except_seed. The latter accepts any predicate of exceptional
 positions beyond message frames.
+
+Proposed later A5 revision. Strengthen the post-startup trace invariant
+in good to retain word-zero exclusion of 2 alongside permitted. Supply
+it at each hash step using ReaderFieldsPackets2752.OwnerPacket.no_seed
+on the same tag evidence used by the nine packet lemmas. Project out
+the old invariant for Clean consumers, carry the extra component
+through goodTrans, and keep the separate startup trace unchanged.
+This would discharge the actual-list exclusion in common_packets.
+The local proof does not change good or infer this fact from it.

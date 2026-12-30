@@ -4193,6 +4193,7 @@ globs = [
   "ReaderFieldsLow2752",
   "ReaderFieldsModel2752",
   "ReaderFieldsOffered2752",
+  "ReaderFieldsPackets2752",
   "ReaderFieldsPanel2752",
   "ReaderFieldsRender2752",
   "ReaderFieldsRetained2752",
