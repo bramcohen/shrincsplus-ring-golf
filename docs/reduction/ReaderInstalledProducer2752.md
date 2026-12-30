@@ -1375,3 +1375,6 @@ For row j, column i, degree k in Bottom, the lane can equivalently be
 w (initial i j + 256*k) or Unary.tag (w (initial i j)) k. Both have
 value (k+1)*256 + i*2^14 + j*2^26, which fits in 64 bits by the row,
 column and degree bounds. This includes the seed lane at k = 35.
+
+ReaderInstalledQuery2752 implements both packet equalities and the two
+serial formulas. Queue verification pending.

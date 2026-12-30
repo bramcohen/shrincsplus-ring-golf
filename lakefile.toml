@@ -4334,6 +4334,7 @@ globs = [
   "ReaderInstalledPanel2752",
   "ReaderInstalledPrior2752",
   "ReaderInstalledQuarter2752",
+  "ReaderInstalledQuery2752",
   "ReaderInstalledReached2752",
   "ReaderInstalledRead2752",
   "ReaderInstalledRecover2752",
