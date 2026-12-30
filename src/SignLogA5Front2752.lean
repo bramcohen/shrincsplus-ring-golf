@@ -54,6 +54,7 @@ structure Front (x : Paid) (d w : MachineState) (y : ℕ) (u s a b : MachineStat
   lower : LowerFrame s a
   kept : Alias29.U2752.Retained.Kept s a
   bankAtSeek : TopBank a
+  isolated : highFrame x.v b
   choicesAtSeek : nextBank .ht0 a
   permittedRun : ∃ j, good x.h ownerStop (.leaf x.p) ((model x y).setPC 0x69cc) b j ∧
     j ≤ 33688579
@@ -89,10 +90,15 @@ theorem firstSeeks (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) :
     salt,goodJump _ _ _ rfl,run,traced.frame,
     .of_frame (fun q hq => traced.high q ((by decide : 0x800000 ≤ 0x830000).trans hq.1)),
     traced.high.top top,
-    traced.high.next bank,traced.trace,run.initial,?_,⟨i,left,by omega⟩,j,right,by omega⟩
-  intro q hq
-  have := hq.bounds
-  exact run.first.storage q (.inl (.inl (.inl (by omega))))
+    ?_,traced.high.next bank,traced.trace,run.initial,?_,⟨i,left,by omega⟩,j,right,by omega⟩
+  · intro q hq
+    have lo : 0x70678 ≤ q.toNat := by omega
+    refine (traced.modelHigh q hq).trans ?_
+    change (ownerStart x.v x.r x.a x.p y).getMem q = x.v.getMem q
+    rw [ownerStart,install_above _ _ _ _ q lo,decode_above x.v x.r x.a x.p q lo]
+  · intro q hq
+    have := hq.bounds
+    exact run.first.storage q (.inl (.inl (.inl (by omega))))
 
 #print axioms firstSeeks
 end
