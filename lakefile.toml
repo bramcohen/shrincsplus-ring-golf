@@ -22636,4 +22636,5 @@ globs = [
   "SignLogHeapSchedule2752",
   "SignLogHeapWitness2752",
   "SignLogHeapRuleSeek2752",
+  "SignLogHeapRuleMatch2752",
 ]
