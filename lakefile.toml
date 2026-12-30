@@ -9835,6 +9835,7 @@ globs = [
   "Uniform2752NonceCompare",
   "Uniform2752NonceCounted",
   "Uniform2752NonceDeepAddress",
+  "Uniform2752NonceDeepAllowed",
   "Uniform2752NonceDeepClose",
   "Uniform2752NonceDeepReply",
   "Uniform2752NonceDeepRows",
