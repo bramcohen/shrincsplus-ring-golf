@@ -9969,6 +9969,7 @@ globs = [
   "Uniform2752NonceUpperTrace",
   "Uniform2752NonceUpperWalk",
   "Uniform2752NonceVectorRanks",
+  "Uniform2752NonceVectorSource",
   "Uniform2752NonceVectorView",
   "Uniform2752NonceUsable",
   "Uniform2752OfferClass",
