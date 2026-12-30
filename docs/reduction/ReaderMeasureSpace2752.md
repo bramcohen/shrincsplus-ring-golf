@@ -580,3 +580,6 @@ draw. No test on the original suffix or w is allowed as a separate
 input to G in this last step. There is no averaging over fresh coins
 and no PM assumption. On the right only the pre-exchange physical
 marginal remains to be provided by PM.
+
+ReaderMeasureDestination2752.Common.physical_mean performs
+the exchange at gridDestP for arbitrary rational tests of this form.
