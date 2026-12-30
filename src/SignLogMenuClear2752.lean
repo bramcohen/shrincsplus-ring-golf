@@ -5,7 +5,7 @@ menu clear. Equal-length ordinary traces from the same state have a
 unique endpoint, so the frame and the cleared flags hold together. -/
 namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogMenu
 open Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow (Charge)
-open Alias29.U2752.SignerLog.Scan.TargetStages.MenuWindow (three jump)
+open Alias29.U2752.SignerLog.Scan.TargetStages.MenuWindow (three)
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
@@ -83,7 +83,7 @@ theorem clear (hash : Hash) (pc : s.pc = 0x6d8c) (pos : 0 < n) (lim : n ≤ 64)
   have eq := unique_end path (seq.of_eq (by omega) rfl)
   refine ⟨t,?_,last,base,keep,flags⟩
   rw [eq]
-  exact (((three hash r (.inl pc)).trans cost).trans (jump hash f p)).weaken (by omega)
+  exact (((three hash r (.inl pc)).trans cost).trans (Alias29.U2752.SignerLog.Scan.TargetStages.MenuWindow.jump hash f p)).weaken (by omega)
 
 #print axioms unique_end
 #print axioms frame_loop
