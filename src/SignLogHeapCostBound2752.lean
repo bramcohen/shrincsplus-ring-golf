@@ -18,11 +18,11 @@ the unrefined ledger form `u.L.steps + potential u.H ≤ L.steps + potential H +
   resume 134, tip 0, a stop 18 at the root and 0 elsewhere), and
   `kappa l c = 294 * freeSlots − 76 * log2 active + chi + Qpot + allowT + allowD`.
 * `cost_step`: under `Real` (phase realization and shape), a step books at most the drop of
-  `kappa`, plus 2616 when it ends a search at a nonroot frame.
+  `kappa`, plus 2627 when it ends a search at a nonroot frame.
 * `cost_le`: a search of `detPhases B offer` from the root seek `⟨H,.seek,L⟩` that stops first at
   `n` reaches `u` with
   `u.L.steps + potential l u.H ≤ L.steps + potential l H + 58 + (if u.H.active = 1 then 0 else
-  12 * 320 + 2616)`.
+  12 * 320 + 2627)`.
 
 No hypotheses beyond the realizations of the rules (`Real` carries the shape). Satisfiable as in
 `SignLogHeapStepBound2752`.
@@ -316,7 +316,7 @@ theorem label_lt {H : Heap} (one : H.active = 2 ∨ H.active = 3) (v : BitVec 25
 theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
     (succ l I h c).L.steps + kappa l (succ l I h c) ≤
       c.L.steps + kappa l c +
-        (if (succ l I h c).phase = .stopped ∧ (succ l I h c).H.active ≠ 1 then 2616 else 0) := by
+        (if (succ l I h c).phase = .stopped ∧ (succ l I h c).H.active ≠ 1 then 2627 else 0) := by
   obtain ⟨pr,_,sh⟩ := r
   obtain ⟨H,ph,L⟩ := c
   have c8 : 8 ≤ count l := by cases l <;> decide
@@ -327,7 +327,7 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
     have a : AtSeek l I H s := pr
     have ch0 : chi ⟨H,.seek,L⟩ = if H.top.cur ≠ 0 then 76 else 18 := rfl
     show (seekNext l H L).L.steps + kappa l (seekNext l H L) ≤ L.steps + kappa l ⟨H,.seek,L⟩ +
-      (if (seekNext l H L).phase = .stopped ∧ (seekNext l H L).H.active ≠ 1 then 2616 else 0)
+      (if (seekNext l H L).phase = .stopped ∧ (seekNext l H L).H.active ≠ 1 then 2627 else 0)
     have hs : (L.add head).steps = L.steps + 18 := by rw [Ledger.steps_add]; rfl
     unfold seekNext kappa
     split
@@ -383,7 +383,7 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
       · rw [tipped_frame_other e]; exact ⟨rfl,rfl⟩)
     show ((L.add (body (7 * H.top.recs.length))).steps : ℤ) +
         kappa l ⟨H.tipped l v tw,.resume H.top.recs.length,L.add (body (7 * H.top.recs.length))⟩ ≤
-      L.steps + kappa l ⟨H,.tip,L⟩ + (if False then 2616 else 0)
+      L.steps + kappa l ⟨H,.tip,L⟩ + (if False then 2627 else 0)
     have hs : (L.add (body (7 * H.top.recs.length))).steps = L.steps + 160 + 7 * H.top.recs.length := by
       rw [Ledger.steps_add]; simp only [body,Ledger.steps,fixedCost]; ring
     unfold kappa loopPot
@@ -405,7 +405,7 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
       L.steps + kappa l ⟨H,.row,L⟩ +
         (if (if 2 ≤ H.active then rowNext l H (H.curIdx l) L else rootNext l H L).phase = .stopped ∧
           (if 2 ≤ H.active then rowNext l H (H.curIdx l) L else rootNext l H L).H.active ≠ 1
-          then 2616 else 0)
+          then 2627 else 0)
     have c58 : chi ⟨H,.row,L⟩ = 58 := rfl
     split
     · rename_i a2
@@ -463,7 +463,7 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
     show (matchedNext l I h H li ri L).L.steps + kappa l (matchedNext l I h H li ri L) ≤
       L.steps + kappa l ⟨H,.matched li ri,L⟩ +
         (if (matchedNext l I h H li ri L).phase = .stopped ∧
-          (matchedNext l I h H li ri L).H.active ≠ 1 then 2616 else 0)
+          (matchedNext l I h H li ri L).H.active ≠ 1 then 2627 else 0)
     unfold matchedNext
     set v := h (pairQuery l I H li ri)
     split
@@ -485,7 +485,7 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
         rw [Ledger.steps_add]; simp only [body,Ledger.steps,fixedCost]; ring
       show ((L.add (body (7 * H.top.recs.length))).steps : ℤ) +
           kappa l ⟨H.matched l li ri v tw,.resume H.top.recs.length,
-            L.add (body (7 * H.top.recs.length))⟩ ≤ _ + _ + (if False then 2616 else 0)
+            L.add (body (7 * H.top.recs.length))⟩ ≤ _ + _ + (if False then 2627 else 0)
       unfold kappa loopPot
       have ae : (H.matched l li ri v tw).active = H.active := rfl
       have c134 : chi ⟨H.matched l li ri v tw,.resume H.top.recs.length,
@@ -517,7 +517,7 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
         show ((L.add (body (10 * (tagIdx H.top (H.label l v)).length + 5))).steps : ℤ) +
             kappa l ⟨H.appended l li ri v,.resume H.top.recs.length,
               L.add (body (10 * (tagIdx H.top (H.label l v)).length + 5))⟩ ≤ _ + _ +
-            (if False then 2616 else 0)
+            (if False then 2627 else 0)
         unfold kappa loopPot
         have ae : (H.appended l li ri v).active = H.active := rfl
         have c134 : chi ⟨H.appended l li ri v,.resume H.top.recs.length,
@@ -526,11 +526,11 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
         push_cast
         omega
       · have n1 : H.active ≠ 1 := by have := a.deep; omega
-        have hs : (L.add (loopsOnly 2616)).steps = L.steps + 2616 := by
+        have hs : (L.add (loopsOnly 2627)).steps = L.steps + 2627 := by
           rw [Ledger.steps_add]; rfl
-        show ((L.add (loopsOnly 2616)).steps : ℤ) + kappa l ⟨H,.stopped,L.add (loopsOnly 2616)⟩ ≤
-          _ + _ + (if (Phase.stopped = .stopped ∧ H.active ≠ 1) then 2616 else 0)
-        have c0 : chi ⟨H,.stopped,L.add (loopsOnly 2616)⟩ = 0 := by
+        show ((L.add (loopsOnly 2627)).steps : ℤ) + kappa l ⟨H,.stopped,L.add (loopsOnly 2627)⟩ ≤
+          _ + _ + (if (Phase.stopped = .stopped ∧ H.active ≠ 1) then 2627 else 0)
+        have c0 : chi ⟨H,.stopped,L.add (loopsOnly 2627)⟩ = 0 := by
           show (if H.active = 1 then (18 : ℤ) else 0) = 0; rw [if_neg n1]
         unfold kappa
         rw [hs,c0,c18,if_pos ⟨rfl,n1⟩]
@@ -549,7 +549,7 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
       L.steps + kappa l ⟨H,.resume n,L⟩ +
         (if (if 4 ≤ H.active then rowNext l H.popped 0 L else rootNext l H.popped L).phase = .stopped ∧
           (if 4 ≤ H.active then rowNext l H.popped 0 L else rootNext l H.popped L).H.active ≠ 1
-          then 2616 else 0)
+          then 2627 else 0)
     have lgz : (Nat.log 2 H.active : ℤ) = Nat.log 2 (H.active / 2) + 1 := by
       rw [← lg]; push_cast; ring
     split
@@ -613,7 +613,7 @@ theorem cost_le (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H 
     (stop : ((succ l I h)^[n] ⟨H,.seek,L⟩).phase = .stopped) :
     ((succ l I h)^[n] ⟨H,.seek,L⟩).L.steps + potential l ((succ l I h)^[n] ⟨H,.seek,L⟩).H ≤
       L.steps + potential l H + 58 +
-        (if ((succ l I h)^[n] ⟨H,.seek,L⟩).H.active = 1 then 0 else 12 * 320 + 2616) := by
+        (if ((succ l I h)^[n] ⟨H,.seek,L⟩).H.active = 1 then 0 else 12 * 320 + 2627) := by
   set c : Config := ⟨H,.seek,L⟩
   have D := (detPhases (I := I) (h := h) B offer).descent (psi l)
     (fun c s r nd => psi_step r.1.1 nd) r live
@@ -621,7 +621,7 @@ theorem cost_le (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H 
       (((succ l I h)^[i] c).L.steps : ℤ) + kappa l ((succ l I h)^[i] c) ≤
         L.steps + kappa l c +
           (if ((succ l I h)^[i] c).phase = .stopped ∧ ((succ l I h)^[i] c).H.active ≠ 1
-            then 2616 else 0) ∧
+            then 2627 else 0) ∧
       freeSlots l ((succ l I h)^[i] c).H ≤ freeSlots l H := by
     intro i
     induction i with
@@ -664,7 +664,7 @@ theorem cost_le (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H 
       | .stopped => if u.H.active = 1 then 18 else 0) = _
     rw [stop]
   have goal : ((u.L.steps + potential l u.H : ℕ) : ℤ) ≤
-      ((L.steps + potential l H + 58 + (if u.H.active = 1 then 0 else 12 * 320 + 2616) : ℕ) : ℤ) := by
+      ((L.steps + potential l H + 58 + (if u.H.active = 1 then 0 else 12 * 320 + 2627) : ℕ) : ℤ) := by
     push_cast
     rw [pu,ph]
     by_cases o : u.H.active = 1
@@ -677,7 +677,7 @@ theorem cost_le (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H 
       omega
     · rw [if_neg o]
       rw [if_neg o] at hu
-      have p2 : (u.L.steps : ℤ) + kappa l u ≤ L.steps + kappa l c + 2616 := by
+      have p2 : (u.L.steps : ℤ) + kappa l u ≤ L.steps + kappa l c + 2627 := by
         split_ifs at p <;> omega
       rw [← ku,hu] at p2
       have : (Nat.log 2 u.H.active : ℤ) ≤ 10 := by exact_mod_cast lg
