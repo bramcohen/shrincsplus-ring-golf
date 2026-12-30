@@ -1877,3 +1877,22 @@ a slice of its own output.
 [ShrinkMaskCut2752](../../src/ShrinkMaskCut2752.lean) isolates the requested singleton at x-lo. The standalone fits_at reported [propext, Quot.sound] with sampled peak 422,723,584 bytes. Integrated report pending.
 
 [ShrinkRunWidth2752.py](scripts/ShrinkRunWidth2752.py) takes a generated chain directory and a fresh output directory. Two full runs matched with manifest SHA256 `449500a52ccddd5f60100049ba70fdb640c768549893cd0ca895c437acf79556`. The width version uses 220 modules, 795,428 bytes before shared helpers and 918 numerical evaluations instead of 1,968. After normalizing the namespaces all 2,386 theorem headers match. The pilot subset occupies 79,071 bytes, with SHA256 `32a8e185911864da2122cb5a1cc2744397a620a84f4898af02e293b3090eeb39`. There are 101 numerical evaluations versus 214 for the independent comparison. All 252 integrated reports are pending. A reduction in proof count alone does not establish a timing improvement.
+
+### Small kernel cost check for the B2 guards
+
+Use the Run17B10 and Run28B4 masks with B w f k x y z =
+(2+x+13y+37z+f+3k)^15 in a standalone file. Keep the original definitions
+of pack, fitsSlice, offers, test and coherentCheck. With the Lean profiler,
+measure each separate decide +kernel proof on all nine x values.
+All six proofs reported no axioms.
+
+| Mask | fitsSlice | test | coherentCheck | Sampled process peak |
+|---|---:|---:|---:|---:|
+| 17B10 | 1.49 s | 1.67 s | 1.67 s | 847,691,776 bytes |
+| 28B4 | 1.63 s | 2.57 s | 2.36 s | 1,077,018,624 bytes |
+
+These are single observations on synthetic prices with real selection
+patterns. The earlier chain evaluates all three tests, while the new
+chain evaluates the first and derives the other two with the general
+lemmas. The test does not include the real raw evaluator, the wide
+word or the time to apply those lemmas.
