@@ -847,3 +847,22 @@ does not depend on the incoming weight. This also works without an
 upper limit on q or any tag premise.
 
 [SourceShiftBlock2752](../../src/SourceShiftBlock2752.lean) replaces individual incoming digits with exact shifts and proves equality of the whole forward batch at every step.
+
+### Shifted all-width evaluator
+
+Standalone Lean v4.33.1 tests with u=16, b=4 used eight states indexed
+by i=0..7, with k=x=1, y=2+i%3, z=i%4, tx=0, ty=2, tz the indicator
+of z>0. At each state sum all digits for e+l≤q−2 and compare the sum
+over states with the sum of blockMass at (1,1). Both variants passed
+with no axioms. At q=12 the kernel took 69.6 ms shifted and 130 ms
+original (460718080 bytes peak sampled process RSS). At q=28 it took
+316 ms shifted and 1.68 s original (623181824 bytes). These are
+individual block timings only.
+
+Substitute runShift for runContent in the second unionThree argument
+of unionScore. The new score equals the old one by function
+extensionality and runShift_eq applied at 7 for each configuration.
+Substitute this equal score at every checkWidths and keep the direct
+test unchanged. The whole Boolean therefore equals numeratorCertificate
+and has the same soundness theorem. This will allow the measured
+shift implementation to be selected without changing any threshold.
