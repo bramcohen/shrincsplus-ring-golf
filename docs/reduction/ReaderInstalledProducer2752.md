@@ -1120,3 +1120,7 @@ the descending induction prepends this row to the recursive log.
 The costs are identical since each strengthening records a property
 of an existing transition without adding a transition. In particular
 no equality of endpoints from unrelated existential runs is assumed.
+
+ReaderInstalledForwardLog2752 and ReaderInstalledForwardTrace2752
+transcribe the strengthened witness and descent. The original paired
+trace module remains unchanged. Queue verification pending.

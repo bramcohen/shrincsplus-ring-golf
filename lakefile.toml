@@ -4312,6 +4312,8 @@ globs = [
   "ReaderInstalledEvidence2752",
   "ReaderInstalledExpanded2752",
   "ReaderInstalledForward2752",
+  "ReaderInstalledForwardLog2752",
+  "ReaderInstalledForwardTrace2752",
   "ReaderInstalledGrant2752",
   "ReaderInstalledHistory2752",
   "ReaderInstalledHit2752",
