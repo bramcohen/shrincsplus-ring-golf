@@ -39,7 +39,7 @@ by the following clauses.
 
       m(d) = i + 1[made(a)]
       m(p) = i + b
-      cur(a) ≠ 0  →  ∃ c, 1 ≤ c ≤ i+b and
+      a ≥ 2 and cur(a) ≠ 0  →  ∃ c, 1 ≤ c ≤ i+b and
           cur(a) = (recAddr l p c).truncate 32.
 
   The lower bound one is for a **saved** cursor after a hit. Zero
@@ -118,7 +118,7 @@ separately needs its own preservation proof.
    drawn and partner indices are i and c+t, exchanged for b = 1
    to get left and right order. For a ≠ 1, room for `MatchAt`
    follows from dispatch on H4 and strict ancestor room on H5.
-   The root goes to its offer rule instead.
+   For the indexed root use the restart addendum below.
 5. **Advance.** On exhaustion set active to a, increment step(a)
    by one, clear cur(a) and pending, and preserve all record lists.
    For b = 0 the old left and right lengths (i+1,i) become the
@@ -178,3 +178,71 @@ cursor used in steps 4 and 5. Its memory preservation outside
 that word must still be transported to Realizes using layout
 separation. This note supplies the shape argument, leaving that
 machine-state transport and the ledger accounting separate.
+
+## Addendum. The indexed root on a restart
+
+At 634048e997 keep path, resume, made and both length equations at
+**every** join. Restrict the saved-slot condition in Shape.cursor and
+the linear scan of steps 3 and 4 to a ≥ 2. Use this clause at a = 1.
+
+Write STEP(1) = 2i+b, d = 2+b, p = 3−b. When made(1) holds,
+m(d) = i+1. Let t be the natural value of the tag of record i of d.
+Require t < 128. Form the partner address list from SignLogHeapWitness2752
+
+    P = tagged l (H.frame p) p t
+      = (tagIdx (H.frame p) t).map (recAddr l p).
+
+    CUR(1) ≠ 0  →  ∃ U x V, P = U ++ [x] ++ V ∧
+                         CUR(1) = (x + 28).truncate 32.
+
+Here k = |U|+1 is the number consumed in this bucket, 1 ≤ k ≤ |P|.
+The saved address is the **link field** of the last consumed record.
+Its contents may be zero. A first-slot hit saves lists+28, impossible
+under the old multiple-of-32 slot rule. With a pending draw CUR is
+zero, k=0 and V=P. With no draw there is no tag requirement.
+
+**Tag bound.** Realizes.chains only covers labels below 128. It does
+not bound arbitrary tags. For insertion into child 2 or 3 the new last
+record of appendedFrame is pairRec with tag
+(v.toNat % 2^120) % modulus l 1 converted to 32 bits. Use modulus_root.
+Carry this fact on a pending root resume and retain it on a hit.
+Shape.insert for arbitrary replacement lists needs this extra premise
+or a separate invariant bounding both root children's tags.
+
+**rootRow.** A=1 and seekCase=row imply nonzero CUR. For x in P,
+x = recAddr l p j with j < m(p) ≤ C(p). By rec_toNat and lists_fit,
+0 < x.toNat+28 < lists.toNat+32 C(p) ≤ 0xfcf000. Thus zero extension
+recovers the exact link address. From Realizes.chains at cell l p t,
+invert Chain.cons along U and once more for x. This gives
+Chain s (x+28) V endSlot for the helper's selected address.
+
+**rootResume.** A<4 and resume_facts imply A∈{2,3}, A=d, parent 1
+and CUR(1)=0. The two length equations m(A)=n+1=i+1 give n=i.
+Use the six pop steps and sibling equations from RuleResume.resume_row,
+whose lower-row conclusion assumes A≥4. Keep pending through the pop.
+At helper entry x4=x6=addr 1, x8=addr p and x20=recAddr l d i.
+Realizes.recs at x20+24 supplies t and Static.limit at x8+8 supplies
+heads l p. Thus firstSlot is cell l p t, and Realizes.chains supplies
+the whole selected chain.
+
+**Hit at either entry.** For V=y::W, SignLogHeadPartner2752.found
+stores trunc32(y+28) at addr 1+28 and sets x16=y+32. pair44 orders
+y and the drawn address by b. Make 1 active, keep STEP and all lists,
+clear pending and retain the new CUR. The new U is U++[x] on a saved
+entry or empty on a fresh entry. The suffix is W. The link bound
+makes CUR nonzero even for W empty. Thus made stays true and the same
+tag and lengths witness Shape with r=none at the offer.
+
+**Exhaustion.** For V empty, exhausted preserves memory and adv51
+increments STEP and clears CUR. Set A=1, r=none. For b=0 the lengths
+(i+1,i) are now the undrawn odd pair. For b=1 the lengths (i+1,i+1)
+are the undrawn even pair at i+1. This covers an empty fresh bucket
+and a restart after the final hit.
+
+Both successors satisfy RowNext at 1. Lower joins retain their fields
+and child lengths. Conversely for any lower transition the path through
+child 2 or 3 forces root CUR zero. Use that fact in off_node since
+RowNext.len alone cannot transport tag lists. A restart must retain
+or restore the post-hit heap and its realization. Changing veto alone
+is harmless. A stopped predicate that forgets the heap cannot supply
+the restart argument by itself.
