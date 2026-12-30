@@ -596,3 +596,63 @@ RecordsLeaf follows by the new disjunct. Combine ranksOfVector
 with sourceBefore and inactivePopulation. The remaining SourceData
 concerns the base fields and away agreement, not the implication
 from issue to cache success or the injection of list positions.
+
+### Agreement only from an active record
+
+MenuMatch tests slotInfo only under activity on the left. Thus
+the following strictly weaker input suffices for supplier locality.
+For two usable columns with the same base agreeing away from p,
+and a distinct r, require Supplier.Agrees at r only if the left
+cache is active at r. Then active on the left implies active on
+the right by Agrees.active. Apply the hypothesis to the reversed
+pair of columns for the converse, reversing the base equality
+and each answer equality. For the picked field apply Agrees.picked
+to the forward instance, converting activity through Supplied.
+All other fields use the previous point, profile, cap and upper
+proofs. In particular no pointer or hide function of two inactive
+records needs to coincide. This removes a genuinely extraneous
+condition: two unsuccessful empty caches with different chosen
+values are both inactive, all selected names are absent and
+neither chosen value is observable, but Agrees.chosen fails.
+
+### The active projection uses only visited ranks
+
+An active record need not keep the full vector fixed. Take two
+quarter ranks, visit rank zero only, keep its answer zero and
+change rank one's unexamined answer from one to two. Its first
+projected label changes. Therefore use the live rank sets
+and the actual selected indices as the structural part of the
+record, not equality of full vectors.
+
+For a live quarter rank retain Q.examination at its actual
+nonce and middle prescription at the seven successively named
+unary packets of the ordinary walk. For a live half rank retain
+these conditions on its two linked quarters, middle prescription
+at the resulting pair packet and at the seven unary packets
+above it. Here middle prescription includes the kind test and
+membership of a matching candidate. Each of these conditions
+is on the original table only. The middle decoder returns the
+packet record by ring injectivity. Its family word is the
+ordinary answer since paint keeps it on a match. Apply readFamily
+at index one. Apply the same argument for the examined genuine
+quarter at index zero, using the examination directly for pnonce.
+
+Given the equality of the starting words, induct on the unary
+length. Substitute the previous value into the new walk first.
+The next packet now has its original name, so its retained
+equality applies. For a half, perform this induction on both
+linked quarters for seven steps, substitute both at the pair,
+and start the last induction at the retained pair reply.
+Thus a live rank's label agrees with the trial at every degree,
+even if any other rank changes.
+
+Across two trials at equal key agreeing away from p, every
+other position z has identical physical zeros by localZeros.
+All rings at z have identical answers by Atom.row and the bank.
+Hence their trial vectors at z coincide. If two active records
+have the same live index sets and selected ranks, and their
+visits satisfy the prescription conditions above, map over the
+same Finset.toList and substitute the common trial label for
+each element. The selected option agrees by the same argument,
+including none or a nonlive pointer. This leaves equality of
+the discrete control data and hiddenness to the supplier.

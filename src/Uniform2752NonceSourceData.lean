@@ -64,7 +64,7 @@ structure SourceData where
       (runTrial (sourceRows source hb) Q sites back inside z).h q) →
     let s := indexAt (sourceRows source hb) Q sites back ⟨y.1,uy⟩
     let t := indexAt (sourceRows source hb) Q sites back ⟨z.1,uz⟩
-    ∀ r, r ≠ p → Supplier.Agrees r (source s).cache (source t).cache (source s).hide (source t).hide
+    ∀ r, r ≠ p → (source s).cache.active r → Supplier.Agrees r (source s).cache (source t).cache (source s).hide (source t).hide
 
 def sourceEvidence (data : SourceData source hb Q sites back inside base raw release) :
     CacheEvidence (sourceRows source hb) Q sites back inside base where
