@@ -1,0 +1,276 @@
+"""Enumerate the two security route closures by source origin, with no Lean calls."""
+import argparse
+import csv
+import hashlib
+import io
+import re
+import subprocess
+from pathlib import Path
+from collections import Counter
+from graphlib import TopologicalSorter
+
+BASE='cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f'
+ROOTS=('SecurityClose2752','SecurityBands2752')
+EXTERNAL=set('VCVio RiscvZkvm Mathlib Lean Init Std Batteries Aesop Qq Plausible ProofWidgets ImportGraph LeanSearchClient ShrincsGolf ShrincsGolfCandidate'.split())
+LAYERS=('recovered-src','unversioned-src','handover-src','excluded-src')
+
+def git(*args):
+    return subprocess.check_output(['git',*args]).decode()
+
+def inventory(base):
+    tracked={}
+    for entry in git('ls-tree','-z',BASE,'src/').split('\0'):
+        if entry.endswith('.lean'):
+            meta,path=entry.split('\t',1)
+            tracked[path[4:-5]]=meta.split()[-1]
+    private={}
+    for layer in LAYERS:
+        for f in (base/layer).glob('*.lean'):
+            private.setdefault(f.stem,(layer,f))
+    listed={r['module']:int(r['bytes']) for r in csv.DictReader(
+            io.StringIO(git('show',BASE+':tables/EXCLUDED.csv')))}
+    queue=list(ROOTS)
+    rows={}
+    with subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE) as cat:
+        while queue:
+            m=queue.pop()
+            if m in rows:continue
+            if m in tracked:
+                kind='src'
+                cat.stdin.write((tracked[m]+'\n').encode())
+                cat.stdin.flush()
+                meta=cat.stdout.readline().split()
+                data=cat.stdout.read(int(meta[2]))
+                assert cat.stdout.read(1)==b'\n'
+            elif m in private:
+                kind,f=private[m]
+                data=f.read_bytes()
+            else:
+                raise ValueError('missing source for '+m)
+            if kind!='src' and len(data)!=listed.get(m):
+                raise ValueError('missing or wrong byte count in EXCLUDED.csv: '+m)
+            deps=[x for x in re.findall('^import (\\S+)',data.decode(),re.M) if x.split('.')[0] not in EXTERNAL]
+            rows[m]=dict(module=m,origin=kind,bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),imports=deps)
+            queue.extend(deps)
+        cat.stdin.close()
+    order=list(TopologicalSorter({m:r['imports'] for m,r in rows.items()}).static_order())
+    bits=dict.fromkeys(rows,0)
+    for i,m in enumerate(ROOTS):bits[m]=1<<i
+    for m in reversed(order):
+        for u in rows[m]['imports']:bits[u]|=bits[m]
+    for m,r in rows.items():
+        r['roots']=['','Close','Bands','both'][bits[m]]
+        r['imports']=' '.join(r['imports'])
+    if not all(r['roots']=='both' for r in rows.values() if r['origin']!='src'):
+        raise ValueError('unexpected root-specific private module')
+    return rows
+
+
+F2='d4b7c89d3f4d7b9bc30b1717d12f8d30650e8385'
+OLD='Uniform2754RimArithmeticFusionCompleted34'
+NEW='ShrinkTrimComplete2752'
+CAP=32*1024**2
+TRIM=r'RimArithmeticFusion(Early|Late)34Trim(Block|Tree)\d+At\d+N\d+'
+
+def projection(rows):
+    """Redirect one producer, using pinned new files only for names absent from BASE."""
+    seen=set()
+    todo=list(ROOTS)
+    added={}
+    with subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE) as cat:
+        while todo:
+            m=todo.pop()
+            if m==OLD:
+                m=NEW
+            if m in seen:
+                continue
+            seen.add(m)
+            if m in rows:
+                todo.extend(rows[m]['imports'].split())
+            else:
+                if not re.fullmatch(r'ShrinkTrim\w+|ShrinkDepot2752|Uniform2754\w+Closed2752',m):
+                    raise ValueError('unexpected new dependency: '+m)
+                cat.stdin.write((F2+':src/'+m+'.lean\n').encode())
+                cat.stdin.flush()
+                meta=cat.stdout.readline().split()
+                data=cat.stdout.read(int(meta[2]))
+                assert cat.stdout.read(1)==b'\n'
+                added[m]=len(data)
+                todo.extend(x for x in re.findall(r'^import (\S+)',data.decode(),re.M)
+                            if x.split('.')[0] not in EXTERNAL)
+        cat.stdin.close()
+    return seen,added
+
+
+def classify(m,removed):
+    x=m.removeprefix('Uniform2754')
+    if removed:
+        if re.fullmatch(TRIM,x):
+            return 'replaced by F2','F2','Direct job and append certificates'
+        if x in ('RimArithmeticFusionDepotEarly34','RimArithmeticFusionDepotLate34',
+                 'RimArithmeticFusionLate34Data'):
+            return 'replaced by F2','F1 support','Closed shelf dependency replaces archived producer'
+        raise ValueError('unexpected dropped source: '+m)
+    if re.fullmatch(TRIM,x):
+        raise ValueError('retained Trim: '+m)
+    same=[
+        (r'RimArithmetic(Def(DoubleBank|ReducedAtoms|ShutTargetBank|ShutSideBank|OneBank|AB|Compress)|EndLag)',
+         'Exact banks','Sixteen named constants with explicit producing expressions'),
+        (r'RimArithmeticScale(Bank[0-9]+|EarlyBank|StreamBank|(Adaptive|Reduced)Jobs[0-9]+)',
+         'Exact jobs','Use the existing rows or jobs equality in reverse'),
+        (r'RimArithmetic(Scale(Two|One|Three|Center|Sides)|EndReduced(Data[0-9]+|Four))',
+         'Exact rows partial','Use the proved producer for the named intermediate, retain remaining checks'),
+        (r'RimArithmetic(Def(OneValues|DoubleValues|ShutTargetValues|ShutSideValues|Center)|End(LagValues|LastValues))',
+         'F3','Define each pair by the right side of its adjacent equality'),
+        (r'PairedLowProfile(17|28)B[79]','B1 partial','Use capital and slab on low and wide branches. Keep the high comparison'),
+        (r'PairedLowMatrix','M','Use the verified low formula for the 96 explicit keys and the existing default'),
+        (r'RimArithmeticFusionEarly(28|34)Data','F partial','Use grid_shelf on the checked row domain. Keep expected and move grid first'),
+    ]
+    other=[
+        (r'PairedLowRun\d+B\d+','B2','Regenerate offers from the selection mask and raw rates, then check digits'),
+        (r'PairedHighQ\d+.*Data','B4','Generate dependent sheets in stage order and recheck output and tails'),
+        (r'PairedHighQ\d+Entry','B4 consumer','Keep sheet assembly and verification'),
+        (r'ChainCompactStore\d+','C','Prototype and tag encoding with a checked decoder'),
+        (r'ChainCompactRows\d+','Compact rows','Matrix blob requires a decoder or a new producer'),
+        (r'RimArithmeticEndExact78','F4','Inequality witness. Factor exact powers and retain crossTest'),
+        (r'RimArithmeticScaleAdaptiveSupport\d+','Support','Preserve endpoint order and coverage. F2 reads these inputs'),
+        (r'RimArithmeticEndIntervalGrid\d+','Grid','Grid is a numerical target. Moving it does not remove its bytes'),
+        (r'RimArithmeticEndIntervalOutput','Output','Preserve the scaled comparison against the candidate ledger'),
+        (r'RimArithmeticReducedStripe.*','Stripes','Packed records require Good or stripe verification'),
+        (r'RimArithmeticEndReduced(Pages|Data).*','Reduced','Keep the page certificates and reduced data together'),
+        (r'RimArithmetic.*Bank.*','Banks','Packed inputs require their own reconstruction'),
+        (r'ChainRimHist.*','Histograms','Preserve slice checks, catalogue and bucket evidence'),
+        (r'OutsideTriple.*','Outside','Separate outside-table certificate'),
+        (r'Alias29.*','Alias29','Separate Alias29 input or witness'),
+        (r'Small.*','Small','Separate plane or small-table witness'),
+        (r'PairedLow.*','Low','Separate low-rate bounds or initial data'),
+        (r'PairedHigh.*','High','Separate high-rate bounds and terminal data'),
+        (r'ChainCompact.*','Compact','Requires compact index or window reconstruction'),
+        (r'Chain.*','Chain','Separate chain inputs and inequalities'),
+        (r'RimArithmetic.*','Rim','Separate arithmetic input or certificate'),
+        (r'HighSource.*','High source','Archive, price or coverage data'),
+        (r'U[456]|FullPrice','Price','Separate numerical input or price bound'),
+    ]
+    for status,rules in [('same method',same),('different method',other)]:
+        for pattern,family,reason in rules:
+            if re.fullmatch(pattern,x):
+                return status,family,reason
+    return 'different method','Other','No verified exact replacement identified. Keep pending separate analysis'
+
+
+def tracked_kind(m, text):
+    """Classify source structure. Authorship cannot be inferred from syntax."""
+    rules = [
+        (r'Uniform2752FinalPProductCellCommon','mixed','review','Generated state banks and shared definitions'),
+        (r'Uniform2752ColumnsTargets','literal table','review','Fixed rational targets and selection tests'),
+        (r'Alias29HeaderTickets','literal table','candidate','Keep tilts and regenerate rates from the computed row equalities'),
+        (r'Alias29PinWeightData|Alias29Alphabet','literal table','no','Packed checked witnesses, no exact expression inferred'),
+        (r'Uniform2754RimArithmeticReducedBank4','literal table','review','Recover rank records and preserve Good checks'),
+        (r'Alias29Shortage','mixed','review','Offer bounds and shape proofs with large numerical parameters'),
+        (r'Uniform2752FinalPProductFullLowDefs','literal table','candidate','Key trees for lowBank, compare the six shape certificates'),
+        (r'Alias29CachedRows','literal table','candidate','Cache entries carry fromGrid or fromMark witnesses'),
+        (r'Uniform2752FinalPProductEBankDefs','literal table','candidate','Packed shared rank groups, retain edge-bank slice verification'),
+        (r'Uniform2752FinalPProductScalarCells[A-E]','literal table','review','Backward scalar tables plus seed and block certificates, retain rounding checks'),
+        (r'Uniform2752FinalPProductCell\d+_\d+Defs','literal table','review','Radius and cell banks with checked bounds, preserve cell-specific inputs'),
+        (r'Uniform2752FinalPProductCell\d+_\d+(Step.*|Data)','proof batch','no','Generated bank equality and kernel checks, not the underlying literal bank'),
+        (r'Uniform2754SmallPanelLoad\d+','proof batch','no','Repeated page and stripe checks'),
+        (r'Uniform2754ChainCompactFullPrepared\d+','proof batch','review','Check prepared definitions against the source matrix'),
+        (r'Alias29(Sections|Images|Blocks)|Sign(Image|LogCode)2752','literal table','no','Fixed code or image bytes require an independent specification'),
+        (r'MorePairs|PairBatch\d+','literal table','review','Separate input rows from computed totals before substitution'),
+        (r'Uniform2752FinalPGuardHistReplay','literal table','candidate','Histogram packs have direct block equalities'),
+        (r'Alias29Eval\d+','literal table','candidate','Code evaluation equalities, compare CachedRows consumers'),
+        (r'Uniform2754RimArithmetic(EndSide|DefTwo)','literal table','candidate','Cached arithmetic with associated proofs'),
+        (r'Uniform2754RimArithmeticReduced(Stripe)?Book','index','no','Index of certified declarations'),
+        (r'Uniform2754OutsideTripleEdgeTable|WarmPolicyData2752','literal table','no','Policy or edge data, no exact recomputation inferred'),
+        (r'Alias29ContactsOrient|Alias29MarkRowsProof|Alias29FastRowsProof|Uniform2752ColumnsTBoundsCells',
+         'proof batch','no','Repeated cell or row proofs'),
+    ]
+    for pattern,kind,fit,reason in rules:
+        if re.fullmatch(pattern,m):
+            return kind,fit,reason
+    if re.search(r'0x[\da-fA-F]{64}|\d{40}',text):
+        return 'mixed','review','Large numeral present, no exact producer established'
+    if 'Generated by' in text[:2048]:
+        return 'proof batch','review','Generator identified in source header'
+    return 'proof or definitions','no','No substantial literal table identified'
+
+
+def tracked_table(rows, out):
+    top = sorted((r for r in rows.values() if r['origin']=='src'),
+                 key=lambda r:(-r['bytes'],r['module']))[:250]
+    with (out/'tracked.tsv').open('x') as f, subprocess.Popen(
+            ['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE) as cat:
+        w=csv.writer(f,delimiter='\t',lineterminator='\n')
+        w.writerow(['rank','module','bytes','roots','kind','F2','generated_header',
+                    'numeric_chars','longest_literal','reason'])
+        for i,r in enumerate(top,1):
+            m=r['module']
+            cat.stdin.write((BASE+':src/'+m+'.lean\n').encode())
+            cat.stdin.flush()
+            meta=cat.stdout.readline().split()
+            data=cat.stdout.read(int(meta[2]))
+            assert cat.stdout.read(1)==b'\n' and len(data)==r['bytes']
+            text=data.decode()
+            kind,fit,reason=tracked_kind(m,text)
+            literals=re.findall(r'(?<![\w])(?:0x[0-9a-fA-F]+|\d+)',text)
+            w.writerow([i,m,r['bytes'],r['roots'],kind,fit,int('Generated by' in text[:2048]),
+                        sum(map(len,literals)),max(map(len,literals),default=0),reason])
+        cat.stdin.close()
+
+
+def report(rows,base,out):
+    seen,added=projection(rows)
+    if OLD in seen or NEW not in seen:
+        raise ValueError("producer was not redirected")
+    table=[]
+    for m,r in rows.items():
+        if r['origin']=='src':
+            continue
+        copy=base/'excluded-src'/(m+'.lean')
+        if hashlib.sha256(copy.read_bytes()).hexdigest()!=r['sha256']:
+            raise ValueError('different excluded copy: '+m)
+        status,family,reason=classify(m,m not in seen)
+        table.append(dict(module=m,bytes=r['bytes'],roots=r['roots'],classification=status,
+                          family=family,reason=reason,origin=r['origin'],sha256=r['sha256']))
+    table.sort(key=lambda r:(-r['bytes'],r['module']))
+    out.mkdir()
+    tracked_table(rows,out)
+    with (out/'excluded.tsv').open('x') as f:
+        w=csv.DictWriter(f,fieldnames=list(table[0]),delimiter='\t',lineterminator='\n')
+        w.writeheader()
+        w.writerows(table)
+    totals=Counter()
+    counts=Counter()
+    for r in table:
+        for key in [(r['classification'],'all'),(r['classification'],r['family'])]:
+            totals[key]+=r['bytes']
+            counts[key]+=1
+    with (out/'families.tsv').open('x') as f:
+        w=csv.writer(f,delimiter='\t',lineterminator='\n')
+        w.writerow(['classification','family','modules','bytes'])
+        for k in sorted(totals,key=lambda k:(-totals[k],k)):
+            w.writerow([*k,counts[k],totals[k]])
+    whole=sum(r['bytes'] for r in rows.values())
+    private=sum(r['bytes'] for r in table)
+    kept=sum(r['bytes'] for r in table if r['module'] in seen)
+    new=sum(added.values())
+    for label in ('replaced by F2','same method','different method'):
+        print(label,counts[label,'all'],totals[label,'all'])
+    projected=sum(r['bytes'] for m,r in rows.items() if m in seen)+new
+    print('original',len(rows),whole,'private',len(table),private)
+    print('original tracked',len(rows)-len(table),whole-private,'gap',whole-private-CAP)
+    for k in (10, 50, 100, 250):
+        print('tracked top',k,sum(sorted((r['bytes'] for r in rows.values()
+                                        if r['origin']=='src'),reverse=True)[:k]))
+    print('added',len(added),new,'private left',kept,'gap',kept-CAP)
+    print('projected',len(seen),projected,'gap',projected-CAP)
+    for path in sorted(out.glob('*.tsv')):
+        print(path.name,hashlib.sha256(path.read_bytes()).hexdigest())
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('base',type=Path,help='parent of the private source directories')
+    p.add_argument('out',type=Path)
+    args=p.parse_args()
+    report(inventory(args.base),args.base,args.out)
