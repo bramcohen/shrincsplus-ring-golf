@@ -2050,3 +2050,25 @@ claim after payment, which can still fail at any rejecting stage.
 
 ReaderInstalledFirstPaid2752 transcribes firstPaid and firstPaidAt.
 Verification pending.
+
+## 48. Return the order to the original hash
+
+```lean
+theorem firstHash_passed :
+    Passed (S sk m 0 0) (firstHash sk m h a) p ↔ Passed (S sk m 0 0) h p
+
+theorem firstHash_order :
+    WinningOrder sk m (firstHash sk m h a) p sa a ↔ WinningOrder sk m h p sa a
+```
+
+Every permitted query avoids tag three. Hence the complete leaf masks
+are equal by cases on permission, including at unqueried cells. Also
+launch uses only common queries. The restricted top, suffix and branch
+computations use only permitted queries for any incoming carry. Apply
+query congruence to the top first, rewrite its carry in the suffix,
+then rewrite the suffix carry in the branch. This yields equality of
+the entire three results, not just their success bits. Substitute
+in Passed. In WinningOrder substitute the mask, launch result and
+branch carry before opening the existential. The same order and
+callback data work in both directions. The changed message response
+is never transferred as an owner observation.
