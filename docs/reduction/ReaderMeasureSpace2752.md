@@ -666,3 +666,6 @@ true location, from one-sided data.
 
 ReaderMeasureOrdered2752 proves the feed invariant and the
 synchronous trace comparison.
+
+ReaderMeasurePermutation2752 constructs the involution and proves
+the complement and distinguished-coordinate equations.
