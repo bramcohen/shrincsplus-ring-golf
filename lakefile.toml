@@ -22667,5 +22667,5 @@ globs = [
   "SignLogSeekRootRows2752",
   "SignLogHeapRules2752",
   "SignLogSeekRootRun2752",
-  "SignLogHeapRootRow2752", "SignLogHeapTipDet2752", "SignLogHeapDetRun2752", "SignLogHeapRowDet2752", "SignLogHeapRootDet2752", "SignLogHeapSearchDet2752", "SignLogHeapStartSeek2752",
+  "SignLogHeapRootRow2752", "SignLogHeapTipDet2752", "SignLogHeapDetRun2752", "SignLogHeapRowDet2752", "SignLogHeapRootDet2752", "SignLogHeapSearchDet2752", "SignLogHeapStartSeek2752", "SignLogTraceReplay2752",
 ]
