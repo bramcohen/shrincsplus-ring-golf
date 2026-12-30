@@ -1,6 +1,6 @@
 import ReaderPhysicalLive2752
 import Uniform2752NonceOffered
-import SignLogA5Packed2752
+import ReaderPhysicalUnique2752
 
 /-! ReaderPhysicalHit2752.md and ReaderPhysicalCallback2752.md. Compare the two completed owner runs at their ring entry. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
@@ -28,6 +28,7 @@ structure Reached (x : Paid) (a i t : MachineState) : Prop where
   prefixRun : ∃ n, Prefix image x.h ownerStop a i n
   arrived : Arrived x.t x.h i
   typed : Typed i
+  exactReturn : i = t
   common : ∃ e n m, Endpoint image ownerStop e ∧ Prefix image x.h ownerStop i e n ∧
     Prefix image x.h ownerStop t e m
 
@@ -69,7 +70,8 @@ theorem ReturnedOffer.reachedHit {x : Paid} {v t : MachineState}
     have eq := sameOwnerEnd full endpoint (pathTo.trans tail) last
     subst e
     exact ⟨a,b,m,success.2,⟨_,real⟩,join cut.facts.1 (arrived_of_prefix pathTo),
-      success.1,endState,_,_,endpoint,tail,pack⟩
+      success.1,(typedUnique pathTo ((front.pre.trans pre).trans post) success.1 typed).1,
+      endState,_,_,endpoint,tail,pack⟩
   · obtain ⟨stop,tail,_,pc,_⟩ := ownerCut x.h m k retry
     have last : Endpoint image ownerStop stop := .inl (.inl pc)
     have eq := sameOwnerEnd full endpoint (((f.pre.trans start).trans real).trans tail) last

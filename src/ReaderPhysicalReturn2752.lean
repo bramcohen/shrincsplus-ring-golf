@@ -150,6 +150,28 @@ theorem Vectors.controlOfReturn {a b : Reading p}
     Vectors.SameControl a b :=
   Vectors.controlOfFlags left right (x.same y)
 
+open _root_.Alias29.U2752.SignerLog (image)
+open Issue (Prefix TracePrefix ownerStop)
+open Issue.Opening (Typed)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (typedOnCommon)
+
+theorem Vectors.controlOfTraces {a b : Reading p} {j start : MachineState}
+    {n m : ℕ} {qs rs : List Query}
+    (l : a.2.2.Returns i) (r : b.2.2.Returns j)
+    (ti : Typed i) (tj : Typed j)
+    (u : Prefix image a.2.1 ownerStop start i n)
+    (v : Prefix image b.2.1 ownerStop start j m)
+    (tu : TracePrefix a.2.1 ownerStop start i n qs)
+    (tv : TracePrefix b.2.1 ownerStop start j m rs)
+    (eq : ∀ q ∈ qs, q ∈ rs → a.2.1 q = b.2.1 q)
+    (left : a.2.2.Realized a.1 a.2.1)
+    (right : b.2.2.Realized b.1 b.2.1) :
+    Vectors.SameControl a b := by
+  have same := (typedOnCommon u v tu tv ti tj eq).1
+  subst j
+  exact Vectors.controlOfReturn left right l r
+
+#print axioms Vectors.controlOfTraces
 #print axioms Snapshot.returnRun
 #print axioms Snapshot.returnOfRealized
 #print axioms Snapshot.Returns.same
