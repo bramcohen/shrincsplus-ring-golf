@@ -21,7 +21,7 @@ set_option maxHeartbeats 2400000
 variable {sa : Salt} {s t : MachineState} {p : Place} {a : BitVec 256} {hash : Hash}
     {r : ℕ} {ps : Lower.Pairs}
 
-theorem SaltWords.value (salt : SaltWords sa s) : (PackValue.triple s.mem 0).toNat = sa.val := by
+theorem SaltWords.value (salt : SaltWords sa s) : (Signer.PackValue.triple s.mem 0).toNat = sa.val := by
   change (s.getMem 0x70010 ++ (s.getMem 0x70008 ++ s.getMem 0x70000)).toNat = _
   rw [salt.pad,BitVec.toNat_append,
     ← Nat.shiftLeft_add_eq_or_of_lt (s.getMem 0x70008 ++ s.getMem 0x70000).isLt,
@@ -43,7 +43,7 @@ private theorem positive (k : Fin 4) (i : ℕ) (lo : 69 ≤ i) (hi : i < 144) :
   exact late k j
 
 def RingFields (k : Fin 4) (s : MachineState) :=
-  ∀ i, i = 1 ∨ 4 ≤ i ∧ i < 48 → (PackValue.triple s.mem i).toNat < capacity k i
+  ∀ i, i = 1 ∨ 4 ≤ i ∧ i < 48 → (Signer.PackValue.triple s.mem i).toNat < capacity k i
 
 theorem Prepared.sources (ready : Prepared p a sa s) (ring : RingFields (profile p) s)
     (data : Attached.Route.HeadTrail.Opening (tip r ps s)) :
@@ -52,7 +52,7 @@ theorem Prepared.sources (ready : Prepared p a sa s) (ring : RingFields (profile
   refine ⟨?_,data.halfMark,data.quarterMark,data.nonce,
     zero 0x70cf8 (by decide) (by decide),zero 0x70d00 (by decide) (by decide),data.choices⟩
   intro i hi ne2 ne3 _ whereAt
-  change (PackValue.triple s.mem i).toNat < _
+  change (Signer.PackValue.triple s.mem i).toNat < _
   rcases whereAt with low|high
   · by_cases first : i = 0
     · subst i
