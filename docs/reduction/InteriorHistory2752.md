@@ -544,3 +544,7 @@ the ticket averages by draw-dependent history indices and proves the
 block product comparison from local sums.
 [HistoryTail](../../src/Uniform2752InteriorHistoryTail.lean) proves
 the shared mask allowance and the initial subset sum.
+
+[HistoryBridge](../../src/Uniform2752InteriorHistoryBridge.lean)
+combines the per-trace block decompositions and physical row checks
+to obtain the scaled schedule comparison for a selected case.
