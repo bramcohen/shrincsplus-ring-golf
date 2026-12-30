@@ -12,11 +12,14 @@ set_option exponentiation.threshold 2000
 variable {P Z A : Type}
 
 /-- Classification is needed only on the clear witness, including paid misses.
-The public case ranges over every deleted nonce, including unexamined ones. -/
+The externalAsk case ranges over every deleted nonce, including unexamined ones. -/
 theorem throughLaunch (w z : Z) (stop : ℕ) (run : Z → ℕ → A)
-    (deleted public released input : ℕ → Prop)
-    (trace : ∀ i < stop, deleted i → public i)
-    (gateCoverage : ∀ i < stop, deleted i → public i → ¬ released i → input i)
+    (deleted externalAsk released input : ℕ → Prop)
+    -- A5 visit trace (astra-w19), R9a scan (astra-w18).
+    (trace : ∀ i < stop, deleted i → externalAsk i)
+    -- All five genuine nonce packets (astra-w23).
+    (gateCoverage : ∀ i < stop, deleted i → externalAsk i → ¬ released i → input i)
+    -- ReaderGrantClosure2752 (astra-w16).
     (grantLocality : ∀ i < stop, ¬ released i)
     (clear : ∀ i < stop, ¬ input i)
     (init : run w 0 = run z 0)
@@ -36,7 +39,10 @@ theorem throughLaunch (w z : Z) (stop : ℕ) (run : Z → ℕ → A)
 may affect the tape but coupling only compares against the new destination. -/
 theorem untilMid (i : ℕ) (agree sign fresh input mid : ℕ → Prop)
     (init : agree 0)
+    -- Recovery from the destination restriction (astra-w23).
     (localRecordRecovery : ∀ u < i, agree u → fresh u → input u → mid u)
+    -- R9a writer (astra-w18), exclusion (astra-w17), Offered Fields (astra-w21),
+    -- producer searches (worker 12), selected witness and cap bridge (astra-w16).
     (writer : ∀ u < i, agree u → sign u → agree (u+1))
     (coupled : ∀ u < i, agree u → fresh u → ¬ input u → agree (u+1))
     (other : ∀ u < i, agree u → ¬ sign u → ¬ fresh u → agree (u+1)) :

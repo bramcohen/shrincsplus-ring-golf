@@ -22,10 +22,12 @@ theorem hI (π : ∀ p, Ω × R × S → T p) (issue : P → Ω × R × S → Pr
     (bad : Ω × R × S → Prop) (I : Ω → R → S → Prop)
     (v : ∀ p, Ω × R × S → V p) (rep : ∀ p, T p → V p → Prop)
     (mult : ∀ p, T p → ℕ)
+    -- Destination marginal (astra-w20).
     (PM : ∀ p t (g : V p → ℚ),
       (∑ z ∈ univ.filter (fun z => π p z = t), g (v p z)) =
         (mult p t : ℚ) * ∑ x, g x)
     (cover : ∀ z : Ω × R × S, I z.1 z.2.1 z.2.2 → ∃ p, issue p z)
+    -- R3o (astra-w19), owner model (astra-w17).
     (activity : ∀ p z, issue p z → rep p (π p z) (v p z))
     (rare : (∑ z, ind (bad z)) ≤ (Fintype.card (Ω × R × S) : ℚ) / 2^1500)
     (goodMap : ∀ p z, ¬ bad z →

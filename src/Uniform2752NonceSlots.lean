@@ -28,7 +28,7 @@ theorem charge (star sign mid : Fin N → Prop) (decode : Fin N → Option P)
     have l := x.1.val.isLt
     have r := x.2.isLt
     let j : Fin N := ⟨x.1.val.val - 3115008 + x.2.val, by omega⟩
-    exact ⟨j, x.1.property.2.2 j (by simp [j]) (by dsimp [j]; omega)⟩
+    exact ⟨j, x.1.property.2.2 j (by dsimp [j]; omega) (by dsimp [j]; omega)⟩
   have sep (a b : B) (x y : Fin 3115008)
       (e : slot (a,x) = slot (b,y)) : b.val.val ≤ a.val.val := by
     have eq := congrArg (fun z : {i // star i} => z.val.val) e
@@ -58,7 +58,8 @@ theorem charge (star sign mid : Fin N → Prop) (decode : Fin N → Option P)
     have hp := spec p
     have hq := spec q
     rw [e] at hp
-    cases place q at hp hq with
+    generalize hx : place q = t at hp hq
+    cases t with
     | inl u => exact Option.some.inj (hp.symm.trans hq)
     | inr b => exact unique p q (hp.1.trans hq.1.symm) (Fin.ext (hp.2.trans hq.2.symm))
   exact slot_count (M := {i // mid i}) (R := B) ⟨place,pinj⟩ ⟨slot,inj⟩

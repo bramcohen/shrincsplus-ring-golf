@@ -277,3 +277,6 @@ The predicates are indexed by execution step on the two paths.
 
 [NonceSlots.charge](../../src/Uniform2752NonceSlots.lean) builds the
 two embeddings into middle hits and padding using the 15-call ordinal.
+
+[NonceTransfer](../../src/Uniform2752NonceTransfer.lean) records the
+owners on the named local hypotheses and proves onBound and offBound.
