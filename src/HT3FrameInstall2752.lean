@@ -66,7 +66,25 @@ private theorem common_mem (base : s.getReg .x4 = addr j) (ix : s.getReg .x8 = w
 
 /-- At index 412 the initializer switches from joins to leaves. -/
 private theorem zero : ∀ i : Fin 824, w (modulus i.val) = 0 ↔ 412 ≤ i.val := by
-  decide +kernel
+  -- HT3FrameAddresses2752.md
+  intro i
+  unfold modulus
+  split
+  · rename_i h
+    rw [iff_false_intro (Nat.not_le_of_gt h),iff_false]
+    unfold Uniform2752.Top.row
+    have step (q : Prop) [Decidable q] (v r : Uniform2752.Top.Row)
+        (head : w v.modulus ≠ 0) (tail : w r.modulus ≠ 0) :
+        w (if q then v else r).modulus ≠ 0 := by
+      split
+      · exact head
+      · exact tail
+    iterate 10 (apply step; decide)
+    decide
+  · rename_i h
+    exact iff_of_true rfl (Nat.le_of_not_gt h)
+
+#print axioms zero
 
 theorem install_steps (hp : s.pc = pc 72) (hj : j < 824) (base : s.getReg .x4 = addr j)
     (m : s.getReg .x17 = w (modulus j)) :

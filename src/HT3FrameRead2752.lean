@@ -56,7 +56,40 @@ private theorem pointers : ∀ i : Fin 824,
     ((w j >>> (1 : Nat)) <<< (6 : Nat)) + 0x92000 = addr (j/2) ∧
     (w j <<< (7 : Nat)) + 0x92000 = addr (2*j) ∧
     (412 ≤ j → 72 * leaf j (origin j) + 0x80000 = w (0x80000 + 72*leafNo j)) := by
-  decide +kernel
+  -- HT3FrameAddresses2752.md
+  intro i
+  let j := i.val
+  have hi : j < 824 := i.isLt
+  have nat : (w j).toNat = j := by rw [w,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
+  dsimp only
+  change ((w j >>> (1 : Nat)) <<< (6 : Nat)) + 0x92000 = addr (j/2) ∧
+    (w j <<< (7 : Nat)) + 0x92000 = addr (2*j) ∧
+    (412 ≤ j → 72 * leaf j (origin j) + 0x80000 = w (0x80000 + 72*leafNo j))
+  refine ⟨?_,?_,?_⟩
+  · apply BitVec.eq_of_toNat_eq
+    rw [BitVec.toNat_add,BitVec.toNat_shiftLeft,BitVec.toNat_ushiftRight,nat,
+      Nat.shiftRight_eq_div_pow,Nat.shiftLeft_eq,addr,w,BitVec.toNat_ofNat,
+      show (0x92000 : Word).toNat = 0x92000 from rfl]
+    omega
+  · apply BitVec.eq_of_toNat_eq
+    rw [BitVec.toNat_add,BitVec.toNat_shiftLeft,nat,Nat.shiftLeft_eq,addr,w,
+      BitVec.toNat_ofNat,show (0x92000 : Word).toNat = 0x92000 from rfl]
+    omega
+  · intro lo
+    have index : (leaf j (origin j)).toNat = leafNo j := by
+      unfold leaf leafNo
+      split
+      · rw [BitVec.toNat_add,nat,show (-100#64).toNat = 2^64 - 100 from rfl]
+        omega
+      · have log : j.log2 = 9 := (Nat.log2_eq_iff (by omega)).2 (by constructor <;> omega)
+        rw [BitVec.toNat_sub,nat,origin,log,show (w (2^9)).toNat = 512 from rfl]
+        omega
+    apply BitVec.eq_of_toNat_eq
+    rw [BitVec.toNat_add,BitVec.toNat_mul,index,w,BitVec.toNat_ofNat,
+      show (72 : Word).toNat = 72 from rfl,show (0x80000 : Word).toNat = 0x80000 from rfl,
+      Nat.mod_add_mod,Nat.add_comm]
+
+#print axioms pointers
 
 structure Fields (j : Nat) (t : MachineState) : Prop where
   start : t.getWord32 (addr j + 0) = (lists j).truncate 32
