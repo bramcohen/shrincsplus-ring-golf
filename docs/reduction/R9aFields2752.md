@@ -110,3 +110,6 @@ nonce, winning marks, roots and siblings from its allowed observations.
 The theorem does not establish measurability or grant availability by
 letting the panel inspect private machine state. Nor does it provide
 Arrived, the plan, or failed-index exclusions in Prepared.
+
+ReaderFieldsRender2752 gives the five cursor equations and numeric
+range transfer. The path argument is the common Opp vector.
