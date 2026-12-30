@@ -279,3 +279,10 @@ finish in k−45 ≤ 9 further steps, within the 84845 slack, and
 Prefix.finish would give pc 0x8ce8 at the same limit, a contradiction.
 Thus there is no earlier retry of any of the three forms. The hit
 witness is still the pre-writer return, independent of the later pc.
+
+ReaderOwnerPrepared2752 specializes the probability result to the
+owner kit and proves FirstOne. Isolated.row stores the normalized
+table extended to Hash. Isolated.facts accepts the Prepared premise
+at the installed normalized hash, with the answer function already
+rewritten by draw_read. It does not require reachability or a writer
+success premise.
