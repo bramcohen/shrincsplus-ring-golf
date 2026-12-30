@@ -56,10 +56,10 @@ theorem startSeek (f : Front x d w target y z a b) (rows : OrdinaryRows x a) :
     .root,initialResting l r _⟩
 
 def Progress (x : Paid) (h : Height) (a b : MachineState) :=
-  ∀ {s t B}, Smaller x h a b B → Held a b s t → Boundary x h s t B → Within x s t B
+  ∀ {s t B}, Smaller x h a b B → Held a b s t → Boundary x h s t B → Within x a b s t B
 
 theorem Progress.run (p : Progress x h a b) (B : ℕ) :
-    ∀ {s t}, Held a b s t → Boundary x h s t B → Within x s t B := by
+    ∀ {s t}, Held a b s t → Boundary x h s t B → Within x a b s t B := by
   induction B using Nat.strong_induction_on with
   | h B ih =>
     intro s t held state
@@ -67,7 +67,7 @@ theorem Progress.run (p : Progress x h a b) (B : ℕ) :
 
 theorem initialBudget (f : Front x d w target y z a b) (rows : OrdinaryRows x a)
     (p : Progress x (height x.p) a b) :
-    pairBudget x.h x.p a b 666311421 (CYCLE_LIMIT - 33688580) := by
+    pairBudgetFor (SuccessAt x a b) x.h x.p a b 666311421 (CYCLE_LIMIT - 33688580) := by
   have path := p.run _ f.held (.seek (startSeek f rows))
   have limit := Reserve.initialRank f.pair.first f.vacant.1 (beginAt a)
   unfold Within at path

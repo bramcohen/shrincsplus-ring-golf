@@ -44,7 +44,7 @@ theorem MatchCut.indexedReturn (cut : MatchCut x A c L s t j n k r)
     (child : j = 2 ∨ j = 3) (f : Front x d w target y z a b)
     (launch : Launch x d w) (init : nextBank .ht0 x.v) (eq : h = height x.p)
     (held : Held a b s t) (ih : Smaller x h a b B) (less : rank A c L s j - 40 < B) :
-    Within x s t (rank A c L s j - 40) := by
+    Within x a b s t (rank A c L s j - 40) := by
   have old := cut.both
   have floor := Reserve.floor A c L s j
   obtain ⟨b₁,b₂,left,right⟩ := cut.rows

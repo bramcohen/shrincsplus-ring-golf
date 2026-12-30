@@ -67,7 +67,7 @@ theorem Seeking.descend (atNode : Seeking x A c L s t j) (hi : j < h.count)
     (room : j = 1 ∨ endAt s j < limitAt s j)
     (l : Waiting s c j n) (r : Waiting t c j n)
     (ih : Smaller x h a b (rank A c L s j)) (held : Held a b s t) :
-    Within x s t (rank A c L s j) := by
+    Within x a b s t (rank A c L s j) := by
   have lo := atNode.lo
   have w := atNode.both
   obtain ⟨one,two⟩ := w.openAt lo atNode.hi room

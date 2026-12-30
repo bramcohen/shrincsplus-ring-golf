@@ -6,24 +6,24 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
 open Stores.OwnerOffer (Tree query count)
 open Stores.OwnerOffer.Callback (Done Resume)
-open SignerLog.Scan.TargetStages.Retry.A5 (pairBudget OfferAt)
+open SignerLog.Scan.TargetStages.Retry.A5 (pairBudgetFor OfferAt)
 open SignerLog.Scan.TargetStages.Issue.Opening (Typed)
 open Uniform2752.Digest (Place)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 
-theorem OfferAgreement.step {l : Tree} {s u : MachineState} {h : Hash} {p : Place} {L R : ℕ}
+theorem OfferAgreement.step {P : MachineState → Prop} {l : Tree} {s u : MachineState} {h : Hash} {p : Place} {L R : ℕ}
     (agree : OfferAgreement s u) (left : Ready l s) (right : Ready l u)
     (loc : OfferAt p s) (otherLoc : OfferAt p u) (small : pad s < 14)
     (ml : 84845 ≤ L) (mr : 84845 ≤ R)
     (select : ∀ t v, Done l s t (h (query s)) → Done l u v (h (query u)) →
-      t.getReg .x10 = 1 → v.getReg .x10 = 1 → Typed t ∧ Typed v)
+      t.getReg .x10 = 1 → v.getReg .x10 = 1 → P t ∧ Typed v)
     (again : ∀ t v, Done l s t (h (query s)) → Done l u v (h (query u)) →
       Resume l s t → Resume l u v → slots t + 1 = slots s → pad t < 14 →
       count v = count t → v.getMem 0x18f8 = t.getMem 0x18f8 →
-      pairBudget h p t v (L + credit t) (R + credit v)) :
-    pairBudget h p s u (L + credit s) (R + credit u) := by
+      pairBudgetFor P h p t v (L + credit t) (R + credit v)) :
+    pairBudgetFor P h p s u (L + credit s) (R + credit u) := by
   have small' : pad u < 14 := by unfold pad; rw [agree.pad]; exact small
   have ls := left.reserve small
   have rs := right.reserve small'

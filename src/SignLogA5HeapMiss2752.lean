@@ -30,8 +30,8 @@ theorem MissSite.dry (f : MissSite l s) (h : Hash) :
   have pre := Issue.OwnerExit.stopped h steps (by rw [pc]; cases l <;> decide)
   exact ⟨u,drySteps pre steps,⟨pc,zero⟩,sp.trans f.stack,mem⟩
 
-theorem heapMiss (h : Hash) (p : Place) (left : MissSite l s) (right : MissSite l t)
-    (ml : 7 ≤ L) (mr : 7 ≤ R) : pairBudget h p s t L R := by
+theorem heapMiss {P : MachineState → Prop} (h : Hash) (p : Place) (left : MissSite l s) (right : MissSite l t)
+    (ml : 7 ≤ L) (mr : 7 ≤ R) : pairBudgetFor P h p s t L R := by
   obtain ⟨u,dry,back,sp,mem⟩ := left.dry h
   obtain ⟨v,path,other,_,_⟩ := right.dry h
   have f : HeapOnly s u := fun q _ => congrFun mem q

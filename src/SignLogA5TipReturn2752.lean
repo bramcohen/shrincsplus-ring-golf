@@ -65,7 +65,7 @@ theorem tipReturn (f : Front x d w target y z a b) (held : Held a b s t)
 theorem Seeking.tip (a' : Seeking x A c L s t j)
     (leaf : h.count ≤ j) (room : endAt s j < limitAt s j)
     (f : Front x d w target y z a b) (held : Held a b s t)
-    (ih : Smaller x h a b (rank A c L s j)) : Within x s t (rank A c L s j) := by
+    (ih : Smaller x h a b (rank A c L s j)) : Within x a b s t (rank A c L s j) := by
   have old := a'.both
   have free := old.room a'.lo a'.hi room
   obtain ⟨i,run,pc,ptr,one⟩ := tipTest old.left a'.pc a'.ptr leaf a'.hi room

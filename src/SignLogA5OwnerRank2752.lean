@@ -13,8 +13,8 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
 
-theorem pairBudget.weaken {h : Hash} {p : Place} {s t : MachineState} {L R M N : ℕ}
-    (f : pairBudget h p s t L R) (l : L ≤ M) (r : R ≤ N) : pairBudget h p s t M N := by
+theorem pairBudgetFor.weaken {P : MachineState → Prop} {h : Hash} {p : Place} {s t : MachineState} {L R M N : ℕ}
+    (f : pairBudgetFor P h p s t L R) (l : L ≤ M) (r : R ≤ N) : pairBudgetFor P h p s t M N := by
   obtain ⟨u,v,i,j,left,right,alt⟩ := f
   refine ⟨u,v,i,j,left,right,?_⟩
   rcases alt with ⟨x,y,a,b⟩ | ⟨k,m,x,y,sp,fr,cf,kept,a,b⟩
@@ -56,7 +56,8 @@ theorem Front.ownerInduction (f : Front x d w y u z a b) (launch : Launch x d w)
       have tail := ih (m + slots i) (by omega) i j m rfl (walk.held held) next
       exact (walk.prepend tail).weaken (by omega) (by omega)
     | offer roots l r more room select again =>
-      apply f.offerPair launch init held roots l r more room room select
+      apply f.offerPair launch init held roots l r more room room
+        (fun i j di dj hi hj => ⟨select i j di dj hi hj,id⟩)
       intro i j left right go go' keep pc pos dec
       exact ih (n + slots i) (by omega) i j n rfl keep
         (again i j left right go go' keep pc pos dec)
@@ -77,7 +78,7 @@ theorem Front.ownerBudget {n : ℕ} (f : Front x d w y u z a b) (launch : Launch
   have large : 666311421 ≤ CYCLE_LIMIT - 33688580 := by decide
   exact path.weaken (by omega) (by omega)
 
-#print axioms pairBudget.weaken
+#print axioms pairBudgetFor.weaken
 #print axioms Front.ownerInduction
 #print axioms ownerAllowance_exact
 #print axioms Front.ownerBudget

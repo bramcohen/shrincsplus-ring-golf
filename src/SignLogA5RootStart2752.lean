@@ -57,8 +57,8 @@ theorem IndexedPair.bucket {a b' e w y z : MachineState} {target B : ℕ}
     (empty : ∀ {i o}, Held a b' i o → Sound A (bump c j 1) L i o → Context h x.p i o →
       Directory A (bump c j 1) i o → Origins x h A (bump c j 1) L i →
       RootExit x h A (bump c j 1) i o → Update s i 1 0 →
-      pairBudget x.h x.p i o (B+40*slots i+credit i) (B+40*slots i+credit o)) :
-    pairBudget x.h x.p s t (B+33+40*slots s+credit s) (B+33+40*slots s+credit t) := by
+      pairBudgetFor (SuccessAt x a b') x.h x.p i o (B+40*slots i+credit i) (B+40*slots i+credit o)) :
+    pairBudgetFor (SuccessAt x a b') x.h x.p s t (B+33+40*slots s+credit s) (B+33+40*slots s+credit t) := by
   have l := pair.left.root src sup.draw sup.step sup.zero left
   have r := pair.right.root src sup.draw sup.other sup.zero' right
   obtain ⟨u,v,walk,enter,off,cut⟩ := rootPair eq sup.draw l r pair.sound pair.context pair.heads

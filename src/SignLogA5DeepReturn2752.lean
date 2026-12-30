@@ -47,7 +47,7 @@ theorem Both.fresh (w : Both x A c L s t) (deep : 1 < j)
 
 theorem MatchCut.deepReturn (cut : MatchCut x A c L s t j n k r) (deep : 4 ≤ j)
     (held : Held a b s t) (ih : Smaller x h a b B) (less : rank A c L s j - 40 < B) :
-    Within x s t (rank A c L s j - 40) := by
+    Within x a b s t (rank A c L s j - 40) := by
   have w := cut.both
   obtain ⟨b₁,b₂,l,z⟩ := cut.rows
   obtain ⟨u,v,walk,ok,left,right,write,twins,desc⟩ :=

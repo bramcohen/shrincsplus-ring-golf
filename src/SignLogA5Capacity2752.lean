@@ -63,14 +63,14 @@ theorem fullMiss (eq : h = height x.p) (active : Active h s c) (ctrl : Control x
     change h.miss = x.caller.pc 55
     rw [eq]; exact x.missPC,after.ctrl,after.link,(keep.regs _ (by decide)).trans active.base⟩
 
-theorem Seeking.full (a : Seeking x A c L s t j) (eq : h = height x.p)
-    (lo : 1 < j) (done : limitAt s j ≤ endAt s j) : Within x s t (rank A c L s j) := by
-  have b := a.both
+theorem Seeking.full (node : Seeking x A c L s t j) (eq : h = height x.p)
+    (lo : 1 < j) (done : limitAt s j ≤ endAt s j) : Within x a b s t (rank A c L s j) := by
+  have b := node.both
   have other : limitAt t j ≤ endAt t j := by
-    rw [b.ctx.desc.limits j a.lo a.hi,b.ok.book.frames.finish a.lo a.hi]
+    rw [b.ctx.desc.limits j node.lo node.hi,b.ok.book.frames.finish node.lo node.hi]
     exact done
-  obtain ⟨u,l,f,one⟩ := fullMiss eq b.left b.ctrl a.pc a.ptr lo a.hi done
-  obtain ⟨v,r,g,two⟩ := fullMiss eq b.right b.ctrl' a.pc' a.ptr' lo a.hi other
+  obtain ⟨u,l,f,one⟩ := fullMiss eq b.left b.ctrl node.pc node.ptr lo node.hi done
+  obtain ⟨v,r,g,two⟩ := fullMiss eq b.right b.ctrl' node.pc' node.ptr' lo node.hi other
   have walk := staticWalk x l r f g
     (by rw [one.pc]; generalize x.caller = tree; cases tree <;> decide) (two.pc.trans one.pc.symm)
   have := Reserve.floor A c L s j

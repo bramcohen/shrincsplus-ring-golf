@@ -69,17 +69,18 @@ theorem Context.empty {i j : MachineState} (d : Context h x.p s t)
     (scan.out.right.regs .x4 (by unfold scratch; decide)).trans st.right.caller.scan.root
   exact (d.off f g).off (advanced node moved.left).1 (advanced node' moved.right).1
 
-theorem bucketContext {a b e w y z : MachineState} {target B : ℕ}
+theorem bucketContext {P : MachineState → Prop} {a b e w y z : MachineState} {target B : ℕ}
     (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
     (st : BucketState h c l r ys q) (live : Evidence A c L l r ys)
     (ctx : Context h x.p l r)
+    (post : OnHit P x h c q a b l r ys)
     (empty : ∀ {s t u v i j}, Reach x h c q l r ys s t [] →
       BucketState h c s t [] q → RootScan x.h x.p h c s t u v [] q →
       Moved h c u v i j → Held a b i j → Sound A c L i j → Context h x.p i j →
-      pairBudget x.h x.p i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
-    pairBudget x.h x.p l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
-  apply bucketReads f launch init eq room held st live
+      pairBudgetFor P x.h x.p i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
+    pairBudgetFor P x.h x.p l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
+  apply bucketReads f launch init eq room held st live post
   intro s t u v i j path now scan moved keep sound
   exact empty path now scan moved keep sound ((ctx.reach path).empty now scan moved)
 

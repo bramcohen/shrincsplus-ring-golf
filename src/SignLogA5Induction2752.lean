@@ -33,7 +33,7 @@ variable {d w y z : MachineState} {target : ℕ}
 theorem Seeking.run (atNode : Seeking x A c L s t j) (f : Front x d w target y z a b)
     (launch : Launch x d w) (init : nextBank .ht0 x.v) (eq : h = height x.p)
     (held : Held a b s t) (ih : Smaller x h a b (rank A c L s j)) :
-    Within x s t (rank A c L s j) := by
+    Within x a b s t (rank A c L s j) := by
   have lo := atNode.lo
   have size : 3 < h.count := by cases h <;> decide
   by_cases room : j = 1 ∨ endAt s j < limitAt s j
@@ -52,11 +52,21 @@ theorem progress (f : Front x d w target y z a b) (launch : Launch x d w)
   | seek node => exact node.run f launch init eq held ih
   | fresh row => exact row.run held ih (handleMatch f launch init eq ih)
 
-theorem pairedSeeks (f : Front x d w target y z a b) (rows : OrdinaryRows x a) (launch : Launch x d w)
+theorem pairedSeeksHit (f : Front x d w target y z a b) (rows : OrdinaryRows x a) (launch : Launch x d w)
     (init : nextBank .ht0 x.v) :
-    pairBudget x.h x.p a b 666311421 (CYCLE_LIMIT - 33688580) :=
+    pairBudgetFor (SuccessAt x a b) x.h x.p a b 666311421 (CYCLE_LIMIT - 33688580) :=
   initialBudget f rows (progress f launch init rfl)
 
+theorem pairedSeeks (f : Front x d w target y z a b) (rows : OrdinaryRows x a) (launch : Launch x d w)
+    (init : nextBank .ht0 x.v) :
+    pairBudget x.h x.p a b 666311421 (CYCLE_LIMIT - 33688580) := by
+  obtain ⟨s,t,i,j,left,right,alt⟩ := pairedSeeksHit f rows launch init
+  refine ⟨s,t,i,j,left,right,?_⟩
+  rcases alt with ⟨good,other,cost,room⟩ | miss
+  · exact .inl ⟨good.1,other,cost,room⟩
+  · exact .inr miss
+
+#print axioms pairedSeeksHit
 #print axioms Seeking.run
 #print axioms progress
 #print axioms pairedSeeks

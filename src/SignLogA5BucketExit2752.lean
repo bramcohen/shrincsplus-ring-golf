@@ -1,3 +1,4 @@
+import SignLogRetainedOffer2752
 import SignLogA5RootExit2752
 import SignLogRetainedBucket2752
 
@@ -31,6 +32,33 @@ variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {l r : MachineState} {x : Pai
   {xs ys : List Word} {q : Word}
 
 
+open Stores.OwnerOffer (query)
+open Stores.OwnerOffer.Callback (Done)
+open TopSeek (side)
+
+def Hit (x : Paid) (a b i : MachineState) : Prop :=
+  ∃ (h : Height) (A c : ℕ → ℕ) (L : Finset (Slot h)) (s t : MachineState),
+    h = height x.p ∧ OwnerView x A c L s ∧ Held a b s t ∧ Roots h c s t ∧
+    OfferReads x s ∧ Done x.caller s i (x.h (query s)) ∧ i.getReg .x10 = 1
+
+def SuccessAt (x : Paid) (a b i : MachineState) : Prop :=
+  Issue.Opening.Typed i ∧ Hit x a b i
+
+theorem Origins.onHit {a b : MachineState} (origins : Origins x h A c L l)
+    (live : Evidence A c L l r ys) (eq : h = height x.p) :
+    OnHit (SuccessAt x a b) x h c q a b l r ys := by
+  intro s t u v i p xs path now scan keep done hit reads typed
+  have pass := now.right.row.paid.trans now.left.row.paid.symm
+  have bit := now.right.bit.trans ((congrArg side now.step).trans now.left.bit.symm)
+  obtain ⟨_,roots,_,_⟩ := scan.offer now.left.caller now.right.caller now.drawn pass bit
+    now.source now.twins
+  have tree : rootTree h = x.caller := by rw [eq,x.rootTree_eq]
+  unfold answered at done
+  rw [tree] at done
+  exact ⟨typed,h,A,c,L,_,_,eq,origins.view live path now scan,keep,roots,reads,done,hit⟩
+
+#print axioms Origins.onHit
+
 theorem bucketExit {a b e w y z : MachineState} {target B : ℕ}
     (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
@@ -40,9 +68,9 @@ theorem bucketExit {a b e w y z : MachineState} {target B : ℕ}
     (small : n+1 < 2^21) (draw : Drawn c 1 n)
     (empty : ∀ {i j}, Held a b i j → Sound A c L i j → Context h x.p i j →
       Directory A c i j → Origins x h A c L i → RootExit x h A c i j → Update l i 1 0 →
-      pairBudget x.h x.p i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
-    pairBudget x.h x.p l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
-  apply bucketDirectory f launch init eq room held st live ctx dir
+      pairBudgetFor (SuccessAt x a b) x.h x.p i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
+    pairBudgetFor (SuccessAt x a b) x.h x.p l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
+  apply bucketDirectory f launch init eq room held st live ctx dir (origins.onHit live eq)
   intro s t u v i j path now scan moved keep sound next tables
   exact empty keep sound next tables
     ((origins.reach live path).advance (live.reach path).book.left now scan moved)

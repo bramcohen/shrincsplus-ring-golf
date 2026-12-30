@@ -33,13 +33,13 @@ variable {result : Option ℕ} {r : ℕ} {l o : MachineState}
 def HandleMatch (x : Paid) (h : Height) (a b : MachineState) (B : ℕ) :=
   ∀ {A c : ℕ → ℕ} {L : Finset (Slot h)} {u v j n k r},
     Held a b u v → MatchCut x A c L u v j n k r →
-    rank A c L u j - 40 < B → Within x u v (rank A c L u j - 40)
+    rank A c L u j - 40 < B → Within x a b u v (rank A c L u j - 40)
 
 theorem Scanning.run (cut : Scanning x A c L s t j n k B)
     (held : Held a b s t) (ih : Smaller x h a b B) (matchStep : HandleMatch x h a b B)
     (walk : OwnerWalk x.h x.p s t u v (M+Deep.price n k result)) (cost : M ≤ 28)
     (l : Deep.Outcome h s u j n k result) (r : Deep.Outcome h t v j n k result) :
-    Within x s t B := by
+    Within x a b s t B := by
   have lo := cut.deep
   have hi := cut.hi
   have := width h
@@ -72,7 +72,7 @@ theorem Scanning.run (cut : Scanning x A c L s t j n k B)
 theorem NewRow.run (a' : NewRow x A c L s t j n) (held : Held a b s t)
     (ih : Smaller x h a b (rank A c L s j + suffix n 0))
     (hit : HandleMatch x h a b (rank A c L s j + suffix n 0)) :
-    Within x s t (rank A c L s j + suffix n 0) := by
+    Within x a b s t (rank A c L s j + suffix n 0) := by
   obtain ⟨u,v,res,go,_,_,l,r⟩ := a'.both.ok.book.fresh x.h x.p a'.deep a'.hi a'.draw a'.left a'.right
   have cut : Scanning x A c L s t j n 0 (rank A c L s j + suffix n 0) :=
     ⟨a'.both,a'.deep,a'.hi,a'.room,a'.draw,a'.spine,a'.rest,a'.left.row,a'.right.row,
@@ -83,7 +83,7 @@ theorem Seeking.paused (a' : Seeking x A c L s t j) (hi : j < h.count)
     (room : j = 1 ∨ endAt s j < limitAt s j) (deep : 1 < j) (draw : Drawn c j n)
     (seen : k ≤ Lazy.count n) (l : Paused A s j n k) (r : Paused A t j n k)
     (held : Held a b s t) (ih : Smaller x h a b (rank A c L s j))
-    (hit : HandleMatch x h a b (rank A c L s j)) : Within x s t (rank A c L s j) := by
+    (hit : HandleMatch x h a b (rank A c L s j)) : Within x a b s t (rank A c L s j) := by
   have f := a'.both
   obtain ⟨one,two⟩ := f.openAt a'.lo a'.hi room
   obtain ⟨row,ptr⟩ := l.restore f.ok.book.left f.left a'.lo hi draw seen

@@ -13,18 +13,20 @@ set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
 
-def pairBudget (h : Hash) (p : Place) (s t : MachineState) (L R : ℕ) : Prop :=
+def pairBudgetFor (P : MachineState → Prop) (h : Hash) (p : Place) (s t : MachineState) (L R : ℕ) : Prop :=
   ∃ u w i j, Prefix image h ownerStop s u i ∧ good h ownerStop (.leaf p) t w j ∧
-    ((Typed u ∧ Typed w ∧ i+84845 ≤ L ∧ j+84845 ≤ R) ∨
+    ((P u ∧ Typed w ∧ i+84845 ≤ L ∧ j+84845 ≤ R) ∨
       ∃ k l, RetryCut u .owner k ∧ RetryCut w .owner l ∧
         u.getReg .x2 = 0x18d0 ∧ LowerFrame s u ∧ countFrame s u ∧ Kept s u ∧
         i+(k-45) ≤ L ∧ j+(l-45) ≤ R)
 
-theorem pairBudget.prepend {h : Hash} {p : Place} {s t a b : MachineState}
-    {i j L R M N : ℕ} (tail : pairBudget h p a b L R)
+abbrev pairBudget := pairBudgetFor Typed
+
+theorem pairBudgetFor.prepend {P : MachineState → Prop} {h : Hash} {p : Place} {s t a b : MachineState}
+    {i j L R M N : ℕ} (tail : pairBudgetFor P h p a b L R)
     (left : Prefix image h ownerStop s a i) (fr : LowerFrame s a) (cf : countFrame s a) (kept : Kept s a)
     (right : good h ownerStop (.leaf p) t b j) (ml : i+L ≤ M) (nr : j+R ≤ N) :
-    pairBudget h p s t M N := by
+    pairBudgetFor P h p s t M N := by
   obtain ⟨u,w,m,n,pl,pr,alt⟩ := tail
   refine ⟨u,w,i+m,j+n,left.trans pl,goodTrans h ownerStop (.leaf p) _ _ _ _ _ right pr,?_⟩
   rcases alt with ⟨a,b,c,d⟩ | ⟨k,l,ck,cl,sp,f,g,kp,c,d⟩
@@ -49,6 +51,6 @@ theorem ownerBodyFromSeeks {x : Paid} {d w u s a b : MachineState} {y : ℕ}
   exact ownerBodyFromPair (v := x.v) (r := x.r) (a := x.a) (p := x.p) (y := y)
     front.pre front.frame front.table front.topBank pair
 
-#print axioms pairBudget.prepend
+#print axioms pairBudgetFor.prepend
 #print axioms ownerBodyFromSeeks
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
