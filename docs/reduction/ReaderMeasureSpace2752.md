@@ -699,3 +699,6 @@ to executed instruction traces is a separate machine obligation.
 
 ReaderMeasureLayers2752 specializes stability to allTrees and
 restricts the address involution to D for Bank.book ⊆ D.
+
+ReaderMeasureFinite2752.finite_value and source_value identify
+the pointwise map in both directions for Physical.finiteSchedule.
