@@ -1365,3 +1365,5 @@ no side condition. Compare kernel timings on the full triangle to 28
 before selecting that replacement.
 
 [SourceAdaptiveMove2752](../../src/SourceAdaptiveMove2752.lean) applies adaptive grouping to direct starts, transitions and both mixes. A standalone full triangle through n=28 reduced in 22.6 ms with factorial quotients versus 32.3 ms by Pascal recursion, both without axioms.
+
+[SourceQuick2752](../../src/SourceQuick2752.lean) combines adaptive grouping for direct and Walk evaluations in quickCertificate. The implication quick_sound still requires Boolean reduction.
