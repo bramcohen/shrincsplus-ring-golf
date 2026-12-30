@@ -39,12 +39,13 @@ def descriptors(path, cover):
     print('  .inr ([],[])')
 
 
-def emit(q, e, j, triple, groups):
+def emit(q, e, j, triple, groups, quick):
     cover = list(F.P.P.F.coverage(q)[:36])
     direct = [(v.numerator, v.denominator) for v in F.P.P.allowances(triple)]
     ref = F.P.rates(16, q, e, j, triple, cover_price=F.price)
     slots = [list(map(tuple, row)) for row in ref.slots]
-    print("""import Uniform2752InteriorBandRatesF
+    mod, fn = ("RatesN", "ratesN") if quick else ("RatesRuntime", "ratesF")
+    print(f"""import Uniform2752InteriorBand{mod}
 import Uniform2752InteriorBandTariffCheck
 
 namespace ForwardTiming
@@ -67,7 +68,7 @@ set_option profiler true
 set_option profiler.threshold 1
 theorem warm : (1:Nat) + 2 = 3 := by decide +kernel
 theorem measured :
-    agrees (ratesF {{}} Uniform2752InteriorBandTariffCheck.PK arg lookup) = true := by decide +kernel
+    agrees ({fn} {{}} Uniform2752InteriorBandTariffCheck.PK arg lookup) = true := by decide +kernel
 #print axioms measured
 end ForwardTiming""")
 
@@ -79,6 +80,7 @@ if __name__ == '__main__':
     p.add_argument('j', type=int, choices=range(1, 28))
     p.add_argument('triple', type=int, choices=(0, 1))
     p.add_argument('groups', type=Path)
+    p.add_argument('--quick', action='store_true', help='use the shared four-product short evaluator')
     args = p.parse_args()
     assert args.e >= 0
-    emit(args.q, args.e, args.j, bool(args.triple), args.groups)
+    emit(args.q, args.e, args.j, bool(args.triple), args.groups, args.quick)

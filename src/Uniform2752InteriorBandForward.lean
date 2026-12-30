@@ -1,4 +1,4 @@
-import Uniform2752InteriorBandPerF
+import Uniform2752InteriorBandPerRuntime
 
 /-! Compute selection vectors, both table prefixes and charges together.
 See InteriorSlotState2752.md. -/

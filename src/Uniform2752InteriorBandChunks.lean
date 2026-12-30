@@ -51,7 +51,8 @@ theorem fourRun (rs : List (List Nat)) {a b c d : List Nat}
   simp only [okRow,Bool.and_eq_true,Nat.beq_eq] at ha hb hc hd
   have ok : ((a ++ (b ++ (c ++ d))).length ≤ 32 ∧
       (a ++ (b ++ (c ++ d))).all (fun u => decide (u < 2^32)) = true) := by
-    simp [ha,hb,hc,hd]
+    simp only [List.length_append,List.all_append,ha.1,hb.1,hc.1,hd.1,ha.2,hb.2,hc.2,hd.2]
+    exact ⟨Nat.le_refl _,rfl⟩
   rw [List.append_nil,run,if_pos ok,← bestN_eq,bestN,dotN_eq]
   have e : colN = chunk 0 ++ (chunk 1 ++ (chunk 2 ++ chunk 3)) := by decide +kernel
   rw [e,dot_append _ _ _ _ ha.1,dot_append _ _ _ _ hb.1,dot_append _ _ _ _ hc.1]

@@ -35,3 +35,22 @@ imports and placement of existing definitions. The public
 proof module imports both the runtime and its correctness
 lemmas. A test of the pure computation can now use the
 runtime alone.
+
+## Checks
+
+The light RatesN path has 33 local modules above five cached
+imports (Price, Rates, Transport and the two transport checks).
+The guarded one-file test including the first band used 1697584
+KiB, with 4.51 s for the equality. Use InteriorSlotState2752.py
+with --quick for RatesN or without it for RatesRuntime. Neither
+needs the transport proof. The proof-side tests of perF_eq,
+guard44_eq, finishF_eq and ratesF_eq retained standard axioms.
+In a combined scratch the additional imports simplified an
+all test to a quantified proposition in fourRun. That proof
+now uses only the list append equalities and the supplied
+Booleans. The final light test includes this correction.
+
+The change moves definitions out of existing modules. It is
+an alternative import layout for the later build, separate
+from the submitted forward stack. Existing consumers can
+continue importing RatesF to get the full proof.

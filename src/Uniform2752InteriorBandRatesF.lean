@@ -1,3 +1,5 @@
+import Uniform2752InteriorBandRatesRuntime
+import Uniform2752InteriorBandPerF
 import Uniform2752InteriorBandForwardState
 import Uniform2752InteriorBandFinishF
 
@@ -7,10 +9,6 @@ namespace Uniform2752InteriorBandRates
 open Uniform2752InteriorBandTransportCheck Uniform2752InteriorBandTransportCheckG
 open Uniform2752InteriorBandPrice (Tariff price)
 set_option autoImplicit false
-
-def ratesF (K : Consts) (P : Uniform2752InteriorBandPrice.Consts) (I : Inputs) (D : Descriptor) :=
-  let A := forward K P I D
-  finishFT K I A.tables A.state.sel A.state.charges
 
 theorem ratesF_eq (K : Consts) (P : Uniform2752InteriorBandPrice.Consts)
     (I : Inputs) (D : Descriptor) (hn : I.tables false = FN) (hg : I.tables true = FG)

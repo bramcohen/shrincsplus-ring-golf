@@ -1,4 +1,4 @@
-import Uniform2752InteriorBandRatesF
+import Uniform2752InteriorBandRatesRuntime
 import Uniform2752InteriorBandTripleN
 import Uniform2752InteriorBandSixN
 
