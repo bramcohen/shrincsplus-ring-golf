@@ -2325,3 +2325,5 @@ first occurrences yield consecutive indices, indices and counts
 repack exactly, and no high bits remain. Pilot U64B1N2At8 and
 U16B8N1At14, including equality of whole Bucket values in separate
 namespaces. This algorithm does not reorder the public catalogue.
+
+The two pilots repacked all ten stored bucket encodings after checking first occurrence and distinctness. The 1,054-byte shared producer and two modules total 17,681 of 81,403 bytes. Audits check reconstructed bucket equality, and deployment retains all the fastRank and spectrum checks. 238 reports pending including audit copies.
