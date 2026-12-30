@@ -107,7 +107,7 @@ theorem Layout.branch (a : Layout h A c u) (lo : 1 < j) (hi : j < h.count)
 theorem Book.tables (a : Book A c L u v) (lo : 1 < j) (hi : j < h.count)
     (left : u.getReg .x4 = framePtr j) (right : v.getReg .x4 = framePtr j)
     (room : endAt u j < limitAt u j) (limit : limitAt v j = limitAt u j)
-    (desc : v.getMem (framePtr (j/2)+8) = u.getMem (framePtr (j/2)+8)) :
+    (desc : TopSeek.word v (framePtr (j/2)) 12 = TopSeek.word u (framePtr (j/2)) 12) :
     ∃ m, HT3.Matched.Table u (c j) m ∧ HT3.Matched.Table v (c j) m := by
   have other : endAt v j < limitAt v j := by
     rw [limit,a.frames.finish (by omega : 1 ≤ j) (by omega)]
@@ -115,7 +115,8 @@ theorem Book.tables (a : Book A c L u v) (lo : 1 < j) (hi : j < h.count)
   obtain ⟨m,p⟩ := a.left.inv.table lo hi left room
   obtain ⟨_,q⟩ := a.right.inv.table lo hi right other
   have same : TopHash.modulus v = TopHash.modulus u := by
-    rw [TopHash.modulus,TopHash.modulus,a.left.parent lo hi left,a.right.parent lo hi right,desc]
+    rw [TopHash.modulus,TopHash.modulus,a.left.parent lo hi left,a.right.parent lo hi right]
+    exact desc
   exact ⟨m,p,q.space,q.before,q.aligned,q.count,p.fit,same.trans p.modEq⟩
 
 #print axioms matchReady
