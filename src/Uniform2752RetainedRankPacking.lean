@@ -1,3 +1,5 @@
+import Alias29ContactsSigned
+import Uniform2752LargeFirstTariff
 import Uniform2752InteriorBandSieveImagesFast
 import Uniform2752LargeFirstAlphabet
 import Uniform2752LargeFirstSlots
@@ -2656,3 +2658,230 @@ theorem checked13 : segment r13 0 182 = true :=
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank.Packed
+
+/-! RetainedGuardCounts2752. Signed expansion and integer terminal bounds. -/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.UnionLaw.Certified
+open Finset Contacts PhysicalRanks FastPairs
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 16000
+set_option Elab.async false
+
+theorem quiet (t : Column) (m : Contacts.Masks.Mask) (d : Site) :
+    (∑ y : Column, Masks.silent (realize d y) (realize 0 t) m) = (centerAt t m d : ℚ) := by
+  simp only [Masks.silentEq,Masks.ind]
+  exact_mod_cast fourCount t m d
+
+theorem shifts_eq (f : Site → ℚ) :
+    (∑ o : ↥Witness.offsets, f (siteOf o)) = ∑ d ∈ shifts, f d := by
+  have aux := sum_attach Witness.offsets (fun z : ℤ => f ⟨z.toNat % 2049,Nat.mod_lt _ (by decide)⟩)
+  refine aux.trans ?_
+  unfold Witness.offsets shifts
+  rw [sum_insert (by decide), sum_insert (by decide), sum_insert (by decide),
+    sum_insert (by decide), sum_insert (by decide), sum_singleton,
+    sum_insert (by decide), sum_insert (by decide), sum_insert (by decide),
+    sum_insert (by decide), sum_insert (by decide), sum_singleton]
+  change f 512 + (f 513 + (f 1024 + (f 1025 + (f 1536 + f 1537)))) =
+    f 512 + (f 1537 + (f 513 + (f 1536 + (f 1024 + f 1025))))
+  ac_rfl
+
+theorem distant (t : Column) (m : Contacts.Masks.Mask) :
+    (∑ y : Outside, Masks.silent (realize (siteOf y.1) y.2) (realize 0 t) m) =
+    (offAt t m : ℚ) := by
+  rw [Fintype.sum_prod_type]
+  simp_rw [quiet]
+  rw [shifts_eq (fun d => (centerAt t m d : ℚ)),offAt,sumSides,Nat.cast_sum]
+  rfl
+
+theorem choices {X : Type} [Fintype X] (n : ℕ) (f : X → ℚ) :
+    (∑ x, f x)^n = ∑ v : Fin n → X, ∏ i, f (v i) := by
+  simpa using Fintype.prod_sum (fun (_ : Fin n) (x : X) => f x)
+
+theorem count_eq (c h : ℕ) : (guardCounts c h : ℤ) =
+    FastPairs.evaluate (FastPairs.mono c h) 165 := by
+  suffices (guardCounts c h : ℚ) =
+      (FastPairs.evaluate (FastPairs.mono c h) 165 : ℚ) by exact_mod_cast this
+  rw [columns 0,signedCount]
+  push_cast
+  refine sum_congr rfl fun t _ => ?_
+  have ex (u : Fin c → Column) (v : Fin h → Outside) :=
+    Masks.signedExpansion (drawn 0 u v) (realize 0 t)
+  unfold Masks.ind at ex
+  simp_rw [ex]
+  simp only [Fintype.prod_sum_type,drawn,Sum.elim_inl,Sum.elim_inr,zero_add]
+  simp_rw [sum_comm (s := (univ : Finset (Fin h → Outside)))
+    (t := (univ : Finset Contacts.Masks.Mask))]
+  rw [sum_comm]
+  refine sum_congr rfl fun m _ => ?_
+  unfold FastPairs.mono
+  push_cast
+  rw [← quiet,← distant,choices,choices]
+  simp only [sum_mul,mul_sum]
+  rw [sum_comm]
+
+def cached (c h : ℕ) : ℕ :=
+  if c = 0 then (if h = 0 then 0 else if h = 1 then 0 else if h = 2 then 37114784 else if h = 3 then 4209666811824 else if h = 4 then 74020914810300032 else 0) else
+  if c = 1 then (if h = 0 then 2320 else if h = 1 then 141335108 else if h = 2 then 2333184107268 else if h = 3 then 25941706890394892 else if h = 4 then 237525252695988867924 else 0) else
+  if c = 2 then (if h = 0 then 78740632 else if h = 1 then 811814456340 else if h = 2 then 7106407847173684 else if h = 3 then 56495466057472337532 else if h = 4 then 421894532472001667510980 else 0) else
+  if c = 3 then (if h = 0 then 215389451032 else if h = 1 then 1646009310146444 else if h = 2 then 12022966364305697052 else if h = 3 then 84847606515483360614420 else if h = 4 then 583297127203149798181089516 else 0) else
+  if c = 4 then (if h = 0 then 341024534783368 else if h = 1 then 2377281550014175908 else if h = 2 then 16216574613931942739428 else if h = 3 then 108699689589302332915836684 else if h = 4 then 718427624832092208786007726708 else 0) else
+  if c = 5 then (if h = 0 then 450011273489368600 else if h = 1 then 3002322907384366283468 else if h = 2 then 19779610006311811776780828 else if h = 3 then 128959331855023496786835654932 else if h = 4 then 833592143086378842579295039094124 else 0) else
+  if c = 6 then (if h = 0 then 544196622107750743912 else if h = 1 then 3540508933707669442854660 else if h = 2 then 22850271411707971420637822404 else if h = 3 then 146485293729765125830528579925292 else if h = 4 then 933774325266777197678683572715997140 else 0) else
+  if c = 7 then (if h = 0 then 626191398489479041131832 else if h = 1 then 4009828529714300166892095404 else if h = 2 then 25538910929933988732509328881532 else if h = 3 then 161916001362961364380754165435796020 else if h = 4 then 1022546977617479253710394062100461515596 else 0) else
+  if c = 8 then (if h = 0 then 698400424565142426396796168 else if h = 1 then 4424968886293330156119848464548 else if h = 2 then 27930528450259919067241473806297188 else if h = 3 then 175728538786828149638700603399675407244 else if h = 4 then 1102538892724218297020485440013199061552628 else 0) else
+  if c = 9 then (if h = 0 then 762856744689881210030573849560 else if h = 1 then 4797654122230261866599016518998028 else if h = 2 then 30090900851988686904833717519296950108 else if h = 3 then 188285837317389431316424109942175133509332 else if h = 4 then 1175731953314870738664607145690459116275667884 else 0) else
+  if c = 10 then (if h = 0 then 821215111569026505869654083431592 else if h = 1 then 5137141077242650565430603190266752580 else if h = 2 then 32071063702653743360299408565924559217924 else if h = 3 then 199866737874825025191964282578559155396150252 else if h = 4 then 1243641167850861530363685215022595407362494906900 else 0) else
+  if c = 11 then (if h = 0 then 874793755796611865336585634836000632 else if h = 1 then 5450685038249380667585651749919562227564 else if h = 2 then 33910644362115666865966324881496904686782012 else if h = 3 then 210686675464237890109335131355533237266606639220 else if h = 4 then 1307434631494388106566658533865979199240575586897676 else 0) else
+  if c = 12 then (if h = 0 then 924630745386935405721846368513597898568 else if h = 1 then 5743952884267315920640871770601427702274788 else if h = 2 then 35640463232670598226497095518118699369137322148 else if h = 3 then 220912934787024299078911776836138729327270272003404 else if h = 4 then 1368019557080543648308299429252988282416409188366295348 else 0) else
+  0
+
+theorem group0 : ∀ h : Fin 5,
+    FastPairs.evaluate (FastPairs.mono 0 h.val) 165 = (cached 0 h.val : ℤ) := by
+  decide +kernel
+
+theorem group1 : ∀ h : Fin 5,
+    FastPairs.evaluate (FastPairs.mono 1 h.val) 165 = (cached 1 h.val : ℤ) := by
+  decide +kernel
+
+theorem group2 : ∀ h : Fin 5,
+    FastPairs.evaluate (FastPairs.mono 2 h.val) 165 = (cached 2 h.val : ℤ) := by
+  decide +kernel
+
+theorem group3 : ∀ h : Fin 5,
+    FastPairs.evaluate (FastPairs.mono 3 h.val) 165 = (cached 3 h.val : ℤ) := by
+  decide +kernel
+
+theorem group4 : ∀ h : Fin 5,
+    FastPairs.evaluate (FastPairs.mono 4 h.val) 165 = (cached 4 h.val : ℤ) := by
+  decide +kernel
+
+theorem group5 : ∀ h : Fin 5,
+    FastPairs.evaluate (FastPairs.mono 5 h.val) 165 = (cached 5 h.val : ℤ) := by
+  decide +kernel
+
+theorem group6 : ∀ h : Fin 5,
+    FastPairs.evaluate (FastPairs.mono 6 h.val) 165 = (cached 6 h.val : ℤ) := by
+  decide +kernel
+
+theorem group7 : ∀ h : Fin 5,
+    FastPairs.evaluate (FastPairs.mono 7 h.val) 165 = (cached 7 h.val : ℤ) := by
+  decide +kernel
+
+theorem group8 : ∀ h : Fin 5,
+    FastPairs.evaluate (FastPairs.mono 8 h.val) 165 = (cached 8 h.val : ℤ) := by
+  decide +kernel
+
+theorem group9 : ∀ h : Fin 5,
+    FastPairs.evaluate (FastPairs.mono 9 h.val) 165 = (cached 9 h.val : ℤ) := by
+  decide +kernel
+
+theorem group10 : ∀ h : Fin 5,
+    FastPairs.evaluate (FastPairs.mono 10 h.val) 165 = (cached 10 h.val : ℤ) := by
+  decide +kernel
+
+theorem group11 : ∀ h : Fin 5,
+    FastPairs.evaluate (FastPairs.mono 11 h.val) 165 = (cached 11 h.val : ℤ) := by
+  decide +kernel
+
+theorem group12 : ∀ h : Fin 5,
+    FastPairs.evaluate (FastPairs.mono 12 h.val) 165 = (cached 12 h.val : ℤ) := by
+  decide +kernel
+
+theorem cached_eq (c h : ℕ) (hc : c < 13) (hh : h < 5) :
+    guardCounts c h = cached c h := by
+  have e : FastPairs.evaluate (FastPairs.mono c h) 165 = (cached c h : ℤ) := by
+    interval_cases c
+    · exact group0 ⟨h,hh⟩
+    · exact group1 ⟨h,hh⟩
+    · exact group2 ⟨h,hh⟩
+    · exact group3 ⟨h,hh⟩
+    · exact group4 ⟨h,hh⟩
+    · exact group5 ⟨h,hh⟩
+    · exact group6 ⟨h,hh⟩
+    · exact group7 ⟨h,hh⟩
+    · exact group8 ⟨h,hh⟩
+    · exact group9 ⟨h,hh⟩
+    · exact group10 ⟨h,hh⟩
+    · exact group11 ⟨h,hh⟩
+    · exact group12 ⟨h,hh⟩
+  rw [← count_eq] at e
+  exact_mod_cast e
+def den (c : ℕ) := 1020^(c+5) * 24 * 2048^4
+
+def term (c r h : ℕ) :=
+  cached c h * r^h * (1020*2048)^(4-h) * (24 / h.factorial)
+
+def numerator (c r : ℕ) :=
+  min (den c) (term c r 0 + (term c r 1 + (term c r 2 + (term c r 3 + term c r 4))))
+
+theorem den_pos (c : ℕ) : 0 < den c := by unfold den; positivity
+
+theorem term_eq (c r : ℕ) (hc : c < 13) (h : Fin 5) :
+    guardTerm guardCounts c r h.val * den c = (term c r h.val : ℚ) := by
+  unfold guardTerm term den
+  rw [cached_eq c _ hc h.isLt]
+  fin_cases h <;> norm_num [Nat.factorial,pow_add,pow_succ] <;>
+    field_simp <;> ring
+
+theorem numerator_eq (c r : ℕ) (hc : c < 13) :
+    guardPrice guardCounts c r * den c = (numerator c r : ℚ) := by
+  have pos : (0 : ℚ) ≤ den c := by positivity
+  rw [guardPrice,min_mul_of_nonneg _ _ pos,one_mul,sum_mul]
+  simp_rw [term_eq c r hc]
+  simp [numerator,Fin.sum_univ_succ]
+
+def terminal (u c r : ℕ) :=
+  (numerator c r * 2^200 + u * (den c - 1)) / den c
+
+theorem terminal_left (c r : ℕ) (hc : c < 13) :
+    (terminal 0 c r : ℚ) / 2^200 ≤ guardPrice guardCounts c r := by
+  have hd : (0 : ℚ) < den c := by exact_mod_cast den_pos c
+  rw [div_le_iff₀ (by positivity),← mul_le_mul_iff_left₀ hd,mul_right_comm (guardPrice guardCounts c r),numerator_eq c r hc]
+  unfold terminal
+  simp only [zero_mul,add_zero]
+  exact_mod_cast Nat.div_mul_le_self (numerator c r * 2^200) (den c)
+
+theorem terminal_right (c r : ℕ) (hc : c < 13) :
+    guardPrice guardCounts c r ≤ (terminal 1 c r : ℚ) / 2^200 := by
+  have hd : (0 : ℚ) < den c := by exact_mod_cast den_pos c
+  rw [le_div_iff₀ (by positivity),← mul_le_mul_iff_left₀ hd,mul_right_comm (guardPrice guardCounts c r),numerator_eq c r hc]
+  suffices numerator c r * 2^200 ≤ terminal 1 c r * den c by exact_mod_cast this
+  have hd' := den_pos c
+  unfold terminal
+  have bound (x : ℕ) : x ≤ (x + 1 * (den c - 1)) / den c * den c := by
+    have e := Nat.mod_add_div (x + 1 * (den c - 1)) (den c)
+    have l := Nat.mod_lt (x + 1 * (den c - 1)) hd'
+    rw [mul_comm (den c)] at e
+    omega
+  exact bound _
+
+theorem terminal_cap (u c r : ℕ) (hu : u ≤ 1) : terminal u c r ≤ 2^200 := by
+  have hd := den_pos c
+  have hn := Nat.mul_le_mul_right (2^200) (show numerator c r ≤ den c from min_le_left _ _)
+  have h := Nat.mul_le_mul_right (den c - 1) hu
+  rw [terminal,← Nat.lt_succ_iff,Nat.div_lt_iff_lt_mul hd, Nat.succ_mul,mul_comm (2^200)]
+  omega
+
+def tariff (p : ℕ → Fin 4 → ℕ) (cost : ℕ → ℕ) (g : Bool → ℕ) (front : Fin 7 → ℕ) :
+    Tariff where
+  arrive i s := 32 * p (s / 4) i
+  price := cost
+  guard := g
+  front := front
+
+theorem block_eq (p : ℕ → Fin 4 → ℕ) (cost : ℕ → ℕ) (g : Bool → ℕ) (front : Fin 7 → ℕ)
+    (z : Fin 11) (f : Fin 8) :
+    (tariff p cost g front).blockPrice z f = p z.val (Tariff.group f) := by
+  have e (a : Fin 4) : Front.slot z a / 4 = z.val := by unfold Front.slot; omega
+  unfold Tariff.blockPrice
+  simp only [tariff,e]
+  have s (n : ℕ) : (univ : Finset (Fin 4)).sup (fun _ => n) = n :=
+    le_antisymm (Finset.sup_le fun _ _ => le_rfl)
+      (le_sup (s := univ) (f := fun _ : Fin 4 => n) (mem_univ 0))
+  rw [s]
+  omega
+
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.UnionLaw.Certified
