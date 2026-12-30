@@ -4320,6 +4320,7 @@ globs = [
   "ReaderInstalledGrant2752",
   "ReaderInstalledHistory2752",
   "ReaderInstalledHit2752",
+  "ReaderInstalledIndices2752",
   "ReaderInstalledKey2752",
   "ReaderInstalledLanding2752",
   "ReaderInstalledLookup2752",

@@ -1445,3 +1445,6 @@ irreflexive and both pair conditions hold. Strictly below a cap the
 degree is below 35 since all caps fit in Fin 36. The seed test thus
 fails and the unary branch applies. The extra zero in asNodes is
 unreachable by these typed reads.
+
+ReaderInstalledIndices2752 transcribes the index and call-shape
+lemmas. Queue verification pending.
