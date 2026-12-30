@@ -38,7 +38,6 @@ open Uniform2752.Digest (Place)
 open Alias29.U2752.LogHeap.Logical.Traverse (treeNumber stepDirection walkHeader maxDepth_eq)
 variable {before out : MachineState} {l : Layer} {m : ℕ}
 open Alias29.U2752.LogHeap.Logical (Heap Inputs TipAt tipLeaf tipAnswerH tipWordsH tipHeaderH)
-open Attached.Route.LowerCall (Tip)
 open Attached.Route.HeadTrail (nonces)
 open Verifier.Leaf (Packet)
 open ShrincsGolfCandidate.S2795.Wire (mkQuery)
@@ -54,7 +53,7 @@ variable {ys : PairWrite.Ends}
 
 def Retained.common (r : Retained x d w z s i) (l : Layer) (ys : PairWrite.Ends) : Prop :=
   CommonEnds l x.h (seedWords (r.lowerStart l)) ((r.lowerStart l).getReg .x11)
-    (row x.p l / 12) (row x.p l % 12) ys
+    (Attached.Route.row x.p l / 12) (Attached.Route.row x.p l % 12) ys
 
 def Retained.lowerTables (r : Retained x d w z s i) (Y : Fin 4 → PairWrite.Ends) : Prop :=
   ∀ l, r.common l (Y (wireIndex l))

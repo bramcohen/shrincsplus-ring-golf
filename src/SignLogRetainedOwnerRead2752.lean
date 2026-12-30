@@ -12,7 +12,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (bump beginAt endAt limitAt)
 open Signer.OwnerTip (w read small)
 open WordMem
@@ -55,9 +55,9 @@ theorem MatchedRow.stamps (row : MatchedRow h A c a s j n k r)
   obtain ⟨_,_,l,g⟩ := row.layout.operands row.hit lo hi draw
   obtain ⟨l₁,l₂⟩ := l.addressBound row.layout (by omega) (by omega)
   obtain ⟨r₁,r₂⟩ := g.addressBound row.layout (by omega) (by omega)
-  rw [stamp,stamp,eq _ l₁ l₂,eq _ r₁ r₂,row.hit.lo,row.hit.hi,Lazy.left,Lazy.right]
+  rw [stamp,stamp,eq _ l₁ l₂,eq _ r₁ r₂,row.hit.lo,row.hit.hi,Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.left,Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.right]
   have same := row.hit.same
-  unfold Lazy.equal at same
+  unfold Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.equal at same
   split <;> first | exact congrArg BitVec.toNat same | exact congrArg BitVec.toNat same.symm
 
 def ownerHeader (h : Height) (j : ℕ) := Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.header (rows h) 1 j

@@ -45,24 +45,24 @@ def lowerGroup (l : Lower.Layer) : Fin 5 := Lower.byLayer l 3 2 1
 
 theorem lowerLayout (l : Lower.Layer) : ∀ k : Fin 4,
     width k (lowerGroup l) = PathWire.count k l ∧
-    (start k (lowerGroup l)).val + PathWire.start k l + PathWire.count k l = 36 := by
+    (Verifier.PathBudget.start k (lowerGroup l)).val + PathWire.start k l + PathWire.count k l = 36 := by
   cases l <;> decide +kernel
 
 theorem topLayout : ∀ k : Fin 4, width k 4 = topCount k ∧
-    (start k 4).val + topCount k = 36 := by decide +kernel
+    (Verifier.PathBudget.start k 4).val + topCount k = 36 := by decide +kernel
 
-theorem ownerLayout : ∀ k : Fin 4, width k 0 = OwnerPath.top (owner k) + 1 ∧
-    (start k 0).val + ownerStart k + OwnerPath.top (owner k) = 35 := by decide +kernel
+theorem ownerLayout : ∀ k : Fin 4, width k 0 = OwnerPath.top (PathWire.owner k) + 1 ∧
+    (Verifier.PathBudget.start k 0).val + PathWire.ownerStart k + OwnerPath.top (PathWire.owner k) = 35 := by decide +kernel
 
 theorem Retained.lowerSource (r : Retained x d w z s i) (l : Lower.Layer)
     (hm : m < width (profile x.p) (lowerGroup l))
-    (hj : j.val = (start (profile x.p) (lowerGroup l)).val + m) :
+    (hj : j.val = (Verifier.PathBudget.start (profile x.p) (lowerGroup l)).val + m) :
     r.o.val j = r.lowerValue l m := by
   let k := profile x.p
   let q := PathWire.count k l - (m+1)
   obtain ⟨size,room⟩ := lowerLayout l k
   change m < width k (lowerGroup l) at hm
-  change j.val = (start k (lowerGroup l)).val + m at hj
+  change j.val = (Verifier.PathBudget.start k (lowerGroup l)).val + m at hj
   have hq : q < PathWire.count k l := by unfold q; omega
   have pos : slot (PathWire.start k l + q) = j := by
     apply Fin.ext
@@ -79,7 +79,7 @@ theorem Retained.lowerSource (r : Retained x d w z s i) (l : Lower.Layer)
   exact e
 
 theorem Retained.topSource (r : Retained x d w z s i)
-    (hm : m < width (profile x.p) 4) (hj : j.val = (start (profile x.p) 4).val + m) :
+    (hm : m < width (profile x.p) 4) (hj : j.val = (Verifier.PathBudget.start (profile x.p) 4).val + m) :
     r.o.val j = r.physical 4 m := by
   obtain ⟨size,room⟩ := topLayout (profile x.p)
   let q := topCount (profile x.p) - (m+1)
@@ -95,17 +95,17 @@ theorem Retained.topSource (r : Retained x d w z s i)
   exact e
 
 theorem Retained.ownerSource (r : Retained x d w z s i)
-    (hm : m < width (profile x.p) 0) (hj : j.val = (start (profile x.p) 0).val + m) :
+    (hm : m < width (profile x.p) 0) (hj : j.val = (Verifier.PathBudget.start (profile x.p) 0).val + m) :
     r.o.val j = r.physical 0 m := by
   let k := profile x.p
   change m < width k 0 at hm
-  change j.val = (start k 0).val + m at hj
+  change j.val = (Verifier.PathBudget.start k 0).val + m at hj
   obtain ⟨size,room⟩ := ownerLayout k
-  let q := OwnerPath.top (owner k) - m
-  have hq : q ≤ OwnerPath.top (owner k) := Nat.sub_le _ _
-  have pos : slot (ownerStart k + q) = j := by
+  let q := OwnerPath.top (PathWire.owner k) - m
+  have hq : q ≤ OwnerPath.top (PathWire.owner k) := Nat.sub_le _ _
+  have pos : slot (PathWire.ownerStart k + q) = j := by
     apply Fin.ext
-    change 35-(ownerStart k + q) = j.val
+    change 35-(PathWire.ownerStart k + q) = j.val
     unfold q
     omega
   have g := r.offer
@@ -116,11 +116,11 @@ theorem Retained.ownerSource (r : Retained x d w z s i)
     (.inr (.inr ⟨q,hq,pos,rfl⟩))
   rw [PathWire.ownerNode_callback g.done back.trail (g.links.separated g.pair) q] at e
   unfold ownerNode at e
-  rw [show OwnerPath.top (owner k) - q = m by unfold q; omega] at e
+  rw [show OwnerPath.top (PathWire.owner k) - q = m by unfold q; omega] at e
   exact e
 
 theorem Retained.slotValue (r : Retained x d w z s i) (g : Fin 5)
-    (hm : m < width (profileIndex r.a) g) (hj : j.val = (start (profileIndex r.a) g).val + m) :
+    (hm : m < width (profileIndex r.a) g) (hj : j.val = (Verifier.PathBudget.start (profileIndex r.a) g).val + m) :
     r.o.val j = r.physical g m := by
   rw [r.idx] at hm hj
   have five : ∀ v : Fin 5, v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 ∨ v = 4 := by decide

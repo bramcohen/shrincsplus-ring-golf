@@ -61,7 +61,7 @@ theorem StoredTag.value (e : StoredTag X M B) : X.toNat % 2^120 % M = B := by
 
 def Compared (r : Retained x d w z s i) (g : Fin 5) : Prop :=
   ∀ m, m < width (profileIndex r.a) g → ∀ j : Fin 36,
-    j.val = (start (profileIndex r.a) g).val + m →
+    j.val = (Verifier.PathBudget.start (profileIndex r.a) g).val + m →
     let M := Wire.pathMod (profileIndex r.a) j
     M ≠ 1 → ∃ tag, StoredTag (r.nodes g m) M tag ∧
       StoredTag (BitVec.ofNat 128 (r.physical g m)) M tag

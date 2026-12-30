@@ -57,7 +57,7 @@ theorem callbackPairKept {h : Tree} {ans : BitVec 256}
     eq (v.getReg .x17) pair.1 8 (by decide),eq (v.getReg .x18) pair.2 8 (by decide)]
 
 theorem StageReturn.address (stage : StageReturn x d l before out)
-    (r : Retained x d w z s i) (keep : Preserved before v) :
+    (r : Retained x d w z s i) (keep : Attached.Route.LowerCall.Preserved before v) :
     CallbackAddress v r.a (upperIndex (parent l)) := by
   have addr (q : Word) (small : Safe q) (fld : Attached.Route.Fields q) :
       v.getMem q = d.getMem q := (keep q small).trans (stage.req.fields q fld)
@@ -85,7 +85,7 @@ theorem StageReturn.draw (stage : StageReturn x d l before out) (head : KeptHead
     (target : before = targetState r.pr (upperIndex (parent l))) :
     ∃ e, DrawRead r (upperIndex (parent l)) (callbackPair out) e := by
   obtain ⟨v,pair,dn,hit⟩ := stage.call
-  have keep : Preserved before v := fun q hq =>
+  have keep : Attached.Route.LowerCall.Preserved before v := fun q hq =>
     ((Attached.Route.LowerCall.kept dn) q hq).symm.trans (stage.keep q hq)
   have word := keep 0x18f0 (by unfold Safe; decide)
   rw [target] at word

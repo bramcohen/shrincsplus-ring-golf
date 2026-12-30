@@ -60,7 +60,7 @@ theorem StageReturn.upperDigits (stage : StageReturn x d l before out)
     (j : Fin ((layer (upperIndex (parent l)).val).plain + 9)) :
     (Reveal.digit out j.val).toNat = e.word j := by
   obtain ⟨v,pair,dn,hit⟩ := stage.call
-  have keep : Preserved before v := fun q hq =>
+  have keep : Attached.Route.LowerCall.Preserved before v := fun q hq =>
     ((Attached.Route.LowerCall.kept dn) q hq).symm.trans (stage.keep q hq)
   have draw := (dn.selected_iff.mp hit).1
   obtain ⟨e',parse,_,_,word⟩ := (drawn_iff _ _ _).mp draw

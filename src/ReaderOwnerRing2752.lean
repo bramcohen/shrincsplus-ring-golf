@@ -5,7 +5,6 @@ import SignMenuMiss2752
 namespace Uniform2752.GiveUp.LogRows.Orders.OwnerModel
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.MenuChain (Triple absorb walk pairTag serial)
-open Alias29.U2752.SignerLog (Keys)
 open Alias29.Shortage (Ans)
 open Uniform2752.Digest (Place)
 set_option autoImplicit false
@@ -25,12 +24,12 @@ def tagNat (row : Fin 2) (site : Fin 256) (d : Fin 8) (n : Fin 5) : ℕ :=
 variable {p : Place} {f : Hash} {a : Atom → Ans} {s : MachineState}
     {l r : Triple} {x y : Endpoint} {base : ℕ} {row : Fin 2} {site : Fin 256}
 
-theorem menuHeader (pos : (s.getMem 4320).toNat = Keys.pos p) :
-    (Alias29.U2752.Signer.MenuMiss.header s).toNat = 231 + Keys.pos p * 2^8 := by
-  have bound := Keys.pos_lt p
+theorem menuHeader (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p) :
+    (Alias29.U2752.Signer.MenuMiss.header s).toNat = 231 + Alias29.U2752.SignerLog.Keys.pos p * 2^8 := by
+  have bound := Alias29.U2752.SignerLog.Keys.pos_lt p
   rw [Alias29.U2752.Signer.MenuMiss.header,BitVec.toNat_or,BitVec.toNat_shiftLeft,pos,
     Nat.shiftLeft_eq,Nat.mod_eq_of_lt (by omega)]
-  change (Keys.pos p * 2^8 ||| 231) = _
+  change (Alias29.U2752.SignerLog.Keys.pos p * 2^8 ||| 231) = _
   rw [← Nat.shiftLeft_eq,← Nat.shiftLeft_add_eq_or_of_lt (show 231 < 2^8 by decide)]
   rw [Nat.shiftLeft_eq]
   omega
@@ -55,14 +54,14 @@ theorem linkTag (b : base = siteBase row site) (d : Fin 8) :
   change _ = (d.val+1) * 2^8 + site.val * 2^14 + row.val * 2^26 + 0 * 2^32
   omega
 
-theorem ringQuery (pos : (s.getMem 4320).toNat = Keys.pos p)
+theorem ringQuery (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p)
     (left : Represents l x) (right : Represents r y) {tag : Word} {d : Fin 8} {n : Fin 5}
     (t : tag.toNat = tagNat row site d n) :
     Alias29.U2752.Signer.MenuChain.query (Alias29.U2752.Signer.MenuMiss.header s) tag l r = (Atom.ring row site d n x y).query p := by
   apply queryOfEight
   rw [ringEight _ _ left right,menuHeader pos,t] <;> rfl
 
-theorem absorbRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.pos p)
+theorem absorbRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p)
     (left : Represents l x) (right : Represents r y) {tag : Word} {d : Fin 8} {n : Fin 5}
     (t : tag.toNat = tagNat row site d n) :
     Represents (absorb f (Alias29.U2752.Signer.MenuMiss.header s) tag l r) (menuDec (a (.ring row site d n x y))) := by
@@ -74,7 +73,7 @@ def linkPrefix (a : Atom → Ans) (row : Fin 2) (site : Fin 256) : ℕ → Endpo
   | k+1, x => linkPrefix a row site k
       (menuDec (a (.ring row site ⟨k%8,by omega⟩ 0 x 0)))
 
-theorem walkRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.pos p)
+theorem walkRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p)
     (b : base = siteBase row site) (capture k : ℕ) (small : k ≤ 7) (start : Represents l x) :
     Represents (walk f (Alias29.U2752.Signer.MenuMiss.header s) base capture k l).1 (linkPrefix a row site k x) := by
   induction k generalizing l x with
@@ -87,7 +86,7 @@ theorem walkRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.po
     rw [ix]
     exact ih (by omega) step
 
-theorem chainRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.pos p)
+theorem chainRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p)
     (b : base = siteBase row site) (capture : ℕ) (n : Fin 5)
     (left : Represents l x) (right : Represents r y) :
     Represents (walk f (Alias29.U2752.Signer.MenuMiss.header s) base capture 7

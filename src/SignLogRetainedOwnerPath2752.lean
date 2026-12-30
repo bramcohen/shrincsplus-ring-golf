@@ -12,7 +12,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (bump beginAt endAt limitAt)
 open Signer.OwnerTip (w read small)
 open WordMem
@@ -33,7 +33,7 @@ def OwnerAt (x : Paid) (A c : ℕ → ℕ) (s : MachineState) (m : ℕ) : Prop :
   At A c (2*paidRow x (m+1)) (ps m).1 ∧
   At A c (2*paidRow x (m+1)+1) (ps m).2
 
-theorem OwnerAt.selected (atPair : OwnerAt x A c s m) (le : m ≤ top (owner (profile x.p))) :
+theorem OwnerAt.selected (atPair : OwnerAt x A c s m) (le : m ≤ OwnerPath.top (PathWire.owner (profile x.p))) :
     At A c (paidRow x m) (chosen x.rowIndex m (observed (profile x.p) x.rowIndex s)) := by
   have bit := ownerBit (PathWire.owner_bound x.a (profile x.p)) le
   change OwnerPath.bit x.rowIndex m = 0 ↔ x.rowIndex / 2^m % 2 = 0 at bit
@@ -50,26 +50,26 @@ theorem OwnerAt.selected (atPair : OwnerAt x A c s m) (le : m ≤ top (owner (pr
     exact atPair.2
 
 theorem OwnerView.atPair (view : OwnerView x A c L s) (eq : h = height x.p)
-    (le : m ≤ top (owner (profile x.p))) : OwnerAt x A c s m := by
-  let D := top (owner (profile x.p))
+    (le : m ≤ OwnerPath.top (PathWire.owner (profile x.p))) : OwnerAt x A c s m := by
+  let D := OwnerPath.top (PathWire.owner (profile x.p))
   suffices walk : ∀ n j : ℕ, j+n = D → OwnerAt x A c s j from
     walk (D-m) m (by unfold D; omega)
   intro n
   induction n with
   | zero =>
     intro j e
-    have same : j = top (owner (profile x.p)) := e
+    have same : j = OwnerPath.top (PathWire.owner (profile x.p)) := e
     rw [same]
     dsimp only [OwnerAt]
     rw [paidTop x,PathWire.observed_top]
     exact ⟨view.first,view.second⟩
   | succ n ih =>
     intro j e
-    have le' : j+1 ≤ top (owner (profile x.p)) := by change j+n.succ = top (owner (profile x.p)) at e; omega
+    have le' : j+1 ≤ OwnerPath.top (PathWire.owner (profile x.p)) := by change j+n.succ = OwnerPath.top (PathWire.owner (profile x.p)) at e; omega
     have prev := (ih (j+1) (by omega)).selected le'
     obtain ⟨lo,_,hi⟩ := paidRange x le'
     have pair := prev.pair view.lane (by omega) (by rw [eq]; exact hi (by omega))
-    rw [PathWire.observed_next (by omega : j < top (owner (profile x.p)))] at pair
+    rw [PathWire.observed_next (by omega : j < OwnerPath.top (PathWire.owner (profile x.p)))] at pair
     exact pair
 
 theorem OwnerView.tipSite (view : OwnerView x A c L s) (eq : h = height x.p) :
@@ -81,10 +81,10 @@ theorem OwnerView.tipSite (view : OwnerView x A c L s) (eq : h = height x.p) :
   exact view.origins.tipRead view.lane.layout (by omega) bound slot
 
 theorem OwnerView.parent (view : OwnerView x A c L s) (eq : h = height x.p)
-    (lt : m < top (owner (profile x.p))) :
+    (lt : m < OwnerPath.top (PathWire.owner (profile x.p))) :
     InnerRead x.h x.p h s (paidRow x (m+1))
       (chosen x.rowIndex (m+1) (observed (profile x.p) x.rowIndex s)) := by
-  have le : m+1 ≤ top (owner (profile x.p)) := lt
+  have le : m+1 ≤ OwnerPath.top (PathWire.owner (profile x.p)) := lt
   have slot := (view.atPair eq le).selected le
   obtain ⟨lo,_,hi⟩ := paidRange x le
   exact view.origins.inner view.lane.layout (by omega) (by rw [eq]; exact hi (by omega)) slot

@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -56,10 +56,10 @@ theorem rankSame (a : Update s t 1 0) (A c : ℕ → ℕ) (L : Finset (Slot h)) 
 
 theorem rankDescend (a : Update s t 1 0) (lo : 1 ≤ j) (hi : j < h.count)
     (A c : ℕ → ℕ) (L : Finset (Slot h)) (n : ℕ) :
-    rank A c L t (source j n) + (Lazy.tests j+12) ≤ rank A c L s j := by
+    rank A c L t (source j n) + (Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.tests j+12) ≤ rank A c L s j := by
   rw [rankSame a]
   have := descentStep lo hi n
-  unfold rank Lazy.tests
+  unfold rank Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.tests
   split <;> omega
 
 theorem initialRank (start : SearchStart h s t) (vac : Vacant h t) (A : ℕ → ℕ) :

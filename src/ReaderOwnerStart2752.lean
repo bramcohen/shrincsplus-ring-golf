@@ -53,7 +53,7 @@ def Starts.start (S : Starts input) (p : Place) (c : Fin (newCT 0)) := wipe (S.r
 theorem Starts.ready (S : Starts input) (c : Fin (newCT 0)) (read : ReadsAtoms p f (z ∘ e))
     (good : ((fixedModel (height p) zeroInputs e).rootOf z).Good 0)
     (ok : ¬ (fixedModel (height p) zeroInputs e).ovfOf z) :
-    Prepared f c (response p f) (((fixedModel (height p) zeroInputs e).rootOf z).order 0)
+    Alias29.U2752.LogCap.OwnerPass.Prepared f c (response p f) (((fixedModel (height p) zeroInputs e).rootOf z).order 0)
       (S.start p c) := by
   have init := (S.boot.primed 0 c.val (S.pick p)).1
   obtain ⟨t,n,seek,inst,ring,empty,high,loads,pre,bound⟩ := (S.cut p c).seek init f

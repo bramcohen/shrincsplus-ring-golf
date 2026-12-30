@@ -38,7 +38,6 @@ open Uniform2752.Digest (Place)
 open Alias29.U2752.LogHeap.Logical.Traverse (treeNumber stepDirection walkHeader maxDepth_eq)
 variable {before out : MachineState} {l : Layer} {m : ℕ}
 open Alias29.U2752.LogHeap.Logical (Heap Inputs TipAt tipLeaf tipAnswerH tipWordsH tipHeaderH)
-open Attached.Route.LowerCall (Tip)
 open Attached.Route.HeadTrail (nonces)
 open Verifier.Leaf (Packet)
 open ShrincsGolfCandidate.S2795.Wire (mkQuery)

@@ -23,7 +23,6 @@ open Attached.Route (Picked depth row)
 open Uniform2752.Digest (Place)
 variable {p : Place} {pairs : Lower.Pairs}
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (wireIndex)
-open Attached.Route.LowerCall (Tip)
 
 theorem walkLeaf (p : Place) (l : Layer) :
     LowerFrames.leafIndex l (walk l (row p l) 0) = row p l := by
@@ -37,7 +36,7 @@ theorem walkLeaf (p : Place) (l : Layer) :
 theorem Archive.tipRead (arc : Archive l I h K) (real : Realizes l I K s) (view : View s t)
     (slot : Slot l K j a) (hj : count l / 2 ≤ j) :
     ∃ H b, H.active = j ∧ TipAt l I H b ∧ (Lower.nonce t a).toNat = H.top.recs.length ∧
-      packCell t a = Tip.high l (tipAnswerH l I h H) ++ (tipAnswerH l I h H).extractLsb' 0 64 := by
+      packCell t a = Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.high l (tipAnswerH l I h H) ++ (tipAnswerH l I h H).extractLsb' 0 64 := by
   obtain ⟨lo,hi,k,hk,rfl⟩ := slot
   obtain ⟨H,b,rfl,_,_,⟨tip,eq⟩|⟨u,v,m,_⟩⟩ := arc _ _ hk
   · obtain ⟨value,kids⟩ := readSlot real view lo hi hk
@@ -58,7 +57,7 @@ theorem Archive.selectTip (arc : Archive l I h K) (hit : RootHit l I K s)
     (view : View s t) (pick : Picked p l pairs t) :
     let a := Lower.chosen (lower l) (row p l) 0 pairs
     ∃ H b, tipLeaf l H = row p l ∧ TipAt l I H b ∧ (Lower.nonce t a).toNat = H.top.recs.length ∧
-      packCell t a = Tip.high l (tipAnswerH l I h H) ++ (tipAnswerH l I h H).extractLsb' 0 64 := by
+      packCell t a = Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.high l (tipAnswerH l I h H) ++ (tipAnswerH l I h H).extractLsb' 0 64 := by
   have slot := (arc.level hit view pick (Nat.zero_le _)).selected (Nat.zero_le _)
   obtain ⟨H,b,act,tip,nonce,value⟩ := arc.tipRead hit.real view slot (walk_tip l (routeBound p l)).1
   exact ⟨H,b,by rw [tipLeaf,act,walkLeaf],tip,nonce,value⟩

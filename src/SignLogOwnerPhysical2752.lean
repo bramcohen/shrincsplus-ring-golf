@@ -52,7 +52,7 @@ theorem actualReady (ret : LogCap.BootProof.Returned sk m h pair tree)
       ∀ {Q : Type} (e : Atom ↪ Q) (z : Q → Ans), ReadsAtoms p g (z ∘ e) →
       ((fixedModel (height p) L e).rootOf z).Good 0 →
       ¬ (fixedModel (height p) L e).ovfOf z →
-      Prepared g c (response p g) (((fixedModel (height p) L e).rootOf z).order 0)
+      Alias29.U2752.LogCap.OwnerPass.Prepared g c (response p g) (((fixedModel (height p) L e).rootOf z).order 0)
         (ownerStart (evalWithAnswerFn h (startup sk m)) sa a p c.val) := by
   let v := evalWithAnswerFn h (startup sk m)
   let origin := ownerStart v sa a p c.val

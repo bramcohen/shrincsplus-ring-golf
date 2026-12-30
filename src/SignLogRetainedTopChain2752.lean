@@ -12,11 +12,11 @@ open ShrincsGolf OracleComp
 open Alias29.Images.FieldTree (Node chainNodeOf startOf)
 open PairWrite (Ends)
 open Verifier.Reference.Selected (Agree)
-variable {h : Hash} {f c j k n st : ℕ} {es : List Node} {X : Node} {Y : Ends}
+variable {h : Hash} {f c j k n st : ℕ} {es : List Node} {X : Node} {Y : PairWrite.Ends}
 
-def table (es : List Node) : Ends := fun j => es.getD j 0
+def table (es : List Node) : PairWrite.Ends := fun j => es.getD j 0
 
-def ends (lf : Top.Leaf) : Ends := table (Top.endpoints lf)
+def ends (lf : Top.Leaf) : PairWrite.Ends := table (Top.endpoints lf)
 
 def step (h : Hash) (f c : ℕ) (es : List Node) (st : ℕ) (X : Node) :=
   chainNodeOf (h (Top.stepQuery f c st es X))

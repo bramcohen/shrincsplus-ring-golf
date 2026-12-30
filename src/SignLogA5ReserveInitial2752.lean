@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -78,7 +78,7 @@ theorem initial (a : SearchStart h s t) : funds h t (fun _ => 0) ≤ 383289376 :
     apply totalEq
     intro i lo hi
     have := width h
-    have loc := Lazy.frame_nat (show i < 128 by omega)
+    have loc := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat (show i < 128 by omega)
     have first : beginAt t i = beginAt u i := by
       rw [beginAt,beginAt,TopSeek.first,TopSeek.first,prior _ (by omega)]
     have lim : limitAt t i = limitAt u i := by

@@ -13,7 +13,6 @@ open Alias29.U2752.Signer.Scan.Stores.Menu (High)
 open Alias29.U2752.Signer.Scan.Stores.Owner (Height)
 open Alias29.U2752.Signer.Scan.Stores.Owner.Lazy (sameTag)
 open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (childLayout rowTag selectByte)
-open Alias29.U2752.SignerLog (Keys)
 open Alias29.Shortage (Ans)
 open Alias29.U2752 (legacy2752)
 open Uniform2752.Digest (Place)
@@ -29,7 +28,7 @@ variable {Q : Type} {p : Place} {f : Hash} {s : MachineState} {L : Inputs}
 structure Access (p : Place) (f : Hash) (s : MachineState) (L : Inputs)
     (e : Atom ↪ Q) (z : Q → Ans) (h : Height) : Prop where
   read : ReadsAtoms p f (z ∘ e)
-  pos : (s.getMem 4320).toNat = Keys.pos p
+  pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p
   loads : ∀ o : Fin 64, o.val < h.count → LoadAt s L o
   high : ∃ input : ShrincsGolf.Input legacy2752.sizes .sign,
     High (initialState legacy2752 .sign input) s
@@ -42,7 +41,7 @@ def Access.data (a : Access p f s L e z h) (tips : Alias29.U2752.Signer.Scan.Sto
   pos := by
     unfold Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.Position
     rw [a.pos]
-    have := Keys.pos_lt p
+    have := Alias29.U2752.SignerLog.Keys.pos_lt p
     omega
   tips := tips
   threshold := threshold h

@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -32,8 +32,8 @@ variable {A : ℕ → ℕ} {L : Finset (Slot h)} {r B : ℕ}
 
 theorem chargeMatch (l : Layout h A c s) (next : Layout h A (bump c j 1) u)
     (lo : 1 < j) (hi : j < h.count) (draw : Drawn c j n)
-    (a : Lazy.Row s j n k) (ptr : word s (framePtr j) 28 = Lazy.partner s j n k)
-    (b : Lazy.Row u j n k) (cur : word u (framePtr j) 28 = Lazy.partner u j n k)
+    (a : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k) (ptr : word s (framePtr j) 28 = Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.partner s j n k)
+    (b : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row u j n k) (cur : word u (framePtr j) 28 = Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.partner u j n k)
     (room : endAt s j < limitAt s j) (move : Update s u j 1) (L : Finset (Slot h)) :
     rank A (bump c j 1) L u i + price j (c j) ≤ rank A c L s j + 108 := by
   have paid := fundsDebit l.inv lo.le (by omega) room move
@@ -45,7 +45,7 @@ theorem chargeMatch (l : Layout h A c s) (next : Layout h A (bump c j 1) u)
 
 theorem chargeDeep (l : Layout h A c s) (next : Layout h A (bump c j 1) u)
     (deep : 4 ≤ j) (hi : j < h.count) (draw : Drawn c j n)
-    (a : Lazy.Row s j n k) (ptr : word s (framePtr j) 28 = Lazy.partner s j n k)
+    (a : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k) (ptr : word s (framePtr j) 28 = Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.partner s j n k)
     (b : Returned h A c s u j n k) (room : endAt s j < limitAt s j)
     (wait : Waiting s c i m) (src : j = source i m) (L : Finset (Slot h)) :
     rank A (bump c j 1) L u i + suffix m 0 + (7*c j+55) ≤ rank A c L s j - 40 := by
@@ -56,7 +56,7 @@ theorem chargeDeep (l : Layout h A c s) (next : Layout h A (bump c j 1) u)
 
 theorem chargeIndexed (l : Layout h A c s) (next : Layout h A (bump c j 1) u)
     (child : j = 2 ∨ j = 3) (draw : Drawn c j n)
-    (a : Lazy.Row s j n k) (ptr : word s (framePtr j) 28 = Lazy.partner s j n k)
+    (a : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k) (ptr : word s (framePtr j) 28 = Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.partner s j n k)
     (out : IndexedRow h A c s u j n k) (room : endAt s j < limitAt s j)
     (L : Finset (Slot h)) :
     rank A (bump c j 1) L u 1 + 33 ≤ rank A c L s j - 40 - 2613 := by

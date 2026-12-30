@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -45,7 +45,7 @@ theorem Pending.cursor (d : Pending h A c j b s a) (helper : HeapOnly s t)
     (save : AtSave h t j (c j)) :
     (committed h t).getMem (framePtr j+24) = b.getMem (framePtr j+24) := by
   have child := d.child
-  have loc := Lazy.frame_nat (j := j) (by omega)
+  have loc := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat (j := j) (by omega)
   have off : (4 : Word).toNat = 4 := rfl
   have val : (24 : Word).toNat = 24 := rfl
   have pos : (framePtr j+24).toNat = 0x101000+64*j+24 := by

@@ -36,11 +36,11 @@ variable {r : Retained x d w z s i}
 theorem ArchiveAt.tags {p : Place} {l : Layer} {h : Hash} {pairs : Lower.Pairs}
     (hist : ArchiveAt h p l s t) (pick : Picked p l pairs t)
     (hm : m < width (profile p) (lowerGroup (lower l)))
-    (pos : j.val = (start (profile p) (lowerGroup (lower l))).val + m) :
-    ∃ b, StoredTag (packCell t (Lower.chosen (lower l) (row p l) (m+1) pairs))
+    (pos : j.val = (Verifier.PathBudget.start (profile p) (lowerGroup (lower l))).val + m) :
+    ∃ b, StoredTag (packCell t (Lower.chosen (lower l) (Attached.Route.row p l) (m+1) pairs))
         (Wire.pathMod (profile p) j) b ∧
       StoredTag (BitVec.ofNat 128 (readSibling t
-        (Lower.sibling (lower l) (row p l) (m+1) pairs))) (Wire.pathMod (profile p) j) b := by
+        (Lower.sibling (lower l) (Attached.Route.row p l) (m+1) pairs))) (Wire.pathMod (profile p) j) b := by
   obtain ⟨I,G,_,_,_,_,_,_,arc,_,v,hit,view⟩ := hist
   have lim : m+1 ≤ depth p l := by
     have eq : depth p l = PathWire.count (profile p) (lower l) := by

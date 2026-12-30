@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -42,7 +42,7 @@ structure Terminal (h : Height) (A c : ℕ → ℕ) (s : MachineState) (j : ℕ)
 
 theorem terminal (l : Layout h A c s) (space : Spacing h s) (child : j = 2 ∨ j = 3)
     (room : endAt s j < limitAt s j) (chain : Chain s (cells (headPtr s j) a) xs q)
-    (used : ∀ x ∈ xs, ∃ i < c j, x = Lazy.record s j i) :
+    (used : ∀ x ∈ xs, ∃ i < c j, x = Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.record s j i) :
     Terminal h A c s j q := by
   have size : 3 < h.count := by cases h <;> decide
   have f := l.inv.cells j (by omega) (by omega)

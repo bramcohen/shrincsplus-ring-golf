@@ -18,7 +18,7 @@ set_option maxHeartbeats 2400000
 def SelectedKept (entry tree v : MachineState) (h : Hash) (mark : Mark) : Prop :=
   ∀ fs i j old, ScanKept entry tree h mark fs i j old → ∀ p t,
     selectPhys mark fs (answer entry h i) = some p → Paying old t i (answer entry h i) p →
-    let T := (program v).S (saltAt entry h i) (answer entry h i)
+    let T := (program v).S (LogCap.saltAt entry h i) (answer entry h i)
     Reached h T p ∧ ∃ decoded w a b, ExitLink image h t w a ∧
       Request LogCap.extra old decoded p (2^25-(i+1)) (26-(j+1)) .ht2 w ∧
       ComparedVisit h w T p b ∧ a+b+5 ≤ 2839000000 ∧
@@ -37,7 +37,7 @@ theorem selectedKept (sk : SecretKey) (m : Message) (h : Hash) (p : Node × Node
     (tree : MachineState) (top : evalWithAnswerFn h (root scanFull sk) = some p)
     (ret : LogCap.BootProof.Returned sk m h p tree) (front : OwnerStartup sk m h)
     (start : Started sk m h (evalWithAnswerFn h (startup sk m))) :
-    SelectedKept (tailEntry sk m) tree (evalWithAnswerFn h (startup sk m)) h
+    SelectedKept (LogCap.tailEntry sk m) tree (evalWithAnswerFn h (startup sk m)) h
       (Signer.TopTokens.mark p) := by
   intro fs i j old scan q t sel pay
   let x : Paid := ⟨sk,m,h,p,tree,fs,i,j,old,t,q,top,ret,front,start,scan.1,sel,pay⟩

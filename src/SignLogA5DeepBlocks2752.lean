@@ -7,7 +7,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Stores (atByte)
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open TopSeek
 set_option autoImplicit false
 set_option maxRecDepth 26000

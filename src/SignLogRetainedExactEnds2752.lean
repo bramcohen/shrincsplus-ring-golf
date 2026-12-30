@@ -25,7 +25,7 @@ open Uniform2752.CountScreen (layer)
 open Uniform2753.CountScreen (Row)
 open Verifier
 open LowerFold (firstIndex padded)
-variable {i : Fin 9} {ys : Ends}
+variable {i : Fin 9} {ys : PairWrite.Ends}
 open LowerLeaf (AtChain ResultLeaf difference seedWords chosen digits)
 open LowerLeaf.All (Buffer)
 variable {m pos coeff : ℕ}
@@ -72,7 +72,7 @@ theorem earlierOfVia (path : Via l h 0 n d s t) (hd : d < chains l)
   exact ⟨e.symm.trans a.low,(eq 8 (by decide)).symm.trans a.middle,
     (eq 16 (by decide)).symm.trans a.high⟩
 
-def SetupAt (l : Layer) (tree : Word) (f d : ℕ) (ys : Ends) (P : MachineState → Prop) : Prop :=
+def SetupAt (l : Layer) (tree : Word) (f d : ℕ) (ys : PairWrite.Ends) (P : MachineState → Prop) : Prop :=
   ∀ a b : MachineState, a.getReg .x4 = HT3.word f → a.getReg .x9 = HT3.word d →
     a.getMem 0x2008 = tree → Earlier a d ys → PacketExit l a b → P b
 

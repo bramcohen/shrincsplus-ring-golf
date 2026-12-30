@@ -11,7 +11,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (quarterValue halfValue tipValue)
 open Alias29.U2752.Signer.Scan.Stores.Menu (High)
 open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (selectByte)
-open Alias29.U2752.SignerLog (Keys)
 open Alias29.Shortage (Ans)
 open Alias29.U2752 (legacy2752)
 open Uniform2752.Digest (Place)
@@ -48,7 +47,7 @@ def TipAtOk (L : Inputs) (w : Width) (o : Fin 64) (e : Atom ↪ Q)
   ((tip (halves w) (rootCount w)).build
     ((tipAt L o.val o.isLt).run.trans e)).tree.evalPhys z = some xs
 
-theorem orderedTip (read : ReadsAtoms p f (z ∘ e)) (pos : (s.getMem 4320).toNat = Keys.pos p)
+theorem orderedTip (read : ReadsAtoms p f (z ∘ e)) (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p)
     {o : Fin 64} (loads : LoadAt s L o) (high : High (initialState legacy2752 .sign input) s)
     {w : Width} {xs : List Label} (ok : TipAtOk L w o e z xs) :
     xs = List.ofFn (fun k : Fin (rootCount w) =>
@@ -58,7 +57,7 @@ theorem orderedTip (read : ReadsAtoms p f (z ∘ e)) (pos : (s.getMem 4320).toNa
   funext k
   exact (selectedRead read pos o loads high w k).symm
 
-theorem tipInjective (read : ReadsAtoms p f (z ∘ e)) (pos : (s.getMem 4320).toNat = Keys.pos p)
+theorem tipInjective (read : ReadsAtoms p f (z ∘ e)) (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p)
     (loads : ∀ o : Fin 64, o.val < h.count → LoadAt s L o) (high : High (initialState legacy2752 .sign input) s)
     {j : ℕ} (lo : h.count ≤ j) (hi : j < 2*h.count)
     {o : Fin 64} (owner : o.val = j-h.count) {xs : List Label}
@@ -75,7 +74,7 @@ theorem tipInjective (read : ReadsAtoms p f (z ∘ e)) (pos : (s.getMem 4320).to
   rw [eq.1,eq.2] at l
   exact Prod.ext (l.1.unique r.1) (l.2.unique r.2)
 
-theorem tipDistinct (read : ReadsAtoms p f (z ∘ e)) (pos : (s.getMem 4320).toNat = Keys.pos p)
+theorem tipDistinct (read : ReadsAtoms p f (z ∘ e)) (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p)
     (loads : ∀ o : Fin 64, o.val < h.count → LoadAt s L o) (high : High (initialState legacy2752 .sign input) s)
     (tips : ∀ o : Fin 64, o.val < h.count → ∃ xs, TipAtOk L (ownerWidth h) o e z xs) :
     Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.TipUnique h f s := by

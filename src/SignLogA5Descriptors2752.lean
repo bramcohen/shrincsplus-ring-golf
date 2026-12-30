@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -96,7 +96,7 @@ theorem spanStatic (hi : i < 128) (z : Word) (off : z = 8 ∨ z = 32) :
     0x101000 ≤ (framePtr i+z).toNat ∧ (framePtr i+z).toNat < 0x103000 ∧
       ((framePtr i+z).toNat%64 = 8 ∨ (framePtr i+z).toNat%64 = 32) := by
   have val : z.toNat = 8 ∨ z.toNat = 32 := by rcases off with rfl|rfl <;> decide
-  have := Lazy.frame_nat hi
+  have := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat hi
   rw [BitVec.toNat_add_of_lt (by omega)]
   omega
 
@@ -110,7 +110,7 @@ theorem Transfer.off (h : Height) (l : OffCursor s u) : Transfer h s u := by
   rw [eq] at span
   exact absurd span (by decide)
 
-theorem Transfer.scan (hi : j < 128) (l : Lazy.Change (Deep.linked h s) u j) :
+theorem Transfer.scan (hi : j < 128) (l : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Change (Deep.linked h s) u j) :
     Transfer h s u := by
   refine ⟨?_,l.outside hi _ (by decide),.inl (l.outside hi _ (by decide))⟩
   intro i lo high z off
@@ -119,7 +119,7 @@ theorem Transfer.scan (hi : j < 128) (l : Lazy.Change (Deep.linked h s) u j) :
   apply l.mem
   intro eq
   rw [eq] at span
-  have := Lazy.frame_nat hi
+  have := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat hi
   have val : (24 : Word).toNat = 24 := rfl
   rw [BitVec.toNat_add_of_lt (by omega)] at span
   omega

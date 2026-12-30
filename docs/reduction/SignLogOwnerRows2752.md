@@ -36,3 +36,12 @@ Started.launch_eq from initialIssue identifies the launch under g with
 this startup. Since the carry is definitionally c.val and Prepared unfolds
 to ReadyOrder, this proves OwnerAt. Apply installedCompleteOfOwnerRows
 to the resulting family.
+
+## Name resolution in the physical proof
+
+Use LogCap.OwnerPass.Prepared at the physical cut, and
+Uniform2752.GiveUp.LogRows.Reached for row reachability. TargetStages also
+defines Prepared and Reached for different stages. The retained chain uses
+PairWrite.Ends for the vector and Attached.Route.row for the numeric row.
+Use qualified names for the nested namespaces Lazy, Tip, Batch and Keys.
+These qualifications preserve the equations above.

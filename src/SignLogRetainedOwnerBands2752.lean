@@ -12,7 +12,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (bump beginAt endAt limitAt)
 open Signer.OwnerTip (w read small)
 open WordMem
@@ -31,25 +31,25 @@ open Stores.Owner.LogRows (rootTag)
 def ownerMod (K : Fin 4) (m : ℕ) := Wire.pathMod K ⟨m%36,Nat.mod_lt _ (by decide)⟩
 
 theorem ownerEnds : ∀ K : Fin 4, ownerMod K 0 = 256 ∧
-    ownerMod K (top (owner K)) = 128 ∧ rowKey (routeHeight K) 1 = 128 := by
+    ownerMod K (OwnerPath.top (PathWire.owner K)) = 128 ∧ rowKey (routeHeight K) 1 = 128 := by
   decide +kernel
 
-theorem ownerBands (K : Fin 4) : ∀ m : Fin 5, m.val < top (owner K) →
-    ∀ i : Fin (2^(top (owner K)-m.val)),
-      let j := 2^(top (owner K)-m.val) + i.val
+theorem ownerBands (K : Fin 4) : ∀ m : Fin 5, m.val < OwnerPath.top (PathWire.owner K) →
+    ∀ i : Fin (2^(OwnerPath.top (PathWire.owner K)-m.val)),
+      let j := 2^(OwnerPath.top (PathWire.owner K)-m.val) + i.val
       ownerHeader (routeHeight K) j = mergeHeader 6 0 i.val m.val ∧
       rowKey (routeHeight K) j = ownerMod K m.val := by
   fin_cases K <;> decide +kernel
 
-theorem paidBands (x : Paid) (lt : m < top (owner (profile x.p))) :
+theorem paidBands (x : Paid) (lt : m < OwnerPath.top (PathWire.owner (profile x.p))) :
     ownerHeader (height x.p) (paidRow x (m+1)) = mergeHeader 6 0 (x.rowIndex / 2^(m+1)) m ∧
     rowKey (height x.p) (paidRow x (m+1)) = ownerMod (profile x.p) m := by
-  have bound : x.rowIndex < 2^(top (owner (profile x.p))+1) := PathWire.owner_bound x.a (profile x.p)
+  have bound : x.rowIndex < 2^(OwnerPath.top (PathWire.owner (profile x.p))+1) := PathWire.owner_bound x.a (profile x.p)
   have offset := ownerOffset (m := m+1) bound (by omega)
   have := (routeFacts (profile x.p)).1
-  rw [show top (owner (profile x.p))+1-(m+1) = top (owner (profile x.p))-m by omega] at offset
+  rw [show OwnerPath.top (PathWire.owner (profile x.p))+1-(m+1) = OwnerPath.top (PathWire.owner (profile x.p))-m by omega] at offset
   rw [← routeHeight_eq,paidRow,ownerIndex,
-    show top (owner (profile x.p))+1-(m+1) = top (owner (profile x.p))-m by omega]
+    show OwnerPath.top (PathWire.owner (profile x.p))+1-(m+1) = OwnerPath.top (PathWire.owner (profile x.p))-m by omega]
   exact ownerBands (profile x.p) ⟨m,by omega⟩ lt ⟨_,offset⟩
 
 theorem ownerLocation (r : Retained x entry call ringState s out) :
@@ -60,14 +60,14 @@ theorem ownerLocation (r : Retained x entry call ringState s out) :
 
 theorem ownerShift (x : Paid) (m : ℕ) :
     (HT3.word x.rowIndex >>> m).toNat = x.rowIndex / 2^m := by
-  have bound : x.rowIndex < 2^(top (owner (profile x.p))+1) := PathWire.owner_bound x.a (profile x.p)
+  have bound : x.rowIndex < 2^(OwnerPath.top (PathWire.owner (profile x.p))+1) := PathWire.owner_bound x.a (profile x.p)
   have := (routeFacts (profile x.p)).1
   have small : x.rowIndex < 2^64 := bound.trans_le (Nat.pow_le_pow_right (by decide) (by omega))
   rw [BitVec.toNat_ushiftRight,HT3.word,BitVec.toNat_ofNat,Nat.mod_eq_of_lt small,
     Nat.shiftRight_eq_div_pow]
 
 theorem ownerRaw (r : Retained x entry call ringState s out)
-    (lt : m < top (owner (profile x.p))) :
+    (lt : m < OwnerPath.top (PathWire.owner (profile x.p))) :
     rawPair r 0 (r.nodes 0) (Verifier.LoadedPath.direction r.a) m =
       childValues s (chosen x.rowIndex (m+1) (observed (profile x.p) x.rowIndex s)) := by
   have := (routeFacts (profile x.p)).1

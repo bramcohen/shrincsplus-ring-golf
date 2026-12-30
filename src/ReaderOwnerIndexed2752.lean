@@ -12,7 +12,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (quarterValue halfValue tipValue)
 open Alias29.U2752.Signer.Scan.Stores.Menu (High)
 open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (selectByte)
-open Alias29.U2752.SignerLog (Keys)
 open Alias29.Shortage (Ans)
 open Alias29.U2752 (legacy2752)
 open Uniform2752.Digest (Place)
@@ -41,7 +40,7 @@ theorem selectedByte (k e : ℕ) :
     selectByte s k e = Alias29.U2752.Signer.Scan.Stores.Menu.Rom.byte s (2*k+e) := by
   rw [selectByte,Nat.add_assoc] <;> rfl
 
-theorem quarterRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.pos p)
+theorem quarterRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p)
     (o : Fin 64) (loads : LoadAt s L o) {b e : ℕ} (hb : b < 2) (he : e < 2)
     (j : Fin 256) (hj : j.val = 4*o.val+2*b+e)
     {k : ℕ} {n : Fin 5} (ticket : Alias29.U2752.Signer.Scan.Stores.Menu.Rom.byte s (2*k+e) = n.val) :
@@ -54,7 +53,7 @@ theorem quarterRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys
   rw [quarterValue,nonceByte,ticket]
   exact chainRep read pos eq (Alias29.U2752.Signer.MenuMiss.degree s 1) n left right
 
-theorem halfRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.pos p)
+theorem halfRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p)
     (o : Fin 64) (loads : LoadAt s L o) (high : High (initialState legacy2752 .sign input) s)
     (w : Width) (b : ℕ) (hb : b < 2) (k : Fin (halves w)) :
     Represents (halfValue f s o.val b k.val).1
@@ -69,7 +68,7 @@ theorem halfRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.po
     omega
   exact chainRep read pos eq (Alias29.U2752.Signer.MenuMiss.degree s 0) 0 left right
 
-theorem selectedRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.pos p)
+theorem selectedRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p)
     (o : Fin 64) (loads : LoadAt s L o) (high : High (initialState legacy2752 .sign input) s)
     (w : Width) (k : Fin (rootCount w)) :
     Represents (halfValue f s o.val 0 (selectByte s k.val 0)).1 (selectedPair a L w o k).1 ∧
@@ -79,7 +78,7 @@ theorem selectedRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Key
   exact ⟨halfRep read pos o loads high w 0 (by decide) (rootTickets w k).1,
     halfRep read pos o loads high w 1 (by decide) (rootTickets w k).2⟩
 
-theorem selectedRead (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.pos p)
+theorem selectedRead (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p)
     (o : Fin 64) (loads : LoadAt s L o) (high : High (initialState legacy2752 .sign input) s)
     (w : Width) (k : Fin (rootCount w)) :
     tipValue f s o.val (selectByte s k.val 0) (selectByte s k.val 1) =

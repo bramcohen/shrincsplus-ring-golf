@@ -7,7 +7,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -16,12 +16,12 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
 
-open Lazy (Hit record source peer)
+open Alias29.U2752.Signer.Scan.Stores.Owner.Lazy (Hit record source peer)
 open Deep (linked)
 variable {h : Height} {s t u v : MachineState} {A c : ℕ → ℕ} {L : Finset (Slot h)}
   {j n k r : ℕ}
 
-theorem matchReady (hit : Hit h (linked h s) u j n k r) (row : Lazy.Row s j n k)
+theorem matchReady (hit : Hit h (linked h s) u j n k r) (row : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k)
     (lo : 1 < j) (ports : TopHash.Ports s) : TopHash.PairReady u :=
   hit.ready (Deep.rowLink h row) lo
     ⟨ports.mode,ports.src,ports.bytes,ports.dst,ports.radix⟩
@@ -41,7 +41,7 @@ theorem Layout.operands (a : Layout h A c u) (hit : Hit h (linked h s) u j n k r
   have dp : k+r < c (peer j n) := by rw [d.otherCount]; exact hit.bound
   have src := recEq (source j n) (n/2) (by unfold source; omega) (by unfold source; omega) ds
   have dst := recEq (peer j n) (k+r) (by unfold peer; omega) (by unfold peer; omega) dp
-  rw [hit.lo,hit.hi,Lazy.left,Lazy.right,Lazy.drawn,Lazy.partner,src,dst]
+  rw [hit.lo,hit.hi,Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.left,Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.right,Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.drawn,Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.partner,src,dst]
   rcases (show n%2 = 0 ∨ n%2 = 1 by omega) with e|e
   · simp only [operand,source,peer,e,if_true,Nat.add_zero,Nat.sub_zero,
       show (0:ℕ) ≠ 1 by decide,if_false] at ds dp ⊢
@@ -99,7 +99,7 @@ theorem Layout.branch (a : Layout h A c u) (lo : 1 < j) (hi : j < h.count)
   constructor
   · intro eq
     by_contra bad
-    exact Lazy.frame_ne (j := j/2) (by omega) (by omega) eq
+    exact Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_ne (j := j/2) (by omega) (by omega) eq
   · intro low
     rw [show j/2 = 1 by omega]
     rfl

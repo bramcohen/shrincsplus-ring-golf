@@ -7,7 +7,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Stores (atByte)
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open TopSeek
 set_option autoImplicit false
 set_option maxRecDepth 26000
@@ -31,7 +31,7 @@ theorem resumeReady (tip : FirstTip h a s) (vac : Vacant h a)
   have width := Stores.Owner.Heap.width h
   have lo : 1 ≤ parentIndex h := by cases h <;> decide
   have hi : parentIndex h < h.count := by cases h <;> decide
-  have src : Lazy.source (parentIndex h) 0 = h.count := by cases h <;> rfl
+  have src : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.source (parentIndex h) 0 = h.count := by cases h <;> rfl
   have v := vac.root.ready.active.kept tip.toKept
   have update := menu_update (j := h.count) (by omega) e out
   have active : Active h t (firstCounts h) :=
@@ -39,7 +39,7 @@ theorem resumeReady (tip : FirstTip h a s) (vac : Vacant h a)
       (out.saved _ (by decide)).trans v.root,(out.saved _ (by decide)).trans v.pass,
       ⟨out.ports.mode,out.ports.src,out.ports.len,out.ports.dst,out.divisor.trans v.ports.radix⟩⟩
   have wait := (vac.waiting _ lo hi).kept tip.toKept
-  have change : Stores.Owner.Heap.Update s t (Lazy.source (parentIndex h) 0) 1 := by
+  have change : Stores.Owner.Heap.Update s t (Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.source (parentIndex h) 0) 1 := by
     rw [src]; exact update
   obtain ⟨step,draw⟩ := wait.fulfilled change lo
   rw [src] at draw
@@ -52,7 +52,7 @@ theorem resumeReady (tip : FirstTip h a s) (vac : Vacant h a)
 
 structure Restarted (h : Height) (s t : MachineState) : Prop where
   before : Ready h s (parentIndex h) 0
-  out : Lazy.Advanced h (linked h s) t (parentIndex h) 0 0
+  out : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Advanced h (linked h s) t (parentIndex h) 0 0
   active : Active h t (firstCounts h)
   waiting : Waiting t (firstCounts h) (parentIndex h) 1
 

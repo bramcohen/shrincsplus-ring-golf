@@ -65,7 +65,7 @@ theorem orderCells (s : MachineState) (p : Word × Word) (v : Word) (j : ℕ)
 
 theorem Retained.routeWord (r : Retained x d w z s i) (l : Layer) :
     Verifier.PathBudget.leafIndex (wireIndex l) (leafWord r.a (wireIndex l)) =
-      HT3.word (Lower.route (lower l) (row x.p l)) := by
+      HT3.word (Lower.route (lower l) (Attached.Route.row x.p l)) := by
   cases l with
   | ht0 => exact r.directionZero
   | ht1 => exact r.directionOne
@@ -86,8 +86,8 @@ theorem StageReturn.merge (stage : StageReturn x d l before out)
     (r : Retained x d w z s i) {pairs : Lower.Pairs} (pick : Picked x.p l pairs out)
     (hm : m < repeats (profileIndex r.a) (wireIndex l).succ) :
     let q := wireIndex l
-    let f := fun j => packCell out (Lower.chosen (lower l) (row x.p l) (j+1) pairs)
-    let opposite := readSibling out (Lower.sibling (lower l) (row x.p l) (m+1) pairs)
+    let f := fun j => packCell out (Lower.chosen (lower l) (Attached.Route.row x.p l) (j+1) pairs)
+    let opposite := readSibling out (Lower.sibling (lower l) (Attached.Route.row x.p l) (m+1) pairs)
     f (m+1) = PathMerge.parent (x.h (TopHash.packet
       (Verifier.PathFold.words (treeKind q) (Verifier.DrawEntry.tree r.a q)
         (r.dirAt q >>> m) (BitVec.ofNat 64 (shallow (profileIndex r.a) q+1) + BitVec.ofNat 64 m)
@@ -102,7 +102,7 @@ theorem StageReturn.merge (stage : StageReturn x d l before out)
     have := maxDepth_eq x.p l
     omega
   have step := arc.selectedParent hit view pick (show m+1 < depth x.p l from lim)
-  have ord := orderCells out (pairs (m+1)) (HT3.word (Lower.route (lower l) (row x.p l)))
+  have ord := orderCells out (pairs (m+1)) (HT3.word (Lower.route (lower l) (Attached.Route.row x.p l)))
     (m+1) small
   rw [← stepDirection] at ord
   rw [walkHeader l x.p m lim,same,← ord,mergeFold] at step

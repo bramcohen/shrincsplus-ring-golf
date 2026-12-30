@@ -90,15 +90,15 @@ theorem Retained.ownerDir (r : Retained x d w z s i) :
   have low : (Alias29.Digest.limbs q.val).1.val % 2^64 =
       (r.a.val.extractLsb' 0 64).toNat := by
     exact (Alias29.Digest.rawBits_low q.val).trans (Alias29.Images.Hot.xraw_nat r.a.val).symm
-  have h : Verifier.OwnerRoot.depth r.a = OwnerPath.height (owner (profile x.p)) := by
+  have h : Verifier.OwnerRoot.depth r.a = OwnerPath.height (PathWire.owner (profile x.p)) := by
     rw [Verifier.OwnerRoot.depth_eq,← r.idx]
-    exact (show ∀ k : Fin 4, 4 + k.val % 2 + k.val / 2 = OwnerPath.height (owner k)
+    exact (show ∀ k : Fin 4, 4 + k.val % 2 + k.val / 2 = OwnerPath.height (PathWire.owner k)
       by decide +kernel) (profileIndex r.a)
   change HT3.word ((Verifier.RingDigits.routeOf r.a).1.val % 2^Verifier.OwnerRoot.depth r.a) =
     HT3.word (PathWire.ownerRow x.a (profile x.p))
   rw [route,h,PathWire.ownerRow,r.digest,← low]
-  have div : 2^OwnerPath.height (owner (profile x.p)) ∣ 64 :=
-    (show ∀ k : Fin 4, 2^OwnerPath.height (owner k) ∣ 64 by decide +kernel) _
+  have div : 2^OwnerPath.height (PathWire.owner (profile x.p)) ∣ 64 :=
+    (show ∀ k : Fin 4, 2^OwnerPath.height (PathWire.owner k) ∣ 64 by decide +kernel) _
   have same : ∀ n : ℕ, n / 2^29 % 64 = n % 2^64 / 2^29 % 64 := by intro n; omega
   rw [same,
     Nat.mod_mod_of_dvd _ div]
@@ -106,8 +106,8 @@ theorem Retained.ownerDir (r : Retained x d w z s i) :
 theorem Retained.ownerPair (r : Retained x d w z s i) :
     rawPair r 0 (r.nodes 0) (Verifier.LoadedPath.direction r.a)
       (repeats (profileIndex r.a) 0) = r.pair 0 := by
-  have h : ∀ k : Fin 4, repeats k 0 = OwnerPath.top (owner k) ∧
-      OwnerPath.top (owner k) < 64 := by decide +kernel
+  have h : ∀ k : Fin 4, repeats k 0 = OwnerPath.top (PathWire.owner k) ∧
+      OwnerPath.top (PathWire.owner k) < 64 := by decide +kernel
   rw [rawPair,r.ownerDir,r.idx,(h _).1]
   exact pack_order s _ (HT3.word x.rowIndex) _ (h (profile x.p)).2
     (PathWire.observed_top (profile x.p) x.rowIndex s)

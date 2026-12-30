@@ -21,7 +21,7 @@ variable {sk : SecretKey} {m : Message} {sa : Salt} {a : BitVec 256}
 
 theorem ownerReferenceBound (paths : LaunchSupply sk m)
     (top : evalWithAnswerFn h (Top.root Top.scanFull sk) = some pair)
-    (reach : Reached 0 p (S sk m sa a) h) :
+    (reach : Uniform2752.GiveUp.LogRows.Reached 0 p (S sk m sa a) h) :
     ((S sk m sa a).r1 h p).2.2 < newCT 0 := by
   obtain ⟨tree,ready⟩ := paths h pair top
   exact recordBoundEvery p .ht0 (.branch p.2) (fun x => (x,p.2)) 0 p.1 rfl rfl

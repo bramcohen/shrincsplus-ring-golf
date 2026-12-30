@@ -8,7 +8,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.S2795.Wire (mkQuery)
 open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (tipWords joinWords joinHeader joinValue decoded)
 open Alias29.U2752.Signer.MenuChain (Triple)
-open Alias29.U2752.SignerLog (Keys)
 open Alias29.Shortage (Ans)
 open Uniform2752.Digest (Place)
 set_option autoImplicit false
@@ -31,15 +30,15 @@ theorem tipHeader (left : Represents l x) (right : Represents r y) :
   rw [BitVec.or_comm,← BitVec.or_assoc,addShift (1280 ||| l.hi <<< (40 : ℕ)) r.hi 41 (by decide) (by omega),small]
   omega
 
-theorem tipPosition (pos : (s.getMem 4320).toNat = Keys.pos p) (j : Fin 64) :
+theorem tipPosition (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p) (j : Fin 64) :
     (s.getMem 4320 ||| BitVec.ofNat 64 j.val <<< (48 : ℕ)).toNat =
-      Keys.pos p + j.val * 2^48 := by
-  have := Keys.pos_lt p
+      Alias29.U2752.SignerLog.Keys.pos p + j.val * 2^48 := by
+  have := Alias29.U2752.SignerLog.Keys.pos_lt p
   have := j.isLt
   rw [addShift (s.getMem 4320) (BitVec.ofNat 64 j.val) 48 (by decide) (by omega),BitVec.toNat_ofNat,pos]
   omega
 
-theorem tipRead (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.pos p)
+theorem tipRead (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p)
     (j : Fin 64) (left : Represents l x) (right : Represents r y) :
     decoded (f (mkQuery 1 le_rfl (tipWords (s.getMem 4320) (BitVec.ofNat 64 j.val) l r))) =
       labelDec (a (.tip j x y)) := by
@@ -52,7 +51,7 @@ theorem tipRead (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.po
     omega
   rw [queryOfEight _ _ _ eq,read _] <;> rfl
 
-theorem mergeRead (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.pos p)
+theorem mergeRead (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Keys.pos p)
     (u v : Label) {H d i : ℕ} {h : Fin 5} {j : Fin 32}
     (height : H-1-d = h.val) (index : i-2^d = j.val) :
     joinValue f (joinHeader H d i) (s.getMem 4320) (u,v) =

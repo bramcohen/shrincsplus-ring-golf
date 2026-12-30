@@ -12,7 +12,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (bump beginAt endAt limitAt)
 open Signer.OwnerTip (w read small)
 open WordMem
@@ -43,14 +43,14 @@ theorem HalfRound {x : Word} (h : Half x) : (x.truncate 32).zeroExtend 64 = x :=
 
 def TipRead (oracle : Hash) (p : Place) (h : Height) (L : Finset (Cache.Slot h))
     (t : MachineState) (j : ℕ) (x : Word) : Prop :=
-  ∃ s z v u a i, Alias29.U2752.Signer.OwnerMenu.Entry s h.tip (baseAt j) a i ∧
-    read s (baseAt j+40) = j-h.count ∧ OfferAt p s ∧
-    Alias29.U2752.Signer.OwnerMenu.Back oracle s z v h.tip (baseAt j) a i ∧
-    Alias29.U2752.Signer.OwnerTip.Done v u h.tip (baseAt j) a i ∧ Alias29.U2752.Signer.OwnerMenu.Result oracle s z u h.tip (baseAt j) a i ∧
-    Lower.children t x = (Stores.Cached.ptr (args s (baseAt j) a i) s 0,
-      Stores.Cached.ptr (args s (baseAt j) a i) s 1) ∧
-    packCell t x = PathMerge.parent (reply oracle s z (baseAt j) a i) ∧
-    StoredTag (packCell t x) 256 (stamp t x) ∧ Cache.RootQuery L s z t (baseAt j) a i
+  ∃ s z v u a i, Alias29.U2752.Signer.OwnerMenu.Entry s h.tip (Stores.Owner.Heap.baseAt j) a i ∧
+    read s (Stores.Owner.Heap.baseAt j+40) = j-h.count ∧ OfferAt p s ∧
+    Alias29.U2752.Signer.OwnerMenu.Back oracle s z v h.tip (Stores.Owner.Heap.baseAt j) a i ∧
+    Alias29.U2752.Signer.OwnerTip.Done v u h.tip (Stores.Owner.Heap.baseAt j) a i ∧ Alias29.U2752.Signer.OwnerMenu.Result oracle s z u h.tip (Stores.Owner.Heap.baseAt j) a i ∧
+    Lower.children t x = (Stores.Cached.ptr (args s (Stores.Owner.Heap.baseAt j) a i) s 0,
+      Stores.Cached.ptr (args s (Stores.Owner.Heap.baseAt j) a i) s 1) ∧
+    packCell t x = PathMerge.parent (reply oracle s z (Stores.Owner.Heap.baseAt j) a i) ∧
+    StoredTag (packCell t x) 256 (stamp t x) ∧ Cache.RootQuery L s z t (Stores.Owner.Heap.baseAt j) a i
 
 variable {x : Paid} {L : Finset (Cache.Slot h)}
 
@@ -69,7 +69,7 @@ theorem Origins.tipRead (o : Origins x h A c L t) (lay : Layout h A c t)
   have fresh : e j < bump e j 1 j := by rw [bump,if_pos rfl]; omega
   have copy := after.copy j lo hi _ fresh
   obtain ⟨entry,num⟩ := cut.entry old leaf hi
-  let g := args s (baseAt j) (A j) (e j)
+  let g := args s (Stores.Owner.Heap.baseAt j) (A j) (e j)
   have dest : g.dest = w (A j+32*e j) := rfl
   have packed : packCell t (w (A j+32*e j)) = packCell u g.dest := copy.packed
   refine ⟨s,z,v,u,A j,e j,entry,num,pos,back,done,result,?_,?_,?_,query⟩

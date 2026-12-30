@@ -50,7 +50,7 @@ theorem KeptHead.plainRuns (head : KeptHead r) (low : r.lowerTables Y)
   obtain ⟨st,calls,build,buf,_,sel⟩ := head.bufferAt l
   obtain ⟨hf,small⟩ := selectedBound x.p l
   rw [head.addressAt l j]
-  let q := plainAddr l ((r.lowerStart l).getReg .x11) (row x.p l) j
+  let q := plainAddr l ((r.lowerStart l).getReg .x11) (Attached.Route.row x.p l) j
   have runs := build.marks hf sel (low l) hd (plainLaw x.h q hj)
     (fun _ _ leaf col idx _ pack => plainReady pack hd small leaf col idx)
   obtain ⟨X,cell,step⟩ := runs.move hd buf k hk
@@ -70,7 +70,7 @@ theorem KeptHead.foldRuns (head : KeptHead r) (low : r.lowerTables Y)
   obtain ⟨st,calls,build,buf,_,sel⟩ := head.bufferAt l
   obtain ⟨hf,small⟩ := selectedBound x.p l
   rw [head.addressAt l]
-  let q := plainAddr l ((r.lowerStart l).getReg .x11) (row x.p l) j
+  let q := plainAddr l ((r.lowerStart l).getReg .x11) (Attached.Route.row x.p l) j
   have runs := build.marks hf sel (low l) hd (foldLaw x.h q (Y (wireIndex l)) pos)
     (fun _ _ leaf col idx prev pack => foldReady pack hd small leaf col idx prev)
   obtain ⟨X,cell,step⟩ := runs.move hd buf k hk
