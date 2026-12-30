@@ -5440,6 +5440,7 @@ globs = [
   "SourceAgeBlock2752",
   "SourceAgeClip2752",
   "SourceAgeRows2752",
+  "SourceAgeSum2752",
   "SourceAxisOrder2752",
   "SourceBatch2752",
   "SourceBinomial2752",
