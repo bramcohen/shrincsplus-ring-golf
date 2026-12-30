@@ -10,6 +10,28 @@ Below are the projections to retain while constructing those inputs.
 The argument stops at the current issue. The subsequent verifier
 history and descent use ReaderVerifierRelease2752.
 
+## Named inputs still open
+
+The following boundaries apply to the Lean transcription on this
+branch. The later arguments describe how to supply the inputs.
+
+* Exclusion in ReaderWriterReplay2752 assumes ReplayFacts for the
+  visit and stage comparison, Owner for owner presence at a retained
+  place after both upper passes, and positive for the existence of a
+  successful visit at each retained place. None of these three is
+  proved here. In particular, Owner transports isSome across changes
+  of salt and digest at that place. No equality of returned payloads
+  follows from that transport.
+* Both lastWriter and split in ReaderWriterActive2752 take Inputs.
+  Through Prepared and Payments this includes Offered. At a retained
+  offer, for every Tail, Offered already requires a signature v with
+  payload equal to some (pack v) and VerifierRelease.Fields v for the
+  attached path. Deriving this service-side equality from the installed
+  data remains open. The two theorems use it.
+* The indexed invocation invariant is a paper argument only on this
+  branch. See [ReaderIndexedPackets](ReaderIndexedPackets2752.md).
+  The numbering argument below does not establish the invariant in Lean.
+
 ## One honest execution
 
 Fix the usable copy and **both** coordinates throughout. Abbreviate
@@ -205,7 +227,7 @@ payment has its pre-increment j as ordinal, hence a launch ordinal
 in Fin 15, also embeddable in Fin 26. Count one entry to the owner
 per payment, keeping internal callbacks as separate trace positions.
 
-## Why paid excludes at its address
+## Exclusion assuming ReplayFacts, Owner and positive
 
 For Scan.excluded suppose a retained v matches the failing address.
 Use the four successful records for v from the usable preparation.
@@ -257,7 +279,7 @@ For a closed guard peel the steps of the original dispatch or
 refusal to 0x136c. In particular no proof of a converse to
 RowSupply, which hides the identity of the failed visit, is needed.
 
-## Indexed invocation invariant
+## Indexed invocation invariant on paper
 
 Use the Ix, X, packet and exact_tp of
 [ReaderIndexedPackets](ReaderIndexedPackets2752.md), with scatter
@@ -315,7 +337,7 @@ trace and the same indexed data. One must not infer that the actual
 signer traverses the allTrees enumeration or use set cardinality
 for invocation counts.
 
-## From a retained winner to lastWriter
+## Proposed supply of Offered for lastWriter
 
 Use nonce_index and the installed start equality to identify the
 frame at u with (d.line (r m) u,m). The good/layout/token comparison
