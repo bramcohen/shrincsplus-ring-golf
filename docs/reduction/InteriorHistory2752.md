@@ -711,3 +711,7 @@ factors the actual Vector11 average into block probabilities. Each
 block uses its own injection into helper labels and one shared
 target digit. HistoryTape.avg_restrict now allows arbitrary finite
 nonempty alphabets.
+
+[HistoryTicket](../../src/Uniform2752InteriorHistoryTicket.lean)
+pulls the vector product back to the actual bucket and target draw,
+retaining the core, column and residual coordinates together.
