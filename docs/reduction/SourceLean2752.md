@@ -1382,3 +1382,5 @@ prefixDigit z (y−z) (N−y) (N−y) 1 1, whose bound at one is
 5^z 3^(y−z) 2^(N−y). Substitute directly in firstMix and fastMix.
 Their lists are equal coefficient by coefficient, hence no further
 linearity argument is needed.
+
+[SourceMixDigit2752](../../src/SourceMixDigit2752.lean) reads both mixes from the prefix word. For A=2, B=0 through 8, n=26−B and r=0 through 28 the standalone word check took 12.4 ms versus 291 ms for the double sum. Both evaluated to the sum of the values at one without axioms.
