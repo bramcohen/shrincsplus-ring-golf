@@ -54,11 +54,12 @@ private theorem copyStorageWord (out : Row2.Output s t d) (hi : d ≤ 6)
 
 attribute [local irreducible] price
 
-theorem rowsTraced {p : Place} {v u : MachineState} {k : ℕ} (h : Hash) (lo : 4 ≤ d) (hi : d ≤ 6)
+-- SignLogOwnerDeepReplay2752.md
+theorem rowsTracedWithCopy {p : Place} {v u : MachineState} {k : ℕ} (h : Hash) (lo : 4 ≤ d) (hi : d ≤ 6)
     (pre : Metadata h s v k) (hdr : RowHeader v p) (rows : Stamped h v u (price d 44) (allowance 44 (price d 44)))
     (here : u.pc = pc 218) (out : Start d 1 u) (frame : Frame v u) :
     ∃ t, Charge h s t (price d 44) 32853187 ∧ AtClear d s t ∧ Row2.Output u t d ∧
-      ExtraFrame s t ∧ RowTrace h p d s t := by
+      ExtraFrame s t ∧ RowTrace h p d s t ∧ Quiet h u t (457+80*2^d) := by
   have r := pre.data
   have first := Quiet.ofSteps pre.steps pre.prefixRun
   obtain ⟨work,aligned,bound⟩ := out.short
@@ -74,7 +75,7 @@ theorem rowsTraced {p : Place} {v u : MachineState} {k : ℕ} (h : Hash) (lo : 4
   have low (a : Word) (la : 4192 ≤ a.toNat) (ua : a.toNat < 5552) :
       t.getMem a = v.getMem a :=
     (result.keep hi a (.inr (.inr (by omega)))).trans (frame a (by unfold Safe; omega))
-  refine ⟨t,path.weaken budget,⟨⟨result.pc,result.state,?_,result.owners,?_,?_,?_,u,result⟩,?_,?_,?_⟩,result,?_,?_⟩
+  refine ⟨t,path.weaken budget,⟨⟨result.pc,result.state,?_,result.owners,?_,?_,?_,u,result⟩,?_,?_,?_⟩,result,?_,?_,copy⟩
   · rw [result.keep hi 4376 (Or.inr (Or.inr (by decide))), out.height]
   · intro a ha
     exact (result.keep hi a (.inl ha)).trans ((frame a (safeRetryWord ha)).trans (r.retry a ha))
@@ -117,6 +118,16 @@ theorem rowsTraced {p : Place} {v u : MachineState} {k : ℕ} (h : Hash) (lo : 4
     exact ⟨_,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ beginPath trace) endPath,
       by omega⟩
 
+theorem rowsTraced {p : Place} {v u : MachineState} {k : ℕ} (h : Hash) (lo : 4 ≤ d) (hi : d ≤ 6)
+    (pre : Metadata h s v k) (hdr : RowHeader v p) (rows : Stamped h v u (price d 44) (allowance 44 (price d 44)))
+    (here : u.pc = pc 218) (out : Start d 1 u) (frame : Frame v u) :
+    ∃ t, Charge h s t (price d 44) 32853187 ∧ AtClear d s t ∧ Row2.Output u t d ∧
+      ExtraFrame s t ∧ RowTrace h p d s t := by
+  obtain ⟨t,path,clear,output,extra,trace,_⟩ :=
+    rowsTracedWithCopy h lo hi pre hdr rows here out frame
+  exact ⟨t,path,clear,output,extra,trace⟩
+
+#print axioms rowsTracedWithCopy
 #print axioms ExtraFrame.trans
 #print axioms rowsTraced
 end Alias29.U2752.Signer.Scan.RingRows.LogCharge

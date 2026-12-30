@@ -1,10 +1,11 @@
+import SignLogOwnerDeepCalls2752
 import SignLogRingReadRaw2752
 import SignLogA5RingRange2752
 import SignLogA5Stamp2752
 import SignLogRingTwinDescend2752
 
 /-! Strengthen the stamped row induction to keep the serial and child
-reads at exactly the same endpoints. See SignLogRingRead2752.md. -/
+reads at exactly the same endpoints. See SignLogRingRead2752.md and SignLogOwnerDeepReplay2752.md. -/
 
 namespace Alias29.U2752.Signer.Scan.RingRows.Twin
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
@@ -19,8 +20,8 @@ set_option maxHeartbeats 2200000
 variable {s t u v : MachineState} {b d j i n k : ℕ}
 
 private structure RecordedBoth (h : Hash) (s t u v : MachineState) (serial : Word) (cost : Nat) : Prop where
-  left : Stamped h s u 1 cost
-  right : Stamped h t v 1 cost
+  left : FixedStamp h s u 1 cost
+  right : FixedStamp h t v 1 cost
   l : Called s u serial
   r : Called t v serial
   frame : OffPacket s u
@@ -29,12 +30,13 @@ private structure RecordedBoth (h : Hash) (s t u v : MachineState) (serial : Wor
   value : Value u v
 
 private theorem seedsTrace (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 94) (y : t.pc = pc 94)
-    (eq : Common s t) (base : t.getReg .x4 = s.getReg .x4) :
+    (eq : Common s t) (base : t.getReg .x4 = s.getReg .x4)
+    (deep : DeepSerial (s.getReg .x4 + w (256*35))) :
     ∃ u v, RecordedBoth h s t u v (s.getReg .x4 + w (256*35)) 24 ∧ u.getReg .x3 = 135 ∧ SerialBound 45 35 u := by
   obtain ⟨_,b,c⟩ := seed_exact x l h
-  have a := Stamped.seedRun x l h
+  have a := FixedStamp.seedRun x l h deep
   obtain ⟨_,e,f⟩ := seed_exact y r h
-  have d := Stamped.seedRun y r h
+  have d := FixedStamp.seedRun y r h (by rw [base]; exact deep)
   rw [base] at e
   have same := seedQ l r eq.header eq.pad eq.low eq.high base
   have ans := reply (s := seed.res.toState s) (t := seed.res.toState t) h
@@ -45,13 +47,14 @@ private theorem seedsTrace (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 9
 private theorem pairsTrace (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 136) (y : t.pc = pc 136)
     (eq : Common s t) (serial : t.getReg .x28 = s.getReg .x28) (first : Value s t)
     (e16 : t.getReg .x16 = s.getReg .x16) (e17 : t.getReg .x17 = s.getReg .x17)
-    (e18 : t.getReg .x18 = s.getReg .x18) :
+    (e18 : t.getReg .x18 = s.getReg .x18)
+    (deep : DeepSerial (s.getReg .x28)) :
     ∃ u v, RecordedBoth h s t u v (s.getReg .x28) 34 ∧ PairRead h s u ∧ u.getReg .x3 = s.getReg .x3 ∧
       (∀ j n, s.getReg .x3 = 131 → SerialBound j n u) := by
   obtain ⟨_,b,c⟩ := pair_exact x l h
-  have a := Stamped.pairRun x l h
+  have a := FixedStamp.pairRun x l h deep
   obtain ⟨_,e,f⟩ := pair_exact y r h
-  have d := Stamped.pairRun y r h
+  have d := FixedStamp.pairRun y r h (by rw [serial]; exact deep)
   rw [serial] at e
   have same := pairQ l r eq.header eq.pad serial first.low first.mid first.high e16 e17 e18
   have ans := reply (s := pair.res.toState s) (t := pair.res.toState t) h
@@ -60,13 +63,14 @@ private theorem pairsTrace (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 1
     pairRead h l,rfl,fun j n rad => pairBound j n (s := answer h (pair.res.toState s)) rad⟩
 
 private theorem linksTrace (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 168) (y : t.pc = pc 168)
-    (eq : Common s t) (serial : t.getReg .x28 = s.getReg .x28) (first : Value s t) :
+    (eq : Common s t) (serial : t.getReg .x28 = s.getReg .x28) (first : Value s t)
+    (deep : DeepSerial (s.getReg .x28 - 256)) :
     ∃ u v, RecordedBoth h s t u v (s.getReg .x28 - 256) 27 ∧ (s.getMem 4112 = 0 → LinkRead h s u) ∧
       (∀ j n, SerialBound j (n+1) s → SerialBound j n u) := by
   obtain ⟨_,b,c⟩ := link_exact x l h
-  have a := Stamped.linkRun x l h
+  have a := FixedStamp.linkRun x l h deep
   obtain ⟨_,e,f⟩ := link_exact y r h
-  have d := Stamped.linkRun y r h
+  have d := FixedStamp.linkRun y r h (by rw [serial]; exact deep)
   rw [serial] at e
   have same := linkQ l r eq.header eq.pad serial first.low first.mid first.high
   have ans := reply (s := link.res.toState s) (t := link.res.toState t) h
@@ -79,21 +83,21 @@ private theorem RecordedBoth.kept {h : Hash} {tag : Word} {cost : ℕ} (call : R
   fun a ha e => (call.other a ha).trans (Eq.trans e (call.frame a ha).symm)
 
 private theorem turnTrace (h : Hash) (hp : s.pc = pc 193) (slot : Room (s.getReg .x30)) :
-    ∃ z, Stamped h s z 0 10 ∧ Turn s z := by
+    ∃ z, FixedStamp h s z 0 10 ∧ Turn s z := by
   obtain ⟨u,i,a,li,pu,x⟩ := path_write hp slot
   obtain ⟨v,j,d,lj,pv,y⟩ := guard_write pu
   let z := cmpLoop.res.toState v
   have e : Steps image v 1 1 z := symRun_sound cmpLoop (here 202 1 (by decide)) v pv True.intro
   have hold : Hold s z := (x.toHold.trans y.toHold).trans ⟨SymState.regsPreserved rfl _ _,fun _ _ => rfl⟩
-  have run : Stamped h s z 0 10 :=
-    (Stamped.steps h ((a.trans d).trans e) (by rw [hp]; decide)
+  have run : FixedStamp h s z 0 10 :=
+    (FixedStamp.steps h ((a.trans d).trans e) (by rw [hp]; decide)
       (by rw [hp]; decide) (by omega) hold.mem).weaken (by omega)
   refine ⟨z,run,hold,y.base.trans x.base,y.serial.trans x.serial,?_,u,v,x,y,⟨rfl,rfl,rfl,rfl⟩,rfl⟩
   change (if (v.getReg .x4).ult (v.getReg .x28) then pc 168 else pc 203) = _
   rw [y.base,x.base,y.serial,x.serial]
 
 private theorem savingTrace (h : Hash) (hp : s.pc = pc 203) (r : Site d j i n s) (hi : i < width d j) :
-    Stamped h s (save.res.toState s) 0 6 ∧
+    FixedStamp h s (save.res.toState s) 0 6 ∧
     (save.res.toState s).pc = (if i+1 < width d j then pc 91 else pc 209) ∧
     Site d j (i+1) n (save.res.toState s) ∧ Frame s (save.res.toState s) := by
   have room : Room (s.getReg .x20) := by
@@ -105,11 +109,11 @@ private theorem savingTrace (h : Hash) (hp : s.pc = pc 203) (r : Site d j i n s)
   obtain ⟨t,run,pt,site,frame,_⟩ := commit hp r hi
   have endAt : t = save.res.toState s := Row2.LogCharge.same_end run a
   subst t
-  exact ⟨Stamped.steps h run (by rw [hp];decide) (by rw [hp];decide) (by decide) frame,pt,site,frame⟩
+  exact ⟨FixedStamp.steps h run (by rw [hp];decide) (by rw [hp];decide) (by decide) frame,pt,site,frame⟩
 
 private structure RecordedLaunched (h : Hash) (s t u v : MachineState) (b n : ℕ) : Prop where
-  left : Stamped h s u 1 54
-  right : Stamped h t v 1 54
+  left : FixedStamp h s u 1 54
+  right : FixedStamp h t v 1 54
   l : Hold s u
   r : Hold t v
   pc : u.pc = RingRows.pc 193
@@ -120,11 +124,11 @@ private structure RecordedLaunched (h : Hash) (s t u v : MachineState) (b n : �
   keep : Retain s t u v
 
 private theorem begin_columnTrace (h : Hash) (l : Site d j i n s) (x : s.pc = pc 91) :
-    Stamped h s (enter.res.toState s) 0 3 ∧ Hold s (enter.res.toState s) ∧
+    FixedStamp h s (enter.res.toState s) 0 3 ∧ Hold s (enter.res.toState s) ∧
     (enter.res.toState s).pc = (if s.getReg .x31 = 0 then pc 119 else pc 94) ∧
     (enter.res.toState s).getReg .x4 = w (initial i j) := by
   have a := symRun_sound enter (here 91 3 (by decide)) s x True.intro
-  refine ⟨Stamped.steps (n := 3) h a (by rw [x];decide) (by rw [x];decide) (by decide) (fun _ _ => rfl),
+  refine ⟨FixedStamp.steps (n := 3) h a (by rw [x];decide) (by rw [x];decide) (by decide) (fun _ _ => rfl),
     ⟨SymState.regsPreserved rfl _ _,fun _ _ => rfl⟩,?_,?_⟩
   · change (if s.getReg .x31 == 0 then pc 119 else pc 94) = _
     simp only [beq_iff_eq]
@@ -132,7 +136,8 @@ private theorem begin_columnTrace (h : Hash) (l : Site d j i n s) (x : s.pc = pc
     rw [l.index,l.base,factor,w_shl,w_add,initial]
 
 private theorem launchTrace (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
-    (x : s.pc = pc 91) (y : t.pc = pc 91) (eq : Aligned d j s t) (hi : i < width d j) :
+    (x : s.pc = pc 91) (y : t.pc = pc 91) (eq : Aligned d j s t) (hi : i < width d j)
+    (low : 2 ≤ j) (high : j ≤ 45) :
     ∃ u v, RecordedLaunched h s t u v (initial i j) n ∧ ColumnStart h s u i j n ∧ Preserves s u ∧
       (ColumnInput d j s → SerialBound j n u) := by
   obtain ⟨a,f,p,base⟩ := begin_columnTrace h l x
@@ -165,8 +170,9 @@ private theorem launchTrace (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
     have right := g.trans gv
     obtain ⟨w₁,w₂,call,read,rad,pairRad⟩ := pairsTrace h (left.port l.port) (right.port r.port) pu pv
       (eq.common.move left.mem right.mem) tag' vals.toValue vals.r16 vals.r17 vals.r18
-    have lu := Stamped.steps h iu (by rw [p]; decide) (by rw [p]; decide) (by omega) fu.mem
-    have rv := Stamped.steps h iv (by rw [q]; decide) (by rw [q]; decide) (by omega) gv.mem
+      (by rw [tag]; exact deepRange sm low high l.bound)
+    have lu := FixedStamp.steps h iu (by rw [p]; decide) (by rw [p]; decide) (by omega) fu.mem
+    have rv := FixedStamp.steps h iv (by rw [q]; decide) (by rw [q]; decide) (by omega) gv.mem
     have ll := left.trans call.l.toHold
     have rr := right.trans call.r.toHold
     refine ⟨_,_,⟨((a.trans lu).trans call.left).weaken (by omega),
@@ -183,6 +189,7 @@ private theorem launchTrace (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
     obtain ⟨u,v,call,rad,seedRad⟩ := seedsTrace h (f.port l.port) (g.port r.port)
       (p.trans (if_neg nz)) (q.trans (if_neg nz)) (eq.common.move f.mem g.mem)
       (other.trans base.symm)
+      (by rw [base,w_add]; exact deepRange (k := 35) (lt_of_lt_of_le hi (width_max d j)) low high (by decide))
     have ll := f.trans call.l.toHold
     have rr := g.trans call.r.toHold
     refine ⟨_,_,⟨(a.trans call.left).weaken (by decide),(c.trans call.right).weaken (by decide),
@@ -197,8 +204,8 @@ private theorem launchTrace (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
       exact seedRad
 
 private structure RecordedMatched (h : Hash) (s t u v : MachineState) (b n : ℕ) : Prop where
-  left : Stamped h s u n (10+37*n)
-  right : Stamped h t v n (10+37*n)
+  left : FixedStamp h s u n (10+37*n)
+  right : FixedStamp h t v n (10+37*n)
   pc : u.pc = RingRows.pc 203
   other : v.pc = RingRows.pc 203
   l : Hold s u
@@ -211,7 +218,8 @@ private structure RecordedMatched (h : Hash) (s t u v : MachineState) (b n : ℕ
 
 private theorem chainTrace (h : Hash) (cur : Current s t) (ps : s.pc = pc 193) (pt : t.pc = pc 193)
     (l : Port s) (r : Port t) (room : Room (s.getReg .x30))
-    (fit : b + 256*n < 2^64) (x : s.getReg .x4 = w b) (y : s.getReg .x28 = w (b+256*n)) :
+    (fit : b + 256*n < 2^64) (x : s.getReg .x4 = w b) (y : s.getReg .x28 = w (b+256*n))
+    (deep : ∀ k ≤ n, DeepSerial (w (b+256*k))) :
     ∃ u v, RecordedMatched h s t u v b n := by
   induction n using Nat.strong_induction_on generalizing s t with
   | h n ih =>
@@ -237,7 +245,12 @@ private theorem chainTrace (h : Hash) (cur : Current s t) (ps : s.pc = pc 193) (
     | succ n =>
       have step := dest.trans (if_pos (by omega))
       obtain ⟨i,j,call,read,linkRad⟩ := linksTrace h (first.port l) (second.port r) step (same.trans step)
-        next.common next.serial next.value
+        next.common next.serial next.value (by
+          rw [first.serial,y]
+          change DeepSerial (w _ - w 256)
+          rw [w,w,bv_ofNat_sub (by omega) fit,
+            show b+256*(n+1)-256 = b+256*n by omega]
+          exact deep n (by omega))
       have li := first.toHold.trans call.l.toHold
       have rj := second.toHold.trans call.r.toHold
       have front := next.move call.l.toHold call.r.toHold call.value
@@ -249,7 +262,7 @@ private theorem chainTrace (h : Hash) (cur : Current s t) (ps : s.pc = pc 193) (
         congr 1
       obtain ⟨z,q,out⟩ := ih n (by omega) front call.l.next call.r.next (li.port l) (rj.port r)
         (by rw [li.reg .x30 (by decide)]; exact room) (by omega)
-        (call.l.base.trans (first.base.trans x)) serial
+        (call.l.base.trans (first.base.trans x)) serial (fun k hk => deep k (by omega))
       have across : Retain u v i j := fun a ha eq =>
         (call.other a ha).trans (Eq.trans eq (call.frame a ha).symm)
       have tail := across.trans out.keep
@@ -271,8 +284,8 @@ private theorem chainTrace (h : Hash) (cur : Current s t) (ps : s.pc = pc 193) (
       · exact out.written k (by omega) a (hit.move li)
 
 private structure RecordedAdvanced (h : Hash) (d j i n : ℕ) (s t u v : MachineState) : Prop where
-  left : Stamped h s u (1+n) (70+37*n)
-  right : Stamped h t v (1+n) (70+37*n)
+  left : FixedStamp h s u (1+n) (70+37*n)
+  right : FixedStamp h t v (1+n) (70+37*n)
   pc : u.pc = if i+1 < width d j then RingRows.pc 91 else RingRows.pc 209
   other : v.pc = if i+1 < width d j then RingRows.pc 91 else RingRows.pc 209
   l : Site d j (i+1) n u
@@ -291,8 +304,8 @@ private structure RecordedAdvanced (h : Hash) (d j i n : ℕ) (s t u v : Machine
 
 private theorem columnTrace (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
     (x : s.pc = pc 91) (y : t.pc = pc 91) (eq : Aligned d j s t)
-    (hi : i < width d j) (hj : j ≤ 45) : ∃ u v, RecordedAdvanced h d j i n s t u v := by
-  obtain ⟨a,c,beg,start,prior,begRad⟩ := launchTrace h l r x y eq hi
+    (hi : i < width d j) (hj : j ≤ 45) (low : 2 ≤ j) : ∃ u v, RecordedAdvanced h d j i n s t u v := by
+  obtain ⟨a,c,beg,start,prior,begRad⟩ := launchTrace h l r x y eq hi low hj
   have fit : initial i j + 256*n < 2^64 := by
     have := width_max d j
     have := l.bound
@@ -300,6 +313,7 @@ private theorem columnTrace (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
     omega
   obtain ⟨e,f,run⟩ := chainTrace h beg.cur beg.pc beg.other (beg.l.port l.port) (beg.r.port r.port)
     (path_room (l.keep beg.l) hj) fit beg.base beg.serial
+    (fun k hk => deepRange (lt_of_lt_of_le hi (width_max d j)) low hj (hk.trans l.bound))
   have ll := beg.l.trans run.l
   have rr := beg.r.trans run.r
   obtain ⟨lu,pu,site,frame⟩ := savingTrace h run.pc (l.keep ll) hi
@@ -334,8 +348,8 @@ private theorem columnTrace (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
     exact keep a (hit.large (path_room l hj)) (run.written k hk a (hit.move beg.l))
 
 private structure RecordedCompleted (h : Hash) (d j i n : ℕ) (s t u v : MachineState) : Prop where
-  left : Stamped h s u (i*(1+n)) (i*(70+37*n))
-  right : Stamped h t v (i*(1+n)) (i*(70+37*n))
+  left : FixedStamp h s u (i*(1+n)) (i*(70+37*n))
+  right : FixedStamp h t v (i*(1+n)) (i*(70+37*n))
   pc : u.pc = if i < width d j then RingRows.pc 91 else RingRows.pc 209
   other : v.pc = if i < width d j then RingRows.pc 91 else RingRows.pc 209
   l : Site d j i n u
@@ -355,21 +369,21 @@ private structure RecordedCompleted (h : Hash) (d j i n : ℕ) (s t u v : Machin
 
 private theorem columnsTrace (h : Hash) (l : Site d j 0 n s) (r : Site d j 0 n t)
     (x : s.pc = pc 91) (y : t.pc = pc 91) (eq : Aligned d j s t)
-    (hj : j ≤ 45) (hi : i ≤ width d j) : ∃ u v, RecordedCompleted h d j i n s t u v := by
+    (hj : j ≤ 45) (low : 2 ≤ j) (hi : i ≤ width d j) : ∃ u v, RecordedCompleted h d j i n s t u v := by
   induction i with
   | zero =>
     refine ⟨s,t,?_,?_,?_,?_,l,r,fun _ _ => rfl,fun _ _ => rfl,eq,fun _ _ e => e,
       rfl,rfl,fun z => False.elim (by omega),fun c hc => False.elim (by omega),
       (fun _ => rfl),.zero,(fun _ => columnsZero s j n),fun c hc => False.elim (by omega)⟩
-    · simpa only [Nat.zero_mul] using Stamped.refl h s
-    · simpa only [Nat.zero_mul] using Stamped.refl h t
+    · simpa only [Nat.zero_mul] using FixedStamp.refl h s
+    · simpa only [Nat.zero_mul] using FixedStamp.refl h t
     · rw [if_pos (width_pos d j),x]
     · rw [if_pos (width_pos d j),y]
   | succ i ih =>
     have lt : i < width d j := hi
     obtain ⟨u,v,prev⟩ := ih lt.le
     obtain ⟨a,b,next⟩ := columnTrace h prev.l prev.r (prev.pc.trans (if_pos lt))
-      (prev.other.trans (if_pos lt)) prev.eq lt hj
+      (prev.other.trans (if_pos lt)) prev.eq lt hj low
     refine ⟨a,b,?_,?_,next.pc,next.other,next.l,next.r,prev.frame.trans next.frame,
       prev.frame'.trans next.frame',next.eq,prev.keep.trans next.keep,
       next.want.trans prev.want,next.guard.trans prev.guard,fun _ => next.radix,?_,fun h => False.elim (by omega),.succ prev.log next.log,?_,?_⟩
@@ -403,9 +417,9 @@ private theorem columnsTrace (h : Hash) (l : Site d j 0 n s) (r : Site d j 0 n t
       · exact next.keep z (hit.large (path_room l hj)) (prev.hit c (by omega) k hk z hit)
 
 private structure RecordedFinished (h : Hash) (d j : ℕ) (s t u v : MachineState) : Prop where
-  left : Stamped h s u (width d (j+1)*(1+degree s (j+1)))
+  left : FixedStamp h s u (width d (j+1)*(1+degree s (j+1)))
     (allowance 1 (width d (j+1)*(1+degree s (j+1))))
-  right : Stamped h t v (width d (j+1)*(1+degree s (j+1)))
+  right : FixedStamp h t v (width d (j+1)*(1+degree s (j+1)))
     (allowance 1 (width d (j+1)*(1+degree s (j+1))))
   pc : u.pc = if 2 ≤ j then RingRows.pc 63 else RingRows.pc 218
   other : v.pc = if 2 ≤ j then RingRows.pc 63 else RingRows.pc 218
@@ -428,15 +442,15 @@ private theorem rowTrace (h : Hash) (l : Start d (j+1) s) (r : Start d (j+1) t)
   obtain ⟨q,o,c,oc,qy,qr,qm,qt⟩ := setup_exact y r hj
   rw [eq.degree_eq (j := j+1) hj] at qr
   have first := align eq hj ready pt qt pm qm
-  obtain ⟨u,v,body⟩ := columnsTrace h pl qr px qy first hj le_rfl
+  obtain ⟨u,v,body⟩ := columnsTrace h pl qr px qy first hj (by omega) le_rfl
   have pu := body.pc.trans (if_neg (lt_irrefl _))
   have pv := body.other.trans (if_neg (lt_irrefl _))
   obtain ⟨e,eu,pe,re,me⟩ := finish pu hj body.l
   obtain ⟨f,fv,pf,rf,mf⟩ := finish pv hj body.r
-  have left := ((Stamped.steps h a (by rw [x];decide) (by rw [x];decide) (by omega) (fun a _ => congrFun pm a)).trans
-    body.left).trans (Stamped.steps h eu (by rw [pu];decide) (by rw [pu];decide) (by decide) (fun a _ => congrFun me a))
-  have right := ((Stamped.steps h c (by rw [y];decide) (by rw [y];decide) (by omega) (fun a _ => congrFun qm a)).trans
-    body.right).trans (Stamped.steps h fv (by rw [pv];decide) (by rw [pv];decide) (by decide) (fun a _ => congrFun mf a))
+  have left := ((FixedStamp.steps h a (by rw [x];decide) (by rw [x];decide) (by omega) (fun a _ => congrFun pm a)).trans
+    body.left).trans (FixedStamp.steps h eu (by rw [pu];decide) (by rw [pu];decide) (by decide) (fun a _ => congrFun me a))
+  have right := ((FixedStamp.steps h c (by rw [y];decide) (by rw [y];decide) (by omega) (fun a _ => congrFun qm a)).trans
+    body.right).trans (FixedStamp.steps h fv (by rw [pv];decide) (by rw [pv];decide) (by decide) (fun a _ => congrFun mf a))
   rw [Nat.zero_add,Nat.add_zero] at left right
   have fl : Frame s e := (Frame.trans (fun a _ => congrFun pm a) body.frame).trans
     (fun a _ => congrFun me a)
@@ -464,8 +478,8 @@ private theorem rowTrace (h : Hash) (l : Start d (j+1) s) (r : Start d (j+1) t)
     exact last z (matchAt.large (path_room pl hj)) (body.hit i hi m hm z matchAt)
 
 private structure RecordedDescended (h : Hash) (d k : ℕ) (s t u v : MachineState) : Prop where
-  left : Stamped h s u (blocks s d k) (allowance k (blocks s d k))
-  right : Stamped h t v (blocks s d k) (allowance k (blocks s d k))
+  left : FixedStamp h s u (blocks s d k) (allowance k (blocks s d k))
+  right : FixedStamp h t v (blocks s d k) (allowance k (blocks s d k))
   pc : u.pc = RingRows.pc 218
   other : v.pc = RingRows.pc 218
   l : Start d 1 u
@@ -487,7 +501,7 @@ private theorem descendTrace (h : Hash) (k : ℕ) (hk : k ≤ 44) (l : Start d (
   induction k generalizing s t with
   | zero =>
     rw [if_neg (by decide)] at x y
-    exact ⟨s,t,Stamped.refl h s,Stamped.refl h t,x,y,l,r,fun _ _ => rfl,fun _ _ => rfl,
+    exact ⟨s,t,FixedStamp.refl h s,FixedStamp.refl h t,x,y,l,r,fun _ _ => rfl,fun _ _ => rfl,
       eq,fun _ _ e => e,(ready (by decide)).2,.done,(fun _ => rangeZero s),fun j hj lt => False.elim (by omega)⟩
   | succ k ih =>
     rw [if_pos (by omega)] at x y
@@ -512,6 +526,19 @@ private theorem descendTrace (h : Hash) (k : ℕ) (hk : k ≤ 44) (l : Start d (
         exact last.keep z (sel.large (by omega)) (first.hit z sel)
       · exact last.hit j hj (by omega) z (sel.move (by omega) first.frame)
 
+theorem descendFixed (h : Hash) (k : ℕ) (hk : k ≤ 44)
+    (l : Start d (k+1) s) (r : Start d (k+1) t)
+    (x : s.pc = if 2 ≤ k+1 then pc 63 else pc 218)
+    (y : t.pc = if 2 ≤ k+1 then pc 63 else pc 218)
+    (eq : Common s t) (ready : ReadyPair d (k+1) s t) :
+    ∃ u v, Descended h d k s t u v ∧
+      FixedStamp h s u (blocks s d k) (allowance k (blocks s d k)) ∧
+      FixedStamp h t v (blocks s d k) (allowance k (blocks s d k)) ∧
+      (RowInput d (k+1) s → RangeResult s u k) ∧ DescentLog h d k s u := by
+  obtain ⟨u,v,both⟩ := descendTrace h k hk l r x y eq ready
+  exact ⟨u,v,⟨both.left.original.bill,both.right.original.bill,both.pc,both.other,both.l,both.r,
+    both.frame,both.frame',both.common,both.keep,both.data,both.hit⟩,both.left,both.right,both.bounded,both.log⟩
+
 theorem descendLogged (h : Hash) (k : ℕ) (hk : k ≤ 44)
     (l : Start d (k+1) s) (r : Start d (k+1) t)
     (x : s.pc = if 2 ≤ k+1 then pc 63 else pc 218)
@@ -521,10 +548,10 @@ theorem descendLogged (h : Hash) (k : ℕ) (hk : k ≤ 44)
       Stamped h s u (blocks s d k) (allowance k (blocks s d k)) ∧
       Stamped h t v (blocks s d k) (allowance k (blocks s d k)) ∧
       (RowInput d (k+1) s → RangeResult s u k) ∧ DescentLog h d k s u := by
-  obtain ⟨u,v,both⟩ := descendTrace h k hk l r x y eq ready
-  exact ⟨u,v,⟨both.left.bill,both.right.bill,both.pc,both.other,both.l,both.r,
-    both.frame,both.frame',both.common,both.keep,both.data,both.hit⟩,both.left,both.right,both.bounded,both.log⟩
+  obtain ⟨u,v,both,left,right,bounded,log⟩ := descendFixed h k hk l r x y eq ready
+  exact ⟨u,v,both,left.original,right.original,bounded,log⟩
 
+#print axioms descendFixed
 #print axioms seedsTrace
 #print axioms pairsTrace
 #print axioms linksTrace
