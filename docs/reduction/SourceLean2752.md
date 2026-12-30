@@ -1423,3 +1423,5 @@ Substitute the resulting equal aTick and dTick functions in
 scatterPair, frontPeak and rearPeak. Equality of functions suffices
 even for the maxima and for zero-weight deposits. Thus every direct
 batch and the resulting Boolean are unchanged.
+
+[SourceSlicePrice2752](../../src/SourceSlicePrice2752.lean) preserves signed histogram numerators and upward rounding in both price functions.
