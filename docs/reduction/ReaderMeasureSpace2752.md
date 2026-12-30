@@ -467,3 +467,6 @@ ReaderMeasureDirect2752 takes the full uniform source block
 and one spare array. Refilling both preserves the fine price
 definitionally, even when the set of free addresses depends on
 the contents.
+
+ReaderMeasureRoutes2752 realizes Copies from matching the actual
+free set and preserving that matching under its own writes.
