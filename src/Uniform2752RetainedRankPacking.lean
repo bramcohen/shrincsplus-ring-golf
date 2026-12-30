@@ -3842,3 +3842,978 @@ theorem Valid.changed {a : Raw} (v : a.Valid) (j : ℕ) (hj : j ≤ 35)
 end Raw
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank.Packed
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank.Packed
+open Finset SweepMatrix
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 30000
+set_option exponentiation.threshold 1400
+set_option Elab.async false
+
+def fromCount (z : Fin 11) := if z.val = 0 then 34 else if z.val = 1 then 19 else 13
+def toCount (z : Fin 11) := if z.val = 0 then 19 else 13
+
+def forcedBook (z : Fin 11) (i : Fin 4) :=
+  if z.val = 0 ∨ Front.slot z i < 6 then none else some i
+
+def selectBox (z : Fin 11) (f : Option (Fin 4)) :=
+  if z.val = 0 then box0
+  else if z.val = 1 then
+    match f with
+    | none => box1
+    | some i => if i.val = 2 then box2 else box3
+  else if z.val < 8 then
+    match f with
+    | none => box4
+    | some i => if i.val = 0 then box5 else if i.val = 1 then box6
+      else if i.val = 2 then box7 else box8
+  else
+    match f with
+    | none => box9
+    | some i => if i.val = 0 then box10 else if i.val = 1 then box11
+      else if i.val = 2 then box12 else box13
+
+theorem shapes : ∀ z : Fin 11, ∀ f, (selectBox z f).C = fromCount z ∧
+    (selectBox z f).H = toCount z ∧ fromCount z ≤ 34 ∧ toCount z ≤ 32 ∧
+    (9 ≤ z.val → fromCount z ≤ 19) := by decide +kernel
+
+theorem hasSlot : ∀ z : Fin 11, ∀ i : Fin 4,
+    forcedBook z i = if i ∈ Tariff.support 1 z then some i else none := by decide +kernel
+
+theorem supportedBook (z : Fin 11) (f : Option (Fin 4))
+    (ok : ∀ a, f = some a → a ∈ Tariff.support 1 z) :
+    (selectBox z f).Valid z (Tariff.support 1 z) f := by
+  fin_cases z
+  · have hz : representative 0 = 0 := by decide +kernel
+    have hs : Tariff.support 1 0 = bookSupport 0 := by decide +kernel
+    change (selectBox 0 f).Valid 0 (Tariff.support 1 0) f
+    rw [hs]
+    cases f with
+    | none => exact box0_valid _ hz
+    | some i =>
+      fin_cases i
+      · exact False.elim ((show (0 : Fin 4) ∉ Tariff.support 1 0 by decide +kernel) (ok _ rfl))
+      · exact False.elim ((show (1 : Fin 4) ∉ Tariff.support 1 0 by decide +kernel) (ok _ rfl))
+      · exact False.elim ((show (2 : Fin 4) ∉ Tariff.support 1 0 by decide +kernel) (ok _ rfl))
+      · exact False.elim ((show (3 : Fin 4) ∉ Tariff.support 1 0 by decide +kernel) (ok _ rfl))
+  · have hz : representative 1 = 1 := by decide +kernel
+    have hs : Tariff.support 1 1 = bookSupport 1 := by decide +kernel
+    change (selectBox 1 f).Valid 1 (Tariff.support 1 1) f
+    rw [hs]
+    cases f with
+    | none => exact box1_valid _ hz
+    | some i =>
+      fin_cases i
+      · exact False.elim ((show (0 : Fin 4) ∉ Tariff.support 1 1 by decide +kernel) (ok _ rfl))
+      · exact False.elim ((show (1 : Fin 4) ∉ Tariff.support 1 1 by decide +kernel) (ok _ rfl))
+      · exact box2_valid _ hz
+      · exact box3_valid _ hz
+  · have hz : representative 2 = 2 := by decide +kernel
+    have hs : Tariff.support 1 2 = bookSupport 2 := by decide +kernel
+    change (selectBox 2 f).Valid 2 (Tariff.support 1 2) f
+    rw [hs]
+    cases f with
+    | none => exact box4_valid _ hz
+    | some i =>
+      fin_cases i
+      · exact box5_valid _ hz
+      · exact box6_valid _ hz
+      · exact box7_valid _ hz
+      · exact box8_valid _ hz
+  · have hz : representative 3 = 2 := by decide +kernel
+    have hs : Tariff.support 1 3 = bookSupport 2 := by decide +kernel
+    change (selectBox 3 f).Valid 3 (Tariff.support 1 3) f
+    rw [hs]
+    cases f with
+    | none => exact box4_valid _ hz
+    | some i =>
+      fin_cases i
+      · exact box5_valid _ hz
+      · exact box6_valid _ hz
+      · exact box7_valid _ hz
+      · exact box8_valid _ hz
+  · have hz : representative 4 = 2 := by decide +kernel
+    have hs : Tariff.support 1 4 = bookSupport 2 := by decide +kernel
+    change (selectBox 4 f).Valid 4 (Tariff.support 1 4) f
+    rw [hs]
+    cases f with
+    | none => exact box4_valid _ hz
+    | some i =>
+      fin_cases i
+      · exact box5_valid _ hz
+      · exact box6_valid _ hz
+      · exact box7_valid _ hz
+      · exact box8_valid _ hz
+  · have hz : representative 5 = 2 := by decide +kernel
+    have hs : Tariff.support 1 5 = bookSupport 2 := by decide +kernel
+    change (selectBox 5 f).Valid 5 (Tariff.support 1 5) f
+    rw [hs]
+    cases f with
+    | none => exact box4_valid _ hz
+    | some i =>
+      fin_cases i
+      · exact box5_valid _ hz
+      · exact box6_valid _ hz
+      · exact box7_valid _ hz
+      · exact box8_valid _ hz
+  · have hz : representative 6 = 2 := by decide +kernel
+    have hs : Tariff.support 1 6 = bookSupport 2 := by decide +kernel
+    change (selectBox 6 f).Valid 6 (Tariff.support 1 6) f
+    rw [hs]
+    cases f with
+    | none => exact box4_valid _ hz
+    | some i =>
+      fin_cases i
+      · exact box5_valid _ hz
+      · exact box6_valid _ hz
+      · exact box7_valid _ hz
+      · exact box8_valid _ hz
+  · have hz : representative 7 = 2 := by decide +kernel
+    have hs : Tariff.support 1 7 = bookSupport 2 := by decide +kernel
+    change (selectBox 7 f).Valid 7 (Tariff.support 1 7) f
+    rw [hs]
+    cases f with
+    | none => exact box4_valid _ hz
+    | some i =>
+      fin_cases i
+      · exact box5_valid _ hz
+      · exact box6_valid _ hz
+      · exact box7_valid _ hz
+      · exact box8_valid _ hz
+  · have hz : representative 8 = 8 := by decide +kernel
+    have hs : Tariff.support 1 8 = bookSupport 3 := by decide +kernel
+    change (selectBox 8 f).Valid 8 (Tariff.support 1 8) f
+    rw [hs]
+    cases f with
+    | none => exact box9_valid _ hz
+    | some i =>
+      fin_cases i
+      · exact box10_valid _ hz
+      · exact box11_valid _ hz
+      · exact box12_valid _ hz
+      · exact box13_valid _ hz
+  · have hz : representative 9 = 8 := by decide +kernel
+    have hs : Tariff.support 1 9 = bookSupport 3 := by decide +kernel
+    change (selectBox 9 f).Valid 9 (Tariff.support 1 9) f
+    rw [hs]
+    cases f with
+    | none => exact box9_valid _ hz
+    | some i =>
+      fin_cases i
+      · exact box10_valid _ hz
+      · exact box11_valid _ hz
+      · exact box12_valid _ hz
+      · exact box13_valid _ hz
+  · have hz : representative 10 = 8 := by decide +kernel
+    have hs : Tariff.support 1 10 = bookSupport 3 := by decide +kernel
+    change (selectBox 10 f).Valid 10 (Tariff.support 1 10) f
+    rw [hs]
+    cases f with
+    | none => exact box9_valid _ hz
+    | some i =>
+      fin_cases i
+      · exact box10_valid _ hz
+      · exact box11_valid _ hz
+      · exact box12_valid _ hz
+      · exact box13_valid _ hz
+
+abbrev Part := Option (Fin 4) ⊕ Bool
+abbrev PackedState := Bool → Fin 8 → ℕ
+abbrev StatePrice := Bool → FirstState → ℚ
+
+def book (z : Fin 11) : Part → Option (Fin 4)
+  | .inl (some i) => forcedBook z i
+  | _ => none
+
+theorem book_ok (z : Fin 11) (u : Part) :
+    ∀ i, book z u = some i → i ∈ Tariff.support 1 z := by
+  rcases u with (_|_)|_ <;> simp [book,hasSlot]
+
+def carry : Part → Bool
+  | .inr true => true
+  | _ => false
+
+def flag (f : Fin 8) (d : Bool) : Fin 8 := ⟨(2*f.val+d.toNat)%8,Nat.mod_lt _ (by decide)⟩
+
+def hit (j : ℕ) (z : Fin 11) (D : Miss) : Bool :=
+  decide (∃ i ∈ D, j < Front.slot z i ∧ Front.slot z i ≤ 35)
+
+def allowed (j : ℕ) (z : Fin 11) (D : Miss) (d : Bool) : Prop :=
+  (∀ i : Fin 4, Front.slot z i = j → i ∈ D) ∧ hit j z D = d
+
+instance (j : ℕ) (z : Fin 11) (D : Miss) (d : Bool) : Decidable (allowed j z D d) := by
+  unfold allowed
+  infer_instance
+
+theorem pass_iff (j : ℕ) (z : Fin 11) (D : Miss) (i h : FirstState) :
+    Slots.pass j z D i h ↔ (∀ a : Fin 4, Front.slot z a = j → a ∈ D) ∧
+      h.2 = flag i.2 (hit j z D) := by
+  unfold Slots.pass hit flag Front.slot
+  rw [Fin.ext_iff]
+
+def revPack (f : ℕ → ℕ) : ℕ → ℕ
+  | 0 => 0
+  | n+1 => (revPack f n <<< 1280) + f n
+
+theorem revPack_eq (f : ℕ → ℕ) (n : ℕ) :
+    revPack f n = reverseSeries n (2^1280) f := by
+  induction n with
+  | zero => simp [revPack,reverseSeries]
+  | succ n ih =>
+    rw [revPack,ih,Nat.shiftLeft_eq]
+    unfold reverseSeries
+    rw [sum_range_succ,sum_mul,Nat.add_sub_cancel,Nat.sub_self,pow_zero,mul_one]
+    refine congrArg (· + f n) (sum_congr rfl fun i hi' => ?_)
+    have hi' := mem_range.mp hi'
+    rw [show n-i = n-1-i+1 by omega,pow_succ (2^1280) (n-1-i),mul_assoc]
+
+def seven (A : Part → ℕ) :=
+  A (.inl none) + (A (.inl (some 0)) + (A (.inl (some 1)) +
+    (A (.inl (some 2)) + A (.inl (some 3))))) + (A (.inr true) + A (.inr false))
+
+theorem seven_eq (A : Part → ℕ) : seven A = ∑ u, A u := by
+  simp [seven,Fintype.sum_sum_type,Fintype.sum_option,Fin.sum_univ_succ]
+
+def extra (special : Bool) := if special then 231 else 0
+
+namespace Raw
+variable (a : Raw) (j : ℕ) (z : Fin 11)
+
+def charge (special head : Bool) (D : Miss) : Part → ℕ
+  | .inl none => if special then a.changed j z D else 0
+  | .inl (some i) =>
+    if special && (forcedBook z i).isSome then a.force j (Front.slot z i) * a.weight z D else 0
+  | .inr false => if special then (if head then a.normal * a.weight z D else 0) else a.weight z D
+  | .inr true => if special then 2^231 * a.weight z D else 0
+
+def price (special head : Bool) (u : Part) (d : Bool) (i : ℕ) :=
+  if allowed j z (decode i) d then a.charge j z special head (decode i) u else 0
+
+def piece (up : Bool) (limit : ℕ) (special head : Bool) (f : Fin 8)
+    (V : PackedState) (c : ℕ) (u : Part) (d : Bool) :=
+  let o := selectBox z (book z u)
+  let p := a.block z.val (Tariff.group f)
+  let P := revPack (a.price j z special head u d) 16
+  if P = 0 then 0 else
+    dot (layer o.T o.M o.d up (exitLimit z limit) p) (V (carry u) (flag f d)) c (toCount z) * P
+
+def action (up : Bool) (limit : ℕ) (special head : Bool) (f : Fin 8)
+    (V : PackedState) (c : ℕ) :=
+  seven fun u => a.piece j z up limit special head f V c u true +
+    a.piece j z up limit special head f V c u false
+
+def step (up : Bool) (limit : ℕ) (special head : Bool) (V : PackedState) (f : Fin 8) :=
+  output (a.action j z up limit special head f V) up (672+extra special) (fromCount z)
+
+end Raw
+
+abbrev Arm := Part × Bool
+
+def rowIndex (c : ℕ) (f : Fin 8) : FirstState := (⟨c%34,Nat.mod_lt _ (by decide)⟩,f)
+
+theorem rowIndex_val (c : ℕ) (f : Fin 8) (hc : c < 34) : (rowIndex c f).1.val = c :=
+  Nat.mod_eq_of_lt hc
+
+def Tracks (up : Bool) (t n : ℕ) (V : PackedState) (r : StatePrice) :=
+  ∀ b f, ∀ h < n, digit1280 (V b f) h ≤ growth t ∧
+    Directed up 200 (r b (rowIndex h f)) (digit1280 (V b f) h)
+
+namespace Raw
+variable (a : Raw) (j : ℕ) (z : Fin 11)
+
+theorem Valid.charge {a : Raw} (v : a.Valid) (j : ℕ) (z : Fin 11) (hj : j ≤ 35)
+    (special head : Bool) (D : Miss) (u : Part) :
+    a.charge j z special head D u ≤ 2^(352+extra special) := by
+  have w := v.weight z D
+  have tot := v.total j hj
+  have nm : a.normal ≤ 2^231 := by omega
+  have ff (i : Fin 4) : a.force j (Front.slot z i) ≤ 2^231 := by
+    have h1 := single_le_sum (f := fun b => ∑ k, a.force j (Front.slot b k))
+      (fun _ _ => Nat.zero_le _) (mem_univ z)
+    have h2 := single_le_sum (f := fun k => a.force j (Front.slot z k))
+      (fun _ _ => Nat.zero_le _) (mem_univ i)
+    omega
+  have mul (p : ℕ) (hp : p ≤ 2^231) : p * a.weight z D ≤ 2^583 :=
+    show p * a.weight z D ≤ 2^231 * 2^352 from Nat.mul_le_mul hp w
+  cases special
+  · rcases u with (_|_)|(_|_) <;> simp only [Raw.charge,extra,Bool.false_eq_true,
+      if_false,Bool.false_and,Nat.add_zero] <;> first | exact w | exact Nat.zero_le _
+  · change _ ≤ 2^583
+    rcases u with (_|i)|(_|_)
+    · exact v.changed j hj z D
+    · rw [Raw.charge]
+      split
+      · exact mul _ (ff i)
+      · exact Nat.zero_le _
+    · cases head
+      · exact Nat.zero_le _
+      · exact mul _ nm
+    · exact mul (2^231) le_rfl
+
+def laneCost (limit : ℕ) (i : FirstState) (u : Part) (h : FirstState) (D : Miss) :=
+  cost z (Tariff.support 1 z) (a.tariff.blockPrice z) i h
+    (univ.filter (localCap 1 limit z i h)) (book z u) D
+
+def kernelAt (up : Bool) (limit : ℕ) (i : FirstState) (b : Arm) (h m : ℕ) :=
+  let o := selectBox z (book z b.1)
+  directedLane o.T o.M o.d up (exitLimit z limit) (a.block z.val (Tariff.group i.2)) i.1.val h m
+
+def destination (i : FirstState) (b : Arm) (h : ℕ) := rowIndex h (flag i.2 b.2)
+
+theorem lane_bound (v : a.Valid) (up : Bool) (limit : ℕ) (i : FirstState)
+    (hi' : i.1.val < fromCount z) (b : Arm) (h m : ℕ) (hh : h < toCount z) (hm : m < 16) :
+    a.kernelAt z up limit i b h m ≤ 2^322 ∧
+      Directed up 320 (a.laneCost z limit i b.1 (destination i b h) (decode m))
+        (a.kernelAt z up limit i b h m) := by
+  have ok := book_ok z b.1
+  have box := supportedBook z _ ok
+  obtain ⟨l,r,_,height,old⟩ := shapes z (book z b.1)
+  have heq : (destination i b h).1.val = h := rowIndex_val _ _ (by omega)
+  have pr : a.tariff.blockPrice z i.2 ≤ 120 := by
+    rw [block_eq]
+    exact v.1 z _
+  have e := box.extract up limit (a.tariff.blockPrice z) i (destination i b h) m
+    (by rw [l]; exact hi') (by rw [r,heq];exact hh) hm pr
+    (fun ge => Nat.lt_succ_iff.mp (hi'.trans_le (old ge))) ok
+  dsimp only at e
+  rw [heq,block_eq] at e
+  exact ⟨e.1.le,⟨by unfold laneCost cost; positivity,e.2⟩⟩
+
+def successor (V : PackedState) (i : FirstState) (b : Arm) (h : ℕ) :=
+  digit1280 (V (carry b.1) (flag i.2 b.2)) h
+
+def accumulated (up : Bool) (limit : ℕ) (i : FirstState) (V : PackedState) (b : Arm) (m : ℕ) :=
+  ∑ h ∈ range (toCount z), a.kernelAt z up limit i b h m * successor V i b h
+
+theorem piece_eq (up : Bool) (limit : ℕ) (special head : Bool) (i : FirstState)
+    (V : PackedState) (u : Part) (d : Bool) :
+    a.piece j z up limit special head i.2 V i.1.val u d =
+      series 16 (2^1280) (a.accumulated z up limit i V (u,d)) *
+        reverseSeries 16 (2^1280) (a.price j z special head u d) := by
+  unfold piece
+  dsimp only
+  rw [revPack_eq]
+  split
+  · next zero => rw [zero,mul_zero]
+  · have eq (T : ℕ → ℕ) (M b k p : ℕ) :
+        layer T M b up k p =
+        fun c h => series 16 (2^1280) (directedLane T M b up k p c h) :=
+      funext fun c => funext fun h => layer_eq ..
+    rw [eq,dot_eq]
+    unfold accumulated kernelAt successor
+    simp only [digit1280_eq]
+
+theorem action_eq (up : Bool) (limit : ℕ) (special head : Bool) (i : FirstState)
+    (V : PackedState) :
+    a.action j z up limit special head i.2 V i.1.val =
+      ∑ b : Arm, series 16 (2^1280) (a.accumulated z up limit i V b) *
+        reverseSeries 16 (2^1280) (a.price j z special head b.1 b.2) := by
+  rw [action,seven_eq,Fintype.sum_prod_type]
+  exact sum_congr rfl fun u _ => by rw [Fintype.sum_bool,piece_eq,piece_eq]
+
+end Raw
+
+namespace Raw
+variable (a : Raw) (j : ℕ) (z : Fin 11)
+
+def paid (special head : Bool) (u : Part) (D : Miss) :=
+  (a.charge j z special head D u : ℚ) / 2^(352+extra special)
+
+def armAction (limit : ℕ) (special head : Bool) (i : FirstState) (r : StatePrice) :=
+  ∑ b : Arm, ∑ m ∈ range 16,
+    (∑ h ∈ range (toCount z), a.laneCost z limit i b.1 (destination i b h) (decode m) *
+      r (carry b.1) (destination i b h)) *
+    ((a.price j z special head b.1 b.2 m : ℚ) / 2^(352+extra special))
+
+theorem step_bounds (v : a.Valid) (hj : j ≤ 35) (up : Bool) (limit : ℕ)
+    (special head : Bool) (t : ℕ) (ht : t ≤ 10)
+    (V : PackedState) (r : StatePrice) (tr : Tracks up t (toCount z) V r)
+    (f : Fin 8) (c : ℕ) (hc : c < fromCount z) :
+    let y := digit1280 (a.step j z up limit special head V f) c
+    y ≤ growth (t+1) ∧ Directed up 200 (a.armAction j z limit special head (rowIndex c f) r) y := by
+  obtain ⟨_,_,fromH,toH,_⟩ := shapes z none
+  let F := a.action j z up limit special head f V
+  have act (n : ℕ) (hn : n < fromCount z) :
+      digit1280 (F n) 15 ≤ growth (t+1) * 2^(672+extra special) ∧
+      Directed up (200+(672+extra special))
+        (a.armAction j z limit special head (rowIndex n f) r) (digit1280 (F n) 15) := by
+    let i := rowIndex n f
+    have ix : i.1.val = n := rowIndex_val _ _ (hn.trans_le fromH)
+    have eq := a.action_eq j z up limit special head i V
+    rw [ix] at eq
+    change F n = _ at eq
+    rw [eq]
+    refine action_bounds univ (toCount z) up (extra special) t
+      (by unfold extra; split <;> omega) ht (by decide +kernel) toH
+      (a.kernelAt z up limit i) (successor V i)
+      (fun b => a.price j z special head b.1 b.2)
+      (fun b h m => a.laneCost z limit i b.1 (destination i b h) (decode m))
+      (fun b h => r (carry b.1) (destination i b h))
+      (fun b m => (a.price j z special head b.1 b.2 m : ℚ) / 2^(352+extra special))
+      (fun b _ h hh m hm => a.lane_bound z v up limit i (by rwa [ix]) b h m hh hm)
+      (fun b _ h hh => tr _ _ h hh) ?_
+    intro b _ m _
+    refine ⟨?_,Directed.exact_value ..⟩
+    unfold price
+    split
+    · exact v.charge j z hj _ _ _ _
+    · exact Nat.zero_le _
+  intro y
+  have small (n : ℕ) (hn : n < fromCount z) := rounded_bound up _ _ _ (act n hn).1
+  have lim : growth (t+1) < 2^1280 :=
+    Nat.pow_lt_pow_right (by decide) (by omega)
+  have eq : y = rounded up (672+extra special) (digit1280 (F c) 15) := by
+    unfold y step
+    rw [digit1280_eq,output_eq]
+    exact extract_series _ _ _ (fun n hn => (small n hn).trans_lt lim) _ hc
+  rw [eq]
+  exact ⟨small c hc,(act c hc).2.round⟩
+
+theorem flag_sum (limit : ℕ) (special head : Bool) (i : FirstState)
+    (r : StatePrice) (u : Part) (m h : ℕ) :
+    (∑ d : Bool, a.laneCost z limit i u (destination i (u,d) h) (decode m) *
+      r (carry u) (destination i (u,d) h) *
+      ((a.price j z special head u d m : ℚ) / 2^(352+extra special))) =
+    ∑ f : Fin 8, if Slots.pass j z (decode m) i (rowIndex h f) then
+      a.laneCost z limit i u (rowIndex h f) (decode m) *
+        a.paid j z special head u (decode m) * r (carry u) (rowIndex h f)
+      else 0 := by
+  let D := decode m
+  let active := ∀ b : Fin 4, Front.slot z b = j → b ∈ D
+  have iff (f : Fin 8) : Slots.pass j z (decode m) i (rowIndex h f) ↔
+      active ∧ f = flag i.2 (hit j z D) := pass_iff ..
+  simp_rw [iff]
+  by_cases ok : active
+  · have priceEq (d : Bool) : a.price j z special head u d m =
+        if hit j z D = d then a.charge j z special head D u else 0 := by
+      unfold price allowed
+      exact if_congr (and_iff_right ok) rfl rfl
+    simp only [priceEq,ok,true_and,Nat.cast_ite,Nat.cast_zero,ite_div,zero_div,
+      mul_ite,mul_zero,sum_ite_eq,sum_ite_eq',mem_univ,if_true]
+    unfold destination paid
+    dsimp only [D]
+    ring
+  · have priceEq (d : Bool) : a.price j z special head u d m = 0 :=
+      if_neg (fun p => ok p.1)
+    simp [priceEq,ok]
+
+def rowPay (limit : ℕ) (special head : Bool) (i h : FirstState)
+    (r : StatePrice) (u : Part) (D : Miss) :=
+  if Slots.pass j z D i h then a.laneCost z limit i u h D *
+    a.paid j z special head u D * r (carry u) h else 0
+
+theorem trim (g : FirstState → ℚ) :
+    (∑ h ∈ range (toCount z), ∑ f : Fin 8, g (rowIndex h f)) =
+      ∑ h : FirstState, if h.1.val < toCount z then g h else 0 := by
+  rw [Fintype.sum_prod_type]
+  have hn := (shapes z none).2.2.2.1
+  let q := fun h => ∑ f : Fin 8, g (rowIndex h f)
+  have eq : (∑ h ∈ range (toCount z), q h) =
+      ∑ h ∈ range 34, if h < toCount z then q h else 0 := by
+    rw [← sum_filter,show (range 34).filter (· < toCount z) = range (toCount z) by
+      ext h; simp only [mem_range,mem_filter];omega]
+  conv_rhs at eq => rw [← Fin.sum_univ_eq_sum_range]
+  refine eq.trans (sum_congr rfl fun c _ => ?_)
+  have e (f : Fin 8) : rowIndex c.val f = (c,f) := by
+    simp [rowIndex,Nat.mod_eq_of_lt c.isLt]
+  by_cases cut : c.val < toCount z <;> simp [q,e,cut]
+
+theorem armAction_eq (limit : ℕ) (special head : Bool) (i : FirstState) (r : StatePrice) :
+    a.armAction j z limit special head i r =
+    ∑ h : FirstState, if h.1.val < toCount z then
+      ∑ u : Part, ∑ D : Miss, a.rowPay j z limit special head i h r u D else 0 := by
+  rw [armAction,Fintype.sum_prod_type,← trim z (fun h =>
+    ∑ u : Part, ∑ D : Miss, a.rowPay j z limit special head i h r u D)]
+  simp only [sum_mul]
+  simp_rw [sum_comm (s := (univ : Finset Bool)) (t := range 16),
+    sum_comm (s := (univ : Finset Bool)) (t := range (toCount z)),flag_sum]
+  simp_rw [sum_comm (s := range 16) (t := range (toCount z))]
+  rw [sum_comm]
+  refine sum_congr rfl fun h _ => ?_
+  simp_rw [sum_comm (s := range 16) (t := (univ : Finset (Fin 8)))]
+  rw [sum_comm]
+  refine sum_congr rfl fun f _ => ?_
+  exact sum_congr rfl fun u _ => (masks_sum (a.rowPay j z limit special head i (rowIndex h f) r u)).symm
+
+end Raw
+
+namespace Raw
+variable (a : Raw) (j : ℕ) (z : Fin 11)
+
+theorem force_paid (D : Miss) (s : ℕ) :
+    ((a.force j s * a.weight z D : ℕ) : ℚ) / 2^583 =
+      a.tariff.initial.force j s * (a.slots j z).weight D := by
+  rw [← force_eq,← weight_eq,Nat.cast_mul,div_mul_div_comm,← pow_add]
+
+theorem normal_paid (D : Miss) :
+    ((a.normal * a.weight z D : ℕ) : ℚ) / 2^583 =
+      a.tariff.initial.normal * (a.slots j z).weight D := by
+  rw [← normal_eq,← weight_eq,Nat.cast_mul,div_mul_div_comm,← pow_add]
+
+theorem later_paid (D : Miss) :
+    ((2^231 * a.weight z D : ℕ) : ℚ) / 2^583 = (a.slots j z).weight D := by
+  rw [← weight_eq,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,
+    show 583 = 231+352 by decide,pow_add,mul_div_mul_left _ _ (by positivity)]
+
+def baseCost (limit : ℕ) (i h : FirstState) (D : Miss) :=
+  a.laneCost z limit i (.inr false) h D * (a.slots j z).weight D
+
+def bonus (limit : ℕ) (i h : FirstState) (D : Miss) :=
+  let s := a.slots j z
+  a.laneCost z limit i (.inl none) h D * s.freeWeight D +
+    ∑ b ∈ Tariff.support 1 z, s.force b *
+      (cost z (Tariff.support 1 z) (a.tariff.blockPrice z) i h
+        (univ.filter (localCap 1 limit z i h)) (some b) D * s.weight D)
+
+theorem sum_mark (limit : ℕ) (head : Bool) (i h : FirstState) (r : StatePrice) (D : Miss)
+    (ok : Slots.pass j z D i h) :
+    (∑ u : Option (Fin 4), a.rowPay j z limit true head i h r (.inl u) D) =
+      a.bonus j z limit i h D * r false h := by
+  rw [Fintype.sum_option]
+  unfold bonus
+  dsimp only
+  rw [add_mul,sum_mul]
+  apply congrArg₂ (· + · : ℚ → ℚ → ℚ)
+  · simp only [rowPay,if_pos ok,paid,charge,if_true,extra,carry]
+    rw [show 352+231 = 583 by decide,changed_eq]
+  · have eq : Tariff.support 1 z = univ.filter (· ∈ Tariff.support 1 z) := by
+      simp
+    conv_rhs => arg 1; rw [eq]
+    rw [sum_filter]
+    refine sum_congr rfl fun b _ => ?_
+    by_cases hb : b ∈ Tariff.support 1 z
+    · simp only [rowPay,if_pos ok,paid,charge,hasSlot,if_pos hb,Option.isSome_some,
+        Bool.and_self,if_true,extra,carry,laneCost,book]
+      rw [show 352+231 = 583 by decide,force_paid]
+      change _ * (a.tariff.initial.force j (Front.slot z b) * _) * _ =
+        a.tariff.initial.force j (Front.slot z b) * (_ * _) * _
+      ring
+    · simp [rowPay,paid,charge,hasSlot,hb]
+
+def combine (special head : Bool) (r : StatePrice) (h : FirstState) (x y : ℚ) :=
+  if special then x * r true h + y * r false h +
+    (if head then a.tariff.initial.normal * (x * r false h) else 0)
+  else x * r false h
+
+theorem sum_rows (limit : ℕ) (special head : Bool) (i h : FirstState)
+    (r : StatePrice) (D : Miss) :
+    (∑ u : Part, a.rowPay j z limit special head i h r u D) =
+      if Slots.pass j z D i h then
+        a.combine special head r h (a.baseCost j z limit i h D) (a.bonus j z limit i h D)
+      else 0 := by
+  by_cases ok : Slots.pass j z D i h
+  · rw [if_pos ok,Fintype.sum_sum_type,Fintype.sum_bool]
+    cases special
+    · have zero (u : Option (Fin 4)) :
+          a.rowPay j z limit false head i h r (.inl u) D = 0 := by
+        cases u <;> simp [rowPay,paid,charge]
+      simp only [zero,sum_const_zero]
+      simp only [rowPay,if_pos ok,paid,charge,Bool.false_eq_true,
+        if_false,extra,Nat.add_zero,carry,combine,baseCost,Nat.cast_zero,zero_div,
+        mul_zero,zero_mul,zero_add]
+      rw [weight_eq a j z D]
+    · rw [sum_mark a j z limit head i h r D ok]
+      have later : a.laneCost z limit i (.inr true) h D =
+          a.laneCost z limit i (.inr false) h D := rfl
+      cases head <;>
+        simp only [rowPay,if_pos ok,paid,charge,Bool.false_eq_true,if_false,if_true,extra,
+          show 352+231 = 583 by decide,carry,combine,baseCost,Nat.cast_zero,zero_div,
+          mul_zero,zero_mul,later,later_paid a j z D,normal_paid a j z D] <;> ring
+  · simp [rowPay,ok]
+
+def capRow (limit : ℕ) (T : Entry) (i h : FirstState) :=
+  if h.1.val < toCount z then ∑ m ∈ univ.filter (localCap 1 limit z i h), T.pay i h m else 0
+
+theorem exact_row (limit : ℕ) (special head : Bool) (i h : FirstState) (r : StatePrice) :
+    (if h.1.val < toCount z then
+      ∑ u : Part, ∑ D : Miss, a.rowPay j z limit special head i h r u D else 0) =
+      a.combine special head r h
+        (capRow z limit ((a.slots j z).ordinary j z) i h)
+        (capRow z limit ((a.slots j z).modified j z) i h) := by
+  unfold capRow
+  split
+  · rw [sum_comm]
+    simp_rw [sum_rows]
+    have law : (a.slots j z).law = table z (Tariff.support 1 z) (a.tariff.blockPrice z) := rfl
+    rw [plain _ _ _ _ _ law,modified _ _ _ _ _ law]
+    cases special <;> cases head <;>
+      simp only [combine,if_true,Bool.false_eq_true,if_false,add_zero,sum_mul,mul_sum,
+        ← sum_add_distrib] <;>
+      refine sum_congr rfl fun D _ => ?_
+    all_goals by_cases hd : Slots.pass j z D i h <;>
+      simp only [hd,if_true,if_false,baseCost,bonus,laneCost,book,zero_mul,mul_zero,add_zero,add_mul,sum_mul]
+  · simp [combine]
+
+theorem exact_action (limit : ℕ) (special head : Bool) (i : FirstState) (r : StatePrice) :
+    let X := capRow z limit ((a.slots j z).ordinary j z)
+    let Y := capRow z limit ((a.slots j z).modified j z)
+    a.armAction j z limit special head i r =
+      if special then act X (r true) i + act Y (r false) i +
+        (if head then a.tariff.initial.normal * act X (r false) i else 0)
+      else act X (r false) i := by
+  intro X Y
+  rw [armAction_eq]
+  simp_rw [exact_row]
+  cases special <;> cases head <;> simp [X,Y,combine,act,sum_add_distrib,mul_sum]
+
+end Raw
+
+theorem Directed.grid {up : Bool} {x : ℚ} {v : ℕ} (h : Directed up 200 x v) :
+    Directed up 200 (fine up x) v := by
+  have pos : (0 : ℚ) < 2^200 := by positivity
+  have hx : 0 ≤ x := h.1
+  have h0 : 0 ≤ x * 2^200 := mul_nonneg hx pos.le
+  cases up
+  · have hv : (v : ℚ) / 2^200 ≤ x := h.2
+    have le : (v : ℤ) ≤ ⌊x * 2^200⌋ := Int.le_floor.mpr (by
+      simpa only [Int.cast_natCast] using (div_le_iff₀ pos).mp hv)
+    have hn : (0 : ℤ) ≤ ⌊x * 2^200⌋ := (Int.natCast_nonneg _).trans le
+    change 0 ≤ (⌊x * 2^200⌋ : ℤ) / (2^200 : ℚ) ∧ (v : ℚ) / 2^200 ≤
+      (⌊x * 2^200⌋ : ℤ) / (2^200 : ℚ)
+    exact ⟨div_nonneg (by exact_mod_cast hn) pos.le,
+      div_le_div_of_nonneg_right (by exact_mod_cast le) pos.le⟩
+  · have hv : x ≤ (v : ℚ) / 2^200 := h.2
+    have le : ⌈x * 2^200⌉ ≤ (v : ℤ) := Int.ceil_le.mpr (by
+      simpa only [Int.cast_natCast] using (le_div_iff₀ pos).mp hv)
+    have hn := h0.trans (Int.le_ceil (x * 2^200))
+    change 0 ≤ (⌈x * 2^200⌉ : ℤ) / (2^200 : ℚ) ∧
+      (⌈x * 2^200⌉ : ℤ) / (2^200 : ℚ) ≤ (v : ℚ) / 2^200
+    exact ⟨div_nonneg hn pos.le,div_le_div_of_nonneg_right (by exact_mod_cast le) pos.le⟩
+
+theorem fine_zero (b : Bool) : fine b 0 = 0 := by cases b <;> simp [fine]
+
+def boundarySize (t : ℕ) := if t = 11 then 34 else if t = 10 then 19 else 13
+def previous (t : ℕ) : Fin 11 := ⟨(10-t)%11,Nat.mod_lt _ (by decide)⟩
+
+theorem previous_sizes (t : ℕ) (ht : t ≤ 10) :
+    toCount (previous t) = boundarySize t ∧ fromCount (previous t) = boundarySize (t+1) := by
+  unfold previous boundarySize toCount fromCount
+  simp only [Nat.mod_eq_of_lt (show 10-t < 11 by omega)]
+  split_ifs <;> omega
+
+def initialWeight (c : ℕ) := Nat.choose 29 c * 31^(29-c)
+theorem initial_total : ∑ c ∈ range 34, initialWeight c = 32^29 := by
+  have h := add_pow (1 : ℕ) 31 29
+  rw [show (1 : ℕ) + 31 = 32 by rfl] at h
+  rw [h]
+  calc
+    _ = ∑ c ∈ range (29+1), initialWeight c := by
+      symm
+      refine sum_subset (range_mono (by decide)) ?_
+      intro i _ hi
+      rw [mem_range] at hi
+      simp [initialWeight,Nat.choose_eq_zero_of_lt (show 29 < i by omega)]
+    _ = _ := by
+      apply sum_congr rfl
+      intro i _
+      simp [initialWeight,mul_comm]
+
+namespace Raw
+open UnionLaw.Certified
+variable (a : Raw) (j : ℕ)
+
+def finalPrice (up : Bool) : StatePrice := fun b i =>
+  if b then 0 else fine up ((a.tariff.rates 1).guard (decide (4 ≤ i.2.val)) i.1)
+
+def ending (up : Bool) : PackedState := fun b f =>
+  if b then 0 else series 13 (2^1280) fun c =>
+    UnionLaw.Certified.terminal up.toNat c (a.guard (decide (4 ≤ f.val)))
+
+theorem terminal_bound (up : Bool) (h r : ℕ) (hh : h < 13) :
+    Directed up 200 (UnionLaw.guardPrice UnionLaw.guardCounts h r)
+      (UnionLaw.Certified.terminal up.toNat h r) := by
+  refine ⟨UnionLaw.guardPrice0 _ h r,?_⟩
+  cases up
+  · exact terminal_left h r hh
+  · exact terminal_right h r hh
+
+theorem end_digit (up : Bool) (h r : ℕ) (hh : h < 13) :
+    digit1280 (series 13 (2^1280) (fun i => UnionLaw.Certified.terminal up.toNat i r)) h =
+      UnionLaw.Certified.terminal up.toNat h r := by
+  rw [digit1280_eq]
+  apply extract_series _ _ _ _ _ hh
+  intro i _
+  exact lt_of_le_of_lt (terminal_cap up.toNat i r (by cases up <;> decide))
+    (show 2^200 < (2:ℕ)^1280 by decide)
+
+theorem end_price (up : Bool) (f : Fin 8) (h : ℕ) (hh : h < 13) :
+    a.finalPrice up false (rowIndex h f) =
+      fine up (UnionLaw.guardPrice UnionLaw.guardCounts h (a.guard (decide (4 ≤ f.val)))) := by
+  have lt : h < 34 := by omega
+  simp only [finalPrice,Bool.false_eq_true,if_false,Tariff.rates,tariff,
+    UnionLaw.Certified.tariff,rowIndex,Nat.mod_eq_of_lt lt]
+
+theorem pair_terminal (up : Bool) (h r d : ℕ) (x : ℚ) (hh : h < 13)
+    (hd : d = UnionLaw.Certified.terminal up.toNat h r)
+    (hx : x = fine up (UnionLaw.guardPrice UnionLaw.guardCounts h r)) :
+    d ≤ growth 0 ∧ Directed up 200 x d := by
+  subst d
+  subst x
+  exact ⟨terminal_cap up.toNat h r (by cases up <;> decide),(terminal_bound up h r hh).grid⟩
+
+theorem ending_tracks (up : Bool) : Tracks up 0 (boundarySize 0) (a.ending up) (a.finalPrice up) := by
+  intro b f h hh
+  change h < 13 at hh
+  cases b
+  · let r := a.guard (decide (4 ≤ f.val))
+    exact pair_terminal up h r (digit1280 (a.ending up false f) h)
+      (a.finalPrice up false (rowIndex h f)) hh (end_digit up h r hh) (a.end_price up f h hh)
+  · change digit1280 0 h ≤ growth 0 ∧ Directed up 200 0 (digit1280 0 h)
+    rw [digit1280_eq,Nat.zero_div,Nat.zero_mod]
+    exact ⟨Nat.zero_le _,Directed.zero up 200⟩
+
+def update (up : Bool) (limit : ℕ) (z : Fin 11) (V : PackedState) : PackedState :=
+  let start := (j+1)/4
+  fun b f =>
+    if b then
+      if start < z.val then a.step j z up limit true false V f else 0
+    else
+      if z.val = start then a.step j z up limit true true V f
+      else a.step j z up limit false false V f
+
+def gridUpdate (up : Bool) (limit : ℕ) (z : Fin 11) (r : StatePrice) : StatePrice :=
+  let start := (j+1)/4
+  fun b i =>
+    if b then
+      if start < z.val then fine up (a.armAction j z limit true false i r) else 0
+    else
+      if z.val = start then fine up (a.armAction j z limit true true i r)
+      else fine up (a.armAction j z limit false false i r)
+
+def backward (up : Bool) (limit : ℕ) : ℕ → PackedState
+  | 0 => a.ending up
+  | t+1 => a.update j up limit (previous t) (backward up limit t)
+
+def gridBack (up : Bool) (limit : ℕ) : ℕ → StatePrice
+  | 0 => a.finalPrice up
+  | t+1 => a.gridUpdate j up limit (previous t) (gridBack up limit t)
+
+theorem tracks (v : a.Valid) (hj : j ≤ 35) (up : Bool) (limit t : ℕ) (ht : t ≤ 11) :
+    Tracks up t (boundarySize t) (a.backward j up limit t) (a.gridBack j up limit t) := by
+  induction t with
+  | zero => exact a.ending_tracks up
+  | succ t ih =>
+    have ht' : t ≤ 10 := by omega
+    obtain ⟨left,right⟩ := previous_sizes t ht'
+    have tr := ih (by omega)
+    rw [← left] at tr
+    intro b f h hh
+    rw [← right] at hh
+    have step' (s k : Bool) :
+        let y := digit1280 (a.step j (previous t) up limit s k (a.backward j up limit t) f) h
+        y ≤ growth (t+1) ∧ Directed up 200
+          (fine up (a.armAction j (previous t) limit s k (rowIndex h f) (a.gridBack j up limit t))) y := by
+      have e := a.step_bounds j (previous t) v hj up limit s k t ht' _ _ tr f h hh
+      exact ⟨e.1,e.2.grid⟩
+    cases b
+    · by_cases he : (previous t).val = (j+1)/4
+      · simpa only [backward,gridBack,update,gridUpdate,Bool.false_eq_true,if_false,he,if_true]
+          using step' true true
+      · simpa only [backward,gridBack,update,gridUpdate,Bool.false_eq_true,if_false,he]
+          using step' false false
+    · by_cases he : (j+1)/4 < (previous t).val
+      · simpa only [backward,gridBack,update,gridUpdate,if_true,he] using step' true false
+      · simp only [backward,gridBack,update,gridUpdate,if_true,he,if_false,
+          digit1280_eq,Nat.zero_div,Nat.zero_mod]
+        exact ⟨Nat.zero_le _,Directed.zero ..⟩
+
+def quote (up : Bool) (limit : ℕ) :=
+  let V := a.backward j up limit 11 false 0
+  digit1280 (series 34 (2^1280) (digit1280 V) * revPack initialWeight 34) 33
+
+theorem quote_eq (v : a.Valid) (hj : j ≤ 35) (up : Bool) (limit : ℕ) :
+    let V := a.backward j up limit 11 false 0
+    a.quote j up limit = ∑ c ∈ range 34, digit1280 V c * initialWeight c := by
+  intro V
+  have tr := a.tracks j v hj up limit 11 le_rfl false 0
+  unfold quote
+  rw [revPack_eq]
+  exact initial_digit _ _ (fun c hc => (tr c hc).1) initial_total
+
+end Raw
+
+def liftState (r : StatePrice) (b : Bool) (i : FirstState) := r (!b) i
+
+def folded (up : Bool) (g : FirstState → ℚ) (mass : ℚ) (stop : ℕ) :
+    List (Marked FirstState) → StatePrice
+  | [] => fun b i => if b then 0 else fine up (g i)
+  | L :: ls =>
+    let r := folded up g mass stop ls
+    let X := matrix L.plain up
+    let Y := matrix L.special up
+    fun b i =>
+      if b then
+        if ls.length < stop then fine up (act X (r true) i + act Y (r false) i) else 0
+      else
+        if ls.length = stop then fine up (act X (r true) i + act Y (r false) i +
+          mass * act X (r false) i)
+        else fine up (act X (r false) i)
+
+theorem flag_act (up : Bool) (L : Marked FirstState)
+    (r : Bool × FirstState → ℚ) (b : Bool) (i : FirstState) :
+    act (matrix (flagged L) up) r (b,i) =
+      if b then act (matrix L.plain up) (fun h => r (true,h)) i
+      else act (matrix L.plain up) (fun h => r (false,h)) i +
+        act (matrix L.special up) (fun h => r (true,h)) i := by
+  rw [act,Fintype.sum_prod_type,Fintype.sum_bool]
+  cases up <;> cases b <;>
+    simp [act,matrix,flagged,liftEntry,add_comm]
+
+theorem tail_fold (up : Bool) (g : FirstState → ℚ) (mass : ℚ) (stop : ℕ)
+    (ls : List (Marked FirstState)) (small : ls.length ≤ stop) (b : Bool) (i : FirstState) :
+    folded up g mass stop ls b i =
+      refinedValue up (finishMarked g) (ls.map flagged) (!b,i) := by
+  induction ls generalizing i b with
+  | nil => cases b <;> simp [folded,refinedValue,finishMarked,fine_zero]
+  | cons L ls ih =>
+    rw [List.length_cons] at small
+    have lt : ls.length < stop := small
+    have e (d : Bool) : folded up g mass stop ls d =
+        fun h => refinedValue up (finishMarked g) (ls.map flagged) (!d,h) :=
+      funext fun h => ih lt.le d h
+    cases b <;> simp [folded,lt,lt.ne,e,refinedValue,flag_act]
+
+theorem mix_act (up : Bool) (L : Marked FirstState) (n : ℚ) (hn : 0 ≤ n)
+    (g : FirstState → ℚ) (i : FirstState) :
+    act (matrix (injectNormal L n hn).special up) g i =
+      act (matrix L.special up) g i + n * act (matrix L.plain up) g i := by
+  unfold act
+  rw [mul_sum,← sum_add_distrib]
+  refine sum_congr rfl fun h _ => ?_
+  cases up <;> simp [matrix,injectNormal,mixLayer] <;> ring
+
+theorem prefix_fold (up : Bool) (g : FirstState → ℚ) (n : ℚ) (hn : 0 ≤ n)
+    (pre : List (Layer FirstState)) (L : Marked FirstState) (tail : List (Marked FirstState))
+    (i : FirstState) :
+    folded up g n tail.length (pack pre L tail) false i =
+      roundPrefix up g pre L tail n hn i := by
+  induction pre generalizing i with
+  | nil =>
+    have e (b : Bool) : folded up g n tail.length tail b =
+        fun h => refinedValue up (finishMarked g) (tail.map flagged) (!b,h) :=
+      funext fun h => tail_fold up g n tail.length tail le_rfl b h
+    simp only [pack,List.map_nil,List.nil_append,folded,Bool.false_eq_true,if_false,
+      if_true,e,roundPrefix,frontValue,List.map_cons,refinedValue,flag_act]
+    rw [mix_act]
+    simp [injectNormal,add_assoc]
+  | cons A pre ih =>
+    have ne : (pack pre L tail).length ≠ tail.length := by simp [pack]; omega
+    have eq : pack (A :: pre) L tail = unmarked A :: pack pre L tail := rfl
+    rw [eq,folded]
+    change (if (pack pre L tail).length = tail.length then _ else _) = _
+    rw [if_neg ne]
+    change fine up (act (matrix A up) (folded up g n tail.length (pack pre L tail) false) i) =
+      fine up (act (matrix A up) (roundPrefix up g pre L tail n hn) i)
+    rw [show folded up g n tail.length (pack pre L tail) false =
+      roundPrefix up g pre L tail n hn from funext ih]
+
+namespace Raw
+variable (a : Raw) (j : ℕ)
+
+def lastCost (i : FirstState) := (a.tariff.rates 1).guard (decide (4 ≤ i.2.val)) i.1
+
+def represents (up : Bool) (limit : ℕ) (B : Fin 11 → Marked FirstState) :=
+  ∀ z, matrix (B z).plain up = capRow z limit ((a.slots j z).ordinary j z) ∧
+    matrix (B z).special up = capRow z limit ((a.slots j z).modified j z)
+
+theorem gridBack_fold (hj : j ≤ 35) (up : Bool) (limit : ℕ)
+    (B : Fin 11 → Marked FirstState) (ok : a.represents j up limit B)
+    (t : ℕ) (ht : t ≤ 11) :
+    a.gridBack j up limit t =
+      folded up a.lastCost a.tariff.initial.normal (10-(j+1)/4)
+        ((List.ofFn B).drop (11-t)) := by
+  have len : (List.ofFn B).length = 11 := by simp
+  induction t with
+  | zero =>
+    rw [gridBack, Nat.sub_zero, List.drop_eq_nil_of_le (by omega),folded]
+    rfl
+  | succ t ih =>
+    have lt : 11 - (t+1) < (List.ofFn B).length := by omega
+    have eq : (List.ofFn B)[11-(t+1)] = B (previous t) := by
+      rw [List.getElem_ofFn]
+      apply congrArg B
+      ext
+      simp only [previous,Nat.mod_eq_of_lt (show 10-t < 11 by omega)]
+      omega
+    have size : ((List.ofFn B).drop (11-t)).length = t := by rw [List.length_drop,len];omega
+    rw [gridBack,ih (by omega),List.drop_eq_getElem_cons lt,eq,
+      show 11-(t+1)+1 = 11-t by omega,folded]
+    obtain ⟨x,y⟩ := ok (previous t)
+    have ix : (previous t).val = 10-t := Nat.mod_eq_of_lt (by omega)
+    have head : (previous t).val = (j+1)/4 ↔ t = 10-(j+1)/4 := by omega
+    have late : (j+1)/4 < (previous t).val ↔ t < 10-(j+1)/4 := by omega
+    funext b i
+    cases b <;> simp only [gridUpdate,size,x,y,late,head,exact_action,
+      Bool.false_eq_true,if_false,if_true,add_zero]
+
+theorem gridBack_prefix (hj : j ≤ 35) (up : Bool) (limit : ℕ)
+    (B : Fin 11 → Marked FirstState) (ok : a.represents j up limit B)
+    (s : FirstRow j) (layers : List.ofFn B = pack s.pre s.head s.tail)
+    (g : s.terminal = a.lastCost) (n : s.normal = a.tariff.initial.normal) :
+    a.gridBack j up limit 11 false =
+      roundPrefix up s.terminal s.pre s.head s.tail s.normal s.normal_nonneg := by
+  have e : 10-(j+1)/4 = s.tail.length := by
+    have := s.splitAt
+    have := s.blocks
+    omega
+  rw [gridBack_fold a j hj up limit B ok _ le_rfl,Nat.sub_self,List.drop_zero,layers,
+    e,← g,← n]
+  exact funext fun i => prefix_fold ..
+
+def average (f : FirstState → ℚ) := ∑ i, firstMass 1 29 i * f i
+
+theorem average_eq (f : FirstState → ℚ) :
+    average f = ∑ c ∈ range 34, f (rowIndex c 0) * ((initialWeight c : ℚ) / 2^145) := by
+  rw [average,Fintype.sum_prod_type,← Fin.sum_univ_eq_sum_range]
+  refine sum_congr rfl fun c _ => ?_
+  rw [sum_eq_single_of_mem 0 (mem_univ _)]
+  · have eq : rowIndex c.val 0 = (c,0) := by simp [rowIndex,Nat.mod_eq_of_lt c.isLt]
+    rw [eq,mul_comm,firstMass]
+    have power : (((16 * 2^(1 : Fin 3).val : ℕ)^29 : ℕ) : ℚ) = 2^145 := by
+      rw [show (16 * 2^(1 : Fin 3).val : ℕ)^29 = 2^145 by decide]
+      push_cast
+      rfl
+    simp only [if_true,power]
+    rfl
+  · intro u _ hu
+    simp [firstMass,hu]
+
+theorem quote_bound (v : a.Valid) (hj : j ≤ 35) (up : Bool) (limit : ℕ) :
+    Directed up 345 (average (a.gridBack j up limit 11 false)) (a.quote j up limit) := by
+  rw [average_eq,quote_eq a j v hj]
+  exact Directed.sum _ _ _ fun c hc =>
+    (a.tracks j v hj up limit 11 le_rfl false 0 c (mem_range.mp hc)).2.mul
+      (Directed.exact_value up 145 (initialWeight c))
+
+theorem bracket (v : a.Valid) (hj : j ≤ 35) (e p : ℕ)
+    (B : Fin 11 → Marked FirstState) (upper : a.represents j true e B)
+    (lower : a.represents j false p B)
+    (s : FirstRow j) (layers : List.ofFn B = pack s.pre s.head s.tail)
+    (g : s.terminal = a.lastCost) (n : s.normal = a.tariff.initial.normal)
+    (delta : ℕ) (ok : a.quote j true e ≤ delta + if e = 1 then 0 else a.quote j false p) :
+    s.directedCost 1 29 e ≤ (delta : ℚ) / 2^345 := by
+  have h := (a.quote_bound j v hj true e).2
+  have l := (a.quote_bound j v hj false p).2
+  rw [gridBack_prefix a j hj true e B upper s layers g n] at h
+  rw [gridBack_prefix a j hj false p B lower s layers g n] at l
+  simp only [if_true,Bool.false_eq_true,if_false] at h l
+  unfold FirstRow.directedCost
+  by_cases he : e = 1
+  · simp only [if_pos he,sub_zero]
+    simp only [if_pos he,add_zero] at ok
+    exact h.trans (div_le_div_of_nonneg_right (by exact_mod_cast ok) (by positivity))
+  · simp only [if_neg he,mul_sub,sum_sub_distrib]
+    simp only [if_neg he] at ok
+    have rate : (a.quote j true e : ℚ) / 2^345 ≤
+        (delta : ℚ) / 2^345 + (a.quote j false p : ℚ) / 2^345 := by
+      rw [← add_div]
+      exact div_le_div_of_nonneg_right (by exact_mod_cast ok) (by positivity)
+    exact sub_le_iff_le_add.mpr (h.trans (rate.trans (add_le_add le_rfl l)))
+
+end Raw
+
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank.Packed
