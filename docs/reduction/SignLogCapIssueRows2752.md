@@ -91,3 +91,23 @@ frame and span, then use ready_of_frame. For that same tree specialize
 the counted supplies and decoded owner to each pair of scan counters.
 Pay.rows_with_decode gives exactly the rows used above. The output
 condition is only needed under that tree relation.
+
+## Recovering the verifier suffix from execution
+
+A successful concrete verification and the correct digest suffice.
+First prove the converse to the success part of path soundness for a
+fixed image and oracle. Induct on fuel. Zero fuel, missing fetch,
+ordinary fault and failing ECALL are impossible. A successful stop
+gives the three halt fields, and a HASH or ordinary step prepends its
+actual transition to the induction path. Charging preserves exit.
+
+Next remove a known ordinary prefix by induction on Steps, peeling
+one instruction of fuel per step. Zero remaining fuel cannot succeed
+before a step. At the query remove one more instruction using the
+actual answer, and apply the converse at the resulting state. This
+costs two structural inductions independent of the cycle limit and
+requires no estimate of remaining fuel. Instantiate the prefix with
+the salt reader and digest setup. Its query is exactly the message
+and parsed salt. The response equation then rewrites the resulting
+state to VerifyDigest.after, providing Suffix for every allowed
+reader run from the given input.
