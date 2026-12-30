@@ -322,3 +322,19 @@ rewrite a checked table equality once, sharing it across slots.
 The second interface computes the tables on demand. Both have
 the same logical inputs at the final equality and neither makes
 a running-time claim for this intermediate implementation.
+
+### Sites below ten
+
+On the first test band, supplied tables at slot 2 still took
+1.48 s. Isolating just the eight maxima took 1.07 s. At each
+ordinary site s < 10 all incoming lags 10 through 19 are beyond
+s and the guard row is absent. This gives eleven zero rows.
+The early term vanishes. The joint selection is 32 zeroes and
+each of the six delayed selections is eight zeroes. By induction
+a dot product with a zero list of any length is zero, even with
+unequal list lengths. Thus the folded maximum starting at zero
+is zero for arbitrary tables. Substitute zero transport before
+computing the ceiling, retaining the full basic and direct
+contributions. This removes up to three full table scans per
+flag in an ordinary early window. Prove the zero identity once
+symbolically so no literal transport table is needed in the proof.
