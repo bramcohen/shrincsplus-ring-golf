@@ -5435,6 +5435,7 @@ globs = [
   "SourceAdaptive2752",
   "SourceAdaptiveBundle2752",
   "SourceAdaptiveCertificate2752",
+  "SourceAdaptiveMove2752",
   "SourceAdaptiveRun2752",
   "SourceBatch2752",
   "SourceBinomial2752",

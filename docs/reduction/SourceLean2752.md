@@ -1363,3 +1363,5 @@ factors counts ordered injections, each k-subset giving k! orderings,
 and both sides vanish when k>n. Thus division is exact and requires
 no side condition. Compare kernel timings on the full triangle to 28
 before selecting that replacement.
+
+[SourceAdaptiveMove2752](../../src/SourceAdaptiveMove2752.lean) applies adaptive grouping to direct starts, transitions and both mixes. A standalone full triangle through n=28 reduced in 22.6 ms with factorial quotients versus 32.3 ms by Pascal recursion, both without axioms.
