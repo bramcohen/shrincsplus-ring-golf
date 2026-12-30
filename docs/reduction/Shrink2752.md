@@ -564,3 +564,5 @@ out-of-range reads. For an old depot use e = available at a domain
 member. For the replacement depot take P = shelf n w T everywhere
 and e by reflexivity. This only replaces the stored columns. Keep
 the later fits, sums, grid_shelf and expected checks.
+
+[ShrinkDepot2752](../../src/ShrinkDepot2752.lean) proves list and defaulted read equality on the finite shelf domain. Both standalone proofs use propext and Quot.sound.
