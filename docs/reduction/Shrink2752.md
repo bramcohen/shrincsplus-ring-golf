@@ -2238,3 +2238,26 @@ Do not use this producer as an input to SmallBase.
 The two pilots retain 168 branches. Verified original bit lengths and absence of nonzero codes with zero magnitude. Total 8,325 bytes including 783 shared in place of 369,871. Four reports pending for samePlane and trialPlane at 4 and 5.
 
 For the four additional planes the replay check caught the initial width guess at 1–3 before committing those modules. They use 8. The generator now verifies every width against its replay. All six input hashes match inventory and both final runs give identical trees. Manifest SHA256 `285c403f38052c22807160546c5b75d7b553690d5912251e33158974ecb4d876` for 4 5 0 1 2 3. The 402 branches and producer save 737,920 of 756,967 bytes. Redirect the six numbered SmallPlane imports to SmallBuilt in both SmallReplay and ChainBinsPlane. The last four probes are definitions only.
+
+## Regenerate the small series by the least admissible row price
+
+For a given q-table of order n retain the terminal word at (16,11).
+For b descending from 10, compute u=16 only at b≥5, and all three
+widths 16,32,64 at b<5. The successor uses 16 exactly when b+1≥5.
+For each k≤n let N=n−k, p=num u b, d=den u b. Set x to the value
+of word N on raw (hist low u b) (denominator u b) (get successor) k.
+For each w≤N write
+
+    A(w) = limb R0 ((1+4*R0)^w * ((d+p*R0)^(N-w) * x)) N * 100^w
+    D(w) = d^(N-w) * 111^w.
+
+The last inequality of check says A(w) ≤ D(w)*T. Since d>0 at
+all three widths, the least such integer T for all w is the maximum
+of ceilDiv A(w) D(w). Indeed each ceiling is sufficient by ceil_bound
+and necessary because a smaller integer has product less than A(w).
+The other checks are independent of T. Pack the maxima in 256-bit
+fields at indices k. This is a data producer only. Keep all four
+pass proofs and verified, including the original field size checks.
+An independent integer calculation found exactly the old words at
+every one of the 21 nonterminal positions of orders 28 and 27.
+Use function equality in both pilots to cover the default branches.
