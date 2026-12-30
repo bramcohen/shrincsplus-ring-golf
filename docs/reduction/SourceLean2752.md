@@ -1367,3 +1367,18 @@ before selecting that replacement.
 [SourceAdaptiveMove2752](../../src/SourceAdaptiveMove2752.lean) applies adaptive grouping to direct starts, transitions and both mixes. A standalone full triangle through n=28 reduced in 22.6 ms with factorial quotients versus 32.3 ms by Pascal recursion, both without axioms.
 
 [SourceQuick2752](../../src/SourceQuick2752.lean) combines adaptive grouping for direct and Walk evaluations in quickCertificate. The implication quick_sound still requires Boolean reduction.
+
+### Direct mix coefficients from the same prefix word
+
+In picks(N,g,m,r), set y=min(N,g) and z=min(y,m). The expression
+is the coefficient at r of
+(1+4X)^z (1+2X)^(y-z) (1+X)^(N-y).
+Indeed for fixed choices x and w in the first two factors the only
+possible last choice is r−x−w. If r<x+w the contribution vanishes.
+If r≥x+w and r−x−w>N−y it also vanishes by choose_eq_zero_of_lt.
+In every other case that term occurs exactly once. This proves the
+formula even beyond the degree and when g>N or m>g. Read it with
+prefixDigit z (y−z) (N−y) (N−y) 1 1, whose bound at one is
+5^z 3^(y−z) 2^(N−y). Substitute directly in firstMix and fastMix.
+Their lists are equal coefficient by coefficient, hence no further
+linearity argument is needed.
