@@ -352,3 +352,18 @@ the child seek without one. These read-only paths preserve
 the exact frame, step and side expressions from the initial
 state until the join selects the child. Use the window lemmas
 and compare the three full and miss addresses as closed words.
+
+## Hashing a leaf
+
+Reuse the existing symbolic executions in SignRouteTipDraw,
+SignRouteTipExtra and SignRouteTipReduce at the capped image.
+The initial 30 ordinary instructions and one block are common.
+In HT1 and HT2 the next 15 ordinary instructions prepare a
+second block. Use the same fixed hash for both answers. The
+tail and reduction use 13 instructions and 16 ordinary cycles
+in every layer. Thus the fixed segments have one block and
+46 ordinary for HT0, two blocks and 61 ordinary for HT1 and
+HT2. Their postcondition is the original reduced state relation,
+including nonce, preserved frame and tree word. Use local
+CodeAt checks and the old call and reply facts, with the
+instruction proof and argument validity established separately.
