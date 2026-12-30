@@ -378,7 +378,7 @@ theorem JAt.combine_writes (code : HT3.Matched.Blocks im rb)
   have hf := h.hi
   obtain ⟨g, gf, ga, gr, gd, gc, kids, gm, gn, inp⟩ := h.input
   have pc : s.pc = TopCombine.loc rb 300 := by rw [h.pc, hloc]
-  obtain ⟨t, ys, cc, o, bt, _, cyc, seg⟩ := HT3.FixedBatch.batchLive code pc inp hash
+  obtain ⟨t, ys, cc, o, ⟨bt,actual⟩, _, cyc, seg⟩ := HT3.FixedBatch.batchLive code pc inp hash
   have am := bt.amortized code inp
   have cy2 := bt.cycles
   have hb := bt.blocks

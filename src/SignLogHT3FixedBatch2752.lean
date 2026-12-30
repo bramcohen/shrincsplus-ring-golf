@@ -52,21 +52,53 @@ theorem Reports.ask {bound : Nat} (call : TopHash.Call im s t 13 (TopHash.pairWo
     rw [← blocks]
     exact .steps call.prep (.hash call.op call.ports.mode call.valid path)
 
-def LiveReports (im : Image) (s : MachineState) (limit : Nat)
+/-! See SignLogRetainedBatchTrace2752.md. -/
+open TopBatch.Next (Ready Action)
+open Loop (Fields refresh)
+inductive Exact (oracle : Hash) (im : Image) (b : Word) (g : Layout) (p m : Nat) :
+    Nat → MachineState → Items → MachineState → Items → ExecCost → Prop where
+  | finish {n : Nat} {s t : MachineState} {xs : Items}
+      (pc : s.pc = loc b 351) (ready : Ready g s xs) (fields : Fields g p m n s)
+      (run : Steps im s (filterCost s g.f xs) (filterCost s g.f xs) t)
+      (exit : TopBatch.Filtered (loc b 300) s t g.f g.d xs) :
+      Exact oracle im b g p m n s xs t xs ⟨filterCost s g.f xs,filterCost s g.f xs,0,0⟩
+  | turn {n i j k : Nat} {s u t : MachineState} {xs ys zs : Items} {c : ExecCost}
+      (pc : s.pc = loc b 324) (live : Live g p m n s xs i j) (run : Steps im s k k u)
+      (action : Action g s xs i j ys k) (rest : Exact oracle im b g p m n u ys t zs c) :
+      Exact oracle im b g p m n s xs t zs ((ExecCost.mk k k 0 0).add c)
+  | insert {n i j k : Nat} {s u t : MachineState} {xs ys : Items} {c : ExecCost}
+      (pc : s.pc = loc b 240) (live : Live g p m n s xs i j) (pair : TopHash.PairReady s)
+      (call : TopHash.Call im s (TopHash.pairState s (loc b 206)) 13 (TopHash.pairWords s))
+      (a : BitVec 256) (actual : a = oracle (TopHash.packet (TopHash.pairWords s)))
+      (tags : Loop.SameLabels s)
+      (reply : Steps im (writeHash (TopHash.pairState s (loc b 206)) a) k (k+18) u)
+      (saved : Matched.Appended b s u a n m)
+      (cost : ∃ z ≤ 7*n+8, k = 29+z+Matched.writeCost s)
+      (rest : Exact oracle im b g p m (n+1) u (refresh u xs (g.a+32*n)) t ys c) :
+      Exact oracle im b g p m n s xs t ys
+        ((ExecCost.mk 14 143 1 1).add ((ExecCost.mk k (k+18) 0 0).add c))
+
+
+def Actual (oracle : Hash) (im : Image) (b : Word) (g : Layout) (p m : Nat)
+    (s t : MachineState) (ys : Items) (c : ExecCost) : Prop :=
+  ∃ u d, Steps im s (Loop.setup g) (Loop.setup g) u ∧
+    Exact oracle im b g p m g.r u [] t ys d ∧ c = (ExecCost.mk (Loop.setup g) (Loop.setup g) 0 0).add d
+
+variable {oracle : Hash}
+
+def LiveReports (oracle : Hash) (im : Image) (s : MachineState) (limit : Nat)
     (P : MachineState → Items → ExecCost → Prop) :=
-  ∀ h : Hash, ∃ t xs c o, P t xs c ∧ c.steps ≤ limit ∧
-    c.cycles = o + 130*c.blocks ∧ LiveSegment im h (Eq t) s c.blocks o
+  ∃ t xs c o, P t xs c ∧ c.steps ≤ limit ∧
+    c.cycles = o + 130*c.blocks ∧ LiveSegment im oracle (Eq t) s c.blocks o
 
 theorem LiveReports.endAt (st : Steps im s k w t) (le : k ≤ limit)
-    (out : P t xs ⟨k,w,0,0⟩) : LiveReports im s limit P := by
-  intro h
+    (out : P t xs ⟨k,w,0,0⟩) : LiveReports oracle im s limit P := by
   exact ⟨t,xs,_,w,out,le,rfl,.steps st (.next rfl)⟩
 
-theorem LiveReports.before {bound : Nat} (st : Steps im s k w t) (tail : LiveReports im t limit P)
+theorem LiveReports.before {bound : Nat} (st : Steps im s k w t) (tail : LiveReports oracle im t limit P)
     (le : k+limit ≤ bound) (out : ∀ u xs c, P u xs c → Q u xs ((ExecCost.mk k w 0 0).add c)) :
-    LiveReports im s bound Q := by
-  intro h
-  obtain ⟨u,zs,c,o,post,steps,price,path⟩ := tail h
+    LiveReports oracle im s bound Q := by
+  obtain ⟨u,zs,c,o,post,steps,price,path⟩ := tail
   refine ⟨u,zs,_,w+o,out _ _ _ post,?_,?_,?_⟩
   · exact (Nat.add_le_add_left steps k).trans le
   · simp only [ExecCost.add,Nat.zero_add,price,Nat.add_assoc]
@@ -74,32 +106,33 @@ theorem LiveReports.before {bound : Nat} (st : Steps im s k w t) (tail : LiveRep
 
 theorem LiveReports.ask {bound : Nat} (call : TopHash.Call im s t 13 (TopHash.pairWords s))
     (le : 14+limit ≤ bound)
-    (tail : ∀ a, LiveReports im (writeHash t a) limit
+    (tail : ∀ a, a = oracle (TopHash.packet (TopHash.pairWords s)) → LiveReports oracle im (writeHash t a) limit
       (fun u xs c => P u xs ((ExecCost.mk 14 143 1 1).add c))) :
-    LiveReports im s bound P := by
-  intro h
-  obtain ⟨u,zs,c,o,post,steps,price,path⟩ := tail (h (hashInput t)) h
+    LiveReports oracle im s bound P := by
+  obtain ⟨u,zs,c,o,post,steps,price,path⟩ := tail _ (congrArg oracle call.input)
   refine ⟨u,zs,_,13+o,post,?_,?_,?_⟩
   · exact (Nat.add_le_add_left steps 14).trans le
   · simp only [ExecCost.add]; omega
   · have blocks : (hashInput t).blocks = 1 := by rw [call.input]; rfl
-    change LiveSegment im h (Eq u) s (1+c.blocks) (13+o)
+    change LiveSegment im oracle (Eq u) s (1+c.blocks) (13+o)
     rw [← blocks]
     exact .steps call.prep (.hash call.op call.ports.mode call.valid path)
 
-abbrev Walk (im : Image) (b : Word) (g : Loop.Layout) (p m n fuel : Nat)
+abbrev Walk (oracle : Hash) (im : Image) (b : Word) (g : Loop.Layout) (p m n fuel : Nat)
     (s : MachineState) (xs : Items) :=
-  LiveReports im s (price g fuel (g.cap-xs.length)) (Post im b g p m n fuel s xs)
+  LiveReports oracle im s (price g fuel (g.cap-xs.length)) (fun t ys c =>
+    Post im b g p m n fuel s xs t ys c ∧ Exact oracle im b g p m n s xs t ys c)
 
 theorem filter (code : Matched.Blocks im b) (pc : s.pc = loc b 351)
     (v : TopBatch.Next.Ready g s xs) (fields : Loop.Fields g p m n s) (fuel : Nat) :
-    Walk im b g p m n fuel s xs := by
+    Walk oracle im b g p m n fuel s xs := by
   obtain ⟨t,run,le,done,_,frame⟩ := TopBatch.Next.finish code.batch v pc
   have x6 := done.regs .x6 (by decide)
   have keep : RegsPreserved Loop.changed s t :=
     fun q ne => done.regs q (fun e => ne
       ((by decide : ∀ r ∈ [Reg.x4,.x7,.x8,.x9,.x13,.x14,.x15],r ∈ Loop.changed) _ e))
   refine LiveReports.endAt (xs := xs) run (by unfold price; omega) ?_
+  refine ⟨?_,.finish pc v fields run done⟩
   refine ⟨⟨by rw [done.pc,x6,TopBatch.combinePC],done.cursor,
     by rw [done.mode,v.ctl.mode,x6],done.used,done.data,v.size,?_,rfl,rfl⟩,
     keep,Loop.ordinary frame,Nat.zero_le _,?_,.finish pc v fields run done⟩
@@ -115,12 +148,13 @@ theorem filter (code : Matched.Blocks im b) (pc : s.pc = loc b 351)
 theorem turn (pc : s.pc = loc b 324) (v : Live g p m n s xs i j)
     (run : Steps im s k k t) (le : k ≤ 7*g.r+16) (act : TopBatch.Next.Action g s xs i j ys k)
     (regs : RegsPreserved TopBatch.Next.clob s t) (frame : Loop.Keep g s t)
-    (cont : Walk im b g p m n fuel t ys) : Walk im b g p m n (fuel+1) s xs := by
+    (cont : Walk oracle im b g p m n fuel t ys) : Walk oracle im b g p m n (fuel+1) s xs := by
   have size := act.extendsList.length_le
   have mono := Nat.mul_le_mul_left (7*(g.r+g.cap)+58)
     (show g.cap-ys.length ≤ g.cap-xs.length by omega)
   refine LiveReports.before run cont (by unfold price; rw [Nat.mul_succ]; omega) ?_
-  intro u zs c out
+  rintro u zs c ⟨out,trace⟩
+  refine ⟨?_,.turn pc v run act trace⟩
   have cy := out.cycles
   have limit := out.blocks
   have bound := out.bound
@@ -153,13 +187,15 @@ set_option maxRecDepth 7000
 set_option maxHeartbeats 1600000
 
 variable {im : Image} {b : Word} {s : MachineState} {g : Loop.Layout}
+variable {oracle : Hash}
 variable {p m n i j fuel : Nat} {xs : Items}
 
 theorem request (code : Matched.Blocks im b) (pc : s.pc = loc b 240) (pair : TopHash.PairReady s)
     (h : Bounds g p m) (v : Live g p m n s xs i j)
+    (tags : Loop.SameLabels s)
     (cont : ∀ (u : MachineState) (ys : Items), u.pc = loc b 324 → Live g p m (n+1) u ys i j →
-      Walk im b g p m (n+1) fuel u ys) :
-    Walk im b g p m n fuel s xs := by
+      Walk oracle im b g p m (n+1) fuel u ys) :
+    Walk oracle im b g p m n fuel s xs := by
   have here : s.pc = loc b 206 + 136 := by rw [pc,loc,loc,BitVec.add_assoc]; rfl
   have call := pair.call code.hash here
   have room := v.cur.room
@@ -167,16 +203,17 @@ theorem request (code : Matched.Blocks im b) (pc : s.pc = loc b 240) (pair : Top
   refine LiveReports.ask call (limit := budget) ?_ ?_
   · unfold budget price
     rw [show g.cap-xs.length = g.cap-(xs.length+1)+1 by omega,Nat.mul_succ]; omega
-  intro a
+  intro a actual
   obtain ⟨u,k,st,le,saved,cost⟩ := Loop.reply code pc pair h v a
   obtain ⟨frame,ready,fields,limit,result⟩ := Loop.updated h v saved
-  have after : Walk im b g p m (n+1) fuel u (Loop.refresh u xs (g.a+32*n)) := by
+  have after : Walk oracle im b g p m (n+1) fuel u (Loop.refresh u xs (g.a+32*n)) := by
     rcases result with ⟨next,cur⟩ | ⟨next,_⟩
     · exact cont _ _ next ⟨cur,fields,limit⟩
     · exact filter code next ready fields fuel
   refine LiveReports.before st after ?_ ?_
   · rw [Loop.refresh_length]; exact Nat.add_le_add_right le _
-  intro t ys c out
+  rintro t ys c ⟨out,trace⟩
+  refine ⟨?_,.insert pc v pair call a actual tags st saved cost trace⟩
   have count := out.blocks
   rw [Loop.refresh_length] at count
   have eq := out.endEq
@@ -195,7 +232,7 @@ theorem request (code : Matched.Blocks im b) (pc : s.pc = loc b 240) (pair : Top
 
 theorem walk (code : Matched.Blocks im b) (pc : s.pc = loc b 324)
     (h : Bounds g p m) (v : Live g p m n s xs i j) (le : turns g i j ≤ fuel) :
-    Walk im b g p m n fuel s xs := by
+    Walk oracle im b g p m n fuel s xs := by
   induction fuel generalizing s xs n i j with
   | zero =>
     have := v.cur.col
@@ -206,13 +243,13 @@ theorem walk (code : Matched.Blocks im b) (pc : s.pc = loc b 324)
     cases dest with
     | again here live count drop => exact ih here live (by omega)
     | done here ready fields => exact filter code here ready fields fuel
-    | request here pair live right =>
+    | request here pair live right tags =>
       have drop := TopBatch.Next.next_col (i := i) right
-      exact request code here pair h live (fun _ _ next cur => ih next cur (by omega))
+      exact request code here pair h live tags (fun _ _ next cur => ih next cur (by omega))
 
 theorem begin_walk (code : Matched.Blocks im b) (pc : s.pc = loc b 300) (h : Loop.Input g p m s) :
     ∃ t, Steps im s (setup g) (setup g) t ∧ RegsPreserved TopCombine.scratch s t ∧
-      t.mem = (completed s g.f).mem ∧ Walk im b g p m g.r (comparisons g) t [] := by
+      t.mem = (completed s g.f).mem ∧ Walk oracle im b g p m g.r (comparisons g) t [] := by
   obtain ⟨u,st,here,ready,reg,mem,cur⟩ := TopBatch.Next.load code.batch pc h.initial
   have bound := g.left.2.2
   have test : TopCombine.leftMore u = decide (0 < g.m) := by
@@ -242,10 +279,13 @@ theorem begin_walk (code : Matched.Blocks im b) (pc : s.pc = loc b 300) (h : Loo
     exact ⟨v,st.trans jump,regs,mem,filter code rfl buf (h.fields regs mem) _⟩
 
 theorem batchLive (code : Matched.Blocks im b) (pc : s.pc = loc b 300) (h : Loop.Input g p m s) :
-    LiveReports im s (Loop.budget g g.cap) (Loop.Batch im b g p m s) := by
-  obtain ⟨u,st,regs,mem,sim⟩ := begin_walk code pc h
+    ∀ oracle : Hash, LiveReports oracle im s (Loop.budget g g.cap) (fun t ys c =>
+      Loop.Batch im b g p m s t ys c ∧ Actual oracle im b g p m s t ys c) := by
+  intro hash
+  obtain ⟨u,st,regs,mem,sim⟩ := begin_walk (oracle := hash) code pc h
   refine LiveReports.before st sim le_rfl ?_
-  intro t ys c out
+  rintro t ys c ⟨out,trace⟩
+  refine ⟨?_,u,c,st,trace,rfl⟩
   have frame : Loop.Keep g (completed s g.f) t :=
     fun z valid pkt ne used away => (out.frame z valid pkt ne used away).trans (read_congr mem _)
   refine ⟨⟨out.pc,out.cursor,out.mode,out.used,out.output,out.size,?_,?_,?_⟩,
@@ -276,7 +316,7 @@ theorem batchLive (code : Matched.Blocks im b) (pc : s.pc = loc b 300) (h : Loop
 theorem batch (code : Matched.Blocks im b) (pc : s.pc = loc b 300) (h : Loop.Input g p m s) :
     Reports im s (Loop.budget g g.cap) (Loop.Batch im b g p m s) := by
   intro hash
-  obtain ⟨t,ys,c,o,bt,bound,price,path⟩ := batchLive code pc h hash
+  obtain ⟨t,ys,c,o,⟨bt,_⟩,bound,price,path⟩ := batchLive code pc h hash
   exact ⟨t,ys,c,o,bt,bound,price,path.fixed⟩
 
 #print axioms Reports.ask

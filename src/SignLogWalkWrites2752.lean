@@ -191,7 +191,7 @@ theorem JAt.last_batch_writes (code : HT3.Matched.Blocks im rb)
       O ≤ combinePrice 2 ∧ t.getReg .x2 = r.getReg .x2 ∧ ∃ m n, m ≤ 7183 ∧ n ≤ 7183 ∧ HT3.Last.Ready t rb ra m n ∧ RootRows t m n := by
   obtain ⟨g, gf, ga, gr, gd, gc, kids, gm, gn, inp⟩ := h.input
   have pc : s.pc = TopCombine.loc rb 300 := h.pc.trans hloc
-  obtain ⟨t, ys, cc, o, bt, _, cyc, seg⟩ := HT3.FixedBatch.batchLive code pc inp hash
+  obtain ⟨t, ys, cc, o, ⟨bt,actual⟩, _, cyc, seg⟩ := HT3.FixedBatch.batchLive code pc inp hash
   obtain ⟨n, hn, ctx⟩ := h.last_context ctrl link gf ga gd gc
   have am := bt.amortized code inp
   have cy2 := bt.cycles

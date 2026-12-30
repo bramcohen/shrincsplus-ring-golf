@@ -78,7 +78,7 @@ theorem run_le (code : Matched.Blocks im b) (pc : s.pc = loc b 324)
     cases dest with
     | again here live count drop => exact ih here live (by omega)
     | done here ready fields => exact finish code here ready fields fuel
-    | request here pair live right =>
+    | request here pair live right _ =>
       have drop := TopBatch.Next.next_col (i := i) right
       exact issue code here pair h live (fun _ _ next cur => ih next cur (by omega))
 
@@ -86,6 +86,7 @@ theorem run (code : Matched.Blocks im b) (pc : s.pc = loc b 324)
     (h : Bounds g p m) (v : Live g p m n s xs i j) :
     Travel im b g p m n (turns g i j) s xs := run_le code pc h v le_rfl
 
+#print axioms run_le
 #print axioms issue
 #print axioms run
 end Alias29.U2752.HT3.Loop
