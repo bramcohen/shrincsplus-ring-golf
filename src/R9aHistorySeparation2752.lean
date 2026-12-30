@@ -24,32 +24,6 @@ variable {sk : SecretKey} {m : Message} {h : Hash} {mark : Mark} {pair : Node ×
   {D : Finset Query} {x : Uniform2752.RetryPrefix.Env D (2^25)}
   {n : Nat} {s : MachineState} {fs : History Place}
 
-def apart (u v : Place × Stage) : Prop :=
-  ∀ r, addrEq u.2 r u.1 → addrEq v.2 r v.1 → False
-
-private theorem nested (rp : addrEq f r p) (rq : addrEq g r q)
-    (fresh : ¬ addrEq g p q) : f ≠ Stage.owner ∧ addrEq f q p := by
-  cases f <;> cases g <;> simp only [addrEq] at rp rq fresh ⊢
-  all_goals first
-    | exact (fresh (rp.symm.trans rq)).elim
-    | exact (fresh ((congrArg Prod.snd rp).symm.trans rq)).elim
-    | exact (fresh ((congrArg (fun t => t.2.2) rp).symm.trans rq)).elim
-    | exact (fresh ((congrArg (fun t => t.2.2.2) rp).symm.trans rq)).elim
-    | exact ⟨(by intro e; cases e),(congrArg Prod.snd rq).symm.trans rp⟩
-    | exact ⟨(by intro e; cases e),(congrArg (fun t => t.2.2) rq).symm.trans rp⟩
-    | exact ⟨(by intro e; cases e),(congrArg (fun t => t.2.2.2) rq).symm.trans rp⟩
-
-theorem failuresApart
-    (left : evalWithAnswerFn h (visit sk m sa a p) = Sum.inl f)
-    (right : evalWithAnswerFn h (visit sk m sb b q) = Sum.inl g)
-    (fresh : ¬ addrEq g p q) : apart (p,f) (q,g) := by
-  intro r rp rq
-  obtain ⟨upper,same⟩ := nested (p := p) (q := q) (r := r) (f := f) (g := g) rp rq fresh
-  have eq : f = g := Sum.inl.inj ((upperSharedFailure left same upper sb b).symm.trans right)
-  subst g
-  apply fresh
-  cases f <;> simp only [addrEq] at same ⊢ <;> exact same.symm
-
 theorem establishedPick (rows : EstablishedPhys s mark (visit sk m) n fs x)
     (u : Place × Stage) (mem : u ∈ fs) :
     ∃ sa a, pick mark a = some u.1 ∧
@@ -62,34 +36,22 @@ theorem establishedPick (rows : EstablishedPhys s mark (visit sk m) n fs x)
     · exact ⟨_,_,(selectPhys_some hit).1,bad⟩
     · exact ih tail rest
 
-theorem establishedApart (rows : EstablishedPhys s mark (visit sk m) n fs x) :
-    fs.Pairwise apart := by
+private theorem establishedFresh (rows : EstablishedPhys s mark (visit sk m) n fs x) :
+    fs.Pairwise fun a b => ¬ addrEq b.2 a.1 b.1 := by
   induction fs with
   | nil => exact .nil
   | cons u us ih =>
-    obtain ⟨⟨j,_,_,hit,bad⟩,tail⟩ := rows
-    refine List.pairwise_cons.mpr ⟨?_,ih tail⟩
-    intro v mem
-    obtain ⟨sb,b,_,other⟩ := establishedPick tail v mem
-    exact failuresApart (sk := sk) (m := m) (p := u.1) (f := u.2) (q := v.1) (g := v.2)
-      bad other (fun same => (selectPhys_some hit).2 ⟨v,mem,same⟩)
+    obtain ⟨⟨j,_,_,hit,_⟩,tail⟩ := rows
+    exact List.pairwise_cons.mpr ⟨fun v mem same =>
+      (selectPhys_some hit).2 ⟨v,mem,same⟩,ih tail⟩
 
-theorem coverUnique (sep : fs.Pairwise apart)
-    {u v : Place × Stage} (hu : u ∈ fs) (hv : v ∈ fs)
-    (ru : addrEq u.2 r u.1) (rv : addrEq v.2 r v.1) : u = v := by
-  induction fs with
-  | nil => cases hu
-  | cons w ws ih =>
-    obtain ⟨head,tail⟩ := List.pairwise_cons.mp sep
-    rcases List.mem_cons.mp hu with eq | um
-    · subst u
-      rcases List.mem_cons.mp hv with eq | vm
-      · exact eq.symm
-      · exact (head v vm r ru rv).elim
-    · rcases List.mem_cons.mp hv with eq | vm
-      · subst v
-        exact (head u um r rv ru).elim
-      · exact ih tail um vm
+theorem establishedApart (rows : EstablishedPhys s mark (visit sk m) n fs x) :
+    fs.Pairwise apart := by
+  refine apartOfFailures (sk := sk) (m := m) (h := Uniform2752.RetryPrefix.table s x)
+    ?_ (establishedFresh rows)
+  intro e he
+  obtain ⟨sa,a,_,bad⟩ := establishedPick rows e he
+  exact ⟨sa,a,bad⟩
 
 theorem excludedReplay
     (rows : EstablishedPhys s mark (visit sk m) n fs x)
@@ -104,13 +66,9 @@ theorem excludedReplay
   exact ⟨u,mem,same,sharedFailure root origin hit bad same sa,
     fun _ vm other => coverUnique (establishedApart rows) mem vm same other⟩
 
-#print axioms apart
-
-#print axioms nested
-#print axioms failuresApart
+#print axioms establishedFresh
 #print axioms establishedPick
 #print axioms establishedApart
-#print axioms coverUnique
 #print axioms excludedReplay
 end Alias29.U2752.SignerLog.Reader.Replay
 end
