@@ -788,3 +788,5 @@ or range premise on P is needed. Preserve the full weight, shift,
 support and top checks. For padding use the existing quickPair
 implication, since the older cell defines the identical pairLane.
 The older guard checks stay scalar on the 462 ranks.
+
+[ShrinkScale2752](../../src/ShrinkScale2752.lean) proves the masked scale bound. Standalone scaleMask_low uses no axioms. The other three theorems use propext and Quot.sound.
