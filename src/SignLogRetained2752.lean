@@ -4,8 +4,6 @@ import SignLogTargetPaid2752
 /-! See SignLogRetained2752.md. -/
 noncomputable section
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-open Alias29.Shortage (Ans)
-open Finset
 open scoped Classical
 set_option autoImplicit false
 set_option maxRecDepth 22000
