@@ -342,3 +342,8 @@ transport to the destination population. RepeatFacts indexes the
 first equalities by Fin 119808, filling unused slots with false. Actual
 row exposure, fibre identifications, and the first-equality cover for
 the installed records must still instantiate these structures.
+
+[NonceFirst](../../src/Uniform2752NonceFirst.lean) proves the goodMap
+input directly from chain comparisons. An equal half argument descends
+to a quarter zero. Otherwise the test retains just the preceding input
+inequality, with no restriction on earlier degrees.
