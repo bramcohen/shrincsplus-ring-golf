@@ -11,8 +11,9 @@ Configurations `Config` are a logical heap, a phase and the ledger so far. The p
 machine realization `PhaseReal`:
 
 * `seek`: `AtSeek` (seek word 0).
-* `tip`, `row`: `Realizes` at seek word 65 or 24, x4 the active frame and the branch taken
-  (`seekCase l H = .tip` or `.row`): the `tip` and `row` outcomes of `SeekEnd`.
+* `tip`, `row`: `Here` (`Realizes`, the active bounds, x4 the active frame) at seek word 65 or
+  24 and the branch taken (`seekCase l H = .tip` or `.row`): the `tip` and `row` outcomes of
+  `SeekEnd` with the bounds of `AtSeek`.
 * `matched li ri`: `MatchAt` (matched word).
 * `resume n`: `AtResume` (seek word 18).
 * `stopped`: `Realizes` at `LogHeads.missPC l`, or `Offer H s` (the root offer, a parameter).
@@ -100,10 +101,8 @@ def PhaseReal (l : Layer) (I : Inputs) (Offer : Heap → MachineState → Prop) 
     (s : MachineState) : Prop :=
   match c.phase with
   | .seek => AtSeek l I c.H s
-  | .tip => Realizes l I c.H s ∧ s.pc = loc (seekPC l) 65 ∧ s.getReg .x4 = addr c.H.active ∧
-      seekCase l c.H = .tip
-  | .row => Realizes l I c.H s ∧ s.pc = loc (seekPC l) 24 ∧ s.getReg .x4 = addr c.H.active ∧
-      seekCase l c.H = .row
+  | .tip => Here l I c.H s ∧ s.pc = loc (seekPC l) 65 ∧ seekCase l c.H = .tip
+  | .row => Here l I c.H s ∧ s.pc = loc (seekPC l) 24 ∧ seekCase l c.H = .row
   | .matched li ri => MatchAt l I c.H s li ri
   | .resume n => AtResume l I c.H s n
   | .stopped => (Realizes l I c.H s ∧ s.pc = LogHeads.missPC l) ∨ Offer c.H s
@@ -152,10 +151,10 @@ theorem seek_step (at0 : AtSeek l I H s) (inv : Inv H L) (R : Rules l I h Offer 
       ⟨.inl fin,R.seekInv H L inv⟩,pre,trace,hs⟩
   | tip =>
     exact ⟨⟨H,.tip,L.add head⟩,t,_,[],lex3_snd rfl (by simp [rank,weight]),
-      ⟨⟨fin.1,fin.2.1,fin.2.2,hc⟩,R.seekInv H L inv⟩,pre,trace,hs⟩
+      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc⟩,R.seekInv H L inv⟩,pre,trace,hs⟩
   | row =>
     exact ⟨⟨H,.row,L.add head⟩,t,_,[],lex3_snd rfl (by simp [rank,weight]),
-      ⟨⟨fin.1,fin.2.1,fin.2.2,hc⟩,R.seekInv H L inv⟩,pre,trace,hs⟩
+      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc⟩,R.seekInv H L inv⟩,pre,trace,hs⟩
   | descend =>
     refine ⟨⟨H.descend,.seek,L.add head⟩,t,_,[],?_,⟨fin,R.descendInv H L inv⟩,pre,trace,hs⟩
     exact lex3_thd (remaining_descend (l := l) (H := H)) rfl (descend_active act.1 act.2)
