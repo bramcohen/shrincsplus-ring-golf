@@ -279,7 +279,7 @@ def width_projection(rows,seen,total,width,out):
     extended_projection(overlay,after,extra,size,out)
 
 
-RECENT='6c16af5cc481509032dbdd973a00c914807829da'
+RECENT='b2cc1eb156d09f16aee4c14a79fb58bcc877bebe'
 
 
 def extended_projection(rows,after,extra,total,out):
@@ -310,6 +310,19 @@ def extended_projection(rows,after,extra,total,out):
     swap(u+'Outside','Triple','Stored',swing.split())
     swap(u+'ChainRim','Hist','Bins',[m.split('ChainRimHist')[1] for m in rows if m.startswith(u+'ChainRimHistU') and rows[m]['origin']!='src'])
     swap(rim+'EndReduced','Pages','Sheet','00 01 02 11 12 22'.split())
+    swap(low+'Q6','Half','S3')
+    swap(low+'Q6','Check','S6')
+    swap(low+'Q6','M6','S6')
+    swap(u+'HighSource','Rolling','Encoded',['Book','SparseBook','Archive'])
+    swap(u+'ChainCompactStore','Root','Seed')
+    swap(rim+'End','Data','Seed')
+    swap(rim+'EndInterval','Output','Result')
+    swap(u+'PairedHigh','Kernel','Direct')
+    swap(u+'PairedHigh','Run','Gen')
+    swap(u+'PairedHigh','MediumRun','MediumGen')
+    swap(u+'ChainWarmProofMini','Late','Grid')
+    swap('Alias29','PortPairTab','PortPairNew')
+    swap('Alias29','SearchCost','SearchRows')
     scale=rim+'Scale'
     for name in ('EarlyBank','StreamBank','ReducedJobs01','ReducedJobs02','ReducedJobs03',
                  'AdaptiveJobs11','AdaptiveJobs12','AdaptiveJobs13','AdaptiveJobs23'):

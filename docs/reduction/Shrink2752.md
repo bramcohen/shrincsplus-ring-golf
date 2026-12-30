@@ -2548,3 +2548,35 @@ concentrated at nm. Truncating after index 79 preserves every lower
 coefficient since degrees are nonnegative.
 
 Redirect PortPairTab → PortPairNew and SearchCost → SearchRows. Including PairRows the modules use 17,211 bytes, saving 176,323 bytes. SHA256 for PairRows `2c388c4bfe2d42dfddf60a6ddc641b4e5d6e46e8cc07dda63578e0d361f4f335`, PortPairNew `f3cf80e64516e0eb15a0ede3a27b85a7e722f5540e428c7a846c720b587c7b0b`, SearchRows `180c1e6c9889da4690b28ed4737389087ef7b3c53b8b61e1f07e4f46a3211b6d`. Queue checks both whole-list identities as well as the original two theorems.
+
+## Projection through b2cc1eb15
+
+The two-root projection now has 9,561 modules, 997 changed imports
+and 65,485,684 bytes. This is 31,931,252 over 2^25. The 69 remaining
+private modules are only 1,380,208 bytes. Even deleting those entirely
+would leave 30,551,044 to cut. This counts proposed redirects and
+the full generated width set. It is a source calculation conditional
+on successful integration and kernel checks.
+
+SHA256 for redirects.tsv, remaining.tsv and sizes.tsv in that order
+
+    00965a1378a073bb1b3b546c6c686af38b734116f205499ea005c60bd96e373a
+    5ee65c4467c8d18e988030cb52dde6540591a4703db33ddb3d435874d85faec0
+    dafc8d2b7b85a60aa4b167878b9498381ee80f11ba2cfcc7a37e30d76a78b891
+
+## Four later curves and two guards
+
+For any list L of integers of length n, if for all i<n the value
+L[i]?.getD 0 equals f i, then L = (List.range n).map f.
+Lengths agree and each in-range index on the right reads f i
+since the range starts at zero. The left default never fires.
+Use the exact functions in u_checked, v_checked, w_checked and
+side_checked, expanding fast and second and the guard lookups.
+Lengths in this order are 79,78,77,78 by inspection of the lists.
+Pilot the first pair. Import the underlying functions directly
+so no later curve depends on its own verification theorem.
+
+Apply the same identity at lengths 77 and 78 for the guards, using
+the signed power sums in twoGuard_checked and sideGuard_checked.
+Keep the weight histograms and both original tests. Each replacement
+pair has a separate bridge comparing both complete lists by rfl.
