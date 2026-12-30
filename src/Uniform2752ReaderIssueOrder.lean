@@ -24,11 +24,20 @@ def Roots.lookups (r : Roots l) (d : ℕ) :=
 def Roots.row (r : Roots l) (b : Bool) :=
   (List.range (oldChild l)).map (Roots.label (if b then r.right else r.left))
 
-theorem Reference.install_side (h : Reference r d) (b : Bool) (base : ℕ → ℕ)
-    (w : Writer (lowTag d) base (r.row b)) :
-    ∃ s ends, Stores (lowTag d) base w.start (r.row b) s ∧
-      Buckets s base (chain (lowTag d) (r.row b)) ends := by
+def boundedTag {d : ℕ} (hd : 0 < d) (x : Tip) : Fin d :=
+  ⟨lowTag d x, Nat.mod_lt _ hd⟩
+
+theorem safe_bounded (hd : 0 < d) {xs : List Tip} (safe : Safe (lowTag d) xs) :
+    Safe (boundedTag hd) xs := by
+  refine ⟨safe.1,fun k => ?_⟩
+  simpa only [chain, boundedTag, Fin.ext_iff] using safe.2 k.val
+
+theorem Reference.install_side (h : Reference r d) (hd : 0 < d) (b : Bool) (base : Fin d → ℕ)
+    (w : Writer (boundedTag hd) base (r.row b)) :
+    ∃ s ends, Stores (boundedTag hd) base w.start (r.row b) s ∧
+      Buckets s base (chain (boundedTag hd) (r.row b)) ends := by
   apply Indexed.install
+  apply safe_bounded
   cases b
   · exact safe_labels _ h.left
   · exact safe_labels _ h.right

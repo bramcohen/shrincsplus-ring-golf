@@ -53,16 +53,17 @@ variable (hb : Bank.book ⊆ D) {A : Type} {R : RowLayout D A} {H : Set D}
     (s : Step R H l) (a : A) (x : D → Ans)
 
 /-- Even for a putative completed zero, the tag identifies a single
-invocation. The machine interface rules out two incompatible exits
-from that start. No cursor is required on disabled rows. -/
-structure UpperSupply {sp : DrawSplit (R.J a)} (r : Lists (l+1) sp) where
+invocation. Read back a matching successful cylinder on a one exit. No cursor is required on disabled rows. -/
+structure UpperSupply (paid : Paid (R.J a) l) {sp : DrawSplit (R.J a)} (r : Lists (l+1) sp) where
   carry : r.carry = s.carry hb a x
   start : ∀ t c, s.tag hb a x = some (a,t,c) → ∀ v (h : ¬ r.short (sp.equiv v).1),
     s.zero a t c v → Invocation c (r.tape v h)
-  incompatible : ∀ t c e v h z, ¬ (start t c e v h z).Exits
+  readout : ∀ t c e v h z, (start t c e v h z).Exits →
+    ∃ recd tips, (paid.successes t c).success recd tips ∧ Cylinders.matchesBlock recd v
 
 def upperFacts {sp : DrawSplit (R.J a)} (r : Lists (l+1) sp)
-    (supply : UpperSupply hb s a x r) : UpperFacts (s.row hb) a x (l+1) where
+    (paid : Paid (R.J a) l) (same : s.zero a = paid.zero)
+    (supply : UpperSupply hb s a x paid r) : UpperFacts (s.row hb) a x (l+1) where
   sp := sp
   short := r.short
   pairs := r.pairs
@@ -73,9 +74,31 @@ def upperFacts {sp : DrawSplit (R.J a)} (r : Lists (l+1) sp)
     change s.tag hb a x = some (a,t,c) at e
     change exhausted (unitPolicy (l+1) r.carry).step _ _ _ (r.tape v h) = false at ok
     rw [supply.carry, s.carry_active hb a x t c e] at ok
-    exact supply.incompatible t c e v h z ((supply.start t c e v h z).result ok)
+    obtain ⟨recd,tips,success,agree⟩ :=
+      supply.readout t c e v h z ((supply.start t c e v h z).result ok)
+    apply paid.separate t c v recd tips success agree
+    rw [← same]
+    exact z
 
 variable (C : Calls D) (p : P)
+
+def topFacts (d : Fin 412) {sp : DrawSplit ((layoutDeep D).top.J d)}
+    (r : Lists 3 sp)
+    (supply : UpperSupply hb (top hb C) d x (C.ht2 d) r) :
+    UpperFacts (Ut₀ hb C) d x 3 :=
+  upperFacts hb (top hb C) d x r (C.ht2 d) rfl supply
+
+def suffixFacts (u : Tail) {sp : DrawSplit ((layoutDeep D).suffix.J u)}
+    (r : Lists 2 sp)
+    (supply : UpperSupply hb (suffix hb C) u x (C.ht1 u) r) :
+    UpperFacts (Us₀ hb C) u x 2 :=
+  upperFacts hb (suffix hb C) u x r (C.ht1 u) rfl supply
+
+def branchFacts (b : Branch) {sp : DrawSplit ((layoutDeep D).branch.J b)}
+    (r : Lists 1 sp)
+    (supply : UpperSupply hb (branch hb C) b x (C.ht0 b) r) :
+    UpperFacts (Ub₀ hb C) b x 1 :=
+  upperFacts hb (branch hb C) b x r (C.ht0 b) rfl supply
 
 structure OwnerSupply {sp : DrawSplit ((layoutDeep D).leaf.J p)} (r : Lists 0 sp) where
   carry : r.carry = ownerCarry hb C p x

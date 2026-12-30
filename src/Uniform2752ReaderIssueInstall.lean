@@ -1,7 +1,7 @@
 import Uniform2752ReaderIssueChain
 
 /-! ReaderIssueBuckets2752 §3. Starting with initialized heads, the
-single-write machine condition suffices to realize the reference
+fresh-slot machine condition suffices to realize the reference
 chains. The length and no-twin guards are discharged at each step. -/
 namespace Uniform2752.Reuse.Mask.LogRows.Indexed
 set_option autoImplicit false
@@ -13,7 +13,7 @@ structure Writer (ref : List V) where
   commit : ∀ {xs x ys s ends}, ref = xs ++ x::ys →
     Buckets s base (chain tag xs) ends →
     (chain tag xs (tag x)).length < 256 → x ∉ xs →
-    ∃ t p, Write s t (ends (tag x)) p x ∧ ∀ i, ends i ≠ p+28
+    ∃ t p, Write s t (ends (tag x)) p x ∧ ∀ i, Away s p (base i) (chain tag xs i)
 
 inductive Stores (initial : Heap V) : List V → Heap V → Prop where
   | nil : Stores initial [] initial
