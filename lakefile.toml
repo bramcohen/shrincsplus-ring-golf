@@ -4330,6 +4330,7 @@ globs = [
   "ReaderPhysicalVector2752",
   "ReaderPhysicalRequests2752",
   "ReaderPhysicalControl2752",
+  "ReaderPhysicalFlags2752",
   "ReaderPhysicalControlReplay2752",
   "ReaderPhysicalFills2752",
   "ReaderPhysicalLocal2752",
