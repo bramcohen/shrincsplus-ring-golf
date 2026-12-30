@@ -1,4 +1,4 @@
-import TrioWindowTransfer
+import TrioWindow
 namespace Short2755.Primary.TrioCross
 open Windows ShrincsGolfCandidate.CodeW Credit Coverage Finset
 open Grid.Join.CoverageSplit Grid.Join.CoverageSplit.Ledger Grid.Join.CoverageSplit.Ledger.Terminal

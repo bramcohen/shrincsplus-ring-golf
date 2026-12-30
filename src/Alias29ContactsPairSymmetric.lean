@@ -1,4 +1,4 @@
-import Alias29ContactsPairSupply
+import Alias29ContactsPairDegrees
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired
 open Contacts Paths Finset _root_.Alias29.Radix
 open scoped Classical

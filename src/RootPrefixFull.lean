@@ -1,5 +1,12 @@
 import RootPrefixSplit
-import PrefixStep
+import Extensions
+import FinePrefix
+import FocusCap
+import Mathlib.Algebra.Polynomial.Roots
+import NetCap
+import PrefixCap
+import SmallWindow
+import TwinSlots
 namespace Short2755.Primary.RootGame.PrefixMean
 open Windows Coverage Shared RateAudit Grid.Join.CoverageSplit Finset FitsCert
 open _root_.Short2755.Primary.Grid.Join.Measure

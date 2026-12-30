@@ -1,4 +1,4 @@
-import Alias29PinTariff
+import Alias29PinSite
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Partial
 open Contacts _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2000000

@@ -1,4 +1,5 @@
-import Alias29PinEndBox
+import Alias29ContactsPairStatus
+import Alias29ContactsPhysical
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Partial
 open Contacts Finset Paired PhysicalRanks
 open scoped Classical

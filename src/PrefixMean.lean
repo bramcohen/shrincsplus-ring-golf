@@ -1,4 +1,6 @@
-import HighStream
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Data.Nat.Choose.Bounds
+import RootFitsLayout
 namespace Short2755.Primary.RootGame.PrefixMean
 open Distinct
 noncomputable section

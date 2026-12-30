@@ -1,5 +1,5 @@
-import PairCombine
-import RepairLedger
+import PairNumbers
+import RepairCross
 namespace Short2755.Primary.FullGuard
 open ShrincsGolfCandidate.CodeW Windows Credit Coverage Finset RootIndividual
 open Grid.Join.CoverageSplit Grid.Join.CoverageSplit.Ledger Grid.Join.CoverageSplit.Ledger.Terminal

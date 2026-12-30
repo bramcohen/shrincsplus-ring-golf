@@ -1,4 +1,5 @@
-import Alias29CostLiteral
+import Alias29CandidatePlan
+import Alias29ExternalWidePay
 namespace Short2755.Primary.RootGame.Alias29.Reentry
 open Finset Contacts Paths Batch
 noncomputable section

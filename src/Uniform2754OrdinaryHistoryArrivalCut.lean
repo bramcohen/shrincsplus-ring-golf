@@ -1,5 +1,6 @@
 import Uniform2754OrdinaryHistoryArrivalJoint
-import Alias29ContactsPairStep
+import Alias29ContactsBackward
+import Alias29GuardObservation
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival
 open Contacts Paths Finset
 open scoped Classical

@@ -1,4 +1,4 @@
-import Alias29PinAllTable
+import Alias29PinAllMasks
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex
 open Contacts Cover PhysicalRanks Finset Paired Paths _root_.Short2755.Primary.RootGame.Alias29.Geometry
 open scoped Classical

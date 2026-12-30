@@ -1,5 +1,6 @@
 import Alias29SizeTest
-import Alias29IntegerRound
+import Alias29Rescale
+import TrioCross
 namespace Alias29.Integer
 open Finset Radix
 set_option maxHeartbeats 2400000

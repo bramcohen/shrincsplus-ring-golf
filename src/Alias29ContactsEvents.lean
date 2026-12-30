@@ -1,5 +1,5 @@
 import Alias29ContactsInitial
-import Alias29PackedRank
+import Alias29Digits
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry
 open Contacts Finset _root_.Short2755.Primary.RootGame.Alias29.Geometry

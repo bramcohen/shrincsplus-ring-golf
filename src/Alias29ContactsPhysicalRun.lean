@@ -1,5 +1,5 @@
-import Alias29ContactsModeSplit
-import Alias29PathWord
+import Alias29ContactsTicket
+import Alias29ProfileCode
 namespace Short2755.Primary.RootGame.Alias29.Reentry
 open Finset Contacts Paths
 open scoped Classical

@@ -1,4 +1,6 @@
-import Alias29PinAllSeparate
+import Alias29PinSite
+import Alias29PinWeight
+import Alias29WaveGreedy
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Partial
 open Contacts Cover PhysicalRanks Finset Paired
 open scoped Classical

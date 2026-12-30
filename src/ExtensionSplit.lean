@@ -1,4 +1,3 @@
-import TrioLatestFinish
 import LatePairs
 namespace Short2755.Primary.TrioCross.Extensions
 open Windows ShrincsGolfCandidate.CodeW Credit Coverage Finset

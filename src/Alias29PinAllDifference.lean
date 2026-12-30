@@ -1,5 +1,8 @@
-import Alias29PinAllGroup
 import Mathlib.Algebra.Polynomial.Coeff
+import Alias29ContactsPairCutMean
+import Alias29PinAllBill
+import Alias29PinWeight
+import Alias29WaveGreedy
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Partial
 open Contacts Cover PhysicalRanks Finset Paired
 open scoped Classical

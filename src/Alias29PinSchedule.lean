@@ -1,5 +1,7 @@
 import Alias29PinChain
-import Alias29PartialCell
+import Alias29ContactsPairCutMean
+import Alias29ContactsPairCutRoot
+import Alias29PartialTail
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Partial
 open Contacts Finset Paths Paired
 noncomputable section

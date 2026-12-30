@@ -1,4 +1,9 @@
-import TrioPath
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Data.Nat.Choose.Bounds
+import PairLaw
+import RootAssembleLift
+import RootFitsLayout
+import RootFitsPayload
 namespace Short2755.Primary.TrioRepair
 open ShrincsGolfCandidate.CodeW Windows Credit Coverage Finset
 open Grid.Join.CoverageSplit Grid.Join.CoverageSplit.Ledger Grid.Join.CoverageSplit.Ledger.Terminal

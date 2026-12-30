@@ -1,4 +1,5 @@
-import Uniform2754OrdinaryHistoryPremiumWhole
+import Uniform2754OrdinaryHistoryPremiumPlain
+import Uniform2754OrdinaryHistoryScalarExit
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival
 open Contacts Paths Finset Partial Partial.Flex.Wide
 open Partial.Flex.Wide.History2754.Witness Partial.Flex.Wide.History2754.Witness.Discount

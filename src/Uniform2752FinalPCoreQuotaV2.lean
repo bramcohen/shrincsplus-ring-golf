@@ -1,7 +1,5 @@
-import Uniform2752FinalPCoreQuota
 import Uniform2752FinalPCstDefs
 import Uniform2752FinalPFeeShare
-import Uniform2752FinalPHfeeExpand
 
 /-! Statement and proofs; built by the lead before landing.
 
