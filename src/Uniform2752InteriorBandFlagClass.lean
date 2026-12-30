@@ -15,7 +15,8 @@ theorem classActive (b f i : Nat) :
   · by_cases k : b ≤ 2
     · have casesBI : (b = 1 ∧ i = 0) ∨ (b = 2 ∧ i = 0) ∨ (b = 2 ∧ i = 1) := by omega
       rcases casesBI with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
-        simp <;> omega
+        simp
+      omega
     · simp only [if_neg (show b ≠ 0 by omega),if_neg (show b ≠ 1 by omega),if_neg (show b ≠ 2 by omega)]
   · simp [h]
 
