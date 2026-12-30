@@ -636,3 +636,9 @@ Iterate for eleven blocks, or send the complete tuple of choices
 to the product comparison of HistoryFiber. The latter only needs
 an injection into the full tuple space, since infeasible tuples
 have zero preimage weight.
+
+[HistoryStrings](../../src/Uniform2752InteriorHistoryStrings.lean)
+encodes the sorting permutation by a string and within-date ties.
+[HistorySort](../../src/Uniform2752InteriorHistorySort.lean)
+uses this to recover the all-strings divisor with chronological
+deductions on the extras only.
