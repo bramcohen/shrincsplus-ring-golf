@@ -617,3 +617,33 @@ two linear scans per radix and three powers in place of
 [SourceThermalIndex2752](../../src/SourceThermalIndex2752.lean) proves that a single coefficient reads the full fee-weighted thermal contraction.
 
 [SourceThermalDigit2752](../../src/SourceThermalDigit2752.lean) replaces the four inner sums of cellNat by one carry-free integer digit per s.
+
+### One digit for every s and rear count at once
+
+The four-factor proof works for any larger D. Write a=K−j,
+h=j+b, T=q−K−b−p−l and choose D=q+h+a+l+T.
+Fix one raw table F, which is independent of c. For a weight
+W(c) sum over c≤h and s≤a the panel polynomials from the preceding
+argument with A=h−c, B=a−s+l and this common reverse degree D,
+scaled by W(c) 8^c (a falling s) 4^(a−s). Since q+A+B+T≤D
+in all cases, the coefficient at D of this whole polynomial equals
+∑_c W(c) cellNat(F,q,K,j,b,c,p,l) by additivity. For any r its
+evaluation factors into
+
+    (4r+8)^l (r+8)^T
+    ∑_s (a falling s) 4^(a−s) (4r+8)^(a−s) S(q,U_s)(r)
+    ∑_c W(c) 8^c (8r+8)^(h−c) S(D,i↦priceTick(c,D−i))(r).
+
+This follows by splitting the exponent a−s+l and distributing
+the product of sums. No bound on l or the raw grid is needed.
+Apply the same digit theorem with radix one plus this expression
+at r=1. This avoids rebuilding the fee factor at each rear count
+and the reverse price factor at each s. For the full rear sum,
+swap v and c. In fine mode use one digit per mask. In coarse mode
+use the digit for ∅ and one digit for {0} with W(c) the sum of
+all nonempty weights at c. The earlier mask identity applies
+before taking each weighted sum, so this also agrees with rearSum.
+For the synthetic single-panel arithmetic check four Python reference
+sums (including q=28, A=9, B=10, T=9) agreed with the isolated Lean
+digit calculation, 2.977 seconds including startup and 400654336 bytes
+sampled peak. This measurement excludes generating the actual fees.
