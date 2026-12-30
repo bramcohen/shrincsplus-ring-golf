@@ -1,3 +1,4 @@
+import SignLogA5RingSerial2752
 import SignLogA5Stamp2752
 import SignLogRingTwinDescend2752
 
@@ -28,7 +29,7 @@ private structure TracedBoth (h : Hash) (s t u v : MachineState) (serial : Word)
 
 private theorem seedsTrace (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 94) (y : t.pc = pc 94)
     (eq : Common s t) (base : t.getReg .x4 = s.getReg .x4) :
-    ∃ u v, TracedBoth h s t u v (s.getReg .x4 + w (256*35)) 24 := by
+    ∃ u v, TracedBoth h s t u v (s.getReg .x4 + w (256*35)) 24 ∧ SerialBound 45 35 u := by
   obtain ⟨_,b,c⟩ := seed_exact x l h
   have a := Stamped.seedRun x l h
   obtain ⟨_,e,f⟩ := seed_exact y r h
@@ -37,13 +38,15 @@ private theorem seedsTrace (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 9
   have same := seedQ l r eq.header eq.pad eq.low eq.high base
   have ans := reply (s := seed.res.toState s) (t := seed.res.toState t) h
     ⟨l.mode,l.input,l.len,l.output⟩ ⟨r.mode,r.input,r.len,r.output⟩ same
-  exact ⟨_,_,a,d,b,e,c,f,eq.move b.mem e.mem,ans.seed_value⟩
+  exact ⟨_,_,⟨a,d,b,e,c,f,eq.move b.mem e.mem,ans.seed_value⟩,
+    seedBound _⟩
 
 private theorem pairsTrace (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 136) (y : t.pc = pc 136)
     (eq : Common s t) (serial : t.getReg .x28 = s.getReg .x28) (first : Value s t)
     (e16 : t.getReg .x16 = s.getReg .x16) (e17 : t.getReg .x17 = s.getReg .x17)
     (e18 : t.getReg .x18 = s.getReg .x18) :
-    ∃ u v, TracedBoth h s t u v (s.getReg .x28) 34 := by
+    ∃ u v, TracedBoth h s t u v (s.getReg .x28) 34 ∧
+      (∀ j n, s.getReg .x3 = 131 → SerialBound j n u) := by
   obtain ⟨_,b,c⟩ := pair_exact x l h
   have a := Stamped.pairRun x l h
   obtain ⟨_,e,f⟩ := pair_exact y r h
@@ -52,11 +55,13 @@ private theorem pairsTrace (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 1
   have same := pairQ l r eq.header eq.pad serial first.low first.mid first.high e16 e17 e18
   have ans := reply (s := pair.res.toState s) (t := pair.res.toState t) h
     ⟨l.mode,l.input,l.len,l.output⟩ ⟨r.mode,r.input,r.len,r.output⟩ same
-  exact ⟨_,_,a,d,b,e,c,f,eq.move b.mem e.mem,ans.pair_value first.radix⟩
+  exact ⟨_,_,⟨a,d,b,e,c,f,eq.move b.mem e.mem,ans.pair_value first.radix⟩,
+    fun j n rad => pairBound j n (s := answer h (pair.res.toState s)) rad⟩
 
 private theorem linksTrace (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 168) (y : t.pc = pc 168)
     (eq : Common s t) (serial : t.getReg .x28 = s.getReg .x28) (first : Value s t) :
-    ∃ u v, TracedBoth h s t u v (s.getReg .x28 - 256) 27 := by
+    ∃ u v, TracedBoth h s t u v (s.getReg .x28 - 256) 27 ∧
+      (∀ j n, SerialBound j (n+1) s → SerialBound j n u) := by
   obtain ⟨_,b,c⟩ := link_exact x l h
   have a := Stamped.linkRun x l h
   obtain ⟨_,e,f⟩ := link_exact y r h
@@ -65,7 +70,8 @@ private theorem linksTrace (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 1
   have same := linkQ l r eq.header eq.pad serial first.low first.mid first.high
   have ans := reply (s := link.res.toState s) (t := link.res.toState t) h
     ⟨l.mode,l.input,l.len,l.output⟩ ⟨r.mode,r.input,r.len,r.output⟩ same
-  exact ⟨_,_,a,d,b,e,c,f,eq.move b.mem e.mem,ans.link_value first.radix⟩
+  exact ⟨_,_,⟨a,d,b,e,c,f,eq.move b.mem e.mem,ans.link_value first.radix⟩,
+    fun _ _ bound => bound.link h⟩
 
 private theorem TracedBoth.kept {h : Hash} {tag : Word} {cost : ℕ} (call : TracedBoth h s t u v tag cost) :
     Retain s t u v :=
@@ -126,7 +132,8 @@ private theorem begin_columnTrace (h : Hash) (l : Site d j i n s) (x : s.pc = pc
 
 private theorem launchTrace (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
     (x : s.pc = pc 91) (y : t.pc = pc 91) (eq : Aligned d j s t) (hi : i < width d j) :
-    ∃ u v, TracedLaunched h s t u v (initial i j) n := by
+    ∃ u v, TracedLaunched h s t u v (initial i j) n ∧ Preserves s u ∧
+      (ColumnInput d j s → SerialBound j n u) := by
   obtain ⟨a,f,p,base⟩ := begin_columnTrace h l x
   obtain ⟨c,g,q,other⟩ := begin_columnTrace h r y
   let m := enter.res.toState s
@@ -155,29 +162,35 @@ private theorem launchTrace (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
       rw [sv,other,cap,w_add,tag]
     have left := f.trans fu
     have right := g.trans gv
-    obtain ⟨w₁,w₂,call⟩ := pairsTrace h (left.port l.port) (right.port r.port) pu pv
+    obtain ⟨w₁,w₂,call,pairRad⟩ := pairsTrace h (left.port l.port) (right.port r.port) pu pv
       (eq.common.move left.mem right.mem) tag' vals.toValue vals.r16 vals.r17 vals.r18
     have lu := Stamped.steps h iu (by rw [p]; decide) (by rw [p]; decide) (by omega) fu.mem
     have rv := Stamped.steps h iv (by rw [q]; decide) (by rw [q]; decide) (by omega) gv.mem
     have ll := left.trans call.l.toHold
     have rr := right.trans call.r.toHold
-    refine ⟨_,_,((a.trans lu).trans call.left).weaken (by omega),
+    refine ⟨_,_,⟨((a.trans lu).trans call.left).weaken (by omega),
       ((c.trans rv).trans call.right).weaken (by omega),ll,rr,call.l.next,call.r.next,
       call.l.base.trans (bu.trans base),call.l.tag.trans tag,
       eq.current l r ll rr call.value ?_ (call.r.tag.trans call.l.tag.symm),
-      (first.trans (kept mu.mem mv.mem)).trans call.kept⟩
+      (first.trans (kept mu.mem mv.mem)).trans call.kept⟩,
+      Preserves.frame (fun a ha _ => (call.frame a (by omega)).trans (congrFun mu.mem a)),
+      fun cond => pairRad j n (mu.radix.trans (cond.pair zero))⟩
     rw [call.r.base,bv,other,call.l.base,bu,base]
   next nz =>
-    obtain ⟨u,v,call⟩ := seedsTrace h (f.port l.port) (g.port r.port)
+    obtain ⟨u,v,call,seedRad⟩ := seedsTrace h (f.port l.port) (g.port r.port)
       (p.trans (if_neg nz)) (q.trans (if_neg nz)) (eq.common.move f.mem g.mem)
       (other.trans base.symm)
     have ll := f.trans call.l.toHold
     have rr := g.trans call.r.toHold
-    refine ⟨_,_,(a.trans call.left).weaken (by decide),(c.trans call.right).weaken (by decide),
+    refine ⟨_,_,⟨(a.trans call.left).weaken (by decide),(c.trans call.right).weaken (by decide),
       ll,rr,call.l.next,call.r.next,call.l.base.trans base,?_,
-      eq.current l r ll rr call.value ?_ (call.r.tag.trans call.l.tag.symm),first.trans call.kept⟩
+      eq.current l r ll rr call.value ?_ (call.r.tag.trans call.l.tag.symm),first.trans call.kept⟩,
+      Preserves.frame (fun a ha _ => call.frame a (by omega)),?_⟩
     · rw [call.l.tag,base,w_add,choice]
     · rw [call.r.base,other,call.l.base,base]
+    · intro cond
+      rw [cond.seed nz,choice]
+      exact seedRad
 
 private structure TracedMatched (h : Hash) (s t u v : MachineState) (b n : ℕ) : Prop where
   left : Stamped h s u n (10+37*n)
@@ -188,6 +201,7 @@ private structure TracedMatched (h : Hash) (s t u v : MachineState) (b n : ℕ) 
   r : Hold t v
   current : Current u v
   keep : Retain s t u v
+  bounded : SerialRun s u b n
   written : ∀ k, k ≤ n → ∀ a, Hit s b k a → Agree u v a
 
 private theorem chainTrace (h : Hash) (cur : Current s t) (ps : s.pc = pc 193) (pt : t.pc = pc 193)
@@ -211,13 +225,13 @@ private theorem chainTrace (h : Hash) (cur : Current s t) (ps : s.pc = pc 193) (
     cases n with
     | zero =>
       have endpc := dest.trans (if_neg (by decide))
-      refine ⟨u,v,lu,rv,endpc,same.trans endpc,first.toHold,second.toHold,next,keep,?_⟩
+      refine ⟨u,v,lu,rv,endpc,same.trans endpc,first.toHold,second.toHold,next,keep,serialZero first y,?_⟩
       intro k hk
       rw [show k = 0 by omega]
       exact written
     | succ n =>
       have step := dest.trans (if_pos (by omega))
-      obtain ⟨i,j,call⟩ := linksTrace h (first.port l) (second.port r) step (same.trans step)
+      obtain ⟨i,j,call,linkRad⟩ := linksTrace h (first.port l) (second.port r) step (same.trans step)
         next.common next.serial next.value
       have li := first.toHold.trans call.l.toHold
       have rj := second.toHold.trans call.r.toHold
@@ -238,7 +252,8 @@ private theorem chainTrace (h : Hash) (cur : Current s t) (ps : s.pc = pc 193) (
       have right := (rv.trans call.right).trans out.right
       rw [show 0+1+n = n+1 by omega] at left right
       refine ⟨z,q,left.weaken (by omega),right.weaken (by omega),out.pc,out.other,
-        li.trans out.l,rj.trans out.r,out.current,keep.trans tail,?_⟩
+        li.trans out.l,rj.trans out.r,out.current,keep.trans tail,
+        serialSucc first y li call.frame (fun j => linkRad j n) out.bounded,?_⟩
       intro k hk a hit
       by_cases last : k = n+1
       · subst k
@@ -260,12 +275,13 @@ private structure TracedAdvanced (h : Hash) (d j i n : ℕ) (s t u v : MachineSt
   guard : u.getReg .x31 = s.getReg .x31
   radix : v.getReg .x3 = u.getReg .x3
   write : ∀ a, Lane (source (w (buffer j)) i) a → Agree u v a
+  bounded : ColumnInput d j s → SerialResult s u (initial i j) j n
   hit : ∀ k, k ≤ n → ∀ a, Hit s (initial i j) k a → Agree u v a
 
 private theorem columnTrace (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
     (x : s.pc = pc 91) (y : t.pc = pc 91) (eq : Aligned d j s t)
     (hi : i < width d j) (hj : j ≤ 45) : ∃ u v, TracedAdvanced h d j i n s t u v := by
-  obtain ⟨a,c,beg⟩ := launchTrace h l r x y eq hi
+  obtain ⟨a,c,beg,prior,begRad⟩ := launchTrace h l r x y eq hi
   have fit : initial i j + 256*n < 2^64 := by
     have := width_max d j
     have := l.bound
@@ -282,11 +298,20 @@ private theorem columnTrace (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
   refine ⟨_,_,((beg.left.trans run.left).trans lu).weaken (by omega),
     ((beg.right.trans run.right).trans rv).weaken (by omega),pu,pv,site,other,
     ll.mem.trans frame,rr.mem.trans frame',?_,allKeep,ll.reg .x29 (by decide),
-    ll.reg .x31 (by decide),run.current.value.radix,write,?_⟩
+    ll.reg .x31 (by decide),run.current.value.radix,write,?_,?_⟩
   · refine ⟨run.current.common.move frame frame',run.current.want,run.current.guard,?_⟩
     intro z
     have zero : s.getReg .x31 = 0 := (ll.reg .x31 (by decide)).symm.trans z
     exact ⟨run.current.value.radix, (eq.child zero).2.move allKeep (buffer_ok _) (width_max _ _)⟩
+  · intro cond
+    have serial := run.bounded j hj (l.keep beg.l).path
+      (by rw [beg.l.reg .x29 (by decide)]; exact fun top => cond.skip top i hi) (begRad cond)
+    have last := saveBounds (l.keep ll) hi
+    refine ⟨serial.radix,(prior.trans serial.keep).trans last,?_,?_⟩
+    · intro m hm hit
+      exact last _ (by omega) (serial.path m hm (hit.trans (beg.l.reg .x29 (by decide)).symm))
+    · intro m hm hit
+      exact last _ (by decide) (serial.guard m hm (hit.trans (beg.l.reg .x31 (by decide)).symm))
   · intro k hk a hit
     exact keep a (hit.large (path_room l hj)) (run.written k hk a (hit.move beg.l))
 
@@ -305,6 +330,8 @@ private structure TracedCompleted (h : Hash) (d j i n : ℕ) (s t u v : MachineS
   guard : u.getReg .x31 = s.getReg .x31
   radix : 0 < i → v.getReg .x3 = u.getReg .x3
   data : BufferEq (w (buffer j)) i u v
+  empty : i = 0 → u = s
+  bounded : ColumnInput d j s → ColumnsBound s u i j n
   hit : ∀ c, c < i → ∀ k, k ≤ n → ∀ a, Hit s (initial c j) k a → Agree u v a
 
 private theorem columnsTrace (h : Hash) (l : Site d j 0 n s) (r : Site d j 0 n t)
@@ -314,7 +341,7 @@ private theorem columnsTrace (h : Hash) (l : Site d j 0 n s) (r : Site d j 0 n t
   | zero =>
     refine ⟨s,t,?_,?_,?_,?_,l,r,fun _ _ => rfl,fun _ _ => rfl,eq,fun _ _ e => e,
       rfl,rfl,fun z => False.elim (by omega),fun c hc => False.elim (by omega),
-      fun c hc => False.elim (by omega)⟩
+      (fun _ => rfl),(fun _ => columnsZero s j n),fun c hc => False.elim (by omega)⟩
     · simpa only [Nat.zero_mul] using Stamped.refl h s
     · simpa only [Nat.zero_mul] using Stamped.refl h t
     · rw [if_pos (width_pos d j),x]
@@ -326,7 +353,7 @@ private theorem columnsTrace (h : Hash) (l : Site d j 0 n s) (r : Site d j 0 n t
       (prev.other.trans (if_pos lt)) prev.eq lt hj
     refine ⟨a,b,?_,?_,next.pc,next.other,next.l,next.r,prev.frame.trans next.frame,
       prev.frame'.trans next.frame',next.eq,prev.keep.trans next.keep,
-      next.want.trans prev.want,next.guard.trans prev.guard,fun _ => next.radix,?_,?_⟩
+      next.want.trans prev.want,next.guard.trans prev.guard,fun _ => next.radix,?_,fun h => False.elim (by omega),?_,?_⟩
     · rw [Nat.succ_mul,Nat.succ_mul]
       exact prev.left.trans next.left
     · rw [Nat.succ_mul,Nat.succ_mul]
@@ -336,6 +363,18 @@ private theorem columnsTrace (h : Hash) (l : Site d j 0 n s) (r : Site d j 0 n t
       · subst c
         exact next.write
       · exact prev.data.move next.keep (buffer_ok _) (lt.le.trans (width_max d j)) c (by omega)
+    · intro cond
+      have old := prev.bounded cond
+      have input : ColumnInput d j u := by
+        refine ⟨?_,by rw [prev.guard]; exact cond.seed,by rw [prev.want]; exact cond.skip⟩
+        intro zero
+        by_cases pos : 0 < i
+        · exact old.radix pos
+        · have ix : i = 0 := by omega
+          have same := prev.empty ix
+          rw [same] at zero ⊢
+          exact cond.pair zero
+      exact columnsSucc hj old prev.want prev.guard (next.bounded input)
     · intro c hc k hk z hit
       by_cases last : c = i
       · subst c
