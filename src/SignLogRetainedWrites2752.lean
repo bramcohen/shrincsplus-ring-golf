@@ -1,0 +1,91 @@
+import SignLogRetainedJoin2752
+
+/-! See SignLogRetainedBirth2752.md. -/
+noncomputable section
+namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
+open scoped Classical
+set_option autoImplicit false
+set_option maxRecDepth 22000
+set_option maxHeartbeats 2400000
+
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open Alias29.U2752.Signer.Scan
+open PathWire (profile observed)
+open PathWire.Selected (Offer Opp Tail)
+open Stores.OwnerOffer (query)
+open Stores.OwnerOffer.Callback (Done)
+open Uniform2752.Digest (Accepted pick layout good)
+open Uniform2752.GiveUp.Phys.LogCapPrefix
+open Verifier.Descriptors (profileIndex)
+open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
+attribute [local irreducible] msg Alias29.Contest.SaltWire.index
+open Attached.Route (HeadFrame HeadTrail OwnerInputs)
+open PathWire (Span)
+open Alias29.Images.FieldTree (Node InMerkle)
+open Verifier.Reference.Selected (leafWord)
+variable {x : Paid} {d w u z a b s t i : MachineState} {y : ℕ}
+open Verifier.PathBudget (width start repeats handoff leafIndex treeKind shallow)
+open Verifier.Reference.Selected (Rows Table rowPair payloadAt Columns tipPacket Edges Joined)
+open Keygen.RootPackets (Pair)
+open Attached.Route.HeadTrail (targetState labels)
+open Uniform2752.CountScreen hiding row
+open Stores.UpperOffer (Tree)
+open Stores.UpperOffer.Callback (Completed Back)
+variable {r : Retained x d w z s i}
+
+structure WriteTable (r : Retained x d w z s i) where
+  A : Table
+  M : Table
+  Y : Fin 4 → PairWrite.Ends
+  head : KeptHead r
+  rows : Rows x.h r.a r.wire A M
+  ownerStart : PathMerge.parent (x.h (Verifier.OwnerRoot.request
+    (payloadAt r.a (rowPair r.a A M 0) (rowFit (r := r) rows)))) = r.nodes 0 0
+  compared : ∀ g, Compared r g
+  ring : ∀ m, m < repeats (profileIndex r.a) 0 →
+    let dir := Verifier.LoadedPath.direction r.a
+    PairWriteAt x.h (mergeHeader 6 0 ((dir >>> m).toNat / 2) m)
+      (BitVec.ofNat 64 (Verifier.OwnerRoot.location r.a).val)
+      (rawPair r 0 (r.nodes 0) dir m) (r.nodes 0 (m+1))
+  columns : ∀ l v, DrawRead r l (r.pair l) v → Columns x.h r.a r.wire l v (Y l)
+  first : ∀ l : Fin 4,
+    PairWriteAt x.h (mergeHeader 2 l.val ((leafIndex l (leafWord r.a l)).toNat / 2)
+      (shallow (profileIndex r.a) l)) (Verifier.DrawEntry.tree r.a l)
+      (Verifier.TreeHead.children l (leafWord r.a l) (r.tipAt Y l) (BitVec.ofNat 128 (labels r.pr l)))
+      (r.nodes l.succ 0)
+  later : ∀ (l : Fin 4) m, m < repeats (profileIndex r.a) l.succ →
+    PairWriteAt x.h (foldHeader (treeKind l) (r.dirAt l >>> m)
+      (BitVec.ofNat 64 (shallow (profileIndex r.a) l + 1) + BitVec.ofNat 64 m))
+      (Verifier.DrawEntry.tree r.a l) (rawPair r l.succ (r.nodes l.succ) (r.dirAt l) m)
+      (r.nodes l.succ (m+1))
+
+def WriteTable.records (c : WriteTable r) : CreationTable r := by
+  refine ⟨c.A,c.M,c.Y,c.head,c.rows,c.ownerStart,fun g => (c.compared g).matched,
+    ?_,c.columns,?_,?_⟩
+  · intro m hm
+    have got := pairParent (c.ring m hm)
+    rw [mergeCircuit] at got
+    exact got
+  · intro l
+    have got := pairParent (c.first l)
+    have eq := mergeCircuit 2 l.val (Verifier.DrawEntry.tree r.a l).toNat
+      ((leafIndex l (leafWord r.a l)).toNat / 2) (shallow (profileIndex r.a) l)
+      (Verifier.TreeHead.children l (leafWord r.a l) (r.tipAt c.Y l) (BitVec.ofNat 128 (labels r.pr l)))
+    rw [BitVec.ofNat_toNat] at eq
+    rw [eq] at got
+    exact got.symm
+  · intro l m hm
+    have got := pairParent (c.later l m hm)
+    rw [mergeFold] at got
+    exact got
+
+theorem WriteTable.selected (c : WriteTable r) (f : Front x d w y u z a b)
+    (launch : Launch x d w) (k : Held a b s t) :
+    CapIssue.SelectedAt x.entry x.h x.m (CapIssue.packetKey x.h x.roots) x.n i :=
+  c.records.selected f launch k
+
+#print axioms WriteTable.records
+
+#print axioms WriteTable.selected
+end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
+end

@@ -1,5 +1,5 @@
 import SignLogRetainedEdges2752
-import SignLogRetainedLast2752
+import SignLogRetainedTags2752
 import SignLogLinkedRows2752
 
 /-! See SignLogRetainedJoin2752.md. -/
@@ -47,10 +47,8 @@ structure CreationTable (r : Retained x d w z s i) where
   Y : Fin 4 → PairWrite.Ends
   head : KeptHead r
   rows : Rows x.h r.a r.wire A M
-  fit : Verifier.RootWords.Fits (rowPair r.a A M 0).1 ∧
-    Verifier.RootWords.Fits (rowPair r.a A M 0).2
   ownerStart : PathMerge.parent (x.h (Verifier.OwnerRoot.request
-    (payloadAt r.a (rowPair r.a A M 0) fit))) = r.nodes 0 0
+    (payloadAt r.a (rowPair r.a A M 0) (rowFit (r := r) rows)))) = r.nodes 0 0
   matchesAt : ∀ g, MatchedAt r g (r.nodes g)
   owner : OwnerMade r (r.nodes 0) (Verifier.OwnerRoot.location r.a).val (Verifier.LoadedPath.direction r.a)
   columns : ∀ l v, DrawRead r l (r.pair l) v → Columns x.h r.a r.wire l v (Y l)

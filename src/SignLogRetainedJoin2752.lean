@@ -43,7 +43,7 @@ theorem CreationTable.joined (c : CreationTable r) (f : Front x d w y u z a b)
   obtain ⟨bound,field,mark,low,key⟩ := r.terminal f launch k x.rootWords (r.last launch)
   obtain ⟨last,initial⟩ := MatchedAt.handoffRead (l := 0) (c.matchesAt 0)
     (Verifier.LoadedPath.direction r.a)
-  refine ⟨D,(c.rows.first c.fit).trans c.ownerStart,c.climb,last,initial.trans r.ownerPair,
+  refine ⟨D,(c.rows.first (rowFit (r := r) c.rows)).trans c.ownerStart,c.climb,last,initial.trans r.ownerPair,
     ?_,c.path,?_,?_,bound,field,mark,low,key⟩
   · intro l
     have got := reads l
