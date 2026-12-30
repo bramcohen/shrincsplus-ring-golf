@@ -732,7 +732,8 @@ theorem tip_step
   have hA := a.here.active.2
   refine ⟨⟨H.tipped l (Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) tw,.resume H.top.recs.length,
     L.add (body (7 * H.top.recs.length))⟩,z,k,_,?_,⟨res,tipInv H L _ tw inv,
-      sh.insert_update a.two (tipFrame_length l H _ tw) rfl rfl⟩,pre,trace,?_⟩
+      sh.insert_update a.two (tipFrame_length l H _ tw) rfl rfl
+        (fun e => absurd e (by have := a.tip; have := count_four l; omega))⟩,pre,trace,?_⟩
   · have := remaining_tipped (l := l) (H := H)
       (v := Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) (tw := tw) a.two hA a.room
     exact lex3_fst (show remaining l (H.tipped l (Signer.Scan.Attached.Route.LowerCall.Tip.Draw.answer l h s) tw) <

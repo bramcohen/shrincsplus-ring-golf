@@ -186,7 +186,8 @@ theorem match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l H n
     refine ⟨⟨H.matched l li ri (h (pairQuery l I H li ri)) tw,.resume H.top.recs.length,
       L.add (body (7 * H.top.recs.length))⟩,t,k,_,?_,
       ⟨res,R.matchInv H L li ri _ tw inv,
-        sh.insert_update a.two (matchedFrame_length l H li ri _ tw) rfl rfl⟩,pre,trace,?_⟩
+        sh.insert_update a.two (matchedFrame_length l H li ri _ tw) rfl rfl
+          (fun e => absurd e (by omega))⟩,pre,trace,?_⟩
     · have := remaining_matched (l := l) (li := li) (ri := ri)
           (v := h (pairQuery l I H li ri)) (tw := tw) a.two hA room
       exact lex3_fst (show remaining l (H.matched l li ri (h (pairQuery l I H li ri)) tw) <
@@ -200,10 +201,19 @@ theorem match_step (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l H n
           (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).lo ≠ v.extractLsb' 0 64 ∨
           (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).hi ≠ TopHash.high v
     · obtain ⟨t,k,pre,trace,cost,res⟩ := a.run_root one h ok.1 ok.2
+      have tagA : H.active / 2 = 1 →
+          ((appendedFrame l H li ri v).recs.getD H.top.recs.length ⟨0,0,0,0,0,0⟩).tag.toNat < 128 := by
+        intro h1
+        have mr := modulus_root l
+        rw [appended_recs,List.getD_eq_getElem?_getD,
+          List.getElem?_append_right (by rw [oldRecs_len]),oldRecs_len,Nat.sub_self]
+        simp only [List.getElem?_cons_zero,Option.getD_some,pairRec,BitVec.toNat_ofNat,h1]
+        have := Nat.mod_lt (v.toNat % 2^120) mr.1
+        omega
       refine ⟨⟨H.appended l li ri v,.resume H.top.recs.length,
         L.add (body (10 * (tagIdx H.top (H.label l v)).length + 5))⟩,t,k,_,?_,
         ⟨res,R.appendInv H L li ri v inv,
-          sh.insert_update a.two (appended_len l H li ri v) rfl rfl⟩,pre,trace,?_⟩
+          sh.insert_update a.two (appended_len l H li ri v) rfl rfl tagA⟩,pre,trace,?_⟩
       · have := remaining_appended (l := l) (li := li) (ri := ri) (v := v) a.two hA room
         exact lex3_fst (show remaining l (H.appended l li ri v) < remaining l H by omega)
       · have cost' : k ≤ 10 * (tagIdx H.top (H.label l v)).length + 59 := cost

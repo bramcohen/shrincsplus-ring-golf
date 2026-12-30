@@ -209,7 +209,7 @@ theorem resume_step
   · have e : (0 : ℕ) + i + 1 = i + 1 := by omega
     have capO : 0 + i + 1 ≤ capacity l H.popped.other := by omega
     have sh' : Shape l (H.popped.cursored ((recAddr l H.popped.other (0 + i + 1)).truncate 32)) none :=
-      sh.hit entry a1 ja mk (popped_next _ _ _)
+      sh.hit entry (by omega) ja mk (popped_next _ _ _)
         (by unfold Heap.cursored; rw [popped_self]; rfl) (c := 0 + i + 1) (by omega)
         (by change 0 + i + 1 ≤ H.popped.rowEnd; omega)
         (by unfold Heap.cursored; rw [popped_self]; rfl) (rec_trunc_ne ho capO)

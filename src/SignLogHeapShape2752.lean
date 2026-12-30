@@ -13,7 +13,11 @@ and the pop.
   `CUR(u/2) = 0`, and room at `u/2` unless it is the root.
 * `resume`: `r = some n` gives `A ≥ 2` and `m A = n + 1`.
 * `drawn`, `partner`: at every join, `m (dr a) = i + [made a]` and `m (pa a) = i + b`.
-* `cursor`: a nonzero CUR is partner slot `c` with `1 ≤ c ≤ i + b`.
+* `cursor`: below the root, a nonzero CUR is partner slot `c` with `1 ≤ c ≤ i + b`.
+* `root` (`RootClause`, the root addendum of the note, 702fe93740): when the root's draw is made,
+  its drawn record (record `STEP(1)/2` of `dr 1`) has tag `t < 128`; a nonzero CUR(1) is the
+  link field `x + 28` of an address `x` of the partner bucket list
+  `P = tagged l (frame (pa 1)) (pa 1) t = U ++ x :: V` (`x` the last record consumed).
 
 Preservation (one lemma per transition of the note, each over an arbitrary successor heap given
 by its frame equations):
@@ -22,7 +26,11 @@ by its frame equations):
   `some (old count)`. This covers `tipped`, `matched` and `appended`.
 * `Shape.advance`: the row of `a` exhausted (STEP + 1, CUR 0, active `a`), either at `a = A` with
   `r = none` or at the popped parent `a = A/2` with `r = some n`.
-* `Shape.hit`: the same two entries, CUR saved at partner slot `c` with `1 ≤ c ≤ i + b`.
+* `Shape.hit`: the same two entries below the root, CUR saved at partner slot `c` with
+  `1 ≤ c ≤ i + b`. `Shape.rootHit`: a hit of the root row, CUR saved as the link of the next
+  bucket address `y` (`P = U ++ y :: W`).
+* `Shape.root_cur`: with the active index at least 2 the root CUR is zero (the path passes
+  through 2 or 3).
 * `Shape.row_facts`, `Shape.resume_facts`: what a row reads, for the H4 and H5 entries.
 
 No hypotheses beyond each lemma's own. These are statements about the logical heap only.
@@ -49,6 +57,19 @@ def Heap.made (H : Heap) (r : Option ℕ) (a : ℕ) : Prop :=
 instance (H : Heap) (r : Option ℕ) (a : ℕ) : Decidable (H.made r a) := by
   unfold Heap.made; infer_instance
 
+/-- The drawn record of the root (record `STEP(1)/2` of its drawn child), and its tag. -/
+def Heap.rootRec (H : Heap) : Rec := (H.frame (H.dr 1)).recs.getD ((H.frame 1).step / 2) ⟨0,0,0,0,0,0⟩
+def Heap.rootTag (H : Heap) : ℕ := H.rootRec.tag.toNat
+
+/-- A nonzero root CUR is the link field of an address of the partner bucket list. -/
+def RootCur (l : Layer) (H : Heap) : Prop :=
+  (H.frame 1).cur ≠ 0 → ∃ U x V, tagged l (H.frame (H.pa 1)) (H.pa 1) H.rootTag = U ++ x :: V ∧
+    (H.frame 1).cur = (x + 28).truncate 32
+
+/-- The root clauses of the shape. -/
+def RootClause (l : Layer) (H : Heap) (r : Option ℕ) : Prop :=
+  (H.made r 1 → H.rootTag < 128) ∧ RootCur l H
+
 structure Shape (l : Layer) (H : Heap) (r : Option ℕ) : Prop where
   path : ∀ u, UpPath H.active u → 2 ≤ u →
     u = H.dr (u / 2) ∧ (H.frame (u / 2)).cur = 0 ∧
@@ -58,9 +79,10 @@ structure Shape (l : Layer) (H : Heap) (r : Option ℕ) : Prop where
     (H.frame (H.dr a)).recs.length = (H.frame a).step / 2 + (if H.made r a then 1 else 0)
   partner : ∀ a, 1 ≤ a → a < count l / 2 →
     (H.frame (H.pa a)).recs.length = (H.frame a).step / 2 + (H.frame a).step % 2
-  cursor : ∀ a, 1 ≤ a → a < count l / 2 → (H.frame a).cur ≠ 0 →
+  cursor : ∀ a, 2 ≤ a → a < count l / 2 → (H.frame a).cur ≠ 0 →
     ∃ c, 1 ≤ c ∧ c ≤ (H.frame a).step / 2 + (H.frame a).step % 2 ∧
       (H.frame a).cur = (recAddr l (H.pa a) c).truncate 32
+  root : RootClause l H r
 
 theorem UpPath.self (A : ℕ) : UpPath A A := ⟨0,by simp⟩
 
@@ -98,6 +120,49 @@ theorem dr_ne_pa (H : Heap) (a : ℕ) : H.dr a ≠ H.pa a := by
 theorem dr_half (H : Heap) (a : ℕ) : H.dr a / 2 = a := by unfold Heap.dr; omega
 theorem pa_half (H : Heap) (a : ℕ) : H.pa a / 2 = a := by unfold Heap.pa; omega
 
+theorem count_four (l : Layer) : 4 ≤ count l / 2 := by cases l <;> decide
+
+/-- Every index from 2 up has an ancestor at 2 or 3. -/
+theorem up_two (A : ℕ) (h : 2 ≤ A) : ∃ u, UpPath A u ∧ 2 ≤ u ∧ u / 2 = 1 := by
+  induction A using Nat.strong_induction_on with
+  | _ A ih =>
+    by_cases h4 : A < 4
+    · exact ⟨A,UpPath.self A,h,by omega⟩
+    · obtain ⟨u,hu,h2,h1⟩ := ih (A / 2) (by omega) (by omega)
+      exact ⟨u,hu.of_parent,h2,h1⟩
+
+/-- With the active index at least 2, the root CUR is zero. -/
+theorem Shape.root_cur {r : Option ℕ} (sh : Shape l H r) (two : 2 ≤ H.active) :
+    (H.frame 1).cur = 0 := by
+  obtain ⟨u,hu,h2,h1⟩ := up_two H.active two
+  have := (sh.path u hu h2).2.1
+  rwa [h1] at this
+
+/-- The root's bucket data depend only on its STEP and the record lists. -/
+theorem root_eqs (st1 : (H'.frame 1).step = (H.frame 1).step)
+    (fr : ∀ j, (H'.frame j).recs = (H.frame j).recs) :
+    H'.pa 1 = H.pa 1 ∧ H'.rootTag = H.rootTag ∧
+      tagged l (H'.frame (H'.pa 1)) (H'.pa 1) H'.rootTag =
+        tagged l (H.frame (H.pa 1)) (H.pa 1) H.rootTag := by
+  have drE : H'.dr 1 = H.dr 1 := by unfold Heap.dr; rw [st1]
+  have paE : H'.pa 1 = H.pa 1 := by unfold Heap.pa; rw [st1]
+  have tg : H'.rootTag = H.rootTag := by unfold Heap.rootTag Heap.rootRec; rw [drE,fr,st1]
+  refine ⟨paE,tg,?_⟩
+  rw [paE,tg]; simp only [tagged,fr]
+
+/-- The root clauses move to a heap with the same root frame and record lists. -/
+theorem root_keep {r r' : Option ℕ} (rc : RootClause l H r) (f1 : H'.frame 1 = H.frame 1)
+    (fr : ∀ j, (H'.frame j).recs = (H.frame j).recs) (mk : H'.made r' 1 → H.made r 1) :
+    RootClause l H' r' := by
+  obtain ⟨_,tg,tl⟩ := root_eqs (l := l) (by rw [f1]) fr
+  refine ⟨fun m => tg ▸ rc.1 (mk m),fun c => ?_⟩
+  rw [f1] at c ⊢
+  rw [tl]; exact rc.2 c
+
+/-- The root clauses hold vacuously with root CUR zero and the root's draw not made. -/
+theorem root_vac {r : Option ℕ} (c0 : (H.frame 1).cur = 0) (m : ¬ H.made r 1) : RootClause l H r :=
+  ⟨fun h => absurd h m,fun h => absurd c0 h⟩
+
 /-- A descent from a join with zero CUR and room keeps the shape. -/
 theorem Shape.descend (sh : Shape l H none) (cur : H.top.cur = 0)
     (room : H.active ≠ 1 → H.top.recs.length < capacity l H.active) :
@@ -106,7 +171,7 @@ theorem Shape.descend (sh : Shape l H none) (cur : H.top.cur = 0)
   have mk (b : ℕ) : H.descend.made none b ↔ H.made none b := by
     rw [made_none,made_none]; rfl
   refine ⟨fun u hu two => ?_,(fun n e => by cases e),fun b h1 hb => ?_,fun b h1 hb => ?_,
-    fun b h1 hb => ?_⟩
+    fun b h1 hb => ?_,root_keep sh.root rfl (fun _ => rfl) (fun m => (mk 1).1 m)⟩
   · have hs : H.descend.active = 2 * H.active + H.top.step % 2 := rfl
     rw [hs] at hu
     rcases hu.child (Nat.mod_lt _ (by decide)) with e|e
@@ -128,7 +193,9 @@ theorem Shape.descend (sh : Shape l H none) (cur : H.top.cur = 0)
 theorem Shape.insert (sh : Shape l H none) (two : 2 ≤ H.active)
     (act : H'.active = H.active) (same : ∀ j, j ≠ H.active → H'.frame j = H.frame j)
     (len : (H'.frame H.active).recs.length = H.top.recs.length + 1)
-    (step : (H'.frame H.active).step = H.top.step) (cur : (H'.frame H.active).cur = H.top.cur) :
+    (step : (H'.frame H.active).step = H.top.step) (cur : (H'.frame H.active).cur = H.top.cur)
+    (tag : H.active / 2 = 1 →
+      ((H'.frame H.active).recs.getD H.top.recs.length ⟨0,0,0,0,0,0⟩).tag.toNat < 128) :
     Shape l H' (some H.top.recs.length) := by
   have st (j : ℕ) : (H'.frame j).step = (H.frame j).step := by
     by_cases e : j = H.active
@@ -142,8 +209,25 @@ theorem Shape.insert (sh : Shape l H none) (two : 2 ≤ H.active)
   have paE (b : ℕ) : H'.pa b = H.pa b := by unfold Heap.pa; rw [st]
   have top : H.active = H.dr (H.active / 2) ∧ (H.frame (H.active / 2)).cur = 0 :=
     ⟨(sh.path _ (UpPath.self _) two).1,(sh.path _ (UpPath.self _) two).2.1⟩
+  have c1 : (H'.frame 1).cur = 0 := by rw [cu]; exact sh.root_cur two
   refine ⟨fun u hu two' => ?_,fun n e => ?_,fun b h1 hb => ?_,fun b h1 hb => ?_,
-    fun b h1 hb => ?_⟩
+    fun b h1 hb => ?_,⟨fun m => ?_,fun c => absurd c1 c⟩⟩
+  rotate_right
+  · rcases m with m | ⟨_,m⟩
+    · exact absurd c1 m
+    rw [act] at m
+    have hd : H.dr 1 = H.active := by rw [m]; exact top.1.symm
+    have c0 : (H.frame 1).cur = 0 := sh.root_cur two
+    have old := sh.drawn 1 le_rfl (by have := count_four l; omega)
+    have m0 : ¬ H.made none 1 := by rw [made_none]; exact fun h => h c0
+    rw [if_neg m0,hd] at old
+    have i0 : (H.frame 1).step / 2 = H.top.recs.length := by
+      have : H.top.recs.length = (H.frame H.active).recs.length := rfl
+      omega
+    have d' : H'.dr 1 = H.active := by rw [drE,hd]
+    unfold Heap.rootTag Heap.rootRec
+    rw [d',st,i0]
+    exact tag m.symm
   · rw [act] at hu
     have hne : u / 2 ≠ H.active := by have := hu.le; omega
     rw [same _ hne,drE]
@@ -205,6 +289,11 @@ structure RowNext (H H' : Heap) (a : ℕ) : Prop where
   same : ∀ j, j ≠ a → H'.frame j = H.frame j
   recs : (H'.frame a).recs = (H.frame a).recs
 
+theorem RowNext.recs_eq (n : RowNext H H' a) (j : ℕ) : (H'.frame j).recs = (H.frame j).recs := by
+  by_cases e : j = a
+  · rw [e,n.recs]
+  · rw [n.same j e]
+
 theorem RowNext.len (n : RowNext H H' a) (j : ℕ) :
     (H'.frame j).recs.length = (H.frame j).recs.length := by
   by_cases e : j = a
@@ -244,7 +333,7 @@ private theorem off_node {r : Option ℕ} (sh : Shape l H r) (e : RowEntry H r a
     {b : ℕ} (hb : b ≠ a) (h1 : 1 ≤ b) (hc : b < count l / 2) :
     (H'.frame (H'.dr b)).recs.length = (H'.frame b).step / 2 + (if H'.made none b then 1 else 0) ∧
     (H'.frame (H'.pa b)).recs.length = (H'.frame b).step / 2 + (H'.frame b).step % 2 ∧
-    ((H'.frame b).cur ≠ 0 → ∃ c, 1 ≤ c ∧ c ≤ (H'.frame b).step / 2 + (H'.frame b).step % 2 ∧
+    (2 ≤ b → (H'.frame b).cur ≠ 0 → ∃ c, 1 ≤ c ∧ c ≤ (H'.frame b).step / 2 + (H'.frame b).step % 2 ∧
       (H'.frame b).cur = (recAddr l (H'.pa b) c).truncate 32) := by
   have fb := n.same b hb
   have drE : H'.dr b = H.dr b := by unfold Heap.dr; rw [fb]
@@ -253,15 +342,27 @@ private theorem off_node {r : Option ℕ} (sh : Shape l H r) (e : RowEntry H r a
   refine ⟨?_,?_,?_⟩
   · rw [drE,n.len,fb,if_congr mk rfl rfl]; exact sh.drawn b h1 hc
   · rw [paE,n.len,fb]; exact sh.partner b h1 hc
-  · rw [paE,fb]; exact sh.cursor b h1 hc
+  · intro b2; rw [paE,fb]; exact sh.cursor b b2 hc
+
+/-- Away from the root the root clauses carry over. -/
+private theorem root_off {r : Option ℕ} (sh : Shape l H r) (e : RowEntry H r a) (n : RowNext H H' a)
+    (a1 : a ≠ 1) : RootClause l H' none :=
+  root_keep sh.root (n.same 1 (Ne.symm a1)) n.recs_eq (fun m => by
+    rw [made_none,n.same 1 (Ne.symm a1)] at m
+    exact (made_off e (Ne.symm a1)).2 m)
 
 /-- The row of `a` exhausted: STEP + 1, CUR 0. -/
 theorem Shape.advance {r : Option ℕ} (sh : Shape l H r) (e : RowEntry H r a)
     (h1 : 1 ≤ a) (hc : a < count l / 2) (mk : H.made r a) (n : RowNext H H' a)
     (step : (H'.frame a).step = (H.frame a).step + 1) (cur : (H'.frame a).cur = 0) :
     Shape l H' none := by
+  have rt : RootClause l H' none := by
+    by_cases a1 : a = 1
+    · subst a1
+      exact root_vac cur (by rw [made_none,cur]; exact fun h => h rfl)
+    · exact root_off sh e n a1
   refine ⟨row_path sh e n,(fun _ e => by cases e),fun b b1 hb => ?_,fun b b1 hb => ?_,
-    fun b b1 hb => ?_⟩
+    fun b b1 hb => ?_,rt⟩
   · by_cases ba : b = a
     · subst ba
       have d := sh.drawn b b1 hb
@@ -285,11 +386,11 @@ theorem Shape.advance {r : Option ℕ} (sh : Shape l H r) (e : RowEntry H r a)
     · exact (off_node sh e n ba b1 hb).2.1
   · by_cases ba : b = a
     · subst ba; rw [cur]; exact fun h => absurd rfl h
-    · exact (off_node sh e n ba b1 hb).2.2
+    · exact (off_node sh e n ba (by omega) hb).2.2 b1
 
 /-- A hit in the row of `a`: CUR saved at partner slot `c`. -/
 theorem Shape.hit {r : Option ℕ} (sh : Shape l H r) (e : RowEntry H r a)
-    (h1 : 1 ≤ a) (hc : a < count l / 2) (mk : H.made r a) (n : RowNext H H' a)
+    (h2 : 2 ≤ a) (hc : a < count l / 2) (mk : H.made r a) (n : RowNext H H' a)
     (step : (H'.frame a).step = (H.frame a).step) {c : ℕ} (c1 : 1 ≤ c)
     (c2 : c ≤ (H.frame a).step / 2 + (H.frame a).step % 2)
     (cur : (H'.frame a).cur = (recAddr l (H.pa a) c).truncate 32)
@@ -298,7 +399,7 @@ theorem Shape.hit {r : Option ℕ} (sh : Shape l H r) (e : RowEntry H r a)
   have drE : H'.dr a = H.dr a := by unfold Heap.dr; rw [step]
   have paE : H'.pa a = H.pa a := by unfold Heap.pa; rw [step]
   refine ⟨row_path sh e n,(fun _ e => by cases e),fun b b1 hb => ?_,fun b b1 hb => ?_,
-    fun b b1 hb => ?_⟩
+    fun b b1 hb => ?_,root_off sh e n (by omega)⟩
   · by_cases ba : b = a
     · subst ba
       have d := sh.drawn b b1 hb
@@ -314,7 +415,32 @@ theorem Shape.hit {r : Option ℕ} (sh : Shape l H r) (e : RowEntry H r a)
     · subst ba
       intro _
       exact ⟨c,c1,by rw [step]; exact c2,by rw [cur,paE]⟩
-    · exact (off_node sh e n ba b1 hb).2.2
+    · exact (off_node sh e n ba (by omega) hb).2.2 b1
+
+/-- A hit of the root row: CUR saved as the link of the next bucket address `y`. -/
+theorem Shape.rootHit {r : Option ℕ} (sh : Shape l H r) (e : RowEntry H r 1) (mk : H.made r 1)
+    (n : RowNext H H' 1) (step : (H'.frame 1).step = (H.frame 1).step)
+    {U W : List Word} {y : Word}
+    (split : tagged l (H.frame (H.pa 1)) (H.pa 1) H.rootTag = U ++ y :: W)
+    (cur : (H'.frame 1).cur = (y + 28).truncate 32) (nz : (y + 28).truncate 32 ≠ 0) :
+    Shape l H' none := by
+  have hc : 1 < count l / 2 := by have := count_four l; omega
+  have drE : H'.dr 1 = H.dr 1 := by unfold Heap.dr; rw [step]
+  obtain ⟨paE,tg,tl⟩ := root_eqs (l := l) step n.recs_eq
+  refine ⟨row_path sh e n,(fun _ e => by cases e),fun b b1 hb => ?_,fun b b1 hb => ?_,
+    fun b b2 hb => ?_,⟨fun _ => tg ▸ sh.root.1 mk,fun _ => ⟨U,y,W,tl.trans split,cur⟩⟩⟩
+  · by_cases ba : b = 1
+    · subst ba
+      have d := sh.drawn 1 b1 hb
+      have m1 : H'.made none 1 := by rw [made_none,cur]; exact nz
+      rw [if_pos mk] at d
+      rw [if_pos m1,drE,n.len,step]
+      exact d
+    · exact (off_node sh e n ba b1 hb).1
+  · by_cases ba : b = 1
+    · subst ba; rw [paE,n.len,step]; exact sh.partner 1 b1 hb
+    · exact (off_node sh e n ba b1 hb).2.1
+  · exact (off_node sh e n (by omega) (by omega) hb).2.2 b2
 
 /-- What a row at join `a` reads: the drawn record `STEP/2`, the partner slots up to
 `STEP/2 + STEP mod 2`, and the STEP bound of `remaining_advance`. -/
@@ -385,11 +511,13 @@ theorem row_cur (hc : seekCase l H = .row) : H.top.cur ≠ 0 := by
 
 /-- `Shape.insert` for a heap that replaces the active frame by `F`. -/
 theorem Shape.insert_update (sh : Shape l H none) (two : 2 ≤ H.active) {F : Frame} {veto : Bool}
-    (len : F.recs.length = H.top.recs.length + 1) (step : F.step = H.top.step) (cur : F.cur = H.top.cur) :
+    (len : F.recs.length = H.top.recs.length + 1) (step : F.step = H.top.step) (cur : F.cur = H.top.cur)
+    (tag : H.active / 2 = 1 → (F.recs.getD H.top.recs.length ⟨0,0,0,0,0,0⟩).tag.toNat < 128) :
     Shape l { frame := Function.update H.frame H.active F, active := H.active, veto := veto }
       (some H.top.recs.length) :=
   sh.insert two rfl (fun j e => by simp only [Function.update_apply,if_neg e])
     (by simp only [Function.update_self]; exact len) (by simp only [Function.update_self]; exact step)
     (by simp only [Function.update_self]; exact cur)
+    (fun h => by simp only [Function.update_self]; exact tag h)
 
 end Alias29.U2752.LogHeap.Logical

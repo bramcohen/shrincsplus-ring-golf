@@ -1,21 +1,20 @@
 import SignLogHeapRuleTip2752
-import SignLogHeapRuleResume2752
+import SignLogHeapRootRow2752
 
 /-!
-The `Rules` of `SignLogHeapTraverse2752` assembled from the phase rules proven so far
-(`tip_step`, `row_step`, `resume_step`), and the run of one search under them (`search_run'`).
+The `Rules` of `SignLogHeapTraverse2752` assembled from the phase rules: `tip_step`, `row_step`
+and `root_row_step` (by `H.active ≥ 2` or `= 1`), `resume_step` and `root_resume_step` (by
+`H.active ≥ 4` or `< 4`).
 
 Named hypotheses:
 * ledger preservation, one per booked transition: `seekInv`, `descendInv`, `matchInv`,
   `appendInv`, `missInv` (as in `Rules`), `tipInv` (a tip), `rowAdv`/`rowHit` (a row below the root),
   `resAdv`/`resHit` (a resume whose parent is below the root);
-* `rootRow`: the `row` rule at the root (`H.active = 1`), and `rootResume`: the `resume` rule
-  into the root row (`H.active < 4`). Both run through the indexed scan helper (`scan_root`,
-  then `pair44` or `adv51` of `SignLogSeekRootRows2752`) and are not yet proven.
+* `rootAdv`/`rootHit` (a root row), `rootResAdv`/`rootResHit` (a resume into the root row): the
+  invariant after the root row's advance or hit, booked as `rowBook 0`;
+* `offer`: `Offer` accepts every `RootHit` state (the root pair at the matched word).
 
-Satisfiability: with `Inv` always true and `Offer` always true, the ledger hypotheses hold, and
-`rootRow`, `rootResume` hold by sending the configuration to `stopped` at the same heap with the
-empty prefix. That satisfies `Step`, since `Real` is `Offer` there and the weight drops.
+Satisfiability: all of them hold with `Inv` and `Offer` always true.
 -/
 
 namespace Alias29.U2752.LogHeap.Logical.Traverse
@@ -43,21 +42,22 @@ theorem rules_of
     (resAdv : ∀ H L, Inv H L → Inv H.popped.advanced (L.add (rowBook H.popped.rowEnd)))
     (resHit : ∀ H L i, Inv H L → i < H.popped.rowEnd →
       Inv (H.popped.cursored ((recAddr l H.popped.other (i + 1)).truncate 32)) (L.add (rowBook (i + 1))))
-    (rootRow : ∀ H L s, Real l I Offer Inv ⟨H,.row,L⟩ s → H.active = 1 →
-      Step l I h Offer Inv ⟨H,.row,L⟩ s)
-    (rootResume : ∀ H L n s, Real l I Offer Inv ⟨H,.resume n,L⟩ s → H.active < 4 →
-      Step l I h Offer Inv ⟨H,.resume n,L⟩ s) :
+    (rootAdv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook 0)))
+    (rootHit : ∀ H L cu, Inv H L → Inv (H.cursored cu) (L.add (rowBook 0)))
+    (rootResAdv : ∀ H L, Inv H L → Inv H.popped.advanced (L.add (rowBook 0)))
+    (rootResHit : ∀ H L cu, Inv H L → Inv (H.popped.cursored cu) (L.add (rowBook 0)))
+    (offer : ∀ H t, RootHit l I H t → Offer H t) :
     Rules l I h Offer Inv where
   tip := fun _ _ _ re => tip_step tipInv re
   row := fun H L s re => by
     by_cases d : 2 ≤ H.active
     · exact row_step rowAdv rowHit re d
     · have a1 : 1 ≤ H.active := re.1.1.active.1
-      exact rootRow H L s re (by omega)
+      exact root_row_step rootAdv rootHit offer re (by omega)
   resume := fun H L n s re => by
     by_cases d : 4 ≤ H.active
     · exact resume_step resAdv resHit re d
-    · exact rootResume H L n s re (by omega)
+    · exact root_resume_step rootResAdv rootResHit offer re (by omega)
   seekInv := seekInv
   descendInv := descendInv
   matchInv := matchInv
