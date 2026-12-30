@@ -370,3 +370,5 @@ by the interval lemma. The original Boolean check is a timing control
 and should be omitted in a production substitution. All joins can then
 keep their original statements. This slice by itself says nothing about
 the other ranks or the guard.
+
+[ShrinkSlice2752](../../src/ShrinkSlice2752.lean) checks the original interval through the packed test and includes the old test solely as a profiling control. Queue results pending.
