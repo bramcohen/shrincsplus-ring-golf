@@ -411,3 +411,6 @@ the unique upper layer and local j as in the preceding split.
 Consequently all savedSlot locations agree. This formulation lets
 each side have different layer entry states, physical prefixes, prior
 objects and places. It never uses equality of the original memories.
+
+ReaderFieldsModel2752 builds the indexed model Offer at the two
+interfaces, TracedSearch with a reference template and Front.
