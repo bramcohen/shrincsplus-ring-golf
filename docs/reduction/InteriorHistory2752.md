@@ -506,7 +506,13 @@ If g(o) ≤ A(b) C(r) whenever E(o,d)=(b,r), then
     avg g ≤ (avg A) (avg C).
 
 Indeed average over the unused vector d, transport across E, and
-factor the rectangular mean. Apply HistoryIntervals to A. For a
+factor the rectangular mean. In HistoryProduct.original_cover,
+readsLast computes U just from the interval labels, starts and
+lengths. The visible projection sets the first column bit to false
+on U and preserves every other guard input. With the column function
+composed with this projection, the original cover implies the
+dummy-bit premise of positive_product for every d. Apply
+HistoryTape.Intervals.factors to A. For a
 label in U include turn 44 exactly once in that product. Keep
 the remaining terminal tests in C. The same argument works if
 g(o) is already a bound with the vector coordinates removed.

@@ -18,9 +18,6 @@ def lastBit : Bool × Bits 44 ≃ Bits 45 := Fin.snocEquiv (fun _ : Fin 45 => Bo
 
 def toggle (used : Bool) (p : Bool × Bool) := if used then p.swap else p
 
-theorem toggle_twice (used : Bool) (p : Bool × Bool) : toggle used (toggle used p) = p := by
-  cases used <;> rfl
-
 def rearrange (k : Fin 3) (used : Bool) :
     NonVector k × Bool ≃ (Bool × Bits 44) × Remainder k where
   toFun p :=
@@ -62,6 +59,62 @@ def augmented (k : Fin 3) (used : Fin q → Bool) :
   left_inv p := by simp
   right_inv z := by simp
 
+/-- The guard observes the first column bit only outside the fixed set. -/
+def visible (used : Fin q → Bool) (r : GuardData k q) : GuardData k q :=
+  (fun l => let x := r.1 l;
+            (x.1, (if used l then false else x.2.1.1, x.2.1.2), x.2.2), r.2)
+
+def original (o : Outside k q) : GuardData k q :=
+  (fun l => ((o.1 l).1.1, (o.1 l).2), o.2)
+
+theorem visible_eq (used : Fin q → Bool) (o : Outside k q) (d : Bits q) :
+    visible used (augmented k used (o,d)).2 = visible used (original o) := by
+  refine Prod.ext ?_ rfl
+  funext l
+  dsimp only [visible,augmented,original,Equiv.coe_fn_mk]
+  cases used l <;> rfl
+
+theorem fixed_read (x : NonVector k) (d used : Bool) (j : Fin 45)
+    (reads : j.val = 44 → used = true) :
+    (helperTape k used (x,d)).1 j = (lastBit (x.2.1.1,x.1.2)) j := by
+  revert reads
+  refine Fin.lastCases ?_ (fun i => ?_) j
+  · intro h
+    rw [tape_last,if_pos (h rfl)]
+    change _ = Fin.snoc (α := fun _ => Bool) x.1.2 x.2.1.1 (Fin.last 44)
+    simp
+  · intro _
+    rw [tape_early]
+    change _ = Fin.snoc (α := fun _ => Bool) x.1.2 x.2.1.1 i.castSucc
+    simp
+
+/-- A fixed set computed solely from the interval specification. -/
+def readsLast {I : Type} (D : Intervals I (Fin q) 45) (l : Fin q) : Bool :=
+  decide (∃ i, D.label i = l ∧ ∃ j : Fin (D.len i), D.start i + j.val = 44)
+
+/-- A cover on the original inputs suffices. The column predicate is
+evaluated on the visible projection on both sides. -/
+theorem original_cover {I : Type} [Fintype I] (D : Intervals I (Fin q) 45)
+    (rest : Outside k q → ℚ) (w : ∀ i, Bits (D.len i) → ℚ) (C : GuardData k q → ℚ)
+    (cover : ∀ o, rest o ≤ (∏ i, w i (fun j =>
+      let x := o.1 (D.label i)
+      lastBit (x.2.1.1,x.1.2) (D.slot ⟨i,j⟩).2)) * C (visible (readsLast D) (original o)))
+    (o : Outside k q) (d : Bits q) :
+    let z := augmented k (readsLast D) (o,d)
+    rest o ≤ (∏ i, w i (fun j => z.1 (D.label i) (D.slot ⟨i,j⟩).2)) *
+      C (visible (readsLast D) z.2) := by
+  dsimp only
+  rw [visible_eq]
+  refine (cover o).trans_eq (congrArg (· * C (visible (readsLast D) (original o))) ?_)
+  refine prod_congr rfl fun i _ => congrArg (w i) ?_
+  funext j
+  exact (fixed_read (o.1 (D.label i)) (d (D.label i)) (readsLast D (D.label i))
+    (D.slot ⟨i,j⟩).2 (by intro h; unfold readsLast; exact decide_eq_true ⟨i,rfl,j,h⟩)).symm
+
+#print axioms visible_eq
+#print axioms fixed_read
+#print axioms original_cover
+
 theorem tape_bound (used : Fin q → Bool) (g : Outside k q → ℚ)
     (A : (Fin q → Bits 45) → ℚ) (C : GuardData k q → ℚ)
     (cover : ∀ o d, g o ≤ A (augmented k used (o,d)).1 * C (augmented k used (o,d)).2) :
@@ -76,7 +129,6 @@ theorem tape_bound (used : Fin q → Bool) (g : Outside k q → ℚ)
   simp_rw [inner]
   exact avg_times A _
 
-#print axioms toggle_twice
 #print axioms tape_early
 #print axioms tape_last
 #print axioms column_first
