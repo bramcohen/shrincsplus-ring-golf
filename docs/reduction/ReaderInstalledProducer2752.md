@@ -1315,3 +1315,6 @@ RootWords.to_words therefore converts this equality back into equality
 of triples. For the seed use Bottom.firstWord. For the other two cases
 expand SitePlan.outputLabel. The guard at (45,34) uses Bottom.guardWord
 with modulus 135 and every remaining call uses Menu.label with 131.
+
+ReaderInstalledNode2752 implements these equalities via Combine.wide
+and RootWords.to_words. Queue verification pending.
