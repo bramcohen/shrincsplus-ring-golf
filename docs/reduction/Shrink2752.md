@@ -2133,3 +2133,5 @@ the fallback for patterns absent from a book. For the pilots
 also compare literal records in isolated namespaces. Independently
 compute all entries over the 315 basis terms, including zero padding.
 Pilots 1 and 4 matched the original 96 records each.
+
+The two pilots total 44,480 bytes plus 648 shared, saving 790,801 of 835,929. All original Good checks remain. The generator verifies all 16 source bases have 315 terms each. Reports pending for book_agree and both sameRecords proofs.
