@@ -1,3 +1,4 @@
+import LegacyImages2752
 import SignLogTreeClear
 import EvaluatedExecuteSplit
 import LeafMarkPlain
@@ -15,9 +16,9 @@ def Inside (s : MachineState) : Prop :=
 
 variable {s t : MachineState} {h : Hash} {k c b : Nat}
 
-theorem data_eq : image.data = Signer.image.data := rfl
+theorem data_eq : image.data = (legacy2752.image .sign).data := rfl
 
-theorem base_eq : dataBase image = dataBase Signer.image :=
+theorem base_eq : dataBase image = dataBase (legacy2752.image .sign) :=
   SignerLog.base_eq.trans Signer.base_eq.symm
 
 theorem clear_index {i : Nat} (lo : 4610 ≤ i) (hi : i < 5255) :

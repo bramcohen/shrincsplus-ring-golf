@@ -32,7 +32,7 @@ theorem images2752_complete {A Salt Body : Type}
       withRandomOracle (CostBound.joint (lost sk) (images2752.run .sign (sk,m)))] ≤ eT)
     (budget : eK + 2^256 * eT ≤ FAILURE) : images2752.Completeness := by
   have total := (Keygen.total_and_terminates path fits).1
-  have cycles := (Verifier.LayerBudget.limits_proved Keygen.Image2752.image Signer.image).1
+  have cycles := (Verifier.LayerBudget.limits_proved Keygen.Image2752.image SignerLog.image).1
   have room : 502029 < CYCLE_LIMIT := by decide +kernel
   have agree := Issued.verify_sign wire query accepts issue verify cycles room
   exact images2752.completeness_of_lost_key_run lost eK eT total agree key tail budget

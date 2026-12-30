@@ -26,7 +26,7 @@ theorem cost_from_insert {Out : Type} {T : Tariff}
     {visit : SaltWire.Salt → BitVec 256 → Place → OracleComp HashSpec (Stage ⊕ Out)}
     {blocks : Nat}
     (sk : SecretKey) (m : Message) (h : Hash) (fee : T.skip = 1)
-    (rest : let z := initialState images2752 .sign (sk,m)
+    (rest : let z := initialState legacy2752 .sign (sk,m)
             ∀ s u v i j, Entry.Invocation sk m z s →
               LeafMark.Runs .sign h s v i j 380726 → i ≤ 31226635 → j ≤ 89048341 →
               HT3.Launch.First sk h u → HT3.Launch.FirstInsertion .sign h u v →
@@ -34,10 +34,10 @@ theorem cost_from_insert {Out : Type} {T : Tariff}
               Piece image h (fun t => t.pc = 0x1010 ∧ (t.getReg .x10 ≠ 0 → Chosen z mark t))
                 v blocks)
     (fits : 380727 + blocks ≤ T.setup)
-    (work : let z := initialState images2752 .sign (sk,m)
+    (work : let z := initialState legacy2752 .sign (sk,m)
             SearchTasks cut z h mark (bridge2 T mark visit m z (SaltWire.hide z h))) :
-    let z := initialState images2752 .sign (sk,m)
-    (evalWithAnswerFn h (images2752.run .sign (sk,m))).compressions ≤
+    let z := initialState legacy2752 .sign (sk,m)
+    (evalWithAnswerFn h (legacy2752.run .sign (sk,m))).compressions ≤
       PaidSign.count z h (2^25) 26 (bridge2 T mark visit m z (SaltWire.hide z h)) := by
   apply cost_from_seek (blocks:=2 + blocks) sk m h fee _ (by omega) work
   intro z s u i j call front hi hj first marks

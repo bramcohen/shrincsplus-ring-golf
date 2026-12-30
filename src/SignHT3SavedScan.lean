@@ -181,16 +181,16 @@ theorem Roots.admitted (roots : Roots tree (S.chosen t.out))
 /-- Start with the original records and loader frame at the successful
 top-tree branch. Count the seed, all skipped digests and the admitted
 digest, stopping at HT2 before its first instruction. -/
-theorem Roots.first_preserved {input : ShrincsGolf.Input images2752.sizes .sign}
+theorem Roots.first_preserved {input : ShrincsGolf.Input legacy2752.sizes .sign}
     (roots : Roots tree (S.chosen t.out)) (state : tree.getReg .x2 = 0x18d0)
     (frame : ∀ a, StartupWord a ∨ (0x10000 ≤ a.toNat ∧ a.toNat < 0x40000) →
-      tree.getMem a = (initialState images2752 .sign input).getMem a)
+      tree.getMem a = (initialState legacy2752 .sign input).getMem a)
     (limit : r < 2^25)
     (skip : ∀ i, i < r → Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h i)) = none)
+      (h (SaltWire.index (initialState legacy2752 .sign input) h i)) = none)
     (hit : Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h r)) = some p) :
-    let z := initialState images2752 .sign input
+      (h (SaltWire.index (initialState legacy2752 .sign input) h r)) = some p) :
+    let z := initialState legacy2752 .sign input
     ∃ v j c, Preserved tree z tree v S t h (2^25 - (r+1)) 25 [] p ∧
       j ≤ 61340 + 249*(r+1) ∧ c ≤ 61712 + 378*(r+1) ∧
       ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel + j) (tree.setPC 0x1018)) =
@@ -198,7 +198,7 @@ theorem Roots.first_preserved {input : ShrincsGolf.Input images2752.sizes .sign}
   obtain ⟨s, i, b, hi, hb, live, startup, run⟩ := roots.start_high state frame h
   have slots : 2^25 - (r+1) + r + 1 = 2^25 := by omega
   have path := roots.admitted_preserved (n := 2^25 - (r+1)) (r := r) (k := 25) (s := s)
-    (entry := initialState images2752 .sign input) (h := h) (p := p) (st := ([], fun _ => 0))
+    (entry := initialState legacy2752 .sign input) (h := h) (p := p) (st := ([], fun _ => 0))
     (by rw [slots]; exact live)
     (fun d lo up => skip _ (by omega))
     (by rw [show 2^25 - (2^25 - (r+1) + 1) = r by omega]; exact hit)
@@ -206,16 +206,16 @@ theorem Roots.first_preserved {input : ShrincsGolf.Input images2752.sizes .sign}
   exact ⟨v, j+i, b+c, done.prepend startup, by omega, by omega, fun fuel => by
     rw [← Nat.add_assoc, run, through, charge_charge, Nat.add_comm 1 (r+1)]⟩
 
-theorem Roots.first_kept {input : ShrincsGolf.Input images2752.sizes .sign}
+theorem Roots.first_kept {input : ShrincsGolf.Input legacy2752.sizes .sign}
     (roots : Roots tree (S.chosen t.out)) (state : tree.getReg .x2 = 0x18d0)
     (frame : ∀ a, StartupWord a ∨ (0x10000 ≤ a.toNat ∧ a.toNat < 0x40000) →
-      tree.getMem a = (initialState images2752 .sign input).getMem a)
+      tree.getMem a = (initialState legacy2752 .sign input).getMem a)
     (limit : r < 2^25)
     (skip : ∀ i, i < r → Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h i)) = none)
+      (h (SaltWire.index (initialState legacy2752 .sign input) h i)) = none)
     (hit : Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h r)) = some p) :
-    let z := initialState images2752 .sign input
+      (h (SaltWire.index (initialState legacy2752 .sign input) h r)) = some p) :
+    let z := initialState legacy2752 .sign input
     ∃ v j c, Admitted z tree v S t h (2^25 - (r+1)) 25 [] p ∧ Kept tree v ∧
       j ≤ 61340 + 249*(r+1) ∧ c ≤ 61712 + 378*(r+1) ∧
       ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel + j) (tree.setPC 0x1018)) =
@@ -223,16 +223,16 @@ theorem Roots.first_kept {input : ShrincsGolf.Input images2752.sizes .sign}
   obtain ⟨v, j, c, done, hj, hc, path⟩ := roots.first_preserved state frame limit skip hit
   exact ⟨v, j, c, done.admitted, done.kept, hj, hc, path⟩
 
-theorem Roots.first {input : ShrincsGolf.Input images2752.sizes .sign}
+theorem Roots.first {input : ShrincsGolf.Input legacy2752.sizes .sign}
     (roots : Roots tree (S.chosen t.out)) (state : tree.getReg .x2 = 0x18d0)
     (frame : ∀ a, StartupWord a ∨ (0x10000 ≤ a.toNat ∧ a.toNat < 0x40000) →
-      tree.getMem a = (initialState images2752 .sign input).getMem a)
+      tree.getMem a = (initialState legacy2752 .sign input).getMem a)
     (limit : r < 2^25)
     (skip : ∀ i, i < r → Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h i)) = none)
+      (h (SaltWire.index (initialState legacy2752 .sign input) h i)) = none)
     (hit : Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h r)) = some p) :
-    let z := initialState images2752 .sign input
+      (h (SaltWire.index (initialState legacy2752 .sign input) h r)) = some p) :
+    let z := initialState legacy2752 .sign input
     ∃ v j c, Admitted z tree v S t h (2^25 - (r+1)) 25 [] p ∧
       j ≤ 61340 + 249*(r+1) ∧ c ≤ 61712 + 378*(r+1) ∧
       ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel + j) (tree.setPC 0x1018)) =

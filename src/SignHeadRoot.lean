@@ -22,7 +22,7 @@ attribute [local irreducible] SaltWire.index SaltWire.hide RingRows.price
 
 variable {tree old : MachineState} {h : Hash} {S : OpenScan} {t : Top2752 S.toScan}
   {p : Place} {r : Nat} {seek : Layer → Nat}
-  {input : ShrincsGolf.Input images2752.sizes .sign}
+  {input : ShrincsGolf.Input legacy2752.sizes .sign}
 
 open Alias29.U2752.HT3.Root (Accepted Ready Readable Workspace accept aligned successCost)
 
@@ -32,15 +32,15 @@ theorem from_root {s : MachineState} {i j rows cols : Nat}
     (roots : Roots (Alias29.U2752.HT3.Root.chosen s i j) (S.chosen t.out))
     (ready : Alias29.U2752.HT3.Root.Ready s 0x5808 0x1010 rows cols)
     (pair : TopCombine.First (TopBatch.prepared s) rows cols i j)
-    (space : Workspace (initialState images2752 .sign input) s)
+    (space : Workspace (initialState legacy2752 .sign input) s)
     (blank : Blank s) (limit : r < 2^25)
     (skip : ∀ i, i < r → Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h i)) = none)
+      (h (SaltWire.index (initialState legacy2752 .sign input) h i)) = none)
     (hit : Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h r)) = some p)
+      (h (SaltWire.index (initialState legacy2752 .sign input) h r)) = some p)
     (rest : ∀ tree, Accepted s tree 0x1010 rows cols i j → Roots tree (S.chosen t.out) →
-      Remaining (initialState images2752 .sign input) tree S t h (2^25 - (r+1)) 25 [] p seek) :
-    let z := initialState images2752 .sign input
+      Remaining (initialState legacy2752 .sign input) tree S t h (2^25 - (r+1)) 25 [] p seek) :
+    let z := initialState legacy2752 .sign input
     let bound := r+2 + price p seek
     ∃ tree, Accepted s tree 0x1010 rows cols i j ∧ Roots tree (S.chosen t.out) ∧
       Steps image s (successCost cols i j + 1) (successCost cols i j + 1) (tree.setPC 0x1018) ∧
