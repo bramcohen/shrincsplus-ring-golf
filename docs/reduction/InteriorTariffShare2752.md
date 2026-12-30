@@ -62,3 +62,15 @@ degree test on representative pairs once, sharing small and
 possible within a declaration, then rewrite tariffs by the
 generic theorem. Never unfold tariff at the individual price
 calls. No comparison of expanded matrices is needed.
+
+### Total lookup
+
+Select the least q in each class. Omit singletons. For every
+other load in each class map (q,c) to the representative load.
+Outside this finite map leave q unchanged. A successful list
+lookup supplies a member of the list, so an all-test of the
+156 entries gives tariff equality on every input, even if the
+calling proof has not yet established coverage membership.
+In particular tariff at the representative can be substituted
+as a function of c, with no change to inputs off the plan.
+Group the all-test into chunks if required by kernel memory.
