@@ -42,3 +42,16 @@ whether the selected and sibling contents are distinct is needed.
 This fixes the memory function used by the local creation statements.
 Parent creation, column creation and the saved HT3 endpoint still need
 their own arguments.
+
+## Checking the word reductions
+
+For the owner, taking bits 29 through 34 of n means taking the
+remainder modulo 2^29 * 64 and dividing it by 2^29. The inner reduction
+modulo 2^64 can be erased because 2^29 * 64 divides 2^64 with quotient
+2^29. Apply Nat.mod_mul_right_div_self on both sides.
+
+For HT0 and HT2, the 64-bit word value is at most the original row,
+which is below 512. For HT1 the bound 992 proves that the word carries
+the exact row. On the deep branch n ≥ 960 implies n ≥ 480.
+Write n = (n−480)+480 and apply BitVec.ofNat_add. Subtracting the
+shifted cutoff now cancels the second summand in 64-bit arithmetic.
