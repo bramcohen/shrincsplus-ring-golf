@@ -22,7 +22,7 @@ MISS. No assertion that the startup choices are zero is needed.
 2. Use withinPrefix and loadedReturn on that witness. For the same t and
    n as in topReturn we have n ≤ 4118992405 and StartupBanks t by
    BootEvents.writes and WalkWrites.fromSeek. If x10 vanishes, prefix
-   the four entry instructions and use missResult. Its negative bootStop
+   the four entry instructions and use the four-step exit in the proof of missResult. Its negative bootStop
    contradicts the first field of the frame from x.returned.boot.
    Otherwise hitOfRecords applied to the installed batch cells yields
    Chosen at this t. There is no need to identify t with x.tree.
