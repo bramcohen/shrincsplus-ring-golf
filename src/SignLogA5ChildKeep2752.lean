@@ -86,7 +86,7 @@ theorem Pending.active (d : Pending h A c j s u a) (before : Active h s c) : Act
 theorem Pending.append (d : Pending h A c j s u a) (before : Active h s c) :
     AtAppend h c u j (childTag a) := by
   have child := d.child
-  have := width h
+  have size : 3 < h.count := by cases h <;> decide
   have addr : u.getReg .x8 = slot s := d.fresh.record
   refine ⟨d.pc,(d.regs _ (by decide)).trans d.ptr,(d.active before).root,d.index,?_,?_⟩
   · rw [addr,d.position.1,d.after.address (by omega : 1 ≤ j) (by omega) le_rfl]
@@ -95,7 +95,7 @@ theorem Pending.append (d : Pending h A c j s u a) (before : Active h s c) :
 
 theorem Pending.prior (d : Pending h A c j s u a) (space : Spacing h s)
     (lo : 1 ≤ k) (hi : k < 2*h.count) (lt : i < c k) : Keeps s u (A k+32*i) := by
-  have := width h
+  have size : 3 < h.count := by cases h <;> decide
   have := d.child
   obtain ⟨_,min,lim,max⟩ := d.layout.span lo hi lt
   have f := d.layout.inv.cells j (by omega) (by omega)

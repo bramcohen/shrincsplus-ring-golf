@@ -72,7 +72,7 @@ theorem Pending.fields (d : Pending h A c j s u a) :
 theorem Pending.position (d : Pending h A c j s u a) :
     slot s = w (A j+32*c j) ∧ (A j+32*c j)%8 = 0 ∧
       0x104000 ≤ A j+32*c j ∧ A j+32*c j+32 ≤ 0x800000 := by
-  have := width h
+  have size : 3 < h.count := by cases h <;> decide
   have := d.child
   exact d.layout.free d.ptr (by omega) (by omega) d.room
 
