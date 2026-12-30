@@ -417,3 +417,8 @@ service histories.
 
 ReaderMeasureSplit2752.Split.copies implements the replacement laws
 by equivalence. context and same_column are explicit on its permutation.
+
+ReaderMeasureContext2752 supplies LocalRows for normalized Calls
+from Examined on equal contexts. same_key compares the actual gate
+and projected source. same_raw requires that the raw table is part
+of the fixed context.
