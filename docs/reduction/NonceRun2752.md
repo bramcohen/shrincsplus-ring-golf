@@ -291,3 +291,21 @@ publicLaunch.real. Apply grid_slots and places_card to obtain hK with
 zero service charges off the usable set. The pointwise proof permits a
 different trial type at each copy and uses the actual w.N at that copy.
 Only OnDraw at usable copies is needed to relate this to the grid N.
+
+## Grant input from the clear trial
+
+For w.First j p and any i ≤ j prove
+
+    ∀ m v, Event.issue m v ∈ (Run w.p w.tree w.x i).1.2 →
+      ∃ sig, v = some sig ∧ w.kept (w.place m sig) ∧ w.place m sig ≠ p.
+
+First, p is not kept. Otherwise the signature and real sign result
+in AtPlace would give Active j. Any other decomposition of the sign
+node at j uses the same message by injectivity. Next apply first_issue
+using agreement through i, inherited from First. It locates a sign
+at u < i with real reply v. This index is strictly below j even if
+i = j, so First gives Active u. Apply activity to this occurrence.
+The real result identifies v with the kept signature, whose place
+therefore differs from p. This argument also excludes empty replies
+and applies to repeated messages. It is independent of the gate layout
+and precedes the proof of QuarterGate.hidden.
