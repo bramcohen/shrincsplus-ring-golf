@@ -1424,3 +1424,7 @@ lines = ["1988 4 4935362373082652805254709"]
 note = "Uniform2754WorkerThreeInteriorCheap.md"
 lines = ["Guard coefficients 65 strict and 65 private", "Core fields 1535152 tail fields 155322"]
 
+
+[ReaderIssueTransitions2752]
+note = "ReaderIssueTransitions2752.md"
+lines = ["first walks [1022, 2974, 1534, 798, 1598, 3198]", "84 installed callback cases passed"]
