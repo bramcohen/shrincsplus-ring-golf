@@ -1,0 +1,84 @@
+# Source certificates at 2,752 bytes
+
+Design against main `1b346f719`. Follow [SourceReview](SourceReview2752.md)
+and [WalkReceiptCorrection](WalkReceiptCorrection2752.md). The table
+separates structural reductions from the actual numerical obligations.
+Time estimates are planning ranges for new kernel work with imports
+available, not build results.
+
+| Module | Input already in source | Result | Estimated kernel time |
+|---|---|---|---|
+| SourceTopLoss2752 | Top2752LostBound.plan_lost_bound and SignLogCapTail2752.capPlan_model | A4 at capPlan for every key | under 2 s |
+| SourceWalkGrid2752 | RetainWidthSplit.glue, WalkGuardGrid, refinedSum and three small-load bounds | W3 from 69 width ceilings | 2–30 s |
+| SourceTicketSupport2752 | RimTickets, RimCook and RimStack | triangular support of the actual MenuDP operators | 1–10 s |
+| SourceTicketLinear2752 | same | additivity and scalar transport through cook | 2–20 s |
+| SourceWalkArithmetic2752 | exact integer products | dyadic upper rounding, addition, product and division checks | 1–10 s |
+
+A4 needs no additional collision hypothesis. Use the existing
+plan theorem with narrowPair and the model equality. In particular
+there is no need to re-evaluate the HT3 match tables.
+
+## W3 and W1
+
+Use widths directly, avoiding the six extra ticks per receipt. At
+q=6…19 choose settingsAt t and rewrite joined_eq_sum. At q=20…28 take
+cuts20 through cuts28 from RetainSourceDefs, rewrite Sources.joined_large
+and apply entire to flightUpper with check_grid and ready_grid.
+The same S serves all three widths. Apply glue with widthTicks and
+ticks. At q≤2 measured is zero. At 3,4,5 use paidThree, paidFourOnce
+and paidFive. Sum by measuredBound and refinedSum. The resulting exact
+bound is 114847216979/10^9 ≤ 117578906/10^6. Equivalently the stronger
+integer fastScore bounds can use RetainWidthProof.width_bound.
+
+For W1 keep six separate Stored facts for the prescribed prefixes
+of finalStage_ungrouped_p. In the natural recurrence use the original
+age for incomingWord and young only on transition. At b=0 the first
+step forces the outgoing bit true and the second step has zero reserve.
+For b=1…6 propagate accumulated row masses by
+M(b+1)=M(b)A(b)+α(b)P(b−1)B(b), M(1)=0. Distributivity gives the
+six start contributions with the correct suffix products. Finish by
+the dot with End and add α(7)P(6)Direct. The common denominator is
+2^192 L₁. For the existing packed evaluator targetRoom is just
+Nat.div_mul_le_self. This last comparison cannot certify the starts,
+transitions or terminal entries.
+
+Check nonnegative upper values m·2^e by splitting a signed exponent
+into e⁺ and e⁻. A/B ≤ m·2^e iff A·2^e⁻ ≤ B·m·2^e⁺ for B>0.
+Use cross multiplication after adding fractions over the product of
+denominators or multiplying their numerators and denominators. An
+upward integer rescale to grid d is (n+d−1)/d, d>0. Its product
+with d covers n by Euclidean division. This also proves the nested
+ceiling identity by comparing both sides with an arbitrary integer
+upper bound. This approach keeps powers factored until the final
+comparison. Test a single load and width before projecting full cost.
+
+## Z
+
+The target is CommonPairRows in Uniform2752RetainAssembly, exactly
+26 rows. commonPairRow uses the actual shelf and catalogue. The
+support invariant here is for MenuDP.cook itself, since the existing
+WarmChain.supported applies to a different evaluator. At n+1 every
+predecessor of an out-of-range index has j>n or s>n even after a
+decrement. Thus push preserves support. chargeN, finite sums and
+iteration preserve it pointwise. Induct on fuel with h,k generalized
+for cook. The stop and exhausted branches return the supported suffix.
+Draw sums charged pushes of children. Split sums powers on the suffix
+or on a child. This proves the installed case at fuel 521 without
+unrolling 521 calls. For linearity the same induction uses distribution
+of each of the four products and commutation of sums. At height zero
+use the actual k=0 test first, and for k>0 a split returns x since
+k≤c·0 fails. Never truncate an arbitrary unsupported suffix.
+
+For the 159 moment values, share successive signed differences on
+the first 29−c cells for c=0…5. Induct on rounds using the two adjacent
+indices in RimBridge.step. Taking positive parts only on emission
+costs 2,036 differences rather than 18,815. Use the 74-bit upward
+scale on the actual candidate78 values. The histograms and moment
+table modules omitted from git must be supplied by the queue. Source
+hashes and floating-point replay alone cannot discharge a Lean bound.
+
+Neither the 26 full direct evaluations nor the 69 width evaluations
+has a defensible kernel-time estimate before measuring the first
+certificate of each kind. Avoid reducing the full nested rational
+sums with decide. The row evaluator comparisons and the certificate
+checks remain distinct work even when the final budgets are closed.
