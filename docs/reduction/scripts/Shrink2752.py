@@ -369,7 +369,29 @@ def rankings(root, tsv, rev=None):
     print('sum seconds', sum(Decimal(r['best_s']) for r in slow))
 
 
+def substitution(inventory):
+    rows = list(csv.DictReader(inventory.open(), delimiter='\t'))
+    top = sorted(rows, key=lambda r: -int(r['bytes']))[:20]
+    names = {r['module'] for r in top}
+    names.add('Uniform2754RimArithmeticEndIntervalGrid34')
+    names.update(r['module'] for r in rows
+                 if re.fullmatch('Uniform2754PairedLowProfile(17|28)B[79](OK|H[024]|L|W)', r['module']))
+    old = {r['module']: int(r['bytes']) for r in rows if r['module'] in names}
+    assert len(old) == len(names) == 35
+    replacements = [m+'Closed2752' for m in sorted(names)
+                    if not re.fullmatch('Uniform2754PairedLowProfile28B[79][LW]', m)]
+    replacements += ['Shrink'+n+'2752' for n in ('Profile', 'Depot', 'ExactRows', 'Proto')]
+    assert len(replacements) == len(old)
+    new = sum(Path('src', m+'.lean').stat().st_size for m in replacements)
+    saved = sum(old.values()) - new
+    print('old', sum(old.values()), 'new', new, 'saved', saved)
+    print('projected', sum(int(r['bytes']) for r in rows)-saved)
+
+
 if __name__ == '__main__':
+    if len(sys.argv) == 3 and sys.argv[1] == '--substitution':
+        substitution(Path(sys.argv[2]))
+        sys.exit(0)
     if len(sys.argv) == 4 and sys.argv[1] == '--stores':
         dest = Path(sys.argv[3])
         dest.mkdir()
