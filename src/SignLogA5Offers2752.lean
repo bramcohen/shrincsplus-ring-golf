@@ -66,7 +66,7 @@ set_option maxHeartbeats 2200000
 
 open Uniform2752.Digest (Place)
 open TargetStages.Retry.A5 (good goodHash goodTrans drySteps OfferAt)
-open Callback (Done status Away Returned Back)
+open Callback (drawn Done status Away Returned Back)
 variable {p : Place} {l : Tree} {s : MachineState} {h : Hash}
 
 theorem enterGood (loc : OfferAt p s) (h : Hash) (pc : s.pc = l.base)
@@ -100,14 +100,16 @@ theorem enterGood (loc : OfferAt p s) (h : Hash) (pc : s.pc = l.base)
 
 theorem Ready.goodBody (loc : OfferAt p s) (ready : Ready l s) (h : Hash) :
     ∃ v i, good h ownerStop (.leaf p) s v i ∧ i ≤ 12240 ∧
+      (¬ drawn s (h (query s)) → i ≤ 113) ∧
       Signer.Scan.Stores.OwnerOffer.Callback.Returned l s v (h (query s)) := by
   obtain ⟨u,first,out⟩ := enterGood loc h ready.pc ready.ctrl ready.sp ready.more ready.pair
-  obtain ⟨v,d,k,run,r,le,_⟩ :=
+  obtain ⟨v,d,k,run,r,le,cheap,_⟩ :=
     Signer.Scan.Stores.OwnerOffer.Callback.Capped.after_hash out ready.sp ready.table
   have bound := run.le_cycles
   have body := SignerLog.Scan.TargetStages.Issue.OwnerExit.stopped h run
     (by rw [r.pc]; cases l <;> decide)
-  exact ⟨v,_,goodTrans _ _ _ _ _ _ _ _ first ⟨body,[],(drySteps body run).2,by simp⟩,by omega,r⟩
+  exact ⟨v,_,goodTrans _ _ _ _ _ _ _ _ first ⟨body,[],(drySteps body run).2,by simp⟩,
+    by omega,fun no => by have := cheap no; omega,r⟩
 
 #print axioms enterGood
 #print axioms Ready.goodBody
