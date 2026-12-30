@@ -32,7 +32,7 @@ def taggedPrice : ℚ :=
       ∑ a ∈ Contacts.Sieve.Small.supported (P.len xs) univ,
         pickCost U K T m * listFee (gaps xs.toFinset) (P.need xs) a * cost xs m a
 
-theorem trial_price (share : ℚ) (pos : 0 ≤ β)
+theorem trial_tag_price (share : ℚ) (pos : 0 ≤ β)
     (count : ∀ xs ∈ D, nearTag xs = d →
       ∀ m ∈ plans (Event.path k r) (routeDates (Event.path k r) j M xs) j T,
       ∀ a ∈ Contacts.Sieve.Small.supported (P.len xs) univ,
@@ -58,6 +58,6 @@ theorem trial_price (share : ℚ) (pos : 0 ≤ β)
   unfold listFee Contacts.Sieve.Small.weight
   exact prod_nonneg fun _ _ => div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
 
-#print axioms trial_price
+#print axioms trial_tag_price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

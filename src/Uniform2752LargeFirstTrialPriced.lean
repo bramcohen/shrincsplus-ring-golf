@@ -35,7 +35,7 @@ theorem priced_le (share cap : ℚ) (pos : 0 ≤ β) (nn : 0 ≤ share)
     (h : priced P k j t S K T δ D r M names live keep d β share cap) :
     trialBill P k j t S K T δ D r M names live keep d β ≤ share * cap := by
   obtain ⟨fee,count,le⟩ := h
-  exact (trial_price P k j t S K T δ D r M names live keep d β fee share pos count).trans
+  exact (trial_tag_price P k j t S K T δ D r M names live keep d β fee share pos count).trans
     (mul_le_mul_of_nonneg_left le nn)
 
 #print axioms priced_le

@@ -32,8 +32,8 @@ theorem fee_nn (e j : ℕ) (b : Bool) (s : ℕ) : 0 ≤ Recorded.fee e j b s := 
   exact div_nonneg (Nat.cast_nonneg _) (by norm_num)
 
 theorem quote_nn (e j : ℕ) (b : Bool) (s : ℕ) (i : Fin 8) :
-    0 ≤ Recorded.quoted e j b s i := by
-  unfold Recorded.quoted
+    0 ≤ Recorded.cellQuote e j b s i := by
+  unfold Recorded.cellQuote
   exact div_nonneg (Nat.cast_nonneg _) (by norm_num)
 
 theorem cell_ask (e j : ℕ) (b : Bool) (s : ℕ) (x : Key) (hx : x ∈ retainedPool s) :
@@ -57,8 +57,8 @@ theorem cell_ask (e j : ℕ) (b : Bool) (s : ℕ) (x : Key) (hx : x ∈ retained
 
 theorem cell_quote (w : Path) (e j : ℕ) (b : Bool) (s : ℕ) (x : Key)
     (hx : x ∈ retainedPool s) :
-    Recorded.spot e j b (cellPoint w s x).1 ≤ Recorded.quoted e j b s (kind x) := by
-  unfold Recorded.spot Recorded.quoted
+    Recorded.spot e j b (cellPoint w s x).1 ≤ Recorded.cellQuote e j b s (kind x) := by
+  unfold Recorded.spot Recorded.cellQuote
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (cell_ask e j b s x hx)) (by norm_num)
 
 #print axioms ten_nn

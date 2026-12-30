@@ -30,7 +30,7 @@ theorem middle_physical (w : Path) (e j : ℕ) (b : Bool) (s : ℕ)
       (density w j menuTerms (tenPrices e j b) s) (Recorded.fee e j b s) := by
   obtain ⟨d,o⟩ := direct_density w e j b s hi
   refine middle_menu w j s lo hi TK (menuTerms s) (Recorded.spot e j b)
-    (Recorded.quoted e j b s) (quote_nn e j b s) (spot_nn e j b) (cell_quote w e j b s)
+    (Recorded.cellQuote e j b s) (quote_nn e j b s) (spot_nn e j b) (cell_quote w e j b s)
     _ (fun i => Recorded.alpha e j b s (2+i.val)) _
     (density_nn w j menuTerms _ (ten_nn e j b) s) (fee_nn e j b s) ?_
     h.total (by rw [d]; exact h.direct) (by rw [o]; exact h.other) h.marked

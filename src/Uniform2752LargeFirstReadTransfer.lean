@@ -1,3 +1,4 @@
+import Uniform2752LargeFirstReadBand
 import Uniform2752LargeFirstReadStart
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

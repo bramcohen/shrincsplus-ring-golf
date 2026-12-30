@@ -18,7 +18,7 @@ def askY (e j : ℕ) (b : Bool) (s : ℕ) (i : Fin 8) : ℕ :=
   max 32 (max (dated e j b (s+9-i.val))
     (if i.val = 0 then 0 else dated e j b (s+10-i.val)))
 
-def quoted (e j : ℕ) (b : Bool) (s : ℕ) (i : Fin 8) : ℚ :=
+def cellQuote (e j : ℕ) (b : Bool) (s : ℕ) (i : Fin 8) : ℚ :=
   (askY e j b s i : ℚ) / 65536
 
 def alpha (e j : ℕ) (b : Bool) (s i : ℕ) : ℚ :=
@@ -32,7 +32,7 @@ def fee (e j : ℕ) (b : Bool) (s : ℕ) : ℚ :=
 
 def column (e j : ℕ) (b : Bool) (s : ℕ) (k : Later.Counts) : ℚ :=
   Later.charge TK.weight (FirstCover.Refresh.termList TK 29 Wave.cap29 Q29.u Q29.d s)
-    (quoted e j b s) k
+    (cellQuote e j b s) k
 
 structure Selection (e j : ℕ) (b : Bool) (s : ℕ) : Prop where
   total : spot e j b s + spot e j b (s+1) + column e j b s 0 ≤ fee e j b s
