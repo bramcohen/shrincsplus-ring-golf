@@ -507,3 +507,6 @@ in any of these support checks.
 
 ReaderMeasureLive2752 proves liveness backwards and first-hit
 equivalence with agreement required only at original live indices.
+
+ReaderMeasureSupport2752 converts a one-sided retained record
+at the original tag to the two-sided comparison.
