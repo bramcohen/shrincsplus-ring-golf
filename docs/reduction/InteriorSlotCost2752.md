@@ -239,3 +239,37 @@ ordinary count gives 1.35 hours. The site constant terms and
 tariff coefficients are still fixed before timing. The packed
 reference Nat is a test oracle only and must be replaced by
 feeding the rates directly to their consumer in production.
+
+## Unconditional root and descriptor interface
+
+For any n,k let m be the original rounded bit quotient and
+H = 2^m. The binary search maintains a half-open bracket
+(lo,hi] containing the target y. A candidate may be used if
+0 < y ≤ H, n ≤ y^k and either y = 1 or (y−1)^k < n.
+When the midpoint is positive and below y, monotonicity of
+Nat powers gives mid^k < n. At mid ≥ y it gives n ≤ mid^k.
+The bracket therefore retains y. With f+1 fuel and interval
+width at most 2^(f+1), either the search stops at width one or
+the new width is at most 2^f. At zero fuel the bracket is a
+singleton. This proves equality for any checked candidate,
+including n = 0. If k = 0 use the original search. To skip
+a root when the running maximum is b, it suffices to require
+b > 0 and n ≤ b^k. At each step either hi ≤ b already, or
+lo < b. In the latter case a midpoint sent to lo must be
+below b. At width one either invariant gives hi ≤ b. Hence
+taking the maximum with b preserves b. Use only Nat.add,
+Nat.mul and Nat.div in the seven untrusted predictor updates.
+
+For each tariff T compute a descriptor group T once. Preserve
+all four columns in order. Replace fee terms and column dot
+products only when their normalized monomial representations
+match. Use the original expression for any unrecognized case.
+For every y the fee, scaled column arguments, donor vector and
+charge are then identical. Assemble descOf I by composing group
+with I.tariffOf. Keep this function explicit in perF, allowing
+a single extensional equality per load. For every supplied
+D = descOf I rewrite each price application by price_grouped.
+Use the full donor vector at site evaluations, with the
+already verified transport substitution perT_eq to restrict
+the inputs to the prefix. No rounding or index hypothesis is
+imposed on the caller. Keep finishT_eq at the final consumer.
