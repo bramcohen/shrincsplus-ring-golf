@@ -52,3 +52,13 @@ This yields finishF_eq for the unchanged charges, fronts,
 arrival ordering and both guard rates. The proof is a single
 functional substitution per kind of site. It needs no
 iteration over the slots and no reduction of table literals.
+
+## Check
+
+All 194 values on the first band agreed with the Python
+reference using finishFT, finishF and finishT. After warmup
+the respective kernel times were 239 ms, 1.11 s and 2.68 s.
+The test used load 21, u = 16, e = 4, j = 1, triple false.
+The combined cached file, including the transport and grouped
+price proofs, peaked at 6528608 KiB. The three closed checks
+used propext only. The general proof used standard axioms.
