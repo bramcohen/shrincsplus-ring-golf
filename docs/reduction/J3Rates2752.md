@@ -223,11 +223,16 @@ including across loads. The six products involve roughly 13-kilobit
 operands. Only a direct probe can tell whether this saves time.
 The shared circuit is the first experiment even if direct fee sums win.
 
-Together with the earlier matrix planning range of 1.8–3.6 hours
-and the 544-second slice allowance, a 1.44-hour rates pass would
-give 3.39–5.19 thread-hours for these parts of J3. That excludes
-elaboration and the remaining J3 checks. This still consumes a
-substantial fraction of 20 thread-hours shared by the full verifier.
+The matrix measurements supersede the original 1.8–3.6 thread-hour
+estimate. Discard the resulting combined 3.39–5.19 hour projection.
+[InteriorBandShardNotes2752 at 79242be266](https://github.com/bramcohen/shrincsplus-ring-golf/blob/79242be266/docs/reduction/InteriorBandShardNotes2752.md)
+reports Lean kernel and elaboration measurements with cached law rows.
+Applying those operator times to band 0 of (0,21) gives about 14.5 s
+for its 79 calls. The mean is 122 calls. Extrapolating the band and
+then scaling by the mean call count gives **39–60 thread-hours for
+matrices alone** over 9,704 bands, before rates or the other checks.
+This is an extrapolation from kernel probes. Timing large integer
+products alone missed the cost of reducing the surrounding terms.
 
 Benchmark the original and packed fee with identical lookup, guards
 and finish at the three previous points, then a high-load layout and
@@ -255,3 +260,18 @@ flag and both guard values. The graph reuses the tariff inputs, basic
 fractions and exact fallback root. It recomputes the controller,
 transport, column reductions, ceilings, terminal charges and finish.
 The separate J3Rates2752.py checks the fee identity before the ceiling.
+
+## 7. Completed full comparisons
+
+Both Python sweeps finished successfully on the frozen 542902f3b inputs.
+
+* J3Rates2752.py --all compared the packed tariff calculation through
+  all 9,704 bands. The 1,589,312 calls comprised 277,345 cache hits
+  and 1,311,967 misses. The maximum donor was 29,619,015 and the
+  maximum fee width was 89 bits.
+* J3RatesGraph2752.py --all matched all 9,704 full reference vectors.
+  Each comparison included 44 × 8 pairs, 4 × 44 arrivals, 8 front
+  pairs and 2 guards, or 898 scalar fields per band.
+
+These are exact comparisons on these inputs. They give neither a
+general proof nor a Lean runtime estimate.
