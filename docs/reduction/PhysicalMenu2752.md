@@ -361,3 +361,29 @@ only at active requests with the varied coordinate hidden. They impose
 no condition on later replies or the assignment of dummy values.
 
 [ReaderMenuChoice2752](../../src/ReaderMenuChoice2752.lean) supplies the eligibility graph, hit projection and transport to StableAt.
+
+## Reviewed payload and links
+
+Retain both mark bounds and both mark equations. Use the actual
+extraction of the two 32-bit lanes, with zero extension for addresses.
+For an arbitrary slot type I let index, address, nonce and child be the
+two slot projections, the prescribed Fin 5 nonce, and the two prescribed
+quarter targets. At the physical instantiation child uses P(h)[b].
+For each completed slot x require, in addition to Endpoints,
+
+    leftMark  : load s (address x + 24) = S ds
+    rightMark : load t (address x + 24) = T dt
+    small     : Small (load s (address x + 24))
+    otherSmall : Small (load t (address x + 24))
+
+with S,T the two streams at x. The left and right pre-call states have
+the same prescribed link specification in the live set L. Each Done
+preserves its own word at +48. Hence both link specifications survive,
+and both flags are 131. For marks use installed twice and rewrite
+Done.mark in the two individual smallSpec bounds. The half-zero
+premise comes from the fixed-label map, independently of Done.
+At a quarter, both low extracts equal the same nonce by Fin.ext at
+the word width (equivalently BitVec.eq_of_toNat_eq). At a half
+choose the prescribed child as witness to the old existential metadata.
+The only use of L is membership of this child. Thus the metadata
+transports by inclusion and either fresh completion can enlarge L.
