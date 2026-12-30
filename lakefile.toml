@@ -4195,6 +4195,7 @@ globs = [
   "ReaderIssueDomain2752",
   "ReaderLiveFees2752",
   "ReaderMiddleGate2752",
+  "ReaderPartialProbe2752",
   "ReaderPath2752",
   "ReaderPathPop2752",
   "ReaderPlace2752",

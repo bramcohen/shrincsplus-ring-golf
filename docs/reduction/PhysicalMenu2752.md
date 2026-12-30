@@ -274,3 +274,5 @@ Apply `limits` and `positive`, sum over the injection, then enlarge
 its image to the charged set by nonnegativity. This proves the displayed
 inequality. Multiplying by a nonnegative frozen-context weight and
 summing gives the same bound for a mixture of boxes.
+
+[ReaderPartialProbe2752](../../src/ReaderPartialProbe2752.lean) transcribes this finite-sum lemma. The physical premise is `StableAt`.
