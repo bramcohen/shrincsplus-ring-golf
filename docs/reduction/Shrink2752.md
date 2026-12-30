@@ -2513,3 +2513,5 @@ Generate expected numerals only. Preserve all 29 original bill checks,
 including the independent bound on pay 1. The comparison statement
 is `(List.range 29).map Trial.expected = (List.range 29).map expected`
 by rfl, and both defaults are zero.
+
+All 29 entries match in independent integer tabulation, including the largest 52,124-bit value. Redirect MiniLate → MiniGrid. SHA256 `3865d60b7f38ae04ef4c7db945890a78b33c23a4a170d294e5a3255888c97c92`. Saving 126,336 bytes including the individual axiom commands.
