@@ -1,4 +1,5 @@
 import SignLogA5RootExit2752
+import SignLogRetainedBucket2752
 
 /-! See SignLogA5RootExit2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
@@ -34,16 +35,17 @@ theorem bucketExit {a b e w y z : MachineState} {target B : ℕ}
     (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
     (st : BucketState h c l r ys q) (live : Evidence A c L l r ys)
-    (ctx : Context h x.p l r) (dir : Directory A c l r)
+    (origins : Origins x.h x.p h A c l) (ctx : Context h x.p l r) (dir : Directory A c l r)
     (rest : Resting h A c l r 1) (carry : RootCarry h l r n)
     (small : n+1 < 2^21) (draw : Drawn c 1 n)
     (empty : ∀ {i j}, Held a b i j → Sound A c L i j → Context h x.p i j →
-      Directory A c i j → RootExit x h A c i j → Update l i 1 0 →
+      Directory A c i j → Origins x.h x.p h A c i → RootExit x h A c i j → Update l i 1 0 →
       pairBudget x.h x.p i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
     pairBudget x.h x.p l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
   apply bucketDirectory f launch init eq room held st live ctx dir
   intro s t u v i j path now scan moved keep sound next tables
   exact empty keep sound next tables
+    ((origins.reach live path).advance (live.reach path).book.left now scan moved)
     ((carry.reach path).exit eq small draw now scan moved (rest.reach path)) (rootEnd path now scan moved)
 
 #print axioms bucketExit

@@ -47,7 +47,8 @@ theorem tipReturn (f : Front x d w target y z a b) (held : Held a b s t)
   have l := left.finish old.ok.book.left leaf hi old.ctrl one
   have r := right.finish old.ok.book.right leaf hi old.ctrl' two
   have next : Both x A (bump c j 1) K u v := by
-    refine ⟨⟨book,old.ok.fit.tip old.ok.book.left leaf hi left one⟩,
+    refine ⟨old.origins.tip old.ok.book.left leaf hi left la out,
+      ⟨book,old.ok.fit.tip old.ok.book.left leaf hi left one⟩,
       ⟨old.ctx.desc.tip old.ok.book walk leaf hi left right la lb out,old.ctx.data.move l.copy r.copy⟩,
       old.dir.tip old.ctx.desc old.ok.book la walk leaf hi left right out,
       headUpdate old.heads l.update,l.active,r.active,old.space.update l.update,

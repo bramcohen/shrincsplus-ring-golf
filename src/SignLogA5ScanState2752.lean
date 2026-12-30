@@ -45,7 +45,8 @@ theorem Both.scan (w : Both x A c L s t) (lo : 1 < j) (hi : j < h.count)
   have bound : j < 128 := by omega
   have a := scanUpdate bound f.change
   have b := scanUpdate bound g.change
-  refine ⟨⟨w.ok.book.scan lo.le hi f g,
+  refine ⟨w.origins.same w.ok.book.left (fun z hz => f.change.outside bound z (by omega)),
+    ⟨w.ok.book.scan lo.le hi f g,
     w.ok.fit.transport w.ok.book.left (fun z hz => f.change.outside bound z (by omega))⟩,
     ⟨w.ctx.desc.move (Transfer.scan bound f.change) (Transfer.scan bound g.change),
       w.ctx.data.move (scanCopy f bound) (scanCopy g bound)⟩,

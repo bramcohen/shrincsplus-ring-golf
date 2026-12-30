@@ -33,10 +33,11 @@ open Stores.Owner.Lazy (source)
 variable {d w y z : MachineState} {target : ℕ}
 
 theorem RootExit.seek (e : RootExit x h A c s t) (ok : Sound A c L s t)
-    (ctx : Context h x.p s t) (dir : Directory A c s t) : Seeking x A c L s t 1 := by
+    (ctx : Context h x.p s t) (dir : Directory A c s t)
+    (born : Origins x.h x.p h A c s) : Seeking x A c L s t 1 := by
   obtain ⟨u,v,l,r⟩ := e.lanes
   have := width h
-  exact ⟨⟨ok,ctx,dir,e.heads,l.active,r.active,l.space,r.space,l.control,r.control,e.twins,e.more⟩,
+  exact ⟨⟨born,ok,ctx,dir,e.heads,l.active,r.active,l.space,r.space,l.control,r.control,e.twins,e.more⟩,
     le_rfl,by omega,l.pc,r.pc,l.ptr,r.ptr,.root,e.rest⟩
 
 theorem MatchCut.indexedReturn (cut : MatchCut x A c L s t j n k r)
@@ -64,11 +65,12 @@ theorem MatchCut.indexedReturn (cut : MatchCut x A c L s t j n k r)
   have room := Reserve.floor A (bump c j 1) L u 1
   have more : Stores.OwnerOffer.count u ≠ 0 := by rw [amount]; exact old.more
   have same : slots u = slots s := congrArg BitVec.toNat amount
-  have path := pair.bucket f launch init eq room keep src sup rest one two more (by
-    intro i o held' ok ctx tables exit update
+  have born := old.origins.indexed old.ctx.desc.left old.ctx.desc.root left cut.draw write
+  have path := pair.bucket f launch init eq room keep src sup rest born one two more (by
+    intro i o held' ok ctx tables origins exit update
     have rankEq := Reserve.rankSame update A (bump c j 1) L 1
     have smaller : rank A (bump c j 1) L i 1 < B := by omega
-    have next := ih smaller held' (.seek (exit.seek ok ctx tables))
+    have next := ih smaller held' (.seek (exit.seek ok ctx tables origins))
     rw [rankEq] at next
     exact next)
   exact path.weaken (by unfold R; omega) (by unfold R; omega)

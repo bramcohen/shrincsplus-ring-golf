@@ -53,7 +53,7 @@ theorem MatchCut.deepReturn (cut : MatchCut x A c L s t j n k r) (deep : 4 ≤ j
   obtain ⟨u,v,walk,ok,left,right,write,twins,desc⟩ :=
     w.ctx.desc.matchPair w.ok x.h l z deep cut.hi cut.draw cut.room w.twins
   have both : Both x A (bump c j 1) L u v := by
-    refine ⟨ok,⟨desc,w.ctx.data.move left.copy right.copy⟩,
+    refine ⟨w.origins.deep w.ctx.desc.left l cut.draw write,ok,⟨desc,w.ctx.data.move left.copy right.copy⟩,
       w.dir.deep w.ctx.desc w.space w.other deep left right,headUpdate w.heads left.update,
       left.active,right.active,left.space,right.space,left.control w.ctrl,right.control w.ctrl',
       twins,?_⟩

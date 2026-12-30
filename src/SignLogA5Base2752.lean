@@ -40,7 +40,7 @@ theorem startBoth (f : Front x d w target y z a b) :
     Both x (beginAt a) (fun _ => 0) (∅ : Finset (Slot (height x.p))) a b := by
   obtain ⟨l,r⟩ := f.vacant
   have cache := Cache.empty f.pair.first.ready.clear f.pair.second.ready.clear
-  refine ⟨⟨empty f.initial.frames cache,valuesEmpty _ _ _⟩,
+  refine ⟨Origins.empty,⟨empty f.initial.frames cache,valuesEmpty _ _ _⟩,
     ⟨descriptors f,f.menuData f.held f.pair.labels⟩,initialDirectory f.initial _,l.heads,
     l.root.ready.active,r.root.ready.active,l.spacing,r.spacing,
     startControl f.pair.first,startControl f.pair.second,
