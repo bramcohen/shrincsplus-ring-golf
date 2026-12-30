@@ -127,3 +127,34 @@ identity converts each summand to ordinaryPrice. Thus one grouped
 evaluation suffices for that entire family of ordinary states and
 an arbitrary continuation. This uses one symbolic inRange check,
 independent of the number of entries.
+
+## Connecting the full sweep
+
+Take the existing bundle operation with key the incoming bit and the
+state after replacing z,tz by zero. Use 4z+tz as the vector index,
+with 4(N+1) entries, at most 116 for a feasible load. Index zero
+has one meaningful tag and the next three entries get zero price.
+For a family vector V set w(z,t)=V(4z+t). Use the bit length of
+combined at (1,1), with at least one bit, as the digit width. This
+gives at most one evaluation at (1,1) and one at the selected radix
+per group. Extract using a shift and remainder. For any column test
+function, ordinary_columns gives the sum of the weighted original
+column evaluations. Splitting the vector dot into blocks of four
+gives exactly this sum with three zero terms. The vector length is
+a multiple of four, so the split follows by induction adding the
+last four positions. Use the existing bundle identity. Only valid
+states with tag below four and zero tag at zero size use a vector.
+Every other input passes through regularGood, and regularRest is
+unchanged on the whole batch. Each valid index decodes by quotient
+and remainder by four and gives the original state. This proves
+equality against every column test without any assumption on the
+batch or on collisions in the sorting key.
+
+Apply render_eq to this column equality, appending the same fresh
+columns on both sides, and retain the packed rank evaluator by its
+render identity. Induct on the number of forward steps with the
+ordinary price as next continuation. This preserves final mass
+against every continuation. The initial contribution is unchanged.
+In particular the grouped final calculation has the same numerical
+threshold as replayScore. These substitutions are symbolic. No
+sweep is reduced during kernel checking.
