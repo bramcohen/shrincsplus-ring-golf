@@ -263,3 +263,9 @@ with the replayed one independently of the assignment.
 ReaderMeasureSchedule2752.Book.grid_fill rewrites the actual gridDestP
 at the selected column into the filled destination on all queries.
 The schedule parameter now comes from sched on the layer and tree.
+
+ReaderMeasureGrid2752.Common constructs a full row indexed by one
+early draw, one suffix and column-dependent completion functions.
+hΔ, hk and destination now have no gate identification hypotheses.
+The Grid type is an index. A probability calculation need only
+integrate the selected column, not sample the product of all columns.
