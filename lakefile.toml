@@ -22642,4 +22642,5 @@ globs = [
   "SignLogHeapRootAllowance2752",
   "SignLogHeapTwinAllowance2752",
   "SignLogHeapBudget2752",
+  "SignLogIndexedFields2752",
 ]
