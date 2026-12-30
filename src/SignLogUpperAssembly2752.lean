@@ -41,7 +41,7 @@ def OwnerRows (sk : SecretKey) (m : Message) : Prop :=
       OwnerAt (header (p := p) (i := 0) (fun _ => one _ rfl)) one sk m sa a u)
 
 theorem machine_of_owner {sk : SecretKey} {m : Message}
-    (paths : LogCap.BootPaths sk m) (owner : OwnerRows sk m) :
+    (paths : TargetStages.LaunchSupply sk m) (owner : OwnerRows sk m) :
     MachineRows sk m := by
   intro D cover one u pair top sa a p pick
   refine ⟨owner D cover one u pair top sa a p pick,?_⟩
@@ -51,8 +51,17 @@ theorem machine_of_owner {sk : SecretKey} {m : Message}
 
 theorem rows_of_owner (paths : ∀ sk m, LogCap.BootPaths sk m) (owner : ∀ sk m, OwnerRows sk m) :
     ∀ sk m μ, LogCapTail.HasCappedRows sub visit S sk m μ :=
-  rows_of_machine fun sk m => machine_of_owner (paths sk m) (owner sk m)
+  rows_of_machine fun sk m => machine_of_owner (.of_paths (paths sk m)) (owner sk m)
 
+theorem rows_of_returned
+    (found : ∀ sk m (g : Hash) (p : Node × Node),
+      evalWithAnswerFn g (Top.root Top.scanFull sk) = some p →
+        ∃ tree, LogCap.BootProof.Returned sk m g p tree)
+    (owner : ∀ sk m, OwnerRows sk m) :
+    ∀ sk m μ, LogCapTail.HasCappedRows sub visit S sk m μ :=
+  rows_of_machine fun sk m => machine_of_owner (.of_returned (found sk m)) (owner sk m)
+
+#print axioms rows_of_returned
 #print axioms machine_of_owner
 #print axioms rows_of_owner
 end Alias29.U2752.InstalledRows

@@ -37,7 +37,7 @@ variable {sk : SecretKey} {m : Message} {sa : Salt} {a : BitVec 256}
     {pair : Node × Node} {D : Finset Query} {i : Fin 4} {u : D → Ans}
 open LogRows.Orders.UpperModel (index model)
 
-theorem upper_layer (paths : LogCap.BootPaths sk m)
+theorem upper_layer (paths : LaunchSupply sk m)
     (top : evalWithAnswerFn (extend D ∅ u) (Top.root Top.scanFull sk) = some pair)
     (one : ∀ q : Query, q.1 = 0 → q ∈ D) (l : Layer)
     (hdr : Header D (index (layerNumber l)) p (digit p (index (layerNumber l)))
@@ -47,7 +47,7 @@ theorem upper_layer (paths : LogCap.BootPaths sk m)
   let k := layerNumber l
   let ref := extend D ∅ u
   let startState := evalWithAnswerFn ref (launch sk m)
-  obtain ⟨tree,ready⟩ := launch_ready paths (pair_good top)
+  obtain ⟨tree,ready⟩ := paths ref pair top
   rw [row_index] at reach
   have small := previous_bound (l := l) ready reach
   obtain ⟨c,word⟩ := fixed_carry startState p l (rowTarget sk m sa a ref p l) small
@@ -67,7 +67,7 @@ theorem upper_layer (paths : LogCap.BootPaths sk m)
   exact ready_of_order paths top (row_index l) (launch_eq sk m u v) carry word I
     (source (rowHash p l g) (raw_agree (l := l) pos u v)) (T.rootOf z) lists
 
-theorem upper_execution (paths : LogCap.BootPaths sk m)
+theorem upper_execution (paths : LaunchSupply sk m)
     (top : evalWithAnswerFn (extend D ∅ u) (Top.root Top.scanFull sk) = some pair)
     (one : ∀ q : Query, q.1 = 0 → q ∈ D) (k : Fin 3)
     (hdr : Header D (index k) p (digit p (index k)) (upperDigits p (index k)))

@@ -1,4 +1,4 @@
-import SignLogUpperLaunch2752
+import SignLogUpperStartup2752
 
 /-! See SignLogUpperCarry2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Carry
@@ -36,7 +36,7 @@ open InstalledRows (raw HTReady UpperAt upper_read)
 variable {sk : SecretKey} {m : Message} {sa : Salt} {a : BitVec 256}
     {pair : Node × Node} {D : Finset Query} {i : Fin 4} {u : D → Ans}
 
-theorem ready_of_order (paths : LogCap.BootPaths sk m)
+theorem ready_of_order (paths : LaunchSupply sk m)
     (top : evalWithAnswerFn h (Top.root Top.scanFull sk) = some pair)
     (eq : i = rowIndex l) (same : evalWithAnswerFn g (launch sk m) =
       evalWithAnswerFn h (launch sk m)) (c : Fin (newCT i.val))
@@ -53,7 +53,8 @@ theorem ready_of_order (paths : LogCap.BootPaths sk m)
   obtain ⟨M,cat,order⟩ := lists
   refine ⟨l,rfl,?_⟩
   rw [same]
-  apply row_prepared (p := p) paths (pair_good top)
+  obtain ⟨tree,ready⟩ := paths h pair top
+  apply row_prepared_of_ready (p := p) ready
   intro t entry
   have req : Req (evalWithAnswerFn h (launch sk m)) (basePlace p l) l t := entry.1
   apply request_order (p := p) req (word t entry) (fits_credit r l)

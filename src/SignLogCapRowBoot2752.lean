@@ -54,14 +54,14 @@ def RowEntry (p : Place) (l : Layer) (v : MachineState) (target : ℕ) (t : Mach
   Request extra d d p (2^25-1) 25 l t ∧ allCounts (Bitmap.mem t) ∧
     (if l = .ht2 then HT3.Output p.2.2.2.val d t else t.getMem 0x18f0 = BitVec.ofNat 64 target)
 
-theorem row_prepared {c : Fin (newCT (parent l).idx)} {f : ι → Ans} {xs : List ι}
-    (paths : LogCap.BootPaths sk m) (good : evalWithAnswerFn g (markedLost sk mark) = false)
+theorem row_prepared_of_ready {tree : MachineState} {c : Fin (newCT (parent l).idx)} {f : ι → Ans} {xs : List ι}
+    (ready : LogCap.Ready (initialState sub .sign (sk,m)) tree g mark 0 0
+      (evalWithAnswerFn g (launch sk m)))
     (target : ℕ)
     (order : ∀ t, RowEntry (basePlace p l) l (evalWithAnswerFn g (launch sk m)) target t →
       OrderedAfter h (basePlace p l) l c f xs t) :
     Offers.Prepared h (basePlace p l) l c f xs
       (start (evalWithAnswerFn g (launch sk m)) (basePlace p l) target l) := by
-  obtain ⟨tree,ready⟩ := launch_ready paths good
   have zero : (basePlace p l).1.val = 0 := by cases l <;> rfl
   by_cases top : l = .ht2
   · subst l
@@ -70,6 +70,17 @@ theorem row_prepared {c : Fin (newCT (parent l).idx)} {f : ι → Ans} {xs : Lis
   · apply Offers.Reentry.prepared (sk,m) ready top zero target
     exact fun t req tab out => order t ⟨req,tab,by rw [if_neg top]; exact out⟩
 
+theorem row_prepared {c : Fin (newCT (parent l).idx)} {f : ι → Ans} {xs : List ι}
+    (paths : LogCap.BootPaths sk m) (good : evalWithAnswerFn g (markedLost sk mark) = false)
+    (target : ℕ)
+    (order : ∀ t, RowEntry (basePlace p l) l (evalWithAnswerFn g (launch sk m)) target t →
+      OrderedAfter h (basePlace p l) l c f xs t) :
+    Offers.Prepared h (basePlace p l) l c f xs
+      (start (evalWithAnswerFn g (launch sk m)) (basePlace p l) target l) := by
+  obtain ⟨tree,ready⟩ := launch_ready paths good
+  exact row_prepared_of_ready ready target order
+
+#print axioms row_prepared_of_ready
 #print axioms launch_ready
 #print axioms row_prepared
 end
