@@ -128,17 +128,19 @@ structure Linked (g : Args) (l r : Word) (s t : MachineState) : Prop where
   frame : ∀ z, MenuMiss.Safe g.owner.toNat z → z ≠ g.dest+16 → t.getMem z = s.getMem z
   walk : WalkRegs s t
   copy : KeptCopy s t
+  sel : ptr g s 0 = l ∧ ptr g s 1 = r
 
 private theorem link (valid : Valid g) (a : Advanced g 0 s u) (b : Advanced g 1 u v)
     {l r : Word} (x : ptr g s 0 = l) (y : ptr g u 1 = r) : Linked g l r s v := by
   have f := a.copy valid (by decide)
   have e := b.copy valid (by decide)
+  have high : Menu.High s u := fun z hz => f.inputs z (by omega)
   exact ⟨b.pc.trans rfl,b.side.toReady,(b.saved valid (by decide)).trans (a.saved valid (by decide)),
     by rw [b.preserve valid,a.word valid (by decide),x],by rw [b.word valid (by decide),y],
     fun z hz ne => (b.other valid (by decide) z (.inl hz) ne).trans
       (a.other valid (by decide) z (.inl hz) ne),b.walk.trans a.walk,
-    fun z hz => (e.inputs z hz).trans (f.inputs z hz),
-    fun z lo hi => (e.labels z lo hi).trans (f.labels z lo hi)⟩
+    ⟨fun z hz => (e.inputs z hz).trans (f.inputs z hz),
+    fun z lo hi => (e.labels z lo hi).trans (f.labels z lo hi)⟩,x,((commonHalf high valid (i := 1) (by decide)).2.symm.trans y)⟩
 
 theorem both (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
     (data : MenuData h s t) (cache : Paired L s t) (size : Menu.Bounds g s)
@@ -146,7 +148,7 @@ theorem both (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
     (pc : s.pc = 0x6e00) (pc' : t.pc = 0x6e00) (l : Side g 0 s) (r : Side g 0 t) :
     ∃ u v n M, good q ownerStop (.leaf p) s u n ∧ good q ownerStop (.leaf p) t v n ∧
       Paired M u v ∧ L ⊆ M ∧ n + credit M ≤ 176 + credit L ∧
-      ∃ x ∈ M, ∃ y ∈ M, Cached.Half (addrOf x) ∧ Cached.Half (addrOf y) ∧
+      ∃ x ∈ M, ∃ y ∈ M, 20 ≤ x.2.val ∧ 20 ≤ y.2.val ∧ Cached.Half (addrOf x) ∧ Cached.Half (addrOf y) ∧
         Linked g (addrOf x) (addrOf y) s u ∧ Linked g (addrOf x) (addrOf y) t v := by
   obtain ⟨a,b,n,N,one,two,mid,sub,cost,f,e,k,live,x,x'⟩ :=
     turn q valid owner data cache size la lb 0 pc pc' l r
@@ -156,7 +158,7 @@ theorem both (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
     turn q valid owner (data.move first second) mid (bounds first valid size)
       (la.move first.inputs) (lb.move second.inputs) 1 (f.pc.trans rfl) (e.pc.trans rfl) f.side e.side
   exact ⟨u,v,n+m,M,goodTrans _ _ _ _ _ _ _ _ one three,goodTrans _ _ _ _ _ _ _ _ two four,
-    last,fun _ hz => sub' (sub hz),by omega,_,sub' live,_,live',x ▸ valid.half (i := 0) (by decide) s,
+    last,fun _ hz => sub' (sub hz),by omega,_,sub' live,_,live',by change 20 ≤ 20+25*(0 : Fin 2).val+k.val; omega,by change 20 ≤ 20+25*(1 : Fin 2).val+j.val; omega,x ▸ valid.half (i := 0) (by decide) s,
     y ▸ valid.half (i := 1) (by decide) a,link valid f d x y,link valid e c x' y'⟩
 
 #print axioms quiet
