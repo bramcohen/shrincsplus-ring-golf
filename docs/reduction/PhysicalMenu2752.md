@@ -1,0 +1,240 @@
+# Active menu replay for the capped signer
+
+**Paper verdict.** The symbolic replay in [PhysicalMenu §§3–4](Uniform2754WorkerThreePhysicalMenu.md)
+passes for the isolated zero-base owner of `SignerLog.sub`, with activity as
+in [ReaderMeasureProof §2](ReaderMeasureProof2752.md). The reader prefix
+claim holds through the choice of a hidden test, excluding its outcome.
+Neither claim gives equality of physical traces. For example, change a
+selected quarter zero from 0 to 1 with neither value excluded. Its live
+slot now starts with a different triple. The half that selected it must
+have read it, so even the half's degree-seven packet differs. With capture
+digit zero its saved quarter mark differs as well. Freezing the oracle at
+the new address would impose an extra condition on a previously free word.
+
+This checks the local replay and counting argument. It uses the isolated
+owner entry layout, valid table and disjoint frames, the packet encodings,
+and the service grant rules. It does not construct a machine launch from
+an arbitrary player history or identify the old sign image with the capped one.
+
+## Fixing a record
+
+Fix the place, incoming carry, launch parameters and a successful first
+return from cleared flags. Use both passes through that return, including
+discarded work. Require distinct projected outputs among **completed keys**
+at each fixed row, site and degree. A hit adds no key. No test refers to
+unused entries of the abstract tree. In particular one cannot assume
+unconditional tip uniqueness for [OwnerModel](https://github.com/bramcohen/shrincsplus-ring-golf/blob/751637558/src/SignLogOwnerModel2752.lean).
+Constant zero answers already identify the first two tip inputs.
+
+For owner z and sides a,b in {0,1}, the quarter at site 4z+2a+b
+uses local slot 5(2a+b)+v, the half at 2z+a uses 20+25a+h.
+Quarter indices are below 5. The half and tip caps for 16, 32, 64
+owners are respectively (25,616), (17,274), (15,211). For i=w²+j
+with w the integer square root, P(i) is (w,j) for j<w and (j−w,w)
+otherwise. Its inverse at (l,r) is l²+r for l>r and r²+r+l
+otherwise. The maximum component is w, giving the caps by applying
+this twice to the last tip index. See [Lower inputs §3](Uniform2754WorkerThreeLowerInputs.md).
+
+Follow the saved winning links, descending to the two children of
+each join. Their disjoint subtrees cover every owner once. Each tip i
+points to P(i), each such half h to P(h). These targets are live since
+a parent is completed only after both children, and links persist.
+Thus every site has one selected examined index even if several parents
+share it. Erase its degrees 0 through 7 for quarters and 1 through 7
+for halves. Keep all half zeros. This gives 46 variables per owner.
+
+Keep the chronology by symbolic key and degree, control and heap data,
+links, remaining projections and a single full word per distinct root,
+join or draw packet. Erase menu addresses, raw menu words, scratch and
+capture data. Call this record t. For each variable j, E(j) contains
+the other examined labels at its site and degree, hence at most 4 or
+24 values. None is erased. The allowed box is the product of their
+complements in A = Fin (131 · 2^121).
+
+## Reconstructing the physical cells
+
+Insert any tuple x in the box, obtaining labels L. Prescribe the
+projection of each chain reply to be L at its symbolic key. Compute
+addresses anew in the following order.
+
+* Quarter seven takes the nonce and the zero pair.
+* Each lower degree takes the preceding higher label of that index.
+* Half seven takes the ordered quarter zeros at P(h), including every
+  use of a selected quarter by an unselected half.
+* Descend the half by the same unary rule.
+
+Keep the distinct full words in t. At fixed x the prescriptions are
+consistent and have constant cardinality. Indeed the decoded ring header
+separates site, row, degree and call form by `Ring.unique`. Nonces
+separate quarter tops. Distinct indices at a unary step have distinct
+preceding labels by the box and activity. Distinct half indices have
+different P pairs, hence a different quarter label on some side.
+The root, join and draw formats are separate from these menu packets.
+Equality between an old and a new address across *different* x needs
+no separation. Only the prescriptions at the current x apply.
+
+## Replay induction
+
+For a table H the following equivalence is the cylinder lemma. The
+left side includes existence of the successful return.
+
+    active(H) ∧ record(H) = t ∧ variables(H) = x
+      ↔ every reconstructed cell has its prescribed projection or full word in H.
+
+Reading the calls in order proves necessity. For sufficiency induct on
+the finite sequence of control transitions of the witness, expanding
+a chain transition by descending degree. Use the following relation at
+each boundary.
+
+1. The control location, pending sides, return frames, counts, carry,
+   row starts and live heap entries agree, including flags, links and
+   order. For a partially written record compare only initialized fields.
+2. The hot set is exactly the completed keys on both sides. At each hot
+   slot its first triple equals **its own** degree-zero label. Its second
+   triple is its own captured label. The nonce or child addresses are
+   the prescribed ones. A pending fill carries the already written links
+   and its current degree's own triple. Cold payloads are unrestricted.
+3. Pending heap operations have the same child indices and cursors.
+   Hash inputs in transit are compared by the reconstruction above.
+   Scratch overwritten before use needs no relation.
+
+Start with empty rows and cold flags. In terms of [R9aMenu](https://github.com/bramcohen/shrincsplus-ring-golf/blob/87cc02489/docs/reduction/R9aMenu2752.md)
+retain the two layouts and `Live.Rows` of `Live.Book`. Replace
+`Cache.Payload.root` for quarters by the two individual equations in
+(2). Strengthen `Meta` to the actual P targets. The existential live
+targets alone do not identify a selected nonce. The original paired
+fill lemma requires equal roots, so cannot be invoked for a changed
+quarter zero.
+
+* The row end and side determine i and h. Write the half pointer at
+  +16+4a of the tip before checking +56 of the slot. A hot half skips
+  its children. On a cold half write each quarter pointer at +48+4b
+  before testing that quarter. The same keys imply the same branches.
+  A hot quarter supplies its own endpoint without another call.
+* A cold quarter starts from the prescribed nonce packet. The answer
+  projects to L at seven. At a positive degree the next request uses
+  just that projection with the next header, proving the descending
+  step. The digit comparison saves a triple without changing the next
+  input. At zero the endpoint, mark, nonce and final flag 131 establish
+  (2). The 64-byte stride separates other slots. The two pointers now
+  give exactly the reconstructed half input. The same descending proof
+  fills the half, preserving its two links. Both half endpoints agree
+  across runs because their zeros were retained.
+* The tip root therefore has identical operands. Its full answer gives
+  identical row data and comparisons. Appending writes the same links
+  and increments the same end. At a join, equal ordered children give
+  equal bucket tests, tie decisions and cursor advances. If another
+  child is demanded the saved continuation is identical. Otherwise the
+  join packet and answer agree. Heap swaps copy links with their entries,
+  preserving ancestry. The offer uses the same root and draw word, so
+  acceptance, cap checks, carry updates and the next pass agree. A resume
+  restores the same pending indices and consults the current hot set.
+  This argument uses no freshness of a repeated draw or join.
+* No branch reads a captured mark to choose a parent. Hence no earlier
+  return is possible, and the same successful return recovers the same
+  winning links. Inspecting precisely the completed keys proves activity
+  by the box. Reading along the winning links recovers x.
+
+## Exact weight
+
+Write N for the number of cells in the normalized block, W for the
+answer alphabet size, k for the number of examined chain positions
+and f for the number of distinct fixed full words. Let b(a) count
+words projecting to a and ν(a)=b(a)/W. Restriction to the prescribed
+cells and their complement is a bijection, separately for each x.
+The cylinder therefore contains
+
+    W^(N−k−f) · ∏_{fixed chain positions i} b(L_i) · ∏_j b(x_j)
+
+tables. The complement can move but its size cannot. In particular
+there is no factor for an unexamined nonce, even one that would repeat
+a label. Deterministic recovery of t and x makes the cylinders disjoint.
+When conditioning on physical statuses use the same incoming carry.
+The preceding blocks are unchanged and the outgoing carry agrees by
+replay, so all subsequent status tests with their blocks fixed agree
+by induction. This also covers a place whose use is disabled above it.
+
+For service sampling, realize each selected lift by an independent
+table with one uniform member of each projection fibre. Reading it at
+x_j has the required conditional law, since summing all unused entries
+gives one. Use a separate independent background word at every address,
+reading it on the complement. Likewise sum out unused background words.
+Thus one may freeze the **whole** lift tables and background in the
+expanded space. Freezing a single realized lift would determine x_j.
+For a fixed j and all other coordinates fixed the relative weight is
+exactly ν(a) on a outside E(j).
+
+## Prefix induction and Lean target
+
+Work on the source service of [ReaderMeasureProof §5](ReaderMeasureProof2752.md),
+after marginalizing the destination choices. At a fixed step i use the
+uncached ask and decode conditions of [HitMid](../../src/ReaderGrid2752.lean).
+Define a partial probe returning the selected variable and operand
+before testing equality. For unary require a hidden selected input.
+For half take the first hidden side whose operand is outside its E,
+left before right. Return none otherwise. A probe with an operand
+outside the encoding image can never hit and can be discarded.
+
+Take a witness selecting j. Vary j alone in its allowed set. Induct up
+to i on the visible history and continuation, including the release
+state. In the witness j is hidden at every earlier boundary by monotone
+grants. At equal histories the next instruction is the same.
+
+1. A repeated ask reads the same cache. A sign uses the same message,
+   service choices, selected links and grant positions. Every exposed
+   label belongs to the resulting closure, which still omits j. Thus
+   the exposed fields agree, and the same grants give the same closure.
+2. For an uncached packet the header classification is fixed. In the
+   middle family enumerate completed keys once in completion order.
+   An input referencing j skips its **candidate**, even at an earlier
+   accidental equality. Every unskipped input is unchanged. The first
+   unskipped match is consequently the same, or both scans fall through
+   to the same tape. Do not decide fallback by testing membership in the
+   moving physical prescription set.
+3. A changed *output* would have to be the selected lift at j. For
+   quarter seven a serving quarter pair requires both deep children.
+   For half seven the selected pair requires both selected quarter zeros.
+   For lower degrees the selected unary requires the next higher label.
+   In each case closure would already expose j, a contradiction. Other
+   families use fixed data. Hence the reply and next state agree.
+
+At i the live query, cache status and decoded ring agree. Eligibility
+uses only the common hidden predicate, operands and fixed exclusions.
+In particular a left eligible miss does not authorize a right test.
+This proves the following proposed local conclusion with `readAt` the
+partial probe just defined, using decoded labels. It is deliberately
+partial so that a step with no eligible operand incurs no artificial hit.
+
+```lean
+open Uniform2754.Menu Uniform2754.Menu.Transport in
+def StableAt {D : Type} [Fintype D] [DecidableEq D]
+    (E : D → Finset Label) (readAt : (D → Label) → Option (D × Label)) : Prop :=
+  ∀ x ∈ box E, ∀ j a, readAt x = some (j, a) →
+    ∀ y ∈ box E, (∀ k, k ≠ j → x k = y k) → readAt y = some (j, a)
+```
+
+This is the choice equality of [Probe.Blind](../../src/Uniform2754TransportBottomDriverProbe.lean)
+on actual tests. The unary branch of `Account.selected` alone omits
+the hidden check. Keep that check from `MData.Hit`. For the four
+arguments of [Seed.middle](../../src/Uniform2752CoupledMiddle.lean),
+`VarSel` follows by tagging a source variable exactly at its selected
+index, `FixedIn` because every other half operand is an examined quarter
+zero, `ValOut` by the box and `UniqueM` by packet separation and the
+one-candidate-per-key rule.
+
+For each j partition by everything except x_j. By StableAt, if one
+point tests j, the entire fibre tests j with the same guess. Its hit
+mass divided by its test mass is at most m/(1−24m), since the numerator
+before normalization is at most m and the allowed mass is at least
+1−24m. Empty or zero-weight fibres satisfy the undivided inequality.
+Sum for j and i. The tests at one step are disjoint and imply a charged
+middle step, giving the `eM` input of
+[gridBounds_of_gates_pop](../../src/ReaderPopulation2752.lean):
+
+```lean
+(∑ ω, ∑ a, ∑ s, M ω a s) ≤ readerGamma * ∑ ω, ∑ a, ∑ s, Z ω a s
+```
+
+Here the sums use the source marginal identification of the grid.
+The uniform-product lemma `fibre_hits` alone cannot justify that
+identification or replace the weighted fibre calculation.
