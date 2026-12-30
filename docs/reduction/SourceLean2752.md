@@ -583,3 +583,31 @@ These identities need no correctness assumption on the raw table.
 [SourceRearMasks2752](../../src/SourceRearMasks2752.lean) aggregates rear weights over pulse counts and nonempty coarse masks.
 
 [SourceJointCost2752](../../src/SourceJointCost2752.lean) connects the grouped evaluation to the retained cap via retain_joint, conditional on JointChecks and WalkChecks.
+
+### One integer digit for all thermal shifts and fee indices
+
+For fixed s set A=j+b−c, B=K−j−s+l, C=q−K−b−p−l and
+D=q+A+B+C. Define S(n,f)=∑_{i=0}^n f(i) X^i and
+H(n,w)=S(n,i↦choose(n,i) w^i 8^(n−i)).
+Let U(y) be the integer feeGrid in cellNat at this s,y. Form over ℕ
+
+    P = S(q,U) H(A,8) H(B,4) H(C,1) S(D,i↦priceTick(c,D−i)).
+
+Take coefficient D. For any n≤d, coefficient d in S(n,f)Q
+is the sum of f(i) times coefficient d−i in Q by monomial
+multiplication. Peel the first four factors from the left.
+At every step the remaining degree covers the next range by
+construction, even if the input is outside the installed shape.
+The last coefficient reads priceTick(c,y+u+v+w). Combine the
+three exponents n−i on 8 by range membership. This gives exactly
+∑_y U(y) contracted(c,y,A,B,C). The extra room in D avoids
+assuming a vanishing lemma for fee entries with y>s+p.
+
+Evaluate H(n,w) at r by (w*r+8)^n using the binomial theorem.
+Take radix R=P(1)+1. Every coefficient is below R by nonnegativity,
+so RimArithmetic.packed_digit recovers the desired value from
+(P(R) / R^D) % R. This handles arbitrary raw inputs without
+a fixed-width fit assumption. The outside factors in cellNat
+are independent of y and multiply this digit. Evaluation uses
+two linear scans per radix and three powers in place of
+(q+1)(A+1)(B+1)(C+1) inner products per s.
