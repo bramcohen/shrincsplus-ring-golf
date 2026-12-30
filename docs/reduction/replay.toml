@@ -1,6 +1,10 @@
 # Each table names one Python script without .py. See README.md for replay modes.
 # Compare with the cited publication before changing an expected line.
 
+[RetainRearBridge2752]
+note = "RetainRearBridge2752.md"
+lines = ["60 height/radius entries, 1020 padding checks, 1656 invoices"]
+
 [three_grid_aging]
 note = "ThreeGridAging.md"
 needs = ["GMP"]
