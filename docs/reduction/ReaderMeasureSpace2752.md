@@ -210,3 +210,7 @@ block is zero. With identical upper blocks and all upper zero tests
 false, replacing that word by one changes leaf membership. The actual
 isolated trace proof must identify the locally permitted replacements
 or supply the exit-one equivalence.
+
+ReaderMeasureCylinder2752.Step.preserve requires the cylinder link
+only at the actual enabled tag. It compares both the all-witness
+decision and the carried record for the child.
