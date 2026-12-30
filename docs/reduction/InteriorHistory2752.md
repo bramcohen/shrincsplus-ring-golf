@@ -660,3 +660,7 @@ total exit and stay weights.
 [HistoryToken](../../src/Uniform2752InteriorHistoryToken.lean)
 specializes the distribution to entering tokens, forced arrivals
 and independent extra dates over a supported set.
+
+[HistoryTailCell](../../src/Uniform2752InteriorHistoryTailCell.lean)
+extracts divisibility from tailExact, proves the compressed ratio
+and locates each admitted nonzero coefficient in tailCell.

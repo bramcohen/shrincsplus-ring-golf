@@ -7500,6 +7500,7 @@ globs = [
   "Uniform2752InteriorHistoryStrings",
   "Uniform2752InteriorHistorySweep",
   "Uniform2752InteriorHistoryTail",
+  "Uniform2752InteriorHistoryTailCell",
   "Uniform2752InteriorHistoryTape",
   "Uniform2752InteriorHistoryToken",
   "Uniform2752InteriorHistoryTrace",
