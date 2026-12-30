@@ -2109,3 +2109,6 @@ length, an upper bound for the noncallback cost b.
 
 This obtains one carry from the successful end even when no range
 bound on a speculative input target has been supplied.
+
+ReaderInstalledOrderTrace2752 transcribes the three order trace steps
+and both prefix extension lemmas. Verification pending.
