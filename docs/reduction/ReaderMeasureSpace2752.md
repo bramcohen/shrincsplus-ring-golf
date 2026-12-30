@@ -1,0 +1,84 @@
+# A common finite measure for the capped signer
+
+Base 97915e250. Use SignerLog.sub throughout. None of the counting
+arguments changes the code image. The key distribution is the one in
+Uniform2752ReaderTagLaw, independent of which machine is later run.
+
+## R4.rep
+
+Uniform2752ReaderTagBlock.Block.matching already proves the induction
+through decorated adaptive blocks. Uniform2752ReaderTagRoot.Root.mass
+sums the private coins. Uniform2752ReaderTagLaw.mass identifies the
+result with atom D k. Uniform2752ReaderTagSupport.Leaves.hu and full
+supply exactly the positive usable support. The remaining step to
+Represents is the **point probability of the actual key sampler**.
+Marginal.projection is an equality of programs. A sampler with an
+extra unused fair draw has the same probabilities and can have a
+different query tree. We therefore prove Represents directly, without
+requiring equality of programs for a reordered physical draw.
+
+For a finite type A, classifier f : A → B and a : A let L be the
+cardinality of the image and n the size of the fibre through a. In
+Counter92.redraw_mean take the continuation pure and the reward the
+indicator of a. At a layout u the filtered sum is one if f a = u
+and zero otherwise. In the outer sum only f a survives. Thus the
+probability is the nonnegative real cast of (1/n)/L. Both divisors
+are positive, witnessed by a. Apply to unpackCoefficients.
+For two independent samplers the probability of the pair (x,y) is
+the product of the point masses by two singleton sums in the bind
+expansion. Apply to original and avgKeys. The secret sampler has
+mass 1/card SecretKey and tableDraw mass 1/card (D → Ans), by
+probOutput_uniformSample using the tableSampler instance. Multiplying
+gives precisely Root.point, hence atom by point_eq. Rewrite mass
+and apply this identity for every source key. This works for every
+choice of the positive coin draw and every decorated block tree.
+
+## CM and FF on the same space
+
+ReaderGridTransfer §6 specifies unnormalized fibres.
+Uniform2752ReaderPhysicalFill and CoupledExchange supply the placement
+and exchange operations. ReaderPMMarginal.all_blocks on the PM branch
+takes a sum over independent assignments and tapes already in block
+form. It does not derive the joint mass with the exterior. The missing
+count is a change of grouping on one finite dependent sum.
+
+Use a fine index i containing the exterior before suffix draw, secret
+column j and all completion data outside the free set. More precisely
+draw the non-suffix exterior a with mass p(a), then j uniformly, then
+an auxiliary index l from a normalized kernel k(a,j). Put i=(a,j,l).
+Let N(i) be the free cells on this index. Include only one copy of
+each shared cell. Append an assignment w : N(i) → Ans and a suffix
+d : Fin n → Ans, uniformly and independently. This gives leaf weight
+
+    p(a) / card J * k(a,j,l) / (card (N(i) → Ans) * card (Fin n → Ans)).
+
+Allow empty N and zero suffix length. No division by a class mass
+occurs. In particular an unusable index may have empty free set.
+Use the actual pre-tape schedule as a function at i. It cannot
+depend on d or w. The physical table is fillFree O w. The exchange
+identity follows from exchange_fill with that schedule.
+
+For CM project to e=(a,d) and j. Sum first over w, leaving only
+the suffix divisor. Sum l by kernel normalization. This gives
+(p(a)/card (Fin n → Ans))/card J. Common data are evaluated on e
+and the gate key on j. Usability requires that the source failure
+mask descend to e. This is the record comparison in ReaderPhysicalLaw
+§2, not a consequence of normalization.
+
+For FF first fix i. Every pair w,d occurs exactly once, with weight
+equal to the total at i divided by the displayed two cardinalities.
+For a coarser class group the i with a given schedule, complement
+and free set. Transport w along equality of free sets. The same
+divisor factors out of this sum, giving the required unnormalized
+mass even for an empty class. With Ans = BitVec 256 the product of
+cardinalities is (2^256)^(card N+n). No exterior is fixed in this
+second calculation. In particular fixing the suffix here would make
+the requested conclusion false already for a single fair bit.
+
+The remaining interface between these counts and R4 is a
+weight-preserving reindexing to the decorated source tree, or its
+weaker statement after summing over auxiliary copies. Recording it
+explicitly prevents using unrelated equal-mass spaces for the tests.
+The local construction must also show that unexamined assignments
+are genuinely free and that service data descend to the designated
+exterior.
