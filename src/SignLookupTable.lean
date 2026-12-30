@@ -11,15 +11,15 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 1400000
 
 /-- The low key and message writes leave the entire payload intact. -/
-theorem initial_data (input : ShrincsGolf.Input images2752.sizes .sign) :
-    At (initialState images2752 .sign input) 0xff6000 image.data := by
+theorem initial_data (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    At (initialState legacy2752 .sign input) 0xff6000 image.data := by
   obtain ⟨sk, msg⟩ := input
   have hb : 0xff6000 + image.data.length + 8 < 2^64 := by rw [data_length]; decide
   have hc : 0xff6000 + image.data.length < 2^64 := by omega
   have h := At.loaded initialMachine 0xff6000 image.data (by decide) hb
   have hs := h.writeLow hc 0 32 sk (by decide)
   have hm := hs.writeLow hc 48 32 msg (by decide)
-  have db : dataBase (images2752.image .sign) = 0xff6000 := base_eq
+  have db : dataBase (legacy2752.image .sign) = 0xff6000 := base_eq
   unfold initialState
   simp only [db]
   exact hm
@@ -78,8 +78,8 @@ theorem lut_prefix : image.data.take 21060 = lut := by
   · decide +kernel
 
 /-- The lookup premise of `TargetReady` holds for every loaded signing input. -/
-theorem initial_table (input : ShrincsGolf.Input images2752.sizes .sign) :
-    Alias29.Images.Hot.Table (initialState images2752 .sign input) := by
+theorem initial_table (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    Alias29.Images.Hot.Table (initialState legacy2752 .sign input) := by
   apply Alias29.Images.Hot.table_load
   have h := initial_data input
   rw [← List.take_append_drop 21060 image.data, lut_prefix] at h
@@ -87,9 +87,9 @@ theorem initial_table (input : ShrincsGolf.Input images2752.sizes .sign) :
 
 /-- Transfer the table to a later state by preserving only its containing
 doublewords. The last word occupies the lower half of its doubleword. -/
-theorem initial_table_of_frame (input : ShrincsGolf.Input images2752.sizes .sign)
+theorem initial_table_of_frame (input : ShrincsGolf.Input legacy2752.sizes .sign)
     {s : MachineState} (keep : ∀ a : Word, 0xff6000 ≤ a.toNat → a.toNat < 0xff6000 + 21060 →
-      a.toNat % 8 = 0 → s.getMem a = (initialState images2752 .sign input).getMem a) :
+      a.toNat % 8 = 0 → s.getMem a = (initialState legacy2752 .sign input).getMem a) :
     Alias29.Images.Hot.Table s := by
   intro i hi
   refine Eq.trans ?_ (initial_table input i hi)

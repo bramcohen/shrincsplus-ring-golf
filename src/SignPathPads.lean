@@ -81,8 +81,8 @@ theorem retained_pads (w : Walk p t) (frames : w.Frames) : SamePads w.topIn t :=
     same_of_frame (frames.lower .ht2) i,frames.after3 i,same_of_frame frames.top i]
 
 theorem triples_from_initial (w : Walk p t) (bound : w.Bounded) (frames : w.Frames)
-    (input : ShrincsGolf.Input images2752.sizes .sign)
-    (before : SamePads (initialState images2752 .sign input) w.topIn) :
+    (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (before : SamePads (initialState legacy2752 .sign input) w.topIn) :
     ∃ path : (i : Fin 36) → Fin (2^104 * Verifier.pathRadix (Wire.pathMod (profile p) i)),
       ∀ i, (t.getMem (addr i + 16) ++ (t.getMem (addr i + 8) ++ t.getMem (addr i))).toNat =
           (path i).val ∧
