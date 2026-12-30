@@ -4550,6 +4550,8 @@ globs = [
   "SignLogCapInsertionArrival2752",
   "SignLogCapInstalled2752",
   "SignLogCapIssueUnique2752",
+  "SignLogCapIssuePeel2752",
+  "SignLogCapIssueTyped2752",
   "SignLogCapJunction2752",
   "SignLogCapLand2752",
   "SignLogCapLimit2752",
