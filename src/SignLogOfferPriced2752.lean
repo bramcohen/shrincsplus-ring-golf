@@ -29,7 +29,7 @@ def bonus (l : Layer) (h : Hash) (s : MachineState) : Nat :=
 
 theorem free {k : Nat} (path : Prefix image h (stop l) s t k)
     (tr : TracePrefix h (stop l) s t k []) (le : k ≤ 5) :
-    FixedSegment image h (fun w => w = t) s 0 (206 + bonus l h s) := by
+    FixedSegment image h (fun w => w = t) s 0 (198 + bonus l h s) := by
   obtain ⟨c,run⟩ := recover path tr
   have := max_cycles run
   exact (FixedSegment.steps run (FixedSegment.next (post := fun w => w = t) rfl)).weaken
@@ -37,7 +37,7 @@ theorem free {k : Nat} (path : Prefix image h (stop l) s t k)
 
 theorem priced (h : Hash) (env : Environment l s) (start : Stop p l s) :
     ∃ t k, Prefix image h (stop l) s t k ∧ TracePrefix h (stop l) s t k (offerCalls l s) ∧
-      FixedSegment image h (fun w => w = t) s (offerCalls l s).length (206 + bonus l h s) ∧
+      FixedSegment image h (fun w => w = t) s (offerCalls l s).length (198 + bonus l h s) ∧
       k ≤ 12244 ∧ (End p l s t ∨ (Again h l s t ∧ slots t + 1 = slots s)) := by
   rcases start.pc with short|pc
   · obtain ⟨t,r,c,back,zero,sp,mem⟩ := miss h short start.ctrl env.link
@@ -68,5 +68,8 @@ theorem priced (h : Hash) (env : Environment l s) (start : Stop p l s) :
   next bad =>
     have := missCost bad
     omega
+
+#print axioms free
+#print axioms priced
 
 end Alias29.U2752.SignerLog.Scan.Offers
