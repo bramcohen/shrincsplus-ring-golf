@@ -9842,6 +9842,7 @@ globs = [
   "Uniform2752NonceMenuView",
   "Uniform2752NonceNoIssue",
   "Uniform2752NonceObservation",
+  "Uniform2752NonceOrdered",
   "Uniform2752NonceOrdinal",
   "Uniform2752NonceOverwrite",
   "Uniform2752NoncePacketPlace",
