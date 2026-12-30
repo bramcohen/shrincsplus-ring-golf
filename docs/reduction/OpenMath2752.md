@@ -1,5 +1,18 @@
 # Open and unrefereed mathematics for `Security` at 2,752 (`be24b005c9`)
 
+## Updates on 30 December 2026, 16:40Z (read before the 29 December ranking)
+
+Everything below is written (paper, Lean source or both) and **not yet validated by the build queue** unless it says landed. Branches are named in full.
+
+* **Target alignment (prerequisite).** The `images2752` switch to the capped log signer is on `bramcohen/w2-a5-integrate`, not `main`. Its combined build (banks, A5, lower search and returns, step frames, cost 2627, record bounds, write events, the switch) is running at priority. `bramcohen/capsplit3` adds the capped modules but does not switch the image.
+* **Fit checks closed on paper.** TopBack: 4,217,993,139 ≤ 4,288,985,052 by keeping the frame-two record count through `price_le` ([SignLogTopBackCut2752](SignLogTopBackCut2752.md)). ht2 cycle supply: 1.47M spare after the 206→198 / 207→199 repricing (`bramcohen/astra-w18-offer-lean`).
+* **§3 R1.** The R1b congruences are 1–3 line rewrites. Lower-search determinism (Lemma 3.3 for HT2/HT1/HT0) is already Lean as `SignLogHeapTwoHash2752.two_hash`, and the offer callback's read set is identified ([R1bCheck2752](R1bCheck2752.md)). The round lift is still owed.
+* **§3 F and Boot.** `successful_sign_calls_of_boot` gives 3,219,371 ≥ 3,217,187 calls from one premise, `SignFloor.BootGoal`, which `bootOfTop` discharges from the top assembly and `issue_key.noneFound` (`bramcohen/astra-w17-sign-floor-lean`). `physicalBootGoal`, `physicalReturnedRootsGoal` and `physicalLaunchGoal` are theorems from worker 12's `HT3Walk.batchOccupied` (`bramcohen/astra-w18-boot-lean`; [SignLogPhysicalBoot2752](SignLogPhysicalBoot2752.md) on `bramcohen/astra-w18-boot`).
+* **§3 A5.** `A5.ownerBody : ownerBodyGoal` holds with no extra assumptions. The banked selected visit, the outer ScanB induction and `actualCoverOfReturned` are written (`bramcohen/astra-w19-a5-permit`). Still needed: `BootProof.Returned` with common early queries at the actual first return.
+* **§3 R3o and A5r (new findings).** Pointwise `TipUnique` in worker 8's `Data.root` is false: the zero hash makes tips 0 and 1 equal. The fix puts the adaptive quarter and half queries inside `TreeModel` and derives `TipUnique` on `Good` (SignLogOwnerModel2752, `bramcohen/astra-w17-capped-rows`). The R3o price fits after specialising the repeat bound to k = 33 (89,220² < 2^33), at most 39/2^36 + 2^-86 + 2^-111 (R3oOwner2752, `bramcohen/astra-w18-r3o`). `HasCappedRows` reduces to the machine run through `rows_of_machine`.
+* **§2 R9a.** Floor, padding, launch (x1, hX, fits, hIL) and scan are written in ten ReaderWriter modules (`bramcohen/astra-w18-r9a`). An independent audit ([AuditBatch3_2752](AuditBatch3_2752.md)) confirms them. Named inputs still open: `Owner`, `ReplayFacts` and `positive` for exclusion; `Inputs` (its `Offered` contains the Fields equality at every offered Tail); and the indexed invocation invariant, which is paper only. The capped floor also supplies `PaidIssues` (3,115,008 + 1 + 102,178 = 3,217,187).
+* **§2 R9b and S11b.** Selected witness, verifier release, passing lists, linked cuts and rows, the producer join and the cap bridge are Lean on `bramcohen/astra-w16-cap-bridge`. An independent audit ([AuditW16Batch2752](AuditW16Batch2752.md)) finds every stated lemma follows and no premise vacuous. One input is still open: Offer, unique tail and Joined from one retained physical history.
+
 ## Status on 30 December 2026 at `56113f8d2`
 
 The ranking below preserves the 29 December assessment. Read the following updates first.
