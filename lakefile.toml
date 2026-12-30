@@ -4674,6 +4674,7 @@ globs = [
   "ShrinkCarry2752",
   "ShrinkGuardAt2752",
   "ShrinkGuardDot2752",
+  "ShrinkGuardKey2752",
   "ShrinkGuardSlice2752",
   "ShrinkProfile2752",
   "ShrinkSlice2752",

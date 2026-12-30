@@ -467,3 +467,5 @@ arbitrary evaluated banks. For cap 9 and q at least 9 there are
 choose(13,4)−1 = 714 first-four keys (nonnegative quadruples with
 sum at most 9, except k=9). Kernel caching is local to the reduction,
 so measure larger intervals as well as single small slices.
+
+[ShrinkGuardKey2752](../../src/ShrinkGuardKey2752.lean) preserves the unrounded guard numerator and denominator, the rounded leaf and the packed test under canonicalization.
