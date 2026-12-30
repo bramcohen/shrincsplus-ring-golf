@@ -1527,3 +1527,16 @@ naturals, including arbitrary states and both start modes.
 [SourceTwoCold2752](../../src/SourceTwoCold2752.lean) combines the four tag prices into two cold sums and recovers the full previous price for arbitrary states. At q=28, counting x-tag choices as one at zero and four otherwise, summing k+E+L+x≤28 gives 130355 projected keys. The restricted simplex k+x+E+L+y+z≤28 has 55659787 keys including older counts and tags. The actual two constraints k+x+E+L≤28 and k+x+y+z≤28 allow 316240331. For each k,x, multiply tags(x) by (n+1)(n+2)/2 times the sum of tags(y) tags(z) for y+z≤n, where n=28−k−x. These are domain counts per starting mode, not measured runtime.
 
 [SourceSelectedCertificate2752](../../src/SourceSelectedCertificate2752.lean) uses both cold sums for ordinary and fresh starts and both zero-count maxima in the single Boolean selectedCertificate. The check itself remains open.
+
+### Restrict the terminal entry scan to its triangle
+
+Decode j=E+(q+1)L by splitting the first (q+1)N integers into N
+successive blocks of q+1 terms. Induct on N using sum_range_add.
+For E<q+1 the remainder and quotient are E and L. In each block,
+lastWeight is zero unless k+x+L+E≤q. Thus when k+x>q return zero.
+Otherwise keep only L=0,…,q−k−x and E=0,…,q−k−x−L. Extend the two
+ranges back in reverse order with zeros to prove equality. Use
+Pool.shifted at b=7 for the remaining incoming digits, equal by
+shifted_eq. Keep the 4096 and 23120 powers outside the coefficient
+read. Zero entries can skip the entire selected price. This extends
+to arbitrary final callbacks since the discarded multiplier is zero.
