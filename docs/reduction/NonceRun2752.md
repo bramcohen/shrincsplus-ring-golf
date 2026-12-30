@@ -309,3 +309,33 @@ The real result identifies v with the kept signature, whose place
 therefore differs from p. This argument also excludes empty replies
 and applies to repeated messages. It is independent of the gate layout
 and precedes the proof of QuarterGate.hidden.
+
+## Choosing the source and the stop
+
+Write Z for the grid, table z for destination at index z, and base z
+for the first component of the index equivalence. At z and a marked p,
+choose y with issue p y and projection p y = projection p z. The latter
+equality unfolds to retain at base y and base z with deepAtPlace p.
+It supplies Fibre directly, including its two tables. Equality of the
+first projections gives base y = base z. Thus if the key and raw tree
+factor through base, both are shared. The zeros on this fibre are
+compute applied to the deep coordinates of table y by compute_deep.
+
+Let issue p y mean that the trial at y is clear and has First j p
+for some j. Use the following two physical sign implications, stated
+only on this prefix.
+
+* At j the signature in AtPlace pays its place in signPayments.
+* For i < j and a real sign at i, any internal query in the deleted
+  cells of p implies membership of p in that sign's signPayments.
+
+The first implication and agreement at j exhibit a real sign paying p.
+Choose the least time of a real sign paying p by Nat.find. It is at
+most j, so inherits agreement and is strictly within the trial length.
+Use the witnessing message and membership at that time. At every
+earlier sign, the second implication would contradict minimality.
+These are all fields of VisitWitness. Keep the inequality to j and
+First as accompanying evidence for noPriorIssue and priorActive.
+Equal trial lengths transport the room inequality to the new trial.
+This construction allows multiple source copies, repeated payments
+and multiple rejected visits within a sign.
