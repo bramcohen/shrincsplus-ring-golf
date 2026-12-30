@@ -72,8 +72,8 @@ def cacheGrid (hb : Bank.book ⊆ D) (messages : ∀ r m, msg r m ∈ D)
     fun z u => False.elim (ex ⟨z,u⟩),packetPlace,fun z u => False.elim (ex ⟨z,u⟩)⟩
   · intro y z same
     exact ⟨(keyAt y).symm.trans ((congrArg secret same).trans (keyAt z)),coins y z same⟩
-  · intro y j p clear first
-    exact installedPay (tr y) rfl rfl clear p _ first
+  · intro y j p clear _
+    exact installedPay (tr y) rfl rfl clear p _ j
   · intro z p v src
     obtain ⟨y,j,old,_⟩ := src.2
     exact False.elim (ex ⟨y,sourceUsable B tr (trialOff a Q B inside (drawKey B) keep) v old⟩)
