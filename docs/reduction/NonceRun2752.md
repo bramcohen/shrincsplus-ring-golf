@@ -419,3 +419,40 @@ the same base, table and clearIssue. The very same function Kc, namely
 places of this projection with marked clearIssue, witnesses both hI and
 hK in ReaderPopulationGates2752. This step supplies no independent
 bounds on rare, goodMap or the middle count.
+
+## Usability and the banked payment induction
+
+Define the trial event at every unusable row to be constantly true.
+If a.old = trial y, then a.time and a.clear rule out an unusable y.
+In fact, apply a.clear.2.2 to the index a.stop. This applies also
+when the target is unusable. It places no constraint on usable events.
+
+Fix the installed point, a successful sign, its actual root pair
+and BootProof.Returned. The latter two premises are precisely top and
+boot of InstalledAt. No payload or service comparison is needed.
+Use from_result to get a terminal state T, its output and a halt.
+Use arrivedBank at the root to start the induction with the real
+arrival and ScanB at the empty history.
+
+Induct on n with i + n = 2^25 at any arrived banked scan with
+indices i,j and history fs. Show that the place read from T's
+signature belongs to payments at this scan. Zero fuel contradicts
+the active index. At positive fuel, dispatch_banked gives the new
+arrival. On a skip, live_cut gives the next scan and the payment
+list is unchanged. On a selection at q, package the actual Paid
+and use paidSplit with the stored bank. A failed visit has a matching
+inl (failedStage row) result. Use zero_banked and live_cut to reach
+the next scan with precisely (q,failedStage row) consed on fs. Its
+payments are the tail of the present list, so lift membership.
+
+In the remaining case ReturnedOffer gives the arrival of the callback.
+Apply from_offer to the terminal halt and obtain the actual output
+salt saltAt i. Since i is active, Loop.nonce_index on the loaded
+entry identifies the salt query with SaltWire.index i. The answer
+thus equals the selected word. Apply read_pick at the two installed
+parameters to selectPhys_some, obtaining q. It is the head of payments
+regardless of the visit result. Finally rewrite the root evaluation
+in signPayments. This proves PaySupport.issued without assuming any
+scan trace, service preparation, or that a successful reply is kept.
+The read implication still concerns the internal accesses of the
+earlier signs and is separate.
