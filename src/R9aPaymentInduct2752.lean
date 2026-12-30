@@ -35,10 +35,10 @@ theorem MatchCut.deepReturnReceipt (cut : MatchCut x A c L s t j n k r) (deep : 
     Receipts x s t (rank A c L s j - 40) := by
   have w := cut.both
   obtain ⟨b₁,b₂,l,z⟩ := cut.rows
-  obtain ⟨u,v,walk,ok,left,right,twins,desc⟩ :=
+  obtain ⟨u,v,walk,ok,left,right,write,twins,desc⟩ :=
     w.ctx.desc.matchPair w.ok x.h l z deep cut.hi cut.draw cut.room w.twins
   have both : Both x A (bump c j 1) L u v := by
-    refine ⟨ok,⟨desc,w.ctx.data.move left.copy right.copy⟩,
+    refine ⟨w.origins.deep w.ctx.desc.left l cut.draw write,ok,⟨desc,w.ctx.data.move left.copy right.copy⟩,
       w.dir.deep w.ctx.desc w.space w.other deep left right,headUpdate w.heads left.update,
       left.active,right.active,left.space,right.space,left.control w.ctrl,right.control w.ctrl',
       twins,?_⟩
@@ -102,7 +102,7 @@ theorem MatchCut.indexedReturnReceipt (cut : MatchCut x A c L s t j n k r)
   rw [budget]
   apply old.ctx.indexedReceipt eq old.ok old.heads old.dir left right child cut.draw cut.room
     old.twins old.ctrl old.ctrl' held (by unfold R; omega)
-  intro u v keep one two amount pair
+  intro u v keep one two amount write pair
   obtain ⟨m,src,prev,wait⟩ := cut.spine.pop cut.deep
   have rest := cut.rest.returnTo src pair.left.update pair.right.update (fun _ => pair.rest child cut.draw)
   have sup := wait.supplied src pair.left.update pair.right.update
@@ -113,11 +113,12 @@ theorem MatchCut.indexedReturnReceipt (cut : MatchCut x A c L s t j n k r)
   have room := Reserve.floor A (bump c j 1) L u 1
   have more : Stores.OwnerOffer.count u ≠ 0 := by rw [amount]; exact old.more
   have same : slots u = slots s := congrArg BitVec.toNat amount
-  have path := pair.bucketReceipt f launch ready init eq room keep src sup rest one two more (by
-    intro i o held' ok ctx tables exit update
+  have born := old.origins.indexed old.ctx.desc.left old.ctx.desc.root left cut.draw write
+  have path := pair.bucketReceipt f launch ready init eq room keep src sup rest born one two more (by
+    intro i o held' ok ctx tables origins exit update
     have rankEq := Reserve.rankSame update A (bump c j 1) L 1
     have smaller : rank A (bump c j 1) L i 1 < B := by omega
-    have next := ih smaller held' (.seek (exit.seek ok ctx tables))
+    have next := ih smaller held' (.seek (exit.seek ok ctx tables origins))
     rw [rankEq] at next
     exact next)
   exact path.weaken (by unfold R; omega) (by unfold R; omega)
