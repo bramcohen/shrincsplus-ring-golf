@@ -498,3 +498,5 @@ slices drops from 1856 to 753. At width 128 it falls from 1465 to
 721. These are potential evaluations, excluding lookup overhead.
 
 [ShrinkGuardOrder2752](../../src/ShrinkGuardOrder2752.lean) proves scheduled coverage for any predicate from the two bank inverses, then specializes it to all original guards.
+
+[ShrinkGuardNine2752](../../src/ShrinkGuardNine2752.lean) checks the reverse direction once at cap 9 and gives a 2,002-rank guard implication independent of q and the tested banks.
