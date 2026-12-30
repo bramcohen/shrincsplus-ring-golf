@@ -995,3 +995,32 @@ ShrinkTriePopulate2752 generates a candidate only. The StepB2Sparse2752Defs prob
 StepB2Sparse2752Part0 through Part3 check the 256 residual tries in groups of four.
 
 [Uniform2752FinalPProductCell12_16StepB2Sparse2752](../../src/Uniform2752FinalPProductCell12_16StepB2Sparse2752.lean) proves the original step_block_3 statement in SparseProbe using the sparse audit and all 42 rank slices.
+
+### Share the offer calculation before reading a contract
+
+Run `python3 -I -B docs/reduction/scripts/ShrinkTrie2752.py` for
+(12,16), date 3. Stdout SHA256 is
+`5706e7256810f07e6857f0292bcf4ad102339a082189c59f6b0b5935f19d1941`.
+The selection polynomial is (30+31X)^(n-w)(1+2X)^w, positive at
+every degree 0 through n. The only raw numerator test that can
+remove a role is the split at (t,l)=(1,0). Both interior chord
+numerators are positive. The script reads nonzero quota entries,
+so enumerating these tuples counts exactly the required addresses.
+There are 44,967 reads, 4,604 distinct addresses among 10,128 active
+leaves and 32,768 positions, and 2,100 cores before shifts. Each
+four-residue audit checks at most 96 present leaves. This measures
+work counts only. The candidate trie still tests 32,768 mask bits.
+
+There are 714 distinct (k,x+y,h,w) among 2,001 supported ranks.
+Write R(s)=(k,x+y,0,h,w). For all q,u,rad,quota,j,s,
+rawOffers q u rad quota j (R s) = rawOffers q u rad quota j s.
+Indeed n and maxW are unchanged by a-b-c=a-(b+c), including
+truncated subtraction. Both payment factors use x+y. No other
+subexpression sees x or y separately. Force the four coordinates
+to numerals via canonNat before the call, using canonNat_eq four
+times. This makes calls at the same key share a syntactic argument.
+Build a checker consuming one such pair of drop and terms for hit,
+term bounds, both accumulators and lane checks. Rewrite the pair
+by the equality above, then unfold stepAccFast to get sparseStep
+by reflexivity. All lookups and bounds still take the original s.
+Pointwise rewriting in checkRange gives the same range theorem.
