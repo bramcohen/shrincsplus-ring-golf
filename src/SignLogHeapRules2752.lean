@@ -15,6 +15,10 @@ Named hypotheses:
 * `offer`: `Offer` accepts every `RootHit` state (the root pair at the matched word).
 
 Satisfiability: all of them hold with `Inv` and `Offer` always true.
+
+`search`: `search_run` under `rules_of` with `Offer := RootHit`, so `offer` is the identity and
+only the ledger hypotheses remain: one search from a seek reaches Miss or a root hit, and its steps
+fit the ledger.
 -/
 
 namespace Alias29.U2752.LogHeap.Logical.Traverse
@@ -63,5 +67,35 @@ theorem rules_of
   matchInv := matchInv
   appendInv := appendInv
   missInv := missInv
+
+/-- One search from a seek, with the root hit as the offer: it ends at Miss or at a `RootHit`,
+within the ledger. -/
+theorem search
+    (seekInv : ∀ H L, Inv H L → Inv H (L.add head))
+    (descendInv : ∀ H L, Inv H L → Inv H.descend (L.add head))
+    (matchInv : ∀ H L li ri v tw, Inv H L →
+      Inv (H.matched l li ri v tw) (L.add (body (7 * H.top.recs.length))))
+    (appendInv : ∀ H L li ri v, Inv H L →
+      Inv (H.appended l li ri v) (L.add (body (10 * (tagIdx H.top (H.label l v)).length + 5))))
+    (missInv : ∀ H L, Inv H L → Inv H (L.add (loopsOnly 2616)))
+    (tipInv : ∀ H L v tw, Inv H L → Inv (H.tipped l v tw) (L.add (body (7 * H.top.recs.length))))
+    (rowAdv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook (H.rowEnd - H.curIdx l))))
+    (rowHit : ∀ H L i, Inv H L → i < H.rowEnd - H.curIdx l →
+      Inv (H.cursored ((recAddr l H.other (H.curIdx l + i + 1)).truncate 32)) (L.add (rowBook (i + 1))))
+    (resAdv : ∀ H L, Inv H L → Inv H.popped.advanced (L.add (rowBook H.popped.rowEnd)))
+    (resHit : ∀ H L i, Inv H L → i < H.popped.rowEnd →
+      Inv (H.popped.cursored ((recAddr l H.popped.other (i + 1)).truncate 32)) (L.add (rowBook (i + 1))))
+    (rootAdv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook 0)))
+    (rootHit : ∀ H L cu, Inv H L → Inv (H.cursored cu) (L.add (rowBook 0)))
+    (rootResAdv : ∀ H L, Inv H L → Inv H.popped.advanced (L.add (rowBook 0)))
+    (rootResHit : ∀ H L cu, Inv H L → Inv (H.popped.cursored cu) (L.add (rowBook 0)))
+    {H : Heap} {L : Ledger} {s : MachineState}
+    (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none) :
+    ∃ H' L' t k qs, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k qs ∧
+      ((Realizes l I H' t ∧ t.pc = LogHeads.missPC l) ∨ RootHit l I H' t) ∧ Inv H' L' ∧
+      k + L.steps ≤ L'.steps :=
+  search_run (Offer := RootHit l I) (rules_of seekInv descendInv matchInv appendInv missInv tipInv
+    rowAdv rowHit resAdv resHit rootAdv rootHit rootResAdv rootResHit (fun _ _ x => x)) at0 inv sh
 
 end Alias29.U2752.LogHeap.Logical.Traverse
