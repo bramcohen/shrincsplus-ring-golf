@@ -69,3 +69,27 @@ uses the longer subtree at each depth-seven position. Hence even
 As in SignLogOwnerModel2752, construction can take an embedding of
 the sum of packet sites and build disjoint children by restriction.
 The machine still has to realize those reads and the resulting order.
+
+## Construction invariant
+
+A shape records old and new caps, an upper bound on slots, extra profile,
+and optionally a charged (k,n). Fits requires equality on caps, the slot
+bound, and the extra Owner certificate at the new cap under every slot
+embedding. For an uncharged shape it also requires absence of oldShort.
+For a charged shape require Tracked and outDec = OwnerModel.labelDec.
+Only the outputs feeding a charged join or root need this decoder.
+Convert an uncharged all-agree join to a charged shape at any depth by
+Cover.empty. Weaken the slot bound there to that of the longer branch.
+For a join of two such shapes use the sum of the two bounds plus the
+new cap. When changing the cap require modulus 512, so low-120 residue
+agreement reduces to equality of the low nine bits.
+
+A kit builds a fitting tree inside any embedding of its ports. Single
+tips use Fin 8 and labelDec. Double tips use Fin c ⊕ (Fin c × Ans)
+and the same decoder formula with 119 in place of 120. Second packets
+retain the nonce at offset 33 in BOTH HT1 and HT2, as in the signer's
+_tip. The verifier's LeafDispatch.Packet.again alone omits this field.
+Without it, nonces 0 and 1 with identical first answers have equal
+second packets, contradicting the required nonce recovery. With it,
+the second packets recover both fields. For a join use the disjoint
+sum of both child ports and Label × Label, exactly as for the owner.
