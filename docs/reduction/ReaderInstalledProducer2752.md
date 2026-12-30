@@ -566,3 +566,65 @@ obtaining the boot from topAgreement without an extra tree witness.
 ReaderInstalledExpanded2752 supplies SignedRow.trace for runGate
 and SignedRow.signingMatch for the two banked consumers at the
 same member of the expanded source.
+
+## Actual trials on the expanded draw
+
+Fix adversary a and cap Q. For any coins c and public key k define
+
+    treeAt a Q c k := ReaderService.pad starQuery 3115008
+      (compile programs (underCap a (Q-2)) c k).
+
+Take trialSites a Q to be the union of the honest footprints over
+all secret keys and messages and the rawScope sets of treeAt over
+all secret keys, public keys and indices in (coinSample a).I. This
+is finite even though Coins is a function space. Call the first
+union honestQueries. Include trialSites in extra before forming
+scope a extra. Then
+
+    theorem honest_mem (sk : SecretKey) (m : Message) (h : Hash)
+        (q : Query) (hit : q ∈ queryList h (sub.honest sk m)) :
+        q ∈ trialSites a Q
+    theorem tree_mem (sk : SecretKey) (c : (coinSample a).I) (k : PublicKey) :
+        rawScope sk (treeAt a Q ((coinSample a).out c) k) ⊆ trialSites a Q
+
+by calls_subset_footprint (calls and queryList use the same fold)
+and injection into the unions.
+
+For B : Draw Ω Empty V (Q-6) D with trialSites a Q ⊆ D take the
+trial at z = (o,i,j) with sk = key i j, h = extend D ∅ (B.lastTable o i j),
+D, c = B.coins o, adv = a, cap Q and P = point2752. On a usable o
+take the actual gridServiceP, B.labels and gridIEP and set kept to
+the active predicate at the inverse-link member. Off the usable
+set take the constant zero service, the unique labels, True for E
+and False for kept. Give the public key by a function on all copies.
+The application uses the common prepared key on usable rows and
+allows a separate fallback on other copies. For this trial construction
+
+    theorem onDraw (u : B.usable z.1)
+        (same : treeAt a Q (B.coins z.1) (pk z) = B.tree ⟨z.1,u⟩)
+        (coin : ∃ c, B.coins z.1 = (coinSample a).out c) :
+        OnDraw (trial z) B ⟨z.1,u⟩ z.2.1 z.2.2
+
+by reducing the usable branches and tree_mem. The height and token
+fields and equality of P on any two copies are reflexive. The hash
+identification with a physical destination follows by rewriting a
+table equality. Two trials with equal secrets, coins and public keys
+have equal secrets, trees and lengths by congruence.
+
+To realize same, build SignedRow.tree at member u with the actual
+coinAt T a D R u.val and public key packetKey h pair, where h is
+the ordinary extension at u and pair is the signing row's top pair.
+The inverse link extracts the member without modifying the coin
+index. Thus the coins equality reduces to reflexivity and the
+outer usable key is that same packetKey. Use the active predicate
+of that member. This supplies OnDraw and kept for signingMatch.
+
+Caution about the older RunGrid.common premise. The base of the
+physical PM law retaining just raw, secret and player coins need
+not determine the public key. For example fix the two top nodes
+and change the root merge answer on an otherwise identical table.
+A player branching on the changed public key bit can issue different
+first queries. This address is outside the quarter tuple. Thus the
+erased-table equality supplied at an actual paired visit is relevant
+to a common-tree proof. The unconditional claim for base alone
+does not follow from the nonce projection law.
