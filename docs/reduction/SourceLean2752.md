@@ -1346,3 +1346,20 @@ choosing a replacement.
 [SourceAdaptiveRun2752](../../src/SourceAdaptiveRun2752.lean) groups rows and states adaptively while preserving every continuation through stage seven.
 
 [SourceAdaptiveCertificate2752](../../src/SourceAdaptiveCertificate2752.lean) uses witnessed bits for both row and state grouping including both terminal unions. The single sufficient condition is adaptiveCertificate = true.
+
+### Direct grouping and the remaining binomials
+
+Apply adaptive_eq with stateCode at the three initial transitions,
+the pooled start and the four remaining transitions. For the latter,
+induct on depth with arbitrary starting batch. After expanding one
+transition, both grouped batches have the same value at the price
+obtained by composing continuation and scatter. Apply the same identity
+with countIndex to firstMix, nextMix and frontBatch. This preserves
+each terminal mask separately before either mask or depth summation.
+
+At the root, second mix and last rear sum one may replace choose(n,k)
+by descFactorial(n,k)/k! for all naturals. The product of k descending
+factors counts ordered injections, each k-subset giving k! orderings,
+and both sides vanish when k>n. Thus division is exact and requires
+no side condition. Compare kernel timings on the full triangle to 28
+before selecting that replacement.
