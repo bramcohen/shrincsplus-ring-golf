@@ -102,8 +102,10 @@ theorem JAt.range (code : CodeAt im b TopSeek.code)
       refine .inr ⟨v, i, kk, _, hmi, by omega, FixedSegment.steps run seg, hkk, t.getReg .x16,
         x16N, ?_⟩
       · refine h.move (vpc) vheap ((LazyKeep.of_mem (keep.trans keepT).mem).trans vkeep)
-          (fun j hj => by rw [vregs j (kept_store hj) (kept_safe hj),
-            keepT.regs j (kept_safe hj), keep.regs j (kept_safe hj)])
+          (fun j hj => by
+            have hk := jkept_kept j hj
+            rw [vregs j (kept_store hk) (kept_safe hk), keepT.regs j (kept_safe hk),
+              keep.regs j (kept_safe hk)])
           (by rw [vregs .x7 (by decide) (by decide), keepT.regs .x7 (by decide),
             keep.regs .x7 (by decide)])
           vptr (fun j hj => Function.update_of_ne (by omega) _ _) h.stepOk (fun j a b' => ?_)

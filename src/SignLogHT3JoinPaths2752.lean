@@ -36,7 +36,7 @@ theorem HeapUpTo.congr (h : HeapUpTo f q s c st cur) (e : u.mem = s.mem) : HeapU
 theorem JAt.kept_move (h : JAt b r M pcv f c st cur q s) (keep : Kept s u) (pc : u.pc = pcv')
     (ptr : u.getReg .x4 = frame f) : JAt b r M pcv' f c st cur q u :=
   h.move pc (h.heap.congr keep.mem) (LazyKeep.of_mem keep.mem)
-    (fun i hi => keep.regs i (kept_safe hi)) (keep.regs .x7 (by decide)) ptr (fun _ _ => rfl)
+    (fun i hi => keep.regs i (kept_safe (jkept_kept i hi))) (keep.regs .x7 (by decide)) ptr (fun _ _ => rfl)
     h.stepOk h.curOk
 
 /-- The frame words of `f` at the seek. -/
@@ -159,7 +159,7 @@ theorem JAt.advance (code : CodeAt im b TopSeek.code) (h : JAt b r M b f c st cu
     rw [w.keep a (by rw [sa]; exact h24)]; simp only [MachineState.getMem, keep.mem]
   refine ⟨t, run, h.move tpc ht keepT (fun i hi => ?_) ?_ (by rw [w.frame, x4]) (fun _ _ => rfl)
     (fun j a b' => ?_) (fun j a b' => ?_)⟩
-  · rw [w.regs i (kept_safe hi), keep.regs i (kept_safe hi)]
+  · rw [w.regs i (kept_safe (jkept_kept i hi)), keep.regs i (kept_safe (jkept_kept i hi))]
   · rw [w.regs .x7 (by decide), keep.regs .x7 (by decide)]
   · by_cases e : j = f
     · subst e; rw [Function.update_self]; omega
