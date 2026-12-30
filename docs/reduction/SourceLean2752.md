@@ -174,3 +174,5 @@ Then N/2^512 ≤ pairCap by the same argument. Comparing the common
 direct row with N/2^512 and Z with M feeds retainOfCommon at once.
 These are sufficient checks and the floors introduce no assumption
 that a denominator divides the allowance.
+
+[SourceWalkEquality2752](../../src/SourceWalkEquality2752.lean) telescopes the fixed-denominator recurrence to equality for the actual widthCost.
