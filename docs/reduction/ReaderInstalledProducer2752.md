@@ -1527,3 +1527,7 @@ Row2.dst .siblings (j-2) and the source is cell (j+1) by cellSlot
 and slot_source. Apply copyWords and Reached.marks at j. The only
 uses of b are in the equality proof. The function lowNumber needs
 just the accepted digest and the exposed node table.
+
+ReaderInstalledLow2752 implements the low fields. It uses fromWords
+for the two append identities, then recombines the three quotients
+using the 192-bit bound. Queue verification pending.
