@@ -4706,6 +4706,7 @@ globs = [
   "ShrinkTrieTerms2752",
   "ShrinkUnits2752",
   "ShrinkWellFormed2752",
+  "ShrinkWindow2752",
   "Sibling",
   "SiblingAtoms",
   "SiblingEnvelope",

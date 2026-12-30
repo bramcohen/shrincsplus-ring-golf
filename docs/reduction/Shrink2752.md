@@ -1085,3 +1085,5 @@ of the address by four, preserving all other coordinates.
 [ShrinkUnits2752](../../src/ShrinkUnits2752.lean) proves the geometric sum identities and strict bound used in the cut.
 
 [ShrinkCut2752](../../src/ShrinkCut2752.lean) proves additive and scalar closure of Cut, then exact extraction when the accumulated scalar is below the radix.
+
+[ShrinkWindow2752](../../src/ShrinkWindow2752.lean) proves the low remainder bound and both shifted and flat windows for any radix.
