@@ -80,3 +80,38 @@ two bounds are the singleton atom estimate and n ≤ 2 times the
 alphabet size combined with atomBounds. Apply occupancyTail.
 Outside the per-output exceptions and the clipped exception the
 unclipped offDiag is at most fee.
+
+## Backward image counts
+
+For a fixed target label start with its singleton. In reverse
+application order take preimages through the rows of the prior
+composition. After i steps denote the resulting set by S_i(z).
+At each step require only that S_i depends on the projection
+erasing that step's row and S_(i+1) is the full inverse image
+of S_i under that decoded row. In particular this holds if the
+rows are fixed mutually disjoint injections into ring packets:
+the earlier rows of the backward calculation all survive each
+later erasure. No independence of the two backward paths from
+one another is needed.
+
+Fix the erased projection at step i. On its fibre let s=S_i.
+The number of words projecting into s is at most the word count
+times |s| atom. Apply rowMoment with input alphabet size D to the
+test project a in s. Its exponent D |s| atom (exp t − 1) is at
+most (1+2^(-56))(exp t − 1)|s| for nonnegative t. This gives the
+preimageTail step by the preceding real sum transport. With at
+most fifteen rows, the fraction of copies with |S_k| above
+2^20 is at most 2^(-4095). A zero-length path gives a singleton.
+
+For a path followed by an injective embedding into the current
+row index set, each resulting index has at most one prior target
+label. If that label is y the word fraction on the index is at
+most |S_k(y)| atom by the same word count. Thus outside the bad
+preimages the distribution is Light. On each current-row fibre
+both input distributions stay fixed. If either is not light,
+define the clipped event to be empty. Otherwise its conditional
+fraction is bounded by rowClip. Occupancy needs only row size.
+Apply the common transport, then comparison, then rare. A test
+index can depend on the site, degree and the two possible fixed
+opposite inputs. These are union indices, not random restrictions
+of the fresh rows.
