@@ -221,3 +221,8 @@ exit equivalence, at the carry computed on the reference table.
 
 ReaderMeasureMask2752.Replacement.same_failure gives equality of all
 four actual productFail components across the two source keys.
+
+ReaderMeasureJoint2752.joint gives R4.rep, CM mass, common mask
+and FF mass with one Book. LocalRows consists of the endpoint,
+matching cylinder and clear-owner tests on each replaced table.
+The theorem does not construct the site data or the replacement law.
