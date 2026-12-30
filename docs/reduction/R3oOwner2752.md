@@ -338,3 +338,8 @@ the two ExtraFrames above 0x800000. The charge from clearTraced
 is at most 807293+32853187. Add 28099 and the single jump to get
 33688580. This retains every witness at the very same seek and
 does not require equality between existentially chosen states.
+
+ReaderOwnerSeek2752 uses the child branch's dispatchInstalled
+verbatim and supplies FixedBoot.seek. InstalledCut unfolds to the
+type of Installation there. The copy, bank and ROM conclusions refer
+to the same t as the prefix of length at most 33688580.
