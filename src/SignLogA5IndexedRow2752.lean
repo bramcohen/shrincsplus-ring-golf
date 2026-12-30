@@ -44,6 +44,14 @@ theorem headUpdate (heads : HeadRoom s) (f : Update s u j n) : HeadRoom u := by
   rw [f.field (show i < 128 by omega) 8 (.inl rfl)]
   exact heads i child
 
+theorem Finished.update (f : Finished h A c j b s u a q z) : Update b u j 1 := by
+  have hi := f.link.update.bound
+  refine ⟨hi,f.link.update.start.trans (f.pending.unchanged.first hi),?_,?_⟩
+  · rw [f.link.update.finish,f.pending.unchanged.length hi]
+    simp
+  · intro x lo lt ne diff
+    exact (f.link.update.keep x lo lt ne diff).trans (f.pending.safe x (by omega))
+
 structure IndexedRow (h : Height) (A c : ℕ → ℕ) (b u : MachineState) (j n k : ℕ) : Prop where
   active : Active h u (bump c j 1)
   space : Spacing h u
@@ -55,6 +63,7 @@ structure IndexedRow (h : Height) (A c : ℕ → ℕ) (b u : MachineState) (j n 
   supplier : Level A (bump c j 1) 0 (w (A j+32*c j))
   ctrl : u.getReg .x3 = b.getReg .x3
   link : u.getMem 0x100000 = b.getMem 0x100000
+  update : Update b u j 1
   twins : u.getReg .x26 = b.getReg .x26
 
 theorem Finished.resume (f : Finished h A c j b s u a q z) (term : Terminal h A c e j q)
@@ -73,7 +82,7 @@ theorem Finished.resume (f : Finished h A c j b s u a q z) (term : Terminal h A 
     (f.regs _ (by decide)).trans ((f.pending.regs _ (by decide)).trans f.pending.ptr),
     active.row lo.le hi ?_ (drawnBump lo draw).available row.hit.bound,?_,?_,addr.levelZero child,
     (f.regs _ (by decide)).trans (f.pending.regs _ (by decide)),
-    (f.link.staticWords _ (by decide)).trans (f.pending.safe _ (by decide)),
+    (f.link.staticWords _ (by decide)).trans (f.pending.safe _ (by decide)),f.update,
     (f.regs _ (by decide)).trans (f.pending.regs _ (by decide))⟩
   · rw [word,show alignToDword (BitVec.ofNat 64 24) = 24 from rfl,f.cursor]
     exact saved.1.step
@@ -87,5 +96,6 @@ theorem Finished.resume (f : Finished h A c j b s u a q z) (term : Terminal h A 
     exact f.pending.tagged.1
 
 #print axioms headUpdate
+#print axioms Finished.update
 #print axioms Finished.resume
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
