@@ -1250,3 +1250,30 @@ Use the row bound and frame to pass RowInput to the next row.
 ReaderInstalledLanding2752 transcribes launchNode and layer. The
 equations relate the same table to every output column and mark.
 Queue verification pending.
+
+## 25. Preserve the evaluated marks to the end of descent
+
+```lean
+structure Reached (A : Accepted) (V : Nodes) (k : ℕ) (s : MachineState) : Prop where
+  buffer : k < 44 → BufferAt A V (k+2) s
+  marks : ∀ j, k+1 < j → j ≤ 45 →
+    atWord s (cell (j+1)) = V j (other A j) (Forward.value A j)
+  guard : k < 44 → atWord s (cell 0) = V 45 (active A 45) (Forward.value A 46+13)
+
+theorem Equations.reached (eq : Equations h A lo hi V)
+    (path : ForwardDescentLog h (Forward.depth A) 44 s t)
+    (p : Params A s) (input : RowInput (Forward.depth A) 45 s)
+    (left : s.getMem 16 = lo) (right : s.getMem 24 = hi) : Reached A V 0 t
+```
+
+Induct on the actual forward log with residual count k ≤ 44, starting
+from Reached A V k s. At zero return this invariant. At count k+1 the
+row is k+2, so either it is 45 with no buffer requirement or the old
+buffer is precisely the one required by §24. Landing supplies the
+buffer and mark of row k+2, LayerAt.upper preserves every higher mark.
+At 45 install the guard by Landing.guard. Below 45 preserve it by
+LayerAt.first. Pass the parameters and both secret words through Frame,
+and the input by §24, then apply the induction hypothesis. At the
+initial count 44 all three premises of Reached are empty. At count
+zero the result determines cell 0, cells 3 through 46 and the row-two
+buffer. This entails no statement about cells 1 or 2.
