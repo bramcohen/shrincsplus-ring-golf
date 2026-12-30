@@ -269,7 +269,7 @@ Under the hypotheses above:
 
 ### 3.2 Lower Row Descent (`GateDescentTrace`) and Discharging Universal Trial Histories `∀ es₀`
 
-First apply the placed-gate adapter `(G ω a_k s_k).toOff : ReaderGateOff SignerLog.sub.sizes K V` at the **identical underlying table** `T₀ := (G ω a_k s_k).T` (§0). Define total functions `(A, At, Id)` for `GateDescentTrace` (`ReaderStepsOff2752.lean:441`) at `(P, xsA ω a_k s_k, yA ω a_k s_k)`:
+First apply the placed-gate adapter `(G ω a_k s_k).toOff : ReaderGateOff SignerLog.sub.sizes K V` at the **identical underlying table** `T₀ := (G ω a_k s_k).T` (§0). Define total functions `(A, At, Id)` for `GateDescentTrace` (proposed ReaderStepsOff2752 interface) at `(P, xsA ω a_k s_k, yA ω a_k s_k)`:
 - **Row caps `A : ℕ → ℕ`:**
   $$A(j) := \begin{cases} 7 & \text{if } 0 \le j \le 3, \\ 6 & \text{if } 4 \le j \le 7, \\ 8 & \text{if } 8 \le j \le 31, \\ 7 & \text{if } 32 \le j \le 43, \\ 11 & \text{if } j = 44, \\ 35 & \text{if } j = 45, \\ 0 & \text{if } j > 45. \end{cases}$$
 - **Active cuts `At : ℕ → ℕ`:** $At(j) := A(j)$ for $j \ne 45$, and $At(45) := 13 + (\mathrm{Event.last}\;\tau).c \in \{13, \dots, 35\}$ (`hAt : At 45 = 13 + (Event.last (Draw2754P.read P yA).2).c` holds by `rfl`).
