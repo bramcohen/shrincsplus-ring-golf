@@ -35,7 +35,7 @@ structure ModelRun (x : Paid) (l : Layer) (y : ℕ) (h : Hash) (p : Place)
     (I : Inputs) (tag : Option Heap) (qs : List Query) (t : MachineState) : Prop where
   path : ∃ j, Prefix image h (stop l) (start x.v p y l) t j ∧
     TracePrefix h (stop l) (start x.v p y l) t j qs ∧ j + 7000 ≤ CYCLE_LIMIT
-  result : FinishAt l I tag t
+  result : FinishAt h l I tag t
   index : t.getMem (Lower.rowSlot (lower l)) = HT3.word (row p l)
   position : t.getMem 0x1908 = HT3.dst (cursor x.p l)
   table : PathData.Table t
@@ -75,7 +75,7 @@ theorem ModelRun.selected {G : Heap} {q : Place} {pairs : Lower.Pairs}
     (run : ModelRun x l y h p I (some G) qs t) (pick : Picked q l pairs t)
     (req : row q l = row p l) (pos : cursor q l = cursor x.p l) :
     Selected h x.v l y p q t pairs qs := by
-  have won : Won l I G t := run.result
+  have won : Won l I G t := run.result.1
   obtain ⟨i,path,trace,cap⟩ := run.path
   have lim : Retry.allowance q l ≤ 7000 := by
     have depth : Attached.Route.depth q l ≤ 9 :=

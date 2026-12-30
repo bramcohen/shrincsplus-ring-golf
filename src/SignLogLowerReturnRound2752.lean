@@ -29,7 +29,7 @@ def turn (G : Heap) (v : MachineState) : Turn :=
 
 def Response (l : Layer) (I : Inputs) (h : Hash) (u v : MachineState) : Turn → Prop
   | .more => Again h l u v
-  | .done tag => FinishAt l I tag v
+  | .done tag => FinishAt h l I tag v
 
 theorem pairedTurn (p : Place) (lk : Links l G)
     (left : RootHit l I G t) (right : RootHit l I G b)
@@ -48,7 +48,8 @@ theorem pairedTurn (p : Place) (lk : Links l G)
     exact ⟨ag,bg,fun _ => side⟩
   · have mode : turn G v = .done (some G) := by rw [turn,back.2,if_neg (by decide),if_pos rfl]
     rw [mode]
-    exact ⟨wonOfCallback left lk act d back p,wonOfCallback right lk other e back' p,
+    exact ⟨⟨wonOfCallback left lk act d back p,u,d,back⟩,
+      ⟨wonOfCallback right lk other e back' p,c,e,back'⟩,
       fun h => by cases h⟩
 
 structure RepeatAt (l : Layer) (I : Inputs) (h : Hash) (H G : Heap) (qs : List Query)
@@ -78,6 +79,7 @@ theorem RepeatAt.append {tag : Option Heap} (a : RepeatAt l I h H G qs s v)
   exact ⟨⟨i+j,p.trans r,q.trans tr,by omega⟩,a.frame.trans tail.frame,
     a.banks.trans tail.banks,tail.result⟩
 
+#print axioms Response
 #print axioms pairedTurn
 #print axioms SearchSpan.repeatAt
 #print axioms RepeatAt.append

@@ -30,23 +30,29 @@ open Issue (Prefix ownerStop)
 open Attached.Route.HeadTrail (labels nonces divisor)
 open Uniform2752.CountScreen (newCT)
 
+structure UpperStages (x : Paid) {d endState : MachineState}
+    (pr : PathWire.Prior x.p d endState) : Prop where
+  two : StageReturn x d .ht2 pr.call2 pr.two.first
+  one : StageReturn x d .ht1 pr.call1 pr.one.first
+  zero : StageReturn x d .ht0 pr.call0 pr.zero.first
+
 theorem Front.headPrior (f : Front x d w y u z a b)
     (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) :
     ∃ pr : PathWire.Prior x.p d z,
-      pr.call2 = w ∧ pr.ring = z ∧ HeadTrail pr ∧ HeadTrail.Inputs pr ∧
+      pr.call2 = w ∧ pr.ring = z ∧ HeadTrail pr ∧ HeadTrail.Inputs pr ∧ UpperStages x pr ∧
       ∀ l, PathWire.LowerSiblings x.p l (pr.pairs l) (pr.first l) := by
   obtain ⟨s0,z',prev,finalStep⟩ := ready
   obtain ⟨_,_,s1,_,_,two,one⟩ := prev
-  obtain ⟨_,_,_,_,_,_,_,a2,_,h2,b2,slots2,_,_⟩ := two
-  obtain ⟨_,_,_,_,_,_,_,a1,_,h1,b1,slots1,_,_⟩ := one
-  obtain ⟨_,_,pre,_,_,_,_,a0,_,h0,b0,slots0,_,_⟩ := finalStep
+  obtain ⟨_,_,_,_,_,_,_,a2,ret2,h2,b2,slots2,_,_⟩ := two
+  obtain ⟨_,_,_,_,_,_,_,a1,ret1,h1,b1,slots1,_,_⟩ := one
+  obtain ⟨_,_,pre,_,_,_,_,a0,ret0,h0,b0,slots0,_,_⟩ := finalStep
   have same : z' = z := by
     have p : Prefix image x.h ownerStop u z' 359 := pre
     exact congrArg Prod.fst ((p 0).symm.trans (f.pre 0))
   subst z'
   let pr : PathWire.Prior x.p d z :=
     ⟨w,s1,s0,z,launch.table,launch.top,launch.frame,a2,a1,a0,fun _ _ _ => rfl⟩
-  refine ⟨pr,rfl,rfl,⟨h2,h1,h0,fun _ _ => rfl⟩,⟨launch.blank,launch.other,?_,?_⟩,?_⟩
+  refine ⟨pr,rfl,rfl,⟨h2,h1,h0,fun _ _ => rfl⟩,⟨launch.blank,launch.other,?_,?_⟩,⟨ret2.2,ret1.2,ret0.2⟩,?_⟩
   · apply HeadTrail.four
     · exact b0.1
     · exact b1.1
@@ -64,6 +70,7 @@ theorem Front.headPrior (f : Front x d w y u z a b)
     | ht0 => exact slots0
 
 structure KeptHead (r : Retained x d w z s i) : Prop where
+  stages : UpperStages x r.pr
   nonce : ∀ l, (r.wire.leafNonce l).val = (nonces r.pr l).toNat
   quotient : ∀ l, (r.wire.leaf l).val = labels r.pr l / newCT l.val
   bound : ∀ l, labels r.pr l < Verifier.LayerCheck.radix l
@@ -87,7 +94,7 @@ theorem Front.keptHead {h : Stores.Owner.Height} {c : ℕ → ℕ}
     (hit : i.getReg .x10 = 1) : ∃ r : Retained x d w z s i, KeptHead r := by
   obtain ⟨A,dig,pl,mk,idx⟩ := x.acceptedAt
   have g := f.physicalOffer launch k p reads dn hit
-  obtain ⟨pr,c2,ring,trail,data,lower⟩ := f.headPrior launch ready
+  obtain ⟨pr,c2,ring,trail,data,stages,lower⟩ := f.headPrior launch ready
   have za : Span z a := fun q lo hi => f.pair.first.storage q (.inl (.inr ⟨lo,hi⟩))
   have frame : HeadFrame z a := fun q hq => f.pair.first.storage q (.inr hq)
   have last : Span a s := fun q lo hi => k.left q (by omega)
@@ -103,7 +110,7 @@ theorem Front.keptHead {h : Stores.Owner.Height} {c : ℕ → ℕ}
     exact uniq
   let r : Retained x d w z s i :=
     ⟨A,dig,pl,mk,idx,x.reply_eq.trans dig,moved,o,c2,ring,src,offer,unique⟩
-  refine ⟨r,?_,?_,?_,?_⟩
+  refine ⟨r,⟨stages.two,stages.one,stages.zero⟩,?_,?_,?_,?_⟩
   · intro l
     rw [r.nonceInput,atS.nonce_value data.pads]
     revert l

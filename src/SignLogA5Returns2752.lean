@@ -42,7 +42,7 @@ def AlignedAt (h : Hash) (x : Paid) (l : Layer) (y : ℕ) (t : MachineState) (qs
   (t.getReg .x10 = 1 ∧ ∃ b c a f,
     Selected h x.v l y (baseAt x.p l) (baseAt x.p l) b a qs ∧
     Selected h x.v l y (chosenAt x.p l) x.p c f qs ∧ SameCells l x.p c t f ∧ nextBank l t ∧
-    ∃ pairs, Picked x.p l pairs t ∧ sourceBounds x.p l t pairs ∧
+    ∃ pairs, Picked x.p l pairs t ∧ (sourceBounds x.p l t pairs ∧ SelectedUpper h l t) ∧
       PathWire.LowerSiblings x.p (Attached.lower l) pairs t)
 
 def Aligned (x : Paid) (l : Layer) (y : ℕ) (t : MachineState) (qs : List Query) : Prop :=
@@ -80,10 +80,11 @@ theorem productOfReturns (entry : Entry x d w l y u s)
       rw [right.finish.2.1,left.finish.2.1]
       exact fun _ m => m
     · intro _
-      refine ⟨bank,fun q lo hi => keep q (.inr (.inr (.inl (by omega)))),?_,bounds⟩
+      refine ⟨bank,fun q lo hi => keep q (.inr (.inr (.inl (by omega)))),⟨?_,keep⟩,bounds⟩
       intro q hq
       unfold HeadWord at hq
       exact keep q (.inr (.inr (.inl (by omega))))
 
+#print axioms AlignedAt
 #print axioms productOfReturns
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

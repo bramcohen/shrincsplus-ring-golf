@@ -1,5 +1,6 @@
 import SignLogLowerReturnPrice2752
 import SignLogHeapOppTip2752
+import SignLogRetainedSuccess2752
 
 /-! A successful callback is a view of the occupied heap records.
 The result tag includes the final heap so both model runs can use it. -/
@@ -13,7 +14,7 @@ open Signer.Scan.Stores.UpperOffer.Callback (Completed Back)
 open SignerLog.Scan.TargetStages (stop)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
 open SignerLog.Scan.TargetStages.Retry (SameCells)
-open SignerLog.Scan.TargetStages.Retry.A5 (BankFrame)
+open SignerLog.Scan.TargetStages.Retry.A5 (BankFrame SelectedUpper)
 open SignerLog.Scan.Offers (RootAction last_bonus pad reserve)
 open Uniform2752.Digest (Place)
 set_option autoImplicit false
@@ -32,10 +33,10 @@ structure Won (l : Layer) (I : Inputs) (G : Heap) (t : MachineState) : Prop wher
   digits : ∀ i, i < Signer.Scan.Attached.count l →
     (Signer.Scan.Reveal.digit t i).toNat < Signer.Scan.Attached.width l i
 
-def FinishAt (l : Layer) (I : Inputs) (tag : Option Heap) (t : MachineState) : Prop :=
+def FinishAt (h : Hash) (l : Layer) (I : Inputs) (tag : Option Heap) (t : MachineState) : Prop :=
   match tag with
   | none => t.pc = resultPC l ∧ t.getReg .x10 = 0 ∧ t.getReg .x2 = 0x18d0
-  | some G => Won l I G t
+  | some G => Won l I G t ∧ SelectedUpper h l t
 
 theorem wonOfCallback (r : RootHit l I G s) (lk : Links l G)
     (act : RootAction h l s u t k) (done : Completed (parent l) u t (h (query (parent l) u)))
@@ -62,7 +63,7 @@ structure FinishRun (l : Layer) (I : Inputs) (h : Hash) (H : Heap) (s : MachineS
     TracePrefix h (stop l) s t i qs ∧ i ≤ roundRoom l H s
   frame : Preserved s t
   banks : BankFrame s t
-  result : FinishAt l I tag t
+  result : FinishAt h l I tag t
 
 theorem SearchSpan.fail (r : SearchSpan l I h G qs L M s t k)
     (paid : SearchCost l H G L M) (ne : G.active ≠ 1) :
@@ -75,12 +76,12 @@ theorem SearchSpan.fail (r : SearchSpan l I h G qs L M s t k)
     exact ⟨z,⟨k+3,r.path.trans path,trace,r.missRoom paid ne⟩,
       r.transfer.frame.trans (fun q _ => congrFun mem q),
       r.banks.trans (fun q _ _ => congrFun mem q),
-      show FinishAt l I none z from ⟨ret,zero,sp.trans r.caller.env.state⟩⟩
+      show FinishAt h l I none z from ⟨ret,zero,sp.trans r.caller.env.state⟩⟩
   · exact (ne hit.act).elim
 
 theorem SearchSpan.finish {tag : Option Heap} (r : SearchSpan l I h G qs L M s t k)
     (paid : SearchCost l H G L M) (root : G.active = 1) (act : RootAction h l t u v j)
-    (out : FinishAt l I tag v) :
+    (out : FinishAt h l I tag v) :
     FinishRun l I h H s tag (qs ++ [query (parent l) t]) v := by
   have small : pad u < 14 := by
     unfold pad
@@ -93,6 +94,7 @@ theorem SearchSpan.finish {tag : Option Heap} (r : SearchSpan l I h G qs L M s t
   exact ⟨⟨k+j,r.path.trans act.path,r.trace.trans act.trace,r.lastRoom paid root last⟩,
     r.transfer.frame.trans act.frame,r.banks.trans act.banks,out⟩
 
+#print axioms FinishAt
 #print axioms wonOfCallback
 #print axioms Won.shared
 #print axioms SearchSpan.fail

@@ -35,7 +35,7 @@ variable {x : Paid} {s d w u v t b c : MachineState} {l : Layer} {y : ℕ}
 theorem matchModels (entry : Entry x d w l y u s) (bounds : RecordBounds x.p l)
     (frame : Preserved s t) (prev : incomingBank l t) (fresh : nextBank l t)
     (bits : ∀ f, f < leaves l → ∀ k ∈ [2,5,8], (I.triple f k).toNat < 2)
-    (valid : ValidTag l I tag) (finish : FinishAt l I tag t)
+    (valid : ValidTag l I tag) (finish : FinishAt h l I tag t)
     (base : ModelRun x l y h (baseAt x.p l) I tag qs b)
     (chosen : ModelRun x l y h (chosenAt x.p l) I tag qs c) :
     Report retryExtra x.p l s t ∧ AlignedAt h x l y t qs := by
@@ -48,9 +48,9 @@ theorem matchModels (entry : Entry x d w l y u s) (bounds : RecordBounds x.p l)
     exact ⟨⟨pc,.inr (.inl zero),sp,keep,fun one => absurd (zero.symm.trans one) (by decide)⟩,
       .inl ⟨zero,b,j,path,tr,ret,flag,by omega⟩⟩
   | some G =>
-    have physical : Won l I G t := finish
-    have left : Won l I G b := base.result
-    have right : Won l I G c := chosen.result
+    have physical : Won l I G t := finish.1
+    have left : Won l I G b := base.result.1
+    have right : Won l I G c := chosen.result.1
     obtain ⟨a,pa,_,_⟩ := left.shared left (baseAt x.p l)
     obtain ⟨f,pf,_,same⟩ := right.shared physical x.p
     have first := base.selected pa rfl (by cases l <;> rfl)
@@ -62,7 +62,7 @@ theorem matchModels (entry : Entry x d w l y u s) (bounds : RecordBounds x.p l)
     have source : sourceBounds x.p l t pairs := ⟨nonce,label,prev.marks (fun _ => leaf)⟩
     exact ⟨⟨physical.pc,.inl physical.one,physical.base,keep,
       fun _ => ⟨frame _ (by unfold Safe; decide),pairs,pick⟩⟩,
-      .inr ⟨physical.one,b,c,a,f,first,second,same,fresh,pairs,pick,source,siblings⟩⟩
+      .inr ⟨physical.one,b,c,a,f,first,second,same,fresh,pairs,pick,⟨source,finish.2⟩,siblings⟩⟩
 
 theorem lowerReturnsOfRecords (bounds : RecordBounds x.p l) : LowerReturns x d w l y u s := by
   intro launch entry f
