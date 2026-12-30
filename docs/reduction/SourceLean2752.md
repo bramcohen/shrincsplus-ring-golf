@@ -1057,3 +1057,25 @@ reuse V across all y,z,ty,tz. The same formula works for any
 tariff and every natural state, including malformed inputs.
 The cold coefficient stays outside both inner sums. It can be
 checked for zero before the corresponding V is evaluated.
+
+### Support for the installed Walk transpose
+
+The existing LightLaneTranspose.evalLanes_triangle already supplies
+the preceding reindexing and a smaller triangle given two support
+premises. Use its actual namespace Radius.Sources. For q≤28 and
+A≤b, recover both premises from LightLaneSupport.coldRows_zero
+and hotRows_zero applied to restore w, converting by Terminal.cold_eq,
+hot_eq and quiet_eq. The hypotheses i≤25 and t≤25 imply the
+required radix bounds of 28. Outside these conditions keep lanePrice.
+
+To instantiate the theorem at any natural tariff, take its callback
+at p,t,quiet,D,k with y=t for quiet and y=t−1 otherwise and the
+same H as above. Expand both sums into Finset ranges and use
+pay(x,y)=xy. This proves equality at the packed state and does
+not depend on the tariff being the particular semantic ledger.
+The surviving ranges are i≤min(25,b−A), j≤b−A−i, t≤min(A,25−i),
+k≤A−t. In the common case s+b≤q the expression for H simplifies
+to q−b+i+A−k since p=i+t≤b and s+p≤q. Then p+D≤b,
+q−b+p≤H and H+D≤q by the triangle bounds. In particular the
+factored tariff cannot take its fallback on a surviving term
+in this case. No claim about s+b>q is necessary.
