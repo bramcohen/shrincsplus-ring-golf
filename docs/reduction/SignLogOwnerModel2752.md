@@ -153,3 +153,57 @@ execution input is a first return at this order under Good, no overflow
 and false lost, followed by the successful owner endpoint within fuel.
 These memory and return facts still require the installed execution
 proof. They are separate from the slot estimates above.
+
+## Building both sides from one packet embedding
+
+Use a disjoint sum of *sites with their possible arguments*, recursively.
+Separate the construction from the application to the installed address
+map by the following types.
+
+```lean
+structure Built {P Q V : Type} (e : P ↪ Q) (s : Shape) (dec : Ans → V) where
+  tree : TreeModel Q V
+  fits : Fits tree s
+  inside : tree.region ⊆ Set.range e
+  decoder : tree.outDec = dec
+
+structure Kit (V : Type) (s : Shape) (dec : Ans → V) where
+  Port : Type
+  build : ∀ {Q : Type} (e : Port ↪ Q), Built e s dec
+
+def ownerKit (u : ℕ) : Kit Label (ownerSide u) labelDec
+
+abbrev Ports (u : ℕ) := (ownerKit u).Port ⊕ (ownerKit u).Port
+
+def model {Q : Type} (u : ℕ) (e : Ports u ↪ Q) : RootModel Q Label 0
+
+theorem model_events {Q : Type} [Fintype Q] [DecidableEq Q]
+    {u : ℕ} (hu : u = 16 ∨ u = 32 ∨ u = 64) (e : Ports u ↪ Q) :
+    CapEvents 0 (model u e).rootOf (model u e).ovfOf
+```
+
+At a leaf Port is Fin n. At a step it is child.Port ⊕ V. At a join
+it is (child.Port ⊕ child.Port) ⊕ (V × V). Compose the embedding
+with the two sum injections. Their ranges are disjoint by injectivity
+and disjoint constructors, and each lies in the original range.
+Therefore inside supplies both disjointness hypotheses for joinNode
+and the single one for unaryStep. Pass the two smaller embeddings
+recursively and retain the declared decoder and Fits. Recoding changes
+only the decoder, leaving Port unchanged. The two root sides use the
+same construction once more with no root packets in Port.
+
+Use decoder d_b(a) = (a mod 2^b) + 2^b ((a[128..192) mod 131))
+in Fin (2^(b+8)), with b=121 in the menu and b=120 at and above
+the tip. Both retain every low j-bit projection for j ≤ 119 by
+divisibility. At a zero-bit join match everything. At a positive
+join compare both label values modulo 2^j. The decoder law then
+gives precisely the lowBits comparison required by join. The tip
+outputs d_120 widened to 129 bits, recoded to d_120 by reduction
+modulo 2^128. After the two final sides are built, use the identity
+label embedding, the low 120-bit law, and events.
+
+To instantiate Works, take Q to be the nondraw factor. The remaining
+named supplier is an injection e : Ports u ↪ Q at the installed place,
+and the successful return implication in Works specialized to
+root = (model u e).rootOf and ovf = (model u e).ovfOf. It need not
+prove any probability, freshness, slot or list-length estimates.
