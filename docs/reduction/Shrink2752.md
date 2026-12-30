@@ -1543,3 +1543,5 @@ includes the smallest nonempty row and needs no original Trim
 tree proof. Generation alone does not validate a numerical leaf.
 
 [ShrinkTrimSlice2752](../../src/ShrinkTrimSlice2752.lean) supplies cells_append, panel_cons and panel_nil. The first six independent cells use [the last three rows of 500](../../src/ShrinkTrimB500At32Slice2752.lean).
+
+The remaining 83 modules complete the default layout. Two generations matched byte for byte. A second parser recovered all 286 row indices and the exact multiset of 4590 required cells from the Lean statements. The 84 modules include 1546 axiom reports. With Panel, Panels, Slice and Interface they cost 387,346 bytes. Replacing the 1435-byte Completed34 by this interface changes the conditional estimate to 143,990,868 bytes. This projection still assumes compatible substitutions for shared dependencies. The kernel checks are pending.
