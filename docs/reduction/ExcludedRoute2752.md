@@ -111,3 +111,17 @@ needing review and files without an identified application.
 | excluded.tsv | `233e6b04eabcf3f85631c82507d6f37650311853f438d16d513d620454d7f915` |
 | families.tsv | `c73dfeb2c8bb3847d4573e313081dd6fa51dff04257f5602fef5f9d8b587b3d5` |
 | tracked.tsv | `ee75e04df2cc7e80c20004cae9817ad3e0634c566e9defd2a61f5f5db7bcc51a` |
+
+### Scale job projection on top of F2
+
+The same command now checks the proposed interface substitution at
+`7c68225ebe88913eb88fa0e7249563b40dca1496`. It verifies the original
+caller bytes, replaces 24 imports in 21 files in memory, drops duplicate
+imports of the four-bank interface and recomputes reachability. Exactly
+13 old files leave and four enter. Import lines shrink by 44 bytes
+overall, including a 57-byte increase among private callers. The net
+saving is 680,675 bytes. The combined projection leaves 10,255 modules
+and 222,075,076 bytes including 172,488,358 private bytes, a gap of
+188,520,644 bytes above 32 MiB. This is a source count with unchanged
+callers apart from imports. It does not measure kernel time or certify
+the changed imports. All three original inventory digests are unchanged.

@@ -218,6 +218,57 @@ def tracked_table(rows, out):
         cat.stdin.close()
 
 
+SCALE='7c68225ebe88913eb88fa0e7249563b40dca1496'
+
+def scale_projection(rows,base,seen,projected):
+    """Count exact import edits on top of the F2 projection, including private callers."""
+    prefix='Uniform2754RimArithmeticScale'
+    redirects={prefix+'Bank'+h:prefix+'BankInterface2752' for h in '9753'}
+    for name in ('EarlyBank','StreamBank','ReducedJobs01','ReducedJobs02','ReducedJobs03',
+                 'AdaptiveJobs11','AdaptiveJobs12','AdaptiveJobs13','AdaptiveJobs23'):
+        redirects[prefix+name]=prefix+'JobInterface2752'
+    updated=rows.copy()
+    delta=edges=callers=0
+    for m,r in rows.items():
+        deps=r['imports'].split()
+        old=[d for d in deps if d in redirects]
+        if not old:
+            continue
+        assert m in seen
+        if r['origin']=='src':
+            data=git('show',BASE+':src/'+m+'.lean').encode()
+        else:
+            data=(base/r['origin']/(m+'.lean')).read_bytes()
+        assert hashlib.sha256(data).hexdigest()==r['sha256']
+        changed=data
+        inserted=set()
+        for d in old:
+            target=redirects[d]
+            line=('import '+d+'\n').encode()
+            assert data.count(line)==1
+            changed=changed.replace(line,b'' if target in inserted else
+                                    ('import '+target+'\n').encode())
+            inserted.add(target)
+        delta+=len(changed)-len(data)
+        edges+=len(old)
+        callers+=1
+        updated[m]=dict(r,bytes=len(changed),imports=' '.join([d for d in deps if d not in old]+sorted(inserted)))
+    assert (callers,edges)==(21,24)
+    for suffix in ('BankInterface2752','JobInterface2752','BanksClosed2752','JobsClosed2752'):
+        m=prefix+suffix
+        assert m not in rows
+        text=git('show',SCALE+':src/'+m+'.lean')
+        updated[m]=dict(origin='src',bytes=len(text.encode()),imports=' '.join(re.findall(
+            r'^import (\S+)',text,re.M)))
+    list(TopologicalSorter({m:r['imports'].split() for m,r in updated.items()}).static_order())
+    after,extra=projection(updated)
+    assert seen-after==set(redirects) and after-seen==updated.keys()-rows.keys()
+    total=sum(r['bytes'] for m,r in updated.items() if m in after)+sum(extra.values())
+    private=sum(r['bytes'] for m,r in updated.items() if m in after and r['origin']!='src')
+    print('scale redirects',edges,'callers',callers,'import delta',delta,'net saving',projected-total)
+    print('F2 and scale',len(after),total,'private left',private,'gap',total-CAP)
+
+
 def report(rows,base,out):
     seen,added=projection(rows)
     if OLD in seen or NEW not in seen:
@@ -264,6 +315,7 @@ def report(rows,base,out):
                                         if r['origin']=='src'),reverse=True)[:k]))
     print('added',len(added),new,'private left',kept,'gap',kept-CAP)
     print('projected',len(seen),projected,'gap',projected-CAP)
+    scale_projection(rows,base,seen,projected)
     for path in sorted(out.glob('*.tsv')):
         print(path.name,hashlib.sha256(path.read_bytes()).hexdigest())
 
