@@ -3,7 +3,8 @@
 
 [RetainedFrontSieve2752]
 note = "RetainedFrontSieve2752.md"
-missing = "the per-rate and case modules are not yet all in src"
+args = ["--check"]
+lines = ["RetainedFrontSieve2752: 52 generated modules match src/"]
 
 [three_grid_aging]
 note = "ThreeGridAging.md"

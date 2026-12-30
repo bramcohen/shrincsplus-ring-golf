@@ -454,6 +454,7 @@ theorem sieve_le (K : Nat → Nat) (hK : capsOf 29 K = caps29) (r : Nat) (hr : r
   · rw [if_pos hle, if_pos hle]
     exact HRef_le r hr h (7 * f + z) (by unfold CUT at hh; omega) (by omega)
   · rw [if_neg hle, if_neg hle]
+    exact Nat.le_refl 0
 ''')
     out.append("/-- The rows, entry `7 first + z`. -/")
     out.append("def rowL : Nat → List Nat")
