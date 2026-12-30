@@ -209,3 +209,23 @@ value, constructing and proving the shared definitions, and
 checking the submission. Generating the whole test source
 per band would miss both size and process time limits. Only
 the parameterized circuit should be compiled once.
+
+### Finishing the band
+
+For arrivals read lanes 1, 3, 5, 7 at s in the word for
+block floor(s/4). For each of eight fronts take the maxima
+of the corresponding lanes on the two prescribed subintervals
+of [j+1,j+10), using zero for an empty interval. Both subintervals
+end before the allowance at lag 10 can apply. The guard has
+s = 44, block 11, flags 3 or 7. For each enabled donor at lag
+9 through 13 add the corresponding eight-column subdot of JG,
+then take one maximum of the sum over all 130 rows. Retain
+the usual linear terms and add 3 and 7 times the first two
+coordinates at lag 9 respectively. Add the enabled long maxima
+from the same table. The guard has the additional 2e term
+and can see the direct allowance if j ≥ 25. Round guards and
+front maxima up by 32. Append the 176 arrival, 16 front and
+two guard values in that order with 16 bits each. Use the
+single marked slot's separate 17-bit field only inside the
+44 slot records. This adds two packed maxima and no new
+ordinary tariff evaluations.
