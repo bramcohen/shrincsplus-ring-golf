@@ -18,14 +18,15 @@ theorem avg_transport (e : X ≃ Y) (g : Y → ℚ) :
     avg (fun x => g (e x)) = avg g := by
   simpa only [Equiv.apply_symm_apply] using avg_equiv e (fun x => g (e x))
 
-theorem avg_restrict (f : X → Y) (inj : Function.Injective f) (g : (X → Bool) → ℚ) :
-    avg (fun b : Y → Bool => g (fun x => b (f x))) = avg g := by
+theorem avg_restrict {V : Type} [Fintype V] [Nonempty V]
+    (f : X → Y) (inj : Function.Injective f) (g : (X → V) → ℚ) :
+    avg (fun b : Y → V => g (fun x => b (f x))) = avg g := by
   let P := fun y => y ∈ Set.range f
   let U := { y // ¬P y }
   let e : X ⊕ U ≃ Y :=
     (Equiv.sumCongr (Equiv.ofInjective f inj) (Equiv.refl U)).trans (Equiv.sumCompl P)
-  let splitTape : (Y → Bool) ≃ (X → Bool) × (U → Bool) :=
-    (e.symm.arrowCongr (Equiv.refl Bool)).trans (Equiv.sumArrowEquivProdArrow _ _ _)
+  let splitTape : (Y → V) ≃ (X → V) × (U → V) :=
+    (e.symm.arrowCongr (Equiv.refl V)).trans (Equiv.sumArrowEquivProdArrow _ _ _)
   exact (avg_transport splitTape (fun z => g z.1)).trans (avg_fst g)
 
 variable {I : Type} [Fintype I] {B : I → Type} [∀ i, Fintype (B i)]

@@ -705,3 +705,9 @@ proves the last change and flag restrictions for the description
 trace. With the final center cap it satisfies goodEnd. A step
 vanishing off that support transfers from the raw address to addr
 without changing any side cost.
+
+[HistoryVectors](../../src/Uniform2752InteriorHistoryVectors.lean)
+factors the actual Vector11 average into block probabilities. Each
+block uses its own injection into helper labels and one shared
+target digit. HistoryTape.avg_restrict now allows arbitrary finite
+nonempty alphabets.
