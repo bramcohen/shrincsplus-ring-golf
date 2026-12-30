@@ -2425,6 +2425,7 @@ globs = [
   "HT3LaunchSavedHitState",
   "HT3LaunchSavedState",
   "HT3LaunchSecondInsert2752",
+  "HT3LaunchSecondLeftKeep",
   "HT3LaunchSecondLoaded2752",
   "HT3LaunchSecondPair2752",
   "HT3LaunchSecondTable2752",
