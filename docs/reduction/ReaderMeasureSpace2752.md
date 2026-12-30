@@ -619,3 +619,6 @@ This is exactly Placement.stable. For the mask it suffices to apply
 Kept to any subset of the undefined positions, in particular the
 observed positions. This argument needs no replay on a second input
 as a premise.
+
+ReaderMeasureProposal2752 gives the exact acceptance criterion,
+injectivity and exclusion of all reads.
