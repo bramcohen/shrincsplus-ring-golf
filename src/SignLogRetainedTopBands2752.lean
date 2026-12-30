@@ -1,3 +1,4 @@
+import SignLogUpperHeaders2752
 import SignLogRetainedTopRoute2752
 
 /-! See SignLogRetainedTopRoute2752.md. -/
@@ -29,10 +30,46 @@ def parentHeader (K : Fin 4) (m i : Nat) : Word :=
   (treeKind 3 ||| (BitVec.ofNat 64 i <<< 16)) |||
     ((BitVec.ofNat 64 (shallow K 3 + 1) + BitVec.ofNat 64 m) <<< 28)
 
+-- RetainedFirstBandCost2752.md
+private theorem firstAtDepth {j d i e : ℕ} (hi : j < 412)
+    (lo : 2^d ≤ j) (up : j < 2^(d+1)) (off : j - 2^d = i)
+    (depth : d + e = 8) (small : e ≤ 1) :
+    savedHeader j = mergeHeader 2 3 i e := by
+  have pos := Nat.two_pow_pos d
+  have lg : Nat.log2 j = d := (Nat.log2_eq_iff (by omega)).2 ⟨lo,up⟩
+  have index : (Alias29.U2752.HT3.Frames.w j -
+      Alias29.U2752.HT3.Frames.origin j).toNat = i := by
+    rw [Alias29.U2752.HT3.Frames.origin,lg,BitVec.toNat_sub]
+    simp only [Alias29.U2752.HT3.Frames.w,BitVec.toNat_ofNat]
+    omega
+  have level : (Alias29.U2752.HT3.Frames.level j).toNat = e := by
+    rw [Alias29.U2752.HT3.Frames.level,lg,BitVec.toNat_sub,
+      show (8#64).toNat = 8 from rfl]
+    simp only [Alias29.U2752.HT3.Frames.w,BitVec.toNat_ofNat]
+    omega
+  apply BitVec.eq_of_toNat_eq
+  rw [savedHeader,Alias29.U2752.HT3.Frames.header,if_pos hi,
+    Alias29.U2752.LogHeap.Logical.Upper.merge_word
+      (Alias29.U2752.HT3.Frames.w j - Alias29.U2752.HT3.Frames.origin j)
+      (Alias29.U2752.HT3.Frames.level j) 0x3200 (by rw [index]; omega)
+      (by rw [level]; omega) (by decide),index,level,
+    show (0x3200 : Word).toNat = 12800 from rfl,mergeHeader,
+    BitVec.toNat_ofNat,BitVec.toNat_ofNat]
+  omega
+
+#print axioms firstAtDepth
+
 theorem firstTopBand : ∀ f : Fin 412,
     savedHeader (HT3.node f.val 1) =
       mergeHeader 2 3 (HT3.key f.val / 2) (if f.val < 312 then 0 else 1) := by
-  decide +kernel
+  intro f
+  have bound := f.isLt
+  unfold HT3.node HT3.leaf HT3.key
+  by_cases deep : f.val < 312
+  · simp only [if_pos deep]
+    apply firstAtDepth (d := 8) <;> omega
+  · simp only [if_neg deep]
+    apply firstAtDepth (d := 7) <;> omega
 
 theorem topBands (K : Fin 4) : ∀ m : Fin 7, m.val < topCount K →
     ∀ j : Fin (topHigh K / 2^(m.val+2) + 1), topLow K / 2^(m.val+2) ≤ j.val →
