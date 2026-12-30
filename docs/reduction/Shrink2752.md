@@ -275,3 +275,19 @@ try Load21A and a full consumer, and Cell12_16StepG together with
 the receipt. Record the sum of producer and consumer seconds and peak
 resident memory separately. Neither timing only the new producer nor
 timing a reflexive equality measures the full cost.
+
+## A shared decoder for the high rows
+
+Compute both outputs by recursion on the number of pairs r, before
+multiplying by the row gcd. Return (0,0) at zero. Otherwise set
+a to the low w-bit field if mask bit zero is set and to zero if
+clear. Let (b,p) be the recursive result with r−1 pairs and the
+mask shifted down one, shifting the word down w only in the set case.
+Return (a+b, a+2^(2s) p). Induction gives the sum of the decoded
+quotients and their polynomial at 2^(2s). Indeed a contributes the
+constant term and the tail multiplication raises each index by one.
+Multiply the first coordinate by 2g and the second by g(1+2^s)
+only after the scan. These identities hold for arbitrary inputs and
+the preceding finite reconstruction gives the original pair on the
+installed rows. Computing g once per row also avoids a multiply at
+each recursive call.
