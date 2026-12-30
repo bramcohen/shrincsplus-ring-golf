@@ -857,3 +857,7 @@ the same active prefix quantification, requiring just OrderAt on kept
 places and the above comparison at the actual sign message. Use runMatch
 on that usable column and apply the Evidence result. Neither the row
 nor its support is selected by looking at successful executions.
+
+ReaderInstalledHit2752 and ReaderInstalledPrior2752 supply priorEvidence
+from PhysicalPrior and the trace transport. They do not assume a matched
+terminal output as part of NumericRows. Queue verification is pending.
