@@ -379,3 +379,8 @@ header, one the one-block domain assumption and e the lifted atom map.
 
 Supply the atom law to ready, rewrite response by the draw law and
 apply Isolated.facts. All choices of coordinates precede v.
+
+ReaderOwnerLayout2752 implements this composition as Basis.facts.
+Basis.exterior and Basis.high concern only the permutation and carry.
+The remaining ready premise supplies machine execution on a good
+nonoverflowing tree, given the proved packet readbacks.
