@@ -33,7 +33,7 @@ are the note's `next` and `calls`).
 
 Named hypotheses: `Books l Inv`, the ledger preservation of each booked transition (the hypotheses
 of `rules_of`), and `offer : ∀ H t, RootHit l I H t → Offer H t`. They hold with `Inv` and `Offer`
-always true.
+always true (`books_true`).
 -/
 
 namespace Alias29.U2752.LogHeap.Logical.Traverse
@@ -73,6 +73,13 @@ structure Books (l : Layer) (Inv : Heap → Ledger → Prop) : Prop where
   rootHit : ∀ H L cu, Inv H L → Inv (H.cursored cu) (L.add (rowBook 0))
   rootResAdv : ∀ H L, Inv H L → Inv H.popped.advanced (L.add (rowBook 0))
   rootResHit : ∀ H L cu, Inv H L → Inv (H.popped.cursored cu) (L.add (rowBook 0))
+
+/-- `Books` is satisfiable: every ledger hypothesis holds for the invariant that is always true. -/
+theorem books_true (l : Layer) : Books l (fun _ _ => True) :=
+  ⟨fun _ _ _ => trivial,fun _ _ _ => trivial,fun _ _ _ _ _ _ _ => trivial,fun _ _ _ _ _ _ => trivial,
+    fun _ _ _ => trivial,fun _ _ _ _ _ => trivial,fun _ _ _ => trivial,fun _ _ _ _ _ => trivial,
+    fun _ _ _ => trivial,fun _ _ _ _ _ => trivial,fun _ _ _ => trivial,fun _ _ _ _ => trivial,
+    fun _ _ _ => trivial,fun _ _ _ _ => trivial⟩
 
 /-- The successor of a seek. -/
 def seekNext (l : Layer) (H : Heap) (L : Ledger) : Config :=
