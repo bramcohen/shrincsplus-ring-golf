@@ -690,3 +690,5 @@ This needs just 23 pooled Walk comparisons. It does not imply the
 69 separate width bounds.
 
 [SourceWalkUnion2752](../../src/SourceWalkUnion2752.lean) collects three weighted width lists separately for the direct and ordinary stage-seven tariffs.
+
+[SourceUnionBound2752](../../src/SourceUnionBound2752.lean) uses 23 aggregate Walk comparisons and the 26 packed direct comparisons for retain_union. All numerical comparisons remain open.
