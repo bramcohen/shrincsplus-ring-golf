@@ -15,7 +15,8 @@ set_option maxRecDepth 26000
 open RetainPacked2752.LaneFold (laneUnion laneUnion_eq)
 
 open RetainPacked2752 RetainPacked2752.Content RetainPacked2752.Pool
-open RetainPacked2752.WideRow RetainBatch2752 (value)
+open RetainPacked2752.WideRow
+open RetainBatch2752 (value)
 
 def adaptiveSeven (s : Config) :=
   if s.u ≤ 64 ∧ s.q ≤ 28 then fastRun s 7 else runShift s 7

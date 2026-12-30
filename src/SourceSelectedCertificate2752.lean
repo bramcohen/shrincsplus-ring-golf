@@ -15,7 +15,7 @@ set_option maxRecDepth 26000
 open RetainPacked2752.LaneFold (laneUnion laneUnion_eq)
 
 open RetainPacked2752 RetainPacked2752.Content RetainPacked2752.Pool
-open RetainPacked2752.WideRow RetainBatch2752 (value)
+open RetainBatch2752 (value)
 
 def selectedUnion (q : Nat) (ledger : List (List Nat)) (T : Tables)
     (w : Fin 3 → Nat) (s : Fin 3 → Config) :=
