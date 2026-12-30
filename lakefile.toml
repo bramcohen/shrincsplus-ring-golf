@@ -3916,6 +3916,7 @@ globs = [
   "Loads",
   "Local",
   "LocalLane",
+  "LocalRecordBinding2752",
   "LocalRecordCuts2752",
   "LocalRecordStart2752",
   "LowBalance2752",

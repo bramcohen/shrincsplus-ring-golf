@@ -165,3 +165,5 @@ merely by this induction.
 [LocalRecordCuts2752](../../src/LocalRecordCuts2752.lean) implements replay, column recovery and identification of a passing recorded packet.
 
 [LocalRecordStart2752](../../src/LocalRecordStart2752.lean) separates the positive-layer and active-owner membership premises.
+
+[LocalRecordBinding2752](../../src/LocalRecordBinding2752.lean) derives packed equality from Steps, the literal implications and a common pre-division record for the 41 quotients.
