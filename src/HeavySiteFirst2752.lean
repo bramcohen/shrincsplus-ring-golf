@@ -23,7 +23,7 @@ def first (triple z : Bool) (n : ℕ) : ℚ :=
   if z then
     if 9 ≤ n ∧ n ≤ 19 then Guard.directCap triple n + Guard.interiorCap triple n else 0
   else if 10 ≤ n ∧ n ≤ 19 then
-    if triple then tripleDirect n else direct n + 26 * Columns.rho n
+    if triple then tripleDirect n else direct n + 26 * Sieve.Columns.rho n
   else 0
 
 theorem first_bound (triple z : Bool) (n : ℕ) :
