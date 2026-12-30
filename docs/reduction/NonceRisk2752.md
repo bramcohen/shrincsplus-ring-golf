@@ -270,3 +270,7 @@ from the machine code. Those remain shared physical obligations.
 [NonceRisk.hI](../../src/Uniform2752NonceRisk.lean) takes PM as a
 constant multiplicity identity for every function of the deleted
 tuple. It applies activity before summing, retaining the full fibre.
+
+[NonceReplay](../../src/Uniform2752NonceReplay.lean) separates strict
+real-prefix exclusion from service agreement until a middle hit.
+The predicates are indexed by execution step on the two paths.
