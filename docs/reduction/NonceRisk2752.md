@@ -264,3 +264,9 @@ The argument removes cross-visit owner success replay from the marker
 count. It does not discharge PM, actual trace classification, the
 activity criterion, gate coverage, local record recovery or the writer
 from the machine code. Those remain shared physical obligations.
+
+## Lean transcription
+
+[NonceRisk.hI](../../src/Uniform2752NonceRisk.lean) takes PM as a
+constant multiplicity identity for every function of the deleted
+tuple. It applies activity before summing, retaining the full fibre.
