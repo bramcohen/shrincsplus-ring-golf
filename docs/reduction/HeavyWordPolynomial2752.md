@@ -37,3 +37,22 @@ After interchanging finite sums the resulting integer is the
 natural count of configurations with mask exactly M. Thus replacing
 it by its natural part preserves equality. Only after this step
 apply the entry tests, nonnegative fees and directed 320-bit ceiling.
+
+## Natural evaluation and rounding
+
+Let P(I) be the sum of the block polynomials for all target indices.
+Evaluate its displayed sums and products in naturals, replacing X by
+x. Use base B(I)=P(I)(1)+1. Every coefficient is ≤P(I)(1) by
+nonnegativity. The existing IncompleteKronecker.kron_decode then
+returns the h coefficient by division by B(I)^h and remainder
+modulo B(I), even for a zero polynomial. Finite distributivity
+commutes the signed inversion with the target sum. Consequently
+taking the natural part of the result loses nothing.
+
+The direction and rank denominator per block with L total draws is
+N·(16N)^L. The exact count includes all supported arrival choices,
+so it need not be at most this denominator. For the enhanced word
+use ceil(2^320·count / denominator)/2^320. The upper error is
+strictly below 2^−320. For the ordinary word keep exact division.
+Use the same choice throughout a bracket. Only nonnegative factors
+can be multiplied into these inequalities.
