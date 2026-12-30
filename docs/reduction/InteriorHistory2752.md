@@ -526,3 +526,8 @@ handles forced heads and live nonheads.
 [HistoryLinks](../../src/Uniform2752InteriorHistoryLinks.lean)
 derives the forced labels from stored last records and reduces
 the total bound to budgets on extendible unmatched prefixes.
+
+[HistoryWindow](../../src/Uniform2752InteriorHistoryWindow.lean)
+restricts the first quote to attainable dates.
+[HistoryExit](../../src/Uniform2752InteriorHistoryExit.lean)
+bounds the immediate exit by its single reserved unit.
