@@ -490,3 +490,10 @@ to 2,220,768,243 and spill to 3,752,528. The unchanged sum
 2,233,210,306 after the ceiling. The margin to 4,271·2^19
 is **6,023,742 ticks**. No extra price is needed for the
 history expansion, impossible-site suppression or the cutoff.
+
+## Transcription
+
+[HistoryTrace](../../src/Uniform2752InteriorHistoryTrace.lean) defines
+the reduced state, terminal address and description trace. It proves
+the cardinality and supplies the exit-mark implication.
+[HistoryPayment](../../src/Uniform2752InteriorHistoryPayment.lean) turns full payment into marked payment.
