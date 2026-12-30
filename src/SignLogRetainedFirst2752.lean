@@ -90,7 +90,7 @@ theorem StageReturn.firstMerge (stage : StageReturn x d l before out)
       (packCell out (Lower.chosen (lower l) (row x.p l) 0 pairs))
       (BitVec.ofNat 128 (Lower.label (lower l) (row x.p l) pairs out)) =
       packCell out (Lower.chosen (lower l) (row x.p l) 1 pairs) := by
-  obtain ⟨I,G,_,_,_,_,tree,arc,_,v,hit,view⟩ := stage.archive
+  obtain ⟨I,G,_,_,_,_,_,tree,arc,_,v,hit,view⟩ := stage.archive
   have same : I.tree = Verifier.DrawEntry.tree r.a (wireIndex l) :=
     BitVec.eq_of_toNat_eq (tree.trans (stage.treeNumberEq r).symm)
   have len : 0 < depth x.p l := by

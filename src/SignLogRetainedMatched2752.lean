@@ -41,7 +41,7 @@ theorem ArchiveAt.tags {p : Place} {l : Layer} {h : Hash} {pairs : Lower.Pairs}
         (Wire.pathMod (profile p) j) b ∧
       StoredTag (BitVec.ofNat 128 (readSibling t
         (Lower.sibling (lower l) (row p l) (m+1) pairs))) (Wire.pathMod (profile p) j) b := by
-  obtain ⟨I,G,_,_,_,_,_,arc,_,v,hit,view⟩ := hist
+  obtain ⟨I,G,_,_,_,_,_,_,arc,_,v,hit,view⟩ := hist
   have lim : m+1 ≤ depth p l := by
     have eq : depth p l = PathWire.count (profile p) (lower l) := by
       cases l with

@@ -1,4 +1,5 @@
 import SignLogRetainedReach2752
+import LowerLeafVisit
 import SignLogA5Triples2752
 import SignLogA5Packets2752
 import SignLogHeapOppTip2752
@@ -14,7 +15,7 @@ set_option autoImplicit false
 
 def ArchiveAt (h : Hash) (p : Place) (l : Layer) (s t : MachineState) : Prop :=
   ∃ (I : Inputs) (G : Heap) (st : MachineState) (calls : List Query),
-    Builder h l s st calls ∧ Shared l I st ∧ I.tree.toNat = treeNumber p l ∧
+    Builder h l s st calls ∧ Shared l I st ∧ LowerLeaf.All.Buffer l st t ∧ I.tree.toNat = treeNumber p l ∧
     Archive l I h G ∧ Links l G ∧ ∃ v, RootHit l I G v ∧ View v t
 
 #print axioms ArchiveAt

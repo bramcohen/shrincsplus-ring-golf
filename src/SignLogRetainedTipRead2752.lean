@@ -60,7 +60,7 @@ theorem KeptHead.tip (head : KeptHead r) (l : Layer)
     (stage : StageReturn x d l before (r.pr.first (lower l)))
     (pick : Picked x.p l (r.pr.pairs (lower l)) (r.pr.first (lower l))) :
     ∃ I H, r.tipRead l before I H := by
-  obtain ⟨I,G,st,calls,build,shared,tree,arc,_,v,hit,view⟩ := stage.archive
+  obtain ⟨I,G,st,calls,build,shared,_,tree,arc,_,v,hit,view⟩ := stage.archive
   obtain ⟨H,b,leaf,tip,nonce,value⟩ := arc.selectTip hit view pick
   have nn : nonces r.pr (wireIndex l) = Lower.nonce (r.pr.first (lower l))
       (Lower.chosen (lower l) (row x.p l) 0 (r.pr.pairs (lower l))) := by cases l <;> rfl

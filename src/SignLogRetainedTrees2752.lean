@@ -92,7 +92,7 @@ theorem StageReturn.merge (stage : StageReturn x d l before out)
       (Verifier.PathFold.words (treeKind q) (Verifier.DrawEntry.tree r.a q)
         (r.dirAt q >>> m) (BitVec.ofNat 64 (shallow (profileIndex r.a) q+1) + BitVec.ofNat 64 m)
         (Verifier.Last.ordered (r.dirAt q >>> m) (f m) (BitVec.ofNat 128 opposite))))) := by
-  obtain ⟨I,G,_,_,_,_,tree,arc,_,v,hit,view⟩ := stage.archive
+  obtain ⟨I,G,_,_,_,_,_,tree,arc,_,v,hit,view⟩ := stage.archive
   have same : I.tree = Verifier.DrawEntry.tree r.a (wireIndex l) :=
     BitVec.eq_of_toNat_eq (tree.trans (stage.treeNumberEq r).symm)
   rw [r.idx] at hm
