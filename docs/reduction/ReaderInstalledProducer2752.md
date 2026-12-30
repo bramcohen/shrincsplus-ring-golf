@@ -235,3 +235,31 @@ and the word equality at each matching candidate.
 
 ReaderInstalledOrdinary2752 constructs Menu.ordinary and proves
 disjointness on the physical domains.
+
+## Column source and projection to the old visit
+
+Define a physical Row V by menu : Menu V, seed : Loc → BitVec 256,
+salt : Message → BitVec 256 and tree : Raw CappedWriter.size Bool.
+For rows : Member F T a D R → Row V take
+
+    def source (rows : Member F T a D R → Row V) :
+        GenuineSource F T a D R Empty V
+
+with recordAt u = (rows u).menu.ordinary (rows u).seed
+(extend D ∅ u.val.2.2.1), the same seed in seedAt, the same salt
+and tree, and labels by empty elimination. The ordinary background
+is definitionally the extension. No agreement of ordinary background
+with genuine seed replies is asserted.
+
+Use a cell description with menu, seed S and hash h. For gate G
+at secret sk require equality of its Δ, Q, zavail and families with
+those of this ordinary record, G.sk = sk and
+
+    ∀ q, Gen sk q → ∀ c, deepAt G.Δ q = some c → c.2.2.val = 0 →
+      G.T q = S c.1.
+
+Call these properties Attached. On the installedGate all equalities
+are reflexive and the seed clause is installed_seed. Through fullGate
+use fullGate_genuine. Hence for the expanded template they hold on
+the member given by the first projection of the inverse link.
+This packages exactly the facts consumed at the old source visit.
