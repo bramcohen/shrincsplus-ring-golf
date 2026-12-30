@@ -112,8 +112,33 @@ private theorem arms : Selects 11 1 28 schedule := by
 def modulus (j : Nat) := if j < 412 then (Uniform2752.Top.row j).modulus else 0
 def capacity (j : Nat) := if j < 2 then 0 else Uniform2752.Top.cap j
 
+-- HT3FrameSchedule2752.md
 private theorem agree : ∀ j : Fin 824, schedule j.val = (modulus j.val, capacity j.val) := by
-  decide +kernel
+  intro j
+  have step (q : Prop) [Decidable q] (v : Uniform2752.Top.Row)
+      (x : Nat × Nat) (r : Uniform2752.Top.Row) (tail : (r.modulus,r.target) = x) :
+      ((if q then v else r).modulus,(if q then v else r).target) =
+        (if q then (v.modulus,v.target) else x) := by
+    split
+    · rfl
+    · exact tail
+  by_cases inner : j.val < 412
+  · simp only [schedule,modulus,capacity,Uniform2752.Top.cap,Uniform2752.Top.row,if_pos inner]
+    by_cases first : j.val < 2
+    · rw [if_pos first,if_pos first,if_pos first]
+    · rw [if_neg first,if_neg first,if_neg first]
+      symm
+      iterate 9 apply step
+      rfl
+  · have past (n : Nat) (le : n ≤ 412) : ¬ j.val < n :=
+      fun lt => inner (Nat.lt_of_lt_of_le lt le)
+    simp only [schedule,modulus,capacity,Uniform2752.Top.cap,if_neg inner,if_pos j.isLt,
+      if_neg (past 2 (by decide)),if_neg (past 4 (by decide)),if_neg (past 8 (by decide)),
+      if_neg (past 16 (by decide)),if_neg (past 32 (by decide)),if_neg (past 64 (by decide)),
+      if_neg (past 103 (by decide)),if_neg (past 128 (by decide)),if_neg (past 206 (by decide)),
+      if_neg (past 256 (by decide))]
+
+#print axioms agree
 
 theorem rows {s : MachineState} {j : Nat} (hp : s.pc = pc 11)
     (lo : 1 ≤ j) (hi : j < 824) (ix : s.getReg .x8 = BitVec.ofNat 64 j) :
