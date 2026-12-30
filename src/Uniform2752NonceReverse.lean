@@ -44,7 +44,7 @@ theorem pullStep (proj : Z → T) (read : Z → MapRow) (flat : Flat proj read)
   rw [fixed z y eq]
   exact ⟨le_rfl,le_rfl⟩
 
-structure Backward (Z T : Type) [Fintype Z] (k : ℕ) where
+structure Backward (Z T : Type) [Fintype Z] [DecidableEq T] (k : ℕ) where
   proj : ℕ → Z → T
   read : ℕ → Z → MapRow
   flat : ∀ i < k, Flat (proj i) (read i)
