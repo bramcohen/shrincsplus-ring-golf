@@ -27,11 +27,10 @@ variable {h : Height} {s t u v : MachineState} {j i k n : ℕ} {p : Place}
 open Stores (atByte)
 open Stores.Owner.Lazy (source peer drawn)
 open Stores.Owner.LogRows (Tagged)
-open Stores.OwnerOffer (Entry)
 open TopSeek (field draw other side first)
 open Alias29.U2752.LogHeads.Append (pointer)
 open Alias29.U2752.LogHeads.Scan (saved cur)
-open Reload (Lane RowData supply)
+open Reload (RowData supply)
 variable {x : Paid} {q : Word}
 
 theorem headField (a : Deep.AtHead h s u n) (off : ℕ) :
@@ -68,7 +67,7 @@ theorem headData (a : Deep.AtHead h s u n) (row : Lazy.Row s 1 n 0) : RowData u 
 
 theorem headLane (a : Deep.AtHead h s u n) (row : Lazy.Row s 1 n 0)
     (eq : h = height x.p) (ctrl : Control x s) (stack : s.getReg .x2 = 0x18d0)
-    (sup : Supply h u (peer 1 n) q) (entry : Entry q) : Lane h u := by
+    (sup : Supply h u (peer 1 n) q) (entry : Stores.OwnerOffer.Entry q) : Reload.Lane h u := by
   refine ⟨⟨sup.ready (by unfold peer; omega) entry,sup.parent,
     (a.regs _ (by decide)).trans ctrl.ctrl,?_,(a.regs _ (by decide)).trans stack⟩,
     headData a row,?_,?_⟩

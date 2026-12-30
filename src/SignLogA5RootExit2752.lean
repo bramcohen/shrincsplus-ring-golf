@@ -49,7 +49,7 @@ structure ExitLane (x : Paid) (h : Height) (c : ℕ → ℕ) (s u : MachineState
   space : Spacing h u
   heads : HeadRoom s → HeadRoom u
 
-theorem exitLane (eq : h = height x.p) (a : Lane h s) (ports : TopHash.Ports s)
+theorem exitLane (eq : h = height x.p) (a : Reload.Lane h s) (ports : TopHash.Ports s)
     (space : Spacing h s) (run : LogHeads.Scan.Result (scanning h s) u)
     (off : OffCursor s u) (wr : Write u b (incWord u))
     (pc : b.pc = h.seek) (inv : Inventory h b c) : ExitLane x h c s b := by
