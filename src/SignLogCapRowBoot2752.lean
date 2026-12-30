@@ -45,7 +45,7 @@ theorem launch_ready (paths : LogCap.BootPaths sk m)
   exact (boot_front (tree := tree) (mark := Signer.TopTokens.mark p) d.pc limit
     frame.state frame.counter frame.paid ⟨frame.bitmap,logInv_nil frame.log⟩
     ⟨frame.saved,frame.table,frame.tokens.tokens,frame.path,frame.high,frame.seed,frame.counts,
-      ⟨p,rfl,frame.tokens,Top.quotient_lt l,Top.quotient_lt r⟩,pads⟩).1
+      ⟨p,⟨rfl,frame.identity⟩,frame.tokens,Top.quotient_lt l,Top.quotient_lt r⟩,pads⟩).1
 
 local instance : DecidableEq Layer := Classical.typeDecidableEq _
 

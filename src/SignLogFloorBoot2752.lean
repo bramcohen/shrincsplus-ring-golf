@@ -36,7 +36,7 @@ theorem bootOfTop
     have pads : PadZero (bootRun sk m h).1 := by rw [same]; exact span.pads
     have inv : Carry (tailEntry sk m) tree h (mark p) (bootRun sk m h).1 :=
       ⟨frame.saved,frame.table,frame.tokens.tokens,frame.path,frame.high,frame.seed,frame.counts,
-        ⟨p,rfl,frame.tokens,Top.quotient_lt l,Top.quotient_lt r⟩,pads⟩
+        ⟨p,⟨rfl,frame.identity⟩,frame.tokens,Top.quotient_lt l,Top.quotient_lt r⟩,pads⟩
     have first := (boot_front d.pc limit frame.state frame.counter frame.paid
       ⟨frame.bitmap,logInv_nil frame.log⟩ inv).1
     rw [startup,evalWithAnswerFn_bind,evalWithAnswerFn_pure] at first
