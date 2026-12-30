@@ -57,7 +57,7 @@ theorem ringSplit (launch : Launch x d w) (cut : RingCut x d w u) :
   · subst k
     obtain ⟨r,ownerRow,pc,zero⟩ := zeroCaller c
     have frame := (LogCap.ring_frame x.scan f.ring f.table).move (frameAtReturn fr cf) sp
-    refine .inl ⟨r,t,join past (arrived_of_prefix (f.pre.trans left)),
+    refine .inl ⟨r,t,join past (arrived_of_prefix (f.pre.trans left.1)),
       frame.back x.scan ownerRow pc,zero,f.topBank.move kept,?_⟩
     have miss : ((stages x).r0 x.h x.p).2 = none := modelZero right other room
     change ((stages x).r3 x.h x.p).2.1 = true ∧ ((stages x).r2 x.h x.p).2.1 = true at bits

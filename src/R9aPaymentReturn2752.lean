@@ -36,7 +36,7 @@ theorem AtSelection.offer (sel : AtSelection x s t) :
 theorem Front.receipts (f : Front x d w y u s a b) (launch : Launch x d w) :
     receiptBudget x.h x.p (AtSelection x) s (model x y) 700000000 CYCLE_LIMIT := by
   have tail := Live.pairedReceipts f launch (startupBanksOfPaid x).2
-  obtain ⟨i,left,il⟩ := f.left
+  obtain ⟨i,left,il⟩ := f.actual
   obtain ⟨j,path,jl⟩ := f.permittedRun
   have room : 33688580 ≤ CYCLE_LIMIT := by decide
   have both := goodTrans x.h ownerStop (.leaf x.p) _ _ _ _ _ f.jump path
