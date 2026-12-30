@@ -13,7 +13,7 @@ set_option maxHeartbeats 800000
 theorem step_zero (v : List ℕ) (x y : ℕ) :
     (step v x y).getD 0 0 = v.getD 0 0 * x := by
   cases v
-  · exact (zero_mul x).symm
+  · exact (Nat.zero_mul x).symm
   · rfl
 
 theorem step_succ (v : List ℕ) (x y h : ℕ) :

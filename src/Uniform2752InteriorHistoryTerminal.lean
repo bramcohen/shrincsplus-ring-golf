@@ -15,25 +15,16 @@ open Uniform2752InteriorBandTargets Uniform2752InteriorBandValue
 variable {k : Fin 3} {q : ℕ}
 
 theorem last_change (x : Desc k q) : (change x 11).val = 0 := by
-  have j := x.date.isLt
   unfold change
   dsimp only
   split
-  · cases e : x.compulsoryArr with
-    | none =>
-      rw [dif_neg (by omega)]
-      rfl
-    | some p =>
-      obtain ⟨t,l⟩ := p
-      have lt := t.isLt
-      rw [dif_neg (by omega)]
-      rfl
+  · split <;> split <;> first | rfl | omega
   · rfl
 
 theorem quiet_flag (x : Desc k q) (n : ℕ) (late : 9 ≤ n) :
     (flag x (n+1)).val = 2 * (flag x n).val % 8 := by
   change (2 * (flag x n).val + sideBit x n) % 8 = _
-  have side : sideBit x n = 0 := dif_neg (not_lt.mpr late)
+  have side : sideBit x n = 0 := dif_neg (Nat.not_lt.mpr late)
   rw [side,Nat.add_zero]
 
 theorem last_flag (x : Desc k q) : (flag x 11).val = 0 ∨ (flag x 11).val = 4 := by
