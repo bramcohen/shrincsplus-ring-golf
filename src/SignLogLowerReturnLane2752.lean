@@ -59,12 +59,13 @@ structure SearchSpan (l : Layer) (I : Inputs) (h : Hash) (G : Heap) (qs : List Q
   reserve_eq : reserve t = reserve s
 
 theorem SeekStop.realize (stop : SeekStop l I h Inv ⟨H,.seek,L⟩ n)
-    (rules : FrameRules l I h (RootHit l I) Inv)
+    (books : Books l Inv)
     (inv : Inv H L) (sh : Shape l H none) (at0 : AtSeek l I H s) (cs : Caller l I s) :
     let c : Config := ⟨H,.seek,L⟩
     let z := (succ l I h)^[n] c
     ∃ t k, SearchSpan l I h z.H (trail l I h c n) L z.L s t k := by
   intro c z
+  have rules : FrameRules l I h (RootHit l I) Inv := step_frame books (fun _ _ x => x)
   obtain ⟨v,j,r,path,tr,fr,cap⟩ := frame_prefix (s := s) rules n c
     ⟨⟨at0,inv,sh⟩,fun e => by cases e⟩ stop.early
   have out : Outcome l I z.H v := (stopped_out stop.done r).1

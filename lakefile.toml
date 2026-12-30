@@ -5018,6 +5018,7 @@ globs = [
   "SignLogLowerReturnLane2752",
   "SignLogLowerReturnLead2752",
   "SignLogLowerReturnPermit2752",
+  "SignLogLowerReturnPrice2752",
   "SignLogLowerReturnRoom2752",
   "SignLogLowerReturnRoot2752",
   "SignLogLowerReturnSeek2752",
