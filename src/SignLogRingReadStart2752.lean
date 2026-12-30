@@ -58,7 +58,7 @@ theorem firstSeeksLogged (launch : Launch x d w) (ready : nextReady x d w .ht0 y
   refine ⟨s,a,b,⟨pre,fr,tab,ring,target,top,bank,stored,⟨pr,call,endAt,trail,inputs,marks⟩,
     salt,loggedJump _ _ _ rfl,run,traced.frame,
     .of_frame (fun q hq => traced.high q ((by decide : 0x800000 ≤ 0x830000).trans hq.1)),
-    traced.high,traced.high.top top,
+    traced.high,traced.high.top top.small,
     ?_,traced.fresh,traced.headers,traced.fields,traced.high.next bank,traced.trace,run.initial,?_,⟨i,left,by omega⟩,j,right,by omega⟩,log⟩
   · intro q hq
     have lo : 0x70678 ≤ q.toNat := by omega
