@@ -756,3 +756,10 @@ implements the augmented draw and proves the early, last and column
 bit projections and the mean comparison. [HistoryProduct](../../src/Uniform2752InteriorHistoryProduct.lean)
 combines it with disjoint intervals and the actual vector law into
 a single bound on the positive prescriptions of one assignment.
+
+[HistoryResidues](../../src/Uniform2752InteriorHistoryResidues.lean)
+identifies the exact fresh numerator with the cardinality of
+Fresh.ownerPairs via quotient and remainder.
+[HistoryCarried](../../src/Uniform2752InteriorHistoryCarried.lean)
+reads the trace vertex at an arbitrary boundary and proves the
+free, compulsory and no-change intervals and their forward rules.
