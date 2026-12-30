@@ -861,3 +861,41 @@ nor its support is selected by looking at successful executions.
 ReaderInstalledHit2752 and ReaderInstalledPrior2752 supply priorEvidence
 from PhysicalPrior and the trace transport. They do not assume a matched
 terminal output as part of NumericRows. Queue verification is pending.
+
+## 16. Route the ticket table before the draw
+
+The numeric table in §15 can be built from a partial record lookup indexed
+by the place and the ticket. Let Values carry only saved slots, the two
+ring sibling values, a bank of 21 marks, four nonces, the ring nonce, four
+leaf quotients and the sibling vector. For a given pair of roots and a
+fixed activity predicate define
+
+```lean
+def table (pair : Node × Node) (active : Place → Prop)
+    (get : Place → TicketRow.Key → Option Values) (q : TicketRow.Key) : Option TicketRow :=
+  (pick (mark pair) (BitVec.ofFin q.2)).bind fun p =>
+    if active p then (get p q).map (fun v => v.row pair p) else none
+```
+
+Here v.row fills in profile p and Top.quotient of the opposite root
+(right when the fourth place index is below 256, left otherwise). This
+tests routing on every ticket and is fixed independently of all reached
+offers. No salt is stored. For a paid success x use q = (x.r,x.a.toFin).
+The selected place is x.p by selectPhys_some. Determinism of the scan
+with the same sk and h gives x.roots = pair from x.top. Consequently
+
+```lean
+active x.p → get x.p q = some v →
+  table x.roots active get q = some (v.row x.roots x.p)
+```
+
+To prove NumericRows for this table it suffices at the callback r to
+supply the lookup equation, SavedLink on the projected row, and the
+remaining coordinate identities of Values. For the sibling entries use
+the values at r.pr.earlier.siblingAt rather than any comparison with a
+returned path. The source_at lemma and r.source give exactly the required
+opposite values. The profile equality is r.idx reversed. The salt field
+follows from Paid.salt_eq, and the root equality is definitional by
+Paid.across. This gives TicketRow.Sources and hence the NumericRows
+conclusion. The physical lookup and saved-slot comparison still have to
+come from the exposed menu.
