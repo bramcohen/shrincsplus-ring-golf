@@ -29,8 +29,8 @@ variable {l : Layer} {I : Inputs} {h : Hash} {p : Place}
   {c : Fin (newCT (parent l).idx)} {f : Index → Ans} {xs : List Index}
 
 theorem distinct_exit {t : MachineState}
-    (good : Prefix SignerLog.image h (stop l) w t n) (hit : t.pc = successPC l)
-    (bad : Prefix SignerLog.image h (stop l) w u m) (miss : u.pc = missPC l) : False := by
+    (good : Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) w t n) (hit : t.pc = successPC l)
+    (bad : Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) w u m) (miss : u.pc = missPC l) : False := by
   have a := good.finish (.inl (.inl hit)) (Nat.le_add_right n m)
   have b := bad.finish (.inl (.inr (.inl miss))) (Nat.le_add_left m n)
   have same : t = u := congrArg Prod.fst (a.symm.trans b)
@@ -47,7 +47,7 @@ theorem installed_no_miss
     {A : Config → List Index → Prop} (pred : Predicts l I h o f A)
     (front : A (initial l) xs)
     (win : lost (strictHit c) (matchOffer c) f xs 14 = false)
-    (bad : Prefix SignerLog.image h (stop l) w u m) (miss : u.pc = missPC l) : False := by
+    (bad : Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) w u m) (miss : u.pc = missPC l) : False := by
   obtain ⟨_,env,zero,pre⟩ := Offers.after_builder req tab lead built
   have frame := Offers.installed ready
   have saved := ready.mem 0xb2000 (by decide) (by decide) (.inr (by cases l <;> decide))
