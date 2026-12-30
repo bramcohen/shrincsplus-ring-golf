@@ -5437,6 +5437,7 @@ globs = [
   "SourceTicketSupport2752",
   "SourceTopLoss2752",
   "SourceWalkArithmetic2752",
+  "SourceWalkExact2752",
   "SourceWalkGrid2752",
   "Sparse",
   "Split",

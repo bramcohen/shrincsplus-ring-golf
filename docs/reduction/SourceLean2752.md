@@ -145,3 +145,5 @@ budget checks from the expensive Z bounds. The functional uses ingress
 on the already encoded young rows, preserving the original incoming
 digits. It can subsequently be evaluated by a sparse population
 induction without changing this target.
+
+[SourceWalkExact2752](../../src/SourceWalkExact2752.lean) proves ForwardBound and the exact combined mass identity at the first population unit.
