@@ -429,3 +429,35 @@ without rational arithmetic. It does not yet evaluate the prefix.
 [SourceTerminal2752](../../src/SourceTerminal2752.lean) computes the full grouped terminal as a natural at 1278 bits on every feasible marked state.
 
 [SourceDirectRow2752](../../src/SourceDirectRow2752.lean) applies terminalNat_eq through the installed common prefix to upper-bound commonPairRow.
+
+### Prefix with no rounding of intermediate states
+
+A common natural scale also works for the seven prefix steps. Write
+the actual commonRate as r/d with d>0. Use 1/1 at b=0, u/(u−1)
+at b=1,2, then 31/30, 481/480 and 1/1. This is a finite check
+over three widths and eleven stage indices. For a continuation G/U
+each integral-rate scan at rate r has numerator
+
+    ∑ i≤n choose(n,i) r^i G(i)
+
+and denominator U. For the free scan at rate r/d multiply each
+summand by d^(q−i) and use denominator d^q U. This works because
+n=q−size≤q even on an infeasible state. The two dual scans use
+only integral rates 4 and 2 and hence preserve the denominator.
+In the paired sum, multiply each natural continuation by the
+corresponding aTick before adding the flags, retaining the cutoff
+n<26. This adds a factor 2^500 to the denominator. Induct on prefix
+length with arbitrary state, starting at terminalNat and 2^1278.
+The fixed denominator factor at each step is d^q 2^500. A separate
+Sound premise is unnecessary because the arbitrary continuation
+has already replaced the original terminal on the reachable states.
+
+At the root sum only positive i and multiply by choose(q,i)(u−1)^(q−i).
+Sum the four position numerators before division by u^q times the
+prefix denominator. For each width use widthConstant and the pooled
+coefficient, as for Walk. A shared denominator for all three widths
+is widthDen times the product of their three root units. Multiply
+each width numerator by the other two units and sum. Cross multiply
+against the direct allowance at 512 bits. This supplies a purely
+natural reference for every direct comparison, though the unshared
+recurrence is too expensive to use directly for full kernel evaluation.
