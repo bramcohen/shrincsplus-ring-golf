@@ -137,3 +137,6 @@ same at the old packet and rewrite by equality of operands. Project
 both sides using unfoldU. This argument never asks for agreement on
 a discarded packet and therefore survives adaptive choice of its
 address.
+
+ReaderInstalledDeep2752 gives the recursion, the ordinary Prescribed
+proof, and invariance of U under edits outside the genuine reads.
