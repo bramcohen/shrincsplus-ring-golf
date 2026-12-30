@@ -90,3 +90,9 @@ requiring the state invariant. Consequently the fold and
 its finish agree for arbitrary descriptors. Time the complete
 forward evaluation after substitution to include any costs
 of passing selected vectors from preceding steps.
+
+The smaller single-file probe for complete ratesN on band zero
+took 4.70 s and peaked at 1696048 KiB. For comparison the
+earlier ratesF timing in the same harness was 5.03 s and
+1831024 KiB. This gain alone is insufficient for the full
+time gate. The equality ratesN_eq is unconditional.
