@@ -992,3 +992,5 @@ number of potential callback calls per i,p drops from
 (A+1)(B+1)(n+1) to A+B+n+1 before any zero skipping.
 
 [SourceBinomial2752](../../src/SourceBinomial2752.lean) proves the closed product evaluation and each extracted prefix digit for n at most q.
+
+[SourceBinomialScan2752](../../src/SourceBinomialScan2752.lean) proves prefix_fold by exchanging finite sums, then proves the fused scatter has identical value under every continuation.
