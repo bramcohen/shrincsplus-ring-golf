@@ -1469,3 +1469,5 @@ Use the installed certificates allRanks and HistU16B8N1.checked and
 fall back to the original peak outside q≤28 and j≤q. This removes
 the entire t loop and allows the two-line short packet throughout
 the front.
+
+[SourceLateFlags2752](../../src/SourceLateFlags2752.lean) separates the mask sum from the late-entry gate for arbitrary flags and proves nonnegativity of the tariff difference.
