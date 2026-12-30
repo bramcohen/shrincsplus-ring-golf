@@ -857,22 +857,7 @@ noncomputable def detPhases (B : Books l Inv) (offer : ∀ H t, RootHit l I H t 
   spent := fun c => c.L.steps
   next := succ l I h
   calls := queries l I h
-  rule := by
-    rintro ⟨H,ph,L⟩ s ⟨⟨pr,inv,sh⟩,_⟩ nd
-    cases ph with
-    | seek => exact det_seek_step pr inv sh B
-    | tip => exact det_tip_step B.tipInv ⟨pr,inv,sh⟩
-    | row =>
-      by_cases d : 2 ≤ H.active
-      · exact det_row_step B.rowAdv B.rowHit ⟨pr,inv,sh⟩ d
-      · have a1 : 1 ≤ H.active := pr.1.active.1
-        exact det_root_row_step B.rootAdv B.rootHit offer ⟨pr,inv,sh⟩ (by omega)
-    | matched li ri => exact det_match_step pr inv sh B
-    | resume n =>
-      by_cases d : 4 ≤ H.active
-      · exact det_resume_step B.resAdv B.resHit ⟨pr,inv,sh⟩ d
-      · exact det_root_resume_step B.rootResAdv B.rootResHit offer ⟨pr,inv,sh⟩ (by omega)
-    | stopped => exact absurd rfl nd
+  rule := fun c s r nd => HeadDet.forget (head_step (h := h) B offer c s r nd)
 
 /-- Keep the starting state fixed throughout the existing phase induction. -/
 noncomputable def headPhases (start : MachineState) (B : Books l Inv)
