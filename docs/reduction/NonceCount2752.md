@@ -501,3 +501,32 @@ limbs and clear the third. Therefore seedClose applies with
 S = sampled sk h. The AllRows proof now yields both copied
 operands of every realized quarter, for the hash of that witness.
 This conclusion does not assume equality with a different hash.
+
+### Transfer to the trial and construction of MachineBlocks
+
+Every deep packet at widen (packed p) is permitted for leaf p.
+Use the canonical triples for its two arbitrary operands and the
+serial of its location. By deepAddress this is exactly the menu
+query, and Chain.allowed applies to the physical header. All such
+queries belong to the bank regardless of whether their form is
+active. For g and q with LocalReads D p g q, prove equality of
+U (sampled sk g) g l and U (sampled sk q) q l for every l at
+this position by induction on Installed.height. A seed uses
+the deep packet with the key operand and out uses zero. Every
+unary or pair dependency preserves the position and strictly
+decreases height. Thus the generated operands agree, and the
+hashes agree on the resulting query. This proves equality of
+physicalZeros without requiring agreement at another position.
+
+On the actual trial, seed_congr with readSeed and labels_eq
+with readDeep identify physicalZeros with the attached gate's
+siteZeros. For a successful physicalBlock unfold ofRetained.
+The empty branch contradicts success. The chosen retained
+snapshot gives operands at its witness hash by realOperands.
+Transfer those zeros as above, apply readRank to membership
+in the filtered live set and transport by AtRank.transfer.
+The offer implication is Block.success_of_offered. Therefore
+MachineBlocks needs only the cache equality to the projection
+of the physical blocks with their valid pointer requests, plus
+the ordinary bank inclusion. No equality between two selected
+witnesses, or between their scan prefixes, enters this argument.
