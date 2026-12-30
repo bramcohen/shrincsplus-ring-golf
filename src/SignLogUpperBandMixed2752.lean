@@ -30,19 +30,78 @@ variable {lo hi b f g u₁ v₁ u₂ v₂ : ℕ}
 open UpperModel (plain deep shallow block htZero htOne htTwo numberZero numberOne numberTwo)
 open UpperModel (index side number model Ports)
 
+private theorem interval1_9_0 : RegionOK .ht1 9 0 0 480 1 9 := by
+  refine regionInterval (by decide) ?_
+  intro j low high
+  change LogHeap.schedule .ht1 (512+j) = (1,9)
+  simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
+
+#print axioms interval1_9_0
+
+private theorem interval1_8_240 : RegionOK .ht1 8 1 240 256 1 9 := by
+  refine regionInterval (by decide) ?_
+  intro j low high
+  change LogHeap.schedule .ht1 (256+j) = (1,9)
+  simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
+
+#print axioms interval1_8_240
+
+private theorem interval1_8_0 : RegionOK .ht1 8 1 0 240 1 69 := by
+  refine regionInterval (by decide) ?_
+  intro j low high
+  change LogHeap.schedule .ht1 (256+j) = (1,69)
+  simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
+
+#print axioms interval1_8_0
+
+private theorem interval1_7_0 : JoinOK .ht1 1 7 2 0 120 81 := by
+  refine ⟨by decide,by decide,by decide,?_⟩
+  refine regionInterval (by decide) ?_
+  intro j low high
+  change LogHeap.schedule .ht1 (128+j) = (16,81)
+  simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
+
+#print axioms interval1_7_0
+
+private theorem interval1_6_0 : JoinOK .ht1 1 6 3 0 60 140 := by
+  refine ⟨by decide,by decide,by decide,?_⟩
+  refine regionInterval (by decide) ?_
+  intro j low high
+  change LogHeap.schedule .ht1 (64+j) = (17,140)
+  simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
+
+#print axioms interval1_6_0
+
+private theorem interval1_7_120 : RegionOK .ht1 7 2 120 128 1 81 := by
+  refine regionInterval (by decide) ?_
+  intro j low high
+  change LogHeap.schedule .ht1 (128+j) = (1,81)
+  simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
+
+#print axioms interval1_7_120
+
+private theorem interval1_6_60 : JoinOK .ht1 1 6 3 60 64 140 := by
+  refine ⟨by decide,by decide,by decide,?_⟩
+  refine regionInterval (by decide) ?_
+  intro j low high
+  change LogHeap.schedule .ht1 (64+j) = (17,140)
+  simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
+
+#print axioms interval1_6_60
+
 set_option maxHeartbeats 5000000 in
 def oneBands : Band .ht1 1 9 0 1 (htOne false) × Band .ht1 1 9 1 2 (htOne true) :=
-  let low := Band.squared 9 0 480 deepBand 9 (by decide) (by decide) (by decide +kernel)
-  let high := Band.squared 8 240 256 shallowBand 9 (by decide) (by decide) (by decide +kernel)
+  let low := Band.squared 9 0 480 deepBand 9 (by decide) (by decide) interval1_9_0
+  let high := Band.squared 8 240 256 shallowBand 9 (by decide) (by decide) interval1_8_240
   let z := (Band.squared 8 0 240 low 69 (by decide) (by decide)
-    (by decide +kernel)).raise 1 111 le_rfl
-  let a := halfBand 1 7 0 120 z (by decide +kernel)
-  let b := halfBand 1 6 0 60 a (by decide +kernel)
+    interval1_8_0).raise 1 111 le_rfl
+  let a := halfBand 1 7 0 120 z interval1_7_0
+  let b := halfBand 1 6 0 60 a interval1_6_0
   let c := halfBand 1 5 0 30 b (by decide +kernel)
   let d := halfBand 1 4 0 15 c (by decide +kernel)
   let x := (Band.squared 7 120 128 high 81 (by decide) (by decide)
-    (by decide +kernel)).raise 1 303 (by decide)
-  let y := halfBand 1 6 60 64 x (by decide +kernel)
+    interval1_7_120).raise 1 303 (by decide)
+  let y := halfBand 1 6 60 64 x interval1_6_60
   let w := halfBand 1 5 30 32 y (by decide +kernel)
   let v := halfBand 1 4 15 16 w (by decide +kernel)
   let f := fixedBand 1 3 0 7 d d (by decide) (by decide +kernel)

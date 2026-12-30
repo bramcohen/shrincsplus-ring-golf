@@ -29,11 +29,79 @@ variable {c d m : ℕ} {k : Fin 3} {ds : List (ℕ × ℕ)} {dec : Ans → Label
 variable {lo hi b f g u₁ v₁ u₂ v₂ : ℕ}
 open UpperModel (plain deep shallow block htZero htOne htTwo numberZero numberOne numberTwo)
 
+/-- ReaderCostRegions2752.md. Check a constant schedule interval without
+reducing the list, including its discarded prefix. -/
+theorem regionInterval
+    (bounds : 1 ≤ d ∧ d+1+m = height l ∧ hi ≤ 2^d ∧ hi ≤ 1024 ∧ 2^d+hi ≤ count l / 2)
+    (atIndex : ∀ j, lo ≤ j → j < hi → LogHeap.schedule l (2^d+j) = (b,n)) :
+    RegionOK l d m lo hi b n := by
+  obtain ⟨pos,rank,off,lim,room⟩ := bounds
+  refine ⟨pos,rank,off,lim,room,List.all_eq_true.mpr ?_⟩
+  intro j mem
+  rw [decide_eq_true_eq]
+  rcases lt_or_ge j lo with lt | ge
+  · exact .inl lt
+  · exact .inr (atIndex j ge (List.mem_range.mp mem))
+
+#print axioms regionInterval
+
+private theorem interval0_8_0 : RegionOK .ht0 8 0 0 256 1 64 := by
+  refine regionInterval (by decide) ?_
+  intro j low high
+  change LogHeap.schedule .ht0 (256+j) = (1,64)
+  simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
+
+#print axioms interval0_8_0
+
+private theorem interval0_7_0 : JoinOK .ht0 0 7 1 0 128 74 := by
+  refine ⟨by decide,by decide,by decide,?_⟩
+  refine regionInterval (by decide) ?_
+  intro j low high
+  change LogHeap.schedule .ht0 (128+j) = (16,74)
+  simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
+
+#print axioms interval0_7_0
+
+private theorem interval0_6_0 : JoinOK .ht0 0 6 2 0 64 129 := by
+  refine ⟨by decide,by decide,by decide,?_⟩
+  refine regionInterval (by decide) ?_
+  intro j low high
+  change LogHeap.schedule .ht0 (64+j) = (16,129)
+  simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
+
+#print axioms interval0_6_0
+
+private theorem interval2_8_0 : RegionOK .ht2 8 0 0 256 1 64 := by
+  refine regionInterval (by decide) ?_
+  intro j low high
+  change LogHeap.schedule .ht2 (256+j) = (1,64)
+  simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
+
+#print axioms interval2_8_0
+
+private theorem interval2_7_0 : JoinOK .ht2 2 7 1 0 128 105 := by
+  refine ⟨by decide,by decide,by decide,?_⟩
+  refine regionInterval (by decide) ?_
+  intro j low high
+  change LogHeap.schedule .ht2 (128+j) = (8,105)
+  simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
+
+#print axioms interval2_7_0
+
+private theorem interval2_6_0 : JoinOK .ht2 2 6 2 0 64 135 := by
+  refine ⟨by decide,by decide,by decide,?_⟩
+  refine regionInterval (by decide) ?_
+  intro j low high
+  change LogHeap.schedule .ht2 (64+j) = (32,135)
+  simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
+
+#print axioms interval2_6_0
+
 def zeroBand : Band .ht0 1 8 0 2 htZero :=
   let z := (Band.squared 8 0 256 plainBand 64 (by decide) (by decide)
-    (by decide +kernel)).raise 0 80 le_rfl
-  let a := halfBand 0 7 0 128 z (by decide +kernel)
-  let b := halfBand 0 6 0 64 a (by decide +kernel)
+    interval0_8_0).raise 0 80 le_rfl
+  let a := halfBand 0 7 0 128 z interval0_7_0
+  let b := halfBand 0 6 0 64 a interval0_6_0
   let c := halfBand 0 5 0 32 b (by decide +kernel)
   let d := halfBand 0 4 0 16 c (by decide +kernel)
   let f := halfBand 0 3 0 8 d (by decide +kernel)
@@ -43,9 +111,9 @@ def zeroBand : Band .ht0 1 8 0 2 htZero :=
 
 def twoBand : Band .ht2 1 8 0 2 htTwo :=
   let z := (Band.squared 8 0 256 doubleBand 64 (by decide) (by decide)
-    (by decide +kernel)).raise 2 96 le_rfl
-  let a := halfBand 2 7 0 128 z (by decide +kernel)
-  let b := halfBand 2 6 0 64 a (by decide +kernel)
+    interval2_8_0).raise 2 96 le_rfl
+  let a := halfBand 2 7 0 128 z interval2_7_0
+  let b := halfBand 2 6 0 64 a interval2_6_0
   let c := halfBand 2 5 0 32 b (by decide +kernel)
   let d := halfBand 2 4 0 16 c (by decide +kernel)
   let f := halfBand 2 3 0 8 d (by decide +kernel)
