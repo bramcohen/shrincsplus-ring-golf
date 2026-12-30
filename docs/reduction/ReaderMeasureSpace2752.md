@@ -881,3 +881,6 @@ at the actual true packet.
 ReaderMeasureFactory2752 supplies Direct with the installed
 column and the four families. Factory.raw reads back the initial
 raw table at the genuine indexed requests.
+
+ReaderMeasureMatch2752.Factory.placement and Factory.kept
+discharge both matching obligations from the same snapshot.
