@@ -1243,3 +1243,5 @@ n>5 by the singleton sum identity.
 [SourceWideDigit2752](../../src/SourceWideDigit2752.lean) proves that a single widened word recovers every sector of a weighted sum of arbitrary basis words without a mass cap.
 
 [SourceWideEmit2752](../../src/SourceWideEmit2752.lean) proves wideEmit_eq for every destination valuation, including the reset at s=c.
+
+[SourceWideFallback2752](../../src/SourceWideFallback2752.lean) replaces the large fallback only and proves wideVec_eq without a load or mass hypothesis.
