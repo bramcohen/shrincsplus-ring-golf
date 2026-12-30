@@ -1313,3 +1313,5 @@ this sum and exchange e with the sector index to obtain wideEmit_eq.
 [SourceLate2752](../../src/SourceLate2752.lean) identifies all ordinary and fresh continuation prices with the width-16 prices from stage five onward.
 
 [SourceLateEntries2752](../../src/SourceLateEntries2752.lean) handles all three young lists in one merge, retaining each original multiplier and mass function.
+
+[SourceLatePool2752](../../src/SourceLatePool2752.lean) proves a pooled run through stages five and six has the original weighted value for every continuation. On a dense synthetic 9 by 17 block with 5000-bit radix exponent, separate, direct pooled and widened pooled arithmetic took 3.32, 4.87 and 6.81 ms before grouping. All three kernel test equalities used no axioms. Pooling remains optional.
