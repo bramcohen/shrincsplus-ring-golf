@@ -9848,6 +9848,7 @@ globs = [
   "Uniform2752NonceKeygen",
   "Uniform2752NonceLaunch",
   "Uniform2752NonceLimb",
+  "Uniform2752NonceMachineAddress",
   "Uniform2752NonceMean",
   "Uniform2752NonceMeasured",
   "Uniform2752NonceMenuView",
