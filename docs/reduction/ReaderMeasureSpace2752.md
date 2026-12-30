@@ -821,3 +821,6 @@ directions and preserves the exact set of observed row positions.
 ReaderMeasureFoot2752.Policy.foot is computed from the four
 upper levels, live owner queries, endpoints and optional fixed
 coordinates. Policy.kept works for any larger set.
+
+ReaderMeasureFootStable2752 proves Policy.stable and freeze_eq.
+The entire partial table is invariant under off-record writes.
