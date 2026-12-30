@@ -77,14 +77,14 @@ theorem translated (start : site k x t = site k r t) (d : ℕ) :
     refine ⟨site k r t,0,0,by decide,by decide,?_⟩
     simp only [Nat.add_zero,Nat.mod_eq_of_lt
       (show site k r t < 2049 from ((Event.path k r).site t).isLt)]
-    exact start
+    exact ⟨start,True.intro⟩
   | succ d ih =>
     obtain ⟨b,i,j,hi,hj,hx,hr⟩ := ih
     refine ⟨2*b,2*i+(Event.turn x (t+d)).toNat,2*j+(Event.turn r (t+d)).toNat,
       ?_,?_,?_,?_⟩
-    · rw [pow_succ]
+    · rw [Nat.pow_succ]
       cases Event.turn x (t+d) <;> simp only [Bool.toNat_true,Bool.toNat_false] <;> omega
-    · rw [pow_succ]
+    · rw [Nat.pow_succ]
       cases Event.turn r (t+d) <;> simp only [Bool.toNat_true,Bool.toNat_false] <;> omega
     · rw [← Nat.add_assoc,moves,hx,next_site]
     · rw [← Nat.add_assoc,moves,hr,next_site]
@@ -99,7 +99,7 @@ theorem noArrival (start : site k x t = site k r t) {s : ℕ}
   have eq := arrive.1
   unfold arrivalSite at eq
   rw [hx,hr] at eq
-  exact short_arith b i j (Event.turn r s).toNat (hi'.trans_le cap) (hj.trans_le cap)
+  exact short_arith b i j (Event.turn r s).toNat (Nat.lt_of_lt_of_le hi' cap) (Nat.lt_of_lt_of_le hj cap)
     (by cases Event.turn r s <;> decide) eq
 
 #print axioms congruent
