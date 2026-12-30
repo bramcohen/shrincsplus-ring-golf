@@ -68,9 +68,9 @@ structure SameFields (loc : Query → P) (p : P) (d e : GateView K V) : Prop whe
   zeros : d.Q.zeros = e.Q.zeros
   values : d.Q.Z = e.Q.Z
   available : d.release = e.release
-  cells : d.up.cells = e.up.cells
+  cells : ∀ q, d.up.chain q → q ∈ e.up.cells
   chain : d.up.chain = e.up.chain
-  give : d.up.uavail = e.up.uavail
+  give : ∀ q, d.up.chain q → ∀ es, d.up.uavail es q = e.up.uavail es q
   operand : ∀ q ∈ d.up.cells, d.up.chain q →
     d.up.liveOp q = e.up.liveOp q ∧ d.up.liveLab q = e.up.liveLab q
   middle : ∀ q, loc q ≠ p → d.md.decode q = e.md.decode q
@@ -87,10 +87,10 @@ theorem SameFields.hit (s : SameFields loc p d e) {q : Query} {es : History Capp
     rw [s.zeros,s.values,s.available] at hit
     exact .inr (.inl ⟨r,dc,hit⟩)
   · obtain ⟨a,b⟩ := s.operand q mem chain
-    rw [s.cells] at mem
+    have member := s.cells q chain
+    rw [s.give q chain es] at give
     rw [s.chain] at chain
-    rw [s.give] at give
-    exact .inr (.inr (.inl ⟨mem,chain,give,a.symm.trans (op.trans b)⟩))
+    exact .inr (.inr (.inl ⟨member,chain,give,a.symm.trans (op.trans b)⟩))
   · exact .inr (.inr (.inr ⟨ne,r,(s.middle q ne).symm.trans dc,(s.slot q ne r dc).hit es hit⟩))
 
 #print axioms SameSlot.hit
