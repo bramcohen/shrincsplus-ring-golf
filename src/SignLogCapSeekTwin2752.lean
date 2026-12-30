@@ -264,4 +264,102 @@ theorem twin_hit (pc : s.pc = twinAt t) (ne : s.getReg .x16 ≠ s.getReg .x8)
       MachineState.getReg_setReg_ne _ _ _ _ h26.symm, MachineState.getReg_setReg_ne _ _ _ _ h19.symm]
 
 #print axioms twin_hit
+/-- Record x holds the new digest (x13, x15). -/
+def Eqd (s : MachineState) (x : Word) :=
+  s.getMem x = s.getReg .x13 ∧ s.getMem (x+8) = s.getReg .x15
+
+theorem sw_congr {u v : MachineState} (e : u.mem = v.mem) (a : Word) (x : BitVec 32) :
+    (u.setWord32 a x).mem = (v.setWord32 a x).mem := by
+  unfold MachineState.setWord32 MachineState.setMem MachineState.getMem
+  simp only [e]
+
+private theorem rec_ne {q : Word} {a n : Nat} (fit : q.toNat + 32*n < 2^64) (lt : a < n) :
+    q + BitVec.ofNat 64 (32*a) ≠ q + BitVec.ofNat 64 (32*n) := by
+  intro e
+  have := congrArg BitVec.toNat e
+  rw [BitVec.toNat_add, BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_ofNat,
+    Nat.mod_eq_of_lt (by omega : 32*a < 2^64), Nat.mod_eq_of_lt (by omega : 32*n < 2^64),
+    Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)] at this
+  omega
+
+private theorem miss_run (pc : s.pc = twinAt t) (n : Nat) {q : Word}
+    (start : s.getReg .x16 = q) (last : s.getReg .x8 = q + BitVec.ofNat 64 (32*n))
+    (fit : q.toNat + 32*n < 2^64)
+    (spans : ∀ a < n, Span (q + BitVec.ofNat 64 (32*a)) 32) :
+    ∀ a ≤ n, (∀ b < a, ¬ Eqd s (q + BitVec.ofNat 64 (32*b))) →
+      ∃ v k, Prefix image h (Site.owner t).cut s v k ∧ k ≤ 7*a ∧ v.pc = twinAt t ∧
+        v.mem = s.mem ∧ v.getReg .x16 = q + BitVec.ofNat 64 (32*a) ∧
+        ∀ r, r ≠ .x16 → r ≠ .x19 → v.getReg r = s.getReg r := by
+  intro a
+  induction a with
+  | zero =>
+    intro _ _
+    exact ⟨s, 0, .refl, le_rfl, pc, rfl, by rw [start]; exact (BitVec.add_zero _).symm,
+      fun _ _ _ => rfl⟩
+  | succ a ih =>
+    intro le no
+    obtain ⟨v, k, run, bound, vpc, vmem, v16, vr⟩ := ih (by omega) (fun b hb => no b (by omega))
+    have gm : ∀ x, v.getMem x = s.getMem x := fun x => by
+      unfold MachineState.getMem; rw [vmem]
+    have ne : v.getReg .x16 ≠ v.getReg .x8 := by
+      rw [v16, vr _ (by decide) (by decide), last]
+      exact rec_ne fit (by omega)
+    have miss : ¬ (v.getMem (v.getReg .x16) = v.getReg .x13 ∧
+        v.getMem (v.getReg .x16 + 8) = v.getReg .x15) := by
+      rw [gm, gm, vr .x13 (by decide) (by decide), vr .x15 (by decide) (by decide), v16]
+      exact no a (by omega)
+    obtain ⟨u, k', step', bound', upc, umem, u16, ur⟩ :=
+      twin_miss (h := h) vpc ne (by rw [v16]; exact spans a (by omega)) miss
+    refine ⟨u, k+k', run.trans step', by omega, upc, umem.trans vmem, ?_,
+      fun r h16 h19 => (ur r h16 h19).trans (vr r h16 h19)⟩
+    rw [u16, v16, BitVec.add_assoc, Nat.mul_succ, BitVec.ofNat_add]
+    rfl
+
+/-- The whole twin scan over the n old records q, q+32, ... before the new record at x8. -/
+theorem twin_scan (pc : s.pc = twinAt t) (n : Nat) {q : Word}
+    (start : s.getReg .x16 = q) (last : s.getReg .x8 = q + BitVec.ofNat 64 (32*n))
+    (fit : q.toNat + 32*n < 2^64)
+    (spans : ∀ a < n, Span (q + BitVec.ofNat 64 (32*a)) 32) (dest : Span (s.getReg .x8) 32) :
+    ∃ u k, Prefix image h (Site.owner t).cut s u k ∧ k ≤ 7*n+9 ∧ u.pc = twinEnd t ∧
+      (∀ r, r ≠ .x16 → r ≠ .x19 → r ≠ .x26 → u.getReg r = s.getReg r) ∧
+      (((∀ a < n, ¬ Eqd s (q + BitVec.ofNat 64 (32*a))) ∧ u.mem = s.mem ∧
+          u.getReg .x26 = s.getReg .x26) ∨
+       ∃ a < n, (∀ b < a, ¬ Eqd s (q + BitVec.ofNat 64 (32*b))) ∧
+         Eqd s (q + BitVec.ofNat 64 (32*a)) ∧
+         u.mem = ((s.setWord32 (q + BitVec.ofNat 64 (32*a) + 28)
+           ((s.getReg .x0 + 1).truncate 32)).setWord32 (s.getReg .x8 + 28)
+           ((s.getReg .x0 + 1).truncate 32)).mem ∧
+         u.getReg .x26 = s.getReg .x0 + 1) := by
+  classical
+  by_cases any : ∃ a < n, Eqd s (q + BitVec.ofNat 64 (32*a))
+  · let a := Nat.find any
+    obtain ⟨lt, hit⟩ := Nat.find_spec any
+    have prior : ∀ b < a, ¬ Eqd s (q + BitVec.ofNat 64 (32*b)) :=
+      fun b hb e => Nat.find_min any hb ⟨by omega, e⟩
+    obtain ⟨v, k, run, bound, vpc, vmem, v16, vr⟩ :=
+      miss_run (h := h) pc n start last fit spans a lt.le prior
+    have gm : ∀ x, v.getMem x = s.getMem x := fun x => by
+      unfold MachineState.getMem; rw [vmem]
+    have v8 : v.getReg .x8 = s.getReg .x8 := vr _ (by decide) (by decide)
+    have ne : v.getReg .x16 ≠ v.getReg .x8 := by
+      rw [v16, v8, last]; exact rec_ne fit lt
+    obtain ⟨u, run', upc, umem, u26, ur⟩ := twin_hit (h := h) vpc ne
+      (by rw [v16]; exact spans a lt) (by rw [v8]; exact dest)
+      (by rw [gm, v16, vr .x13 (by decide) (by decide)]; exact hit.1)
+      (by rw [gm, v16, vr .x15 (by decide) (by decide)]; exact hit.2)
+    have v0 : v.getReg .x0 = s.getReg .x0 := vr _ (by decide) (by decide)
+    refine ⟨u, k+9, run.trans run', by omega, upc,
+      fun r h16 h19 h26 => (ur r h19 h26).trans (vr r h16 h19), .inr ⟨a, lt, prior, hit, ?_, ?_⟩⟩
+    · rw [umem, v16, v8, v0]
+      exact sw_congr (sw_congr vmem _ _) _ _
+    · rw [u26, v0]
+  · have none : ∀ a < n, ¬ Eqd s (q + BitVec.ofNat 64 (32*a)) := fun a ha e => any ⟨a, ha, e⟩
+    obtain ⟨v, k, run, bound, vpc, vmem, v16, vr⟩ :=
+      miss_run (h := h) pc n start last fit spans n le_rfl none
+    have eq : v.getReg .x16 = v.getReg .x8 := by
+      rw [v16, vr _ (by decide) (by decide), last]
+    refine ⟨_, k+1, run.trans (twin_done vpc eq), by omega, rfl,
+      fun r h16 h19 _ => vr r h16 h19, .inl ⟨none, vmem, vr .x26 (by decide) (by decide)⟩⟩
+
+#print axioms twin_scan
 end Alias29.U2752.LogHeads.Bucket.Site.S11
