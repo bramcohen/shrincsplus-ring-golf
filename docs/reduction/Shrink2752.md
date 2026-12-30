@@ -2605,3 +2605,5 @@ encoding to owners as well as every v list. Its initial two terms
 are both 2^64 independent of the actual first entry. The subtraction
 in the decoder is safe by the identity 2x+d=y+v at each step.
 Pilot U4 and U6 before U5, checking all the reconstructed lists.
+
+JointBase22 → JointRows22 saves 71,105 bytes with SHA256 `9d989aadf6f8e7d5c3ae589841abeee11121aa2b9eabe9d0b7165a0914252b47`. The bridge compares all 138 positions of the enclosing rectangle, including 15 outside the triangle.
