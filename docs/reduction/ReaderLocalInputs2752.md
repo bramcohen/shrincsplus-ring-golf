@@ -133,7 +133,7 @@ SignLogCapTermination2752 do not change the definition of the sign image.
 
 ## R9 §§2–3 — launches, writes and release
 
-The R9 branch below is gemini-w14-r9 at `23348c9ae`. Its grid results use
+The R9 branch below is `bramcohen/gemini-w14-r9` at `23348c9ae`. Its grid results use
 the baseline image. A cap-local theorem over `SignerLog.sub` requires an
 explicit image and parameter reconciliation before it can fill those slots.
 
