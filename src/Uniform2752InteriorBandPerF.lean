@@ -1,3 +1,4 @@
+import Uniform2752InteriorBandFlagSite
 import Uniform2752InteriorBandTenSite
 import Uniform2752InteriorBandFlagClass
 import Uniform2752InteriorBandGrouped
@@ -24,14 +25,14 @@ def perFT (K : Consts) (P : Uniform2752InteriorBandPrice.Consts) (I : Inputs) (D
   else
     (rowFlags block).map fun flags =>
       let stop := if t < I.j then t + 2 else min 46 (t + 10)
-      let v := (List.range (stop - t)).map fun i => siteF K I T sel (t + i) block flags
+      let v := (List.range (stop - t)).map fun i => flagSite K I T sel (t + i) block flags
       if t < I.j then
         let count := (v.filter (· ≠ 0)).length
         let a := (if count = 2 then [K.alpha / 2, K.alpha / 2] else [0, if count = 0 then 0 else K.alpha]) ++
           List.replicate 8 0
         (a, (cdiv (vmax v * count * K.cost) K.unit, vmax v))
       else if t ≤ 35 then
-        tenSite K P (D (I.cover.getD t 0)) (fun i => siteF K I T sel (t+i) block flags)
+        tenSite K P (D (I.cover.getD t 0)) (fun i => flagSite K I T sel (t+i) block flags)
       else
         (zero10, (complete K.cost K.unit (44 - t) (vmax (v.drop 2)) + cdiv ((v.take 2).foldl (· + ·) 0 * K.cost) K.unit,
           vmax v))
@@ -46,11 +47,12 @@ theorem perFT_eq (K : Consts) (P : Uniform2752InteriorBandPrice.Consts) (I : Inp
   apply List.map_congr_left
   intro f _
   have e (n : Nat) (hn : n ≤ 10) :
-      (List.range n).map (fun i => siteF K I T sel (t+i) (t/4) (flagClass (t/4) f)) =
+      (List.range n).map (fun i => flagSite K I T sel (t+i) (t/4) (flagClass (t/4) f)) =
       (List.range n).map (fun i => siteT K I T sel (t+i) (t/4) f false) := by
     apply List.map_congr_left
     intro i hi
     have := List.mem_range.mp hi
+    rw [flagSite_eq]
     exact classSite_eq _ _ _ _ _ _ _ (by omega)
   split
   · rw [e _ (by omega)]
