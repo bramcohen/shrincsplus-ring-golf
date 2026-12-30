@@ -771,27 +771,6 @@ theorem RootHit.same {I₁ I₂ : Inputs} {t₁ t₂ : MachineState} (r₁ : Roo
   subst e
   exact ⟨a₁.trans a₂.symm,b₁.trans b₂.symm⟩
 
-/-- One nonterminal step preserves the saved words on its actual prefix. -/
-theorem head_step (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H t)
-    (c : Config) (s : MachineState) (r : RealS l I Offer Inv c s)
-    (nd : c.phase ≠ .stopped) : HeadDet l I h Offer Inv c s := by
-    rcases c with ⟨H,ph,L⟩
-    rcases r with ⟨⟨pr,inv,sh⟩,_⟩
-    cases ph with
-    | seek => exact det_seek_step_head pr inv sh B
-    | tip => exact det_tip_step_head B.tipInv ⟨pr,inv,sh⟩
-    | row =>
-      by_cases d : 2 ≤ H.active
-      · exact det_row_step_head B.rowAdv B.rowHit ⟨pr,inv,sh⟩ d
-      · have a1 : 1 ≤ H.active := pr.1.active.1
-        exact det_root_row_step_head B.rootAdv B.rootHit offer ⟨pr,inv,sh⟩ (by omega)
-    | matched li ri => exact det_match_step_head pr inv sh B
-    | resume n =>
-      by_cases d : 4 ≤ H.active
-      · exact det_resume_step_head B.resAdv B.resHit ⟨pr,inv,sh⟩ d
-      · exact det_root_resume_step_head B.rootResAdv B.rootResHit offer ⟨pr,inv,sh⟩ (by omega)
-    | stopped => exact absurd rfl nd
-
 theorem step_frame (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H t)
     (c : Config) (s : MachineState) (r : RealS l I Offer Inv c s)
     (nd : c.phase ≠ .stopped) : FrameDet l I h Offer Inv c s := by
@@ -813,6 +792,12 @@ theorem step_frame (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer
     | stopped => exact absurd rfl nd
 
 #print axioms step_frame
+
+/-- One nonterminal step preserves the saved words on its actual prefix. -/
+theorem head_step (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H t)
+    (c : Config) (s : MachineState) (r : RealS l I Offer Inv c s)
+    (nd : c.phase ≠ .stopped) : HeadDet l I h Offer Inv c s :=
+  FrameDet.head (step_frame B offer c s r nd)
 
 theorem det_seek_step (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none)
     (B : Books l Inv) :

@@ -66,7 +66,8 @@ theorem tail_old (l : Layer) : Walk.Placed Signer.image (tailBlocks l) := by
 theorem tail_new (l : Layer) : Walk.Placed image (tailBlocks l) := by
   cases l <;> refine ⟨?_,?_,trivial⟩ <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-theorem pair_prep' (pc : s.pc = loc (seekPC l) (matched l)) (ready : PairReady s) :
+theorem pair_prep_paid (pc : s.pc = loc (seekPC l) (matched l)) (ready : PairReady s) :
+    Steps image s 13 13 (pairState s (codeBase l)) ∧
     Quiet image (stop l) s (pairState s (codeBase l)) 13 := by
   have go : ¬ stop l s := by unfold stop; rw [pc]; cases l <;> decide
   have op : fetch image s = some (.base (.BEQ .x4 .x6 576)) :=
@@ -82,7 +83,16 @@ theorem pair_prep' (pc : s.pc = loc (seekPC l) (matched l)) (ready : PairReady s
   have ok : Walk.test (headBlocks l) 12 (s.setPC (codeBase l+140)).pc := by
     change Walk.test (headBlocks l) 12 (codeBase l+140)
     cases l <;> decide +kernel
-  exact .step go op step (Walk.transfer l (head_old l) (head_new l) ok run le_rfl).2
+  obtain ⟨steps,quiet⟩ := Walk.transfer l (head_old l) (head_new l) ok run le_rfl
+  exact ⟨.step op step steps,.step go op step quiet⟩
+
+#print axioms pair_prep_paid
+
+theorem pair_prep' (pc : s.pc = loc (seekPC l) (matched l)) (ready : PairReady s) :
+    Quiet image (stop l) s (pairState s (codeBase l)) 13 :=
+  (pair_prep_paid pc ready).2
+
+#print axioms pair_prep'
 
 theorem fixed_tail {d b k c limit : Nat}
     (start : FixedSegment image h (Eq u) s b d) (run : Steps image u k c t)
@@ -99,7 +109,8 @@ theorem pair_call_paid (h : Hash) (pc : s.pc = loc (seekPC l) (matched l)) (read
     let u := writeHash (pairState s (codeBase l)) (h (request s))
     Prefix image h (stop l) s u 14 ∧ TracePrefix h (stop l) s u 14 [request s] ∧
       FixedSegment image h (Eq u) s (request s).blocks 13 := by
-  have prep := (pair_prep' pc ready).sound h
+  obtain ⟨run,quiet⟩ := pair_prep_paid pc ready
+  have prep := quiet.sound h
   have call := ready.call_shared (Tip.site l).pair (pc.trans at_entry.symm)
   have op : fetch image (pairState s (codeBase l)) = some (.base .ECALL) := by
     refine (CodeAt.fetch_at (head_code l) 13 0x73 rfl _ ?_).trans rfl
@@ -115,8 +126,6 @@ theorem pair_call_paid (h : Hash) (pc : s.pc = loc (seekPC l) (matched l)) (read
   have trace := TracePrefix.hash (h := h) go op call.ports.mode call.valid
   have input : hashInput (pairState s (codeBase l)) = request s := call.input
   rw [input] at ask trace
-  have test : Walk.test (headBlocks l) 13 s.pc := by rw [pc]; cases l <;> decide +kernel
-  have run := (Walk.transfer l (head_old l) (head_new l) test call.prep le_rfl).1
   refine ⟨prep.1.trans ask,prep.2.trans trace,?_⟩
   have paid := FixedSegment.steps run (FixedSegment.hash op call.ports.mode call.valid
     (FixedSegment.next (h := h) (post := Eq _) rfl))
@@ -130,6 +139,8 @@ theorem pair_call' (h : Hash) (pc : s.pc = loc (seekPC l) (matched l)) (ready : 
     Prefix image h (stop l) s u 14 ∧ TracePrefix h (stop l) s u 14 [request s] := by
   obtain ⟨p,q,_⟩ := pair_call_paid h pc ready
   exact ⟨p,q⟩
+
+#print axioms pair_call'
 
 theorem scan_new_paid (oracle : Hash) (pc : s.pc = loc (seekPC l) (matched l+43))
     (h : TopTwins.Layout s n) :
@@ -189,6 +200,8 @@ theorem scan_new (oracle : Hash) (pc : s.pc = loc (seekPC l) (matched l+43))
       OwnerMatched.Scanned (seekPC l) (matched l) s t n := by
   obtain ⟨t,k,p,q,b,_,r⟩ := scan_new_paid oracle pc h
   exact ⟨t,k,p,q,b,r⟩
+
+#print axioms scan_new
 
 /-- `t` with x1 and x9 set back to their values in `v`. -/
 def restore (v t : MachineState) : MachineState :=

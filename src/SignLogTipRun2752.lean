@@ -88,7 +88,7 @@ theorem tip_draw_paid (h : Hash) (pc : s.pc = tipPC l) (e : TipReady s) :
   refine ⟨t,prep.1.trans (ask.trans path),prep.2.trans (trace.trans qs),?_,
     ⟨out,(after.keep .x17 (by decide)).trans rfl,full⟩,
     LowerFrame.of_full fun x hx => full.mem x (away_packet hx)⟩
-  unfold tipCalls
+  simp only [tipCalls,List.map_cons,List.sum_cons]
   rw [← call.input]
   refine FixedSegment.steps (o := 31) run (FixedSegment.hash op call.ports.mode call.valid ?_)
   rw [call.input]
@@ -102,6 +102,8 @@ theorem tip_draw (h : Hash) (pc : s.pc = tipPC l) (e : TipReady s) :
       Tip.Draw.Reduced h l s t ∧ LowerFrame s t := by
   obtain ⟨t,p,q,_,r⟩ := tip_draw_paid h pc e
   exact ⟨t,p,q,r⟩
+
+#print axioms tip_draw
 
 /-- The tip word of a frame holding `n` records. -/
 structure Ready (l : Layer) (n : Nat) (s : MachineState) : Prop where

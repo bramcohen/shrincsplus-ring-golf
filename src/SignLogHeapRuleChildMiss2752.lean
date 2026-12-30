@@ -269,6 +269,8 @@ theorem root_miss (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
   obtain ⟨t,k,p,q,b,_,pos,r,m,g⟩ := root_miss_paid h pc pair table near low chain cells dup
   exact ⟨t,k,p,q,b,pos,r,m,fun z hi => g z (.inr hi)⟩
 
+#print axioms root_miss
+
 end Alias29.U2752.SignerLog.Scan.PathWindow.Matched
 
 namespace Alias29.U2752.LogHeap.Logical

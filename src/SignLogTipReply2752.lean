@@ -76,6 +76,8 @@ theorem extra_run (more : l ≠ .ht0) (dst : CodeAt im (tipPC l + 124) Tip.secon
     Issued.QueryAt im (Tip.query (s.getReg .x9) (s.getMem 0x2008) a) (Tip.packet l s) := by
   exact (extra_paid more dst pc ans).2
 
+#print axioms extra_run
+
 def extraCalls (l : Layer) (s : MachineState) (a : BitVec 256) : List Query :=
   match l with
   | .ht0 => []
@@ -128,5 +130,7 @@ theorem tip_reply (h : Hash) (pc : s.pc = tipPC l + 124) (ans : Tip.Answer s a) 
       Tip.Parsed l t (Tip.reply l h (s.getReg .x9) (s.getMem 0x2008) a) ∧ Tip.Frame s t := by
   obtain ⟨t,p,q,_,r⟩ := tip_reply_paid h pc ans
   exact ⟨t,p,q,r⟩
+
+#print axioms tip_reply
 
 end Alias29.U2752.SignerLog.Scan.PathWindow
