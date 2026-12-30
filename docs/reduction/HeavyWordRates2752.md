@@ -30,3 +30,21 @@ adds normal times the ordinary entry. Together with the unchanged
 nonnegative terminal guard these fields give MiddleBook.Rates for
 the existing scalar comparison. The tariff numerators and their
 physical contact bounds remain separate obligations.
+
+## Lifting entry bounds without subtracting rounded prices
+
+First set enhanced to false. For each direction b, the raw entry
+then equals the ordinary bill summed over exact masks. This follows
+from exact_eq and the cardinality of Positions on feasible entries.
+On an infeasible entry both sides are zero. Hence for a fixed
+timeline the exact scalar calculation does not depend on b.
+
+Compare these exact rates to the requested tariff (which may also
+be exact). The ordinary and change coefficients are nonnegative
+and only increase, by raw_bound, termwise on front choices. Normal
+and terminal guard are fixed. For nonnegative x,y and V,Z the pair
+(Vx, Zx+Vy) is increasing in all four inputs. Induct along the
+timeline, then multiply by the terminal guard. Apply this comparison
+only on individual realized timelines inside the peak class selected
+by route_value. Neither term of a difference of cumulative prices
+is individually enlarged in this argument.
