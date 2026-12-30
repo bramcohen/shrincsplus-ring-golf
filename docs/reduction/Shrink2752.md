@@ -1782,3 +1782,27 @@ equality to an old result.
 [ShrinkMaskAudit2752](../../src/ShrinkMaskAudit2752.lean) compares three-dimensional columns, including all defaults. The small standalone check reported [propext, Quot.sound] for both nine and total, with a 425,099,264 byte sampled peak. Queue validation pending.
 
 [ShrinkRunAudit2752.py](scripts/ShrinkRunAudit2752.py) takes a fresh output directory. Two identical runs yielded 22 modules with manifest SHA256 `b2a813f608ed1407806f3f8f8121acf9d952b20d8dfb05712fcf5189bf1f35de`. Each Total module states unconditional equality for offers, enormous and result. The two Consumer modules use localOK and broadOK. The 28B4 pilot still imports Run28Done for the previous schedule and bounds. This tests a single stage. All 28 theorem reports are pending.
+
+### Chaining the new B2 producers to ReplayBound
+
+For each q from 7 through 28, construct the nine stages in descending
+order b=10 to 2, with m=10-b. The induction invariant at the entry to
+stage b is Below (play K q D m) source and, for b<10, Bounded source q.
+At the first stage use beginPlan and firstPlan, and discharge the
+conditional bound from b=10. The exact Verified instance for this stage
+gives a comparison to raw by stageLe for q=17, trimLe otherwise. Apply
+layerLe with the slice checks cut at each x and the wide comparison,
+updating the schedule by slot K b offers. Apply layerBound using
+coherentOfCheck digits. This is precisely the invariant for the next
+stage, with m incremented and result as source. The updated schedule
+does not require any equality with the old schedule. At b=2 the three
+opening checks at widths 16, 32 and 64 complete ReplayBound q with
+the resulting nine-step comparison and the original D.
+
+For this test use the direct ClosedProfile definitions and Verified
+proofs, and new names for every Run module including every X slice.
+Keep every original test and add guarded width checks for the written
+digits. Confirm the generator independently on all q. Only the two
+pilot chains q=17 and 28 are needed for the first end-to-end probes.
+These use functions at kernel reduction time. A compiled evaluator
+would also need caching across layers for efficient replay.
