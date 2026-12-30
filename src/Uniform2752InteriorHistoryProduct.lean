@@ -92,25 +92,65 @@ theorem fixed_read (x : NonVector k) (d used : Bool) (j : Fin 45)
 def readsLast {I : Type} (D : Intervals I (Fin q) 45) (l : Fin q) : Bool :=
   decide (∃ i, D.label i = l ∧ ∃ j : Fin (D.len i), D.start i + j.val = 44)
 
-/-- A cover on the original inputs suffices. The column predicate is
-evaluated on the visible projection on both sides. -/
+/-- Average the words before the helper owners. Interval functions
+may read the visible remainder, while the sites come from D alone. -/
 theorem original_cover {I : Type} [Fintype I] (D : Intervals I (Fin q) 45)
-    (rest : Outside k q → ℚ) (w : ∀ i, Bits (D.len i) → ℚ) (C : GuardData k q → ℚ)
-    (cover : ∀ o, rest o ≤ (∏ i, w i (fun j =>
-      let x := o.1 (D.label i)
-      lastBit (x.2.1.1,x.1.2) (D.slot ⟨i,j⟩).2)) * C (visible (readsLast D) (original o)))
-    (o : Outside k q) (d : Bits q) :
-    let z := augmented k (readsLast D) (o,d)
-    rest o ≤ (∏ i, w i (fun j => z.1 (D.label i) (D.slot ⟨i,j⟩).2)) *
-      C (visible (readsLast D) z.2) := by
-  dsimp only
-  rw [visible_eq]
-  refine (cover o).trans_eq (congrArg (· * C (visible (readsLast D) (original o))) ?_)
-  refine prod_congr rfl fun i _ => congrArg (w i) ?_
-  funext j
-  exact (fixed_read (o.1 (D.label i)) (d (D.label i)) (readsLast D (D.label i))
-    (D.slot ⟨i,j⟩).2 (by intro h; unfold readsLast; exact decide_eq_true ⟨i,rfl,j,h⟩)).symm
+    (rest : Outside k q → ℚ) (w : GuardData k q → ∀ i, Bits (D.len i) → ℚ)
+    (C : GuardData k q → ℚ)
+    (cover : ∀ o, let v := visible (readsLast D) (original o);
+      rest o ≤ (∏ i, w v i (fun j =>
+        let x := o.1 (D.label i)
+        lastBit (x.2.1.1,x.1.2) (D.slot ⟨i,j⟩).2)) * C v) :
+    avg rest ≤ avg (fun r => let v := visible (readsLast D) r;
+      (∏ i, avg (w v i)) * C v) := by
+  let F := fun (r : GuardData k q) (b : Fin q → Bits 45) =>
+    let v := visible (readsLast D) r
+    (∏ i, w v i (fun j => b (D.label i) (D.slot ⟨i,j⟩).2)) * C v
+  let E := (augmented k (readsLast D)).trans (Equiv.prodComm _ _)
+  have step (o : Outside k q) (d : Bits q) : rest o ≤ Function.uncurry F (E (o,d)) := by
+    change rest o ≤ F (augmented k (readsLast D) (o,d)).2 (augmented k (readsLast D) (o,d)).1
+    dsimp only [F]
+    rw [visible_eq]
+    refine (cover o).trans_eq (congrArg (· * C (visible (readsLast D) (original o))) ?_)
+    refine prod_congr rfl fun i _ => congrArg (w _ i) ?_
+    funext j
+    exact (fixed_read (o.1 (D.label i)) (d (D.label i)) (readsLast D (D.label i))
+      (D.slot ⟨i,j⟩).2 (by intro h; unfold readsLast; exact decide_eq_true ⟨i,rfl,j,h⟩)).symm
+  rw [← avg_fst (Y := Bits q) rest]
+  refine (avg_mono (fun p : Outside k q × Bits q => step p.1 p.2)).trans_eq ?_
+  refine (avg_transport E (Function.uncurry F)).trans ?_
+  rw [avg_prod]
+  refine congrArg avg (funext fun r => ?_)
+  dsimp only [Function.uncurry,F]
+  rw [avg_times]
+  exact congrArg (· * C (visible (readsLast D) r)) (D.factors (w (visible (readsLast D) r)))
 
+abbrev Columns (k : Fin 3) (q : ℕ) :=
+  (Fin q → Column × Event.Other k) × NonVector k
+
+def splitOwners (k : Fin 3) (q : ℕ) :
+    GuardData k q ≃ (Fin q → Fin (Event.width k)) × Columns k q where
+  toFun r := (fun l => (r.1 l).1, (fun l => (r.1 l).2), r.2)
+  invFun z := (fun l => (z.1 l,z.2.1 l), z.2.2)
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+theorem owner_product (g : GuardData k q → ℚ)
+    (h : Fin q → Fin (Event.width k) → ℚ) (K : Columns k q → ℚ)
+    (bound : ∀ r, g r ≤ (∏ l, h l (r.1 l).1) * K (splitOwners k q r).2) :
+    avg g ≤ (∏ l, avg (h l)) * avg K := by
+  let f := fun z : (Fin q → Fin (Event.width k)) × Columns k q =>
+    (∏ l, h l (z.1 l)) * K z.2
+  refine (avg_mono bound).trans_eq ((avg_transport (splitOwners k q) f).trans ?_)
+  rw [avg_prod]
+  have inner (x : Fin q → Fin (Event.width k)) :
+      avg (fun y => f (x,y)) = (∏ l, h l (x l)) * avg K := by
+    unfold avg f
+    rw [← mul_sum,mul_div_assoc]
+  simp_rw [inner]
+  rw [avg_times,avg_factors h]
+
+#print axioms owner_product
 #print axioms visible_eq
 #print axioms fixed_read
 #print axioms original_cover

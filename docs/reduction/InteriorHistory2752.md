@@ -510,8 +510,8 @@ factor the rectangular mean. In HistoryProduct.original_cover,
 readsLast computes U just from the interval labels, starts and
 lengths. The visible projection sets the first column bit to false
 on U and preserves every other guard input. With the column function
-composed with this projection, the original cover implies the
-dummy-bit premise of positive_product for every d. Apply
+composed with this projection, the original cover holds
+for every d. The generalization in §10 uses this inside the average. Apply
 HistoryTape.Intervals.factors to A. For a
 label in U include turn 44 exactly once in that product. Keep
 the remaining terminal tests in C. The same argument works if
@@ -592,6 +592,10 @@ one factor u−1 per noncenter even for labels with many later
 contacts. The pointwise factorization still requires the record
 argument of §2. Two different fresh intervals on a single label
 cannot in general be averaged over independent owners.
+
+HistoryProduct.original_cover and owner_product give the two
+comparisons. HistoryFresh.center_mass, off_mass and fresh_mass
+perform the one-label normalizations for u > 1.
 
 ## Lean interface and remaining inputs
 

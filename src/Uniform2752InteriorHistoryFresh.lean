@@ -201,6 +201,41 @@ theorem owner_cost (w : Fin u) (n y : ℕ) :
   exact div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr bound) (by positivity)) (by positivity)
 
+theorem center_mass (w : Fin u) :
+    (u : ℚ) * avg (fun x => if x = w then (1 : ℚ) else 0) = 1 := by
+  have pos : 0 < u := (Nat.zero_le _).trans_lt w.isLt
+  simp only [avg,Fintype.card_fin,sum_ite_eq',mem_univ,if_true]
+  field_simp
+
+theorem off_mass (hu : 1 < u) (w : Fin u) (F : Fin u → ℚ) :
+    (u : ℚ) * avg (fun x => if x ≠ w then F x else 0) =
+      ((u-1 : ℕ) : ℚ) * avg (fun x : ↥(offOwners w) => F x.val) := by
+  have card : Fintype.card ↥(offOwners w) = u-1 := by
+    rw [Fintype.card_coe,offOwners,card_erase_of_mem (mem_univ w),card_univ,Fintype.card_fin]
+  have eq : univ.filter (fun x => x ≠ w) = offOwners w := by
+    ext x
+    simp [offOwners]
+  have pos : 0 < u := by omega
+  have pos' : 0 < u-1 := by omega
+  rw [avg,avg,Fintype.card_fin,card,← sum_filter,eq]
+  have same : ∑ x : ↥(offOwners w), F x.val = ∑ x ∈ offOwners w, F x :=
+    sum_attach (offOwners w) F
+  rw [same]
+  field_simp
+
+theorem fresh_mass (hu : 1 < u) (w : Fin u) (n y : ℕ) :
+    2048 * ((u : ℚ) * avg (fun x : Fin u => if x ≠ w then
+      avg (fun b => if endpoint x.val n b = y then (1 : ℚ) else 0) else 0)) ≤
+      ((u-1 : ℕ) : ℚ) * Fresh.rate u w.val n y := by
+  rw [off_mass hu w (fun x => avg (fun b => if endpoint x.val n b = y then (1 : ℚ) else 0)),
+    mul_left_comm]
+  have h := owner_cost w n y
+  rw [avg_prod] at h
+  exact mul_le_mul_of_nonneg_left h (by positivity)
+
+#print axioms center_mass
+#print axioms off_mass
+#print axioms fresh_mass
 #print axioms released_cost
 #print axioms edge_cost
 #print axioms owner_cost
