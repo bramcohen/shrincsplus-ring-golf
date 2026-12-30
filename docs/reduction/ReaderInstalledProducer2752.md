@@ -1787,3 +1787,43 @@ so the ordinary row proof can use the very same front as the marks.
 
 Transcribed all four projections in ReaderInstalledErase2752. Queue
 verification pending.
+
+## 41. Keeping the initial seek through a selected callback
+
+The front in the outer prefix of ReturnedOffer and the one unpacked
+from AtSelection are separately quantified. Even a marked outer front
+does not provide Held from that front by projection. Instead strengthen
+the success predicate of the existing receipt induction.
+
+```lean
+def LinkedSelection (x : Paid) (v t : MachineState) : Prop :=
+  AtSelection x v t ∧ LoggedAt x v
+
+theorem Front.linkedReceipts (f : Front x d w y u s a b)
+    (launch : Launch x d w) (logged : ForwardStored x.h x.p x.entry s a)
+    (ready : nextReady x d w .ht0 y u) (rows : OrdinaryRows x a) :
+    receiptBudget x.h x.p (LinkedSelection x) s (model x y) 700000000 CYCLE_LIMIT
+
+theorem paidSplitForward (x : Paid) (bank : TopBank x.old) :
+    (∃ r t, FailedAt x r t ∧
+      evalWithAnswerFn x.h (visit x.sk x.m x.r x.a x.p) = Sum.inl (failedStage r)) ∨
+    ∃ v t, ReturnedOffer x v t ∧ LoggedAt x v
+```
+
+Fix the launch and its marked first seek before induction. At a successful
+pair the current Held a b v right together with the fixed front, launch
+and log witnesses LoggedAt x v. Pair this with the ordinary selection
+on the same callback. On a veto move Held over the callback frames,
+using equality of the counters and pads, and invoke the continuation
+with fewer slots. Throughout the bucket loop carry this strengthened
+continuation, including through reload and the indexed return. The deep
+and tip transitions have no new success case. Prepending an owner walk
+changes only the prefix length and costs, leaving both conjuncts fixed.
+Thus the same strict rank decreases for seeking and fresh rows, and
+the same initial bound applies. Prepend the two entry runs as before.
+
+In the ring case use firstSeeksForward once and §40 on its log to get
+the ordinary rows. The zero case and launch failure keep the original
+failure proof. In the selected case pack the first conjunct into
+ReturnedOffer using the given prefix split and keep the second beside
+it. The argument uses no uniqueness claim about fronts or callbacks.
