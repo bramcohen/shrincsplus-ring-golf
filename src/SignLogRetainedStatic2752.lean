@@ -1,6 +1,6 @@
 import SignLogRetainedBatchBorn2752
 
-/-! See SignLogRetainedStatic2752.md. -/
+/-! See SignLogRetainedStatic2752.md and SignLogRetainedFrameWrites2752.md. -/
 noncomputable section
 namespace Alias29.U2752.SignerLog.HT3Walk
 open scoped Classical
@@ -81,6 +81,24 @@ theorem StaticCopy.put (inv : Inventory s) (ptr : s.getReg .x4 = frame j)
   · left; unfold portArea; omega
   · unfold listArea; omega
 
+private theorem frameWrites {z f j : Nat} (fixed : FixedRead z) (site : f = node j) :
+    z ≠ f + 4 ∧ z ≠ f + 44 ∧ z ≠ f + 52 := by
+  have avoid (k : Nat) (small : k < 64)
+      (away : ¬ (k = 8 ∨ k = 12 ∨ k = 16 ∨ k = 20 ∨ k = 32 ∨ k = 36 ∨ k = 40)) :
+      z ≠ f + k := by
+    intro eq
+    have base : 0x92000 ≤ z := by
+      rw [eq,site]
+      exact Nat.le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _)
+    have rem : z % 64 = k := by
+      rw [eq,site,node,Nat.add_mod,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt small,
+        show 0x92000 % 64 = 0 from rfl,Nat.zero_add,Nat.mod_eq_of_lt small]
+    have options := fixed.2.2.2.resolve_left (Nat.not_lt_of_ge base)
+    rw [rem] at options
+    exact away options
+  exact ⟨avoid 4 (by decide) (by decide),avoid 44 (by decide) (by decide),
+    avoid 52 (by decide) (by decide)⟩
+
 theorem StaticCopy.tip (inv : Inventory s) (lo : 2 ≤ j) (hi : j < 824)
     (input : TopBatch.Tip s (node j) a n d)
     (done : TopBatch.FinishedTip b s t (node j) a n d) : StaticCopy s t := by
@@ -88,8 +106,12 @@ theorem StaticCopy.tip (inv : Inventory s) (lo : 2 ≤ j) (hi : j < 824)
   have base := (allocation hi).1
   have tree : (0x2008 : Word).toNat = 0x2008 := rfl
   refine ⟨done.mem _ (.inl (by unfold node; omega)) (.inl (by omega)),?_⟩
-  rintro z ⟨ok,low,upper,field⟩
-  exact done.words z ok (by unfold node; omega) (by unfold node; omega) (.inl (by omega))
+  intro z hz
+  obtain ⟨saved,used⟩ := (frameWrites (j := j) hz rfl).2
+  exact done.words z hz.1 saved used (.inl (by
+    rw [out]
+    exact Nat.lt_of_lt_of_le hz.2.2.1 (Nat.le_trans (by decide : 0x9ee00 ≤ 0xc0000)
+      (Nat.le_trans base (Nat.le_add_right _ _)))))
 
 theorem StaticCopy.batch (inv : Inventory s) (lo : 2 ≤ j) (hi : j < 824)
     (site : g.f = node j) (code : HT3.Matched.Blocks im b) (pc : s.pc = TopCombine.loc b 300)
@@ -99,9 +121,12 @@ theorem StaticCopy.batch (inv : Inventory s) (lo : 2 ≤ j) (hi : j < 824)
   rw [← site,input.start] at first
   have base := (allocation hi).1
   refine ⟨done.tree code pc input,?_⟩
-  rintro z ⟨ok,low,upper,field⟩
-  unfold node at site
-  exact done.unchanged z ok (.inr (by omega)) (by omega) (by omega) (by omega) (.inl (by omega))
+  intro z hz
+  obtain ⟨ne,saved,used⟩ := frameWrites hz site
+  exact done.unchanged z hz.1 (.inr (Nat.le_trans (by decide : 0x2060 ≤ 0x80000) hz.2.1))
+    ne saved used (.inl (by
+      rw [first]
+      exact Nat.lt_of_lt_of_le hz.2.2.1 (Nat.le_trans (by decide : 0x9ee00 ≤ 0xc0000) base)))
 
 theorem BootEvents.staticCopy (events : BootEvents hash r t) (initial : Inventory r) :
     StaticCopy r t := by
@@ -121,10 +146,12 @@ theorem IssuedAt.staticCopy (issued : IssuedAt hash g m k v t) (endCopy : Static
   refine ⟨issued.tree.symm.trans endCopy.tree,?_⟩
   intro z hz
   refine Eq.trans ?_ (endCopy.fields z hz)
-  obtain ⟨ok,low,upper,field⟩ := hz
-  unfold node at site
-  exact (issued.kept z ok (.inr (by omega)) (by omega) (by omega) (.inl (by omega))).symm
+  obtain ⟨ne,_,used⟩ := frameWrites hz site
+  exact (issued.kept z hz.1 (.inr (Nat.le_trans (by decide : 0x2060 ≤ 0x80000) hz.2.1))
+    ne used (.inl (Nat.lt_of_lt_of_le hz.2.2.1
+      (Nat.le_trans (by decide : 0x9ee00 ≤ 0xc0000) base)))).symm
 
+#print axioms frameWrites
 #print axioms StaticCopy.trans
 #print axioms StaticCopy.same
 #print axioms StaticCopy.cursor
