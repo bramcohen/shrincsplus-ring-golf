@@ -526,3 +526,30 @@ batches without moving a width-dependent free rate across the join.
 [SourceWidthShare2752](../../src/SourceWidthShare2752.lean) identifies the common terminal and last four prefix stages and proves each root can use them at width index zero.
 
 [SourcePool2752](../../src/SourcePool2752.lean) sums exact sparse populations at the first common-rate stage and obtains retain_pooled from 26 pooled comparisons and 69 Walk scores.
+
+### Share terminal columns before masks and after front peaks
+
+For any batch, evaluating a finite sum of continuations equals summing
+the evaluations by distributivity and induction on the list. Thus move
+the first-mask sum outside the valuation. Tabulating a range in descending
+order by concatenation costs the same as summing its valuations by
+append_eq and sum_range_succ. A singleton of zero weight can be omitted.
+
+For a marked state write k=lit, i=one on the base, f=one on the mark,
+N=q−k−i. Emit (k,i,f,r) for r≤N with the outer picks weight of
+terminalNat. Collect, then emit (k,n,L,l) for n≤r, a≤i with
+L=r−n+a, l=i−a, weight choose(r,n) picks(i,i,f,a). Collect again.
+Evaluate this column at the sum over b≤L of choose(L,b) times
+billNat(k,n,b,L−b,l). Two uses each of radix_eq and expand_eq
+followed by the tabulation identity recover terminalNat term for term.
+Use 16 and 20 bits for the two keys. Collisions only affect compression
+as collection still tests equality. Both batches are independent of d,m.
+
+For a fixed first mask omit n≥26 and emit (K,j,L,l) for j≤K=k+n
+with weight frontPeak(k,n,j). Collect. Its continuation sums over b≤L
+with b<26 and binomial weight as before, then c≤j+b and v with the
+remaining three factors of billNat. For n≥26 both sides vanish. Otherwise
+interchange j and b and distribute the peak into the c,v sums, obtaining
+the column evaluation even when b≥26 since that term is zero. The last
+collection eliminates n before the cell charges. No shape bounds or
+numeric inequalities are assumed for these identities.
