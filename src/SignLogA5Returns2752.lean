@@ -34,16 +34,19 @@ private theorem finishQuiet {h : Hash} {l : Layer} {a : Addr} {s t u v : Machine
 
 variable {x : Paid} {l : Layer} {y i : ℕ} {d w u s t : MachineState} {qs : List Query}
 
-def Aligned (x : Paid) (l : Layer) (y : ℕ) (t : MachineState) (qs : List Query) : Prop :=
+def AlignedAt (h : Hash) (x : Paid) (l : Layer) (y : ℕ) (t : MachineState) (qs : List Query) : Prop :=
   (t.getReg .x10 = 0 ∧ ∃ b j,
-    Prefix image x.h (stop l) (start x.v (baseAt x.p l) y l) b j ∧
-    TracePrefix x.h (stop l) (start x.v (baseAt x.p l) y l) b j qs ∧
+    Prefix image h (stop l) (start x.v (baseAt x.p l) y l) b j ∧
+    TracePrefix h (stop l) (start x.v (baseAt x.p l) y l) b j qs ∧
     b.pc = resultPC l ∧ b.getReg .x10 = 0 ∧ j+4 ≤ CYCLE_LIMIT) ∨
   (t.getReg .x10 = 1 ∧ ∃ b c a f,
-    Selected x.h x.v l y (baseAt x.p l) (baseAt x.p l) b a qs ∧
-    Selected x.h x.v l y (chosenAt x.p l) x.p c f qs ∧ SameCells l x.p c t f ∧ nextBank l t ∧
+    Selected h x.v l y (baseAt x.p l) (baseAt x.p l) b a qs ∧
+    Selected h x.v l y (chosenAt x.p l) x.p c f qs ∧ SameCells l x.p c t f ∧ nextBank l t ∧
     ∃ pairs, Picked x.p l pairs t ∧ sourceBounds x.p l t pairs ∧
       PathWire.LowerSiblings x.p (Attached.lower l) pairs t)
+
+def Aligned (x : Paid) (l : Layer) (y : ℕ) (t : MachineState) (qs : List Query) : Prop :=
+  AlignedAt x.h x l y t qs
 
 theorem productOfReturns (entry : Entry x d w l y u s)
     (path : Prefix image x.h (stop l) s t i)
