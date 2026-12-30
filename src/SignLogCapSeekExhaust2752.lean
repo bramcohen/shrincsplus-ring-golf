@@ -59,6 +59,28 @@ theorem advance_word (hi : i < 128) (x4 : s.getReg .x4 = fr i)
     omega
   · rfl
 
+/-- A hit saves CUR = the next opposite slot and keeps STEP. -/
+theorem found_word (hi : i < 128) (x4 : s.getReg .x4 = fr i) {c : Word}
+    (wr : TopSeek.Write s u (replaceWord32 (s.getMem (TopSeek.stateAddr s)) 1 (c.truncate 32)))
+    (small : c.toNat < 2^32) :
+    rd u (fr i+24) = rd s (fr i+24) ∧ rd u (fr i+28) = c := by
+  obtain ⟨a24,b24,a28,b28⟩ := fr_state i hi
+  have st : u.getMem (fr i + 24) =
+      replaceWord32 (s.getMem (fr i + 24)) 1 (c.truncate 32) := by
+    have := wr.stored
+    unfold TopSeek.stateAddr at this
+    rwa [x4] at this
+  have ex := WordMem.extractWord32_replaceWord32_same
+  have ot := WordMem.extractWord32_replaceWord32_other
+  unfold rd Append.pointer
+  simp only [WordMem.getWord32_eq,a24,b24,a28,b28]
+  rw [st]
+  refine ⟨by rw [(ot _ _).2],?_⟩
+  rw [(ex _ _).2]
+  apply BitVec.eq_of_toNat_eq
+  simp only [BitVec.toNat_setWidth,BitVec.truncate_eq_setWidth]
+  omega
+
 /-- Memory below the slot region changes only at the frame's state word. -/
 theorem write_slots (x4 : s.getReg .x4 = fr i) (hi : i < 128) {v : Word}
     (wr : TopSeek.Write s u v) :
@@ -107,6 +129,7 @@ theorem exhaust_waiting (top : i < 2^height l) (h128 : i < 128)
 
 #print axioms fr_state
 #print axioms advance_word
+#print axioms found_word
 #print axioms write_slots
 #print axioms exhaust_waiting
 end Alias29.U2752.LogHeads.Bucket.Site.S11
