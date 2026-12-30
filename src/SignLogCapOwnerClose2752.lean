@@ -53,9 +53,13 @@ theorem owner (walk : Walk z tree h mark i j) : OwnerWithDecode z tree h mark i 
   have source : Source z tree h mark hist i j place s :=
     ⟨old,pay,dec,a,sel,paid,run,ring,tab⟩
   have front := physical_tight a ring tab
-  exact front.bind (b' := 1938936+0) (o' := 655300207+84945)
-    (fun u start => (walk hist place s u source start).bind (b' := 0) (o' := 84945)
-      (fun _ ret => close ret))
+  rw [show (2746229 : ℕ) = 807293 + (1938936 + 0) from rfl,
+      show (688266438 : ℕ) = 32881286 + (655300207 + 84945) from rfl]
+  refine front.bind (b' := 1938936 + 0) (o' := 655300207 + 84945) ?_
+  intro u start
+  refine (walk hist place s u source start).bind (b' := 0) (o' := 84945) ?_
+  intro v ret
+  exact close ret
 
 #print axioms close
 #print axioms owner
