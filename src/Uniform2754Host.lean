@@ -1,4 +1,5 @@
 import Uniform2754Suffix
+import ShrinkLoadCache2752
 import Lean
 namespace Alias29.Integer.Recover
 namespace Suggest
@@ -66,20 +67,22 @@ def quickGroup (T : Rows) (j b s k a c x y tx ty q p D : Nat) (U F : Nat → Nat
   else
     let m := ceil (p*S) (d*divisor b k a c)
     total3 (fun i => quickEdge (((T[k]!)[a]!)[c]!)[i]! j k a c i m (fun h => F (tagKey i (t-i) x rem h tx tz))) (t+1)
-def quickStep (T : Rows) (cost : Array Nat) (u q j k x y z tx ty tz : Nat) (U F : Nat → Nat) :=
+def quickStep (T : Rows) (cost : Array Nat) (u q j k x y z tx ty tz : Nat) (U F : Nat → Nat)
+    (cache : ShrinkLoad2752.Cache := #[]) :=
   let D := den u j
   let s := start u j
   let n := q-k-x-y-z
-  let v := poly n y z ty tz (num u j) D
+  let coefficient := ShrinkLoad2752.reader cache u q j (k+x) y z ty tz
   let busy := cost[k]!*2^(3*tx+2*ty+tz)
   let t := total3 (fun c => total3 (fun a =>
-    let p := coef v a c
+    let p := coefficient a c
     if p=0 ∨ blocked s a c then ⟨0,0,0⟩ else
     quickGroup T j (shape j) s k a c x y tx ty q p D U F)
       (if s≥2 then 1 else min (6-c) (min (n+z) (q-k-x-c))+1))
       (if s=4 then 1 else min 6 (q-k-x)+1)
   finish ⟨busy+t.flat,t.zero,t.many⟩
 def eval (u q : Nat) (small : Bool) : List Tree := Id.run do
+  let cache := ShrinkLoad2752.buildCache u q
   let mut U := fun k => uniform u q 0 k
   let mut F := stopAt q
   let mut res := []
@@ -96,7 +99,7 @@ def eval (u q : Nat) (small : Bool) : List Tree := Id.run do
     if j=0 then break
     let T := rows u q j
     let cost := (Array.range (min 10 q+1)).map fun k => rare u q j k U
-    F := unfoldKey fun k x y z tx ty tz => quickStep T cost u q j k x y z tx ty tz U F
+    F := unfoldKey fun k x y z tx ty tz => quickStep T cost u q j k x y z tx ty tz U F cache
     U := fun k => broad u q j k U
   return res.reverse
 def expr : Tree → Expr
