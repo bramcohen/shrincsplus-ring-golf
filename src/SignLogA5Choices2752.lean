@@ -17,8 +17,9 @@ def emptyChoices (s : MachineState) : Prop :=
   ∀ q : Word, 0x800000 ≤ q.toNat → q.toNat < 0x800000 + 24*1134 → s.getMem q = 0
 
 theorem emptyChoices.bound (z : emptyChoices s) : nextBank .ht0 s := by
-  change FlatBank 0x800000 21 54 s
   intro i hi j hj
+  change i < 21 at hi
+  change j < 54 at hj
   let p := Reveal.atN (0x800000 + 24*(54*i+j))
   have range : p.toNat = 0x800000 + 24*(54*i+j) := Reveal.atN_nat (by omega)
   have eight : (p+8).toNat = p.toNat + 8 := by

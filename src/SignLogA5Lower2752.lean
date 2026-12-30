@@ -88,32 +88,9 @@ theorem highFrame.top {t : MachineState} (f : highFrame s t) (b : TopBank s) :
     TopBank t :=
   b.move (.of_frame fun q hq => f q ((by decide : 0x800000 ≤ 0x830000).trans hq.1))
 
-private theorem flatMove {t : MachineState} {base rows width : ℕ}
-    (f : highFrame s t) (b : FlatBank base rows width s)
-    (lo : 0x800000 ≤ base) (hi : base + 24*(width*rows) ≤ 0x830000) :
-    FlatBank base rows width t := by
-  intro i hi' j hj
-  let p := Reveal.atN (base + 24*(width*i+j))
-  have lim : width*i+j < width*rows := by
-    have h := Nat.mul_le_mul_left width hi'
-    rw [Nat.mul_succ] at h
-    omega
-  have bounds : 0x800000 ≤ p.toNat ∧ p.toNat < 0x830000 := by
-    unfold p
-    rw [Reveal.atN_nat (by omega)]
-    omega
-  have eq : Reveal.lowerValue t p = Reveal.lowerValue s p := by
-    unfold Reveal.lowerValue
-    rw [f p bounds.1,f (p+8) ?_,f (p+16) ?_]
-    all_goals simp only [BitVec.toNat_add,show (8 : Word).toNat = 8 from rfl,
-      show (16 : Word).toNat = 16 from rfl]; omega
-  change (OwnerCodec.bytes (Reveal.lowerValue t p)).toNat < _
-  rw [eq]
-  exact b i hi' j hj
-
 theorem highFrame.next {t : MachineState} (f : highFrame s t) (b : nextBank l s) :
-    nextBank l t := by
-  cases l <;> simp only [nextBank] at b ⊢ <;> exact flatMove f b (by decide) (by decide)
+    nextBank l t :=
+  BankFrame.lower (fun q lo _ => f q lo) b
 
 private theorem protectedHigh {k : ℕ} (room : k ≤ 32) (q : Word) (hq : 0x800000 ≤ q.toNat) :
     Lower.Protected (lower l) k q := by
@@ -138,7 +115,7 @@ theorem banksOfStep {t : MachineState} (a : handedStep x d l s y u t) :
 structure Entry (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
     (u s : MachineState) : Prop where
   top : TopBank s
-  current : currentBank l s
+  current : incomingBank l s
   prior : priorTo x d w l s
   req : Request retryExtra x.old d x.p x.n x.k l s
   counts : HasCounts s

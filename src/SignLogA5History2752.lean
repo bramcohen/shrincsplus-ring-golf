@@ -1,3 +1,4 @@
+import SignLogScanBanks2752
 import SignLogA5Slots2752
 import LeafRetainedReveal
 import SignLogIndexedBootPaths2752
@@ -58,29 +59,6 @@ def Paid.a (x : Paid) := LogCap.answer x.entry x.h x.i
 def Paid.r (x : Paid) := LogCap.saltAt x.entry x.h x.i
 def Paid.n (x : Paid) := 2^25 - (x.i+1)
 def Paid.k (x : Paid) := 26 - (x.j+1)
-
-def TopBank (s : MachineState) : Prop :=
-  ∀ k, k < 389340 → (OwnerCodec.bytes (Alias29.U2752.Retained.read s k)).toNat < 2^121 * 131
-
-theorem TopBank.move {s t : MachineState} (b : TopBank s) (kept : Alias29.U2752.Retained.Kept s t) : TopBank t := by
-  intro k hk
-  rw [kept k hk]
-  exact b k hk
-
-def FlatBank (base rows width : ℕ) (s : MachineState) : Prop :=
-  ∀ i, i < rows → ∀ j, j < width →
-    (OwnerCodec.bytes (Reveal.lowerValue s (Reveal.atN (base + 24*(width*i+j))))).toNat <
-      2^121 * 131
-
-def nextBank : Layer → MachineState → Prop
-  | .ht2 => FlatBank 0x820000 21 54
-  | .ht1 => FlatBank 0x810000 22 43
-  | .ht0 => FlatBank 0x800000 21 54
-
-def currentBank : Layer → MachineState → Prop
-  | .ht2 => TopBank
-  | .ht1 => nextBank .ht2
-  | .ht0 => nextBank .ht1
 
 structure Launch (x : Paid) (d w : MachineState) : Prop where
   siblings : PathWire.TopSiblings x.p d
