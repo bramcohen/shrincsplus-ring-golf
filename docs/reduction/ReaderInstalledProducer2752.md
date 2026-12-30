@@ -1007,3 +1007,37 @@ completions.
 ReaderInstalledSaved2752 and ReaderInstalledEntry2752 transcribe the
 full trace construction, savedIff and projectedOfEntry. Availability is
 a separate lookup hypothesis. Queue verification is pending.
+
+## 19. Forward induction for the saved ring cut
+
+The previous Series.read conclusion is not enough to identify the
+original saved value. With one link and a constant zero oracle the two
+distinct inputs 0 and 1 have the same completed node. Equality after
+completion does not imply equality of the inputs. Preserve the stronger
+fact at the actual write, before evaluating any of the remaining links.
+
+Write cutNode h hd base k n rad x for the node at degree k of a column
+started at degree n, with first radix rad. At n = 0 return x. At n+1
+return x when k = n+1, otherwise recurse at n, with radix 131 and input
+Unary.decode (h (Unary.query hd (Unary.tag base n) x)) rad.
+Only k ≤ n is used. The additional Series field is
+
+```lean
+cut : ∀ m, m ≤ 46 → ∀ k, k ≤ n → target s j m (w (b+256*k)) →
+  atWord t (cell m) = cutNode h (s.getMem 4096) (w b) k n (s.getReg .x3) (regs s)
+```
+
+At zero the marked turn writes exactly regs s. For the successor with
+turn s to t, link t to u, and tail u to v, split on k = n+1. At the
+highest degree no later link targets this slot. Otherwise target.move
+and target.tag_unique identify a tag b+256*k' at k' ≤ n with the tag at
+n+1. Taking natural values is injective here by the existing fit bound.
+Apply tail.keep, offCell at the link and Turn.read at the initial turn.
+At k ≤ n, transfer the target to u by target.move. Apply the inductive
+cut equality, rewrite u's radix by LinkRead.reset and registers by
+LinkRead.step. The header is unchanged, and turn.serial and tagDown
+yield exactly Unary.tag (w b) n. The turn preserves both registers and
+radix used by the hash. These equations give the recursive clause.
+The existing stamp, completion and non-write conclusions are unchanged.
+This leaves the initial node, particularly the seed at degree 35, as a
+separate launch obligation.
