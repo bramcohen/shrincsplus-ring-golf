@@ -76,3 +76,21 @@ convention in each call. Define liveInputs l t to read the saved tree
 and the in-range source words of the post-builder state t, with value
 zero off the rectangle f < leaves l, k < 9. Equality of the functional
 inputs then follows by extensionality. This changes no physical word.
+
+## Installed lower witness
+
+For a fixed paid Entry x d w l i u s, use x.h in both the builder and
+the search. Index InstalledLower by x, l, s, the post-builder t, the list
+qs of search requests and the return v. Require a Builder x.h l s t xs
+for some list xs and a LowerCompletion l x.h s t qs v. Entry.req fixes
+the three arguments pc, base and link of buildOne. Its builder gives t
+and xs, then Entry.completeLower supplies qs,v without a second launch
+or any compatibility assumption on the hashes.
+
+Builder.path and LowerCompletion.physical compose at t with the same
+cut. Their ordered list is xs ++ qs. Keep the split because two equal
+live triple arrays do not require matching builder requests. Projecting
+two such witnesses into lowerRoundDeterminism therefore needs agreement
+only on the intersection of the two suffixes. Its SameReturn gives
+the low and high words at the sibling for every path via SameCells.lo
+and SameCells.hi, hence also the same 128-bit value by concatenation.
