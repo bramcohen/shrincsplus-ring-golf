@@ -1502,3 +1502,5 @@ the old Trim proofs. A single row prefix only certifies its own
 cells. As an initial cost probe take c = 0, h = 0 for both 500
 and 900, where every job with a positive quiet offset contributes
 the empty sum, and only f = 0 contributes otherwise.
+
+[ShrinkTrimPanel2752](../../src/ShrinkTrimPanel2752.lean) proves the split and shape lemmas. [ShrinkTrimPanels2752](../../src/ShrinkTrimPanels2752.lean) reduces the consumer to the nine Boolean checks. [ShrinkTrimOrigin2752](../../src/ShrinkTrimOrigin2752.lean) probes only one cell of each of two panels using the moved grid and out34.
