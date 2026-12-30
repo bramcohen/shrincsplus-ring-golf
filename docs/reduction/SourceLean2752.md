@@ -1427,3 +1427,5 @@ batch and the resulting Boolean are unchanged.
 [SourceSlicePrice2752](../../src/SourceSlicePrice2752.lean) preserves signed histogram numerators and upward rounding in both price functions.
 
 [SourceSliceDirect2752](../../src/SourceSliceDirect2752.lean) substitutes the smaller histogram evaluation in direct transitions, front prices and final prices, preserving batches exactly.
+
+[SourceSliceCertificate2752](../../src/SourceSliceCertificate2752.lean) uses the fixed powers in sliceCertificate for all direct checks alongside adaptiveWidths. The remaining premise of slice_sound is sliceCertificate = true.
