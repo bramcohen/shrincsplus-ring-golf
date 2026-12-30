@@ -46,3 +46,49 @@ It can be reproduced with the script above and one load argument.
 | 13 | 3138 | 3191 | 3242 |
 | 14 | 3345 | 3402 | 3457 |
 | 15 | 3551 | 3612 | 3671 |
+
+## Streaming the terminal contraction by destination count
+
+The terminal caches can be released between destination counts. At
+load 15 the unpartitioned run used about 3.5 GB. At the next load
+we want to keep just one count's quote, line, tariff, price and
+joined tables live. In each of the first four tables the destination
+count c is an argument, and in the last table c is determined by
+k,e,l. No cache entry in those tables can be needed at two different
+counts. In scripts/RetainPanelNumerators2752.py the three source
+tables instead share one index with a vector of three masses. Missing
+entries have mass zero.
+
+For a fixed source let K = k + max(x,minimum). When K > q the sum
+vanishes by the floor argument. Otherwise put N = q−K+1. For any
+array F(l,e), the sum over l < N and e < N−l equals the sum over
+r < N and l < r+1 of F(l,r−l). Indeed both sums are empty at zero.
+On passing from N to N+1, append one entry at e = N−l for each
+old row l and the singleton at l = N. This adds exactly row r = N
+of the second sum. This induction uses just distributivity of
+addition across a finite sum.
+
+At r = e+l the digit index is (q+1)l+e, with remainder e and quotient
+l since e ≤ r ≤ q. The weight guard holds by r ≤ q−K. The two powers
+in the weight are constant over the diagonal and factor out as
+4096^(q−r) times 23120^(q−(k+r)). The remaining product is the
+incoming digit times the tagged row sum, including when the digit
+is zero. Thus compute the powers once per diagonal instead of once
+per pair, at most 29 pairs of powers instead of 435. The checked
+identity needs only induction on natural sums and arithmetic on
+indices, independent of the numeric values of all tariffs.
+
+For the streamed version put c = k+r. Equivalently loop over
+0 ≤ c ≤ q−minimum and retain exactly 0 ≤ c−k ≤ q−k−x using signed
+subtractions. Each admissible pair appears once. For fixed c and r
+the powers also factor out of the sum over sources. The incoming
+digit at step seven and the terminal tables are width independent,
+so the same scalar contraction acts on each component of the mass
+vector. The three answers remain separate throughout.
+
+At load 10 all three complete numerators agreed with the original
+implementation. Peak resident memory reported by time -l went from
+677,183,488 to 412,286,976 bytes in the two local runs. Lean's
+reindexRows in RetainDiagonal2752 (in namespace RetainPacked2752.FloorLane)
+and RetainDiagonalPrice2752's diagonal_eq cover the within-source
+identity, without relying on the cross-source cache layout.

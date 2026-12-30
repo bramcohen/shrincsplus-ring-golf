@@ -11,7 +11,7 @@ from RetainForward2752 import deck, digits, kind, refined, scale, streams, termi
 from RetainUpperTarget2752 import read
 
 
-def exact(q, u, fee, inspect_groups=None):
+def tables(q, u, inspect_groups=None):
     """Merge contributions at the common stage-one denominator."""
     prefix = list(streams(u, q))
     extra = 1
@@ -52,6 +52,11 @@ def exact(q, u, fee, inspect_groups=None):
     for w, a in prefix[6].items():
         if a:
             table[(2, *w)] = extra * a
+    return table
+
+
+def exact(q, u, fee, inspect_groups=None):
+    table = tables(q, u, inspect_groups)
     total = sum(m * fee(*s) for s, m in table.items())
     return total
 
