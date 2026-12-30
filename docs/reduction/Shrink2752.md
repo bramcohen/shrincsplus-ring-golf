@@ -1424,3 +1424,9 @@ ready is an audit and cannot be used to claim independent closure
 of the old numerical interface.
 
 Route 500 covers 184 jobs. Its 26 additional archived files (16,753,280 bytes) become 71,581 bytes plus 1,949 bytes for the full root. The separate comparison is 1,027 bytes. The new modules request 238 axiom reports.
+
+Route 501 covers 368 jobs. Its 70 additional archived files (44,844,211 bytes) become 193,342 bytes plus 2,681 bytes for the full root. The separate comparison is 1,027 bytes. The new modules request 635 axiom reports.
+
+Route 511 covers 184 jobs. Its 35 additional archived files (22,323,770 bytes) become 96,548 bytes plus 1,949 bytes for the full root. The separate comparison is 1,027 bytes. The new modules request 320 axiom reports.
+
+Route 513 covers 346 jobs. Its 66 additional archived files (41,774,819 bytes) become 181,725 bytes plus 2,681 bytes for the full root. The separate comparison is 1,027 bytes. The new modules request 598 axiom reports.
