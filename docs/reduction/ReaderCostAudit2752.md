@@ -177,3 +177,47 @@ two positional arguments, using Python with `-I -B`. It checks byte
 lengths, constructs replacements only in memory and reads the StepG
 headers on the checkout. Output SHA-256 for this inventory is
 `a068b4b8298e1eead47eaf0659f58f4e73ea9736aad4c7e3286f51fb68d40a44`.
+
+## Transcription handoff and unchanged interfaces
+
+Use the following as acceptance tests for each independent change. The
+savings above do not depend on combining them. In a later validation
+compare both the changed module and its consuming chain, with peak memory,
+elapsed time, generated source bytes and the axiom reports for the same
+terminal declarations.
+
+1. **Fusion.** Keep Depot.available on the existing domain, pair
+   `link : Chain … batch answer`, block and tree
+   `certified : Chain … support answer` and the exact dropped and taken
+   route lists of `segment`. In particular Late34TrimTree500At0N48.segment
+   still takes 48 from offset 0 of Adaptive.Support500.routes with demand
+   c+h+Adaptive.loss (0,0) ≤ n and scale 56. Early34 still uses scale 179
+   with c<6. The names answer and store denote new implementations.
+   All consumers must either use Chain at the same demand or have their
+   own numeric check replayed. Replace internal pairSmall and sum_ok
+   enumeration by direct equality of the selected expressions. For an
+   evaluated checkpoint retain the enumerated equality on that interval.
+   Test one six-route block, its containing tree and the first numeric
+   consumer before committing to a checkpoint depth.
+2. **Profile.** Keep `checked : Verified b Q D data` at each actual
+   parameter triple. Preserve the high coversMatrix checks, caller
+   `verified : RaisedChecks` and the exact `primaryLowClosed` conclusion
+   `Ledger2754.charge (smallBill pairedRate) ≤ 2786815191/10^6`. Test the
+   28B9 profile and a Run consumer using broad data. A fast profile
+   definition alone is insufficient.
+3. **Load.** Restrict the host shortcut to u=16 and 16≤q≤21 and to
+   Suggest.keys. Preserve tree shape, key order, fetch offsets and every
+   test against the old functions. Keep each Load module's `result`
+   equalities for finishAt and `sizeAll` safety conjunction. Start at
+   Load21A, follow the same data through Stage1, Join and Sizes. Do not
+   assume the coefficient width estimate outside the stated branch.
+4. **StepG.** Leave checkWellFormedAt and checkGuardAt as specifications.
+   For a fast predicate prove, uniformly in the bank inputs,
+   `fast r = true → original r = true`. Lift to checkRange with
+   checkRange_zero and checkRange_of_forall. For the shared guard prove
+   equality of the packed pair to the checked representative at each
+   supported rank, with guardNumWith and guardDen invariant as in §4.
+   Keep `wf_ok_all (j : ℕ) (hj : j ≤ 11)` over all 2002 ranks,
+   `guard_ok` over all 2002 ranks, gBankQ and radBank equalities and
+   receiptOfCellChecks unchanged. Test the two widths at q=12 together
+   so the second load actually reuses the first proof.
