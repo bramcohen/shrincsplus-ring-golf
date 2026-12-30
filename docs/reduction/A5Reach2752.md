@@ -112,3 +112,36 @@ may include a callback. Strong induction on b+o composes the
 charges by trans and weakens both projections to b,o. In particular
 a resumed callback is allowed to consume ordinary slack, while a
 step consuming a hash block requires no additional ordinary decrease.
+
+## Callback charge on the capped physical image
+
+At OwnerPass.Ready l s and pad s < 14 put
+C(s) = credit s + 30 slots s = 168 slots s + 12127 (14 - pad s).
+Every callback admits a Charge to its actual outcome using one block
+and o ordinary cycles, o ≤ 12295, and o ≤ 168 when not drawn, except
+that the status-four caller exit only needs the first inequality.
+This bounds cycles as well as the length of the stopped prefix.
+
+Indeed enter's first 22 instructions cost 22. To port the last
+20 after the first two, use Offers.subtract (which keeps the cost
+equation) instead of Walk.remove. The packet costs 17 and query has
+one block. On this exact answer state Capped.after_hash gives cost
+at most 12200 and at most 73 when not drawn. For ordinary status,
+ordinary_return returns a Moved of length k ≤ 25 but hides its
+ordinary cycles. Compare its run against the first 15 steps of
+continued on the installed image, cost exactly 15. If k ≤ 15,
+subtract it from continued and obtain cost ≤ 15. Otherwise subtract
+continued from it and apply max_cycles to the remaining at most ten
+steps. In either case the cost is at most 55. The sums are 12294
+and 167. A status-four exit uses refused_kept's actual 17 steps at
+cost 17 instead. The hash and ordinary Steps prove the segment and
+prefix at identical states, including that exit.
+
+For an ordinary resume, cost o minus 30 (truncated) satisfies both
+bounds of creditResume. Together with slots t + 1 = slots s this
+gives o + C(t) ≤ C(s), also for o < 30. Any terminal return is
+covered by Ready.reserve and positivity of slots. Initially the
+callback reserve is at most 193369778 ordinary for 1150000 slots.
+After reserving those blocks and cycles, the physical seek parts
+have 788936 blocks and 461930429 ordinary remaining. No assumption
+on random draw frequency entered this calculation.
