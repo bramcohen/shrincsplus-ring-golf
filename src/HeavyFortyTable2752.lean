@@ -23,6 +23,10 @@ theorem valid_bare : bare.valid := by
   have h (i : ℕ) : 0 ≤ evaluate 0 0 9 0 i := by
     rw [same4 _ _ _ _ 9 (Or.inl rfl)]
     exact Int.natCast_nonneg _
+  unfold bare
+  rw [Book.valid]
+  exact ⟨(Int.toNat_of_nonneg (add_nonneg (h 1) zero_le_one)).symm,
+    (Int.toNat_of_nonneg (h _)).symm⟩
 
 def den40 (s : ℕ) : ℕ := 32400^s * 2025 * 1020^5
 
