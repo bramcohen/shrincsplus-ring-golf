@@ -1,6 +1,6 @@
 # Funding the initial search from the offer price
 
-This uses the offer proofs on the links branch at 484f7971c and the
+This uses the offer proofs on the links branch at 220d338c7 and the
 2627 miss debit. The 206 ordinary cycles per offer have at least 33
 cycles of slack under the current bounds. Only seven cycles per slot
 are necessary. Transfer eight to initial search to give a wider margin.
@@ -17,40 +17,30 @@ Hence the required residual is bounded by 173 on a nondraw and
 adds 65536. This uses the same bonus and pad invariant as before.
 No step bound changes. In particular k ≤ 12244 remains available.
 
-In SignLogOfferPriced2752, change both free and priced at the
-FixedSegment residual. The new priced conclusion is
+## Exact edit list and callers at 220d338c7
 
-    ∃ t k, Prefix image h (stop l) s t k ∧
-      TracePrefix h (stop l) s t k (offerCalls l s) ∧
-      FixedSegment image h (fun w => w = t) s (offerCalls l s).length (198 + bonus l h s) ∧
-      k ≤ 12244 ∧ (End p l s t ∨ (Again h l s t ∧ slots t + 1 = slots s))
+* SignLogOfferPriced2752 changes free and priced from 206 to 198.
+* SignLogOfferLoop2752 changes loop and its local step from 206 to 198.
+  The recursive branch consumes one slot, releasing exactly one price.
+* SignLogOfferSupply2752 adds 8 * credit l to work and changes 206
+  to 198 in ceilings. Thus work l + 198 * credit l + 14*65536 = ordinary l.
+  Fuel grows by 8 * credit l and fuel l + 1000000 < 2^36 still holds.
+* SignLogIndexedOffers2752 changes 206 to 198 and 207 to 199 throughout
+  priced_steps, allowance, loop_steps and its local step. The extra one
+  pays the hash instruction, since body and return steps are bounded
+  by their cycles. The new loop_steps span is
 
-In SignLogOfferLoop2752 change the step price accordingly. For loop
-use the same induction on slots s with conclusion
+      Span h l s t (b + slots s) (o + 198 * slots s + reserve s)
+        (b + o + 199 * slots s + reserve s)
 
-    ∃ t, Span h l s t (b + slots s) (o + 198 * slots s + reserve s)
-      (b + o + 12244 * slots s) ∧ End p l s t
-
-The terminal branch has at least one slot. In the recursive branch
-the next call has one fewer slot, so exactly one price is released.
-The existing reserve inequalities pay the bonus in either case.
-
-In SignLogOfferSupply2752 take
-
-    def work (l : Layer) : Nat :=
-      11 * (squares l - (LogHeap.capacity l 2)^2) +
-      5120 * LogHeap.capacity l 2 + 764 * totalRecords l + 8 * credit l
-
-Leave fuel defined in terms of work. The revised statement is
-
-    theorem ceilings (l : Layer) :
-      0 < credit l ∧ 2 * totalRecords l + credit l = blocks l ∧
-      work l + 198 * credit l + 14*65536 = ordinary l ∧
-      fuel l + 1000000 < CYCLE_LIMIT
-
-Use cases l and decide +kernel as before. The change in work cancels
-the change in price exactly, leaving ordinary and blocks unchanged.
-The enlarged fuel is still below 2^36 with the required margin.
+Without the indexed changes, free has the wrong residual there and
+SignLogIndexedRequest2752.counted_steps cannot derive either bound
+from ceilings. With them, the step budget is again blocks + ordinary.
+The other ceilings callers are supply, SignLogOfferResult2752.paired_preserved
+and SignLogOfferSpan2752.counted_span. Each combines loop with ceilings
+by arithmetic. Their statements and proofs need no edits. The helper
+statements listed above change. The final blocks and ordinary values
+and the indexed request and report bounds are identical.
 
 ## Initial potential
 
