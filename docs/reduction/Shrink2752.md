@@ -500,3 +500,32 @@ slices drops from 1856 to 753. At width 128 it falls from 1465 to
 [ShrinkGuardOrder2752](../../src/ShrinkGuardOrder2752.lean) proves scheduled coverage for any predicate from the two bank inverses, then specializes it to all original guards.
 
 [ShrinkGuardNine2752](../../src/ShrinkGuardNine2752.lean) checks the reverse direction once at cap 9 and gives a 2,002-rank guard implication independent of q and the tested banks.
+
+## Profile adapter and replacement files
+
+The inventory replay at main `44fd8f01a` has the same output digest
+as above with the same frozen inventory. For any b,Q,D and H : Table
+let exactRows b flag be the pair of capital and slab at registered,
+16,b,k,d,flag,i. Define exactData b H by these two exactRows with
+flags false and true, and high H. Then
+
+    Verified b Q D (exactData b H) ↔
+      ∀ k : Fin 6, ∀ d : Fin (Q+1), ∀ i : Bool, 8 ≤ d.val →
+        k.val + d.val ≤ Q →
+        coversMatrix 16 b k.val d.val i
+          (H k.val d.val i).1 (H k.val d.val i).2 = true.
+
+Project the middle conjunct forward. Insert the middle proof between
+two pointwise reflexivities backward. In particular Verified for T
+implies Verified for exactData b T.high, so stageLe still applies under
+its original assumptions. No extensional agreement off domain is used.
+
+For Q=28 use H k d i = if k+d≤17 then H₀ k d i else H₁ k d i.
+Under the first guard d≤17, so use the Q=17 middle projection
+at the same d with its smaller bound. Otherwise the suffix proof
+requires 17<k+d≤28 and k<6, implying d≥13. This suffices for the
+same exactData construction at any D. The original low and broad
+dispatch can equally be retained since each branch now returns the
+same function. For drop-in files preserve that dispatch and the
+original names. Leave coverage at 17 and the three H checks at 28
+in the checking path. Never infer coverage from the row encoding.
