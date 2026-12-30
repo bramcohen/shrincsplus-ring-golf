@@ -140,3 +140,24 @@ inputs exclude transport, site evaluation, eligibility,
 vector selection, terminal charges and certificate management.
 The temporary file is a benchmark only. Do not repeat the
 tariff definitions for every band in the aggregate.
+
+## Streaming probe
+
+A single-band timing test can avoid even the donor literals.
+Represent a donor by ten 32-bit digits and its six long maxima
+by six 48-bit digits. Let the current flag price return ten
+digits, then the fee above bit 319. Take the maximum of the
+low ten lanes with the packed comparison, checking digits
+below 2^31. Keep the eight fees and eight site maxima in order.
+For slot t, charge each site using only the earlier donors. In
+particular the joint word of site s is a function only of donors
+through s−10. This is an acyclic circuit, in which the long words
+depend on one donor each and each short partial dot reuses that
+donor. A guard reads only the final 36 donors. Use one kernel
+check for an aggregate of the 44 slot outputs to test sharing.
+The aggregate is only a timing checksum. If the kernel expands
+prefixes repeatedly the alternative is to insert cuts after
+each block of four slots, supplying the ten preceding donors
+at each cut. Those literals would have to be counted in the
+source budget. Fix the tariff descriptors and rational rounding
+constants before timing the circuit.
