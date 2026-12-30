@@ -739,3 +739,7 @@ the other arguments to assembleGrid. For checking Recorded, the expanded
 gate has M, hid and U definitionally equal to the compiled menu's M h,
 hidden and upper h. Indeed fullGate updates only T and its placement
 proof, and adding the signing function changes only the menu payload.
+
+ReaderInstalledRunGrid2752 transcribes §13.1 as gateFields, advance and
+runGrid. The queue check is pending. PriorEvidence refers to usable active
+sign steps, including steps on a trajectory that may fail later.
