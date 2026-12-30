@@ -203,3 +203,34 @@ and initialRank. The rank plus 40 per slot starts at most 430570489,
 leaving 31359940 of the seek cycle allowance for cycle corrections.
 The rank bounds instructions. Charging this same number of cycles
 without checking the instruction costs would be invalid.
+
+## Physical diagonal for Live.Seeking
+
+Use the actual Paid index x, constructed from the given root success,
+AtReturn.ret, owner_startup applied to its boot, AtReturn.start
+rewritten by atScan_eq, and the current scan, selection and payment.
+The paired invariant can start with the physical first seek on both
+sides. No assumption of equality with the isolated initial state is
+made. Build InitialPair by paired on the installation twice, with
+alike for the zero cursors and heads_zero for both banks. Limits,
+divisors, position and packet comparisons are reflexive. Recover
+OfferAt at this seek by the ring fields 4328 and 4320 and the decoded
+coordinates. The root divisor follows from rootAt. Use firstFixed on
+each side, reflexivity for all MenuData fields, empty paired cache,
+initialDirectory and initialResting. Both active roots come from the
+same vacant proof. FreshCounters rules out zero slots. This gives
+Seeking x (beginAt A) (fun _ => 0) ∅ A A 1, for the arbitrary
+installed physical ring in the budget branch.
+
+On the diagonal a waiting internal node has a single descendRun
+of tests j + 12 ordinary cycles, zero blocks. Use its Kept proof on
+both sides in Both.same, the pushed spine, and resting transport.
+The complete memory equality and preserved stack transport the
+failure frame, slots and pad. heapSame preserves the block potential,
+rankDescend pays all ordinary cycles and gives strict descent.
+At a full nonroot node fullMiss takes five ordinary cycles with
+unchanged memory. Append the three actual installed miss_return
+steps from the suffix at offset 55. Their output is the appropriate
+owner caller with tag zero. Memory and stack give the same failure
+frame. The rank floor pays the eight cycles. Neither case needs
+a paired continuation nor an isolated query trace.
