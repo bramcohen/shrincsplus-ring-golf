@@ -38,17 +38,17 @@ private theorem window : (image.data.drop (156*256)).take 256 = block chunk := b
   rw [← len]
   exact List.take_left
 
-private theorem loaded (input : ShrincsGolf.Input images2752.sizes .sign)
+private theorem loaded (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (k : Nat) (hk : k < 8) :
-    (initialState images2752 .sign input).getMem (16776304 + BitVec.ofNat 64 (8*k)) =
+    (initialState legacy2752 .sign input).getMem (16776304 + BitVec.ofNat 64 (8*k)) =
         bytesToWordLE (((block chunk).drop (112+8*k)).take 8) := by
   let a := 16776304#64 + BitVec.ofNat 64 (8*k)
   have ha : 80 ≤ a.toNat := by
     unfold a
     rw [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_ofNat]
     omega
-  have hk0 : images2752.layout.secretKey = 0 := rfl
-  have hm : images2752.layout.message = 48 := rfl
+  have hk0 : legacy2752.layout.secretKey = 0 := rfl
+  have hm : legacy2752.layout.message = 48 := rfl
   have hl : ∀ {n : Nat} (x : Bytes n), (ShrincsGolf.bytes x).length = n := by
     intro n x; simp [ShrincsGolf.bytes]
   obtain ⟨sk,m⟩ := input
@@ -71,8 +71,8 @@ private theorem loaded (input : ShrincsGolf.Input images2752.sizes .sign)
     simp only [inputBuffers, List.mem_cons, List.not_mem_nil, or_false] at hp
     rcases hp with rfl | rfl <;> simp only [hl, hk0, hm] <;> omega
 
-theorem initial (input : ShrincsGolf.Input images2752.sizes .sign) :
-    Limits (initialState images2752 .sign input) := by
+theorem initial (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    Limits (initialState legacy2752 .sign input) := by
   constructor
   · exact (loaded input 0 (by decide)).trans (by decide)
   · exact (loaded input 1 (by decide)).trans (by decide)
@@ -111,8 +111,8 @@ theorem records_recorded : Records recorded := by
     refine ⟨?_,?_,.inr (by omega)⟩ <;> intro h <;> rw [h] at bound <;> exact absurd bound (by decide)
   exact (congrFun e ⟨a,out⟩).symm
 
-theorem recorded_initial (input : ShrincsGolf.Input images2752.sizes .sign) :
-    recorded [] (Bitmap.mem (initialState images2752 .sign input)) :=
+theorem recorded_initial (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    recorded [] (Bitmap.mem (initialState legacy2752 .sign input)) :=
   ⟨Bitmap.initial input, _, rfl, Coordinates.initial input⟩
 
 theorem Bitmap.Written.recorded_next {fs : Loop.History Place}

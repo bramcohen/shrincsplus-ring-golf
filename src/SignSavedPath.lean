@@ -63,9 +63,9 @@ end SavedPath
 
 /-- From the successful tree return, including the count workspace,
 seed packet and header reload, preserving all 822 selected records. -/
-theorem Chosen.execute_saved {input : ShrincsGolf.Input images2752.sizes .sign}
-    (d : Chosen (initialState images2752 .sign input) mark tree) (h : Hash) :
-    let z := initialState images2752 .sign input
+theorem Chosen.execute_saved {input : ShrincsGolf.Input legacy2752.sizes .sign}
+    (d : Chosen (initialState legacy2752 .sign input) mark tree) (h : Hash) :
+    let z := initialState legacy2752 .sign input
     ∃ v j c, j ≤ 55507 ∧ c ≤ 55654 ∧
       Live z h mark (withMemory z h (SavedPath.projection tree)) (2^25) 26 ([],fun _ => 0) v ∧
       ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel + j) (tree.setPC 0x1018)) =
