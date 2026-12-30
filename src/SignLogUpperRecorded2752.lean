@@ -58,7 +58,7 @@ theorem record_bound {L : Type} (p : Place) (l : Layer) (low : l ≠ .ht0)
     rw [← base]
     exact of_decide_eq_true ((flag u f i j l y sk m h).symm.trans ok)
   have again : evalWithAnswerFn G F = evalWithAnswerFn H F :=
-    replay H F (fun _ => 0) F (self_cover H F)
+    Uniform2752.SignRows.Record.replay H F (fun _ => 0) F (self_cover H F)
   have yes : (evalWithAnswerFn G F).1.pc = successPC l := by rw [again,success]
   have b := paired_bound ready p l low G y yes
   simp only [stage,AddressStages.select_eval,segment,evalWithAnswerFn_bind,restrict_eval,
@@ -67,7 +67,7 @@ theorem record_bound {L : Type} (p : Place) (l : Layer) (low : l ≠ .ht0)
 
 theorem previous_bound (ready : LogCap.Ready (initialState sub .sign (sk,m)) tree h mark 0 0
       (evalWithAnswerFn h (launch sk m)))
-    (reach : Reached (rowIndex l) p (S sk m sa a) h) :
+    (reach : Uniform2752.GiveUp.LogRows.Reached (rowIndex l) p (S sk m sa a) h) :
     rowTarget sk m sa a h p l < newCT (rowIndex l).val := by
   cases l with
   | ht2 => decide

@@ -6,7 +6,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
 open Stores.Owner (Height)
 open Stores.Owner.Heap (beginAt width)
-open Signer (OwnerTip OwnerMenu)
 open Attached.Route (height)
 open Cache (Slot credit)
 set_option autoImplicit false
@@ -16,8 +15,8 @@ set_option maxHeartbeats 2500000
 variable {h : Height} {s t a b l r : MachineState} {q : Hash} {tip : Word}
   {f m n : ℕ} {x : Paid} {d w u z : MachineState} {y : ℕ}
 
-theorem tipPreserves (e : OwnerMenu.Entry s tip f m n)
-    (out : OwnerMenu.Result q s u t tip f m n) :
+theorem tipPreserves (e : Alias29.U2752.Signer.OwnerMenu.Entry s tip f m n)
+    (out : Alias29.U2752.Signer.OwnerMenu.Result q s u t tip f m n) :
     StableWords s t ∧ KeptCopy s t := by
   have := e.frame_lo
   have := e.apart
@@ -27,10 +26,10 @@ theorem tipPreserves (e : OwnerMenu.Entry s tip f m n)
       0x100000 ≤ v.toNat ∧ v.toNat < 0x101000 ∨ 0x800000 ≤ v.toNat) :
       t.getMem v = s.getMem v := by
     refine out.frame v ?_ (by omega) (by omega) ?_
-    · unfold OwnerMenu.Outside Signer.MenuMiss.Safe Signer.MenuMiss.menu
+    · unfold Alias29.U2752.Signer.OwnerMenu.Outside Signer.MenuMiss.Safe Signer.MenuMiss.menu
       omega
     · intro i found
-      obtain ⟨lo,hi,_⟩ := OwnerTip.search_found found
+      obtain ⟨lo,hi,_⟩ := Alias29.U2752.Signer.OwnerTip.search_found found
       omega
   have stable : StableWords s t :=
     ⟨fun v hv => safe v (by unfold LogCap.OwnerPass.ownerRegion at hv; omega),
@@ -69,14 +68,14 @@ theorem Front.firstAppend (front : Front x d w y u z a b) (held : Held a b s t)
       rw [TopSeek.first,TopSeek.first,MachineState.getMem,MachineState.getMem,mem]
     rw [keep t b right.mem,keep s a left.mem,eq]
   have entry := cold'.entry
-  change OwnerMenu.Entry t H.tip (Stores.Owner.Heap.baseAt H.count) (beginAt t H.count) 0 at entry
+  change Alias29.U2752.Signer.OwnerMenu.Entry t H.tip (Stores.Owner.Heap.baseAt H.count) (beginAt t H.count) 0 at entry
   unfold firstArgs at same
-  change OwnerMenu.args t (Stores.Owner.Heap.baseAt H.count) (beginAt t H.count) 0 =
-    OwnerMenu.args s (Stores.Owner.Heap.baseAt H.count) (beginAt s H.count) 0 at same
+  change Alias29.U2752.Signer.OwnerMenu.args t (Stores.Owner.Heap.baseAt H.count) (beginAt t H.count) 0 =
+    Alias29.U2752.Signer.OwnerMenu.args s (Stores.Owner.Heap.baseAt H.count) (beginAt s H.count) 0 at same
   rw [start] at entry same
   let o : Fin H.count := ⟨0,by omega⟩
   have owner : (firstArgs H s).owner.toNat = o.val := by
-    unfold firstArgs OwnerMenu.args
+    unfold firstArgs Alias29.U2752.Signer.OwnerMenu.args
     rw [cold.number]
     rfl
   have cache := Cache.empty (d := H) cold.clear cold'.clear

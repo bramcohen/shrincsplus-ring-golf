@@ -7,9 +7,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Stores.Owner (Height)
-open Stores (Cached Menu)
-open Cached (Args Valid ptr Side WalkRegs)
-open Signer (MenuMiss)
+open Alias29.U2752.Signer.Scan.Stores.Cached (Args Valid ptr Side WalkRegs)
 open Uniform2752.Digest (Place)
 open Issue (ownerStop)
 open Cache (Slot Paired Hot addrOf halfSlot halfAddr credit)
@@ -21,7 +19,7 @@ variable {h : Height} {L : Finset (Slot h)} {s t u v : MachineState} {g : Args} 
   {o : Fin h.count} {i : Fin 2} {k : Fin 25}
 
 open ShrincsGolfCandidate.S2795.Scheme ShrincsGolfCandidate.S2795.Wire
-open Cached (query words tag)
+open Alias29.U2752.Signer.Scan.Stores.Cached (query words tag)
 variable {l r : Word}
 
 private theorem lowTag (s : MachineState) (l r : Word) : (tag s l r).toNat % 4096 = 1280 := by
@@ -73,39 +71,39 @@ theorem common (la : OfferAt p s) (lb : OfferAt p t) (pair : Paired L s t)
   rw [query,query,eq]
 
 private def rootBlocks : Walk.Blocks :=
-  [(0x6f60,Cached.rootCode),(0x6fc0,Cached.replyCode)]
+  [(0x6f60,Alias29.U2752.Signer.Scan.Stores.Cached.rootCode),(0x6fc0,Alias29.U2752.Signer.Scan.Stores.Cached.replyCode)]
 
 private theorem oldCode : Walk.Placed Signer.image rootBlocks :=
-  ⟨Cached.root_at,Cached.reply_at,trivial⟩
+  ⟨Alias29.U2752.Signer.Scan.Stores.Cached.root_at,Alias29.U2752.Signer.Scan.Stores.Cached.reply_at,trivial⟩
 
 private theorem newCode : Walk.Placed image rootBlocks := by
   refine ⟨?_,?_,trivial⟩ <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
 structure Answer (g : Args) (s t : MachineState) (a : BitVec 256) : Prop where
   pc : t.pc = s.getMem 0x1928 &&& ~~~1#64
-  ports : Cached.Ports t
-  regs : Cached.regs t = Cached.saved s
-  root : Cached.Root g a t
+  ports : Alias29.U2752.Signer.Scan.Stores.Cached.Ports t
+  regs : Alias29.U2752.Signer.Scan.Stores.Cached.regs t = Alias29.U2752.Signer.Scan.Stores.Cached.saved s
+  root : Alias29.U2752.Signer.Scan.Stores.Cached.Root g a t
   position : t.getMem 0x2008 = s.getMem 4320
-  frame : ∀ z, Cached.OutsidePacket z → Cached.Away g z → t.getMem z = s.getMem z
+  frame : ∀ z, Alias29.U2752.Signer.Scan.Stores.Cached.OutsidePacket z → Alias29.U2752.Signer.Scan.Stores.Cached.Away g z → t.getMem z = s.getMem z
   walk : WalkRegs s t
 
 theorem root (q : Hash) (valid : Valid g) (pos : OfferAt p s) (pc : s.pc = 0x6f60)
-    (ready : Cached.Ready g s) (hl : Cached.Half l) (hr : Cached.Half r)
+    (ready : Alias29.U2752.Signer.Scan.Stores.Cached.Ready g s) (hl : Alias29.U2752.Signer.Scan.Stores.Cached.Half l) (hr : Alias29.U2752.Signer.Scan.Stores.Cached.Half r)
     (left : s.getWord32 (g.link 0) = l.truncate 32)
     (right : s.getWord32 (g.link 1) = r.truncate 32)
     (exit : ¬ Direct.inside Issue.OwnerExit.windows (s.getMem 0x1928 &&& ~~~1#64)) :
     ∃ t, good q ownerStop (.leaf p) s t 50 ∧ Answer g s t (q (query s g l r)) := by
-  obtain ⟨u,pre,op,atCall,reg,mem,w⟩ := Cached.root_packet_walk pc valid ready hl hr left right
+  obtain ⟨u,pre,op,atCall,reg,mem,w⟩ := Alias29.U2752.Signer.Scan.Stores.Cached.root_packet_walk pc valid ready hl hr left right
   have before := Walk.ownerSteps oldCode newCode
     (show Walk.ownerCheck rootBlocks 23 s.pc by rw [pc]; decide +kernel) pre le_rfl
-  have placed : CodeAt image 0x6f60 Cached.rootCode := newCode.1
+  have placed : CodeAt image 0x6f60 Alias29.U2752.Signer.Scan.Stores.Cached.rootCode := newCode.1
   have ecall := (CodeAt.fetch_at placed 23 _ rfl u atCall).trans decode_ecall
   have call : good q ownerStop (.leaf p) u (writeHash u (q (query s g l r))) 1 := by
     rw [← op.input]
     exact goodHash (by unfold ownerStop; rw [atCall]; decide) ecall op.mode op.valid
       (by rw [op.input]; exact allowed pos g l r)
-  obtain ⟨t,post,done,x27⟩ := Cached.answer_walk atCall valid reg (q (query s g l r))
+  obtain ⟨t,post,done,x27⟩ := Alias29.U2752.Signer.Scan.Stores.Cached.answer_walk atCall valid reg (q (query s g l r))
   have start : (writeHash u (q (query s g l r))).pc = 0x6fc0 := congrArg (· + 4) atCall
   have after := Walk.ownerSteps oldCode newCode
     (show Walk.ownerCheck rootBlocks 26 (writeHash u (q (query s g l r))).pc by
@@ -118,6 +116,8 @@ theorem root (q : Hash) (valid : Valid g) (pos : OfferAt p s) (pc : s.pc = 0x6f6
     fun z hz away => (done.frame z hz away).trans (mem z hz),
     done.x26.trans w.x26,x27.trans w.x27⟩
 
+#print axioms oldCode
+#print axioms newCode
 #print axioms allowed
 #print axioms common
 #print axioms root

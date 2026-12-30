@@ -41,12 +41,12 @@ structure RootScan (h : Hash) (p : Place) (d : Height) (c : ℕ → ℕ)
   pc : u.pc = (if xs = [] then d.seek+204 else d.seek+176)
   frames : PairedInventory d c u v
   live : ∀ x ∈ xs, Occupied d c u x
-  tail : ∀ x ys, xs = x::ys → selected u = x+28 ∧ selected v = x+28 ∧
-    Chain u (selected u) ys q ∧ Chain v (selected v) ys q
+  tail : ∀ x ys, xs = x::ys → Alias29.U2752.LogHeads.Scan.selected u = x+28 ∧ Alias29.U2752.LogHeads.Scan.selected v = x+28 ∧
+    Chain u (Alias29.U2752.LogHeads.Scan.selected u) ys q ∧ Chain v (Alias29.U2752.LogHeads.Scan.selected v) ys q
 
 theorem rootScan (h : Hash) (p : Place) (frames : PairedInventory d c s t)
     (l : AtScan d s) (r : AtScan d t)
-    (a : Chain s (selected s) xs q) (b : Chain t (selected t) xs q)
+    (a : Chain s (Alias29.U2752.LogHeads.Scan.selected s) xs q) (b : Chain t (Alias29.U2752.LogHeads.Scan.selected t) xs q)
     (live : ∀ x ∈ xs, Occupied d c s x) :
     ∃ u v, RootScan h p d c s t u v xs q := by
   obtain ⟨u,v,i,j,left,right,li,rj,out,pc⟩ :=

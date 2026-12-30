@@ -6,7 +6,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.OwnerTip
-open Signer (OwnerMenu OwnerTip)
 open WordMem
 set_option autoImplicit false
 set_option maxRecDepth 24000
@@ -15,7 +14,7 @@ set_option maxHeartbeats 2500000
 variable {s t u v : MachineState} {p lo hi : Word} {a b n k f : Nat} {im : Image}
 
 open Alias29.U2752.Signer.Scan.Stores
-open OwnerMenu
+open Alias29.U2752.Signer.OwnerMenu
 open Cache (Slot Paired addrOf credit)
 open Uniform2752.Digest (Place)
 variable {q : Hash} {h : Owner.Height} {L M : Finset (Slot h)} {d : Place}
@@ -38,7 +37,7 @@ private theorem linkAt (e : Entry s p f a n) (j : ℕ) (hj : j < 2) :
   rw [dst]
 
 theorem appendNew (e : Entry s p f a n) (e' : Entry t p f a n)
-    (out : OwnerMenu.Result q s u s' p f a n) (out' : OwnerMenu.Result q t v t' p f a n)
+    (out : Alias29.U2752.Signer.OwnerMenu.Result q s u s' p f a n) (out' : Alias29.U2752.Signer.OwnerMenu.Result q t v t' p f a n)
     (eq : reply q t v f a n = reply q s u f a n)
     (plans : plan q t v f a n = plan q s u f a n)
     (pair : Sides.ResultPair q M s t u' v' p f a n) : Row M s' t' (a+32*n) := by
@@ -68,7 +67,7 @@ structure Extended (q : Hash) (L : Finset (Slot h)) (s t s' t' : MachineState)
   left : s'.pc = resumePC p
   right : t'.pc = resumePC p
   flag : t'.getReg .x26 = s'.getReg .x26
-  calls : ∃ u v, OwnerMenu.Result q s u s' p f a n ∧ OwnerMenu.Result q t v t' p f a n ∧
+  calls : ∃ u v, Alias29.U2752.Signer.OwnerMenu.Result q s u s' p f a n ∧ Alias29.U2752.Signer.OwnerMenu.Result q t v t' p f a n ∧
     reply q t v f a n = reply q s u f a n ∧ plan q t v f a n = plan q s u f a n
 
 theorem commitPair (e : Entry s p f a n) (e' : Entry t p f a n)

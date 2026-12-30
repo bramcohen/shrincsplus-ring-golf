@@ -7,7 +7,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -18,7 +18,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -33,7 +33,7 @@ open Alias29.U2752.LogHeads.Scan (saved cur)
 open Reload (RowData supply)
 variable {x : Duo} {q : Word}
 
-theorem headLaneAcross (a : Deep.AtHead h s u n) (row : Lazy.Row s 1 n 0)
+theorem headLaneAcross (a : Deep.AtHead h s u n) (row : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s 1 n 0)
     (eq : h = height x.p) (ctrl : ControlAcross x s) (stack : s.getReg .x2 = 0x18d0)
     (sup : Supply h u (peer 1 n) q) (entry : Stores.OwnerOffer.Entry q) : Reload.Lane h u := by
   refine ⟨⟨sup.ready (by unfold peer; omega) entry,sup.parent,

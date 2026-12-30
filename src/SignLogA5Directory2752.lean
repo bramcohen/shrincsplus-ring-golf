@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -39,7 +39,7 @@ theorem initialDirectory (a : InitialPair h s t) (A : ℕ → ℕ) :
   fun j hj => ⟨_,_,a.buckets j hj,by simp⟩
 
 theorem At.index (a : At A c j x) (l : Layout h A c s) (child : j = 2 ∨ j = 3) :
-    ∃ i < c j, x = Lazy.record s j i := by
+    ∃ i < c j, x = Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.record s j i := by
   obtain ⟨i,lt,eq⟩ := a
   have size : 3 < h.count := by cases h <;> decide
   exact ⟨i,lt,eq.trans (l.address (by omega) (by omega) lt.le).symm⟩

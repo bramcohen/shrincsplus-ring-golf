@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -29,7 +29,7 @@ theorem inMenu (z : Slot h) : PathWire.InMenu (addrOf z) := by
   exact PathWire.InMenu.ptr (i := 128*z.1.val+z.2.val) (by omega)
 
 theorem Lane.menu (lane : Lane A c L s) (start : Starts A c s)
-    (size : h.count = 2^(top (owner K)+1)) (r : ℕ) :
+    (size : h.count = 2^(OwnerPath.top (PathWire.owner K)+1)) (r : ℕ) :
     PathWire.MenuLinks (OwnerCodec.tip r (observed K r s) s) ∧
       menuBounds (OwnerCodec.tip r (observed K r s) s) := by
   let w := OwnerCodec.tip r (observed K r s) s
@@ -65,13 +65,13 @@ theorem Lane.menu (lane : Lane A c L s) (start : Starts A c s)
   exact ⟨lane.marks l hl,lane.marks b hb,lane.nonce q hq small⟩
 
 theorem Lane.reads (lane : Lane A c L s) (start : Starts A c s)
-    (size : h.count = 2^(top (owner (profile p.p))+1)) : OfferReads p s := by
+    (size : h.count = 2^(OwnerPath.top (PathWire.owner (profile p.p))+1)) : OfferReads p s := by
   obtain ⟨menu,bounds⟩ := lane.menu start size p.rowIndex
   exact ⟨lane.links start size p.rowIndex,menu,lane.small start size p.rowIndex,bounds⟩
 
 theorem Book.offerReads (a : Book A c L s t) (ok : Values h A c s) (eq : h = height p.p)
     (roots : Roots h c s t) (start : Starts A c s) : OfferReads p s ∧ OfferReads p t := by
-  have countEq : h.count = 2^(top (owner (profile p.p))+1) := by rw [eq,countTop]
+  have countEq : h.count = 2^(OwnerPath.top (PathWire.owner (profile p.p))+1) := by rw [eq,countTop]
   have right : Starts A c t := by rw [Starts,roots.left,roots.right]; exact start
   obtain ⟨l,r⟩ := a.lanes ok
   exact ⟨l.reads start countEq,r.reads right countEq⟩

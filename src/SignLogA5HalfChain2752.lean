@@ -9,7 +9,6 @@ open Alias29.U2752.WordMem
 open Alias29.U2752.Signer.Scan
 open Stores.Owner (Height)
 open Signer.MenuMiss
-open Signer (MenuChain)
 open Uniform2752.Digest (Place)
 open Issue (ownerStop)
 open Cache (Slot Paired Meta addrOf halfSlot quarterSlot halfAddr quarterAddr credit)
@@ -26,7 +25,7 @@ variable {o i k : ℕ} {x y : Word}
 theorem joinRun (r : Live o i k hdr s) (hp : s.pc = pc 61)
     (hd : degree s 0 ≤ 7) (cx : Cell o i x) (cy : Cell o i y) (p : Points o i k s x y) :
     ∃ u, Steps Signer.image s 11 11 u ∧ Hold o i s u ∧
-      MenuChain.Ready u hdr (parent o i) (degree s 0) 0 (half o i k) ∧
+      Alias29.U2752.Signer.MenuChain.Ready u hdr (parent o i) (degree s 0) 0 (half o i k) ∧
       u.getReg .x6 = x ∧ u.getReg .x7 = y ∧ u.mem = s.mem ∧ u.getReg .x1 = 0x6f50 := by
   have c := half_cell r.ho r.hi r.hk
   have a := symRun_sound Signer.MenuMiss.join (here 61 11 (by decide)) s hp (by
@@ -41,7 +40,7 @@ theorem joinRun (r : Live o i k hdr s) (hp : s.pc = pc 61)
   have right : u.getReg .x7 = y := by
     change (extractWord32 (s.getMem (s.getReg .x31+w 48)) 1).zeroExtend 64 = _
     rw [r.ptr,← show links o i k = half o i k + w 48 from rfl,p.2,cy.load32]
-  have ready : MenuChain.Ready u hdr (parent o i) (degree s 0) 0 (half o i k) := by
+  have ready : Alias29.U2752.Signer.MenuChain.Ready u hdr (parent o i) (degree s 0) 0 (half o i k) := by
     refine ⟨rfl,(show (0x6f50 : Word).toNat % 2 = 0 by decide),(r.keep hold).ports,?_,?_,c.span.1,c.span.2,r.ptr,?_,?_,
       degreeLoad r.state 0,hd,rfl⟩
     · rw [left]
@@ -62,7 +61,7 @@ theorem call (q : Hash) (tag : Chain.Header p hdr)
     (hd : degree s 0 ≤ 7) (cx : Cell o i x) (cy : Cell o i y) (pts : Points o i k s x y) :
     ∃ u t, good q ownerStop (.leaf p) s t 254 ∧ t.pc = 0x6f50 ∧ Hold o i s t ∧
       Points o i k t x y ∧ u.mem = s.mem ∧ u.getReg .x6 = x ∧ u.getReg .x7 = y ∧
-      MenuChain.Done u t hdr (half o i k) (MenuChain.spec q u hdr (parent o i) (degree s 0) 0) := by
+      Alias29.U2752.Signer.MenuChain.Done u t hdr (half o i k) (Alias29.U2752.Signer.MenuChain.spec q u hdr (parent o i) (degree s 0) 0) := by
   obtain ⟨u,run,hold,ready,l,r',mem,ret⟩ := joinRun r hp hd cx cy pts
   have pre := QuarterPath.quiet p q run (by rw [hp]; decide +kernel) (by rw [ready.pc]; decide)
   obtain ⟨t,post,out⟩ := Chain.run q ready tag (by rw [Chain.Link,ret]; decide)

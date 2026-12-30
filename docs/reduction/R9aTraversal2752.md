@@ -71,3 +71,11 @@ comparison to the witness and the tested pick, then R9aIndexed.
 Consequently the only retained-place input is one picked successful
 visit at each retained place. This is an implication conditional on
 the boot witness and those visits.
+
+## Qualified names in the paired traversal
+
+The paired scan uses the Owner.Lazy namespace for row states and
+Owner.LogRows.JoinHeaders for the header lookup. At the tip, baseAt is the
+owner heap address, and loaded is the append state. Fully qualifying these
+names separates them from the stage and history operations with the same
+short names. This change leaves the two-ticket invariant unchanged.

@@ -38,14 +38,14 @@ variable {p : Place} {a : BitVec 256} {sa : Salt} {s t u w : MachineState}
   {h : Height} {L : Finset (Slot h)} {A c : ℕ → ℕ} {x : Duo}
 
 theorem readLane (lane : Lane A c L s) (start : Starts A c s)
-    (size : h.count = 2^(top (PathWire.owner (profile p))+1)) (a : BitVec 256) :
+    (size : h.count = 2^(OwnerPath.top (PathWire.owner (profile p))+1)) (a : BitVec 256) :
     readsAt p a s := by
   let r := ownerRow a (profile p)
   obtain ⟨menu,bounds⟩ := lane.menu start size r
   exact ⟨lane.links start size r,menu,lane.small start size r,bounds⟩
 
 theorem heightCount (p : Place) :
-    (height p).count = 2^(top (PathWire.owner (profile p))+1) := by
+    (height p).count = 2^(OwnerPath.top (PathWire.owner (profile p))+1) := by
   unfold height PathWire.owner profile Stores.profileNumber
   by_cases a : p.2.1.val < 960 <;> by_cases b : p.2.2.2.val < 312 <;>
     simp only [a,b,if_true,if_false] <;> rfl
@@ -53,7 +53,7 @@ theorem heightCount (p : Place) :
 theorem readAcross (book : Book A c L s t) (fit : Values h A c s) (eq : h = height x.p)
     (roots : Roots h c s t) (start : Starts A c s) :
     readsAt x.p x.a s ∧ readsAt x.p x.b t := by
-  have size : h.count = 2^(top (PathWire.owner (profile x.p))+1) := by rw [eq,heightCount]
+  have size : h.count = 2^(OwnerPath.top (PathWire.owner (profile x.p))+1) := by rw [eq,heightCount]
   have right : Starts A c t := by rw [Starts,roots.left,roots.right]; exact start
   obtain ⟨l,r⟩ := book.lanes fit
   exact ⟨readLane l start size x.a,readLane r right size x.b⟩

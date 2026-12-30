@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -48,12 +48,12 @@ theorem partnerAddr (l : Layout h A c s) (lo : 1 ≤ j) (hi : j < h.count)
 theorem Paused.restore (a : Paused A s j n k) (l : Layout h A c s)
     (active : Active h s c) (lo : 1 ≤ j) (hi : j < h.count)
     (draw : Drawn c j n) (seen : k ≤ count n) :
-    Lazy.Row s j n k ∧ word s (framePtr j) 28 = partner s j n k :=
+    Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k ∧ word s (framePtr j) 28 = partner s j n k :=
   ⟨active.row lo hi a.step draw.available seen,
     a.cursor.trans (partnerAddr l lo hi draw seen).symm⟩
 
 theorem pauseRow (l : Layout h A c s) (hi : j < h.count) (draw : Drawn c j n)
-    (row : Lazy.Row s j n k) (saved : word s (framePtr j) 28 = partner s j n k) :
+    (row : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k) (saved : word s (framePtr j) 28 = partner s j n k) :
     Paused A s j n k :=
   ⟨row.step,saved.trans (partnerAddr l row.low hi draw row.seen)⟩
 

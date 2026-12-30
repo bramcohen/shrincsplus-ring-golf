@@ -54,7 +54,7 @@ theorem won_bound {I : Inputs} {G : Heap} (req : Req v p l s)
   have saved := req.toSaved.move (fr.frame Offers.extra_safe) won.base
   have input := pick.inputs saved ((fr 0x1908 (by unfold Safe; decide)).trans req.cursor)
   obtain ⟨z,j,path,cost,out⟩ := PathWindow.cut h input won.pc won.one
-  have bound := (Lower.depth_bound (lower l) (row p l)).2
+  have bound := (Lower.depth_bound (lower l) (Attached.Route.row p l)).2
   have eq : (evalWithAnswerFn h (run v l y p)).1 = z :=
     congrArg Prod.fst ((pre.trans path.path).finish (.inl (.inl path.pc))
       (by omega : i+j ≤ CYCLE_LIMIT))

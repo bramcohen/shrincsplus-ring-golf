@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -54,7 +54,7 @@ theorem Staged.accepted (st : Staged h A c L p j b d s t a) (oracle : Hash)
     (draw : Drawn c j n) (heads : HeadRoom s) (dir : Directory A c s t)
     (table : Buckets s t (cells (headPtr s j)) items ends)
     (live : ∀ i, ∀ x ∈ items i, At A c j x) (one : HeapOnly s u) (two : HeapOnly t v)
-    (out : Appended (loaded (appending h s)) (loaded (appending h t)) u v
+    (out : Appended (Alias29.U2752.LogHeads.Append.loaded (appending h s)) (Alias29.U2752.LogHeads.Append.loaded (appending h t)) u v
       (ends (childTag a)) (items (childTag a))) (ok : Accept s (items (childTag a)) 256)
     (pc : u.pc = h.seek+576)
     (changed : Buckets u v (cells (headPtr s j))

@@ -16,8 +16,8 @@ set_option maxHeartbeats 2200000
 variable {d : Height} {x : Slot d} {L : Finset (Slot d)} {s t : MachineState}
 
 theorem Payload.marks (a : Payload L x s t) :
-    (bytes (record s (addrOf x))).toNat < 2^121 * 131 ∧
-    (bytes (record t (addrOf x))).toNat < 2^121 * 131 := by
+    (OwnerCodec.bytes (record s (addrOf x))).toNat < 2^121 * 131 ∧
+    (OwnerCodec.bytes (record t (addrOf x))).toNat < 2^121 * 131 := by
   exact ⟨markBound _ _ a.small,markBound _ _ a.otherSmall⟩
 
 private theorem word (s : MachineState) (x : Slot d) :

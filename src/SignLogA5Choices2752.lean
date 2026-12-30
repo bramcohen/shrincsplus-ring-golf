@@ -26,14 +26,14 @@ theorem emptyChoices.bound (z : emptyChoices s) : nextBank .ht0 s := by
     rw [BitVec.toNat_add,show (8 : Word).toNat = 8 from rfl,Nat.mod_eq_of_lt (by omega)]
   have last : (p+16).toNat = p.toNat + 16 := by
     rw [BitVec.toNat_add,show (16 : Word).toNat = 16 from rfl,Nat.mod_eq_of_lt (by omega)]
-  change (bytes (lowerValue s p)).toNat < _
+  change (OwnerCodec.bytes (lowerValue s p)).toNat < _
   rw [lowerValue,z p (by omega) (by omega),z (p+8) (by omega) (by omega),
     z (p+16) (by omega) (by omega)]
   decide
 
 theorem tipChoices (q : nextBank .ht0 s) (r : ℕ) (ps : Lower.Pairs)
     (i : Fin 21) (j : Fin 54) :
-    (bytes (lowerValue (tip r ps s) (bank i j))).toNat < 2^121 * 131 :=
+    (OwnerCodec.bytes (lowerValue (tip r ps s) (bank i j))).toNat < 2^121 * 131 :=
   q i.val i.isLt j.val j.isLt
 
 theorem Front.choicePair (f : Front x d w y u s a b) (init : nextBank .ht0 x.v)

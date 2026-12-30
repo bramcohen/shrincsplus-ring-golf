@@ -42,7 +42,7 @@ theorem upper_layer (paths : LaunchSupply sk m)
     (one : ∀ q : Query, q.1 = 0 → q ∈ D) (l : Layer)
     (hdr : Header D (index (layerNumber l)) p (digit p (index (layerNumber l)))
       (upperDigits p (index (layerNumber l))))
-    (reach : Reached (index (layerNumber l)) p (S sk m sa a) (extend D ∅ u)) :
+    (reach : Uniform2752.GiveUp.LogRows.Reached (index (layerNumber l)) p (S sk m sa a) (extend D ∅ u)) :
     UpperAt (k := layerNumber l) hdr one sk m sa a u := by
   let k := layerNumber l
   let ref := extend D ∅ u
@@ -55,7 +55,7 @@ theorem upper_layer (paths : LaunchSupply sk m)
   let carry : Fin (newCT (index k).val) :=
     ⟨c.val,by unfold k; rw [row_index]; exact c.isLt⟩
   let e := Atom.cell hdr one (load I)
-  let T := model k ((number k).trans e)
+  let T := Uniform2752.GiveUp.LogRows.Orders.UpperModel.model k ((number k).trans e)
   refine ⟨load I,fun _ => carry,?_⟩
   intro _T v z g good clear
   have read : ∀ x, z (e x) = rowHash p l g (x.query (load I) k p) := by
@@ -71,7 +71,7 @@ theorem upper_execution (paths : LaunchSupply sk m)
     (top : evalWithAnswerFn (extend D ∅ u) (Top.root Top.scanFull sk) = some pair)
     (one : ∀ q : Query, q.1 = 0 → q ∈ D) (k : Fin 3)
     (hdr : Header D (index k) p (digit p (index k)) (upperDigits p (index k)))
-    (reach : Reached (index k) p (S sk m sa a) (extend D ∅ u)) :
+    (reach : Uniform2752.GiveUp.LogRows.Reached (index k) p (S sk m sa a) (extend D ∅ u)) :
     UpperAt (k := k) hdr one sk m sa a u := by
   fin_cases k
   · exact upper_layer paths top one .ht0 hdr reach

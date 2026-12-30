@@ -8,7 +8,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -72,7 +72,7 @@ theorem WriteAt.safe (d : WriteAt h A c j s u a m p) (z : Word)
   have := d.hi
   have := Stores.Owner.Heap.width h
   obtain ⟨pos,_,min,max⟩ := d.layout.free d.ptr (by omega) (by omega) d.room
-  have ptr := Lazy.frame_nat (j := j) (by omega)
+  have ptr := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat (j := j) (by omega)
   refine d.out.keepAway z (by omega) (by rw [d.ptr]; intro e; rw [← e] at ptr; omega) ?_ ?_
   · rw [pos,small (by omega)]
     omega
