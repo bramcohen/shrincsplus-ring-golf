@@ -502,3 +502,8 @@ the cardinality and supplies the exit-mark implication.
 FreshBound and proves the supported rational comparison by subtracting
 the excluded interval, with a separate unsupported case.
 [HistoryProgram](../../src/Uniform2752InteriorHistoryProgram.lean) specializes physical_program to the reduced state.
+
+[HistoryScale](../../src/Uniform2752InteriorHistoryScale.lean) proves
+the path and charge identities and the scaled kernel bound.
+[HistoryFirst](../../src/Uniform2752InteriorHistoryFirst.lean) applies
+the rate change at one physical date.
