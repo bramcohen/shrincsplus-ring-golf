@@ -44,7 +44,7 @@ theorem draw (h : Hash) (pc : s.pc = tipPC l) (e : TipReady s) :
     rw [here]
     cases l <;> decide
   have op : fetch image (tipState s (tipPC l)) = some (.base .ECALL) :=
-    ((draw_new l).fetch_at 30 0x73 rfl _ rfl).trans rfl
+    (CodeAt.fetch_at (draw_new l) 30 0x73 rfl _ rfl).trans rfl
   have ask := Prefix.hash (h := h) go op call.ports.mode call.valid
   have trace := TracePrefix.hash (h := h) go op call.ports.mode call.valid
   rw [call.input] at ask trace
