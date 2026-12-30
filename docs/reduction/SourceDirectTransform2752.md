@@ -159,3 +159,18 @@ Both kernel checks used no axioms. Sampled process-group peaks were
 grouping into panels, rounding and the terminal calculation. The
 residue test checks the arithmetic scale only. A full panel needs a
 radix chosen for the sum of products.
+
+### Small-population check
+
+Run `python3 -I -B docs/reduction/scripts/SourceDirectTransform2752.py`.
+This seeds all 8701 legal states across loads 0 through 9 with positive
+integer masses and uses synthetic rank prices. At each of four cuts it
+checks equality with the projection of the explicit state expansion,
+and compares projected rounding to state rounding with divisor
+1024 d^q. It also checks the final mix. The explicit mix must count
+the choices among m+h marks with their binomial multiplicity. For
+example selecting one of two weight-four marks has total weight eight.
+
+The SHA-256 of the sequence of sorted exact tables encoded as in the
+script is `5539b5e72beede2bc25fa9830885d9997e164650bdc177d8b52d83594c72151e`.
+This exercises the identities independently of any histogram values.
