@@ -1344,3 +1344,5 @@ choosing a replacement.
 [SourceAdaptiveBundle2752](../../src/SourceAdaptiveBundle2752.lean) lifts adaptive_eq through vector attachment with the original per-column prices.
 
 [SourceAdaptiveRun2752](../../src/SourceAdaptiveRun2752.lean) groups rows and states adaptively while preserving every continuation through stage seven.
+
+[SourceAdaptiveCertificate2752](../../src/SourceAdaptiveCertificate2752.lean) uses witnessed bits for both row and state grouping including both terminal unions. The single sufficient condition is adaptiveCertificate = true.
