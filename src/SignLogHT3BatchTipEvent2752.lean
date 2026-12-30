@@ -32,7 +32,7 @@ theorem tip_event_any (seek : CodeAt im b TopSeek.code)
     (frameAligned : (s.getReg .x4).toNat % 8 = 0)
     (before : (s.getReg .x4).toNat + 8 ≤ (TopHash.start s).toNat)
     (hash : Hash) :
-    ∃ t u v k, FixedSegment im hash (Eq v) s 1 (6+(79+k)) ∧ k ≤ 7*n+8 ∧
+    ∃ t u v k, LiveSegment im hash (Eq v) s 1 (6+(79+k)) ∧ k ≤ 7*n+8 ∧
       TopTwins.Exit u v n (TopSeek.loc b 65 + 308) ∧
       v.pc = TopTwins.target (TopSeek.loc b 65 + 308) (s.getReg .x7) ∧
       TopSeek.Kept s t ∧ t.getReg .x4 = s.getReg .x4 ∧
@@ -63,7 +63,7 @@ theorem tip_event_any (seek : CodeAt im b TopSeek.code)
     (by rw [st]; exact aligned) (by rw [st, sl]; exact entries) (by rw [sl]; exact slotRoom)
     (by rw [frame]; exact frameAligned) (by rw [frame, st]; exact before)
   obtain ⟨v, k, path2, le, exit⟩ := then_twins path twins upc lay
-  refine ⟨t, u, v, k, FixedSegment.steps visit path2, le, exit, ?_, keep, frame, saved⟩
+  refine ⟨t, u, v, k, LiveSegment.steps visit path2, le, exit, ?_, keep, frame, saved⟩
   rw [exit.pc, x7u, keep.regs .x7 (by decide)]
 theorem target_one (b : Word) : TopTwins.target (TopSeek.loc b 65 + 308) 1 = b := by
   rw [TopTwins.target, if_neg (by decide), if_pos rfl]; simp only [TopSeek.loc]; bv_omega

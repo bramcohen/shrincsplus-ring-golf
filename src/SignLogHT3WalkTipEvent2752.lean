@@ -146,7 +146,7 @@ theorem Inv.tip (inv : Inv b r M (.seek k) s c st cur)
     simpa [Point.frame] using this
   have ne1 : otherChild (k/2) (st (k/2)) ≠ k := by
     have hc := child; unfold drawChild at hc; unfold otherChild; omega
-  refine ⟨v, 6 + (79 + kk), run, by omega, ⟨inv.shape, hv, ?_, inv.rootReg, inv.ports, ?_, vpc,
+  refine ⟨v, 6 + (79 + kk), run.fixed, by omega, ⟨inv.shape, hv, ?_, inv.rootReg, inv.ports, ?_, vpc,
     ?_, ⟨by simp only [Point.frame]; omega, hk, fun _ h => by cases h; exact k2⟩, inv.path, ?_, inv.fresh, ?_, ?_,
     ?_⟩, ?_, ?_⟩
   · intro i hi; rw [regs i (kept_store hi)]; exact inv.regs i hi

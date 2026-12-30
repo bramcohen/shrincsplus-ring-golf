@@ -41,39 +41,42 @@ theorem halves (s : MachineState) (al : b%8 = 0) (hi : b+32 ≤ 0x800000)
     show (b+(k+4))%8/4 = 1 by omega]
   exact ⟨rfl,rfl⟩
 
-theorem readRecord (l : Stored s u a n m p) (pos : TopHash.slot s = w b)
+theorem readFields {flag : BitVec 32} (l : HT3.Matched.Record s u a m)
+    (last : extractWord32 (u.getMem (TopHash.slot s+24)) 1 = flag) (pos : TopHash.slot s = w b)
     (al : b%8 = 0) (hi : b+32 ≤ 0x800000) :
     u.getWord32 (w (b+16)) = (s.getReg .x17).truncate 32 ∧
     u.getWord32 (w (b+20)) = (s.getReg .x18).truncate 32 ∧
     read u (b+24) = a.toNat % 2^120 % m ∧
-    u.getWord32 (w (b+28)) = if p.isSome then 1 else 0 := by
+    u.getWord32 (w (b+28)) = flag := by
   obtain ⟨x,y⟩ := halves u al hi 16 (.inl rfl)
   obtain ⟨z,q⟩ := halves u al hi 24 (.inr rfl)
   rw [← pos] at x y z q
-  exact ⟨x.trans l.record.left,y.trans l.record.right,
-    (congrArg BitVec.toNat z).trans l.record.label,q.trans l.newFlag⟩
+  exact ⟨x.trans l.left,y.trans l.right,
+    (congrArg BitVec.toNat z).trans l.label,q.trans last⟩
 
-theorem freshMatch (l : Stored s u a n m p) (r : Stored t v a n m p)
+theorem pairedFields {flag : BitVec 32} (l : HT3.Matched.Record s u a m) (r : HT3.Matched.Record t v a m)
+    (one : extractWord32 (u.getMem (TopHash.slot s+24)) 1 = flag)
+    (two : extractWord32 (v.getMem (TopHash.slot t+24)) 1 = flag)
     (pos : TopHash.slot s = w b) (pos' : TopHash.slot t = w b)
     (al : b%8 = 0) (hi : b+32 ≤ 0x800000)
     (op : Operands A c j s t) (inner : j < h.count) :
     Cell A (bump c j 1) L u v j b := by
-  obtain ⟨x,y,z,flag⟩ := readRecord l pos al hi
-  obtain ⟨x',y',z',flag'⟩ := readRecord r pos' al hi
+  obtain ⟨x,y,z,flag⟩ := readFields l one pos al hi
+  obtain ⟨x',y',z',flag'⟩ := readFields r two pos' al hi
   have add : w b + 8 = w (b+8) := by
     change w b+w 8 = _
     unfold w
     rw [BitVec.ofNat_add]
   have more (k : ℕ) : c k ≤ bump c j 1 k := by unfold bump; split <;> omega
   refine ⟨?_,?_,z'.trans z.symm,congrArg BitVec.toNat (flag'.trans flag.symm),?_⟩
-  · have one := l.record.lo
-    have two := r.record.lo
+  · have one := l.lo
+    have two := r.lo
     rw [pos] at one
     rw [pos'] at two
     exact two.trans one.symm
   · rw [← add]
-    have one := l.record.hi
-    have two := r.record.hi
+    have one := l.hi
+    have two := r.hi
     rw [pos] at one
     rw [pos'] at two
     exact two.trans one.symm
@@ -88,7 +91,15 @@ theorem freshMatch (l : Stored s u a n m p) (r : Stored t v a n m p)
       rw [show b+4*1+16 = b+20 by omega]
       exact ⟨s.getReg .x18,⟨i,lt.trans_le (more _),eq⟩,y,y'⟩
 
+theorem freshMatch (l : Stored s u a n m p) (r : Stored t v a n m p)
+    (pos : TopHash.slot s = w b) (pos' : TopHash.slot t = w b)
+    (al : b%8 = 0) (hi : b+32 ≤ 0x800000)
+    (op : Operands A c j s t) (inner : j < h.count) :
+    Cell A (bump c j 1) L u v j b := by
+  exact pairedFields l.record r.record l.newFlag r.newFlag pos pos' al hi op inner
+
 #print axioms halves
-#print axioms readRecord
+#print axioms readFields
+#print axioms pairedFields
 #print axioms freshMatch
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
