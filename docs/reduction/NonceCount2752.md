@@ -656,3 +656,62 @@ same Finset.toList and substitute the common trial label for
 each element. The selected option agrees by the same argument,
 including none or a nonlive pointer. This leaves equality of
 the discrete control data and hiddenness to the supplier.
+
+## Producing visits from the live request lists
+
+Fix the successful witness chosen at a position and install
+`Vectors.reads.requests.cache`. To deduce `LiveVisits` it suffices
+to include the genuine packets of all present quarter ranks in
+the input's examined predicate. This predicate is an independent
+field of Menu. Cache.install sets visits but leaves examined
+unchanged. For example an empty examined set fails at the first
+selected quarter, even if every unary list is populated.
+
+For a sector t of owner o and step k use slot degree 7-k.
+The row and site are (0,2o+t) for t below two, and (1,4o+t-2)
+otherwise. Division and remainder recover o and the sector,
+and subtraction from seven recovers k. The half row needs k
+below seven. That suffices since we read its sources only at
+k = 0 through 6. At each decoded slot, membership in the live
+finset gives membership of the projected label in lookup by
+the map defining values and projectedLabel. The unary packet
+at step k has degree 6-k and nextSlot is exactly this slot.
+The list of attached indices contains the source, whose value
+is the operand by source_eq. Hence the singleton candidate
+matches. Painting retains the source and therefore the match.
+
+For a present half the link supplies present quarter children
+at the two square coordinates. Their step-seven slots are the
+ordered children of the half packet by the formula for child
+sectors. The left and right operands of readFill are the two
+child nodes at degree zero by readRank. Applying the quarter
+chain evaluation in the realizing table at step seven expresses
+both projections as the two tips of the realizing vector.
+Substitute the vector equality, then tipValue in the ordinary
+table. This gives exactly the two operands of pairRead, including
+their order. Both child slots are valid and selected by chosenMem.
+The same live half now witnesses linkedPair, so binary_iff gives
+the pair in the filtered product, Cache.pair retains it and its
+two-source candidate matches. Painting again keeps the match.
+This proves RankVisits by the sector split, using the quarter
+case twice for each half. No equality of unprojected replies
+between a realizing hash and the ordinary hash is needed.
+
+## Presecret installation of the quarter examination field
+
+For each member keep its existing examinations and include the
+packets of the present quarters of the chosen snapshot on active
+leaves. Use the member's ordinary table and seed to compute these
+packets. In Lean the added predicate on a ring is an existential
+over p, activity, the success witness, owner, quarter sector and
+present rank, with equality to the ordinary packet at that cell.
+Only the examination field changes. In particular the ordinary
+vector depends on the seed and table, so it is definitionally the
+same before and after installation. Compilation preserves examinations
+and middle lists. For each active member and live quarter apply the
+new disjunct to its own indices and reflexivity. The preceding
+argument then gives LiveVisits for the entire installed source.
+This constructor makes no assertion that a separately supplied
+menu has those examinations or that its other obligations survive
+a change in the examination predicate. They must use the installed
+source throughout.
