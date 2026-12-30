@@ -459,3 +459,6 @@ trialWriterB directly with the same panel proof.
 
 ReaderInstalledOutput2752 derives the full returned-offer field
 predicate from the retained visit on the actual successfully issued key.
+
+ReaderInstalledActive2752 supplies panelOfActive, priorOfRows and
+splitOfRows, with visits demanded only at successful active signs.
