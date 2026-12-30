@@ -725,3 +725,10 @@ In particular the cache must be reset when q or the width changes.
 Keep k and x separate elsewhere. Use the new coefficient reader in
 the candidate calculation only. A check on the first uniform tree
 cannot certify the other trees, so retain all later Tree.test calls.
+
+For enumeration choose representative **2** for class zero. The
+arithmetic parameters at j=1 and 2 agree, but the key list at 2
+allows y>0. At j=1 alone one would miss 110 requests per load.
+The classes contribute 121, 891, 891, 891 distinct (r,y,z,ty,tz)
+tuples per load. Use the larger key list to populate a shared cache.
+The corresponding address range is [0,21296), allowing holes.
