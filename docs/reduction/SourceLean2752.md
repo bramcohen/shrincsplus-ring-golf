@@ -653,3 +653,38 @@ sampled peak. This measurement excludes generating the actual fees.
 [SourceSpanDigit2752](../../src/SourceSpanDigit2752.lean) factors the fee and rear scans and extracts the full weighted cell sum using one division and one remainder.
 
 [SourcePackedCost2752](../../src/SourcePackedCost2752.lean) derives retain_packed with two digits per coarse entry and one per mask in fine mode. The 26 PackedChecks and 69 WalkChecks remain.
+
+### Pool Walk terminal prices across widths
+
+The exact load-six replay RetainExactSix2752.py returned ticks
+218599, 13499 and 111 (stdout SHA256
+3bed77f3be040756389158417f3cdb1da469efaabc4d42d8b193c352fefde6db).
+[SourceWalkUnion2752.py](scripts/SourceWalkUnion2752.py) counts
+positive states in width order, then union and intersection
+(stdout SHA256 b457dbe3486d2a50f188939d04506370103f19219c4c4dffe75b2c7d8d6fa037).
+All three ordinary terminal supports coincide at 4168 states.
+Direct starts have 687, 833 and 833 states with union 833.
+Pricing the union decreases the count from 14857 to 5001.
+The equality below needs no support agreement.
+
+For width i put U_i=populationUnit(gridUnit,i,q,1) and
+w_i=widthAtom(i) pooled(i,q) U_j U_k for the other indices j,k.
+Keep two separate populations. Scale runContent at seven by w_i.
+Scale seventh at prefix six by w_i times the stage-seven multiplier.
+In each population concatenate the three lists and collect by full
+output state. The price for the ordinary population is lastPrice with
+the direct flag false. On the other one apply unseen to lastPrice
+with the direct flag true. Both prices are independent of u at stage
+seven. In incoming, den=4096 and num=1. In freeAt and calcSum the
+only appearance of u is through starts(u,7)=0. The remaining tariff
+depends on q alone. Apply radix_eq, append_eq, scale_eq and seventh_eq
+to get exactly the sum of w_i times scoreContent for the three widths.
+
+By content_score and width_eq the sum of the width costs is this
+natural number divided by widthDen U_0 U_1 U_2. All factors are positive.
+Thus one integer comparison per load against ticks(q) times that
+denominator, after multiplying the numerator by 10^9, suffices.
+Apply splitWidths directly in the same structural bound as source_joined,
+then use the same three small loads and refinedSum as source_walk.
+This needs just 23 pooled Walk comparisons. It does not imply the
+69 separate width bounds.
