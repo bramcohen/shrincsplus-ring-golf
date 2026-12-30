@@ -326,7 +326,7 @@ lines = ["retry True code 955d7e95a00bbb87c045ea7448fe2069c636a1e6f1a8fcae43256b
 
 [fs_owner_limits]
 note = "FSOwnerLimits2752.md"
-lines = ["all 120", "Verifier modules 249"]
+missing = "scans the live src tree, so its counts grow with main (all 120 / Verifier modules 249 at 305d12972f, all 172 / 257 on 30 Dec); not a fixed replay"
 
 [fs_owner_order]
 note = "FSOwnerOrder2752.md"
