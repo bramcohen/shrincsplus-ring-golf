@@ -102,3 +102,31 @@ For a valid hash, use the same answer on both images, add the
 block count and weaken the ordinary bound by the hash cycles.
 The induction uses natural fuel without specializing it at any
 large number. The bound from signer_seek then adds unchanged.
+
+## Summing and composing the walk
+
+Group joins by the pair (target, child) of Uniform2752.Top.row.
+The consecutive half-open intervals start at 2, 4, 8, 16, 32,
+64, 103, 128, 206, 256 and end at 412. For the tips use a
+single interval from 412 to 824. Sum the allowance pair of
+steps and blocks, obtaining 4192554292 and 117080. At each
+prefix of n frames use a uniform extra 1935n on top of the
+step and block charges. The tip case follows from 645 steps
+and Fair since 3·645 = 1935. The join case uses exact cycles.
+The sum step rewrites just the last term of each prefix. Attach
+this bound to the same State descent by binding one node to
+the induction hypothesis. Preserve the unchanged heap index
+and memory facts on both branches.
+
+The first fill takes at most rootBound including the last six
+steps and 59570 blocks. On a hit the tail takes at most ten
+steps. On a retry use the descent followed by at most 412807026
+ordinary steps. Combining even the larger branch leaves a total
+walk bound including a possible final failed fetch of
+
+    2027799506 + 4192554292 + 412807026 + 1935·822
+      + 147·176650 + 1 = 6660718945.
+
+All multipliers in the composition are constants. Keep the
+frame sums opaque until the final inequality, and sum each
+range once with an arbitrary function of both prices.
