@@ -1430,3 +1430,9 @@ Route 501 covers 368 jobs. Its 70 additional archived files (44,844,211 bytes) b
 Route 511 covers 184 jobs. Its 35 additional archived files (22,323,770 bytes) become 96,548 bytes plus 1,949 bytes for the full root. The separate comparison is 1,027 bytes. The new modules request 320 axiom reports.
 
 Route 513 covers 346 jobs. Its 66 additional archived files (41,774,819 bytes) become 181,725 bytes plus 2,681 bytes for the full root. The separate comparison is 1,027 bytes. The new modules request 598 axiom reports.
+
+Route 503 covers 426 jobs. Its 81 additional archived files (51,654,010 bytes) become 225,217 bytes plus 1,595 bytes for the full root. The separate comparison is 1,027 bytes. The new modules request 735 axiom reports.
+
+Route 512 covers 330 jobs. Its 62 additional archived files (39,725,419 bytes) become 172,396 bytes plus 2,498 bytes for the full root. The separate comparison is 1,027 bytes. The new modules request 569 axiom reports.
+
+Route 502 covers 406 jobs. Its 78 additional archived files (49,451,070 bytes) become 215,489 bytes plus 1,595 bytes for the full root. The separate comparison is 1,027 bytes. The new modules request 702 axiom reports.
