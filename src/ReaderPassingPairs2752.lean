@@ -1,0 +1,126 @@
+import ReaderPassingAbsorb2752
+import VerifierPairsEnd2752
+
+/-! Ordered calls at the nine absorbing columns in their three groups.
+See ReaderPassingQueries2752. -/
+namespace Alias29.U2752.Verifier.Absorb
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open Uniform2752.CountScreen hiding row
+open Uniform2753.CountScreen (Row)
+open PairWrite (Ends Bank Prefix src dst)
+open FoldRound (Node Address)
+open PairSelector hiding row
+open Pairs (selectorBase Selectors)
+set_option autoImplicit false
+set_option maxRecDepth 9500
+set_option maxHeartbeats 950000
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease
+variable {s u : MachineState} {l : Fin 4} {v : Draw.Entry l.val} {ys : Ends} {g : Tier}
+
+def priorEnds (f : Fin 9 → Ends → Ends) (g : Tier) (ys : Ends) (m : Nat) :=
+  (List.range m).foldl (fun zs j =>
+    if hi : g.head.val+j < 9 then f ⟨g.head.val+j,hi⟩ zs else zs) ys
+
+def tierCalls (f : Fin 9 → Ends → Ends) (q : Fin 9 → Ends → List Query)
+    (g : Tier) (ys : Ends) : Nat → List Query
+  | 0 => []
+  | m+1 => tierCalls f q g ys m ++
+      if hi : g.head.val+m < 9 then q ⟨g.head.val+m,hi⟩ (priorEnds f g ys m) else []
+
+def groupCalls (f : Fin 9 → Ends → Ends) (q : Fin 9 → Ends → List Query) (ys : Ends) :=
+  let b := priorEnds f .first ys 4
+  let c := priorEnds f .middle b 2
+  tierCalls f q .first ys 4 ++ (tierCalls f q .middle b 2 ++ tierCalls f q .last c 3)
+
+theorem tier_prefix (d : Live s u l v g g.head.val ys) (h : Hash)
+    (m : Nat) (cap : g.head.val+m ≤ g.stop) :
+    ∃ z, Frame u z l g.head.val (g.head.val+m) ∧
+      Live s z l v g (g.head.val+m) (ends h s l v g ys m) ∧
+      PrefixCalls h image u z (tierCalls (appendEnd h s l v) (requests h s l v) g ys m) := by
+  induction m with
+  | zero => exact ⟨u,⟨.refl _ _,fun _ _ _ => rfl⟩,d,steps_calls h (Steps.refl u)⟩
+  | succ m ih =>
+    obtain ⟨t,f,a,go⟩ := ih (by omega)
+    have ok : g.head.val+m < 9 := by have := g.bounds; omega
+    let i : Fin 9 := ⟨g.head.val+m,ok⟩
+    obtain ⟨z,fr,b,run⟩ := turn_calls (i := i) a (by unfold i; simp) (by unfold i; simp; omega) h
+    have next : ends h s l v g ys (m+1) = appendEnd h s l v i (ends h s l v g ys m) := by
+      rw [ends,List.range_succ,List.foldl_append,List.foldl_cons,dif_pos ok]
+      rfl
+    rw [next,tierCalls,dif_pos ok]
+    exact ⟨z,f.trans fr (by omega) (by omega),b,go.trans run⟩
+
+theorem tier_calls (d : Live s u l v g g.head.val ys) (h : Hash) :
+    ∃ z, Frame u z l g.head.val g.stop ∧ Live s z l v g g.stop (ends h s l v g ys g.length) ∧
+      PrefixCalls h image u z (tierCalls (appendEnd h s l v) (requests h s l v) g ys g.length) := by
+  have done : g.head.val + g.length = g.stop := Nat.add_sub_of_le g.bounds.1.le
+  have out := tier_prefix d h g.length done.le
+  rw [done] at out
+  exact out
+
+theorem groups_calls (a : Live s u l v .first 0 ys) (h : Hash) :
+    ∃ z, Live s z l v .last 9 (allEnds h s l v ys) ∧ Preserved u z l ∧
+      PrefixCalls h image u z (groupCalls (appendEnd h s l v) (requests h s l v) ys) := by
+  obtain ⟨r,f₁,b,t₁⟩ := tier_calls a h
+  obtain ⟨q,e₁,c,m₁⟩ := extend .afterFour b
+  obtain ⟨w,f₂,d,t₂⟩ := tier_calls c h
+  obtain ⟨p,e₂,e,m₂⟩ := extend .afterSix d
+  obtain ⟨z,f₃,out,t₃⟩ := tier_calls e h
+  refine ⟨z,out,?_,?_⟩
+  · intro x w₀ w₁ w₂
+    rw [f₃.preserves (by decide) x w₀ w₁ w₂,m₂ x w₂,
+      f₂.preserves (by decide) x w₀ w₁ w₂,m₁ x w₂,f₁.preserves (by decide) x w₀ w₁ w₂]
+  · exact t₁.trans ((steps_calls h e₁).trans (t₂.trans ((steps_calls h e₂).trans t₃)))
+
+#print axioms tier_prefix
+#print axioms tier_calls
+#print axioms groups_calls
+end Alias29.U2752.Verifier.Absorb
+namespace Alias29.U2752.Verifier.PairsEnd
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open Uniform2752.CountScreen hiding row
+open Uniform2752.Digest (Accepted)
+open Keygen.RootPackets (Pair)
+open PairWrite (Ends)
+set_option autoImplicit false
+set_option maxRecDepth 11000
+set_option maxHeartbeats 1100000
+
+open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
+open FirstPlain (remaining)
+
+variable {k l : Fin 4} {s u t z : MachineState} {h : Hash} {a : Accepted}
+  {w : Wire.Sig2752 k} {p : Pair} {v : Draw.Entry l.val}
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease
+
+def pairCalls (h : Hash) (a : Accepted) (w : Wire.Sig2752 k) (l : Fin 4) (v : Draw.Entry l.val) :=
+  Absorb.groupCalls (append h a w l v) (fun i ys =>
+    Absorb.absorbCalls h l i ys
+      ⟨l.val,(DrawEntry.tree a l).toNat,DrawEntry.leaf a l,Absorb.index l i.val⟩
+      (Absorb.start l v i) (Absorb.digit l v i) (BitVec.ofNat 129 (tip w l i)))
+    (FirstPlain.endpoints h a w l v)
+
+theorem pair_calls (d : FirstPlain.Done s u h a w l p v) (e : DrawEntry.Entry s a l p)
+    (r : Unpack.Records s w) (tab : Pairs.Selectors s) :
+    ∃ z, Done s u z h a w l v ∧ PrefixCalls h image u z (pairCalls h a w l v) := by
+  obtain ⟨t,o,dec,ready,bank⟩ := d.stages
+  obtain ⟨b,first,pairs⟩ := Pairs.run ready bank
+  have entry := Absorb.enter dec ready bank pairs e.draw.bound tab (fields r l)
+  obtain ⟨z,live,mem,tail⟩ := Absorb.groups_calls entry h
+  rw [ends e.data r] at live
+  refine ⟨z,finish d r live (frame pairs mem),?_⟩
+  have eq : Absorb.appendEnd h s l v = append h a w l v := by
+    obtain ⟨tree,leaf,_⟩ := e.data.address l
+    funext i ys
+    simp only [Absorb.appendEnd,Absorb.result,Absorb.address,tree,leaf,Absorb.markNode,
+      Plain.marks,read r,append]
+  rw [eq] at tail
+  have qs := (steps_calls h first).trans tail
+  obtain ⟨tree,leaf,_⟩ := e.data.address l
+  simpa only [pairCalls,Absorb.requests,Absorb.address,tree,leaf,Absorb.markNode,
+    Plain.marks,read r,List.nil_append] using qs
+
+#print axioms pair_calls
+end Alias29.U2752.Verifier.PairsEnd
