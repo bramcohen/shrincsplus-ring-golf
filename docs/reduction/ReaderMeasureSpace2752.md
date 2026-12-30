@@ -672,3 +672,7 @@ the complement and distinguished-coordinate equations.
 
 ReaderMeasureMove2752 proves placed_value on every cell including
 the displaced location and cells outside the schedule.
+
+ReaderMeasureChain2752 proves trace_eq and stable for ofProgram.
+Only distinguished positions and unclassified reads of the first
+placed run have to agree.

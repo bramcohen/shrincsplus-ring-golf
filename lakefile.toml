@@ -4204,6 +4204,7 @@ globs = [
   "ReaderIssueDomain2752",
   "ReaderLiveFees2752",
   "ReaderMeasureCM2752",
+  "ReaderMeasureChain2752",
   "ReaderMeasureColumn2752",
   "ReaderMeasureCompletion2752",
   "ReaderMeasureContext2752",
