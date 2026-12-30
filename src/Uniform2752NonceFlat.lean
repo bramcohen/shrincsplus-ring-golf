@@ -30,7 +30,7 @@ theorem flatOfRational (mult : T → ℕ)
   let s := univ.filter (fun z => proj z = t)
   have eq (x : X) : (s.filter (fun z => read z = x)).card = mult t := by
     have h := pm t (fun y => if y = x then 1 else 0)
-    simp only [sum_boole,filter_eq',mem_univ,if_true,card_singleton,Nat.cast_one,mul_one] at h
+    simp only [sum_boole,filter_eq,filter_eq',mem_univ,if_true,card_singleton,Nat.cast_one,mul_one] at h
     exact_mod_cast h
   refine ⟨mult t,?_⟩
   intro f

@@ -15,20 +15,21 @@ open Uniform2752.Reader.PM (Nonces)
 open Short2755.Primary.RootGame.FitsCert (P)
 
 abbrev Tuple (p : P) := Nonces p → Word
-variable {p : P} (i j : Nonces p)
+abbrev ArrayOf (J : Type) := J → Word
+variable {J : Type} [DecidableEq J] (i j : J)
 
-def put (v : Tuple p) (a b : Word) : Tuple p :=
+def put (v : ArrayOf J) (a b : Word) : ArrayOf J :=
   fun k => if k = i then a else if k = j then b else v k
 
-theorem putLeft (v : Tuple p) (a b : Word) : put i j v a b i = a := if_pos rfl
-theorem putRight (ne : i ≠ j) (v : Tuple p) (a b : Word) : put i j v a b j = b := by
+theorem putLeft (v : ArrayOf J) (a b : Word) : put i j v a b i = a := if_pos rfl
+theorem putRight (ne : i ≠ j) (v : ArrayOf J) (a b : Word) : put i j v a b j = b := by
   simp [put,ne.symm]
-theorem putOff (v : Tuple p) (a b : Word) {k : Nonces p} (hi : k ≠ i) (hj : k ≠ j) :
+theorem putOff (v : ArrayOf J) (a b : Word) {k : J} (hi : k ≠ i) (hj : k ≠ j) :
     put i j v a b k = v k := by simp [put,hi,hj]
 
-abbrev Space (p : P) := Tuple p × Word × Word
+abbrev Space (J : Type) := ArrayOf J × Word × Word
 
-def switch (s : Space p) : Space p := (put i j s.1 s.2.1 s.2.2,s.1 i,s.1 j)
+def switch (s : Space J) : Space J := (put i j s.1 s.2.1 s.2.2,s.1 i,s.1 j)
 
 theorem twice (ne : i ≠ j) : Function.Involutive (switch i j) := by
   rintro ⟨v,a,b⟩
@@ -48,13 +49,15 @@ theorem countCost {X : Type} [Fintype X] (E : X → Prop) :
     (∑ x, cost (E x)) = ((univ.filter E).card : ℝ) := by
   simp [cost,sum_boole]
 
-theorem fresh (ne : i ≠ j) (E : Tuple p → Prop) (price : ℝ)
+variable [Fintype J]
+
+theorem fresh (ne : i ≠ j) (E : ArrayOf J → Prop) (price : ℝ)
     (each : ∀ v, (∑ a : Word, ∑ b : Word, cost (E (put i j v a b))) ≤
       Fintype.card Word * (Fintype.card Word * price)) :
-    ((univ.filter E).card : ℝ) ≤ Fintype.card (Tuple p) * price := by
-  let e : Equiv.Perm (Space p) := ⟨switch i j,switch i j,twice i j ne,twice i j ne⟩
-  have swap : (∑ s : Space p, cost (E s.1)) =
-      ∑ s : Space p, cost (E (put i j s.1 s.2.1 s.2.2)) :=
+    ((univ.filter E).card : ℝ) ≤ Fintype.card (ArrayOf J) * price := by
+  let e : Equiv.Perm (Space J) := ⟨switch i j,switch i j,twice i j ne,twice i j ne⟩
+  have swap : (∑ s : Space J, cost (E s.1)) =
+      ∑ s : Space J, cost (E (put i j s.1 s.2.1 s.2.2)) :=
     Fintype.sum_equiv e.symm _ _ (fun s => by
       change cost (E s.1) = cost (E (switch i j (switch i j s)).1)
       rw [twice i j ne s])
@@ -66,9 +69,9 @@ theorem fresh (ne : i ≠ j) (E : Tuple p → Prop) (price : ℝ)
   apply (mul_le_mul_iff_right₀ pos).mp
   exact h.trans (le_of_eq (by ring))
 
-theorem noncePrice (ne : i ≠ j) (E : Tuple p → Prop)
+theorem noncePrice (ne : i ≠ j) (E : ArrayOf J → Prop)
     (impliesEq : ∀ v, E v → project (v i) = project (v j)) :
-    ((univ.filter E).card : ℝ) ≤ Fintype.card (Tuple p) * fee := by
+    ((univ.filter E).card : ℝ) ≤ Fintype.card (ArrayOf J) * (63/64 * fee) := by
   apply fresh i j ne
   intro v
   rw [← card_univ (α := Word),← nsmul_eq_mul,← sum_const]
@@ -81,7 +84,7 @@ theorem noncePrice (ne : i ≠ j) (E : Tuple p → Prop)
     rw [putLeft,putRight i j ne] at eq
     exact mem_filter.mpr ⟨mem_univ _,mem_singleton.mpr eq.symm⟩
   refine (Nat.cast_le.mpr (card_le_card sub)).trans ((wordMass _).trans ?_)
-  simpa using mul_le_mul_of_nonneg_left atomFee (Nat.cast_nonneg (α := ℝ) (Fintype.card Word))
+  simpa using mul_le_mul_of_nonneg_left atomBounds.1 (Nat.cast_nonneg (α := ℝ) (Fintype.card Word))
 
 #print axioms putLeft
 #print axioms putRight
