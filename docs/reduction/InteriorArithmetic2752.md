@@ -1,12 +1,12 @@
 # Interior H — arithmetic-only evaluator
 
-For the kernel use the following implementation of
-[the load formula](InteriorLoadBound2752.md) §§2–3 and §5.
-It replaces §4 and the shift-based cost model. Use Nat
-arithmetic throughout. Supply large powers of two as shared
-numerals, or form the few needed constants by multiplication.
-Avoid bitwise operations, shifts and bit-length computations
-on the packed values.
+This evaluator replaces [InteriorLoadBound2752 §4](InteriorLoadBound2752.md#4-exact-batched-ceilings-with-no-table-of-quotients)
+and the [shift-based cost model](InteriorLoadCost2752.md).
+It keeps the load formula from §§2–3 and the sums from §5.
+Lean 4.33.1 supports direct kernel reductions for bitwise
+operations and shifts. The arithmetic version below simplifies
+the proof by packing only additive rows. Supply large powers
+of two as shared numerals or build them by multiplication.
 
 ## Where to pack
 
