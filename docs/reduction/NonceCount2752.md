@@ -836,3 +836,59 @@ destinationAt, secretAt, commonCoins and unusableMass into
 grantPopulation gives the two bounds with the actual lost mass.
 The choice of rules and rows precedes taking room, scan success
 and prior signing evidence for this construction.
+
+## Replaying the presecret HT3 scan
+
+An arbitrary signing pair does not satisfy scanAt. The pair
+(0,1) is impossible even on one usable column since fullPass_agree
+requires equality modulo 2^19 after reduction modulo 2^120.
+Use an actual scan at the normalized member and prove the equality
+of optional results before requiring success.
+
+Let r be the member raw table, h its ordinary extension, H the
+last extension and sk the column key. For X write Y(X) for
+mix (rawRef r) X. At coefficient requests of sk, H returns
+scatter r by gathering the installed table and inverting gather.
+Here seed128 sk equals installationSeed sk by taking toNat.
+Y(H) returns the same word at the corresponding zero-key request
+since cls_prfL excludes this request from the chain classes and
+rawAt reads it. By induction on seqM starting at any index with
+index plus remaining length within grpCalls, all words agree
+in order. Thus coefsM agrees for each group below nGrps 3.
+
+At layer three, tree zero, Top.stepQuery equals stepL for c < 22.
+For c below 13 the packet is plain. Otherwise put i = c-13,
+which is below nine. The width is 43, hence the schedule depth
+is 41-st, below 42. Apply Top.visits_eq. The Fold.table left
+index is twice p below seven and 13+2(p-7) otherwise. Its padding
+test p < 7 and 13 ≤ 2p+1 is equivalent to p = 6. Thus both
+ordered operands coincide. For a step within width at a leaf
+below 412 use cls_step. Y(H) at that packet returns H itself.
+Induct on the remaining chain length with st+n below width.
+Then induct on the remaining chains with c+k ≤ 22, appending
+the identical last mark after each chain. Finally induct on
+leaves with i+k ≤ 412. On a refresh, i/12 lies below nGrps 3.
+Consequently the physical Top.leaves sk under H equals layerLeaves
+0 3 0 under Y(H), as full lists of chains and marks.
+
+Every query of layerLeaves 0 3 0 under Y(h) occurs on allTrees 0
+under that same oracle, since this is the first tree of the first
+layer. At a classified query there UpperWalk.fixed identifies
+the actual packet in the member's menu. Apply upperRead at that
+prescribed packet. At any other address Y(h) and Y(H) both
+return rawRef r. Induction on the oracle program, specializing
+the continuation at the common first answer, gives equality of
+the two normalized leaf values.
+
+Run Top.scanFull.run on the triples of the normalized leaves
+under h. Add its query list to the member's keep and fixed sets.
+Each query has circuit kind 1 or 2 at layer three by scan_queries.
+Even if the packet classifier takes a public-key branch, its
+treeKind holds and cls is none. Apply upperRead once per list
+member and the same program induction. Substituting the common
+leaves and scan result into Top.root shows that its column value
+is the normalized optional pair. Install the normalized pair in
+the signing row when present. The scan-success obligation is now
+on a member before any choice of halves, with no claim that every
+arbitrary normalized table succeeds. The added upper sets are
+part of the template before taking any column room premise.
