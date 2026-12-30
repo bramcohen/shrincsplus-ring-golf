@@ -500,3 +500,13 @@ and use the new record charge of the parent frame. This charge
 pays the matched pair through the actual save. A step
 increment with v = 0 has no quadratic charge, so it uses the
 linear allowance of the just completed supplier step.
+
+Combine a successful scan with its nonroot pair call up to the
+append site. For v inspected partners the ordinary charge so
+far is 18 + 4v + 59. The reservation after the pending store
+must cover 7n + 10 in a deep frame or 2571 in an immediate
+child. In either case at least 400 ordinary cycles of the
+linear record allowance remain after reserving the return,
+as 77 + 11 + 400 ≤ 512. Count the record even on terminal
+indexed failure. When the scan exhausts, pay the 18 from the
+completed supplier step, no record is produced.
