@@ -725,3 +725,39 @@ At q=6 the exact Walk replay returned the three expected separate
 ceilings. Neither replay proves that the Lean numerator is bounded by
 a supplied numeral. An evaluator certificate has to prove the bridge
 to the actual sums in addition to checking the final comparison.
+
+### Preserve separate Walk caps in one valuation
+
+For q≥6 let a,b,c be the three scoreContent values and A,B,C their
+firstLimit caps. Put R=A+B+C+1. We need a≤A, b≤B, c≤C separately.
+Use weights (R²+1,R²+R,R²) in unionScore. By unionScore_eq the
+one result is
+
+    P = a + R (b + R (a+b+c)).
+
+Check P<R³ before reading either lower digit. This check is the
+key difference from a plain radix packing. If a+b+c≥R then
+P≥R³ by nonnegativity, a contradiction. Consequently a,b and c
+are all less than R and the division algorithm reads
+
+    a = P % R
+    b = (P / R) % R
+    c = P / R / R − a − b.
+
+Require these values at most A,B,C respectively. Conversely the
+three desired inequalities imply a+b+c<R, hence P<R³ by successive
+base-R bounds, and make all the tests pass. This even works when
+all allowances vanish, since then R=1. A naive triple with weights
+(1,R,R²) alone fails. At A=0, B=1, C=0, R=2 the scores (2,0,0)
+would be read as (0,1,0), passing all caps despite a>A.
+
+Combine a direct check on packedNat for each load from three and this
+one protected Walk check for each load from six. The conjunction is a
+single Boolean fold over all 28 indices, with no external score table.
+A successful check suffices for DirectNumerators by direct_checked
+and the pooled and packed equalities, and for WalkNumerators by
+walk_checked and the three recovered digits. It is important to use
+the actual weighted evaluator, not a packed numeral supplied by a
+generator without its valuation proof. This optimization shares terminal
+pricing while retaining all width conditions. It does not eliminate
+the cost of constructing the prefix populations.
