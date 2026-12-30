@@ -4558,6 +4558,7 @@ globs = [
   "SignLogCapIssueRingFrame2752",
   "SignLogCapIssueInstall2752",
   "SignLogCapIssueExtra2752",
+  "SignLogCapIssueLayerOk2752",
   "SignLogCapIssueLaunch2752",
   "SignLogCapIssueLayer2752",
   "SignLogCapIssueSalt2752",
