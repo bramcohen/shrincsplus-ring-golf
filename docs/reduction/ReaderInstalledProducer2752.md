@@ -1318,3 +1318,30 @@ with modulus 135 and every remaining call uses Menu.label with 131.
 
 ReaderInstalledNode2752 implements these equalities via Combine.wide
 and RootWords.to_words. Queue verification pending.
+
+## 27. Two operands in the physical eight-word packet
+
+```lean
+theorem pairAmount (hd lane : BitVec 64) (x y : Unary.Node)
+    (left : RootWords.Fits x) (right : RootWords.Fits y) :
+    (pairQuery hd lane x y).2.toNat = hd.toNat + lane.toNat * 2^64 +
+      RootWords.amount y * 2^254 + RootWords.amount x * 2^383
+
+theorem unaryAmount (hd lane : BitVec 64) (x : Unary.Node) (left : RootWords.Fits x) :
+    (Unary.query hd lane x).2.toNat = hd.toNat + lane.toNat * 2^64 +
+      RootWords.amount x * 2^383
+```
+
+Expand packWords_toNat at eight. For k equal to 62 or 63 and
+a < 2^k, the word a OR (b shifted left by k) is
+a + (b mod 2^(64-k)) * 2^k. This follows by reducing the shifted
+integer modulo 2^64, then using the disjoint lower bits. Apply at 62
+to the low two bits of the right operand's first and second limbs,
+and to the high limb. The partial word at index 5 is below 2^63
+because the right high limb is below two. Thus at 63 the insertion of
+the low bit of the left operand is disjoint even here. Apply the same
+rule at 63 to words 6 and 7. Each low residue and the corresponding
+quotient in the next word recombine, and the fit bounds remove both
+high-limb truncations. This yields the stated two offsets. In the
+unary packet the right operand is zero, so equality of all words with
+the pair packet at that operand gives the second formula.
