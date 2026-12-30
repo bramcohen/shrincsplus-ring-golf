@@ -47,11 +47,17 @@ import Uniform2754WorkerThreeSignerSlots as slots
 # ---------------------------------------------------------------------------
 
 def build_capped_vm_and_counts():
-    vm = log_tail.machine()
-    assert sha256(pack("<8006I", *vm.ops)).hexdigest() == (
-        "955d7e95a00bbb87c045ea7448fe2069c636a1e6f1a8fcae43256b5a23a025b5"
-    )
-    log_cap.propose(vm, show=False)
+    installed = HERE.parents[2] / "src" / "SignLogCode2752.lean"
+    if installed.is_file():
+        # After the split the 80 edits are already present.
+        vm = slots.Image(log_tail.source("SignImage2752"))
+        text = installed.read_text()
+        assert "⟨code, Signer.payload⟩" in text
+        vm.ops = unpack("<8006I", slots.literal(text, 32))
+    else:
+        # Before the split, machine() checks the original failure-log digest.
+        vm = log_tail.machine()
+        log_cap.propose(vm, show=False)
     assert sha256(pack("<8006I", *vm.ops)).hexdigest() == (
         "eb9d8170d58ff9752e434eea4de4a8845bdefaa05c47625c701eb69b5b951ce3"
     )
@@ -809,7 +815,7 @@ def verify_suite_5_capped_log_interface_and_budgets(vm, counts_blob: bytes):
     assert total_first_fill - 3217187 == 2184
 
     print("  [Suite 5] A5/S11/F RV64 failure-prefix HasCounts/quotient preservation, moving-limit L(j), "
-          "cycle ceilings (62.81e9 / 67.02e9 < 2^36), tail (<0.041152*2^-395), & F=3,219,371: PASS")
+          "step fuel / cycles (62.81e9 / 67.02e9 < 2^36), tail (<0.041152*2^-395), & F=3,219,371: PASS")
 
 
 def main():
