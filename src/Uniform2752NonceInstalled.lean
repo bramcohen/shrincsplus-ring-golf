@@ -14,9 +14,6 @@ set_option exponentiation.threshold 2000
 variable {Ω R S A : Type} [Fintype Ω] [Fintype R] [Fintype S]
     {T : P → Type} {N : ℕ}
 
-abbrev Marks (π : ∀ p, Ω × R × S → T p) (issue : P → Ω × R × S → Prop)
-    (z : Ω × R × S) := {p // marked π issue p (π p z)}
-
 theorem installedK (π : ∀ p, Ω × R × S → T p) (issue : P → Ω × R × S → Prop)
     (live : Ω → Prop) (ε : ℚ) (star mid : Ω → R → S → ℚ)
     (size : (Fintype.card {o // ¬ live o} : ℚ) = ε * Fintype.card Ω)
