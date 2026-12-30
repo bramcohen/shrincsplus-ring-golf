@@ -1853,3 +1853,5 @@ all k≤q because 3*k+f < 3*(q+1). All implications use actual digit
 bounds. Dropping strictness fails with the one-digit sequence d(0)=R,
 whose stored residue is zero. The purpose is to preserve the test
 statements while avoiding second evaluation of raw during each test.
+
+[ShrinkMaskDigit2752](../../src/ShrinkMaskDigit2752.lean) proves pack_low and recover_digit. The small standalone check reported [propext] and [propext, Quot.sound] respectively at 419,823,616 bytes sampled peak. Integrated checks pending.
