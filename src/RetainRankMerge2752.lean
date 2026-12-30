@@ -6,6 +6,29 @@ open RetainBatch2752
 set_option autoImplicit false
 set_option exponentiation.threshold 2048
 
+theorem basis_sum (e m : ℕ) (f : Vec) :
+    add (fun j => pay (basis e j) (f j)) m = if e < m then f e else 0 := by
+  induction m with
+  | zero => simp [add]
+  | succ m ih =>
+    rw [add, ih]
+    by_cases h : m = e
+    · subst m; simp [pay, basis]
+    · have hlt : e < m+1 ↔ e < m := by omega
+      simp [basis, h, pay, hlt]
+
+def oneBill (u d k n : ℕ) (i j : Bool) (e : ℕ) (h : Bool) (t : Fin 4) :=
+  if e < n+1 then
+    if n ≤ 5 then cacheLane u d k e (n-e) i j h t
+    else matrix true u d e (n-e) i j h t.val * stretch d k
+  else 0
+
+theorem oneBill_eq (u d k n : ℕ) (i j : Bool) (e : ℕ) :
+    oneBill u d k n i j e = cachedBill u d k n i j (basis e) := by
+  funext h t
+  simp only [oneBill, cachedBill, basis_sum]
+  split_ifs <;> simp
+
 def vector (u b q : ℕ) (a : Row) (V : Vec) : Batch Output :=
   if a.k+a.x+a.n ≤ q then
     if fitsVec V (2^590) (a.n+1) then
@@ -15,7 +38,7 @@ def vector (u b q : ℕ) (a : Row) (V : Vec) : Batch Output :=
     else
       allTags q (a.k+a.n) a.n a.window V
         ((den u b)^(q-a.n) * (16*Alias29.FastRows.radix b)^(q-(a.k+a.n)))
-        (fun e => cachedBill u b a.k a.n a.inc a.seen (basis e))
+        (oneBill u b a.k a.n a.inc a.seen)
   else []
 
 theorem vector_eq (F : Price) (u b q : ℕ) (a : Row) (V : Vec) :
@@ -27,7 +50,7 @@ theorem vector_eq (F : Price) (u b q : ℕ) (a : Row) (V : Vec) :
     split
     · rfl
     rw [allTags_eq]
-    rfl
+    simp only [oneBill_eq, cachedRow, Row.window]
   · rfl
 
 theorem render_eq (F : Price) (u b q : ℕ) (xs : Bundles Row) :

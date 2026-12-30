@@ -66,3 +66,18 @@ stride is at most 6506+1373+1 bits, hence at most 855965 bytes
 for the product at 869 digits. No such mass limit is an assumption
 of the identity. These are per-product sizes, not an aggregate
 memory or runtime guarantee.
+
+## Direct basis entries
+
+The rectangular path uses cachedBill on one basis vector for each
+early count e. The inner sum of pay terms is zero if e is outside
+the summation range. Otherwise the unique surviving term has
+coefficient one. To see this, induct on the length of the sum.
+If the last index equals e, the shorter sum vanishes and the
+last term contributes the required word. Otherwise the last
+term is zero and the membership test agrees with the shorter
+one. Apply this to the narrow lane or the broad matrix word,
+with the existing stretch multiplier in the broad case.
+At degree 28 this replaces 29 basis tests per lookup with one.
+It changes no packed digits and requires no reduction of actual
+matrix entries in Lean.

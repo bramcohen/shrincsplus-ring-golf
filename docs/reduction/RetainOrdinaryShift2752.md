@@ -66,3 +66,21 @@ uniform 590-bit bound for this use.
 | 4 | 3558 | 970 | 39324 | 8696 | 838 |
 | 5 | 4164 | 974 | 47030 | 8780 | 1018 |
 | 6 | 4168 | 974 | 47114 | 8780 | 1184 |
+
+## One concrete check
+
+The optional generator scripts/RetainOrdinaryProbe2752.py takes
+the width-16 load-six exact batch after step three. It selects the
+19 occupied positions with incoming bit one, k=0, x=1, y=0 and
+both retained tags zero. At step four there are six possible
+oldest counts. The output has at most 21 occupied positions and
+highest exponent 35. To obtain the expected literal, use the
+original per-state words at stride 96, extract every valid digit
+and sum with these 19 weights. Repack the resulting 21 sums at
+the bit length of their total. The Lean input contains only the
+19 weights and the expected word. It checks one grouped evaluation
+at one and one at the computed width. Each evaluation has 5+4+3
+Horner updates, with no age-two factors. Thus the test exercises
+an actual group with less than 36000 output bits. It checks the
+arithmetic on those literal inputs only. No stage or load result
+is inferred from the probe.
