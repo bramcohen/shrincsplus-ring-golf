@@ -1280,3 +1280,38 @@ buffer. This entails no statement about cells 1 or 2.
 
 ReaderInstalledReached2752 transcribes the induction as advanceLog and
 its full-length instance as reached. Queue verification pending.
+
+## 26. Recovering a node from the installed label
+
+For the wire projection use Unpack.node. For any 256-bit reply x:
+
+```lean
+theorem seedAmount (x : BitVec 256) :
+    RootWords.amount (seedNode x) = x.toNat % 2^128
+
+theorem replyAmount (x : BitVec 256) (r : BitVec 64) (nz : r ≠ 0) :
+    RootWords.amount (Unary.decode x r) =
+      x.toNat % 2^121 + (x.toNat / 2^128 % 2^64 % r.toNat)*2^121
+
+theorem deepSeedNode (l : Loc) (x : BitVec 256)
+    (seed : l.2.1.val = 45 ∧ l.2.2.2.val = 35) :
+    Unpack.node (deepOperand l x.toFin).val = seedNode x
+
+theorem deepReplyNode (l : Loc) (x : BitVec 256)
+    (ordinary : ¬ (l.2.1.val = 45 ∧ l.2.2.2.val = 35)) :
+    Unpack.node (deepOperand l x.toFin).val = Unary.decode x
+      (if l.2.1.val = 45 ∧ l.2.2.2.val = 34 then 135 else 131)
+```
+
+The first two loads concatenate to the residue modulo 2^128 by the
+extraction formula. In the reduced case apply Combine.wide at width
+121 with the third limb reduced by r. Its two shift counts are 57
+and 7. Expanding limbs and value gives exactly the claimed amount
+after replacing the extracted limbs by division and remainder.
+
+For either projection, equality of the amount to the numeric label
+forces the high limb below two since the label is below 2^129.
+RootWords.to_words therefore converts this equality back into equality
+of triples. For the seed use Bottom.firstWord. For the other two cases
+expand SitePlan.outputLabel. The guard at (45,34) uses Bottom.guardWord
+with modulus 135 and every remaining call uses Menu.label with 131.
