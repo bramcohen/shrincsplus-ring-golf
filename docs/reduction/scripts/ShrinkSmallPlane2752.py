@@ -9,7 +9,8 @@ out.mkdir(parents=True,exist_ok=True)
 ns='Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill'
 for i in sys.argv[3:]:
     raw=(src/('Uniform2754SmallPlane'+i+'.lean')).read_bytes()
-    u,b,L=[(16,0,9),(16,1,9),(32,1,9),(64,1,9),(16,2,10),(16,8,9)][int(i)]
+    u,b,L=[(16,0,9),(16,1,8),(32,1,8),(64,1,8),(16,2,10),(16,8,9)][int(i)]
+    assert f"replay {i} {L} data 0" in Path("src/Uniform2754SmallReplay"+i+".lean").read_text()
     head=f'import ShrinkSmallPlane2752\nopen {ns}\nset_option maxHeartbeats 90000000'
     def change(m):
         x,y,v=(int(s,0) for s in m.groups())

@@ -2236,3 +2236,5 @@ depends on ChainBinsLookup, which reaches SmallBase but no SmallPlane.
 Do not use this producer as an input to SmallBase.
 
 The two pilots retain 168 branches. Verified original bit lengths and absence of nonzero codes with zero magnitude. Total 8,325 bytes including 783 shared in place of 369,871. Four reports pending for samePlane and trialPlane at 4 and 5.
+
+For the four additional planes the replay check caught the initial width guess at 1–3 before committing those modules. They use 8. The generator now verifies every width against its replay. All six input hashes match inventory and both final runs give identical trees. Manifest SHA256 `285c403f38052c22807160546c5b75d7b553690d5912251e33158974ecb4d876` for 4 5 0 1 2 3. The 402 branches and producer save 737,920 of 756,967 bytes. Redirect the six numbered SmallPlane imports to SmallBuilt in both SmallReplay and ChainBinsPlane. The last four probes are definitions only.
