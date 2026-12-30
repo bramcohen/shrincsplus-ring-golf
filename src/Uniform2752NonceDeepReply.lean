@@ -51,8 +51,10 @@ theorem unaryForm (p : Position) (d : Degree) (lo : d.val < (Bottom.cap j).val) 
 theorem pairForm (p : Position) (lt : j.val < 45) :
     form (p,j,i,Bottom.cap j) = .pair (p,nextRow j lt,Bottom.child i false,0)
       (p,nextRow j lt,Bottom.child i true,0) := by
-  simp only [form,kind,proto,not_true_eq_false,if_false,lt.ne,false_and,
-    lt_self_iff_false,dif_neg,lt,and_self,dif_true,nextRow]
+  unfold form kind
+  rw [if_neg (fun e => e trivial),if_neg (fun e => lt.ne e.1),
+    dif_neg (Nat.lt_irrefl _),dif_pos (show Bottom.cap j = Bottom.cap j ∧ j.val < 45 from ⟨rfl,lt⟩)]
+  <;> rfl
 
 theorem seedForm (p : Position) : form (p,Bottom.row45,i,35) = .seed := by
   unfold form kind
