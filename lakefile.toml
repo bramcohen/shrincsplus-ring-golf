@@ -2371,6 +2371,7 @@ globs = [
   "HT3LaunchNextGroupState",
   "HT3LaunchOffer2752",
   "HT3LaunchOfferFrame",
+  "HT3LaunchOfferedState",
   "HT3LaunchOfficial2752",
   "HT3LaunchPair2752",
   "HT3LaunchPairAppendFrame",
