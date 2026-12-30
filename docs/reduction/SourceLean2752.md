@@ -149,3 +149,28 @@ induction without changing this target.
 [SourceWalkExact2752](../../src/SourceWalkExact2752.lean) proves ForwardBound and the exact combined mass identity at the first population unit.
 
 [SourceWalkReceipt2752](../../src/SourceWalkReceipt2752.lean) reduces WidthRows to 69 bounds on exact natural totals and their integer budgets, proving positivity for all loads.
+
+### Telescoping to equality and eliminating the budget table
+
+To recover equality keep the exact step identity above. At suffix n
+of the walk put T(n) = B(7−n, suffix(n))/H and c(p) = charge at p.
+Then c(n+1)+T(n+1)=T(n) for 0≤n<6 by identifying stageTotal at
+b=7−(n+1). Induct on n to get
+
+    sum(p=0…n) c(p) + T(n) = c(0) + T(0).
+
+At n=6 the pending term vanishes by B(1,F)=0. Apply piece_last
+and piece_eq to the width sum, factor the two prices and 10^6,
+then substitute the exact combined mass identity. This yields
+widthCost = widthTotal(t,i,Z)/(widthDen·H) for every threshold
+function, including the installed cuts.
+
+Define M = floor(widthTicks · widthDen · H /
+(10^9 · widthAtom · pooled)) using natural division. By div_mul_le_self
+the budget holds identically for M, even at a zero multiplier.
+It suffices to compare Z ≤ M with no table of proposed answers.
+Similarly for the direct price put N = floor(pairTicks · 2^512 / 10^6).
+Then N/2^512 ≤ pairCap by the same argument. Comparing the common
+direct row with N/2^512 and Z with M feeds retainOfCommon at once.
+These are sufficient checks and the floors introduce no assumption
+that a denominator divides the allowance.
