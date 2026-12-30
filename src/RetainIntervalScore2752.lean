@@ -1,3 +1,4 @@
+import RetainRankSupport2752
 import RetainMaskRows2752
 import RetainOrdinaryPass2752
 
@@ -35,7 +36,7 @@ theorem intervalScore_eq (H : ReaderHints) (t : Fin 28) (i : Fin 3) :
     intervalScore H t i = replayScore t i := by
   have hq : (setup (loadCuts highCuts t) t i).q ≤ 28 := Nat.succ_le_of_lt t.isLt
   rw [← groupedScore_eq H]
-  simp only [intervalScore, groupedScore, MaskRows.price_eq _ _ hq]
+  simp only [intervalScore, groupedScore, MaskRows.price_eq (RetainRankAxes2752.allBooks 7) _ _ hq]
 
 theorem intervalCheck (H : ReaderHints) (t : Fin 28) (i : Fin 3)
     (h : intervalScore H t i ≤ upper t i) : withinPublished t i := by
