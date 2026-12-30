@@ -137,3 +137,49 @@ the model, installation witnesses, and service field comparison are
 distinct obligations. A statement conditional on these inputs does
 not establish their existence. In particular neither a row supply
 alone nor the final packed output recovers the retained records.
+
+## Direct comparison at the banked entry
+
+The lower comparison can use a stronger physical search already
+available on `bramcohen/astra-w17-r9a-owner` in
+src/SignLogLowerReturnDone2752.lean. Work before the projection to
+`lowerBodyBank`. At an A5 paid call with TopBank on the old scan,
+`physicalLaunchGoal` supplies ordinary steps from the paid successor
+and the full launch. At each incoming checkpoint use
+`entryOfIncoming` and `lowerReturns` at the actual hash. Keep its
+prefix, report and alignment witnesses. Applying `productOfReturns`
+alone would hide the chosen caller behind another existential.
+Instead fix this caller and keep the match implications on it.
+In the zero case the base zero prefix and four caller instructions
+prove the base cannot succeed. In the one case the selected base
+succeeds, both selected traces are the same list and `same_target`
+applies at the path cut. These are the two branches of the proof of
+`productOfReturns` in src/SignLogA5Returns2752.lean.
+
+For a single layer use a family of places f, base index j and chosen
+index k. The flag of selectLeaf is the test for success of the base
+run by the record value equation. On success the query inclusion
+gives `trace_subset`, hence `leaf_eval` identifies the target with
+the chosen run's readTarget. Cut the physical path at its last tree
+instruction and apply `suffixCounted` as in src/SignLogA5Lower2752.lean.
+Keep the actual pair data, frame, handoff and prefix. The target at
+the cut is the chosen value by the match implication, and the
+handoff preserves that word. The tree prefix from the incoming state
+through the caller to the cut is within allowance, so `TreePath.result`
+identifies that cut with the evaluated treeRun. This gives nextReady
+for the next invocation with the same target. Specialize to the
+families (0,0,c,d), (0,b,c,d), (a,b,c,d), each varying only the first
+displayed letter. In each family j is zero and k is the corresponding
+letter of the paid place.
+
+The evaluated startup and the restricted startup are compared only
+at the end. `launchVisit` gives Reached and the start field of the
+paid call gives `Started.result`. Thus the three comparisons above
+may all use the actual hash. No equality of arbitrary unmasked and
+projected traces is required.
+
+There is a remaining premise at this interface. `ScanB` carries
+TopBank in addition to ScanAt. An actual banked induction preserves
+it at retries by `retryProgressB`. An application at the universal
+quantifiers of Payments must still obtain TopBank on every arrival
+to which it applies, or give an independent comparison there.
