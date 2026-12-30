@@ -43,12 +43,14 @@ theorem Setup.previous (u : Setup B J names I D A R v deny cost)
   exact le_add_of_nonneg_left (u.install.hx _ _ _)
 
 theorem Setup.marker (u : Setup B J names I D A R v deny cost)
-    (path : Path) (physical : ∀ z, Ledger.Physical path B.layout.first (B.layout.atSite z))
+    (path : Path)
     (edge : ∀ z y, B.edge z y =
       Book.Destination.physicalEdge (B.layout.atSite z) (B.layout.atSite y))
     (g : Fin n → Fin q) (w i : Fin n) (lt : i < w) (eq : g i = g w)
     (gap : ∀ b, i < b → b < w → g b ≠ g w) (mem : (v i).val ∈ A)
-    (t : BandSites.Slot) (own : (site B A R v i).role.root = some t) :
+    (t : BandSites.Slot) (own : (site B A R v i).role.root = some t)
+    (src : Ledger.Physical path B.layout.first (site B A R v i))
+    (dst : Ledger.Physical path B.layout.first (site B A R v w)) :
     (Ledger.connection (site B A R v i) (site B A R v w)).delta ≤
       Visits.extra u.install g w := by
   refine le_trans ?_ (u.previous g w i lt eq gap)
@@ -56,8 +58,8 @@ theorem Setup.marker (u : Setup B J names I D A R v deny cost)
   · rw [zero]
     exact u.install.edge_nn _ _
   have ok : B.allowedEdge (v i).val (v w).val := Ledger.eligible path t _ _ own
-    (Ledger.send_of_role path _ _ (physical (v i).val) t own)
-    (Ledger.receive_of_role path _ _ (physical (v w).val)) zero
+    (Ledger.send_of_role path _ _ src t own)
+    (Ledger.receive_of_role path _ _ dst) zero
   change _ ≤ if (v i).val ∈ A ∧ B.allowedEdge (v i).val (v w).val then
     B.edge (v i).val (v w).val else 0
   rw [if_pos ⟨mem,ok⟩,edge]
