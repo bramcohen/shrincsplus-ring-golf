@@ -3378,6 +3378,7 @@ globs = [
   "HT3WalkInListMove",
   "HT3WalkInListSlot",
   "HT3WalkJoinLeftPtr",
+  "HT3WalkJoinRightPtr",
   "HT3WalkListsOfNodes",
   "HT3WalkOccupiedOfNodes",
   "HT3WalkPickedChild",
