@@ -438,3 +438,30 @@ An application needing them at the intermediate state must expose
 that step, since the return statement itself only retains Points.
 
 [ReaderMenuMarginal2752](../../src/ReaderMenuMarginal2752.lean) applies partial_eM and proves cover and charge for each step from one marginal, live events and active counts.
+
+### Machines indexed by the hidden table
+
+Take p(x) : PublicRun D S and read(x,s) : Request sz D on a public
+state s including the release mask. Use (p(x).run x n) as the prefix.
+The existing PublicRun.preserved keeps p fixed, which can lose the
+dependence of prepared words on the menu. Require common initial states
+and grants for adjacent tables at the same public state. Require equality
+of next states at that state on the same visible array when the merged
+mask omits j. At step n require that an active hidden j is absent in
+the mask and that the request fields in Same agree at that *one* state.
+For the successor, the hidden bit implies its previous bit was false
+and the induction gives identical previous states. The grants agree,
+the merged masks agree, and hence the visible arrays agree by splitting
+the index at j. The local next law finishes the induction, and applying
+the read law then supplies Request.stable. If the actual machine grants
+only deep labels, use S to store its physical mask and augment it with
+the symbolic closure mask for D, proving the local laws for that lift.
+
+For the middle part of the next law use List.Forall₂ pairing the
+candidate lists at a common ring. Require identical sources per pair,
+equal words only for unskipped pairs, identical kinds and identical
+values off j. In a paired head, skipped status agrees. When unskipped,
+no variable j occurs since j is hidden. Mapping srcVal agrees entry by
+entry, so Match agrees. Either both find? calls stop and emit identical
+words, or they both pass to the induction hypothesis on the tails.
+This argument places no restriction on words behind a skipped input.
