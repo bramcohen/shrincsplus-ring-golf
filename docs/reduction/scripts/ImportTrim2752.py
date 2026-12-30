@@ -103,7 +103,7 @@ def indices(bits):
         bits ^= bit
 
 
-def analyze(records, roots=(), pin=(), reloads=None):
+def analyze(records, roots=(), pin=(), reloads=None, review=0):
     names = set(records)
     roots, pin = set(roots), set(pin)
     unknown = (roots|pin)-names
@@ -125,6 +125,7 @@ def analyze(records, roots=(), pin=(), reloads=None):
     def mods(mask):
         return sorted(order[i] for i in indices(mask))
 
+    demands = {}
     before, after, problems, extern, results = {}, {}, {}, {}, {}
     for m in order:
         r = records[m]
@@ -152,6 +153,7 @@ def analyze(records, roots=(), pin=(), reloads=None):
         if bad:
             need = set(old)
         required = join(bit[u] for u in need)
+        demands[m] = required
         below = join(after[u] ^ bit[u] for u in need)
         front = keep | {u for u in need if not (below & bit[u])}
         a = join(after[u] for u in front)
@@ -186,12 +188,99 @@ def analyze(records, roots=(), pin=(), reloads=None):
                           objects=mods(b ^ local),
                           incomplete=sorted(bad)[:8],unknown=sorted(missing|unreachable|unresolved))
     selected = join(before[u] for u in roots) if roots else (1<<len(order))-1
-    return sorted((results[m] for m in mods(selected)),key=lambda x:(-x['score'],-x['local_score'],x['module']))
+    rows = sorted((results[m] for m in mods(selected)),key=lambda x:(-x['score'],-x['local_score'],x['module']))
+
+
+    if review:
+        review_edits(rows,review,order,records,deps,before,bit,extern,demands,cost,mods)
+    return rows
+
+
+def review_edits(rows, limit, order, records, deps, before, bit, extern, demands, cost, mods):
+    """Evaluate isolated header changes, propagating loss across every surviving path."""
+    import heapq
+    pos = {m:i for i,m in enumerate(order)}
+    children = {m:[] for m in order}
+    selected = {r['module'] for r in rows}
+    for m in selected:
+        for u in deps[m]:
+            children[u].append(pos[m])
+    candidates = sorted((r for r in rows if r['local_bytes'] and r['status']=='review'),
+                        key=lambda r:(-r['local_score'],r['module']))
+    for row in candidates[:limit]:
+        m = row['module']
+        losses = {m:before[m]^bit[m]}
+        need = demands[m]
+        blocked = {}
+        local_removed = join(bit[x] for x in row['objects'])
+        pending = children[m].copy()
+        heapq.heapify(pending)
+        seen = set(pending)
+        while pending:
+            v = order[heapq.heappop(pending)]
+            lost = join(losses.get(i,0) for i in deps[v])
+            for u in deps[v]:
+                lost &= ~(before[u]^losses.get(u,0))
+                if not lost:
+                    break
+            if not lost:
+                continue
+            losses[v] = lost
+            req = lost & demands[v]
+            need |= req
+            if req & local_removed:
+                blocked[v] = req & local_removed
+            for i in children[v]:
+                if i not in seen:
+                    seen.add(i)
+                    heapq.heappush(pending,i)
+        below = join(before[order[i]] ^ (1<<i) for i in indices(need))
+        front = set(mods(need & ~below))
+        old = deps[m]
+        ext = set(records[m].imports)-set(old)
+        restore = extern[m]-ext-set().union(*(extern[x] for x in front))
+        header = [u for u in records[m].imports if u in ext or u in front]
+        header += sorted((front-set(old)) | restore)
+        keep = set(old)
+        for u in sorted(old,key=lambda u:(-cost(before[u]),u)):
+            others = keep-{u}
+            if need & ~join(before[x] for x in others):
+                continue
+            if extern[m]-ext-set().union(*(extern[x] for x in others)):
+                continue
+            keep.remove(u)
+        row.update(blocked_count=len(blocked),blocked_examples=sorted(blocked)[:5],
+                   downstream=header,delete=[u for u in old if u not in keep])
+        for label, retained in [('safe',front),('delete',keep)]:
+            covered = join(before[u] for u in retained)
+            removed = losses[m] & ~covered
+            if need & ~covered or removed & ~local_removed:
+                raise AssertionError(m)
+            impact = Counter(lost & removed for lost in losses.values())
+            row[label+'_bytes'] = cost(removed)
+            row[label+'_score'] = cost(removed)*row['loads']
+            row[label+'_objects'] = mods(removed)
+            row[label+'_affected'] = len(losses)-impact[0]
+            row[label+'_once'] = sum(cost(bits)*count for bits,count in impact.items())
+
+
+def review_table(rows, path):
+    fields = ['module','trace','loads','local_bytes','blocked_count','blocked_examples',
+              'downstream','safe_bytes','safe_score','safe_affected','safe_once','safe_objects',
+              'delete','delete_bytes','delete_score','delete_affected','delete_once','delete_objects']
+    with path.open('x') as out:
+        w = csv.writer(out,delimiter='\t',lineterminator='\n')
+        w.writerow(fields)
+        for r in sorted(rows,key=lambda r:(-r['safe_score'],r['module'])):
+            w.writerow([' '.join(r[k]) if isinstance(r[k],list) else r[k] for k in fields])
 
 
 def write_report(rows, dest):
     dest.mkdir()
-    fields = list(rows[0])
+    reviewed = [r for r in rows if 'safe_score' in r]
+    if reviewed:
+        review_table(reviewed,dest/'downstream.tsv')
+    fields = [k for k in rows[0] if all(k in r for r in rows)]
     for name,order in [('ranked',rows),('standalone',sorted(rows,key=lambda r:(-r['local_score'],r['module'])))]:
         with (dest/(name+'.tsv')).open('x') as f:
             writer = csv.writer(f,delimiter='\t',lineterminator='\n')
@@ -207,7 +296,39 @@ def write_report(rows, dest):
           'projected removal',sum(r['score'] for r in rows))
 
 
+def verify_losses():
+    from random import Random
+    rng=Random(235)
+    n=0
+    for k in range(150):
+        g={}
+        base={}
+        for i in range(16):
+            im=tuple(x for x in g if rng.randrange(3)==0)
+            a=set().union(*(base[x] for x in im))
+            v=str(i)
+            g[v]=Record(i+1,im,dict.fromkeys(x for x in sorted(a) if rng.randrange(4)==0))
+            base[v]=a|{v}
+        for row in analyze(g,review=1000):
+            if 'downstream' not in row: continue
+            n+=1
+            a=row['module']
+            def check(im):
+                new={}
+                blocked=set()
+                for v in g:
+                    new[v]={v}.union(*(new[u] for u in (im if v==a else g[v].imports)))
+                    if set(g[v].uses)-new[v]:blocked.add(v)
+                return blocked,sum(len(base[v]-new[v])>0 for v in g),sum(g[u].size for v in g for u in base[v]-new[v])
+            assert len(check(row['standalone'])[0])==row['blocked_count']
+            for label,im in [('safe',row['downstream']),('delete',set(g[a].imports)-set(row['delete']))]:
+                assert check(im)==(set(),row[label+'_affected'],row[label+'_once'])
+                for v in im:assert check(set(im)-{v})[0]
+    assert n > 1000
+
+
 def fixture():
+    verify_losses()
     # The two branches share A. D uses L and R's ancestor A, but only R
     # currently passes A through after L drops it. Restore A explicitly at D.
     def rec(size,im='',uses=''):
@@ -268,6 +389,17 @@ def fixture():
     counts, _ = lexical(mini,dict(A={'x'},B={'y'},C={'y'},D=set()),
                         dict(A=set(),B={'x'},C={'x'},D={'y'}),set(),{})
     assert counts=={'A':3,'B':1,'C':1,'D':0} and set(mini['D'].uses)=={'B','C'}
+    # D uses A via two arms that both cross X. E imports A separately.
+    graph = {'A':rec(3),'B':rec(5),'X':rec(7,'A B','B'),'L':rec(11,'X','X'),
+             'R':rec(13,'X','X'),'D':rec(17,'L R','L R A'),'E':rec(19,'D A','D A')}
+    def xrow():
+        return next(r for r in analyze(graph,review=20) if r['module']=='X')
+    x = xrow()
+    assert x['blocked_examples']==['D'] and x['safe_bytes']==0 and x['delete']==[]
+    graph['D'] = rec(17,'L R','L R')
+    x = xrow()
+    assert x['safe_objects']==['A'] and x['delete']==['A']
+    assert x['delete_affected']==4 and x['safe_once']==12
     print('729 ordered graphs: closure, reachability and frontier checks passed')
 
 
@@ -424,12 +556,16 @@ def lexical(records, decls, words, effects, notes):
 
 def combine(dirs, dest):
     best = {}
+    adjusted = {key:{} for key in ('safe_score','safe_once','delete_once')}
     for d in dirs:
         rev = (d/'roots.txt').read_text().splitlines()[0]
         with (d/'proposals.jsonl').open() as fp:
             for line in fp:
                 r = json.loads(line)
                 m = r['module']
+                for key,table in adjusted.items():
+                    if r.get(key,0)>0 and (m not in table or r[key]>table[m][key]):
+                        table[m] = dict(revision=rev,**r)
                 score = r['local_score']
                 if score and (m not in best or best[m]['local_score']<score):
                     best[m] = dict(revision=rev,**r)
@@ -443,6 +579,18 @@ def combine(dirs, dest):
         writer.writerow(fields)
         for r in rows:
             writer.writerow([' '.join(r[k]) if isinstance(r[k],list) else r[k] for k in fields])
+    for key,table in adjusted.items():
+        if not table:
+            continue
+        candidates = sorted(table.values(),key=lambda r:(-r[key],r['module']))[:100]
+        with (dest/(key+'.tsv')).open('x') as f:
+            writer = csv.writer(f,delimiter='\t',lineterminator='\n')
+            fields = ['module','revision','loads','safe_score','safe_once','safe_affected',
+                      'safe_bytes','imports','downstream','safe_objects','delete',
+                      'delete_bytes','delete_affected','delete_once','delete_objects','opaque_ancestors']
+            writer.writerow(fields)
+            for r in candidates:
+                writer.writerow([' '.join(r[k]) if isinstance(r[k],list) else r[k] for k in fields])
     print(len(rows),'candidates from',len(best),'positive scores')
 
 
@@ -456,6 +604,7 @@ def main():
     p.add_argument('--history',type=Path,nargs='+',metavar='JOB_DIR')
     p.add_argument('--self-test',action='store_true')
     p.add_argument('--combine',nargs='+',type=Path)
+    p.add_argument('--review',type=int,default=0)
     p.add_argument('--revision')
     p.add_argument('--signer-since')
     args = p.parse_args()
@@ -468,7 +617,7 @@ def main():
             p.error('static mode requires --out and no queue paths')
         records,defs,refs,effects,notes,selected,rev = source_graph(args.revision,args.root,args.signer_since)
         runs,annotations = lexical(records,defs,refs,effects,notes)
-        rows = analyze(records,selected,args.pin,runs)
+        rows = analyze(records,selected,args.pin,runs,args.review)
         for r in rows:
             r.update(annotations[r['module']])
         write_report(rows,args.out)
@@ -482,7 +631,7 @@ def main():
         p.error('supply --manifest, --cache and --out or use --self-test')
     records = read_manifest(args.manifest,args.cache)
     runs = history(args.history,records) if args.history else None
-    write_report(analyze(records,args.root,args.pin,runs),args.out)
+    write_report(analyze(records,args.root,args.pin,runs,args.review),args.out)
 
 
 if __name__=='__main__':

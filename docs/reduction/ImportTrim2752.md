@@ -251,3 +251,51 @@ external root. A failed deletion cannot succeed after further
 deletions, so the result is inclusion-minimal. There is no claim of
 minimum cardinality among subsets of the original header. Neither
 isolated variant can be applied in bulk on this evidence alone.
+
+For this calculation add `--review 10000` to each source command
+above. This upper limit covers all positive-byte local proposals
+in the recorded runs. The optional downstream.tsv reports the
+number of consumers losing a needed owner under the original local
+proposal and up to five examples. The downstream column is the
+replacement header after restoring their demands. The delete column
+lists lines to omit in the deletion-only alternative. For either
+alternative the suffixes bytes, score, objects, affected and once
+give the isolated local reduction, proxy score, affected object names,
+number of loads seeing any reduction and source bytes avoided for
+one rebuild of every affected module, respectively. The prefix safe
+means safe only for the observed graph. It is not a Lean verdict.
+These calculations charge the edited module once as well as each
+affected importer, while the ranking proxy counts only importers.
+
+The replay exercises a reconverging diamond with and without an
+independent bypass. It also checks over 1,000 isolated changes on
+150 deterministic 16-node graphs by rebuilding every closure from
+scratch, comparing losses, verifying all observed uses and checking
+that no remaining proposed edge can be removed individually.
+
+### Downstream results
+
+| Snapshot | Positive local bytes | Lose an observed use downstream | Positive protected score | Positive deletion-only score |
+|---|---:|---:|---:|---:|
+| Main | 1,282 | 869 | 533 | 106 |
+| Signer | 1,571 | 1,080 | 621 | 119 |
+
+Seven signer-side proposals have zero importers, hence 1,564
+positive local scores. Combining the two reviewed runs with the
+same command as above gives three further 100-row tables.
+Use safe_score.tsv for the requested transitive-importer proxy,
+safe_once.tsv for the cold sweep with bypasses accounted for
+and delete_once.tsv for the constrained cold sweep. SHA256 values
+in that order are
+
+* `94872dd48aea350c0d72c586659a185f600d25dabdc73f3d110ca933f6a54753`
+* `e6e5015c225226afeaca4d984efc9db94b6fc344d58f4ff964d54c1566167b35`
+* `962af8be1d3d2eaa34c2bf6a55accacaa2f2e374373b3407934f89cb337c7b5a`
+
+On the signer side Uniform2754DrawPScale has 983 importers but
+only seven loads including its own lose bytes. Its isolated
+estimate is 6,426,329 bytes. Uniform2754OrdinaryHistoryOmit
+saves 13,807 bytes at each of 3,464 loads, or 47,827,448 bytes.
+The strongest isolated deletion-only estimate is 6,384,459 bytes
+for Uniform2752FinalPCoreQuotaV2. In each case the actual compiled
+object sizes and successful elaboration are still unknown.
