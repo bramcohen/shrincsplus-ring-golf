@@ -199,3 +199,7 @@ family still requires the selected-record and grant identification
 from ReaderServiceRule §1. The construction makes no assertion about
 arbitrary unsupported successes, and must use the full family if the
 result is to be a single service for the experiment.
+
+ReaderFieldsPanel2752 constructs the panel by changing only payload.
+CallArgs.installed, unsupported and exists_iff specify its domain and
+the exact compatibility test.
