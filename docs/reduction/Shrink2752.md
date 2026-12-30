@@ -847,3 +847,18 @@ two projections commutes with the scan by List.map_map, so this
 test equals test for any rows and weights. In particular a scheduled
 key using it gives the same implication guardsNine. Keep the q=12,
 u=16 original probe for the timing comparison.
+
+For the implementation index the suffix by its length n≤49. Its
+first index is 49−n. For n+1 the first entry is f(48−n), and
+48−n+(j+1)=49−n+j since n<49. For R=1 or R=2^1024 the invariant
+is therefore ∑ j<n, f(49−n+j)R^j. Split at zero and multiply
+the remaining sum by R. The n=49 statement is exactly readRow.
+
+Standalone kernel comparison on f(i)=(k+2^90)(i+1), k=0..11,
+with the same closed-form answers for both evaluations. For R>1
+use (49R^49−(R^49−1)/(R−1))/(R−1) times k+2^90. At one use
+1225 times k+2^90. Median of three runs in milliseconds, each
+without axioms, was 22.4 for two recursive power sums, 44.3 for
+nested suffix functions, 18.2 for an explicit starting index and
+15.3 for the length-indexed scan. Use the last. This comparison
+does not include the cost of Finset or bank navigation.
