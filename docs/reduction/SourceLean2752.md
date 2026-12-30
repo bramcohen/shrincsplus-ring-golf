@@ -86,3 +86,5 @@ checks remain distinct work even when the final budgets are closed.
 [SourceTopLoss2752](../../src/SourceTopLoss2752.lean) specializes the proved plan loss bound to capPlan.
 
 [SourceWalkGrid2752](../../src/SourceWalkGrid2752.lean) proves W3 conditional on WidthRows at the installed cuts.
+
+[SourceTicketSupport2752](../../src/SourceTicketSupport2752.lean) proves support for arbitrary cook fuel and both installed front and rear rows.
