@@ -23,7 +23,7 @@ open GuardPower.Exchange PhysicalRanks Target.Owners Donor
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 namespace Tips
 def Retains (p : Path) (y : BandSites.Site) :=
-  ∀ t : BandSites.Slot, ∀ i, y.role = .marker t i → ∀ x, Tip p t.val i x y.point →
+  y.role.date = 45 → ∀ t : BandSites.Slot, ∀ i, y.role = .marker t i → ∀ x, Tip p t.val i x y.point →
     size i.val = 1 → x = (!(p.dir t.val)).toNat
 
 theorem retained45 (p : Path) (j : BandSites.Slot) (y : BandSites.Site)
@@ -37,7 +37,7 @@ theorem retained45 (p : Path) (j : BandSites.Slot) (y : BandSites.Site)
     rw [role] at h
     obtain ⟨x,l,u,e⟩ := h
     have tip : Tip p t.val i x y.point := ⟨l,u,e⟩
-    exact marker45 p _ _ x _ tip date (keep t i role x tip)
+    exact marker45 p _ _ x _ tip date (keep (by rw [role,BandSites.Role.date]; exact date) t i role x tip)
   rename_i t i
   rw [role] at h
   change t = j at h
