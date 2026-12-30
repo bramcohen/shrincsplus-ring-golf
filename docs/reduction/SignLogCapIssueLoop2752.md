@@ -87,3 +87,43 @@ answer. There is one small code window and no evaluation over buffers.
 This leaves the verifier suffix from the post-digest state. It must
 reach a zero-code halt through a nonrejecting path. The suffix can use
 the full reader run and the unchanged loader memory.
+
+## Paid return sites
+
+At a selected place require a nonrejecting path to a concrete return
+site. There are three possibilities. On code four use the existing
+three ordinary steps to the rejection block. On zero, use the four
+ordinary steps to the failed-stage site. They preserve all memory and
+the stack pointer, so transfer the saved position or bitmap operands,
+counters, tables and carried data before applying the retry proof.
+On success use the output theorem with the actual buffer. In every
+case concatenate paths at the same state. This requires six row
+reductions for PC equality and four stage reductions for the saved
+operands. It does not establish that an arbitrary paid call returns,
+that the tree relation holds for the generated key, or that the
+verifier suffix succeeds.
+
+## Converting a successful execution
+
+Recover a nonrejecting path to the exact state of any successful
+execution by induction on its instruction fuel. At an ordinary or
+valid HASH step, projecting state and exit removes the charge. All
+faults and zero fuel contradict success. The only remaining endpoint
+is the mode-one ECALL with zero status, at the same state. Apply this
+to a winning physical run on the log signer, and use the salt of a
+typed pack at address 80. The verifier tail can use the same induction
+for its own successful execution. The proof is structural, with no
+evaluation of a large instruction count. In particular, an emission
+proof about a different signer image cannot supply the physical run.
+
+## First HT3 search
+
+For a run cut at zero residual fuel the execution induction also gives
+the exact state when the exit is unfinished. No halt follows in that
+case. Run the four setup instructions at 0x1000, invoke
+`HT3Builder.signer` on the loaded high secret half, then take this cut
+at its first search. The resulting state has the standard HT3 launch
+invariant, link 0x1010 and stack 0x18d0. The existing limit increases
+by four to 31,226,469 instructions and 89,047,881 cycles at 380,724
+compressions. Only the four setup words are checked anew. Later
+ordered search, pairing with keygen and scan preparation remain.
