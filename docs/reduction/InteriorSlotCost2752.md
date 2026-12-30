@@ -359,3 +359,30 @@ predicate as for the exact fold by induction on n, including
 n = 0. Equality follows by antisymmetry. This replaces 93 digit
 visits on the representative load by 15 packed reductions and
 three guards, with no change to the literal coefficients.
+
+### Shared circuit experiment
+
+The six slot tests on the intermediate perF at slots 2,15,17
+passed. With explicit transport the early shortcut took the
+first test from 1.48 s to 339 ms. The other two were 270 and
+254 ms. Without explicit transport the three took 138,466,464 ms.
+A trial of guarded digit reduction gave 370,269,262 ms for
+the explicit version. Leave the simpler exact fold in place.
+
+To measure reuse without specializing on j, abstract a band by
+j, an offset lookup and a curried price function of t and ten
+inputs. Offset zero indicates a zero basic site. Compute all
+44 output words by the same acyclic graph for every descriptor.
+At t below 36 choose the early, skipped or ordinary expression
+by comparing t with j. Take the early count from the two
+offsets. All sites with a positive offset add the replicated
+bias supplied by the descriptor. At t at least 36 the terminal
+formula is unchanged for j ≤ 27. Every donor dependency still
+has strictly smaller slot number, even in a branch that will
+not be used. Price and offset functions may be projections of
+a single record. Test all three j values in one file, with one
+body per slot and site, and compare the whole 44-word result
+against the same independent reference as the fixed experiments.
+This isolates the cost of sharing the graph from the price of
+normalization and leaves the 194 finish outputs for a second
+measurement. A subsecond check is the target at j = 15.
