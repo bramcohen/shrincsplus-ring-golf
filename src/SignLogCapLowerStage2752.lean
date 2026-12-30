@@ -1,5 +1,5 @@
 import SignLogCapLowerArena2752
-import SignLogCapLowerPendingBank2752
+import SignLogCapLowerKeepTag2752
 import SignLogCapLowerAppend2752
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
@@ -53,7 +53,9 @@ theorem Staged.append (b : Staged l a j s)
        (t.pc = TopSeek.loc (seekPC l) 18 ∧
         u.mem = (s.setWord32 last ((s.getReg .x8).truncate 32)).mem ∧
         OwnerMatched.Written (seekPC l) (matched l) u t ∧
-        Inside l j last ∧ Arena l (a.bump j) t)) := by
+        Inside l j last ∧
+        pointer t (record l j (a.len j)+24) = pointer s (record l j (a.len j)+24) ∧
+        Arena l (a.bump j) t)) := by
   let k := 5-j
   have row := b.row
   have hk : k = 2 ∨ k = 3 := by unfold k; omega
@@ -66,7 +68,8 @@ theorem Staged.append (b : Staged l a j s)
   obtain ⟨pos,write,done,next⟩ := saved
   have node : u.getReg .x4 = s.getReg .x4 := out.regs .x4 (by decide)
   have f := b.forest.after_append ours i _ write done (by rw [node]; exact low)
-  refine ⟨_,_,_,_,_,run,cost,out,.inr ⟨pos,write,done,ours.last i,f,?_⟩⟩
+  have tag := ours.tag_saved i lt _ write done (by rw [node]; exact low)
+  refine ⟨_,_,_,_,_,run,cost,out,.inr ⟨pos,write,done,ours.last i,tag,f,?_⟩⟩
   intro r hr
   rcases show r = j ∨ r = k by omega with rfl|eq
   · simp only [Account.bump]

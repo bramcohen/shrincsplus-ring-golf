@@ -596,3 +596,28 @@ index and a null link. The earlier 17-word prefix and the
 extra word in the latter only reloads the start register.
 The pending slot is above the frame, so the pointer at
 frame offset 8 still supplies the base of the head array.
+
+The fresh tag also survives completion of append. The old
+end of its chain is either in the head area or belongs to
+a strictly earlier record. Its aligned doubleword therefore
+misses the fresh slot. The final END write is in the node
+frame below the arena. Hence the tag read by the returning
+parent agrees with the bucket chosen before append.
+
+To compose the indexed case, first move the arena across the
+hash frame. At row 2 or 3 the two loads of parent and limit
+are valid at constant offsets. Use the root pointer for the
+parent check and the label lemma for the initial chain. The
+append bound remains 2571, including the final END update on
+success. The miss and success cases retain their concrete
+register and memory postconditions for the caller.
+
+For either kind of save, restrict the frame claim to addresses
+outside the arena and the hash scratch region. Except for
+the frame word containing START and END, memory there stays
+unchanged. A bucket write may target the head array beyond
+the current END, which is why the deep-save frame claim does
+not apply directly to this case. The append instruction
+sequence preserves x4 and x8. Its final store replaces only
+the upper half of the node word with the fresh slot plus 32,
+which fits by the arena bound. A miss skips both stores.
