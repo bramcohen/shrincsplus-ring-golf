@@ -1954,3 +1954,38 @@ conclusions the unmodified flight proofs give joined, whence
 [ShrinkHighEntries2752](../../src/ShrinkHighEntries2752.lean) compares the five entry lists at q=30 and q=34. All 167 natural entries matched the corresponding Caps branches byte for byte, 5,361 raw list bytes before replacing the expressions. Five integrated reports pending.
 
 [ShrinkHighRoute2752.py](scripts/ShrinkHighRoute2752.py) takes the excluded directory and a fresh destination. Both 304-file outputs matched with sorted manifest SHA256 `cae1ca82c695ffcad9348162d6235afeb5a176ebf4e4b40e0c2ff075e4a9348d`. All 301 original files matched the pinned inventory hashes. All check bodies matched after removing imports and axiom reports. The three old Entry modules duplicate eight lists from Caps, with 302 entries matching exactly. Replace the two external schedule imports in Uniform2754Remaining and Uniform2752HeavyBillParts together. The new modules preserve the original public names and must be used separately from the original route. The old route segment occupies 19,386,654 bytes including checks. The new segment including 5,652 shared generator bytes and 20 bytes of caller edits occupies 276,140. Net saving 19,110,514 bytes. All 857 integrated reports remain pending.
+
+### C, rebuilding the original leaves
+
+Pilot stores 3 and 9. For each 512-tag word preserve its ordered
+53-bit lanes. The observed nonzero entries have top bit 1. Check
+this in the encoder. Write one bit for presence. Absence emits zero
+without changing any previous field. Presence encodes the offset from
+the previous offset. Then write a flag for whether either slope or slot
+is nonzero. If both vanish leave their previous predictors unchanged.
+Otherwise write both differences and update both predictors. Predictors
+start at zero for every word. The offset and slope fields occupy 20
+bits each and the slot 12. For a difference d use 2*d if nonnegative
+and -2*d-1 otherwise. A two-bit selector chooses a width among
+(8,12,15,21), (6,10,13,21), (0,3,7,13) respectively. The largest
+width always suffices. Write least significant bits first.
+
+Induct on the number of decoded lanes. The state consists of the exact
+unread suffix, the last present offset and the last explicitly coded
+slope and slot. Reading a field consumes the selector and its payload.
+Even payloads add half, odd ones subtract the rounded-up half, which
+cannot exceed the predictor since the original value was natural.
+The three branches preserve the stated predictors. Thus the decoder
+restores the complete word including zero lanes.
+
+For each 64-prototype word use the monotone drop proof above. Read the
+initial bit, then eight groups of six drops with a five-bit width per
+group. Returning the unread suffix after each row removes all offset
+tables. Induct over rows, shifting the packed tail by 1029 bits.
+Materialize each entire leaf with Mathlib eval% as candidate data.
+Since both original branch trees and every leaf value are preserved,
+the exact prototype and tag functions agree by reflexivity, including
+the periodic fallback beyond the last chunk. Compare each function
+against the old one in an isolated audit. For deployment preserve
+the original namespaces with different module names, so only Store
+needs to redirect the ten incoming dependencies.
