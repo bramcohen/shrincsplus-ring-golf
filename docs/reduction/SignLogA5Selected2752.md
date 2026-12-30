@@ -1,7 +1,7 @@
 # A5 selected visit with the retry bank
 
 The inference from ScanAt to TopBank is too strong. In a valid scan
-state change only the 32-bit field at Retained.high 0 to 2. This field
+state change only the 32-bit field at LeafMark.high 0 to 2. This field
 lies outside the scan header, bitmap, saved path, log, counts, tokens,
 pads and data frame. Retained.read zero extends it, so the concatenated
 record is at least 2·2^128, greater than 131·2^121. This witnesses the
