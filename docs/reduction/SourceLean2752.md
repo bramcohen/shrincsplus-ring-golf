@@ -1203,3 +1203,39 @@ The new packed part needs no reversed price series above rank five.
 [SourceRankTail2752](../../src/SourceRankTail2752.lean) reduces sleepy to a pulse for all ranks at least six and isolates the tail mass at a fixed ticket index.
 
 [SourceLowTariff2752](../../src/SourceLowTariff2752.lean) adds the exact high-rank scalar to a packed calculation using only six rank rows, prior to any ceiling.
+
+### Wide Walk rows without basis emissions
+
+In a separate tariff benchmark set T(j,y)=pulseBase at y=0 and
+zero elsewhere for j≥6, retaining the previous synthetic functions
+below six. At 16 masks and tuples (D,a,on,L,z) equal to (5,6,9,8,5),
+(2,3,20,3,1), (3,1,5,3,2), central versus low-rank positivity tests
+took 139/170, 126/104 and 44.8/47.2 ms. Full equality passed in
+each case. Retain the central default pending representative data.
+
+For a regular row with n+1 input masses V(e) and c=k+n, the large
+fallback emits one full destination list per basis vector. Use the
+same basis words A(e,h,t)=cachedBill(...,basis e,h,t) without
+emitting their individual destinations. For fixed h,t let
+
+    P(X) = ∑_{e≤n} V(e) ∑_{s≤c} read(1363,s,A(e,h,t)) X^s.
+
+The sum of its coefficients is at most
+(c+1)·2^1363·∑V. This is a bound on the read digits even for an
+arbitrary input word. Choose b by rounding one plus the binary
+logarithm of the bound up to a multiple of 512. At radix 2^b form
+P by scalar multiplication and addition of respaced basis words.
+Read its s-th digit. By packed_digit it is exactly the weighted
+sum of the old s-th digits. Only n,c,V determine b, so the same
+b serves all flags and tags.
+
+At any destination price, distribute through the column sum. The
+price function of step at each fixed s,h,t is independent of e,
+including the reset at s=c. Exchange s and e, sum over tags and
+flags and restore the original common multiplier. The value is
+therefore exactly the value of concat over e of the scaled basis
+rows. There is no size premise on V. Use this only in the fallback
+or after content removal. No new correctness claim about the
+matrix or its packed digit widths is needed. For e≤n the basis
+word simplifies to cacheLane for n≤5 and matrix times stretch for
+n>5 by the singleton sum identity.
