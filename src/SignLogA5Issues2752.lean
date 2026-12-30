@@ -4,7 +4,6 @@ import SignLogA5Canon2752
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open Uniform2752.Reuse.Mask (Addr)
 open Issue (Prefix)
 set_option autoImplicit false
 set_option maxRecDepth 10000
@@ -14,7 +13,7 @@ def Issues (C : MachineState → Prop) (u : MachineState) : Prop :=
   ¬ C u ∧ fetch image u = some (.base .ECALL) ∧ u.getReg .x5 = 0 ∧
     hashArgumentsValid u = true
 
-variable {h : Hash} {C : MachineState → Prop} {a : Addr}
+variable {h : Hash} {C : MachineState → Prop} {a : Uniform2752.Reuse.Mask.Addr}
   {s t : MachineState} {e : ℕ}
 
 theorem oneIff :

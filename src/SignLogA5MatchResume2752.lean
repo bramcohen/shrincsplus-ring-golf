@@ -60,7 +60,7 @@ theorem drawnBump (lo : 1 < j) (old : Drawn c j n) : Drawn (bump c j 1) j n := b
   · rw [bump,if_neg (by unfold Lazy.source; omega),old.fromCount]
   · rw [bump,if_neg (by unfold Lazy.peer; omega),old.otherCount]
 
-structure Returned (h : Height) (c : ℕ → ℕ) (s u : MachineState) (j n k : ℕ) : Prop where
+structure Returned (h : Height) (A c : ℕ → ℕ) (s u : MachineState) (j n k : ℕ) : Prop where
   active : Active h u (bump c j 1)
   space : Spacing h u
   pc : u.pc = loc h.seek 18
@@ -71,18 +71,19 @@ structure Returned (h : Height) (c : ℕ → ℕ) (s u : MachineState) (j n k : 
   copy : KeptCopy s u
   tree : u.getMem 0x2008 = s.getMem 0x2008
   link : u.getMem 0x100000 = s.getMem 0x100000
+  write : ∃ a m p, WriteAt h A c j s u a m p
 
 theorem WriteAt.returned (d : WriteAt h A c j s u a m p) (before : Active h s c)
     (space : Spacing h s) (pc : u.pc = loc h.seek 18) (draw : Drawn c j n)
     (row : Lazy.Row b j n k) (hit : Lazy.Hit h (Deep.linked h b) s j n k r) :
-    Returned h c s u j n (k+r+1) := by
+    Returned h A c s u j n (k+r+1) := by
   have := width h
   have := d.hi
   have saved := hit.saved (Deep.rowLink h row)
   have active := d.active before
   refine ⟨active,d.spacing space,pc,d.out.x4.trans d.ptr,
     active.row (Nat.le_of_lt d.lo) d.hi ?_ (drawnBump d.lo draw).available hit.bound,
-    ?_,d.update,d.copy,d.out.tree,d.safe _ (by decide)⟩
+    ?_,d.update,d.copy,d.out.tree,d.safe _ (by decide),⟨_,_,_,d⟩⟩
   · rw [word,show alignToDword (BitVec.ofNat 64 24) = 24 from rfl,d.packed]
     exact saved.1.step
   · rw [word,show alignToDword (BitVec.ofNat 64 28) = 24 from rfl,d.packed,

@@ -11,7 +11,6 @@ open Alias29.U2752.Signer.Scan
 open Attached (Layer treePC resultPC afterReveal)
 open Attached.Route (shift)
 open Uniform2752.Digest (Place)
-open Uniform2752.Reuse.Mask (Addr)
 open LowerLeaf (seedWords)
 open Issue (Prefix TracePrefix)
 set_option autoImplicit false
@@ -95,7 +94,7 @@ theorem Entry.revealCall (entry : Entry x d w l y u s) (h : Hash) (lower : l ≠
   | ht0 => exact advanceCall h (prev := .ht1) rfl rfl (.inr ⟨rfl,rfl⟩) tree seed
 
 theorem SameCall.build {m : MachineState} (call : SameCall h l s m t n)
-    (entry : Entry x d w l y u s) (a : Addr) :
+    (entry : Entry x d w l y u s) (a : Uniform2752.Reuse.Mask.Addr) :
     ∃ b z qs I, Builder h l s b qs ∧ Builder h l t z qs ∧
       (∀ q ∈ qs, permitted a q) ∧ Shared l I b ∧ Shared l I z ∧
       ∃ i, Prefix image h (stop l) m z (n+(4+i)) ∧

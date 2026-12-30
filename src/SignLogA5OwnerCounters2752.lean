@@ -1,3 +1,4 @@
+import SignLogA5InnerHeaders2752
 import SignLogOwnerDispatchTree2752
 import SignLogRingCopy2752
 import SignOwnerOfferCode
@@ -39,7 +40,7 @@ private theorem begin_ok : symRun {} prologue 0x1000 19 = some beginRows := (Opt
 
 private theorem countAtEntry (pc : s.pc = h.entry) :
     ∃ t, Steps SignerLog.image s (h.cost+390) (h.cost+390) t ∧
-      OwnerOffer.count t = 1150000 := by
+      OwnerOffer.count t = 1150000 ∧ JoinHeaders.Installed h t := by
   obtain ⟨start,tail⟩ := splitCodeOn (image_at h)
   obtain ⟨bodyCode,_⟩ := splitCodeOn tail
   let v := beginRows.st.toState s (beginRows.pc.eval s + (h.entry - 0x1000#64))
@@ -61,7 +62,8 @@ private theorem countAtEntry (pc : s.pc = h.entry) :
     constructor <;> intro eq <;> rw [eq] at hx <;> omega
   rw [unchanged_cost] at q
   have eq : 19 + rowsCost h.rows 1 + 396 = h.cost + 390 := by unfold Height.cost; omega
-  refine ⟨t,((r.trans q).trans u).of_eq eq eq,?_⟩
+  refine ⟨t,((r.trans q).trans u).of_eq eq eq,?_,
+    JoinHeaders.installed trace rfl rfl (fun x hx => keep x (.inl (by omega)))⟩
   change extractWord32 (t.getMem 0x100010) 0 = _
   rw [keep _ (by unfold Beyond; decide),g.mem _ (by decide)]
   exact WordMem.getWord32_setWord32_same s 0x100010 1150000
@@ -151,10 +153,10 @@ private theorem select_tree (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
     exact ⟨_,(r.trans q).trans v,g.trans rfl,y,b,z,m⟩
 
 
-theorem dispatchCount (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
+theorem dispatchFacts (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
     (height : s.getMem 4376 = h.value)
     (run : Steps SignerLog.image s (h.total+390) (h.total+390) t) :
-    OwnerOffer.count t = 1150000 := by
+    OwnerOffer.count t = 1150000 ∧ JoinHeaders.Installed h t := by
   obtain ⟨u,r,p,_⟩ := select_tree pc base height
   obtain ⟨v,q,e,_⟩ := call_tree p
   obtain ⟨z,k,count⟩ := countAtEntry e
@@ -162,10 +164,17 @@ theorem dispatchCount (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
   rw [Row2.LogCharge.same_end run (((r.trans q).trans k).of_eq eq eq)]
   exact count
 
+theorem dispatchCount (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
+    (height : s.getMem 4376 = h.value)
+    (run : Steps SignerLog.image s (h.total+390) (h.total+390) t) :
+    OwnerOffer.count t = 1150000 :=
+  (dispatchFacts pc base height run).1
+
 theorem dispatchPad (out : Dispatched h s t) : t.getMem 0x18f8 = 0 := by
   obtain ⟨u,ready,_,_,_,pad,_⟩ := out.tree
   exact (ready.frame _ (by unfold OutsideTree; decide) (by unfold Beyond; decide)).trans pad
 
+#print axioms dispatchFacts
 #print axioms dispatchCount
 #print axioms dispatchPad
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Counters

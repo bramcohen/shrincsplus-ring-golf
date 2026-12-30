@@ -84,7 +84,7 @@ private theorem draw_frame (r : Loaded m h seed ra sp s) :
   have twins : CodeAt m.image (seek m + 0x238) TopTwins.code := by
     cases m with
     | keygen => exact TopTwins.keygen
-    | sign => exact TopTwins.signer
+    | sign => exact TopTwins.signerLegacy
   have seekCode : CodeAt m.image (seek m) TopSeek.code := by
     have eq : seek m = TopCombine.loc (LeafAll.caller m) 141 := by cases m <;> rfl
     rw [eq]; exact code.scan

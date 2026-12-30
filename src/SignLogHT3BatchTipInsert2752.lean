@@ -44,7 +44,7 @@ theorem tip_insert_one (seek : CodeAt im b TopSeek.code)
   have memKeep := store_mem heap shape ptr (by omega) hk room store
   have regs (i : Reg) (hi : i ∉ storeScratch) : v.getReg i = s.getReg i :=
     Store.regs keep saved exit i hi
-  refine ⟨v, 6 + (79 + kk), run, by omega, ?_, ?_, hv,
+  refine ⟨v, 6 + (79 + kk), run.fixed, by omega, ?_, ?_, hv,
     Records.after_tip rec shape heap hv lo hk memKeep, regs, memKeep⟩
   · rw [vpc, x7, target_one]
   · rw [exit.regs .x4 (by decide)]

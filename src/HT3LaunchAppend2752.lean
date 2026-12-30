@@ -51,7 +51,7 @@ theorem Offered.resume (b : Offered m h u v j a d n) (p : Seeking m s u w j) :
   have block : CodeAt m.image (seek m+0x238) TopTwins.code := by
     cases m with
     | keygen => exact TopTwins.keygen
-    | sign => exact TopTwins.signer
+    | sign => exact TopTwins.signerLegacy
   obtain ⟨y,run,out⟩ := b.layout.lazy_run block b.pc b.mode
   have limits := b.input.bounds
   obtain ⟨node,top⟩ := frame_bounds (j := j) (by omega) limits.2

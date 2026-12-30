@@ -35,7 +35,7 @@ theorem CallTrace.tip (prep : Steps m.image s j j u) (ready : TopHash.TipReady u
   have code : CodeAt m.image (rightPC m) TopHash.code := by
     cases m with
     | keygen => exact TopHash.keygen
-    | sign => exact TopHash.signer
+    | sign => exact TopHash.signerLegacy
   have q := ready.call code pc
   exact CallTrace.single (prep.trans q.prep) q.op q.ports.mode q.valid q.input run enough
 

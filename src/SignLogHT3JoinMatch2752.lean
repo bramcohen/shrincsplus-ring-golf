@@ -132,7 +132,7 @@ theorem match_one (seekCode : CodeAt im b TopSeek.code)
   have memKeep := store_mem' ht shape ptrT lo le_rfl (by omega) room store
   have regs (i : Reg) (hi : i ∉ storeScratch) : v.getReg i = t.getReg i :=
     Store.regs ⟨RegsPreserved.refl _ _, rfl⟩ saved exit i hi
-  refine ⟨v, kk, FixedSegment.steps run path, hkk, ?_, ?_, ?_, hv,
+  refine ⟨v, kk, FixedSegment.steps run path.fixed, hkk, ?_, ?_, ?_, hv,
     keepT.trans fun a h1 _ h3 h4 => memKeep a h1 h3 h4⟩
   · rw [vpc, tr .x7 (by decide), mode, target_one]
   · rw [exit.regs .x4 (by decide)]
