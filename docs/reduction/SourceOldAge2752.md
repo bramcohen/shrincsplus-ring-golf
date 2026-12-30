@@ -156,3 +156,31 @@ weights of order 2^512. Evaluate at the common radix and compare
 residues of batches with different weights. This tests the full
 bivariate calculation, including its sparse digit layout, before
 deciding whether to use it in the dense step.
+
+### Common-radix timings
+
+For i=0,…,31 let a=2^512+31i+7z at old count z, and use weights
+(a,3a+1,5a+2,7a+3). Use the profile above and tx=0. For each i
+reduce A(L) modulo L−1, sum and compare to the sum of A(1), using
+the dynamic L above. Each equality was checked by the kernel with
+no axioms. This tests arithmetic speed, since the comparison alone
+does not imply any individual digit equality.
+
+| Calculation | Time for 32 | Peak sampled bytes |
+|---|---:|---:|
+| List of individual blockMass terms at common L | 738 ms | 685867008 |
+| Three Horner rows at common L | 356 ms | 555253760 |
+| Replace spare multiplication by two shifts and additions | 386 ms | 561741824 |
+| Individual terms at fixed L=2^576 | 314 ms | 521043968 |
+| Three Horner rows at fixed L=2^576 | 246 ms | 487374848 |
+
+On 128 batches the dynamic Horner calculation took 1.16 s and
+738656256 bytes. The individual dynamic run exceeded a 1.2 GB
+scratch watchdog and was terminated. Across q=6,…,28 the dense
+count of (k,x,tx,y,ty) is 470534 per stage, mode and width, by
+summing (1+3[x>0])(1+4(q−k−x)). Even 246 ms per 32 across this
+count would take 3617 seconds. This is a single-profile projection
+and includes a residue check, but does not include digit extraction
+or rank application. The fully bivariate word does not currently
+offer a credible schedule. Keep the univariate rows separate for
+the rank transpose.
