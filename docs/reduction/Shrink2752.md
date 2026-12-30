@@ -2084,3 +2084,29 @@ so the same coherence implication follows by substitution.
 Deploy through SixRow and DigitCore, preserving both import lengths.
 
 The four deployment files total 994 bytes. The six old modules total 3,999,883 bytes, net saving 3,998,889. Joined and Select both already reach the vector kernel. The isolated audit prints slimRowEq, slimSixEq, slimDigitEq and slimCoherent. All four reports are pending.
+
+## Compact triangular rows by encoding the nonzero bits of each field
+
+For one layout let o(i) be eight times the i-th byte of offsets.
+The width of column i is o(i+1)−o(i). Traverse 13 columns of
+each of (n+1)(n+2)/2 rows in order. Read that many bits of the
+original stream as v. A zero field uses a single zero bit. For
+positive v write v = 2^t (2a+1), with t the number of trailing
+zeros. Store one bit, t and the bit length b of a in eight bits each,
+then a in b bits. Check t,b < 256. All codes are little endian.
+
+For any unprocessed suffix z, taking the low bit identifies the
+case. In the positive case the next two bytes recover t,b and
+the next b bits recover a, including b=0. Shifting past this
+prefix returns z. Induction on the remaining number of fields
+proves that the decoder returns v + 2^width times the decoded
+tail at each step, since v fits this width. Zero width is legal
+and consumes a zero code. Check monotone offsets starting at zero
+and no original bits above the final field. Telescoping the widths
+then yields the exact original stream.
+
+In Lean materialize only the stream numeral using this decoder.
+Keep offsets, End.expand and every blob branch including the default
+unchanged. In a separate namespace compare whole blob functions by
+reflexivity, hence the original matrices by substitution. Pilot
+Rows5 and Rows4 before the other four.
