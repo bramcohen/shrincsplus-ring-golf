@@ -81,3 +81,24 @@ The first pass and recovery hash totals are at most
 are independent of the heap contents. Keep the remaining step
 allowance symbolic in both inductions and use addition of exact
 costs at each SimRun.bind.
+
+## From the simulation to a priced return
+
+Close the simulation on the suffix image at its own fuel with a
+pure continuation. Every accepted endpoint is at 0x1010, where
+the suffix has no instruction. Thus the continuation takes either
+zero fuel or one failed fetch. The actual suffix execution has
+that endpoint and no more than the simulated block count and
+simulated cycles plus one. This bound is within the enlarged
+ordinary reserve even counting all hash cycles a second time.
+
+Induct on fuel to lift such an execution to a FixedSegment on the
+full image. Use the predicate that the final PC equals 0x1010.
+At zero fuel or a missing instruction the result predicate
+already holds at the current state. The same is true of any
+fault or halt. For an ordinary step, its fetch lifts by code
+inclusion and its cycle debit adds to the recursive charge.
+For a valid hash, use the same answer on both images, add the
+block count and weaken the ordinary bound by the hash cycles.
+The induction uses natural fuel without specializing it at any
+large number. The bound from signer_seek then adds unchanged.
