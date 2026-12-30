@@ -51,13 +51,13 @@ variable {q : ℕ}
 def tracks (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width k))
     (z : Fin 11) (f : Option (Fin q)) {L : Law} {a : Option (Fin 4)} {i : FirstState} {m : Fin 15}
     (x : Rank.Atoms (Paths.radix z.val) L a i m) : Prop :=
-  let C := sameSite (bundle45 k v) (Event.path k r) z
+  let C := Refresh.sameSite (bundle45 k v) (Event.path k r) z
   let dirs := fun l (j : Fin 4) => (bundle45 k v).dir l (4*z.val+j.val)
   ∃ (g : Fin i.1.val → Fin q) (b : Fin (m.val-must a) → Fin q),
     (∃ h, g = (Ordering.listing (C 0) (c := i.1.val) h).choose) ∧
-    (∃ h, b = (Ordering.listing (additional (freshSet C) f) (c := m.val-must a) h).choose) ∧
+    (∃ h, b = (Ordering.listing (Ordering.additional (freshSet C) f) (c := m.val-must a) h).choose) ∧
     Function.Injective g ∧ univ.image g = C 0 ∧
-    Function.Injective b ∧ univ.image b = additional (freshSet C) f ∧
+    Function.Injective b ∧ univ.image b = Ordering.additional (freshSet C) f ∧
     (∀ j, (x.2.1 j).2 = dirs (g j)) ∧
     (∀ j, (x.2.2.1 j).1.val = turn C (b j) ∧ (x.2.2.1 j).2.2 = dirs (b j)) ∧
     ∀ l, f = some l → ∀ j, (x.2.2.2 j).2 = dirs l
@@ -69,10 +69,10 @@ theorem extra_dirs {n : ℕ} (d : Fin q → Rank.Draw n) (t : Fin q → Fin 4)
   intro j
   rfl
 
-theorem encode_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width k))
+theorem encode_atom_mask (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width k))
     (z : Fin 11) (L : Law) (i h : FirstState) (m : Fin 15)
     (f : Option (Fin q)) (fee : Miss → ℚ) :
-    let C := sameSite (bundle45 k v) (Event.path k r) z
+    let C := Refresh.sameSite (bundle45 k v) (Event.path k r) z
     let a := f.map (turn C)
     i.1.val = (C 0).card → h.1.val = (C 4).card → m.val = (freshSet C).card →
     (∀ l, f = some l → l ∈ freshSet C) →
@@ -80,20 +80,23 @@ theorem encode_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width 
     ∃ e : Pool (Option (Fin q)) Ranks → Rank.Atoms (Paths.radix z.val) L a i m,
       (∀ u u', e u = e u' → ∀ l ∈ carrier C, u (some l) z = u' (some l) z) ∧
       (∀ u, tracks k r v z f (L := L) (a := a) (i := i) (m := m) (e u)) ∧
-      ∀ u, (e u).1 = u none z ∧ Rank.atom (Rank.digitsAt z) (Rank.dirs k z r) L a i h m fee (e u) =
+      ∀ u, (e u).1 = u none z ∧
+        (Rank.evaluate (Rank.digitsAt z) (Rank.digitsAt z (e u).1) (Rank.dirs k z r)
+          L.support a (e u).2).1 = tapeMask (bundle45 k v) (Event.path k r) u z ∧
+        Rank.atom (Rank.digitsAt z) (Rank.dirs k z r) L a i h m fee (e u) =
         Rank.fixedCost L a i m * fee (tapeMask (bundle45 k v) (Event.path k r) u z) := by
   intro C a inc outc arr hf ok
   let g := (Ordering.listing (C 0) inc.symm).choose
   have ig : Function.Injective g := (Ordering.listing (C 0) inc.symm).choose_spec.1
   have eg : univ.image g = C 0 := (Ordering.listing (C 0) inc.symm).choose_spec.2
-  have count : (additional (freshSet C) f).card = m.val - must a := by
+  have count : (Ordering.additional (freshSet C) f).card = m.val - must a := by
     rw [extra_count _ f hf (turn C),arr]
   let b := (Ordering.listing _ count).choose
   have ib : Function.Injective b := (Ordering.listing _ count).choose_spec.1
-  have eb : univ.image b = additional (freshSet C) f := (Ordering.listing _ count).choose_spec.2
+  have eb : univ.image b = Ordering.additional (freshSet C) f := (Ordering.listing _ count).choose_spec.2
   have fresh (j : Fin (m.val-must a)) : b j ∈ freshSet C := by
-    have mem : b j ∈ additional (freshSet C) f := by rw [← eb];exact mem_image_of_mem b (mem_univ j)
-    rw [← (groups C f hf).1]
+    have mem : b j ∈ Ordering.additional (freshSet C) f := by rw [← eb];exact mem_image_of_mem b (mem_univ j)
+    rw [← (Ordering.groups C f hf).1]
     exact mem_union_left _ mem
   let times := fun j => (⟨turn C (b j),ok _ (fresh j)⟩ : ↥L.support)
   let E (u : Pool (Option (Fin q)) Ranks) : Rank.Atoms (Paths.radix z.val) L a i m :=
@@ -101,18 +104,18 @@ theorem encode_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width 
     ⟨u none z,fun j => d (g j),fun j => (times j,d (b j)),Rank.extraDraw d (turn C) f⟩
   refine ⟨E,?_,?_,?_⟩
   · intro u u' eq l hl
-    rw [carrier,← (groups C f hf).1,← eg,← eb] at hl
+    rw [carrier,← (Ordering.groups C f hf).1,← eg,← eb] at hl
     rcases mem_union.mp hl with h0 | h1
     · obtain ⟨j,_,rfl⟩ := mem_image.mp h0
       exact congrArg (fun x => (x.2.1 j).1) eq
     rcases mem_union.mp h1 with ha | hc
     · obtain ⟨j,_,rfl⟩ := mem_image.mp ha
       exact congrArg (fun x => (x.2.2.1 j).2.1) eq
-    have recover (f : Option (Fin q)) (mem : l ∈ chosen f)
+    have recover (f : Option (Fin q)) (mem : l ∈ Ordering.chosen f)
         (same : Rank.extraDraw (tapeDraw k z v u) (turn C) f =
           Rank.extraDraw (tapeDraw k z v u') (turn C) f) : u (some l) z = u' (some l) z := by
       cases f with
-      | none => simp [chosen] at mem
+      | none => simp [Ordering.chosen] at mem
       | some x =>
         have hx : l = x := mem_singleton.mp mem
         subst l
@@ -126,15 +129,32 @@ theorem encode_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width 
   have eval : Rank.evaluate (Rank.digitsAt z) (Rank.digitsAt z (u none z)) (Rank.dirs k z r)
       L.support a y = (tapeMask (bundle45 k v) (Event.path k r) u z,(C 4).card) :=
     tape_eval k r v u z f hf g ig eg b ib eb L.support times (fun _ => rfl)
-  refine ⟨rfl,?_⟩
+  refine ⟨rfl,congrArg Prod.fst eval,?_⟩
   change Rank.atom (Rank.digitsAt z) (Rank.dirs k z r) L a i h m fee (u none z,y) = _
   have feasible : L.feasible a i h m := Ordering.supported C L i h m inc outc arr f hf ok
   simp only [Rank.atom,eval,if_pos feasible,if_pos outc.symm]
 
+theorem encode_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width k))
+    (z : Fin 11) (L : Law) (i h : FirstState) (m : Fin 15)
+    (f : Option (Fin q)) (fee : Miss → ℚ) :
+    let C := Refresh.sameSite (bundle45 k v) (Event.path k r) z
+    let a := f.map (turn C)
+    i.1.val = (C 0).card → h.1.val = (C 4).card → m.val = (freshSet C).card →
+    (∀ l, f = some l → l ∈ freshSet C) →
+    (∀ l ∈ freshSet C, turn C l ∈ L.support) →
+    ∃ e : Pool (Option (Fin q)) Ranks → Rank.Atoms (Paths.radix z.val) L a i m,
+      (∀ u u', e u = e u' → ∀ l ∈ carrier C, u (some l) z = u' (some l) z) ∧
+      (∀ u, tracks k r v z f (L := L) (a := a) (i := i) (m := m) (e u)) ∧
+      ∀ u, (e u).1 = u none z ∧ Rank.atom (Rank.digitsAt z) (Rank.dirs k z r) L a i h m fee (e u) =
+        Rank.fixedCost L a i m * fee (tapeMask (bundle45 k v) (Event.path k r) u z) := by
+  intro C a inc outc arr hf ok
+  obtain ⟨e,inj,ht,he⟩ := encode_atom_mask k r v z L i h m f fee inc outc arr hf ok
+  exact ⟨e,inj,ht,fun u => ⟨(he u).1,(he u).2.2⟩⟩
+
 theorem observed_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width k))
     (u : Pool (Option (Fin q)) Ranks) (z : Fin 11) (L : Law) (i h : FirstState) (m : Fin 15)
     (f : Option (Fin q)) (fee : Miss → ℚ) :
-    let C := sameSite (bundle45 k v) (Event.path k r) z
+    let C := Refresh.sameSite (bundle45 k v) (Event.path k r) z
     let a := f.map (turn C)
     i.1.val = (C 0).card → h.1.val = (C 4).card → m.val = (freshSet C).card →
     (∀ l, f = some l → l ∈ freshSet C) →
@@ -147,6 +167,7 @@ theorem observed_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.widt
   exact ⟨e u,he u⟩
 
 end Refresh
+#print axioms Refresh.encode_atom_mask
 #print axioms Refresh.encode_atom
 #print axioms Ordering.supported
 #print axioms Ordering.listing
