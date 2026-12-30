@@ -644,3 +644,22 @@ OwnerWalk. Append.run and Append.runBorn return good runs in both
 positions. Preserve the entire first witness instead of its prefix
 projection. This covers the appends even when the caller subsequently
 takes the miss branch.
+
+### Elimination at the selected callback
+
+For every ReturnedOffer x v t and every query q,
+¬ recurs image x.h q t. Apply Selected.witness to the offer.
+The TypedAt proof, with its profile and signature moved inside
+the existential, gives Opening.Typed t. A5.packed now supplies
+the physical Prefix, its TracePrefix with list [], and issued at
+its endpoint. Unfold issued. The only true branch is a fetched
+ECALL with register 5 equal to 1 and register 10 equal to zero,
+exactly Issued.Halt. Recurrence passes over the empty list by
+throughTrace and contradicts noHaltRead. This proof does not
+depend on identifying the externally supplied halt.
+
+Consequently readPaid at a distinct place can only give its
+failure alternative. This constructs VisitRead for every CutCell,
+and bankSupport constructs RunGrid.pay given just the installed
+height and token count at each trial. First is unused in this
+particular field.
