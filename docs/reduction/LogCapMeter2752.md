@@ -59,3 +59,25 @@ phase together cost at most 2c blocks. Keep the complete frame
 postcondition and Completed in the combined proof. Use separate
 modules for the turns and join inductions with the capacity
 argument confined to the latter.
+
+## First pass and tips
+
+The exact cycle equality also propagates through fill_run and
+visit_priced in Top2752ScanFill and Top2752ScanNext. Keep Credit
+unchanged, with steps bounded by fuelV and blocks by fuelQ. At a
+tip the successful charge splits as (6,6,0), (62,209,1), (k,k,0)
+in steps, cycles and blocks. On an internal insertion the triple
+is (43+k,190+k,1). Each has cycle excess 147 times its block
+count. All other branches have no excess. Lift the invariant
+through IdleClaim by fuel induction and through PricedVisit
+by shape induction. At the root use the same fill before the
+six-step decision. The root bound of 2027799506 and the 59570
+block bound are unchanged.
+
+The recovery tips may keep their existing Fair bounds. This
+adds at most 3·412·645 = 797220 cycles to the estimate above.
+The first pass and recovery hash totals are at most
+59570 + 2·(59570 − 412·5) + 412·5 = 176650. These bounds
+are independent of the heap contents. Keep the remaining step
+allowance symbolic in both inductions and use addition of exact
+costs at each SimRun.bind.
