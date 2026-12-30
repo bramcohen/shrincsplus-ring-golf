@@ -529,3 +529,5 @@ dispatch can equally be retained since each branch now returns the
 same function. For drop-in files preserve that dispatch and the
 original names. Leave coverage at 17 and the three H checks at 28
 in the checking path. Never infer coverage from the row encoding.
+
+[ShrinkExactRows2752](../../src/ShrinkExactRows2752.lean) reduces Verified to the coverage test, recovers the stage bound and glues the 17 and 28 profiles.
