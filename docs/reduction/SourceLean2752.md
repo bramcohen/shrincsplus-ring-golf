@@ -461,3 +461,5 @@ each width numerator by the other two units and sum. Cross multiply
 against the direct allowance at 512 bits. This supplies a purely
 natural reference for every direct comparison, though the unshared
 recurrence is too expensive to use directly for full kernel evaluation.
+
+[SourceScans2752](../../src/SourceScans2752.lean) proves the stage-rate table and exact natural dual and free scans with a state-independent denominator.
