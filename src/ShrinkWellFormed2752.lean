@@ -51,7 +51,9 @@ theorem quickPadding (tp : ℕ × ℕ) (h : quickPair tp = true) (k : ℕ) (hk :
 
 theorem quickMono (tp : ℕ × ℕ) (h : quickPair tp = true) (i : ℕ) (hi : i < 48) :
     pairLane tp (i+1) ≤ pairLane tp i := by
-  have e := monotone48 tp.2 (Bool.and_eq_true.mp h).2 i hi
+  have check := h
+  rw [quickPair, Bool.and_eq_true] at check
+  have e := monotone48 tp.2 check.2 i hi
   have read (k : ℕ) : lane 144 tp.2 k = fieldAt 144 tp.2 k := by
     rw [fieldAt,Nat.shiftRight_eq_div_pow,lane]
   rw [read,read] at e

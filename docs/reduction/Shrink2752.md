@@ -912,3 +912,7 @@ The frozen remainder counter reproduced SHA-256
 [ShrinkEdgeSupport2752](../../src/ShrinkEdgeSupport2752.lean) proves successor support from the edge bound at every date through ten. The isolated proof uses propext, Classical.choice and Quot.sound.
 
 [ShrinkMetaRange2752](../../src/ShrinkMetaRange2752.lean) derives checkContractMeta over arbitrary intervals from EdgeBounds. On isolated definitions bounded_group used propext and Quot.sound, and meta_at and meta_range also used Classical.choice.
+
+The well-formedness proof now rewrites Bool.and_eq_true before the
+projection. Its type is equality of propositions. The predicate,
+theorem and all tested domains are unchanged.
