@@ -51,7 +51,7 @@ theorem sideAt (s : MachineState) (r : Row) (A : Uniform2752.Digest.Accepted) (j
   · have one : s.getByte r.slot = 1 := BitVec.eq_of_toNat_eq h
     rw [one]
     decide
-  · have ne : s.getByte r.slot ≠ 1 := fun a => h (by rw [a]; rfl)
+  · have ne : s.getByte r.slot ≠ 1 := fun a => h (by rw [a] <;> rfl)
     simp [ne,h]
 
 theorem nonceLow (u v : Word) (b : BitVec 32) (n : Fin 5)
