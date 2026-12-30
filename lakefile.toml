@@ -9843,6 +9843,7 @@ globs = [
   "Uniform2752NonceFixedLabels",
   "Uniform2752NonceFlat",
   "Uniform2752NonceGate",
+  "Uniform2752NonceGateRanks",
   "Uniform2752NonceGrid",
   "Uniform2752NonceHalfCase",
   "Uniform2752NonceIndexValues",
