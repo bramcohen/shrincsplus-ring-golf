@@ -28,7 +28,8 @@ are the note's `next` and `calls`).
   index `n` with `(succ^[n] c).phase = stopped`, at Miss or an offer, with the trace
   `trail l I h c n` (the queries of `succ^[m] c` for `m < n`). `search_pair`: two realizations of the same seek configuration stop at the same
   configuration (heap, stop case, ledger) and emit the same query list; end states, lengths and
-  step bounds stay per run.
+  step bounds stay per run. `RootHit.same`: at a root hit the returned pair `x17`, `x18` is a
+  function of the end heap, so the two runs return the same pair.
 
 Named hypotheses: `Books l Inv`, the ledger preservation of each booked transition (the hypotheses
 of `rules_of`), and `offer : ∀ H t, RootHit l I H t → Offer H t`. They hold with `Inv` and `Offer`
@@ -583,6 +584,20 @@ theorem det_root_resume_step
       change remaining l (H.popped.cursored _) = remaining l H
       rw [remaining_cursored,remaining_popped]
     · rw [Ledger.steps_add]; simp only [rowBook,Ledger.steps,fixedCost]; omega
+
+/-- The root pair of a hit is a function of the heap: two `RootHit` states of one heap hold the
+same `x17` and `x18`. -/
+theorem RootHit.same {I₁ I₂ : Inputs} {t₁ t₂ : MachineState} (r₁ : RootHit l I₁ H t₁)
+    (r₂ : RootHit l I₂ H t₂) :
+    t₁.getReg .x17 = t₂.getReg .x17 ∧ t₁.getReg .x18 = t₂.getReg .x18 := by
+  obtain ⟨y₁,m₁,c₁,a₁,b₁⟩ := r₁.partner
+  obtain ⟨y₂,m₂,c₂,a₂,b₂⟩ := r₂.partner
+  have c4 := count_four l
+  have pl : H.pa 1 < count l := by unfold Heap.pa; omega
+  have room := r₁.real.room _ (by unfold Heap.pa; omega) pl
+  have e := link_inj pl room m₁ m₂ (c₁.symm.trans c₂)
+  subst e
+  exact ⟨a₁.trans a₂.symm,b₁.trans b₂.symm⟩
 
 /-- The deterministic phase system of one search. -/
 noncomputable def detPhases (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H t) :
