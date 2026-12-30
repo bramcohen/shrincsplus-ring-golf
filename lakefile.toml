@@ -3402,6 +3402,7 @@ globs = [
   "HT3WalkInitialTwins",
   "HT3WalkInstalledPending",
   "HT3WalkInstalledStack",
+  "HT3WalkInstallerCallerFrame",
   "HT3WalkJoinCallerMiddleAway",
   "HT3WalkJoinDescending",
   "HT3WalkJoinDraws",
