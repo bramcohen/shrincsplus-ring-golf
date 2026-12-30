@@ -1,3 +1,4 @@
+import Uniform2752InteriorBandWindows
 import Uniform2752InteriorBandFixedPrice
 import Uniform2752InteriorBandCoeff
 
@@ -281,10 +282,12 @@ def value1 (v : List Nat) : Nat :=
   let a := Nat.add a (Nat.mul u.2.2.2.2.2.2.2.2.2.2.2.2.1.2.2.2.1 (Nat.mul (Nat.mul (Nat.mul 1 x1) x2) x3))
   a
 
-def best1 (v : List Nat) := highest (value1 u v) u.2.2.2.2.2.2.2.2.2.1.2.2.2.2.1 u.2.2.2.2.2.2.2.2.2.1.2.2.2.1
+def best1 (v : List Nat) := topDigit (value1 u v) u.2.2.2.2.2.2.2.2.2.1.2.2.2.2.1 u.2.2.2.2.2.2.2.2.2.1.2.2.2.1
 
 theorem best1_eq : best1 u = unpackMax (col1 u) := by
   funext x
+  unfold best1
+  rw [topDigit_eq]
   exact fromColumn (col1 u) x
 
 def terms2 : List (List Nat × Nat) := [
@@ -327,10 +330,12 @@ def value2 (v : List Nat) : Nat :=
   let a := Nat.add a (Nat.mul u.2.2.2.2.2.2.2.2.2.2.2.2.2.1.2.2.2.2.2.2.2.2.2 (Nat.mul (Nat.mul 1 x2) x3))
   a
 
-def best2 (v : List Nat) := highest (value2 u v) u.2.2.2.2.2.2.2.2.2.2.2.2.1.2.2.2.2.2.1 u.2.2.2.2.2.2.2.2.2.2.2.2.1.2.2.2.2.1
+def best2 (v : List Nat) := topDigit (value2 u v) u.2.2.2.2.2.2.2.2.2.2.2.2.1.2.2.2.2.2.1 u.2.2.2.2.2.2.2.2.2.2.2.2.1.2.2.2.2.1
 
 theorem best2_eq : best2 u = unpackMax (col2 u) := by
   funext x
+  unfold best2
+  rw [topDigit_eq]
   exact fromColumn (col2 u) x
 
 def terms3 : List (List Nat × Nat) := [
@@ -355,10 +360,12 @@ def value3 (v : List Nat) : Nat :=
   let a := Nat.add a (Nat.mul u.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 1)
   a
 
-def best3 (v : List Nat) := highest (value3 u v) u.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 u.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+def best3 (v : List Nat) := topDigit (value3 u v) u.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 u.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem best3_eq : best3 u = unpackMax (col3 u) := by
   funext x
+  unfold best3
+  rw [topDigit_eq]
   exact fromColumn (col3 u) x
 
 def terms4 : List (List Nat × Nat) := [
@@ -371,10 +378,12 @@ def value4 (_v : List Nat) : Nat :=
   let a := Nat.add a (Nat.mul u.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 1)
   a
 
-def best4 (v : List Nat) := highest (value4 u v) u.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 u.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+def best4 (v : List Nat) := topDigit (value4 u v) u.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 u.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem best4_eq : best4 u = unpackMax (col4 u) := by
   funext x
+  unfold best4
+  rw [topDigit_eq]
   exact fromColumn (col4 u) x
 
 def expand : Tariff := ⟨fees u,[col1 u,col2 u,col3 u,col4 u]⟩
