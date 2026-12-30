@@ -508,3 +508,8 @@ the path and charge identities and the scaled kernel bound.
 [HistoryFirst](../../src/Uniform2752InteriorHistoryFirst.lean) applies
 the rate change at one physical date.
 HistoryFirst imports HistoryScale for the common multiplier.
+
+[HistoryCut](../../src/Uniform2752InteriorHistoryCut.lean) transfers
+first payment to the pruned model and windowed quote.
+[HistorySweep](../../src/Uniform2752InteriorHistorySweep.lean) compares
+a contact sum to Model.total and applies the ranked staged bound.
