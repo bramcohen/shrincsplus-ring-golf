@@ -39,7 +39,7 @@ history and the saved tree, count tables and payload in
 `VisitData.inv`.
 
 The [narrowing loop](../src/SignLogNarrow2752.lean) takes 3,589
-ordinary steps. The [seed and header](../src/SignLogSeed2752.lean)
+ordinary steps. The [seed and header](../src/SignLogSeedUncapped2752.lean)
 take 19 ordinary steps, one HASH, ten stores and setup instructions,
 then 28 reload and test steps. From the second count return, this
 totals 3,647 instructions, 3,776 cycles and one compression. The
