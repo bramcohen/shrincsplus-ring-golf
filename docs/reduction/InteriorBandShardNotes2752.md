@@ -33,3 +33,31 @@ The rates side is solved. The matrix side needs a new evaluation design.
 * **The J3 second inequality** 256·U·(L+A) ≤ 257·H[B,f,z]. It needs the H rows and A.
 
 The H rows, the lookup and A wait for the matrix design, which sits on the same side.
+
+## Packed J3 benchmark (worker 2's J3Packed2752, bramcohen/w2-j3-packed e01ea5beca)
+
+Modules: Uniform2752InteriorBandMaskSlice (one (c, m) slice of Core.masks by the direct
+formula of J3Packed2752 section 2) and Uniform2752InteriorBandPackedOp (`packed` of the
+script: law spreading at base 2^896, cap cuts, charge splits, tail Horner; `packedL` reads
+pre-spread law rows). Every probe compared a kernel result against the Python Fold or
+J3Packed2752 output by decide +kernel; all matched. Times are kernel plus elaboration per
+theorem from trace.profiler; peaks are the whole file's.
+
+| Probe | Time |
+|---|---:|
+| Slice, max profiles (book 2, support 15, Python day 0, c 3, m 4, 9 h) | 1.38 s |
+| Slice, max exits (book 0, c 28, m 0, 19 h) | 0.34 s |
+| Operator, tables spread inside the call: book 0 plain / free | 1.40 / 1.14 s |
+| same, book 1 plain / free / forced | 0.62 / 0.65 / 0.61 s |
+| same, book 2 / book 3 plain (support 15) | 0.97 / 0.89 s |
+| Law spreading alone, book 2, 100 rows | 1.26 s |
+| Operator with cached law rows: book 0 / book 2 / book 3 | 0.63 / 0.16 / 0.17 s |
+| of which core (weighted law sums; splits negligible): book 0 / 1 / 2 | 0.26 / 0.10 / 0.08 s |
+| of which tail: book 1 / 2 (book 0 has none) | 0.035 / 0.025 s |
+| Elaborating one shard's law rows as decimal literals | 14.5 to 26.8 s |
+
+Band 0 of (0, 21) has 79 operator calls: book 0 ×3, book 1 ×12, book 2 ×44, book 3 ×20.
+Spread per call it costs about 72 s; with cached law rows about 14.5 s (0.63·3 + 0.2·12 +
+0.16·64), against t = 1 s in section 5. The census mean is 122 operators per band, so a
+band-0-like cost puts the 9,704 bands at 39 to 60 thread-hours before rates. File peaks
+stayed under 1 GB.
