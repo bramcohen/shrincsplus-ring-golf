@@ -9875,6 +9875,7 @@ globs = [
   "Uniform2752NonceProduct",
   "Uniform2752NoncePush",
   "Uniform2752NonceQuarterCase",
+  "Uniform2752NonceRankFill",
   "Uniform2752NonceRankMap",
   "Uniform2752NonceReached",
   "Uniform2752NonceReadBank",
