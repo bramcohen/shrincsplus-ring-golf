@@ -58,8 +58,8 @@ theorem HeapRows.shared (a : HeapRows s H) (b : HeapRows t H)
   have pos : w = slotAt j i := by
     rw [first] at eq
     unfold slotAt
-    rw [← eq]
-    simp
+    apply BitVec.eq_of_toNat_eq
+    rw [BitVec.toNat_ofNat,← eq,Nat.mod_eq_of_lt w.isLt]
   subst w
   have x := l.slots i valid
   have y := r.slots i valid
@@ -93,7 +93,8 @@ theorem SlotPair.sources (a : SlotPair s H p) (b : SlotPair t H p)
   | _ j ih =>
     intro lo hi
     have eq : source s j = source t j := by
-      rw [source s j,source t j]
+      conv => lhs; rw [source]
+      conv => rhs; rw [source]
       by_cases small : j < 4
       · rw [if_pos small,if_pos small]
         rcases (show j = 2 ∨ j = 3 by omega) with rfl | rfl

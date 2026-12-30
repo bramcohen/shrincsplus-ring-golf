@@ -38,7 +38,6 @@ theorem directSlots (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T : 
   refine (SimRun.bind fr (P₂ := fun _ _ _ t (o : Half × Outcome) _ => RootOut b T s t o.2 ∧ DirectHit t o.1 o.2)
     (m₂ := 6) ?_).conseq (rootV_tight x) ?_
   · rintro t ⟨yb, y⟩ c₁ ⟨h, -⟩ _
-    have keep (p : Word) : (t.setPC p).getMem = t.getMem := rfl
     cases yb
     · obtain ⟨tpc, -, qn⟩ := h.miss rfl
       have d : decide1 y = .retry y := by unfold decide1; dsimp only at qn; rw [qn]
@@ -117,9 +116,7 @@ private theorem retainIndex {α : Type} (p : OracleComp HashSpec α) (f : α →
     (h : PathInv FirstIndices (p >>= fun y => pure (decide1 (f y)))) :
     PathInv (fun o : Half × Outcome => FirstIndices o.2)
       (p >>= fun y => pure (f y,decide1 (f y))) := by
-  induction p using OracleComp.inductionOn with
-  | pure a => exact h
-  | query_bind q k ih => exact fun v => ih v (h v)
+  exact PathInv.bind (PathInv.bind_split h) fun _ hy => hy
 
 theorem firstSlotsIndex (T : Leaves) :
     PathInv (fun o : Half × Outcome => FirstIndices o.2) (firstSlots T emptyHalf) := by
