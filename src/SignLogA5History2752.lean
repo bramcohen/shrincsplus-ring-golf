@@ -105,7 +105,7 @@ def handedStep (x : Paid) (d : MachineState) (l : Layer)
   LowerFrame u z ∧ Following retryExtra x.old d x.p x.n x.k l z ∧
   readTarget z = y ∧ HasCounts z ∧
   ∃ stage : PathWire.Stage x.p (lower l) s z,
-    (stage.last = u ∧ StageReturn x d l s stage.first) ∧ Handed l stage ∧
+    (stage.last = u ∧ StageReturn x d l s stage.first ∧ Attached.Route.Picked x.p l stage.pairs stage.first) ∧ Handed l stage ∧
     sourceBounds x.p l stage.first stage.pairs ∧
     PathWire.LowerSiblings x.p (lower l) stage.pairs stage.first ∧ TopBank z ∧ nextBank l z
 

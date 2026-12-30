@@ -188,7 +188,7 @@ theorem lowerBodyFromReport (a : Entry x d w l y u s) (r : ProductAt x l y s) :
       ⟨t,v,pairs,prev.table,span,out,mid,reveal⟩
     refine ⟨compare_of_paths (fun _ => ?_) (fun no => (no yes).elim) small,?_⟩
     · exact ⟨sub,v,k+i+j,full,cost,⟨s,z,a.prior,same,tabV,post,last,next,
-        carry.trans same,tabZ,stage,⟨rfl,a.req,kept,call⟩,⟨head,hand⟩,bounds,slots,high.top top,high.next bank⟩,frame⟩
+        carry.trans same,tabZ,stage,⟨rfl,⟨a.req,kept,call⟩,pick⟩,⟨head,hand⟩,bounds,slots,high.top top,high.next bank⟩,frame⟩
     · rw [(full.result (cost.trans small)).1]
       exact ⟨tabV,treeHigh.top top⟩
   · have zero := matchR.2 yes

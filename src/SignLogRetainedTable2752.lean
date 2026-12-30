@@ -1,5 +1,5 @@
 import SignLogRetainedEdges2752
-import SignLogRetainedPair2752
+import SignLogRetainedOrder2752
 import SignLogLinkedRows2752
 
 /-! See SignLogRetainedJoin2752.md. -/
@@ -38,14 +38,10 @@ variable {r : Retained x d w z s i}
 def Retained.tipAt (r : Retained x d w z s i) (Y : Fin 4 → PairWrite.Ends) (l : Fin 4) :=
   (LeafAnswer.node l (evalWithAnswerFn x.h (tipPacket r.a r.wire l (Y l)).run)).extractLsb' 0 128
 
-def Retained.dirAt (r : Retained x d w z s i) (l : Fin 4) :=
-  leafIndex l (leafWord r.a l) >>> (1:ℕ)
-
 def Retained.endpoint (r : Retained x d w z s i) (R : Fin 5 → ℕ → BitVec 128) (g : Fin 5) :=
   R g (repeats (profileIndex r.a) g)
 
 structure CreationTable (r : Retained x d w z s i) where
-  R : Fin 5 → ℕ → BitVec 128
   A : Table
   M : Table
   Y : Fin 4 → PairWrite.Ends
@@ -54,19 +50,15 @@ structure CreationTable (r : Retained x d w z s i) where
   fit : Verifier.RootWords.Fits (rowPair r.a A M 0).1 ∧
     Verifier.RootWords.Fits (rowPair r.a A M 0).2
   ownerStart : PathMerge.parent (x.h (Verifier.OwnerRoot.request
-    (payloadAt r.a (rowPair r.a A M 0) fit))) = R 0 0
-  matchesAt : ∀ g, MatchedAt r g (R g)
-  owner : OwnerMade r (R 0) (Verifier.OwnerRoot.location r.a).val (Verifier.LoadedPath.direction r.a)
-  ownerPair : rawPair r 0 (R 0) (Verifier.LoadedPath.direction r.a)
-    (repeats (profileIndex r.a) 0) = r.pair 0
+    (payloadAt r.a (rowPair r.a A M 0) fit))) = r.nodes 0 0
+  matchesAt : ∀ g, MatchedAt r g (r.nodes g)
+  owner : OwnerMade r (r.nodes 0) (Verifier.OwnerRoot.location r.a).val (Verifier.LoadedPath.direction r.a)
   columns : ∀ l v, DrawRead r l (r.pair l) v → Columns x.h r.a r.wire l v (Y l)
   leaves : ∀ l : Fin 4, Verifier.TreeHead.result x.h (profileIndex r.a) l (leafWord r.a l)
-    (Verifier.DrawEntry.tree r.a l) (r.tipAt Y l) (BitVec.ofNat 128 (labels r.pr l)) = R l.succ 0
-  trees : ∀ l : Fin 4, TreeMade r l.succ (R l.succ) (treeKind l) (Verifier.DrawEntry.tree r.a l)
+    (Verifier.DrawEntry.tree r.a l) (r.tipAt Y l) (BitVec.ofNat 128 (labels r.pr l)) = r.nodes l.succ 0
+  trees : ∀ l : Fin 4, TreeMade r l.succ (r.nodes l.succ) (treeKind l) (Verifier.DrawEntry.tree r.a l)
     (r.dirAt l) (BitVec.ofNat 64 (shallow (profileIndex r.a) l + 1))
-  nextPair : ∀ j : Fin 3, rawPair r j.succ.castSucc (R j.succ.castSucc) (r.dirAt j.castSucc)
-    (repeats (profileIndex r.a) j.succ.castSucc) = r.pair j.succ
-  last : r.endpoint R 4 = x.along.setWidth 128
+  last : r.endpoint r.nodes 4 = x.along.setWidth 128
 
 theorem CreationTable.draws (c : CreationTable r) (f : Front x d w y u z a b) (k : Held a b s t)
     (l : Fin 4) : ∃ v, DrawRead r l (r.pair l) v :=
@@ -76,7 +68,7 @@ theorem CreationTable.climb (c : CreationTable r) :
     Verifier.Reference.Selected.Owner x.h (profileIndex r.a) r.o
       (Verifier.OwnerRoot.location r.a).val (repeats (profileIndex r.a) 0)
       (start (profileIndex r.a) 0) (Verifier.LoadedPath.direction r.a)
-      (c.R 0 0) (r.endpoint c.R 0) := by
+      (r.nodes 0 0) (r.endpoint r.nodes 0) := by
   have climb := c.owner.suffix (m := 0) (n := repeats (profileIndex r.a) 0)
     (j := start (profileIndex r.a) 0) (c.matchesAt 0) (Nat.zero_add _) (fun _ => rfl)
   rw [BitVec.ushiftRight_zero] at climb
@@ -84,7 +76,7 @@ theorem CreationTable.climb (c : CreationTable r) :
 
 theorem CreationTable.path (c : CreationTable r) (l : Fin 4) :
     Edges x.h (profileIndex r.a) r.o l (leafWord r.a l) (Verifier.DrawEntry.tree r.a l)
-      (r.tipAt c.Y l) (BitVec.ofNat 128 (labels r.pr l)) (r.endpoint c.R l.succ) := by
+      (r.tipAt c.Y l) (BitVec.ofNat 128 (labels r.pr l)) (r.endpoint r.nodes l.succ) := by
   have fold := (c.trees l).suffix (m := 0) (n := repeats (profileIndex r.a) l.succ)
     (j := start (profileIndex r.a) l.succ) (c.matchesAt l.succ) (Nat.zero_add _) (fun _ => rfl)
   rw [BitVec.ushiftRight_zero,show BitVec.ofNat 64 0 = (0 : Word) by rfl,
@@ -93,7 +85,6 @@ theorem CreationTable.path (c : CreationTable r) (l : Fin 4) :
   exact fold
 
 #print axioms Retained.tipAt
-#print axioms Retained.dirAt
 #print axioms Retained.endpoint
 
 #print axioms CreationTable.draws

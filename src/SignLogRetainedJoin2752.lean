@@ -37,13 +37,13 @@ theorem CreationTable.joined (c : CreationTable r) (f : Front x d w y u z a b)
     (launch : Launch x d w) (k : Held a b s t) :
     ∃ D : (l : Fin 4) → Draw.Entry l.val,
       Joined x.h r.a r.wire (CapIssue.packetKey x.h x.roots) r.o r.pair
-        D (c.R 0 0) (r.endpoint c.R 0) (r.tipAt c.Y) (fun l => r.endpoint c.R l.succ)
+        D (r.nodes 0 0) (r.endpoint r.nodes 0) (r.tipAt c.Y) (fun l => r.endpoint r.nodes l.succ)
         (labels r.pr) (x.across.setWidth 128) := by
   choose D reads using c.draws f k
   obtain ⟨bound,field,mark,low,key⟩ := r.terminal f launch k x.rootWords c.last
   obtain ⟨last,initial⟩ := MatchedAt.handoffRead (l := 0) (c.matchesAt 0)
     (Verifier.LoadedPath.direction r.a)
-  refine ⟨D,(c.rows.first c.fit).trans c.ownerStart,c.climb,last,initial.trans c.ownerPair,
+  refine ⟨D,(c.rows.first c.fit).trans c.ownerStart,c.climb,last,initial.trans r.ownerPair,
     ?_,c.path,?_,?_,bound,field,mark,low,key⟩
   · intro l
     have got := reads l
@@ -53,7 +53,7 @@ theorem CreationTable.joined (c : CreationTable r) (f : Front x d w y u z a b)
       (r.dirAt j.castSucc)).1
   · intro j
     exact (MatchedAt.handoffRead (l := j.succ) (c.matchesAt j.succ.castSucc)
-      (r.dirAt j.castSucc)).2.trans (c.nextPair j)
+      (r.dirAt j.castSucc)).2.trans (c.head.nextPair j)
 
 theorem CreationTable.selected (c : CreationTable r) (f : Front x d w y u z a b)
     (launch : Launch x d w) (k : Held a b s t) :

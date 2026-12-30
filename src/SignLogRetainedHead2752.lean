@@ -35,6 +35,9 @@ structure UpperStages (x : Paid) {d endState : MachineState}
   two : StageReturn x d .ht2 pr.call2 pr.two.first
   one : StageReturn x d .ht1 pr.call1 pr.one.first
   zero : StageReturn x d .ht0 pr.call0 pr.zero.first
+  pickTwo : Attached.Route.Picked x.p .ht2 pr.two.pairs pr.two.first
+  pickOne : Attached.Route.Picked x.p .ht1 pr.one.pairs pr.one.first
+  pickZero : Attached.Route.Picked x.p .ht0 pr.zero.pairs pr.zero.first
 
 theorem Front.headPrior (f : Front x d w y u z a b)
     (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) :
@@ -52,7 +55,7 @@ theorem Front.headPrior (f : Front x d w y u z a b)
   subst z'
   let pr : PathWire.Prior x.p d z :=
     ⟨w,s1,s0,z,launch.table,launch.top,launch.frame,a2,a1,a0,fun _ _ _ => rfl⟩
-  refine ⟨pr,rfl,rfl,⟨h2,h1,h0,fun _ _ => rfl⟩,⟨launch.blank,launch.other,?_,?_⟩,⟨ret2.2,ret1.2,ret0.2⟩,?_⟩
+  refine ⟨pr,rfl,rfl,⟨h2,h1,h0,fun _ _ => rfl⟩,⟨launch.blank,launch.other,?_,?_⟩,⟨ret2.2.1,ret1.2.1,ret0.2.1,ret2.2.2,ret1.2.2,ret0.2.2⟩,?_⟩
   · apply HeadTrail.four
     · exact b0.1
     · exact b1.1
@@ -110,7 +113,7 @@ theorem Front.keptHead {h : Stores.Owner.Height} {c : ℕ → ℕ}
     exact uniq
   let r : Retained x d w z s i :=
     ⟨A,dig,pl,mk,idx,x.reply_eq.trans dig,moved,o,c2,ring,src,offer,unique⟩
-  refine ⟨r,⟨stages.two,stages.one,stages.zero⟩,?_,?_,?_,?_⟩
+  refine ⟨r,⟨stages.two,stages.one,stages.zero,stages.pickTwo,stages.pickOne,stages.pickZero⟩,?_,?_,?_,?_⟩
   · intro l
     rw [r.nonceInput,atS.nonce_value data.pads]
     revert l
