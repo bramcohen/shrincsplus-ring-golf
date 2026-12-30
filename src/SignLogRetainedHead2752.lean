@@ -1,5 +1,6 @@
 import SignLogRetainedTop2752
 import SignHeadTargets
+import SignHeadReveals
 import SignLogLinkedColumns2752
 
 /-! See SignLogRetainedHead2752.md. -/
@@ -72,8 +73,31 @@ theorem Front.headPrior (f : Front x d w y u z a b)
     | ht1 => exact slots1
     | ht0 => exact slots0
 
+theorem handBuffer {p : Uniform2752.Digest.Place} {l : Attached.Layer}
+    {stage : PathWire.Stage p (Attached.lower l) s t}
+    (hand : Attached.Route.Handed l stage) : highFrame stage.first t := by
+  have limit : ∀ k : Fin 4, ∀ m : Lower.Layer, PathWire.start k m ≤ 32 := by
+    intro k m
+    cases m <;> revert k <;> decide +kernel
+  have room : Attached.Route.cursor p l ≤ 32 := by
+    rw [Attached.Route.cursor_eq]
+    exact limit _ _
+  intro q hq
+  have addr := Lower.dst_nat room
+  have marks := Attached.mark_bounds l
+  apply hand.after.frame
+  refine ⟨⟨.inr (by omega),?_⟩,by rintro rfl; exact absurd hq (by decide),.inr (by omega)⟩
+  simp only [List.mem_cons,List.not_mem_nil,or_false]
+  rintro (e|e|e|e|e) <;> rw [e] at hq <;> cases l <;> exact absurd hq (by decide)
+
 structure KeptHead (r : Retained x d w z s i) : Prop where
   stages : UpperStages x r.pr
+  zeroHigh : highFrame r.pr.zero.first r.pr.ring
+  oneHigh : highFrame r.pr.one.first r.pr.call0
+  twoHigh : highFrame r.pr.two.first r.pr.call1
+  fixedMark : ∀ l j, j < Attached.count l →
+    Signer.PackValue.triple s.mem (HeadTrail.fieldOf l + j) =
+      OwnerCodec.bytes (Attached.markValue l (r.pr.first (Attached.lower l)) j)
   nonce : ∀ l, (r.wire.leafNonce l).val = (nonces r.pr l).toNat
   quotient : ∀ l, (r.wire.leaf l).val = labels r.pr l / newCT l.val
   bound : ∀ l, labels r.pr l < Verifier.LayerCheck.radix l
@@ -113,7 +137,9 @@ theorem Front.keptHead {h : Stores.Owner.Height} {c : ℕ → ℕ}
     exact uniq
   let r : Retained x d w z s i :=
     ⟨A,dig,pl,mk,idx,x.reply_eq.trans dig,moved,o,c2,ring,src,offer,unique⟩
-  refine ⟨r,⟨stages.two,stages.one,stages.zero,stages.pickTwo,stages.pickOne,stages.pickZero⟩,?_,?_,?_,?_⟩
+  refine ⟨r,⟨stages.two,stages.one,stages.zero,stages.pickTwo,stages.pickOne,stages.pickZero⟩,
+    handBuffer trail.zero,handBuffer trail.one,handBuffer trail.two,
+    fun l _ hj => atS.triple_mark l hj,?_,?_,?_,?_⟩
   · intro l
     rw [r.nonceInput,atS.nonce_value data.pads]
     revert l
@@ -149,6 +175,7 @@ theorem KeptHead.win {r : Retained x d w z s i} (kept : KeptHead r)
       (labels r.pr l) :=
   ⟨decode,covered,carry,kept.quotient l,kept.bound l,cols.tip⟩
 
+#print axioms handBuffer
 #print axioms Front.headPrior
 #print axioms Retained.nonceInput
 #print axioms Retained.labelInput

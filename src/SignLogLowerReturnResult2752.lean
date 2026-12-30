@@ -35,7 +35,7 @@ variable {x : Paid} {s d w u v t b c : MachineState} {l : Layer} {y : ℕ}
 theorem matchModels (entry : Entry x d w l y u s) (bounds : RecordBounds x.p l)
     (frame : Preserved s t) (prev : incomingBank l t) (fresh : nextBank l t)
     (bits : ∀ f, f < leaves l → ∀ k ∈ [2,5,8], (I.triple f k).toNat < 2)
-    (built : ∃ st calls, Builder h l s st calls ∧ Shared l I st ∧ LowerLeaf.All.Buffer l st t)
+    (built : ∃ st calls, Builder h l s st calls ∧ Shared l I st ∧ (∀ m, LowerLeaf.All.Buffer m st t))
     (tree : I.tree.toNat = treeNumber x.p l) (valid : ValidTag l I h tag) (finish : FinishAt h l I tag t)
     (base : ModelRun x l y h (baseAt x.p l) I tag qs b)
     (chosen : ModelRun x l y h (chosenAt x.p l) I tag qs c) :
@@ -82,7 +82,7 @@ theorem lowerReturnsOfRecords (bounds : RecordBounds x.p l) : LowerReturns x d w
   have frame := ready.frame.trans run.frame
   have banks := ready.banks.trans run.banks
   obtain ⟨rep,aligned⟩ := matchModels entry bounds frame (banks.incoming prev)
-    (banks.lower fresh) shared.2.2 ⟨t,qs,build,shared,banks.buffer l⟩ tree valid run.result base chosen
+    (banks.lower fresh) shared.2.2 ⟨t,qs,build,shared,banks.buffer⟩ tree valid run.result base chosen
   obtain ⟨i,path,_,cap⟩ := build.path
   obtain ⟨k,search,_,cost⟩ := run.path
   refine ⟨v,_,qs ++ rs,path.trans (setup.trans search),?_,rep,frame,banks.top top,

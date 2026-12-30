@@ -57,7 +57,7 @@ theorem KeptHead.bufferAt (head : KeptHead r) (l : Layer) :
       ((r.lowerStart l).getMem (chosen l)).toNat = row x.p l := by
   have stage := head.stageAt l
   obtain ⟨I,G,st,calls,build,shared,buf,tree,_⟩ := stage.archive
-  refine ⟨st,calls,build,buf,build.tree.symm.trans (shared.1.trans
+  refine ⟨st,calls,build,buf l,build.tree.symm.trans (shared.1.trans
     (BitVec.eq_of_toNat_eq (tree.trans (stage.treeNumberEq r).symm))),?_⟩
   rw [show chosen l = Lower.rowSlot (lower l) by cases l <;> rfl,
     stage.req.toSaved.row_index,HT3.word,BitVec.toNat_ofNat]
