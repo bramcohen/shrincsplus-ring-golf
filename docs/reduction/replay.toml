@@ -1909,3 +1909,9 @@ note = "RetainLastProjection2752.md"
 line_count = 1
 sha256 = "2e765ea4a5afa4a9a59520d9da01a164e976a3a2852631a52ff00a394b51f62c"
 
+
+[RetainShiftPack2752]
+note = "RetainShiftPack2752.md"
+line_count = 5
+sha256 = "7e122465efa78b2571cc15496f7c4228cdbaf7d7095eefe767c09d79fdef843b"
+
