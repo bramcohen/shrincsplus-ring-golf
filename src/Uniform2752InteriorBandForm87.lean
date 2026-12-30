@@ -1,3 +1,4 @@
+import Uniform2752InteriorBandFixedPrice
 import Uniform2752InteriorBandCoeff
 
 /-! Fixed layout of 87 merged fees, obtained from load 22, coverage 219.
@@ -361,10 +362,10 @@ theorem best4_eq : best4 u = unpackMax (col4 u) := by
 def expand : Tariff := ⟨fees u,[col1 u,col2 u,col3 u,col4 u]⟩
 
 def eval (K : Consts) :=
-  fourPrice K (amount u) (best1 u) (best2 u) (best3 u) (best4 u)
+  fixedPrice K (amount u) (best1 u) (best2 u) (best3 u) (best4 u)
 
 theorem eval_eq (K : Consts) (y : List Nat) : eval u K y = price K (expand u) y := by
-  rw [eval,amount_eq,best1_eq,best2_eq,best3_eq,best4_eq]
+  rw [eval,fixedPrice_eq,amount_eq,best1_eq,best2_eq,best3_eq,best4_eq]
   exact fromFour _ _ _ _ _ _ _
 
 #print axioms eval_eq
