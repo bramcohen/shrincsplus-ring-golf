@@ -44,9 +44,9 @@ theorem deepExtension {xs : List RowLabel}
   obtain ⟨t,k,tw,run,_,cost,stored,_,v,out,agree⟩ := nonroot_stored h pc pair table deep (by omega)
   obtain ⟨ft,ctrl,silent⟩ := deepRegions out agree table lo valid fr
   have ct := silent.cache cache
-  have keep := deepOccupied out agree silent hi pool oldSlots apart
+  have keep := deepOccupied out agree ((ft 4376 (.inl (by decide))).trans (fr 4376 (.inl (by decide))).symm) silent hi pool oldSlots apart
   have move {x : Word} (held : Held P s i x) : Held Q t i x :=
-    Held.widen (P := P) (keep.move held.1 held.2.1 held.2.2 ct (choices.move ft)) inc
+    Held.widen (P := P) (keep.move held.1 held.2.1 held.2.2 ct ft (choices.move ft)) inc
   obtain ⟨next,rt,x4,x7,x6,x3⟩ := joinReturn out agree ready mode
     (fun z hz => deepSame out agree table lo valid z (by omega))
   obtain ⟨zero,cell⟩ := pairClear out agree (noPairTwin ok live older current) clear

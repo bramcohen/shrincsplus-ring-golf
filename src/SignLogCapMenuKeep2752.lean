@@ -40,7 +40,7 @@ theorem Key.valid_keep (data : key.valid q entry s) (live : key.live s)
 
 theorem CacheOK.keep (ok : CacheOK q entry s) (keep : Retained s t)
     (old : ∀ k : Key, k.live t → k.live s) : CacheOK q entry t :=
-  fun k h => Key.valid_keep (ok k (old k h)) (old k h) keep
+  fun k act h => Key.valid_keep (ok k act (old k h)) (old k h) keep
 
 theorem CacheOK.fill (ok : CacheOK q entry s) (cold : ¬ key.live s)
     (links : key.linked entry s) (done : Done s t hdr key.addr (key.value q entry)) :
@@ -49,7 +49,7 @@ theorem CacheOK.fill (ok : CacheOK q entry s) (cold : ¬ key.live s)
   have keep := retained_cold done key.slot zero
   have fresh : key.live t := by unfold Key.live; rw [done.flag]; decide
   refine ⟨?_,fresh,keep⟩
-  intro other live
+  intro other act live
   by_cases same : other.addr = key.addr
   · have idEq := Key.unique same
     subst other
@@ -67,6 +67,6 @@ theorem CacheOK.fill (ok : CacheOK q entry s) (cold : ¬ key.live s)
       unfold Key.live at live
       rw [done.frame _ (Or.inr (by omega)) (by omega)] at live
       exact live
-    exact Key.valid_keep (ok other old) old keep
+    exact Key.valid_keep (ok other act old) old keep
 
 end Alias29.U2752.LogHeads.Bucket.Site.ChildInsert

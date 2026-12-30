@@ -19,13 +19,14 @@ variable {entry s t : MachineState} {l : Tree} {h : Hash} {P Q : Word → Prop}
 theorem keepHeld (keep : OccupiedFrame P s t) (inc : ∀ x, P x → Q x)
     (ok : CacheOK h entry t) (choices : Choices entry) (fr : Frozen entry t)
     {i : Nat} {x : Word} (old : Held P s i x) : Held Q t i x :=
-  Held.widen (P := P) (keep.move old.1 old.2.1 old.2.2 ok (choices.move fr)) inc
+  Held.widen (P := P) (keep.move old.1 old.2.1 old.2.2 ok fr (choices.move fr)) inc
 
 theorem Layout.tip (L : Layout H) {xs : List RowLabel}
     (e : Signer.OwnerMenu.Entry s (TopSeek.loc l.seek 65) f (L.base r) n)
     (hi : 2 ≤ r) (frame : f < 0x104000) (occ : n = count r) (room : count r < L.cap r)
     (ready : ChildReady s) (mode : s.getReg .x7 = 0)
     (fr : Frozen entry s) (choices : Choices entry)
+    (act : (Signer.OwnerMenu.args s f (L.base r) n).owner.toNat < 2^(entry.getMem 4376).toNat)
     (cache : CacheOK h entry s) (clear : s.getReg .x26 = 0)
     (ok : xs.Nodup) (live : n < xs.length)
     (older : ∀ j (hj : j < n), Record s (w (L.slot r j)) (xs[j]'(lt_trans hj live)))
@@ -41,7 +42,7 @@ theorem Layout.tip (L : Layout H) {xs : List RowLabel}
       TopSeek.first t (t.getReg .x4) = w (L.base r) ∧ ExtensionMemory s t (w (L.slot r n)) := by
   subst n
   obtain ⟨u,t,k,cost,run,out,ct,ft,keep,tree,tip,_,data,tag,link,zero,last,_⟩ :=
-    tipExtension e fr choices (L.tipPrior hi room frame) cache clear ok live older current
+    tipExtension e fr choices (L.tipPrior hi room frame) act cache clear ok live older current
   obtain ⟨pc,rt,node,md,root,ctrl⟩ := tipReturn out e ready mode
   have bound := (L.range hi room).2.1
   have pos : (w (L.slot r (count r))).toNat = L.slot r (count r) := by

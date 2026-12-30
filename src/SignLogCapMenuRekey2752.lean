@@ -44,8 +44,9 @@ theorem links (a : MenuSame entry s) {key : Key} (old : key.linked entry t) :
       exact old.2 e
 
 theorem transport (a : MenuSame entry s) (ok : CacheOK q entry t) : CacheOK q s t := by
-  intro key live
-  have old := ok key live
+  intro key act live
+  rw [Key.active,a 4376 (by decide) (.inl (by decide))] at act
+  have old := ok key act live
   exact ⟨by rw [a.value_eq]; exact old.1,a.links old.2⟩
 
 theorem cache_iff (a : MenuSame entry s) (q : Hash) (t : MachineState) :

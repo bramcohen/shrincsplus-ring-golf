@@ -64,7 +64,7 @@ theorem PairMemory.occupied (same : PairMemory s t)
     unfold Entry at valid
     have pos := BitVec.toNat_add_of_lt (show x.toNat + i.toNat < 2^64 by omega)
     exact same.mem _ (by omega) (by omega)
-  refine ⟨same.silent.keep,?_,fun x hx => mem x hx 8 (by decide),fun x hx => mem x hx 16 (by decide)⟩
+  refine ⟨same.frozen (entry := s) (fun _ _ => rfl) 4376 (.inl (by decide)),same.silent.keep,?_,fun x hx => mem x hx 8 (by decide),fun x hx => mem x hx 16 (by decide)⟩
   intro x hx
   simpa only [add_zero] using mem x hx 0 (by decide)
 

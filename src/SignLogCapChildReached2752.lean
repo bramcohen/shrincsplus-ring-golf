@@ -66,7 +66,7 @@ theorem Frames.restartRow (a : Frames h s c v) (lo : 2 ≤ j) (hi : j < h.count)
       Reached l h lists v s t c j n k x zs := by
   rcases a.resume lo hi root mode clear pc ptr paused (model.join j lo hi) live
     (model.labels _ (by omega) (by omega)) (model.labels _ (by omega) (by omega)) ready fr cache with
-    ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,zero,_⟩|⟨t,n,k,x,zs,run,row,step,draw,peer,batch,suffix⟩
+    ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,zero,_⟩|⟨t,n,k,x,zs,run,row,step,draw,peer,batch,suffix,_⟩
   · omega
   · exact ⟨t,n,k,x,zs,run,a,row,a.scanData lo hi root mode step draw peer suffix,batch⟩
 

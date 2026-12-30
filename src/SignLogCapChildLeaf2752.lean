@@ -52,7 +52,8 @@ theorem Result.frozen (r : Result q s u t p f a n) (e : Entry s p f a n)
     omega
 
 theorem Result.leaf (r : Result q s u t p f a n) (e : Entry s p f a n)
-    (fr : Frozen entry s) (c : Choices entry) (cache : CacheOK q entry t)
+    (fr : Frozen entry s) (c : Choices entry) (act : (args s f a n).owner.toNat < 2^(entry.getMem 4376).toNat)
+    (cache : CacheOK q entry t)
     (flags : ∀ i, i < 2 → t.getMem (Cached.ptr (args s f a n) s i+56) ≠ 0) :
     EntryTree t 0 (args s f a n).dest := by
   let g := args s f a n
@@ -65,7 +66,7 @@ theorem Result.leaf (r : Result q s u t p f a n) (e : Entry s p f a n)
   have ok : CacheOK q entry v := cache
   have x : v.getReg .x17 = g.dest := by simp [v,MachineState.setReg,MachineState.getReg]
   obtain ⟨links,data⟩ := ok.opening valid (Menu.Table.bounds e.table valid e.degree)
-    x r.left r.right flags (c.move (r.frozen e fr))
+    act x r.left r.right flags (c.move (r.frozen e fr))
   exact .leaf ⟨valid.lo,valid.hi,valid.aligned⟩ (bounded_payload stored (payload_bound _)) links data
 
 end Alias29.U2752.Signer.OwnerMenu

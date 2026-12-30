@@ -95,11 +95,11 @@ private theorem resultPrefix (e : Entry s p f a n) (b : Back q s u v p f a n)
     exact (keep z sep (by omega) old).trans (b.mem z out (by omega))
 
 
-theorem menuPrefix (e : Entry s p f a n) (frozen : Frozen entry s) (cache : CacheOK q entry s) :
+theorem menuPrefix (e : Entry s p f a n) (frozen : Frozen entry s) (act : (args s f a n).owner.toNat < 2^(entry.getMem 4376).toNat) (cache : CacheOK q entry s) :
     ∃ u t b, b ≤ 7*n+1722 ∧ Prefix SignerLog.image q ownerStop s t b ∧ u.pc = 0x6f60 ∧
       u.getMem 4320 = entry.getMem 4320 ∧ Halves q entry s u (args s f a n) ∧
       Result q s u t p f a n ∧ CacheOK q entry t ∧ Retained s t ∧ Silent u t := by
-  obtain ⟨u,v,b,bound,pre,pc,pos,halves,back,ok,keep,postMenu⟩ := frontPrefix e frozen cache
+  obtain ⟨u,v,b,bound,pre,pc,pos,halves,back,ok,keep,postMenu⟩ := frontPrefix e frozen act cache
   obtain ⟨t,post,done⟩ := Installed.finishPrefix q e.site e.site.code_at back.toReturned
   have silent : Silent v t := by
     apply Silent.outside
@@ -128,7 +128,7 @@ def requested (q : Hash) (entry s : MachineState) (f a n : Nat) :=
   tipValue q entry g.owner.toNat (choice g s 0) (choice g s 1)
 
 theorem tipPrefix {xs : List RowLabel} (e : Entry s p f a n) (frozen : Frozen entry s)
-    (cache : CacheOK q entry s) (clear : s.getReg .x26 = 0)
+    (act : (args s f a n).owner.toNat < 2^(entry.getMem 4376).toNat) (cache : CacheOK q entry s) (clear : s.getReg .x26 = 0)
     (ok : xs.Nodup) (live : n < xs.length)
     (older : ∀ j (hj : j < n), LogHeads.Bucket.Record s (w (a+32*j)) (xs[j]'(lt_trans hj live)))
     (current : requested q entry s f a n = xs[n]) :
@@ -138,7 +138,7 @@ theorem tipPrefix {xs : List RowLabel} (e : Entry s p f a n) (frozen : Frozen en
       LogHeads.Bucket.Record t (w (a+32*n)) xs[n] ∧ read t (a+32*n+24) = xs[n].val % 256 ∧
       read t (a+32*n+28) = 0 ∧ t.getReg .x26 = 0 ∧ read t (f+4) = a+32*n+32 ∧
       t.getMem 0x2008 = s.getMem 4320 := by
-  obtain ⟨u,t,b,bound,path,_,pos,halves,r,ct,keep,silent⟩ := menuPrefix e frozen cache
+  obtain ⟨u,t,b,bound,path,_,pos,halves,r,ct,keep,silent⟩ := menuPrefix e frozen act cache
   have own : (args s f a n).owner = BitVec.ofNat 64 (args s f a n).owner.toNat :=
     Menu.Physical.asWord _
   refine ⟨u,t,b,bound,path,r,ct,keep,?_,tipStored r clear pos own

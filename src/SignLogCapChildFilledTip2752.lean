@@ -25,6 +25,7 @@ theorem Layout.Filled.tip {L : Layout H} {xs : List RowLabel}
     (hi : 2 ≤ r) (frame : f < 0x104000) (occ : n = count r) (room : count r < L.cap r)
     (ready : ChildReady s) (mode : s.getReg .x7 = 0)
     (fr : Frozen entry s) (choices : Choices entry)
+    (act : (Signer.OwnerMenu.args s f (L.base r) n).owner.toNat < 2^(entry.getMem 4376).toNat)
     (cache : CacheOK h entry s) (clear : s.getReg .x26 = 0)
     (ok : xs.Nodup) (live : n < xs.length)
     (labels : ∀ j (hj : j < xs.length), value r j = xs[j])
@@ -43,7 +44,7 @@ theorem Layout.Filled.tip {L : Layout H} {xs : List RowLabel}
     rw [← labels]
     exact (a r hi j hj).data
   obtain ⟨t,k,cost,run,pc,rt,node,md,root,ctrl,zero,ct,ft,controls,keep,tree,data,tag,_,last,base,writes⟩ :=
-    L.tip e hi frame rfl room ready mode fr choices cache clear ok live recs current
+    L.tip e hi frame rfl room ready mode fr choices act cache clear ok live recs current
   have bound := (L.range hi room).2.1
   have pos : (w (L.slot r (count r))).toNat = L.slot r (count r) := by
     rw [w,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]

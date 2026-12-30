@@ -16,15 +16,17 @@ set_option maxHeartbeats 1600000
 
 def LiveTip (s : MachineState) (x : Word) :=
   ∃ (g : Cached.Args) (old : MachineState), g.dest = x ∧ Cached.Valid g ∧ Menu.Bounds g old ∧
+    g.owner.toNat < 2^(s.getMem 4376).toNat ∧
     (∀ i, i < 2 → s.getWord32 (g.link i) = (Cached.ptr g old i).truncate 32) ∧
     (∀ i, i < 2 → s.getMem (Cached.ptr g old i+56) ≠ 0)
 
 variable {entry s t : MachineState} {q : Hash} {x : Word}
 
 theorem LiveTip.move (live : LiveTip s x) (keep : Retained s t)
+    (heightEq : t.getMem 4376 = s.getMem 4376)
     (pair : t.getMem (x+16) = s.getMem (x+16)) : LiveTip t x := by
-  obtain ⟨g,old,rfl,v,b,links,flags⟩ := live
-  refine ⟨g,old,rfl,v,b,?_,?_⟩
+  obtain ⟨g,old,rfl,v,b,act,links,flags⟩ := live
+  refine ⟨g,old,rfl,v,b,by rw [heightEq]; exact act,?_,?_⟩
   · intro i hi
     have al := v.aligned
     have room := v.hi
@@ -42,12 +44,12 @@ theorem LiveTip.move (live : LiveTip s x) (keep : Retained s t)
     exact flags i hi
 
 theorem LiveTip.leaf (live : LiveTip t x) (ok : CacheOK q entry t)
-    (c : Choices t) (small : payloadBound t x) : EntryTree t 0 x := by
-  obtain ⟨g,old,rfl,v,b,links,flags⟩ := live
+    (ft : Frozen entry t) (c : Choices t) (small : payloadBound t x) : EntryTree t 0 x := by
+  obtain ⟨g,old,rfl,v,b,act,links,flags⟩ := live
   let z := t.setReg .x17 g.dest
   have cert : CacheOK q entry z := ok
   have dst : z.getReg .x17 = g.dest := by simp [z,MachineState.setReg,MachineState.getReg]
-  obtain ⟨menu,data⟩ := cert.opening v b dst (links 0 (by decide)) (links 1 (by decide)) flags c
+  obtain ⟨menu,data⟩ := cert.opening v b (by rw [ft 4376 (.inl (by decide))] at act; exact act) dst (links 0 (by decide)) (links 1 (by decide)) flags c
   exact .leaf ⟨v.lo,v.hi,v.aligned⟩ small menu data
 
 def LiveLeaves (s : MachineState) : Nat → Word → Prop
@@ -55,6 +57,7 @@ def LiveLeaves (s : MachineState) : Nat → Word → Prop
   | j+1,x => LiveLeaves s j (children s x).1 ∧ LiveLeaves s j (children s x).2
 
 structure OccupiedFrame (P : Word → Prop) (s t : MachineState) : Prop where
+  height : t.getMem 4376 = s.getMem 4376
   keep : Retained s t
   first : ∀ x, P x → t.getMem x = s.getMem x
   second : ∀ x, P x → t.getMem (x+8) = s.getMem (x+8)
@@ -62,7 +65,7 @@ structure OccupiedFrame (P : Word → Prop) (s t : MachineState) : Prop where
 
 theorem OccupiedFrame.move {P : Word → Prop} {j : Nat} (same : OccupiedFrame P s t)
     (tree : EntryTree s j x) (area : Allocated P s j x) (live : LiveLeaves s j x)
-    (ok : CacheOK q entry t) (c : Choices t) :
+    (ok : CacheOK q entry t) (ft : Frozen entry t) (c : Choices t) :
     EntryTree t j x ∧ Allocated P t j x ∧ LiveLeaves t j x := by
   have keep {p : Word} (hp : P p) (small : payloadBound s p) : payloadBound t p := by
     unfold payloadBound PathWire.words
@@ -71,8 +74,8 @@ theorem OccupiedFrame.move {P : Word → Prop} {j : Nat} (same : OccupiedFrame P
   induction tree with
   | @leaf p valid small menu data =>
     have leaf : LiveTip s p := live
-    have next := leaf.move same.keep (same.pair p area)
-    exact ⟨next.leaf ok c (keep (p := p) area small),area,next⟩
+    have next := leaf.move same.keep same.height (same.pair p area)
+    exact ⟨next.leaf ok ft c (keep (p := p) area small),area,next⟩
   | @join p i valid small _ _ left right =>
     rw [Allocated] at area
     rw [LiveLeaves] at live

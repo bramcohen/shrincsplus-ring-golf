@@ -27,7 +27,7 @@ theorem frameSilent (a : TreeFrame P s t) : Silent s t :=
 theorem frameLive (a : TreeFrame P s t) (area : Allocated P s j x)
     (live : LiveLeaves s j x) : LiveLeaves t j x := by
   induction j generalizing x with
-  | zero => exact LiveTip.move live (frameSilent a).keep (a.pair x area)
+  | zero => exact LiveTip.move live (frameSilent a).keep (a.outside _ (.inl (by decide))) (a.pair x area)
   | succ j ih =>
     rw [Allocated] at area
     rw [LiveLeaves] at live

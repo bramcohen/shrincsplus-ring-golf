@@ -16,7 +16,7 @@ set_option maxHeartbeats 1600000
 variable {s t u entry : MachineState} {g : Args} {i : Nat} {q : Hash}
 
 theorem advance (pc : s.pc = 0x6e00) (v : Valid g) (b : Bounds g s) (hi : i < 2)
-    (c : Cached.Side g i s) (frozen : Frozen entry s) (cache : CacheOK q entry s) :
+    (c : Cached.Side g i s) (frozen : Frozen entry s) (act : g.owner.toNat < 2^(entry.getMem 4376).toNat) (cache : CacheOK q entry s) :
     ∃ t n, n ≤ 817 ∧ Prefix SignerLog.image q ownerStop s t n ∧ Advanced g i s t ∧
       CacheOK q entry t ∧ Retained s t ∧ t.getMem (ptr g s i + 56) ≠ 0 := by
   obtain ⟨a,ea,pa,ca,w,x,y,xa⟩ := Cached.side_walk pc v c hi
@@ -40,7 +40,7 @@ theorem advance (pc : s.pc = 0x6e00) (v : Valid g) (b : Bounds g s) (hi : i < 2)
       have key : a.getReg .x8 = MenuMiss.w k := y.trans (MenuMiss.byte _)
       have bt := (write_stable v hi w).bounds v b
       obtain ⟨u,n,limit,run,done,ok,keep⟩ := MenuMiss.fillPrefix r pa key
-        (bt.nonce k hk) bt.degree (frozenWrite v hi w frozen) (sa.cache cache)
+        (bt.nonce k hk) bt.degree (frozenWrite v hi w frozen) act (sa.cache cache)
         (by rw [← addr,flag,cold])
       obtain ⟨side,reg⟩ := returned ca done
       exact ⟨u,n,limit,run,done.pc,side,done.precise,reg,ok,keep,by rw [addr,done.flag]; decide⟩

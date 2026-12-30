@@ -4680,6 +4680,7 @@ globs = [
   "SignLogCapMenuRoot2752",
   "SignLogCapMenuRun2752",
   "SignLogCapMenuScan2752",
+  "SignLogCapMenuScope2752",
   "SignLogCapMenuSides2752",
   "SignLogCapMenuSilent2752",
   "SignLogCapMenuStub2752",

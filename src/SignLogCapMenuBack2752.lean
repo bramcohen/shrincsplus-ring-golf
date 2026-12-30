@@ -48,7 +48,7 @@ private theorem samePrefix (e : Entry s p f a n) (call : Calling s t p f a n)
     omega
 
 
-theorem frontPrefix (e : Entry s p f a n) (frozen : Frozen entry s) (cache : CacheOK q entry s) :
+theorem frontPrefix (e : Entry s p f a n) (frozen : Frozen entry s) (act : (args s f a n).owner.toNat < 2^(entry.getMem 4376).toNat) (cache : CacheOK q entry s) :
     ∃ u v b, b ≤ 1713 ∧ Prefix SignerLog.image q ownerStop s v b ∧
       u.pc = 0x6f60 ∧ u.getMem 4320 = entry.getMem 4320 ∧
       Halves q entry s u (args s f a n) ∧ Back q s u v p f a n ∧
@@ -68,7 +68,7 @@ theorem frontPrefix (e : Entry s p f a n) (frozen : Frozen entry s) (cache : Cac
   have fz : Frozen entry t := fun z hz => (congrFun c.mem z).trans (frozen z hz)
   have st := Silent.same c.mem
   obtain ⟨u,v,b,cost,run,pc,position,halves,out,root,divisor,ok,keep,silent⟩ :=
-    Menu.Physical.run c.pc ports valid (table.bounds valid deg) fz (st.cache cache)
+    Menu.Physical.run c.pc ports valid (table.bounds valid deg) fz (by rw [arg]; exact act) (st.cache cache)
   obtain ⟨back,saved,link⟩ := savedPrefix c out e
   rw [arg] at halves out root
   have ptr (j : Nat) : Cached.ptr (args s f a n) t j = Cached.ptr (args s f a n) s j := by

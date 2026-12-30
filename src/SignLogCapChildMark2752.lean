@@ -52,10 +52,10 @@ theorem Key.markBound (key : Key) (q : Hash) (entry : MachineState) :
   cases key <;> exact chainMark _ _ _ _ _ _ _
 
 theorem CacheOK.mark {q : Hash} {entry s : MachineState} {key : Key}
-    (ok : CacheOK q entry s) (live : key.live s) :
+    (ok : CacheOK q entry s) (act : key.active entry) (live : key.live s) :
     (Signer.Scan.OwnerCodec.bytes (record s key.addr)).toNat < 2^121 * 131 := by
   have small := key.markBound q entry
-  rw [← (ok key live).1.2.1] at small
+  rw [← (ok key act live).1.2.1] at small
   unfold MarkBound load at small
   simp only [BitVec.add_assoc,show (24 : Word)+8 = 32 from rfl,
     show (24 : Word)+16 = 40 from rfl] at small

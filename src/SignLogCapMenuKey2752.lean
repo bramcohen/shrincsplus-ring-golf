@@ -15,6 +15,12 @@ inductive Key where
 
 namespace Key
 
+def owner : Key → Nat
+  | .quarterKey o _ _ _ => o.val
+  | .halfKey o _ _ => o.val
+
+def active (entry : MachineState) (key : Key) := key.owner < 2^(entry.getMem 4376).toNat
+
 def addr : Key → Word
   | .quarterKey o b e n => quarter o b e n
   | .halfKey o b k => half o b k
@@ -75,10 +81,10 @@ def valid (q : Hash) (entry s : MachineState) (key : Key) :=
 end Key
 
 def CacheOK (q : Hash) (entry s : MachineState) :=
-  ∀ key : Key, key.live s → key.valid q entry s
+  ∀ key : Key, key.active entry → key.live s → key.valid q entry s
 
 theorem emptyCache (q : Hash) (entry s : MachineState)
-    (zero : ∀ key : Key, s.getMem (key.addr+56) = 0) : CacheOK q entry s :=
-  fun key live => absurd (zero key) live
+    (zero : ∀ key : Key, key.active entry → s.getMem (key.addr+56) = 0) : CacheOK q entry s :=
+  fun key act live => absurd (zero key act) live
 
 end Alias29.U2752.LogHeads.Bucket.Site.ChildInsert

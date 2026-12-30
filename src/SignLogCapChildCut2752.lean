@@ -57,7 +57,7 @@ theorem rootExtension (pc : s.pc = TopSeek.loc l.seek 90)
   have keep : OccupiedFrame P s t :=
     same.occupied (fun x hx => ⟨pool.entry x hx,apart x hx⟩)
   have move {x : Word} (held : Held P s i x) : Held Q t i x :=
-    Held.widen (P := P) (keep.move held.1 held.2.1 held.2.2 ct (choices.move ft)) inc
+    Held.widen (P := P) (keep.move held.1 held.2.1 held.2.2 ct ft (choices.move ft)) inc
   have tree : Held Q t (i+1) (TopHash.slot s) :=
     pairTree fresh rfl valid slot (move left) (move right)
   obtain ⟨address,reg,frame,mode⟩ := cutReg fresh

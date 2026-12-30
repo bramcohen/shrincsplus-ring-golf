@@ -58,7 +58,7 @@ theorem Frames.resume (a : Frames h s c v) (lo : 2 ≤ j) (hi : j < h.count)
       AtRow (siteHeight l) s t j n k ∧ (word s (framePtr j) 24).toNat = n ∧
       c (drawIndex j n) = n/2+1 ∧ c (peerIndex j n) = count n ∧
       Batch (rowTag h j) (lists (2*j)) (lists (2*j+1)) (c j) n x zs ∧
-      ScanSuffix v j n k x zs) := by
+      ScanSuffix v j n k x zs ∧ SavedIndex (childLayout h) s j n k) := by
   have len := live
   rw [eq,List.length_map,List.length_take] at len
   have room := (lt_min_iff.mp len).1
@@ -80,6 +80,6 @@ theorem Frames.resume (a : Frames h s c v) (lo : 2 ≤ j) (hi : j < h.count)
     · rw [word,MachineState.getMem,keep.mem]; exact small
     · rw [word,MachineState.getMem,keep.mem]; exact cur
   · obtain ⟨t,run,row⟩ := a.seekSaved (g := g) lo hi root mode pc ptr saved draw other suffix room
-    exact .inr ⟨t,n,k,x,zs,run,row,saved.step,draw,other,next live,suffix⟩
+    exact .inr ⟨t,n,k,x,zs,run,row,saved.step,draw,other,next live,suffix,saved⟩
 
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

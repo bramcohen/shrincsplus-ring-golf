@@ -15,7 +15,7 @@ set_option maxHeartbeats 1600000
 variable {s t u : MachineState} {n m j i : Nat} {a : BitVec 256} {b x : Word} {P : Word → Prop}
 
 theorem deepOccupied (out : OwnerMatched.Inserted b j s u a n m) (agree : Agree u t)
-    (silent : Silent s t) (hi : (s.getReg .x4).toNat < 0x104000)
+    (heightEq : t.getMem 4376 = s.getMem 4376) (silent : Silent s t) (hi : (s.getReg .x4).toNat < 0x104000)
     (pool : Pool P) (oldSlots : ∀ k < n, P (old s k))
     (apart : ∀ x, P x → x.toNat+32 ≤ (TopHash.slot s).toNat ∨
       (TopHash.slot s).toNat+32 ≤ x.toNat) : OccupiedFrame P s t := by
@@ -34,7 +34,7 @@ theorem deepOccupied (out : OwnerMatched.Inserted b j s u a n m) (agree : Agree 
     have c : (24 : Word).toNat = 24 := rfl
     rw [eq,BitVec.toNat_add_of_lt (by omega)] at pos
     rcases separate with rfl|h|h <;> omega
-  refine ⟨silent.keep,?_,fun y hy => mem y hy 8 (by decide),fun y hy => mem y hy 16 (by decide)⟩
+  refine ⟨heightEq,silent.keep,?_,fun y hy => mem y hy 8 (by decide),fun y hy => mem y hy 16 (by decide)⟩
   intro y hy
   simpa only [add_zero] using mem y hy 0 (by decide)
 

@@ -19,16 +19,16 @@ set_option maxHeartbeats 1600000
 variable {q : Hash} {entry s t : MachineState} {g : Args}
 
 theorem CacheOK.nonceBound (ok : CacheOK q entry t) {o : Fin 64} {i j : Fin 2} {n : Fin 5}
-    (live : (Key.quarterKey o i j n).live t) :
+    (act : o.val < 2^(entry.getMem 4376).toNat) (live : (Key.quarterKey o i j n).live t) :
     (t.getWord32 (Signer.MenuMiss.quarter o i j n + 48)).toNat < 5 := by
   have eq := quarter_word32 (quarter_cell o.isLt i.isLt j.isLt n.isLt) t false
   rw [if_neg (by decide : ¬ false = true),add_zero] at eq
   have low : t.getWord32 (Signer.MenuMiss.quarter o i j n + 48) =
-      (Signer.MenuMiss.w n).truncate 32 := eq.trans (ok _ live).2
+      (Signer.MenuMiss.w n).truncate 32 := eq.trans (ok (.quarterKey o i j n) act live).2
   rw [low,BitVec.truncate_eq_setWidth,BitVec.toNat_setWidth,Signer.MenuMiss.w,BitVec.toNat_ofNat]
   omega
 
-theorem CacheOK.opening (ok : CacheOK q entry t) (v : Valid g) (bounds : Bounds g s)
+theorem CacheOK.opening (ok : CacheOK q entry t) (v : Valid g) (bounds : Bounds g s) (act : g.owner.toNat < 2^(entry.getMem 4376).toNat)
     (hx : t.getReg .x17 = g.dest)
     (hl : t.getWord32 (g.link 0) = (Stores.Cached.ptr g s 0).truncate 32)
     (hr : t.getWord32 (g.link 1) = (Stores.Cached.ptr g s 1).truncate 32)
@@ -45,7 +45,7 @@ theorem CacheOK.opening (ok : CacheOK q entry t) (v : Valid g) (bounds : Bounds 
   let i : Fin 2 := ⟨if Row.half.side t then 1 else 0,by split <;> decide⟩
   have selected : half t = Signer.MenuMiss.half o i (index i) :=
     Stores.Menu.half_selected v bounds hx hl hr
-  have links := (ok _ (ready i)).2
+  have links := (ok (.halfKey o i (index i)) act (ready i)).2
   simp only [Key.linked] at links
   have nn (j : Nat) (hj : j < 2) : nonce entry (index i) j < 5 :=
     (links.2 ⟨j,hj⟩).1
@@ -54,16 +54,16 @@ theorem CacheOK.opening (ok : CacheOK q entry t) (v : Valid g) (bounds : Bounds 
   · rw [Row.sibling,Stores.Menu.half_child_links v bounds hx hl hr]
     let b : Fin 2 := ⟨if !Row.half.side t then 1 else 0,by split <;> decide⟩
     rw [Stores.Menu.ptr_half v b.isLt]
-    have mark := ok.mark (key := .halfKey o b (index b)) (ready b)
+    have mark := ok.mark (key := .halfKey o b (index b)) act (ready b)
     rw [Key.addr] at mark
     exact mark
   · rw [Row.sibling,selected,quarter_child_points o.isLt i.isLt (index i).isLt nn links.1]
     let j : Fin 2 := ⟨if !Row.quarter.side t then 1 else 0,by split <;> decide⟩
-    have mark := ok.mark (key := .quarterKey o i j ⟨_,(links.2 j).1⟩) (links.2 j).2
+    have mark := ok.mark (key := .quarterKey o i j ⟨_,(links.2 j).1⟩) act (links.2 j).2
     rw [Key.addr] at mark
     exact mark
   · rw [quarter,Row.chosen,selected,quarter_child_points o.isLt i.isLt (index i).isLt nn links.1]
     let j : Fin 2 := ⟨if Row.quarter.side t then 1 else 0,by split <;> decide⟩
-    exact ok.nonceBound (o := o) (i := i) (j := j) (n := ⟨_,(links.2 j).1⟩) (links.2 j).2
+    exact ok.nonceBound (o := o) (i := i) (j := j) (n := ⟨_,(links.2 j).1⟩) act (links.2 j).2
 
 end Alias29.U2752.LogHeads.Bucket.Site.ChildInsert

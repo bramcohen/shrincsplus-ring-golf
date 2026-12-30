@@ -32,6 +32,7 @@ theorem Frames.tip (a : Frames h s c v) {xs : List RowLabel}
     (root : s.getReg .x6 = 0x101040) (mode : s.getReg .x7 = 0)
     (ready : ChildReady s) (clear : s.getReg .x26 = 0)
     (cache : CacheOK g entry s) (fr : Frozen entry s) (choices : Choices entry)
+    (depthWord : entry.getMem 4376 = h.value)
     (tab : Menu.Table entry) (degree : ∀ k < 2, Signer.MenuMiss.degree entry k ≤ 7)
     (ok : xs.Nodup) (live : c j < xs.length) (cap : xs.length ≤ (childLayout h).cap j)
     (labels : ∀ r (hr : r < xs.length), v j r = xs[r])
@@ -48,9 +49,16 @@ theorem Frames.tip (a : Frames h s c v) {xs : List RowLabel}
   have room := lt_of_lt_of_le live cap
   have e := a.tipEntry leaf hi pc ptr room ready fr tab degree
   have limit : frameNumber j < 0x104000 := by unfold frameNumber; omega
+  have act : (Signer.OwnerMenu.args s (frameNumber j) ((childLayout h).base j) (c j)).owner.toNat <
+      2^(entry.getMem 4376).toNat := by
+    have b := a.placed.cells j (by omega) hi
+    change (w (read s (frameNumber j+40))).toNat < _
+    rw [readFrame s j 40 small,(b.leaf leaf).2,Signer.OwnerTip.small (by omega),depthWord]
+    change j - h.count < h.count
+    omega
   obtain ⟨height,modEq⟩ := tipParams leaf hi
   obtain ⟨t,k,cost,run,next,rt,x4,x7,x6,x3,zero,ct,ft,ctrl,filled,last,first,writes⟩ :=
-    a.filled.tip e lo limit rfl room ready mode fr choices cache clear ok live labels height modEq current
+    a.filled.tip e lo limit rfl room ready mode fr choices act cache clear ok live labels height modEq current
   have node := x4.trans ptr
   have bound := ((childLayout h).range lo room).2.1
   have pos : (w ((childLayout h).slot j (c j))).toNat = (childLayout h).slot j (c j) := by

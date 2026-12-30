@@ -48,6 +48,7 @@ theorem Frames.seekTip (a : Frames h s c v) {xs : List RowLabel}
     (root : s.getReg .x6 = 0x101040) (mode : s.getReg .x7 = 0)
     (ready : ChildReady s) (clear : s.getReg .x26 = 0)
     (cache : CacheOK g entry s) (fr : Frozen entry s) (choices : Choices entry)
+    (depthWord : entry.getMem 4376 = h.value)
     (tab : Menu.Table entry) (degree : ∀ k < 2, Signer.MenuMiss.degree entry k ≤ 7)
     (ok : xs.Nodup) (live : c j < xs.length) (cap : xs.length ≤ (childLayout h).cap j)
     (labels : ∀ r (hr : r < xs.length), v j r = xs[r])
@@ -81,7 +82,7 @@ theorem Frames.seekTip (a : Frames h s c v) {xs : List RowLabel}
   obtain ⟨t,k,cost,path,back,rt,here,md,r6,r3,flag,ct,ft,control,data,writes⟩ :=
     frames.tip leaf hi next (node.trans ptr) ((same.regs _ (by decide)).trans root)
       ((same.regs _ (by decide)).trans mode) ru ((same.regs _ (by decide)).trans clear)
-      cu fu choices tab degree ok live cap labels reply
+      cu fu choices depthWord tab degree ok live cap labels reply
   refine ⟨t,_,?_,(run.sound g).1.trans path,back,rt,here,md,r6,
     r3.trans (same.regs _ (by decide)),flag,ct,ft,
     fun z hz => (control z hz).trans (congrFun same.mem z),data,?_⟩
