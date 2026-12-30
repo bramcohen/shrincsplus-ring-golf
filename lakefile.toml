@@ -5507,6 +5507,7 @@ globs = [
   "SourceWalkSparse2752",
   "SourceWalkUnion2752",
   "SourceWideDigit2752",
+  "SourceWideEmit2752",
   "SourceWidePanel2752",
   "SourceWidthShare2752",
   "Sparse",

@@ -1241,3 +1241,5 @@ word simplifies to cacheLane for n≤5 and matrix times stretch for
 n>5 by the singleton sum identity.
 
 [SourceWideDigit2752](../../src/SourceWideDigit2752.lean) proves that a single widened word recovers every sector of a weighted sum of arbitrary basis words without a mass cap.
+
+[SourceWideEmit2752](../../src/SourceWideEmit2752.lean) proves wideEmit_eq for every destination valuation, including the reset at s=c.
