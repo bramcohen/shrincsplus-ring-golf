@@ -9860,6 +9860,7 @@ globs = [
   "Uniform2752NonceGrid",
   "Uniform2752NonceGuardDecode",
   "Uniform2752NonceHalfCase",
+  "Uniform2752NonceInactiveCount",
   "Uniform2752NonceInactiveRead",
   "Uniform2752NonceInactiveVector",
   "Uniform2752NonceIndexValues",
