@@ -2455,3 +2455,5 @@ including 0/1 at u=0. All those positions matched the original
 numerator and denominator lists. Pilot both entire ledgers.
 The End module already imports the sparse book, so the new direct
 dependency on it adds no module to the closure.
+
+Redirect EndData to EndSeed and EndIntervalOutput to EndIntervalResult including F2 callers. EndSeed uses the same sparse book as End. Saving 246,026 of 250,558 bytes. SHA256 in that order `0886873de856ac6321f589be22f865d8cf5aa2523fd4a86302048390471f5b23` and `4ccedb5c774b00bc6a20caf1aa884c7bb38988de992093b4d537f2a7f68761c2`. Four equality reports and nine existing interval theorem reports pending.
