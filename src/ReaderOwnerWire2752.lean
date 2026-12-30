@@ -11,7 +11,6 @@ open Alias29.U2752.Signer.MenuChain (Triple)
 open Alias29.U2752.SignerLog (Keys)
 open Alias29.Shortage (Ans)
 open Uniform2752.Digest (Place)
-open Uniform2754.Calls (Wire)
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option exponentiation.threshold 640
@@ -49,7 +48,7 @@ theorem tipRead (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.po
     have hl := left.parts
     have hr := right.parts
     simp only [eight,tipWords,tipHeader left right,tipPosition pos j,BitVec.toNat_zero,
-      Atom.code,Wire.Root.packet,Wire.hi,Wire.lo,Wire.widen,position]
+      Atom.code,Uniform2754.Calls.Wire.Root.packet,Uniform2754.Calls.Wire.hi,Uniform2754.Calls.Wire.lo,Uniform2754.Calls.Wire.widen,position]
     omega
   rw [queryOfEight _ _ _ eq,read _] <;> rfl
 
@@ -65,7 +64,7 @@ theorem mergeRead (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.
     have := h.isLt
     have := j.isLt
     simp only [eight,joinWords,joinHeader,height,index,BitVec.toNat_ofNat,BitVec.toNat_zero,
-      pos,Atom.code,Wire.upper,Wire.header,Wire.second,Wire.hi,Wire.lo,widen,position]
+      pos,Atom.code,Uniform2754.Calls.Wire.upper,Uniform2754.Calls.Wire.header,Uniform2754.Calls.Wire.second,Uniform2754.Calls.Wire.hi,Uniform2754.Calls.Wire.lo,widen,position]
     omega
   rw [joinValue,queryOfEight _ _ _ eq,read _] <;> rfl
 

@@ -17,14 +17,14 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
 variable {h : Height} {s t u v : MachineState} {j i k n : ℕ} {p : Place}
 
 structure Fixed (h : Height) (p : Place) (s : MachineState) : Prop where
-  headers : JoinHeaders.Installed h s
+  headers : Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.Installed h s
   installed : ∀ i, 1 ≤ i → i < h.count → word s (framePtr i) 12 =
     ((Stores.atByte (Stores.Owner.Heap.rowModulus (Stores.Owner.moduli h) 1 i)).truncate 32).zeroExtend 64
   control : (s.getMem 0x100008).toNat = Packets.pos p
@@ -37,7 +37,7 @@ structure Descriptors (h : Height) (p : Place) (s t : MachineState) : Prop where
   root : word s (framePtr 1) 12 = Uniform2752.JoinLabel.divisor 128
   divisors : ∀ i, 1 ≤ i → i < h.count → word t (framePtr i) 12 = word s (framePtr i) 12
 
-theorem firstFixed (start : SearchStart h s t) (hdr : JoinHeaders.Installed h t)
+theorem firstFixed (start : SearchStart h s t) (hdr : Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.Installed h t)
     (atPos : OfferAt p t) : Fixed h p t := by
   obtain ⟨_,ready,eq⟩ := start.installed
   have tree := (congrArg BitVec.toNat eq).trans atPos.pos

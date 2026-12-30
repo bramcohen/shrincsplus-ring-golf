@@ -1,6 +1,7 @@
 import ReaderOwnerTransfer2752
 
 /-! Check the three owner profiles. See ReaderOwnerLayer2752.md. -/
+-- SignLogOwnerActiveLabels2752.md
 noncomputable section
 namespace Uniform2752.GiveUp.LogRows.Orders.OwnerModel.OwnerLayer
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
@@ -23,9 +24,9 @@ def layer16 (L : Inputs) : OwnerLayer 1 3 :=
   let x1 := x2.step (by decide) (by decide) 9 (by decide) 9667 12250 (by decide)
   x1
 
-theorem transfers16 (a : Access p f s L e z) :
-    Transfers a .four (layer16 L) := by
-  have t4 := transferLeaves a .four
+theorem transfers16 (a : Access p f s L e z .four) :
+    Transfers .four a (layer16 L) := by
+  have t4 := transferLeaves .four a
   have t3 := transferStep (d := 3) (k := 0) (b := 8) (old := 1183) (cap := 1250)
     t4 (by decide) (by decide) (by decide) (by decide) (by decide)
     (by unfold Schedule; decide +kernel)
@@ -47,9 +48,9 @@ def layer32 (L : Inputs) : OwnerLayer 1 4 :=
   let x1 := x2.step (by decide) (by decide) 9 (by decide) 9667 12250 (by decide)
   x1
 
-theorem transfers32 (a : Access p f s L e z) :
-    Transfers a .five (layer32 L) := by
-  have t5 := transferLeaves a .five
+theorem transfers32 (a : Access p f s L e z .five) :
+    Transfers .five a (layer32 L) := by
+  have t5 := transferLeaves .five a
   have t4 := transferStep (d := 4) (k := 0) (b := 8) (old := 162) (cap := 162)
     t5 (by decide) (by decide) (by decide) (by decide) (by decide)
     (by unfold Schedule; decide +kernel)
@@ -75,9 +76,9 @@ def layer64 (L : Inputs) : OwnerLayer 1 5 :=
   let x1 := x2.step (by decide) (by decide) 9 (by decide) 9667 12250 (by decide)
   x1
 
-theorem transfers64 (a : Access p f s L e z) :
-    Transfers a .six (layer64 L) := by
-  have t6 := transferLeaves a .six
+theorem transfers64 (a : Access p f s L e z .six) :
+    Transfers .six a (layer64 L) := by
+  have t6 := transferLeaves .six a
   have t5 := transferStep (d := 5) (k := 0) (b := 8) (old := 77) (cap := 77)
     t6 (by decide) (by decide) (by decide) (by decide) (by decide)
     (by unfold Schedule; decide +kernel)

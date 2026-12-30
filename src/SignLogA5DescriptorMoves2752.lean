@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -79,7 +79,7 @@ theorem Descriptors.matchPair (f : Descriptors h p s t) (ok : Sound A c L s t) (
   have header := f.left.headers j (by omega) hi
   have tag : (s.getMem (framePtr j+32)).toNat % 4096 = 1536 := by
     rw [header]
-    exact JoinHeaders.residue (JoinHeaders.plan h) hi
+    exact Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.residue (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.plan h) hi
   obtain ⟨u,v,walk,book,one,two,write,veto⟩ :=
     ok.matchPair oracle p l z deep hi draw room (f.limits j (by omega) (by omega))
       (f.divisors (j/2) (by omega) (by omega))

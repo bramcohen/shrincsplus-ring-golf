@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -80,7 +80,7 @@ theorem Context.childPair (ctx : Context h p s t) (ok : Sound A c L s t) (oracle
     rw [eq]
     refine joinAllowed ?_ f.left.tree
     rw [TopHash.header,l.hit.ptr,header]
-    exact JoinHeaders.residue (JoinHeaders.plan h) hi
+    exact Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.residue (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.plan h) hi
   have walk : OwnerWalk oracle p s t u v 42 := by
     refine ⟨one.stable,two.stable,⟨42,path,le_rfl⟩,42,⟨path',[request t],trace,?_⟩,le_rfl⟩
     intro query mem

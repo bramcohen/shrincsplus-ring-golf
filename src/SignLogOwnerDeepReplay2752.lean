@@ -13,7 +13,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open ShrincsGolfCandidate.S2795.Wire (query_word)
-open Alias29.U2752.SignerLog.Scan.TargetStages (Packets)
 open Alias29.U2752.PacketClassifier (classifyWords)
 open Alias29.U2752.MaskClasses (row2752)
 open Alias29.U2752.OfferClass (offerWords)
@@ -60,13 +59,13 @@ theorem deepRange {i j k : ℕ} (small : i < 2049) (lo : 2 ≤ j) (hi : j ≤ 45
   rw [BitVec.toNat_ofNat]
   omega
 
-theorem deepOutside {q : Query} (one : q.1 = 0) (tag : Packets.w0 q % 256 = 231)
-    (high : 2 ≤ Packets.w1 q / 2^26 % 64) : row2752 q = none := by
-  have kind : classifyWords (Packets.w0 q) (Packets.w1 q) = .other := by
+theorem deepOutside {q : Query} (one : q.1 = 0) (tag : Alias29.U2752.SignerLog.Scan.TargetStages.Packets.w0 q % 256 = 231)
+    (high : 2 ≤ Alias29.U2752.SignerLog.Scan.TargetStages.Packets.w1 q / 2^26 % 64) : row2752 q = none := by
+  have kind : classifyWords (Alias29.U2752.SignerLog.Scan.TargetStages.Packets.w0 q) (Alias29.U2752.SignerLog.Scan.TargetStages.Packets.w1 q) = .other := by
     unfold classifyWords
     dsimp only
     rw [if_pos tag,if_neg (by omega),if_neg (by omega),if_neg (by omega)]
-  apply Packets.row_none one (by omega)
+  apply Alias29.U2752.SignerLog.Scan.TargetStages.Packets.row_none one (by omega)
   · rw [kind]; rfl
   · simp [offerWords,tag]
   · rw [kind]; rfl
@@ -81,11 +80,11 @@ theorem OutsideEq.answer {p : Place} (eq : OutsideEq h g) (port : Port s)
   rw [hashInput_eq_mkQuery s 4096 1 le_rfl words port.input port.len
     (by decide) (by decide) (fun _ _ => rfl)]
   apply deepOutside rfl
-  · rw [Packets.w0,query_word 1 le_rfl words (by decide)]
+  · rw [Alias29.U2752.SignerLog.Scan.TargetStages.Packets.w0,query_word 1 le_rfl words (by decide)]
     change (s.getMem 4096).toNat % 256 = 231
-    rw [show (s.getMem 4096).toNat = 256 * Packets.pos p + 231 from hdr]
+    rw [show (s.getMem 4096).toNat = 256 * Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p + 231 from hdr]
     omega
-  · rw [Packets.w1,query_word 1 le_rfl words (by decide)]
+  · rw [Alias29.U2752.SignerLog.Scan.TargetStages.Packets.w1,query_word 1 le_rfl words (by decide)]
     exact deep
 
 #print axioms FixedStamp.trans

@@ -12,7 +12,6 @@ open PathWire (profile observed)
 open Reveal.Opening (Row record)
 open Signer.MenuChain (load)
 open Signer.OwnerTip (w)
-open Verifier (RingWalk Forward Unpack)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
@@ -43,7 +42,7 @@ theorem childrenAt {b : ℕ} (ptr : selectedPtr x s = w b)
   <;> rfl
 
 theorem sideAt (s : MachineState) (r : Row) (A : Uniform2752.Digest.Accepted) (j : ℕ)
-    (e : (s.getByte r.slot).toNat = Forward.direction (Forward.route A) j) :
+    (e : (s.getByte r.slot).toNat = Alias29.U2752.Verifier.Forward.direction (Alias29.U2752.Verifier.Forward.route A) j) :
     r.side s = pickSide A j := by
   unfold Row.side pickSide
   rw [← e]
@@ -64,19 +63,19 @@ theorem nonceLow (u v : Word) (b : BitVec 32) (n : Fin 5)
 variable (r : Retained x d t z s i)
 
 theorem halfMark :
-    (RingWalk.fields r.a r.wire).mark 0 =
+    (Alias29.U2752.Verifier.RingWalk.fields r.a r.wire).mark 0 =
       nodeOf (load s (halvesAt x s (!Row.half.side s)+24)) := by
-  change Unpack.node (r.wire.marks 0).val = _
+  change Alias29.U2752.Verifier.Unpack.node (r.wire.marks 0).val = _
   rw [r.markField]
   unfold Retained.fieldAt
   rw [r.idx]
   exact markLoad s _
 
 theorem quarterMark :
-    (RingWalk.fields r.a r.wire).mark 1 =
+    (Alias29.U2752.Verifier.RingWalk.fields r.a r.wire).mark 1 =
       nodeOf (load s (Row.quarter.child s (halvesAt x s (Row.half.side s))
         (!Row.quarter.side s)+24)) := by
-  change Unpack.node (r.wire.marks 1).val = _
+  change Alias29.U2752.Verifier.Unpack.node (r.wire.marks 1).val = _
   rw [r.markField]
   unfold Retained.fieldAt
   rw [r.idx]

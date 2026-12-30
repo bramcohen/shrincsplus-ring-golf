@@ -1,6 +1,7 @@
 import ReaderOwnerClear2752
 
 /-! Select one normalized machine start per place and carry. See ReaderOwnerClear2752.md. -/
+-- SignLogOwnerActiveLabels2752.md
 noncomputable section
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Isolated
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
@@ -23,7 +24,6 @@ open Uniform2752.GiveUp.LogRows.Orders.OwnerModel.OwnerLayer
 open Alias29.Shortage (Ans)
 open Alias29.U2752.LogCap.OwnerPass (Prepared)
 open Alias29.U2752.InstalledRows (response)
-open Stores.Owner.LogRows (Installed DebitReadback)
 open scoped Classical
 
 variable {Q : Type} {input : ShrincsGolf.Input legacy2752.sizes .sign}
@@ -57,18 +57,18 @@ theorem Starts.ready (S : Starts input) (c : Fin (newCT 0)) (read : ReadsAtoms p
       (S.start p c) := by
   have init := (S.boot.primed 0 c.val (S.pick p)).1
   obtain ⟨t,n,seek,inst,ring,empty,high,loads,pre,bound⟩ := (S.cut p c).seek init f
-  have table := Installed.normTable S.boot.table 0 (S.digest p) p c.val
-  have fields := Installed.normFields S.base 0 c.val (S.pick p)
-  have access : Access p f t zeroInputs e z :=
-    ⟨read,(Installed.normControl table fields seek).2.pos,loads,⟨input,high⟩⟩
+  have table := Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.normTable S.boot.table 0 (S.digest p) p c.val
+  have fields := Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.normFields S.base 0 c.val (S.pick p)
+  have access : Access p f t zeroInputs e z (height p) :=
+    ⟨read,(Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.normControl table fields seek).2.pos,(fun o _ => loads o),⟨input,high⟩⟩
   obtain ⟨A,eq,yes,no⟩ := access.root good ok
   have carry : (t.getMem 0x18f0).toNat = c.val := by
     rw [seek.ready.saved 0x18f0 (by decide) (by decide) (by decide)]
-    exact Installed.installedTarget S.base 0 (S.digest p) p c.val (c.isLt.trans (by decide))
+    exact Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.installedTarget S.base 0 (S.digest p) p c.val (c.isLt.trans (by decide))
   rw [← eq]
-  exact Installed.normPrepared (veto := c) table fields seek inst A.rowModel A.root yes
-    A.left A.right (choicesOfEmpty empty) carry (Installed.primedContext init seek (ring _))
-    (DebitReadback.credit inst).ge no pre (Installed.normReserve _ (by omega))
+  exact Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.normPrepared (veto := c) table fields seek inst A.rowModel A.root yes
+    A.left A.right (choicesOfEmpty empty) carry (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.primedContext init seek (ring _))
+    (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.DebitReadback.credit inst).ge no pre (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.normReserve _ (by omega))
 
 #print axioms starts
 #print axioms Starts.ready

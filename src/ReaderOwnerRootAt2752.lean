@@ -6,7 +6,6 @@ namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
 open Stores.Owner (Height)
-open Signer (OwnerMenu OwnerTip)
 open Signer.MenuChain (load)
 open Uniform2752.Digest (Place)
 set_option autoImplicit false
@@ -19,8 +18,8 @@ variable {h : Height} {L M : Finset (Slot h)} {s t u v w z : MachineState}
 structure RootQuery (L : Finset (Slot h)) (s z u : MachineState) (f b n : ℕ) : Prop where
   pos : z.getMem 4320 = s.getMem 4320
   live : ∀ i : Fin 2, ∃ o : Fin h.count, ∃ k : Fin 25,
-    o.val = (OwnerMenu.args s f b n).owner.toNat ∧ halfSlot o i k ∈ L ∧
-    Stores.Cached.ptr (OwnerMenu.args s f b n) s i.val = addrOf (halfSlot o i k) ∧
+    o.val = (Alias29.U2752.Signer.OwnerMenu.args s f b n).owner.toNat ∧ halfSlot o i k ∈ L ∧
+    Stores.Cached.ptr (Alias29.U2752.Signer.OwnerMenu.args s f b n) s i.val = addrOf (halfSlot o i k) ∧
     load z (addrOf (halfSlot o i k)) = load u (addrOf (halfSlot o i k))
 
 theorem RootQuery.move (e : RootQuery L s z u f b n) (sub : L ⊆ M)
@@ -32,8 +31,8 @@ theorem RootQuery.move (e : RootQuery L s z u f b n) (sub : L ⊆ M)
 
 structure RootAt (q : Hash) (L : Finset (Slot h)) (s w u : MachineState)
     (tip : Word) (f b n : ℕ) : Prop where
-  history : ∃ z v, OwnerMenu.Back q s z v tip f b n ∧ OwnerTip.Done v w tip f b n ∧
-    OwnerMenu.Result q s z w tip f b n ∧ RootQuery L s z u f b n
+  history : ∃ z v, Alias29.U2752.Signer.OwnerMenu.Back q s z v tip f b n ∧ Alias29.U2752.Signer.OwnerTip.Done v w tip f b n ∧
+    Alias29.U2752.Signer.OwnerMenu.Result q s z w tip f b n ∧ RootQuery L s z u f b n
 
 theorem RootAt.move (e : RootAt q L s w u tip f b n) (sub : L ⊆ M)
     (keep : ∀ x ∈ L, Unchanged u v x) : RootAt q M s w v tip f b n := by

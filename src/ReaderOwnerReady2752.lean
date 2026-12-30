@@ -5,6 +5,7 @@ import SignLogCapChildNormOwner2752
 
 /-! The common physical seek and model readback. See R3oOwner2752 §§2–3
 and ReaderOwnerLayer2752.md. -/
+-- SignLogOwnerActiveLabels2752.md
 noncomputable section
 namespace Uniform2752.GiveUp.LogRows.Orders.OwnerModel.OwnerLayer
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
@@ -14,7 +15,6 @@ open Alias29.Shortage (Ans)
 open Alias29.U2752 (legacy2752)
 open Alias29.Contest.SaltWire (Salt)
 open Alias29.U2752.Signer.Scan.Attached.Route (height)
-open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (Installed)
 open Alias29.U2752.Signer.OwnerMenu (Choices)
 open Alias29.U2752.SignerLog.Scan.TargetStages (ownerStart SearchStart)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
@@ -50,14 +50,14 @@ theorem readyOfLoads (boot : FixedBoot input v) (pick : Uniform2752.Digest.pick 
       (ownerStart v sa a p c.val) := by
   obtain ⟨init,_,_⟩ := boot.primed sa c.val pick
   obtain ⟨u,n,seek,inst,ring,empty,high,pre,cost⟩ := boot.seek f sa c.val pick
-  have fields := (Installed.normControl (Installed.normTable boot.table sa a p c.val)
-    (Installed.normFields v sa c.val pick) seek).2
-  have access : Access p f u L e z :=
-    ⟨read,fields.pos,load u n seek pre cost,⟨input,high⟩⟩
+  have fields := (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.normControl (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.normTable boot.table sa a p c.val)
+    (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.normFields v sa c.val pick) seek).2
+  have access : Access p f u L e z (height p) :=
+    ⟨read,fields.pos,(fun o _ => load u n seek pre cost o),⟨input,high⟩⟩
   obtain ⟨A,eq,yes,no⟩ := access.root good ok
   rw [← eq]
-  exact Installed.normalizedPrepared (veto := c) boot.table pick init seek inst A yes no
-    (choicesOfEmpty empty) (ring _) pre (Installed.normReserve _ cost)
+  exact Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.normalizedPrepared (veto := c) boot.table pick init seek inst A yes no
+    (choicesOfEmpty empty) (ring _) pre (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.normReserve _ cost)
 
 #print axioms choicesOfEmpty
 #print axioms readyOfLoads

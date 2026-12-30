@@ -8,9 +8,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Stores.Owner (Height)
-open Stores (Cached Menu)
-open Cached (Args Valid ptr Side WalkRegs)
-open Signer (MenuMiss)
+open Alias29.U2752.Signer.Scan.Stores.Cached (Args Valid ptr Side WalkRegs)
 open Uniform2752.Digest (Place)
 open Issue (ownerStop)
 open Cache (Slot Paired Hot addrOf halfSlot halfAddr credit)
@@ -23,18 +21,18 @@ variable {h : Height} {L : Finset (Slot h)} {s t u v : MachineState} {g : Args} 
 
 section Frame
 variable {j : ℕ}
-private theorem asWord (x : Word) : x = MenuMiss.w x.toNat := by
-  rw [MenuMiss.w,BitVec.ofNat_toNat,BitVec.setWidth_eq]
+private theorem asWord (x : Word) : x = Alias29.U2752.Signer.MenuMiss.w x.toNat := by
+  rw [Alias29.U2752.Signer.MenuMiss.w,BitVec.ofNat_toNat,BitVec.setWidth_eq]
 
-private theorem ownerBase (g : Args) : g.base = MenuMiss.w (MenuMiss.menu g.owner.toNat) := by
+private theorem ownerBase (g : Args) : g.base = Alias29.U2752.Signer.MenuMiss.w (Alias29.U2752.Signer.MenuMiss.menu g.owner.toNat) := by
   have e := asWord g.owner
-  change (g.owner <<< (13:Nat)) + MenuMiss.w 0x80000 = _
-  conv_lhs => rw [e,MenuMiss.shl,MenuMiss.add]
-  rw [MenuMiss.menu,show g.owner.toNat*2^13+0x80000 = 0x80000+8192*g.owner.toNat by omega]
+  change (g.owner <<< (13:Nat)) + Alias29.U2752.Signer.MenuMiss.w 0x80000 = _
+  conv_lhs => rw [e,Alias29.U2752.Signer.MenuMiss.shl,Alias29.U2752.Signer.MenuMiss.add]
+  rw [Alias29.U2752.Signer.MenuMiss.menu,show g.owner.toNat*2^13+0x80000 = 0x80000+8192*g.owner.toNat by omega]
 
-private theorem returned {k : Nat} (c : Cached.Side g j s)
-    (out : MenuMiss.Filled g.owner.toNat j k s t) :
-    Cached.Side g j t ∧ Cached.WalkRegs s t :=
+private theorem returned {k : Nat} (c : Alias29.U2752.Signer.Scan.Stores.Cached.Side g j s)
+    (out : Alias29.U2752.Signer.MenuMiss.Filled g.owner.toNat j k s t) :
+    Alias29.U2752.Signer.Scan.Stores.Cached.Side g j t ∧ Alias29.U2752.Signer.Scan.Stores.Cached.WalkRegs s t :=
   ⟨⟨⟨⟨(out.regs _ (by decide)).trans c.state,(out.regs _ (by decide)).trans c.mode,
     (out.regs _ (by decide)).trans c.src,(out.regs _ (by decide)).trans c.len,
     (out.regs _ (by decide)).trans c.dst⟩,(out.regs _ (by decide)).trans c.radix,
@@ -46,17 +44,17 @@ end Frame
 
 private theorem input (a : Probe.Tested g i.val s u) (valid : Valid g)
     (owner : g.owner.toNat = o.val) (key : (s.getByte (g.table i.val)).toNat = k.val) :
-    MenuMiss.Input o.val i.val k.val u ∧ u.getReg .x8 = MenuMiss.w k.val := by
+    Alias29.U2752.Signer.MenuMiss.Input o.val i.val k.val u ∧ u.getReg .x8 = Alias29.U2752.Signer.MenuMiss.w k.val := by
   have c := a.side
   have loc := location (i := i) (k := k) valid owner key
   rw [halfAddr] at loc
-  have own : u.getReg .x9 = MenuMiss.w o.val := by rw [c.owner,← owner]; exact asWord _
-  have base : u.getReg .x19 = MenuMiss.w (MenuMiss.menu o.val) := by rw [c.base,ownerBase,owner]
+  have own : u.getReg .x9 = Alias29.U2752.Signer.MenuMiss.w o.val := by rw [c.owner,← owner]; exact asWord _
+  have base : u.getReg .x19 = Alias29.U2752.Signer.MenuMiss.w (Alias29.U2752.Signer.MenuMiss.menu o.val) := by rw [c.base,ownerBase,owner]
   exact ⟨⟨by rw [← owner]; exact valid.owner,i.isLt,k.isLt,c.state,c.radix,c.mode,own,
-    c.src,c.len,c.dst,base,c.side,a.half.trans loc⟩,a.index.trans ((MenuMiss.byte _).trans (congrArg MenuMiss.w key))⟩
+    c.src,c.len,c.dst,base,c.side,a.half.trans loc⟩,a.index.trans ((Alias29.U2752.Signer.MenuMiss.byte _).trans (congrArg Alias29.U2752.Signer.MenuMiss.w key))⟩
 
 private theorem arrive (side : Side g i.val s) (owner : g.owner.toNat = o.val)
-    (f : MenuMiss.Filled o.val i.val k.val s t) : Arrived g i.val s t := by
+    (f : Alias29.U2752.Signer.MenuMiss.Filled o.val i.val k.val s t) : Arrived g i.val s t := by
   rw [← owner] at f
   have out := returned side f
   exact ⟨f.pc,out.1,f.precise,out.2⟩
@@ -74,7 +72,7 @@ private theorem branch (a : Probe.Tested g i.val s u)
 theorem routeBorn (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
     (data : MenuData h s t) (cache : Paired L s t)
     (a : Probe.Tested g i.val s u) (b : Probe.Tested g i.val t v)
-    (key : (s.getByte (g.table i.val)).toNat = k.val) (size : Menu.Bounds g s)
+    (key : (s.getByte (g.table i.val)).toNat = k.val) (size : Alias29.U2752.Signer.Scan.Stores.Menu.Bounds g s)
     (la : OfferAt p s) (lb : OfferAt p t) :
     ∃ l r len M, good q ownerStop (.leaf p) u l len ∧ good q ownerStop (.leaf p) v r len ∧
       Paired M l r ∧ Cache.Growth q p L M s l ∧ L ⊆ M ∧ halfSlot o i k ∈ M ∧ len + credit M ≤ 72 + credit L ∧

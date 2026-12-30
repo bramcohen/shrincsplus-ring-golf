@@ -19,7 +19,6 @@ set_option maxHeartbeats 2400000
 variable {h : Height} {s t u v : MachineState} {A c d : ℕ → ℕ} {j i k m n b e : ℕ}
   {L M : Finset (Slot h)} {x : Word}
 
-open Signer (OwnerMenu OwnerTip)
 open Stores.Owner.Heap (Active menu_update width)
 open Uniform2752.Digest (Place)
 variable {q : Hash} {p : Place} {z : MachineState}
@@ -35,8 +34,8 @@ theorem Layout.ordered (a : Layout h A c s) (space : Spacing h s)
 
 theorem Layout.apart (a : Layout h A c s) (space : Spacing h s) (lo : 1 ≤ j) (hi : j < 2*h.count)
     (room : endAt s j < limitAt s j)
-    (entry : OwnerMenu.Entry s h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j))
-    (out : OwnerMenu.Result q s z u h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j)) :
+    (entry : Alias29.U2752.Signer.OwnerMenu.Entry s h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j))
+    (out : Alias29.U2752.Signer.OwnerMenu.Result q s z u h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j)) :
     Apart A c h s u j := by
   intro k low high ne i lt r hr
   obtain ⟨_,min,lim,max⟩ := a.span low high lt
@@ -58,7 +57,7 @@ theorem Layout.apart (a : Layout h A c s) (space : Spacing h s) (lo : 1 ≤ j) (
     omega
   refine out.frame _ (entry.outside _ (by omega)) (by omega) (by omega) ?_
   intro x found
-  obtain ⟨a₀,a₁,_⟩ := OwnerTip.search_found found
+  obtain ⟨a₀,a₁,_⟩ := Alias29.U2752.Signer.OwnerTip.search_found found
   omega
 
 theorem ofTip (leaf : h.count ≤ j) (row : Append.Row L s t b) : Cell A c L s t j b := by
@@ -77,8 +76,8 @@ structure AtTip (h : Height) (c : ℕ → ℕ) (s : MachineState) (j : ℕ) : Pr
 
 theorem AtTip.entry (a : AtTip h c s j) (l : Layout h A c s)
     (leaf : h.count ≤ j) (hi : j < 2*h.count) :
-    OwnerMenu.Entry s h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j) ∧
-      OwnerTip.read s (Stores.Owner.Heap.baseAt j+40) = j-h.count := by
+    Alias29.U2752.Signer.OwnerMenu.Entry s h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j) ∧
+      Alias29.U2752.Signer.OwnerTip.read s (Stores.Owner.Heap.baseAt j+40) = j-h.count := by
   rw [← l.start j (by omega) hi]
   exact a.active.entry leaf hi a.pc a.ptr a.room a.params
 
@@ -105,12 +104,12 @@ theorem Book.tipRun (a : Book A c L s t) (q : Hash) (data : MenuData h s t)
   obtain ⟨l,number⟩ := left.entry a.left leaf hi
   obtain ⟨r,number'⟩ := right.entry a.right leaf hi
   let o : Fin h.count := ⟨j-h.count,by omega⟩
-  have same : OwnerMenu.args t (Stores.Owner.Heap.baseAt j) (A j) (c j) =
-      OwnerMenu.args s (Stores.Owner.Heap.baseAt j) (A j) (c j) := by
-    rw [OwnerMenu.args,OwnerMenu.args,number,number']
-  have own : (OwnerMenu.args s (Stores.Owner.Heap.baseAt j) (A j) (c j)).owner.toNat = o.val := by
+  have same : Alias29.U2752.Signer.OwnerMenu.args t (Stores.Owner.Heap.baseAt j) (A j) (c j) =
+      Alias29.U2752.Signer.OwnerMenu.args s (Stores.Owner.Heap.baseAt j) (A j) (c j) := by
+    rw [Alias29.U2752.Signer.OwnerMenu.args,Alias29.U2752.Signer.OwnerMenu.args,number,number']
+  have own : (Alias29.U2752.Signer.OwnerMenu.args s (Stores.Owner.Heap.baseAt j) (A j) (c j)).owner.toNat = o.val := by
     have := width h
-    unfold OwnerMenu.args
+    unfold Alias29.U2752.Signer.OwnerMenu.args
     rw [number]
     exact small (by omega)
   obtain ⟨u,v,len,M,one,two,out,sub,price⟩ := Append.runBorn (o := o) q data a.cache la lb l r

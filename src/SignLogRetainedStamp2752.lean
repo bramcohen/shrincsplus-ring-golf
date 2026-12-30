@@ -20,10 +20,9 @@ variable {h : Height} {s t u : MachineState} {A c d f : ℕ → ℕ}
   {j i k b : ℕ} {B : (ℕ → ℕ) → MachineState → ℕ → ℕ → Prop}
 open Uniform2752.Digest (Place)
 open Stores.Owner.Heap (Drawn baseAt)
-open Signer (OwnerMenu OwnerTip)
 open OwnerMatched (request)
 variable {p : Place} {oracle : Hash} {v a z : MachineState} {m n r : ℕ}
-open Stores.Owner.LogRows (JoinHeaders rows)
+open Stores.Owner.LogRows (rows)
 open HT3.Matched (Table Record)
 variable {ptr : Word}
 

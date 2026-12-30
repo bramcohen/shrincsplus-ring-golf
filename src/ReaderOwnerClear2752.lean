@@ -19,7 +19,6 @@ set_option maxHeartbeats 2400000
 open Stores.RingMeta (SameInputs digitAt)
 open Issue (Prefix ownerStop)
 open Uniform2752.GiveUp.LogRows.Orders.OwnerModel (Inputs LoadsAt Represents)
-open Alias29.U2752.Signer (MenuMiss MenuChain)
 
 def zeroInputs : Inputs := fun _ => (0,0)
 
@@ -71,21 +70,21 @@ theorem FixedBoot.clear (boot : FixedBoot input v) (sa : Salt) (target : ℕ)
 
 theorem wipedTriple (kept : KeptCopy (wipe x) t) (q : Word)
     (lo : 0x44000 ≤ q.toNat) (hi : q.toNat + 16 < 0x48000) :
-    Represents (MenuChain.load t q) 0 := by
+    Represents (Alias29.U2752.Signer.MenuChain.load t q) 0 := by
   have zero (r : Word) (a : 0x44000 ≤ r.toNat) (b : r.toNat < 0x48000) :
       t.getMem r = 0 := (kept.labels r a b).trans (wipeZero x r a b)
   have mid : (q+8).toNat = q.toNat+8 := by
     rw [BitVec.toNat_add,show (8 : Word).toNat = 8 from rfl,Nat.mod_eq_of_lt (by omega)]
   have last : (q+16).toNat = q.toNat+16 := by
     rw [BitVec.toNat_add,show (16 : Word).toNat = 16 from rfl,Nat.mod_eq_of_lt (by omega)]
-  simp only [Represents,MenuChain.load,zero q lo (by omega),zero (q+8) (by omega) (by omega),
+  simp only [Represents,Alias29.U2752.Signer.MenuChain.load,zero q lo (by omega),zero (q+8) (by omega) (by omega),
     zero (q+16) (by omega) (by omega)] <;> rfl
 
 theorem wipedLoads (kept : KeptCopy (wipe x) t) : LoadsAt t zeroInputs := by
   intro o b e hb he j hj
-  have bounds : (MenuMiss.row o.val b e).toNat = 0x44000 + 64*j.val := by
-    rw [MenuMiss.row,MenuMiss.w,BitVec.toNat_ofNat,← hj,Nat.mod_eq_of_lt (by omega)]
-  have second : (MenuMiss.row o.val b e + 32).toNat = 0x44000 + 64*j.val + 32 := by
+  have bounds : (Alias29.U2752.Signer.MenuMiss.row o.val b e).toNat = 0x44000 + 64*j.val := by
+    rw [Alias29.U2752.Signer.MenuMiss.row,Alias29.U2752.Signer.MenuMiss.w,BitVec.toNat_ofNat,← hj,Nat.mod_eq_of_lt (by omega)]
+  have second : (Alias29.U2752.Signer.MenuMiss.row o.val b e + 32).toNat = 0x44000 + 64*j.val + 32 := by
     rw [BitVec.toNat_add,bounds,show (32 : Word).toNat = 32 from rfl,Nat.mod_eq_of_lt (by omega)]
   exact ⟨wipedTriple kept _ (by omega) (by omega),wipedTriple kept _ (by omega) (by omega)⟩
 

@@ -2,13 +2,14 @@ import ReaderOwnerRows2752
 
 /-! Transfer a successful whole layer under any global tip witness.
 See ReaderOwnerLayer2752.md. -/
+-- SignLogOwnerActiveLabels2752.md
 noncomputable section
 namespace Uniform2752.GiveUp.LogRows.Orders.OwnerModel.OwnerLayer
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan.Stores.Owner (Height)
-open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (Installed childLayout rowTag)
+open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (childLayout rowTag)
 open Alias29.Shortage (Ans)
 open Uniform2752.Digest (Place)
 open scoped Classical
@@ -35,13 +36,13 @@ theorem coversJoin (left : Covers h L e z k (2*j)) (right : Covers h L e z k (2*
     convert hi using 1
     ring
 
-def Transfers (a : Access p f s L e z) (h : Height) (X : OwnerLayer d k) : Prop :=
+def Transfers (h : Height) (a : Access p f s L e z h) (X : OwnerLayer d k) : Prop :=
   ∀ j (hj : j < 2^d) (xs : List Label), X.evaluate j hj e z = some xs →
-    Covers h L e z k j ∧ ∀ tips : Installed.TipUnique h f s,
+    Covers h L e z k j ∧ ∀ tips : Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.TipUnique h f s,
       ((a.data tips).rows (2^d+j)).evalPhys f = some xs
 
-theorem transferLeaves (a : Access p f s L e z) (h : Height) :
-    Transfers a h (leaves L (ownerWidth h) h.value.toNat (by cases h <;> decide)) := by
+theorem transferLeaves (h : Height) (a : Access p f s L e z h) :
+    Transfers h a (leaves L (ownerWidth h) h.value.toNat (by cases h <;> decide)) := by
   intro j hj xs ok
   have bound : h.count ≤ 64 := by cases h <;> decide
   change j < h.count at hj
@@ -60,11 +61,11 @@ def Schedule (h : Height) (d b old cap : ℕ) : Prop :=
   ∀ j : Fin (2^d), let i := 2^d+j.val;
     2 ≤ i ∧ i < h.count ∧ rowTag h i = 2^b ∧ oldAt h i = old ∧ (childLayout h).cap i = cap
 
-theorem transferStep {a : Access p f s L e z} {X : OwnerLayer (d+1) k}
-    (prev : Transfers a h X) (height : d+(k+1) = h.value.toNat)
+theorem transferStep {a : Access p f s L e z h} {X : OwnerLayer (d+1) k}
+    (prev : Transfers h a X) (height : d+(k+1) = h.value.toNat)
     (dk : d ≤ 5) (kk : k < 5) {b old cap : ℕ} (bits : b ≤ 120) (le : old ≤ cap)
     (schedule : Schedule h d b old cap) :
-    Transfers a h (X.step dk kk b bits old cap le) := by
+    Transfers h a (X.step dk kk b bits old cap le) := by
   intro j hj xs ok
   have bound : (2:ℕ)^d ≤ 32 := Nat.pow_le_pow_right (by decide) dk
   have lt : j < 32 := hj.trans_le bound

@@ -42,7 +42,6 @@ open Verifier.Reference.Selected (PlainRun Filled)
 variable {ys : PairWrite.Ends} {j k : ℕ} {Y : Fin 4 → PairWrite.Ends}
 open Attached.Route.LowerCall (parent Safe Preserved)
 open Stores.UpperOffer.Callback (drawn_iff)
-open Verifier (LayerFields Plain PairsEnd Absorb)
 open LowerLeaf (markAddr slot)
 variable {v : Draw.Entry (wireIndex l).val}
 

@@ -14,7 +14,7 @@ set_option maxHeartbeats 2400000
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.U2752.SignerLog.Scan.TargetStages (Metadata metadata_run RingFields Packets)
+open Alias29.U2752.SignerLog.Scan.TargetStages (Metadata metadata_run RingFields)
 open Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow (Charge)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Quiet drySteps)
 open Alias29.U2752.SignerLog.Scan (Seeded)
@@ -57,7 +57,7 @@ theorem fixedCharge {p : Place} (lo : 4 ≤ d) (hi : d ≤ 6) (pre : Metadata h 
   rw [Row2.LogCharge.same_end first last]
   exact cost
 
-theorem fixedClear (h : Hash) {p : Place} (pos : (s.getMem 4320).toNat = Packets.pos p)
+theorem fixedClear (h : Hash) {p : Place} (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p)
     (l : Entry d s) (lo : 4 ≤ d) (hi : d ≤ 6) (legal : Legal d s)
     (digit : (s.getByte (digitAt 45)).toNat ≤ 13) :
     ∃ u, AtClear d s u ∧ ExtraFrame s u ∧ (∀ k, RingFields k u) ∧ CopiedLog h d s u ∧

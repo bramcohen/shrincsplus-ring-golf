@@ -20,10 +20,9 @@ variable {h : Height} {s t u : MachineState} {A c d f : ℕ → ℕ}
   {j i k b : ℕ} {B : (ℕ → ℕ) → MachineState → ℕ → ℕ → Prop}
 open Uniform2752.Digest (Place)
 open Stores.Owner.Heap (Drawn baseAt)
-open Signer (OwnerMenu OwnerTip)
 open OwnerMatched (request)
 variable {p : Place} {oracle : Hash} {v a z : MachineState} {m n r : ℕ}
-open Stores.Owner.LogRows (JoinHeaders rows)
+open Stores.Owner.LogRows (rows)
 open HT3.Matched (Table Record)
 variable {ptr : Word}
 
@@ -34,7 +33,7 @@ theorem ownerMask (v : BitVec 256) :
   omega
 
 open Stores.Cached (Half)
-open OwnerMenu (args reply)
+open Alias29.U2752.Signer.OwnerMenu (args reply)
 
 theorem HalfRound {x : Word} (h : Half x) : (x.truncate 32).zeroExtend 64 = x := by
   have := h.hi
@@ -44,10 +43,10 @@ theorem HalfRound {x : Word} (h : Half x) : (x.truncate 32).zeroExtend 64 = x :=
 
 def TipRead (oracle : Hash) (p : Place) (h : Height) (L : Finset (Cache.Slot h))
     (t : MachineState) (j : ℕ) (x : Word) : Prop :=
-  ∃ s z v u a i, OwnerMenu.Entry s h.tip (baseAt j) a i ∧
+  ∃ s z v u a i, Alias29.U2752.Signer.OwnerMenu.Entry s h.tip (baseAt j) a i ∧
     read s (baseAt j+40) = j-h.count ∧ OfferAt p s ∧
-    OwnerMenu.Back oracle s z v h.tip (baseAt j) a i ∧
-    OwnerTip.Done v u h.tip (baseAt j) a i ∧ OwnerMenu.Result oracle s z u h.tip (baseAt j) a i ∧
+    Alias29.U2752.Signer.OwnerMenu.Back oracle s z v h.tip (baseAt j) a i ∧
+    Alias29.U2752.Signer.OwnerTip.Done v u h.tip (baseAt j) a i ∧ Alias29.U2752.Signer.OwnerMenu.Result oracle s z u h.tip (baseAt j) a i ∧
     Lower.children t x = (Stores.Cached.ptr (args s (baseAt j) a i) s 0,
       Stores.Cached.ptr (args s (baseAt j) a i) s 1) ∧
     packCell t x = PathMerge.parent (reply oracle s z (baseAt j) a i) ∧
