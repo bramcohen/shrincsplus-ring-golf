@@ -322,3 +322,7 @@ preserves the underlying leaf keys and prices. This is the count
 field in GridBounds with Us determined by the exterior. For those
 same tags exchanged_rep gives rep and the two implications about
 live keys follow from Leaves.hu and Leaves.full.
+
+ReaderMeasureCount2752.discarded and prepared use the same tags.
+The selected free assignment and auxiliary choices are integrated
+in the leaf mass, without conditioning on usability.
