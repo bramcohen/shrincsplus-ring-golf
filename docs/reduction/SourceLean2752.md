@@ -1081,3 +1081,5 @@ factored tariff cannot take its fallback on a surviving term
 in this case. No claim about s+b>q is necessary.
 
 [SourceLaneIndices2752](../../src/SourceLaneIndices2752.lean) proves the factored domain and simplified recent-count index for every supported summand. Standalone check passed.
+
+[SourceLaneTriangle2752](../../src/SourceLaneTriangle2752.lean) converts the packed lane price to the supported cold and hot triangles for an arbitrary tariff, using the existing LightLaneSupport and LightLaneTranspose results.
