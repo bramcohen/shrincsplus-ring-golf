@@ -49,19 +49,20 @@ def specOk (e j : ℕ) (b : Bool) : Bool :=
 
 theorem spec_of {e j : ℕ} {b : Bool} (h : specOk e j b = true) : TransportSpec e j b := by
   unfold specOk at h
-  simp only [Bool.and_eq_true, List.all_eq_true, List.mem_range, List.mem_finRange,
-    List.mem_cons, List.not_mem_nil, decide_eq_true_eq, forall_const, true_implies] at h
+  rw [Bool.and_eq_true, Bool.and_eq_true] at h
   obtain ⟨⟨ho, ha⟩, hg⟩ := h
+  rw [List.all_eq_true] at ho ha hg
   refine ⟨fun s lo hi => ?_, fun s lo hi i => ?_, fun up => ?_⟩
-  · have := ho (s-6) (by omega)
+  · have := of_decide_eq_true (ho (s-6) (List.mem_range.mpr (by omega)))
     rw [show s - 6 + 6 = s by omega] at this
     exact (wireBill_le ..).trans this
-  · have := ha (s-6) (by omega) i
+  · have h1 := ha (s-6) (List.mem_range.mpr (by omega))
+    rw [List.all_eq_true] at h1
+    have := of_decide_eq_true (h1 i (List.mem_finRange i))
     rw [show s - 6 + 6 = s by omega] at this
     exact (wireBill_le ..).trans this
-  · have := hg up (by cases up <;> simp)
+  · have := of_decide_eq_true (hg up (by cases up <;> simp))
     exact (wireBill_le ..).trans this
-
 
 /-- Every supported `(j, b)` with `j` in `js`, for one endpoint. -/
 def triplesOk (e : ℕ) (js : List ℕ) : Bool :=
@@ -75,7 +76,7 @@ theorem spec_of_triples {e : ℕ} {js : List ℕ} (h : triplesOk e js = true) {j
   simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true] at h1
   have hb' : (b && decide (j < 4)) = false := by
     unfold FirstCover.supported at hb
-    cases b <;> simp_all; omega
+    cases b <;> simp_all <;> omega
   apply spec_of
   cases b
   · simpa [hb'] using h1.1
