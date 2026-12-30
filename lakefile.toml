@@ -9833,6 +9833,7 @@ globs = [
   "Uniform2752NonceFlat",
   "Uniform2752NonceGate",
   "Uniform2752NonceGrid",
+  "Uniform2752NonceHalfCase",
   "Uniform2752NonceInputs",
   "Uniform2752NonceInstalled",
   "Uniform2752NonceIsolated",
