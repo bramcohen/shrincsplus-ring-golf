@@ -27,6 +27,7 @@ theorem Bank.enter (a : Bank s head live ps ends) (pc : s.pc = 0x3c54)
     ∃ t n, Steps SignerLog.image s n n t ∧ n ≤ 2567 ∧ Outcome (loaded s) t (ends k) (ps k) 256 ∧
       ((t.pc = (s.getReg .x1 + 624) &&& ~~~1#64 ∧ t.mem = s.mem) ∨
        (t.pc = (s.getReg .x1 + 44) &&& ~~~1#64 ∧
+        t.mem = (s.setWord32 (ends k) ((s.getReg .x8).truncate 32)).mem ∧
         Bank t head next (fun i => if i = k then ps k ++ [s.getReg .x8] else ps i)
           (fun i => if i = k then s.getReg .x8 + 28 else ends i))) := by
   have chain := a.chain k
@@ -37,7 +38,7 @@ theorem Bank.enter (a : Bank s head live ps ends) (pc : s.pc = 0x3c54)
   refine ⟨t,n,run,cost,out,?_⟩
   by_cases ok : Accept (loaded s) (ps k) 256
   · have space := a.space apart unused
-    exact Or.inr ⟨(out.saved ok).1,
+    exact Or.inr ⟨(out.saved ok).1,(out.saved ok).2,
       b.insert out ok ⟨node,fits,space k,zero⟩ space old new⟩
   exact Or.inl (out.miss ok)
 

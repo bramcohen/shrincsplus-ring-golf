@@ -138,3 +138,36 @@ through every Again. This requires no assumption on a decision or
 a comparison. Use the frame field on the aligned word and the
 snapshot equality on two projections, then apply the symbolic
 transport lemmas.
+
+## Inserting in one of two resident arrays
+
+Keep the length bound of each chain by the length of its child
+along with live membership. Empty chains satisfy it. Before insertion,
+the pending record at index n has room by n < d and is absent
+from the entire old live region. Its link is disjoint from every
+head. Use Bank.enter. On success the chain at the chosen head
+increases by one and all others keep their lengths, so all lengths
+are bounded by n+1. On failure the previous banks survive unchanged.
+
+The terminal slot written on success lies either at a shifted head
+or at the link of a live record. In both cases its address and the
+next three bytes lie in that child's allocation. The opposite
+allocation is disjoint, hence each opposite head and live link is
+a different valid four-byte address. The one-word store therefore
+preserves all pointer reads in the opposite bank. This proof only
+uses the bounds of the two allocations and is independent of the
+contents of the chains. Use one invocation of the machine entry
+lemma and establish the frame by pointer congruence.
+
+## Sweep step on the installed rows
+
+When x4 is the root, CUR is below all list allocations. A step
+starting with either an initial or a resumed suffix leaves both
+banks resident. In the hit case apply the disjoint store lemma to
+the cursor and both banks. For exhaustion use memory equality.
+The next suspended state has exactly one fewer partner. At the
+first sweep step its length is at most the live count, since the
+initial suffix comes from a bank with that length bound. The
+following lemmas specialize the scan result using these bounds
+and the link-fit proof for live records. They need only one case
+split on scan exhaustion.
