@@ -95,12 +95,12 @@ set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
 
 theorem returnCaller {sk : SecretKey} {m : Message} {h : Hash} {r t : MachineState}
-    (a : FirstSeek sk m h r) (b : WalkReturn r t) : BootCaller (tailEntry sk m) t := by
+    (a : FirstSeek sk m h r) (b : WalkReturn h r t) : BootCaller (tailEntry sk m) t := by
   have pool := (HT3.Launch.Layout.walkHeap a.loaded).pool a.loaded
   exact fun q hq => (b.1.writes.caller pool q hq).trans (a.caller q hq)
 
 def HitRecords : Prop :=
-  ∀ sk m h r t n, FirstSeek sk m h r → WalkReturn r t → n ≤ 4118992405 →
+  ∀ sk m h r t n, FirstSeek sk m h r → WalkReturn h r t → n ≤ 4118992405 →
     Prefix image h either (Signer.Entry.treeState (tailEntry sk m)) t n → t.getReg .x10 ≠ 0 →
     t.getReg .x2 = 0x18d0 ∧ ∃ c, Roots t c
 
@@ -131,7 +131,7 @@ theorem hitOfRecords (records : HitRecords) : HitData := by
     exact frame q (.inr (.inl (by omega)))
 
 def HitCells : Prop :=
-  ∀ sk m h r t n, FirstSeek sk m h r → WalkReturn r t → n ≤ 4118992405 →
+  ∀ sk m h r t n, FirstSeek sk m h r → WalkReturn h r t → n ≤ 4118992405 →
     Prefix image h either (Signer.Entry.treeState (tailEntry sk m)) t n → t.getReg .x10 ≠ 0 →
     Signer.Scan.HT3.Opening.SelectedCells t
 

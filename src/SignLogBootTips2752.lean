@@ -15,13 +15,13 @@ open TopSeek (loc Span Kept)
 variable {im : Image} {b rb ra : Word} {r s u : MachineState} {M : Nat → Nat}
 variable {c st : Nat → Nat} {cur : Nat → Word}
 
-theorem Exit.root_offer_writes (seekCode : CodeAt im b TopSeek.code)
+theorem Exit.root_offer_writes {hash : Hash} (seekCode : CodeAt im b TopSeek.code)
     (tips : CodeAt im (loc b 65) TopHash.code) (hb : loc b 65 + 648 = rb + 0x5c0)
     (ctrl : r.getReg .x3 = 0xb2000) (link : r.getMem 0xb2000 = ra) (free : ¬ Written r 0xb2000)
     {k : Nat} {i : Nat}
     (inv : Inv b r M (.resume k) s c st cur) (root : k / 2 = 1) (keep : Kept s u)
-    (pc : u.pc = loc b 43) (at43 : MatchAt r u 1 (st 1) (i+1)) (hi : i < owed (st 1)) :
-    ∃ v, ExtendsWrites u v ∧ Steps im u 6 6 v ∧ RootOffer b rb ra r M c st cur u v := by
+    (pc : u.pc = loc b 43) (matched : AgreeAt u) (at43 : MatchAt r u 1 (st 1) (i+1)) (hi : i < owed (st 1)) :
+    ∃ v, ExtendsWrites hash u v ∧ Steps im u 6 6 v ∧ Paired v ∧ RootOffer b rb ra r M c st cur u v := by
   have rcv := inv.received k rfl
   have child : k = drawChild 1 (st 1) := by have e := rcv.child; rw [root] at e; exact e
   have count : c k = st 1 / 2 + 1 := by have e := rcv.count; rw [root] at e; exact e
@@ -112,7 +112,12 @@ theorem Exit.root_offer_writes (seekCode : CodeAt im b TopSeek.code)
   have p2 : TopCall.Fits (v.getReg .x18) := by rw [g]; exact f2
   have kr : ∀ i ∈ kept, v.getReg i = r.getReg i := fun i hi => by
     rw [g, tr i (kept_safe hi), keep.regs i (kept_safe hi)]; exact inv.regs i hi
-  exact ⟨v, fun _ p => (p.write at43.ptr (by decide) w).read vm, run.trans br, ⟨hb, m7, m26, sv, l2, l3, p1, p2, rt.congr vm,
+  have tags := matched.after at43.ptr (by decide) w x17 x18
+    (by rw [prev]; omega) (by rw [at43.drawn]; have := shape.listLo _ d2 d3; omega)
+  have result : Paired v := by
+    rw [Paired,g,g]
+    simpa only [Paired,TopSeek.label,TopSeek.word,MachineState.getMem,vm] using tags
+  exact ⟨v, fun _ p => (p.write at43.ptr (by decide) w).read vm, run.trans br, result, ⟨hb, m7, m26, sv, l2, l3, p1, p2, rt.congr vm,
     ⟨_, ht.congr vm, (inv.joinsOk (fun k' e => by cases e; exact root)).root _,
       fun j hj => Function.update_of_ne (by omega) _ _⟩, kr⟩⟩
 
@@ -124,10 +129,10 @@ open TopSeek (loc Kept)
 variable {im : Image} {b rb ra : Word} {r s t v : MachineState} {M : Nat → Nat}
 variable {c st : Nat → Nat} {cur : Nat → Word}
 
-theorem start_of_full_writes (batch : CodeAt im (loc b 159) TopBatch.code)
+theorem start_of_full_writes {hash : Hash} (batch : CodeAt im (loc b 159) TopBatch.code)
     (x28 : r.getReg .x28 = frame 823) {k : Nat}
     (inv : Inv b r M (.seek k) s c st cur) (keep : Kept s t) (pc : t.pc = loc b 159) :
-    ∃ v, ExtendsWrites t v ∧ Steps im t 4 4 v ∧ Start b r M c st cur v := by
+    ∃ v, ExtendsWrites hash t v ∧ Steps im t 4 4 v ∧ Start b r M c st cur v := by
   have m7 : t.getReg .x7 = 0 := by rw [keep.regs .x7 (by decide)]; exact inv.mode
   obtain ⟨v, run, vpc, x4, x7, kp, mem⟩ := TopBatch.full batch pc m7
   refine ⟨v, fun _ p => p.read mem, run, start_of_transfer x28 inv.shape (inv.heap.congr keep.mem)
@@ -143,11 +148,11 @@ open TopSeek (loc Kept)
 variable {im : Image} {b rb ra : Word} {r s t v : MachineState} {M : Nat → Nat}
 variable {c st : Nat → Nat} {cur : Nat → Word}
 
-theorem start_of_restart_writes (batch : CodeAt im (loc b 159) TopBatch.code)
+theorem start_of_restart_writes {hash : Hash} (batch : CodeAt im (loc b 159) TopBatch.code)
     (ret : TopCall.Code im rb) (hb : rb + 0x4b4 = loc b 159 + 4)
     (x28 : r.getReg .x28 = frame 823) (shape : Shape r M) {u : MachineState}
     (h : RootOffer b rb ra r M c st cur u t) (flag : u.getReg .x26 ≠ 0) :
-    ∃ v, ExtendsWrites t v ∧ Steps im t 5 5 v ∧ Start b r M c st cur v := by
+    ∃ v, ExtendsWrites hash t v ∧ Steps im t 5 5 v ∧ Start b r M c st cur v := by
   have run := h.restart ret flag
   obtain ⟨cur', heap, jo, ag⟩ := h.heap
   let t' := t.setPC (rb + 0x4b4)
@@ -171,7 +176,7 @@ theorem Snap.insert_writes (seek : CodeAt im b TopSeek.code)
     (tips : CodeAt im (TopSeek.loc b 65) TopHash.code)
     (twins : CodeAt im (TopSeek.loc b 65 + 308) TopTwins.code)
     (h : Snap b r M f c st cur q s) (lo : 412 ≤ f) (room : c f < cap f) (hash : Hash) :
-    ∃ v o, ExtendsWrites s v ∧ LiveSegment im hash (Eq v) s 1 o ∧ o ≤ 7 * c f + 93 ∧
+    ∃ v o, ExtendsWrites hash s v ∧ LiveSegment im hash (Eq v) s 1 o ∧ o ≤ 7 * c f + 93 ∧
       Snap b r M f (Function.update c f (c f + 1)) st cur q v := by
   obtain ⟨v, o, ext, seg, ho, vpc, vx4, hv, rv, vregs, keep⟩ :=
     tip_insert_one_writes seek tips twins h.heap h.shape h.records h.ports h.pc h.ptr h.x6 h.mode lo
@@ -228,14 +233,14 @@ open TopSeek (loc Kept)
 variable {im : Image} {b : Word} {r s t : MachineState} {M : Nat → Nat}
 variable {c st : Nat → Nat} {cur : Nat → Word}
 
-theorem finish_full_tip_writes (code : CodeAt im b TopSeek.code)
+theorem finish_full_tip_writes {hash : Hash} (code : CodeAt im b TopSeek.code)
     (batch : CodeAt im (loc b 159) TopBatch.code)
     (heap : Heap r s c st cur) (shape : Shape r M)
     (top : ∀ j, 2 ≤ j → j < 824 → listStart r j + 72 * cap j ≤ 2^24) {k : Nat}
     (lo : 412 ≤ k) (hk : k < 824) (pc : s.pc = b) (ptr : s.getReg .x4 = frame k)
     (x6 : s.getReg .x6 = frame 1) (x7 : s.getReg .x7 = 1) (full : c k = cap k)
     (outEq : TopBatch.read s ((frame k).toNat + 48) = outStart r k) :
-    ∃ t u n, ExtendsWrites s u ∧ Steps im s (4 + n) (4 + n) u ∧ Kept s t ∧
+    ∃ t u n, ExtendsWrites hash s u ∧ Steps im s (4 + n) (4 + n) u ∧ Kept s t ∧
       n = TopBatch.tipCost t (frame k).toNat (listStart r k) (c k) ∧
       TopBatch.FinishedTip (loc b 159) t u (frame k).toNat (listStart r k) (c k) (outStart r k) := by
   obtain ⟨t, run, keep, tpc, tx4⟩ := seek_full_any code heap shape (by omega) hk pc ptr x6 full
@@ -248,7 +253,7 @@ theorem finish_full_tip_writes (code : CodeAt im b TopSeek.code)
     simpa only [g] using outEq
   have tip := tip_facts ht shape top tout lo hk tx4 tx6
   obtain ⟨u, run2, fin⟩ := TopBatch.finish_tip batch tpc (by rw [tx7]; decide) tip
-  have ext : ExtendsWrites s u := by
+  have ext : ExtendsWrites hash s u := by
     intro a path
     have addr : (frame k).toNat = node k := frame_nat (by omega)
     rw [addr] at tip
@@ -264,13 +269,13 @@ section
 variable {im : Image} {b : Word} {r q s : MachineState} {M : Nat → Nat}
 variable {c st : Nat → Nat} {cur : Nat → Word} {f : Nat}
 
-theorem Snap.finish_writes (seek : CodeAt im b TopSeek.code)
+theorem Snap.finish_writes {hash : Hash} (seek : CodeAt im b TopSeek.code)
     (batch : CodeAt im (TopSeek.loc b 159) TopBatch.code)
     (h : Snap b r M f c st cur q s) (lo : 412 ≤ f) (full : c f = cap f) :
-    ∃ u n, ExtendsWrites s u ∧ Steps im s n n u ∧ n ≤ 25 + 13 * cap f ∧ Snap b r M (f-1) c st cur u u := by
+    ∃ u n, ExtendsWrites hash s u ∧ Steps im s n n u ∧ n ≤ 25 + 13 * cap f ∧ Snap b r M (f-1) c st cur u u := by
   have hf := h.hi
   obtain ⟨t, u, n, ext, run, keep, hn, fin⟩ :=
-    finish_full_tip_writes seek batch h.heap h.shape h.top lo hf h.pc h.ptr h.x6 h.mode full
+    finish_full_tip_writes (hash := hash) seek batch h.heap h.shape h.top lo hf h.pc h.ptr h.x6 h.mode full
       (h.outW f (by omega) hf)
   have fN := frame_nat (j := f) (by omega)
   have lf := h.above f (by omega) hf
@@ -482,9 +487,9 @@ theorem Snap.tips_writes (seek : CodeAt im b TopSeek.code)
     (batch : CodeAt im (TopSeek.loc b 159) TopBatch.code) (hash : Hash)
     (post : MachineState → Prop) (B K : Nat) (c₀ : Nat → Nat)
     {a : MachineState} (cont : ∀ c q u, Snap b r M 411 c st cur q u → (∀ j, j < 412 → c j = c₀ j) →
-      (∀ j, 411 < j → j < 824 → c j = cap j) → BootEvents a u → LiveSegment im hash post u B K) :
+      (∀ j, 411 < j → j < 824 → c j = cap j) → BootEvents hash a u → LiveSegment im hash post u B K) :
     ∀ f c q s, Snap b r M f c st cur q s → (∀ j, j < 412 → c j = c₀ j) →
-      (∀ j, f < j → j < 824 → c j = cap j) → BootEvents a s →
+      (∀ j, f < j → j < 824 → c j = cap j) → BootEvents hash a s →
       LiveSegment im hash post s (tipBlocks f c + B) (tipPrice f c + K) := by
   intro f
   induction f with
@@ -498,7 +503,7 @@ theorem Snap.tips_writes (seek : CodeAt im b TopSeek.code)
     have lo : 412 ≤ f + 1 := by have := h.lo; omega
     have mem : f + 1 ∈ tipSet (f+1) := by unfold tipSet; exact Finset.mem_Ico.mpr ⟨lo, by omega⟩
     suffices key : ∀ d c q s, cap (f+1) - c (f+1) = d → Snap b r M (f+1) c st cur q s →
-        (∀ j, j < 412 → c j = c₀ j) → (∀ j, f + 1 < j → j < 824 → c j = cap j) → BootEvents a s →
+        (∀ j, j < 412 → c j = c₀ j) → (∀ j, f + 1 < j → j < 824 → c j = cap j) → BootEvents hash a s →
         LiveSegment im hash post s (tipBlocks (f+1) c + B) (tipPrice (f+1) c + K) from
       key _ c q s rfl h hc hfull
     intro d
@@ -507,7 +512,7 @@ theorem Snap.tips_writes (seek : CodeAt im b TopSeek.code)
       intro c q s hd h hc hfull path
       have full : c (f+1) = cap (f+1) := by
         have := h.heap.bound (f+1) (by omega) h.hi; omega
-      obtain ⟨u, n, ext, run, hn, h'⟩ := h.finish_writes seek batch lo full
+      obtain ⟨u, n, ext, run, hn, h'⟩ := h.finish_writes (hash := hash) seek batch lo full
       rw [Nat.add_sub_cancel] at h'
       have tail := ihf c u u h' hc (fun j a b' => by
         by_cases e : j = f + 1

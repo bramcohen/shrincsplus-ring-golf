@@ -44,7 +44,7 @@ theorem Inventory.congr (a : Inventory s) (same : t.mem = s.mem) : Inventory t :
     simp only [InList,listStart,listEnd,eq,rd]
     exact a.outputs j lo hi i h
 
-theorem Inventory.selected (a : Inventory t) (walk : WalkReturn r t)
+theorem Inventory.selected {h : Hash} (a : Inventory t) (walk : WalkReturn h r t)
     (flag : t.getReg .x10 ≠ 0) : SelectedCells t := by
   have ptr {s : MachineState} {j : Nat} {p : Word} (same : t.mem = s.mem)
       (h : InList s j p) : InList t j p := by
@@ -52,7 +52,7 @@ theorem Inventory.selected (a : Inventory t) (walk : WalkReturn r t)
     exact h
   suffices pair : InList t 2 (t.getReg .x17) ∧ InList t 3 (t.getReg .x18) from
     cells_of_lists a.lists a.records pair.1 pair.2 a.values
-  rcases walk.2.2.2 flag with ⟨v,out,_,_,left,right⟩ | ⟨s,m,n,i,j,_,rows,out⟩
+  rcases walk.2.2.2 flag with ⟨v,out,_,_,_,left,right⟩ | ⟨s,m,n,i,j,_,rows,out⟩
   · rw [out.regs .x17 (by decide),out.regs .x18 (by decide)]
     exact ⟨ptr out.mem left,ptr out.mem right⟩
   · have before := a.congr out.mem.symm

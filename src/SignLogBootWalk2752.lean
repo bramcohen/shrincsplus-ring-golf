@@ -35,8 +35,8 @@ theorem liveSite (s : MachineState) (i : Instruction) (op : fetch restricted s =
   rintro (pc|pc) <;> rw [pc] at lo <;> exact absurd lo (by decide)
 
 /-- Retain the actual scan indices on the late hit and the offer on the early one. -/
-def WalkReturn (r t : MachineState) : Prop :=
-  BootEvents r t ∧ t.pc = 0x1010 ∧ t.getReg .x2 = r.getReg .x2 ∧
+def WalkReturn (h : Hash) (r t : MachineState) : Prop :=
+  BootEvents h r t ∧ t.pc = 0x1010 ∧ t.getReg .x2 = r.getReg .x2 ∧
     (t.getReg .x10 ≠ 0 →
       EarlyOffer r t 0x1010 ∨
       ∃ s m n i j, HT3.Last.Ready s 0x5808 0x1010 m n ∧
@@ -44,8 +44,8 @@ def WalkReturn (r t : MachineState) : Prop :=
 
 variable {r s : MachineState} {h : Hash} {seed : BitVec 128} {sp : Word}
 
-theorem terminalLive (h : Hash) (pre : AtScanOrReturned 0x5808 0x1010 r s) :
-    LiveSegment restricted h (WalkReturn r) s 0 412807025 := by
+theorem terminalLive (h : Hash) (pre : AtScanOrReturned h 0x5808 0x1010 r s) :
+    LiveSegment restricted h (WalkReturn h r) s 0 412807025 := by
   rcases pre with ⟨written,scan|direct⟩
   · obtain ⟨stack,m,n,ml,nl,ready,rows⟩ := scan
     have bound : (8*n+6)*m+15 ≤ 412807025 :=
@@ -53,24 +53,24 @@ theorem terminalLive (h : Hash) (pre : AtScanOrReturned 0x5808 0x1010 r s) :
     obtain ⟨x,sel⟩ := HT3.Last.pick s m n
     rcases sel with ⟨miss,_⟩|⟨i,j,hit,_⟩
     · obtain ⟨t,run,out⟩ := HT3.Root.miss liveBlocks.batch liveCall ready.toReady miss
-      have done : WalkReturn r t :=
+      have done : WalkReturn h r t :=
         ⟨written.read out.mem,out.pc.trans (by decide),
           (out.regs .x2 (by decide)).trans stack,fun ok => (ok out.flag).elim⟩
       exact (LiveSegment.steps run (.next done)).weaken le_rfl
         (by unfold HT3.Root.missCost; omega)
     · obtain ⟨t,run,out⟩ := HT3.Root.accept liveBlocks.batch liveCall ready.toReady hit (ready.aligned i j hit)
-      have done : WalkReturn r t :=
+      have done : WalkReturn h r t :=
         ⟨written.read out.mem,out.pc.trans (by decide),
           (out.regs .x2 (by decide)).trans stack,fun _ => .inr ⟨s,m,n,i,j,ready,rows,out⟩⟩
       exact (LiveSegment.steps run (.next done)).weaken le_rfl
         ((HT3.Root.success_le hit).trans bound)
   · obtain ⟨v,out,stack,rest⟩ := direct
-    have done : WalkReturn r s := ⟨written,out.pc.trans (by decide),
+    have done : WalkReturn h r s := ⟨written,out.pc.trans (by decide),
           (out.regs .x2 (by decide)).trans stack,fun _ => .inl ⟨v,out,stack,rest⟩⟩
     exact (LiveSegment.next done).weaken le_rfl (Nat.zero_le _)
 
 theorem loadedReturn (a : HT3.Launch.Loaded .sign h seed 0x1010 sp r) :
-    ∃ t n, WalkReturn r t ∧ n ≤ 4087765940 ∧ Prefix image h either r t n := by
+    ∃ t n, WalkReturn h r t ∧ n ≤ 4087765940 ∧ Prefix image h either r t n := by
   have path := walk_loaded_writes liveBlocks.scan liveBlocks.hash liveBlocks.twins
     liveBlocks.batch.batch liveBlocks liveCall a
   exact (path.bind (terminalLive h)).toPrefix liveSite

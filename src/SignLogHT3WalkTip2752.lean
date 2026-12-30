@@ -93,6 +93,8 @@ theorem tip_event (seek : CodeAt im b TopSeek.code)
     ∃ t u v k, LiveSegment im hash (Eq v) s 1 (6+(79+k)) ∧ k ≤ 7*n+8 ∧
       TopTwins.Exit u v n (TopSeek.loc b 65 + 308) ∧ v.pc = TopSeek.loc b 18 ∧
       TopSeek.Kept s t ∧ t.getReg .x4 = s.getReg .x4 ∧
+      hashInput (TopHash.tipState t (TopSeek.loc b 65)) = TopHash.packet (TopHash.tipWords t) ∧
+      TopHash.modulus t = divisor m ∧
       TopHash.Saved t u (hash (hashInput (TopHash.tipState t (TopSeek.loc b 65))))
         (TopHash.nonce t) 0 m := by
   obtain ⟨t, visit, tpc, frame, keep⟩ := TopSeek.seek seek pc span
@@ -120,7 +122,7 @@ theorem tip_event (seek : CodeAt im b TopSeek.code)
     (by rw [st]; exact aligned) (by rw [st, sl]; exact entries) (by rw [sl]; exact slotRoom)
     (by rw [frame]; exact frameAligned) (by rw [frame, st]; exact before)
   obtain ⟨v, k, path2, le, exit⟩ := then_twins path twins upc lay
-  refine ⟨t, u, v, k, LiveSegment.steps visit path2, le, exit, ?_, keep, frame, saved⟩
+  refine ⟨t, u, v, k, LiveSegment.steps visit path2, le, exit, ?_, keep, frame, ((vt ready).call tips tpc).input, vm.trans eq, saved⟩
   rw [exit.pc, x7u, keep.regs .x7 (by decide), mode, TopTwins.target, if_pos rfl, TopSeek.loc,
     TopSeek.loc]
   bv_omega

@@ -39,7 +39,7 @@ theorem jointSeek (sk : SecretKey) (m : Message) (h : Hash) : ∃ r, FirstSeek s
   exact ⟨r,first,banks⟩
 
 theorem pricedReturn (sk : SecretKey) (m : Message) (h : Hash) :
-    ∃ r t n, FirstSeek sk m h r ∧ WalkReturn r t ∧ n ≤ 4118992405 ∧
+    ∃ r t n, FirstSeek sk m h r ∧ WalkReturn h r t ∧ n ≤ 4118992405 ∧
       Prefix image h firstCut (treeState (tailEntry sk m)) t n ∧ StartupBanks t := by
   obtain ⟨r,first,banks⟩ := jointSeek sk m h
   obtain ⟨i,j,stay,run,steps,_⟩ := first.run
@@ -56,7 +56,7 @@ theorem pricedReturn (sk : SecretKey) (m : Message) (h : Hash) :
     banks.move (finish.1.writes.fromSeek first.loaded)⟩
 
 theorem jointReturn (sk : SecretKey) (m : Message) (h : Hash) :
-    ∃ r t n, FirstSeek sk m h r ∧ WalkReturn r t ∧ n ≤ 4118992405 ∧
+    ∃ r t n, FirstSeek sk m h r ∧ WalkReturn h r t ∧ n ≤ 4118992405 ∧
       Prefix image h either (treeState (tailEntry sk m)) t n ∧ StartupBanks t := by
   obtain ⟨r,t,n,first,walk,cap,path,banks⟩ := pricedReturn sk m h
   exact ⟨r,t,n,first,walk,cap,(dualTrace path).1,banks⟩

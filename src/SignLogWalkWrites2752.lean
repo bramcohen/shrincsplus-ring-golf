@@ -16,7 +16,7 @@ variable {c st : Nat → Nat} {cur cur' : Nat → Word} {p : Point}
 
 def EarlyOffer (r t : MachineState) (ra : Word) : Prop :=
   ∃ v, TopCall.Returned v t ra 1 (TopCall.pair v) ∧ v.getReg .x2 = r.getReg .x2 ∧
-    Records v ∧ InList v 2 (v.getReg .x17) ∧ InList v 3 (v.getReg .x18)
+    Paired v ∧ Records v ∧ InList v 2 (v.getReg .x17) ∧ InList v 3 (v.getReg .x18)
 
 def LiveWalkEnd (b : Word) (r : MachineState) (M : Nat → Nat) (ra : Word)
     (t : MachineState) : Prop := Five b r M t ∨ EarlyOffer r t ra
@@ -29,8 +29,8 @@ theorem start_end_writes (seek : CodeAt im b TopSeek.code)
     (hash : Hash) (rootReg : r.getReg .x6 = frame 1) (ports : TopHash.Ports r) (outs : Outs r)
     (above : ∀ j, 2 ≤ j → j < 824 → 0xc0000 ≤ listStart r j) (free : ¬ Written r 0xb2000)
     {v : MachineState} {cur₀ : Nat → Word} (sv : Start b r M c st cur₀ v)
-    (ag₀ : ∀ j, 2 ≤ j → cur₀ j = cur j) (path : BootEvents r v) :
-    LiveSegment im hash (fun t => LiveWalkEnd b r M ra t ∧ BootEvents r t) v (joinBlocks + beta c)
+    (ag₀ : ∀ j, 2 ≤ j → cur₀ j = cur j) (path : BootEvents hash r v) :
+    LiveSegment im hash (fun t => LiveWalkEnd b r M ra t ∧ BootEvents hash r t) v (joinBlocks + beta c)
       (mu r p c st cur + walkStatic) := by
   obtain ⟨cur₁, snap, jo, ag⟩ := Snap.of_start sv rootReg ports outs above free
   have seg := Snap.toFive_writes seek tips twins batch comb hloc hash snap jo free rootReg ports path
@@ -58,17 +58,17 @@ theorem walk_all_writes (seek : CodeAt im b TopSeek.code)
     (link : r.getMem 0xb2000 = ra) (free : ¬ Written r 0xb2000)
     (rootReg : r.getReg .x6 = frame 1) (ports : TopHash.Ports r) (outs : Outs r)
     (above : ∀ j, 2 ≤ j → j < 824 → 0xc0000 ≤ listStart r j)
-    (inv : Inv b r M p s c st cur) (path : BootEvents r s) :
-    LiveSegment im hash (fun t => LiveWalkEnd b r M ra t ∧ BootEvents r t) s (beta c + joinBlocks) (walkSlack + mu r p c st cur) := by
-  refine Inv.run_cont_writes seek tips twins hash (fun t => LiveWalkEnd b r M ra t ∧ BootEvents r t) walkSlack joinBlocks ?_ _ p s c st cur
+    (inv : Inv b r M p s c st cur) (path : BootEvents hash r s) :
+    LiveSegment im hash (fun t => LiveWalkEnd b r M ra t ∧ BootEvents hash r t) s (beta c + joinBlocks) (walkSlack + mu r p c st cur) := by
+  refine Inv.run_cont_writes seek tips twins hash (fun t => LiveWalkEnd b r M ra t ∧ BootEvents hash r t) walkSlack joinBlocks ?_ _ p s c st cur
     le_rfl inv path
-  intro t e bb hx pw
+  intro t e bb hx matched pw
   obtain ⟨p, s', c, st, cur, n, inv, hbb, hmu, cases⟩ := hx
   rw [hbb]
   have ws : walkSlack = walkStatic + 28763 := rfl
   rcases cases with ⟨k, hp, _, _, keep, tpc, _, hn⟩ | ⟨k, i, hp, root, keep, tpc, at43, hi, _, hn⟩
   · rw [hp] at inv hmu
-    obtain ⟨v, ex1, run, sv⟩ := start_of_full_writes batch x28 inv keep tpc
+    obtain ⟨v, ex1, run, sv⟩ := start_of_full_writes (hash := hash) batch x28 inv keep tpc
     have tail := start_end_writes seek tips twins batch comb hloc hash rootReg ports outs above free
       (ra := ra) (p := .seek k) sv (fun _ _ => rfl) (ex1 _ pw)
     exact (LiveSegment.steps run tail).weaken (by omega) (by omega)
@@ -80,13 +80,13 @@ theorem walk_all_writes (seek : CodeAt im b TopSeek.code)
     have o3 : otherChild 1 (st 1) < 824 := by unfold otherChild; omega
     have bd := inv.heap.bound _ o2 o3
     have cs := cap_small (otherChild 1 (st 1))
-    obtain ⟨v, ex1, run, ro⟩ := Exit.root_offer_writes seek tips hoff ctrl link free inv root keep tpc at43 hi
+    obtain ⟨v, ex1, run, tags, ro⟩ := Exit.root_offer_writes (hash := hash) seek tips hoff ctrl link free inv root keep tpc (matched tpc) at43 hi
     by_cases flag : t.getReg .x26 = 0
     · obtain ⟨w, run2, rt⟩ := RootOffer.selected ret ro flag
       exact (LiveSegment.steps run (LiveSegment.steps run2 (.next ⟨.inr ⟨v, rt, ro.regs .x2 (by decide),
-        ro.records, ro.left, ro.right⟩, (ex1 _ pw).read rt.mem⟩))).weaken
+        tags, ro.records, ro.left, ro.right⟩, (ex1 _ pw).read rt.mem⟩))).weaken
         (by omega) (by omega)
-    · obtain ⟨w, ex2, run2, sv⟩ := start_of_restart_writes batch ret hres x28 inv.shape ro flag
+    · obtain ⟨w, ex2, run2, sv⟩ := start_of_restart_writes (hash := hash) batch ret hres x28 inv.shape ro flag
       have tail := start_end_writes seek tips twins batch comb hloc hash rootReg ports outs above free
         (ra := ra) (p := .resume k) sv (fun _ _ => rfl) (ex2 _ (ex1 _ pw))
       exact (LiveSegment.steps run (LiveSegment.steps run2 tail)).weaken (by omega)
@@ -112,7 +112,7 @@ theorem walk_from_writes (seek : CodeAt im b TopSeek.code)
     (x28 : r.getReg .x28 = frame 823) (ctrl : r.getReg .x3 = 0xb2000)
     (link : r.getMem 0xb2000 = ra) (free : ¬ Written r 0xb2000) (outs : Outs r)
     (above : ∀ j, 2 ≤ j → j < 824 → 0xc0000 ≤ listStart r j) :
-    LiveSegment im hash (fun t => LiveWalkEnd b r M ra t ∧ BootEvents r t) r 99730 975912094 := by
+    LiveSegment im hash (fun t => LiveWalkEnd b r M ra t ∧ BootEvents hash r t) r 99730 975912094 := by
   have inv := Inv.start shape hc hst heap pc x4 x6 x7 ports
   have hb := beta_le c₀
   have hm := mu_le inv
@@ -187,7 +187,7 @@ theorem JAt.last_batch_writes (code : HT3.Matched.Blocks im rb)
     (hloc : TopSeek.loc b 159 = TopCombine.loc rb 300)
     (h : JAt b r M (TopSeek.loc b 159) 2 c st cur q s)
     (ctrl : r.getReg .x3 = 0xb2000) (link : r.getMem 0xb2000 = ra) (hash : Hash) :
-    ∃ t B O, ExtendsWrites s t ∧ LiveSegment im hash (Eq t) s B O ∧ B ≤ cap 2 ∧
+    ∃ t B O, ExtendsWrites hash s t ∧ LiveSegment im hash (Eq t) s B O ∧ B ≤ cap 2 ∧
       O ≤ combinePrice 2 ∧ t.getReg .x2 = r.getReg .x2 ∧ ∃ m n, m ≤ 7183 ∧ n ≤ 7183 ∧ HT3.Last.Ready t rb ra m n ∧ RootRows t m n := by
   obtain ⟨g, gf, ga, gr, gd, gc, kids, gm, gn, inp⟩ := h.input
   have pc : s.pc = TopCombine.loc rb 300 := h.pc.trans hloc
@@ -199,9 +199,9 @@ theorem JAt.last_batch_writes (code : HT3.Matched.Blocks im rb)
   have hy := bt.size
   have bnd := h.heap.bound 2 le_rfl le_rfl (by decide)
   have sib := cap_sibling (j := 2) (by decide)
-  have ext : ExtendsWrites s t := fun _ path =>
+  have ext : ExtendsWrites hash s t := fun _ path =>
     path.batch (j := 2) le_rfl (by decide) gf (kids.trans (frame_nat (by decide))) gc
-      (gr.le.trans bnd) code pc inp bt
+      (gr.le.trans bnd) code pc inp bt actual
   refine ⟨t, cc.blocks, o, ext, seg, by omega, ?_,
     (bt.regs .x2 (by decide)).trans (h.regs .x2 (by decide)), _, n,
     (survivors_le ys).trans (hy.trans (gc.le.trans (cap_small 2))), hn,
@@ -217,8 +217,8 @@ theorem JAt.last_batch_writes (code : HT3.Matched.Blocks im rb)
   unfold combinePrice
   omega
 
-def AtScanOrReturned (rb ra : Word) (r t : MachineState) : Prop :=
-  BootEvents r t ∧
+def AtScanOrReturned (hash : Hash) (rb ra : Word) (r t : MachineState) : Prop :=
+  BootEvents hash r t ∧
     ((t.getReg .x2 = r.getReg .x2 ∧ ∃ m n : Nat, m ≤ 7183 ∧ n ≤ 7183 ∧
       HT3.Last.Ready t rb ra m n ∧ RootRows t m n) ∨ EarlyOffer r t ra)
 
@@ -237,8 +237,8 @@ theorem Five.to_scan_writes (seek : CodeAt im b TopSeek.code)
     (twins : CodeAt im (TopSeek.loc b 65 + 308) TopTwins.code)
     (comb : HT3.Matched.Blocks im rb) (hloc : TopSeek.loc b 159 = TopCombine.loc rb 300)
     (ctrl : r.getReg .x3 = 0xb2000) (link : r.getMem 0xb2000 = ra)
-    (hash : Hash) (cut : Five b r M s) (path : BootEvents r s) :
-    LiveSegment im hash (AtScanOrReturned rb ra r) s 33208 2698913883 := by
+    (hash : Hash) (cut : Five b r M s) (path : BootEvents hash r s) :
+    LiveSegment im hash (AtScanOrReturned hash rb ra r) s 33208 2698913883 := by
   obtain ⟨c5, st5, cur5, q5, h5, _⟩ := cut
   obtain ⟨s4, B5, O5, ex5, seg5, hb5, ho5, h4⟩ :=
     h5.combine_writes comb hloc (by decide) hash
@@ -252,7 +252,7 @@ theorem Five.to_scan_writes (seek : CodeAt im b TopSeek.code)
   obtain ⟨t, B2, O2, ex2, seg2, hb2, ho2, ready⟩ :=
     at2.last_batch_writes comb hloc ctrl link hash
   have endPath := ex2 r (exl r (ex3 r (ex4 r (ex5 r path))))
-  have post : AtScanOrReturned rb ra r t := ⟨endPath, .inl ready⟩
+  have post : AtScanOrReturned hash rb ra r t := ⟨endPath, .inl ready⟩
   have sa := seg5.bind (final := Eq s3) (b' := B4) (o' := O4) (fun _ e => e ▸ seg4)
   have sb := sa.bind (final := Eq s2) (b' := B3) (o' := O3) (fun _ e => e ▸ seg3)
   have sc := sb.bind (final := Eq u) (b' := L) (o' := U) (fun _ e => e ▸ segl)
@@ -266,7 +266,7 @@ theorem Five.to_scan_writes (seek : CodeAt im b TopSeek.code)
   change O4 ≤ jPot r 4 c5 st5 cur5 + 25 + combinePrice 4 at ho4
   change O3 ≤ jPot r 3 c3 st3 cur3 + 25 + combinePrice 3 at ho3
   obtain ⟨blocks, ordinary⟩ := five_prices
-  exact (sd.bind (final := AtScanOrReturned rb ra r) (b' := 0) (o' := 0)
+  exact (sd.bind (final := AtScanOrReturned hash rb ra r) (b' := 0) (o' := 0)
     (fun _ e => .next (e ▸ post))).weaken (by omega) (by omega)
 
 #print axioms five_prices
@@ -290,14 +290,14 @@ theorem walk_to_scan_writes (seek : CodeAt im b TopSeek.code)
     (x28 : r.getReg .x28 = frame 823) (ctrl : r.getReg .x3 = 0xb2000)
     (link : r.getMem 0xb2000 = ra) (free : ¬ Written r 0xb2000) (outs : Outs r)
     (above : ∀ j, 2 ≤ j → j < 824 → 0xc0000 ≤ listStart r j) :
-    LiveSegment im hash (AtScanOrReturned rb ra r) r 132938 3674825977 := by
+    LiveSegment im hash (AtScanOrReturned hash rb ra r) r 132938 3674825977 := by
   have pre := walk_from_writes seek tips twins batch comb hloc ret hoff hres hash
     shape hc hst heap pc x4 x6 x7 ports x28 ctrl link free outs above
   refine pre.bind (b' := 33208) (o' := 2698913883) ?_
   rintro t ⟨stop, path⟩
   rcases stop with cut | early
   · exact cut.to_scan_writes seek tips twins comb hloc ctrl link hash path
-  · exact (LiveSegment.next (post := AtScanOrReturned rb ra r)
+  · exact (LiveSegment.next (post := AtScanOrReturned hash rb ra r)
       (s := t) ⟨path, .inr early⟩).weaken (by decide) (by decide)
 
 #print axioms walk_to_scan_writes
@@ -380,7 +380,7 @@ theorem walk_loaded_writes (seek : CodeAt im 0x5a3c TopSeek.code)
     (batch : CodeAt im (TopSeek.loc 0x5a3c 159) TopBatch.code)
     (comb : HT3.Matched.Blocks im 0x5808) (ret : TopCall.Code im 0x5808)
     (a : Loaded .sign h seed ra sp r) :
-    LiveSegment im h (AtScanOrReturned 0x5808 ra r) r 132938 3674825977 := by
+    LiveSegment im h (AtScanOrReturned h 0x5808 ra r) r 132938 3674825977 := by
   obtain ⟨x4, x6, x7, ports, _, _⟩ := walkRegisters a
   refine walk_to_scan_writes (c₀ := initialCount) (st₀ := initialStep)
     seek tips twins batch comb (by decide) ret (by decide) (by decide) h

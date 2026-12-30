@@ -103,7 +103,7 @@ theorem firstSeek (sk : SecretKey) (m : Message) (h : Hash) : ∃ r, FirstSeek s
   exact ⟨r,a,mem,i,j,stay,run,steps,cycles⟩
 
 theorem topReturn (sk : SecretKey) (m : Message) (h : Hash) :
-    ∃ r t n, FirstSeek sk m h r ∧ WalkReturn r t ∧ n ≤ 4118992405 ∧
+    ∃ r t n, FirstSeek sk m h r ∧ WalkReturn h r t ∧ n ≤ 4118992405 ∧
       Prefix image h either (treeState (tailEntry sk m)) t n := by
   obtain ⟨r,first⟩ := firstSeek sk m h
   obtain ⟨i,j,stay,run,steps,_⟩ := first.run
@@ -117,7 +117,7 @@ theorem topReturn (sk : SecretKey) (m : Message) (h : Hash) :
   exact ⟨r,t,i+k,first,finish,by omega,start.trans path⟩
 
 def HitData : Prop :=
-  ∀ sk m h r t n, FirstSeek sk m h r → WalkReturn r t → n ≤ 4118992405 →
+  ∀ sk m h r t n, FirstSeek sk m h r → WalkReturn h r t → n ≤ 4118992405 →
     Prefix image h either (treeState (tailEntry sk m)) t n → t.getReg .x10 ≠ 0 →
     Chosen (tailEntry sk m) (Signer.TopTokens.mark (chosenPair t)) t ∧
     t.getMem SignerLog.Log.LOG = 0 ∧

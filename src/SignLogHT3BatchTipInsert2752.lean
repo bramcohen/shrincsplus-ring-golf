@@ -35,7 +35,7 @@ theorem tip_insert_one (seek : CodeAt im b TopSeek.code)
   have nr : s.getReg .x4 ≠ s.getReg .x6 := by
     rw [ptr, x6]; intro e; have := congrArg BitVec.toNat e
     rw [frame_nat (by omega), frame_nat (by decide)] at this; omega
-  obtain ⟨t, u, v, kk, run, hkk, exit, vpc, keep, x4t, saved⟩ :=
+  obtain ⟨t, u, v, kk, run, hkk, exit, vpc, keep, x4t, _, _, saved⟩ :=
     tip_event_any seek tips twins pc nr span roomW tipW ready space fit modEq
       aligned entries slotRoom fa before hash
   have store : Store s t u v (c k) (TopSeek.loc b 65 + 308) :=

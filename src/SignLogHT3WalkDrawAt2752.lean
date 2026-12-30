@@ -47,6 +47,23 @@ theorem startAt_nat (heap : Heap r s c st cur) {reg : Reg} {k : Nat} (h : s.getR
 theorem frame_span {k : Nat} (hk : k < 824) : Span (frame k) 64 := by
   unfold Span; rw [frame_nat (by omega)]; unfold MEMORY_BYTES; omega
 
+/-- The equality survives advancement of the cursor. See SignLogRetainedEvents2752.md. -/
+def AgreeAt (u : MachineState) : Prop :=
+  label u (u.getReg .x16 - 32) = label u (u.getReg .x20)
+
+theorem agreeAt_of_scan {u : MachineState} {i : Nat} (keep : Kept s u)
+    (x20 : u.getReg .x20 = TopSeek.current s)
+    (x16 : u.getReg .x16 = s.getReg .x16 + BitVec.ofNat 64 (32*(i+1)))
+    (same : label s (s.getReg .x16 + BitVec.ofNat 64 (32*i)) = label s (TopSeek.current s)) :
+    AgreeAt u := by
+  have prev : u.getReg .x16 - 32 = s.getReg .x16 + BitVec.ofNat 64 (32*i) := by
+    rw [x16,Nat.mul_succ,BitVec.ofNat_add,← BitVec.add_assoc]
+    exact BitVec.add_sub_cancel _ _
+  rw [AgreeAt,prev,x20]
+  simpa only [label,TopSeek.word,MachineState.getMem,keep.mem] using same
+
+#print axioms agreeAt_of_scan
+
 theorem draw_at (code : CodeAt im b TopSeek.code) (heap : Heap r s c st cur) (shape : Shape r M)
     (pc : s.pc = loc b 24) (mode : s.getReg .x7 = 0) (at24 : AtRange r s j x p)
     (lo : 1 ≤ j) (hj : j < 412) (hd : x / 2 < c (drawChild j x))
@@ -58,7 +75,7 @@ theorem draw_at (code : CodeAt im b TopSeek.code) (heap : Heap r s c st cur) (sh
       ((t.pc = loc b 51 ∧ n = 11 + 4 * (owed x - p)) ∨
         (t.pc = loc b 43 ∧ ∃ i, p + i < owed x ∧ n = 10 + 4 * (i + 1) ∧
           (t.getReg .x16).toNat = listStart r (otherChild j x) + 32 * (p + i + 1) ∧
-          label s (s.getReg .x16 + BitVec.ofNat 64 (32*i)) = label s (TopSeek.current s) ∧
+          AgreeAt t ∧ label s (s.getReg .x16 + BitVec.ofNat 64 (32*i)) = label s (TopSeek.current s) ∧
           ∀ i', i' < i →
             label s (s.getReg .x16 + BitVec.ofNat 64 (32*i')) ≠ label s (TopSeek.current s))) := by
   have d2 : 2 ≤ drawChild j x := by unfold drawChild; omega
@@ -103,7 +120,7 @@ theorem draw_at (code : CodeAt im b TopSeek.code) (heap : Heap r s c st cur) (sh
   refine ⟨t, 10 + k, run, keep, x4, x13, x14, x20, curN, ?_⟩
   rcases out with ⟨tpc, hk⟩ | ⟨tpc, i, hi, hk, x16, same, before⟩
   · exact .inl ⟨tpc, by omega⟩
-  · refine .inr ⟨tpc, i, by omega, by omega, ?_, same, before⟩
+  · refine .inr ⟨tpc, i, by omega, by omega, ?_, agreeAt_of_scan keep x20 x16 same, same, before⟩
     rw [x16, slotN (i+1) (by omega)]; ring
 
 #print axioms draw_at

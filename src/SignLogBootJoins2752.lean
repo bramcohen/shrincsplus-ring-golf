@@ -15,9 +15,9 @@ open TopSeek (loc Span Kept word)
 variable {im : Image} {b : Word} {r q s u : MachineState} {M : Nat → Nat} {pcv pcv' : Word} {f : Nat}
 variable {c st : Nat → Nat} {cur : Nat → Word}
 
-theorem JAt.full_writes (code : CodeAt im b TopSeek.code) (h : JAt b r M b f c st cur q s)
+theorem JAt.full_writes {hash : Hash} (code : CodeAt im b TopSeek.code) (h : JAt b r M b f c st cur q s)
     (isFull : c f = cap f) :
-    ∃ t, ExtendsWrites s t ∧ Steps im s 4 4 t ∧ JAt b r M (loc b 159) f c st cur q t := by
+    ∃ t, ExtendsWrites hash s t ∧ Steps im s 4 4 t ∧ JAt b r M (loc b 159) f c st cur q t := by
   have fw := h.words
   have rootF : TopSeek.root s = false := by
     rw [TopSeek.root, h.ptr]; simpa using fw.nr
@@ -38,9 +38,9 @@ open TopSeek (loc Span Kept word)
 variable {im : Image} {b : Word} {r q s u : MachineState} {M : Nat → Nat} {pcv pcv' : Word} {f : Nat}
 variable {c st : Nat → Nat} {cur : Nat → Word}
 
-theorem JAt.fresh_writes (code : CodeAt im b TopSeek.code) (h : JAt b r M b f c st cur q s)
+theorem JAt.fresh_writes {hash : Hash} (code : CodeAt im b TopSeek.code) (h : JAt b r M b f c st cur q s)
     (room : c f < cap f) (fresh : cur f = 0) :
-    (c (2*f) + c (2*f+1) ≤ st f ∧ ∃ t, ExtendsWrites s t ∧ Steps im s 25 25 t ∧ JAt b r M (loc b 159) f c st cur q t) ∨
+    (c (2*f) + c (2*f+1) ≤ st f ∧ ∃ t, ExtendsWrites hash s t ∧ Steps im s 25 25 t ∧ JAt b r M (loc b 159) f c st cur q t) ∨
     (st f < c (2*f) + c (2*f+1) ∧ ∃ u, Steps im s 26 26 u ∧ u.pc = loc b 24 ∧ Kept s u ∧
       AtRange q u f (st f) 0) := by
   have fw := h.words
@@ -80,10 +80,10 @@ open TopSeek (loc Span Kept word)
 variable {im : Image} {b : Word} {r q s u : MachineState} {M : Nat → Nat} {pcv pcv' : Word} {f : Nat}
 variable {c st : Nat → Nat} {cur : Nat → Word}
 
-theorem JAt.advance_writes (code : CodeAt im b TopSeek.code) (h : JAt b r M b f c st cur q s)
+theorem JAt.advance_writes {hash : Hash} (code : CodeAt im b TopSeek.code) (h : JAt b r M b f c st cur q s)
     (pc : u.pc = loc b 51) (keep : Kept s u) (x4 : u.getReg .x4 = frame f)
     (x13 : u.getReg .x13 = BitVec.ofNat 64 (st f)) (lt : st f < stepCap f) :
-    ∃ t, ExtendsWrites s t ∧ Steps im u 4 4 t ∧
+    ∃ t, ExtendsWrites hash s t ∧ Steps im u 4 4 t ∧
       JAt b r M b f c (Function.update st f (st f + 1)) (Function.update cur f 0) q t := by
   have lo := h.lo; have hf := h.hi
   have sc : stepCap f ≤ 2*7183+1 := by have := cap_small (2*f); unfold stepCap; omega
@@ -122,10 +122,10 @@ theorem JAt.range_writes (code : CodeAt im b TopSeek.code)
     {p₀ : Nat} (at24 : AtRange q u f (st f) p₀) (lt : st f < stepCap f)
     (hp : p₀ ≤ owed (st f)) (hc : p₀ ≤ c (otherChild f (st f))) (room : c f < cap f)
     (hash : Hash) :
-    (∃ t n, ExtendsWrites s t ∧ Steps im u n n t ∧
+    (∃ t n, ExtendsWrites hash s t ∧ Steps im u n n t ∧
         n ≤ 25 + 4 * (min (owed (st f)) (c (otherChild f (st f))) - p₀) ∧
         JAt b r M b f c (Function.update st f (st f + 1)) (Function.update cur f 0) q t) ∨
-    (∃ v i kk n, ExtendsWrites s v ∧ p₀ + i < min (owed (st f)) (c (otherChild f (st f))) ∧ n ≤ 15 + 4 * (i + 1) ∧
+    (∃ v i kk n, ExtendsWrites hash s v ∧ p₀ + i < min (owed (st f)) (c (otherChild f (st f))) ∧ n ≤ 15 + 4 * (i + 1) ∧
         LiveSegment im hash (Eq v) u 1 (n + (5 + (60 + kk))) ∧
         kk ≤ 7 * c f + 8 ∧
         ∃ y : Word, y.toNat = listStart q (otherChild f (st f)) + 32 * (p₀ + i + 1) ∧
@@ -160,7 +160,7 @@ theorem JAt.range_writes (code : CodeAt im b TopSeek.code)
   by_cases lg : TopSeek.long u = true
   · -- the drawn child has no record at x / 2: advance
     obtain ⟨t, run, tpc, keepT, x4, x13⟩ := draw_long code pc mode pS dS lg
-    obtain ⟨w, ext, run2, hw⟩ := h.advance_writes code tpc (keep.trans keepT) (by rw [x4, at24.ptr])
+    obtain ⟨w, ext, run2, hw⟩ := h.advance_writes (hash := hash) code tpc (keep.trans keepT) (by rw [x4, at24.ptr])
       (by rw [x13, at24.step]) lt
     exact .inl ⟨w, 11 + 4, ext, run.trans run2, by omega, hw⟩
   · have short : TopSeek.long u = false := Bool.eq_false_iff.mpr lg
@@ -176,8 +176,8 @@ theorem JAt.range_writes (code : CodeAt im b TopSeek.code)
       draw_scan_one code pc mode pS dS short (by unfold Span; rw [curN]; omega) (min (owed x) (c (otherChild f x)) - p₀)
         (by rw [cl, at24.cursor]; omega)
         (fun i hi => by unfold Span; rw [slotN i (by omega)]; omega)
-    rcases out with ⟨tpc, hk⟩ | ⟨tpc, i, hi, hk, x16, _, _⟩
-    · obtain ⟨w, ext, run2, hw⟩ := h.advance_writes code tpc (keep.trans keepT) (by rw [x4, at24.ptr])
+    rcases out with ⟨tpc, hk⟩ | ⟨tpc, i, hi, hk, x16, same, _⟩
+    · obtain ⟨w, ext, run2, hw⟩ := h.advance_writes (hash := hash) code tpc (keep.trans keepT) (by rw [x4, at24.ptr])
         (by rw [x13, at24.step]) lt
       exact .inl ⟨w, _, ext, run.trans run2, by omega, hw⟩
     · have ht := hu.kept_move keepT tpc (x4.trans at24.ptr)
@@ -188,7 +188,8 @@ theorem JAt.range_writes (code : CodeAt im b TopSeek.code)
         ⟨x4.trans at24.ptr, by rw [x14]; exact at24.side,
           by rw [x16, slotN (i+1) (by omega)]; ring, by rw [x20, curN]⟩
       obtain ⟨v, kk, ext, seg, hkk, vpc, vptr, vregs, vheap, vkeep⟩ :=
-        match_one_writes code tips twins ht.shape ht.heap ht.mem ht.top ht.portsS ht.x6 ht.mode tpc at43
+        match_one_writes code tips twins ht.shape ht.heap ht.mem ht.top ht.portsS ht.x6 ht.mode tpc
+          (agreeAt_of_scan keepT x20 x16 same) at43
           lo hf room hd (by omega) (by omega) hash
       have x16N : (t.getReg .x16).toNat = listStart q (otherChild f x) + 32 * (p₀ + i + 1) :=
         at43.cursor
@@ -225,7 +226,7 @@ section
 open TopSeek (loc)
 def LazyWrites (im : Image) (hash : Hash) (b : Word) (r : MachineState) (M : Nat → Nat) (f : Nat)
     (c st : Nat → Nat) (cur : Nat → Word) (q s : MachineState) : Prop :=
-  ∃ t c' st' cur' B O, ExtendsWrites s t ∧ LiveSegment im hash (Eq t) s B O ∧ B + c f ≤ c' f ∧
+  ∃ t c' st' cur' B O, ExtendsWrites hash s t ∧ LiveSegment im hash (Eq t) s B O ∧ B + c f ≤ c' f ∧
     O + jPot r f c' st' cur' ≤ jPot r f c st cur + 25 ∧
     JAt b r M (loc b 159) f c' st' cur' q t ∧
     (∀ j, j ≠ f → c' j = c j ∧ st' j = st j ∧ cur' j = cur j) ∧
@@ -237,7 +238,7 @@ open TopSeek (loc Span Kept)
 variable {im : Image} {b : Word} {r q s : MachineState} {M : Nat → Nat} {f : Nat}
 
 theorem LazyWrites.cons {hash : Hash} {c st c₁ st₁ : Nat → Nat} {cur cur₁ : Nat → Word} {u : MachineState}
-    {B₀ O₀ : Nat} (ext : ExtendsWrites s u) (seg : LiveSegment im hash (Eq u) s B₀ O₀) (hb : B₀ + c f ≤ c₁ f)
+    {B₀ O₀ : Nat} (ext : ExtendsWrites hash s u) (seg : LiveSegment im hash (Eq u) s B₀ O₀) (hb : B₀ + c f ≤ c₁ f)
     (ho : O₀ + jPot r f c₁ st₁ cur₁ ≤ jPot r f c st cur)
     (same : ∀ j, j ≠ f → c₁ j = c j ∧ st₁ j = st j ∧ cur₁ j = cur j)
     (tail : LazyWrites im hash b r M f c₁ st₁ cur₁ q u) : LazyWrites im hash b r M f c st cur q s := by
@@ -260,7 +261,7 @@ open TopSeek (loc Span Kept)
 variable {im : Image} {b : Word} {r q s : MachineState} {M : Nat → Nat} {f : Nat}
 
 theorem LazyWrites.stop {hash : Hash} {c st : Nat → Nat} {cur : Nat → Word} {t : MachineState} {n : Nat}
-    (ext : ExtendsWrites s t) (run : Steps im s n n t) (hn : n ≤ 25) (ht : JAt b r M (loc b 159) f c st cur q t)
+    (ext : ExtendsWrites hash s t) (run : Steps im s n n t) (hn : n ≤ 25) (ht : JAt b r M (loc b 159) f c st cur q t)
     (fin : c f = cap f ∨ (cur f = 0 ∧ c (2*f) + c (2*f+1) ≤ st f)) :
     LazyWrites im hash b r M f c st cur q s :=
   ⟨t, c, st, cur, 0, n, ext, LiveSegment.steps run (.next rfl), by omega, by omega, ht,
@@ -289,7 +290,7 @@ theorem JAt.lazy_writes (code : CodeAt im b TopSeek.code)
   have o2 : 1 ≤ otherChild f (st f) := by unfold otherChild; omega
   have sib := cap_sibling hf
   by_cases full : c f = cap f
-  · obtain ⟨t, ext, run, ht⟩ := h.full_writes code full
+  · obtain ⟨t, ext, run, ht⟩ := h.full_writes (hash := hash) code full
     exact LazyWrites.stop ext run (by omega) ht (.inl full)
   have room : c f < cap f := by omega
   have rl := recLeft_step room
@@ -305,7 +306,7 @@ theorem JAt.lazy_writes (code : CodeAt im b TopSeek.code)
     · rcases e2 with e | e <;> rw [e]; rw [Function.update_of_ne hj]
     · rw [e3, Function.update_of_ne hj]
   by_cases fresh : cur f = 0
-  · rcases h.fresh_writes code room fresh with ⟨dn, t, ext, run, ht⟩ | ⟨nd, u, run, upc, keep, at24⟩
+  · rcases h.fresh_writes (hash := hash) code room fresh with ⟨dn, t, ext, run, ht⟩ | ⟨nd, u, run, upc, keep, at24⟩
     · exact LazyWrites.stop ext run (by omega) ht (.inr ⟨fresh, dn⟩)
     have lt : st f < stepCap f := by
       have := h.mem.bound (2*f) (by omega) (by omega)
@@ -373,7 +374,7 @@ variable {c st : Nat → Nat} {cur : Nat → Word}
 theorem JAt.combine_writes (code : HT3.Matched.Blocks im rb)
     (hloc : TopSeek.loc b 159 = TopCombine.loc rb 300)
     (h : JAt b r M (TopSeek.loc b 159) f c st cur q s) (f3 : 3 ≤ f) (hash : Hash) :
-    ∃ t B O, ExtendsWrites s t ∧ LiveSegment im hash (Eq t) s B O ∧ B ≤ cap f ∧ O ≤ combinePrice f ∧
+    ∃ t B O, ExtendsWrites hash s t ∧ LiveSegment im hash (Eq t) s B O ∧ B ≤ cap f ∧ O ≤ combinePrice f ∧
       JAt b r M b (f-1) c st cur t t := by
   have hf := h.hi
   obtain ⟨g, gf, ga, gr, gd, gc, kids, gm, gn, inp⟩ := h.input
@@ -386,10 +387,10 @@ theorem JAt.combine_writes (code : HT3.Matched.Blocks im rb)
   have bnd := h.heap.bound f (by omega) le_rfl (by omega)
   have sib := cap_sibling hf
   have seekEq : TopBatch.seek (TopCombine.loc rb 300) = b := by rw [← hloc, seek_loc]
-  have ext : ExtendsWrites s t := by
+  have ext : ExtendsWrites hash s t := by
     intro a path
     exact path.batch (j := f) h.lo hf (gf.trans (frame_nat (by omega)))
-      (kids.trans (frame_nat (by omega))) gc (gr.le.trans bnd) code pc inp bt
+      (kids.trans (frame_nat (by omega))) gc (gr.le.trans bnd) code pc inp bt actual
   refine ⟨t, cc.blocks, o, ext, seg, by omega, ?_, h.after f3 gf ga gr gd gc bt seekEq⟩
   have s1 : HT3.Loop.setup g ≤ 11 := by unfold HT3.Loop.setup; split_ifs <;> omega
   have s2 : HT3.Loop.comparisons g ≤ (cap (2*f) + 1) * cap (2*f) := by
@@ -414,7 +415,7 @@ theorem JAt.frame_writes (code : CodeAt im b TopSeek.code)
     (twins : CodeAt im (TopSeek.loc b 65 + 308) TopTwins.code)
     (comb : HT3.Matched.Blocks im rb) (hloc : TopSeek.loc b 159 = TopCombine.loc rb 300)
     (h : JAt b r M b f c st cur q s) (f3 : 3 ≤ f) (hash : Hash) :
-    ∃ t c' st' cur' q' B O, ExtendsWrites s t ∧ LiveSegment im hash (Eq t) s B O ∧ B + c f ≤ 2 * cap f ∧
+    ∃ t c' st' cur' q' B O, ExtendsWrites hash s t ∧ LiveSegment im hash (Eq t) s B O ∧ B + c f ≤ 2 * cap f ∧
       O ≤ jPot r f c st cur + 25 + combinePrice f ∧
       JAt b r M b (f-1) c' st' cur' q' t ∧
       ∀ j, j ≠ f → c' j = c j ∧ st' j = st j ∧ cur' j = cur j := by
@@ -439,7 +440,7 @@ theorem JAt.down_writes (code : CodeAt im b TopSeek.code)
     (hash : Hash) :
     ∀ d f (c st : Nat → Nat) (cur : Nat → Word) (q s : MachineState), f = 5 + d →
       JAt b r M b f c st cur q s →
-      ∃ t c' st' cur' q' B O, ExtendsWrites s t ∧ LiveSegment im hash (Eq t) s B O ∧ B ≤ downBlocks f c ∧
+      ∃ t c' st' cur' q' B O, ExtendsWrites hash s t ∧ LiveSegment im hash (Eq t) s B O ∧ B ≤ downBlocks f c ∧
         O ≤ downPrice r f c st cur ∧ JAt b r M (TopSeek.loc b 159) 5 c' st' cur' q' t ∧
         (c' 5 = cap 5 ∨ (cur' 5 = 0 ∧ c' 10 + c' 11 ≤ st' 5)) := by
   intro d
@@ -491,10 +492,10 @@ theorem Snap.toFive_writes (seek : CodeAt im b TopSeek.code)
     (batch : CodeAt im (TopSeek.loc b 159) TopBatch.code)
     (comb : HT3.Matched.Blocks im rb) (hloc : TopSeek.loc b 159 = TopCombine.loc rb 300)
     (hash : Hash) (h : Snap b r M 823 c st cur q s) (jo : JoinsOk r c st cur)
-    (free : ¬ Written r 0xb2000) (rootReg : r.getReg .x6 = frame 1) (ports : TopHash.Ports r) (path : BootEvents r s) :
-    LiveSegment im hash (fun t => Five b r M t ∧ BootEvents r t) s (tipBlocks 823 c + downBlocks 411 c)
+    (free : ¬ Written r 0xb2000) (rootReg : r.getReg .x6 = frame 1) (ports : TopHash.Ports r) (path : BootEvents hash r s) :
+    LiveSegment im hash (fun t => Five b r M t ∧ BootEvents hash r t) s (tipBlocks 823 c + downBlocks 411 c)
       (tipPrice 823 c + downPrice r 411 c st cur) := by
-  refine Snap.tips_writes seek tips twins batch hash (fun t => Five b r M t ∧ BootEvents r t) (downBlocks 411 c)
+  refine Snap.tips_writes seek tips twins batch hash (fun t => Five b r M t ∧ BootEvents hash r t) (downBlocks 411 c)
     (downPrice r 411 c st cur) c ?_ 823 c q s h (fun _ _ => rfl) (fun j a b' => by omega)
     path
   intro c' q' u hu hc hfull pw
