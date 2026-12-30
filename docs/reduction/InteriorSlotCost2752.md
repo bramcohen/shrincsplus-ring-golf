@@ -474,3 +474,30 @@ branch observe that every site index used when b ≤ 2 is
 strictly below 46, as t < 12 then gives t+10 < 22. Thus changing
 the whole map is valid even for unrestricted j. For b ≥ 3
 the class map is the identity without a bound on the site.
+
+### Integer ceiling adaptor
+
+The 44 separate slot checks for band zero, with nine grouped
+tariffs and the explicit transport table, took 4.71 seconds
+after a 732 ms warmup declaration, peak RSS 664464 KiB. All
+passed. The measurement excludes table checks. The exact early
+slots at t = 2,6,10 consumed 39.3,43.2,84 ms respectively.
+
+For the packed transport adaptor prove first the following
+scalar rounding identity for arbitrary positive u, B and y,
+writing A = uB. For every natural m and x,
+
+    ceil(u (x A + m y) / (y A)) = ceil((ceil(x A / y) + m) / B).
+
+For a positive denominator d use ceil(n/d) ≤ z iff n ≤ dz.
+Cancel u, rearrange terms and use the equivalence
+
+    a + m y ≤ c y  iff  ceil(a/y) + m ≤ c.
+
+Indeed the left condition forces m ≤ c, and after subtraction
+becomes a ≤ (c−m)y. Conversely multiply the right condition
+by y and use a ≤ ceil(a/y)y. For B = 2^20 turn the outer
+ceiling into a shift by 20 after adding 1048575. Handle y = 0
+by the original expression. The calculation does not require
+bounds on the numerator or the incoming transport. All proof
+steps use scalar comparisons, with no case enumeration of sites.
