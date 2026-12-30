@@ -72,3 +72,24 @@ and ledger. To use it in the factored tariff substitute shortRear in
 each reverse correlation. Equality of the columns gives equality after
 both binomial transforms. The outer ceiling and the fallback cases
 are identical. This last substitution uses function congruence only.
+
+## Reuse across s
+
+For fixed k, D, recent count, mask, limit, rank index j below six
+and front parameters, write W(a) for the dot product of the quote
+at fresh count a with the ledger recurrence. Its length q−j−D−a
+and early count max(0,recent−j−a) do not involve s. The requested
+line before the common power is the sum of W(a) times falling(k−s,a)
+over a ≤ k−s. Therefore cache the prefix of W already read for
+any s with the same parameters. When a longer prefix is requested
+extend it only through k−s. This last condition avoids evaluating
+a ledger at a negative length. The limit remains in the cache key
+because the isolated rear masks use it. A single W(a) can then
+serve up to k−a+1 live counts. Evicting a prefix only causes its
+recomputation.
+
+With the shared overlap sums and the new prefix cache, the complete
+load-ten numerators still matched at all three widths. The run took
+59.87 seconds with 347,652,096 bytes maximum resident memory,
+compared with 69.77 seconds and 362,332,160 bytes before adding the
+prefix cache.

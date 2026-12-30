@@ -32,11 +32,17 @@ def by_count(q, k, minimum):
 
     quote = cache(joins(q, k, minimum))
 
-    @lru_cache(maxsize=240000)
+    @lru_cache(maxsize=24000)
+    def prefix(r, d, m, recent, degree, v, j, limit):
+        rows = quote(r, d, m, v, limit).get(degree, ())
+        return rows, []
+
+    @lru_cache(maxsize=120000)
     def line(r, d, m, s, recent, degree, v, j, limit):
         extra = k - s
-        value = 0
-        for a, row in quote(r, d, m, v, limit).get(degree, ()):
+        rows, done = prefix(r, d, m, recent, degree, v, j, limit)
+        while len(done) < len(rows):
+            a, row = rows[len(done)]
             if a > extra:
                 break
             length = q - j - degree - a
@@ -45,6 +51,11 @@ def by_count(q, k, minimum):
             term = 0
             for y, x in row:
                 term += x * sleep(q, j, length, early, y)
+            done.append((a, term))
+        value = 0
+        for a, term in done:
+            if a > extra:
+                break
             value += perm(extra, a) * term
         return value << (11 * (3 * q + j))
 
