@@ -638,3 +638,9 @@ x.p = p by injectivity, a contradiction. Apply throughTrace.
 The two resulting cases are FailedAt with recurrence or ReturnedOffer
 with recurrence at the selected callback return. The latter still
 requires a separate argument for the instructions after selection.
+
+The initial and later tip appends are two further introductions of
+OwnerWalk. Append.run and Append.runBorn return good runs in both
+positions. Preserve the entire first witness instead of its prefix
+projection. This covers the appends even when the caller subsequently
+takes the miss branch.
