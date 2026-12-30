@@ -366,3 +366,6 @@ run. For the leaf table extension by zero, agreement on a query
 requires equality only at the corresponding in-row coordinate.
 The resulting criterion supplies Replacement.owner when Calls is
 instantiated by this normalized first-return predicate.
+
+ReaderMeasurePrefix2752.exact_prefix and prefix_iff eliminate the
+universal tail from the existing Prefix, on any image and stop.
