@@ -790,3 +790,5 @@ implication, since the older cell defines the identical pairLane.
 The older guard checks stay scalar on the 462 ranks.
 
 [ShrinkScale2752](../../src/ShrinkScale2752.lean) proves the masked scale bound. Standalone scaleMask_low uses no axioms. The other three theorems use propext and Quot.sound.
+
+[ShrinkSix2752](../../src/ShrinkSix2752.lean) shows the cap-six comparison with fallback equals checkStepAt on arbitrary banks. It also lifts the packed well-formedness check at this cap.
