@@ -1,5 +1,7 @@
 """Measure reversible profile encodings and substitutions in a ranked inventory."""
 from pathlib import Path
+import csv
+from decimal import Decimal
 from math import gcd
 import re
 import sys
@@ -61,5 +63,125 @@ def profiles(root):
         print(f.stem, len(rows), pairs, nonzero, len(high), size, len(high) - size, exact)
 
 
+def delta_word(x, group):
+    a = [(x >> (21*j)) % (1 << 21) for j in range(49)]
+    assert a[0] in (0, 1 << 20)
+    delta = [u-v for u, v in zip(a, a[1:])]
+    assert min(delta) >= 0
+    word, shift = a[0] >> 20, 1
+    for start in range(0, 48, group):
+        block = delta[start:start+group]
+        w = max(block).bit_length()
+        word |= w << shift
+        shift += 5
+        for d in block:
+            word |= d << shift
+            shift += w
+    return word, shift
+
+
+def restore(word, group):
+    v = (word & 1) << 20
+    out = v
+    word >>= 1
+    for j in range(1, 49):
+        if (j-1) % group == 0:
+            w = word % 32
+            word >>= 5
+        v -= word % (1 << w)
+        word >>= w
+        assert v >= 0
+        out |= v << (21*j)
+    return out
+
+
+def compact(src, group):
+    line = src.split('def protos')[1].splitlines()[0]
+    assert '(i%64)' in line
+    saved = 0
+    for token in re.findall('0x[0-9a-f]+', line):
+        chunk = int(token, 16)
+        assert chunk < 1 << (1029*64)
+        offsets = packed = pos = 0
+        for i in range(64):
+            row = (chunk >> (1029*i)) % (1 << 1029)
+            word, bits = delta_word(row, group)
+            assert pos < 1 << 16
+            offsets |= pos << (16*i)
+            packed |= word << pos
+            pos += bits
+        for i in range(64):
+            tail = packed >> ((offsets >> (16*i)) % 65536)
+            assert restore(tail, group) == (chunk >> (1029*i)) % (1 << 1029)
+        saved += len(token) - len(f'(restore {group} {hex(offsets)} {hex(packed)} (i%64))')
+    return saved
+
+
+def saving(root, m, src):
+    if 'ChainCompactStore' in m:
+        return max(compact(src, n) for n in (4, 6))
+    if 'FusionDepot' in m:
+        return src.index('def domain') - src.index('def col0') - len('def store : Shelf := shelf n w table\n')
+    if 'Fusion' in m and m.endswith('34Data'):
+        side = 'Early' if 'Early' in m else 'Late'
+        depot = (root / f'Uniform2754RimArithmeticFusionDepot{side}34.lean').read_text()
+        pages = re.findall(r'^def page[0-9]+ : List Data := (.*?)(?=\ndef )', src, re.S | re.M)
+        cols = re.findall(r'^def col[0-9]+ : List Data := (.*?)(?=\ndef )', depot, re.S | re.M)
+        keys = [0, 1, 3, 1, 3] if side == 'Early' else [0, 1, 2, 1, 2]
+        for page, i in zip(pages, keys, strict=True):
+            assert page.strip() == cols[i].strip()
+        replacement = ''.join(f'def page{j} := (List.range 35).map (shared (0,{i}))\n'
+                              for j, i in enumerate(keys))
+        return src.index('def pages') - src.index('def page0') - len(replacement)
+    if m.endswith('LowMatrix'):
+        prof = (root / 'Uniform2754PairedLowProfile17B9.lean').read_text()
+        pattern = r'^  \| (\d+,\d+,\w+) => (.+)$'
+        cells = re.findall(pattern, src, re.M)
+        assert len(cells) == 96 and cells == re.findall(pattern, prof.split('def high')[0], re.M)
+        start = src.index('  match k,d,i with')
+        return len(src[start:src.index('def lit ')].encode()) - len(
+            '  (capital registered 16 9 k d false i, slab registered 16 9 k d false i)\n')
+    if m.endswith('EndExact78'):
+        exps = [78-c-h for c in range(79) for h in range(79-c)]
+        diff = 0
+        d = 1020*32400**2
+        for lit, e in zip(re.findall('0x[0-9a-fA-F]+', src), exps, strict=True):
+            v, rem = divmod(int(lit, 16), d**e)
+            assert rem == 0
+            diff += max(0, len(lit)-len(f'({hex(v)} * {d}^{e})'))
+        return diff
+    pat = r'^def (\w+) : [^\n=]+:= (\(0x[^\n]+\))\ntheorem \1_eq : \1 = (.+?) := by decide \+kernel$'
+    pairs = re.findall(pat, src, re.M)
+    assert pairs, m
+    return sum(len(old)-len(rhs) for _, old, rhs in pairs)
+
+
+def rankings(root, tsv):
+    with tsv.open() as f:
+        rows = list(csv.DictReader(f, delimiter='\t'))
+    assert len(rows) == 9671 and sum(int(r['bytes']) for r in rows) == 542586301
+    big = sorted(rows, key=lambda r: -int(r['bytes']))[:20]
+    saved = 0
+    for row in big:
+        m = row['module']
+        src = (root / (m+'.lean')).read_text()
+        assert row['kind'] == 'excluded' and len(src.encode()) == int(row['bytes'])
+        if 'Profile' not in m:
+            delta = saving(root, m, src)
+            saved += delta
+            print(m, len(src.encode()), delta)
+    slow = sorted(rows, key=lambda r: -Decimal(r['best_s'] or 0))[:20]
+    for row in slow:
+        m = row['module']
+        fraction = 0.35 if 'StepG' in m else 0.2 if m.endswith('Data') else 0.15 if 'Stage' in m else 0.45
+        minutes = float(row['best_s'])/60
+        print(m, row['best_s'], row['peak_MiB'], f'{minutes:.2f}', f'{minutes*fraction:.2f}')
+    print('other savings', saved)
+    print('sum bytes', sum(int(r['bytes']) for r in big))
+    print('sum seconds', sum(Decimal(r['best_s']) for r in slow))
+
+
 if __name__ == '__main__':
     profiles(Path(sys.argv[1]))
+    if len(sys.argv) == 3:
+        rankings(Path(sys.argv[1]), Path(sys.argv[2]))

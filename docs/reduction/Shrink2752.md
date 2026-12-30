@@ -55,3 +55,223 @@ The extra reduction is 9,182,076 bytes, bringing the combined profile
 estimate to 52,300,617 bytes. A symbolic high envelope is another
 option under [T1](../Uniform2754GatePlan.md), with a new comparison
 needed if the envelope changes. Do not count the two alternatives twice.
+
+## Largest twenty source tables
+
+The ranked baseline has 9,671 modules and 542,586,301 bytes. These
+twenty account for 88,807,243 bytes. The substitutions below remove
+**82,202,192 bytes** of source before helper overhead. They leave
+460,384,109 bytes in the closure. The additional saving beyond
+[the first audit](ReaderCostAudit2752.md) and
+[the second pass](ReaderCostRemainder2752.md) is 16,637,522 bytes
+(high, M, F and C). Applying those earlier estimates too leaves
+87,607,338 bytes, still 54,052,906 above 32 MiB. No changes have
+been made to the security closure.
+
+Each name has prefix Uniform2754. Units are decimal MB. Assign zero
+minutes of savings to these substitutions until measured through their
+consumers. Seventeen have no recorded timings. The three Store producers
+took 1.06, 1.16 and 1.50 minutes respectively. Decoding may add time.
+
+| Module | Fact and route | MB | MB saved |
+|---|---|---:|---:|
+| PairedLowProfile28B9 | P9 | 19.1998 | 18.9661 |
+| PairedLowProfile28B7 | P7 | 19.1712 | 18.9378 |
+| PairedLowProfile17B9 | P9 | 7.2593 | 7.1990 |
+| PairedLowProfile17B7 | P7 | 7.2577 | 7.1977 |
+| RimArithmeticFusionDepotEarly34 | D early | 3.8606 | 3.8594 |
+| RimArithmeticEndExact78 | X | 2.6729 | 0.7558 |
+| PairedLowMatrix | M | 2.6653 | 2.6643 |
+| RimArithmeticFusionEarly34Data | F early | 2.4901 | 2.4126 |
+| RimArithmeticDefShutTargetValues | V shutTargetBank | 2.4136 | 2.3954 |
+| RimArithmeticDefShutSideValues | V shutSideBank | 2.4126 | 2.3955 |
+| RimArithmeticDefDoubleValues | V doubleBank | 2.4108 | 2.3951 |
+| RimArithmeticDefOneValues | V oneBank | 2.4102 | 2.3959 |
+| RimArithmeticEndLagValues | V lagBank | 2.4096 | 2.3954 |
+| RimArithmeticDefCenter | V centerBy abCompressed | 2.0348 | 2.0197 |
+| RimArithmeticEndLastValues | V abCompressed with final true | 2.0343 | 2.0192 |
+| RimArithmeticFusionDepotLate34 | D late | 1.8155 | 1.8147 |
+| RimArithmeticFusionLate34Data | F late | 1.6677 | 1.5209 |
+| ChainCompactStore3 | C depth 3 | 1.6242 | 0.1886 |
+| ChainCompactStore4 | C depth 4 | 1.5864 | 0.1696 |
+| ChainCompactStore9 | C depth 9 | 1.4107 | 0.4994 |
+
+**P7 and P9.** At b=7 or 9, q=17 uses D=8 and q=28 uses D=9.
+These are the low, high and broad witnesses for Verified, not proofs
+in the producer. Use capital and slab at the indicated b and width 16
+for low and broad. Keep the high comparison with the lossless representation
+above. The 28 case must dispatch to the smaller table where prescribed.
+
+**D.** The depot certifies available, equality of store to shelf on
+every domain row through j=34. Put table first, then define store by
+shelf n w table, giving reflexivity. Early uses Cap.lookup 3 n grid
+and demand c<6. Late uses trim n on the whole triangle. Outside this
+domain do not assume the old zero defaults. See [F1](CostTasks2752.md).
+
+**F.** Each Data module supplies pages for the grouped pattern sum,
+proves rows_eq for Pool.grouped L and sets up Q with weight parameter
+179 early or 56 late. It also stores expected, which rows_eq does not
+validate. Leave these declarations and the original pages dispatcher.
+Only replace the five page lists. The counter compares each list with
+the corresponding depot column literally. Early indices are 0,1,3,1,3.
+Late indices are 0,1,2,1,2. Factor the common shelf into a predecessor
+of both modules, avoiding a circular reference. In the page definition
+map j=0..34 to the shared shelf at (0,index). The depot domain contains
+each such key, so available proves entry equality, including the cases
+where a reversed pair uses the same column. Equal lengths and the
+unchanged getD fallback give equality everywhere. No general symmetry
+of the shelf is assumed. Keep the expected comparison at the consumer.
+
+**M.** PairedLowMatrix supplies slab9 for lit and lite at width 16.
+All 96 explicit keys and pairs literally match the low part of
+Profile17B9. On k<6 and d<8 use its low clause of Verified, which
+identifies capital and slab with wide=false. Else the existing default
+already computes those expressions. Define the function by that
+default everywhere, independent of the later profile module.
+
+**V.** These are paired even and odd evaluations at each c. Use the RHS
+of the adjacent equality as the definition and prove that equality by
+reflexivity, as in [the second pass](ReaderCostRemainder2752.md).
+The first five use polar 4 on their respective banks with a 1544-bit
+shift. Center uses centerBy. Last uses polar 3 on the extended pattern
+with a 1300-bit shift. The numbers of paired checks in table order
+are 78, 78, 77, 78, 78, 79, 79. The 547 substitutions remove the
+literal witnesses only. Preserve the numeric comparisons that read them.
+
+**X.** EndExact78 proves the crossTest upper bound against sparseReceipt
+on c+h≤78, not equality to its external producer. No parametric equality
+follows. The finite factor test in [F4](CostTasks2752.md)
+finds zero remainder for all 3,160 entries on dividing by
+(1020·32400²)^(78−c−h). Use quotient times factor where shorter,
+leaving candidate78Checked and candidate78_le intact.
+
+**C.** The Store modules supply the depth-indexed page tags and prototype
+lookup for Page.price. There is no closed form justified for these
+choices. Leave the 53-bit tags, starts and base intact. Instead of a
+prototype dictionary, split each 1029-bit prototype into 49 little-endian
+21-bit values. In these three modules, including chunk padding, each
+row starts at zero or 2^20 and is nonincreasing. Record one bit for
+the first value. Record successive drops in groups of four or six,
+choosing the smaller encoding per module. Each group begins with its
+maximum bit length in five bits. Store the drops at that width,
+including width zero for all-zero groups.
+
+Within each original 64-row chunk record 64 offsets of 16 bits each.
+The counter checks the offsets fit and rebuilds all 8,512 prototypes,
+including padding. At offset i, extract the initial value and subtract
+the decoded differences in turn. Induct on position using the equality
+of each original difference and its bounded-width field. Nonincrease
+ensures exact subtraction. Return the sum of the recovered values
+shifted by 21 times their positions. In protos keep the old decision
+tree on i and replace its leaves with this one-row decoder at i%64.
+Drop the outer fieldAt 1029 and its index, since the decoder already
+returns that field. The savings count only the leaf changes. Do not
+change the tag-to-slot lookup or the price checks. The measured byte
+reduction of 857,641 is smaller than the gains from the other families.
+Pilot this last because it introduces work per lookup.
+
+## Twenty slowest recorded modules
+
+Only 1,579 of 9,671 modules have best_s. These twenty sum to
+12,817.77 seconds (213.63 module-minutes). Concurrent jobs and
+different machine loads preclude reading this as elapsed build time.
+The last column is a planning scenario, **not a measured speedup**.
+It gives 78.42 module-minutes before extra producer work if the
+fractions below hold, 39.21 at half those fractions. Actual savings
+can be negative if a cache rebuilds at every consumer. Count zero
+MB saved on these modules, whose bottleneck is computation. Preserve
+the public conclusions and numeric endpoints. Load names take prefix
+Uniform2754 and Cell names take Uniform2752FinalPProduct.
+
+| Module | Fact and route | Peak MiB | Best min | Scenario min saved |
+|---|---|---:|---:|---:|
+| Load21A | L | 6417 | 13.03 | 5.86 |
+| Load20A | L | 6213 | 12.16 | 5.47 |
+| Load19A | L | 6537 | 11.82 | 5.32 |
+| Cell12_16StepG | G | 7833 | 11.44 | 4.00 |
+| Cell10_16StepG | G | 7723 | 11.22 | 3.93 |
+| Load17A | L | 6605 | 11.21 | 5.04 |
+| Load16A | L | 6601 | 11.02 | 4.96 |
+| Cell10_32StepG | G | 7493 | 11.01 | 3.85 |
+| Cell21_32StepG | G | 7672 | 10.85 | 3.80 |
+| Load18A | L | 6374 | 10.85 | 4.88 |
+| Cell12_32StepG | G | 7655 | 10.74 | 3.76 |
+| Cell20_16StepG | G | 7705 | 10.54 | 3.69 |
+| Cell11_16StepG | G | 7659 | 10.45 | 3.66 |
+| Cell11_32StepG | G | 7664 | 10.20 | 3.57 |
+| Cell6_16Data | R | 11168 | 9.86 | 1.97 |
+| Cell19_16StepG | G | 7414 | 9.65 | 3.38 |
+| Load20Stage1 | S | 11215 | 9.42 | 1.41 |
+| Cell19_32StepG | G | 7666 | 9.42 | 3.30 |
+| Cell13_16StepG | G | 7666 | 9.41 | 3.29 |
+| Cell21_16StepG | G | 7662 | 9.35 | 3.27 |
+
+**L, 45%.** For each q, LoadqA constructs earlyTables 16 q, checks
+Tree.test b0 z0, obtains V0 by cached and A1 by phaseNext, and
+identifies b1 with uniform at stage one. These are not ten verified
+stages. The expensive candidate generator does construct ten stages.
+Use [the first audit](ReaderCostAudit2752.md) §3. Cache only poly by
+(n,y,z,ty,tz,num,den), retaining the original busy term and addresses.
+For a+c≤6 write the series as Y(L) Z(E+L). The coefficient is
+∑_{i≤c} Y_i Z_{a+c−i} choose(a+c−i,a) by binomial expansion.
+Terms of total degree above six cannot contribute. Both exponents
+are below stride 29 and the sum of coefficients is below 2^256.
+This replaces each bivariate calculation with two seven-term arrays.
+Leave broad, rare and Tree.test untruncated. A 50% time share for
+poly and a 90% reduction in that share approximate reuse of 16,764
+distinct requests among 244,200, allowing some lookup overhead.
+
+**G, 35%.** At each listed (q,u) keep radBankq_u_eq for its own
+radial bank, wf_ok_all for dates 0 through 11, and guard_ok for date
+11 over ranks 0 through 2001. The guard fee bank is already shared by q.
+The projected savings concern the checks themselves. Field k=4..51
+in a padding test equals pairLane at k−3 by definition, so prove the
+middle 48 fields once. Retain the 24 endpoint comparisons, scalar
+bound and lane monotonicity. At date 11 the arrival and denominator
+depend on k,x+y,h,w at fixed q. Use representatives (k,x+y,0,h,w)
+for 714 classes of the 2,001 supported states. Check equality of the
+actual packed bank pair to the representative before transporting the
+guard. Without that equality keep the original test. Do not identify
+width-dependent radial banks. See [the first audit](ReaderCostAudit2752.md)
+§4. Assuming padding and guard each use 30% of time and each falls
+by about 60% gives 36%, rounded down to 35% for extra indexing. A
+stronger alternative is [fusion with rounding](ReaderTime2752.md).
+Do not add its savings to this scenario.
+
+**R, 20%.** Cell6_16Data proves the guard and edge bank equations,
+rank inverse, twelve well-formedness checks, eleven step checks,
+the guard and receipt6_16, giving cellTable6_16 from a PPage.
+This older cell uses 462 ranks. Its own pairLane has the same
+k−3 identity. For a step retain all term and scalar bounds.
+With B=2^144 and each of the 48 compared fields below B/2, put
+a B/2 sentinel in each minuend field. Subtract the packed subtrahend.
+No borrow crosses a field and each surviving sentinel bit is equivalent
+to the original weak inequality. Check bounds on both sides after
+scaling, falling back on scalar checks whenever a top bit is used.
+Padding and step comparisons taking one third of time with 60% of
+that work removed give 20%. Do not substitute a cap-nine guard here.
+
+**S, 15%.** Load20Stage1 establishes q1, Tree.test a1 t1, from 64
+leaf checks and 63 joins. At depth one use the existing phase equality
+and [lastThree route](ReaderTime2752.md) to compare legacy hits at
+the actual key. A tree read on a matching stored key returns its leaf,
+whose correctness comes from the old test. Use the current test at
+every miss and reassemble by Tree.join. No identical shapes or new
+assumption about depth four is needed. This is separate from L's
+candidate generation. The scenario assumes 30% hits with half of
+their former cost saved. Check hit rate on the chosen split first.
+
+## Reproduction and pilots
+
+Run the same counter with the ranked TSV as a second argument.
+It verifies the baseline totals, table lengths, exact matches for
+M and F, factor divisibility and prototype decoding. Full stdout
+SHA-256 `ed6523d59abe2efcd97f69774c452cd44a71f70e43f773c9ab63329c35a21f69`.
+No private inventory or generated witnesses are included.
+
+For size, try Profile28B9 plus its H checks and a complete Run consumer,
+then F with D on one early triangle and one late triangle. For time,
+try Load21A and a full consumer, and Cell12_16StepG together with
+the receipt. Record the sum of producer and consumer seconds and peak
+resident memory separately. Neither timing only the new producer nor
+timing a reflexive equality measures the full cost.
