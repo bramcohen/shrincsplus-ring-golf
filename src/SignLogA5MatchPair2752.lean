@@ -46,7 +46,7 @@ theorem MatchedRow.run (x : MatchedRow h A c b s j n k r) (oracle : Hash)
     ∃ u p i, Issue.Prefix image oracle Issue.ownerStop s u i ∧
       Issue.TracePrefix oracle Issue.ownerStop s u i [request s] ∧ i ≤ 7*c j+55 ∧
       WriteAt h A c j s u (oracle (request s)) m p ∧
-      TwinSpec s (oracle (request s)) (c j) p ∧ Returned h c s u j n (k+r+1) := by
+      TwinSpec s (oracle (request s)) (c j) p ∧ Returned h A c s u j n (k+r+1) := by
   have lo : 1 < j := by omega
   have parent : TopHash.parent s ≠ s.getReg .x6 :=
     fun eq => Nat.not_lt.mpr deep ((x.layout.branch lo hi x.hit.ptr (x.active hi).root).mp eq)
@@ -65,14 +65,14 @@ theorem Sound.matchPair (ok : Sound A c L s t) (oracle : Hash) (pos : Place)
     (l : MatchedRow h A c b s j n k r) (z : MatchedRow h A c d t j n k r)
     (deep : 4 ≤ j) (hi : j < h.count) (draw : Drawn c j n)
     (room : endAt s j < limitAt s j) (limit : limitAt t j = limitAt s j)
-    (desc : t.getMem (framePtr (j/2)+8) = s.getMem (framePtr (j/2)+8))
+    (desc : TopSeek.word t (framePtr (j/2)) 12 = TopSeek.word s (framePtr (j/2)) 12)
     (header : t.getMem (framePtr j+32) = s.getMem (framePtr j+32))
     (tag : (s.getMem (framePtr j+32)).toNat % 4096 = 1536)
     (tree : t.getMem 0x2008 = s.getMem 0x2008)
     (place : (s.getMem 0x2008).toNat = Packets.pos pos)
     (same : t.getReg .x26 = s.getReg .x26) :
     ∃ u v, OwnerWalk oracle pos s t u v (7*c j+55) ∧ Sound A (bump c j 1) L u v ∧
-      Returned h c s u j n (k+r+1) ∧ Returned h c t v j n (k+r+1) ∧
+      Returned h A c s u j n (k+r+1) ∧ Returned h A c t v j n (k+r+1) ∧
       v.getReg .x26 = u.getReg .x26 := by
   have lo : 1 < j := by omega
   have other : endAt t j < limitAt t j := by
