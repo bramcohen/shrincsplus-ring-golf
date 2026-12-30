@@ -39,11 +39,11 @@ theorem loggedSearch (ring : Ring retryExtra old dec p n k s) (primed : Primed p
   have hi : (height p).value.toNat ≤ 6 := by cases height p <;> decide
   have low : Seeded entry s :=
     fun x hx => (ring.extra x (.inl (.inr (.inl hx)))).trans (seed x hx)
-  obtain ⟨x,y,run,extra,modelExtra,fields,trace,log⟩ := RingRows.Twin.clearLogged (d := (height p).value.toNat) (s := s) (t := t) h (RingRows.ringPosition ring)
+  obtain ⟨x,y,run,extra,modelExtra,fields,physical,trace,log⟩ := RingRows.Twin.clearLogged (d := (height p).value.toNat) (s := s) (t := t) h (RingRows.ringPosition ring)
     ⟨ring.pc,ring.base,congrArg BitVec.toNat ring.height,ring.parameters.caps⟩
     ⟨primed.pc,primed.stack,congrArg BitVec.toNat primed.height,primed.parameters.caps⟩
     lo hi eq guard low other legal digit
-  obtain ⟨u,lu,fu,ku,ex,lc,lh,_⟩ := seekHeaders (d := height p) h ring.parameters run.l
+  obtain ⟨u,lu,fu,ku,ex,lc,lh,ia,da,la⟩ := seekHeaders (d := height p) h ring.parameters run.l
   obtain ⟨v,rv,fv,kv,mex,rc,rh,j,dry,jl⟩ := seekHeaders (d := height p) h primed.parameters run.r
   obtain ⟨_,_,data⟩ := run.copied
   have fix := data.left.fixed data.right ((salt.seek run.l.storage).eq (primed.salt.seek run.r.storage))
@@ -51,6 +51,10 @@ theorem loggedSearch (ring : Ring retryExtra old dec p n k s) (primed : Primed p
   have labels : SameLabels (height p).value.toNat x y := data.label
   have full := extra.trans ex
   have price := RingRows.LogCharge.price_bound lo hi
+  obtain ⟨ib,tb,lb⟩ := physical
+  have out : good h ownerStop (.leaf p) x u ia := ⟨da.1,[],da.2,by simp⟩
+  have actual : ∃ k, good h ownerStop (.leaf p) s u k ∧ k ≤ 33688579 :=
+    ⟨_,goodTrans _ _ _ _ _ _ _ _ tb out,by omega⟩
   obtain ⟨i,tr,il⟩ := trace
   have post : good h ownerStop (.leaf p) y v j := ⟨dry.1,[],dry.2,by simp⟩
   have keptFields (k : Fin 4) : RingFields k u := by
@@ -60,7 +64,7 @@ theorem loggedSearch (ring : Ring retryExtra old dec p n k s) (primed : Primed p
   refine ⟨u,v,⟨⟨run.left.trans lu,run.right.trans rv,fu,fv,?_,base.seek fu.ready fv.ready,
     primed.seek fv.ready fv.storage,fix.move ku.inputs kv.inputs,labels.move hi ku kv⟩,
     seekFrame fu full,fun q hq => full q (.inr (.inr hq)),
-    fun q hq => (modelExtra.trans mex) q (.inr (.inr hq)),⟨lc,rc⟩,⟨lh,rh⟩,keptFields,_,
+    fun q hq => (modelExtra.trans mex) q (.inr (.inr hq)),⟨lc,rc⟩,⟨lh,rh⟩,keptFields,actual,_,
     goodTrans _ _ _ _ _ _ _ _ tr post,by omega⟩,x,log,ku⟩
   intro i hi j hj
   rw [fv.ready.records i hi,fu.ready.records i hi,eq.byte_eq i hi j hj]
