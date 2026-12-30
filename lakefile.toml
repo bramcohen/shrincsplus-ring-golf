@@ -4966,6 +4966,8 @@ globs = [
   "SignLogLowerFrame2752",
   "SignLogLowerReturnBuild2752",
   "SignLogLowerReturnLead2752",
+  "SignLogLowerReturnSeek2752",
+  "SignLogLowerReturnSetup2752",
   "SignLogMarkGate2752",
   "SignLogMarkTail2752",
   "SignLogMarkedOrders2752",
