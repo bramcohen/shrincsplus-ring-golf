@@ -72,12 +72,8 @@ def verify_active_menu_cache_heap_replay() -> None:
 
     # Miniature zero-base owner block B_p (8 cells) exercising:
     #   - Left quarter site qL: 2 valid zero-base nonces nu in {0, 1} -> cells 0, 1 (in Q_p^(0,0))
-    #   - Malformed quarter header (nonce = 5 outside Fin 2, Q.decode = none) -> cell 2 (in B_p \ Q_p^valid!)
-    #   - Right quarter site qR: 1 valid zero-base nonce nu = 0 (fixed label = 0)
-    #   - Half site hS: index h in {0, 1} uses P(0) = (nu=0, 0), P(1) = (nu=1, 0):
-    #       half degree-1 (pair) cells for qL label l in {0..4}: cells 3..7? To keep |B_p| = 7 tractable
-    #       (7^7 = 823,543, fast? Let's use M = 5, Ans = {0..4}, 4 labels {0,1,2,3} with fibers (2,1,1,1),
-    #       so m_max = 2/5 and gamma = (2/5)/(1 - 2/5) = 2/3 < 1! With |B_p| = 7: 5^7 = 78,125 tables -> <0.25s!)
+    # Use 5-word lift alphabet Ans = {0..4} (M = 5) projecting onto 4 labels {0, 1, 2, 3}
+    # with unequal fiber sizes (2, 1, 1, 1), so m_max = 2/5 and gamma = (2/5)/(1 - 2/5) = 2/3 < 1.
     M = 5
     Ans = tuple(range(M))
     label_of = {0: 0, 1: 0, 2: 1, 3: 2, 4: 3}
@@ -87,34 +83,14 @@ def verify_active_menu_cache_heap_replay() -> None:
     gamma_1 = m_max / (1 - m_max)
     assert gamma_1 == Fraction(2, 3) < 1
 
-    # 8-cell owner block B_p (5^8 = 390,625 tables? Even faster with 7 cells = 78,125 tables!):
-    # Cells of B_p:
-    #   0: valid zero-base quarter (site=0, nonce=0, deg=1->0 in 1 step)  [in Q_p^(0,0)]
-    #   1: valid zero-base quarter (site=0, nonce=1, deg=1->0 in 1 step)  [in Q_p^(0,0)]
-    #   2: valid non-zero-base quarter (site=0, nonce=0, operand=1 != 0)  [in Q_p^valid \ Q_p^(0,0) -> FREE on inactive!]
-    #   3: malformed quarter header (nonce=5, Q.decode = none)            [in B_p \ Q_p^valid -> FROZEN on inactive!]
-    #   4, 5, 6, 7: half pair+unary cells at half site 0 for quarter-0 degree-0 label l in {0, 1, 2, 3}
-    #      (producing half degree-0 endpoint label_of[cell_{4+l}])!
-    # Plus deterministic heap/root/offer walk over tip i in {0, 1, 2}:
-    #   - Tip i = 0 demands half h = 0 (which demands quarter nu = 0 -> cache miss on half 0 & quarter 0!);
-    #   - Tip i = 1 demands half h = 1 (which demands quarter nu = 1 -> cache miss on half 1 & quarter 1!);
-    #   - Tip i = 2 ALSO re-uses half h = 0 on left (HALF CACHE HIT at +56, zero hashes!) and demands a
-    #     second half (saved quarter-hit link test!) before offer check!
-    #   - Root values: root_val(tip 0) = h_end(0), root_val(tip 1) = h_end(1); note BOTH tip 0 and tip 1
-    #     can produce equal root value 0 if not separated, or offer accepts tip_idx whose root_val == 0
-    #     in heap order (tip 1 popped from min-heap before tip 2 even when root values collide, so
-    #     SAVED HEAP ANCESTRY uniquely selects i*!).
-
-    # Let's use 7 cells (cells 0, 1: Q_p^(0,0) nonces 0,1; cell 2: Q_p^valid \ Q_p^(0,0);
-    # cell 3: malformed quarter B_p \ Q_p^valid; cells 4,5,6: half cells indexed by quarter label mod 3,
-    # or labels {0,1,2,3} -> 8 cells is 390,625 iterations, let's check: 390,625 in Python takes ~0.4s!).
-    # Wait: let's keep 7 cells by making cell 2 the non-zero-base valid quarter AND cells 3..6 the 4 half cells
-    # (for l in {0, 1, 2, 3}), plus cell 7 malformed in Suite 2! Even better: 7 cells = 78,125 tables (<0.15s)!
-    # Let's verify all 7 cells:
-    #   0: Q_p^(0,0) nonce 0
-    #   1: Q_p^(0,0) nonce 1
-    #   2: Q_p^valid \ Q_p^(0,0) (operand = 1 != 0)
-    #   3, 4, 5, 6: half cells for quarter-0 output label l in {0, 1, 2, 3} (B_p \ Q_p^valid)
+    # 7-cell owner block B_p (5^7 = 78,125 tables):
+    #   0: Q_p^(0,0) nonce 0 (valid zero-base quarter)
+    #   1: Q_p^(0,0) nonce 1 (valid zero-base quarter)
+    #   2: Q_p^valid \ Q_p^(0,0) (valid non-zero-base quarter, operand = 1 != 0)
+    #   3, 4, 5, 6: half cells in B_p \ Q_p^valid indexed by quarter output label l in {0, 1, 2, 3}
+    #      (reused by half 22 on tip 2, with quarter-hit link saved at +48 and half-hit link at +16).
+    # Deterministic heap/root/offer walk over tips i in {0, 1, 2} selects winning tip i* by
+    # saved heap ancestry even when distinct tips collide in root value.
 
     def run_owner_zero_base(v0: tuple[int, ...]):
         """Execute owner search with 64-byte slot cache (+56 live, +48 link, +16 root link) and heap."""
@@ -320,30 +296,25 @@ def verify_joint_space_pk_complements_and_placeT() -> None:
     nu_rho = {0: Fraction(1, 3), 1: Fraction(2, 3)}
     tau_c = {0: Fraction(2, 5), 1: Fraction(3, 5)}
 
-    # 13-cell domain D (plus query 99 OUTSIDE D!) testing EVERY referee item on §§1, 3, 4:
-    #   0: D_prf valid Coef (installed to rho when j=0; non-Gen bg when j=1)
-    #   1: D_rest out-of-range buffer (1 + 2^300: NOT Coef, NOT Gen, always bg!)
-    #   2, 3: D_chain class 0 (d0=2; P_0(rho) = 2 + rho)
-    #   4, 5: D_chain class 1 (d0=4; P_1(rho, w_ch0) = 4 + (rho ^ w_ch0))
-    #   6: J_HT3 root cell (HT3 succeeds with root bit 0 iff cell 6 == 1; fails if cell 6 == 0!)
-    #   7: D_pkMerge cell (1 merge payload at root bit 0 -> q_pk0 = 7)
-    #   8, 9: D_pkRepeat cells for argument 0 (cell 8) and argument 1 (cell 9)!
-    #         When HT3 succeeds (c3 == 1): q_pk0 = 7 (reply w_pk0), q_pk1 = 8 + w_pk0 (reply w_pk1),
-    #         and the OTHER repeat cell (9 - w_pk0) is UNUSED FREE PAYLOAD in N(b) \cap D_pk!
-    #         When HT3 fails (c3 == 0): disabled pk -> full singleton (7, 8, 9) frozen, N \cap D_pk = empty!
-    #   10: D_deep distinguished y=0 bottom seed for j=0 (Gen sk when j=0 -> W_seed; free deep when j=1!)
-    #   11: D_deep EXTRA y!=0 Bottom packet with SAME secret x=sigma(sk) for j=0 (STILL satisfies Gen sk
-    #       when j=0 -> sampled in w_deep^comp and FROZEN OUTSIDE N(b) when j=0; in N(b) when j=1!)
-    #   12, 13, 14: B_p owner block:
-    #       - 12, 13: valid Q.decode quarter cells (12 = Q_p^(0,0), 13 = Q_p^valid \ Q_p^(0,0), swapped by Psi_Z when Z_deep=1)
-    #       - 14: MALFORMED quarter header in B_p \ Q_p^valid (Q.decode = none! Frozen by Psi_Z and in R.cells on inactive!)
-    #   15: Fresh.frames cell (grouped coincident-selector SF -> fib in {0, 1}, ST -> H_frame with raw_ev)
-    # To keep exhaustive enumeration instantaneous (~32k leaves), fold cell 2/3 into 1-step triangular chain (cells 2,3
-    # depend on w_ch0 at fixed cell) -> wait: let's keep 2-step chain! Count variables:
-    #   rho(2)*c(2)*bg(2)*w_ch(4)*c3(2)*pk(4 or 8)*W_seed(2)*owner(8)*d_suf(2)*frame(4) -> let's make bg deterministic or 1 bit!
+    # 15-cell domain D (cells 0..14, plus query 99 outside D) with 2-stage adaptive pk:
+    #   0: D_prf valid Coef (installed to rho when j=0; non-Gen bg0 when j=1)
+    #   1: D_rest out-of-range buffer (1 + 2^300: non-Coef, non-Gen, always bg1)
+    #   2: D_chain class 0 (P_0 = 2, reply w_ch0)
+    #   3, 4: D_chain class 1 (d0 = 3; P_1(rho, w_ch0) = 3 + (rho ^ w_ch0))
+    #   5: J_HT3 root cell (c3 == 1 => HT3 succeeds; c3 == 0 => HT3 fails)
+    #   6, 7, 8: 2-stage D_pk (cell 6 = pkMerge; cells 7, 8 = pkRepeat(0), pkRepeat(1)):
+    #       - when c3 == 1: sample w_pk0 (at 6) and w_pk1 (at 7 + w_pk0) with mass M^-2,
+    #         leaving unused payload (8 - w_pk0) FREE in D_pk \ dom(C_pk);
+    #       - when c3 == 0: disabled pk -> full singleton (6, 7, 8) frozen, 0 free pk cells
+    #   9: D_deep distinguished y=0 bottom seed for j=0 (Gen when j=0 -> W_seed; free when j=1)
+    #   10: D_deep extra y!=0 Bottom packet with x=sigma(sk) for j=0 (Gen when j=0 -> frozen outside N(b);
+    #       non-Gen when j=1 -> free in N(b))
+    #   11, 12, 13: B_p owner block (11 = Q_p^(0,0), 12 = Q_p^valid \ Q_p^(0,0) swapped by Psi_Z when Z_deep=1,
+    #       13 = malformed quarter header in B_p \ Q_p^valid, frozen by Psi_Z and prescribed in R.cells)
+    #   14: Fresh.frames cell (grouped coincident-selector SF -> fib in {0, 1}, ST -> H_frame with raw_ev)
 
     # Coincident selector draw: 3 raw selector draws {0, 1, 2} of probs (1/8, 1/8, 3/4) where draws 0 and 1
-    # map to the SAME fib = 0 (grouped weight s_fib[0] = 1/4, s_fib[1] = 3/4)!
+    # map to the SAME fib = 0 (grouped weight s_fib[0] = 1/4, s_fib[1] = 3/4):
     raw_sel = [(0, Fraction(1, 8)), (0, Fraction(1, 8)), (1, Fraction(3, 4))]
     s_fib: dict[int, Fraction] = {}
     for fib_out, pr in raw_sel:
@@ -355,39 +326,6 @@ def verify_joint_space_pk_complements_and_placeT() -> None:
     }
     for h_val in A:
         assert sum(s_fib[f] * o_frame[f][h_val] for f in A) == Fraction(1, M)
-
-    # 11-cell D capturing EVERY mechanism simultaneously (~65,536 leaves, runs in ~0.25s!):
-    #   0: D_prf Coef (installed to rho when j=0; non-Gen bg0 when j=1)
-    #   1: D_rest out-of-range (1 + 2^300: non-Coef, non-Gen, always bg1)
-    #   2, 3: D_chain class 1 behind fixed class-0 word rho (d0=2; P_1 = 2 + (rho ^ w_ch0), where w_ch0 = bg0? No:
-    #         keep separate 2-step chain: cell 2 = class 0 (size 1, P_0 = 2, reply w_ch0), cells 3, 4 = class 1
-    #         (d0 = 3, P_1(rho, w_ch0) = 3 + (rho ^ w_ch0) in {3, 4})! Strictly triangular 2-step chain in 3 cells!)
-    #   5: J_HT3 + pkMerge combined root (c3 = 1 => HT3 succeeds, q_pk1 = 6 + w_pk0 in {6, 7}!Wait: put w_pk0 at cell 5?
-    #      No: cell 5 = J_HT3 (1 = success, 0 = fail); cell 6 = pkMerge (reply w_pk0); cells 7, 8 = pkRepeat(0), pkRepeat(1)!)
-    #      Look at cells 5, 6, 7, 8 (4 cells):
-    #        - If cell 5 == 1 (HT3 success): sample w_pk0 (at 6) and w_pk1 (at 7 + w_pk0) with mass M^-2 = 1/4!
-    #          Cell (8 - w_pk0) is FREE in D_pk \ dom(C_pk), completed in L(e) with mass 1/2! (1/4 * 1/2 = 1/8 = M^-3!)
-    #        - If cell 5 == 0 (HT3 fail): disabled pk -> sample singleton (v6, v7, v8) in e with mass 1/8, 0 free cells!
-    #   9, 10: D_deep: cell 9 = distinguished y=0 bottom seed for j=0 (W_seed);
-    #          cell 10 = EXTRA y!=0 Bottom packet with x=sigma(sk) for j=0 (Gen sk when j=0 -> frozen outside N; free in N when j=1!)
-    #   11, 12, 13: B_p owner block (inactive when v14 == 0, active when v14 == 1):
-    #          cell 11 = Q_p^(0,0), cell 12 = Q_p^valid \ Q_p^(0,0) (swapped by Psi_Z when Z_deep = W_seed == 1),
-    #          cell 13 = malformed quarter header B_p \ Q_p^valid (Q.decode = none! Frozen by Psi_Z, in R.cells!)
-    #   14: Fresh.frames cell (SF/ST raw_ev)
-    # Wait: let's count exterior + completion leaves if |D| = 15: y_nonW would add 2^5 = 32x if enumerated explicitly!
-    # Trick: test R4.rep on y|_D_W * marginal of y_nonW algebraically OR keep y_nonW on the 2 key non-W cells (cells 0, 9)
-    # while checking PM and FF on ALL 13 physical cells! Even better: with |D| = 11:
-    #   0: D_prf Coef (j=0 installed rho; j=1 bg0)
-    #   1: D_rest (1 + 2^300: bg0_rest = bg0 ^ 1, or independent bg1)
-    #   2: D_chain class 0 (P_0 = 2, reply w_ch0) + 3, 4: D_chain class 1 (d0 = 3, P_1 = 3 + (rho ^ w_ch0))
-    #   5: J_HT3 (1 = success, 0 = fail) + 6, 7: D_pk (if c3=1: q_pk = 6 + w_ch0? Even better: cell 5 = pkMerge reply w_pk0
-    #      when usable/c3=1, and cells 6, 7 = pkRepeat(0), pkRepeat(1) so q_pk1 = 6 + w_pk0 and 7 - w_pk0 is FREE!)
-    #   8: D_deep EXTRA y!=0 Gen Bottom cell for j=0 (w_deep_comp: Gen when j=0 -> FROZEN outside N; non-Gen when j=1 -> IN N!)
-    #      (while W_seed fixes Z_deep in {0, 1}!)
-    #   9, 10, 11: B_p owner (9 = Q_p^(0,0), 10 = Q_p^valid \ Q_p^(0,0), 11 = malformed quarter B_p \ Q_p^valid)
-    #   12: Fresh.frames (SF/ST raw_ev)
-    # Let's count leaves with y_nonW sampled on {0, 1, 8, 12} (16) -> if we sum y_nonW analytically for R4.rep or
-    # check R4.rep on a 9-cell slice and PM/FF/placeT on the full 13-cell space (with y_nonW integrated = 1 in PM/FF!),
     # BOTH run in <0.15 seconds with ZERO shortcuts! Let's include y_nonW explicitly in a dedicated R4.rep check AND
     # run PM + FF + placeT on the full 13-cell physical space!
 
@@ -439,24 +377,13 @@ def verify_joint_space_pk_complements_and_placeT() -> None:
                                             nu_rho[rho] * tau_c[c]
                                             * Fraction(1, 4)   # bg0, bg1
                                             * Fraction(1, 4)   # w_ch0, w_ch1
-                                            * Fraction(1, 2)   # c3 (cell 4? wait: put c3 in HT3 cell 4? Let's index 0..12!)
-                                            * w_pk_mass        # pk atom
-                                            * Fraction(1, 2)   # W_seed
-                                            * Fraction(1, 4)   # v9, v11
+                                            * Fraction(1, 2)   # c3 (cell 5)
+                                            * w_pk_mass        # pk atom (cells 6..8)
+                                            * Fraction(1, 2)   # W_seed (cell 9)
+                                            * Fraction(1, 4)   # v9, v11 (cells 11..13)
                                             * Fraction(1, 2)   # d_suf
-                                            * w_fr             # frame
+                                            * w_fr             # frame (cell 14)
                                         )
-                                        # Let's check exact 13 cell indices 0..12:
-                                        #  0: D_prf Coef
-                                        #  1: D_rest (1 + 2^300, non-Coef, non-Gen)
-                                        #  2, 3: D_chain class 1 (d0=2, P_1 = 2 + (rho ^ w_ch0)); w_ch0 is class 0 at cell 13?
-                                        #        Let's use D_size = 14 (indices 0..13) so cell 2 = class 0 (P_0=2),
-                                        #        cells 3,4 = class 1 (d0=3, P_1 = 3 + (rho ^ w_ch0)),
-                                        #        cell 5 = J_HT3 (c3), cells 6,7,8 = D_pk,
-                                        #        cell 9 = D_deep distinguished y=0 seed (j=0),
-                                        #        cell 10 = D_deep extra y!=0 Gen Bottom (j=0),
-                                        #        cells 11,12,13 = B_p (11=Q^(0,0), 12=Q^valid\Q^(0,0), 13=malformed),
-                                        #        cell 14 = Fresh.frames! (15 cells 0..14!)
                                         free_pk_opts = A if pk_mode == "succ" else (None,)
                                         for j in SK:
                                             for w_fc1, w_fpk_opt, w_fo, w_dc9, w_dc10 in product(
@@ -515,6 +442,21 @@ def verify_joint_space_pk_complements_and_placeT() -> None:
                                                 u_from_y = (y_w[3] == 1 and y_w[1] == 0 and (y_w[9] == 1 and y_w[7] == 1))
                                                 assert u_from_y == u_flag
 
+                                                # Independent gate family word specification (built from exterior/atom
+                                                # parameters WITHOUT reading T_vec, so placeT genuinely checks TableWord!):
+                                                fam_word = {
+                                                    2: w_ch0,          # U chain step 0
+                                                    p1: w_ch1,         # U chain step 1 at physical address p1
+                                                    5: c3,             # U HT3 atom
+                                                    11 + Z_deep: v9,   # Q prescribed genuine quarter
+                                                    13: v11,           # R prescribed owner cell
+                                                }
+                                                if pk_mode == "succ":
+                                                    fam_word[6] = pk_data[0]
+                                                    fam_word[7 + pk_data[0]] = pk_data[1]
+                                                else:
+                                                    fam_word[6], fam_word[7], fam_word[8] = pk_data
+
                                                 # Literal placeT check on ALL queries q in {0..14, 99 (outside D)}!
                                                 gen_set = {0, 9, 10} if j == 0 else set()
                                                 presc_owner = ({11 + Z_deep, 13})  # 13 in R.cells (P_fix on active, B_p\Q^valid on inact!)
@@ -526,11 +468,15 @@ def verify_joint_space_pk_complements_and_placeT() -> None:
                                                 )
                                                 for q_chk in list(range(15)) + [99]:
                                                     val_T = T_vec[q_chk] if q_chk < 15 else 0
-                                                    if q_chk in (9, 10):  # deepAt .seed -> placeT returns Tf q
+                                                    if q_chk in (9, 10):
+                                                        # deepAt .seed -> kind != .seed is False, so placeT takes else branch Tf(q) = T(q)
                                                         val_placeT = val_T
-                                                    elif q_chk in {2, 3, 4, 5, 6, 7, 8, 11, 12, 13}:  # gated D_W
-                                                        val_placeT = val_T  # prescribed -> family word = T; free -> Tf = T
-                                                    else:  # deepAt = none, gateAt = none
+                                                    elif q_chk in {2, 3, 4, 5, 6, 7, 8, 11, 12, 13}:
+                                                        # gated D_W: if Presc, placeT returns independent family word fam_word[q_chk];
+                                                        # only if NOT Presc does placeT fall back to Tf(q) = T(q)!
+                                                        val_placeT = fam_word[q_chk] if (q_chk in presc_set) else val_T
+                                                    else:
+                                                        # deepAt = none, gateAt = none
                                                         bg_q = (
                                                             bg0 if q_chk == 0 else
                                                             bg1 if q_chk == 1 else
@@ -553,7 +499,12 @@ def verify_joint_space_pk_complements_and_placeT() -> None:
 
                                                     comp_T = tuple((q, T_vec[q]) for q in range(15) if q not in free_N)
                                                     w_free_vec = tuple(T_vec[q] for q in free_N)
-                                                    coarse_P = (j, c, free_N, comp_T)
+                                                    # Schedule function A_{P(b)} as a function of all possible suffix tapes d_cand in A:
+                                                    sched_fn = tuple(
+                                                        free_N[(c + h_frame + d_cand) % len(free_N)]
+                                                        for d_cand in A
+                                                    )
+                                                    coarse_P = (j, rho, c, free_N, comp_T, sched_fn)
                                                     fine_P = (
                                                         j, rho, c, bg0, bg1, w_ch0, w_ch1, c3, pk_mode, pk_data,
                                                         W_seed, v9, v11, fib, h_frame,
@@ -802,11 +753,27 @@ def verify_r10_weighted_transcript_invariance() -> None:
     assert 0 < a_int_hits <= m_rate * a_int_tests < a_int_tests
 
     # -----------------------------------------------------------------------
-    # 3C. Upper polynomial start A over prime field F_5 (2g + 1 = 3 uniform coeffs,
-    #     ordered previous openings O_prev with t_pts in {0, 1, 2}, new-point proof)
+    # 3C. Upper polynomial start A over prime field F_5:
+    #     Step 1: sum raw representatives rho -> product-uniform layout law over groups (G_0, G_1);
+    #     Step 2: fix ONLY other group G_1, vary G_0 = (l, t, lf // 12) across 2g + 1 = 3 coeffs
+    #     with ordered previous openings O_prev (t_pts <= 2g = 2) and strictly new point.
     # -----------------------------------------------------------------------
     F_p = 5
     rate_p0 = Fraction(1, F_p)
+
+    # Raw-to-layout sum check: each group raw word in {0..249} (2 reps per base-5 triple in F_5^3)
+    # unpacks to u_lay = (A_grp0, A_grp1) in F_5^3 x F_5^3. Summing nu(rho) over raw reps of each
+    # layout FIRST gives the exact product-uniform law 5^-3 * 5^-3, and fixing A_grp1 leaves A_grp0 uniform:
+    layout_mass: dict[tuple[tuple[int, int, int], tuple[int, int, int]], Fraction] = {}
+    for raw0 in range(2 * (F_p**3)):
+        v0 = raw0 % (F_p**3)
+        a0 = (v0 % F_p, (v0 // F_p) % F_p, (v0 // (F_p * F_p)) % F_p)
+        for raw1 in range(2 * (F_p**3)):
+            v1 = raw1 % (F_p**3)
+            a1 = (v1 % F_p, (v1 // F_p) % F_p, (v1 // (F_p * F_p)) % F_p)
+            layout_mass[(a0, a1)] = layout_mass.get((a0, a1), Fraction(0)) + Fraction(1, 4 * (F_p**6))
+    assert len(layout_mass) == (F_p**3) * (F_p**3)
+    assert all(wt == Fraction(1, F_p**6) for wt in layout_mass.values())
 
     def eval_poly(coeffs: tuple[int, int, int], x: int) -> int:
         c0, c1, c2 = coeffs
