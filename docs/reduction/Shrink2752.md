@@ -2055,3 +2055,5 @@ Support.routes` by reduction and substitute in routes_ok. Check the
 individual right lists against the original in the generator too.
 The first pilots are 900 and 503. An independent integer reconstruction
 matched all 16,904 and 14,552 nonzero endpoints respectively.
+
+The two pilots at 900 and 503 retain all 610 kernel checks. Combined size 231,517 plus the shared 840-byte producer, down 511,737 bytes. The standalone producer also combined swapped cuts and canceled a zero coefficient correctly. Each audit prints order_ok, routes_ok, sameRoutes and original. Each deployment prints order_ok and routes_ok. All reports await the queue.
