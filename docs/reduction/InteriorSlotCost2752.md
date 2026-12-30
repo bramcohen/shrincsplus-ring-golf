@@ -118,3 +118,25 @@ with the independent Python reference. Measure the proof check
 with asynchronous elaboration disabled. The timing probe only
 measures arithmetic. The eventual proof needs equality of each
 coordinate and the uncompressed representation.
+
+## Ordinary arithmetic timing
+
+Run `python3 -I -B docs/reduction/scripts/InteriorSlotCost2752.py`
+into a temporary Lean file and check it with Lean 4.33.1, -j1.
+The 34 declarations cover all 272 ordinary flags of band
+(16,21,4,1,false). Each declaration compares the sum of the
+eight packed results with the Python sum. This timing checksum
+alone would not certify individual outputs. In the probe a
+failed root check returns a zero sentinel. The formal version
+must use the fallback described above.
+
+The direct Nat version took 620 ms cumulative profiler type
+checking, 457 MB peak RSS and 5.16 s for the whole run including
+startup and the nine expanded tariff definitions. The same
+test with overloaded arithmetic took 1.43 s type checking.
+Scaling 620 ms by 1,589,312/272 yields 3,623 seconds, about
+1.01 hours, for the ordinary arithmetic alone. Literal y
+inputs exclude transport, site evaluation, eligibility,
+vector selection, terminal charges and certificate management.
+The temporary file is a benchmark only. Do not repeat the
+tariff definitions for every band in the aggregate.
