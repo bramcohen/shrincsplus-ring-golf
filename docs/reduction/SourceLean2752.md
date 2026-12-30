@@ -647,3 +647,5 @@ For the synthetic single-panel arithmetic check four Python reference
 sums (including q=28, A=9, B=10, T=9) agreed with the isolated Lean
 digit calculation, 2.977 seconds including startup and 400654336 bytes
 sampled peak. This measurement excludes generating the actual fees.
+
+[SourceWidePanel2752](../../src/SourceWidePanel2752.lean) uses one common reverse degree for the entire weighted rear sum.

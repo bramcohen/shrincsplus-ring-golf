@@ -5475,6 +5475,7 @@ globs = [
   "SourceWalkGrid2752",
   "SourceWalkReceipt2752",
   "SourceWalkSparse2752",
+  "SourceWidePanel2752",
   "SourceWidthShare2752",
   "Sparse",
   "Split",
