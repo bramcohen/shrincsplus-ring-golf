@@ -1,5 +1,5 @@
 import SignLogCapChildDeep2752
-import SignLogCapPairRun2752
+import SignLogCapChildWrites2752
 
 /-! See docs/reduction/SignLogCapChildInsert2752.md, "One recursive extension". -/
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
@@ -9,7 +9,7 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open HT3.Matched (Table old)
 open Signer.Scan.Stores.OwnerOffer (Entry Tree)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
-open SignerLog.Scan.PathWindow.OwnerPair (nonroot_new)
+open SignerLog.Scan.PathWindow.OwnerPair (nonroot_stored)
 open OwnerMatched (request)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 set_option autoImplicit false
@@ -39,8 +39,9 @@ theorem deepExtension {xs : List RowLabel}
       OccupiedFrame P s t ∧ Held Q t (i+1) (TopHash.slot s) ∧ Record t (TopHash.slot s) xs[n] ∧
       TopHash.start t = TopHash.start s ∧ (TopHash.slot t).toNat = (TopHash.slot s).toNat+32 ∧
       extractWord32 (t.getMem (TopHash.slot s+24)) 1 = 0 ∧
-      (extractWord32 (t.getMem (TopHash.slot s+24)) 0).toNat = (h (request s)).toNat % 2^120 % m := by
-  obtain ⟨v,t,k,run,_,cost,out,agree⟩ := nonroot_new h pc pair table deep
+      (extractWord32 (t.getMem (TopHash.slot s+24)) 0).toNat = (h (request s)).toNat % 2^120 % m ∧
+      ExtensionMemory s t (TopHash.slot s) := by
+  obtain ⟨t,k,tw,run,_,cost,stored,_,v,out,agree⟩ := nonroot_stored h pc pair table deep (by omega)
   obtain ⟨ft,ctrl,silent⟩ := deepRegions out agree table lo valid fr
   have ct := silent.cache cache
   have keep := deepOccupied out agree silent hi pool oldSlots apart
@@ -54,8 +55,8 @@ theorem deepExtension {xs : List RowLabel}
   obtain ⟨data,_,tag⟩ := pairOutput out agree (by omega) (by omega)
   rw [current] at data
   refine ⟨t,k,cost,run,next,rt,x4,x7,x6,x3,zero,ct,ft,ctrl,keep,
-    heldJoin out agree valid slot (move left) (move right),data,?_,?_,cell,tag⟩
-  · exact out.startEq
-  · exact out.endEq
+    heldJoin out agree valid slot (move left) (move right),data,?_,?_,cell,tag,deepWrites stored zero⟩
+  · exact stored.startEq
+  · exact stored.endEq
 
 end Alias29.U2752.LogHeads.Bucket.Site.ChildInsert

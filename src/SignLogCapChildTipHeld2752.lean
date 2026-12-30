@@ -38,7 +38,7 @@ theorem Layout.tip (L : Layout H) {xs : List RowLabel}
       Held (L.used (bump count r)) t 0 (w (L.slot r n)) ∧
       Record t (w (L.slot r n)) xs[n] ∧ read t (L.slot r n+24) = xs[n].val % 256 ∧
       read t (L.slot r n+28) = 0 ∧ read t (f+4) = L.slot r n+32 ∧
-      TopSeek.first t (t.getReg .x4) = w (L.base r) := by
+      TopSeek.first t (t.getReg .x4) = w (L.base r) ∧ ExtensionMemory s t (w (L.slot r n)) := by
   subst n
   obtain ⟨u,t,k,cost,run,out,ct,ft,keep,tree,tip,_,data,tag,link,zero,last,_⟩ :=
     tipExtension e fr choices (L.tipPrior hi room frame) cache clear ok live older current
@@ -48,7 +48,7 @@ theorem Layout.tip (L : Layout H) {xs : List RowLabel}
     rw [w,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
   have area := (L.used_step hi room pos _).mpr (.inr rfl)
   refine ⟨t,k,cost,run,pc,rt,node,md,root,ctrl,zero,ct,ft,tipControls out e,keep,
-    ⟨tree,area,tip⟩,data,tag,link,last,?_⟩
+    ⟨tree,area,tip⟩,data,tag,link,last,?_,tipWrites e out zero⟩
   have al : (w f).toNat % 8 = 0 := by
     rw [w,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega : f < 2^64)]
     exact e.align

@@ -52,7 +52,8 @@ theorem Layout.deep {xs : List RowLabel}
       OccupiedFrame (L.used count) s t ∧ Held (L.used (Layout.bump count r)) t (i+1) (TopHash.slot s) ∧ Record t (TopHash.slot s) xs[n] ∧
       TopHash.start t = TopHash.start s ∧ (TopHash.slot t).toNat = (TopHash.slot s).toNat+32 ∧
       extractWord32 (t.getMem (TopHash.slot s+24)) 1 = 0 ∧
-      (extractWord32 (t.getMem (TopHash.slot s+24)) 0).toNat = (h (request s)).toNat % 2^120 % m := by
+      (extractWord32 (t.getMem (TopHash.slot s+24)) 0).toNat = (h (request s)).toNat % 2^120 % m ∧
+      ExtensionMemory s t (TopHash.slot s) := by
   have hi := installed.active.1
   have pos : (TopHash.slot s).toNat = L.slot r (count r) := by
     rw [← table.count,start,occ,Layout.slot]
