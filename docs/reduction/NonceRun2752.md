@@ -1005,3 +1005,58 @@ agreement there too. Therefore the query lists coincide. Applying
 kth identifies the two packet maps. Together with the supplied
 operand and release functions this yields UpperOrigin, without
 repeating any assumption about the packet on the mixed hash.
+
+## Counting the projected menu
+
+The three remaining hypotheses of signedPopulation are activity,
+rare and goodMap. Activity says every clear first inactive sign at p
+causes a repeat in the full comparison lists for its actual tuple.
+Rare bounds the number of exceptional destination copies by the
+population divided by 2^1500. GoodMap bounds the fraction of
+completions with a repeat on each remaining projected fibre by
+119808 / 2^128. The PM law alone gives no activity implication.
+For example take one successful place and a supplied cache with
+success false and empty lists on every slot. Its active predicate
+is false and there is no duplicate. Hence the extraction must
+identify success at a winning place before using inactivity.
+
+### The physical projection's atom count
+
+For a 256-bit answer a write u for the low 121 bits, v for bits
+121 through 127, t for bits 128 through 191, and w for bits 192
+through 255. The actual menuDec is u + (t mod 131) times 2^121.
+Use the label type Fin (131 times 2^121), with the same natural
+value as menuDec. In one label fibre, map a to the triple
+(v, t div 131, w). This is injective since the label recovers u
+and t mod 131, and concatenating the four fields recovers a.
+The second entry has fewer than (2^64+130) div 131 possible
+indices or exactly this many. Thus an atom has at most
+
+    B = 2^7 ((2^64+130) div 131) 2^64
+
+preimages. Write m = B / 2^256. Exact integer multiplication gives
+m ≤ (63/64) fee and (131 times 2^121) m ≤ 1 + 2^(-56).
+Summing the atom bound on the label subset gives its cardinality
+times B for the number of words mapping into it.
+
+### Two fresh coordinates
+
+For distinct i,j in Nonces p and tuple v, overwrite i,j with a,b.
+On tuples times two words exchange those two old entries with a,b.
+The operation is an involution by evaluating at i, j and elsewhere.
+Thus for any event E, its number of tuples times the square of the
+word count equals the sum over v of the number of pairs a,b making
+E true after overwrite. In particular a bound on this inner count
+uniform in v is a probability bound on E on the entire fibre.
+On each fixed v, a quarter degree-seven equality costs at most m:
+for each a, at most B values of b project to its label.
+
+More generally let X,Y map the two words separately into an input
+type I, at fixed v. Define u,w to be their fibre cardinalities
+divided by the word count. Grouping first by X and then by Y gives
+the exact fraction of pairs with X a ≠ Y b and g (X a) = g (Y b)
+as offDiag u w g. Therefore an offDiag bound of fee for each v
+suffices for every event implying this comparison after overwrite.
+Opposite-site labels are fixed in this calculation only when their
+two coordinates are untouched. There is no conditioning on earlier
+tests or on membership in the success set.
