@@ -62,8 +62,8 @@ theorem callbackReturn (h : Hash) (d : Decision (parent l) s u a)
 theorem pricedCallback (h : Hash) (env : Environment l s) (pc : s.pc = (parent l).base)
     (ctrl : s.getReg .x3 = 0xb2000) (more : count s ≠ 0) (pair : Pair (regs s)) :
     ∃ t k, Prefix image h (stop l) s t k ∧ TracePrefix h (stop l) s t k [query (parent l) s] ∧
-      FixedSegment image h (fun w => w = t) s 1 (206 + bonus l h s) ∧
-      k ≤ 207 + bonus l h s ∧ Preserved s t ∧ BankFrame s t ∧
+      FixedSegment image h (fun w => w = t) s 1 (173 + bonus l h s) ∧
+      k ≤ 174 + bonus l h s ∧ Preserved s t ∧ BankFrame s t ∧
       CallbackResult l s t (h (query (parent l) s)) := by
   obtain ⟨u,p0,q0,entry,out⟩ := priced_enter h pc ctrl env.state more pair
   obtain ⟨v,j,c,body,d,cap,missCost,_⟩ := OfferPath.afterAnswer l out env.state
@@ -74,7 +74,8 @@ theorem pricedCallback (h : Hash) (env : Environment l s) (pc : s.pc = (parent l
   have steps := body.bound
   have jb := body.steps.le_cycles
   have kb := ret.le_cycles
-  have allowance : 39 + (c+b+0) ≤ 206 + bonus l h s := by
+  -- Off the draw branch the entry, body and return cost at most 39 + 73 + 61.
+  have allowance : 39 + (c+b+0) ≤ 173 + bonus l h s := by
     unfold bonus
     split
     · omega

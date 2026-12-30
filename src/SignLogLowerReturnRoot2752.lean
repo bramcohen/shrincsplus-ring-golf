@@ -30,8 +30,8 @@ structure RootAction (h : Hash) (l : Layer) (s u t : MachineState) (k : ℕ) : P
   more : count u ≠ 0
   path : Prefix image h (stop l) s t k
   trace : TracePrefix h (stop l) s t k [query (parent l) s]
-  price : FixedSegment image h (fun w => w = t) u 1 (206 + bonus l h u)
-  cost : k ≤ 208 + bonus l h u
+  price : FixedSegment image h (fun w => w = t) u 1 (173 + bonus l h u)
+  cost : k ≤ 175 + bonus l h u
   frame : Preserved s t
   banks : BankFrame s t
   result : CallbackResult l u t (h (query (parent l) u))
@@ -75,7 +75,7 @@ theorem RootAction.resumeAt (a : RootAction h l s u t k) (hit : RootHit l I H s)
     (tree : s.getMem 0xb2008 = I.tree) (again : Again h l u t) (small : pad s < 14) :
     AtSeek l I H t ∧ Environment l t ∧ t.getMem 0xb2008 = I.tree ∧
     0 < slots t ∧ slots t + 1 = slots s ∧ pad t < 14 ∧
-    k + reserve t ≤ 208 + reserve s := by
+    k + reserve t ≤ 175 + reserve s := by
   have saved := (a.same.mem 0xb2008).trans tree
   have eq : pad u = pad s := by unfold pad; rw [a.same.mem]
   have rem : reserve u = reserve s := by unfold reserve; rw [eq]
