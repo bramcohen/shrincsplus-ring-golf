@@ -18,8 +18,8 @@ noncomputable def ordinaryNode (a : MachineState) (p : BitVec 64) : Verifier.Una
 wire later, so the two shallow marks and the quarter nonce are shared
 parameters of the two sides. -/
 structure OrdinaryRows (x : Paid) (a : MachineState) : Prop where
-  read : ∀ {d w z s i b u t : MachineState} {y : ℕ} (r : Retained x d w z s i),
-    Front x d w y u z a b → Launch x d w → Held a b s t →
+  read : ∀ {d w z s i b u d₀ w₀ z₀ : MachineState} {y : ℕ} (r : Retained x d w z s i),
+    Front x d₀ w₀ y u z₀ a b → KeptCopy a s →
     let D := RingWalk.fields r.a r.wire
     let j := Forward.direction (Forward.route r.a) 1
     let l := Forward.direction (Forward.route r.a) 0
