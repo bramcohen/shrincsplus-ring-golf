@@ -19,7 +19,7 @@ inductive BootEvents (r : MachineState) : MachineState → Prop
       2 ≤ j → j < 824 → n < cap j → listEnd s j = listStart s j + 32*n →
       Store s t u v n b → Creation j t u → BootEvents r v
   | tip {s t j a n d b} : BootEvents r s → 2 ≤ j → j < 824 →
-      TopBatch.Tip s (node j) a n d → TopBatch.FinishedTip b s t (node j) a n d →
+      n ≤ cap j → TopBatch.Tip s (node j) a n d → TopBatch.FinishedTip b s t (node j) a n d →
       BootEvents r t
   | batch {s t j im b p m xs cost} {g : HT3.Loop.Layout} : BootEvents r s →
       2 ≤ j → j < 412 → g.f = node j → g.kids = node (2*j) →
@@ -32,7 +32,7 @@ theorem BootEvents.writes {r t : MachineState} (events : BootEvents r t) : WalkW
   | read _ eq ih => exact ih.read eq
   | write _ ptr hi save ih => exact ih.write ptr hi save
   | put _ ptr lo hi room count store _ ih => exact ih.put ptr lo hi room count store
-  | tip _ lo hi input done ih => exact ih.tip lo hi input done
+  | tip _ lo hi _ input done ih => exact ih.tip lo hi input done
   | batch _ lo hi site _ _ _ _ _ input done ih => exact ih.batch lo (by omega) site input done
 
 #print axioms BootEvents.writes

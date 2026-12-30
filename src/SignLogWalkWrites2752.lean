@@ -1159,7 +1159,7 @@ theorem finish_full_tip_writes (code : CodeAt im b TopSeek.code)
     rw [addr] at tip
     have fin' := fin
     rw [addr] at fin'
-    exact (path.read keep.mem).tip (by omega) hk tip fin'
+    exact (path.read keep.mem).tip (by omega) hk full.le tip fin'
   exact ⟨t, u, _, ext, run.trans run2, keep, rfl, fin⟩
 
 #print axioms finish_full_tip_writes
