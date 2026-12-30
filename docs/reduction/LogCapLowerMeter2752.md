@@ -43,3 +43,27 @@ Prove the sum rule once for a constant interval and use each
 interval once with an arbitrary weight. Check only the capacity
 field on the bounded index types. Keep the budget combination
 at symbolic layer and use the three sum identities at the end.
+
+## Indexed insertion
+
+For termination keep only a chain of record addresses per head,
+distinct end slots, and a predicate on live records. This predicate
+can record membership in the occupied part of the child. There is no
+assumption on hash outputs or the distribution of bucket sizes.
+
+Initially each cleared head is its own end and its chain is empty.
+For a fresh slot assume that its link is zero and distinct from
+every end. The bounded machine walk takes at most 2560 steps
+including an unsuccessful comparison. On failure it jumps to miss
+with memory unchanged. On success extend the chosen chain by the
+fresh record and set its end to the fresh link. The write is at a
+previously zero pointer. On any other chain every nonterminal
+pointer is nonzero and the end is distinct, so the write preserves
+the chain. Enlarge the predicate to include the new record. The
+new end is distinct from all other ends by freshness.
+
+For a suspension it suffices to preserve pointer reads at the heads
+and the links of live records. Induct on each chain to transport it,
+including the zero at the final link. The same argument applies to
+a suspended suffix. All proofs are symbolic in the address map
+and use one application of the existing bounded walk per insertion.
