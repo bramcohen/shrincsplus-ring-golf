@@ -17,6 +17,7 @@ theorem Pool.disjoint (pool : Pool P) (cell : LinkCell P d) (hx : P x) : Separat
   have away := (pool.link cell).2.2 x hx
   have e := pool.entry x hx
   unfold Entry at e
+  have off : (8 : Word).toNat = 8 := rfl
   have pos : (x+8).toNat = x.toNat+8 := BitVec.toNat_add_of_lt (by omega)
   constructor <;> intro eq <;> have := congrArg BitVec.toNat eq <;> omega
 
@@ -24,6 +25,7 @@ theorem Pool.tag (pool : Pool P) (cell : LinkCell P d) (hx : P x) (ne : d ≠ x+
     alignToDword (x+24) ≠ alignToDword d := by
   have e := pool.entry x hx
   unfold Entry at e
+  have off : (24 : Word).toNat = 24 := rfl
   have pos : (alignToDword (x+24)).toNat = x.toNat+24 := by
     rw [alignToDword_toNat,BitVec.toNat_add_of_lt (by omega)]
     omega
@@ -34,6 +36,7 @@ theorem Pool.tag (pool : Pool P) (cell : LinkCell P d) (hx : P x) (ne : d ≠ x+
     omega
   have f := pool.entry q hq
   unfold Entry at f
+  have link : (28 : Word).toNat = 28 := rfl
   rw [alignToDword_toNat,BitVec.toNat_add_of_lt (by omega)] at pos
   have same : q = x := BitVec.eq_of_toNat_eq (by omega)
   exact ne (congrArg (· + 28) same)
@@ -50,6 +53,7 @@ theorem Inserted.newTag (ins : Inserted (.owner l) s t d)
     exact data
   have e := pool.entry x hx
   unfold Entry at e
+  have off : (24 : Word).toNat = 24 := rfl
   have pos : (alignToDword (x+24)).toNat = x.toNat+24 := by
     rw [alignToDword_toNat,BitVec.toNat_add_of_lt (by omega)]
     omega

@@ -34,6 +34,7 @@ theorem Pool.link (pool : Pool P) (cell : LinkCell P d) :
   have e := pool.entry y hy
   unfold Entry at e
   have pos : (alignToDword (y+28)).toNat = y.toNat+24 := by
+    have off : (28 : Word).toNat = 28 := rfl
     rw [alignToDword_toNat,BitVec.toNat_add_of_lt (by omega)]
     omega
   refine ⟨by omega,by omega,?_⟩
@@ -46,9 +47,9 @@ theorem Inserted.treeFrame (ins : Inserted (.owner l) s t d) (pool : Pool P)
   obtain ⟨lo,hi,away⟩ := pool.link cell
   have frame : alignToDword (t.getReg .x4+4) = (Site.owner l).childFrame b := by
     rw [ins.regs .x4 (by decide),node]
-    cases b <;> rfl
+    cases l <;> cases b <;> decide
   have near : 0x100000 ≤ ((Site.owner l).childFrame b).toNat ∧
-      ((Site.owner l).childFrame b).toNat < 0x104000 := by cases b <;> decide
+      ((Site.owner l).childFrame b).toNat < 0x104000 := by cases l <;> cases b <;> decide
   have keep (q : Word) (ne : q ≠ (Site.owner l).childFrame b) (sep : q ≠ alignToDword d) :
       (raised ((Site.owner l).returned t)).getMem q = s.getMem q := by
     change ((t.setReg .x16 (t.getReg .x8+32)).setWord32 (t.getReg .x4+4)

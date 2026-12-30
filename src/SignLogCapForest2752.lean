@@ -20,7 +20,7 @@ structure Planted (P : Word → Prop) (l : Tree) (p : Place) (s : MachineState) 
     (xs : List RowLabel) (base : Word) (ps : Fin 128 → List Word) (ends : Fin 128 → Word) : Prop where
   ptr : Append.pointer s ((Site.owner l).childFrame b + 8) = base
   bank : Bank (.owner l) s base (rowTag 0) ps ends xs
-  trees : Forest P s (top (owner (profile p))) ps
+  trees : Forest P s (top (Signer.Scan.PathWire.owner (profile p))) ps
   cells : ∀ i, LinkCell P (ends i)
 
 variable {P : Word → Prop} {s t : MachineState} {l : Tree} {p : Place}
@@ -62,7 +62,7 @@ theorem Planted.move (a : Planted P l p s b xs base ps ends) (pool : Pool P)
   refine ⟨?_,a.bank.move out.high,a.trees.move (fixed.framePool pool),a.cells⟩
   have ptr := a.ptr
   unfold Append.pointer at ptr ⊢
-  rw [WordMem.getWord32_eq,out.keep _ (by cases b <;> decide) (by cases b <;> decide)]
+  rw [WordMem.getWord32_eq,out.keep _ (by unfold Site.safe; cases l <;> cases b <;> decide) (by cases l <;> cases b <;> decide)]
   rw [WordMem.getWord32_eq] at ptr
   exact ptr
 

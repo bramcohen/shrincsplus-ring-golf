@@ -35,8 +35,8 @@ structure Insertion (P : Word → Prop) (l : Tree) (p : Place) (c : Fin (newCT 0
   reg : Encodes y (s.getReg .x13) (s.getReg .x15)
   data : Record s (s.getReg .x8) y
   tag : Append.pointer s (s.getReg .x8+24) = BitVec.ofNat 64 (rowTag 0 y).val
-  tree : EntryTree s (top (owner (profile p))) (s.getReg .x8)
-  area : Allocated P s (top (owner (profile p))) (s.getReg .x8)
+  tree : EntryTree s (top (Signer.Scan.PathWire.owner (profile p))) (s.getReg .x8)
+  area : Allocated P s (top (Signer.Scan.PathWire.owner (profile p))) (s.getReg .x8)
 
 variable {P : Word → Prop} {start s t : MachineState} {l : Tree} {p : Place}
     {b : Bool} {xs ys : List RowLabel} {j n m reserve : Nat} {y : RowLabel}

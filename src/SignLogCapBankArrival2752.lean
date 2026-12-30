@@ -28,7 +28,7 @@ theorem TwoBanks.arrival (banks : TwoBanks P l p (raised u) b xs ys) (pool : Poo
     (pc : u.pc = loc (Site.owner l).seek 18) (node : u.getReg .x4 = (Site.owner l).childFrame b)
     (pick : Pick (.owner l) (raised u) b j) (bound : j < 12250)
     (ctrl : Control l p c (raised u)) (ctx : Context p a sa (raised u))
-    (current : EntryTree (raised u) (top (owner (profile p)))
+    (current : EntryTree (raised u) (top (Signer.Scan.PathWire.owner (profile p)))
       ((Site.owner l).itemPtr (raised u) b j))
     (data : Record (raised u) ((Site.owner l).itemPtr (raised u) b j) y)
     (tag : Append.pointer (raised u) ((Site.owner l).itemPtr (raised u) b j+24) =

@@ -74,7 +74,7 @@ theorem Inserted.keepChild (ins : Inserted (.owner l) s t d)
     (raised ((Site.owner l).returned t)).getMem q = s.getMem q := by
   have frame : alignToDword (t.getReg .x4+4) = (Site.owner l).childFrame b := by
     rw [ins.regs .x4 (by decide),node]
-    cases b <;> rfl
+    cases l <;> cases b <;> decide
   change ((t.setReg .x16 (t.getReg .x8+32)).setWord32 (t.getReg .x4+4)
     ((t.getReg .x8+32).truncate 32)).getMem q = _
   refine Eq.trans (b := t.getMem q) ?_ ((congrFun ins.mem q).trans (MachineState.getMem_setMem_ne above))

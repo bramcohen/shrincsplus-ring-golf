@@ -39,7 +39,7 @@ theorem Inserted.item (ins : Inserted (.owner l) s t d)
     change (((t.setReg .x16 (t.getReg .x8+32)).setWord32 (t.getReg .x4+4)
       ((t.getReg .x8+32).truncate 32)).getWord32 (q + 0)).zeroExtend 64 =
       (t.getWord32 (q + 0)).zeroExtend 64
-    rw [BitVec.add_zero,ht,WordMem.getWord32_setWord32_ne _ _ _ _
+    rw [show q + 0 = q from BitVec.add_zero _,ht,WordMem.getWord32_setWord32_ne _ _ _ _
       (by unfold q; cases l <;> cases b <;> decide)
       (by unfold q; cases l <;> cases b <;> decide)
       (by unfold q; cases l <;> cases b <;> decide)]

@@ -29,8 +29,8 @@ theorem Planted.append (a : Planted P l p s b (xs.take j) base ps ends)
     (pend : Append.Pending s (ends k) (s.getReg .x8))
     (data : Record s (s.getReg .x8) y)
     (tag : Append.pointer s (s.getReg .x8+24) = BitVec.ofNat 64 k.val)
-    (tree : EntryTree s (top (owner (profile p))) (s.getReg .x8))
-    (area : Allocated P s (top (owner (profile p))) (s.getReg .x8))
+    (tree : EntryTree s (top (Signer.Scan.PathWire.owner (profile p))) (s.getReg .x8))
+    (area : Allocated P s (top (Signer.Scan.PathWire.owner (profile p))) (s.getReg .x8))
     (space : ∀ i, ends i ≠ s.getReg .x8+28) (distinct : ∀ i, ends k ≠ other i) :
     ∃ t n, Prefix image h ownerStop s ((Site.owner l).returned t) n ∧ n ≤ 2571 ∧
       Inserted (.owner l) s t (ends k) ∧
@@ -38,7 +38,7 @@ theorem Planted.append (a : Planted P l p s b (xs.take j) base ps ends)
       Planted P l p u b (xs.take (j+1)) base (added ps k (s.getReg .x8))
         (moved ends k (s.getReg .x8)) ∧
       Planted P l p u (!b) ys alt qs other ∧
-      EntryTree u (top (owner (profile p))) (s.getReg .x8) ∧
+      EntryTree u (top (Signer.Scan.PathWire.owner (profile p))) (s.getReg .x8) ∧
       Record u (s.getReg .x8) y ∧
       Append.pointer u (s.getReg .x8+24) = BitVec.ofNat 64 k.val := by
   have ptr : Append.bucket s = head base k := by

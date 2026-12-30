@@ -49,7 +49,7 @@ variable {l : Tree} {p : Place} {b : Bool} {base : Word} {ps : Fin 128 → List 
 
 theorem Planted.freeze (bank : Planted P l p s b xs base ps ends)
     (frame : TreeFrame A s t) (sub : ∀ w, A w → P w)
-    (trees : ∀ i, ∀ w ∈ ps i, Allocated A s (top (owner (profile p))) w)
+    (trees : ∀ i, ∀ w ∈ ps i, Allocated A s (top (Signer.Scan.PathWire.owner (profile p))) w)
     (ptr : pointer t ((Site.owner l).childFrame b+8) = pointer s ((Site.owner l).childFrame b+8))
     (heads : ∀ i, pointer t (head base i) = pointer s (head base i))
     (links : ∀ i, ∀ w ∈ ps i, pointer t (w+28) = pointer s (w+28)) :
