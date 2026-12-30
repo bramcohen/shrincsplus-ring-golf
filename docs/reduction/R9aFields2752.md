@@ -207,3 +207,8 @@ the exact compatibility test.
 ReaderFieldsAgreement2752 restricts comparison to the savedSlot
 intervals and the selected values. install_of_reads takes the
 per-visit buffer result and a comparison on equal public arguments.
+
+ReaderFieldsInstalled2752 substitutes the installed panel and the
+current public argument into install_of_reads. Applying offered_iff
+to that equality and the arrived witness yields Trial.Offered. The
+family and its agreement proof remain explicit parameters.
