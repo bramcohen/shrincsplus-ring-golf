@@ -261,3 +261,30 @@ an ordinary one.
 [SourceTicketRelation2752](../../src/SourceTicketRelation2752.lean) transports a relation closed under sums and charge through many, cook and iLayer, and proves iLayer additivity.
 
 [SourceTicketFresh2752](../../src/SourceTicketFresh2752.lean) proves the rear fresh and ordinary decomposition for arbitrary triangular suffixes, including empty supports and layers.
+
+### Cauchy products without a polynomial quotient
+
+Keep the three full coefficient indices until the last read. Define
+
+    (x ⋆ z)(n,s,j) = ∑ i≤n ∑ a≤s ∑ b≤j x(i,a,b) z(n−i,s−a,j−b).
+
+There is no finiteness premise on x or z, since each read uses finite
+ranges. In the first argument ⋆ preserves sums and chargeN and sends
+oneTicket to z. Let X,S,Y denote one-place shifts of the respective
+index with zero boundary. Each shift commutes with right multiplication
+by z. At index zero every affected term vanishes. At a successor peel
+the zero term with sum_range_succ' on the affected range and subtract
+successor from successor on the shifted tail. Hence the constant push
+
+    X (a x + b Y x + S (c x + d Y x))
+
+commutes with right multiplication too. Apply Compatible.cooked or
+Compatible.layer with P(x,y) meaning x ⋆ z = y, including the zero
+operator for empty supports. Starting at (oneTicket,z) therefore
+factors each early layer using its single unit evaluation. For rear
+apply this to the steady term of Fresh.rear. This proves the full
+coefficient identities. At n≤D only factors of degree ≤D are read.
+For triangular factors only a,b≤i and s−a,j−b≤n−i can contribute.
+At s=0 the a sum has a single term, giving the front formula.
+Thus this stronger representation implies the proposed truncated
+identities without silently dropping unsupported coefficients.
