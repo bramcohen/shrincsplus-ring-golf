@@ -467,3 +467,5 @@ words, or they both pass to the induction hypothesis on the tails.
 This argument places no restriction on words behind a skipped input.
 
 [ReaderMenuPrefix2752](../../src/ReaderMenuPrefix2752.lean) derives Request.stable for table-indexed PublicRun from initial, grant, local next and read laws plus hidden-mask soundness.
+
+[ReaderMenuScan2752](../../src/ReaderMenuScan2752.lean) proves the middle answer is unchanged when only hidden values and skipped words vary.
