@@ -1,3 +1,4 @@
+import SignLogCapFailurePrefix2752
 import SignLogRetryHandoff2752
 import SignLogLeafBuild2752
 
