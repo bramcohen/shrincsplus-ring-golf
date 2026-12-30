@@ -113,6 +113,7 @@ structure Built (l : Layer) (h : Hash) (s t : MachineState) : Prop where
   link : t.getReg .x1 = s.getReg .x1
   stack : t.getReg .x2 = s.getReg .x2
   fixed : Fixed s t
+  origin : ∃ v, LowerLeaf.All.Built l h (s.setReg .x1 0) v ∧ t = relink (s.getReg .x1) v
   cuts : ∀ g, g < groups l → ∃ a b,
     Ready l a g (s.getReg .x11) ∧ Group l h a b g (s.getReg .x11) ∧
     Segment h s (relink (s.getReg .x1) a) ∧
@@ -136,7 +137,7 @@ theorem build (h : Hash) (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0) :
   obtain ⟨t,k,c,run,price,out⟩ := LowerLeaf.All.build (s := a) h pc sp
   obtain ⟨_,tr,o,trace,len,charge⟩ := inv.trace r run
   rw [start] at trace
-  refine ⟨_,_,_,_,trace,len,by omega,?_,rfl,out.stack,out.fixed,?_⟩
+  refine ⟨_,_,_,_,trace,len,by omega,?_,rfl,out.stack,out.fixed,⟨t,out,rfl⟩,?_⟩
   · have stop : t.pc = 0 := by rw [out.pc, inv.1]; decide
     change (if t.pc = 0 then r &&& ~~~1#64 else t.pc) = _
     rw [if_pos stop]

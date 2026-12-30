@@ -28,11 +28,22 @@ theorem Cut.prepend (q : Cut l h tree t u g) (first : Segment h s t)
   obtain ⟨a,b,ready,out,r,v,w,f,x⟩ := q
   exact ⟨a,b,ready,out,first.trans r,v,w,kept.trans f,x⟩
 
+theorem other_buffer (out : GroupFrame l s t g tree) (hg : g < groups l)
+    (m : Layer) (ne : m ≠ l) : Buffer m s t := by
+  intro x lo hi
+  have sizeBound := number hg
+  have baseBound : 0x800000 ≤ bufferBase m := by cases m <;> decide
+  have disjoint : bufferBase m + 24*1134 ≤ bufferBase l ∨
+      bufferBase l + 24*1134 ≤ bufferBase m := by
+    cases l <;> cases m <;> first | exact (ne rfl).elim | decide
+  apply out.frame <;> omega
+
 structure Suffix (l : Layer) (h : Hash) (tree : Word) (g : Nat) (s t : MachineState) : Prop where
   pc : t.pc = s.getReg .x1 &&& ~~~1#64
   link : t.getReg .x1 = s.getReg .x1
   stack : t.getReg .x2 = s.getReg .x2
   prior : Prior l g s t
+  other : ∀ m, m ≠ l → Buffer m s t
   cuts : ∀ i, g ≤ i → i < groups l → Cut l h tree s t i
 
 theorem suffix (h : Hash) (sp : s.getReg .x2 = 0x18d0)
@@ -51,7 +62,7 @@ theorem suffix (h : Hash) (sp : s.getReg .x2 = 0x18d0)
       · exact ih (out.stack.trans sp) (out.next more) more (by omega)
       · have hn : n = 0 := by omega
         subst n
-        refine ⟨u,0,0,.steps (Steps.refl _),Nat.le_refl _,?_,rfl,rfl,?_,?_⟩
+        refine ⟨u,0,0,.steps (Steps.refl _),Nat.le_refl _,?_,rfl,rfl,?_,fun _ _ _ _ _ => rfl,?_⟩
         · rw [out.exit (by omega),out.link]
         · exact ⟨fun _ _ => rfl,fun _ _ _ => rfl,fun _ _ _ _ => rfl⟩
         · intro i lo hi
@@ -59,8 +70,10 @@ theorem suffix (h : Hash) (sp : s.getReg .x2 = 0x18d0)
     obtain ⟨t,j,d,rest,price,q⟩ := tail
     rw [total,total]
     refine ⟨t,_,_,run.trans rest,Nat.add_le_add cost price,?_,q.link.trans out.link,
-      q.stack.trans out.stack,head.trans q.prior,?_⟩
+      q.stack.trans out.stack,head.trans q.prior,?_,?_⟩
     · rw [q.pc,out.link]
+    · intro m ne x lo hi
+      exact (q.other m ne x lo hi).trans (other_buffer out.toGroupFrame hg m ne x lo hi)
     · intro i lo hi
       by_cases here : i = g
       · subst i
@@ -75,6 +88,7 @@ structure Built (l : Layer) (h : Hash) (s t : MachineState) : Prop where
   link : t.getReg .x1 = s.getReg .x1
   stack : t.getReg .x2 = s.getReg .x2
   fixed : Fixed s t
+  other : ∀ m, m ≠ l → Buffer m s t
   cuts : ∀ g, g < groups l → Cut l h (s.getReg .x11) s t g
 
 theorem build (h : Hash) (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0) :
@@ -91,8 +105,12 @@ theorem build (h : Hash) (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0) :
     (by cases l <;> decide) (groups l) (Nat.zero_add _)
   refine ⟨t,_,_,((Exact.steps go).trans rest).price_eq rfl rfl (Nat.zero_add _),
     Nat.add_le_add (Nat.le_refl _) price,?_,q.link.trans link,q.stack.trans same,
-    keep.trans q.prior.fixed,?_⟩
+    keep.trans q.prior.fixed,?_,?_⟩
   · rw [q.pc,link]
+  · intro m ne x lo hi
+    refine (q.other m ne x lo hi).trans (mem x ?_)
+    rintro rfl
+    cases m <;> exact absurd lo (by decide)
   · exact fun g hg => (q.cuts _ (Nat.zero_le _) hg).prepend ⟨_,_,_,.steps go⟩ keep
 
 theorem prices (l : Layer) :
@@ -102,6 +120,7 @@ theorem prices (l : Layer) :
     | .ht2 => (570411,124854769) := by
   cases l <;> decide +kernel
 
+#print axioms other_buffer
 #print axioms build
 #print axioms prices
 end Alias29.U2752.LowerLeaf.All
