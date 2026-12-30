@@ -1045,3 +1045,32 @@ separate launch obligation.
 Transcription in ReaderInstalledForward2752 puts the extra field on
 ForwardSeries extending Series. Its zero and successor proofs project to
 the unchanged column proofs. Queue verification pending.
+
+## 20. Actual seed read
+
+The seed block at 94 loads the two secret words at 16 and 24 and sets
+the third register to zero. It adds 8960 to x4 and writes this tag at
+4104. The packet words at indices 3 and 4 are zero, and 5 through 7
+are exactly Unary.words applied to the loaded triple. Index 2 is the
+existing pad. Use hashInput_eq_mkQuery with the preserved input pointer
+and length and discharge each of its eight word equalities. After the
+call, writeHash_getMem_words at the output pointer 4160 supplies the
+two loads. The third register is cleared and x3 is set to 135.
+
+```lean
+def seedNode (x : BitVec 256) : Node :=
+  ⟨x.extractLsb' 0 64,x.extractLsb' 64 64,0⟩
+
+def SeedRead (h : Hash) (s t : MachineState) : Prop :=
+  t.getReg .x3 = 135 ∧ (s.getMem 4112 = 0 → regs t =
+    seedNode (h (Unary.query (s.getMem 4096) (s.getReg .x4 + w (256*35))
+      ⟨s.getMem 16,s.getMem 24,0⟩)))
+
+theorem seedRead (h : Hash) (p : Port s) :
+    SeedRead h s (readSeed.res.toState (answer h (seed.res.toState s)))
+```
+
+Apply at the same explicit endpoint as Stamped.seedRun and seed_exact.
+In particular this statement uses the incoming base at pc 94. The
+column setup supplies that base before the call. No high digit of the
+seed reply is used.
