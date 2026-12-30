@@ -385,3 +385,7 @@ from the finite sum, decoding and deterministic replay identities.
 [NoncePhysical.physicalIssue](../../src/Uniform2752NoncePhysical.lean)
 uses physical_pm directly. actualCells rewrites the masked zeros to
 the actual ones by compute_deep. outside gives the retained read law.
+
+[NonceGate](../../src/Uniform2752NonceGate.lean) applies all_five at
+each tuple index and uses first_read for an arbitrary placement gate.
+gateCoverage needs a fresh ask witness only at the least deleted read.

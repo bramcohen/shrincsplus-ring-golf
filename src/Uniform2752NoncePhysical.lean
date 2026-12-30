@@ -59,24 +59,22 @@ def projection (p : P) :=
 def tuple (p : P) :=
   values a F ψ sd cover r idx (quarter_book hb) p (deepAtPlace p (compute p))
 
-local notation "π₀" => projection a F ψ sd cover r idx hb compute
-local notation "v₀" => tuple a F ψ sd cover r idx hb compute
 
 theorem physicalIssue (issue : P → Ω × U × S → Prop)
     (bad : Ω × U × S → Prop) (I : Ω → U → S → Prop)
     (rep : ∀ p, B × Zeros p × Tab D → (Nonces p → BitVec 256) → Prop)
     (issued : ∀ z : Ω × U × S, I z.1 z.2.1 z.2.2 → ∃ p, issue p z)
-    (activity : ∀ p z, issue p z → rep p (π₀ p z) (v₀ p z))
+    (activity : ∀ p z, issue p z → rep p ((projection a F ψ sd cover r idx hb compute) p z) ((tuple a F ψ sd cover r idx hb compute) p z))
     (rare : (∑ z, ind (bad z)) ≤ (Fintype.card (Ω × U × S) : ℚ) / 2^1500)
     (goodMap : ∀ p z, ¬ bad z →
-      (∑ x, ind (rep p (π₀ p z) x)) ≤
+      (∑ x, ind (rep p ((projection a F ψ sd cover r idx hb compute) p z) x)) ≤
         Fintype.card (Nonces p → BitVec 256) * (119808 * Short2755.Windows.floorQ : ℚ)) :
     (∑ o, ∑ u, ∑ s, ind (I o u s)) ≤
       ((Fintype.card Ω : ℚ) * (Fintype.card U * Fintype.card S : ℚ)) / 2^1500 +
       119808 * Short2755.Windows.floorQ * ∑ o, ∑ u, ∑ s,
-        Population.places π₀ (Population.Nonce.marked π₀ issue) o u s := by
-  exact Population.Nonce.hI π₀ issue bad I v₀ rep
-    (fun p t => (univ.filter (fun z => π₀ p z = t ∧ v₀ p z = 0)).card)
+        Population.places (projection a F ψ sd cover r idx hb compute) (Population.Nonce.marked (projection a F ψ sd cover r idx hb compute) issue) o u s := by
+  exact Population.Nonce.hI (projection a F ψ sd cover r idx hb compute) issue bad I (tuple a F ψ sd cover r idx hb compute) rep
+    (fun p t => (univ.filter (fun z => (projection a F ψ sd cover r idx hb compute) p z = t ∧ (tuple a F ψ sd cover r idx hb compute) p z = 0)).card)
     (fun p => physical_pm a F ψ sd cover r idx (quarter_book hb) p
       (deepAtPlace p (compute p))) issued activity rare goodMap
 
