@@ -3380,6 +3380,7 @@ globs = [
   "HT3WalkAcceptedLeftSlot",
   "HT3WalkAcceptedReadable",
   "HT3WalkAcceptedRightSlot",
+  "HT3WalkInListFits",
   "HT3WalkInListMove",
   "HT3WalkInListSlot",
   "HT3WalkJoinLeftPtr",
