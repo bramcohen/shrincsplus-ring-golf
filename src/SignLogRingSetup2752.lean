@@ -139,7 +139,7 @@ private theorem configure (hp : s.pc = pc 70) (r : Start d j s) (hj : j ≤ 45)
     · rw [if_neg (top_nonzero ready z)]
       rfl
     · change 35 ≤ 255; decide
-    · exact ⟨rfl,config_tag r,(top_tag ready z).trans (if_pos rfl).symm,
+    · exact ⟨rfl,config_tag (s := s) r,(top_tag ready z).trans (if_pos rfl).symm,
         fun _ => top_nonzero ready z⟩
   · have ne : w j ≠ 45#64 := by
       intro e
