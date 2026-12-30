@@ -9,6 +9,7 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
 from RetainNumerators2752 import deck, digits, kind, read, refined, scale, streams, terms, young
 from RetainPanelNumerators2752 import WIDTHS, terminal_fees
+from RetainTerminalTail2752 import by_count
 
 
 def arrivals(u, b, q):
@@ -86,8 +87,10 @@ def tables(q, u):
     return table
 
 
-def panel(q, c, states, lookup):
-    minimum, collect = terminal_fees(q)
+def panel(q, c, states, lookup, minimum=None):
+    if minimum is None:
+        minimum, _ = terminal_fees(q)
+    collect = by_count(q, c, minimum)
     assert c <= q - minimum
     partial = [[0] * (c + 1) for _ in WIDTHS]
     for (off, k, x, y, z, tx, ty, tz), masses in states.items():
@@ -115,7 +118,7 @@ def check(q, upper):
     totals = [0] * len(WIDTHS)
     lookup = arrivals(16, 7, q)
     for c in range(q - minimum + 1):
-        for i, value in enumerate(panel(q, c, states, lookup)):
+        for i, value in enumerate(panel(q, c, states, lookup, minimum)):
             totals[i] += value
         print("panel", c, "complete", flush=True)
     for u, score, (m, e) in zip(WIDTHS, totals, upper[q], strict=True):
