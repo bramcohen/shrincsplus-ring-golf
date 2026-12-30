@@ -55,7 +55,7 @@ theorem SearchSpan.hit (r : SearchSpan l I h G qs L M s t k) (one : G.active = 1
   · exact (ne one).elim
   · exact hit
 
-theorem together (h : Hash) (tree : I.tree.toNat = treeNumber p l)
+theorem together {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat = treeNumber p l)
     (at0 : AtSeek l I H s) (cs : Caller l I s) (permit : OffersAt p l s)
     (shape : Shape l H none) (one : H.active = 1) (links : Links l H) (made : Produced l I H) :
     Together p l I h H s := by
