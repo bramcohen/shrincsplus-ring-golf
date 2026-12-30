@@ -76,7 +76,8 @@ def config : Batch :=
         call = 'finish3 t (by decide) valid4' if three else f'finish {j} t (by decide) (by decide) (by decide)'
         test = 'test3' if three else f'test {j}'
         write(out+f'J{j}',f'''{im}
-{header}
+{header}open SharedEBank (sharedEBank)
+
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 private def t : PairBank := eval% config.{candidate}

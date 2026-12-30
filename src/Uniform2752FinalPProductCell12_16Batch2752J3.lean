@@ -10,6 +10,7 @@ set_option Elab.async false
 set_option exponentiation.threshold 100000
 set_option maxHeartbeats 20000000
 set_option maxRecDepth 64000
+open SharedEBank (sharedEBank)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in

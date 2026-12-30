@@ -1235,9 +1235,9 @@ Lean texts and SHA256SUMS with SHA256
 The 37 cells have 407 step statements. The generator copies the
 exact statement of each step_block from the corresponding old file.
 The original Step and Data modules occupy 5,798,107 bytes. Their
-518 replacements total 1,021,080 bytes. Charging 68,047 bytes for
+518 replacements total 1,033,697 bytes. Charging 68,047 bytes for
 41 helper sources including alternate routes leaves a projected
-saving of 4,708,980 bytes. Defs is unchanged. This is a substitution
+saving of 4,696,363 bytes. Defs is unchanged. This is a substitution
 estimate, not a measured submission closure. It requires dropping the
 old modules from that closure. Their public auxiliary declarations
 remain on the original paths. Only cell 12_16 is committed as a probe,
