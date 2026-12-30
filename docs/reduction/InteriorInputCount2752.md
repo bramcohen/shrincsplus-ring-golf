@@ -29,3 +29,58 @@ also applies after merging. Equality of records implies equality
 of all five projections, proving injectivity on the band indices.
 
 Run `python3 -I -B docs/reduction/scripts/InteriorInputCount2752.py`.
+
+## Common prefixes and ordinary calls
+
+Try sharing at the granularity of one slot, then one flag.
+Use the 48 actual tariff values, with equality of the complete
+Python tuples. For a positive basic value and total rational
+allowance a before transport, store the integer
+
+    bias = ceil(2^25 a) + 2^20 − 1.
+
+For zero basic use the sentinel 0. With transport T the
+positive case gives floor((bias + T)/2^20), since T is an
+integer. Thus equal keys suffice for identical site rounding.
+The endpoint of the last ordinary window is 44.
+
+At an early slot t the sites t and t+1 are positive exactly
+when the basic values are positive. No direct allowance has
+started yet. The two-bit count determines the outgoing vector
+even when the charge changes. Use identifiers 0, 1, 2 for
+the three counts. The special slot j has identifier 0. For
+early charges use t and the prefix of biases through t+1.
+All earlier vectors agree because each count is determined
+by the corresponding two sentinel tests.
+
+At an ordinary slot t use t, tariff, the ten biases and the
+last up to 19 vector identifiers. Every incoming index lies
+between t−19 and t−1 inclusive, or is negative and yields a
+zero vector. Hence equal keys give equal site values, equal
+price calls and equal outgoing vectors. Assign each such key
+a fresh identifier starting at 3, reusing it on equality.
+This proves sufficiency inductively without asserting that
+different identifiers produce different vectors.
+
+For a single flag, replace vector identifiers by zero at
+disabled blocks before comparing. The flag is then no longer
+needed because all effects of its bits have been applied.
+This comparison does not account for accidental equalities
+of rounded outputs. In particular the raw bias keys alone
+are insufficient to justify reuse.
+
+| Calculation | Occurrences | Distinct keys |
+|---|---:|---:|
+| Early charge prefixes | 140,976 | 5,104 |
+| Ordinary biases with slot and tariff only | 198,664 | 100,873 |
+| Ordinary slots including incoming vectors | 198,664 | 194,036 |
+| Individual flags after disabling rows | 1,589,312 | 1,392,953 |
+| Complete sequences of vector identifiers | 9,704 | 9,704 |
+
+Even free indexing of the masked keys would eliminate only
+12.36% of ordinary calls in this scheme. Some are already
+shared by the existing flag classes at blocks zero to two.
+The large reduction in early prefixes applies to two-site
+charges which never call the tariff evaluator.
+
+Run `python3 -I -B docs/reduction/scripts/InteriorPrefixCount2752.py`.
