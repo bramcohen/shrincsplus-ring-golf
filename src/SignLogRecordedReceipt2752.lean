@@ -32,7 +32,7 @@ variable {sk : SecretKey} {m : Message} {h : Hash} {roots : Node × Node}
 
 theorem salt_eq_ticket (z : MachineState) (h : Hash) (i : Nat) :
     salt z h (2^25-(i+1)) = saltAt z h i := by
-  exact congrArg (salt z h) (show 2^25-(i+1) = 2^25 - 1 - i by omega)
+  exact congrArg (salt z h) (show 2^25-(i+1) = 2^25 - 1 - i by rw [Nat.sub_sub,Nat.add_comm 1])
 
 theorem ticketQuery (sk : SecretKey) (m : Message) (h : Hash) (hi : i < 2^25) :
     msg (saltAt (tailEntry sk m) h i) m =
@@ -40,8 +40,9 @@ theorem ticketQuery (sk : SecretKey) (m : Message) (h : Hash) (hi : i < 2^25) :
   have loaded : Uniform2752.Loop.Loaded (tailEntry sk m) m :=
     (Alias29.Images.StartupGuard.initial_inputs sub sk m rfl rfl layout_ok size_lt_limit).message
   have eq := Uniform2752.Loop.nonce_index loaded (by decide : 2^25 ≤ 2^64) h
-    (2^25 - 1 - i) (by omega)
-  rw [show 2^25 - (2^25 - 1 - i + 1) = i by omega] at eq
+    (2^25 - 1 - i) (Nat.lt_of_le_of_lt (Nat.sub_le _ _) (by decide : 2^25 - 1 < 2^25))
+  rw [show 2^25 - (2^25 - 1 - i + 1) = i by
+    rw [Nat.add_comm _ 1, ← Nat.sub_sub, Nat.sub_sub_self (Nat.le_sub_one_of_lt hi)]] at eq
   exact eq
 
 def AtOffer (sk : SecretKey) (m : Message) (h : Hash) (roots : Node × Node)

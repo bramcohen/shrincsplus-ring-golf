@@ -47,11 +47,14 @@ theorem Trace.account (trace : Trace z h tag V i j fs)
   induction trace generalizing fuel with
   | start => rw [Nat.zero_add]; rfl
   | @skip i j fs _ miss ih =>
-    have prev : LogCap.Active i j := by unfold LogCap.Active at *; constructor <;> omega
-    rw [show i + 1 + fuel = i + (fuel+1) by omega,ih prev (fuel+1),step _ _ _ _ prev,miss]
+    have prev : LogCap.Active i j := ⟨live.1,
+      Nat.lt_of_le_of_lt (Nat.add_le_add_right (Nat.le_succ i) _) live.2⟩
+    rw [Nat.add_right_comm i 1 fuel,Nat.add_assoc,ih prev (fuel+1),step _ _ _ _ prev,miss]
   | @retry i j fs q f _ sel bad ih =>
-    have prev : LogCap.Active i j := by unfold LogCap.Active at *; constructor <;> omega
-    rw [show i + 1 + fuel = i + (fuel+1) by omega,ih prev (fuel+1),
+    have prev : LogCap.Active i j := ⟨Nat.lt_of_succ_lt live.1,
+      Nat.lt_of_le_of_lt (Nat.add_le_add (Nat.le_succ i)
+        (Nat.mul_le_mul_left _ (Nat.le_succ j))) live.2⟩
+    rw [Nat.add_right_comm i 1 fuel,Nat.add_assoc,ih prev (fuel+1),
       step _ _ _ _ prev,sel]
     simp only [bad,List.map_cons,List.reverse_cons,List.append_assoc,List.singleton_append]
 
@@ -61,8 +64,9 @@ theorem Trace.paymentOrder (trace : Trace z h tag V i j fs)
     (yes : evalWithAnswerFn h (V (saltAt z h i) (answer z h i) p) = Sum.inr ()) :
     B (2^25) 0 0 [] = (fs.map Prod.fst).reverse ++ [p] := by
   have cap : i + (2^25 - (i+1) + 1) = 2^25 := by
-    have := live.2
-    omega
+    have hi : i < 2^25 := Nat.lt_of_le_of_lt (Nat.le_add_right _ _) live.2
+    rw [← Nat.add_assoc,Nat.add_right_comm]
+    exact Nat.add_sub_of_le hi
   have eq := trace.account step live (2^25 - (i+1) + 1)
   rw [cap,step _ _ _ _ live,sel] at eq
   simpa only [yes] using eq

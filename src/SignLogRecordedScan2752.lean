@@ -40,9 +40,8 @@ theorem follow
     Issued.Path h im True (SelectionAt sk m h roots tree) s := by
   induction fuel generalizing i j fs s with
   | zero =>
-    have live := scan.1.live
-    unfold LogCap.Active at live
-    omega
+    have hi : i < 2^25 := Nat.lt_of_le_of_lt (Nat.le_add_right _ _) scan.1.live.2
+    exact False.elim (Nat.not_lt_of_ge (Nat.le_of_eq bound.symm) hi)
   | succ fuel ih =>
     obtain ⟨n,c,t,step,_,route⟩ := dispatchRecorded scan
     have pre : Arrived s h t := by
@@ -50,7 +49,8 @@ theorem follow
       exact .steps call.prep (.hash call.atHash (.steps step (.next rfl)))
     have here := past.trans pre
     apply pre.continueWith
-    have smaller : i+1+fuel = 2^25 := by omega
+    have smaller : i+1+fuel = 2^25 := by
+      rw [Nat.add_right_comm,Nat.add_assoc,bound]
     rcases route with ⟨miss,again | stop⟩ | ⟨p,sel,pay⟩
     · exact ih smaller here again (trace.skip miss)
     · exact rejectPath stop.2
