@@ -1673,3 +1673,6 @@ theorem AlignedUpper.read (ok : AlignedUpper m l t) (j : ℕ)
 This step proves the projection conditional on matching the selected
 answer and placement. It does not assert an independent permission
 to inspect a bank, or infer a bank from the eventual signature.
+
+ReaderInstalledUpperMarks2752 transcribes the selected digit, bank
+addresses and equality of each upper field. Queue verification pending.
