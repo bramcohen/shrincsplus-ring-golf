@@ -2532,6 +2532,7 @@ globs = [
   "HT3LazyBuiltRange",
   "HT3LazyCompareRight64Keep",
   "HT3LazyCompareStep64Keep",
+  "HT3LazyCompared256Step64",
   "HT3LazyComparedBuiltDescent",
   "HT3LazyComparedBuiltDrained",
   "HT3LazyComparedBuiltLive",
