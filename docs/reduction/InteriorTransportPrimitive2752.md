@@ -68,3 +68,25 @@ checks and four dot products across all three mask choices
 instead of checking 96 scalar operands and computing 96
 products independently. The check still admits arbitrary
 donor lists through the fallback.
+
+The four-chunk calculation passed all 36 triple checks in
+158 ms compared with 695 ms for the original triple in the
+same run. The factor of four includes removing intermediate
+lists and repeated length and bound tests.
+
+## Six delayed results and table insertion
+
+The six delayed entries for t use the same eight values.
+Test okRow once. The length-eight equality implies the
+length bound of every run. The remaining Boolean proves
+its all test. Each evaluation therefore reduces to bestN
+on the corresponding col0 through col5 with depths
+3,3,3,2,2,1. On failure use six unchanged. Expand range
+six to its literal list to prove equality in the stated order.
+When appending the two new rows in the forward calculation
+use these entries and tripleN. The state update then agrees
+by rewriting the two function equalities, even before
+requiring the state invariant. Consequently the fold and
+its finish agree for arbitrary descriptors. Time the complete
+forward evaluation after substitution to include any costs
+of passing selected vectors from preceding steps.
