@@ -20,7 +20,8 @@ def prices(caps):
     control = (100 * requests + 100 * scans + 200 * slots
                + (11 + 56) * indexed + 256)
     assert control <= 764 * slots
-    blocks = 2 * slots + 49 * tips + OFFER
+    # Tips issue inside the menu. Only internal slots issue the pair hash.
+    blocks = (slots - tips) + 49 * tips + OFFER
     ordinary = (4 * tests + 7 * twins + 2560 * indexed + 764 * slots
                 + 2630 * tips + 206 * OFFER + 65536 * LIMIT)
     assert blocks <= BUDGET[0] and ordinary <= BUDGET[1]
@@ -38,8 +39,13 @@ def check():
     assert 56 + 39 + 12200 + 25 <= 206 + 65536
     assert 807293 + BUDGET[0] == 2746229
     assert 32853187 + 24580 + 3519 + BUDGET[1] + 84945 == 688266438
-    for caps in CAPS:
-        print(*prices(caps))
+    rows = [prices(caps) for caps in CAPS]
+    for row in rows:
+        print(*row)
+    margin = BUDGET[0] - max(row[-2] for row in rows)
+    assert margin == 77124
+    assert 63620 + 48 * 13504 + OFFER == BUDGET[0] - margin
+    print("block margin", margin)
     coarse = (11 * 23224848 + 2560 * 24500 + 764 * 63620
               + 2630 * 13504 + 206 * OFFER + 65536 * LIMIT)
     assert BUDGET[1] - coarse == 15168175
