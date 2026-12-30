@@ -913,3 +913,5 @@ shiftCertificate_eq the result is exactly numeratorCertificate.
 Its reduction to true would suffice for all 95 conditions by
 certificate_sound. No inference here needs a monotonicity property
 of either evaluator.
+
+[SourceReduced2752](../../src/SourceReduced2752.lean) combines both shortened evaluators and proves reduced_sound conditional on one Boolean. Full reduction is outstanding.
