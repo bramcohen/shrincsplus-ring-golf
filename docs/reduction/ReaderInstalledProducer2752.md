@@ -232,3 +232,6 @@ column placement, as explained in §2.
 
 ReaderInstalledMiddle2752 proves transport of the examined-list laws
 and the word equality at each matching candidate.
+
+ReaderInstalledOrdinary2752 constructs Menu.ordinary and proves
+disjointness on the physical domains.
