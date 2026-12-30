@@ -2352,3 +2352,5 @@ only direct caller outside the twelve inputs and can import the
 six fused modules without changing declaration names.
 
 Cuts 00 and 01 shrink from 340,687 to 2,757 bytes, preserving the reverse 10 check as well. The independent signed summation consumed 4,483 terms. All 21 reports pending including two isolated data and pages comparisons.
+
+Two runs for 00 01 02 11 12 22 matched all twelve source hashes and generated identical trees. Manifest SHA256 `776b5d29d7831467df797a642284783f03b6760d441bc0cb0e2f903e2bf6d2f5`. The 9,099 original terms reproduced all 420 page components. Redirect PagesNN to SheetNN in EndReducedGuard. The combined saving is 963,638 of 971,909 bytes. Thirty additional reports pending.
