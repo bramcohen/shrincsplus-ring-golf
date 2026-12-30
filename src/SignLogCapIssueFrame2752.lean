@@ -1,50 +1,52 @@
-import SignLogCapIssueKey2752
-import SignLogIndexedBootRecord2752
-import SignLogCapBootSpan2752
-import Top2752Narrow
-import Top2752Retained
+import SignLogCapExit2752
 
-/-! Recover exactly the scan state for the tree in the boot frame.
-See SignLogCapIssue2752.md. -/
-namespace Alias29.U2752.SignerLog.CapIssue
-open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64
-open Alias29.Images.FieldTree (Node)
-open Alias29.U2752.LogCap
-open SignerLog.Scan (logInv_nil)
-open SignerLog.Scan.TargetStages (startup)
-open Signer.TopTokens (mark)
+/-! The failure frame of the owner terminal (F, A, moveF and backZero of
+SignLogInstalledGridOwnerTrace2752 on bramcohen/w2-installed-grid). It holds the stack
+base, the two counters at their incremented values, the saved owner position, the
+history and the scan carry. It is kept across a run by equality on the frame words. -/
+namespace Alias29.U2752.LogCap
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open SignerLog.Refusal (Row)
+open SignerLog.Scan (Both SavedFor failedStage)
+open Uniform2752.Digest (Place Mark)
+open Uniform2752.Loop (History)
 set_option autoImplicit false
-set_option maxHeartbeats 1800000
-set_option maxRecDepth 20000
 
-theorem ready_of_frame {sk : SecretKey} {m : Message} {h : Hash}
-    {p : Node × Node} {tree : MachineState}
-    (pair : evalWithAnswerFn h (Top.root Top.scanFull sk) = some p)
-    (d : BootFrame (tailEntry sk m) tree h p (evalWithAnswerFn h (bothRun sk m)).1)
-    (room : (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ CYCLE_LIMIT)
-    (span : BootSpan (tailEntry sk m) (evalWithAnswerFn h (bothRun sk m)).1)
-    : Ready (tailEntry sk m) tree h (mark p) 0 0 (atScan (tailEntry sk m) h) := by
-  have state := startup_eq_first d.pc room d.state d.counter d.paid
-  rw [startup,evalWithAnswerFn_bind,evalWithAnswerFn_pure] at state
-  change atScan (tailEntry sk m) h = _ at state
-  obtain ⟨l,r⟩ := Top.root_small h sk pair
-  rw [state]
-  exact boot_ready d.state d.counter d.paid ⟨d.bitmap,logInv_nil d.log⟩
-    ⟨d.saved,d.table,d.tokens.tokens,d.path,d.high,d.seed,d.counts,
-      ⟨p,rfl,d.tokens,Top.quotient_lt l,Top.quotient_lt r⟩,span.pads⟩
+variable {entry tree s v w : MachineState} {h : Hash} {mark : Mark}
+    {fs : History Place} {i j : ℕ} {p : Place}
 
-theorem atPair_of_frame {sk : SecretKey} {m : Message} {h : Hash}
-    {p : Node × Node} {tree : MachineState}
-    (pair : evalWithAnswerFn h (Top.root Top.scanFull sk) = some p)
-    (d : BootFrame (tailEntry sk m) tree h p (evalWithAnswerFn h (bothRun sk m)).1)
-    (room : (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ 4416150000)
-    (span : BootSpan (tailEntry sk m) (evalWithAnswerFn h (bothRun sk m)).1)
-    (visit : Visits (tailEntry sk m) h m (packetKey h p)
-      (fun t a => t = tree ∧ a = mark p)) :
-    AtPair (tailEntry sk m) h m p := by
-  have limit := room.trans (show 4416150000 ≤ CYCLE_LIMIT by decide +kernel)
-  exact ⟨tree,ready_of_frame pair d limit span,visit⟩
+/-- F of the trace spec. -/
+def OwnerFrame (entry tree : MachineState) (h : Hash) (mark : Mark) (fs : History Place)
+    (i j : ℕ) (p : Place) (v : MachineState) : Prop :=
+  v.getReg .x2 = 0x18d0 ∧ v.getMem 0x18d0 = BitVec.ofNat 64 (i+1) ∧
+    (v.getMem 0x18d8).toNat = j+1 ∧ (v.getMem 4320).toNat = SignerLog.Keys.pos p ∧
+    Both fs v ∧ Carry entry tree h mark v
 
-#print axioms ready_of_frame
-#print axioms atPair_of_frame
-end Alias29.U2752.SignerLog.CapIssue
+/-- A of the trace spec: the words the frame reads. -/
+def FrameWord (q : Word) : Prop :=
+  StableWord q ∨ SignerLog.Refusal.Region q ∨ q = 0x18d0 ∨ q = 0x18d8 ∨ q = 4320
+
+/-- moveF. -/
+theorem OwnerFrame.move (f : OwnerFrame entry tree h mark fs i j p v)
+    (keep : ∀ q, FrameWord q → w.getMem q = v.getMem q) (sp : w.getReg .x2 = 0x18d0) :
+    OwnerFrame entry tree h mark fs i j p w := by
+  obtain ⟨_,ix,paid,pos,both,carry⟩ := f
+  refine ⟨sp,(keep _ (.inr (.inr (.inl rfl)))).trans ix,?_,?_,
+    both.frame fun q hq => keep q (.inr (.inl hq)),carry.transfer fun q hq => keep q (.inl hq)⟩
+  · rw [keep _ (.inr (.inr (.inr (.inl rfl))))]
+    exact paid
+  · rw [keep _ (.inr (.inr (.inr (.inr rfl))))]
+    exact pos
+
+/-- backZero: at an owner caller the frame and the original scan give `Back`. -/
+theorem OwnerFrame.back {r : Row} (scan : ScanAt entry tree h mark fs i j s)
+    (f : OwnerFrame entry tree h mark fs i j p v) (owner : failedStage r = .owner)
+    (pc : v.pc = r.caller) : Back entry tree h mark fs i j p r v := by
+  obtain ⟨sp,ix,paid,pos,both,carry⟩ := f
+  refine ⟨pc,sp,scan.live,scan.order,ix,paid,scan.length,both,carry,?_⟩
+  rw [owner]
+  exact pos
+
+#print axioms OwnerFrame.move
+#print axioms OwnerFrame.back
+end Alias29.U2752.LogCap
