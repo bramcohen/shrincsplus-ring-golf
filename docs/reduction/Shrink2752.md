@@ -469,3 +469,30 @@ sum at most 9, except k=9). Kernel caching is local to the reduction,
 so measure larger intervals as well as single small slices.
 
 [ShrinkGuardKey2752](../../src/ShrinkGuardKey2752.lean) preserves the unrounded guard numerator and denominator, the rounded leaf and the packed test under canonicalization.
+
+### Regroup guard slices by the unused coordinate
+
+The installed 32-rank slices largely defeat reuse. Append the unused
+coordinate v = n−k−x−y−h−w to the state, so its six coordinates sum
+to n. Enumerate in order (k,h,w,v,x,y), dropping the final coordinate
+when looking up the scheduling state. Restore y by subtraction and
+address the original rank of (k,x,y,h,w). Now x+y is constant as
+the innermost coordinate x varies. Neither bank is reordered.
+
+Write T(k,h,w,v,x) = (k,x,n−k−h−w−v−x,h,w) and
+U(k,x,y,h,w) = (k,h,w,n−k−x−y−h−w,x). For count at most n,
+U has count at most n and T(U(s))=s by natural subtraction.
+For any original rank i below numStates n, check once that the
+scheduling bank returns s of count at most n with rank s=i.
+This reverse check is separate from checkRankInv. By rank_state_inv,
+rank (U s) is in range and decodes as U s. Hence the new check at
+rank (U s) verifies the original predicate at i. Joining slices uses
+checkRange_join unchanged. This covers unsupported and padding ranks
+inside the original interval, without restricting the predicate.
+
+[ShrinkGuardOrder2752.py](scripts/ShrinkGuardOrder2752.py) checks
+the permutation at n=9. Its stdout SHA256 is
+`c1b5acf030c5aa9474c5e3b965f434f6ef1e7b982dfa065f75ba238e873a8de3`.
+At width 32 the sum of distinct supported (k,x+y,h,w) counts across
+slices drops from 1856 to 753. At width 128 it falls from 1465 to
+721. These are potential evaluations, excluding lookup overhead.
