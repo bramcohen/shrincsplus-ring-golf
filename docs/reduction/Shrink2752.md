@@ -2403,3 +2403,22 @@ The two new modules include checked, so they also replace the
 small Half and Check wrappers.
 
 Replace Q6Half and Q6Check imports in Seven by Q6S3 and Q6S6 and Q6M6 in Q6Prefix by Q6S6. On the width projection the mask helpers are already present. The two files use 2,090 bytes and caller edits remove five more, saving 358,585 of 360,670. Six reports pending including the two equality proofs. SHA256 for the two outputs in order is `2140749b0b100343ab0fb42a171f917dceee7a8e92f646601a5f5c293cf51fa5` and `5b1445d594aa8b61b1bbfeb8ef90a354c6a7e7d02dcbfb59dfc7ca59fa6a8ad7`.
+
+## Exact rolling ledger encoding
+
+A 53-bit significand does not suffice for every entry. Both tuned
+tables include entries with 98 significant bits after removing
+all factors of two. For x>0 factor x as m times 2^t with m odd.
+Use the zero pair for zero. Encode t in eight bits and a flag in
+one bit, then m in 53 bits for short mode or 98 bits in long mode.
+Check both bounds explicitly for each cell. To avoid any issue
+with the exponent for a pure power of two, check t<256 as well.
+
+Decode by reducing modulo 256, reading bit eight, then masking m
+after shifting right nine bits. Restore x by shifting m left t.
+The encoder's upper bound on m ensures shifting past the field
+returns exactly the remaining word. By induction, recording the
+row length separately preserves all leading and trailing zeroes
+and hence lookup at every index. Keep certified and coverAll with
+all original conclusions. The two book pilots compare four entire
+ledgers. The third module applies the same method to archive.
