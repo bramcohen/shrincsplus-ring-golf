@@ -167,3 +167,27 @@ attained by one such digit. In the successor case use the two halves
 at j and j+2^(k−1), choosing the larger for attainment. Padding
 does not affect a nonnegative maximum. This uses one symbolic
 induction, with depths 6, 8 and 3 for the actual three tables.
+
+## Linking the packed dot product to maxdot
+
+A table of nonnegative rows R has a transposed list of m words.
+Use the fold P([]) = 0, P(x::xs) = x + 2^48·P(xs). The head
+column packs each row's head with default zero. Recurse on the row
+tails. For a price vector a of length at most m, induction on a
+gives dot(a,columns) = P(map (dot a) R). At a cons step use
+linearity of P and dot on a single row, including an empty row.
+This conversion is independent of the digit size. For n ≥ length R,
+P of the scores equals Wide.vec at n with default zero, by induction
+on n. If all a entries are below 2^32 and each row sum is at most
+4040 then all scores are below 2^47. For stride one, reduce_le says
+the result is at most b precisely when every row score is at most b.
+Apply the same criterion to the scalar maxdot fold to get equality.
+
+Precompute the column literals from the Lean tables, then check
+equality to the transposition once, outside the site loop. Table
+length and row sums are also constant checks. Use fallback on a price
+vector that fails its length or digit checks. This works separately
+for each of the six long maxima as well as for the short table.
+The separate version uses up to 18 rounds per donor before sharing,
+and permits testing the ordinary lookup independently of six-way
+interleaving.
