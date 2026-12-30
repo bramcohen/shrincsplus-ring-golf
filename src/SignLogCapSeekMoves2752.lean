@@ -80,7 +80,7 @@ theorem trees_move_inst (l : Tree) (h : Hash) (u : M) (n : Counts) (s t : M)
   obtain ⟨et',al'⟩ := frame.move et al
   refine ⟨et',al',?_,?_⟩
   · show tag l t i j = w (valueAt t (slot l i j) % md l (i/2))
-    rw [tag_keep k.slot hn.2 (show j < cap l i by omega),valueAt_keep k.slot hn.2 (show j < cap l i by omega)]
+    rw [tag_keep k.slot.slots hn.2 (show j < cap l i by omega),valueAt_keep k.slot hn.2 (show j < cap l i by omega)]
     exact tg
   · by_cases top : i < 2^height l
     · rw [if_pos top] at rest ⊢

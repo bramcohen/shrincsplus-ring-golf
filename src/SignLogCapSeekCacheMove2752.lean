@@ -107,8 +107,8 @@ theorem joinEq_keep (k : SlotKeep s t) {i j : ℕ} (top : i < 2^height l)
   have m8 (i' a' : ℕ) (hi' : i' < 2^(height l+1)) (ha' : a' < cap l i') :
       t.getMem (slot l i' a' + 8) = s.getMem (slot l i' a' + 8) :=
     mem_slot k.slots l hi' ha' (c := 8) (by decide) (by decide)
-  refine ⟨a,ha,b,hb,(linked_keep k hi hj _).mpr ln,?_,?_⟩
-  · rw [agrees_keep k top (by omega) (by omega)]; exact ag
+  refine ⟨a,ha,b,hb,(linked_keep k.slots hi hj _).mpr ln,?_,?_⟩
+  · rw [agrees_keep k.slots top (by omega) (by omega)]; exact ag
   · show valueAt t (slot l i j) = digest h (hdr l i) (u.getMem 4320)
       (t.getMem (slot l (2*i) a)) (t.getMem (slot l (2*i) a+8))
       (t.getMem (slot l (2*i+1) b)) (t.getMem (slot l (2*i+1) b+8))
