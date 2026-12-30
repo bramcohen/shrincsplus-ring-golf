@@ -2814,6 +2814,7 @@ globs = [
   "HT3LiveChanges516Untouched64Eight",
   "HT3LiveChanges516Untouched64Sixteen",
   "HT3LiveChanges516Untouched64Zero",
+  "HT3LiveChildBound",
   "HT3LiveCompared256Limit",
   "HT3LiveCompared256NodeBeforeSlot",
   "HT3LiveCompared256NodeBeforeStart",
