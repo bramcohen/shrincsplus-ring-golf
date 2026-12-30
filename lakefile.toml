@@ -4951,6 +4951,7 @@ globs = [
   "SignLogRefusalRetry2752",
   "SignLogReportMiss2752",
   "SignLogRequest2752",
+  "SignLogResumeContinuation2752",
   "SignLogResumeFrame2752",
   "SignLogResumeHigh2752",
   "SignLogResumeLink2752",

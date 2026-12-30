@@ -1,4 +1,3 @@
-import SignLogCapFailurePrefix2752
 import SignLogRetryHandoff2752
 import SignLogLeafBuild2752
 
@@ -6,7 +5,6 @@ import SignLogLeafBuild2752
 namespace Alias29.U2752.SignerLog.Scan
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
-open Uniform2754.Calls.Digest (Stage)
 set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1600000
@@ -19,7 +17,7 @@ namespace LowerFrame
 open Attached (Layer Handoff)
 open Attached.Route (Keep Counter)
 variable {s t u : MachineState} {h : Hash} {l : Layer}
-  {r k j b : ℕ} {p : Lower.Pairs} {f : Stage}
+  {r k : ℕ} {p : Lower.Pairs}
 
 theorem trans (a : LowerFrame s t) (d : LowerFrame t u) : LowerFrame s u :=
   ⟨fun x hx => (d.route x hx).trans (a.route x hx),
@@ -78,11 +76,6 @@ theorem handoff (a : Handoff l r k p s t) (path : PathWire.SamePads s t) : Lower
 
 theorem retry (a : LowerFrame s t) (stack : t.getReg .x2 = 0x18d0) : RetryFrame s t :=
   (route_retry stack a.full).1
-
-theorem failure (a : LowerFrame s t) (stack : t.getReg .x2 = 0x18d0)
-    (pc : t.pc = failurePC f) (link : ExitLink image h s t j) (room : j + 45 ≤ b) :
-    FailurePrefix h s f b :=
-  ⟨t,j,link,room,pc,a.retry stack,fun q w => a.route q (.inr (.inr (.inl (.inl w))))⟩
 
 end LowerFrame
 end Alias29.U2752.SignerLog.Scan
