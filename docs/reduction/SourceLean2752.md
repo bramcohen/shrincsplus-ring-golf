@@ -309,3 +309,5 @@ For finalRows retain the original isolated-mask branch, using a fresh
 singleton at the h-dependent due, and otherwise take the rear fold
 at the q-dependent due. Thus no warm programme, reordering of slots
 or off-by-one convention on a root is needed in the reconstruction.
+
+[SourceTicketFold2752](../../src/SourceTicketFold2752.lean) reconstructs stackFees, initialFees and finalRows from single-slot tables, including the isolated-mask case.
