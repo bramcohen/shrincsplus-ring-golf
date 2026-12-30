@@ -22645,4 +22645,5 @@ globs = [
   "SignLogIndexedFields2752",
   "SignLogAppendSite2752",
   "SignLogStoreSite2752",
+  "SignLogKeepBand2752",
 ]
