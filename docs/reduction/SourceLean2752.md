@@ -577,3 +577,5 @@ c range into c<6 and c≥6. The second part is empty or coarse,
 so sum the empty peaks and nonempty peaks separately there and
 charge just two cells at c=6. Do not replace c in the peak itself.
 These identities need no correctness assumption on the raw table.
+
+[SourcePulse2752](../../src/SourcePulse2752.lean) proves pulse saturation at six after restoring the thermal factor.

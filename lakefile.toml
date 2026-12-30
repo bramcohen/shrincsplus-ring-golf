@@ -5448,6 +5448,7 @@ globs = [
   "SourceNatural2752",
   "SourcePool2752",
   "SourcePrefix2752",
+  "SourcePulse2752",
   "SourceRoots2752",
   "SourceRowContent2752",
   "SourceScans2752",
