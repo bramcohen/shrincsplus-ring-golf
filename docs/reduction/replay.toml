@@ -1616,6 +1616,53 @@ note = "RetainedTerminal2752.md"
 line_count = 29
 sha256 = "4b3412c943dab0882e9697f8b4acfc23e5b62c4b99d960b7e7cd533f9093a872"
 
+[RetainExactSix2752]
+note = "RetainExactSix2752.md"
+line_count = 24
+sha256 = "3bed77f3be040756389158417f3cdb1da469efaabc4d42d8b193c352fefde6db"
+
+[RetainFastCheck2752]
+note = "RetainFastCheck2752.md"
+line_count = 4
+sha256 = "ab6ac440d15f577ffd6895e641dfd46e1c82d732dfdf0340849af6fa1566c10b"
+
+[RetainFresh62752]
+note = "RetainWitnessReplay2752.md"
+line_count = 869
+sha256 = "cb182673235c3cee6b5d7d00200ed83362c57d79e02252a13869e634d485f6ec"
+
+[RetainRawSupport62752]
+note = "RetainSmallFees2752.md"
+line_count = 3
+sha256 = "383b67faf9a229e90f258091c6d2210ccb00eadc591b3091730a4c2a09463339"
+
+[RetainRefinedCaps2752]
+note = "RetainRefinedCaps2752.md"
+line_count = 24
+sha256 = "ef2d29e60cf71bb42b9d282fe43fe1204100c94ba49b395d63a72c03a22ecc8a"
+
+[RetainSecond62752]
+note = "RetainWitnessReplay2752.md"
+line_count = 1481
+sha256 = "199539275064124cbe42ec8473dcd0559bb68c53927b595f632f345654119a18"
+
+[RetainSecondBand62752]
+note = "RetainWitnessReplay2752.md"
+args = ["1", "101"]
+line_count = 173
+sha256 = "3e85405fd69fd2af0d538698bdf94c6ab6ae3268682527e224ad926540f589f2"
+
+[RetainSmallFees2752]
+note = "RetainSmallFees2752.md"
+line_count = 3
+sha256 = "3601d018621b7bbb01e2a7ad6a9e92415b58742714937a759a7af53e0a958ecb"
+
+[RetainStart62752]
+note = "RetainWitnessReplay2752.md"
+args = ["1", "1"]
+line_count = 25
+sha256 = "877d62f228e5f6799ce7dd4c6c0b3d830dd9785ec6d9da42051bee6371952378"
+
 [RetainGrid2752]
 note = "RetainGrid2752.md"
 missing = "grid stream from the compiled RetainGrouped2752.cpp on the RetainDelta2752 books"
