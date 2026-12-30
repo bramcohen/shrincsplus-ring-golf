@@ -313,3 +313,7 @@ prior HT3 search. The independent argument for the dummy digest is
         ∃ a, Uniform2752.Digest.pick (fun _ => 0) a = some p
 
 with the inverse packet specified in §2.
+
+ReaderOwnerBoot2752 supplies fixedBoot, dummyPick and FixedBoot.primed
+(including Legal and emptyChoices at the initial jump). These inputs
+are independent of the visits of the signer.
