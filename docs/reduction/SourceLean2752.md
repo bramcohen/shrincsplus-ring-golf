@@ -615,3 +615,5 @@ two linear scans per radix and three powers in place of
 [SourceThermalSeries2752](../../src/SourceThermalSeries2752.lean) peels the coefficient shifts and evaluates the three thermal lines by ordinary integer powers.
 
 [SourceThermalIndex2752](../../src/SourceThermalIndex2752.lean) proves that a single coefficient reads the full fee-weighted thermal contraction.
+
+[SourceThermalDigit2752](../../src/SourceThermalDigit2752.lean) replaces the four inner sums of cellNat by one carry-free integer digit per s.
