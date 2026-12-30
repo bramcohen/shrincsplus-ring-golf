@@ -4703,6 +4703,7 @@ globs = [
   "ShrinkTriePopulate2752",
   "ShrinkTrieRange2752",
   "ShrinkTrieTerms2752",
+  "ShrinkUnits2752",
   "ShrinkWellFormed2752",
   "Sibling",
   "SiblingAtoms",

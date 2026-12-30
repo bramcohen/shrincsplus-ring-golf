@@ -1081,3 +1081,5 @@ also covers T=0 and zero weights. Neither intermediate truncation
 nor a hypothesis about non-overflow of the unused high digits
 is required. In a sparse audit evaluate the core at the quotient
 of the address by four, preserving all other coordinates.
+
+[ShrinkUnits2752](../../src/ShrinkUnits2752.lean) proves the geometric sum identities and strict bound used in the cut.
