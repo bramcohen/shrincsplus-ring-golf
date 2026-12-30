@@ -75,7 +75,7 @@ theorem reveal_prefix (h : Hash) (lower : l ≠ .ht2) (pc : s.pc = revealEntry l
   have actual : Steps image s 4 4 ((advance l lower).toState s) := by
     cases l <;> first | contradiction | exact run
   rw [unique_end steps actual]
-  exact (quiet.sound h).1
+  cases l <;> first | contradiction | exact (quiet.sound h).1
 
 private theorem away (x : Word) (keep : Keep extra x) :
     x ≠ 0x18f0 ∧ x ≠ 0x18f8 ∧ x ≠ 0x1908 := by
@@ -83,10 +83,15 @@ private theorem away (x : Word) (keep : Keep extra x) :
   · refine ⟨?_,?_,?_⟩ <;> rintro rfl <;> exact absurd a (by unfold RetryWord; decide)
   · refine ⟨?_,?_,?_⟩ <;> rintro rfl <;> exact absurd a (by unfold Bitmap.Region; decide)
   · rcases a with a|⟨i,hi,rfl⟩
-    · refine ⟨?_,?_,?_⟩ <;> rintro rfl <;> exact absurd a (by unfold SavedPath.region; decide)
-    · refine ⟨?_,?_,?_⟩ <;> intro e <;> have ne := congrArg BitVec.toNat e <;>
-        rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)] at ne <;>
-        norm_num at ne <;> omega
+    · rcases a with reg|seed|pack
+      · refine ⟨?_,?_,?_⟩ <;> rintro rfl <;> exact absurd reg (by unfold SavedPath.region; decide)
+      · rcases seed with rfl|rfl <;> decide
+      · have bounds := pack.bounds
+        refine ⟨?_,?_,?_⟩ <;> rintro rfl <;> exact absurd bounds (by decide)
+    · have lo : 0x58200 ≤ (BitVec.ofNat 64 (0x58200 + 8*i)).toNat := by
+        rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
+        omega
+      refine ⟨?_,?_,?_⟩ <;> intro e <;> rw [e] at lo <;> exact absurd lo (by decide)
   · refine ⟨?_,?_,?_⟩ <;> rintro rfl <;> exact absurd a (by unfold Counter; decide)
   · refine ⟨?_,?_,?_⟩ <;> rintro rfl <;> exact absurd a (by unfold Fields; decide)
 
@@ -108,7 +113,6 @@ theorem restart {v tree : MachineState} {g : Hash} {mark : Uniform2752.Digest.Ma
   intro d
   obtain ⟨fs,scan⟩ := ready
   have high := scan.carry.high
-  rw [initial_sign_eq input] at high
   have paid : v.getMem 0x18d8 = 0 := BitVec.eq_of_toNat_eq scan.paid
   obtain ⟨saved,tab⟩ := canonical_saved input high scan.ix paid scan.carry.counts p zero
   let r := install d target (cursor p l) (revealEntry l)

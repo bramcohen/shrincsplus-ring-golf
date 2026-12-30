@@ -39,7 +39,7 @@ private theorem heap {tree v : MachineState} (data : SavedPath.Data tree v) (p :
     (paid_decode v 0 a p).1 x ?_) ?_
   · refine ⟨by unfold Alias29.Images.Fields.Outside; omega,?_⟩
     simp only [List.mem_cons,List.not_mem_nil,or_false]
-    rintro (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;> exact absurd low (by decide)
+    rintro (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;> exact absurd hx (by unfold SavedPath.region; decide)
   · simp only [pay,MachineState.getMem_setPC,MachineState.getMem_setReg,MachineState.writeWords]
     iterate 6 rw [MachineState.getMem_setMem_ne (by rintro rfl; exact absurd low (by decide))]
 
@@ -55,12 +55,11 @@ theorem top_request (input : ShrincsGolf.Input sub.sizes .sign)
   intro d
   obtain ⟨fs,scan⟩ := ready
   have high := scan.carry.high
-  rw [initial_sign_eq input] at high
   have paid : v.getMem 0x18d8 = 0 := BitVec.eq_of_toNat_eq scan.paid
   obtain ⟨saved,tab⟩ := canonical_saved input high scan.ix paid scan.carry.counts p zero
   have pc : d.pc = 0x1b48 := (paid_decode v 0 (BitVec.ofNat 256 p.1.val) p).2
   have data := heap scan.carry.path p
-  obtain ⟨t,j,c,run,lim,_,out,_⟩ := HT3.to_ht2_framed_of_code topCode pc saved.base
+  obtain ⟨t,j,c,run,lim,_,out,path⟩ := HT3.to_ht2_framed_of_code topCode pc saved.base
     p.2.2.2.isLt saved.coords.row saved.coords.cursor data.children data.table.top
   have clear : ∀ u : MachineState, (0x151c : Word).toNat ≤ u.pc.toNat →
       u.pc.toNat < (0x151c : Word).toNat + 4 * topBand.length → ¬ stop .ht2 u := by
@@ -73,7 +72,7 @@ theorem top_request (input : ShrincsGolf.Input sub.sizes .sign)
     · rw [eq] at lo
       exact absurd lo (by decide)
   have pre := ((slice_run topSite clear run).2.sound h).1
-  have frame : Frame extra d t := retry_top out
+  have frame : Frame extra d t := retry_top out path
   refine ⟨t,j,pre,lim,⟨saved.move frame out.base,out.pc,out.link,?_,out.pad,out.path⟩,
     tab.preserve ?_,out⟩
   · rw [index_word frame]

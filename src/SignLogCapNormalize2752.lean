@@ -1,4 +1,5 @@
-import SignLogRingEntry2752
+import SignLogOwnerRing2752
+import SignLogHT3Path2752
 import SignLogCapState2752
 import SignLogHeadRequest2752
 
@@ -101,18 +102,27 @@ theorem canonical_coords (v : MachineState) (p : Place) (zero : p.1.val = 0) :
 
 private theorem count_frame (v : MachineState) (p : Place) (x : Word) (hx : CountCell x) :
     (canonical v p).getMem x = v.getMem x := by
-  have low := hx.bounds.1
+  obtain ⟨low, upper⟩ := hx.bounds
   let a := BitVec.ofNat 256 p.1.val
   refine Eq.trans (Stores.attached_frame' (t := pay v 0 a p) rfl rfl
     (paid_decode v 0 a p).1 x ?_) ?_
   · refine ⟨by unfold Alias29.Images.Fields.Outside; omega,?_⟩
     simp only [List.mem_cons,List.not_mem_nil,or_false]
-    rintro (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;> exact absurd low (by decide)
+    rintro (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;>
+      first | exact absurd low (by decide) | exact absurd upper (by decide)
   · simp only [pay,MachineState.getMem_setPC,MachineState.getMem_setReg,MachineState.writeWords]
     iterate 6 rw [MachineState.getMem_setMem_ne (by rintro rfl; exact absurd low (by decide))]
 
-theorem canonical_saved {v : MachineState} (input : ShrincsGolf.Input images2752.sizes .sign)
-    (high : High (initialState images2752 .sign input) v)
+private theorem before_install (d : MachineState) (target cursor : ℕ) (pc : Word)
+    (p : Place) (params : Stores.Menu.Parameters (install d target cursor pc))
+    (height : (install d target cursor pc).getMem 4376 = (Attached.Route.height p).value) :
+    Stores.Menu.Parameters d ∧ d.getMem 4376 = (Attached.Route.height p).value := by
+  refine ⟨params.keep ?_ rfl, height⟩
+  intro x lo
+  exact (install_above d target cursor pc x (by omega)).symm
+
+theorem canonical_saved {v : MachineState} (input : ShrincsGolf.Input sub.sizes .sign)
+    (high : High (initialState sub .sign input) v)
     (ix : v.getReg .x25 = 0) (paid : v.getMem 0x18d8 = 0)
     (tab : allCounts (Bitmap.mem v)) (p : Place) (zero : p.1.val = 0) :
     let d := canonical v p
@@ -123,9 +133,12 @@ theorem canonical_saved {v : MachineState} (input : ShrincsGolf.Input images2752
   obtain ⟨t,run,_,_,base,row,pair,bit,count,used,_⟩ := Stores.to_attached' (s := s) rfl rfl
   have same : t = d := Stores.attached_eq' (s := s) rfl rfl run
   rw [same] at base row pair bit count used
+  rw [legacy_initial input] at high
   obtain ⟨params,height,_⟩ := owner_parameters input high 0 a p 0
+  unfold ownerStart at params height
+  obtain ⟨menu,ht⟩ := before_install d _ _ _ p params height
   refine ⟨⟨⟨base,?_,?_,row,pair,bit,fun _ _ => rfl⟩,fun _ _ => rfl,fun _ _ => rfl,
-    canonical_coords v p zero,?_,?_,?_⟩,tab.preserve (count_frame v p)⟩
+    canonical_coords v p zero,ht,menu,?_⟩,tab.preserve (count_frame v p)⟩
   · rw [used]
     change (v.getMem 0x18d8 + 1).toNat + 25 = 26
     rw [paid]
@@ -135,11 +148,6 @@ theorem canonical_saved {v : MachineState} (input : ShrincsGolf.Input images2752
     change v.getReg .x25 + 1 = _
     rw [ix]
     rfl
-  · exact height
-  · apply params.keep
-    · intro x lo
-      exact (install_above _ _ _ _ x (by omega)).symm
-    · rfl
   · apply (PathData.loaded input).transfer
     intro x lo _
     exact (decode_above v 0 a p x (by omega)).trans (high x (by omega))
