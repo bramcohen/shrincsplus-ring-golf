@@ -9919,6 +9919,7 @@ globs = [
   "Uniform2752NonceRunPopulation",
   "Uniform2752NonceScanWords",
   "Uniform2752NonceScope",
+  "Uniform2752NonceSeedPort",
   "Uniform2752NonceSession",
   "Uniform2752NonceSignedPopulation",
   "Uniform2752NonceSlotRanks",
