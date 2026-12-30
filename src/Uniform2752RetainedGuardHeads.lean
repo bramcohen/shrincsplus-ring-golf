@@ -1,3 +1,4 @@
+import Uniform2752InteriorBandLifts
 import Uniform2752InteriorBandDirectPrice
 import Uniform2752RetainedContact
 
@@ -154,44 +155,8 @@ theorem interior_ten {i : ℕ} (low : 3 ≤ i) (age : i ≤ 8)
       Geometry.reaches (1024+j.val) (9-i) y) :
     ∑ _ ∈ A, ((2 : ℚ)^(i+2)-1) ≤ (2^(i+1)-1)*(31/15) := by
   rw [show 9-i = (8-i)+1 by omega] at hit
-  have c : A.card ≤ 1 := by
-    refine card_le_one.mpr fun j hj k hk => ?_
-    let d := 8-i
-    have p := Geometry.size_pos d
-    have bound : 2 * Geometry.size d * Geometry.size i = 512 := by
-      rw [← Geometry.splitSize,show i+(d+1) = 9 by dsimp [d]; omega]
-      rfl
-    have lift (l : Fin N) (hl : l ∈ A) : ∃ z : ℤ, 0 ≤ z ∧ z < 512 ∧
-        2*Geometry.size d*l.val-Geometry.size d ≤ z ∧
-        z < 2*Geometry.size d*l.val+Geometry.size d ∧ Geometry.same z y := by
-      obtain ⟨a,b,r⟩ := hit l hl
-      obtain ⟨z,u,v,e⟩ := Geometry.lift r
-      change 2*Geometry.size d*l.val-Geometry.size d ≤ z at u
-      change z < 2*Geometry.size d*l.val+Geometry.size d at v
-      have nn : 0 ≤ 2 * Geometry.size d := by omega
-      have l1 := mul_le_mul_of_nonneg_left (show 1 ≤ (l.val : ℤ) by omega) nn
-      have l2 := mul_le_mul_of_nonneg_left
-        (show (l.val : ℤ)+1 ≤ Geometry.size i by omega) nn
-      rw [mul_add,mul_one] at l2
-      rw [mul_one] at l1
-      exact ⟨z,by omega,by omega,u,v,e⟩
-    obtain ⟨z,a,b,u,v,e⟩ := lift j hj
-    obtain ⟨w,f,g,r,s,o⟩ := lift k hk
-    unfold Geometry.same at e o
-    have zw : z = w := by omega
-    have sep (x x' : ℤ) (h : x < x') :
-        2*Geometry.size d*x+Geometry.size d ≤ 2*Geometry.size d*x'-Geometry.size d := by
-      have l := mul_le_mul_of_nonneg_left (show x+1 ≤ x' by omega)
-        (show 0 ≤ 2 * Geometry.size d by omega)
-      rw [mul_add,mul_one] at l
-      omega
-    apply Fin.ext
-    rcases lt_trichotomy (j.val : ℤ) k.val with lt|eq|gt
-    · have := sep _ _ lt
-      omega
-    · omega
-    · have := sep _ _ gt
-      omega
+  have c := Contacts.Sieve.Columns.count A (show 10 = i+(8-i)+2 by omega) hit
+  change A.card ≤ 1 at c
   rw [sum_const,nsmul_eq_mul]
   refine (mul_le_of_le_one_left (sub_nonneg.mpr (one_le_pow₀ (by norm_num)))
     (show (A.card : ℚ) ≤ 1 by exact_mod_cast c)).trans ?_
