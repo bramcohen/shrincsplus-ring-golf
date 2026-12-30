@@ -510,3 +510,7 @@ equivalence with agreement required only at original live indices.
 
 ReaderMeasureSupport2752 converts a one-sided retained record
 at the original tag to the two-sided comparison.
+
+ReaderMeasureKept2752 combines both one-sided tests. Apply
+Direct.Routes.local_rows as the final argument of joint with
+Owner.normalized R entry C and the direct projection.
