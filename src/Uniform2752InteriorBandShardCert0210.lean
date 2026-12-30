@@ -14,6 +14,8 @@ import Uniform2752InteriorBandTariffLit21c231
 import Uniform2752InteriorBandTariffLit21c233
 import Uniform2752InteriorBandTariffLit21c235
 import Uniform2752InteriorBandTariffMerge21
+import Uniform2752InteriorBandTariffGroup21
+import Uniform2752InteriorBandPerF
 
 /-! The selection-vector certificates of shard (0,21,0), checked with the rates
 imports only: literal coverage and allowances of load 21 (`cover21`, `direct0`,
@@ -176,5 +178,59 @@ def certTC (c : Bool × Nat × Nat) (sel : List (List Nat)) (T : Uniform2752Inte
     (C : List (List (Nat × Nat))) : Bool :=
   Uniform2752InteriorBandRates.bandTables (inputsL c) sel == T && sel.length == 36 && C.length == 44 &&
     (List.range 44).all (slotOK c sel T C)
+
+/-! The grouped price descriptors (Uniform2752InteriorBandGrouped) of the merged
+tariffs, as literals, and the combined check through `perFT`. -/
+
+def D21 : Uniform2752InteriorBandRates.Descriptor
+  | 221 => Uniform2752InteriorBandTariffGroup21.G221
+  | 222 => Uniform2752InteriorBandTariffGroup21.G222
+  | 223 => Uniform2752InteriorBandTariffGroup21.G223
+  | 224 => Uniform2752InteriorBandTariffGroup21.G224
+  | 226 => Uniform2752InteriorBandTariffGroup21.G226
+  | 228 => Uniform2752InteriorBandTariffGroup21.G228
+  | 231 => Uniform2752InteriorBandTariffGroup21.G231
+  | 233 => Uniform2752InteriorBandTariffGroup21.G233
+  | 235 => Uniform2752InteriorBandTariffGroup21.G235
+  | c => Uniform2752InteriorBandPrice.group (tar21M c)
+
+theorem D21_eq (c : Bool × Nat × Nat) : D21 = Uniform2752InteriorBandRates.descOf (inputsM c) :=
+  Uniform2752InteriorBandRates.descOf_eq _ _ fun c' => by
+    show Uniform2752InteriorBandPrice.group (tar21M c') = D21 c'
+    unfold D21
+    split
+    · exact Uniform2752InteriorBandTariffGroup21.G221_eq
+    · exact Uniform2752InteriorBandTariffGroup21.G222_eq
+    · exact Uniform2752InteriorBandTariffGroup21.G223_eq
+    · exact Uniform2752InteriorBandTariffGroup21.G224_eq
+    · exact Uniform2752InteriorBandTariffGroup21.G226_eq
+    · exact Uniform2752InteriorBandTariffGroup21.G228_eq
+    · exact Uniform2752InteriorBandTariffGroup21.G231_eq
+    · exact Uniform2752InteriorBandTariffGroup21.G233_eq
+    · exact Uniform2752InteriorBandTariffGroup21.G235_eq
+    · rfl
+
+/-- `slotOK` through the grouped descriptors. -/
+def slotF (c : Bool × Nat × Nat) (sel : List (List Nat)) (T : Uniform2752InteriorBandRates.Tables)
+    (C : List (List (Nat × Nat))) (t : Nat) : Bool :=
+  let r := Uniform2752InteriorBandRates.perFT RK PK (inputsM c) D21 T sel t
+  (if t < 36 then sel.getD t Uniform2752InteriorBandRates.zero10 == Uniform2752InteriorBandRates.zmax (r.map (·.1))
+    else true) && C.getD t [] == r.map (·.2)
+
+theorem slotF_eq (c : Bool × Nat × Nat) (sel : List (List Nat)) (T : Uniform2752InteriorBandRates.Tables)
+    (C : List (List (Nat × Nat))) (t : Nat) : slotF c sel T C t = slotOK c sel T C t := by
+  unfold slotF slotOK
+  rw [Uniform2752InteriorBandRates.perFT_eq _ _ _ _ _ _ _ (D21_eq c)]
+
+def certF (c : Bool × Nat × Nat) (sel : List (List Nat)) (T : Uniform2752InteriorBandRates.Tables)
+    (C : List (List (Nat × Nat))) : Bool :=
+  Uniform2752InteriorBandRates.bandTables (inputsL c) sel == T && sel.length == 36 && C.length == 44 &&
+    (List.range 44).all (slotF c sel T C)
+
+theorem certF_eq (c : Bool × Nat × Nat) (sel : List (List Nat)) (T : Uniform2752InteriorBandRates.Tables)
+    (C : List (List (Nat × Nat))) : certF c sel T C = certTC c sel T C := by
+  unfold certF certTC
+  have : slotF c sel T C = slotOK c sel T C := funext (slotF_eq c sel T C)
+  rw [this]
 
 end Uniform2752InteriorBandShardCert0210
