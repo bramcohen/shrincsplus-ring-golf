@@ -2114,3 +2114,22 @@ Rows5 and Rows4 before the other four.
 Both pilots reproduced all 260 layout streams before generation. The 533-byte decoder and two modules occupy 1,269,473 bytes, saving 627,464. The standalone decoder returned 513 for the two bytes 1 and 2. Both sameBlob and sameMatrix pairs await the queue.
 
 All 358 streams in 5 4 3 2 1 0 reproduced twice, exact source hashes and identical output trees. Manifest SHA256 `83866d7b90f4f6e74611d74c08727f2e9ff8443a0eeceb15eddd9f6491517451`. Replace the six imports in ChainCompactRows by ChainCompactBitsN. Net 859,659 saved from 2,423,672 including the decoder. The other four files contain definitions only.
+
+## Build stripe records from rank atoms
+
+For each pattern p and degree n, map c then f over 0 through n.
+Use zero for c+f>n. Otherwise compute
+`readRanks (quickRanks p) c f (2^width n)`. Concatenating rows
+of length n+1 puts the entry at c*(n+1)+f. By eval_eq this is the
+value required by test and by quickRanks_eq it agrees with fastRanks.
+As before, use the producer only for numeral data. Keep the proof
+of Good for every individual record by sound and decide +kernel.
+
+More generally, let B and C be any Books, including the original
+and rebuilt stripe. The bridge
+`getK B p c f i = getK C p c f i` follows by transitivity through
+kernel using getK_eq twice. This covers every query, including
+the fallback for patterns absent from a book. For the pilots
+also compare literal records in isolated namespaces. Independently
+compute all entries over the 315 basis terms, including zero padding.
+Pilots 1 and 4 matched the original 96 records each.
