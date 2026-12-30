@@ -97,7 +97,7 @@ manifest=[]
 counts=dict(tags=0,protos=0)
 total=0
 for d in map(int,sys.argv[3:] or (3,9)):
-    base='Uniform2754ChainCompactStore'+str(d)
+    base='Uniform2754ChainCompactStore'+(str(d) if d else 'Root')
     source=(root/(base+'.lean')).read_text()
     s='import Mathlib.Tactic.Eval\nimport ShrinkStoreWords2752\n'+source
     s=s.replace('set_option maxHeartbeats 7000000','set_option maxHeartbeats 200000000')
@@ -105,8 +105,25 @@ for d in map(int,sys.argv[3:] or (3,9)):
         line=next(l for l in s.splitlines() if l.startswith('def '+kind+' '))
         assert ('(i%512)' if kind=='tags' else '(i%64)') in line
         s=s.replace(line,re.sub(r'0x[0-9a-f]+',replace,line))
-    s=s.replace(f'Dataset.B{d}',f'Dataset.WordsB{d}')
-    m=base+'Words2752'
+    if d:
+        s=s.replace(f'Dataset.B{d}',f'Dataset.WordsB{d}')
+        m=base+'Words2752'
+    else:
+        m='Uniform2754ChainCompactStoreSeed'
+        test=s.replace('Dataset.B0','Dataset.Trial0').replace(' B0.', ' Trial0.').replace('def root ', 'def trialRoot ')
+        test='import '+base+'\n'+test+'''
+namespace Uniform2754.ChainCompact.Page.Dataset
+set_option maxRecDepth 32000
+set_option maxHeartbeats 40000000
+theorem sameRootTags : Trial0.tags = B0.tags := rfl
+theorem sameRootProtos : Trial0.protos = B0.protos := rfl
+theorem sameRootStore : trialRoot = root := rfl
+#print axioms sameRootTags
+#print axioms sameRootProtos
+#print axioms sameRootStore
+end Uniform2754.ChainCompact.Page.Dataset
+'''
+        (dest/'ShrinkRootStoreAudit2752.lean').write_text(test)
     old=len(source.encode())
     new=len(s.encode())
     total+=old-new
