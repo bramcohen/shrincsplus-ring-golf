@@ -1597,3 +1597,13 @@ time per summand or the fixed cost of pass.
 [ShrinkTrimWindow2752](../../src/ShrinkTrimWindow2752.lean) proves run_window with independent degrees and numerator_window from restricted late and early certificates. It uses the same degree 34 constants as before.
 
 [ShrinkTrimRestricted2752](../../src/ShrinkTrimRestricted2752.lean) uses a filtered early row and late panels of radius 28−loss. [ShrinkTrimWindows2752](../../src/ShrinkTrimWindows2752.lean) instantiates all nine direct roots and yields the second projection required by priceEq.
+
+Use `--window` with the slice generator for 238 rows and 3083 cells.
+Two runs yielded 76 modules and 275,868 bytes. The SHA256SUMS
+digest was `c38e71da7a564067c5654bd316d50b8145f021ba022ff8ba86f5735cec73cae8`.
+A separate parser recovered exactly the specified 3083 ordered
+pairs with their route identifiers. The generated modules include
+1103 axiom reports. [TrimDegree.accept](../../src/Uniform2754ChainRimAcceptedClosed2752.lean)
+uses the resulting identity in priceEq and the original acceptance
+argument. The full degree 34 proof is separate. Both sets of
+numerical checks await kernel validation.
