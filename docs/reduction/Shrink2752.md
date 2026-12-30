@@ -1470,3 +1470,35 @@ restricted to the stated domains. The audit itself retains the old
 route proofs.
 
 [ShrinkTrimInterface2752](../../src/ShrinkTrimInterface2752.lean) takes exactly the nine equations on the required domains. [ShrinkTrimConsumerAudit2752](../../src/ShrinkTrimConsumerAudit2752.lean) discharges them from the comparison modules. The independent numerical proof is still outstanding.
+
+### Independent root checks by row and prefix
+
+For functions x,y : Nat → Nat → Int, let row x y c m check
+equality for h in range m. Let panel x y N cs check
+row x y c (N+1−c) for each c in cs. Use natural subtraction.
+Then panel x y N (range C) = true is equivalent to
+
+    ∀ c h, c < C → c+h ≤ N → x c h = y c h.
+
+Forwards, use List.all_eq_true twice with c < C and h < N+1−c
+and eliminate decide. Backwards, range membership implies both
+bounds, so the target equalities supply every Boolean. This works
+even for c > N because that row is empty. A list of rows may be
+split at any index by List.take_append_drop and List.all_append.
+For horizontal splits use the same argument on range m with a
+checker accepting a list of h values. Empty slices and splits
+past the end need no special treatment.
+
+For 900 take C = 6, N = 34. For 5ij take C = 35 and
+N = 34−loss (i,j). The two inequalities c+h ≤ 34 and
+c+h+loss (i,j) ≤ 34 imply c < 35 and c+h ≤ N. In the other
+direction each loss is at most four, so these ranges introduce
+no new tests. In route order 500,501,502,503,511,512,513,523,900
+the exact counts are 630,595,561,561,528,528,496,496,195, in
+total 4590 cells. Instantiate x with the direct answer and y
+with the grid lookup or out34 used in completed34_of_direct.
+Hence all nine panels suffice for that result independently of
+the old Trim proofs. A single row prefix only certifies its own
+cells. As an initial cost probe take c = 0, h = 0 for both 500
+and 900, where every job with a positive quiet offset contributes
+the empty sum, and only f = 0 contributes otherwise.
