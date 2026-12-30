@@ -4891,7 +4891,7 @@ globs = [
   "SignLogHeapRuleSeek2752",
   "SignLogHeapStepFrame2752",
   "SignLogHeapFrameRun2752",
-  "SignLogHeapEndUnique2752", "SignLogHeapSearchOffer2752", "SignLogHeapRootSupply2752",
+  "SignLogHeapEndUnique2752", "SignLogHeapSearchOffer2752", "SignLogHeapRootSupply2752", "SignLogHeapInstallLinks2752",
   "SignLogHeapRuleTip2752",
   "SignLogHeapRules2752",
   "SignLogHeapSchedule2752",
