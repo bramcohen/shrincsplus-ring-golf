@@ -183,7 +183,7 @@ uncached recurrence too. Restrict the following to u=16, q=16..21,
 j=1..10 and Suggest.keys j at limit 10. Retain the old evaluator for
 other keys. Stage d+1 uses j=10−d.
 
-In [fastStep](../../src/Alias29IntegerAdjusted.lean) set t=k+a+c.
+In [Recover.fastStep](../../src/Uniform2754Recover.lean) set t=k+a+c.
 Since k+x+y+z≤10 and a+c≤6 we have q−t−x≥y and n+z≥6.
 Thus rem=y and the local tz=min ty rem is ty. All loop coefficients
 are positive since the n+z factors alone can supply the requested
@@ -197,7 +197,8 @@ The row, mass, scalar, excess, padded words and lane products are all
 independent of z,tz. Keep the incoming multiplier
 m=ceil(p·S/(D^(a+c)·divisor)) per request. Factor it out only from
 ordinary products. In particular retain ceil(m·M·(other%B)/2) and
-ceil(m/2) separately, and the exact C=0 or j<8 branch. On the tail
+ceil(m/2) separately. Recover.groupDebt calls edge with max 8 j, so
+the short branch tests only C=0 and the other lookup tests j<10. On the tail
 branch cache plainTail by k,a,c within the stage. Keep all ceilings
 inside their original sums. Counting i=0..t gives 20,064,600 non-tail
 requests for 2,236,248 distinct unscaled records. Chunk by k to limit
