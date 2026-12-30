@@ -56,3 +56,13 @@ rates. The only external inputs to the equality are the two
 table identifications and the descriptor equality. The exact
 grouping theorem still applies when the tariffs were merged
 by equality of price functions.
+
+For the merged descriptor interface, replace only the tariffOf
+field by a function g whose price agrees pointwise on every
+coverage and input. In per only the ordinary branch observes
+tariffOf and does so solely through price. Thus the whole step
+function is unchanged by function extensionality. The finish
+function never observes tariffOf. Rewriting the fold by this
+function equality transfers the final equality from the
+modified inputs to the original rates, with no change to the
+descriptor computation or any data for individual slots.
