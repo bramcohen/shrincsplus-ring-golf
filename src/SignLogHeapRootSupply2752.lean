@@ -157,6 +157,6 @@ theorem result_root (fr : FramedRuns l (inputsOf l s) h) (fits : Fits l)
     unfold Fits at fits
     omega
   unfold Fits at fits
-  exact supply (search (p := p) fr) span frame envt sl padt init (by omega) (by omega)
+  exact supply (offerSearch (p := p) fr) span frame envt sl padt init (by omega) (by omega)
 
 end Alias29.U2752.LogHeap.Logical.Traverse

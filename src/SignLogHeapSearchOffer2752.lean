@@ -19,7 +19,7 @@ The deterministic lower search as an offer-loop search (`Offers.Search`, consume
 * `quiet_span`: a quiet run of `k ≤ 1` steps is a span with no blocks and at most `4 k` cycles.
 * `Ready l I s b o`: a root seek of a heap `H` with `Shape`, `Links`, the tree word at `0xb2008`,
   a positive credit, `2 F(H) ≤ b` and `potential H + 62 (slots s + 1) + 12·320 + 2627 ≤ o`.
-* `search`: `FramedRuns l I h → Offers.Search h p l (Ready l I)`.
+* `offerSearch`: `FramedRuns l I h → Offers.Search h p l (Ready l I)`.
 
 Budgets: blocks by `trace_le` (a root end uses at most `2 F − 2 F'`), cycles by `cost_le`
 (a root end at most `potential H − potential H' + 58`, plus at most 4 for the jump to the offer;
@@ -151,7 +151,7 @@ theorem debit_slots {u v : MachineState} (ag : Again h l u v) (pos : 0 < slots u
     show (1 : BitVec 32).toNat = 1 from rfl]
   omega
 
-theorem search (fr : FramedRuns l I h) : Search h p l (Ready l I) := by
+theorem offerSearch (fr : FramedRuns l I h) : Search h p l (Ready l I) := by
   rintro s b o ⟨H,at0,sh,lk,one,tree,pos,hb,ho⟩ env
   obtain ⟨n,t,d,stop,live,out,⟨w0,w8,w10,pres,pd,span⟩,dle⟩ := fr H s at0 sh
   set c : Config := ⟨H,.seek,ledger0⟩
