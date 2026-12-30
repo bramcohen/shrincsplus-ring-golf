@@ -652,3 +652,72 @@ child-pointer obligation is empty there. Its parent cannot
 be frame 1. The returned frame and arena therefore follow
 with the original tip cost of 103+7n ordinary and the layer's
 one or two hash blocks. There is no indexed miss at a tip.
+
+## Frame readback during search
+
+Separate the fixed fields of each node from the evolving
+END and scan state. At every index from 1 to count−1, retain
+the list start, limit, modulus, child, parent and the span
+of the triple for tips. For nonroot indices keep END at
+the address of the next record. The root is never appended
+by the lower search. STEP and CUR are handled separately
+since the seek loop changes them without changing lengths.
+
+For initial readback use alignment and the installed 32-bit
+fields. Each list starts below 0xfcf000 and so does its
+limit by the 72-byte allocation stride. The modulus fits
+32 bits. The shifted heap indices fit since count ≤ 1984.
+For a tip the installed leaf number is below count/2 by
+the lower tip index theorem, including the 32 short HT1
+tips. Adding 72 times that number to 0x80000 gives a
+doubleword-aligned triple wholly below the frame base.
+These are arithmetic bounds independent of any hash values.
+
+Reading the current and parent frame gives the pending slot
+and the modulus needed by the hash routine. A free slot
+lies wholly in the arena and both frame addresses lie below
+it. At rows 2 and 3 the parent modulus is 124, 78 or 90
+according to layer, and the limit is the head-array base.
+Thus the frame invariant and control registers supply the
+save preconditions for all nonroot rows.
+
+Frame addresses are 64 bytes apart. Equality between two
+frame addresses plus offsets below 64 therefore forces both
+indices and both offsets equal. The fixed-field reads use
+only doublewords 0, 8, 16 and 40. In particular, changing a
+cursor at offset 24, even in the root, preserves these reads.
+For a successful return only the saved row can change its
+first doubleword. Preserve the lower half and advance the
+upper half by 32, which equals one record stride.
+
+All bytes in a node frame are between 0x92000 and 0xb1000
+(exclusive upper endpoint), disjoint from the callback's
+control region. The callback frame therefore preserves even
+the separate scan state. At a nonroot seek the machine tests
+END against LIMIT, which compare exactly as length and
+capacity since each uses the same base and stride 32. LEFT
+is zero exactly at tips since a valid child address is nonzero.
+
+## Alternating child frames
+
+For step d in row i let the supplier be 2i + d mod 2 and
+the partner be 2i + 1 − (d mod 2). The two frame addresses
+form one aligned 128-byte block. Flipping bit 6 exchanges
+the addresses. Reading the low bit of STEP selects the same
+supplier as the draw arithmetic, so the descent and the
+return agree on both child indices. This uses the sibling
+calculation of Uniform2752JoinSiblingAddr and the parity
+calculation of Uniform2752JoinSides.
+
+For one parent write d for its installed step. When ready
+to request a draw, the supplier length is floor(d/2) and
+the partner length is width(d). On successful production
+the former increases by one. Until the row is exhausted
+these lengths do not change. On exhaustion increase d by
+one and exchange roles. The old partner length then equals
+floor((d+1)/2) and the old supplier length equals width(d+1).
+Use the same length relation for the root. The root stores
+a chain pointer in its cursor, while lower rows store a list
+address and track a numeric sweep count. End-of-list is a
+valid nonzero resume cursor, so the numeric offset may equal
+the full partner length.
