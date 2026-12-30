@@ -3384,6 +3384,7 @@ globs = [
   "HT3WalkAcceptedRightSlot",
   "HT3WalkCallerBelowPacket",
   "HT3WalkCallerLowAway",
+  "HT3WalkFillClearGuard",
   "HT3WalkFillHitOffer",
   "HT3WalkFillLeftFits",
   "HT3WalkFillMissRestart",
