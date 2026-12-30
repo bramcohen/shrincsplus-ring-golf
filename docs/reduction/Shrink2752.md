@@ -1927,3 +1927,26 @@ all widths use the same b=2 sheet, and the local table has only six
 entries. The b=2 output uses just one z position.
 
 [ShrinkHigh2752.py](scripts/ShrinkHigh2752.py) accepts the excluded directory and fresh destination. Two default runs yielded the same 21 files, manifest SHA256 `68b032791d89d999288e911c6299e89dd6a5148b5a6bed3fb24990c956233b70`. The two pilot Data modules and generator total 1,752 bytes. The independent check files add 1,105 versus the original checks after isolating B9 from its bundle. Net pilot saving 1,485,395 before shared generator dependencies, excluding the audit. [HighRange.read_range](../../src/ShrinkHighRange2752.lean) reported [propext, Quot.sound] standalone. The 62 integrated reports are pending.
+
+### Closing the B4 consumers
+
+The two default pilots exercise StageBound and Duo.Two respectively.
+For the full substitution keep the public declarations in their old
+namespaces under new module names. Use the staged sheets as before.
+The original K, Wide, Joined, bundle, Bind, Duo and DuoSound proofs
+need only their import names redirected, as does the final schedule.
+This matters for DuoSound, which reaches Entry via Duo and Bind.
+Mixing the old DuoSound with a replacement table would still require
+some old data. The two external callers need only the new schedule.
+
+For the entry lists use the very expression that firstBound requires.
+At width u=16,32,64 take k=0,1,2 respectively and use
+`startsAt k q` for the list. At q=30 only the first two occur. The
+old table is the corresponding literal branch of startsAt. Verify
+that list identity independently at q=30 and 34 before using it for
+44. For each width keep the original comparison of sharing on memoized
+output with list entry n, over n≤q and f<2. Applying firstBound yields
+the original FirstRow. Neither this inference nor any stage uses
+equivalence of candidate algorithms. With those FirstRow and stage
+conclusions the unmodified flight proofs give joined, whence
+`largeBill (during (scaled bothRate)) * 10^6 ≤ 109` by within109.
