@@ -4186,6 +4186,7 @@ globs = [
   "ReaderFieldsAgreement2752",
   "ReaderFieldsBuffer2752",
   "ReaderFieldsDeterminism2752",
+  "ReaderFieldsDigits2752",
   "ReaderFieldsInstalled2752",
   "ReaderFieldsIsolated2752",
   "ReaderFieldsLow2752",

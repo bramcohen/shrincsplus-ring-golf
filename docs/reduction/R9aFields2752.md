@@ -378,3 +378,7 @@ not merely two unindexed existentials of type Typed.
 
 ReaderFieldsLow2752.low_projection transfers the guard and the 44
 deep triples between physical states through isolated offers.
+
+ReaderFieldsDigits2752.same_digit uses the actual successful callbacks.
+selected_record compares the two- and three-word bank layouts at the
+resulting address, with the split high word read at 32 bits.
