@@ -3374,6 +3374,7 @@ globs = [
   "HT3SignOverlayHidden",
   "HT3WalkAcceptedLeftSlot",
   "HT3WalkAcceptedReadable",
+  "HT3WalkAcceptedRightSlot",
   "HT3WalkInListMove",
   "HT3WalkInListSlot",
   "HT3WalkJoinLeftPtr",
