@@ -50,3 +50,38 @@ took 4.5 to 7.5 milliseconds each including the high region. The
 load-ten run in RetainPartition2752.py reproduced the three earlier
 numerators in 69.77 seconds using 362,332,160 bytes maximum resident
 memory. This was close to the previous 69.92 seconds.
+
+## Natural sum used in Lean
+
+The Lean ticket reader fixes output degree p, flag y and fresh count
+s. In the preceding notation these are D, i and a. The old series
+runs over b then n with b ≤ n ≤ min(q,p). Put n=u+b. The triangle
+u+b < M, where M=min(q,p)+1, may be summed in either order by
+extending it with zeros to the square of side M. For this triangle
+the rear degree is e=p−u+s. Put h=b+t. The old h interval becomes
+y−e ≤ t ≤ min(u,y), with natural subtraction, independent of b.
+The rear flag is y−t. Swap the b and t sums, now rectangular.
+
+For each of the two possible menu sizes, sum over b < M−u with
+that size selected by n and e. The front value is its elevated
+coefficient times choose(b+t,b) and falling(e−s,b). The elevated
+rear value at (e,y−t) can be factored out of the b sum. This uses
+the original separate elevations rather than splitting their power
+as in the Python test. For fixed p,s and menu size the front sum
+is independent of the rear mask. Its proof uses only distributivity,
+a shift of interval endpoints and the two sum exchanges. No large
+numerical reduction is needed.
+
+## Substitution into the correlation
+
+Use shared in place of clipped and shortRear in place of rear with
+the ledger. Before forming the reversed front word, test the sum of
+the rear vector already used to choose the stride. When the sum is
+zero, all its natural entries are zero, so the packed rear word is
+zero at any stride. The product and every extracted digit are then
+zero, even for an out-of-range read. This case needs no front word.
+For a nonzero sum keep the same stride and product. This guard can
+skip fifteen front words in the empty last-rank example. It costs
+one zero comparison on an available sum. The two component identities
+and the zero-word argument give equality of the columns for every
+index. The transforms and the tariff ceiling are unchanged.
