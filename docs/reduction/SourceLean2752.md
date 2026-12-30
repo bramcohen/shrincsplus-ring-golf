@@ -1174,3 +1174,5 @@ then goes through unchanged. By laneUnion_eq this substitution
 preserves shiftWidths. Replacing shiftWidths by that expression
 in fusedRow gives the same Boolean on every load, and hence the
 same implication to the 95 inequalities.
+
+[SourceCentral2752](../../src/SourceCentral2752.lean) selects the central digit in SourceLaneKernel2752 and propagates its equality through both Walk branches to central_sound. The remaining numerical goal is centralCertificate = true.

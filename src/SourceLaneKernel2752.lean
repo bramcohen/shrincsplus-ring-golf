@@ -1,3 +1,4 @@
+import SourceTariffDigit2752
 import SourceLaneTriangle2752
 import SourceLaneIndices2752
 import RetainFactored2752
@@ -6,6 +7,7 @@ import RetainEmit2752
 /-! SourceLean2752.md, One recent-count argument in the factored callback. -/
 namespace RetainPacked2752.LaneFold
 open Finset Products
+open Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources.WalkDots (tariffDigit tariffDigit_eq)
 open Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources (triangleKernel)
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -26,7 +28,7 @@ def quoteAt (i j t k : ℕ) (quiet : Bool) :=
   let p := i+t
   let D := j+k
   let y := if quiet then t else t-1
-  tariffCeil q D (tariffNum D (q-b-s) (s+p) (b-p-D) 16
+  tariffCeil q D (tariffDigit D (q-b-s) (s+p) (b-p-D) 16
     (ticketsAt q T d m r b s p D) (ranksAt T s p y) (basePrice ledger) (A-t-k))
 
 theorem quoteAt_eq (i j t k : ℕ) (quiet : Bool) (hs : s+b ≤ q) (ha : A ≤ b)
@@ -37,7 +39,9 @@ theorem quoteAt_eq (i j t k : ℕ) (quiet : Bool) (hs : s+b ≤ q) (ha : A ≤ b
   have g := SourceLaneIndices2752.indices q b s A i j t k hs ha hi hj ht hk
   dsimp only at g
   have z : min q (s+(i+t))+(q-s-b+A-t)-k-(q-b+(i+t)) = A-t-k := by omega
-  simp only [callback, factored, if_pos (And.intro hs g.2), z, quoteAt]
+  have hz : A-t-k ≤ b-(i+t)-(j+k) := by omega
+  simp only [callback, factored, if_pos (And.intro hs g.2), z, quoteAt,
+    tariffDigit_eq _ _ _ _ _ _ _ _ _ hz]
 
 def kernel (w : State) (i j : ℕ) :=
   add (fun t => add (fun k =>
