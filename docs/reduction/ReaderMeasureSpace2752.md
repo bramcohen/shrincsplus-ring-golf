@@ -514,3 +514,33 @@ at the original tag to the two-sided comparison.
 ReaderMeasureKept2752 combines both one-sided tests. Apply
 Direct.Routes.local_rows as the final argument of joint with
 Owner.normalized R entry C and the direct projection.
+
+## Completing the partial source placement with finite spares
+
+Query has unbounded block count. For any Direct book m form U,
+the union over its finite fine indices i of the finite free sets
+N(i). Enlarge the auxiliary array J by a disjoint summand indexed
+by U. All original data and the genuine table ignore this new
+summand. Erasing it recovers an original index i. In particular
+the computed free set at an enlarged index is still N(i), with
+no recursion in the definition of U.
+
+The producer supplies a partial injection f from source coordinates
+to physical queries at i, with range contained in N(i). Define
+the completed send map on D + (J + U) by f on D, none on J, and
+on U send q to q iff q belongs to N(i) and is absent from the
+range of f. Its nonempty fibres are singletons by injectivity,
+disjointness and subtype extensionality. Its range is exactly
+N(i) by cases on membership in the range of f. The inverse slot
+map is classical choice from nonempty fibres, none elsewhere.
+Both maps are functions only of f and N(i).
+
+After writing a physical assignment through this matching, erasing
+the extra summand leaves the old J intact and changes D only at
+positions where f is defined. Thus the sole stability check is
+that at the same raw, coin, column and old J, changing just those
+D letters preserves f and N. The completed matching is then
+unchanged. The Kept test uses just the original undefined positions
+of f. This gives Routes and local_rows without asking for a spare
+bound, a surjectivity lemma for source coordinates, or any condition
+on a table containing the extra spare words.
