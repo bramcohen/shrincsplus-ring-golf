@@ -339,3 +339,31 @@ First as accompanying evidence for noPriorIssue and priorActive.
 Equal trial lengths transport the room inequality to the new trial.
 This construction allows multiple source copies, repeated payments
 and multiple rejected visits within a sign.
+
+## Installed place comparison
+
+For mark t, word a and place p, prove
+
+    Digest.pick t a = some p →
+      (Draw2754P.read point2752 a.toFin).1 = p.
+
+The point is essential. At a point with T = 0, every read has
+the default place, even if the word encodes a different place under
+the installed layout and t is the constant matching token. Such a
+word exists by applying the inverse of Digest.layout at that packet.
+
+On the installed point both acceptance tests have the same limbs
+and cutoff 5713 · 75723. The initial two 512-way indices coincide
+by projection from lo. For the remaining coordinates let (x,y,k)
+be the joined triple of sizes 4992, 2160 and 5713 after removing the
+token. Digest.layout recombines (k mod 29, y) then x by two inverse
+takeLow operations. This produces the rectangle index
+
+    x + 4992 · (y + 2160 · (k mod 29))
+      = (k mod 29) · 10782720 + y · 4992 + x.
+
+The right hand side is exactly MapP.flatten. Both apply Alias29.point
+at this index. Equality of both rectangle coordinates follows by
+congruence and Fin.ext. Remove the two failed branches of pick using
+the given some equality. Thus the place used by Trial at a selected
+message word is fixed without assuming agreement of layout functions.
