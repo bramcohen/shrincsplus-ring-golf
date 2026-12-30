@@ -1311,3 +1311,5 @@ multiplications in collected. Distribute the destination price over
 this sum and exchange e with the sector index to obtain wideEmit_eq.
 
 [SourceLate2752](../../src/SourceLate2752.lean) identifies all ordinary and fresh continuation prices with the width-16 prices from stage five onward.
+
+[SourceLateEntries2752](../../src/SourceLateEntries2752.lean) handles all three young lists in one merge, retaining each original multiplier and mass function.
