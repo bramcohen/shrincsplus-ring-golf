@@ -4698,6 +4698,7 @@ globs = [
   "ShrinkStepRange2752",
   "ShrinkTrie2752",
   "ShrinkTrieJoin2752",
+  "ShrinkTrieOffers2752",
   "ShrinkTriePopulate2752",
   "ShrinkTrieRange2752",
   "ShrinkTrieTerms2752",

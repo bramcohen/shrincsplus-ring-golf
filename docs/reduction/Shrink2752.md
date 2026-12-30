@@ -1024,3 +1024,5 @@ term bounds, both accumulators and lane checks. Rewrite the pair
 by the equality above, then unfold stepAccFast to get sparseStep
 by reflexivity. All lookups and bounds still take the original s.
 Pointwise rewriting in checkRange gives the same range theorem.
+
+[ShrinkTrieOffers2752](../../src/ShrinkTrieOffers2752.lean) shares raw offers at a four-coordinate key. The standalone offers_eq check used propext and Quot.sound with choose treated as opaque.
