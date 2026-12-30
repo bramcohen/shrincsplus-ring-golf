@@ -2143,3 +2143,6 @@ with the measured right prefix. On resume use OrderTrace.resume with
 the same measured prefix and the right Done and Resume proofs. The
 credit drops are exactly those of stepReceipt. Thus this strengthening
 requires no extra budget and no predicate about unseen callbacks.
+
+ReaderInstalledOrderBudget2752 transcribes the strengthened receipt
+operations. Verification pending.
