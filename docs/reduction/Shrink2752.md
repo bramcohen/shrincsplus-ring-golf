@@ -2082,3 +2082,5 @@ This proves agreement without any range hypothesis. Finally
 Slim.coherentCheck C = coherentCheck C by reflexivity for all C,
 so the same coherence implication follows by substitution.
 Deploy through SixRow and DigitCore, preserving both import lengths.
+
+The four deployment files total 994 bytes. The six old modules total 3,999,883 bytes, net saving 3,998,889. Joined and Select both already reach the vector kernel. The isolated audit prints slimRowEq, slimSixEq, slimDigitEq and slimCoherent. All four reports are pending.
