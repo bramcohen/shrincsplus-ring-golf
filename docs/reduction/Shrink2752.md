@@ -1663,3 +1663,5 @@ counts. These length checks depend on the original imports and measure
 compatibility only. The current Stream module reaches ScaleBanks via Replay,
 so removing the four pair caches from its closure also requires redirecting
 that dependency. The thirteen original files total 686,159 bytes.
+
+The direct modules occupy 510 and 1,745 bytes. The separate 3,778-byte [audit](../../src/ShrinkScaleAudit2752.lean) checks all four banks, nine ordered lists and nine lengths. The 33 theorem reports await the kernel.
