@@ -290,3 +290,5 @@ Thus this stronger representation implies the proposed truncated
 identities without silently dropping unsupported coefficients.
 
 [SourceTicketProduct2752](../../src/SourceTicketProduct2752.lean) proves the full coefficient product commutes with X, S and Y shifts and every constant push.
+
+[SourceTicketFactors2752](../../src/SourceTicketFactors2752.lean) factors constant recipes and front layers, and proves the fresh plus ordinary product formula for rear layers.
