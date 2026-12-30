@@ -487,3 +487,36 @@ different physical hashes and two different messages at one ticket.
 ReaderFieldsRows2752 gives Trial.offered_of_row and payments_of_rows.
 The latter preserves the failed branch verbatim. At a successful
 branch the installed links are required only under the retention test.
+
+## The owner trace and the salt exception
+
+Do not infer equality on permitted queries from fixed pre-exchange
+data. In the current TargetStages.permitted the seed query has first
+word 2, hence differs from 3, and seed_row gives no row. It therefore
+passes at every address. Two completions identical except for the
+low bits of one salt seed, with starts 0 and 1 and only the second
+of salts 0 and 1 accepted, have the same winning ticket but disagree
+on a permitted query. This refutes the proposed intermediate
+implication, without refuting equality of returned signatures.
+
+Use a traced search and continue its model side by the trace from
+first seek to a successful chosen callback. Concatenate by goodTrans.
+The resulting prefix, trace, modelOffer and FixedHead give LowRun
+with an actual query list. This applies equally to Front and to
+TracedSearch made with a shared startup template. No equality of
+lengths is needed. Retain the permission proof on this list.
+
+Suppose two tables agree outside first words 2 and 3. Among queries
+in both lists, permission on just the first excludes 3. It now
+suffices to exclude word 2 on the intersection. This last property
+is an extra hypothesis until the packet proofs retain it. More
+sharply, if the only changes outside word 3 are at a set of seed
+positions, require absence just there. With a common reference bank
+on one side, concatenate this argument with the earlier upper
+comparison to construct SavedLink.
+
+The packet invariant needed by a future strengthening is immediate
+at construction: PRF 1, chain and tree 0, ring 231, root and join 0
+and offer 4 modulo 256 are all distinct from 2. Ordinary steps add
+no query. Concatenation preserves the invariant by list membership.
+Keep the startup separate because it really does ask the seed.
