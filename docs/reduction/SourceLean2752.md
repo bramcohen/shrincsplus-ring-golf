@@ -88,3 +88,5 @@ checks remain distinct work even when the final budgets are closed.
 [SourceWalkGrid2752](../../src/SourceWalkGrid2752.lean) proves W3 conditional on WidthRows at the installed cuts.
 
 [SourceTicketSupport2752](../../src/SourceTicketSupport2752.lean) proves support for arbitrary cook fuel and both installed front and rear rows.
+
+[SourceTicketLinear2752](../../src/SourceTicketLinear2752.lean) transports sums and natural scalar multiples through cook, including degree-dependent pushes.
