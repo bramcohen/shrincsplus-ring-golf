@@ -1003,3 +1003,7 @@ KeptHead.fixedMark at that layer. These are exactly the three upper
 sources in savedValue. Thus Projected follows from lookup, Aligned and
 this pre-callback comparison. No lookup is defined by searching physical
 completions.
+
+ReaderInstalledSaved2752 and ReaderInstalledEntry2752 transcribe the
+full trace construction, savedIff and projectedOfEntry. Availability is
+a separate lookup hypothesis. Queue verification is pending.
