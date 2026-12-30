@@ -1867,3 +1867,6 @@ Routing therefore installs this row at the issued key, and §16 gives
 its sources. Package the original terminal and callback arrivals in
 the visit. This leaves raw placement as a separate obligation on a
 catalog fixed before the scan.
+
+ReaderInstalledCatalog2752 transcribes the two logged scan lemmas
+and outputOfCatalog. Verification pending.

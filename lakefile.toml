@@ -4305,6 +4305,7 @@ globs = [
   "ReaderGridP2752",
   "ReaderGridPPop2752",
   "ReaderInstalledActive2752",
+  "ReaderInstalledCatalog2752",
   "ReaderInstalledCompiled2752",
   "ReaderInstalledDecode2752",
   "ReaderInstalledDeep2752",
