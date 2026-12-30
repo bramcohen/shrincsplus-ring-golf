@@ -44,7 +44,7 @@ theorem Seeking.physicalDown (atNode : Seeking x A c L s s j) (hi : j < h.count)
     (room : j = 1 ∨ endAt s j < limitAt s j)
     (l : Waiting s c j n) (r : Waiting s c j n)
     (frame : OwnerFrame entry tree x.h tag fs ix paid x.p s) :
-    ∃ u, Charge x.h s u 0 (Lazy.tests j+12) ∧
+    ∃ u, Charge x.h s u 0 (Lazy.tests j+12) ∧ u.mem = s.mem ∧
       OwnerFrame entry tree x.h tag fs ix paid x.p u ∧ slots u = slots s ∧ pad u = pad s ∧
       Seeking x A c L u u (source j n) ∧ heapBlocks h u c = heapBlocks h s c ∧
       rank A c L u (source j n) + (Lazy.tests j+12) ≤ rank A c L s j := by
@@ -60,7 +60,7 @@ theorem Seeking.physicalDown (atNode : Seeking x A c L s s j) (hi : j < h.count)
   have path := Issue.OwnerExit.stopped x.h go (by rw [pc]; cases h <;> decide)
   have carry := frame.move (w := u) (fun q _ => congrFun f.mem q)
     ((f.regs _ (by decide)).trans frame.1)
-  refine ⟨u,⟨fun _ ok => .steps go (.next ok),_,path,by omega⟩,carry,?_,?_,next,
+  refine ⟨u,⟨fun _ ok => .steps go (.next ok),_,path,by omega⟩,f.mem,carry,?_,?_,next,
     heapSame (sameUpdate f) h c,rankDescend (sameUpdate f) lo hi A c L n⟩
   · unfold slots Stores.OwnerOffer.count MachineState.getWord32 MachineState.getMem
     rw [f.mem]
