@@ -47,7 +47,7 @@ def CoeffAt (sk : SecretKey) (r : RawTable) (H : Hash) :=
 
 theorem seedEq (sk : SecretKey) : seed128 sk = installationSeed sk := by
   apply BitVec.eq_of_toNat_eq
-  rw [installationSeed_ok,seed128,BitVec.toNat_extractLsb']
+  rw [installationSeed_ok,seed128,BitVec.extractLsb'_toNat]
   have lt : sk.toNat / 2^128 < 2^128 := by have := sk.isLt; omega
   rw [Nat.shiftRight_eq_div_pow,Nat.mod_eq_of_lt lt]
 
