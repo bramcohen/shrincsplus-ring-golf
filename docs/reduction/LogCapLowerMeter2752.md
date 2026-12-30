@@ -124,3 +124,17 @@ only six closed capacity tests at the root children. A live record
 predicate uses an existential bounded list index. Inclusion
 and freshness when incrementing the length follow from the
 address formula without inspecting memory.
+
+## Transport through a refusal
+
+For each word at or above 0xc0000 its containing doubleword is
+also above the callback spill, the changed bitmap and the packet.
+The root cursor at 0x92040+28 is below the spill and above the
+other changed ranges. Its aligned read is therefore preserved too.
+The restored register snapshot includes x4 and x7, so at the root
+the cursor expression still uses 0x92040 and the pass is still
+zero. Consequently a held suffix and the two banks can be carried
+through every Again. This requires no assumption on a decision or
+a comparison. Use the frame field on the aligned word and the
+snapshot equality on two projections, then apply the symbolic
+transport lemmas.
