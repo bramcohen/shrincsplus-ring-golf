@@ -17,7 +17,7 @@ theorem RightEntry.empty_steps {m : Mode} {s u : MachineState} {a : BitVec 256}
   have twins : CodeAt m.image (seek m + 0x238) TopTwins.code := by
     cases m with
     | keygen => exact TopTwins.keygen
-    | sign => exact TopTwins.signer
+    | sign => exact TopTwins.signerLegacy
   exact empty_twins e.scan_layout twins e.pc mode
 
 #print axioms RightEntry.empty_steps
