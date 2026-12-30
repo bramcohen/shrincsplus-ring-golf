@@ -84,6 +84,31 @@ def FiveAt (b : Word) (r : MachineState) (M : Nat → Nat) (n : Nat)
     (c' 5 = cap 5 ∨ (cur' 5 = 0 ∧ c' 10 + c' 11 ≤ st' 5)) ∧ c' 2 = n
 ```
 
+The exact two strengthened statements are
+
+```lean
+theorem JAt.down_two (code : CodeAt im b TopSeek.code)
+    (tips : CodeAt im (TopSeek.loc b 65) TopHash.code)
+    (twins : CodeAt im (TopSeek.loc b 65 + 308) TopTwins.code)
+    (comb : HT3.Matched.Blocks im rb) (hloc : TopSeek.loc b 159 = TopCombine.loc rb 300)
+    (hash : Hash) :
+    ∀ d f (c st : Nat → Nat) (cur : Nat → Word) (q s : MachineState), f = 5 + d →
+      JAt b r M b f c st cur q s →
+      ∃ t c' st' cur' q' B O, FixedSegment im hash (Eq t) s B O ∧ B ≤ downBlocks f c ∧
+        O ≤ downPrice r f c st cur ∧ JAt b r M (TopSeek.loc b 159) 5 c' st' cur' q' t ∧
+        (c' 5 = cap 5 ∨ (cur' 5 = 0 ∧ c' 10 + c' 11 ≤ st' 5)) ∧ c' 2 = c 2
+
+theorem Snap.toFive_two (seek : CodeAt im b TopSeek.code)
+    (tips : CodeAt im (TopSeek.loc b 65) TopHash.code)
+    (twins : CodeAt im (TopSeek.loc b 65 + 308) TopTwins.code)
+    (batch : CodeAt im (TopSeek.loc b 159) TopBatch.code)
+    (comb : HT3.Matched.Blocks im rb) (hloc : TopSeek.loc b 159 = TopCombine.loc rb 300)
+    (hash : Hash) (h : Snap b r M 823 c st cur q s) (jo : JoinsOk r c st cur)
+    (free : ¬ Written r 0xb2000) (rootReg : r.getReg .x6 = frame 1) (ports : TopHash.Ports r) :
+    FixedSegment im hash (FiveAt b r M (c 2)) s (tipBlocks 823 c + downBlocks 411 c)
+      (tipPrice 823 c + downPrice r 411 c st cur)
+```
+
 1. In SignLogHT3JoinFrame2752 clone JAt.down as JAt.down_two,
    appending `∧ c' 2 = c 2` after the parenthesized final disjunction.
    At d = 0 use `(same 2 (by omega)).1` from JAt.lazy. At a successor
