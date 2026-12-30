@@ -1621,3 +1621,7 @@ No equality between the front in LoggedAt and a separately supplied
 front is needed. The remaining slots are the given upper values.
 Thus the lookup extension depends only on the installed labels and the
 ticket, and the execution witness enters only the correctness proof.
+
+ReaderInstalledFill2752 implements the ticket extension, preserves
+Aligned and supplies the SavedLink implication. Queue verification
+pending.
