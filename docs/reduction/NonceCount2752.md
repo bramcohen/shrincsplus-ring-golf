@@ -214,3 +214,30 @@ A clear first issue must be usable by trialOff, and trialKept and
 Supplied identify this activity with kept, contradicting unkept.
 This deduction needs no counting assumption on the cache. Extraction
 and success are genuine signer facts, not consequences of Supplied.
+
+### From retained fills to ordered ranks
+
+For an answer a let m be bits 64 through 127 and let r be the
+remainder of bits 128 through 191 modulo 131. MenuChain.unpack
+stores the low 64 bits, then m modulo 2^57 plus (r modulo 128)
+times 2^57, then r divided by 128. The middle addition has
+disjoint summands by or57'. Since r < 131 the last limb is at
+most one and extracting its low bit loses nothing. Concatenation
+in Fill.label therefore gives exactly wireLabel (project a).
+Apply node_top or node_next to identify a with the answer to
+Fill.input at the same degree.
+
+For a fill with its initial answer w and row and site fixed,
+assume the answer at each unary input of degree e below seven
+is the table answer at that row and site with operand Fill.label
+at e+1. Then at position d up to seven, Fill.label at 7-d is
+wireLabel of eval on the unary trail of length d from project w.
+Induct on d. The base is node_top at the initial answer. The
+successor uses the preceding label by the induction hypothesis
+and the unary answer identity at 6-d. This argument depends only
+on answers for the eight actual reads. In a quarter take w from
+the tuple at its rank. In a half take w from the pair of the
+two quarter endpoints at the ranks given by Width.coord. Hence a
+list indexed injectively by those ranks satisfies Extracts when
+its entries are those fills at the common degree. This separates
+the packet address and rank facts from the decoding arithmetic.
