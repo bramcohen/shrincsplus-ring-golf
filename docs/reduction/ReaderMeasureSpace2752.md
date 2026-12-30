@@ -308,3 +308,17 @@ cell and row_sum proves the total for any rational statistic.
 ReaderMeasureMean2752.Space.mean gives the exact gridMean identity.
 Common.cell_layer, cell_key and cell_destination give the actual
 gate and gridDestP equations on this uniform population.
+
+## Counting the discarded rows
+
+For any predicate on the exterior, apply row_sum to its zero-one
+indicator. location removes the column dependence, so the left side
+is the number of matching rows times card Column. By rows_card the
+coefficient on the right is card Rows times card Column. Cancel
+card Column, which is positive. For the predicate take the negation
+of usable at exteriorMask. common_usable identifies its weighted
+leaf sum with ReaderCharge.lostMass exactly, since Leaves.tags
+preserves the underlying leaf keys and prices. This is the count
+field in GridBounds with Us determined by the exterior. For those
+same tags exchanged_rep gives rep and the two implications about
+live keys follow from Leaves.hu and Leaves.full.
