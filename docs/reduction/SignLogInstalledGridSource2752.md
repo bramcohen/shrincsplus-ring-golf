@@ -227,3 +227,90 @@ It does not impose pointwise agreement with the independent copy.
 This construction still requires formalizing the physical block
 laws, release functions and per-row facts. It does not establish
 the separate stopped-price bound or machine completeness.
+
+## The two count equations on that same population
+
+Here are the precise sums for the two uses of disintegration. They
+condition on different data. Write E for Rows T a D R, L = |E|,
+d = |D|, and fix halves i,j and a target c,y. For an eligible row
+e let N_e be its mask on D at that column and t_e its fixedTable.
+Use the test
+
+    I_e = [coinAt e = c] · [t_e agrees with y on D outside N_e].
+
+Group rows by their preparations after forgetting old free answers,
+keeping all the words needed on D outside N_e, and keeping eligibility.
+N_e and I_e are constant on each group. In each group one independent
+uniform assignment on N_e hits the required restriction, with
+probability M^(−|N_e|). The unfiltered physical target probability is
+
+    p(c) · nu(gather(y at the column requests)) · M^(−(d−A)),
+
+where A is the number of distinct installed raw requests, and p(c)
+is the total private coin mass. Indeed those A entries determine
+one raw array by gather_bij. Only the d−A other words have to be
+matched in the product table. The target probability includes the
+ineligible part, so the preceding capacity argument says exactly
+
+    (1/L) ∑ eligible e, I_e M^(−|N_e|) ≤ supply(sk,c,y) / L.
+
+Multiply by L M^d. The summands on the left are the integer weight
+of SignLogInstalledGridCapacity2752 with the coin test, because the
+arbitrary filler can vary at all d−|N_e| fixed indices. The result is
+room_of_fixed.balance. This proof never needs to couple distinct
+columns by one common table permutation. Retain the resulting back
+from Template.realize and instantiate P.expanded with this back.
+The free-data witnesses P.fibres and the physical witnesses from
+realize then concern that very draw.
+
+For the reader instead retain the original source key in the tag.
+Take q = Q−2, n = q−4 in natural subtraction. Include an independent
+Tape (min 4 q) factor in R, ignored by the template. For an eligible
+copy use some b for the tag constructed above, repeated at every
+column. For its observation take
+
+    (r, H, (splitTape q n rfl).symm (prefix, suffix)).
+
+Here suffix is the actual Tp n coordinate of P.expanded. For
+ineligible copies take tag none, arbitrary observation, fee zero
+and false indicator. Count on the original carrier before the
+column-dependent fallback permutation or any exchange. A copy has
+tag b with probability T.w b by the conditional interval lengths
+and the coin marginal. Conditional on that tag the fresh r and H
+have the two tab laws in atomLaw. The independent prefix and suffix
+give uniform Tape q by the inverse equivalence. The unused parts
+of the raw and ordinary pool and the common spare index integrate
+to one. Hence the joint probability at b and observation y is
+
+    T.w b · Pr[y | atomLaw q (gameAt b) (optionsAt b)].
+
+This equality also holds at zero mass, with no conditional division.
+Multiplying by the number of copies and repeating each over the
+2^128 · 2^128 columns proves count of
+[source_counts](../../src/Uniform2752ReaderSource.lean). Using an
+all-zero prefix in this count would fail even if the prefix cost
+were deterministic.
+
+For the slot at b use PhysicalTag.slot with the actual scan, quiet
+proof, coins, pk, empty labels and the classifier of Reader service
+§4. The panel is constructed **before** r and H. Its selector is the
+fibre table in b. Its payload consumes the separately supplied current
+ticket and earlier issue annotations, and its nonframe rule consumes
+only the earlier annotations. Specializing by Panel.schemaAt inserts
+exactly es.map (record o) for o = opening (config g) r H. Extensionality
+in es gives the same grant and sign as Δ. At a frame the answer is
+selector(l,H l), at padding it is back, and on other packets the same
+case analysis gives the deep, form and gate rules of Δ. These equalities
+hold at arbitrary histories with the same total defaults, as required
+by Draw.replay_kept. They concern the specialized service, not the
+actual machine path.
+
+Take fee to be the rational sum of the suffix tick fees on the
+reader terminal core with otherBad cleared. Take η to be signal
+on the original core or suffixHit on the cleared one. Both are
+defined even if the paired physical path differs. By terminalPay,
+casting fee + ind η gives exactly bill, including the fee on a hit.
+PhysicalTag.calm proves Calm. Thus source_counts applies and gives
+GridBounds.source. No success, no-hit or path-agreement filter enters
+this marginal. To use the same choices in GridBounds.path still
+requires the separate payment and replay estimates on this population.
