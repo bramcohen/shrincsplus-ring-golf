@@ -228,3 +228,49 @@ Cheapest falsifying checks for this phase, in order:
 2. Pair stores at `f` write only frame `f`, the packet and list `f` below `START + 32·cap`
    (first-pass `store_mem`, needs only the frame-`f` fields).
 3. Combine writes at most `C_f` records past COMPLETE: `Batch.blocks ≤ g.cap`.
+
+## Frame-5 handoff and the closing budget (30 Dec)
+
+**Cut.** `Snap.toFive` (SignLogHT3JoinRun2752) ends at `Five`: `JAt` at `loc 159` of frame 5 in
+mode one, after frame 5's lazy completion and before its batch. This is worker 9's `Low.Handoff`
+point (`pc = 0x5cb8`, `x4 = 0x92140`, `x7 ≠ 0`).
+
+**Entry.** The walk starts from `HT3.Launch.First sk h r` (= `Loaded .sign h seed 0x1010 0x18d0 r`),
+with 380,724 blocks spent before `r`. SignLogHT3Adapter2752 gives `Shape r modulus`, the first-pass
+`Heap`, and the registers (`x4 = frame 256`, `x7 = 0`). `Loaded.common` and `Loaded.beforeStep` give
+`Before.Initial r 0x1010`, and a heap `Frames.Heap 823 u v` whose reads agree with `r` on
+`[0x92040, 0x96018)`.
+
+**Translation.** Each field of `Handoff t z` is reduced to one word-preservation fact,
+`read t q = read r q`, over the 40 addresses of `0x920f4 :: Before.fixed`, `Grandchild.extra`,
+`FrameFive.extra` and `Resume.starts`, plus the current counts. These addresses are frame words at
+offsets 0, 8, 12, 16, 20 and 48 (frames 1 to 11), and 52 and 56 (frames 2 to 5). The sources are:
+
+| offset | source at `t` | source at `r` |
+|---|---|---|
+| 0 (START) | `HeapUpTo.start`, `JAt.start` | the same `listStart` |
+| 8, 12, 16, 20 | `HeapUpTo.static` (t vs snapshot), `Shape` at the snapshot | `Shape r M` |
+| 48 | `JMem.outW` | `Outs r` |
+| 52, 56 (j ≤ 5) | `JMem.fresh` | `Outs r` |
+
+The counts and lists come from these:
+* `count2..5` from `HeapUpTo.finish` (`z.k, z.r, z.old4, z.old5` = `c 2..5`);
+* `used6..11` and `rows6..11` from `Done.out` (`n_j = |ys|`, `Span` from `top`);
+* `Resume.Lists` from `Done.complete` at frames 6 to 9;
+* `PendingRead`/`Ready` STEP and CUR at frames 2, 3 and 4 from the new `JAt.low`
+  (`STEP + [CUR ≠ 0] ≤ 2·cap(2j) = 2984` for j = 2 and 3) and `curOk`, which gives `Address`.
+
+**Blocks.** Per join frame, `B + c f ≤ 2 cap f`: the lazy part fills to `cap f`, and the combine
+adds at most `cap f`. So the walk's blocks after `r` are at most `β(c_start) + Σ_{6..411} cap`
+= 59,570 + 12,476. Worker 9 adds `blocks z = Σ_{2..5}(2 cap − n)`. Every insertion is counted once
+against `cap − c_start`. So `b + blocks z ≤ 380,724 + 59,570 + Σ_{2..411} cap = 470,120`, against
+499,864 in `Fits`.
+
+**Ordinary cost.** The second pass costs the residual `mu` plus a static
+`S = 90·412 + Σ_{6..411}(combinePrice j + 25) + 25 = 277,094,241`. Here
+`combinePrice f = 21 + 8(C₂f+1)C₂f + (7C_f+16)C_f + (14C_f+47)C_f + 17C_f`, from
+`Batch.amortized`. Worker 9's `phi z` is antitone in the counts. At its worst (all counts 0) it is
+3,145,764,721, which leaves `4,408,522,852 − phi − 190,000,000 = 1,072,758,131` for everything up
+to the cut. The use is 31.2M (signer to `r`), plus `mu₀ ≤ 698,789,090`, plus `S`, about 1,007.1M,
+which leaves about 65.6M. (The 235.7M figure for `F_f` earlier in this note does not match its own
+formula, which gives 387.4M over frames 5 to 411. The bound used here is `combinePrice`.)
