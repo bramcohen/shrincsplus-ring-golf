@@ -314,3 +314,42 @@ Trial.AtPlace gives Offered at the requested place. All replies
 are evaluated on the trial hash. A supplied cache must use the
 physical success of its place, since an arbitrary cache can set
 success to false independently of this path.
+
+### Constructing the pre-column snapshot from the ordinary table
+
+Supplied by itself does not imply BeforeColumns. For example,
+install any cache on a menu whose operand is constantly one.
+Supplied holds by Cache.installed, yet upperOperand at the zero
+query is zero. The construction must set the upper fields of the
+input to install. We do so before any secret column is chosen.
+
+Let x be the ordinary extended table, r the row's coefficient
+table, and y = mix (rawRef r) x. In every class k below total
+swap its distinguished address with tp k y. At a finite address
+d retain x at the swapped address. All other addresses are
+unchanged. Give this snapshot raw r. The private coin plays no
+role in the packet selection. This is a witness for BeforeColumns,
+with no claim about its law under a different sampling procedure.
+
+The installed reference at classified addresses equals this
+retained answer, since requests overwritten by install have no
+class. In particular at d0 k the reference answer is x (tp k y).
+Hence the normalized placed walk and y are both fed the sequence
+k ↦ x (tp k y). For y use fixed at each query actually on its
+list. For the placed walk use Chain.fed. Off the classes, each
+visited address on that walk is a coefficient request by listed,
+so placedAt supplies equality with y. Chain.same gives identical
+query lists and thus identical tp functions. The address permutation
+used by placement is therefore the very swap used to construct
+the retained answers. Because the permutation preserves classes
+and squares to the identity, every ordinary classified entry equals
+the reference at its moved address, including when the true and
+distinguished addresses coincide. This proves the table part even
+away from true cells.
+
+Set the operand and release functions and the snapshot packet map
+in the menu on which the supplier installs its cache. The installed
+menu preserves all three fields definitionally, as does the change
+of point in SignedRow.menu. It suffices that the row's raw table
+and release function agree with those of its base. No equality
+between a pre-existing arbitrary menu and this menu is inferred.
