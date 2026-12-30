@@ -282,7 +282,7 @@ def step(u, n, j, t, s, mass, centers=False):
     return +out
 
 
-def compile_program(program):
+def compile_program(program, *, standalone=False):
     inc = (
         ["-isystem", "/opt/homebrew/include"]
         if Path("/opt/homebrew/include/boost").is_dir()
@@ -293,7 +293,7 @@ def compile_program(program):
             *shlex.split(os.environ.get("CXX", "c++")),
             "-std=c++17",
             "-O3",
-            *inc,
+            *(["-DPREFIX_STANDALONE"] if standalone else inc),
             Path(__file__).with_suffix(".cpp"),
             "-o",
             program,

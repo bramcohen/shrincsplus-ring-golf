@@ -3,7 +3,11 @@
 // input checks, rounding allowance and reproducible transition tests.
 #include <algorithm>
 #include <array>
+#ifdef PREFIX_STANDALONE
+#include "heavy_integer.hpp"
+#else
 #include <boost/multiprecision/cpp_int.hpp>
+#endif
 #include <cassert>
 #include <cstdint>
 #include <iostream>
@@ -18,8 +22,12 @@
 namespace prefix {
 using Word = std::uint64_t;
 using Wide = __uint128_t;
+#ifdef PREFIX_STANDALONE
+using Signed = Weight;
+#else
 using Weight = boost::multiprecision::checked_uint512_t;
 using Signed = boost::multiprecision::checked_int256_t;
+#endif
 using Layer = std::unordered_map<Word, Weight>;
 constexpr Word scale = Word(1) << 48;
 constexpr int max_lanes = 77;
@@ -31,7 +39,11 @@ void require(bool valid) {
 }
 
 Weight rounded(const Weight &v, int d) {
+#ifdef PREFIX_STANDALONE
+  return v.ceilShift(d);
+#else
   return (v + ((Weight(1) << d) - 1)) >> d;
+#endif
 }
 
 std::array<std::array<Wide, max_lanes + 1>, max_lanes + 1> choose{};
@@ -101,6 +113,9 @@ struct Bank {
     }
     required &= ~fail;
     Signed sum = 0;
+#ifdef PREFIX_STANDALONE
+    Weight negative;
+#endif
     for (int s = 0; s < 16; ++s) {
       if ((s & required) != s)
         continue;
@@ -111,10 +126,18 @@ struct Bank {
           v *= z.below[a & (s | fail)];
         term += v;
       }
+#ifdef PREFIX_STANDALONE
+      (__builtin_parity(s) ? negative : sum) += term;
+#else
       sum += __builtin_parity(s) ? -term : term;
+#endif
     }
+#ifdef PREFIX_STANDALONE
+    return it->second = scaledQuote(sum - negative, den);
+#else
     assert(0 <= sum && sum <= den);
     return it->second = ((sum * scale + den - 1) / den).convert_to<Word>();
+#endif
   }
 };
 

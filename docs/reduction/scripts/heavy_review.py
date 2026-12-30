@@ -3,8 +3,10 @@
 Run with python3 -I -B. The only project code reused generates the raw prefix.
 """
 
+import argparse
 import ast
 import re
+import shutil
 import sys
 from math import ceil, comb as C, factorial as fac
 from hashlib import sha256
@@ -324,6 +326,44 @@ def check_truncation():
     pair.cache_clear()
 
 
+def unpack(key):
+    """Inverse of PrefixFold.packed on the nonterminal layers."""
+    masks = []
+    digits = key >> 28
+    while digits:
+        masks.append(digits & 15)
+        digits >>= 4
+    split = (key >> 24) & 15
+    return (
+        (key >> 16) & 255, (key >> 4) & 255, (key >> 12) & 1,
+        key & 15, (key >> 13) & 7, tuple(masks[:split]), tuple(masks[split:]),
+    )
+
+
+def python_rows(fold, requests):
+    """Replay with Python integers only, preserving the spaces in the raw digest."""
+    for u, n, j, cut in requests:
+        fold.validate_row(u, n, j, cut)
+        layer = fold.initial(u, n)
+        drops = []
+        for t in range(j + 1):
+            drop, out = 0, Counter()
+            for key, mass in layer.items():
+                assert 0 < mass < 1 << (257 + t)
+                if mass < 1 << cut:
+                    drop += mass * (5 if key & 4096 else 1)
+                    continue
+                state = unpack(key)
+                assert fold.packed(state) == key
+                out.update(fold.step(u, n, j, t, state, mass, centers=True))
+            assert drop < 1 << (257 + t)
+            drops.append(drop)
+            layer = out
+        size = 8 * (n + 1) ** 2
+        assert all(0 <= i < size for i in layer)
+        yield " ".join(map(str, drops + [layer[i] for i in range(size)])) + " \n"
+
+
 def audit(rows):
     raw, prices = sha256(), sha256()
     dates = Counter()
@@ -342,8 +382,17 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import Uniform2754WorkerThreePrefixFold as fold
 
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--python", action="store_true",
+        help="use Python integers without compiling the prefix helper",
+    )
+    args = parser.parse_args()
     check_truncation()
-    with TemporaryDirectory() as tmp:
-        program = Path(tmp) / "prefix"
-        fold.compile_program(program)
-        audit(fold.generate(program, list(specs()), centers=True))
+    if args.python or not shutil.which("c++"):
+        audit(python_rows(fold, specs()))
+    else:
+        with TemporaryDirectory() as tmp:
+            program = Path(tmp) / "prefix"
+            fold.compile_program(program, standalone=True)
+            audit(fold.generate(program, list(specs()), centers=True))

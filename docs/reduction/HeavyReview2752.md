@@ -295,6 +295,18 @@ The [independent price checker](scripts/heavy_review.py) runs with
 python3 -I -B docs/reduction/scripts/heavy_review.py
 ```
 
+The replay runs without Boost. With a C++17 compiler supporting
+128-bit unsigned integers, it uses the prefix helper with checked
+eight-word weights. For the signed rank sum, accumulate the positive
+and negative parts separately, subtract once and compute the rounded
+48-bit quotient by binary division. Overflow or underflow stops the
+check. Without a compiler, or with `--python`, it runs the reference
+transition on every retained key using Python integers. Both paths
+discard before reset, charge pending drops fivefold, and emit the
+same center-indexed transcript format including trailing spaces.
+The Python path is substantially slower. The [manifest](replay.toml)
+retains the original four-line output digest.
+
 It reads the weights, alphabet, invoices and installed caps directly
 from the source. It shares the grouped prefix generator with FinalDate.
 I checked the C++ transitions against the fold definitions, including
