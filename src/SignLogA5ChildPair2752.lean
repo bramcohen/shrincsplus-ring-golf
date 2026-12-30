@@ -71,7 +71,7 @@ theorem Context.childPair (ctx : Context h p s t) (ok : Sound A c L s t) (oracle
     ((f.right.headers j (by omega) hi).trans header.symm)
     (BitVec.eq_of_toNat_eq (f.right.tree.trans f.left.tree.symm))
   obtain ⟨left,right⟩ := f.childTables ok.book l.hit.ptr z.hit.ptr child room
-  obtain ⟨u,path,_,one⟩ := childEntry oracle l.layout l.hit.ptr child room l.hit.pc
+  obtain ⟨u,path,physicalTrace,one⟩ := childEntry oracle l.layout l.hit.ptr child room l.hit.pc
     (matchReady l.hit l.row lo l.before.ports) left
   obtain ⟨v,path',trace,two⟩ := childEntry oracle z.layout z.hit.ptr child other z.hit.pc
     (matchReady z.hit z.row lo z.before.ports) right
@@ -82,7 +82,11 @@ theorem Context.childPair (ctx : Context h p s t) (ok : Sound A c L s t) (oracle
     rw [TopHash.header,l.hit.ptr,header]
     exact JoinHeaders.residue (JoinHeaders.plan h) hi
   have walk : OwnerWalk oracle p s t u v 42 := by
-    refine ⟨one.stable,two.stable,⟨42,path,le_rfl⟩,42,⟨path',[request t],trace,?_⟩,le_rfl⟩
+    refine ⟨one.stable,two.stable,⟨42,⟨path,[request s],physicalTrace,by
+      intro q hq
+      rw [List.mem_singleton] at hq
+      rw [hq,← eq]
+      exact allowed⟩,le_rfl⟩,42,⟨path',[request t],trace,?_⟩,le_rfl⟩
     intro query mem
     rw [List.mem_singleton] at mem
     rw [mem]

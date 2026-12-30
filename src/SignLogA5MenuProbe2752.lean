@@ -123,7 +123,8 @@ theorem measured {n c : ℕ} (h : Hash) (p : Place)
     (out : ¬ Direct.inside Issue.OwnerExit.windows u.pc) (same : v.pc = u.pc) :
     OwnerWalk h p s t u v n := by
   have dry := drySteps (Issue.OwnerExit.stopped h right (by rw [same]; exact out)) right
-  exact ⟨l,r,⟨n,Issue.OwnerExit.stopped h left out,le_rfl⟩,n,⟨dry.1,[],dry.2,by simp⟩,le_rfl⟩
+  have first := drySteps (Issue.OwnerExit.stopped h left out) left
+  exact ⟨l,r,⟨n,⟨first.1,[],first.2,by simp⟩,le_rfl⟩,n,⟨dry.1,[],dry.2,by simp⟩,le_rfl⟩
 
 #print axioms setup
 #print axioms test

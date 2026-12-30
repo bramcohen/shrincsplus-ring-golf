@@ -38,7 +38,7 @@ abbrev GridMarks (z : Ω × Half × Half) :=
 
 structure RunGrid where
   hash : ∀ y, (trial y).h = extend D ∅ (table y)
-  common : ∀ y z, base y = base z →
+  common : ∀ p y z, keptProjection base table hb compute p y = keptProjection base table hb compute p z →
     (trial y).sk = (trial z).sk ∧ (trial y).tree = (trial z).tree ∧ (trial y).N = (trial z).N
   pay : ∀ y j p, (trial y).Clear → (trial y).First j p →
     PaySupport (trial y) p (deepAtPlace p (compute p) (base y) (table y)) j

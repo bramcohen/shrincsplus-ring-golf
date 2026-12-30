@@ -456,3 +456,238 @@ in signPayments. This proves PaySupport.issued without assuming any
 scan trace, service preparation, or that a successful reply is kept.
 The read implication still concerns the internal accesses of the
 earlier signs and is separate.
+
+The two boot premises above can be removed entirely. On a successful
+reply from_result supplies a successful halt. If root returned none,
+outerMiss would supply an arrival at 0x1010 with x10 zero. Peel this
+arrival off the successful path and apply halt_post against the miss
+path with empty postcondition. This is impossible. In the some case,
+(topAgreement sk m h pair top).returned supplies exactly the tree and
+Returned required by arrivedBank. Consequently for every trial at the
+installed dimensions and every successful reply z to any m,
+
+    w.place m z ∈ signPayments w.sk m w.h.
+
+There is no clearance, key generation, or active-mask hypothesis here.
+
+## A query predicate for composing actual prefixes
+
+For a fixed hash, say that q recurs at s if for every N there is
+fuel k ≥ N with q in queryList of execute im k s. This refers to
+arbitrarily large fuel budgets for the same execution. It does not
+require a second query occurrence. On a successful invocation,
+calls_stable makes every real query recur, and halt_calls excludes
+recurrence at a successful halt. Let Safe h p s t assert that every
+recurring q at s with row2752 q = some (.leaf p) recurs at t.
+This predicate composes by implication. A PrefixCalls with only
+Away p queries gives Safe by choosing k ≥ N + prefixLength,
+writing k as the sum of the remaining fuel and prefixLength and
+eliminating the left list. It applies to Steps and the message call
+of a scan, whose first word is 3. For that call it also suffices to
+exclude the actual deleted packets, so one can equivalently fix an
+individual q and require that q is absent from each prefix list.
+
+For a stopped run U = selfRunUntil im stop n s, write (t,c) for
+its evaluated result. For k ≥ n,
+
+    queryList h (execute im k s) =
+      queryList h U ++ queryList h (execute im (k - c.steps) t).
+
+Indeed apply selfRunUntil_sim with continuation sending (v,d) to
+execute im (k - d.steps) v and the constantly true result relation.
+At every leaf of the simulation the continuation is the very same
+program as the remaining physical execution. It simulates itself
+by induction on the oracle program. Applying sim_calls and splitting
+the bind proves the equality. Taking k ≥ N + n + c.steps proves that
+a recurring q outside the stopped list recurs at t. In particular
+Started.commonCalls gives the physical startup step. For a Prefix
+and TracePrefix of the same length n, specialize both at zero
+remaining fuel. If the trace omits q, the same implication holds.
+The hash calls counted here are really the physical ones. A trace
+available only on a different initial state needs a separate argument
+to use it on this execution.
+
+## Where an internal read can occur
+
+Fix a deleted packet q of p. After startup carry the recurring-query
+predicate along the induction used in bankPay. At ScanB call the
+physical twelve preparation steps, the tag-3 hash and the reply
+steps. The hash cannot be q by the first-word comparison. The two
+ordinary blocks have empty prefix lists. Thus recurrence reaches the
+post-dispatch state, whether the next branch is a skip or a visit.
+
+For a failed visit, strengthen Back.zero_banked to keep recurrence
+at its endpoint. The zero caller path, failure log write and the
+slot guard with optional resume are each Steps and have empty query
+lists. Use throughSteps three times. Keep the arrived proof alongside
+the recurrence, so live_cut excludes the rejection endpoint by the
+original successful halt.
+
+At a selection equal to p, membership is immediate from the list
+head. Otherwise the only extra physical premise needed is a split at
+this selected visit. With q recurring at the paid entry, obtain a
+FailedAt with the matching model failure and q recurring at the zero
+caller, or a successful halt reached with q still recurring there.
+The second alternative contradicts noHaltRead, so it suffices to
+prove only the first conclusion under the recurring-query premise.
+The split is existential to allow the actual path to choose the
+endpoint. In particular it does not demand a permission theorem for
+every possible witness of a weakened Arrived proposition.
+
+Induct with the same n, i, j, fs, ScanB and arrival as bankPay.
+For skips use the recursive result directly, for failures use cons
+membership of the tail after rewriting the actual model failure.
+Take the initial scan from arrivedBank, using honest_outputs on
+Clear to give a successful reply, signRead to turn query membership
+into recurrence, and throughStartup with that boot's Started proof.
+The root cannot be absent as in issuedPay. Thus the only remaining
+read premise concerns one physical payment with a different place.
+
+## Lower heap queries on the physical path
+
+For any x : Paid and launch, let l be one of HT2, HT1, HT0.
+For a fixed Entry x d w l y u s prove there is a report t such that
+Payment.Search x d w l y u s t holds and every recurring deleted
+packet at s recurs at t. The quantifier over t comes before the
+packet. Using only Search.aligned would lose the physical trace.
+
+Use entry.commonBuild with the actual hash x.h. Retain both the
+builder path and its TracePrefix with list qs. The setupSeek path has
+empty list. Invoke together once at the physical initial heap after
+setup, retaining its path and TracePrefix with list rs. The same
+together witnesses supply both model comparisons for matchModels.
+Consequently this particular report has all Search fields by the
+same arithmetic and recordBounds as lowerReturnsOfRecords. On the
+physical side, concatenate traces with lists qs, empty, rs. Both
+nonempty lists satisfy heapAllowed for this place and layer. At
+a deleted packet packetRow gives the leaf address. Permission would
+identify it with a top, suffix or branch address by the three cases
+of judgeIndex. Disjoint constructors exclude this. Apply throughTrace
+to the three paths to obtain the assertion. No assumption that the
+other place differs is needed in these three layers.
+
+For the transition to the next layer retain this Search when using
+Search.carry. The pre-entry reveal and the post-report path are
+distinct from the heap computation. It suffices to supply their
+query implications separately, only on actual incoming states and
+successful handoffs. Iterate the three reports as in Payment.chain,
+threading recurrence alongside Chain. At a zero use Zero.facts.
+At three successes use RingCut.facts for the owner.
+
+### Ordinary instructions around a successful search
+
+For any Inside s, Steps Signer.image s n c t implies
+Steps SignerLog.image s n c t. Induct on the steps. With a path
+instruction the fetched opcode agrees by validated, and move carries
+the link invariant (including the divider return). With a reveal
+instruction, reveal_valid gives fetch agreement and Direct.move keeps
+the next PC in revealWindows. An ecall contradicts ordinaryStep in
+this second case. Thus the induction needs neither a stop nor an
+endpoint condition.
+
+Strengthen Search.pass so its continuation is ∃ z, HandedAt ... v z
+together with recurrence at both v and z, given recurrence at t.
+Use the very same witnesses from to_reveal_framed, Inputs.reveal
+and Attached.advance. Prepend the three instructions of selected_both,
+start the path invariant at the lower entry and apply the lemma.
+Restart it in the reveal window at successPC and apply it to copy
+followed by advance. Both transfers now use throughSteps directly.
+Pass.transfer preserves the stronger continuation. For the next
+entry choose this exact z by unpacking handedStep and applying
+banksOfStep as in entryOfIncoming. This avoids any choice of a
+second physical path with potentially different endpoints.
+
+### Physical owner receipts
+
+Strengthen the left prefix of receiptBudget h p P s t L R to
+good h ownerStop (.leaf p) s u i. Keep the right proof and the two
+cases of the receipt unchanged. This is a simultaneous invariant of
+the existing induction, with no new assumption on the model.
+Prepending two good runs uses goodTrans. In the selected case
+prepend just the prefix projection to the path to the selected
+callback. The budget inequalities and every rank decrease are
+unchanged.
+
+Here are the introduction cases that justify this strengthening.
+
+* OwnerWalk needs the same good conclusion on the left as on the
+  right. Both ordinary constructors have a left Steps proof ending
+  outside the exit windows, hence the stopped prefix with empty
+  trace by drySteps. In childPair and matchPair keep the singleton
+  trace produced by the left entry lemma. The request equality is
+  oriented from the right request to the left. Rewrite the permission
+  of the right singleton by this equality. These cover the ordinary
+  and joining transitions of the owner traversal.
+* The miss return has two dry runs. Give each its empty list. In the
+  offer case goodTotal is already used on both sides at the same
+  address. Keep its first result in each of the failure, selection
+  and continuation cases, projecting it only to split at selection.
+* At the front, use the physical rowsTraced output at the original
+  installed header. Concatenate with the empty list from seekHeaders.
+  This applies both to the basic clear and the variant retaining a
+  copied log. Keep the 33688579 bound and re-expose the old prefix
+  projection for consumers. The model alone has an extra jump.
+
+Thus from a RingCut with recurrence after its HT0 reveal, obtain
+recurrence at the endpoint of the owner receipt whenever x.p ≠ p.
+Indeed, Front.pre and the reveal prefix start at the same state,
+have the same stop and length 359, so applying both at extra fuel
+zero identifies the starts of the owner search. A deleted packet
+has address leaf p by packetRow. Permission at leaf x.p implies
+x.p = p by injectivity, a contradiction. Apply throughTrace.
+The two resulting cases are FailedAt with recurrence or ReturnedOffer
+with recurrence at the selected callback return. The latter still
+requires a separate argument for the instructions after selection.
+
+The initial and later tip appends are two further introductions of
+OwnerWalk. Append.run and Append.runBorn return good runs in both
+positions. Preserve the entire first witness instead of its prefix
+projection. This covers the appends even when the caller subsequently
+takes the miss branch.
+
+### Elimination at the selected callback
+
+For every ReturnedOffer x v t and every query q,
+¬ recurs image x.h q t. Apply Selected.witness to the offer.
+The TypedAt proof, with its profile and signature moved inside
+the existential, gives Opening.Typed t. A5.packed now supplies
+the physical Prefix, its TracePrefix with list [], and issued at
+its endpoint. Unfold issued. The only true branch is a fetched
+ECALL with register 5 equal to 1 and register 10 equal to zero,
+exactly Issued.Halt. Recurrence passes over the empty list by
+throughTrace and contradicts noHaltRead. This proof does not
+depend on identifying the externally supplied halt.
+
+Consequently readPaid at a distinct place can only give its
+failure alternative. This constructs VisitRead for every CutCell,
+and bankSupport constructs RunGrid.pay given just the installed
+height and token count at each trial. First is unused in this
+particular field.
+
+### Common tree on a retained fibre
+
+Correction to the common-base condition above, prompted by the
+installed row construction. Fixing coins, secret key and raw words
+alone does not in general fix the compiled tree. For example, let
+the adversary branch on the public key. Hold the top result and
+the first two finalization hashes fixed, and vary the last output
+between 0 and 1 when this cell is free. The public key formula
+pkSumOf + 5*(answer mod PK_MOD) gives two different public keys.
+Hence the common condition is now indexed by p and assumes
+keptProjection p y = keptProjection p z. This is exactly the
+equality provided to sourceVisit. The base projection still gives
+the seed and coins. No independence of the public key is needed.
+
+Fibre.keygen states equality of the two actual machinePrograms
+keygen evaluations for SignerLog.sub with the same secret key.
+Instantiate KeygenTie.path_of_tie_at and Local.run on both hashes.
+The model tree results agree by Fibre.top, so the narrowed pair
+with fallback is common, even if the scan returns none. On this
+pair Pk.root makes a merge call and repeats 0 and 1. Their classes
+are pkMerge, pkRepeat0 and pkRepeat1 by the classifier. Each has
+row different from leaf p. Fibre.off and packetRow identify the
+first answers and hence the second inputs, then the second answers
+and third inputs, then the final answers. The two pkRootOf results
+are equal. If the trial stores the public key computed in this
+way, compile and pad preserve equality given the same adversary,
+coins and cap.
