@@ -28,26 +28,60 @@ open PathWire (profile)
 
 def maxDepth (l : Layer) : ℕ := choose l 8 9 8
 
-theorem blockStart (l : Layer) : ∀ d : Fin 10, d.val ≤ maxDepth l →
-    position l (2^d.val) = (w (2^d.val),w (maxDepth l - d.val)) := by
-  cases l <;> decide +kernel
+-- RetainedLowerPositions2752.md
+private theorem doubleOrigin (d : Nat) :
+    w (2^d) <<< (1 : Nat) = w (2^(d+1)) := by
+  rw [Nat.pow_succ,BitVec.shiftLeft_eq_mul_twoPow,w,w,BitVec.ofNat_mul]
+  rfl
 
-theorem blockPosition (l : Layer) {d j : ℕ} (hd : d ≤ maxDepth l)
+private theorem blockTail (l : Layer) {d j : Nat} (hd : d ≤ maxDepth l)
+    (start : position l (2^d) = (w (2^d),w (maxDepth l-d)))
     (lo : 2^d ≤ j) (hi : j < 2^(d+1)) :
-    position l j = (w (2^d), w (maxDepth l-d)) := by
+    position l j = (w (2^d),w (maxDepth l-d)) := by
   have cap : maxDepth l ≤ 9 := by cases l <;> decide
-  have small : 2^d ≤ 2^9 := Nat.pow_le_pow_right (by decide) (hd.trans cap)
-  induction j, lo using Nat.le_induction with
-  | base => exact blockStart l ⟨d,by omega⟩ hd
-  | succ n _ ih =>
-    have prev := ih (by omega)
-    have ne : w (n+1) ≠ w (2^d) <<< (1:ℕ) := by
+  have small : 2^(d+1) < 2^64 := Nat.lt_of_le_of_lt
+    (Nat.pow_le_pow_right (by decide) (Nat.succ_le_succ (Nat.le_trans hd cap))) (by decide)
+  induction lo with
+  | refl => exact start
+  | @step m bound prev =>
+    have prior := prev (Nat.lt_of_succ_lt hi)
+    have ne : w (m+1) ≠ w (2^(d+1)) := by
       intro eq
       have same := congrArg BitVec.toNat eq
-      simp only [w,BitVec.toNat_ofNat,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq] at same
-      rw [pow_succ] at hi
-      omega
-    rw [position,prev,if_neg ne]
+      simp only [w,BitVec.toNat_ofNat,Nat.mod_eq_of_lt small,
+        Nat.mod_eq_of_lt (Nat.lt_trans hi small)] at same
+      exact (Nat.ne_of_lt hi) same
+    rw [position,prior]
+    simp only [doubleOrigin,if_neg ne]
+
+theorem blockPosition (l : Layer) {d j : Nat} (hd : d ≤ maxDepth l)
+    (lo : 2^d ≤ j) (hi : j < 2^(d+1)) :
+    position l j = (w (2^d), w (maxDepth l-d)) := by
+  apply blockTail l hd _ lo hi
+  clear lo hi j
+  induction d with
+  | zero => cases l <;> rfl
+  | succ d ih =>
+    have pos := Nat.two_pow_pos (d+1)
+    have span : 2^d < 2^(d+1) := Nat.pow_lt_pow_right (by decide) (Nat.lt_succ_self _)
+    have old := Nat.le_of_succ_le hd
+    have prior := blockTail l old (ih old) (j := 2^(d+1)-1)
+      (Nat.le_sub_one_of_lt span) (Nat.sub_lt pos (by decide))
+    have next : 2^(d+1)-1+1 = 2^(d+1) := Nat.sub_add_cancel pos
+    have down : w (maxDepth l-d) + (-1#64) = w (maxDepth l-(d+1)) := by
+      have sub : maxDepth l-(d+1)+1 = maxDepth l-d := by
+        rw [← Nat.sub_sub,Nat.sub_add_cancel (Nat.sub_pos_of_lt hd)]
+      rw [← sub,
+        w,BitVec.ofNat_add,BitVec.add_neg_eq_sub]
+      exact BitVec.add_sub_cancel _ _
+    conv => lhs; rw [← next,position,prior]
+    simp only [next,doubleOrigin,if_true,down]
+
+theorem blockStart (l : Layer) : ∀ d : Fin 10, d.val ≤ maxDepth l →
+    position l (2^d.val) = (w (2^d.val),w (maxDepth l - d.val)) := by
+  intro d hd
+  apply blockPosition l hd (Nat.le_refl _)
+  exact Nat.pow_lt_pow_right (by decide) (Nat.lt_succ_self _)
 
 theorem maxDepth_eq (p : Place) (l : Layer) :
     maxDepth l = depth p l + shallow (profile p) (wireIndex l) := by
@@ -75,20 +109,19 @@ theorem routeFrame (p : Place) (l : Layer) (j : ℕ) (positive : 1 ≤ j) (hj : 
   have eq : W = R / 2^j + 2^d := by
     change (2^(depth p l+1) + R) / 2^j = _
     rw [← sum,pow_add,Nat.add_comm,Nat.add_mul_div_right _ _ (by positivity)]
-  have cap : maxDepth l ≤ 9 := by cases l <;> decide
   have le : d ≤ maxDepth l := by
-    have := maxDepth_eq p l
-    unfold d
-    omega
-  have pos := blockPosition l le (j := W) (by omega) (by rw [pow_succ]; omega)
+    rw [maxDepth_eq p l]
+    exact Nat.le_trans (Nat.sub_le_iff_le_add.mpr
+      (Nat.add_le_add_left positive (depth p l))) (Nat.le_add_right _ _)
+  have pos := blockPosition l le (j := W)
+    (by rw [eq]; exact Nat.le_add_left _ _)
+    (by rw [eq,Nat.pow_succ,Nat.mul_two]; exact Nat.add_lt_add_right small _)
   change w W - (position l W).1 = w (R / 2^j) ∧ (position l W).2 = w (maxDepth l-d)
   rw [pos]
   refine ⟨?_,rfl⟩
-  have bound : 2^d ≤ 2^9 := Nat.pow_le_pow_right (by decide) (le.trans cap)
-  apply BitVec.eq_of_toNat_eq
-  change (w W - w (2^d)).toNat = _
-  simp only [w,BitVec.toNat_sub,BitVec.toNat_ofNat]
-  omega
+  change w W - w (2^d) = w (R / 2^j)
+  rw [eq,w,BitVec.ofNat_add]
+  exact BitVec.add_sub_cancel _ _
 
 theorem stepDirection (v : Word) (m : ℕ) :
     (v >>> (1:ℕ)) >>> m = v >>> (m+1) := by
@@ -126,6 +159,8 @@ theorem walkHeader (l : Layer) (p : Place) (m : ℕ) (hm : m+2 ≤ depth p l) :
 
 #print axioms maxDepth
 
+#print axioms doubleOrigin
+#print axioms blockTail
 #print axioms blockStart
 #print axioms blockPosition
 #print axioms maxDepth_eq
