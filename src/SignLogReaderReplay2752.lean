@@ -58,10 +58,11 @@ variable (rf : ReplayFacts st visit S C R)
   (owner : ∀ sa a sb b p,
     ((S sa a).r0 h p).2.isSome = ((S sb b).r0 h p).2.isSome)
 
-include rf owner in
-theorem apart {out : Out} (hit : (S sa a).outcome h p = .inr out)
+include rf in
+theorem apartAt {out : Out}
+    (own : s = .owner → False) (hit : (S sa a).outcome h p = .inr out)
     (miss : (S sb b).outcome h q = .inl s) (same : addrEq s p q) : False := by
-  obtain ⟨f3,f2,f1,f0⟩ := flags hit
+  obtain ⟨f3,f2,f1,_⟩ := flags hit
   have no := failed miss
   cases s with
   | third =>
@@ -84,10 +85,18 @@ theorem apart {out : Out} (hit : (S sa a).outcome h p = .inr out)
     unfold Stages.r1 at f1
     rw [d,rf.ok1 sa a sb b p q same h] at f1
     exact (show true ≠ false by decide) (f1.symm.trans no)
-  | owner =>
-    change p = q at same
-    subst q
-    exact (show true ≠ false by decide) (f0.symm.trans ((owner sa a sb b p).trans no))
+  | owner => exact own rfl
+
+include rf owner in
+theorem apart {out : Out} (hit : (S sa a).outcome h p = .inr out)
+    (miss : (S sb b).outcome h q = .inl s) (same : addrEq s p q) : False := by
+  apply apartAt rf _ hit miss same
+  intro own
+  subst s
+  change p = q at same
+  subst q
+  exact (show true ≠ false by decide)
+    ((flags hit).2.2.2.symm.trans ((owner sa a sb b p).trans (failed miss)))
 
 include rf owner in
 theorem Prefix.off {i j : Nat} (pre : Prefix mark visit m base h i j fs)
@@ -103,6 +112,30 @@ theorem Prefix.off {i j : Nat} (pre : Prefix mark visit m base h i j fs)
     obtain ⟨sa,a,out,ok⟩ := live p e
     exact (apart rf owner ok bad same).elim
 
+include rf in
+theorem Prefix.offAt {i j : Nat} (pre : Prefix mark visit m base h i j fs)
+    (keep : Place → Bool)
+    (live : ∀ p, keep p = true → ∃ sa a out, (S sa a).outcome h p = .inr out)
+    (picked : ∀ u < i, ∀ p, Uniform2752.Digest.pick mark (raw m base h u) = some p →
+      keep p = true → ∃ out, result visit m base h u p = .inr out) :
+    ∀ f ∈ fs, ∀ p, addrEq f.2 p f.1 → keep p = false := by
+  rintro ⟨q,s⟩ mem p same
+  obtain ⟨u,lt,sel,bad,_⟩ := pre.source (q,s) mem
+  cases e : keep p with
+  | false => rfl
+  | true =>
+    obtain ⟨sa,a,out,ok⟩ := live p e
+    have ne : s = .owner → False := by
+      intro eq
+      subst s
+      change p = q at same
+      subst p
+      obtain ⟨o,yes⟩ := picked u lt q sel e
+      cases bad.symm.trans yes
+    rw [result,rf.compose,Stages.compose_eval] at bad
+    exact (apartAt rf ne ok bad same).elim
+
+#print axioms Prefix.offAt
 #print axioms apart
 #print axioms Prefix.off
 end
