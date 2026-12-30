@@ -1244,3 +1244,41 @@ remain on the original paths. Only cell 12_16 is committed as a probe,
 under BatchProbe through the Data receipt. Kernel results are pending.
 
 The regenerated headers explicitly bring sharedEBank into scope in each step statement. Both generation runs and byte counts above include the correction.
+
+### Trim blocks from original jobs, without copied rows
+
+For F2 start directly from a Job z in the support. Put
+P=shelf n w T and Q=columns A P z. Instead of copying grouped
+rows, decoding a second rank list and citing a table of pair
+values, use
+
+    pass z s = allowed n w A P z && Adaptive.quiet s Q
+    single z s c h = Adaptive.prune s n w (compressed w z.1) Q c h.
+
+The first conjunct checks length four and fits using the actual
+grouped right endpoint. No agreement with a surrogate row or
+separate domain coverage is needed because P is the actual shelf.
+For any c,h the second conjunct permits Adaptive.prune_eq and
+compressed_eq identifies the rank. Thus single z s c h equals
+value n w A P c h z pointwise. The original quiet offsets remain
+separate even inside a pair. If both passes succeed then Chain
+holds on [z₀,z₁] with answer the sum of the two singles. Its safe
+field is the two allowed facts. Map and sum on the two-element
+list reduce result to the pointwise equalities, for any Need.
+
+For a block and then for a tree define answer to be the left
+associated sum of its child answers and support the corresponding
+append. Chain.join with an equality by reflexivity proves certified
+by induction. Use the original concrete route segment equality to
+obtain segment, checking that patterns, right endpoints and order
+are unchanged. A single child needs no join. In particular no
+intermediate table or claim of equality off the demand domain is
+required. For an audit bridge, given two Chains on the same segment
+with the same n,w,A,T and Need, apply result at the same valid
+demanded (c,h). Both answers equal the same sum and are therefore
+equal. This also transports a new segment proof to the original
+answer using just its demanded equality. For isolated comparison
+use the original Depot, and for substitution use the Closed Depot
+where the shelf is defined directly. This removes the pair and sum
+tables from source. The eventual cost of reducing these answers
+in numeric consumers remains to be measured separately.
