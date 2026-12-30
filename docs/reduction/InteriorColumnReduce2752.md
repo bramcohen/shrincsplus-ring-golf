@@ -32,3 +32,23 @@ primitive Nat operations, definitionally equal to half, and
 use the unrolled reductions at k = 3 and k = 6. Rewrite the
 three scalar column functions by this identity before applying
 their existing correctness results. The fourth does not change.
+
+## First measurements and isolation
+
+The new timing comparison passed for the first band, but
+took 4.44 s against 3.85 s for the unchanged evaluator under
+the same background load. Do not add the vector proof imports
+on this evidence.
+
+To locate the remaining cost, record each of the 272 ordinary
+calls in the Python replay of the first band. For each call
+give the same ten natural arguments and grouped tariff to
+priceA and compare the ten donors and fee with the reference.
+Use one declaration so exact repetitions can be reused. This
+omits the forward dependencies and the per-site rounding
+entirely. The expected kernel time is 1 to 2 s if price and
+site work account for comparable amounts. These literal calls
+are for timing only. They do not prove that site evaluation
+produces the supplied arguments. Interpret the comparison as
+a guide to which phase to optimize, since literal inputs also
+change the cost of expression comparison.
