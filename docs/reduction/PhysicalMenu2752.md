@@ -329,3 +329,5 @@ charged step above. No individual grid point must pay for its own hit.
 Apply partial_average separately at c, multiply by scale(c), then sum
 and factor the common ceiling. It equals readerGamma by the definitions
 of Menu.m and readerM. This gives the exact eM type even for empty D(c).
+
+[PhysicalMenuEndpoints2752](../../src/PhysicalMenuEndpoints2752.lean) gives the single-chain equations and the recovery of equal half roots.

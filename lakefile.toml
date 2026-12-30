@@ -4118,6 +4118,7 @@ globs = [
   "PathUnpackTable",
   "Paths",
   "Penultimate",
+  "PhysicalMenuEndpoints2752",
   "Plan",
   "PlanAge",
   "PlanAlias",
