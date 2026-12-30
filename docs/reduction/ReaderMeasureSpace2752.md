@@ -555,3 +555,6 @@ ReaderMeasurePadding2752 defines the finite pool, the enlarged
 book and its erasure. The actual site and free set agree by
 definition. The range proof now unpacks the existential before
 splitting the sum index.
+
+ReaderMeasureCompletion2752 proves completed matching stability
+and supplies Routes from the partial placement on the original book.
