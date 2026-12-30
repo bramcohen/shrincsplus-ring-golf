@@ -285,3 +285,7 @@ owners on the named local hypotheses and proves onBound and offBound.
 Use R = S = Fin (2^128) for hI and hK and simplify Fintype.card_fin.
 Both use the identical projected witness. The gate wrappers themselves
 remain on the separate integration branch.
+
+[NonceUnion](../../src/Uniform2752NonceUnion.lean) reduces rare and
+goodMap to individual comparison bounds. menuCounts checks the numeric
+caps given the six projection sizes for each width.
