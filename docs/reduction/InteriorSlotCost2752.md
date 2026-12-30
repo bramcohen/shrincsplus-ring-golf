@@ -174,3 +174,38 @@ degree four wins. The column computation is still needed to
 form each threshold. Across the 204 load and coverage tariffs
 the count is at most 58 and the shift at most 157. This leaves
 three spare bits in a 160-bit digit and allows halving from 64.
+
+### Streaming all 44 slots
+
+Run `python3 -I -B docs/reduction/scripts/InteriorSlotStream2752.py 1`
+to generate the band-zero test. Replace 1 by 15 or 27 for the
+other timings. Check the temporary file with Lean 4.33.1 and
+-j1. The generated proof compares all 44 results at distinct
+offsets of one Nat, without the checksum used during development.
+Each slot has 320 donor bits followed by eight 112-bit pairs,
+with 17 bits for the maximum (including UNIT), 95 for its fee.
+The reference values fit those widths. A formal adaptor still
+needs range proofs on the arithmetic side. Early slots use the
+positive-site count from basic, since basic zero forces zero and
+a positive basic gives a positive rounded price. No selection,
+transport or charge literals occur on the computed side.
+
+| j | ordinary flags | kernel | process | peak KiB |
+|---|---:|---:|---:|---:|
+| 1 | 272 | 853 ms | 6.16 s | 737152 |
+| 15 | 160 | 527 ms | 6.18 s | 635104 |
+| 27 | 64 | 199 ms | 6.17 s | 553184 |
+
+All use u = 16, q = 21, e = 4, triple false as arithmetic
+tests. The third need not be a frozen menu entry. All three
+passed. The prior checksum with threshold roots took 740 ms
+and 480 ms for the first two. The all-output measurements give
+about 1.45 hours by scaling the middle datum by ordinary flags,
+or 2.30 hours charging every band the first datum. Neither
+extrapolation bounds machine load or different tariffs. These
+times cover the 44 slots only. The rounding offsets and tariff
+polynomials are specialized in advance. They exclude finish,
+value, constructing and proving the shared definitions, and
+checking the submission. Generating the whole test source
+per band would miss both size and process time limits. Only
+the parameterized circuit should be compiled once.

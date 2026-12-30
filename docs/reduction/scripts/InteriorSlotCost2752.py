@@ -35,7 +35,7 @@ def rebase(n, d, a):
     return sum(((a >> (i*d)) & mask) << (i*W) for i in range(n))
 
 
-def emit_tariff(q, c):
+def emit_tariff(q, c, threshold=False):
     fees, cols = F.tariff(q, c)
     groups = defaultdict(list)
     for (a, w, d), m in fees:
@@ -62,14 +62,19 @@ def emit_tariff(q, c):
             print(f'  let z{r} := half{k} z{r}')
         print(f'  let den := h * {F.COMMON**r}')
         print(f'  let n{r} := ((z{r} <<< {45*r}) + den - 1) / den')
-    print('  let s := max (max (max 1 n1) (rt n2 2)) (max (rt n3 3) (rt n4 4))')
+    if threshold:
+        print('  let s := max n1 (rt n4 4)')
+        print('  let s := if n3 ≤ Nat.pow s 3 then s else rt n3 3')
+        print('  let s := if n2 ≤ Nat.mul s s then s else rt n2 2')
+    else:
+        print('  let s := max (max (max 1 n1) (rt n2 2)) (max (rt n3 3) (rt n4 4))')
     vals = [f'((({x} <<< 153) + h - 1) / h)' for x in ['a', 'b']]
     vals.extend(f'(({w} * v{i} * s + 1048575) >>> 20)' for i, w in enumerate(F.SHAPE))
     vals.append('((h + 72057594037927935) >>> 56)')
     print('  ' + plus(f'({v} <<< {32*i})' for i, v in enumerate(vals)))
 
 
-def main():
+def main(threshold=False):
     calls = []
 
     def price(q, c, y):
@@ -102,7 +107,7 @@ def rt (n k : Nat) : Nat :=
   let t := (g + a - b) &&& g
   b ^^^ ((a ^^^ b) &&& (t - (t >>> {W-1})))""")
     for c in sorted(set(c for c, _, _ in calls)):
-        emit_tariff(21, c)
+        emit_tariff(21, c, threshold)
     print('set_option profiler true')
     for t in range(2, 36):
         row = calls[(t-2)*8:(t-1)*8]
