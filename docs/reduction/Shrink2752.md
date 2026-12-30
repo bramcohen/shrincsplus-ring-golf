@@ -2112,3 +2112,5 @@ reflexivity, hence the original matrices by substitution. Pilot
 Rows5 and Rows4 before the other four.
 
 Both pilots reproduced all 260 layout streams before generation. The 533-byte decoder and two modules occupy 1,269,473 bytes, saving 627,464. The standalone decoder returned 513 for the two bytes 1 and 2. Both sameBlob and sameMatrix pairs await the queue.
+
+All 358 streams in 5 4 3 2 1 0 reproduced twice, exact source hashes and identical output trees. Manifest SHA256 `83866d7b90f4f6e74611d74c08727f2e9ff8443a0eeceb15eddd9f6491517451`. Replace the six imports in ChainCompactRows by ChainCompactBitsN. Net 859,659 saved from 2,423,672 including the decoder. The other four files contain definitions only.
