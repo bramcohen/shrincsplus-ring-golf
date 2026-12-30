@@ -24,8 +24,8 @@ theorem Space.count_rows (s : Space) (n : ℕ) (P : s.Exterior n → Prop) :
         Fintype.card (s.Rows n) := by
   have total := s.row_sum n (fun b => if P (s.exterior n b) then 1 else 0)
   have hit (ω : s.Rows n) (j : Column) := (s.location n ω j).1
-  simp only [hit,sum_const,card_univ,nsmul_eq_mul,← mul_sum,sum_boole,mul_ite,
-    mul_one,mul_zero,← s.rows_card n,Nat.cast_mul] at total
+  simp only [hit,sum_const,card_univ,nsmul_eq_mul,← mul_sum,sum_boole] at total
+  simp only [mul_ite,mul_one,mul_zero,← s.rows_card n,Nat.cast_mul] at total
   rw [Fintype.card_subtype]
   have hp : (Fintype.card Column : ℚ) ≠ 0 := by positivity
   apply mul_left_cancel₀ hp

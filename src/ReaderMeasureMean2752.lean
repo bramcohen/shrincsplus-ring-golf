@@ -62,7 +62,7 @@ theorem cell_destination (ω : m.Rows n) (a b : Fin (2^128)) :
   have eq := m.book.grid_fill n m.tree (m.delta n) (fun r => r.1.2)
     (fun r => m.tree r.1.1) (m.atCell n) z ω (m.cell_layer n ω a b).symm
     (congrArg Prod.snd ext.symm) (congrArg (fun e => m.tree e.1) ext.symm)
-    (by rw [hj]; rfl)
+    (by rw [hj] <;> rfl)
   rw [hj] at eq
   exact eq
 

@@ -58,8 +58,7 @@ theorem preserve (hz : s.zero a = (P a).zero)
     cases h : s.prev a x with
     | none =>
       have off : s.tag hb a x = none := by simp [tag,h]
-      rw [off]
-      rfl
+      rw [off] <;> rfl
     | some o =>
       have on : s.tag hb a x = some (a,tau hb l (s.tree a) x,outCarry _ s.pos o (s.index a)) :=
         by simp [tag,h]

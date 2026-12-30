@@ -53,9 +53,9 @@ theorem cm (e : s.Exterior n) (j : Column) :
   simp_rw [inner]
   rw [Fintype.sum_sigma]
   rw [sum_eq_single a]
-  · simp only [if_true,Fintype.sum_sigma]
+  · simp only [if_pos (show a = a from rfl),Fintype.sum_sigma]
     rw [sum_eq_single j]
-    · simp only [if_true,price,← sum_div,← mul_sum,Draw.total,mul_one,marginal,columns,
+    · simp only [if_pos (show j = j from rfl),price,← sum_div,← mul_sum,Draw.total,mul_one,marginal,columns,
         Nat.cast_pow,Nat.cast_ofNat]
       exact div_right_comm _ _ _
     · intro k _ ne

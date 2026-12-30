@@ -56,8 +56,9 @@ theorem price_total : ∑ i, s.price i = 1 := by
   field_simp
 
 theorem unit : ∑ b, s.wt n b = 1 := by
-  simpa only [mul_one] using (s.group n (fun _ => 1)).trans
-    (by simpa only [mul_one] using s.price_total : (∑ i, s.price i * 1) = 1)
+  have h := s.group n (fun _ => 1)
+  simp only [mul_one] at h
+  exact h.trans s.price_total
 
 def draw : Draw where
   I := s.Leaf n

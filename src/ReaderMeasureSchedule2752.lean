@@ -27,8 +27,7 @@ theorem destination (t : Raw sub.sizes Bool) {n : ℕ} (d : Tape n) (w : Words (
     destS (schema u.layer) (N0 u.layer (N1 (u.gate j w).fams)) t Desk.labels
       (secret j) (u.gate j w).T d =
     destFull (u.schedule j t n) (fillFree (u.outside j) w) d := by
-  rw [u.gate_families j w]
-  rfl
+  rw [u.gate_families j w] <;> rfl
 
 end Site
 

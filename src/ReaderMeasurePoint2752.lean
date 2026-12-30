@@ -35,7 +35,7 @@ theorem redraw_point {A B : Type} [Fintype A] [DecidableEq B] (f : A → B)
     · intro b hb
       simp [pay,v,hb]
   rw [← hx,redraw_mean f h (fun x => pure x) pay v
-    (fun x => by unfold v; split <;> simp) (fun x => by rw [expectedValue_pure]; rfl)]
+    (fun x => by unfold v; split <;> simp) (fun x => by rw [expectedValue_pure] <;> rfl)]
   have inner (u : B) :
       (𝔼 x ∈ univ.filter (fun x => f x = u), v x) =
         if f a = u then 1 / (Root.fibre f a : ℚ) else 0 := by
