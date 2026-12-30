@@ -167,3 +167,31 @@ merely by this induction.
 [LocalRecordStart2752](../../src/LocalRecordStart2752.lean) separates the positive-layer and active-owner membership premises.
 
 [LocalRecordBinding2752](../../src/LocalRecordBinding2752.lean) derives packed equality from Steps, the literal implications and a common pre-division record for the 41 quotients.
+
+## Eliminating the saved-tree premise
+
+Index the owner path from its accepted offer at depth zero through
+the last recorded join at depth n. At depth i let a(i) and b(i) be
+the verifier and selected ordered label pairs. Keep their own place
+and channel. The local premise at i<n is the recorded-child rule:
+if the two path operands agree at i, the two packets at i+1 agree.
+To see the rule, the path operand is the target output of that child
+at its specified index. On a free first read this triggers the local
+output mark. On a recorded read, absence of repeats among examined
+outputs at this index identifies the saved entry, hence the packet.
+Use the same rule for the final owner root. These rules are local to
+the active trace and do not require global injectivity of the hash.
+
+Start from equality of the offer packets, supplied by the recorded
+winner lemma. By induction at i use upper_unique to recover *both*
+operands of the current packet. Select the next operand by the
+direction bit and keep the opposite equality for this edge. The
+recorded-child rule then gives the next packet equality. At n invoke
+the final rule and Root.unique, obtaining the two half labels. Define
+the identification at each child site of row zero by equality of its
+corresponding reconstructed and selected labels. Applying the two
+identifications to dir 0 and its complement gives StartAt by
+Path.follows and Sibling. This derives the saved-tree premise of
+Recovery.start and yields the ordered sibling equality at every
+depth, even if the operand values are equal. The finite induction
+also covers n=0 without presuming an intervening join.
