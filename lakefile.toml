@@ -22663,4 +22663,5 @@ globs = [
   "SignLogHeapSeekRegs2752",
   "SignLogHeapRuleRow2752",
   "SignLogHeapShape2752",
+  "SignLogHeapRuleResume2752",
 ]
