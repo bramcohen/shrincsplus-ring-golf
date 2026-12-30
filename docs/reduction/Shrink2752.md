@@ -419,3 +419,21 @@ contents at equal length, discover new dependencies or refresh timings.
 [ShrinkGuardDot2752](../../src/ShrinkGuardDot2752.lean) proves the 49 simultaneous dot bounds from the protected comparison and both mass checks.
 
 [ShrinkGuardAt2752](../../src/ShrinkGuardAt2752.lean) specializes the dot bound to guardNumWith and proves equality with checkGuardAt using the original test on failure.
+
+### First guard slice
+
+A standalone Lean 4.33.1 model with 64 synthetic ranks measured
+556 ms packed against 1.99 s scalar (sampled process peak 885,391,360
+bytes). It used a List.range sum for polynomial evaluation and five
+shared functions f(t,r) = (50-r) 2^310 + t. At rank i use weights
+2^185+i+t, price (50-r) 2^130+i, denominator 2^369. These are
+arithmetic costs only, without installed lookups or the Finset
+implementation. Both tests returned true.
+
+For the real pilot use the first StepG guard interval [0,32) from
+Cell12_16 with its installed gBankQ12. Check packedGuardAt alone by
+kernel reduction. Then every original checkGuardAt follows pointwise
+by packed_sound, using List.all_eq_true on the same range. Compare
+against the scalar reduction on that interval. A packed failure could
+mean an insufficient radix. The existing guard theorem would still
+hold and quickGuardAt would still be equivalent by its fallback.
