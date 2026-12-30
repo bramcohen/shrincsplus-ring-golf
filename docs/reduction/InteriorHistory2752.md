@@ -681,3 +681,10 @@ prefix before choosing a label.
 [HistoryAllowance](../../src/Uniform2752InteriorHistoryAllowance.lean)
 sums those exit charges using adjusted block counts and the single
 near endpoint, also when no separate exit occurs.
+
+[HistorySlices](../../src/Uniform2752InteriorHistorySlices.lean)
+charges supported descriptions by injection before taking an
+unconditional average, then applies the matched product comparison.
+[HistoryAssembly](../../src/Uniform2752InteriorHistoryAssembly.lean)
+assembles these pointwise covers into the Blocks premise of
+schedule_bound, allowing a different external index set per tuple.
