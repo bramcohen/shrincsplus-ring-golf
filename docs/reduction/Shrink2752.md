@@ -1504,3 +1504,25 @@ and 900, where every job with a positive quiet offset contributes
 the empty sum, and only f = 0 contributes otherwise.
 
 [ShrinkTrimPanel2752](../../src/ShrinkTrimPanel2752.lean) proves the split and shape lemmas. [ShrinkTrimPanels2752](../../src/ShrinkTrimPanels2752.lean) reduces the consumer to the nine Boolean checks. [ShrinkTrimOrigin2752](../../src/ShrinkTrimOrigin2752.lean) probes only one cell of each of two panels using the moved grid and out34.
+
+### Generating fixed row slices
+
+For a selected route and c, partition range (N+1−c) in ascending
+order into consecutive lists of at most b elements with b positive.
+A leaf certifies cells x y c hs = true by kernel reduction. A node
+for a ++ b combines the two proofs by List.all_append. Inductively
+the final list is the original range since the slices start at
+zero and each next start is the preceding exclusive end. The Lean
+type of the final row uses range, so an omission, a duplicate or
+a permutation would fail the conversion even if every leaf passed.
+An empty row uses the empty list certificate.
+
+A certified row for c and a panel for cs give a panel for c :: cs
+by List.all_cons. Starting at the empty list and adding rows in
+reverse order gives exactly range C. This makes partition size
+irrelevant to the theorem. A generator should additionally check
+that the flattened ordered pairs are exactly the intended triangle
+for every route. Packaging several row proofs in one file changes
+neither the count nor the induction. A last module supplies the
+nine panels to completed34_of_panels. None of these generated
+certificates may call an archived Trim comparison.
