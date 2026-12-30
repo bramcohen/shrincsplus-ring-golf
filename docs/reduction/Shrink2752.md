@@ -827,3 +827,23 @@ that any particular lookup is a hit.
 [stage three](../../src/Uniform2754Load20Stage3Closed2752.lean) build
 the needed phase equations from the preceding checks and the original
 uniform-tree tests. No later stage uses lastThree.
+
+### Guard row traversal
+
+The original packed test evaluates each of six 49-entry rows at 1
+and at 2^1024. Compute the evaluations together. On zero entries
+return (0,0). Given a at the current index and (s,w) for the suffix,
+return (a+s, a+(w << 1024)). By induction from the final index,
+the first component is the ordinary sum, the second the radix sum.
+Formally use the same formula for the suffix indexed by i ↦ f(i+1)
+and split the range sum at its initial element. The second component
+uses the distributive law and the power successor identity. No size
+assumptions are needed for this equality.
+
+Map this scan over bankRows once, then apply the two original weighted
+sums to the respective projections. Scan the proposed price pair
+once too. The two radix checks and fits are unchanged. Mapping the
+two projections commutes with the scan by List.map_map, so this
+test equals test for any rows and weights. In particular a scheduled
+key using it gives the same implication guardsNine. Keep the q=12,
+u=16 original probe for the timing comparison.
