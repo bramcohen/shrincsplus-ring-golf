@@ -286,3 +286,30 @@ table extended to Hash. Isolated.facts accepts the Prepared premise
 at the installed normalized hash, with the answer function already
 rewritten by draw_read. It does not require reachability or a writer
 success premise.
+
+### Realizing the synthetic boot by an existing count routine
+
+Instead of constructing the HT0 cells individually, one can also
+allow the unused HT3 cells and padding to be written. In Lean take
+
+    structure FixedBoot (input : ShrincsGolf.Input legacy2752.sizes .sign)
+        (v : MachineState) : Prop where
+      table : Signer.HalfDecode.Table v
+      frame : ∀ q : Word, 0x40000 ≤ q.toNat →
+        v.getMem q = (initialState legacy2752 .sign input).getMem q
+
+    theorem fixedBoot (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+        ∃ v, FixedBoot input v
+
+Run Signer.Counts.run at the initial state with pc changed to 4332.
+The entire workspace [0x10000,0x40000) is initially zero by
+initialState_sign_getMem_zero. Done.ht0 gives the table by
+HalfDecode.from_counts and Done.frame gives frame directly. None of
+the preceding priming or legality arguments use the registers of boot
+or its low memory. In particular there is no need for a successful
+prior HT3 search. The independent argument for the dummy digest is
+
+    theorem dummyPick (p : Place) :
+        ∃ a, Uniform2752.Digest.pick (fun _ => 0) a = some p
+
+with the inverse packet specified in §2.
