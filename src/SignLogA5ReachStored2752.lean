@@ -43,7 +43,7 @@ theorem MatchedRow.billed (x : MatchedRow h A c b s j n k r) (oracle : Hash)
     rw [x.hit.ptr,Lazy.frame_nat (by have := width h; omega)]
     omega
   have ready := matchReady x.hit x.row lo x.before.ports
-  obtain ⟨u,i,p,path,trace,bound,pc,out,first⟩ :=
+  obtain ⟨u,p,bill,pc,out,first⟩ :=
     chargedMatch oracle x.hit.pc ready table parent low (x.active hi).pass
   have back : WriteAt h A c j s u (oracle (request s)) m p :=
     ⟨x.layout,lo,hi,x.hit.ptr,room,out⟩
