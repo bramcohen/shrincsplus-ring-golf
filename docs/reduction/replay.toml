@@ -1827,4 +1827,5 @@ lines = ["51838aec60796eeaa1de2d97efbed5d63ec6034c5ec7a1d7420862b3d720ab4c"]
 
 [RetainRankPlan2752]
 note = "RetainRankPlan2752.md"
-missing = "manifest entry not yet supplied by the owner"
+line_count = 4
+sha256 = "35d9ea26b40767c6b01b54904405837fe0c226bb9cbec283636d1185e31b79a5"
