@@ -820,3 +820,5 @@ stage has been certified. The generic argument does not assume
 that any particular lookup is a hit.
 
 [ShrinkEarlyReuse2752](../../src/ShrinkEarlyReuse2752.lean) transports the filtered old read on depths one to three. The standalone filtered_eq check used propext and Quot.sound.
+
+[Uniform2754Load20Stage1Closed2752](../../src/Uniform2754Load20Stage1Closed2752.lean) checks the first stage on the original tree through the transported reader. The final q1 is stated with a1.

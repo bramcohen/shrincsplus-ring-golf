@@ -19096,6 +19096,7 @@ globs = [
   "Uniform2754Load20Sizes",
   "Uniform2754Load20Stage1",
   "Uniform2754Load20Stage10",
+  "Uniform2754Load20Stage1Closed2752",
   "Uniform2754Load20Stage2",
   "Uniform2754Load20Stage2LL",
   "Uniform2754Load20Stage2LR",
