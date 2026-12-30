@@ -1392,3 +1392,5 @@ Apply this with x i and y i the two coordinates of pair i, cast
 both results separately to ℤ and subtract. This keeps signs out
 of the recurrence itself. An identically zero prefix needs no
 special casing to prove the result.
+
+[ShrinkNatural2752](../../src/ShrinkNatural2752.lean) proves separate_value with the same pass and triangle conditions. Rotating all three checks in the synthetic test gave type-checking times in ms of 85.3, 304, 77.4 for separate, 101, 108, 106 for the original and 414, 490, 419 for signed. All used only propext. The median improved with natural coordinates but one trial was much slower. Keep the pilot unchanged until a full endpoint measurement.
