@@ -63,19 +63,19 @@ theorem free_eq (n q r d U : ℕ) (hn : n ≤ q) (hd : 0 < d)
   field_simp
   <;> ring
 
-def planNat (s : Marked) (n q r d : ℕ) (g : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) :=
+def planNat (s : Marked) (n q r d : ℕ) (g : ℕ → ℕ → ℕ → ℕ) :=
   dualNat s.base.two s.two fun i p =>
-    dualNat s.base.three s.three fun j w =>
-      freeNat n q r d fun l => g (i+j+l) i p j w
+    dualNat s.base.three s.three fun j _ =>
+      freeNat n q r d fun l => g (i+j+l) i p
 
 theorem plan_eq (s : Marked) (n q r d U : ℕ) (hn : n ≤ q) (hd : 0 < d)
-    (f : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ) (g : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ)
-    (h : ∀ a i p j w, f a i p j w = (g a i p j w : ℚ) / U) :
-    Offset.planned s n ((r : ℚ)/d) f =
+    (f : ℕ → ℕ → ℕ → ℚ) (g : ℕ → ℕ → ℕ → ℕ)
+    (h : ∀ a i p, f a i p = (g a i p : ℚ) / U) :
+    Cohorts.planned s n ((r : ℚ)/d) f =
       (planNat s n q r d g : ℚ) / ((d^q * U : ℕ) : ℚ) := by
-  unfold Offset.planned planNat
-  refine dual_eq _ _ _ _ _ fun i p => dual_eq _ _ _ _ _ fun j w => ?_
-  exact free_eq n q r d U hn hd _ _ (fun l => h (i+j+l) i p j w)
+  unfold Cohorts.planned planNat
+  refine dual_eq _ _ _ _ _ fun i p => dual_eq _ _ _ _ _ fun j _ => ?_
+  exact free_eq n q r d U hn hd _ _ (fun l => h (i+j+l) i p)
 
 #print axioms ratio_spec
 #print axioms scan_eq

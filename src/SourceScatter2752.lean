@@ -71,9 +71,9 @@ def scatter (P : Shelf) (k : Fin 3) (q : ℕ) (b : Fin 11) (s : Marked) :=
   let n := q-s.base.size
   let r := ratio k b
   dualBatch s.base.two s.two fun i p =>
-    dualBatch s.base.three s.three fun j w =>
+    dualBatch s.base.three s.three fun j _ =>
       branch (fun l => n.choose l * r.1^l * r.2^(q-l))
-        (fun l => scatterPair P k b s (i+j+l) i p j w) (n+1)
+        (fun l => scatterPair P k b s (i+j+l) i p) (n+1)
 
 theorem scatter_eq (F : Marked → ℕ) (P : Shelf) (k : Fin 3) (q : ℕ) (b : Fin 11)
     (s : Marked) :

@@ -959,3 +959,5 @@ both evaluations. In plan_eq the last use of free_eq at l now needs
 only the pointwise identity at (i+j+l,i,p). The second dual scan
 still sums all w. Neither the paired state transition nor its charges
 change.
+
+[SourceScans2752](../../src/SourceScans2752.lean) and [SourceScatter2752](../../src/SourceScatter2752.lean) now use this same three-argument callback in plan_eq and scatter_eq. The previous submissions have been superseded.
