@@ -417,3 +417,5 @@ This checks the fixed inventory only. It does not establish unchanged
 contents at equal length, discover new dependencies or refresh timings.
 
 [ShrinkGuardDot2752](../../src/ShrinkGuardDot2752.lean) proves the 49 simultaneous dot bounds from the protected comparison and both mass checks.
+
+[ShrinkGuardAt2752](../../src/ShrinkGuardAt2752.lean) specializes the dot bound to guardNumWith and proves equality with checkGuardAt using the original test on failure.
