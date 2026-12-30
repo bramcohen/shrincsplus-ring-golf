@@ -1136,3 +1136,5 @@ and U(51) agree modulo B^51. There is no need to discard any
 high digits before accumulating. This removes all wide products,
 retains sharing across the four shifts and requires no precomputed
 W. Evaluate each core once per group of requested shifts.
+
+[ShrinkScalarCut2752](../../src/ShrinkScalarCut2752.lean) bounds the discarded digits after dividing each panel before multiplication.

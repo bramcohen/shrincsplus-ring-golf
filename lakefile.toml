@@ -4698,6 +4698,7 @@ globs = [
   "ShrinkProfile2752",
   "ShrinkProto2752",
   "ShrinkProtoLeaf2752",
+  "ShrinkScalarCut2752",
   "ShrinkScale2752",
   "ShrinkShiftList2752",
   "ShrinkSix2752",
