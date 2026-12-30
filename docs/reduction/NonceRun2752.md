@@ -133,3 +133,26 @@ rules out that alternative. Activity, physical panel preparation, the
 chosen sign indices and the identification of the nonmiddle tests with
 the isolated observations require separate proofs. In particular a
 global Clear assumption at the destination would be invalid here.
+
+## Physical sign ordinals
+
+For a Trial w let realOrdinal w i count issue events in the history of
+the real walk at i. Prove
+
+    realSign w i → realOrdinal w i < 2^40
+    i < j → realSign w i → realOrdinal w i < realOrdinal w j.
+
+The compiled underCap tree is Safe at 2^40 by under_safe. Padding
+preserves Safe. At every real step there is a residual allowance l
+with realOrdinal w i + l = 2^40 and the current raw tree Safe at l.
+The initial history is empty. A done node leaves the assertion
+unchanged, an ask adds no issue and Safe holds for the actual answer.
+At a sign the zero allowance contradicts Safe. The successor case adds
+one issue and passes the predecessor allowance to the actual child.
+Thus the issue count is nondecreasing and increases strictly after
+a sign. No success or usability hypothesis is used.
+
+Consequently the first ordinal component identifies a unique sign
+index on a fixed destination, even if the same message is repeated.
+The sign step itself is excluded from the count, including when the
+execution ends immediately after that step.
