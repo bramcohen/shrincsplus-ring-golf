@@ -92,3 +92,22 @@ checks remain distinct work even when the final budgets are closed.
 [SourceTicketLinear2752](../../src/SourceTicketLinear2752.lean) transports sums and natural scalar multiples through cook, including degree-dependent pushes.
 
 [SourceWalkArithmetic2752](../../src/SourceWalkArithmetic2752.lean) checks dyadic sum, product and rescaling by integer comparisons.
+
+## Moment rows without padding assumptions
+
+Implement the shrinking row as trim n x. At positive n emit read x 1
+minus 256 times read x 0, then recur with n−1 and x.tail. The identity
+read x.tail j = read x (j+1) follows by cases, including an empty list.
+By induction each j<n reads exactly the jth signed difference. To emit
+n+1 prices output the positive head and then the n prices of trim n x.
+The strengthened induction compares x to the first n+1 entries of
+power b y for arbitrary b. After trimming, the comparison holds at
+power (b+1) y by step. Index i of the resulting list therefore equals
+the positive head at power (b+i) y. Start at b=0 and the actual lookup.
+Scale coefficient i by up (2^74 · entry) (denominator i). This proves
+both coverage and minimality of every scaled price, with no assumption
+about a digest or the length of the original ledger. The six ranges
+contain 159 entries. Their total difference count is 2,036. A first
+kernel check of the shared arithmetic should take seconds rather than
+requiring a search over all paths. The generic proof does not evaluate
+the entire ledger.
