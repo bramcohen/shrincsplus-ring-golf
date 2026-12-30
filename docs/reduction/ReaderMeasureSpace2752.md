@@ -811,3 +811,6 @@ Freeze the record as the partial table which stores x(d) at d in
 K(x) and none elsewhere. Keeping the original support therefore
 preserves the entire partial table. This avoids assuming stability
 of a data-dependent set or a second execution.
+
+ReaderMeasureNeed2752 derives upper retention and its stability
+from common, including failed and absent cases.
