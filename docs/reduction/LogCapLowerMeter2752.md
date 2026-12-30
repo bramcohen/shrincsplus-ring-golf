@@ -89,3 +89,38 @@ already incorporates this charge. Apply the same insertion argument
 at its loaded state, where the only register change is x9. The chain,
 new record pointer and return register are unchanged. Thus the cost
 from this PC through either return is at most 2567.
+
+## Establishing both banks
+
+The shared clear routine uses 390 ordinary steps for its two arrays.
+At index i the shifted head address is in the doubleword cleared at
+i/2, at offset zero or four. Validity of that doubleword implies
+validity of the four-byte word and either extraction
+gives zero. Equal shifted heads have equal offsets by cancellation
+modulo 2^64, since each offset is below 512. This supplies the two
+empty banks directly from the layout contract even when nothing
+is known about the previous contents. Prove these relations for a
+symbolic bounded index, using no case table of individual heads.
+
+The initialized heap already contains Cleared at both limits.
+Extract these zero reads from Indexed and apply emptyBank directly,
+without executing clear again. Head validity uses just alignment
+and the upper bound on each of the two installed limits.
+
+## Spatial separation
+
+Write b(j) for the list base and d(j) for capacity. Consecutive
+bases differ by 72d(j) without wraparound. By induction the bases
+are monotone. Each occupied address b(j)+32i with i<n≤d(j) is
+8-byte aligned, nonzero, and lies entirely in the first 32d(j)
+bytes. The link at offset 28 and the record itself fit the
+32-bit pointer representation. At either root child the capacity
+exceeds 12, so the next 512 bytes lie in the same allocation.
+Every head is at the limit plus 4k for k below 128. This separates
+the heads from the first list of their own row. Monotonicity
+separates that entire allocation from each other row. Prove
+the row bounds symbolically from list_step and list_span, with
+only six closed capacity tests at the root children. A live record
+predicate uses an existential bounded list index. Inclusion
+and freshness when incrementing the length follow from the
+address formula without inspecting memory.
