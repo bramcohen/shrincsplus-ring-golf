@@ -870,3 +870,34 @@ common, payment and source gate are the usual ones. Both the grid
 witness and the local replay conclusion take a usable copy as
 input, so follow by contradiction. This avoids requiring any
 inhabitant of V or of the menu type in an empty population.
+
+### Locality of the upper family
+
+Use the operand decoder of ReaderPhysicalPlaces §3 on the three
+wire words, reduced modulo 2^129. At a classified query of index k
+use (allSched sk).tp k H, evaluated at the final trial hash H,
+as chainPacket. Elsewhere use q itself. The release rule may be
+any fixed function of base, history and query. This is the locality
+claim only. Identification of this rule with actual grant decisions
+is a separate obligation.
+
+Every query in allTrees sk lies in G2752. Indeed cls_step gives
+a successful classification, which by cases on the packet kind
+requires wotsChain. Induct on remaining steps with st+n < width,
+then on remaining chains with c+k ≤ chainsL. The starting width
+is positive by its three cases. Coefficient refresh uses only
+wirePrf calls, hence is also in G by classify_prf, seqM induction
+and bind. Induct up the leaves with i+k ≤ htN, up the trees
+with t+k ≤ treesL, then compose the four layers. These are
+bounds on every possible run, with no assumptions on the words.
+
+For any q in G2752 the frame and nonzero first-coordinate branches
+of classifyQuery are impossible. Hence q is in Bank.book and hG
+gives Away p q for every p. Off-place agreement on D containing
+Bank.book therefore suffices for the hashes to agree throughout
+allTrees sk. Induction on the oracle computation now identifies
+queryList, since both runs follow the same answer branch at every
+step. Apply allSched_tp and the definition of kth. For two rows
+with the same base the secret is the same, so chainPacket agrees
+on every query. Applying the fixed decoder and the common release
+function proves UpperMatch before compilation.
