@@ -4701,6 +4701,7 @@ globs = [
   "ShrinkScalarCore2752",
   "ShrinkScalarCut2752",
   "ShrinkScalarList2752",
+  "ShrinkScalarRead2752",
   "ShrinkScale2752",
   "ShrinkShiftList2752",
   "ShrinkSix2752",
