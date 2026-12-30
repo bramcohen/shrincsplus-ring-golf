@@ -2210,3 +2210,27 @@ public packetXYZ_ok statement. No assumption about tags beyond
 Shelves 50 and 40 cost 3,186 bytes plus 549 shared vs 77,984 bytes before. All 14 public theorems retain their original statements. The two separate audits include 14 function comparisons by cases. All 28 reports pending.
 
 All 46 original modules matched inventory hashes. Two runs for keys 00 through 56 in shelf order produced identical trees, manifest SHA256 `5c5dd30778f80da1587c9fe3e13b30a8d49fa4a0391a97b579a1664d15b59d14`. Rename GatherPool to GatherQuad in the 42 GatherIndex imports. The split front and back modules are no longer needed. The 42 new row modules cost 41,454 bytes plus 549 shared, saving 548,589 of 590,592 including tracked rows. All 168 public packet statements matched the old headers. 154 additional reports pending.
+
+## Rebuild small planes from the checked quantities
+
+For the four indices use the same tuple4 as checkedSlot. Let q
+be quickDiff b id x y z w. If q=0 the code is zero. Otherwise
+let a,b',c,d be evaluateList for center false, center true,
+free false, free true at the tuple. Pack these four numbers in
+18-bit fields starting at bit 0. The sign bit at 72 is one for
+negative q, with |q| starting at 73. Dense.agrees requires these
+four fields and this signed value. For a 96-bit code satisfying
+agrees, extracting the successive low fields shows the code is
+uniquely this number. Indeed for q nonzero the magnitude is
+positive and the sign is determined. For q zero, agrees demands
+the entire code be zero.
+
+Store the code at 96*(z*L+w), z and w below L. The ranges are
+disjoint by uniqueness of quotient and remainder at L. The
+original data literals have no bits beyond the plane. Regenerate
+the data for each original x,y branch and keep the zero default.
+The chain's checkedPlane and replay proofs remain independent
+kernel checks. Pilot planes 4 and 5 with whole-function equality
+and substitution in the old checkedPlane theorem. The new producer
+depends on ChainBinsLookup, which reaches SmallBase but no SmallPlane.
+Do not use this producer as an input to SmallBase.
