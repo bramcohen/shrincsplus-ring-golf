@@ -62,30 +62,73 @@ variable {V Ω : Type} {N : ℕ} {D : Finset Query} {B : Draw Ω Empty V N D}
     {r : Signing} {d : Menu V} {h : Hash}
     (x : r.Match d h w B ω i j S) (point : w.P = point2752)
     (top : evalWithAnswerFn w.h (root scanFull w.sk) = some r.pair)
+def SelectedAt (r : Signing) (f : Message → SaltWire.Salt) (w : Trial Empty) (u : ℕ) : Prop :=
+  ∀ m k es rel, Run w.p w.tree w.x u = ((Raw.sign m k,es),rel) →
+    ∀ z, evalWithAnswerFn w.h (CappedWriter.programs .sign (w.sk,m)) = some z →
+      w.kept (w.place m z) →
+      f m = Signer.IssueWire.wire.salt z ∧
+        (r.rows (issuedKey w m z)).bind (fun row => row.pack (issuedKey w m z)) = some z
+
+def PriorNode (r : Signing) (w : Trial Empty) (u : ℕ) : Prop :=
+  match r.selector with
+  | none => r.AtNode w u
+  | some f => r.SelectedAt f w u
+
+include x in
+theorem Match.selected {u : ℕ} {f : Message → SaltWire.Salt} (on : r.selector = some f)
+    (data : r.SelectedAt f w u) (ag : w.Agree u) (active : w.Active u)
+    (sign : IsSign w.p w.tree w.x u) : w.Agree (u+1) := by
+  obtain ⟨m,k,es,rel,node⟩ := sign
+  obtain ⟨z,out,kept⟩ := active m k es rel node
+  obtain ⟨salt,packed⟩ := data m k es rel node z out kept
+  have eq := message_eq x.row (drawKeeps x.grid) _ (x.msgMem (f m) m) (msg_low m (f m))
+  have keyEq : (f m,(h (msg (f m) m)).toFin) = issuedKey w m z := by
+    rw [← eq,salt] <;> rfl
+  apply trialNext w ag
+  rw [node]
+  apply (LogStep.sign_step CappedWriter.programs w.sk w.h w.p w.tree w.x m k es rel).mpr
+  refine Eq.trans ?_ out.symm
+  rw [x.grid.service,gridServiceP,← B.hd ω i j,x.row.layer]
+  change r.reply d h m = some z
+  rw [reply,on]
+  change (r.rows (f m,(h (msg (f m) m)).toFin)).bind
+    (fun row => row.pack (f m,(h (msg (f m) m)).toFin)) = some z
+  rw [keyEq]
+  exact packed
+
 include x point top
 
-theorem Match.activeRows {u : ℕ} (data : r.AtNode w u) :
-    ActiveRows w x.panel r.rows u := by
+theorem Match.activeRows (off : r.selector = none) {u : ℕ} (data : r.AtNode w u) :
+    ActiveRows w (x.panel off) r.rows u := by
   intro m k es rel node
   obtain ⟨live,visits⟩ := data m k es rel node
   obtain ⟨tree,boot⟩ := (topAgreement w.sk m w.h r.pair top).returned
   have ht : w.P.h = 197 := by rw [point] <;> rfl
   have tok : w.P.T = 75723 := by rw [point] <;> rfl
-  exact ⟨⟨r.pair,tree,x.install m ht tok top boot live⟩,visits⟩
+  exact ⟨⟨r.pair,tree,x.install off m ht tok top boot live⟩,visits⟩
 
-theorem Match.prior {u : ℕ} (data : r.AtNode w u)
+theorem Match.prior {u : ℕ} (data : r.PriorNode w u)
     (ag : w.Agree u) (active : w.Active u) (sign : IsSign w.p w.tree w.x u) :
-    w.Agree (u+1) :=
-  priorOfRows w x.panel r.rows r.shell rfl ag active (x.activeRows point top data) sign
+    w.Agree (u+1) := by
+  unfold PriorNode at data
+  cases off : r.selector with
+  | none =>
+    rw [off] at data
+    exact priorOfRows w (x.panel off) r.rows r.shell rfl ag active (x.activeRows point top off data) sign
 
-theorem Match.split
+  | some f =>
+    rw [off] at data
+    exact x.selected off data ag active sign
+
+theorem Match.split (off : r.selector = none)
     (data : ∀ u < w.N, w.Clear → w.Agree u → w.Active u →
       IsSign w.p w.tree w.x u → r.AtNode w u) :
     SignSplitKG programs w.sk w.h w.p w.tree w.x (fun _ => 1) w.Keep w.E
       (ILaunch programs w.sk w.h w.p w.tree w.x w.N w.E w.Active w.Fits) False w.N :=
-  splitOfRows w x.panel r.rows r.shell rfl fun u hu clear ag active sign =>
-    x.activeRows point top (data u hu clear ag active sign)
+  splitOfRows w (x.panel off) r.rows r.shell rfl fun u hu clear ag active sign =>
+    x.activeRows point top off (data u hu clear ag active sign)
 
+#print axioms Match.selected
 #print axioms Match.activeRows
 #print axioms Match.prior
 #print axioms Match.split

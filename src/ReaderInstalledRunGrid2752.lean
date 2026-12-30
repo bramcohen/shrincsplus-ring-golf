@@ -86,7 +86,7 @@ def PriorEvidence : Prop :=
   ∀ (z : carrier rows Q sites × Half × Half) (u : (installedDraw rows Q sites back).usable z.1),
     let w := runTrial rows Q sites back inside z
     let r := (rows (indexAt rows Q sites back ⟨z.1,u⟩)).signing
-    ∀ t < w.N, w.Agree t → w.Active t → IsSign w.p w.tree w.x t → r.AtNode w t
+    ∀ t < w.N, w.Agree t → w.Active t → IsSign w.p w.tree w.x t → r.PriorNode w t
 
 include hb messages top in
 theorem advance (data : PriorEvidence rows Q sites back inside)

@@ -53,6 +53,7 @@ structure Signing where
   rows : TicketRow.Table
   salt : Message → BitVec 256
   shell : Panel size Empty
+  selector : Option (Message → SaltWire.Salt) := none
 
 namespace Signing
 variable (r : Signing) {V : Type} (d : Menu V) (h : Hash)
@@ -65,7 +66,15 @@ def issue (m : Message) : Option (Signature size) :=
   (opening (config r.game) (starts r.salt) (r.digest d h) m).bind
     (fun q => (r.rows q).bind (fun row => row.pack q))
 
-def menu : Menu V := {d with payload := fun _ m => r.issue d h m}
+def ticket (f : Message → SaltWire.Salt) (m : Message) : Option (Signature size) :=
+  let q : TicketRow.Key := (f m,(h (msg (f m) m)).toFin)
+  (r.rows q).bind fun row => row.pack q
+
+def reply (m : Message) := match r.selector with
+  | none => r.issue d h m
+  | some f => r.ticket h f m
+
+def menu : Menu V := {d with payload := fun _ m => r.reply d h m}
 
 variable {Ω : Type} {N : ℕ} {D : Finset Query} {B : Draw Ω Empty V N D}
     {ω : {o // B.usable o}} {i j : Half} {w : Trial Empty} {S : Loc → BitVec 256}
@@ -87,7 +96,7 @@ theorem Match.start (m : Message) :
   rw [x.grid.seed]
   exact starts_eq r.salt x.saltAt x.row.key_eq (drawKeeps x.grid) x.saltMem m
 
-def Match.panel : PanelData w where
+def Match.panel (off : r.selector = none) : PanelData w where
   d := config r.game
   r := starts r.salt
   H := r.digest d h
@@ -96,27 +105,29 @@ def Match.panel : PanelData w where
   line m i := congrArg (fun u : SaltWire.Salt => u + (i : SaltWire.Salt)) (x.start m)
   sign := by
     intro es m v
-    rw [x.grid.service,gridServiceP,← B.hd ω i j,x.row.layer] <;> rfl
+    rw [x.grid.service,gridServiceP,← B.hd ω i j,x.row.layer]
+    change r.reply d h m = _
+    rw [reply,off] <;> rfl
 
-theorem Match.cells (m : Message) (u : ℕ) (bound : u < 2^25) :
-    x.panel.H (x.panel.d.line (x.panel.r m) u,m) =
+theorem Match.cells (off : r.selector = none) (m : Message) (u : ℕ) (bound : u < 2^25) :
+    (x.panel off).H ((x.panel off).d.line ((x.panel off).r m) u,m) =
       (pick (mark r.pair) (answer (tailEntry w.sk m) w.h u)).bind fun p =>
         if held w.kept p then some (answer (tailEntry w.sk m) w.h u).toFin else none := by
-  let v := x.panel.d.line (x.panel.r m) u
+  let v := (x.panel off).d.line ((x.panel off).r m) u
   have eq : h (msg v m) = answer (tailEntry w.sk m) w.h u := by
     have same := message_eq x.row (drawKeeps x.grid) _ (x.msgMem v m) (msg_low m v)
-    exact same.symm.trans (congrArg (fun q : Query => w.h q) (x.panel.frame m u bound))
+    exact same.symm.trans (congrArg (fun q : Query => w.h q) ((x.panel off).frame m u bound))
   change (pick (mark r.pair) (h (msg v m))).bind (fun p =>
     if held d.active p then some (h (msg v m)).toFin else none) = _
   rw [eq,x.active]
 
-theorem Match.install (m : Message) {tree}
+theorem Match.install (off : r.selector = none) (m : Message) {tree}
     (height : w.P.h = 197) (token : w.P.T = 75723)
     (top : evalWithAnswerFn w.h (root scanFull w.sk) = some r.pair)
     (boot : Returned w.sk m w.h r.pair tree)
     (live : ∀ p, w.kept p → ∃ t, Witness w.sk m (mark r.pair) w.h p t) :
-    w.InstalledAt x.panel m r.pair tree :=
-  ⟨height,token,top,boot,live,x.cells m⟩
+    w.InstalledAt (x.panel off) m r.pair tree :=
+  ⟨height,token,top,boot,live,x.cells off m⟩
 
 #print axioms Match.start
 #print axioms Match.panel
