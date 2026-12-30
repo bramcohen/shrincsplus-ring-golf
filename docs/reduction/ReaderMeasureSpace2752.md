@@ -589,3 +589,33 @@ with the optional split-coordinate proofs. ReaderMeasurePlaced2752
 uses only the one-sided path. This removes 155 source lines from
 that path including the two optional modules. The prefix proof
 now states the invalid-call test and step arithmetic explicitly.
+
+## Producing a stable placement by replay
+
+A concrete way to discharge stability uses a deterministic oracle
+procedure. Its public input is the fine index with the source array
+zeroed, retaining the raw table, coin, column and auxiliary words.
+It reads the source array extended by zero and returns N and a
+proposed partial map u from D to physical addresses. Require that
+the returned N be the site's computed free set on every input.
+The proposal itself need not be injective.
+
+Keep a proposed correspondence d ↦ q precisely when d was not
+read, q is in the returned N, and d is the unique preimage of q
+under the proposal. A repeated use of d poses no problem. Distinct
+source slots proposing the same address both lose the correspondence.
+An application requiring either readback must therefore show uniqueness.
+Unclaimed addresses will receive independent spare words. This alone
+does not prove any required physical readback at rejected proposals.
+
+The resulting map is injective on defined slots and takes values
+in N. Change the source only at defined slots. Every original query
+is unchanged, off D by zero extension and on D by the read guard.
+Induct over the oracle procedure. The next query is the same, then
+its answer is the same, hence the induction applies to the identical
+continuation. Thus both the response and the whole read list are
+unchanged. The free set and all three guards are consequently stable.
+This is exactly Placement.stable. For the mask it suffices to apply
+Kept to any subset of the undefined positions, in particular the
+observed positions. This argument needs no replay on a second input
+as a premise.
