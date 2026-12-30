@@ -358,6 +358,8 @@ theorem TipAt.keepAt (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     t.getMem z = s.getMem z := by
   exact a.keepAway st hn z (.inr lo) nx out nt
 
+#print axioms TipAt.keepAt
+
 theorem TipAt.searchMemory (a : TipAt l I H s)
     (st : TipExit l s t v H.top.recs.length lk lab tw) : Traverse.SearchMemory s t := by
   intro z hz

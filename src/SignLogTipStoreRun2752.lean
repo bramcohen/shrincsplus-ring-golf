@@ -121,6 +121,8 @@ theorem tip_scan (h : Hash) (p : Pending l a n t) :
   obtain ⟨z,k,p',q,b,_,r⟩ := tip_scan_paid h p
   exact ⟨z,k,p',q,b,r⟩
 
+#print axioms tip_scan
+
 /-- The first earlier slot holding the reply's two limbs, or none. -/
 def equal (l : Layer) (t : MachineState) (a : BitVec 256) (i : Nat) : Prop :=
   t.getMem (HT3.Matched.old t i) = a.extractLsb' 0 64 ∧
@@ -324,5 +326,7 @@ theorem tip_stored (h : Hash) (p : Pending l a n t) (low : 0x2060 ≤ (t.getReg 
       z.pc = loc (seekPC l) 18 ∧ TipStored l t z a n tw ∧ TipTwin l t a n tw := by
   obtain ⟨z,k,tw,p',q,b,_,r⟩ := tip_stored_paid h p low
   exact ⟨z,k,tw,p',q,b,r⟩
+
+#print axioms tip_stored
 
 end Alias29.U2752.SignerLog.Scan.PathWindow.TipStore

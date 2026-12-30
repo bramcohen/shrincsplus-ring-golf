@@ -541,6 +541,8 @@ theorem MatchAt.keepAt (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     t.getMem z = s.getMem z := by
   exact a.keepAway st hn z (.inr lo) nx out nt
 
+#print axioms MatchAt.keepAt
+
 theorem MatchAt.searchMemory (a : MatchAt l I H s li ri)
     (st : Stored s t v H.top.recs.length m tw) : Traverse.SearchMemory s t := by
   intro z hz
