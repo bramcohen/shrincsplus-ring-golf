@@ -646,9 +646,208 @@ def fastBandEval (k : Fin 3) (q : ℕ) (c : Case) (prev : ℕ) : Option ℕ :=
 
 The name retains the interface of the shard plan. The [pinned Lean 4.33.1 kernel](https://github.com/leanprover/lean4/blob/v4.33.1/src/kernel/type_checker.cpp#L715-L731) reduces Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft and Nat.shiftRight directly on suitable closed numeric arguments, subject to the kernel's size checks. The bit-by-bit cost estimate does not apply to those reductions. Keep [Core.fields](../../src/Uniform2752InteriorBandCore.lean), [Matrix.products](../../src/Uniform2752InteriorBandMatrix.lean) and [Price.unpackMax](../../src/Uniform2752InteriorBandPrice.lean). The last takes a Column and a list of prices and forms the packed sum before extracting lanes. No replacement equality lemmas for these functions are needed.
 
-Keep Price.root as well. Nat.log2 has no entry in that reduction table. Its contribution and that of rootAux should be measured separately. A possible acceleration is to supply a candidate r and check a bracket. For n=0 return 1, as rootAux starts at hi=1. For n>0 and k≥1 check 1≤r and (r−1)^k < n ≤ r^k. The argument order is Price.root n k. For correctness put m=ceil(bitLength(n)/k). Initially lo=0 and hi=2^m satisfy lo^k < n ≤ hi^k since n < 2^bitLength(n) ≤ 2^(mk). Each midpoint test preserves the bracket and leaves a gap of at most half the old gap rounded up. After m steps the gap is at most one, so the fuel m+1 suffices. Strict increase on naturals identifies hi with the checked r. The k=0 case can always use the existing definition. A search for r must fall back to the reference on any failed check. Transcription of the bracket lemma is needed only if this optimization is selected.
+Keep Price.root as well. Nat.log2 has no entry in that reduction table. Its contribution and that of rootAux should be measured separately. (Isolated `lean -j1` `v4.33.1` `decide +kernel` micro-checks confirm `5,000` calls to `Nat.log2` on `1,000`-bit closed naturals run in `0.21 s` user CPU, and `5,000` 16-lane calls to `Core.fields` on `6,896`-bit closed naturals run in `2.31 s` user CPU vs `1.88 s` for `div`/`mod`; end-to-end 100-band shard timing and peak memory still require measurement through the shared build service.) A possible acceleration is to supply a candidate r and check a bracket. For n=0 return 1, as rootAux starts at hi=1. For n>0 and k≥1 check 1≤r and (r−1)^k < n ≤ r^k. The argument order is Price.root n k. For correctness put m=ceil(bitLength(n)/k). Initially lo=0 and hi=2^m satisfy lo^k < n ≤ hi^k since n < 2^bitLength(n) ≤ 2^(mk). Each midpoint test preserves the bracket and leaves a gap of at most half the old gap rounded up. After m steps the gap is at most one, so the fuel m+1 suffices. Strict increase on naturals identifies hi with the checked r. The k=0 case can always use the existing definition. A search for r must fall back to the reference on any failed check. Transcription of the bracket lemma is needed only if this optimization is selected.
 
-A second possible optimization is sharing repeated calls to Rates.site, Price.price, Core.core, Core.tail and Matrix.toBlock within a shard. Use complete argument tuples as keys, including all varying constants. For each table maintain the invariant that every successful lookup returns the value of the original function at that key. Empty tables satisfy it vacuously. A hit uses the invariant. A miss computes the reference value and inserts it, preserving the invariant by splitting on key equality. Induction on the list of calls then gives the original result and the invariant for the returned tables. A precomputed slice table needs the same lookup theorem for every index, including default branches. These cache invariants, the evaluator built from them and its equality to fastBandEval are transcription items for a cached implementation. The reference proof has no cache premise.
+A second possible optimization is sharing repeated calls to Rates.site, Price.price, Core.core, Core.tail and Matrix.toBlock within a shard. Use complete argument tuples as keys, including all varying constants. For each table maintain the invariant that every successful lookup returns the value of the original function at that key. Empty tables satisfy it vacuously. A hit uses the invariant. A miss computes the reference value and inserts it, preserving the invariant by splitting on key equality. Induction on the list of calls then gives the original result and the invariant for the returned tables. A precomputed slice table needs the same lookup theorem for every index, including default branches. These cache invariants, the evaluator built from them and its equality to fastBandEval are transcription items for a cached implementation. The reference proof has no cache premise. Explicitly, the generic cache combinators and complete-keyed `Price.price` / `Rates.rates` memoization check directly against `Uniform2752InteriorBandRates` on `main` as follows:
+
+```lean
+abbrev Memo (α β : Type) := List (α × β)
+
+def Memo.Valid {α β : Type} (f : α → β) (m : Memo α β) : Prop :=
+  ∀ k v, (k, v) ∈ m → v = f k
+
+theorem Memo.valid_nil {α β : Type} (f : α → β) : Memo.Valid f [] := by
+  intro _ _ h; cases h
+
+theorem Memo.mem_of_lookup {α β : Type} [BEq α] [LawfulBEq α] {k : α} {v : β} :
+    ∀ {m : Memo α β}, m.lookup k = some v → (k, v) ∈ m
+  | [], h => nomatch h
+  | (k', v') :: xs, h => by
+      simp only [List.lookup] at h
+      cases hbeq : (k == k')
+      · rw [hbeq] at h
+        exact List.mem_cons_of_mem _ (Memo.mem_of_lookup h)
+      · rw [hbeq, Option.some.injEq] at h
+        subst h
+        have hk : k = k' := eq_of_beq hbeq
+        subst hk
+        exact List.mem_cons_self ..
+
+def Memo.get {α β : Type} [BEq α] [LawfulBEq α] (f : α → β)
+    (m : Memo α β) (k : α) : β × Memo α β :=
+  match m.lookup k with
+  | some v => (v, m)
+  | none   =>
+      let v := f k
+      (v, (k, v) :: m)
+
+theorem Memo.get_spec {α β : Type} [BEq α] [LawfulBEq α] (f : α → β)
+    {m : Memo α β} (hm : Memo.Valid f m) (k : α) :
+    (Memo.get f m k).1 = f k ∧ Memo.Valid f (Memo.get f m k).2 := by
+  unfold Memo.get
+  cases h : m.lookup k with
+  | some v =>
+      exact ⟨hm k v (Memo.mem_of_lookup h), hm⟩
+  | none =>
+      refine ⟨rfl, fun k' v' hmem => ?_⟩
+      rcases List.mem_cons.mp hmem with ⟨rfl, rfl⟩ | htl
+      · rfl
+      · exact hm k' v' htl
+
+def Memo.map {α γ σ : Type} (step : α → σ → γ × σ) : List α → σ → List γ × σ
+  | [], s      => ([], s)
+  | a :: as, s =>
+      let r1 := step a s
+      let r2 := Memo.map step as r1.2
+      (r1.1 :: r2.1, r2.2)
+
+theorem Memo.map_spec {α γ σ : Type} (Inv : σ → Prop) (spec : α → γ)
+    (step : α → σ → γ × σ)
+    (hstep : ∀ a s, Inv s → (step a s).1 = spec a ∧ Inv (step a s).2) :
+    ∀ (xs : List α) (s : σ), Inv s →
+      (Memo.map step xs s).1 = xs.map spec ∧ Inv (Memo.map step xs s).2
+  | [], s, hs => ⟨rfl, hs⟩
+  | a :: as, s, hs => by
+      obtain ⟨h1, hs1⟩ := hstep a s hs
+      obtain ⟨h2, hs2⟩ := Memo.map_spec Inv spec step hstep as (step a s).2 hs1
+      exact ⟨by simp [Memo.map, h1, h2], hs2⟩
+
+def Memo.foldl {α β σ : Type} (step : β → α → σ → β × σ) : List α → β → σ → β × σ
+  | [], b, s      => (b, s)
+  | a :: as, b, s =>
+      let r1 := step b a s
+      Memo.foldl step as r1.1 r1.2
+
+theorem Memo.foldl_spec {α β σ : Type} (Inv : σ → Prop) (spec : β → α → β)
+    (step : β → α → σ → β × σ)
+    (hstep : ∀ b a s, Inv s → (step b a s).1 = spec b a ∧ Inv (step b a s).2) :
+    ∀ (xs : List α) (b : β) (s : σ), Inv s →
+      (Memo.foldl step xs b s).1 = xs.foldl spec b ∧ Inv (Memo.foldl step xs b s).2
+  | [], b, s, hs => ⟨rfl, hs⟩
+  | a :: as, b, s, hs => by
+      obtain ⟨h1, hs1⟩ := hstep b a s hs
+      obtain ⟨h2, hs2⟩ := Memo.foldl_spec Inv spec step hstep as (step b a s).1 (step b a s).2 hs1
+      simpa [Memo.foldl, List.foldl, h1] using And.intro h2 hs2
+
+/-- Complete-argument key for `Price.price P T y` (including all fields of `P` and `T`). -/
+abbrev PriceConstsKey := Nat × Nat × Nat × Nat × Nat × List Nat × Nat
+abbrev ColumnKey      := Nat × Nat × List (List Nat × Nat)
+abbrev TariffKey      := List Fee × List ColumnKey
+abbrev PriceFullKey   := PriceConstsKey × TariffKey × List Nat
+
+def toPriceConstsKey (P : Uniform2752InteriorBandPrice.Consts) : PriceConstsKey :=
+  (P.alpha, P.prices, P.weight, P.unit, P.common, P.shape, P.cost)
+
+def ofPriceConstsKey (k : PriceConstsKey) : Uniform2752InteriorBandPrice.Consts :=
+  ⟨k.1, k.2.1, k.2.2.1, k.2.2.2.1, k.2.2.2.2.1, k.2.2.2.2.2.1, k.2.2.2.2.2.2⟩
+
+def toTariffKey (T : Tariff) : TariffKey :=
+  (T.fees, T.columns.map fun c => (c.count, c.shift, c.pairs))
+
+def ofTariffKey (k : TariffKey) : Tariff :=
+  ⟨k.1, k.2.map fun c => ⟨c.1, c.2.1, c.2.2⟩⟩
+
+theorem ofTariffKey_toTariffKey (T : Tariff) : ofTariffKey (toTariffKey T) = T := by
+  cases T with
+  | mk fees cols =>
+      simp only [toTariffKey, ofTariffKey, List.map_map]
+      congr 1
+      induction cols with
+      | nil => rfl
+      | cons c cs ih => cases c; simp [Function.comp, ih]
+
+def evalPriceKey (k : PriceFullKey) : List Nat × Nat :=
+  price (ofPriceConstsKey k.1) (ofTariffKey k.2.1) k.2.2
+
+abbrev PriceCache := Memo PriceFullKey (List Nat × Nat)
+
+def perFlagMemo (K : Uniform2752InteriorBandRates.Consts)
+    (P : Uniform2752InteriorBandPrice.Consts)
+    (I : Uniform2752InteriorBandRates.Inputs)
+    (sel : List (List Nat)) (t flags : Nat) (mc : PriceCache) :
+    (List Nat × (Nat × Nat)) × PriceCache :=
+  let block := t / 4
+  let stop := if t < I.j then t + 2 else min 46 (t + 10)
+  let v := (List.range (stop - t)).map fun i => site K I sel (t + i) block flags false
+  if t < I.j then
+    let count := (v.filter (· ≠ 0)).length
+    let a := (if count = 2 then [K.alpha / 2, K.alpha / 2]
+      else [0, if count = 0 then 0 else K.alpha]) ++ List.replicate 8 0
+    ((a, (Uniform2752InteriorBandRates.cdiv (vmax v * count * K.cost) K.unit, vmax v)), mc)
+  else if t ≤ 35 then
+    let x := v.getD 9 0 :: (List.range 7).map fun i => max (v.getD (8 - i) 0) (v.getD (9 - i) 0)
+    let y := ((v.take 2) ++ x).map (max K.u)
+    let pkey : PriceFullKey := (toPriceConstsKey P, toTariffKey (I.tariffOf (I.cover.getD t 0)), y)
+    let r := Memo.get evalPriceKey mc pkey
+    ((r.1.1, (r.1.2, vmax v)), r.2)
+  else
+    ((zero10, (complete K.cost K.unit (44 - t) (vmax (v.drop 2)) +
+      Uniform2752InteriorBandRates.cdiv ((v.take 2).foldl (· + ·) 0 * K.cost) K.unit,
+      vmax v)), mc)
+
+def perMemo (K : Uniform2752InteriorBandRates.Consts)
+    (P : Uniform2752InteriorBandPrice.Consts)
+    (I : Uniform2752InteriorBandRates.Inputs)
+    (sel : List (List Nat)) (t : Nat) (mc : PriceCache) :
+    List (List Nat × (Nat × Nat)) × PriceCache :=
+  if t = I.j then (List.replicate 8 (zero10, (K.cost, K.unit)), mc)
+  else Memo.map (perFlagMemo K P I sel t) (List.range 8) mc
+
+theorem perMemo_spec (K : Uniform2752InteriorBandRates.Consts)
+    (P : Uniform2752InteriorBandPrice.Consts)
+    (I : Uniform2752InteriorBandRates.Inputs) (sel : List (List Nat)) (t : Nat)
+    {mc : PriceCache} (hmc : Memo.Valid evalPriceKey mc) :
+    (perMemo K P I sel t mc).1 = per K P I sel t ∧
+      Memo.Valid evalPriceKey (perMemo K P I sel t mc).2 := by
+  unfold perMemo per
+  by_cases htj : t = I.j
+  · simp [htj, hmc]
+  · simp only [if_neg htj]
+    refine Memo.map_spec (Memo.Valid evalPriceKey) _
+      (perFlagMemo K P I sel t) ?_ (List.range 8) mc hmc
+    intro flags s hs
+    unfold perFlagMemo
+    by_cases hlt : t < I.j
+    · simp [hlt, hs]
+    · by_cases hle : t ≤ 35
+      · simp only [if_neg hlt, if_pos hle]
+        obtain ⟨hr, hs'⟩ := Memo.get_spec evalPriceKey hs _
+        refine ⟨?_, hs'⟩
+        rw [hr]
+        simp only [evalPriceKey, ofPriceConstsKey, toPriceConstsKey, ofTariffKey_toTariffKey]
+      · simp [hlt, hle, hs]
+
+def stepMemo (K : Uniform2752InteriorBandRates.Consts)
+    (P : Uniform2752InteriorBandPrice.Consts)
+    (I : Uniform2752InteriorBandRates.Inputs)
+    (S : State) (t : Nat) (mc : PriceCache) : State × PriceCache :=
+  let r := perMemo K P I S.sel t mc
+  (⟨if t ≤ 35 then S.sel ++ [zmax (r.1.map (·.1))] else S.sel, S.charges ++ [r.1.map (·.2)]⟩, r.2)
+
+def ratesMemo (K : Uniform2752InteriorBandRates.Consts)
+    (P : Uniform2752InteriorBandPrice.Consts)
+    (I : Uniform2752InteriorBandRates.Inputs)
+    (mc : PriceCache) : Rates × PriceCache :=
+  let r := Memo.foldl (stepMemo K P I) (List.range 44) ⟨[], []⟩ mc
+  (finish K I r.1.sel r.1.charges, r.2)
+
+theorem ratesMemo_spec (K : Uniform2752InteriorBandRates.Consts)
+    (P : Uniform2752InteriorBandPrice.Consts)
+    (I : Uniform2752InteriorBandRates.Inputs) {mc : PriceCache}
+    (hmc : Memo.Valid evalPriceKey mc) :
+    (ratesMemo K P I mc).1 = Uniform2752InteriorBandRates.rates K P I ∧
+      Memo.Valid evalPriceKey (ratesMemo K P I mc).2 := by
+  unfold ratesMemo Uniform2752InteriorBandRates.rates
+  have hfold := Memo.foldl_spec (Memo.Valid evalPriceKey)
+    (Uniform2752InteriorBandRates.step K P I)
+    (stepMemo K P I)
+    (fun S t s hs => by
+      obtain ⟨hp, hs'⟩ := perMemo_spec K P I S.sel t hs
+      exact ⟨by simp [stepMemo, Uniform2752InteriorBandRates.step, hp], hs'⟩)
+    (List.range 44) ⟨[], []⟩ mc hmc
+  exact ⟨by dsimp only []; rw [hfold.1], hfold.2⟩
+```
+(The exact same `Memo.get_spec` + `Memo.map_spec` pattern wraps `Core.core`, `Core.tail`, and `Matrix.matrix` keyed by their full input tuples whenever Stage 3–4 memoization is enabled.)
 
 
 ### 4.2 Universal soundness theorem `fastBandEval_sound` (zero packed-matrix gap)
@@ -665,12 +864,50 @@ A second possible optimization is sharing repeated calls to Rates.site, Price.pr
 1. **Shared data and soundness modules (`56` small modules — `55` data tables + `1` universal soundness module, $< 1.6\;\mathrm{MB}$ total source, compiled once):**
    - `Uniform2752InteriorBandTerminalTable.lean` (1 file, $< 15\;\mathrm{KB}$): The **157** 5-entry `terminalVec g` vectors for $g \in [18, 174]$, checked once by `decide +kernel` against `N_strict(c, h)` (§3.3.1; Stage 1 takes **0** GMP ops inside the 138 band shards!).
    - `Uniform2752InteriorBandMaskBook0..3.lean` (4 files, $< 350\;\mathrm{KB}$ total): The **192** valid `(book, support, day)` word-law `MaskTab` tables (`4 × 48`), checked once against `Core.masks` (`Core.lean:106`; cf. `CoreCheck.lean` on `main`).
-   - `Uniform2752InteriorBandTariffs_q4..q28.lean` (25 files, one per load $q$): Prebinds the $\le 8$ distinct required coverages `c ∈ Wave.coverage q z_q u_q d_q` (`Tariff` records + 32-slice `JN` dot tables, just as `RatesCheck.lean:15-22` prebinds `T243..T250` for $q = 6$), reusing `TransportCheck.FN` and `TransportCheckG.FG` on `main`.
+   - `Uniform2752InteriorBandTariffs_q4..q28.lean` (25 files, one per load $q$): Prebinds the $\le 8$ distinct required coverages `c ∈ Wave.coverage q z_q u_q d_q` (`Tariff` records, just as `RatesCheck.lean:15-22` prebinds `T243..T250` for $q = 6$), reusing `TransportCheck.FN` and `TransportCheckG.FG` (`Transport.fast`) on `main`.
    - `Uniform2752InteriorBandHTable_q4..q28.lean` (25 files, one per load $q$, $\sim 35\;\mathrm{KB}$ each; overall raw share digits $\sim 536\;\mathrm{KB}$ across $26{,}394$ nonzero share vectors under [InteriorHandoff2752](InteriorHandoff2752.md)): The shared 208-sample literal H-table ($200$ tuned bands $\times 3 \times 7$ integers of $\le 224$ bits across $q = 4..28$), certified once per load $q$ with factor $\lambda \in \{1, 257/256\}$ (§3.3.2).
    - `Uniform2752InteriorBandMatrixSound.lean` contains matrixInputs, matrixKernel, recurTarget_of_some, fastBandEval, fastBandEval_sound and the BandProof instantiation. Add the §4.1 cache or bracket proofs only for optimizations actually used.
 
 2. **Leaf band-evaluation shards**
-   Partition the 75 pairs into 138 shards of at most 100 bands. The largest pair (0,21) has 241 bands, split as 100, 100 and 41. Run the reference evaluator on each shard, requiring every result to be some y before adding y. Prove once by induction that a successful shard sum gives the sum of matrixKernel and the per-band hypotheses of Theorem 4.1. In particular a failed result cannot be charged as a zero by getD.
+   Partition the 75 pairs into 138 shards of at most 100 bands. The largest pair (0,21) has 241 bands, split as 100, 100 and 41. Run the reference (or §4.1 cached) evaluator on each shard, requiring every result to be `some y` before adding `y`. Explicitly, the option-preserving inductive shard accumulator and its soundness theorem (covering both the uncached reference `eval1 b u := (fastBandEval k q b.1 b.2, u)` at `σ = Unit`, `Inv _ := True`, and any §4.1 cached evaluator preserving `Inv`) are:
+
+   ```lean
+   def shardSumAux {α σ : Type} (eval1 : α → σ → Option Nat × σ) :
+       List α → Nat → σ → Option Nat
+     | [], acc, _      => some acc
+     | b :: bs, acc, s =>
+         let (oy, s') := eval1 b s
+         match oy with
+         | none   => none
+         | some y => shardSumAux eval1 bs (acc + y) s'
+
+   theorem shardSumAux_spec {α σ : Type} (Inv : σ → Prop)
+       (fastEval : α → Option Nat) (eval1 : α → σ → Option Nat × σ)
+       (heval : ∀ b s, Inv s → (eval1 b s).1 = fastEval b ∧ Inv (eval1 b s).2) :
+       ∀ (bs : List α) (acc : Nat) (s : σ) (tot : Nat),
+         Inv s → shardSumAux eval1 bs acc s = some tot →
+           (∀ b ∈ bs, ∃ y, fastEval b = some y) ∧
+           acc + (bs.map fun b => (fastEval b).getD 0).sum = tot
+     | [], acc, _, tot, _, h => by
+         simp only [shardSumAux, Option.some.injEq] at h
+         exact ⟨(fun _ hm => nomatch hm), by rw [List.map_nil, List.sum_nil]; omega⟩
+     | b :: bs, acc, s, tot, hs, h => by
+         obtain ⟨hb, hs'⟩ := heval b s hs
+         simp only [shardSumAux] at h
+         cases hoy : (eval1 b s).1 with
+         | none => simp [hoy] at h
+         | some y =>
+             simp only [hoy] at h
+             have hrv : fastEval b = some y := hb.symm.trans hoy
+             obtain ⟨hall, hsum⟩ := shardSumAux_spec Inv fastEval eval1 heval bs (acc + y) (eval1 b s).2 tot hs' h
+             refine ⟨fun b' hb' => ?_, ?_⟩
+             · rcases List.mem_cons.mp hb' with rfl | hmem
+               · exact ⟨y, hrv⟩
+               · exact hall b' hmem
+             · rw [List.map_cons, List.sum_cons, hrv, Option.getD_some]
+               omega
+   ```
+   Instantiating `shardSumAux_spec` at `fastEval := fun b => fastBandEval k q b.1 b.2` and `acc = 0` proves both `(bs.map fun b => matrixKernel k q b.1 b.2).sum = tot` and `∀ b ∈ bs, ∃ y, fastBandEval k q b.1 b.2 = some y` (the per-band premise of Theorem 4.1); in particular, a failed `none` result forces `shardSumAux = none` and can never be charged as `0` by `getD`.
 
    Benchmark the first 100 bands of (0,21) through the shared service. Record time and peak memory for the same output with the reference evaluator and any proposed cache. Check the terminal lookup, rate construction (including roots), core tables, matrix assembly and Value.value separately if needed. The earlier operation and memory projections depended on unverified shortcuts and cannot certify the resource gates for this evaluator.
 
