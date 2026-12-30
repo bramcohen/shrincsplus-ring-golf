@@ -2681,6 +2681,7 @@ globs = [
   "HT3LazyPair261Survives130",
   "HT3LazyPair262PrependCross",
   "HT3LazyPair263CallerClean",
+  "HT3LazyPair263Clean",
   "HT3LazyPair263NodeClean",
   "HT3LazyPair263StartClean",
   "HT3LazyPair263Survives131",
