@@ -387,3 +387,5 @@ the word width (equivalently BitVec.eq_of_toNat_eq). At a half
 choose the prescribed child as witness to the old existential metadata.
 The only use of L is membership of this child. Thus the metadata
 transports by inclusion and either fresh completion can enlarge L.
+
+[PhysicalMenuPayload2752](../../src/PhysicalMenuPayload2752.lean) gives fill, link monotonicity and projection to the earlier metadata conditions.
