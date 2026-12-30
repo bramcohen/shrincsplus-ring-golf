@@ -55,11 +55,7 @@ theorem frame_none {q : Query} (h : w0 q ≠ 3) : frame q = none := by
       rw [query_word 1 (by decide) _ (by decide)]
       rfl) h
 
-/-- Evaluate `classifyWords` by its branch tests. -/
-macro "cw" : tactic => `(tactic| (
-  unfold classifyWords
-  dsimp only
-  split_ifs <;> (first | rfl | (exfalso; omega))))
+private abbrev cw := classifyWords
 
 variable {q : Query}
 
@@ -109,12 +105,18 @@ theorem chain_permitted (u : Addr) (one : q.1 = 0) (tag : w0 q % 256 = 0)
   have n2 : ¬ w0 q % 2^33 = 0x80003a00 := by omega
   have off : offerWords (w0 q) (w1 q) = none := by simp [offerWords,tag]
   by_cases lay : w0 q / 4096 % 16 < 4
-  · have c : classifyWords (w0 q) (w1 q) = .wotsChain (w0 q / 4096 % 16) (w1 q)
+  · have c : cw (w0 q) (w1 q) = .wotsChain (w0 q / 4096 % 16) (w1 q)
         (w0 q / 65536 % 4096) (w0 q / 2^28 % 32) (w0 q / 2^33 % 128) := by
-      cw
+      unfold cw classifyWords
+      dsimp only
+      split_ifs <;> (first | rfl | (exfalso; omega))
+    unfold cw at c
     exact row_none one h (by rw [c]; rfl) off (by rw [c]; rfl)
-  · have c : classifyWords (w0 q) (w1 q) = .other := by
-      cw
+  · have c : cw (w0 q) (w1 q) = .other := by
+      unfold cw classifyWords
+      dsimp only
+      split_ifs <;> (first | rfl | (exfalso; omega))
+    unfold cw at c
     exact row_none one h (by rw [c]; rfl) off (by rw [c]; rfl)
 
 /-- Tree packets: tag 0, kind 1, 9 or 2 at a layer below 3 get `treeAddr` of word one. -/
@@ -141,17 +143,26 @@ theorem tree_row (one : q.1 = 0) (tag : w0 q % 256 = 0)
     cases treeAddr (w0 q / 4096 % 16) (w1 q) <;> rfl
   rw [row2752,classify_of one h]
   rcases kind with k | k | k
-  · have c : classifyWords (w0 q) (w1 q) = .htLeafFirst (w0 q / 4096 % 16) (w1 q)
+  · have c : cw (w0 q) (w1 q) = .htLeafFirst (w0 q / 4096 % 16) (w1 q)
         (w0 q / 65536 % 4096) := by
-      cw
+      unfold cw classifyWords
+      dsimp only
+      split_ifs <;> (first | rfl | (exfalso; omega))
+    unfold cw at c
     rw [c]; exact fin _ rfl rfl
-  · have c : classifyWords (w0 q) (w1 q) = .htLeafAgain (w0 q / 4096 % 16) (w1 q)
+  · have c : cw (w0 q) (w1 q) = .htLeafAgain (w0 q / 4096 % 16) (w1 q)
         (w0 q / 65536 % 4096) := by
-      cw
+      unfold cw classifyWords
+      dsimp only
+      split_ifs <;> (first | rfl | (exfalso; omega))
+    unfold cw at c
     rw [c]; exact fin _ rfl rfl
-  · have c : classifyWords (w0 q) (w1 q) = .htMerkle (w0 q / 4096 % 16) (w1 q)
+  · have c : cw (w0 q) (w1 q) = .htMerkle (w0 q / 4096 % 16) (w1 q)
         (w0 q / 65536 % 4096) (w0 q / 2^28 % 32) (w0 q / 2^33 % 128) := by
-      cw
+      unfold cw classifyWords
+      dsimp only
+      split_ifs <;> (first | rfl | (exfalso; omega))
+    unfold cw at c
     rw [c]; exact fin _ rfl rfl
 
 theorem top_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
@@ -284,8 +295,11 @@ theorem root_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
   have h : w0 q ≠ 3 := by omega
   have n1 : w0 q ≠ 0x80003200 := by omega
   have n2 : ¬ w0 q % 2^33 = 0x80003a00 := by omega
-  have c : classifyWords (w0 q) (w1 q) = .bgsOwnerRoot (w0 q / 65536 % 4096) := by
-    cw
+  have c : cw (w0 q) (w1 q) = .bgsOwnerRoot (w0 q / 65536 % 4096) := by
+    unfold cw classifyWords
+    dsimp only
+    split_ifs <;> (first | rfl | (exfalso; omega))
+  unfold cw at c
   apply owner_permitted p one h (by rw [c]; rfl) (by simp [offerWords,tag])
   intro n e
   rw [c] at e
@@ -297,9 +311,12 @@ theorem join_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
   have h : w0 q ≠ 3 := by omega
   have n1 : w0 q ≠ 0x80003200 := by omega
   have n2 : ¬ w0 q % 2^33 = 0x80003a00 := by omega
-  have c : classifyWords (w0 q) (w1 q) =
+  have c : cw (w0 q) (w1 q) =
       .bgsMerkle (w0 q / 2^28 % 32) (w0 q / 65536 % 4096) := by
-    cw
+    unfold cw classifyWords
+    dsimp only
+    split_ifs <;> (first | rfl | (exfalso; omega))
+  unfold cw at c
   apply owner_permitted p one h (by rw [c]; rfl) (by simp [offerWords,tag])
   intro n e
   rw [c] at e
