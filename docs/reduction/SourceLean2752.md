@@ -113,3 +113,35 @@ requiring a search over all paths. The generic proof does not evaluate
 the entire ledger.
 
 [SourceMoments2752](../../src/SourceMoments2752.lean) derives the exact scaled moment ceilings from the shared signed recurrence.
+
+## Exact forward recurrence with the first unit throughout
+
+A rescaled UPPER does not directly bound fastScore, which incurs
+intermediate ceilings. Use the linear functional on natural kernels
+instead. Write U(b) = populationUnit gridUnit i q b, H = U(1)>0,
+a(1)=1 and a(b+1)=a(b) advanceUnit(u,b,q,1). By populationUnit_step,
+induction gives H=a(b)U(b) for 1≤b≤7. In particular all multipliers
+are nonzero. For a natural continuation F let B(1,F)=0 and set
+
+    B(b+1,F) = B(b,ordinaryStep u b q F) + a(b) ingress(grid,i,q,e,t,b,F).
+
+For b=1…6 use startStep_eq. Dividing the second summand by H cancels
+a(b) and gives exactly startStep. Thus B(b,F)/H satisfies ForwardBound
+with equality. For the terminal continuation T put
+
+    Z = a(7) numerator(grid,gridUnit,i,q,e,t,0) + B(7,T).
+
+Indeed divisor at p=0 is U(7) by reduction. The charge plus the final
+table entry is Z/H. Apply Terminal.width_forward and Source2752.widthCost
+to obtain the sufficient natural comparison
+
+    widthTotal t i Z · 10^9 ≤ widthTicks q i · (widthDen · H).
+
+This is the same scale as WalkBill, independent of intermediate
+rounding and needing only the natural functional at one continuation.
+For an upper witness m·2^e split the comparison at that number using
+monotonicity of natural multiplication. This separates the 69 cheap
+budget checks from the expensive Z bounds. The functional uses ingress
+on the already encoded young rows, preserving the original incoming
+digits. It can subsequently be evaluated by a sparse population
+induction without changing this target.
