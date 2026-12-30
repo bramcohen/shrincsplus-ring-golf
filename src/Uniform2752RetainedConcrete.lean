@@ -1,3 +1,5 @@
+import Uniform2752LargeFirstBook29
+import Uniform2752InteriorBandTariffCheck
 import Uniform2752RetainedRankPacking
 import Uniform2752LargeFirstShiftCost
 import Uniform2752RetainedSheet
@@ -6277,42 +6279,52 @@ set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 16000
 
-theorem quoted {z u d : ℕ} {K : Consts} (vz : Wave.valid 29 z)
-    (book : Wave.Cyclic.Book 29 z u d) (hu : 0 < K.weight)
+open Contacts.Sieve.Small.FirstBooks
+open Uniform2752InteriorBandTariffCheck (TK)
+
+theorem wave_valid : Wave.valid 29 Wave.cap29 := Wave.valid29
+
+theorem cyclic_book : Wave.Cyclic.Book 29 Wave.cap29 Q29.u Q29.d :=
+  Wave.Cyclic.witnessed Q29.scans_ok
+
+theorem weight_positive : 0 < TK.weight := by decide +kernel
+
+theorem quoted
     {J : Finset ℕ} (R : FirstCover.Rate) (valid : ∀ j ∈ J, j < 36)
     (complete : ∀ j ∈ J, ∀ s, s < 36 → j < s →
-      Sieve.Later.Words.complete K 29 ((Wave.coverage 29 z u d).getD s 0) = true)
+      Sieve.Later.Words.complete TK 29
+        ((Wave.coverage 29 Wave.cap29 Q29.u Q29.d).getD s 0) = true)
     (physical : ∀ e ∈ MiddleBand.endpoints false (fourth 1 29), ∀ j ∈ J,
       ∀ b, FirstCover.supported 1 j b →
-        (Concrete.spec (price e j b) (firstPlan 29 (R e j b)) K z u d).physicalCap 1 e j b)
+        (Concrete.spec (price e j b) (firstPlan 29 (R e j b)) TK Wave.cap29 Q29.u Q29.d).physicalCap 1 e j b)
     (items : List Compact.Item) (eq : ∀ j ∈ J, budget j = items) :
     FirstCover.Quoted 1 29 J R (Compact.amount 1 29 items) := by
-  refine Concrete.clipped_quote vz book hu R _ price valid complete physical ?_
+  refine Concrete.clipped_quote wave_valid cyclic_book weight_positive R _ price valid complete physical ?_
   intro e he j hj b hb
   have h := budget_bound e he j (valid j hj) b hb
   rw [eq j hj] at h
   exact h
 
-theorem early_quote {z u d : ℕ} {K : Consts} (vz : Wave.valid 29 z)
-    (book : Wave.Cyclic.Book 29 z u d) (hu : 0 < K.weight) (R : FirstCover.Rate)
+theorem early_quote (R : FirstCover.Rate)
     (complete : ∀ j ∈ range 26, ∀ s, s < 36 → j < s →
-      Sieve.Later.Words.complete K 29 ((Wave.coverage 29 z u d).getD s 0) = true)
+      Sieve.Later.Words.complete TK 29
+        ((Wave.coverage 29 Wave.cap29 Q29.u Q29.d).getD s 0) = true)
     (physical : ∀ e ∈ MiddleBand.endpoints false (fourth 1 29), ∀ j ∈ range 26,
       ∀ b, FirstCover.supported 1 j b →
-        (Concrete.spec (price e j b) (firstPlan 29 (R e j b)) K z u d).physicalCap 1 e j b) :
+        (Concrete.spec (price e j b) (firstPlan 29 (R e j b)) TK Wave.cap29 Q29.u Q29.d).physicalCap 1 e j b) :
     FirstCover.Quoted 1 29 (range 26) R (Compact.amount 1 29 Compact.early) :=
-  quoted vz book hu R (fun _ hj => (mem_range.mp hj).trans (by decide)) complete physical _
+  quoted R (fun _ hj => (mem_range.mp hj).trans (by decide)) complete physical _
     fun _ hj => if_pos (mem_range.mp hj)
 
-theorem middle_quote {z u d : ℕ} {K : Consts} (vz : Wave.valid 29 z)
-    (book : Wave.Cyclic.Book 29 z u d) (hu : 0 < K.weight) (R : FirstCover.Rate)
+theorem middle_quote (R : FirstCover.Rate)
     (complete : ∀ j ∈ Ico 26 36, ∀ s, s < 36 → j < s →
-      Sieve.Later.Words.complete K 29 ((Wave.coverage 29 z u d).getD s 0) = true)
+      Sieve.Later.Words.complete TK 29
+        ((Wave.coverage 29 Wave.cap29 Q29.u Q29.d).getD s 0) = true)
     (physical : ∀ e ∈ MiddleBand.endpoints false (fourth 1 29), ∀ j ∈ Ico 26 36,
       ∀ b, FirstCover.supported 1 j b →
-        (Concrete.spec (price e j b) (firstPlan 29 (R e j b)) K z u d).physicalCap 1 e j b) :
+        (Concrete.spec (price e j b) (firstPlan 29 (R e j b)) TK Wave.cap29 Q29.u Q29.d).physicalCap 1 e j b) :
     FirstCover.Quoted 1 29 (Ico 26 36) R (Compact.amount 1 29 Compact.middle) :=
-  quoted vz book hu R (fun _ hj => (mem_Ico.mp hj).2) complete physical _
+  quoted R (fun _ hj => (mem_Ico.mp hj).2) complete physical _
     fun _ hj => if_neg (not_lt.mpr (mem_Ico.mp hj).1)
 
 end

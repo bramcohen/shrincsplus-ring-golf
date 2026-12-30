@@ -172,3 +172,20 @@ tariff bounds and signed budget for each of the 612 supported pairs.
 by the retained count restriction. The physical cap and the word
 coverage premises remain explicit in `Recorded.early_quote` and
 `Recorded.middle_quote`.
+
+## Parameters at load 29
+
+The wave cap is `Wave.cap29`. Use the two encodings `u` and `d`
+from `Sieve.Small.FirstBooks.Q29` in `Uniform2752LargeFirstBook29`.
+They come from the same `book(29)` as the price calculation.
+`Wave.valid29` checks the cap. The table of scans in the book
+satisfies `Wave.Cyclic.good` by `Q29.scans_ok`, so applying
+`Wave.Cyclic.witnessed` proves the required cyclic book condition.
+No extra bound on the derived coverage list is needed for this step.
+
+Use `Uniform2752InteriorBandTariffCheck.TK` for the tariff constants.
+Its six fields are the weight 2^80, the unit 65536, the value 2048,
+the common multiple 6783000, the shape [1, 2, 4, 8, 17, 42, 76, 250]
+and the groups [0, 0, 0, 0, 1, 1, 2, 3]. The weight is positive.
+Substituting these parameters in the quote leaves the choice of
+rate and the word completeness and physical cap conditions.

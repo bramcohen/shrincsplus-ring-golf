@@ -56,7 +56,7 @@ theorem row_product (B : ℕ) (D : Miss) (rs : List (List Run)) (n : ℕ)
     | zero => omega
     | succ n =>
       have lt : rs.length < n := Nat.lt_of_succ_lt_succ hn
-      rw [row,layer,linear,ih _ (by omega),ih n lt]
+      rw [row,Rank.layer,linear,ih _ (by omega),ih n lt]
       simp only [product,List.map_cons,List.prod_cons,factor]
       ring
 
@@ -3644,6 +3644,7 @@ theorem weight_eq (a : Raw) (j : ℕ) (z : Fin 11) (D : Miss) :
 theorem changed_eq (a : Raw) (j : ℕ) (z : Fin 11) (D : Miss) :
     (a.changed j z D : ℚ) / 2^583 = (a.slots j z).freeWeight D := by
   rw [changed,Nat.cast_sum,sum_div,Slots.freeWeight]
+  simp only [show seedSlot = Front.slot from rfl]
   refine sum_congr rfl fun i _ => ?_
   have eq : (a.slots j z).free i = (a.free j (Front.slot z i) : ℚ) / 2^231 :=
     (a.free_eq j _).symm
