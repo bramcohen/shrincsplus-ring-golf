@@ -1531,3 +1531,30 @@ just the accepted digest and the exposed node table.
 ReaderInstalledLow2752 implements the low fields. It uses fromWords
 for the two append identities, then recombines the three quotients
 using the 192-bit bound. Queue verification pending.
+
+## 34. Keep the same paid front and forward descent
+
+Use ForwardCopiedLog for CopiedLog with the descent field replaced by
+ForwardDescentLog. Define
+
+```lean
+def ForwardStored (h : Hash) (p : Place) (entry s u : MachineState) : Prop :=
+  Seeded entry s ∧ ∃ z, RingRows.Twin.ForwardCopiedLog h (height p).value.toNat s z ∧
+    KeptCopy z u
+
+theorem firstSeeksForward (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) :
+    ∃ s a b, Front x d w y u s a b ∧ ForwardStored x.h x.p x.entry s a
+```
+
+Refine the constructions of clearLogged, loggedSearch, paidLogged and
+firstSeeksLogged in separate modules. Use descendForward on the very
+same metadata run. Its projected Descended, stamps and bound allow the
+same rowsTraced and copied proofs, retaining the forward log at the
+left copy. At search entry, ring.extra preserves both seed lanes from
+old, and the scan carries them from entry. Keep their composition as
+Seeded entry s. The first seekHeaders on the left already supplies
+KeptCopy from the left copy. The paid construction instantiates entry
+by LogCap.tailEntry sk m, which is definitionally x.entry. At history
+and the final front constructor retain this same witness alongside the
+traced search. This gives a simultaneous existential, without asserting
+that every witness of Front already stores this additional data.
