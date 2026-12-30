@@ -765,3 +765,17 @@ the cost of constructing the prefix populations.
 [SourceTriple2752](../../src/SourceTriple2752.lean) proves the protected three-cap test iff all individual bounds, including a zero total allowance.
 
 [SourceCertificate2752](../../src/SourceCertificate2752.lean) combines all 95 inequalities in one Boolean test and proves the conditional certificate_sound bridge to DirectNumerators and WalkNumerators. The complete Boolean evaluation remains open.
+
+### Kernel feasibility pilot
+
+At t=2 the exact check numeratorRow reduces by definition to the
+single 3-load direct inequality. There is no Walk component there.
+For the first required Walk input t=5 use checkWidths, including
+all three q=6 widths and no direct component. These are the smallest
+nonempty evaluations of the two respective procedures. Use the same
+Boolean definitions as the full checker. In each case reduce to true
+by decide +kernel with a finite heartbeat budget. Failure by an
+opaque operation calls for an executable equivalent of that operation,
+and resource failure calls for reducing the underlying procedure
+before increasing load. Keep either failure distinct from a failed
+numerical inequality. Neither pilot alone implies a larger load.
