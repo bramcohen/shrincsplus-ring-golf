@@ -1827,3 +1827,5 @@ outside any tested box. Thus replacing any stage preserves the next
 one by congruence even before the numerical guards are checked. In a
 compiled evaluation bind the structure once and reuse it. A synthetic
 workload timing this lookup measures the storage strategy only.
+
+[ShrinkMaskCache2752](../../src/ShrinkMaskCache2752.lean) implements the array and proves staged_eq. A standalone Lean interpreter benchmark generated a column by folding 18 digits left, with digit i equal to (x+13y+37z+1+i)^15 modulo 2^208. It summed all 18 digit reads at each of 729 positions, printing the checksum before sampling each clock. Direct times were 266, 267 and 272 ms versus 31, 32 and 30 ms including materialization. All six sums were 944766577592116816258346067875222612002881. The observed process peak was 438,632,448 bytes. This measures synthetic repeated lookup only. The standalone read_materialize reported [propext, Classical.choice, Quot.sound]. Both integrated reports are pending.
