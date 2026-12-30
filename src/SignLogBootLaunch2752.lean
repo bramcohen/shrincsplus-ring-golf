@@ -78,7 +78,7 @@ open SignerLog (image sub)
 open SignerLog.Scan.CapBootRange (either)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open SignerLog.HT3Walk (WalkReturn loadedReturn)
-open SignerLog.HT3Clear (Within withinPrefix bounded_signer_span)
+open SignerLog.HT3Clear (Within withinPrefix bounded_signer_caller BootCaller)
 open Signer.Scan (Chosen chosenPair)
 open Signer.Scan.HT3.Opening (Roots)
 set_option autoImplicit false
@@ -87,7 +87,7 @@ set_option maxHeartbeats 2400000
 
 structure FirstSeek (sk : SecretKey) (m : Message) (h : Hash) (r : MachineState) : Prop where
   loaded : HT3.Launch.Loaded .sign h (sk.extractLsb' 128 128) 0x1010 0x18d0 r
-  span : BootSpan (tailEntry sk m) r
+  caller : BootCaller (tailEntry sk m) r
   run : ∃ i j, Within h (treeState (tailEntry sk m)) i ∧
     LeafMark.Runs .sign h (treeState (tailEntry sk m)) r i j 380724 ∧
     i ≤ 31226465 ∧ j ≤ 89047877
@@ -99,7 +99,7 @@ theorem firstSeek (sk : SecretKey) (m : Message) (h : Hash) : ∃ r, FirstSeek s
       .sign (sk,m) SignerLog.size_lt_limit).inputs
   have key : readBuffer (treeState (tailEntry sk m)) 0 32 = sk := (Prod.mk.inj inputs).1
   obtain ⟨r,i,j,stay,run,steps,cycles,a,mem⟩ :=
-    bounded_signer_span (s := treeState (tailEntry sk m)) rfl rfl key h
+    bounded_signer_caller (s := treeState (tailEntry sk m)) rfl rfl key h
   exact ⟨r,a,mem,i,j,stay,run,steps,cycles⟩
 
 theorem topReturn (sk : SecretKey) (m : Message) (h : Hash) :
