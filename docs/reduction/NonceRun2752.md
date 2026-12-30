@@ -309,3 +309,113 @@ The real result identifies v with the kept signature, whose place
 therefore differs from p. This argument also excludes empty replies
 and applies to repeated messages. It is independent of the gate layout
 and precedes the proof of QuarterGate.hidden.
+
+## Choosing the source and the stop
+
+Write Z for the grid, table z for destination at index z, and base z
+for the first component of the index equivalence. At z and a marked p,
+choose y with issue p y and projection p y = projection p z. The latter
+equality unfolds to retain at base y and base z with deepAtPlace p.
+It supplies Fibre directly, including its two tables. Equality of the
+first projections gives base y = base z. Thus if the key and raw tree
+factor through base, both are shared. The zeros on this fibre are
+compute applied to the deep coordinates of table y by compute_deep.
+
+Let issue p y mean that the trial at y is clear and has First j p
+for some j. Use the following two physical sign implications, stated
+only on this prefix.
+
+* At j the signature in AtPlace pays its place in signPayments.
+* For i < j and a real sign at i, any internal query in the deleted
+  cells of p implies membership of p in that sign's signPayments.
+
+The first implication and agreement at j exhibit a real sign paying p.
+Choose the least time of a real sign paying p by Nat.find. It is at
+most j, so inherits agreement and is strictly within the trial length.
+Use the witnessing message and membership at that time. At every
+earlier sign, the second implication would contradict minimality.
+These are all fields of VisitWitness. Keep the inequality to j and
+First as accompanying evidence for noPriorIssue and priorActive.
+Equal trial lengths transport the room inequality to the new trial.
+This construction allows multiple source copies, repeated payments
+and multiple rejected visits within a sign.
+
+## Installed place comparison
+
+For mark t, word a and place p, prove
+
+    Digest.pick t a = some p →
+      (Draw2754P.read point2752 a.toFin).1 = p.
+
+The point is essential. At a point with T = 0, every read has
+the default place, even if the word encodes a different place under
+the installed layout and t is the constant matching token. Such a
+word exists by applying the inverse of Digest.layout at that packet.
+
+On the installed point both acceptance tests have the same limbs
+and cutoff 5713 · 75723. The initial two 512-way indices coincide
+by projection from lo. For the remaining coordinates let (x,y,k)
+be the joined triple of sizes 4992, 2160 and 5713 after removing the
+token. Digest.layout recombines (k mod 29, y) then x by two inverse
+takeLow operations. This produces the rectangle index
+
+    x + 4992 · (y + 2160 · (k mod 29))
+      = (k mod 29) · 10782720 + y · 4992 + x.
+
+The right hand side is exactly MapP.flatten. Both apply Alias29.point
+at this index. Equality of both rectangle coordinates follows by
+congruence and Fin.ext. Remove the two failed branches of pick using
+the given some equality. Thus the place used by Trial at a selected
+message word is fixed without assuming agreement of layout functions.
+
+## Removing the seed and place side conditions
+
+Let a be the visit at p with equal reader points. For every message
+and signature the salt query has first word 3. Every deleted cell has
+a first word different from 3 by Atom.fields.unframed. Thus a.hashEq
+identifies both salt answers and both Trial.place projections. The
+first inactive place is unkept on the old trial. Any kept earlier reply
+therefore has place r distinct from p. It suffices to give the old and
+new kept tests at r by the same isolated evaluation away from p.
+Observation.unchanged at index zero then gives KeepEarlier. The same
+argument works for a conjunction of tests on the four addresses of r.
+
+At an agreeing index u before a.stop, use transferred, the old prefix
+agreement and the new agreement. Both Run projections to the public
+node and event list are equal. If seedAt holds on the new run, transport
+the ask with its continuation and history to the old run, supplying
+the old release state. The cache miss is unchanged and Gen holds by
+the shared seed. Then gen_list contradicts the old Clear. Hence the
+only observation still needed for PriorData.observe is for an actual
+new E u away from the middle marker. In the old direction identification
+of the observed test with an old E u suffices. No classification of
+new seed events by an oracle computation is required.
+
+## Active writer interface
+
+The retained machine proof uses the actual initial ScanB and a bank
+invariant. Quantifying over arbitrary Ready witnesses in Prepared
+loses both data. Use the pointwise consequence of the writer at
+the actual earlier sign instead. Its type for each mark q is
+
+    ∀ u < (h q).stop, w.Agree u → w.Active u →
+      IsSign w.p w.tree w.x u → w.Agree (u+1).
+
+Supply activity from priorActive before invoking the writer. A
+banked proof need only apply replyB to the real successful signature,
+then sign_step and trialNext. The original trialWriter still gives
+the same conclusion whenever the stronger Prepared proof is available.
+All other fields of ServiceInputs and both counting steps are unchanged.
+
+## One projection for both population inequalities
+
+Take base z = (idx z).1 and table z = destination a F ψ sd cover r idx z.
+Then keptProjection is definitionally the projection in physicalIssue.
+Let I o i j be (trial (o,i,j)).I. The implication from I to existence
+of a clearIssue is just the definition of Trial.I. Use physicalIssue
+with this implication and the active-tuple, exceptional-set and good-map
+estimates. Rewrite both cardinals of Half to 2^128. Apply runCharge with
+the same base, table and clearIssue. The very same function Kc, namely
+places of this projection with marked clearIssue, witnesses both hI and
+hK in ReaderPopulationGates2752. This step supplies no independent
+bounds on rare, goodMap or the middle count.
