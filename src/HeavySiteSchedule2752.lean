@@ -43,7 +43,7 @@ def Chronology (A : Finset X) (lists : PairKey) (J : Finset ↥T) :=
     (pos : Positions l N f lists.1 lists.2 process.n)
     (tested : (Fin process.n → Fin q) → Fin q → Bool),
     Decodes k W.layout.first.val l N f B h T J names pos ∧
-    Covers k W.layout.first.val l N x f B h T S y t process J names near tested
+    Nonempty (Covers k W.layout.first.val l N x f B h T S y t process J names near tested)
 
 theorem schedule (own : W.Owned)
     (sink : ∀ x ∈ R, (W.layout.atSite x).role.root = none)
@@ -60,7 +60,7 @@ theorem schedule (own : W.Owned)
   obtain ⟨A,sites,dis⟩ := W.collection W.layout.first free _ own R sink cs ok
   obtain ⟨lists,mem,occ,same⟩ := W.recover free _ univ
     (fun i : ↥T => i.val.1.val.2.2) (fun i => W.seen k (unpack q (t i)).1) cs ok
-  obtain ⟨Y,process,names,pos,tested,read,cover⟩ :=
+  obtain ⟨Y,process,names,pos,tested,read,⟨cover⟩⟩ :=
     build A lists sites dis mem occ same live
   exact .build sites dis process names pos read tested cover
 end Book
