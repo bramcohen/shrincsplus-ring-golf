@@ -2525,6 +2525,7 @@ globs = [
   "HT3LazyComparedBuiltDrained",
   "HT3LazyComparedBuiltLive",
   "HT3LazyComparedDrained",
+  "HT3LazyComparedHitInsert",
   "HT3LazyComparedHitPair",
   "HT3LazyComparedHitParent",
   "HT3LazyComparedHitReady",
