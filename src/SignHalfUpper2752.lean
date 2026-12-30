@@ -1,3 +1,4 @@
+import LegacyImages2752
 import Images2752
 import Alias29DpMath
 import Alias29TreePoly
