@@ -559,3 +559,10 @@ actual node we obtain
 by priorOfRows, and the same suppliers at the active clear nodes
 give SignSplitKG by splitOfRows. Both applications use reflexivity
 for the ticket panel.
+
+ReaderInstalledEvidence2752 supplies Match.prior and Match.split,
+obtaining the boot from topAgreement without an extra tree witness.
+
+ReaderInstalledExpanded2752 supplies SignedRow.trace for runGate
+and SignedRow.signingMatch for the two banked consumers at the
+same member of the expanded source.
