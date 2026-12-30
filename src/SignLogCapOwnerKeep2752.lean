@@ -24,7 +24,7 @@ theorem stable (a : SearchStart d s t) (side : SideFrame s t) (hx : StableWord x
     unfold RingRows.InputStorage RingRows.PathStorage RingRows.Storage
     omega
   · apply side
-    rcases seed with rfl|rfl <;> decide
+    rcases seed with rfl|rfl <;> unfold SideWord <;> decide
   · have := pack.bounds
     by_cases low : x.toNat < 5040
     · exact a.ready.fields x (by omega) (by omega)
