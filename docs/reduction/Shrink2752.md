@@ -2265,3 +2265,32 @@ Use function equality in both pilots to cover the default branches.
 The two pilots occupy 9,098 bytes including the 556-byte shared producer, saving 72,584 bytes. The independent integer implementation starts from each terminal word and uses its own reconstructed successors. Twelve theorem reports pending for the two sameWord, eight pass checks and two verified statements.
 
 All orders 28 down to 1 regenerated twice from their 28 terminal words. All 588 reconstructed words matched, the source hashes matched the inventory and output trees were identical. Manifest SHA256 `9fe483e64967844692c3ec32159723235a1fdbaba57dfcf6b12954875b401b45`. Redirect numbered SmallQ imports to SmallV. Net saving 532,732 of 629,323 bytes after 556 shared bytes. Additional 130 reports pending.
+
+## Fixed width words with a two-bit tag
+
+Use the same data-only decoder for the outside tables and small
+base. Take width w=174 for pathRadix, 49 for price slots and
+192 for small base. Every input is a nonnegative integer. Split
+into consecutive w-bit fields, starting with the least significant.
+Tag 0 means zero, 1 means 2^48 and 2 repeats the previous field
+(initially zero). Use tag 3 for a literal. In width 49 store
+49 bits. At larger widths store its bit length in a byte followed
+by exactly that many bits. All actual widths fit the byte.
+Use the original literal if the expression would be longer.
+
+For zero fields remaining the original residual word is zero.
+For the induction step, the low two bits recover the case.
+In the literal case, removing the tag and any length byte exposes
+exactly the original field as the low b bits. A shift recovers
+the suffix. In every case pass the recovered field as previous
+to the induction hypothesis. The result is the low field plus
+the tail shifted by w, equal to the original by division with
+remainder. Reuse a named numeral for repeated long expressions.
+The representation applies equally to fields with no semantic
+interpretation. In particular the same 49-bit split is safe for
+a row used at some other width, since the entire integer agrees.
+
+Pilot InteriorPacked and OverlapUnits. In separate namespaces compare
+the whole packedLookup and row functions by reduction and retain
+the kernel proofs on all public conclusions. For SmallBase the
+same argument preserves data, hence low at all indices.
