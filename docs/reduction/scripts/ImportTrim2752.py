@@ -1,4 +1,4 @@
-"""Suggest owner-based import cuts from build-queue artifacts. No Lean or source access."""
+"""Suggest import cuts from queue artifacts or Git sources, without running Lean."""
 import argparse
 from collections import Counter
 import csv
@@ -400,6 +400,16 @@ def fixture():
     x = xrow()
     assert x['safe_objects']==['A'] and x['delete']==['A']
     assert x['delete_affected']==4 and x['safe_once']==12
+    graph = {'A':rec(3,'',''),'B':rec(7,'',''),'L':rec(11,'A B','B'),
+             'R':rec(13,'A B','B'),'D':rec(17,'L R','L R A')}
+    for arm in ['L','R']:
+        assert audit_batch(graph,{arm:('B',)})==[('A',1,3,3)]
+    try:
+        audit_batch(graph,{'L':('B',),'R':('B',)})
+    except ValueError as exc:
+        assert str(exc)=='D loses A'
+    else:
+        raise AssertionError('lost both paths to A')
     print('729 ordered graphs: closure, reachability and frontier checks passed')
 
 
@@ -594,6 +604,79 @@ def combine(dirs, dest):
     print(len(rows),'candidates from',len(best),'positive scores')
 
 
+def changed_headers(rev, tip, records):
+    """Accept only ordinary import-line changes on the selected route."""
+    import subprocess
+
+    def git(*args):
+        return subprocess.check_output(['git',*args]).decode()
+
+    end = git('rev-parse','--verify','--end-of-options',tip+'^{commit}').strip()
+    result = {}
+    for path in git('diff','--name-only','-z',rev,end).split('\0'):
+        if not path:
+            continue
+        m = path[4:-5].replace('/','.')
+        if not path.startswith('src/') or not path.endswith('.lean') or m not in records:
+            raise ValueError('outside route: '+path)
+        before,after = (git('show',r+':'+path) for r in (rev,end))
+        line = re.compile(r'^import [\w.]+[ \t]*\n',re.M)
+        if line.sub('',before)!=line.sub('',after):
+            raise ValueError('non-import change: '+path)
+        header,_,_,special,_ = scan_text(after)
+        for text,parsed in [(before,records[m].imports),(after,header)]:
+            if tuple(x.split()[1] for x in line.findall(text))!=tuple(parsed):
+                raise ValueError('expected one ordinary import per line: '+path)
+        if special or header==records[m].imports:
+            raise ValueError('invalid header change: '+path)
+        result[m] = header
+    return result
+
+
+def audit_batch(records, changes, dest=None):
+    """Check the complete batch against original observations and count avoided loads."""
+    if set(changes)-records.keys():
+        raise ValueError('change outside inventory')
+    graph = {m:records[m].imports for m in sorted(records)}
+    order = list(TopologicalSorter(graph).static_order())
+    bits = {m:1<<i for i,m in enumerate(order)}
+    external = join(bits[m] for m in order if m not in records)
+    old,new = {},{}
+    losses = Counter()
+    for m in order:
+        scope = join(old[u] for u in graph.get(m,()))
+        old[m] = scope | bits[m]
+        imports = changes.get(m,graph.get(m,()))
+        if any(not (bits.get(u,0) & scope) for u in imports):
+            raise ValueError('not a strict ancestor: '+m)
+        retained = join(new[u] for u in imports)
+        new[m] = retained | bits[m]
+        if m not in records:
+            continue
+        r = records[m]
+        locked = r.special or r.problem or r.aggregator or not r.uses
+        need = (scope & external) | join(bits[u] for u in (r.imports if locked else r.uses))
+        missing = need & ~retained
+        if missing:
+            raise ValueError(m+' loses '+order[next(indices(missing))])
+        losses[scope ^ retained] += 1
+    loads = Counter()
+    for mask,n in losses.items():
+        for i in indices(mask):
+            loads[order[i]] += n
+    prices = sorted(((m,n,records[m].size,n*records[m].size) for m,n in loads.items()),
+                    key=lambda row:(-row[3],row[0]))
+    if dest:
+        dest.mkdir()
+        with (dest/'prices.tsv').open('x') as out:
+            writer = csv.writer(out,delimiter='\t',lineterminator='\n')
+            writer.writerow(['module','loads_avoided','source_bytes','aggregate_bytes'])
+            writer.writerows(prices)
+        print(len(changes),'edits',len(records)-losses[0],'changed closures',
+              len(prices),'objects',sum(row[3] for row in prices),'aggregate bytes')
+    return prices
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--manifest',type=Path)
@@ -606,8 +689,11 @@ def main():
     p.add_argument('--combine',nargs='+',type=Path)
     p.add_argument('--review',type=int,default=0)
     p.add_argument('--revision')
+    p.add_argument('--audit',help='check an import-only tip against --revision')
     p.add_argument('--signer-since')
     args = p.parse_args()
+    if args.audit and (not args.revision or args.combine):
+        p.error('--audit requires static --revision mode')
     if args.combine:
         if not args.out:
             p.error('specify --out')
@@ -617,6 +703,8 @@ def main():
             p.error('static mode requires --out and no queue paths')
         records,defs,refs,effects,notes,selected,rev = source_graph(args.revision,args.root,args.signer_since)
         runs,annotations = lexical(records,defs,refs,effects,notes)
+        if args.audit:
+            return audit_batch(records,changed_headers(rev,args.audit,records),args.out)
         rows = analyze(records,selected,args.pin,runs,args.review)
         for r in rows:
             r.update(annotations[r['module']])

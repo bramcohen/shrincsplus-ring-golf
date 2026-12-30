@@ -346,3 +346,37 @@ alone flags 76 isolated suggestions for downstream losses. Restoring
 owners leaves 56 headers unchanged, two with zero estimated local
 saving, and 42 with positive estimated local saving. The owner test
 is a lexical screen. It cannot certify that Lean will elaborate.
+
+### Replaying the 38-file batch
+
+Of the 42 positive suggestions, combined reachability rejected
+TrioBridgeSwap, PrefixMain and Alias29PinFlexExpand in shortlist
+order. For example changing TrioBridgeSwap after TrioWindowMoment
+would leave TrioBridgeRate without TrioWindowMoment. A separate
+namespace review found that HighStream opens CountCert and could
+lose the entire namespace. Leave HighStream unchanged. Use the
+two-import deletion-only header for Uniform2752FinalPCoreQuotaV2
+to avoid listing 273 owners directly. Recheck all consumers after
+these choices. The original branch contains only import changes.
+
+```sh
+python3 -I -B docs/reduction/scripts/ImportTrim2752.py \
+  --revision cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f \
+  --signer-since 9e49e37411e82af919109d37cd6b01186480f8ca \
+  --root SignLogCapSubmission2752 --root SignLogCompleteRows2752 \
+  --root SecurityClose2752 --root SecurityBands2752 \
+  --audit 01cc57c08ddf6bc1249f9d3d9335d12fc0a8e28c --out audit
+```
+
+The audit rejects changes outside the route, changes other than
+simple import lines, new imports outside the old strict closure,
+and losses of observed owners or external roots. It does not check
+namespace resolution, elaboration, or proofs. The replay fixture
+includes the two-arm conflict from the common plan argument.
+
+The working inventory gave 618 distinct objects and 154,840,448
+aggregate bytes for the committed headers. The latter counts the
+source size of an object once per consumer losing it. To reprice
+the plan, replace source_bytes by the measured original object
+size for the same revision, multiply by loads_avoided and sum.
+This omits changes in the size of the edited modules themselves.
