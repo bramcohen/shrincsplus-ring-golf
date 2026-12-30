@@ -73,18 +73,20 @@ theorem certificate_iff :
     · intro t ht
       have row := h t (by simp)
       unfold numeratorRow at row
-      have ok := (Bool.and_eq_true.mp row).1
+      rw [Bool.and_eq_true] at row
+      have ok := row.1
       rw [if_pos ht] at ok
       exact of_decide_eq_true ok
     · intro t ht
       have row := h t (by simp)
       unfold numeratorRow at row
-      have ok := (Bool.and_eq_true.mp row).2
+      rw [Bool.and_eq_true] at row
+      have ok := row.2
       rw [if_pos ht] at ok
       exact (checkWidths_iff t).mp ok
   · rintro ⟨direct,walk⟩ t _
     unfold numeratorRow
-    apply Bool.and_eq_true.mpr
+    rw [Bool.and_eq_true]
     constructor
     · split
       next ht => exact decide_eq_true (direct t ht)
