@@ -478,3 +478,26 @@ is seed. When the observed seed word is S at this location, the
 reader gives L(U(p,45,i,35)). Degree 34 is unary and the special
 radix 135 formula applies there. Finish by ordinary closing at 34.
 In particular the right high limb stays small all the way down.
+
+### Seed port at the actual offer
+
+Let a be the ordinary metadata output at the front of the
+retained search. At offsets 16 and 24 use, in reverse temporal
+order, SeedPort.frame, Ordinary.outside, Front.ring.extra,
+Paid.scan.carry.seed and StartupGuard.initial_inputs at key
+indices 2 and 3. These give precisely limbs 128 and 192 of sk.
+Together with zero they are L of floor(sk/2^128). Params and
+the same frame give word 4112 zero and word 4096 the retained
+tag. Retained.rowHeader gives its numeric value.
+
+The seed block at instructions 94 through 113 loads those two
+words, clears the third limb and adds 0x2300 to x4. The input
+words are header, this new tag, three zeros, then lo shifted left
+63, lo shifted right one OR mid shifted left 63, and mid shifted
+right one. Thus this is Unary.query for the key triple at degree
+35. Its address is deepQuery (seedCell sk l) by unaryAt. After
+the call, instructions 114 through 118 read the two low reply
+limbs and clear the third. Therefore seedClose applies with
+S = sampled sk h. The AllRows proof now yields both copied
+operands of every realized quarter, for the hash of that witness.
+This conclusion does not assume equality with a different hash.
