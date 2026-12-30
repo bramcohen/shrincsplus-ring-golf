@@ -1,4 +1,7 @@
 import SignLogA5ChildEntry2752
+
+/-! See SignLogA5PendingChild2752.md. -/
+namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
