@@ -2206,3 +2206,5 @@ compares each new packet with its old one for every tag, since
 trio returns the third field for all tags beyond 1. Keep each
 public packetXYZ_ok statement. No assumption about tags beyond
 2 in get is needed. Pilot shelves 50 and 40.
+
+Shelves 50 and 40 cost 3,186 bytes plus 549 shared vs 77,984 bytes before. All 14 public theorems retain their original statements. The two separate audits include 14 function comparisons by cases. All 28 reports pending.
