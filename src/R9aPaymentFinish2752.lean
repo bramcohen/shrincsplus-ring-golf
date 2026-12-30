@@ -16,7 +16,8 @@ set_option maxHeartbeats 2000000
 /-- The chosen callback retains the ring entry, protected operands and both bank bounds. -/
 def AtSelection (x : Paid) (v t : MachineState) : Prop :=
   ∃ d w y u z a b, Launch x d w ∧ Front x d w y u z a b ∧
-    Signer.Scan.Attached.Route.OwnerInputs a v ∧ highFrame a v ∧ ChosenOffer x v t
+    nextReady x d w .ht0 y u ∧
+    ∃ right h c, Held a b v right ∧ Roots h c v right ∧ OfferReads x v ∧ ChosenOffer x v t
 
 def receiptBudget (h : Hash) (p : Place) (P : MachineState → MachineState → Prop) (s t : MachineState) (L R : ℕ) : Prop :=
   ∃ u w i j, good h ownerStop (.leaf p) s u i ∧ good h ownerStop (.leaf p) t w j ∧

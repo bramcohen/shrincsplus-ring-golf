@@ -98,9 +98,9 @@ theorem ReceiptProgress.run (p : ReceiptProgress x h a b) (B : ℕ) :
 
 
 theorem initialReceipts (f : Front x d w target y z a b)
-    (p : ReceiptProgress x (height x.p) a b) :
+    (rows : OrdinaryRows x a) (p : ReceiptProgress x (height x.p) a b) :
     receiptBudget x.h x.p (AtSelection x) a b 666311421 (CYCLE_LIMIT - 33688580) := by
-  have path := p.run _ f.held (.seek (startSeek f))
+  have path := p.run _ f.held (.seek (startSeek f rows))
   have limit := Reserve.initialRank f.pair.first f.vacant.1 (beginAt a)
   unfold Receipts at path
   rw [f.fresh.1.amount.1,f.fresh.1.amount.2.2,f.fresh.2.amount.2.2] at path

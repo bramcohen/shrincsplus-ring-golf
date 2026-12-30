@@ -251,3 +251,23 @@ Use the indicator of the installed kept predicate on these places
 and rewrite by this equality to prove the kept implication. The
 successful picked visit for each kept place is still a separate
 installation input. No enumeration of the 256-bit domain is needed.
+
+## Keeping the selected input and readiness together
+
+Use the retained traversal in SignLogA5Induction2752.lean and
+SignLogRetainedHead2752.lean on bramcohen/astra-w17-retained-join.
+Carry the readiness of the last lower handoff alongside Launch
+through the receipt induction. The success witness quantifies the
+paired search states once. Its Held, Roots, OfferReads and completed
+callback all refer to the same input and its hit bit is one. Thus
+Front.keptHead applies at this very input, without comparing two
+existentially chosen searches. The record adds no machine steps.
+The prefix before the callback and the callback prefix still compose
+to the original length. On a miss keep the stronger 49-step cut
+so the resumed scan has the zero caller required by Back.
+
+For each lower handoff keep the archive and selected upper callback
+from AlignedAt. Carry BankFrom through the protected high interval.
+The two extensions refer to the original paid state and so can
+be passed directly to the next readiness proof. Their projections
+give the previous size bounds.

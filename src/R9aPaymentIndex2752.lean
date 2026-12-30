@@ -28,7 +28,8 @@ variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {l r : MachineState} {x : Pai
   {xs ys : List Word} {q : Word}
 
 theorem receiptBucketContext {a b e w y z : MachineState} {target B : ℕ}
-    (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
+    (f : Front x e w target y z a b) (launch : Launch x e w)
+    (ready : nextReady x e w .ht0 target y) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
     (st : BucketState h c l r ys q) (live : Evidence A c L l r ys)
     (ctx : Context h x.p l r)
@@ -37,7 +38,7 @@ theorem receiptBucketContext {a b e w y z : MachineState} {target B : ℕ}
       Moved h c u v i j → Held a b i j → Sound A c L i j → Context h x.p i j →
       receiptBudget x.h x.p (AtSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
     receiptBudget x.h x.p (AtSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
-  apply receiptBucketReads f launch init eq room held st live
+  apply receiptBucketReads f launch ready init eq room held st live
   intro s t u v i j path now scan moved keep sound
   exact empty path now scan moved keep sound ((ctx.reach path).empty now scan moved)
 
@@ -71,7 +72,8 @@ variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {l r : MachineState} {x : Pai
   {xs ys : List Word} {q : Word}
 
 theorem receiptBucketDirectory {a b e w y z : MachineState} {target B : ℕ}
-    (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
+    (f : Front x e w target y z a b) (launch : Launch x e w)
+    (ready : nextReady x e w .ht0 target y) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
     (st : BucketState h c l r ys q) (live : Evidence A c L l r ys)
     (ctx : Context h x.p l r) (dir : Directory A c l r)
@@ -80,7 +82,7 @@ theorem receiptBucketDirectory {a b e w y z : MachineState} {target B : ℕ}
       Moved h c u v i j → Held a b i j → Sound A c L i j → Context h x.p i j → Directory A c i j →
       receiptBudget x.h x.p (AtSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
     receiptBudget x.h x.p (AtSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
-  apply receiptBucketContext f launch init eq room held st live ctx
+  apply receiptBucketContext f launch ready init eq room held st live ctx
   intro s t u v i j path now scan moved keep sound next
   exact empty path now scan moved keep sound next
     ((dir.reach live path).empty (live.reach path).book.left now scan moved)
@@ -115,19 +117,21 @@ variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {l r : MachineState} {x : Pai
   {xs ys : List Word} {q : Word}
 
 theorem receiptBucketExit {a b e w y z : MachineState} {target B : ℕ}
-    (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
+    (f : Front x e w target y z a b) (launch : Launch x e w)
+    (ready : nextReady x e w .ht0 target y) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
     (st : BucketState h c l r ys q) (live : Evidence A c L l r ys)
-    (ctx : Context h x.p l r) (dir : Directory A c l r)
+    (origins : Origins x h A c L l) (ctx : Context h x.p l r) (dir : Directory A c l r)
     (rest : Resting h A c l r 1) (carry : RootCarry h l r n)
     (small : n+1 < 2^21) (draw : Drawn c 1 n)
     (empty : ∀ {i j}, Held a b i j → Sound A c L i j → Context h x.p i j →
-      Directory A c i j → RootExit x h A c i j → Update l i 1 0 →
+      Directory A c i j → Origins x h A c L i → RootExit x h A c i j → Update l i 1 0 →
       receiptBudget x.h x.p (AtSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
     receiptBudget x.h x.p (AtSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
-  apply receiptBucketDirectory f launch init eq room held st live ctx dir
+  apply receiptBucketDirectory f launch ready init eq room held st live ctx dir
   intro s t u v i j path now scan moved keep sound next tables
   exact empty keep sound next tables
+    ((origins.reach live path).advance (live.reach path).book.left now scan moved)
     ((carry.reach path).exit eq small draw now scan moved (rest.reach path)) (rootEnd path now scan moved)
 
 #print axioms receiptBucketExit
@@ -168,12 +172,15 @@ theorem Context.indexedReceipt {B : ℕ} (ctx : Context h x.p s t) (eq : h = hei
     (room : endAt s j < limitAt s j) (same : t.getReg .x26 = s.getReg .x26)
     (one : Control x s) (two : Control x t) (keep : Held e g s t) (enough : 4 ≤ B)
     (next : ∀ {u v}, Held e g u v → Control x u → Control x v →
-      Stores.OwnerOffer.count u = Stores.OwnerOffer.count s → IndexedPair h A c L x.p s t u v j n (k+r+1) →
+      Stores.OwnerOffer.count u = Stores.OwnerOffer.count s →
+      (∃ stage q val, Pending h A c j s stage (x.h (request s)) ∧
+        Terminal h A c stage j q ∧ Linked h stage u j q val) →
+      IndexedPair h A c L x.p s t u v j n (k+r+1) →
       receiptBudget x.h x.p (AtSelection x) u v (B+credit u) (B+credit v)) :
     receiptBudget x.h x.p (AtSelection x) s t (B+2613+credit s) (B+2613+credit t) := by
   obtain ⟨i,o,enter,st⟩ := ctx.childPair ok x.h l m child draw room same
   have tables := dir.pending ctx.desc st l.space m.space
-  obtain ⟨items,ends,table,live⟩ := tables j child
+  obtain ⟨items,ends,table,live,keys⟩ := tables j child
   have head := headUpdate heads st.left.unchanged
   obtain ⟨u,v,walk,lu,rv,out,yes,no⟩ := headWrite x.h x.p head st.sound.book.frames child
     st.first st.second st.low st.high (st.context.desc.head child) st.left.roomAfter table
@@ -182,10 +189,11 @@ theorem Context.indexedReceipt {B : ℕ} (ctx : Context h x.p s t) (eq : h = hei
     by rw [show B+2613 = B+3+2568+42 by omega]; exact enter.prependReceipt (walk.prependReceipt tail)
   by_cases accept : Accept i (items (childTag (x.h (request s)))) 256
   · obtain ⟨pc,changed⟩ := yes accept
-    obtain ⟨save,pair⟩ := st.accepted x.h l m draw head tables table live lu rv out accept pc changed
+    obtain ⟨save,⟨q',val,term,link⟩,pair⟩ := st.accepted x.h l m draw head tables table live keys lu rv out accept pc changed
     exact save.prependReceipt (next (save.held (walk.held (enter.held keep)))
       (pair.left.control one) (pair.right.control two)
-      (save.left.quiet.number.trans (walk.left.quiet.number.trans enter.left.quiet.number)) pair)
+      (save.left.quiet.number.trans (walk.left.quiet.number.trans enter.left.quiet.number))
+      ⟨_,q',val,st.left,term,link⟩ pair)
   · have size : 3 < h.count := by cases h <;> decide
     have pc := (no accept).1
     exact heapZero x.h x.p (st.left.miss eq one (l.active (by omega)) lu out.left pc)
@@ -225,24 +233,28 @@ variable {x : Paid} {b d : MachineState} {m : ℕ}
 
 theorem IndexedPair.bucketReceipt {a b' e w y z : MachineState} {target B : ℕ}
     (pair : IndexedPair h A c L x.p b d s t j m k)
-    (f : Front x e w target y z a b') (launch : Launch x e w) (init : nextBank .ht0 x.v)
+    (f : Front x e w target y z a b') (launch : Launch x e w)
+    (ready : nextReady x e w .ht0 target y) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b' s t)
     (src : j = source 1 n) (sup : Supplied h (bump c j 1) s t 1 n)
     (rest : Resting h A (bump c j 1) s t 1)
+    (origins : Origins x h A (bump c j 1) L s)
     (left : Control x s) (right : Control x t) (more : Stores.OwnerOffer.count s ≠ 0)
     (empty : ∀ {i o}, Held a b' i o → Sound A (bump c j 1) L i o → Context h x.p i o →
-      Directory A (bump c j 1) i o → RootExit x h A (bump c j 1) i o → Update s i 1 0 →
+      Directory A (bump c j 1) i o → Origins x h A (bump c j 1) L i →
+      RootExit x h A (bump c j 1) i o → Update s i 1 0 →
       receiptBudget x.h x.p (AtSelection x) i o (B+40*slots i+credit i) (B+40*slots i+credit o)) :
     receiptBudget x.h x.p (AtSelection x) s t (B+33+40*slots s+credit s) (B+33+40*slots s+credit t) := by
   have l := pair.left.root src sup.draw sup.step sup.zero left
   have r := pair.right.root src sup.draw sup.other sup.zero' right
-  obtain ⟨u,v,walk,enter,cut⟩ := rootPair eq sup.draw l r pair.sound pair.context pair.heads
+  obtain ⟨u,v,walk,enter,off,cut⟩ := rootPair eq sup.draw l r pair.sound pair.context pair.heads
     pair.directory rest pair.twins more
   obtain ⟨xs,q,st,live⟩ := cut.start
-  have path := receiptBucketExit f launch init eq room (walk.held held) st live cut.context cut.dir cut.rest
+  have path := receiptBucketExit f launch ready init eq room (walk.held held) st live
+    (origins.same pair.sound.book.left (unchangedOff off) (copyOff off)) cut.context cut.dir cut.rest
     cut.carry l.ready.row.small sup.draw (by
-      intro i o keep ok ctx dir exit leave
-      exact empty keep ok ctx dir exit (rootTrans enter leave))
+      intro i o keep ok ctx dir born exit leave
+      exact empty keep ok ctx dir born exit (rootTrans enter leave))
   have same : slots u = slots s := congrArg BitVec.toNat walk.left.quiet.number
   exact (walk.prependReceipt path).weaken (by omega) (by omega)
 

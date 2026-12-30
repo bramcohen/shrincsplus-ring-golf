@@ -66,7 +66,7 @@ structure Front (x : Paid) (d w : MachineState) (y : ℕ) (u s a b : MachineStat
     j ≤ 33688579
   initial : InitialPair (height x.p) a b
   counts : countFrame s a
-  actual : ∃ i, good x.h ownerStop (.leaf x.p) s a i ∧ i ≤ 33688579
+  actualTrace : ∃ i, good x.h ownerStop (.leaf x.p) s a i ∧ i ≤ 33688579
   left : ∃ i, Prefix image x.h ownerStop s a i ∧ i ≤ 33688579
   right : ∃ j, Prefix image x.h ownerStop ((model x y).setPC 0x69cc) b j ∧ j ≤ 33688579
 

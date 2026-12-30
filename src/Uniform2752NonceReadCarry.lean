@@ -31,7 +31,7 @@ theorem Search.readPass (r : Search x d w l y u s t) (read : recurs image x.h q 
         recurs image x.h q v ∧ recurs image x.h q z) (allowance l) := by
   intro rep pick actual yes
   obtain ⟨one,sub,eq⟩ := r.compare.1 yes
-  obtain ⟨bank,span,head,pairs,picked,bounds,slots⟩ := r.selected one
+  obtain ⟨bank,span,head,pairs,picked,⟨bounds,call,archive⟩,slots⟩ := r.selected one
   have prev := r.entry.req.toSaved.move r.report.frame r.report.base
   have input := picked.inputs prev ((r.report.selected one).1.trans r.entry.req.cursor)
   obtain ⟨v,j,tree,price,out,mid,rv⟩ := PathWindow.readCut read input r.report.back one
@@ -57,7 +57,8 @@ theorem Search.readPass (r : Search x d w l y u s t) (read : recurs image x.h q 
   · dsimp only [actual]
     rw [result.1]
     exact ⟨z,⟨r,one,⟨j,tree,len⟩,⟨same,back tab,post,last,next,carry.trans same,tab,
-      stage,rfl,⟨head,hand⟩,bounds,slots,high.top r.top,high.next bank⟩,
+      stage,⟨rfl,⟨r.entry.req,r.kept,call,r.top,archive⟩,picked⟩,⟨head,hand⟩,bounds,slots,
+      r.top.extend (fun q lo _ => high q lo),high.next bank⟩,
       stage,rfl,rfl,⟨head,hand⟩,bounds,slots⟩,rv,rz⟩
   · exact result.2.le.trans cost
 
