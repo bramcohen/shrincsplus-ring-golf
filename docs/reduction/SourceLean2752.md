@@ -423,3 +423,5 @@ Substitute its quotient into commonPrefix using commonPrefix_mono
 on Sound states. This gives an upper bound on commonPairRow by
 transitivity from FoldFees.upper and evaluates the terminal part
 without rational arithmetic. It does not yet evaluate the prefix.
+
+[SourceLanePeaks2752](../../src/SourceLanePeaks2752.lean) identifies both installed peak operators with exact natural maxima at their native scale.
