@@ -877,3 +877,7 @@ and recovers the raw table at every column by gather_at.
 ReaderMeasureFamilies2752 builds Physical.Data. Examined supplies
 the four middle facts, and the upper live equality is substitution
 at the actual true packet.
+
+ReaderMeasureFactory2752 supplies Direct with the installed
+column and the four families. Factory.raw reads back the initial
+raw table at the genuine indexed requests.
