@@ -868,3 +868,30 @@ and has the same soundness theorem. This will allow the measured
 shift implementation to be selected without changing any threshold.
 
 [SourceShiftCertificate2752](../../src/SourceShiftCertificate2752.lean) substitutes the shifted evaluator in the one all-load Boolean and proves shift_sound. Evaluation to true remains open.
+
+### Removing the saturated tail before packing
+
+For the direct packed path let h=j+b, a=K−j, T=q−K−b−p−l.
+Split W into the restriction c<6 and its complement on [0,h].
+For c≥6 in this interval the full cell is
+
+    2^74 · 8^(h+l+T) · feeRead F q a p 0.
+
+Indeed pulseScaled cancels 8^c, leaving the y=0 summand only.
+For s≤a split 8^(h+(a−s+l)+T) as 8^(h+l+T) times 8^(a−s).
+The s sum is precisely feeRead at zero because seriesRead at zero
+is its constant term. Thus multiply the displayed scalar by the
+sum of W over c≥6 and skip the fee calculation when that sum is zero.
+In particular this expression never needs to form an artificial c=6
+cell when h<6.
+
+For the remaining digit feed spanPoly the restricted weight
+V(c) = W(c) for c<6 and zero otherwise. Replace weightRead by the
+sum on the filtered range c<6, skipping any W(c)=0 before computing
+its price series. Distributivity and sum_filter prove equality
+at every radix. Choose d=log2(spanRead(V,1))+1, and B=2^d.
+By packed_digit, a shift by d·(q+h+a+l+T) followed by reduction
+modulo B reads the desired coefficient. Adding the scalar above
+restores the full spanDigit by splitting the c sum. This avoids
+packing any reversed price series for c≥6. It also removes the
+weight of those rows from the radix bound.
