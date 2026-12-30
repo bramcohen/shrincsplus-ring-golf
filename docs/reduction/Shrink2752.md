@@ -1686,3 +1686,5 @@ modules. In a deployment remove all 24 edges together. Private sources must
 be redirected before they are overlaid. No change to a caller body is
 planned. A consumer that evaluates a chunk may pay extra time recomputing
 lists, so successful length probes alone would not validate deployment.
+
+The [bank](../../src/Uniform2754RimArithmeticScaleBankInterface2752.lean) and [job](../../src/Uniform2754RimArithmeticScaleJobInterface2752.lean) interfaces add 415 and 2,858 bytes, bringing the proposed deployment to 5,528 bytes before import-line edits. Submit each separately to keep comparison names distinct. All 18 interface theorem reports are pending.
