@@ -372,3 +372,34 @@ keep their original statements. This slice by itself says nothing about
 the other ranks or the guard.
 
 [ShrinkSlice2752](../../src/ShrinkSlice2752.lean) checks the original interval through the packed test and includes the old test solely as a profiling control. Queue results pending.
+
+### Apply the carry test to all 49 guard lanes
+
+At fixed q and rank use the same supportedB test as checkGuardAt.
+For a supported state s let d be the list of arrivals used in
+guardNumWith, and g(t,r) the bank entry at guardIdx(s.k,t,r).
+The numerator is the dot of d with the list of five entries for r.
+Let P(f)=∑_{r<49} f(r) X^r. Form the polynomials
+
+    Y = dot(d, [P(g(t,·)) for t in range(5)])
+    Xpay = guardDen(q,s) P(r↦pairLane(tp,r)).
+
+Use list zipWith and sum for the dot, ending at the shorter list.
+Coefficient extraction at r<49 gives guardNumWith and the scaled
+price respectively. This follows by induction on both lists, using
+additivity and the coefficient rule for a constant multiple. The
+same induction shows that evaluation commutes with the dot. No length
+hypothesis on d is necessary. A bank row polynomial evaluation at
+fixed radix depends only on the bank, k and t, not on s.x or s.y.
+
+Set B=2^1024. Check Y(1)<B and Xpay(1)<B and then
+fits(1024,49,Xpay(B),Y(B)). The two checks at one bound every
+coefficient since all are nonnegative. By packed_digit each field
+is exactly the corresponding coefficient. Apply fits_le at each r
+to recover every scalar inequality. Fall back to the old test if a
+mass check fails. Unlike comparing the packed naturals directly,
+this rules out cross-field borrowing, and the mass checks rule out
+cross-field carries during formation. The safety proof does not
+depend on proving 1024 bits adequate in advance. This is an
+alternative to transporting guard checks between ranks and can be
+combined with that transport on the representatives only.
