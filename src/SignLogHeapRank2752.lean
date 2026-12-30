@@ -13,6 +13,8 @@ behaviour under the logical rules already in Lean.
   and the same STEP, has `remaining` one lower, if the active frame is nonroot with a free slot.
 * `remaining_matched`, `remaining_appended`: the nonroot match (`Heap.matched`) and the root-child
   append (`Heap.appended`) are such inserts.
+* `remaining_advance`: an advance (STEP + 1 at an internal frame below its bound `2 c_{2a} + 1`,
+  record lists kept) lowers `remaining` by one.
 * `remaining_descend`, `descend_active`: a descent keeps `remaining` and raises the active index.
 
 Hypotheses: `2 ≤ H.active < count l` and a free slot at the active frame, which hold at every match
@@ -75,6 +77,32 @@ theorem remaining_appended (ha : 2 ≤ H.active) (hc : H.active < count l)
   refine remaining_insert ha hc room (fun j e => appended_frame_other H e) ?_ ?_
   · rw [appended_frame_self,appended_len]; rfl
   · rw [appended_frame_self]; rfl
+
+/-- An advance: STEP of an internal frame grows by one, every record list is kept. -/
+theorem remaining_advance {H' : Heap} {a : ℕ} (ha : 1 ≤ a) (hc : a < count l / 2)
+    (bound : (H.frame a).step < 2 * capacity l (2 * a) + 1)
+    (same : ∀ j, j ≠ a → H'.frame j = H.frame j)
+    (recs : (H'.frame a).recs = (H.frame a).recs)
+    (step : (H'.frame a).step = (H.frame a).step + 1) :
+    remaining l H' + 1 = remaining l H := by
+  have mem : a ∈ Finset.Ico 1 (count l / 2) := Finset.mem_Ico.2 ⟨ha,hc⟩
+  have hh : halfSteps l H' + 1 = halfSteps l H := by
+    unfold halfSteps
+    rw [← Finset.add_sum_erase _ _ mem,← Finset.add_sum_erase _ _ mem]
+    have rest : ∑ j ∈ (Finset.Ico 1 (count l / 2)).erase a,
+        (2 * capacity l (2 * j) + 1 - (H'.frame j).step) =
+        ∑ j ∈ (Finset.Ico 1 (count l / 2)).erase a,
+        (2 * capacity l (2 * j) + 1 - (H.frame j).step) :=
+      Finset.sum_congr rfl (fun j m => by rw [same j (Finset.ne_of_mem_erase m)])
+    rw [rest,step]
+    omega
+  have hf : freeSlots l H' = freeSlots l H := by
+    refine Finset.sum_congr rfl (fun j _ => ?_)
+    by_cases e : j = a
+    · rw [e,recs]
+    · rw [same j e]
+  unfold remaining
+  omega
 
 theorem remaining_descend : remaining l H.descend = remaining l H := rfl
 
