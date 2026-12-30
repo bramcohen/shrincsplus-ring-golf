@@ -226,3 +226,32 @@ ReaderMeasureJoint2752.joint gives R4.rep, CM mass, common mask
 and FF mass with one Book. LocalRows consists of the endpoint,
 matching cylinder and clear-owner tests on each replaced table.
 The theorem does not construct the site data or the replacement law.
+
+## Physical gate, common service and actual destination
+
+Reindex the four families of Physical.Data by the opening function
+on history entries. Rebuild UData at the smaller size by changing
+only uavail to precompose with the same annotation. Precompose
+zavail and hid identically. At indices 0, 1, 2, 3 the resulting
+fams4 entries are definitionally the four replayed families. Thus
+the other-rule identity and placement for every free assignment
+give a ReaderGateP at that very assignment. It has Δ equal to the
+site layer and sk equal to the two-half encoding. This step uses
+Site.install, with no per-address assumptions on the sampled words.
+
+For the common preparation take the site data, plan, options and
+opening as functions of the early index, leaving only the genuine
+table dependent on the two halves and remaining auxiliary choices.
+Then the service layer, raw suffix tree and labeling are independent
+of both. Specialize the actual first-read schedule sched to this
+layer, its N0 with N1 of the replayed families, the common tree,
+Desk.labels and the encoded key. Its domain is definitionally freeP.
+It is chosen before the suffix or assignment. Thus gridDestP on
+that gate unfolds to destFull on exactly the schedule in Book.after.
+The resulting equality holds on the whole table, hence on D.
+For this pointwise identity auxiliary completions for other columns
+can be arbitrary. In the common-grid law each column uses its own
+conditional completion kernel, as in ReaderGridTransfer §4.
+The source permutation must also keep the column and raw table so
+that the source key used for R4 agrees with the gate key and raw
+table. These equalities are additional local checks on the exchange.
