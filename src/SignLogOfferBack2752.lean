@@ -29,7 +29,7 @@ theorem combine (x : Quiet image (stop l) s u k) (y : Quiet image (stop l) u v c
     exact .step go op step (ih y)
 
 def suffix (l : Layer) : Walk.Blocks :=
-  [((parent l).pc 36,(code (parent l)).drop 36)]
+  [((parent l).pc 36,(Stores.UpperOffer.code (parent l)).drop 36)]
 
 theorem suffix_old (l : Layer) : Walk.Placed Signer.image (suffix l) := by
   cases l <;> refine ⟨?_,trivial⟩ <;>

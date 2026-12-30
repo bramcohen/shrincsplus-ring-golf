@@ -58,8 +58,8 @@ theorem Won.shared (a : Won l I G t) (b : Won l I G v) (p : Place) :
 
 structure FinishRun (l : Layer) (I : Inputs) (h : Hash) (H : Heap) (s : MachineState)
     (tag : Option Heap) (qs : List Query) (t : MachineState) : Prop where
-  path : ∃ i, Prefix SignerLog.image h (stop l) s t i ∧
-    TracePrefix h (stop l) s t i qs ∧ i ≤ roundRoom l H s
+  path : ∃ i, Prefix SignerLog.image h (Alias29.U2752.SignerLog.Scan.TargetStages.stop l) s t i ∧
+    TracePrefix h (Alias29.U2752.SignerLog.Scan.TargetStages.stop l) s t i qs ∧ i ≤ roundRoom l H s
   frame : Preserved s t
   banks : BankFrame s t
   result : FinishAt l I tag t

@@ -55,7 +55,7 @@ structure RepeatAt (l : Layer) (I : Inputs) (h : Hash) (H G : Heap) (qs : List Q
     (s v : MachineState) : Prop where
   seek : AtSeek l I G v
   caller : Caller l I v
-  path : ∃ i, Prefix SignerLog.image h (stop l) s v i ∧ TracePrefix h (stop l) s v i qs ∧
+  path : ∃ i, Prefix SignerLog.image h (Alias29.U2752.SignerLog.Scan.TargetStages.stop l) s v i ∧ TracePrefix h (Alias29.U2752.SignerLog.Scan.TargetStages.stop l) s v i qs ∧
     i + roundRoom l G v ≤ roundRoom l H s
   frame : Preserved s v
   banks : BankFrame s v

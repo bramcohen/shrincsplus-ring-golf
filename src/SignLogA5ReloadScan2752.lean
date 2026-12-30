@@ -23,7 +23,7 @@ theorem Active.scan (a : Active d s) (e : Stores.OwnerOffer.Entry (supply s))
     (chain : Chain s (field s 28) xs q)
     (ctrl : s.getReg .x3 = 0x100000) (sp : s.getReg .x2 = 0x18d0)
     (link : s.getMem 0x100000 = (rootTree d).link) :
-    ScanCaller d (reload d s) ∧ Chain (reload d s) (selected (reload d s)) xs q := by
+    ScanCaller d (reload d s) ∧ Chain (reload d s) (Alias29.U2752.LogHeads.Scan.selected (reload d s)) xs q := by
   have span : Span (supply s) 32 := ⟨e.2.2,e.2.1.trans (by decide)⟩
   have same : saved (reload d s) = field s 28 := by
     change (s.getWord32 (s.getReg .x4+28)).zeroExtend 64 = _
@@ -35,7 +35,7 @@ theorem Active.scan (a : Active d s) (e : Stores.OwnerOffer.Entry (supply s))
   · change accessValid (s.getReg .x4 + 28) 4 = true
     rw [a.node]; decide
   · exact fun bad => absurd bad nz
-  · rw [selected,if_neg nz,same]
+  · rw [Alias29.U2752.LogHeads.Scan.selected,if_neg nz,same]
     exact chain.keep rfl
 
 theorem walk (h : Hash) (p : Place) (l : Active d s) (r : Active d t) :

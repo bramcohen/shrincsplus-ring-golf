@@ -26,7 +26,7 @@ structure TopBounds (tree : MachineState) : Prop where
 
 variable {tree : MachineState} {c : VT × VT}
 
-private theorem sourceAt (r : Roots tree c) (i : ℕ) (lo : 2 ≤ i) (hi : i < 824) :
+private theorem sourceAt (r : HT3.Opening.Roots tree c) (i : ℕ) (lo : 2 ≤ i) (hi : i < 824) :
     ∃ v, Original tree i v := by
   induction i using Nat.strong_induction_on with
   | h i ih =>
@@ -44,7 +44,7 @@ private theorem sourceAt (r : Roots tree c) (i : ℕ) (lo : 2 ≤ i) (hi : i < 8
       · exact ⟨a, left ▸ l⟩
       · exact ⟨b, right ▸ r⟩
 
-theorem boundsOfRoots (roots : Roots tree c) : TopBounds tree := by
+theorem boundsOfRoots (roots : HT3.Opening.Roots tree c) : TopBounds tree := by
   constructor
   · intro i lo hi
     obtain ⟨v,orig⟩ := sourceAt roots i (by omega) hi
@@ -132,4 +132,5 @@ theorem launchOfBounds (x : Paid) (bank : TopBank x.old) (bounds : TopBounds x.t
 #print axioms boundsOfRoots
 #print axioms decodedSiblings
 #print axioms launchOfBounds
+#print axioms sourceAt
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

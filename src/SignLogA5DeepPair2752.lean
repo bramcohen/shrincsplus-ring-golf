@@ -7,7 +7,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Stores (atByte)
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open TopSeek
 set_option autoImplicit false
 set_option maxRecDepth 26000
@@ -17,7 +17,7 @@ variable {h : Height} {s t u v : MachineState} {j n k i r : Nat}
 
 open Stores.Owner.Heap (Active)
 open Uniform2752.Digest (Place)
-open Lazy (count equal missed)
+open Alias29.U2752.Signer.Scan.Stores.Owner.Lazy (count equal missed)
 variable {p : Option ℕ} {c : ℕ → ℕ}
 
 def Agree (s t : MachineState) (j n k : ℕ) :=
@@ -33,10 +33,10 @@ theorem Plan.move (a : Plan s j n k p) (eq : Agree s t j n k) : Plan t j n k p :
     have := a.1
     exact ⟨a.1,fun i hi same => a.2.1 i hi ((eq i (by omega)).mpr same),(eq r a.1).mp a.2.2⟩
 
-theorem Outcome.change (a : Outcome h s u j n k p) : Lazy.Change (linked h s) u j := by
+theorem Outcome.change (a : Outcome h s u j n k p) : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Change (linked h s) u j := by
   cases p with
-  | none => exact (show Lazy.Advanced h (linked h s) u j n k from a).toChange
-  | some i => exact (show Lazy.Hit h (linked h s) u j n k i from a).toChange
+  | none => exact (show Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Advanced h (linked h s) u j n k from a).toChange
+  | some i => exact (show Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Hit h (linked h s) u j n k i from a).toChange
 
 theorem Outcome.active (a : Outcome h s u j n k p) (inv : Active h s c)
     (lo : 1 ≤ j) (hi : j < h.count) : Active h u c := by
@@ -52,7 +52,7 @@ theorem Outcome.stable (a : Outcome h s u j n k p) (hi : j < 128) : StableWords 
     same _ (by decide),same _ (by decide),same _ (by decide)⟩
 
 theorem Outcome.result (a : Outcome h s u j n k p) :
-    Lazy.Result h (linked h s) u j n k (price n k p) := by
+    Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Result h (linked h s) u j n k (price n k p) := by
   cases p with
   | none => exact .inl ⟨rfl,a⟩
   | some i => exact .inr ⟨i,rfl,a⟩
@@ -60,8 +60,8 @@ theorem Outcome.result (a : Outcome h s u j n k p) :
 theorem Outcome.dest (a : Outcome h s u j n k p) :
     u.pc = if p.isSome then loc h.seek 90 else h.seek := by
   cases p with
-  | none => exact (show Lazy.Advanced h (linked h s) u j n k from a).pc
-  | some i => exact (show Lazy.Hit h (linked h s) u j n k i from a).pc
+  | none => exact (show Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Advanced h (linked h s) u j n k from a).pc
+  | some i => exact (show Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Hit h (linked h s) u j n k i from a).pc
 
 theorem pair (q : Hash) (d : Place) {len : ℕ} (hi : j < 128)
     (l : Steps image s len len u) (r : Steps image t len len v)
@@ -73,10 +73,10 @@ theorem pair (q : Hash) (d : Place) {len : ℕ} (hi : j < 128)
   split <;> cases h <;> decide
 
 structure Ready (h : Height) (s : MachineState) (j n : ℕ) : Prop where
-  row : Lazy.Row s j n 0
+  row : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n 0
   pc : s.pc = loc h.seek 18
-  child : s.getReg .x4 = framePtr (Lazy.source j n)
-  link : word s (framePtr (Lazy.source j n)) 20 = framePtr j
+  child : s.getReg .x4 = framePtr (Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.source j n)
+  link : word s (framePtr (Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.source j n)) 20 = framePtr j
 
 theorem freshPair (q : Hash) (d : Place) (l : Ready h s j n) (r : Ready h t j n)
     (deep : 1 < j) (same : Agree s t j n 0) :
@@ -88,15 +88,15 @@ theorem freshPair (q : Hash) (d : Place) (l : Ready h s j n) (r : Ready h t j n)
   exact ⟨u,v,p,pair q d (by have := l.row.high; omega) a b x y,plan,x,y⟩
 
 structure Pending (h : Height) (s : MachineState) (j n k : ℕ) : Prop where
-  row : Lazy.Row s j n k
+  row : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k
   pc : s.pc = h.seek
   ptr : s.getReg .x4 = framePtr j
-  room : Lazy.openAt s j
-  saved : word s (framePtr j) 28 = Lazy.partner s j n k
+  room : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.openAt s j
+  saved : word s (framePtr j) 28 = Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.partner s j n k
 
 theorem pendingPair (q : Hash) (d : Place) (l : Pending h s j n k) (r : Pending h t j n k)
     (deep : 1 < j) (same : Agree s t j n k) :
-    ∃ u v p, OwnerWalk q d s t u v (Lazy.tests j+22+price n k p) ∧ Plan s j n k p ∧
+    ∃ u v p, OwnerWalk q d s t u v (Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.tests j+22+price n k p) ∧ Plan s j n k p ∧
       Outcome h s u j n k p ∧ Outcome h t v j n k p := by
   obtain ⟨p,plan⟩ := choose s j n k
   obtain ⟨u,a,x⟩ := suspended l.row deep l.pc l.ptr l.room l.saved plan

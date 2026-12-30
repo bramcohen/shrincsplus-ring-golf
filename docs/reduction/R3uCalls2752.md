@@ -51,3 +51,8 @@ The request framing in recorded_of_visit is definitional. Expanding
 retryExtra and pathSeed in SignLogCapFrame gives precisely extra
 in SignLogCapReturn, including the same disjunction association and
 the same existential index through 26.
+
+The lower returns and first packet use the stop predicate in
+SignerLog.Scan.TargetStages. The path frame uses the lower call's
+Preserved predicate and the row comes from Attached.Route. Qualifying
+these names keeps the zero reports tied to the paid call in R3uEntry.

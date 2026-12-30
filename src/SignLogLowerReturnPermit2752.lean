@@ -20,7 +20,7 @@ def parentDigit (l : Layer) : Fin 4 := ⟨judgeIndex l,by cases l <;> decide⟩
 
 variable {x : Paid} {d w u s t : MachineState} {l : Layer} {y : ℕ}
 
-theorem Entry.callbackDigit (entry : Entry x d w l y u s) (fr : Preserved s t) :
+theorem Entry.callbackDigit (entry : Entry x d w l y u s) (fr : Attached.Route.LowerCall.Preserved s t) :
     (t.getMem (parent l).offset).toNat = digit x.p (parentDigit l) := by
   rw [fr (parent l).offset (by cases l <;> unfold Safe <;> decide),
     entry.req.fields (parent l).offset (by cases l <;> unfold Attached.Route.Fields <;> decide)]
@@ -38,7 +38,7 @@ theorem Entry.callbackDigit (entry : Entry x d w l y u s) (fr : Preserved s t) :
     change (d.getMem 4336).toNat = x.p.2.1.val
     rw [entry.req.coords.column,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
 
-theorem Entry.callbackUpper (entry : Entry x d w l y u s) (fr : Preserved s t) :
+theorem Entry.callbackUpper (entry : Entry x d w l y u s) (fr : Attached.Route.LowerCall.Preserved s t) :
     (t.getMem 4320 >>> (parent l).shift).toNat = upperDigits x.p (parentDigit l) := by
   rw [fr 4320 (by unfold Safe; decide),entry.req.fields 4320 (by unfold Attached.Route.Fields; decide),
     BitVec.toNat_ushiftRight,Nat.shiftRight_eq_div_pow,packed_pos entry.req.coords]
@@ -49,7 +49,7 @@ theorem Entry.callbackUpper (entry : Entry x d w l y u s) (fr : Preserved s t) :
   cases l <;> simp only [parent,Stores.UpperOffer.Tree.shift,Keys.pos,parentDigit,judgeIndex,
     upperDigits] <;> omega
 
-theorem Entry.callbackAllowed (entry : Entry x d w l y u s) (fr : Preserved s t) :
+theorem Entry.callbackAllowed (entry : Entry x d w l y u s) (fr : Attached.Route.LowerCall.Preserved s t) :
     permitted (addr (judgeIndex l) x.p) (query (parent l) t) := by
   apply Packets.offer_permitted x.p (parentDigit l) rfl
   · have lim := digit_bound x.p (parentDigit l)

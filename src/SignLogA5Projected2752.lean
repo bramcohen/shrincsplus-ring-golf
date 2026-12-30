@@ -20,7 +20,7 @@ def LowerReturns (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
   Launch x d w → Entry x d w l y u s → ∀ f : Hash,
     ∃ t i qs, Prefix image f (stop l) s t i ∧
       i + Retry.allowance x.p l ≤ reportSteps l ∧
-      Report retryExtra x.p l s t ∧ Preserved s t ∧ TopBank t ∧
+      Report retryExtra x.p l s t ∧ Attached.Route.LowerCall.Preserved s t ∧ TopBank t ∧
       heapAllowed x.p l qs ∧ AlignedAt f x l y t qs
 
 variable {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}

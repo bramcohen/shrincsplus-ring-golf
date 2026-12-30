@@ -19,7 +19,6 @@ set_option maxHeartbeats 2000000
 variable {s t : MachineState} {d : Nat}
 
 
-open Alias29.U2752.SignerLog.Scan.TargetStages (Packets)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Quiet good goodTrans)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (ownerStop)
 open Uniform2752.Digest (Place)
@@ -139,11 +138,10 @@ open Alias29.U2752.SignerLog.Scan.TargetStages (RingFields)
 open LogCharge (ExtraFrame RowTrace rowsTraced blocks_price)
 attribute [local irreducible] price
 
-open Alias29.U2752.SignerLog.Scan.TargetStages (Packets)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Quiet good goodTrans)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (ownerStop)
 open Uniform2752.Digest (Place)
-theorem clearTraced (h : Hash) {p : Place} (pos : (s.getMem 4320).toNat = Packets.pos p) {entry : MachineState} (l : Entry d s) (r : Entry d t)
+theorem clearTraced (h : Hash) {p : Place} (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p) {entry : MachineState} (l : Entry d s) (r : Entry d t)
     (lo : 4 ≤ d) (hi : d ≤ 6) (eq : SameInputs s t) (guard : t.getByte 5166 = s.getByte 5166)
     (seed : Seeded entry s) (other : Seeded entry t) (legal : Legal d s)
     (digit : (s.getByte (digitAt 45)).toNat ≤ 13) :
@@ -155,7 +153,7 @@ theorem clearTraced (h : Hash) {p : Place} (pos : (s.getMem 4320).toNat = Packet
   have common := Common.start eq guard seed other first.data second.data
   obtain ⟨x,y,rows,left,right,bounds⟩ := descendStamped h 44 (by decide) start next first.data.entry second.data.entry
     common (fun ne => (ne rfl).elim)
-  have pos2 : (t.getMem 4320).toNat = Packets.pos p := by rw [eq.packedPos,pos]
+  have pos2 : (t.getMem 4320).toNat = Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p := by rw [eq.packedPos,pos]
   rw [blocks_price first.data l.caps 44 le_rfl] at left right
   obtain ⟨u,lu,cu,ou,extra,_⟩ := rowsTraced h lo hi first (installedHeader first.data pos) left rows.pc rows.l rows.frame
   obtain ⟨v,rv,cv,ov,otherFrame,trace⟩ := rowsTraced h lo hi second (installedHeader second.data pos2) right rows.other rows.r rows.frame'

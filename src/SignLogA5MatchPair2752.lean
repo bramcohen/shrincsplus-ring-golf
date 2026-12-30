@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -29,8 +29,8 @@ open OwnerMatched (request)
 
 structure MatchedRow (h : Height) (A c : ℕ → ℕ) (b s : MachineState) (j n k r : ℕ) : Prop where
   before : Active h b c
-  row : Lazy.Row b j n k
-  hit : Lazy.Hit h (Deep.linked h b) s j n k r
+  row : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row b j n k
+  hit : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Hit h (Deep.linked h b) s j n k r
   space : Spacing h s
   layout : Layout h A c s
 
@@ -51,7 +51,7 @@ theorem MatchedRow.run (x : MatchedRow h A c b s j n k r) (oracle : Hash)
   have parent : TopHash.parent s ≠ s.getReg .x6 :=
     fun eq => Nat.not_lt.mpr deep ((x.layout.branch lo hi x.hit.ptr (x.active hi).root).mp eq)
   have low : 0x2060 ≤ (s.getReg .x4).toNat := by
-    rw [x.hit.ptr,Lazy.frame_nat (by have := width h; omega)]
+    rw [x.hit.ptr,Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat (by have := width h; omega)]
     omega
   have ready := matchReady x.hit x.row lo x.before.ports
   obtain ⟨u,i,p,path,trace,bound,pc,out,first⟩ :=

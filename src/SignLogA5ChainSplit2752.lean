@@ -94,7 +94,7 @@ theorem quiet (p : Place) (q : Hash) (run : Steps Signer.image s n c t)
 theorem replay {hdr tag : Word} {x y : Triple} {k : ℕ}
     (a : Path q s n 1 c t) (prep : Steps Signer.image s m d u)
     (op : fetch Signer.image u = some (.base .ECALL))
-    (op' : fetch image u = some (.base .ECALL)) (packet : Prepared s u hdr tag x y)
+    (op' : fetch image u = some (.base .ECALL)) (packet : Signer.MenuChain.Prepared s u hdr tag x y)
     (h : Header p hdr) (start : Walk.ownerCheck blocks m s.pc)
     (stop : ¬ Direct.inside Issue.OwnerExit.windows u.pc) (go : ¬ ownerStop u)
     (len : n = m+1+k) (post : Walk.ownerCheck blocks k (u.pc+4))

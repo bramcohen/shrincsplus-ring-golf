@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -37,7 +37,7 @@ theorem WriteAt.keep (d : WriteAt h A c j s u a m p)
   have := Stores.Owner.Heap.width h
   have := d.lo
   have := d.hi
-  have frame := Lazy.frame_nat (j := j) (by omega)
+  have frame := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat (j := j) (by omega)
   refine d.out.keepAway z (by omega) (by rw [d.ptr]; intro e; rw [← e] at frame; omega) ?_ ?_
   · rw [slot_eq d.ptr,← (d.layout.inv.cells j (by omega) (by omega)).count,
       d.layout.start j (by omega) (by omega)]

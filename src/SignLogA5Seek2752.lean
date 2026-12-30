@@ -43,7 +43,7 @@ theorem seekQuiet (h : Hash) (a : Parameters s) (r : AtClear d.value.toNat s u) 
   have start : AtSelect d u v :=
     ⟨pc,stack.trans r.state,
      (mem 4376 (by unfold OutsideMenu; decide)).trans (BitVec.eq_of_toNat_eq r.height),flags,mem⟩
-  obtain ⟨t,run,out⟩ := dispatch start.pc start.stack start.depth
+  obtain ⟨t,run,out⟩ := Stores.Owner.LogRows.dispatch start.pc start.stack start.depth
   have endpc : t.pc = d.seek := by
     obtain ⟨_,tree,_⟩ := out.tree
     exact tree.seek.pc

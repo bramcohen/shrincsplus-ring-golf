@@ -22,7 +22,7 @@ set_option maxHeartbeats 2400000
 variable {l : Layer} {I : Inputs} {s t u v a b : MachineState} {h : Hash} {qs : List Query}
 
 theorem Builder.caller (build : Builder h l s t qs) :
-    Preserved s t ∧ t.getMem 0x18f8 = s.getMem 0x18f8 := by
+    Attached.Route.LowerCall.Preserved s t ∧ t.getMem 0x18f8 = s.getMem 0x18f8 := by
   obtain ⟨r,lead,built⟩ := build.cut
   constructor
   · intro x safe
@@ -36,7 +36,7 @@ theorem Builder.caller (build : Builder h l s t qs) :
       lead.mem _ (by decide) (by decide)]
 
 theorem installedFrames (ready : LogHeap.Ready l t u) :
-    Preserved t u ∧ BankFrame t u ∧ u.getMem 0x18f8 = t.getMem 0x18f8 ∧
+    Attached.Route.LowerCall.Preserved t u ∧ BankFrame t u ∧ u.getMem 0x18f8 = t.getMem 0x18f8 ∧
       u.getMem 0xb2000 = t.getMem 0xb2000 ∧ slots u = Offers.credit l := by
   have bound : base (length l + 1) ≤ 0xb2000 := by cases l <;> decide
   refine ⟨?_,?_,ready.mem _ (by decide) (by decide) (.inl (by decide)),
@@ -62,7 +62,7 @@ structure SeekEntry (l : Layer) (I : Inputs) (s t u : MachineState) : Prop where
   seek : AtSeek l I H₀ u
   ready : LogHeap.Ready l t u
   env : Environment l u
-  frame : Preserved s u
+  frame : Attached.Route.LowerCall.Preserved s u
   banks : BankFrame t u
   pad : u.getMem 0x18f8 = s.getMem 0x18f8
   credit : slots u = Offers.credit l

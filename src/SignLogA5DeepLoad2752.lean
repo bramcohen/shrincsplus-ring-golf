@@ -7,7 +7,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Stores (atByte)
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open TopSeek
 set_option autoImplicit false
 set_option maxRecDepth 26000
@@ -15,12 +15,12 @@ set_option maxHeartbeats 2800000
 
 variable {h : Height} {s t u v : MachineState} {j n k i r : Nat}
 
-open Lazy (AtRow Loaded partner count peer drawn record source frame_ne)
+open Alias29.U2752.Signer.Scan.Stores.Owner.Lazy (AtRow Loaded partner count peer drawn record source frame_ne)
 open Stores.Owner.LogRows (scanning call_scan)
 
 def linked (h : Height) (s : MachineState) := s.setReg .x1 (h.seek+152+4)
 
-theorem rowLink (h : Height) (a : Lazy.Row s j n k) : Lazy.Row (linked h s) j n k :=
+theorem rowLink (h : Height) (a : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k) : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row (linked h s) j n k :=
   ⟨⟨a.low,a.high,a.root,a.pass,a.left,a.step⟩,
     ⟨a.input.low,a.input.align,a.input.formed,a.input.high⟩,
     ⟨a.others.low,a.others.align,a.others.formed,a.others.high⟩,a.seen⟩
@@ -33,7 +33,7 @@ private theorem old (h : Height) : Walk.Placed Signer.image (enter h) := by
 private theorem new (h : Height) : Walk.Placed image (enter h) := by
   cases h <;> exact ⟨CodeAt.of_take (by decide) (by decide) (by decide) rfl,trivial⟩
 
-theorem returning (a : Lazy.Parent s j n) (pc : s.pc = loc h.seek 18)
+theorem returning (a : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Parent s j n) (pc : s.pc = loc h.seek 18)
     (child : s.getReg .x4 = framePtr (source j n))
     (link : word s (framePtr (source j n)) 20 = framePtr j) :
     ∃ t, Steps image s 6 6 t ∧ AtRow h s t j n 0 := by
@@ -41,7 +41,7 @@ theorem returning (a : Lazy.Parent s j n) (pc : s.pc = loc h.seek 18)
   have ok : Walk.ownerCheck (enter h) 6 s.pc := by rw [pc]; cases h <;> decide +kernel
   exact ⟨t,Walk.ownerSteps (old h) (new h) ok go le_rfl,out⟩
 
-private theorem disp (a : AtRow h s t j n k) (b : Lazy.Row s j n k) :
+private theorem disp (a : AtRow h s t j n k) (b : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k) :
     displacement t = atByte (32*(n/2)) := by
   have := b.small
   apply BitVec.eq_of_toNat_eq
@@ -50,7 +50,7 @@ private theorem disp (a : AtRow h s t j n k) (b : Lazy.Row s j n k) :
     Nat.mod_eq_of_lt (show n < 2^64 by omega),atByte,BitVec.toNat_ofNat]
   omega
 
-private theorem stopAt (a : AtRow h s t j n k) (b : Lazy.Row s j n k) :
+private theorem stopAt (a : AtRow h s t j n k) (b : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k) :
     limit t = partner s j n (count n) := by
   have bit : (atByte (n%2) <<< (5:Nat)) = atByte (32*(n%2)) := by
     rcases show n%2 = 0 ∨ n%2 = 1 by omega with hn|hn <;> rw [hn] <;> rfl
@@ -68,7 +68,7 @@ private theorem keptLink (h : Height) (a : Kept s v) : Kept (linked h s) (scanne
   intro reg hr
   cases reg <;> first | exact absurd (by decide) hr | rfl | exact a.regs _ hr
 
-theorem loadRun (a : AtRow h s t j n k) (b : Lazy.Row s j n k) (deep : 1 < j) :
+theorem loadRun (a : AtRow h s t j n k) (b : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k) (deep : 1 < j) :
     ∃ u, Steps image t 13 13 u ∧ Loaded h (linked h s) u j n k := by
   obtain ⟨v,test,here,d⟩ := h.site.shared.range a.pc
     (by rw [a.other]; exact b.children.2) (by rw [a.draw]; exact b.children.1)
@@ -101,4 +101,6 @@ theorem loadRun (a : AtRow h s t j n k) (b : Lazy.Row s j n k) (deep : 1 < j) :
 #print axioms rowLink
 #print axioms returning
 #print axioms loadRun
+#print axioms disp
+#print axioms stopAt
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Deep
