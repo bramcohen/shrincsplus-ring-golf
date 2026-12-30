@@ -252,3 +252,6 @@ shows only why the intersection proof cannot be applied from equality
 of the ticket. It does not exhibit different returned bytes. The
 remaining case needs invariance to the skipped prefix or a narrower
 set of supported calls established by the physical preparation.
+
+ReaderFieldsDeterminism2752 provides the fixed-oracle panel for all
+calls and common_queries for two oracle computations.
