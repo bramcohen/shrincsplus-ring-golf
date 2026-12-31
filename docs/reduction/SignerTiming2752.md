@@ -151,3 +151,28 @@ the unsplit unpruned graph. After sixteen splits the net saving
 is 7428 − 360 = 7068 B. Use only one variant. Verify public
 visibility, import order, instances and initialization by replay
 before relying on this graph argument. No CPU saving assumed.
+
+## Including the S predecessor graph
+
+The same --schedule run now also checks graph.tsv from the frozen
+projection. Map redirected local S edges through window780.tsv
+and attach all local W edges as above. For every vertex compare
+the full reachable set with the union of the retained predecessors
+and their reachable sets. Keep the 457 B external signer lines and
+all external S imports outside the reduction.
+
+| Source to dependency | Before, 117 | After, 117 | After, 121 | After, 133 |
+|---|---:|---:|---:|---:|
+| B to B | 38388 | 15372 | 15372 | 15372 |
+| W to B | 3984 | 96 | 96 | 96 |
+| W to W | 9156 | 1476 | 1668 | 2052 |
+| Total local B | 51528 | 16944 | 17136 | 17520 |
+
+The extra saving at 117 groups above the W-only test is 23016 B
+from 1918 S edges and 3888 B from 324 boundary edges. This takes
+the local total down by 34584 B including the previous 7680 B.
+For four and sixteen cuts use 34392 and 34008 B instead, including
+the cost of new imports. No adjustment for changed header sharing.
+The W to B deletion needs the frozen S reachability, even if all
+original B to B lines remain. Recompute after any reordering or
+scope change. The same visibility and replay caveats apply.

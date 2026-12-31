@@ -17,7 +17,37 @@ LOCAL = 'SignLogCapLocalWitness2752'
 SECURITY = 'SecurityClose2752'
 
 
-def sweep(groups, expanded, slots, charge, sample):
+def combined_imports(graph, groups, slots, expanded, charge):
+    """Reduce local edges in topological order. Preserve all external names."""
+    from hashlib import sha256
+    assert sha256(graph.read_bytes()).hexdigest() == (
+        'e926aea76d2a81cb516b8241fb8d4cf8cab6ecbd74ca9e7223985ee68f9ce5fc')
+    local = dict(slots)
+    local.update({m: f'W{i:03}' for i, group in enumerate(groups) for m in group})
+    adj = {k: set() for k in local.values()}
+    for row in graph.read_text().splitlines():
+        m, *ds = row.split()
+        adj[local[m]].update(local[d] for d in ds if local[d] != local[m])
+    for group in groups:
+        for m in group:
+            adj[local[m]].update(local[d] for d in expanded(m) if d in local and local[d] != local[m])
+    reach = {}
+    counts = {}
+    for k, edges in adj.items():
+        indirect = set().union(*(reach[d] for d in edges))
+        keep = edges - indirect
+        reach[k] = edges | indirect
+        assert reach[k] == keep | set().union(*(reach[d] for d in keep))
+        for tag in 'BW':
+            old = {d for d in edges if d.startswith(tag)}
+            if old:
+                pair = counts.setdefault(k[0]+tag, [0, 0])
+                pair[0] += charge(old)
+                pair[1] += charge(old & keep)
+    print('combined-imports', len(groups), counts)
+
+
+def sweep(groups, expanded, slots, charge, sample, graph):
     """Greedy splits preserving module order. Costs in hundredths of a CPU second."""
     from collections import Counter
     from decimal import Decimal
@@ -93,6 +123,7 @@ def sweep(groups, expanded, slots, charge, sample):
             assert chain == expected
         t = elapsed(keys, groups, costs, tail, pred)
         if step in (0, 4, 16):
+            combined_imports(graph, groups, slots, expanded, charge)
             for unknown in (576, 1152):
                 alt = [costs[i]+unknown*sum(m not in cpu for m in groups[i]) for i in keys]
                 rem = {}
@@ -590,7 +621,7 @@ def boundary(files, get, roots, initial, redirects, folder):
                         if '--schedule' in sys.argv:
                             sweep([[m for m in group if m not in skip] for group in groups],
                                   expanded, slots, charge,
-                                  Path(sys.argv[sys.argv.index('--schedule') + 1]))
+                                  Path(sys.argv[sys.argv.index('--schedule') + 1]), folder / 'graph.tsv')
 
         for m in four:
             visit(m)
