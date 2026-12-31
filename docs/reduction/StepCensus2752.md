@@ -1,14 +1,14 @@
 # Proof steps for security at 2,752 bytes
 
-**5029 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5048 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone A reached. Working toward milestone B.** 5 steps at stages 0–1 still block it.
+**Milestone B reached. Working toward milestone C.** 722 steps at stages 0–2 still block it.
 
 A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means all paper arguments have been audited.
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 5 | 726 | 1,874 |
+| Blocking steps | 0 | 0 | 722 | 1,889 |
 
 ## Resource totals
 
@@ -26,18 +26,18 @@ are planning targets. Sum sibling allocations only. Each worker has
 | Stage | Evidence | Steps |
 |---|---|---:|
 | 0 | Unresolved stub | 0 |
-| 1 | Approach known | 5 |
-| 2 | Estimate or numbers checked | 721 |
-| 3 | Paper written | 1148 |
-| 4 | Paper audited | 915 |
+| 1 | Approach known | 0 |
+| 2 | Estimate or numbers checked | 722 |
+| 3 | Paper written | 1167 |
+| 4 | Paper audited | 919 |
 | 5 | Lean written | 1480 |
 | 6 | Lean validated on main | 760 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 2858 |
-| med | 1725 |
-| high | 446 |
+| low | 2860 |
+| med | 1734 |
+| high | 454 |
 
 ## Coverage by section
 
@@ -49,15 +49,15 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 1. Security and its inputs | 803 | 0 | 163 | 452 | 106 | 292 |
 | 2. Physical cache and menu | 331 | 0 | 189 | 0 | 7 | 223 |
 | 3. Heavy bill | 517 | 0 | 197 | 25 | 24 | 375 |
-| 4. Measure and lookup | 513 | 0 | 129 | 0 | 151 | 279 |
+| 4. Measure and lookup | 532 | 0 | 129 | 0 | 154 | 296 |
 | 5. Nonce, injection and verifier release | 697 | 0 | 239 | 4 | 4 | 521 |
 | 6. Retained, interior and late bills | 719 | 0 | 73 | 272 | 43 | 350 |
-| 7. Image and signer | 514 | 0 | 372 | 7 | 48 | 391 |
+| 7. Image and signer | 514 | 0 | 372 | 7 | 50 | 391 |
 | 8. Payment and ring read | 154 | 0 | 91 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
-| 10. Source size | 230 | 0 | 7 | 0 | 0 | 201 |
-| 11. Checking time | 225 | 0 | 3 | 0 | 2 | 199 |
-| 12. Peak memory | 215 | 0 | 3 | 0 | 0 | 193 |
+| 10. Source size | 230 | 0 | 7 | 0 | 1 | 201 |
+| 11. Checking time | 225 | 0 | 3 | 0 | 3 | 199 |
+| 12. Peak memory | 215 | 0 | 3 | 0 | 1 | 193 |
 
 
 ## Reading the census
@@ -163,13 +163,13 @@ for review and does not authorize spending margin.
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|
-| 0 | Accept one fixed 2,752-byte image and its closed security proof under all three resource limits | — | 1 | astra-w23 | high | L | [LeanRemaining](LeanRemaining2752.md) | — | @G0 | @G0 | @G0 | — |
+| 0 | Accept one fixed 2,752-byte image and its closed security proof under all three resource limits | — | 2 | astra-w23 | high | L | [ResourceLedger](ResourceLedger2752.md) §§10–12 scenarios 52504112 B, 62838.5 s before replay, 31.6 GB concurrent before sharing, all outside limits | — | @G0 | @G0 | @G0 | — |
 
 ## 1. Security and its inputs
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|
-| 1 | Supply Alias29.U2752.images2752_security with no remaining named inputs | 0 | 1 | astra-w23 | high | L | [SecurityClose2752](../../src/SecurityClose2752.lean) | — | @G0 | @G0 | @G0 | — |
+| 1 | Supply Alias29.U2752.images2752_security with no remaining named inputs | 0 | 3 | astra-w23 | high | L | [RootWitness](RootWitness2752.md) conditional assembly from §§1.1–1.7, low and high caps 10375 and 713.58 μG, see §§3 and 6 for remaining inputs | — | @G0 | @G0 | @G0 | — |
 | 1.1 | Choose a reader separately for every admissible a and Q from the inhabited physical construction | 1 | 4 | astra-w23 | high | L | [RootWitness](RootWitness2752.md) · AuditRootWitness2752 at `d219d3aa2` | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1 | Construct Reader2752 from the stated row, panel, grid and transfer premises by physicalReader | 1.1 | 5 | astra-w23 | med | M | Uniform2752ReaderPhysical.physicalReader | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.1 | Use not_lt.mp hs on the large branch to supply 380724 ≤ Q | 1.1.1 | 5 | astra-w23 | low | S | Uniform2752SecurityImages2752.security_images2752 lines 155–160 | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -223,7 +223,7 @@ for review and does not authorize spending margin.
 | 1.1.1.5.8.1 | Install paidVisit as zero at ht2 while preserving all successful cylinders via SeparateVisits.calls | 1.1.1.5.8 | 5 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.5.8.2 | Project top from sep.visits.records to obtain the recorded zero implication | 1.1.1.5.8 | 5 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.5.8.3 | Show Bank.book is a subset of the common domain | 1.1.1.5.8 | 3 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 and [LeanRemaining](LeanRemaining2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.5.8.4 | For ht2 prove a matched successful cylinder on the actual tagged block forces treeRun to return successPC | 1.1.1.5.8 | 1 | astra-w23 | high | M | [VisitSelector](VisitSelector2752.md) and bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.5.8.4 | For ht2 prove a matched successful cylinder on the actual tagged block forces treeRun to return successPC | 1.1.1.5.8 | 4 | astra-w23 | high | M | [AuditPaidScope](AuditPaidScope2752.md) and ReaderPaidCylinder2752 §§2–6 at 49bb6e08d, given TaggedLeaf and actual setup | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.5.8.5 | Equate separation at ht2 with selector absence at every failed visit | 1.1.1.5.8 | 4 | astra-w23 | low | S | [VisitSelector](VisitSelector2752.md) · reviewed by astra-w17 with direct positive branch clarification | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.5.8.6 | Check exact zero coverage and avoid restricting the failure row by an unproved old predicate | 1.1.1.5.8 | 4 | astra-w23 | low | S | [VisitSelector](VisitSelector2752.md) · reviewed by astra-w17 with direct positive branch clarification | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.6 | fs — prove UpperFacts for each suffix replacement at level 2 given RecordedZeros and book inclusion | 1.1.1 | 5 | astra-w23 | high | L | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -240,7 +240,7 @@ for review and does not authorize spending margin.
 | 1.1.1.6.8.1 | Install paidVisit as zero at ht1 while preserving all successful cylinders via SeparateVisits.calls | 1.1.1.6.8 | 5 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.6.8.2 | Project suffix from sep.visits.records to obtain the recorded zero implication | 1.1.1.6.8 | 5 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.6.8.3 | Show Bank.book is a subset of the common domain | 1.1.1.6.8 | 3 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 and [LeanRemaining](LeanRemaining2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.6.8.4 | For ht1 prove a matched successful cylinder on the actual tagged block forces treeRun to return successPC | 1.1.1.6.8 | 1 | astra-w23 | high | M | [VisitSelector](VisitSelector2752.md) and bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.6.8.4 | For ht1 prove a matched successful cylinder on the actual tagged block forces treeRun to return successPC | 1.1.1.6.8 | 4 | astra-w23 | high | M | [AuditPaidScope](AuditPaidScope2752.md) and ReaderPaidCylinder2752 §§2–6 at 49bb6e08d, given TaggedLeaf and actual setup | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.6.8.5 | Equate separation at ht1 with selector absence at every failed visit | 1.1.1.6.8 | 4 | astra-w23 | low | S | [VisitSelector](VisitSelector2752.md) · reviewed by astra-w17 with direct positive branch clarification | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.6.8.6 | Check exact zero coverage and avoid restricting the failure row by an unproved old predicate | 1.1.1.6.8 | 4 | astra-w23 | low | S | [VisitSelector](VisitSelector2752.md) · reviewed by astra-w17 with direct positive branch clarification | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.7 | fb — prove UpperFacts for each branch replacement at level 1 given RecordedZeros and book inclusion | 1.1.1 | 5 | astra-w23 | high | L | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -257,7 +257,7 @@ for review and does not authorize spending margin.
 | 1.1.1.7.8.1 | Install paidVisit as zero at ht0 while preserving all successful cylinders via SeparateVisits.calls | 1.1.1.7.8 | 5 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.7.8.2 | Project branch from sep.visits.records to obtain the recorded zero implication | 1.1.1.7.8 | 5 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.7.8.3 | Show Bank.book is a subset of the common domain | 1.1.1.7.8 | 3 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 and [LeanRemaining](LeanRemaining2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.7.8.4 | For ht0 prove a matched successful cylinder on the actual tagged block forces treeRun to return successPC | 1.1.1.7.8 | 1 | astra-w23 | high | M | [VisitSelector](VisitSelector2752.md) and bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.7.8.4 | For ht0 prove a matched successful cylinder on the actual tagged block forces treeRun to return successPC | 1.1.1.7.8 | 4 | astra-w23 | high | M | [AuditPaidScope](AuditPaidScope2752.md) and ReaderPaidCylinder2752 §§2–6 at 49bb6e08d, given TaggedLeaf and actual setup | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.7.8.5 | Equate separation at ht0 with selector absence at every failed visit | 1.1.1.7.8 | 4 | astra-w23 | low | S | [VisitSelector](VisitSelector2752.md) · reviewed by astra-w17 with direct positive branch clarification | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.7.8.6 | Check exact zero coverage and avoid restricting the failure row by an unproved old predicate | 1.1.1.7.8 | 4 | astra-w23 | low | S | [VisitSelector](VisitSelector2752.md) · reviewed by astra-w17 with direct positive branch clarification | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.8 | fo — prove OwnerFacts for each owner replacement at level 0 given the ownerOfOrders inputs | 1.1.1 | 5 | astra-w23 | high | L | bramcohen/astra-w19-r3o `230eb322a` ReaderOwnerIssue2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -532,8 +532,8 @@ for review and does not authorize spending margin.
 | 1.1.2.9 | amount — identify the nonnegative charge | 1.1.2 | 5 | astra-w23 | low | S | [Uniform2752SecurityImages2752](../../src/Uniform2752SecurityImages2752.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.2.10 | cmp — obtain Comparison at point2752 | 1.1.2 | 5 | astra-w23 | low | S | [Uniform2752SecurityImages2752](../../src/Uniform2752SecurityImages2752.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.2.11 | top — bound win by the scaled expected amount | 1.1.2 | 5 | astra-w23 | low | S | [Uniform2752SecurityImages2752](../../src/Uniform2752SecurityImages2752.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.2 | hM1 — 10⁶ (5713/4002) tableCost repairRate ≤ 10375 | 1 | 5 | astra-w23 | med | L | [SecurityBands2752](../../src/SecurityBands2752.lean) | ≤10375 low | @G9.8 | @G9.8 | @G9.8 | — |
-| 1.3 | hH1 — 10⁶ largeBill coreHeavy ≤ 71358/100 | 1 | 5 | astra-w23 | med | L | [Uniform2752LargeRetained](../../src/Uniform2752LargeRetained.lean) | ≤713.58 high | @G2 | @G2 | @G2 | — |
+| 1.2 | Derive the 10375 low bill given retain, joint and late in §6 | 1 | 5 | astra-w23 | med | L | [LowBalance2752](../../src/LowBalance2752.lean) images2752_low_bill_of_bands | ≤10375 low | @G9.8 | @G9.8 | @G9.8 | — |
+| 1.3 | Derive the 71358/100 high bill given the four retained estimates in §3 | 1 | 5 | astra-w23 | med | L | [Uniform2752LargeRetained](../../src/Uniform2752LargeRetained.lean) heavy_of_retained | ≤713.58 high | @G2 | @G2 | @G2 | — |
 | 1.4 | hkg — KeygenFloor.hkg gives 380724 ≤ calls for every h and sk | 1 | 6 | astra-w23 | low | S | [Uniform2752KeygenPrefix](../../src/Uniform2752KeygenPrefix.lean) | — | @G8.2 | @G8.2 | @G8.2 | — |
 | 1.4.1 | KeygenFloor.keygen_prefix accounts for the calls in the key generation prefix | 1.4 | 6 | astra-w23 | low | S | [Uniform2752KeygenPrefix](../../src/Uniform2752KeygenPrefix.lean) | — | @G8.2 | @G8.2 | @G8.2 | — |
 | 1.4.1.1 | KeygenFloor.treeSeg accounts for the calls in the tree traversal from the prologue | 1.4.1 | 6 | astra-w23 | low | S | [Uniform2752KeygenPrefix](../../src/Uniform2752KeygenPrefix.lean) | — | @G8.2 | @G8.2 | @G8.2 | — |
@@ -545,7 +545,7 @@ for review and does not authorize spending margin.
 | 1.4.1.1.1.1.1.1.1.1 | KeygenFloor.chainOne accounts for the calls in the one positive chain | 1.4.1.1.1.1.1.1.1 | 6 | astra-w23 | low | S | [Uniform2752KeygenPrefix](../../src/Uniform2752KeygenPrefix.lean) | — | @G8.2 | @G8.2 | @G8.2 | — |
 | 1.4.1.1.1.1.1.1.1.1.1 | KeygenFloor.chainSeg accounts for the calls in the chain segment | 1.4.1.1.1.1.1.1.1.1 | 6 | astra-w23 | low | S | [Uniform2752KeygenPrefix](../../src/Uniform2752KeygenPrefix.lean) | — | @G8.2 | @G8.2 | @G8.2 | — |
 | 1.5 | Identify CappedWriter.programs and sizes with the submission via SignerLog.sub_eq | 1 | 5 | astra-w23 | med | M | [RootWitness](RootWitness2752.md) and SignLogImage2752 at `19424381b` | — | @G8.1 | @G8.1 | @G8.1 | — |
-| 1.6 | X0 — specialize Narrow.security_images2752_rankStep on the same images | 1 | 5 | astra-w23 | low | S | [LeanRemaining](LeanRemaining2752.md) | — | @G1 | @G1 | @G1 | — |
+| 1.6 | X0 — specialize Narrow.security_images2752_rankStep on the same images | 1 | 5 | astra-w23 | low | S | [SecurityClose2752](../../src/SecurityClose2752.lean) images2752_security uses Uniform2752FinalPProductRootCostV5N.security_images2752_rankStep | — | @G1 | @G1 | @G1 | — |
 | 1.6.1 | RankStepHoldsNarrow instantiated by RankSlicesAll | 1.6 | 6 | astra-w23 | low | S | [Uniform2752FinalPProductRankSlicesAll](../../src/Uniform2752FinalPProductRankSlicesAll.lean) | — | @G1.5 | @G1.5 | @G1.5 | — |
 | 1.6.1.1 | RankCert.sliceK_0_0 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S | [Uniform2752FinalPProductRankSlicesAll](../../src/Uniform2752FinalPProductRankSlicesAll.lean) | — | @G1.5 | @G1.5 | @G1.5 | — |
 | 1.6.1.2 | RankCert.sliceK_1_0 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S | [Uniform2752FinalPProductRankSlicesAll](../../src/Uniform2752FinalPProductRankSlicesAll.lean) | — | @G1.5 | @G1.5 | @G1.5 | — |
@@ -1868,8 +1868,27 @@ for review and does not authorize spending margin.
 | 4.2.1.1.3 | Include HT2, HT1, HT0 needs by projecting the three lower disjuncts | 4.2.1.1 | 5 | astra-w21 | low | S | ReaderMeasureFoot2752 Policy.kept (bramcohen/astra-w21-measure 113930c70) | 0 | @4 | @4 | @4 | — |
 | 4.2.1.1.4 | Include the unfiltered owner need at every clear place by the lastLayer disjunct | 4.2.1.1 | 5 | astra-w21 | low | S | ReaderMeasureFoot2752 Policy.kept (bramcohen/astra-w21-measure 113930c70) | 0 | @4 | @4 | @4 | — |
 | 4.2.1.2 | Preserve focused footprint and decision given the upper cylinders and focused local replacement | 4.2.1 | 4 | astra-w21 | low | S | FocusedOwner2752 e1d14797b (w23) + ReaderNormalizedStart2752 §6 d69baf2a9 | 0 | @4 | @4 | @4 | — |
-| 4.2.1.2.1 | Compare upper successes on intersecting requests via the projected machine state | 4.2.1.2 | 3 | astra-w21 | high | L | ReaderRowsLog2752 §3.3 83fca6ed5 + ReaderStageSweep2752 acd2dd16a (projected state required, not supplied by need_iff) | 0 | @4 | @4 | @4 | — |
-| 4.2.1.2.1.1 | Compute the next request from the equal prefix and use the recorded reply at its index | 4.2.1.2.1 | 3 | astra-w21 | high | L | ReaderRowsLog2752 §3.3 83fca6ed5 + ReaderStageSweep2752 acd2dd16a (projected state required, not supplied by need_iff) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1 | Compare upper successes on intersecting requests via the projected machine state | 4.2.1.2 | 3 | astra-w21 | high | L | ReaderTopCylinder2752 + ReaderPaidCylinder2752 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1 | Compare HT3 success maps and labels using the actual two-pass scan | 4.2.1.2.1 | 3 | astra-w21 | high | L | ReaderTopCylinder2752 + ReaderPaidCylinder2752 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.1 | Classify tip queries by reducing the two header fields modulo their widths | 4.2.1.2.1.1 | 3 | astra-w21 | low | S | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.2 | Exclude pkMerge at joins from 2 through 411 by the height field | 4.2.1.2.1.1 | 3 | astra-w21 | low | S | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.3 | Carry the join range through shape recursion and firstPass | 4.2.1.2.1.1 | 3 | astra-w21 | med | M | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.4 | Use the batchDown lower bound and batchNode branch test for recovery | 4.2.1.2.1.1 | 3 | astra-w21 | med | M | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.5 | Lift calls to J_HT3 using Bank.book and QAll on the static footprint | 4.2.1.2.1.1 | 3 | astra-w21 | low | S | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.6 | Glue agreeing answers and replay the OracleComp list and exact selected pair | 4.2.1.2.1.1 | 3 | astra-w21 | low | S | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.7 | Identify all decoded saved sibling labels via the two selectedTop witnesses of §4.5.2.1.2 | 4.2.1.2.1.1 | 3 | astra-w21 | med | M | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.8 | Supply top selection given placed terminal chain projections and unchanged scan calls | 4.2.1.2.1.1 | 3 | astra-w21 | med | M | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2 | Compare paid successes at the seek and separate actual tagged misses | 4.2.1.2.1 | 3 | astra-w21 | high | L | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.1 | Derive Shared from TaggedLeaf using tagged_source and tagged_bit | 4.2.1.2.1.2 | 3 | astra-w21 | med | M | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.2 | Obtain equal Side fields from the common address and incoming target at both requests | 4.2.1.2.1.2 | 3 | astra-w21 | med | M | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.3 | Synchronize both search suffixes under a comparison hash via together | 4.2.1.2.1.2 | 3 | astra-w21 | med | M | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.4 | Strengthen the path window induction to exclude a second resultPC after success | 4.2.1.2.1.2 | 3 | astra-w21 | high | L | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.5 | Replay and compare the result endpoints and query lists at equal fuel | 4.2.1.2.1.2 | 3 | astra-w21 | med | M | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.6 | Identify the full Opp array by shared trails and Descent.label at every row | 4.2.1.2.1.2 | 3 | astra-w21 | med | M | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.7 | Glue compatible successful maps and specialize comparison to a matching failed hash | 4.2.1.2.1.2 | 3 | astra-w21 | med | M | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.8 | Retain exact row membership through the heap and callback recursions | 4.2.1.2.1.2 | 3 | astra-w21 | high | L | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.9 | Finish physical paths within reportSteps and use path_target to identify outCarry | 4.2.1.2.1.2 | 3 | astra-w21 | med | M | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.10 | Install paidHit and paidVisit together in the three Paid fields | 4.2.1.2.1.2 | 3 | astra-w21 | low | S | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
 | 4.2.1.2.2 | Compare the focused first decisions including no return at the common carry | 4.2.1.2 | 4 | astra-w21 | low | S | FocusedOwner2752 e1d14797b (w23) + ReaderNormalizedStart2752 §6 d69baf2a9 | 0 | @4 | @4 | @4 | — |
 | 4.2.1.2.2.1 | For fixed hashes deduce touched_eq and first_retained from Retained | 4.2.1.2.2 | 5 | astra-w21 | low | S | ReaderMeasureLive2752 first_retained and ReaderMeasureOwnerNeed2752 touched_eq (113930c70) | 0 | @4 | @4 | @4 | — |
 | 4.2.1.3 | Replacement.same_failure gives equal decisions for any two secrets given Replacement | 4.2.1 | 5 | astra-w21 | low | S | ReaderMeasureMask2752 same_failure (bramcohen/astra-w21-measure 113930c70) | 0 | @4 | @4 | @4 | — |
@@ -3032,7 +3051,7 @@ for review and does not authorize spending margin.
 | 5.10.2 | Express incremental source bytes after shared-path deduplication | 5.10 | 4 | astra-w22 | med | S | NonceResources2752.md (bramcohen/astra-w22-nonce 3b62b5bfd), NonceResourcePlan2752.md (bramcohen/astra-w22-nonce f6b0ab195), AuditJointPopulation2752.md (bramcohen/astra-w23-census af9426655) | 0 | @5 | @5 | @5 | — |
 | 5.10.2.1 | Compute 770413 + 1752102 = 2522515 source bytes before reachability filtering | 5.10.2 | 4 | astra-w22 | low | S | NonceResources2752.md (bramcohen/astra-w22-nonce 3b62b5bfd), NonceResourcePlan2752.md (bramcohen/astra-w22-nonce f6b0ab195), AuditJointPopulation2752.md (bramcohen/astra-w23-census af9426655) | 0 | @5 | @5 | @5 | — |
 | 5.10.2.2 | Assign each shared path to its least section index to make the contributions disjoint | 5.10.2 | 4 | astra-w22 | low | S | NonceResources2752.md (bramcohen/astra-w22-nonce 3b62b5bfd), NonceResourcePlan2752.md (bramcohen/astra-w22-nonce f6b0ab195), AuditJointPopulation2752.md (bramcohen/astra-w23-census af9426655) | 0 | @5 | @5 | @5 | — |
-| 5.10.2.3 | Reproduce group 3.3 at 791701 bytes for 215 files and compare to 512 KiB | 5.10.2 | 4 | astra-w22 | low | S | NonceResources2752.md (bramcohen/astra-w22-nonce 3b62b5bfd), NonceResourcePlan2752.md (bramcohen/astra-w22-nonce f6b0ab195), AuditJointPopulation2752.md (bramcohen/astra-w23-census af9426655) | 0 | @5 | @5 | @5 | +0 μG / −63 s / −66685 B · share repeated setup |
+| 5.10.2.3 | Reproduce group 3.3 at 791701 bytes for 215 files and compare to 512 KiB | 5.10.2 | 4 | astra-w22 | low | S | NonceResources2752.md (bramcohen/astra-w22-nonce 3b62b5bfd), NonceResourcePlan2752.md (bramcohen/astra-w22-nonce f6b0ab195), AuditJointPopulation2752.md (bramcohen/astra-w23-census af9426655) and [AuditPaidScope](AuditPaidScope2752.md) on NonceDirectBudget2752 8dcf614ff | 0 | @5 | @5 | @5 | +0 μG / −319.49 s / −81671 B · direct rows and residual setup |
 | 5.10.3 | Prove local contributions sum to the global manifest total | 5.10 | 4 | astra-w22 | med | S | NonceResources2752.md (bramcohen/astra-w22-nonce 3b62b5bfd), NonceResourcePlan2752.md (bramcohen/astra-w22-nonce f6b0ab195), AuditJointPopulation2752.md (bramcohen/astra-w23-census af9426655) | 0 | @5 | @5 | @5 | — |
 | 5.10.3.1 | Derive the 267413 + a reduction threshold, with separate archive count required at §10 | 5.10.3 | 4 | astra-w22 | med | S | NonceResources2752.md (bramcohen/astra-w22-nonce 3b62b5bfd), NonceResourcePlan2752.md (bramcohen/astra-w22-nonce f6b0ab195), AuditJointPopulation2752.md (bramcohen/astra-w23-census af9426655) | 0 | @5 | @5 | @5 | — |
 | 5.11 | Derive serial time accounting for the 10 h gate of §11 | 5 | 4 | astra-w22 | med | S | NonceResources2752.md (bramcohen/astra-w22-nonce 3b62b5bfd), NonceResourcePlan2752.md (bramcohen/astra-w22-nonce f6b0ab195), AuditJointPopulation2752.md (bramcohen/astra-w23-census af9426655) | 0 | @5 | @5 | @5 | — |
@@ -3989,17 +4008,17 @@ for review and does not authorize spending margin.
 | 7.7.3.3.2.5 | Sum cumulative charges along every prefix including the last incomplete request | 7.7.3.3.2 | 4 | w2 | high | M | bramcohen/w12-cap-walk df3dfa691 LogCapOwnerMeter2752.md · bramcohen/astra-w20-census ceb1764bb AuditSignerHigh2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.6 | Deduce termination from positive instruction progress and the uniform prefix bound | 7.7.3.3.2 | 4 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 LogCapOwnerMeter2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.7 | Apply walk_of_edges given an initial Live and progress at every live cut | 7.7.3.3.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkEntry2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
-| 7.7.3.3.2.7.1 | Construct Live from prefixes of window contracts with spent counters and one Source and Start | 7.7.3.3.2.7 | 4 | w2 | high | M | bramcohen/w2-a5-census 1192cab73 SignerHypotheses2752.md · bramcohen/astra-w20-census c77d18720 AuditSignerCuts2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.1 | Open in Lean — Construct Live from prefixes of window contracts with spent counters and one Source and Start | 7.7.3.3.2.7 | 4 | w2 | high | M | bramcohen/w2-a5-census 1192cab73 SignerHypotheses2752.md · bramcohen/astra-w20-census c77d18720 AuditSignerCuts2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.7.1.1 | Apply Store.start to the Ready and Steps fields of Installation | 7.7.3.3.2.7.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkStore2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
-| 7.7.3.3.2.7.2 | Construct progress across the physical cuts with separate remaining ticket balances | 7.7.3.3.2.7 | 4 | w2 | high | L | bramcohen/w2-a5-census 1192cab73 SignerHypotheses2752.md · bramcohen/astra-w20-census c77d18720 AuditSignerCuts2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.2 | Open in Lean — Construct progress across the physical cuts with separate remaining ticket balances | 7.7.3.3.2.7 | 4 | w2 | high | L | bramcohen/w2-a5-census 1192cab73 SignerHypotheses2752.md · bramcohen/astra-w20-census c77d18720 AuditSignerCuts2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.7.2.1 | Spend.decrease gives strict descent from positive fee | 7.7.3.3.2.7.2 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkTicket2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.7.2.2 | Apply follow given Edge progress and initial membership | 7.7.3.3.2.7.2 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkSteps2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.7.2.3 | Use miss_edge and empty_edge with the link, stack and ordinary allowance | 7.7.3.3.2.7.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkExit2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
-| 7.7.3.3.2.7.3 | Construct the selected continuation of paid_edge at the actual occupied root pair | 7.7.3.3.2.7 | 4 | w2 | high | M | bramcohen/w2-a5-census 1192cab73 SignerHypotheses2752.md · bramcohen/astra-w20-census c77d18720 AuditSignerCuts2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.3 | Open in Lean — Construct the selected continuation of paid_edge at the actual occupied root pair | 7.7.3.3.2.7 | 4 | w2 | high | M | bramcohen/w2-a5-census 1192cab73 SignerHypotheses2752.md · bramcohen/astra-w20-census c77d18720 AuditSignerCuts2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.7.3.1 | Use Slots.stored with the two occupied pointers | 7.7.3.3.2.7.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkSlots2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.7.3.2 | Preserve Header by of_seek, fixed and callback | 7.7.3.3.2.7.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignPathSelectors.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.7.3.3 | Apply Stored.selected given the header, row, path, base menu links, Done and Back | 7.7.3.3.2.7.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkDescent2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
-| 7.7.3.3.2.7.4 | Construct the resume continuation of paid_edge with orientation still pending | 7.7.3.3.2.7 | 4 | w2 | high | M | bramcohen/w2-a5-census 1192cab73 SignerHypotheses2752.md · bramcohen/astra-w20-census c77d18720 AuditSignerCuts2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.4 | Open in Lean — Construct the resume continuation of paid_edge with orientation still pending | 7.7.3.3.2.7 | 4 | w2 | high | M | bramcohen/w2-a5-census 1192cab73 SignerHypotheses2752.md · bramcohen/astra-w20-census c77d18720 AuditSignerCuts2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.7.4.1 | Apply retry_callback with the protected-word frame | 7.7.3.3.2.7.4 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkFrame2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.7.4.2 | Use debit_resume and pad_resume to retain 56 ordinary units beside the new credit | 7.7.3.3.2.7.4 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkDebit2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.8 | Clear both owner banks and preserve the peer across publication | 7.7.3.3.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkBank2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
@@ -4007,11 +4026,11 @@ for review and does not authorize spending margin.
 | 7.7.3.3.2.9.1 | Keep the depth word for Store.leaf and pass its owner bound through Slots.tip | 7.7.3.3.2.9 | 4 | w2 | med | S | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.9.2 | Rewrite activity at Cached.args and pass through both advancePrice calls | 7.7.3.3.2.9 | 4 | w2 | med | S | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.9.3 | Apply the quarter key activity argument in WalkHalf.halfPrice | 7.7.3.3.2.9 | 4 | w2 | med | S | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
-| 7.7.3.3.2.9.4 | Carry active validity through later reads of a stored tip | 7.7.3.3.2.9 | 4 | w2 | high | M | bramcohen/w2-a5-census 1192cab73 SignerHypotheses2752.md · bramcohen/astra-w20-census c77d18720 AuditSignerCuts2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.9.4 | Open in Lean — Carry active validity through later reads of a stored tip | 7.7.3.3.2.9 | 4 | w2 | high | M | bramcohen/w2-a5-census 1192cab73 SignerHypotheses2752.md · bramcohen/astra-w20-census c77d18720 AuditSignerCuts2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.9.4.1 | Use LiveTip.move given equality of the depth word and the preserved child links | 7.7.3.3.2.9.4 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapChildLive2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.9.4.2 | Result.liveTip needs activity in the returned state as well as both live flags | 7.7.3.3.2.9.4 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapChildExtend2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
-| 7.7.3.3.2.9.4.3 | Thread equality at 4376 through moveOne, move, append and bumpAt | 7.7.3.3.2.9.4 | 4 | w2 | med | S | bramcohen/w2-a5-census 1192cab73 SignerHypotheses2752.md · bramcohen/astra-w20-census c77d18720 AuditSignerCuts2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
-| 7.7.3.3.2.9.4.4 | Rebase after callbacks and pass only equality at 4376 to Slots.menu for the active half key | 7.7.3.3.2.9.4 | 4 | w2 | med | S | bramcohen/w2-a5-census 1192cab73 SignerHypotheses2752.md · bramcohen/astra-w20-census c77d18720 AuditSignerCuts2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.9.4.3 | Open in Lean — Thread equality at 4376 through moveOne, move, append and bumpAt | 7.7.3.3.2.9.4 | 4 | w2 | high | S | bramcohen/w2-a5-census 1192cab73 SignerHypotheses2752.md · bramcohen/astra-w20-census c77d18720 AuditSignerCuts2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.9.4.4 | Open in Lean — Rebase after callbacks and pass only equality at 4376 to Slots.menu for the active half key | 7.7.3.3.2.9.4 | 4 | w2 | high | S | bramcohen/w2-a5-census 1192cab73 SignerHypotheses2752.md · bramcohen/astra-w20-census c77d18720 AuditSignerCuts2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.9.4.5 | W12 physicalLinks needs the global cache predicate before the active-key revision | 7.7.3.3.2.9.4 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkPhysical2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.3 | Apply close on Returned and compose the owner continuation | 7.7.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.3.1 | On selection compose selected_segment with log_layout, tail_code and the installed reject path | 7.7.3.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
@@ -4461,7 +4480,7 @@ for review and does not authorize spending margin.
 | 9.1 | Cross-secret upper gate at fixed usable exterior | 9 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.1 | Fix one usable exterior ω and a single Deep record Δω ω before choosing either key half | 9.1 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.1.1 | Fix the exterior data determining the common rule without projecting a key | 9.1.1 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.1.1.2 | Unpack the single inverse link on the usable subtype before either column choice | 9.1.1 | 3 | astra-w23 | high | M | [SharedBuilder](SharedBuilder2752.md) and 4.5.2.2.3, [AuditJointPopulation](AuditJointPopulation2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.1.1.2 | Unpack the single inverse link on the usable subtype before either column choice | 9.1.1 | 4 | astra-w23 | high | M | [AuditPaidScope](AuditPaidScope2752.md) and ReaderJointAssembly2752 §5 at 93e7061c0 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.2 | Separate column-dependent secret, free completion and genuine answers from the common Deep record | 9.1 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.2.1 | Use hk at the left column | 9.1.2 | 5 | astra-w23 | med | M | bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridColumn2752 GenuineSource.template and SignLogInstalledGridCarrier2752 Template.expanded | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.2.2 | Use hk at the right column | 9.1.2 | 5 | astra-w23 | med | M | bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridColumn2752 GenuineSource.template and SignLogInstalledGridCarrier2752 Template.expanded | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -4477,7 +4496,7 @@ for review and does not authorize spending margin.
 | 9.1.3.7 | Identify Deep.grant with the exterior field for every history, message and coordinate | 9.1.3 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.3.8 | Identify Deep.sign with the exterior field for every history, message and view | 9.1.3 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.2 | Keep same-member column equations separate from the two reached builder inputs and search comparison | 9 | 3 | astra-w23 | high | M | [SharedBuilder](SharedBuilder2752.md) and 4.5.2.2.3, [AuditJointPopulation](AuditJointPopulation2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.2.1 | Transport Shared on every right output via the common tree and nine words per valid leaf given builderAcross | 9.2 | 4 | astra-w22 | high | M | [SharedBuilder](SharedBuilder2752.md) and AuditFocusedShotBuilder2752 5a9623dce | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.2.1 | Transport Shared on every right output via the common tree and nine words per valid leaf given builderAcross | 9.2 | 4 | astra-w22 | high | M | [SharedBuilder](SharedBuilder2752.md) and AuditFocusedShotBuilder2752 09b42c692 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.2.2 | Identify gateOther extensionally at every history, query and view, even off the execution path | 9.2 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.2.2.1 | Compare the default answer some (bg q) at gateAt = none | 9.2.2 | 3 | astra-w23 | high | M | [CommonGate](CommonGate2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.2.2.2 | Compare both ring family answers at one query across the grid | 9.2.2 | 3 | astra-w23 | high | M | [CommonGate](CommonGate2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -4572,7 +4591,7 @@ for review and does not authorize spending margin.
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | budget | measured | verdict | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|---|---|
-| 10 | Make the final merged source closure strictly smaller than 33,554,432 bytes | 0 | 2 | astra-w23 | low | L | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · window projection 52,504,112 B | 27,852 KiB | 53,042,366 B · S | serious | — | @G0 | @G0 | @G0 | — |
+| 10 | Make the final merged source closure strictly smaller than 33,554,432 bytes | 0 | 2 | astra-w23 | high | L | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · window projection 52,504,112 B | 27,852 KiB | 53,042,366 B · S | serious | — | @G0 | @G0 | @G0 | — |
 | 10.1 | Identify the contest closure | 10 | 2 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [BundlePlan](BundlePlan2752.md) | included in 10.7 | 8,695 modules · S | redo | — | @G0 | @G0 | @G0 | — |
 | 10.1.1 | Freeze the submitted root and complete import map | 10.1 | 2 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [BundlePlan](BundlePlan2752.md) | included in 10.7 | 2 roots, 18,084 edges · S | redo | — | @G0 | @G0 | @G0 | — |
 | 10.1.2 | Include all private dependencies and generated Lean under their deployed names | 10.1 | 2 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [BundlePlan](BundlePlan2752.md) | included in 10.7 | 56 private modules, 653,116 B · S | redo | — | @G0 | @G0 | @G0 | — |
@@ -4807,7 +4826,7 @@ for review and does not authorize spending margin.
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | budget | measured | verdict | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|---|---|
-| 11 | Check the complete contest closure in under ten hours | 0 | 2 | astra-w23 | low | L | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · two-worker name model 62,838.5 s before replay | 30,600 s | 142,875 s · C incl. failure | serious | — | @G0 | @G0 | @G0 | — |
+| 11 | Check the complete contest closure in under ten hours | 0 | 2 | astra-w23 | high | L | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · two-worker name model 62,838.5 s before replay | 30,600 s | 142,875 s · C incl. failure | serious | — | @G0 | @G0 | @G0 | — |
 | 11.1 | Characterize the measured module costs | 11 | 2 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 | 30,600 s | 142,875 s · C incl. failure | serious | — | @G0 | @G0 | @G0 | — |
 | 11.1.1 | Identify the measured modules and distinguish stopped jobs | 11.1 | 2 | astra-w23 | med | M | capsplit3_costs.tsv · direct computation over rc_ok, seconds and peak_GB | 30,600 s | 142,875 s · C incl. failure | serious | — | @G0 | @G0 | @G0 | — |
 | 11.1.2 | Separate time in reused dependencies from time in the submitted closure | 11.1 | 2 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 · [measurement method](#resource-checks) · [BundlePlan](BundlePlan2752.md) | included in 11.5 | 664 names, 125,677 s in common · S and C | redo | — | @G0 | @G0 | @G0 | — |
@@ -5037,7 +5056,7 @@ for review and does not authorize spending margin.
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | budget | measured | verdict | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|---|---|
-| 12 | Keep every checked module within the 24 GiB limit | 0 | 2 | astra-w23 | low | L | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · two concurrent C maxima would be 31.6 GB before sharing | 20 GiB shared | 15.8 GB · C incl. failure | redesign | — | @G0 | @G0 | @G0 | — |
+| 12 | Keep every checked module within the 24 GiB limit | 0 | 2 | astra-w23 | high | L | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · two concurrent C maxima would be 31.6 GB before sharing | 20 GiB shared | 15.8 GB · C incl. failure | redesign | — | @G0 | @G0 | @G0 | — |
 | 12.1 | Measure peak memory per module | 12 | 2 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 | 10 GiB per process | 15.8 GB · C incl. failure | redesign | — | @G0 | @G0 | @G0 | — |
 | 12.1.1 | Review capsplit3 failures separately from completed modules | 12.1 | 2 | astra-w23 | med | M | capsplit3_costs.tsv · direct computation over rc_ok, seconds and peak_GB | included in 12.5 | not measured | redo | — | @G0 | @G0 | @G0 | — |
 | 12.1.2 | Largest successful peak in capsplit3_costs.tsv is 15.8 reported GB for ProductScalarCellsD | 12.1 | 2 | astra-w23 | med | M | capsplit3_costs.tsv · direct computation over rc_ok, seconds and peak_GB | 10 GiB per process | 15.8 GB · C incl. failure | redesign | — | @G0 | @G0 | @G0 | — |
