@@ -1,11 +1,11 @@
-import ShrinkGather2752
+import GatherCache2752
 namespace Alias29.PairLite
 set_option maxHeartbeats 600000000
 set_option maxRecDepth 40000
 set_option exponentiation.threshold 400000
-def packet540 := gatherRead (eval% gatherData 16 9 4 0)
-def packet541 := gatherRead (eval% gatherData 16 9 4 1)
-def packet542 := gatherRead (eval% gatherData 16 9 4 2)
+def packet540 := gatherRead (eval% gatherCached 16 9 4 0)
+def packet541 := gatherRead (eval% gatherCached 16 9 4 1)
+def packet542 := gatherRead (eval% gatherCached 16 9 4 2)
 theorem packet540_ok (i o : Bool) : agrees 16 9 4 0 i o (packet540 i o) := by
   cases i <;> cases o <;> decide +kernel
 #print axioms packet540_ok
