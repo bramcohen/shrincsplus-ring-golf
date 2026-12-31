@@ -7,7 +7,7 @@ groups 14 reader inputs, four low-bill inputs and four heavy-bill inputs.
 
 ## Neon
 
-The 60 entries below have stage-4 arguments. The list starts with
+The 73 entries below have stage-4 arguments. The list starts with
 directly usable reader inputs and lemmas feeding those inputs. It then
 covers heavy arithmetic and the remaining reader path lemmas. The
 methods apply to the concrete consumers named with each entry. When a
@@ -966,6 +966,202 @@ theorem Ready2752.IssuedLocality.checked
           w.kept (w.place m z) ∧ issuedKey w m z = k) ∧
       ∀ get' : Catalog, (∀ p k, (p,k) ∈ K → get' p k = get p k) →
         OutputRows w (table pair w.kept (assemble U₀ (supply get'))) m
+```
+
+### Entries 61 to 73
+
+These take stage-4 census rows with no Lean whose papers state targets
+not covered by entries 1 to 60. Each base is the commit where the stated
+definitions are found. The names were checked against that base and its
+imports, but the statements have not been elaborated. If a statement fails
+to elaborate as written, report the mismatch to primary instead of changing
+the type. Entry 67 shares row 9.1.1 with entry 50 but states a different
+fact. No entry imports another probe.
+
+### 61. 1.1.1.6.8.5 · VisitsNone
+
+Risk **low**. SeparateVisits.calls for the three rows (also 1.1.1.7.8.5) is the consumer. Base a4561e219 (astra-w17-reader-calls, imports R3uCalls2752, R3uVisits2752). Probe VisitsNoneReady2752. The paper is on main at 1890d82ffb. [VisitSelector2752.md](VisitSelector2752.md)
+
+Use the namespace and opens of R3uCalls2752 with the note’s variable {D} (C : Calls D). Apply the selector equivalence pointwise to the top, suffix and branch fields. A private copy of separate_iff_none is allowed.
+
+```lean
+theorem Ready2752.VisitsNone.checked
+  {D : Finset Query} (C : Calls D) :
+    SeparateVisits C ↔
+      (∀ d t c v, paidVisit (D := D) (0,0,0,d) .ht2 t c v →
+        ((C.ht2 d).successes t c).select v = none) ∧
+      (∀ s t c v, paidVisit (D := D) (0,0,s) .ht1 t c v →
+        ((C.ht1 s).successes t c).select v = none) ∧
+      (∀ b t c v, paidVisit (D := D) (0,b) .ht0 t c v →
+        ((C.ht0 b).successes t c).select v = none)
+```
+
+### 62. 1.1.1.6.8.6 · ZeroFilter
+
+Risk **low**. Paid.recorded at the failure row is the consumer. Base a4561e219 (astra-w17-reader-calls, imports R3uCalls2752, R3uPhysical2752). Probe ZeroFilterReady2752. The paper is on main at 1890d82ffb. [VisitSelector2752.md](VisitSelector2752.md)
+
+Use the namespace and opens of R3uCalls2752. At each argument the recorded zero is a.zero conjoined with run, so project the first conjunct one way and use funext and propext the other.
+
+```lean
+theorem Ready2752.ZeroFilter.checked
+  {J : Type} {l : ℕ} (a : Paid J l)
+    (run : Tri l → Fin (newCT (l+1)) → (J → Ans) → Prop) :
+    (a.recorded run).zero = run ↔ ∀ t c v, run t c v → a.zero t c v
+```
+
+### 63. 1.1.1.13.4.2 · LaunchOnDraw
+
+Risk **med**. Trial.I on usable rows is the consumer. Base 0254befc1 (astra-w22-nonce, imports Uniform2752NonceScope, ReaderSupply2752, Uniform2752NonceDraw). Probe LaunchOnDrawReady2752. The paper is on main at 1890d82ffb. [TrialScope2752.md](TrialScope2752.md)
+
+Use the namespace and opens of Uniform2752NonceScope with the variables {K : Type} (w : Trial K) {D : Finset Query} of entry 36. Rewrite the launch through the OnDraw fields, then use the scope comparison of entry 37, reproved privately instead of imported.
+
+```lean
+theorem Ready2752.LaunchOnDraw.checked
+  {K : Type} (w : Trial K) {D : Finset Query} {Ω V : Type} {N : ℕ}
+    (B : Draw Ω K V N D) (ω : {o // B.usable o}) (a s : Half)
+    (onGrid : OnDraw w B ω a s)
+    (launch : ILaunch programs (key a s) (B.oracle ω a s)
+      (gridServiceP B.layer B.suffix ω) (B.tree ω) (B.labels ω) N
+      (gridIEP B.layer B.suffix B.tree B.labels B.gate ω a s)
+      w.Active w.Fits) : w.I
+```
+
+### 64. 1.1.1.13.2.2.4 · SuffixIdleFee
+
+Risk **low**. The charge on tag none is the consumer. Base 01f2b8d812 (int3-final-assembly, imports Uniform2752ReaderBill, Uniform2752ReaderSource). Probe SuffixIdleFeeReady2752. The paper is on main at 1890d82ffb. [SuffixSource2752.md](SuffixSource2752.md)
+
+Use the namespace, opens and section variables of Uniform2752ReaderSource, then the note’s variables tag, obs and service. Reproduce sourceFee and sourceMark from the note as private definitions. Reduce the match at h.
+
+```lean
+theorem Ready2752.SuffixIdleFee.checked
+  (ω : Ω) (a r : Fin (2^128)) (h : tag (ω,a,r) = none) :
+    sourceFee F T Q z hu tag obs service ω a r = 0
+```
+
+### 65. 1.1.1.13.1.7 · SuffixIdleMark
+
+Risk **med**. The mark η on tag none is the consumer. Base 01f2b8d812 (int3-final-assembly, imports Uniform2752ReaderBill, Uniform2752ReaderSource). Probe SuffixIdleMarkReady2752. The paper is on main at 1890d82ffb. [SuffixSource2752.md](SuffixSource2752.md)
+
+Use the namespace, opens and section variables of Uniform2752ReaderSource, then the note’s variables tag, obs and service. Reproduce sourceFee and sourceMark from the note as private definitions. Reduce the match at h.
+
+```lean
+theorem Ready2752.SuffixIdleMark.checked
+  (ω : Ω) (a r : Fin (2^128)) (h : tag (ω,a,r) = none) :
+    ¬ sourceMark F T Q z hu tag obs service ω a r
+```
+
+### 66. 9.1 · RowColumns
+
+Risk **high**. The cross-secret gate at a fixed usable exterior is the consumer. Base db06cde4d (astra-w21-measure, imports ReaderMeasureMean2752). Probe RowColumnsReady2752. The paper is on main at 1890d82ffb. [RowGate2752.md](RowGate2752.md)
+
+Use the namespace and opens of ReaderMeasureMean2752 inside Common, with the note’s variables {d : Draw} {V : Type} (m : Common d V) (n : ℕ). Unfold m.atCell. Only the key half depends on the column.
+
+```lean
+theorem Ready2752.RowColumns.checked
+  {d : Draw} {V : Type} (m : Common d V) (n : ℕ)
+    (ω : m.Rows n) (a s b t : Fin (2^128)) :
+    (m.atCell n ω a s).Δ = (m.atCell n ω b t).Δ ∧
+    (m.atCell n ω a s).fams = (m.atCell n ω b t).fams ∧
+    (m.atCell n ω a s).bg = (m.atCell n ω b t).bg
+```
+
+### 67. 9.1.1 · UsableColumns
+
+Risk **high**. One Deep record per usable exterior before either key half is the consumer. Base db06cde4d (astra-w21-measure, imports ReaderMeasureMean2752). Probe UsableColumnsReady2752. The paper is on main at 1890d82ffb. [RowGate2752.md](RowGate2752.md)
+
+Use the namespace and opens of ReaderMeasureMean2752 inside Common, with the note’s variables {d : Draw} {V : Type} (m : Common d V) (n : ℕ). The predicate Us plays no role beyond the subtype. Both equations hold by unfolding m.atCell and m.delta.
+
+```lean
+theorem Ready2752.UsableColumns.checked
+  {d : Draw} {V : Type} (m : Common d V) (n : ℕ)
+    (Us : m.Rows n → Prop) (ω : {r // Us r}) (a s : Fin (2^128)) :
+    (m.atCell n ω.val a s).Δ = m.delta n ω.val ∧
+    (m.atCell n ω.val a s).sk = key a s
+```
+
+### 68. 9.2.3.3 · RowFamilies
+
+Risk **high**. Both answers rewritten to the common family word is the consumer. Base db06cde4d (astra-w21-measure, imports ReaderMeasureMean2752). Probe RowFamiliesReady2752. The paper is on main at 1890d82ffb. [RowGate2752.md](RowGate2752.md)
+
+Use the namespace and opens of ReaderMeasureMean2752 inside Common, with the note’s variables {d : Draw} {V : Type} (m : Common d V) (n : ℕ). Unfold m.atCell at the reference row ω.1.1.
+
+```lean
+theorem Ready2752.RowFamilies.checked
+  {d : Draw} {V : Type} (m : Common d V) (n : ℕ)
+    (ω : m.Rows n) (a s : Fin (2^128)) :
+    (m.atCell n ω a s).fams = (m.data ω.1.1).fs (m.opening ω.1.1)
+```
+
+### 69. 9.2.2 · GateOther
+
+Risk **high**. gateOther identified extensionally off the execution path is the consumer. Base def48c692 (astra-w23-issued-import, imports Uniform2752CoupledGate). Probe GateOtherReady2752. The paper is on main at 1890d82ffb. [VisibleAnswer2752.md](VisibleAnswer2752.md)
+
+Use the namespace and opens of Uniform2752CoupledGate with the note’s variables {sz : Sizes} {K : Type} {m : ℕ}. Substitute both equations. The statement compares the functions, not one value.
+
+```lean
+theorem Ready2752.GateOther.checked
+  {sz : Sizes} {K : Type} {m : ℕ} {F G : Fin m → Family sz K}
+    {b c : Query → BitVec 256} (fam : F = G) (bg : b = c) :
+    gateOther F b = gateOther G c
+```
+
+### 70. 9.2.2.5.1 · AnswerForm
+
+Risk **low**. Direct reduction of UData.ans is the consumer. Base def48c692 (astra-w23-issued-import, imports Uniform2752CoupledGate, Uniform2752CoupledUpper). Probe AnswerFormReady2752. The paper is on main at 1890d82ffb. [VisibleAnswer2752.md](VisibleAnswer2752.md)
+
+Use the namespace and opens of Uniform2752CoupledGate with the note’s variables {sz : Sizes} {K : Type} {m : ℕ}. Reproduce UData.showsWord from the note as a private definition. Split on the chain, availability and prescription tests.
+
+```lean
+theorem Ready2752.AnswerForm.checked
+  {sz : Sizes} (U : UData sz) (es : History sz) (q : Query) :
+    U.ans es q = if U.showsWord es q then some (U.W q) else none
+```
+
+### 71. 9.2.2.5 · AnswerEq
+
+Risk **high**. Both upper answers at one query across the grid is the consumer. Base def48c692 (astra-w23-issued-import, imports Uniform2752CoupledGate, Uniform2752CoupledUpper). Probe AnswerEqReady2752. The paper is on main at 1890d82ffb. [VisibleAnswer2752.md](VisibleAnswer2752.md)
+
+Use the namespace and opens of Uniform2752CoupledGate with the note’s variables {sz : Sizes} {K : Type} {m : ℕ}. Reproduce UData.showsWord privately. Prove the answer form privately first, then compare two option values of the form if P then some w else none.
+
+```lean
+theorem Ready2752.AnswerEq.checked
+  {sz : Sizes} (U V : UData sz) (es : History sz) (q : Query) :
+    U.ans es q = V.ans es q ↔
+      (U.showsWord es q ↔ V.showsWord es q) ∧
+      (U.showsWord es q → U.W q = V.W q)
+```
+
+### 72. 9.2.3.1 · UpperCell
+
+Risk **high**. TableWord at a prescribed upper cell is the consumer. Base 1af747d8e (astra-w23-issued-import, imports ReaderInstalledSource2752, ReaderGateDisj2752). Probe UpperCellReady2752. The paper is on main at 1890d82ffb. [AttachedAnswer2752.md](AttachedAnswer2752.md)
+
+Use the namespace and opens of ReaderInstalledSource2752 with the note’s variables {V : Type} {d : Menu V} {S : Loc → BitVec 256} {h : Hash} {sk : SecretKey} {G : ReaderGateP CappedWriter.size Empty V}. Read both conjuncts from the upper field of the attachment at q.
+
+```lean
+theorem Ready2752.UpperCell.checked
+  {V : Type} {d : Menu V} {S : Loc → BitVec 256} {h : Hash}
+    {sk : SecretKey} {G : ReaderGateP CappedWriter.size Empty V}
+    (a : Attached d S h sk G) (q : Query)
+    (hq : q ∈ (d.upper h).cells) :
+    ((d.upper h).Presc q → G.T q = h q) ∧
+    ∀ es v, G.Δ.other es q v = (d.upper h).ans es q
+```
+
+### 73. 9.2.2.5.3 · UpperPair
+
+Risk **high**. Upper answers of two attached gates with different secrets is the consumer. Base 1af747d8e (astra-w23-issued-import, imports ReaderInstalledSource2752, ReaderGateDisj2752). Probe UpperPairReady2752. The paper is on main at 1890d82ffb. [AttachedAnswer2752.md](AttachedAnswer2752.md)
+
+Use the namespace and opens of ReaderInstalledSource2752 with the note’s variables {V : Type} {d : Menu V} {S : Loc → BitVec 256} {h : Hash} {sk : SecretKey} {G : ReaderGateP CappedWriter.size Empty V}. Apply the cell statement to each attachment and compose. A private copy of UpperCell is allowed.
+
+```lean
+theorem Ready2752.UpperPair.checked
+  {V : Type} {d : Menu V} {S : Loc → BitVec 256} {h : Hash}
+    {sk : SecretKey} {G : ReaderGateP CappedWriter.size Empty V}
+    {sk' : SecretKey} {H : ReaderGateP CappedWriter.size Empty V}
+    (a : Attached d S h sk G) (b : Attached d S h sk' H) (q : Query)
+    (hq : q ∈ (d.upper h).cells) :
+    ((d.upper h).Presc q → G.T q = H.T q) ∧
+    ∀ es v w, G.Δ.other es q v = H.Δ.other es q w
 ```
 
 ## Carbon
