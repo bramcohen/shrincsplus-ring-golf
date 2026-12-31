@@ -19,7 +19,7 @@ Section 4 scenarios use process estimates outside the shared S
 budget unless the same modules are counted there. Heavy rows use
 exact tick fractions of a μG. For the sweep alternatives compare
 the masked 287 schedule on the old grid unless marked otherwise.
-The last row cites the independent mask replay for 11.7.13.
+W21.44 cites the independent mask replay for 11.7.13.
 Its byte delta remains open pending shared decoder costs.
 
 | ID | Scope and change | Stage | Owner | Risk | Evidence | Δ μG | Δ B | Δ CPU s |
@@ -68,3 +68,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.42 | New grid 216 | 3 | astra-w21 | high | 271b49ae3 ReaderSweep2752.md | +446733/1048576 | 0 | −148 |
 | W21.43 | New grid 244 vs old 624 | 3 | astra-w21 | high | 271b49ae3 ReaderSweep2752.md | −7482/1048576 | +4096 | −792 |
 | W21.44 | New grid implicit 239 with deletion vs tight 624, 11.7.13 | 3 | astra-w21 | high | 271b49ae3 ReaderSweep2752.md | −10891/1048576 | ? | −1973 |
+| W21.45 | Narrow route only, retire wide copies net of 10.8.8 and SS6 allowance in 10.8.17 | 3 | astra-w21 | medium | 5a3a968aa ReaderRankCut2752.md | 0 | −96000 | 0 |
