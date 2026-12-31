@@ -13,6 +13,7 @@ by this table.
 | Gate | Best compatible scenario priced here | Gap to limit | Structural alternative and security price |
 |---|---|---|---|
 | Source ≤ 33554432 B with signer | 43144233 B including 12288 B of allowances | **9589801 B over** before other suppliers, splits and packaging | Reduce OwnerComplete while preserving the physical owner witness and the actual run. |
+| Four roots after signer changes | 42135514 B | **8581082 B over** | 58 bypasses and repriced 117-group schedule, conditional |
 | Two roots alone | 31548427 B | 2006005 B spare before suppliers | All changes in this subtotal spend 0 μG. |
 | Clean build, export and replay ≤ 36000 wall s on two CPUs | 114442.56 worker s, ideal 57221.28 wall s, partial workload only | **21221.28 s over** even with perfect overlap. With the six exclusive jobs below, approximately **24793.59 s over** in that scheduling model | Heavy total ≤ 713.49 μG and low changes within the direct balance below. New Product checks target 46574.514 CPU s less at 0 extra μG. |
 | Group ≤ 24 GiB without swap | Six exclusive Product jobs, otherwise pairs. Historical Product process sums ≤ 19.924 GiB. With a hypothetical 4 GiB for all else, ≤ 23.924 GiB | **Unknown** on the whole verifier. Only 0.076 GiB modeled headroom with that allowance. Unrestricted top pair exceeds the gate by 7.442 GiB before sharing | Split scalar cells and FullLow shape checks, or serialize oversized jobs, 0 μG. A single verifier batch has unknown peak. |
@@ -109,7 +110,7 @@ including directories and the 8 MiB individual limit after all merges.
 **LC pending.** Count no legacy Load removal or related wrapper
 savings until both the baseline and cut have been checked. Row 16
 is the original independent source compression scenario, retaining
-the proofs. If that compression also fails, remove 618000 B of
+the proofs. If that compression also fails, remove 658000 B of
 headroom. See [the declaration audit](AuditRoute2752.md).
 
 ProductBatch2752
@@ -191,6 +192,14 @@ increments are 6560036, 3151861, 585352, 1194, 1266969 and
 Do not deduct the three signer cuts again. The redirects are
 already applied and LowTables are absent. Check every declaration
 used at the 213 boundary names after integration.
+
+The signer scenario in [StepCensus](StepCensus2752.md) combines
+242769 B from SignerBypass2752 at 090ff7f46, 696485 B from
+NonceSignerRuns2752 at 793738c32 and 69465 B from
+[OwnerBundles](OwnerBundles2752.md) at 604f04c20. Exclude the
+70406 B pre-bypass charge and the alternative 130-group layout.
+The resulting 1008719 B saving costs 673.92 fixed CPU seconds
+for new launches plus unpriced proof work. Recheck all 33 clients.
 
 As an alternative inventory the 164 citations plus roots add
 2430 modules or 15292628 B including LowTables. With 12288 B

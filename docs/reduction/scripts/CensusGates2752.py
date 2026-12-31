@@ -37,6 +37,12 @@ def check(manifest):
     core = raw + total('10.8',13)
     added = total('10.9',13)
     full = core + added
+    signer = [r for r in rows.values() if r[10] == "signer scenario"]
+    assert len(signer) == 9 and all(r[12] == "0" for r in signer)
+    cut = -sum(D(r[13]) for r in signer)
+    assert sum(D(r[14]) for r in signer) == D("673.92")
+    for x in (cut,full-cut,full-cut-2**25):
+        assert str(x)+" " in summary, x
     pilots = total('10.8',14)
     cpu = total('11.6',14)
     idle = D(rows['12.6.2'][14])
