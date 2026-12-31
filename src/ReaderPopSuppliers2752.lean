@@ -1,19 +1,8 @@
 import ReaderPathPop2752
 import ReaderPlaceFill2752
 
-/-! Population suppliers for `hI_pop` and `hL_pop` (`ReaderPopulation2752.md`,
-`ReaderLaunchWitness2752.md` §5).
-
-* `placedExchange`, `placedExchange_table`: adaptive exchange on placed tables `Placed` paired with
-  the `N`-step tape (`Fin N → BitVec 256`), transporting pre-exchange placed tables to destination
-  placed tables `destFull S T.1 d` via `placeIndex` and `exchange_bijective`.
-* `hL_pop_of_preExchange`: produces `hL_pop` on `Ω₀ × Fin (2^128) × Fin (2^128)` from a pre-exchange
-  tape factor `equiv : E₀ × Tp N ≃ Ω₀`, with `L` false off usability and `tape_linked_sum` on usable
-  pre-exchange slices (where the exchange is redone for each tape `d : Tp N`).
-* `hI_pop_of_dest_fibers`: produces `hI_pop` on `Ω₀ × Fin (2^128) × Fin (2^128)` from a destination
-  population equivalence `destEquiv : Z_dest ≃ Ω₀ × Fin (2^128) × Fin (2^128)` and per-place
-  deleted-tuple splits `splitP : ∀ p, Base p × Vp p ≃ Z_dest` via `hI_of_vp_fibers`.
--/
+/-! Placed exchange and the pre-exchange tape bound for the population reader.
+The destination fibre supplier is in ReaderMarkerAlternative2752. -/
 
 set_option autoImplicit false
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
@@ -98,58 +87,8 @@ theorem hL_pop_of_preExchange {Ω₀ E₀ : Type} [Fintype Ω₀] [Fintype E₀]
     exact mul_nonneg (Nat.cast_nonneg _)
       (mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg N)) (sq_nonneg _))
 
-/-! ### Destination deleted-tuple fibre supplier for `hI_pop` -/
-
-set_option exponentiation.threshold 1600 in
-/-- Discharges `hI_pop` on `Ω₀ × Fin H × Fin H` from a destination population equivalence
-`destEquiv : Z_dest ≃ Ω₀ × Fin H × Fin H` and per-place deleted-tuple splits
-`splitP : ∀ p, Base p × Vp p ≃ Z_dest` via `hI_of_vp_fibers`. -/
-theorem hI_pop_of_dest_fibers {Ω₀ Z_dest P_place : Type} [Fintype Ω₀] [Fintype Z_dest]
-    [Fintype P_place] {H : ℕ}
-    (destEquiv : Z_dest ≃ Ω₀ × Fin H × Fin H)
-    (I : Ω₀ → Fin H → Fin H → Prop) (Kc : Ω₀ → Fin H → Fin H → ℚ)
-    (I_dest Bad : Z_dest → Prop) (Pp_dest Ip_dest : Z_dest → P_place → Prop)
-    (Base Vp : P_place → Type) [∀ p, Fintype (Base p)] [∀ p, Fintype (Vp p)]
-    (splitP : ∀ p, Base p × Vp p ≃ Z_dest)
-    (BaseGood : ∀ p, Base p → Prop)
-    (hI_tr : ∀ z : Z_dest, I (destEquiv z).1 (destEquiv z).2.1 (destEquiv z).2.2 → I_dest z)
-    (hKc_tr : ∀ z : Z_dest,
-      kcOf (Pp_dest z) ≤ Kc (destEquiv z).1 (destEquiv z).2.1 (destEquiv z).2.2)
-    (hBad : (∑ z : Z_dest, ind (Bad z)) ≤ (Fintype.card Z_dest : ℚ) / 2^1500)
-    (hCov : ∀ z, I_dest z → Bad z ∨ ∃ p, BaseGood p ((splitP p).symm z).1 ∧ Ip_dest z p)
-    (hPp : ∀ p (b : Base p) (v : Vp p), BaseGood p b → Pp_dest (splitP p (b, v)) p)
-    (hRep : ∀ p (b : Base p), BaseGood p b →
-      (∑ v : Vp p, ind (Ip_dest (splitP p (b, v)) p)) ≤
-        119808 * Short2755.Windows.floorQ * (Fintype.card (Vp p) : ℚ)) :
-    (∑ ω, ∑ a, ∑ s, ind (I ω a s)) ≤
-      ((Fintype.card Ω₀ : ℚ) * ((H : ℚ) * H)) / 2^1500 +
-        119808 * Short2755.Windows.floorQ * ∑ ω, ∑ a, ∑ s, Kc ω a s := by
-  have hfib := hI_of_vp_fibers I_dest Bad Pp_dest Ip_dest Base Vp splitP BaseGood hBad hCov hPp hRep
-  have hcard : (Fintype.card Z_dest : ℚ) = (Fintype.card Ω₀ : ℚ) * ((H : ℚ) * H) := by
-    have c := Fintype.card_congr destEquiv
-    simp only [Fintype.card_prod, Fintype.card_fin] at c
-    exact_mod_cast c
-  have hlhs : (∑ ω, ∑ a, ∑ s, ind (I ω a s)) ≤ ∑ z : Z_dest, ind (I_dest z) := by
-    have e1 : (∑ ω, ∑ a, ∑ s, ind (I ω a s)) =
-        ∑ x : Ω₀ × Fin H × Fin H, ind (I x.1 x.2.1 x.2.2) := by
-      simp only [Fintype.sum_prod_type]
-    rw [e1, ← destEquiv.sum_comp]
-    exact sum_le_sum fun z _ => ind_le_one_of _ _ (hI_tr z)
-  have hrhs : (∑ z : Z_dest, kcOf (Pp_dest z)) ≤ ∑ ω, ∑ a, ∑ s, Kc ω a s := by
-    have e2 : (∑ ω, ∑ a, ∑ s, Kc ω a s) =
-        ∑ x : Ω₀ × Fin H × Fin H, Kc x.1 x.2.1 x.2.2 := by
-      simp only [Fintype.sum_prod_type]
-    rw [e2, ← destEquiv.sum_comp]
-    exact sum_le_sum fun z _ => hKc_tr z
-  have hmul : 119808 * Short2755.Windows.floorQ * (∑ z : Z_dest, kcOf (Pp_dest z)) ≤
-      119808 * Short2755.Windows.floorQ * ∑ ω, ∑ a, ∑ s, Kc ω a s :=
-    mul_le_mul_of_nonneg_left hrhs (by unfold Short2755.Windows.floorQ; positivity)
-  rw [hcard] at hfib
-  linarith
-
 #print axioms placedExchange
 #print axioms placedExchange_table
 #print axioms hL_pop_of_preExchange
-#print axioms hI_pop_of_dest_fibers
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
