@@ -69,6 +69,38 @@ def replay(tmp):
     heavy = Fraction(109 * 4002, 4379) + Fraction(5284316 + 390492639 + 9286386 + bill, 2**20)
     assert heavy <= Fraction(71358, 100)
     print("heavy µG", heavy, float(heavy))
+    for size in (8, 4, 2, 1):
+        leaves = split_counts(counts, size)
+        print("dates per leaf, leaves, runs, largest", size, len(leaves), sum(leaves), max(leaves))
+
+
+def split_counts(counts, size):
+    """Charge each unique shared layer once within an aligned leaf."""
+    leaves = []
+    for group in range(len(GROUPS)):
+        offset = group * 120
+        cursor = offset
+        paths = {}
+        for j in range(36, 44):
+            if j % 2:
+                parent, start = j - 1, j - 9
+            elif j == 36:
+                parent, start = None, 0
+            elif j == 38:
+                parent, start = 36, 24
+            else:
+                parent, start = 38, 28
+            path = [] if parent is None else paths[parent][:start]
+            for turn in range(start, j + 1):
+                assert counts[cursor][1] == turn
+                path.append(cursor)
+                cursor += 1
+            paths[j] = path
+        assert cursor == offset + 120
+        for first in range(36, 44, size):
+            used = {row for j in range(first, first + size) for row in paths[j]}
+            leaves.append(sum(counts[row][5] for row in used))
+    return leaves
 
 
 def work(rows):

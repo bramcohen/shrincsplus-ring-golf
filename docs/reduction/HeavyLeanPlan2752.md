@@ -49,3 +49,18 @@ Thus the fallback misses the slower scenario once fixed costs are reserved. The 
 ## First decision
 
 After paper clearance, submit the common proofs and a pilot for Heavy16Q30. Measure a phase-one layer, the full leaf and its exported replay separately. Include packet preparation and the terminal comparisons, and verify that common layers really reduce once. Charge any extra fixed costs against the 400 seconds, then recompute the required throughput as N divided by the remaining seconds per pass. Reject or revise the schedule if the projected full pass exceeds 2000 seconds, any process exceeds 10 GiB or bundling exceeds the manifest allowance. If sharing is lost, recalculate the run count from the repeated paths before extrapolating. A successful pilot would still leave the full clean verifier test outstanding.
+
+## If a leaf exhausts memory
+
+Use [heavy_projected.py](scripts/heavy_projected.py) to count the effect of splitting at aligned boundaries. Give each logged layer a unique index. For date 36 take layers 0 through 36. Date 38 inherits the first 24 from 36. Dates 40 and 42 inherit the first 28 from 38. Each odd j inherits the first j−9 from j−1. Append the new layers in the log for that date. The inherited state includes the accumulated loss and the new portion begins before the first date-dependent transition. Thus recomputing inherited layers outside the original module changes neither the endpoint checks nor the charged price. Take the union of the layer indices within a leaf and sum its run counts. Within-leaf sharing still needs implementation and measurement.
+
+For m leaves set the fixed allowance per pass to 346 + 6m seconds and the source estimate to 1539521 + 434176 + 72 × 256 + 1024m bytes. Charge all leaves together before rounding elapsed time up. The memory column is the per-run contribution alone at 1 KiB/run.
+
+| Dates per leaf | m | Runs | Largest leaf | GiB | Bytes | Two passes at 19000/s | Required runs/s |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|8|9|23157000|3755584|3.59|2001345|3238 s|14474|
+|4|18|25391298|2156049|2.06|2010561|3581 s|16424|
+|2|36|29483960|1442858|1.38|2028993|4228 s|20504|
+|1|72|39060867|972593|0.93|2065857|5668 s|31965|
+
+For a four-date split sum the two partial endpoint inequalities before applying the extension charge. Applying a separate ceiling to each half can change the price. Try the four-date schedule first if the eight-date peak is too high. At 19000/s smaller leaves would need improved throughput or lower overhead.
