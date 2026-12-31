@@ -143,3 +143,19 @@ Each dropped axiom command names a unique original declaration in the same file.
 | Uniform2752FinalPProductCell17_16Data | roundOffers_Oe17_16 | cellTableV2_17_16Of, cellTableV2_17_16, cellTable17_16 |
 
 Sixteen identifiers have no remaining whole-word occurrence in their corresponding minified files. The one remaining occurrence of sizes is the field initializer in candidate. It is distinct from the removed theorem Alias29.Images.sizes. This is a source audit. A zero-query module supplies no evidence of equality between built axiom reports.
+
+## B003 matched result
+
+W22.I21 | stage 2 | astra-w22 | high extrapolation risk | 17 original processes against one merged process | 0 incremental μG and B | −27.52 CPU s in this pair
+
+Both jobs passed. Every target compiled fresh. The two manifests have exactly the same 19 cached dependency triples of module, source digest and trace. The axiom reports match as multisets of 21 complete lines. The source reconstruction above checks the relationship between the 17 marked originals and the bundle.
+
+| Job | User | System | CPU | Sum real | Max process RSS B | Clipped CPU |
+|---|---:|---:|---:|---:|---:|---:|
+| 060136 orig003 | 115.27 | 15.98 | 131.25 | 180.68 | 4326129664 | 67.92 |
+| 042812 pilotB003 | 98.77 | 4.96 | 103.73 | 120.99 | 6919290880 | 95.77 |
+| Merged minus originals | −16.50 | −11.02 | −27.52 | −59.69 | +2593161216 | +27.85 |
+
+Measured gross CPU fell 20.97%. Dividing the net saving by 16 eliminated processes gives 1.72 s per process in this case. The launch-only prediction overstates the saving by 122.88 s. All 17 original system times were below the 6.4 s clipping threshold. The amount subtracted by clipping fell from 63.33 to 7.96 s, a difference of 55.37 s, partly offset by the 27.85 s increase in clipped CPU. These are accounting identities. They do not isolate actual startup cost. The largest original RSS came from Alias29Eval4207, which also had the largest gross CPU at 16.57 s. Sum real does not measure parallel completion time.
+
+Timing snapshot 55c5a3f25117a220fce88b68a18e99ac5bf5e9c8914dc6f731e6eaf825bc6ad2. Control report df5799414c02d4c08e6ae397d5e8916b81e08e2259acac85d21e57337614e2b2 includes 30 provisional untimed40b records excluded from this comparison. I16 incremental report 0f49d0b0622bb045f64b4600da6ad833a2f2966baef5b55e12c8ffa37db06052 gives 163 new exact matches, 3047.27 clipped seconds and 7760 unknowns.
