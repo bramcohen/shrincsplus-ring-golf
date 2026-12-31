@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 562. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (397), 6 (7). Risk low (214), med (272), high (76).
+Total 563. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (398), 6 (7). Risk low (214), med (273), high (76).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -212,6 +212,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.5.8 | Recover ordered HT3 builder queries for the retained startup prefix | 7.5 | 5 | w2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +971 B · attempted memory repair after interpreter failure bbbcaa9d3 |
 | 7.5.8.1 | Factor three abstract oracle binds before expanding a leaf walk step | 7.5.8 | 5 | w2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.8.2 | Combine the refresh and continuation trace with the final short group | 7.5.8 | 5 | w2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.8.3 | Specialize query coverage to the startup root after applying the footprint inclusion to an abstract computation | 7.5.8 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 8b4e4861d SignLogStartupRoot2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +374 B · startup footprint elaboration repair 8b4e4861d |
 | 7.5.9 | Initialize the zero range using the signing submission input | 7.5 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 93f4e903d SignLogBootBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +5 B · boot range and address rewrites 93f4e903d |
 | 7.5.9.1 | Cover all three mark words using the buffer address returned by mark_nat | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 93f4e903d SignLogBootBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.9.2 | Expand the excluded end range before using the mark address and distinguish successive layers by constructors | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate bac0d552a LowerLeafBankProof.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +20 B · lower bank proof elaboration repair bac0d552a |
