@@ -32,24 +32,24 @@ variable {result : Option ℕ} {r : ℕ} {l o : MachineState}
 open Stores.Owner.Lazy (source)
 variable {d w y z : MachineState} {target : ℕ}
 
-theorem tipReturn (f : Front x d w target y z a b) (held : Held a b s t)
-    (old : Both x A c L s t) (leaf : h.count ≤ j) (hi : j < 2*h.count)
+theorem tipReturnFor {D : MenuRelation} [MenuMoves D] {oracle : Hash}
+    (la : OfferAt x.p s) (lb : OfferAt x.p t)
+    (reads : TipReads x.h oracle x.p A c L s t j) (answers : Sides.RootAnswers x.h oracle x.p)
+    (old : BothFor D x A c L s t) (leaf : h.count ≤ j) (hi : j < 2*h.count)
     (left : AtTip h c s j) (right : AtTip h c t j)
     (spine : Spine h c s t j) (rest : Resting h A c s t 0) :
-    ∃ u v len M, OwnerWalk x.h x.p s t u v len ∧ Boundary x h u v M ∧
+    ∃ u v len M, OwnerWalkFor x.h oracle x.p s t u v len ∧ BoundaryFor D x h u v M ∧
       M+(6+len) ≤ rank A c L s j := by
   have size : 3 < h.count := by cases h <;> decide
-  have la := f.offers.1.move held.left
-  have lb := f.offers.2.move held.right
   obtain ⟨u,v,len,K,walk,book,out,_,cost⟩ :=
-    old.ok.book.tipRun x.h old.ctx.data la lb leaf hi left right old.twins
+    old.ok.book.tipRunFor x.h reads answers la lb leaf hi left right old.twins
   obtain ⟨_,_,one,two,_⟩ := out.calls
   have l := left.finish old.ok.book.left leaf hi old.ctrl one
   have r := right.finish old.ok.book.right leaf hi old.ctrl' two
-  have next : Both x A (bump c j 1) K u v := by
+  have next : BothFor D x A (bump c j 1) K u v := by
     refine ⟨old.origins.tip old.ok.book.left leaf hi left la out,
       ⟨book,old.ok.fit.tip old.ok.book.left leaf hi left one⟩,
-      ⟨old.ctx.desc.tip old.ok.book walk leaf hi left right la lb out.toExtended,old.ctx.data.move l.copy r.copy⟩,
+      ⟨old.ctx.desc.tip old.ok.book walk leaf hi left right la lb out.toExtended,MenuMoves.move old.ctx.data l.copy r.copy⟩,
       old.dir.tip old.ctx.desc old.ok.book la walk leaf hi left right out.toExtended,
       headUpdate old.heads l.update,l.active,r.active,old.space.update l.update,
       old.other.update r.update,l.control,r.control,out.flag,?_⟩
@@ -61,6 +61,18 @@ theorem tipReturn (f : Front x d w target y z a b) (held : Held a b s t)
     after idle l.pc r.pc (by rw [l.ptr,← src]) (by rw [r.ptr,← src])
   exact ⟨u,v,len,_,walk,.fresh fresh,
     Reserve.rankTip leaf hi old.left.toInventory left.room wait.left src l.update cost A⟩
+
+#print axioms tipReturnFor
+
+theorem tipReturn (f : Front x d w target y z a b) (held : Held a b s t)
+    (old : Both x A c L s t) (leaf : h.count ≤ j) (hi : j < 2*h.count)
+    (left : AtTip h c s j) (right : AtTip h c t j)
+    (spine : Spine h c s t j) (rest : Resting h A c s t 0) :
+    ∃ u v len M, OwnerWalk x.h x.p s t u v len ∧ Boundary x h u v M ∧
+      M+(6+len) ≤ rank A c L s j :=
+  tipReturnFor (D := MenuData) (oracle := x.h) (f.offers.1.move held.left) (f.offers.2.move held.right)
+    (fun _ _ => Sides.ProbeReads.single old.ctx.data) (by intro s _ g l r; rfl)
+    old leaf hi left right spine rest
 
 theorem Seeking.tip (a' : Seeking x A c L s t j)
     (leaf : h.count ≤ j) (room : endAt s j < limitAt s j)

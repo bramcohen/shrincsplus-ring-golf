@@ -105,11 +105,18 @@ theorem Book.appendTip {oracle : Hash} (a : Book A c L s t) (leaf : h.count ≤ 
     (a.left.apart left.space lo hi left.room l x) (a.right.apart right.space lo hi right.room r y)
     (fun i lt => ofTip leaf (out.rows i lt))
 
-theorem Book.tipRun (a : Book A c L s t) (q : Hash) (data : MenuData h s t)
+def TipReads (q z : Hash) (p : Place) (A c : ℕ → ℕ) (L : Finset (Slot h))
+    (s t : MachineState) (j : ℕ) :=
+  ∀ o : Fin h.count,
+  (OwnerMenu.args s (Stores.Owner.Heap.baseAt j) (A j) (c j)).owner.toNat = o.val →
+  Sides.ProbeReads q z p (OwnerMenu.args s (Stores.Owner.Heap.baseAt j) (A j) (c j)) o L s t
+
+theorem Book.tipRunFor (a : Book A c L s t) (q : Hash) {oracle : Hash}
+    (data : TipReads q oracle p A c L s t j) (answers : Sides.RootAnswers q oracle p)
     (la : OfferAt p s) (lb : OfferAt p t) (leaf : h.count ≤ j) (hi : j < 2*h.count)
     (left : AtTip h c s j) (right : AtTip h c t j) (twins : t.getReg .x26 = s.getReg .x26) :
-    ∃ u v len M, OwnerWalk q p s t u v len ∧ Book A (bump c j 1) M u v ∧
-      Append.BornExtended q p L M s t u v h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j) ∧
+    ∃ u v len M, OwnerWalkFor q oracle p s t u v len ∧ Book A (bump c j 1) M u v ∧
+      Append.BornExtendedFor q oracle p L M s t u v h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j) ∧
       L ⊆ M ∧ len + Cache.credit M ≤ 264 + 7*c j + Cache.credit L := by
   obtain ⟨l,number⟩ := left.entry a.left leaf hi
   obtain ⟨r,number'⟩ := right.entry a.right leaf hi
@@ -122,8 +129,8 @@ theorem Book.tipRun (a : Book A c L s t) (q : Hash) (data : MenuData h s t)
     unfold OwnerMenu.args
     rw [number]
     exact small (by omega)
-  obtain ⟨u,v,len,M,one,two,out,sub,price⟩ := Append.runBorn (o := o) q (oracle := q)
-    (Sides.ProbeReads.single data) (by intro s _ g l r; rfl) a.cache la lb l r
+  obtain ⟨u,v,len,M,one,two,out,sub,price⟩ := Append.runBorn (o := o) q
+    (data o own) answers a.cache la lb l r
     same own (a.tip leaf hi) left.active.pass right.active.pass twins
   obtain ⟨_,_,x,y,_⟩ := out.calls
   exact ⟨u,v,len,M,⟨(tipPreserves l x).1,(tipPreserves r y).1,⟨len,one,le_rfl⟩,
@@ -134,5 +141,5 @@ theorem Book.tipRun (a : Book A c L s t) (q : Hash) (data : MenuData h s t)
 #print axioms ofTip
 #print axioms AtTip.entry
 #print axioms Book.appendTip
-#print axioms Book.tipRun
+#print axioms Book.tipRunFor
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

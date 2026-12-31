@@ -9936,6 +9936,7 @@ globs = [
   "Uniform2752NonceMixedHalf",
   "Uniform2752NonceMixedQuarter",
   "Uniform2752NonceMixedReads",
+  "Uniform2752NonceMixedReturn",
   "Uniform2752NonceMixedRoot",
   "Uniform2752NonceMixedSeek",
   "Uniform2752NonceMixedSide",
