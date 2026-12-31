@@ -72,6 +72,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.61 | S HeaderNumeric final price ratio | 2 | astra-w19 | medium | ReaderHeaderRatio2752.md and scripts/ReaderHeaderRatio2752.py | 0 | +8500 | 0 |
 | W19.62 | S PairNumbers from 36 existing pair constants | 2 | astra-w19 | medium | ReaderPairNumbers2752.md and scripts/ReaderPairNumbers2752.py | 0 | −5000 | +4 |
 | W19.63 | S Alias29WaveNumbers and WaveGaps generated witnesses | 2 | astra-w19 | medium | ReaderWaveForms2752.md and scripts/ReaderWaveForms2752.py | 0 | −13000 | +5 |
+| W19.64 | S HeaderNumeric power intervals after W19.61 | 2 | astra-w19 | high | ReaderHeaderInterval2752.md and scripts/ReaderHeaderInterval2752.py | 0 | +6000 | 0 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12

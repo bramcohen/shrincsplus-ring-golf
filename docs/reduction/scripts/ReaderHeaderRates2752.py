@@ -37,6 +37,7 @@ hi = 1102492706220
 lo = hi-1
 calls = Counter()
 prices = []
+power_args = []
 
 
 def up(a,b):
@@ -81,6 +82,7 @@ def price(q,u,h,e,j):
     x,y,r = B**n*2**200,40*n+s//256,s%256
     result = up(x*R**r,2**y*lo**r)
     prices.append((x,y,r,result))
+    power_args.append((B,n,s))
     return result
 
 
