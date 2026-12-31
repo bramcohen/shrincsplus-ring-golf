@@ -30,7 +30,25 @@ def addr (b : ℕ) (s : State) : Address :=
   if b = 11 ∧ ¬goodEnd s then ⟨0,0,0⟩
   else ⟨s.1.val,s.2.1.val,s.2.2.1.val⟩
 
-def mark (b : ℕ) (_ x : State) : Prop := b < 9 ∧ x.2.2.2 = true
+/-- At the last block read the bit on the incoming vertex.
+Both late blocks use the bit of vertex 10. See InteriorTailMark2752. -/
+def mark (b : ℕ) (s x : State) : Prop :=
+  if b = 10 then s.2.2.2 = true else x.2.2.2 = true
+
+theorem mark_early {b : ℕ} (hb : b < 9) (s x : State) :
+    mark b s x ↔ x.2.2.2 = true := by
+  rw [mark, if_neg (show b ≠ 10 by omega)]
+
+open InteriorFoldRecur in
+theorem mark_tail (v : Fin 11 → State) (s : State) :
+    mark 10 (vert s v (9 : Fin 11).succ) (v 10) ↔ mark 9 (vert s v 9) (v 9) := by
+  rw [vert, Fin.cons_succ] <;> exact Iff.rfl
+
+theorem late_test (prev exits : ℕ) (h : exits ≤ 33) :
+    let lo := if prev = 0 then 0 else 33
+    (lo = 0 ∨ lo < exits) ↔ prev = 0 := by
+  dsimp only
+  split <;> omega
 
 variable {k : Fin 3} {q : ℕ}
 
@@ -63,21 +81,33 @@ def admits (x : Desc k q) (c : Case) (b : ℕ) : Bool :=
   if h : b < 9 then
     let lo := lowerLimit selected k q c
     decide (lo = 0 ∨ lo + extra k ⟨b,h⟩ < exits9 x ⟨b,h⟩)
-  else false
+  else if b = 9 then decide (lowerLimit selected k q c = 0) else false
 
 def trace (c : Case) (x : Desc k q) : Program.Trace State 11 :=
   ((0,0,x.blockCenters 0,false), fun b =>
     (change x (b.val+1), flag x (b.val+1), x.blockCenters b.succ, admits x c b.val))
 
+theorem trace_tail (x : Desc k q) (c : Case) (s : State) :
+    mark 9 s ((trace c x).2 9) ↔ lowerLimit selected k q c = 0 := by
+  change decide (lowerLimit selected k q c = 0) = true ↔ _
+  simp only [decide_eq_true_eq]
+
+theorem trace_tail_clear (x : Desc k q) (c : Case) :
+    ((trace c x).2 10).2.2.2 = false := rfl
+
 theorem trace_marks (g : Program State) (hm : g.mark = mark) (x : Desc k q) (c : Case) :
     g.exitMarks (trace c x) (by decide) selected k q c (exits9 x) := by
   intro b hb
-  rw [hm]
-  refine ⟨b.isLt, ?_⟩
+  rw [hm, mark_early b.isLt]
   change admits x c b.val = true
   simp only [admits, dif_pos b.isLt, decide_eq_true_eq]
   exact hb
 
+#print axioms mark_early
+#print axioms mark_tail
+#print axioms late_test
+#print axioms trace_tail
+#print axioms trace_tail_clear
 #print axioms state_size
 #print axioms trace_marks
 end
