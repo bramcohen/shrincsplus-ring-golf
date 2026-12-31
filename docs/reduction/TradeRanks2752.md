@@ -63,11 +63,12 @@ The two directions compare alternative proofs of the same bound.
 The split purchase starts with both endpoints present and **no
 split**. Its exact gain is 390492639 + 9286386 + 21242 − 388974387
 − 9278169 = 1547711 ticks. The ledger already uses the split.
-Tightening that entry alone yields only 1526469 ticks. The three
-sweep purchases start at **287 brackets**, both endpoints and the
+Tightening that entry alone yields only 1526469 ticks. The four
+reverse sweep purchases start at **287 brackets**, both endpoints and the
 split retained. Subtract the new cap from 5335126 and the new time
-saving from 703. Each keeps the same 4096 B interpreter allowance.
-There is no such purchase against 624. These are alternative starting
+saving from 703. All but H624 keep the same 4096 B interpreter allowance.
+H624 also removes the interpreter if it has no other user.
+None of these reversals buys anything against 624. These are alternative starting
 points, never additive credits. H345 and H565 denote the destination
 in the buy table. See NonceTradesAudit2752 at f00f24615.
 
@@ -98,20 +99,52 @@ conditional package saving 946465 B and 153.151736 s while buying
 shared banks. With fees the modeled direct and joint Walk residual
 alone is 2694.082932 s, still over 1400 s.
 
+### Purchases from the tight 624 baseline
+
+Use HeavyBuy2752 at a4d6e6833 on bramcohen/astra-w20-census.
+B4one inserts 4 at width 32 and load 46. Row 3.1.3.1 is B4eight,
+inserting 4 at widths 16 and 32 on loads 46–49. B4all, B6all and
+B10all insert the named endpoint at all three widths over those
+loads. B4610 inserts all three together. Choose at most one.
+The purchase column assumes a shared interpreter. The pair and
+three-change tables charge its full 4096 B once from bare 624.
+Each purchase can fund a change at the independent load 29.
+
+For B4one and B4eight the reported 287 masks are 0xbf. They keep
+3 and 5 consecutive, hence the unrounded local reduction r is
+unchanged when adding 4. For any total x including the original
+bracket, write r = n + f with n integral and 0 ≤ f < 1. Then
+ceil(x) − ceil(x−r) = n + ceil(x) − ceil(x−f), either n or n+1.
+Thus subtracting one from each observed integer gain covers any
+change to the other terms before rounding. In the last table the
+287 charge is 50810 ticks. The eight-row purchase with deletion
+of 20 therefore leaves at least 270817 − 8 − 50810 − 3 = 219996
+ticks. The one-row choice trades some margin for 14 more seconds.
+Neither conclusion extrapolates to a mask missing a neighbor.
+
+Ledger starts with the existing split and both endpoints at 624.
+Its zero resource change assumes the same proof before weakening.
+Cuts starts with tight split, 20 deleted, 287 brackets and four
+raised cuts. Returning to the original cuts permits spending
+5801368 − 5335126 ticks to go to 221, leaving 276240 ticks
+and saving 840 − 703 − 48 = 89 s. See ReaderTradePairs2752
+at 9eca18d81 on bramcohen/astra-w21-measure. These comparisons
+cannot be claimed from a design that already uses those tightenings.
+
 ### Savings in s per μG
 
 | Row | Candidate | μG | Saved s | Saved B | s/μG |
 |---|---|---:|---:|---:|---:|
 | 3.2.3.1 | merge (13,33] in both rows, omit rates 50/52/53 | 0.000003 | 1,170 | 268,230 | 390,000,000.00 |
 | H435 | 435 sweep brackets | 0.000990 | 394 | -4,096 | 397,979.80 |
+| 6.1.3 | broad rank envelope and one late entrant | 0.866222806 | 63,243.93168 | -95,000 | 73,011.16 |
 | W7 | Joint rank, hot cap and panel 7 | 0.924123373 | 63,687.27423 | -120,000 | 68,916.42 |
 | H345 | 345 sweep brackets | 0.009853 | 582 | -4,096 | 59,068.30 |
 | H13 | Drop endpoint 13 | 0.0349884033203125 | 1,170 | 265,119 | 33,439.65 |
-| 6.1.3 | broad rank envelope and one late entrant | 2 | 63,243.93168 | -95,000 | 31,621.97 |
 | 3.1.3 | 287 sweep brackets, alternatives in HeavyTrades | 0.048457 | 703 | -4,096 | 14,507.71 |
 | H265 | 265 sweep brackets | 0.097353 | 748 | -4,096 | 7,683.38 |
+| 6.1.3.2 | terminal panel pooling at seven | 0.057900567 | 443.34255 | -25,000 | 7,656.96 |
 | 6.1.2 | open ranks from six entrants | 0.028091 | 168.117936 | -20,000 | 5,984.76 |
-| 6.1.3.2 | terminal panel pooling at seven | 0.14 | 443.34255 | -25,000 | 3,166.73 |
 | H221 | 221 sweep brackets | 0.493100 | 840 | -4,096 | 1,703.51 |
 | H194 | 194 sweep brackets | 1.786750 | 896 | -4,096 | 501.47 |
 | 10.7.6.2 | D8→16 model | 27.15 | 5,040 | 0 | 185.64 |
@@ -134,11 +167,11 @@ alone is 2694.082932 s, still over 1400 s.
 | 6.2.3 | 27 removals | 0.961780548095703125 | 13.33428 | -4,096 | -4,258.77 |
 | H221 | 221 sweep brackets | 0.493100 | 840 | -4,096 | -8,306.63 |
 | H265 | 265 sweep brackets | 0.097353 | 748 | -4,096 | -42,073.69 |
-| 6.1.3 | broad rank envelope and one late entrant | 2 | 63,243.93168 | -95,000 | -47,500.00 |
 | 3.1.3 | 287 sweep brackets, alternatives in HeavyTrades | 0.048457 | 703 | -4,096 | -84,528.55 |
+| 6.1.3 | broad rank envelope and one late entrant | 0.866222806 | 63,243.93168 | -95,000 | -109,671.55 |
 | W7 | Joint rank, hot cap and panel 7 | 0.924123373 | 63,687.27423 | -120,000 | -129,852.79 |
-| 6.1.3.2 | terminal panel pooling at seven | 0.14 | 443.34255 | -25,000 | -178,571.43 |
 | H345 | 345 sweep brackets | 0.009853 | 582 | -4,096 | -415,710.95 |
+| 6.1.3.2 | terminal panel pooling at seven | 0.057900567 | 443.34255 | -25,000 | -431,774.70 |
 | 6.1.2 | open ranks from six entrants | 0.028091 | 168.117936 | -20,000 | -711,971.81 |
 | H435 | 435 sweep brackets | 0.000990 | 394 | -4,096 | -4,137,373.74 |
 
@@ -182,25 +215,60 @@ By positive time estimate, the zero-cost order is V1 (460.8 s), V3 (449.28 s), 4
 
 | Buy | Alternative | μG bought | Added s | Added B | μG/s | μG/B |
 |---|---|---:|---:|---:|---:|---:|
-| 6.2.3 | strict pair ceilings | 5.99395275115966796875 | 2 | 4096 | 2.996976376 | 0.001463367 |
+| Ledger | tighten existing split | 1.45575428009033203125 | 0 | 0 | — | — |
+| 6.2.3.1 | strict pair ceilings | 5.99395275115966796875 | 2 | 4096 | 2.996976376 | 0.001463367 |
 | 6.1 | retain sum before weakening | 4.579066021 | 2 | 4096 | 2.289533010 | 0.001117936 |
+| B4one | extra cuts on 624, interpreter shared | 0.135219573974609375 | 3 | 1024 | 0.045073191 | 0.000132050 |
 | 3.2.4 | tight split from unsplit | 1.47601222991943359375 | 60 | 0 | 0.024600204 | — |
+| 3.1.3.1 | B4eight on 624, interpreter shared | 0.25827121734619140625 | 17 | 1024 | 0.015192425 | 0.000252218 |
+| Cuts | restore four cuts from raised | 0.7080860137939453125 | 48 | 0 | 0.014751792 | — |
+| B4all | extra cuts on 624, interpreter shared | 0.2589435577392578125 | 26 | 1024 | 0.009959368 | 0.000252875 |
+| B4610 | extra cuts on 624, interpreter shared | 0.351367950439453125 | 76 | 2048 | 0.004623263 | 0.000171566 |
+| B6all | extra cuts on 624, interpreter shared | 0.08595752716064453125 | 26 | 1024 | 0.003306059 | 0.000083943 |
 | H345 | refine 287 to 345 | 0.03860378265380859375 | 121 | 0 | 0.000319040 | — |
+| B10all | extra cuts on 624, interpreter shared | 0.00646305084228515625 | 26 | 1024 | 0.000248579 | 0.000006312 |
 | 3.1.3 | refine 287 to 435 | 0.047466278076171875 | 309 | 0 | 0.000153613 | — |
 | H565 | refine 287 to 565 | 0.0484561920166015625 | 580 | 0 | 0.000083545 | — |
+| H624 | restore 624 from 287 | 0.0484561920166015625 | 703 | -4096 | 0.000068928 | — |
 
 ### Compatible pairs with a net saving
 
 | Buy | Spend | Ticks left | Net saved s | Net saved B |
 |---|---|---:|---:|---:|
+| H624 | 3.2.3.1 | 50,807 | 467 | 272,326 |
+| H624 | H13 | 14,122 | 467 | 269,215 |
+| Ledger | 3.2.3.1 | 1,526,466 | 1,170 | 268,230 |
 | 3.2.4 | 3.2.3.1 | 1,547,708 | 1,110 | 268,230 |
 | H345 | 3.2.3.1 | 40,476 | 1,049 | 268,230 |
 | 3.1.3 | 3.2.3.1 | 49,769 | 861 | 268,230 |
 | H565 | 3.2.3.1 | 50,807 | 590 | 268,230 |
+| Ledger | H13 | 1,489,781 | 1,170 | 265,119 |
 | 3.2.4 | H13 | 1,511,023 | 1,110 | 265,119 |
 | H345 | H13 | 3,791 | 1,049 | 265,119 |
 | 3.1.3 | H13 | 13,084 | 861 | 265,119 |
 | H565 | H13 | 14,122 | 590 | 265,119 |
+| B4one | 3.2.3.1 | 141,785 | 1,167 | 263,110 |
+| 3.1.3.1 | 3.2.3.1 | 270,814 | 1,153 | 263,110 |
+| B4all | 3.2.3.1 | 271,519 | 1,144 | 263,110 |
+| B6all | 3.2.3.1 | 90,130 | 1,144 | 263,110 |
+| B10all | 3.2.3.1 | 6,774 | 1,144 | 263,110 |
+| B4610 | 3.2.3.1 | 368,433 | 1,094 | 262,086 |
+| B4one | H13 | 105,100 | 1,167 | 259,999 |
+| 3.1.3.1 | H13 | 234,129 | 1,153 | 259,999 |
+| B4all | H13 | 234,834 | 1,144 | 259,999 |
+| B6all | H13 | 53,445 | 1,144 | 259,999 |
+| B4610 | H13 | 331,748 | 1,094 | 258,975 |
+| Cuts | H221 after H287 | 276,240 | 89 | 0 |
+| Ledger | 3.4.4 | 783,987 | 48 | 0 |
+
+### Tight 624 to 287 with extra cuts and one deletion
+
+| Buy | Endpoint spend | Minimum ticks left | Net saved s | Net saved B |
+|---|---|---:|---:|---:|
+| B4one | 3.2.3.1 | 90,974 | 1,870 | 263,110 |
+| B4one | H13 | 54,289 | 1,870 | 259,999 |
+| 3.1.3.1 | 3.2.3.1 | 219,996 | 1,856 | 263,110 |
+| 3.1.3.1 | H13 | 183,311 | 1,856 | 259,999 |
 
 ## Alternatives and audit trail
 
@@ -222,7 +290,9 @@ By positive time estimate, the zero-cost order is V1 (460.8 s), V3 (449.28 s), 4
 * **W7** uses WalkPooledSweep2752 at 8d89e7cef on
   bramcohen/astra-w17-census with the two separate source
   allowances from 6.1.3 and 6.1.3.2. Replace both provisional
-  prices by the single joint increment. The added terminal
+  prices by the single joint increment. WalkRankSweep2752 at
+  222a31f13 splits it into 0.866222806 and 0.057900567.
+  The latter requires the former. The added terminal
   saving is (78347969 − 34013714) · 0.000010 s. After 6.1.2
   the joint charge is 1016.601808 + 114.388820784 +
   1.382519568 = 1132.373148352 μG. This leaves 3.626851648

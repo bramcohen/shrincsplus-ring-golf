@@ -69,6 +69,16 @@ def read():
     for n, cap in [(345, 5294647), (565, 5284316)]:
         buys[f'H{n}'] = (f'refine 287 to {n}', 5335126 - cap,
                          entries['3.1.3'][2] - entries[f'H{n}'][2], 0)
+    if entries['6.1.3'][1] + entries['6.1.3.2'][1] != entries['W7'][1]:
+        raise ValueError('Walk increment mismatch')
+    for k, gain, time, cost in [
+            ('B4one', 141788, 3, 1024), ('B4all', 271522, 26, 1024),
+            ('B6all', 90133, 26, 1024), ('B10all', 6777, 26, 1024),
+            ('B4610', 368436, 76, 2048)]:
+        buys[k] = ('extra cuts on 624, interpreter shared', gain, time, cost)
+    buys['Ledger'] = 'tighten existing split', 1526469, 0, 0
+    buys['H624'] = 'restore 624 from 287', 50810, 703, -4096
+    buys['Cuts'] = 'restore four cuts from raised', 742482, 48, 0
     return entries, buys
 
 
@@ -90,20 +100,45 @@ def combinations(entries, buys):
         raise ValueError('sweep baseline changed')
     common = {'3.2.3.1', 'H13', '3.4.4'}
     compatible = {'3.2.4': common | sweep.keys(), '3.1.3': common | {'3.2.4'}}
-    for k in ('H345', 'H565'):
+    compatible['Ledger'] = compatible['3.2.4']
+    compatible['Cuts'] = {'H221 after H287'}
+    ticks['H221 after H287'] = ticks['H221'] - ticks['3.1.3']
+    for k in ('H345', 'H565', 'H624'):
         compatible[k] = compatible['3.1.3']
     low = {'6.1.2', 'W7', '6.2', '6.1.3'}
     compatible['6.1'] = low | {'6.2.3'}
-    compatible['6.2.3'] = low - {'6.2'}
+    compatible['6.2.3.1'] = low - {'6.2'}
+    extras = {'B4one', '3.1.3.1', 'B4all', 'B6all', 'B10all', 'B4610'}
+    for k in extras:
+        compatible[k] = {'3.2.3.1', 'H13'}
     for k in low | {'6.2.3'}:
         ticks[k] = entries[k][1] * 2**20
     fees = {'6.1.3': D('783.47969'), 'W7': D('783.47969')}
     for buy, (_, gain, time, size) in buys.items():
         for spend in sorted(compatible[buy]):
-            _, _, saved, removed = entries[spend]
+            if spend == 'H221 after H287':
+                saved = entries['H221'][2] - entries['3.1.3'][2]
+                removed = 0
+            else:
+                _, _, saved, removed = entries[spend]
             balance, seconds, space = gain - ticks[spend], saved - time - fees.get(spend, 0), removed - size
+            if buy in extras:
+                space -= 4096  # install interpreter once from bare 624
             if min(balance, seconds, space) >= 0 and (seconds or space):
                 yield buy, spend, balance, seconds, space
+
+
+def mixed(entries, buys):
+    # Exactly the masks for which the neighboring endpoints are certified.
+    for buy, rows in [('B4one', 1), ('3.1.3.1', 8)]:
+        _, gain, time, size = buys[buy]
+        _, _, sweep_time, sweep_space = entries['3.1.3']
+        for endpoint, charge in [('3.2.3.1', 3), ('H13', 36688)]:
+            _, _, saved, removed = entries[endpoint]
+            net = gain - rows - (5335126 - 5284316) - charge
+            seconds, space = sweep_time + saved - time, sweep_space + removed - size
+            if min(net, seconds, space) >= 0 and (seconds or space):
+                yield buy, endpoint, net, seconds, space
 
 
 def tables():
@@ -139,11 +174,12 @@ def tables():
     yield '### Purchases by margin per added second\n'
     yield '| Buy | Alternative | μG bought | Added s | Added B | μG/s | μG/B |'
     yield '|---|---|---:|---:|---:|---:|---:|'
-    for key in sorted(buys, key=lambda k: D(buys[k][1]) / buys[k][2], reverse=True):
+    for key in sorted(buys, key=lambda k: D(buys[k][1]) / buys[k][2] if buys[k][2] else D('Infinity'), reverse=True):
         desc, gain, time, cost = buys[key]
         price = D(gain) / 2**20
-        per_byte = f'{price / cost:.9f}' if cost else '—'
-        yield f'| {key} | {desc} | {price} | {time} | {cost} | {price / time:.9f} | {per_byte} |'
+        per_byte = f'{price / cost:.9f}' if cost > 0 else '—'
+        per_second = f'{price / time:.9f}' if time else '—'
+        yield f'| {key} | {desc} | {price} | {time} | {cost} | {per_second} | {per_byte} |'
     yield ''
     yield '### Compatible pairs with a net saving\n'
     yield '| Buy | Spend | Ticks left | Net saved s | Net saved B |'
@@ -151,6 +187,13 @@ def tables():
     for buy, spend, gain, time, size in sorted(combinations(entries, buys),
                                                key=lambda v: (v[4], v[3]), reverse=True):
         yield f'| {buy} | {spend} | {gain:,} | {time:,} | {size:,} |'
+
+    yield ''
+    yield '### Tight 624 to 287 with extra cuts and one deletion\n'
+    yield '| Buy | Endpoint spend | Minimum ticks left | Net saved s | Net saved B |'
+    yield '|---|---|---:|---:|---:|'
+    for buy, endpoint, net, time, space in mixed(entries, buys):
+        yield f'| {buy} | {endpoint} | {net:,} | {time:,} | {space:,} |'
 
 
 if __name__ == '__main__':

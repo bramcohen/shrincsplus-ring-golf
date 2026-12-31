@@ -620,6 +620,7 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 3 | Close hH1 by LargePort.heavy_of_retained with 10^6 × largeBill coreHeavy ≤ 71358/100 | 711.717263898 | 14928558 | 13760 | ? | — |
 | 3.1 | sweepRetained for 78 live rows q ≥ 46 including sweepCharge | 5.039516449 | 273951 | 1220 | 0.0095 | — |
 | 3.1.3 | Compute the eight disjoint exit brackets at fixed endpoint prices | @3.1 | @3.1 | @3.1 | @3.1 | spend · +0.048457 μG / −703 s / +4096 B · 287 sweep brackets, alternatives in HeavyTrades ↔ buy · −49772 ticks / +309 s / 0 B · refine 287 to 435 |
+| 3.1.3.1 | Partition adjusted exits by 1,2,3,5,8,13,20,29 with block-zero width-16 adjustment two (direct computation) | @3.1 | @3.1 | @3.1 | @3.1 | buy · −270817 ticks / +17 s / +1024 B · B4eight on 624, interpreter shared |
 | 3.2 | firstRetained for 51 live rows q < 46 summing j < 26 with spillS | 372.402800560 | 12653262 | 9302 | 6.15 | — |
 | 3.2.3.1 | Supply Tables.front for every endpoint and supported flag at j < 36 | @3.2 | @3.2 | @3.2 | @3.2 | spend · +0.000003 μG / −1170 s / −268230 B · merge (13,33] in both rows, omit rates 50/52/53 |
 | 3.2.3.2 | Supply Tables.middle on the same domain for every j < s < 36 | @3.2 | @3.2 | @3.2 | @3.2 | spend · +0 μG / −0 s / −713310 B · donor dictionary by date |
@@ -635,11 +636,12 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 6 | Supply all three prices to the implication at 6.4 | 10375 | 40529261 | 75687 | 7.2 | — |
 | 6.1 | Supply both numerator families to retain_of_numerators for ∑ retainedAt ≤ 1136.123 | 1136 | 1818374 | 65767 | 7 | buy · −4.579066021 μG / +2 s / +4096 B · retain sum before weakening |
 | 6.1.2 | DirectNumerators for t=q−1 from final_sound.1 and 6.1.4 | 1016.573717 | @6.1 | 1314 | @6.1 | spend · +0.028091 μG / −168.117936 s / +20000 B · open ranks from six entrants |
-| 6.1.3 | WalkNumerators for t=q−1 from final_sound.2 and 6.1.4 | 113.464697411 | 523775 | 64453 | 7 | spend · +2 μG / −63243.93168 s / +95000 B · broad rank envelope and one late entrant |
+| 6.1.3 | WalkNumerators for t=q−1 from final_sound.2 and 6.1.4 | 113.464697411 | 523775 | 64453 | 7 | spend · +0.866222806 μG / −63243.93168 s / +95000 B · broad rank envelope and one late entrant |
 | 6.1.3.1 | walk_checked converts WalkChecks to FixedUnit.total ≤ firstLimit | @6.1.3 | @6.1 | @6.1.3 | @6.1 | REJECTED · WalkCombinedAge 21301 s loops vs 1100 s, no savings credited |
-| 6.1.3.2 | All active finalWidths conjuncts by load and width | @6.1.3 | 523775 | 64453 | 7 | spend · +0.14 μG / −443.34255 s / +25000 B · terminal panel pooling at seven |
+| 6.1.3.2 | All active finalWidths conjuncts by load and width | @6.1.3 | 523775 | 64453 | 7 | spend · +0.057900567 μG / −443.34255 s / +25000 B · terminal panel pooling at seven |
 | 6.2 | joint gives 2^20·totalCost exactRows ≤ 2530580843 via ticketJoint at 4271/2 | 2135.5 | 22533051 | 3920 | 7.2 | spend · +47 μG / −42.53485 s / −15000 B · strict binary profile |
-| 6.2.3 | price gives 257·exactSum f ≤ 572283269120 | @6.2 | @6.2 | @6.2 | @6.2 | spend · +0.961780548095703125 μG / −13.33428 s / +4096 B · 27 removals ↔ buy · −6285115 ticks / +2 s / +4096 B · strict pair ceilings |
+| 6.2.3 | price gives 257·exactSum f ≤ 572283269120 | @6.2 | @6.2 | @6.2 | @6.2 | spend · +0.961780548095703125 μG / −13.33428 s / +4096 B · 27 removals |
+| 6.2.3.1 | Sum cs75 to 2220768243 and multiply by 257 to check the budget | @6.2 | @6.2 | @6.2 | @6.2 | buy · −6285115 ticks / +2 s / +4096 B · strict pair ceilings |
 | 6.2.3.2 | Bound W·pairY / ((16·2^k)^q·2^200) by cs75 over 75 pairs | 2117.889636039734 | @6.2 | @6.2 | @6.2 | spend · +0 μG / −13.65260 s / +0 B · drop splits instead of binary profile |
 | 6.3 | late via Uniform2752LatePort.lateSum2752 gives lateSum ≤ 1144 | 1144 | 16177836 | 6000 | 6 | — |
 | 6.3.1.1 | lateDirect2752 uses Six.weighted to give pooled direct ≤ 723609753 | 690.0880365371704 | @6.3 | @6.3 | @6.3 | spend · +0 μG / +12.96620 s / −808473 B · lossless exponent predictor on shared banks |
