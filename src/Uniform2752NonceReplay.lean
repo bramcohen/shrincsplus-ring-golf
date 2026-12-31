@@ -12,13 +12,13 @@ set_option exponentiation.threshold 2000
 variable {P Z A : Type}
 
 /-- Classification is needed only on the clear witness, including paid misses.
-The externalAsk case ranges over every deleted nonce, including unexamined ones. -/
+The outsideAsk case ranges over every deleted nonce, including unexamined ones. -/
 theorem throughLaunch (w z : Z) (stop : ℕ) (run : Z → ℕ → A)
-    (deleted externalAsk released input : ℕ → Prop)
+    (deleted outsideAsk released input : ℕ → Prop)
     -- A5 visit trace (astra-w19), R9a scan (astra-w18).
-    (trace : ∀ i < stop, deleted i → externalAsk i)
+    (trace : ∀ i < stop, deleted i → outsideAsk i)
     -- All five genuine nonce packets (astra-w23).
-    (gateCoverage : ∀ i < stop, deleted i → externalAsk i → ¬ released i → input i)
+    (gateCoverage : ∀ i < stop, deleted i → outsideAsk i → ¬ released i → input i)
     -- ReaderGrantClosure2752 (astra-w16).
     (grantLocality : ∀ i < stop, ¬ released i)
     (clear : ∀ i < stop, ¬ input i)

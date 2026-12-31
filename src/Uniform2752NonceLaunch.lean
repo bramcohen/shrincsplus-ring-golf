@@ -54,7 +54,7 @@ def publicPaths : RealData M (Session CappedWriter.size) where
   stop := fun q => (h q).stop
   path := fun q side => if side then sessionAt v else sessionAt (h q).old
   deleted := fun q => deletedAt (h q).old.p (h q).old.tree (h q).old.x (place q) (h q).pair.zeros
-  externalAsk := fun q i => ∃ addr es, Ask (h q).old.p (h q).old.tree (h q).old.x i addr es
+  outsideAsk := fun q i => ∃ addr es, Ask (h q).old.p (h q).old.tree (h q).old.x i addr es
   released := fun q => releasedAt (g q).G (h q).old.x (h q).old.tree (g q).tape
     (place q) (h q).pair.zeros
   input := fun q => (h q).old.E

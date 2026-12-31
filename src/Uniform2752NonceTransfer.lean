@@ -20,16 +20,16 @@ structure RealData (P A : Type) where
   stop : P → ℕ
   path : P → Bool → ℕ → A
   deleted : P → ℕ → Prop
-  externalAsk : P → ℕ → Prop
+  outsideAsk : P → ℕ → Prop
   released : P → ℕ → Prop
   input : P → ℕ → Prop
   atCall : Fin (2^40) × Fin 15 → Option P
 
 structure RealFacts {A : Type} (d : RealData P A) : Prop where
   -- A5 visit trace (astra-w19), R9a paid scan (astra-w18).
-  trace : ∀ p i, i < d.stop p → d.deleted p i → d.externalAsk p i
+  trace : ∀ p i, i < d.stop p → d.deleted p i → d.outsideAsk p i
   -- Q.isQ at all five genuine addresses (astra-w23).
-  gateCoverage : ∀ p i, i < d.stop p → d.deleted p i → d.externalAsk p i →
+  gateCoverage : ∀ p i, i < d.stop p → d.deleted p i → d.outsideAsk p i →
     ¬ d.released p i → d.input p i
   -- ReaderGrantClosure2752 (astra-w16).
   grantLocality : ∀ p i, i < d.stop p → ¬ d.released p i
@@ -45,7 +45,7 @@ theorem distinct {A : Type} {d : RealData P A} (r : RealFacts d) : Function.Inje
   apply ordinalInj d.ord d.atCall
   intro p
   exact r.payment p (throughLaunch false true (d.stop p) (d.path p)
-    (d.deleted p) (d.externalAsk p) (d.released p) (d.input p)
+    (d.deleted p) (d.outsideAsk p) (d.released p) (d.input p)
     (r.trace p) (r.gateCoverage p) (r.grantLocality p) (r.clear p)
     (r.init p) (r.step p) _ le_rfl)
 

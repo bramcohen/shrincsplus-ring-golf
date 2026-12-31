@@ -11,9 +11,9 @@ variable {M A : Type} {N : ℕ}
 
 structure LaunchInputs (d : RealData M A) (place : M → P) : Prop where
   -- A5 visit trace (astra-w19), R9a paid scan (astra-w18).
-  trace : ∀ p i, i < d.stop p → d.deleted p i → d.externalAsk p i
+  trace : ∀ p i, i < d.stop p → d.deleted p i → d.outsideAsk p i
   -- Q.isQ at all five genuine addresses (astra-w23).
-  first : ∀ p i, i < d.stop p → d.deleted p i → d.externalAsk p i →
+  first : ∀ p i, i < d.stop p → d.deleted p i → d.outsideAsk p i →
     (∀ j < i, ¬ d.deleted p j) → Physical.FirstAsk (place p) (d.released p i) (d.input p i)
   -- ReaderGrantClosure2752 (astra-w16).
   grantLocality : ∀ p i, i < d.stop p → ¬ d.released p i

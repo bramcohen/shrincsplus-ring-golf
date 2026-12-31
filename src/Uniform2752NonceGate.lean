@@ -56,12 +56,12 @@ variable {A M : Type}
 /-- The model may count arbitrary later repeated asks. The first one
 already contradicts the clear witness. -/
 theorem gateCoverage (d : RealData M A) (place : M → P)
-    (trace : ∀ p i, i < d.stop p → d.deleted p i → d.externalAsk p i)
-    (first : ∀ p i, i < d.stop p → d.deleted p i → d.externalAsk p i →
+    (trace : ∀ p i, i < d.stop p → d.deleted p i → d.outsideAsk p i)
+    (first : ∀ p i, i < d.stop p → d.deleted p i → d.outsideAsk p i →
       (∀ j < i, ¬ d.deleted p j) → Physical.FirstAsk (place p) (d.released p i) (d.input p i))
     (grant : ∀ p i, i < d.stop p → ¬ d.released p i)
     (clear : ∀ p i, i < d.stop p → ¬ d.input p i) :
-    ∀ p i, i < d.stop p → d.deleted p i → d.externalAsk p i → ¬ d.released p i → d.input p i := by
+    ∀ p i, i < d.stop p → d.deleted p i → d.outsideAsk p i → ¬ d.released p i → d.input p i := by
   intro p i hi del _ _
   have ex : ∃ j, d.deleted p j := ⟨i,del⟩
   have lt := lt_of_le_of_lt (Nat.find_min' ex del) hi

@@ -26,7 +26,7 @@ theorem transferred (q : M) (i : ℕ) (lt : i ≤ (h q).stop) :
   let d := publicPaths place h g
   have a := (publicLaunch place h g inj).real
   exact throughLaunch false true (d.stop q) (d.path q)
-    (d.deleted q) (d.externalAsk q) (d.released q) (d.input q)
+    (d.deleted q) (d.outsideAsk q) (d.released q) (d.input q)
     (a.trace q) (a.gateCoverage q) (a.grantLocality q) (a.clear q)
     (a.init q) (a.step q) i lt
 
