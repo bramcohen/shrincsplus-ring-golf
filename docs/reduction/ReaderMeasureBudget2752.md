@@ -36,3 +36,81 @@ ten avoided starts save 165.31 seconds. This is conditional on
 the grouping passing the dependency, scope, heartbeat and peak
 checks. With no startup overhead the seconds saving vanishes.
 No change to a probability bound is required.
+
+## Single receipt path for the mask plan
+
+For the return-on-investment pass I recommend excluding the
+duplicate ordered receipt implementation from the final route.
+This is a source selection proposal. All files remain available
+on the branch. The accounting below uses the file sizes at
+71ea04776 and no import or build estimate beyond the original
+shared process scenario.
+
+The two sets below use names between ReaderInstalled and 2752.lean.
+
+| Files | Count | Bytes |
+|---|---:|---:|
+| ReceiptBound, ReceiptBuckets, ReceiptIndex, ReceiptInduct, ReceiptSelect, ReceiptSteps, ReceiptSplit | 7 | 59555 |
+| OfferOrder, OrderBudget, OrderTrace, Sequence, Win, Orders, FirstOrder | 7 | 29359 |
+
+The original reason for carrying a second traversal was the
+WinningOrder needed by the old plan in 4.5.1. The new proof
+uses 4.5.7 instead. Merely deleting the traversal would also
+delete LoggedAt needed by Catalog. The following construction
+preserves that part using the strengthened receipt already
+required for the lower nonce observation.
+
+Use the namespace of ReaderInstalledReceiptSplit and AtPair
+of NonceLowerReceipt2752 at 3cbcff74b. At the end of ringSplit
+take the stronger success branch below, quantifying only the
+variables not fixed by launch and cut. Here y abbreviates
+(result x .ht0).2.2.
+
+```lean
+    ∃ v t s a b, ReturnedOffer x v t ∧ LoggedAt x v ∧
+      Front x d w y u s a b ∧ ForwardStored x.h x.p x.entry s a ∧
+      AtPair x a b v t
+```
+
+Take s,a,b,f,log from firstSeeksForward on launch and
+cut.facts.2.1. Take rows from (RowRead.fromLog f launch log.erase).rows.
+Use the strengthened f.receipts over this f. At success it
+supplies the two physical prefixes and AtPair with exactly
+a,b. Open AtPair once as right,h,c,k,roots,reads,chosen.
+Construct AtSelection with the outer d,w,y,u,s,a,b, launch,
+f, ready and this very tuple. Together with the two prefixes
+this is ReturnedOffer. Construct LoggedAt with d,w,y,u,s,a,b,
+right,f,launch,log,k. The final three conjuncts are f,log and
+the original AtPair. Construct KeptHead with these same witnesses
+and the lower searches before eliminating the strengthened
+existential as in NonceLowerReceipt. Keep the failure branch of
+R9aPaymentSplit, adding the mask conclusion at the still present
+zero prefix as in ReaderNormalizedStart §5. Propagate the two
+strengthened alternatives through launchSplit and paidSplit.
+No ordered receipt continuation is required.
+
+In ReaderInstalledCatalog.loggedPaidCallback use this paidSplit
+in place of paidSplitForward. Drop OrderAt and orderWitness in
+Prior, LookupGrid and CatalogGrid, substituting the accepted
+mask hypothesis, failed-at-address elimination and final kept
+proof from ReaderMaskPlan. No new search under a manufactured
+first message is made. The original firstPaid file is left
+in the counted inventory because other comparisons may still
+use that construction. Keep PhysicalEvent and all Forward files
+in this scenario as well.
+
+The strengthened R9a route is shared with section 5. If that
+change is made there once, allow an additional 8192 bytes in
+one file for the section 4 projections and changed callers.
+This allowance is a planning assumption slightly above the
+7564 bytes of the entire earlier ReceiptSplit. Gross removal
+of 88914 bytes leaves a net 80722 byte saving at this allowance.
+One process in place of fourteen saves 429.80 seconds in the
+original scenario. There is zero additional μG and no claimed
+peak reduction. That leaves 421326 bytes in 126 files at
+4165.74 scenario seconds before other changes. Do not add this
+saving to another estimate already omitting the ordered path.
+If the common R9a change requires a second traversal after all,
+cancel the first seven-file saving and price its replacement
+separately. This is conditional on the common source selection,
+the dependent caller changes and later queue validation.
