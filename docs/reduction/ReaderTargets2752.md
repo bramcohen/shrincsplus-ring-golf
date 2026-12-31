@@ -84,3 +84,40 @@ test excludes it. Use §8 for moved packets before fixing the guess.
 These are precisely the conditional inputs to
 [PaidTotals2752](PaidTotals2752.md). No common partition across the
 three different live kinds is required.
+
+## Application to the placed population, 4.7
+
+Check the path field of ReaderPopulation2752 lines 282–290 against
+ReaderGridPPop2752 lines 38–125, both at 339386afd1. Fix one expanded
+carrier and take N = Q − 6. The gate of 4.7.1 supplies hΔ and hk
+after projection. The table for lastWriter, fits and hIL is its
+placed destination. Use 1.1.1.13.4 with the same Active and Fits,
+including the exclusions in lastWriter before restricting to a
+particular signing step. Take so and signal from a single release_pair
+in 1.1.1.13.5, so the event refers to the very list and answer in
+StepsOff. The score bound x1 applies everywhere, while hX needs only
+live rows. Consequently the arbitrary dead fallback needs its score
+bound even though the hit counts there vanish.
+
+Use the counts of 4.7.3 and Jx of 1.1.1.13.7.9. On the live subtype
+hJ is reflexive after expansion. All five nonnegativity claims follow
+from sums of nonnegative indicators or casts and the dead zero branch.
+Use the pointwise budget of 1.1.1.13.7.22 with T equal to fee. Pass
+the count equality at ε = lostMass F Tg and the block hKb of 4.7.5
+for the same Kc as hI_pop. This fixes every argument of
+installedPath2752_place_pop.
+
+In the caller's variables the resulting path bound is
+
+```lean
+(∑ ω, ∑ a, ∑ s, X ω a s) ≤
+  (Fintype.card {ω // ¬ Us ω} : ℚ) * (2^128 * 2^128) +
+  (∑ ω, ∑ a, ∑ s, (fee ω a s + ind (η ω a s))) +
+  ((Fintype.card Ω₀ : ℚ) * (2^128 * 2^128)) * launchDelta (lostMass F Tg) +
+  ((Fintype.card Ω₀ : ℚ) * (2^128 * 2^128)) *
+    (6 * ((Q - 6 : ℕ) : ℚ) * Short2755.Windows.floorQ^2)
+```
+
+Only launchDelta needs unfolding. This checks the application given
+the named suppliers. In particular source and count are separate
+inputs to GridBounds and the path estimate cannot construct either.

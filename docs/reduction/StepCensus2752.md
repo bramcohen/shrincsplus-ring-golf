@@ -2,7 +2,7 @@
 
 **5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 271 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 270 steps at stages 0–3 still block it.
 
 **Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 271 |
+| Blocking steps | 0 | 0 | 0 | 270 |
 
 ## Resource totals
 
@@ -71,8 +71,8 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 124 | 124 |
-| 3 | Paper written | 271 | 0 | 271 |
-| 4 | Paper audited | 2474 | 0 | 2474 |
+| 3 | Paper written | 270 | 0 | 270 |
+| 4 | Paper audited | 2475 | 0 | 2475 |
 | 5 | Lean written | 1444 | 0 | 1444 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
@@ -2416,7 +2416,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 4.6.5.3.1 | Establish constant E on the initial cylinder before selecting active records | 4.6.5.3 | 4 | W21 | high | M | ReaderPoolLaw2752 §11 d4afbaa6b at bramcohen/astra-w21-measure + AuditReaderRefill2752 cf9315261 at bramcohen/astra-w19-supplier (conditional) | proof | 0 | @4 | @4 | @4 | — |
 | 4.6.5.3.2 | Compare support sets by the shared present ranks of eligible readings | 4.6.5.3 | 4 | W21 | high | M | ReaderPoolLaw2752 §11 d4afbaa6b at bramcohen/astra-w21-measure + AuditReaderRefill2752 cf9315261 at bramcohen/astra-w19-supplier (conditional) | proof | 0 | @4 | @4 | @4 | — |
 | 4.6.5.3.3 | Recover inactive vectors including duplicate failures from the retained tuple | 4.6.5.3 | 4 | W21 | high | M | ReaderPoolLaw2752 §11 d4afbaa6b at bramcohen/astra-w21-measure + AuditReaderRefill2752 cf9315261 at bramcohen/astra-w19-supplier (conditional) | proof | 0 | @4 | @4 | @4 | — |
-| 4.7 | Apply the population gate to the actual installed grid with all physical suppliers | 4 | 3 | W21 | high | L | ReaderGateSuppliers2752 §§1–4 at 78aa485f9 + ReaderPopulationGates2752:38,129 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7 | Apply the population gate to the actual installed grid with all physical suppliers | 4 | 4 | W21 | high | L | ReaderGateSuppliers2752 §§1–4 at 78aa485f9 + ReaderPopulationGates2752:38,129 main 339386afd1 · [ReaderTargets2752](ReaderTargets2752.md) (conditional block path) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.1 | Construct G on usable exteriors and both key halves with the actual filled placement | 4.7 | 4 | W21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.1.1 | Q — construct QData at row-one degree-seven pairs, retaining inactive prescriptions | 4.7.1 | 4 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.1.2 | zavail — recover the processed closure from the pre-answer history | 4.7.1 | 4 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 444 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 445 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5809,3 +5809,4 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W17.LR4 | Independent sides after A60 · replaces AM4 | neutral | 0 | 40000 | −251.784814 | high | proposed | W17 · AreaSides2752 ed9e470cf |
 | W21.72 | External signer aliases beyond 10.10.25 · remeasure after packing · minifier overlap | neutral | 0 | −30000 | 0 | high | proposed | W21 · ReaderBundleAlias2752 4221c2007 |
 | W19.42 | Two-field unmarked setup with W19.38–39 or W21.51 | neutral | 0 | 4500 | 0 | med | proposed | W19 · ReaderEvalPair2752 85d89c344 |
+| W19.43 | Compact FastRows count grid shared across marked and unmarked · count once | neutral | 0 | 13500 | 0 | high | proposed | W19 · ReaderEvalGrid2752 e10d6dd4a |
