@@ -248,3 +248,13 @@ These are observations of the current source files, with no
 credit for a replacement. The index records named usages,
 so the comparison leaves the elaborated parameter types
 and the proposed replacement call for a queued check.
+
+The f480d41e textual graph has 14 downstream modules of R7N.
+The union of eight mounted jobs contains exact-source declaration
+indices for nine of them. Across those exact-source indices,
+R8N's one reference to Narrow.grouped_sectors_le_scaledCst was
+the only recorded reference to an R7N constant. The other five
+downstream modules lack an index in these jobs. At a4cf2683b
+W23 changed precisely that call, redirected the import to R6N
+and added the prefix_tree_bound axiom print. The replacement
+job r7share1 is queued.
