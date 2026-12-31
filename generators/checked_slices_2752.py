@@ -1,6 +1,5 @@
 """Rebuild the checked cache inputs from the original batch and mark proofs."""
 from hashlib import sha256
-from itertools import accumulate
 from pathlib import Path
 import re
 import runpy
@@ -8,7 +7,6 @@ import subprocess
 import sys
 
 root = Path(__file__).resolve().parents[1]
-codec = runpy.run_path(str(root / 'generators/image_streams_2752.py'))
 ref = '4154bdc7908684cec784815e6ff61b2a8e670e0d'
 source = subprocess.check_output(['git', 'show', ref + ':src/Alias29CachedRows.lean'], cwd=root).decode()
 hits = re.findall(r'\.entry ⟨(true|false),([0-9,]+)⟩ \(([^\n]+?)\)\)', source)
@@ -40,20 +38,6 @@ for j in range(0, 978, 24):
     assert list(map(int, re.findall(r'\.fork (\d+)', body))) == pivots(indices[j:j+24])
 
 
-def streams(xs):
-    sizes = bytes((x.bit_length()+7)//8 for x in xs)
-    data = b''.join(x.to_bytes(n, 'little') for x, n in zip(xs, sizes))
-    lengths, body = map(codec['encode'], (sizes, data))
-    restored = codec['decode'](body)
-    pos = 0
-    values = []
-    for n in codec['decode'](lengths):
-        values.append(int.from_bytes(restored[pos:pos+n], 'little'))
-        pos += n
-    assert values == xs and pos == len(restored)
-    return f'Alias29.Streams.decode "{body}" (Alias29.Streams.decode "{lengths}" (List.replicate {len(xs)} 1))'
-
-
 def emit(name, text):
     path = 'src/' + name + '.lean'
     data = text.encode()
@@ -64,8 +48,6 @@ def emit(name, text):
         assert (root / path).read_bytes() == data
 
 
-steps = [x-y for x, y in zip(indices, [0]+indices)]
-assert list(accumulate(steps)) == indices
 formula = runpy.run_path(str(root / 'docs/reduction/scripts/CacheWeights2752.py'))['formula']
 params = []
 for tag in sorted({i//343 for i in indices}):
@@ -75,35 +57,28 @@ for tag in sorted({i//343 for i in indices}):
     assert all(formula[n] < 2**132 for n in names)
     params.append('(' + str(tag) + ',' + ','.join(hex(formula[n]) for n in names) + ')')
 assert len(params) == 28
+ordered = []
+for tag in sorted({i//343 for i in indices}):
+    s, m = tag//5 % 5, tag % 5
+    for k in range(7):
+        for a in range(7-k):
+            for c in range(7-k-a):
+                if (k == 0 and a > 0 if m == 4 else k > 0) and (s < 2 or not a) and (s < 4 or not c):
+                    if a+c or (tag < 275 and m != 0):
+                        ordered.append(tag*343 + k*49 + a*7 + c)
+assert ordered == indices
 emit('CacheSliceSource2752', f'''import CacheSlices2752
 import CacheSliceWeights2752
-import ImageStreamCodec2752
 
 namespace Alias29.FastRows.Slices
 set_option maxRecDepth 32000
 set_option maxHeartbeats 120000000
 set_option exponentiation.threshold 1300000
 
-private def indices (ds : List Nat) : List Nat := Id.run do
-  let mut i := 0
-  let mut ks := []
-  for d in ds do
-    i := i + d
-    ks := i :: ks
-  return ks.reverse
-
 private def groups : List (Nat × Nat × Nat × Nat) := [{','.join(params)}]
 
-private def gridValues (ks : List Nat) : List Nat :=
-  groups.flatMap fun (p, forms) =>
-    let args := (ks.filter fun i => i/343 == p).map fun i =>
-      let q := key i
-      (q.k, q.a, q.c)
-    CacheSliceWeights2752.batch p forms args
-
 private def proposals : List Row :=
-  let ks := indices ({streams(steps)})
-  ks.zip (gridValues ks)
+  groups.flatMap fun (p, forms) => CacheSliceWeights2752.evaluate p forms
 
 def rows : List Row := (eval% proposals)
 theorem rows_count : rows.length = 978 := by rfl
