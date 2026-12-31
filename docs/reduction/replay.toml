@@ -2408,3 +2408,7 @@ missing = "Requires the frozen OutsideStoredInteriorPacked source"
 [OverlapRows2752]
 note = "OverlapRows2752.md"
 missing = "Requires frozen OutsideStoredOverlapUnits and OutsideStoredDepleteWholeTable sources"
+
+[SectionSlices2752]
+note = "SectionSlices2752.md"
+missing = "Requires the original section literals at fea56dd20"
