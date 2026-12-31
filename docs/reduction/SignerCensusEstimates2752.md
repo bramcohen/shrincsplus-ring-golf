@@ -372,3 +372,54 @@ unmeasured. The maximum stays at 7747715072 bytes. The measurements
 supply planning estimates only. The final wall time and the full list
 of per-module peaks still require the integrated run in sections 11
 and 12 of the overall census.
+
+## Additional source cost of the Section 7 evidence
+
+Run `python3 -IB docs/reduction/scripts/SignerClosure2752.py --census`
+with the pinned commits available. Optionally append the builds directory for
+the same three log samples as above. Append `--paths` for tab-separated
+records with marker path, module, blob, revision and bytes. Join by module
+and compare blobs before deducting shared costs.
+
+This projection keeps both original import edges. It uses the four roots
+above and the 146 distinct Lean modules cited in the 472 rows at
+`ca560c8be`. Count each module once. Fill uncited imports from W17
+`7861ba0a8`, then `5f12e83796`, W12 `df3dfa691`, moment, reserve,
+meter, installed grid and main in script order. Prefer cited revisions for
+direct evidence. SignIssueWire2752 has two cited versions. Select W17
+with LegacyImages2752 for the image switch. Override the SignLogA5 family
+with the follow-up at `5f12e83796` where present, including the changed
+direct citation SignLogA5Returns2752. In total 31 directly cited modules
+differ from W17 or are absent there. This is a static scenario across
+revisions. In particular the active cache argument still needs integration.
+
+| Roots | Present bytes | Files beyond SecurityClose2752 | Bytes beyond SecurityClose2752 |
+|---|---:|---:|---:|
+| SecurityClose2752 | 44,870,440 | 0 | 0 |
+| SignCallFloor2752 | 15,312,147 | 1,339 | 7,901,423 |
+| SignLogBootComplete2752 | 16,060,281 | 1,459 | 8,649,557 |
+| SignLogOwnerComplete2752 | 59,802,824 | 2,745 | 14,932,384 |
+| SignLogCapLocalWitness2752 | 8,461,962 | 425 | 2,819,284 |
+| Four signer roots together | 59,817,411 | 2,750 | 14,946,971 |
+| With all cited Lean modules | 63,510,229 | 3,093 | 18,639,789 |
+
+All 8,790 security sources match W17. No additional excluded tables
+or unknown imports appear beyond its historical holes. Restoring those
+holes could change the overlap. The rows share imports and cannot be
+summed. The 343 additional files cost 3,692,818 bytes. Removing the six
+direct Uniform2752LowTables citations drops 15 files costing 2,276,448
+bytes. This sensitivity check still leaves 16,363,341 incremental bytes.
+Removing that evidence from the proof would require a replacement.
+
+Of the full increment, 29 SignMenu files cost 236,695 bytes, 27 ReaderOwner
+files cost 118,933 and eight ReaderMenu files cost 25,911. ReaderPhysical
+adds zero. Assigning all 64 paths to W19 would leave 18,258,250 bytes
+before other shared allocations. This is a prefix estimate pending the
+group 3.1 manifest. Across the increment, 1,977 names starting with Sign
+cost 9,825,420 bytes. Even this subset after removing SignMenu costs
+9,588,725 bytes against the tentative 2,048 KiB signer allowance.
+
+The available matching logs cover 607 successful durations totalling
+24,862.93 serial seconds and 616 peaks up to 7,747,715,072 bytes at
+SignLogPathPrefix2752. That leaves 2,486 durations and 2,477 peaks unknown.
+The integrated package, wall time and per-process limits remain open.

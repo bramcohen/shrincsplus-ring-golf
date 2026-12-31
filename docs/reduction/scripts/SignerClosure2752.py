@@ -64,6 +64,87 @@ def measurements(closure, files, folder):
     print('missing peaks', len(closure - rss.keys()))
 
 
+def census(files, excluded, get, walk, roots):
+    """Static source projection. Pin the original table so later rows cannot change it."""
+    import collections
+    rows = git('show', 'ca560c8be:docs/reduction/StepCensusA52752.md')
+    refs = collections.defaultdict(set)
+    for line in rows.splitlines():
+        if line.startswith('| 7') and '.lean' in line.split('|')[8]:
+            _, ref, path, *_ = line.split('|')[8].split()
+            assert path.endswith('.lean')
+            refs[path[:-5]].add(ref)
+    revisions = [BASE, '5f12e83796', WALK, 'd4afffb0a', 'ccebffd66', '86debc546',
+                 '06ca3c7e4', '9b5586cc3']
+    trees = {r: sources(r) for r in revisions}
+    origin = {}
+    for r in revisions:
+        for m in trees[r]:
+            if m not in excluded:
+                origin.setdefault(m, r)
+    for m, cited in refs.items():
+        if len({trees[r][m] for r in cited}) > 1:
+            print("conflicting citations", m, *sorted(cited))
+        origin[m] = next(r for r in revisions if r in cited)
+    for m in trees[revisions[1]]:
+        if m.startswith('SignLogA5'):
+            origin[m] = revisions[1]
+    files.clear()
+    files.update({m: trees[r][m] for m, r in origin.items()})
+    changed = sorted(m for m in refs if files[m] != trees[BASE].get(m))
+    print('direct', len(refs), 'different or absent at BASE', len(changed), *changed)
+    for m, cited in refs.items():
+        if all(files[m] != trees[r][m] for r in cited):
+            print('overrides citation', m)
+    security, holes = walk([SECURITY])
+    base_holes = holes & excluded.keys()
+
+    def tally(title, names):
+        print(title, len(names), sum(get(m)[0] for m in names))
+
+    def show(label, names):
+        mods, gaps = walk(names)
+        missing = gaps - excluded.keys()
+        tables = (gaps & excluded.keys()) - base_holes
+        print(label, 'additional tables', len(tables), sum(excluded[m] for m in tables),
+              'unknown', len(missing), *sorted(missing))
+        tally('gross', mods)
+        tally('added', mods - security)
+        return mods - security
+
+    show('security', [SECURITY])
+    show('call floor', FLOOR[:1])
+    show('boot', FLOOR[1:])
+    show('owner', roots[:1])
+    show('local', roots[-1:])
+    core = show('four roots', roots)
+    extra = show('all citations plus four roots', set(refs).union(roots))
+    tally('additional evidence', extra - core)
+    tally("additional low tables", {m for m in extra - core if m.startswith("Uniform2752LowTables")})
+    rest = set(roots) | {m for m in refs if not m.startswith("Uniform2752LowTables")}
+    show("without six low table citations", rest)
+    tally("security files changed versus BASE", {m for m in security if files[m] != trees[BASE].get(m)})
+    tally("all Sign modules", {m for m in extra if m.startswith("Sign")})
+    for m in sorted(refs):
+        if m in extra - core:
+            mods = walk([m])[0] - security - core
+            if any(x.startswith("Uniform2752LowTables") for x in mods):
+                tally("reaches low tables " + m, mods)
+    for m in sorted(extra - core, key=lambda m: (-get(m)[0], m))[:10]:
+        print(m, get(m)[0])
+    tally("without group 3.1 prefixes", {m for m in extra if not m.startswith(
+        ("SignMenu", "ReaderPhysical", "ReaderOwner", "ReaderMenu"))})
+    for tag in ('SignMenu', 'ReaderPhysical', 'ReaderOwner', 'ReaderMenu',
+                'SignLogA5', 'SignLogCap'):
+        tally(tag, {m for m in extra if m.startswith(tag)})
+    for r in revisions:
+        tally(r, {m for m in extra if origin[m] == r})
+    if '--paths' in sys.argv:
+        for m in sorted(extra):
+            print('path', m, files[m], origin[m], get(m)[0], sep='\t')
+    return extra
+
+
 def inventory():
     table = csv.DictReader(io.StringIO(git('show', BASE + ':tables/EXCLUDED.csv')))
     excluded = {r['module']: int(r['bytes']) for r in table}
@@ -108,6 +189,13 @@ def inventory():
             print(label, len(seen), sum(get(m)[0] for m in seen),
                   len(tables), sum(excluded[m] for m in tables), len(missing))
             return missing
+
+        if sys.argv[1:2] == ['--census']:
+            extra = census(files, excluded, get, walk, (ENTRY, *FLOOR, LOCAL))
+            if len(sys.argv) >= 3 and sys.argv[2] != '--paths':
+                measurements(extra, files, Path(sys.argv[2]))
+            reader.stdin.close()
+            return
 
         print('graph files bytes excluded historical_bytes unresolved')
         report('security', SECURITY)
