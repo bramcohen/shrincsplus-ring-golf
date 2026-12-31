@@ -7,6 +7,23 @@ definition of `frontNumerator`, its relation to
 612-case theorem. Both sides (the consumer of the bound in §6 and the
 certificate) use this convention. No proof is given here.
 
+## Evidence for rows 3.2.3.1.1 and 3.2.3.1.2
+
+Use branch `bramcohen/astra-w19-supplier` at
+`33f612f59a15298ac52a686e2d142243cc6b174a`. The source is
+[ReaderFrontCases2752.md](https://github.com/bramcohen/shrincsplus-ring-golf/blob/33f612f59a15298ac52a686e2d142243cc6b174a/docs/reduction/ReaderFrontCases2752.md)
+with [its Python check](https://github.com/bramcohen/shrincsplus-ring-golf/blob/33f612f59a15298ac52a686e2d142243cc6b174a/docs/reduction/scripts/ReaderFrontCases2752.py).
+The check reads the tariff and dated words at ab44c1498 from
+`bramcohen/opus-e1-transport` and the rowL entries at 3ebc95883
+from `bramcohen/opus-d1-front-sieve`. At each of nine endpoints there
+are 36 false cases and 32 true cases, for 324 + 288 = 612.
+Each comparison uses seven digits less than 2^225. Equality
+of the packed naturals implies equality of all seven entries
+by successive remainders and quotients by 2^225. Rerunning
+the script reproduced all 4284 fields. The packing width
+does not change the 2^224 price scale. These finite checks
+do not discharge rowB_eq or the Lean upperRef comparison.
+
 ## Convention
 
 All values are integer numerators on the `2^-224` grid

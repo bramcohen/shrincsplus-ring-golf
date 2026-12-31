@@ -28,7 +28,7 @@ For every family allow 10 GiB per worker in two slots, plus
 binary GiB. A component estimate cannot bound process RSS.
 The whole-run time scenario differs from the serial costs.
 The actual global limits are those in the [gate plan](../Uniform2754GatePlan.md).
-The 32 MiB and ten hour comparisons use strict inequalities.
+The source cap is inclusive. Reserve time for replay within ten hours.
 No margin from a partial check licenses exceeding any gate.
 
 ## Evidence to retain
@@ -45,7 +45,8 @@ No margin from a partial check licenses exceeding any gate.
 2. For source checks use the deployed tree, count all submitted
    entries including directories and record raw file lengths.
    Verify at most 1000 entries, each file at most 8388608 bytes,
-   and the official total strictly below 33554432 bytes. Compare
+   claim.json at most 512 bytes, and the total at most 33554432 bytes.
+   See [packaging](PackageLimits2752.md) for ordinary import requirements. Compare
    that total to the sum by path, including generated and private
    dependencies and packaging files. Record differences from
    the baseline by path. Attribute a shared file once in the
@@ -119,3 +120,54 @@ bundles cannot calibrate the entire submission.
 The wrapped sources at 4fd523b6f have sizes 253212, 188348 and
 90006 B in table order. Compare queue inputs to the three hashes
 in WholePilot2752, retaining 21, 60 and 66 axiom commands respectively.
+
+## 11.9 and 12.7 · Narrow Mathlib imports
+
+Compare the seven-entry cut in NonceTimeExternal2752 at 0a92e9c62
+with the same pinned source, grouping and toolchain using the old
+imports. The entries are Alias29PortProb, Expand, Uniform2752CoupledExchange,
+Uniform2752PlayerPathCount, Uniform2752SpillTail, ReaderPMCopies2752
+and ReaderPMTuple2752. The candidate replaces the Mathlib root with
+ordinary imports of Mathlib.Tactic and Mathlib.Data.Nat.Bitwise.
+Keep all other imports. Include any client repairs in the source delta
+and check the package limits again.
+
+Use paired queued runs with matching prerequisite cache conditions.
+Require clean logs, compiled outputs, unchanged target statements
+and permitted axioms for every affected client. Include the final
+comparator replay. Record failures separately. Keep Mathlib cached
+in both arms and account for loading it in each affected launch.
+The historical 667 affected launches belong to Trim.670. Recompute
+the affected set on any new graph. Measure wall, user and system
+differences and all paired process and group peaks. Report time to
+failure separately, with no saving assigned to a missing result.
+
+The 0.53 s per launch figure is a sensitivity. NonceMathQueue2752
+at f6a031b9f compares small modules with only seven controls across
+three jobs. That contrast does not estimate the change from a broad
+to a narrower Mathlib import. The [overlap test](OverlapWindow2752.md)
+uses modeled relief. Only a matched run can establish an actual
+change. Do not stack I3, I4 and I5 savings.
+
+An alternative first comparison is the joint Expand and Alias29PortProb
+edit of NonceMathFrontier2752 at 532ff007a. On Frontier.189 the
+full-import ancestry calculation gives 164 affected launches for the
+pair versus at most ten for any single edit. One remaining ancestor
+can retain the entire umbrella. Hold the other five headers fixed
+in this arm. Use the +362 B revision in NonceMathClients2752 at e82999175.
+The two initial replacements cost 78 B, with 284 B for eight client
+imports. Add Mathlib.Data.BitVec at Alias29Gate, Alias29Scan,
+Alias29SearchMoment and Uniform2754CallsCell. Add these four imports
+at the indicated clients.
+
+| Client | Ordinary import |
+|---|---|
+| Alias29PortGeo | Mathlib.Analysis.Convex.SpecificFunctions.Basic |
+| Uniform2752FinalPProductPairsV2 | Mathlib.Data.NNRat.BigOperators |
+| Uniform2754OrdinaryHistoryProbeMiddle | Mathlib.Data.Nat.Choose.Multinomial |
+| Uniform2754OutsideTripleResidualScreen | Mathlib.Algebra.Order.Chebyshev |
+
+The archive lacks Assembly2752Limits, and the source review alone
+cannot certify any client. Count the 86.92 CPU
+second sensitivity only as an alternative to I3. Recheck the ancestry
+after packaging, including generated imports, for both arms.

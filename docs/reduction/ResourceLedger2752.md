@@ -655,6 +655,7 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 7.5.7 | Derive internal frame residue from both row bounds for the S11 owner supplier | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +48 B · internal header and both applications 622738b4a |
 | 7.5.8 | Recover ordered HT3 builder queries for the retained startup prefix | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +971 B · attempted memory repair after interpreter failure bbbcaa9d3 |
 | 7.5.9 | Initialize the zero range using the signing submission input | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +5 B · boot range and address rewrites 93f4e903d |
+| 7.5.10 | Carry owner menu parameters across installation before specializing to the decoded state | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +758 B · proposed owner installation memory repair 66c62ad3f |
 | 7.6.1 | Supply boot by physicalBootGoal from bootOfBatch | — | @G7.3 | @G7.3 | @G7.3 | spend · 0 μG / −0 s / −27879 B · project weaker HT3 walk proofs from event witnesses, high risk 27433c21f |
 | 7.6.4 | exec_floor adds the startup and scan lower bounds | — | @G7.3 | @G7.3 | @G7.3 | spend · 0 μG / −0 s / −20414 B · extract CallTrace.of_run once with 1.4, medium risk f0f84c77e |
 | 7.8.5.5 | Bound the actual fresh charge by the HT2 account using all four conditional laws | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −39 s / −2144396 B · exact row runs and endpoint checks, scenario at 3e8401093 |
@@ -727,7 +728,7 @@ compares the §6 scenarios with the eight terminal allocations.
 G5 and G6 account for 35040871 B of the excess. G4 includes
 64453 s for the dense Walk broad rank proxy alone. Even if all
 other groups cost zero, the displayed scenario requires at least
-6974830 B of reduction to clear the strict source gate and at
+6974829 B of reduction to reach the inclusive source cap and at
 least 37843.5 s on two fully occupied serial lanes before changes.
 Treat the latter as a stress calculation assuming each interval
 occupies one lane. The 7.2 GiB component scenario leaves aggregate

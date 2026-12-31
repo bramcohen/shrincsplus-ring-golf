@@ -2022,8 +2022,8 @@ missing = "Replay requires the source directory at 6263f64d0"
 
 [TradeRanks2752]
 note = "TradeRanks2752.md"
-line_count = 179
-sha256 = "ebf6743a0a9e038204e400b3dde4efb4ac731483ec2771db93f61f2fa3270bbd"
+line_count = 180
+sha256 = "7164c435c7386b56d1641ec8d87688f4f9436d90066cf242537eb243aa66f191"
 
 [WalkSigner2752]
 note = "WalkSigner2752.md"
@@ -2040,3 +2040,11 @@ missing = "Frozen timing table, source blobs and Git tree listing are external i
 [OverlapWindow2752]
 note = "OverlapWindow2752.md"
 missing = "Trim schedule, timing inventory, product times and external imports are external inputs"
+
+[PackageLimits2752]
+note = "PackageLimits2752.md"
+missing = "The five frozen serial and trimmed schedules are external inputs"
+
+[ProbeScores2752]
+note = "ProbeScores2752.md"
+missing = "Fresh source-verified measurement TSVs are external inputs"
