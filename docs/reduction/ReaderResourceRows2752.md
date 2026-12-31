@@ -232,3 +232,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.206 | 167 further width splits and Q6S6 428f9632b, unvalidated | 2 | astra-w21 | high | 49a24adc7 ReaderLowFamily2752.md | 0 | +2664146 | 0 |
 | W21.207 | Syntax retention ee5ab7ecc, unpackaged control delta against W21.118 | 2 | astra-w21 | high | ReaderSyntaxRetention2752.md | 0 | +3783130 | 0 |
 | W21.208 | Measured 17 splits vs d567 after Pack41, replaces W21.205–206 for this alternative only, 964 entries | 2 | astra-w21 | high | ReaderLowPacking2752.md | 0 | +188136 | 0 |
+| W21.209 | Six fresh probe pairs at 20:21, no forecast credit | 2 | astra-w21 | medium | ReaderMinProbePairs2752.md | 0 | 0 | 0 |
