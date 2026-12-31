@@ -134,7 +134,7 @@ open Short2755.Primary.RootGame.FitsCert (P)
 open _root_.Alias29.U2752.SignerLog (image)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (Issue permitted)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-  (Paid PeerView ModelRun model Payment)
+  (Paid PeerView ModelRun model Payment ReturnedOffer)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (halfSlot)
 open Issue (Prefix TracePrefix ownerStop)
 open Issue.Opening (Typed)
@@ -146,12 +146,13 @@ set_option maxRecDepth 20000
 variable {p : P} {r : Snapshot p} {sk : SecretKey} {q : Hash}
 
 theorem Snapshot.peerReturn (real : r.Realized sk q) :
-    ∃ (x : Paid) j, x.sk = sk ∧ x.h = q ∧ x.p = p ∧ ModelRun x j ∧ r.Returns j := by
+    ∃ (x : Paid) j, x.sk = sk ∧ x.h = q ∧ x.p = p ∧ (∃ v t, ReturnedOffer x v t) ∧ ModelRun x j ∧ r.Returns j := by
   obtain ⟨_,_,x,a,b,i,A,c,key,hsh,pos,hit,view,_⟩ := real
+  obtain ⟨v,last,out,_⟩ := hit.run
   obtain ⟨t,j,_,roots,book,done,_,run⟩ := hit.peer
   have peer : PeerView x r.height A c r.kept r.after t j :=
     ⟨hit.height,view,roots,book,done⟩
-  refine ⟨x,j,key,hsh,pos,run,fun o u => peer.flags (r.owner o,u),?_,?_⟩
+  refine ⟨x,j,key,hsh,pos,⟨v,last,out⟩,run,fun o u => peer.flags (r.owner o,u),?_,?_⟩
   · intro o u k side hot
     exact peer.links (halfSlot (r.owner o) u k) (by simp only [halfSlot]; omega) hot side
   · intro o u
@@ -162,17 +163,18 @@ theorem Snapshot.peerReturn (real : r.Realized sk q) :
 def modelEntry (x : Paid) := model x (Payment.result x .ht0).2.2
 
 structure ModelTrace (a : Reading p) (start : MachineState) (qs : List Query) : Prop where
-  origin : ∃ x : Paid, x.sk = a.1 ∧ x.h = a.2.1 ∧ x.p = p ∧ start = modelEntry x
+  origin : ∃ x : Paid, x.sk = a.1 ∧ x.h = a.2.1 ∧ x.p = p ∧ start = modelEntry x ∧
+    ∃ v t, ReturnedOffer x v t
   allowed : ∀ u ∈ qs, permitted (.leaf p) u
   reached : ∃ j n, a.2.2.Returns j ∧ Typed j ∧
     Prefix image a.2.1 ownerStop start j n ∧ TracePrefix a.2.1 ownerStop start j n qs
 
 theorem modelTraceOfRealized {a : Reading p} (real : a.2.2.Realized a.1 a.2.1) :
     ∃ start qs, ModelTrace a start qs := by
-  obtain ⟨x,j,key,hsh,pos,⟨typed,n,path,qs,trace,allowed⟩,ret⟩ := Snapshot.peerReturn real
+  obtain ⟨x,j,key,hsh,pos,out,⟨typed,n,⟨path,qs,trace,allowed⟩,_⟩,ret⟩ := Snapshot.peerReturn real
   rw [hsh] at path trace
   rw [pos] at allowed
-  exact ⟨modelEntry x,qs,⟨x,key,hsh,pos,rfl⟩,allowed,j,n,ret,typed,path,trace⟩
+  exact ⟨modelEntry x,qs,⟨x,key,hsh,pos,rfl,out⟩,allowed,j,n,ret,typed,path,trace⟩
 
 theorem Vectors.controlOfModel {a b : Reading p} {start : MachineState} {qs rs : List Query}
     (left : a.2.2.Realized a.1 a.2.1) (right : b.2.2.Realized b.1 b.2.1)
