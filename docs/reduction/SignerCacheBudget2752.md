@@ -182,3 +182,47 @@ A standalone Lean proof of the full invariant still needs the
 rules input of SignLogCapWalkEntry2752.walk_of_edges. The hard
 price leaves the ordinary fresh success moment, distribution of
 new probes and continuation law to be proved separately.
+
+### The upper-tree directory on a replay
+
+For the three HT searches, sometimes called lower searches in the
+machine files because they are below the key tree, the relevant
+invariant is the one at `df3dfa691` in SignLogCapLowerArena2752.
+There is a direct way to discharge the per-call directory premise
+without reconstructing a previous attempt's memory. The following
+references use the SignLogCapLower prefix.
+
+1. At every paid entry, LowerSupply.lower_after starts the installed
+   search with Boot.first_entry at the actual First state. In first_core,
+   First.heap supplies Indexed. Arena.empty supplies both Resident
+   witnesses at Account.empty. No assumption on an older arena occurs.
+2. In the continuing case use the same induction on remaining as
+   Finish.finish_point. Keep Core and Point, hence the current Arena
+   at every interior boundary. Arena.root preserves it across a root
+   transition. Arena.resume uses Resident.resume across a continuing
+   callback. Arena.changed and the deep-save case preserve the banks
+   during changes below the indexed children. These operations concern
+   the same visit. A later paid attempt uses step 1 again.
+3. At a save, Commit.SaveSite.save splits by the frame number. A frame
+   below the two indexed children takes the deep branch. On a root child
+   the frame number is 2 or 3 and its parent index is 1. The site
+   supplies free capacity, table, bound on the modulus, slot, pointer,
+   mode and front limit. The saved child witnesses give Both. Apply
+   IndexReturn.Arena.index_return and Indexed.Arena.indexed_save.
+   At the latter step Arena.hash preserves the banks and Arena.stage
+   accounts for the pending write. The label and bucket equations fix
+   a Fin 128 index and the head position in that bank. The frame span
+   supplies both 4-byte accesses. The new record has a null next link.
+4. Stage.Staged.append takes the two Resident witnesses at j and 5−j.
+   They are distinct. Append.Resident.append_finish and
+   Calls.Resident.appendCall supply the 256-count Outcome. In the miss
+   case the heap is unchanged and the search leaves. On success the
+   chosen tail changes once and the other bank is preserved. The
+   resulting Arena at the bumped account is exactly the induction
+   premise for the next boundary.
+
+Thus the indexed argument is local to each call, covering the same
+HT layer reached twice as well as two distinct layers. The comparison
+of their success flags still uses the address relations. This is an
+inspection of written Lean at the cited branch. The top-level CountedSupply
+conclusion alone does not expose this internal invariant.
