@@ -59,13 +59,13 @@ are targets. Observations from the same run are shared across checks.
 | 2 | Estimate or numbers checked | 0 | 119 | 119 |
 | 3 | Paper written | 370 | 0 | 370 |
 | 4 | Paper audited | 2384 | 0 | 2384 |
-| 5 | Lean written | 1454 | 0 | 1454 |
-| 6 | Lean validated on main or real run measured | 760 | 0 | 760 |
+| 5 | Lean written | 1425 | 0 | 1425 |
+| 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 2838 |
-| med | 1752 |
+| low | 2837 |
+| med | 1753 |
 | high | 497 |
 
 ## Coverage by section
@@ -75,7 +75,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | Section | Steps | Stubs | Written (5) | Validated (6) | High risk | Terminal at 1–5 |
 |---|---:|---:|---:|---:|---:|---:|
 | 0. Scope | 1 | 0 | 0 | 0 | 1 | 0 |
-| 1. Security and its inputs | 813 | 0 | 162 | 452 | 116 | 300 |
+| 1. Security and its inputs | 813 | 0 | 133 | 481 | 116 | 275 |
 | 2. Physical cache and menu | 331 | 0 | 189 | 0 | 7 | 223 |
 | 3. Heavy bill | 517 | 0 | 197 | 25 | 24 | 375 |
 | 4. Measure and lookup | 587 | 0 | 129 | 0 | 189 | 343 |
@@ -193,35 +193,35 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 1.1.1.3.3 | covers — certify the retained-transfer coverage | 1.1.1.3 | 4 | W23 | med | M | [ReaderRowsLog](ReaderRowsLog2752.md) · ReaderDomainAudit2752 75f73f0c domain only | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.3.4 | Relate logDomain to the final image domain | 1.1.1.3 | 4 | W23 | med | M | [ReaderRowsLog](ReaderRowsLog2752.md) · ReaderDomainAudit2752 75f73f0c domain only | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.4 | Rows — install Ut, Us, Ub and Uo in a single layoutDeep Dm | 1.1.1 | 5 | W23 | high | L | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.1 | Ut — freeze the top row without reading the exterior raw table given the common Calls data and book inclusion | 1.1.1.4 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.1.1 | E — choose the retained input type | 1.1.1.4.1 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.1.2 | enabled — define the activation predicate | 1.1.1.4.1 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.1.3 | e — define the input record | 1.1.1.4.1 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.1.4 | zeros — define completed-zero witnesses | 1.1.1.4.1 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.1.5 | enabled_hi — agreement on Hi preserves activation | 1.1.1.4.1 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.1.6 | e_hi — agreement on Hi preserves the input record | 1.1.1.4.1 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.2 | Us — freeze the suffix row without reading the exterior raw table given the common Calls data and book inclusion | 1.1.1.4 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.2.1 | E — choose the retained input type | 1.1.1.4.2 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.2.2 | enabled — define the activation predicate | 1.1.1.4.2 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.2.3 | e — define the input record | 1.1.1.4.2 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.2.4 | zeros — define completed-zero witnesses | 1.1.1.4.2 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.2.5 | enabled_hi — agreement on Hi preserves activation | 1.1.1.4.2 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.2.6 | e_hi — agreement on Hi preserves the input record | 1.1.1.4.2 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.3 | Ub — freeze the branch row without reading the exterior raw table given the common Calls data and book inclusion | 1.1.1.4 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.3.1 | E — choose the retained input type | 1.1.1.4.3 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.3.2 | enabled — define the activation predicate | 1.1.1.4.3 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.3.3 | e — define the input record | 1.1.1.4.3 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.3.4 | zeros — define completed-zero witnesses | 1.1.1.4.3 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.3.5 | enabled_hi — agreement on Hi preserves activation | 1.1.1.4.3 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.3.6 | e_hi — agreement on Hi preserves the input record | 1.1.1.4.3 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.4 | Uo — freeze the owner row without reading the exterior raw table given the common Calls data and book inclusion | 1.1.1.4 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.4.1 | T — choose the owner input type | 1.1.1.4.4 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.4.2 | N — choose the neighbour record type | 1.1.1.4.4 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.4.3 | t — freeze owner inputs | 1.1.1.4.4 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.4.4 | nb — extract leaf-neighbour data | 1.1.1.4.4 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.4.5 | exitOne — specify the first finite return of one | 1.1.1.4.4 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.4.6 | t_hi — equality on upperHiLeaf preserves inputs | 1.1.1.4.4 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.4.4.7 | nb_F — leaf-fibre agreement preserves neighbours | 1.1.1.4.4 | 5 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.1 | Ut — freeze the top row without reading the exterior raw table given the common Calls data and book inclusion | 1.1.1.4 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.1.1 | E — choose the retained input type | 1.1.1.4.1 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.1.2 | enabled — define the activation predicate | 1.1.1.4.1 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.1.3 | e — define the input record | 1.1.1.4.1 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.1.4 | zeros — define completed-zero witnesses | 1.1.1.4.1 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.1.5 | enabled_hi — agreement on Hi preserves activation | 1.1.1.4.1 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.1.6 | e_hi — agreement on Hi preserves the input record | 1.1.1.4.1 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.2 | Us — freeze the suffix row without reading the exterior raw table given the common Calls data and book inclusion | 1.1.1.4 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.2.1 | E — choose the retained input type | 1.1.1.4.2 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.2.2 | enabled — define the activation predicate | 1.1.1.4.2 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.2.3 | e — define the input record | 1.1.1.4.2 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.2.4 | zeros — define completed-zero witnesses | 1.1.1.4.2 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.2.5 | enabled_hi — agreement on Hi preserves activation | 1.1.1.4.2 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.2.6 | e_hi — agreement on Hi preserves the input record | 1.1.1.4.2 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.3 | Ub — freeze the branch row without reading the exterior raw table given the common Calls data and book inclusion | 1.1.1.4 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.3.1 | E — choose the retained input type | 1.1.1.4.3 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.3.2 | enabled — define the activation predicate | 1.1.1.4.3 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.3.3 | e — define the input record | 1.1.1.4.3 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.3.4 | zeros — define completed-zero witnesses | 1.1.1.4.3 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.3.5 | enabled_hi — agreement on Hi preserves activation | 1.1.1.4.3 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.3.6 | e_hi — agreement on Hi preserves the input record | 1.1.1.4.3 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.4 | Uo — freeze the owner row without reading the exterior raw table given the common Calls data and book inclusion | 1.1.1.4 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.4.1 | T — choose the owner input type | 1.1.1.4.4 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.4.2 | N — choose the neighbour record type | 1.1.1.4.4 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.4.3 | t — freeze owner inputs | 1.1.1.4.4 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.4.4 | nb — extract leaf-neighbour data | 1.1.1.4.4 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.4.5 | exitOne — specify the first finite return of one | 1.1.1.4.4 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.4.6 | t_hi — equality on upperHiLeaf preserves inputs | 1.1.1.4.4 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.4.4.7 | nb_F — leaf-fibre agreement preserves neighbours | 1.1.1.4.4 | 6 | W23 | med | M | [Uniform2752ReaderRowsLog](../../src/Uniform2752ReaderRowsLog.lean) · [RowStage2752](RowStage2752.md) 573caa39f | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.5 | ft — prove UpperFacts for each top replacement at level 3 given RecordedZeros and book inclusion | 1.1.1 | 5 | W23 | high | L | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.5.1 | sp — split the row draw into independent parts | 1.1.1.5 | 5 | W23 | med | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.5.2 | short — specify the insufficient-draw event | 1.1.1.5 | 5 | W23 | med | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -4224,7 +4224,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 7.8.5.5.12.18 | Derive the owner status from the answer and owner table | 7.8.5.5.12 | 5 | W2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerBody2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.19 | Obtain an upper selection or Again with the updated pad and slot bounds | 7.8.5.5.12 | 5 | W2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWin2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.20 | Iterate the ordered upper callbacks through a winning prefix | 7.8.5.5.12 | 5 | W2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWalk2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
-| 7.8.5.5.12.21 | Obtain Done on a winning owner callback under the actual carry and answer | 7.8.5.5.12 | 5 | W2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerOrdered2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.8.5.5.12.21 | Obtain Done on a winning owner callback under the actual carry and answer | 7.8.5.5.12 | 5 | W2 | med | S | bramcohen/w2-a5-integrate f46b0ab4f SignLogOwnerOrdered2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.22 | Remove one slot and preserve Wins on every continuing owner callback | 7.8.5.5.12 | 5 | W2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerGate2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.23 | Derive a typed return from the ordered owner prefix | 7.8.5.5.12 | 5 | W2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerFirstPass2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.24 | Identify the exact draw count up to selection including a hit on the last slot | 7.8.5.5.12 | 4 | W2 | med | S | bramcohen/w2-a5-census d4964fd07 SignerCarryGate2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
@@ -4246,7 +4246,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 7.8.5.6.5.1.4.2 | Preserve whole Append.run witness for actual menu fills | 7.8.5.6.5.1.4 | 4 | W2 | med | S | bramcohen/w2-a5-census 68603da1e SignerPhysicalCalls2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.5.1.4.3 | Transport singleton permission across childEntry and deep match request equalities | 7.8.5.6.5.1.4 | 4 | W2 | med | S | bramcohen/w2-a5-census 68603da1e SignerPhysicalCalls2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.5.1.4.4 | Preserve left.goodTotal in all three offer branches before projection | 7.8.5.6.5.1.4 | 4 | W2 | med | S | bramcohen/w2-a5-census 68603da1e SignerPhysicalCalls2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
-| 7.8.5.6.5.1.4.5 | Use ownerCutKept for the empty retry tail through PC 0x8ce8 | 7.8.5.6.5.1.4 | 5 | W2 | low | S | bramcohen/a5follow-1231 5f12e8379 SignLogA5OwnerCuts2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.8.5.6.5.1.4.5 | Use the handler owner equality and ownerCutKept for the empty retry tail through PC 0x8ce8 | 7.8.5.6.5.1.4 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 856776f5b SignLogA5OwnerCuts2752.lean · +22 B repair | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.5.1.5 | Concatenate the issued lists on continuing failures and skips by induction on the counter | 7.8.5.6.5.1 | 4 | W2 | med | S | bramcohen/w2-a5-census 68603da1e SignerPhysicalCalls2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.6 | Apply the history filter with the bitmap, limits and log premises | 7.8.5.6 | 5 | W2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapScan2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.6.7 | Identify the installed filter with selectPhys | 7.8.5.6 | 5 | W2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogLoop2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
@@ -5326,7 +5326,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 311 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 317 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5631,9 +5631,9 @@ Positive deltas add cost and negative deltas save it. Buy reduces the security b
 | W17.ST | Single coordinate interior recurrence after T10 · dense only | neutral | 0 | 16000 | −605.1115 | high | proposed | W17 · InteriorSingleTag2752 40b1483ab |
 | W17.A56 | Direct area induction at 56 after T4 instead of A60 | neutral | 0 | 140000 | −2479.716524 | high | proposed | W17 · AreaScalarCheck2752 a7beb5c16 |
 | W17.A60 | Direct area induction at 60 against mixed 8127.552 instead of A56 | neutral | 0 | 140000 | −4225.471268 | high | proposed | W17 · AreaScalarCheck2752 a7beb5c16 |
-| W2.24 | Remove 640 transitive W imports in 117 unsplit groups | neutral | 0 | −7680 | 0 | high | audited | W2 · SignerTiming2752 b6d3b3f5d |
-| W2.25 | Remove 1918 redundant B to B imports | neutral | 0 | −23016 | 0 | high | audited | W2 · SignerTiming2752 e31bbc6bd |
-| W2.26 | Remove 324 redundant W to B imports | neutral | 0 | −3888 | 0 | high | audited | W2 · SignerTiming2752 e31bbc6bd |
+| W2.24 | Remove 640 transitive W imports in 117 unsplit groups | neutral | 0 | −7680 | 0 | high | audited | W2 · SignerTiming2752 b6d3b3f5d · SignerClosure2752 6f9688bba |
+| W2.25 | Remove 1918 redundant B to B imports | neutral | 0 | −23016 | 0 | high | audited | W2 · SignerTiming2752 e31bbc6bd · SignerClosure2752 6f9688bba |
+| W2.26 | Remove 324 redundant W to B imports | neutral | 0 | −3888 | 0 | high | audited | W2 · SignerTiming2752 e31bbc6bd · SignerClosure2752 6f9688bba |
 | W2.S4 | Split signer groups four times with W055 exclusive · reprice transitive imports | neutral | 0 | 72 | 23.04 | high | audited | W2 · SignerTiming2752 b6d3b3f5d |
 | W2.S16 | Sixteen splits including repriced W import cuts instead of W2.24 and W2.S4 | neutral | 0 | −7068 | 92.16 | high | audited | W2 · SignerTiming2752 b6d3b3f5d |
 | PS | Proof indentation in seven excluded families after 500 reversions | neutral | 0 | −70000 | 0 | high | proposed | W20 · ProofSpace2752 d561afda6 |
@@ -5643,3 +5643,9 @@ Positive deltas add cost and negative deltas save it. Buy reduces the security b
 | MR | Move two M1 lemmas to LocalFourM1 · gross CPU plus two unknown | neutral | 0 | −8000 | −15.82 | high | proposed | W20 · WalkReceiptTrim2752 8eb274167 |
 | W19.22 | Cross-tree references after W19.20 only · shared elaboration across 14 trees | neutral | 0 | −380000 | 45 | high | proposed | W19 · ReaderLawReuse2752 a502a9551 |
 | W21.55 | Generate FullLow trees from planes after full S5 debit | neutral | 0 | −420000 | 20 | high | proposed | W21 · ReaderKeyTree2752 da49d0daf |
+| W2.27 | Check 48 exact intervals for W055 at 25% variable cost | neutral | 0 | 6144 | −16.43 | high | audited | W2 · SignerTiming2752 d460cb516 |
+| W17.GM | Geometric scale after T5 · pooled families four and five | neutral | 0 | 35000 | −1290.4475 | high | proposed | W17 · LateMoments2752 256fe6efd |
+| W22.T13 | COPF · 189 deletions including 95 untimed · gross only | neutral | 0 | 0 | −719.58 | high | proposed | W22 · NonceTimeFamilies2752 77bab97cc |
+| W22.T14 | Dominator screen on remaining S families · no credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceTimeFamilies2752 77bab97cc |
+| W21.56 | EBank variable length weights after S10 · 95 masks | neutral | 0 | −70000 | 10 | med | proposed | W21 · ReaderEdgePack2752 86586ea57 |
+| W19.23 | Supplier only · raw fee words excluding front and LawBox | neutral | 0 | −370000 | 40 | med | proposed | W19 · ReaderFeeWords2752 36e33db54 |

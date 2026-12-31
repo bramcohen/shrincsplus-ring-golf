@@ -658,6 +658,7 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 7.8.5.5.12.15 | Identify matchOffer and strictHit with the actual cutoff, carry and unrank tests | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / −1264945 B · extract exhausted_eq_lost in signer overlay, medium risk f0f84c77e |
 | 7.8.5.5.12.17 | Derive the upper status from the answer and decode table | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +205 B · three offer pin corrections and diagnostics c93f8e18a |
 | 7.8.5.5.12.17.3 | Check the stop condition on the actual division slice | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +487 B · five offer slice corrections and diagnostics 91f803db2 |
+| 7.8.5.6.5.1.4.5 | Use the handler owner equality and ownerCutKept for the empty retry tail through PC 0x8ce8 | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +22 B · handler rewrite with diagnostics 856776f5b |
 | 7.10.1.2 | Compare present candidate source bytes to 33554432 and count the excess | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −28946 B · short local names in S after command costs, medium risk 473068e5e |
 | 7.10.1.4 | Isolate 44870440 bytes in SecurityClose2752 reached through SignLogComplete2752 | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −61469 B · additional spacing on S after W22 exclusions, medium risk 7eb87f6e8 |
 | 7.10.1.7 | Deduplicate 146 cited modules and four roots against the unchanged security graph in the projected overlay | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −165649 B · additional signer spacing outside S, medium risk 7eb87f6e8 |
@@ -675,9 +676,14 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 7.10.1.21 | Screen 198 more terminal proofs on the selected source per module excluding RetainedIssue | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −53318 B · one source per module after 7.10.1.14–16 f03f53795 |
 | 7.10.1.22 | Estimate proof-local binder shortening on surviving signer sources | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −50138 B · local signer binders only 94d8a0238 |
 | 7.10.1.23 | Bound the separate local binder saving on residual security sources | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −1901 B · residual S local binders 94d8a0238 |
+| 7.10.1.24 | Remove redundant signer imports in the 117 surviving groups | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −7680 B · 640 transitive W imports on unsplit graph b6d3b3f5d |
+| 7.10.1.25 | Remove redundant local imports inside the frozen 780 security groups | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −23016 B · 1918 projected S imports e31bbc6bd |
+| 7.10.1.26 | Remove redundant imports across the signer and security boundary | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −3888 B · 324 W to B imports on unsplit graph e31bbc6bd |
 | 7.10.2.3 | Sum 607 matching durations in the projected increment and count missing observations | — | @G7 | @G7 | @G7 | spend · 0 μG / −4.45 s / +6144 B · skip packed blocks before decoding signer windows, high timing risk 4ceeb2c18 |
 | 7.10.2.4 | Price a common pointer induction over distinct lower and heap capacity schedules | — | @G7 | @G7 | @G7 | spend · 0 μG / −15.21 s / +2048 B · range induction pilot target only 4592acc71 |
 | 7.10.2.5 | Measure partial signer proof cost beyond 117 launches on 823 matched service outputs | — | @G7 | @G7 | @G7 | spend · 0 μG / +4654.12 s / 0 B · wide partial CPU beyond group launches 91f803db2 |
+| 7.10.2.6 | Split four signer groups to expose independent work on two workers | — | @G7 | @G7 | @G7 | spend · 0 μG / +23.04 s / +72 B · alternative before import pruning and header repricing b6d3b3f5d |
+| 7.10.2.7 | Check 48 joint runs of affine prices for the TopAllowanceCheck pilot | — | @G7 | @G7 | @G7 | spend · 0 μG / −16.43 s / +6144 B · sensitivity only at 25% variable CPU d460cb516 |
 
 Section 2 at `b338fc2e1` on `bramcohen/astra-w19-supplier` uses
 ReaderPhysicalBudget2752. The 2,975.53 s figure is a sensitivity

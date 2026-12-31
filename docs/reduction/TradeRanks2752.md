@@ -226,10 +226,13 @@ cannot be claimed from a design that already uses those tightenings.
 | 7.10.1.2 | short local names in S after command costs, medium risk 473068e5e | 28,946 | 0 |
 | 7.6.1 | project weaker HT3 walk proofs from event witnesses, high risk 27433c21f | 27,879 | 0 |
 | 2.4.3 | reuse traversal with two tip rules | 24,000 | 66 |
+| 7.10.1.25 | 1918 projected S imports e31bbc6bd | 23,016 | 0 |
 | 7.6.4 | extract CallTrace.of_run once with 1.4, medium risk f0f84c77e | 20,414 | 0 |
 | 7.10.1.18 | mode and capacity specialization 4592acc71 | 17,873 | 0 |
 | 7.10.1.19 | remove private stamped induction 4592acc71 | 14,018 | 0 |
 | 7.10.1.20 | narrow LoopB only f03f53795 | 9,440 | 0 |
+| 7.10.1.24 | 640 transitive W imports on unsplit graph b6d3b3f5d | 7,680 | 0 |
+| 7.10.1.26 | 324 W to B imports on unsplit graph e31bbc6bd | 3,888 | 0 |
 | 7.10.1.23 | residual S local binders 94d8a0238 | 1,901 | 0 |
 | 3.4 | 2 GiB fallback vs aligned fours | 1,024 | 62 |
 | 6.2.3.2 | drop splits instead of binary profile | 0 | 13.65260 |
@@ -244,13 +247,16 @@ cannot be claimed from a design that already uses those tightenings.
 | Vcopy | Narrow CopyHigh | 0 | 120.11 |
 | Vwide | Wider CopyHigh cut | 0 | 258.01 |
 | Vrow | Closed form for Forward.unpack_row | 0 | 3.61 |
+| 7.8.5.6.5.1.4.5 | handler rewrite with diagnostics 856776f5b | -22 | 0 |
+| 7.10.2.6 | alternative before import pruning and header repricing b6d3b3f5d | -72 | -23.04 |
 | 7.8.5.5.12.17 | three offer pin corrections and diagnostics c93f8e18a | -205 | 0 |
 | 7.8.5.5.12.17.3 | five offer slice corrections and diagnostics 91f803db2 | -487 | 0 |
 | 7.10.2.4 | range induction pilot target only 4592acc71 | -2,048 | 15.21 |
 | H565 | 565 sweep brackets | -4,096 | 123 |
 | 7.10.2.3 | skip packed blocks before decoding signer windows, high timing risk 4ceeb2c18 | -6,144 | 4.45 |
+| 7.10.2.7 | sensitivity only at 25% variable CPU d460cb516 | -6,144 | 16.43 |
 
-By positive time estimate, the zero-cost order is V1 (460.8 s), V3 (449.28 s), 4 (429.80 s), V9 (414.72 s), 5.10.2.3 (319.49 s), V27 (311.04 s), Vwide (258.01 s), H565 (123 s), Vcopy (120.11 s), 2.4.3 (66 s), 3.4 (62 s), 7.8.5.5 (39 s), 7.10.2.4 (15.21 s), 6.2.3.2 (13.65260 s), 7.10.2.3 (4.45 s), Vrow (3.61 s).
+By positive time estimate, the zero-cost order is V1 (460.8 s), V3 (449.28 s), 4 (429.80 s), V9 (414.72 s), 5.10.2.3 (319.49 s), V27 (311.04 s), Vwide (258.01 s), H565 (123 s), Vcopy (120.11 s), 2.4.3 (66 s), 3.4 (62 s), 7.8.5.5 (39 s), 7.10.2.7 (16.43 s), 7.10.2.4 (15.21 s), 6.2.3.2 (13.65260 s), 7.10.2.3 (4.45 s), Vrow (3.61 s).
 
 ### Purchases by margin per added second
 
