@@ -165,3 +165,24 @@ untouched. The replacement submission porthigh21ax includes all 31
 original roots and that probe. The original porthigh21 was withdrawn.
 Small has 141 such declarations and 141 matching commands. This inventory
 counts commands and leaves actual axiom lists to queue output.
+
+### W21.114 follow-up on the Direct timeout
+
+The reported Int3i timeout for Uniform2754PairedHighDirect took
+3600.09 seconds and left no artifact. The SHA256
+`cc27fabea81052fea8ba6735eb4b93742bcebac8bb7864c72c95c73c79b9df82`
+matches both the pilot 6ecfcaa1c and the port cd37e8398. The pilot queue
+entries highwords1 and highwords2 both have withdrawal markers. Neither
+provides a successful timing or an axiom report for the word comparisons.
+
+Against the 24,510-byte recovered Uniform2754PairedHighKernel with SHA256
+`597b9a907acaef71ed0b4601a16ec8ae1f10a72b921a4187149fa8ce506879e7`,
+the diff adds the fold import, moves two definitions after their input
+functions and replaces both literal words by eval%, dropping a blank line.
+The line length differences are 11,453 bytes for z11 and 11,452 for z10.
+Replacing Direct wholesale by the old contents at the Direct filename
+would add 22,879 bytes while the shared fold stays live. Gen uses it for
+eleven more calls and MediumGen for thirteen. No separate timing isolates
+either Direct word. Which change to test remains a decision for the lead.
+All byte differences here are hypothetical raw source differences.
+The audit makes no source change and claims no resource saving.
