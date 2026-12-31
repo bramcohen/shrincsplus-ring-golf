@@ -63,6 +63,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.52 | S FastRows and MarkRows executable atom dictionary | 2 | astra-w19 | medium | ReaderRowAtoms2752.md and scripts/ReaderRowAtoms2752.py | 0 | −6000 | +2 |
 | W19.53 | S SmallBuilt triangular matches and SmallReplay proofs | 2 | astra-w19 | medium | ReaderSmallArms2752.md and scripts/ReaderSmallArms2752.py | 0 | −11000 | +5 |
 | W19.54 | S compact SmallReplay slots after W19.53 | 2 | astra-w19 | medium | ReaderSmallSparse2752.md and scripts/ReaderSmallSparse2752.py | 0 | +12000 | 0 |
+| W19.55 | S merge SmallReplay bases 0–2 after W19.54 | 2 | astra-w19 | medium | ReaderSmallGroup2752.md and scripts/ReaderSmallGroup2752.py | 0 | +14000 | 0 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12

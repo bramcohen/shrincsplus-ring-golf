@@ -11,6 +11,7 @@ assert __debug__
 cases = runpy.run_path(str(Path(__file__).with_name("ReaderSmallArms2752.py")))["cases"]
 src = subprocess.check_output(["git","show","315d20a4c:src/Alias29Alphabet.lean"],text=True)
 totals = Counter()
+grids = {}
 digest = sha256()
 B = 1<<96
 for s,(u,b,L,t) in enumerate(cases):
@@ -29,6 +30,7 @@ for s,(u,b,L,t) in enumerate(cases):
         for p in points:
             if p[j]:
                 prefix[p] += prefix[p[:j]+(p[j]-1,)+p[j+1:]]
+    grids[s] = (weights,prefix.copy())
     for j in range(4):
         prefix = Counter({p:prefix[p]-prefix[p[:j]+(p[j]+1,)+p[j+1:]] for p in points})
     assert all(prefix[p]==weights[p] for p in points)
