@@ -5,7 +5,7 @@ set_option maxRecDepth 600000
 set_option maxHeartbeats 600000000
 set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
-def data : List Tree := earlyTables 16 17
+noncomputable def data : List Tree := earlyTables 16 17
 def a0 := stopAt 17
 theorem A0 : a0 = phase 16 17 0 := rfl
 def b0 := fun k => uniform 16 17 0 k
