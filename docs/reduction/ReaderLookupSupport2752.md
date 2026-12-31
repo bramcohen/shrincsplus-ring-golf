@@ -483,3 +483,109 @@ as in §4. Pass this PriorEvidence and the recorded menu with the
 three preceding equalities to runGrid. The construction needs
 section 5's actual cache agreement and the live prior comparison
 of §§1–6. It does not deduce either from equality of bases alone.
+
+## 8. One traced output instead of universal placement
+
+The witness carried by NonceLowerReceipt2752 at ac346cb6c
+is existential. It cannot be substituted for an arbitrary r in
+Routed.Placed. In §7 replace that premise in CatalogPrior by the
+following local producer on the same active node, using the opens
+of ReaderInstalledCatalog2752 and the additional A5 names Front,
+Launch and Held. The projection can be indexed by the current
+message, once and for all outputs of this invocation.
+
+```lean
+def OnIssued (w : Trial Empty) (m : Message) (get : Catalog) : Prop :=
+  ∀ z, evalWithAnswerFn w.h (programs .sign (w.sk,m)) = some z →
+    w.kept (w.place m z) →
+    ∀ T, Arrived (tailEntry w.sk m) w.h T → Issued.Halt im T →
+      readOutput sub.sizes sub.layout .sign T = z →
+      ∃ (x : Paid) (s i d v u e a c t : MachineState) (y : ℕ)
+          (r : Retained x d v e s i) (q : Pieces),
+        x.sk = w.sk ∧ x.m = m ∧ x.h = w.h ∧ w.kept x.p ∧
+        issuedKey w m z = ticket x ∧ ReturnedOffer x s i ∧
+        LoggedAt x s ∧ Arrived x.entry x.h i ∧ Arrived x.entry x.h T ∧
+        KeptHead r ∧ Front x d v y u e a c ∧ Launch x d v ∧ Held a c s t ∧
+        get x.p (ticket x) = some q ∧ Matches r q ∧
+        ∀ l, AlignedUpper q.upper l (r.pr.first (Attached.lower l))
+
+theorem outputOfIssued {U₀ : Loc → Lab} {get : Catalog}
+    (scan : evalWithAnswerFn w.h (Top.root Top.scanFull w.sk) = some pair)
+    (g : Genuine w.h w.sk U₀) (hit : OnIssued w m get) :
+    OutputRows w (table pair w.kept (assemble U₀ (supply get))) m
+```
+
+Introduce z, out, kept, T, run, halt, buf. Unpack hit at these
+arguments. Continue from agree.project in outputOfCatalog, using
+halt as stop. In detail project Matches, rewrite the bind of supply
+by the catalog equation, convert Genuine by the two key and hash
+equalities and use assemble_hit with this very r and log. Rewrite
+the upper projection by part.upper = q.upper. Substitute the issued
+key identity and pair = x.roots from the two successful scan results.
+Use routed with the live place and found, then the given head, front,
+launch and held, x.rootWords, both arrivals and halt, sources and
+the saved link. This proves Visit. The remaining Evidence component
+is still the order witness of §6. To avoid assuming a successful
+scan before activeTop, the producer can take the successful scan
+and InstalledAt as additional arguments after the node premise.
+
+### Common producer of log and searches
+
+Combine ReaderInstalledProducer2752 §41 with NonceLowerReceipt2752.
+Fix the initial a,c of firstSeeksForward and retain its log.
+Use AtPair x a c as the extra conjunct in LinkedSelection in
+ReaderInstalledReceiptSelect2752. At its only introduction the
+inner witnesses t,h,c' and the very same k,p,v and ChosenOffer
+already construct AtPair. The log uses k too. On retry k.move keeps
+the initial endpoints. Thread this predicate through the linked
+budget, with a,c parameters to the recursive lemmas. In
+orderBudget.finish change P, leaving Q = PaidOrder x. The successful
+arm of ringSplitForward now retains the AtPair with the very
+front that firstSeeksForward returned. Its failure arm is unchanged.
+
+In launchSplitForward retain the three concrete stages of chain
+as in NonceLowerReceipt2752 before projecting to RingCut. Thus in
+ringSplitForward the hypotheses include those stages, and the
+cut fed to firstSeeksForward is their own projection. Use the
+residual-zero comparison with f.pre there and the headPrior
+construction of that note on this front. Pair the resulting
+KeptHead with its Search witnesses, Held from AtPair and the
+log at this front. In paidOrdered and loggedPaidCallback carry
+this extra conjunction on success, using the same selected x,s,i.
+The failed branch of from_banked is unchanged. In loggedPaidHit
+carry it through the salt, frame, pick and ticket rewrites, which
+do not eliminate any retained data. This gives every field of
+OnIssued up to the catalog equation and the two record comparisons.
+No second elimination of ReturnedOffer.keptHead or call to receiptOf
+is permissible for selecting r here.
+
+### Nonces, opposite tips and ordinary paths
+
+For a lower layer use the physical comparison to a stored successful
+search with the same incoming target, as in NonceLowerCallback2752
+470697a8f. The traced stages above provide the physical Search, flag
+and Picked needed on the invocation side. On the record side store
+the selected successful path only. Its comparison proof can retain
+the realizing search without making it observable. At ht2 the input
+is zero. At each subsequent layer apply the common target conclusion
+before invoking the next comparison. Apply picked_words at j = 0
+on the chosen side for offset 16 and the opposite side for 0 and 8.
+Apply extractWord32 at zero and zeroExtend 64 to the former,
+HT3.value to the latter. These equalities give the required
+components of nonces and labels in SignHeadValues for 0,1,2.
+For index 3 use ReaderUpperAcross2752 §§6–8 on the common top
+placement. HT3.nonceValue uses exactly the same low-word rule.
+The opposite top value requires both words of its own slot.
+
+For the three lower ordinary ranges use picked_words at depth
+count−(q+1)+1 as in NonceLowerCallback2752. For the top range
+use the opposite slots of ReaderUpperAcross2752. Insert these
+pairs into the path in the reverse cursor order of §3 and use
+ReadPathFields2752 at 21f02827a. For the fifth range use the
+selected owner ancestry comparison separately. If the exposed
+path stores only decoded numeric observations, use §2 instead
+of asserting equality of raw pairs. Equal quotients alone do not
+imply equal words. The existence of the stored successful search
+for each used layer with the required comparison hypotheses, and
+the owner ancestry and selected cut comparisons, remain physical
+premises.
