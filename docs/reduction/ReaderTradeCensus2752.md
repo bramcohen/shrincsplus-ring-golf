@@ -24,6 +24,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.13 | S generate Alias29PinWeightData certificates | 2 | astra-w19 | medium | ReaderPinWeights2752.md | 0 | −18000 | +5 |
 | W19.14 | S printable cost input digits | 2 | astra-w19 | medium | ReaderCostDigits2752.md | 0 | −180000 | +20 |
 | W19.15 | S sparse PairBatch inputs | 2 | astra-w19 | medium | ReaderPairSparse2752.md | 0 | −60000 | +10 |
+| W19.16 | S G9.8 incremental above shared Eval and CachedRows S4 | 2 | astra-w19 | medium | ReaderAliasDigits2752.md | 0 | −230000 | +30 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
