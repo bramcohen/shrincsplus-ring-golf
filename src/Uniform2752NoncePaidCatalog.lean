@@ -49,7 +49,6 @@ structure Receipt.PaidCells (l r : Receipt) : Prop where
   ownerPath : ∀ j, j ≤ OwnerPath.top (PathWire.owner (profile l.x.p)) →
     l.ownNode j = r.ownNode j
   owner : Stores.OwnerOffer.query l.v = Stores.OwnerOffer.query r.v
-  target : l.mid.getMem 0x18f0 = r.mid.getMem 0x18f0
 
 def ReachedPaidCells (s : Source V) (D : Finset Query) : Prop :=
   ∀ (w v : Trial Empty) m n z y, s.Reached D w m z → s.Reached D v n y →
@@ -67,6 +66,8 @@ theorem paidComparisons (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
   obtain ⟨sel,bank⟩ := al.allSelected ar left right hb pack pl pr (al.selectedMarks ar left right hb pack same)
   have dl := al.directReads left.fit hb fixed
   have dr := ar.directReads right.fit hb fixed
+  have target : l.mid.getMem 0x18f0 = r.mid.getMem 0x18f0 := by
+    rw [l.launch.top.target,r.launch.top.target,c.top.2]
   have matched : l.MatchedChoices r := by
     refine ⟨c.owner,?_⟩
     obtain ⟨cx,sx⟩ := al.setupBuilder left hb pack
@@ -77,7 +78,7 @@ theorem paidComparisons (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
       obtain ⟨_,_,search,one,_⟩ := Receipt.callsOf tl k
       obtain ⟨_,_,other,two,_⟩ := Receipt.callsOf tr k
       obtain ⟨⟨I,G,u,b⟩,eq⟩ := search.commonWon other one two l.launch r.launch same.place cx cy sx sy
-        (fun t h => (dr t h.1).trans (dl t h.1).symm) c.target inc
+        (fun t h => (dr t h.1).trans (dl t h.1).symm) target inc
       exact ⟨⟨I,I,G,u,b⟩,eq⟩
     have high := step .ht2 rfl
     have mid := step .ht1 (congrArg Prod.snd high.2)
