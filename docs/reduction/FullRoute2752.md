@@ -1,12 +1,12 @@
 # Full route after the nine fold trials
 
-**The current conditional route is 36,272,793 B, or 2,718,361 B over
+**The current conditional route is 36,222,124 B, or 2,667,692 B over
 32 MiB.** Meeting every original [FoldPlan](FoldPlan2752.md) target
 would still leave 6,164,407 B to save. With the measured source substitutions
 below, matching the accepted shell would put this scenario
-528,429 B under the gate. That would require replacing the entire
+579,098 B under the gate. That would require replacing the entire
 6,555,681 B reduction shell by 3,308,891 B. The unwritten section
-targets alone leave a gap of 2,024,285 B.
+targets alone leave a gap of 1,973,616 B.
 
 The first six lines reconcile the input to the allocation. Sum only
 the rows between the allocation line and the total. All sizes are B.
@@ -36,10 +36,10 @@ column measures a linked submission.
 | Tree and search | 3,955,236 | 1,796,768 | 3,955,236 | Mask core, low runs and Diff |
 | Programs | 11,176,301 | 10,766,880 | 11,176,301 | Frame, word, leaf and image substitutions |
 | Reduction shell | 7,299,387 | 6,555,681 | 7,299,387 | Shell trials including 1,246,076 unwritten |
-| Support | 950,431 | 888,797 | 950,431 | Word and leaf interfaces |
+| Support | 950,431 | 838,128 | 950,431 | Word, leaf and Alias checks |
 | Assembly | 161,129 | 161,129 | 161,129 | Includes allowances |
-| **Full route** | **58,155,384** | **36,272,793** | **39,718,839** | Conditional |
-| **Above 33,554,432** | **24,600,952** | **2,718,361** | **6,164,407** | Conditional |
+| **Full route** | **58,155,384** | **36,222,124** | **39,718,839** | Conditional |
+| **Above 33,554,432** | **24,600,952** | **2,667,692** | **6,164,407** | Conditional |
 
 ## Conditional changes since the first four designs
 
@@ -206,6 +206,13 @@ for the displaced proofs. No credit for the header trial or removing the conflic
   with 72 built and zero failed. This 1,884,231 saving still depends
   on integration and replaces the differential list proposal. With the meter change
   alone the gap at that step would be 6,378,734. No CPU saving is assumed.
+* [Alias joins](ProjectionTrees2752.md) fb47747c8 replaces
+  200,195 discounted support bytes by 149,526. These 110 files are
+  stages B through F of loads 07 through 28. The earlier SS17
+  discount is already in the baseline. Retain all 3,026 decisions
+  in 198 local trees, including the original joins above height
+  four. Only 07F and 28F were submitted for the initial pilot.
+  Recheck all bundles and measure the kernel cost before adoption.
 * [Word definitions](JointDefinitions2752.md) 55ad2c65f removes
   159,036 program and 19,442 support bytes. Charge 18,741 program
   bytes for the two new files and all three clients. Keep their
@@ -242,18 +249,18 @@ graph](PrivateReach2752.md). Only a fresh reachable closure can price
 their incremental contribution. No separate cut for old profile
 literals, Fusion, selection witnesses, minification or pruning is added.
 Holding Chain instead of assuming its design allowance raises the
-current gap to 6,679,618 B. Spending the unused Front allowance would
+current gap to 6,628,949 B. Spending the unused Front allowance would
 add another 144,995 B. Compare [roles](RoleComparison2752.md) on the
 same basis before replacing the shell figure.
 
 Run `python3 -I -B docs/reduction/scripts/FullRoute2752.py`. The 19
 lines have SHA256
-`e3409f8bbb08db0f78e4e42800eab512761ecde1f4317340f080e6612e468e23`.
+`cc9b60a6f8a9dd519df1a17689372ec39b1798af3207fea4e1618fecea752e21`.
 With the Git trees present, append `--recount` for Int3 or
 `--recount --int3b` for the subsequent 86 additions and 13 edits.
 Use `--recount --int3c` for c1134dff0, changing only the scalar E
 wrapper to the eight imports at 6e0acc182. Its cut dependencies
 were already on the integration branch and in the forecast.
 
-Use `--direct` for the fifteen recent Git size checks. See the separate
+Use `--direct` for the Git size checks. See the separate
 [unwritten interfaces](ShellInterfaces2752.md) for design limits.

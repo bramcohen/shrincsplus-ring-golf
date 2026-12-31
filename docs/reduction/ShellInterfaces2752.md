@@ -1,10 +1,10 @@
 # Interfaces for the unwritten reduction rows
 
-Start from [FullRoute](FullRoute2752.md) after the weighted probes. Treat the
+Start from [FullRoute](FullRoute2752.md) after the Alias joins. Treat the
 following as targets for new Lean source, including helper imports
 and axiom queries. The conditional saving is 694076 bytes if every
 target holds and all required dependencies are already allocated.
-That scenario still exceeds 32 MiB by 2024285 bytes. No change to
+That scenario still exceeds 32 MiB by 1973616 bytes. No change to
 FullRoute, μG or time is booked here.
 
 | Section | Rows | Forecast B | Ceiling B | Difference B |
@@ -65,7 +65,7 @@ verifying the full import closure.
 
 Run `python3 -I -B docs/reduction/scripts/ShellInterfaces2752.py`
 against this census. Seven lines, SHA256
-`1689e73d6a5ebfbf26ae6b58d070ae914579515b5eb409bf0c6f1d349c7539cc`.
+`cace6cb1033d56659aaef33fb827a56ea9dfe9014d48615951b09b462dfec514`.
 
 ## Partial raw measurements
 
@@ -101,8 +101,8 @@ traced receipt and comparisons in full, including the ordered lookup
 and the payment changes. This puts section 5 at 263,136 raw bytes,
 118,136 over target even before the remaining physical witnesses.
 If the other targets hold and section 5 stops here, the gap becomes
-2,142,421 B. Adding the optional [mask permutation](MaskPermutation2752.md)
-at 0ed8bff50 costs 4,625 B and raises that gap to 2,147,046 B.
+2,091,752 B. Adding the optional [mask permutation](MaskPermutation2752.md)
+at 0ed8bff50 costs 4,625 B and raises that gap to 2,096,377 B.
 This still needs a physical proof of pooled stability. Do not assume this is a final cost. Reconcile shared
 payment work with its producer allocation and measure the integrated
 imports. No unmeasured row is certified to fit.
