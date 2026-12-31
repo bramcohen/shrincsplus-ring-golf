@@ -165,3 +165,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.139 | All picked words a8c56387c and reached lower tip and path reads f7efecacb pending queue section 5.7.4 | 2 | astra-w21 | medium | bff8aaa9c ReaderPickedWords2752.md | 0 | +10221 | 0 |
 | W21.140 | Direct remaining comparison 2de81d303 from 34402 to 25998 raw B pending queue | 2 | astra-w21 | medium | 61292b4ab ReaderComparisonConsolidation2752.md | 0 | −8404 | 0 |
 | W21.141 | Selected HT2 records via common fitted leaf list e94cee8eb pending queue | 2 | astra-w21 | medium | 57813c4ff ReaderSelectedTop2752.md | 0 | +4023 | 0 |
+| W21.142 | Transport selected builder marks to actual reads 4103c9144 pending queue | 2 | astra-w21 | medium | f03247106 ReaderSelectedLower2752.md | 0 | +4028 | 0 |
