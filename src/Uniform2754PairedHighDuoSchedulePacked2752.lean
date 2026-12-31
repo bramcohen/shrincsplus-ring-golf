@@ -1,255 +1,275 @@
-import Uniform2754PairedHighDuoSoundPacked2752
-import Uniform2754PairedHighQ30B10JoinedPacked2752
-import Uniform2754PairedHighBundleQ44B2Q44B1U16Q44B1U32Q30B9Packed2752
-import Uniform2754PairedHighBundleQ30B8Q30B7Q30B6Q30B5Packed2752
-import Uniform2754PairedHighBundleQ30B4Q30B3Q30B1U16Q30B1U32Packed2752
-import Uniform2754PairedHighQ30B2JoinedPacked2752
-import Uniform2754PairedHighQ34B10JoinedPacked2752
-import Uniform2754PairedHighBundleQ34B9Q34B8Q34B7Q34B6Packed2752
-import Uniform2754PairedHighBundleQ34B5Q34B4Q34B3Q34B2Packed2752
-import Uniform2754PairedHighBundleQ34B1U16Q34B1U32Q44B8Q44B7Packed2752
-import Uniform2754PairedHighQ34B1U64JoinedPacked2752
-import Uniform2754PairedHighQ44B10JoinedPacked2752
-import Uniform2754PairedHighQ44B9JoinedPacked2752
-import Uniform2754PairedHighBundleQ44B6Q44B5Q44B4Q44B3Packed2752
-import Uniform2754PairedHighQ44B1U64JoinedPacked2752
+import SheetCheckQ30B10X2752
+import SheetCheckQ30B1U16X2752
+import SheetCheckQ30B1U32X2752
+import SheetCheckQ30B2X2752
+import SheetCheckQ30B3X2752
+import SheetCheckQ30B4X2752
+import SheetCheckQ30B5X2752
+import SheetCheckQ30B6X2752
+import SheetCheckQ30B7X2752
+import SheetCheckQ30B8X2752
+import SheetCheckQ30B9X2752
+import SheetCheckQ34B10X2752
+import SheetCheckQ34B1U16X2752
+import SheetCheckQ34B1U32X2752
+import SheetCheckQ34B1U64X2752
+import SheetCheckQ34B2X2752
+import SheetCheckQ34B3X2752
+import SheetCheckQ34B4X2752
+import SheetCheckQ34B5X2752
+import SheetCheckQ34B6X2752
+import SheetCheckQ34B7X2752
+import SheetCheckQ34B8X2752
+import SheetCheckQ34B9X2752
+import SheetCheckQ44B10X2752
+import SheetCheckQ44B1U16X2752
+import SheetCheckQ44B1U32X2752
+import SheetCheckQ44B1U64X2752
+import SheetCheckQ44B2X2752
+import SheetCheckQ44B3X2752
+import SheetCheckQ44B4X2752
+import SheetCheckQ44B5X2752
+import SheetCheckQ44B6X2752
+import SheetCheckQ44B7X2752
+import SheetCheckQ44B8X2752
+import SheetCheckQ44B9X2752
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh.Caps.Duo
 open Contacts Paired Paired.RapidRank _root_.Alias29.PairLite _root_.Alias29.PairLite.Tape.P2Kernel.Tile
 noncomputable section
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 45000
 def tableQ30B1U16 : ℕ → Tape.Rates
-  | 0 => Tape.step registered 16 0 30 8 (Tape.Duo.cover Q30B1U16.output)
-  | 1 => Tape.Duo.cover Q30B1U16.output
-  | 2 => Tape.Duo.cover Q30B2.output
-  | 3 => Tape.Duo.cover Q30B3.output
-  | 4 => Tape.Duo.cover Q30B4.output
-  | 5 => Tape.Duo.cover Q30B5.output
-  | 6 => Tape.Duo.cover Q30B6.output
-  | 7 => Tape.Duo.cover Q30B7.output
-  | 8 => Tape.Duo.cover Q30B8.output
-  | 9 => Tape.Duo.cover Q30B9.output
-  | 10 => Tape.Duo.cover Q30B10.output
+  | 0 => Tape.step registered 16 0 30 8 (Tape.Duo.cover Q30B1U16.sheetRates)
+  | 1 => Tape.Duo.cover Q30B1U16.sheetRates
+  | 2 => Tape.Duo.cover Q30B2.sheetRates
+  | 3 => Tape.Duo.cover Q30B3.sheetRates
+  | 4 => Tape.Duo.cover Q30B4.sheetRates
+  | 5 => Tape.Duo.cover Q30B5.sheetRates
+  | 6 => Tape.Duo.cover Q30B6.sheetRates
+  | 7 => Tape.Duo.cover Q30B7.sheetRates
+  | 8 => Tape.Duo.cover Q30B8.sheetRates
+  | 9 => Tape.Duo.cover Q30B9.sheetRates
+  | 10 => Tape.Duo.cover Q30B10.sheetRates
   | _ => Tape.fastFinish 30
-theorem readyQ30B1U16 : Flight 16 30 (Tape.Duo.cover Q30B1U16.output) := by
+theorem readyQ30B1U16 : Flight 16 30 (Tape.Duo.cover Q30B1U16.sheetRates) := by
   refine ⟨tableQ30B1U16,byStages ?_ ?_ ?_,rfl⟩
   · exact Tape.fastFinishEq 30
   · exact rfl
   intro b hb bl
   interval_cases b
-  · exact Tape.Duo.full Q30B1U16.complete
-  · exact Tape.Duo.prior Q30B2.complete
-  · exact Tape.Duo.full Q30B3.complete
-  · exact Tape.Duo.full Q30B4.complete
-  · exact Tape.Duo.full Q30B5.complete
-  · exact Tape.Duo.full Q30B6.complete
-  · exact Tape.Duo.full Q30B7.complete
-  · exact Tape.Duo.full Q30B8.complete
-  · exact Tape.Duo.full Q30B9.complete
-  · exact Tape.Duo.last Q30B10.complete
+  · exact Tape.Duo.full Q30B1U16.checkedSheet
+  · exact Tape.Duo.prior Q30B2.checkedSheet
+  · exact Tape.Duo.full Q30B3.checkedSheet
+  · exact Tape.Duo.full Q30B4.checkedSheet
+  · exact Tape.Duo.full Q30B5.checkedSheet
+  · exact Tape.Duo.full Q30B6.checkedSheet
+  · exact Tape.Duo.full Q30B7.checkedSheet
+  · exact Tape.Duo.full Q30B8.checkedSheet
+  · exact Tape.Duo.full Q30B9.checkedSheet
+  · exact Tape.Duo.last Q30B10.checkedSheet
 def tableQ30B1U32 : ℕ → Tape.Rates
-  | 0 => Tape.step registered 32 0 30 8 (Tape.Duo.cover Q30B1U32.output)
-  | 1 => Tape.Duo.cover Q30B1U32.output
-  | 2 => Tape.Duo.cover Q30B2.output
-  | 3 => Tape.Duo.cover Q30B3.output
-  | 4 => Tape.Duo.cover Q30B4.output
-  | 5 => Tape.Duo.cover Q30B5.output
-  | 6 => Tape.Duo.cover Q30B6.output
-  | 7 => Tape.Duo.cover Q30B7.output
-  | 8 => Tape.Duo.cover Q30B8.output
-  | 9 => Tape.Duo.cover Q30B9.output
-  | 10 => Tape.Duo.cover Q30B10.output
+  | 0 => Tape.step registered 32 0 30 8 (Tape.Duo.cover Q30B1U32.sheetRates)
+  | 1 => Tape.Duo.cover Q30B1U32.sheetRates
+  | 2 => Tape.Duo.cover Q30B2.sheetRates
+  | 3 => Tape.Duo.cover Q30B3.sheetRates
+  | 4 => Tape.Duo.cover Q30B4.sheetRates
+  | 5 => Tape.Duo.cover Q30B5.sheetRates
+  | 6 => Tape.Duo.cover Q30B6.sheetRates
+  | 7 => Tape.Duo.cover Q30B7.sheetRates
+  | 8 => Tape.Duo.cover Q30B8.sheetRates
+  | 9 => Tape.Duo.cover Q30B9.sheetRates
+  | 10 => Tape.Duo.cover Q30B10.sheetRates
   | _ => Tape.fastFinish 30
-theorem readyQ30B1U32 : Flight 32 30 (Tape.Duo.cover Q30B1U32.output) := by
+theorem readyQ30B1U32 : Flight 32 30 (Tape.Duo.cover Q30B1U32.sheetRates) := by
   refine ⟨tableQ30B1U32,byStages ?_ ?_ ?_,rfl⟩
   · exact Tape.fastFinishEq 30
   · exact rfl
   intro b hb bl
   interval_cases b
-  · exact Tape.Duo.full Q30B1U32.complete
-  · exact Tape.Duo.prior Q30B2.complete
-  · exact Tape.Duo.full Q30B3.complete
-  · exact Tape.Duo.full Q30B4.complete
-  · exact Tape.Duo.full Q30B5.complete
-  · exact Tape.Duo.full Q30B6.complete
-  · exact Tape.Duo.full Q30B7.complete
-  · exact Tape.Duo.full Q30B8.complete
-  · exact Tape.Duo.full Q30B9.complete
-  · exact Tape.Duo.last Q30B10.complete
+  · exact Tape.Duo.full Q30B1U32.checkedSheet
+  · exact Tape.Duo.prior Q30B2.checkedSheet
+  · exact Tape.Duo.full Q30B3.checkedSheet
+  · exact Tape.Duo.full Q30B4.checkedSheet
+  · exact Tape.Duo.full Q30B5.checkedSheet
+  · exact Tape.Duo.full Q30B6.checkedSheet
+  · exact Tape.Duo.full Q30B7.checkedSheet
+  · exact Tape.Duo.full Q30B8.checkedSheet
+  · exact Tape.Duo.full Q30B9.checkedSheet
+  · exact Tape.Duo.last Q30B10.checkedSheet
 def tableQ34B1U16 : ℕ → Tape.Rates
-  | 0 => Tape.step registered 16 0 34 8 (Tape.Duo.cover Q34B1U16.output)
-  | 1 => Tape.Duo.cover Q34B1U16.output
-  | 2 => Tape.Duo.cover Q34B2.output
-  | 3 => Tape.Duo.cover Q34B3.output
-  | 4 => Tape.Duo.cover Q34B4.output
-  | 5 => Tape.Duo.cover Q34B5.output
-  | 6 => Tape.Duo.cover Q34B6.output
-  | 7 => Tape.Duo.cover Q34B7.output
-  | 8 => Tape.Duo.cover Q34B8.output
-  | 9 => Tape.Duo.cover Q34B9.output
-  | 10 => Tape.Duo.cover Q34B10.output
+  | 0 => Tape.step registered 16 0 34 8 (Tape.Duo.cover Q34B1U16.sheetRates)
+  | 1 => Tape.Duo.cover Q34B1U16.sheetRates
+  | 2 => Tape.Duo.cover Q34B2.sheetRates
+  | 3 => Tape.Duo.cover Q34B3.sheetRates
+  | 4 => Tape.Duo.cover Q34B4.sheetRates
+  | 5 => Tape.Duo.cover Q34B5.sheetRates
+  | 6 => Tape.Duo.cover Q34B6.sheetRates
+  | 7 => Tape.Duo.cover Q34B7.sheetRates
+  | 8 => Tape.Duo.cover Q34B8.sheetRates
+  | 9 => Tape.Duo.cover Q34B9.sheetRates
+  | 10 => Tape.Duo.cover Q34B10.sheetRates
   | _ => Tape.fastFinish 34
-theorem readyQ34B1U16 : Flight 16 34 (Tape.Duo.cover Q34B1U16.output) := by
+theorem readyQ34B1U16 : Flight 16 34 (Tape.Duo.cover Q34B1U16.sheetRates) := by
   refine ⟨tableQ34B1U16,byStages ?_ ?_ ?_,rfl⟩
   · exact Tape.fastFinishEq 34
   · exact rfl
   intro b hb bl
   interval_cases b
-  · exact Tape.Duo.full Q34B1U16.complete
-  · exact Tape.Duo.full Q34B2.complete
-  · exact Tape.Duo.full Q34B3.complete
-  · exact Tape.Duo.full Q34B4.complete
-  · exact Tape.Duo.full Q34B5.complete
-  · exact Tape.Duo.full Q34B6.complete
-  · exact Tape.Duo.full Q34B7.complete
-  · exact Tape.Duo.full Q34B8.complete
-  · exact Tape.Duo.full Q34B9.complete
-  · exact Tape.Duo.last Q34B10.complete
+  · exact Tape.Duo.full Q34B1U16.checkedSheet
+  · exact Tape.Duo.full Q34B2.checkedSheet
+  · exact Tape.Duo.full Q34B3.checkedSheet
+  · exact Tape.Duo.full Q34B4.checkedSheet
+  · exact Tape.Duo.full Q34B5.checkedSheet
+  · exact Tape.Duo.full Q34B6.checkedSheet
+  · exact Tape.Duo.full Q34B7.checkedSheet
+  · exact Tape.Duo.full Q34B8.checkedSheet
+  · exact Tape.Duo.full Q34B9.checkedSheet
+  · exact Tape.Duo.last Q34B10.checkedSheet
 def tableQ34B1U32 : ℕ → Tape.Rates
-  | 0 => Tape.step registered 32 0 34 8 (Tape.Duo.cover Q34B1U32.output)
-  | 1 => Tape.Duo.cover Q34B1U32.output
-  | 2 => Tape.Duo.cover Q34B2.output
-  | 3 => Tape.Duo.cover Q34B3.output
-  | 4 => Tape.Duo.cover Q34B4.output
-  | 5 => Tape.Duo.cover Q34B5.output
-  | 6 => Tape.Duo.cover Q34B6.output
-  | 7 => Tape.Duo.cover Q34B7.output
-  | 8 => Tape.Duo.cover Q34B8.output
-  | 9 => Tape.Duo.cover Q34B9.output
-  | 10 => Tape.Duo.cover Q34B10.output
+  | 0 => Tape.step registered 32 0 34 8 (Tape.Duo.cover Q34B1U32.sheetRates)
+  | 1 => Tape.Duo.cover Q34B1U32.sheetRates
+  | 2 => Tape.Duo.cover Q34B2.sheetRates
+  | 3 => Tape.Duo.cover Q34B3.sheetRates
+  | 4 => Tape.Duo.cover Q34B4.sheetRates
+  | 5 => Tape.Duo.cover Q34B5.sheetRates
+  | 6 => Tape.Duo.cover Q34B6.sheetRates
+  | 7 => Tape.Duo.cover Q34B7.sheetRates
+  | 8 => Tape.Duo.cover Q34B8.sheetRates
+  | 9 => Tape.Duo.cover Q34B9.sheetRates
+  | 10 => Tape.Duo.cover Q34B10.sheetRates
   | _ => Tape.fastFinish 34
-theorem readyQ34B1U32 : Flight 32 34 (Tape.Duo.cover Q34B1U32.output) := by
+theorem readyQ34B1U32 : Flight 32 34 (Tape.Duo.cover Q34B1U32.sheetRates) := by
   refine ⟨tableQ34B1U32,byStages ?_ ?_ ?_,rfl⟩
   · exact Tape.fastFinishEq 34
   · exact rfl
   intro b hb bl
   interval_cases b
-  · exact Tape.Duo.full Q34B1U32.complete
-  · exact Tape.Duo.full Q34B2.complete
-  · exact Tape.Duo.full Q34B3.complete
-  · exact Tape.Duo.full Q34B4.complete
-  · exact Tape.Duo.full Q34B5.complete
-  · exact Tape.Duo.full Q34B6.complete
-  · exact Tape.Duo.full Q34B7.complete
-  · exact Tape.Duo.full Q34B8.complete
-  · exact Tape.Duo.full Q34B9.complete
-  · exact Tape.Duo.last Q34B10.complete
+  · exact Tape.Duo.full Q34B1U32.checkedSheet
+  · exact Tape.Duo.full Q34B2.checkedSheet
+  · exact Tape.Duo.full Q34B3.checkedSheet
+  · exact Tape.Duo.full Q34B4.checkedSheet
+  · exact Tape.Duo.full Q34B5.checkedSheet
+  · exact Tape.Duo.full Q34B6.checkedSheet
+  · exact Tape.Duo.full Q34B7.checkedSheet
+  · exact Tape.Duo.full Q34B8.checkedSheet
+  · exact Tape.Duo.full Q34B9.checkedSheet
+  · exact Tape.Duo.last Q34B10.checkedSheet
 def tableQ34B1U64 : ℕ → Tape.Rates
-  | 0 => Tape.step registered 64 0 34 8 (Tape.Duo.cover Q34B1U64.output)
-  | 1 => Tape.Duo.cover Q34B1U64.output
-  | 2 => Tape.Duo.cover Q34B2.output
-  | 3 => Tape.Duo.cover Q34B3.output
-  | 4 => Tape.Duo.cover Q34B4.output
-  | 5 => Tape.Duo.cover Q34B5.output
-  | 6 => Tape.Duo.cover Q34B6.output
-  | 7 => Tape.Duo.cover Q34B7.output
-  | 8 => Tape.Duo.cover Q34B8.output
-  | 9 => Tape.Duo.cover Q34B9.output
-  | 10 => Tape.Duo.cover Q34B10.output
+  | 0 => Tape.step registered 64 0 34 8 (Tape.Duo.cover Q34B1U64.sheetRates)
+  | 1 => Tape.Duo.cover Q34B1U64.sheetRates
+  | 2 => Tape.Duo.cover Q34B2.sheetRates
+  | 3 => Tape.Duo.cover Q34B3.sheetRates
+  | 4 => Tape.Duo.cover Q34B4.sheetRates
+  | 5 => Tape.Duo.cover Q34B5.sheetRates
+  | 6 => Tape.Duo.cover Q34B6.sheetRates
+  | 7 => Tape.Duo.cover Q34B7.sheetRates
+  | 8 => Tape.Duo.cover Q34B8.sheetRates
+  | 9 => Tape.Duo.cover Q34B9.sheetRates
+  | 10 => Tape.Duo.cover Q34B10.sheetRates
   | _ => Tape.fastFinish 34
-theorem readyQ34B1U64 : Flight 64 34 (Tape.Duo.cover Q34B1U64.output) := by
+theorem readyQ34B1U64 : Flight 64 34 (Tape.Duo.cover Q34B1U64.sheetRates) := by
   refine ⟨tableQ34B1U64,byStages ?_ ?_ ?_,rfl⟩
   · exact Tape.fastFinishEq 34
   · exact rfl
   intro b hb bl
   interval_cases b
-  · exact Tape.Duo.prior Q34B1U64.complete
-  · exact Tape.Duo.full Q34B2.complete
-  · exact Tape.Duo.full Q34B3.complete
-  · exact Tape.Duo.full Q34B4.complete
-  · exact Tape.Duo.full Q34B5.complete
-  · exact Tape.Duo.full Q34B6.complete
-  · exact Tape.Duo.full Q34B7.complete
-  · exact Tape.Duo.full Q34B8.complete
-  · exact Tape.Duo.full Q34B9.complete
-  · exact Tape.Duo.last Q34B10.complete
+  · exact Tape.Duo.prior Q34B1U64.checkedSheet
+  · exact Tape.Duo.full Q34B2.checkedSheet
+  · exact Tape.Duo.full Q34B3.checkedSheet
+  · exact Tape.Duo.full Q34B4.checkedSheet
+  · exact Tape.Duo.full Q34B5.checkedSheet
+  · exact Tape.Duo.full Q34B6.checkedSheet
+  · exact Tape.Duo.full Q34B7.checkedSheet
+  · exact Tape.Duo.full Q34B8.checkedSheet
+  · exact Tape.Duo.full Q34B9.checkedSheet
+  · exact Tape.Duo.last Q34B10.checkedSheet
 def tableQ44B1U16 : ℕ → Tape.Rates
-  | 0 => Tape.step registered 16 0 44 10 (Tape.Duo.cover Q44B1U16.output)
-  | 1 => Tape.Duo.cover Q44B1U16.output
-  | 2 => Tape.Duo.cover Q44B2.output
-  | 3 => Tape.Duo.cover Q44B3.output
-  | 4 => Tape.Duo.cover Q44B4.output
-  | 5 => Tape.Duo.cover Q44B5.output
-  | 6 => Tape.Duo.cover Q44B6.output
-  | 7 => Tape.Duo.cover Q44B7.output
-  | 8 => Tape.Duo.cover Q44B8.output
-  | 9 => Tape.Duo.cover Q44B9.output
-  | 10 => Tape.Duo.cover Q44B10.output
+  | 0 => Tape.step registered 16 0 44 10 (Tape.Duo.cover Q44B1U16.sheetRates)
+  | 1 => Tape.Duo.cover Q44B1U16.sheetRates
+  | 2 => Tape.Duo.cover Q44B2.sheetRates
+  | 3 => Tape.Duo.cover Q44B3.sheetRates
+  | 4 => Tape.Duo.cover Q44B4.sheetRates
+  | 5 => Tape.Duo.cover Q44B5.sheetRates
+  | 6 => Tape.Duo.cover Q44B6.sheetRates
+  | 7 => Tape.Duo.cover Q44B7.sheetRates
+  | 8 => Tape.Duo.cover Q44B8.sheetRates
+  | 9 => Tape.Duo.cover Q44B9.sheetRates
+  | 10 => Tape.Duo.cover Q44B10.sheetRates
   | _ => Tape.fastFinish 44
-theorem readyQ44B1U16 : Flight 16 44 (Tape.Duo.cover Q44B1U16.output) := by
+theorem readyQ44B1U16 : Flight 16 44 (Tape.Duo.cover Q44B1U16.sheetRates) := by
   refine ⟨tableQ44B1U16,byStages ?_ ?_ ?_,rfl⟩
   · exact Tape.fastFinishEq 44
   · exact rfl
   intro b hb bl
   interval_cases b
-  · exact Tape.Duo.full Q44B1U16.complete
-  · exact Tape.Duo.full Q44B2.complete
-  · exact Tape.Duo.full Q44B3.complete
-  · exact Tape.Duo.full Q44B4.complete
-  · exact Tape.Duo.full Q44B5.complete
-  · exact Tape.Duo.full Q44B6.complete
-  · exact Tape.Duo.full Q44B7.complete
-  · exact Tape.Duo.full Q44B8.complete
-  · exact Tape.Duo.prior Q44B9.complete
-  · exact Tape.Duo.last Q44B10.complete
+  · exact Tape.Duo.full Q44B1U16.checkedSheet
+  · exact Tape.Duo.full Q44B2.checkedSheet
+  · exact Tape.Duo.full Q44B3.checkedSheet
+  · exact Tape.Duo.full Q44B4.checkedSheet
+  · exact Tape.Duo.full Q44B5.checkedSheet
+  · exact Tape.Duo.full Q44B6.checkedSheet
+  · exact Tape.Duo.full Q44B7.checkedSheet
+  · exact Tape.Duo.full Q44B8.checkedSheet
+  · exact Tape.Duo.prior Q44B9.checkedSheet
+  · exact Tape.Duo.last Q44B10.checkedSheet
 def tableQ44B1U32 : ℕ → Tape.Rates
-  | 0 => Tape.step registered 32 0 44 10 (Tape.Duo.cover Q44B1U32.output)
-  | 1 => Tape.Duo.cover Q44B1U32.output
-  | 2 => Tape.Duo.cover Q44B2.output
-  | 3 => Tape.Duo.cover Q44B3.output
-  | 4 => Tape.Duo.cover Q44B4.output
-  | 5 => Tape.Duo.cover Q44B5.output
-  | 6 => Tape.Duo.cover Q44B6.output
-  | 7 => Tape.Duo.cover Q44B7.output
-  | 8 => Tape.Duo.cover Q44B8.output
-  | 9 => Tape.Duo.cover Q44B9.output
-  | 10 => Tape.Duo.cover Q44B10.output
+  | 0 => Tape.step registered 32 0 44 10 (Tape.Duo.cover Q44B1U32.sheetRates)
+  | 1 => Tape.Duo.cover Q44B1U32.sheetRates
+  | 2 => Tape.Duo.cover Q44B2.sheetRates
+  | 3 => Tape.Duo.cover Q44B3.sheetRates
+  | 4 => Tape.Duo.cover Q44B4.sheetRates
+  | 5 => Tape.Duo.cover Q44B5.sheetRates
+  | 6 => Tape.Duo.cover Q44B6.sheetRates
+  | 7 => Tape.Duo.cover Q44B7.sheetRates
+  | 8 => Tape.Duo.cover Q44B8.sheetRates
+  | 9 => Tape.Duo.cover Q44B9.sheetRates
+  | 10 => Tape.Duo.cover Q44B10.sheetRates
   | _ => Tape.fastFinish 44
-theorem readyQ44B1U32 : Flight 32 44 (Tape.Duo.cover Q44B1U32.output) := by
+theorem readyQ44B1U32 : Flight 32 44 (Tape.Duo.cover Q44B1U32.sheetRates) := by
   refine ⟨tableQ44B1U32,byStages ?_ ?_ ?_,rfl⟩
   · exact Tape.fastFinishEq 44
   · exact rfl
   intro b hb bl
   interval_cases b
-  · exact Tape.Duo.full Q44B1U32.complete
-  · exact Tape.Duo.full Q44B2.complete
-  · exact Tape.Duo.full Q44B3.complete
-  · exact Tape.Duo.full Q44B4.complete
-  · exact Tape.Duo.full Q44B5.complete
-  · exact Tape.Duo.full Q44B6.complete
-  · exact Tape.Duo.full Q44B7.complete
-  · exact Tape.Duo.full Q44B8.complete
-  · exact Tape.Duo.prior Q44B9.complete
-  · exact Tape.Duo.last Q44B10.complete
+  · exact Tape.Duo.full Q44B1U32.checkedSheet
+  · exact Tape.Duo.full Q44B2.checkedSheet
+  · exact Tape.Duo.full Q44B3.checkedSheet
+  · exact Tape.Duo.full Q44B4.checkedSheet
+  · exact Tape.Duo.full Q44B5.checkedSheet
+  · exact Tape.Duo.full Q44B6.checkedSheet
+  · exact Tape.Duo.full Q44B7.checkedSheet
+  · exact Tape.Duo.full Q44B8.checkedSheet
+  · exact Tape.Duo.prior Q44B9.checkedSheet
+  · exact Tape.Duo.last Q44B10.checkedSheet
 def tableQ44B1U64 : ℕ → Tape.Rates
-  | 0 => Tape.step registered 64 0 44 10 (Tape.Duo.cover Q44B1U64.output)
-  | 1 => Tape.Duo.cover Q44B1U64.output
-  | 2 => Tape.Duo.cover Q44B2.output
-  | 3 => Tape.Duo.cover Q44B3.output
-  | 4 => Tape.Duo.cover Q44B4.output
-  | 5 => Tape.Duo.cover Q44B5.output
-  | 6 => Tape.Duo.cover Q44B6.output
-  | 7 => Tape.Duo.cover Q44B7.output
-  | 8 => Tape.Duo.cover Q44B8.output
-  | 9 => Tape.Duo.cover Q44B9.output
-  | 10 => Tape.Duo.cover Q44B10.output
+  | 0 => Tape.step registered 64 0 44 10 (Tape.Duo.cover Q44B1U64.sheetRates)
+  | 1 => Tape.Duo.cover Q44B1U64.sheetRates
+  | 2 => Tape.Duo.cover Q44B2.sheetRates
+  | 3 => Tape.Duo.cover Q44B3.sheetRates
+  | 4 => Tape.Duo.cover Q44B4.sheetRates
+  | 5 => Tape.Duo.cover Q44B5.sheetRates
+  | 6 => Tape.Duo.cover Q44B6.sheetRates
+  | 7 => Tape.Duo.cover Q44B7.sheetRates
+  | 8 => Tape.Duo.cover Q44B8.sheetRates
+  | 9 => Tape.Duo.cover Q44B9.sheetRates
+  | 10 => Tape.Duo.cover Q44B10.sheetRates
   | _ => Tape.fastFinish 44
-theorem readyQ44B1U64 : Flight 64 44 (Tape.Duo.cover Q44B1U64.output) := by
+theorem readyQ44B1U64 : Flight 64 44 (Tape.Duo.cover Q44B1U64.sheetRates) := by
   refine ⟨tableQ44B1U64,byStages ?_ ?_ ?_,rfl⟩
   · exact Tape.fastFinishEq 44
   · exact rfl
   intro b hb bl
   interval_cases b
-  · exact Tape.Duo.prior Q44B1U64.complete
-  · exact Tape.Duo.full Q44B2.complete
-  · exact Tape.Duo.full Q44B3.complete
-  · exact Tape.Duo.full Q44B4.complete
-  · exact Tape.Duo.full Q44B5.complete
-  · exact Tape.Duo.full Q44B6.complete
-  · exact Tape.Duo.full Q44B7.complete
-  · exact Tape.Duo.full Q44B8.complete
-  · exact Tape.Duo.prior Q44B9.complete
-  · exact Tape.Duo.last Q44B10.complete
+  · exact Tape.Duo.prior Q44B1U64.checkedSheet
+  · exact Tape.Duo.full Q44B2.checkedSheet
+  · exact Tape.Duo.full Q44B3.checkedSheet
+  · exact Tape.Duo.full Q44B4.checkedSheet
+  · exact Tape.Duo.full Q44B5.checkedSheet
+  · exact Tape.Duo.full Q44B6.checkedSheet
+  · exact Tape.Duo.full Q44B7.checkedSheet
+  · exact Tape.Duo.full Q44B8.checkedSheet
+  · exact Tape.Duo.prior Q44B9.checkedSheet
+  · exact Tape.Duo.last Q44B10.checkedSheet
 theorem joined : SliceChecks false := by
   intro k q l
   fin_cases k

@@ -27,24 +27,24 @@ theorem firstBound {k : Fin 3} {q : ℕ} {B : Tape.Rates}
 def Flight (u q : ℕ) (X : Tape.Rates) :=
   ∃ B, CommonSlices u q (if q < 44 then 8 else 10) B ∧ B 1 = X
 
-theorem first30u16 : FirstRow 0 30 Q30B1U16.output := firstBound Q30Entry.ok16
-theorem first30u32 : FirstRow 1 30 Q30B1U32.output := firstBound Q30Entry.ok32
-theorem first34u16 : FirstRow 0 34 Q34B1U16.output := firstBound Q34Entry.ok16
-theorem first34u32 : FirstRow 1 34 Q34B1U32.output := firstBound Q34Entry.ok32
-theorem first34u64 : FirstRow 2 34 Q34B1U64.output := firstBound Q34Entry.ok64
-theorem first44u16 : FirstRow 0 44 Q44B1U16.output := firstBound Q44Entry.ok16
-theorem first44u32 : FirstRow 1 44 Q44B1U32.output := firstBound Q44Entry.ok32
-theorem first44u64 : FirstRow 2 44 Q44B1U64.output := firstBound Q44Entry.ok64
+theorem first30u16 : FirstRow 0 30 Q30B1U16.sheetRates := firstBound Q30Entry.ok16
+theorem first30u32 : FirstRow 1 30 Q30B1U32.sheetRates := firstBound Q30Entry.ok32
+theorem first34u16 : FirstRow 0 34 Q34B1U16.sheetRates := firstBound Q34Entry.ok16
+theorem first34u32 : FirstRow 1 34 Q34B1U32.sheetRates := firstBound Q34Entry.ok32
+theorem first34u64 : FirstRow 2 34 Q34B1U64.sheetRates := firstBound Q34Entry.ok64
+theorem first44u16 : FirstRow 0 44 Q44B1U16.sheetRates := firstBound Q44Entry.ok16
+theorem first44u32 : FirstRow 1 44 Q44B1U32.sheetRates := firstBound Q44Entry.ok32
+theorem first44u64 : FirstRow 2 44 Q44B1U64.sheetRates := firstBound Q44Entry.ok64
 
 structure Remaining : Prop where
-  at30u16 : Flight 16 30 Q30B1U16.output
-  at30u32 : Flight 32 30 Q30B1U32.output
-  at34u16 : Flight 16 34 Q34B1U16.output
-  at34u32 : Flight 32 34 Q34B1U32.output
-  at34u64 : Flight 64 34 Q34B1U64.output
-  at44u16 : Flight 16 44 Q44B1U16.output
-  at44u32 : Flight 32 44 Q44B1U32.output
-  at44u64 : Flight 64 44 Q44B1U64.output
+  at30u16 : Flight 16 30 Q30B1U16.sheetRates
+  at30u32 : Flight 32 30 Q30B1U32.sheetRates
+  at34u16 : Flight 16 34 Q34B1U16.sheetRates
+  at34u32 : Flight 32 34 Q34B1U32.sheetRates
+  at34u64 : Flight 64 34 Q34B1U64.sheetRates
+  at44u16 : Flight 16 44 Q44B1U16.sheetRates
+  at44u32 : Flight 32 44 Q44B1U32.sheetRates
+  at44u64 : Flight 64 44 Q44B1U64.sheetRates
 
 theorem flightRow {k : Fin 3} {q : ℕ} {X : Tape.Rates}
     (p : FirstRow k q X) (h : Flight (Event.width k) q X) :
