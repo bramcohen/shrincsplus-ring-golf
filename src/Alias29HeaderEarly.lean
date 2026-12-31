@@ -67,3 +67,5 @@ theorem early (p : ℚ) (hp : Safe p) (n N : ℕ) (h : N*p ≤ 14) (hn : n ≤ N
 #print axioms early
 end
 end Alias29.Header.Price
+
+-- rss41003

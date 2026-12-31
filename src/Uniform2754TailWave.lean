@@ -113,3 +113,5 @@ theorem waveCase (k : Fin 3) (q : ℕ) (h : edgeCut k ≤ q) (l : q < cutoff k) 
 #print axioms upperGuard
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Tail2754
+
+-- rss41003

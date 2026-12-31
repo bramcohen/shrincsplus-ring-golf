@@ -82,3 +82,5 @@ theorem splitDeep (i : ℕ) : occurrenceCost (deepAt i) k n =
 #print axioms splitDeep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry
+
+-- rss41003

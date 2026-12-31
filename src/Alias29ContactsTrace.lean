@@ -60,3 +60,5 @@ theorem validTrace {r : Ticket} (h : Event.regular k a r) :
 #print axioms validTrace
 end
 end Short2755.Primary.RootGame.Alias29.Reentry
+
+-- rss41003

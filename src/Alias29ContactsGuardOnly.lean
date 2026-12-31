@@ -67,3 +67,5 @@ theorem upperGuard : avg (External.regular k q) ≤ Load.unitCap k * guardOnly q
 #print axioms upperGuard
 end
 end Short2755.Primary.RootGame.Alias29.Reentry
+
+-- rss41003

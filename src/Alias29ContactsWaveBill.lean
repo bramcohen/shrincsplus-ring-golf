@@ -63,3 +63,5 @@ theorem reducedHeavy : actualHeavy.pooledCost ≤ largeBill coreHeavy + 168/10^6
 #print axioms reducedHeavy
 end
 end Short2755.Primary.RootGame.Alias29.Reentry
+
+-- rss41003

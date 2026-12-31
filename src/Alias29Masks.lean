@@ -116,3 +116,5 @@ theorem usable (ha : a.card ≤ 614407) (hb : b.card ≤ 145) (hc : c.card ≤ 1
   have := loss a b c d hx
   omega
 end Alias29
+
+-- rss41003

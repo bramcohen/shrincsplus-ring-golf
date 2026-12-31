@@ -80,3 +80,5 @@ theorem invoice (h : TargetLaw d) (e : ∀ k : Fin 3, ℕ → ChoiceAt k → ℚ
 #print axioms physical_charge
 end
 end Alias29.Header.Price
+
+-- rss41003

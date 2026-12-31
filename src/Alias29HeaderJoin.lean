@@ -57,3 +57,5 @@ theorem joint (k : Fin 3) (q : ℕ) (hq : q ≤ 98) (o : Fin (16*2^k.val)) (a : 
 #print axioms joint
 end
 end Alias29.Header.Price
+
+-- rss41003

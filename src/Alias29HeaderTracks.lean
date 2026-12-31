@@ -100,3 +100,5 @@ theorem late_bound (s : Stream q) {j : ℕ} (h : 11 ≤ j) :
   rw [card_range] at h1
   exact ht.trans (Nat.mul_le_mul_right q h1)
 end Alias29.Header
+
+-- rss41003

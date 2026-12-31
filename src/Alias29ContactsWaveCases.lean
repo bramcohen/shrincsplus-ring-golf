@@ -50,3 +50,5 @@ theorem waveCase (k : Fin 3) (q : ℕ) (h : edgeCut k ≤ q) (l : q < cut k) :
 #print axioms waveCase
 end
 end Short2755.Primary.RootGame.Alias29.Reentry
+
+-- rss41003

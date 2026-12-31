@@ -25,3 +25,5 @@ theorem pureGuard (k : Fin 3) (n : ℕ) :
 #print axioms pureGuard
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
+
+-- rss41003

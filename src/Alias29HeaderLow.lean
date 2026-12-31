@@ -50,3 +50,5 @@ theorem impossible {q U : ℕ} (s : Stream q) (t : Tracks s) (hr : Rooted s U)
     rw [show 4+(i+1)=5+i by omega]
     exact le_rfl
 end Alias29.Header
+
+-- rss41003

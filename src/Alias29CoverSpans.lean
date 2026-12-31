@@ -22,3 +22,5 @@ theorem inject {l r : ℤ} {xs : List α} {g : ℤ} (p : D.Trail g N l r xs) :
   exact Fin.ext u
 #print axioms inject
 end Short2755.Primary.RootGame.Alias29.Reentry.Cover.Band
+
+-- rss41003

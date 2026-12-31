@@ -113,3 +113,5 @@ theorem aggregate (r : Row) (hr : r ∈ tightTable)
 #print axioms aggregate
 end
 end Alias29.Header.Price
+
+-- rss41003

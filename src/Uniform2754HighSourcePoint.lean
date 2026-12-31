@@ -78,3 +78,5 @@ theorem pointAt (t : ℕ) (lo : 11≤t) (hi : t≤44) (s : Site) :
 #print axioms pointAt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
+
+-- rss41003

@@ -24,3 +24,5 @@ theorem orRun (N d : ℤ) (hd : 0≤d) (hn : d≤N) (base : ∀ x, D.allowed x �
   omega
 #print axioms orRun
 end Short2755.Primary.RootGame.Alias29.Reentry.Cover.Band
+
+-- rss41003

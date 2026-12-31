@@ -63,3 +63,5 @@ theorem mixBound (q : ℕ) (f : ℕ → ℚ) (hf : ∀ i, 0 ≤ f i ∧ f i ≤ 
 #print axioms mixBound
 end
 end Alias29.Header.Price
+
+-- rss41003

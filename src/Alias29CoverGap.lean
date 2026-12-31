@@ -75,3 +75,5 @@ theorem bothSides {N y g : ℤ} (base : ∀ x, D.allowed x → 0≤D.left x ∧ 
   simpa using z
 #print axioms bothSides
 end Short2755.Primary.RootGame.Alias29.Reentry.Cover.Band
+
+-- rss41003

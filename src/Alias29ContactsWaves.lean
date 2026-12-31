@@ -39,3 +39,5 @@ theorem waveAverage (m : ℕ) (hm : ∀ a : Bucket q, sizeFactor k a ≤ m) :
 #print axioms waveAverage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry
+
+-- rss41003

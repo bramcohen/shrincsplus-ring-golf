@@ -144,3 +144,5 @@ theorem screenTooLarge :
 #print axioms screenTooLarge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
+
+-- rss41003

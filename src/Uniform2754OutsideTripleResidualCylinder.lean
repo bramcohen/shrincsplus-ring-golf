@@ -246,3 +246,5 @@ theorem lastTooLarge :
 #print axioms covers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Last
+
+-- rss41003

@@ -32,3 +32,5 @@ theorem depth {l r : ℤ} {xs : List α} (p : D.Trail 0 N l r xs)
     omega
 #print axioms depth
 end Short2755.Primary.RootGame.Alias29.Reentry.Cover.Band
+
+-- rss41003

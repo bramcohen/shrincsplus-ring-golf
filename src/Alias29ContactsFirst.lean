@@ -66,3 +66,5 @@ theorem linearFactor (a : H → X) (x : Word44 → ℚ) (hx : ∀ w, 0 ≤ x w) 
 #print axioms linearFactor
 end
 end Short2755.Primary.RootGame.Alias29.Reentry
+
+-- rss41003

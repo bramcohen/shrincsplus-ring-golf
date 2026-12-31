@@ -85,3 +85,5 @@ theorem scaled : (151/138:ℚ) * actualHeavy.pooledCost ≤
 #print axioms scaled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Tail2754
+
+-- rss41003
