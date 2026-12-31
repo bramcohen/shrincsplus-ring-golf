@@ -45,7 +45,9 @@ theorem trace (u : Raw sz Bool) (B : ℕ) :
     simp only [pad,Raw.eval,expand,eq,events,and_self]
   | sign m k ih =>
     obtain ⟨eq,events⟩ := ih (evalWithAnswerFn h (pg .sign (sk,m)))
-    simp only [pad,reads_eval,Raw.eval,expand,eq,events,and_self]
+    simp only [pad,reads_eval,Raw.eval,expand]
+    exact ⟨eq, congrArg (fun es : List (Event sz) => List.replicate B (Event.read starQuery (h starQuery)) ++
+      Event.issue m (evalWithAnswerFn h (pg .sign (sk,m))) :: es) events⟩
 
 theorem count_pad (u : Raw sz Bool) (B saved : ℕ)
     (low : ∀ m, B+1+saved ≤ calls h (pg .sign (sk,m))) :
@@ -64,21 +66,23 @@ theorem count_pad (u : Raw sz Bool) (B saved : ℕ)
     simp only [pad,reads_eval,Raw.eval,List.length_append,List.length_replicate,
       List.length_cons,issues,Nat.mul_add,Nat.mul_one]
     try dsimp only at bound
-    omega
+    have combine : ∀ a b c d : ℕ, B+1+saved ≤ a → b+c ≤ d →
+        B+(b+1)+(c+saved) ≤ a+d := by intros; omega
+    exact combine _ _ _ _ floor bound
 
 theorem walk_prefix (p : Service sz D) (u : Raw sz Bool) (es : History sz)
     (rel : D → Bool) (i : ℕ) :
-    (walk pg sk h p ((u,es),rel) i).1.2 =
+    (Uniform2754.Compiler.walk pg sk h p ((u,es),rel) i).1.2 =
       ((Raw.eval h pg sk u).2.2.take i).reverse ++ es := by
   induction i generalizing u es rel with
-  | zero => simp [walk]
+  | zero => simp [Uniform2754.Compiler.walk]
   | succ i ih =>
-    rw [walk]
+    rw [Uniform2754.Compiler.walk]
     cases u with
     | done a =>
-      simp only [follow,honest,ih,Raw.eval,List.take_nil]
+      simp only [Uniform2754.Compiler.follow,Uniform2754.Compiler.honest,ih,Raw.eval,List.take_nil]
     | ask q k | sign q k =>
-      simp only [follow,honest,ih,Raw.eval,List.take_succ_cons,List.reverse_cons,
+      simp only [Uniform2754.Compiler.follow,Uniform2754.Compiler.honest,ih,Raw.eval,List.take_succ_cons,List.reverse_cons,
         List.append_assoc,List.singleton_append]
 
 theorem real_prefix (p : Service sz D) (u : Raw sz Bool) (B i : ℕ) :

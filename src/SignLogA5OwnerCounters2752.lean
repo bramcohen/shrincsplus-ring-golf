@@ -153,6 +153,19 @@ private theorem select_tree (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
     exact ⟨_,(r.trans q).trans v,g.trans rfl,y,b,z,m⟩
 
 
+private theorem logged_end {u : MachineState} {k c d : Nat} (r : Steps SignerLog.image s k c t) (q : Steps SignerLog.image s k d u) :
+    t = u := by
+  induction r generalizing d with
+  | refl => cases q; rfl
+  | step op step _ ih =>
+    cases q with
+    | step op' step' tail =>
+      cases Option.some.inj (op.symm.trans op')
+      cases Option.some.inj (step.symm.trans step')
+      exact ih tail
+
+#print axioms logged_end
+
 theorem dispatchFacts (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
     (height : s.getMem 4376 = h.value)
     (run : Steps SignerLog.image s (h.total+390) (h.total+390) t) :
@@ -161,7 +174,7 @@ theorem dispatchFacts (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
   obtain ⟨v,q,e,_⟩ := call_tree p
   obtain ⟨z,k,count⟩ := countAtEntry e
   have eq : h.selectCost + 1 + (h.cost + 390) = h.total + 390 := (Nat.add_assoc _ _ _).symm
-  rw [Row2.LogCharge.same_end run (((r.trans q).trans k).of_eq eq eq)]
+  rw [logged_end run (((r.trans q).trans k).of_eq eq eq)]
   exact count
 
 theorem dispatchCount (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
