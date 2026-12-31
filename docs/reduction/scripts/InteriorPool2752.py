@@ -53,7 +53,7 @@ if __name__ == '__main__':
     dimensions(True)
 
 
-def pool(selected, loads):
+def pool(selected, loads, strict=False):
     # Reuse the existing evaluator through the date block. Record the
     # injected vector there and check each earlier plain operator on input.
     from hashlib import sha256
@@ -61,7 +61,15 @@ def pool(selected, loads):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import Uniform2752InteriorBandTicks as ticks
     F = ticks.F
-    ticks.grid.S.sieve = lambda q, r: ticks.grid.table(q, False, False)[r]
+    from math import ceil
+    if strict:
+        import Uniform2754WorkerThreeInteriorCheap as cheap
+        F.terminal = lambda g: cheap.terminal(g, False)
+        blend = cheap.blend
+    else:
+        ticks.grid.S.sieve = lambda q, r: ticks.grid.table(q, False, False)[r]
+        blend = F.J.mix
+    pairs = defaultdict(lambda: [0, 0, 0])
     cases = defaultdict(list)
     for (u, q, j, branch), digit in ticks.load(PLAN):
         if q not in loads:
@@ -107,7 +115,7 @@ def pool(selected, loads):
         separate = 0
         for j, branch in group:
             prices = F.P.rates(u, q, e, j, branch, cover_price=F.price)
-            separate += env['value'](u, q, j, branch, e, prev, prices)
+            separate += env['value'](u, q, j, branch, e, prev, prices, blend=blend)
         V = None
         for b in reversed(range(max(src)+1)):
             if b < max(src):
@@ -128,10 +136,36 @@ def pool(selected, loads):
         assert 0 <= pooled <= separate
         digest = sha256(f'{pooled} {separate}\n'.encode()).hexdigest()
         print('group', *key, len(group), digest, flush=True)
+        if strict:
+            entry = pairs[q, u]
+            entry[0] += len(group)
+            entry[1] += pooled
+            entry[2] += separate
+    if strict:
+        limits = {}
+        text = (ROOT/'docs/reduction/InteriorJointClosure2752.md').read_text()
+        table = text.split('The exact 75-entry integer table', 1)[1].split('| **Column sums**')[0]
+        for line in table.splitlines():
+            if line.startswith('| ') and line[2].isdigit():
+                row = list(map(int, line.replace(',', '').strip('|').split('|')))
+                for k in range(3):
+                    limits[row[0], 16 << k] = row[1+2*k]
+        assert len(limits) == 75 and sum(limits.values()) == 2220768243
+        assert len(pairs) == len(set(loads))*3
+        total = 0
+        for (q, u), (n, x, y) in sorted(pairs.items()):
+            weight = F.J.weights()[u, q]/(u**q * 2**200)
+            px, py = ceil(weight*x), ceil(weight*y)
+            assert px <= py <= limits[q, u]
+            print('pair', q, u, n, px, py, limits[q, u])
+            total += px
+        print('ticks', total)
 
 
 if __name__ == '__main__' and len(sys.argv) > 1:
     if sys.argv[1] == '--pilot':
         pool(False, [22])
+    elif sys.argv[1] == '--strict':
+        pool(True, list(map(int, sys.argv[2:])) or list(range(4, 29)), True)
     else:
         pool(True, list(map(int, sys.argv[1:])))
