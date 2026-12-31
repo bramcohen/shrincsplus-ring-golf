@@ -24,3 +24,15 @@ lookup, representative comparisons and provenance of its retained
 fields still have to be supplied by the physical construction.
 No salt selector or consistency assumption for unrelated trials
 is used.
+
+## Explicit read projection
+
+Use Receipt.Matches l row q with the profile equality,
+(row.reads q).Agree l.r.reads and sibling equality. Apply
+Agree.packed to At.bytes after rewriting the profile. Sources
+and the saved slot equalities above give the same comparison.
+For the issued specialization construct Agree field by field.
+The salt field reduces to q.1.val equalling the salt read from
+the retained entry. Rewrite l.x.salt_eq and At.salt as in
+Receipt.Shared.reads. All other field and sibling comparisons
+remain explicit. Keep the table hit at this issued key.
