@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 472 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 476 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5837,3 +5837,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.80 | Simplify terminal guards for k=0 and k≥4 on W21.63 domain | neutral | 0 | 16000 | −450 | high | proposed | W21 · ReaderGuardCases2752 1af603509 |
 | W21.81 | W21.73 plus 74, 75 and 80 against WSR283 with optional 79 · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W21 · ReaderReplayBudget2752 484053cb9 |
 | W19.55 | Merge SmallReplay bases 0–2 after W19.54 | neutral | 0 | 14000 | 0 | med | proposed | W19 · ReaderTradeCensus2752 551c0ce92 |
+| W19.56 | Factor SmallReplay by one coordinate after W19.54–55 | neutral | 0 | 17000 | 0 | high | proposed | W19 · ReaderTradeCensus2752 89bfaa989 |
+| W21.82 | Collapse equal terminal guard reads inside contracts after W21.63 | neutral | 0 | 18000 | −150 | high | proposed | W21 · ReaderGuardContract2752 cd573c2b1 |
+| W22.I14 | Paired imports five entries seven launches · pilot only no schedule credit | neutral | 0 | 195 | −3.71 | high | proposed | W22 · NonceMathPilot2752 cf03cf80d |
+| W22.I15 | Paired imports seven entries nine launches · pilot only no schedule credit | neutral | 0 | 273 | −4.77 | high | proposed | W22 · NonceMathPilot2752 cf03cf80d |

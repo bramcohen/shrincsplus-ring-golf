@@ -1,7 +1,6 @@
 # Scalar parent memory failures in the bundle plans
 
-Both unsplit parents fail the memory screen. The archived job
-`20261230T171115-bramcohen-w11-reader-land-r` on
+Both unsplit parents fail the memory screen. The archived queue run on
 bramcohen/w11-reader-land at 007627568de8f73a1edaee3047a7285ac1124c49
 reports interpreter memory exceptions under `lean -M 16000`.
 Both processes exited abnormally with return code −6 and neither
