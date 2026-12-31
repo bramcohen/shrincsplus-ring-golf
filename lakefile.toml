@@ -10392,6 +10392,7 @@ globs = [
   "Uniform2752ReaderSideLaw",
   "Uniform2752ReaderSites",
   "Uniform2752ReaderSource",
+  "Uniform2752ReaderSourceSplit",
   "Uniform2752ReaderStepFees",
   "Uniform2752ReaderStepFibres",
   "Uniform2752ReaderStepGroups",
