@@ -1,4 +1,4 @@
-import Alias29TreeField
+import Alias29TreeTerms
 import Alias29TreeLeafModel
 namespace Alias29.Images.Tree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec

@@ -1,4 +1,4 @@
-import Alias29TreeCoef
+import Alias29TreeTerms
 /- Adapted from 2756 Match/Machine/TreeLeafField and S2795/Machine helpers. -/
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
@@ -7,7 +7,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base Startup Dp
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
 open Alias29.Images.Tree (htN)
-def Cost (c : ExecCost) (K B : Nat) : Prop := c.cycles ≤ ORACLE_QUERY_RISCV_CYCLES * c.blocks + K ∧ c.blocks ≤ B ∧ c.calls = c.blocks
 theorem coefs_run {image : Image} {b p : Word} (hM : CodeAt image b mulmodC) (hc : CodeAt image p coefsC) (hp : p = b + FIELD_coefs)
     (s : MachineState) (hpc : s.pc = p) (seed : BitVec 128) (l tree g : Nat) (dst : Word) (hl : l < 4) (hg : g < nGrps l)
     (hdst : CBuf dst) (hsp : StackOK s 80) (hseed : SkSeedInMem s seed)

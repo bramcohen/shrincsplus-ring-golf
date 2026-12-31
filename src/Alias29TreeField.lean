@@ -9,7 +9,6 @@ set_option maxRecDepth 4400
 set_option maxHeartbeats 180000
 noncomputable section
 
-def seed128 (sk : SecretKey) := sk.extractLsb' 128 128
 theorem seedAt {sk : SecretKey} {s : MachineState} (h : At s 0 (bytes sk)) :
     SkSeedInMem s (seed128 sk) := by
   have part (a : Nat) (lo : 16 ≤ a) (hi : a ≤ 24) (al : a%8=0) :
