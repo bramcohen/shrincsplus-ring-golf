@@ -105,3 +105,25 @@ That projection uses the listed product sources. The temporary Cells
 exception applies only to delivered trees that still contain main's
 two blobs. All projected local names in the targeted files have suppliers.
 No integrated build or completed twelve-list delivery is implied.
+
+## Further supplier checks
+
+The coordinated mode follows the updated SPorts2752.md on main at
+7eb47ddeb. For rim it removes only the ClosedAB, ClosedBanks or
+ClosedTables namespace and end suffixes at pinned lines 15–27 and
+44–46. This preserves Reduced and leaves EndExact78Closed2752 alone.
+For fusion it changes only the reference to completed34_by_rows.2
+in ChainRimAccepted. Strict mode still flags these extra edits.
+
+* The rim+fusion tip e781fbca82732c97397cae7aae9c528a2d27a656 passes
+  all 1312 rows in 728 files with the coordinated option.
+* Outside e85aa9f81fa17b4b5b00b0e8e949add63bbe0091 passes all 30 rows,
+  including the exact ShrinkFieldTags2752 needed by small.
+* With outside added to the prior integration scope, revision
+  f480d41e26707500e8d8d0ca9d27c11e183e5109 matches 916 rows in 365 files.
+  Only the direct high schedule reference is still missing.
+* Chain ddc0c08df48441a28386bf4645e1d006e87db718 differs in 19 files.
+  Lines 11–15 and 19 change the proposal code or remove elaborators.
+  Line 11 adds an allFront22 definition. Other differences on lines
+  17, 59–96, 98 and 101 are added axiom reports. The checker continues
+  to flag these differences.

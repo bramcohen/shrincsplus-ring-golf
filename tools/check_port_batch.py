@@ -217,6 +217,18 @@ def audit(args, proc):
         if args.coordinated and owners[name] in ("profile", "width") and b"ClosedProfile" in expected:
             expected = expected.replace(b"ClosedProfile", b"Profile")
             coordinated += 1
+        if args.coordinated and owners[name] == "rim" and (15 <= group[0][0] <= 27 or 44 <= group[0][0] <= 46):
+            expected, n = re.subn(
+                rb"^((?:namespace|end) \S+\.RimArithmetic(?:\.Reduced)?)\.Closed(?:AB|Banks|Tables)$",
+                rb"\1", expected, flags=re.M)
+            if n != 2:
+                report("expected a pair of Rim namespace edits")
+            coordinated += 1
+        if args.coordinated and name == "Uniform2754ChainRimAccepted":
+            old = b"priceEq Fusion.completed34.2 c i hi"
+            if expected.count(old) != 1:
+                report("expected a unique Fusion proof reference")
+            expected = expected.replace(old, b"priceEq Fusion.completed34_by_rows.2 c i hi")
         if name not in actual:
             report("absent")
             continue
@@ -266,7 +278,7 @@ if __name__ == "__main__":
     parser.add_argument("group", help="one or more names joined with + from " + ", ".join(PINS))
     parser.add_argument("rev", nargs="?", help="omit for reference-only preflight")
     parser.add_argument("--coordinated", action="store_true",
-                        help="require Profile in both profile and width instead of ClosedProfile")
+                        help="require coordinated Profile, Rim namespace and Fusion edits per SPorts")
     parser.add_argument("--retain-cells", action="store_true",
                         help="allow the two main Cells blobs pending the scalar split")
     parser.add_argument("--supplier", action="append", default=[],
