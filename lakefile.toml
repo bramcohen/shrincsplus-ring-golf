@@ -7583,6 +7583,7 @@ globs = [
   "Uniform2752InteriorBandSieveProfileA",
   "Uniform2752InteriorBandSieveRef",
   "Uniform2752InteriorBandSieveRefCheck",
+  "Uniform2752InteriorBandSieveSetReplay",
   "Uniform2752InteriorBandSieveSetsData0",
   "Uniform2752InteriorBandSieveSetsData1",
   "Uniform2752InteriorBandSieveSetsData2",

@@ -42,3 +42,11 @@ short sets. The existing column, weight and key consumers stay intact.
 
 The residual allocation is 648781 bytes after previous cuts. Raw source
 savings cannot be added to the prior short-stream estimate.
+
+The seven rewritten modules and SetReplay occupy 22,542 raw bytes
+together. This includes 70 axiom reports. The 24 chunk equalities
+and 44 interleaving checks still use the original kernel proof bodies.
+SetsIndex imports all six SetsData modules and checks the splits.
+BoundAll and Columns consume this index. No downstream proof changed.
+The source comparison against the residual allocation is 626,239 bytes
+before the lakefile change and packaging. No time credit is assumed.
