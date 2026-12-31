@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 554. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (389), 6 (7). Risk low (214), med (266), high (74).
+Total 555. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (390), 6 (7). Risk low (214), med (267), high (74).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -253,6 +253,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.7.3.2.4.1 | Instantiate lower_after at HT0 with the decoder tables before the ring | 7.7.3.2.4 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerSupply2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.2.5 | Construct OrientedAfter for any leaf builder via lower_search and first_entry | 7.7.3.2 | 5 | w2 | med | M | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerSupply2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.2.5.1 | LogHeap.Meter.finish_entry supplies a metered path with remaining block and ordinary prices | 7.7.3.2.5 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerSupply2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.2.5.1.1 | Resolve the leaf index and its range from SignLowerTipIndex for the metered tip case | 7.7.3.2.5.1 | 5 | w2 | med | S | bramcohen/w2-a5-integrate feafc30c1 SignLogHeapRuleTip2752.lean | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +8898 B · tip index import including 8820 B of extra sources if absent feafc30c1 |
 | 7.7.3.2.5.2 | Transfer the frame, padding, stop and Again invariant through lower_search | 7.7.3.2.5 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerSupply2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.2.5.3 | Compute 40 + setupCost l ≤ 200000 and identify the two work prices by cases | 7.7.3.2.5 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerSupply2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.2.5.4 | Supply the initial meter with b ≤ twice totalRecords and the ordinary price bound | 7.7.3.2.5 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerSupply2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
