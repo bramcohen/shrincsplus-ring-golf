@@ -89,6 +89,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.78 | S Alias29Pooled branches if retained | 2 | astra-w19 | medium | ReaderPooledForms2752.md and scripts/ReaderPooledForms2752.py | 0 | −6000 | +3 |
 | W19.79 | S Alias29Pooled.compatible if retained | 2 | astra-w19 | medium | ReaderPooledScan2752.md and scripts/ReaderPooledScan2752.py | 0 | +5000 | 0 |
 | W19.80 | S Alias29Weights.checked if retained | 2 | astra-w19 | medium | ReaderExpHorner2752.md and scripts/ReaderExpHorner2752.py | 0 | +4000 | 0 |
+| W19.81 | S five literal and adaptive contact bills if retained | 2 | astra-w19 | medium | ReaderContactBill2752.md and scripts/ReaderContactBill2752.py | 0 | +5000 | 0 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
