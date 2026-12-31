@@ -2217,3 +2217,8 @@ sha256 = "d6eb7d990160fc6951444a9d82f0db5d759adbecfa0d717db688077858aa9a20"
 note = "InteriorPool2752.md"
 line_count = 2
 sha256 = "39d61e3b530d2e9aa6f81dffe485ec6ea91f2938b0030420f8e8cc9859a35c2e"
+
+[InteriorSix2752]
+note = "InteriorSix2752.md"
+line_count = 2
+sha256 = "df9692155040fd091024e3990404fe25cc0f2aed4e653ddb7349cd48c6db2016"
