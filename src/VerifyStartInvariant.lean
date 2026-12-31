@@ -41,3 +41,5 @@ theorem verifyStart_initialState (submission : Submission)
 
 #print axioms verifyStart_initialState
 end ShrincsGolfCandidate.S2795.Machine.Base
+
+-- rss41001

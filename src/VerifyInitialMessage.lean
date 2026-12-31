@@ -72,3 +72,5 @@ theorem initialState_verify_getByte_message (submission : Submission)
 
 #print axioms initialState_verify_getByte_message
 end ShrincsGolfCandidate.S2795.Machine.Base
+
+-- rss41001

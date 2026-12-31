@@ -39,3 +39,5 @@ theorem evaluated_ecall_rejected_stable {image : Image} {s : MachineState} (hash
 
 #print axioms evaluated_fetch_none_stable
 end ShrincsGolfCandidate.M167_2832.Machine.Rv
+
+-- rss41001

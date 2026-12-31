@@ -231,3 +231,5 @@ theorem admission : candidate.Admission := by
 #print axioms admission
 #print axioms sizes
 end Alias29.Images
+
+-- rss41001

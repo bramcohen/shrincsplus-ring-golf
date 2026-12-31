@@ -50,3 +50,5 @@ theorem initialState_verify_getByte_publicKey (submission : Submission)
 
 #print axioms initialState_verify_getByte_publicKey
 end ShrincsGolfCandidate.S2795.Machine.Base
+
+-- rss41001

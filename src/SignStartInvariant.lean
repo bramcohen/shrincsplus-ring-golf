@@ -39,3 +39,5 @@ theorem signStart_initialState (submission : Submission)
 
 #print axioms signStart_initialState
 end ShrincsGolfCandidate.S2795.Machine.Base
+
+-- rss41001

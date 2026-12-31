@@ -65,3 +65,5 @@ theorem Submission.verificationCompression_of_haltingPaths (submission : Submiss
 
 #print axioms Submission.verificationCycles_of_haltingPaths
 end ShrincsGolf
+
+-- rss41001
