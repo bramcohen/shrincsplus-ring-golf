@@ -26,6 +26,7 @@ if '--direct' in sys.argv:
         return sum(int(subprocess.check_output(['git','cat-file','-s',
             ref+':src/'+prefix+n+'.lean'])) for n in names.split())
     parts=' '.join(f'Tables{i}P{j}' for i,n in enumerate((3,6,3)) for j in range(1,n+1))
+    print('delta',measure('54f42f48c','RetainedArithmetic RetainedDonor RetainedRankPacking RankFlag LawRebuild DonorScale RetainedFeeWord','Uniform2752'),measure('54f42f48c','Uniform2752RetainedConcrete'))
     print('rolling',measure('3be20c474','Book SparseBook Archive','Uniform2754HighSourceEncoded'))
     print('diff',measure('02751b106','SearchDiffProposal2752 '+' '.join('Alias29Diff'+str(i) for i in range(8))))
     print('low',measure('93328f60f',parts+' TripleReplay','Uniform2752Low'))
@@ -48,13 +49,13 @@ rows=[
     ('Front',6845476,963836,1134493),
     ('Chain',5436413,1475156,1475156),
     ('Product',5515114,2031433-61971,1711840),
-    ('Retained',3637490,845345,1294379),
+    ('Retained',3637490,622791,1294379),
     ('Interior',1583554,1583554-215376+65286-576341+1809+10436+15857+13537-98669+42438+3499+1114+3444+1442+1440+1191+4896,666321),
     ('First',1874430,1874430-138888+45527+2268+913-34099-34097-29661+18962,1017303),
     ('History',1613817,1613817-28238+5172+3396,952501),
     ('Gap',848793,848793-401259+140513+2652+955,597820),
     ('Replay',695072,695072-513729+213624,490830),
-    ('OtherFTS',6562741,6562741-157928+1791+1732+2325+6821,6562741),
+    ('OtherFTS',6562741,6562741-157928+1791+1732+2325+6821-154995+178681,6562741),
     ('Shared',0,9092+10708+26403+8762+6782+8*26403,272971),
 ]
 for name,n in [('Tree',3955236),('Programs',11176301),('Reduction',7299387),

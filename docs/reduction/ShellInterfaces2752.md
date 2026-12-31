@@ -1,10 +1,10 @@
 # Interfaces for the unwritten reduction rows
 
-Start from [FullRoute](FullRoute2752.md) after the rolling bounds change. Treat the
+Start from [FullRoute](FullRoute2752.md) after the direct difference change. Treat the
 following as targets for new Lean source, including helper imports
 and axiom queries. The conditional saving is 694076 bytes if every
 target holds and all required dependencies are already allocated.
-That scenario still exceeds 32 MiB by 3148326 bytes. No change to
+That scenario still exceeds 32 MiB by 2949458 bytes. No change to
 FullRoute, μG or time is booked here.
 
 | Section | Rows | Forecast B | Ceiling B | Difference B |
@@ -65,7 +65,7 @@ verifying the full import closure.
 
 Run `python3 -I -B docs/reduction/scripts/ShellInterfaces2752.py`
 against this census. Seven lines, SHA256
-`b7a443eae42a5d86417ebfdf65068ede605bb1b12fb0e8f6521e66c13ff00bab`.
+`4725308cb3fb671169fe2a888f8271842edc9af80432caed0f92e006005d7e93`.
 
 ## Partial raw measurements
 
