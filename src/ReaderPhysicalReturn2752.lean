@@ -15,10 +15,14 @@ set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 20000
 
-namespace CallbackAt
-variable {x : Paid} {h : Height} {a b i s : MachineState} {A c : ℕ → ℕ}
+structure ReturnView (x : Paid) (h : Height) (s i : MachineState) : Prop where
+  height : h = Attached.Route.height x.p
+  done : Stores.OwnerOffer.Callback.Done x.caller s i (x.h (Stores.OwnerOffer.query s))
+
+namespace ReturnView
+variable {x : Paid} {h : Height} {i s : MachineState} {A c : ℕ → ℕ}
     {L : Finset (Slot h)} {K : Fin 4} {R m : ℕ}
-    (hit : CallbackAt x a b i s h A c L) (view : OwnerView x A c L s)
+    (hit : ReturnView x h s i) (view : OwnerView x A c L s)
 
 include hit in
 theorem flags (z : Slot h) : Hot s z ↔ Hot i z := by
@@ -97,7 +101,7 @@ theorem halfAt (o : Fin h.count) (u : Fin 2) :
 #print axioms tipChildren
 #print axioms observedAt
 #print axioms halfAt
-end CallbackAt
+end ReturnView
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
@@ -105,7 +109,7 @@ open ShrincsGolf RiscvZkvm.Rv64
 open Short2755.Primary.RootGame.FitsCert (P)
 open _root_.Alias29.U2752.Signer.Scan.Reveal.Opening (Row)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (Issue)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Reached)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Reached ReturnView)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live (ownerHalf)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Hot addrOf halfSlot)
 noncomputable section
@@ -128,10 +132,11 @@ theorem Snapshot.returnRun (real : r.Realized sk q) :
     ∃ (x : Paid) a i t, x.sk = sk ∧ x.h = q ∧ x.p = p ∧ Reached x a i t ∧ r.Returns i := by
   obtain ⟨_,_,x,a,b,i,A,c,key,hsh,pos,hit,view,_⟩ := real
   obtain ⟨_,t,_,run⟩ := hit.run
-  refine ⟨x,a,i,t,key,hsh,pos,run,fun o j => hit.flags (r.owner o,j),
-    fun o u k b _ => hit.links (halfSlot (r.owner o) u k) b,?_⟩
+  have obs : ReturnView x r.height r.after i := ⟨hit.height,hit.done⟩
+  refine ⟨x,a,i,t,key,hsh,pos,run,fun o j => obs.flags (r.owner o,j),
+    fun o u k b _ => obs.links (halfSlot (r.owner o) u k) b,?_⟩
   intro o u
-  have eq := hit.halfAt view (r.owner o) u
+  have eq := obs.halfAt view (r.owner o) u
   rw [pos] at eq
   exact eq
 
