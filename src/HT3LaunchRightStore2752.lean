@@ -83,7 +83,7 @@ theorem Loaded.right_entry (q : Loaded m h seed ra sp s) :
   have code : CodeAt m.image (rightPC m) TopHash.code := by
     cases m with
     | keygen => exact TopHash.keygen
-    | sign => exact TopHash.signer
+    | sign => exact TopHash.signerLegacy
   have sim := r.ready.saved code r.pc r.space (m := 1) (by unfold Fits; decide) r.modulus
   rw [r.words,r.nonce] at sim
   obtain ⟨u,path,here,saved⟩ := TreeLeaf.fixed_prefix (cost := ⟨62,209,1,1⟩)
