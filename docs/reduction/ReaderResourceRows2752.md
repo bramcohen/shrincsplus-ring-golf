@@ -143,3 +143,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.117 | Claim and verdict audit of Product Support Quota Guard Merge and Leaf | 2 | astra-w21 | medium | 86db69933 ReaderProductAudit2752.md | 0 | 0 | 0 |
 | W21.118 | Audit five valid report losses across all staged minifier paths | 2 | astra-w21 | medium | 35e2b8995 ReaderReportRepair2752.md | 0 | 0 | 0 |
 | W21.119 | Carrier inverse lane_single and phi_single transcription 7f08d4bf5 | 2 | astra-w21 | medium | 33c807d1d ReaderCarrierInverse2752.md | 0 | 0 | 0 |
+| W21.120 | Late kernel pad_iff and late_iff transcription a9d7c0ed6 | 2 | astra-w21 | medium | 34c2be065 ReaderLateBudget2752.md | 0 | 0 | 0 |
