@@ -1,5 +1,7 @@
 # Thirty projected numeric checks for the replacement suppliers
 
+See [kernel pass](LowBillKernelPass2752.md) for the per-rank Lean 4.33.1 evaluation plan, literal screen and replay accounting.
+
 Read alongside LowBillKernel2752. This ranks target checks at the
 specific granularity below, including future suppliers. Only the
 P names already designate the exact closed decision declarations

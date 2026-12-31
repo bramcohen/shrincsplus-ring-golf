@@ -1,5 +1,7 @@
 # Section six kernel priorities for named numeric decisions
 
+See [kernel pass](LowBillKernelPass2752.md) for the per-rank Lean 4.33.1 evaluation plan, literal screen and replay accounting.
+
 These are **estimates of relative priority**, not timings of the
 individual proofs. They cover existing named closed decisions with
 historical evidence in ResourceLedger H groups 4–6 and the eleven
