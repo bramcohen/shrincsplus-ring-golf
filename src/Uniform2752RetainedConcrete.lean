@@ -1278,876 +1278,118 @@ theorem joinDates {e lo m hi : ℕ}
 
 #print axioms joinDates
 
-set_option maxHeartbeats 200000000 in
-theorem dates1_0 : DateBlock 1 0 4 := by
+def dateOK (e j : ℕ) (b : Bool) : Bool :=
+  @decide (supported 1 j b → Delta e j b)
+    (by unfold supported Delta Raw.Valid; infer_instance)
+def four (e lo : ℕ) : Bool :=
+  (List.finRange 4).all fun k =>
+    dateOK e (lo + k.val) false && dateOK e (lo + k.val) true
+theorem ofFour {e lo : ℕ} (h : four e lo = true) : DateBlock e lo (lo + 4) := by
   intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals try (exfalso; revert hb; unfold supported; decide)
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
+  let k : Fin 4 := ⟨j-lo, by omega⟩
+  have eq : lo + k.val = j := Nat.add_sub_of_le hj
+  unfold four at h
+  have pair := List.all_eq_true.mp h k (by simp)
+  rw [eq, Bool.and_eq_true] at pair
+  have ok : dateOK e j b = true := by
+    cases b
+    · exact pair.1
+    · exact pair.2
+  unfold dateOK at ok
+  apply ofDelta
+  exact (@of_decide_eq_true (supported 1 j b → Delta e j b) (by unfold supported Delta Raw.Valid; infer_instance) ok) hb
 
-#print axioms dates1_0
+#print axioms ofFour
 
-set_option maxHeartbeats 200000000 in
-theorem dates1_4 : DateBlock 1 4 8 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
+theorem nineBlocks {e : ℕ}
+    (a : four e 0 = true) (b : four e 4 = true) (c : four e 8 = true)
+    (d : four e 12 = true) (f : four e 16 = true) (g : four e 20 = true)
+    (h : four e 24 = true) (i : four e 28 = true) (k : four e 32 = true) :
+    DateBlock e 0 36 :=
+  joinDates (ofFour a) (joinDates (ofFour b) (joinDates (ofFour c)
+    (joinDates (ofFour d) (joinDates (ofFour f) (joinDates (ofFour g)
+      (joinDates (ofFour h) (joinDates (ofFour i) (ofFour k))))))))
 
-#print axioms dates1_4
-
-set_option maxHeartbeats 200000000 in
-theorem dates1_8 : DateBlock 1 8 12 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates1_8
-
-set_option maxHeartbeats 200000000 in
-theorem dates1_12 : DateBlock 1 12 16 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates1_12
+#print axioms nineBlocks
 
 set_option maxHeartbeats 200000000 in
-theorem dates1_16 : DateBlock 1 16 20 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates1_16
-
-set_option maxHeartbeats 200000000 in
-theorem dates1_20 : DateBlock 1 20 24 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates1_20
-
-set_option maxHeartbeats 200000000 in
-theorem dates1_24 : DateBlock 1 24 28 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates1_24
-
-set_option maxHeartbeats 200000000 in
-theorem dates1_28 : DateBlock 1 28 32 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates1_28
-
-set_option maxHeartbeats 200000000 in
-theorem dates1_32 : DateBlock 1 32 36 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates1_32
-
 theorem bucket1 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 1 j b :=
-  (joinDates dates1_0 (joinDates dates1_4 (joinDates dates1_8 (joinDates dates1_12 (joinDates dates1_16 (joinDates dates1_20 (joinDates dates1_24 (joinDates dates1_28 dates1_32)))))))) j (Nat.zero_le _) hj b hb
+    Certified 1 j b := by
+  have block : DateBlock 1 0 36 := by
+    apply nineBlocks <;> decide +kernel
+  exact block j (Nat.zero_le _) hj b hb
 
 #print axioms bucket1
 
 set_option maxHeartbeats 200000000 in
-theorem dates2_0 : DateBlock 2 0 4 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals try (exfalso; revert hb; unfold supported; decide)
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates2_0
-
-set_option maxHeartbeats 200000000 in
-theorem dates2_4 : DateBlock 2 4 8 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates2_4
-
-set_option maxHeartbeats 200000000 in
-theorem dates2_8 : DateBlock 2 8 12 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates2_8
-
-set_option maxHeartbeats 200000000 in
-theorem dates2_12 : DateBlock 2 12 16 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates2_12
-
-set_option maxHeartbeats 200000000 in
-theorem dates2_16 : DateBlock 2 16 20 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates2_16
-
-set_option maxHeartbeats 200000000 in
-theorem dates2_20 : DateBlock 2 20 24 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates2_20
-
-set_option maxHeartbeats 200000000 in
-theorem dates2_24 : DateBlock 2 24 28 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates2_24
-
-set_option maxHeartbeats 200000000 in
-theorem dates2_28 : DateBlock 2 28 32 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates2_28
-
-set_option maxHeartbeats 200000000 in
-theorem dates2_32 : DateBlock 2 32 36 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates2_32
-
 theorem bucket2 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 2 j b :=
-  (joinDates dates2_0 (joinDates dates2_4 (joinDates dates2_8 (joinDates dates2_12 (joinDates dates2_16 (joinDates dates2_20 (joinDates dates2_24 (joinDates dates2_28 dates2_32)))))))) j (Nat.zero_le _) hj b hb
+    Certified 2 j b := by
+  have block : DateBlock 2 0 36 := by
+    apply nineBlocks <;> decide +kernel
+  exact block j (Nat.zero_le _) hj b hb
 
 #print axioms bucket2
 
 set_option maxHeartbeats 200000000 in
-theorem dates3_0 : DateBlock 3 0 4 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals try (exfalso; revert hb; unfold supported; decide)
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates3_0
-
-set_option maxHeartbeats 200000000 in
-theorem dates3_4 : DateBlock 3 4 8 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates3_4
-
-set_option maxHeartbeats 200000000 in
-theorem dates3_8 : DateBlock 3 8 12 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates3_8
-
-set_option maxHeartbeats 200000000 in
-theorem dates3_12 : DateBlock 3 12 16 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates3_12
-
-set_option maxHeartbeats 200000000 in
-theorem dates3_16 : DateBlock 3 16 20 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates3_16
-
-set_option maxHeartbeats 200000000 in
-theorem dates3_20 : DateBlock 3 20 24 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates3_20
-
-set_option maxHeartbeats 200000000 in
-theorem dates3_24 : DateBlock 3 24 28 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates3_24
-
-set_option maxHeartbeats 200000000 in
-theorem dates3_28 : DateBlock 3 28 32 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates3_28
-
-set_option maxHeartbeats 200000000 in
-theorem dates3_32 : DateBlock 3 32 36 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates3_32
-
 theorem bucket3 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 3 j b :=
-  (joinDates dates3_0 (joinDates dates3_4 (joinDates dates3_8 (joinDates dates3_12 (joinDates dates3_16 (joinDates dates3_20 (joinDates dates3_24 (joinDates dates3_28 dates3_32)))))))) j (Nat.zero_le _) hj b hb
+    Certified 3 j b := by
+  have block : DateBlock 3 0 36 := by
+    apply nineBlocks <;> decide +kernel
+  exact block j (Nat.zero_le _) hj b hb
 
 #print axioms bucket3
 
 set_option maxHeartbeats 200000000 in
-theorem dates4_0 : DateBlock 4 0 4 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals try (exfalso; revert hb; unfold supported; decide)
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates4_0
-
-set_option maxHeartbeats 200000000 in
-theorem dates4_4 : DateBlock 4 4 8 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates4_4
-
-set_option maxHeartbeats 200000000 in
-theorem dates4_8 : DateBlock 4 8 12 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates4_8
-
-set_option maxHeartbeats 200000000 in
-theorem dates4_12 : DateBlock 4 12 16 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates4_12
-
-set_option maxHeartbeats 200000000 in
-theorem dates4_16 : DateBlock 4 16 20 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates4_16
-
-set_option maxHeartbeats 200000000 in
-theorem dates4_20 : DateBlock 4 20 24 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates4_20
-
-set_option maxHeartbeats 200000000 in
-theorem dates4_24 : DateBlock 4 24 28 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates4_24
-
-set_option maxHeartbeats 200000000 in
-theorem dates4_28 : DateBlock 4 28 32 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates4_28
-
-set_option maxHeartbeats 200000000 in
-theorem dates4_32 : DateBlock 4 32 36 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates4_32
-
 theorem bucket4 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 4 j b :=
-  (joinDates dates4_0 (joinDates dates4_4 (joinDates dates4_8 (joinDates dates4_12 (joinDates dates4_16 (joinDates dates4_20 (joinDates dates4_24 (joinDates dates4_28 dates4_32)))))))) j (Nat.zero_le _) hj b hb
+    Certified 4 j b := by
+  have block : DateBlock 4 0 36 := by
+    apply nineBlocks <;> decide +kernel
+  exact block j (Nat.zero_le _) hj b hb
 
 #print axioms bucket4
 
 set_option maxHeartbeats 200000000 in
-theorem dates5_0 : DateBlock 5 0 4 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals try (exfalso; revert hb; unfold supported; decide)
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates5_0
-
-set_option maxHeartbeats 200000000 in
-theorem dates5_4 : DateBlock 5 4 8 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates5_4
-
-set_option maxHeartbeats 200000000 in
-theorem dates5_8 : DateBlock 5 8 12 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates5_8
-
-set_option maxHeartbeats 200000000 in
-theorem dates5_12 : DateBlock 5 12 16 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates5_12
-
-set_option maxHeartbeats 200000000 in
-theorem dates5_16 : DateBlock 5 16 20 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates5_16
-
-set_option maxHeartbeats 200000000 in
-theorem dates5_20 : DateBlock 5 20 24 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates5_20
-
-set_option maxHeartbeats 200000000 in
-theorem dates5_24 : DateBlock 5 24 28 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates5_24
-
-set_option maxHeartbeats 200000000 in
-theorem dates5_28 : DateBlock 5 28 32 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates5_28
-
-set_option maxHeartbeats 200000000 in
-theorem dates5_32 : DateBlock 5 32 36 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates5_32
-
 theorem bucket5 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 5 j b :=
-  (joinDates dates5_0 (joinDates dates5_4 (joinDates dates5_8 (joinDates dates5_12 (joinDates dates5_16 (joinDates dates5_20 (joinDates dates5_24 (joinDates dates5_28 dates5_32)))))))) j (Nat.zero_le _) hj b hb
+    Certified 5 j b := by
+  have block : DateBlock 5 0 36 := by
+    apply nineBlocks <;> decide +kernel
+  exact block j (Nat.zero_le _) hj b hb
 
 #print axioms bucket5
 
 set_option maxHeartbeats 200000000 in
-theorem dates8_0 : DateBlock 8 0 4 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals try (exfalso; revert hb; unfold supported; decide)
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates8_0
-
-set_option maxHeartbeats 200000000 in
-theorem dates8_4 : DateBlock 8 4 8 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates8_4
-
-set_option maxHeartbeats 200000000 in
-theorem dates8_8 : DateBlock 8 8 12 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates8_8
-
-set_option maxHeartbeats 200000000 in
-theorem dates8_12 : DateBlock 8 12 16 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates8_12
-
-set_option maxHeartbeats 200000000 in
-theorem dates8_16 : DateBlock 8 16 20 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates8_16
-
-set_option maxHeartbeats 200000000 in
-theorem dates8_20 : DateBlock 8 20 24 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates8_20
-
-set_option maxHeartbeats 200000000 in
-theorem dates8_24 : DateBlock 8 24 28 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates8_24
-
-set_option maxHeartbeats 200000000 in
-theorem dates8_28 : DateBlock 8 28 32 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates8_28
-
-set_option maxHeartbeats 200000000 in
-theorem dates8_32 : DateBlock 8 32 36 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates8_32
-
 theorem bucket8 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 8 j b :=
-  (joinDates dates8_0 (joinDates dates8_4 (joinDates dates8_8 (joinDates dates8_12 (joinDates dates8_16 (joinDates dates8_20 (joinDates dates8_24 (joinDates dates8_28 dates8_32)))))))) j (Nat.zero_le _) hj b hb
+    Certified 8 j b := by
+  have block : DateBlock 8 0 36 := by
+    apply nineBlocks <;> decide +kernel
+  exact block j (Nat.zero_le _) hj b hb
 
 #print axioms bucket8
 
 set_option maxHeartbeats 200000000 in
-theorem dates13_0 : DateBlock 13 0 4 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals try (exfalso; revert hb; unfold supported; decide)
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates13_0
-
-set_option maxHeartbeats 200000000 in
-theorem dates13_4 : DateBlock 13 4 8 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates13_4
-
-set_option maxHeartbeats 200000000 in
-theorem dates13_8 : DateBlock 13 8 12 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates13_8
-
-set_option maxHeartbeats 200000000 in
-theorem dates13_12 : DateBlock 13 12 16 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates13_12
-
-set_option maxHeartbeats 200000000 in
-theorem dates13_16 : DateBlock 13 16 20 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates13_16
-
-set_option maxHeartbeats 200000000 in
-theorem dates13_20 : DateBlock 13 20 24 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates13_20
-
-set_option maxHeartbeats 200000000 in
-theorem dates13_24 : DateBlock 13 24 28 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates13_24
-
-set_option maxHeartbeats 200000000 in
-theorem dates13_28 : DateBlock 13 28 32 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates13_28
-
-set_option maxHeartbeats 200000000 in
-theorem dates13_32 : DateBlock 13 32 36 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates13_32
-
 theorem bucket13 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 13 j b :=
-  (joinDates dates13_0 (joinDates dates13_4 (joinDates dates13_8 (joinDates dates13_12 (joinDates dates13_16 (joinDates dates13_20 (joinDates dates13_24 (joinDates dates13_28 dates13_32)))))))) j (Nat.zero_le _) hj b hb
+    Certified 13 j b := by
+  have block : DateBlock 13 0 36 := by
+    apply nineBlocks <;> decide +kernel
+  exact block j (Nat.zero_le _) hj b hb
 
 #print axioms bucket13
 
 set_option maxHeartbeats 200000000 in
-theorem dates20_0 : DateBlock 20 0 4 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals try (exfalso; revert hb; unfold supported; decide)
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates20_0
-
-set_option maxHeartbeats 200000000 in
-theorem dates20_4 : DateBlock 20 4 8 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates20_4
-
-set_option maxHeartbeats 200000000 in
-theorem dates20_8 : DateBlock 20 8 12 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates20_8
-
-set_option maxHeartbeats 200000000 in
-theorem dates20_12 : DateBlock 20 12 16 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates20_12
-
-set_option maxHeartbeats 200000000 in
-theorem dates20_16 : DateBlock 20 16 20 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates20_16
-
-set_option maxHeartbeats 200000000 in
-theorem dates20_20 : DateBlock 20 20 24 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates20_20
-
-set_option maxHeartbeats 200000000 in
-theorem dates20_24 : DateBlock 20 24 28 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates20_24
-
-set_option maxHeartbeats 200000000 in
-theorem dates20_28 : DateBlock 20 28 32 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates20_28
-
-set_option maxHeartbeats 200000000 in
-theorem dates20_32 : DateBlock 20 32 36 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates20_32
-
 theorem bucket20 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 20 j b :=
-  (joinDates dates20_0 (joinDates dates20_4 (joinDates dates20_8 (joinDates dates20_12 (joinDates dates20_16 (joinDates dates20_20 (joinDates dates20_24 (joinDates dates20_28 dates20_32)))))))) j (Nat.zero_le _) hj b hb
+    Certified 20 j b := by
+  have block : DateBlock 20 0 36 := by
+    apply nineBlocks <;> decide +kernel
+  exact block j (Nat.zero_le _) hj b hb
 
 #print axioms bucket20
 
 set_option maxHeartbeats 200000000 in
-theorem dates33_0 : DateBlock 33 0 4 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals try (exfalso; revert hb; unfold supported; decide)
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates33_0
-
-set_option maxHeartbeats 200000000 in
-theorem dates33_4 : DateBlock 33 4 8 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates33_4
-
-set_option maxHeartbeats 200000000 in
-theorem dates33_8 : DateBlock 33 8 12 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates33_8
-
-set_option maxHeartbeats 200000000 in
-theorem dates33_12 : DateBlock 33 12 16 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates33_12
-
-set_option maxHeartbeats 200000000 in
-theorem dates33_16 : DateBlock 33 16 20 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates33_16
-
-set_option maxHeartbeats 200000000 in
-theorem dates33_20 : DateBlock 33 20 24 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates33_20
-
-set_option maxHeartbeats 200000000 in
-theorem dates33_24 : DateBlock 33 24 28 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates33_24
-
-set_option maxHeartbeats 200000000 in
-theorem dates33_28 : DateBlock 33 28 32 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates33_28
-
-set_option maxHeartbeats 200000000 in
-theorem dates33_32 : DateBlock 33 32 36 := by
-  intro j hj hk b hb
-  interval_cases j <;> cases b
-  all_goals apply ofDelta
-  all_goals unfold Delta Raw.Valid
-  all_goals decide +kernel
-
-#print axioms dates33_32
-
 theorem bucket33 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 33 j b :=
-  (joinDates dates33_0 (joinDates dates33_4 (joinDates dates33_8 (joinDates dates33_12 (joinDates dates33_16 (joinDates dates33_20 (joinDates dates33_24 (joinDates dates33_28 dates33_32)))))))) j (Nat.zero_le _) hj b hb
+    Certified 33 j b := by
+  have block : DateBlock 33 0 36 := by
+    apply nineBlocks <;> decide +kernel
+  exact block j (Nat.zero_le _) hj b hb
 
 #print axioms bucket33
 
