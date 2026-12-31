@@ -192,3 +192,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.166 | Original top source slots 623a585a4 pending queue | 2 | astra-w21 | medium | a9e284cff ReaderTopSource2752.md | 0 | +2333 | 0 |
 | W21.167 | Saved top fields 55723d205 pending queue | 2 | astra-w21 | medium | 7e55f2d24 ReaderTopFields2752.md | 0 | +2762 | 0 |
 | W21.168 | Complete top pass agreement 16c8781e5 pending queue | 2 | astra-w21 | medium | e6450fda6 ReaderTopPass2752.md | 0 | +2597 | 0 |
+| W21.169 | Low series writes 22846ea16 pending queue | 2 | astra-w21 | medium | 199a5b1e8 ReaderLowSeries2752.md | 0 | +1874 | 0 |
