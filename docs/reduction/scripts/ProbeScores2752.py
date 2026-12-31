@@ -163,9 +163,63 @@ def contrast(root, jobs):
             raise ValueError('different probe count')
         _,_,w,u,s,r,_ = launch(directory,name,record)
         print(name,w,u,s,r,D(u)+D(s),max(0,D(u)-3)+max(0,D(s)-D('6.4')))
+    if len(jobs)==1:
+        return name,members,(D(u),D(s),int(r))
+
+
+def control(root, merged, separate):
+    from collections import Counter
+    name, members, observed = contrast(root,[merged])
+    shard = name[-4:]
+    if shard not in ('B003','B032'):
+        raise ValueError('unsupported control')
+    if not re.search(r'^built \d+ failed 0 ',(separate/'build.out').read_text(),re.M):
+        raise ValueError('incomplete control')
+    with (separate/'MANIFEST.tsv').open() as f:
+        records = list(csv.DictReader(f,delimiter='\t'))
+    index = {r['module']:r for r in records}
+    if len(index)!=len(records):
+        raise ValueError('duplicate manifest entry')
+
+    def probes(directory, module):
+        pattern = r"'([^'\n]+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])"
+        matches = re.findall(pattern,(directory/(module+'.log')).read_text())
+        return Counter((n,tuple(sorted(a.strip() for a in names.split(',') if a.strip()))) for n,names in matches)
+
+    separate_reports = Counter()
+    readings = []
+    for key,n,h,b,c in members:
+        if key != shard:
+            continue
+        source = (separate/(n+'.lean')).read_bytes()
+        suffix = f'-- probe orig{shard[1:]} 1231\n'.encode()
+        raw = source[:int(b)]
+        if sha1(b'blob %d\0'%len(raw)+raw).hexdigest() != h:
+            raise ValueError('different original '+n)
+        if source != raw+(b'' if raw.endswith(b'\n') else b'\n')+suffix:
+            raise ValueError('different control comment '+n)
+        _,_,w,u,s,r,_ = launch(separate,n,index[n])
+        separate_reports.update(probes(separate,n))
+        readings.append((D(u),D(s),int(r)))
+    if separate_reports != probes(merged,name):
+        raise ValueError('axiom reports differ')
+
+    def costs(values):
+        gross = sum(u+s for u,s,r in values)
+        clipped = sum(max(0,u-3)+max(0,s-D('6.4')) for u,s,r in values)
+        return gross,clipped,max(r for u,s,r in values)
+
+    a,b,peak = costs(readings)
+    x,y,rss = costs([observed])
+    print('Separate count, CPU, clipped, peak',len(readings),a,b,peak)
+    print('Merged minus separate CPU, clipped, peak',x-a,y-b,rss-peak)
+    print('Break-even uniform launch CPU',(a-x)/(len(readings)-1))
 
 
 if __name__ == '__main__':
+    if len(sys.argv)==5 and sys.argv[1]=='control':
+        control(*map(Path,sys.argv[2:]))
+        raise SystemExit(0)
     if len(sys.argv)>=3 and sys.argv[1]=='contrast':
         contrast(Path(sys.argv[2]), list(map(Path,sys.argv[3:])))
         raise SystemExit(0)

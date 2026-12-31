@@ -107,3 +107,35 @@ log. Emit shard, module, blob, bytes and cached count separated
 by spaces with LF. The checker verifies the frozen digests,
 aggregates and each supplied pilot job independently. Continue
 using the three-job protocol for scoring a complete batch.
+
+## Matched original control
+
+For B003 use the 17 originals at e6ad88d47, each with one
+trailing comment relative to 7804c3cce. Use
+`ProbeScores2752.py control DIR MERGED_JOB ORIGINAL_JOB`.
+Check one thread, the same memory cap and comparable cache
+conditions separately. The script rejects a cached member, changed
+body, differing axiom reports, missing artifact, mismatched trace
+or failed job. It compares the multiset of full declaration names
+and reported axiom sets, including empty sets. Matching reports
+are necessary for this comparison and do not prove equality of
+all elaborated terms.
+
+Let n > 1 and let S be the sum of the n separate process CPU
+times. Let M be the single merged process CPU. Restrict both
+sides to the requested targets, excluding other dependencies.
+Report M − S directly. Negative saves total CPU. Also compare
+the merged clipped proxy to the sum of individually clipped
+proxies. Clipping after summing changes the estimator.
+
+For sensitivity suppose each launch costs exactly a CPU seconds
+with no clipping. The inferred difference in body work is
+
+    (M − a) − (S − na) = M − S + (n−1)a.
+
+Its sign changes at (S − M)/(n−1). If M < S, a launch estimate
+below that threshold implies faster merged bodies and one above
+it implies slower merged bodies. Thus gross saving and a body
+penalty can coexist. The threshold is a sensitivity calculation,
+not a measurement of startup. Compare peak process RSS by maxima.
+Summed process wall times cannot establish parallel elapsed time.

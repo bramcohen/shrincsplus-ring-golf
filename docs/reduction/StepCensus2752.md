@@ -5387,7 +5387,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 532 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 535 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5927,3 +5927,6 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.76 | SmallSeed from alphabet | neutral | 0 | −18000 | 20 | high | proposed | W19 · ReaderSeedForms2752 1ba602fb7 |
 | W19.77 | ColumnsTargets exponents outside W19.11 | neutral | 0 | −6000 | 1 | low | proposed | W19 · ReaderTargetForms2752 8a9791ef4 |
 | W21.102 | Exclude 39 external accounting checks only if outside Lean | neutral | 0 | −36270 | −12.326 | med | proposed | W21 · ReaderAccounting2752 8f906bb1c |
+| W21.103 | Front ColGroups on surviving expressions | neutral | 0 | −340000 | 160 | high | proposed | W21 · ReaderGroupPages2752 31cfd936f |
+| W21.104 | Direct packed ID membership after W21.103 | neutral | 0 | 14000 | −20 | high | proposed | W21 · ReaderGroupMember2752 5ebd55984 |
+| W19.78 | Alias29Pooled branches if retained | neutral | 0 | −6000 | 3 | med | proposed | W19 · ReaderPooledForms2752 95eca6500 |
