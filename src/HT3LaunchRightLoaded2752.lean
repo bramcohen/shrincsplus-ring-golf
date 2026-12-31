@@ -23,7 +23,7 @@ theorem keygen_right (sg vf : Image) (sk : SecretKey) (h : Hash) :
   exact ⟨t,u,i,j,r,q,x,out,LeafAll.join r x,by omega,by omega⟩
 
 theorem loaded_signer_right (sk : SecretKey) (msg : Message) (h : Hash) :
-    let s := initialState images2752 .sign (sk,msg)
+    let s := initialState legacy2752 .sign (sk,msg)
     ∃ t u i j, Runs .sign h s t i j 380724 ∧ First sk h t ∧
       Runs .sign h t u 86 233 1 ∧ RightEntry .sign t u (rightAnswer h t) ∧
       Runs .sign h s u (i+86) (j+233) 380725 ∧ i+86 ≤ 31226555 ∧ j+233 ≤ 89048114 ∧

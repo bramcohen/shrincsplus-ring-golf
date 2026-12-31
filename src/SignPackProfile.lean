@@ -12,7 +12,7 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2500000
 
-abbrev program := (images2752.image .sign)
+abbrev program := (legacy2752.image .sign)
 
 def words (pc : Word) (n : Nat) :=
   (program.code.drop ((pc.toNat - 0x1000) / 4)).take n
