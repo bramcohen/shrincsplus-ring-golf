@@ -10001,6 +10001,7 @@ globs = [
   "Uniform2752NonceOwnerObserved",
   "Uniform2752NonceOwnerOffer",
   "Uniform2752NonceOwnerOrdered",
+  "Uniform2752NonceOwnerPaths",
   "Uniform2752NonceOwnerPeer",
   "Uniform2752NonceOwnerPicks",
   "Uniform2752NonceOwnerPublic",
