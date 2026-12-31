@@ -18,7 +18,7 @@ def cost(L,D):
                for g in (L-1,L)
                for pre in [[0]+list(accumulate(10+3*r for _,r,_ in counts(g)))])
 
-def bill(L,den,D):
+def bill(L,den,D,emit=None):
     h,b,p=s.schedule(L)
     I,E=sg.nodeTables(b,p,F(1,den),h,16384)
     P=dict(s.template(L),L=L+D-1,h=h,p=p,I=I,E=E,D=D)
@@ -37,6 +37,8 @@ def bill(L,den,D):
     n=2049-L
     l,r=[list(map(int,line.split())) for line in run.stdout.splitlines()]
     assert len(l)==len(r)==2048
+    if emit is not None:
+        emit(l[:n],r[:n])
     return int(run.stderr),sum(x*y for x,y in zip(l[:n],reversed(r[:n]),strict=True))
 
 def main():
