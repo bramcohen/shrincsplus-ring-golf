@@ -588,3 +588,41 @@ savings from changing the verifier proof.
 | G9.5 | 5/743 | 210.77 | 5 | 6.196 |
 | G4 | 182/376 | 6298.33 | 182 | 7.733 |
 | G8 | 95/384 | 19841.53 | 95 | 8.387 |
+
+### Process cost in G8.3
+
+Run the H script with --cpu. Standard error has group, module,
+selected real seconds, user seconds and system seconds. Ties in
+real time use the first matching job in sorted directory order.
+The CPU report SHA256 is
+`55cb93656c1da4ede18c5d3bc039ee1c13e96880a67b749ae2ffd717813da7f5`.
+Selecting G8.3 names starting with Verifier gives all 81 observations.
+
+| Real s | User s | System s | CPU s | CPU / real | Median CPU s |
+|---:|---:|---:|---:|---:|---:|
+| 19436.65 | 482.44 | 1458.17 | 1940.61 | 9.98% | 23.26 |
+
+Even the hypothetical removal of every system second leaves 482.44
+user seconds against 400. In a serial one-core model the sample
+would still need to save at least 82.44 user seconds, before allowing
+for other modules or replay. A different design can change both CPU
+components. The gap between CPU and real time is not a saving to
+credit to a mathematical change. The load and import observations
+do not isolate the cost of individual declarations.
+
+### Other planning scenarios
+
+For the reader families without matched observations, use the
+sensitivity test of ReaderPhysicalBudget2752 at `066dd48af`. Charge
+694.29 / 21 seconds per separate file in R, before replay. For peak,
+use the 6,438,633,472 B maximum SignMenu observation as a comparator,
+with zero evidence of identical memory use. These are planning
+proxies. Replace them with the current supplier's own model where
+one exists. The scenarios overlap each other and H.
+
+| Family | Files | Scenario s | Comparator GiB |
+|---|---:|---:|---:|
+| G3.1.2 | 53 | 1752.26 | 5.996 |
+| G3.2 | 139 | 4595.54 | 5.996 |
+| G3.3 | 215 | 7108.21 | 5.996 |
+| G3.4 | 50 | 1653.07 | 5.996 |

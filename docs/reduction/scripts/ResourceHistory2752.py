@@ -43,6 +43,7 @@ def main(root, manifest):
     modules = inventory(manifest)
     costs, peaks = {}, {}
     jobs = []
+    cpu = {}
     for folder in sorted(root.iterdir()):
         key = folder.name.removeprefix("P-")
         if not re.match(r"\d{8}T\d{6}-", key) or key[:15] >= CUTOFF:
@@ -67,7 +68,15 @@ def main(root, manifest):
                 peaks[name] = max(peaks.get(name, 0), int(rss))
             times = re.findall(r"([0-9.]+) real\s+", data)
             if len(times) == 1 and log.with_suffix(".olean").is_file() and "error:" not in data:
-                costs[name] = min(costs.get(name, Decimal("Infinity")), Decimal(times[0]))
+                real = Decimal(times[0])
+                if real < costs.get(name, Decimal("Infinity")):
+                    costs[name] = real
+                    pair = re.findall(r"([0-9.]+) user\s+([0-9.]+) sys", data)
+                    cpu[name] = tuple(map(Decimal, pair[0])) if len(pair) == 1 else None
+    if "--cpu" in sys.argv:
+        for name in sorted(costs):
+            if cpu[name] is not None:
+                print(modules[name][0], name, costs[name], *cpu[name], file=sys.stderr)
     print("jobs", len(jobs), sha256("\n".join(jobs).encode()).hexdigest())
     print("group files bytes timed timed_bytes real_s peaks max_RSS_B")
     if "--detail" in sys.argv:

@@ -1,14 +1,14 @@
 # Proof steps for security at 2,752 bytes
 
-**4846 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**4847 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone A reached. Working toward milestone B.** 299 steps at stages 0–1 still block it.
+**Milestone A reached. Working toward milestone B.** 285 steps at stages 0–1 still block it.
 
 A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means all paper arguments have been audited.
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 299 | 975 | 1,976 |
+| Blocking steps | 0 | 285 | 969 | 1,975 |
 
 ## Resource totals
 
@@ -26,18 +26,18 @@ are planning targets. Sum sibling allocations only. Each worker has
 | Stage | Evidence | Steps |
 |---|---|---:|
 | 0 | Unresolved stub | 0 |
-| 1 | Approach known | 299 |
-| 2 | Estimate or numbers checked | 676 |
-| 3 | Paper written | 1001 |
-| 4 | Paper audited | 610 |
-| 5 | Lean written | 1507 |
+| 1 | Approach known | 285 |
+| 2 | Estimate or numbers checked | 684 |
+| 3 | Paper written | 1006 |
+| 4 | Paper audited | 611 |
+| 5 | Lean written | 1508 |
 | 6 | Lean validated on main | 753 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 2823 |
+| low | 2830 |
 | med | 1571 |
-| high | 452 |
+| high | 446 |
 
 ## Coverage by section
 
@@ -53,7 +53,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 5. Nonce, injection and verifier release | 600 | 0 | 256 | 3 | 35 | 448 |
 | 6. Retained, interior and late bills | 719 | 0 | 81 | 273 | 43 | 349 |
 | 7. Image and signer | 491 | 0 | 356 | 7 | 43 | 375 |
-| 8. Payment and ring read | 147 | 0 | 107 | 0 | 11 | 119 |
+| 8. Payment and ring read | 148 | 0 | 108 | 0 | 5 | 120 |
 | 9. Comparisons between trials | 102 | 0 | 14 | 0 | 53 | 78 |
 | 10. Source size | 230 | 0 | 7 | 0 | 0 | 201 |
 | 11. Checking time | 225 | 0 | 3 | 0 | 2 | 199 |
@@ -4132,7 +4132,7 @@ for review and does not authorize spending margin.
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|
 | 8 | Supply lastWriter, fits and hIL on the same installed visit as the population bound | 1.1 | 1 | w12 | high | L | [ActiveWriter](ActiveWriter2752.md) | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1 | Set the visit predicates and call budget of the capped trial | 8 | 5 | w12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.1.1 | Realize the signing visit at the actual grid destination and service | 8.1 | 1 | w12 | high | M | bramcohen/astra-w21-measure `a7220268a` ReaderInstalledProducer2752 §3 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.1.1 | Realize an agreed signing step on the actual draw from OnDraw and advance | 8.1 | 4 | w12 | low | S | [SelectedWriter](SelectedWriter2752.md) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.1.1 | Use Common.on_cell at the underlying reference row and chosen column | 8.1.1 | 5 | w12 | low | S | [RowGate](RowGate2752.md) and ReaderMeasureDestination2752 at `db06cde4d` | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.1.2 | Use programs = machinePrograms SignerLog.sub in the capped trial | 8.1.1 | 5 | w12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.1.3 | Apply OnDraw.tree, service and labels with the grid suffix tape | 8.1.1 | 5 | w12 | low | S | [TrialScope](TrialScope2752.md) and 5.3.2.5 | — | @G3.4 | @G3.4 | @G3.4 | — |
@@ -4181,17 +4181,18 @@ for review and does not authorize spending margin.
 | 8.2.4.4 | Prove the line formula with baseOf and the counter | 8.2.4 | 5 | w12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledPanel2752 and ReaderInstalledEvidence2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.4.5 | Identify sign after recording the opening history | 8.2.4 | 5 | w12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledPanel2752 and ReaderInstalledEvidence2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.4.6 | Identify the panel with TicketRow.panel using the same table and base | 8.2.4 | 5 | w12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledPanel2752 and ReaderInstalledEvidence2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.5 | Use outputOfCatalog to produce OutputRows | 8.2 | 5 | w12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderInstalledCatalog2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.5.1 | Use the same InstalledAt as 8.2.3 | 8.2.5 | 1 | w12 | high | M | bramcohen/astra-w21-measure `a7220268a` ReaderInstalledCatalog2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.5.2 | Take the top root scan equality from that installation | 8.2.5 | 1 | w12 | high | M | bramcohen/astra-w21-measure `a7220268a` ReaderInstalledCatalog2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.5.3 | Supply Genuine for the seed labels | 8.2.5 | 1 | w12 | high | M | bramcohen/astra-w21-measure `a7220268a` ReaderInstalledCatalog2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.5.4 | Supply Placed for every retained payment on the same catalog | 8.2.5 | 1 | w12 | high | M | bramcohen/astra-w21-measure `a7220268a` ReaderInstalledCatalog2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.5 | For the ordinary panel derive OutputRows from the issued receipt, scan and Genuine | 8.2 | 3 | w12 | low | S | bramcohen/astra-w21-measure `1b70ad8cc` ReaderLookupSupport2752 §8 outputOfIssued | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.5.1 | Retain InstalledAt for panelOfActive while using OnIssued on the same message | 8.2.5 | 3 | w12 | low | S | bramcohen/astra-w21-measure `1b70ad8cc` ReaderLookupSupport2752 §8 and ReaderInstalledActive2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.5.2 | Take d.top from that installation for the successful scan equation | 8.2.5 | 5 | w12 | low | S | R9aPaymentPanel2752 at `1b70ad8cc` InstalledAt.top | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.5.3 | Obtain Genuine for the labels at the same inverse member given the exposure hypotheses | 8.2.5 | 3 | w12 | low | S | bramcohen/astra-w21-measure `1b70ad8cc` ReaderLookupSupport2752 §6 and 4.5.3 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.5.4 | Use one traced OnIssued witness per kept output given a fixed catalog and the field comparisons | 8.2.5 | 3 | w12 | low | S | bramcohen/astra-w21-measure `1b70ad8cc` ReaderLookupSupport2752 §§7–9 and 4.5.4 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.4.1 | Obtain a defined catalog lookup at the payment place and ticket | 8.2.5.4 | 1 | w12 | high | M | bramcohen/astra-w21-measure `a7220268a` ReaderInstalledCatalog2752 and 4.5 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.4.2 | Identify the exposed numeric fields with the retained record using 8.3 | 8.2.5.4 | 1 | w12 | high | M | ReaderLookupSupport2752 at `fac7cb1e4` and 4.5 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.4.2.1 | Identify ordinary sibling comparisons via earlier Source | 8.2.5.4.2 | 4 | w12 | low | S | [ReadPathFields](ReadPathFields2752.md) · reviewed by astra-w21 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.4.2.2 | Transport ordinary siblings to the retained observation | 8.2.5.4.2 | 4 | w12 | low | S | [ReadPathFields](ReadPathFields2752.md) · reviewed by astra-w21 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.4.2.3 | Identify HT3 tip inputs at the observed state | 8.2.5.4.2 | 4 | w12 | low | S | [ReadPathFields](ReadPathFields2752.md) · reviewed by astra-w21 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.5.4.3 | Prove AlignedUpper at every lower layer with the recorded first state | 8.2.5.4 | 1 | w12 | high | M | bramcohen/astra-w21-measure `a7220268a` ReaderInstalledCatalog2752 and 4.5 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.5.4.3 | Supply AlignedUpper for each lower layer at the traced state given the normalized upper reference | 8.2.5.4 | 3 | w12 | low | S | bramcohen/astra-w21-measure `1b70ad8cc` ReaderLookupSupport2752 §9 and 4.5.4.3 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.5.4.4 | Apply outputOfCatalog only with universal Placed as an alternative to the issued proof | 8.2.5.4 | 5 | w12 | low | S | ReaderInstalledCatalog2752 at `1b70ad8cc` | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.6 | Apply fieldsOfOutput with the current output and kept proof | 8.2 | 5 | w12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderInstalledOutput2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.7 | Apply preparedB to the same installation and field service | 8.2 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentPanel2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.7.1 | Obtain arrival and initial banked scan from boot.arrivedBank | 8.2.7 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentPanel2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
@@ -4772,10 +4773,10 @@ for review and does not authorize spending margin.
 | 11.5.3 | Build and replay · Reader and comparisons | 11.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 2,400 s | 672 s · C | redo | — | @G3 | @G3 | @G3 | — |
 | 11.5.3.1 | Build and replay · Physical cache and menu | 11.5.3 | 2 | astra-w19 | low | S | [Resource ledger](ResourceLedger2752.md) · R split below, charged once · ReaderPhysicalTime2752 at `c696231f7` | 490 s | 804.08 s · per-file minima 694.29 s · R plus RouteKeyed 21/90 | redesign | — | @G3.1 | @G3.1 | @G3.1 | — |
 | 11.5.3.1.1 | Build and replay · SignMenu · legacy signer menu | 11.5.3.1 | 2 | astra-w19 | high | S | [Resource ledger](ResourceLedger2752.md) · ReaderPhysicalEstimate2752 at `95cbbf0fd` · ReaderPhysicalTime2752 at `c696231f7` | shared with sibling under 11.5.3.1 | 804.08 s · per-file minima 694.29 s · R plus RouteKeyed 21/37 | redesign | — | @G3.1 | @G3.1 | @G3.1 | — |
-| 11.5.3.1.2 | Build and replay · ReaderPhysical, ReaderOwner and ReaderMenu | 11.5.3.1 | 1 | astra-w19 | high | S | [Resource ledger](ResourceLedger2752.md) · ReaderPhysicalEstimate2752 at `95cbbf0fd` | shared with sibling under 11.5.3.1 | not measured · R 0/53 | redo | — | @G3.1 | @G3.1 | @G3.1 | — |
-| 11.5.3.2 | Build and replay · Measure and lookup | 11.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 460 s | not measured | redo | — | @G3.2 | @G3.2 | @G3.2 | — |
-| 11.5.3.3 | Build and replay · Nonce and release | 11.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 490 s | not measured | redo | — | @G3.3 | @G3.3 | @G3.3 | — |
-| 11.5.3.4 | Build and replay · Payment and ring read | 11.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 490 s | not measured | redo | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 11.5.3.1.2 | Build and replay · ReaderPhysical, ReaderOwner and ReaderMenu | 11.5.3.1 | 2 | astra-w19 | high | S | [Resource ledger](ResourceLedger2752.md) · ReaderPhysicalEstimate2752 at `95cbbf0fd` · SignMenu sensitivity only · 1752.26 s for 53 separate modules | shared with sibling under 11.5.3.1 | not measured · R 0/53 | serious | — | @G3.1 | @G3.1 | @G3.1 | — |
+| 11.5.3.2 | Build and replay · Measure and lookup | 11.5.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · SignMenu sensitivity only · 4595.54 s for 139 separate modules | 460 s | not measured | serious | — | @G3.2 | @G3.2 | @G3.2 | — |
+| 11.5.3.3 | Build and replay · Nonce and release | 11.5.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · SignMenu sensitivity only · 7108.21 s for 215 separate modules | 490 s | not measured | serious | — | @G3.3 | @G3.3 | @G3.3 | — |
+| 11.5.3.4 | Build and replay · Payment and ring read | 11.5.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · SignMenu sensitivity only · 1653.07 s for 50 separate modules | 490 s | not measured | serious | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 11.5.3.5 | Build and replay · Grid, comparisons and assembly | 11.5.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 470 s | 672 s · C | redesign | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 11.5.4 | Build and replay · Retained bill | 11.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · H source-matched logs | 1,400 s | 6,298.33 s · H 182/376 | serious | @6.1 | @G4 | @G4 | @G4 | — |
 | 11.5.4.1 | Build and replay · Direct cases | 11.5.4 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · H source-matched logs | 300 s | 6,142.23 s · H 179/194 | serious | @6.1 | @G4.1 | @G4.1 | @G4.1 | — |
@@ -4992,10 +4993,10 @@ for review and does not authorize spending margin.
 | 12.5.3 | Peak · Reader and comparisons | 12.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.5 GB · C | redo | — | @G3 | @G3 | @G3 | — |
 | 12.5.3.1 | Peak · Physical cache and menu | 12.5.3 | 2 | astra-w19 | low | S | [Resource ledger](ResourceLedger2752.md) · R split below, charged once · ReaderPhysicalTime2752 at `c696231f7` | 10 GiB per process | 6,438,633,472 B · R plus RouteKeyed 21/90 | redo | — | @G3.1 | @G3.1 | @G3.1 | — |
 | 12.5.3.1.1 | Peak · SignMenu · legacy signer menu | 12.5.3.1 | 2 | astra-w19 | med | S | [Resource ledger](ResourceLedger2752.md) · ReaderPhysicalEstimate2752 at `95cbbf0fd` · ReaderPhysicalTime2752 at `c696231f7` | shared with sibling under 12.5.3.1 | 6,438,633,472 B · R plus RouteKeyed 21/37 | redo | — | @G3.1 | @G3.1 | @G3.1 | — |
-| 12.5.3.1.2 | Peak · ReaderPhysical, ReaderOwner and ReaderMenu | 12.5.3.1 | 1 | astra-w19 | med | S | [Resource ledger](ResourceLedger2752.md) · ReaderPhysicalEstimate2752 at `95cbbf0fd` | shared with sibling under 12.5.3.1 | not measured · R 0/53 | redo | — | @G3.1 | @G3.1 | @G3.1 | — |
-| 12.5.3.2 | Peak · Measure and lookup | 12.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo | — | @G3.2 | @G3.2 | @G3.2 | — |
-| 12.5.3.3 | Peak · Nonce and release | 12.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo | — | @G3.3 | @G3.3 | @G3.3 | — |
-| 12.5.3.4 | Peak · Payment and ring read | 12.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 12.5.3.1.2 | Peak · ReaderPhysical, ReaderOwner and ReaderMenu | 12.5.3.1 | 2 | astra-w19 | med | S | [Resource ledger](ResourceLedger2752.md) · ReaderPhysicalEstimate2752 at `95cbbf0fd` · SignMenu sensitivity only · 5.996 GiB comparator | shared with sibling under 12.5.3.1 | not measured · R 0/53 | redo | — | @G3.1 | @G3.1 | @G3.1 | — |
+| 12.5.3.2 | Peak · Measure and lookup | 12.5.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · SignMenu sensitivity only · 5.996 GiB comparator | 10 GiB per process | not measured | redo | — | @G3.2 | @G3.2 | @G3.2 | — |
+| 12.5.3.3 | Peak · Nonce and release | 12.5.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · SignMenu sensitivity only · 5.996 GiB comparator | 10 GiB per process | not measured | redo | — | @G3.3 | @G3.3 | @G3.3 | — |
+| 12.5.3.4 | Peak · Payment and ring read | 12.5.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · SignMenu sensitivity only · 5.996 GiB comparator | 10 GiB per process | not measured | redo | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 12.5.3.5 | Peak · Grid, comparisons and assembly | 12.5.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.5 GB · C | redo | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 12.5.4 | Peak · Retained bill | 12.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · H source-matched logs | 10 GiB per process | 8,303,624,192 B · H 182/376 | redo | @6.1 | @G4 | @G4 | @G4 | — |
 | 12.5.4.1 | Peak · Direct cases | 12.5.4 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · H source-matched logs | 10 GiB per process | 8,303,624,192 B · H 179/194 | redo | @6.1 | @G4.1 | @G4.1 | @G4.1 | — |
