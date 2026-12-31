@@ -45,14 +45,14 @@ structure TokenRows (F : Family k q) (c : Case) (g : Program State)
   cost : (∀ i, B i) → X → ℚ
   cover : ∀ z a r, parts F c u code z a r ≤ ∑ x ∈ active z, draw z x a r
   records : ∀ z, ∀ x ∈ active z, TokenSlice k (draw z x) (cost z x)
-  external : ∀ z, ∑ x ∈ active z, cost z x ≤
+  outerCap : ∀ z, ∑ x ∈ active z, cost z x ≤
     (g.init u.1 * g.guard (vert u.1 u.2 (Fin.last 11))) * ∏ i, w i (z i)
 
 def TokenRows.toSlices {F : Family k q} {c : Case} {g : Program State}
     {u : Program.Trace State 11} {B : Fin 11 → Type} [∀ i, Fintype (B i)] {X : Type}
     (r : TokenRows F c g u B X) : Slices F c g u B X :=
   ⟨r.code,r.w,r.pos,r.localBound,r.active,r.draw,r.cost,r.cover,
-    fun z x hx => (r.records z x hx).bound,r.external⟩
+    fun z x hx => (r.records z x hx).bound,r.outerCap⟩
 
 #print axioms TokenSlice.bound
 #print axioms TokenRows.toSlices
