@@ -34,7 +34,7 @@ structure Reached (x : Paid) (a i t : MachineState) : Prop where
 
 def ModelRun (x : Paid) (j : MachineState) : Prop :=
   Typed j ∧ ∃ n, good x.h ownerStop (.leaf x.p)
-    (model x (Payment.result x .ht0).2.2) j n
+    (model x (Payment.result x .ht0).2.2) j n ∧ n + 84845 ≤ CYCLE_LIMIT
 
 structure CallbackAt (x : Paid) (a b i s : MachineState) (h : Stores.Owner.Height)
     (A c : ℕ → ℕ) (L : Finset (Cache.Slot h)) : Prop where
@@ -69,15 +69,17 @@ theorem ReturnedOffer.pairedHit {x : Paid} {v t : MachineState}
   obtain ⟨z,a,b,f,rows⟩ := firstSeeksWithRows launch cut.facts.2.1
   obtain ⟨_,start,_⟩ := f.left
   obtain ⟨m,j,_,_,real,right,alt⟩ := Live.pairedSeeksHit f rows launch (startupBanksOfPaid x).2
-  rcases alt with ⟨success,typedRight,_⟩ | ⟨k,_,retry,_⟩
+  rcases alt with ⟨success,typedRight,_,budget⟩ | ⟨k,_,retry,_⟩
   · have pathTo := (f.pre.trans start).trans real
     obtain ⟨e,_,tail,_,last,_⟩ := packed x.h m success.1
     have eq := sameOwnerEnd full endpoint (pathTo.trans tail) last
     subst e
-    obtain ⟨_,toSeek,_⟩ := f.permittedRun
+    obtain ⟨_,toSeek,startCost⟩ := f.permittedRun
     have initial := goodTrans x.h ownerStop (.leaf x.p) _ _ _ _ _ f.jump toSeek
     have modelPath := goodTrans x.h ownerStop (.leaf x.p) _ _ _ _ _ initial right
-    exact ⟨a,b,m,j,success.2,⟨typedRight,_,modelPath⟩,⟨_,real⟩,join cut.facts.1 (arrived_of_prefix pathTo),
+    exact ⟨a,b,m,j,success.2,⟨typedRight,_,modelPath,by
+      have room : 33688580 ≤ CYCLE_LIMIT := by decide
+      omega⟩,⟨_,real⟩,join cut.facts.1 (arrived_of_prefix pathTo),
       success.1,(typedUnique pathTo ((front.pre.trans pre).trans post) success.1 typed).1,
       endState,_,_,endpoint,tail,pack⟩
   · obtain ⟨stop,tail,_,pc,_⟩ := ownerCut x.h m k retry

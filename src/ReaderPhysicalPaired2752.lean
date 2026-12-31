@@ -171,7 +171,7 @@ structure ModelTrace (a : Reading p) (start : MachineState) (qs : List Query) : 
 
 theorem modelTraceOfRealized {a : Reading p} (real : a.2.2.Realized a.1 a.2.1) :
     ∃ start qs, ModelTrace a start qs := by
-  obtain ⟨x,j,key,hsh,pos,out,⟨typed,n,path,qs,trace,allowed⟩,ret⟩ := Snapshot.peerReturn real
+  obtain ⟨x,j,key,hsh,pos,out,⟨typed,n,⟨path,qs,trace,allowed⟩,_⟩,ret⟩ := Snapshot.peerReturn real
   rw [hsh] at path trace
   rw [pos] at allowed
   exact ⟨modelEntry x,qs,⟨x,key,hsh,pos,rfl,out⟩,allowed,j,n,ret,typed,path,trace⟩
