@@ -22,6 +22,33 @@ These hypotheses are local to the applications below. The resource
 estimates, Room for the final menu, the law of the outer draw and
 the comparison of other receipt fields are separate obligations.
 
+## Scope of the paper interfaces
+
+The following names are proposed statements in the cited notes.
+They are not Lean declarations at the assembly revision. The
+assembly uses them as implications with their own premises.
+
+* On bramcohen/astra-w22-nonce at 745f07621, see
+  docs/reduction/NonceTopAudit2752.md lines 11–17. For eligible
+  x and y use both Launch proofs, a left RingCut and right
+  Arrived. The conclusion gives a right RingCut and equality
+  of the projected HT0 results. The upper simulation and
+  strengthened postconditions remain prerequisites.
+* On bramcohen/astra-w19-supplier at bb74e07c2, see
+  docs/reduction/ReaderPhysicalRows2752.md lines 16–19 and
+  its argument through line 115. Each use of beforeOwner needs
+  OrdinaryRows at its own seek and the index bound there.
+* On bramcohen/astra-w21-measure at 71491ed04, see
+  docs/reduction/ReaderLookupSupport2752.md §6, lines 321–335.
+  The caller supplies the successful top equation. Transfer must
+  work for every Paid witness and digest at that fixed place.
+  The conclusion is OrderAt for that trial, message, pair and
+  place. No hypothesis requires an issued receipt.
+
+The assembly is conditional on the Mixed and Across arguments
+where invoked. Its audit does not establish those component
+proofs or move their rows to a higher stage.
+
 ## One physical reference
 
 Fix the member before taking a trial. Write E for its eligibility

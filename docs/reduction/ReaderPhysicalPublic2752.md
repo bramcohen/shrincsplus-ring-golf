@@ -16,6 +16,17 @@ leaf's direct comparison is needed.
 
 ## Classification
 
+PublicAt is the paper definition at bb74e07c2 in
+docs/reduction/ReaderPhysicalEligible2752.md lines 16–17. It means
+DirectGate.Direct Q together with Away z Q for every z ≠ p.
+The Lean inputs at bb74e07c2 are in src/SignLogPacketClass2752.lean
+lines 62–66 (Alias29.U2752.SignerLog.Scan.TargetStages.Packets.classify_of),
+src/Uniform2752PacketClassifier.lean lines 57–58 and 67–87
+(PacketKind and classifyWords), and src/Uniform2752ReaderPlaceLayers.lean
+lines 138–144 (Uniform2752.Reader.PlaceLayers.clsK and cls).
+For Direct, offer and read use src/Uniform2752NonceDirectGate.lean
+lines 58–71 on bramcohen/astra-w22-nonce at b037832bd.
+
 A sufficient condition for PublicAt p Q is
 
     permitted (.leaf p) Q ∧ Q.1 = 0 ∧
@@ -27,10 +38,14 @@ use DirectGate.offer. In the others w0 Q % 256 = 0 and
 w0 Q / 256 % 16 is respectively 5 or 6. Use Physical.word_zero
 on w0 and 256 dividing 2^64 to transfer the tag to Q.2.toNat.
 Rewrite PlaceLayers.cls by Packets.classify_of using w0 Q ≠ 3.
-In classifyWords the tag selects zero. Even in the two special
-key cases clsK returns none, and otherwise kind 5 or 6 gives
-bgsOwnerRoot or bgsMerkle, also mapping to none. Thus all
-three Direct fields hold. This proof uses the DirectGate of
+In classifyWords the zero tag skips the 231, 1 and 4 branches.
+The first special word gives .pkMerge. The second special
+residue gives .pkRepeat0 or .pkRepeat1 according to bit 33.
+If neither applies, kind 5 gives .bgsOwnerRoot and kind 6
+gives .bgsMerkle before the kind-zero test. Each of these
+five constructors reduces to none by the wildcard clause
+of clsK. Only .wotsChain has a nontrivial clause. Thus the
+third Direct field follows independently of the second word. This proof uses the DirectGate of
 b037832bd, including its cls exclusion.
 
 Each use below has Q.1 = 0 definitionally. For the root use
