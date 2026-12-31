@@ -203,3 +203,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.177 | Owner selectors and degrees c6384572c pending queue | 2 | astra-w21 | medium | 6197293d9 ReaderOwnerTurns2752.md | 0 | +3591 | 0 |
 | W21.178 | Owner path index 07fd35fc9 pending queue | 2 | astra-w21 | medium | 30451070d ReaderOwnerTree2752.md | 0 | +3068 | 0 |
 | W21.179 | Owner callback comparisons f5fb98c94 pending queue | 2 | astra-w21 | medium | ed56654fe ReaderOwnerPeer2752.md | 0 | +4639 | 0 |
+| W21.180 | Returned owner tree 636c4e551 pending queue | 2 | astra-w21 | medium | 9f54106eb ReaderOwnerOffer2752.md | 0 | +1595 | 0 |
