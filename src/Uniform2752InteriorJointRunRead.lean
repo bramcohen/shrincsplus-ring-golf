@@ -23,7 +23,7 @@ theorem runRead (u : B) (w : Fin 16) :
   have early : bornAt k a r t u ≤ d := (of_decide_eq_true now).1
   have ne : bornAt k a r t u ≠ d+1 := by omega
   have next := h (d+1) hd
-  rw [liveNext _ _ d hd,or_iff_right ne,now,true_and,Nat.add_succ,
+  rw [liveNext _ _ d hd,or_iff_right ne,and_iff_right now,Nat.add_succ,
     stepTurn k a r (t+d) _ cur] at next
   exact next
 
