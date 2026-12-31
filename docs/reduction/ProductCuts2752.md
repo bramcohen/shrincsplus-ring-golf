@@ -1,0 +1,55 @@
+# Scalar cuts and the aligned branch
+
+Base 9b5586cc323edc13f7acf9ece4db75b94dcc9767. All estimates below
+are for the existing Columns allocation.
+
+## First fallback for the scalar memory failures
+
+Cost **0 μG**. Remove the five eight-cell compilation units from the
+critical path. Keep each as an import-only dispatcher over its eight
+separate cell proofs. The scalar continuation, the radius at every
+index and all statements are unchanged. This addresses peak memory,
+with no serial time saving assumed. Start with 26 at width 16 and
+27 at width 16, the last cells in C and E. Split the largest cell
+proofs again at block boundaries. In particular the failed C checks
+on lines 6108, 6111 and 6114 occur in the q=26 cell.
+
+For a fixed block b, width u, load q and adjacent tables X and Y,
+let p = checkRowStep fullLow u b q X Y. The required proposition
+is (List.range (q+1)).all p = true. For a sequence of increasing
+cuts starting at zero and ending at q+1, certify each half-open
+interval [a,c) using CellCommon.checkRange a c p. Its local tests
+are p (a+d) at d<c-a, so adjacent intervals have no shared row.
+Induction using checkRange_join gives checkRange 0 (q+1) p = true.
+Apply checkRange_zero at each index from List.mem_range and then
+List.all_eq_true. The exact bridge type is
+
+    {p : ℕ → Bool} {n : ℕ} →
+      CellCommon.checkRange 0 n p = true → (List.range n).all p = true
+
+The block statements thus imply precisely the original premises of
+cellScalar_of_parts. In particular no candidate generator or numerical
+approximation can discharge a proof obligation. Smaller modules keep
+earlier cell declarations out of the expensive checks' environments.
+
+## Aligned dependency
+
+Both security roots reach SmallPanelComplete solely through
+FinalPCellDiagAlignedMain. Deleting this edge in the static graph
+removes all 110 ChainBins entries in the capsplit3 report, 14,602
+serial seconds. This is conditional on specializing the assembly
+to the empty aligned set. The general theorem for arbitrary aligned
+sets consumes allPages, so simply deleting its import is invalid.
+For A empty each aligned branch has a proof of membership in the
+empty set, hence follows by elimination. No rate changes. Other
+ChainBins definitions such as retained and Group.pool remain needed.
+
+## A failed shortcut
+
+Applying the existing first-discard price already at active count 9
+instead of 10 in the single q=16, u=16 replay raises weighted fee
+by 28.216727 μG. Dropping entrant count 4 alone raises it by
+42.706586 μG. The original recurrence reproduced all three targets
+exactly. Either change on its own exceeds the 0.808046 μG available
+under the current fee ceiling. This rules out those isolated changes,
+without excluding a different payment or compensating savings.
