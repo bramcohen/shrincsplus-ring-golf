@@ -91,6 +91,7 @@ globs = [
   "Uniform2752InteriorJointFar",
   "Uniform2752InteriorJointForestPins",
   "Uniform2752InteriorJointPlainPins",
+  "Uniform2752InteriorJointMiddleSlot",
   "Uniform2752InteriorJointOuterWindows",
   "Uniform2752InteriorJointActiveRoots",
   "Uniform2752InteriorJointRootWindow",
