@@ -1,66 +1,116 @@
-# Constant-size mask expressions for the short-set interleave
+# Front prefix merge by a 231-bit menu
 
-At 165513edfb preserve the profile and the per-piece interleave theorem.
-The six timeouts do not isolate a declaration. Remove a large recurring
-normal form and bound the work per module independently. In the namespace
-of SetReplay open Uniform2752InteriorBandSieveImagesFast and
-Uniform2752InteriorBandSieveRef as well.
+At q = 29 the [stream](FrontStream2752.md) has only 231 distinct
+triples (m,g,c) after applying mandatory. In order of path lengths
+2,3,4,5 their counts are 2,14,52,163. The same dictionary works
+for all twenty retained rates, deletion counts and columns. The
+following intermediate representation permits independent processing
+of each first arc even when the [prefixes overlap](FrontSlice2752.md).
+
+## Statement
+
+In Uniform2752FrontBuckets with the sieve reference namespaces open,
 
 ```lean
-def lowMask (k : Nat) := (2^4096-1) / (2^(2^k)+1)
+abbrev TermKey := Nat × Nat × Int
 
-theorem lowMask_eq (k : Nat) (hk : k < 12) : lowMask k = maskOf k
+def menuBits (code : TermKey → Nat) : List TermKey → Nat
+  | [] => 0
+  | x :: xs => 2^(code x) ||| menuBits code xs
 
-def level : Nat → Nat → Nat
-  | 0, x => x
-  | k+1, x => lvl (2^k) (lowMask k) (level k x)
+def unpack (decode : Nat → TermKey) (n mask : Nat) : List TermKey :=
+  ((List.range n).filter fun j => mask.testBit j).map decode
 
-theorem level_eq (k x : Nat) (hk : k ≤ 12) : level k x = swarUp k x
+theorem menuBits_bit (code : TermKey → Nat) (xs : List TermKey) (j : Nat) :
+    (menuBits code xs).testBit j = true ↔ ∃ x ∈ xs, code x = j
 
-def quickImages (ivs : List (Nat × Nat)) : List Nat :=
-  (List.range 5).map fun k => level 12
-    (ivs.foldl (fun z iv => z ||| block iv.1 iv.2 (k+2)) 0 % 2^2050)
-
-theorem quick_eq : quickImages = imagesFast
-
-def quickProfile (A : List Arc) (p : List Nat) : Profile :=
-  (p.length, gapA A 0 p, eta (firstAge1A A p) (lastAge1A A p),
-    quickImages (intervalsA A 0 p))
-
-theorem quickProfile_eq (A : List Arc) : quickProfile A = profileA A
-
-theorem il0 : interleave (colOfA arcsL) (profileA arcsL) pc0 L0 = true
+theorem merged_max (code : TermKey → Nat) (decode : Nat → TermKey)
+    (n : Nat) (xs ys : List TermKey)
+    (ok : ∀ x ∈ xs ++ ys, code x < n ∧ decode (code x) = x)
+    (q r i l : Nat) :
+    (mxOf q r i (unpack decode n (menuBits code xs ||| menuBits code ys))).getD l 0 =
+      (mxOf q r i (xs ++ ys)).getD l 0
 ```
 
-Put B = 2^(2^k) and n = 2^(11−k). The low halves in maskOf
-are n copies of B−1 at radix B². Multiplication by B+1 turns
-every digit into B²−1, giving B^(2n)−1 = 2^4096−1, since k < 12.
-Thus the quotient is exact. Prove lowMask_eq once by interval_cases k
-and decide +kernel on the twelve numerals with elevated maxRecDepth.
-An alternative if packR is too slow even once is induction on n for
-the multiplication identity, then twelve numeral checks of exponents.
+For menuBits_bit induct on xs. The new power of two has a single
+set bit at code x, and OR gives disjunction. Likewise induction on
+the left list and associativity of OR prove that coding append gives
+the OR of the two masks. For unpack after coding, any output originates
+at a set bit j, so it is decode (code x) for an input x, hence x.
+Conversely code x lies in range n by ok and the corresponding bit is
+set. Apply mxOf_congr. In particular a code collision is excluded
+only on encountered triples. An out-of-range or misdecoded entry must
+fail the check. Global injectivity on infinitely many triples is
+neither assumed nor possible for a fixed 231-bit dictionary.
 
-Induct on k for level_eq. At zero both sides reduce to x. At k+1
-rewrite level and swarUp once, lowMask_eq k by the given bound, and
-the induction hypothesis at k. Function extensionality in ivs followed
-by List.map_congr_left and level_eq 12 proves quick_eq. Rewriting under
-the tuple proves quickProfile_eq. For each il use
-`rw [← quickProfile_eq arcsL]` then `decide +kernel`. The proposal
-may use quickProfile too. The full original profile equality remains
-in the statement. Kernel sharing may already cache some masks, so
-measure the pilot. This formula removes up to 2048 recursive packR
-steps per mask without an extra table.
+## Consumption
 
-For independent scheduling partition each old (j,start,count) into
-consecutive pieces of at most 500 rows. Keep each in its own module.
-For offset d use drop (start+d), take min 500 (count−d), and the
-same arguments to proposeColumns. The half-open intervals partition
-the old one. In SetsIndex regenerate split0 through split23, pieces
-and pieces_ok in the original order with these new pieces. Reuse
-slOf_pieces with associativity. For each column filtering and mapping
-commute with concatenation, hence each column remains in order with all
-multiplicities. Columns.mem_pairs still uses interleave_sound separately
-on each piece. No old queue needs to be appended in a kernel check.
-Pilot a first and a late slice of chunk 5 before scaling up. If a late
-slice alone times out, separate proposal evaluation from the check to
-distinguish chunkA generation from profile evaluation.
+Emit one partial mask per full key per prefix. Combine masks by OR
+only between identical full keys. Then aggregate fee times multiplicity
+once per key by (number deleted, mask, column). This leaves 2,938
+distinct pairs (number deleted, mask) and 7,949 nonzero weights over
+columns, with at most 31 bits per weight in the replay. Distinct keys
+contribute additively even when their masks coincide. Preserve the
+division after summation by deletion count. No rounding changes and
+0 additional μG. This is a representation of the same stream, so
+there is no additional source credit on top of FrontStream.
+
+## Weight replay
+
+Run `python3 -I -B docs/reduction/scripts/FrontMask2752.py`. The
+24 first-arc parts yield 109,725 partial keys and 84,457 distinct
+keys. Exactly 9,929 keys span multiple prefixes, with up to 15
+prefixes for a key. After union the entire weight map equals the
+one from RetainedFrontSieve2752.agg, after canonicalizing menu order.
+This comparison includes all columns.
+
+For a size check the script serializes each triple as a two-byte word
+with 3 bits of m, 6 of g and 7 of c+32. Each (i, mask) occupies
+30 bytes. Each sparse weight takes six bytes for its 12-bit menu
+address, 5-bit column and 31-bit value. All words are little-endian.
+The 136,296 binary bytes have SHA256
+`3e6b688d6a2585751d17f50fc8449b4e96ac19082e07938295872ded820d8f46`.
+This excludes source encoding, the checker and the proof of provenance.
+It is not a verified submission size.
+
+## When to finalize a key
+
+There is no need to carry all 84,457 masks across all 24 steps.
+Read first arcs j in increasing order. Let due be the first surviving
+arc clipped at 23, with default 23 if the rest is empty. A deletion
+record from prefix j has j ≤ due. In the reference chains recursion
+the guard ok requires the next index to be at least last1 and passes
+that index plus one to the child. Hence every member of the tail
+is strictly greater than the head. Filtering cannot introduce any
+smaller index. The range j ≤ 23 follows separately from chunk_big.
+
+In Uniform2752FrontBuckets, opening the reference and ShortRef namespaces,
+
+```lean
+def due (rest : List Nat) : Nat := min 23 (rest.headD 23)
+
+theorem chain_lower (d last prior : Nat) (zero : Bool) (p : List Nat)
+    (hp : p ∈ chains d last prior zero) : ∀ x ∈ p, last ≤ x
+
+theorem prefix_due (j : Nat) (p : List Nat) (hj : j ≤ 23)
+    (hp : j :: p ∈ shortSets) (r : List Nat × List Nat × Nat)
+    (hr : r ∈ deleteRef (j :: p)) : j ≤ due r.1
+```
+
+Prove chain_lower by induction on d, extracting the chosen index from
+flatMap, then handling the head by ok and the tail by transitivity.
+For prefix_due extract the first chosen index from chains MAXM to
+apply chain_lower on the tail. Apply List.mem_filter to the head
+of the remainder when nonempty.
+
+After processing prefix j, finalize every key with due j. Inductively,
+unfinalized masks are the OR of all contributions read so far. New
+records extend these by OR, and every key removed now has its complete
+mask by prefix_due. No later step can reopen it. At step 23 nothing
+remains. In the replay 81,076 partial keys are due immediately. Across
+all columns there are at most 22,489 pending keys before finalization
+and 9,798 afterwards. Within one column the corresponding maxima are
+13,222 and 3,640. The script checks that every finalized value agrees
+with the global union. These are counts of live keys. The independent
+oracle and replay bookkeeping are excluded, and no kernel RSS estimate
+is inferred.
