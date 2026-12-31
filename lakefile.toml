@@ -6109,6 +6109,7 @@ globs = [
   "SignLowerLinks",
   "SignLowerMarkAwayEnd",
   "SignLowerMarkSources",
+  "SignLowerMarkUnaffected",
   "SignLowerOneRecord",
   "SignLowerOneSlotBound",
   "SignLowerOneSourceBound",
