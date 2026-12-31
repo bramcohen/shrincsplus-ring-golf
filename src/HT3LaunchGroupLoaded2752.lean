@@ -36,7 +36,7 @@ theorem keygen_compare64 (sk : SecretKey) (h : Hash) :
   exact ⟨t,w,u,v,x,z,_,_,LeafAll.join front path,by omega,by omega,r,by simpa only [Nat.add_sub_cancel] using front,path,out⟩
 
 theorem signer_compare64 (sk : SecretKey) (msg : Message) (h : Hash) :
-    let s := initialState images2752 .sign (sk,msg)
+    let s := initialState legacy2752 .sign (sk,msg)
     ∃ t w u v x z i j, Runs .sign h s z i j 380737 ∧ i ≤ 31227766 ∧ j ≤ 89051089 ∧
       First sk h t ∧ Runs .sign h s v (i-664) (j-1693) 380730 ∧
       Runs .sign h v z 664 1693 7 ∧ Decision64 .sign h t w u v x z ∧

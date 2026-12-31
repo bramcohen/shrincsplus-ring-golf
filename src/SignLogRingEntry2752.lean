@@ -1,71 +1,89 @@
-import SignMenuParameters2752
-import SignLogAppend2752
+import SignLogRingBytes2752
+import SignLogOwnerRing2752
+import SignLogCapSeeded2752
 
-/-! The failure-log signer prepares the 46 metadata records from the
-incoming position, bits, caps and digits. Count the two conditional
-subtractions at each slot and expose the initial ordinary-row state. -/
-namespace Alias29.U2752.SignerLog.RingEntry
+/-! The normalized installation writes the target, refusal counter
+and cursor only. Extract the remaining ring inputs from a physical
+request and the matching decoded digits. -/
+namespace Alias29.U2752.SignerLog.Scan.TargetStages
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Signer.Scan
-open Signer.Scan.Stores
-open Signer.Scan.Stores.RingMeta
-open Signer.Scan.Stores.Owner (Height)
-open Uniform2752.Digest (Place)
-open Uniform2752.Loop (History)
+open Alias29.U2752.Signer.Scan
+open Alias29.Contest.SaltWire (Salt)
+open Uniform2752.Digest (Place Mark)
+open Stores.Menu (High)
+open Stores.RingMeta (SameInputs capAt digitAt)
+open Attached.Route (Ring)
 set_option autoImplicit false
-set_option maxRecDepth 25000
-set_option maxHeartbeats 2400000
+set_option maxRecDepth 20000
+set_option maxHeartbeats 1800000
 
-theorem installed : CodeAt image 0x69cc RingMeta.code :=
-  CodeAt.of_take (by decide) (by decide) (by decide) rfl
+variable {v s d old entry : MachineState} {sa : Salt} {a : BitVec 256}
+    {p : Place} {n k : ℕ} {mark : Mark}
 
-def cost (s : MachineState) := 901 + extras s 46
+theorem install_low (s : MachineState) (target cursor : ℕ) (pc : Word)
+    (x : Word) (lo : x.toNat < 0x18f0) : (install s target cursor pc).getMem x = s.getMem x := by
+  simp only [install,MachineState.getMem_setPC,MachineState.writeWords]
+  iterate 3 rw [MachineState.getMem_setMem_ne (by rintro rfl; exact absurd lo (by decide))]
 
-theorem cost_bounds (s : MachineState) : 901 ≤ cost s ∧ cost s ≤ 993 := by
-  have := extras_le s 46
-  unfold cost
-  omega
+theorem owner_seed (low : Seeded entry v) (sa : Salt) (a : BitVec 256) (p : Place) (target : ℕ) :
+    Seeded entry (ownerStart v sa a p target) := by
+  intro x hx
+  rw [ownerStart,install_low _ _ _ _ x (by rcases hx with rfl|rfl <;> decide)]
+  refine Eq.trans (Stores.attached_frame' (t := pay v sa a p) rfl rfl
+    (paid_decode v sa a p).1 x ?_) ?_
+  · rcases hx with rfl|rfl <;> unfold Stores.Unwritten Alias29.Images.Fields.Outside <;> decide
+  · exact (show (pay v sa a p).getMem x = v.getMem x by rcases hx with rfl|rfl <;> rfl).trans (low x hx)
 
-variable {s t : MachineState} {h : Height}
+private theorem installed_inputs (s t : MachineState) (target cursor : ℕ) (pc : Word)
+    (packed : t.getMem 4320 = s.getMem 4320)
+    (bits : t.getMem 4360 = s.getMem 4360)
+    (row : t.getMem 4368 = s.getMem 4368)
+    (height : (install t target cursor pc).getMem 4376 = s.getMem 4376)
+    (caps : ∀ i, i < 46 → (install t target cursor pc).getByte (capAt i) = s.getByte (capAt i))
+    (digits : ∀ i, i < 46 → (install t target cursor pc).getByte (digitAt i) = s.getByte (digitAt i)) :
+    SameInputs s (install t target cursor pc) :=
+  ⟨(install_low _ _ _ _ _ (by decide : (4320 : Word).toNat < 0x18f0)).trans packed,
+   (install_low _ _ _ _ _ (by decide : (4360 : Word).toNat < 0x18f0)).trans bits,
+   (install_low _ _ _ _ _ (by decide : (4368 : Word).toNat < 0x18f0)).trans row,
+   height, caps, digits⟩
 
-theorem run (pc : s.pc = 0x69cc) :
-    ∃ t, Steps image s (cost s) (cost s) t ∧ Ordinary s t :=
-  to_ordinary_at installed pc
+theorem ring_inputs (ring : Ring retryExtra old d p n k s)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (oldHigh : High (initialState legacy2752 .sign input) old)
+    (newHigh : High (initialState legacy2752 .sign input) v)
+    (pick : Uniform2752.Digest.pick mark a = some p)
+    (bits : (decode (pay v sa a p)).getMem 4360 = d.getMem 4360)
+    (row : HT3.word (PathWire.ownerRow a (PathWire.profile p)) = d.getMem 4368)
+    (digits : ∀ i, i < 46 →
+      (decode (pay v sa a p)).getByte (digitAt i) = d.getByte (digitAt i))
+    (target : ℕ) : SameInputs s (ownerStart v sa a p target) := by
+  obtain ⟨args,digest⟩ := pay_args v sa a p
+  have coords := Stores.decoded' (t := pay v sa a p) rfl rfl (paid_decode v sa a p).1 args pick digest
+  have ht := (owner_parameters input newHigh sa a p target).2.1
+  unfold ownerStart at ht ⊢
+  refine installed_inputs _ _ _ _ _ (coords.packed.trans ((ring.fields 4320 (by unfold Attached.Route.Fields; decide)).trans
+    ring.coords.packed).symm) (bits.trans (ring.fields 4360 (by unfold Attached.Route.Fields; decide)).symm)
+    ((pay_fields v sa pick).2.trans (row.trans (ring.fields 4368 (by unfold Attached.Route.Fields; decide)).symm))
+    (ht.trans ring.height.symm) ?_ ?_
+  · intro i hi
+    have bound : 0xff6000 ≤ (alignToDword (capAt i)).toNat := by
+      rw [alignToDword_toNat,capAt,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
+      omega
+    rw [MachineState.getByte,MachineState.getByte,install_above _ _ _ _ (alignToDword (capAt i)) (by omega),
+      decode_above _ _ _ _ (alignToDword (capAt i)) (by omega),newHigh _ bound,
+      ring.keep _ (.inl (.inr bound)),oldHigh _ bound]
+  · intro i hi
+    have bound : 5120 ≤ (alignToDword (digitAt i)).toNat ∧
+        (alignToDword (digitAt i)).toNat < 5168 := by
+      rw [alignToDword_toNat,digitAt,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
+      omega
+    rw [MachineState.getByte,MachineState.getByte,install_low _ _ _ _ (alignToDword (digitAt i)) (by omega),
+      ring.fields _ (.inr (.inl bound))]
+    exact digits i hi
 
-theorem log (r : Ordinary s t) {fs : History Place} (inv : Keys.LogInv fs s) :
-    Keys.LogInv fs t := by
-  apply inv.frame
-  intro i hi
-  have loc : (BitVec.ofNat 64 (0x58200 + 8*i)).toNat = 0x58200 + 8*i := by
-    rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
-  apply r.outside
-  · intro eq
-    rw [eq,show (4096 : Word).toNat = 4096 from rfl] at loc
-    omega
-  · intro eq
-    rw [eq,show (4112 : Word).toNat = 4112 from rfl] at loc
-    omega
-  · exact .inr (by omega)
-
-theorem params (r : Ordinary s t) (p : Menu.Parameters s) : Menu.Parameters t := by
-  apply p.keep _ (r.outside 5120 (by decide) (by decide) (.inl (by decide)))
-  intro a hi
-  apply r.outside _ _ _ (.inr (by omega)) <;> rintro rfl <;> exact absurd hi (by decide)
-
-theorem ready (pc : s.pc = 0x69cc) (base : s.getReg .x2 = 0x18d0)
-    (ht : s.getMem 4376 = h.value) (p : Menu.Parameters s) :
-    ∃ t, Steps image s (cost s) (cost s) t ∧ Ordinary s t ∧
-      RingRows.Start h.value.toNat 45 t ∧
-      RingRows.blocks t h.value.toNat 44 = RingRows.price h.value.toNat 44 ∧
-      Menu.Parameters t ∧ (∀ {fs : History Place}, Keys.LogInv fs s → Keys.LogInv fs t) := by
-  obtain ⟨t,path,r⟩ := run pc
-  exact ⟨t,path,r,RingRows.start_of_ordinary r base (congrArg BitVec.toNat ht)
-    (by cases h <;> decide) (by cases h <;> decide),
-    RingRows.blocks_of_ordinary r p.caps 44 le_rfl,params r p,fun inv => log r inv⟩
-
-#print axioms cost_bounds
-#print axioms run
-#print axioms ready
-end Alias29.U2752.SignerLog.RingEntry
+#print axioms install_low
+#print axioms owner_seed
+#print axioms ring_inputs
+end Alias29.U2752.SignerLog.Scan.TargetStages

@@ -29,7 +29,7 @@ The initial owner state has the height and position, cap bytes,
 path and menu tables, retry words and retained data supplied by the
 ring entry in [SignLoadedVisits](../../src/SignLoadedVisits.lean).
 
-[RingEntry.run](../../src/SignLogRingEntry2752.lean) follows the
+[RingEntry.run](../../src/SignLogRingEntryUncapped2752.lean) follows the
 failure-log signer from 0x69cc to 0x6a8c without a HASH request.
 The 46 metadata slots cost 19 ordinary instructions each, plus
 one for each conditional subtraction taken for the position or
