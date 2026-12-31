@@ -7186,6 +7186,7 @@ globs = [
   "Uniform2752InteriorBandLift",
   "Uniform2752InteriorBandLifts",
   "Uniform2752InteriorBandLineValue",
+  "Uniform2752InteriorBandLinearRow",
   "Uniform2752InteriorBandListAmount",
   "Uniform2752InteriorBandListCover",
   "Uniform2752InteriorBandListed",
