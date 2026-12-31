@@ -93,7 +93,7 @@ product. This justifies increasing the sufficient bound in RateOK from
 408 to 425 while leaving all executable prices, shifts and tests intact.
 
 ```lean
-theorem diagonal {G L : ℕ} (v : Fin G → Fin L → ℕ) (a : Fin L → ℕ)
+theorem diagonalCarry {G L : ℕ} (v : Fin G → Fin L → ℕ) (a : Fin L → ℕ)
     (hl : 0 < L) (len : L ≤ 116) (hv : ∀ h i, v h i ≤ 2^425)
     (ha : ∀ j, a j ≤ 2^336) (g : Fin G) :
     Alias29.Radix.unpack (2^768)
@@ -102,7 +102,7 @@ theorem diagonal {G L : ℕ} (v : Fin G → Fin L → ℕ) (a : Fin L → ℕ)
       ∑ i, v g i * a i
 ```
 
-Use a separate proof of diagonal for the one-column late product.
+Use a separate proof of diagonalCarry for the one-column late product.
 The general multi-column carry theorem and other users are unchanged.
 Once ValidRates and RowChecks are supplied for the computed bank,
 SeriesChecks.ofRows and weightedIncomplete_of_series consume them

@@ -8,7 +8,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 2200000
 set_option exponentiation.threshold 2048
 
-theorem diagonal {G L : ℕ} (v : Fin G → Fin L → ℕ) (a : Fin L → ℕ)
+theorem diagonalCarry {G L : ℕ} (v : Fin G → Fin L → ℕ) (a : Fin L → ℕ)
     (hl : 0 < L) (len : L ≤ 116) (hv : ∀ h i, v h i ≤ 2^425)
     (ha : ∀ j, a j ≤ 2^336) (g : Fin G) :
     unpack (2^768) (bundle (2^768) v * Uniform2754.DirectKernel.columns (2^768) a)
@@ -84,5 +84,5 @@ theorem diagonal {G L : ℕ} (v : Fin G → Fin L → ℕ) (a : Fin L → ℕ)
     simp [ne]
   · simp
 
-#print axioms diagonal
+#print axioms diagonalCarry
 end Uniform2754.LateProduct.Fast

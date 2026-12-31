@@ -93,7 +93,7 @@ theorem entry_eq {u b k d A X P : ℕ} {i : Bool} {C : Bool → ℕ}
   have hw (r : Fin L) (l : ℕ) (_ : l < 1) : a r l ≤ 2^336 := by
     simp only [fits, List.all_eq_true, List.mem_range, decide_eq_true_eq] at fit
     exact fit _ (hr r)
-  have eq := diagonal v (fun r => a r 0) (by unfold L; omega)
+  have eq := diagonalCarry v (fun r => a r 0) (by unfold L; omega)
     (by unfold L; omega) hv (fun r => hw r 0 (by decide)) ⟨e,he⟩
   let f := fun r => read A (e*L+(L-1-r)) * lane X P C (k+d) r
   change up (read (A * vector X P C (k+d)) (e*L+(L-1))) 368 =
