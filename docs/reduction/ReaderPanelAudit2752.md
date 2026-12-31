@@ -66,3 +66,26 @@ new observation supplies exactly the implications of LocalFacts,
 without generalizing the actual pair to all completions.
 Upper packet and operand agreement and catalog realization
 remain separate hypotheses.
+
+## Direct suffix bill
+
+SuffixSource2752 at 6d7aa54ab8bc6dcca9f6744bf65fb5cd889c8443
+on bramcohen/astra-w23-census passes on paper. Commute rateSum
+and ind before using castQ_subadd. The indicator side of
+terminalPay is the cast of ind marked since signal uses
+terminalCore and suffixHit uses cleanCore. The second inequality
+is precisely cast_sum_le at the univ and function used for fee
+in Uniform2752ReaderBill.charge_bill, with t equal to rateSum.
+This argument also applies to signed summands. The equality
+calculation in ReaderPricedReplay2752 §4 uses nonnegativity
+for the actual ticks and can be weakened to this inequality
+throughout. In particular no launch term is needed, and one
+cannot in general cancel it in an extended-real inequality.
+
+For source_counts the proposed function is zero on none,
+including the indicator. At some b rewrite both matches by
+the same tag equation, apply ready at b and use suffix_bill.
+The joint observation count is the original hypothesis. These
+substitutions use no equality of services on all histories.
+To relate the resulting grid to a path, use the same logged
+tag and the reached comparison, not a fresh per-copy choice.
