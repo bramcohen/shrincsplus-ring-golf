@@ -1,14 +1,14 @@
 # Proof steps for security at 2,752 bytes
 
-**4786 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**4789 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone A reached. Working toward milestone B.** 385 steps at stages 0–1 still block it.
+**Milestone A reached. Working toward milestone B.** 376 steps at stages 0–1 still block it.
 
 A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means all paper arguments have been audited.
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 385 | 1,038 | 2,153 |
+| Blocking steps | 0 | 376 | 1,029 | 2,154 |
 
 ## Resource totals
 
@@ -26,18 +26,18 @@ are planning targets. Sum sibling allocations only. Each worker has
 | Stage | Evidence | Steps |
 |---|---|---:|
 | 0 | Unresolved stub | 0 |
-| 1 | Approach known | 385 |
+| 1 | Approach known | 376 |
 | 2 | Estimate or numbers checked | 653 |
-| 3 | Paper written | 1115 |
+| 3 | Paper written | 1125 |
 | 4 | Paper audited | 381 |
-| 5 | Lean written | 1499 |
+| 5 | Lean written | 1501 |
 | 6 | Lean validated on main | 753 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 2796 |
+| low | 2798 |
 | med | 1532 |
-| high | 458 |
+| high | 459 |
 
 ## Coverage by section
 
@@ -46,7 +46,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | Section | Steps | Stubs | Written (5) | Validated (6) | High risk | Terminal at 1–5 |
 |---|---:|---:|---:|---:|---:|---:|
 | 0. Scope | 1 | 0 | 0 | 0 | 1 | 0 |
-| 1. Security and its inputs | 770 | 0 | 150 | 445 | 94 | 270 |
+| 1. Security and its inputs | 773 | 0 | 152 | 445 | 95 | 273 |
 | 2. Physical cache and menu | 331 | 0 | 192 | 0 | 7 | 223 |
 | 3. Heavy bill | 517 | 0 | 196 | 25 | 24 | 375 |
 | 4. Measure and lookup | 492 | 0 | 140 | 0 | 135 | 263 |
@@ -400,13 +400,16 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 1.1.1.13.4.9 | fits — apply Trial.fits to the transported exclusions | 1.1.1.13.4 | 4 | w12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 · reviewed by astra-w22 |
 | 1.1.1.13.4.10 | hIL — use scope_launch and Trial.hIL on the original finite trial | 1.1.1.13.4 | 4 | w12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 · reviewed by astra-w22 |
 | 1.1.1.13.4.10.1 | Produce the matching OnDraw on every usable row and column of the common population | 1.1.1.13.4.10 | 1 | astra-w23 | high | L | [TrialScope](TrialScope2752.md) and 5.3.2.5 |
-| 1.1.1.13.5 | R9b — discharge the verifier release interface | 1.1.1.13 | 1 | astra-w22 | high | L | [ReaderUpperRecovery](ReaderUpperRecovery2752.md) |
-| 1.1.1.13.5.1 | P — fix the digest point | 1.1.1.13.5 | 1 | astra-w22 | med | M | [ReaderUpperRecovery](ReaderUpperRecovery2752.md) |
-| 1.1.1.13.5.2 | y — give the answer parameter | 1.1.1.13.5 | 1 | astra-w22 | med | M | [ReaderUpperRecovery](ReaderUpperRecovery2752.md) |
-| 1.1.1.13.5.3 | xsA — extract the answer list | 1.1.1.13.5 | 1 | astra-w22 | med | M | [ReaderUpperRecovery](ReaderUpperRecovery2752.md) |
-| 1.1.1.13.5.4 | yA — extract the terminal answer | 1.1.1.13.5 | 1 | astra-w22 | med | M | [ReaderUpperRecovery](ReaderUpperRecovery2752.md) |
-| 1.1.1.13.5.5 | so — produce StepsOff for every usable exterior and key pair | 1.1.1.13.5 | 1 | astra-w22 | med | M | [ReaderUpperRecovery](ReaderUpperRecovery2752.md) |
-| 1.1.1.13.5.6 | signal — under synchronized histories the digest event implies η | 1.1.1.13.5 | 1 | astra-w22 | med | M | [ReaderUpperRecovery](ReaderUpperRecovery2752.md) |
+| 1.1.1.13.5 | R9b — derive both release conclusions given the local joint supplier | 1.1.1.13 | 3 | astra-w22 | high | L | [ReleaseChoice](ReleaseChoice2752.md) |
+| 1.1.1.13.5.1 | P — specialize to point2752 with height 197 and token 75723 | 1.1.1.13.5 | 3 | astra-w22 | med | M | [ReleaseChoice](ReleaseChoice2752.md) and [Uniform2752FinalPPoint2752](../../src/Uniform2752FinalPPoint2752.lean) |
+| 1.1.1.13.5.2 | y — use zero with the empty list in descentK_reader | 1.1.1.13.5 | 3 | astra-w22 | med | M | [ReleaseChoice](ReleaseChoice2752.md) and [ReaderResidual2752](../../src/ReaderResidual2752.lean) |
+| 1.1.1.13.5.3 | xsA — project the list from a single chosen pair at each usable triple | 1.1.1.13.5 | 3 | astra-w22 | med | M | [ReleaseChoice](ReleaseChoice2752.md) |
+| 1.1.1.13.5.4 | yA — project the final digest from that same pair | 1.1.1.13.5 | 3 | astra-w22 | med | M | [ReleaseChoice](ReleaseChoice2752.md) |
+| 1.1.1.13.5.5 | so — take StepsOff from release_pair with fixed list and answer | 1.1.1.13.5 | 5 | astra-w22 | med | M | bramcohen/astra-w22-nonce `0254befc1` ReaderVerifierRelease2752.release_pair |
+| 1.1.1.13.5.6 | signal — take the event implication from the same release_pair | 1.1.1.13.5 | 5 | astra-w22 | med | M | bramcohen/astra-w22-nonce `0254befc1` ReaderVerifierRelease2752.release_pair |
+| 1.1.1.13.5.7 | Supply Machine and Installed together on the full destination off failures and alarm before assuming event | 1.1.1.13.5 | 1 | astra-w23 | high | L | [ReleaseChoice](ReleaseChoice2752.md) and 5.8 |
+| 1.1.1.13.5.8 | Choose the empty list and zero whenever the six supplier antecedents do not all hold | 1.1.1.13.5 | 3 | astra-w23 | low | S | [ReleaseChoice](ReleaseChoice2752.md) |
+| 1.1.1.13.5.9 | Use the actual pair and contradict Fail with the fifth antecedent on the successful branch | 1.1.1.13.5 | 3 | astra-w23 | low | S | [ReleaseChoice](ReleaseChoice2752.md) |
 | 1.1.1.13.6 | R9c — combine population launch, marker and linked estimates | 1.1.1.13 | 3 | astra-w22 | med | L | [ReaderR9Proof](ReaderR9Proof2752.md) |
 | 1.1.1.13.6.1 | hI_pop — use ReaderAllowance.inputs with discarded and the aggregate inequalities of 5.1.2 | 1.1.1.13.6 | 5 | astra-w22 | med | M | [RowCharges](RowCharges2752.md) and Uniform2752NonceReaderInputs at `0254befc1` |
 | 1.1.1.13.6.2 | hKb — apply ReaderAllowance.row at the chosen auxiliary count | 1.1.1.13.6 | 5 | astra-w22 | med | M | bramcohen/astra-w22-nonce `0254befc1` Uniform2752NonceAllowance and [RowCharges](RowCharges2752.md) |
@@ -430,10 +433,10 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 1.1.1.13.7.16 | a0 — A nonnegative | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
 | 1.1.1.13.7.17 | z0 — Z nonnegative | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
 | 1.1.1.13.7.18 | j0 — Jx nonnegative | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
-| 1.1.1.13.7.19 | eD — total D0 ≤ total H0 | 1.1.1.13.7 | 1 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) and 4.4.3 |
+| 1.1.1.13.7.19 | eD — total D0 ≤ total H0 under deep replacement and usability | 1.1.1.13.7 | 3 | astra-w21 | med | M | 4.4.3 and ReaderSuffixCharges2752 at bramcohen/astra-w21-measure `18c7ca6ad` |
 | 1.1.1.13.7.20 | eM — total M ≤ readerGamma times total Z | 1.1.1.13.7 | 1 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) and 4.4.4 |
-| 1.1.1.13.7.21 | eA — total A ≤ total Hu | 1.1.1.13.7 | 1 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) and 4.4.5 |
-| 1.1.1.13.7.22 | budget — floorQ Jx + H0 + readerGamma′ Z + Hu + floorQ star ≤ fee | 1.1.1.13.7 | 1 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) and 4.4.6 |
+| 1.1.1.13.7.21 | eA — total A ≤ total Hu under upper replacement and qualification | 1.1.1.13.7 | 3 | astra-w21 | med | M | 4.4.5 and ReaderSuffixCharges2752 at bramcohen/astra-w21-measure `18c7ca6ad` |
+| 1.1.1.13.7.22 | budget — bound the five summands by fee on the same priced panel given simultaneous selectors | 1.1.1.13.7 | 3 | astra-w21 | med | M | 4.4.6 and ReaderSuffixCharges2752 at bramcohen/astra-w21-measure `18c7ca6ad` |
 | 1.1.1.13.8 | path — combine the gate implications and finite population totals | 1.1.1.13 | 5 | astra-w23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) |
 | 1.1.1.13.8.1 | Identify the states and service in installedPath2752_place_pop | 1.1.1.13.8 | 6 | astra-w23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) gridBounds_of_place_pop |
 | 1.1.1.13.8.2 | Check the normalized path inequality is precisely GridBounds.path | 1.1.1.13.8 | 6 | astra-w23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) gridBounds_of_place_pop |
