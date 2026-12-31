@@ -589,3 +589,80 @@ imply equal words. The existence of the stored successful search
 for each used layer with the required comparison hypotheses, and
 the owner ancestry and selected cut comparisons, remain physical
 premises.
+
+## 9. Single-sided bank values for the issued producer
+
+Use NonceUpperMarks2752 at 7b31a5b38. Apply its strengthening
+of bankWinner to follow_banked in R9aPaymentScan2752 for §8.
+Replace ScanB by ScanKept in the scanner and in the payment
+premise. Carry BankFrom x.tree on the failed path using x.old
+as the intermediate state. In particular do not project
+f.topBank.move kept down to small in ringSplitForward, and keep
+record.top on lower failure. The two existing failure equations
+for the visit make no use of the discarded proof component.
+Use the same successful x with PaidKept.ofScan. In the initial
+case use the boot_front calculation of Returned.initialKept for
+the same scan state as arrivedBank. Construct the initial
+BankFrom by the keptBoot and first_mem proofs there. This avoids
+identifying the endpoints of two unrelated existential boot paths.
+
+The following refinement of the paired application identifies
+each value against the normalized array. Use X(b,d,k) of
+NonceUpperMarks2752 at the selected leaf, with b = ht0, ht1, ht2.
+It ranges over complete 129-bit nodes. Define lowerRecord X to
+be the record of X.extractLsb' 0 64, X.extractLsb' 64 64 and the
+64-bit encoding of its high bit. Then for d < LowerLeaf.chains b
+and k ≤ LowerLeaf.rounds b the target at the retained callback is
+
+    Reveal.lowerValue (r.revealAt b)
+      (LowerLeaf.markAddr b (LowerLeaf.slot b d k)) =
+        lowerRecord (X b d k).
+
+Use head.bufferAt b with its chosen equation to choose the
+difference-zero leaf. In the selected ViaMarks induction record
+the exact node at every round, as in NonceUpperMarks2752. The
+step at k saves the live node before its turn. The endpoint is
+the separate save at rounds, also when the selected digit is zero.
+This gives MarkRead at r.callback b. Transport it by head.carry
+at this b. As in KeptHead.fieldEq use mark_nat, with slot_lt
+at hd and hk, for every relative offset up to 16. MarkRead.move
+then gives the same assertion at r.revealAt b. Apply
+FoldRound.Represents.parts and rewrite the three fields of
+Reveal.lowerValue. This argument uses the full third limb,
+without inferring it from a truncated comparison of byte strings.
+
+* At b = ht0 the state r.revealAt b is s. Setting x17 to obtain
+  tipAt r changes no memory. The address is 0x800000 +
+  24*(54*d+k). Therefore the bank component of Matches follows
+  by taking k = 53 − decoded q.answer d, for any q.answer.
+  Matching that answer to the winning offer remains separate.
+* At b = ht1 the state is r.pr.zero.first, the address is
+  0x810000 + 24*(43*d+k) and the reveal layer is ht0.
+  At b = ht2 the state is r.pr.one.first, the address is
+  0x820000 + 24*(54*d+k) and the reveal layer is ht1.
+  Use k = m.cut l d for the reveal layer l. Subtraction from
+  width−1 ensures k ≤ rounds even before validity of the digit.
+  These are exactly the first two cases of placed.
+* At reveal layer ht2 use TopRun.marks with the retained PaidKept.
+  For d < 22 use width 42 at zero, 43 otherwise, and k = m.cut ht2 d.
+  The count at 0x1100 is the selected top leaf by TopRun.field's
+  position equation. Thus Top.offset there plus k equals
+  LeafMark.index at this leaf, column and round. In HT3Disclose.Stored
+  take both low equalities and apply zeroExtend 64 to the word32
+  equality at high, as in stored_iff. These are exactly the three
+  fields of placed, now against HT3Disclose.record at the ideal
+  leaf node. Use HT3Coeff.leaf_eq and the pre-endpoint list of
+  NonceFullPass2752 to identify this node with the common
+  reference node, including the short column.
+
+For the selected field of AlignedUpper use ReaderUpperAcross2752
+§9 with the stored successful path. Apply its final common-state
+digit observation when comparing two uses of a single stored path.
+The three choices of k consequently read the same normalized
+nodes in both trials. The single-sided equalities above prove
+the cells fields, including the owner bank after its answer is
+identified. The hypotheses are the actual routed reference path,
+the canonical array from the Scheduled and CoeffAt comparison and
+the selected physical buffer calculation, as in NonceBuilder2752
+and NonceUpperMarks2752. Only the selected entries are read into
+the catalog, regardless of the larger range used in this proof.
