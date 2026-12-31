@@ -151,7 +151,7 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.Ca
 
 
 namespace ReturnChoice.Source
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid PaidKept)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid PaidKept OrdinaryRows)
 open _root_.Alias29.U2752.SignerLog.CapIssue (Arrived)
 open _root_.Alias29.U2752.SignerLog.CapIssue.Writer (from_result)
 open _root_.Alias29.U2752.LogCap.BootProof (physicalBootGoal)
@@ -161,10 +161,10 @@ variable {V : Type} {D : Finset Query} {s : Source V} {w : Trial Empty}
 theorem paidAtTop (height : w.P.h = 197) (token : w.P.T = 75723)
     (top : evalWithAnswerFn w.h (Top.root Top.scanFull w.sk) = some s.pair)
     (out : evalWithAnswerFn w.h (programs .sign (w.sk,m)) = some z) :
-    ∃ l : Receipt, l.At s w m (issuedKey w m z) z ∧ Traced l ∧ PaidKept l.x := by
+    ∃ l : Receipt, l.At s w m (issuedKey w m z) z ∧ Traced l ∧ PaidKept l.x ∧ OrdinaryRows l.x l.a := by
   obtain ⟨j,hj,salt,_,_,x,v,i,sk,h,em,roots,idx,pos,here,paid,offer,details⟩ :=
     BankHistory.issuedTracedWinner w height token top out
-  obtain ⟨d,g,u,z₀,a,b,right,y,r,head,front,launch,held,trace⟩ := details
+  obtain ⟨d,g,u,z₀,a,b,right,y,r,head,front,launch,held,trace,rows⟩ := details
   obtain ⟨T,_,_,_,run,halt,buf,_,_⟩ := from_result physicalBootGoal out
   have path : Arrived x.entry x.h T := by
     unfold Paid.entry
@@ -172,7 +172,7 @@ theorem paidAtTop (height : w.P.h = 197) (token : w.P.T = 75723)
     exact run
   have bytes := head.buffer front launch held x.rootWords path halt (here.trans offer.arrived)
   let l : Receipt := ⟨x,d,g,u,z₀,a,b,v,i,right,y,r,here,offer,head,front,launch,held⟩
-  refine ⟨l,⟨sk,h,em,roots,pos,?_,?_,bytes.trans (congrArg some buf)⟩,trace,paid⟩
+  refine ⟨l,⟨sk,h,em,roots,pos,?_,?_,bytes.trans (congrArg some buf)⟩,trace,paid,rows⟩
   · change x.r = Signer.IssueWire.wire.salt z
     rw [Paid.r,Paid.entry,sk,h,em,idx,salt]
   · change x.a.toFin = (w.h (msg (Signer.IssueWire.wire.salt z) m)).toFin
@@ -186,7 +186,7 @@ theorem tracedAtTop (height : w.P.h = 197) (token : w.P.T = 75723)
   exact ⟨l,atQ,trace⟩
 
 theorem Reached.producePaid (a : s.Reached D w m z) :
-    ∃ l : Receipt, l.At s w m (issuedKey w m z) z ∧ Traced l ∧ PaidKept l.x :=
+    ∃ l : Receipt, l.At s w m (issuedKey w m z) z ∧ Traced l ∧ PaidKept l.x ∧ OrdinaryRows l.x l.a :=
   paidAtTop (s := s) (w := w) (m := m) (z := z)
     (by rw [a.fit.1] <;> rfl) (by rw [a.fit.1] <;> rfl) a.fit.2.2.2.1 a.out
 

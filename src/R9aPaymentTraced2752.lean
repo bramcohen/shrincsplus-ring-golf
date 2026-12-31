@@ -227,7 +227,7 @@ def TracedOffer (x : Paid) (v t : MachineState) : Prop :=
   ReturnedOffer x v t ∧
   ∃ (d w u z a b right : MachineState) (y : ℕ) (r : Retained x d w z v t),
     KeptHead r ∧ Front x d w y u z a b ∧ Launch x d w ∧ Held a b v right ∧
-    SearchTrace x d w r.pr
+    SearchTrace x d w r.pr ∧ OrdinaryRows x a
 
 theorem tracedRingSplit (launch : Launch x d w) (cut : TracedCut x d w u) :
     (∃ r t, FailedAt x r t ∧ BankFrom x.old t) ∨ ∃ v t, TracedOffer x v t := by
@@ -240,7 +240,7 @@ theorem tracedRingSplit (launch : Launch x d w) (cut : TracedCut x d w u) :
       ⟨d,w,u,s,a,b,launch,cut.1,f,n,m,pre,post,d,w,_,u,s,a,b,launch,f,ready,sel⟩
     obtain ⟨right,h,c,keep,roots,reads,chosen⟩ := sel
     obtain ⟨r,head,trace⟩ := f.tracedHead launch cut keep roots reads chosen.done chosen.hit
-    exact .inr ⟨q,t,out,d,w,u,s,a,b,right,_,r,head,f,launch,keep,trace⟩
+    exact .inr ⟨q,t,out,d,w,u,s,a,b,right,_,r,head,f,launch,keep,trace,rows⟩
   · subst k
     obtain ⟨r,ownerRow,pc,zero⟩ := zeroCaller c
     have frame := (LogCap.ring_frame x.scan f.ring f.table).move (frameAtReturn fr cf) sp

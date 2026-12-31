@@ -1,3 +1,5 @@
+import Uniform2752NonceLowSaved
+import ReaderInstalledZeros2752
 import Uniform2752NoncePhysicalPair
 import Uniform2752NonceTopFields
 import Uniform2752NonceTopPass
@@ -12,7 +14,7 @@ open Uniform2752.Reader.PM
 open _root_.Alias29.U2752
 open _root_.Alias29.U2752.Signer.Scan
 open _root_.Alias29.U2752.Signer.Scan.Attached (threeWords)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (PaidKept)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (PaidKept OrdinaryRows)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (input result)
 open _root_.Alias29.U2752.LogHeap.Logical (Inputs Heap)
 open _root_.Alias29.U2752.LogHeap.Logical.Traverse (Won)
@@ -38,10 +40,30 @@ open _root_.Alias29.U2752.Top.Mem.SignerHeap (topFields inputLeaves)
 open Reveal.Opening (quarter)
 open Receipt (menuWords)
 
-def paidReceipt : ReceiptRule := fun _ _ _ l => PaidKept l.x
+def paidReceipt : ReceiptRule := fun _ _ _ l => PaidKept l.x ∧ OrdinaryRows l.x l.a
+
+theorem Receipt.At.allLabels (al : l.At s w m q z) (fit : s.Fits D w) (hb : Bank.book ⊆ D) :
+    U (sampled l.x.sk l.x.h) l.x.h = U s.seed s.hash := by
+  obtain ⟨_,_,_,_,_,_,_,_,att,_,keep⟩ := fit
+  have cover (c : DCell) : deepQuery c ∈ D := hb (Bank.included rfl)
+  rw [al.sk,al.hash]
+  refine (seed_congr _ s.seed w.h ?_).trans (labels_eq s.seed s.hash w.h ?_).symm
+  · exact fun l seed => readSeed att keep cover l seed
+  · exact fun l ok ns => (readDeep att keep cover l ok ns).symm
+
+theorem Receipt.At.lowWords (al : l.At s w m q z) (ar : r.At s v n q y)
+    (left : s.Fits D w) (right : s.Fits D v) (hb : Bank.book ⊆ D)
+    (rl : OrdinaryRows l.x l.a) (rr : OrdinaryRows r.x r.a) (same : l.Shared r)
+    (i : ℕ) (range : i = 1 ∨ 4 ≤ i ∧ i < 48) : threeWords l.v r.v (addr i) := by
+  have a := Count.lowSaved l.r rl l.held.left i range
+  have b := Count.lowSaved r.r rr r.held.left i range
+  rw [al.allLabels left hb,same.place,same.accepted] at a
+  rw [ar.allLabels right hb] at b
+  have eq := a.trans b.symm
+  exact ⟨congrArg Verifier.Unary.Node.lo eq,congrArg Verifier.Unary.Node.mid eq,
+    congrArg Verifier.Unary.Node.high eq⟩
 
 structure Receipt.PaidCells (l r : Receipt) : Prop where
-  saved : ∀ j, j = 1 ∨ 4 ≤ j ∧ j < 48 → threeWords l.v r.v (addr j)
   left : menuWords l.tipAt r.tipAt l.leftPtr r.leftPtr
   right : menuWords l.tipAt r.tipAt l.rightPtr r.rightPtr
   ring : l.tipAt.getWord32 (quarter l.tipAt + 48) = r.tipAt.getWord32 (quarter r.tipAt + 48)
@@ -60,6 +82,8 @@ theorem paidComparisons (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
     (pack : s.menu.chainPacket = (UpperWalk.undo s.raw s.hash D).packet hb)
     (cells : s.ReachedPaidCells D) : s.ReachedComparisonsBy D paidReceipt := by
   intro w v m n z y left right q e f l r al ar tl tr pl pr same
+  obtain ⟨pl,rl⟩ := pl
+  obtain ⟨pr,rr⟩ := pr
   have c := cells w v m n z y left right q e f l r al ar
     (Receipt.callsOf tl) (Receipt.callsOf tr) pl pr same same.row
   obtain ⟨sel,bank⟩ := al.allSelected ar left right hb pack pl pr (al.selectedMarks ar left right hb pack same)
@@ -94,7 +118,7 @@ theorem paidComparisons (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
     | ht1 => exact mid.1
     | ht0 => exact low.1
   have a : l.RemainingCells r :=
-    ⟨c.saved,c.left,c.right,bank,c.ring,top,topPath,c.ownerPath,matched,sel⟩
+    ⟨al.lowWords ar left.fit right.fit hb rl rr same,c.left,c.right,bank,c.ring,top,topPath,c.ownerPath,matched,sel⟩
   obtain ⟨answer,upper⟩ := same.callbacks dl dr matched.pairs sel
   exact same.compareRemaining a answer upper
 
@@ -105,6 +129,8 @@ theorem Reached.paidCatalog (a : s.Reached D w m z)
     s.CatalogProof D w m z (s.reachedTableBy D paidReceipt) :=
   a.catalogBy (rule := paidReceipt) a.producePaid (paidComparisons hb fixed pack cells)
 
+#print axioms Receipt.At.allLabels
+#print axioms Receipt.At.lowWords
 #print axioms paidComparisons
 #print axioms Reached.paidCatalog
 end ReturnChoice.Source
