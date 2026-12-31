@@ -625,7 +625,7 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 3.4 | finalDate via RouteDigits.final_of_paired for 408 unrestricted date cells | 225.802865029 | 2001345 | 3238 | 3.59 | +0 μG / −62 s / −1024 B · 2 GiB fallback vs aligned fours |
 | 3.4.4 | Supply checks with one common cut per row for all eight pairedTicks caps | @3.4 | @3.4 | @3.4 | @3.4 | +0.708087 μG / −48 s / −0 B · raise four projected cuts by two |
 | 3.5 | Assemble the four estimates with heavy_of_retained | 99.615894040 | ? | ? | ? | — |
-| 4 | Realize the source law, common exterior, free completions, live fees and physical lookup on one installed population | 0 | 502048 | 4595.54 | 10 | 0 μG / −165.31 s / −300 B · group short files |
+| 4 | Realize the source law, common exterior, free completions, live fees and physical lookup on one installed population | 0 | 502048 | 4595.54 | 10 | 0 μG / −429.80 s / −80722 B · common AtPair receipt |
 | 5 | Instantiate the nonce, service and verifier inputs of installedPath2752_place_pop for the switched programs | 0 | 791701 | 7108.21 | 10 | — |
 | 5.10.2.3 | Reproduce group 3.3 at 791701 bytes for 215 files and compare to 512 KiB | 0 | @5 | @5 | @5 | +0 μG / −63 s / −66685 B · share repeated setup |
 | 6 | Supply retain, joint and late to images2752_low_bill_of_bands | 10375 | 40529261 | 75687 | 7.2 | — |
