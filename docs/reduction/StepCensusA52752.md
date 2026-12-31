@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 514. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (128), 5 (372), 6 (7). Risk low (215), med (249), high (50).
+Total 518. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (132), 5 (372), 6 (7). Risk low (215), med (251), high (52).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -564,6 +564,10 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.10.1.7 | Deduplicate 146 cited modules and four roots against the unchanged security graph in the projected overlay | 7.10.1 | 4 | w2 | med | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −165649 B · additional signer spacing outside S, medium risk 7eb87f6e8 |
 | 7.10.1.8 | Attribute 2276448 of the extra 3692818 evidence bytes to the six direct low table citations | 7.10.1 | 4 | w2 | low | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.1.9 | Identify 64 potential shared menu and reader paths for group 3.1 before merging ledgers | 7.10.1 | 4 | w2 | med | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7 | @G7 | @G7 | — |
+| 7.10.1.10 | Distinguish the two conditional security roots from the installed completeness supplier | 7.10.1 | 4 | w2 | med | S | bramcohen/w2-a5-census 090ff7f46 SignerBypass2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / 0 B · retain completeness for reader and certificate 090ff7f46 |
+| 7.10.1.11 | Trace both upper consumers to recordBoundEvery and count the shared 6417812 bytes once | 7.10.1 | 4 | w2 | med | S | bramcohen/w2-a5-census 090ff7f46 SignerBypass2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / 0 B · upper proof already shared 090ff7f46 |
+| 7.10.1.12 | Replace 58 signer modules with their surviving imports in 33 clients on the four-root projection | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 090ff7f46 SignerBypass2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −242769 B · four roots only, 227372 B if all cited, reprice headers and bundles 090ff7f46 |
+| 7.10.1.13 | Group the additional four-root suppliers into 117 groups before import bypasses | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 090ff7f46 SignerBypass2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −70406 B · 117 added groups before bypass, reprice after cuts 090ff7f46 |
 | 7.10.2 | Check the complete build within 10 hours | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.1 | Check elapsed time through successful completion on the integrated commit using the signer time estimate | 7.10.2 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final run searched, none) | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.2 | Compare observed incomplete run duration with 36000 seconds | 7.10.2 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7 | @G7 | @G7 | — |
