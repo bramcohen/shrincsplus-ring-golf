@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 540. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (150), 5 (376), 6 (7). Risk low (214), med (257), high (69).
+Total 543. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (150), 5 (379), 6 (7). Risk low (214), med (260), high (69).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -206,6 +206,9 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.5.6.3 | Enlarge any input D by TargetStages.tableBound at N = 2^64 | 7.5.6 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogInstalledRows2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.6.4 | Obtain rateDomain_covers on the enlarged table | 7.5.6 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogInstalledRows2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.6.5 | Obtain rateDomain_one for every one-block query on the same table | 7.5.6 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogInstalledRows2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.7 | Derive internal frame residue from both row bounds for the S11 owner supplier | 7.5 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 622738b4a SignLogA5InnerHeaders2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +48 B · internal header and both applications 622738b4a |
+| 7.5.7.1 | Supply the lower bound from child index two or three | 7.5.7 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 622738b4a SignLogA5ChildPair2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.7.2 | Supply the lower bound from deep index at least four | 7.5.7 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 622738b4a SignLogA5DescriptorMoves2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.6 | successful_sign_calls_of_boot proves at least 3217187 calls on each successful sign | 7 | 5 | w2 | med | L | bramcohen/astra-w17-owner-rows 7861ba0a8 SignCallFloor2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.6.1 | Supply boot by physicalBootGoal from bootOfBatch | 7.6 | 5 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | — | @G7.3 | @G7.3 | @G7.3 | spend · 0 μG / −0 s / −27879 B · project weaker HT3 walk proofs from event witnesses, high risk 27433c21f |
 | 7.6.1.1 | installedBatchInsertion specializes batchOccupied to every in-range batch index | 7.6.1 | 5 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
