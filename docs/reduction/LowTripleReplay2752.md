@@ -74,3 +74,20 @@ regenerate the two sources. The minimum endpoint is 135 and the maximum
 is 10,988. The shared executable function traverses lines and counts.
 The old list of lines and the evaluator read the same input. Only the
 row list is quoted. The certificate checks remain on its quoted result.
+
+## Full LR replay
+
+Omit part suffixes to check all twelve parts. The SHA256 of stdout is
+`68d2eaa66c1893cbcb6926642f8f948db9036ba4055a910fdf87e52a769589f4`.
+The output records each generated source hash. The generator checks every
+row against the original before writing any replacement for that part.
+
+| ID | Stage | Owner | Evidence | μG | Raw source bytes | Seconds |
+|---|---|---|---|---|---:|---|
+| W23.LR | 2 | astra-w17 implementation | 12 parts, 23 linear certificates, digest above | 0 projected | 2270674 → 83934 | unmeasured |
+
+The new byte count includes the 886-byte shared Lean module and all
+125 axiom reports. The lakefile adds one module. Comparing the sources
+shows identical certificate declarations and proofs, including all 81
+`by decide +kernel` bodies. All three root modules are untouched.
+Packaged cost and successful Lean validation require separate evidence.
