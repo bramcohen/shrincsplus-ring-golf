@@ -161,6 +161,7 @@ theorem walkTrees (code : HT3.Matched.Blocks im b) (rc : TopCall.Code im b)
   · rintro _ _ _ ⟨_,_,_,_,_,_,done,_,_⟩ _
     exact done
 
+#print axioms treeSelected
 #print axioms State.offerTrees
 #print axioms TreeOffer.finish
 #print axioms rootExitTrees

@@ -142,6 +142,7 @@ theorem first_trees (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T : 
   root_trees c rc T (x := ⟨St.init rootShapes.1,St.init rootShapes.2,0,[]⟩)
     ⟨init_indexed _,init_indexed _,fun _ h => absurd h List.not_mem_nil⟩ a
 
+#print axioms init_indexed
 #print axioms root_trees
 #print axioms first_trees
 end Alias29.U2752.Top.Mem.SignerHeap

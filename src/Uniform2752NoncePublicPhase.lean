@@ -142,6 +142,10 @@ theorem trailPublic {l : Layer} {I : Inputs} {p : Place} {h : Hash} {s : Machine
     exact (List.mem_append.mp mem).elim
       (phasePublic p l I h c s tree real.1.1 q) (ih next smaller q)
 
+#print axioms publicDrop
+#print axioms treeDirect
+#print axioms publicTip
+#print axioms publicExtra
 #print axioms publicOf
 #print axioms phasePublic
 #print axioms trailPublic

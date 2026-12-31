@@ -164,6 +164,12 @@ theorem hit_unique (a : HitAt h l s t i) (b : HitAt h l s v j) : i = j ∧ t = v
     exact ⟨rfl,a.observed.symm.trans b.observed⟩
   · exact (b.noLater a gt).elim
 
+#print axioms hitLoaded
+#print axioms hitTaken
+#print axioms shortHits
+#print axioms hitAdvance
+#print axioms hitRemain
+#print axioms awayResult
 #print axioms HitAt
 #print axioms hit_departed
 #print axioms HitAt.observed

@@ -116,6 +116,7 @@ theorem atPickH {s : MachineState} {H : Heap} {j i f : ℕ}
       exact ⟨rfl,lo,by omega,a.lo,a.hi,ih (by omega) (by omega) room' ok.1,
         ih (by omega) (by omega) (by rw [Nat.add_mul]; omega) ok.2⟩
 
+#print axioms child_ptr
 #print axioms tree_mem
 #print axioms atPair.move
 #print axioms atPick
