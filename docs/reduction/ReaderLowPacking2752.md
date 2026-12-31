@@ -1,9 +1,9 @@
 # Price of PairedLow splits on the 41-root inventory
 
-W21.208, 2026-12-31 through 20:19 UTC. Keep the four previous splits and add
-thirteen for the measured 11 GiB cut. Leave the remaining 155 unchanged
-pending evidence. This is a selection for testing, without a packed RSS
-guarantee.
+W21.208, 2026-12-31 through 20:19 UTC. The adopted selection at d80a687bb5
+uses the 20:15 snapshot. It keeps the four previous splits, adds twelve
+and leaves 156 unchanged. The 20:19 snapshot shows the incremental cost
+of one further failure. Neither selection has a packed RSS guarantee.
 
 | source variant | inputs | minified B | packed helpers B | entries | headroom to 1000 | deployed subtotal B | delta vs four B | targets back in one helper |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -15,13 +15,14 @@ guarantee.
 
 The first 16 were measured by 20:15. A further int3m failure (return
 code -6) on WidthRun15B6 adds 10613 B and zero entries after repacking.
-Use the 17-target row for the updated selection.
+The 17-target row is an unadopted alternative. Test WidthRun15B7Closed2752
+directly to avoid the unsplit WidthRun15B6 dependency of the run aggregate.
 
 The full increment over four falls from 2664146 raw bytes to 2663574
 after minification. Packing adds 2072064 payload bytes, 6763 header bytes,
 72800 fence bytes, 3080 option bytes and 9 root import bytes relative to
 four. Relative to d567274d44 the full increment is 2196858 B and the
-measured alternative is now 188136 B. Charge one alternative once in place
+measured alternative is 177523 B for 16 or 188136 B for 17. Charge one alternative once in place
 of the raw W21.205 and W21.206 estimates. The unreduced inventory itself
 exceeds 33554432 B. These deltas precede forecast substitutions and any
 declaration deletion requiring new ileans.
