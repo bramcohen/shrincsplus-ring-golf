@@ -88,9 +88,11 @@ elsewhere and do not imply linked savings. All ceilings still apply.
 | 5 ranks and observations | 191,886 | pooled | e4b11afe7 to 5748845e0 |
 | 5 traced comparison | 291,829 | pooled | 5748845e0 to f5eb03ca3 |
 | 9 shared gate | 3,379 | 8,621 | 48f281f1c |
+| 9.2 | 7,004 | 4,996 | 25aac4164 to 1af747d8e |
 | 9.3 | 5,447 | 553 | f5eb03ca3 to 599254744 |
 | 9.4 | 6,615 | 16,385 | 599254744 to c8962d076 |
-| Partial total | 614,645 | −62,645 | Already over all ceilings combined before section 2 |
+| 9.5 | 10,364 | 1,636 | c8962d076 to 25aac4164 |
+| Partial total | 632,013 | −80,013 | Already over all ceilings combined before section 2 |
 
 The first line includes the 35 byte reduction in ReaderMeasureDescent
 against 09fb8e3a4 for reusing the existing carry. The owner and
@@ -117,11 +119,21 @@ imports. No unmeasured row is certified to fit.
 
 ## Issued comparison progress
 
-The partial section 9 total is 15,441, leaving 49,559 before
-any cost for 9.2, 9.5 and remaining proofs. Zero in the script
-means unmeasured. The branch sources below are pending validation.
+The partial section 9 total is 32,809, leaving 32,191 for the
+remaining proofs. The branch sources below are pending validation.
 Keep the original stage counts as a frozen coverage snapshot.
 
+* For 9.2 [SharedBuilder](SharedBuilder2752.md) and [CommonGate](CommonGate2752.md)
+  at def48c692 transport shared outputs and compare prescribed table words.
+  [RowGate](RowGate2752.md) and [VisibleAnswer](VisibleAnswer2752.md)
+  at 1af747d8e give the reference row identities, dispatch congruence and
+  the upper answer criterion. The two reached builder inputs must still
+  be compared at valid coordinates.
+* For 9.5 [ProbeMass](ProbeMass2752.md), [ProbeFlow](ProbeFlow2752.md)
+  and [ProbeClasses](ProbeClasses2752.md) at 99dc02949b give the averaging
+  result conditional on transport. [ProbeSeed](ProbeSeed2752.md) at
+  25aac4164 supplies transport from a shared seed per pair. This leaves
+  the concrete projection laws and exception estimates to discharge.
 * For 9.3.2 the common row is already available in Receipt.Shared.row.
   [IssuedRoots](IssuedRoots2752.md) at 2021458f8 exposes both calls,
   the common row and guard for the issued alternative to 9.3.1.
