@@ -111,6 +111,14 @@ lc = {m for m in rows if m.startswith('Uniform2754Load')}
 lc |= {'Uniform2754'+s for s in ('Certified ReplayVerified15 ReplayVerified16 ReplayVerified19 ReplayVerified20 ReplayVerified21 FinalJoined21 FinalDirect21 FinalSlips21 FinalCalibrated21 FinalDispatch21 FinalReviewed21 FinalForest ReplayForecast TightLedger ReplayLedger FinalPooled FinalExact').split()}
 assert len(lc)==124
 omit=set() if '--keep' in sys.argv else (skip-must)|lc
+trim=next((a.split('=',1)[1] for a in sys.argv if a.startswith('--trim-product=')),None)
+if trim:
+    assert '--pc' in sys.argv
+    pattern=re.compile(r'(?:Uniform2752FinalPProductCell|ProductScalar)(?:6_16|7_16|8_16|9_32|10_32|11_32|26_32)(?![0-9])')
+    removed={m for m in graph if pattern.match(m)}
+    assert len(removed)==101 and removed<=fixed.keys() and not removed&omit
+    print('rewire',sorted(m for m in graph.keys()-removed if graph[m]&removed))
+    omit=omit|removed
 @cache
 def front(m):
     if m not in omit:return {m}
@@ -162,6 +170,10 @@ if refresh:
         m,c,u,s,r=row.split()
         assert m in g
         rss[m]=max(rss[m],int(r))
+if trim:
+    for line in lines(trim,'c8b860633c9b304e58c6a38ea37edcb52a29f21e7620539a8ab81c0149757fda'):
+        m,*values=line.split()
+        rss[m]=max(rss[m],max(map(int,values)))
 print('measured',sum(rss[m]>0 for m in g),sum(rss[m]>7*G for m in g),sum(max(0,rss[m]-7*G) for m in g)/G)
 print('top',sorted([(round(rss[m]/G,3),m) for m in g],reverse=True)[:9])
 print('raw',len(graph),sum(sizes[m] for m in graph),len(g.keys()-core))
@@ -254,6 +266,9 @@ if packed:
             yield m, ((acc+w)*target)//denom-(acc*target)//denom
             acc+=w
     if '--pc' in sys.argv:
+        if trim:
+            steps=[m for m in steps if m in g]
+            print('trim steps',len(steps),sum(projected[m] for m in steps))
         projected.update(distribute(steps,[projected[m] for m in steps],1553680))
     for m in sorted(fixed.keys()&g.keys()):
         family=sorted(v for v in chunks if v.startswith(m+'Chunk'))+[m]

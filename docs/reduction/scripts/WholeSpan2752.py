@@ -47,7 +47,7 @@ def trial(cap,gap,export=False):
     if not export:return
     weight=[sum(ctx['weight'][m] for m in a) for a in packs]
     times=ctx['dispatch'](parents,peaks,weight,20*G)
-    if gap==0:
+    if gap==0 and not ctx.get('trim'):
         for extra in (1,2,4,8,16,32):
             ctx['dispatch'](parents,[v+extra*M for v in peaks],weight,20*G)
         return
@@ -60,9 +60,10 @@ def trial(cap,gap,export=False):
     print('digest',hashlib.sha256(data).hexdigest())
     Path(sys.argv[-2]+f'.{len(packs)}.tsv').write_bytes(data)
 
-trial(72,0,True)
-for cap,gap in [(64,13),(72,16),(64,25)]:
-    trial(cap,gap,True)
+if not ctx.get('trim'):
+    trial(72,0,True)
+    for cap,gap in [(64,13),(72,16),(64,25)]:
+        trial(cap,gap,True)
 if '--sweep' in sys.argv:
     for cap in (56,64,72):
         for gap in range(8,29):

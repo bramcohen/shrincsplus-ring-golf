@@ -4,6 +4,8 @@
 |---|---|---|---|---:|---:|---:|
 | WPL | 2 high | astra-w20 | WholeLimit2752.py | 0 | 0 | 0 credit |
 
+For the 12075-member WPS inventory only. See [WholePrune2752](WholePrune2752.md) for the smaller dispatch.
+
 Under the corrected additive rule even the flat C56 case
 needs 701 to 709 launches and leaves at most 75.684796 worker
 seconds for replay and other idle time. At 39971960 B extra
