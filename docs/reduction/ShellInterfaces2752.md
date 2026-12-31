@@ -66,3 +66,36 @@ verifying the full import closure.
 Run `python3 -I -B docs/reduction/scripts/ShellInterfaces2752.py`
 against this census. Seven lines, SHA256
 `7214c2f00ed97ff55eb7cbd262fb11969fcf51bc1f1d77effd5e0c2d844834e5`.
+
+## Partial raw measurements
+
+Pass `--direct` with the referenced Git objects available to reproduce
+these extra lines. Each entry is incremental Lean source on its
+indicated base. These figures exclude the earlier producer stacks,
+manifests and notes. They assume existing dependencies remain allocated
+elsewhere and do not imply linked savings. All ceilings still apply.
+
+| Section | Raw B | Room B | Source |
+|---|---:|---:|---|
+| 1 | 20,937 | 75,063 | [Visited reader](VisitedUniform2752.md) 2033e2717 and [pool score](PoolScore2752.md) a35feb8ff |
+| 4 | 4,108 | 217,892 | [Split payment](FractionalSource2752.md) a35feb8ff |
+| 5 and 5.1 | 14,354 | 16,646 | 5ea4461d9 through 09fb8e3a4 |
+| 5.2–3 | 18,638 | 2,362 | through 10bf0118d |
+| 5.4–6 | 8,197 | 5,803 | through 711dfa15e |
+| 5.7 | 40,521 | 479 | through e4b11afe7 |
+| 5.8 | 4,628 | 21,372 | 3d72564d9 |
+| 5.9 | 4,106 | 7,894 | ef8f0414e |
+| 9 | 3,379 | 61,621 | 48f281f1c |
+| Partial total | 118,868 | 433,132 | Includes the entire 24,000 reserve for section 2 in room |
+
+The first line includes the 35 byte reduction in ReaderMeasureDescent
+against 09fb8e3a4 for reusing the existing carry. The owner and
+measure stacks themselves must be retained separately. Section 5.7
+includes both catalog helpers exactly once and excludes an unrelated
+30 byte cleanup. The six section 5 entries total 90,444 of 145,000.
+Only 479 bytes remain in 5.7 before production of actual traces,
+comparison, dispatch evidence and prior availability. Treat that
+subtarget as at risk. If charging shared work in sections 2 or 9,
+identify the shared producer and count the local application here.
+No unmeasured row is certified to fit. The generic proofs of
+transfer and split payment still require physical witnesses.
