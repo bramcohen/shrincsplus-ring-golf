@@ -98,3 +98,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.72 | Use external signer aliases on WPT670 after withholding 10.10.25 | 2 | astra-w21 | high | 4221c2007 ReaderBundleAlias2752.md | 0 | −30000 | 0 |
 | W21.73 | Test W21.55, 62–66 and 71 against WholeSpeed serial budgets without additional credit | 2 | astra-w21 | high | 413845117 ReaderPilotWindow2752.md | 0 | 0 | 0 |
 | W21.74 | Replace Product shape 3 by R768 after W21.55 and W21.66 | 3 | astra-w21 | high | 866153e49 ReaderUnusedShape2752.md | 0 | +2000 | −190 |
+| W21.75 | Clip five remaining FullLow triangles after W21.65–66, 71 and 74 | 3 | astra-w21 | high | 4da06e37a ReaderClip2752.md | 0 | +5000 | −10 |
