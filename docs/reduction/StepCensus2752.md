@@ -1,14 +1,14 @@
 # Proof steps for security at 2,752 bytes
 
-**4935 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**4940 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone A reached. Working toward milestone B.** 92 steps at stages 0–1 still block it.
+**Milestone A reached. Working toward milestone B.** 81 steps at stages 0–1 still block it.
 
 A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means all paper arguments have been audited.
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 92 | 843 | 1,918 |
+| Blocking steps | 0 | 81 | 832 | 1,920 |
 
 ## Resource totals
 
@@ -26,16 +26,16 @@ are planning targets. Sum sibling allocations only. Each worker has
 | Stage | Evidence | Steps |
 |---|---|---:|
 | 0 | Unresolved stub | 0 |
-| 1 | Approach known | 92 |
+| 1 | Approach known | 81 |
 | 2 | Estimate or numbers checked | 751 |
-| 3 | Paper written | 1075 |
-| 4 | Paper audited | 760 |
-| 5 | Lean written | 1497 |
+| 3 | Paper written | 1088 |
+| 4 | Paper audited | 762 |
+| 5 | Lean written | 1498 |
 | 6 | Lean validated on main | 760 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 2841 |
+| low | 2846 |
 | med | 1644 |
 | high | 450 |
 
@@ -46,7 +46,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | Section | Steps | Stubs | Written (5) | Validated (6) | High risk | Terminal at 1–5 |
 |---|---:|---:|---:|---:|---:|---:|
 | 0. Scope | 1 | 0 | 0 | 0 | 1 | 0 |
-| 1. Security and its inputs | 794 | 0 | 160 | 452 | 101 | 285 |
+| 1. Security and its inputs | 794 | 0 | 161 | 452 | 101 | 285 |
 | 2. Physical cache and menu | 331 | 0 | 192 | 0 | 7 | 223 |
 | 3. Heavy bill | 517 | 0 | 196 | 25 | 24 | 375 |
 | 4. Measure and lookup | 513 | 0 | 140 | 0 | 149 | 279 |
@@ -54,7 +54,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 6. Retained, interior and late bills | 719 | 0 | 81 | 273 | 43 | 349 |
 | 7. Image and signer | 491 | 0 | 356 | 7 | 43 | 375 |
 | 8. Payment and ring read | 154 | 0 | 99 | 0 | 7 | 125 |
-| 9. Comparisons between trials | 105 | 0 | 14 | 0 | 53 | 80 |
+| 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
 | 10. Source size | 230 | 0 | 7 | 0 | 0 | 201 |
 | 11. Checking time | 225 | 0 | 3 | 0 | 2 | 199 |
 | 12. Peak memory | 215 | 0 | 3 | 0 | 0 | 193 |
@@ -428,15 +428,15 @@ for review and does not authorize spending margin.
 | 1.1.1.13.4.8.1 | Convert grid agreement and Diff to the restricted trial at the simulated Run | 1.1.1.13.4.8 | 4 | astra-w23 | low | S | [TrialScope](TrialScope2752.md) · reviewed by astra-w22 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.4.8.2 | Apply activeWriter given InstalledAt and OutputRows at the active sign | 1.1.1.13.4.8 | 3 | astra-w23 | low | S | [ActiveWriter](ActiveWriter2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.4.8.3 | Derive PriorEvidence at the matched member given the two agreements and matched construction | 1.1.1.13.4.8 | 4 | astra-w23 | high | L | [MatchedPrior](MatchedPrior2752.md) · reviewed by astra-w22 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.4.8.3.1 | Supply Salts at the matched source via ShotTransfer on both compatible histories | 1.1.1.13.4.8.3 | 1 | astra-w23 | high | L | 5.6.1.4.5 and 5.7.1 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.4.8.3.2 | Supply BytesAgree at the matched source via HeadAgreement on both receipts | 1.1.1.13.4.8.3 | 1 | astra-w23 | high | L | 5.6.1.4.6 and 5.7.4 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.4.8.3.1 | Obtain Salts via returnsOfShots on compatible histories given shot transport | 1.1.1.13.4.8.3 | 4 | astra-w23 | high | L | 5.6.1.4.5 and 4.4.4.2.2.4.5 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.4.8.3.2 | Obtain BytesAgree from the traced head agreement at both returned receipts | 1.1.1.13.4.8.3 | 4 | astra-w23 | high | L | 5.6.1.4.6 and 5.7.4 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.4.8.3.3 | Apply the transported runMatch and coefficient and scan equalities to the installed trial | 1.1.1.13.4.8.3 | 4 | astra-w23 | low | S | [MatchedPrior](MatchedPrior2752.md) and [TransportedMember](TransportedMember2752.md) · reviewed by astra-w22 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.4.8.4 | At an agreed step identify successor agreement with absence of trial Diff | 1.1.1.13.4.8 | 4 | astra-w23 | low | S | [SelectedWriter](SelectedWriter2752.md) · reviewed by astra-w22 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.4.8.5 | Apply scope_writer and successor agreement at the same index and full oracle | 1.1.1.13.4.8 | 4 | astra-w23 | low | S | [SelectedWriter](SelectedWriter2752.md) · reviewed by astra-w22 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.4.8.6 | Derive advance for the installed trial from PriorEvidence and coverage | 1.1.1.13.4.8 | 5 | astra-w23 | low | S | ReaderInstalledRunGrid2752 at `0254befc1` and 8.5 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.4.9 | fits — apply Trial.fits to the transported exclusions | 1.1.1.13.4 | 4 | w12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 · reviewed by astra-w22 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.4.10 | hIL — use scope_launch and Trial.hIL on the original finite trial | 1.1.1.13.4 | 4 | w12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 · reviewed by astra-w22 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.4.10.1 | Produce the matching OnDraw on every usable row and column of the common population | 1.1.1.13.4.10 | 1 | astra-w23 | high | L | [TrialScope](TrialScope2752.md) and 5.3.2.5 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.4.10.1 | Instantiate OnDraw at each usable copy of the compiled population | 1.1.1.13.4.10 | 5 | astra-w23 | high | L | 5.3.2.5 and ReaderInstalledCompiled2752 at `16bdc0301` | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.5 | R9b — derive both release conclusions given the local joint supplier | 1.1.1.13 | 4 | astra-w22 | high | L | [ReleaseChoice](ReleaseChoice2752.md) · reviewed by astra-w22 in NonceAssemblyAudit2752 at `0008d6dd7` | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.5.1 | P — specialize to point2752 with height 197 and token 75723 | 1.1.1.13.5 | 4 | astra-w22 | med | M | [ReleaseChoice](ReleaseChoice2752.md) and [Uniform2752FinalPPoint2752](../../src/Uniform2752FinalPPoint2752.lean) · reviewed by astra-w22 in NonceAssemblyAudit2752 at `0008d6dd7` | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.5.2 | y — use zero with the empty list in descentK_reader | 1.1.1.13.5 | 4 | astra-w22 | med | M | [ReleaseChoice](ReleaseChoice2752.md) and [ReaderResidual2752](../../src/ReaderResidual2752.lean) · reviewed by astra-w22 in NonceAssemblyAudit2752 at `0008d6dd7` | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -471,7 +471,7 @@ for review and does not authorize spending margin.
 | 1.1.1.13.7.17 | z0 — Z nonnegative | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.7.18 | j0 — Jx nonnegative | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.7.19 | eD — total D0 ≤ total H0 under deep replacement and usability | 1.1.1.13.7 | 3 | astra-w21 | med | M | 4.4.3 and ReaderSuffixCharges2752 at bramcohen/astra-w21-measure `18c7ca6ad` | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.7.20 | eM — total M ≤ readerGamma times total Z | 1.1.1.13.7 | 1 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) and 4.4.4 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.7.20 | eM — average the pairwise probe inequalities given normalized replay and class marginals | 1.1.1.13.7 | 3 | astra-w21 | med | M | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.7.21 | eA — total A ≤ total Hu under upper replacement and qualification | 1.1.1.13.7 | 3 | astra-w21 | med | M | 4.4.5 and ReaderSuffixCharges2752 at bramcohen/astra-w21-measure `18c7ca6ad` | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.7.22 | budget — bound the five summands by fee on the same priced panel given simultaneous selectors | 1.1.1.13.7 | 3 | astra-w21 | med | M | 4.4.6 and ReaderSuffixCharges2752 at bramcohen/astra-w21-measure `18c7ca6ad` | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.8 | path — combine the gate implications and finite population totals | 1.1.1.13 | 5 | astra-w23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -4298,7 +4298,7 @@ for review and does not authorize spending margin.
 | 8.2.7.5.2.2 | Move the normalized zero bit to every equal address using addrEq | 8.2.7.5.2 | 4 | w12 | low | S | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.7.5.2.3 | Exclude that disjunct from Census.keep and reduce held | 8.2.7.5.2 | 4 | w12 | low | S | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.7.5.2.4 | Identify a second pick by injectivity of some | 8.2.7.5.2 | 4 | w12 | low | S | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.7.5.2.5 | Identify the upper zero bit on a completed paid failure at the common exposed block | 8.2.7.5.2 | 1 | w12 | high | M | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) §Earlier payments and UpperLaw §4 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.7.5.2.5 | Project the upper failed visit at the shared terminal to its zero bit given normalized higher records | 8.2.7.5.2 | 3 | w12 | high | M | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) and 4.5.7.3 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.7.5.2.6 | Identify the owner zero bit under the normalized last target on a completed paid failure | 8.2.7.5.2 | 1 | w12 | high | M | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) §Earlier payments and UpperLaw §4 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.7.5.3 | On success retain the actual ReturnedOffer and its arrival | 8.2.7.5 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentPanel2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.7.5.4 | Apply FieldsAtReturn to the observed tail and retained place | 8.2.7.5 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentPanel2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
@@ -4354,15 +4354,15 @@ for review and does not authorize spending margin.
 | 8.5.5.4 | Identify the service digest by message_eq | 8.5.5 | 5 | w12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledPanel2752 and ReaderInstalledEvidence2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.5.5.5 | Rewrite the selected salt and packed response and apply sign_step | 8.5.5 | 5 | w12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledPanel2752 and ReaderInstalledEvidence2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.5.6 | Specialize returnPrior under ReturnAgreement on the original installed rows | 8.5 | 5 | w12 | low | S | 5.6.1 and Uniform2752NonceReturnPrior at `0254befc1` | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.5.7 | Specialize matchedPrior to the installed carrier given the two agreements and construction | 8.5 | 4 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.5.7.1 | Form the return source before installing the selector | 8.5.7 | 4 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.5.7.2 | Commute installation with the scan pair update | 8.5.7 | 4 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.5.7.3 | Keep seed vectors and dependent reads fixed through the cache updates | 8.5.7 | 4 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.5.7.4 | Preserve the compiled menu before setting the service payload | 8.5.7 | 4 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.5.7.5 | Use indexAt on the installed run to recover the actual signing record | 8.5.7 | 4 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.5.7.6 | Apply fitted with the successful scan and unchanged salt | 8.5.7 | 4 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.5.7.7 | Use prior with the agreements at this source | 8.5.7 | 4 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.5.7.8 | Transport the two agreement propositions along joint tuple equality | 8.5.7 | 4 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.5.7 | Specialize matchedPrior to the installed carrier given the two agreements and construction | 8.5 | 4 | w12 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.5.7.1 | Form the return source before installing the selector | 8.5.7 | 4 | w12 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.5.7.2 | Commute installation with the scan pair update | 8.5.7 | 4 | w12 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.5.7.3 | Keep seed vectors and dependent reads fixed through the cache updates | 8.5.7 | 4 | w12 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.5.7.4 | Preserve the compiled menu before setting the service payload | 8.5.7 | 4 | w12 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.5.7.5 | Use indexAt on the installed run to recover the actual signing record | 8.5.7 | 4 | w12 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.5.7.6 | Apply fitted with the successful scan and unchanged salt | 8.5.7 | 4 | w12 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.5.7.7 | Use prior with the agreements at this source | 8.5.7 | 4 | w12 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.5.7.8 | Transport the two agreement propositions along joint tuple equality | 8.5.7 | 4 | w12 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · reviewed by astra-w22 | — | @G3.4 | @G3.4 | @G3.4 | — |
 
 ## 9. Comparisons between trials
 
@@ -4442,18 +4442,23 @@ for review and does not authorize spending margin.
 | 9.4.3.7 | Given traces on distinct model oracles use typedOnCommon only with full word agreement on their intersection | 9.4.3 | 4 | astra-w23 | low | S | [MixedControl](MixedControl2752.md) · reviewed in bramcohen/astra-w19-supplier `bbab84d69` AuditReaderTicket2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.4.3.8 | Derive both Returns given the paired callback books and mixed transitions in 2.1.6.8 and 2.4.3 | 9.4.3 | 3 | astra-w23 | high | L | ReaderPhysicalPreview2752 at bramcohen/astra-w19-supplier `2198dedaa` and 2.1.6.8.3 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.4.4 | ShotTransfer uses one receipt digest and one place for both normalized FirstTrial inputs by inspection of its type | 9.4 | 2 | astra-w23 | low | S | bramcohen/astra-w22-nonce `cbc5f1334` Uniform2752NonceReturnSupplier | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.5 | Cross-trial menu probe | 9 | 1 | astra-w21 | high | M | bramcohen/astra-w23-menu `fea73fa26` PhysicalMenu2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5 | Bound the projected middle probe using pairwise mass transfer given the physical box law | 9 | 3 | astra-w21 | high | M | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.1 | Fix every other coordinate before changing one selected zero | 9.5 | 5 | astra-w21 | high | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuPrefix2752.menu_prefix | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2 | Derive stable partial requests from PublicRun replay laws with one hidden coordinate | 9.5 | 5 | astra-w21 | high | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuPrefix2752.stable_run | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.5.2.1 | Instantiate the public replay laws on the installed menu and use MData.ans_replay on skipped inputs | 9.5.2 | 1 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuScan2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5.2.1 | Apply MData.ans_replay to skipped inputs given the visible record and matching replies | 9.5.2 | 3 | astra-w21 | med | M | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2 | Use partial_eM to bound the middle grid sum from weighted cover and charge | 9.5.2 | 5 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752.partial_eM | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.5.2.2.1 | Choose the finite context type C and finite domain D c with decidable equality | 9.5.2.2 | 1 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5.2.2.1 | Use the finite projected classes with erased positions and classical decidable equality | 9.5.2.2 | 3 | astra-w21 | med | M | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.1.1 | At an inactive point use an empty domain for partial_eM or a Unit dummy with total mass one for request_eM | 9.5.2.2.1 | 3 | astra-w23 | low | S | bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 §3 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.5.2.2.2 | Fix the exclusion sets E c j and the request r c | 9.5.2.2 | 1 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.5.2.2.3 | Give nonnegative scale c from the context marginal | 9.5.2.2 | 1 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5.2.2.2 | Use the other examined labels as exclusions and the lift projection as the request | 9.5.2.2 | 3 | astra-w21 | med | M | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5.2.2.3 | Weight each positive class by the nonnegative marginal scale before conditional lifting | 9.5.2.2 | 3 | astra-w21 | med | M | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.4 | Use 4.4.4.2.1 for the bounds 4 and 24 on examined indices | 9.5.2.2 | 3 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.5 | Apply Request.transport given adjacent-label replay at the selected index | 9.5.2.2 | 3 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.5.2.2.5.1 | Prove adjacent-label replay at a fixed lift, or uniqueness of the projected probe over supported lifts | 9.5.2.2.5 | 1 | astra-w23 | high | M | bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 §3 and 4.4.4 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5.2.2.5.1 | Use a common background and unchanged full replies to transport the selected winning probe given physical replay | 9.5.2.2.5 | 3 | astra-w23 | high | M | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5.2.2.5.1.1 | Compare the edit involution on the box times one allowed set | 9.5.2.2.5.1 | 3 | astra-w23 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5.2.2.5.1.2 | Exchange the two atom factors and apply the ceiling bound | 9.5.2.2.5.1 | 3 | astra-w23 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5.2.2.5.1.3 | Sum an adjacent transport matrix over only the winning source rows | 9.5.2.2.5.1 | 3 | astra-w23 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5.2.2.5.1.4 | Sum lift indicators without duplication by uniqueness of the projected option | 9.5.2.2.5.1 | 3 | astra-w23 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5.2.2.5.1.5 | Average the class inequalities before summing the step charges | 9.5.2.2.5.1 | 3 | astra-w23 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.6 | Derive cover by the marginal identity for the hit indicator and nonnegative scales | 9.5.2.2 | 3 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.7 | Derive charge by the marginal identity for the live kind and nonnegative scales | 9.5.2.2 | 3 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.3 | Identify readerGamma with Probe.ceiling by definitional equality in partial_eM | 9.5 | 5 | astra-w21 | low | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752.partial_eM | — | @G3.5 | @G3.5 | @G3.5 | — |
