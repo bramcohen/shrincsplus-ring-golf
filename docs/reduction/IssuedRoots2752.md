@@ -69,3 +69,29 @@ receipt savings on the same files. No FullRoute credit here.
 Run `python3 -I -B docs/reduction/scripts/IssuedRoots2752.py DIR REPORT`
 with the ResidualImports inputs. The 52 lines have SHA256
 `c21d1b042d354a6d44fd3e1eac43110991a29444ae4d55df656bd2881ff7d911`.
+
+## Producer overlay at 2021458f8
+
+The optional module Uniform2752NonceReachedRow costs 1,652 raw bytes.
+Apply reachedByRow.mpr when the downstream argument needs the guard,
+two calls and common row. The conditional gross difference less this
+file is 178,386 B before any other reconnection costs. Keep the
+remaining producer increments in ShellInterfaces2752 separately.
+
+Append `--producer` to the command above with both Git objects
+available. The 55 lines have SHA256
+`cf45281febc730a6a34733bd922ee14eefa173c0bafa51f0c6ad4ffbdb4efce2`.
+All 206 changed Lean files since 5ea4461d9 are tested as roots.
+Of these, 89 already have a retained allocation. The other 117
+use 538,046 raw bytes. These figures include the new module and
+overlap the incremental section 5 measurement. Do not add them.
+
+The header parser finds 153 distinct imported modules outside
+the edits, all in the retained graph. The union of the edits and
+the retained graph is closed under the projected edges. Indeed,
+an edited module imports only into that union, while any unchanged
+module still follows its edges in the frozen projection. Induction
+on path length therefore excludes a return to any of the 48 lost
+modules in this overlay. This says nothing about a change to an
+unchanged module's imports, missing generated modules, the validity
+of the frozen projection or an additional root in final integration.
