@@ -2244,3 +2244,9 @@ commits = [
     "c1b519f4ad8e1715140b167469a9dea5e8d760b2",
 ]
 lines = ["projected 1238815 289151 949664 34408305 853873", "matched retained callers 11"]
+
+[CacheHits2752]
+note = "CacheHits2752.md"
+needs = ["git"]
+commits = ["4154bdc7908684cec784815e6ff61b2a8e670e0d", "228a314def3f75e5450d9309f94208e4b0ba7dad"]
+lines = ["[(9, 184), (10, 518), (11, 276)]"]
