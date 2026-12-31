@@ -100,3 +100,26 @@ of 170276 payload bytes. Import consolidation leaves those lines
 intact. Sharing settings across unrelated members can change the
 limits in effect. The measured cost retains all options, scopes
 and axiom reports. No additional savings are credited.
+
+## Follow-up evidence at 20:30 UTC
+
+Five additional int3m measurements exceed 11 GiB. The first two
+aborted and the remaining three completed above the planning cut.
+
+| Target | Peak B |
+|---|---:|
+| WidthRun15B6 | 16792420352 |
+| WidthRun16B6 | 16785899520 |
+| WidthRun16B7 | 14930608128 |
+| WidthRun17B7 | 16303865856 |
+| WidthRun17B8 | 11920621568 |
+
+Overlay these five from 428f9632b2 on the adopted sixteen, counting
+15B6 only once. The same static procedure gives 9823 inputs,
+406750029 minified bytes, 405929107 payload bytes, 105835 header bytes,
+148803 fence bytes and 966 entries. With 561 root import bytes and
+963 option lines the subtotal is 406218011 B. This alternative costs
+53172 B and two entries beyond low16. The checks occupy 13 helpers
+with 12 targets recombined into one helper each. W21.208 continues to
+charge only the adopted sixteen. No source or queue change accompanies
+this sensitivity calculation.
