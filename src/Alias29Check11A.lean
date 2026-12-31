@@ -4,7 +4,8 @@ set_option maxRecDepth 65000
 set_option maxHeartbeats 90000000
 set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
-def data : List Tree := suggestTables 16 11
+open scoped Alias29.Integer.Suggest in
+def data : List Tree := eval% (Alias29.Integer.Suggest.eval 16 11 false)
 def a0 := stopAt 11
 theorem A0 : a0 = phase 16 11 0 := rfl
 def b0 := fun k => uniform 16 11 0 k

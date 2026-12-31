@@ -5,7 +5,8 @@ set_option maxRecDepth 600000
 set_option maxHeartbeats 600000000
 set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
-noncomputable def data : List Tree := earlyTables 16 16
+open scoped Alias29.Integer.Recover.Suggest in
+noncomputable def data : List Tree := eval% (Alias29.Integer.Recover.Suggest.eval 16 16 false)
 def a0 := stopAt 16
 theorem A0 : a0 = phase 16 16 0 := rfl
 def b0 := fun k => uniform 16 16 0 k
