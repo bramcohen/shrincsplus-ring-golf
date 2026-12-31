@@ -28,7 +28,7 @@ theorem weighted_append (q d : ℕ) (xs ys : Factors) :
     weighted q d (xs ++ ys) = weighted q d xs * weighted q d ys := by
   induction xs with
   | nil => simp [weighted]
-  | cons f fs ih => rw [List.cons_append, weighted, ih, weighted q d (f :: fs), mul_assoc]
+  | cons f fs ih => rw [List.cons_append, weighted, ih, weighted, mul_assoc]
 
 theorem weighted_replicate (q d n : ℕ) (a : ℕ × ℕ) :
     weighted q d (List.replicate n a) = twoRates q (a.1*d) (a.2*d) ^ n := by
