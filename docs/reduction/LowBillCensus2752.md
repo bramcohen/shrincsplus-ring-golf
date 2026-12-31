@@ -27,7 +27,10 @@ Scenario estimates and alternative trades use [LowBillTrades](LowBillTrades2752.
 [DirectOpenSweep](DirectOpenSweep2752.md) and [LateMantissaTrials](LateMantissaTrials2752.md)
 replace the provisional direct and late prices. [LateDeltaRates](LateDeltaRates2752.md)
 is incremental to choosing the shared banks. [InteriorDropBands](InteriorDropBands2752.md)
-is exclusive with the binary profile. Numeric parents include their children. An @ reference charges the indicated
+is exclusive with the binary profile. [WalkCombinedAge](WalkCombinedAge2752.md)
+at 6.1.3.1 is exclusive with both 6.1.3 and 6.1.3.2. Its estimate of 544 s
+for rank applications replaces 64453 s in the baseline. Full repricing and
+resource accounting remain open. Numeric parents include their children. An @ reference charges the indicated
 bundle once. Values are planning estimates, not measured full builds.
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | μG | source B | check s | peak GiB | trade |
@@ -110,7 +113,7 @@ bundle once. Values are planning estimates, not measured full builds.
 | 6.1.2.2.25 | q=27 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 3 | astra-w17 | med | S | bramcohen/astra-w17-census d02520188 DirectGroupedReplay2752 and 9dab6cf43 DirectGroupedTransfer2752 (direct replay), [Uniform2754WorkerThreeGroupedPair2752](Uniform2754WorkerThreeGroupedPair2752.md) §5, [Uniform2752RetainAssembly](../../src/Uniform2752RetainAssembly.lean) | 50.051291 | @6.1 | @6.1.2 | @6.1 | — |
 | 6.1.2.2.26 | q=28 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 3 | astra-w17 | med | S | bramcohen/astra-w17-census d02520188 DirectGroupedReplay2752 and 9dab6cf43 DirectGroupedTransfer2752 (direct replay), [Uniform2754WorkerThreeGroupedPair2752](Uniform2754WorkerThreeGroupedPair2752.md) §5, [Uniform2752RetainAssembly](../../src/Uniform2752RetainAssembly.lean) | 36.841554 | @6.1 | @6.1.2 | @6.1 | — |
 | 6.1.3 | WalkNumerators for t=q−1 from final_sound.2 and 6.1.4 | 6.1 | 3 | astra-w17 | med | M | bramcohen/astra-w17-census 23ed56d2e LowBillTrades2752 (scenario), bramcohen/astra-w23-source 275c88ebb SourceNatural2752 | 113.464697411 | @6.1 | 64453 | @6.1 | +2 μG / −63244 s / +95000 B · broad rank envelope and one late entrant |
-| 6.1.3.1 | walk_checked converts WalkChecks to FixedUnit.total ≤ firstLimit | 6.1.3 | 5 | astra-w17 | low | S | bramcohen/astra-w23-source 275c88ebb SourceNatural2752 | @6.1.3 | @6.1 | @6.1.3 | @6.1 | — |
+| 6.1.3.1 | walk_checked converts WalkChecks to FixedUnit.total ≤ firstLimit | 6.1.3 | 5 | astra-w17 | low | S | bramcohen/astra-w17-census cc231309f WalkCombinedAge2752 (trade), bramcohen/astra-w17-census 23ed56d2e LowBillTrades2752 (scenario), bramcohen/astra-w23-source 275c88ebb SourceNatural2752 | @6.1.3 | @6.1 | @6.1.3 | @6.1 | +33 μG / −63909 s / +190000 B · projected age and width merge, 544 s remaining rank work, replaces both Walk trades |
 | 6.1.3.1.1 | checkWidths_iff and certificate_iff unpack three checks at each active load | 6.1.3.1 | 5 | astra-w17 | low | S | bramcohen/astra-w23-source 275c88ebb SourceCertificate2752 | @6.1.3 | @6.1 | @6.1.3 | @6.1 | — |
 | 6.1.3.1.1.1 | Extract each width by the protected weights in the triple check | 6.1.3.1.1 | 5 | astra-w17 | low | S | bramcohen/astra-w23-source 275c88ebb SourceCertificate2752 | @6.1.3 | @6.1 | @6.1.3 | @6.1 | — |
 | 6.1.3.1.1.1.1 | separateWalk_eq follows by unionScore_eq and expansion of the three protected weights | 6.1.3.1.1.1 | 5 | astra-w17 | low | S | bramcohen/astra-w23-source 275c88ebb SourceCertificate2752 | @6.1.3 | @6.1 | @6.1.3 | @6.1 | — |
