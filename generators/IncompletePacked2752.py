@@ -8,6 +8,57 @@ import sys
 rev='cee444f0abf4f09f2509f38dac20fcf8d441ef0a'
 root=Path(__file__).resolve().parents[1]
 prefix='Uniform2754IncompleteD1Rank'
+steps = [8,1,4,16,248,2,24]
+
+
+def encode(xs, cache):
+    key = prev = word = pos = 0
+    for i, row in enumerate(xs):
+        k, x = divmod(row, 2**96)
+        gap = k-key
+        assert (i == 0 or gap > 0) and 0 <= gap < 2**32
+        key = k
+        if gap in steps:
+            word += steps.index(gap) << pos
+            pos += 3
+        else:
+            n = max(1, (gap.bit_length()+3)//4)
+            word += (7 + 8*(n-1) + 64*gap) << pos
+            pos += 6+4*n
+        if cache:
+            z = 2*abs(x-prev)-int(x<prev)
+            prev = x
+            n = (z.bit_length()+7)//8
+            assert n <= 11
+            word += (n+16*z) << pos
+            pos += 4+8*n
+        else:
+            assert x < 2**48
+            word += x << pos
+            pos += 48
+    return word
+
+
+def decode(word, n, cache):
+    key = value = 0
+    for _ in range(n):
+        word,t = divmod(word,8)
+        if t == 7:
+            word,j = divmod(word,8)
+            word,gap = divmod(word,16**(j+1))
+        else:
+            gap = steps[t]
+        key += gap
+        if cache:
+            word,w = divmod(word,16)
+            word,z = divmod(word,256**w)
+            value += -(z+1)//2 if z%2 else z//2
+        else:
+            word,value = divmod(word,2**48)
+        yield (key << 96)+value
+    assert not word
+
+
 inputs=sha256()
 outputs=sha256()
 files={}
@@ -35,12 +86,11 @@ for kind,depths in [('',[0,0,4]),('Cache',[3,6,6]),('Price',[5,8,8])]:
             proposal=f'rows {n} {b} {hex(ids)} {hex(word)}'
             split='auditJoin'
         else:
-            a=max((x%(1<<96)).bit_length() for x in xs)
-            b=max((x>>96).bit_length() for x in xs)
-            word=sum(((x%(1<<96))+((x>>96)<<a))<<((a+b)*j) for j,x in enumerate(xs))
-            vs=[word>>((a+b)*j) for j in range(n)]
-            restored=[v%(1<<a)+(((v>>a)%(1<<b))<<96) for v in vs]
-            proposal=f'pairs {n} {a} {b} {hex(word)}'
+            cache = kind == 'Cache'
+            word = encode(xs,cache)
+            restored = list(decode(word,n,cache))
+            assert sum(row << (128*j) for j,row in enumerate(restored)) == num
+            proposal=f'pairs {n} {str(cache).lower()} {hex(word)}'
             split='verifyJoin'
         assert xs==restored and n//(2**depth)>=4
         base=s[:m.start()]
@@ -61,7 +111,8 @@ for kind,depths in [('',[0,0,4]),('Cache',[3,6,6]),('Price',[5,8,8])]:
 print(old,sum(len(t.encode()) for t in files.values()))
 print(inputs.hexdigest(),outputs.hexdigest())
 assert inputs.hexdigest()=='1e42686f6ac54bf5df02ce3b69dfd1f61a494b141b0ba95751604a5608f9a010'
-assert outputs.hexdigest()=='f704b14ba0b9aeb9b7efb5e6ea20e14a7c97d8b9b92e0b92f3a07b3f0f5bdd98'
+
+assert outputs.hexdigest()=='7c5e5d0b24f431ab34a21eb842d9177bc8529d7eaff6d86e72f20ae0711cd72a'
 if len(sys.argv)==2:
     dest=Path(sys.argv[1])
     dest.mkdir()
