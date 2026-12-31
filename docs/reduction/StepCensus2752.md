@@ -2,7 +2,7 @@
 
 **5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 25 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 22 steps at stages 0–3 still block it.
 
 **Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 25 |
+| Blocking steps | 0 | 0 | 0 | 22 |
 
 ## Resource totals
 
@@ -71,8 +71,8 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 124 | 124 |
-| 3 | Paper written | 25 | 0 | 25 |
-| 4 | Paper audited | 2720 | 0 | 2720 |
+| 3 | Paper written | 22 | 0 | 22 |
+| 4 | Paper audited | 2723 | 0 | 2723 |
 | 5 | Lean written | 1444 | 0 | 1444 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
@@ -4420,7 +4420,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 8.1.2.1.1.5 | Use the final ht0 row postcondition to obtain Ring with both residual counters | 8.1.2.1.1 | 5 | W12 | low | S | df3dfa691 SignLogCapPaidWitness2752 Pay.rows_with_decode and row_with_decode | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2.1.1.6 | Obtain Tables from the same ring postcondition | 8.1.2.1.1 | 5 | W12 | low | S | df3dfa691 SignLogCapPaidWitness2752 Pay.rows_with_decode and row_with_decode | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2.1.1.7 | Use physical_tight to produce the Start state | 8.1.2.1.1 | 5 | W12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.1.2.1.1.8 | Apply walk_of_edges to the common live invariant and progress of §7.7.3.3.2.7 for arbitrary replies including incomplete requests | 8.1.2.1.1 | 3 | W12 | high | L | bramcohen/w2-a5-census 00f0d8e4b SignerHypotheses2752 §7.7.3.3.2.7 and df3dfa691 SignLogCapWalkEntry2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.1.2.1.1.8 | Apply walk_of_edges to the common live invariant and progress of §7.7.3.3.2.7 for arbitrary replies including incomplete requests | 8.1.2.1.1 | 4 | W12 | high | L | bramcohen/w2-a5-census 00f0d8e4b SignerHypotheses2752 §7.7.3.3.2.7 and df3dfa691 SignLogCapWalkEntry2752 · [PaymentReview2752](PaymentReview2752.md) (conditional) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2.1.1.9 | Use close to turn Returned into Cut | 8.1.2.1.1 | 5 | W12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2.1.1.9.1 | Use selected_segment on SelectedReturn | 8.1.2.1.1.9 | 5 | W12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2.1.1.9.2 | Use out.back.trans link for a miss and the callback return address for a failed offer | 8.1.2.1.1.9 | 5 | W12 | low | S | df3dfa691 SignLogCapWalkExit2752 Miss.returned, SignLogCapWalkPay2752 paid_edge and SignLogCapOwnerClose2752 close | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
@@ -4491,13 +4491,13 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 8.2.7.5.2.2 | Move the normalized zero bit to every equal address using addrEq | 8.2.7.5.2 | 4 | W12 | low | S | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.7.5.2.3 | Exclude that disjunct from Census.keep and reduce held | 8.2.7.5.2 | 4 | W12 | low | S | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.7.5.2.4 | Identify a second pick by injectivity of some | 8.2.7.5.2 | 4 | W12 | low | S | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.7.5.2.5 | Project the upper failed visit at the shared terminal to its zero bit given normalized higher records | 8.2.7.5.2 | 3 | W12 | high | M | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) and 4.5.7.3 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.7.5.2.5 | Project the upper failed visit at the shared terminal to its zero bit given normalized higher records | 8.2.7.5.2 | 4 | W12 | high | M | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) and 4.5.7.3 · [PaymentReview2752](PaymentReview2752.md) (conditional) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.7.5.2.6 | Identify the owner zero bit by the two Back endpoints and focused replay given the higher and old gate equations | 8.2.7.5.2 | 4 | W12 | high | M | [AuditSyntheticSeek](AuditSyntheticSeek2752.md) and [FocusedOwner](FocusedOwner2752.md) and 4.5.7.4 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.7.5.3 | On success retain the actual ReturnedOffer and its arrival | 8.2.7.5 | 5 | W12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentPanel2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.7.5.4 | Apply FieldsAtReturn to the observed tail and retained place | 8.2.7.5 | 5 | W12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentPanel2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.8 | Specialize replyB at the same terminal and apply sign_step to exclude Diff | 8.2 | 4 | W12 | med | M | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.3 | Read the ordinary ring fields from the preserved first seek | 8 | 5 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingRead2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.3.1 | Obtain Launch and nextReady on the physical path | 8.3 | 3 | W12 | med | M | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentSearch2752.md | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.3.1 | Obtain A5.Launch on the banked physical path and nextReady at each successful handoff | 8.3 | 4 | W12 | med | M | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentSearch2752.md · [PaymentReview2752](PaymentReview2752.md) (conditional) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.3.2 | Apply firstSeeksWithRows to get Front and OrdinaryRows at the same first state | 8.3 | 5 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingReadSeek2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.3.2.1 | Use firstSeeksLogged to keep the stamped descent | 8.3.2 | 5 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingReadSeek2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.3.2.2 | Extract the same Front for the read and the loop | 8.3.2 | 5 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingReadSeek2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 469 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 470 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5834,3 +5834,4 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.53 | SmallBuilt arms and SmallReplay proofs outside SmallV and ChainBinsPlane | neutral | 0 | −11000 | 5 | med | proposed | W19 · ReaderSmallArms2752 1d0a7c47a |
 | W21.79 | Group quota shifts at stage three after W21.64 | neutral | 0 | 24000 | −150 | high | proposed | W21 · ReaderShiftMerge2752 5cd3b58a9 |
 | W19.54 | Compact SmallReplay after W19.53 outside checkedPlane | neutral | 0 | 12000 | 0 | med | proposed | W19 · ReaderTradeCensus2752 485abbcf1 |
+| W21.80 | Simplify terminal guards for k=0 and k≥4 on W21.63 domain | neutral | 0 | 16000 | −450 | high | proposed | W21 · ReaderGuardCases2752 1af603509 |
