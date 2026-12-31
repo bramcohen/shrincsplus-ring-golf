@@ -2372,3 +2372,7 @@ sha256 = "b99b736371dc6717baf0065c3f1f1ef14c6b0054de2452883690da0481816ce7"
 note = "ShellInterfaces2752.md"
 line_count = 7
 sha256 = "7626cbd36b774f9d2920cf770c20d05aa8b00339ae81a30cc213f7b859217e34"
+
+[FrameLeaves2752]
+note = "FrameLeaves2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
