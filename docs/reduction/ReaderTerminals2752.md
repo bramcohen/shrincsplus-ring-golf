@@ -13,7 +13,7 @@ No other use of either theorem was found in the sampled text.
 If neither is required, drop both wrappers and their associated
 prints together in the submission. This saves 1618 B of
 declarations after compact spacing without changing directLedger
-or its prerequisites. By contrast Keep all wrappers used by
+or its prerequisites. Keep all wrappers used by
 the chosen suppliers even if not used by the two roots in S.
 
 ## Iteration
@@ -65,3 +65,27 @@ with declarations removed and compare their axiom reports.
 One example requiring special review is Alias29PreBlocks, where
 the old signer endpoints may be used on a larger overlay. Do
 not claim savings there from the two-root screen alone.
+
+## Wider base comparison
+
+Prefer the alternative TTbase for integration. Spend 0 μG,
+credit 0 s, target 100000 B less source, high risk. It replaces
+TT. Add --base to the command. This allows simple definitions
+and abbreviations while protecting references from all other
+source bodies at 339386afd172a8757d2d44c12a1465f0d8a734ff.
+The digest is
+`9627eba9ec4f2efb9666f59a43c66ae2758fd8a24013934a282c5374e939a895`.
+There are 472 candidates at 209539 B after compact spacing,
+161323 B after name allowance and 61323 B retained for
+overlap and unresolved consumers. The first round alone has
+321 candidates and 94603 B after name allowance.
+
+This wider screen excludes q1_run in Alias29PreBlocks, which
+Alias29PreWork line 54 calls on the base. Both FlowDirect
+examples survive. A useful table case comprises adaptiveH,
+adaptiveDirect and adaptiveMean, then adaptivePrice and
+adaptiveLiteral, including 8973 B of literal declaration.
+Similarly fifthFullNum and fifthLightNum account for 5941 B
+after their wrappers go. Keep fifthOrdinaryNum. For example
+Uniform2754OrdinaryPrices line 234 uses that table. As always,
+the wider screen does not account for unmerged suppliers.

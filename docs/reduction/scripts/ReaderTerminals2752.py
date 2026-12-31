@@ -10,9 +10,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ReaderNames2752 import excluded, sample
 from ReaderLoadCut2752 import source
 import csv
+import subprocess
 
 word = re.compile(r"[\w']+")
-theorem = re.compile(r"^(?:private )?(?:lemma|theorem) ([A-Za-z][A-Za-z0-9_]{4,})(?=\s|$)")
+theorem = re.compile(r"^(?:private )?(?:noncomputable )?(?:lemma|theorem|def|abbrev) ([A-Za-z][A-Za-z0-9_]{4,})(?=\s|$)")
 report = re.compile(r"^#print axioms [\w'.]+\s*$")
 public = re.compile(r'security|complete|admission|certificate|images|reader|root|supplier|budget|hkg|proveAll',re.I)
 spacing = re.compile(r'(?<=[\w)\]}])( := | : |, )(?=[\w(])')
@@ -22,6 +23,8 @@ def blocks(m,lines):
     for j,line in enumerate(lines):
         h = theorem.match(line)
         if not h or public.search(h[1]):
+            continue
+        if '--base' not in sys.argv and not re.match(r'^(?:private )?(?:lemma|theorem) ',line):
             continue
         if j and lines[j-1].strip().endswith((' in',']','-/')):
             continue
@@ -54,6 +57,29 @@ def main():
     with redirect_stdout(sys.stderr):
         for _,text in source(extra):
             n.update(word.findall(text))
+    if '--base' in sys.argv:
+        # Count all bodies outside the identical-source sample on the integration base.
+        base = '339386afd172a8757d2d44c12a1465f0d8a734ff'
+        def blobs(rev):
+            raw = subprocess.check_output(['git','ls-tree','-rl',rev,'src/'])
+            return {f.decode()[4:-5]:(oid,int(k)) for line in raw.splitlines()
+                    for _,_,oid,k,f in [line.split(maxsplit=4)] if f.endswith(b'.lean')}
+        old = blobs('cae8a714ff')
+        present = {r['module']:int(r['bytes']) for r in csv.DictReader(
+            Path(sys.argv[1]).read_text().splitlines(),delimiter='\t') if r['origin'] == 'src'}
+        with subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE) as git:
+            for m,(oid,k) in blobs(base).items():
+                if old.get(m)==(oid,k) and present.get(m)==k:
+                    continue
+                git.stdin.write(oid+b'\n')
+                git.stdin.flush()
+                assert git.stdout.readline().split()==[oid,b'blob',str(k).encode()]
+                text = git.stdout.read(k).decode()
+                assert git.stdout.read(1)==b'\n'
+                for line in text.splitlines():
+                    if not line.startswith('import '):
+                        n.update(x for x in word.findall(line) if x in possible)
+            git.stdin.close()
     digest = sha256()
     total = conservative = 0
     for level in range(1,100):
