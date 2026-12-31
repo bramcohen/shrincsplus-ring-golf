@@ -1,13 +1,11 @@
 import Uniform2754FinalDirect21
-import Uniform2754FinalLoads21
-import Uniform2754OrdinaryHistoryOther
+import Uniform2754FinalOutside21
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754
 open Finset Contacts Batch
 open scoped Classical
 noncomputable section
 set_option maxHeartbeats 2000000
 
-def outsideFour := (univ : Finset (Fin 44)).filter (fun j => j.val < 28 ∨ 31 < j.val)
 theorem outside_size : outsideFour.card = 40 := by decide +kernel
 
 theorem outside_bound (charge : Fin 44 → ℚ)
