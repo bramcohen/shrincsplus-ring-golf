@@ -144,3 +144,46 @@ selector pairs. For each k these counts are respectively
 (N+1) P, (N+1)^2(q+1), (N+1)(q+1), P with
 P = sum over w of (w+1)(N−w+1). These are operation counts.
 Kernel time and peak memory require queue measurements.
+
+## Word comparisons for the Product panels
+
+Cost 0 μG. Preserve the original scalar top check, all offer and
+contract checks, the 48-lane inequalities and the complete padding
+and monotonicity conclusions. Replace the per-lane loops in
+checkStepFast and checkWellFormedAt by the following sufficient
+integer tests. No subtraction in these tests is signed.
+
+Set R=2^144. Write d(x,i)=floor(x/R^i) mod R. Let keep(n,b,x)
+mask x by the word with n copies of 2^b−1 in base R, for b≤144.
+Then d(keep(n,b,x),i) = d(x,i) mod 2^b for i<n. Indeed right
+shift distributes over bitwise and, and masking the low 144 bits
+of the repeated word leaves exactly the single mask. The masks at
+widths b and 144 are nested.
+
+To show d(x,i)≤d(y,i) simultaneously for i<n, require x≤y and
+both x and y−x to equal their own keep(n,143,·). Each digit of
+each addend is then less than R/2. Induct on i. At the low digit
+the sum is less than R, hence no carry. On division by R the
+quotient of the sum is the sum of the quotients. The induction
+hypothesis applies to the remaining digits. This proves the desired
+inequalities even for equality and zero. Call this test lanesLE n x y.
+
+For a step take x=ap.2 and y=2^68 keep(48,76,tp.2 >>> 576).
+Each clipped digit times 2^68 is below R. The same quotient induction
+therefore gives d(y,i) = 2^68 (d(tp.2,i+4) mod 2^76).
+This is at most 2^68 pairLane(tp,i+1). Thus lanesLE 48 x y
+implies the entire former list test. The original replay's largest
+accumulator has 142 bits, below the new 143-bit guard. The rounded
+difference per lane lies in [0,2^68). The test can reject other
+valid inputs, but cannot accept an invalid lane.
+
+For well-formedness put x=tp.2. Check lanesLE 72 (x >>> 144) x,
+tp.1<R, d(x,0)=tp.1, d(x,3)=tp.1 and d(x,51)=d(x,71).
+The sequence decreases weakly through index 72. By squeezing
+between the equal endpoints all four low padding positions equal
+tp.1, and positions 51 through 71 equal lane 48. For 4≤i≤51 the
+padding equation is the definition of pairLane. Adjacent comparisons
+starting at index 3 give precisely the 48 required inequalities.
+These sufficient tests eliminate 120 field tests per supported
+well-formedness row and 48 per supported fast step, replacing them
+with a fixed number of word operations and four endpoint reads.
