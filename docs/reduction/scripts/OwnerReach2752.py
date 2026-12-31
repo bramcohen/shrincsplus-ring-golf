@@ -15,7 +15,7 @@ assert sha256(b''.join(lines)).hexdigest() == 'a7ccdeff471d087ecff867fe29232732b
 redirect = {'Uniform2752OwnerStops': 'Uniform2752CarryPath',
             'HT3LaunchImageCalls': 'HT3LaunchCallTrace',
             'Uniform2752JoinLeafDet': 'Uniform2752JoinLeafBuild'}
-edges, sizes = {}, {}
+edges, sizes, source = {}, {}, {}
 with subprocess.Popen(['git','cat-file','--batch'],
                       stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
     for line in lines:
@@ -26,7 +26,8 @@ with subprocess.Popen(['git','cat-file','--batch'],
         proc.stdin.flush()
         assert proc.stdout.readline().split() == [h.encode(), b'blob', b.encode()]
         sizes[m] = int(b)
-        imports = header_imports(proc.stdout.read(int(b)).decode())
+        source[m] = proc.stdout.read(int(b)).decode()
+        imports = header_imports(source[m])
         assert proc.stdout.read(1) == b'\n'
         edges[m] = {redirect.get(i,i) for i in imports}
     proc.stdin.close()
