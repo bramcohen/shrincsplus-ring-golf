@@ -1,6 +1,6 @@
 # Proof steps for security at 2,752 bytes
 
-**4465 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**4483 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
 **Milestone A reached. Working toward milestone B.** 716 steps at stages 0–1 still block it.
 
@@ -8,7 +8,7 @@ A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means a
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 716 | 1,405 | 2,235 |
+| Blocking steps | 0 | 716 | 1,402 | 2,235 |
 
 ## Resource totals
 
@@ -27,17 +27,17 @@ are planning targets. Sum sibling allocations only. Each worker has
 |---|---|---:|
 | 0 | Unresolved stub | 0 |
 | 1 | Approach known | 716 |
-| 2 | Estimate or numbers checked | 689 |
-| 3 | Paper written | 830 |
+| 2 | Estimate or numbers checked | 686 |
+| 3 | Paper written | 833 |
 | 4 | Paper audited | 168 |
-| 5 | Lean written | 1324 |
+| 5 | Lean written | 1342 |
 | 6 | Lean validated on main | 738 |
 
 | Risk of restatement | Steps |
 |---|---:|
 | low | 2654 |
-| med | 1363 |
-| high | 448 |
+| med | 1384 |
+| high | 445 |
 
 ## Coverage by section
 
@@ -52,7 +52,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 4. Measure and lookup | 463 | 0 | 140 | 0 | 127 | 244 |
 | 5. Nonce, injection and verifier release | 501 | 0 | 256 | 3 | 54 | 368 |
 | 6. Retained, interior and late bills | 719 | 0 | 81 | 273 | 43 | 349 |
-| 7. Image and signer | 334 | 0 | 247 | 7 | 37 | 238 |
+| 7. Image and signer | 352 | 0 | 265 | 7 | 34 | 253 |
 | 8. Payment and ring read | 125 | 0 | 80 | 0 | 13 | 100 |
 | 9. Comparisons between trials | 92 | 0 | 14 | 0 | 50 | 71 |
 | 10. Source size | 228 | 0 | 7 | 0 | 0 | 200 |
@@ -3640,6 +3640,8 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 7.7.3.3.2.4.4 | Include 77124 additional blocks and 15168175 ordinary cycles within both ceilings | 7.7.3.3.2.4 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkBudget2752.lean |
 | 7.7.3.3.2.5 | Sum cumulative charges along every prefix including the last incomplete request | 7.7.3.3.2 | 3 | w2 | high | M | bramcohen/w12-cap-walk df3dfa691 LogCapOwnerMeter2752.md |
 | 7.7.3.3.2.6 | Deduce termination from positive instruction progress and the uniform prefix bound | 7.7.3.3.2 | 3 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 LogCapOwnerMeter2752.md |
+| 7.7.3.3.2.7 | Derive Walk from initial states and progress of the live edge relation | 7.7.3.3.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkEntry2752.lean |
+| 7.7.3.3.2.8 | Clear both owner banks and preserve the peer across publication | 7.7.3.3.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkBank2752.lean |
 | 7.7.3.3.3 | Apply close on Returned and compose the owner continuation | 7.7.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean |
 | 7.7.3.3.3.1 | On selection compose selected_segment with log_layout, tail_code and the installed reject path | 7.7.3.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean |
 | 7.7.3.3.3.2 | On retry restore the link PC and stack at status 0 or 4 and close by exit | 7.7.3.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean |
@@ -3719,14 +3721,30 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 7.8.6.3.6.1 | Accept requires chain length strictly below the counter and unequal values at every earlier slot | 7.8.6.3.6 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogHeadChain2752.lean |
 | 7.8.6.3.6.2 | indexed_exact produces Outcome at counter 256 in at most 2567 ordinary steps | 7.8.6.3.6 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogHeadAppendExact2752.lean |
 | 7.8.6.3.6.3 | Outcome.miss preserves memory and transfers control to the masked link plus 624 | 7.8.6.3.6 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogHeadAppend2752.lean |
-| 7.8.6.3.7 | Discharge the entry layout and chain premises at each actual indexed call on a replay | 7.8.6.3 | 2 | w2 | high | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
+| 7.8.6.3.7 | Discharge the entry layout and chain premises at each actual indexed call on a replay | 7.8.6.3 | 3 | w2 | med | S | bramcohen/w2-a5-census b8f020cba SignerCacheBudget2752.md |
+| 7.8.6.3.7.1 | Obtain Indexed and the empty arena at the actual First state | 7.8.6.3.7 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerBoot2752.lean |
+| 7.8.6.3.7.2 | Transport the arena through continuing callbacks | 7.8.6.3.7 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerArena2752.lean |
+| 7.8.6.3.7.3 | Split deep saves from saves on root children 2 and 3 | 7.8.6.3.7 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerCommit2752.lean |
+| 7.8.6.3.7.4 | Preserve the banks through hashing and stage a fresh record | 7.8.6.3.7 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerIndexed2752.lean |
+| 7.8.6.3.7.5 | Choose distinct resident banks at j and 5−j | 7.8.6.3.7 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerStage2752.lean |
+| 7.8.6.3.7.6 | Establish the bounded append outcome within 256 iterations | 7.8.6.3.7 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerCalls2752.lean |
 | 7.8.6.4 | Include every revisit in the conditional shared price using the reserve bounds | 7.8.6 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.7 | Set the owner account to W times the sheet owner coefficient | 7.8 | 3 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.7.1 | Use the actual width price at fixed digest before averaging | 7.8.7 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.7.2 | Verify the width distribution and cache cost under the same history as StageLaws | 7.8.7 | 2 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.7.2.1 | Bound cache work at each exposed prefix under the one-fill and slot invariants | 7.8.7.2 | 3 | w2 | med | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
-| 7.8.7.2.1.1 | Show a menu key fills at most once in the installed capped visit even when the answer is zero | 7.8.7.2.1 | 2 | w2 | high | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
-| 7.8.7.2.1.2 | Inject all pending and completed nonroot productions into the first-list slots before the first-full stop | 7.8.7.2.1 | 2 | w2 | high | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
+| 7.8.7.2.1.1 | Show a menu key fills at most once in the installed capped visit even when the answer is zero | 7.8.7.2.1 | 3 | w2 | med | M | bramcohen/w2-a5-census b8f020cba SignerCacheBudget2752.md |
+| 7.8.7.2.1.1.1 | Separate the zero chain charge of a hot advance before weakening | 7.8.7.2.1.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkAdvance2752.lean |
+| 7.8.7.2.1.1.2 | Distinguish cold resolves from reads of an occupied slot | 7.8.7.2.1.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkResolve2752.lean |
+| 7.8.7.2.1.1.3 | Bound the second half of a fill | 7.8.7.2.1.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkHalf2752.lean |
+| 7.8.7.2.1.1.4 | Write a nonzero flag independently of the payload | 7.8.7.2.1.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 MenuChainSpec2752.lean |
+| 7.8.7.2.1.1.5 | Preserve earlier hot slots under Retained | 7.8.7.2.1.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapChildCache2752.lean |
+| 7.8.7.2.1.1.6 | Compose silent steps between menu calls | 7.8.7.2.1.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapMenuSilent2752.lean |
+| 7.8.7.2.1.2 | Inject all pending and completed nonroot productions into the first-list slots before the first-full stop | 7.8.7.2.1 | 3 | w2 | med | M | bramcohen/w2-a5-census b8f020cba SignerCacheBudget2752.md |
+| 7.8.7.2.1.2.1 | Dispatch immediately on a full first list | 7.8.7.2.1.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkFull2752.lean |
+| 7.8.7.2.1.2.2 | Save the next leaf at the current ordinal | 7.8.7.2.1.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkLeafSave2752.lean |
+| 7.8.7.2.1.2.3 | Account for an interior save at the current ordinal | 7.8.7.2.1.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkDeepSave2752.lean |
+| 7.8.7.2.1.2.4 | Charge the root-child insert even on a rejected publication | 7.8.7.2.1.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkPublish2752.lean |
 | 7.8.7.2.1.3 | Count slot, cache, fixed and callback charges for widths 16, 32 and 64 | 7.8.7.2.1 | 3 | w2 | low | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.7.2.2 | Use width_law for each mark before applying the exclusion filter | 7.8.7.2 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Uniform2752DigestStep.lean |
 | 7.8.7.2.3 | Extend the nonnegative fresh majorant to all accepted digests before taking the mean | 7.8.7.2 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
@@ -4143,7 +4161,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 10.7.1.6 | Source · FullLow and EBank | 10.7.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 1,400 KiB | 1,845,398 B · S | redesign |
 | 10.7.1.7 | Source · Dispatch and shared Product lemmas | 10.7.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 460 KiB | 1,128,624 B · S | serious |
 | 10.7.2 | Source · Heavy bills | 10.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · separate file set outside S · HeavyGateEstimate2752 at `756a6b068` | 4,608 KiB | 14,466,734 B · HeavyGateEstimate2752, file set | serious |
-| 10.7.2.1 | Source · H3 | 10.7.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyNineLoads2752 `59a32bb43` 1,567,169 B before proofs | 2,600 KiB | not measured | redesign |
+| 10.7.2.1 | Source · H3 | 10.7.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyLoadCuts2752 `443b9f86d` 1,567,169 B before proofs | 2,600 KiB | not measured | redesign |
 | 10.7.2.2 | Source · H2m | 10.7.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 768 KiB | not measured | redo |
 | 10.7.2.3 | Source · H2 | 10.7.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 640 KiB | not measured | redo |
 | 10.7.2.4 | Source · H1 | 10.7.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 600 KiB | not measured | redo |
@@ -4371,7 +4389,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 11.5.1.6 | Build and replay · FullLow and EBank | 11.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 620 s | 2,719 s · C | serious |
 | 11.5.1.7 | Build and replay · Dispatch and shared Product lemmas | 11.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 340 s | 93 s · C | redo |
 | 11.5.2 | Build and replay · Heavy bills | 11.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyGateEstimate2752 at `756a6b068` | 6,900 s | not measured | serious |
-| 11.5.2.1 | Build and replay · H3 | 11.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyGateEstimate2752 at `756a6b068` · HeavyNineLoads2752 `59a32bb43` 2,698–7,383 s proxy | 4,000 s | not measured | redesign |
+| 11.5.2.1 | Build and replay · H3 | 11.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyGateEstimate2752 at `756a6b068` · HeavyLoadCuts2752 `443b9f86d` 2,279–6,236 s proxy | 4,000 s | not measured | redesign |
 | 11.5.2.2 | Build and replay · H2m | 11.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 1,100 s | not measured | redo |
 | 11.5.2.3 | Build and replay · H2 | 11.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 1,000 s | not measured | redo |
 | 11.5.2.4 | Build and replay · H1 | 11.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 800 s | not measured | redo |
@@ -4589,7 +4607,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 12.5.1.6 | Peak · FullLow and EBank | 12.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 11.5 GB · C | redesign |
 | 12.5.1.7 | Peak · Dispatch and shared Product lemmas | 12.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.5 GB · C | redo |
 | 12.5.2 | Peak · Heavy bills | 12.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 10 GiB per process | not measured | redo |
-| 12.5.2.1 | Peak · H3 | 12.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyGateEstimate2752 at `756a6b068` · HeavyNineLoads2752 `59a32bb43` 9.14 GiB proxy before overhead | 10 GiB per process | not measured | redesign |
+| 12.5.2.1 | Peak · H3 | 12.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyGateEstimate2752 at `756a6b068` · HeavyLoadCuts2752 `443b9f86d` 6.86 GiB proxy before overhead | 10 GiB per process | not measured | redesign |
 | 12.5.2.2 | Peak · H2m | 12.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 10 GiB per process | not measured | redo |
 | 12.5.2.3 | Peak · H2 | 12.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 10 GiB per process | not measured | redo |
 | 12.5.2.4 | Peak · H1 | 12.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 10 GiB per process | not measured | redo |

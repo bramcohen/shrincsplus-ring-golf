@@ -148,3 +148,10 @@ once for arbitrary indices, using the three projections of the same
 bounds. Charge that module once in the residual bucket. Reduction
 inside shared modules can still cost time and memory for individual
 indices. Keep the allocations until a build measures the shared work.
+
+The revised cuts in HeavyLoadCuts2752 at `443b9f86d` give 59,241,594
+runs or 4,282,651 blocks with the same wiring estimate. The ledger
+uses this scenario. At the two proxy rates it gives 2,279–6,236 s
+for two passes and at one KiB per run it gives a 6.86 GiB largest
+group. This remains conditional on proving the extension and checking
+the endpoints. For the Product sample see [Product work](ProductWork2752.md).
