@@ -94,3 +94,31 @@ the 239 option gives 109 × 4002 / 4379 plus
 below 710.306 μG. This remains conditional on the row certificates,
 other three estimates and physical coverage. The offline replay
 checks arithmetic only.
+
+## Independent enumeration for ImplicitSweep2752
+
+Conditional pass at e4d24fb1c on bramcohen/astra-w23-census.
+I checked the code and separately enumerated all 256 bytes on
+each of the 78 rows using the same valued arithmetic. For each
+byte append 29 to the increasing subsequence of 1,2,3,4,5,6,8,13.
+The predecessor zero at the first endpoint denotes subtraction
+of zero. Every directed difference was nonnegative. Keep the least
+pair (unrounded weighted price, byte) in each population-count
+class before taking its ceiling. This gives the same tie rule by
+strict positivity of the weights and constancy of spill per row.
+The 702-line digest agreed at
+`f37c2588e50fe6a9e270f54345f7e1485471fe5b742b93322d6ed40c40e9bace`.
+The decoded byte vectors independently sum by width to
+1264341 + 3900227 + 108854 and 1276530 + 3912980 + 135221.
+
+Convolving the rounded length costs by minimum over complementary
+lengths through 287 gave 5338581 at 234, 5324731 at 235, 5285611
+at 238, 5273422 at 239 and 4988286 at 287. Scanning all lengths,
+235 and 239 are the first counts meeting 5335123 and 5284313
+respectively. This tests all shorter counts without assuming
+monotone improvement from every extra bracket. Thus from 5284316
+the joint change to 239 with the three-tick separate endpoint
+deletion recovers 10891 ticks. The two-pass arithmetic saves
+1220 − 417 + 1170 = 1973 s conditional on the throughput and
+deletion assumptions. The shared valued implementation, coverage,
+source allowance and kernel timing still require their own checks.
