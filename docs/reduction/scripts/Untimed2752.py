@@ -12,6 +12,7 @@ data = table.read_bytes()
 assert sha256(data).hexdigest() == 'b8a37f157f9df907c5660211821758c893f2d479fc01839a8998115afd3594da'
 X, Y, group, blob = {}, {}, {}, {}
 old, new, unseen = [], [], []
+U = {}
 for row in data.decode().splitlines():
     m,h,g,u,s,v,t,b,d = row.split()
     g,u,s,v,t,b,d = map(int,(g,u,s,v,t,b,d))
@@ -20,6 +21,7 @@ for row in data.decode().splitlines():
     if u<0:
         u,s = v,t
     if u>=0:
+        U[m] = max(0,u-300)/100
         Y[m] = (max(0,u-300)+max(0,s-640))/100
     if h!='-':
         text = (root/h).read_bytes()
@@ -39,6 +41,7 @@ def family(m):
 def predict(train,test,seed,trees=48):
     rng = Random(seed)
     values = {m:[] for m in test}
+    users = defaultdict(float)
     def visit(a,z,depth):
         if not z:
             return
@@ -60,10 +63,23 @@ def predict(train,test,seed,trees=48):
                 visit(part(a),part(z),depth+1)
         else:
             v = sum(Y[m] for m in a)/len(a)
+            u = sum(U[m] for m in a)/len(a)
             for m in z:
                 values[m].append(v)
+                users[m] += u/trees
     for _ in range(trees):
         visit(rng.sample(train,len(train)*4//5),test,0)
+    if seed in (109,110):
+        for g in range(4):
+            cells = [m for m in test if group[m]==g]
+            u = sum(users[m] for m in cells)
+            v = sum(mean(values[m]) for m in cells)
+            print('split',seed,g,len(cells),round(u,2),round(v-u,2),round(v,2))
+            for pool in (old,new):
+                obs = [m for m in pool if group[m]==g]
+                a = sum(U[m] for m in obs)
+                b = sum(Y[m] for m in obs)
+                print('actual',len(obs),round(a,2),round(b-a,2))
     return values
 
 def check(train,test,seed):

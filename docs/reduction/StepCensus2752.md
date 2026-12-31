@@ -20,7 +20,7 @@ These are the contest’s submission limits.
 |---|---:|---|---|
 | Source under 32 MiB (33,554,432 B) | 43,435,233 B | **9,880,801 B over** | Two roots after modeled cuts, 31,839,427 B, plus 11,595,806 B for four signer roots and allowances. Other suppliers and packaging remain open. |
 | Checking under 10 h (36,000 wall s) | 57,221.28 wall s | **21,221.28 s over** | 114,442.56 partial CPU s with ideal overlap on two CPUs. Missing jobs, export and replay add cost. |
-| Peak memory under 24 GiB without swap | 23.924 GiB modeled | **Unknown** · 0.076 GiB modeled spare | Paired process sum 19.924 GiB plus 4 GiB assumed shared cost. No integrated trace. |
+| Peak memory under 24 GiB without swap | 23.924 GiB historical model | **Unknown** · 0.076 GiB historical margin | 19.924 GiB paired plus 4 GiB assumed. WholePressure2752 at 2f5b3b400 withdraws WF, WPP and WPS memory feasibility. No integrated trace. |
 
 ### Alternative scenarios
 
@@ -50,7 +50,7 @@ These are the contest’s submission limits.
 
 TR14 uses NonceTimeRoot2752 at 532cb5907 with either C56 or C60.
 
-[Untimed2752](Untimed2752.md) estimates 21,849.10 CPU s for the same residual pool versus 17,232.54 in TR14. At 364 launches this gives approximately 76,934 and 78,037 CPU s for C56 and C60. The later holdout was underpredicted by 849.93 CPU s. The packing inputs for earlier wall estimates have been superseded by higher Product peaks.
+[Untimed2752](Untimed2752.md) estimates 21,849.10 CPU s for the same residual pool versus 17,232.54 in TR14. At 364 launches this gives approximately 76,934 and 78,037 CPU s for C56 and C60. The later holdout was underpredicted by 849.93 CPU s. Ordinary slots need a mean below 0.590 CPU s on 8,228 untimed bodies even under C56. The packing inputs for earlier wall estimates have been superseded by higher Product peaks.
 
 [PairIdle2752](PairIdle2752.md) bounds these WF wall times assuming proportional body costs and 9.40 CPU s per launch. WholeFresh2752 at 0e1231541 includes 710 additional observations. The fixed plans all miss ten hours even before extra work. The active caps are scheduling assumptions.
 
@@ -5342,7 +5342,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 371 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 378 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5687,9 +5687,9 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.25 | SmallV wide dot recurrence · time pilot pending | neutral | 0 | 14000 | 0 | high | proposed | W19 · ReaderSmallMoments2752 95cfc9cf3 |
 | W19.26 | SmallV selection diagonal · time pilot pending | neutral | 0 | 13000 | 0 | high | proposed | W19 · ReaderSmallDiagonal2752 18bc8fae6 |
 | W17.TR | Interior projection and support after ST · dense sensitivity | neutral | 0 | 18000 | −113.70411 | high | proposed | W17 · InteriorTopRead2752 66fc25865 |
-| WF364 | Split six tables · 364 launches vs 517 at 9.40 · 20.875 GiB active | neutral | 0 | 59392 | −1438.2 | high | proposed | W20 · WholeFresh2752 0e1231541 · [PairIdle2752](PairIdle2752.md) a4dc93f65 |
-| WF384 | Split six tables · 384 launches vs 517 at 9.40 · 20.5 GiB active | neutral | 0 | 59392 | −1250.2 | high | proposed | W20 · WholeFresh2752 0e1231541 · [PairIdle2752](PairIdle2752.md) a4dc93f65 |
-| WF416 | Split six tables · 416 launches vs 517 at 9.40 · 20 GiB active | neutral | 0 | 59392 | −949.4 | high | proposed | W20 · WholeFresh2752 0e1231541 · [PairIdle2752](PairIdle2752.md) a4dc93f65 |
+| WF364 | Split six tables · 364 launches vs 517 at 9.40 · 20.875 GiB active | neutral | 0 | 59392 | −1438.2 | high | rejected | W20 · WholeFresh2752 0e1231541 · [PairIdle2752](PairIdle2752.md) a4dc93f65 · WholePressure2752 2f5b3b400 |
+| WF384 | Split six tables · 384 launches vs 517 at 9.40 · 20.5 GiB active | neutral | 0 | 59392 | −1250.2 | high | rejected | W20 · WholeFresh2752 0e1231541 · [PairIdle2752](PairIdle2752.md) a4dc93f65 · WholePressure2752 2f5b3b400 |
+| WF416 | Split six tables · 416 launches vs 517 at 9.40 · 20 GiB active | neutral | 0 | 59392 | −949.4 | high | rejected | W20 · WholeFresh2752 0e1231541 · [PairIdle2752](PairIdle2752.md) a4dc93f65 · WholePressure2752 2f5b3b400 |
 | W22.T18 | TopAllowanceCheck 68 segments instead of W2.27 | neutral | 0 | 16000 | −22.6 | high | proposed | W22 · NonceTimeRoot2752 532cb5907 |
 | W22.T19 | TopAllowanceRows capped counter and two recurrences | neutral | 0 | 18000 | −40 | high | proposed | W22 · NonceTimeFees2752 def150646 |
 | W19.27 | Packed SmallV diagonal in place of W19.26 | neutral | 0 | 19000 | 0 | high | proposed | W19 · ReaderSmallPacked2752 43fe80c81 |
@@ -5700,7 +5700,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W17.AS30 | Area stride 30 after A60 only · select one stride | spend | 28.69 | 4000 | −660.904458 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill |
 | W17.AS150 | Area stride 150 after A60 only · select one stride | spend | 146.625 | 4000 | −899.328062 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill |
 | W19.28 | SmallV packed wide dot table instead of W19.25 | neutral | 0 | 21000 | 0 | high | proposed | W19 · ReaderSmallPackedMoments2752 553e186e3 |
-| W22.T20 | Isolate FullLow shapes and four ScalarCells bundles · 375 launches, partial span only | neutral | 0 | 16000 | 103.4 | high | proposed | W22 · NonceTimeSpan2752 86febb2f9 |
+| W22.T20 | Isolate FullLow shapes and four ScalarCells bundles · 375 launches, partial span only | neutral | 0 | 16000 | 103.4 | high | rejected | W22 · NonceTimeSpan2752 86febb2f9 · WholePressure2752 2f5b3b400 |
 | WPP378 | Pack 378 projected bundles with PC · replaces WF416 · 20 GiB active | neutral | 0 | 59392 | −1306.6 | high | rejected | W20 · WholePacked2752 f3fee26a5 · [PairIdle2752](PairIdle2752.md) 6888cf1e5 · superseded peak inputs |
 | WPP384 | Pack 384 projected bundles without PC · replaces WF416 · 20 GiB active | neutral | 0 | 59392 | −1250.2 | high | rejected | W20 · WholePacked2752 f3fee26a5 · [PairIdle2752](PairIdle2752.md) 6888cf1e5 · superseded peak inputs |
 | W21.61 | Factor short prefix masks and check signed fields before digit combination | neutral | 0 | 27000 | −150 | high | proposed | W21 · ReaderFine2752 f18238765 |
@@ -5721,3 +5721,10 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.31 | SmallV single turn after W19.30 | neutral | 0 | 16000 | 0 | high | proposed | W19 · ReaderSmallTurn2752 b48da1ac8 |
 | W17.AM | Area merge after A60 · replaces AS or AN on same lanes | neutral | 0 | 30000 | −673.93677 | high | proposed | W17 · AreaMerge2752 f3580a72b |
 | W17.AM4 | Area merge after A60 · replaces AS or AN on same lanes | neutral | 0 | 30000 | −230.621728 | high | proposed | W17 · AreaMerge2752 f3580a72b |
+| WPR | Audit Product peaks · withdraw WF, WPP and WPS screens | neutral | 0 | 0 | 0 | high | proposed | W20 · WholePressure2752 2f5b3b400 |
+| WPL | Ordinary slots require at least 701 launches at zero pad | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeLimit2752 ead2cf645 |
+| W19.32 | SmallV two turns after W19.31 · excludes W19.26/27 | neutral | 0 | 15000 | 0 | high | proposed | W19 · ReaderSmallTwoTurns2752 7460f49d2 |
+| W19.33 | SmallV declaration bodies · reprice after W19.29–32 and central minification | neutral | 0 | −45000 | 28 | medium | proposed | W19 · ReaderSmallForms2752 0ace6f0a4 |
+| W21.63 | Restrict Product splits after W21.62 · retain full PM support | neutral | 0 | 24000 | −300 | high | proposed | W21 · ReaderSplitInterval2752 09c8de377 |
+| W22.I1 | Minimize direct imports preserving reachability | neutral | 0 | 0 | 0 | medium | proposed | W22 · NonceTimeImports2752 736d2e291 |
+| W22.I2 | Use archived references to prune imports | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceTimeImports2752 736d2e291 |

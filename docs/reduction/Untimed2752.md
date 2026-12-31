@@ -128,3 +128,65 @@ and system centiseconds, WholeFresh2752 add.tsv user and system
 centiseconds at 0e1231541, inventory size and direct graph degree.
 Use −1 for absent times. The script checks input digests and every
 available source blob. The timing reports are external inputs.
+
+## Which component failed to transfer?
+
+Reuse the same trees and splits. In each leaf average clipped user
+time separately. By linearity subtracting this prediction from the
+total gives exactly the prediction for clipped system time. The
+test below fits only to the first 1,442 and scores the later 710.
+All columns after count are CPU seconds.
+
+| Inventory | Count | User fit | User observed | System fit | System observed |
+|---|---:|---:|---:|---:|---:|
+| Added | 326 | 242.97 | 217.05 | 105.23 | 142.27 |
+| Signer outside added | 372 | 607.29 | 691.82 | 84.93 | 836.91 |
+| R | 6 | 2.02 | 2.62 | 1.70 | 1.30 |
+| Fixed | 6 | 6.36 | 8.30 | 1.90 | 2.07 |
+
+The signer system shortfall of 751.98 accounts for 88.5% of the
+net 849.93 shortfall. The original 452 signer observations had
+only 62.90 clipped system seconds between them. The change may
+reflect the sample composition or the build environment. It does
+not establish an increase for a fixed source. Only six of the
+710 later observations test the fixed group, which dominates the
+final projection.
+
+| Inventory | Untimed | User fit | System fit |
+|---|---:|---:|---:|
+| Added | 277 | 171.48 | 104.49 |
+| Signer outside added | 1195 | 1737.21 | 1051.16 |
+| R | 465 | 343.97 | 288.68 |
+| Fixed | 6291 | 9607.53 | 4339.02 |
+
+## Necessary mean under ordinary slots
+
+Use the conditional C56 assumptions of WholeLimit2752 at ead2cf645.
+Replacing the flat 0.58 price on exactly 8,228 unknowns by their
+total T leaves the other bodies at 60640.995204 − 8228 × 0.58 =
+55868.755204. None of the four forced solo bodies is untimed.
+For any number n of launches with n ≥ 701 and wall ≤ 36000,
+
+    72000 ≥ 55868.755204 + T + 9.40 n + 4693.92
+          ≥ 67152.075204 + T.
+
+Hence T ≤ 4847.924796, a mean below 0.590. This is a necessary
+condition even if all other idle time vanishes. Under the fitted
+user projection alone the total is about 11860.19. Even setting
+every untimed system component to zero requires cutting that user
+projection by more than 59% to meet this condition. This comparison
+retains all known prices, peak assumptions and the ordinary slot
+rule. The fitted user total itself has no lower-bound guarantee.
+
+With quantities in microseconds the arithmetic statement is
+
+~~~lean
+theorem untimed_ceiling (n T wall : Nat)
+    (launches : 701 ≤ n)
+    (cost : 55868755204 + T + 9400000 * n + 4693920000 ≤ 2 * wall)
+    (deadline : wall ≤ 36000000000) :
+    T ≤ 4847924796
+~~~
+
+The proof substitutes the launch lower bound and the deadline
+and cancels 67152075204 on both sides.
