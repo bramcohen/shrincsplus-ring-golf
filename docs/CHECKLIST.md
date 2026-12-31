@@ -128,6 +128,8 @@ cell for `{cell}` in `ProductScalar{cell}Cuts2752`.
   a literal suffix. Check the consumers of both generators. An equality
   between aliases alone does not check the table values.
 
+- `hH1` reduced to script inputs ([Uniform2752HeavyBillParts.lean](../src/Uniform2752HeavyBillParts.lean)): the both side is proved with no hypotheses (`both_le`, 99.6 μG), and `hH1_of_inputs` needs only the four large-note rows (595.6 ≤ 713.6 μG). Every number in it matches its script; the two rows that had no replay now have [one](reduction/scripts/Uniform2752LargeRowsReplay.py).
+
 ## Stage counts
 
 The [step census](reduction/StepCensus2752.md) at `7eb47ddeb` is the detailed
