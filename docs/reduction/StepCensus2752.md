@@ -2,13 +2,13 @@
 
 **4501 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone A reached. Working toward milestone B.** 645 steps at stages 0–1 still block it.
+**Milestone A reached. Working toward milestone B.** 601 steps at stages 0–1 still block it.
 
 A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means all paper arguments have been audited.
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 645 | 1,254 | 2,226 |
+| Blocking steps | 0 | 601 | 1,254 | 2,207 |
 
 ## Resource totals
 
@@ -26,10 +26,10 @@ are planning targets. Sum sibling allocations only. Each worker has
 | Stage | Evidence | Steps |
 |---|---|---:|
 | 0 | Unresolved stub | 0 |
-| 1 | Approach known | 645 |
-| 2 | Estimate or numbers checked | 609 |
-| 3 | Paper written | 972 |
-| 4 | Paper audited | 179 |
+| 1 | Approach known | 601 |
+| 2 | Estimate or numbers checked | 653 |
+| 3 | Paper written | 953 |
+| 4 | Paper audited | 198 |
 | 5 | Lean written | 1358 |
 | 6 | Lean validated on main | 738 |
 
@@ -310,10 +310,10 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 1.1.1.13.2.1 | Apply discarded with LocalRows for the unusable count | 1.1.1.13.2 | 5 | astra-w21 | high | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureCount2752 and [RowGate](RowGate2752.md) |
 | 1.1.1.13.2.2 | source — dominate the grid mean of fee plus signal by the weighted sum of restAt | 1.1.1.13.2 | 1 | astra-w21 | high | M | [ReaderMeasureProof](ReaderMeasureProof2752.md) |
 | 1.1.1.13.3 | R7 — supply ReaderGateP on a common usable exterior for both key coordinates | 1.1.1.13 | 1 | astra-w23 | high | L | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) |
-| 1.1.1.13.3.1 | Take m.delta on the underlying row | 1.1.1.13.3 | 3 | astra-w23 | high | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 and [RowGate](RowGate2752.md) |
-| 1.1.1.13.3.2 | Use its exterior tape r.1.2 | 1.1.1.13.3 | 3 | astra-w23 | high | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 and [RowGate](RowGate2752.md) |
-| 1.1.1.13.3.3 | Use m.tree r.1.1 | 1.1.1.13.3 | 3 | astra-w23 | high | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 and [RowGate](RowGate2752.md) |
-| 1.1.1.13.3.4 | Use Desk.labels at every usable row | 1.1.1.13.3 | 3 | astra-w23 | high | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 and [RowGate](RowGate2752.md) |
+| 1.1.1.13.3.1 | Take m.delta on the underlying row | 1.1.1.13.3 | 4 | astra-w23 | high | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 and [RowGate](RowGate2752.md) · reviewed by astra-w21 |
+| 1.1.1.13.3.2 | Use its exterior tape r.1.2 | 1.1.1.13.3 | 4 | astra-w23 | high | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 and [RowGate](RowGate2752.md) · reviewed by astra-w21 |
+| 1.1.1.13.3.3 | Use m.tree r.1.1 | 1.1.1.13.3 | 4 | astra-w23 | high | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 and [RowGate](RowGate2752.md) · reviewed by astra-w21 |
+| 1.1.1.13.3.4 | Use Desk.labels at every usable row | 1.1.1.13.3 | 4 | astra-w23 | high | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 and [RowGate](RowGate2752.md) · reviewed by astra-w21 |
 | 1.1.1.13.3.5 | Use m.atCell on the underlying row with its own two coordinates | 1.1.1.13.3 | 5 | astra-w23 | high | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 and [RowGate](RowGate2752.md) |
 | 1.1.1.13.3.5.1 | Δ — specify the deep reader | 1.1.1.13.3.5 | 5 | astra-w23 | med | M | [ReaderPlace2752](../../src/ReaderPlace2752.lean) and bramcohen/astra-w21-measure `54313f539` ReaderMeasureGate2752 |
 | 1.1.1.13.3.5.2 | allSites — prove siteOK at every pair of indices | 1.1.1.13.3.5 | 5 | astra-w23 | high | M | [ReaderPlace2752](../../src/ReaderPlace2752.lean) and bramcohen/astra-w21-measure `54313f539` ReaderMeasureGate2752 |
@@ -1196,14 +1196,14 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 2.6.6 | firstShotControl obtains the same control for every pair of exact successful readings | 2.6 | 5 | astra-w19 | med | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalTrial2752.lean |
 | 2.6.6.1 | Shot.trace keeps the original paid witness and permitted trace | 2.6.6 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalTrial2752.lean |
 | 2.6.6.2 | Shot.control applies controlAway to the common entry and trace intersection | 2.6.6 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalTrial2752.lean |
-| 2.7 | Account for the physical reader contribution to the global 32 MiB and entry limits | 2 | 1 | astra-w19 | high | M | Approach in main 9b5586cc3 docs/CHECKLIST.md §4 and docs/Uniform2754GatePlan.md |
+| 2.7 | Account for the physical reader contribution to the global 32 MiB and entry limits | 2 | 2 | astra-w19 | high | M | Approach in main 9b5586cc3 docs/CHECKLIST.md §4 and docs/Uniform2754GatePlan.md · R sample in 10.7.3.1 |
 | 2.7.1 | Direct source count at d6e732d35 for ReaderPhysical, ReaderMenu and ReaderOwner files ending 2752.lean is 53 files and 214506 bytes | 2.7 | 2 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 source byte count, three named prefixes |
 | 2.7.2 | Trace the actual theorem closure, deduplicate shared A5, W12 and W22 dependencies and remove unused variants | 2.7 | 1 | astra-w19 | med | M | Approach in main 9b5586cc3 docs/CHECKLIST.md §4 and docs/Uniform2754GatePlan.md |
 | 2.7.3 | Package the surviving declarations and verify marginal bytes and entry count in the final submission | 2.7 | 1 | astra-w19 | high | M | Approach in main 9b5586cc3 docs/CHECKLIST.md §4 and docs/Uniform2754GatePlan.md |
-| 2.8 | Account for physical reader verification in the global ten-hour run | 2 | 1 | astra-w19 | high | M | Approach in main 9b5586cc3 docs/CHECKLIST.md §4 and docs/Uniform2754GatePlan.md |
+| 2.8 | Account for physical reader verification in the global ten-hour run | 2 | 2 | astra-w19 | high | M | Approach in main 9b5586cc3 docs/CHECKLIST.md §4 and docs/Uniform2754GatePlan.md · R sample in 11.5.3.1 |
 | 2.8.1 | Record each reachable module's elapsed time and dependencies in a clean queued run | 2.8 | 1 | astra-w19 | med | S | Approach in main 9b5586cc3 docs/CHECKLIST.md §4 and docs/Uniform2754GatePlan.md |
 | 2.8.2 | Compute schedule cost with shared dependencies counted once and any serial work included | 2.8 | 1 | astra-w19 | high | M | Approach in main 9b5586cc3 docs/CHECKLIST.md §4 and docs/Uniform2754GatePlan.md |
-| 2.9 | Check the 24 GiB per-module gate for the reachable physical reader closure | 2 | 1 | astra-w19 | med | M | Approach in main 9b5586cc3 docs/CHECKLIST.md §4 and docs/Uniform2754GatePlan.md |
+| 2.9 | Check the 24 GiB per-module gate for the reachable physical reader closure | 2 | 2 | astra-w19 | med | M | Approach in main 9b5586cc3 docs/CHECKLIST.md §4 and docs/Uniform2754GatePlan.md · R sample in 12.5.3.1 |
 | 2.9.1 | Collect peak memory on the target verification environment for every reached module | 2.9 | 1 | astra-w19 | med | S | Approach in main 9b5586cc3 docs/CHECKLIST.md §4 and docs/Uniform2754GatePlan.md |
 | 2.9.2 | Split any failing module and recompute the affected closure, runtime and peaks | 2.9 | 1 | astra-w19 | med | M | Approach in main 9b5586cc3 docs/CHECKLIST.md §4 and docs/Uniform2754GatePlan.md |
 
@@ -3937,27 +3937,27 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | id | statement | consumed by | stage | owner | risk | size | evidence |
 |---|---|---|---:|---|---|---|---|
 | 9 | Justify the coupled upper service and its comparisons across trials | 1.1 | 1 | astra-w23 | high | L | [ReaderGrid2752](../../src/ReaderGrid2752.lean) |
-| 9.1 | Cross-secret upper gate at fixed usable exterior | 9 | 3 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) |
-| 9.1.1 | Fix one usable exterior ω and a single Deep record Δω ω before choosing either key half | 9.1 | 3 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) |
-| 9.1.1.1 | Fix the exterior data determining the common rule without projecting a key | 9.1.1 | 3 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 |
+| 9.1 | Cross-secret upper gate at fixed usable exterior | 9 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by astra-w21 |
+| 9.1.1 | Fix one usable exterior ω and a single Deep record Δω ω before choosing either key half | 9.1 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by astra-w21 |
+| 9.1.1.1 | Fix the exterior data determining the common rule without projecting a key | 9.1.1 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 |
 | 9.1.1.2 | Show the usable subtype supplies all exterior side conditions simultaneously | 9.1.1 | 1 | astra-w23 | high | M | bramcohen/astra-w21-measure `54313f539` ReaderMeasureGate2752 and [ReaderGrid2752](../../src/ReaderGrid2752.lean) |
-| 9.1.2 | Separate column-dependent secret, free completion and genuine answers from the common Deep record | 9.1 | 3 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) |
+| 9.1.2 | Separate column-dependent secret, free completion and genuine answers from the common Deep record | 9.1 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by astra-w21 |
 | 9.1.2.1 | Use Common.cell_key for the left column | 9.1.2 | 5 | astra-w23 | med | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 |
 | 9.1.2.2 | Use Common.cell_key for the right column | 9.1.2 | 5 | astra-w23 | med | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 |
 | 9.1.2.3 | Compute each free set with its own secret and Gen predicate | 9.1.2 | 5 | astra-w23 | med | M | bramcohen/astra-w21-measure `54313f539` ReaderMeasurePhysical2752 |
 | 9.1.2.4 | Apply Site.install separately to each completion | 9.1.2 | 5 | astra-w23 | med | M | bramcohen/astra-w21-measure `54313f539` ReaderMeasurePhysical2752 |
-| 9.1.3 | Prove hΔ by record equality on all arguments, including histories on Gen events | 9.1 | 3 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 |
-| 9.1.3.1 | Identify Deep.siteOK with the exterior field for every row and site | 9.1.3 | 3 | astra-w23 | med | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 |
-| 9.1.3.2 | Identify Deep.avail with the exterior field for every history and location | 9.1.3 | 3 | astra-w23 | med | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 |
-| 9.1.3.3 | Identify Deep.U with the exterior field for every location | 9.1.3 | 3 | astra-w23 | med | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 |
-| 9.1.3.4 | Identify Deep.D with the exterior field for every location and label | 9.1.3 | 3 | astra-w23 | med | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 |
-| 9.1.3.5 | Identify Deep.bg with the exterior field for every query | 9.1.3 | 3 | astra-w23 | med | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 |
-| 9.1.3.6 | Identify Deep.other with the exterior field for every history, query and view via 9.2.2 | 9.1.3 | 3 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 |
-| 9.1.3.7 | Identify Deep.grant with the exterior field for every history, message and coordinate | 9.1.3 | 3 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 |
-| 9.1.3.8 | Identify Deep.sign with the exterior field for every history, message and view | 9.1.3 | 3 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 |
+| 9.1.3 | Prove hΔ by record equality on all arguments, including histories on Gen events | 9.1 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 |
+| 9.1.3.1 | Identify Deep.siteOK with the exterior field for every row and site | 9.1.3 | 4 | astra-w23 | med | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 |
+| 9.1.3.2 | Identify Deep.avail with the exterior field for every history and location | 9.1.3 | 4 | astra-w23 | med | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 |
+| 9.1.3.3 | Identify Deep.U with the exterior field for every location | 9.1.3 | 4 | astra-w23 | med | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 |
+| 9.1.3.4 | Identify Deep.D with the exterior field for every location and label | 9.1.3 | 4 | astra-w23 | med | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 |
+| 9.1.3.5 | Identify Deep.bg with the exterior field for every query | 9.1.3 | 4 | astra-w23 | med | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 |
+| 9.1.3.6 | Identify Deep.other with the exterior field for every history, query and view via 9.2.2 | 9.1.3 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 |
+| 9.1.3.7 | Identify Deep.grant with the exterior field for every history, message and coordinate | 9.1.3 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 |
+| 9.1.3.8 | Identify Deep.sign with the exterior field for every history, message and view | 9.1.3 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 |
 | 9.2 | Cross-key comparison at the same public observation | 9 | 1 | astra-w23 | high | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) and [Uniform2752CoupledGate](../../src/Uniform2752CoupledGate.lean) |
 | 9.2.1 | Compare the two Builder outputs on the required projection | 9.2 | 1 | astra-w22 | high | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) and [Uniform2752CoupledGate](../../src/Uniform2752CoupledGate.lean) |
-| 9.2.2 | Identify gateOther extensionally at every history, query and view, even off the execution path | 9.2 | 3 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) |
+| 9.2.2 | Identify gateOther extensionally at every history, query and view, even off the execution path | 9.2 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by astra-w21 |
 | 9.2.2.1 | Compare the default answer some (bg q) at gateAt = none | 9.2.2 | 3 | astra-w23 | high | M | [CommonGate](CommonGate2752.md) |
 | 9.2.2.2 | Compare both ring family answers at one query across the grid | 9.2.2 | 3 | astra-w23 | high | M | [CommonGate](CommonGate2752.md) |
 | 9.2.2.3 | Compare both middle family answers at one query across the grid | 9.2.2 | 3 | astra-w23 | high | M | [CommonGate](CommonGate2752.md) |
@@ -3970,7 +3970,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 9.2.2.5.5 | On a nonchain with fixedP true compare some (W q) | 9.2.2.5 | 3 | astra-w23 | high | M | [CommonGate](CommonGate2752.md) |
 | 9.2.2.5.6 | Check the chain, availability and prescription tests agree or give the same result | 9.2.2.5 | 3 | astra-w23 | high | M | [CommonGate](CommonGate2752.md) |
 | 9.2.2.6 | Transport dispatch through same_families before introducing the dependent cell | 9.2.2 | 3 | astra-w23 | high | M | [CommonGate](CommonGate2752.md) |
-| 9.2.3 | Compare the prescribed upper words at the same query across the two installed tables | 9.2 | 3 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) |
+| 9.2.3 | Compare the prescribed upper words at the same query across the two installed tables | 9.2 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by astra-w21 |
 | 9.2.3.1 | Apply TableWord on the left at the chosen prescribed gate cell | 9.2.3 | 3 | astra-w23 | high | M | [CommonGate](CommonGate2752.md) |
 | 9.2.3.2 | Apply TableWord on the right at the same prescribed gate cell | 9.2.3 | 3 | astra-w23 | high | M | [CommonGate](CommonGate2752.md) |
 | 9.2.3.3 | Rewrite both answers to the word of the common family | 9.2.3 | 3 | astra-w23 | high | M | [CommonGate](CommonGate2752.md) |
@@ -4179,30 +4179,30 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 10.7.1.6 | Source · FullLow and EBank | 10.7.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 1,400 KiB | 1,845,398 B · S | redesign |
 | 10.7.1.7 | Source · Dispatch and shared Product lemmas | 10.7.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 460 KiB | 1,128,624 B · S | serious |
 | 10.7.2 | Source · Heavy bills | 10.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · separate file set outside S · HeavyGateEstimate2752 at `756a6b068` | 4,608 KiB | 14,466,734 B · HeavyGateEstimate2752, file set | serious |
-| 10.7.2.1 | Source · H3 | 10.7.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyLoadCuts2752 `443b9f86d` 1,567,169 B before proofs | 2,600 KiB | not measured | redesign |
-| 10.7.2.2 | Source · H2m | 10.7.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 768 KiB | not measured | redo |
-| 10.7.2.3 | Source · H2 | 10.7.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 640 KiB | not measured | redo |
-| 10.7.2.4 | Source · H1 | 10.7.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 600 KiB | not measured | redo |
+| 10.7.2.1 | Source · H3 | 10.7.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyProjectedLoads2752 `9f80de08f` 1,567,169 B before masks and proofs | 2,600 KiB | not measured | redesign |
+| 10.7.2.2 | Source · H2m | 10.7.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · 1,539,521 B shared with H3 | 768 KiB | not measured | redo |
+| 10.7.2.3 | Source · H2 | 10.7.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 640 KiB | 2,362,983 B · front | serious |
+| 10.7.2.4 | Source · H1 | 10.7.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 600 KiB | 273,951 B · sweep | redo |
 | 10.7.3 | Source · Reader and comparisons | 10.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 2,560 KiB | 24,973 B · S | redo |
-| 10.7.3.1 | Source · Physical cache and menu | 10.7.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 512 KiB | not measured | redo |
-| 10.7.3.2 | Source · Measure and lookup | 10.7.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 512 KiB | not measured | redo |
-| 10.7.3.3 | Source · Nonce and release | 10.7.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 512 KiB | not measured | redo |
-| 10.7.3.4 | Source · Payment and ring read | 10.7.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 512 KiB | not measured | redo |
+| 10.7.3.1 | Source · Physical cache and menu | 10.7.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 512 KiB | 470,541 B · R 90 files | redo |
+| 10.7.3.2 | Source · Measure and lookup | 10.7.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 512 KiB | 502,048 B · R 139 files | redo |
+| 10.7.3.3 | Source · Nonce and release | 10.7.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 512 KiB | 791,701 B · R 215 files | redesign |
+| 10.7.3.4 | Source · Payment and ring read | 10.7.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 512 KiB | 238,009 B · R 50 files | redo |
 | 10.7.3.5 | Source · Grid, comparisons and assembly | 10.7.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 512 KiB | 24,973 B · S | redo |
 | 10.7.4 | Source · Retained bill | 10.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · separate file set outside S | 1,024 KiB | 1,818,374 B · LowBillDimensions2752, file set | redesign |
-| 10.7.4.1 | Source · Direct cases | 10.7.4 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 256 KiB | not measured | redo |
-| 10.7.4.2 | Source · Walk cases | 10.7.4 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 768 KiB | not measured | redo |
+| 10.7.4.1 | Source · Direct cases | 10.7.4 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 256 KiB | 1,294,599 B · R 194 files | serious |
+| 10.7.4.2 | Source · Walk cases | 10.7.4 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 768 KiB | 523,775 B · R 182 files | redo |
 | 10.7.5 | Source · Interior bill | 10.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` · separate file set outside S | 2,048 KiB | 22,533,051 B · LowBillDimensions2752, file set | serious |
-| 10.7.5.1 | Source · First profiles | 10.7.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` | 768 KiB | not measured | redo |
-| 10.7.5.2 | Source · Ordinary transitions | 10.7.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` | 768 KiB | not measured | redo |
+| 10.7.5.1 | Source · First profiles | 10.7.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` | 768 KiB | 14,927,750 B · R 115 files | serious |
+| 10.7.5.2 | Source · Ordinary transitions | 10.7.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` | 768 KiB | 7,361,182 B · R 523 files | serious |
 | 10.7.5.3 | Source · History, tags and readout | 10.7.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` | 512 KiB | 283,189 B · S | redo |
 | 10.7.6 | Source · Late bill | 10.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · separate file set outside S | 1,536 KiB | 16,177,836 B · LowBillDimensions2752, file set | serious |
-| 10.7.6.1 | Source · Direct | 10.7.6 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 512 KiB | not measured | redo |
-| 10.7.6.2 | Source · Incomplete | 10.7.6 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 768 KiB | not measured | redo |
-| 10.7.6.3 | Source · WalkGuardGrid and totals | 10.7.6 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 256 KiB | not measured | redo |
+| 10.7.6.1 | Source · Direct | 10.7.6 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 512 KiB | 4,664,498 B · R 257 files | serious |
+| 10.7.6.2 | Source · Incomplete | 10.7.6 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 768 KiB | 11,497,298 B · R 689 files | serious |
+| 10.7.6.3 | Source · WalkGuardGrid and totals | 10.7.6 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 256 KiB | 16,040 B · R 6 files | redo |
 | 10.7.7 | Source · Signer | 10.7 | 2 | astra-w23 | low | S | SignerCensusEstimates2752 · bramcohen/w2-a5-census `7d9904a83` | 2,048 KiB | 15,018,450 B · signer increment · SignerCensusEstimates2752 | serious |
-| 10.7.7.1 | Source · A5 and lower builders | 10.7.7 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 896 KiB | not measured | redo |
-| 10.7.7.2 | Source · Cap and owner walk | 10.7.7 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 768 KiB | not measured | redo |
+| 10.7.7.1 | Source · A5 and lower builders | 10.7.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 896 KiB | 2,562,653 B · R 444 files | serious |
+| 10.7.7.2 | Source · Cap and owner walk | 10.7.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 768 KiB | 1,328,058 B · R 300 files | redesign |
 | 10.7.7.3 | Source · Issue wire and signer closure | 10.7.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 384 KiB | 465,981 B · S | redesign |
 | 10.7.8 | Source · Image, keygen and verifier | 10.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 1,024 KiB | 1,622,357 B · S | redesign |
 | 10.7.8.1 | Source · Image and switch | 10.7.8 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 384 KiB | 403,877 B · S | redesign |
@@ -4299,7 +4299,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 11.5 | Build and replay · Allocation | 11 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 30,600 s | 142,875 s · C incl. failure | serious |
 | 11.5.1 | Build and replay · FinalPProduct | 11.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 6,500 s | 125,184 s · C incl. failure | serious |
 | 11.5.1.1 | Build and replay · Product cells excluding guard bundles | 11.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 4,000 s | 89,206 s · C | serious |
-| 11.5.1.1.1 | Build and replay · Load 6 width 16 · 1.6.2.1 | 11.5.1.1 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 100 s | not measured | redo |
+| 11.5.1.1.1 | Build and replay · Load 6 width 16 · 1.6.2.1 | 11.5.1.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 100 s | 849.31 s · R 11/11 | serious |
 | 11.5.1.1.2 | Build and replay · Load 7 width 16 · 1.6.2.2 | 11.5.1.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 100 s | 516 s · C | serious |
 | 11.5.1.1.3 | Build and replay · Load 8 width 16 · 1.6.2.3 | 11.5.1.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 100 s | 724 s · C | serious |
 | 11.5.1.1.4 | Build and replay · Load 9 width 16 · 1.6.2.4 | 11.5.1.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 100 s | 2,019 s · C | serious |
@@ -4340,11 +4340,11 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 11.5.1.1.39 | Build and replay · Load 25 width 32 · 1.6.2.39 | 11.5.1.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 100 s | 2,511 s · C | serious |
 | 11.5.1.1.40 | Build and replay · Load 26 width 32 · 1.6.2.40 | 11.5.1.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 100 s | 2,671 s · C | serious |
 | 11.5.1.2 | Build and replay · Cell guard bundles | 11.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 400 s | 22,036 s · C | serious |
-| 11.5.1.2.1 | Build and replay · Load 6 width 16 · 1.6.2.1 guard | 11.5.1.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | not measured | redo |
+| 11.5.1.2.1 | Build and replay · Load 6 width 16 · 1.6.2.1 guard | 11.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | 37.01 s · R 2/3 | serious |
 | 11.5.1.2.2 | Build and replay · Load 7 width 16 · 1.6.2.2 guard | 11.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | 421 s · C | serious |
 | 11.5.1.2.3 | Build and replay · Load 8 width 16 · 1.6.2.3 guard | 11.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | 602 s · C | serious |
 | 11.5.1.2.4 | Build and replay · Load 9 width 16 · 1.6.2.4 guard | 11.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | 630 s · C | serious |
-| 11.5.1.2.5 | Build and replay · Load 10 width 16 · 1.6.2.5 guard | 11.5.1.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | not measured | redo |
+| 11.5.1.2.5 | Build and replay · Load 10 width 16 · 1.6.2.5 guard | 11.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | 673.19 s · R 1/1 | serious |
 | 11.5.1.2.6 | Build and replay · Load 11 width 16 · 1.6.2.6 guard | 11.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | 627 s · C | serious |
 | 11.5.1.2.7 | Build and replay · Load 12 width 16 · 1.6.2.7 guard | 11.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | 698 s · C | serious |
 | 11.5.1.2.8 | Build and replay · Load 13 width 16 · 1.6.2.8 guard | 11.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | 567 s · C | serious |
@@ -4363,7 +4363,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 11.5.1.2.21 | Build and replay · Load 26 width 16 · 1.6.2.21 guard | 11.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | 549 s · C | serious |
 | 11.5.1.2.22 | Build and replay · Load 27 width 16 · 1.6.2.22 guard | 11.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | 637 s · C | serious |
 | 11.5.1.2.23 | Build and replay · Load 9 width 32 · 1.6.2.23 guard | 11.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | 632 s · C | serious |
-| 11.5.1.2.24 | Build and replay · Load 10 width 32 · 1.6.2.24 guard | 11.5.1.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | not measured | redo |
+| 11.5.1.2.24 | Build and replay · Load 10 width 32 · 1.6.2.24 guard | 11.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | 660.48 s · R 1/1 | serious |
 | 11.5.1.2.25 | Build and replay · Load 11 width 32 · 1.6.2.25 guard | 11.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | 612 s · C | serious |
 | 11.5.1.2.26 | Build and replay · Load 12 width 32 · 1.6.2.26 guard | 11.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | 644 s · C | serious |
 | 11.5.1.2.27 | Build and replay · Load 13 width 32 · 1.6.2.27 guard | 11.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 s | 554 s · C | serious |
@@ -4384,7 +4384,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 11.5.1.3.1 | Build and replay · Shared bank for load 7 | 11.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 20 s | 146 s · C | serious |
 | 11.5.1.3.2 | Build and replay · Shared bank for load 8 | 11.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 20 s | 123 s · C | serious |
 | 11.5.1.3.3 | Build and replay · Shared bank for load 9 | 11.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 20 s | 159 s · C | serious |
-| 11.5.1.3.4 | Build and replay · Shared bank for load 10 | 11.5.1.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 20 s | not measured | redo |
+| 11.5.1.3.4 | Build and replay · Shared bank for load 10 | 11.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 20 s | 57.11 s · R 3/3 | serious |
 | 11.5.1.3.5 | Build and replay · Shared bank for load 11 | 11.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 20 s | 108 s · C | serious |
 | 11.5.1.3.6 | Build and replay · Shared bank for load 12 | 11.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 20 s | 119 s · C | serious |
 | 11.5.1.3.7 | Build and replay · Shared bank for load 13 | 11.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 20 s | 117 s · C | serious |
@@ -4407,12 +4407,12 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 11.5.1.6 | Build and replay · FullLow and EBank | 11.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 620 s | 2,719 s · C | serious |
 | 11.5.1.7 | Build and replay · Dispatch and shared Product lemmas | 11.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 340 s | 93 s · C | redo |
 | 11.5.2 | Build and replay · Heavy bills | 11.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyGateEstimate2752 at `756a6b068` | 6,900 s | not measured | serious |
-| 11.5.2.1 | Build and replay · H3 | 11.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyGateEstimate2752 at `756a6b068` · HeavyLoadCuts2752 `443b9f86d` 2,279–6,236 s proxy | 4,000 s | not measured | redesign |
+| 11.5.2.1 | Build and replay · H3 | 11.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyGateEstimate2752 at `756a6b068` · HeavyProjectedLoads2752 `9f80de08f` 891–2,438 s proxy | 4,000 s | not measured | redesign |
 | 11.5.2.2 | Build and replay · H2m | 11.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 1,100 s | not measured | redo |
-| 11.5.2.3 | Build and replay · H2 | 11.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 1,000 s | not measured | redo |
-| 11.5.2.4 | Build and replay · H1 | 11.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 800 s | not measured | redo |
+| 11.5.2.3 | Build and replay · H2 | 11.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · 4,380 s front proxy alone | 1,000 s | not measured | serious |
+| 11.5.2.4 | Build and replay · H1 | 11.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · 446–5,516 s dense proxy | 800 s | not measured | redesign |
 | 11.5.3 | Build and replay · Reader and comparisons | 11.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 2,400 s | 672 s · C | redo |
-| 11.5.3.1 | Build and replay · Physical cache and menu | 11.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 490 s | not measured | redo |
+| 11.5.3.1 | Build and replay · Physical cache and menu | 11.5.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 490 s | 771.87 s · R 20/90 | redesign |
 | 11.5.3.2 | Build and replay · Measure and lookup | 11.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 460 s | not measured | redo |
 | 11.5.3.3 | Build and replay · Nonce and release | 11.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 490 s | not measured | redo |
 | 11.5.3.4 | Build and replay · Payment and ring read | 11.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 490 s | not measured | redo |
@@ -4420,17 +4420,17 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 11.5.4 | Build and replay · Retained bill | 11.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 1,400 s | not measured | redo |
 | 11.5.4.1 | Build and replay · Direct cases | 11.5.4 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 300 s | not measured | redo |
 | 11.5.4.2 | Build and replay · Walk cases | 11.5.4 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 1,100 s | not measured | redo |
-| 11.5.5 | Build and replay · Interior bill | 11.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` | 2,700 s | not measured | redesign |
+| 11.5.5 | Build and replay · Interior bill | 11.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` · 3,919 s dense at 10 μs | 2,700 s | not measured | redesign |
 | 11.5.5.1 | Build and replay · First profiles | 11.5.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` | 900 s | not measured | redo |
 | 11.5.5.2 | Build and replay · Ordinary transitions | 11.5.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` | 1,200 s | not measured | redo |
 | 11.5.5.3 | Build and replay · History, tags and readout | 11.5.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` | 600 s | not measured | redo |
-| 11.5.6 | Build and replay · Late bill | 11.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 2,100 s | not measured | redo |
-| 11.5.6.1 | Build and replay · Direct | 11.5.6 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 600 s | not measured | redo |
+| 11.5.6 | Build and replay · Late bill | 11.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · about 3,000 s isolated sample | 2,100 s | not measured | redesign |
+| 11.5.6.1 | Build and replay · Direct | 11.5.6 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · 2,489.11 s pooled families alone | 600 s | not measured | serious |
 | 11.5.6.2 | Build and replay · Incomplete | 11.5.6 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 1,200 s | not measured | redo |
 | 11.5.6.3 | Build and replay · WalkGuardGrid and totals | 11.5.6 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 300 s | not measured | redo |
 | 11.5.7 | Build and replay · Signer | 11.5 | 2 | astra-w23 | low | S | SignerCensusEstimates2752 · bramcohen/w2-a5-census `7d9904a83` | 1,400 s | 24,644.02 serial s · 596 matched, incl. shared · SignerCensusEstimates2752 | serious |
-| 11.5.7.1 | Build and replay · A5 and lower builders | 11.5.7 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 600 s | not measured | redo |
-| 11.5.7.2 | Build and replay · Cap and owner walk | 11.5.7 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 500 s | not measured | redo |
+| 11.5.7.1 | Build and replay · A5 and lower builders | 11.5.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 600 s | 766.29 s · R 20/444 | redesign |
+| 11.5.7.2 | Build and replay · Cap and owner walk | 11.5.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 500 s | 1,712.30 s · R 37/300 | serious |
 | 11.5.7.3 | Build and replay · Issue wire and signer closure | 11.5.7 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 300 s | not measured | redo |
 | 11.5.8 | Build and replay · Image, keygen and verifier | 11.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 900 s | not measured | redo |
 | 11.5.8.1 | Build and replay · Image and switch | 11.5.8 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 300 s | not measured | redo |
@@ -4517,7 +4517,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 12.5 | Peak · Allocation | 12 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 2 × 10 GiB | 15.8 GB · C incl. failure | redesign |
 | 12.5.1 | Peak · FinalPProduct | 12.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 15.8 GB · C incl. failure | redesign |
 | 12.5.1.1 | Peak · Product cells excluding guard bundles | 12.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 10.0 GB · C | redo |
-| 12.5.1.1.1 | Peak · Load 6 width 16 · 1.6.2.1 | 12.5.1.1 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
+| 12.5.1.1.1 | Peak · Load 6 width 16 · 1.6.2.1 | 12.5.1.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 11,711,283,200 B · R 11/11 | redesign |
 | 12.5.1.1.2 | Peak · Load 7 width 16 · 1.6.2.2 | 12.5.1.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 7.9 GB · C | redo |
 | 12.5.1.1.3 | Peak · Load 8 width 16 · 1.6.2.3 | 12.5.1.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 8.8 GB · C | redo |
 | 12.5.1.1.4 | Peak · Load 9 width 16 · 1.6.2.4 | 12.5.1.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 10.0 GB · C | redo |
@@ -4558,11 +4558,11 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 12.5.1.1.39 | Peak · Load 25 width 32 · 1.6.2.39 | 12.5.1.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 9.8 GB · C | redo |
 | 12.5.1.1.40 | Peak · Load 26 width 32 · 1.6.2.40 | 12.5.1.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 10.0 GB · C | redo |
 | 12.5.1.2 | Peak · Cell guard bundles | 12.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 8.8 GB · C | redo |
-| 12.5.1.2.1 | Peak · Load 6 width 16 · 1.6.2.1 guard | 12.5.1.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
+| 12.5.1.2.1 | Peak · Load 6 width 16 · 1.6.2.1 guard | 12.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6,886,457,344 B · R 2/3 | redo |
 | 12.5.1.2.2 | Peak · Load 7 width 16 · 1.6.2.2 guard | 12.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 7.9 GB · C | redo |
 | 12.5.1.2.3 | Peak · Load 8 width 16 · 1.6.2.3 guard | 12.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 8.8 GB · C | redo |
 | 12.5.1.2.4 | Peak · Load 9 width 16 · 1.6.2.4 guard | 12.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 7.5 GB · C | redo |
-| 12.5.1.2.5 | Peak · Load 10 width 16 · 1.6.2.5 guard | 12.5.1.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
+| 12.5.1.2.5 | Peak · Load 10 width 16 · 1.6.2.5 guard | 12.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 8,098,512,896 B · R 1/1 | redo |
 | 12.5.1.2.6 | Peak · Load 11 width 16 · 1.6.2.6 guard | 12.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 7.5 GB · C | redo |
 | 12.5.1.2.7 | Peak · Load 12 width 16 · 1.6.2.7 guard | 12.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 7.7 GB · C | redo |
 | 12.5.1.2.8 | Peak · Load 13 width 16 · 1.6.2.8 guard | 12.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 7.6 GB · C | redo |
@@ -4581,7 +4581,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 12.5.1.2.21 | Peak · Load 26 width 16 · 1.6.2.21 guard | 12.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 7.7 GB · C | redo |
 | 12.5.1.2.22 | Peak · Load 27 width 16 · 1.6.2.22 guard | 12.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 7.7 GB · C | redo |
 | 12.5.1.2.23 | Peak · Load 9 width 32 · 1.6.2.23 guard | 12.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 7.6 GB · C | redo |
-| 12.5.1.2.24 | Peak · Load 10 width 32 · 1.6.2.24 guard | 12.5.1.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
+| 12.5.1.2.24 | Peak · Load 10 width 32 · 1.6.2.24 guard | 12.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 7,857,848,320 B · R 1/1 | redo |
 | 12.5.1.2.25 | Peak · Load 11 width 32 · 1.6.2.25 guard | 12.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 7.5 GB · C | redo |
 | 12.5.1.2.26 | Peak · Load 12 width 32 · 1.6.2.26 guard | 12.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 7.5 GB · C | redo |
 | 12.5.1.2.27 | Peak · Load 13 width 32 · 1.6.2.27 guard | 12.5.1.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 7.6 GB · C | redo |
@@ -4602,7 +4602,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 12.5.1.3.1 | Peak · Shared bank for load 7 | 12.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.4 GB · C | redo |
 | 12.5.1.3.2 | Peak · Shared bank for load 8 | 12.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.4 GB · C | redo |
 | 12.5.1.3.3 | Peak · Shared bank for load 9 | 12.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.4 GB · C | redo |
-| 12.5.1.3.4 | Peak · Shared bank for load 10 | 12.5.1.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
+| 12.5.1.3.4 | Peak · Shared bank for load 10 | 12.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6,884,196,352 B · R 3/3 | redo |
 | 12.5.1.3.5 | Peak · Shared bank for load 11 | 12.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.4 GB · C | redo |
 | 12.5.1.3.6 | Peak · Shared bank for load 12 | 12.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.4 GB · C | redo |
 | 12.5.1.3.7 | Peak · Shared bank for load 13 | 12.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.4 GB · C | redo |
@@ -4625,12 +4625,12 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 12.5.1.6 | Peak · FullLow and EBank | 12.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 11.5 GB · C | redesign |
 | 12.5.1.7 | Peak · Dispatch and shared Product lemmas | 12.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.5 GB · C | redo |
 | 12.5.2 | Peak · Heavy bills | 12.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 10 GiB per process | not measured | redo |
-| 12.5.2.1 | Peak · H3 | 12.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyGateEstimate2752 at `756a6b068` · HeavyLoadCuts2752 `443b9f86d` 6.86 GiB proxy before overhead | 10 GiB per process | not measured | redesign |
+| 12.5.2.1 | Peak · H3 | 12.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyGateEstimate2752 at `756a6b068` · HeavyProjectedLoads2752 `9f80de08f` 3.59 GiB proxy before overhead | 10 GiB per process | not measured | redesign |
 | 12.5.2.2 | Peak · H2m | 12.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 10 GiB per process | not measured | redo |
-| 12.5.2.3 | Peak · H2 | 12.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 10 GiB per process | not measured | redo |
+| 12.5.2.3 | Peak · H2 | 12.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · 6.6 GB cached front component | 10 GiB per process | not measured | redo |
 | 12.5.2.4 | Peak · H1 | 12.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 10 GiB per process | not measured | redo |
 | 12.5.3 | Peak · Reader and comparisons | 12.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.5 GB · C | redo |
-| 12.5.3.1 | Peak · Physical cache and menu | 12.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
+| 12.5.3.1 | Peak · Physical cache and menu | 12.5.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6,438,633,472 B · R 20/90 | redo |
 | 12.5.3.2 | Peak · Measure and lookup | 12.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
 | 12.5.3.3 | Peak · Nonce and release | 12.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
 | 12.5.3.4 | Peak · Payment and ring read | 12.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
@@ -4638,17 +4638,17 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 12.5.4 | Peak · Retained bill | 12.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
 | 12.5.4.1 | Peak · Direct cases | 12.5.4 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
 | 12.5.4.2 | Peak · Walk cases | 12.5.4 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
-| 12.5.5 | Peak · Interior bill | 12.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` | 10 GiB per process | not measured | redo |
+| 12.5.5 | Peak · Interior bill | 12.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` · 314,376,832 B dense payload | 10 GiB per process | not measured | redo |
 | 12.5.5.1 | Peak · First profiles | 12.5.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` | 10 GiB per process | not measured | redo |
 | 12.5.5.2 | Peak · Ordinary transitions | 12.5.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` | 10 GiB per process | not measured | redo |
 | 12.5.5.3 | Peak · History, tags and readout | 12.5.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` | 10 GiB per process | not measured | redo |
-| 12.5.6 | Peak · Late bill | 12.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
-| 12.5.6.1 | Peak · Direct | 12.5.6 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
+| 12.5.6 | Peak · Late bill | 12.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · 6,112 MiB isolated sample | 10 GiB per process | not measured | redo |
+| 12.5.6.1 | Peak · Direct | 12.5.6 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · 6,112 MiB pooled sample | 10 GiB per process | not measured | redo |
 | 12.5.6.2 | Peak · Incomplete | 12.5.6 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
 | 12.5.6.3 | Peak · WalkGuardGrid and totals | 12.5.6 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
 | 12.5.7 | Peak · Signer | 12.5 | 2 | astra-w23 | low | S | SignerCensusEstimates2752 · bramcohen/w2-a5-census `7d9904a83` | 10 GiB per process | 7,747,715,072 B RSS · 606 matched · SignerCensusEstimates2752 | redo |
-| 12.5.7.1 | Peak · A5 and lower builders | 12.5.7 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
-| 12.5.7.2 | Peak · Cap and owner walk | 12.5.7 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
+| 12.5.7.1 | Peak · A5 and lower builders | 12.5.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6,543,245,312 B · R 20/444 | redo |
+| 12.5.7.2 | Peak · Cap and owner walk | 12.5.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 7,131,152,384 B · R 38/300 | redo |
 | 12.5.7.3 | Peak · Issue wire and signer closure | 12.5.7 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
 | 12.5.8 | Peak · Image, keygen and verifier | 12.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
 | 12.5.8.1 | Peak · Image and switch | 12.5.8 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |

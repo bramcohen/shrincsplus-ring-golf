@@ -150,8 +150,55 @@ inside shared modules can still cost time and memory for individual
 indices. Keep the allocations until a build measures the shared work.
 
 The revised cuts in HeavyLoadCuts2752 at `443b9f86d` give 59,241,594
-runs or 4,282,651 blocks with the same wiring estimate. The ledger
+runs or 4,282,651 blocks with the same wiring estimate. The earlier estimate
 uses this scenario. At the two proxy rates it gives 2,279–6,236 s
 for two passes and at one KiB per run it gives a 6.86 GiB largest
 group. This remains conditional on proving the extension and checking
 the endpoints. For the Product sample see [Product work](ProductWork2752.md).
+
+## Supplementary sample R
+
+Run [ResourceSamples2752.py](scripts/ResourceSamples2752.py) with the
+queue builds directory as its one argument. The report SHA256 is
+`10ba0adf26583b15b61fe37f3e2a1b38dc64d218af25aa67be700642b8ec13e3`.
+The script pins three jobs and each source revision. Its group numbers
+are the suffixes after 10.7, 11.5 or 12.5. The filenames are disjoint
+within R. They can overlap S, C, other workers' inventories and the
+Heavy donor set. Do not add the samples to any parent totals.
+
+R counts source bytes under the given prefixes. For timing and RSS
+it additionally requires the queued source file to match the Git blob
+by SHA256. Use the minimum single reported real time per module with
+an olean and no logged error. Use maximum reported resident bytes
+including failed attempts. Each fraction is covered modules divided
+by candidate modules. A missing sample gives no estimate. Matching
+source does not establish equal dependencies or build conditions.
+
+The reader and signer prefixes are partial inventories. The retained
+direct bucket includes Retained front infrastructure. The walk bucket
+includes Source. For the interior split, use BandSieve as the first
+profile proxy, the other main Interior sources as the transition
+proxy, and History and Param on the separate history branch as the
+remaining proxy. For late use LateDirect, ChainLateProof and LateProduct,
+then the port and fold. These filename proxies can include unused
+proofs. The family splits reproduce the three LowBillDimensions2752
+byte totals. Keep existing S or C measurements in preference to R.
+
+R finds 849.31 s for 11 load-6 modules outside the guard bundle.
+Their maximum of 11,711,283,200 bytes exceeds the proposed per-process
+target. At load 10 the StepG bundles alone take 673.19 and 660.48 s.
+Even 20 of the 90 candidate physical reader files take 771.87 s,
+above their 490 s allocation.
+
+For H1 and H2 use the sweep and front estimates in HeavyGateEstimate2752
+at `756a6b068` and HeavyResourceChecks2752. Use the Heavy donor bucket
+jointly for H2m and H3. HeavyProjectedLoads2752 at `9f80de08f` gives
+the current H3 scenario, with 891–2,438 s at 52,000–19,000 runs/s and
+3.59 GiB at one KiB per run. At 4,200 runs/s it would take 11,028 s.
+The earlier wiring allowance excludes new masks and proofs.
+
+The interior memory scenario in LowBillDimensions2752 assumes 128
+bytes per coefficient for the largest dense shard. For late, the
+five pooled times in [LateDirectRateCache](LateDirectRateCache.md)
+sum to 2,489.11 s before the opening and other work. The peak sample
+and all these estimates still need confirmation on the integrated run.
