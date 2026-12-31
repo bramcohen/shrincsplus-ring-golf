@@ -156,6 +156,12 @@ def signer_peaks(builds):
     print('signer RSS',len(hits),digest,max(hits.values())/G)
     for m,x in hits.items():rss[m]=max(rss[m],x)
 signer_peaks(Path(sys.argv[3]))
+refresh=next((a.split('=',1)[1] for a in sys.argv if a.startswith('--update=')),None)
+if refresh:
+    for row in lines(refresh,'2a1e4347006a3d23580e366352ce12c0d29814298e0de9de3e78b4776f581c65'):
+        m,c,u,s,r=row.split()
+        assert m in g
+        rss[m]=max(rss[m],int(r))
 print('measured',sum(rss[m]>0 for m in g),sum(rss[m]>7*G for m in g),sum(max(0,rss[m]-7*G) for m in g)/G)
 print('top',sorted([(round(rss[m]/G,3),m) for m in g],reverse=True)[:9])
 print('raw',len(graph),sum(sizes[m] for m in graph),len(g.keys()-core))
@@ -322,5 +328,7 @@ def report(lim):
         Path(sys.argv[4]+f'.{len(packs)}.tsv').write_bytes(data)
 
 limits = [3.8125] if '--keep' in sys.argv else [3.25,3,3.125]
-for lim in ([3.25,3.4375] if shard else limits):
+if shard:
+    limits = [3.0,3.25,3.4375] if refresh else [3.25,3.4375]
+for lim in limits:
     report(lim)
