@@ -10049,6 +10049,7 @@ globs = [
   "Uniform2752NonceReachedInputs",
   "Uniform2752NonceReachedPairs",
   "Uniform2752NonceReachedReads",
+  "Uniform2752NonceReachedRow",
   "Uniform2752NonceReadBank",
   "Uniform2752NonceReadCarry",
   "Uniform2752NonceReadChain",
