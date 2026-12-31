@@ -99,3 +99,22 @@ expensive, or memory may accumulate across the 24 checks. Test the
 original bodies in four groups of six to distinguish those cases
 before applying window bisection broadly. Comparator replay remains
 unmeasured.
+
+## Full-file comparison
+
+The next comparison retains all 24 windows, in the original order
+of six, nine, fourteen or eighteen cells. Each arm has the same
+24 public propositions in its own namespace, the same RunHitAppend
+import, and the original options. For the bisected arm, take the
+first window of length floor(n/2) and the second of length n−floor(n/2)
+starting at lo+floor(n/2). Apply the proved append identity to each
+pair. The eight lengths total 74 per column and 222 cells in each
+arm. The old index range is covered exactly, including its last
+index 73. The control uses 24 closed decisions, the bisect uses
+48, and neither changes the arithmetic or assumes that memory
+scales with the number of cells. Put axiom reporting after the
+theorem sequence in both arms.
+
+Run the two targets serially at the same Linux memory setting.
+Retain failed process logs. Compare the RSS and limit exits against
+the isolated one-window pilot and the historical full Step9 log.
