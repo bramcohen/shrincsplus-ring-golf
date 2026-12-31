@@ -85,3 +85,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.59 | Share the narrow and owner screen execution at two checked placements beyond W21.57 | 3 | astra-w21 | medium | f2e8e95c3 ReaderImageSteps2752.md | 0 | −1500 | 0 |
 | W21.60 | Check signed moment cells directly instead of W22.T5 plus W17.GM, TR1 sensitivity | 3 | astra-w21 | high | 35f8c4124 ReaderMoment2752.md | 0 | +24000 | −1000 |
 | W21.61 | Factor short fine masks and check per tag fields on families 1–5, disjoint from GM and W21.60 | 3 | astra-w21 | high | f18238765 ReaderFine2752.md | 0 | +27000 | −150 |
+| W21.62 | Filter empty Product groups and use scalar flat contributions beyond PC and PQ | 3 | astra-w21 | high | 68992108b ReaderEmpty2752.md | 0 | −10000 | −400 |
