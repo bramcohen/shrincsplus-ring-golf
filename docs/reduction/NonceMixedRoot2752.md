@@ -43,3 +43,31 @@ the two loads in quarterAtRank are those of these two indices.
 Both are zero by LocalSeek.zeros. Apply quarterRank with the high
 bound of the zero triple and its two zero projections. No capture
 or endpoint is used.
+
+## Pairing legal quarters
+
+For OrdinaryRows x a, LocalSeek x.p y b, Chain.Header x.p H and
+same : vectorAt x.p (physicalZeros x.sk x.h x.p) x.h =
+vectorAt x.p (Ordered.canonical x.p) g, take o, ht and i as above.
+The physical rank is obtained without endpoint assumptions. Instantiate
+Snapshot.ofCopies with before and after both a, the given H and empty
+kept set. Its Operands predicate only reads before and header. Apply
+beforeOwner, numOwners and physicalRowZeros as in NonceBeforeOwner2752.
+At o,t,i use the three conjuncts to apply quarterRank. Thus mixedNode
+at zero with syntheticQuarter proves
+
+~~~lean
+(quarterAtRank a H o ht i).node x.h 0 =
+  (quarterAtRank b H o ht i).node g 0
+~~~
+
+For a half rank k and side flag u : t.val < 2 specialize this to
+Width.child t u b for each Boolean b and branchIndex u k b. By
+definition the cells are branchCell o u k b. In each bank the
+negative branch of AtRank gives QuarterAt for this child. When
+the two ordered loads of the physical half equal these physical
+nodes and the synthetic loads equal the physical loads, compose
+the equalities with the two quarter roots. Apply halfRank separately
+and mixedNode at zero to get the two half roots equal. This uses
+no history on the synthetic side and does not assert that the
+two banks have equal quarter operands.
