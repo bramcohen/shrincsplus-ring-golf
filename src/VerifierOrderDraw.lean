@@ -21,8 +21,12 @@ private theorem endAt : CodeAt image 11984 (layers.drop 952) :=
 theorem drawAt : CodeAt image 8188 draw :=
   CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl
 
-shrincs_block initial := symRun {} (layers.take 3) 8176 3
-shrincs_block back := symRun {} (layers.drop 952) 11984 4
+abbrev initial.res : Result := eval% ((symRun {} (layers.take 3) 8176 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem initial : (symRun {} (layers.take 3) 8176 3) = some initial.res := Eq.refl (some initial.res)
+#print axioms initial
+abbrev back.res : Result := eval% ((symRun {} (layers.drop 952) 11984 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem back : (symRun {} (layers.drop 952) 11984 4) = some back.res := Eq.refl (some back.res)
+#print axioms back
 
 def row (l : ℕ) := BitVec.ofNat 64 (rows + 272*l)
 def updates : List Reg := [.x3,.x4,.x23]

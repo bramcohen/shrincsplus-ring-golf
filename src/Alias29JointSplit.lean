@@ -127,16 +127,36 @@ private def uwF : List (BitVec 32) := (CODE_unrank_wots.drop 32).take 3
 private def uwG : List (BitVec 32) := (CODE_unrank_wots.drop 36).take 5
 private def uwH : List (BitVec 32) := (CODE_unrank_wots.drop 42).take 3
 private def uwR : List (BitVec 32) := (CODE_unrank_wots.drop 46).take 6
-shrincs_block uwPs := symRun {} uwP 0x1000#64 30
-shrincs_block uwQs := symRun {} uwQ 0x1000#64 30
-shrincs_block uwAs := symRun {} uwA 0x1000#64 30
-shrincs_block uwBs := symRun {} uwB 0x1000#64 30
-shrincs_block uwCs := symRun {} uwC 0x1000#64 30
-shrincs_block uwDs := symRun {} uwD 0x1000#64 30
-shrincs_block uwFs := symRun {} uwF 0x1000#64 30
-shrincs_block uwGs := symRun {} uwG 0x1000#64 30
-shrincs_block uwHs := symRun {} uwH 0x1000#64 30
-shrincs_block uwRs := symRun {} uwR 0x1000#64 30
+abbrev uwPs.res : Result := eval% ((symRun {} uwP 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem uwPs : (symRun {} uwP 0x1000#64 30) = some uwPs.res := Eq.refl (some uwPs.res)
+#print axioms uwPs
+abbrev uwQs.res : Result := eval% ((symRun {} uwQ 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem uwQs : (symRun {} uwQ 0x1000#64 30) = some uwQs.res := Eq.refl (some uwQs.res)
+#print axioms uwQs
+abbrev uwAs.res : Result := eval% ((symRun {} uwA 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem uwAs : (symRun {} uwA 0x1000#64 30) = some uwAs.res := Eq.refl (some uwAs.res)
+#print axioms uwAs
+abbrev uwBs.res : Result := eval% ((symRun {} uwB 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem uwBs : (symRun {} uwB 0x1000#64 30) = some uwBs.res := Eq.refl (some uwBs.res)
+#print axioms uwBs
+abbrev uwCs.res : Result := eval% ((symRun {} uwC 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem uwCs : (symRun {} uwC 0x1000#64 30) = some uwCs.res := Eq.refl (some uwCs.res)
+#print axioms uwCs
+abbrev uwDs.res : Result := eval% ((symRun {} uwD 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem uwDs : (symRun {} uwD 0x1000#64 30) = some uwDs.res := Eq.refl (some uwDs.res)
+#print axioms uwDs
+abbrev uwFs.res : Result := eval% ((symRun {} uwF 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem uwFs : (symRun {} uwF 0x1000#64 30) = some uwFs.res := Eq.refl (some uwFs.res)
+#print axioms uwFs
+abbrev uwGs.res : Result := eval% ((symRun {} uwG 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem uwGs : (symRun {} uwG 0x1000#64 30) = some uwGs.res := Eq.refl (some uwGs.res)
+#print axioms uwGs
+abbrev uwHs.res : Result := eval% ((symRun {} uwH 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem uwHs : (symRun {} uwH 0x1000#64 30) = some uwHs.res := Eq.refl (some uwHs.res)
+#print axioms uwHs
+abbrev uwRs.res : Result := eval% ((symRun {} uwR 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem uwRs : (symRun {} uwR 0x1000#64 30) = some uwRs.res := Eq.refl (some uwRs.res)
+#print axioms uwRs
 private theorem uwPi : allPcIndep uwP = true := rfl
 private theorem uwQi : allPcIndep uwQ = true := rfl
 private theorem uwAi : allPcIndep uwA = true := rfl

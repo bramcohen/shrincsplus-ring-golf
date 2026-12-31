@@ -20,7 +20,9 @@ theorem sig_at : CodeAt program 0x6248 loop :=
 theorem acc_at : CodeAt program 0x6260 loop :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block zero := symRun {} loop 4096 3
+abbrev zero.res : Result := eval% ((symRun {} loop 4096 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem zero : (symRun {} loop 4096 3) = some zero.res := Eq.refl (some zero.res)
+#print axioms zero
 
 def cursor (s : MachineState) := s.getReg .x11
 def limit (s : MachineState) := s.getReg .x12

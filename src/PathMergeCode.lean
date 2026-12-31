@@ -110,8 +110,12 @@ def reduce : List (BitVec 32) := [
 
 def code : List (BitVec 32) := prepare ++ [0x73] ++ reduce ++ [0x8067]
 
-shrincs_block pre := symRun {} prepare 0x1000#64 18
-shrincs_block post := symRun {} reduce 0x1000#64 11
+abbrev pre.res : Result := eval% ((symRun {} prepare 0x1000#64 18).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pre : (symRun {} prepare 0x1000#64 18) = some pre.res := Eq.refl (some pre.res)
+#print axioms pre
+abbrev post.res : Result := eval% ((symRun {} reduce 0x1000#64 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem post : (symRun {} reduce 0x1000#64 11) = some post.res := Eq.refl (some post.res)
+#print axioms post
 
 def clobber : List Reg := [.x1, .x5, .x6, .x7, .x10, .x11, .x12]
 

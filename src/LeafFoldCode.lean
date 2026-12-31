@@ -59,18 +59,42 @@ theorem left_at (m : Mode) : CodeAt m.image (site m 144) leftCode := part m 33 1
 theorem right_at (m : Mode) : CodeAt m.image (site m 192) rightCode := part m 45 8 (by decide)
 theorem pad_at (m : Mode) : CodeAt m.image (site m 224) padCode := part m 53 2 (by decide)
 
-shrincs_block early := symRun {} firstCode 0x1000 5
-shrincs_block middle := symRun {} middleCode 0x1000 3
-shrincs_block late := symRun {} lateCode 0x1000 2
-shrincs_block decStep := symRun {} decCode 0x1000 1
-shrincs_block test := symRun {} testCode 0x1000 2
-shrincs_block flip := symRun {} flipCode 0x1000 4
-shrincs_block finalPair := symRun {} lastCode 0x1000 2
-shrincs_block rotate := symRun {} rotateCode 0x1000 12
-shrincs_block shift := symRun {} shiftCode 0x1000 2
-shrincs_block loadLeft := symRun {noAlias := true} leftCode 0x1000 12
-shrincs_block loadRight := symRun {noAlias := true} rightCode 0x1000 8
-shrincs_block pad := symRun {} padCode 0x1000 2
+abbrev early.res : Result := eval% ((symRun {} firstCode 0x1000 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem early : (symRun {} firstCode 0x1000 5) = some early.res := Eq.refl (some early.res)
+#print axioms early
+abbrev middle.res : Result := eval% ((symRun {} middleCode 0x1000 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem middle : (symRun {} middleCode 0x1000 3) = some middle.res := Eq.refl (some middle.res)
+#print axioms middle
+abbrev late.res : Result := eval% ((symRun {} lateCode 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem late : (symRun {} lateCode 0x1000 2) = some late.res := Eq.refl (some late.res)
+#print axioms late
+abbrev decStep.res : Result := eval% ((symRun {} decCode 0x1000 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem decStep : (symRun {} decCode 0x1000 1) = some decStep.res := Eq.refl (some decStep.res)
+#print axioms decStep
+abbrev test.res : Result := eval% ((symRun {} testCode 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem test : (symRun {} testCode 0x1000 2) = some test.res := Eq.refl (some test.res)
+#print axioms test
+abbrev flip.res : Result := eval% ((symRun {} flipCode 0x1000 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem flip : (symRun {} flipCode 0x1000 4) = some flip.res := Eq.refl (some flip.res)
+#print axioms flip
+abbrev finalPair.res : Result := eval% ((symRun {} lastCode 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem finalPair : (symRun {} lastCode 0x1000 2) = some finalPair.res := Eq.refl (some finalPair.res)
+#print axioms finalPair
+abbrev rotate.res : Result := eval% ((symRun {} rotateCode 0x1000 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rotate : (symRun {} rotateCode 0x1000 12) = some rotate.res := Eq.refl (some rotate.res)
+#print axioms rotate
+abbrev shift.res : Result := eval% ((symRun {} shiftCode 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem shift : (symRun {} shiftCode 0x1000 2) = some shift.res := Eq.refl (some shift.res)
+#print axioms shift
+abbrev loadLeft.res : Result := eval% ((symRun {noAlias := true} leftCode 0x1000 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem loadLeft : (symRun {noAlias := true} leftCode 0x1000 12) = some loadLeft.res := Eq.refl (some loadLeft.res)
+#print axioms loadLeft
+abbrev loadRight.res : Result := eval% ((symRun {noAlias := true} rightCode 0x1000 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem loadRight : (symRun {noAlias := true} rightCode 0x1000 8) = some loadRight.res := Eq.refl (some loadRight.res)
+#print axioms loadRight
+abbrev pad.res : Result := eval% ((symRun {} padCode 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pad : (symRun {} padCode 0x1000 2) = some pad.res := Eq.refl (some pad.res)
+#print axioms pad
 
 #print axioms first_at
 #print axioms pad_at

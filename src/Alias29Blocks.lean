@@ -15,7 +15,9 @@ abbrev p0 := 0x11b8#64
 def c0 := window packed 110 12
 theorem at0 : CodeAt Sign.image p0 c0 :=
   codeWindow Sign.image p0 packed 3322 110 12 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b0 := symRun {} c0 p0 13
+abbrev b0.res : Result := eval% ((symRun {} c0 p0 13).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b0 : (symRun {} c0 p0 13) = some b0.res := Eq.refl (some b0.res)
+#print axioms b0
 theorem run0 (s : MachineState) (hp : s.pc = p0) (ho : b0.res.obligs s) :
     Steps Sign.image s 11 11 (b0.res.toState s) :=
   symRun_sound b0 at0 s hp ho
@@ -24,7 +26,9 @@ abbrev p1 := 0x11e8#64
 def c1 := window packed 122 3
 theorem at1 : CodeAt Sign.image p1 c1 :=
   codeWindow Sign.image p1 packed 3322 122 3 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b1 := symRun {} c1 p1 4
+abbrev b1.res : Result := eval% ((symRun {} c1 p1 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b1 : (symRun {} c1 p1 4) = some b1.res := Eq.refl (some b1.res)
+#print axioms b1
 theorem run1 (s : MachineState) (hp : s.pc = p1) (ho : b1.res.obligs s) :
     Steps Sign.image s 3 3 (b1.res.toState s) :=
   symRun_sound b1 at1 s hp ho
@@ -35,7 +39,9 @@ abbrev p2 := 0x11f4#64
 def c2 := window packed 125 3
 theorem at2 : CodeAt Sign.image p2 c2 :=
   codeWindow Sign.image p2 packed 3322 125 3 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b2 := symRun {} c2 p2 4
+abbrev b2.res : Result := eval% ((symRun {} c2 p2 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b2 : (symRun {} c2 p2 4) = some b2.res := Eq.refl (some b2.res)
+#print axioms b2
 theorem run2 (s : MachineState) (hp : s.pc = p2) (ho : b2.res.obligs s) :
     Steps Sign.image s 3 3 (b2.res.toState s) :=
   symRun_sound b2 at2 s hp ho
@@ -46,7 +52,9 @@ abbrev p3 := 0x1200#64
 def c3 := window packed 128 3
 theorem at3 : CodeAt Sign.image p3 c3 :=
   codeWindow Sign.image p3 packed 3322 128 3 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b3 := symRun {} c3 p3 4
+abbrev b3.res : Result := eval% ((symRun {} c3 p3 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b3 : (symRun {} c3 p3 4) = some b3.res := Eq.refl (some b3.res)
+#print axioms b3
 theorem run3 (s : MachineState) (hp : s.pc = p3) (ho : b3.res.obligs s) :
     Steps Sign.image s 3 3 (b3.res.toState s) :=
   symRun_sound b3 at3 s hp ho
@@ -57,7 +65,9 @@ abbrev p4 := 0x120c#64
 def c4 := window packed 131 5
 theorem at4 : CodeAt Sign.image p4 c4 :=
   codeWindow Sign.image p4 packed 3322 131 5 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b4 := symRun {} c4 p4 6
+abbrev b4.res : Result := eval% ((symRun {} c4 p4 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b4 : (symRun {} c4 p4 6) = some b4.res := Eq.refl (some b4.res)
+#print axioms b4
 theorem run4 (s : MachineState) (hp : s.pc = p4) (ho : b4.res.obligs s) :
     Steps Sign.image s 5 14 (b4.res.toState s) :=
   symRun_sound b4 at4 s hp ho
@@ -68,7 +78,9 @@ abbrev p5 := 0x1220#64
 def c5 := window packed 136 8
 theorem at5 : CodeAt Sign.image p5 c5 :=
   codeWindow Sign.image p5 packed 3322 136 8 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b5 := symRun {} c5 p5 9
+abbrev b5.res : Result := eval% ((symRun {} c5 p5 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b5 : (symRun {} c5 p5 9) = some b5.res := Eq.refl (some b5.res)
+#print axioms b5
 theorem run5 (s : MachineState) (hp : s.pc = p5) (ho : b5.res.obligs s) :
     Steps Sign.image s 8 23 (b5.res.toState s) :=
   symRun_sound b5 at5 s hp ho
@@ -96,7 +108,9 @@ abbrev p7 := 0x1244#64
 def c7 := window packed 145 12
 theorem at7 : CodeAt Sign.image p7 c7 :=
   codeWindow Sign.image p7 packed 3322 145 12 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b7 := symRun {} c7 p7 13
+abbrev b7.res : Result := eval% ((symRun {} c7 p7 13).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b7 : (symRun {} c7 p7 13) = some b7.res := Eq.refl (some b7.res)
+#print axioms b7
 theorem run7 (s : MachineState) (hp : s.pc = p7) (ho : b7.res.obligs s) :
     Steps Sign.image s 12 15 (b7.res.toState s) :=
   symRun_sound b7 at7 s hp ho
@@ -107,7 +121,9 @@ abbrev p8 := 0x1274#64
 def c8 := window packed 157 4
 theorem at8 : CodeAt Sign.image p8 c8 :=
   codeWindow Sign.image p8 packed 3322 157 4 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b8 := symRun {} c8 p8 5
+abbrev b8.res : Result := eval% ((symRun {} c8 p8 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b8 : (symRun {} c8 p8 5) = some b8.res := Eq.refl (some b8.res)
+#print axioms b8
 theorem run8 (s : MachineState) (hp : s.pc = p8) (ho : b8.res.obligs s) :
     Steps Sign.image s 4 4 (b8.res.toState s) :=
   symRun_sound b8 at8 s hp ho
@@ -118,7 +134,9 @@ abbrev p9 := 0x1284#64
 def c9 := window packed 161 4
 theorem at9 : CodeAt Sign.image p9 c9 :=
   codeWindow Sign.image p9 packed 3322 161 4 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b9 := symRun {} c9 p9 5
+abbrev b9.res : Result := eval% ((symRun {} c9 p9 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b9 : (symRun {} c9 p9 5) = some b9.res := Eq.refl (some b9.res)
+#print axioms b9
 theorem run9 (s : MachineState) (hp : s.pc = p9) (ho : b9.res.obligs s) :
     Steps Sign.image s 4 4 (b9.res.toState s) :=
   symRun_sound b9 at9 s hp ho
@@ -129,7 +147,9 @@ abbrev p10 := 0x1294#64
 def c10 := window packed 165 5
 theorem at10 : CodeAt Sign.image p10 c10 :=
   codeWindow Sign.image p10 packed 3322 165 5 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b10 := symRun {} c10 p10 6
+abbrev b10.res : Result := eval% ((symRun {} c10 p10 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b10 : (symRun {} c10 p10 6) = some b10.res := Eq.refl (some b10.res)
+#print axioms b10
 theorem run10 (s : MachineState) (hp : s.pc = p10) (ho : b10.res.obligs s) :
     Steps Sign.image s 5 5 (b10.res.toState s) :=
   symRun_sound b10 at10 s hp ho
@@ -138,7 +158,9 @@ abbrev p11 := 0x12a8#64
 def c11 := window packed 170 4
 theorem at11 : CodeAt Sign.image p11 c11 :=
   codeWindow Sign.image p11 packed 3322 170 4 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b11 := symRun {} c11 p11 5
+abbrev b11.res : Result := eval% ((symRun {} c11 p11 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b11 : (symRun {} c11 p11 5) = some b11.res := Eq.refl (some b11.res)
+#print axioms b11
 theorem run11 (s : MachineState) (hp : s.pc = p11) (ho : b11.res.obligs s) :
     Steps Sign.image s 4 4 (b11.res.toState s) :=
   symRun_sound b11 at11 s hp ho
@@ -147,7 +169,9 @@ abbrev p12 := 0x12b8#64
 def c12 := window packed 174 4
 theorem at12 : CodeAt Sign.image p12 c12 :=
   codeWindow Sign.image p12 packed 3322 174 4 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b12 := symRun {} c12 p12 5
+abbrev b12.res : Result := eval% ((symRun {} c12 p12 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b12 : (symRun {} c12 p12 5) = some b12.res := Eq.refl (some b12.res)
+#print axioms b12
 theorem run12 (s : MachineState) (hp : s.pc = p12) (ho : b12.res.obligs s) :
     Steps Sign.image s 4 4 (b12.res.toState s) :=
   symRun_sound b12 at12 s hp ho
@@ -156,7 +180,9 @@ abbrev p13 := 0x12c8#64
 def c13 := window packed 178 4
 theorem at13 : CodeAt Sign.image p13 c13 :=
   codeWindow Sign.image p13 packed 3322 178 4 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b13 := symRun {} c13 p13 5
+abbrev b13.res : Result := eval% ((symRun {} c13 p13 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b13 : (symRun {} c13 p13 5) = some b13.res := Eq.refl (some b13.res)
+#print axioms b13
 theorem run13 (s : MachineState) (hp : s.pc = p13) (ho : b13.res.obligs s) :
     Steps Sign.image s 4 4 (b13.res.toState s) :=
   symRun_sound b13 at13 s hp ho
@@ -165,7 +191,9 @@ abbrev p14 := 0x12d8#64
 def c14 := window packed 182 4
 theorem at14 : CodeAt Sign.image p14 c14 :=
   codeWindow Sign.image p14 packed 3322 182 4 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b14 := symRun {} c14 p14 5
+abbrev b14.res : Result := eval% ((symRun {} c14 p14 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b14 : (symRun {} c14 p14 5) = some b14.res := Eq.refl (some b14.res)
+#print axioms b14
 theorem run14 (s : MachineState) (hp : s.pc = p14) (ho : b14.res.obligs s) :
     Steps Sign.image s 4 7 (b14.res.toState s) :=
   symRun_sound b14 at14 s hp ho
@@ -176,7 +204,9 @@ abbrev p15 := 0x12e8#64
 def c15 := window packed 186 1
 theorem at15 : CodeAt Sign.image p15 c15 :=
   codeWindow Sign.image p15 packed 3322 186 1 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b15 := symRun {} c15 p15 2
+abbrev b15.res : Result := eval% ((symRun {} c15 p15 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b15 : (symRun {} c15 p15 2) = some b15.res := Eq.refl (some b15.res)
+#print axioms b15
 theorem run15 (s : MachineState) (hp : s.pc = p15) (ho : b15.res.obligs s) :
     Steps Sign.image s 1 1 (b15.res.toState s) :=
   symRun_sound b15 at15 s hp ho
@@ -187,7 +217,9 @@ abbrev p16 := 0x12ec#64
 def c16 := window packed 187 1
 theorem at16 : CodeAt Sign.image p16 c16 :=
   codeWindow Sign.image p16 packed 3322 187 1 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b16 := symRun {} c16 p16 2
+abbrev b16.res : Result := eval% ((symRun {} c16 p16 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b16 : (symRun {} c16 p16 2) = some b16.res := Eq.refl (some b16.res)
+#print axioms b16
 theorem run16 (s : MachineState) (hp : s.pc = p16) (ho : b16.res.obligs s) :
     Steps Sign.image s 1 1 (b16.res.toState s) :=
   symRun_sound b16 at16 s hp ho
@@ -196,7 +228,9 @@ abbrev p17 := 0x12f0#64
 def c17 := window packed 188 1
 theorem at17 : CodeAt Sign.image p17 c17 :=
   codeWindow Sign.image p17 packed 3322 188 1 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b17 := symRun {} c17 p17 2
+abbrev b17.res : Result := eval% ((symRun {} c17 p17 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b17 : (symRun {} c17 p17 2) = some b17.res := Eq.refl (some b17.res)
+#print axioms b17
 theorem run17 (s : MachineState) (hp : s.pc = p17) (ho : b17.res.obligs s) :
     Steps Sign.image s 1 1 (b17.res.toState s) :=
   symRun_sound b17 at17 s hp ho
@@ -207,7 +241,9 @@ abbrev p18 := 0x12f4#64
 def c18 := window packed 189 8
 theorem at18 : CodeAt Sign.image p18 c18 :=
   codeWindow Sign.image p18 packed 3322 189 8 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b18 := symRun {} c18 p18 9
+abbrev b18.res : Result := eval% ((symRun {} c18 p18 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b18 : (symRun {} c18 p18 9) = some b18.res := Eq.refl (some b18.res)
+#print axioms b18
 theorem run18 (s : MachineState) (hp : s.pc = p18) (ho : b18.res.obligs s) :
     Steps Sign.image s 8 8 (b18.res.toState s) :=
   symRun_sound b18 at18 s hp ho
@@ -218,7 +254,9 @@ abbrev p19 := 0x1314#64
 def c19 := window packed 197 12
 theorem at19 : CodeAt Sign.image p19 c19 :=
   codeWindow Sign.image p19 packed 3322 197 12 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b19 := symRun {} c19 p19 13
+abbrev b19.res : Result := eval% ((symRun {} c19 p19 13).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b19 : (symRun {} c19 p19 13) = some b19.res := Eq.refl (some b19.res)
+#print axioms b19
 theorem run19 (s : MachineState) (hp : s.pc = p19) (ho : b19.res.obligs s) :
     Steps Sign.image s 12 12 (b19.res.toState s) :=
   symRun_sound b19 at19 s hp ho
@@ -229,7 +267,9 @@ abbrev p20 := 0x1344#64
 def c20 := window packed 209 2
 theorem at20 : CodeAt Sign.image p20 c20 :=
   codeWindow Sign.image p20 packed 3322 209 2 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b20 := symRun {} c20 p20 3
+abbrev b20.res : Result := eval% ((symRun {} c20 p20 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b20 : (symRun {} c20 p20 3) = some b20.res := Eq.refl (some b20.res)
+#print axioms b20
 theorem run20 (s : MachineState) (hp : s.pc = p20) (ho : b20.res.obligs s) :
     Steps Sign.image s 2 2 (b20.res.toState s) :=
   symRun_sound b20 at20 s hp ho
@@ -240,7 +280,9 @@ abbrev p21 := 0x134c#64
 def c21 := window packed 211 1
 theorem at21 : CodeAt Sign.image p21 c21 :=
   codeWindow Sign.image p21 packed 3322 211 1 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block b21 := symRun {} c21 p21 2
+abbrev b21.res : Result := eval% ((symRun {} c21 p21 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b21 : (symRun {} c21 p21 2) = some b21.res := Eq.refl (some b21.res)
+#print axioms b21
 theorem run21 (s : MachineState) (hp : s.pc = p21) (ho : b21.res.obligs s) :
     Steps Sign.image s 1 1 (b21.res.toState s) :=
   symRun_sound b21 at21 s hp ho

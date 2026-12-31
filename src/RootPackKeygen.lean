@@ -17,7 +17,9 @@ to 1 and 0 respectively. -/
 def haltCode : List (BitVec 32) :=
   [0x02d03023, 0x02e03423, 0x00100293, 0x00000513, 0x00000073]
 
-shrincs_block publish := symRun ⟨true⟩ (haltCode.take 4) 4096#64 5
+abbrev publish.res : Result := eval% ((symRun ⟨true⟩ (haltCode.take 4) 4096#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem publish : (symRun ⟨true⟩ (haltCode.take 4) 4096#64 5) = some publish.res := Eq.refl (some publish.res)
+#print axioms publish
 
 variable {sub : Submission} {base : Word}
 

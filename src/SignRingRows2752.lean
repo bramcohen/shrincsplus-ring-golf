@@ -15,7 +15,9 @@ variable {s t : MachineState}
 
 variable {d j n : Nat}
 
-shrincs_block swap := symRun {} (part 209 9) (pc 209) 9
+abbrev swap.res : Result := eval% ((symRun {} (part 209 9) (pc 209) 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem swap : (symRun {} (part 209 9) (pc 209) 9) = some swap.res := Eq.refl (some swap.res)
+#print axioms swap
 
 theorem finish (hp : s.pc = pc 209) (hj : j < 45)
     (r : Site d (j+1) (width d (j+1)) n s) :

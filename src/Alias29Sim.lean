@@ -1,4 +1,5 @@
-import Alias29RvTactic
+import Alias29RvPath
+import Mathlib.Tactic.Eval
 /- Adapted from S2795/Scheme and S2795/Machine/Base in the 2756 implementation. Keep the generic simulation core only. -/
 namespace ShrincsGolfCandidate.S2795.Scheme
 

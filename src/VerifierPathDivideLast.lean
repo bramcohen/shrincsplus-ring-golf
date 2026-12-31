@@ -13,7 +13,9 @@ set_option maxHeartbeats 1600000
 
 variable {s t u v : MachineState} {k : Fin 4} {m x : Nat}
 
-shrincs_block readLast := symRun {} (extract.take 10) 6292 10
+abbrev readLast.res : Result := eval% ((symRun {} (extract.take 10) 6292 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem readLast : (symRun {} (extract.take 10) 6292 10) = some readLast.res := Eq.refl (some readLast.res)
+#print axioms readLast
 
 structure Ready (s t : MachineState) (x : Nat) : Prop where
   pc : t.pc = 6364

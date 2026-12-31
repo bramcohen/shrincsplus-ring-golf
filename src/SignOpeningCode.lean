@@ -22,13 +22,27 @@ def saveQuarter : List (BitVec 32) :=
   [0x00070337, 0x04830313, 0x01893383, 0x00733023, 0x02093383, 0x00733423, 0x02893383, 0x00733823]
 def nonceCode : List (BitVec 32) := [0x00071337, 0xcf030313, 0x00733023]
 
-shrincs_block guard := symRun {} guardCode 0x73b4#64 3
-shrincs_block reject := symRun {} rejectCode 0x73c0#64 1
-shrincs_block chooseH := symRun {} halfCode 0x73c4#64 5
-shrincs_block chooseQ := symRun {} quarterCode 0x7400#64 5
-shrincs_block copyH := symRun {noAlias := true} saveHalf 0x73e0#64 8
-shrincs_block copyQ := symRun {noAlias := true} saveQuarter 0x741c#64 8
-shrincs_block putNonce := symRun {} nonceCode 0x7440#64 3
+abbrev guard.res : Result := eval% ((symRun {} guardCode 0x73b4#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem guard : (symRun {} guardCode 0x73b4#64 3) = some guard.res := Eq.refl (some guard.res)
+#print axioms guard
+abbrev reject.res : Result := eval% ((symRun {} rejectCode 0x73c0#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem reject : (symRun {} rejectCode 0x73c0#64 1) = some reject.res := Eq.refl (some reject.res)
+#print axioms reject
+abbrev chooseH.res : Result := eval% ((symRun {} halfCode 0x73c4#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem chooseH : (symRun {} halfCode 0x73c4#64 5) = some chooseH.res := Eq.refl (some chooseH.res)
+#print axioms chooseH
+abbrev chooseQ.res : Result := eval% ((symRun {} quarterCode 0x7400#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem chooseQ : (symRun {} quarterCode 0x7400#64 5) = some chooseQ.res := Eq.refl (some chooseQ.res)
+#print axioms chooseQ
+abbrev copyH.res : Result := eval% ((symRun {noAlias := true} saveHalf 0x73e0#64 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem copyH : (symRun {noAlias := true} saveHalf 0x73e0#64 8) = some copyH.res := Eq.refl (some copyH.res)
+#print axioms copyH
+abbrev copyQ.res : Result := eval% ((symRun {noAlias := true} saveQuarter 0x741c#64 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem copyQ : (symRun {noAlias := true} saveQuarter 0x741c#64 8) = some copyQ.res := Eq.refl (some copyQ.res)
+#print axioms copyQ
+abbrev putNonce.res : Result := eval% ((symRun {} nonceCode 0x7440#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem putNonce : (symRun {} nonceCode 0x7440#64 3) = some putNonce.res := Eq.refl (some putNonce.res)
+#print axioms putNonce
 
 theorem code_at : CodeAt image 0x73b4
     (guardCode ++ rejectCode ++ halfCode ++ [0x01036883, 0x0103e903] ++ saveHalf ++

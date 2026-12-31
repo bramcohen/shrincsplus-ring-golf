@@ -18,16 +18,36 @@ private def dp2 : List (BitVec 32) := (CODE_build_dp0_only.drop 29).take 5
 private def dp3 : List (BitVec 32) := (CODE_build_dp0_only.drop 34).take 5
 private def dpS : List (BitVec 32) := (CODE_build_dp0_only.drop 39).take 4
 private def dpK : List (BitVec 32) := (CODE_build_dp0_only.drop 43).take 3
-shrincs_block dpIs := symRun {} dpI 0x1000#64 30
-shrincs_block dpAs := symRun {} dpA' 0x1000#64 30
-shrincs_block dpBs := symRun {} dpB 0x1000#64 30
-shrincs_block dpCs := symRun {} dpC 0x1000#64 30
-shrincs_block dp0s := symRun {} dp0 0x1000#64 30
-shrincs_block dp1s := symRun {} dp1 0x1000#64 30
-shrincs_block dp2s := symRun {} dp2 0x1000#64 30
-shrincs_block dp3s := symRun {} dp3 0x1000#64 30
-shrincs_block dpSs := symRun {} dpS 0x1000#64 30
-shrincs_block dpKs := symRun {} dpK 0x1000#64 30
+abbrev dpIs.res : Result := eval% ((symRun {} dpI 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dpIs : (symRun {} dpI 0x1000#64 30) = some dpIs.res := Eq.refl (some dpIs.res)
+#print axioms dpIs
+abbrev dpAs.res : Result := eval% ((symRun {} dpA' 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dpAs : (symRun {} dpA' 0x1000#64 30) = some dpAs.res := Eq.refl (some dpAs.res)
+#print axioms dpAs
+abbrev dpBs.res : Result := eval% ((symRun {} dpB 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dpBs : (symRun {} dpB 0x1000#64 30) = some dpBs.res := Eq.refl (some dpBs.res)
+#print axioms dpBs
+abbrev dpCs.res : Result := eval% ((symRun {} dpC 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dpCs : (symRun {} dpC 0x1000#64 30) = some dpCs.res := Eq.refl (some dpCs.res)
+#print axioms dpCs
+abbrev dp0s.res : Result := eval% ((symRun {} dp0 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dp0s : (symRun {} dp0 0x1000#64 30) = some dp0s.res := Eq.refl (some dp0s.res)
+#print axioms dp0s
+abbrev dp1s.res : Result := eval% ((symRun {} dp1 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dp1s : (symRun {} dp1 0x1000#64 30) = some dp1s.res := Eq.refl (some dp1s.res)
+#print axioms dp1s
+abbrev dp2s.res : Result := eval% ((symRun {} dp2 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dp2s : (symRun {} dp2 0x1000#64 30) = some dp2s.res := Eq.refl (some dp2s.res)
+#print axioms dp2s
+abbrev dp3s.res : Result := eval% ((symRun {} dp3 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dp3s : (symRun {} dp3 0x1000#64 30) = some dp3s.res := Eq.refl (some dp3s.res)
+#print axioms dp3s
+abbrev dpSs.res : Result := eval% ((symRun {} dpS 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dpSs : (symRun {} dpS 0x1000#64 30) = some dpSs.res := Eq.refl (some dpSs.res)
+#print axioms dpSs
+abbrev dpKs.res : Result := eval% ((symRun {} dpK 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dpKs : (symRun {} dpK 0x1000#64 30) = some dpKs.res := Eq.refl (some dpKs.res)
+#print axioms dpKs
 private theorem dpIi : allPcIndep dpI = true := rfl
 private theorem dpAi : allPcIndep dpA' = true := rfl
 private theorem dpBi : allPcIndep dpB = true := rfl

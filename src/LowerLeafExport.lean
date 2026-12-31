@@ -24,7 +24,9 @@ def copyCode : Layer → List (BitVec 32) | .ht1 => LeafMark.copyCode | _ => cop
 private theorem copy_at (l : Layer) : CodeAt Signer.image (tailPC l) (copyCode l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block copy512 := symRun { noAlias := true } copyEven 0x1000 21
+abbrev copy512.res : Result := eval% ((symRun { noAlias := true } copyEven 0x1000 21).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem copy512 : (symRun { noAlias := true } copyEven 0x1000 21) = some copy512.res := Eq.refl (some copy512.res)
+#print axioms copy512
 def copyBlock : Layer → Result | .ht1 => LeafMark.copy.res | _ => copy512.res
 
 variable {l : Layer} {s t : MachineState} {f : Nat}

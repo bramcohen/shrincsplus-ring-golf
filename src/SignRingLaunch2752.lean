@@ -12,12 +12,24 @@ set_option maxHeartbeats 1100000
 
 variable {s t : MachineState}
 
-shrincs_block enter := symRun {} (part 91 3) (pc 91) 3
-shrincs_block left := symRun {} (part 119 2) (pc 119) 2
-shrincs_block cutLeft := symRun {} (part 121 1) (pc 121) 1
-shrincs_block right := symRun {} (part 122 2) (pc 122) 2
-shrincs_block cutRight := symRun {} (part 124 1) (pc 124) 1
-shrincs_block gather := symRun {} (part 125 11) (pc 125) 11
+abbrev enter.res : Result := eval% ((symRun {} (part 91 3) (pc 91) 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem enter : (symRun {} (part 91 3) (pc 91) 3) = some enter.res := Eq.refl (some enter.res)
+#print axioms enter
+abbrev left.res : Result := eval% ((symRun {} (part 119 2) (pc 119) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem left : (symRun {} (part 119 2) (pc 119) 2) = some left.res := Eq.refl (some left.res)
+#print axioms left
+abbrev cutLeft.res : Result := eval% ((symRun {} (part 121 1) (pc 121) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cutLeft : (symRun {} (part 121 1) (pc 121) 1) = some cutLeft.res := Eq.refl (some cutLeft.res)
+#print axioms cutLeft
+abbrev right.res : Result := eval% ((symRun {} (part 122 2) (pc 122) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem right : (symRun {} (part 122 2) (pc 122) 2) = some right.res := Eq.refl (some right.res)
+#print axioms right
+abbrev cutRight.res : Result := eval% ((symRun {} (part 124 1) (pc 124) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cutRight : (symRun {} (part 124 1) (pc 124) 1) = some cutRight.res := Eq.refl (some cutRight.res)
+#print axioms cutRight
+abbrev gather.res : Result := eval% ((symRun {} (part 125 11) (pc 125) 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem gather : (symRun {} (part 125 11) (pc 125) 11) = some gather.res := Eq.refl (some gather.res)
+#print axioms gather
 
 def reduce (v : Word) := if v.ult 2049#64 then v else v-2049#64
 

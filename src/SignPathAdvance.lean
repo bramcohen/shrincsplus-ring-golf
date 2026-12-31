@@ -34,9 +34,15 @@ def Next (l : Layer) (s t : MachineState) :=
 def args1 : List (BitVec 32) := [0x02013423,0x81013583,0x0135d593]
 def args0 : List (BitVec 32) := [0x02013423,0x81013583,0x0095d593]
 
-shrincs_block next1 := symRun {} args1 0x1e00 3
-shrincs_block next0 := symRun {} args0 0x1f64 3
-shrincs_block toRing := symRun {} [0x1210406f] 0x20ac 1
+abbrev next1.res : Result := eval% ((symRun {} args1 0x1e00 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem next1 : (symRun {} args1 0x1e00 3) = some next1.res := Eq.refl (some next1.res)
+#print axioms next1
+abbrev next0.res : Result := eval% ((symRun {} args0 0x1f64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem next0 : (symRun {} args0 0x1f64 3) = some next0.res := Eq.refl (some next0.res)
+#print axioms next0
+abbrev toRing.res : Result := eval% ((symRun {} [0x1210406f] 0x20ac 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem toRing : (symRun {} [0x1210406f] 0x20ac 1) = some toRing.res := Eq.refl (some toRing.res)
+#print axioms toRing
 
 theorem advance (pc : s.pc = afterReveal l) (base : s.getReg .x2 = 0x18d0) :
     ∃ t, Steps image s (advanceCost l) (advanceCost l) t ∧ Next l s t ∧

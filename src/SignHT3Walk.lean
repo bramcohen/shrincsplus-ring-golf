@@ -12,9 +12,15 @@ set_option autoImplicit false
 set_option maxRecDepth 14000
 set_option maxHeartbeats 1300000
 
-shrincs_block testLast := symRun {} (part 37 2) 0x1bdc 2
-shrincs_block useOne := symRun {} (part 39 1) 0x1be4 1
-shrincs_block put := symRun {} (part 56 3) 0x1c28 3
+abbrev testLast.res : Result := eval% ((symRun {} (part 37 2) 0x1bdc 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem testLast : (symRun {} (part 37 2) 0x1bdc 2) = some testLast.res := Eq.refl (some testLast.res)
+#print axioms testLast
+abbrev useOne.res : Result := eval% ((symRun {} (part 39 1) 0x1be4 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem useOne : (symRun {} (part 39 1) 0x1be4 1) = some useOne.res := Eq.refl (some useOne.res)
+#print axioms useOne
+abbrev put.res : Result := eval% ((symRun {} (part 56 3) 0x1c28 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem put : (symRun {} (part 56 3) 0x1c28 3) = some put.res := Eq.refl (some put.res)
+#print axioms put
 
 def tab (i : Nat) := word (0xffb362 + 2*i)
 def dst (i : Nat) := word (0x710e0 - 24*i)

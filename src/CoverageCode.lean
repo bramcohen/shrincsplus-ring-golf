@@ -53,9 +53,15 @@ def finish : List (BitVec 32) := [0x00667633, 0x00664633, 0x00163613]
 /-- BNE x7,x0,-44 at index 15. RET at index 19. -/
 def code := setup ++ body ++ [0xfc039ae3] ++ finish ++ [0x00008067]
 
-shrincs_block initRun := symRun {} setup 0x1000#64 5
-shrincs_block digitRun := symRun {} body 0x1000#64 12
-shrincs_block outRun := symRun {} finish 0x1000#64 4
+abbrev initRun.res : Result := eval% ((symRun {} setup 0x1000#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem initRun : (symRun {} setup 0x1000#64 5) = some initRun.res := Eq.refl (some initRun.res)
+#print axioms initRun
+abbrev digitRun.res : Result := eval% ((symRun {} body 0x1000#64 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem digitRun : (symRun {} body 0x1000#64 12) = some digitRun.res := Eq.refl (some digitRun.res)
+#print axioms digitRun
+abbrev outRun.res : Result := eval% ((symRun {} finish 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem outRun : (symRun {} finish 0x1000#64 4) = some outRun.res := Eq.refl (some outRun.res)
+#print axioms outRun
 
 theorem counts : initRun.res.steps = 4 ∧ initRun.res.cycles = 4 ∧
     digitRun.res.steps = 11 ∧ digitRun.res.cycles = 14 ∧

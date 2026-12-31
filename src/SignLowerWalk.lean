@@ -30,9 +30,15 @@ private theorem dst_sub (hk : k < 32) : dst k + 0xffffffffffffffe8#64 = dst (k+1
 private theorem dst_inc (hk : k < 32) : dst k + 0xfffffffffffffff0#64 = dst (k+1) + 8 := by
   rw [← dst_sub hk,BitVec.add_assoc]; rfl
 
-shrincs_block write := symRun {} (HT3.part 56 3) 0x1000 3
-shrincs_block follow := symRun {} (HT3.part 59 3 ++ [0xf81ff06f]) 0x1000 4
-shrincs_block next1 := symRun {} (HT3.part 59 3 ++ [0xf75ff06f]) 0x1000 4
+abbrev write.res : Result := eval% ((symRun {} (HT3.part 56 3) 0x1000 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem write : (symRun {} (HT3.part 56 3) 0x1000 3) = some write.res := Eq.refl (some write.res)
+#print axioms write
+abbrev follow.res : Result := eval% ((symRun {} (HT3.part 59 3 ++ [0xf81ff06f]) 0x1000 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem follow : (symRun {} (HT3.part 59 3 ++ [0xf81ff06f]) 0x1000 4) = some follow.res := Eq.refl (some follow.res)
+#print axioms follow
+abbrev next1.res : Result := eval% ((symRun {} (HT3.part 59 3 ++ [0xf75ff06f]) 0x1000 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem next1 : (symRun {} (HT3.part 59 3 ++ [0xf75ff06f]) 0x1000 4) = some next1.res := Eq.refl (some next1.res)
+#print axioms next1
 
 def record (l : Layer) (r i j : Nat) (p : Pairs) (s : MachineState) :=
   encoded (s.getMem (sibling l r (j+1) p)) (s.getMem (sibling l r (j+1) p+8))

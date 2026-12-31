@@ -23,8 +23,12 @@ open LayerDraw (part partAt)
 def prevTier : Later → Tier | .afterFour => .first | .afterSix => .middle
 def nextTier : Later → Tier | .afterFour => .middle | .afterSix => .last
 
-shrincs_block middle := symRun {} (part 478 1) 10088 1
-shrincs_block last := symRun {} (part 572 1) 10464 1
+abbrev middle.res : Result := eval% ((symRun {} (part 478 1) 10088 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem middle : (symRun {} (part 478 1) 10088 1) = some middle.res := Eq.refl (some middle.res)
+#print axioms middle
+abbrev last.res : Result := eval% ((symRun {} (part 572 1) 10464 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem last : (symRun {} (part 572 1) 10464 1) = some last.res := Eq.refl (some last.res)
+#print axioms last
 
 variable {s u w z : MachineState} {l : Fin 4} {v : Draw.Entry l.val} {ys : Ends}
 

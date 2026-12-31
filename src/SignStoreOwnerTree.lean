@@ -111,10 +111,18 @@ private theorem image_at (h : Height) : CodeAt image h.entry h.code := by
 private theorem valid_rows (h : Height) : rowsValid h.rows 1 := by
   cases h <;> repeat' first | refine And.intro (by decide) ⟨⟨⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩,?_⟩ | exact True.intro
 
-shrincs_block beginTree := symRun {} setup 0x1000#64 19
-shrincs_block endFour := symRun {} (Height.finish .four) 0x7780#64 6
-shrincs_block endFive := symRun {} (Height.finish .five) 0x7f64#64 6
-shrincs_block endSix := symRun {} (Height.finish .six) 0x87c8#64 6
+abbrev beginTree.res : Result := eval% ((symRun {} setup 0x1000#64 19).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem beginTree : (symRun {} setup 0x1000#64 19) = some beginTree.res := Eq.refl (some beginTree.res)
+#print axioms beginTree
+abbrev endFour.res : Result := eval% ((symRun {} (Height.finish .four) 0x7780#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem endFour : (symRun {} (Height.finish .four) 0x7780#64 6) = some endFour.res := Eq.refl (some endFour.res)
+#print axioms endFour
+abbrev endFive.res : Result := eval% ((symRun {} (Height.finish .five) 0x7f64#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem endFive : (symRun {} (Height.finish .five) 0x7f64#64 6) = some endFive.res := Eq.refl (some endFive.res)
+#print axioms endFive
+abbrev endSix.res : Result := eval% ((symRun {} (Height.finish .six) 0x87c8#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem endSix : (symRun {} (Height.finish .six) 0x87c8#64 6) = some endSix.res := Eq.refl (some endSix.res)
+#print axioms endSix
 
 /-- Heap traversal starts at the root in first-pass mode. -/
 structure Seeking (h : Height) (t : MachineState) : Prop where

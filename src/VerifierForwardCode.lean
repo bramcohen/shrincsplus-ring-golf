@@ -27,15 +27,33 @@ theorem run (i n : Nat) {r : Result} (hr : symRun {} (part i n) (pc i) n = some 
     Steps image s r.steps r.cycles (r.toState s) :=
   symRun_sound hr (atPart i n hi) s hp ok
 
-shrincs_block init := symRun {} (part 0 23) (pc 0) 23
-shrincs_block takeBit := symRun {} (part 23 6) (pc 23) 6
-shrincs_block adjustS := symRun {} (part 29 1) (pc 29) 1
-shrincs_block cmpO := symRun {} (part 30 1) (pc 30) 1
-shrincs_block adjustO := symRun {} (part 31 1) (pc 31) 1
-shrincs_block shPair := symRun {} (part 32 4) (pc 32) 4
-shrincs_block sbCap := symRun {} (part 37 2) (pc 37) 2
-shrincs_block sbDigit := symRun {} (part 40 4) (pc 40) 4
-shrincs_block rewind := symRun {} (part 44 21) (pc 44) 21
+abbrev init.res : Result := eval% ((symRun {} (part 0 23) (pc 0) 23).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem init : (symRun {} (part 0 23) (pc 0) 23) = some init.res := Eq.refl (some init.res)
+#print axioms init
+abbrev takeBit.res : Result := eval% ((symRun {} (part 23 6) (pc 23) 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem takeBit : (symRun {} (part 23 6) (pc 23) 6) = some takeBit.res := Eq.refl (some takeBit.res)
+#print axioms takeBit
+abbrev adjustS.res : Result := eval% ((symRun {} (part 29 1) (pc 29) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem adjustS : (symRun {} (part 29 1) (pc 29) 1) = some adjustS.res := Eq.refl (some adjustS.res)
+#print axioms adjustS
+abbrev cmpO.res : Result := eval% ((symRun {} (part 30 1) (pc 30) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cmpO : (symRun {} (part 30 1) (pc 30) 1) = some cmpO.res := Eq.refl (some cmpO.res)
+#print axioms cmpO
+abbrev adjustO.res : Result := eval% ((symRun {} (part 31 1) (pc 31) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem adjustO : (symRun {} (part 31 1) (pc 31) 1) = some adjustO.res := Eq.refl (some adjustO.res)
+#print axioms adjustO
+abbrev shPair.res : Result := eval% ((symRun {} (part 32 4) (pc 32) 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem shPair : (symRun {} (part 32 4) (pc 32) 4) = some shPair.res := Eq.refl (some shPair.res)
+#print axioms shPair
+abbrev sbCap.res : Result := eval% ((symRun {} (part 37 2) (pc 37) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem sbCap : (symRun {} (part 37 2) (pc 37) 2) = some sbCap.res := Eq.refl (some sbCap.res)
+#print axioms sbCap
+abbrev sbDigit.res : Result := eval% ((symRun {} (part 40 4) (pc 40) 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem sbDigit : (symRun {} (part 40 4) (pc 40) 4) = some sbDigit.res := Eq.refl (some sbDigit.res)
+#print axioms sbDigit
+abbrev rewind.res : Result := eval% ((symRun {} (part 44 21) (pc 44) 21).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rewind : (symRun {} (part 44 21) (pc 44) 21) = some rewind.res := Eq.refl (some rewind.res)
+#print axioms rewind
 
 def read (s : MachineState) (off : Word) :=
   (s.setReg .x27 ((s.getByte (s.getReg .x27 + off)).zeroExtend 64)).setPC (s.pc+4)

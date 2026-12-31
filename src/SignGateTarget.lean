@@ -22,8 +22,12 @@ open DigestGate (v z combine)
 
 def lookCode := targetCode.take 5
 def lastCode := targetCode.drop 6
-shrincs_block look := symRun {} lookCode 0x12fc#64 5
-shrincs_block lastPart := symRun {} lastCode 0x1314#64 17
+abbrev look.res : Result := eval% ((symRun {} lookCode 0x12fc#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem look : (symRun {} lookCode 0x12fc#64 5) = some look.res := Eq.refl (some look.res)
+#print axioms look
+abbrev lastPart.res : Result := eval% ((symRun {} lastCode 0x1314#64 17).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lastPart : (symRun {} lastCode 0x1314#64 17) = some lastPart.res := Eq.refl (some lastPart.res)
+#print axioms lastPart
 
 private def slot (i base offset first second : Word) : Word :=
   (((DigestGate.bit (i-offset) second ||| DigestGate.bit i first) <<< (3:ℕ)) + base) +

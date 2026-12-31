@@ -12,12 +12,24 @@ set_option maxHeartbeats 1100000
 
 variable {s t : MachineState}
 
-shrincs_block seed := symRun {} (part 94 20) (pc 94) 20
-shrincs_block pair := symRun {} (part 136 22) (pc 136) 22
-shrincs_block link := symRun {} (part 168 15) (pc 168) 15
-shrincs_block readSeed := symRun {} (part 114 5) (pc 114) 5
-shrincs_block readPair := symRun {} (part 158 10) (pc 158) 10
-shrincs_block readLink := symRun {} (part 183 10) (pc 183) 10
+abbrev seed.res : Result := eval% ((symRun {} (part 94 20) (pc 94) 20).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem seed : (symRun {} (part 94 20) (pc 94) 20) = some seed.res := Eq.refl (some seed.res)
+#print axioms seed
+abbrev pair.res : Result := eval% ((symRun {} (part 136 22) (pc 136) 22).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pair : (symRun {} (part 136 22) (pc 136) 22) = some pair.res := Eq.refl (some pair.res)
+#print axioms pair
+abbrev link.res : Result := eval% ((symRun {} (part 168 15) (pc 168) 15).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem link : (symRun {} (part 168 15) (pc 168) 15) = some link.res := Eq.refl (some link.res)
+#print axioms link
+abbrev readSeed.res : Result := eval% ((symRun {} (part 114 5) (pc 114) 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem readSeed : (symRun {} (part 114 5) (pc 114) 5) = some readSeed.res := Eq.refl (some readSeed.res)
+#print axioms readSeed
+abbrev readPair.res : Result := eval% ((symRun {} (part 158 10) (pc 158) 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem readPair : (symRun {} (part 158 10) (pc 158) 10) = some readPair.res := Eq.refl (some readPair.res)
+#print axioms readPair
+abbrev readLink.res : Result := eval% ((symRun {} (part 183 10) (pc 183) 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem readLink : (symRun {} (part 183 10) (pc 183) 10) = some readLink.res := Eq.refl (some readLink.res)
+#print axioms readLink
 
 structure Called (s t : MachineState) (serial : Word) : Prop extends Hold s t where
   next : t.pc = pc 193

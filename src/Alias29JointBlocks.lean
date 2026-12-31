@@ -61,25 +61,63 @@ theorem uo_steps (i n : Nat) {r : Result} (h : symRun {} (uoC i n) (uoP i) 60 = 
 theorem uw_steps (i n : Nat) {r : Result} (h : symRun {} (uwC i n) (uwP i) 60 = some r) (hin : i + n ≤ CODE_u_word.length) (s : MachineState)
     (hpc : s.pc = uwP i) (ho : r.obligs s) : Steps Sign.image s r.steps r.cycles (r.toState s) := symRun_sound h (CodeAt.sub Sections.sign_CODE_u_word_at i n hin) s hpc ho
 
-shrincs_block oA := symRun {} (uoC 0 5) (uoP 0) 60
-shrincs_block oB := symRun {} (uoC 6 17) (uoP 6) 60
-shrincs_block oC := symRun {} (uoC 23 1) (uoP 23) 60
-shrincs_block oD := symRun {} (uoC 24 1) (uoP 24) 60
-shrincs_block oE := symRun {} (uoC 25 5) (uoP 25) 60
-shrincs_block oG := symRun {} (uoC 30 1) (uoP 30) 60
-shrincs_block oH := symRun {} (uoC 31 2) (uoP 31) 60
-shrincs_block wA := symRun {} (uwC 0 1) (uwP 0) 60
-shrincs_block wB := symRun {} (uwC 1 4) (uwP 1) 60
-shrincs_block wC := symRun {} (uwC 5 3) (uwP 5) 60
-shrincs_block wD := symRun {} (uwC 8 6) (uwP 8) 60
-shrincs_block wE := symRun {} (uwC 14 2) (uwP 14) 60
-shrincs_block wF := symRun {} (uwC 16 1) (uwP 16) 60
-shrincs_block wG := symRun {} (uwC 17 3) (uwP 17) 60
-shrincs_block wH := symRun {} (uwC 20 1) (uwP 20) 60
-shrincs_block wI := symRun {} (uwC 21 2) (uwP 21) 60
-shrincs_block wJ := symRun {} (uwC 23 2) (uwP 23) 60
-shrincs_block wK := symRun {} (uwC 25 2) (uwP 25) 60
-shrincs_block kA := symRun {} (CODE_sg_mt_pad.take 12) Sign.PC_CODE_sg_mt_pad 60
+abbrev oA.res : Result := eval% ((symRun {} (uoC 0 5) (uoP 0) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem oA : (symRun {} (uoC 0 5) (uoP 0) 60) = some oA.res := Eq.refl (some oA.res)
+#print axioms oA
+abbrev oB.res : Result := eval% ((symRun {} (uoC 6 17) (uoP 6) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem oB : (symRun {} (uoC 6 17) (uoP 6) 60) = some oB.res := Eq.refl (some oB.res)
+#print axioms oB
+abbrev oC.res : Result := eval% ((symRun {} (uoC 23 1) (uoP 23) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem oC : (symRun {} (uoC 23 1) (uoP 23) 60) = some oC.res := Eq.refl (some oC.res)
+#print axioms oC
+abbrev oD.res : Result := eval% ((symRun {} (uoC 24 1) (uoP 24) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem oD : (symRun {} (uoC 24 1) (uoP 24) 60) = some oD.res := Eq.refl (some oD.res)
+#print axioms oD
+abbrev oE.res : Result := eval% ((symRun {} (uoC 25 5) (uoP 25) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem oE : (symRun {} (uoC 25 5) (uoP 25) 60) = some oE.res := Eq.refl (some oE.res)
+#print axioms oE
+abbrev oG.res : Result := eval% ((symRun {} (uoC 30 1) (uoP 30) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem oG : (symRun {} (uoC 30 1) (uoP 30) 60) = some oG.res := Eq.refl (some oG.res)
+#print axioms oG
+abbrev oH.res : Result := eval% ((symRun {} (uoC 31 2) (uoP 31) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem oH : (symRun {} (uoC 31 2) (uoP 31) 60) = some oH.res := Eq.refl (some oH.res)
+#print axioms oH
+abbrev wA.res : Result := eval% ((symRun {} (uwC 0 1) (uwP 0) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem wA : (symRun {} (uwC 0 1) (uwP 0) 60) = some wA.res := Eq.refl (some wA.res)
+#print axioms wA
+abbrev wB.res : Result := eval% ((symRun {} (uwC 1 4) (uwP 1) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem wB : (symRun {} (uwC 1 4) (uwP 1) 60) = some wB.res := Eq.refl (some wB.res)
+#print axioms wB
+abbrev wC.res : Result := eval% ((symRun {} (uwC 5 3) (uwP 5) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem wC : (symRun {} (uwC 5 3) (uwP 5) 60) = some wC.res := Eq.refl (some wC.res)
+#print axioms wC
+abbrev wD.res : Result := eval% ((symRun {} (uwC 8 6) (uwP 8) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem wD : (symRun {} (uwC 8 6) (uwP 8) 60) = some wD.res := Eq.refl (some wD.res)
+#print axioms wD
+abbrev wE.res : Result := eval% ((symRun {} (uwC 14 2) (uwP 14) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem wE : (symRun {} (uwC 14 2) (uwP 14) 60) = some wE.res := Eq.refl (some wE.res)
+#print axioms wE
+abbrev wF.res : Result := eval% ((symRun {} (uwC 16 1) (uwP 16) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem wF : (symRun {} (uwC 16 1) (uwP 16) 60) = some wF.res := Eq.refl (some wF.res)
+#print axioms wF
+abbrev wG.res : Result := eval% ((symRun {} (uwC 17 3) (uwP 17) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem wG : (symRun {} (uwC 17 3) (uwP 17) 60) = some wG.res := Eq.refl (some wG.res)
+#print axioms wG
+abbrev wH.res : Result := eval% ((symRun {} (uwC 20 1) (uwP 20) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem wH : (symRun {} (uwC 20 1) (uwP 20) 60) = some wH.res := Eq.refl (some wH.res)
+#print axioms wH
+abbrev wI.res : Result := eval% ((symRun {} (uwC 21 2) (uwP 21) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem wI : (symRun {} (uwC 21 2) (uwP 21) 60) = some wI.res := Eq.refl (some wI.res)
+#print axioms wI
+abbrev wJ.res : Result := eval% ((symRun {} (uwC 23 2) (uwP 23) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem wJ : (symRun {} (uwC 23 2) (uwP 23) 60) = some wJ.res := Eq.refl (some wJ.res)
+#print axioms wJ
+abbrev wK.res : Result := eval% ((symRun {} (uwC 25 2) (uwP 25) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem wK : (symRun {} (uwC 25 2) (uwP 25) 60) = some wK.res := Eq.refl (some wK.res)
+#print axioms wK
+abbrev kA.res : Result := eval% ((symRun {} (CODE_sg_mt_pad.take 12) Sign.PC_CODE_sg_mt_pad 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem kA : (symRun {} (CODE_sg_mt_pad.take 12) Sign.PC_CODE_sg_mt_pad 60) = some kA.res := Eq.refl (some kA.res)
+#print axioms kA
 
 /-! ### Tools -/
 

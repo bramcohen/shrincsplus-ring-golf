@@ -10,12 +10,24 @@ set_option autoImplicit false
 set_option maxRecDepth 5500
 set_option maxHeartbeats 850000
 
-shrincs_block install := symRun {} (part 72 20) (pc 72) 20
-shrincs_block parentNode := symRun {} (part 92 11) (pc 92) 11
-shrincs_block tip := symRun {} (part 103 4) (pc 103) 4
-shrincs_block short := symRun {} (part 107 1) (pc 107) 1
-shrincs_block triples := symRun {} (part 108 9) (pc 108) 9
-shrincs_block closeRow := symRun {} (part 117 5) (pc 117) 5
+abbrev install.res : Result := eval% ((symRun {} (part 72 20) (pc 72) 20).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem install : (symRun {} (part 72 20) (pc 72) 20) = some install.res := Eq.refl (some install.res)
+#print axioms install
+abbrev parentNode.res : Result := eval% ((symRun {} (part 92 11) (pc 92) 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem parentNode : (symRun {} (part 92 11) (pc 92) 11) = some parentNode.res := Eq.refl (some parentNode.res)
+#print axioms parentNode
+abbrev tip.res : Result := eval% ((symRun {} (part 103 4) (pc 103) 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem tip : (symRun {} (part 103 4) (pc 103) 4) = some tip.res := Eq.refl (some tip.res)
+#print axioms tip
+abbrev short.res : Result := eval% ((symRun {} (part 107 1) (pc 107) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem short : (symRun {} (part 107 1) (pc 107) 1) = some short.res := Eq.refl (some short.res)
+#print axioms short
+abbrev triples.res : Result := eval% ((symRun {} (part 108 9) (pc 108) 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem triples : (symRun {} (part 108 9) (pc 108) 9) = some triples.res := Eq.refl (some triples.res)
+#print axioms triples
+abbrev closeRow.res : Result := eval% ((symRun {} (part 117 5) (pc 117) 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem closeRow : (symRun {} (part 117 5) (pc 117) 5) = some closeRow.res := Eq.refl (some closeRow.res)
+#print axioms closeRow
 
 abbrev w (n : Nat) := BitVec.ofNat 64 n
 def addr (j : Nat) := w (0x92000 + 64*j)

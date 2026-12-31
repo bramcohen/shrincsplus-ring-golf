@@ -16,10 +16,18 @@ def select5 : Code := [0x00500393, 0x0c740463]
 def select6 : Code := [0x00600393, 0x16740c63]
 def invalid : Code := [0x9e4fa06f]
 
-shrincs_block four := symRun {} select4 0x7164#64 5
-shrincs_block five := symRun {} select5 0x7178#64 2
-shrincs_block six := symRun {} select6 0x7180#64 2
-shrincs_block bad := symRun {} invalid 0x7188#64 1
+abbrev four.res : Result := eval% ((symRun {} select4 0x7164#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem four : (symRun {} select4 0x7164#64 5) = some four.res := Eq.refl (some four.res)
+#print axioms four
+abbrev five.res : Result := eval% ((symRun {} select5 0x7178#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem five : (symRun {} select5 0x7178#64 2) = some five.res := Eq.refl (some five.res)
+#print axioms five
+abbrev six.res : Result := eval% ((symRun {} select6 0x7180#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem six : (symRun {} select6 0x7180#64 2) = some six.res := Eq.refl (some six.res)
+#print axioms six
+abbrev bad.res : Result := eval% ((symRun {} invalid 0x7188#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bad : (symRun {} invalid 0x7188#64 1) = some bad.res := Eq.refl (some bad.res)
+#print axioms bad
 
 private theorem select_at : CodeAt image 0x7164 (select4 ++ select5 ++ select6 ++ invalid) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

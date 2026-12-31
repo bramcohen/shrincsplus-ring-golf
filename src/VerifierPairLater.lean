@@ -26,8 +26,12 @@ def pc : Later → Word | afterFour => 9960 | afterSix => 10396
 def stop : Later → Word | afterFour => 10088 | afterSix => 10464
 def fee (g : Later) := 2 + 15*g.count
 
-shrincs_block reloadFour := symRun {} (part 446 2) 9960 2
-shrincs_block reloadSix := symRun {} (part 555 2) 10396 2
+abbrev reloadFour.res : Result := eval% ((symRun {} (part 446 2) 9960 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem reloadFour : (symRun {} (part 446 2) 9960 2) = some reloadFour.res := Eq.refl (some reloadFour.res)
+#print axioms reloadFour
+abbrev reloadSix.res : Result := eval% ((symRun {} (part 555 2) 10396 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem reloadSix : (symRun {} (part 555 2) 10396 2) = some reloadSix.res := Eq.refl (some reloadSix.res)
+#print axioms reloadSix
 
 theorem code (g : Later) (l : Fin 4) :
     CodeAt image (g.pc + 8) (blocks (oddRow l) (slots l g.prev) g.count) := by

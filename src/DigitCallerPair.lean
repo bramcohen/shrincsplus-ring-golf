@@ -60,7 +60,9 @@ private theorem jump (hc : CodeAt im s.pc code) (here : t.pc = s.pc + 20#64) :
     MachineState.setReg, here, BitVec.add_assoc]
   rfl
 
-shrincs_block moveRun := symRun {} ((code.drop 1).take 3) 4096#64 3
+abbrev moveRun.res : Result := eval% ((symRun {} ((code.drop 1).take 3) 4096#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem moveRun : (symRun {} ((code.drop 1).take 3) 4096#64 3) = some moveRun.res := Eq.refl (some moveRun.res)
+#print axioms moveRun
 
 structure Done (s t : MachineState) (desc out : Nat) (digits : Values n) : Prop where
   pc : t.pc = s.pc + 112#64

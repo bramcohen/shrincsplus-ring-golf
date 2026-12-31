@@ -32,10 +32,18 @@ private theorem group_at (m : Mode) : CodeAt m.image (m.tailPC + 88) (moreGroup 
   | keygen => exact CodeAt.sub (tail_at .keygen) 50 2 (by decide)
   | sign => exact CodeAt.sub (tail_at .sign) 50 2 (by decide)
 
-shrincs_block leafK := symRun {} (moreLeaf .keygen) 6752 1
-shrincs_block leafS := symRun {} (moreLeaf .sign) 24916 1
-shrincs_block groupK := symRun {} (moreGroup .keygen) 6756 2
-shrincs_block groupS := symRun {} (moreGroup .sign) 24920 2
+abbrev leafK.res : Result := eval% ((symRun {} (moreLeaf .keygen) 6752 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem leafK : (symRun {} (moreLeaf .keygen) 6752 1) = some leafK.res := Eq.refl (some leafK.res)
+#print axioms leafK
+abbrev leafS.res : Result := eval% ((symRun {} (moreLeaf .sign) 24916 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem leafS : (symRun {} (moreLeaf .sign) 24916 1) = some leafS.res := Eq.refl (some leafS.res)
+#print axioms leafS
+abbrev groupK.res : Result := eval% ((symRun {} (moreGroup .keygen) 6756 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem groupK : (symRun {} (moreGroup .keygen) 6756 2) = some groupK.res := Eq.refl (some groupK.res)
+#print axioms groupK
+abbrev groupS.res : Result := eval% ((symRun {} (moreGroup .sign) 24920 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem groupS : (symRun {} (moreGroup .sign) 24920 2) = some groupS.res := Eq.refl (some groupS.res)
+#print axioms groupS
 
 def testLeaf : Mode → Result | .keygen => leafK.res | .sign => leafS.res
 def testGroup : Mode → Result | .keygen => groupK.res | .sign => groupS.res

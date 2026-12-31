@@ -40,10 +40,18 @@ private def groupCode := (code.drop 7).take 9
 private def fullCode := (code.drop 16).take 1
 private def prepareCode := (code.drop 17).take 15
 
-shrincs_block enter := symRun {} enterCode 4096#64 7
-shrincs_block group := symRun {} groupCode 4096#64 9
-shrincs_block full := symRun {} fullCode 4096#64 1
-shrincs_block prepare := symRun { noAlias := true } prepareCode 4096#64 15
+abbrev enter.res : Result := eval% ((symRun {} enterCode 4096#64 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem enter : (symRun {} enterCode 4096#64 7) = some enter.res := Eq.refl (some enter.res)
+#print axioms enter
+abbrev group.res : Result := eval% ((symRun {} groupCode 4096#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem group : (symRun {} groupCode 4096#64 9) = some group.res := Eq.refl (some group.res)
+#print axioms group
+abbrev full.res : Result := eval% ((symRun {} fullCode 4096#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem full : (symRun {} fullCode 4096#64 1) = some full.res := Eq.refl (some full.res)
+#print axioms full
+abbrev prepare.res : Result := eval% ((symRun { noAlias := true } prepareCode 4096#64 15).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem prepare : (symRun { noAlias := true } prepareCode 4096#64 15) = some prepare.res := Eq.refl (some prepare.res)
+#print axioms prepare
 
 def size (g : Nat) := min 12 (412 - 12*g)
 def header (g j : Nat) := packHdr0 TAG_PRF 0 3 g j 0 0

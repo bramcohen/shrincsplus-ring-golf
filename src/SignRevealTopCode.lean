@@ -21,9 +21,15 @@ def copyCode : List (BitVec 32) :=
   [0x00923823, 0x00441413, 0x00540433, 0x00043483, 0x00923023, 0x00843483,
    0x00923423, 0x00818193, 0x01820213, 0x00461413, 0x008282b3, 0x00261413,
    0x008585b3, 0xfff30313, 0xfa0310e3]
-shrincs_block setup := symRun {} setupCode 0x1d68#64 13
-shrincs_block index := symRun {} indexCode 0x1d9c#64 9
-shrincs_block copy := symRun { noAlias := true } copyCode 0x1dc4#64 15
+abbrev setup.res : Result := eval% ((symRun {} setupCode 0x1d68#64 13).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun {} setupCode 0x1d68#64 13) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
+abbrev index.res : Result := eval% ((symRun {} indexCode 0x1d9c#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem index : (symRun {} indexCode 0x1d9c#64 9) = some index.res := Eq.refl (some index.res)
+#print axioms index
+abbrev copy.res : Result := eval% ((symRun { noAlias := true } copyCode 0x1dc4#64 15).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem copy : (symRun { noAlias := true } copyCode 0x1dc4#64 15) = some copy.res := Eq.refl (some copy.res)
+#print axioms copy
 
 theorem code_at : CodeAt image 0x1d68 (setupCode ++ indexCode ++ [0x0004e483] ++ copyCode) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

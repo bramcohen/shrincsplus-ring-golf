@@ -32,10 +32,18 @@ theorem sibling_at : CodeAt image 0x6d28 siblingCode := CodeAt.sub code_at 12 10
 theorem size_at : CodeAt image 0x6d50 sizeCode := CodeAt.sub code_at 22 5 (by decide)
 theorem row_at : CodeAt image 0x6d64 rowCode := CodeAt.sub code_at 27 10 (by decide)
 
-shrincs_block setup := symRun {} setupCode 0x6cf8 12
-shrincs_block sibling := symRun { noAlias := true } siblingCode 0x6d28 10
-shrincs_block size := symRun {} sizeCode 0x6d50 5
-shrincs_block row := symRun { noAlias := true } rowCode 0x6d64 10
+abbrev setup.res : Result := eval% ((symRun {} setupCode 0x6cf8 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun {} setupCode 0x6cf8 12) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
+abbrev sibling.res : Result := eval% ((symRun { noAlias := true } siblingCode 0x6d28 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem sibling : (symRun { noAlias := true } siblingCode 0x6d28 10) = some sibling.res := Eq.refl (some sibling.res)
+#print axioms sibling
+abbrev size.res : Result := eval% ((symRun {} sizeCode 0x6d50 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem size : (symRun {} sizeCode 0x6d50 5) = some size.res := Eq.refl (some size.res)
+#print axioms size
+abbrev row.res : Result := eval% ((symRun { noAlias := true } rowCode 0x6d64 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem row : (symRun { noAlias := true } rowCode 0x6d64 10) = some row.res := Eq.refl (some row.res)
+#print axioms row
 
 inductive Mode where
   | siblings | labels

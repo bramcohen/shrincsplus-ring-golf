@@ -29,14 +29,28 @@ abbrev PK (k : Nat) : Word := 0x1000#64 + BitVec.ofNat 64 (4 * k)
 theorem blk {cfg : Config} {k len fuel : Nat} {r : Result} (hrun : symRun cfg ((CODE_kg_start.drop k).take len) (PK k) fuel = some r) (h : k + len ≤ 34)
     (s : MachineState) (hpc : s.pc = PK k) (ho : r.obligs s) : Steps Keygen.image s r.steps r.cycles (r.toState s) :=
   symRun_sound hrun (CodeAt.sub Sections.keygen_CODE_kg_start_at k len h) s hpc ho
-shrincs_block k0 := symRun {} ((CODE_kg_start.drop 0).take 8) (PK 0) 40
-shrincs_block k8 := symRun {} ((CODE_kg_start.drop 8).take 2) (PK 8) 40
-shrincs_block k10 := symRun ⟨true⟩ ((CODE_kg_start.drop 10).take 6) (PK 10) 40
-shrincs_block k16 := symRun {} ((CODE_kg_start.drop 16).take 11) (PK 16) 40
-shrincs_block k27 := symRun {} ((CODE_kg_start.drop 27).take 1) (PK 27) 40
-shrincs_block k28 := symRun ⟨true⟩ ((CODE_kg_start.drop 28).take 5) (PK 28) 40
+abbrev k0.res : Result := eval% ((symRun {} ((CODE_kg_start.drop 0).take 8) (PK 0) 40).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem k0 : (symRun {} ((CODE_kg_start.drop 0).take 8) (PK 0) 40) = some k0.res := Eq.refl (some k0.res)
+#print axioms k0
+abbrev k8.res : Result := eval% ((symRun {} ((CODE_kg_start.drop 8).take 2) (PK 8) 40).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem k8 : (symRun {} ((CODE_kg_start.drop 8).take 2) (PK 8) 40) = some k8.res := Eq.refl (some k8.res)
+#print axioms k8
+abbrev k10.res : Result := eval% ((symRun ⟨true⟩ ((CODE_kg_start.drop 10).take 6) (PK 10) 40).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem k10 : (symRun ⟨true⟩ ((CODE_kg_start.drop 10).take 6) (PK 10) 40) = some k10.res := Eq.refl (some k10.res)
+#print axioms k10
+abbrev k16.res : Result := eval% ((symRun {} ((CODE_kg_start.drop 16).take 11) (PK 16) 40).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem k16 : (symRun {} ((CODE_kg_start.drop 16).take 11) (PK 16) 40) = some k16.res := Eq.refl (some k16.res)
+#print axioms k16
+abbrev k27.res : Result := eval% ((symRun {} ((CODE_kg_start.drop 27).take 1) (PK 27) 40).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem k27 : (symRun {} ((CODE_kg_start.drop 27).take 1) (PK 27) 40) = some k27.res := Eq.refl (some k27.res)
+#print axioms k27
+abbrev k28.res : Result := eval% ((symRun ⟨true⟩ ((CODE_kg_start.drop 28).take 5) (PK 28) 40).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem k28 : (symRun ⟨true⟩ ((CODE_kg_start.drop 28).take 5) (PK 28) 40) = some k28.res := Eq.refl (some k28.res)
+#print axioms k28
 
-shrincs_block k82 := symRun ⟨true⟩ ((CODE_kg_root.drop 82).take 2) (Pk.pc Keygen.PC_CODE_kg_root 82) 40
+abbrev k82.res : Result := eval% ((symRun ⟨true⟩ ((CODE_kg_root.drop 82).take 2) (Pk.pc Keygen.PC_CODE_kg_root 82) 40).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem k82 : (symRun ⟨true⟩ ((CODE_kg_root.drop 82).take 2) (Pk.pc Keygen.PC_CODE_kg_root 82) 40) = some k82.res := Eq.refl (some k82.res)
+#print axioms k82
 
 theorem finish (s : MachineState) (pk : PublicKey) (hp : s.pc = Pk.pc Keygen.PC_CODE_kg_root 82)
     (h12 : s.getReg .x12 = ADDR_HOUT) (hk : PackedAt s pk) :

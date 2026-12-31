@@ -19,9 +19,15 @@ def profileCode : List (BitVec 32) :=
    0x00139393, 0x00736333, 0x02613823, 0x00071337, 0x0e030313, 0x02613c23,
    0x7200006f]
 
-shrincs_block save := symRun {} saveCode 0x13c0#64 3
-shrincs_block pay := symRun { noAlias := true } payCode 0x13cc#64 11
-shrincs_block profile := symRun {} profileCode 0x13f8#64 13
+abbrev save.res : Result := eval% ((symRun {} saveCode 0x13c0#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem save : (symRun {} saveCode 0x13c0#64 3) = some save.res := Eq.refl (some save.res)
+#print axioms save
+abbrev pay.res : Result := eval% ((symRun { noAlias := true } payCode 0x13cc#64 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pay : (symRun { noAlias := true } payCode 0x13cc#64 11) = some pay.res := Eq.refl (some pay.res)
+#print axioms pay
+abbrev profile.res : Result := eval% ((symRun {} profileCode 0x13f8#64 13).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem profile : (symRun {} profileCode 0x13f8#64 13) = some profile.res := Eq.refl (some profile.res)
+#print axioms profile
 
 private theorem code_at : CodeAt image 0x13c0 (saveCode ++ payCode ++ profileCode) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

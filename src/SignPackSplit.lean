@@ -44,13 +44,27 @@ def narrowCode : List (BitVec 32) :=
 def checkWide : List (BitVec 32) := [0x0066d833, 0xfa0816e3]
 def wideCode : List (BitVec 32) := [0x00665733, 0x00f69833, 0x01076733, 0x00f61633, 0x00f65633]
 
-shrincs_block readField := symRun {} fetchCode 0x68e4#64 7
-shrincs_block testTop := symRun {} checkTop 0x6900#64 1
-shrincs_block testMid := symRun {} checkMid 0x6904#64 2
-shrincs_block route := symRun {} routeCode 0x690c#64 2
-shrincs_block narrow := symRun {} narrowCode 0x6914#64 6
-shrincs_block testWide := symRun {} checkWide 0x692c#64 2
-shrincs_block wide := symRun {} wideCode 0x6934#64 5
+abbrev readField.res : Result := eval% ((symRun {} fetchCode 0x68e4#64 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem readField : (symRun {} fetchCode 0x68e4#64 7) = some readField.res := Eq.refl (some readField.res)
+#print axioms readField
+abbrev testTop.res : Result := eval% ((symRun {} checkTop 0x6900#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem testTop : (symRun {} checkTop 0x6900#64 1) = some testTop.res := Eq.refl (some testTop.res)
+#print axioms testTop
+abbrev testMid.res : Result := eval% ((symRun {} checkMid 0x6904#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem testMid : (symRun {} checkMid 0x6904#64 2) = some testMid.res := Eq.refl (some testMid.res)
+#print axioms testMid
+abbrev route.res : Result := eval% ((symRun {} routeCode 0x690c#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem route : (symRun {} routeCode 0x690c#64 2) = some route.res := Eq.refl (some route.res)
+#print axioms route
+abbrev narrow.res : Result := eval% ((symRun {} narrowCode 0x6914#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem narrow : (symRun {} narrowCode 0x6914#64 6) = some narrow.res := Eq.refl (some narrow.res)
+#print axioms narrow
+abbrev testWide.res : Result := eval% ((symRun {} checkWide 0x692c#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem testWide : (symRun {} checkWide 0x692c#64 2) = some testWide.res := Eq.refl (some testWide.res)
+#print axioms testWide
+abbrev wide.res : Result := eval% ((symRun {} wideCode 0x6934#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem wide : (symRun {} wideCode 0x6934#64 5) = some wide.res := Eq.refl (some wide.res)
+#print axioms wide
 
 private theorem code_at : CodeAt image 0x68e4
     (fetchCode ++ checkTop ++ checkMid ++ routeCode ++ narrowCode ++ checkWide ++ wideCode) :=

@@ -14,9 +14,15 @@ set_option maxHeartbeats 450000
 open OracleComp
 attribute [local irreducible] serial item
 
-shrincs_block decrement := symRun {} (part 108 2) (pc 108) 2
-shrincs_block special := symRun {} (part 110 1) (pc 110) 1
-shrincs_block packet := symRun {} (part 111 14) (pc 111) 14
+abbrev decrement.res : Result := eval% ((symRun {} (part 108 2) (pc 108) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem decrement : (symRun {} (part 108 2) (pc 108) 2) = some decrement.res := Eq.refl (some decrement.res)
+#print axioms decrement
+abbrev special.res : Result := eval% ((symRun {} (part 110 1) (pc 110) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem special : (symRun {} (part 110 1) (pc 110) 1) = some special.res := Eq.refl (some special.res)
+#print axioms special
+abbrev packet.res : Result := eval% ((symRun {} (part 111 14) (pc 111) 14).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem packet : (symRun {} (part 111 14) (pc 111) 14) = some packet.res := Eq.refl (some packet.res)
+#print axioms packet
 
 def firstSerial (s : MachineState) :=
   serial s + ((guardDigit s + 12) <<< (8 : Nat))

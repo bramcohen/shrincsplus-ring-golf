@@ -39,10 +39,18 @@ def seekPC (base : Word) (s : MachineState) :=
   if root s then 6 else if full s then fullIndex base else if tip s then 65 else 6
 
 def slice (i n : Nat) := (middleCode.drop i).take n
-shrincs_block room := symRun {} (slice 1 3) 0x1000 3
-shrincs_block left := symRun {} (slice 45 3) 0x1000 3
-shrincs_block right := symRun {} (slice 48 3) 0x1000 3
-shrincs_block lengths := symRun {} (slice 55 9) 0x1000 9
+abbrev room.res : Result := eval% ((symRun {} (slice 1 3) 0x1000 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem room : (symRun {} (slice 1 3) 0x1000 3) = some room.res := Eq.refl (some room.res)
+#print axioms room
+abbrev left.res : Result := eval% ((symRun {} (slice 45 3) 0x1000 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem left : (symRun {} (slice 45 3) 0x1000 3) = some left.res := Eq.refl (some left.res)
+#print axioms left
+abbrev right.res : Result := eval% ((symRun {} (slice 48 3) 0x1000 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem right : (symRun {} (slice 48 3) 0x1000 3) = some right.res := Eq.refl (some right.res)
+#print axioms right
+abbrev lengths.res : Result := eval% ((symRun {} (slice 55 9) 0x1000 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lengths : (symRun {} (slice 55 9) 0x1000 9) = some lengths.res := Eq.refl (some lengths.res)
+#print axioms lengths
 
 private theorem run (mid : CodeAt Signer.image base middleCode)
     (exec : symRun {} (slice i n) 0x1000 n = some r)

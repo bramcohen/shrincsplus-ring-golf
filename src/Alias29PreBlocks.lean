@@ -36,16 +36,36 @@ set_option linter.unusedSimpArgs false
 abbrev pP (i : Nat) : Word := Sign.PC_CODE_hs_pre0 + BitVec.ofNat 64 (4 * i)
 abbrev pC (i n : Nat) : List (BitVec 32) := (CODE_hs_pre0.drop i).take n
 
-shrincs_block q0 := symRun {} (pC 0 1) (pP 0) 60
-shrincs_block q1 := symRun {} (pC 1 5) (pP 1) 60
-shrincs_block q2 := symRun {} (pC 6 11) (pP 6) 60
-shrincs_block q3 := symRun {} (pC 17 10) (pP 17) 60
-shrincs_block q4 := symRun {} (pC 27 4) (pP 27) 60
-shrincs_block q5 := symRun {} (pC 31 2) (pP 31) 60
-shrincs_block q6 := symRun {} (pC 33 10) (pP 33) 60
-shrincs_block q7 := symRun {} (pC 43 5) (pP 43) 60
-shrincs_block q8 := symRun {} (pC 48 7) (pP 48) 60
-shrincs_block hc5 := symRun {} (CODE_hs_coefs.take 6) SG_PC_hs_coefs 60
+abbrev q0.res : Result := eval% ((symRun {} (pC 0 1) (pP 0) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem q0 : (symRun {} (pC 0 1) (pP 0) 60) = some q0.res := Eq.refl (some q0.res)
+#print axioms q0
+abbrev q1.res : Result := eval% ((symRun {} (pC 1 5) (pP 1) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem q1 : (symRun {} (pC 1 5) (pP 1) 60) = some q1.res := Eq.refl (some q1.res)
+#print axioms q1
+abbrev q2.res : Result := eval% ((symRun {} (pC 6 11) (pP 6) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem q2 : (symRun {} (pC 6 11) (pP 6) 60) = some q2.res := Eq.refl (some q2.res)
+#print axioms q2
+abbrev q3.res : Result := eval% ((symRun {} (pC 17 10) (pP 17) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem q3 : (symRun {} (pC 17 10) (pP 17) 60) = some q3.res := Eq.refl (some q3.res)
+#print axioms q3
+abbrev q4.res : Result := eval% ((symRun {} (pC 27 4) (pP 27) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem q4 : (symRun {} (pC 27 4) (pP 27) 60) = some q4.res := Eq.refl (some q4.res)
+#print axioms q4
+abbrev q5.res : Result := eval% ((symRun {} (pC 31 2) (pP 31) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem q5 : (symRun {} (pC 31 2) (pP 31) 60) = some q5.res := Eq.refl (some q5.res)
+#print axioms q5
+abbrev q6.res : Result := eval% ((symRun {} (pC 33 10) (pP 33) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem q6 : (symRun {} (pC 33 10) (pP 33) 60) = some q6.res := Eq.refl (some q6.res)
+#print axioms q6
+abbrev q7.res : Result := eval% ((symRun {} (pC 43 5) (pP 43) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem q7 : (symRun {} (pC 43 5) (pP 43) 60) = some q7.res := Eq.refl (some q7.res)
+#print axioms q7
+abbrev q8.res : Result := eval% ((symRun {} (pC 48 7) (pP 48) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem q8 : (symRun {} (pC 48 7) (pP 48) 60) = some q8.res := Eq.refl (some q8.res)
+#print axioms q8
+abbrev hc5.res : Result := eval% ((symRun {} (CODE_hs_coefs.take 6) SG_PC_hs_coefs 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem hc5 : (symRun {} (CODE_hs_coefs.take 6) SG_PC_hs_coefs 60) = some hc5.res := Eq.refl (some hc5.res)
+#print axioms hc5
 
 theorem ofNat_ne {a b : Nat} (ha : a < 2 ^ 64) (hb : b < 2 ^ 64) (h : a ≠ b) : BitVec.ofNat 64 a ≠ BitVec.ofNat 64 b := fun h' => by
   have := congrArg BitVec.toNat h'; rw [bv_ofNat_toNat_of_lt ha, bv_ofNat_toNat_of_lt hb] at this; exact h this

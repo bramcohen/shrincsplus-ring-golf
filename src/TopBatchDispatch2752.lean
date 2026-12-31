@@ -18,7 +18,9 @@ def combine (p : Word) := atPC p 18
 def miss (p : Word) := atPC p 76
 
 private def batchCode := (code.drop 1).take 3
-shrincs_block batch := symRun {} batchCode 4096#64 3
+abbrev batch.res : Result := eval% ((symRun {} batchCode 4096#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem batch : (symRun {} batchCode 4096#64 3) = some batch.res := Eq.refl (some batch.res)
+#print axioms batch
 
 /-- Restart the traversal at the last list in the heap. -/
 theorem restart (hc : CodeAt im p code) (pc : s.pc = atPC p 1) :

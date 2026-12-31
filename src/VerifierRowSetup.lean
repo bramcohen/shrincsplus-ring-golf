@@ -72,7 +72,9 @@ structure Loaded (s t : MachineState) (i : Nat) : Prop where
   regs : RegsPreserved [.x6,.x13,.x14,.x15,.x20,.x21,.x22,.x28,.x29] s t
   mem : ∀ p, t.getMem p = s.getMem p
 
-shrincs_block load := symRun {} (part 136 15) (pc 136) 15
+abbrev load.res : Result := eval% ((symRun {} (part 136 15) (pc 136) 15).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem load : (symRun {} (part 136 15) (pc 136) 15) = some load.res := Eq.refl (some load.res)
+#print axioms load
 
 private theorem valid : ∀ j : Fin 46,
     accessValid (slot j.val + 6) 1 = true ∧ (slot j.val).toNat % 8 = 0 ∧

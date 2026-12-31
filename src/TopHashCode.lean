@@ -20,11 +20,21 @@ theorem keygen : CodeAt (images2752.image .keygen) 0x1480 code :=
 theorem signer : CodeAt (images2752.image .sign) 0x5b40 code :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block tip := symRun {noAlias := true} (code.take 30) 4096 30
-shrincs_block pair := symRun {noAlias := true} ((code.drop 35).take 12) 4096 12
-shrincs_block tipTail := symRun {} ((code.drop 31).take 3) 4096 3
-shrincs_block pairTail := symRun {} ((code.drop 48).take 1) 4096 1
-shrincs_block reduce := symRun {} ((code.drop 49).take 10) 4096 10
+abbrev tip.res : Result := eval% ((symRun {noAlias := true} (code.take 30) 4096 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem tip : (symRun {noAlias := true} (code.take 30) 4096 30) = some tip.res := Eq.refl (some tip.res)
+#print axioms tip
+abbrev pair.res : Result := eval% ((symRun {noAlias := true} ((code.drop 35).take 12) 4096 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pair : (symRun {noAlias := true} ((code.drop 35).take 12) 4096 12) = some pair.res := Eq.refl (some pair.res)
+#print axioms pair
+abbrev tipTail.res : Result := eval% ((symRun {} ((code.drop 31).take 3) 4096 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem tipTail : (symRun {} ((code.drop 31).take 3) 4096 3) = some tipTail.res := Eq.refl (some tipTail.res)
+#print axioms tipTail
+abbrev pairTail.res : Result := eval% ((symRun {} ((code.drop 48).take 1) 4096 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pairTail : (symRun {} ((code.drop 48).take 1) 4096 1) = some pairTail.res := Eq.refl (some pairTail.res)
+#print axioms pairTail
+abbrev reduce.res : Result := eval% ((symRun {} ((code.drop 49).take 10) 4096 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem reduce : (symRun {} ((code.drop 49).take 10) 4096 10) = some reduce.res := Eq.refl (some reduce.res)
+#print axioms reduce
 
 /-- A source region of the tree, aligned and disjoint from the packet
 and reply at 0x2000..0x205f. -/

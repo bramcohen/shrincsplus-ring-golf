@@ -40,8 +40,12 @@ theorem shr19 {nd : Node} : nodeLo0 nd >>> 19 ||| nodeLo1 nd <<< 45 = BitVec.ofN
     omega
   · rw [BitVec.toNat_ushiftRight, e1, Nat.shiftRight_eq_div_pow, BitVec.toNat_ofNat]; omega
 
-shrincs_block stripIn := symRun {} ((CODE_SG_strip.drop 0).take 4) (PC_SG_strip + BitVec.ofNat 64 (4*0)) 60
-shrincs_block stripOut := symRun {} ((CODE_SG_strip.drop 4).take 3) (PC_SG_strip + BitVec.ofNat 64 (4*4)) 60
+abbrev stripIn.res : Result := eval% ((symRun {} ((CODE_SG_strip.drop 0).take 4) (PC_SG_strip + BitVec.ofNat 64 (4*0)) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem stripIn : (symRun {} ((CODE_SG_strip.drop 0).take 4) (PC_SG_strip + BitVec.ofNat 64 (4*0)) 60) = some stripIn.res := Eq.refl (some stripIn.res)
+#print axioms stripIn
+abbrev stripOut.res : Result := eval% ((symRun {} ((CODE_SG_strip.drop 4).take 3) (PC_SG_strip + BitVec.ofNat 64 (4*4)) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem stripOut : (symRun {} ((CODE_SG_strip.drop 4).take 3) (PC_SG_strip + BitVec.ofNat 64 (4*4)) 60) = some stripOut.res := Eq.refl (some stripOut.res)
+#print axioms stripOut
 
 /-- The wrapper keeps the caller's return address in x17 across divmod. -/
 theorem strip_run (s : MachineState) (hp : s.pc = PC_SG_strip) {x : Nat} (hx : x < 2 ^ 128)

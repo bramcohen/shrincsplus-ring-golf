@@ -66,9 +66,15 @@ theorem limb_math (Y : Nat) : (Y / 2 ^ 64 % P_F * 2 ^ 64 + Y % 2 ^ 64) % P_F = Y
 private def cfL1 : List (BitVec 32) := (coefsC.drop 54).take 2
 private def cfL2 : List (BitVec 32) := (coefsC.drop 57).take 3
 private def cfL3 : List (BitVec 32) := (coefsC.drop 61).take 4
-shrincs_block cfSymL1 := symRun {} cfL1 0x1000#64 30
-shrincs_block cfSymL2 := symRun {} cfL2 0x1000#64 30
-shrincs_block cfSymL3 := symRun {} cfL3 0x1000#64 30
+abbrev cfSymL1.res : Result := eval% ((symRun {} cfL1 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cfSymL1 : (symRun {} cfL1 0x1000#64 30) = some cfSymL1.res := Eq.refl (some cfSymL1.res)
+#print axioms cfSymL1
+abbrev cfSymL2.res : Result := eval% ((symRun {} cfL2 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cfSymL2 : (symRun {} cfL2 0x1000#64 30) = some cfSymL2.res := Eq.refl (some cfSymL2.res)
+#print axioms cfSymL2
+abbrev cfSymL3.res : Result := eval% ((symRun {} cfL3 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cfSymL3 : (symRun {} cfL3 0x1000#64 30) = some cfSymL3.res := Eq.refl (some cfSymL3.res)
+#print axioms cfSymL3
 private theorem cfInd1 : allPcIndep cfL1 = true := rfl
 private theorem cfInd2 : allPcIndep cfL2 = true := rfl
 private theorem cfInd3 : allPcIndep cfL3 = true := rfl
@@ -241,8 +247,12 @@ theorem cf_limbs {image : Image} {b p : Word} (hm : CodeAt image b mulmodC) (hc 
 
 private def cfD1 : List (BitVec 32) := (coefsC.drop 46).take 8
 private def cfD2 : List (BitVec 32) := (coefsC.drop 65).take 5
-shrincs_block cfSymD1 := symRun {} cfD1 0x1000#64 30
-shrincs_block cfSymD2 := symRun {} cfD2 0x1000#64 30
+abbrev cfSymD1.res : Result := eval% ((symRun {} cfD1 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cfSymD1 : (symRun {} cfD1 0x1000#64 30) = some cfSymD1.res := Eq.refl (some cfSymD1.res)
+#print axioms cfSymD1
+abbrev cfSymD2.res : Result := eval% ((symRun {} cfD2 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cfSymD2 : (symRun {} cfD2 0x1000#64 30) = some cfSymD2.res := Eq.refl (some cfSymD2.res)
+#print axioms cfSymD2
 private theorem cfIndD1 : allPcIndep cfD1 = true := rfl
 private theorem cfIndD2 : allPcIndep cfD2 = true := rfl
 

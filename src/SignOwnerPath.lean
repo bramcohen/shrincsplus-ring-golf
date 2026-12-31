@@ -14,8 +14,12 @@ set_option maxHeartbeats 1600000
 
 variable {l : Height} {s t : MachineState} {k r : Nat} {p : Pairs}
 
-shrincs_block status := symRun {} [0x00400313,0x00651463] 0x1000 2
-shrincs_block hit := symRun {} [0x00051463] 0x1000 1
+abbrev status.res : Result := eval% ((symRun {} [0x00400313,0x00651463] 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem status : (symRun {} [0x00400313,0x00651463] 0x1000 2) = some status.res := Eq.refl (some status.res)
+#print axioms status
+abbrev hit.res : Result := eval% ((symRun {} [0x00051463] 0x1000 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem hit : (symRun {} [0x00051463] 0x1000 1) = some hit.res := Eq.refl (some hit.res)
+#print axioms hit
 
 private theorem dispatch (pc : s.pc = resume l) (ok : s.getReg .x10 = 1) :
     ∃ t, Steps image s 3 3 t ∧ t.pc = entry l ∧ t.getReg .x2 = s.getReg .x2 ∧
@@ -34,7 +38,9 @@ private theorem dispatch (pc : s.pc = resume l) (ok : s.getReg .x10 = 1) :
   change (if (s.getReg .x10 != 0) then 0x1008#64 else 0x1004) + (resume l + 12 - 0x1000) = _
   rw [ok]; cases l <;> rfl
 
-shrincs_block store := symRun {} [0x03613c23] 0x1000 1
+abbrev store.res : Result := eval% ((symRun {} [0x03613c23] 0x1000 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem store : (symRun {} [0x03613c23] 0x1000 1) = some store.res := Eq.refl (some store.res)
+#print axioms store
 
 private theorem exitPath (pc : s.pc = atOp l 25) :
     Steps image s 1 1 (s.setPC 0x73b4) := by

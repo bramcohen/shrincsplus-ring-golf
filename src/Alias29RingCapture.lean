@@ -10,13 +10,27 @@ open Dp (MemEqOutside)
 set_option linter.unusedSimpArgs false
 open ShrincsGolfCandidate.S2795.Scheme
 
-shrincs_block checkSib := symRun {} (part 193 1) (pc 193) 60
-shrincs_block setSib := symRun {} (part 194 3) (pc 194) 60
-shrincs_block checkGuard := symRun {} (part 197 1) (pc 197) 60
-shrincs_block setGuard := symRun {} (part 198 4) (pc 198) 60
-shrincs_block loopCond := symRun {} (part 202 1) (pc 202) 60
-shrincs_block advance := symRun {} (part 168 1) (pc 168) 60
-shrincs_block commit := symRun {} (part 203 6) (pc 203) 60
+abbrev checkSib.res : Result := eval% ((symRun {} (part 193 1) (pc 193) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem checkSib : (symRun {} (part 193 1) (pc 193) 60) = some checkSib.res := Eq.refl (some checkSib.res)
+#print axioms checkSib
+abbrev setSib.res : Result := eval% ((symRun {} (part 194 3) (pc 194) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setSib : (symRun {} (part 194 3) (pc 194) 60) = some setSib.res := Eq.refl (some setSib.res)
+#print axioms setSib
+abbrev checkGuard.res : Result := eval% ((symRun {} (part 197 1) (pc 197) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem checkGuard : (symRun {} (part 197 1) (pc 197) 60) = some checkGuard.res := Eq.refl (some checkGuard.res)
+#print axioms checkGuard
+abbrev setGuard.res : Result := eval% ((symRun {} (part 198 4) (pc 198) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setGuard : (symRun {} (part 198 4) (pc 198) 60) = some setGuard.res := Eq.refl (some setGuard.res)
+#print axioms setGuard
+abbrev loopCond.res : Result := eval% ((symRun {} (part 202 1) (pc 202) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem loopCond : (symRun {} (part 202 1) (pc 202) 60) = some loopCond.res := Eq.refl (some loopCond.res)
+#print axioms loopCond
+abbrev advance.res : Result := eval% ((symRun {} (part 168 1) (pc 168) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem advance : (symRun {} (part 168 1) (pc 168) 60) = some advance.res := Eq.refl (some advance.res)
+#print axioms advance
+abbrev commit.res : Result := eval% ((symRun {} (part 203 6) (pc 203) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem commit : (symRun {} (part 203 6) (pc 203) 60) = some commit.res := Eq.refl (some commit.res)
+#print axioms commit
 
 def Valid (a : Nat) := a % 8 = 0 ∧ a + 24 ≤ 2^24
 def AtNode (s : MachineState) (a : Nat) (x : Node) := NodeAt s (BitVec.ofNat 64 a) x

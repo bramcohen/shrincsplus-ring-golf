@@ -65,8 +65,12 @@ theorem skipped_order {l r : Nat}
   rw [skipped_iff left right]
   omega
 
-shrincs_block checkLeft := symRun {} ((skipCode.drop 1).take 7) 0x1000 7
-shrincs_block checkRight := symRun {} ((skipCode.drop 8).take 6) 0x1000 6
+abbrev checkLeft.res : Result := eval% ((symRun {} ((skipCode.drop 1).take 7) 0x1000 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem checkLeft : (symRun {} ((skipCode.drop 1).take 7) 0x1000 7) = some checkLeft.res := Eq.refl (some checkLeft.res)
+#print axioms checkLeft
+abbrev checkRight.res : Result := eval% ((symRun {} ((skipCode.drop 8).take 6) 0x1000 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem checkRight : (symRun {} ((skipCode.drop 8).take 6) 0x1000 6) = some checkRight.res := Eq.refl (some checkRight.res)
+#print axioms checkRight
 
 private theorem skip_back (h : Site b i) (pc : s.pc = loc b (i+107)) :
     Steps Signer.image s 1 1 (s.setPC (loc b (i+85))) := by

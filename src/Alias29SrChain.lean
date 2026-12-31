@@ -19,15 +19,33 @@ set_option maxRecDepth 8000
 
 variable {image : Image} {b : Word} {T : Tab}
 
-shrincs_block kdS := symRun {} (CODE_ms_kids.take 14) 0x1000#64 14
-shrincs_block apS := symRun { noAlias := true } (CODE_ms_append.take 13) 0x1000#64 13
-shrincs_block pr1 := symRun {} (CODE_ms_pair.take 6) 0x1000#64 9
-shrincs_block pr2 := symRun {} ((CODE_ms_pair.drop 6).take 3) 0x1000#64 3
-shrincs_block nx1 := symRun { noAlias := true } (CODE_ms_next_pair.take 4) 0x1000#64 4
-shrincs_block nx2 := symRun {} ((CODE_ms_next_pair.drop 5).take 4) 0x1000#64 9
-shrincs_block nx3 := symRun {} ((CODE_ms_next_pair.drop 9).take 1) 0x1000#64 1
-shrincs_block nx4 := symRun {} ((CODE_ms_next_pair.drop 10).take 4) 0x1000#64 4
-shrincs_block nx5 := symRun {} ((CODE_ms_next_pair.drop 15).take 2) 0x1000#64 2
+abbrev kdS.res : Result := eval% ((symRun {} (CODE_ms_kids.take 14) 0x1000#64 14).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem kdS : (symRun {} (CODE_ms_kids.take 14) 0x1000#64 14) = some kdS.res := Eq.refl (some kdS.res)
+#print axioms kdS
+abbrev apS.res : Result := eval% ((symRun { noAlias := true } (CODE_ms_append.take 13) 0x1000#64 13).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem apS : (symRun { noAlias := true } (CODE_ms_append.take 13) 0x1000#64 13) = some apS.res := Eq.refl (some apS.res)
+#print axioms apS
+abbrev pr1.res : Result := eval% ((symRun {} (CODE_ms_pair.take 6) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pr1 : (symRun {} (CODE_ms_pair.take 6) 0x1000#64 9) = some pr1.res := Eq.refl (some pr1.res)
+#print axioms pr1
+abbrev pr2.res : Result := eval% ((symRun {} ((CODE_ms_pair.drop 6).take 3) 0x1000#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pr2 : (symRun {} ((CODE_ms_pair.drop 6).take 3) 0x1000#64 3) = some pr2.res := Eq.refl (some pr2.res)
+#print axioms pr2
+abbrev nx1.res : Result := eval% ((symRun { noAlias := true } (CODE_ms_next_pair.take 4) 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem nx1 : (symRun { noAlias := true } (CODE_ms_next_pair.take 4) 0x1000#64 4) = some nx1.res := Eq.refl (some nx1.res)
+#print axioms nx1
+abbrev nx2.res : Result := eval% ((symRun {} ((CODE_ms_next_pair.drop 5).take 4) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem nx2 : (symRun {} ((CODE_ms_next_pair.drop 5).take 4) 0x1000#64 9) = some nx2.res := Eq.refl (some nx2.res)
+#print axioms nx2
+abbrev nx3.res : Result := eval% ((symRun {} ((CODE_ms_next_pair.drop 9).take 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem nx3 : (symRun {} ((CODE_ms_next_pair.drop 9).take 1) 0x1000#64 1) = some nx3.res := Eq.refl (some nx3.res)
+#print axioms nx3
+abbrev nx4.res : Result := eval% ((symRun {} ((CODE_ms_next_pair.drop 10).take 4) 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem nx4 : (symRun {} ((CODE_ms_next_pair.drop 10).take 4) 0x1000#64 4) = some nx4.res := Eq.refl (some nx4.res)
+#print axioms nx4
+abbrev nx5.res : Result := eval% ((symRun {} ((CODE_ms_next_pair.drop 15).take 2) 0x1000#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem nx5 : (symRun {} ((CODE_ms_next_pair.drop 15).take 2) 0x1000#64 2) = some nx5.res := Eq.refl (some nx5.res)
+#print axioms nx5
 
 /-! ### Words -/
 

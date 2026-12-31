@@ -72,7 +72,9 @@ private theorem nextStep (h : Site b i) (pc : s.pc = loc b (i+58))
     show loc b 0 = b from BitVec.add_zero b,
     show loc b (i+58)+4 = loc b (i+59) from shift 1]
 
-shrincs_block saveEnd := symRun {} ((TopTwins.code.drop 11).take 2) 4096 2
+abbrev saveEnd.res : Result := eval% ((symRun {} ((TopTwins.code.drop 11).take 2) 4096 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem saveEnd : (symRun {} ((TopTwins.code.drop 11).take 2) 4096 2) = some saveEnd.res := Eq.refl (some saveEnd.res)
+#print axioms saveEnd
 
 structure Written (b : Word) (i : Nat) (s t : MachineState) : Prop where
   pc : t.pc = destination b i (s.getReg .x7)

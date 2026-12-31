@@ -41,12 +41,24 @@ structure Loaded (s t : MachineState) (hdr serial : Word) (x y : Node) : Prop wh
   frame : MemEqOutside Pk.hashBufRange s t
   regs : RegsPreserved puts s t
 
-shrincs_block putSeed := symRun {} (part 100 13) (pc 100) 60
-shrincs_block putPair := symRun {} (part 136 21) (pc 136) 60
-shrincs_block putOne := symRun {} (part 169 13) (pc 169) 60
-shrincs_block getSeed := symRun {} (part 114 5) (pc 114) 60
-shrincs_block getPair := symRun {} (part 158 10) (pc 158) 60
-shrincs_block getOne := symRun {} (part 183 10) (pc 183) 60
+abbrev putSeed.res : Result := eval% ((symRun {} (part 100 13) (pc 100) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem putSeed : (symRun {} (part 100 13) (pc 100) 60) = some putSeed.res := Eq.refl (some putSeed.res)
+#print axioms putSeed
+abbrev putPair.res : Result := eval% ((symRun {} (part 136 21) (pc 136) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem putPair : (symRun {} (part 136 21) (pc 136) 60) = some putPair.res := Eq.refl (some putPair.res)
+#print axioms putPair
+abbrev putOne.res : Result := eval% ((symRun {} (part 169 13) (pc 169) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem putOne : (symRun {} (part 169 13) (pc 169) 60) = some putOne.res := Eq.refl (some putOne.res)
+#print axioms putOne
+abbrev getSeed.res : Result := eval% ((symRun {} (part 114 5) (pc 114) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem getSeed : (symRun {} (part 114 5) (pc 114) 60) = some getSeed.res := Eq.refl (some getSeed.res)
+#print axioms getSeed
+abbrev getPair.res : Result := eval% ((symRun {} (part 158 10) (pc 158) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem getPair : (symRun {} (part 158 10) (pc 158) 60) = some getPair.res := Eq.refl (some getPair.res)
+#print axioms getPair
+abbrev getOne.res : Result := eval% ((symRun {} (part 183 10) (pc 183) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem getOne : (symRun {} (part 183 10) (pc 183) 60) = some getOne.res := Eq.refl (some getOne.res)
+#print axioms getOne
 theorem sameCode : part 169 13 = part 100 13 := by decide +kernel
 theorem sameInput : putOne.res.st = putSeed.res.st := rfl
 

@@ -35,13 +35,27 @@ open Alias29.Images.FieldTree (call_step)
 
 set_option maxRecDepth 8000
 
-shrincs_block hS := symRun {} ((CODE_ms_hjoin.drop 0).take 1) 0x1000#64 1
-shrincs_block hJ := symRun {} ((CODE_ms_hjoin.drop 1).take 10) 0x1000#64 10
-shrincs_block hR := symRun {} ((CODE_ms_hjoin.drop 13).take 1) 0x1000#64 1
-shrincs_block hT' := symRun {} ((CODE_ms_htip.drop 1).take 10) 0x1000#64 10
-shrincs_block hU := symRun {} ((CODE_ms_htip.drop 11).take 5) 0x1000#64 5
-shrincs_block hV := symRun {} ((CODE_ms_htip.drop 16).take 4) 0x1000#64 4
-shrincs_block hW := symRun {} ((CODE_ms_htip.drop 20).take 1) 0x1000#64 1
+abbrev hS.res : Result := eval% ((symRun {} ((CODE_ms_hjoin.drop 0).take 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem hS : (symRun {} ((CODE_ms_hjoin.drop 0).take 1) 0x1000#64 1) = some hS.res := Eq.refl (some hS.res)
+#print axioms hS
+abbrev hJ.res : Result := eval% ((symRun {} ((CODE_ms_hjoin.drop 1).take 10) 0x1000#64 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem hJ : (symRun {} ((CODE_ms_hjoin.drop 1).take 10) 0x1000#64 10) = some hJ.res := Eq.refl (some hJ.res)
+#print axioms hJ
+abbrev hR.res : Result := eval% ((symRun {} ((CODE_ms_hjoin.drop 13).take 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem hR : (symRun {} ((CODE_ms_hjoin.drop 13).take 1) 0x1000#64 1) = some hR.res := Eq.refl (some hR.res)
+#print axioms hR
+abbrev hT'.res : Result := eval% ((symRun {} ((CODE_ms_htip.drop 1).take 10) 0x1000#64 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem hT' : (symRun {} ((CODE_ms_htip.drop 1).take 10) 0x1000#64 10) = some hT'.res := Eq.refl (some hT'.res)
+#print axioms hT'
+abbrev hU.res : Result := eval% ((symRun {} ((CODE_ms_htip.drop 11).take 5) 0x1000#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem hU : (symRun {} ((CODE_ms_htip.drop 11).take 5) 0x1000#64 5) = some hU.res := Eq.refl (some hU.res)
+#print axioms hU
+abbrev hV.res : Result := eval% ((symRun {} ((CODE_ms_htip.drop 16).take 4) 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem hV : (symRun {} ((CODE_ms_htip.drop 16).take 4) 0x1000#64 4) = some hV.res := Eq.refl (some hV.res)
+#print axioms hV
+abbrev hW.res : Result := eval% ((symRun {} ((CODE_ms_htip.drop 20).take 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem hW : (symRun {} ((CODE_ms_htip.drop 20).take 1) 0x1000#64 1) = some hW.res := Eq.refl (some hW.res)
+#print axioms hW
 
 variable {image : Image} {b : Word} {T : Tab}
 

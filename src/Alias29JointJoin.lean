@@ -245,16 +245,36 @@ abbrev fP (i : Nat) : Word := Sign.PC_CODE_SG_ms_far + BitVec.ofNat 64 (4 * i)
 abbrev usP (i : Nat) : Word := Sign.PC_CODE_u_stop + BitVec.ofNat 64 (4 * i)
 abbrev usC (i n : Nat) : List (BitVec 32) := (CODE_u_stop.drop i).take n
 
-shrincs_block f0 := symRun {} ((CODE_SG_ms_far.drop 0).take 1) (fP 0) 60
-shrincs_block f1 := symRun {} ((CODE_SG_ms_far.drop 1).take 1) (fP 1) 60
-shrincs_block f2 := symRun {} ((CODE_SG_ms_far.drop 2).take 1) (fP 2) 60
-shrincs_block f3 := symRun {} ((CODE_SG_ms_far.drop 3).take 1) (fP 3) 60
-shrincs_block sA := symRun {} (usC 0 4) (usP 0) 60
-shrincs_block sB := symRun {} (usC 4 3) (usP 4) 60
-shrincs_block sC := symRun {} (usC 7 2) (usP 7) 60
-shrincs_block sD := symRun {} (usC 9 5) (usP 9) 60
-shrincs_block sE := symRun {} (usC 14 1) (usP 14) 60
-shrincs_block sF := symRun {} (usC 15 3) (usP 15) 60
+abbrev f0.res : Result := eval% ((symRun {} ((CODE_SG_ms_far.drop 0).take 1) (fP 0) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem f0 : (symRun {} ((CODE_SG_ms_far.drop 0).take 1) (fP 0) 60) = some f0.res := Eq.refl (some f0.res)
+#print axioms f0
+abbrev f1.res : Result := eval% ((symRun {} ((CODE_SG_ms_far.drop 1).take 1) (fP 1) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem f1 : (symRun {} ((CODE_SG_ms_far.drop 1).take 1) (fP 1) 60) = some f1.res := Eq.refl (some f1.res)
+#print axioms f1
+abbrev f2.res : Result := eval% ((symRun {} ((CODE_SG_ms_far.drop 2).take 1) (fP 2) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem f2 : (symRun {} ((CODE_SG_ms_far.drop 2).take 1) (fP 2) 60) = some f2.res := Eq.refl (some f2.res)
+#print axioms f2
+abbrev f3.res : Result := eval% ((symRun {} ((CODE_SG_ms_far.drop 3).take 1) (fP 3) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem f3 : (symRun {} ((CODE_SG_ms_far.drop 3).take 1) (fP 3) 60) = some f3.res := Eq.refl (some f3.res)
+#print axioms f3
+abbrev sA.res : Result := eval% ((symRun {} (usC 0 4) (usP 0) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem sA : (symRun {} (usC 0 4) (usP 0) 60) = some sA.res := Eq.refl (some sA.res)
+#print axioms sA
+abbrev sB.res : Result := eval% ((symRun {} (usC 4 3) (usP 4) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem sB : (symRun {} (usC 4 3) (usP 4) 60) = some sB.res := Eq.refl (some sB.res)
+#print axioms sB
+abbrev sC.res : Result := eval% ((symRun {} (usC 7 2) (usP 7) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem sC : (symRun {} (usC 7 2) (usP 7) 60) = some sC.res := Eq.refl (some sC.res)
+#print axioms sC
+abbrev sD.res : Result := eval% ((symRun {} (usC 9 5) (usP 9) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem sD : (symRun {} (usC 9 5) (usP 9) 60) = some sD.res := Eq.refl (some sD.res)
+#print axioms sD
+abbrev sE.res : Result := eval% ((symRun {} (usC 14 1) (usP 14) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem sE : (symRun {} (usC 14 1) (usP 14) 60) = some sE.res := Eq.refl (some sE.res)
+#print axioms sE
+abbrev sF.res : Result := eval% ((symRun {} (usC 15 3) (usP 15) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem sF : (symRun {} (usC 15 3) (usP 15) 60) = some sF.res := Eq.refl (some sF.res)
+#print axioms sF
 
 /-- Jump `i` of `ms_far`. -/
 theorem far_run (i : Nat) (hi : i < 4) (s : MachineState) (hpc : s.pc = ad (Sign.PC_CODE_ms_search - 80#64) i) :

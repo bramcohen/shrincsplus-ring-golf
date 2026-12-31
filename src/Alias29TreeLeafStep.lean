@@ -14,11 +14,21 @@ def lfB : List (BitVec 32) := (CODE_ht_leaf_s1.drop 0).take 6
 def lfC : List (BitVec 32) := (CODE_ht_leaf_s1.drop 6).take 12
 def lfE : List (BitVec 32) := (CODE_ht_leaf_s3.drop 0).take 1
 def lfG : List (BitVec 32) := (CODE_ht_leaf_s3.drop 1).take 4
-shrincs_block lfBSym := symRun {} lfB 0x1000#64 30
-shrincs_block lfCSym := symRun { noAlias := true } lfC 0x1000#64 30
-shrincs_block lfDSym := symRun { noAlias := true } CODE_ht_leaf_s2 0x1000#64 30
-shrincs_block lfESym := symRun {} lfE 0x1000#64 30
-shrincs_block lfGSym := symRun {} lfG 0x1000#64 30
+abbrev lfBSym.res : Result := eval% ((symRun {} lfB 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lfBSym : (symRun {} lfB 0x1000#64 30) = some lfBSym.res := Eq.refl (some lfBSym.res)
+#print axioms lfBSym
+abbrev lfCSym.res : Result := eval% ((symRun { noAlias := true } lfC 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lfCSym : (symRun { noAlias := true } lfC 0x1000#64 30) = some lfCSym.res := Eq.refl (some lfCSym.res)
+#print axioms lfCSym
+abbrev lfDSym.res : Result := eval% ((symRun { noAlias := true } CODE_ht_leaf_s2 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lfDSym : (symRun { noAlias := true } CODE_ht_leaf_s2 0x1000#64 30) = some lfDSym.res := Eq.refl (some lfDSym.res)
+#print axioms lfDSym
+abbrev lfESym.res : Result := eval% ((symRun {} lfE 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lfESym : (symRun {} lfE 0x1000#64 30) = some lfESym.res := Eq.refl (some lfESym.res)
+#print axioms lfESym
+abbrev lfGSym.res : Result := eval% ((symRun {} lfG 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lfGSym : (symRun {} lfG 0x1000#64 30) = some lfGSym.res := Eq.refl (some lfGSym.res)
+#print axioms lfGSym
 structure LeafRegs (t : MachineState) (F l tree lf sv : Nat) (cb : Word) (c : Nat) : Prop where
   r2 : t.getReg .x2 = BitVec.ofNat 64 F
   r8 : t.getReg .x8 = BitVec.ofNat 64 l
@@ -37,8 +47,12 @@ theorem LeafRegs.keep {s t : MachineState} {F l tree lf sv : Nat} {cb : Word} {c
     (hr _ (by decide)).trans h.r27⟩
 
 def lfArg : List (BitVec 32) := (CODE_ht_leaf.drop 26).take 7
-shrincs_block lfArgSym := symRun {} lfArg 0x1000#64 30
-shrincs_block lfNextSym := symRun {} (leafC4.take 10) 0x1000#64 30
+abbrev lfArgSym.res : Result := eval% ((symRun {} lfArg 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lfArgSym : (symRun {} lfArg 0x1000#64 30) = some lfArgSym.res := Eq.refl (some lfArgSym.res)
+#print axioms lfArgSym
+abbrev lfNextSym.res : Result := eval% ((symRun {} (leafC4.take 10) 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lfNextSym : (symRun {} (leafC4.take 10) 0x1000#64 30) = some lfNextSym.res := Eq.refl (some lfNextSym.res)
+#print axioms lfNextSym
 
 section
 variable {image : Image} {T : TreeEnt} {pad : Word} (hT : TreeLayout image T pad) {F l tree lf sv : Nat} {cb : Word} {c : Nat}

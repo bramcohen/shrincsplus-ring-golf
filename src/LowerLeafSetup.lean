@@ -40,8 +40,12 @@ theorem code_at (l : Layer) : CodeAt Signer.image (base l) (code l) := by
 
 private def groupCode (l : Layer) := ((code l).drop 7).take 9
 private def fullCode := TreeLeaf.code.drop 16 |>.take 1
-shrincs_block group512 := symRun {} (groupCode .ht0) 0x1000 9
-shrincs_block group992 := symRun {} (groupCode .ht1) 0x1000 9
+abbrev group512.res : Result := eval% ((symRun {} (groupCode .ht0) 0x1000 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem group512 : (symRun {} (groupCode .ht0) 0x1000 9) = some group512.res := Eq.refl (some group512.res)
+#print axioms group512
+abbrev group992.res : Result := eval% ((symRun {} (groupCode .ht1) 0x1000 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem group992 : (symRun {} (groupCode .ht1) 0x1000 9) = some group992.res := Eq.refl (some group992.res)
+#print axioms group992
 
 def groupBlock : Layer → Result | .ht1 => group992.res | _ => group512.res
 

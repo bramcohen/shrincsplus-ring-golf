@@ -154,9 +154,15 @@ theorem Lnk.spec {f B eb bt j : Nat} {es : List PEnt} {L : List Nat} {s t : Mach
 
 /-! ### `ms_link` -/
 
-shrincs_block lk1 := symRun {} (CODE_ms_link.take 15) 0x1000#64 15
-shrincs_block lk2 := symRun {} ((CODE_ms_link.drop 15).take 2) 0x1000#64 2
-shrincs_block lk3 := symRun { noAlias := true } ((CODE_ms_link.drop 18).take 14) 0x1000#64 14
+abbrev lk1.res : Result := eval% ((symRun {} (CODE_ms_link.take 15) 0x1000#64 15).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lk1 : (symRun {} (CODE_ms_link.take 15) 0x1000#64 15) = some lk1.res := Eq.refl (some lk1.res)
+#print axioms lk1
+abbrev lk2.res : Result := eval% ((symRun {} ((CODE_ms_link.drop 15).take 2) 0x1000#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lk2 : (symRun {} ((CODE_ms_link.drop 15).take 2) 0x1000#64 2) = some lk2.res := Eq.refl (some lk2.res)
+#print axioms lk2
+abbrev lk3.res : Result := eval% ((symRun { noAlias := true } ((CODE_ms_link.drop 18).take 14) 0x1000#64 14).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lk3 : (symRun { noAlias := true } ((CODE_ms_link.drop 18).take 14) 0x1000#64 14) = some lk3.res := Eq.refl (some lk3.res)
+#print axioms lk3
 
 theorem lo0_toNat (v : Node) : (nodeLo0 v).toNat = v.toNat % 2 ^ 64 := by unfold nodeLo0; rw [BitVec.extractLsb'_toNat]; simp
 
