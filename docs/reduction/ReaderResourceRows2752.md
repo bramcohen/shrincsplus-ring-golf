@@ -218,3 +218,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.192 | Actual mixed endpoint f60404252 pending queue including 8057 B shared | 2 | astra-w21 | medium | 8f7f9ef1b ReaderOwnerEndpoint2752.md | 0 | +9777 | 0 |
 | W21.193 | Aligned receipt fields b43b3f1af pending queue | 2 | astra-w21 | medium | 42d03e188 ReaderOwnerAligned2752.md | 0 | +2808 | 0 |
 | W21.194 | Fitted focused receipt b3eb2ffad pending queue excluding shared w17 integration | 2 | astra-w21 | medium | b1f59e029 ReaderOwnerFocused2752.md | 0 | +2345 | 0 |
+| W21.195 | One active observation dba20d96f pending queue | 2 | astra-w21 | medium | 7cfb880a9 ReaderOwnerActive2752.md | 0 | +2873 | 0 |
