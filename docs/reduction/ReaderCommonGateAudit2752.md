@@ -60,3 +60,56 @@ This uses one completed grid. At an unprescribed free cell the two
 fillings can put zero and one respectively, so equality cannot be
 extended to arbitrary table entries. No equality of histories or
 independent physical exteriors is derived.
+
+## Single-column upper fields
+
+Conditional pass also for ReaderPhysicalPlaces2752 §3 at dd2cf3f99,
+rows 9.6 through 9.6.8 and 9.7.1–3. Keep the §2 packet and answer
+equations, the prescribed nonchain cylinders, the chosen release
+rule and placement as premises. These rows identify fields of
+one trial. They do not construct the installed table law.
+
+Use actualUpper keep of Uniform2752ReaderPhysicalSchedule. Its
+chain predicate is (cls q).isSome = true. By mem_upper and
+UpperSet.mem in Uniform2752ReaderPhysicalCells, the finite cells
+are precisely these chains together with the kept treeKind or
+upperOffer cases. Apply keep to the entire disjunction in the
+nonchain branch. This matters for offers. The parsed header puts
+every chain in Bank.book by Bank.included. For both branches
+upper_low gives residue 0 or 4 modulo 256, so the second disjunct
+of Shape holds, as in upper_shape.
+
+Let p q be the true packet at the classified index on chains,
+extended arbitrarily elsewhere. Let op be the three-word
+extraction below. Use q = p q for phys, op q for liveOp and
+op (p q) for liveLab as in ReaderInstalledOrdinary2752.rawUpper.
+Thus PhysLive follows by congrArg op. To identify the label with
+the intended X, apply query_word at 0, 2, 3, all below eight.
+For wireF and wireFold the node lists both begin with X.
+The payload indices 0 and 1 read extracts at offsets 0 and 64,
+each of length 64. The six low header fields of packHdr0 in
+Alias29TreePackets use residues of widths 8,4,4,12,5,7. Induct
+over those fields, bounding the sum after i fields strictly below
+two to the sum of the first i widths. Thus it is below 2^40.
+Reduction of the header modulo 2^64 preserves bit 40, which is
+bit zero of the high mask, hence bit 128 of X by hiMaskOf_bit.
+Writing b for unsigned query words, op therefore returns
+
+    b 2 + 2^64 · b 3 + 2^128 · ((b 0 / 2^40) mod 2)
+
+with natural division. The first two terms recover X modulo
+2^128 and the last its remaining bit. For example X = 2^121
+would be lost by a 121-bit payload truncation.
+
+On chains the specified W agrees at p q with the class word
+by §2. Off chain take fixedP and W from the prescribed cylinder.
+In an installed version W can be the whole installed reply if
+it agrees at prescribed points. No equality at other words is
+needed for UData.ans. For the gate on the measured grid use
+replayUpper, so the release test acts on the history mapped by
+record with that opening. Both operand fields and W are unchanged.
+For q dispatched to the upper family take the cell in gateAt_some.
+The upper decoder identifies its underlying query with q. Apply
+place.2.1 with that dispatch and prescription to get T q = W q.
+Mere membership in U.cells without dispatch would require the
+separate disjointness argument.
