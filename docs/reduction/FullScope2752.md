@@ -38,7 +38,7 @@ the family computation is already charged.
 Use the independent reader sample of ReaderCalibration2752
 at 3728d89cc, signer observations in NonceSignerRates2752 and
 NonceSignerSize2752 at 4d4bd2ef8, and WholeRates2752 at
-0ec98aa2e with its subsequent layout measurements. The source
+0ec98aa2e with WholeRatesMin2752 at 348427462. The source
 rates use the comment, documentation, trailing space, blank line
 and indentation passes on the exact sample sources. Give no
 credit for deleting a requested proof. Ratio denominators here
@@ -216,6 +216,59 @@ Historical timings, grouping, extra imports, proof granularity,
 peak sharing and phase fractions can all change at integration.
 The allocation never enters these calculations.
 
+## Which imports drive the forecast?
+
+Measure the selected historical blobs after layout cleanup and
+before declaration pruning. Of 5,255 additional files (46,820,598 B),
+370 are direct roots (2,611,724 B). The 328 cited at stage 5
+already reach 5,246 files (46,775,059 B). Seeding the remaining
+42 roots therefore adds only 45,539 B. A stage 4 proof can use a
+file already reached as support for another proof.
+
+| Stage 5 section | Roots | Root B | Reached | Reached B | Exclusive | Exclusive B |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 24 | 133657 | 705 | 2579953 | 37 | 120485 |
+| 2 | 56 | 223549 | 614 | 2239751 | 11 | 41839 |
+| 3 | 35 | 143585 | 2830 | 35419808 | 1490 | 31754112 |
+| 4 | 48 | 168307 | 678 | 2482178 | 15 | 41259 |
+| 5 | 100 | 384141 | 641 | 2345934 | 10 | 31654 |
+| 6 | 31 | 112879 | 2005 | 7215638 | 56 | 249348 |
+| 7 | 54 | 1328336 | 454 | 3741741 | 353 | 3236007 |
+| 8 | 15 | 68913 | 479 | 1823710 | 1 | 1525 |
+| 9 | 6 | 25554 | 389 | 1533505 | 0 | 0 |
+
+Let C take a set of roots to its reflexive import closure on
+these blobs. Each path starts at one root, so C preserves unions.
+For all roots D and the remaining roots T after dropping one
+section's citations, the exclusive set is C(D) minus C(T).
+Keep other sections' citations and the 42 extra roots in T.
+Thus a root cited by two sections survives either deletion.
+Only the exclusive columns are additive across sections.
+Grouping files by the number of direct roots reaching them gives
+20,913,761 B for one, 3,546,599 for two, 1,168,664 for three,
+8,292,605 for four and 12,898,969 for five or more.
+
+Removing just Uniform2752RetainedFrontBound from D loses
+155 files (17,026,162 B). Names containing Sieve account for
+100 files (14,707,767 B), and Front for 55 (2,318,395 B).
+Removing just Uniform2752RetainedSelectionAll loses 23 files
+(2,135,784 B). Even replacing the former root requires supplying
+all four citations under 3.2.3.1. RetainedFrontSieve2752 at
+517f5cfcc states a certificate interface. No replacement charge
+or savings follow until a linked supplier establishes the bound
+and we measure its surviving support. These figures use a
+historical graph assembled across revisions. They cannot be
+subtracted directly from the pruned forecast.
+
+As a separate check on paper pricing, ReaderStepUnits2752 at
+ae5e3cddd counts 39 named theorems across 87 written reader rows
+versus 114 in the cited files. ReaderJoinRate2752 at 6c2047280
+prices 66 units at 33,679 B on this sample. Including a quarter
+of unnamed support at mean declaration size adds 11,665 B here.
+ReaderHoldout2752 at eae963da5 finds +21,579 B and +22.595 CPU s
+when excluding 24 measured reader files from a prior fit. Keep
+the full fit and avoid counting those observations twice.
+
 ## Replay
 
 Run `python3 -I -B docs/reduction/scripts/FullScope2752.py DIR`
@@ -238,3 +291,10 @@ artifacts. Each line ends in LF. Use the following field order.
 
 Only the original source observations and replay inputs determine
 the rates. The headline does not depend on an allocation target.
+
+For the optional reachability table append `--reach` and supply
+a fifth pinned file, edges. In sorted module order print the
+module followed by its distinct imports in sorted order, restricted
+to names in new. Match `^(?:public )?import +([a-zA-Z0-9_]+)`
+line by line on each selected source. This lexical approximation
+may include commented lines or miss nonstandard import syntax.

@@ -7,6 +7,7 @@ import re
 import sys
 
 DIGEST = {
+    'edges': '3aacc37dd5712f2ef4ab8221c16061c3607d1845510e8aa195a4a38aef17a2f6',
     'refs': '302350f2f1bc7ec8e1f7cb590c70f01c01f6d83932184c7f39c7875b24e8ad40',
     'new': '07c8d8e8a44404f058fe56d2a0c7ed18022254da9c70d50d541809f3f67f2d0c',
     'mapping': 'bd991904c67fbcca1894b86eca7dec0dddae6c7d23941996ab423631cf0dca79',
@@ -248,6 +249,52 @@ def headline(result):
 The [row tags](FullScope2752.md) cover {len(tags):,} steps including {counts['G']:,} guesses. The allocation is a target. The historical estimates below have narrower scope."""
 
 
+def reach(root, steps):
+    sizes = {}
+    direct = set()
+    for row in load(root, 'new'):
+        sizes[row[1]] = int(row[6])
+        if row[-1] == '1':
+            direct.add(row[1])
+    deps = {n:set(ms) for n,*ms in load(root,'edges')}
+    assert deps.keys() == sizes.keys()
+
+    def closure(seeds):
+        todo, seen = list(seeds), set()
+        while todo:
+            n = todo.pop()
+            if n not in seen:
+                seen.add(n)
+                todo.extend(deps[n] - seen)
+        return seen
+
+    def measure(names):
+        return len(names), sum(sizes[n] for n in names)
+
+    assert closure(direct) == sizes.keys()
+    groups = defaultdict(set)
+    for k,*ms in load(root,'mapping'):
+        if steps[k][3] == '5':
+            groups[k.split('.')[0]].update(direct.intersection(ms))
+    cited = set.union(*groups.values())
+    print('all', *measure(direct), *measure(sizes))
+    print('stage5', *measure(cited), *measure(closure(cited)))
+    for k, seeds in sorted(groups.items()):
+        others = (direct - cited).union(*(g for j,g in groups.items() if j != k))
+        exclusive = sizes.keys() - closure(others)
+        print(k, *measure(seeds), *measure(closure(seeds)), *measure(exclusive))
+    counts = Counter(n for seed in direct for n in closure([seed]))
+    buckets = Counter()
+    for n,count in counts.items():
+        buckets[min(count,5)] += sizes[n]
+    print('multiplicity', sorted(buckets.items()))
+    for name in ('Uniform2752RetainedFrontBound','Uniform2752RetainedSelectionAll'):
+        exclusive = sizes.keys() - closure(direct - {name})
+        print(name, *measure(exclusive))
+        for part in ('Sieve','Front'):
+            print(part, *measure({n for n in exclusive if part in n}))
+
+
 def census(path):
     rows = {}
     for line in path.read_text().splitlines():
@@ -268,3 +315,5 @@ if __name__ == '__main__':
         raise ValueError('totals')
     print(headline(result))
     print(result[2],result[3],result[4],result[5])
+    if '--reach' in sys.argv[2:]:
+        reach(Path(sys.argv[1]), steps)

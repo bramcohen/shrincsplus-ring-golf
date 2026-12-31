@@ -5384,7 +5384,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 501 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 507 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5893,3 +5893,9 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.92 | Calibrate reader operations · no incremental credit | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderCalibration2752 3728d89cc |
 | W22.I18 | Calibrate signer CPU · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceSignerRates2752 1af205e34 |
 | W22.I19 | Calibrate signer layout · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceSignerSize2752 4d4bd2ef8 |
+| W19.67 | Signer code lists after 10.8.42 and 10.8.33 | neutral | 0 | −49000 | 6 | med | proposed | W19 · ReaderSignerWords2752 d2d9256c9 |
+| W19.68 | Shared signer payload after 10.8.33 excluding code | neutral | 0 | −50000 | 5 | med | proposed | W19 · ReaderSignerData2752 c3422ff1b |
+| W21.93 | Reader row to theorem calibration | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderStepUnits2752 ae5e3cddd |
+| W21.94 | Reader join support sensitivity | neutral | 0 | 0 | 0 | high | proposed | W21 · ReaderJoinRate2752 6c2047280 |
+| W21.95 | Reader holdout sensitivity only | neutral | 0 | 21579 | 22.595 | med | proposed | W21 · ReaderHoldout2752 eae963da5 |
+| W19.69 | Alias29Alphabet multiplicities outside W19.68 | neutral | 0 | −10000 | 3 | med | proposed | W19 · ReaderAlphabetForms2752 6080030e7 |

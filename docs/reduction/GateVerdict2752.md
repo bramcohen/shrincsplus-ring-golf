@@ -1,5 +1,9 @@
 # Joint gate verdict at 2752
 
+The [full forecast](StepCensus2752.md) includes unwritten work,
+export and replay. Use its first resource table for the joint
+decision. The inventories below document earlier partial checks.
+
 **Scalar memory screen failed.** At 007627568d the queue lead
 reported interpreter memory exceptions under `lean -M 16000`
 for ScalarCellsC after 1,603 user s and ScalarCellsE after 1,402
@@ -13,7 +17,7 @@ reduces projected body CPU by 280.76 seconds. Under the 701-launch
 ordinary-slot assumptions, the remaining 7,930 would still need
 to average under 0.563 seconds. This gives no schedule credit.
 
-**The paper plan does not fit.** Adding the four signer roots
+**The partial inventory already exceeds the limits.** Adding the four signer roots
 leaves **9880801 B over 32 MiB** even with the optimistic S cuts.
 Start with SignLogOwnerComplete2752. Its boot and S11 evidence
 alone add 9711897 B before further compression.
