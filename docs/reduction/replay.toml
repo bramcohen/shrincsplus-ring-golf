@@ -2307,3 +2307,8 @@ missing = "Requires retained suppliers and Alphabet at 1b6c24256"
 note = "ProductSparse2752.md"
 line_count = 43
 sha256 = "420b38ea5d0c3a024000b986016622fbb3f83bb3393c3f7ae72024c3e1ef1161"
+
+[ProductNarrow2752]
+note = "ProductNative2752.md"
+line_count = 45
+sha256 = "32d940aefbfe99d27682156093d9623c9c350d58775f381af4b3ff46116613e4"
