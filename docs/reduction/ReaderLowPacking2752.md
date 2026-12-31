@@ -1,7 +1,7 @@
 # Price of PairedLow splits on the 41-root inventory
 
-W21.208, 2026-12-31 at 20:15 UTC. Keep the four previous splits and add
-twelve for the measured 11 GiB cut. Leave the remaining 156 unchanged
+W21.208, 2026-12-31 through 20:19 UTC. Keep the four previous splits and add
+thirteen for the measured 11 GiB cut. Leave the remaining 155 unchanged
 pending evidence. This is a selection for testing, without a packed RSS
 guarantee.
 
@@ -11,12 +11,17 @@ guarantee.
 | fd13c5db29 four | 9323 | 406517846 | 405995437 | 959 | 41 | 406029458 | 0 | 3/4 |
 | 428f9632b2 all 172 | 15011 | 409181420 | 408147064 | 1047 | -47 | 408184174 | +2154716 | 86/172 |
 | measured 16 | 9683 | 406684539 | 406130643 | 964 | 36 | 406164839 | +135381 | 10/16 |
+| 20:19 update, 17 | 9711 | 406697631 | 406141256 | 964 | 36 | 406175452 | +145994 | 10/17 |
+
+The first 16 were measured by 20:15. A further int3m failure (return
+code -6) on WidthRun15B6 adds 10613 B and zero entries after repacking.
+Use the 17-target row for the updated selection.
 
 The full increment over four falls from 2664146 raw bytes to 2663574
 after minification. Packing adds 2072064 payload bytes, 6763 header bytes,
 72800 fence bytes, 3080 option bytes and 9 root import bytes relative to
 four. Relative to d567274d44 the full increment is 2196858 B and the
-measured alternative is 177523 B. Charge one alternative once in place
+measured alternative is now 188136 B. Charge one alternative once in place
 of the raw W21.205 and W21.206 estimates. The unreduced inventory itself
 exceeds 33554432 B. These deltas precede forecast substitutions and any
 declaration deletion requiring new ileans.
@@ -37,7 +42,7 @@ the width suffix Closed2752. Each width row lists peaks in block order.
 | WidthRun12 | 5,6,7 | 16799956992,16196648960,13426950144 |
 | WidthRun13 | 6,7 | 16787734528,13362429952 |
 | WidthRun14 | 6,7 | 16800006144,13856849920 |
-| WidthRun15 | 7 | 14226276352 |
+| WidthRun15 | 6,7 | 16792420352,14226276352 |
 | WidthRun26 | 8 | 15511322624 |
 
 WidthRun11B7 at 11794219008 B is close. Revisit with new peaks or a
