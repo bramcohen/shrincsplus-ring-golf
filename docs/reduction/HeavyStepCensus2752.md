@@ -1,6 +1,6 @@
 # Heavy bills for 2752
 
-302 steps. Stages 0=14, 1=32, 2=1, 3=116, 4=66, 5=58, 6=15. Risks low=111, med=162, high=29.
+402 steps. Stages 0=14, 1=32, 2=1, 3=116, 4=70, 5=151, 6=18. Risks low=148, med=225, high=29.
 
 Expanded dependency inventory. Each quantified family counts once. A stage on a conditional theorem measures the implication alone. Its suppliers are counted separately. The physical bills concern one target and labelled helper draws. No comparison between two trials occurs here. Resource rows feed the global gates and assign no independent allowance.
 
@@ -64,7 +64,14 @@ The route uses Uniform2752LargeRetained on main at 9b5586cc3, RetainedH1, Retain
 | 3.2.3.3.2 | TransportSpec.arrival checks dates 6…43 for four indices with argument 2i+1 and arrive/32 | 3.2.3.3 | 3 | astra-w20 | med | S |
 | 3.2.3.3.3 | TransportSpec.guard checks both flags at 44 with arguments 7 and 3 | 3.2.3.3 | 3 | astra-w20 | med | S |
 | 3.2.3.4 | Combine words_complete with Concrete.physical_of_tables for early_of_tables | 3.2.3 | 5 | astra-w20 | low | S |
+| 3.2.3.4.1 | Evaluate threshold_dates by coverage lookup for each s < 36 | 3.2.3.4 | 5 | astra-w20 | low | S |
+| 3.2.3.4.2 | Evaluate Words.complete at 206,207,208,209,211,214,217,220,224,225,227 | 3.2.3.4 | 5 | astra-w20 | low | S |
+| 3.2.3.4.3 | Instantiate concrete_funding with he, hj, hb and the tests in 3.2.3.1–3 | 3.2.3.4 | 5 | astra-w20 | med | S |
+| 3.2.3.4.4 | Apply histories_of_funding at the recorded first rate and Q29 wave | 3.2.3.4 | 5 | astra-w20 | med | S |
+| 3.2.3.4.5 | Specialize physical_of_priced to width 32 with j < 36 | 3.2.3.4 | 5 | astra-w20 | med | S |
 | 3.2.3.5 | Combine words_complete with Concrete.physical_of_tables for middle_of_tables | 3.2.3 | 5 | astra-w20 | low | S |
+| 3.2.3.5.1 | Extract j < 36 from membership in Ico 26 36 | 3.2.3.5 | 5 | astra-w20 | low | S |
+| 3.2.3.5.2 | Reuse the five shared inputs in 3.2.3.4 at the middle quote indices | 3.2.3.5 | 5 | astra-w20 | med | S |
 | 3.2.4 | Pass from firstOriginal to firstPrice by saving 1518252 ticks in the split cell | 3.2 | 4 | astra-w20 | low | S |
 | 3.2.4.1 | Match all brackets except (3,5] term for term in the early quote | 3.2.4 | 4 | astra-w20 | low | S |
 | 3.2.4.2 | Check old early (3,5] lower ≥ 4852425043877 millionths | 3.2.4 | 4 | astra-w20 | low | S |
@@ -75,12 +82,25 @@ The route uses Uniform2752LargeRetained on main at 9b5586cc3, RetainedH1, Retain
 | 3.3.1 | Select the physical first deep date and its eligible timelines | 3.3 | 5 | astra-w20 | low | S |
 | 3.3.1.1 | Infer 29 ≤ q ≤ 45 from live, i in range 98 and q < 46 | 3.3.1 | 5 | astra-w20 | low | S |
 | 3.3.1.2 | date_partition places each allowed draw at its unique adjusted peak endpoint | 3.3.1 | 5 | astra-w20 | low | S |
-| 3.3.1.3 | deep_route supplies regularity for gate | 3.3.1 | 5 | astra-w20 | low | S |
+| 3.3.1.2.1 | Uniform2752MarkedPartition.date_partition with the extra endpoint iff k=1 and q=29 | 3.3.1.2 | 6 | astra-w20 | low | S |
+| 3.3.1.3 | Project regularity from deepAt for gate | 3.3.1 | 5 | astra-w20 | low | S |
 | 3.3.1.4 | Recover Paid.prior for all earlier dates | 3.3.1 | 5 | astra-w20 | low | S |
 | 3.3.1.5 | Recover Meeting.blocked at the selected date | 3.3.1 | 5 | astra-w20 | low | S |
 | 3.3.1.6 | Select a canonical enumerated large arc family by flag | 3.3.1 | 5 | astra-w20 | med | S |
+| 3.3.1.6.1 | Recover the finite subset of arcs by converting the enumerated list to a set | 3.3.1.6 | 5 | astra-w20 | med | S |
+| 3.3.1.6.2 | Compare the ordered list of this set to the input by canonical order | 3.3.1.6 | 5 | astra-w20 | med | S |
+| 3.3.1.6.3 | Filter the powerset image by enumeration and the triple membership bit | 3.3.1.6 | 5 | astra-w20 | low | S |
 | 3.3.1.7 | Verify demand and length for supported first choices | 3.3.1 | 5 | astra-w20 | med | S |
+| 3.3.1.7.1 | For length ≤ 5 and gaps ≤ 144 substitute windowDemand directly | 3.3.1.7 | 5 | astra-w20 | low | S |
+| 3.3.1.7.2 | Otherwise compare the h=2 residual with the supremum over 2…6 then subtract 4 eta | 3.3.1.7 | 5 | astra-w20 | low | S |
+| 3.3.1.7.3 | If 8 fuel < c take fuel+1 and simplify the length inequality | 3.3.1.7 | 5 | astra-w20 | low | S |
+| 3.3.1.7.4 | Check zero fuel and every extension preserves i=0 or 8(i−1)<c | 3.3.1.7 | 5 | astra-w20 | low | S |
+| 3.3.1.7.5 | Uniform2752LargeFirstRoute.deep_route gives a paying arc list at live load and j < 36 | 3.3.1.7 | 6 | astra-w20 | low | S |
 | 3.3.1.8 | Average the pointwise inequality over assignments and targets and sum marked flags | 3.3.1 | 5 | astra-w20 | low | S |
+| 3.3.1.8.1 | Expand public_sum on a singleton to check nonnegativity of each route | 3.3.1.8 | 5 | astra-w20 | low | S |
+| 3.3.1.8.2 | Select the paying summand in the sum over its flag and then the sum over flags | 3.3.1.8 | 5 | astra-w20 | low | S |
+| 3.3.1.8.3 | Check support inequality 7−k ≤ j+2 for every middle date | 3.3.1.8 | 5 | astra-w20 | low | S |
+| 3.3.1.8.4 | Swap the two finite averages with the two-flag sum term by term | 3.3.1.8 | 5 | astra-w20 | low | S |
 | 3.3.1.9 | Restrict PositionBounds to chosen timelines satisfying every block test ≤ e | 3.3.1 | 5 | astra-w20 | low | S |
 | 3.3.2 | Supply RequiredBooks on each supported timeline and endpoint | 3.3 | 1 | astra-w20 | high | L |
 | 3.3.2.1 | Construct Provider from liveSet for every initial subset, core, shift vector and N < 5 | 3.3.2 | 3 | astra-w20 | med | M |
@@ -217,24 +237,68 @@ The route uses Uniform2752LargeRetained on main at 9b5586cc3, RetainedH1, Retain
 | 3.3.2.4.18 | Check arrived deduction equals incoming plus rank | 3.3.2.4 | 3 | astra-w20 | med | S |
 | 3.3.3 | Bound charges by installed rates and pass to the chronological history sum | 3.3 | 5 | astra-w20 | med | M |
 | 3.3.3.1 | Transfer representative sites through 44 and directions strictly before 44 | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.1.1 | Compare path sites on the retained prefix including the shift anchor at 44 | 3.3.3.1 | 5 | astra-w20 | med | S |
+| 3.3.3.1.2 | Compare direction bits on the half-open prefix ending at 44 | 3.3.3.1 | 5 | astra-w20 | med | S |
 | 3.3.3.2 | Recover chronological records from ordered helper tapes injectively | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.2.1 | Recover helper ordinals from initial labels and ordered entry lists | 3.3.3.2 | 5 | astra-w20 | med | S |
+| 3.3.3.2.2 | Recover the settings and references by reading the forced singleton or empty set | 3.3.3.2 | 5 | astra-w20 | med | S |
+| 3.3.3.2.3 | Compare recovered histories componentwise to cancel the encoding | 3.3.3.2 | 5 | astra-w20 | med | S |
 | 3.3.3.3 | Sort the disjoint union of guards, arrivals and first positions with tie rules | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.3.1 | Compute offsets for the three disjoint position classes | 3.3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.3.2 | Check sorting by date and the prescribed order on ties | 3.3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.3.3 | Compare the inverse permutation with the named first and sink positions | 3.3.3.3 | 5 | astra-w20 | med | S |
 | 3.3.3.4 | Verify adjacent visits by signed intervals including terminal tips | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.4.1 | Compare signed interval endpoints on consecutive distinct dates | 3.3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.3.4.2 | Check equal-date cases using the corrected Grid35 and LastBook tests | 3.3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.3.4.3 | Check terminal visits separately at 44 and 45 | 3.3.3.4 | 5 | astra-w20 | med | S |
 | 3.3.3.5 | Install Ranked and Ground into physical_schedule | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.5.1 | Read Ground from the target, occupant and arrival cases | 3.3.3.5 | 5 | astra-w20 | med | S |
+| 3.3.3.5.2 | Read Ranked from the sorted union and local offsets | 3.3.3.5 | 5 | astra-w20 | med | S |
 | 3.3.3.6 | Apply guard lag 9 and 10 and exit minima to the ledger contributions | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.6.1 | Compute guard contributions at lag nine | 3.3.3.6 | 5 | astra-w20 | med | S |
+| 3.3.3.6.2 | Compute guard contributions at lag ten and the older release case | 3.3.3.6 | 5 | astra-w20 | med | S |
+| 3.3.3.6.3 | Take the smaller admissible exit allowance at each boundary | 3.3.3.6 | 5 | astra-w20 | med | S |
 | 3.3.3.7 | Eliminate partial root matchings and the R sinks | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.7.1 | Enumerate partial donor-to-sink matches with distinct donor labels | 3.3.3.7 | 5 | astra-w20 | med | S |
+| 3.3.3.7.2 | Multiply the remaining root charges after summing over the allowed targets | 3.3.3.7 | 5 | astra-w20 | med | S |
 | 3.3.3.8 | Combine common_charge with charge_offer to give Paid.Charged | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.8.1 | Supply actual from rows_of_live with sub, live, refs and the trial witness | 3.3.3.8 | 5 | astra-w20 | med | S |
+| 3.3.3.8.2 | Supply group by the four cohort cases of 3.3.2.1 | 3.3.3.8 | 5 | astra-w20 | med | S |
+| 3.3.3.8.3 | Supply ready by evaluating Provider at this nonempty history fibre | 3.3.3.8 | 5 | astra-w20 | med | S |
 | 3.3.3.9 | Apply column_of_tables with Refers, blocked and nonnegative column cost | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.9.1 | Evaluate Refers on every selected reference | 3.3.3.9 | 5 | astra-w20 | med | S |
+| 3.3.3.9.2 | Project blocked from gate | 3.3.3.9 | 5 | astra-w20 | low | S |
+| 3.3.3.9.3 | Multiply nonnegative frontUnit by (G/2048)^N | 3.3.3.9 | 5 | astra-w20 | low | S |
 | 3.3.3.10 | Combine basic_columns, waived_columns and forced_columns into NearArc.Costs | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.10.1 | Sum the basic subcolumns over the empty setting | 3.3.3.10 | 5 | astra-w20 | med | S |
+| 3.3.3.10.2 | Sum the waived subcolumns over the one free date | 3.3.3.10 | 5 | astra-w20 | med | S |
+| 3.3.3.10.3 | Sum the forced subcolumns over the named joins | 3.3.3.10 | 5 | astra-w20 | med | S |
 | 3.3.3.11 | Use Selected, Enumerated and Books in cost_from_books to supply PositionBounds | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.11.1 | Unfold source.charge to obtain Selected by equality | 3.3.3.11 | 5 | astra-w20 | low | S |
+| 3.3.3.11.2 | Project Enumerated from the family filter | 3.3.3.11 | 5 | astra-w20 | low | S |
+| 3.3.3.11.3 | Instantiate Books at flag zero with the given initial cardinality | 3.3.3.11 | 5 | astra-w20 | low | S |
 | 3.3.4 | Sum histories using exact masks and average the target profiles | 3.3 | 5 | astra-w20 | med | M |
 | 3.3.4.1 | Project physical histories onto central blocks preserving missing turns | 3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.4.1.1 | Compute entering and departing counts on each boundary | 3.3.4.1 | 5 | astra-w20 | med | S |
+| 3.3.4.1.2 | Compare each of the four miss indicators before and after projection | 3.3.4.1 | 5 | astra-w20 | med | S |
 | 3.3.4.2 | Place the compulsory arrival inside m and remove its extra factorial cost | 3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.4.2.1 | Identify the turn and ordinal occupied by the compulsory label | 3.3.4.2 | 5 | astra-w20 | med | S |
+| 3.3.4.2.2 | Count permutations of the remaining m−1 additional arrivals | 3.3.4.2 | 5 | astra-w20 | med | S |
 | 3.3.4.3 | Sum inclusive misses over the common target before exact inversion | 3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.4.3.1 | Sum common target weights over the miss subset constraints | 3.3.4.3 | 5 | astra-w20 | med | S |
+| 3.3.4.3.2 | Invert the 16 inclusive counts by descending subset size | 3.3.4.3 | 5 | astra-w20 | med | S |
 | 3.3.4.4 | Separate first-one and forced contributions over seven target bits | 3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.4.4.1 | Enumerate seven-bit profiles by first one including the all-zero case | 3.3.4.4 | 5 | astra-w20 | med | S |
+| 3.3.4.4.2 | Subdivide by forced identity with its actual entry position | 3.3.4.4 | 5 | astra-w20 | med | S |
 | 3.3.4.5 | Convolve a single changed block with ordinary blocks | 3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.4.5.1 | Check the ordinary vector component equals VX | 3.3.4.5 | 5 | astra-w20 | med | S |
+| 3.3.4.5.2 | Check the modified vector component equals ZX+VY | 3.3.4.5 | 5 | astra-w20 | med | S |
 | 3.3.4.6 | Apply terminal guard before contracting the date bands | 3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.4.6.1 | Apply the flag-dependent terminal lookup to each final state | 3.3.4.6 | 5 | astra-w20 | med | S |
+| 3.3.4.6.2 | Compare the contracted coefficients by summing the intermediate state | 3.3.4.6 | 5 | astra-w20 | med | S |
 | 3.3.4.7 | Identify the resulting envelope with compactTicks of install | 3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.4.7.1 | Substitute installed V and R into the original and extra endpoint tables | 3.3.4.7 | 5 | astra-w20 | med | S |
+| 3.3.4.7.2 | Compare the compact and expanded sums over accepted dates termwise | 3.3.4.7 | 5 | astra-w20 | med | S |
 | 3.3.5 | Supply Bounds on compactTicks including the shared 3.2.3 split for midPrice | 3.3 | 4 | astra-w20 | med | M |
 | 3.3.5.1 | original compares all 51 unmodified totals to middleOriginal | 3.3.5 | 4 | astra-w20 | med | S |
 | 3.3.5.1.1 | Apply triple and other guard increments (15,27),(3,63),(3,3),(0,3),(0,0) by distance | 3.3.5.1 | 4 | astra-w20 | med | S |
@@ -248,9 +312,17 @@ The route uses Uniform2752LargeRetained on main at 9b5586cc3, RetainedH1, Retain
 | 3.4 | finalDate via RouteDigits.final_of_paired for 408 unrestricted date cells | 3 | 5 | astra-w20 | low | M |
 | 3.4.1 | Transport deepAt to a joint finite history with a loss bound | 3.4 | 5 | astra-w20 | low | S |
 | 3.4.1.1 | For 36…39 apply ordered outerDraw to the first eight labels and bound inside the average | 3.4.1 | 4 | astra-w20 | low | S |
+| 3.4.1.1.1 | Check j ≥ 36 rules out the residual branch j < 34 | 3.4.1.1 | 4 | astra-w20 | low | S |
+| 3.4.1.1.2 | Reindex the first eight ordered labels and fold the regional sum | 3.4.1.1 | 4 | astra-w20 | low | S |
 | 3.4.1.2 | For 40…43 apply closeOuter to the whole event before regrouping the charge | 3.4.1 | 4 | astra-w20 | low | S |
+| 3.4.1.2.1 | Apply guardAt at fixed target and sum before splitting at degree eleven | 3.4.1.2 | 4 | astra-w20 | low | S |
+| 3.4.1.2.2 | Compare the regrouped bySize sum with the whole upper charge | 3.4.1.2 | 4 | astra-w20 | low | S |
 | 3.4.1.3 | Preserve restricted joint tariff legality and identify decoded center count | 3.4.1 | 5 | astra-w20 | med | S |
+| 3.4.1.3.1 | Compare restricted and original fees on a surviving pattern | 3.4.1.3 | 5 | astra-w20 | med | S |
+| 3.4.1.3.2 | Check zero completion by positivity and positive completion by decoded_C | 3.4.1.3 | 5 | astra-w20 | med | S |
 | 3.4.1.4 | Propagate the allowance for every coherent frame and telescope at the root | 3.4.1 | 5 | astra-w20 | med | S |
+| 3.4.1.4.1 | Check frame_step on a nonnegative continuation | 3.4.1.4 | 5 | astra-w20 | med | S |
+| 3.4.1.4.2 | Sum the root coefficients after applying step_bound | 3.4.1.4 | 5 | astra-w20 | med | S |
 | 3.4.1.5 | Bound discarded prefix weight using 1+4p before reset | 3.4.1 | 5 | astra-w20 | med | S |
 | 3.4.1.5.1 | Sum idle, direct and far moves with the nonvirgin rates | 3.4.1.5 | 4 | astra-w20 | low | S |
 | 3.4.1.5.2 | Sum ordered distinct pairs using n(n−1) and weight five | 3.4.1.5 | 4 | astra-w20 | low | S |
@@ -262,17 +334,45 @@ The route uses Uniform2752LargeRetained on main at 9b5586cc3, RetainedH1, Retain
 | 3.4.1.6.2 | Enumerate the at most two compatible terminal profiles away from a boundary | 3.4.1.6 | 4 | astra-w20 | low | S |
 | 3.4.2 | Price history prefixes and closing moves with packed digits | 3.4 | 5 | astra-w20 | med | M |
 | 3.4.2.1 | Encode the grouped rank alphabet in 315 runs | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.1.1 | Check alphabet and word count at t ≥ 32 against block eight | 3.4.2.1 | 5 | astra-w20 | med | S |
+| 3.4.2.1.2 | Intersect competitor masks for each subset and use packed ranks below 16 | 3.4.2.1 | 5 | astra-w20 | med | S |
+| 3.4.2.1.3 | Retain the original cost for larger masks and use rankOracleEq below date 32 | 3.4.2.1 | 5 | astra-w20 | med | S |
 | 3.4.2.2 | Recover the joint census by indexed reads at the compatible profiles | 3.4.2 | 5 | astra-w20 | med | S |
-| 3.4.2.3 | Compute four premium dates and preserve both shifted center prices | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.2.1 | Compare the joint key before and after sorted mask updates | 3.4.2.2 | 5 | astra-w20 | med | S |
+| 3.4.2.2.2 | Sum indexed contributions including zero for absent keys | 3.4.2.2 | 5 | astra-w20 | med | S |
+| 3.4.2.3 | Compute four premium profile factors and preserve both shifted center prices | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.3.1 | Evaluate high < 4 and mid < 2 on the reachable profile grid | 3.4.2.3 | 5 | astra-w20 | low | S |
+| 3.4.2.3.2 | Check digit growth by nine for four factors and by three thereafter | 3.4.2.3 | 5 | astra-w20 | low | S |
+| 3.4.2.3.3 | Check 3^49 < 2^96 and the factorial rescaling at each degree | 3.4.2.3 | 5 | astra-w20 | low | S |
 | 3.4.2.4 | Bound packed digit coefficients to prevent carries | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.4.1 | Compare both linear lane evaluations with the carried terminal | 3.4.2.4 | 5 | astra-w20 | med | S |
+| 3.4.2.4.2 | Clear the stop-40 denominator with powers of 32400 | 3.4.2.4 | 5 | astra-w20 | med | S |
+| 3.4.2.4.3 | Bound each stop-44 digit by 2^57 × 4096^i including unused positions | 3.4.2.4 | 5 | astra-w20 | low | S |
 | 3.4.2.5 | Match reversed triangular indices to the original polynomial coefficients | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.5.1 | Check d=24−6c−5r recovers all fifteen positions for c+r ≤ 4 | 3.4.2.5 | 5 | astra-w20 | low | S |
+| 3.4.2.5.2 | Check offsets five and six and zero continuations at total four | 3.4.2.5 | 5 | astra-w20 | low | S |
+| 3.4.2.5.3 | Extract positions 24 and 18 after reduction modulo the 25th radix power | 3.4.2.5 | 5 | astra-w20 | low | S |
 | 3.4.2.6 | Share checkpoints across even dates and preserve the selected cut | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.6.1 | Check coincidence through layer 24 for all eight dates | 3.4.2.6 | 5 | astra-w20 | low | S |
+| 3.4.2.6.2 | Check coincidence through layer 28 for dates at least 38 | 3.4.2.6 | 5 | astra-w20 | low | S |
+| 3.4.2.6.3 | For each adjacent pair stop sharing before the even date rebate | 3.4.2.6 | 5 | astra-w20 | low | S |
 | 3.4.2.7 | Pool Skip, Old and Join closing moves by destination | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.7.1 | Apply the cut before reset and record pending weight for dropped states | 3.4.2.7 | 5 | astra-w20 | med | S |
+| 3.4.2.7.2 | Compute Skip on all masks and Join and leave with the added bit | 3.4.2.7 | 5 | astra-w20 | med | S |
+| 3.4.2.7.3 | Compute Old by Marks.update retaining the k > 3 exception | 3.4.2.7 | 5 | astra-w20 | med | S |
 | 3.4.2.8 | Fuse the last two phases without an intermediate cut | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.8.1 | Restrict fusion to phase two strictly before the final date | 3.4.2.8 | 5 | astra-w20 | med | S |
+| 3.4.2.8.2 | Send all emitted edges directly to the closing pool with zero intermediate discard | 3.4.2.8 | 5 | astra-w20 | med | S |
 | 3.4.2.9 | Sum penultimate marked splits with binomial multiplicity before componentwise ceilings | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.9.1 | Check multiplicity choose(k−a,i−h) on h ≤ i ≤ h+k−a and zero elsewhere | 3.4.2.9 | 5 | astra-w20 | low | S |
+| 3.4.2.9.2 | Group next prices by i, check bit and destination center | 3.4.2.9 | 5 | astra-w20 | med | S |
+| 3.4.2.9.3 | Round each of the three pooled components separately after applying the move coefficient | 3.4.2.9 | 5 | astra-w20 | med | S |
 | 3.4.2.10 | Use result_eq for paired_eq and apply earlyTicks_bound through late_exact | 3.4.2 | 5 | astra-w20 | low | S |
+| 3.4.2.10.1 | Convert k,u,t to live indices and prove 0 < u+29 ≤ 45 and 36 ≤ t+36 < 44 | 3.4.2.10 | 5 | astra-w20 | low | S |
+| 3.4.2.10.2 | Substitute result_eq at those indices and cast the integer ceiling comparison | 3.4.2.10 | 5 | astra-w20 | low | S |
 | 3.4.3 | Supply L.valid via Packed.valid_bare | 3.4 | 5 | astra-w20 | low | S |
 | 3.4.3.1 | Use same4 at depth nine to show nonnegative evaluate | 3.4.3 | 5 | astra-w20 | low | S |
+| 3.4.3.1.1 | Alias29PinAllAccess.same4 at b=9 identifies evaluate with a natural cast | 3.4.3.1 | 6 | astra-w20 | low | S |
 | 3.4.3.2 | Check both integer-to-natural identities in bare.valid | 3.4.3 | 5 | astra-w20 | low | S |
 | 3.4.4 | Supply checks with one common cut per row for all eight pairedTicks caps | 3.4 | 3 | astra-w20 | med | M |
 | 3.4.4.1 | Select one cut for each of the 51 width and load pairs | 3.4.4 | 3 | astra-w20 | med | S |
