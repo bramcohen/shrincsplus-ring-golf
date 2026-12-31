@@ -78,3 +78,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.52 | REJECT SS8 10.8.19 already present, reverse prior modeled deltas only, keep underlying CPU cost | 4 | astra-w21 | medium | 13af7017e ReaderProfileAudit2752.md | 0 | +291000 | −240 |
 | W21.53 | Shared high profiles after reversing SS8 via W21.52, preserve exact pairs at both widths | 3 | astra-w21 | high | eb18d0329 ReaderHighGenerate2752.md | 0 | −550000 | +30 |
 | W21.54 | Retain 42 literal high base rows instead of W21.53, after W21.52 reversal, no maximum generation | 3 | astra-w21 | medium | c194bd9e3 ReaderHighGenerate2752.md | 0 | −520000 | +12 |
+| W21.55 | Generate all six FullLow trees from existing planes net of S5 10.8.6 | 3 | astra-w21 | high | da49d0daf ReaderKeyTree2752.md | 0 | −420000 | +20 |
