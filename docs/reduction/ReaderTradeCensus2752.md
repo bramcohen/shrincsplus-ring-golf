@@ -144,3 +144,27 @@ digest assertion failure reported in W21's ReaderReplayAudit2752
 at 7a38414de. The inherited manifest entry and both image
 assertions are preserved. These are Python accounting checks
 only and give no Lean or resource credit.
+
+### Isolated replay of the inherited short-list check
+
+At W19 fde69af30, SignLogCode2752 supplies 32,024 bytes
+with the expected capped digest. SignLogImage2752 is a wrapper
+with no local literal payload. The helper selects SignLogCode2752
+when present, so the regular run reaches the uncapped assertion
+with the capped input.
+
+The W19 history already contains the original 32,024 uncapped
+bytes in SignLogCode2752 at
+65b842e45d25b5eabb3d9e939bbb1143a5835860. Its parent contains
+the same bytes in SignLogImage2752. To isolate the fixture,
+stage SignImage2752.lean and SignLogCode2752.lean from 65b842e45
+in a temporary directory. Point the imported
+Uniform2754WorkerThreeLogTail2752.SRC at that directory and run
+the current ReaderRowsShortLog2752.py as __main__ in the same
+Python process. This leaves the scripts and checkout intact.
+
+The isolated run passed both image assertions and all 15 output
+lines. Its stdout SHA-256 was
+2713be75159bb2fcf460e731f3f4df9388b1a7f2c6dd4ab6ad22b94239fe9383,
+identical to the inherited manifest. The ordinary runner still
+selects the current fixture. No change was made to that entry.
