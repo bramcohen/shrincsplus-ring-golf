@@ -26,14 +26,15 @@ GROUPS = (
 )
 
 
-def replay(tmp):
+def replay(tmp, *, raise_two=False):
     source = tmp / "projected.cpp"
     common = Path(fold.__file__).with_suffix(".cpp").read_text()
     assert common.count("struct Date {") == 1
     source.write_text(common.split("struct Date {")[0] + Path(__file__).with_suffix(".inc").read_text())
     program = tmp / "projected"
     fold.compile_program(program, source=source)
-    specs = [(u, n, j, cut) for u, _, n, cut in GROUPS for j in range(36, 44)]
+    groups = [(u, a, n, cut + (2 if raise_two else 0)) for u, a, n, cut in GROUPS]
+    specs = [(u, n, j, cut) for u, _, n, cut in groups for j in range(36, 44)]
     totals = {}
     digest = sha256()
     log = tmp / "counts"
@@ -44,13 +45,16 @@ def replay(tmp):
             u, n, _, _ = spec
             totals[u, n] = totals.get((u, n), 0) + sum(review.price(spec, line))
     print(digest.hexdigest())
-    assert digest.hexdigest() == "8542deb77412b13445085a5c0283f642be48ea089f326179bac19c8b7d376f33"
+    if raise_two:
+        assert digest.hexdigest() == "7a6c2716437f428c3795b6578676d8e339dd89523151f785b5a3bb2fe92e2328"
+    else:
+        assert digest.hexdigest() == "8542deb77412b13445085a5c0283f642be48ea089f326179bac19c8b7d376f33"
     counts = [list(map(int, line.split())) for line in log.read_text().splitlines()]
     assert len(counts) == 120 * len(GROUPS)
     bill = 0
     next_load = dict.fromkeys((16, 32, 64), 29)
     print("width first last cut endpoint charge emissions runs blocks")
-    for i, (u, a, n, cut) in enumerate(GROUPS):
+    for i, (u, a, n, cut) in enumerate(groups):
         assert a == next_load[u] and a <= n
         next_load[u] = n + 1
         k = (16, 32, 64).index(u)
@@ -65,6 +69,10 @@ def replay(tmp):
         print(u, a, n, cut, totals[u, n], charge, *work(group))
     assert set(next_load.values()) == {46}
     print("total", bill, *work(counts))
+    if raise_two:
+        # Price individual substitutions only. The simultaneous change is over budget.
+        assert bill == 247099202 and work(counts) == (40899359, 22025073, 1973243)
+        return
     assert bill == 236771465 and work(counts) == (43470523, 23157000, 2061523)
     heavy = Fraction(109 * 4002, 4379) + Fraction(5284316 + 390492639 + 9286386 + bill, 2**20)
     assert heavy <= Fraction(71358, 100)
@@ -155,4 +163,4 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("enable assertions")
     with TemporaryDirectory() as folder:
-        replay(Path(folder))
+        replay(Path(folder), raise_two="--raise-two" in sys.argv)

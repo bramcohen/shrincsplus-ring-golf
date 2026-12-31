@@ -12,6 +12,8 @@ The sweep uses RetainedRows §2. At af03faba0 the donor sweep_of_words fixes end
 
 Evidence names refer to src or docs/reduction at 9b5586cc3 unless a branch and revision are given. Branch names omit bramcohen/. HeavyCommonPicks2752.md, HeavyOrdinaryPins2752.md and HeavyResourceChecks2752.md accompany this table. A direct computation is the specified finite check, with completion status given by its stage. A reference for an open field locates its definition or partial argument. Resource gates remain unmeasured for the assembled proof even when a component has a published estimate.
 
+See [HeavyTrades](HeavyTrades2752.md) for exclusive alternatives, the split credit and the resource assumptions. Trade flags use the split supplier as working baseline. Apply the split credit once when comparing with the looser ledger caps.
+
 ### Cost column conventions
 
 [HeavySchedule](HeavySchedule2752.md) gives the assumptions for these planning columns. The statement and stage record the existing route. The cost columns price the projected alternative replacing the 408-cell supplier and assembly together. Its bound applies at the summed endpoint interface only. Row 3 is the summary. Count each of 3.1–3.5 once for charges, rounded up separately to nine decimal places. Row 3.5 lists only both_le. A reference on a child locates a shared bundle and adds nothing. The front and middle share F on 3.2, and middle and final share D on 3.4. The aggregate time is partial at the 19000/s scenario with two passes. Peaks are payload estimates for sweep and final and a component sample for first. Resource checks add no charge. The 3.4 trade compares two fallback plans only if nine leaves do not fit. It gives no saving against the nine-leaf baseline.
@@ -50,7 +52,7 @@ Evidence names refer to src or docs/reduction at 9b5586cc3 unless a branch and r
 | 3.1.2.7 | For each prescribed distinct subset check the cleared mixed-moment inequality of RetainedContact §10 (direct computation) | 3.1.2 | 4 | astra-w20 | med | S | RetainedContact2752.md §10 | @3.1 | @3.1 | @3.1 | @3.1 | — |
 | 3.1.2.8 | Check the constant-one alternative has empty outgoing set (direct computation) | 3.1.2 | 4 | astra-w20 | low | S | RetainedContact2752.md §10 | @3.1 | @3.1 | @3.1 | @3.1 | — |
 | 3.1.2.9 | Enumerate the complete late forest and guard without first increments (direct computation) | 3.1.2 | 4 | astra-w20 | med | S | RetainedContact2752.md §10 | @3.1 | @3.1 | @3.1 | @3.1 | — |
-| 3.1.3 | Compute the eight disjoint exit brackets at fixed endpoint prices | 3.1 | 4 | astra-w20 | med | M | RetainedRows2752.md §2 | @3.1 | @3.1 | @3.1 | @3.1 | — |
+| 3.1.3 | Compute the eight disjoint exit brackets at fixed endpoint prices | 3.1 | 4 | astra-w20 | med | M | RetainedRows2752.md §2 | @3.1 | @3.1 | @3.1 | @3.1 | +0.048457 μG / −703 s / +4096 B · 287 sweep brackets, alternatives in HeavyTrades |
 | 3.1.3.1 | Partition adjusted exits by 1,2,3,5,8,13,20,29 with block-zero width-16 adjustment two (direct computation) | 3.1.3 | 4 | astra-w20 | low | S | RetainedRows2752.md §2 | @3.1 | @3.1 | @3.1 | @3.1 | — |
 | 3.1.3.2 | Enumerate common target profiles and sum supported arrival pairs before exponentiation (direct computation) | 3.1.3 | 4 | astra-w20 | low | S | RetainedRows2752.md §2 | @3.1 | @3.1 | @3.1 | @3.1 | — |
 | 3.1.3.3 | Convolve binomial survivor counts at each entering and arriving count for 16 miss subsets (direct computation) | 3.1.3 | 4 | astra-w20 | low | S | RetainedRows2752.md §2 | @3.1 | @3.1 | @3.1 | @3.1 | — |
@@ -108,7 +110,7 @@ Evidence names refer to src or docs/reduction at 9b5586cc3 unless a branch and r
 | 3.2.2.4 | Cross-multiply firstOriginal against 51 weighted sums with spill included once (direct computation) | 3.2.2 | 4 | astra-w20 | low | S | RetainedRows2752.md §3 | @3.2 | @3.2 | @3.2 | @3.2 | — |
 | 3.2.2.5 | Use first_row.budget at the unchanged prices or the revised split price from 3.2.4 (direct computation) | 3.2.2 | 4 | astra-w20 | low | S | RetainedRows2752.md §3 | @3.2 | @3.2 | @3.2 | @3.2 | — |
 | 3.2.3 | Supply Recorded.Tables for the width 32 load 29 split shared with 3.3 | 3.2 | 3 | astra-w20 | med | M | w11-physical-supplier 2c1b0c3c0 Uniform2752RetainedWireBounds.lean | @3.2 | @3.2 | @3.2 | @3.2 | — |
-| 3.2.3.1 | Supply Tables.front for every endpoint and supported flag at j < 36 | 3.2.3 | 3 | astra-w20 | med | M | RetainedFrontSieve2752.md | @3.2 | @3.2 | @3.2 | @3.2 | — |
+| 3.2.3.1 | Supply Tables.front for every endpoint and supported flag at j < 36 | 3.2.3 | 3 | astra-w20 | med | M | RetainedFrontSieve2752.md | @3.2 | @3.2 | @3.2 | @3.2 | +0.000003 μG / −1170 s / −268230 B · merge (13,33] in both rows, omit rates 50/52/53 |
 | 3.2.3.1.1 | Convert endpoint, j, b to recorded indices and check rowB_eq | 3.2.3.1 | 3 | astra-w20 | med | S | RetainedFrontSieve2752.md | @3.2 | @3.2 | @3.2 | @3.2 | — |
 | 3.2.3.1.1.1 | Evaluate rowB_eq for 20 rates, three starting indices and seven coordinates | 3.2.3.1.1 | 5 | astra-w20 | low | S | opus-d1-front-sieve 3ebc95883 Uniform2752RetainedFrontBound.lean | @3.2 | @3.2 | @3.2 | @3.2 | — |
 | 3.2.3.1.1.2 | Verify recorded firstRate membership in rates20 on the nontriple supported domain (direct computation) | 3.2.3.1.1 | 3 | astra-w20 | med | S | RetainedFrontSieve2752.md | @3.2 | @3.2 | @3.2 | @3.2 | — |
@@ -116,12 +118,12 @@ Evidence names refer to src or docs/reduction at 9b5586cc3 unless a branch and r
 | 3.2.3.1.2 | Compare upperRef at 5−j to all seven front entries on scale 2^224 | 3.2.3.1 | 3 | astra-w20 | med | S | RetainedFrontSieve2752.md | @3.2 | @3.2 | @3.2 | @3.2 | — |
 | 3.2.3.1.2.1 | For supported triples check j ≥ 4 and pad the three closed-form entries by zeros (direct computation) | 3.2.3.1.2 | 3 | astra-w20 | low | S | RetainedFrontSieve2752.md | @3.2 | @3.2 | @3.2 | @3.2 | — |
 | 3.2.3.1.2.2 | Compare nontriple rowL lookup with each stored front entry (direct computation) | 3.2.3.1.2 | 3 | astra-w20 | med | S | RetainedFrontSieve2752.md | @3.2 | @3.2 | @3.2 | @3.2 | — |
-| 3.2.3.2 | Supply Tables.middle on the same domain for every j < s < 36 | 3.2.3 | 5 | astra-w20 | med | M | opus-e1-selection e9265d769 Uniform2752RetainedSelectionAll.lean | @3.2 | @3.2 | @3.2 | @3.2 | — |
+| 3.2.3.2 | Supply Tables.middle on the same domain for every j < s < 36 | 3.2.3 | 5 | astra-w20 | med | M | opus-e1-selection e9265d769 Uniform2752RetainedSelectionAll.lean | @3.2 | @3.2 | @3.2 | @3.2 | +0 μG / −0 s / −713310 B · donor dictionary by date |
 | 3.2.3.2.1 | Selection.total checks both spots plus the empty column against fee | 3.2.3.2 | 5 | astra-w20 | med | S | opus-e1-selection e9265d769 Uniform2752RetainedSelectionAll.lean | @3.2 | @3.2 | @3.2 | @3.2 | — |
 | 3.2.3.2.2 | Selection.direct checks the first spot against fee × alpha 0 | 3.2.3.2 | 5 | astra-w20 | low | S | opus-e1-selection e9265d769 Uniform2752RetainedSelectionAll.lean | @3.2 | @3.2 | @3.2 | @3.2 | — |
 | 3.2.3.2.3 | Selection.other checks the next spot against fee × alpha 1 | 3.2.3.2 | 5 | astra-w20 | low | S | opus-e1-selection e9265d769 Uniform2752RetainedSelectionAll.lean | @3.2 | @3.2 | @3.2 | @3.2 | — |
 | 3.2.3.2.4 | Selection.marked enumerates count vectors of total one through four against Later.units | 3.2.3.2 | 5 | astra-w20 | med | S | opus-e1-selection e9265d769 Uniform2752RetainedSelectionAll.lean | @3.2 | @3.2 | @3.2 | @3.2 | — |
-| 3.2.3.2.5 | Check the eleven SelCheck polynomial tables at their exact coverages | 3.2.3.2 | 5 | astra-w20 | med | S | opus-e1-selection e9265d769 Uniform2752RetainedSelectionAll.lean | @3.2 | @3.2 | @3.2 | @3.2 | — |
+| 3.2.3.2.5 | Check the eleven SelCheck polynomial tables at their exact coverages | 3.2.3.2 | 5 | astra-w20 | med | S | opus-e1-selection e9265d769 Uniform2752RetainedSelectionAll.lean | @3.2 | @3.2 | @3.2 | @3.2 | +0 μG / −0 s / −2024184 B · selection term dictionary |
 | 3.2.3.2.6 | Check selection_of_rows at all nine endpoints with j < s < 36 | 3.2.3.2 | 5 | astra-w20 | med | S | opus-e1-selection e9265d769 Uniform2752RetainedSelectionAll.lean | @3.2 | @3.2 | @3.2 | @3.2 | — |
 | 3.2.3.3 | Supply Tables.transport for each supported endpoint, date and flag | 3.2.3 | 3 | astra-w20 | med | M | opus-e1-transport 1b6c24256 Uniform2752RetainedTransportCheck.lean | @3.2 | @3.2 | @3.2 | @3.2 | — |
 | 3.2.3.3.1 | TransportSpec.ordinary checks dates 6…45 with argument 7 and dated/32 | 3.2.3.3 | 5 | astra-w20 | med | S | opus-e1-transport 1b6c24256 Uniform2752RetainedTransportCheck.lean | @3.2 | @3.2 | @3.2 | @3.2 | — |
@@ -152,7 +154,7 @@ Evidence names refer to src or docs/reduction at 9b5586cc3 unless a branch and r
 | 3.2.3.6.10 | Verify predecessor and signed budget at each supported index | 3.2.3.6 | 5 | astra-w20 | med | S | w11-retained-repair b24ab5a60 RetainedBackward2752.md | @3.2 | @3.2 | @3.2 | @3.2 | — |
 | 3.2.3.6.11 | Check budget j = Compact.early when j < 26 | 3.2.3.6 | 5 | astra-w20 | low | S | w11-retained-repair b24ab5a60 RetainedBackward2752.md | @3.2 | @3.2 | @3.2 | @3.2 | — |
 | 3.2.3.6.12 | Check budget j = Compact.middle when 26 ≤ j < 36 | 3.2.3.6 | 5 | astra-w20 | low | S | w11-retained-repair b24ab5a60 RetainedBackward2752.md | @3.2 | @3.2 | @3.2 | @3.2 | — |
-| 3.2.4 | Pass from firstOriginal to firstPrice by saving 1518252 ticks in the split cell | 3.2 | 4 | astra-w20 | low | S | RetainedRows2752.md §3 | @3.2 | @3.2 | @3.2 | @3.2 | — |
+| 3.2.4 | Pass from firstOriginal to firstPrice by saving 1518252 ticks in the split cell | 3.2 | 4 | astra-w20 | low | S | RetainedRows2752.md §3 | @3.2 | @3.2 | @3.2 | @3.2 | +1.476013 μG / −60 s / −0 B · drop split including middle, compare to tight split |
 | 3.2.4.1 | Match all brackets except (3,5] term for term in the early quote (direct computation) | 3.2.4 | 4 | astra-w20 | low | S | RetainedRows2752.md §3 | @3.2 | @3.2 | @3.2 | @3.2 | — |
 | 3.2.4.2 | Check old early (3,5] lower ≥ 4852425043877 millionths (direct computation) | 3.2.4 | 4 | astra-w20 | low | S | RetainedRows2752.md §3 | @3.2 | @3.2 | @3.2 | @3.2 | — |
 | 3.2.4.3 | Check new early (3,4] upper ≤ 2676529055882 millionths (direct computation) | 3.2.4 | 4 | astra-w20 | low | S | RetainedRows2752.md §3 | @3.2 | @3.2 | @3.2 | @3.2 | — |
@@ -490,7 +492,7 @@ Evidence names refer to src or docs/reduction at 9b5586cc3 unless a branch and r
 | 3.4.3.1 | Use same4 at depth nine to show nonnegative evaluate | 3.4.3 | 5 | astra-w20 | low | S | astra-w20-heavy aa5d12e5a HeavyFortyTable2752.lean | @3.4 | @3.4 | @3.4 | @3.4 | — |
 | 3.4.3.1.1 | Alias29PinAllAccess.same4 at b=9 identifies evaluate with a natural cast | 3.4.3.1 | 6 | astra-w20 | low | S | Alias29PinAllAccess.lean | @3.4 | @3.4 | @3.4 | @3.4 | — |
 | 3.4.3.2 | Check both integer-to-natural identities in bare.valid | 3.4.3 | 5 | astra-w20 | low | S | astra-w20-heavy aa5d12e5a HeavyFortyTable2752.lean | @3.4 | @3.4 | @3.4 | @3.4 | — |
-| 3.4.4 | Supply checks with one common cut per row for all eight pairedTicks caps | 3.4 | 3 | astra-w20 | med | M | astra-w20-heavy aa5d12e5a HeavyEarlyFinal2752.lean | @3.4 | @3.4 | @3.4 | @3.4 | — |
+| 3.4.4 | Supply checks with one common cut per row for all eight pairedTicks caps | 3.4 | 3 | astra-w20 | med | M | astra-w20-heavy aa5d12e5a HeavyEarlyFinal2752.lean | @3.4 | @3.4 | @3.4 | @3.4 | +0.708087 μG / −48 s / −0 B · raise four projected cuts by two |
 | 3.4.4.1 | Select one cut for each of the 51 width and load pairs (direct computation) | 3.4.4 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavyEarlyFinal2752.lean | @3.4 | @3.4 | @3.4 | @3.4 | — |
 | 3.4.4.2 | Compute moments with shortRate, shortTop, W and the loss term (direct computation) | 3.4.4 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavyEarlyFinal2752.lean | @3.4 | @3.4 | @3.4 | @3.4 | — |
 | 3.4.4.3 | Sum nine group ceilings separately for each date (direct computation) | 3.4.4 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavyEarlyFinal2752.lean | @3.4 | @3.4 | @3.4 | @3.4 | — |
