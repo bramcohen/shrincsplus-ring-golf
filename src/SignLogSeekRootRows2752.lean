@@ -28,9 +28,15 @@ set_option maxHeartbeats 2600000
 open TopSeek
 variable {l : Layer} {s : MachineState}
 
-shrincs_block sideTest := symRun {} (TopSeek.part 44 1) 0x1000 1
-shrincs_block leftPair := symRun {} (TopSeek.part 45 2) 0x1000 2
-shrincs_block rightPair := symRun {} (TopSeek.part 48 2) 0x1000 2
+abbrev sideTest.res : Result := eval% ((symRun {} (TopSeek.part 44 1) 0x1000 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem sideTest : (symRun {} (TopSeek.part 44 1) 0x1000 1) = some sideTest.res := Eq.refl (some sideTest.res)
+#print axioms sideTest
+abbrev leftPair.res : Result := eval% ((symRun {} (TopSeek.part 45 2) 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem leftPair : (symRun {} (TopSeek.part 45 2) 0x1000 2) = some leftPair.res := Eq.refl (some leftPair.res)
+#print axioms leftPair
+abbrev rightPair.res : Result := eval% ((symRun {} (TopSeek.part 48 2) 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rightPair : (symRun {} (TopSeek.part 48 2) 0x1000 2) = some rightPair.res := Eq.refl (some rightPair.res)
+#print axioms rightPair
 
 theorem scanPC_eq (l : Layer) : LogHeads.scanPC l = loc (seekPC l) 38 := by cases l <;> decide
 theorem pairPC_eq (l : Layer) : LogHeads.pairPC l = loc (seekPC l) 44 := by cases l <;> decide

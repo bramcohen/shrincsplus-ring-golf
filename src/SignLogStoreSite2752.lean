@@ -26,7 +26,9 @@ set_option autoImplicit false
 set_option maxRecDepth 8500
 set_option maxHeartbeats 1600000
 
-shrincs_block storeHead := symRun {noAlias := true} ((code.drop 59).take 17) 4096 17
+abbrev storeHead.res : Result := eval% ((symRun {noAlias := true} ((code.drop 59).take 17) 4096 17).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem storeHead : (symRun {noAlias := true} ((code.drop 59).take 17) 4096 17) = some storeHead.res := Eq.refl (some storeHead.res)
+#print axioms storeHead
 
 def headed (s : MachineState) (b : Word) := storeHead.res.st.toState s (b+304)
 
