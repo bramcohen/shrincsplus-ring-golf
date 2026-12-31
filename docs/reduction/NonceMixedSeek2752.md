@@ -51,3 +51,32 @@ vacant with the second component of the paired cursors.
 Control on the right follows by startControl on the same search.
 The mixed traversal must still carry separate load equations
 for the two banks.
+
+## Separate banks
+
+The initial pair is not an instance of the old MenuData.
+If the physical label at 0x44000 has first word 1 and the
+synthetic one is zero, SameLabels fails at i = 0, k = 0.
+Use the following replacement from ReaderPhysicalSynthetic2752.
+
+~~~lean
+structure MixedData (h : Height) (a b s t : MachineState) : Prop where
+  left : SameLabels h.value.toNat a s
+  right : SameLabels h.value.toNat b t
+  high : Stores.Menu.High s t
+  degrees : Stores.Menu.Degrees t
+~~~
+
+Initialize at s = a, t = b by reflexivity on each bank, High
+from the two loaded tables and degrees from LocalSeek.start.
+To move to u,v along two KeptCopy proofs, apply SameLabels.move
+to each bank with the identity KeptCopy on its initial side.
+Compose the high-word comparisons in the two frames and apply
+Degrees.keep at 5120. Factor MenuData.loads at its sole input
+SameLabels. At index m = 2*(4*o+2*i+j) and its successor
+the bounds o below count, i and j below two give m+1 below
+8*count. Expand MenuChain.load at offsets 0,8,16. The three
+equations are the corresponding label frame. Thus the left
+loads equal the original left loads. The right loads equal
+the originals on the right and hence zero by LocalSeek.zeros.
+The labels on opposite sides are never equated.
