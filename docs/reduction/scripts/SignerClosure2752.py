@@ -252,9 +252,111 @@ def check_leaf_clients(files, get, kept):
     print('leaf clients screened', len(clients))
 
 
+def boundary(files, get, roots, initial, redirects, folder):
+    """Only charge dependencies before the first projected module on each path."""
+    import hashlib
+    import re
+    from collections import Counter
+    manifest = folder / 'sizes.tsv'
+    if hashlib.sha256(manifest.read_bytes()).hexdigest() != (
+            '430bf47e3e789fffa19e2c315da9b6a3e0c020190e531a96d465ed75f369cf13'):
+        raise ValueError('S manifest changed')
+    sizes = {m: int(n) for m, n, _ in (line.split('\t') for line in
+                                      manifest.read_text().splitlines()[1:])}
+
+    def reach(names, edges):
+        pending = list(names)
+        seen, boundary, missing = set(), set(), set()
+        while pending:
+            m = pending.pop()
+            if m in sizes:
+                boundary.add(m)
+            elif m in seen or m.partition('.')[0] in EXTERNAL_ROOTS:
+                continue
+            elif m not in files:
+                missing.add(m)
+            else:
+                seen.add(m)
+                pending.extend(edges.get((m, d), d) for d in get(m)[1])
+        if missing:
+            raise ValueError(sorted(missing))
+        return seen, boundary
+
+    def total(modules):
+        return sum(get(m)[0] for m in modules)
+
+    def report(label, names, edges=redirects):
+        modules, hits = reach(names, edges)
+        changed = {m for m in hits if m not in files or get(m)[0] != sizes[m]}
+        print(label, len(modules), total(modules), 'boundary', len(hits),
+              'different size or absent', len(changed), sorted(changed))
+        return modules
+
+    four = (ENTRY, *FLOOR, LOCAL)
+    before = report('raw-four', four, {})
+    raw = report('raw-cited', initial, {})
+    owner = report('owner', [ENTRY])
+    report('boot-floor', FLOOR)
+    report('local', [LOCAL])
+    core = report('four', four)
+    all_mods = report('cited', roots)
+    print('savings-four', len(before - core), total(before)-total(core))
+    print('savings-cited', len(raw - all_mods), total(raw)-total(all_mods))
+    print('citations-beyond-four', len(all_mods-core), total(all_mods-core))
+    print('low-tables', total({m for m in all_mods if m.startswith('Uniform2752LowTables')}))
+    used = set()
+    for tag in ['BootComplete', 'S11Complete', 'UpperAssembly', 'OwnerReferenceCarry',
+                'OwnerPhysical', 'OwnerComplete']:
+        inc = reach(['SignLog' + tag + '2752'], redirects)[0] - used
+        print('add', tag, len(inc), total(inc))
+        used.update(inc)
+    if used != owner:
+        raise ValueError('unexpected owner path')
+    types = Counter()
+    digest = hashlib.sha256()
+    with subprocess.Popen(['git', 'cat-file', '--batch'], cwd=ROOT,
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as reader:
+        for m in sorted(all_mods):
+            role = 'owner' if m in owner else 'four' if m in core else 'extra'
+            data = f'{role}\t{m}\t{files[m]}\t{get(m)[0]}'
+            digest.update((data + '\n').encode())
+            if '--manifest' in sys.argv:
+                print(data)
+            if m not in owner:
+                continue
+            reader.stdin.write((files[m] + '\n').encode())
+            reader.stdin.flush()
+            sha, kind, size = reader.stdout.readline().split()
+            if kind != b'blob' or sha.decode() != files[m]:
+                raise ValueError(m)
+            src = reader.stdout.read(int(size)).decode()
+            if reader.stdout.read(1) != b'\n':
+                raise EOFError(m)
+            # Text sensitivity only. This deliberately over-removes, without writing source.
+            body = re.sub(r'/-.*?-/|--[^\n]*', '', src, flags=re.S)
+            types['comment'] += len(src.encode()) - len(body.encode())
+            role = 'other'
+            for line in body.splitlines(keepends=True):
+                if line.strip() and not line[0].isspace():
+                    role = ('commands' if re.match(
+                        r'(?:import|open|namespace|end|section|set_option|variable|attribute|'
+                        r'noncomputable section|#print)\b', line) else 'other')
+                if role == 'other' and ':= by' in line:
+                    header, rest = line.split(':= by', 1)
+                    types['other'] += len(header.encode())
+                    line = ':= by' + rest
+                    role = 'proof'
+                types[role] += len(line.encode())
+        reader.stdin.close()
+    assert sum(types.values()) == total(owner)
+    print('owner sensitivity', dict(types))
+    print('manifest digest', digest.hexdigest())
+
+
 def cuts(files, excluded, get, walk, redirects):
     """Sequential import substitutions. Keep all direct evidence and both security roots."""
     roots = census(files, excluded, get, walk, (ENTRY, *FLOOR, LOCAL), cuts=True)
+    initial = set(roots)
     original, gaps = walk(roots)
     print('baseline', len(original), 'unresolved', len(gaps))
     current = original
@@ -287,6 +389,8 @@ def cuts(files, excluded, get, walk, redirects):
             if '--timings' in sys.argv:
                 measurements(removed, files, Path(sys.argv[sys.argv.index('--timings') + 1]))
         current = kept
+    if '--boundary' in sys.argv:
+        boundary(files, get, roots, initial, redirects, Path(sys.argv[sys.argv.index('--boundary') + 1]))
     if '--spacing' in sys.argv:
         import runpy
         helper = Path(__file__).with_name('SignerSpacing2752.py')
