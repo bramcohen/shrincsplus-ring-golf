@@ -2480,3 +2480,7 @@ missing = "Requires the planned module inventory and landing and signer Git obje
 [OwnerCompletenessAudit2752]
 note = "OwnerCompletenessAudit2752.md"
 missing = "Requires the owner and landing trees and planned inventory."
+
+[IssuedRoots2752]
+note = "IssuedRoots2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
