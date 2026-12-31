@@ -5407,7 +5407,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 562 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 565 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5818,7 +5818,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.64 | Product prefix sharing after W21.63 | neutral | 0 | 14000 | −150 | high | proposed | W21 · ReaderPrefix2752 57a9862d1 |
 | W22.I4 | Uniform RSS relief thresholds on Trim.670 · no measured credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceTimeRelief2752 5033f80ec |
 | WPE | Trim.670 necessary per-process relief with I3 · no measured credit | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeExternal2752 932f40e92 · [OverlapWindow2752](OverlapWindow2752.md) conditional refinement |
-| W19.36 | Alias29MEval residual tables after W19.35 | neutral | 0 | 26000 | 0 | high | proposed | W19 · ReaderMarkSparse2752 4629d7368 |
+| W19.36 | Alias29MEval residual tables after W19.35 | neutral | 0 | 26000 | 0 | high | proposed | W19 · ReaderMarkSparse2752 4629d7368 · ReaderTradeCensus2752 651004282 |
 | W19.37 | Alias29MEval declarations · original checks only, reprice after W19.35–36 | neutral | 0 | −32000 | 45 | high | proposed | W19 · ReaderMarkForms2752 e943055fa |
 | W21.65 | Transpose FullLowShape4/5 · extra idle benefit only if isolated | neutral | 0 | 30000 | −400 | high | proposed | W21 · ReaderCenter2752 1a848a9ca |
 | W21.66 | Group FullLowShape0–3 by entrant | neutral | 0 | 16000 | −350 | high | proposed | W21 · ReaderEntrant2752 9e9bef727 |
@@ -5960,20 +5960,23 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.81 | Single denominator per 84-term contact bill if retained | neutral | 0 | 5000 | 0 | med | proposed | W19 · ReaderContactBill2752 826ba7b72 |
 | W21.109 | Clipped erasure product per live BP2 column · fold g≤d into field zero | neutral | 0 | 22000 | −60 | high | proposed | W21 · ReaderBinProduct2752 060b80020 · BinSharing2752 |
 | W21.110 | Textual axiom command coverage only | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderProbeCoverage2752 b148036f5 |
-| W22.I21 | Fresh timing and merged pilot reconstruction · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 8acdf6a0b · 9c7c2a12 · NonceFreshTiming2752 ffbe816a0 |
+| W22.I21 | Fresh timing and merged pilot reconstruction · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 8acdf6a0b · 9c7c2a12 · NonceFreshTiming2752 ffbe816a0 · i14ctl 7/7 a2fd7db0 |
 | W23.FM | Aggregate mass cap instead of FC · omit zero-width checks and walk at 288 | neutral | 0 | ? | ? | high | audited | W23 · [FrontMass2752](FrontMass2752.md) · independent paper audit e1f9423dda |
 | W23.FR | Parallel ceiling division after FM · replace scalar rounding in W21.105 | neutral | 0 | ? | ? | high | audited | W23 · [FrontRound2752](FrontRound2752.md) · independent paper audit e1f9423dda |
 | W21.111 | Reader replay inventory · no build credit | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderReplayAudit2752 d732e7153 |
 | W22.I22 | Isolated timing controls · measurement only, never merge | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 deb73dd04 · NonceFreshTiming2752 ffbe816a0 |
 | W23.DR | Donor row deltas before overlap · conditional forecast saving 460139 B | neutral | 0 | −850000 | ? | med | proposed | W23 · [SizeRoutes2752](SizeRoutes2752.md) · independent ReaderDonorAudit2752 d80c359b3 |
 | W21.112 | Aggregate-only integer audit of all 600 walks and block payloads | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderWalkAudit2752 4e4ed642f |
-| W23.MS | Row equality certificate within W19.36 instead of W19.45 · reprice on integration | neutral | 0 | 0 | 0 | high | proposed | W23 · [MarkStripe2752](MarkStripe2752.md) · independent ReaderStripeAudit2752 1b6a56fc6 |
+| W23.MS | Row equality certificate within W19.36 instead of W19.45 · reprice on integration | neutral | 0 | 0 | 0 | high | proposed | W23 · [MarkStripe2752](MarkStripe2752.md) · independent ReaderStripeAudit2752 1b6a56fc6 · ReaderTradeCensus2752 cross-check 651004282 |
 | W21.113 | ScalarSplit audit and original axiom command gaps | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderSplitAudit2752 5a7457bae and ReaderScalarLogs2752 52202ea81 · probes included ef4b2500e |
 | W23.UH | Uniform heavy supplier in H221 instead of the recorded split · 11836710 B break-even, no saving booked | neutral | 0 | ? | ? | high | proposed | W23 · [UniformHeavy2752](UniformHeavy2752.md) 49ff499f9 · conditional consumer 91d409e0a |
 | W23.PB | Paired replays · at most 1837868 raw B on the specified cuts, replacement inequalities open | neutral | 0 | ? | ? | high | proposed | W23 · [PairedBudget2752](PairedBudget2752.md) ac242414f at unchanged prices |
-| W21.114 | Static port batch audit and review drift checks | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderPortAudit2752 9fea16cef · coordinated exceptions 9a5d4d7ed · integrated 749 rows checked 31186a8bd · 12 lists checked 202490b24 |
+| W21.114 | Static port batch audit and review drift checks | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderPortAudit2752 9fea16cef · coordinated exceptions 9a5d4d7ed · integrated 749 rows checked 31186a8bd · 12 lists checked 202490b24 · outside, Rim, Fusion and Chain screened |
 | W22.I23 | Alias port static integration · already charged in S | neutral | 0 | 0 | 0 | high | proposed | W22 · bramcohen/astra-w22-port-alias e5218de4e |
 | W22.I24 | Profile, width and Q6 integration with DigitCore · charged in S | neutral | 0 | 0 | 0 | high | proposed | W22 · bramcohen/astra-w22-port-int1 343da9ecb · alias and six recovered review sources bfbbe5383 |
-| W23.RR | Three replay cuts · 7768696 raw B before overlap, numerical proof obligations open | neutral | 0 | ? | ? | high | proposed | W23 · [ReplayRoutes2752](ReplayRoutes2752.md) supersedes separate PB credits · [FusionMoments2752](FusionMoments2752.md) 108 equalities and 51 signs · [FusionIntervals2752](FusionIntervals2752.md) precision test · eight-row overlap scenario 3106377 B |
+| W23.RR | Three replay cuts · 7768696 raw B before overlap, numerical proof obligations open | neutral | 0 | ? | ? | high | proposed | W23 · [ReplayRoutes2752](ReplayRoutes2752.md) supersedes separate PB credits · [FusionMoments2752](FusionMoments2752.md) 108 equalities and 51 signs · [FusionIntervals2752](FusionIntervals2752.md) precision test · eight-row overlap scenario 3106377 B · [ResidualMix2752](ResidualMix2752.md) supersedes with nine reserves and 2955022 B |
 | W22.I25 | Explicit run witnesses with kernel equalities replacing Alias29RvTactic · costs pending | neutral | 0 | ? | ? | high | proposed | W22 · NoRvTactic2752 17dce669e · 17a7637b3 main +193640 raw B, selection +152176 B incl probes · S audit 8f47ebac2 and joint port c9a4bd4c9 |
 | W23.FG | Degree 28 and late radius grid · inside RR only | neutral | 0 | −107275 | ? | high | proposed | W23 · [FusionGrid2752](FusionGrid2752.md) |
+| W23.ST | Selection tables from polynomial and unchanged kernel equalities | neutral | 0 | −1472839 | 110 | high | proposed | W23 · [ResidualMix2752](ResidualMix2752.md) CPU trial allowance |
+| W23.LC | Differential child certificate lists in LowTables | neutral | 0 | −1184286 | 230 | high | proposed | W23 · [ResidualMix2752](ResidualMix2752.md) CPU trial allowance |
+| W23.IS | Short sets and stable interleavings above SSC | neutral | 0 | −573781 | 340 | high | proposed | W23 · [ResidualMix2752](ResidualMix2752.md) CPU trial allowance |

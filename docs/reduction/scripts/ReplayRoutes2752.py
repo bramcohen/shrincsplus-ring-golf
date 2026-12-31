@@ -74,6 +74,14 @@ for k in (fusion, all_three):
     net = sum(size[n] for n in lost[k]) - reserve
     print('eight rows', k.__name__, net, round(net * ratio), gap - round(net * ratio))
 
+for key in (['Rank'+str(i) for i in range(4)]+['Bank'+str(i) for i in range(4,8)]+
+            ['Packed'+str(i) for i in range(6)]+['Book','StripeBook']):
+    assert 'Uniform2754RimArithmeticReduced'+key in lost[fusion]
+reserve += 219452
+for k in (fusion, all_three):
+    net = sum(size[n] for n in lost[k]) - reserve
+    print('nine rows', k.__name__, net, round(net * ratio), gap - round(net * ratio))
+
 from math import comb
 # Compare coefficients of X^a Y^b in two consecutive binomial translations.
 for h in range(29):

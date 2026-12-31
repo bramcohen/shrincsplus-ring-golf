@@ -2132,3 +2132,7 @@ missing = "The frozen source and two syntax rewrite ledgers are external inputs"
 [FusionGrid2752]
 note = "FusionGrid2752.md"
 missing = "The two historical Fusion grid sources are external inputs"
+
+[ResidualMix2752]
+note = "ResidualMix2752.md"
+missing = "The ten pinned FullScope ledgers and selected supplier sources are external inputs"

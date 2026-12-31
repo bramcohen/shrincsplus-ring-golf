@@ -33,8 +33,8 @@ on an integrated tree before claiming any credit.
 
 ## Decision table after checking the remaining overlaps
 
-**Use this eight-row sensitivity in place of the five-row estimate
-above.** The earlier comparison omitted 10.8.32, worth 468165 B
+**Use [ResidualMix](ResidualMix2752.md) for the updated nine-row
+comparison including the reduced rank books.** The earlier comparison omitted 10.8.32, worth 468165 B
 from Fresh28 above S9, and 10.8.23 plus 10.8.35, worth 576000 +
 222582 B on the nine ScaleAdaptiveCompact modules. All nine and
 Fresh28 are in the Fusion removal set. In particular all 3480
