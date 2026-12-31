@@ -5894,6 +5894,7 @@ globs = [
   "SignLogPortFields2752",
   "SignLogPorts2752",
   "SignLogPrefix2752",
+  "SignLogReaderActualProfile",
   "SignLogReaderCap2752",
   "SignLogReaderFields2752",
   "SignLogReaderFinalOfMem",
