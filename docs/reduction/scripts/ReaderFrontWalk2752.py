@@ -1,4 +1,4 @@
-"""Check the compact main and extra walk against scalar levels and the R30 literals."""
+"""Check the compact main and extra walk against scalar levels and all twenty literal tables."""
 import ast
 from collections import Counter, defaultdict
 from functools import lru_cache
@@ -9,7 +9,7 @@ import subprocess
 
 
 def source(name):
-    path = "9b5586cc3:src/Uniform2752" + name + ".lean"
+    path = "3ebc95883:src/Uniform2752" + name + ".lean"
     return subprocess.check_output(["git", "show", path], text=True)
 
 
@@ -150,8 +150,8 @@ def rounded(x,i,j):
 
 
 main = [[0]*168 for _ in rates]
-reference = literals("RetainedFrontMainR30")
-assert len(reference) == 30
+reference = [literals(f"RetainedFrontMainR{r}") for r in rates]
+assert all(len(tab) == 30 for tab in reference)
 for i in range(30):
     bins = table("InteriorBandSieveBinsData"+str(i), "rows : Rows := ")
     acc = [0]*168
@@ -183,14 +183,15 @@ for i in range(30):
                 for h,x in enumerate(best):
                     acc[21*h+col] += x*w
     for t,x in enumerate(acc):
-        assert rounded(x,i,0) == reference[i].get(t,0), (i,t)
         for j in lanes:
+            assert rounded(x,i,j) == reference[j][i].get(t,0), (i,t,j)
             assert (x >> (512*j)) % (1<<512) == control[j][t]
             main[j][t] += rounded(x,i,j)
     levels.cache_clear()
     scalar_rows.clear()
 
-assert table("RetainedFrontMainR30","def mainTab : List Nat := ") == main[0]
+for j in lanes:
+    assert table(f"RetainedFrontMainR{rates[j]}","def mainTab : List Nat := ") == main[j]
 print("main",stats)
 weights = defaultdict(list)
 for part in range(4):
@@ -206,8 +207,8 @@ for part in range(4):
         weights[int(col)].extend((int(k),int(w)) for k,w in re.findall(r"\bal (\d+) (\d+)",s))
 assert sum(w for row in weights.values() for k,w in row) == 30728856099
 extra = [[0]*168 for _ in rates]
-reference = literals("RetainedFrontExtraR30")
-assert set(reference) == set(weights)
+reference = [literals(f"RetainedFrontExtraR{r}") for r in rates]
+assert all(set(tab) == set(weights) for tab in reference)
 for col,row in weights.items():
     acc = [[0]*8 for _ in range(6)]
     control = [[[0]*168 for _ in rates] for _ in range(6)]
@@ -228,7 +229,7 @@ for col,row in weights.items():
             for i in range(6):
                 assert (acc[i][h] >> (512*j)) % (1<<512) == control[i][j][21*h+col]
             extra[j][21*h+col] = sum(rounded(acc[i][h],i,j) for i in range(6))
-        assert extra[0][21*h+col] == reference[col].get(h,0), (col,h)
+            assert extra[j][21*h+col] == reference[j][col].get(h,0), (col,h,j)
 print(len(keys),len(weights),sum(map(len,weights.values())),stats)
 bounds = []
 for a, b in zip(main,extra,strict=True):
@@ -244,3 +245,6 @@ for tab, expected_digest in zip((main,extra,bounds), digests, strict=True):
     raw = ''.join(str(x)+'\n' for row in tab for x in row)
     print(sum(x>0 for row in tab for x in row),sha256(raw.encode()).hexdigest())
     assert sha256(raw.encode()).hexdigest() == expected_digest
+recorded = {int(r): ast.literal_eval(body) for r,body in
+            re.findall(r"^  \| (\d+) => (\[.*\])$", source("RetainedFrontBound").split("def rowL :")[1], re.M)}
+assert recorded == dict(zip(rates,bounds,strict=True))
