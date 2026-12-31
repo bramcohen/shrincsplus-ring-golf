@@ -9941,6 +9941,7 @@ globs = [
   "Uniform2752NonceMean",
   "Uniform2752NonceMeasured",
   "Uniform2752NonceMenuView",
+  "Uniform2752NonceMixedAlignment",
   "Uniform2752NonceMixedArm",
   "Uniform2752NonceMixedBirth",
   "Uniform2752NonceMixedData",
