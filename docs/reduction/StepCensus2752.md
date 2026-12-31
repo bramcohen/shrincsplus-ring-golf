@@ -8,7 +8,7 @@ A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means a
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 35 | 792 | 1,916 |
+| Blocking steps | 0 | 35 | 792 | 1,918 |
 
 ## Resource totals
 
@@ -28,9 +28,9 @@ are planning targets. Sum sibling allocations only. Each worker has
 | 0 | Unresolved stub | 0 |
 | 1 | Approach known | 35 |
 | 2 | Estimate or numbers checked | 757 |
-| 3 | Paper written | 1124 |
+| 3 | Paper written | 1126 |
 | 4 | Paper audited | 827 |
-| 5 | Lean written | 1491 |
+| 5 | Lean written | 1489 |
 | 6 | Lean validated on main | 761 |
 
 | Risk of restatement | Steps |
@@ -47,7 +47,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 |---|---:|---:|---:|---:|---:|---:|
 | 0. Scope | 1 | 0 | 0 | 0 | 1 | 0 |
 | 1. Security and its inputs | 798 | 0 | 161 | 452 | 101 | 288 |
-| 2. Physical cache and menu | 331 | 0 | 191 | 0 | 7 | 223 |
+| 2. Physical cache and menu | 331 | 0 | 189 | 0 | 7 | 223 |
 | 3. Heavy bill | 517 | 0 | 197 | 25 | 24 | 375 |
 | 4. Measure and lookup | 513 | 0 | 140 | 0 | 149 | 279 |
 | 5. Nonce, injection and verifier release | 691 | 0 | 247 | 4 | 4 | 516 |
@@ -1044,14 +1044,14 @@ for review and does not authorize spending margin.
 | 2.1.6.9.4 | Bind the new requirements after back and PoolReadout and specialize to scanInput of returnInput | 2.1.6.9 | 3 | astra-w19 | med | S | bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalMigration2752.md | 0 | @2 | @2 | @2 | — |
 | 2.1.6.9.5 | Keep the member binder in SupplierEvidence for provenance and apply returnsOfShots under W22 section 5 obligations | 2.1.6.9 | 3 | astra-w19 | med | S | bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalMigration2752.md | 0 | @2 | @2 | @2 | — |
 | 2.1.6.9.6 | Apply poolReadout with Room for the changed plan from section 5 and recompute the bound with both trial premises | 2.1.6.9 | 3 | astra-w19 | med | S | bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalMigration2752.md | 0 | @2 | @2 | @2 | — |
-| 2.2 | Supply physical cache data and conditional menu agreement for CacheEvidence | 2 | 5 | astra-w19 | med | S | bramcohen/astra-w22-nonce b037832bd src/Uniform2752NonceSupplier.lean | 0 | @2 | @2 | @2 | — |
+| 2.2 | Supply physical cache data and conditional menu agreement for CacheEvidence | 2 | 3 | astra-w19 | med | S | Uniform2752NonceSourceData.sourceEvidence needs data.agree, Uniform2752NonceLiveSource.liveSource needs LiveData.control. Normalized replacement pending | 0 | @2 | @2 | @2 | — |
 | 2.2.1 | Cache.install supplies the five Supplied fields by projection | 2.2 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalLocal2752.lean | 0 | @2 | @2 | @2 | — |
 | 2.2.1.1 | Compute profile from the base profile | 2.2.1 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalLocal2752.lean | 0 | @2 | @2 | @2 | — |
 | 2.2.1.2 | Compute cap from the base cap | 2.2.1 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalLocal2752.lean | 0 | @2 | @2 | @2 | — |
 | 2.2.1.3 | Compute active from success and the required label tests | 2.2.1 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalLocal2752.lean | 0 | @2 | @2 | @2 | — |
 | 2.2.1.4 | Compute visits as Cache.examined | 2.2.1 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalLocal2752.lean | 0 | @2 | @2 | @2 | — |
 | 2.2.1.5 | Compute hidden by checking slot validity and the hide predicate | 2.2.1 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalLocal2752.lean | 0 | @2 | @2 | @2 | — |
-| 2.2.2 | For two usable draws with common base and answers away from p supply Agrees at active z distinct from p | 2.2 | 5 | astra-w19 | med | S | bramcohen/astra-w22-nonce b037832bd src/Uniform2752NonceLiveAgreement.lean | 0 | @2 | @2 | @2 | — |
+| 2.2.2 | For two usable draws with common base and answers away from p supply Agrees at active z distinct from p | 2.2 | 3 | astra-w19 | med | S | Uniform2752NonceSourceData.sourceEvidence needs data.agree, Uniform2752NonceLiveSource.liveSource needs LiveData.control. Normalized replacement pending | 0 | @2 | @2 | @2 | — |
 | 2.2.2.1 | Compare success by the first component of Controls from 2.1 | 2.2.2 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalControl2752.lean | 0 | @2 | @2 | @2 | — |
 | 2.2.2.2 | Compare ordered labels at each slot using matching live rank sets and ReplayLive on each trial | 2.2.2 | 5 | astra-w19 | med | S | bramcohen/astra-w22-nonce b037832bd src/Uniform2752NonceLiveAgreement.lean | 0 | @2 | @2 | @2 | — |
 | 2.2.2.2.1 | Compute lookupAt by injectivity of packed position | 2.2.2.2 | 5 | astra-w19 | low | S | bramcohen/astra-w22-nonce b037832bd src/Uniform2752NonceVectorView.lean | 0 | @2 | @2 | @2 | — |
