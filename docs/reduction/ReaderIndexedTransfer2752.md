@@ -144,3 +144,28 @@ There is no second factor of the number of columns or of
 the usable probability. This is an application proof given
 the class, projection and physical premises. It makes no
 independent audit or Lean claim and changes no bound.
+
+## 5. Check of PaidTotals2752
+
+The conditional application in PaidTotals2752 at 143b38c25
+passes. Each of its three displayed binders occurs verbatim
+at all three corresponding declarations in ReaderGridPPop2752
+at 339386afd1. In its notation hᵢ and uᵢ already include the
+kind rates. Its zᵢ is an indicator, so the middle p in §2 here
+is readerGamma times zᵢ. Pull this constant through all three
+grid sums and the index sum, once only.
+
+In the link reindexing, holding a,s fixed leaves the free
+sets dependent on the member and the column. The product
+factor still uses the common spare width, before decoding
+that spare into a quotient and a free word. Counting the
+quotient alone could change a class weight. For example at
+common width two the quotient cardinalities for free words
+of cardinalities one and two are two and one respectively.
+The respective products are both two. Template.link retains
+the whole spare, which is what the review uses. The conditional
+choice must be invariant under changes of both unused coordinates
+after transport, including the First branch. This is exactly
+the pre-answer premise of §§2–3, applied separately to charge
+and hit. The observation law and the application to physical
+classes still have to be supplied. This check changes no bound.
