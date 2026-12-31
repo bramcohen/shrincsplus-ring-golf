@@ -200,3 +200,24 @@ W22.I28 stage 2 high, astra-w22, int3i 07cc29e1e5. Run GatherAudit2752.py with t
 | Index callers | 6 | 6 | propext, Quot.sound | 7.40 | 920240128 |
 
 The 48 processes cost 4109.30 CPU s in total. This excludes the shared helper and other imports. It supersedes the partial counts above. Repeated Int3j processes do not contribute. The 42 Quad files plus GatherCache2752 occupy 46130 raw B compared with 41454 B at e5218de4e, a delta of +4676 B with zero μG change. These checks do not establish success of downstream jobs.
+
+## ReaderPassing objects at follow15
+
+Rows 5.8.2.1–5, stage 5, W22. Census evidence through 01ca29a1e on
+astra-w22-reader-a5follow8. The variable layer and shared request matcher
+in W2's 234c1c7cd implement the proof boundary described in
+astra-w22-last-requests 1c958f815. Both dispatch lemmas and all four
+public Queries reports use propext, Classical.choice and Quot.sound.
+Queries took 8.07 CPU s at 6462029824 B peak. The previous kernel failed
+at 16779411456 B peak. Machine took 8.92 CPU s at 7060914176 B peak and
+machine_of_replay has the same three axioms.
+
+Run PassingReceipts2752.py with the queue builds directory. For all 19
+ReaderPassing modules the script checks a final object and an original
+fresh process with matching source bytes, SHA256 and trace. Its output
+digest is 24cc0b7dd5c5f84580184484ed44a0d2212aa7082a8771f320085202e85941df.
+Of 73 named reports, 71 use the three axioms above, one uses propext and
+Quot.sound and one uses none. Total source is 92633 B, measured CPU is
+154.57 s and maximum RSS is 7060914176 B. These totals describe just this
+file family, exclude imports and confer no additional μG or budget credit.
+They do not determine the result of other roots in follow15.
