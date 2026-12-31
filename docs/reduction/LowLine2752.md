@@ -41,3 +41,10 @@ theorem all8 : c8.OK zn 2
 
 Only the input representation changes. The three root modules and
 the equalities relating their child shapes to the trees stay intact.
+
+The twelve parts and shared module occupy 71109 bytes, a reduction
+of 12825 from 93328f60f. The SHA256 of the output of
+`python3 -I -B docs/reduction/scripts/LowTripleReplay2752.py` is
+`faa4975535742e0db5d1806aabfcd307290a622bdcc5aba6574cced7a120ed9c`.
+The script verifies the generated sources against the checked-in files
+by default. Use --write to regenerate them from the pinned original.

@@ -66,8 +66,16 @@ def replace_node(src, i, m, h, lines, rows):
         counts[k] += 1
     assert all(counts)
     scale = 2**64
+    data = 0
+    for i0, ((a,b,c),n) in enumerate(zip(lines, counts, strict=True)):
+        assert c == 1 and 0 <= a-scale < 2**61 and 0 <= b < 2**44 and 0 < n < 2048
+        data += ((a-scale) + (b << 61) + (n << 105)) << (116*i0)
+    digits = [data >> (116*j) for j in range(len(lines))]
+    decoded = [(scale + x%2**61, (x >> 61)%2**44, 1) for x in digits]
+    sizes = [(x >> 105)%2048 for x in digits]
+    assert decoded == lines and sizes == counts
     restored = []
-    for k, ((a, b, c), count) in enumerate(zip(lines, counts, strict=True)):
+    for k, ((a, b, c), count) in enumerate(zip(decoded, sizes, strict=True)):
         assert c > 0
         for _ in range(count):
             t = len(restored) + 1
@@ -81,11 +89,11 @@ def replace_node(src, i, m, h, lines, rows):
     expr, = re.findall('^' + declaration + '(.*)$', src, re.M)
     assert src.count('noncomputable section') == 1
     src = src.replace('noncomputable section',
-                      f'private def inputLines{i} : List Line := {expr}\n\nnoncomputable section')
-    src = src.replace(declaration + expr, declaration + f'inputLines{i}')
+                      f'private def pack{i} := LowReplay.readLines {len(lines)} {data:#x}\n\nnoncomputable section')
+    src = src.replace(declaration + expr, declaration + f'pack{i}.map Prod.fst')
     replacement = ('open scoped Uniform2752.ChildRepair.LowReplay in\n'
                    f'noncomputable def rows{i} : List Row :=\n'
-                   f'  eval% (LowReplay.rows {m} {h} inputLines{i} {counts} 0 0)')
+                   f'  eval% (LowReplay.expand {m} {h} pack{i})')
     src, changed = re.subn(f'^noncomputable def rows{i} : List Row := .*$', replacement, src, flags=re.M)
     assert changed == 1
     return src

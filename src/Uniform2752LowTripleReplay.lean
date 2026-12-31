@@ -16,6 +16,14 @@ def rows (m h : Nat) : List Line → List Nat → Nat → Nat → List Row
     run ++ rows m h ls us (p+u) (k+1)
   | _, _, _, _ => []
 
+def readLines (len data : Nat) : List (Line × Nat) :=
+  (List.range len).map fun i =>
+    let v := data >>> (116*i)
+    (⟨2^64 + v % 2^61, (v >>> 61) % 2^44, 1⟩, (v >>> 105) % 2048)
+
+def expand (m h : Nat) (l : List (Line × Nat)) :=
+  rows m h (l.map Prod.fst) (l.map Prod.snd) 0 0
+
 scoped instance rowToExpr : Lean.ToExpr Row where
   toTypeExpr := Lean.mkConst ``Row
   toExpr r := Lean.mkApp3 (Lean.mkConst ``Row.mk) (Lean.mkRawNatLit r.last)
