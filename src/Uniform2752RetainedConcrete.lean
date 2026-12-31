@@ -1268,3749 +1268,888 @@ theorem ofDelta {e j : ℕ} {b : Bool} (h : Delta e j b) : Certified e j b := by
 
 #print axioms ofDelta
 
-theorem certificate1_0_0 : Certified 1 0 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_1_0 : Certified 1 1 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_2_0 : Certified 1 2 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_3_0 : Certified 1 3 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_4_0 : Certified 1 4 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_4_1 : Certified 1 4 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_5_0 : Certified 1 5 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_5_1 : Certified 1 5 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_6_0 : Certified 1 6 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_6_1 : Certified 1 6 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_7_0 : Certified 1 7 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_7_1 : Certified 1 7 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_8_0 : Certified 1 8 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_8_1 : Certified 1 8 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_9_0 : Certified 1 9 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_9_1 : Certified 1 9 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_10_0 : Certified 1 10 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_10_1 : Certified 1 10 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_11_0 : Certified 1 11 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_11_1 : Certified 1 11 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_12_0 : Certified 1 12 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_12_1 : Certified 1 12 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_13_0 : Certified 1 13 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_13_1 : Certified 1 13 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_14_0 : Certified 1 14 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_14_1 : Certified 1 14 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_15_0 : Certified 1 15 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_15_1 : Certified 1 15 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_16_0 : Certified 1 16 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_16_1 : Certified 1 16 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_17_0 : Certified 1 17 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_17_1 : Certified 1 17 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_18_0 : Certified 1 18 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_18_1 : Certified 1 18 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_19_0 : Certified 1 19 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_19_1 : Certified 1 19 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_20_0 : Certified 1 20 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_20_1 : Certified 1 20 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_21_0 : Certified 1 21 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_21_1 : Certified 1 21 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_22_0 : Certified 1 22 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_22_1 : Certified 1 22 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_23_0 : Certified 1 23 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_23_1 : Certified 1 23 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_24_0 : Certified 1 24 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_24_1 : Certified 1 24 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_25_0 : Certified 1 25 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_25_1 : Certified 1 25 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_26_0 : Certified 1 26 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_26_1 : Certified 1 26 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_27_0 : Certified 1 27 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_27_1 : Certified 1 27 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_28_0 : Certified 1 28 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_28_1 : Certified 1 28 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_29_0 : Certified 1 29 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_29_1 : Certified 1 29 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_30_0 : Certified 1 30 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_30_1 : Certified 1 30 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_31_0 : Certified 1 31 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_31_1 : Certified 1 31 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_32_0 : Certified 1 32 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_32_1 : Certified 1 32 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_33_0 : Certified 1 33 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_33_1 : Certified 1 33 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_34_0 : Certified 1 34 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_34_1 : Certified 1 34 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_35_0 : Certified 1 35 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate1_35_1 : Certified 1 35 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_0_0 : Certified 2 0 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_1_0 : Certified 2 1 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_2_0 : Certified 2 2 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_3_0 : Certified 2 3 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_4_0 : Certified 2 4 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_4_1 : Certified 2 4 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_5_0 : Certified 2 5 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_5_1 : Certified 2 5 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_6_0 : Certified 2 6 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_6_1 : Certified 2 6 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_7_0 : Certified 2 7 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_7_1 : Certified 2 7 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_8_0 : Certified 2 8 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_8_1 : Certified 2 8 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_9_0 : Certified 2 9 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_9_1 : Certified 2 9 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_10_0 : Certified 2 10 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_10_1 : Certified 2 10 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_11_0 : Certified 2 11 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_11_1 : Certified 2 11 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_12_0 : Certified 2 12 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_12_1 : Certified 2 12 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_13_0 : Certified 2 13 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_13_1 : Certified 2 13 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_14_0 : Certified 2 14 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_14_1 : Certified 2 14 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_15_0 : Certified 2 15 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_15_1 : Certified 2 15 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_16_0 : Certified 2 16 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_16_1 : Certified 2 16 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_17_0 : Certified 2 17 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_17_1 : Certified 2 17 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_18_0 : Certified 2 18 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_18_1 : Certified 2 18 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_19_0 : Certified 2 19 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_19_1 : Certified 2 19 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_20_0 : Certified 2 20 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_20_1 : Certified 2 20 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_21_0 : Certified 2 21 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_21_1 : Certified 2 21 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_22_0 : Certified 2 22 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_22_1 : Certified 2 22 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_23_0 : Certified 2 23 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_23_1 : Certified 2 23 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_24_0 : Certified 2 24 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_24_1 : Certified 2 24 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_25_0 : Certified 2 25 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_25_1 : Certified 2 25 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_26_0 : Certified 2 26 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_26_1 : Certified 2 26 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_27_0 : Certified 2 27 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_27_1 : Certified 2 27 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_28_0 : Certified 2 28 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_28_1 : Certified 2 28 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_29_0 : Certified 2 29 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_29_1 : Certified 2 29 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_30_0 : Certified 2 30 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_30_1 : Certified 2 30 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_31_0 : Certified 2 31 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_31_1 : Certified 2 31 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_32_0 : Certified 2 32 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_32_1 : Certified 2 32 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_33_0 : Certified 2 33 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_33_1 : Certified 2 33 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_34_0 : Certified 2 34 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_34_1 : Certified 2 34 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_35_0 : Certified 2 35 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate2_35_1 : Certified 2 35 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_0_0 : Certified 3 0 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_1_0 : Certified 3 1 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_2_0 : Certified 3 2 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_3_0 : Certified 3 3 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_4_0 : Certified 3 4 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_4_1 : Certified 3 4 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_5_0 : Certified 3 5 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_5_1 : Certified 3 5 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_6_0 : Certified 3 6 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_6_1 : Certified 3 6 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_7_0 : Certified 3 7 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_7_1 : Certified 3 7 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_8_0 : Certified 3 8 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_8_1 : Certified 3 8 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_9_0 : Certified 3 9 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_9_1 : Certified 3 9 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_10_0 : Certified 3 10 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_10_1 : Certified 3 10 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_11_0 : Certified 3 11 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_11_1 : Certified 3 11 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_12_0 : Certified 3 12 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_12_1 : Certified 3 12 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_13_0 : Certified 3 13 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_13_1 : Certified 3 13 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_14_0 : Certified 3 14 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_14_1 : Certified 3 14 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_15_0 : Certified 3 15 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_15_1 : Certified 3 15 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_16_0 : Certified 3 16 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_16_1 : Certified 3 16 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_17_0 : Certified 3 17 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_17_1 : Certified 3 17 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_18_0 : Certified 3 18 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_18_1 : Certified 3 18 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_19_0 : Certified 3 19 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_19_1 : Certified 3 19 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_20_0 : Certified 3 20 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_20_1 : Certified 3 20 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_21_0 : Certified 3 21 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_21_1 : Certified 3 21 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_22_0 : Certified 3 22 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_22_1 : Certified 3 22 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_23_0 : Certified 3 23 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_23_1 : Certified 3 23 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_24_0 : Certified 3 24 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_24_1 : Certified 3 24 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_25_0 : Certified 3 25 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_25_1 : Certified 3 25 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_26_0 : Certified 3 26 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_26_1 : Certified 3 26 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_27_0 : Certified 3 27 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_27_1 : Certified 3 27 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_28_0 : Certified 3 28 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_28_1 : Certified 3 28 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_29_0 : Certified 3 29 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_29_1 : Certified 3 29 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_30_0 : Certified 3 30 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_30_1 : Certified 3 30 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_31_0 : Certified 3 31 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_31_1 : Certified 3 31 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_32_0 : Certified 3 32 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_32_1 : Certified 3 32 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_33_0 : Certified 3 33 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_33_1 : Certified 3 33 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_34_0 : Certified 3 34 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_34_1 : Certified 3 34 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_35_0 : Certified 3 35 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate3_35_1 : Certified 3 35 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_0_0 : Certified 4 0 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_1_0 : Certified 4 1 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_2_0 : Certified 4 2 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_3_0 : Certified 4 3 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_4_0 : Certified 4 4 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_4_1 : Certified 4 4 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_5_0 : Certified 4 5 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_5_1 : Certified 4 5 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_6_0 : Certified 4 6 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_6_1 : Certified 4 6 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_7_0 : Certified 4 7 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_7_1 : Certified 4 7 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_8_0 : Certified 4 8 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_8_1 : Certified 4 8 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_9_0 : Certified 4 9 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_9_1 : Certified 4 9 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_10_0 : Certified 4 10 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_10_1 : Certified 4 10 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_11_0 : Certified 4 11 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_11_1 : Certified 4 11 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_12_0 : Certified 4 12 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_12_1 : Certified 4 12 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_13_0 : Certified 4 13 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_13_1 : Certified 4 13 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_14_0 : Certified 4 14 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_14_1 : Certified 4 14 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_15_0 : Certified 4 15 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_15_1 : Certified 4 15 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_16_0 : Certified 4 16 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_16_1 : Certified 4 16 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_17_0 : Certified 4 17 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_17_1 : Certified 4 17 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_18_0 : Certified 4 18 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_18_1 : Certified 4 18 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_19_0 : Certified 4 19 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_19_1 : Certified 4 19 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_20_0 : Certified 4 20 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_20_1 : Certified 4 20 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_21_0 : Certified 4 21 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_21_1 : Certified 4 21 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_22_0 : Certified 4 22 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_22_1 : Certified 4 22 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_23_0 : Certified 4 23 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_23_1 : Certified 4 23 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_24_0 : Certified 4 24 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_24_1 : Certified 4 24 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_25_0 : Certified 4 25 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_25_1 : Certified 4 25 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_26_0 : Certified 4 26 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_26_1 : Certified 4 26 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_27_0 : Certified 4 27 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_27_1 : Certified 4 27 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_28_0 : Certified 4 28 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_28_1 : Certified 4 28 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_29_0 : Certified 4 29 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_29_1 : Certified 4 29 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_30_0 : Certified 4 30 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_30_1 : Certified 4 30 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_31_0 : Certified 4 31 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_31_1 : Certified 4 31 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_32_0 : Certified 4 32 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_32_1 : Certified 4 32 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_33_0 : Certified 4 33 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_33_1 : Certified 4 33 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_34_0 : Certified 4 34 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_34_1 : Certified 4 34 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_35_0 : Certified 4 35 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate4_35_1 : Certified 4 35 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_0_0 : Certified 5 0 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_1_0 : Certified 5 1 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_2_0 : Certified 5 2 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_3_0 : Certified 5 3 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_4_0 : Certified 5 4 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_4_1 : Certified 5 4 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_5_0 : Certified 5 5 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_5_1 : Certified 5 5 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_6_0 : Certified 5 6 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_6_1 : Certified 5 6 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_7_0 : Certified 5 7 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_7_1 : Certified 5 7 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_8_0 : Certified 5 8 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_8_1 : Certified 5 8 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_9_0 : Certified 5 9 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_9_1 : Certified 5 9 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_10_0 : Certified 5 10 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_10_1 : Certified 5 10 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_11_0 : Certified 5 11 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_11_1 : Certified 5 11 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_12_0 : Certified 5 12 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_12_1 : Certified 5 12 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_13_0 : Certified 5 13 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_13_1 : Certified 5 13 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_14_0 : Certified 5 14 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_14_1 : Certified 5 14 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_15_0 : Certified 5 15 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_15_1 : Certified 5 15 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_16_0 : Certified 5 16 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_16_1 : Certified 5 16 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_17_0 : Certified 5 17 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_17_1 : Certified 5 17 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_18_0 : Certified 5 18 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_18_1 : Certified 5 18 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_19_0 : Certified 5 19 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_19_1 : Certified 5 19 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_20_0 : Certified 5 20 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_20_1 : Certified 5 20 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_21_0 : Certified 5 21 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_21_1 : Certified 5 21 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_22_0 : Certified 5 22 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_22_1 : Certified 5 22 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_23_0 : Certified 5 23 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_23_1 : Certified 5 23 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_24_0 : Certified 5 24 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_24_1 : Certified 5 24 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_25_0 : Certified 5 25 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_25_1 : Certified 5 25 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_26_0 : Certified 5 26 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_26_1 : Certified 5 26 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_27_0 : Certified 5 27 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_27_1 : Certified 5 27 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_28_0 : Certified 5 28 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_28_1 : Certified 5 28 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_29_0 : Certified 5 29 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_29_1 : Certified 5 29 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_30_0 : Certified 5 30 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_30_1 : Certified 5 30 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_31_0 : Certified 5 31 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_31_1 : Certified 5 31 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_32_0 : Certified 5 32 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_32_1 : Certified 5 32 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_33_0 : Certified 5 33 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_33_1 : Certified 5 33 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_34_0 : Certified 5 34 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_34_1 : Certified 5 34 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_35_0 : Certified 5 35 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate5_35_1 : Certified 5 35 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_0_0 : Certified 8 0 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_1_0 : Certified 8 1 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_2_0 : Certified 8 2 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_3_0 : Certified 8 3 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_4_0 : Certified 8 4 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_4_1 : Certified 8 4 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_5_0 : Certified 8 5 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_5_1 : Certified 8 5 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_6_0 : Certified 8 6 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_6_1 : Certified 8 6 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_7_0 : Certified 8 7 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_7_1 : Certified 8 7 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_8_0 : Certified 8 8 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_8_1 : Certified 8 8 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_9_0 : Certified 8 9 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_9_1 : Certified 8 9 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_10_0 : Certified 8 10 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_10_1 : Certified 8 10 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_11_0 : Certified 8 11 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_11_1 : Certified 8 11 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_12_0 : Certified 8 12 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_12_1 : Certified 8 12 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_13_0 : Certified 8 13 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_13_1 : Certified 8 13 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_14_0 : Certified 8 14 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_14_1 : Certified 8 14 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_15_0 : Certified 8 15 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_15_1 : Certified 8 15 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_16_0 : Certified 8 16 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_16_1 : Certified 8 16 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_17_0 : Certified 8 17 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_17_1 : Certified 8 17 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_18_0 : Certified 8 18 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_18_1 : Certified 8 18 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_19_0 : Certified 8 19 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_19_1 : Certified 8 19 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_20_0 : Certified 8 20 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_20_1 : Certified 8 20 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_21_0 : Certified 8 21 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_21_1 : Certified 8 21 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_22_0 : Certified 8 22 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_22_1 : Certified 8 22 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_23_0 : Certified 8 23 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_23_1 : Certified 8 23 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_24_0 : Certified 8 24 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_24_1 : Certified 8 24 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_25_0 : Certified 8 25 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_25_1 : Certified 8 25 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_26_0 : Certified 8 26 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_26_1 : Certified 8 26 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_27_0 : Certified 8 27 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_27_1 : Certified 8 27 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_28_0 : Certified 8 28 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_28_1 : Certified 8 28 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_29_0 : Certified 8 29 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_29_1 : Certified 8 29 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_30_0 : Certified 8 30 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_30_1 : Certified 8 30 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_31_0 : Certified 8 31 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_31_1 : Certified 8 31 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_32_0 : Certified 8 32 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_32_1 : Certified 8 32 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_33_0 : Certified 8 33 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_33_1 : Certified 8 33 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_34_0 : Certified 8 34 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_34_1 : Certified 8 34 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_35_0 : Certified 8 35 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate8_35_1 : Certified 8 35 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_0_0 : Certified 13 0 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_1_0 : Certified 13 1 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_2_0 : Certified 13 2 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_3_0 : Certified 13 3 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_4_0 : Certified 13 4 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_4_1 : Certified 13 4 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_5_0 : Certified 13 5 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_5_1 : Certified 13 5 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_6_0 : Certified 13 6 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_6_1 : Certified 13 6 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_7_0 : Certified 13 7 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_7_1 : Certified 13 7 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_8_0 : Certified 13 8 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_8_1 : Certified 13 8 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_9_0 : Certified 13 9 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_9_1 : Certified 13 9 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_10_0 : Certified 13 10 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_10_1 : Certified 13 10 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_11_0 : Certified 13 11 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_11_1 : Certified 13 11 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_12_0 : Certified 13 12 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_12_1 : Certified 13 12 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_13_0 : Certified 13 13 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_13_1 : Certified 13 13 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_14_0 : Certified 13 14 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_14_1 : Certified 13 14 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_15_0 : Certified 13 15 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_15_1 : Certified 13 15 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_16_0 : Certified 13 16 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_16_1 : Certified 13 16 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_17_0 : Certified 13 17 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_17_1 : Certified 13 17 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_18_0 : Certified 13 18 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_18_1 : Certified 13 18 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_19_0 : Certified 13 19 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_19_1 : Certified 13 19 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_20_0 : Certified 13 20 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_20_1 : Certified 13 20 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_21_0 : Certified 13 21 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_21_1 : Certified 13 21 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_22_0 : Certified 13 22 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_22_1 : Certified 13 22 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_23_0 : Certified 13 23 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_23_1 : Certified 13 23 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_24_0 : Certified 13 24 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_24_1 : Certified 13 24 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_25_0 : Certified 13 25 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_25_1 : Certified 13 25 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_26_0 : Certified 13 26 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_26_1 : Certified 13 26 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_27_0 : Certified 13 27 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_27_1 : Certified 13 27 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_28_0 : Certified 13 28 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_28_1 : Certified 13 28 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_29_0 : Certified 13 29 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_29_1 : Certified 13 29 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_30_0 : Certified 13 30 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_30_1 : Certified 13 30 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_31_0 : Certified 13 31 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_31_1 : Certified 13 31 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_32_0 : Certified 13 32 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_32_1 : Certified 13 32 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_33_0 : Certified 13 33 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_33_1 : Certified 13 33 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_34_0 : Certified 13 34 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_34_1 : Certified 13 34 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_35_0 : Certified 13 35 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate13_35_1 : Certified 13 35 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_0_0 : Certified 20 0 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_1_0 : Certified 20 1 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_2_0 : Certified 20 2 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_3_0 : Certified 20 3 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_4_0 : Certified 20 4 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_4_1 : Certified 20 4 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_5_0 : Certified 20 5 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_5_1 : Certified 20 5 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_6_0 : Certified 20 6 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_6_1 : Certified 20 6 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_7_0 : Certified 20 7 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_7_1 : Certified 20 7 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_8_0 : Certified 20 8 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_8_1 : Certified 20 8 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_9_0 : Certified 20 9 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_9_1 : Certified 20 9 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_10_0 : Certified 20 10 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_10_1 : Certified 20 10 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_11_0 : Certified 20 11 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_11_1 : Certified 20 11 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_12_0 : Certified 20 12 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_12_1 : Certified 20 12 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_13_0 : Certified 20 13 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_13_1 : Certified 20 13 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_14_0 : Certified 20 14 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_14_1 : Certified 20 14 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_15_0 : Certified 20 15 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_15_1 : Certified 20 15 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_16_0 : Certified 20 16 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_16_1 : Certified 20 16 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_17_0 : Certified 20 17 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_17_1 : Certified 20 17 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_18_0 : Certified 20 18 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_18_1 : Certified 20 18 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_19_0 : Certified 20 19 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_19_1 : Certified 20 19 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_20_0 : Certified 20 20 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_20_1 : Certified 20 20 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_21_0 : Certified 20 21 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_21_1 : Certified 20 21 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_22_0 : Certified 20 22 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_22_1 : Certified 20 22 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_23_0 : Certified 20 23 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_23_1 : Certified 20 23 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_24_0 : Certified 20 24 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_24_1 : Certified 20 24 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_25_0 : Certified 20 25 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_25_1 : Certified 20 25 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_26_0 : Certified 20 26 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_26_1 : Certified 20 26 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_27_0 : Certified 20 27 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_27_1 : Certified 20 27 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_28_0 : Certified 20 28 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_28_1 : Certified 20 28 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_29_0 : Certified 20 29 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_29_1 : Certified 20 29 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_30_0 : Certified 20 30 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_30_1 : Certified 20 30 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_31_0 : Certified 20 31 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_31_1 : Certified 20 31 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_32_0 : Certified 20 32 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_32_1 : Certified 20 32 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_33_0 : Certified 20 33 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_33_1 : Certified 20 33 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_34_0 : Certified 20 34 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_34_1 : Certified 20 34 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_35_0 : Certified 20 35 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate20_35_1 : Certified 20 35 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_0_0 : Certified 33 0 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_1_0 : Certified 33 1 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_2_0 : Certified 33 2 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_3_0 : Certified 33 3 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_4_0 : Certified 33 4 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_4_1 : Certified 33 4 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_5_0 : Certified 33 5 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_5_1 : Certified 33 5 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_6_0 : Certified 33 6 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_6_1 : Certified 33 6 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_7_0 : Certified 33 7 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_7_1 : Certified 33 7 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_8_0 : Certified 33 8 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_8_1 : Certified 33 8 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_9_0 : Certified 33 9 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_9_1 : Certified 33 9 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_10_0 : Certified 33 10 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_10_1 : Certified 33 10 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_11_0 : Certified 33 11 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_11_1 : Certified 33 11 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_12_0 : Certified 33 12 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_12_1 : Certified 33 12 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_13_0 : Certified 33 13 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_13_1 : Certified 33 13 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_14_0 : Certified 33 14 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_14_1 : Certified 33 14 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_15_0 : Certified 33 15 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_15_1 : Certified 33 15 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_16_0 : Certified 33 16 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_16_1 : Certified 33 16 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_17_0 : Certified 33 17 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_17_1 : Certified 33 17 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_18_0 : Certified 33 18 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_18_1 : Certified 33 18 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_19_0 : Certified 33 19 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_19_1 : Certified 33 19 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_20_0 : Certified 33 20 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_20_1 : Certified 33 20 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_21_0 : Certified 33 21 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_21_1 : Certified 33 21 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_22_0 : Certified 33 22 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_22_1 : Certified 33 22 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_23_0 : Certified 33 23 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_23_1 : Certified 33 23 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_24_0 : Certified 33 24 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_24_1 : Certified 33 24 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_25_0 : Certified 33 25 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_25_1 : Certified 33 25 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_26_0 : Certified 33 26 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_26_1 : Certified 33 26 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_27_0 : Certified 33 27 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_27_1 : Certified 33 27 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_28_0 : Certified 33 28 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_28_1 : Certified 33 28 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_29_0 : Certified 33 29 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_29_1 : Certified 33 29 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_30_0 : Certified 33 30 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_30_1 : Certified 33 30 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_31_0 : Certified 33 31 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_31_1 : Certified 33 31 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_32_0 : Certified 33 32 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_32_1 : Certified 33 32 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_33_0 : Certified 33 33 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_33_1 : Certified 33 33 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_34_0 : Certified 33 34 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_34_1 : Certified 33 34 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_35_0 : Certified 33 35 false := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
-
-theorem certificate33_35_1 : Certified 33 35 true := by
-  apply ofDelta
-  unfold Delta Raw.Valid
-  decide +kernel
+def DateBlock (e lo hi : ℕ) : Prop :=
+  ∀ j, lo ≤ j → j < hi → ∀ b, supported 1 j b → Certified e j b
+
+theorem joinDates {e lo m hi : ℕ}
+    (l : DateBlock e lo m) (r : DateBlock e m hi) : DateBlock e lo hi := by
+  intro j hj hk
+  exact if h : j < m then l j hj h else r j (Nat.le_of_not_gt h) hk
+
+#print axioms joinDates
+
+set_option maxHeartbeats 200000000 in
+theorem dates1_0 : DateBlock 1 0 4 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals try (exfalso; revert hb; unfold supported; decide)
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates1_0
+
+set_option maxHeartbeats 200000000 in
+theorem dates1_4 : DateBlock 1 4 8 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates1_4
+
+set_option maxHeartbeats 200000000 in
+theorem dates1_8 : DateBlock 1 8 12 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates1_8
+
+set_option maxHeartbeats 200000000 in
+theorem dates1_12 : DateBlock 1 12 16 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates1_12
+
+set_option maxHeartbeats 200000000 in
+theorem dates1_16 : DateBlock 1 16 20 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates1_16
+
+set_option maxHeartbeats 200000000 in
+theorem dates1_20 : DateBlock 1 20 24 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates1_20
+
+set_option maxHeartbeats 200000000 in
+theorem dates1_24 : DateBlock 1 24 28 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates1_24
+
+set_option maxHeartbeats 200000000 in
+theorem dates1_28 : DateBlock 1 28 32 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates1_28
+
+set_option maxHeartbeats 200000000 in
+theorem dates1_32 : DateBlock 1 32 36 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates1_32
 
 theorem bucket1 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 1 j b := by
+    Certified 1 j b :=
+  (joinDates dates1_0 (joinDates dates1_4 (joinDates dates1_8 (joinDates dates1_12 (joinDates dates1_16 (joinDates dates1_20 (joinDates dates1_24 (joinDates dates1_28 dates1_32)))))))) j (Nat.zero_le _) hj b hb
+
+#print axioms bucket1
+
+set_option maxHeartbeats 200000000 in
+theorem dates2_0 : DateBlock 2 0 4 := by
+  intro j hj hk b hb
   interval_cases j <;> cases b
-  · exact certificate1_0_0
-  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
-  · exact certificate1_1_0
-  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
-  · exact certificate1_2_0
-  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
-  · exact certificate1_3_0
-  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
-  · exact certificate1_4_0
-  · exact certificate1_4_1
-  · exact certificate1_5_0
-  · exact certificate1_5_1
-  · exact certificate1_6_0
-  · exact certificate1_6_1
-  · exact certificate1_7_0
-  · exact certificate1_7_1
-  · exact certificate1_8_0
-  · exact certificate1_8_1
-  · exact certificate1_9_0
-  · exact certificate1_9_1
-  · exact certificate1_10_0
-  · exact certificate1_10_1
-  · exact certificate1_11_0
-  · exact certificate1_11_1
-  · exact certificate1_12_0
-  · exact certificate1_12_1
-  · exact certificate1_13_0
-  · exact certificate1_13_1
-  · exact certificate1_14_0
-  · exact certificate1_14_1
-  · exact certificate1_15_0
-  · exact certificate1_15_1
-  · exact certificate1_16_0
-  · exact certificate1_16_1
-  · exact certificate1_17_0
-  · exact certificate1_17_1
-  · exact certificate1_18_0
-  · exact certificate1_18_1
-  · exact certificate1_19_0
-  · exact certificate1_19_1
-  · exact certificate1_20_0
-  · exact certificate1_20_1
-  · exact certificate1_21_0
-  · exact certificate1_21_1
-  · exact certificate1_22_0
-  · exact certificate1_22_1
-  · exact certificate1_23_0
-  · exact certificate1_23_1
-  · exact certificate1_24_0
-  · exact certificate1_24_1
-  · exact certificate1_25_0
-  · exact certificate1_25_1
-  · exact certificate1_26_0
-  · exact certificate1_26_1
-  · exact certificate1_27_0
-  · exact certificate1_27_1
-  · exact certificate1_28_0
-  · exact certificate1_28_1
-  · exact certificate1_29_0
-  · exact certificate1_29_1
-  · exact certificate1_30_0
-  · exact certificate1_30_1
-  · exact certificate1_31_0
-  · exact certificate1_31_1
-  · exact certificate1_32_0
-  · exact certificate1_32_1
-  · exact certificate1_33_0
-  · exact certificate1_33_1
-  · exact certificate1_34_0
-  · exact certificate1_34_1
-  · exact certificate1_35_0
-  · exact certificate1_35_1
+  all_goals try (exfalso; revert hb; unfold supported; decide)
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates2_0
+
+set_option maxHeartbeats 200000000 in
+theorem dates2_4 : DateBlock 2 4 8 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates2_4
+
+set_option maxHeartbeats 200000000 in
+theorem dates2_8 : DateBlock 2 8 12 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates2_8
+
+set_option maxHeartbeats 200000000 in
+theorem dates2_12 : DateBlock 2 12 16 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates2_12
+
+set_option maxHeartbeats 200000000 in
+theorem dates2_16 : DateBlock 2 16 20 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates2_16
+
+set_option maxHeartbeats 200000000 in
+theorem dates2_20 : DateBlock 2 20 24 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates2_20
+
+set_option maxHeartbeats 200000000 in
+theorem dates2_24 : DateBlock 2 24 28 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates2_24
+
+set_option maxHeartbeats 200000000 in
+theorem dates2_28 : DateBlock 2 28 32 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates2_28
+
+set_option maxHeartbeats 200000000 in
+theorem dates2_32 : DateBlock 2 32 36 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates2_32
 
 theorem bucket2 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 2 j b := by
+    Certified 2 j b :=
+  (joinDates dates2_0 (joinDates dates2_4 (joinDates dates2_8 (joinDates dates2_12 (joinDates dates2_16 (joinDates dates2_20 (joinDates dates2_24 (joinDates dates2_28 dates2_32)))))))) j (Nat.zero_le _) hj b hb
+
+#print axioms bucket2
+
+set_option maxHeartbeats 200000000 in
+theorem dates3_0 : DateBlock 3 0 4 := by
+  intro j hj hk b hb
   interval_cases j <;> cases b
-  · exact certificate2_0_0
-  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
-  · exact certificate2_1_0
-  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
-  · exact certificate2_2_0
-  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
-  · exact certificate2_3_0
-  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
-  · exact certificate2_4_0
-  · exact certificate2_4_1
-  · exact certificate2_5_0
-  · exact certificate2_5_1
-  · exact certificate2_6_0
-  · exact certificate2_6_1
-  · exact certificate2_7_0
-  · exact certificate2_7_1
-  · exact certificate2_8_0
-  · exact certificate2_8_1
-  · exact certificate2_9_0
-  · exact certificate2_9_1
-  · exact certificate2_10_0
-  · exact certificate2_10_1
-  · exact certificate2_11_0
-  · exact certificate2_11_1
-  · exact certificate2_12_0
-  · exact certificate2_12_1
-  · exact certificate2_13_0
-  · exact certificate2_13_1
-  · exact certificate2_14_0
-  · exact certificate2_14_1
-  · exact certificate2_15_0
-  · exact certificate2_15_1
-  · exact certificate2_16_0
-  · exact certificate2_16_1
-  · exact certificate2_17_0
-  · exact certificate2_17_1
-  · exact certificate2_18_0
-  · exact certificate2_18_1
-  · exact certificate2_19_0
-  · exact certificate2_19_1
-  · exact certificate2_20_0
-  · exact certificate2_20_1
-  · exact certificate2_21_0
-  · exact certificate2_21_1
-  · exact certificate2_22_0
-  · exact certificate2_22_1
-  · exact certificate2_23_0
-  · exact certificate2_23_1
-  · exact certificate2_24_0
-  · exact certificate2_24_1
-  · exact certificate2_25_0
-  · exact certificate2_25_1
-  · exact certificate2_26_0
-  · exact certificate2_26_1
-  · exact certificate2_27_0
-  · exact certificate2_27_1
-  · exact certificate2_28_0
-  · exact certificate2_28_1
-  · exact certificate2_29_0
-  · exact certificate2_29_1
-  · exact certificate2_30_0
-  · exact certificate2_30_1
-  · exact certificate2_31_0
-  · exact certificate2_31_1
-  · exact certificate2_32_0
-  · exact certificate2_32_1
-  · exact certificate2_33_0
-  · exact certificate2_33_1
-  · exact certificate2_34_0
-  · exact certificate2_34_1
-  · exact certificate2_35_0
-  · exact certificate2_35_1
+  all_goals try (exfalso; revert hb; unfold supported; decide)
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates3_0
+
+set_option maxHeartbeats 200000000 in
+theorem dates3_4 : DateBlock 3 4 8 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates3_4
+
+set_option maxHeartbeats 200000000 in
+theorem dates3_8 : DateBlock 3 8 12 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates3_8
+
+set_option maxHeartbeats 200000000 in
+theorem dates3_12 : DateBlock 3 12 16 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates3_12
+
+set_option maxHeartbeats 200000000 in
+theorem dates3_16 : DateBlock 3 16 20 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates3_16
+
+set_option maxHeartbeats 200000000 in
+theorem dates3_20 : DateBlock 3 20 24 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates3_20
+
+set_option maxHeartbeats 200000000 in
+theorem dates3_24 : DateBlock 3 24 28 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates3_24
+
+set_option maxHeartbeats 200000000 in
+theorem dates3_28 : DateBlock 3 28 32 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates3_28
+
+set_option maxHeartbeats 200000000 in
+theorem dates3_32 : DateBlock 3 32 36 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates3_32
 
 theorem bucket3 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 3 j b := by
+    Certified 3 j b :=
+  (joinDates dates3_0 (joinDates dates3_4 (joinDates dates3_8 (joinDates dates3_12 (joinDates dates3_16 (joinDates dates3_20 (joinDates dates3_24 (joinDates dates3_28 dates3_32)))))))) j (Nat.zero_le _) hj b hb
+
+#print axioms bucket3
+
+set_option maxHeartbeats 200000000 in
+theorem dates4_0 : DateBlock 4 0 4 := by
+  intro j hj hk b hb
   interval_cases j <;> cases b
-  · exact certificate3_0_0
-  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
-  · exact certificate3_1_0
-  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
-  · exact certificate3_2_0
-  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
-  · exact certificate3_3_0
-  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
-  · exact certificate3_4_0
-  · exact certificate3_4_1
-  · exact certificate3_5_0
-  · exact certificate3_5_1
-  · exact certificate3_6_0
-  · exact certificate3_6_1
-  · exact certificate3_7_0
-  · exact certificate3_7_1
-  · exact certificate3_8_0
-  · exact certificate3_8_1
-  · exact certificate3_9_0
-  · exact certificate3_9_1
-  · exact certificate3_10_0
-  · exact certificate3_10_1
-  · exact certificate3_11_0
-  · exact certificate3_11_1
-  · exact certificate3_12_0
-  · exact certificate3_12_1
-  · exact certificate3_13_0
-  · exact certificate3_13_1
-  · exact certificate3_14_0
-  · exact certificate3_14_1
-  · exact certificate3_15_0
-  · exact certificate3_15_1
-  · exact certificate3_16_0
-  · exact certificate3_16_1
-  · exact certificate3_17_0
-  · exact certificate3_17_1
-  · exact certificate3_18_0
-  · exact certificate3_18_1
-  · exact certificate3_19_0
-  · exact certificate3_19_1
-  · exact certificate3_20_0
-  · exact certificate3_20_1
-  · exact certificate3_21_0
-  · exact certificate3_21_1
-  · exact certificate3_22_0
-  · exact certificate3_22_1
-  · exact certificate3_23_0
-  · exact certificate3_23_1
-  · exact certificate3_24_0
-  · exact certificate3_24_1
-  · exact certificate3_25_0
-  · exact certificate3_25_1
-  · exact certificate3_26_0
-  · exact certificate3_26_1
-  · exact certificate3_27_0
-  · exact certificate3_27_1
-  · exact certificate3_28_0
-  · exact certificate3_28_1
-  · exact certificate3_29_0
-  · exact certificate3_29_1
-  · exact certificate3_30_0
-  · exact certificate3_30_1
-  · exact certificate3_31_0
-  · exact certificate3_31_1
-  · exact certificate3_32_0
-  · exact certificate3_32_1
-  · exact certificate3_33_0
-  · exact certificate3_33_1
-  · exact certificate3_34_0
-  · exact certificate3_34_1
-  · exact certificate3_35_0
-  · exact certificate3_35_1
+  all_goals try (exfalso; revert hb; unfold supported; decide)
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates4_0
+
+set_option maxHeartbeats 200000000 in
+theorem dates4_4 : DateBlock 4 4 8 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates4_4
+
+set_option maxHeartbeats 200000000 in
+theorem dates4_8 : DateBlock 4 8 12 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates4_8
+
+set_option maxHeartbeats 200000000 in
+theorem dates4_12 : DateBlock 4 12 16 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates4_12
+
+set_option maxHeartbeats 200000000 in
+theorem dates4_16 : DateBlock 4 16 20 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates4_16
+
+set_option maxHeartbeats 200000000 in
+theorem dates4_20 : DateBlock 4 20 24 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates4_20
+
+set_option maxHeartbeats 200000000 in
+theorem dates4_24 : DateBlock 4 24 28 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates4_24
+
+set_option maxHeartbeats 200000000 in
+theorem dates4_28 : DateBlock 4 28 32 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates4_28
+
+set_option maxHeartbeats 200000000 in
+theorem dates4_32 : DateBlock 4 32 36 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates4_32
 
 theorem bucket4 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 4 j b := by
+    Certified 4 j b :=
+  (joinDates dates4_0 (joinDates dates4_4 (joinDates dates4_8 (joinDates dates4_12 (joinDates dates4_16 (joinDates dates4_20 (joinDates dates4_24 (joinDates dates4_28 dates4_32)))))))) j (Nat.zero_le _) hj b hb
+
+#print axioms bucket4
+
+set_option maxHeartbeats 200000000 in
+theorem dates5_0 : DateBlock 5 0 4 := by
+  intro j hj hk b hb
   interval_cases j <;> cases b
-  · exact certificate4_0_0
-  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
-  · exact certificate4_1_0
-  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
-  · exact certificate4_2_0
-  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
-  · exact certificate4_3_0
-  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
-  · exact certificate4_4_0
-  · exact certificate4_4_1
-  · exact certificate4_5_0
-  · exact certificate4_5_1
-  · exact certificate4_6_0
-  · exact certificate4_6_1
-  · exact certificate4_7_0
-  · exact certificate4_7_1
-  · exact certificate4_8_0
-  · exact certificate4_8_1
-  · exact certificate4_9_0
-  · exact certificate4_9_1
-  · exact certificate4_10_0
-  · exact certificate4_10_1
-  · exact certificate4_11_0
-  · exact certificate4_11_1
-  · exact certificate4_12_0
-  · exact certificate4_12_1
-  · exact certificate4_13_0
-  · exact certificate4_13_1
-  · exact certificate4_14_0
-  · exact certificate4_14_1
-  · exact certificate4_15_0
-  · exact certificate4_15_1
-  · exact certificate4_16_0
-  · exact certificate4_16_1
-  · exact certificate4_17_0
-  · exact certificate4_17_1
-  · exact certificate4_18_0
-  · exact certificate4_18_1
-  · exact certificate4_19_0
-  · exact certificate4_19_1
-  · exact certificate4_20_0
-  · exact certificate4_20_1
-  · exact certificate4_21_0
-  · exact certificate4_21_1
-  · exact certificate4_22_0
-  · exact certificate4_22_1
-  · exact certificate4_23_0
-  · exact certificate4_23_1
-  · exact certificate4_24_0
-  · exact certificate4_24_1
-  · exact certificate4_25_0
-  · exact certificate4_25_1
-  · exact certificate4_26_0
-  · exact certificate4_26_1
-  · exact certificate4_27_0
-  · exact certificate4_27_1
-  · exact certificate4_28_0
-  · exact certificate4_28_1
-  · exact certificate4_29_0
-  · exact certificate4_29_1
-  · exact certificate4_30_0
-  · exact certificate4_30_1
-  · exact certificate4_31_0
-  · exact certificate4_31_1
-  · exact certificate4_32_0
-  · exact certificate4_32_1
-  · exact certificate4_33_0
-  · exact certificate4_33_1
-  · exact certificate4_34_0
-  · exact certificate4_34_1
-  · exact certificate4_35_0
-  · exact certificate4_35_1
+  all_goals try (exfalso; revert hb; unfold supported; decide)
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates5_0
+
+set_option maxHeartbeats 200000000 in
+theorem dates5_4 : DateBlock 5 4 8 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates5_4
+
+set_option maxHeartbeats 200000000 in
+theorem dates5_8 : DateBlock 5 8 12 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates5_8
+
+set_option maxHeartbeats 200000000 in
+theorem dates5_12 : DateBlock 5 12 16 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates5_12
+
+set_option maxHeartbeats 200000000 in
+theorem dates5_16 : DateBlock 5 16 20 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates5_16
+
+set_option maxHeartbeats 200000000 in
+theorem dates5_20 : DateBlock 5 20 24 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates5_20
+
+set_option maxHeartbeats 200000000 in
+theorem dates5_24 : DateBlock 5 24 28 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates5_24
+
+set_option maxHeartbeats 200000000 in
+theorem dates5_28 : DateBlock 5 28 32 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates5_28
+
+set_option maxHeartbeats 200000000 in
+theorem dates5_32 : DateBlock 5 32 36 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates5_32
 
 theorem bucket5 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 5 j b := by
+    Certified 5 j b :=
+  (joinDates dates5_0 (joinDates dates5_4 (joinDates dates5_8 (joinDates dates5_12 (joinDates dates5_16 (joinDates dates5_20 (joinDates dates5_24 (joinDates dates5_28 dates5_32)))))))) j (Nat.zero_le _) hj b hb
+
+#print axioms bucket5
+
+set_option maxHeartbeats 200000000 in
+theorem dates8_0 : DateBlock 8 0 4 := by
+  intro j hj hk b hb
   interval_cases j <;> cases b
-  · exact certificate5_0_0
-  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
-  · exact certificate5_1_0
-  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
-  · exact certificate5_2_0
-  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
-  · exact certificate5_3_0
-  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
-  · exact certificate5_4_0
-  · exact certificate5_4_1
-  · exact certificate5_5_0
-  · exact certificate5_5_1
-  · exact certificate5_6_0
-  · exact certificate5_6_1
-  · exact certificate5_7_0
-  · exact certificate5_7_1
-  · exact certificate5_8_0
-  · exact certificate5_8_1
-  · exact certificate5_9_0
-  · exact certificate5_9_1
-  · exact certificate5_10_0
-  · exact certificate5_10_1
-  · exact certificate5_11_0
-  · exact certificate5_11_1
-  · exact certificate5_12_0
-  · exact certificate5_12_1
-  · exact certificate5_13_0
-  · exact certificate5_13_1
-  · exact certificate5_14_0
-  · exact certificate5_14_1
-  · exact certificate5_15_0
-  · exact certificate5_15_1
-  · exact certificate5_16_0
-  · exact certificate5_16_1
-  · exact certificate5_17_0
-  · exact certificate5_17_1
-  · exact certificate5_18_0
-  · exact certificate5_18_1
-  · exact certificate5_19_0
-  · exact certificate5_19_1
-  · exact certificate5_20_0
-  · exact certificate5_20_1
-  · exact certificate5_21_0
-  · exact certificate5_21_1
-  · exact certificate5_22_0
-  · exact certificate5_22_1
-  · exact certificate5_23_0
-  · exact certificate5_23_1
-  · exact certificate5_24_0
-  · exact certificate5_24_1
-  · exact certificate5_25_0
-  · exact certificate5_25_1
-  · exact certificate5_26_0
-  · exact certificate5_26_1
-  · exact certificate5_27_0
-  · exact certificate5_27_1
-  · exact certificate5_28_0
-  · exact certificate5_28_1
-  · exact certificate5_29_0
-  · exact certificate5_29_1
-  · exact certificate5_30_0
-  · exact certificate5_30_1
-  · exact certificate5_31_0
-  · exact certificate5_31_1
-  · exact certificate5_32_0
-  · exact certificate5_32_1
-  · exact certificate5_33_0
-  · exact certificate5_33_1
-  · exact certificate5_34_0
-  · exact certificate5_34_1
-  · exact certificate5_35_0
-  · exact certificate5_35_1
+  all_goals try (exfalso; revert hb; unfold supported; decide)
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates8_0
+
+set_option maxHeartbeats 200000000 in
+theorem dates8_4 : DateBlock 8 4 8 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates8_4
+
+set_option maxHeartbeats 200000000 in
+theorem dates8_8 : DateBlock 8 8 12 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates8_8
+
+set_option maxHeartbeats 200000000 in
+theorem dates8_12 : DateBlock 8 12 16 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates8_12
+
+set_option maxHeartbeats 200000000 in
+theorem dates8_16 : DateBlock 8 16 20 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates8_16
+
+set_option maxHeartbeats 200000000 in
+theorem dates8_20 : DateBlock 8 20 24 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates8_20
+
+set_option maxHeartbeats 200000000 in
+theorem dates8_24 : DateBlock 8 24 28 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates8_24
+
+set_option maxHeartbeats 200000000 in
+theorem dates8_28 : DateBlock 8 28 32 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates8_28
+
+set_option maxHeartbeats 200000000 in
+theorem dates8_32 : DateBlock 8 32 36 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates8_32
 
 theorem bucket8 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 8 j b := by
+    Certified 8 j b :=
+  (joinDates dates8_0 (joinDates dates8_4 (joinDates dates8_8 (joinDates dates8_12 (joinDates dates8_16 (joinDates dates8_20 (joinDates dates8_24 (joinDates dates8_28 dates8_32)))))))) j (Nat.zero_le _) hj b hb
+
+#print axioms bucket8
+
+set_option maxHeartbeats 200000000 in
+theorem dates13_0 : DateBlock 13 0 4 := by
+  intro j hj hk b hb
   interval_cases j <;> cases b
-  · exact certificate8_0_0
-  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
-  · exact certificate8_1_0
-  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
-  · exact certificate8_2_0
-  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
-  · exact certificate8_3_0
-  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
-  · exact certificate8_4_0
-  · exact certificate8_4_1
-  · exact certificate8_5_0
-  · exact certificate8_5_1
-  · exact certificate8_6_0
-  · exact certificate8_6_1
-  · exact certificate8_7_0
-  · exact certificate8_7_1
-  · exact certificate8_8_0
-  · exact certificate8_8_1
-  · exact certificate8_9_0
-  · exact certificate8_9_1
-  · exact certificate8_10_0
-  · exact certificate8_10_1
-  · exact certificate8_11_0
-  · exact certificate8_11_1
-  · exact certificate8_12_0
-  · exact certificate8_12_1
-  · exact certificate8_13_0
-  · exact certificate8_13_1
-  · exact certificate8_14_0
-  · exact certificate8_14_1
-  · exact certificate8_15_0
-  · exact certificate8_15_1
-  · exact certificate8_16_0
-  · exact certificate8_16_1
-  · exact certificate8_17_0
-  · exact certificate8_17_1
-  · exact certificate8_18_0
-  · exact certificate8_18_1
-  · exact certificate8_19_0
-  · exact certificate8_19_1
-  · exact certificate8_20_0
-  · exact certificate8_20_1
-  · exact certificate8_21_0
-  · exact certificate8_21_1
-  · exact certificate8_22_0
-  · exact certificate8_22_1
-  · exact certificate8_23_0
-  · exact certificate8_23_1
-  · exact certificate8_24_0
-  · exact certificate8_24_1
-  · exact certificate8_25_0
-  · exact certificate8_25_1
-  · exact certificate8_26_0
-  · exact certificate8_26_1
-  · exact certificate8_27_0
-  · exact certificate8_27_1
-  · exact certificate8_28_0
-  · exact certificate8_28_1
-  · exact certificate8_29_0
-  · exact certificate8_29_1
-  · exact certificate8_30_0
-  · exact certificate8_30_1
-  · exact certificate8_31_0
-  · exact certificate8_31_1
-  · exact certificate8_32_0
-  · exact certificate8_32_1
-  · exact certificate8_33_0
-  · exact certificate8_33_1
-  · exact certificate8_34_0
-  · exact certificate8_34_1
-  · exact certificate8_35_0
-  · exact certificate8_35_1
+  all_goals try (exfalso; revert hb; unfold supported; decide)
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates13_0
+
+set_option maxHeartbeats 200000000 in
+theorem dates13_4 : DateBlock 13 4 8 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates13_4
+
+set_option maxHeartbeats 200000000 in
+theorem dates13_8 : DateBlock 13 8 12 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates13_8
+
+set_option maxHeartbeats 200000000 in
+theorem dates13_12 : DateBlock 13 12 16 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates13_12
+
+set_option maxHeartbeats 200000000 in
+theorem dates13_16 : DateBlock 13 16 20 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates13_16
+
+set_option maxHeartbeats 200000000 in
+theorem dates13_20 : DateBlock 13 20 24 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates13_20
+
+set_option maxHeartbeats 200000000 in
+theorem dates13_24 : DateBlock 13 24 28 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates13_24
+
+set_option maxHeartbeats 200000000 in
+theorem dates13_28 : DateBlock 13 28 32 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates13_28
+
+set_option maxHeartbeats 200000000 in
+theorem dates13_32 : DateBlock 13 32 36 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates13_32
 
 theorem bucket13 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 13 j b := by
+    Certified 13 j b :=
+  (joinDates dates13_0 (joinDates dates13_4 (joinDates dates13_8 (joinDates dates13_12 (joinDates dates13_16 (joinDates dates13_20 (joinDates dates13_24 (joinDates dates13_28 dates13_32)))))))) j (Nat.zero_le _) hj b hb
+
+#print axioms bucket13
+
+set_option maxHeartbeats 200000000 in
+theorem dates20_0 : DateBlock 20 0 4 := by
+  intro j hj hk b hb
   interval_cases j <;> cases b
-  · exact certificate13_0_0
-  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
-  · exact certificate13_1_0
-  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
-  · exact certificate13_2_0
-  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
-  · exact certificate13_3_0
-  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
-  · exact certificate13_4_0
-  · exact certificate13_4_1
-  · exact certificate13_5_0
-  · exact certificate13_5_1
-  · exact certificate13_6_0
-  · exact certificate13_6_1
-  · exact certificate13_7_0
-  · exact certificate13_7_1
-  · exact certificate13_8_0
-  · exact certificate13_8_1
-  · exact certificate13_9_0
-  · exact certificate13_9_1
-  · exact certificate13_10_0
-  · exact certificate13_10_1
-  · exact certificate13_11_0
-  · exact certificate13_11_1
-  · exact certificate13_12_0
-  · exact certificate13_12_1
-  · exact certificate13_13_0
-  · exact certificate13_13_1
-  · exact certificate13_14_0
-  · exact certificate13_14_1
-  · exact certificate13_15_0
-  · exact certificate13_15_1
-  · exact certificate13_16_0
-  · exact certificate13_16_1
-  · exact certificate13_17_0
-  · exact certificate13_17_1
-  · exact certificate13_18_0
-  · exact certificate13_18_1
-  · exact certificate13_19_0
-  · exact certificate13_19_1
-  · exact certificate13_20_0
-  · exact certificate13_20_1
-  · exact certificate13_21_0
-  · exact certificate13_21_1
-  · exact certificate13_22_0
-  · exact certificate13_22_1
-  · exact certificate13_23_0
-  · exact certificate13_23_1
-  · exact certificate13_24_0
-  · exact certificate13_24_1
-  · exact certificate13_25_0
-  · exact certificate13_25_1
-  · exact certificate13_26_0
-  · exact certificate13_26_1
-  · exact certificate13_27_0
-  · exact certificate13_27_1
-  · exact certificate13_28_0
-  · exact certificate13_28_1
-  · exact certificate13_29_0
-  · exact certificate13_29_1
-  · exact certificate13_30_0
-  · exact certificate13_30_1
-  · exact certificate13_31_0
-  · exact certificate13_31_1
-  · exact certificate13_32_0
-  · exact certificate13_32_1
-  · exact certificate13_33_0
-  · exact certificate13_33_1
-  · exact certificate13_34_0
-  · exact certificate13_34_1
-  · exact certificate13_35_0
-  · exact certificate13_35_1
+  all_goals try (exfalso; revert hb; unfold supported; decide)
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates20_0
+
+set_option maxHeartbeats 200000000 in
+theorem dates20_4 : DateBlock 20 4 8 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates20_4
+
+set_option maxHeartbeats 200000000 in
+theorem dates20_8 : DateBlock 20 8 12 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates20_8
+
+set_option maxHeartbeats 200000000 in
+theorem dates20_12 : DateBlock 20 12 16 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates20_12
+
+set_option maxHeartbeats 200000000 in
+theorem dates20_16 : DateBlock 20 16 20 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates20_16
+
+set_option maxHeartbeats 200000000 in
+theorem dates20_20 : DateBlock 20 20 24 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates20_20
+
+set_option maxHeartbeats 200000000 in
+theorem dates20_24 : DateBlock 20 24 28 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates20_24
+
+set_option maxHeartbeats 200000000 in
+theorem dates20_28 : DateBlock 20 28 32 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates20_28
+
+set_option maxHeartbeats 200000000 in
+theorem dates20_32 : DateBlock 20 32 36 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates20_32
 
 theorem bucket20 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 20 j b := by
+    Certified 20 j b :=
+  (joinDates dates20_0 (joinDates dates20_4 (joinDates dates20_8 (joinDates dates20_12 (joinDates dates20_16 (joinDates dates20_20 (joinDates dates20_24 (joinDates dates20_28 dates20_32)))))))) j (Nat.zero_le _) hj b hb
+
+#print axioms bucket20
+
+set_option maxHeartbeats 200000000 in
+theorem dates33_0 : DateBlock 33 0 4 := by
+  intro j hj hk b hb
   interval_cases j <;> cases b
-  · exact certificate20_0_0
-  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
-  · exact certificate20_1_0
-  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
-  · exact certificate20_2_0
-  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
-  · exact certificate20_3_0
-  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
-  · exact certificate20_4_0
-  · exact certificate20_4_1
-  · exact certificate20_5_0
-  · exact certificate20_5_1
-  · exact certificate20_6_0
-  · exact certificate20_6_1
-  · exact certificate20_7_0
-  · exact certificate20_7_1
-  · exact certificate20_8_0
-  · exact certificate20_8_1
-  · exact certificate20_9_0
-  · exact certificate20_9_1
-  · exact certificate20_10_0
-  · exact certificate20_10_1
-  · exact certificate20_11_0
-  · exact certificate20_11_1
-  · exact certificate20_12_0
-  · exact certificate20_12_1
-  · exact certificate20_13_0
-  · exact certificate20_13_1
-  · exact certificate20_14_0
-  · exact certificate20_14_1
-  · exact certificate20_15_0
-  · exact certificate20_15_1
-  · exact certificate20_16_0
-  · exact certificate20_16_1
-  · exact certificate20_17_0
-  · exact certificate20_17_1
-  · exact certificate20_18_0
-  · exact certificate20_18_1
-  · exact certificate20_19_0
-  · exact certificate20_19_1
-  · exact certificate20_20_0
-  · exact certificate20_20_1
-  · exact certificate20_21_0
-  · exact certificate20_21_1
-  · exact certificate20_22_0
-  · exact certificate20_22_1
-  · exact certificate20_23_0
-  · exact certificate20_23_1
-  · exact certificate20_24_0
-  · exact certificate20_24_1
-  · exact certificate20_25_0
-  · exact certificate20_25_1
-  · exact certificate20_26_0
-  · exact certificate20_26_1
-  · exact certificate20_27_0
-  · exact certificate20_27_1
-  · exact certificate20_28_0
-  · exact certificate20_28_1
-  · exact certificate20_29_0
-  · exact certificate20_29_1
-  · exact certificate20_30_0
-  · exact certificate20_30_1
-  · exact certificate20_31_0
-  · exact certificate20_31_1
-  · exact certificate20_32_0
-  · exact certificate20_32_1
-  · exact certificate20_33_0
-  · exact certificate20_33_1
-  · exact certificate20_34_0
-  · exact certificate20_34_1
-  · exact certificate20_35_0
-  · exact certificate20_35_1
+  all_goals try (exfalso; revert hb; unfold supported; decide)
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates33_0
+
+set_option maxHeartbeats 200000000 in
+theorem dates33_4 : DateBlock 33 4 8 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates33_4
+
+set_option maxHeartbeats 200000000 in
+theorem dates33_8 : DateBlock 33 8 12 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates33_8
+
+set_option maxHeartbeats 200000000 in
+theorem dates33_12 : DateBlock 33 12 16 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates33_12
+
+set_option maxHeartbeats 200000000 in
+theorem dates33_16 : DateBlock 33 16 20 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates33_16
+
+set_option maxHeartbeats 200000000 in
+theorem dates33_20 : DateBlock 33 20 24 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates33_20
+
+set_option maxHeartbeats 200000000 in
+theorem dates33_24 : DateBlock 33 24 28 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates33_24
+
+set_option maxHeartbeats 200000000 in
+theorem dates33_28 : DateBlock 33 28 32 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates33_28
+
+set_option maxHeartbeats 200000000 in
+theorem dates33_32 : DateBlock 33 32 36 := by
+  intro j hj hk b hb
+  interval_cases j <;> cases b
+  all_goals apply ofDelta
+  all_goals unfold Delta Raw.Valid
+  all_goals decide +kernel
+
+#print axioms dates33_32
 
 theorem bucket33 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
-    Certified 33 j b := by
-  interval_cases j <;> cases b
-  · exact certificate33_0_0
-  · exact False.elim ((show ¬ supported 1 0 true by unfold supported; decide) hb)
-  · exact certificate33_1_0
-  · exact False.elim ((show ¬ supported 1 1 true by unfold supported; decide) hb)
-  · exact certificate33_2_0
-  · exact False.elim ((show ¬ supported 1 2 true by unfold supported; decide) hb)
-  · exact certificate33_3_0
-  · exact False.elim ((show ¬ supported 1 3 true by unfold supported; decide) hb)
-  · exact certificate33_4_0
-  · exact certificate33_4_1
-  · exact certificate33_5_0
-  · exact certificate33_5_1
-  · exact certificate33_6_0
-  · exact certificate33_6_1
-  · exact certificate33_7_0
-  · exact certificate33_7_1
-  · exact certificate33_8_0
-  · exact certificate33_8_1
-  · exact certificate33_9_0
-  · exact certificate33_9_1
-  · exact certificate33_10_0
-  · exact certificate33_10_1
-  · exact certificate33_11_0
-  · exact certificate33_11_1
-  · exact certificate33_12_0
-  · exact certificate33_12_1
-  · exact certificate33_13_0
-  · exact certificate33_13_1
-  · exact certificate33_14_0
-  · exact certificate33_14_1
-  · exact certificate33_15_0
-  · exact certificate33_15_1
-  · exact certificate33_16_0
-  · exact certificate33_16_1
-  · exact certificate33_17_0
-  · exact certificate33_17_1
-  · exact certificate33_18_0
-  · exact certificate33_18_1
-  · exact certificate33_19_0
-  · exact certificate33_19_1
-  · exact certificate33_20_0
-  · exact certificate33_20_1
-  · exact certificate33_21_0
-  · exact certificate33_21_1
-  · exact certificate33_22_0
-  · exact certificate33_22_1
-  · exact certificate33_23_0
-  · exact certificate33_23_1
-  · exact certificate33_24_0
-  · exact certificate33_24_1
-  · exact certificate33_25_0
-  · exact certificate33_25_1
-  · exact certificate33_26_0
-  · exact certificate33_26_1
-  · exact certificate33_27_0
-  · exact certificate33_27_1
-  · exact certificate33_28_0
-  · exact certificate33_28_1
-  · exact certificate33_29_0
-  · exact certificate33_29_1
-  · exact certificate33_30_0
-  · exact certificate33_30_1
-  · exact certificate33_31_0
-  · exact certificate33_31_1
-  · exact certificate33_32_0
-  · exact certificate33_32_1
-  · exact certificate33_33_0
-  · exact certificate33_33_1
-  · exact certificate33_34_0
-  · exact certificate33_34_1
-  · exact certificate33_35_0
-  · exact certificate33_35_1
+    Certified 33 j b :=
+  (joinDates dates33_0 (joinDates dates33_4 (joinDates dates33_8 (joinDates dates33_12 (joinDates dates33_16 (joinDates dates33_20 (joinDates dates33_24 (joinDates dates33_28 dates33_32)))))))) j (Nat.zero_le _) hj b hb
+
+#print axioms bucket33
 
 theorem all (e : ℕ) (he : e ∈ MiddleBand.endpoints false (fourth 1 29))
     (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
