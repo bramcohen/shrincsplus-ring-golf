@@ -216,3 +216,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.190 | Mixed exit 7e88b4f08 pending queue including 6387 B shared exit | 2 | astra-w21 | medium | aa31d37aa ReaderOwnerExit2752.md | 0 | +6516 | 0 |
 | W21.191 | Reached owner carry 5bb4e85a6 pending queue | 2 | astra-w21 | medium | 1bdfb8e03 ReaderOwnerCarry2752.md | 0 | +1781 | 0 |
 | W21.192 | Actual mixed endpoint f60404252 pending queue including 8057 B shared | 2 | astra-w21 | medium | 8f7f9ef1b ReaderOwnerEndpoint2752.md | 0 | +9777 | 0 |
+| W21.193 | Aligned receipt fields b43b3f1af pending queue | 2 | astra-w21 | medium | 42d03e188 ReaderOwnerAligned2752.md | 0 | +2808 | 0 |
