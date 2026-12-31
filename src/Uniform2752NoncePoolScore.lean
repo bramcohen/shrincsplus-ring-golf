@@ -3,6 +3,7 @@ import Uniform2752NoncePoolScope
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open ShrincsGolf OracleComp
 open CappedWriter (size)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
