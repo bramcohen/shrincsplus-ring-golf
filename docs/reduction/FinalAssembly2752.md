@@ -1,7 +1,7 @@
 # Final assembly of images2752.Security (2,752)
 
-Base: `bramcohen/int3-signerlog` at `d475851dc8`, which is int3m `d567274d44` plus the
-`SignerLog.image` switch. Census rows are from `docs/reduction/StepCensus2752.md` on main. Stages
+Base: `bramcohen/int3-port3` at `88c684c62e`, which is int3m `d567274d44` plus the
+`SignerLog.image` switch (`d475851dc8`) plus the batch2 chain, rim and fusion port. Census rows are from `docs/reduction/StepCensus2752.md` on main. Stages
 follow the census: 4 means the paper is audited, 5 means the Lean is written, and 6 means the Lean
 is validated.
 
@@ -11,8 +11,10 @@ is validated.
 `hM1`, `hH1` and `hkg` (census 1). The rank-step instance is discharged by
 `rankStepHoldsNarrow_fact` in `Uniform2752FinalPProductRankSlicesAll` (1.6.1). The module
 [Uniform2752FinalAssembly2752](../../src/Uniform2752FinalAssembly2752.lean) composes every
-proved producer below. It states each leftover gap as one field of a `Prop` structure, so that the
-number of named inputs can be read off the statement.
+proved producer below. It groups the leftover inputs into three structures, `ReaderInputs`,
+`LowInputs` and `HeavyInputs`, and the closing theorem `images2752_security_of_inputs` derives
+`images2752.Security` from those three. When an input is proved, its field is filled by that
+lemma and drops out of the structure.
 
 ## Proved producers (no inputs left)
 
@@ -28,7 +30,7 @@ number of named inputs can be read off the statement.
 
 ## Remaining gaps
 
-hM1 side, in the structure `LowGaps` (3 fields):
+hM1 side, in the structure `LowInputs` (3 inputs):
 
 | Field | Statement | Census | Stage | Branch with work |
 |---|---|---|---|---|
@@ -36,7 +38,7 @@ hM1 side, in the structure `LowGaps` (3 fields):
 | `terminal` | `dutyPrice (Radius.naturalDeck gridUnit) ≤ 117578906/10^6` | 6.1.2–6.1.4 | 4–5 | astra-w23-source 275c88ebb6 |
 | `joint` | `2^20 · totalCost exactRows ≤ 2530580843`; producer `Bands.joint_of_kernel` needs a kernel and schedule with `pos`, `dom`, `Sound` and `Certified` | 6.2.1–6.2.4 (6.2.2 high risk) | 4 | astra-w22-interior f403bea406 (support) |
 
-hH1 side, in the structure `HeavyGaps` (4 fields, the premises of `heavy_of_retained`):
+hH1 side, in the structure `HeavyInputs` (4 inputs, the premises of `heavy_of_retained`):
 
 | Field | Statement | Census | Stage | Branch with work |
 |---|---|---|---|---|
@@ -45,7 +47,7 @@ hH1 side, in the structure `HeavyGaps` (4 fields, the premises of `heavy_of_reta
 | `middleRetained` | 51 live rows, j ∈ [26, 36) | 3.3 (3.3.2 high risk) | 5 | astra-w20-heavy aa5d12e5ad |
 | `finalDate` | 408 date cells with j ∈ [36, 44) | 3.4 | 5 | astra-w20-heavy aa5d12e5ad |
 
-R side, in the structure `ReaderGaps a Q` for each admissible `a` and `Q` (13 fields: the
+R side, in the structure `ReaderInputs a Q` for each admissible `a` and `Q` (14 inputs: the 13
 premises of `physicalReader` plus the record factors):
 
 | Field | Census | Stage | Branch with work |
@@ -60,18 +62,11 @@ premises of `physicalReader` plus the record factors):
 | `transfer : logWin a Q ≤ FAILURE + …` | 1.1.1.14 (high risk) | 4 | none |
 | `factors : RowFactors` | 1.1.1.10 | 4 | none (`fixedFactors` for constant rows) |
 
-Total: 20 named inputs (3 + 4 + 13). Eleven census rows are high risk.
+Total: 21 named inputs (14 + 3 + 4). Eleven census rows are high risk.
 
 ## Source closure
 
-`SecurityClose2752` reaches 121 modules that are only in the private tree (17.7 MB). With their
-private dependencies the count is 613 modules (340 MB). The lead's port plan batch2 already handles
-all 121:
-
-- 15 are recovered or added (0.59 MB).
-- 61 drop out through redirects to `Shrink*` replacements.
-- 45 drop out through the redirect of `Uniform2754ChainRimAccepted` to `ShrinkTrimComplete2752`.
-
-On int3m the alias, outside, q6 and review parts of batch2 are applied. The chain, rim and fusion
-parts are not: they add 758 modules of about 7.95 MB and need 641 redirect edits. Until that port
-lands, a build of this module reports private-only imports above 0.
+Before the port, `SecurityClose2752` reached 121 modules that exist only in the private tree. The
+branch `int3-port3` applies the chain, rim and fusion tables of batch2 (758 modules added or
+recovered, about 7.95 MB, and 42 import redirects). On that branch the closure of
+`SecurityClose2752` is 8,734 modules with no private-only imports.

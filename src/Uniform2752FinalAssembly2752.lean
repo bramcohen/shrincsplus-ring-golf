@@ -11,11 +11,15 @@ import Uniform2752KeygenPrefix
 # Final assembly of `images2752.Security`
 
 See docs/reduction/FinalAssembly2752.md. Every proved producer is composed here, and each remaining
-gap is one field of a `Prop` structure:
+input is one field of one of three structures:
 
-* `LowGaps` (3 fields, census 6.1 and 6.2): `retain.rows`, `retain.terminal`, `joint`.
-* `HeavyGaps` (4 fields, census 3.1 to 3.4): the premises of `LargePort.heavy_of_retained`.
-* `ReaderGaps a Q` (13 fields, census 1.1.1): the premises of `physicalReader`, plus `factors`.
+* `ReaderInputs a Q` (14 inputs, census 1.1.1): the 13 premises of `physicalReader` (`domain`,
+  `ft`, `fs`, `fb`, `fo`, `rows`, `T`, `rep`, `hu`, `full`, `panels`, `bounds`, `transfer`) and the
+  record `factors`. The other fields (`D`, `Ut`, …, `η`, `K`, `κ`) are the data they range over.
+* `LowInputs` (3 inputs, census 6.1 and 6.2): `rows`, `terminal`, `joint`.
+* `HeavyInputs` (4 inputs, census 3.1 to 3.4): the premises of `LargePort.heavy_of_retained`.
+
+As an input is proved, its field is filled by that lemma and leaves the structure.
 
 `hkg` is `KeygenFloor.hkg`, `late` is `lateSum2752`, and the image identity is `SignerLog.sub_eq`.
 -/
@@ -28,7 +32,7 @@ open scoped Classical
 noncomputable section
 
 /-- The four retained probability estimates of `heavy_of_retained` (census 3.1 to 3.4). -/
-structure HeavyGaps : Prop where
+structure HeavyInputs : Prop where
   sweepRetained : ∀ k i, i ∈ range 98 → live k i → 46 ≤ i+1 →
     W k (i+1) * (sweepCharge k (i+1) + prob (i+1) (fun a r =>
       Event.regular k a r ∧ sweepAllowed (MiddleBand.physical k (i+1)) a r)) ≤ sweepTicks k (i+1)
@@ -42,13 +46,13 @@ structure HeavyGaps : Prop where
   finalDate : ∀ k i, i ∈ range 98 → live k i → i+1 < 46 →
     ∀ j ∈ Ico 36 44, W k (i+1) * prob (i+1) (deepAt j k (i+1)) ≤ dateCap k (i+1) j
 
-theorem HeavyGaps.hH1 (g : HeavyGaps) : 10^6 * largeBill coreHeavy ≤ 71358/100 :=
+theorem HeavyInputs.hH1 (g : HeavyInputs) : 10^6 * largeBill coreHeavy ≤ 71358/100 :=
   heavy_of_retained g.sweepRetained g.firstRetained g.middleRetained g.finalDate
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort
 
-/-! ## retain -/
+/-! ## hM1 inputs -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752
 open Finset Contacts Cover Batch Paths
 open PhysicalSum.ChainRim.PackedRow.MenuDP
@@ -56,12 +60,16 @@ open PhysicalSum.ChainRim.Duty.LatePair.Joint (gridUnit)
 open scoped Classical
 noncomputable section
 
-/-- The two premises of `retainOfCommon` (census 6.1). -/
-structure RetainGaps : Prop where
+/-- The low-bill inputs: the two premises of `retainOfCommon` (census 6.1.1, 6.1.2 to 6.1.4)
+and the joint tick bound (census 6.2). -/
+structure LowInputs : Prop where
   rows : CommonPairRows
   terminal : dutyPrice (Radius.naturalDeck gridUnit) ≤ 117578906 / 10^6
+  joint : 2^20 * _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.totalCost
+    _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.exactRows
+      ≤ 2530580843
 
-theorem RetainGaps.retain (g : RetainGaps) :
+theorem LowInputs.retain (g : LowInputs) :
     (∑ i : Fin 26, retainedAt i) ≤ 1136 + 123/1000 :=
   retainOfCommon g.rows g.terminal
 
@@ -86,7 +94,7 @@ open _root_.Alias29.Contest (machinePrograms)
 
 /-- The premises of `physicalReader` for one adversary and call bound (census 1.1.1.3 to
 1.1.1.14), plus the record factors that `LogReader.ofRecord` needs (census 1.1.1.10). -/
-structure ReaderGaps (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ) : Type 1 where
+structure ReaderInputs (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ) : Type 1 where
   D : Finset ShrincsGolf.Query
   Ut : RawTable → ShrincsGolf.SecretKey → UpperRow (layoutDeep D).top (upperHiTop (layoutDeep D))
   Us : RawTable → ShrincsGolf.SecretKey → UpperRow (layoutDeep D).suffix (upperHiSuffix (layoutDeep D))
@@ -129,18 +137,18 @@ structure ReaderGaps (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ) :
   κ : ShrincsGolf.SecretKey → K
   factors : RowFactors (D := D) κ Ut Us Ub Uo
 
-attribute [instance] ReaderGaps.fZ ReaderGaps.fΩ ReaderGaps.nΩ
+attribute [instance] ReaderInputs.fZ ReaderInputs.fΩ ReaderInputs.nΩ
 
 variable {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
 
-def ReaderGaps.logReader (g : ReaderGaps a Q) (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127) :
+def ReaderInputs.logReader (g : ReaderInputs a Q) (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127) :
     LogReader a Q :=
   physicalReader (a := a) (Q := Q) (D := g.D) (Ut := g.Ut) (Us := g.Us) (Ub := g.Ub)
     (Uo := g.Uo) (low := low) (hi := hi) (domain := g.domain) (ft := g.ft) (fs := g.fs)
     (fb := g.fb) (fo := g.fo) (rows := g.rows) (T := g.T) (rep := g.rep) (hu := g.hu)
     (full := g.full) (panels := g.panels) (bounds := g.bounds) (transfer := g.transfer)
 
-def ReaderGaps.reader (g : ReaderGaps a Q) (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127) :
+def ReaderInputs.reader (g : ReaderInputs a Q) (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127) :
     Reader2752 a Q :=
   LogReader.ofRecord (g.logReader low hi) g.κ g.factors SignerLog.sub_eq.symm
 
@@ -153,26 +161,23 @@ open _root_.Short2755.Primary.RootGame.Alias29.Reentry
 open _root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P
 open Ordinary2754.Triple.Repair.Lag.Physical
 
-/-- The hM1 gaps: the retain premises and the joint tick bound (census 6.1, 6.2). -/
-structure LowGaps : Prop where
-  retain : Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752.RetainGaps
-  joint : 2^20 * totalCost exactRows ≤ 2530580843
-
-theorem LowGaps.hM1 (g : LowGaps) :
+theorem hM1_of_inputs
+    (g : Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752.LowInputs) :
     10^6 * (5713/4002 : ℚ) * tableCost repairRate ≤ 10375 :=
-  images2752_low_bill_of_bands g.retain.retain g.joint lateSum2752
+  images2752_low_bill_of_bands g.retain g.joint lateSum2752
 
-/-- `images2752.Security` from the 20 named gaps: 13 reader premises for each admissible
-adversary and call bound, 3 low-bill premises and 4 heavy estimates. -/
-theorem images2752_security_of_gaps
+/-- `images2752.Security` from the three input structures: 14 reader inputs for each admissible
+adversary and call bound, 3 low-bill inputs and 4 heavy estimates (21 in all). -/
+theorem images2752_security_of_inputs
     (R : ∀ (a : ShrincsGolf.Adversary images2752.sizes) (Q : ℕ),
-      380724 ≤ Q → Q - 2 ≤ 2^127 → Nonempty (ReaderCharge.Log.ReaderGaps a Q))
-    (low : LowGaps) (high : LargePort.HeavyGaps) :
+      380724 ≤ Q → Q - 2 ≤ 2^127 → Nonempty (ReaderCharge.Log.ReaderInputs a Q))
+    (low : Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752.LowInputs)
+    (high : LargePort.HeavyInputs) :
     images2752.Security :=
   images2752_security (fun a Q lo hi => (Classical.choice (R a Q lo hi)).reader lo hi)
-    low.hM1 high.hH1 KeygenFloor.hkg
+    (hM1_of_inputs low) high.hH1 KeygenFloor.hkg
 
-#print axioms LargePort.HeavyGaps.hH1
-#print axioms LowGaps.hM1
-#print axioms images2752_security_of_gaps
+#print axioms LargePort.HeavyInputs.hH1
+#print axioms hM1_of_inputs
+#print axioms images2752_security_of_inputs
 end Alias29.U2752
