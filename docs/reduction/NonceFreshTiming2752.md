@@ -87,3 +87,18 @@ Both 052829 primary I14 jobs passed. The direct entries replaced the umbrella Ma
 W22.I14 | stage 2 | astra-w22 | high extrapolation risk | seven matched processes | 0 μG | +195 B | −25.61 CPU s.
 
 The five direct entries saved 18.82 CPU s and the unchanged MarkedTail and ReaderExchange clients saved 3.60 and 3.19 CPU s. The measured total saving exceeded the 3.71 s preregistered value by 21.90 s. Median paired RSS fell by 2889236480 B, slightly below the predicted 2913959936 B reduction. Four of the seven elapsed times increased. Keep the measured reduction specific to these launches. I15 overlaps this experiment.
+
+## I15 import pair
+
+Both 052829 primary I15 jobs passed. ReaderPMCopies2752 and ReaderPMTuple2752 were the two additional direct entries beyond I14. All nine modules compiled fresh in both arms. All 21 axiom reports agreed by module and text. Pair script output SHA256 7dbb34765f8884a987d47e1c4506fe24d0897e827794d04dcd4c7e1629c0060e. Timing snapshot 95286c1af13ee08a322d73fd4898ddb3737e849186bf88afad213f87adec25a0. Reproduce with the I15 command in Handoff_W22_2752.md.
+
+| Arm | User | System | CPU | Sum real | Max process RSS B |
+|---|---:|---:|---:|---:|---:|
+| Control 39a4764db | 25.55 | 44.77 | 70.32 | 307.21 | 5882740736 |
+| Treatment 91b41509b | 15.00 | 21.18 | 36.18 | 77.34 | 2995273728 |
+
+W22.I15 | stage 2 | astra-w22 | high extrapolation risk | nine matched processes | 0 μG | +273 B | −34.14 CPU s.
+
+The direct entries saved 25.36 CPU s. The two unchanged clients saved 8.78 s. All nine CPU and elapsed differences were negative. The median paired RSS reduction was 2889646080 B. On the same seven modules the measured reduction was 27.31 CPU s in I15 and 25.61 s in I14. The additional two entries contributed 6.83 s. Thus subtracting the two headline savings overstates the two extra modules by 1.70 s. Do not add both pilots or apply per-process savings to untested bundles.
+
+The corresponding I21 increment SHA256 755e0ff5eb7bbf481edcc46f3fabfb39799664f339e10d96d8c33e7b759bb64d replaces earlier increments with 126 additional exact matches, 2134.25 clipped seconds and 7797 unknowns.
