@@ -2120,3 +2120,7 @@ missing = "The two frozen S graph and size ledgers are external inputs"
 [FusionMoments2752]
 note = "FusionMoments2752.md"
 missing = "The historical EndExact78Closed2752 source is an external input"
+
+[FusionIntervals2752]
+note = "FusionIntervals2752.md"
+missing = "The historical EndExact78Closed2752 source is an external input"

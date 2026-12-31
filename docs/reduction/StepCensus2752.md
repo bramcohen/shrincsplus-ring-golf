@@ -5407,7 +5407,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 560 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 561 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5974,4 +5974,5 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.114 | Static port batch audit and review drift checks | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderPortAudit2752 9fea16cef · coordinated exceptions 9a5d4d7ed · integrated 749 rows checked 31186a8bd · 12 lists checked 202490b24 |
 | W22.I23 | Alias port static integration · already charged in S | neutral | 0 | 0 | 0 | high | proposed | W22 · bramcohen/astra-w22-port-alias e5218de4e |
 | W22.I24 | Profile, width and Q6 integration with DigitCore · charged in S | neutral | 0 | 0 | 0 | high | proposed | W22 · bramcohen/astra-w22-port-int1 343da9ecb · alias and six recovered review sources bfbbe5383 |
-| W23.RR | Three replay cuts · 7768696 raw B before overlap, numerical proof obligations open | neutral | 0 | ? | ? | high | proposed | W23 · [ReplayRoutes2752](ReplayRoutes2752.md) supersedes separate PB credits · [FusionMoments2752](FusionMoments2752.md) 108 equalities and 51 signs |
+| W23.RR | Three replay cuts · 7768696 raw B before overlap, numerical proof obligations open | neutral | 0 | ? | ? | high | proposed | W23 · [ReplayRoutes2752](ReplayRoutes2752.md) supersedes separate PB credits · [FusionMoments2752](FusionMoments2752.md) 108 equalities and 51 signs · [FusionIntervals2752](FusionIntervals2752.md) precision test |
+| W22.I25 | Explicit run witnesses with kernel equalities replacing Alias29RvTactic · costs pending | neutral | 0 | ? | ? | high | proposed | W22 · NoRvTactic2752 17dce669e |
