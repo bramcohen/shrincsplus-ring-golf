@@ -2022,8 +2022,8 @@ missing = "Replay requires the source directory at 6263f64d0"
 
 [TradeRanks2752]
 note = "TradeRanks2752.md"
-line_count = 178
-sha256 = "2499f1aa79724d5b9515e93cde0e70eea6ef159641d73f70c32ee77cb1d6d779"
+line_count = 179
+sha256 = "ebf6743a0a9e038204e400b3dde4efb4ac731483ec2771db93f61f2fa3270bbd"
 
 [WalkSigner2752]
 note = "WalkSigner2752.md"
@@ -2036,3 +2036,7 @@ missing = "WholePacked, WholeFresh, WholeBundles and WholeShards schedule TSVs a
 [Untimed2752]
 note = "Untimed2752.md"
 missing = "Frozen timing table, source blobs and Git tree listing are external inputs"
+
+[OverlapWindow2752]
+note = "OverlapWindow2752.md"
+missing = "Trim schedule, timing inventory, product times and external imports are external inputs"

@@ -1,12 +1,12 @@
 # Proof steps for security at 2,752 bytes
 
-**5094 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5096 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
 **Milestone C reached. Working toward milestone D.** 283 steps at stages 0–3 still block it.
 
 **Run checks pending** 120 of 120 across 54 supplier and 66 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
-The 4,974 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
+The 4,976 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
@@ -71,13 +71,13 @@ are targets. Observations from the same run are shared across checks.
 | 2 | Estimate or numbers checked | 0 | 120 | 120 |
 | 3 | Paper written | 283 | 0 | 283 |
 | 4 | Paper audited | 2462 | 0 | 2462 |
-| 5 | Lean written | 1440 | 0 | 1440 |
+| 5 | Lean written | 1442 | 0 | 1442 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
 | Risk of restatement | Steps |
 |---|---:|
 | low | 2837 |
-| med | 1756 |
+| med | 1758 |
 | high | 501 |
 
 ## Coverage by section
@@ -93,7 +93,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 4. Measure and lookup | 587 | 0 | 129 | 0 | 189 | 343 |
 | 5. Nonce, injection and verifier release | 672 | 0 | 218 | 4 | 2 | 500 |
 | 6. Retained, interior and late bills | 719 | 0 | 73 | 272 | 43 | 350 |
-| 7. Image and signer | 526 | 0 | 382 | 7 | 53 | 400 |
+| 7. Image and signer | 528 | 0 | 384 | 7 | 53 | 401 |
 | 8. Payment and ring read | 154 | 0 | 92 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
 | 10. Source size | 230 | 0 | 7 | 0 | 1 | 201 |
@@ -4017,6 +4017,8 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 7.5.8 | Recover ordered HT3 builder queries for the retained startup prefix | 7.5 | 5 | W2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.8.1 | Factor three abstract oracle binds before expanding a leaf walk step | 7.5.8 | 5 | W2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.8.2 | Combine the refresh and continuation trace with the final short group | 7.5.8 | 5 | W2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.9 | Initialize the zero range using the signing submission input | 7.5 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 93f4e903d SignLogBootBanks2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.9.1 | Cover all three mark words using the buffer address returned by mark_nat | 7.5.9 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 93f4e903d SignLogBootBanks2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.6 | successful_sign_calls_of_boot proves at least 3217187 calls on each successful sign | 7 | 5 | W2 | med | L | bramcohen/astra-w17-owner-rows 7861ba0a8 SignCallFloor2752.lean | proof | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.6.1 | Supply boot by physicalBootGoal from bootOfBatch | 7.6 | 5 | W2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | proof | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.6.1.1 | installedBatchInsertion specializes batchOccupied to every in-range batch index | 7.6.1 | 5 | W2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | proof | — | @G7.3 | @G7.3 | @G7.3 | — |
@@ -5345,7 +5347,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 402 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 406 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5605,6 +5607,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | T6.2.3.2-1 | drop splits instead of binary profile | neutral | 0 | 0 | −13.65260 | med | proposed | W17 · step 6.2.3.2 · bramcohen/astra-w17-census 67f707f2a InteriorDropBands2752 (trade), bramcohen/astra-w17-census 23ed56d2e LowBillTrades2752 (scenario), [InteriorJointClosure2752](InteriorJointClosure2752.md) §4.4, [InteriorJointReview2752](InteriorJointReview2752.md), bramcohen/astra-w20-census ef5f15b29 AuditInteriorCertificates2752 |
 | T7.5.7-1 | internal header and both applications 622738b4a | neutral | 0 | +48 | 0 | med | proposed | W2 · step 7.5.7 · bramcohen/w2-a5-integrate 622738b4a SignLogA5InnerHeaders2752.lean |
 | T7.5.8-1 | attempted memory repair after interpreter failure bbbcaa9d3 | neutral | 0 | +971 | 0 | high | proposed | W2 · step 7.5.8 · bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean |
+| T7.5.9-1 | boot range and address rewrites 93f4e903d | neutral | 0 | +5 | 0 | med | proposed | W2 · step 7.5.9 · bramcohen/w2-a5-integrate 93f4e903d SignLogBootBanks2752.lean |
 | T7.6.1-1 | project weaker HT3 walk proofs from event witnesses, high risk 27433c21f | neutral | 0 | −27879 | 0 | med | proposed | W2 · step 7.6.1 · bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean |
 | T7.6.4-1 | extract CallTrace.of_run once with 1.4, medium risk f0f84c77e | neutral | 0 | −20414 | 0 | med | proposed | W2 · step 7.6.4 · bramcohen/astra-w17-owner-rows 7861ba0a8 SignCallFloor2752.lean |
 | T7.8.5.5-1 | exact row runs and endpoint checks, scenario at 3e8401093 | neutral | 0 | −2144396 | −39 | high | proposed | W2 · step 7.8.5.5 · bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md · bramcohen/astra-w20-census ceb1764bb AuditSignerHigh2752.md |
@@ -5753,5 +5756,8 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W17.SS | Short streams only when literal sources charged | neutral | 0 | −3132416 | 17.1224 | high | proposed | W17 · ShortStreams2752 b7f805bdb |
 | W21.64 | Product prefix sharing after W21.63 | neutral | 0 | 14000 | −150 | high | proposed | W21 · ReaderPrefix2752 57a9862d1 |
 | W22.I4 | Uniform RSS relief thresholds on Trim.670 · no measured credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceTimeRelief2752 5033f80ec |
-| WPE | Trim.670 necessary per-process relief with I3 · no measured credit | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeExternal2752 932f40e92 |
+| WPE | Trim.670 necessary per-process relief with I3 · no measured credit | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeExternal2752 932f40e92 · [OverlapWindow2752](OverlapWindow2752.md) conditional refinement |
 | W19.36 | Alias29MEval residual tables after W19.35 | neutral | 0 | 26000 | 0 | high | proposed | W19 · ReaderMarkSparse2752 4629d7368 |
+| W19.37 | Alias29MEval declarations · original checks only, reprice after W19.35–36 | neutral | 0 | −32000 | 45 | high | proposed | W19 · ReaderMarkForms2752 e943055fa |
+| W21.65 | Transpose FullLowShape4/5 · extra idle benefit only if isolated | neutral | 0 | 30000 | −400 | high | proposed | W21 · ReaderCenter2752 1a848a9ca |
+| W21.66 | Group FullLowShape0–3 by entrant | neutral | 0 | 16000 | −350 | high | proposed | W21 · ReaderEntrant2752 9e9bef727 |
