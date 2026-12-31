@@ -1,4 +1,4 @@
-import Uniform2754OrdinaryHistoryProbeCount
+import Uniform2754OrdinaryHistoryProbeAll
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
 open Finset Contacts Cover Batch Paths
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry

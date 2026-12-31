@@ -1,4 +1,5 @@
-import Uniform2754OrdinaryHistoryArrivalWhole
+import Uniform2754OrdinaryHistoryArrivalMaximum
+import Uniform2754OrdinaryHistoryBucketWhole
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival
 open Contacts Paths Finset Partial.Flex.Wide
 open scoped Classical

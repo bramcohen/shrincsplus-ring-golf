@@ -1,5 +1,5 @@
+import Uniform2754OutsideTripleMajorZones
 import Uniform2754OutsideTripleRepairBound
-import Uniform2754OutsideTripleMajorSpread
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Edge
 open Finset Contacts Batch _root_.Short2755.Primary.RootGame.Alias29.Geometry
 open _root_.Alias29.Digest (Ticket)
