@@ -31,6 +31,9 @@ if '--direct' in sys.argv:
           measure('870cf656d',nr,'Uniform2752FinalPProduct'))
     print('outside',measure('3ccb87e8f','InteriorPacked DepleteWholeTable OverlapUnits',
                             'Uniform2754OutsideTriple'))
+    stages=' '.join(f'{n}Stage{j}{w}' for n in range(15,22) for j in range(1,9)
+                    for w in (['LL','LR','RL','RR'] if j==1 and n in (15,21) else ['']))
+    print('stages',measure('bdf7700cb',stages,'Uniform2754Load'))
     print('dated',measure('dd3892580','Uniform2752RetainedDated'))
     print('delta',measure('dd3892580','RetainedArithmetic RetainedDonor RetainedRankPacking RankFlag LawRebuild DonorScale RetainedFeeWord','Uniform2752'),measure('dd3892580','Uniform2752RetainedConcrete'))
     print('rolling',measure('3be20c474','Book SparseBook Archive','Uniform2754HighSourceEncoded'))
@@ -61,7 +64,7 @@ rows=[
     ('History',1613817,1613817-28238+5172+3396,952501),
     ('Gap',848793,848793-401259+140513+2652+955,597820),
     ('Replay',695072,695072-513729+213624,490830),
-    ('OtherFTS',6562741,6562741-157928+1791+1732+2325+6821-154995+111055-93268+26069-62537-5023-36979+8735,6562741),
+    ('OtherFTS',6562741,6562741-157928+1791+1732+2325+6821-154995+111055-93268+26069-62537-5023-36979+8735-162445+63362,6562741),
     ('Shared',0,9092+10708+26403+8762+6782+8*26403,272971),
 ]
 for name,n in [('Tree',3955236),('Programs',11176301),('Reduction',7299387),
