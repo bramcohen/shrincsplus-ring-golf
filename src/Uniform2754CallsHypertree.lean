@@ -1,5 +1,5 @@
 import Uniform2754CallsCensus
-import Alias29Concrete
+import Uniform2754CallsTapeTypes
 
 /-! The signing top and the three intervening hypertrees. The common
 top is paid once. On an accepted frame the sibling cost is paid on
@@ -16,7 +16,6 @@ open scoped Classical
 set_option maxRecDepth 7500
 set_option maxHeartbeats 1000000
 
-abbrev TopTable := Orc Node Ans (tr (Alias29.SearchCost.index 3))
 def topCalls (o : TopTable) := tree 3 - nodes 3 + topQ 3 o
 
 theorem common_top :
@@ -50,7 +49,6 @@ structure Input (i : ℕ) where
   range : ∀ n ∈ set, n < NX (layer i)
   size : set.card = NS (layer i)
 
-abbrev Tape (i : ℕ) := Space (tr i)
 namespace Input
 variable {i : ℕ} (r : Input i)
 def good := gate (layer i) r.t r.set

@@ -39,7 +39,6 @@ theorem eval_law (k : K) : Fair (fun x : K → V => x k) := by
 
 end
 
-abbrev Forest := (S1 X → Hypertree.Tape 0) × (S2 X → Hypertree.Tape 1) × (S3 → Hypertree.Tape 2)
 abbrev World := Table × Forest
 abbrev Layout := Place ↪ Wire.Place
 variable (addr : Layout) (fs : List Failure)

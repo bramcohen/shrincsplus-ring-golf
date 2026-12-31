@@ -1,5 +1,4 @@
-import Uniform2754CallsWidth
-import Uniform2754FailureStage
+import Uniform2754CallsFrameModes
 import Uniform2754ImagesStateAPI
 import Uniform2754CallsDraw
 import Uniform2754CallsSharpPackets
@@ -21,21 +20,6 @@ theorem total : mass (fun _ => True) = denom := by
   simp only [mass,if_true]
   rw [Alias29.raw_total]
   decide +kernel
-
-theorem width_mass (w : Width) :
-    mass (fun s => width s = w) = npos (Retry.widthIndex w) * numer (Retry.widthIndex w) := by
-  let f (m : ℕ) := if tier m = w then m else 0
-  have e : mass (fun s => width s = w) =
-      512 * (512 * ∑ y : Fin 412, ∑ x : Fin 992, f (multiplicity x y)) := by
-    have c : mass (fun s => width s = w) = ∑ s : Place, f (rawMass s) := by
-      refine sum_congr rfl fun s _ => ?_
-      by_cases h : tier (rawMass s) = w <;> simp [f,width,h]
-    rw [c]
-    simp only [Place,S0,S1,S2,S3,rawMass,Fintype.sum_prod_type_right,
-      sum_const,card_univ,smul_eq_mul,X,Fintype.card_fin,← mul_sum]
-  rw [e,Alias29.rectangle_sum]
-  unfold f
-  cases w <;> decide +kernel
 
 theorem last_mass (y : S3) : mass (fun s => s.2.2.2 = y) =
     512 * (512 * (if y.val < 312 then 741440 else 813696)) := by
@@ -177,12 +161,6 @@ open Finset BigOperators ShrincsGolfCandidate.Match
 open scoped Classical
 noncomputable section
 set_option maxHeartbeats 500000
-
-inductive Mode where
-  | skip
-  | fresh (w : Width)
-  | old
-  deriving DecidableEq
 
 def route (fs : List Failure) : Option Place → Mode
   | none => .skip

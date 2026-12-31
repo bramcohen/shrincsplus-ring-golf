@@ -1,5 +1,5 @@
 import Uniform2754ImagesBands
-import Uniform2754CallsRenew
+import Uniform2754CallsTapeTypes
 import Alias29ColumnFamilyLayout
 namespace Alias29.U2754.Images.Bank
 open ShrincsGolf Uniform2754.Calls

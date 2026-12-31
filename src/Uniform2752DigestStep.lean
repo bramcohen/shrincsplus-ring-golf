@@ -1,6 +1,6 @@
 import Uniform2752DigestRates
 import Uniform2752StrictSheet
-import Uniform2754CallsCensus
+import Uniform2754CallsFrameModes
 
 /-!
 From the 2,752 message digest (`Uniform2752.Digest`, K = 5713, T = 75723) to the frame law
