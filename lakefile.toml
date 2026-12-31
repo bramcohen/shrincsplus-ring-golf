@@ -9866,6 +9866,7 @@ globs = [
   "Uniform2752NonceDeepRows",
   "Uniform2752NonceDeepTop",
   "Uniform2752NonceDiagonal",
+  "Uniform2752NonceDirectCache",
   "Uniform2752NonceDirectGate",
   "Uniform2752NonceDraw",
   "Uniform2752NonceDrawCharge",
