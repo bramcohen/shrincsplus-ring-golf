@@ -14,7 +14,7 @@ open Alias29.Contest Alias29.SignRetry
 open Alias29.U2752.Signer.Scan
 open PaidSign (Piece)
 open Uniform2752.Digest (Mark)
-open Scan (initial_sign_eq)
+open Scan (legacy_initial)
 open Log (LOG)
 set_option autoImplicit false
 set_option maxRecDepth 16000
@@ -27,7 +27,7 @@ theorem start (sk : SecretKey) (m : Message) :
     let s := initialState sub .sign (sk,m)
     Steps image s 4 4 (Signer.Entry.treeState s) ∧
     Signer.Entry.Invocation sk m s (Signer.Entry.treeState s) := by
-  erw [initial_sign_eq (sk,m)]
+  erw [legacy_initial (sk,m)]
   have code : CodeAt image 0x1000 Signer.Entry.callCode :=
     CodeAt.of_take (by decide) (by decide) (by decide) rfl
   have init := Signer.Entry.initial sk m
@@ -83,7 +83,7 @@ theorem selected (pc : t.pc = 0x1010) (hit : t.getReg .x10 ≠ 0)
       AtCounts (initialState sub .sign input) mark t u := by
   have branch := dispatch pc
   rw [if_neg hit] at branch
-  rw [initial_sign_eq] at choice ⊢
+  rw [legacy_initial] at choice ⊢
   obtain ⟨u,j,c,hj,hc,run,tables,heap,setup,frame⟩ := choice.run_counts_high
   exact ⟨u,_,_,by omega,by omega,branch.trans (Code.from_copy rfl run),
     choice,tables,heap,setup,frame⟩
