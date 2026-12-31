@@ -7,59 +7,24 @@ namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.U2752.LogHeads.Bucket.Site (ChildReady ControlMemory)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (Held ExtensionMemory)
 open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.Layout (bump)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-open Heap (Placed endAt)
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
 
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen decoded)
-open OwnerMatched (request)
-
-open Lazy (ScanData ScanSuffix count AtRow siteHeight Batch sameTag SavedIndex)
 open Alias29.U2752.Signer.Scan.Stores.Owner.Lazy renaming source → drawIndex, peer → peerIndex
-open Heap (rowModulus)
-open TopSeek (word)
-
-variable {h : Height} {s t entry : MachineState} {i j n k : Nat}
-  {c : Nat → Nat} {v : Nat → Nat → RowLabel} {x : RowLabel} {zs : List RowLabel}
-
-open ShrincsGolfCandidate.Match (disc)
-open Uniform2752.GiveUp.LogRows.Orders (stopStep emitHalfStep)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (joinHeader joinValue)
-variable {us vs result rest : List RowLabel} {y : RowLabel} {g : Hash} {pos : Word}
-  {l : OwnerOffer.Tree} {m : Nat}
-
-open Uniform2752.GiveUp.LogRows.Orders (emitHalfStep_zero le_disc_emitHalfStep)
+variable {h : Height} {s t entry : MachineState} {i j n k : Nat} {c : Nat → Nat} {v : Nat → Nat → RowLabel}
+variable {g : Hash} {l : OwnerOffer.Tree} {m : Nat}
 variable {lists : Nat → List RowLabel}
 
 open Alias29.U2752.LogHeads.Bucket (Site)
-open Alias29.U2752.LogHeads.Bucket.Site (Point AtChild Pick ordinal ordinalFrames rootWindow)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (RootPair cutControl)
+open Alias29.U2752.LogHeads.Bucket.Site (ordinal)
 open Uniform2752.Digest (Place)
-open Uniform2752.CountScreen (newCT)
-open Alias29.Contest.SaltWire (Salt)
-variable {b : Bool} {p : Place} {veto : Fin (newCT 0)} {a : BitVec 256} {sa : Salt}
-  {u : MachineState} {d : Nat → Nat}
-open Alias29.U2752.LogHeads.Bucket (Record)
-open Alias29.U2752.LogHeads.Bucket.Site (Planted head Allocated preserveChain)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (SlotBank SlotBanks BankSlots alignedTail)
-open Alias29.U2752.LogHeads.Append (pointer)
-open OwnerPath (top)
-variable {ps qs : Fin 128 → List Word} {ends peer : Fin 128 → Word}
-    {xs ys : List RowLabel} {r : Nat} {q : Word}
-open Alias29.U2752.LogHeads.Bucket (NewEntry group)
+variable {b : Bool} {p : Place} {u : MachineState} {d : Nat → Nat}
+open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (SlotBanks)
+variable {ends peer : Fin 128 → Word} {r : Nat}
 open Alias29.U2752.LogHeads.Bucket renaming rowTag → bankTag
-open Alias29.U2752.LogHeads.Bucket.Site
-  (OwnerData ReadyArrival Insertion Inserted Boundary raised LinkCell)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (PairMemory MenuSame)
-variable {X : OwnerData} {reserve : Nat}
-
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (initial rebase)
-
+open Alias29.U2752.LogHeads.Bucket.Site (OwnerData)
 def OwnerState (h : Height) (g : Hash) (l : OwnerOffer.Tree) (p : Place)
     (lists : Nat → List RowLabel) (v : Nat → Nat → RowLabel) : OwnerData :=
   fun k s m => ∃ entry c,
@@ -93,4 +58,5 @@ theorem ownerNext (side : j = if b then 2 else 3) (other : r = if !b then 2 else
       change d 3 = c 3 at peer
       simpa [bump,peer,same] using banks
 
+#print axioms ownerNext
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

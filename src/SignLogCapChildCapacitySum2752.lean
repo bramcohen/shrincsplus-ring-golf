@@ -5,35 +5,14 @@ namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.U2752.LogHeads.Bucket.Site (ChildReady ControlMemory)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (Held ExtensionMemory)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.Layout (bump)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-open Heap (Placed endAt)
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
 
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen decoded)
-open OwnerMatched (request)
-
-open Lazy (ScanData ScanSuffix count AtRow siteHeight Batch sameTag SavedIndex)
+open Lazy (count)
 open Alias29.U2752.Signer.Scan.Stores.Owner.Lazy renaming source → drawIndex, peer → peerIndex
-open Heap (rowModulus)
-open TopSeek (word)
-
-variable {h : Height} {s t entry : MachineState} {i j n k : Nat}
-  {c : Nat → Nat} {v : Nat → Nat → RowLabel} {x : RowLabel} {zs : List RowLabel}
-
-open ShrincsGolfCandidate.Match (disc)
-open Uniform2752.GiveUp.LogRows.Orders (stopStep emitHalfStep)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (joinHeader joinValue)
-variable {us vs result rest : List RowLabel} {y : RowLabel} {g : Hash} {pos : Word}
-  {l : OwnerOffer.Tree} {m : Nat}
-
-open Uniform2752.GiveUp.LogRows.Orders (emitHalfStep_zero le_disc_emitHalfStep)
-variable {lists : Nat → List RowLabel}
-
+variable {h : Height} {i j n k : Nat}
+variable {us vs result rest : List RowLabel}
 open Finset
 open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (initial)
 
@@ -104,4 +83,7 @@ theorem capacityBudget (h : Height) :
   rw [sum_congr rfl eq,sumCapacity _ _ (.inl rfl) (by cases h <;> rfl)]
   cases h <;> decide
 
+#print axioms depthCost_eq
+#print axioms sumCapacity
+#print axioms capacityBudget
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

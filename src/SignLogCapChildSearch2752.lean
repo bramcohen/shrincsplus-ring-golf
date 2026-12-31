@@ -7,33 +7,13 @@ namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.U2752.LogHeads.Bucket.Site (ChildReady ControlMemory)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (Held ExtensionMemory)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.Layout (bump)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-open Heap (Placed endAt)
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
 
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen decoded)
-open OwnerMatched (request)
-
-open Lazy (ScanData ScanSuffix count AtRow siteHeight Batch sameTag SavedIndex)
 open Alias29.U2752.Signer.Scan.Stores.Owner.Lazy renaming source → drawIndex, peer → peerIndex
-open Heap (rowModulus)
-open TopSeek (word)
-
-variable {h : Height} {s t entry : MachineState} {i j n k : Nat}
-  {c : Nat → Nat} {v : Nat → Nat → RowLabel} {x : RowLabel} {zs : List RowLabel}
-
-open ShrincsGolfCandidate.Match (disc)
-open Uniform2752.GiveUp.LogRows.Orders (stopStep emitHalfStep)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (joinHeader joinValue)
-variable {us vs result rest : List RowLabel} {y : RowLabel} {g : Hash} {pos : Word}
-  {l : OwnerOffer.Tree} {m : Nat}
-
-open Uniform2752.GiveUp.LogRows.Orders (emitHalfStep_zero le_disc_emitHalfStep)
+variable {h : Height} {s t entry : MachineState} {v : Nat → Nat → RowLabel}
+variable {g : Hash} {pos : Word}
 variable {lists : Nat → List RowLabel}
 
 open Alias29.U2752.SignerLog.Scan.TargetStages (SelectedMenu SearchStart search_start)
@@ -67,4 +47,6 @@ theorem searchRunning (g : Hash) (lists : Nat → List RowLabel) (v : Nat → Na
   · exact fun inputs choices =>
       ⟨inputs,choices,depth,a.ready.parameters.table,a.ready.parameters.digits⟩
 
+#print axioms searchDepth
+#print axioms searchRunning
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

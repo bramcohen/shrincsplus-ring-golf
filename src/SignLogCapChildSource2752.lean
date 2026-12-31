@@ -8,35 +8,14 @@ namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.U2752.LogHeads.Bucket.Site (ChildReady ControlMemory)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (Held ExtensionMemory)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.Layout (bump)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-open Heap (Placed endAt)
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
 
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen decoded)
-open OwnerMatched (request)
-
-open Lazy (ScanData ScanSuffix count AtRow siteHeight Batch sameTag SavedIndex)
 open Alias29.U2752.Signer.Scan.Stores.Owner.Lazy renaming source → drawIndex, peer → peerIndex
-open Heap (rowModulus)
-open TopSeek (word)
-
-variable {h : Height} {s t entry : MachineState} {i j n k : Nat}
-  {c : Nat → Nat} {v : Nat → Nat → RowLabel} {x : RowLabel} {zs : List RowLabel}
-
-open ShrincsGolfCandidate.Match (disc)
-open Uniform2752.GiveUp.LogRows.Orders (stopStep emitHalfStep TreeModel RootModel lowBits)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (joinHeader joinValue)
-variable {us vs result rest : List RowLabel} {y : RowLabel} {g : Hash} {pos : Word}
-  {l : OwnerOffer.Tree} {m : Nat}
-
-open Uniform2752.GiveUp.LogRows.Orders (emitHalfStep_zero le_disc_emitHalfStep)
-variable {lists : Nat → List RowLabel}
-
+variable {s t entry : MachineState} {i j n k : Nat} {x : RowLabel}
+open Uniform2752.GiveUp.LogRows.Orders (TreeModel RootModel)
+variable {g : Hash}
 open Alias29.U2752.LogCap.OwnerStart (Source Start)
 open Attached.Route (height owner_cursor)
 open Uniform2752.Digest (Place Mark)
@@ -74,4 +53,6 @@ theorem sourceModel {Q V : Type} [DecidableEq Q] {tree : Nat → TreeModel Q Row
   exact ⟨ready.seek.pc,ready.seek.node,ready.seek.ctrl,cursor,depth,table,
     startModel a model M good left right choices⟩
 
+#print axioms sourceFields
+#print axioms sourceModel
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

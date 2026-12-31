@@ -5,35 +5,16 @@ namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.U2752.LogHeads.Bucket.Site (ChildReady ControlMemory)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (Held ExtensionMemory)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.Layout (bump)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-open Heap (Placed endAt)
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
 
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen decoded)
-open OwnerMatched (request)
-
-open Lazy (ScanData ScanSuffix count AtRow siteHeight Batch sameTag SavedIndex)
+open Lazy (count SavedIndex)
 open Alias29.U2752.Signer.Scan.Stores.Owner.Lazy renaming source → drawIndex, peer → peerIndex
-open Heap (rowModulus)
 open TopSeek (word)
 
-variable {h : Height} {s t entry : MachineState} {i j n k : Nat}
-  {c : Nat → Nat} {v : Nat → Nat → RowLabel} {x : RowLabel} {zs : List RowLabel}
-
-open ShrincsGolfCandidate.Match (disc)
-open Uniform2752.GiveUp.LogRows.Orders (stopStep emitHalfStep)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (joinHeader joinValue)
-variable {us vs result rest : List RowLabel} {y : RowLabel} {g : Hash} {pos : Word}
-  {l : OwnerOffer.Tree} {m : Nat}
-
-open Uniform2752.GiveUp.LogRows.Orders (emitHalfStep_zero le_disc_emitHalfStep)
-variable {lists : Nat → List RowLabel}
-
+variable {h : Height} {s t entry : MachineState} {i j n k : Nat} {c : Nat → Nat}
+variable {m : Nat}
 /-! The spent part of the nonroot reserve in "Local time and reserve". -/
 
 def completedBatches (n : Nat) := n/2 * count n
@@ -101,4 +82,9 @@ theorem spent_change (lo : 2 ≤ j) (hi : j < 2*h.count)
   rw [← Finset.add_sum_erase r _ hj,← Finset.add_sum_erase r (costAt h s c) hj,
     same,change,Nat.add_right_comm]
 
+#print axioms completedBatches_next
+#print axioms tested_zero
+#print axioms tested_saved
+#print axioms tested_same
+#print axioms spent_change
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

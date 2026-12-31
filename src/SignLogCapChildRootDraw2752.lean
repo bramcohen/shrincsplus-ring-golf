@@ -9,33 +9,17 @@ namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.U2752.LogHeads.Bucket.Site (ChildReady ControlMemory)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (Held ExtensionMemory)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.Layout (bump)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-open Heap (Placed endAt)
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
 
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen decoded)
-open OwnerMatched (request)
-
-open Lazy (ScanData ScanSuffix count AtRow siteHeight Batch sameTag SavedIndex)
+open Lazy (count)
 open Alias29.U2752.Signer.Scan.Stores.Owner.Lazy renaming source → drawIndex, peer → peerIndex
-open Heap (rowModulus)
 open TopSeek (word)
 
-variable {h : Height} {s t entry : MachineState} {i j n k : Nat}
-  {c : Nat → Nat} {v : Nat → Nat → RowLabel} {x : RowLabel} {zs : List RowLabel}
-
-open ShrincsGolfCandidate.Match (disc)
-open Uniform2752.GiveUp.LogRows.Orders (stopStep emitHalfStep)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (joinHeader joinValue)
-variable {us vs result rest : List RowLabel} {y : RowLabel} {g : Hash} {pos : Word}
-  {l : OwnerOffer.Tree} {m : Nat}
-
-open Uniform2752.GiveUp.LogRows.Orders (emitHalfStep_zero le_disc_emitHalfStep)
+variable {h : Height} {s t entry : MachineState} {i j n k : Nat} {c : Nat → Nat} {v : Nat → Nat → RowLabel}
+variable {g : Hash} {l : OwnerOffer.Tree}
 variable {lists : Nat → List RowLabel}
 
 open Alias29.U2752.LogHeads.Bucket (Site)
@@ -44,9 +28,7 @@ open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (RootPair cutControl)
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open Alias29.Contest.SaltWire (Salt)
-variable {b : Bool} {p : Place} {veto : Fin (newCT 0)} {a : BitVec 256} {sa : Salt}
-  {u : MachineState} {d : Nat → Nat}
-
+variable {b : Bool} {p : Place} {veto : Fin (newCT 0)} {a : BitVec 256} {sa : Salt} {d : Nat → Nat}
 theorem childCaps (lo : 2 ≤ j) (hi : j < 4) :
     (childLayout h).cap j = 12250 ∧ parentMod h j = 128 := by
   rcases show j = 2 ∨ j = 3 by omega with rfl|rfl <;> cases h <;> exact ⟨rfl,rfl⟩
@@ -102,4 +84,8 @@ theorem RootHit.rootPair (hit : RootHit l h g entry lists v j t d)
     rw [word,show alignToDword (BitVec.ofNat 64 28) = 24 from rfl,same]
     exact clear
 
+#print axioms childCaps
+#print axioms Frames.rootLeft
+#print axioms Running.rootDraw
+#print axioms RootHit.rootPair
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
