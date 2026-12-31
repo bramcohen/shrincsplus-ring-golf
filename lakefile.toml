@@ -7671,6 +7671,7 @@ globs = [
   "Uniform2752InteriorParamTranslate",
   "Uniform2752InteriorParamTriple",
   "Uniform2752InteriorParamWitness",
+  "Uniform2752InteriorQuotas",
   "Uniform2752InteriorScaled",
   "Uniform2752IssuedFrame",
   "Uniform2752JoinActOne",
