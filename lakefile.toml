@@ -7637,6 +7637,7 @@ globs = [
   "Uniform2752InteriorJointSlot",
   "Uniform2752InteriorMembers",
   "Uniform2752InteriorMenuTrace",
+  "Uniform2752InteriorOrderedPool",
   "Uniform2752InteriorParamAmount",
   "Uniform2752InteriorParamBlock",
   "Uniform2752InteriorParamBook",
