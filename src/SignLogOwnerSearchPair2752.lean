@@ -37,11 +37,11 @@ structure InitialPair (d : Height) (u v : MachineState) : Prop where
   position : v.getMem 0x100008 = u.getMem 0x100008
   packet : v.getMem 0x2008 = u.getMem 0x2008
 
-theorem ComparedSearch.initial (run : ComparedSearch h p a sa s t u v) :
-    InitialPair (height p) u v := by
-  obtain ⟨_,l,x⟩ := run.first.installed
-  obtain ⟨_,r,y⟩ := run.second.installed
-  have packet := y.trans (run.offer.pos.trans x.symm)
+theorem SearchStart.pair (first : SearchStart d s u) (second : SearchStart d t v)
+    (pos : v.getMem 4320 = u.getMem 4320) : InitialPair d u v := by
+  obtain ⟨_,l,x⟩ := first.installed
+  obtain ⟨_,r,y⟩ := second.installed
+  have packet := y.trans (pos.trans x.symm)
   refine ⟨paired l r,fun _ lo hi => (alike l r lo hi).limit,?_,?_,?_,?_,packet⟩
   · intro j lo hi
     exact congrArg (BitVec.zeroExtend 64)
@@ -53,6 +53,11 @@ theorem ComparedSearch.initial (run : ComparedSearch h p a sa s t u v) :
     exact ⟨heads_zero l i hi j hj,heads_zero r i hi j hj⟩
   · exact r.position.trans (r.posCopy.symm.trans (packet.trans (l.posCopy.trans l.position.symm)))
 
+theorem ComparedSearch.initial (run : ComparedSearch h p a sa s t u v) :
+    InitialPair (height p) u v := by
+  exact run.first.pair run.second run.offer.pos
+
+#print axioms SearchStart.pair
 #print axioms SearchStart.installed
 #print axioms ComparedSearch.initial
 end Alias29.U2752.SignerLog.Scan.TargetStages
