@@ -8529,6 +8529,7 @@ globs = [
   "Uniform2752PhysTapeRun",
   "Uniform2752PhysVisit",
   "Uniform2752PhysicalFour",
+  "Uniform2752PhysicalRows",
   "Uniform2752PlanGroups",
   "Uniform2752PlanPaths",
   "Uniform2752PlayerGuards",
