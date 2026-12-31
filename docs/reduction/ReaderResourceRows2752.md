@@ -1,0 +1,70 @@
+# Reader alternatives for the resource census
+
+Use StepCensus2752 at 429fcb612 on bramcohen/astra-w23-census.
+References below identify the same options even where ownership
+changes. Evidence is on bramcohen/astra-w21-measure. Stage 2
+prices a scenario and stage 3 records a written argument. CPU
+deltas are conditional model sensitivities. Zero claims no
+credit. The rows have different baselines and cannot be summed.
+
+LC assumes the 106 legacy modules disappear. W21.01 keeps the
+master gross basis of 887283 B less 65536 B reserve and 658000 B
+prior credit. W21.02 tests a further 3444 B overlap with bundling
+if that amount was charged separately. Use neither until the
+baseline and deletion trials pass. No row deducts LC from a
+partial timing that already omits those jobs.
+
+The product deltas use 39979 CPU s and 1600000 B for PB.
+Section 4 scenarios use process estimates outside the shared S
+budget unless the same modules are counted there. Heavy rows use
+exact tick fractions of a μG. For the sweep alternatives compare
+the masked 287 schedule on the old grid unless marked otherwise.
+The last row cites the independent mask replay for 11.7.13.
+Its byte delta remains open pending shared decoder costs.
+
+| ID | Scope and change | Stage | Owner | Risk | Evidence | Δ μG | Δ B | Δ CPU s |
+|---|---|---:|---|---|---|---:|---:|---:|
+| W21.01 | LC as 10.10.5 after 658000 credit, pending paired probes on 367d667b8 | 2 | astra-w21 | medium | 141ee87bb ReaderLoadCut2752.md | 0 | −163747 | −24213.82 |
+| W21.02 | LC alternative with 3444 B bundle deduction before the same credit | 2 | astra-w21 | medium | 141ee87bb ReaderLoadCut2752.md | 0 | −160303 | −24213.82 |
+| W21.03 | LC 78 subset only, gross S before overlap, superseded | 2 | astra-w21 | medium | 080ae0e8d ReaderLoadCut2752.md | 0 | −634485 | −17365.49 |
+| W21.04 | LC 18 additional whole modules gross S, included in deletion branch, no time credit here | 2 | astra-w21 | medium | 141ee87bb ReaderLoadCut2752.md | 0 | −41658 | 0 |
+| W21.05 | LC mixed ranges gross S, excluded from deletion branch | 2 | astra-w21 | high | 141ee87bb ReaderLoadCut2752.md | 0 | −27072 | 0 |
+| W21.06 | O common opens, 10.8.44 after exclusions | 3 | astra-w21 | medium | 4882cd10b ReaderOpen2752.md | 0 | −62546 | 0 |
+| W21.07 | Fixed salt, 10.8.36 | 3 | astra-w21 | medium | 445934e31 ReaderSaltLayout2752.md | 0 | −10353 | 0 |
+| W21.08 | Hdr common binder prefixes, reprice after proof edits | 2 | astra-w21 | medium | 72bb1c825 ReaderHeaders2752.md | 0 | −15000 | 0 |
+| W21.09 | N residual names, superseded by 10.10.24 | 2 | astra-w21 | high | 2fdb3a58b ReaderNames2752.md | 0 | −40000 | 0 |
+| W21.10 | TT old terminal screen, rejected in favor of W21.11 | 2 | astra-w21 | high | eb6e9b388 ReaderTerminals2752.md | 0 | −120000 | 0 |
+| W21.11 | TTbase terminal screen instead of 10.8.50, recompute name overlap | 2 | astra-w21 | high | 696297768 ReaderTerminals2752.md | 0 | −100000 | 0 |
+| W21.12 | ACT vs SS17, superseded by 10.8.54 | 3 | astra-w21 | high | 09a9a1060 ReaderCheckedTree2752.md | 0 | −20000 | 0 |
+| W21.13 | RS vs Fuse, length sensitivity for 11.7.3 | 3 | astra-w21 | high | 11712f7af ReaderStride2752.md | 0 | +12000 | −1514 |
+| W21.14 | PW vs RS, sensitivity for 11.7.4 | 3 | astra-w21 | high | 065cbb50c ReaderWidth2752.md | 0 | +16000 | −4977.39 |
+| W21.15 | PO vs PW, half offer cost for 11.7.7 | 3 | astra-w21 | high | 142b24661 ReaderOffer2752.md | 0 | +18000 | −1704.79 |
+| W21.16 | RG preliminary sensitivity before missing cells for 11.7.8, use PC instead | 3 | astra-w21 | high | 6208ecc23 ReaderGuard2752.md | 0 | +16000 | −344.76 |
+| W21.17 | PC central vs 11.7.1, covers W21.13–16, combines 10.10.22 and 11.7.9 | 3 | astra-w21 | high | 0b121828e ReaderCombined2752.md | 0 | −46320 | −9526.92 |
+| W21.18 | PC with extra ten percent term and contraction saving instead | 2 | astra-w21 | high | 0b121828e ReaderCombined2752.md | 0 | −46320 | −10691.24 |
+| W21.19 | PQ after PC, 10.10.23, peak check 12.6.4 | 3 | astra-w21 | high | 029d8d5e5 ReaderQuartet2752.md | 0 | −265088 | 0 |
+| W21.20 | PM Product edge support sharing beyond PC | 3 | astra-w21 | medium | fe7149ad3 ReaderMetadata2752.md | 0 | +14000 | 0 |
+| W21.21 | Section 4 common AtPair receipt, existing trade | 3 | astra-w21 | medium | 57d173a97 ReaderMeasureBudget2752.md | 0 | −80722 | −429.80 |
+| W21.22 | F old and forward paths both present only | 3 | astra-w21 | medium | 57d173a97 ReaderMeasureBudget2752.md | 0 | −37998 | −99.18 |
+| W21.23 | Small reader groups before G, superseded | 2 | astra-w21 | medium | 57d173a97 ReaderMeasureBudget2752.md | 0 | −300 | −165.31 |
+| W21.24 | G after receipt, threshold 3000 | 2 | astra-w21 | high | 57d173a97 ReaderMeasureBudget2752.md | 0 | −30389 | −347 |
+| W21.25 | G after receipt, threshold 1000 | 2 | astra-w21 | high | 57d173a97 ReaderMeasureBudget2752.md | 0 | −35499 | −479 |
+| W21.26 | G after receipt, all positive groups | 2 | astra-w21 | high | 57d173a97 ReaderMeasureBudget2752.md | 0 | −42912 | −1273 |
+| W21.27 | W after receipt, no grouping | 3 | astra-w21 | medium | 57d173a97 ReaderMeasureBudget2752.md | 0 | −20057 | −165.31 |
+| W21.28 | W and adjusted G after receipt instead of W21.23–27 | 2 | astra-w21 | high | 57d173a97 ReaderMeasureBudget2752.md | 0 | −53515 | −1339 |
+| W21.29 | Heavy A old to tight and delete 20 | 2 | astra-w21 | high | 9eca18d81 ReaderTradePairs2752.md | −1547708/1048576 | −268230 | −1110 |
+| W21.30 | Heavy B ledger to tight and delete 20 | 2 | astra-w21 | high | 9eca18d81 ReaderTradePairs2752.md | −1526466/1048576 | −268230 | −1170 |
+| W21.31 | Heavy C no qualifying pair, rejected | 2 | astra-w21 | high | 9eca18d81 ReaderTradePairs2752.md | 0 | 0 | 0 |
+| W21.32 | Heavy D restore cuts and sweep 221 | 2 | astra-w21 | high | 9eca18d81 ReaderTradePairs2752.md | −276240/1048576 | 0 | −89 |
+| W21.33 | Heavy E delete 20 and sweep 624 | 2 | astra-w21 | high | 9eca18d81 ReaderTradePairs2752.md | −50807/1048576 | −272326 | −467 |
+| W21.34 | Heavy E delete 20 and sweep 565 | 2 | astra-w21 | high | 9eca18d81 ReaderTradePairs2752.md | −50807/1048576 | −268230 | −590 |
+| W21.35 | Heavy E delete 20 and sweep 435 | 2 | astra-w21 | high | 9eca18d81 ReaderTradePairs2752.md | −49769/1048576 | −268230 | −861 |
+| W21.36 | Heavy E delete 20 and sweep 345 | 2 | astra-w21 | high | 9eca18d81 ReaderTradePairs2752.md | −40476/1048576 | −268230 | −1049 |
+| W21.37 | New grid 287 | 3 | astra-w21 | high | 271b49ae3 ReaderSweep2752.md | −267943/1048576 | 0 | 0 |
+| W21.38 | New grid 265 | 3 | astra-w21 | high | 271b49ae3 ReaderSweep2752.md | −200991/1048576 | 0 | −45 |
+| W21.39 | New grid 244 | 3 | astra-w21 | high | 271b49ae3 ReaderSweep2752.md | −58292/1048576 | 0 | −89 |
+| W21.40 | New grid 239 | 3 | astra-w21 | high | 271b49ae3 ReaderSweep2752.md | −4327/1048576 | 0 | −100 |
+| W21.41 | New grid 235 | 3 | astra-w21 | high | 271b49ae3 ReaderSweep2752.md | +51253/1048576 | 0 | −108 |
+| W21.42 | New grid 216 | 3 | astra-w21 | high | 271b49ae3 ReaderSweep2752.md | +446733/1048576 | 0 | −148 |
+| W21.43 | New grid 244 vs old 624 | 3 | astra-w21 | high | 271b49ae3 ReaderSweep2752.md | −7482/1048576 | +4096 | −792 |
+| W21.44 | New grid implicit 239 with deletion vs tight 624, 11.7.13 | 3 | astra-w21 | high | 271b49ae3 ReaderSweep2752.md | −10891/1048576 | ? | −1973 |
