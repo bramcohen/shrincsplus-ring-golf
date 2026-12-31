@@ -54,7 +54,7 @@ def AtDraw (inside : trialSites a Q ⊆ D) : Prop :=
 section
 variable {C : Type} (inside : trialSites a Q ⊆ D)
 open Physical
-variable {L W : Type} [Fintype (carrier rows Q sites)] [Fintype C] [Fintype L] [Fintype W]
+variable {L W : Type} [Fintype C] [Fintype L] [Fintype W]
     {A : C → Type} [∀ b, Fintype (A b)] [∀ b, Nonempty (A b)]
     {Aux : C → L → Type} [∀ b k, Fintype (Aux b k)]
     (splitAt : ∀ b k, W ≃ A b × Aux b k) (perm : ∀ b, L → Equiv.Perm (A b))
