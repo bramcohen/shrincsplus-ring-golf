@@ -34,3 +34,27 @@ recover the small old checks. Join the resulting interval proofs, rewrite
 the full corner enumeration by the existing cornersAtK lemmas and use
 associativity. No claim is made about the stored entries without checking
 the transitions. The pilot is shape 4, m one, runs 0 through 5 inclusive.
+
+## Local run indices at a shard boundary
+
+For positive m, every output checkpoint within one fold module comes
+from the same store at consecutive indices. The first input may come
+from another store. Keep that input as an explicit parameter. For
+nonempty lists of pieces the following elimination rule exposes precisely
+the two endpoints needed by the slice.
+
+```lean
+theorem Run.out {α β : Type} {f : α → β → α}
+    {xs : List (List β)} {s : α} (read : Nat → α) (d : Nat)
+    (h : Run f (fun i => if i = 0 then s else read (i-1)) 0 (d+1) xs) :
+    xs.flatten.foldl f s = read d
+```
+
+Both endpoints reduce by definition, so use h. Given n pieces set
+d = n−1, read i = encS of the checkpoint at offset + i. This does
+not require evaluating any equality of stored states. Apply Run.cons n
+times and close by Run.empty. For the slice, unfold the flattened list
+of pieces in each resulting equality by flatten_cons and flatten_nil,
+then foldl_append. The final fold expression is exactly the left side of
+the original sequence of n rewrites, with its last right side as output.
+Apply the module equalities in the original order. Leave m zero unchanged.
