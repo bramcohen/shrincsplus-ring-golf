@@ -2,7 +2,7 @@
 
 **5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 22 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 17 steps at stages 0–3 still block it.
 
 **Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 22 |
+| Blocking steps | 0 | 0 | 0 | 17 |
 
 ## Resource totals
 
@@ -71,8 +71,8 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 124 | 124 |
-| 3 | Paper written | 22 | 0 | 22 |
-| 4 | Paper audited | 2723 | 0 | 2723 |
+| 3 | Paper written | 17 | 0 | 17 |
+| 4 | Paper audited | 2728 | 0 | 2728 |
 | 5 | Lean written | 1444 | 0 | 1444 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
@@ -520,10 +520,10 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 1.1.1.13.8 | Given G and its premises, combine gate implications and finite population totals | 1.1.1.13 | 5 | W23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.8.1 | Identify the states and service in installedPath2752_place_pop | 1.1.1.13.8 | 6 | W23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) gridBounds_of_place_pop | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.8.2 | Check the normalized path inequality is precisely GridBounds.path | 1.1.1.13.8 | 6 | W23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) gridBounds_of_place_pop | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9 | Use the single G of 4.7 at ReaderPopulation2752:287 with count, hI_pop and hKb on the same rows | 1.1.1.13 | 3 | W23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:38,129 · AuditReaderMeasure_2752 4332cae998 interfaces only · ReaderPopulation2752:146,287,372 · ReaderGridPPop2752:38 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.1 | Prove Place for the joint record of 4.7.1 after expanding and filling the physical table, with the same common background | 1.1.1.13.9 | 3 | W23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPlace2752:105 and 1.1.1.13.3.5.31 · [GridSplit2752](GridSplit2752.md) 9f4b11ce3 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.2 | Use pushRow for refinements of that population and separately discharge pointwise premises on usable zero-mass rows | 1.1.1.13.9 | 3 | W23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · 4.7.2–3 and ReaderPopulationGates2752:129–195 · [GridSplit2752](GridSplit2752.md) 9f4b11ce3 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.3 | Split D and free coordinates bijectively for fixed member and column · verify the fibre filter retains all word and suffix choices | 1.1.1.13.9 | 3 | W23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · [GridSplit2752](GridSplit2752.md) 9f4b11ce3 · 4.7.2.3 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.9 | Use the single G of 4.7 at ReaderPopulation2752:287 with count, hI_pop and hKb on the same rows | 1.1.1.13 | 4 | W23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:38,129 · AuditReaderMeasure_2752 4332cae998 interfaces only · ReaderPopulation2752:146,287,372 · ReaderGridPPop2752:38 · [ExpansionReview2752](ExpansionReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.9.1 | Prove Place for the joint record of 4.7.1 after expanding and filling the physical table, with the same common background | 1.1.1.13.9 | 4 | W23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPlace2752:105 and 1.1.1.13.3.5.31 · [GridSplit2752](GridSplit2752.md) 9f4b11ce3 · [ExpansionReview2752](ExpansionReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.9.2 | Use pushRow for refinements of that population and separately discharge pointwise premises on usable zero-mass rows | 1.1.1.13.9 | 4 | W23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · 4.7.2–3 and ReaderPopulationGates2752:129–195 · [GridSplit2752](GridSplit2752.md) 9f4b11ce3 · [ExpansionReview2752](ExpansionReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.9.3 | Split D and free coordinates bijectively for fixed member and column · verify the fibre filter retains all word and suffix choices | 1.1.1.13.9 | 4 | W23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · [GridSplit2752](GridSplit2752.md) 9f4b11ce3 · 4.7.2.3 · [ExpansionReview2752](ExpansionReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.9.4 | Eliminate the existential scalar marker using both allowance projections at line 287 · no pointwise identification at 146 | 1.1.1.13.9 | 4 | W23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · [GridMarker2752](GridMarker2752.md) 487b38bb5 · 4.7.5.3 · [PopulationReview2752](PopulationReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14 | Transfer logWin to the installed score with the same readout and fallback as the path | 1.1.1 | 4 | W23 | high | L | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.1 | Identify win with logWin by transportProgram at images2752 = SignerLog.sub | 1.1.1.14 | 6 | W23 | med | M | [Uniform2752ReaderLogRecord](../../src/Uniform2752ReaderLogRecord.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -4664,7 +4664,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 9.6.6 | Identify the history test uavail | 9.6 | 4 | W23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) §3 · ReaderCommonGateAudit2752 ca2d56a44 conditional on placement, release and packet equations | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.6.7 | Define the live operand liveOp | 9.6 | 4 | W23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) §3 · ReaderCommonGateAudit2752 ca2d56a44 conditional on placement, release and packet equations | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.6.8 | Identify the matching label liveLab | 9.6 | 4 | W23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) §3 · ReaderCommonGateAudit2752 ca2d56a44 conditional on placement, release and packet equations | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.7 | Join common layer and per-column placement using the same member for all upper tests | 9 | 3 | W23 | med | M | [SharedBuilder](SharedBuilder2752.md) and 4.5.2.2.3, [AuditJointPopulation](AuditJointPopulation2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.7 | Join common layer and per-column placement using the same member for all upper tests | 9 | 4 | W23 | med | M | [SharedBuilder](SharedBuilder2752.md) and 4.5.2.2.3, [AuditJointPopulation](AuditJointPopulation2752.md) · [ExpansionReview2752](ExpansionReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.7.1 | Verify PhysLive on physical chains | 9.7 | 4 | W23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) and bramcohen/astra-w21-measure `54313f539` ReaderMeasureGate2752 · ReaderCommonGateAudit2752 ca2d56a44 conditional on placement, release and packet equations | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.7.2 | Prove UpShape for every upper query | 9.7 | 4 | W23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) and bramcohen/astra-w21-measure `54313f539` ReaderMeasureGate2752 · ReaderCommonGateAudit2752 ca2d56a44 conditional on placement, release and packet equations | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.7.3 | Identify prescribed upper words with the installed T via Place and TableWord | 9.7 | 4 | W23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) and bramcohen/astra-w21-measure `54313f539` ReaderMeasureGate2752 · ReaderCommonGateAudit2752 ca2d56a44 conditional on placement, release and packet equations | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 470 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 472 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5835,3 +5835,5 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.79 | Group quota shifts at stage three after W21.64 | neutral | 0 | 24000 | −150 | high | proposed | W21 · ReaderShiftMerge2752 5cd3b58a9 |
 | W19.54 | Compact SmallReplay after W19.53 outside checkedPlane | neutral | 0 | 12000 | 0 | med | proposed | W19 · ReaderTradeCensus2752 485abbcf1 |
 | W21.80 | Simplify terminal guards for k=0 and k≥4 on W21.63 domain | neutral | 0 | 16000 | −450 | high | proposed | W21 · ReaderGuardCases2752 1af603509 |
+| W21.81 | W21.73 plus 74, 75 and 80 against WSR283 with optional 79 · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W21 · ReaderReplayBudget2752 484053cb9 |
+| W19.55 | Merge SmallReplay bases 0–2 after W19.54 | neutral | 0 | 14000 | 0 | med | proposed | W19 · ReaderTradeCensus2752 551c0ce92 |
