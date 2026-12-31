@@ -15,6 +15,8 @@ STRIDE = 72*B
 ONES51 = (R**51-1)//(R-1)
 MASK51 = R**51-1
 stats = Counter()
+FUSE = '--fuse' in sys.argv
+TOP_SHIFT = B*51
 
 
 def states(j):
@@ -96,6 +98,13 @@ def batch(keys,edges,guard):
             ans = C.offers(q,u,r,t,j,k,d,0,h,w)
             assert ans[0] + (sum(z[-1] for z in ans[1]) << 135) < 1 << STRIDE
             stats['groupTerms'] += len(ans[1]) * ((d+6)//6)
+            if FUSE:
+                assert ans[0] + (sum(z[-1] for z in ans[1]) << 135) < R**2
+                merged = Counter()
+                for *address,wt in ans[1]:
+                    merged[tuple(address)] += wt
+                stats['merged'] += len(merged) * ((d+6)//6)
+                return ans[0],[(*a,v) for a,v in merged.items()]
             return ans
 
         used = set()
@@ -107,6 +116,9 @@ def batch(keys,edges,guard):
                 v,p = contract(*key)
                 a = (a << STRIDE) + ((v >> (STRIDE*i)) & (R-1))
                 b = (b << STRIDE) + ((p >> (STRIDE*i)) & MASK51)
+            if FUSE:
+                two = a + (a << B)
+                return 0,b + ((two + (two << (2*B))) << TOP_SHIFT)
             return a,b
 
         out = {}
@@ -123,6 +135,9 @@ def batch(keys,edges,guard):
                     stats['rows'] += width
                     top,panel = pay*rep,pay*C.ONES*rep
                     mask = C.PANEL*rep
+                    if FUSE:
+                        mask += ((R-1)*rep) << TOP_SHIFT
+                        panel += top << TOP_SHIFT
                     for m,role,older,shift,wt in terms:
                         assert 0 <= shift <= 3
                         key = i,shape,k,d,m,role,older,start
@@ -133,11 +148,15 @@ def batch(keys,edges,guard):
                             stats['singleShifts'] += sum(e[-1] for e in group)*width
                             stats['single'] += width
                         a,b = bundle(*key)
-                        top += wt*a
+                        if not FUSE:
+                            top += wt*a
                         panel += wt*((b >> (B*shift)) & mask)
                     for x in range(start,start+width):
                         off = STRIDE*(x-start)
                         v = (top >> off) & ((1 << STRIDE)-1)
+                        if FUSE:
+                            v = (panel >> (off+51*B)) & ((1 << (STRIDE-51*B))-1)
+                            assert panel < 1 << (STRIDE*width)
                         assert v + 2**68 < R and top < 1 << (STRIDE*width)
                         p = (panel >> off) & C.PANEL
                         pair = C.padded(C.ceildiv(v,2**68),((p+C.ROUND) >> 68) & C.KEEP)
