@@ -9993,6 +9993,7 @@ globs = [
   "Uniform2752NonceRowBound",
   "Uniform2752NonceRunGrid",
   "Uniform2752NonceRunPopulation",
+  "Uniform2752NonceSameLayer",
   "Uniform2752NonceScanWords",
   "Uniform2752NonceScope",
   "Uniform2752NonceSeedKey",
