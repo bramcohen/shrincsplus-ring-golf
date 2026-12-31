@@ -1,0 +1,201 @@
+# Which equalities a physical lookup actually consumes
+
+Rows 4.5.4 and 4.5.6. This is a paper refinement of
+[ReaderInstalledProducer §§16–43](ReaderInstalledProducer2752.md).
+Use the lookup, receipt and Visit definitions at 113930c70
+and the defaulted scan of 16bdc0301.
+
+## 1. A fixed function of exposed data
+
+Let o be the approved observation at a member, before supplying
+any independent fill, key column, suffix or actual invocation.
+It includes the public pair, active places and the **projected**
+higher and selected owner records permitted by
+[DeepRead §5.1](Uniform2754WorkerThreeDeepRead.md).
+Supply a function read of o, the place and the ticket. A ticket is
+the salt and the digest word. Test the digest route by pick at the
+pair and the place by active. Extend the primitive sends by this
+ticket when reading its fields, even if the ticket is never issued.
+Use absence at failed guards or a missing required field. Construct
+every entry this way, including those on unsupported histories.
+This describes an ordinary finite table by tabulation. There is
+no existential search through successful runs.
+
+Use the following less restrictive alternative to Pieces when
+several records correspond to one observed key. Let the records
+at (o,p,q) be a finite **exposed** list. Run the field projection
+on each. Use the first present vector only when every present
+projection agrees with it, otherwise return none. If the supplier
+has canonical selected ancestry, this list has one entry. Compare
+vectors after converting sibling pairs to their numeric values,
+decoding the four special quotients, and projecting the selected
+cuts. No equality is required at an unselected bank address.
+
+~~~lean
+def unanimous {V : Type} [DecidableEq V] (xs : List V) : Option V :=
+  match xs with
+  | [] => none
+  | v :: vs => if ∀ w ∈ vs, w = v then some v else none
+
+theorem unanimous_hit {V : Type} [DecidableEq V] {xs : List V} {v : V}
+    (present : v ∈ xs) (agree : ∀ w ∈ xs, w = v) :
+    unanimous xs = some v
+~~~
+
+The empty list contradicts present. On a cons, agree at the head
+equates it to v and agree on the tail passes the test. For use
+with Values take classical equality or a finite vector indexed
+by the actual saved-slot subtype. The test is safe only on
+permitted data. In particular *adding* a candidate visible only
+to another trial could change presence. The preferred construction
+uses the one chosen ancestry. A list from all physical completions
+is inadmissible.
+
+## 2. Exact numeric obligation
+
+In the Routed namespace of ReaderInstalledRoute2752 take
+x : Paid and r : Retained x d w z s i. Define the following
+proposition using its existing variables and names.
+
+~~~lean
+def NumericAt (r : Retained x d w z s i) (v : Values) : Prop :=
+  Aligned r v ∧
+    ∀ j hj, v.saved j hj = (Signer.PackValue.triple s.mem j).toNat
+
+theorem numeric_sources (r : Retained x d w z s i) (v : Values)
+    (out : ReturnedOffer x s i) (ok : NumericAt r v) :
+    (v.row x.roots x.p).Sources (ticket x) (profileIndex r.a) r.reads r.o ∧
+      SavedLink (v.row x.roots x.p) x.h s
+~~~
+
+The first component is sources r ok.1. For the second apply the
+reverse implication of out.savedIff with profile equality rfl
+and ok.2. This uses the full physical callback trace. It takes
+no availability information from LowRun.
+
+To prove OutputRows fix the produced signature, its kept place,
+arrival, halt and output-buffer equality, exactly as in
+[ReaderInstalledOutput2752](../../src/ReaderInstalledOutput2752.lean).
+Use loggedPaidHit once on this invocation, obtaining the actual
+paid record, ticket identity, ReturnedOffer, LoggedAt, arrival
+at the selected end and arrival at the final state. Take
+out.keptHead, preserving the witness r and its Front, Launch and
+Held. It suffices at that witness to exhibit v with
+
+    get x.p (ticket x) = some v ∧ NumericAt r v.
+
+Use the common successful boot scan to rewrite the pair as
+x.roots by Option.some injectivity. Rewrite the issued key to
+ticket x, then use routed with the kept proof. Supply the same
+receipt witnesses, x.rootWords, both arrivals and the halt to
+Visit. Its last two fields are exactly numeric_sources. This
+is the construction in outputOfCatalog after removing the
+intermediate Parts and Pieces projections. It does not demand
+that every Retained arising from arbitrary other payments has
+a projected record. One may keep the original stronger route
+where available.
+
+For two issued trials with identical o,p,q the read function has
+the same result by substitution. Once each single-trial supplier
+proves numeric correctness, injectivity of some gives the same
+numeric vector at both visits. Conversely identical outputs on
+successful trials alone give no proof that read is available or
+even defined from o. That direction would be circular here.
+
+## 3. Projection and comparison plan for the remaining fields
+
+These are targets for the physical provider. Each assertion about
+actual stored data still needs the indicated link to the machine.
+
+* Use the selected heap ancestry at the active place from the
+  support construction of ReaderPhysicalSupport2752 at 83b7932f8.
+  Use both present quarter ranks linked by the completed half,
+  including a previously cached quarter. Read the opposite half
+  and opposite quarter marks at the two digest turns. Compare the
+  record via the completed half and quarter pointers at tipAt r.
+  Never select an absent rank by its padded value.
+* Follow the winning callback at the same place. The retained
+  ordered offer request selects its recorded answer. Take digit j
+  of that answer, then the owner column at 53 minus that digit.
+  Read the projected record at this cut. The address equality
+  required for the machine is 0x800000 + 24(54j + cut), for
+  0 ≤ j < 21. Only this one cut per column is consumed. On the
+  same selected quarter read its nonce, comparing the 32-bit
+  load at the quarter address plus 48. Equality of the pointer
+  is needed before identifying the nonce.
+* For each layer use the selected tip nonce and opposite tip on
+  the recorded path. Compare the nonce with nonces r.pr and the
+  tip after HT3.value and division by newCT. Recover the ordinary
+  path by predecrementing the cursor from 180 in traversal order.
+  The counts (7−b), 8, (9−a), 8, (4+a+b) sum to 36 for the two
+  profile bits, and the terminal cursor is 144. Thus entry j,
+  indexed in increasing output order, is traversal entry 35−j.
+  The machine comparison must use siblingAt at x.rowIndex and the
+  actual observed profile. Comparing only unordered sets or using
+  the forward traversal index would fail already on two unequal
+  siblings.
+* The upper records give the screened answers for the three
+  returned callbacks. At layer l compare to the first state of
+  r.pr at Attached.lower l. The sufficient witness is Completed
+  with Back status one. The chosen index is width−1−digit in
+  column order. Read HT0 at stride 43, HT1 at stride 54 and HT2
+  via Reveal.Top.offset with the actual top index. These are
+  the three cases of placed. The short first top column uses
+  width 42. AlignedUpper.read and KeptHead.fixedMark give the
+  numeric saved entries beginning at 69, 91 and 112. To compare
+  two launches it therefore suffices to preserve the selected
+  digit and the encoded record at that digit's cut. Full equality
+  of all discarded screened words would be a stronger goal.
+* Low marks use Genuine, LoggedAt and the forward descent of
+  ReaderInstalledProducer §§19–36. The selected upper, owner,
+  deep and sibling records have to use the same retained receipt.
+  Existence of an unrelated successful payment is insufficient.
+
+For grants use the ticket irrespective of pack success. At equal
+public histories the prior tickets agree by the earlier public
+prefix induction. Their union of primitive sends and its finite
+closure are identical if those sends depend only on the common
+ticket, public route and chosen index skeleton. Hide the values
+of ungranted marks. Any previously issued payload that read the
+varied coordinate would already have granted it, contradicting
+its present hidden status by monotonicity. Hence the two previous
+payloads agree by evaluating the same field rule on the same
+visible values. Cached replies then agree by the first issuance
+or read that produced them. This argument requires the grant
+index skeleton, including the active branch and availability of
+each stored path, to stay fixed under the allowed move. A
+missing-entry test depending on an ungranted word would break it.
+
+## 4. Routing and the optional scan
+
+Install the chosen ticket table **before** calling scanRows.
+For t update only (rows t).signing.rows. Use the final pair
+(memberScan t).getD (0,0) and the final cache activity computed
+by poolInput on the scanInput row. There is no recursive demand
+for the updated ticket table in these projections at 16bdc0301.
+memberScan uses raw and ordinaryHash. scanInput updates pair,
+keep and fixed. ordinaryVector uses the seed and ordinaryHash.
+MenuSource.build replaces the selected input fields and keeps
+signing. The cache, the seed and the pair therefore agree
+pointwise before and after the table update. The revised
+eligibility in ReaderPoolLaw must also be chosen before this
+update using only source decisions.
+
+Instantiate scanOfMembers on the updated rows, and instantiate
+the menu supplier on **these** rows with the projected premises.
+This obtains MenuRows for the actual base, snapshot and trial
+without transporting a theorem between two different draws.
+Indeed the lookup can change the suffix path and the destination
+table, so pointwise equality of the resulting snapshots is not
+justified by equality of cache fields alone. With TraceReady
+replaced by the restricted control supplier, the same argument
+requires the pre-install E predicate to ignore signing.rows.
+Check this field when that supplier is instantiated.
+
+In ofCatalog keep scanAt as the defaulted pair equation through
+runMatch. On the chosen active signing prefix apply activeTop act
+sign scan. In the none case an issued sign contradicts the boot
+miss path. In the some case the equality is the required pair
+identity. Pass this successful equation to orderWitness's order
+supplier, topAgreement and the output proof in §2. This avoids
+assuming success on a usable row where no sign is issued.
