@@ -57,28 +57,40 @@ def main(root):
                 raise ValueError(("inspect partial output", m))
             t = pair["parse"](log, keep_failure=True)
             print(folder.name, m, "censored CPU real RSS", t[2]/100, t[3]/100, t[4])
-    count = 0
-    for job, rev, targets in [
-        ("20261231T100020-primary-gathercache1", candidate, quads[1:2]),
-        ("20261231T100020-primary-gathercache2", candidate, quads[:1]+quads[2:]+indices),
-        ("20261231T113703-astra-w22-gatherpositive3", positive, row3+[indices[3]]),
+    accepted = set()
+    for label, rev, targets in [
+        ("primary-gathercache1", candidate, quads[1:2]),
+        ("primary-gatherpos1", positive, [quads[1],row3[0]]),
+        ("primary-gathercache2", candidate, quads[:1]+quads[2:]+indices),
+        ("astra-w22-gatherpositive3", positive, row3+[indices[3]]),
     ]:
-        meta = root.parent/"done"/(job+".json")
-        if not meta.exists():
-            print(job, "no result")
-            continue
-        d = json.loads(meta.read_bytes())
-        if d["sha"]!=rev or sorted(d["probe"])!=sorted(targets):
-            raise ValueError(job)
-        if d.get("result")!="PASS":
-            print(job, "excluded", d.get("result","no result"))
-            continue
-        for m in targets:
-            t = audit(root/job, rev, m)
-            if m in controls:
-                print(m, "CPU saved", (controls[m][2]-t[2])/100)
-            count += 1
-    print("validated target processes", count, "of 19")
+        done = sorted((root.parent/"done").glob("*-"+label+".json"))
+        if not done:
+            print(label, "no result")
+        for meta in done:
+            job = meta.stem
+            d = json.loads(meta.read_bytes())
+            if d.get("result")!="PASS":
+                print(job, "excluded", d.get("result","no result"))
+                continue
+            if d["sha"]!=rev or sorted(d["probe"])!=sorted(targets):
+                raise ValueError(job)
+            folder = root/job
+            with (folder/"MANIFEST.tsv").open() as f:
+                records = {r["module"]:r for r in csv.DictReader(f, delimiter="\t")}
+            for m in targets:
+                row = records[m]
+                if row["sha256"]!=hashlib.sha256(source(rev,m)).hexdigest():
+                    raise ValueError(m)
+                key = (m,row["sha256"],row["trace"])
+                if row["state"]=="cached":
+                    print(job,m,"cached", "prior matched" if key in accepted else "unverified")
+                    continue
+                t = audit(folder, rev, m)
+                accepted.add(key)
+                if m in controls:
+                    print(m, "CPU saved", (controls[m][2]-t[2])/100)
+    print("validated source and trace combinations", len(accepted))
 
 if __name__=="__main__":
     main(Path(sys.argv[1]))
