@@ -186,3 +186,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.160 | Reached layer carry ac5b077bb pending queue | 2 | astra-w21 | medium | 8fb3f4749 ReaderReachedCarry2752.md | 0 | +4326 | 0 |
 | W21.161 | Reached launch target 3710e4afb pending queue | 2 | astra-w21 | low | 179883e40 ReaderReachedTarget2752.md | 0 | +66 | 0 |
 | W21.162 | Selected top trees 3d50fb2ac pending queue | 2 | astra-w21 | medium | 076f0d9f3 ReaderTopPicks2752.md | 0 | +4826 | 0 |
+| W21.163 | First pass top trees 86c6072ff pending queue | 2 | astra-w21 | medium | b06555d73 ReaderTopFirst2752.md | 0 | +7644 | 0 |
