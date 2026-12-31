@@ -9963,6 +9963,7 @@ globs = [
   "Uniform2752NonceReturnPopulation",
   "Uniform2752NonceReturnPrior",
   "Uniform2752NonceReturnRelation",
+  "Uniform2752NonceReturnWinner",
   "Uniform2752NonceReverse",
   "Uniform2752NonceRisk",
   "Uniform2752NonceRow",
