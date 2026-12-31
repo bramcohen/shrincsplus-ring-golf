@@ -29,7 +29,7 @@ namespace Sleep
 namespace PackedRates
 set_option maxHeartbeats 400000000
 set_option maxRecDepth 40000
-private def initialWords : Array ℕ := warmArray% 7 baseWord
+private def initialWords : Array ℕ := #[baseWord 0, baseWord 1, baseWord 2, baseWord 3, baseWord 4, baseWord 5, baseWord 6]
 
 def code (c : ℕ) := initialWords.getD c 0
 
