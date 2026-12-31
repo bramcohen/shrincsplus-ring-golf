@@ -8547,6 +8547,7 @@ globs = [
   "Uniform2752ProductBanks",
   "Uniform2752ProductBasis",
   "Uniform2752ProductEdges",
+  "Uniform2752ProductEntry",
   "Uniform2752ProductFold",
   "Uniform2752ProductItems",
   "Uniform2752ProductLeast",
