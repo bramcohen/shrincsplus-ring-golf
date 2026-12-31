@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 352. Stages 0 (0), 1 (0), 2 (17), 3 (63), 4 (0), 5 (265), 6 (7). Risk low (152), med (166), high (34).
+Total 367. Stages 0 (0), 1 (0), 2 (15), 3 (71), 4 (0), 5 (274), 6 (7). Risk low (163), med (170), high (34).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -29,7 +29,8 @@ average are separated from the scalar account choices.
 SignerPriceCheck2752.md at `6802cdd76` uses an all-stage surcharge and a
 tighter rate. Its conditional price supersedes the scalar example in 7.8.4.
 SignerCacheBudget2752.md at `b8f020cba` treats cache retention, pending saves
-and the upper directory under the walk invariant. The fresh machine comparisons remain at stage 2.
+and the upper directory under the walk invariant. SignerReplayPrice2752.md at `e3e5e8aae` gives the conditional replay and width accounts.
+The fresh machine comparisons remain at stage 2.
 
 The size figures count each present src module once from the named root by
 following import lines at `7861ba0a8`. They exclude external dependencies and
@@ -308,9 +309,16 @@ are already counted. Neither measurement certifies the final release.
 | 7.8.5.5.6 | Split each success price into the old good prefix and exceptional mass under the stage comparison | 7.8.5.5 | 3 | w2 | med | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.5.5.7 | Multiply the enlarged shortage term by the old miss bound on independent nondraw arrays | 7.8.5.5 | 3 | w2 | med | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.5.5.8 | Sum the two-sided 257-entry overflow term over the buckets of both children | 7.8.5.5 | 3 | w2 | low | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
+| 7.8.5.5.9 | Compare the joint fresh charge with the HT2 expression after summing over widths | 7.8.5.5 | 3 | w2 | med | S | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
 | 7.8.5.6 | Prove unexposed coordinates remain uniform conditional on each complete charged transcript | 7.8.5 | 3 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.5.6.1 | Partition on setup and completed replies so that T and the saved history are fixed | 7.8.5.6 | 3 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
-| 7.8.6 | Prove Replay on the shared part at each scan and level | 7.8 | 2 | w2 | high | L | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.5.6.2 | Read the retained length j and live counter bound at ScanAt | 7.8.5.6 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapState2752.lean |
+| 7.8.5.6.3 | Identify the actual call as index entry h n | 7.8.5.6 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapScan2752.lean |
+| 7.8.5.6.4 | Separate all earlier scan coordinates at fixed seed even across wrap | 7.8.5.6 | 5 | w2 | low | S | main 9b5586cc3 HonestSaltWire.lean |
+| 7.8.5.6.5 | Exclude current message reads by every other installed segment using the tag restriction | 7.8.5.6 | 3 | w2 | high | M | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
+| 7.8.5.6.6 | Apply the history filter with the bitmap, limits and log premises | 7.8.5.6 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapScan2752.lean |
+| 7.8.5.6.7 | Identify the installed filter with selectPhys | 7.8.5.6 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogLoop2752.lean |
+| 7.8.6 | Derive Replay at each level from installed outcomes, hard prefix prices and fresh tail inequalities | 7.8 | 3 | w2 | high | M | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
 | 7.8.6.1 | Compare successful flags on the shared upper prefix via shared_fails_low | 7.8.6 | 5 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignRowsReplay2752.lean |
 | 7.8.6.1.1 | Use shared_upper to find a record that passed all stages above the shared stratum | 7.8.6.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignRows2752.lean |
 | 7.8.6.1.2 | Compare outer success flags for the two digests under Shares 3 | 7.8.6.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogTarget2752.lean |
@@ -336,9 +344,15 @@ are already counted. Neither measurement certifies the final release.
 | 7.8.6.3.7.5 | Choose distinct resident banks at j and 5−j | 7.8.6.3.7 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerStage2752.lean |
 | 7.8.6.3.7.6 | Establish the bounded append outcome within 256 iterations | 7.8.6.3.7 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerCalls2752.lean |
 | 7.8.6.4 | Include every revisit in the conditional shared price using the reserve bounds | 7.8.6 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.6.5 | Use actual prior failures on the same hash without imposing the 26-count ReadyPhys premise | 7.8.6 | 3 | w2 | med | S | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
+| 7.8.6.5.1 | Recover earlier passing flags via compose_eval and passed | 7.8.6.5 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignRowsStages2752.lean |
+| 7.8.6.6 | Exclude earlier reached addresses at every fresh tail stage via shared_unreached | 7.8.6 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignRows2752.lean |
+| 7.8.6.7 | Bound shared mass jointly across widths by j times strat i | 7.8.6 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752PhysSelect.lean |
+| 7.8.6.8 | Apply the conditional fresh inequalities to the new carry after charging every repeated stage | 7.8.6 | 3 | w2 | med | S | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
+| 7.8.6.9 | Sum with the entire incoming fee and compare to weight times Sheet.shared | 7.8.6 | 3 | w2 | low | S | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
 | 7.8.7 | Set the owner account to W times the sheet owner coefficient | 7.8 | 3 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.7.1 | Use the actual width price at fixed digest before averaging | 7.8.7 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
-| 7.8.7.2 | Verify the width distribution and cache cost under the same history as StageLaws | 7.8.7 | 2 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.7.2 | Combine per-width cache prices with the joint digest law at the same live cut | 7.8.7 | 3 | w2 | med | M | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
 | 7.8.7.2.1 | Bound cache work at each exposed prefix under the one-fill and slot invariants | 7.8.7.2 | 3 | w2 | med | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.7.2.1.1 | Show a menu key fills at most once in the installed capped visit even when the answer is zero | 7.8.7.2.1 | 3 | w2 | med | M | bramcohen/w2-a5-census b8f020cba SignerCacheBudget2752.md |
 | 7.8.7.2.1.1.1 | Separate the zero chain charge of a hot advance before weakening | 7.8.7.2.1.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkAdvance2752.lean |
@@ -354,10 +368,12 @@ are already counted. Neither measurement certifies the final release.
 | 7.8.7.2.1.2.4 | Charge the root-child insert even on a rejected publication | 7.8.7.2.1.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkPublish2752.lean |
 | 7.8.7.2.1.3 | Count slot, cache, fixed and callback charges for widths 16, 32 and 64 | 7.8.7.2.1 | 3 | w2 | low | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.7.2.2 | Use width_law for each mark before applying the exclusion filter | 7.8.7.2 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Uniform2752DigestStep.lean |
-| 7.8.7.2.3 | Extend the nonnegative fresh majorant to all accepted digests before taking the mean | 7.8.7.2 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.7.2.3 | Extend the nonnegative fresh majorant to all accepted digests before taking the mean | 7.8.7.2 | 3 | w2 | med | S | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
 | 7.8.7.2.4 | Stop the earlier coupling at the capped index or first-full exit under the fresh assignment premise | 7.8.7.2 | 3 | w2 | med | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.7.2.4.1 | Instantiate the assignment of physical queries to distinct fresh tape coordinates before defects | 7.8.7.2.4 | 2 | w2 | high | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.7.2.4.2 | Invert the exchange of recorded queries and auxiliary words even at an earlier stopping decision | 7.8.7.2.4 | 3 | w2 | med | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
+| 7.8.7.2.5 | Bound joint fresh and width mass with fresh_le | 7.8.7.2 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752PhysSelect.lean |
+| 7.8.7.2.6 | Propagate affine dependence on owner price and apply the 6/5 correction only once | 7.8.7.2 | 3 | w2 | low | S | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
 | 7.8.8 | scans bounds the terminal mean by initial_quote | 7.8 | 5 | w2 | med | S | bramcohen/w12-cap-rate d4afffb0a SignLogCapMomentSteps2752.lean |
 | 7.8.8.1 | live_bound adds the skip, shared and fresh parts with Replay and OwnerCost | 7.8.8 | 5 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a SignLogCapMomentFlow2752.lean |
 | 7.8.8.2 | one_scan sums live levels with the frozen part and iterates to 2^25 | 7.8.8 | 5 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a SignLogCapMomentSteps2752.lean |
