@@ -31,6 +31,7 @@ def supports(defs):
 
 parts = supports(source("Alias29MarkRows"))
 files = subprocess.check_output(["git","ls-tree","--name-only",rev+":src"],text=True)
+excluded = set()
 rows = Counter()
 modules = Counter()
 digest = sha256()
@@ -50,6 +51,7 @@ for module in re.findall(r"^(Alias29MEval\d+)\.lean$",files,re.M):
         assert killed == (int(literal,16) == 0)
         rows["absent" if len(used)<4 else "split" if killed else "keep"] += 1
         if killed:
+            excluded.add(tuple(map(int,(b,s,d,k,a,c))))
             rows["terms"] += (8 if b=="1" else 10 if b=="2" else 9)**4
             assert b in {"1","2","8"}
             eliminated += 1

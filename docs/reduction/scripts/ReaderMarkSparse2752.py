@@ -23,11 +23,14 @@ for name,body in re.findall(r'def (mark[ABC]_\d+) .*?:=\n(.*?)\n\n',defs,re.S):
         guard,args,mult,e=m.groups()
         ts.append(('xyzw'.index(guard) if guard else 4,tuple('xyzwn'.index(x) for x in args.split()),int(mult)<< (136*int(e))))
     marks[name]=ts
+modules = {}
+all_terms = {}
 cases=collections.defaultdict(list)
 for file in files:
     if not re.fullmatch(r'Alias29MEval\d+\.lean',file):continue
     src=read(file[7:-5])
     for b,s,d,k,a,c,z in re.findall(r'markValue (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) base = \((0x[0-9a-f]+):Int\)',src):
+        modules[tuple(map(int,(b,s,d,k,a,c)))] = file
         cases[b,s,d].append((int(k),int(a),int(c),int(z,16)))
 tot=collections.Counter()
 computed = {}
@@ -66,6 +69,7 @@ for b,name,n,r in [('1','second',7,255),('2','middle',9,1445),('8','last',8,2025
             x=key+(n,)
             terms[val('markC_'+d,x),val('markA_'+s+d,x),val('markB_'+s+d,x)]+=h
         live=[(key,h) for key,h in terms.items() if h]
+        all_terms[int(b),int(s),int(d)] = live
         tot["groups"] += 1
         for k,a,c,z in rows:
             value = sum(h*C**k*A**a*D**c for (C,A,D),h in live)
