@@ -258,6 +258,20 @@ They are approaches, with the following premises still open.
 
 ## 6. Common member, label projection and physical order
 
+Rows 4.2.3.2, 4.2.3.2.1, 4.5.1.1.2, 4.5.1.3.2 and 4.5.1.3.2.1
+use paper proposals genuineAt and orderOfFirstTransfer below. The
+cut comparison requires the section 2 suffix, both eligible cuts
+and common carry and cache. eligibleCut is a paper interface in
+NonceTopAudit2752 at 745f07621. ReaderPhysicalSupport2752,
+ReaderPhysicalFitted2752 and ReaderPhysicalEligible2752 are notes
+on bramcohen/astra-w19-supplier at b34d1ad8e1. For Lean sources
+use bramcohen/astra-w22-nonce at 9882a9262b throughout this step.
+ReaderPhysicalSuccess2752 lines 44 and 97 give HasOffer and FirstTrial,
+ReaderPhysicalTrial2752 lines 27 and 32 give Shot.success and shot_iff
+(with the place equality), and ReaderPhysicalHit2752 line 15 gives
+sameOwnerEnd. The offer implication in the displayed transfer
+remains a premise.
+
 Use the definitions at 3d8d25f60 and the one-sided support
 selector in ReaderPhysicalSupport2752 on bramcohen/astra-w19-supplier
 at 231be21b3. In the namespace Installed.SignedRow use the
@@ -394,6 +408,17 @@ ReaderInstalledCatalogGrid2752 at 113930c70. It requires the
 following changes when combined with the newer reader definitions.
 
 ### Order of construction
+
+For rows 4.5.4, 4.5.4.2.8.1 and 4.5.4.2.8.1.2 the following
+scan_route and §8's Trial-indexed OnIssued and outputOfIssued are
+proposed interfaces. The argument requires the traced receipt and
+comparisons on that very issuance. On bramcohen/astra-w22-nonce
+at 9882a9262b use Uniform2752NoncePoolIndex.lean lines 90, 95 and
+101 for destinationAt, secretAt and commonCoins. Uniform2752NoncePoolCount
+uses these results. ReaderInstalledRunGrid2752 line 50 supplies
+activeTop there. The picked_words step in NonceLowerCallback2752
+and NonceLowerReceipt2752 is on paper. TransportedMember2752 and
+ReadPathFields2752 are notes on bramcohen/astra-w23-census at 30266bf139.
 
 Start with the input rows r having selector none. Write S r for
 scanRows r rules hb, using the matched ordinary table throughout.

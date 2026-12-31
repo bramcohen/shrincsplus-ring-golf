@@ -12,6 +12,17 @@ between the two assignments.
 
 ## 1. Relation at cache boundaries
 
+For 4.4.4 and 4.4.4.2 the relation EndpointPair and the move
+lemma below are proposals. Use the projected visit and ancestry
+hypotheses of §5 and the successful visible grants in
+ReaderVisibleGrants2752 §5. The Lean steps used by ReaderMiddleProbe2752
+§3 are on bramcohen/astra-w23-menu at fea73fa26. They are
+ReaderMenuChoice2752 lines 35 and 70 (probe_iff and transport),
+ReaderPartialProbe2752 line 17 (StableAt) and ReaderMenuGrid2752
+line 14 (partial_eM). They still require the pointwise cover,
+charge and conditional law. The fee here uses readerGamma.
+The later budget comparison uses readerGamma′.
+
 Use the namespace, opens and variables of SignLogA5MenuCache2752.
 
 ```lean

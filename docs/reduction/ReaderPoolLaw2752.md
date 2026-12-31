@@ -266,6 +266,11 @@ fill would defeat the reduced-record argument in §4.
 
 ## 6. A joint lift for the middle probe
 
+For 4.4.4.5.3, lift_coordinate below is a proposed identity.
+The Lean consumer is ReaderMenuMarginal2752.lean line 15 on
+bramcohen/astra-w23-menu at fea73fa26. The refinement assumes
+the stated conditional box masses for all destination indices.
+
 Row 4.4.4.5.3.1 concerns the law premise of request_eM at
 fea73fa26. Fix one step, so M and Z there are **one-step**
 values. The law quantifies over every function of the destination
