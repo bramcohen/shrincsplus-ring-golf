@@ -100,3 +100,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.74 | Replace Product shape 3 by R768 after W21.55 and W21.66 | 3 | astra-w21 | high | 866153e49 ReaderUnusedShape2752.md | 0 | +2000 | −190 |
 | W21.75 | Clip five remaining FullLow triangles after W21.65–66, 71 and 74 | 3 | astra-w21 | high | 4da06e37a ReaderClip2752.md | 0 | +5000 | −10 |
 | W21.76 | Certify one selector endpoint after W21.67–68 on 4804 rows | 3 | astra-w21 | high | 841bb0c6d ReaderEndpoint2752.md | 0 | +16000 | −40 |
+| W21.77 | Regenerate continuation words after ScalarWords from sparse choices | 3 | astra-w21 | high | d1c3893f6 ReaderEnvelope2752.md | 0 | −220000 | +50 |
