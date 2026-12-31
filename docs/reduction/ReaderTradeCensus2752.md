@@ -57,6 +57,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.46 | S compact signed bins with two-stage spreading instead of W19.44 | 2 | astra-w19 | high | ReaderEvalScatter2752.md and scripts/ReaderEvalScatter2752.py | 0 | +18000 | 0 |
 | W19.47 | S unmarked compact plane passes incremental on W19.46 | 2 | astra-w19 | high | ReaderEvalPlanes2752.md and scripts/ReaderEvalScatter2752.py | 0 | +6500 | 0 |
 | W19.48 | Alias29CachedRows trees and proofs excluding RHS tokens | 2 | astra-w19 | medium | ReaderCacheForms2752.md and scripts/ReaderCacheForms2752.py | 0 | −80000 | +20 |
+| W19.49 | Alias29Eval theorem forms with shared generator, excluding RHS | 2 | astra-w19 | medium | ReaderEvalForms2752.md and scripts/ReaderEvalForms2752.py | 0 | −6000 | +2 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
