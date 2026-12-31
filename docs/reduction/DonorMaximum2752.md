@@ -47,3 +47,7 @@ all prescribed subsets. A short list is used only in generating
 the candidate, never in validating it. An independent integer
 replay compares the eight fields per later slot, or 81,072 fields
 total, against the original donor table at 1db8df402.
+
+Run `python3 -I -B docs/reduction/scripts/DonorMaximum2752.py SRC`
+on the original src tree at 1db8df402. The first line is
+`10134 0 16`. The remaining lines give all eleven witness lists.
