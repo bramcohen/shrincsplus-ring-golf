@@ -294,3 +294,45 @@ agreement proof. A cheaper fallback is Snap.finish alone with
 finish_full_tip_writes available first. Header equality does not
 prove the new order works. Count only successful replacements in a
 new build, once, on a manifest carrying both proof families.
+
+## Incremental spacing
+
+Run `python3 -IB docs/reduction/scripts/SignerClosure2752.py --cuts --spacing PROJECTION`
+with the S projection used by GateVerdict2752 at bd854d335. The script
+checks the two manifest digests and uses the source length screen of
+NonceSpacing2752 at 9a50903ef. Length does not imply blob identity.
+
+| Scope | Files screened | Source B | Candidate B | After reverting largest 250 | Conditional B credited |
+|---|---:|---:|---:|---:|---:|
+| 7.10.1.4 S | 2528 | 10640924 | 122939 | 72908 | 61469 |
+| 7.10.1.7 extra signer | 1829 | 9345737 | 331299 | 194188 | 165649 |
+
+Each row has direction spend, zero μG and zero time credited. Risk
+is medium. The digest of the module, blob and count report is
+`9824ee3d6073882b8d912f38da2d22c844849d3ef847f30c1d59ff75e26ae277`.
+
+For S retain the verdict exclusions except the Sign prefix. Also
+exclude HT3Launch and SignLogCode2752. On 2496 non-Sign files take
+only spaces around =, →, ∧, ≤, ≥, ≠, ↔ and ∈ with the word or closing
+delimiter on the left and a word on the right as specified in
+SignerSpacing2752.py. These sites yield 115000 B. The 32 Sign files
+add 7939 B including 5755 B for colon, assignment and comma. This
+last class was already priced outside Sign. The script skips strings,
+comment lines, scopes, imports and diagnostic commands conservatively.
+Check syntax extensions and layout before accepting any edits.
+
+The extra group uses the same operators and punctuation on the
+post-cut signer prefixes in the script. Exclude every S module by
+name, the boot and HT3 walk families, HT3Launch and image and code
+files. This is a separate supplier scenario. Recount after other
+edits and never apply both estimates to one file. Half the gross
+rounded down allows the largest 250 reversions in each group. The
+floor before validation is zero. Preserve the working tree sources.
+In a submission copy require identical parsed commands modulo
+locations, then identical elaborated declarations and attributes.
+Restore ambiguous cases. Recheck the full verifier and kernel.
+
+The S manifest contains the five removable HT3Launch files from
+7.6.4 with total 24482 B, hence 20386 B after the allowance in S.
+Use 20414 B only in the supplier estimate. Neither the 236 direct
+refusal files nor the 204 old join files appear in this S manifest.

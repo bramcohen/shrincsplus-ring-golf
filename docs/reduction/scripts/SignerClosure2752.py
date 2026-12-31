@@ -287,6 +287,10 @@ def cuts(files, excluded, get, walk, redirects):
             if '--timings' in sys.argv:
                 measurements(removed, files, Path(sys.argv[sys.argv.index('--timings') + 1]))
         current = kept
+    if '--spacing' in sys.argv:
+        import runpy
+        helper = Path(__file__).with_name('SignerSpacing2752.py')
+        runpy.run_path(str(helper))['measure'](files, current, sys.argv[sys.argv.index('--spacing') + 1])
 
 
 def inventory():
