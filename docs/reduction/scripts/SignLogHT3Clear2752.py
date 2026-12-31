@@ -29,9 +29,7 @@ class Launch(Image):
 
 def check(src):
     old = (src / 'SignImage2752.lean').read_text()
-    code = src / 'SignLogCode2752.lean'
-    split = code.exists()
-    cap = (code if split else src / 'SignLogImage2752.lean').read_text()
+    cap = (src / 'SignLogCode2752.lean').read_text()
     vm = Launch(old)
     vm.reads = set()
     vm.payload = literal(old, 8)
@@ -39,13 +37,11 @@ def check(src):
     assert 'def image : Image := ⟨code, payload⟩' in old
     assert 'def image : Image := ⟨code, Signer.payload⟩' in cap
     code = literal(cap, 32)
-    expected = ('eb9d8170d58ff9752e434eea4de4a8845bdefaa05c47625c701eb69b5b951ce3' if split else
-                '955d7e95a00bbb87c045ea7448fe2069c636a1e6f1a8fcae43256b5a23a025b5')
-    assert sha256(code).hexdigest() == expected
+    assert sha256(code).hexdigest() == 'eb9d8170d58ff9752e434eea4de4a8845bdefaa05c47625c701eb69b5b951ce3'
     words = unpack('<8006I', code)
     diff = [i for i, (x, y) in enumerate(zip(vm.ops, words)) if x != y]
     listed = re.search(r'def changed : List Nat := \[([^]]+)\]', cap)[1]
-    assert diff == [int(i) for i in listed.split(',')] and len(diff) == (134 if split else 54)
+    assert diff == [int(i) for i in listed.split(',')] and len(diff) == 134
     lo, hi = (START-4096)//4, (STOP-4096)//4
     assert hi <= len(vm.ops) and vm.ops[lo:hi] == words[lo:hi]
     print('changed', len(diff), 'unchanged HT3 words', hi-lo, 'shared data', len(vm.payload), flush=True)

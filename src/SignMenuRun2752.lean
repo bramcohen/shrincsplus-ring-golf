@@ -392,28 +392,28 @@ def Table (s : MachineState) :=
   (∀ j < 1233, (s.getByte (MenuMiss.w (0xffb400+j))).toNat < 25) ∧
   (∀ j < 50, (s.getByte (MenuMiss.w (0xffb400+j))).toNat < 5)
 
-private theorem initialRead (input : ShrincsGolf.Input images2752.sizes .sign)
+private theorem initialRead (input : ShrincsGolf.Input legacy2752.sizes .sign)
     {n m : Nat} (hn : n ≤ 1233)
     (ok : ((image.data.drop (84*256)).take n).all (fun x => decide (x.toNat < m)) = true)
     (j : Nat) (hj : j < n) :
-    ((initialState images2752 .sign input).getByte (MenuMiss.w (0xffb400+j))).toNat < m := by
+    ((initialState legacy2752 .sign input).getByte (MenuMiss.w (0xffb400+j))).toNat < m := by
   have pos : 84*256+j < image.data.length := by rw [data_length]; omega
-  have rd : (initialState images2752 .sign input).getByte
+  have rd : (initialState legacy2752 .sign input).getByte
       (BitVec.ofNat 64 (dataBase image + (84*256+j))) = image.data[84*256+j] :=
-    initialState_sign_getByte_data images2752 input layout_ok size_lt_limit _ pos
+    initialState_sign_getByte_data legacy2752 input layout_ok size_lt_limit _ pos
   rw [base_eq,← Nat.add_assoc] at rd
   have atByte : j < ((image.data.drop (84*256)).take n).length := by
     rw [List.length_take,List.length_drop,data_length]
     omega
   have good := List.all_eq_true.mp ok _ (List.getElem_mem atByte)
   rw [List.getElem_take,List.getElem_drop] at good
-  change ((initialState images2752 .sign input).getByte
+  change ((initialState legacy2752 .sign input).getByte
     (BitVec.ofNat 64 (0xff6000 + 84*256 + j))).toNat < m
   rw [rd]
   exact of_decide_eq_true good
 
-theorem initial (input : ShrincsGolf.Input images2752.sizes .sign) :
-    Table (initialState images2752 .sign input) := by
+theorem initial (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    Table (initialState legacy2752 .sign input) := by
   have ok := checked
   rw [checkBytes,Bool.and_eq_true] at ok
   exact ⟨initialRead input (by decide) ok.1,initialRead input (by decide) ok.2⟩
@@ -443,8 +443,8 @@ theorem Table.bounds (tab : Table s) (v : Valid g) (deg : ∀ j < 2, MenuMiss.de
     rw [MenuMiss.nonce,MenuMiss.table,MenuMiss.add,Nat.add_assoc]
     exact tab.2 _ (by omega)
 
-theorem from_initial (q : Hash) (input : ShrincsGolf.Input images2752.sizes .sign)
-    (keep : Keeps (initialState images2752 .sign input) s)
+theorem from_initial (q : Hash) (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (keep : Keeps (initialState legacy2752 .sign input) s)
     (pc : s.pc = 0x6da8) (p : Ports s) (v : Valid (Cached.args s))
     (deg : ∀ j < 2, MenuMiss.degree s j ≤ 7) :
     PaidSign.Piece image q (Returned (Cached.args s) s) s (price (Cached.args s) s) :=

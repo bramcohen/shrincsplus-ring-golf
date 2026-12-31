@@ -604,7 +604,19 @@ theorem flatten_streamNodeWf (h : Hash) (T : List (Node × Node × Node)) :
         exact hs'
 
 theorem root_nodes_cover : ∀ k, 2 ≤ k → k < 824 → k ∈ rootShapes.1.nodes ++ rootShapes.2.nodes := by
-  decide +kernel
+  let L := rootShapes.1.nodes ++ rootShapes.2.nodes
+  have sub : L.toFinset ⊆ Finset.Ico 2 824 := fun k hk =>
+    Finset.mem_Ico.mpr (root_nodes.2 k (List.mem_toFinset.mp hk))
+  have len : L.length = 822 := by
+    unfold L
+    decide +kernel
+  have eq : L.toFinset = Finset.Ico 2 824 := by
+    apply Finset.eq_of_subset_of_card_le sub
+    rw [List.toFinset_card_of_nodup root_nodes.1, Nat.card_Ico, len]
+  intro k lo hi
+  exact List.mem_toFinset.mp (eq.symm ▸ Finset.mem_Ico.mpr ⟨lo,hi⟩ : k ∈ L.toFinset)
+
+#print axioms root_nodes_cover
 
 theorem flatten_root_streamNodeWf (h : Hash) (T : List (Node × Node × Node)) {x : Half}
     (hl : St.StreamWf h T rootShapes.1 x.l) (hr : St.StreamWf h T rootShapes.2 x.r) :

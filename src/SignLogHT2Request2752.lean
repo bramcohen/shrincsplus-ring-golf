@@ -60,7 +60,7 @@ theorem Live'.request (live : Live' entry h mark inv (n+1) (k+1) st s)
     (pay : Paying s t (2^25 - (n+1)) a p) (heap : HT3.Children s) :
     ∃ u w j c, Steps image t j c w ∧ j ≤ 5833 ∧ c ≤ 6058 ∧
       HT2Entry entry h st s u w n k a p ∧ Request A s u p n k .ht2 w := by
-  rw [initial_sign_eq input] at high
+  rw [legacy_initial input] at high
   obtain ⟨u,v,_,_,_,_,_,hit,old,run,table,_,prev⟩ :=
     begin_requests_framed support live.1 input high (selected select) pay heap
   have base := (pay.keep .x2 (by decide)).trans live.1.target.state
