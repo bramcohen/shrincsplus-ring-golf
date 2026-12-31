@@ -50,3 +50,43 @@ cuts. Tests must cover each H0,H2,H4 and OK descendant,
 axiom reports and peak memory. Sharing elaboration may save
 time, but selector reduction and the new import can cost time.
 The 30 s allowance is a proposed limit, with no measurement.
+
+## Optional shorter high words
+
+| ID | Stage | Owner | Evidence | μG | B | CPU s |
+|---|---|---|---|---:|---:|---:|
+| PHZ | paper, after PH only | astra-w20 | ProfileShared2752.py expand | 0 | −60000 | +30 pilot allowance |
+
+For each z let n be the population count of mask. Split into n
+limbs of width w starting at the low end. Each observed limb
+is positive. Write it as an odd m shifted left by t bits. Let
+b be the bit length of m. Both t and b fit in one byte. Pack
+the low limb first with t, b, then b bits of m followed by
+the next record. Replace only when the full call including
+arguments is shorter than the old numeral.
+
+```lean
+def expand (w : Nat) : Nat → Nat → Nat
+  | 0, _ => 0
+  | n+1, z =>
+    let b := (z >>> 8) % 256
+    let x := ((z >>> 16) % (1 <<< b)) <<< (z % 256)
+    x + (expand w n (z >>> (16+b)) <<< w)
+```
+
+For an encoded list of length n this recovers the original
+word. Induct on the list. The empty list encodes zero. In the
+step, the two bytes are recovered by shifts and remainders.
+Since m is less than 2^b, removing the header and taking the
+low b bits gives m, while dropping all 16+b bits gives exactly
+the encoded tail. Apply induction and the base-2^w expansion.
+Keep restore, scan and all existing checks unchanged.
+
+The script checks all 8623 limbs and verifies each decoded
+integer against its original. Select 69 and 132 arms, saving
+9903 and 60309 B before a 10212 B reserve. SHA256 of all PH
+lines after this substitution in the same order is
+`57e7bb478a7c4f2e974c7907ca950060873441fc83ed54a66062bf2758280ab8`.
+The 8369 selected limbs may be decoded repeatedly. If a timed
+pilot exceeds 30 extra CPU seconds, spend these bytes to keep
+the PH literals. No timing credit or kernel check claimed.
