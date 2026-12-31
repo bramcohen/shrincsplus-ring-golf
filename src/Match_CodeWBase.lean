@@ -635,3 +635,4 @@ end
 end ShrincsGolfCandidate.CodeW.Mean
 
 end
+-- probe mintest 1231

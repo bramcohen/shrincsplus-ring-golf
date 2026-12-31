@@ -118,3 +118,4 @@ theorem forecast73 : Forecast 73 cap73 gaps73 := ⟨valid73,by decide +kernel⟩
 #print axioms forecast28
 #print axioms forecast73
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave
+-- probe mintest 1231

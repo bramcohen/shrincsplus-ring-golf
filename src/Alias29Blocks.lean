@@ -248,3 +248,4 @@ theorem j21 (s : MachineState) : (b21.res.toState s).pc = 4944#64 := rfl
 #print axioms run0
 #print axioms run5
 end Alias29.Images.Hot
+-- probe mintest 1231

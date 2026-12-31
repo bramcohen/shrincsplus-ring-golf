@@ -25,3 +25,4 @@ def Spec.game {P : _root_.Alias29.U2754.DigestP.Point} (u : Spec P) : Game Answe
     Wide.Scan2754P.event_mono P,u.other⟩
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P
+-- probe mintest 1231

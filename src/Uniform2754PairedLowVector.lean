@@ -25,3 +25,4 @@ def row9 (B : Rates) := memo (fun _ f k x y z =>
   let L := fun d => canon (clipped n d y) (fun r => lite B f k x r d)
   compose 16 9 8 n y z L (ceiling9 B f k))
 end Alias29.PairLite.Tape.P1
+-- probe mintest 1231

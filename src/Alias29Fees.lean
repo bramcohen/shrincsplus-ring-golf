@@ -419,3 +419,4 @@ theorem paid_search {i : ℕ} (hi : i < 8) {v p : ℝ}
 #print axioms paid_search
 #print axioms all_fees
 end Alias29.SearchCost
+-- probe mintest 1231
