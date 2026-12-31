@@ -2213,3 +2213,6 @@ the root pair by top scan determinism (using §47 in the second case).
 The selected predicate in Paid gives the pick. Transport both parts
 of PaidOrder by §48 in the second case and keep the actual salt and
 digest. No equality of startup states across messages is asserted.
+
+ReaderInstalledOfferOrder2752 transcribes ReturnedOffer.paidOrder
+and orderAtOffer. Verification pending.
