@@ -8548,6 +8548,7 @@ globs = [
   "Uniform2752ProductBasis",
   "Uniform2752ProductEdges",
   "Uniform2752ProductFold",
+  "Uniform2752ProductPhysical",
   "Uniform2752ProductRankPaid",
   "Uniform2752ProductScalarFold",
   "Uniform2752ProductSupport",
