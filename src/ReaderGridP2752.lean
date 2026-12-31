@@ -1,4 +1,5 @@
 import ReaderPlace2752
+import ReaderSignal2752
 
 /-! Shared support for the population reader path. -/
 

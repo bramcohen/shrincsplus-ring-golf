@@ -1,24 +1,7 @@
-import ReaderPath2752
+import ReaderPlace2752
 
-/-! The four-family gate in the conclusion-transfer form (R7, referee B2).
-
-The helpers `prescribed_canon`, `tableword4` and `bg_reduce` are applied at a model table `T₀`.
-Their conclusions are then moved to the actual pre-exchange table `T`, which agrees with `T₀`
-only off the free set `N = N0 Δ (N1 fams)`.  Each conclusion is read only at cells outside `N`,
-and the disjointness `GateDisj` places them there:
-* `prescribed_off`: decoded nonseed deep cells at the genuine operand are not `FreeDeep`, and they
-  are not in `N1` because gated cells are not deep.
-* `tableword_off`: prescribed gated cells are not `FreeGate` and not deep.
-* `bgform_off`, `background_off`: non-deep forms and non-gated queries are outside both parts.
-* `tableword4_cells`: `TableWord` for `fams4` from premises at **decoded prescribed** cells only
-  (quarter, middle candidates, recorded, upper).  It can replace `tableword4` at either table.
-* `ReaderGateOff`, `coupledFour2752_off`: the gate with `T₀`, `hN : ∀ q ∉ N, T q = T₀ q` and the
-  helper premises at `T₀`.  Coupled holds at the actual `T`.
-
-Left to the instance (R7): choosing `T₀` and proving the helper premises there, the agreement
-`hN`, the reclassification of deleted middle cells (`MData.decode` excludes `.none`, so they
-leave the middle gate and are background or free), and that no physical hit is lost by it.
--/
+/-! Transport the four-family gate from the model table to the actual
+table outside the free set, then apply the placement coupling. -/
 
 set_option autoImplicit false
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
@@ -93,33 +76,6 @@ theorem tableword_off (tw : TableWord fams T₀) : TableWord fams T := by
     rw [e] at e'
     cases e'
     exact np ps
-
-include gd hN in
-theorem bgform_off (sk : SecretKey) (bf : BgForm Δ sk T₀) : BgForm Δ sk T := by
-  intro q dn f ng
-  rw [hN q ?_]
-  · exact bf q dn f ng
-  apply not_mem_N0
-  · rintro ⟨c, e, _⟩
-    rw [dn] at e
-    cases e
-  · rintro ⟨s, e, _⟩
-    exact (gd q s e).2 f
-
-omit gd in
-include hN in
-theorem background_off (bg : Query → BitVec 256) (sk : SecretKey)
-    (bk : Background fams bg Δ sk T₀) : Background fams bg Δ sk T := by
-  intro q dn nf gn ng
-  rw [hN q ?_]
-  · exact bk q dn nf gn ng
-  apply not_mem_N0
-  · rintro ⟨c, e, _⟩
-    rw [dn] at e
-    cases e
-  · rintro ⟨s, e, _⟩
-    rw [gn] at e
-    cases e
 
 end transfer
 
@@ -214,36 +170,55 @@ variable {V : Type} (G : ReaderGateOff sz K V)
 abbrev ReaderGateOff.fams : Fin 4 → Family sz K :=
   fams4 (K := K) G.U G.R G.Q G.zavail G.M G.hid G.vs G.fi G.vo G.un G.pl
 
+def ReaderGateOff.toPlace (G : ReaderGateOff sz K V) : ReaderGateP sz K V where
+  Δ := G.Δ
+  allSites := G.allSites
+  Q := G.Q
+  zavail := G.zavail
+  M := G.M
+  hid := G.hid
+  vs := G.vs
+  fi := G.fi
+  vo := G.vo
+  un := G.un
+  R := G.R
+  U := G.U
+  pl := G.pl
+  bg := G.bg
+  T := G.T
+  sk := G.sk
+  ho := G.ho
+  hb := G.hb
+  rs := G.rs
+  us := G.us
+  place := by
+    have gd := gate_disj4 G.U G.R G.Q G.zavail G.M G.hid G.vs G.fi G.vo G.un G.pl G.Δ G.rs G.us
+    have tw := tableword4_cells (K := K) G.U G.R G.Q G.zavail G.M G.hid G.vs G.fi G.vo G.un G.pl
+      G.T₀ G.hQ G.cw G.hR G.hU
+    refine ⟨prescribed_off G.fams G.Δ G.T G.T₀ gd G.hN (prescribed_canon G.Δ G.T₀ G.hD),
+      tableword_off G.fams G.Δ G.T G.T₀ gd G.hN tw,?_⟩
+    intro q dn gn ng
+    refine (G.hN q ?_).trans (G.hT q dn gn (fun i => ng (G.hI q i)))
+    apply not_mem_N0
+    · rintro ⟨c,e,_⟩
+      rw [dn] at e
+      cases e
+    · rintro ⟨s,e,_⟩
+      rw [gn] at e
+      cases e
+
 /-- **R7**, conclusion-transfer form: `Coupled` at the actual table `T`. -/
 theorem coupledFour2752_off (x : K × Coord → Label) {n : ℕ} (t : Raw sz Bool) (d : Tp n)
     (pg : Programs sz) :
     Coupled pg G.sk (destS (schema G.Δ) (N0 G.Δ (N1 G.fams)) t x G.sk G.T d)
-      ((schema G.Δ).service d) t x (InputEvent G.Δ x t d (OtherEvent G.fams G.Δ x t d)) n := by
-  have gd := gate_disj4 G.U G.R G.Q G.zavail G.M G.hid G.vs G.fi G.vo G.un G.pl G.Δ G.rs G.us
-  have bf0 : BgForm G.Δ G.sk G.T₀ := by
-    intro q dn f ng
-    have gn : gateAt G.fams q = none := by
-      cases e : gateAt G.fams q with
-      | none => rfl
-      | some s => exact absurd f (gd q s e).2
-    rw [G.hb]
-    exact G.hT q dn gn (fun i => ng (G.hI q i))
-  have bk0 : Background G.fams G.bg G.Δ G.sk G.T₀ :=
-    fun q dn _ gn ng => G.hT q dn gn (fun i => ng (G.hI q i))
-  have tw0 := tableword4_cells (K := K) G.U G.R G.Q G.zavail G.M G.hid G.vs G.fi G.vo G.un G.pl G.T₀
-    G.hQ G.cw G.hR G.hU
-  exact coupled_full4 G.U G.R G.Q G.zavail G.M G.hid G.vs G.fi G.vo G.un G.pl G.bg G.Δ x t G.sk d
-    G.T pg G.ho gd
-    (prescribed_off G.fams G.Δ G.T G.T₀ gd G.hN (prescribed_canon G.Δ G.T₀ G.hD))
-    (bgform_off G.fams G.Δ G.T G.T₀ gd G.hN G.sk bf0)
-    (tableword_off G.fams G.Δ G.T G.T₀ gd G.hN tw0)
-    (background_off G.fams G.Δ G.T G.T₀ G.hN G.bg G.sk bk0)
+      ((schema G.Δ).service d) t x (InputEvent G.Δ x t d (OtherEvent G.fams G.Δ x t d)) n :=
+  coupledFour2752_place G.toPlace x t d pg
 
+#print axioms not_mem_N0
 #print axioms prescribed_off
 #print axioms tableword_off
-#print axioms bgform_off
-#print axioms background_off
 #print axioms tableword4_cells
+#print axioms ReaderGateOff.toPlace
 #print axioms coupledFour2752_off
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
