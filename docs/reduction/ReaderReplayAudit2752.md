@@ -98,3 +98,25 @@ ReportRepair needs the previous intermediate tree before report
 cleanup. The current trees no longer contain that input. No new
 claim is made for this superseded repair or for untested variants.
 There are no price changes.
+
+## W21.111 inventory integration check
+
+The grouping script now uses git archive of 113930c70 to read the
+historical Measure and Installed files. A plain directory glob
+would miss these files on main. The entire grouping output is
+byte-identical to the original, including the 38 changed groups.
+The ten runnable entries which reach WorkerThreeColumns through
+Python now declare their Git prerequisite. Its source pin 3390f1aff
+is an ancestor of the main revision above.
+
+In a temporary directory take main 1c37db3f2 Markdown, Python and
+manifest files and apply only the new Reader Markdown, Python
+and TSV paths from this branch. Preserve all existing files.
+Append the 87 new manifest sections beginning at ReaderBinBalance2752.
+The inventory check using tools/replay_notes.py --check passes
+for 464 entries before this operation and 551 after it. With the
+Git objects available but no src tree in the temporary directory,
+ReaderGroups2752 and ReaderGuardCases2752 both pass. This checks
+the manifest composition and those two replays only. It does not
+establish that all referenced historical revisions will be
+available to a shallow checkout.

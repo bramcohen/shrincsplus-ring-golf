@@ -2379,10 +2379,13 @@ commits = ["552d8ff54b644a9497848e1e1f58c4b89a1bd5e2"]
 lines = ["extended (1793516, 664.465)"]
 
 [ReaderEmptyCuts2752]
+needs = ["git"]
 note = "ReaderEmpty2752.md"
 lines = ["Quartets 2003"]
 
 [ReaderGroups2752]
+needs = ["git"]
+commits = ["113930c70915d27987adb075cce456f6b809adfa"]
 note = "ReaderMeasureBudget2752.md"
 lines = ["8611fed3f444bdceba41d42ffe5a195c16d749d769f8f36deda7ea4dac500f09 48 77 45376 42912"]
 
@@ -2399,14 +2402,17 @@ commits = ["b8ee8499f868fb856f0aab9bf7360bf66f202434"]
 lines = ["4 Counter({'products': 1100909, 'checks': 19448, 'fields': 3432})", "5 Counter({'products': 938981, 'checks': 19448, 'fields': 3432})"]
 
 [ReaderGuard2752]
+needs = ["git"]
 note = "ReaderGuard2752.md"
 lines = ["13566 664734 41 1210 4b70e5b0f87b10ac7580bbdde3138579680807b625de9889dd416d1f0ef072a7"]
 
 [ReaderIntervalCuts2752]
+needs = ["git"]
 note = "ReaderSplitInterval2752.md"
 lines = ["Quartets 1979"]
 
 [ReaderMetadata2752]
+needs = ["git"]
 note = "ReaderMetadata2752.md"
 lines = ["{'groups': 675, 'edges': 5138, 'shifts': 37904, 'quota': 1700, 'cells': 33, 'oldGroups': 13565, 'oldEdges': 143042, 'oldShifts': 1029124} 306e9b914f157478f7e7e121490fb49603a4e294e292784cfb8d48b3e67f9528"]
 
@@ -2423,6 +2429,7 @@ commits = ["113930c70915d27987adb075cce456f6b809adfa", "782f528e2a6a2cf07d66b548
 lines = ["19 45074 59 42", "17 75370 55 25"]
 
 [ReaderGuardCases2752]
+needs = ["git"]
 note = "ReaderGuardCases2752.md"
 lines = ["7011 3135 2375 95651a7bce6473da84582f1c64318f4ebe2bd1b796a40744c885764ea4b40769"]
 
@@ -2433,14 +2440,17 @@ commits = ["077168a8b659d52d9a938ddc3794e369ad7d50a0", "113930c70915d27987adb075
 lines = ["Measure 32 16128 42138 113", "Installed 34 17551 72923 90"]
 
 [ReaderOffer2752]
+needs = ["git"]
 note = "ReaderOffer2752.md"
 lines = ["{'keys': 16439, 'keyPairs': 766591, 'keyTerms': 421198, 'reads': 1033798, 'offers': 89283, 'pairs': 3347222, 'terms': 1489078} 1e9c0db829352ae54f90451923b4fda7e9b6d8dc8fd59f6263095c4dc2c389ee"]
 
 [ReaderPrefixCuts2752]
+needs = ["git"]
 note = "ReaderPrefix2752.md"
 lines = ["868010 755021 112989 109546 24530"]
 
 [ReaderQuartet2752]
+needs = ["git"]
 note = "ReaderQuartet2752.md"
 lines = ["4 788 2253 14 252336 374144"]
 
@@ -2451,10 +2461,12 @@ commits = ["6263f64d0bab010f015a326d050f72f4b62a9686"]
 lines = ["Counter({'old': 2891669, 'dots': 452600, 'steps': 395195, 'bills': 57405, 'rows': 5336, 'width': 1646, 'cells': 33}) 3d9c0ca60c80157ba171049ff267605f323ecee1f2830e98b952ba54345e9fa4"]
 
 [ReaderShiftMergeCuts2752]
+needs = ["git"]
 note = "ReaderShiftMerge2752.md"
 lines = ["447623 395551"]
 
 [ReaderSlices2752]
+needs = ["git"]
 note = "ReaderCombined2752.md"
 lines = ["7831 d7a11760344e0d78c2418c1cdb2c8b8577db2cbcbb73f8dea48f4b88f0ebc8c1"]
 

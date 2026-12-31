@@ -1,5 +1,8 @@
 """Candidate common declaration scopes. Does not read dependency information."""
-from pathlib import Path
+from pathlib import PurePosixPath
+import io
+import subprocess
+import tarfile
 from hashlib import sha256
 from itertools import combinations
 
@@ -9,8 +12,8 @@ ReceiptSteps ReceiptSplit OfferOrder OrderBudget OrderTrace Sequence
 Win Orders FirstOrder""".split()}
 
 
-def prefix(p):
-    lines = p.read_text().splitlines(keepends=True)
+def prefix(data):
+    lines = data.decode().splitlines(keepends=True)
     start = next(i for i, x in enumerate(lines) if x.startswith('namespace '))
     scope = lines[start]
     closing = 'end ' + scope[len('namespace '):]
@@ -37,10 +40,16 @@ def common(a, b):
 
 def plan():
     groups = {}
-    for kind in ('Measure', 'Installed'):
-        for p in sorted(Path('src').glob(f'Reader{kind}*2752.lean')):
-            if p.stem not in skip:
-                groups[p.stem,] = prefix(p), p.stat().st_size, 0
+    archive = subprocess.check_output([
+        "git", "archive", "113930c70915d27987adb075cce456f6b809adfa",
+        "src/ReaderMeasure*2752.lean", "src/ReaderInstalled*2752.lean",
+    ])
+    with tarfile.open(fileobj=io.BytesIO(archive)) as files:
+        for entry in files:
+            name = PurePosixPath(entry.name).stem
+            if entry.isfile() and name not in skip:
+                data = files.extractfile(entry).read()
+                groups[name,] = prefix(data), len(data), 0
     assert len(groups) == 125 and sum(x[1] for x in groups.values()) == 413134
     while True:
         choices = []
