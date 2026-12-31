@@ -3,7 +3,7 @@
 This replaces the LiveData and VectorCache wiring of the
 support selector. File names refer to the W22 sources at
 f6b0ab195. Use the prefix Uniform2752Nonce for file stems.
-The two consumers to target are SourceData in SourceData and
+The two consumers to target are CacheEvidence in Supplier and
 InactiveRanks in InactiveCount. Both allow an arbitrary cache.
 In particular the latter mentions neither a physical reading
 chosen by an existential test on all ranks nor a trace plan.
@@ -21,8 +21,9 @@ by the checked successful observations of §3 using the direct
 columns of ReaderPhysicalNormalizedLists at 09c3cd9b1. The
 owner first bit in the mask has no validation or Nodup gate.
 
-Form source t with the raw, profile, cap, release and grantHide
-expressions in poolInput, replacing cache by c t. In the row
+Form source t with the raw, profile, cap and grantHide
+expressions in poolInput, replacing cache by c t and release
+by the frozen member-specific function from NoncePriorRelease. In the row
 retain m t with the following extensions to its input.
 
 * Add extraRecorded (c t) to recorded by disjunction. This
@@ -53,19 +54,20 @@ before any back, destination, completion or receipt is selected.
 Room must be for rs itself. Use poolReadout there, obtaining
 back and u. Write idx = u.index, base z = (idx z).1.
 
-## SourceData at these rows
+## Direct CacheEvidence at these rows
 
 Take profile and cap from baseRules as in poolFields.
 For fields at z,ok set t = indexAt rs Q sites back ⟨z.1,ok⟩.
 Use memberRaw rs Q sites back u z ok and
 (memberTape rs Q sites back z ok).trans (u.tapeAt z).
 Rewrite the two arguments of rules by these equalities. The
-three projections release, profile and cap now agree with the
-base projections. This argument reuses the proof of fields,
-without the TraceReady argument of poolFields.
+two projections profile and cap now agree with the base
+projections. Keep the raw equality for the packet comparison.
+Use this restricted fields proof without TraceReady. No equality
+of releases follows from equality of base.
 
-For agree take y,z,uy,uz,p,eq,same,r,ne,active exactly as in
-SourceData. Compare each ordinary observation at r with its
+For agree take y,z,uy,uz,p,eq,same,r,ne,active as in the agree
+field of CacheEvidence. Compare each ordinary observation at r with its
 own installed focused observation as in NonceIsolated §Filtered
 table. The comparison on the second side splits on **its own**
 activity. On each inactive branch the preceding RecordsLeaf,
@@ -95,10 +97,14 @@ For Supplier.Agrees use the following four conclusions.
    messages y z uy uz p same at this profile and cap, then
    evaluate the function equality at the given history and slot.
 
-This constructs info : SourceData source hb Q sites back inside
-base raw (fun b => (baseRules rules b).release). Put ev =
-sourceEvidence applied to info. Its cache at t reduces to c t.
-No equality on unvisited ranks is used on the active side.
+Define ev : CacheEvidence rs Q sites back inside base directly.
+Use cache t = c t, hide t = (source t).hide, the two base
+projections and the agree proof above. For supplied take
+(source t).supplied hb t.val.2.2.1 and rewrite its profile
+and cap by the two fields equations. This is the supplied
+proof of sourceEvidence with the unused release conjunct
+removed. No equality on unvisited ranks is used on the active
+side. No SourceData or global UpperRows witness is required.
 
 ## InactiveRanks without VectorCache
 
@@ -146,14 +152,23 @@ dependency on an arbitrary choice of a matching reading.
 
 ## Interface to section five
 
-Take the final proof of vectorPopulation starting at its
-sourceEvidence and sourceBefore lines with source fixed above.
-Use the InactiveRanks proof here for links. Call inactivePopulation
-at rs with the same fromColumns and preBasis. This avoids any
-generalization of the old Vectors.Uses or Certified predicates.
+Use NonceSplice at ffa5d0298 from the readout onward with
+rs and ev above. In its LocalFacts construction use ev.supplied
+and the two directions of ev.agree as described there. Keep the
+old member's release at the old history for its auxiliary view.
+Do not call inactivePopulation directly since it requires global
+UpperRows. Instead in the body after construction of locality
+use runPopulation on the specialized RunGrid. In the clear,
+j, first case of InactiveCount, trialOff excludes an unusable
+draw. Apply unkept and trialKept to obtain off, then evaluate
+our InactiveRanks at z,u₀,p,j,first.2.2.2.2.2.2.2,off.
+After g.atKeep the two conjuncts give Count.fromCache its
+success and Extracts. The last premise follows by rewriting
+off with (ev.supplied z u₀).active.
+
 The construction is conditional on the upper and issued-visit
 projections, the checked traversal and full-word replay,
 the installation hypotheses including Fixed where used, and
-the external inputs to inactivePopulation including PriorEvidence.
+the separate RunGrid and prior arguments of NonceSplice.
 It does not establish Room, the size identity or a probability
 estimate for the focused decision.
