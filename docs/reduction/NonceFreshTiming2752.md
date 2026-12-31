@@ -174,3 +174,9 @@ At primary's request use both the profB and pilotB references. For each bundle l
 The last two columns are thresholds, not observations. For the selected sample the pooled estimate is 1 − sum(K)/765.59 and the sensitivity result is 1 − sum(K)/691.30. B009 contributes about 76% of the matched control CPU, so include individual shares with the pooled value. Do not average the three percentages equally. A failed job or changed axiom report requires separate review before any forecast update.
 
 The matched minifier control is P-20261231T075148-primary-minctl1. Use that job ID as argument four of NonceMinTest2752.py.
+
+### Queue rejection of mintest1
+
+The job entered the queue's bad directory before any build manifest or process log was produced. It supplies no timing, proof or axiom evidence. The matched report with minctl1 still queued has SHA256 0c1f5372806782243ba13a4d2b78a5bfa810bfcbcefe5bd0b8c71efa8b22646b and zero pairs. No CPU difference is available.
+
+Rechecking the queue's staged source snapshot of 6259 files produced 17 scanner hits and 15 distinct flagged files across the scanner and queue regular expression. None of the ten probes was flagged directly. Twelve macro lines occur in Alias29PreBlocks, Alias29PreTools, Alias29SrBatch, Alias29SrBatchUBlk, Alias29SrSort, Alias29TreeLeafBase, Alias29TreePoly, Alias29TreeStep and Uniform2754ChainWarmProofTraceWildCore. All nine files are on the W17 rewrite list. Five substring matches in AdaptivePoissonDom come from the identifier relab. Five further expression matches are prose in MixedChainRounds, Uniform2754ChainRepairPhysicalPiece, Uniform2754HighSourceOrderedEventBox, Uniform2754HighSourceTurnExact and Uniform2754LightSleepyPascal. Any revised submission requires its own source check and queue result.

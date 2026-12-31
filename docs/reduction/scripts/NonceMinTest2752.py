@@ -66,7 +66,11 @@ def inspect(folder, m, expected, arm):
 
 def done(key, sha=None):
     p=builds.parent/"done"/(key+".json")
-    if not p.is_file():return "open"
+    if not p.is_file():
+        for d, label in (("bad","rejected"),("withdrawn","withdrawn"),("incoming","queued"),("running","running")):
+            if (builds.parent/d/(key+".json")).is_file():
+                return label
+        return "unknown"
     meta=json.loads(p.read_bytes())
     if sha and meta["sha"]!=sha:raise ValueError(key)
     return meta["result"]
@@ -108,5 +112,5 @@ with out.open("x") as dest:
                   baseline=baseline,minified=measured,status=status)
         print(json.dumps(data,sort_keys=True),file=dest)
         print(m,len(old),len(small),len(commands(old)),len(commands(small)),len(baseline),cpu,test,status)
-print("pairs",pairs,"CPU delta",delta)
+print("pairs",pairs,"CPU delta",delta if pairs else "unavailable")
 print("SHA256",hashlib.sha256(out.read_bytes()).hexdigest())
