@@ -1,6 +1,6 @@
 # Heavy bills for 2752
 
-517 steps. Stages 0=0, 1=15, 2=13, 3=175, 4=93, 5=196, 6=25. Risks low=204, med=289, high=24.
+517 steps. Stages 0=0, 1=0, 2=28, 3=175, 4=93, 5=196, 6=25. Risks low=204, med=289, high=24.
 
 Expanded dependency inventory. Each quantified family counts once. A stage on a conditional theorem measures the implication alone. Its suppliers are counted separately. The physical bills concern one target and labelled helper draws. No comparison between two trials occurs here. Resource rows feed the global gates and assign no independent allowance.
 
@@ -505,27 +505,27 @@ Evidence names refer to src or docs/reduction at 9b5586cc3 unless a branch and r
 | 3.5.5.6 | spillTotal separately pays 21242 | 3.5.5 | 6 | astra-w20 | low | S | Uniform2752LargeDirect.lean |
 | 3.5.5.7 | dateBounds and finalCap give 114961936 | 3.5.5 | 6 | astra-w20 | low | S | Uniform2752LargeDirect.lean |
 | 3.5.6 | LargePort.heavy combines Physical and Arithmetic for the scaled bill | 3.5 | 6 | astra-w20 | low | S | Uniform2752LargeDirect.lean |
-| 3.6 | Fit the heavy proof into the global resource gates | 3 | 1 | astra-w20 | high | M | HeavyResourceChecks2752.md |
-| 3.6.1 | Account for the heavy contribution to the 32 MiB closure | 3.6 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
-| 3.6.1.1 | Measure the additional bytes in the transitive source closure of the heavy supplier | 3.6.1 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
+| 3.6 | Fit the heavy proof into the global resource gates | 3 | 2 | astra-w20 | high | M | HeavyGateEstimate2752.md |
+| 3.6.1 | Account for the heavy contribution to the 32 MiB closure | 3.6 | 2 | astra-w20 | high | S | HeavyGateEstimate2752.md |
+| 3.6.1.1 | Measure the additional bytes in the transitive source closure of the heavy supplier | 3.6.1 | 2 | astra-w20 | high | S | HeavyGateEstimate2752.md |
 | 3.6.1.1.1 | Count the 592 new Heavy*2752.lean files at aa5d12e5a against 9b5586cc3 as 1539521 source bytes (direct computation) | 3.6.1.1 | 2 | astra-w20 | low | S | astra-w20-heavy aa5d12e5a versus 9b5586cc3 |
-| 3.6.1.1.2 | Measure reachable files and additional dependencies at the eventual assembled revision (direct computation) | 3.6.1.1 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
+| 3.6.1.1.2 | Measure reachable files and additional dependencies at the eventual assembled revision (direct computation) | 3.6.1.1 | 2 | astra-w20 | high | S | HeavyGateEstimate2752.md |
 | 3.6.1.1.3 | Estimate front sieve source at 0.6 MB shared plus 1.7 MB across twenty rates (direct computation) | 3.6.1.1 | 2 | astra-w20 | low | S | RetainedFrontSieve2752.md |
 | 3.6.1.1.4 | Deduplicate the seven snapshot inventories by path to obtain 846 files and 14466734 bytes (direct computation) | 3.6.1.1 | 2 | astra-w20 | low | S | HeavyResourceChecks2752.md |
-| 3.6.1.2 | Deduplicate against the rest of the root and compare the complete closure to 32 MiB (direct computation) | 3.6.1 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
-| 3.6.2 | Account for the heavy contribution to the 10 h check | 3.6 | 1 | astra-w20 | high | M | HeavyResourceChecks2752.md |
-| 3.6.2.1 | Measure queued validation time for sweep certificates | 3.6.2 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
-| 3.6.2.1.1 | Count 1170 directed sweep passes and 12870 block actions before sharing (direct computation) | 3.6.2.1 | 2 | astra-w20 | low | S | HeavyResourceChecks2752.md |
-| 3.6.2.2 | Measure queued validation time for first and middle certificates counting shared modules once | 3.6.2 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
+| 3.6.1.2 | Deduplicate against the rest of the root and compare the complete closure to 32 MiB (direct computation) | 3.6.1 | 2 | astra-w20 | high | S | HeavyGateEstimate2752.md |
+| 3.6.2 | Account for the heavy contribution to the 10 h check | 3.6 | 2 | astra-w20 | high | M | HeavyGateEstimate2752.md |
+| 3.6.2.1 | Measure queued validation time for sweep certificates | 3.6.2 | 2 | astra-w20 | high | S | HeavyGateEstimate2752.md |
+| 3.6.2.1.1 | Count 1170 directed sweep passes and 12870 block actions before sharing (direct computation) | 3.6.2.1 | 2 | astra-w20 | low | S | HeavyGateEstimate2752.md |
+| 3.6.2.2 | Measure queued validation time for first and middle certificates counting shared modules once | 3.6.2 | 2 | astra-w20 | high | S | HeavyGateEstimate2752.md |
 | 3.6.2.2.1 | Estimate front sieve kernel time with cached dependencies at 8 + 65 minutes (direct computation) | 3.6.2.2 | 2 | astra-w20 | low | S | RetainedFrontSieve2752.md |
-| 3.6.2.3 | Measure queued validation time for the 408 packed final cells | 3.6.2 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
+| 3.6.2.3 | Measure queued validation time for the 408 packed final cells | 3.6.2 | 2 | astra-w20 | high | S | HeavyGateEstimate2752.md |
 | 3.6.2.3.1 | Estimate only the final 3672 products, 408 sums and 51 middle tests at 4–40 seconds under the stated operand assumption (direct computation) | 3.6.2.3 | 2 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavyLean2752.md |
-| 3.6.2.3.2 | Measure the queued cost of producing the operands, including the shared prefix fold (direct computation) | 3.6.2.3 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
-| 3.6.2.3.3 | Count 741603853 emissions over 6120 layers in the optional integer probe (direct computation) | 3.6.2.3 | 2 | astra-w20 | med | S | HeavyResourceChecks2752.md |
-| 3.6.2.4 | Compare complete root elapsed time on the prescribed host with 10 h (direct computation) | 3.6.2 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
-| 3.6.3 | Check the 24 GiB per-module ceiling for the heavy dependencies | 3.6 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
-| 3.6.3.1 | Measure maximum module memory for retained histories and certificates | 3.6.3 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
+| 3.6.2.3.2 | Measure the queued cost of producing the operands, including the shared prefix fold (direct computation) | 3.6.2.3 | 2 | astra-w20 | high | S | HeavyGateEstimate2752.md |
+| 3.6.2.3.3 | Count 741603853 emissions over 6120 layers in the optional integer probe (direct computation) | 3.6.2.3 | 2 | astra-w20 | med | S | HeavyGateEstimate2752.md |
+| 3.6.2.4 | Compare complete root elapsed time on the prescribed host with 10 h (direct computation) | 3.6.2 | 2 | astra-w20 | high | S | HeavyGateEstimate2752.md |
+| 3.6.3 | Check the 24 GiB per-module ceiling for the heavy dependencies | 3.6 | 2 | astra-w20 | high | S | HeavyGateEstimate2752.md |
+| 3.6.3.1 | Measure maximum module memory for retained histories and certificates | 3.6.3 | 2 | astra-w20 | high | S | HeavyGateEstimate2752.md |
 | 3.6.3.1.1 | Record the largest reported front sieve component peak at 6.6 GB (direct computation) | 3.6.3.1 | 2 | astra-w20 | low | S | RetainedFrontSieve2752.md |
-| 3.6.3.2 | Measure maximum module memory for packed lanes and final certificates | 3.6.3 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
-| 3.6.3.2.1 | Count 74427 live entries at the largest logged layer in that probe (direct computation) | 3.6.3.2 | 2 | astra-w20 | med | S | HeavyResourceChecks2752.md |
-| 3.6.3.3 | Check each heavy module peak against 24 GiB (direct computation) | 3.6.3 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
+| 3.6.3.2 | Measure maximum module memory for packed lanes and final certificates | 3.6.3 | 2 | astra-w20 | high | S | HeavyGateEstimate2752.md |
+| 3.6.3.2.1 | Count 74427 live entries at the largest logged layer in that probe (direct computation) | 3.6.3.2 | 2 | astra-w20 | med | S | HeavyGateEstimate2752.md |
+| 3.6.3.3 | Check each heavy module peak against 24 GiB (direct computation) | 3.6.3 | 2 | astra-w20 | high | S | HeavyGateEstimate2752.md |
