@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 436. Stages 0 (0), 1 (0), 2 (7), 3 (104), 4 (0), 5 (318), 6 (7). Risk low (198), med (198), high (40).
+Total 447. Stages 0 (0), 1 (0), 2 (7), 3 (106), 4 (0), 5 (327), 6 (7). Risk low (203), med (204), high (40).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -36,6 +36,9 @@ conditional on the installed packet, cache, cursor and judge invariants.
 
 SignerActiveCache2752.md at `0e21823da` identifies the active owner
 premise required to combine the counted and unpriced menu lemmas.
+
+SignerSelectedExit2752.md at `29dcf1cc2` checks the optional tighter
+terminal charge. The base calculation retains its original 154 blocks.
 
 The size figures count each present src module once from the named root by
 following import lines at `7861ba0a8`. They exclude external dependencies and
@@ -298,12 +301,23 @@ are already counted. Neither measurement certifies the final release.
 | 7.8.3.3 | Establish initial as stopped or live at level zero | 7.8.3 | 3 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.3.4 | Establish terminal at 2^25 by the scan guard | 7.8.3 | 3 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.3.5 | Establish dominates by charging every physical operation through the final output or rejection | 7.8.3 | 3 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.3.5.1 | Close the selected owner suffix at zero blocks after charging the successful callback | 7.8.3.5 | 3 | w2 | med | S | bramcohen/w2-a5-census 29dcf1cc2 SignerSelectedExit2752.md |
+| 7.8.3.5.1.1 | Include the last offer query, judge and return within the one-block debit | 7.8.3.5.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkOffer2752.lean |
+| 7.8.3.5.1.2 | Apply the selected continuation at a paid edge under the child and no-veto premises | 7.8.3.5.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkPay2752.lean |
+| 7.8.3.5.1.3 | Extract the returned codec, path length and ready opening from SelectedReturn | 7.8.3.5.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogOwnerRow2752.lean |
+| 7.8.3.5.1.4 | Close rejection at PC 0x136c with zero blocks | 7.8.3.5.1 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapGuard2752.lean |
+| 7.8.3.5.1.5 | Close packing failure with status_fail | 7.8.3.5.1 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogOwnerStatus2752.lean |
+| 7.8.3.5.1.6 | Close packing success with status_pass | 7.8.3.5.1 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogOwnerStatus2752.lean |
+| 7.8.3.5.1.7 | Specialize selected_segment to False with 84945 ordinary cycles | 7.8.3.5.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogOwnerCycles2752.lean |
+| 7.8.3.5.1.8 | Bound actual remaining compressions by FixedSegment.sound at any remaining fuel | 7.8.3.5.1 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 VerificationFixedHash.lean |
+| 7.8.3.5.2 | Close either retry status up to the next cut with zero further blocks | 7.8.3.5 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean |
 | 7.8.4 | Instantiate the numeric Sheet at all 15 live levels | 7.8 | 3 | w2 | med | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.4.1 | Compute nonneg for all three gain factors | 7.8.4 | 3 | w2 | low | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.4.2 | Compute start from V₀ ≤ 20323.937922 ≤ 20324 with the four-stage surcharge | 7.8.4 | 3 | w2 | low | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.4.3 | Check step at each level with upward rounding and positive denominators | 7.8.4 | 3 | w2 | low | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.4.4 | Bound R by 1 + 29613841 / 10^13 and compute upward powers by repeated squaring | 7.8.4 | 3 | w2 | low | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.4.5 | Pay the hard success surcharge Dᵢ Bᵢ at all four stages and compare the terminal estimate to 65536 | 7.8.4 | 3 | w2 | low | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
+| 7.8.4.6 | Check the optional zero-block suffix and a uniform margin of 154 blocks per paid attempt | 7.8.4 | 3 | w2 | low | S | bramcohen/w2-a5-census 29dcf1cc2 SignerSelectedExit2752.md |
 | 7.8.5 | Prove StageLaws on the same finite sample and trace | 7.8 | 3 | w2 | high | M | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
 | 7.8.5.1 | Freeze both fee and status after stopping to keep the quote unchanged | 7.8.5 | 3 | w2 | low | S | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
 | 7.8.5.2 | Bound skip by the level-dependent mass including previous exclusions | 7.8.5 | 3 | w2 | med | M | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
