@@ -2264,3 +2264,7 @@ missing = "Requires the literal selection witnesses at e9265d769"
 [FrontTotal2752]
 note = "FrontTotal2752.md"
 missing = "Requires the twenty MainR modules at 3ebc95883"
+
+[FrontSplit2752]
+note = "FrontSplit2752.md"
+missing = "Requires the main and extra arms and rowL at 3ebc95883"
