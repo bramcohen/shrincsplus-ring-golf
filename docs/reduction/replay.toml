@@ -2080,3 +2080,7 @@ missing = "The three frozen S ledgers and five private reach snapshots are exter
 [SizeRoutes2752]
 note = "SizeRoutes2752.md"
 missing = "The FullScope ledgers, transport sources and historical tree data are external inputs"
+
+[MarkStripe2752]
+note = "MarkStripe2752.md"
+missing = "The frozen alphabet source blob is an external input"
