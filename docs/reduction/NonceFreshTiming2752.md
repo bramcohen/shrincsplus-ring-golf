@@ -1,0 +1,21 @@
+# Fresh queue timings from the import pilot batch
+
+The 20261231T042812 primary jobs on 4fd523b6f86c7a495f31254fd762e377de77f5c6 passed. Each compiled one target and used an imports-only wrapper without a timing. The manifest lists that wrapper as build. Exclude it. Times below are seconds for the named Lean process. RSS is the maximum resident set in bytes.
+
+| Target | User | System | CPU | Real | RSS | Cached dependencies |
+|---|---:|---:|---:|---:|---:|---:|
+| WholePilotB003 | 98.77 | 4.96 | 103.73 | 120.99 | 6919290880 | 19 |
+| WholePilotB032 | 51.92 | 5.75 | 57.67 | 90.14 | 7196590080 | 857 |
+| WholePilotB009 | 516.14 | 13.76 | 529.90 | 552.05 | 6250086400 | 9 |
+
+The paired comparison awaits orig003, 17 targets at e6ad88d472fca62d7e73fd7456cfba3821a1605c. Subtract the 17-target sums from the merged user, system and CPU. Compare maximum per-process RSS, without summing peaks. The sum of process elapsed seconds is distinct from elapsed time when original jobs overlap. Do not use queue service minutes as process timings.
+
+## Reproduction
+
+Run scripts/NonceFreshTiming2752.py under isolated Python with the queue builds directory and a fresh output TSV. It loads the clock parser from NoncePairMeasurement2752.py. The optional third argument overrides the UTC job-name cutoff 20261231T042812. For earlier jobs it also includes fresh log files modified since that instant, marked earlier. This captures long-running jobs that straddle the boundary. Use only status timed for successful measurements, requiring state build, one clock record, RSS, matching source hash and object. A failed process can still have time and peak data. Keep it separate. Rows for cached, blocked, absent or incomplete logs carry no success credit.
+
+The first table snapshot SHA256 is dae3f3c3d85bebae2657b46b7cbab9012196f32332ad0e2d3e5d63faa3f1f545. In addition to the three bundles it contains one measured dependency of amineowner6 and its failed SignLogOwnerRing2752 process at 16777510912 B. Thirteen earlier jobs supply 1232 successful and 21 failed records. Rerun for new results. Archive changes can change this digest.
+
+Run scripts/NonceFreshIncrement2752.py with the I16 REPORT at 04cc3692e, the new timing TSV and a fresh incremental path. This snapshot adds 38 exact matches to the previous 305, leaving 7885 unknowns. The additional clipped sum is 3.62 seconds. Increment SHA256 1ce4173eb3d1dfb63d9085ed7b57a660db01a8b26e80a6bbc08569d256b1187f. Later increments produced against the same frozen I16 reference replace this increment rather than accumulating. No change to the census projection here.
+
+W22.I21 | Fresh process timing coverage | stage 2 | astra-w22 | high extrapolation risk | this note | 0 μG | 0 incremental B | 0 incremental CPU s.
