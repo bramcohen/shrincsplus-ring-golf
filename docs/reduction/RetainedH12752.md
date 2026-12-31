@@ -190,8 +190,12 @@ computed quote. By [DeepFull §2](Uniform2754WorkerThreeDeepFull.md),
 
 The lower bounds on the two floors are 1518252 and 29459. This gives
 exactly `firstPrice` and `midPrice` as upper bounds. At that pair
-the recomputed early and middle quotes are below 46833662.780 and
-1367698.589 ticks, against 46833664 and 1367699. The middle spill
+the retained weighted totals are below 46833662.781 and 1367698.589
+ticks for the original lists. Rounding the entries upward in steps
+of 2^201 gives totals below 46833662.796 and 1367698.596 ticks.
+Both versions fit the prices 46833664 and 1367699, even with one
+tick reserved from the early price. See [the rational interval
+checks](QuoteList2752.md) for the two sets of lists. The middle spill
 is absent here. The consumer pays it once through the marked
 exceptional-event bound, using the same T for every date.
 
