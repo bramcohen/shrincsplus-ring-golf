@@ -8,6 +8,45 @@ from itertools import product
 from pathlib import Path
 import re
 text=(Path(__file__).resolve().parents[3]/"src/Alias29Alphabet.lean").read_text()
+source=(Path(__file__).resolve().parents[3]/"src/LateDirectTables.lean").read_text()
+def unpack(part):
+    it=iter(re.findall(r'if j < (\d+) then|(0x[0-9a-fA-F]+)',part))
+    out=[]
+    def tree():
+        k,w=next(it)
+        if w:
+            out.append(int(w,16))
+        else:
+            tree()
+            assert len(out)==int(k)
+            tree()
+    tree()
+    assert not list(it)
+    return out
+heads,body=map(unpack,source.split('def poolTable : Table where')[1].split('body j :='))
+def field(xs,w,j):
+    return xs[j//256]>>(w*(j%256)) & ((1<<w)-1)
+def price(pos,j):
+    h=field(heads,28,pos)
+    a=(h>>5)&31
+    if not a<=j<a+(h&31):return 0
+    x=field(body,21,(h>>10)+j-a)
+    q=x>>11
+    return x if q<2 else (2048+x%2048)<<(q-1)
+checks=0
+def compare(name,s,d,i,R,values):
+    global checks
+    f=4-s if s else (4 if name=="middle" else 5)
+    T=R**29
+    for o,X in enumerate(values):
+        Z=max(0,X)
+        for k in range(29-d):
+            Z,A=divmod(Z,T)
+            p=1740*(f-1)+4*((k+d)*(k+d+1)//2+k)+2*i+o
+            for j in range(k+d+1):
+                A,r=divmod(A,R)
+                assert r<=price(p,j),(f,k,d,i,o,j,r,price(p,j))
+                checks+=1
 for name,n,cap in [("second",255,6),("middle",1445,8),("last",2025,7)]:
     table=int(re.search("def "+name+r" : Nat := (0x[0-9a-fA-F]+)", text)[1],16)
     pts=Counter()
@@ -59,6 +98,7 @@ for name,n,cap in [("second",255,6),("middle",1445,8),("last",2025,7)]:
                 R=1+n*tariff((t,t,t,t),s,i,d,1,False)*sum((16*n)**k for k in range(L+1))
                 if R==1:
                     assert (i and (s or d<2))
+                    compare(name,s,d,i,R,[0,0])
                     continue
                 terms=[]
                 for pt,c in pts.items():
@@ -68,5 +108,9 @@ for name,n,cap in [("second",255,6),("middle",1445,8),("last",2025,7)]:
                         terms.append(f'{w:x} {a+b*R:x} {int(pt[3]<t)}')
                 data=f'{R:x} {L} {len(terms)}\n'+'\n'.join(terms)+'\n'
                 run=subprocess.run([sys.argv[1]],input=data.encode(),capture_output=True,check=True)
+                _,outside,inside=run.stdout.split()
+                a,b=int(outside,16),int(inside,16)
+                compare(name,s,d,i,R,[a+b,-b])
                 print(name,s,d,i,len(terms),R.bit_length(),sha256(run.stdout).hexdigest(),flush=True)
                 print(name,s,d,i,run.stderr.decode().strip(),file=sys.stderr,flush=True)
+print("comparisons",checks,file=sys.stderr)
