@@ -8876,6 +8876,7 @@ globs = [
   "Uniform2752RetainJointDefs",
   "Uniform2752RetainLateRates",
   "Uniform2752RetainMajorant",
+  "Uniform2752RetainMode",
   "Uniform2752RetainPair",
   "Uniform2752RetainPairFee",
   "Uniform2752RetainPairPrices",
