@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 367. Stages 0 (0), 1 (0), 2 (15), 3 (71), 4 (0), 5 (274), 6 (7). Risk low (163), med (170), high (34).
+Total 420. Stages 0 (0), 1 (0), 2 (7), 3 (100), 4 (0), 5 (306), 6 (7). Risk low (195), med (186), high (39).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -30,7 +30,9 @@ SignerPriceCheck2752.md at `6802cdd76` uses an all-stage surcharge and a
 tighter rate. Its conditional price supersedes the scalar example in 7.8.4.
 SignerCacheBudget2752.md at `b8f020cba` treats cache retention, pending saves
 and the upper directory under the walk invariant. SignerReplayPrice2752.md at `e3e5e8aae` gives the conditional replay and width accounts.
-The fresh machine comparisons remain at stage 2.
+SignerHTPrice2752.md at `a99b5562b` prices the old HT arrays.
+SignerFreshArrays2752.md at `e2055d5c3` supplies the paper comparison
+conditional on the installed packet, cache, cursor and judge invariants.
 
 The size figures count each present src module once from the named root by
 following import lines at `7861ba0a8`. They exclude external dependencies and
@@ -271,7 +273,7 @@ are already counted. Neither measurement certifies the final release.
 | 7.7.5.2 | Compute the remaining allowance after skip at (i+1,j) | 7.7.5 | 5 | w2 | low | S | bramcohen/w12-cap-reserve ccebffd66 SignLogCapReserve2752.lean |
 | 7.7.5.3 | Compute the allowance after payment at (i+1,j+1) including 8924590 blocks and 2773897842 ordinary cycles | 7.7.5 | 5 | w2 | low | S | bramcohen/w12-cap-reserve ccebffd66 SignLogCapReserve2752.lean |
 | 7.7.5.4 | Compute totals of 138672206 blocks and 50692089955 ordinary cycles giving 68719476735 cycles | 7.7.5 | 5 | w2 | low | S | bramcohen/w12-cap-reserve ccebffd66 SignLogCapReserve2752.lean |
-| 7.8 | Establish the installed signing compression moment for each fixed secret | 7 | 2 | w2 | high | L | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8 | Derive the signing compression moment for each fixed secret from the installed trace comparisons | 7 | 3 | w2 | high | L | bramcohen/w2-a5-census e2055d5c3 SignerFreshArrays2752.md |
 | 7.8.1 | Apply SignLogCapMomentAverage2752.average with path, fit, cover, key, covers, setup, laws, replay and owner | 7.8 | 5 | w2 | med | S | bramcohen/w12-cap-rate d4afffb0a SignLogCapMomentAverage2752.lean |
 | 7.8.1.1 | Use keygen path and fit from 7.2.3 and 7.2.4 | 7.8.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Top2752KeygenTieFull.lean |
 | 7.8.1.2 | Supply cover by including the lifted keygen tree footprint in D | 7.8.1 | 3 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
@@ -295,21 +297,64 @@ are already counted. Neither measurement certifies the final release.
 | 7.8.4.3 | Check step at each level with upward rounding and positive denominators | 7.8.4 | 3 | w2 | low | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.4.4 | Bound R by 1 + 29613841 / 10^13 and compute upward powers by repeated squaring | 7.8.4 | 3 | w2 | low | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.4.5 | Pay the hard success surcharge Dᵢ Bᵢ at all four stages and compare the terminal estimate to 65536 | 7.8.4 | 3 | w2 | low | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
-| 7.8.5 | Prove StageLaws on the same finite sample and trace | 7.8 | 2 | w2 | high | L | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
-| 7.8.5.1 | Freeze both fee and status after stopping to keep the quote unchanged | 7.8.5 | 3 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
-| 7.8.5.2 | Bound skip by the level-dependent mass including previous exclusions | 7.8.5 | 3 | w2 | med | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.5 | Prove StageLaws on the same finite sample and trace | 7.8 | 3 | w2 | high | M | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
+| 7.8.5.1 | Freeze both fee and status after stopping to keep the quote unchanged | 7.8.5 | 3 | w2 | low | S | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
+| 7.8.5.2 | Bound skip by the level-dependent mass including previous exclusions | 7.8.5 | 3 | w2 | med | M | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
 | 7.8.5.3 | Set the first upper account using gain 0 and loss 0 after the owner estimate | 7.8.5 | 3 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.5.4 | Set the second upper account using gain 1 and loss 1 | 7.8.5 | 3 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
-| 7.8.5.5 | Bound the actual fresh charge by the HT2 account using all four conditional laws | 7.8.5 | 2 | w2 | high | L | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
-| 7.8.5.5.1 | Bound the fresh HT2 success and failure indicators under exposed replies | 7.8.5.5 | 2 | w2 | high | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
-| 7.8.5.5.2 | Bound the fresh HT1 indicators after observing HT2 | 7.8.5.5 | 2 | w2 | high | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
-| 7.8.5.5.3 | Bound the fresh HT0 indicators after observing HT2 and HT1 | 7.8.5.5 | 2 | w2 | high | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
-| 7.8.5.5.4 | Bound the actual fresh owner indicators using 7.8.7.2 under the incoming carry | 7.8.5.5 | 2 | w2 | high | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
+| 7.8.5.5 | Bound the actual fresh charge by the HT2 account using all four conditional laws | 7.8.5 | 3 | w2 | high | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.5.5.1 | Bound the fresh HT2 success and failure indicators under exposed replies | 7.8.5.5 | 3 | w2 | high | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.5.5.1.1 | Identify the HT2 tree, tip weight and two child tables | 7.8.5.5.1 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752LowTables2P3.lean |
+| 7.8.5.5.1.2 | Check the HT2 root bill at the screened count | 7.8.5.5.1 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752LowTables2Root.lean |
+| 7.8.5.5.1.3 | Bound the HT2 root with the 47325 block fee and strict multiplier | 7.8.5.5.1 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752LowTables2Root.lean |
+| 7.8.5.5.1.4 | Combine HT2 setup and first-list cost through the last offer at 617736 plus the geometric factor | 7.8.5.5.1 | 3 | w2 | med | S | bramcohen/w2-a5-census a99b5562b SignerHTPrice2752.md |
+| 7.8.5.5.1.5 | Identify HT2 actual packets, carry and conditional charge up to the first defect | 7.8.5.5.1 | 3 | w2 | high | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.5.5.2 | Bound the fresh HT1 indicators after observing HT2 | 7.8.5.5 | 3 | w2 | high | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.5.5.2.1 | Identify the HT1 tree, tip weight and two child tables | 7.8.5.5.2 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752LowTables1P6.lean |
+| 7.8.5.5.2.2 | Check the HT1 root bill at the screened count | 7.8.5.5.2 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752LowTables1Root.lean |
+| 7.8.5.5.2.3 | Bound the HT1 root with the 52775 block fee and strict multiplier | 7.8.5.5.2 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752LowTables1Root.lean |
+| 7.8.5.5.2.4 | Combine HT1 setup and first-list cost through the last offer at 970458 plus the geometric factor | 7.8.5.5.2 | 3 | w2 | med | S | bramcohen/w2-a5-census a99b5562b SignerHTPrice2752.md |
+| 7.8.5.5.2.5 | Identify HT1 actual packets, carry and conditional charge up to the first defect | 7.8.5.5.2 | 3 | w2 | high | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.5.5.3 | Bound the fresh HT0 indicators after observing HT2 and HT1 | 7.8.5.5 | 3 | w2 | high | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.5.5.3.1 | Identify the HT0 tree, tip weight and two child tables | 7.8.5.5.3 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752LowTables0P3.lean |
+| 7.8.5.5.3.2 | Check the HT0 root bill at the screened count | 7.8.5.5.3 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752LowTables0Root.lean |
+| 7.8.5.5.3.3 | Bound the HT0 root with the 46327 block fee and strict multiplier | 7.8.5.5.3 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752LowTables0Root.lean |
+| 7.8.5.5.3.4 | Combine HT0 setup and first-list cost through the last offer at 616738 plus the geometric factor | 7.8.5.5.3 | 3 | w2 | med | S | bramcohen/w2-a5-census a99b5562b SignerHTPrice2752.md |
+| 7.8.5.5.3.5 | Identify HT0 actual packets, carry and conditional charge up to the first defect | 7.8.5.5.3 | 3 | w2 | high | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.5.5.4 | Bound the actual fresh owner indicators using 7.8.7.2 under the incoming carry | 7.8.5.5 | 3 | w2 | high | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.5.5.4.1 | Transfer old ordinal values to the projected owner function tape preserving its uniform marginal | 7.8.5.5.4 | 3 | w2 | med | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.5.5.4.2 | Coarsen each endpoint without losing the matching bits | 7.8.5.5.4 | 5 | w2 | low | S | main 9b5586cc3 Uniform2754CallsChain.lean |
+| 7.8.5.5.4.3 | Verify balanced low residues through nine bits | 7.8.5.5.4 | 5 | w2 | low | S | main 9b5586cc3 Alias29Scan.lean |
+| 7.8.5.5.4.4 | Bound demanded cold fills by the two all-matching private prefix lengths | 7.8.5.5.4 | 3 | w2 | med | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.5.5.4.5 | Pay Weighted.offered using ownerPrice at the screened mean | 7.8.5.5.4 | 5 | w2 | med | S | main 9b5586cc3 Uniform2752OwnerTables.lean |
+| 7.8.5.5.4.6 | Combine width-specific fixed overhead and the exact fee via links | 7.8.5.5.4 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752StrictCalls.lean |
+| 7.8.5.5.4.7 | Match the actual owner search through success to needed on the old good event | 7.8.5.5.4 | 3 | w2 | high | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
 | 7.8.5.5.5 | Sum the two outcomes after conditioning separately on each successful fibre | 7.8.5.5 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.5.5.6 | Split each success price into the old good prefix and exceptional mass under the stage comparison | 7.8.5.5 | 3 | w2 | med | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.5.5.7 | Multiply the enlarged shortage term by the old miss bound on independent nondraw arrays | 7.8.5.5 | 3 | w2 | med | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.5.5.8 | Sum the two-sided 257-entry overflow term over the buckets of both children | 7.8.5.5 | 3 | w2 | low | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.5.5.9 | Compare the joint fresh charge with the HT2 expression after summing over widths | 7.8.5.5 | 3 | w2 | med | S | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
+| 7.8.5.5.10 | Establish the strict geometric price on the independent old HT arrays | 7.8.5.5 | 3 | w2 | med | M | bramcohen/w2-a5-census a99b5562b SignerHTPrice2752.md |
+| 7.8.5.5.10.1 | Derive Table by Cert.sound for each certified child | 7.8.5.5.10 | 5 | w2 | med | S | main 9b5586cc3 Uniform2752ChildRepairTree.lean |
+| 7.8.5.5.10.2 | Induct on Levels after exposing each parent rectangle before the child costs | 7.8.5.5.10 | 3 | w2 | med | S | bramcohen/w2-a5-census a99b5562b SignerHTPrice2752.md |
+| 7.8.5.5.10.3 | Enclose R times 2^64 by zS_rate for the two certificate endpoints | 7.8.5.5.10 | 5 | w2 | low | S | main 9b5586cc3 Alias29SearchRates.lean |
+| 7.8.5.5.10.4 | Obtain positivity and the upper bound one for the tilted parameter | 7.8.5.5.10 | 5 | w2 | low | S | main 9b5586cc3 Uniform2754ChainServiceNewJoint.lean |
+| 7.8.5.5.10.5 | Apply geo_tilt to truncated offers including exhaustion | 7.8.5.5.10 | 5 | w2 | low | S | main 9b5586cc3 Alias29PortGeo.lean |
+| 7.8.5.5.10.6 | Bound demand past a rectangle by geo_pT | 7.8.5.5.10 | 5 | w2 | low | S | main 9b5586cc3 Alias29PortGeo.lean |
+| 7.8.5.5.10.7 | Show the survival curve is antitone by extending both lists | 7.8.5.5.10 | 5 | w2 | low | S | main 9b5586cc3 Alias29PortJoint.lean |
+| 7.8.5.5.10.8 | Instantiate sv_le on Fin d for each nonbinary modulus | 7.8.5.5.10 | 5 | w2 | low | S | main 9b5586cc3 Alias29PortGeo.lean |
+| 7.8.5.5.10.9 | Telescope the monotone child table increments through the last possible half-step | 7.8.5.5.10 | 3 | w2 | low | S | bramcohen/w2-a5-census a99b5562b SignerHTPrice2752.md |
+| 7.8.5.5.10.10 | Pay the telescoped sum by checkBill_ok with actual left and right tables | 7.8.5.5.10 | 5 | w2 | med | S | main 9b5586cc3 Uniform2754ChainServiceNewJoint.lean |
+| 7.8.5.5.10.11 | Count at most 1023 groups of at most 21976 words on the old profile | 7.8.5.5.10 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752LowClashCounts.lean |
+| 7.8.5.5.10.12 | Pay the product of residue density bounds out of the root allowance | 7.8.5.5.10 | 3 | w2 | low | S | bramcohen/w2-a5-census a99b5562b SignerHTPrice2752.md |
+| 7.8.5.5.11 | Sum the shortage, repeat and refusal events on the unrevealed product | 7.8.5.5 | 3 | w2 | med | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.5.5.11.1 | Count screened offers for every legal carry using screened_card | 7.8.5.5.11 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752DrawCount.lean |
+| 7.8.5.5.11.2 | Count all hits by accept_card with the constant true test | 7.8.5.5.11 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752DrawCount.lean |
+| 7.8.5.5.11.3 | Bound each old HT charged join and the count of such joins | 7.8.5.5.11 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752Trees.lean |
+| 7.8.5.5.11.4 | Bound the old owner shortage at all three widths | 7.8.5.5.11 | 5 | w2 | low | S | main 9b5586cc3 Uniform2754Shortage.lean |
+| 7.8.5.5.11.5 | Bound the extra owner shortages with their multiplicities | 7.8.5.5.11 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752CapsRedesign.lean |
+| 7.8.5.5.11.6 | Bound the extra HT0 shortages including incomplete residues | 7.8.5.5.11 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752CapsRedesign.lean |
+| 7.8.5.5.11.7 | Count full prospective repeats by site, ordinal pair and degree | 7.8.5.5.11 | 3 | w2 | low | S | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
 | 7.8.5.6 | Prove unexposed coordinates remain uniform conditional on each complete charged transcript | 7.8.5 | 3 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.5.6.1 | Partition on setup and completed replies so that T and the saved history are fixed | 7.8.5.6 | 3 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.5.6.2 | Read the retained length j and live counter bound at ScanAt | 7.8.5.6 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapState2752.lean |
@@ -370,7 +415,15 @@ are already counted. Neither measurement certifies the final release.
 | 7.8.7.2.2 | Use width_law for each mark before applying the exclusion filter | 7.8.7.2 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Uniform2752DigestStep.lean |
 | 7.8.7.2.3 | Extend the nonnegative fresh majorant to all accepted digests before taking the mean | 7.8.7.2 | 3 | w2 | med | S | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
 | 7.8.7.2.4 | Stop the earlier coupling at the capped index or first-full exit under the fresh assignment premise | 7.8.7.2 | 3 | w2 | med | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
-| 7.8.7.2.4.1 | Instantiate the assignment of physical queries to distinct fresh tape coordinates before defects | 7.8.7.2.4 | 2 | w2 | high | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
+| 7.8.7.2.4.1 | Instantiate the assignment of physical queries to distinct fresh tape coordinates before defects | 7.8.7.2.4 | 3 | w2 | high | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.7.2.4.1.1 | Separate fixed setup and earlier visits from the searched suffix | 7.8.7.2.4.1 | 3 | w2 | med | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.7.2.4.1.2 | Identify the first and second HT tip coordinates by band and nonce | 7.8.7.2.4.1 | 3 | w2 | med | S | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.7.2.4.1.3 | Recover ring fields from packets using Ring.unique | 7.8.7.2.4.1 | 5 | w2 | low | S | main 9b5586cc3 Uniform2754CallsAddress.lean |
+| 7.8.7.2.4.1.4 | Separate owner offer packets from the ring and root blocks | 7.8.7.2.4.1 | 5 | w2 | low | S | main 9b5586cc3 Uniform2754CallsUpper.lean |
+| 7.8.7.2.4.1.5 | Preserve the logical cache key and endpoint through hits and later fills | 7.8.7.2.4.1 | 3 | w2 | high | M | main 9b5586cc3 Uniform2754WorkerThreeLowerInputs.md |
+| 7.8.7.2.4.1.6 | Distinguish unary arguments using the preceding degree at the same site | 7.8.7.2.4.1 | 3 | w2 | med | S | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.7.2.4.1.7 | Resume from slot plus 28 to enumerate exactly the next matching partner | 7.8.7.2.4.1 | 3 | w2 | med | S | main 9b5586cc3 ReaderIssueBuckets2752.md |
+| 7.8.7.2.4.1.8 | Assign the unique ordered child input at each join and at every issued callback | 7.8.7.2.4.1 | 3 | w2 | med | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
 | 7.8.7.2.4.2 | Invert the exchange of recorded queries and auxiliary words even at an earlier stopping decision | 7.8.7.2.4 | 3 | w2 | med | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.7.2.5 | Bound joint fresh and width mass with fresh_le | 7.8.7.2 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752PhysSelect.lean |
 | 7.8.7.2.6 | Propagate affine dependence on owner price and apply the 6/5 correction only once | 7.8.7.2 | 3 | w2 | low | S | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md |
@@ -378,6 +431,8 @@ are already counted. Neither measurement certifies the final release.
 | 7.8.8.1 | live_bound adds the skip, shared and fresh parts with Replay and OwnerCost | 7.8.8 | 5 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a SignLogCapMomentFlow2752.lean |
 | 7.8.8.2 | one_scan sums live levels with the frozen part and iterates to 2^25 | 7.8.8 | 5 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a SignLogCapMomentSteps2752.lean |
 | 7.8.8.3 | Compute full_room at the signing rate r as r^395260 times r times 20324 ≤ 2^16 | 7.8.8 | 5 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a SignLogCapMomentAverage2752.lean |
+| 7.8.9 | Transfer the finite table moment by AverageSign.direct | 7.8 | 5 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a SignAverageMoment.lean |
+| 7.8.10 | Bound the signing component in the shared keygen experiment by signMoment_le_direct | 7.8 | 5 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a HonestDirectMoments.lean |
 | 7.9 | Connect the installed interfaces to the reader and companion certificate | 7 | 3 | w2 | med | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.9.1 | retained_transfer uses the installed completeness from 7.2 | 7.9 | 5 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.9.1.1 | Supply domain via scope_log with D = scope a extra | 7.9.1 | 5 | w2 | low | S | bramcohen/w2-installed-grid 06ca3c7e4 SignLogInstalledGridScope2752.lean |
