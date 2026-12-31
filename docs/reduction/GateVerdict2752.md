@@ -1,7 +1,8 @@
 # Joint gate verdict at 2752
 
-**The paper plan does not fit.** Even granting the source targets
-below, the two-root model still exceeds the size limit. The optimistic
+**The paper plan does not fit.** The optimistic source targets
+now clear 32 MiB for the two roots alone by just 84573 B.
+All missing suppliers must fit in that space or displace other code. The optimistic
 partial workload exceeds ten hours before enforcing any memory
 scheduling. No whole-verifier memory measurement exists. These are
 estimates for one proposed design. No trade is authorized or validated
@@ -9,8 +10,8 @@ by this table.
 
 | Gate | Best compatible scenario priced here | Gap to limit | Structural alternative and security price |
 |---|---|---|---|
-| Source ≤ 33554432 B | 33702793 B after S11, nineteen family targets, both replacement End cuts, image sharing and the interior fold | **148361 B over** before additional suppliers, forced splits and packaging | All cuts in this subtotal spend 0 μG. Start with shared Load and Alias29Check proofs, the two End rewrites and shared image literals. |
-| Clean build, export and replay ≤ 36000 wall s on two CPUs | 113399.03 worker s, ideal 56699.51 wall s, partial workload only | **20699.51 s over** even with perfect overlap. With the six exclusive jobs below, at least **24271.83 s over** in that scheduling model | Heavy total ≤ 713.49 μG and low changes within the direct balance below. New Product checks target 46574.514 CPU s less at 0 extra μG. |
+| Source ≤ 33554432 B | 33469859 B after S11, eighteen family targets and replacements below | **84573 B spare** before additional suppliers, forced splits and packaging | All cuts in this subtotal spend 0 μG. Start with shared Load and Alias29Check proofs, the two End rewrites and shared image literals. |
+| Clean build, export and replay ≤ 36000 wall s on two CPUs | 113399.03 worker s, ideal 56699.51 wall s, partial workload only | **20699.51 s over** even with perfect overlap. With the six exclusive jobs below, approximately **24271.83 s over** in that scheduling model | Heavy total ≤ 713.49 μG and low changes within the direct balance below. New Product checks target 46574.514 CPU s less at 0 extra μG. |
 | Group ≤ 24 GiB without swap | Six exclusive Product jobs, otherwise pairs. Historical Product process sums ≤ 19.924 GiB. With a hypothetical 4 GiB for all else, ≤ 23.924 GiB | **Unknown** on the whole verifier. Only 0.076 GiB modeled headroom with that allowance. Unrestricted top pair exceeds the gate by 7.442 GiB before sharing | Split scalar cells and FullLow shape checks, or serialize oversized jobs, 0 μG. A single verifier batch has unknown peak. |
 
 The estimates condition on the same proof statements, the S11 case
@@ -28,7 +29,9 @@ nor their byte count implies any checking speedup.
 | Exact78 retained support after S6 | 1111862 | 837610 | medium |
 | Fresh28 generalization after S9 | 468165 | 369445 | medium |
 | [Image word sharing](ImageSharing2752.md) | 128000 | 241445 | medium |
-| InteriorPackedFold after the row 9 haircut | 93084 | 148361 | medium |
+| InteriorPackedFold after reserving the row 9 share | 93083 | 148362 | medium |
+| Nine route folds replacing **all** of row 12 | 222582 | −74220 | high |
+| Fixed salt layout | 10353 | −84573 | medium |
 
 Use SourceStructure2752 at f5ee41038 on bramcohen/astra-w20-census.
 Those twenty sensitivities total 9642000 B. Replace its **entire**
@@ -36,10 +39,20 @@ Those twenty sensitivities total 9642000 B. Replace its **entire**
 at c228d1101 on bramcohen/astra-w17-census. Keep the completed-34
 route and the same retained entries. Do not add the Early34 alternative
 to row 2. The step-reference estimate belongs inside row 1.
-For InteriorPackedFold2752 at fb563383e reserve 18544 B of its
+For InteriorPackedFold2752 at fb563383e reserve 18545 B of its
 111628 B for the 15% already charged on 123628 B in row 9.
 Allow another five worker seconds. If row 9 cannot be separated
-by file, drop this last incremental credit. If the
+by file, drop this incremental credit and the model misses by 8510 B.
+
+RimRouteFold2752 at 20d0e7601 replaces the entire 576000 B Scale
+estimate by 798582 B, retaining the old sorting and verification
+checks and allowing 20 extra worker seconds. Do not also take the
+half-size target on the remaining Scale files. ReaderSaltLayout2752
+at 445934e31 replaces five SaltReader modules (21617 B in S) by
+9216 B plus 2048 B for overlap. Exclude the same changes from the
+Verif proposal. The negative balances mean space left in this
+model. A single omitted supplier larger than the balance, after
+its own cuts, would eliminate that margin. If the
 other family targets all fail, the two End cuts and image sharing
 alone leave 8469445 B over. The [window model](BundlePlan2752.md)
 has 780 files and maximum 1917111 B. Recheck the 1000-entry limit
@@ -57,12 +70,16 @@ are not stacked against the two roots.
 |---|---|---:|---:|---|
 | Heavy and low choices in the time line | spend within separate balances | 139134 | included | high, needs the original rates and loops |
 | Reader cached-only branches | spend 0 | 9300 | 0 | low, ReaderCachedCut2752 at 85b47ba45, exclude dead-code overlap |
+| Reader owner and menu terminals | spend 0 | 69512 | 66 | medium, requires both sets, ReaderOwnerCut2752 at bc64d9474 |
 | Reader F | spend 0 | 37998 | 99.18 | medium, requires both old and Forward paths |
 | Reader W with adjusted G | spend 0 | 53515 | 1339 | high, scope feasibility and no bundle overlap |
 | Nonce N9 beyond 5.10.2.3 | spend 0 | 66415 | 80 | medium, grouping and peak |
 | Signer trace helper | spend 0 | 20414 | 0 | medium, five modules on four-root overlay, recheck families |
 
-F, W and G are ReaderMeasureBudget2752 at 57d173a97. Use G at
+The proposed owner refusal split may avoid another 1264945 B
+on the signer overlay. Neither that estimate nor the terminal
+deletions count toward S. Recompute reachability jointly before
+stacking them. F, W and G are ReaderMeasureBudget2752 at 57d173a97. Use G at
 33458 B with W, replacing the 42912 B standalone estimate. The 526170 B
 two-root helper estimate loses 94 of 99 modules to other consumers
 in the larger overlay. Require a fresh closure before any credit.
@@ -103,9 +120,9 @@ StepG, StepG, scalar work and system respectively. Target 60%, 60%,
 50% and 30% cuts via shared range checks and packed comparisons,
 guard representatives with per-pair validation, the folded maximum
 and reduced imports. Applying the percentages before rounding gives
-46574.514 CPU s. The remaining family pilots have 1950 − 600 + 5 = 1355
+46574.514 CPU s. The remaining family pilots have 1950 − 600 − 100 + 5 + 20 = 1275
 extra seconds of ceilings. If all those ceilings are used and all
-speed targets hold, only 3820.49 CPU seconds remain for omissions
+speed targets hold, only 3900.49 CPU seconds remain for omissions
 and scheduling losses. Recompute the six exclusive durations after
 the redesign. Leaving them unchanged costs 7144.63 idle CPU seconds
 and already exhausts that allowance.
@@ -131,7 +148,7 @@ measurement exists. No claim is made about an uncontrolled schedule.
 
 Each exclusive worker second consumes both slots for one second.
 With total W and exclusive work E, the two-slot capacity inequality
-is 2T ≥ (W−E)+2E = W+E. It gives 60271.83 seconds with historical
+is 2T ≥ (W−E)+2E = W+E. It gives about 60271.83 seconds with historical
 Product peaks and unchanged durations. Splitting jobs requires new
 measurements of both work and peak. Use the [measurement protocol](MeasurementProtocol2752.md)
 before declaring any gate passed.

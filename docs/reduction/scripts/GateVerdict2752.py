@@ -31,7 +31,9 @@ assert sum(family) == 9642
 residual = start - 1000 * sum(family) - 128000
 for label, value in [('S11', start), ('20 plus image', residual),
                      ('replace End', residual + 1414000 - 1111862 - 468165),
-                     ('fold', residual + 1414000 - 1111862 - 468165 - 93084)]:
+                     ('fold', residual + 1414000 - 1111862 - 468165 - 93083),
+                     ('route and salt', residual + 1414000 - 1111862 - 468165 - 93083
+                      + 576000 - 798582 - 10353)]:
     print(label, value, value - 32 * 2**20)
 
 removed = re.compile(r'(?:Uniform2752FinalPProductCell|ProductScalar)(?:6_16|7_16|8_16|9_32|10_32|11_32|26_32)(?![0-9])')
@@ -60,5 +62,5 @@ serial = sum(cpu[m] for m in solo)
 print('exclusive', (worker + serial)/2, (worker + serial)/2 - 36000)
 print('exclusive Product only', (sum(cpu.values())+serial)/2)
 goal = (5328296*60 + 1676323*60 + 577281*50 + 553465*30)/D(10000)
-print('redesign', goal, 72000 - worker + goal - (1950-600+5))
+print('redesign', goal, 72000 - worker + goal - (1950-600-100+5+20))
 print('missing names', len(product - sizes.keys()))
