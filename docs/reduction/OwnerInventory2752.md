@@ -64,6 +64,9 @@ drops three previously planned modules and reintroduces 15 landing
 modules including some displaced by the planned edits. It does not
 represent the intended integration. No new saving is booked.
 
+See [owner completeness](OwnerCompletenessAudit2752.md) for the separate
+17-name intersection with the earlier integration branch.
+
 ## Replay
 
 Run `python3 -I -B docs/reduction/scripts/OwnerInventory2752.py DIR ROLES`

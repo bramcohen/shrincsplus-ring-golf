@@ -2476,3 +2476,7 @@ missing = "Requires the RoleComparison module report and count inventories."
 [OwnerInventory2752]
 note = "OwnerInventory2752.md"
 missing = "Requires the planned module inventory and landing and signer Git objects."
+
+[OwnerCompletenessAudit2752]
+note = "OwnerCompletenessAudit2752.md"
+missing = "Requires the owner and landing trees and planned inventory."
