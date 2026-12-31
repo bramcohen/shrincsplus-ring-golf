@@ -56,28 +56,28 @@ the numerator. Each code after R or G names a class below.
 
 | Operation | Files | Layout B | Proofs | Body s | B/proof | Build s/proof | Peak GiB |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Wire | 4 | 28770 | 31 | 5.72 | 928.1 | 0.2603 | 6.531 |
+| Wire | 4 | 28770 | 31 | 5.72 | 928.1 | 1.1894 | 6.531 |
 | Cache | 4 | 9399 | 17 | 9.37 | 552.9 | 0.5512 | 1.474 |
-| Compare | 4 | 10361 | 18 | 2.41 | 575.6 | 0.2644 | 6.531 |
-| Count | 4 | 13550 | 26 | 6.28 | 521.2 | 0.3319 | 6.560 |
-| Law | 4 | 10245 | 11 | 3.55 | 931.4 | 0.5364 | 6.476 |
-| Read | 4 | 12872 | 20 | 4.76 | 643.6 | 0.3555 | 6.551 |
-| Bound | 4 | 47390 | 272 | 1240.67 | 174.2 | 4.5699 | 3.636 |
-| Front | 4 | 174742 | 106 | 310.77 | 1648.5 | 2.9540 | 4.076 |
-| Prefix | 4 | 12416 | 13 | 1.29 | 955.1 | 0.2800 | 6.166 |
-| Ticks | 4 | 126384 | 48 | 75.86 | 2633.0 | 1.6294 | 8.930 |
-| Rate | 4 | 22666 | 86 | 377.10 | 263.6 | 4.4122 | 10.263 |
-| Walk | 4 | 15297 | 25 | 15.24 | 611.9 | 0.7036 | 7.325 |
-| Path | 6 | 17603 | 27 | 0.22 | 652.0 | 0.1387 | 6.250 |
-| Sheet | 6 | 33517 | 33 | 13.71 | 1015.7 | 0.5223 | 8.057 |
-| Sum | 6 | 41730 | 64 | 38.79 | 652.0 | 0.6612 | 7.034 |
-| Replay | 6 | 30120 | 37 | 1.50 | 814.1 | 0.1358 | 6.263 |
-| Cert | 6 | 27820 | 22 | 7.67 | 1264.5 | 0.5089 | 6.334 |
+| Compare | 4 | 10361 | 18 | 2.41 | 575.6 | 1.8644 | 6.531 |
+| Count | 4 | 13550 | 26 | 6.28 | 521.2 | 1.4396 | 6.560 |
+| Law | 4 | 10245 | 11 | 3.55 | 931.4 | 3.1545 | 6.476 |
+| Read | 4 | 12872 | 20 | 4.76 | 643.6 | 1.7955 | 6.551 |
+| Bound | 4 | 47390 | 272 | 1240.67 | 174.2 | 4.6758 | 3.636 |
+| Front | 4 | 174742 | 106 | 310.77 | 1648.5 | 3.2257 | 4.076 |
+| Prefix | 4 | 12416 | 13 | 1.29 | 955.1 | 2.4954 | 6.166 |
+| Ticks | 4 | 126384 | 48 | 75.86 | 2633.0 | 2.2294 | 8.930 |
+| Rate | 4 | 22666 | 86 | 377.10 | 263.6 | 4.7471 | 10.263 |
+| Walk | 4 | 15297 | 25 | 15.24 | 611.9 | 1.8556 | 7.325 |
+| Path | 6 | 17603 | 27 | 0.22 | 652.0 | 1.7387 | 6.250 |
+| Sheet | 6 | 33517 | 33 | 13.71 | 1015.7 | 1.8314 | 8.057 |
+| Sum | 6 | 41730 | 64 | 38.79 | 652.0 | 1.3362 | 7.034 |
+| Replay | 6 | 30120 | 37 | 1.50 | 814.1 | 1.3034 | 6.263 |
+| Cert | 6 | 27820 | 22 | 7.67 | 1264.5 | 2.4725 | 6.334 |
 
 Use one theorem for S, two for M and four for L, halved at
 parents to price only the assembly. The multiplier appears on
-the row. It is a judgment about the transcription. Charge a
-sixteenth of a 9.4 s launch per reference file. For Cache use
+the row. It is a judgment about the transcription. Charge
+7.7875 s per reference file at sixteen per group. For Cache use
 its gross 9.37 s instead because clipping removes all observed
 CPU. Peak uses the largest observed worker in that class.
 The calculation sums neither the peaks nor a second per-byte
@@ -116,17 +116,16 @@ dead-declaration discount to its measured rate.
 
 | Class and example | Module blobs | Declarations | Median retained fraction | S, M, L bytes | S, M, L CPU s | Peak GiB |
 |---|---:|---:|---:|---|---|---:|
-| A arithmetic, Uniform2752InteriorBandTicks_q27 | 42 | 589 | .954 | 1121, 2549, 3043 | .471, 1.840, 1.994 | 8.79 |
-| H heavy, Uniform2752LargeSweepBalance | 204 | 3466 | .941 | 502, 718, 985 | .165, .399, 2.596 | 6.35 |
-| P physical, ReaderWriterReplay2752 | 6 | 45 | .911 | 715, 1479, 2148 | .227, .359, .769 | 6.42 |
-| R grid, Uniform2752ReaderIssueStrip | 188 | 1336 | .893 | 504, 781, 1217 | .225, .373, .641 | 6.54 |
-| S signer, SignLogHT3JoinLazy2752 | 1463 | 10427 | .911 | 670, 929, 1353 | .144, .247, .550 | 6.41 |
+| A arithmetic, Uniform2752InteriorBandTicks_q27 | 42 | 589 | .954 | 1121, 2549, 3043 | 0.951, 2.321, 2.474 | 8.79 |
+| H heavy, Uniform2752LargeSweepBalance | 204 | 3466 | .941 | 502, 718, 985 | 0.965, 1.199, 3.396 | 6.35 |
+| P physical, ReaderWriterReplay2752 | 6 | 45 | .911 | 715, 1479, 2148 | 1.428, 1.559, 1.969 | 6.42 |
+| R grid, Uniform2752ReaderIssueStrip | 188 | 1336 | .893 | 504, 781, 1217 | 1.425, 1.573, 1.841 | 6.54 |
+| S signer, SignLogHT3JoinLazy2752 | 1463 | 10427 | .911 | 670, 929, 1353 | 1.344, 1.447, 1.750 | 6.41 |
 
 These are background rates for the source inventory. The
 file calculation uses only the median S rate. M and L show
 the 75th and 90th percentiles for comparison. The CPU columns
-include a launch divided by 16 times the median declaration
-count. The peak is the 95th percentile. Use the matching name
+include 7.7875 s divided by the median declaration count. The peak is the 95th percentile. Use the matching name
 families for heavy, arithmetic, physical, reader or signer
 modules as in the examples. The six-file P sample is small.
 
@@ -177,13 +176,38 @@ the remaining 27,409,165 B, giving 37,057,112 B combined.
 The tail scenarios allow the support graph itself to change.
 Of the 5,255 resolved files 841 have matched timings. For the
 rest scale the median class body by stripped length divided by
-the S rate, plus one sixteenth of a launch. Borrow R for
+the S rate, plus 7.7875 s per file. Borrow R for
 unclassified and nonce files and label those proxies G.
-The A and H file estimates total about 14,996 CPU seconds.
+The A and H file estimates total about 29,230 CPU seconds.
 Treat them as contained in the existing G2 and G4–6 numerical
 charges. This is an overlap assumption, not a replay of that
 mapping. A file tag reports the net increment. A mixed share
 takes the weakest evidence among its files.
+
+## Consolidation credit
+
+The paired orig003 and B003 control in NonceFreshTiming2752 at c8dfc4000
+uses 19 identical cached dependencies, 17 original modules and one merged
+module. All 21 axiom lines agree. Gross CPU fell from 131.25 to 103.73 s,
+saving 27.52/16 = **1.72 s per eliminated process**. Peak RSS increased
+by 2,593,161,216 B. Clipped body CPU rose by 27.85 s while subtracted
+startup fell by 55.37 s. Using only the latter would overstate the gain.
+
+For N original files and P processes retain the existing standalone
+allowance of 9.40 N seconds above clipped body, then subtract 1.72 (N−P).
+This changes the credit alone. For N = 9277 and P = 580 the old 5,452 s
+becomes 72,244.96 s. For reference rates use N = 16 and P = 1. Avoid
+adding this allowance to gross observations or to independently priced
+arithmetic checks. The 27 consolidation comparisons against 517 launches
+use the same marginal value. The older scheduling tables retain their
+original assumptions for historical comparison.
+
+This is a sensitivity forecast using one paired measurement. The 9.40
+clipping threshold can overstate standalone costs for short files. For
+the control itself it would assign 159.80 s above body versus 63.33 s
+observed. Do not infer a universal process cost or peak-memory credit.
+The central estimate moves from 201,512 to 323,536 CPU s and from
+157,256 to 250,078 wall s. Source prices are unchanged.
 
 ## CPU and uncertainty
 
@@ -195,7 +219,7 @@ the median successful scalar sibling CPU among A, B and D
 splits and leaves the unsplit failures in force. Add 20,306.13 s
 for the 7,258 fixed and 2,019 signer residual bodies of
 [Untimed2752](Untimed2752.md) with the 298 archive substitutions,
-and 580 launches at 9.4 s. Other residual groups would overlap
+and 72,244.96 s of process cost for 580 groups. Other residual groups would overlap
 the import walk. Module counts differ across scenarios. The
 fixed and signer sample serves as a proxy for the missing
 baseline work, without a matched cost for every restored path.
@@ -340,8 +364,8 @@ Keep the checked row prices unchanged and apply one adjustment
 to their total including baseline and imports. With serial export E
 and serial replay R held fixed, elapsed time falls by
 kT/(2 × efficiency) if exclusive idle is unchanged. At the guessed
-k of 0.30 the saving is 46,503 CPU s and 25,835 wall s. Build CPU
-becomes 108,506 s. The two serial phases total 93,006 s.
+k of 0.30 the saving is 74,662 CPU s and 41,479 wall s. Build CPU
+becomes 174,212 s. The two serial phases total about 149,324 s.
 This option changes no security budget. The kernel share, export
 and replay need independent profiling.
 
