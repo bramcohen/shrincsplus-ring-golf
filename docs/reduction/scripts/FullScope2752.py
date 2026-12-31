@@ -120,10 +120,12 @@ def estimate(root, steps):
     for k in sorted(ids):
         v = steps[k]
         section = int(k.split('.')[0])
+        if v[3]=='4' and '.'.join(k.split('.')[:2]) in {'5.10','5.11','5.12','7.10'}:
+            charge(k,'Z-audit',0,0,0)
+            continue
         if section>=10 or not section:
             charge(k,'Z' if v[3]!='5' else 'B',0,0,0)
             continue
-        c = 'RP HRA SS'.replace(' ','')[0] if False else {1:'R',2:'P',3:'H',4:'R',5:'R',6:'A',7:'S',8:'P',9:'P'}[section]
         if v[3]=='5' and mapping[k]:
             if not written.intersection(mapping[k]):
                 charge(k,'B',0,0,0)

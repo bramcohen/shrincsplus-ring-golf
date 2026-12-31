@@ -18,20 +18,29 @@ alternatives. Do not add them again.
 
 | Evidence | Rows | Meaning |
 |---|---:|---|
-| R | 2352 | Reference class, including files priced from comparable bodies |
+| R | 2338 | Reference class, including files priced from comparable bodies |
 | M | 13 | Written file share with matching historical process timing |
-| G | 835 | Guess using a proxy class or a missing source attribution |
+| G | 810 | Guess using a proxy class or a missing source attribution |
 | B | 403 | Already covered by baseline names or replacement work |
-| Z | 586 | 585 allocation entries and the acceptance checklist root |
+| Z | 625 | 585 allocation entries, 39 external accounting checks and the acceptance checklist root |
 
-All 2,745 paper rows have tags. Of these 1,709 use reference
-classes, 450 use the reader class as a proxy for nonce work and
-586 add no Lean. Of 1,444 stage 5 rows, 643 use reference rates,
+All 2,745 paper rows have tags. Of these 1,695 use reference
+classes, 425 use the reader class as a proxy for nonce work and
+625 add no Lean. Of 1,444 stage 5 rows, 643 use reference rates,
 385 are guesses, 13 use measured shares and 403 add no charge.
 The 789 validated rows remain in the target infrastructure. The
 124 measurement checks are separate. Zero for B or Z means no
 additional job. A zero CPU component on an arithmetic file means
 the family computation is already charged.
+
+The Z-audit rows use ReaderAccounting2752 at 8f906bb1c.
+The 25 paper rows under 5.10–12 and 14 under 7.10 compare
+manifests, historical costs and coverage or specify external
+checks. Retain their arguments, the release checks and every
+supplier in the import graph. They require no additional proof
+source under this packaging assumption. This removes 36,270 B
+and 12.326 checked CPU s relative to 6b122c64e. The serial
+phase estimates follow the updated base mechanically.
 
 ## New proof rates
 
@@ -331,8 +340,8 @@ Keep the checked row prices unchanged and apply one adjustment
 to their total including baseline and imports. With serial export E
 and serial replay R held fixed, elapsed time falls by
 kT/(2 × efficiency) if exclusive idle is unchanged. At the guessed
-k of 0.30 the saving is 46,506 CPU s and 25,837 wall s. Build CPU
-becomes 108,515 s. The two serial phases total 93,013 s.
+k of 0.30 the saving is 46,503 CPU s and 25,835 wall s. Build CPU
+becomes 108,506 s. The two serial phases total 93,006 s.
 This option changes no security budget. The kernel share, export
 and replay need independent profiling.
 
