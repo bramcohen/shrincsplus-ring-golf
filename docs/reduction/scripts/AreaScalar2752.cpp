@@ -17,7 +17,7 @@ int main() {
     ios::sync_with_stdio(false);
     int L,D,bits,work,shift;
     while (cin>>L>>D>>bits>>work>>shift) {
-        assert(7<=L && L<=36 && D>0 && bits<=work && work<=78 && shift<=32);
+        assert(7<=L && L<=36 && D>0 && bits<=work && work<=85 && 0<=shift && shift<=32);
         vector<vector<unsigned>> units(11,vector<unsigned>(2049));
         for(auto& r:units) for(auto& x:r) { cin>>x; assert(x<(1u<<24)); }
         vector<int> j(2048), start(2048), lo(2048);
@@ -27,6 +27,7 @@ int main() {
             assert(cin && 0<=j[e] && j[e]<=10 && 0<=start[e] && start[e]<=e);
             assert(Z(a[e])+Z(b[e])*((1u<<24)-1) <= Z(1)<<(shift+10));
         }
+        int needed=0;
         for (int g:{L-1,L}) {
             vector<vector<Z>> sums(2048);
             for(int e=0;e<2048;++e) {
@@ -40,6 +41,7 @@ int main() {
                     Z acc=0;
                     for(int r=c;r<e;++r) {
                         Z x=sums[r][max(0,c-lo[r])]+(r==0?(Z(1)<<bits):0);
+                        while (needed<work && x>=(Z(1)<<needed)) ++needed;
                         assert(x<(Z(1)<<work));
                         Z fee=(factor*x+((Z(1)<<shift)-1))>>shift;
                         assert(fee<(Z(1)<<(work+10)));
@@ -51,5 +53,6 @@ int main() {
             }
             cout<<'\n';
         }
+        cerr<<needed<<'\n';
     }
 }
