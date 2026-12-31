@@ -10,16 +10,6 @@ open ShrincsGolfCandidate.S2795.Wire ShrincsGolfCandidate.S2795.Scheme
 open Pk (hashBufRange writeHash_getMem_ne writeHash_getMem_words writeHash_regsPreserved)
 open Alias29.Images.Tree (htN below_sp coefBufA coefBufB)
 open Alias29.Images.Tree (shl_ofNat)
-theorem SimRun.bind_flat {image : Image} {s : MachineState} {α β : Type}
-    {ideal₁ : OracleComp HashSpec α} {ideal₂ : α → OracleComp HashSpec β}
-    {m₁ m₂ : Nat} {P₁ : MachineState → α → ExecCost → Prop}
-    {Q : MachineState → β → ExecCost → Prop}
-    (h₁ : SimRun image s ideal₁ m₁ P₁)
-    (h₂ : ∀ t a c₁, P₁ t a c₁ → c₁.steps ≤ m₁ →
-      SimRun image t (ideal₂ a) m₂ (fun u b c₂ => Q u b (c₁.add c₂))) :
-    SimRun image s (ideal₁ >>= ideal₂) (m₁ + m₂) Q :=
-  (h₁.bind h₂).conseq le_rfl (by rintro u b c ⟨_, _, _, _, _, _, hq, _, rfl⟩ _; exact hq)
-
 /-- First query of a computation and what follows it. -/
 def headQ {β : Type} : OracleComp HashSpec β → Option (Query × (BitVec 256 → OracleComp HashSpec β))
   | .pure _ => none
@@ -137,8 +127,6 @@ theorem polyAt_spec {image : Image} {b : Word} (hF : FieldAt image b) (s : Machi
     ∃ t k cyc, k ≤ 1420 ∧ cyc ≤ 2020 ∧ Steps image s k cyc t ∧ NodeRegs t .x10 .x11 .x12 (BitVec.ofNat 129 (polyAt x cs)) ∧
       Ret s t callerClob [stk s 32] := by
   exact polyAt_run hF.mulmod hF.poly_at rfl s hpc x a cs hx ha hcs hsp ha0 ha1
-def startOf (coefs : List Nat) (lf ch : Nat) : Node := BitVec.ofNat 129 (polyAt (L_MAX * (lf % 12) + ch + 1) coefs)
-
 #print axioms simRun_ghost
 
 end Alias29.Images.FieldTree

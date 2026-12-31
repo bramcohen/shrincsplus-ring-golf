@@ -129,20 +129,6 @@ theorem fold_node (ans : BitVec 256) :
     BitVec.ofNat 64 (nodeHiBit (chainNodeOf ans)) = rv64_remu (ans.extractLsb' 128 64) 131#64 >>> 7 :=
   node_c1_parts ans HI_A (by decide) (by decide)
 
-theorem fold_bits (a b c : Nat) (ha : a < 2) (hb : b < 2) (hc : c < 2) :
-    (BitVec.ofNat 64 ((b + 2 * c) * 2 ^ 41) ||| (BitVec.ofNat 64 a <<< 40) : Word) = BitVec.ofNat 64 (a + 2 * b + 4 * c) <<< 40 := by
-  interval_cases a <;> interval_cases b <;> interval_cases c <;> decide
-
-/-- Header of a step: the stored top bits of the pair, the top bit of the node, and the fixed part. -/
-theorem fold_hdr (K l lf c st : Nat) (x y z : Node) :
-    ((BitVec.ofNat 64 ((nodeHiBit y + 2 * nodeHiBit z) * 2 ^ 41) ||| (BitVec.ofNat 64 (nodeHiBit x) <<< 40)) ||| packHdr0 0 K l lf c st 0 : Word) = packHdr0 0 K l lf c st (hiMaskOf [x, y, z]) := by
-  have hm : hiMaskOf [x, y, z] = nodeHiBit x + 2 * nodeHiBit y + 4 * nodeHiBit z := by simp [hiMaskOf]; ring
-  have hx := nodeHiBit_lt2 x
-  have hy := nodeHiBit_lt2 y
-  have hz := nodeHiBit_lt2 z
-  rw [hm, fold_bits _ _ _ hx hy hz, BitVec.or_comm]
-  exact packHdr0_or_hiMask K l lf c st _ (by omega)
-
 /-- Registers and pair blocks at the head of the loop, `n` steps before the end. -/
 structure LoopSt (s : MachineState) (l tree lf c st n : Nat) (x : Node) (es : List Node) : Prop where
   h5 : s.getReg .x5 = 0#64

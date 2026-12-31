@@ -9,8 +9,6 @@ set_option linter.unusedSimpArgs false
 open ShrincsGolfCandidate.S2795.Wire ShrincsGolfCandidate.S2795.Scheme
 open Pk (hashBufRange writeHash_getMem_ne writeHash_getMem_words writeHash_regsPreserved)
 open Alias29.Images.Tree (htN below_sp coefBufA coefBufB)
-abbrev L_MAX : Nat := 22
-abbrev KIND_WOTS_LEAF : Nat := 1
 abbrev ADDR_WOTS_DIGS := 0x1260#64
 def CODE_ht_leaf := unpack 32 109 Sections.CODE_ht_leaf
 def CODE_ht_leaf_s1 := (CODE_ht_leaf.drop 34).take 18

@@ -228,4 +228,36 @@ theorem foNat (l : Nat) (hl : l < 4) : (htL l = 21 ∧ foldA l = 18 ∧ foldM l 
 
 #print axioms foldBuf_of
 
+abbrev L_MAX : Nat := 22
+abbrev KIND_WOTS_LEAF : Nat := 1
+def startOf (coefs : List Nat) (lf ch : Nat) : Node := BitVec.ofNat 129 (polyAt (L_MAX * (lf % 12) + ch + 1) coefs)
+
+theorem fold_bits (a b c : Nat) (ha : a < 2) (hb : b < 2) (hc : c < 2) :
+    (BitVec.ofNat 64 ((b + 2 * c) * 2 ^ 41) ||| (BitVec.ofNat 64 a <<< 40) : Word) = BitVec.ofNat 64 (a + 2 * b + 4 * c) <<< 40 := by
+  interval_cases a <;> interval_cases b <;> interval_cases c <;> decide
+
+/-- Header of a step: the stored top bits of the pair, the top bit of the node, and the fixed part. -/
+theorem fold_hdr (K l lf c st : Nat) (x y z : Node) :
+    ((BitVec.ofNat 64 ((nodeHiBit y + 2 * nodeHiBit z) * 2 ^ 41) ||| (BitVec.ofNat 64 (nodeHiBit x) <<< 40)) ||| packHdr0 0 K l lf c st 0 : Word) = packHdr0 0 K l lf c st (hiMaskOf [x, y, z]) := by
+  have hm : hiMaskOf [x, y, z] = nodeHiBit x + 2 * nodeHiBit y + 4 * nodeHiBit z := by simp [hiMaskOf]; ring
+  have hx := nodeHiBit_lt2 x
+  have hy := nodeHiBit_lt2 y
+  have hz := nodeHiBit_lt2 z
+  rw [hm, fold_bits _ _ _ hx hy hz, BitVec.or_comm]
+  exact packHdr0_or_hiMask K l lf c st _ (by omega)
+
+theorem SimRun.bind_flat {image : Image} {s : MachineState} {α β : Type}
+    {ideal₁ : OracleComp HashSpec α} {ideal₂ : α → OracleComp HashSpec β}
+    {m₁ m₂ : Nat} {P₁ : MachineState → α → ExecCost → Prop}
+    {Q : MachineState → β → ExecCost → Prop}
+    (h₁ : SimRun image s ideal₁ m₁ P₁)
+    (h₂ : ∀ t a c₁, P₁ t a c₁ → c₁.steps ≤ m₁ →
+      SimRun image t (ideal₂ a) m₂ (fun u b c₂ => Q u b (c₁.add c₂))) :
+    SimRun image s (ideal₁ >>= ideal₂) (m₁ + m₂) Q :=
+  (h₁.bind h₂).conseq le_rfl (by rintro u b c ⟨_, _, _, _, _, _, hq, _, rfl⟩ _; exact hq)
+
+#print axioms fold_bits
+#print axioms fold_hdr
+#print axioms SimRun.bind_flat
+
 end Alias29.Images.FieldTree
