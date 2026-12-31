@@ -2247,3 +2247,12 @@ sha256 = "cb9e6357dbf8fd45ae6902ea425ccd2805590d2657359846b7ba3f0370b567d1"
 note = "FrontReach2752.md"
 line_count = 6
 sha256 = "215fc27262104892a1deded0fcb7ab5f219df8721b3720d6f62e72ceeee70e10"
+
+[FrontMenu2752]
+note = "FrontMenu2752.md"
+line_count = 3
+sha256 = "8b87ce70e8790e7efca62aee08f3ce7833d24e0bd95b8baba125a847eecc3923"
+
+[FrontPrices2752]
+note = "FrontMenu2752.md"
+missing = "Requires RetainedDated and RetainedArithmetic at 2a54a2d0d"
