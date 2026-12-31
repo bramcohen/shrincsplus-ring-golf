@@ -1131,3 +1131,34 @@ Exclusion under a single visit transfer, with no global witness choice
 and no assumption about other successful places. In particular identical
 secret and hash need no further hypothesis. For different trials this
 transfer still has to be established.
+
+### Normalize the selected successful visit to a paid first shot
+
+Let the top evaluation on h return pair b. Fix the message m. If
+two words both pick p under mark b, a successful visit for either
+salt and word gives a successful visit for the other. Take the boot
+from topAgreement at m and instantiate retainedIndexed with the
+singleton p. The successful input is the sole witness. Use constant
+streams for the target salt and word, activity True, and apply
+Indexed.tested at index zero. This compares outcomes only.
+
+For FirstTrial x sk m h b a p with pick (mark b) a = some p, prove
+
+    (∃ L : Reading p, Shot x L) ↔
+      evalWithAnswerFn h (visit sk m sa a p) = Sum.inr ()
+
+for every sa. Apply shot_iff and hasOffer_iff at x.old. Rewrite
+the key, message, hash, digest and place by the trial fields.
+The restricted visit never asks a message query by visit_off. Thus
+off_agree with firstHash_off removes the message overlay with x.r
+held fixed. Apply the preceding salt comparison in both directions.
+
+For a returned receipt at the source use its actual word and place.
+Apply firstPaid separately to the two compatible trials at the same
+message and word. The hit holds by the receipt's pick and shared top.
+Normalize source success to a shot. A supplier transferring existence
+of this shot to the other paid trial gives success there by the
+reverse implication with the original salt. This supplies Transfers.
+Only the two paid shots need comparison. The two secret keys may
+differ, so a same-key change of a single unrelated leaf does not
+by itself give this premise.
