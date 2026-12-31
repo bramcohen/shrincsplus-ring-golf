@@ -52,3 +52,32 @@ scenarios. The three modules alone cannot deliver this saving.
 * [Merge](ProductMerge2752.md) prices the four dominating states.
   The smallest tested global premium is 7,335.096150343 μG in fee
   and 8,132.183451274 μG in mean. None is charged to the ledger.
+
+## Generated bank scenario
+
+At bf284bf7d, the physical entry, guard and item support have a
+transcription through [Physical](ProductPhysical2752.md) and
+[Items](ProductItems2752.md), pending the kernel. The shared banks use
+[leaves](ProductLeaf2752.md), [planes](ProductPlane2752.md) and
+[rank scans](ProductRankBank2752.md). No change in the fee assumption.
+
+Charge all twelve new Uniform2752Product modules including the
+[segment pilot](ProductSegments2752.md) at raw 64,911 B, plus 39,358 B
+for EBankDefs, RankCertDefs and RankSlicesAll. In the old plan replace
+all cells (2,146,329), scalar except ScalarV2 (594,431 less 49,160),
+EBank (350,577), FullLow (331,027), GBank (152,141), RankCertDefs
+(14,020) and RankSlicesAll (4,868). This gives **2,075,150 B**, still
+**363,310 B over**. Even that assumes replacement of the per-cell page
+and receipt proofs, whose numerical comparisons are outstanding. The
+new modules are charged once, including the old first three, and raw
+source is only a proxy for the final measured size.
+
+The old RankCertK underscore family costs 243,049 B including 135,269
+for fold modules, 24,641 for data and 83,139 for slice assembly. Even
+erasing that entire family at zero cost misses the target by 120,261 B.
+Erasing also all RootCost (48,034) and the broad StepsR6 through R8
+(37,256 + 34,326 + 22,089) would leave only 21,444 B to restore all
+these proofs and their shared helpers. This is a sensitivity calculation,
+not a proposed removal. In particular the narrow copies use some of
+those helpers. The remaining gap requires changes outside the repeated
+rank proofs or explicit reallocation across families.
