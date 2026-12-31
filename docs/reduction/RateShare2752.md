@@ -46,3 +46,9 @@ select one of the 68 compared positions. Retain the endpoint dispatch
 including its default. Thus every argument, including a date past 35,
 gets the same four Raw fields. No new premise is used by the downstream
 validity and quote checks.
+
+Run `python3 -I -B docs/reduction/scripts/RateShare2752.py` from the
+repository root. The reconstructed module is 51517 bytes with SHA256
+`3be1b36eeee475b74c39019d9b7d7b240b292e55fd2ee7461a3a4c6b2a88d06c`.
+The script preserves the reader definitions in the source and rebuilds
+the literals and endpoint references from the pinned parent.
