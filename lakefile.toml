@@ -9071,6 +9071,7 @@ globs = [
   "Uniform2752WarmFastStart",
   "Uniform2752Wide",
   "Uniform2752WindowBudget",
+  "Uniform2752WindowProduct",
   "Uniform2752WitnessMass",
   "Uniform2752WitnessSlots",
   "Uniform2753Bridge",
