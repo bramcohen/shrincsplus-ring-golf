@@ -26,7 +26,7 @@ A donor's idle time may still reappear as a scheduling loss.
 
 Ranks 1–6 stand. Ranks 7–10 become offers, residual launches,
 interior and StepG. For StepG use the guard reduction already
-in PC, 3555.35 to about 355.54, only under its proof conditions.
+in PC, 3555.35 to about 3199.82, only under its proof conditions.
 The other three use T8–10 in NonceTimeCuts2752 at 5a25dd03a.
 The rank donor is extra outside the residual inventory. For
 the rim donor alone a further 147·5.76 launch subtraction
