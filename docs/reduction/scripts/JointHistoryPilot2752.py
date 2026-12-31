@@ -24,7 +24,7 @@ def raw(q, book, sites, force, hi, lo):
     support = sum(1 << i for i,v in enumerate(sites) if v)
     top = n*(16*n)**q*(2*F.B)**q*factorial(q)
     bycell = defaultdict(lambda: [0]*16)
-    for c in range(q+1):
+    for c in range(min(q,W.sizes(book)[1])+1):
         for m, terms in enumerate(R.weights(sites,c,force)):
             size = c+m+int(force>=0)
             if size > q:
@@ -34,7 +34,7 @@ def raw(q, book, sites, force, hi, lo):
                     continue
                 den = n*(16*n)**size*(2*F.B)**j*factorial(j)
                 assert not top % den
-                for h in range(max(0,size-hi),size+1):
+                for h in range(max(0,size-hi),min(size,W.sizes(book)[2])+1):
                     tag = int(not lo or size-h>lo)
                     fields = field(book,support,d,j,c,h)
                     row = bycell[c,h,tag]
@@ -108,5 +108,6 @@ def pilot(case):
     for label,(ratio,loc) in sorted(peak.items()):
         print(*label,'slack',float(1-ratio),loc)
 
-for ix,e in [(1988,4),(1810,8),(1637,12)]:
-    pilot(C.selected()[ix,e])
+if __name__ == "__main__":
+    for ix,e in [(1988,4),(1810,8),(1637,12)]:
+        pilot(C.selected()[ix,e])
