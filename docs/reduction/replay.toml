@@ -2173,3 +2173,7 @@ missing = "The residual and trial sources are external inputs"
 [RoleComparison2752]
 note = "RoleComparison2752.md"
 missing = "The two pinned count ledgers and residual extracts are external inputs"
+
+[FoldPlan2752]
+note = "FoldPlan2752.md"
+missing = "RoleComparison uses external source counts and residual ledgers"
