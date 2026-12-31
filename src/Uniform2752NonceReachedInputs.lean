@@ -1,3 +1,4 @@
+import Uniform2752NonceEarlierIssue
 import Uniform2752NonceReachedCatalog
 
 /-! Use the same reached catalog at each marked sign. See NonceDispatchMask2752. -/
@@ -50,9 +51,9 @@ def ReachedInputs : Prop :=
     let r := (rs t).signing
     let b := issuedSource d hb Q t
     let v := tr z
-    ∀ n < w.stop,
+    ∃ L R : IssueGrant, ∀ n < w.stop,
       (∀ addr es, Ask w.old.p w.old.tree w.old.x n addr es →
-        ∀ q, G.U.chain q → G.U.uavail es q = H.U.uavail es q) ∧
+        ∀ q, G.U.chain q → PriorGrants w n es q L R (G.U.uavail es q) (H.U.uavail es q)) ∧
       (∀ m k es rel, Run v.p v.tree v.x n = ((Raw.sign m k,es),rel) →
         ∀ y, b.Reached D v m y → v.Agree n → v.Active n →
         let f := F (T.key t.val.1.1)
@@ -62,12 +63,23 @@ def ReachedInputs : Prop :=
         (∃ l : ReturnChoice.Source.Receipt, l.At b v m (issuedKey v m y) y ∧
           ReturnChoice.Source.Traced l) ∧ b.ReachedComparisons D)
 
-theorem reachedInputs (h : ReachedInputs d hb Q sites back inside u) :
+theorem reachedInputs (messages : ∀ r m, msg r m ∈ D)
+    (agreement : DirectAgreement (withReachedCatalog d hb Q) hb Q sites back inside u)
+    (h : ReachedInputs d hb Q sites back inside u) :
     MarkedInputs (withReachedCatalog d hb Q) hb Q sites back inside u := by
   unfold MarkedInputs
   intro rs B tr base calc z uz i w src s G H n lt
-  have pair := h z uz i w src s n lt
-  refine ⟨?_,pair.1⟩
+  obtain ⟨L,R₀,supply⟩ := h z uz i w src s
+  have pair := supply n lt
+  have prior : ∀ addr es, Ask w.old.p w.old.tree w.old.x n addr es →
+      ∀ q, G.U.chain q → G.U.uavail es q = H.U.uavail es q := by
+    intro addr es ask q chain
+    obtain ⟨_,j,_,_,le,first,_⟩ := src.2
+    have point : w.old.P = (tr z).P := by rw [s.old] <;> rfl
+    have active := (markedTransfer (withReachedCatalog d hb Q) hb Q sites back inside u
+      agreement z uz i.val messages w s).1
+    exact priorAvailability w point active le first lt ask (pair.1 addr es ask q chain)
+  refine ⟨?_,prior⟩
   unfold IssuedInputs
   intro rows v t r b ag act fit m k es rel node y out kept
   have reach : (issuedSource d hb Q t).Reached D v m y :=
@@ -83,7 +95,7 @@ theorem reachedAtDraw [Fintype E] [Nonempty R] {keys : ProbComp J}
     (h : ReachedInputs d hb Q sites back inside u) :
     AtDraw (catalogRows d hb Q) Q sites back inside :=
   inputsAtDraw (withReachedCatalog d hb Q) hb Q sites back inside u rep messages agreement links
-    (reachedInputs d hb Q sites back inside u h)
+    (reachedInputs d hb Q sites back inside u messages agreement h)
 
 #print axioms reachedAtDraw
 #print axioms reachedInputs

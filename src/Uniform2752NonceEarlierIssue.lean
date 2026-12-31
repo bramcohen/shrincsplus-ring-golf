@@ -37,7 +37,7 @@ variable {D : Finset Query} {C : Type} {v : Trial Empty} {p : P}
 
 theorem sameIssuedKey (m : Message) (z : Signature CappedWriter.size) :
     issuedKey a.old m z = issuedKey v m z := by
-  unfold issuedKey
+  dsimp only [issuedKey]
   have eq := a.hashEq (q := _root_.Alias29.U2752.Issued.SplitSalt.ask m
     (_root_.Alias29.U2752.Signer.IssueWire.wire.salt z))
   rw [eq (by
@@ -85,6 +85,29 @@ theorem earlierIssue (point : a.old.P = v.P)
   · rw [← place]
     exact active _ ne on
 
+abbrev IssueGrant := Message → Signature CappedWriter.size → Query → Prop
+
+def PriorGrants (t : ℕ) (es : History CappedWriter.size) (q : Query)
+    (L R : IssueGrant) (oldBit newBit : Bool) : Prop :=
+  (oldBit = true ↔ ∃ m z, Event.issue m (some z) ∈ es ∧ L m z q) ∧
+  (newBit = true ↔ ∃ m z, Event.issue m (some z) ∈ es ∧ R m z q) ∧
+  (∀ m z, Event.issue m (some z) ∈ es → EarlierIssue a t m z → (L m z q ↔ R m z q))
+
+theorem priorAvailability (point : a.old.P = v.P)
+    (active : ∀ r, r ≠ p → a.old.kept r → v.kept r)
+    {j t : ℕ} (le : a.stop ≤ j) (first : a.old.First j p) (lt : t < a.stop)
+    {addr q : Query} {es : History CappedWriter.size}
+    (ask : Ask a.old.p a.old.tree a.old.x t addr es)
+    {L R : IssueGrant} {oldBit newBit : Bool}
+    (h : PriorGrants a t es q L R oldBit newBit) : oldBit = newBit := by
+  rw [Bool.eq_iff_iff,h.1,h.2.1]
+  constructor
+  · rintro ⟨m,z,mem,ok⟩
+    exact ⟨m,z,mem,(h.2.2 m z mem (earlierIssue a point active le first lt ask mem)).mp ok⟩
+  · rintro ⟨m,z,mem,ok⟩
+    exact ⟨m,z,mem,(h.2.2 m z mem (earlierIssue a point active le first lt ask mem)).mpr ok⟩
+
+#print axioms priorAvailability
 #print axioms sameIssuedKey
 #print axioms earlierIssue
 end
