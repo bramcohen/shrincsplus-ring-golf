@@ -85,3 +85,53 @@ identified. To charge inactive **successes** one still needs
 the positive exit controls, including every called rank's
 presence and coverage of the selected pointers. They do not
 follow from equality of the two status registers.
+
+## Focused initializer and control
+
+ReaderNormalizedStart2752 §§1–5 at b4e60d4d9 passes conditionally
+on the higher projection, physical row bank, paired traversal and
+installed gate laws. I checked the following details against the
+interfaces at 16bdc0301 and the focused option in §2.
+
+* SignCounts2752.run needs PC 4332 and zero memory in precisely
+  [0x10000,0x40000), available from initialMachine. SignNarrow2752.run
+  takes PC 4372. Use allCounts.from_rows with v equal to the
+  result of the latter. CountCell.bounds suffices to transfer
+  HasCounts through the copy and SearchStart.storage.
+* In AtClear use the fields of SignRingToMenu.MenuReady.
+  Metadata ends at byte 5551, before the saved region starting
+  at 6352. The word at 5120 and the two position words precede
+  the first slot at 5184. Bitmap.Region begins above the labels.
+  In Row2.Output with identical source and target the field and
+  sibling equations read zero on both sides. For labels the
+  two addresses are equal at x19 = 0x44000. No zero assumption
+  on the newly written records is needed. Use the resulting
+  Parameters and AtClear in seekHeaders. Its retained outputs
+  include the headers, KeptCopy and fresh counters simultaneously.
+  Even the last label lane starts at 0x44000+32*511+16, below
+  0x48000. Fix the input before choosing the seek state.
+* In ReaderMeasureReturn, At forbids every earlier Hit and every
+  earlier R t k. At zeroExit the latter has no dependence on k.
+  Either witness gives a TreeExit, so exitUnique excludes it at
+  a smaller index. Conversely a Hit at any time forces the status
+  of the given TreeExit. Absence of an exit excludes all hits.
+  The focused zero decision is therefore total on the entire
+  block, including the case of no finite exit.
+* Use the actual leaf equation at public calls exactly as in
+  NonceExitCalls2752 at a198c0b72. The query check is on complete
+  fills with the new slot in the output set. Keep both links of
+  every hot half used for a witness. In controlOfHot the Covered
+  premise supplies the hot parent required to rewrite the child
+  at the chosen pointer. Merely identifying hot sets without
+  the link words would not give this conclusion.
+* In §5 the agreement at the installed normalized input is
+  proved by splitting on ordinary activity. It precedes any
+  transfer of the success validation or any claim that a paid
+  failure must be inactive. This closes both implications in
+  that order. In particular a success rejected by the additional
+  tests cannot be the actual successful invocation in the
+  comparison.
+
+The first-pass probability estimate must use this focused
+predicate, including the public leaf restriction and the
+1150000 counter. This audit supplies no such estimate.
