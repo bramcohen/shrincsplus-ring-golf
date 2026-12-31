@@ -2107,8 +2107,8 @@ lines = ["159 Counter({'theorem': 487, 'def': 19})"]
 [ReaderCensusCheck2752]
 note = "ReaderCensusCheck2752.md"
 needs = ["git"]
-commits = ["48f61e2469de7c5764eb1ed5160281cf52dfa840", "d15d56ab9343e125bdd8a24e137b4c9e07319272", "3728d89ccb32a9c1db3222f48e9a57c8b2bb6d31", "ecdf0ce9dac8b0596c418d625aff2d9f4dfd872e"]
-lines = ["109 109 2"]
+commits = ["48f61e2469de7c5764eb1ed5160281cf52dfa840", "d15d56ab9343e125bdd8a24e137b4c9e07319272", "3728d89ccb32a9c1db3222f48e9a57c8b2bb6d31", "ecdf0ce9dac8b0596c418d625aff2d9f4dfd872e", "572f664c429a329d314e9605b61c3de561c56d01", "19369bcf00f2469a4ab9457bb8908ead434dfbb3", "060b800208e2839070133f02d21e051884f451d8", "d732e715329e8ad27a082abe5753e31901cad70f"]
+lines = ["109 109 2", "113 113 4"]
 
 [ReaderCalibration2752]
 note = "ReaderCalibration2752.md"
