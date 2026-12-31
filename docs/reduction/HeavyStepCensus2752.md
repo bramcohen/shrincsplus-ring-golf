@@ -1,6 +1,6 @@
 # Heavy bills for 2752
 
-505 steps. Stages 0=15, 1=23, 2=5, 3=153, 4=93, 5=191, 6=25. Risks low=193, med=284, high=28.
+509 steps. Stages 0=0, 1=26, 2=9, 3=163, 4=93, 5=193, 6=25. Risks low=196, med=288, high=25.
 
 Expanded dependency inventory. Each quantified family counts once. A stage on a conditional theorem measures the implication alone. Its suppliers are counted separately. The physical bills concern one target and labelled helper draws. No comparison between two trials occurs here. Resource rows feed the global gates and assign no independent allowance.
 
@@ -8,7 +8,7 @@ The route uses Uniform2752LargeRetained on main at 9b5586cc3, RetainedH1, Retain
 
 The sweep uses RetainedRows §2. At af03faba0 the donor sweep_of_words fixes endpoints true true and ninePrice. Row 3.1.1.5 tracks the change to endpoints true false, with direct budget comparison replacing nine_room. The same donor supplies FirstCover.first_row and Tariff.quoted. The split arithmetic at b24ab5a60 is conditional on coverage and physical pricing. Its 1224 equalities alone do not establish Tables.
 
-Evidence names refer to src or docs/reduction at 9b5586cc3 unless a branch and revision are given. Branch names omit bramcohen/. HeavyCommonPicks2752.md accompanies this table. A direct computation is the specified finite check, with completion status given by its stage. A reference for an open field locates its definition or partial argument. Resource gates remain unmeasured for the assembled proof even when a component has a published estimate.
+Evidence names refer to src or docs/reduction at 9b5586cc3 unless a branch and revision are given. Branch names omit bramcohen/. HeavyCommonPicks2752.md, HeavyOrdinaryPins2752.md and HeavyResourceChecks2752.md accompany this table. A direct computation is the specified finite check, with completion status given by its stage. A reference for an open field locates its definition or partial argument. Resource gates remain unmeasured for the assembled proof even when a component has a published estimate.
 
 | id | statement | consumed by | stage | owner | risk | size | evidence |
 |---|---|---|---|---|---|---|---|
@@ -188,20 +188,20 @@ Evidence names refer to src or docs/reduction at 9b5586cc3 unless a branch and r
 | 3.3.2.2 | Construct Offer on that representative with one common finite book | 3.3.2 | 1 | astra-w20 | high | L | astra-w20-heavy aa5d12e5a HeavySiteMenu2752.lean |
 | 3.3.2.2.1 | Enumerate X by disjoint first, ordinary, arrival and guard roles with decidable equality | 3.3.2.2 | 1 | astra-w20 | high | M | HeavyCommonPicks2752.md |
 | 3.3.2.2.1.1 | Share large indices by xs and ordinal and index small picks by the full choice and ordinal (direct computation) | 3.3.2.2.1 | 3 | astra-w20 | med | S | HeavyCommonPicks2752.md |
-| 3.3.2.2.1.2 | Deduplicate ordinary direct, outer and marker sites by the full site value | 3.3.2.2.1 | 1 | astra-w20 | high | S | HeavyCommonPicks2752.md |
-| 3.3.2.2.1.2.1 | Compare ordinary indices by equality of full Site values including the role (direct computation) | 3.3.2.2.1.2 | 3 | astra-w20 | low | S | HeavyCommonPicks2752.md |
-| 3.3.2.2.1.2.2 | Verify that distinct first, guard and arrival tags cannot be ordinary (direct computation) | 3.3.2.2.1.2 | 3 | astra-w20 | low | S | HeavyCommonPicks2752.md |
-| 3.3.2.2.1.2.3 | Check port and coefficient consistency when two marker keys give one ordinary site | 3.3.2.2.1.2 | 1 | astra-w20 | high | M | astra-w20-heavy aa5d12e5a HeavySiteCoverage2752.lean |
-| 3.3.2.2.1.2.3.1 | Test equality of frame pins at equal role and age for distinct keys (direct computation) | 3.3.2.2.1.2.3 | 1 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteCoverage2752.lean |
-| 3.3.2.2.1.2.3.2 | Compare coefficient assignments on equal marker images (direct computation) | 3.3.2.2.1.2.3 | 1 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteCoverage2752.lean |
+| 3.3.2.2.1.2 | Deduplicate ordinary direct, outer and marker sites by the full site value | 3.3.2.2.1 | 3 | astra-w20 | med | S | HeavyOrdinaryPins2752.md |
+| 3.3.2.2.1.2.1 | Compare ordinary indices by equality of full Site values including the role (direct computation) | 3.3.2.2.1.2 | 3 | astra-w20 | low | S | HeavyOrdinaryPins2752.md |
+| 3.3.2.2.1.2.2 | Verify that distinct first, guard and arrival tags cannot be ordinary (direct computation) | 3.3.2.2.1.2 | 3 | astra-w20 | low | S | HeavyOrdinaryPins2752.md |
+| 3.3.2.2.1.2.3 | Check port and coefficient consistency when two marker keys give one ordinary site | 3.3.2.2.1.2 | 3 | astra-w20 | med | M | HeavyOrdinaryPins2752.md |
+| 3.3.2.2.1.2.3.1 | Test equality of frame pins at equal role and age for distinct keys (direct computation) | 3.3.2.2.1.2.3 | 3 | astra-w20 | med | S | HeavyOrdinaryPins2752.md |
+| 3.3.2.2.1.2.3.2 | Compare coefficient assignments on equal marker images (direct computation) | 3.3.2.2.1.2.3 | 3 | astra-w20 | med | S | HeavyOrdinaryPins2752.md |
 | 3.3.2.2.1.3 | Enumerate arrivals by block and sorted position and guards by ordinal (direct computation) | 3.3.2.2.1 | 3 | astra-w20 | med | S | HeavyCommonPicks2752.md |
-| 3.3.2.2.2 | Define W and its root choices on that enumeration | 3.3.2.2 | 1 | astra-w20 | high | M | astra-w20-heavy aa5d12e5a HeavySiteMenu2752.lean |
-| 3.3.2.2.2.1 | Set Layout.atSite and first by case analysis on the finite sum (direct computation) | 3.3.2.2.2 | 1 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteMenu2752.lean |
-| 3.3.2.2.2.2 | Evaluate markers and coeff on the corresponding images (direct computation) | 3.3.2.2.2 | 1 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteMenu2752.lean |
-| 3.3.2.2.2.3 | Check coeff0 including subsets outside the marker family (direct computation) | 3.3.2.2.2 | 1 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteMenu2752.lean |
-| 3.3.2.2.2.4 | Check donor0 on every index (direct computation) | 3.3.2.2.2 | 1 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteMenu2752.lean |
-| 3.3.2.2.2.5 | Check Book.nn from physicalEdge nonnegativity (direct computation) | 3.3.2.2.2 | 1 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteMenu2752.lean |
-| 3.3.2.2.2.6 | Check Book.pos from the two height formulas (direct computation) | 3.3.2.2.2 | 1 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteMenu2752.lean |
+| 3.3.2.2.2 | Define W and its root choices on that enumeration | 3.3.2.2 | 1 | astra-w20 | high | M | HeavyOrdinaryPins2752.md |
+| 3.3.2.2.2.1 | Set Layout.atSite and first by case analysis on the finite sum (direct computation) | 3.3.2.2.2 | 3 | astra-w20 | med | S | HeavyOrdinaryPins2752.md |
+| 3.3.2.2.2.2 | Evaluate markers and coeff on the corresponding images (direct computation) | 3.3.2.2.2 | 3 | astra-w20 | med | S | HeavyOrdinaryPins2752.md |
+| 3.3.2.2.2.3 | Check coeff0 including subsets outside the marker family (direct computation) | 3.3.2.2.2 | 3 | astra-w20 | med | S | HeavyOrdinaryPins2752.md |
+| 3.3.2.2.2.4 | Check donor0 on every index (direct computation) | 3.3.2.2.2 | 1 | astra-w20 | med | S | HeavyOrdinaryPins2752.md |
+| 3.3.2.2.2.5 | Check Book.nn from physicalEdge nonnegativity | 3.3.2.2.2 | 5 | astra-w20 | low | S | astra-w20-heavy aa5d12e5a HeavyHeadPhysical2752.lean |
+| 3.3.2.2.2.6 | Check Book.pos from the two height formulas (direct computation) | 3.3.2.2.2 | 3 | astra-w20 | med | S | HeavyOrdinaryPins2752.md |
 | 3.3.2.2.3 | Instantiate Inputs I and Consts K at the supported date and flag (direct computation) | 3.3.2.2 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteMenu2752.lean |
 | 3.3.2.2.4 | Instantiate Ledger.Vectors indexed by I.j and deductions D on X (direct computation) | 3.3.2.2 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteMenu2752.lean |
 | 3.3.2.2.5 | Check W.layout.first.val = j (direct computation) | 3.3.2.2 | 3 | astra-w20 | low | S | astra-w20-heavy aa5d12e5a HeavySiteMenu2752.lean |
@@ -212,9 +212,9 @@ Evidence names refer to src or docs/reduction at 9b5586cc3 unless a branch and r
 | 3.3.2.3.1 | early follows from j < 36 | 3.3.2.3 | 5 | astra-w20 | low | S | astra-w20-heavy aa5d12e5a HeavySlotFacts2752.lean |
 | 3.3.2.3.2 | mode follows from the Modes premise of Offer | 3.3.2.3 | 5 | astra-w20 | low | S | astra-w20-heavy aa5d12e5a HeavySlotFacts2752.lean |
 | 3.3.2.3.3 | Check own by role ownership (direct computation) | 3.3.2.3 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySlotFacts2752.lean |
-| 3.3.2.3.4 | Show listed covers every live first choice and its small companions | 3.3.2.3 | 1 | astra-w20 | high | M | astra-w20-heavy aa5d12e5a HeavySiteHistory2752.lean |
-| 3.3.2.3.4.1 | Compute choices as the image of key on T (direct computation) | 3.3.2.3.4 | 1 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteHistory2752.lean |
-| 3.3.2.3.4.2 | Check each listed occurrence by its own image witness (direct computation) | 3.3.2.3.4 | 1 | astra-w20 | low | S | astra-w20-heavy aa5d12e5a HeavySiteHistory2752.lean |
+| 3.3.2.3.4 | Show listed covers every live first choice and its small companions | 3.3.2.3 | 3 | astra-w20 | med | M | HeavyOrdinaryPins2752.md |
+| 3.3.2.3.4.1 | Compute choices as the image of key on T (direct computation) | 3.3.2.3.4 | 3 | astra-w20 | med | S | HeavyOrdinaryPins2752.md |
+| 3.3.2.3.4.2 | Check each listed occurrence by its own image witness (direct computation) | 3.3.2.3.4 | 3 | astra-w20 | med | S | HeavyOrdinaryPins2752.md |
 | 3.3.2.3.5 | Check lists.Enumerated for every choice (direct computation) | 3.3.2.3 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySlotFacts2752.lean |
 | 3.3.2.3.6 | Check lists.inside for each small member (direct computation) | 3.3.2.3 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySlotFacts2752.lean |
 | 3.3.2.3.7 | Restrict lists to triples when I.triple is true (direct computation) | 3.3.2.3 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySlotFacts2752.lean |
@@ -232,8 +232,8 @@ Evidence names refer to src or docs/reduction at 9b5586cc3 unless a branch and r
 | 3.3.2.3.13.4 | Check positive weight and Words.complete (direct computation) | 3.3.2.3.13 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteCoverage2752.lean |
 | 3.3.2.3.13.5 | Compare marker family and coefficients to the polynomial by shape (direct computation) | 3.3.2.3.13 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteCoverage2752.lean |
 | 3.3.2.3.13.6 | Enumerate LateSites frame, bit and names from 36 onward (direct computation) | 3.3.2.3.13 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteCoverage2752.lean |
-| 3.3.2.3.14 | For grid at 35 exclude both removed keys at age seven (direct computation) | 3.3.2.3 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavyEqualGrid2752.lean |
-| 3.3.2.3.15 | For late at 43 check LastBook in the outer frame with complemented direction (direct computation) | 3.3.2.3 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavyLastForest2752.md |
+| 3.3.2.3.14 | For grid at 35 exclude both removed keys at age seven (direct computation) | 3.3.2.3 | 3 | astra-w20 | med | S | HeavyOrdinaryPins2752.md |
+| 3.3.2.3.15 | For late at 43 check LastBook in the outer frame with complemented direction (direct computation) | 3.3.2.3 | 3 | astra-w20 | med | S | HeavyOrdinaryPins2752.md |
 | 3.3.2.3.16 | Check unique by recovering each ordinary index from its role and site | 3.3.2.3 | 3 | astra-w20 | med | M | HeavyCommonPicks2752.md |
 | 3.3.2.3.16.1 | Exclude first by the root test and sinks by absence of a root (direct computation) | 3.3.2.3.16 | 3 | astra-w20 | med | S | HeavyCommonPicks2752.md |
 | 3.3.2.3.16.2 | Compare ordinary indices by finite set subtype equality (direct computation) | 3.3.2.3.16 | 3 | astra-w20 | med | S | HeavyCommonPicks2752.md |
@@ -273,9 +273,9 @@ Evidence names refer to src or docs/reduction at 9b5586cc3 unless a branch and r
 | 3.3.2.4.7.3 | Check start equals I.j (direct computation) | 3.3.2.4.7 | 3 | astra-w20 | low | S | astra-w20-heavy aa5d12e5a HeavySiteRetained2752.lean |
 | 3.3.2.4.7.4 | Check physical by the site role and target path (direct computation) | 3.3.2.4.7 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteRetained2752.lean |
 | 3.3.2.4.7.5 | Check mask zeroes donors away from their own root (direct computation) | 3.3.2.4.7 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteRetained2752.lean |
-| 3.3.2.4.7.6 | Check edge against connection.delta (direct computation) | 3.3.2.4.7 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteRetained2752.lean |
-| 3.3.2.4.7.7 | Enumerate ports injectively before date 36 (direct computation) | 3.3.2.4.7 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteRetained2752.lean |
-| 3.3.2.4.7.8 | Check Represents at the target for each named port (direct computation) | 3.3.2.4.7 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteRetained2752.lean |
+| 3.3.2.4.7.6 | Check edge against connection.delta | 3.3.2.4.7 | 5 | astra-w20 | low | S | astra-w20-heavy aa5d12e5a HeavyHeadPhysical2752.lean |
+| 3.3.2.4.7.7 | Enumerate ports injectively before date 36 (direct computation) | 3.3.2.4.7 | 3 | astra-w20 | med | S | HeavyOrdinaryPins2752.md |
+| 3.3.2.4.7.8 | Check Represents at the target for each named port (direct computation) | 3.3.2.4.7 | 3 | astra-w20 | med | S | HeavyOrdinaryPins2752.md |
 | 3.3.2.4.7.9 | Compare each donor against its vector slot (direct computation) | 3.3.2.4.7 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteRetained2752.lean |
 | 3.3.2.4.8 | Check deduct against q using only supported ranks (direct computation) | 3.3.2.4 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteInstall2752.md |
 | 3.3.2.4.9 | Check fee × 2048 against Ledger.first for guard and other sites (direct computation) | 3.3.2.4 | 3 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavySiteInstall2752.md |
@@ -497,23 +497,27 @@ Evidence names refer to src or docs/reduction at 9b5586cc3 unless a branch and r
 | 3.5.5.6 | spillTotal separately pays 21242 | 3.5.5 | 6 | astra-w20 | low | S | Uniform2752LargeDirect.lean |
 | 3.5.5.7 | dateBounds and finalCap give 114961936 | 3.5.5 | 6 | astra-w20 | low | S | Uniform2752LargeDirect.lean |
 | 3.5.6 | LargePort.heavy combines Physical and Arithmetic for the scaled bill | 3.5 | 6 | astra-w20 | low | S | Uniform2752LargeDirect.lean |
-| 3.6 | Fit the heavy proof into the global resource gates | 3 | 0 | astra-w20 | high | M | searched, none |
-| 3.6.1 | Account for the heavy contribution to the 32 MiB closure | 3.6 | 0 | astra-w20 | high | S | searched, none |
-| 3.6.1.1 | Measure the additional bytes in the transitive source closure of the heavy supplier | 3.6.1 | 0 | astra-w20 | high | S | searched, none |
+| 3.6 | Fit the heavy proof into the global resource gates | 3 | 1 | astra-w20 | high | M | HeavyResourceChecks2752.md |
+| 3.6.1 | Account for the heavy contribution to the 32 MiB closure | 3.6 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
+| 3.6.1.1 | Measure the additional bytes in the transitive source closure of the heavy supplier | 3.6.1 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
 | 3.6.1.1.1 | Count the 592 new Heavy*2752.lean files at aa5d12e5a against 9b5586cc3 as 1539521 source bytes (direct computation) | 3.6.1.1 | 2 | astra-w20 | low | S | astra-w20-heavy aa5d12e5a versus 9b5586cc3 |
-| 3.6.1.1.2 | Measure reachable files and additional dependencies at the eventual assembled revision | 3.6.1.1 | 0 | astra-w20 | high | S | searched, none |
+| 3.6.1.1.2 | Measure reachable files and additional dependencies at the eventual assembled revision (direct computation) | 3.6.1.1 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
 | 3.6.1.1.3 | Estimate front sieve source at 0.6 MB shared plus 1.7 MB across twenty rates (direct computation) | 3.6.1.1 | 2 | astra-w20 | low | S | RetainedFrontSieve2752.md |
-| 3.6.1.2 | Deduplicate against the rest of the root and compare the complete closure to 32 MiB | 3.6.1 | 0 | astra-w20 | high | S | searched, none |
-| 3.6.2 | Account for the heavy contribution to the 10 h check | 3.6 | 0 | astra-w20 | high | M | searched, none |
-| 3.6.2.1 | Measure queued validation time for sweep certificates | 3.6.2 | 0 | astra-w20 | high | S | searched, none |
-| 3.6.2.2 | Measure queued validation time for first and middle certificates counting shared modules once | 3.6.2 | 0 | astra-w20 | high | S | searched, none |
+| 3.6.1.1.4 | Deduplicate the seven snapshot inventories by path to obtain 846 files and 14466734 bytes (direct computation) | 3.6.1.1 | 2 | astra-w20 | low | S | HeavyResourceChecks2752.md |
+| 3.6.1.2 | Deduplicate against the rest of the root and compare the complete closure to 32 MiB (direct computation) | 3.6.1 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
+| 3.6.2 | Account for the heavy contribution to the 10 h check | 3.6 | 1 | astra-w20 | high | M | HeavyResourceChecks2752.md |
+| 3.6.2.1 | Measure queued validation time for sweep certificates | 3.6.2 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
+| 3.6.2.1.1 | Count 1170 directed sweep passes and 12870 block actions before sharing (direct computation) | 3.6.2.1 | 2 | astra-w20 | low | S | HeavyResourceChecks2752.md |
+| 3.6.2.2 | Measure queued validation time for first and middle certificates counting shared modules once | 3.6.2 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
 | 3.6.2.2.1 | Estimate front sieve kernel time with cached dependencies at 8 + 65 minutes (direct computation) | 3.6.2.2 | 2 | astra-w20 | low | S | RetainedFrontSieve2752.md |
-| 3.6.2.3 | Measure queued validation time for the 408 packed final cells | 3.6.2 | 0 | astra-w20 | high | S | searched, none |
+| 3.6.2.3 | Measure queued validation time for the 408 packed final cells | 3.6.2 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
 | 3.6.2.3.1 | Estimate only the final 3672 products, 408 sums and 51 middle tests at 4–40 seconds under the stated operand assumption (direct computation) | 3.6.2.3 | 2 | astra-w20 | med | S | astra-w20-heavy aa5d12e5a HeavyLean2752.md |
-| 3.6.2.3.2 | Measure the queued cost of producing the operands, including the shared prefix fold | 3.6.2.3 | 0 | astra-w20 | high | S | searched, none |
-| 3.6.2.4 | Compare complete root elapsed time on the prescribed host with 10 h | 3.6.2 | 0 | astra-w20 | high | S | searched, none |
-| 3.6.3 | Check the 24 GiB per-module ceiling for the heavy dependencies | 3.6 | 0 | astra-w20 | high | S | searched, none |
-| 3.6.3.1 | Measure maximum module memory for retained histories and certificates | 3.6.3 | 0 | astra-w20 | high | S | searched, none |
+| 3.6.2.3.2 | Measure the queued cost of producing the operands, including the shared prefix fold (direct computation) | 3.6.2.3 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
+| 3.6.2.3.3 | Count 741603853 emissions over 6120 layers in the optional integer probe (direct computation) | 3.6.2.3 | 2 | astra-w20 | med | S | HeavyResourceChecks2752.md |
+| 3.6.2.4 | Compare complete root elapsed time on the prescribed host with 10 h (direct computation) | 3.6.2 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
+| 3.6.3 | Check the 24 GiB per-module ceiling for the heavy dependencies | 3.6 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
+| 3.6.3.1 | Measure maximum module memory for retained histories and certificates | 3.6.3 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
 | 3.6.3.1.1 | Record the largest reported front sieve component peak at 6.6 GB (direct computation) | 3.6.3.1 | 2 | astra-w20 | low | S | RetainedFrontSieve2752.md |
-| 3.6.3.2 | Measure maximum module memory for packed lanes and final certificates | 3.6.3 | 0 | astra-w20 | high | S | searched, none |
-| 3.6.3.3 | Check each heavy module peak against 24 GiB | 3.6.3 | 0 | astra-w20 | high | S | searched, none |
+| 3.6.3.2 | Measure maximum module memory for packed lanes and final certificates | 3.6.3 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
+| 3.6.3.2.1 | Count 74427 live entries at the largest logged layer in that probe (direct computation) | 3.6.3.2 | 2 | astra-w20 | med | S | HeavyResourceChecks2752.md |
+| 3.6.3.3 | Check each heavy module peak against 24 GiB (direct computation) | 3.6.3 | 1 | astra-w20 | high | S | HeavyResourceChecks2752.md |
