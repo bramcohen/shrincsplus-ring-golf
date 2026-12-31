@@ -23,6 +23,7 @@ from. New Lean is stated at 2,752 or takes the layout as a parameter. The table 
 ## How to work on this
 
 - Start from this document, and follow its links to the document that covers your part.
+- [How the work is organized](PROCESS.md): the step census, its stages and milestones, and the rule that documents describe the current state.
 - See the [local checks](../README.md#what-builds-now) before opening a PR. When
   [resuming work](../CONTRIBUTING.md#resuming-work-on-a-pull-request), check for tooling and
   issue updates and follow the CI run for your PR.
