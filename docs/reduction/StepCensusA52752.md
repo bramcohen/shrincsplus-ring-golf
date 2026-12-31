@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 527. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (141), 5 (372), 6 (7). Risk low (215), med (252), high (60).
+Total 529. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (143), 5 (372), 6 (7). Risk low (215), med (252), high (62).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -576,6 +576,8 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.10.1.19 | Project descendLogged to descendStamped and reorder its eight later dependencies | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 4592acc71 SignerSpecialize2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −14018 B · remove private stamped induction 4592acc71 |
 | 7.10.1.20 | Retire the single-capacity recovery loop while retaining the common helpers | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census f03f53795 SignerSpecialize2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −9440 B · narrow LoopB only f03f53795 |
 | 7.10.1.21 | Screen 198 more terminal proofs on the selected source per module excluding RetainedIssue | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census f03f53795 SignerSpecialize2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −53318 B · one source per module after 7.10.1.14–16 f03f53795 |
+| 7.10.1.22 | Estimate proof-local binder shortening on surviving signer sources | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 94d8a0238 SignerSpecialize2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −50138 B · local signer binders only 94d8a0238 |
+| 7.10.1.23 | Bound the separate local binder saving on residual security sources | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 94d8a0238 SignerSpecialize2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −1901 B · residual S local binders 94d8a0238 |
 | 7.10.2 | Check the complete build within 10 hours | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.1 | Check elapsed time through successful completion on the integrated commit using the signer time estimate | 7.10.2 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final run searched, none) | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.2 | Compare observed incomplete run duration with 36000 seconds | 7.10.2 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7 | @G7 | @G7 | — |
