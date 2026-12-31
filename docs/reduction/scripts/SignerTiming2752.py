@@ -24,11 +24,26 @@ group = {m: g for line in windows.read_text().splitlines() for g, *ms in [line.s
 assert group.keys() == sources.keys()
 jobs = ['P-20261229T232229-primary-capsplit2', 'P-20261230T032701-primary-capsplit3',
         'P-20261230T150400-primary-a5lower2', 'P-20261231T005946-primary-a5follow2']
+import os
+import time
+if '--wide' in sys.argv:
+    jobs = []
+    for f in sorted((logs.parent/'done').glob('*.json')):
+        if f.stem.removeprefix('P-')[:15] > '20261231T005946':
+            continue
+        if (logs/f.stem).is_dir():
+            jobs.append(f.stem)
+    print('wide jobs', len(jobs))
 costs = defaultdict(list)
 for job in jobs:
     folder = logs / job
     assert folder.is_dir()
-    for log in sorted(folder.glob('*.log')):
+    if '--wide' in sys.argv:
+        time.sleep(0.015)
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith('.log') or name[:-4] not in sources:
+            continue
+        log = folder / name
         m = log.stem
         if m not in sources or not log.with_suffix('.olean').exists():
             continue
@@ -54,7 +69,7 @@ for m in order:
         print(entry)
 print('sample', len(order), len(sources)-len(order), len({group[m] for m in order}), digest.hexdigest())
 print('bytes', sum(len(sources[m]) for m in order), sum(map(len, sources.values())))
-print('jobs', Counter(sample[m][-1] for m in order))
+print('jobs', Counter(sample[m][-1] for m in order).most_common(8))
 print('sums', [sum(sample[m][i] for m in order) for i in range(4)])
 print('peak', max((v[4], m) for m, vs in costs.items() for v in vs))
 fixed = Decimal('5.76')
@@ -65,3 +80,12 @@ for multiplier in [Decimal('0.5'), Decimal('1'), Decimal('1.5')]:
     print('sensitivity', multiplier, residual, launches+residual)
 print('complete groups', len(set(group.values()) - {group[m] for m in sources.keys()-sample.keys()}))
 print('largest', sorted(((sample[m][1], m) for m in order), reverse=True)[:6])
+if '--wide' in sys.argv:
+    for m in sorted(costs):
+        if m in ['TopAllowanceRows','TopAllowanceCheck']:
+            print('allowance', m, len(costs[m]), min(costs[m]), max((v[4],v[-1]) for v in costs[m]))
+    highs = {g: max((v[4], m) for m in costs if group[m] == g for v in costs[m])
+             for g in {group[m] for m in costs}}
+    print('highs', sorted(((x,g,m) for g,(x,m) in highs.items()), reverse=True)[:6])
+    print('w055', len([m for m in costs if group[m]=='W055']),
+          sum(max(0, v[0]-fixed) for m, v in sample.items() if group[m]=='W055'))

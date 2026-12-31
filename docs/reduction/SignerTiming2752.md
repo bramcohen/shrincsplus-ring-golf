@@ -1,5 +1,9 @@
 # Incremental signer CPU sensitivity
 
+Use the wider sample below for the current estimate.
+
+## Four-job baseline
+
 The 117-group estimate in OwnerBundles2752 covers launches only.
 At the same fixed cost a partial sample adds **2552.07 CPU s** to
 those launches for work beyond startup, before charging the other
@@ -56,3 +60,41 @@ SignLogOfferEnd2752 and SignLogOfferBody2752. Integration commit
 blobs this adds 114, 47 and 44 B, respectively, at unchanged imports
 and statements. Include 205 B once when updating this pin, subject
 to a fresh source inventory and the next shared build.
+
+## Wider sample through a5follow2
+
+Pass --wide --paths to scan 734 completed job directories through
+20261231T005946, keeping the same eligibility test and tie break.
+The selected rows hash to
+ddda899808896493c049cde4b53fa813e3a2d4f4ec12a6c2b0c6f7bfc54efaf6.
+This replaces the four-job estimate. It covers 823 modules and
+4932827 raw B, with 1196 modules still unpriced. Of 93 groups with
+measurements, only six are complete. The sum of 3887.12 user and
+5475.23 system seconds is 9362.35 CPU s. The sum of real times
+37713.46 s includes overlapping jobs and contention.
+
+| h | Additional sampled CPU s | Including launches |
+|---:|---:|---:|
+| 2.88 | 6992.11 | 7666.03 |
+| 5.76 | 4654.12 | 5328.04 |
+| 8.64 | 2506.54 | 3180.46 |
+
+Prioritize a memory replay of W055 alone. Its nine timed members
+add 356.70 CPU s at h = 5.76. Job 20261229T141433-bramcohen-w9-w9marked1
+provides the only eligible records for TopAllowanceRows (12074696704 B,
+140.54 CPU s) and TopAllowanceCheck (14578647040 B, 69.46 CPU s).
+Check imports Rows. Adding those two peaks would assume simultaneous
+processes for dependent modules. A combined compilation may retain
+state across that boundary. Measure it against a split before Check.
+W114 has another large process, Top2752RecoveryConfluence at
+10803232768 B. W114 depends transitively on W055 in this grouping.
+Neither observation certifies a safe pair of concurrent builds.
+
+## Division pin adjustment
+
+Commit 42d70567f3e82344419d35e354167d63e076329c changes the blanket
+stop exclusion to checks on the slices actually executed. All three
+success addresses lie within the old exclusion interval. Relative
+to the manifest, the SignLogOffer files Divide, Half, Counter, Decode
+and Mask grow by 57, 90, 256, 37 and 47 B including diagnostics.
+Allow another 487 B beyond the earlier 205 B until remeasurement.
