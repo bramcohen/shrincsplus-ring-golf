@@ -36,7 +36,8 @@ theorem OfferAgreement.stepReceipt {P : MachineState → MachineState → Prop} 
   · exact ⟨t,v,i,j,path.1,other,.inr ⟨49,49,⟨cut,rfl⟩,cut',sp,fr.lower,fr.counts,kept,
       by omega,by omega⟩⟩
   · obtain ⟨a,b⟩ := select t v done done' hit.1 hit.2
-    exact ⟨t,v,i,j,path.1,other,.inl ⟨⟨s,0,i,SignerLog.Scan.TargetStages.Issue.Prefix.refl,path.1,by omega,a⟩,b,by omega,by omega⟩⟩
+    exact ⟨t,v,i,j,path.1,other,.inl ⟨⟨s,0,i,SignerLog.Scan.TargetStages.Issue.Prefix.refl,path.1,
+      ⟨Nat.zero_add _,⟨fun _ _ => rfl,fun _ _ => rfl⟩,fun _ _ => rfl,l,left,done,hit.1⟩,a⟩,b,by omega,by omega⟩⟩
   · obtain ⟨back,back',zero⟩ := resume
     obtain ⟨cost,dec,lim⟩ := creditResume left done zero small li cheap
     have cost' := (creditResume right done' ((agree.statusEq h).trans zero) small' rj cheap').1

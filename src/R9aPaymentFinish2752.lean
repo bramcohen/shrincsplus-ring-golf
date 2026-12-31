@@ -19,10 +19,20 @@ def AtSelection (x : Paid) (v t : MachineState) : Prop :=
     nextReady x d w .ht0 y u ∧
     ∃ right h c, Held a b v right ∧ Roots h c v right ∧ OfferReads x v ∧ ChosenOffer x v t
 
+/-- Evidence at the physical operand of the final callback.
+See docs/reduction/R9aPaymentTransitions2752.md. -/
+structure SelectedSpan (h : Hash) (s v u : MachineState) (n m i : ℕ) : Prop where
+  length : n+m = i
+  lower : LowerFrame s v
+  counts : countFrame s v
+  selected : ∃ b, LogCap.OwnerPass.Ready b v ∧
+    Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Callback.Done b v u
+      (h (Alias29.U2752.Signer.Scan.Stores.OwnerOffer.query v)) ∧ u.getReg .x10 = 1
+
 def receiptBudget (h : Hash) (p : Place) (P : MachineState → MachineState → Prop) (s t : MachineState) (L R : ℕ) : Prop :=
   ∃ u w i j, Prefix image h ownerStop s u i ∧ good h ownerStop (.leaf p) t w j ∧
     (((∃ v n m, Prefix image h ownerStop s v n ∧ Prefix image h ownerStop v u m ∧
-        n+m = i ∧ P v u) ∧ Typed w ∧ i+84845 ≤ L ∧ j+84845 ≤ R) ∨
+        SelectedSpan h s v u n m i ∧ P v u) ∧ Typed w ∧ i+84845 ≤ L ∧ j+84845 ≤ R) ∨
       ∃ k l, (RetryCut u .owner k ∧ k = 49) ∧ RetryCut w .owner l ∧
         u.getReg .x2 = 0x18d0 ∧ LowerFrame s u ∧ countFrame s u ∧ Kept s u ∧
         i+(k-45) ≤ L ∧ j+(l-45) ≤ R)
@@ -35,8 +45,10 @@ theorem receiptBudget.prepend {P : MachineState → MachineState → Prop} {h : 
   obtain ⟨u,w,m,n,pl,pr,alt⟩ := tail
   refine ⟨u,w,i+m,j+n,left.trans pl,goodTrans h ownerStop (.leaf p) _ _ _ _ _ right pr,?_⟩
   rcases alt with ⟨a,b,c,d⟩ | ⟨k,l,ck,cl,sp,f,g,kp,c,d⟩
-  · obtain ⟨v,j,r,path,last,eq,sel⟩ := a
-    exact .inl ⟨⟨v,i+j,r,left.trans path,last,by omega,sel⟩,b,by omega,by omega⟩
+  · obtain ⟨v,j,r,path,last,span,sel⟩ := a
+    exact .inl ⟨⟨v,i+j,r,left.trans path,last,
+      ⟨by have := span.length; omega,fr.trans span.lower,
+        countTrans _ _ _ cf span.counts,span.selected⟩,sel⟩,b,by omega,by omega⟩
   · exact .inr ⟨k,l,ck,cl,sp,fr.trans f,countTrans _ _ _ cf g,kept.trans kp,by omega,by omega⟩
 
 #print axioms receiptBudget.prepend
