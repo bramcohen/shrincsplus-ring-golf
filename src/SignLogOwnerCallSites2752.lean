@@ -60,9 +60,13 @@ theorem full_exit (pc : s.pc = h.seek+600) : Steps SignerLog.image s 1 1 (s.setP
   cases h <;> rfl
 
 theorem append_return (out : Outcome (LogHeads.Append.loaded (appending h s)) t q xs 256) :
-    (Accept s xs 256 → t.pc = h.seek+576) ∧ (¬ Accept s xs 256 → t.pc = h.miss) :=
-  ⟨fun ok => (out.saved ok).1.trans (by cases h <;> rfl),
-    fun bad => (out.miss bad).1.trans (by cases h <;> rfl)⟩
+    (Accept s xs 256 → t.pc = h.seek+576) ∧ (¬ Accept s xs 256 → t.pc = h.miss) := by
+  have link : (LogHeads.Append.loaded (appending h s)).getReg .x1 = h.seek+528+4 := by
+    rw [LogHeads.Append.loaded,MachineState.getReg_setPC,
+      MachineState.getReg_setReg_ne _ Reg.x9 Reg.x1 _ (by decide),
+      appending,MachineState.getReg_setPC,MachineState.getReg_setReg_eq (by decide)]
+  exact ⟨fun ok => (out.saved ok).1.trans (by rw [link]; cases h <;> decide),
+    fun bad => (out.miss bad).1.trans (by rw [link]; cases h <;> decide)⟩
 
 #print axioms call_at
 #print axioms call_scan

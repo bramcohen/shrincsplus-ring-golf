@@ -63,11 +63,17 @@ theorem extra_safe (x : Word) (a : LogCap.extra x) : Safe x := by
   · unfold Safe; decide
   · have := pack.bounds
     unfold Safe
-    have ne : x ≠ 0x18f8 := by rintro rfl; omega
-    omega
+    rcases this with lo|mid|hi
+    · refine Or.inl ⟨by omega,?_⟩
+      rintro rfl
+      exact absurd lo.2 (by decide)
+    · omega
+    · omega
   · unfold Safe
     rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
     omega
+
+#print axioms extra_safe
 
 def ResultAt (h : Hash) (p : Place) (l : Layer) (s : MachineState) :=
   ∃ t, Span h l s t (blocks l) (ordinary l) (fuel l) ∧ Report LogCap.extra p l s t

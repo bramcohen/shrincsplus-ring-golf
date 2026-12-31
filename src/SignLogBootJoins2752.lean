@@ -45,7 +45,7 @@ theorem JAt.fresh_writes (code : CodeAt im b TopSeek.code) (h : JAt b r M b f c 
       AtRange q u f (st f) 0) := by
   have fw := h.words
   have lo := h.lo; have hf := h.hi
-  have space : (word s (frame f) 4).ult (word s (frame f) 8) = true := by
+  have space : (word s (HT3Walk.frame f) 4).ult (word s (HT3Walk.frame f) 8) = true := by
     simp only [BitVec.ult, decide_eq_true_eq]; rw [fw.endN, fw.limN]; omega
   obtain ⟨a, run, apc, keepA, x4, x9, x8, x13, x14⟩ :=
     fresh_dispatch code h.pc h.ptr fw.nr (by omega) fw.span space fw.left
@@ -81,7 +81,7 @@ variable {im : Image} {b : Word} {r q s u : MachineState} {M : Nat → Nat} {pcv
 variable {c st : Nat → Nat} {cur : Nat → Word}
 
 theorem JAt.advance_writes (code : CodeAt im b TopSeek.code) (h : JAt b r M b f c st cur q s)
-    (pc : u.pc = loc b 51) (keep : Kept s u) (x4 : u.getReg .x4 = frame f)
+    (pc : u.pc = loc b 51) (keep : Kept s u) (x4 : u.getReg .x4 = HT3Walk.frame f)
     (x13 : u.getReg .x13 = BitVec.ofNat 64 (st f)) (lt : st f < stepCap f) :
     ∃ t, ExtendsWrites s t ∧ Steps im u 4 4 t ∧
       JAt b r M b f c (Function.update st f (st f + 1)) (Function.update cur f 0) q t := by

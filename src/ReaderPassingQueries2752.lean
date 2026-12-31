@@ -13,6 +13,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease
 open Uniform2752.Reader.Program (queryList)
 open Alias29.Contest (Programs machinePrograms)
 set_option autoImplicit false
+set_option Elab.async false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2400000
 noncomputable section
@@ -92,10 +93,10 @@ theorem last_requests
   | some v =>
     rw [pass] at ok
     obtain ⟨t,atTree,pos,first⟩ := dispatch_calls d r pass
-    obtain ⟨u,y,meta,keep⟩ := atTree.metadata
+    obtain ⟨u,y,metadata,keep⟩ := atTree.metadata
     refine first.finish ?_
     exact PathFull.top_calls atTree.tree pos atTree.records.fixed.quotient
-      (by rw [keep 4384 (by decide) (by decide),meta.token]) atTree.key ok
+      (by rw [keep 4384 (by decide) (by decide),metadata.token]) atTree.key ok
 
 theorem upper_requests
     (d : Before (initialState (submission kg sg image) .verify input)
