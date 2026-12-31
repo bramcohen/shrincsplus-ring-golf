@@ -1763,7 +1763,7 @@ sha256 = "ce6a7ff87ed308fcc5b2ada2fce4d58b6570aadcf7b52330a286aea352bc76be"
 [SignLogHT3Clear2752]
 note = "SignLogHT3Clear2752.md"
 line_count = 2
-sha256 = "0cc964ae24be08379d5a82ab74e0c3d92199a071396b608bf93282dd87a8d0bf"
+sha256 = "ff0b71d115a113552116e7358284ef21975c0bb37dc5b7041b7a03bb89e495f6"
 
 [SignLogHT3Launch2752]
 note = "SignLogHT3Launch2752.md"
