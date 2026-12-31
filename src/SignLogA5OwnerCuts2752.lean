@@ -166,13 +166,15 @@ theorem dryMiss (branches : MissBranches image) (code : Branches image) (l : Hei
 #print axioms FinalDry.trans
 #print axioms dryMiss
 
-private theorem ownerHeight (r : Row) (owner : failedStage r = .owner) :
+theorem ownerHeight (r : Row) (owner : failedStage r = .owner) :
     ∃ l : Height, r.caller = resume l := by
   cases r with
   | owner4 => exact ⟨.h4,rfl⟩
   | owner5 => exact ⟨.h5,rfl⟩
   | owner6 => exact ⟨.h6,rfl⟩
   | ht0 | ht1 | ht2 => contradiction
+
+#print axioms ownerHeight
 
 private theorem cutAt {s : MachineState} {f : Stage} {k : ℕ}
     (h : Hash) (cut : RetryCut s f k) (owner : f = .owner) :
