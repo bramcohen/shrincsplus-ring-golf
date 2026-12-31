@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 557. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (392), 6 (7). Risk low (214), med (269), high (74).
+Total 562. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (397), 6 (7). Risk low (214), med (272), high (76).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -215,8 +215,13 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.5.9 | Initialize the zero range using the signing submission input | 7.5 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 93f4e903d SignLogBootBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +5 B · boot range and address rewrites 93f4e903d |
 | 7.5.9.1 | Cover all three mark words using the buffer address returned by mark_nat | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 93f4e903d SignLogBootBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.9.2 | Expand the excluded end range before using the mark address and distinguish successive layers by constructors | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate bac0d552a LowerLeafBankProof.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +20 B · lower bank proof elaboration repair bac0d552a |
+| 7.5.9.3 | Resolve the installed HT3 launch state across five modules | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 43f32c7bb SignLogWalkBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +62 B · five launch qualifications vs follow4 43f32c7bb |
+| 7.5.9.4 | Bind the implicit constructor arguments in the three bank traversal files | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 59f23d664 SignLogWalkBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +535 B · constructor binder annotations vs follow4 59f23d664 |
 | 7.5.10 | Carry owner menu parameters across installation before specializing to the decoded state | 7.5 | 5 | w2 | high | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +758 B · proposed owner installation memory repair 66c62ad3f |
 | 7.5.10.1 | Identify the owner profile word with the height selected for the route | 7.5.10 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.10.2 | Check salt words before installing the cursor in the owner state | 7.5.10 | 5 | w2 | high | S | bramcohen/w2-a5-integrate 43f32c7bb SignLogOwnerSalt2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +272 B · salt installation repair vs follow4 43f32c7bb |
+| 7.5.10.3 | Check installation input preservation before applying it to the full ring state | 7.5.10 | 5 | w2 | high | S | bramcohen/w2-a5-integrate 43f32c7bb SignLogRingEntry2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +890 B · ring installation repair vs follow4 43f32c7bb |
+| 7.5.10.4 | Normalize the successor row index before summing the charge bounds | 7.5.10 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 43f32c7bb SignLogRingRows2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +41 B · row index repair vs follow4 43f32c7bb |
 | 7.6 | successful_sign_calls_of_boot proves at least 3217187 calls on each successful sign | 7 | 5 | w2 | med | L | bramcohen/astra-w17-owner-rows 7861ba0a8 SignCallFloor2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.6.1 | Supply boot by physicalBootGoal from bootOfBatch | 7.6 | 5 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | — | @G7.3 | @G7.3 | @G7.3 | spend · 0 μG / −0 s / −27879 B · project weaker HT3 walk proofs from event witnesses, high risk 27433c21f |
 | 7.6.1.1 | installedBatchInsertion specializes batchOccupied to every in-range batch index | 7.6.1 | 5 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
