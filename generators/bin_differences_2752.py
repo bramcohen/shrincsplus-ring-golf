@@ -1,4 +1,4 @@
-"""Rebuild the five largest sparse bin modules. Use --write to install."""
+"""Rebuild all sparse bin modules. Use --write to install."""
 from ast import literal_eval
 from hashlib import sha256
 from pathlib import Path
@@ -8,7 +8,7 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 tools = runpy.run_path(str(root / 'docs/reduction/scripts/BinDifferences2752.py'))
-for i in (4, 5, 3, 6, 2):
+for i in range(34):
     name = 'BinsData' + str(i)
     path = 'src/Uniform2752InteriorBandSieve' + name + '.lean'
     source = tools['original'](name)
