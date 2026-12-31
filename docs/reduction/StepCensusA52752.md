@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 550. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (150), 5 (386), 6 (7). Risk low (214), med (263), high (73).
+Total 551. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (386), 6 (7). Risk low (214), med (263), high (74).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -603,6 +603,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.10.2.5 | Measure partial signer proof cost beyond 117 launches on 823 matched service outputs | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census 91f803db2 SignerTiming2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / +4654.12 s / 0 B · wide partial CPU beyond group launches 91f803db2 |
 | 7.10.2.6 | Split four signer groups to expose independent work on two workers | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census b6d3b3f5d SignerTiming2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / +23.04 s / +72 B · alternative before import pruning and header repricing b6d3b3f5d |
 | 7.10.2.7 | Check 48 joint runs of affine prices for the TopAllowanceCheck pilot | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census d460cb516 SignerTiming2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −16.43 s / +6144 B · sensitivity only at 25% variable CPU d460cb516 |
+| 7.10.2.8 | Separate packaged elaboration and serial export and replay on the partial signer workload | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census 74727af97 SignerTiming2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / +29.952 s / +232 B · four cuts with phases and reserve replacing 7.10.2.6 before pruning, outside FS only 74727af97 |
 | 7.10.3 | Check every module within 24 GiB | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.1 | Check per-module peaks on the integrated run using the available signer RSS estimates | 7.10.3 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final peaks searched, none) | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.2 | Compare the available maximum resident set measurements with 25769803776 bytes | 7.10.3 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7 | @G7 | @G7 | — |
