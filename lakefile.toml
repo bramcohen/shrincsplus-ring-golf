@@ -7765,6 +7765,7 @@ globs = [
   "Uniform2752InteriorJointSchedule",
   "Uniform2752InteriorJointSlot",
   "Uniform2752InteriorPool",
+  "Uniform2752InteriorPoolPair",
   "Uniform2752IssuedFrame",
   "Uniform2752JoinActOne",
   "Uniform2752JoinAction",
