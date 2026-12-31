@@ -118,3 +118,31 @@ theorem sequence in both arms.
 Run the two targets serially at the same Linux memory setting.
 Retain failed process logs. Compare the RSS and limit exits against
 the isolated one-window pilot and the historical full Step9 log.
+
+## Localizing the full-file memory failure
+
+Both full-file targets at `d302f77161` were killed at the guest
+cgroup cap of 24,000 MiB. The control reported 24,521,108 KiB after
+301.66 s. The bisect reported 24,551,712 KiB after 72.37 s. These
+are censored peaks. The elapsed times describe failure, so their
+difference cannot price a successful build. The queue reported
+signal 9 and OOM despite the nested time report showing exit
+status zero. Neither log contains a theorem completion marker.
+
+For diagnosis, give each of the 24 original statements its own
+file. Preserve the unsplit decision, import, options and proposition.
+All checks reference only shared dependencies. They never refer
+to a previous sibling theorem. Each probe therefore checks the
+same proposition independently in a fresh Lean process. The
+file name encodes the lower index and column.
+
+Compile each probe serially with the same RunHitAppend dependency
+trace and memory limits as the full-file comparison. Keep status,
+process RSS, cgroup peak and user, system and elapsed time per
+probe. A killed single check identifies a theorem that can exhaust
+the budget without earlier siblings. If every individual check
+passes, compare their peaks with the full-file failure and measure
+prefixes of the original order to locate the onset. This can
+identify accumulation across checks. Fresh processes have
+different allocation history from the original file. A passing
+single check cannot certify its peak during packed builds or replay.
