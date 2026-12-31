@@ -21,6 +21,9 @@ def rewrite(text):
         imports = "".join(s for s in ("import Alias29RvPath\n", "import Mathlib.Tactic.Eval\n") if s not in text)
         text = text.replace(old, imports)
     result, n = command.subn(replace, text)
+    if re.search(r"(?m)^namespace Alias29\.U2752\.Keygen(?:\.|$)", text):
+        result = result.replace(".res : Result := eval% ",
+            ".res : _root_.ShrincsGolfCandidate.M167_2832.Machine.Rv.Result := eval% ")
     if re.search(r"(?m)^\s*shrincs_block\b", result):
         raise ValueError("unhandled command")
     return result, n

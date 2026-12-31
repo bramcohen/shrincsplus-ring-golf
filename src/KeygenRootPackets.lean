@@ -55,13 +55,13 @@ def code : List (BitVec 32) := [
   0x04050613,  -- addi x12, x10, 64
   0x00000073]  -- HASH repeat 1
 
-abbrev init.res : Result := eval% ((symRun {} (code.take 25) 4096#64 25).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+abbrev init.res : _root_.ShrincsGolfCandidate.M167_2832.Machine.Rv.Result := eval% ((symRun {} (code.take 25) 4096#64 25).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
 theorem init : (symRun {} (code.take 25) 4096#64 25) = some init.res := Eq.refl (some init.res)
 #print axioms init
-abbrev next0.res : Result := eval% ((symRun {} ((code.drop 26).take 3) 4096#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+abbrev next0.res : _root_.ShrincsGolfCandidate.M167_2832.Machine.Rv.Result := eval% ((symRun {} ((code.drop 26).take 3) 4096#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
 theorem next0 : (symRun {} ((code.drop 26).take 3) 4096#64 3) = some next0.res := Eq.refl (some next0.res)
 #print axioms next0
-abbrev next1.res : Result := eval% ((symRun {} ((code.drop 30).take 4) 4096#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+abbrev next1.res : _root_.ShrincsGolfCandidate.M167_2832.Machine.Rv.Result := eval% ((symRun {} ((code.drop 30).take 4) 4096#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
 theorem next1 : (symRun {} ((code.drop 30).take 4) 4096#64 4) = some next1.res := Eq.refl (some next1.res)
 #print axioms next1
 
