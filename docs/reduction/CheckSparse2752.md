@@ -96,3 +96,37 @@ examples. Reprice with the same stage and dependency inputs before and
 after, checking peak memory, elaboration and serial replay separately.
 If a two-child test exceeds a resource limit retain separate tests with
 the arithmetic rewrite. Do not extrapolate to the other 27 files.
+
+## Stage test with original arithmetic
+
+Use the original powers for the timing control. In a standalone
+30-input check reducing the two polynomial implementations modulo 97,
+the type checking profiler reported 54.2 ms for powers versus 104 ms
+for the sparse recurrence. This is insufficient evidence for adopting
+the arithmetic change. Keep the sparse branch independent.
+
+For each stage i the functions a and b and trees t and z are already
+defined using the preceding stage and the same data list. In particular
+the definition of t does not use the new uniform proof. Check exactly
+one Boolean per stage when memory permits.
+
+    (z.test b && t.test a) = true
+
+Bool.and_eq_true projects both w and q. The invariant on a path from
+the root is the original test equality at the current node, with
+unchanged a. The empty path uses q. Appending left or right preserves
+the invariant by the projection proofs above. Write each parent once
+and use that proof for its children. This induction gives the previous
+names at every depth without another decision. Nothing uses tree
+balance or unique keys. All original data declarations are unchanged.
+
+There are nine stages per q on 22 inputs. This gives 198 root checks
+instead of 3224 separate decisions if all whole stages fit. Combining
+tests can retain more reduction results at once and can exhaust a
+heartbeat or memory limit. For a size-limited variant, cut a stage
+at any frontier, combine the pieces to the root by Tree.join and
+use the same projections below the frontier. Evaluate the uniform
+test separately in that case. The reduced number of proof terms
+is exact. No proportional speedup is assumed. For example, removing
+one tenth of repeated work on the measured 10496.72 CPU seconds
+would save 1049.67 CPU seconds if other costs are unchanged.
