@@ -75,4 +75,6 @@ theorem directRanks {unit : ℕ} (hu : 0 < unit) (J : Finset Band) (Y : Tables) 
     (∑ j ∈ J,tableCost (directEstimate j Y)) ≤
       tableCost (accountRate (lanes shelf unit) (finalLane HistU16B8N1.catalogue unit) Y) :=
   accountBound _ _ (ledger allRanks HistU16B8N1.checked hu) J Y
+#print axioms allRanks
+#print axioms directRanks
 

@@ -39,4 +39,5 @@ theorem checked : Listed catalogue 16 1 0 := by
   · exact Slot13.ready
   · exact Slot14.ready
   · exact Slot15.ready
+#print axioms checked
 end HistU16B1N0

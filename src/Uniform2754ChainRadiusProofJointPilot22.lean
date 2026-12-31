@@ -43,3 +43,11 @@ theorem checked6 : bill 6 := by unfold bill;decide +kernel
 theorem checked7 : bill 7 := by unfold bill;decide +kernel
 theorem checked8 : bill 8 := by unfold bill;decide +kernel
 #print axioms checked8
+#print axioms checked0
+#print axioms checked1
+#print axioms checked2
+#print axioms checked3
+#print axioms checked4
+#print axioms checked5
+#print axioms checked6
+#print axioms checked7

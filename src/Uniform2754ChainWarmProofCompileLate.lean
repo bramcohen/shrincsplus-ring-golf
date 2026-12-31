@@ -131,3 +131,6 @@ theorem realizeRow {z h rank : ℕ} {a base : ℕ → ℕ} {M : ℕ → WarmMini
     simp only [if_neg h2,hw]
 
 #print axioms realizeRow
+#print axioms splitEq
+#print axioms rowEq
+#print axioms jumpClosed

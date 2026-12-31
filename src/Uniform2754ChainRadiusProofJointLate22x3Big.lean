@@ -88,3 +88,31 @@ theorem checked11x12 : bill11 12 := by unfold bill11;decide +kernel
 theorem checked11x13 : bill11 13 := by unfold bill11;decide +kernel
 theorem checked11x14 : bill11 14 := by unfold bill11;decide +kernel
 #print axioms checked11x14
+#print axioms checked10x0
+#print axioms checked10x1
+#print axioms checked10x2
+#print axioms checked10x3
+#print axioms checked10x4
+#print axioms checked10x5
+#print axioms checked10x6
+#print axioms checked10x7
+#print axioms checked10x8
+#print axioms checked10x9
+#print axioms checked10x10
+#print axioms checked10x11
+#print axioms checked10x12
+#print axioms checked10x13
+#print axioms checked11x0
+#print axioms checked11x1
+#print axioms checked11x2
+#print axioms checked11x3
+#print axioms checked11x4
+#print axioms checked11x5
+#print axioms checked11x6
+#print axioms checked11x7
+#print axioms checked11x8
+#print axioms checked11x9
+#print axioms checked11x10
+#print axioms checked11x11
+#print axioms checked11x12
+#print axioms checked11x13

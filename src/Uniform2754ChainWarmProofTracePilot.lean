@@ -26,3 +26,4 @@ theorem price (p : Nat) (h : p≤6) (i : Fin 16) :
   exact e i (by simp)
 
 #print axioms price
+#print axioms checked

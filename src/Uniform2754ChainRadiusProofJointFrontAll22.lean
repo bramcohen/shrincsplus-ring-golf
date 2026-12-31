@@ -83,4 +83,27 @@ theorem firstOK : ∀ n : Fin 23, firstGuard n.val
   | 22 => verified22
   | ⟨n+23,h⟩ => by omega
 #print axioms firstOK
+#print axioms verified0
+#print axioms verified1
+#print axioms verified2
+#print axioms verified3
+#print axioms verified4
+#print axioms verified5
+#print axioms verified6
+#print axioms verified7
+#print axioms verified8
+#print axioms verified9
+#print axioms verified10
+#print axioms verified11
+#print axioms verified12
+#print axioms verified13
+#print axioms verified14
+#print axioms verified15
+#print axioms verified16
+#print axioms verified17
+#print axioms verified18
+#print axioms verified19
+#print axioms verified20
+#print axioms verified21
+#print axioms verified22
 end RadiusMini.Propose
