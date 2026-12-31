@@ -5,11 +5,12 @@ output directory and supplemental Lean source directories in queue order.
 Omit source directories for the self-contained 50-entry archive pilot. Pass --full for all entries.
 """
 import argparse
+import csv
 import graphlib
 import hashlib
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOTS = """
@@ -107,7 +108,7 @@ DECL = re.compile(
 PARSER = re.compile(r'^(?:(?:local|scoped) )?(?:syntax|macro|elab|notation|infix\w*|prefix|postfix|initialize)\b')
 
 
-def read_sources(dirs, roots, export=None):
+def read_sources(dirs, roots, export=None, hashes=None):
     if export:
         export.mkdir(parents=True, exist_ok=False)
     todo = roots.copy()
@@ -133,6 +134,8 @@ def read_sources(dirs, roots, export=None):
                 return {b'external': b'hAliasCharge',
                         b'externalMass': b'aliasChargeMass'}.get(match[0], match[0])
             src = re.sub(rb'--[^\n]*|\bexternal(?:Mass)?\b', rename, src)
+        if hashes is not None:
+            hashes[name] = hashlib.sha256(src).hexdigest()
         deps = [v.split(b'--', 1)[0].decode().strip() for v in HEADER.findall(src)]
         if any(not re.fullmatch(r"[\w.']+", v) for v in deps):
             raise ValueError(name)
@@ -218,12 +221,57 @@ def ordered(graph):
     return list(graphlib.TopologicalSorter({m: sorted(graph[m]) for m in sorted(graph)}).static_order())
 
 
-def make_plan(bodies, imports):
+GIB = 1 << 30
+CHECK = re.compile(
+    r'(Uniform2754PairedLow)(WidthRun[0-9]+B[0-9]+|Q6S6|Q6Prefix)'
+    r'(?:Rows[0-9]+To[0-9]+Check|Bound(?:16|32|64)Check)2752')
+
+
+def split_parent(name):
+    match = CHECK.fullmatch(name)
+    if not match:
+        return None
+    prefix, tag = match.groups()
+    return prefix + tag + ('Closed2752' if tag.startswith('Width') else '')
+
+
+def measurements(path):
+    peaks = {}
+    with path.open() as f:
+        for row in csv.DictReader(f, delimiter='\t'):
+            key = row['module'], row['sha256']
+            value = int(row['peak_B'])
+            if value <= 0 or not re.fullmatch('[a-f0-9]{64}', key[1]):
+                raise ValueError(key)
+            peaks[key] = max(peaks.get(key, 0), value)
+    return peaks
+
+
+def forecast(path, index, hashes, peaks, allowance):
+    # Measured bytes refer only to this exact member source. A historical
+    # parent peak controls placement but is not a measurement of its children.
+    with path.open('w') as out:
+        writer = csv.writer(out, delimiter='\t', lineterminator='\n')
+        writer.writerow(['entry', 'members', 'observed', 'unmeasured', 'max_observed_B',
+                         'largest_member', 'member_screen_B', 'merge_B', 'forecast_B'])
+        for e, members in index.items():
+            known = [(peaks[m, hashes[m]], m) for m in members if (m, hashes[m]) in peaks]
+            missing = len(members) - len(known)
+            peak, member = max(known, default=(0, ''))
+            screen = max(peak, 10 * GIB if missing else 0)
+            merge = allowance if len(members) > 1 else 0
+            writer.writerow([e, len(members), len(known), missing, peak, member,
+                             screen, merge, screen + merge])
+
+
+def make_plan(bodies, imports, *, parents=None, solo=(), cap=1):
     deps = {m: set(ds).intersection(bodies) for m, ds in imports.items()}
     profiles, ends, owner, slot = {}, {}, {}, {}
     bins = defaultdict(list)
     groups, sizes, occupied = [], [], []
     isolated = set()
+    parts, sealed = [], set()
+    parents = parents or {}
     for m in ordered(deps):
         names, effect, separate, ends[m] = profile(m, bodies[m])
         effects = {m} if effect else set()
@@ -236,9 +284,12 @@ def make_plan(bodies, imports):
             isolated.add(m)
         size = len(bodies[m]) + 13 + len(ends[m])
         candidates = [] if separate else bins[key]
+        parent = parents.get(m)
         start = max((slot[d] for d in deps[m] if d not in isolated and profiles[d] == key), default=0)
         for k in range(start, len(candidates)):
             g = candidates[k]
+            if m in solo or g in sealed or (parent and parts[g][parent] >= cap):
+                continue
             if (sizes[g] + size <= 5000000 and len(groups[g]) < 64 and
                     occupied[g].isdisjoint(names)):
                 break
@@ -248,6 +299,11 @@ def make_plan(bodies, imports):
             groups.append([])
             sizes.append(0)
             occupied.append(set())
+            parts.append(Counter())
+        if m in solo:
+            sealed.add(g)
+        if parent:
+            parts[g][parent] += 1
         owner[m], slot[m] = g, k
         groups[g].append(m)
         sizes[g] += size
@@ -332,16 +388,44 @@ def main():
     parser.add_argument('--index', type=Path)
     parser.add_argument('--report-probes', type=Path)
     parser.add_argument('--export-extra', type=Path)
+    parser.add_argument('--peaks', type=Path, help='TSV with module, sha256, peak_B')
+    parser.add_argument('--forecast', type=Path)
+    parser.add_argument('--merge-bytes', type=int, help='allowance per multi-member entry')
+    parser.add_argument('--parts-per-entry', type=int, help='limit sibling checks per high parent')
+    parser.add_argument('--solo-bounds', action='store_true', help='isolate high-parent scalar bounds')
+    parser.add_argument('--solo-checks', action='store_true', help='isolate every high-parent check')
+    parser.add_argument('--solo-high', action='store_true', help='isolate exact high-peak members')
     args = parser.parse_args()
+    limits = args.parts_per_entry is not None or args.solo_checks or args.solo_high or args.solo_bounds
+    if limits and not (args.full and args.peaks):
+        parser.error('boundary controls require --full and --peaks')
+    if args.parts_per_entry is not None and args.parts_per_entry < 1:
+        parser.error('sibling cap must be positive')
+    if args.forecast and (args.merge_bytes is None or args.merge_bytes < 0):
+        parser.error('specify nonnegative --merge-bytes for --forecast')
     if args.report_probes and not args.full:
         parser.error('--report-probes requires --full')
     archive = not args.full
     if args.export_extra and archive:
         parser.error('--export-extra requires --full')
-    bodies, imports = read_sources(args.sources, PILOT_ROOTS if archive else ROOTS, args.export_extra)
-    plan, ends = make_plan(bodies, imports)
+    hashes = {}
+    bodies, imports = read_sources(args.sources, PILOT_ROOTS if archive else ROOTS,
+                                   args.export_extra, hashes)
+    peaks = measurements(args.peaks) if args.peaks else {}
+    high = {m for (m, _), peak in peaks.items() if peak > 11 * GIB}
+    siblings = {m: split_parent(m) for m in bodies if split_parent(m) in high}
+    solo = set(siblings) if args.solo_checks else set()
+    if args.solo_bounds:
+        solo.update(m for m in siblings if 'Bound' in m)
+    if args.solo_high:
+        solo.update(m for m in bodies if peaks.get((m, hashes[m]), 0) > 11 * GIB)
+    parents = siblings if args.parts_per_entry else {}
+    plan, ends = make_plan(bodies, imports, parents=parents, solo=solo,
+                           cap=args.parts_per_entry or 1)
     groups = pilot_groups(plan) if archive else dict(enumerate(plan))
     index = emit(args.output, groups, ends, bodies, imports, args.full)
+    if args.forecast:
+        forecast(args.forecast, index, hashes, peaks, args.merge_bytes)
     if args.report_probes:
         report_probes(index, args.report_probes)
     if args.index:
