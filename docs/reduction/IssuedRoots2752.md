@@ -95,3 +95,17 @@ on path length therefore excludes a return to any of the 48 lost
 modules in this overlay. This says nothing about a change to an
 unchanged module's imports, missing generated modules, the validity
 of the frozen projection or an additional root in final integration.
+
+## Comparison overlay at 4bd0292a0
+
+Use both `--producer --comparisons` for the same check through the
+attached upper comparison. The 55 lines have SHA256
+`b9c1187f3177b7c72fda47e2032b4cc4517789666375d277ae521033eb91838c`.
+Of 219 edited roots 89 are retained and 130 take 567,868 B outside
+the original graph. All 161 external imports are retained. The same
+closure proof therefore applies to the extended set. The increase of
+29,822 B is already in section 9 of [ShellInterfaces](ShellInterfaces2752.md).
+Indeed adding the 1,652 B reached row and the separate 3,379 B charged
+at 48f281f1c gives exactly 34,853 B. The separate module lies outside
+the 219 changes. Its only import ReaderInstalledRunGrid2752 is also
+retained, checked separately in the same invocation.

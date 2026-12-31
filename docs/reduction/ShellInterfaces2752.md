@@ -87,12 +87,12 @@ elsewhere and do not imply linked savings. All ceilings still apply.
 | 5.9 | 4,106 | 7,894 | ef8f0414e |
 | 5 ranks and observations | 191,886 | pooled | e4b11afe7 to 5748845e0 |
 | 5 traced comparison | 291,829 | pooled | 5748845e0 to f5eb03ca3 |
-| 9 shared gate | 3,379 | 8,621 | 48f281f1c |
+| 9 shared gate | 5,423 | 6,577 | 48f281f1c and 4bd0292a0 |
 | 9.2 | 7,004 | 4,996 | 25aac4164 to 1af747d8e |
 | 9.3 | 5,447 | 553 | f5eb03ca3 to 599254744 |
 | 9.4 | 6,615 | 16,385 | 599254744 to c8962d076 |
 | 9.5 | 10,364 | 1,636 | c8962d076 to 25aac4164 |
-| Partial total | 632,013 | −80,013 | Already over all ceilings combined before section 2 |
+| Partial total | 634,057 | −82,057 | Already over all ceilings combined before section 2 |
 
 The first line includes the 35 byte reduction in ReaderMeasureDescent
 against 09fb8e3a4 for reusing the existing carry. The owner and
@@ -119,10 +119,13 @@ imports. No unmeasured row is certified to fit.
 
 ## Issued comparison progress
 
-The partial section 9 total is 32,809, leaving 32,191 for the
+The partial section 9 total is 34,853, leaving 30,147 for the
 remaining proofs. The branch sources below are pending validation.
 Keep the original stage counts as a frozen coverage snapshot.
 
+* For 9.6–7 [AttachedAnswer](AttachedAnswer2752.md) at 4bd0292a0
+  uses disjointness to recover the table word at prescribed upper cells
+  and compares service answers at any two views on one history.
 * For 9.2 [SharedBuilder](SharedBuilder2752.md) and [CommonGate](CommonGate2752.md)
   at def48c692 transport shared outputs and compare prescribed table words.
   [RowGate](RowGate2752.md) and [VisibleAnswer](VisibleAnswer2752.md)

@@ -54,7 +54,7 @@ if '--direct' in sys.argv:
         ('5.9',12000,change('3d72564d9','ef8f0414e')),
         ('5.ranks',0,change('e4b11afe7','5748845e0')),
         ('5.traced',0,change('5748845e0','f5eb03ca3')),
-        ('9.gate',12000,change('48f281f1c^','48f281f1c')),
+        ('9.gate',12000,change('48f281f1c^','48f281f1c')+change('1af747d8e','4bd0292a0')),
         ('9.2',12000,change('25aac4164','1af747d8e')),
         ('9.3',6000,change('f5eb03ca3','599254744')),
         ('9.4',23000,change('599254744','c8962d076')),
