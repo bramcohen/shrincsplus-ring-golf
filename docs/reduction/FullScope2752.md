@@ -11,7 +11,7 @@ or validated pruned tree is claimed.
 
 ## Reading a row
 
-FS gives incremental bytes, build CPU seconds and a per-worker
+FS gives incremental bytes, checked development CPU seconds and a per-worker
 peak in GiB. Add the first two and take maxima for peaks. The
 last resource columns retain the older parent charges and
 alternatives. Do not add them again.
@@ -201,12 +201,14 @@ The low case assumes large obsolete support trees disappear.
 | CPU multiplier for partial after replacement, residual | .86, .55 | 1, 1 | 1.4, 2 |
 | CPU multiplier for paper, written, imports | .35, .5, .35 | 1, 1, 1 | 5, 2, 2.5 |
 | Export fraction and replay fraction, each | .15 | .30 | 1 |
+| Removable build kernel fraction k | .45 | .30 | .15 |
 | Build efficiency after exclusive idle | .98 | .90 | .72 |
 | Exclusive idle CPU s | 0 | 7144.63 | 15000 |
 | Paired build, serial phase, shared GiB | 17, 12, 2 | 19.924, 16, 4 | 23, 32, 6 |
 
-With build CPU T and phase fraction f, add fT twice to CPU.
-Elapsed seconds are (T + idle)/(2 × efficiency) + 2fT, allowing
+With checked build CPU T, removed share k and phase fraction f,
+total CPU is (1−k)T + 2fT. Elapsed seconds are
+((1−k)T + idle)/(2 × efficiency) + 2fT, allowing
 a serial export and a separate serial comparator replay.
 The fractions are provisional pending profiling. Peak adds
 shared memory to the maximum of paired build, largest single
@@ -302,25 +304,26 @@ to names in new. Match `^(?:public )?import +([a-zA-Z0-9_]+)`
 line by line on each selected source. This lexical approximation
 may include commented lines or miss nonstandard import syntax.
 
-## KTC time option
+## KTC adopted at submission packaging
 
-The lead proposed `set_option debug.skipKernelTC true` during
-elaboration, conditional on an independent comparator replay of
-the complete proof in a fresh kernel with full checking enabled.
-This is a planning alternative only. No submission setting changes
-here. A build can appear to succeed while producing terms that
-fail at replay. Errors can surface only after downstream work
-and export. Require a successful full comparator check for every
-candidate, including pilot comparisons. Price any retries separately.
+The builder is to insert `set_option debug.skipKernelTC true`
+after imports in every packaged Lean file. Development source and
+queue builds retain full kernel checking. The submission comparator
+must check all declarations in a fresh kernel with full checking.
+Errors in packaging or elaboration may surface only at replay,
+after downstream work and export. No retry cost is included.
 
-Let T be the original build CPU and k the fraction removable from
-that build. With serial export E and serial replay R held fixed,
-CPU is (1−k)T + E + R and wall falls by kT/(2 × efficiency)
-if exclusive idle is unchanged. With k guessed at 0.30, the saving
-is 46,090 CPU s and 25,606 wall s. Build CPU becomes 107,543 s.
-The two serial phases still total 92,180 s. The resulting 155,895
-wall s exceed the limit by 119,895 s. At 40 B per file on the
-8,695 + 2,077 + 5,255 known modules reserve 641,080 B. The file
-count needs adjustment after merging, pruning and adding paper
-proofs. This option changes no security budget. Profile the
-removable share directly before relying on it.
+Count the line once per output file. Reserve 40 B per file including
+spacing, at most 40,000 B under the 1,000 entry limit including
+directories. This supersedes the pre-merge count at 2b56c6e2c.
+W22.I20 in NonceKernelCost2752 at 47d4472a5 describes the same
+option. The file count gives no information on CPU coverage.
+
+Keep the checked row prices unchanged and apply one adjustment
+to their total including baseline and imports. With serial export E
+and serial replay R held fixed, elapsed time falls by
+kT/(2 × efficiency) if exclusive idle is unchanged. At the guessed
+k of 0.30 the saving is 46,090 CPU s and 25,606 wall s. Build CPU
+becomes 107,543 s. The two serial phases still total 92,180 s.
+This option changes no security budget. The kernel share, export
+and replay need independent profiling.

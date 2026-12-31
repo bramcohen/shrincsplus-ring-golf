@@ -207,13 +207,15 @@ def totals(result):
                +imports[0]*(.35,1-dead,1.40)[i])
         work = (paper[1]*(.35,1.,5.)[i]+written[1]*(.5,1.,2.)[i]
                 +imports[1]*(.35,1.,2.5)[i])
-        build = base+work
-        cpu = build*(1+2*replay)
+        checked = base+work
+        build = checked*(1-(.45,.30,.15)[i])
+        phase = replay*checked
+        cpu = build+2*phase
         idle = (0,7144.63,15000)[i]
-        wall = (build+idle)/(2*efficiency)+2*replay*build
+        wall = (build+idle)/(2*efficiency)+2*phase
         peak = max((17.,19.924,23.)[i],max(v[2] for v in cost.values()),
                    (12.,16.,32.)[i])+(2,4,6)[i]
-        scenarios.append((core,base,add,work,core+add,build,replay*build,cpu,wall,peak))
+        scenarios.append((core,base,add,work,core+add+40000,build,phase,cpu,wall,peak))
     return list(zip(*scenarios))
 
 
@@ -228,7 +230,7 @@ def headline(result):
 | Full submission | Central estimate (judgmental 90% range) | Limit | Central gap |
 |---|---:|---:|---:|
 | Source B | {band(size)} | 33,554,432 | {size[1]-33554432:+,.0f} |
-| Build CPU s | {band(build)} | — | — |
+| Packaged build CPU s, elaboration | {band(build)} | — | — |
 | Export CPU s | {band(phase)} | — | — |
 | Comparator replay CPU s | {band(phase)} | — | — |
 | Total CPU s | {band(cpu)} | — | — |
@@ -237,7 +239,7 @@ def headline(result):
 
 **Planning estimates only.** The ranges use common scenario assumptions, not measured coverage probabilities. Peak remains unresolved. See [rates, accounting and assumptions](FullScope2752.md).
 
-| Scope | Source B | Build CPU s | Peak GiB and scope |
+| Scope | Source B | CPU s before KTC adjustment | Peak GiB and scope |
 |---|---:|---:|---|
 | Raw S plus four signer roots and allowance | 64,638,172 | — | — |
 | Existing modules after structural cuts, overlapping credits withheld | 46,911,215 | {base[1]:,.0f} | 23.924 group model |
@@ -246,11 +248,12 @@ def headline(result):
 | Written outside the inventory, direct | {cost['written'][0]:,.0f} | {cost['written'][1]:,.0f} | {cost['written'][2]:.2f} worker |
 | Additional import support | {add[1]-cost['written'][0]-cost['paper'][0]:,.0f} | {cost['imports'][1]:,.0f} | {cost['imports'][2]:.2f} worker |
 | Proofs still to write | {cost['paper'][0]:,.0f} | {cost['paper'][1]:,.0f} | {cost['paper'][2]:.2f} worker |
+| KTC at packaging, once | +40,000 | {build[1]-base[1]-work[1]:+,.0f} | no credit |
 | Allocation for comparison only | 28,520,448 | 30,600 including export and replay | 10 per worker plus 4 shared |
 
 The [row tags](FullScope2752.md) cover {len(tags):,} steps including {counts['G']:,} guesses. The allocation is a target. The historical estimates below have narrower scope.
 
-**Optional KTC scenario** at a guessed 30% in-build kernel share. Defer that check to compulsory fresh replay. Keeping export and replay unchanged gives {cpu[1]-.30*build[1]:,.0f} CPU s and {wall[1]-.30*build[1]/1.8:,.0f} wall s for about +641,080 B. Replay may reveal failures late. No credit in the central estimate."""
+**KTC adopted for submission packaging only.** Development builds keep full kernel checking. The packaged build defers checking to compulsory fresh comparator replay. With a placeholder 30% share removed, projected wall falls by {.30*(base[1]+work[1])/1.8:,.0f} s. A replay failure can still invalidate the submission."""
 
 
 def reach(root, steps):

@@ -18,17 +18,17 @@ This forecast covers the existing core and signer, additional written modules an
 
 | Full submission | Central estimate (judgmental 90% range) | Limit | Central gap |
 |---|---:|---:|---:|
-| Source B | 70,090,507 (45,355,093–119,245,509) | 33,554,432 | +36,536,075 |
-| Build CPU s | 153,633 (118,019–247,943) | — | — |
+| Source B | 70,130,507 (45,395,093–119,285,509) | 33,554,432 | +36,576,075 |
+| Packaged build CPU s, elaboration | 107,543 (64,911–210,752) | — | — |
 | Export CPU s | 46,090 (17,703–247,943) | — | — |
 | Comparator replay CPU s | 46,090 (17,703–247,943) | — | — |
-| Total CPU s | 245,813 (153,425–743,829) | — | — |
-| Wall s on two CPUs | 181,501 (95,620–678,486) | 36,000 | +145,501 |
+| Total CPU s | 199,723 (100,317–706,638) | — | — |
+| Wall s on two CPUs | 155,895 (68,524–652,658) | 36,000 | +119,895 |
 | Peak GiB | 23.924 (19.000–38.000) | 24 | -0.076 |
 
 **Planning estimates only.** The ranges use common scenario assumptions, not measured coverage probabilities. Peak remains unresolved. See [rates, accounting and assumptions](FullScope2752.md).
 
-| Scope | Source B | Build CPU s | Peak GiB and scope |
+| Scope | Source B | CPU s before KTC adjustment | Peak GiB and scope |
 |---|---:|---:|---|
 | Raw S plus four signer roots and allowance | 64,638,172 | — | — |
 | Existing modules after structural cuts, overlapping credits withheld | 46,911,215 | 141,772 | 23.924 group model |
@@ -37,11 +37,12 @@ This forecast covers the existing core and signer, additional written modules an
 | Written outside the inventory, direct | 2,446,856 | 674 | 8.79 worker |
 | Additional import support | 32,486,806 | 9,705 | 14.45 worker |
 | Proofs still to write | 2,798,557 | 1,482 | 10.26 worker |
+| KTC at packaging, once | +40,000 | -46,090 | no credit |
 | Allocation for comparison only | 28,520,448 | 30,600 including export and replay | 10 per worker plus 4 shared |
 
 The [row tags](FullScope2752.md) cover 4,189 steps including 835 guesses. The allocation is a target. The historical estimates below have narrower scope.
 
-**Optional KTC scenario** at a guessed 30% in-build kernel share. Defer that check to compulsory fresh replay. Keeping export and replay unchanged gives 199,723 CPU s and 155,895 wall s for about +641,080 B. Replay may reveal failures late. No credit in the central estimate.
+**KTC adopted for submission packaging only.** Development builds keep full kernel checking. The packaged build defers checking to compulsory fresh comparator replay. With a placeholder 30% share removed, projected wall falls by 25,606 s. A replay failure can still invalidate the submission.
 
 ### Historical partial baseline
 
@@ -5386,7 +5387,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 521 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 525 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5913,5 +5914,9 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W20.FP2 | SetsData packing · add 20000 B once without FP1 | neutral | 0 | −2000843 | 29.6785 | high | proposed | W20 · WholeFrontPack2752 612491fd0 · pilot needed |
 | W20.FP3 | BinsData packing · add 20000 B once without FP1 | neutral | 0 | −788052 | 54.2452 | high | proposed | W20 · WholeFrontPack2752 612491fd0 · pilot needed |
 | W20.FP4 | ColData packing · add 20000 B once without FP1 | neutral | 0 | −1754268 | 95.7519 | high | proposed | W20 · WholeFrontPack2752 612491fd0 · pilot needed |
-| KTC | Defer build kernel checking to mandatory fresh comparator replay · about 40 B per module · late failure risk | buy-time | 0 | 641080 | −46090 | high | proposed | [FullScope2752](FullScope2752.md) · 30% placeholder only |
+| KTC | Defer build kernel checking to mandatory fresh comparator replay · about 40 B per module · late failure risk | buy-time | 0 | 40000 | −46090 | high | adopted | [FullScope2752](FullScope2752.md) · 30% placeholder only · W22.I20 NonceKernelCost2752 47d4472a5 · submission packaging only |
 | W19.74 | Guard g1 prefix and suffix after W19.73 | neutral | 0 | 7500 | 0 | med | proposed | W19 · ReaderGuardStair2752 b59f417b9 |
+| W17.SSC | Short streams after layout · replaces W17.SS | neutral | 0 | −3044956 | 17.1224 | high | proposed | W17 · FrontPayload2752 b633c6274 · BP2 is bins BP |
+| W17.BF | Bins counts · alternative to BP2 | neutral | 0 | −1421542 | 112.74336 | high | proposed | W17 · FrontPayload2752 b633c6274 · BP2 is bins BP |
+| W17.BP2 | Bins positions · alternative to BF | neutral | 0 | −4556883 | 425.27136 | high | proposed | W17 · FrontPayload2752 b633c6274 · BP2 is bins BP |
+| W21.100 | 128-bit lanes after W21.84 | neutral | 0 | 16000 | −50 | high | proposed | W21 · ReaderRadix2752 b7a8cf855 |
