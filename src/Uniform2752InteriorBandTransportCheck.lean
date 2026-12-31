@@ -14,26 +14,26 @@ private def reshape (w : Nat) : Nat → List Nat → List (List Nat)
 private def matrix (h w k : Nat) (s : String) : List (List Nat) :=
   reshape w h (Alias29.Streams.decode s (List.replicate (h * w) k))
 
-def JN : List (List Nat) := (eval% matrix 48 32 2 "5B~%I0sjDh06zd901p5M0E++)0RsSw01goW0R8}e06qX701f~K00IC20F3}Zi~s?S06+i$ivSRg03-td0R94|0Dy%6W{Lnn1OEYj0fzu$0{{Si0j~f+tpI=k0Ez%W0{;NMhyZ|q01mGJK#Bms$pHWY008~30Kl&RK&}9Q004>rKmvaNUWNdGf&dP>06+k~$^ifZe*k^20Kl&RK&}9Q004>rfC4`NE`$Jpga8h@06+j<$^ifZKL9<i0Kl&RK&}9Q004>rfC3)?7J>kPh5!z_06+jP$^ifZ9{?S%0Kl&RK%M}AkN^RS20{P|iUtAz3c3J502ayt00IvH4Xyyd0tWyDx&S}`3a<cw*Z{x+2LJ`H0KlC9K#c)_tpI?F0|2i8K#2r^u>e4a1^}}FK!pfEwE#eb2>_%3K$HRg*Z@F{3Ba8Iz>5K0lnMZt3P6nrK$8G~mjFPG2SAkoz?A?%jRruM0RWQ#K#c`JnE^nN06>id0Gk1Tj{rc61Hg~~Km")
+def JN : List (List Nat) := (eval% matrix 48 32 2 "5B~%I0sjDh06zd901p5M08kA90{~DB4*>xF0Db^I03HAi00sa803ZNZKUe@*KL7w+4<G<gKLP#%sQ`d507yR|j{$xGKrtWyNDZ$5K%)SF002xsATt2IM1M#Pu>e3wjlTf^AOHaUx&Xkh06?PvfB*nYKOoNlUOYcY4YL410KUor03cfceYya^uK+-Ne^Y8qKOoNlE<8U#4YdG30A9)g03cfcJ-PtEuK+-Ne^dZSKOoNl7Cb*V4YvS504~Y_03cfc9l8L(uK+-Ne_Q~G22cPBC=Wypxd1=_7RmttAX@+pt^mLwT>u1pKdk`(uK+;J0Kgy(00p`Lz<fV-f2{z3GI6y4Ks)iX06>WcfUf~Si3ako06>cg0IdMPD81zXKr)Y=0KiB9p$Y(40F4MhXn%Y^k_SL&zkENE20&>4d_R%}KxsdGKX3nOe|$f0zbHQ")
 def LN : List (List (List Nat)) := [[[126, 125, 61, 29, 13, 5, 1, 0], [0, 188, 61, 29, 13, 5, 1, 0], [0, 126, 92, 29, 13, 5, 1, 0], [0, 126, 62, 44, 13, 5, 1, 0], [0, 126, 62, 30, 20, 5, 1, 0], [0, 126, 62, 30, 14, 8, 1, 0], [0, 126, 62, 30, 14, 6, 2, 0]], [[62, 123, 59, 27, 11, 3, 0, 0], [0, 154, 59, 27, 11, 3, 0, 0], [0, 124, 74, 27, 11, 3, 0, 0], [0, 124, 60, 34, 11, 3, 0, 0], [0, 124, 60, 28, 14, 3, 0, 0], [0, 124, 60, 28, 12, 4, 0, 0]], [[30, 119, 55, 23, 7, 0, 0, 0], [0, 134, 55, 23, 7, 0, 0, 0], [0, 120, 62, 23, 7, 0, 0, 0], [0, 120, 56, 26, 7, 0, 0, 0], [0, 120, 56, 24, 8, 0, 0, 0]], [[14, 111, 47, 15, 0, 0, 0, 0], [0, 118, 47, 15, 0, 0, 0, 0], [0, 112, 50, 15, 0, 0, 0, 0], [0, 112, 48, 16, 0, 0, 0, 0]], [[6, 95, 31, 0, 0, 0, 0, 0], [0, 98, 31, 0, 0, 0, 0, 0], [0, 96, 32, 0, 0, 0, 0, 0]], [[2, 63, 0, 0, 0, 0, 0, 0], [0, 64, 0, 0, 0, 0, 0, 0]]]
 def FN : Fast := ⟨JN, LN⟩
-def WN0 : List (List Nat) := (eval% matrix 64 16 1 "0|6%hD1rb40w@3{fdB-K01yHu04Rh21PLbrDF7!bCITn{fB*!900;sfDkXpb2!H?thX4o!11JF{1c(3#1P3SqB?E*27y<(*D}n$J0tYB7g#Zu<BnKz~BnK!fBm;l|2!Q|)3<xLzBnc=hBn2n|BnE^45C8~-01yBLhyV}(2#Ej?m;eX>42l2{04#z45CRM+EQJ6N2_p<B0V513EF%bj00@Bq5DX0{0V575EF%gi0V4~901yBTga8l#3Wxv@01b%%5S9Q4{{RR85sCm104;(55CRb>ErkFO2_g|F0U{A7Eg}to00@Bq5DXG10U{G9Eg}yn0U{8D01yBYga8l#4~PH|01}A+5Rw20{{RU800{p82mls}01yB!f&dT#7AP)+0oV")
+def WN0 : List (List Nat) := (eval% matrix 64 16 1 "0|6%hC@cd4C;%rc16U6LCL{|m10V|pDF7!bCITc2AOkc90v{?RBnKn|KnDN=BnJQlL<ax|BnJQkG!GyH04ppH00$%oG!FnIBo8D5AO`>gBnK!D00<-p00|@q00krm00uM<00=Y>00l%300?9cXa@icOb-AoEDrz-BnLDP03#$1Bm*D^00<-pC=UP)BnJQvBnJQrBnJQsG!Fm`G!Fm@L=ONBWDk4?_y7n15ljyNEi4ZJ5hMpR4*()04<rL12LKHu2Ph8!5+nxz6C?)!4<rWw5Ht?}5;PA04@3_D5@Zj22mb&F{{RT|00;mUOb-AqEDrz{BnL1L")
 theorem cN0 : chunkOk FN.joint false 1024 WN0 = true := by decide +kernel
-def WN1 : List (List Nat) := (eval% matrix 64 16 1 "9xfpkC;=fBC@vuqC;=f7C@vuvC;=fDC@vusC;=fAga8l#7lZ&102GJ-5C9j601%1*2>$>G{{RU800{p82>$>G{{RU800;mZiU1G*FM<FN0vjkVgag<")
+def WN1 : List (List Nat) := (eval% matrix 64 16 1 "1TG;KC;=n`AO`>vBnJQzBnJQ&BnJQ(BnJQ#BnJQ$G!Fn5G!Fn2L=ONLWDk4?{{RU800{p82>$>G{{RU800`^=2ml*Q4*)ML4*(k^2QUu")
 theorem cN1 : chunkOk FN.joint false 1088 WN1 = true := by decide +kernel
-def WN2 : List (List Nat) := (eval% matrix 64 16 1 "9xopoC;=ZEC@&uuC;=ZAC@&uzC;=ZHC@&uwC;=ZDga8l#9fSZ702zn?5C9yB01&7E2>$>G{{RU800{p82>$>G{{RU800;")
+def WN2 : List (List Nat) := (eval% matrix 64 16 1 "1TP;OC;=n`AO`>!BnJQ&BnJQ-BnJQ<BnJQ)BnJQ*G!FnBG!Fn7L=ONQWDoxU2>$>G{{RU800{p82>$>G{{RS~00;")
 theorem cN2 : chunkOk FN.joint false 1152 WN2 = true := by decide +kernel
-def WN3 : List (List Nat) := (eval% matrix 64 16 1 "2QMESC;=ZGD7XL!{{RU800{p82>$>G{{RU800{p82ml<701yKoC;=RY03ZP<9f1H410X0UAcFu9")
+def WN3 : List (List Nat) := (eval% matrix 64 16 1 "2QMESC;=ZGDE|Nm{{RU800{p82>$>G{{RU800_7M2ml;d4+9@40USUN0Vo|P4+9`5C?GHo")
 theorem cN3 : chunkOk FN.joint false 1216 WN3 = true := by decide +kernel
-def WN4 : List (List Nat) := (eval% matrix 64 16 1 "6DS=YC@35tC@3HtC@3EtC@38t0fYb$00D;p5Cb1CC>?<S5CI%7ga8nP00@Qv5U2nM{{RU800{p82>$>G{{RU800{p82m")
+def WN4 : List (List Nat) := (eval% matrix 64 16 1 "4=5cUC@35tC@3HtC@3EtC?pR60W=Q)0YDD{A1@#WC=US~FF+3{2UrjP00{p82>$>G{{RU800{p82>$>Gp#TT")
 theorem cN4 : chunkOk FN.joint false 1280 WN4 = true := by decide +kernel
-def WN5 : List (List Nat) := (eval% matrix 64 16 1 "2PhpM0Vo_FFSq~*{{RU800{p82>$>G{{RU800{p82ml$701yBfhyWk}8iW8403L$?AO")
+def WN5 : List (List Nat) := (eval% matrix 64 16 1 "2PhpM0Vo_FFaH1t{{RU800{p82>$>G{{RU800_7M2ml#m4*(fN4*(i84*(u84*")
 theorem cN5 : chunkOk FN.joint false 1344 WN5 = true := by decide +kernel
-def WN6 : List (List Nat) := (eval% matrix 64 16 1 "8z>ha0Vo$AFDM%y0Vo?EFDMrw0Vo$CFDM%!0e}Dmg#Zu$E`k6U02_n=2mlv~00{p82>$>G{{RU800{p82>$>G{{RR86p#QA02GJ-AOIDF01yBeg8(1")
+def WN6 : List (List Nat) := (eval% matrix 64 16 1 "11J|C0VD$gFDM%%2LKx+2Lcx%0VD$?4<rX512_)=E+hje4*)Jq4}1sz00{p82>$>G{{RU800{p82<!j|02E{o02D+I02MS302nY2")
 theorem cN6 : chunkOk FN.joint false 1408 WN6 = true := by decide +kernel
-def WN7 : List (List Nat) := (eval% matrix 64 16 1 "8z>SX0Von7E+`fu0VozBE+`Tr0Von8E+`fv0e}Dmg#Zu$ErI|T02YJ*2mlh200{p82>$>G{{RR850C&501t=&AOH}A01yBZga9B64I%+34I(Wl5h4L75rF^@2_pe04I?cm5hDSB00e~q5CANK02lxfga8Nt4VC~1{{RR83XlL001AizAOH)501yBUga9B62qOU~2qP>g3?l(341oX;2_yk12qY{h3?u=700e~q5CAKJ02lxaga8Nt2$%o}00oc$5C8>;03ZMcga8l#34{P33<D$qC<7!bC<i0~C<lQ65D6s#C<7%cC<i40fB*!A01yBwf&dr<2PG;f1c3k$hyVx#0wn<`0*3$y2p<9_0Vo0{Dky{i2n8nqDFG({fB+1H00aUj04Rb01Og}kCxQS3")
+def WN7 : List (List Nat) := (eval% matrix 64 16 1 "11J(90VD$gE+`fx2LKi%2Lciz0VD$?4<rX512_)=EhGad4*)Gp4}1sz00{p82=o9501spj01reD01z|}024G101YGu01YGu01+ey01+q;0V4q<10)Y52OtAD4*)DA11JvwEKCo42lxOe019Le018A801Gq^01h+{00<-p00<-p01PAt01PM(0VDw=10)Y52OtAD4*)A911JvwD@+e)2LJ_R4*&&34*&)<4*&@?4*&xs2LJ;k2LJ~o2LJ~s4*?|sBm*Q5BnKb^I1d0SBm*c9AO`>hG!Hlj00JZj00KY<0v`e<BnJQ{Bo8nL11A6}0U!e;3p4{D3jioA10V|kCoBU")
 theorem cN7 : chunkOk FN.joint false 1472 WN7 = true := by decide +kernel
-def WN8 : List (List Nat) := (eval% matrix 1 16 1 "11A6|0f7Jn0w@3{f&c^")
+def WN8 : List (List Nat) := (eval% matrix 1 16 1 "11A6|0Vo3kC;%rc0{")
 theorem cN8 : chunkOk FN.joint false 1536 WN8 = true := by decide +kernel
 theorem lN0 : dominates (FN.lags.getD 0 []) (lagRowsFast 14) = true := by decide +kernel
 theorem lN1 : dominates (FN.lags.getD 1 []) (lagRowsFast 15) = true := by decide +kernel

@@ -35,8 +35,8 @@ for name, literal in fields:
     h, w, k = (130, 40, 2) if name == 'JG' else (1 if name == 'WG24' else 64, 32, 1)
     assert len(rows) == h and all(len(row) == w for row in rows)
     data = b''.join(x.to_bytes(k, 'little') for row in rows for x in row)
-    text = codec['encode'](data)
-    back = codec['decode'](text)
+    text = codec['legacy_encode'](data)
+    back = codec['legacy_decode'](text)
     assert back == data
     cells = [int.from_bytes(back[i:i+k], 'little') for i in range(0, len(data), k)]
     assert [cells[i:i+w] for i in range(0, len(cells), w)] == rows

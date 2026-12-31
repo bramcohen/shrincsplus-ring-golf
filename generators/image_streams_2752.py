@@ -10,14 +10,15 @@ import hashlib
 from pathlib import Path
 import re
 import subprocess
+import runpy
 
 SRC = Path(__file__).resolve().parents[1] / 'src'
 FIELDS = (4480, 1424, 128, 5428, 13288, 7372)
 PINS = {
     'fields': ('7dfa27a3bc69d80a6985e17bd01273a89a79b729fda4de3686e37577726d2928',
-               '9de8a0b90afcff1f82243239d4d393702dbfeddaed4d0b8ef80a82ba8673ac1b'),
+               '7c9fc2da1856291bb522df63e36c8b6d0c6253e8a2cafbba78914bdd9ba11ff9'),
     'chunks': ('e630c19ed85f6f5418311718c2673e8c75ec0f7f30905b6847806036c58da715',
-               '35fa92c1e17dd10e0543c02918b2efb1b0d7a202a4358ba17a9d30f318f42236'),
+               '651c43965ff86929e568287393b4dc93fa1e23f114017a600227672a1773f1cf'),
 }
 
 
@@ -39,7 +40,7 @@ def originals():
                              for x, size in zip(blocks, [256]*124+[112], strict=True))
 
 
-def encode(data):
+def legacy_encode(data):
     """Minimize length by reverse induction with an ordered list of prefixes."""
     n = len(data)
     assert n < 65536
@@ -83,7 +84,7 @@ def encode(data):
     return base64.b85encode(out).decode('ascii')
 
 
-def decode(text):
+def legacy_decode(text):
     stream = base64.b85decode(text)
     out = bytearray()
     i = 0
@@ -101,6 +102,10 @@ def decode(text):
                 out.append(out[-d])
     assert i == len(stream)
     return bytes(out)
+
+
+short = runpy.run_path(str(Path(__file__).with_name('short_copy_2752.py')))
+encode, decode = short['encode'], short['decode']
 
 
 def main():

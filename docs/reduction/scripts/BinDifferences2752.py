@@ -101,9 +101,9 @@ def check(canonical=False):
                     assert len({c for c,v in cs}) == len(cs)
                     changed += sorted(cs) != cs
         data = positions(rows)
-        text = codec['encode'](data)
+        text = codec['legacy_encode'](data)
         digest.update((text + '\n').encode())
-        out = codec['decode'](text)
+        out = codec['legacy_decode'](text)
         assert out == data and restore(out, words) == rows
         ref = defaultdict(int)
         for m, e, lows in rows:
