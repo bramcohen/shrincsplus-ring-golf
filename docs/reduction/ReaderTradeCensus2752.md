@@ -43,6 +43,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.32 | S SmallV two sign changes incremental after W19.31 | 2 | astra-w19 | high | ReaderSmallTwoTurns2752.md and scripts/ReaderSmallDiagonal2752.py | 0 | +15000 | 0 |
 | W19.33 | S SmallV declaration bodies excluding headers and diagnostics | 2 | astra-w19 | medium | ReaderSmallForms2752.md and scripts/ReaderSmallForms2752.py | 0 | −45000 | +28 |
 | W19.34 | S SmallV terminal literals excluded from W19.33 | 2 | astra-w19 | low | ReaderSmallTerminal2752.md and scripts/ReaderSmallForms2752.py | 0 | −18000 | +3 |
+| W19.35 | S Alias29MEval missing coordinate cancellations | 2 | astra-w19 | medium | ReaderMarkSupport2752.md and scripts/ReaderMarkSupport2752.py | 0 | +18000 | 0 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
