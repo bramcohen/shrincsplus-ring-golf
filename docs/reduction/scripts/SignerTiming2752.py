@@ -3,7 +3,9 @@ from collections import Counter, defaultdict
 from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
+import os
 import re
+import time
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -24,8 +26,6 @@ group = {m: g for line in windows.read_text().splitlines() for g, *ms in [line.s
 assert group.keys() == sources.keys()
 jobs = ['P-20261229T232229-primary-capsplit2', 'P-20261230T032701-primary-capsplit3',
         'P-20261230T150400-primary-a5lower2', 'P-20261231T005946-primary-a5follow2']
-import os
-import time
 if '--wide' in sys.argv:
     jobs = []
     for f in sorted((logs.parent/'done').glob('*.json')):
@@ -33,6 +33,14 @@ if '--wide' in sys.argv:
             continue
         if (logs/f.stem).is_dir():
             jobs.append(f.stem)
+    if '--jobs' in sys.argv:
+        pinned = Path(sys.argv[sys.argv.index('--jobs') + 1]).read_text().splitlines()
+        if sha256('\n'.join(pinned).encode()).hexdigest() != (
+                'cb3f3d84efb747e524e6aba2847b4b4c6a03a794f56d9e9ccdf018ed02e469c9'):
+            raise ValueError('expected sorted 734-job inventory')
+        if not set(pinned) <= set(jobs):
+            raise ValueError('missing completed builds')
+        jobs = pinned
     print('wide jobs', len(jobs))
 costs = defaultdict(list)
 for job in jobs:

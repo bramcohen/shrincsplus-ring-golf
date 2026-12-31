@@ -618,9 +618,11 @@ def boundary(files, get, roots, initial, redirects, folder):
                         raw += change
                         net = raw - grouped - 12 * len(core - skip)
                         print('after-bypass', count, raw, grouped, net, total(core-skip)+change-net)
+                        kept = [[m for m in group if m not in skip] for group in groups]
+                        if '--prune' in sys.argv:
+                            combined_imports(folder / 'graph.tsv', kept, slots, expanded, charge)
                         if '--schedule' in sys.argv:
-                            sweep([[m for m in group if m not in skip] for group in groups],
-                                  expanded, slots, charge,
+                            sweep(kept, expanded, slots, charge,
                                   Path(sys.argv[sys.argv.index('--schedule') + 1]), folder / 'graph.tsv')
 
         for m in four:

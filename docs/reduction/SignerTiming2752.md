@@ -222,3 +222,21 @@ saving pending time and peak RSS replay, and replace rather than
 add to the W055 baseline. TopAllowanceRows independently checks
 217506 positive grid positions across all witnesses, 149200 for
 west and east. The run certificate does not reduce that work.
+
+## Replay inventory
+
+For the original timing inventory append `--jobs JOBS` to
+`--wide --paths`. JOBS contains the sorted directory names from
+the wide scan, one per line, restricted to matching completion
+records present at 2026-12-31 04:04:40 UTC. On the original service
+volume the done JSON modification times allow this reconstruction.
+The SHA256 over newline-joined names without a terminal newline is
+cb3f3d84efb747e524e6aba2847b4b4c6a03a794f56d9e9ccdf018ed02e469c9.
+The script checks the digest and availability. One earlier submission
+completed at 04:04:54 and now enters the unpinned scan. Replaying
+the pinned 734 jobs reproduced the complete original stdout byte
+for byte. No service logs or job lists are checked in.
+
+For just the unsplit local import reduction, pass `--prune` in
+place of `--schedule wide.tsv`. This works without service history
+and reproduces all three original and reduced counts for 117 groups.
