@@ -81,22 +81,41 @@ theorem lower_requests
       obtain ⟨t,f,run⟩ := PathFull.lower_calls atTree.tree pos out
       exact run.finish (cont t q ⟨atTree.toSaved.keep f.mem,f.draw⟩ f.toPairAt ok)
 
-theorem last_requests
+private theorem last_dispatch
     (d : Before (initialState (submission kg sg image) .verify input)
       input.2.1 a w 3 s) (r : Order.PairAt s p)
-    (ok : last h a w input.2.1 p = some input.2.1) :
-    FinishCalls h image s (lastRequests h a w input.2.1 p) := by
-  unfold last dispatch at ok
-  unfold lastRequests
+    (next : Children → Option PublicKey) (qs : Children → List Query)
+    (ok : dispatch h a w 3 p next = some input.2.1)
+    (cont : ∀ t c, After (initialState (submission kg sg image) .verify input)
+      input.2.1 a w 3 t → Children.inputs c t → next c = some input.2.1 →
+      FinishCalls h image t (qs c)) :
+    FinishCalls h image s (match screen w 3 (bits h a 3 p) with
+      | none => [DrawEntry.request a 3 p]
+      | some v => layerCalls h a w 3 p v ++ qs (children h a w 3 v)) := by
+  unfold dispatch at ok
   cases pass : screen w 3 (bits h a 3 p) with
   | none => rw [pass] at ok; cases ok
   | some v =>
     rw [pass] at ok
     obtain ⟨t,atTree,pos,first⟩ := dispatch_calls d r pass
-    obtain ⟨u,y,metadata,keep⟩ := atTree.metadata
-    refine first.finish ?_
-    exact PathFull.top_calls atTree.tree pos atTree.records.fixed.quotient
-      (by rw [keep 4384 (by decide) (by decide),metadata.token]) atTree.key ok
+    exact first.finish (cont t (children h a w 3 v) atTree pos ok)
+
+#print axioms last_dispatch
+
+theorem last_requests
+    (d : Before (initialState (submission kg sg image) .verify input)
+      input.2.1 a w 3 s) (r : Order.PairAt s p)
+    (ok : last h a w input.2.1 p = some input.2.1) :
+    FinishCalls h image s (lastRequests h a w input.2.1 p) := by
+  refine last_dispatch (h := h) d r
+    (fun c => (PathFull.top h w c.lf c.tree c.leaf c.sibling
+      (Uniform2752.Digest.layout a).2 input.2.1).value)
+    (fun c => PathFull.topCalls h w c.lf c.tree c.leaf c.sibling
+      (Uniform2752.Digest.layout a).2 input.2.1) ok ?_
+  intro t c atTree pos accepted
+  obtain ⟨u,y,metadata,keep⟩ := atTree.metadata
+  exact PathFull.top_calls atTree.tree pos atTree.records.fixed.quotient
+    (by rw [keep 4384 (by decide) (by decide),metadata.token]) atTree.key accepted
 
 theorem upper_requests
     (d : Before (initialState (submission kg sg image) .verify input)

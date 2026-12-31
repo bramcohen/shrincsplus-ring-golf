@@ -145,7 +145,7 @@ theorem trace_le {Inv : Heap → Ledger → Prop} (B : Books l Inv)
         · exact absurd st nd
       obtain ⟨_,t,rt⟩ := D i (by omega)
       rw [trail_succ,List.length_append,Function.iterate_succ_apply']
-      rcases trace_step (h := h) rt.1.1 nd with st | ⟨st,eh,q1,f1,a1⟩
+      rcases trace_step (h := h) (c := (succ l I h)^[i] c) rt.1.1 nd with st | ⟨st,eh,q1,f1,a1⟩
       · left; omega
       · right
         rw [eh,q1]

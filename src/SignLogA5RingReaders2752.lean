@@ -62,7 +62,7 @@ theorem SerialBound.last (b : SerialBound j 0 s) : s.getReg .x3 = 131 :=
 theorem seedBound (s : MachineState) : SerialBound 45 35 (readSeed.res.toState s) := by
   have a : Small (readSeed.res.toState s) 131 := by
     unfold Small
-    rw [limbs,show (readSeed.res.toState s).getReg .x15 = 0 from rfl]
+    rw [limbs,show (readSeed.res.toState s).getReg .x15 = 0 from rfl,show (0 : Word).toNat = 0 by rfl]
     have m := ((readSeed.res.toState s).getReg .x14).isLt
     have l := ((readSeed.res.toState s).getReg .x13).isLt
     omega

@@ -209,9 +209,7 @@ theorem links_step {c : Config} (pr : PhaseReal l I Offer c s) (go : c.phase ≠
       show ((Function.update H.frame H.active _) j).recs = _
       by_cases ja : j = H.active
       · subst ja; rw [Function.update_self,if_pos rfl]; unfold matchedFrame
-        dsimp only [tw,v] <;>
-          cases firstTwin H.top.recs ((h (pairQuery l I H li ri)).extractLsb' 0 64)
-            (TopHash.high (h (pairQuery l I H li ri))) <;> rfl
+        dsimp only [tw,v] <;> rfl
       · rw [Function.update_of_ne ja,if_neg ja]
     · split
       · refine links_insert (li := li) (ri := ri) (rs := H.top.recs)

@@ -53,7 +53,7 @@ theorem Fold.eval {kind tree : Word} (f : Fold h k o kind tree n j d b x z)
     have children_eq : PathFold.children sig j d x = pairAt o j d x := by
       unfold PathFold.children pairAt
       rw [recov]
-    simp only [PathFold.Report.prepend,PathFold.query,children_eq]
+    rw [PathFold.query,children_eq]
     have step := ih f.2
     exact step
 
@@ -77,7 +77,7 @@ theorem Owner.climb {tree : ℕ} (f : Owner h k o tree n j d x z)
     have children_eq : LoadedPath.children sig j d x = pairAt o j d x := by
       unfold LoadedPath.children pairAt
       rw [recov]
-    simp only [LoadedPath.query,children_eq]
+    rw [LoadedPath.query,children_eq]
     have step := ih f.2
     exact step
 
