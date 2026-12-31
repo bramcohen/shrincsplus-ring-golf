@@ -236,3 +236,38 @@ listed above. In particular an implementation that consulted a future
 word while choosing its address, reset a live cache flag or skipped
 a matching partner would require a new argument. The price proof
 does not by itself verify those machine invariants.
+
+## Closing the signing moment on one sample
+
+Fix sk. Take a finite D containing the union of the lifted tree
+footprint, every lifted signing footprint for this secret and every
+message, and the finite packet domains used above. Include the joint
+lost/sign footprints too if using this sample for earlyMass. There
+are finitely many messages, sites, stages, inputs of each packet
+constructor and possible words. Include all possible branches of a
+query constructor before drawing the table. Spare arrays used in the
+proof are auxiliary independent products and may be averaged out.
+They do not enlarge the actual trace's sample, which is exactly
+Message × (D → BitVec 256) in SignLogCapMomentAverage2752 at d4afffb0a.
+
+Use the four fields of SetupTrace from SignerCensusEstimates2752,
+the physical account comparisons above and SignerReplayPrice2752,
+and the upward-rounded Sheet of SignerPriceCheck2752. The average
+of the terminal quote dominates the actual sign moment on this
+sample by terminal and dominates. Apply SignLogCapMomentSteps2752.scans
+at 2²⁵. A stopped start contributes just its incurred price. A live
+start has level zero and V₀ ≤ 20324. In either case the initial quote
+is at most R^(treeCost+1) · 20324. The tree and later charge need
+not be independent. SignLogCapMoment2752.tree_rate on this same D
+uses the keygen path, fit, cover and key moment from §7.2. Hence the
+mean is at most R^395260 · R · 20324 ≤ 2¹⁶ by full_room. This is
+exactly the input of Price.average. If carrying the sharper V₀
+from the script the conditional estimate is 65517.501596.
+
+Apply AverageSign.direct in SignAverageMoment to pass to the uniform
+message and random oracle. The signing component of compressionBudgets_iff
+then follows by signMoment_le_direct as in honest_fields_of_average.
+This last step handles a possible unreached signer and does not
+postulate an independent keygen oracle. The proof is for each fixed
+secret. The separate earlyMass comparison and all release measurements
+are outside this implication.
