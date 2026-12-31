@@ -1,0 +1,44 @@
+"""Full scope. Use --recount with the Int3 objects locally available."""
+import subprocess
+import sys
+
+base='1c37db3f2'
+tip='b45a02cdd593360eab4f64704d89c2a8643e98b6'
+if '--recount' in sys.argv:
+    def tree(ref):
+        output=subprocess.check_output(['git','ls-tree','-rl',ref,'src'])
+        return {name:(meta.split()[2],int(meta.split()[3]))
+                for line in output.splitlines() for meta,name in [line.split(b'\t',1)]
+                if name.endswith(b'.lean')}
+    a,b=tree(base),tree(tip)
+    changed=[f for f in b if b[f]!=a.get(f)]
+    print(len(changed),sum(f not in a for f in changed),len(a.keys()-b.keys()),
+          sum(a[f][1] for f in changed if f in a),sum(b[f][1] for f in changed))
+    sys.exit()
+
+gate=2**25
+before=74664543-13554137-2955022
+assert before==58155384
+rows=[
+    ('Front',6845476,963836,1134493),
+    ('Chain',5436413,1475156,1475156),
+    ('Product',5515114,2031433,1711840),
+    ('Retained',3637490,845345,1294379),
+    ('Interior',1583554,1583554,666321),
+    ('First',1874430,1874430,1017303),
+    ('History',1613817,1613817,952501),
+    ('Gap',848793,848793,597820),
+    ('Replay',695072,695072,490830),
+    ('OtherFTS',6562741,6562741,6562741),
+    ('Shared',0,9092+10708+26403+8762+6782+8*26403,272971),
+]
+for name,n in [('Tree',3955236),('Programs',11176301),('Reduction',7299387),
+               ('Support',950431),('Assembly',161129)]:
+    rows.append((name,n,n,n))
+for row in rows:
+    print(*row)
+totals=[sum(r[i] for r in rows) for i in range(1,4)]
+print('total',*totals)
+print('over',*(t-gate for t in totals))
+print('stages5to9',totals[1]-sum(r[2]-r[3] for r in rows[4:9])-gate)
+assert totals[0]==before and totals[2]==gate+6164407
