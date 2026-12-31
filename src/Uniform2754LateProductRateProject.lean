@@ -42,7 +42,7 @@ theorem testRow_sound {src : Slab} {A u b k d : Nat} {i : Bool}
   have h := of_decide_eq_true bound
   simp only [read_block _ _ _ _ (show 4*(k+d+1)-1-r < 4*(k+d+1) by omega),
     src_ok e he _ 0 (by decide),src_ok e he _ 1 (by decide),src_ok e he _ 2 (by decide)] at h
-  exact h
+  exact ⟨h.1.trans (by decide +kernel), h.2⟩
 
 #print axioms testRow_sound
 end Uniform2754.LateProduct.Fast

@@ -1,3 +1,4 @@
+import Uniform2752LateDiagonal
 import Uniform2754LateProductFastRaw
 import Uniform2754ChainLateProofDpDirectBundleDigits
 
@@ -85,17 +86,15 @@ theorem entry_eq {u b k d A X P : ℕ} {i : Bool} {C : Bool → ℕ}
   let v := fun g : Fin (d+1) => fun r : Fin L => read A (g.val*L+r.val)
   let a := fun r : Fin L => fun _ : ℕ => lane X P C (k+d) (L-1-r.val)
   have hr (r : Fin L) : L-1-r.val < L := by omega
-  have hv (g : Fin (d+1)) (r : Fin L) : v g r ≤ 2^408 := by
+  have hv (g : Fin (d+1)) (r : Fin L) : v g r ≤ 2^425 := by
     have z := (ha.2 g.val g.isLt _ (hr r)).1
     dsimp only [v, L] at *
     rwa [show 4*(k+d+1)-1-(4*(k+d+1)-1-r.val) = r.val by omega] at z
   have hw (r : Fin L) (l : ℕ) (_ : l < 1) : a r l ≤ 2^336 := by
     simp only [fits, List.all_eq_true, List.mem_range, decide_eq_true_eq] at fit
     exact fit _ (hr r)
-  have lim := bundleRoom (m := 1) (bits := 768) (v := v) (a := a)
-    (by omega) (by unfold L; omega) (by decide : 408+336+24 ≤ 768) hv hw
-  have eq := bundleMatrix 768 1 v a (by unfold L; omega) lim ⟨e,he⟩
-  simp only [encode, sum_range_one, pow_zero, mul_one] at eq
+  have eq := diagonal v (fun r => a r 0) (by unfold L; omega)
+    (by unfold L; omega) hv (fun r => hw r 0 (by decide)) ⟨e,he⟩
   let f := fun r => read A (e*L+(L-1-r)) * lane X P C (k+d) r
   change up (read (A * vector X P C (k+d)) (e*L+(L-1))) 368 =
     up (∑ r ∈ range L, f r) 368
@@ -104,7 +103,7 @@ theorem entry_eq {u b k d A X P : ℕ} {i : Bool} {C : Bool → ℕ}
   have first : A = bundle (2^768) v := as_bundle _ _ _ ha.1
   have second : vector X P C (k+d) = DirectKernel.columns (2^768) (fun r => a r 0) :=
     as_vector X P C (k+d)
-  conv_lhs => rw [first, second]
+  conv_lhs => rw [first, second, read_eq]
   refine eq.trans (sum_congr rfl fun r _ => ?_)
   simp only [v, a, f, show L-1-(L-1-r.val) = r.val by omega]
 
