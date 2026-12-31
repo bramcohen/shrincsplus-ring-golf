@@ -65,3 +65,55 @@ Check downstream scope, definitional equalities and standard axioms
 in the queue at LightJoined, LightPriceThree, LightFourOnce,
 LightFiveTotal and RetainWalkInputs2752. Restore any independently
 required replay names before claiming a final saving.
+
+## Integrated consumer and the optional ticket route
+
+Correction for 10.10.64 when using the broader 6.1.4 scope.
+Uniform2754LightJoinedTickets.ready_settingsAt originally invokes
+source6 through source19. If keeping this file with WF, replace
+**the whole proof** at 339386afd lines 22–41 by
+
+```lean
+  exact Reuse.ready_grid (settingsAt t) t
+```
+
+Retain the statement including lo and hi. Its conclusion follows
+for every t. No new table or case split is needed. WalkGuardGrid
+is already available through the WF import of LightJoined. This
+fits within the WF proof allowance. The earlier seven roots did
+not reach this client.
+
+| ID | Stage | Owner | Evidence | μG | B saved | CPU s |
+|---|---|---|---|---:|---:|---:|
+| LT | paper, medium | astra-w20 | WalkUnion2752.py --tickets | 0 | 219807 supplier only | 0 |
+
+For 6.1.1.3.2.2 a smaller route eliminates the client altogether.
+In Uniform2754LightLargeTickets replace line 1 with
+`import Uniform2754LightJoinedSplit`. Keep the namespace and
+open Reuse and Reuse.Later. Drop the open of LightRecordCeiling
+and the entire joined_large_of_charges theorem with its print.
+Retain the existing joined_large statement and proof at lines
+20–23, with the print directed at joined_large. No other
+declaration is needed from this file in the selected closure.
+
+Indeed joined matches on t.val with nondefault arms only from
+2 through 18. At 19 ≤ t.val < 28 all nine cases reduce to
+measured t. The proof destructs the Fin and uses interval_cases
+and reflexivity. SourceWalkGrid2752.source_joined at 275c88ebb
+line 46 uses only this equality and supplies its own flightUpper,
+using check_grid and ready_grid. For smaller loads it uses
+joined_eq_sum from LightJoinedSplit. The subsequent glue consumes
+the original width bounds. Leave the separate ticket proof
+available for other routes. The name packed_digit in SourceShortSpan
+comes from RimArithmeticDefPack, not LightSlotGrid.
+
+Run the WalkHeaders command with --tickets. The 40 extra files
+removed from the full union have 239807 B, digest
+`1921ee1c2f24f18433c015978c49cf3ca7002e4d2c07985d08648c3a81cd145a`.
+After this change WH has 150015 candidate bytes across 148
+duplicates, still supporting 120000 B. WD has 60778 B across 219
+files. Reduce WD from 70000 to 50000 B. The LT row above already
+includes that 20000 B debit. With the same other assumptions as
+WalkHeaders the revised total is 2260421 B, 442047 B above the
+old family inventory. Test SourceWalkGrid2752 and SourceFinalCheck2752
+as well as the earlier roots before integration.

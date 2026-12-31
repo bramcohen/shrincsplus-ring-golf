@@ -22,7 +22,7 @@ def index(ref):
             if line.endswith('.lean')}
 
 
-def run(folder, reader, launches=None):
+def run(folder, reader, launches=None, tickets=False):
     def ledger(filename,digest):
         path = folder / filename
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
@@ -59,6 +59,8 @@ def run(folder, reader, launches=None):
                 continue
             found.add(m)
             d = deps(m)
+            if 'L' in flags and m=='Uniform2754LightLargeTickets':
+                d=['Uniform2754LightJoinedSplit']
             if 'C' in flags:
                 if m == 'Uniform2752LocalFourNatural':
                     d = [shift+'Deck','Uniform2754ChainBandsPosted'] + d[1:]
@@ -94,7 +96,10 @@ def run(folder, reader, launches=None):
 
     assert close(core,'') == fixed.keys()
     flags = ''
-    for flag,label in zip('COPF',['CW3','OW','PX','WF']):
+    scenarios = list(zip('COPF',['CW3','OW','PX','WF']))
+    if tickets:
+        scenarios.append(('L','LT'))
+    for flag,label in scenarios:
         old = close(roots,flags)
         flags += flag
         new = close(roots,flags)
@@ -113,6 +118,8 @@ def run(folder, reader, launches=None):
     omitted = {warm+'Trace'+x for x in ['Total','Final','EndTotal','Limited']}
     omitted |= {shift+x for x in ('Warm','Invoice','Joined','EventScope','Compressed',
                'ReplayTotal','SlicedTotal','Whole','Forecast','LightJoined')}
+    if tickets:
+        omitted.add('Uniform2754LightLargeTickets')
     loaded = {}
     heads = {}
     tail = {}
@@ -145,6 +152,8 @@ def run(folder, reader, launches=None):
     needs = {}
     for m in other:
         ds = deps(m)
+        if tickets and m=='Uniform2754LightLargeTickets':
+            ds=['Uniform2754LightJoinedSplit']
         if m==shift+'LightJoined':
             ds = ds[:2]+['Uniform2752WalkGuardGrid']
         if m in (shift+'ModeKernel',shift+'BroadKernel'):
@@ -196,4 +205,5 @@ def run(folder, reader, launches=None):
 
 if __name__ == '__main__':
     with subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
-        run(Path(sys.argv[1]),proc,Path(sys.argv[2]) if len(sys.argv)>2 else None)
+        args = [Path(x) for x in sys.argv[1:] if x!='--tickets']
+        run(args[0],proc,args[1] if len(args)>1 else None,'--tickets' in sys.argv)
