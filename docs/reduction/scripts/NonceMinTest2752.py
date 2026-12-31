@@ -16,6 +16,8 @@ control = sys.argv[4] if len(sys.argv)>4 else None
 job = "P-20261231T063006-primary-mintest1"
 rev = "f9d2b4ebb5fd92237ad64dcdc8a64a9801c2627b"
 main = "7eb47ddebe0ef098ff0499388ae765d7e6012c25"
+control_rev = "959def9a3463801e01f2e5fbb136530dc1d9458b"
+marker = b"-- probe mintest 1231\n"
 modules = "Alias29Fees Alias29Sections Alias29Images Alias29WaveGaps Short2755 Match_CodeWBase Alias29Blocks Uniform2754FinalPStrong Uniform2754PairedLowVector Uniform2752FinalPProductCell17_16Data".split()
 parse = runpy.run_path(str(Path(__file__).with_name("NoncePairMeasurement2752.py")))["parse"]
 
@@ -38,9 +40,8 @@ def inspect(folder, m, expected, arm):
         return None
     raw = src.read_bytes()
     if raw != expected:
-        if arm!="control" or not raw.startswith(expected) or not re.fullmatch(rb"\n?-- [^\n]+\n?",raw[len(expected):]):
-            if arm=="history":return None
-            raise ValueError((folder.name,m,"unexpected source"))
+        if arm=="history":return None
+        raise ValueError((folder.name,m,"unexpected source"))
     manifest = folder/"MANIFEST.tsv"
     if not manifest.is_file():return None
     with manifest.open() as f:
@@ -72,7 +73,7 @@ def done(key, sha=None):
 
 jobs=sorted(f for f in builds.iterdir() if f.is_dir() and not f.name.endswith(".scan") and f.name!=job and f.name!=control)
 print(job,done(job,rev))
-if control:print(control,done(control))
+if control:print(control,done(control,control_rev))
 delta=Decimal(0)
 pairs=0
 with out.open("x") as dest:
@@ -81,10 +82,15 @@ with out.open("x") as dest:
         small=source(rev,m)
         if old!=source(rev+"^",m) or not small.endswith(b"-- probe mintest 1231\n"):raise ValueError(m)
         dropped=sorted((Counter(commands(old))-Counter(commands(small))).elements())
-        remaining=[q for q in dropped if re.search(r"\b(?:theorem|lemma|def|abbrev) +"+re.escape(q)+r"\b",small.decode())]
-        if remaining:print(m,"dropped query but declaration still visible",remaining)
+        for q in dropped:
+            pattern=r"(?m)^(theorem|def) +"+re.escape(q)+r"\b"
+            kind,=re.findall(pattern,old.decode())
+            hits=[line.strip() for line in small.decode().splitlines() if re.search(r"\b"+re.escape(q)+r"\b",line)]
+            if hits and (m,q,hits)!=("Alias29Images","sizes",["sizes := { signature := 2755 },"]):
+                raise ValueError(("review surviving mention",m,q,hits))
+            print("removed",m,kind,q)
         if control:
-            obs=inspect(builds/control,m,old,"control")
+            obs=inspect(builds/control,m,old+marker,"control")
             baseline=[obs] if obs else []
         else:
             baseline=[r for f in jobs if (r:=inspect(f,m,old,"history"))]

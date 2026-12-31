@@ -116,3 +116,9 @@ Alias29Blocks VerifierPositionCode Alias29ColumnKG Alias29PreBlocks Alias29PreTo
 
 * W19 owns high and small integration into int3. W19 int2 f480d41e2 already descends from W22 int1 bfbbe5383 and adds Outside. No further high merge on int1.
 * NonceFreshTiming2752.md at 5b849dbc4 records both import pairs. I14 and I15 passed in all four jobs and matched 12 and 21 axiom lines respectively. I14 saved 25.61 CPU s for +195 B. I15 saved 34.14 CPU s for +273 B. They overlap on seven modules. The two additional modules account for 6.83 s in I15. Compare only at this granularity. The isolated KTC measurements and orig003 still require the paired analyses.
+
+## Update at 07:37 UTC
+
+Primary withdrew norvt1 and selected **norvt2 c9a4bd4c9** on the later 6a69d62ea W17 tip, with 33 probes. This supersedes the 07:27 queue selection. Keep both branches separate. Minifier pair details are in NonceFreshTiming2752.md under W22.I26, including the matching control at 959def9a34. Run NonceMinTest2752.py with the source repository named in mintest1 metadata, builds directory, new report path and control job ID. Control source must match the original plus the same marker. The minifier source commit is in the queue source repository.
+
+W2 reports a5follow4 passed LowerLeafBankCells, ReaderPassingAbsorb, ReaderVerifierRelease and A5InnerHeaders. W2 next pin 39109651fe1bf4e8780dae12b1ee6e981287b78a atop bac0d552a on w2-a5-integrate includes unbuilt repairs. W22 5.8.2.1 +6 B and 5.8.2.2 +641 B, W2 bank +20 B, all stage 5, no memory credit. ReaderPassingPairs had a memory failure at 18030772224 B.

@@ -125,3 +125,21 @@ At f9d2b4ebb5fd92237ad64dcdc8a64a9801c2627b the ten mintest1 targets occupy 1276
 The retained queries are forecast28, step_ok_all, hOe17_16 and receipt17_16. The last three have two historical records each reporting propext, Classical.choice and Quot.sound. The 8.50 s median comes from 8.16 and 8.84 s. For FinalPStrong only one exact record had the required manifest. No axiom comparison is possible in a module with zero retained queries.
 
 Run scripts/NonceMinTest2752.py with the mintest1 job's source repository, queue builds directory and fresh output path. Supply a fourth argument naming a separate control job to use it instead of historical records. The script checks complete reports including multiline lists by full declaration name, preserves multiplicities, and compares only retained names. The report stores times in centiseconds and RSS in bytes. The initial historical snapshot has SHA256 241df6b66b52656250fccea01ea52a71ba3d14d3004a197b013f3320a27d913f. Require completed job status before using process records as a paired result.
+
+### Dropped query audit and matched control
+
+The control bramcohen/astra-w22-mincontrol at 959def9a3463801e01f2e5fbb136530dc1d9458b appends precisely the same 22 B line to the same ten modules on parent cbe2fa0a92. The script now requires the exact control SHA and byte-identical marked sources in control mode. Its historical output is unchanged.
+
+Each dropped axiom command names a unique original declaration in the same file. The following 14 theorems and three definitions were removed. No retained declaration lost its query in these ten sources.
+
+| Source | Removed theorems | Removed definitions |
+|---|---|---|
+| Alias29Fees | paid_search, all_fees | |
+| Alias29Sections | sign_CODE_check_hmsg_at, verify_CODE_check_hmsg_at | |
+| Alias29Images | admission, sizes | |
+| Alias29WaveGaps | shorten, forecast73 | |
+| Short2755 | packed, level, moment_lt | |
+| Alias29Blocks | run0, run5 | |
+| Uniform2752FinalPProductCell17_16Data | roundOffers_Oe17_16 | cellTableV2_17_16Of, cellTableV2_17_16, cellTable17_16 |
+
+Sixteen identifiers have no remaining whole-word occurrence in their corresponding minified files. The one remaining occurrence of sizes is the field initializer in candidate. It is distinct from the removed theorem Alias29.Images.sizes. This is a source audit. A zero-query module supplies no evidence of equality between built axiom reports.
