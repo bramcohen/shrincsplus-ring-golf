@@ -1,22 +1,43 @@
 # Proof steps for security at 2,752 bytes
 
-**2458 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**2594 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
 | Stage | Evidence | Steps |
 |---|---|---:|
-| 0 | Unresolved stub | 520 |
-| 1 | Approach known | 233 |
-| 2 | Estimate or numbers checked | 194 |
-| 3 | Paper written | 230 |
+| 0 | Unresolved stub | 511 |
+| 1 | Approach known | 238 |
+| 2 | Estimate or numbers checked | 200 |
+| 3 | Paper written | 218 |
 | 4 | Paper audited | 73 |
-| 5 | Lean written | 495 |
-| 6 | Lean validated on main | 713 |
+| 5 | Lean written | 640 |
+| 6 | Lean validated on main | 714 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 1267 |
-| med | 1000 |
-| high | 191 |
+| low | 1394 |
+| med | 986 |
+| high | 214 |
+
+## Coverage by section
+
+The last column counts rows at stages 1 through 5 with no children. These require review for a direct computation, a published reference or further premises. Stage 0 stubs are counted separately.
+
+| Section | Steps | Stubs | Written (5) | Validated (6) | High risk | Terminal at 1–5 |
+|---|---:|---:|---:|---:|---:|---:|
+| 0. Scope | 1 | 0 | 0 | 0 | 1 | 0 |
+| 1. Security and its inputs | 682 | 214 | 7 | 430 | 32 | 0 |
+| 2. Physical cache and menu | 286 | 28 | 185 | 0 | 26 | 172 |
+| 3. Heavy bill | 402 | 14 | 151 | 18 | 29 | 286 |
+| 4. Measure and lookup | 14 | 9 | 0 | 0 | 1 | 0 |
+| 5. Nonce, injection and verifier release | 390 | 117 | 221 | 3 | 40 | 177 |
+| 6. Retained, interior and late bills | 661 | 26 | 65 | 263 | 46 | 284 |
+| 7. Image and signer | 10 | 6 | 0 | 0 | 1 | 0 |
+| 8. Payment and ring read | 10 | 6 | 0 | 0 | 1 | 0 |
+| 9. Comparisons between trials | 67 | 48 | 1 | 0 | 37 | 3 |
+| 10. Source size | 29 | 17 | 6 | 0 | 0 | 0 |
+| 11. Checking time | 26 | 16 | 2 | 0 | 0 | 0 |
+| 12. Peak memory | 16 | 10 | 2 | 0 | 0 | 0 |
+
 
 ## Reading the census
 
@@ -47,6 +68,19 @@ stops at the old cap. HT0 can request 898,520 despite the old 761,952
 cap. The menu comparison concerns a partial probe because changing a
 selected zero can change the full trace.
 
+## Scope of the common rule
+
+[ReaderGrid](../../src/ReaderGrid2752.lean) requires hΔ on every usable
+exterior and both key halves. It has no Gen exception. Equality on the
+queries in a run would leave a gap. Two functions can agree on the sole
+queried input and differ on a second input, so they cannot be the same
+field of Deep. Section 9 therefore compares all eight fields of
+[Deep](../../src/Uniform2752CoupledDeepRule.lean). For the other field
+it suffices to compare the output of [gateOther](../../src/Uniform2752CoupledGate.lean)
+at every argument. Equality of entire installed tables is unnecessary.
+The hU premise of [ReaderGateOff](../../src/ReaderGateOff2752.lean)
+only asks for a word at a member of U.cells satisfying U.Presc.
+
 ## Counting the completed cells
 
 The X0 inventory follows [LeanRemaining](LeanRemaining2752.md) and
@@ -76,7 +110,7 @@ validation. The earlier C failure and E abort occurred near the local
 
 * Section 2 uses astra-w19 `ReaderPhysicalCensus2752.md` at `ba9a29c00c084569764b8aa96aa4dbf5262a762b`.
 * Section 3 uses astra-w20 `HeavyStepCensus2752.md` at `0a2b24b7d344d1e1dbbec0b8fad7afe566da40f3`.
-* Section 5 uses astra-w22 `NonceCensus2752.md` at `b4ea3ba41015dc34983c4a1448295e01cc8380db`.
+* Section 5 uses astra-w22 `NonceCensus2752.md` at `16bdc03017977faa4b3db4859452d9187b89bfe6`.
 * Section 6 uses astra-w17 `LowBillCensus2752.md` at `20cfc98a02fbbb23d80f6a862c3227086c4a8af7`.
 
 ## 0. Scope
@@ -1504,14 +1538,14 @@ validation. The earlier C failure and E abort occurred near the local
 | 5.1.2.3.2 | Supply finite Z and R, nonempty R and decidable equality on J | 5.1.2.3 | 0 | astra-w22 | low | S |
 | 5.1.2.4 | PoolReadout.index retains two key halves, raw and coin tickets, extras and remaining coordinates | 5.1.2 | 5 | astra-w22 | low | S |
 | 5.1.2.5 | Sampling.fillFallback completes fibres assuming Room | 5.1.2 | 5 | astra-w22 | low | S |
-| 5.1.2.5.1 | Prove Room for the actual usable histogram | 5.1.2.5 | 1 | astra-w22 | high | L |
-| 5.1.2.5.1.1 | Bound each usable before-table multiplicity by its full target capacity | 5.1.2.5.1 | 0 | astra-w22 | high | L |
-| 5.1.2.5.1.2 | Partition leftover capacity among unusable rows with the right key marginal | 5.1.2.5.1 | 0 | astra-w22 | med | M |
+| 5.1.2.5.1 | roomOfColumn specializes ColumnLaw.room for the chosen rows under 5.1.2.6 | 5.1.2.5 | 5 | astra-w22 | low | S |
+| 5.1.2.5.1.1 | ColumnLaw.prescribed embeds usable cylinders into the full sample fibre | 5.1.2.5.1 | 5 | astra-w22 | low | S |
+| 5.1.2.5.1.2 | fillFallback partitions leftover capacity separately for each key pair | 5.1.2.5.1 | 5 | astra-w22 | low | S |
 | 5.1.2.5.2 | Template.poolIndex retains the population equivalence | 5.1.2.5 | 5 | astra-w22 | low | S |
 | 5.1.2.5.3 | Draw.free on the declared fibres gives the free coordinates | 5.1.2.5 | 5 | astra-w22 | low | S |
-| 5.1.2.6 | Specialize ColumnLaw to physical rows with the installed mask | 5.1.2 | 1 | astra-w22 | high | L |
-| 5.1.2.6.1 | Prove law by disintegrating the actual sampling map | 5.1.2.6 | 0 | astra-w22 | high | L |
-| 5.1.2.6.2 | Prove live_eq on usable members after overlay | 5.1.2.6 | 0 | astra-w22 | med | M |
+| 5.1.2.6 | Specialize 4.6 to the exact selectedRows mask before invoking roomOfColumn | 5.1.2 | 1 | astra-w22 | high | M |
+| 5.1.2.6.1 | Identify the coin and table fibres in 4.6.1 with those for selectedRows | 5.1.2.6 | 0 | astra-w22 | high | M |
+| 5.1.2.6.2 | Check live_eq from 4.6.2 on the enlarged recorded and fixed sets | 5.1.2.6 | 0 | astra-w22 | high | M |
 | 5.1.2.7 | SignedRow.poolRows supplies rows and BaseRules under the bank bound | 5.1.2 | 5 | astra-w22 | low | S |
 | 5.1.2.7.1 | installedRaw recovers Gen from lastKeeps and Ordinary.installed_raw | 5.1.2.7 | 5 | astra-w22 | low | S |
 | 5.1.2.7.2 | memberRaw transports the same raw table into each member | 5.1.2.7 | 5 | astra-w22 | low | S |
@@ -1523,7 +1557,18 @@ validation. The earlier C failure and E abort occurred near the local
 | 5.1.2.8 | poolFields produces GrantData from TraceReady | 5.1.2 | 5 | astra-w22 | low | S |
 | 5.1.2.8.1 | Supply Certified on active ordinaryVector ranks via 2.1 | 5.1.2.8 | 1 | astra-w19 | med | L |
 | 5.1.2.8.1.1 | Transport the active trace to the member used by poolFields | 5.1.2.8.1 | 0 | astra-w19 | med | M |
-| 5.1.2.9 | PoolCount combines completePopulation, scannedPopulation and selectedPopulation | 5.1.2 | 5 | astra-w22 | low | S |
+| 5.1.2.9 | poolPopulation specializes grantPopulation to the readout | 5.1.2 | 5 | astra-w22 | low | S |
+| 5.1.2.9.1 | completePopulation supplies rep, room, traceOK and messages to the count | 5.1.2.9 | 5 | astra-w22 | low | S |
+| 5.1.2.9.2 | scannedPopulation supplies top at every member via scanOfMembers | 5.1.2.9 | 5 | astra-w22 | low | S |
+| 5.1.2.9.3 | selectedPopulation supplies PriorEvidence via returnPrior | 5.1.2.9 | 5 | astra-w22 | low | S |
+| 5.1.2.9.4 | PoolReadout.split, identity, shuffle and seed give the PM coordinates | 5.1.2.9 | 5 | astra-w22 | low | S |
+| 5.1.2.9.5 | PoolReadout.cover proves coverage for each site | 5.1.2.9 | 5 | astra-w22 | low | S |
+| 5.1.2.9.6 | destinationAt identifies the transported lastTableAt | 5.1.2.9 | 5 | astra-w22 | low | S |
+| 5.1.2.9.7 | secretAt gives keyAt for the two halves | 5.1.2.9 | 5 | astra-w22 | low | S |
+| 5.1.2.9.8 | commonCoins proves coins agree for two rows of equal base | 5.1.2.9 | 5 | astra-w22 | low | S |
+| 5.1.2.9.9 | GrantData.fields matches the raw, release, profile and cap projections | 5.1.2.9 | 5 | astra-w22 | low | S |
+| 5.1.2.9.10 | GrantData.trace is exactly TraceReady at ordinaryVector | 5.1.2.9 | 5 | astra-w22 | low | S |
+| 5.1.2.9.11 | unusableMass supplies the size input at lostMass | 5.1.2.9 | 5 | astra-w22 | low | S |
 | 5.1.2.10 | ReaderInputs converts aggregate I to hI_pop with auxiliary Kc | 5.1.2 | 5 | astra-w22 | low | S |
 | 5.1.2.11 | ReaderAllowance proves hKb per row by expanding auxiliary Kc | 5.1.2 | 5 | astra-w22 | low | S |
 | 5.1.2.11.1 | Compute 26 × 119808 = 3115008 for the unusable allowance | 5.1.2.11 | 2 | astra-w22 | low | S |
@@ -1560,54 +1605,93 @@ validation. The earlier C failure and E abort occurred near the local
 | 5.2.3.1 | Identify the actual retained successful call and Clear and First witnesses | 5.2.3 | 0 | astra-w22 | med | M |
 | 5.2.3.2 | Recover its entire returned record using 5.6 and 5.7 | 5.2.3 | 0 | astra-w22 | high | L |
 | 5.2.3.3 | Rewrite response and writes to exclude Diff | 5.2.3 | 0 | astra-w22 | med | M |
-| 5.3 | Place every launch marker on the physical PM projection | 5 | 1 | astra-w22 | med | L |
+| 5.3 | Place launch markers on the PM projection given 5.1.2 and 5.6 | 5 | 5 | astra-w22 | med | S |
 | 5.3.1 | Count.Grid.physical transfers count bounds to places | 5.3 | 5 | astra-w22 | low | S |
-| 5.3.2 | Supply RunGrid fields from the installed exchange | 5.3 | 1 | astra-w22 | med | L |
-| 5.3.2.1 | Identify hash on the completed table | 5.3.2 | 0 | astra-w22 | med | M |
-| 5.3.2.2 | Identify common retained data on every fibre | 5.3.2 | 0 | astra-w22 | med | M |
-| 5.3.2.3 | Identify pay with the actual ordered payments | 5.3.2 | 0 | astra-w22 | med | M |
-| 5.3.2.4 | Identify gate predicates on all genuine packets | 5.3.2 | 0 | astra-w22 | med | M |
-| 5.3.2.5 | Instantiate grid and loc for every place | 5.3.2 | 0 | astra-w22 | med | M |
-| 5.3.2.6 | Build facts from physical prefix and grant witnesses | 5.3.2 | 0 | astra-w22 | med | M |
-| 5.3.3 | Split the unconditional destination population as retained base × Vp at each p | 5.3 | 3 | astra-w22 | med | M |
-| 5.3.3.1 | Construct destEquiv including unusable trials | 5.3.3 | 0 | astra-w22 | med | M |
-| 5.3.3.2 | Prove splitP by erasing exactly the genuine quarter packets | 5.3.3 | 0 | astra-w22 | med | M |
-| 5.3.3.3 | Transport the PM marginal without conditioning on usability | 5.3.3 | 0 | astra-w22 | med | M |
-| 5.3.4 | Cover I by bad or a marked clearIssue with a repeat | 5.3 | 3 | astra-w22 | med | M |
-| 5.3.4.1 | Select the first offending launch and its place | 5.3.4 | 0 | astra-w22 | med | M |
-| 5.3.4.2 | Expose the retained projection witness for the marker | 5.3.4 | 0 | astra-w22 | med | M |
-| 5.3.4.3 | Show the observed repeat evaluates on the actual Vp | 5.3.4 | 0 | astra-w22 | med | M |
+| 5.3.2 | Supply RunGrid fields from the installed exchange | 5.3 | 5 | astra-w22 | low | S |
+| 5.3.2.1 | Identify hash on the completed table | 5.3.2 | 5 | astra-w22 | low | S |
+| 5.3.2.2 | Identify common retained data on every fibre | 5.3.2 | 5 | astra-w22 | low | S |
+| 5.3.2.2.1 | Compare sk in two completions of one retained projection | 5.3.2.2 | 5 | astra-w22 | low | S |
+| 5.3.2.2.2 | Compare tree in the two completions via common coins | 5.3.2.2 | 5 | astra-w22 | low | S |
+| 5.3.2.2.3 | Compare N in the two completions | 5.3.2.2 | 5 | astra-w22 | low | S |
+| 5.3.2.3 | Identify pay with the actual ordered payments | 5.3.2 | 5 | astra-w22 | low | S |
+| 5.3.2.3.1 | Compute point2752.h = 197 | 5.3.2.3 | 2 | astra-w22 | low | S |
+| 5.3.2.3.2 | Compute point2752.T = 75723 | 5.3.2.3 | 2 | astra-w22 | low | S |
+| 5.3.2.3.3 | installedPay turns Clear into PaySupport at the chosen sign | 5.3.2.3 | 5 | astra-w22 | low | S |
+| 5.3.2.4 | Identify gate predicates on all genuine packets | 5.3.2 | 5 | astra-w22 | low | S |
+| 5.3.2.4.1 | sourceRow uses Traced and off to exclude an unusable witness | 5.3.2.4 | 5 | astra-w22 | low | S |
+| 5.3.2.4.2 | Supply QuarterGate.service at the witness tape | 5.3.2.4 | 5 | astra-w22 | low | S |
+| 5.3.2.4.3 | Supply event by unfolding InputEvent and OtherEvent | 5.3.2.4 | 5 | astra-w22 | low | S |
+| 5.3.2.4.4 | Identify Q.isQ with isQuarter for shape | 5.3.2.4 | 5 | astra-w22 | low | S |
+| 5.3.2.4.5 | Supply apart from FamDisj | 5.3.2.4 | 5 | astra-w22 | low | S |
+| 5.3.2.4.6 | Choose L and prove layout on every genuine ring | 5.3.2.4 | 5 | astra-w22 | low | S |
+| 5.3.2.4.7 | Match pair.zeros to siteZeros | 5.3.2.4 | 5 | astra-w22 | low | S |
+| 5.3.2.4.8 | Exclude releasedAt through the stop for hidden | 5.3.2.4 | 5 | astra-w22 | low | S |
+| 5.3.2.5 | Supply OnDraw on usable rows and choose loc on queries | 5.3.2 | 5 | astra-w22 | low | S |
+| 5.3.2.5.1 | Identify OnDraw.size with Q−6 | 5.3.2.5 | 5 | astra-w22 | low | S |
+| 5.3.2.5.2 | Identify seed with key i j | 5.3.2.5 | 5 | astra-w22 | low | S |
+| 5.3.2.5.3 | Identify hash with the extension of lastTable | 5.3.2.5 | 5 | astra-w22 | low | S |
+| 5.3.2.5.4 | Identify service with the installed grid service | 5.3.2.5 | 5 | astra-w22 | low | S |
+| 5.3.2.5.5 | Identify tree with the member tree | 5.3.2.5 | 5 | astra-w22 | low | S |
+| 5.3.2.5.6 | Identify labels with the member labels | 5.3.2.5 | 5 | astra-w22 | low | S |
+| 5.3.2.5.7 | Identify event with gridIEP | 5.3.2.5 | 5 | astra-w22 | low | S |
+| 5.3.2.5.8 | Prove domain by covering rawScope | 5.3.2.5 | 5 | astra-w22 | low | S |
+| 5.3.2.6 | Build facts from physical prefix and grant witnesses | 5.3.2 | 5 | astra-w22 | low | S |
+| 5.3.2.6.1 | replayRow.point identifies the old and new point | 5.3.2.6 | 5 | astra-w22 | low | S |
+| 5.3.2.6.2 | Recorded.active characterizes kept at a different place | 5.3.2.6 | 5 | astra-w22 | low | S |
+| 5.3.2.6.3 | Recorded.fromRow compares the installed gate with the snapshot | 5.3.2.6 | 5 | astra-w22 | low | S |
+| 5.3.2.6.4 | Recorded.toRow compares the snapshot with the installed gate | 5.3.2.6 | 5 | astra-w22 | low | S |
+| 5.3.2.6.5 | localFacts.retain transports kept across two snapshots via readTest | 5.3.2.6 | 5 | astra-w22 | low | S |
+| 5.3.2.6.6 | localFacts.write restricts the usable writer to times below stop | 5.3.2.6 | 5 | astra-w22 | low | S |
+| 5.3.2.6.7 | localFacts.obs selects a readTest on the recovered view | 5.3.2.6 | 5 | astra-w22 | low | S |
+| 5.3.2.6.8 | localFacts.source turns a seen source test into an old input | 5.3.2.6 | 5 | astra-w22 | low | S |
+| 5.3.2.6.9 | localFacts.target recovers the test on the target away from the decoded middle | 5.3.2.6 | 5 | astra-w22 | low | S |
+| 5.3.3 | Split the unconditional destination population as retained base × Vp at each p | 5.3 | 5 | astra-w22 | low | S |
+| 5.3.3.1 | Construct destEquiv including unusable trials | 5.3.3 | 5 | astra-w22 | low | S |
+| 5.3.3.2 | Prove splitP by erasing exactly the genuine quarter packets | 5.3.3 | 5 | astra-w22 | low | S |
+| 5.3.3.3 | Transport the PM marginal without conditioning on usability | 5.3.3 | 5 | astra-w22 | low | S |
+| 5.3.4 | Cover I by bad or a marked clearIssue with a repeat | 5.3 | 5 | astra-w22 | low | S |
+| 5.3.4.1 | Select the first offending launch and its place | 5.3.4 | 5 | astra-w22 | low | S |
+| 5.3.4.2 | Expose the retained projection witness for the marker | 5.3.4 | 5 | astra-w22 | low | S |
+| 5.3.4.3 | Show the observed repeat evaluates on the actual Vp | 5.3.4 | 5 | astra-w22 | low | S |
 | 5.4 | Bound nonce repeats on each marked fibre and price the global exception | 5 | 5 | astra-w22 | med | S |
 | 5.4.1 | catalogRare gives exceptional fraction at most 2^(-1500) | 5.4 | 5 | astra-w22 | low | S |
 | 5.4.1.1 | Comparison.price splits heavy, crowded and clipped failures | 5.4.1 | 5 | astra-w22 | low | S |
-| 5.4.1.1.1 | Bound heavy preimages by backward row exposure | 5.4.1.1 | 3 | astra-w22 | low | S |
-| 5.4.1.1.1.1 | Erase the current row while retaining the prior target set | 5.4.1.1.1 | 3 | astra-w22 | low | S |
-| 5.4.1.1.1.1.1 | Check disjoint row addresses in each ordered path | 5.4.1.1.1.1 | 0 | astra-w22 | low | S |
-| 5.4.1.1.1.2 | Iterate the exponential moment for the inverse image size | 5.4.1.1.1 | 3 | astra-w22 | low | S |
+| 5.4.1.1.1 | Bound heavy preimages by backward row exposure | 5.4.1.1 | 5 | astra-w22 | low | S |
+| 5.4.1.1.1.1 | Erase the current row while retaining the prior target set | 5.4.1.1.1 | 5 | astra-w22 | low | S |
+| 5.4.1.1.1.1.1 | Check disjoint row addresses in each ordered path | 5.4.1.1.1.1 | 5 | astra-w22 | low | S |
+| 5.4.1.1.1.2 | Iterate the exponential moment for the inverse image size | 5.4.1.1.1 | 5 | astra-w22 | low | S |
 | 5.4.1.1.1.2.1 | Compute the one-step coefficient bound 1 + 2^(-56) | 5.4.1.1.1.2 | 2 | astra-w22 | low | S |
-| 5.4.1.1.1.2.2 | Verify the final exponent at the actual maximum path length | 5.4.1.1.1.2 | 0 | astra-w22 | low | S |
-| 5.4.1.1.2 | Bound bucket occupancy above 2048 | 5.4.1.1 | 3 | astra-w22 | low | S |
-| 5.4.1.1.2.1 | Specialize the row moment to a singleton output | 5.4.1.1.2 | 0 | astra-w22 | low | S |
+| 5.4.1.1.1.2.2 | preimageTail bounds the last exponent for k ≤ 15 | 5.4.1.1.1.2 | 5 | astra-w22 | low | S |
+| 5.4.1.1.2 | Bound bucket occupancy above 2048 | 5.4.1.1 | 5 | astra-w22 | low | S |
+| 5.4.1.1.2.1 | Specialize the row moment to a singleton output | 5.4.1.1.2 | 5 | astra-w22 | low | S |
 | 5.4.1.1.2.2 | Compute the occupancy threshold from the atom bound | 5.4.1.1.2 | 2 | astra-w22 | low | S |
 | 5.4.1.1.3 | clippedTail bounds the fluctuation of the clipped shared-row comparison | 5.4.1.1 | 5 | astra-w22 | low | S |
-| 5.4.1.1.3.1 | Off-diagonal mean is at most 63 fee / 64 | 5.4.1.1.3 | 3 | astra-w22 | low | S |
-| 5.4.1.1.3.1.1 | Use a two-coordinate swap for distinct inputs | 5.4.1.1.3.1 | 0 | astra-w22 | low | S |
+| 5.4.1.1.3.1 | Off-diagonal mean is at most 63 fee / 64 | 5.4.1.1.3 | 5 | astra-w22 | low | S |
+| 5.4.1.1.3.1.1 | pairPrice uses the two-coordinate estimate for distinct inputs | 5.4.1.1.3.1 | 5 | astra-w22 | low | S |
 | 5.4.1.1.3.1.2 | Diagonal term is zero by definition | 5.4.1.1.3.1 | 2 | astra-w22 | low | S |
-| 5.4.1.1.3.2 | Clip both bucket masses before diagonal subtraction | 5.4.1.1.3 | 3 | astra-w22 | low | S |
+| 5.4.1.1.3.2 | Clip both bucket masses before diagonal subtraction | 5.4.1.1.3 | 5 | astra-w22 | low | S |
 | 5.4.1.1.3.2.1 | Compute cap as 2048 × 2^20 × fee | 5.4.1.1.3.2 | 2 | astra-w22 | low | S |
-| 5.4.1.1.3.2.2 | Show clipping is inactive for light vectors on uncrowded rows | 5.4.1.1.3.2 | 0 | astra-w22 | low | S |
-| 5.4.1.1.3.3 | Bound the change after exposing one coordinate and sum the squares | 5.4.1.1.3 | 3 | astra-w22 | low | S |
-| 5.4.1.1.3.3.1 | Compare the two affected output buckets | 5.4.1.1.3.3 | 0 | astra-w22 | low | S |
-| 5.4.1.1.3.3.2 | Apply the prefix moment to the conditional differences | 5.4.1.1.3.3 | 0 | astra-w22 | low | S |
+| 5.4.1.1.3.2.2 | Show clipping is inactive for light vectors on uncrowded rows | 5.4.1.1.3.2 | 5 | astra-w22 | low | S |
+| 5.4.1.1.3.3 | Bound the change after exposing one coordinate and sum the squares | 5.4.1.1.3 | 5 | astra-w22 | low | S |
+| 5.4.1.1.3.3.1 | Compare the two affected output buckets | 5.4.1.1.3.3 | 5 | astra-w22 | low | S |
+| 5.4.1.1.3.3.2 | Apply the prefix moment to the conditional differences | 5.4.1.1.3.3 | 5 | astra-w22 | low | S |
+| 5.4.1.1.4 | Construct the actual Comparison for the selected array | 5.4.1.1 | 5 | astra-w22 | low | S |
+| 5.4.1.1.4.1 | Prove size for n at most twice the alphabet cardinal | 5.4.1.1.4 | 5 | astra-w22 | low | S |
+| 5.4.1.1.4.2 | Prove depth for both paths of length at most 15 | 5.4.1.1.4 | 5 | astra-w22 | low | S |
+| 5.4.1.1.4.3 | Prove Backward.flat for each projection and read | 5.4.1.1.4 | 5 | astra-w22 | low | S |
+| 5.4.1.1.4.4 | Prove Backward.apart for each earlier read | 5.4.1.1.4 | 5 | astra-w22 | low | S |
+| 5.4.1.1.4.5 | Give injective entry maps from both alphabets into the comparison row | 5.4.1.1.4 | 5 | astra-w22 | low | S |
+| 5.4.1.1.4.6 | Show flat for the final row over the remaining coordinates | 5.4.1.1.4 | 5 | astra-w22 | low | S |
+| 5.4.1.1.4.7 | Prove earlier by comparing two completions of the final projection | 5.4.1.1.4 | 5 | astra-w22 | low | S |
 | 5.4.1.2 | Compute 512 × 992 × 512 × 412 ≤ 2^37 and total catalog size ≤ 2^320 | 5.4.1 | 2 | astra-w22 | low | S |
 | 5.4.2 | allComparisons bounds each ordered first test off the catalog exception | 5.4 | 5 | astra-w22 | low | S |
-| 5.4.2.1 | Descend a repeated half or quarter to distinct earlier inputs | 5.4.2 | 3 | astra-w22 | low | S |
-| 5.4.2.1.1 | Specialize Width.prior and earliest to this owner | 5.4.2.1 | 0 | astra-w22 | low | S |
-| 5.4.2.2 | Quarter position zero costs at most one atom | 5.4.2 | 3 | astra-w22 | low | S |
-| 5.4.2.2.1 | Replace the two distinct entries and sum over the projected answer | 5.4.2.2 | 0 | astra-w22 | low | S |
-| 5.4.2.3 | Later steps use the comparison indexed by the two opposite labels | 5.4.2 | 3 | astra-w22 | low | S |
-| 5.4.2.3.1 | Fix both opposite labels before replacing the two entries | 5.4.2.3 | 0 | astra-w22 | low | S |
-| 5.4.2.3.2 | Apply pairSum in the fixed tuple and then freshness | 5.4.2.3 | 0 | astra-w22 | low | S |
+| 5.4.2.1 | Descend a repeated half or quarter to distinct earlier inputs | 5.4.2 | 5 | astra-w22 | low | S |
+| 5.4.2.1.1 | Specialize Width.prior and earliest to this owner | 5.4.2.1 | 5 | astra-w22 | low | S |
+| 5.4.2.2 | Quarter position zero costs at most one atom | 5.4.2 | 5 | astra-w22 | low | S |
+| 5.4.2.2.1 | Replace the two distinct entries and sum over the projected answer | 5.4.2.2 | 5 | astra-w22 | low | S |
+| 5.4.2.3 | Later steps use the comparison indexed by the two opposite labels | 5.4.2 | 5 | astra-w22 | low | S |
+| 5.4.2.3.1 | Fix both opposite labels before replacing the two entries | 5.4.2.3 | 5 | astra-w22 | low | S |
+| 5.4.2.3.2 | Apply pairSum in the fixed tuple and then freshness | 5.4.2.3 | 5 | astra-w22 | low | S |
 | 5.4.2.4 | Sum the ordered sector budgets to at most 119808 tests | 5.4.2 | 2 | astra-w22 | low | S |
 | 5.4.3 | Grid.countAt and countedPopulation lift the pointwise comparison | 5.4 | 5 | astra-w22 | med | S |
 | 5.4.3.1 | UpperWalk.recover and fromColumns reconstruct the pre-exchange menu | 5.4.3 | 5 | astra-w22 | low | S |
@@ -1628,33 +1712,46 @@ validation. The earlier C failure and E abort occurred near the local
 | 5.4.3.3.4.2 | atRankValue recovers all eight Fill outputs at the rank | 5.4.3.3.4 | 5 | astra-w22 | low | S |
 | 5.4.3.3.4.3 | MachineAddress.address decodes the eight little-endian words | 5.4.3.3.4 | 5 | astra-w22 | low | S |
 | 5.4.3.3.5 | Supply ReplayLive, LiveVisits and Examined without imposing equality off path | 5.4.3.3 | 0 | astra-w22 | med | M |
-| 5.4.3.3.6 | Prove GrantHide for both owner rows via message_eq | 5.4.3.3 | 0 | astra-w22 | med | M |
-| 5.5 | Inject marked places into the common real payments and service charges | 5 | 1 | astra-w22 | high | L |
+| 5.4.3.3.6 | grantTrace.hidden compares grantHide across two owners via memberHide | 5.4.3.3 | 5 | astra-w22 | low | S |
+| 5.5 | Inject marked places and bound service charges under the installed grid hypotheses | 5 | 5 | astra-w22 | med | S |
 | 5.5.1 | distinct gives an injection into Fin (2^40) × Fin 15 assuming RealFacts | 5.5 | 5 | astra-w22 | low | S |
-| 5.5.1.1 | trace identifies deleted reads before payment as external queries | 5.5.1 | 0 | astra-w22 | med | M |
-| 5.5.1.2 | gateCoverage turns every unreleased deleted query into a Q input | 5.5.1 | 0 | astra-w22 | med | M |
-| 5.5.1.3 | grantLocality excludes earlier release before this launch | 5.5.1 | 0 | astra-w22 | med | M |
-| 5.5.1.4 | clear excludes inputs before the chosen stop | 5.5.1 | 0 | astra-w22 | low | S |
-| 5.5.1.5 | init equates the witness and common real initial states | 5.5.1 | 0 | astra-w22 | low | S |
-| 5.5.1.6 | step transports equal states across undeleted reads | 5.5.1 | 0 | astra-w22 | med | M |
-| 5.5.1.7 | payment recovers the same place at the witness ordinal | 5.5.1 | 3 | astra-w22 | med | M |
-| 5.5.1.7.1 | Compare the two completions through skips and earlier failed visits | 5.5.1.7 | 0 | astra-w22 | med | M |
-| 5.5.1.7.2 | Preserve the first payment index even if success at that place differs | 5.5.1.7 | 0 | astra-w22 | med | M |
-| 5.5.1.7.3 | Derive the 15 bound only for the capped subrun | 5.5.1.7 | 0 | astra-w22 | med | M |
-| 5.5.1.7.4 | Bound call index by 2^40 from the horizon | 5.5.1.7 | 0 | astra-w22 | low | S |
-| 5.5.2 | Instantiate ServiceFacts at each chosen sign | 5.5 | 1 | astra-w22 | high | L |
-| 5.5.2.1 | init gives agreement at zero | 5.5.2 | 0 | astra-w22 | low | S |
-| 5.5.2.2 | localRecordRecovery decodes a deleted fresh input at the same place | 5.5.2 | 0 | astra-w22 | high | L |
-| 5.5.2.3 | writer transports an earlier sign using lastWriter | 5.5.2 | 0 | astra-w22 | high | L |
-| 5.5.2.4 | coupled transports fresh reads without input | 5.5.2 | 0 | astra-w22 | med | M |
-| 5.5.2.5 | other transports remaining instructions | 5.5.2 | 0 | astra-w22 | med | M |
-| 5.5.2.6 | apart excludes sign and star at one index | 5.5.2 | 0 | astra-w22 | low | S |
-| 5.5.2.7 | ordinal identifies call numbers from equal sign times | 5.5.2 | 0 | astra-w22 | med | M |
-| 5.5.2.8 | padding exhibits a paid window for each uninterrupted sign | 5.5.2 | 0 | astra-w22 | med | M |
-| 5.5.2.9 | middle yields mid and a unique decoder on the first divergent hit | 5.5.2 | 0 | astra-w22 | med | M |
+| 5.5.1.1 | trace identifies deleted reads before payment as external queries | 5.5.1 | 5 | astra-w22 | low | S |
+| 5.5.1.2 | gateCoverage uses the first unreleased deleted query to force a Q input | 5.5.1 | 5 | astra-w22 | low | S |
+| 5.5.1.2.1 | QuarterGate.first constructs Physical.FirstAsk when no earlier deletion occurred | 5.5.1.2 | 5 | astra-w22 | low | S |
+| 5.5.1.3 | grantLocality excludes earlier release before this launch | 5.5.1 | 5 | astra-w22 | low | S |
+| 5.5.1.4 | clear excludes inputs before the chosen stop | 5.5.1 | 5 | astra-w22 | low | S |
+| 5.5.1.5 | init equates the witness and common real initial states | 5.5.1 | 5 | astra-w22 | low | S |
+| 5.5.1.6 | step transports equal states across undeleted reads | 5.5.1 | 5 | astra-w22 | low | S |
+| 5.5.1.7 | publicLaunch.payment recovers the same place at the witness ordinal | 5.5.1 | 5 | astra-w22 | low | S |
+| 5.5.1.7.1 | Compare the two completions through skips and earlier failed visits | 5.5.1.7 | 5 | astra-w22 | low | S |
+| 5.5.1.7.2 | Preserve the first payment index even if success at that place differs | 5.5.1.7 | 5 | astra-w22 | low | S |
+| 5.5.1.7.3 | Derive the 15 bound only for the capped subrun | 5.5.1.7 | 5 | astra-w22 | low | S |
+| 5.5.1.7.4 | signRoom bounds call index by the residual issue budget of 2^40 | 5.5.1.7 | 5 | astra-w22 | low | S |
+| 5.5.2 | paidInputs and ServiceInputs.service instantiate ServiceFacts at each chosen sign | 5.5 | 5 | astra-w22 | low | S |
+| 5.5.2.1 | init gives agreement at zero | 5.5.2 | 5 | astra-w22 | low | S |
+| 5.5.2.2 | localRecordRecovery decodes a deleted fresh input at the same place | 5.5.2 | 5 | astra-w22 | low | S |
+| 5.5.2.2.1 | ServiceInputs.clear excludes before via oldEvent and the no-generation guard | 5.5.2.2 | 5 | astra-w22 | low | S |
+| 5.5.2.2.2 | ServiceInputs.classify gives a middle hit or the after test via observe | 5.5.2.2 | 5 | astra-w22 | low | S |
+| 5.5.2.2.3 | Compare before and after with the observation on the erased snapshot | 5.5.2.2 | 5 | astra-w22 | low | S |
+| 5.5.2.3 | writer transports an earlier sign using lastWriter | 5.5.2 | 5 | astra-w22 | low | S |
+| 5.5.2.3.1 | PriorData.room places stop before the horizon | 5.5.2.3 | 5 | astra-w22 | low | S |
+| 5.5.2.3.2 | PriorData.first provides a later or equal first payment | 5.5.2.3 | 5 | astra-w22 | low | S |
+| 5.5.2.3.3 | PriorData.kept transfers earlier retained places | 5.5.2.3 | 5 | astra-w22 | low | S |
+| 5.5.2.3.4 | priorActive combines reachedSign, transferred prefix and agreement | 5.5.2.3 | 5 | astra-w22 | low | S |
+| 5.5.2.3.5 | Apply PriorData.write at the active earlier sign | 5.5.2.3 | 5 | astra-w22 | low | S |
+| 5.5.2.4 | coupled transports fresh reads without input | 5.5.2 | 5 | astra-w22 | low | S |
+| 5.5.2.4.1 | Obtain Coupled from OnDraw for this usable trial | 5.5.2.4 | 5 | astra-w22 | low | S |
+| 5.5.2.4.2 | trialFresh uses the coupling at a fresh query | 5.5.2.4 | 5 | astra-w22 | low | S |
+| 5.5.2.5 | other transports remaining instructions | 5.5.2 | 5 | astra-w22 | low | S |
+| 5.5.2.6 | apart excludes sign and star at one index | 5.5.2 | 5 | astra-w22 | low | S |
+| 5.5.2.7 | ordinal identifies call numbers from equal sign times | 5.5.2 | 5 | astra-w22 | low | S |
+| 5.5.2.7.1 | reachedNumber transports the real ordinal to the trial time | 5.5.2.7 | 5 | astra-w22 | low | S |
+| 5.5.2.7.2 | Compare two places reaching the same sign time | 5.5.2.7 | 5 | astra-w22 | low | S |
+| 5.5.2.8 | padding exhibits a paid window for each uninterrupted sign | 5.5.2 | 5 | astra-w22 | low | S |
+| 5.5.2.9 | middle yields mid and a unique decoder on the first divergent hit | 5.5.2 | 5 | astra-w22 | low | S |
 | 5.5.3 | NonceSlots charges middle hits or disjoint padded sign intervals | 5.5 | 5 | astra-w22 | low | S |
 | 5.5.3.1 | Check 15 ≤ 26 for weakening the capped payment allowance | 5.5.3 | 2 | astra-w22 | low | S |
-| 5.5.3.2 | Transport the sign windows to the physical 3115008 padding charge | 5.5.3 | 0 | astra-w22 | med | M |
+| 5.5.3.2 | Transport the sign windows to the physical 3115008 padding charge | 5.5.3 | 5 | astra-w22 | low | S |
 | 5.6 | Select the prior signing record before revealing the secret | 5 | 1 | astra-w22 | high | L |
 | 5.6.1 | returnPrior produces the selector from ReturnAgreement and domain coverage | 5.6 | 5 | astra-w22 | low | S |
 | 5.6.1.1 | Prove inside for trialSites a Q | 5.6.1 | 0 | astra-w22 | low | S |
@@ -1667,12 +1764,15 @@ validation. The earlier C failure and E abort occurred near the local
 | 5.6.1.4.4 | transfersOfShots transports the earlier success to contradict the block | 5.6.1.4 | 5 | astra-w22 | low | S |
 | 5.6.1.4.5 | Instantiate ShotTransfer for both compatible histories using 5.7.1 | 5.6.1.4 | 0 | astra-w22 | high | L |
 | 5.6.1.4.6 | Instantiate HeadAgreement for both receipts using 5.7.4 | 5.6.1.4 | 0 | astra-w22 | high | L |
-| 5.6.2 | Supply Source.Fits for actual retained trials | 5.6 | 1 | astra-w22 | med | L |
-| 5.6.2.1 | Attach the common menu and identify the raw table | 5.6.2 | 0 | astra-w22 | med | M |
-| 5.6.2.2 | Match the installed seeds to the source | 5.6.2 | 0 | astra-w22 | med | M |
-| 5.6.2.3 | Match the returned top and roots | 5.6.2 | 0 | astra-w22 | med | M |
-| 5.6.2.4 | Check salt and message coordinates | 5.6.2 | 0 | astra-w22 | med | M |
-| 5.6.2.5 | Discharge gate Keeps for the relevant sites | 5.6.2 | 0 | astra-w22 | med | M |
+| 5.6.2 | Source.fitted supplies Fits for actual retained trials under runMatch | 5.6 | 5 | astra-w22 | low | S |
+| 5.6.2.1 | runMatch attaches the common menu and identifies active | 5.6.2 | 5 | astra-w22 | low | S |
+| 5.6.2.2 | Match installed seeds to the source via the attached row | 5.6.2 | 5 | astra-w22 | low | S |
+| 5.6.2.3 | activeTop identifies the successful root pair | 5.6.2 | 5 | astra-w22 | low | S |
+| 5.6.2.4 | saltMem and msgMem cover salt and message coordinates | 5.6.2 | 5 | astra-w22 | low | S |
+| 5.6.2.5 | drawKeeps supplies Keeps for D | 5.6.2 | 5 | astra-w22 | low | S |
+| 5.6.2.6 | installedCoeff supplies CoeffAt on the physical raw table | 5.6.2 | 5 | astra-w22 | low | S |
+| 5.6.2.7 | Identify point with point2752 | 5.6.2 | 5 | astra-w22 | low | S |
+| 5.6.2.8 | Transport SaltAt along equality of the signing salt function | 5.6.2 | 5 | astra-w22 | low | S |
 | 5.6.3 | Pack the issued key at a retained head | 5.6 | 5 | astra-w22 | med | S |
 | 5.6.3.1 | paidPack uses the terminal head | 5.6.3 | 5 | astra-w22 | low | S |
 | 5.6.3.2 | bankPack uses from_result | 5.6.3 | 5 | astra-w22 | low | S |
@@ -1685,10 +1785,29 @@ validation. The earlier C failure and E abort occurred near the local
 | 5.7.1.2 | Transport successful owner replay across secrets via 2.4 and 5.7.2 | 5.7.1 | 0 | astra-w22 | high | L |
 | 5.7.1.3 | Compare carry values in two runs before invoking owner replay | 5.7.1 | 0 | astra-w22 | med | M |
 | 5.7.1.4 | Transport the winning shot back to the other actual payment | 5.7.1 | 0 | astra-w22 | med | M |
+| 5.7.1.5 | Specialize ShotTransfer to two retained outputs at the same message | 5.7.1 | 1 | astra-w22 | med | M |
+| 5.7.1.5.1 | receiptOf gives l.At for the source trial at its issuedKey | 5.7.1.5 | 5 | astra-w22 | low | S |
+| 5.7.1.5.2 | makeShot produces the source FirstTrial at the accepted digest and place | 5.7.1.5 | 5 | astra-w22 | low | S |
+| 5.7.1.5.3 | makeShot produces the target FirstTrial at the source digest and place | 5.7.1.5 | 5 | astra-w22 | low | S |
+| 5.7.1.5.4 | Produce a target Reading and Shot for each source Reading with Shot | 5.7.1.5 | 0 | astra-w22 | high | L |
 | 5.7.2 | Establish the upper gate across distinct secret keys | 5.7 | 1 | astra-w22 | high | L |
 | 5.7.2.1 | Compare raw coefficients from both compatible sources | 5.7.2 | 0 | astra-w22 | med | M |
 | 5.7.2.2 | Compare prescribed chain packets for two different keys | 5.7.2 | 0 | astra-w22 | high | L |
-| 5.7.2.3 | Prove equality of Builder source words at all leaves and nine positions | 5.7.2 | 0 | astra-w22 | high | L |
+| 5.7.2.3 | Compare Builder source words across keys at a common layer and tree | 5.7.2 | 1 | astra-w22 | high | L |
+| 5.7.2.3.1 | Prove equal tree register for the matched pair of builder calls | 5.7.2.3 | 0 | astra-w22 | med | M |
+| 5.7.2.3.2 | Extract both Leaf.Built witnesses from Builder.cut at that tree | 5.7.2.3 | 0 | astra-w22 | med | M |
+| 5.7.2.3.3 | Compute the common group f/12, in-group index f%12 and offset 8k | 5.7.2.3 | 2 | astra-w22 | low | S |
+| 5.7.2.3.4 | Compare both group cuts and identify their respective seed words | 5.7.2.3 | 0 | astra-w22 | med | M |
+| 5.7.2.3.5 | Lift single-leaf equality through two Batch traces with different hashes and seeds | 5.7.2.3 | 1 | astra-w22 | high | L |
+| 5.7.2.3.5.1 | Split both traces at the same next leaf using Batch.split and size | 5.7.2.3.5 | 0 | astra-w22 | med | M |
+| 5.7.2.3.5.2 | Use each Batch.frame independently to preserve the current triple | 5.7.2.3.5 | 0 | astra-w22 | med | M |
+| 5.7.2.3.5.3 | Recur at the next common index for later triples | 5.7.2.3.5 | 0 | astra-w22 | med | M |
+| 5.7.2.3.5.4 | Prove cross-key ResultLeaf equality for the current triple | 5.7.2.3.5 | 1 | astra-w22 | high | L |
+| 5.7.2.3.5.4.1 | Relate the initial polynomial words by shared coefficients despite distinct seeds | 5.7.2.3.5.4 | 0 | astra-w22 | high | L |
+| 5.7.2.3.5.4.2 | Compare leaf, offset and index at chain entry | 5.7.2.3.5.4 | 0 | astra-w22 | med | M |
+| 5.7.2.3.5.4.3 | Transport CAgree across both Via traces using only matched prescribed packets | 5.7.2.3.5.4 | 0 | astra-w22 | high | L |
+| 5.7.2.3.5.4.4 | Read the equal endpoint via source_off and the two output dispatches | 5.7.2.3.5.4 | 0 | astra-w22 | med | M |
+| 5.7.2.3.6 | Transport both stored triples back to the logical source address | 5.7.2.3 | 0 | astra-w22 | low | S |
 | 5.7.2.4 | Compare both cuts and reconstructed upper reads | 5.7.2 | 0 | astra-w22 | med | M |
 | 5.7.2.5 | Show agreement for two distinct digest inputs where the callback needs it | 5.7.2 | 0 | astra-w22 | high | L |
 | 5.7.3 | Transport offer tag 4 replies across the cut | 5.7 | 1 | astra-w22 | med | M |
@@ -1701,6 +1820,9 @@ validation. The earlier C failure and E abort occurred near the local
 | 5.7.4 | Prove byte equality for a common ticket in two trials | 5.7 | 1 | astra-w22 | high | L |
 | 5.7.4.1 | Receipt.At.shared identifies salt, word, roots, accepted digest, place, profile and across | 5.7.4 | 5 | astra-w22 | low | S |
 | 5.7.4.2 | Receipt.Shared.sameBytes reduces equality to Fields and readout | 5.7.4 | 5 | astra-w22 | low | S |
+| 5.7.4.2.1 | Identify the left payload as some z from its receipt | 5.7.4.2 | 5 | astra-w22 | low | S |
+| 5.7.4.2.2 | Identify the right payload as some y from its receipt | 5.7.4.2 | 5 | astra-w22 | low | S |
+| 5.7.4.2.3 | Receipt.Shared.reads combines both sets of recorded fields | 5.7.4.2 | 5 | astra-w22 | low | S |
 | 5.7.4.3 | Compare saved slots in the two heaps | 5.7.4 | 0 | astra-w22 | high | L |
 | 5.7.4.4 | Compare left outputs | 5.7.4 | 0 | astra-w22 | med | M |
 | 5.7.4.5 | Compare right outputs | 5.7.4 | 0 | astra-w22 | med | M |
@@ -1729,10 +1851,13 @@ validation. The earlier C failure and E abort occurred near the local
 | 5.8.3 | Connect retained issues to valid release history | 5.8 | 1 | astra-w22 | high | L |
 | 5.8.3.1 | CreationTable.joined and selected link retained columns and cuts | 5.8.3 | 5 | astra-w22 | low | S |
 | 5.8.3.2 | Front.selectedOfRecords obtains the chosen records | 5.8.3 | 5 | astra-w22 | low | S |
-| 5.8.3.3 | Supply historyCore with valid chronological issue rows | 5.8.3 | 0 | astra-w22 | med | M |
-| 5.8.3.4 | Prove later for the first observed release | 5.8.3 | 0 | astra-w22 | med | M |
+| 5.8.3.3 | ReaderReleaseTrace.valid preserves validity of historyCore | 5.8.3 | 5 | astra-w22 | low | S |
+| 5.8.3.4 | ReaderReleaseTrace.later gives growth under one history update | 5.8.3 | 5 | astra-w22 | low | S |
 | 5.8.3.5 | Bind signed to the actual paid ticket and returned bytes | 5.8.3 | 0 | astra-w22 | high | L |
-| 5.8.3.6 | Supply seen from the verifier trace | 5.8.3 | 0 | astra-w22 | med | M |
+| 5.8.3.5.1 | ReaderReleaseTrace.signed extracts the issue and its chosen salt | 5.8.3.5 | 5 | astra-w22 | low | S |
+| 5.8.3.5.2 | Identify chosen with the actual retained choice at the issue | 5.8.3.5 | 0 | astra-w22 | high | L |
+| 5.8.3.5.3 | Compare two outputs at a shared salt and message using physical operand equality | 5.8.3.5 | 0 | astra-w22 | high | L |
+| 5.8.3.6 | ReaderReleaseTrace.seen gives an observed or signed frame given read and present | 5.8.3 | 5 | astra-w22 | low | S |
 | 5.8.3.7 | Show an identical issued frame contradicts freshness of the winning output | 5.8.3 | 0 | astra-w22 | high | L |
 | 5.8.4 | Descend backwards from the top output to an unsigned core or a charged event | 5.8 | 4 | astra-w22 | med | M |
 | 5.8.4.1 | Rule out a free unmarked top output absent the corresponding hit | 5.8.4 | 0 | astra-w22 | med | M |
@@ -1746,13 +1871,27 @@ validation. The earlier C failure and E abort occurred near the local
 | 5.8.5.1 | ReaderReleaseRows.PacketRows.steps yields the descent steps from rows | 5.8.5 | 5 | astra-w22 | low | S |
 | 5.8.5.2 | Instantiate P, xsA and yA from the heard core | 5.8.5 | 0 | astra-w22 | med | M |
 | 5.8.5.3 | Prove all packet-row premises off I, L and η | 5.8.5 | 0 | astra-w22 | high | L |
+| 5.8.5.3.1 | Define A, B and Id from the issued and passing operands | 5.8.5.3 | 0 | astra-w22 | med | M |
+| 5.8.5.3.2 | Prove lastB by identifying B 45 with 13 plus the terminal cut | 5.8.5.3 | 0 | astra-w22 | med | M |
+| 5.8.5.3.3 | Prove start at both row-zero sites and degree zero | 5.8.5.3 | 0 | astra-w22 | med | M |
+| 5.8.5.3.4 | Supply unary for the sibling below cutDeg | 5.8.5.3 | 0 | astra-w22 | high | L |
+| 5.8.5.3.5 | Supply unary for the active site below B j | 5.8.5.3 | 0 | astra-w22 | high | L |
+| 5.8.5.3.6 | Supply pair for j below 45 and both successor bits | 5.8.5.3 | 0 | astra-w22 | high | L |
+| 5.8.5.3.7 | Prove actual by realizing each needed read in the winning trace | 5.8.5.3 | 0 | astra-w22 | med | M |
 | 5.8.6 | Establish signal from the scan event even on residual trials | 5.8 | 1 | astra-w22 | high | L |
 | 5.8.6.1 | Identify an unsigned heard matching frame with the η observation | 5.8.6 | 0 | astra-w22 | med | M |
-| 5.8.6.2 | Choose scan arguments or prove signal separately when I or L holds | 5.8.6 | 0 | astra-w22 | high | L |
+| 5.8.6.1.1 | ReaderReleaseTrace.signal reduces the assertion to read, present, covered and noIssue | 5.8.6.1 | 5 | astra-w22 | low | S |
+| 5.8.6.1.2 | Prove read for the actual framed message query in es | 5.8.6.1 | 0 | astra-w22 | med | M |
+| 5.8.6.1.3 | Prove present for the same salt and message in T | 5.8.6.1 | 0 | astra-w22 | med | M |
+| 5.8.6.1.4 | Derive covered from the gathered event on the actual branch | 5.8.6.1 | 0 | astra-w22 | high | L |
+| 5.8.6.1.5 | Derive noIssue from 5.8.3.7 for every prior issue | 5.8.6.1 | 0 | astra-w22 | high | L |
+| 5.8.6.2 | On I or L choose xsA empty, making the event premise impossible | 5.8.6 | 3 | astra-w22 | low | S |
+| 5.8.6.2.1 | Uniform2752PlayerPathKeepG.event_nil excludes the scan event for any point and answer | 5.8.6.2 | 6 | astra-w22 | low | S |
+| 5.8.6.2.2 | Unfold StepsOff to use the actual list only off I and L | 5.8.6.2 | 0 | astra-w22 | low | S |
 | 5.9 | Supply hL_pop on the pre-exchange tape population | 5 | 1 | astra-w22 | med | L |
 | 5.9.1 | hL_pop_of_preExchange combines hcov, hnt and hpair | 5.9 | 6 | astra-w22 | low | S |
 | 5.9.1.1 | Build equiv from E₀ × Tp N to Ω₀ and redo exchange for each suffix | 5.9.1 | 0 | astra-w22 | med | M |
-| 5.9.1.2 | Compute hN from N ≤ 2^40 ≤ 2^127 | 5.9.1 | 2 | astra-w22 | low | S |
+| 5.9.1.2 | Check hN by comparing the physical horizon with 2^127 | 5.9.1 | 2 | astra-w22 | low | S |
 | 5.9.1.3 | Show hUs projects to UsE | 5.9.1 | 0 | astra-w22 | med | M |
 | 5.9.1.4 | Define L false off Us for hL_off | 5.9.1 | 0 | astra-w22 | low | S |
 | 5.9.2 | hcov covers the nonterminal match or a time inversion | 5.9 | 3 | astra-w22 | med | M |
@@ -2481,13 +2620,42 @@ validation. The earlier C failure and E abort occurred near the local
 |---|---|---|---:|---|---|---|
 | 9 | Justify the coupled upper service and its comparisons across trials | 1.1 | 1 | astra-w23 | high | L |
 | 9.1 | Cross-secret upper gate at fixed usable exterior | 9 | 1 | astra-w23 | high | M |
-| 9.1.1 | Name the data that remain fixed when the secret changes | 9.1 | 0 | astra-w23 | high | M |
-| 9.1.2 | Separate Gen exceptions for each secret | 9.1 | 0 | astra-w23 | high | M |
-| 9.1.3 | Prove only the needed upper answers agree off these exceptions | 9.1 | 0 | astra-w23 | high | M |
+| 9.1.1 | Fix one usable exterior ω and a single Deep record Δω ω before choosing either key half | 9.1 | 1 | astra-w23 | high | M |
+| 9.1.1.1 | Fix the exterior data determining the common rule without projecting a key | 9.1.1 | 0 | astra-w23 | high | M |
+| 9.1.1.2 | Show the usable subtype supplies all exterior side conditions simultaneously | 9.1.1 | 0 | astra-w23 | high | M |
+| 9.1.2 | Separate the key-dependent sk, T, T₀ and Inst from the common Deep record | 9.1 | 1 | astra-w23 | high | M |
+| 9.1.2.1 | Supply hk by setting sk to key a s on the left | 9.1.2 | 0 | astra-w23 | med | M |
+| 9.1.2.2 | Supply hk independently at the right pair | 9.1.2 | 0 | astra-w23 | med | M |
+| 9.1.2.3 | Allow hI to use Gen for the corresponding sk only | 9.1.2 | 0 | astra-w23 | med | M |
+| 9.1.2.4 | Check hT outside Inst separately for each table | 9.1.2 | 0 | astra-w23 | med | M |
+| 9.1.3 | Prove hΔ by record equality on all arguments, including histories on Gen events | 9.1 | 1 | astra-w23 | high | M |
+| 9.1.3.1 | Identify Deep.siteOK with the exterior field for every row and site | 9.1.3 | 0 | astra-w23 | med | M |
+| 9.1.3.2 | Identify Deep.avail with the exterior field for every history and location | 9.1.3 | 0 | astra-w23 | med | M |
+| 9.1.3.3 | Identify Deep.U with the exterior field for every location | 9.1.3 | 0 | astra-w23 | med | M |
+| 9.1.3.4 | Identify Deep.D with the exterior field for every location and label | 9.1.3 | 0 | astra-w23 | med | M |
+| 9.1.3.5 | Identify Deep.bg with the exterior field for every query | 9.1.3 | 0 | astra-w23 | med | M |
+| 9.1.3.6 | Identify Deep.other with the exterior field for every history, query and view via 9.2.2 | 9.1.3 | 0 | astra-w23 | high | M |
+| 9.1.3.7 | Identify Deep.grant with the exterior field for every history, message and coordinate | 9.1.3 | 0 | astra-w23 | high | M |
+| 9.1.3.8 | Identify Deep.sign with the exterior field for every history, message and view | 9.1.3 | 0 | astra-w23 | high | M |
 | 9.2 | Cross-key comparison at the same public observation | 9 | 1 | astra-w23 | high | M |
 | 9.2.1 | Compare the two Builder outputs on the required projection | 9.2 | 0 | astra-w22 | high | M |
-| 9.2.2 | Transport gateOther on queried cells only | 9.2 | 0 | astra-w23 | high | M |
-| 9.2.3 | Compare the retained upper labels on matching histories | 9.2 | 0 | astra-w23 | high | M |
+| 9.2.2 | Identify gateOther extensionally at every history, query and view, even off the execution path | 9.2 | 1 | astra-w23 | high | M |
+| 9.2.2.1 | Compare the default answer some (bg q) at gateAt = none | 9.2.2 | 0 | astra-w23 | high | M |
+| 9.2.2.2 | Compare both ring family answers at one query across the grid | 9.2.2 | 0 | astra-w23 | high | M |
+| 9.2.2.3 | Compare both middle family answers at one query across the grid | 9.2.2 | 0 | astra-w23 | high | M |
+| 9.2.2.4 | Compare both recurrence family answers at one query across the grid | 9.2.2 | 0 | astra-w23 | high | M |
+| 9.2.2.5 | Compare both upper answers at one query across the grid | 9.2.2 | 1 | astra-w23 | high | M |
+| 9.2.2.5.1 | On a chain with uavail false the answer is none by direct reduction of UData.ans in both records under the stated tests | 9.2.2.5 | 2 | astra-w23 | low | S |
+| 9.2.2.5.2 | On an available nonphysical chain the answer is none by direct reduction of UData.ans in both records under the stated tests | 9.2.2.5 | 2 | astra-w23 | low | S |
+| 9.2.2.5.3 | On an available physical chain compare some (W q) | 9.2.2.5 | 0 | astra-w23 | high | M |
+| 9.2.2.5.4 | On a nonchain with fixedP false the answer is none by direct reduction of UData.ans in both records under the stated tests | 9.2.2.5 | 2 | astra-w23 | low | S |
+| 9.2.2.5.5 | On a nonchain with fixedP true compare some (W q) | 9.2.2.5 | 0 | astra-w23 | high | M |
+| 9.2.2.5.6 | Check the chain, availability and prescription tests agree or give the same result | 9.2.2.5 | 0 | astra-w23 | high | M |
+| 9.2.2.6 | Check the dispatch agrees or prove equal answers directly if branches differ | 9.2.2 | 0 | astra-w23 | high | M |
+| 9.2.3 | Compare the prescribed upper words at the same query across the two installed tables | 9.2 | 1 | astra-w23 | high | M |
+| 9.2.3.1 | Establish hU on the left at cell membership and Presc | 9.2.3 | 0 | astra-w23 | high | M |
+| 9.2.3.2 | Establish hU on the right at cell membership and Presc | 9.2.3 | 0 | astra-w23 | high | M |
+| 9.2.3.3 | Relate installed replies to a common exterior word on these cells only | 9.2.3 | 0 | astra-w23 | high | M |
 | 9.3 | Cross-message comparison | 9 | 1 | astra-w23 | high | M |
 | 9.3.1 | Identify the common prefix before the changed message is read | 9.3 | 0 | astra-w23 | high | M |
 | 9.3.2 | Check that the upper exposure used by the payment survives the change | 9.3 | 0 | astra-w23 | high | M |
@@ -2514,7 +2682,9 @@ validation. The earlier C failure and E abort occurred near the local
 | 9.7.1 | Verify PhysLive on physical chains | 9.7 | 0 | astra-w23 | med | M |
 | 9.7.2 | Prove UpShape for every upper query | 9.7 | 0 | astra-w23 | med | M |
 | 9.7.3 | Identify prescribed upper words with T₀ | 9.7 | 0 | astra-w23 | med | M |
-| 9.7.4 | Use hΔ at fixed exterior and hk at each key pair | 9.7 | 0 | astra-w23 | med | M |
+| 9.7.4 | Instantiate coupled_grid with the common Δ and the actual sk for each usable grid pair | 9.7 | 1 | astra-w23 | med | M |
+| 9.7.4.1 | Use hΔ at the exact usable subtype in the population theorem | 9.7.4 | 0 | astra-w23 | med | M |
+| 9.7.4.2 | Use hk at that same pair without a Gen side condition | 9.7.4 | 0 | astra-w23 | med | M |
 
 ## 10. Source size
 
