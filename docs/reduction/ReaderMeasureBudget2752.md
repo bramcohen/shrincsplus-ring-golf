@@ -212,3 +212,59 @@ one copy of the shared prefix per surviving group. The time model
 attributes half of 694.29/21 s to startup, zero if all the cost
 is elaboration. Neither the source projection nor timings are
 validated until queue checks on a selected closure.
+
+## Pass the reached write directly
+
+Trade flag W against the G3.2 inventory, spend 0 μG, save
+20057 B and 165.31 scenario seconds before G. Medium proof risk
+given the shared issue_advance of NoncePanelPrior2752 at 567c91994.
+Names between ReaderInstalled and 2752.lean at ab47d9504 are
+Active, Evidence, Prior, Lookup, LookupGrid and Recover. Their
+sizes 3331, 4346, 5210, 2976, 5397 and 2893 sum to 24153 B.
+This set is disjoint from the fourteen receipt and order files.
+Keep Output, RunGrid, CatalogGrid and the full catalog comparisons.
+Reserve 4096 B in one file to move routeRows unchanged and adapt
+the write argument. This includes no credit for shortening the
+surviving files. If charged separately debit implementation of
+the shared issue_advance on its own side.
+
+In the namespace and variables of ReaderInstalledRunGrid take
+the following argument to runGrid in place of PriorEvidence.
+
+```lean
+(write : ∀ (z : carrier rows Q sites × Half × Half)
+    (_ : (installedDraw rows Q sites back).usable z.1),
+  let w := runTrial rows Q sites back inside z
+  ∀ t < w.N, w.Agree t → w.Active t →
+    IsSign w.p w.tree w.x t → w.Agree (t+1))
+```
+
+In assembleGrid pass write directly where advance was applied.
+This is exactly the old conclusion of advance, including the
+usable guard. To construct write for the installed application,
+introduce z,u,t,lt,ag,act,sign. Set ω to ⟨z.1,u⟩ and specialize
+runMatch at the final routed rows and ω, with the scan proof
+for z.2.1,z.2.2, bank inclusion for the salt wire and the given
+message inclusion as in advance. Apply issue_advance at this
+Match, selector none, ag, act and sign. For the remaining supply
+introduce m,k,es,rel,node and the successful output, evaluation
+and kept proof. The opening equation comes from the accepted
+mask at this winner. At the same output use the OnIssued
+projection, routing, and Matches.project for the pack equation.
+The two depend on this one issued key. These are exactly the
+physical premises of NoncePanelPrior, with no preceding universal
+offer projection or separate choice of head. This is conditional
+on constructing that supply, including the failure exclusions,
+and keeping the accepted and active tests distinct. No general
+theorem producing PriorEvidence follows.
+
+For the combination with G remove these six files before sharing.
+Four affected groups lose 2 × 2097, 1443, 2 × 1519 and 971 B of
+gross repeated scope respectively. Keep the old common prefix
+for each remaining group. Removing six boundaries refunds 192 B
+of reserve. Thus G drops by 9454 B to 33458 B and avoids 71
+starts. W plus adjusted G saves 53515 B and about 1339 s.
+The reader inventory after these and the 80722 B receipt saving
+is 367811 B. This is outside the S gap unless the same files
+are evidenced there. The old shadow SignLog route in F is
+separate.
