@@ -220,3 +220,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.194 | Fitted focused receipt b3eb2ffad pending queue excluding shared w17 integration | 2 | astra-w21 | medium | b1f59e029 ReaderOwnerFocused2752.md | 0 | +2345 | 0 |
 | W21.195 | One active observation dba20d96f pending queue | 2 | astra-w21 | medium | 7cfb880a9 ReaderOwnerActive2752.md | 0 | +2873 | 0 |
 | W21.196 | Ordered issued receipt 34a4b7d86 pending queue | 2 | astra-w21 | medium | ea4039063 ReaderOwnerOrdered2752.md | 0 | +3410 | 0 |
+| W21.197 | Marked ordered catalog d2520b84a pending queue | 2 | astra-w21 | medium | 179517b90 ReaderOwnerMarked2752.md | 0 | +5398 | 0 |
