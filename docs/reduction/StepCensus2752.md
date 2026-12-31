@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 445 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 448 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5810,3 +5810,6 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.72 | External signer aliases beyond 10.10.25 · remeasure after packing · minifier overlap | neutral | 0 | −30000 | 0 | high | proposed | W21 · ReaderBundleAlias2752 4221c2007 |
 | W19.42 | Two-field unmarked setup with W19.38–39 or W21.51 | neutral | 0 | 4500 | 0 | med | proposed | W19 · ReaderEvalPair2752 85d89c344 |
 | W19.43 | Compact FastRows count grid shared across marked and unmarked · count once | neutral | 0 | 13500 | 0 | high | proposed | W19 · ReaderEvalGrid2752 e10d6dd4a |
+| W19.44 | Signed scan for unmarked queries instead of W19.38–40 | neutral | 0 | 7500 | 0 | med | proposed | W19 · ReaderEvalSigned2752 d5297ee52 |
+| W19.45 | Four face sums replace W19.36 grid check · separate from W19.43 | neutral | 0 | 11500 | 0 | high | proposed | W19 · ReaderMarkFaces2752 6ea85fad6 |
+| W19.46 | Compact signed bins instead of W19.44 · total cost | neutral | 0 | 18000 | 0 | high | proposed | W19 · ReaderEvalScatter2752 0a13c596e |

@@ -1,0 +1,39 @@
+# Comparing fresh launches with frozen prices
+
+Use scripts/ProbeScores2752.py with mode `forty` or `pilot`, followed
+by a tab-separated measurement file and optionally a second file for
+the paired rerun. Take each file from one thread setting. Use these
+seven columns in order.
+
+    module  source  wall  user  system  peak  status
+
+For [the forty](Untimed2752.md) give the full Git blob ID verified
+against the source at 7804c3cce7. The script checks the ten-character
+prefix in the frozen table. For [the pilot](MeasurementProtocol2752.md)
+give the SHA-256 of each wrapped file as in WholePilotReport2752 at
+7d5042a9a. Use seconds for the three times and bytes for peak RSS.
+Only mark a row `fresh-pass` after checking the source, successful
+fresh compile, output artifact and axiom report. The script checks
+the supplied fields, not the underlying logs. Record failures and
+cached jobs separately. Incomplete batches have no aggregate score.
+
+The fitted prices printed to milliseconds sum to 470.862 s. The
+flat alternative gives 23.20 s. The pilot body prices sum to 74.82
+and 248.12 s. Compare these to the sum of the individual clipped
+bodies. In each row remove up to 3 user seconds and up to 6.4 system
+seconds independently. Never shift unused credit between components
+or rows. For example 2 user seconds and 8 system seconds give 1.6
+body seconds. For the pilot use the absolute error of the total
+as specified in §11.8. For individual modules also report the mean
+absolute error and root mean square error. The signed error is
+prediction minus observation. The paired deltas are rerun minus
+baseline, with the same source in each pair.
+
+If the forty observed bodies total B, replacing just their printed
+prices in the initial projection gives approximately
+17,643.54 − 470.862 + B. Rounding the forty inputs to milliseconds
+can move their sum by at most 0.020 s, in addition to the rounding
+of the initial total. The other 8,188 prices stay fixed. This is
+a sensitivity calculation without extrapolating the selected sample.
+The sum of process walls does not give elapsed verifier time, and
+a process peak cannot certify the group memory cap.
