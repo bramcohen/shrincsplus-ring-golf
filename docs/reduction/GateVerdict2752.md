@@ -1,7 +1,7 @@
 # Joint gate verdict at 2752
 
 **The paper plan does not fit.** The optimistic source targets
-now clear 32 MiB for the two roots alone by 1526893 B.
+now clear 32 MiB for the two roots alone by 1566893 B.
 All missing suppliers must fit in that space or displace other code. Even the optimistic coverage scenario with legacy Load removed and
 Product redesigned exceeds ten hours. The historical partial workload exceeds ten hours before enforcing any memory
 scheduling. No whole-verifier memory measurement exists. These are
@@ -10,7 +10,7 @@ by this table.
 
 | Gate | Best compatible scenario priced here | Gap to limit | Structural alternative and security price |
 |---|---|---|---|
-| Source ≤ 33554432 B | 32027539 B after S11 and the replacements below | **1526893 B spare** before additional suppliers, forced splits and packaging | All cuts in this subtotal spend 0 μG. Start with the legacy Load cut and shared Alias29Check proofs, the two End rewrites and shared image literals. |
+| Source ≤ 33554432 B | 31987539 B after S11 and the replacements below | **1566893 B spare** before additional suppliers, forced splits and packaging | All cuts in this subtotal spend 0 μG. Start with the legacy Load cut and shared Alias29Check proofs, the two End rewrites and shared image literals. |
 | Clean build, export and replay ≤ 36000 wall s on two CPUs | 113399.03 worker s, ideal 56699.51 wall s, partial workload only | **20699.51 s over** even with perfect overlap. With the six exclusive jobs below, approximately **24271.83 s over** in that scheduling model | Heavy total ≤ 713.49 μG and low changes within the direct balance below. New Product checks target 46574.514 CPU s less at 0 extra μG. |
 | Group ≤ 24 GiB without swap | Six exclusive Product jobs, otherwise pairs. Historical Product process sums ≤ 19.924 GiB. With a hypothetical 4 GiB for all else, ≤ 23.924 GiB | **Unknown** on the whole verifier. Only 0.076 GiB modeled headroom with that allowance. Unrestricted top pair exceeds the gate by 7.442 GiB before sharing | Split scalar cells and FullLow shape checks, or serialize oversized jobs, 0 μG. A single verifier batch has unknown peak. |
 
@@ -41,6 +41,7 @@ nor their byte count implies any checking speedup.
 | Signer block sharing after image trim | 37041 | −1310495 | medium |
 | Residual spacing after exclusions | 153852 | −1464347 | medium |
 | Common open and option commands | 62546 | −1526893 | medium to high |
+| Legacy wrappers beyond Load | 40000 | −1566893 | medium |
 
 Use SourceStructure2752 at f5ee41038 on bramcohen/astra-w20-census.
 Those twenty sensitivities total 9642000 B. Replace its **entire**
@@ -71,7 +72,7 @@ including directories and the 8 MiB individual limit after all merges.
 
 ReaderLoadCut2752 at 080ae0e8d saves a conservative 883839 − 65536 B against
 618000 B already charged. See [the declaration audit](AuditRoute2752.md).
-If 17 and 18 stay, reduce spare space by 249354 B. ProductBatch2752
+If 17 and 18 stay, reduce spare space by 289354 B including the full wrapper credit. ProductBatch2752
 at 0cc2e83de budgets 1600000 B against 3476094 B of Step after S11.
 Charge the old 1564000 B target in full. Radius reconstruction uses
 Defs only and retains the bank interface. Allow the full old row 3

@@ -76,10 +76,11 @@ for label, extra in [
     ('outside', 51899-10981),
     ('sign blocks', 39089-2048),
     ('spacing', 307705//2),
-    ('open and options', 148665+35958-32*766-97565)
+    ('open and options', 148665+35958-32*766-97565),
+    ('wrappers', 45886-543-5343)
 ]:
     value -= extra
     print(label, extra, value, 32*2**20-value)
-assert value == 32027539
+assert value == 31987539
 room = D('6897.5847575') + D('24824.38') - 106*D('5.76')
 print('LC room', room, 'PB rounded deficits', [v-room for v in (34769,39979,47436)])

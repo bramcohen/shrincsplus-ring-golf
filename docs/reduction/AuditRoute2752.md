@@ -74,3 +74,27 @@ facts. This reverse argument covers explicit proof references,
 subject to the selected sources, including no new supplier using
 these results. It gives a conditional zero-price cut. It cannot
 exclude implicit elaboration dependencies or certify build time.
+
+## Additional source credit for wrappers
+
+LC at 080ae0e8d counts only the 106 Load modules. Its corrected
+selection also removes 18 complete wrappers and ranges in 20 other
+files. Run `python3 -I -B docs/reduction/scripts/LoadWrapper2752.py`
+with the S sizes.tsv path. The script expands the two selection lists
+and applies the corrected FinalBudget range at cae8a714ff. It skips
+Limited, RaisedLedger, Remaining, RetainedLedger and TightLedger for
+sizing because the lengths differ from S. They still require the
+corresponding edits when assembling the proof. Length agreement on
+the other 33 is a proxy. Compare exact declarations after redirects.
+
+The selected lines in these 33 total 60879 B. Excluding blank lines,
+comments, import and scope commands, options and axiom reports leaves
+45886 B. Sorted module and body digest
+139e4ac9b7921015ed0ac569366fc6731a2a1c5dca003d6c91927cd746d93d5b.
+Withhold all 543 B from PairedLowSix (row 8). All other modules
+lie outside the twenty families and the restricted spacing and
+command selections. With another 5343 B reserved for adaptation,
+price this at 40000 B saved, 0 μG, 0 s credited, medium integration
+risk. This credit is conditional on full LC. Restore it in full
+if retaining 17 and 18, or if the selection fails. It may never
+be added to a fresh manifest that already excludes these wrappers.
