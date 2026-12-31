@@ -2,7 +2,7 @@
 
 **5094 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 304 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 283 steps at stages 0–3 still block it.
 
 **Run checks pending** 120 of 120 across 54 supplier and 66 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,974 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 304 |
+| Blocking steps | 0 | 0 | 0 | 283 |
 
 ## Resource totals
 
@@ -69,8 +69,8 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 120 | 120 |
-| 3 | Paper written | 304 | 0 | 304 |
-| 4 | Paper audited | 2441 | 0 | 2441 |
+| 3 | Paper written | 283 | 0 | 283 |
+| 4 | Paper audited | 2462 | 0 | 2462 |
 | 5 | Lean written | 1440 | 0 | 1440 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
@@ -2413,27 +2413,27 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 4.6.5.3.2 | Compare support sets by the shared present ranks of eligible readings | 4.6.5.3 | 4 | W21 | high | M | ReaderPoolLaw2752 §11 d4afbaa6b at bramcohen/astra-w21-measure + AuditReaderRefill2752 cf9315261 at bramcohen/astra-w19-supplier (conditional) | proof | 0 | @4 | @4 | @4 | — |
 | 4.6.5.3.3 | Recover inactive vectors including duplicate failures from the retained tuple | 4.6.5.3 | 4 | W21 | high | M | ReaderPoolLaw2752 §11 d4afbaa6b at bramcohen/astra-w21-measure + AuditReaderRefill2752 cf9315261 at bramcohen/astra-w19-supplier (conditional) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7 | Apply the population gate to the actual installed grid with all physical suppliers | 4 | 3 | W21 | high | L | ReaderGateSuppliers2752 §§1–4 at 78aa485f9 + ReaderPopulationGates2752:38,129 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1 | Construct G on usable exteriors and both key halves with the actual filled placement | 4.7 | 3 | W21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.1 | Q — construct QData at row-one degree-seven pairs, retaining inactive prescriptions | 4.7.1 | 3 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.2 | zavail — recover the processed closure from the pre-answer history | 4.7.1 | 3 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.3 | M — build the actual MData candidates and selection from distinct examined requests | 4.7.1 | 3 | W21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.4 | hid — use absence from the same projected grant, false on unused indices | 4.7.1 | 3 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.5 | U — classify physical upper chains and the remaining disjoint upper blocks | 4.7.1 | 3 | W21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.6 | R — remove both decoder domains from the actual owner blocks | 4.7.1 | 3 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.7 | T — prove the placed fixed point and use the decoded spare for the free fill at each column | 4.7.1 | 3 | W21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.8 | bg — share the prepared seed background and selector replies with Δ | 4.7.1 | 3 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.9 | Δ — realize the common service, labels and representatives with AllSites | 4.7.1 | 3 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.10 | vs — selected variable occurrences satisfy VarSel at the actual menu | 4.7.1 | 3 | W21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.11 | fi — every fixed source has membership in the physical exclusion set | 4.7.1 | 3 | W21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.12 | vo — the selected label avoids that exclusion set by examined distinctness | 4.7.1 | 3 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.13 | un — prove UniqueM for matching unary and half requests after deduplication | 4.7.1 | 3 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.14 | pl — apply PhysLive to this U with the same release history as 9.7.1 | 4.7.1 | 3 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.15 | ho — construct Δ.other with precisely these four families and background | 4.7.1 | 3 | W21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.16 | hb — identify Δ.bg with bg on the same member | 4.7.1 | 3 | W21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.17 | rs — verify RecShape for the residual block addresses | 4.7.1 | 3 | W21 | med | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.18 | us — apply UpShape of 9.7.2 to this same classified U | 4.7.1 | 3 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.19 | hΔ — transport the exterior layer through the expansion and fill | 4.7.1 | 3 | W21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.1.20 | hk — preserve key a s through the expansion and fill | 4.7.1 | 3 | W21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1 | Construct G on usable exteriors and both key halves with the actual filled placement | 4.7 | 4 | W21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.1 | Q — construct QData at row-one degree-seven pairs, retaining inactive prescriptions | 4.7.1 | 4 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.2 | zavail — recover the processed closure from the pre-answer history | 4.7.1 | 4 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.3 | M — build the actual MData candidates and selection from distinct examined requests | 4.7.1 | 4 | W21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.4 | hid — use absence from the same projected grant, false on unused indices | 4.7.1 | 4 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.5 | U — classify physical upper chains and the remaining disjoint upper blocks | 4.7.1 | 4 | W21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.6 | R — remove both decoder domains from the actual owner blocks | 4.7.1 | 4 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.7 | T — prove the placed fixed point and use the decoded spare for the free fill at each column | 4.7.1 | 4 | W21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.8 | bg — share the prepared seed background and selector replies with Δ | 4.7.1 | 4 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.9 | Δ — realize the common service, labels and representatives with AllSites | 4.7.1 | 4 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.10 | vs — selected variable occurrences satisfy VarSel at the actual menu | 4.7.1 | 4 | W21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.11 | fi — every fixed source has membership in the physical exclusion set | 4.7.1 | 4 | W21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.12 | vo — the selected label avoids that exclusion set by examined distinctness | 4.7.1 | 4 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.13 | un — prove UniqueM for matching unary and half requests after deduplication | 4.7.1 | 4 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.14 | pl — apply PhysLive to this U with the same release history as 9.7.1 | 4.7.1 | 4 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.15 | ho — construct Δ.other with precisely these four families and background | 4.7.1 | 4 | W21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.16 | hb — identify Δ.bg with bg on the same member | 4.7.1 | 4 | W21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.17 | rs — verify RecShape for the residual block addresses | 4.7.1 | 4 | W21 | med | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.18 | us — apply UpShape of 9.7.2 to this same classified U | 4.7.1 | 4 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.19 | hΔ — transport the exterior layer through the expansion and fill | 4.7.1 | 4 | W21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.20 | hk — preserve key a s through the expansion and fill | 4.7.1 | 4 | W21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.2 | Supply all three mass identities on one physical pre-exchange law | 4.7 | 3 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.2.1 | CM — specialize 4.2 to this exterior, including common mask and equal column masses | 4.7.2 | 3 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.2.2 | PM — identify physical T on D at fixed key and coin prefix, including unusable leaves | 4.7.2 | 3 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
@@ -5345,7 +5345,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 394 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 402 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5747,3 +5747,11 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W17.FH | Front histogram replaces K2 only when aggregate trees charged | neutral | 0 | −63880 | −16.132 | high | proposed | W17 · FrontHistogram2752 622f680e4 |
 | W22.I3 | Narrow seven Mathlib imports · sensitivity on Trim.670 | neutral | 0 | 8000 | −353.51 | high | proposed | W22 · NonceTimeExternal2752 0a92e9c62 |
 | W19.35 | Alias29MEval coordinate cancellations · excludes W21.46 list bridges | neutral | 0 | 18000 | 0 | medium | proposed | W19 · ReaderMarkSupport2752 175300af5 |
+| WPC674 | Split four Shape jobs · 674 launches vs 517 · fails C56 with missing work outside both exclusive windows | neutral | 0 | 59392 | 1475.8 | high | rejected | W20 · WholeCompanion2752 cae8cb175 |
+| WPC679 | Split four Shape jobs · 679 launches vs 517 · fails unchanged C56 | neutral | 0 | 59392 | 1522.8 | high | rejected | W20 · WholeCompanion2752 cae8cb175 |
+| WPC687 | Split four Shape jobs · 687 launches vs 517 · fails unchanged C56 | neutral | 0 | 59392 | 1598.0 | high | rejected | W20 · WholeCompanion2752 cae8cb175 |
+| W17.SS | Short streams only when literal sources charged | neutral | 0 | −3132416 | 17.1224 | high | proposed | W17 · ShortStreams2752 b7f805bdb |
+| W21.64 | Product prefix sharing after W21.63 | neutral | 0 | 14000 | −150 | high | proposed | W21 · ReaderPrefix2752 57a9862d1 |
+| W22.I4 | Uniform RSS relief thresholds on Trim.670 · no measured credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceTimeRelief2752 5033f80ec |
+| WPE | Trim.670 necessary per-process relief with I3 · no measured credit | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeExternal2752 932f40e92 |
+| W19.36 | Alias29MEval residual tables after W19.35 | neutral | 0 | 26000 | 0 | high | proposed | W19 · ReaderMarkSparse2752 4629d7368 |
