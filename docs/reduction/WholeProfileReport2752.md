@@ -63,3 +63,21 @@ divided by v plus separately measured comparator loading, traversal
 and other costs. Keep the original build charge intact. Calibrate v
 with a paired comparator measurement before claiming a wall budget.
 The three selected bundles cannot identify v or the heavy fractions.
+
+## Follow-up jobs
+
+For the four jobs from `1ff9d29b20e154cc76bd17e7d32741b153efe380` use
+
+```
+python3 -I -B docs/reduction/scripts/WholeBatchReport2752.py CONTRACT GUARD SHAPE WALK
+```
+
+Arguments are job directories in that order. Use a dash to inspect
+a partial batch. Missing or invalid rows make the command exit
+unsuccessfully but leave valid rows visible. The same validation
+applies, including nonempty olean and exact probe counts. Body and
+RSS deltas are observation minus prediction. A separate flag marks
+RSS at or above the decimal 10 GB threshold. The last three columns
+are absolute elapsed K errors against zero, half and all of clipped
+CPU. None is a direct comparator measurement. See WholeBatch2752
+on the batch branch for transfer assumptions and their alternatives.

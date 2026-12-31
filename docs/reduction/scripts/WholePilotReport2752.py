@@ -21,13 +21,13 @@ def timing(text):
 def clipped(user,system):
     return max(D(0),user-3)+max(D(0),system-D('6.40'))
 
-def measure(directory,plan):
+def measure(directory,plan,prefix='WholePilot'):
     shard,probes,h=plan
-    name='WholePilot'+shard
+    name=prefix+shard
     source=(directory/(name+'.lean')).read_bytes()
     if hashlib.sha256(source).hexdigest()!=h:
         raise ValueError('different source')
-    if not (directory/(name+'.olean')).is_file():
+    if not (directory/(name+'.olean')).is_file() or not (directory/(name+'.olean')).stat().st_size:
         raise ValueError('missing olean')
     report=(directory/'build.out').read_text()
     if not re.search(r'^built \d+ failed 0 ',report,re.M) or re.search('^'+name+r' rc [1-9]',report,re.M):
