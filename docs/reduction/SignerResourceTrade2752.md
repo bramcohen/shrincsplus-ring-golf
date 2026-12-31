@@ -227,3 +227,34 @@ no sample. Queue contention, import caching and bundling preclude a
 release timing estimate from this sample. As with direct refusal
 this is supplier growth avoided. Check the union with every other
 section and count each removed file once.
+
+## Sharing installed instruction blocks
+
+7.1.1.2 spend · 0 μG / −0 s / −37041 B · share unchanged instruction
+blocks between SignImage2752 and SignLogCode2752, medium risk.
+
+Run `python3 -IB docs/reduction/scripts/SignerSharedBlocks2752.py`.
+At 5f12e83796 both code lists expand little-endian blocks of 64
+words and one shorter tail. The script expands both, checks their
+instruction digests against the respective headers, and verifies
+the exact 134 changed indices and the 42-word extension. It finds
+86 identical full blocks at the same positions. The data payload
+is already shared. No changed block or tail is included.
+
+In the existing Signer namespace define sharedWord followed by
+the block index as a Nat constant equal to the original literal.
+Use the name there and its Signer-qualified name in SignerLog.
+Keep both lists in order and both existing blocks functions.
+Unfolding a named argument recovers the exact same Nat, hence all
+the same shifts and BitVec.ofNat results. The digests check the
+inputs. They do not replace any proof of code placement or layout.
+
+Starting with shortened hex on both sides, charge the definitions
+and both references. This saves 39089 B before 2048 B of allowance
+for integration. Thus the leading zero saving of ImageSharing2752
+at d8fe4be9f is not charged twice. Use only on a manifest containing
+both signer variants and retain both image checks. Apply the change
+after generation to the submission copy, keeping the canonical
+input and checksum for generators that parse literal lists. Recheck
+any tools that parse the submission copy directly. Kernel reduction
+may cost more with named constants. No time saving is claimed.
