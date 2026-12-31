@@ -1,7 +1,4 @@
-import Uniform2754RimArithmeticScaleBank9
-import Uniform2754RimArithmeticScaleBank7
-import Uniform2754RimArithmeticScaleBank5
-import Uniform2754RimArithmeticScaleBank3
+import Uniform2754RimArithmeticScaleBankInterface2752
 import Uniform2754RimArithmeticScaleJoin
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool
 

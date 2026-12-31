@@ -1,5 +1,5 @@
-import Uniform2754RimArithmeticEndData
-import Uniform2754HighSourceRollingSparseBook
+import Uniform2754RimArithmeticEndSeed
+import Uniform2754HighSourceEncodedSparseBook
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
 set_option maxHeartbeats 6000000
