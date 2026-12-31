@@ -18,7 +18,8 @@ The arrows are final_sound and retain_of_numerators, composed by
 retain_final. The first input remains open. The equalities through
 numeratorCertificate transport a Boolean value, including false.
 split_check partitions a list but supplies no positive check. The
-direct_budget bound consumes the direct family. FixedUnit.receipts
+direct_budget bound only takes the load. retain_of_numerators composes
+each supplied direct comparison with that bound. FixedUnit.receipts
 consumes the width comparisons and their payments. source_walk and
 source_joined have a WidthRows parameter. For large loads the separate
 structural comparison uses joined_large and entire with flightUpper.
