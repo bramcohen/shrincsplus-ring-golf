@@ -183,3 +183,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.157 | Actual common winning heap 38449f3c4 pending queue | 2 | astra-w21 | medium | 901bc57c3 ReaderPhysicalPair2752.md | 0 | +5311 | 0 |
 | W21.158 | Reached heap inputs 90b74f20c pending queue | 2 | astra-w21 | medium | 901706466 ReaderReachedHeap2752.md | 0 | +742 | 0 |
 | W21.159 | Successful model suffix replay a5a95a128 pending queue | 2 | astra-w21 | medium | c518226e2 ReaderReplayWon2752.md | 0 | +4343 | 0 |
+| W21.160 | Reached layer carry ac5b077bb pending queue | 2 | astra-w21 | medium | 8fb3f4749 ReaderReachedCarry2752.md | 0 | +4326 | 0 |
