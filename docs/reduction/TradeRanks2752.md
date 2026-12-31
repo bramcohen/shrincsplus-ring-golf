@@ -27,8 +27,9 @@ in the census. No proposed saving counts toward a passed gate.
 2. **Prioritize source compression even at zero extra μG.**
    The ten S proposals after the window change would reduce
    52504112 B by 8203072 B to 44301040 B. That is 10746608 B
-   above the gate, so a further 10746609 B is needed for strict
-   passage before additional suppliers. This is the main
+   above the inclusive 32 MiB gate. Pruning seven unused Product
+   cases would leave 10177472 B still to save before additional
+   suppliers. This is the main
    unresolved size problem. A new manifest is needed before
    combining with signer, heavy or low estimates. Start with
    shared step proofs and rawRad indexing. Check small batches
@@ -189,6 +190,7 @@ cannot be claimed from a design that already uses those tightenings.
 | 3.2.3.2 | donor dictionary by date | 713,310 | 0 |
 | S5 G1.6 | Rebuild FullLow | 653,039 | — |
 | S6 G9.3 | Compact EndExact78 | 640,097 | — |
+| S11 | Prune seven unused Product cases after S | 569,136 | — |
 | 10.7 | window bundling | 538,254 | — |
 | S7 G0 | Shorten repeated bundle scopes | 500,000 | — |
 | S8 G9.3 | Compact FusionEarly34Data | 409,411 | — |
@@ -287,6 +289,17 @@ By positive time estimate, the zero-cost order is V1 (460.8 s), V3 (449.28 s), 4
   lookup code again under 4 and 5.10.2.3. The two-rule traversal
   at 2.4.3 is an alternate route. If the final design already
   omits it, it offers no further saving.
+* **S11** follows ProductTrades2752 at 274ff40cd on
+  bramcohen/astra-w20-census. Use the 569136 B incremental estimate
+  after S1–3, S7, import and dispatch changes, only if no other
+  consumer retains those seven cases. Do not add the 1707414 B gross
+  estimate. Restoring any case is a purchase from that pruned base.
+  The three columns for mean, fee and diagonal must all fit. The
+  reported search admits 387 of 1920 screened combinations and none
+  saves bytes over pruning. Even the cheapest 32-cell relaxation
+  gives 7059.979441 or more against 7046.28 diagonal. A single μG
+  ratio cannot price this menu. The [gate plan](../Uniform2754GatePlan.md)
+  permits equality at 32 MiB.
 * **W7** uses WalkPooledSweep2752 at 8d89e7cef on
   bramcohen/astra-w17-census with the two separate source
   allowances from 6.1.3 and 6.1.3.2. Replace both provisional

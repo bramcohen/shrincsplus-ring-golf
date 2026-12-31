@@ -54,6 +54,7 @@ def read():
         raise ValueError('size assumption changed')
     for i, (group, desc, n) in enumerate(estimates, 1):
         entries[f'S{i} {group}'] = desc, D(0), None, D(n)
+    entries['S11'] = 'Prune seven unused Product cases after S', D(0), None, D(569136)
     for n, price, saving in [(565, '0', 123), (435, '0.000990', 394),
                              (345, '0.009853', 582), (265, '0.097353', 748),
                              (221, '0.493100', 840), (194, '1.786750', 896)]:
