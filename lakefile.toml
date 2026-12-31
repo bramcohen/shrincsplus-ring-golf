@@ -9910,6 +9910,8 @@ globs = [
   "Uniform2752NonceLocalZeros",
   "Uniform2752NonceMachineAddress",
   "Uniform2752NonceMachineFill",
+  "Uniform2752NonceMarkedFacts",
+  "Uniform2752NonceMarkedHit",
   "Uniform2752NonceMean",
   "Uniform2752NonceMeasured",
   "Uniform2752NonceMenuView",
