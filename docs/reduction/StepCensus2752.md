@@ -5409,7 +5409,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 570 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 571 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5987,3 +5987,4 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W22.I26 | Ten main controls minifier sample only | neutral | 0 | −191448 | 0 | high | proposed | W22 · NonceFreshTiming2752 fcb23270b raw sample overlaps pruning · d62c2bb4d marker control 959def9a3 |
 | W23.PH | Share file headers across consecutive modules in dependency order | neutral | 0 | −713060 | 0 | high | proposed | W23 · [ProofHeaders2752](ProofHeaders2752.md) overlaps packing and renames · R7N references corroborated be84f8ee5 · ed7d46f01 nine downstream indexes |
 | W23.RS | Share retained-sector proof and grouped lemma across rank inputs | neutral | 0 | −117159 | 0 | high | proposed | W23 · [RankReuse2752](RankReuse2752.md) efcbe30b5 raw reach, overlaps repeats · 669eb88f6 queued incl shared prefix induction · independent graph check eb65c5390 |
+| W17.TW | Stage 2 twin audit 30 groups, 10523 layout B before costs and exposure, no credit | neutral | 0 | 0 | 0 | high | proposed | W17 · TwinAudit2752 3cafa0e34 · 20 false, 7 bridges capped at 11915 B before costs, seconds unmeasured |
