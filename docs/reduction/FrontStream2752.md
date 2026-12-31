@@ -53,3 +53,25 @@ The two omitted deduplication passes concern profiles and menu
 triples. The distinct-key pass remains mandatory. A duplicate key
 would charge a second copy of its maximum. All transformations are
 exact at each coordinate, giving zero additional μG.
+
+## Replay
+
+Run `python3 -I -B docs/reduction/scripts/FrontStream2752.py` at
+the repository root. At q = 29 this reconstructs the 42,803 eligible
+short paths and groups by the full key within each of the 14-bit
+buckets. Equal menus including repetitions share a weight accumulator.
+For all twenty rates in RetainedFrontSieve2752 the 20,160 unrounded
+coordinates agree with the reference menus. The 3,360 rounded totals
+also agree with extra_tab, which reads the literal column groups.
+The SHA256 of the unrounded arrays in rate order is
+`6bf7c5847ec4d8da538a4709430edd49bb826d8399f01377c061fb09bba93831`.
+The comparison imports the original tables as an oracle. Generation
+uses only the path, image, rate and deletion routines. This replay
+does not measure kernel memory or time.
+
+The residual plan assigns 1,819,582 B to ColData, 334,911 to ColGroups,
+5,446 to ColAll, 156,132 to ShortData, 492,649 to SetsData and 2,864
+to SetsIndex. Their sum 2,811,584 B is the gross ceiling for those
+named sources only. It overlaps earlier packing variants. A new
+numerical consumer, elimination of all other import paths, and
+successful kernel measurements are prerequisites to booking savings.

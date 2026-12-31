@@ -2177,3 +2177,8 @@ missing = "The two pinned count ledgers and residual extracts are external input
 [FoldPlan2752]
 note = "FoldPlan2752.md"
 missing = "RoleComparison uses external source counts and residual ledgers"
+
+[FrontStream2752]
+note = "FrontStream2752.md"
+line_count = 4
+sha256 = "7af5ef266d27489a2a41a5dfc2f415186c314dbfdb1cb120dbb93ca92ea38c33"
