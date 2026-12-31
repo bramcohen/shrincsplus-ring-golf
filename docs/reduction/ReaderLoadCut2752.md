@@ -237,3 +237,27 @@ with extra modules outside S should also avoid FinalFitRoute21
 which explicitly uses Policy.route21. No change in claimed savings
 or required supplier checks. This remains a lexical screen until
 the queue validates the roots.
+
+## Reproducible selector manifest
+
+Run `python3 -I -B docs/reduction/scripts/ReaderLoadSelectors2752.py`
+from the repository root. Standard output is tab-separated module
+name, inclusive omitted lines (star for an entire file), source
+blob ID, omitted bytes. SHA256 of the 144 rows is
+`fd6cd2d6b63dbb4b59a4987bfd167752de4aaea9295e44a77742073673cc56e4`.
+All 144 blobs at cae8a714ff match those on main at
+339386afd172a8757d2d44c12a1465f0d8a734ff. The projected S byte
+counts differ from this snapshot for Limited, RaisedLedger,
+Remaining, RetainedLedger and TightLedger. Rebase those selectors
+if applying to the projection. The 106 Load modules cost 887283 B,
+the other whole files 41658 B and the mixed ranges 27072 B on
+this snapshot. The latter two remain uncredited.
+
+For the requested deletion-only experiment, branch
+bramcohen/astra-w21-load commit
+367d667b8b047478f79de0f8c04e31b490b51f4c applies **only** the
+124 stars and removes their lakefile entries on the above main.
+The 20 mixed files are unchanged in that experiment. An unresolved
+module reference in this experiment would not refute declaration
+separation. A retained theorem actually using a removed proof
+requires further work.
