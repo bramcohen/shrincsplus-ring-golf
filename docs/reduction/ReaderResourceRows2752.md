@@ -131,3 +131,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.105 | Check front main walks in threes after individual rounding beyond W19.19 excluding W19.05 | 3 | astra-w21 | high | 0612043c3 ReaderFrontBlocks2752.md | 0 | −300000 | +70 |
 | W21.106 | Pack retained front menu identifiers and signed triples on the surviving file independently of W21.103 | 3 | astra-w21 | high | 46a72b9dc ReaderMenuPages2752.md | 0 | −120000 | +40 |
 | W21.107 | Share low masks and ordered column lists after positions-only W17.BP | 3 | astra-w21 | high | 1eb76f561 ReaderBinDirectory2752.md | 0 | −170000 | +40 |
+| W21.108 | Derive all 21 goodE column equalities by one dominated sum after W17.BP2 including W21.107 | 3 | astra-w21 | high | 9ebc243b2 ReaderBinBalance2752.md | 0 | +18000 | −25 |
