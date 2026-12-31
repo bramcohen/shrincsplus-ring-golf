@@ -1,5 +1,5 @@
 import Uniform2752ProductBasis
-import Uniform2752FinalPProductEBank
+import Uniform2752FinalPProductEBankDefs
 
 /-!
 Statement and proofs; built by the lead before landing.

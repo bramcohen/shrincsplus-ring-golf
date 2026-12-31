@@ -1,4 +1,4 @@
-import Uniform2752ProductBanks
+import Uniform2752ProductSupport
 import Uniform2752ProductBasis
 
 namespace Uniform2752ProductEdges
@@ -9,8 +9,8 @@ set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 20000
 
-def prefs (sh outR k targetM : Nat) : Option (List (Nat × List Nat)) :=
-  let basis := accumCorners sh targetM 0 (8-targetM)
+def fromBasis (outR k targetM : Nat)
+    (basis : List (List PolyAB) × List (List PolyAB)) : Option (List (Nat × List Nat)) :=
   let totBases := basis.1
   let shfBases := basis.2
   let kIdx := k
@@ -44,6 +44,9 @@ def prefs (sh outR k targetM : Nat) : Option (List (Nat × List Nat)) :=
           some (mergeMaxPref (mergeMaxPref r2 r3) (mergeMaxPref r4 r5))
       | _, _, _, _ => none
   optRows
+
+def prefs (sh outR k targetM : Nat) :=
+  fromBasis outR k targetM (accumCorners sh targetM 0 (8-targetM))
 
 def makeEdge (sh k m : Nat) (p : Nat × List Nat) : CompactEdge :=
   let a := p.1 >>> 4
@@ -121,7 +124,7 @@ theorem edge_exit (sh role k m : Nat) (hr : role < 3) (hk : k ≤ 8)
   have hc : groupIdx sh role k m / 5 % 9 = k := by unfold groupIdx; omega
   have hm' : groupIdx sh role k m % 5 = m := by unfold groupIdx; omega
   unfold bank at he
-  rw [read_bank _ _ _ _ _ (by omega), Nat.mul_one, Nat.zero_add, leaf, if_pos lim,
+  rw [read_bank leaf 10 0 1 (groupIdx sh role k m) (by omega), Nat.mul_one, Nat.zero_add, leaf, if_pos lim,
     hc, hm'] at he
   exact group_exit _ _ k m e he
 
@@ -136,6 +139,38 @@ theorem next_supported (q j : Nat) (s : Mix.State) (t l w sh role : Nat)
   have hs := projected q j s t l e.a e.b w parent step fresh cap live (by omega) hw
   simpa only [nextStateKXY, child, Nat.add_assoc] using hs
 
+def limit (B : EdgeBank) (i : Nat) :=
+  (B.get i).filter fun e => decide (e.a+e.b ≤ i/5%9 + i%5)
+
+def checked (B : EdgeBank) := EdgeBank.build (limit B) 10 0 1
+
+theorem exit_ok (B : EdgeBank) (sh role k m : Nat)
+    (hr : role < 3) (hk : k ≤ 8) (hm : m ≤ 4)
+    (e : CompactEdge) (he : e ∈ (checked B).get (groupIdx sh role k m)) :
+    e.a+e.b ≤ k+m := by
+  have small : shapeCompactIdx5 sh < 5 := by
+    unfold shapeCompactIdx5
+    split_ifs <;> decide
+  have lim : groupIdx sh role k m < 675 := by unfold groupIdx; omega
+  have hc : groupIdx sh role k m / 5 % 9 = k := by unfold groupIdx; omega
+  have hm' : groupIdx sh role k m % 5 = m := by unfold groupIdx; omega
+  unfold checked at he
+  rw [read_bank (limit B) 10 0 1 (groupIdx sh role k m) (by omega), Nat.mul_one, Nat.zero_add, limit, hc, hm'] at he
+  exact of_decide_eq_true (List.mem_filter.mp he).2
+
+theorem edge_ok (B : EdgeBank) (q j : Nat) (s : Mix.State) (t l w sh role : Nat)
+    (parent : Supported q j s) (step : j < 11)
+    (fresh : l ≤ s.h) (cap : s.k+s.x+s.y+s.h+t ≤ min q 9)
+    (live : s.k+t+l ≤ 8) (small : t+l ≤ 4)
+    (hw : endpoint q j s t l w) (hr : role < 3)
+    (e : CompactEdge) (he : e ∈ (checked B).get (groupIdx sh role s.k (t+l))) :
+    Supported q (j+1) (nextStateKXY s.k s.x s.y (t+l) w e) := by
+  have hex := exit_ok B sh role s.k (t+l) hr (by omega) small e he
+  have hs := projected q j s t l e.a e.b w parent step fresh cap live (by omega) hw
+  simpa only [nextStateKXY, child, Nat.add_assoc] using hs
+
+#print axioms exit_ok
+#print axioms edge_ok
 #print axioms prefix_pay
 #print axioms group_exit
 #print axioms read_bank
