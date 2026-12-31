@@ -258,3 +258,39 @@ after generation to the submission copy, keeping the canonical
 input and checksum for generators that parse literal lists. Recheck
 any tools that parse the submission copy directly. Kernel reduction
 may cost more with named constants. No time saving is claimed.
+
+## Reusing the boot walk
+
+7.6.1 spend · 0 μG / −0 s / −27879 B · project 18 old HT3Walk
+proofs from their event-bearing versions, high integration risk.
+
+Run `python3 -IB docs/reduction/scripts/SignerWalkBodies2752.py`
+at the stated inventory pin 7861ba0a8. The script compares printed
+theorem headers after erasing only the additional hash binder,
+ExtendsWrites output and the distinction between LiveSegment and
+FixedSegment, plus the name suffix and whitespace. The selected
+original proof bodies occupy 41191 bytes excluding line comments
+and blank lines. Keep the original headers and axiom checks. Allow
+512 bytes per projection and 4096 bytes of shared restructuring.
+
+For example, apply Snap.finish_writes at any fixed hash. Its output
+is a state, a step count, extension of the write history, the same
+Steps, the same bound and the same Snap. Drop the extension witness.
+No hash occurs in the requested statement. For JAt.combine use the
+given hash, take the same state and two counts, forget ExtendsWrites
+and apply LiveSegment.fixed to the returned segment. For JAt.range
+do this inside each alternative, preserving the index, step bound and
+all invariant fields. An additional AgreeAt premise blocks the same
+projection for match_insert, match_one and Exit.root_offer. They
+receive no credit.
+
+Avoid reversing an entire import edge. Place BootEvents and
+ExtendsWrites with the early definitions they require, separating
+the projection BootEvents.writes to WalkWrites from the constructors.
+Move the stronger proofs to where their prerequisites are available
+and put the old wrappers after them. Check dependency order first.
+In particular JAt.range_writes needs match_one_writes and its actual
+agreement proof. A cheaper fallback is Snap.finish alone with
+finish_full_tip_writes available first. Header equality does not
+prove the new order works. Count only successful replacements in a
+new build, once, on a manifest carrying both proof families.
