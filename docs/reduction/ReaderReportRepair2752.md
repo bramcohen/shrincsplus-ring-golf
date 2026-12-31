@@ -87,3 +87,43 @@ remove a valid report. Keep this line.
 This is a lexical check of the generated text, with no
 kernel check or estimate change. The W21.97 independent
 credit remains zero.
+
+## Reports removed by suffix matching in other modules
+
+The earlier scan restricted attention to files with local deletions.
+A comparison from orig to dtree exposes a second failure in files with
+no local deletion. On snapshot dead3 SHA-256
+96960b74958c11762397813307287bce39482737771453a7bcc9ce65f073eb67,
+the fixup log SHA-256 is
+f0e4599a0cc828cf1a472f1a2dbf0ea75c20df123ab06fa099c2c74c234724c1.
+All five report drops in that log remove valid lines.
+
+| File | Original report lines | Retained local targets | Unrelated removed names end in |
+|---|---|---|---|
+| Uniform2752ColumnsTargets | 138, 139 | Targets.meanSum, Targets.feeSum | Seam.PhysicalSum.meanSum, Triple.feeSum |
+| VerifierPositionCode | 54, 55 | Locate.check1, Locate.check2 | Cover.check1, Cover.check2 |
+| VerifierRingCode | 56 | RingDigits.last2 | Images.Check.last2 |
+
+The first two declarations are explicitly retained theorems. The
+other three are retained shrincs_block commands. The deleted names
+belong to different namespaces. A global difference of short-name
+suffix sets misclassifies these reports when the retained declaration
+inventory is incomplete. In particular the first file is listed
+among those without an exact ilean.
+
+Run `python3 -I -B tools/check_pruned_reports.py DIR` with the snapshot
+directory. It compares each staged path with its original, checks
+that reports form an ordered subsequence, compares the later stages
+verbatim and lists fixup changes to inspect. It also checks for each
+of the five reports exactly once at every stage, along with the
+corresponding declaration in submission. This is a textual check.
+Review collisions in their actual scopes. In particular the fourteen
+other matching declaration spellings come from Inline or Site
+namespaces with distinct deleted outer declarations.
+
+Across 6264 staged paths the original has 10329 matching reports and
+the pruned, minified and packaged trees each have 7324. On this
+snapshot the checker exits with status one. The five missing lines
+generate fifteen missing stage witnesses across the three outputs.
+The updated fixup must be checked on a freshly produced snapshot.
+The estimated cost change remains uncredited.
