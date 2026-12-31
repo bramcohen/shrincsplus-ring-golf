@@ -111,3 +111,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.85 | Test WholeBatch half coverage and WSR283 all-45 timing jointly after Product cuts | 2 | astra-w21 | high | 4b561a0c9 ReaderCoverage2752.md | 0 | 0 | 0 |
 | W21.86 | Bound donor coverage outside ScalarCells after the WholeBatch transfers | 2 | astra-w21 | high | da8bd29ba ReaderDonors2752.md | 0 | 0 | 0 |
 | W21.87 | Audit eight surviving theorem modules beyond seven WholePrune rewire names | 3 | astra-w21 | high | 408907efb ReaderTrimUses2752.md | 0 | 0 | 0 |
+| W21.88 | Specialize the S11 narrow dispatcher through columnsD and existing scalar fallback | 3 | astra-w21 | high | a74d7f0a9 ReaderChosen2752.md | 0 | 0 | 0 |
