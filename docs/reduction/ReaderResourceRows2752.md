@@ -87,3 +87,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.61 | Factor short fine masks and check per tag fields on families 1–5, disjoint from GM and W21.60 | 3 | astra-w21 | high | f18238765 ReaderFine2752.md | 0 | +27000 | −150 |
 | W21.62 | Filter empty Product groups and use scalar flat contributions beyond PC and PQ | 3 | astra-w21 | high | 68992108b ReaderEmpty2752.md | 0 | −10000 | −400 |
 | W21.63 | Complete Product on omitted states after restricting every split interval to at most eight, beyond W21.62 | 3 | astra-w21 | high | 09c8de377 ReaderSplitInterval2752.md | 0 | +24000 | −300 |
+| W21.64 | Share adjacent Product prefixes within each offer cut after W21.63 | 3 | astra-w21 | high | 57a9862d1 ReaderPrefix2752.md | 0 | +14000 | −150 |
