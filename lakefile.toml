@@ -7535,6 +7535,7 @@ globs = [
   "Uniform2752InteriorBandZeroRate",
   "Uniform2752InteriorBandZmax",
   "Uniform2752InteriorBands",
+  "Uniform2752InteriorDrawRate",
   "Uniform2752InteriorFoldBook10",
   "Uniform2752InteriorFoldBook11",
   "Uniform2752InteriorFoldBook12",
