@@ -57,3 +57,18 @@ A failed elaboration gives no completed timing. These are
 selected probes, not an independent random sample. Preserve
 individual outcomes, especially differences between numeric
 proofs and ordinary proof bodies.
+
+## Bundle source verification
+
+Run python3 -I -B docs/reduction/scripts/WholePilot2752.py --check
+from the root. Use --write to reconstruct the three pilot sources
+from the pinned original declarations. The script compares the
+textual header reader with the import lines removed, checks the
+internal order and external closure, and retains all original
+axiom probes. No data tables were generated for this pilot.
+
+| Module | Output B | Axiom commands | SHA256 |
+|---|---:|---:|---|
+| WholePilotB003 | 253212 | 21 | 4a65b1722e4a1f91347a6411c8183ec3c89987c769fcd2dbff76c519f951d028 |
+| WholePilotB032 | 188348 | 60 | 54b451354791e85f23209a556b811dcd4b614d345777cee8c86996d8c7ddb488 |
+| WholePilotB009 | 90006 | 66 | 29df4532d0b23c52d9709f09adfbc0860dafbeb9bb6e819bc9fa12967198f7eb |
