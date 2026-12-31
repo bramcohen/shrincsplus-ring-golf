@@ -2092,3 +2092,7 @@ missing = "The frozen source and header manifests and three S graph ledgers are 
 [PairedBudget2752]
 note = "PairedBudget2752.md"
 missing = "The two frozen S graph and size ledgers are external inputs"
+
+[UniformHeavy2752]
+note = "UniformHeavy2752.md"
+missing = "The new, edges, mapping and cuts ledgers for the full support graph are external inputs"
