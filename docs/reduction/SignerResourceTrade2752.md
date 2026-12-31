@@ -97,3 +97,34 @@ cost the same assumptions lose 20 s. No matched timing sample exists
 for these files. Prioritize bytes, measure a large part and its parent
 before any rollout, and keep the original bounds and table shape.
 The two options are alternatives and cannot both claim the savings.
+
+## Direction and compatibility
+
+The direction of 7.8.5.5 is neutral. A positive change spends μG
+and a negative change buys μG. Reconstructing the very same table
+has change zero in both directions. In a combined plan add this
+saving once if the 23 literal lists are still present. A competing
+encoding of the same lists must be compared against a common
+baseline. If a tighter bound changes any row, rerun the endpoint
+and size checks against that table before adding its saving.
+
+Two apparent sources of margin have no transferable value here.
+
+* SignCallFloor2752 at 7861ba0a8 gives 3219371 calls before
+  weakening to 3217187. Against 3115009 positions per issue the
+  surplus rises from 102178 to 104362. ReaderCrossChecks2752 and
+  AuditNonceWinning2752 at b53e92337 use only the remaining room
+  for Q − 6. Both bounds discharge the same inequality, even at
+  zero issues where the increased coefficient contributes nothing.
+  This does not lower the security bill.
+* The conditional estimate 65517.501596 in SignerPriceCheck2752
+  leaves over 18 units below the signing moment ceiling. Those
+  units belong to the moment check. Neither security cap changes.
+
+For pairing, require a common bill and baseline, compatible proof
+choices and disjoint cost changes or a fresh combined estimate.
+Sum signed μG changes within each constrained bill before testing
+its cap. Sum source and time deltas with the same sign convention.
+A missing time estimate leaves the time comparison open. Peak memory
+still needs per-module checks. This section has no priced buy to fund
+a spend elsewhere.
