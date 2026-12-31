@@ -68,3 +68,5 @@ Stage 2 until matched measurements.
 | 11.6.4 W17.J1 | 2 | astra-w17 | KernelPilots2752 c5 | 0 | +6000 | −35.592 |
 | 11.6.5 W17.J2 | 2 | astra-w17 | KernelPilots2752 sum4_28_true | 0 | +7000 | −5.520 |
 | 11.6.5 W17.J3 | 2 | astra-w17 | KernelPilots2752 sum4_28_false | 0 | +8000 | −8.280 |
+
+J1 is in SieveKeptPilot2752.lean. Its imported sl5 is the original literal. No original proof is used. Queue confirmation is pending.
