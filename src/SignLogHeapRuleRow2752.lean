@@ -48,6 +48,25 @@ set_option maxHeartbeats 2000000
 
 variable {l : Layer} {I : Inputs} {H : Heap} {s t : MachineState} {j k c : ℕ}
 
+theorem HeadFrame.row (hj : j < count l)
+    (keep : ∀ q, q ≠ addr j + 24 → t.getMem q = s.getMem q) : HeadFrame s t := by
+  intro q lo _ _
+  apply keep
+  rintro rfl
+  have := LowerFrames.count_le l
+  rw [frame_off hj (by decide),show (24 : Word).toNat = 24 from rfl] at lo
+  omega
+
+theorem Traverse.SearchKeep.row (hj : j < count l)
+    (keep : ∀ q, q ≠ addr j + 24 → t.getMem q = s.getMem q) : Traverse.SearchKeep s t := by
+  have := LowerFrames.count_le l
+  have off := frame_off hj (off := 24) (by decide)
+  rw [show (24 : Word).toNat = 24 from rfl] at off
+  exact ⟨HeadFrame.row hj keep,Traverse.searchMemory_one (by omega) (by omega) keep⟩
+
+#print axioms Traverse.SearchKeep.row
+#print axioms HeadFrame.row
+
 /-- The active frame with STEP and CUR replaced. -/
 def Heap.restate (H : Heap) (st : ℕ) (cu : BitVec 32) : Heap :=
   { H with frame := Function.update H.frame H.active ⟨H.top.recs,st,cu⟩ }
