@@ -208,3 +208,8 @@ Adding 400 s per pass for setup gives 1,691–3,238 s in the two
 projected scenarios, leaving 762 s in the slower one. The plan
 allocates 434,176 additional bytes for 2,001,345 total across 34
 modules. The 3.59 GiB payload still excludes process overhead.
+
+ReaderPhysicalEstimate2752 at `bramcohen/astra-w19-supplier` `95cbbf0fd`
+reproduces group 3.1. All 20 timed files belong to SignMenu. The
+other 17 SignMenu and all 53 Reader files lack timings in this sample.
+The measured subset has a 388.35 s dependency path at those durations.
