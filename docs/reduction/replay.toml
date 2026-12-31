@@ -2354,3 +2354,7 @@ missing = "Requires RoleComparison hand-src and module report"
 [MaskCore2752]
 note = "MaskCore2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[InteriorShares2752]
+note = "InteriorShares2752.md"
+missing = "Requires the strict InteriorPool2752.py --bills replay"

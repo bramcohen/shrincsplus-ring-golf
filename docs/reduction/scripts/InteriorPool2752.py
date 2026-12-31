@@ -53,7 +53,7 @@ if __name__ == '__main__':
     dimensions(True)
 
 
-def pool(selected, loads, strict=False):
+def pool(selected, loads, strict=False, bills=False):
     # Reuse the existing evaluator through the date block. Record the
     # injected vector there and check each earlier plain operator on input.
     from hashlib import sha256
@@ -135,7 +135,7 @@ def pool(selected, loads, strict=False):
         pooled = sum(a*b for a, (_, b) in zip(F.W.initial(u, q)[:F.CENTERS[0]], V[0], strict=True))
         assert 0 <= pooled <= separate
         digest = sha256(f'{pooled} {separate}\n'.encode()).hexdigest()
-        print('group', *key, len(group), digest, flush=True)
+        print('group', *key, len(group), digest, *([pooled] if bills else []), flush=True)
         if strict:
             entry = pairs[q, u]
             entry[0] += len(group)
@@ -157,13 +157,16 @@ def pool(selected, loads, strict=False):
             weight = F.J.weights()[u, q]/(u**q * 2**200)
             px, py = ceil(weight*x), ceil(weight*y)
             assert px <= py <= limits[q, u]
-            print('pair', q, u, n, px, py, limits[q, u])
+            extra = [x, limits[q, u]//weight, weight.numerator, weight.denominator] if bills else []
+            print('pair', q, u, n, px, py, limits[q, u], *extra)
             total += px
         print('ticks', total)
 
 
 if __name__ == '__main__' and len(sys.argv) > 1:
-    if sys.argv[1] == '--pilot':
+    if sys.argv[1] == '--bills':
+        pool(True, list(range(4, 29)), True, True)
+    elif sys.argv[1] == '--pilot':
         pool(False, [22])
     elif sys.argv[1] == '--strict':
         pool(True, list(map(int, sys.argv[2:])) or list(range(4, 29)), True)

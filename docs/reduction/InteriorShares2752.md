@@ -75,7 +75,43 @@ A compact proposal uses row number 3(q−4)+k.val and per-group tag
 32·previous+endpoint. Each endpoint is at most 28. The previous
 endpoint is at most 12 because every nonfinal endpoint belongs to
 a menu. Thus nine low bits suffice for tag. Store a share in the
-next 21 bits and the concatenated row offsets in ten-bit fields.
+next 17 bits and the concatenated row offsets in ten-bit fields.
 A missing tag returns zero. This lookup only proposes a, so a
 misdecoded value still has to pass the member bill. The data must
 never determine which groups are checked.
+
+## Concrete replay
+
+Use 2^17 for the proposal scale and pack the verified shares in
+17 bits. At 2^16 there are 40 underfunded groups. At 2^17 all 631
+groups from 9,704 cases pass, without exceptions. Each of the 75
+positive quotas dominates its sum of decoded grants. The smallest
+grant minus pooled cost in numerator units is 5,162,284,445,889,980,832,856.
+These units depend on the load. The minimum relative margin is above
+18 parts per million. The resulting Lean proposal is 4,896 raw bytes.
+The exact consumer is the statement of grant_tickets above with
+the binder a removed and its occurrence at k,q replaced by
+`proposedShares k q`. Apply `grant_tickets proposedShares` directly.
+
+Run from the repository root.
+
+```sh
+python3 -I -B docs/reduction/scripts/InteriorPool2752.py --bills > bills.log
+python3 -I -B docs/reduction/scripts/InteriorShares2752.py bills.log Uniform2752InteriorShareWord.lean
+```
+
+The first command emits the strict replay with the integer costs,
+quotas and weights. Its 709 lines have SHA256
+`bfc189cec8cc8975053346347ebd5b1f34becfbd1e978283952e87b4ddecc209`.
+The second strips the added fields and checks the original strict log
+hash. It reconstructs each grant after decoding, checks coverage and
+the integer sum inequality, and optionally writes a new Lean file.
+The two stdout lines have SHA256
+`e0c8d43c08cb61ea08a40dc2f245c5514b5277b91049c46f2eaad087117d24d7`.
+The file has SHA256
+`956b422268eb6106df56c2414918a8f6ed77e1b63ab3f3b9dc4fab08aed0f6ef`.
+
+The physical member inequalities are still hypotheses. This replay
+only compares integers from the strict evaluator to decoded grants.
+Neither the support of the Finset in Lean nor the physical cost
+bound is established by the Python calculation.
