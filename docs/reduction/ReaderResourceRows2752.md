@@ -93,3 +93,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.67 | Reuse scalar selector totals after ScalarSuffix on selectorBill only | 3 | astra-w21 | high | b672fff03 ReaderSelector2752.md | 0 | +18000 | −150 |
 | W21.68 | Use materialized scalar radii for 1 ≤ k ≤ 8 after W21.67 and RadiusRebuild | 3 | astra-w21 | high | abdfd5e4d ReaderRadBill2752.md | 0 | +14000 | −75 |
 | W21.69 | Pack exact FullLow scalar and radius dots by parity after W21.68 | 3 | astra-w21 | high | f529a5c0e ReaderParityDot2752.md | 0 | +26000 | −80 |
+| W21.70 | Shorter signer labels and capped cross-file references beyond W22.SN only | 2 | astra-w21 | high | c46c0acec ReaderCrossNames2752.md | 0 | −10000 | 0 |
