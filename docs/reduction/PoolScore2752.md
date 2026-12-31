@@ -1,7 +1,7 @@
 # The score of the final pool
 
 Use the namespace and opens of Uniform2752NoncePoolScope with the
-ReaderCharge and ReaderCharge.Log namespaces and Short2755.Windows
+Strong2754P and ReaderCharge namespaces and Short2755.Windows
 (biasFactor). Specialize the preparation in [ShellInstalled](ShellInstalled2752.md)
 at the given pool. The transfer is valid on every scope, so it also
 applies if the owner needs extra coordinates fixed before the pool.
@@ -32,11 +32,8 @@ Preparation.transfer with scope_log and scope_honest. Proof irrelevance
 identifies PopulationScope.sites with scope_request on its domain.
 The bound uses the supplied draw on every row including fallback.
 
-A domain containing honest and adversarial queries need not contain
-every query of index zero by set theory alone. For example two
-footprints equal to a singleton can miss a different word. No claim
-that the actual footprints miss a word follows. If using visitedUniform,
-either establish the extra inclusion for that scope or enlarge extra
-before constructing the physical population and its representation.
+For this application scope_log composed with log_book_sub gives
+Bank.book inclusion. Hence Bank.included supplies every index-zero
+query to the owner as explained in [VisitedUniform](VisitedUniform2752.md).
 The score theorem uses neither that inclusion nor any pre-exchange
 counting claim. Completeness and the matching GridBounds remain inputs.
