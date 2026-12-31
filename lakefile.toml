@@ -2033,6 +2033,7 @@ globs = [
   "CacheSliceTab936",
   "CacheSliceTab96",
   "CacheSliceTab960",
+  "CacheSliceWeights2752",
   "CacheSlices2752",
   "CandidateHonestReadback",
   "CandidateKeygenCharge",

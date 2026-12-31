@@ -66,8 +66,17 @@ def emit(name, text):
 
 steps = [x-y for x, y in zip(indices, [0]+indices)]
 assert list(accumulate(steps)) == indices
+formula = runpy.run_path(str(root / 'docs/reduction/scripts/CacheWeights2752.py'))['formula']
+params = []
+for tag in sorted({i//343 for i in indices}):
+    s, m = tag//5 % 5, tag % 5
+    names = ([f'markC_{m}', f'markA_{s}{m}', f'markB_{s}{m}'] if tag >= 275 else
+             ['central', f'front{s}{m}', f'back{s}{m}'])
+    assert all(formula[n] < 2**132 for n in names)
+    params.append('(' + str(tag) + ',' + ','.join(hex(formula[n]) for n in names) + ')')
+assert len(params) == 28
 emit('CacheSliceSource2752', f'''import CacheSlices2752
-import CacheBatch2752
+import CacheSliceWeights2752
 import ImageStreamCodec2752
 
 namespace Alias29.FastRows.Slices
@@ -83,19 +92,18 @@ private def indices (ds : List Nat) : List Nat := Id.run do
     ks := i :: ks
   return ks.reverse
 
-private def groups : List (Nat × Nat × Nat) := {groups}
+private def groups : List (Nat × Nat × Nat × Nat) := [{','.join(params)}]
 
 private def gridValues (ks : List Nat) : List Nat :=
-  groups.flatMap fun (b,s,m) =>
-    let args := (ks.filter fun i => i/343 == 25*b + 5*s + m).map fun i =>
+  groups.flatMap fun (p, forms) =>
+    let args := (ks.filter fun i => i/343 == p).map fun i =>
       let q := key i
       (q.k, q.a, q.c)
-    CacheBatch2752.batch b s m args
+    CacheSliceWeights2752.batch p forms args
 
 private def proposals : List Row :=
   let ks := indices ({streams(steps)})
-  let ms := {streams(marked)}
-  ks.zip (gridValues ks ++ ms)
+  ks.zip (gridValues ks)
 
 def rows : List Row := (eval% proposals)
 theorem rows_count : rows.length = 978 := by rfl

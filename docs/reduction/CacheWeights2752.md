@@ -38,7 +38,7 @@ following are the intended interfaces in CacheSliceWeights2752.
 ```lean
 theorem split_term (x tail : Nat) (h : x < 4096) :
     (x + 4096*tail) % 4096 = x ∧ (x + 4096*tail) / 4096 = tail
-def batch (prefix : Nat) (forms : Nat × Nat × Nat)
+def batch (p : Nat) (forms : Nat × Nat × Nat)
     (args : List (Nat × Nat × Nat)) : List Nat
 ```
 
