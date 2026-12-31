@@ -302,3 +302,21 @@ i=h=2, the direct maxima and the 25 nonzero route buckets
 sum to the same literal in slice_check. This checks the
 selected numerical input. It does not check the Lean
 theorem or extrapolate to the complete Front population.
+
+### Direct numerical replay of complete Front menus
+
+The same early sieve supplies an independent check of the mask
+representation in W23's FrontMask at a5b640126. Its 352,211
+records form 84,457 complete keys and 109,725 partial menus
+grouped by first arc, with 231 distinct terms. Of the complete
+keys, 9,929 occur in several chunks. The decoded bitwise union
+equals the direct term set at every key.
+
+For column 1 and h=2 at q=29 and r=66, the two representations
+give identical weighted maxima at each deletion level. Rounding
+each of the three level sums and adding them reproduces the
+RetainedFrontExtraR66 literal at 3ebc95883. Summing the chunk
+maxima before those same roundings gives a strictly higher value
+in this coordinate. scripts/ReaderFrontMaskCross2752.py replays
+this check for W19.09. The census deltas and Lean status are
+unchanged.

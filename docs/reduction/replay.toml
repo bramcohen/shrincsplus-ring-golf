@@ -2448,3 +2448,9 @@ note = "ReaderTradeCensus2752.md"
 needs = ["git"]
 commits = ["3ebc9588313a461fe839d02c28a575bafeb3e74a", "29a5e9dabb3cc6c9f9857998b91ebd13d08d18a6"]
 lines = ["prefixes 7 keys 68 records 72 nonzero buckets 25", "slice value 40700010252424606118271243117028241221392426722859314265331675"]
+
+[ReaderFrontMaskCross2752]
+note = "ReaderTradeCensus2752.md"
+needs = ["git"]
+commits = ["3ebc9588313a461fe839d02c28a575bafeb3e74a"]
+lines = ["records 352211 keys 84457 partial menus 109725 terms 231 shared keys 9929", "coordinate 3442610944146319105214430211828433878598452819541298900717370223 sum of partial maxima would give 4431741253457020905835193878524298479326731766108929808654039915"]
