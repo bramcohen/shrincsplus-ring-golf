@@ -50,3 +50,27 @@ This yields the middle conjunct of tests. The last is unchanged.
 Apply native_bounds with A = proposal q u after validation. This gives
 the existing three readout inequalities. Neither success of the Boolean
 on those forty proposals nor a resource bound follows from this theorem.
+
+## Metadata enumeration
+
+Run `python3 -I -B docs/reduction/scripts/ProductProposal2752.py`.
+Optionally pass the pinned edge serialization as the only argument.
+The 41 lines have SHA256
+`e1a5e363fd686defc9738756faad02b8d86ca501372b6f332a88e1f556e9720a`.
+
+Across all 440 step layers, 437,858 supported rows give 5,218,255
+terms but only 977,141 distinct contraction lookups when shared within
+each layer. Each term has an active core and shift. All indices fit since
+the entire state count times three roles times the shift multiplicity
+fits the bank depth, using the existing inverse rank test. The check
+also ranges over unused active cores. For 982,150 active cores before
+shift expansion, all 10,982,006 edge occurrences satisfy successor
+support and the shift limit. These totals count repeated cells even
+when computation was cached.
+
+The term enumeration can set all discarded radii to zero because those
+entries affect only the separate payment. For this enumeration only,
+replace x and y by x+y and zero inside offers. Its term calculation
+uses x and y only through their sum. The core lookup and successor test
+still use the original ordered pair. This tests the finite metadata
+conditions independently of the packed value checks in ProductNative.
