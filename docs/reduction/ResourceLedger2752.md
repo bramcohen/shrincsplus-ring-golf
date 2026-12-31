@@ -72,12 +72,13 @@ SHA256 of redirects.tsv is
 The queue report capsplit3_costs.tsv for job
 `P-20261230T032701-primary-capsplit3` has 846 unique module names.
 Sum seconds and maximize peak_GB, keeping the report's units.
-845 successful rows total 140,898 seconds. ScalarCellsC contributes
-1,977 seconds of unsuccessful work. These observations include neither
-a complete build nor a complete replay. The 651 FinalPProduct rows
-alone total 125,184 serial seconds, including the failure. At perfect
-two-way parallelism even the 123,207 successful seconds would take
-61,603.5 seconds. This work would exceed the wall limit before the
+Checking logs and compiled outputs as in WholeStatus2752 at
+2598869cb gives 844 successful rows totaling 139,469 seconds.
+ScalarCellsC and E failed after 1,977 and 1,429 reported seconds.
+E was incorrectly flagged successful. The 651 FinalPProduct rows
+total 125,184 serial seconds including both failures. At perfect
+two-way parallelism even the 121,778 successful seconds would take
+60,889 seconds. This work would exceed the wall limit before the
 rest of the proof. The peak is 16982622208 B in ScalarCellsD.
 Use the [joint verdict](GateVerdict2752.md) for corrected raw RSS
 units, compatible changes and the remaining projected gaps.

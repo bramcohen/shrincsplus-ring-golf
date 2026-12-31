@@ -24,6 +24,8 @@ These are the contest’s submission limits.
 
 ### Alternative scenarios
 
+The partial CPU model retains 1,325.22 s to failure for ScalarCellsE as a placeholder. Only 588 retained Product runs succeeded, totaling 82,506.79 CPU s. C and E require new measurements. See WholeStatus2752 at 2598869cb.
+
 | Scenario | Source Δ B | Checking delta | Peak delta | Scope |
 |---|---:|---|---|---|
 | Signer bypass and 117 groups | −1,008,719 | +673.92 CPU s plus proofs | unknown | 58 bypasses with repriced headers and grouping. Still 8,872,082 B over. |
@@ -31,7 +33,7 @@ These are the contest’s submission limits.
 | Signer plus Walk | +1,036,509 | +1,036.80 fixed CPU s before body changes | unknown | Signer option plus CW3, OW, PX, WF and 63 Walk groups. Ten absent files estimated. Still 10,917,310 B over. |
 | Signer plus small Walk | +310,784 | +979.20 fixed CPU s before body changes | unknown | LT, WQ, WQB, WS5 and 53 groups. Four absent files estimated. Still 10,191,585 B over. |
 | All citations with HT | +1,564,714 | unknown | unknown | Replaces the four-root signer inventory. Still 11,445,515 B over. |
-| Serialize six large jobs | unchanged | +3,572.315 wall s | paired bound retained | Same partial work with 7,144.63 idle CPU s. |
+| Serialize five successes and E placeholder | unchanged | +3,572.315 wall s | paired bound retained | Same partial work with 7,144.63 idle CPU s. |
 | Unrestricted top pair | unchanged | unknown | +7.518 GiB | 31.442 GiB before sharing. Rejected. |
 | Product redesign with all pilots | unchanged | −45,376.514 CPU s | unknown | Target reduction of 46,574.514 CPU s less 1,198 CPU s of pilot ceilings. Missing work still unpriced. |
 | TR1 · family estimates | unchanged | −17,680.47 CPU s | unknown | 96,762.09 CPU s using planning floors for residual families. |
@@ -4910,7 +4912,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 11.1.1 | Identify the measured modules and distinguish stopped jobs | 11.1 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | 30,600 s | 57,221.28 wall s ideal · partial | 21,221.28 s over | measurement | — | @G0 | @G0 | @G0 | — |
 | 11.1.2 | Separate time in reused dependencies from time in the submitted closure | 11.1 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 11.5 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 11.1.3 | Use 600 minutes wall on two CPUs for build, export and kernel replay | 11.1 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 11.5 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
-| 11.2 | Reduce the 83832.01 CPU s across 589 successful Product modules | 11 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | 6,500 s | 83832.01 CPU s · partial | redesign | measurement | — | @G1 | @G1 | @G1 | — |
+| 11.2 | Reprice 588 successful Product modules plus failed C and E | 11 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | 6,500 s | 82506.79 CPU s + 1325.22 E placeholder | redesign | measurement | — | @G1 | @G1 | @G1 | — |
 | 11.2.1 | Fold the scalar selector before maximizing | 11.2 | 5 | W23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 | 400 s | 8,344 s · C incl. failure | serious | proof | — | @G1 | @G1 | @G1 | — |
 | 11.2.1.1 | Check survivorTotals lookup at i+j | 11.2.1 | 5 | W23 | low | S | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 | included in 11.5 | not measured | redo | proof | — | @G1 | @G1 | @G1 | — |
 | 11.2.1.2 | Record time and status for validation of selected_exactRad_le on the common selector | 11.2.1 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 11.5 | pending | measure | measurement | — | @G1 | @G1 | @G1 | — |
@@ -4929,7 +4931,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 11.4.4.2 | Record export and compare scalar and store statements, both Narrow consumers, closed target and allowed axioms | 11.4.4 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 11.5 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 11.4.4.3 | Record kernel replay completion and the wall clock end time | 11.4.4 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 11.5 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 11.5 | Build and replay allocation · Total | 11 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only · [GateVerdict2752](GateVerdict2752.md) 02b9886df | 30,600 s | 57,221.28 wall s ideal · partial | 21,221.28 s over | proof | — | @G0 | @G0 | @G0 | — |
-| 11.5.1 | Build and replay allocation · FinalPProduct | 11.5 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 6,500 s | 83832.01 CPU s · partial | redesign | proof | — | @G1 | @G1 | @G1 | — |
+| 11.5.1 | Build and replay allocation · FinalPProduct | 11.5 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 6,500 s | 82506.79 CPU s + 1325.22 E placeholder | redesign | proof | — | @G1 | @G1 | @G1 | — |
 | 11.5.1.1 | Build and replay allocation · Product cells excluding guard bundles | 11.5.1 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 4,000 s | 89,206 s · C | serious | proof | — | @G1.1 | @G1.1 | @G1.1 | — |
 | 11.5.1.1.1 | Build and replay allocation · Load 6 width 16 · 1.6.2.1 | 11.5.1.1 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 100 s | 849.31 s · R 11/11 | serious | proof | — | @G1.1.1 | @G1.1.1 | @G1.1.1 | — |
 | 11.5.1.1.2 | Build and replay allocation · Load 7 width 16 · 1.6.2.2 | 11.5.1.1 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 100 s | 516 s · C | serious | proof | — | @G1.1.2 | @G1.1.2 | @G1.1.2 | — |
@@ -5347,7 +5349,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 406 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 407 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5519,7 +5521,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | 11.7.12 | Signer checks · provisional | neutral | 0 | 6144 | −4.45 | high | proposed | W2 · StepCensusA52752 3e68fde7a |
 | 11.7.13 | W21.44 · Implicit 239 and deletion 20 vs tight 624 | buy | −10891 ticks | ? | −1973 | high | proposed | W23 · ImplicitSweep2752 e4d24fb1c · 271b49ae3 ReaderSweep2752.md |
 | 11.7.14 | WalkCombinedAge · 21301 vs 1100 loop seconds · slower | spend | ? | ? | 20201 | high | rejected | W17 · WalkCombinedCost2752 e7750f708 · LowBillTrades2752 23ed56d2e |
-| 11.7.15 | Serialize six oversized Product jobs · extra idle CPU seconds | neutral | 0 | 0 | 7144.63 | high | proposed | W23 · [GateVerdict2752](GateVerdict2752.md) 02b9886df |
+| 11.7.15 | Serialize five oversized successes and E placeholder · extra idle CPU seconds | neutral | 0 | 0 | 7144.63 | high | proposed | W23 · [GateVerdict2752](GateVerdict2752.md) 02b9886df |
 | 11.7.16 | Mixed 60 variable 150 · optimistic paired gap 25269.02 CPU s plus 7373r · replacement cost | spend | same bill | 24000 | 8127.552 | high | proposed | W17 · AreaMix2752 37d1a1ae0 |
 | 11.7.17 | W21.20 · PM group metadata for 5138 edges · retain lookup validation | neutral | 0 | 14000 | 0 | med | proposed | W21 · ReaderMetadata2752 fe7149ad3 |
 | 11.7.18 | F before weakening | buy | −4.579066021 | 4096 | 2 | high | proposed | W17 · LowBillMix2752.md d4db32c43 · 10.7.4 / 11.5.4 |
@@ -5579,7 +5581,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | 11.7.72 | W22.PS · Product stride alternative to RS | neutral | 0 | +12000 | 0 | high | proposed | W22 · NonceProductStride2752 657f0d44e |
 | 11.7.73 | Price a common pointer induction over distinct lower and heap capacity schedules | neutral | 0 | 2048 | −15.21 | high | audited | W2 · bramcohen/w2-a5-census 4592acc71 SignerSpecialize2752.md · 7.10.2.4 |
 | 12.6.1 | Unrestricted two largest jobs · 7.442 GiB over · 31.442 GiB | neutral | 0 | 0 | 0 | high | rejected | W23 · [GateVerdict2752](GateVerdict2752.md) 02b9886df · ProjectionTrees2752 cc72bfe98 · ReaderQuartet2752 029d8d5e5 |
-| 12.6.2 | Six exclusive jobs and 4 GiB other use · 23.924 GiB | neutral | 0 | 0 | 7144.63 | high | proposed | W23 · [GateVerdict2752](GateVerdict2752.md) 02b9886df · ProjectionTrees2752 cc72bfe98 · ReaderQuartet2752 029d8d5e5 |
+| 12.6.2 | Five exclusive successes, E placeholder and 4 GiB other use · 23.924 GiB | neutral | 0 | 0 | 7144.63 | high | proposed | W23 · [GateVerdict2752](GateVerdict2752.md) 02b9886df · ProjectionTrees2752 cc72bfe98 · ReaderQuartet2752 029d8d5e5 |
 | 12.6.3 | Split scalar cells and FullLow shape checks · ? GiB | neutral | 0 | 0 | 0 | high | proposed | W23 · [GateVerdict2752](GateVerdict2752.md) 02b9886df · ProjectionTrees2752 cc72bfe98 · ReaderQuartet2752 029d8d5e5 |
 | 12.6.4 | Check worst packed Product quartet and Load blocks · ? GiB | neutral | 0 | 0 | 0 | high | proposed | W23 · [GateVerdict2752](GateVerdict2752.md) 02b9886df · ProjectionTrees2752 cc72bfe98 · ReaderQuartet2752 029d8d5e5 |
 | 10.10.92 | Walk WH · share complete matching initial scopes after CW3, OW, PX and WF · minifier overlap | neutral | 0 | −120000 | 0 | high | proposed | W20 · WalkHeaders2752 6ecad79b0 |
@@ -5761,3 +5763,4 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.37 | Alias29MEval declarations · original checks only, reprice after W19.35–36 | neutral | 0 | −32000 | 45 | high | proposed | W19 · ReaderMarkForms2752 e943055fa |
 | W21.65 | Transpose FullLowShape4/5 · extra idle benefit only if isolated | neutral | 0 | 30000 | −400 | high | proposed | W21 · ReaderCenter2752 1a848a9ca |
 | W21.66 | Group FullLowShape0–3 by entrant | neutral | 0 | 16000 | −350 | high | proposed | W21 · ReaderEntrant2752 9e9bef727 |
+| WST | Require clean log and compiled artifact · E is a failed run | neutral | 0 | 0 | 0 | high | audited | W20 · WholeStatus2752 2598869cb |
