@@ -26,8 +26,9 @@ Repeat with pos at 4320. In each case use BitVec.eq_of_toNat_eq
 to recover a word equality oriented from b to a.
 
 For the target use the *physical* first seek of each front. At
-0x18f0 the saved interval test is 6352 between 6352 - 32 and
-6352 + 48, distinct from 6360. Thus f.pair.first.ready.saved
+0x18f0 the address has toNat 6384. It lies in the closed interval
+from 0x18d0 (6352) to 0x1920 (6432) and differs from the excluded
+0x18f8 (6392). Thus f.pair.first.ready.saved
 identifies the word at a with that at s. The corresponding
 equality for g identifies A with S. Since readTarget is just
 toNat at that address, g.target, carry and f.target.symm give
