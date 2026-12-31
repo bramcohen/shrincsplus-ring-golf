@@ -67,3 +67,14 @@ This is prospective savings against duplicating the traversal,
 not a discount on the existing inventory. Validate the generic
 theorem's elaboration cost before using any savings. No trade
 is assigned to the subordinate rows to avoid counting it again.
+
+## Directed trade flag
+
+| Row | Direction | Δ μG | Δ s | Δ B | Baseline |
+|---|---|---:|---:|---:|---|
+| 2.4.3 | spend | 0 | −66 | −24000 | Two separate traversal transcriptions |
+
+Zero spend identifies reuse without a probability debit. There
+is no corresponding buy on this row. Duplicating an identical
+argument cannot improve its bound. Keep this saving out of a
+pair unless both copies occur in the pair's starting inventory.
