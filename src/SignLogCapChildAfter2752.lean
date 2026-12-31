@@ -1,4 +1,8 @@
-import SignLogCapChildCountArrival2752
+import SignLogCapChildCounted2752
+import SignLogCapChildCut2752
+import SignLogCapChildCutBank2752
+import SignLogCapChildPending2752
+import SignLogCapReadyInsert2752
 
 /-! See docs/reduction/SignLogCapChildInsert2752.md, "Root cut and continuation". -/
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert

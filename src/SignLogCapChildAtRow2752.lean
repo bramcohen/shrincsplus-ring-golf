@@ -1,5 +1,6 @@
+import SignLogCapChildRowHeld2752
+import SignLogCapPairReload2752
 import SignOwnerLazyScan
-import SignLogCapChildDrawHeld2752
 
 /-! See docs/reduction/SignLogCapChildInsert2752.md, "One recursive extension".
 The row facts are those of SignOwnerLazyEntry, with the owner prefix

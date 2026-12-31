@@ -1,5 +1,5 @@
+import SignLogCapDescendant2752
 import SignLogCapChildFilter2752
-import SignLogCapChildSuspend2752
 
 /-! See docs/reduction/SignLogCapChildInsert2752.md, "Suspension invariant". -/
 namespace Alias29.U2752.Signer.Scan.Stores.Owner.Lazy
