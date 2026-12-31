@@ -101,7 +101,7 @@ theorem Listed.turn {r : RawTable} {H h : Hash} {c st n : ℕ} {es : List Node} 
   refine ⟨?_,rest.parts.1⟩
   have ok := sched q mem _ tag
   change cls q = _ at tag
-  rw [ok,mixed,UpperWalk.mix,tag]
+  rw [ok,mixed,Uniform2752.Reader.PM.UpperWalk.mix,tag]
   rfl
 
 #print axioms Listed.parts
