@@ -1,6 +1,6 @@
 import ReaderInstalledReceiptSelect2752
 
-/-! Specialize R9aPayment to the logged first seek. See ReaderInstalledProducer2752 §41. -/
+/-! Specialize R9aPayment to the logged first seek. See ReaderInstalledProducer2752 §§41, 51. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Reload
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
@@ -25,7 +25,7 @@ structure LinkedReceiptCallbacks (x : Paid) (d : Height) (c : ℕ → ℕ) (q : 
   empty : ∀ {s t u v i j}, Reach x d c q l r ys s t [] →
     BucketState d c s t [] q → RootScan x.h x.p d c s t u v [] q →
     Moved d c u v i j → Held a b i j →
-    receiptBudget x.h x.p (LinkedSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)
+    orderBudget x.h x.p x.caller (LinkedSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)
 variable {x : Paid} {d : Height} {c : ℕ → ℕ} {q : Word} {s t u v : MachineState}
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Reload
 
@@ -49,7 +49,7 @@ theorem linkedReceiptLoop (f : Front x e w target y z a b) (launch : Launch x e 
     (cont : LinkedReceiptCallbacks x d c q a b l r ys B) (room : 84845 ≤ B)
     (s t : MachineState) (xs : List Word) (reach : Reach x d c q l r ys s t xs)
     (held : Held a b s t) (st : BucketState d c s t xs q) :
-    receiptBudget x.h x.p (LinkedSelection x) s t (B+18+40*slots s+credit s) (B+18+40*slots s+credit t) := by
+    orderBudget x.h x.p x.caller (LinkedSelection x) s t (B+18+40*slots s+credit s) (B+18+40*slots s+credit t) := by
   induction xs generalizing s t with
   | nil =>
     obtain ⟨u,v,scan⟩ := rootScan x.h x.p st.inv st.left.caller.scan st.right.caller.scan
@@ -59,7 +59,7 @@ theorem linkedReceiptLoop (f : Front x e w target y z a b) (launch : Launch x e 
     have same : slots i = slots s := by
       unfold slots
       rw [step.left.quiet.number,scan.walk.left.quiet.number]
-    exact (scan.walk.prependReceipt (step.prependReceipt next)).weaken (by omega) (by omega)
+    exact (scan.walk.prependOrder (step.prependOrder next)).weaken (by omega) (by omega)
   | cons p xs ih =>
     obtain ⟨u,v,scan⟩ := rootScan x.h x.p st.inv st.left.caller.scan st.right.caller.scan
       st.first st.second st.live
@@ -81,7 +81,7 @@ theorem linkedReceiptLoop (f : Front x e w target y z a b) (launch : Launch x e 
       omega
     let L := B+39+40*(slots s-1)
     have enough : 84845 ≤ L := by unfold L; omega
-    have offer : receiptBudget x.h x.p (LinkedSelection x) (atOffer d u) (atOffer d v)
+    have offer : orderBudget x.h x.p x.caller (LinkedSelection x) (atOffer d u) (atOffer d v)
         (L + credit (atOffer d u)) (L + credit (atOffer d v)) := by
       apply f.linkedOfferPairReceipt launch logged ready init keep roots left right more enough enough
       · intro i j dl dr hit hit'
@@ -93,8 +93,8 @@ theorem linkedReceiptLoop (f : Front x e w target y z a b) (launch : Launch x e 
         have path := ih (reload d i) (reload d j) (.next reach st scan dl dr gl gr)
           (reloads.held now) newState
         have same : slots (reload d i) = slots i := rfl
-        exact (reloads.prependReceipt path).weaken (by unfold L; omega) (by unfold L; omega)
-    exact (scan.walk.prependReceipt (step.prependReceipt offer)).weaken (by unfold L; omega) (by unfold L; omega)
+        exact (reloads.prependOrder path).weaken (by unfold L; omega) (by unfold L; omega)
+    exact (scan.walk.prependOrder (step.prependOrder offer)).weaken (by unfold L; omega) (by unfold L; omega)
 
 #print axioms linkedReceiptLoop
 
@@ -105,7 +105,7 @@ theorem linkedReceiptBucketLoop (f : Front x e w target y z a b) (launch : Launc
     (init : nextBank .ht0 x.v) (tree : rootTree d = x.caller)
     (cont : LinkedReceiptCallbacks x d c q a b l r ys B) (room : 84845 ≤ B)
     (held : Held a b l r) (st : BucketState d c l r ys q) :
-    receiptBudget x.h x.p (LinkedSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) :=
+    orderBudget x.h x.p x.caller (LinkedSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) :=
   linkedReceiptLoop f launch logged ready init tree cont room l r ys .start held st
 
 #print axioms linkedReceiptBucketLoop
@@ -144,8 +144,8 @@ theorem linkedReceiptBucketReads {a b e w y z : MachineState} {target B : ℕ}
     (empty : ∀ {s t u v i j}, Reach x h c q l r ys s t [] →
       BucketState h c s t [] q → RootScan x.h x.p h c s t u v [] q →
       Moved h c u v i j → Held a b i j → Sound A c L i j →
-      receiptBudget x.h x.p (LinkedSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
-    receiptBudget x.h x.p (LinkedSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
+      orderBudget x.h x.p x.caller (LinkedSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
+    orderBudget x.h x.p x.caller (LinkedSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
   refine linkedReceiptBucketLoop f launch logged ready init (by rw [eq,x.rootTree_eq]) ⟨?_,?_⟩ room held st
   · intro s t u v i j p xs path now scan _ _ _ _ _
     exact (live.reach path).hit eq now scan

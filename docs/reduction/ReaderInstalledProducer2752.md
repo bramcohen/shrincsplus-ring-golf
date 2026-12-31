@@ -2183,3 +2183,7 @@ PaidOrder with the selection before prepending the entry runs. This
 avoids requiring the order to start before the counters are initialized.
 The retry branch is unchanged. Unpack the result exactly as in §41,
 with paidSplitForward recovered by projection.
+
+ReaderInstalledReceiptSelect through ReaderInstalledReceiptSplit now
+carry the model order and derive paidOrdered. The previous interface
+paidSplitForward follows by projection. Verification pending.

@@ -1,6 +1,6 @@
 import ReaderInstalledReceiptIndex2752
 
-/-! Specialize R9aPayment to the logged first seek. See ReaderInstalledProducer2752 §41. -/
+/-! Specialize R9aPayment to the logged first seek. See ReaderInstalledProducer2752 §§41, 51. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -27,7 +27,7 @@ variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {x : Paid} {a b : MachineStat
   {B M : ℕ}
 
 def LinkedReceipts (x : Paid) (s t : MachineState) (B : ℕ) :=
-  receiptBudget x.h x.p (LinkedSelection x) s t (B+40*slots s+credit s) (B+40*slots s+credit t)
+  orderBudget x.h x.p x.caller (LinkedSelection x) s t (B+40*slots s+credit s) (B+40*slots s+credit t)
 
 def LinkedSmallerReceipts (x : Paid) (h : Height) (a b : MachineState) (B : ℕ) :=
   ∀ {s t M}, M < B → Held a b s t → Boundary x h s t M → LinkedReceipts x s t M
@@ -43,7 +43,7 @@ theorem LinkedReceipts.prepend (tail : LinkedReceipts x u v M) (walk : OwnerWalk
     (price : M+n ≤ B) : LinkedReceipts x s t B := by
   have same : slots u = slots s := congrArg BitVec.toNat walk.left.quiet.number
   unfold LinkedReceipts at *
-  exact (walk.prependReceipt tail).weaken (by omega) (by omega)
+  exact (walk.prependOrder tail).weaken (by omega) (by omega)
 
 #print axioms LinkedReceipts.prepend
 
@@ -98,12 +98,11 @@ theorem LinkedReceiptProgress.run (p : LinkedReceiptProgress x h a b) (B : ℕ) 
 
 theorem linkedInitialReceipts (f : Front x d w target y z a b)
     (rows : OrdinaryRows x a) (p : LinkedReceiptProgress x (height x.p) a b) :
-    receiptBudget x.h x.p (LinkedSelection x) a b 666311421 (CYCLE_LIMIT - 33688580) := by
+    orderBudget x.h x.p x.caller (LinkedSelection x) a b 666311421 666311421 := by
   have path := p.run _ f.held (.seek (startSeek f rows))
   have limit := Reserve.initialRank f.pair.first f.vacant.1 (beginAt a)
   unfold LinkedReceipts at path
   rw [f.fresh.1.amount.1,f.fresh.1.amount.2.2,f.fresh.2.amount.2.2] at path
-  have large : 666311421 ≤ CYCLE_LIMIT - 33688580 := by decide
   exact path.weaken (by omega) (by omega)
 
 #print axioms linkedInitialReceipts

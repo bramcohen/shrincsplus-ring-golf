@@ -1,6 +1,6 @@
 import ReaderInstalledReceiptBuckets2752
 
-/-! Specialize R9aPayment to the logged first seek. See ReaderInstalledProducer2752 §41. -/
+/-! Specialize R9aPayment to the logged first seek. See ReaderInstalledProducer2752 §§41, 51. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -36,8 +36,8 @@ theorem linkedReceiptBucketContext {a b e w y z : MachineState} {target B : ℕ}
     (empty : ∀ {s t u v i j}, Reach x h c q l r ys s t [] →
       BucketState h c s t [] q → RootScan x.h x.p h c s t u v [] q →
       Moved h c u v i j → Held a b i j → Sound A c L i j → Context h x.p i j →
-      receiptBudget x.h x.p (LinkedSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
-    receiptBudget x.h x.p (LinkedSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
+      orderBudget x.h x.p x.caller (LinkedSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
+    orderBudget x.h x.p x.caller (LinkedSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
   apply linkedReceiptBucketReads f launch logged ready init eq room held st live
   intro s t u v i j path now scan moved keep sound
   exact empty path now scan moved keep sound ((ctx.reach path).empty now scan moved)
@@ -81,8 +81,8 @@ theorem linkedReceiptBucketDirectory {a b e w y z : MachineState} {target B : �
     (empty : ∀ {s t u v i j}, Reach x h c q l r ys s t [] →
       BucketState h c s t [] q → RootScan x.h x.p h c s t u v [] q →
       Moved h c u v i j → Held a b i j → Sound A c L i j → Context h x.p i j → Directory A c i j →
-      receiptBudget x.h x.p (LinkedSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
-    receiptBudget x.h x.p (LinkedSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
+      orderBudget x.h x.p x.caller (LinkedSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
+    orderBudget x.h x.p x.caller (LinkedSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
   apply linkedReceiptBucketContext f launch logged ready init eq room held st live ctx
   intro s t u v i j path now scan moved keep sound next
   exact empty path now scan moved keep sound next
@@ -128,8 +128,8 @@ theorem linkedReceiptBucketExit {a b e w y z : MachineState} {target B : ℕ}
     (small : n+1 < 2^21) (draw : Drawn c 1 n)
     (empty : ∀ {i j}, Held a b i j → Sound A c L i j → Context h x.p i j →
       Directory A c i j → Origins x h A c L i → RootExit x h A c i j → Update l i 1 0 →
-      receiptBudget x.h x.p (LinkedSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
-    receiptBudget x.h x.p (LinkedSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
+      orderBudget x.h x.p x.caller (LinkedSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
+    orderBudget x.h x.p x.caller (LinkedSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
   apply linkedReceiptBucketDirectory f launch logged ready init eq room held st live ctx dir
   intro s t u v i j path now scan moved keep sound next tables
   exact empty keep sound next tables
@@ -178,8 +178,8 @@ theorem Context.linkedIndexedReceipt {B : ℕ} (ctx : Context h x.p s t) (eq : h
       (∃ stage q val, Pending h A c j s stage (x.h (request s)) ∧
         Terminal h A c stage j q ∧ Linked h stage u j q val) →
       IndexedPair h A c L x.p s t u v j n (k+r+1) →
-      receiptBudget x.h x.p (LinkedSelection x) u v (B+credit u) (B+credit v)) :
-    receiptBudget x.h x.p (LinkedSelection x) s t (B+2613+credit s) (B+2613+credit t) := by
+      orderBudget x.h x.p x.caller (LinkedSelection x) u v (B+credit u) (B+credit v)) :
+    orderBudget x.h x.p x.caller (LinkedSelection x) s t (B+2613+credit s) (B+2613+credit t) := by
   obtain ⟨i,o,enter,st⟩ := ctx.childPair ok x.h l m child draw room same
   have tables := dir.pending ctx.desc st l.space m.space
   obtain ⟨items,ends,table,live,keys⟩ := tables j child
@@ -187,18 +187,18 @@ theorem Context.linkedIndexedReceipt {B : ℕ} (ctx : Context h x.p s t) (eq : h
   obtain ⟨u,v,walk,lu,rv,out,yes,no⟩ := headWrite x.h x.p head st.sound.book.frames child
     st.first st.second st.low st.high (st.context.desc.head child) st.left.roomAfter table
     (fun i y hy => (live i y hy).index st.sound.book.left child)
-  suffices tail : receiptBudget x.h x.p (LinkedSelection x) u v (B+3+credit u) (B+3+credit v) from
-    by rw [show B+2613 = B+3+2568+42 by omega]; exact enter.prependReceipt (walk.prependReceipt tail)
+  suffices tail : orderBudget x.h x.p x.caller (LinkedSelection x) u v (B+3+credit u) (B+3+credit v) from
+    by rw [show B+2613 = B+3+2568+42 by omega]; exact enter.prependOrder (walk.prependOrder tail)
   by_cases accept : Accept i (items (childTag (x.h (request s)))) 256
   · obtain ⟨pc,changed⟩ := yes accept
     obtain ⟨save,⟨q',val,term,link⟩,pair⟩ := st.accepted x.h l m draw head tables table live keys lu rv out accept pc changed
-    exact save.prependReceipt (next (save.held (walk.held (enter.held keep)))
+    exact save.prependOrder (next (save.held (walk.held (enter.held keep)))
       (pair.left.control one) (pair.right.control two)
       (save.left.quiet.number.trans (walk.left.quiet.number.trans enter.left.quiet.number))
       ⟨_,q',val,st.left,term,link⟩ pair)
   · have size : 3 < h.count := by cases h <;> decide
     have pc := (no accept).1
-    exact heapZero x.h x.p (st.left.miss eq one (l.active (by omega)) lu out.left pc)
+    exact heapOrderZero x.h x.p (st.left.miss eq one (l.active (by omega)) lu out.left pc)
       (st.right.miss eq two (m.active (by omega)) rv out.right (out.pc.trans pc))
       (by omega) (by omega)
 
@@ -246,8 +246,8 @@ theorem IndexedPair.linkedBucketReceipt {a b' e w y z : MachineState} {target B 
     (empty : ∀ {i o}, Held a b' i o → Sound A (bump c j 1) L i o → Context h x.p i o →
       Directory A (bump c j 1) i o → Origins x h A (bump c j 1) L i →
       RootExit x h A (bump c j 1) i o → Update s i 1 0 →
-      receiptBudget x.h x.p (LinkedSelection x) i o (B+40*slots i+credit i) (B+40*slots i+credit o)) :
-    receiptBudget x.h x.p (LinkedSelection x) s t (B+33+40*slots s+credit s) (B+33+40*slots s+credit t) := by
+      orderBudget x.h x.p x.caller (LinkedSelection x) i o (B+40*slots i+credit i) (B+40*slots i+credit o)) :
+    orderBudget x.h x.p x.caller (LinkedSelection x) s t (B+33+40*slots s+credit s) (B+33+40*slots s+credit t) := by
   have l := pair.left.root src sup.draw sup.step sup.zero left
   have r := pair.right.root src sup.draw sup.other sup.zero' right
   obtain ⟨u,v,walk,enter,off,cut⟩ := rootPair eq sup.draw l r pair.sound pair.context pair.heads
@@ -259,7 +259,7 @@ theorem IndexedPair.linkedBucketReceipt {a b' e w y z : MachineState} {target B 
       intro i o keep ok ctx dir born exit leave
       exact empty keep ok ctx dir born exit (rootTrans enter leave))
   have same : slots u = slots s := congrArg BitVec.toNat walk.left.quiet.number
-  exact (walk.prependReceipt path).weaken (by omega) (by omega)
+  exact (walk.prependOrder path).weaken (by omega) (by omega)
 
 #print axioms IndexedPair.linkedBucketReceipt
 

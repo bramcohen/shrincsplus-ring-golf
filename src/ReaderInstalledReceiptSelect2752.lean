@@ -1,7 +1,7 @@
-import R9aPaymentSelect2752
+import ReaderInstalledOrderBudget2752
 import ReaderInstalledFill2752
 
-/-! Specialize R9aPayment to the logged first seek. See ReaderInstalledProducer2752 §41. -/
+/-! Specialize R9aPayment to the logged first seek. See ReaderInstalledProducer2752 §§41, 51. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
@@ -34,15 +34,15 @@ theorem Front.linkedOfferPairReceipt {L R : ℕ} (f : Front x d w y u z a b)
     (again : ∀ i j, Done x.caller s i (x.h (query s)) → Done x.caller t j (x.h (query t)) →
       Resume x.caller s i → Resume x.caller t j → Held a b i j → j.pc = i.pc →
       j.getMem 0x2008 = i.getMem 0x2008 → slots i < slots s →
-      receiptBudget x.h x.p (LinkedSelection x) i j (L + credit i) (R + credit j)) :
-    receiptBudget x.h x.p (LinkedSelection x) s t (L + credit s) (R + credit t) := by
+      orderBudget x.h x.p x.caller (LinkedSelection x) i j (L + credit i) (R + credit j)) :
+    orderBudget x.h x.p x.caller (LinkedSelection x) s t (L + credit s) (R + credit t) := by
   obtain ⟨ls,rs,agree⟩ := p.agree f.pair.offer k
   have left : Ready x.caller s :=
     ⟨l.pc,l.ctrl,l.link,l.stack,more,ls,fun m hm n hn => k.ltables.1 m hm n hn⟩
   have right : Ready x.caller t :=
     ⟨r.pc,r.ctrl,r.link,r.stack,by rw [k.number]; exact more,rs,
       fun m hm n hn => k.rtables.1 m hm n hn⟩
-  apply agree.stepReceipt left right (f.offers.1.move k.left) (f.offers.2.move k.right) k.small ml mr
+  apply agree.stepOrder left right (f.offers.1.move k.left) (f.offers.2.move k.right) k.small ml mr
   · intro i j dn dn' hit hit'
     obtain ⟨v,v'⟩ := select i j dn dn' hit hit'
     refine ⟨⟨⟨d,w,y,u,z,a,b,launch,f,ready,t,h,c,k,p,v,

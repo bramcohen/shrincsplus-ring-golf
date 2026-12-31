@@ -1,6 +1,6 @@
 import ReaderInstalledReceiptBound2752
 
-/-! Specialize R9aPayment to the logged first seek. See ReaderInstalledProducer2752 §41. -/
+/-! Specialize R9aPayment to the logged first seek. See ReaderInstalledProducer2752 §§41, 51. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -40,7 +40,7 @@ theorem Seeking.linkedFullReceipt (a : Seeking x A c L s t j) (eq : h = height x
     (by rw [one.pc]; generalize x.caller = tree; cases tree <;> decide) (two.pc.trans one.pc.symm)
   have := Reserve.floor A c L s j
   refine LinkedReceipts.prepend (M := 7) ?_ walk (by omega)
-  exact heapZero x.h x.p one two (by omega) (by omega)
+  exact heapOrderZero x.h x.p one two (by omega) (by omega)
 
 #print axioms Seeking.linkedFullReceipt
 

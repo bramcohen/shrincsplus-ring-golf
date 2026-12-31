@@ -1,6 +1,6 @@
 import ReaderInstalledReceiptSteps2752
 
-/-! Specialize R9aPayment to the logged first seek. See ReaderInstalledProducer2752 §41. -/
+/-! Specialize R9aPayment to the logged first seek. See ReaderInstalledProducer2752 §§41, 51. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -259,7 +259,7 @@ theorem linkedPairedReceipts (f : Front x d w target y z a b) (rows : OrdinaryRo
     (logged : ForwardStored x.h x.p x.entry z a)
     (ready : nextReady x d w .ht0 target y)
     (init : nextBank .ht0 x.v) :
-    receiptBudget x.h x.p (LinkedSelection x) a b 666311421 (CYCLE_LIMIT - 33688580) :=
+    orderBudget x.h x.p x.caller (LinkedSelection x) a b 666311421 666311421 :=
   linkedInitialReceipts f rows (linkedReceiptProgress f launch logged ready init rfl)
 
 #print axioms linkedPairedReceipts
