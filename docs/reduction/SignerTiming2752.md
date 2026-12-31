@@ -176,3 +176,49 @@ the cost of new imports. No adjustment for changed header sharing.
 The W to B deletion needs the frozen S reachability, even if all
 original B to B lines remain. Recompute after any reordering or
 scope change. The same visibility and replay caveats apply.
+
+## W055 pilot design
+
+Run `python3 -IB docs/reduction/scripts/SignerAllowance2752.py`.
+The input is data/ht3-allowance.txt at 7861ba0a8, row source
+7ae981479833871aff2c33f676a61d62d679ce9a. This is a paper test
+for the 69.46 CPU s TopAllowanceCheck job. Keep the public statement
+root_checked and the exact rootFits expression unchanged.
+
+At each integer demand from 0 through 7183 choose the first minimum
+line on each side. A run ends when either index changes. There are
+48 joint runs and all 25 indices on both sides occur. The compact
+list of triples (start, west index, east index) takes 557 ASCII B
+before declaration syntax. Treat it as untrusted. Require consecutive
+nonempty runs covering the entire domain, valid indices and equality
+of each selected line with its sheet minimum at both included endpoints.
+
+For any competitor y and selected line x the endpoint checks imply
+x ≤ y at both ends l and h. If l = h this suffices. Otherwise multiply
+the left inequality by h−t and the right by t−l, and add. Distributing
+the affine formulas gives (h−l)x(t) ≤ (h−l)y(t). Cancel the positive
+factor. Membership gives the reverse bound against the minimum.
+This proves exact equality throughout a run without a slope or
+ordering assumption. An upper bound alone would leave a subtraction
+of the previous bill to justify.
+
+Initialize the zero bill at scale and charge it times scale. Carry
+the current factor and previous bill across all run boundaries.
+At demand t ≥ 1 advance the factor by up with once, multiply by the
+two selected prices, then charge the truncated increase times tail
+at t−1. Induction on remaining steps gives the original increments
+recursion by the equality just proved. The script checks every
+direct row against the interval scan with integer rounding retained.
+The slack in scale-four units is
+3516574208385396126778987351648074489547923803638637770440.
+Line evaluations including endpoint checks fall from 359200 to
+19360. This counts arithmetic expressions, not kernel reductions.
+
+Reserve 6144 B including the certificate for a possible pilot.
+At 25% variable CPU proportional to those evaluations and zero
+extra checking overhead, the modeled saving is 16.43 CPU s.
+Above 16.43 CPU s overhead this scenario loses. Budget zero actual
+saving pending time and peak RSS replay, and replace rather than
+add to the W055 baseline. TopAllowanceRows independently checks
+217506 positive grid positions across all witnesses, 149200 for
+west and east. The run certificate does not reduce that work.
