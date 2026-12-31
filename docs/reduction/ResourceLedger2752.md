@@ -202,3 +202,9 @@ bytes per coefficient for the largest dense shard. For late, the
 five pooled times in [LateDirectRateCache](LateDirectRateCache.md)
 sum to 2,489.11 s before the opening and other work. The peak sample
 and all these estimates still need confirmation on the integrated run.
+
+The ledger now uses HeavyLeanPlan2752 at `9b010da33` for H3.
+Adding 400 s per pass for setup gives 1,691–3,238 s in the two
+projected scenarios, leaving 762 s in the slower one. The plan
+allocates 434,176 additional bytes for 2,001,345 total across 34
+modules. The 3.59 GiB payload still excludes process overhead.
