@@ -2348,3 +2348,91 @@ needs = ["git"]
 commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
 line_count = 1
 sha256 = "6c86e91a460bebbb320046497e94ed4d6ffdef048c9e051b217860438f9d5c2f"
+
+[ReaderFrontCases2752]
+note = "ReaderFrontCases2752.md"
+needs = ["git"]
+commits = ["ab44c1498b83317039398c37311dd4121078a934", "3ebc9588313a461fe839d02c28a575bafeb3e74a"]
+line_count = 5
+sha256 = "10af63cba9415b3fe1161b76cc7921294283b544b55b7ae79c3d6bfc6bfda751"
+
+[ReaderFrontPayload2752]
+note = "ReaderFrontPayload2752.md"
+needs = ["git"]
+commits = ["3ebc9588313a461fe839d02c28a575bafeb3e74a"]
+line_count = 2
+sha256 = "c6a26fb939d49bcd2fbf71dd806b5abe9c2ac87694f25300bce1dd4f4f92dd07"
+
+[ReaderLawBox2752]
+note = "ReaderLawBox2752.md"
+needs = ["git"]
+commits = ["b24ab5a60fa14385885fc21219f6eccca41e407a"]
+line_count = 2
+sha256 = "be787beb23ee68316b5e59ef501e98a9ab3138828d802cef646efab599037e5e"
+
+[ReaderRankProfiles2752]
+note = "ReaderRankProfiles2752.md"
+needs = ["git"]
+commits = ["b24ab5a60fa14385885fc21219f6eccca41e407a"]
+line_count = 1
+sha256 = "dcd8611d387307e6901d0fe70113f12a07d3a87f30205df2bed2d3db4371e8e0"
+
+[ReaderLawReuse2752]
+note = "ReaderLawReuse2752.md"
+needs = ["git"]
+commits = ["b24ab5a60fa14385885fc21219f6eccca41e407a"]
+line_count = 3
+sha256 = "87874b8648b99d50d079b8cdf61f7b8f38d18991fbbfed931a9922a17bff4c46"
+
+[ReaderFeeWords2752]
+note = "ReaderFeeWords2752.md"
+needs = ["git"]
+commits = ["b24ab5a60fa14385885fc21219f6eccca41e407a"]
+line_count = 2
+sha256 = "9c5055316e036862950670fb77d5bbaa95a38209680c629f55740ffc5f051e2f"
+
+[ReaderQuoteForms2752]
+note = "ReaderQuoteForms2752.md"
+needs = ["git"]
+commits = ["b24ab5a60fa14385885fc21219f6eccca41e407a"]
+line_count = 1
+sha256 = "3647e5eb243085d21f29b992cf946d3996f0c56f4370b894c26563371acde29b"
+
+[ReaderSmallMoments2752]
+note = "ReaderSmallPackedMoments2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 1
+sha256 = "958688e4ffc16ef83f45e15bb6efa4fc2b4077fed1971e7918d3f72725473d92"
+
+[ReaderSmallDiagonal2752]
+note = "ReaderSmallTwoTurns2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 1
+sha256 = "624dbddbd34234e2e343c76f6dcfe68841566b1d80b5febda771b3f2dd96b287"
+
+[ReaderSmallForms2752]
+note = "ReaderSmallTerminal2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 1
+sha256 = "1e4b0cdcc0d702d662b93c74ac7a03629702beff3fc5cf4d77bf8dacbf9bdffe"
+
+[ReaderFrontWalk2752]
+note = "ReaderFrontWalk2752.md"
+needs = ["git"]
+commits = ["3ebc9588313a461fe839d02c28a575bafeb3e74a"]
+line_count = 5
+sha256 = "dae11b6a53f3b3c247c107e62d613c632738270cee09829443fabf98645b4fa5"
+
+[ReaderLeaf2752]
+note = "ReaderLeaf2752.md"
+missing = "the external S sizes.tsv and redirects.tsv inputs to ReaderLeaf2752"
+
+[ReaderAliasDigits2752]
+note = "ReaderAliasDigits2752.md"
+needs = ["git"]
+commits = ["cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f"]
+line_count = 2
+sha256 = "810ef37d35b57667cd3a7fe9e370cd854133c145d1b1967a6325dff1cac367df"

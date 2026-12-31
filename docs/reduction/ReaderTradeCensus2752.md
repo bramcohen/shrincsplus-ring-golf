@@ -125,3 +125,22 @@ covers both W19.46 and W19.47.
 The other 11 passed the standard runner at 315d20a4c, with
 full output digests pinned in replay.toml. This batch leaves
 the proposal stages and resource figures unchanged.
+
+The manifest now covers every Reader*.py script on this branch.
+For W19.09, W19.12, W19.16 and W19.18–W19.34, the 13 added
+entries represent 12 full-output runner passes and one
+external-input skip. ReaderLeaf2752.py passed directly with the
+same sizes.tsv and redirects.tsv of SHA-256
+b015389242554292d940aec9436f35c6af95b2e8bf09d31a77696f3b0bc5766a.
+Its stdout SHA-256 is
+42ff43af9660a30f513eadac9ebdf73af9a6ee5a987ac438e8cc6235af61648c.
+
+Of the 64 reader scripts, 58 are registered in these W19 batches.
+The regular runner passed 52 of those and skipped six that
+require external snapshots. All six passed when run directly
+with their inputs. Five of the six inherited checks passed.
+ReaderRowsShortLog2752 reproduced the inherited uncapped-image
+digest assertion failure reported in W21's ReaderReplayAudit2752
+at 7a38414de. The inherited manifest entry and both image
+assertions are preserved. These are Python accounting checks
+only and give no Lean or resource credit.
