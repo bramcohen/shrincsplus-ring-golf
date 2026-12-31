@@ -21,8 +21,7 @@ theorem stored_zero (zero : ∀ j, j < ownerStart k → words s (addr (slot j)) 
     Stored k s := by
   intro j hj
   have pos := (Wire.pathField k (slot j) 0 (by decide)).isLt
-  refine ⟨⟨0,by omega⟩,?_⟩
-  rw [zero j hj] <;> rfl
+  exact ⟨⟨0,by omega⟩,by rw [zero j hj]; simp [low,high] <;> rfl⟩
 
 def Siblings (k : Fin 4) (r : ℕ) (ps : Lower.Pairs) (s : MachineState) :=
   ∀ q, q ≤ OwnerPath.top (owner k) →
