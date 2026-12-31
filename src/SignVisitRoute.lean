@@ -26,7 +26,7 @@ theorem supported (entry : MachineState) (mark : Mark) : Stable (memory entry ma
 
 variable {entry tree old d s t : MachineState} {h : Hash} {mark : Mark}
   {p : Place} {n b : Nat} {a : BitVec 256} {st : St} {budget : Layer → Nat}
-  {input : ShrincsGolf.Input images2752.sizes .sign}
+  {input : ShrincsGolf.Input legacy2752.sizes .sign}
 
 structure Data (entry tree s : MachineState) (mark : Mark) : Prop where
   choice : Chosen entry mark tree
@@ -59,13 +59,13 @@ theorem calls (start : Data entry tree old mark)
 
 /-- The fixed HASH prefix and its actual block count accompany either
 outcome, even when the three trees use a common upper bound. -/
-theorem to_ring (live : Live (initialState images2752 .sign input) h mark
-      (inv (initialState images2752 .sign input) h mark) (n+1) (b+1) st old)
+theorem to_ring (live : Live (initialState legacy2752 .sign input) h mark
+      (inv (initialState legacy2752 .sign input) h mark) (n+1) (b+1) st old)
     (select : Digest.select mark st.1 a = some p)
     (pay : Paying old s (2^25 - (n+1)) a p)
-    (start : Data (initialState images2752 .sign input) tree old mark)
-    (bodies : Bodies h (initialState images2752 .sign input) tree old mark p n b budget) :
-    let z := initialState images2752 .sign input
+    (start : Data (initialState legacy2752 .sign input) tree old mark)
+    (bodies : Bodies h (initialState legacy2752 .sign input) tree old mark p n b budget) :
+    let z := initialState legacy2752 .sign input
     Piece image h (Endpoint h s (allowance budget 0) (fun t =>
         (∃ d, AttachedEntry z h old d n b a p ∧ Ring region old d p n b t) ∨
         (∃ l, Retry z h mark (memory z mark) n b st p l t))) s (allowance budget 0) :=

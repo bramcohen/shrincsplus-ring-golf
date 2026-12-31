@@ -405,7 +405,7 @@ first tip HASH*, for the actual request and table.
 [TreeCall.to_leaves](../../src/SignLogLowerCall2752.lean) takes five
 ordinary instructions from each lower call to its leaf builder on
 `SignerLog.image`. Starting just after the caller's JAL takes four.
-[TreeCall.start](../../src/SignLogLowerFrame2752.lean) takes ten more
+[TreeCall.start](../../src/SignLogLowerFrameUncapped2752.lean) takes ten more
 from the builder's return to the start of heap initialization.
 These two intervals make no HASH calls. The loaded counter is 1,328,199
 on HT2, 1,090,041 on HT1 and 1,100,000 on HT0. Only the first two
