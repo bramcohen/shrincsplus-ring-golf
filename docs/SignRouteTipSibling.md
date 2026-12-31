@@ -224,3 +224,41 @@ readback. `include_descent` moves an initial search across any such
 read-only path. `VisitData.Searches.of_third` leaves the price from
 `parent_price` unchanged. The continuation still covers the third
 tip's HASH, later draws and resumes after declined offers.
+
+## HASH and reduction at a fresh tip
+
+[Fresh.run](../src/SignRouteTipFresh.lean) applies `Draw.run` at any
+`FreshTip`. Given the tree index and the nine live triple words,
+`Fresh.Reduced.observe` identifies both the input and the reduced
+value. The first ECALL follows 30 instructions. Its header combines
+the layer and leaf tag with limbs 2, 5 and 8 shifted by 40, 41 and
+42 bits. Word 1 carries the tree index. The six payload words are
+limbs 0, 1, 3, 4, 6 and 7. HT0 reduces this reply directly. On HT1
+and HT2, another 15 instructions prepare the second ECALL from the
+first reply, the modified header and the same index.
+
+[Fresh.loaded](../src/LowerLeafFresh.lean) connects this calculation
+to the leaf builder. `Fresh.Endpoint` keeps a single pre-export
+state for the live packet, both reply limbs used at insertion and
+the nine words still readable at that point. The selected leaf's
+mark buffer also survives. [Fresh.first_result and Fresh.second_result_export](../src/SignRouteTipFreshExports.lean)
+recover the previous two answers at leaf indices zero and one.
+
+[loaded_three](../src/SignRouteTipThree.lean) starts at the lower
+request and its count table. After the read-only descent, it applies
+the fresh-tip result to leaf two. Its list is empty, its parent has
+modulus one and that parent's STEP and CUR are zero. The tree index
+and offer count remain live.
+
+| Layer | Blocks for leaf two | Blocks from initial seek | Block bound from tree request |
+| --- | ---: | ---: | ---: |
+| HT0 | 1 | 4 | 570,415 |
+| HT1 | 2 | 7 | 917,690 |
+| HT2 | 2 | 7 | 570,418 |
+
+[include_fresh](../src/SignRouteTipAfterFresh.lean) charges a
+fresh draw once on the initial search. `VisitData.Searches.of_three`
+moves the continuation to the third insertion and retains the
+previous resume invariant. `three_tip_price` gives 5,375,283 plus
+the remaining search allowances. These still cover that insertion,
+later draws and resumes after declined offers.

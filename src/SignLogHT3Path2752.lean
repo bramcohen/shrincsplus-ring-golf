@@ -23,13 +23,25 @@ theorem ht3_code : HT3.WalkCode image :=
 
 variable {entry s u v : MachineState} {h : Hash} {n k : ℕ} {p : Place} {a : BitVec 256}
 
-/-- The code changes have no effect on loading the shared payload and sign input. -/
-theorem initial_sign_eq (input : ShrincsGolf.Input sub.sizes .sign) :
-    initialState sub .sign input = initialState images2752 .sign input := by
+/-- Loading the signer depends on its payload and input, independently of its instruction words. -/
+private theorem initial_code (input : ShrincsGolf.Input sub.sizes .sign) (code : List (BitVec 32)) :
+    initialState sub .sign input =
+      initialState (submission Keygen.Image2752.image ⟨code,Signer.payload⟩ Verifier.image) .sign input := by
   have same (a b : List (BitVec 32)) (data : List (BitVec 8)) :
       initialState (submission Keygen.Image2752.image ⟨a, data⟩ Verifier.image) .sign input =
       initialState (submission Keygen.Image2752.image ⟨b, data⟩ Verifier.image) .sign input := rfl
-  exact same SignerLog.code Signer.code Signer.payload
+  exact same SignerLog.code code Signer.payload
+
+/-- Compare to the installed submission without expanding either instruction list. -/
+theorem initial_sign_eq (input : ShrincsGolf.Input sub.sizes .sign) :
+    initialState sub .sign input = initialState images2752 .sign input :=
+  initial_code input (images2752.image .sign).code
+
+/-- Table-loading results use the original payload-bearing submission. -/
+theorem legacy_initial (input : ShrincsGolf.Input sub.sizes .sign) :
+    initialState sub .sign input =
+      initialState (submission Keygen.Image2752.image Signer.image Verifier.image) .sign input :=
+  initial_code input Signer.code
 
 /-- Only two aligned words are needed for the seven positive moduli. -/
 theorem ht3_table (input : ShrincsGolf.Input sub.sizes .sign)
@@ -37,7 +49,7 @@ theorem ht3_table (input : ShrincsGolf.Input sub.sizes .sign)
     (second : s.getMem 0xffb368 = (initialState sub .sign input).getMem 0xffb368) :
     HT3.Table s := by
   have loaded : PathData.Table (initialState sub .sign input) := by
-    rw [initial_sign_eq]
+    rw [legacy_initial]
     exact PathData.loaded input
   intro i hi
   have atWord : alignToDword (HT3.tab i) = 0xffb360 ∨ alignToDword (HT3.tab i) = 0xffb368 := by
@@ -88,7 +100,9 @@ theorem ht3_log_word {r : ℕ} (out : HT3.Output r u v) (j : ℕ) (hj : j ≤ 26
   rintro (e|e|e|e|e|e|e|e) <;> rw [e] at lo <;> exact absurd lo (by decide)
 
 #print axioms ht3_code
+#print axioms initial_code
 #print axioms initial_sign_eq
+#print axioms legacy_initial
 #print axioms ht3_table
 #print axioms ht3_run
 #print axioms ht3_saved

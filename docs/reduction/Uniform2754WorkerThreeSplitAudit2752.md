@@ -1,5 +1,9 @@
 # Two physical bills at K = 5713
 
+> **Walk update.** The sensitivity table below uses two superseded Walk
+> inputs. Its arithmetic is conditional on those inputs.
+> See [Refined Walk bills](Uniform2754WorkerThreeWalkBill2752.md).
+
 **Conditional paper argument and integer replay at `39223c7eba`.**
 The two conclusions are exactly the inputs of
 [security_images2752_rankStep](../../src/Uniform2752FinalPProductRootCostV5N.lean).

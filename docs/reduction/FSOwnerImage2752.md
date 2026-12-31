@@ -431,10 +431,33 @@ theorem priorApart (r : ReadyHistory h fs) (hp : ¬ excluded fs p) :
     Disjoint (locked fs) (ownerRegion p)
 ```
 
-Apply [All.build and prices](../../src/LowerLeafBridge.lean)
-to the actual leaf entry, then use determinism up to return.
-Show the launch and initialization on either side cost zero
-HASH. The second tip call belongs to search. For truncated
+[SignerLog.Leaf.build](../../src/SignLogLeafBuild2752.lean) proves the
+leaf-builder part of `fullBuild` on `SignerLog.image`. It starts at the
+builder entry with x2 equal to 0x18d0. The return through x1 preserves
+the link, stack pointer and [protected memory](../../src/LowerLeafRanges.lean),
+including both bitmaps, the log and the saved caller words at 0xb2000
+and 0xb2008. The group cuts retain the triples and selected marks.
+
+| Layer | Entry PC | One-block HASH calls | Cycle bound including HASH |
+|---|---|---|---|
+| HT2 | 0x5420 | 570,411 | 124,854,769 |
+| HT1 | 0x491c | 917,683 | 211,107,625 |
+| HT0 | 0x3e08 | 570,411 | 124,854,726 |
+
+The [instruction check](../../src/SignLogLeafWindow2752.lean) covers the
+builder and its helper. The [step proof](../../src/SignLogLeafSteps2752.lean)
+uses a zero link on the installed image to rule out a fetch after the
+return. It restores the caller's link throughout the new run and tracks
+the helper's return through x31. `Trace.prefix` keeps the queries in order.
+`Trace.fixed` exposes their cost to a paid continuation. The launch before
+builder entry and the descent from its return to the first tip remain
+separate from this proof.
+
+The counts and bounds come from
+[All.build and prices](../../src/LowerLeafBridge.lean). To complete
+`fullBuild`, identify the builder segment of the given run and show
+the launch and initialization on either side cost zero HASH.
+The second tip call belongs to search. For truncated
 prefixes only claim an upper bound up to the executed cut.
 In ownerSites start at 0x69cc and end at the current failure
 join or terminal instruction. IsHashCall excludes HALT.
