@@ -2341,3 +2341,8 @@ missing = "Requires the RoleComparison hand-src snapshot including SignLogCapPhy
 note = "InteriorDictionary2752.md"
 line_count = 2
 sha256 = "c040373eb2a10f50f082e4d57cacb2d24fbde4f060bd0d7e6f4f9cba0bf87fe5"
+
+[FirstBook2752]
+note = "FirstBook2752.md"
+line_count = 2
+sha256 = "3fd937f9d261d198127270d5c5c84d879a4a70d6be518e166e0378283f3087cb"

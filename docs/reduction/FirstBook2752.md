@@ -39,3 +39,24 @@ bookCaps_caps, checkWindows, the original K and C and all contact and
 spill obligations. Prices and integer rounding remain unchanged.
 For validating the proposal generator compare all 44 list pairs at
 all 42 loads, including empty scans and both ends of each date range.
+
+## Source trial
+
+Run `python3 -I -B docs/reduction/scripts/FirstBook2752.py` against the
+original books on main. An optional fresh directory receives the
+candidate modules importing Uniform2752FirstBookStream. Both streams
+round-trip every scan code. The two-line report has SHA256
+`3fd937f9d261d198127270d5c5c84d879a4a70d6be518e166e0378283f3087cb`.
+
+| Loads | Heights | Old raw B | Proposed raw B | Old planned B |
+|---|---:|---:|---:|---:|
+| 4–28 | 17,126 | 141,875 | 42,438 | 98,669 |
+| 29–45 | 24,539 | 191,903 | 45,527 | 138,888 |
+
+Output hashes over basename, NUL, text, NUL in increasing load order are
+`1a6fff07db941c5de53181f8b7e332f6dff84c27d927840bac1d0a95b6d54d5a`
+and `b3cf3c36ffee8926aaebaa9e1e03a71682e75f8646b6a394930e4737bf78378c`.
+Before the shared helper and integration costs this gives 811,457 B
+in the [stage 5 scenario](InteriorDictionary2752.md) and 1,781,069 B
+in stage 6, respectively 145,136 and 763,766 over target. The kernel
+checks are outstanding. The scaled route also needs its own adapter.
