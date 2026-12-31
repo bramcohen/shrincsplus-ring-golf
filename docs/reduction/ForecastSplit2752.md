@@ -22,7 +22,7 @@ would move bytes from C into A or B without changing the total.
 | Programs | 0 | 146818 | 10338349 |
 | Reduction | 0 | 228926 | 6124793 |
 | Other few-time proofs | 0 | 269094 | 5647737 |
-| Product | 0 | 113543 | 1662760 |
+| Product | 0 | 271469 | 1504834 |
 | LargeFirst and HighSource | 0 | 67670 | 1604569 |
 | Tree and search | 0 | 191240 | 1471450 |
 | History | 0 | 8568 | 1498690 |
@@ -35,7 +35,7 @@ would move bytes from C into A or B without changing the total.
 | Shared | 0 | 0 | 272971 |
 | Retained | 0 | 253097 | 0 |
 | Assembly | 0 | 0 | 161129 |
-| **Total** | **0** | **1762860** | **32519349** |
+| **Total** | **0** | **1920786** | **32361423** |
 
 Zero in A is a lower bound under this test. There is substantial
 code reuse. Of 13954 frozen sources, 6589 match the manifest by
@@ -43,7 +43,7 @@ name and digest, representing 39621979 raw B and 19259327 B at
 the earlier role prices. None of the 13954 individual role prices
 equals its written size. Those earlier prices precede the later
 substitutions. Assigning them to A would conflate two ledgers.
-The 518 named source purchases in B are disjoint and all fail the
+The 609 named source purchases in B are disjoint and all fail the
 manifest identity test. Their Git presence says nothing about kernel
 acceptance, reachability or coexistence on a single branch.
 
@@ -63,8 +63,8 @@ Paper references below are at d36296ba6 in docs/reduction unless noted.
 | 1 Programs | 10338349 | 15030600 | 3541722 | FullRoute2752, RoleComparison2752 |
 | 2 Reduction | 6124793 | 7413414 | 5071885 | ShellInterfaces2752, ShellTrials2752 |
 | 3 Other few-time | 5647737 | 8747523 | 3370694 | FoldPlan2752, OutsideLedger2752 |
-| 4 Product | 1662760 | 15365140 | 15365140 | ProductStatus2752, ProductGroups2752 |
-| 5 LargeFirst and HighSource | 1604569 | 2443773 | 759991 | FirstBook2752, RollingExtrema2752 |
+| 4 LargeFirst and HighSource | 1604569 | 2443773 | 759991 | FirstBook2752, RollingExtrema2752 |
+| 5 Product | 1504834 | 15065720 | 15065720 | ProductStatus2752, ProductGroups2752 |
 | 6 History | 1498690 | 2681927 | 2681927 | OutsideBackward2752, HistoryImports2752 |
 | 7 Chain | 1475156 | 8262682 | 2596766 | ChainStatus2752, FoldPlan2752 |
 | 8 Tree and search | 1471450 | 2194686 | 858149 | LowRuns2752, SearchDiffProposal2752 |
@@ -86,10 +86,11 @@ purchases. Append the pack41 members TSV for the manifest test.
 Also append the frozen scope directory, role report and path to
 IssuedRoots2752.py from d36296ba6 for the comparison columns.
 The script pins the manifest digest. It reads the forecast through
-RouteTen2752.py and checks every source object. The helper subtotal
-in Product includes the original 64911 B inside the expanded 94641 B.
-Its incremental budget and generated fold and assembly estimates
-remain in C here. The two sheet suppliers remain in C because their
+RouteTen2752.py and checks every source object. The Product branch at
+2e6db970a supplies 94641 B in 22 helpers, 39358 B in three bank files
+and 128196 B in 81 rank files. Those 81 files match ProductGroups2752
+output byte for byte. This moves 157926 B from C to B relative to
+76aab5b5a, without altering the forecast. The two sheet suppliers remain in C because their
 charge uses the transfer factor, even though source trials exist.
 Net client changes, such as a few extra import bytes, stay with
 the budgets they adjust. No extra credit for source shortening.
@@ -130,7 +131,7 @@ its pinned object at the census. Branches can move. Use the full SHA.
 | OtherFTS | 62 | 63362 | bramcohen/astra-w23-load-quarters | `bdf7700cb20dbe322ef16990f332926fbfc22cb2` |
 | OtherFTS | 1 | 11686 | bramcohen/astra-w23-selectors | `d94caa134b9a7f21655a08c8834d8e1a28516bed` |
 | OtherFTS | 2 | 137124 | bramcohen/astra-w23-retained-delta | `dd3892580f1720c71538576107b48598f60d85f6` |
-| Product | 15 | 104269 | bramcohen/astra-w23-finalp | `bf284bf7d5444af47e96e00fdf0fa6abc734b7e7` |
+| Product | 106 | 262195 | bramcohen/astra-w23-finalp | `2e6db970ae8bcf6e0304e33b86be87096e2a0289` |
 | Product | 1 | 9274 | bramcohen/astra-w23-exact-readout | `dc89429af9732dd09f3a17ed611399e94a25139d` |
 | Programs | 1 | 695 | bramcohen/astra-w23-joint-definitions | `3f658e1acb350af5eea2e280e053f68d735b6027` |
 | Programs | 5 | 18741 | bramcohen/astra-w23-joint-definitions | `55ad2c65fdd010e3497714cc3d84e7b3f689b6b7` |

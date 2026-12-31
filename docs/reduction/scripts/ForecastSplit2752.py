@@ -117,8 +117,13 @@ groups = [
      'Uniform2752FrontBuckets Uniform2752FrontMask Uniform2752FrontMenu Uniform2752FrontPrefix Uniform2752FrontReach Uniform2752FrontRoute Uniform2752FrontSlice Uniform2752FrontSplit Uniform2752FrontStream Uniform2752FrontTotal'.split()),
     ('Front', '41b772b9615ef181b210eb23407913d048ea7134',
      'Uniform2752FrontSelect'.split()),
-    ('Product', 'bf284bf7d5444af47e96e00fdf0fa6abc734b7e7',
-     'Uniform2752ProductBanks Uniform2752ProductBasis Uniform2752ProductEdges Uniform2752ProductFold Uniform2752ProductItems Uniform2752ProductPhysical Uniform2752ProductRankPaid Uniform2752ProductScalarFold Uniform2752ProductSegmentPilot Uniform2752ProductSegments Uniform2752ProductSupport Uniform2752ProductTail Uniform2752FinalPProductEBankDefs Uniform2752FinalPProductRankCertDefs Uniform2752FinalPProductRankSlicesAll'.split()),
+    ('Product', '2e6db970ae8bcf6e0304e33b86be87096e2a0289',
+     'Uniform2752ProductBanks Uniform2752ProductBasis Uniform2752ProductBorrow Uniform2752ProductEdges Uniform2752ProductEntry Uniform2752ProductFold Uniform2752ProductItems Uniform2752ProductLeast Uniform2752ProductNative Uniform2752ProductPacked Uniform2752ProductPadding Uniform2752ProductPhysical Uniform2752ProductProposal Uniform2752ProductQuick Uniform2752ProductRankPaid Uniform2752ProductReadout Uniform2752ProductScalarFold Uniform2752ProductSegmentPilot Uniform2752ProductSegments Uniform2752ProductSparse Uniform2752ProductSupport Uniform2752ProductTail Uniform2752FinalPProductEBankDefs Uniform2752FinalPProductRankCertDefs Uniform2752FinalPProductRankSlicesAll'.split()),
+    ('Product', '2e6db970ae8bcf6e0304e33b86be87096e2a0289',
+     ['Uniform2752FinalPProductRankCertK_0_0'] +
+     [f'Uniform2752FinalPProductRankCertK_{a}_{m}' for a in (1,2,4,5) for m in range(5)] +
+     [f'Uniform2752FinalPProductRankCertK_{a}_{m}_F{j}'
+      for a,n in ((1,1),(2,1),(4,8),(5,5)) for m in range(1,5) for j in range(n)]),
     ('First', '0f0858b95d3a9175b81cec3fddc1c2b2c979a03a',
      ['Uniform2752LargeFirstBook'+str(i) for i in range(29,46)]),
     ('Interior', '0f0858b95d3a9175b81cec3fddc1c2b2c979a03a',
