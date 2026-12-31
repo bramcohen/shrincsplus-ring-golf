@@ -36,7 +36,7 @@ theorem TopAgreement.ofCalls (hit : (evalWithAnswerFn h (topCall sk m)).1.getReg
   refine ⟨hit,pair,?_⟩
   rw [trace]
   intro q hq
-  exact footprint_of_qall _ _ (root_common sk) q (calls_subset_footprint h _ _ hq)
+  exact SignerLog.Scan.TargetStages.root_calls_common h sk q hq
 
 theorem TopAgreement.returned (agree : TopAgreement sk m h p) :
     ∃ t, Returned sk m h p t := by
