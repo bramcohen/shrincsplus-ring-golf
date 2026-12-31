@@ -72,11 +72,11 @@ def replay(tmp):
     for size in (8, 4, 2, 1):
         leaves = split_counts(counts, size)
         print("dates per leaf, leaves, runs, largest", size, len(leaves), sum(leaves), max(leaves))
+    schedules(counts)
 
 
-def split_counts(counts, size):
-    """Charge each unique shared layer once within an aligned leaf."""
-    leaves = []
+def layer_paths(counts):
+    """Recover the layer indices for each date within one endpoint."""
     for group in range(len(GROUPS)):
         offset = group * 120
         cursor = offset
@@ -97,10 +97,54 @@ def split_counts(counts, size):
                 cursor += 1
             paths[j] = path
         assert cursor == offset + 120
+        yield paths
+
+
+def split_counts(counts, size):
+    """Charge each unique shared layer once within an aligned leaf."""
+    leaves = []
+    for paths in layer_paths(counts):
         for first in range(36, 44, size):
             used = {row for j in range(first, first + size) for row in paths[j]}
             leaves.append(sum(counts[row][5] for row in used))
     return leaves
+
+
+def best_leaves(counts, limit, rate=19000):
+    """Minimize serial work under a per-leaf run limit, with 6 s per leaf."""
+    result = []
+    for paths in layer_paths(counts):
+        runs = {}
+        best = {0: (0, ())}
+        for mask in range(1, 256):
+            used = {i for j in range(8) if mask & (1 << j) for i in paths[36 + j]}
+            runs[mask] = sum(counts[i][5] for i in used)
+            part = mask
+            while part:
+                rest = mask ^ part
+                if part & -mask and runs[part] <= limit and rest in best:
+                    cost, plan = best[rest]
+                    choice = cost + runs[part] + 6 * rate, plan + (part,)
+                    if mask not in best or choice < best[mask]:
+                        best[mask] = choice
+                part = (part - 1) & mask
+        if 255 not in best:
+            return None
+        result.extend((m, runs[m]) for m in best[255][1])
+    return result
+
+
+def schedules(counts):
+    for quarters in range(4, 16):
+        plan = best_leaves(counts, quarters * 2**18)
+        if plan is None:
+            continue
+        runs = sum(n for _, n in plan)
+        largest = max(n for _, n in plan)
+        m = len(plan)
+        seconds = 2 * (346 + 6 * m) + ceil(Fraction(2 * runs, 19000))
+        print("GiB budget, leaves, runs, peak, seconds, masks", quarters / 4, m,
+              runs, largest, seconds, " ".join(f"{mask:02x}" for mask, _ in plan))
 
 
 def work(rows):
