@@ -110,3 +110,19 @@ same data. These are conditional options, with no Lean build claim.
 Run python3 -I -B docs/reduction/scripts/WholeFrontPack2752.py.
 Digest of the dictionaries and source digest lines is
 `75010eed8df14f5502059e653f929f4cf42d933191a25d38426e9b8752a05f15`.
+
+## Reconciliation with the other front encodings
+
+FrontPayload2752 at b633c6274 gives stronger byte cuts on the same
+58 modules under the same cleaned baseline. W17.SSC replaces FP1
+and FP2 jointly, W17.CS replaces FP4 and either W17.BF or W17.BP
+replaces FP3. For minimum projected bytes prefer SSC+CS+BP, leaving
+7003751 B instead of 12100290 B. BF saves less space and avoids
+recomputing the bin values. No runtime ordering follows from the
+reported figures. My field prices assume one traversal. For example
+30 FP3 traversals cost 1627.356 CPU seconds at 100 μs per field,
+before any repeated decoding by the elaborator. Use one kernel
+pass under the packaging policy in WholeProfileReport2752. A single
+kernel pass still includes all separate checks on the same table.
+Do not halve a price containing both elaboration and checking without
+measuring which parts repeat.

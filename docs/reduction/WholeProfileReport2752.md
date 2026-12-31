@@ -57,12 +57,31 @@ body CPU. If a group lacks a usable measurement keep its term unknown.
 
 For each excluded class j with body H_j add H_j q_j, using its own
 profile or independent sensitivities q_j = 0, 0.5, 1. A missing body
-cost stays symbolic. This prices one checking pass. If replay speed
-relative to profiling is v, the additional elapsed charge is that sum
-divided by v plus separately measured comparator loading, traversal
-and other costs. Keep the original build charge intact. Calibrate v
-with a paired comparator measurement before claiming a wall budget.
-The three selected bundles cannot identify v or the heavy fractions.
+cost stays symbolic. The resulting K estimates one checking pass.
+
+## Single kernel pass in the packaged submission
+
+The lead's 05:53 UTC instruction on 31 December moves the kernel pass
+to the comparator at packaging. All development builds retain kernel
+checking and axiom probes. For each group with development body CPU B
+and estimated checking CPU K, model packaged build body as B−K. Model
+the comparator body as K/ρ CPU seconds for relative checking speed ρ,
+plus its own fixed and per-declaration overhead. Use only calibrated
+CPU equivalents here. An elapsed timer above B invalidates that proxy.
+Do not use the elaboration category alone for B−K, which also covers
+unprofiled work. Measure any packaging-dependent changes separately.
+
+At equal speed (B−K)+K=B. For example B=100 and K=30 means 70
+build seconds and 30 replay seconds before overhead. Charging the
+whole 100 plus another 30 double counts the pass. Different effective
+parallelism still matters. With separate serial phases, build body
+parallelism u and comparator parallelism v, elapsed body time is
+(B−K)/u + K/(ρv). Against B/u the difference is K(1/(ρv)−1/u).
+In particular u=2, v=ρ=1 costs K/2 extra elapsed seconds despite
+no increase in body CPU. Add build launches, export, comparator
+loading and traversal once. The three pilots cannot identify ρ,
+u, v or heavy fractions. Reprice any earlier two-pass assumption
+using this split before claiming a wall budget.
 
 ## Follow-up jobs
 
