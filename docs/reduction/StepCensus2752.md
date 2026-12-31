@@ -1,10 +1,10 @@
 # Proof steps for security at 2,752 bytes
 
-**5103 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5107 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**One step blocks milestone D.** Row 6.3 needs an independently audited replacement that fits the source limit. Integrated Lean verification and resource checks remain separate.
+**Four steps block milestone C and five block D.** Rows 6.2.2.10–13 need written proofs and independent audits. Row 6.3 needs an independently audited replacement that fits the source limit. Integrated Lean verification and resource checks remain separate.
 
-**Lean coverage.** Of the 4,978 proof rows, one is at stage 3, 2,723 have an audited paper argument, 1,413 have written Lean awaiting validation on main and 841 have validated Lean on main. [Branch coverage](BranchCoverage2752.md) records an earlier mapping. A family match alone does not establish a row.
+**Lean coverage.** Of the 4,982 proof rows, four are at stage 2, one is at stage 3, 2,723 have an audited paper argument, 1,413 have written Lean awaiting validation on main and 841 have validated Lean on main. [Branch coverage](BranchCoverage2752.md) records an earlier mapping. A family match alone does not establish a row.
 
 For the owner landing at d92a4a6c3f, w8land3i and w8land3iL passed at 4af9807da8. The 31 rows promoted from stage 5 match the source on main for all 12 distinct mapped modules. Each cached object matches the original compiled file, source and trace from the job cited for its standard axiom reports. Files outside the checked roots or missing reports stay at stage 5.
 
@@ -12,15 +12,33 @@ The four modules landed at 3e604e076e match emmet2 and emmet2L at 44c7eccc30. Bo
 
 **Run checks pending** 124 of 125 across 54 supplier and 71 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
-The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
+The 4,982 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 1 |
+| Blocking steps | 0 | 0 | 4 | 5 |
 
 ## Resource totals
 
-**Current estimate.** The full route with both written supplier replacements and the combined cache is 35,357,969 B, or 1,803,537 B over 32 MiB (10.2). This assumes the pilots pass together. The width split and reuse of packed words carry no additional saving. Checking time is indeterminate because the integration jobs reuse cached work. The clean run and concurrent peak measurement remain open.
+**Supplier scenario.** The full route with both written supplier replacements and the combined cache is 35,357,969 B, or 1,803,537 B over 32 MiB (10.2). This assumes the pilots pass together. The width split and reuse of packed words carry no additional saving. Checking time is indeterminate because the integration jobs reuse cached work. The clean run and concurrent peak measurement remain open.
+
+### Full-scope estimate including the four joint proofs
+
+[JointFourCosts2752](https://github.com/bramcohen/shrincsplus-ring-golf/blob/0f442c56398cab70819110278b825278343a2671/docs/reduction/JointFourCosts2752.md) prices the four outstanding inputs to the conditional argument in [JointDomination2752](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c1570099c1cd8cd7e2fe9f139d8084d9fdc3e34c/docs/reduction/JointDomination2752.md). Rows 6.2.2.10–13 allow 52 modules (32–105), **273,000 raw B** (168,000–551,250) and **169.5 checked CPU s** for unwritten Lean. Their 8.93 GiB worker peak is shared. The signature and security budgets are unchanged.
+
+The four estimates replace the 14 tags identified in those rows, all under 6.2.2.5. The original tags remain visible for comparison. Remove twelve single and two double R-Ticks estimates, totaling 42,128 B and 35.666 CPU s, before adding the new costs. This raises the earlier full-scope allowance for unwritten Lean by 230,872 B and 133.834 CPU s to **2,993,159 B and about 4,799 CPU s**. Allow the raw bytes in full. The supplier scenario above uses a different graph.
+
+| Full submission | Central estimate (low–high) | Limit | Central gap |
+|---|---:|---:|---:|
+| Source B | 74,895,415 (45,526,228–119,610,899) | 33,554,432 | +41,340,983 |
+| Packaged build CPU s | 174,306 (91,173–389,930) | — | — |
+| Export CPU s | 74,702 (24,865–458,741) | — | — |
+| Comparator replay CPU s | 74,702 (24,865–458,741) | — | — |
+| Total CPU s | 323,710 (140,904–1,307,412) | — | — |
+| Wall s on two CPUs | 250,210 (96,247–1,198,683) | 36,000 | +214,210 |
+| Peak GiB | 23.924 (19.000–38.000) | 24 | −0.076 |
+
+Apply the changes to the rounded model below. For source, remove the displaced bytes at 0.5, 1 and 3 times their central price and add the corresponding module estimates. For time, multiply the net checked CPU change by 0.35, 1 and 5 as in [FullScope2752](FullScope2752.md). Apply the same build, export, replay and efficiency factors to each change and round each total independently. Idle time is unchanged. These figures are estimates pending a clean build.
 
 ### Earlier full-scope model
 
@@ -54,14 +72,14 @@ The [row tags](FullScope2752.md) cover 4,189 steps including 810 guesses. The fo
 
 **KTC adopted for submission packaging only.** Development builds keep full kernel checking. The packaged build defers checking to compulsory fresh comparator replay. With a placeholder 30% share removed, projected wall falls by 41,479 s. A replay failure can still invalidate the submission.
 
-### Main reach versus the S forecast
+### Main reach versus the earlier S forecast
 
 | Scope | Source B | Gap to 33,554,432 B | Requires S |
 |---|---:|---:|---|
 | Main 1c37db3f2, current two-root reach after layout | 158,812,405 | +125,257,973 | No |
 | S, planned two-root graph before structural cuts and minification | 53,042,366 | +19,487,934 | Yes |
-| Full central submission above | 74,664,543 | +41,110,111 | Yes |
-| Full central after all ranked cuts, conditional | 61,110,406 | +27,555,974 | Yes |
+| Earlier full central submission | 74,664,543 | +41,110,111 | Yes |
+| Earlier full central after all ranked cuts, conditional | 61,110,406 | +27,555,974 | Yes |
 
 The first two rows use different processing passes. Their difference is
 not a measured saving. [Current reach](PrivateReach2752.md) includes
@@ -129,7 +147,7 @@ are targets. Observations from the same run are shared across checks.
 |---|---|---:|---:|---:|
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
-| 2 | Estimate or numbers checked | 0 | 124 | 124 |
+| 2 | Estimate or numbers checked | 4 | 124 | 128 |
 | 3 | Paper written | 1 | 0 | 1 |
 | 4 | Paper audited | 2723 | 0 | 2723 |
 | 5 | Lean written | 1413 | 0 | 1413 |
@@ -138,8 +156,8 @@ are targets. Observations from the same run are shared across checks.
 | Risk of restatement | Steps |
 |---|---:|
 | low | 2836 |
-| med | 1759 |
-| high | 508 |
+| med | 1760 |
+| high | 511 |
 
 ## Coverage by section
 
@@ -153,7 +171,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 3. Heavy bill | 517 | 0 | 197 | 25 | 24 | 375 |
 | 4. Measure and lookup | 587 | 0 | 129 | 0 | 189 | 343 |
 | 5. Nonce, injection and verifier release | 672 | 0 | 218 | 4 | 2 | 500 |
-| 6. Retained, interior and late bills | 719 | 0 | 73 | 271 | 44 | 350 |
+| 6. Retained, interior and late bills | 723 | 0 | 73 | 271 | 47 | 354 |
 | 7. Image and signer | 530 | 0 | 356 | 44 | 54 | 373 |
 | 8. Payment and ring read | 154 | 0 | 92 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
@@ -3602,6 +3620,10 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 6.2.2.9.3 | Use strict terminal growth at both guards, legacy Fold.terminal already fails q=4 width 16 | 6.2.2.9 | 4 | W17 | med | S | bramcohen/astra-w17-census 585245611 InteriorStrictGuard2752, [InteriorJointClosure2752](InteriorJointClosure2752.md) §4, bramcohen/w2-band-inputs 415c12ba0 InteriorBandInputs2752, bramcohen/astra-w20-census ef5f15b29 AuditInteriorCertificates2752 · FS R-Ticks×1 2633 B / 2.229 s / 8.93 GiB | none | proof | @6.2 | @6.2 | @6.2 | @6.2 | — |
 | 6.2.2.9.4 | Generate caps in increasing order resetting the predecessor at each date | 6.2.2.9 | 4 | W17 | med | S | [InteriorJointClosure2752](InteriorJointClosure2752.md) §4, bramcohen/w2-band-inputs 415c12ba0 InteriorBandInputs2752, bramcohen/astra-w20-census ef5f15b29 AuditInteriorCertificates2752 · FS R-Ticks×1 2633 B / 2.229 s / 8.93 GiB | none | proof | @6.2 | @6.2 | @6.2 | @6.2 | — |
 | 6.2.2.9.5 | Check all 9704 case indices once and carry the predecessor across shard boundaries | 6.2.2.9 | 4 | W17 | med | S | [InteriorJointClosure2752](InteriorJointClosure2752.md) §4, bramcohen/w2-band-inputs 415c12ba0 InteriorBandInputs2752, bramcohen/astra-w20-census ef5f15b29 AuditInteriorCertificates2752 · FS R-Ticks×1 2633 B / 2.229 s / 8.93 GiB | none | proof | @6.2 | @6.2 | @6.2 | @6.2 | — |
+| 6.2.2.10 | Extraction for the joint SourceCheck | 6.2.2 | 2 | W23 | high | L | JointFourCosts2752 0f442c563 and JointDomination2752 c1570099c · replaces estimates for .1.1–2 and .4.1.1–4 under 6.2.2.5 | none | proof | @6.2 | 63000 | 39.1 | 8.93 | — |
+| 6.2.2.11 | Prefix geometry for the joint SourceCheck | 6.2.2 | 2 | W23 | med | L | JointFourCosts2752 0f442c563 and JointDomination2752 c1570099c · replaces estimates for .4.1.6–7 under 6.2.2.5 | none | proof | @6.2 | 42000 | 26.1 | 8.93 | — |
+| 6.2.2.12 | Staged prices for the joint SourceCheck | 6.2.2 | 2 | W23 | high | L | JointFourCosts2752 0f442c563 and JointDomination2752 c1570099c · replaces estimates for .4.1.5 and .4.1.8–9 under 6.2.2.5 | none | proof | @6.2 | 73500 | 45.6 | 8.93 | — |
+| 6.2.2.13 | Exact local rows for the joint SourceCheck | 6.2.2 | 2 | W23 | high | L | JointFourCosts2752 0f442c563 and JointDomination2752 c1570099c · replaces estimates for .2, .3 and .4.2 under 6.2.2.5 · highest risk · [JointExactFour2752](https://github.com/bramcohen/shrincsplus-ring-golf/blob/5ec9382e2e80829c81559af6ee612d4eedf87a12/docs/reduction/JointExactFour2752.md) resolves k = 2, q = 4 as a ceiling artefact, exact margin +0.07547396875983522 tick (about +0.0755) · conditional numerical replay only | none | proof | @6.2 | 94500 | 58.7 | 8.93 | — |
 | 6.2.3 | price gives 257·exactSum f ≤ 572283269120 | 6.2 | 4 | W17 | med | M | [InteriorJointClosure2752](InteriorJointClosure2752.md) §4.4, [InteriorJointReview2752](InteriorJointReview2752.md), bramcohen/astra-w20-census ef5f15b29 AuditInteriorCertificates2752 · FS R-Ticks×1 2633 B / 2.229 s / 8.93 GiB | none | proof | @6.2 | @6.2 | @6.2 | @6.2 | — |
 | 6.2.3.1 | Sum cs75 to 2220768243 and multiply by 257 to check the budget | 6.2.3 | 4 | W17 | low | S | [InteriorJointClosure2752](InteriorJointClosure2752.md) §4.4, [InteriorJointReview2752](InteriorJointReview2752.md), bramcohen/astra-w20-census ef5f15b29 AuditInteriorCertificates2752 · FS R-Ticks×1 2633 B / 2.229 s / 8.93 GiB | none | proof | @6.2 | @6.2 | @6.2 | @6.2 | — |
 | 6.2.3.2 | Bound W·pairY / ((16·2^k)^q·2^200) by cs75 over 75 pairs | 6.2.3 | 4 | W17 | med | M | bramcohen/astra-w17-census 67f707f2a InteriorDropBands2752 (trade), bramcohen/astra-w17-census 23ed56d2e LowBillTrades2752 (scenario), [InteriorJointClosure2752](InteriorJointClosure2752.md) §4.4, [InteriorJointReview2752](InteriorJointReview2752.md), bramcohen/astra-w20-census ef5f15b29 AuditInteriorCertificates2752 · [InteriorPoolPair2752](InteriorPoolPair2752.md) d51907261 group bound · [InteriorPoolRoute2752](InteriorPoolRoute2752.md) fb054d7bd · FS R-Ticks×1 2633 B / 2.229 s / 8.93 GiB | none | proof | 2117.889636039734 | @6.2 | @6.2 | @6.2 | — |
