@@ -35,7 +35,7 @@ theorem keygen_fifth_seek (sk : SecretKey) (h : Hash) :
   exact ⟨t,v,w,u,z,_,_,k,LeafAll.join front path,by omega,by omega,r,a,b,path,out⟩
 
 theorem signer_fifth_seek (sk : SecretKey) (msg : Message) (h : Hash) :
-    let s := initialState images2752 .sign (sk,msg)
+    let s := initialState legacy2752 .sign (sk,msg)
     ∃ t v w u z i j k, Runs .sign h s z i j 380730 ∧ i ≤ 31227102 ∧ j ≤ 89049396 ∧
       First sk h t ∧ FourthSeek .sign h t v k ∧ SecondInsertion .sign h t v w u ∧
       Runs .sign h u z 147 294 1 ∧ FifthSeek .sign h t w u z ∧
