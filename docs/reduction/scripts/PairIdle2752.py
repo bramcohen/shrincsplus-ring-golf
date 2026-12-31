@@ -4,6 +4,12 @@ from hashlib import sha256
 from pathlib import Path
 import sys
 
+fresh_plans = {
+ 364: (167, '35d9502a11668071f759db0a8b1551c834183ddb9a8516be8fc5cd70d90cf97f'),
+ 384: (164, '7c10f6e0275dd3da89a684a54aad43ba2e47b015556cb0ae207646f7ae479c18'),
+ 416: (160, '79a334e971aa4696ce07b4a67d2f8bb2ec601a11c1ccab7e0d58f45e98eb2846')
+}
+
 plans = {
  360: (167, '2ee62543f95207bcb1afd7a3072aaba83ce05fc2d78730e775d334b31ff0ec24'),
  378: (164, '70f24885e583dab1d5f64ac95dcdb0ccc95bb2db8e7a9596ab1db6e93a5517b9'),
@@ -67,8 +73,8 @@ def bound(pair, weight):
     return idle, sorted(A), sorted(B)
 
 
-def report(n, stem):
-    units,digest = plans[n]
+def report(n, stem, fresh=False):
+    units,digest = (fresh_plans if fresh else plans)[n]
     data = Path(f'{stem}.{n}.tsv').read_bytes()
     assert sha256(data).hexdigest()==digest
     limit = units * 2**27
@@ -99,7 +105,7 @@ def report(n, stem):
 
     if n != 376:
         scale = 100*sum(work)
-        body = 6958009 - 517*940
+        body = (6920422 - 364*940) if fresh else (6958009 - 517*940)
         times = [940*sum(work)+body*x for x in work]
         idle,A,B = bound(pair,times)
         total = sum(times)
@@ -131,7 +137,7 @@ def report(n, stem):
                 end[i] = durations[i] + max((end[j] for j in before[i]),default=0)
             return max(end.values())
         upper = ordered(times)
-        if n in (360,378):
+        if fresh or n in (360,378):
             def price(cents):
                 return [940*sum(work)+(cents-940*n)*x for x in work]
             def lower(durations):
@@ -149,19 +155,27 @@ def report(n, stem):
             safe = last_pass(ordered,36000*scale)
             possible = last_pass(lower,72000*scale)
             print(n,'CPU cents',safe,possible,'checks',ordered(price(safe)),lower(price(possible+1)))
+            if fresh:
+                for cents in [6920422,8051160]:
+                    w = price(cents + (n-364)*940)
+                    print(n,sum(w)//sum(work),'interval', lower(w)//(2*scale),-(-ordered(w)//scale))
             if n==360:
                 for cents in [6767608,7676817,7066341,7176652,7037433,7147744,6776611,6886922]:
                     w = price(cents)
                     print(n,cents,'interval',lower(w)//(2*scale),-(-ordered(w)//scale))
         assert total+idle<=2*upper
         print(n,'ordered',upper,upper/scale)
-        print(n,'TR6',total, idle, scale, 'wall', (total+idle)/(2*scale),
+        print(n,'WTF6' if fresh else 'TR6',total, idle, scale, 'wall', (total+idle)/(2*scale),
               'idle',idle/scale,'A',len(A),'B',len(B))
 
 
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions')
+    if sys.argv[1]=='--fresh':
+        for n in fresh_plans:
+            report(n,sys.argv[2],True)
+        sys.exit(0)
     for n in plans:
         if n in (360,378):
             if len(sys.argv)>2:

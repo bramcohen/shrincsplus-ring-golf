@@ -1,5 +1,36 @@
 # How much time can reordering recover?
 
+## Current result with updated memory evidence
+
+All three refreshed plans miss ten hours in the proportional
+model. WholeFresh2752 at 0e1231541 adds 710 observations. Its
+revised peak sums disqualify WB360 and WB378. All WB results
+below are conditional checks of superseded inputs only.
+
+Use `python3 -I -B docs/reduction/scripts/PairIdle2752.py --fresh STEM`
+on the WholeFresh schedules with suffixes .364.tsv, .384.tsv and
+.416.tsv. Keep the paired-memory limits at 20.875, 20.5 and 20 GiB
+respectively. Use 18272 for the weight sum and 1827200 for the
+integer scale in the proof below. Hold total body work fixed when
+changing the number of launches, at 69204.22 − 364 × 9.40 for WTF6
+or 80511.60 − 364 × 9.40 for WTF7. This assumption ignores any
+changes in body costs caused by repartitioning.
+
+| Plan | Weighted lower / supplied | WTF6 CPU s | WTF6 wall s | WTF7 wall s | Constructive through CPU s | Impossible from CPU s |
+|---|---:|---:|---:|---:|---:|---:|
+| WF364 | 9606 / 9610 | 69204.22 | 36339–36356 | 42283–42303 | 68528.10 | 68558.61 |
+| WF384 | 9609 / 9663 | 69392.22 | 36455–36660 | 42401–42640 | 68145.70 | 68526.26 |
+| WF416 | 9852 / 9980 | 69693.02 | 37525–38017 | 43622–44193 | 66000.77 | 66862.98 |
+
+For WF364 the best possible price under the cut test is at most
+68558.60 CPU s. Thus WTF6 needs at least 645.62 CPU s removed,
+and 676.12 s removed suffices for the ordered recurrence under the
+same proportional pricing before extra work. These are thresholds
+for uniform repricing. Removing work in particular bundles can
+change the ratios, the deficit and the critical path.
+
+## Fixed screen comparison
+
 For WB364 the two-slot weighted schedule takes 10148 time units.
 Any reordering respecting the same dependencies, durations and memory
 screen needs at least 10083. The most that reordering alone could
