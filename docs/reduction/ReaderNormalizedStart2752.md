@@ -202,8 +202,14 @@ original Snapshot. Thus r.Returns t by reflexive flags, children
 and roots, and Hot r.after z iff z ∈ r.kept by filter membership.
 Take r.present and r.pick, never r.readFill on the synthetic
 post-state. Take labels from Count.vectorAt p Z₀ g, filtered
-to present ranks. Use increasing rank order as in the existing
-finite set enumeration. This fixes the ordering convention in
+to present ranks. Sort the finite set of ranks by Finset.sort
+(· ≤ ·) on Fin before mapping vectorAt, for both the reader and
+the supplier. Finset.mem_sort and Nodup of sort give membership
+and distinct indices. The labels themselves may repeat. The old
+Block.values using Finset.toList carries no increasing-order
+guarantee. No list equality with that definition is needed. See
+ReaderPhysicalNormalizedLists2752 (astra-w19 09c3cd9b1).
+This fixes the ordering convention in
 ReaderNormalizedControl §2. Only membership, Nodup and the
 distinguished rank are used. Keep the machine trace itself in
 chronological order.
