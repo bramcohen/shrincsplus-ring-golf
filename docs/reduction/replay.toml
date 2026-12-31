@@ -2272,3 +2272,8 @@ missing = "Requires the main and extra arms and rowL at 3ebc95883"
 [ProductScalarFold2752]
 note = "ProductScalarFold2752.md"
 missing = "Requires Product cuts 06edbfa74 plus generated ChainGuardSeeds"
+
+[ProductMerge2752]
+note = "ProductMerge2752.md"
+line_count = 45
+sha256 = "ca30a92f2fd32a3d2b6ca7d71f827881a087cc8515e2cd23fb593736b12d203e"
