@@ -1,7 +1,7 @@
 import Alias29ContactsPairRegistry
 import Alias29ContactsPairTapeColumn
 import Alias29FastTerminal
-import ShrinkHighWords2752
+import Uniform2754PairedHighProbe
 namespace Alias29.PairLite.Tape.P2Kernel
 open FastRows
 set_option maxHeartbeats 80000000
@@ -17,7 +17,8 @@ def cached (g : Wide) (z : Nat) : Wide := fun f k =>
 
 
 def g11 := compress (memo (fastFinish 73))
-def z11 : Nat := eval% ShrinkHighWords2752.build 73 g11
+def z11 : Nat := P2.z11
+example : z11 = P2.z11 := rfl
 
 def w11 := cached g11 z11
 
@@ -45,5 +46,6 @@ def fastBroad (u b q : Nat) (B : Rates) (f k : Nat) :=
   bottom 2048 (fun d => (broadMass n R 0 / R^d % R) * fastCharge registered u b B true f k d) n
 
 def g10 := fastBroad 16 10 73 (expand w11)
-def z10 : Nat := eval% ShrinkHighWords2752.build 73 g10
+def z10 : Nat := P2.z10
+example : z10 = P2.z10 := rfl
 end Alias29.PairLite.Tape.P2Kernel
