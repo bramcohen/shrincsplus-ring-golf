@@ -50,3 +50,17 @@ SetsIndex imports all six SetsData modules and checks the splits.
 BoundAll and Columns consume this index. No downstream proof changed.
 The source comparison against the residual allocation is 626,239 bytes
 before the lakefile change and packaging. No time credit is assumed.
+
+## Constant masks on the full slices
+
+Following InterleaveMask2752 at bd9fad5f1, the full variant rewrites
+each interleave check by quickProfile_eq before kernel reduction.
+The statements, slices and consumers are unchanged. The pilot modules
+remain independent. Run `python3 -I -B docs/reduction/scripts/FrontQuick2752.py`
+to regenerate from the pilot tip. The SHA256 of the concatenated six
+SetsData files in numeric order is
+`ae05ada12ee0a1bc152eddeed7c049bc02d286866dd0e68beedc0a4df509880f`.
+
+| ID | Stage | Owner | Evidence | μG | Raw bytes | Seconds |
+|---|---|---|---|---:|---|---|
+| W17.IM | 2 | astra-w17 | FrontQuick2752 checks all 44 bodies | 0 | 16856 to 18396 plus shared SetReplay change | unmeasured |

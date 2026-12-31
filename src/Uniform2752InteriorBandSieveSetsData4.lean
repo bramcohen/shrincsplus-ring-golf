@@ -17,37 +17,49 @@ noncomputable def pc4 : List (List Nat) := ((slOf 2).drop 0).take 1500
 
 noncomputable def L4 : List (List (List Nat × Profile)) := eval% (proposeColumns 2 0 1500)
 
-theorem il4 : interleave (colOfA arcsL) (profileA arcsL) pc4 L4 = true := by decide +kernel
+theorem il4 : interleave (colOfA arcsL) (profileA arcsL) pc4 L4 = true := by
+  rw [← quickProfile_eq arcsL]
+  decide +kernel
 
 noncomputable def pc11 : List (List Nat) := ((slOf 4).drop 0).take 1500
 
 noncomputable def L11 : List (List (List Nat × Profile)) := eval% (proposeColumns 4 0 1500)
 
-theorem il11 : interleave (colOfA arcsL) (profileA arcsL) pc11 L11 = true := by decide +kernel
+theorem il11 : interleave (colOfA arcsL) (profileA arcsL) pc11 L11 = true := by
+  rw [← quickProfile_eq arcsL]
+  decide +kernel
 
 noncomputable def pc18 : List (List Nat) := ((slOf 5).drop 6000).take 1500
 
 noncomputable def L18 : List (List (List Nat × Profile)) := eval% (proposeColumns 5 6000 1500)
 
-theorem il18 : interleave (colOfA arcsL) (profileA arcsL) pc18 L18 = true := by decide +kernel
+theorem il18 : interleave (colOfA arcsL) (profileA arcsL) pc18 L18 = true := by
+  rw [← quickProfile_eq arcsL]
+  decide +kernel
 
 noncomputable def pc25 : List (List Nat) := ((slOf 7).drop 1500).take 1122
 
 noncomputable def L25 : List (List (List Nat × Profile)) := eval% (proposeColumns 7 1500 1122)
 
-theorem il25 : interleave (colOfA arcsL) (profileA arcsL) pc25 L25 = true := by decide +kernel
+theorem il25 : interleave (colOfA arcsL) (profileA arcsL) pc25 L25 = true := by
+  rw [← quickProfile_eq arcsL]
+  decide +kernel
 
 noncomputable def pc31 : List (List Nat) := ((slOf 11).drop 0).take 1344
 
 noncomputable def L31 : List (List (List Nat × Profile)) := eval% (proposeColumns 11 0 1344)
 
-theorem il31 : interleave (colOfA arcsL) (profileA arcsL) pc31 L31 = true := by decide +kernel
+theorem il31 : interleave (colOfA arcsL) (profileA arcsL) pc31 L31 = true := by
+  rw [← quickProfile_eq arcsL]
+  decide +kernel
 
 noncomputable def pc39 : List (List Nat) := ((slOf 19).drop 0).take 163
 
 noncomputable def L39 : List (List (List Nat × Profile)) := eval% (proposeColumns 19 0 163)
 
-theorem il39 : interleave (colOfA arcsL) (profileA arcsL) pc39 L39 = true := by decide +kernel
+theorem il39 : interleave (colOfA arcsL) (profileA arcsL) pc39 L39 = true := by
+  rw [← quickProfile_eq arcsL]
+  decide +kernel
 
 #print axioms il4
 #print axioms il11
