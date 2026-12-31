@@ -1046,7 +1046,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | class | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|
-| 2 | Compose the physical reader under the Mixed, Across, eligibleCut, beforeOwner and first-transfer premises, with external payment and installation inputs | 1.1 | 4 | W19 | high | S | bramcohen/astra-w19-supplier 6cdd28830 docs/reduction/ReaderPhysicalAssembly2752.md and bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalBudget2752.md · AuditSection2Paper_2752 b28eef3f66 with references corrected at 6cdd28830 · [SectionTwoCorrections](SectionTwoCorrections2752.md) · FS R-Compare×0.5 288 B / 0.132 s / 6.53 GiB | proof | 0 | 470541 | 2975.53 | 10 | — |
+| 2 | Compose the physical reader under the Mixed, Across, eligibleCut, beforeOwner and first-transfer premises, with external payment and installation inputs | 1.1 | 4 | W19 | high | S | bramcohen/astra-w19-supplier 6cdd28830 docs/reduction/ReaderPhysicalAssembly2752.md and bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalBudget2752.md · AuditSection2Paper_2752 b28eef3f66 with references corrected at 6cdd28830 · [SectionTwoCorrections](SectionTwoCorrections2752.md) · 25 paper rows audited at 2fef97e35a · FS R-Compare×0.5 288 B / 0.132 s / 6.53 GiB | proof | 0 | 470541 | 2975.53 | 10 | — |
 | 2.1 | Reduce the grant and pool population interface to trial-relative control and inactive eligibility for the new selector | 2 | 4 | W19 | high | M | bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalMigration2752.md · AuditSection2Paper_2752 b28eef3f66 · FS R-Compare×1 576 B / 0.264 s / 6.53 GiB | proof | 0 | @2 | @2 | @2 | — |
 | 2.1.1 | SignedRow.controlReplay equates ordinary and installed trial results at each place | 2.1 | 5 | W19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalControlReplay2752.lean · FS R-file 7420 B / 1.927 s / 6.42 GiB | proof | 0 | @2 | @2 | @2 | — |
 | 2.1.1.1 | Active case applies Plan.transfer to the covered path and the two evaluation equalities | 2.1.1 | 5 | W19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalControl2752.lean · FS R-file 567 B / 0.176 s / 6.42 GiB | proof | 0 | @2 | @2 | @2 | — |
@@ -5387,7 +5387,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 526 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 532 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5567,7 +5567,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | 11.7.20 | D except fine q17 | buy | −0.014966 | 24096 | −160.973532 | high | proposed | W17 · DirectFineFront2752.md 3f228eb68 · 10.7.4.1 / 11.5.4.1 |
 | 11.7.21 | D except 14 and 19–26 fine | buy | −1.000898 | 24096 | −2.464792 | high | proposed | W17 · DirectFineSweep2752.md 9f16d62fa · 10.7.4.1 / 11.5.4.1 |
 | 11.7.22 | All fine | buy | −1.404249 | 4096 | 112.508564 | high | proposed | W17 · DirectFineSweep2752.md 9f16d62fa · 10.7.4.1 / 11.5.4.1 |
-| 11.7.23 | Share rear, installed threshold | neutral | 0 | 22000 | −427.659394 | high | proposed | W17 · DirectRearShare2752.md 26816045e · 10.7.4.1 / 11.5.4.1 |
+| 11.7.23 | Share rear, installed threshold | neutral | 0 | 22000 | −213.829697 | high | proposed | W17 · DirectRearShare2752.md 26816045e · 10.7.4.1 / 11.5.4.1 · SingleKernel2752 f7e094f88 |
 | 11.7.24 | Carry proof for rear sharing | neutral | 0 | 0 | 0 | high | proposed | W17 · DirectRearCarry2752.md 065332583 · 10.7.4.1 / 11.5.4.1 |
 | 11.7.25 | 14 and 19–26 fine, D elsewhere, shared | buy | −1.000898 | 46096 | −464.883688 | high | proposed | W17 · DirectFineSweep2752.md 9f16d62fa · 10.7.4.1 / 11.5.4.1 |
 | 11.7.26 | R alone | spend | +0.866222806 | 95000 | −63243.93168 | high | proposed | W17 · WalkRankSweep2752.md 222a31f13 · 10.7.4.2 / 11.5.4.2 |
@@ -5695,9 +5695,9 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W22.T7 | Derive tail cross from margin | neutral | 0 | 6000 | 0 | med | proposed | W22 · NonceTimeCuts2752 5a25dd03a |
 | W22.T9 | Residual bundle cap 20 | neutral | 0 | 0 | −1532.16 | high | proposed | W22 · NonceTimeCuts2752 5a25dd03a |
 | W22.T10 | Absorb two interior maxima | neutral | 0 | 8000 | −852.97 | med | proposed | W22 · NonceTimeCuts2752 5a25dd03a |
-| W17.ST | Single coordinate interior recurrence after T10 · dense only | neutral | 0 | 16000 | −605.1115 | high | proposed | W17 · InteriorSingleTag2752 40b1483ab |
-| W17.A56 | Direct area induction at 56 after T4 instead of A60 | neutral | 0 | 140000 | −2479.716524 | high | proposed | W17 · AreaScalarCheck2752 a7beb5c16 |
-| W17.A60 | Direct area induction at 60 against mixed 8127.552 instead of A56 | neutral | 0 | 140000 | −4225.471268 | high | proposed | W17 · AreaScalarCheck2752 a7beb5c16 |
+| W17.ST | Single coordinate interior recurrence after T10 · dense only | neutral | 0 | 16000 | −302.555750 | high | proposed | W17 · InteriorSingleTag2752 40b1483ab · SingleKernel2752 f7e094f88 |
+| W17.A56 | Direct area induction at 56 after T4 instead of A60 | neutral | 0 | 140000 | ? | high | proposed | W17 · AreaScalarCheck2752 a7beb5c16 · SingleKernel2752 f7e094f88 · delta suspended pending parent price · absolute CPU 1599.486738 |
+| W17.A60 | Direct area induction at 60 against mixed 8127.552 instead of A56 | neutral | 0 | 140000 | ? | high | proposed | W17 · AreaScalarCheck2752 a7beb5c16 · SingleKernel2752 f7e094f88 · delta suspended pending parent price · absolute CPU 2151.040366 |
 | W2.24 | Remove 640 transitive W imports in 117 unsplit groups · minifier overlap | neutral | 0 | −7680 | 0 | high | audited | W2 · SignerTiming2752 b6d3b3f5d · SignerClosure2752 6f9688bba |
 | W2.25 | Remove 1918 redundant B to B imports · minifier overlap | neutral | 0 | −23016 | 0 | high | audited | W2 · SignerTiming2752 e31bbc6bd · SignerClosure2752 6f9688bba |
 | W2.26 | Remove 324 redundant W to B imports · minifier overlap | neutral | 0 | −3888 | 0 | high | audited | W2 · SignerTiming2752 e31bbc6bd · SignerClosure2752 6f9688bba |
@@ -5711,7 +5711,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.22 | Cross-tree references after W19.20 only · shared elaboration across 14 trees | neutral | 0 | −380000 | 45 | high | proposed | W19 · ReaderLawReuse2752 a502a9551 |
 | W21.55 | Generate FullLow trees from planes after full S5 debit | neutral | 0 | −420000 | 20 | high | proposed | W21 · ReaderKeyTree2752 da49d0daf |
 | W2.27 | Check 48 exact intervals for W055 at 25% variable cost | neutral | 0 | 6144 | −16.43 | high | audited | W2 · SignerTiming2752 d460cb516 |
-| W17.GM | Geometric scale after T5 · pooled families four and five | neutral | 0 | 35000 | −1290.4475 | high | proposed | W17 · LateMoments2752 256fe6efd · arithmetic only LateMomentsTable2752 a84bc133b |
+| W17.GM | Geometric scale after T5 · pooled families four and five | neutral | 0 | 35000 | −595.223750 | high | proposed | W17 · LateMoments2752 256fe6efd · arithmetic only LateMomentsTable2752 a84bc133b · SingleKernel2752 f7e094f88 |
 | W22.T13 | COPF · 189 deletions including 95 untimed · gross only | neutral | 0 | 0 | −719.58 | high | proposed | W22 · NonceTimeFamilies2752 77bab97cc |
 | W22.T14 | Dominator screen on remaining S families · no credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceTimeFamilies2752 77bab97cc |
 | W21.56 | EBank variable length weights after S10 · 95 masks | neutral | 0 | −70000 | 10 | med | proposed | W21 · ReaderEdgePack2752 86586ea57 |
@@ -5725,8 +5725,8 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.24 | Supplier only · direction and certificate proofs, 33 bytes per value | neutral | 0 | −290000 | 90 | high | proposed | W19 · ReaderQuoteForms2752 1f47b5791 |
 | W21.57 | Default arithmetic proofs after 58 signer bypasses | neutral | 0 | −25000 | 18 | high | proposed | W21 · ReaderDefaultProof2752 fe12bac02 |
 | W21.58 | Default arithmetic proofs in S excluding five families | neutral | 0 | −22000 | 17 | high | proposed | W21 · ReaderDefaultProof2752 fe12bac02 |
-| W17.C56 | Combined PT DR ST GM A56 after T4 and T10 · replaces individual rows | neutral | 0 | 239000 | −5141.620038 | high | proposed | W17 · LowBillClock2752 6b42a351c |
-| W17.C60 | Combined PT DR ST GM A60 against mixed · replaces individual rows | neutral | 0 | 239000 | −6887.374782 | high | proposed | W17 · LowBillClock2752 6b42a351c |
+| W17.C56 | Combined PT DR ST GM A56 after T4 and T10 · replaces individual rows | neutral | 0 | 239000 | ? | high | proposed | W17 · LowBillClock2752 6b42a351c · SingleKernel2752 f7e094f88 · delta suspended pending parent price |
+| W17.C60 | Combined PT DR ST GM A60 against mixed · replaces individual rows | neutral | 0 | 239000 | ? | high | proposed | W17 · LowBillClock2752 6b42a351c · SingleKernel2752 f7e094f88 · delta suspended pending parent price |
 | W22.T15 | Bypass Outside13 after WB · recheck source sizes | neutral | 0 | −15000 | −9.72 | high | proposed | W22 · NonceTimeBypass2752 e7177e993 |
 | W22.T16 | Bypass Ranks2 after WB · recheck source sizes | neutral | 0 | −2500 | −0.08 | high | proposed | W22 · NonceTimeBypass2752 e7177e993 |
 | W22.T17 | Bypass Final4 after WB · recheck source sizes | neutral | 0 | −7000 | −7.76 | high | proposed | W22 · NonceTimeBypass2752 e7177e993 |
@@ -5734,7 +5734,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.59 | Share narrow and owner screen execution after W21.57 | neutral | 0 | −1500 | 0 | med | proposed | W21 · ReaderImageSteps2752 f2e8e95c3 |
 | W19.25 | SmallV wide dot recurrence · time pilot pending | neutral | 0 | 14000 | 0 | high | proposed | W19 · ReaderSmallMoments2752 95cfc9cf3 |
 | W19.26 | SmallV selection diagonal · time pilot pending | neutral | 0 | 13000 | 0 | high | proposed | W19 · ReaderSmallDiagonal2752 18bc8fae6 |
-| W17.TR | Interior projection and support after ST · dense sensitivity | neutral | 0 | 18000 | −113.70411 | high | proposed | W17 · InteriorTopRead2752 66fc25865 |
+| W17.TR | Interior projection and support after ST · dense sensitivity | neutral | 0 | 18000 | −56.852055 | high | proposed | W17 · InteriorTopRead2752 66fc25865 · SingleKernel2752 f7e094f88 |
 | WF364 | Split six tables · 364 launches vs 517 at 9.40 · 20.875 GiB active | neutral | 0 | 59392 | −1438.2 | high | rejected | W20 · WholeFresh2752 0e1231541 · [PairIdle2752](PairIdle2752.md) a4dc93f65 · WholePressure2752 2f5b3b400 |
 | WF384 | Split six tables · 384 launches vs 517 at 9.40 · 20.5 GiB active | neutral | 0 | 59392 | −1250.2 | high | rejected | W20 · WholeFresh2752 0e1231541 · [PairIdle2752](PairIdle2752.md) a4dc93f65 · WholePressure2752 2f5b3b400 |
 | WF416 | Split six tables · 416 launches vs 517 at 9.40 · 20 GiB active | neutral | 0 | 59392 | −949.4 | high | rejected | W20 · WholeFresh2752 0e1231541 · [PairIdle2752](PairIdle2752.md) a4dc93f65 · WholePressure2752 2f5b3b400 |
@@ -5744,9 +5744,9 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.60 | Signed moments replacing T5 plus GM · skip final divisions after range check | neutral | 0 | 24000 | −1000 | high | proposed | W21 · ReaderMoment2752 ecdf0ce9d |
 | W17.AT60 | Share exact history after A60 · too few common rows | neutral | 0 | 16000 | −0.291252 | high | rejected | W17 · AreaTrie2752 f86b925f6 |
 | W17.AT56 | Share exact history after A56 · too few common rows | neutral | 0 | 16000 | −0.189936 | high | rejected | W17 · AreaTrie2752 f86b925f6 |
-| W17.AS5 | Area stride 5 after A60 only · select one stride | spend | 4.439 | 4000 | −340.897256 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill |
-| W17.AS30 | Area stride 30 after A60 only · select one stride | spend | 28.69 | 4000 | −660.904458 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill |
-| W17.AS150 | Area stride 150 after A60 only · select one stride | spend | 146.625 | 4000 | −899.328062 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill |
+| W17.AS5 | Area stride 5 after A60 only · select one stride | spend | 4.439 | 4000 | −170.448628 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill · SingleKernel2752 f7e094f88 |
+| W17.AS30 | Area stride 30 after A60 only · select one stride | spend | 28.69 | 4000 | −330.452229 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill · SingleKernel2752 f7e094f88 |
+| W17.AS150 | Area stride 150 after A60 only · select one stride | spend | 146.625 | 4000 | −449.664031 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill · SingleKernel2752 f7e094f88 |
 | W19.28 | SmallV packed wide dot table instead of W19.25 | neutral | 0 | 21000 | 0 | high | proposed | W19 · ReaderSmallPackedMoments2752 553e186e3 |
 | W22.T20 | Isolate FullLow shapes and four ScalarCells bundles · 375 launches, partial span only | neutral | 0 | 16000 | 103.4 | high | rejected | W22 · NonceTimeSpan2752 86febb2f9 · WholePressure2752 2f5b3b400 |
 | WPP378 | Pack 378 projected bundles with PC · replaces WF416 · 20 GiB active | neutral | 0 | 59392 | −1306.6 | high | rejected | W20 · WholePacked2752 f3fee26a5 · [PairIdle2752](PairIdle2752.md) 6888cf1e5 · superseded peak inputs |
@@ -5754,12 +5754,12 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.61 | Factor short prefix masks and check signed fields before digit combination | neutral | 0 | 27000 | −150 | high | proposed | W21 · ReaderFine2752 f18238765 |
 | W19.29 | SmallV scalar initial check · exclude date zero from W19.25–28 | neutral | 0 | 9000 | 0 | medium | proposed | W19 · ReaderSmallInitial2752 cfa3c04eb |
 | W19.30 | SmallV positive dates · use W19.26/27 only for mixed rows | neutral | 0 | 15000 | 0 | medium | proposed | W19 · ReaderSmallEndpoints2752 1f7f6fd7e |
-| W17.AN0 | Area anchors 0 after A60 · choose one in place of AS | neutral | 0 | 12000 | −12.324816 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill |
-| W17.AN5 | Area anchors 5 after A60 · choose one in place of AS | spend | 4.898 | 12000 | −1042.279654 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill |
-| W17.AN20 | Area anchors 20 after A60 · choose one in place of AS | spend | 19.962 | 12000 | −1622.742734 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill |
-| W17.AN50 | Area anchors 50 after A60 · choose one in place of AS | spend | 49.86 | 12000 | −1902.563658 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill |
-| W17.AN100 | Area anchors 100 after A60 · choose one in place of AS | spend | 98.958 | 12000 | −2156.504112 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill |
-| W17.SG | Walk singleton cold domination after PT | neutral | 0 | 22000 | −114.57367 | high | proposed | W17 · WalkSingleton2752 d31c2d164 |
+| W17.AN0 | Area anchors 0 after A60 · choose one in place of AS | neutral | 0 | 12000 | −6.162408 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill · SingleKernel2752 f7e094f88 |
+| W17.AN5 | Area anchors 5 after A60 · choose one in place of AS | spend | 4.898 | 12000 | −521.139827 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill · SingleKernel2752 f7e094f88 |
+| W17.AN20 | Area anchors 20 after A60 · choose one in place of AS | spend | 19.962 | 12000 | −811.371367 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill · SingleKernel2752 f7e094f88 |
+| W17.AN50 | Area anchors 50 after A60 · choose one in place of AS | spend | 49.86 | 12000 | −951.281829 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill · SingleKernel2752 f7e094f88 |
+| W17.AN100 | Area anchors 100 after A60 · choose one in place of AS | spend | 98.958 | 12000 | −1078.252056 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill · SingleKernel2752 f7e094f88 |
+| W17.SG | Walk singleton cold domination after PT | neutral | 0 | 22000 | −47.286835 | high | proposed | W17 · WalkSingleton2752 d31c2d164 · SingleKernel2752 f7e094f88 |
 | WPS378 | Split Product hubs after PC · replaces WPP378 | neutral | 0 | 59392 | −1306.6 | high | rejected | W20 · WholeSpan2752 c264e393f · superseded peak inputs |
 | WPS379 | Split Product hubs after PC · replaces WPP378 | neutral | 0 | 59392 | −1297.2 | high | rejected | W20 · WholeSpan2752 c264e393f · superseded peak inputs |
 | WPS380 | Split Product hubs after PC · replaces WPP378 | neutral | 0 | 59392 | −1287.8 | high | rejected | W20 · WholeSpan2752 c264e393f · superseded peak inputs |
@@ -5767,8 +5767,8 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W22.T21 | Split ScalarCells A and E on WPP378 · partial wall only | neutral | 0 | 4000 | 18.8 | high | rejected | W22 · NonceTimeRepeat2752 840261128 · superseded peak inputs |
 | W21.62 | Flat Product groups after PC and PQ | neutral | 0 | −10000 | −400 | high | proposed | W21 · ReaderEmpty2752 68992108b |
 | W19.31 | SmallV single turn after W19.30 | neutral | 0 | 16000 | 0 | high | proposed | W19 · ReaderSmallTurn2752 b48da1ac8 |
-| W17.AM | Area merge after A60 · replaces AS or AN on same lanes | neutral | 0 | 30000 | −673.93677 | high | proposed | W17 · AreaMerge2752 f3580a72b |
-| W17.AM4 | Area merge after A60 · replaces AS or AN on same lanes | neutral | 0 | 30000 | −230.621728 | high | proposed | W17 · AreaMerge2752 f3580a72b |
+| W17.AM | Area merge after A60 · replaces AS or AN on same lanes | neutral | 0 | 30000 | −216.968385 | high | proposed | W17 · AreaMerge2752 f3580a72b · SingleKernel2752 f7e094f88 |
+| W17.AM4 | Area merge after A60 · replaces AS or AN on same lanes | neutral | 0 | 30000 | −107.310864 | high | proposed | W17 · AreaMerge2752 f3580a72b · SingleKernel2752 f7e094f88 |
 | WPR | Audit Product peaks · withdraw WF, WPP and WPS screens | neutral | 0 | 0 | 0 | high | proposed | W20 · WholePressure2752 2f5b3b400 · [ScalarScreen2752](ScalarScreen2752.md) |
 | WPL | Ordinary slots require at least 701 launches at zero pad · original 12,075 vertices only | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeLimit2752 ead2cf645 |
 | W19.32 | SmallV two turns after W19.31 · excludes W19.26/27 | neutral | 0 | 15000 | 0 | high | proposed | W19 · ReaderSmallTwoTurns2752 7460f49d2 |
@@ -5794,7 +5794,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | WPC674 | Split four Shape jobs · 674 launches vs 517 · fails C56 with missing work outside both exclusive windows | neutral | 0 | 59392 | 1475.8 | high | rejected | W20 · WholeCompanion2752 cae8cb175 |
 | WPC679 | Split four Shape jobs · 679 launches vs 517 · fails unchanged C56 | neutral | 0 | 59392 | 1522.8 | high | rejected | W20 · WholeCompanion2752 cae8cb175 |
 | WPC687 | Split four Shape jobs · 687 launches vs 517 · fails unchanged C56 | neutral | 0 | 59392 | 1598.0 | high | rejected | W20 · WholeCompanion2752 cae8cb175 |
-| W17.SS | Short streams only when literal sources charged | neutral | 0 | −3132416 | 17.1224 | high | proposed | W17 · ShortStreams2752 b7f805bdb |
+| W17.SS | Short streams only when literal sources charged | neutral | 0 | −3132416 | 8.5612 | high | proposed | W17 · ShortStreams2752 b7f805bdb · SingleKernel2752 f7e094f88 |
 | W21.64 | Product prefix sharing after W21.63 | neutral | 0 | 14000 | −150 | high | proposed | W21 · ReaderPrefix2752 57a9862d1 |
 | W22.I4 | Uniform RSS relief thresholds on Trim.670 · no measured credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceTimeRelief2752 5033f80ec |
 | WPE | Trim.670 necessary per-process relief with I3 · no measured credit | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeExternal2752 932f40e92 · [OverlapWindow2752](OverlapWindow2752.md) conditional refinement |
@@ -5803,15 +5803,15 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.65 | Transpose FullLowShape4/5 · extra idle benefit only if isolated | neutral | 0 | 30000 | −400 | high | proposed | W21 · ReaderCenter2752 1a848a9ca |
 | W21.66 | Group FullLowShape0–3 by entrant | neutral | 0 | 16000 | −350 | high | proposed | W21 · ReaderEntrant2752 9e9bef727 |
 | WST | Require clean log and compiled artifact · E is a failed run | neutral | 0 | 0 | 0 | high | audited | W20 · WholeStatus2752 2598869cb |
-| W17.K1R | Full kernel fraction both passes · replaces W17.K1 | neutral | 0 | 18000 | −63.75 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
-| W17.K2R | Full kernel fraction both passes · replaces W17.K2 | neutral | 0 | 16000 | −11.228 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
-| W17.K3R | Full kernel fraction both passes · replaces W17.K3 | neutral | 0 | 11000 | −96.606 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
-| W17.K4R | Full kernel fraction both passes · replaces W17.K4 | neutral | 0 | 19000 | −51.558 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
-| W17.PC | Point cache for families 4 and 5 | neutral | 0 | 90000 | −22.4 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
+| W17.K1R | Full kernel fraction both passes · replaces W17.K1 | neutral | 0 | 18000 | −31.875 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 · SingleKernel2752 f7e094f88 |
+| W17.K2R | Full kernel fraction both passes · replaces W17.K2 | neutral | 0 | 16000 | −5.614 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 · SingleKernel2752 f7e094f88 |
+| W17.K3R | Full kernel fraction both passes · replaces W17.K3 | neutral | 0 | 11000 | −48.303 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 · SingleKernel2752 f7e094f88 |
+| W17.K4R | Full kernel fraction both passes · replaces W17.K4 | neutral | 0 | 19000 | −25.779 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 · SingleKernel2752 f7e094f88 |
+| W17.PC | Point cache for families 4 and 5 | neutral | 0 | 90000 | −11.200 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 · SingleKernel2752 f7e094f88 |
 | W17.OD | Shifted factors | neutral | 0 | 5343 | 0 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
 | W17.TG | Tagged tables | neutral | 0 | 11886 | 0 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
 | W17.PR | Computed projection | neutral | 0 | 2000 | 0 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
-| W17.CS | Column slots instead of K2 or FH · only with original sieve trees | neutral | 0 | −2420572 | −175.9792 | high | proposed | W17 · ColumnSlots2752 fd544f2c9 |
+| W17.CS | Column slots instead of K2 or FH · only with original sieve trees | neutral | 0 | −2420572 | −37.9896 | high | proposed | W17 · ColumnSlots2752 fd544f2c9 · SingleKernel2752 f7e094f88 |
 | WSR499 | Serial jobs on two CPUs · 499 launches vs 517 · isolate at 9 GiB | neutral | 0 | 59392 | −169.2 | high | proposed | W20 · WholeSerial2752 565d3a29c |
 | WSR283 | Serial jobs on two CPUs · 283 launches vs 517 · isolate at 10 GiB | neutral | 0 | 59392 | −2199.6 | high | proposed | W20 · WholeSerial2752 565d3a29c |
 | WSR529 | Serial jobs on two CPUs · 529 launches vs 517 · isolate at 9 GiB | neutral | 0 | 59392 | 112.8 | high | proposed | W20 · WholeSerial2752 565d3a29c |
@@ -5830,13 +5830,13 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.40 | Alias29Eval split updates after W19.39 | neutral | 0 | 3500 | 0 | medium | proposed | W19 · ReaderEvalSplit2752 9e876b2cb |
 | W21.69 | Parity dot products after W21.68 | neutral | 0 | 26000 | −80 | high | proposed | W21 · ReaderParityDot2752 f529a5c0e |
 | W21.70 | Shorter signer references after W22.SN · minifier overlap | neutral | 0 | −10000 | 0 | high | proposed | W21 · ReaderCrossNames2752 c46c0acec |
-| W17.BG | Late buckets after GM instead of W17.PC | neutral | 0 | 90000 | −32.6965 | high | proposed | W17 · LateBuckets2752 26aa400a9 |
-| W17.PF | Paired flags after fixed-radix BG · excludes K3 and K3R | neutral | 0 | 28000 | −105.393 | high | proposed | W17 · LatePaired2752 57581dcbb |
+| W17.BG | Late buckets after GM instead of W17.PC | neutral | 0 | 90000 | 13.651750 | high | proposed | W17 · LateBuckets2752 26aa400a9 · SingleKernel2752 f7e094f88 |
+| W17.PF | Paired flags after fixed-radix BG · excludes K3 and K3R | neutral | 0 | 28000 | −12.696500 | high | proposed | W17 · LatePaired2752 57581dcbb · SingleKernel2752 f7e094f88 |
 | WSP | Separate startup and body occupancy requirements | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeSpeed2752 7d5042a9a · WholePilotReport2752 |
 | W19.41 | Marked moments after W19.36 and W19.39 · no product-loop credit | neutral | 0 | 7000 | 0 | high | proposed | W19 · ReaderMarkMoments2752 e5aa1b29b |
 | W21.71 | Grouped signed updates after W21.65–66 · shapes 4 and 5 | neutral | 0 | 9000 | −80 | high | proposed | W21 · ReaderCenterStep2752 4b6ca4794 |
-| W17.LR | Independent sides after A60 · replaces AM | neutral | 0 | 40000 | −725.164242 | high | proposed | W17 · AreaSides2752 ed9e470cf |
-| W17.LR4 | Independent sides after A60 · replaces AM4 | neutral | 0 | 40000 | −251.784814 | high | proposed | W17 · AreaSides2752 ed9e470cf |
+| W17.LR | Independent sides after A60 · replaces AM | neutral | 0 | 40000 | −242.582121 | high | proposed | W17 · AreaSides2752 ed9e470cf · SingleKernel2752 f7e094f88 |
+| W17.LR4 | Independent sides after A60 · replaces AM4 | neutral | 0 | 40000 | −117.892407 | high | proposed | W17 · AreaSides2752 ed9e470cf · SingleKernel2752 f7e094f88 |
 | W21.72 | External signer aliases beyond 10.10.25 · remeasure after packing · minifier overlap | neutral | 0 | −30000 | 0 | high | proposed | W21 · ReaderBundleAlias2752 4221c2007 |
 | W19.42 | Two-field unmarked setup with W19.38–39 or W21.51 | neutral | 0 | 4500 | 0 | med | proposed | W19 · ReaderEvalPair2752 85d89c344 |
 | W19.43 | Compact FastRows count grid shared across marked and unmarked · count once | neutral | 0 | 13500 | 0 | high | proposed | W19 · ReaderEvalGrid2752 e10d6dd4a |
@@ -5844,8 +5844,8 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.45 | Four face sums replace W19.36 grid check · separate from W19.43 | neutral | 0 | 11500 | 0 | high | proposed | W19 · ReaderMarkFaces2752 6ea85fad6 |
 | W19.46 | Compact signed bins instead of W19.44 · total cost | neutral | 0 | 18000 | 0 | high | proposed | W19 · ReaderEvalScatter2752 0a13c596e |
 | W19.47 | Compact plane passes after W19.46 | neutral | 0 | 6500 | 0 | high | proposed | W19 · ReaderEvalPlanes2752 2df0123bb |
-| W17.GC | D16 replacement by mixed 60 · choose GC or GX once · 5.85 conditional on new fit | spend | 5.85 | 295000 | −5696.322782 | high | proposed | W17 · LowBillGateBridge2752 b465178a1 |
-| W17.GX | D16 replacement by mixed 60 · choose GC or GX once · 5.85 conditional on new fit | spend | 5.85 | 493000 | −6787.854304 | high | proposed | W17 · LowBillGateBridge2752 b465178a1 |
+| W17.GC | D16 replacement by mixed 60 · choose GC or GX once · 5.85 conditional on new fit | spend | 5.85 | 295000 | ? | high | proposed | W17 · LowBillGateBridge2752 b465178a1 · SingleKernel2752 f7e094f88 · delta suspended pending parent price |
+| W17.GX | D16 replacement by mixed 60 · choose GC or GX once · 5.85 conditional on new fit | spend | 5.85 | 493000 | ? | high | proposed | W17 · LowBillGateBridge2752 b465178a1 · SingleKernel2752 f7e094f88 · delta suspended pending parent price |
 | W21.73 | FullLow serial threshold for W21.55,62–66,71 under WSR283 · no new credit | neutral | 0 | 0 | 0 | high | proposed | W21 · ReaderPilotWindow2752 413845117 |
 | W19.48 | CachedRows proof skeleton outside S4 RHS · minifier overlap | neutral | 0 | −80000 | 20 | med | proposed | W19 · ReaderCacheForms2752 c184d073c |
 | W22.I13 | Retain Mathlib.Tactic at both I12 sites · Alt131 already reaches it on Frontier | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceMathTactic2752 90e738c01 |
@@ -5858,9 +5858,9 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.77 | Regenerate continuation words after ScalarWords · retain radius bank | neutral | 0 | −220000 | 50 | high | proposed | W21 · ReaderEnvelope2752 d1c3893f6 |
 | W19.52 | FastRows and MarkRows atom dictionary excluding W21.46 proofs and dispatchers | neutral | 0 | −6000 | 2 | med | proposed | W19 · ReaderRowAtoms2752 e5b9c1973 |
 | W21.78 | Reverse parity words across degrees after W21.69 | neutral | 0 | 6000 | −10 | high | proposed | W21 · ReaderReverse2752 27c3fbae7 |
-| W17.J1 | Kernel pilot c5 including replay | neutral | 0 | 6000 | −35.592 | high | proposed | W17 · KernelPilots2752 64c8fd4a8 |
-| W17.J2 | Kernel pilot sum4_28_true including replay | neutral | 0 | 7000 | −5.52 | high | proposed | W17 · KernelPilots2752 64c8fd4a8 |
-| W17.J3 | Kernel pilot sum4_28_false including replay | neutral | 0 | 8000 | −8.28 | high | proposed | W17 · KernelPilots2752 64c8fd4a8 |
+| W17.J1 | Kernel pilot c5 including replay | neutral | 0 | 6000 | −17.796 | high | proposed | W17 · KernelPilots2752 64c8fd4a8 · SingleKernel2752 f7e094f88 |
+| W17.J2 | Kernel pilot sum4_28_true including replay | neutral | 0 | 7000 | −2.760 | high | proposed | W17 · KernelPilots2752 64c8fd4a8 · SingleKernel2752 f7e094f88 |
+| W17.J3 | Kernel pilot sum4_28_false including replay | neutral | 0 | 8000 | −4.140 | high | proposed | W17 · KernelPilots2752 64c8fd4a8 · SingleKernel2752 f7e094f88 |
 | W19.53 | SmallBuilt arms and SmallReplay proofs outside SmallV and ChainBinsPlane | neutral | 0 | −11000 | 5 | med | proposed | W19 · ReaderSmallArms2752 1d0a7c47a |
 | W21.79 | Group quota shifts at stage three after W21.64 | neutral | 0 | 24000 | −150 | high | proposed | W21 · ReaderShiftMerge2752 5cd3b58a9 |
 | W19.54 | Compact SmallReplay after W19.53 outside checkedPlane | neutral | 0 | 12000 | 0 | med | proposed | W19 · ReaderTradeCensus2752 485abbcf1 |
@@ -5875,7 +5875,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.83 | Extend Product to ten and nine cells after W21.82 · memory pilot required | neutral | 0 | 12000 | −500 | high | proposed | W21 · ReaderTen2752 3e892d9cb |
 | W19.58 | Alias29Bundle safe constructors conditional on retaining SizeBundle · minifier overlap | neutral | 0 | −7000 | 2 | med | proposed | W19 · ReaderTradeCensus2752 d313fae00 |
 | W21.84 | Combine widened Product runs after W21.83 with cap 22 contracts | neutral | 0 | 18000 | −600 | high | proposed | W21 · ReaderNineteen2752 ff1d7f888 |
-| W17.ET | Exact tree at rank three replaces K2R/FH/CS | neutral | 0 | 20000 | −7.228 | high | proposed | W17 · ExactTree2752 c39688a00 |
+| W17.ET | Exact tree at rank three replaces K2R/FH/CS | neutral | 0 | 20000 | −1.614 | high | proposed | W17 · ExactTree2752 c39688a00 · SingleKernel2752 f7e094f88 |
 | W21.85 | WholeBatch half coverage and WSR283 all45 timing · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W21 · ReaderCoverage2752 4b561a0c9 |
 | W19.59 | Alias29HeaderTickets tilt stream and rates · minifier overlap | neutral | 0 | −10000 | 10 | med | proposed | W19 · ReaderTradeCensus2752 52b8fc04a |
 | W19.60 | HeaderNumeric powUp residue bank with W19.59 | neutral | 0 | 6500 | 0 | med | proposed | W19 · ReaderTradeCensus2752 202ae0ff5 |
@@ -5916,8 +5916,14 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W20.FP4 | ColData packing · add 20000 B once without FP1 | neutral | 0 | −1754268 | 95.7519 | high | proposed | W20 · WholeFrontPack2752 612491fd0 · pilot needed |
 | KTC | Defer build kernel checking to mandatory fresh comparator replay · about 40 B per module · late failure risk | buy-time | 0 | 40000 | −46506 | high | adopted | [FullScope2752](FullScope2752.md) · 30% placeholder only · W22.I20 NonceKernelCost2752 47d4472a5 · submission packaging only |
 | W19.74 | Guard g1 prefix and suffix after W19.73 | neutral | 0 | 7500 | 0 | med | proposed | W19 · ReaderGuardStair2752 b59f417b9 |
-| W17.SSC | Short streams after layout · replaces W17.SS | neutral | 0 | −3044956 | 17.1224 | high | proposed | W17 · FrontPayload2752 b633c6274 · BP2 is bins BP |
-| W17.BF | Bins counts · alternative to BP2 | neutral | 0 | −1421542 | 112.74336 | high | proposed | W17 · FrontPayload2752 b633c6274 · BP2 is bins BP |
-| W17.BP2 | Bins positions · alternative to BF | neutral | 0 | −4556883 | 425.27136 | high | proposed | W17 · FrontPayload2752 b633c6274 · BP2 is bins BP |
+| W17.SSC | Short streams after layout · replaces W17.SS | neutral | 0 | −3044956 | 8.5612 | high | proposed | W17 · FrontPayload2752 b633c6274 · BP2 is bins BP · SingleKernel2752 f7e094f88 |
+| W17.BF | Bins counts · alternative to BP2 | neutral | 0 | −1421542 | 56.37168 | high | proposed | W17 · FrontPayload2752 b633c6274 · BP2 is bins BP · SingleKernel2752 f7e094f88 |
+| W17.BP2 | Bins positions · alternative to BF | neutral | 0 | −4556883 | 212.63568 | high | proposed | W17 · FrontPayload2752 b633c6274 · BP2 is bins BP · SingleKernel2752 f7e094f88 |
 | W21.100 | 128-bit lanes after W21.84 | neutral | 0 | 16000 | −50 | high | proposed | W21 · ReaderRadix2752 b7a8cf855 |
 | W21.101 | Depth ten guard bank after W21.89–91 · direct reads below 4096 only | neutral | 0 | 10000 | −10 | high | proposed | W21 · ReaderSmallGuard2752 42e6fa4cb |
+| W17.FC | Front consumer pointwise audit · no separate credit | neutral | 0 | 0 | 0 | high | audited | W17 · FrontConsumer2752 37f927081 |
+| W17.PT | Paired Walk tags after RP | neutral | 0 | 26000 | −169.342560 | high | proposed | W17 · WalkPairedTags2752 9b44b7df1 · SingleKernel2752 f7e094f88 |
+| W19.75 | Guard g0 and g8 intervals after W19.73 | neutral | 0 | 18000 | 0 | high | proposed | W19 · ReaderGuardRanges2752 edd17197d |
+| W19.76 | SmallSeed from alphabet | neutral | 0 | −18000 | 20 | high | proposed | W19 · ReaderSeedForms2752 1ba602fb7 |
+| W19.77 | ColumnsTargets exponents outside W19.11 | neutral | 0 | −6000 | 1 | low | proposed | W19 · ReaderTargetForms2752 8a9791ef4 |
+| W21.102 | Exclude 39 external accounting checks only if outside Lean | neutral | 0 | −36270 | −12.326 | med | proposed | W21 · ReaderAccounting2752 8f906bb1c |
