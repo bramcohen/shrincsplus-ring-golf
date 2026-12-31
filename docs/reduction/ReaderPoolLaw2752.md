@@ -286,7 +286,8 @@ procedure cannot supply the val and event hypotheses at that
 label. In the intended box every allowed label has positive mass
 by the nonempty projection fibres. For an inactive point with
 no middle observer use a singleton class with empty variable
-type, an inactive request and unit weight.
+type and constant none in partial_eM. For request_eM use the
+Unit dummy of ReaderMiddleProbe2752 instead.
 
 Refine c by a function g choosing one supported lift **for every**
 x. Its scale is a(c) times the product over x of K(x,g(x)).
