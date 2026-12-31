@@ -20,6 +20,7 @@ def PositionBounds {q : ℕ} (s : Source q) (k : Fin 3) (V : InputsByDate) (R : 
   let x := extra k q
   ∀ e ∈ endpoints false x, ∀ j ∈ Ico 26 36, ∀ b, ∀ a r,
     s.gate j a r → allowed (physical k q) a r →
+      (∀ z, MiddleBook.test k z (physicalPath k a r j z) ≤ e) →
     CostBound s k j e b (physicalPath k a r j) (V k q x e j b) (R k q x e j b)
 
 theorem middle_of_envelopes (s : (k : Fin 3) → (q : ℕ) → Source q)
@@ -36,8 +37,8 @@ theorem middle_of_envelopes (s : (k : Fin 3) → (q : ℕ) → Source q)
   refine middle_positions s V R dates gate ?_ budget
   intro k i hi hl hq
   dsimp only [Positions]
-  intro e he j hj b a r g ok
-  exact position_of_cost _ _ _ _ _ _ _ _ (pos k i hi hl hq e he j hj b a r g ok)
+  intro e he j hj b a r g ok tests
+  exact position_of_cost _ _ _ _ _ _ _ _ (pos k i hi hl hq e he j hj b a r g ok tests)
 
 #print axioms middle_of_envelopes
 end WordTariff

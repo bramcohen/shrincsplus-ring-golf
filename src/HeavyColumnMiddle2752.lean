@@ -25,14 +25,15 @@ def Positions {q : ℕ} (s : Source q) (k : Fin 3) (V : InputsByDate) (R : Guard
   let x := extra k q
   ∀ e ∈ endpoints false x, ∀ j ∈ Ico 26 36, ∀ b, ∀ a r,
     s.gate j a r → allowed (physical k q) a r →
+      (∀ z, MiddleBook.test k z (physicalPath k a r j z) ≤ e) →
     Nonempty (Position s k j e b (physicalPath k a r j) (V k q x e j b) (R k q x e j b))
 
 theorem contact_of_positions {q : ℕ} (s : Source q) (k : Fin 3)
     (V : InputsByDate) (R : GuardRates)
     (gate : ∀ j ∈ Ico 26 36, ∀ a r, s.gate j a r → Event.regular k a r)
     (pos : Positions s k V R) : ContactBound s (install V R) k := by
-  intro e he j hj b a r g ok
-  obtain ⟨p⟩ := pos e he j hj b a r g ok
+  intro e he j hj b a r g ok tests
+  obtain ⟨p⟩ := pos e he j hj b a r g ok tests
   exact position_route s k j e b _ _ (gate j hj) a r p
 
 theorem middle_positions (s : (k : Fin 3) → (q : ℕ) → Source q)

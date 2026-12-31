@@ -26,13 +26,14 @@ theorem scalar_price_le (a : Bucket q) (r : Ticket) :
 
 theorem route_bound (G : Bucket q → Ticket → Prop) (w : Bucket q → Ticket → ℚ)
     (e : ℕ) (contact : ∀ a r, G a r → allowed (physical k q) a r →
+      (∀ z, MiddleBook.test k z (physicalPath k a r j z) ≤ e) →
       routeMass k j G w (physicalPath k a r j) ≤
         scalarPrice k a r j (rates (exactData v) k j)) :
     (avg fun a => avg fun r =>
       if G a r ∧ atPeak k false (decide (k.val = 1 ∧ q = 29)) e a r then w a r else 0) ≤
       exactBill (schedule k j (rates v k j)) k q (extra k q) e := by
-  exact route_value k j G w e (rates v k j) v.guard_nn fun a r g ok =>
-    (contact a r g ok).trans (scalar_price_le v k j a r)
+  exact route_value k j G w e (rates v k j) v.guard_nn fun a r g ok tests =>
+    (contact a r g ok tests).trans (scalar_price_le v k j a r)
 
 #print axioms scalar_price_le
 #print axioms route_bound

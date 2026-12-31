@@ -39,6 +39,7 @@ def terms :=
 def ContactBound :=
   ∀ e ∈ endpoints false (extra k q), ∀ j ∈ Ico 26 36, ∀ b,
     ∀ a r, s.gate j a r → allowed (physical k q) a r →
+      (∀ z, MiddleBook.test k z (physicalPath k a r j z) ≤ e) →
       routeMass k j (s.gate j) (s.charge e j b) (physicalPath k a r j) ≤
         scalarPrice k a r j (rates (exactData (V k q (extra k q) e j b)) k j)
 

@@ -38,7 +38,7 @@ theorem middle_of_groups (s : (k : Fin 3) → (q : ℕ) → Source q)
   refine middle_of_envelopes s V R dates gate ?_ budget
   intro k i hi hl hq
   dsimp only [PositionBounds]
-  intro e he j hj b a r g ok
+  intro e he j hj b a r g ok _
   exact cost_bound _ _ _ _ _ _ _ _ (mem_Ico.mp hj).2
     (groups k i hi hl hq e he j hj b a r g ok)
 

@@ -55,17 +55,19 @@ theorem route_split (e : ℕ) (p : Rates) :
 theorem route_value (e : ℕ) (p : Rates)
     (pos : ∀ b c, 0 ≤ p.guard b c)
     (price : ∀ a r, G a r → allowed (physical k q) a r →
+      (∀ z, MiddleBook.test k z (physicalPath k a r j z) ≤ e) →
       routeMass k j G w (physicalPath k a r j) ≤ scalarPrice k a r j p) :
     (avg fun a => avg fun r =>
       if G a r ∧ atPeak k false (decide (k.val = 1 ∧ q = 29)) e a r then w a r else 0) ≤
       exactBill (schedule k j p) k q (extra k q) e := by
   rw [route_split k j G w e p]
-  refine sum_le_sum fun f _ => ?_
+  refine sum_le_sum fun f hf => ?_
   change routeMass k j G w f ≤ costPath k q j p f
   by_cases existsPath : ∃ a r, G a r ∧ allowed (physical k q) a r ∧ physicalPath k a r j = f
   · obtain ⟨a,r,gate,ok,rfl⟩ := existsPath
     rw [physical_cost]
-    exact price a r gate ok
+    exact price a r gate ok ((maximum_le (schedule k j p).stages (physicalPath k a r j) e).mp
+      (mem_filter.mp hf).2.1)
   have none (a : Bucket q) (r : Ticket) :
       ¬ (G a r ∧ allowed (physical k q) a r ∧ physicalPath k a r j = f) :=
     fun h => existsPath ⟨a,r,h⟩
