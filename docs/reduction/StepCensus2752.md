@@ -2,7 +2,7 @@
 
 **5038 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 522 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 520 steps at stages 0–3 still block it.
 
 **Measurements pending** 119 of 119. Only stage 6 records a completed real-run measurement.
 
@@ -10,7 +10,7 @@ The 4,919 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 522 |
+| Blocking steps | 0 | 0 | 0 | 520 |
 
 ## Resource totals
 
@@ -30,8 +30,8 @@ are planning targets. Sum sibling allocations only. Each worker has
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 119 | 119 |
-| 3 | Paper written | 522 | 0 | 522 |
-| 4 | Paper audited | 2187 | 0 | 2187 |
+| 3 | Paper written | 520 | 0 | 520 |
+| 4 | Paper audited | 2189 | 0 | 2189 |
 | 5 | Lean written | 1450 | 0 | 1450 |
 | 6 | Lean validated on main or real run measured | 760 | 0 | 760 |
 
@@ -1020,7 +1020,7 @@ for review and does not authorize spending margin.
 | 2.1.4.2.1 | Set one absent initial rank equal to a present rank and flip only its successor | 2.1.4.2 | 3 | astra-w19 | low | S | bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalControl2752.md | proof | 0 | @2 | @2 | @2 | — |
 | 2.1.5 | Exclude arbitrary witness choice as a purely abstract consequence of live agreement | 2.1 | 3 | astra-w19 | low | S | bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalControl2752.md | proof | 0 | @2 | @2 | @2 | — |
 | 2.1.5.1 | Compute the two picks when a third unread bit chooses between two present ranks, a toy example only | 2.1.5 | 3 | astra-w19 | low | S | bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalControl2752.md | proof | 0 | @2 | @2 | @2 | — |
-| 2.1.6 | Choose a successful physical reading matching only its own present ranks | 2.1 | 3 | astra-w19 | med | M | bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalSupport2752.md | proof | 0 | @2 | @2 | @2 | — |
+| 2.1.6 | Alternate OnSupport construction only · Choose a successful physical reading matching only its own present ranks | 2.1 | 3 | astra-w19 | med | M | bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalSupport2752.md | proof | 0 | @2 | @2 | @2 | — |
 | 2.1.6.1 | Use one OnSupport predicate and the same witness in success, observe, chosen, answer and linkedPair | 2.1.6 | 3 | astra-w19 | low | S | bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalSupport2752.md | proof | 0 | @2 | @2 | @2 | — |
 | 2.1.6.1.1 | Compute its support equality by applying the witness equation at the requested rank and degree | 2.1.6.1 | 3 | astra-w19 | low | S | bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalSupport2752.md | proof | 0 | @2 | @2 | @2 | — |
 | 2.1.6.2 | Reuse the exact witness on any table matching that support at fixed public inputs | 2.1.6 | 3 | astra-w19 | low | S | bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalSupport2752.md | proof | 0 | @2 | @2 | @2 | — |
@@ -1059,14 +1059,14 @@ for review and does not authorize spending margin.
 | 2.1.6.9.4 | Bind the new requirements after back and PoolReadout and specialize to scanInput of returnInput | 2.1.6.9 | 3 | astra-w19 | med | S | bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalMigration2752.md | proof | 0 | @2 | @2 | @2 | — |
 | 2.1.6.9.5 | Keep the member binder in SupplierEvidence for provenance for the alternate returnsOfShots comparison | 2.1.6.9 | 3 | astra-w19 | med | S | bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalMigration2752.md | proof | 0 | @2 | @2 | @2 | — |
 | 2.1.6.9.6 | Apply poolReadout with Room for the changed plan from section 5 and recompute the bound with both trial premises | 2.1.6.9 | 3 | astra-w19 | med | S | bramcohen/astra-w19-supplier bb74e07c2 docs/reduction/ReaderPhysicalMigration2752.md | proof | 0 | @2 | @2 | @2 | — |
-| 2.2 | Supply physical cache data and conditional menu agreement for CacheEvidence | 2 | 3 | astra-w19 | med | S | Uniform2752NonceSourceData.sourceEvidence needs data.agree, Uniform2752NonceLiveSource.liveSource needs LiveData.control. Normalized replacement pending | proof | 0 | @2 | @2 | @2 | — |
+| 2.2 | Supply physical cache data and conditional menu agreement for CacheEvidence | 2 | 4 | astra-w19 | med | S | ReaderPhysicalNormalizedSource2752 d8f0aeca2 and NonceSourceAudit2752 f9febf988 conditional on common checked observations at 5.1.2.8.5.2 and final installation | proof | 0 | @2 | @2 | @2 | — |
 | 2.2.1 | Cache.install supplies the five Supplied fields by projection | 2.2 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalLocal2752.lean | proof | 0 | @2 | @2 | @2 | — |
 | 2.2.1.1 | Compute profile from the base profile | 2.2.1 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalLocal2752.lean | proof | 0 | @2 | @2 | @2 | — |
 | 2.2.1.2 | Compute cap from the base cap | 2.2.1 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalLocal2752.lean | proof | 0 | @2 | @2 | @2 | — |
 | 2.2.1.3 | Compute active from success and the required label tests | 2.2.1 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalLocal2752.lean | proof | 0 | @2 | @2 | @2 | — |
 | 2.2.1.4 | Compute visits as Cache.examined | 2.2.1 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalLocal2752.lean | proof | 0 | @2 | @2 | @2 | — |
 | 2.2.1.5 | Compute hidden by checking slot validity and the hide predicate | 2.2.1 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalLocal2752.lean | proof | 0 | @2 | @2 | @2 | — |
-| 2.2.2 | For two usable draws with common base and answers away from p supply Agrees at active z distinct from p | 2.2 | 3 | astra-w19 | med | S | Uniform2752NonceSourceData.sourceEvidence needs data.agree, Uniform2752NonceLiveSource.liveSource needs LiveData.control. Normalized replacement pending | proof | 0 | @2 | @2 | @2 | — |
+| 2.2.2 | For two usable draws with common base and answers away from p supply Agrees at active z distinct from p | 2.2 | 4 | astra-w19 | med | S | ReaderPhysicalNormalizedSource2752 d8f0aeca2 and NonceSourceAudit2752 f9febf988 conditional on common checked observations at 5.1.2.8.5.2 and final installation | proof | 0 | @2 | @2 | @2 | — |
 | 2.2.2.1 | Compare success by the first component of Controls from 2.1 | 2.2.2 | 5 | astra-w19 | low | S | bramcohen/astra-w19-supplier d6e732d35 src/ReaderPhysicalControl2752.lean | proof | 0 | @2 | @2 | @2 | — |
 | 2.2.2.2 | Compare ordered labels at each slot using matching live rank sets and ReplayLive on each trial | 2.2.2 | 5 | astra-w19 | med | S | bramcohen/astra-w22-nonce b037832bd src/Uniform2752NonceLiveAgreement.lean | proof | 0 | @2 | @2 | @2 | — |
 | 2.2.2.2.1 | Compute lookupAt by injectivity of packed position | 2.2.2.2 | 5 | astra-w19 | low | S | bramcohen/astra-w22-nonce b037832bd src/Uniform2752NonceVectorView.lean | proof | 0 | @2 | @2 | @2 | — |
@@ -2483,7 +2483,7 @@ for review and does not authorize spending margin.
 | 5.1.2.7.3.3 | Define availability by successful prior issues and frozen qualifying cuts | 5.1.2.7.3 | 4 | astra-w22 | med | S | NoncePriorRelease2752.md (bramcohen/astra-w22-nonce 011a276e7), ReaderPanelAudit2752.md (bramcohen/astra-w21-measure 0f1fb9e32) | proof | 0 | @5 | @5 | @5 | — |
 | 5.1.2.7.3.4 | Check hb on the chosen basis | 5.1.2.7.3 | 5 | astra-w22 | low | S | Uniform2752NoncePoolScope.lean (bramcohen/astra-w22-nonce 16bdc0301) | proof | 0 | @5 | @5 | @5 | — |
 | 5.1.2.8 | Construct CacheEvidence directly after choosing a single readout at the final rows | 5.1.2 | 4 | astra-w22 | med | S | NonceSplice2752.md (bramcohen/astra-w22-nonce 9a225f02b), ReaderPhysicalNormalizedSource2752.md (bramcohen/astra-w19-supplier d8f0aeca2), AuditNonceDirectRows2752.md (bramcohen/astra-w19-supplier 8df23fa69), NonceSourceAudit2752.md (bramcohen/astra-w22-nonce f9febf988) | proof | 0 | @5 | @5 | @5 | — |
-| 5.1.2.8.1 | Supply paired Controls via 2.1.6 at distinct retained places | 5.1.2.8 | 4 | astra-w19 | med | S | ReaderPhysicalAssembly2752.md (bramcohen/astra-w19-supplier a8a7db619), NonceAssemblyAudit2752.md (bramcohen/astra-w22-nonce 0008d6dd7), ReaderPhysicalTraversal2752.md (bramcohen/astra-w19-supplier f9d9c8655) | proof | 0 | @5 | @5 | @5 | — |
+| 5.1.2.8.1 | Supply CacheEvidence.agree directly via 2.2.2 from equal checked observations and memberHide | 5.1.2.8 | 4 | astra-w19 | med | S | NonceSplice2752.md (bramcohen/astra-w22-nonce 9a225f02b), ReaderPhysicalNormalizedSource2752.md (bramcohen/astra-w19-supplier d8f0aeca2), AuditNonceDirectRows2752.md (bramcohen/astra-w19-supplier 8df23fa69), NonceSourceAudit2752.md (bramcohen/astra-w22-nonce f9febf988) · ReaderPhysicalNormalizedSource2752 d8f0aeca2 and NonceSourceAudit2752 f9febf988 conditional on common checked observations at 5.1.2.8.5.2 and final installation | proof | 0 | @5 | @5 | @5 | — |
 | 5.1.2.8.1.1 | Compare each ordinary observation to its own installed focused trace | 5.1.2.8.1 | 4 | astra-w19 | med | S | NonceSplice2752.md (bramcohen/astra-w22-nonce 9a225f02b), ReaderPhysicalNormalizedSource2752.md (bramcohen/astra-w19-supplier d8f0aeca2), AuditNonceDirectRows2752.md (bramcohen/astra-w19-supplier 8df23fa69), NonceSourceAudit2752.md (bramcohen/astra-w22-nonce f9febf988) | proof | 0 | @5 | @5 | @5 | — |
 | 5.1.2.8.2 | Obtain cache success from atPlaceOffer and inactivity at the installed member | 5.1.2.8 | 4 | astra-w22 | med | S | NonceSplice2752.md (bramcohen/astra-w22-nonce 9a225f02b), ReaderPhysicalNormalizedSource2752.md (bramcohen/astra-w19-supplier d8f0aeca2), AuditNonceDirectRows2752.md (bramcohen/astra-w19-supplier 8df23fa69), NonceSourceAudit2752.md (bramcohen/astra-w22-nonce f9febf988) | proof | 0 | @5 | @5 | @5 | — |
 | 5.1.2.8.2.1 | Keep Arrived, Launch, RingCut, Front, both owner prefixes and AtSelection | 5.1.2.8.2 | 4 | astra-w22 | low | S | NonceSplice2752.md (bramcohen/astra-w22-nonce 9a225f02b), ReaderPhysicalNormalizedSource2752.md (bramcohen/astra-w19-supplier d8f0aeca2), AuditNonceDirectRows2752.md (bramcohen/astra-w19-supplier 8df23fa69), NonceSourceAudit2752.md (bramcohen/astra-w22-nonce f9febf988) | proof | 0 | @5 | @5 | @5 | — |
