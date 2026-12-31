@@ -2,13 +2,13 @@
 
 **5024 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone A reached. Working toward milestone B.** 15 steps at stages 0–1 still block it.
+**Milestone A reached. Working toward milestone B.** 10 steps at stages 0–1 still block it.
 
 A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means all paper arguments have been audited.
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 15 | 735 | 1,950 |
+| Blocking steps | 0 | 10 | 730 | 1,940 |
 
 ## Resource totals
 
@@ -26,10 +26,10 @@ are planning targets. Sum sibling allocations only. Each worker has
 | Stage | Evidence | Steps |
 |---|---|---:|
 | 0 | Unresolved stub | 0 |
-| 1 | Approach known | 15 |
+| 1 | Approach known | 10 |
 | 2 | Estimate or numbers checked | 720 |
-| 3 | Paper written | 1215 |
-| 4 | Paper audited | 835 |
+| 3 | Paper written | 1210 |
+| 4 | Paper audited | 845 |
 | 5 | Lean written | 1479 |
 | 6 | Lean validated on main | 760 |
 
@@ -481,19 +481,19 @@ for review and does not authorize spending margin.
 | 1.1.1.13.8 | path — combine the gate implications and finite population totals | 1.1.1.13 | 5 | astra-w23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.8.1 | Identify the states and service in installedPath2752_place_pop | 1.1.1.13.8 | 6 | astra-w23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) gridBounds_of_place_pop | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.8.2 | Check the normalized path inequality is precisely GridBounds.path | 1.1.1.13.8 | 6 | astra-w23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) gridBounds_of_place_pop | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.14 | Transfer logWin to the installed score with the same readout and fallback as the path | 1.1.1 | 3 | astra-w23 | high | L | [ReadoutBefore](ReadoutBefore2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.14 | Transfer logWin to the installed score with the same readout and fallback as the path | 1.1.1 | 4 | astra-w23 | high | L | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.1 | Identify win with logWin by transportProgram at images2752 = SignerLog.sub | 1.1.1.14 | 6 | astra-w23 | med | M | [Uniform2752ReaderLogRecord](../../src/Uniform2752ReaderLogRecord.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.2 | Apply retained_transfer with domain, sites, completeness and footprint coverage | 1.1.1.14 | 6 | astra-w23 | med | M | [Uniform2752ReaderLogAssembly](../../src/Uniform2752ReaderLogAssembly.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.14.3 | Recover the before-table distribution by composing the inverse free exchange with PoolReadout | 1.1.1.14 | 3 | astra-w23 | med | M | [ReadoutBefore](ReadoutBefore2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.14.3.1 | Use the installed PoolReadout on the expanded carrier including the spare | 1.1.1.14.3 | 3 | astra-w23 | low | S | [ReadoutBefore](ReadoutBefore2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.14.3.2 | Obtain an exchange permutation at the fixed halves by Draw.free | 1.1.1.14.3 | 3 | astra-w23 | low | S | [ReadoutBefore](ReadoutBefore2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.14.3.3 | Precompose the readout by the inverse permutation to get an equivalence with Pool | 1.1.1.14.3 | 3 | astra-w23 | low | S | [ReadoutBefore](ReadoutBefore2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.14.3.4 | At the inverse point rewrite before by the exchange and last by the readout, including fallback rows | 1.1.1.14.3 | 3 | astra-w23 | low | S | [ReadoutBefore](ReadoutBefore2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.14.3.5 | Identify the installed original by unfolding source and apply physicalOfPool | 1.1.1.14.3 | 3 | astra-w23 | low | S | [ReadoutBefore](ReadoutBefore2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.14.3.6 | Recover the private coin at the inverse point by the same exchange and u.coins | 1.1.1.14.3 | 3 | astra-w23 | high | M | [ReadoutBefore](ReadoutBefore2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.14.3 | Recover the before-table distribution by composing the inverse free exchange with PoolReadout | 1.1.1.14 | 4 | astra-w23 | med | M | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.14.3.1 | Use the installed PoolReadout on the expanded carrier including the spare | 1.1.1.14.3 | 4 | astra-w23 | low | S | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.14.3.2 | Obtain an exchange permutation at the fixed halves by Draw.free | 1.1.1.14.3 | 4 | astra-w23 | low | S | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.14.3.3 | Precompose the readout by the inverse permutation to get an equivalence with Pool | 1.1.1.14.3 | 4 | astra-w23 | low | S | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.14.3.4 | At the inverse point rewrite before by the exchange and last by the readout, including fallback rows | 1.1.1.14.3 | 4 | astra-w23 | low | S | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.14.3.5 | Identify the installed original by unfolding source and apply physicalOfPool | 1.1.1.14.3 | 4 | astra-w23 | low | S | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.14.3.6 | Recover the private coin at the inverse point by the same exchange and u.coins | 1.1.1.14.3 | 4 | astra-w23 | high | M | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.4 | Use Draw.transfer on the before-table mixture and actual free exchange | 1.1.1.14 | 5 | astra-w23 | med | M | bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridDraw2752 Draw.transfer | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.14.4.1 | Apply Draw.physical to the constructed witness for every column and rational reward | 1.1.1.14.4 | 3 | astra-w23 | high | L | [ReadoutBefore](ReadoutBefore2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.14.4.2 | Keep the same fallback and carrier, using the inverse exchange only for the score | 1.1.1.14.4 | 3 | astra-w23 | high | L | [ReadoutBefore](ReadoutBefore2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.14.4.1 | Apply Draw.physical to the constructed witness for every column and rational reward | 1.1.1.14.4 | 4 | astra-w23 | high | L | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.14.4.2 | Keep the same fallback and carrier, using the inverse exchange only for the score | 1.1.1.14.4 | 4 | astra-w23 | high | L | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.5 | On the expanded Pool route retain the realized fallback and use Draw.physical_transfer | 1.1.1.14 | 4 | astra-w23 | high | M | [PoolTransport](PoolTransport2752.md) · reviewed by astra-w22 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.5.1 | Match old eligibility to the fresh live predicate by one permutation preserving both tickets | 1.1.1.14.5 | 3 | astra-w23 | med | M | ReaderPoolLaw2752 §§3–4 at `cb53a0247` | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.5.2 | Embed old live members into the whole row type by restricting that permutation | 1.1.1.14.5 | 4 | astra-w23 | med | M | [PoolTransport](PoolTransport2752.md) · reviewed by astra-w22 | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -4452,16 +4452,16 @@ for review and does not authorize spending margin.
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|
-| 9 | Justify the coupled upper service and its comparisons across trials | 1.1 | 1 | astra-w23 | high | L | [ReaderGrid2752](../../src/ReaderGrid2752.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9 | Combine the conditional builder comparison, paid projections and common installed column law | 1.1 | 3 | astra-w23 | high | L | [SharedBuilder](SharedBuilder2752.md) and 4.5.2.2.3, [AuditJointPopulation](AuditJointPopulation2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1 | Cross-secret upper gate at fixed usable exterior | 9 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.1 | Fix one usable exterior ω and a single Deep record Δω ω before choosing either key half | 9.1 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.1.1 | Fix the exterior data determining the common rule without projecting a key | 9.1.1 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.1.1.2 | Show the usable subtype supplies all exterior side conditions simultaneously | 9.1.1 | 1 | astra-w23 | high | M | bramcohen/astra-w21-measure `54313f539` ReaderMeasureGate2752 and [ReaderGrid2752](../../src/ReaderGrid2752.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.1.1.2 | Unpack the single inverse link on the usable subtype before either column choice | 9.1.1 | 3 | astra-w23 | high | M | [SharedBuilder](SharedBuilder2752.md) and 4.5.2.2.3, [AuditJointPopulation](AuditJointPopulation2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.2 | Separate column-dependent secret, free completion and genuine answers from the common Deep record | 9.1 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.1.2.1 | Use Common.cell_key for the left column | 9.1.2 | 5 | astra-w23 | med | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.1.2.2 | Use Common.cell_key for the right column | 9.1.2 | 5 | astra-w23 | med | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.1.2.3 | Compute each free set with its own secret and Gen predicate | 9.1.2 | 5 | astra-w23 | med | M | bramcohen/astra-w21-measure `54313f539` ReaderMeasurePhysical2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.1.2.4 | Apply Site.install separately to each completion | 9.1.2 | 5 | astra-w23 | med | M | bramcohen/astra-w21-measure `54313f539` ReaderMeasurePhysical2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.1.2.1 | Use hk at the left column | 9.1.2 | 5 | astra-w23 | med | M | bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridColumn2752 GenuineSource.template and SignLogInstalledGridCarrier2752 Template.expanded | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.1.2.2 | Use hk at the right column | 9.1.2 | 5 | astra-w23 | med | M | bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridColumn2752 GenuineSource.template and SignLogInstalledGridCarrier2752 Template.expanded | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.1.2.3 | Compute the free coordinates at each key by Template.cells | 9.1.2 | 5 | astra-w23 | med | M | bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridColumn2752 GenuineSource.template and SignLogInstalledGridCarrier2752 Template.expanded | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.1.2.4 | Complete each placed table at its own coordinates by fullGate | 9.1.2 | 5 | astra-w23 | med | M | bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridColumn2752 GenuineSource.template and SignLogInstalledGridCarrier2752 Template.expanded | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.3 | Prove hΔ by record equality on all arguments, including histories on Gen events | 9.1 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.3.1 | Identify Deep.siteOK with the exterior field for every row and site | 9.1.3 | 4 | astra-w23 | med | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.3.2 | Identify Deep.avail with the exterior field for every history and location | 9.1.3 | 4 | astra-w23 | med | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -4471,8 +4471,8 @@ for review and does not authorize spending margin.
 | 9.1.3.6 | Identify Deep.other with the exterior field for every history, query and view via 9.2.2 | 9.1.3 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.3.7 | Identify Deep.grant with the exterior field for every history, message and coordinate | 9.1.3 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.3.8 | Identify Deep.sign with the exterior field for every history, message and view | 9.1.3 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.2 | Cross-key comparison at the same public observation | 9 | 1 | astra-w23 | high | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) and [Uniform2752CoupledGate](../../src/Uniform2752CoupledGate.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.2.1 | Compare the two Builder outputs on the required projection | 9.2 | 1 | astra-w22 | high | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) and [Uniform2752CoupledGate](../../src/Uniform2752CoupledGate.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.2 | Keep same-member column equations separate from the two reached builder inputs and search comparison | 9 | 3 | astra-w23 | high | M | [SharedBuilder](SharedBuilder2752.md) and 4.5.2.2.3, [AuditJointPopulation](AuditJointPopulation2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.2.1 | Transport Shared on every right output via the common tree and nine words per valid leaf given builderAcross | 9.2 | 3 | astra-w22 | high | M | [SharedBuilder](SharedBuilder2752.md) and 4.5.2.2.3, [AuditJointPopulation](AuditJointPopulation2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.2.2 | Identify gateOther extensionally at every history, query and view, even off the execution path | 9.2 | 4 | astra-w23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by astra-w21 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.2.2.1 | Compare the default answer some (bg q) at gateAt = none | 9.2.2 | 3 | astra-w23 | high | M | [CommonGate](CommonGate2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.2.2.2 | Compare both ring family answers at one query across the grid | 9.2.2 | 3 | astra-w23 | high | M | [CommonGate](CommonGate2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -4555,13 +4555,13 @@ for review and does not authorize spending margin.
 | 9.6.6 | Identify the history test uavail | 9.6 | 3 | astra-w23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) §3 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.6.7 | Define the live operand liveOp | 9.6 | 3 | astra-w23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) §3 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.6.8 | Identify the matching label liveLab | 9.6 | 3 | astra-w23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) §3 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.7 | Join the two-trial comparisons with the gate record | 9 | 1 | astra-w23 | med | M | [CommonGate](CommonGate2752.md) and [ReaderPlace2752](../../src/ReaderPlace2752.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.7 | Join common layer and per-column placement using the same member for all upper tests | 9 | 3 | astra-w23 | med | M | [SharedBuilder](SharedBuilder2752.md) and 4.5.2.2.3, [AuditJointPopulation](AuditJointPopulation2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.7.1 | Verify PhysLive on physical chains | 9.7 | 3 | astra-w23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) and bramcohen/astra-w21-measure `54313f539` ReaderMeasureGate2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.7.2 | Prove UpShape for every upper query | 9.7 | 3 | astra-w23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) and bramcohen/astra-w21-measure `54313f539` ReaderMeasureGate2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.7.3 | Identify prescribed upper words with the installed T via Place and TableWord | 9.7 | 3 | astra-w23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) and bramcohen/astra-w21-measure `54313f539` ReaderMeasureGate2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.7.4 | Use the placed grid projections hΔ and hk at each pair in the usable subtype | 9.7 | 5 | astra-w23 | med | M | bramcohen/astra-w21-measure `54313f539` ReaderMeasureGrid2752 and [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.7.4.1 | Use hΔ at the exact usable subtype in the population theorem | 9.7.4 | 5 | astra-w23 | med | M | bramcohen/astra-w21-measure `54313f539` ReaderMeasureGrid2752 and [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.7.4.2 | Use hk at that same pair without a Gen side condition | 9.7.4 | 5 | astra-w23 | med | M | bramcohen/astra-w21-measure `54313f539` ReaderMeasureGrid2752 and [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.7.4 | Use the placed grid projections hΔ and hk at each pair in the usable subtype | 9.7 | 5 | astra-w23 | med | M | bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridColumn2752 GenuineSource.template and SignLogInstalledGridCarrier2752 Template.expanded | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.7.4.1 | Use hΔ at the exact usable subtype in the population theorem | 9.7.4 | 5 | astra-w23 | med | M | bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridColumn2752 GenuineSource.template and SignLogInstalledGridCarrier2752 Template.expanded | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.7.4.2 | Use hk at that same pair without a Gen side condition | 9.7.4 | 5 | astra-w23 | med | M | bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridColumn2752 GenuineSource.template and SignLogInstalledGridCarrier2752 Template.expanded | — | @G3.5 | @G3.5 | @G3.5 | — |
 
 ## 10. Source size
 
