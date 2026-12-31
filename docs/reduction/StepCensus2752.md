@@ -2,7 +2,7 @@
 
 **5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 51 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 49 steps at stages 0–3 still block it.
 
 **Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 51 |
+| Blocking steps | 0 | 0 | 0 | 49 |
 
 ## Resource totals
 
@@ -71,8 +71,8 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 124 | 124 |
-| 3 | Paper written | 51 | 0 | 51 |
-| 4 | Paper audited | 2694 | 0 | 2694 |
+| 3 | Paper written | 49 | 0 | 49 |
+| 4 | Paper audited | 2696 | 0 | 2696 |
 | 5 | Lean written | 1444 | 0 | 1444 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
@@ -1361,8 +1361,8 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 3.1.1.4 | Complement the four disjuncts to obtain caps 29,15,12,14 with multiplicities by index (direct computation) | 3.1.1 | 4 | W20 | low | S | RetainedRows2752.md §1 | proof | @3.1 | @3.1 | @3.1 | @3.1 | — |
 | 3.1.1.5 | Specialize the sweep history argument to endpoints true false throughout | 3.1.1 | 4 | W20 | med | M | RetainedRows2752.md §2 and Uniform2752MarkedExits.lean · [SweepEight2752](SweepEight2752.md) · [BookReview2752](BookReview2752.md) (paper, D) | proof | @3.1 | @3.1 | @3.1 | @3.1 | — |
 | 3.1.1.5.1 | Check the ordered set omits 4 and ends at the retained maximum 29 (direct computation) | 3.1.1.5 | 4 | W20 | low | S | RetainedRows2752.md §2 and Uniform2752MarkedExits.lean · [SweepEight2752](SweepEight2752.md) | proof | @3.1 | @3.1 | @3.1 | @3.1 | — |
-| 3.1.1.5.2 | Compute pred8 5 as 3 and all eight suprema · donor preceding 5 is 4 | 3.1.1.5 | 3 | W20 | med | S | RetainedRows2752.md §2 and Uniform2752MarkedExits.lean · [SweepEight2752](SweepEight2752.md) | proof | @3.1 | @3.1 | @3.1 | @3.1 | — |
-| 3.1.1.5.3 | Prove peak8 using accepts at pred8, retaining sweepAllowed and the e = 1 exception | 3.1.1.5 | 3 | W20 | med | S | RetainedRows2752.md §2 and Uniform2752MarkedExits.lean · [SweepEight2752](SweepEight2752.md) | proof | @3.1 | @3.1 | @3.1 | @3.1 | — |
+| 3.1.1.5.2 | Compute pred8 5 as 3 and all eight suprema · donor preceding 5 is 4 | 3.1.1.5 | 4 | W20 | med | S | RetainedRows2752.md §2 and Uniform2752MarkedExits.lean · [SweepEight2752](SweepEight2752.md) · [BookReview2752](BookReview2752.md) · D recheck at 694d149ea | proof | @3.1 | @3.1 | @3.1 | @3.1 | — |
+| 3.1.1.5.3 | Prove peak8 using accepts at pred8, retaining sweepAllowed and the e = 1 exception | 3.1.1.5 | 4 | W20 | med | S | RetainedRows2752.md §2 and Uniform2752MarkedExits.lean · [SweepEight2752](SweepEight2752.md) · [BookReview2752](BookReview2752.md) · D recheck at 694d149ea | proof | @3.1 | @3.1 | @3.1 | @3.1 | — |
 | 3.1.1.5.4 | Use the eight-endpoint partition in both the cover and directed evaluation | 3.1.1.5 | 4 | W20 | med | S | Uniform2752MarkedPartition.lean · [SweepEight2752](SweepEight2752.md) · [BookReview2752](BookReview2752.md) (paper, D) | proof | @3.1 | @3.1 | @3.1 | @3.1 | — |
 | 3.1.1.5.4.1 | Use Uniform2752MarkedPartition.partition with sweep true and extra false | 3.1.1.5.4 | 6 | W20 | low | S | Uniform2752MarkedPartition.lean | proof | @3.1 | @3.1 | @3.1 | @3.1 | — |
 | 3.1.1.5.4.2 | Compare the accepted paths with the two cap filters at the same eight prices (direct computation) | 3.1.1.5.4 | 4 | W20 | med | S | Uniform2752MarkedPartition.lean · [SweepEight2752](SweepEight2752.md) · [BookReview2752](BookReview2752.md) (paper, D) | proof | @3.1 | @3.1 | @3.1 | @3.1 | — |
@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 460 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 462 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5825,3 +5825,5 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.76 | One-endpoint certificate after W21.67–68 · retain 532 fallback rows | neutral | 0 | 16000 | −40 | high | proposed | W21 · ReaderEndpoint2752 841bb0c6d |
 | W19.50 | WarmPolicyData plane and run tokens only if retained · excludes W19.14 inputs | neutral | 0 | −11000 | 4 | med | proposed | W19 · ReaderWarmTokens2752 03bd5b12f |
 | W19.51 | RootGuardCertTables ten-bit columns · retain all checks · minifier overlap | neutral | 0 | −3000 | 5 | med | proposed | W19 · ReaderRootColumns2752 9774dce4f |
+| W21.77 | Regenerate continuation words after ScalarWords · retain radius bank | neutral | 0 | −220000 | 50 | high | proposed | W21 · ReaderEnvelope2752 d1c3893f6 |
+| W19.52 | FastRows and MarkRows atom dictionary excluding W21.46 proofs and dispatchers | neutral | 0 | −6000 | 2 | med | proposed | W19 · ReaderRowAtoms2752 e5b9c1973 |

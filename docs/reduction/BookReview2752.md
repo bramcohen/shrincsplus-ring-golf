@@ -74,3 +74,11 @@ List.mem_range.mpr on the index bound. Pass the supported flag
 from Tables.transport unchanged to spec_of_triples. It excludes
 the skipped true-flag cases below four. This table uses the
 non-sweep endpoint set, distinct from the sweep ending at 29.
+
+## Revised sweep statements
+
+D checked 3.1.1.5.2 and 3.1.1.5.3 separately at 694d149eae
+against [SweepEight2752](SweepEight2752.md). In particular the
+predecessor of five in the restricted set is three. The lower
+test is omitted at the first endpoint only. The revised statements
+pass paper review. No Lean declaration is inferred from that check.

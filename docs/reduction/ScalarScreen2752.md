@@ -1,17 +1,28 @@
 # Scalar parent memory failures in the bundle plans
 
-Both unsplit parents fail the memory screen. The queue lead reported
-these results at 007627568d. The times are user seconds to failure.
+Both unsplit parents fail the memory screen. The archived job
+`20261230T171115-bramcohen-w11-reader-land-r` on
+bramcohen/w11-reader-land at 007627568de8f73a1edaee3047a7285ac1124c49
+reports interpreter memory exceptions under `lean -M 16000`.
+Both processes exited abnormally with return code −6 and neither
+produced its olean. Each queued source has the same Git blob as
+the file under src at that revision.
 
-| Module | Limit | Result | User s |
-|---|---|---|---:|
-| Uniform2752FinalPProductScalarCellsC | lean -M 16000 | memory_exception at interpreter | 1603 |
-| Uniform2752FinalPProductScalarCellsE | lean -M 16000 | memory_exception at interpreter | 1402 |
+| Uniform2752FinalPProduct module | Wall s | User s | System s | RSS at failure, peak B |
+|---|---:|---:|---:|---:|
+| ScalarCellsC | 1772.99 | 1603.24 | 42.83 | 16784162816 |
+| ScalarCellsE | 1540.92 | 1401.80 | 31.91 | 16777625600 |
+
+The source blob IDs are 428dbc31aadd015b912c97339ceb924ae53d2cae
+and 7941249fbbbe2e952de646177271e6176159e5ad respectively.
+The corresponding log SHA-256 digests are
+0760a022fae0b6aef88c6fede9da97d674226816f18603d77817ee0ff3de6b71
+and ae864bf8ea0acbffd122fa79701aa8fa18a87cd04643cc0801f5126a6b18d480.
 
 Keep both blocked until the W11 splits have successful measurements.
 A roughly 16 GB Lean limit was insufficient in both runs. This is
-a threshold on the process under that invocation. Neither a precise
-peak RSS nor a measurement of the contest group follows. Serializing
+a threshold on the process under that invocation. Neither a peak for a successful
+run nor a measurement of the contest group follows. Serializing
 a failing invocation still leaves it failing. Do not add these times
 to the older capsplit3 observations or treat them as completed work.
 
