@@ -146,6 +146,8 @@ cell for `{cell}` in `ProductScalar{cell}Cuts2752`.
 
 ## Stage counts
 
+The [ready list](reduction/ReadyList2752.md) gives independent Lean transcription tasks and open mathematical obligations.
+
 The [step census](reduction/StepCensus2752.md) is the detailed
 work list. Each row below counts all numbered steps in that section, including
 parents. A step can be a statement or a required input. A checked implication
