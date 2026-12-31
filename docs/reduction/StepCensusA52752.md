@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 518. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (132), 5 (372), 6 (7). Risk low (215), med (251), high (52).
+Total 519. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (133), 5 (372), 6 (7). Risk low (215), med (251), high (53).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -567,7 +567,8 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.10.1.10 | Distinguish the two conditional security roots from the installed completeness supplier | 7.10.1 | 4 | w2 | med | S | bramcohen/w2-a5-census 090ff7f46 SignerBypass2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / 0 B · retain completeness for reader and certificate 090ff7f46 |
 | 7.10.1.11 | Trace both upper consumers to recordBoundEvery and count the shared 6417812 bytes once | 7.10.1 | 4 | w2 | med | S | bramcohen/w2-a5-census 090ff7f46 SignerBypass2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / 0 B · upper proof already shared 090ff7f46 |
 | 7.10.1.12 | Replace 58 signer modules with their surviving imports in 33 clients on the four-root projection | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 090ff7f46 SignerBypass2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −242769 B · four roots only, 227372 B if all cited, reprice headers and bundles 090ff7f46 |
-| 7.10.1.13 | Group the additional four-root suppliers into 117 groups before import bypasses | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 090ff7f46 SignerBypass2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −70406 B · 117 added groups before bypass, reprice after cuts 090ff7f46 |
+| 7.10.1.13 | Group four-root suppliers into 117 groups after filtering 58 bypasses in the frozen order | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 5a457b65b SignerBypass2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −69465 B · 117 groups after 7.10.1.12 5a457b65b |
+| 7.10.1.14 | Screen 164 terminal theorem candidates in surviving modules with pinned client checks | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 5a457b65b SignerBypass2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −49662 B · non-whitespace only before shorter names 5a457b65b |
 | 7.10.2 | Check the complete build within 10 hours | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.1 | Check elapsed time through successful completion on the integrated commit using the signer time estimate | 7.10.2 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final run searched, none) | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.2 | Compare observed incomplete run duration with 36000 seconds | 7.10.2 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7 | @G7 | @G7 | — |
