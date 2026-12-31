@@ -21,6 +21,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.10 | S MorePairs diagnostic table | 2 | astra-w19 | medium | b4cc862d6 ReaderPairErase2752.md | 0 | −108000 | 0 |
 | W19.11 | S 1.6.3 share exact column checks | 2 | astra-w19 | low | 6c774c9ce ReaderColumnWeakening2752.md | 0 | −16000 | 0 |
 | W19.12 | S proof leaves excluding W19.10 and W19.11 | 2 | astra-w19 | high | 04d849eef ReaderLeaf2752.md | 0 | −25000 | 0 |
+| W19.13 | S generate Alias29PinWeightData certificates | 2 | astra-w19 | medium | ReaderPinWeights2752.md | 0 | −18000 | +5 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
