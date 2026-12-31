@@ -4,6 +4,8 @@ import Alias29FastRows
 import Alias29Transform
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.ZMod.Defs
+set_option profiler true
+set_option profiler.threshold 100
 section
 namespace Placement
 

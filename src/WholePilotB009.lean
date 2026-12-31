@@ -6,6 +6,8 @@ import Alias29Geometry
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Std
+set_option profiler true
+set_option profiler.threshold 100
 section
 namespace Alias29.FastRows
 set_option maxHeartbeats 90000000

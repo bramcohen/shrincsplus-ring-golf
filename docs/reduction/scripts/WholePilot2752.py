@@ -97,7 +97,8 @@ def bundle(group):
         assert d not in internal and d in blobs, d
         external.add(d)
         pending.extend(header_imports(source(d)))
-    out = ''.join('import '+d+'\n' for d in imports)+''.join(sections)
+    out = ''.join('import '+d+'\n' for d in imports)
+    out += 'set_option profiler true\nset_option profiler.threshold 100\n' + ''.join(sections)
     assert header_imports(out)==list(imports)
     assert out.count('#print axioms')==sum(source(m).count('#print axioms') for m in group)
     return out.encode()

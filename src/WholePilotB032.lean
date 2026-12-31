@@ -23,6 +23,8 @@ import Wire131
 import Bucket
 import Uniform2754TransportQueueSiteSearch
 import Alias29Blocks
+set_option profiler true
+set_option profiler.threshold 100
 section
 namespace Short2755.Primary.RootGame.Alias29.Reentry
 open Contacts Finset PhysicalRanks
