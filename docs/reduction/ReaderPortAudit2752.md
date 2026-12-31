@@ -42,3 +42,32 @@ and 190664 total, compared with 72984 and 190832 historically. Require all
 26 current main blobs and the absence of SignLogCode2752 on each port.
 Check the six recovered hashes even when the files are outside this batch.
 This audit claims no resource saving or build result.
+
+## First published tips
+
+The strict default reports the differences below. For the coordinated
+integration run, use `--coordinated` on both profile and width. This
+requires exactly the same ClosedProfile to Profile substitution on
+both sides. Use `--retain-cells` for the temporary scalar split exception.
+Each optional `--supplier REV` counts only names in both that revision's
+source inventory and its Lake globs. Check supplier contents separately.
+
+* Profile 2af9b43d8778163d786163faee96e1440eb182eb passes all 40 rows
+  with the coordinated change on lines 8–39. All 14 affected files
+  match byte for byte after the substitution. A lexical scan of the
+  18 Profile17 and Profile28 B7 and B9 files, including the four L and W
+  files, found 46 distinct column-one declaration names qualified by
+  their namespaces and no repeats. Width adds no namespace header in
+  these four namespaces. This scan cannot exclude elaboration errors.
+* Width e6368586a97723b0c9537e323794a23c1938072f matches all 704 rows
+  with the same change on lines 35–694. The profile tip supplies 397
+  of 420 references missing in isolation. Remaining needs the high
+  schedule and each of the 22 Done files needs RaisedPrice.
+* Product 06edbfa74120a6f9eeb05b08af9955883157f93e copies 97 files
+  exactly. Lines 93 and 95 retain main CellsC and CellsE for the
+  separate scalar split. They pass only with that explicit allowance.
+
+All three respect path scope, Lake membership and the signer pins.
+The retained cells are compared to their full main blobs. No signature
+difference was found for the actual copies apart from the qualification
+change described above.

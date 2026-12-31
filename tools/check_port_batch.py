@@ -156,7 +156,12 @@ def audit(args, proc):
                 print(prefix + ("signature drift" if current != old else "same lexical signatures"))
         elif name in actual and actual[name] != row["blob"]:
             issues.append(prefix + "recovered input changed")
-    count = raw = edited = declarations = 0
+    supplied = set()
+    for ref in args.supplier:
+        modules = inventory(ref)
+        _, globs = lake(read(proc, ref + ":lakefile.toml"))
+        supplied.update(modules.keys() & set(globs))
+    count = raw = edited = declarations = retained = coordinated = 0
     for name, group in tasks.items():
         rows = [r for _, r in group]
         r = rows[0]
@@ -183,17 +188,31 @@ def audit(args, proc):
         expected = transform(data, rows, report)
         if len(expected) != int(r["Sbytes"]) - 10 * sum(x["action"] == "RENAME" for x in rows):
             report("Sbytes discrepancy " + str(len(expected) - int(r["Sbytes"])))
+        if args.coordinated and args.group in ("profile", "width") and b"ClosedProfile" in expected:
+            expected = expected.replace(b"ClosedProfile", b"Profile")
+            coordinated += 1
         if name not in actual:
             report("absent")
             continue
         result = read(proc, tip + ":src/" + name + ".lean") if tip else expected
-        if result != expected:
-            report("output hash " + blob(result) + " expected " + blob(expected))
+        keep = (args.retain_cells and args.group == "product"
+                and name in {"Uniform2752FinalPProductScalarCellsC", "Uniform2752FinalPProductScalarCellsE"}
+                and blob(result) == r["mainBlob"])
+        if keep:
+            retained += 1
+            print(prefix + "interim main blob retained for scalar split")
+        elif result != expected:
+            reason = ""
+            if result == expected.replace(b"ClosedProfile", b"Profile"):
+                reason = " (ClosedProfile -> Profile only)"
+            elif blob(result) == r["mainBlob"]:
+                reason = " (retained main)"
+            report("output hash " + blob(result) + " expected " + blob(expected) + reason)
         elif data == result:
             raw += 1
         else:
             edited += 1
-        if r["mainBlob"] != "-" or result != expected:
+        if not keep and (result != data or r["mainBlob"] != "-"):
             src = list(signatures(data))
             dst = list(signatures(result))
             declarations += len(src)
@@ -204,11 +223,12 @@ def audit(args, proc):
                 if word.startswith(b"/-"):
                     break
                 mod = word.decode()
-                if mod != "all" and mod not in actual and mod.split(".")[0] not in EXTERNAL:
+                if mod != "all" and mod not in actual and mod not in supplied and mod.split(".")[0] not in EXTERNAL:
                     report("missing name " + mod + " supplier " + owners.get(mod, "?"))
         count += len(rows)
     print(args.group, tip or "reference", count, "rows", raw, "raw", edited, "edited",
-          declarations, "source signatures", len(issues), "issues")
+          declarations, "source signatures", retained, "retained", coordinated, "renamed",
+          len(issues), "issues")
     for issue in issues:
         print(issue)
     return bool(issues)
@@ -219,6 +239,12 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     parser.add_argument("group", choices=GROUPS)
     parser.add_argument("rev", nargs="?", help="omit for reference-only preflight")
+    parser.add_argument("--coordinated", action="store_true",
+                        help="require Profile in both profile and width instead of ClosedProfile")
+    parser.add_argument("--retain-cells", action="store_true",
+                        help="allow the two main Cells blobs pending the scalar split")
+    parser.add_argument("--supplier", action="append", default=[],
+                        help="also count module names present in this Git tree and its globs")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--main", default=BASE)
     parser.add_argument("--generated", type=Path, default=Path("generated"))
