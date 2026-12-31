@@ -47,11 +47,10 @@ theorem distinctSlots : quarterSlot o i j l ≠ halfSlot u v k := by
 theorem copyDegrees (cp : KeptCopy a b) (n : ℕ) : degree b n = degree a n := by
   rw [degree,degree,cp.inputs 5120 (by decide)]
 
-theorem copyMenu (h : Height) (cp : KeptCopy a b) : MenuData h a b := by
+theorem copyLabels (h : Height) (cp : KeptCopy a b) : SameLabels h.value.toNat a b := by
   have refl : SameLabels h.value.toNat a a := fun _ _ _ _ => rfl
   have idCopy : KeptCopy a a := ⟨fun _ _ => rfl,fun _ _ _ => rfl⟩
-  exact ⟨refl.move (by cases h <;> decide) idCopy cp,fun z hz => cp.inputs z (by omega),
-    fun n _ => copyDegrees cp n⟩
+  exact refl.move (by cases h <;> decide) idCopy cp
 
 theorem History.quarterRead (history : History q p a L s) (tag : Chain.Header p H)
     (live : quarterSlot o i j l ∈ L) :
@@ -70,7 +69,7 @@ theorem History.quarterRead (history : History q p a L s) (tag : Chain.Header p 
     subst hdr
     have ho : o.val < 64 := by have := Stores.Owner.Heap.width h; omega
     have all := copies cp (QuarterPath.copy arm.hold.mem ho)
-    obtain ⟨left,right⟩ := (copyMenu h all).loads o.isLt i.isLt j.isLt
+    obtain ⟨left,right⟩ := loadsOfLabels h (copyLabels h all) o.isLt i.isLt j.isLt
     rw [copyDegrees cp] at out
     refine ⟨⟨c,?_,?_,keep.root.trans out.root,keep.mark.trans out.mark⟩,?_⟩
     · rw [arm.left]
@@ -90,6 +89,6 @@ theorem History.quarterRead (history : History q p a L s) (tag : Chain.Header p 
 #print axioms halfUnique
 #print axioms distinctSlots
 #print axioms copyDegrees
-#print axioms copyMenu
+#print axioms copyLabels
 #print axioms History.quarterRead
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache

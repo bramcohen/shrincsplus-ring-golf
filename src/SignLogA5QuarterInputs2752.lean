@@ -33,12 +33,12 @@ theorem MenuData.move (f : MenuData h s t) (l : KeptCopy s u) (r : KeptCopy t v)
     exact (r.inputs a (by omega)).trans ((f.high a ha).trans (l.inputs a (by omega)).symm)
   · exact f.degrees.keep (r.inputs 5120 (by decide))
 
-theorem MenuData.loads (f : MenuData h s t) (ho : o < h.count) (hi : i < 2) (hj : j < 2) :
+theorem loadsOfLabels (h : Height) (labels : SameLabels h.value.toNat s t) (ho : o < h.count) (hi : i < 2) (hj : j < 2) :
     load t (row o i j) = load s (row o i j) ∧
     load t (row o i j + 32) = load s (row o i j + 32) := by
   have atIndex (m : ℕ) (hm : m < 8*h.count) :
       load t (Row2.dst .labels m) = load s (Row2.dst .labels m) := by
-    have eq := f.labels m hm
+    have eq := labels m hm
     have z := eq 0 (.inl rfl)
     rw [BitVec.add_zero] at z
     unfold load
@@ -62,6 +62,11 @@ theorem MenuData.loads (f : MenuData h s t) (ho : o < h.count) (hi : i < 2) (hj 
     omega
   rw [right,left]
   exact ⟨atIndex m (by unfold m; omega),atIndex (m+1) (by unfold m; omega)⟩
+
+theorem MenuData.loads (f : MenuData h s t) (ho : o < h.count) (hi : i < 2) (hj : j < 2) :
+    load t (row o i j) = load s (row o i j) ∧
+    load t (row o i j + 32) = load s (row o i j + 32) :=
+  loadsOfLabels h f.labels ho hi hj
 
 namespace QuarterPath
 open Signer.MenuMiss (Safe SafeAt menu)
@@ -101,5 +106,6 @@ theorem quiet {n c : ℕ} (p : Uniform2752.Digest.Place) (q : Hash)
 end QuarterPath
 #print axioms Front.menuData
 #print axioms MenuData.move
+#print axioms loadsOfLabels
 #print axioms MenuData.loads
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

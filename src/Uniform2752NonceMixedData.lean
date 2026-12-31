@@ -72,36 +72,8 @@ theorem MixedData.loads {o i j : ℕ}
     load s (row o i j + 32) = load a (row o i j + 32) ∧
     load t (row o i j) = load b (row o i j) ∧
     load t (row o i j + 32) = load b (row o i j + 32) := by
-  have atIndex {s t : MachineState} (labels : SameLabels h.value.toNat s t)
-      (m : ℕ) (hm : m < 8*h.count) :
-      load t (Row2.dst .labels m) = load s (Row2.dst .labels m) := by
-    have eq := labels m hm
-    have z := eq 0 (.inl rfl)
-    rw [BitVec.add_zero] at z
-    unfold load
-    rw [show t.getMem (Row2.dst .labels m) = s.getMem (Row2.dst .labels m) from z,
-      show t.getMem (Row2.dst .labels m+8) = s.getMem (Row2.dst .labels m+8)
-        from eq 8 (.inr (.inl rfl)),
-      show t.getMem (Row2.dst .labels m+16) = s.getMem (Row2.dst .labels m+16)
-        from eq 16 (.inr (.inr rfl))]
-  let m := 2*(4*o+2*i+j)
-  have left : row o i j = Row2.dst .labels m := by
-    unfold row Signer.MenuMiss.w Row2.dst Row2.word
-    congr 1
-    unfold m
-    omega
-  have right : row o i j + 32 = Row2.dst .labels (m+1) := by
-    change Signer.MenuMiss.w _ + Signer.MenuMiss.w 32 = _
-    rw [Signer.MenuMiss.add,Row2.dst]
-    unfold Signer.MenuMiss.w Row2.word
-    congr 1
-    unfold m
-    omega
-  rw [right,left]
-  have lo : m < 8*h.count := by unfold m; omega
-  have up : m+1 < 8*h.count := by unfold m; omega
-  exact ⟨atIndex f.left m lo,atIndex f.left (m+1) up,
-    atIndex f.right m lo,atIndex f.right (m+1) up⟩
+  obtain ⟨l,r⟩ := loadsOfLabels h f.left ho hi hj
+  exact ⟨l,r,loadsOfLabels h f.right ho hi hj⟩
 
 #print axioms MixedData.loads
 #print axioms MixedData.move
