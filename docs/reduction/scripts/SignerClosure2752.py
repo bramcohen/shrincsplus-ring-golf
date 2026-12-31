@@ -62,6 +62,7 @@ def measurements(closure, files, folder):
     print('rss samples', len(rss), 'max', max(((s, m) for m, s in rss.items()), default=None))
     print('untimed', len(closure - times.keys()))
     print('missing peaks', len(closure - rss.keys()))
+    return times, rss
 
 
 def census(files, excluded, get, walk, roots):
@@ -139,10 +140,78 @@ def census(files, excluded, get, walk, roots):
         tally(tag, {m for m in extra if m.startswith(tag)})
     for r in revisions:
         tally(r, {m for m in extra if origin[m] == r})
+    if '--ledger' in sys.argv:
+        ledger(extra, files, get, roots, Path(sys.argv[2]))
     if '--paths' in sys.argv:
         for m in sorted(extra):
             print('path', m, files[m], origin[m], get(m)[0], sep='\t')
     return extra
+
+
+def ledger(extra, files, get, roots, folder):
+    """Assign shared sources once to their nearest citation in the signer increment."""
+    from collections import defaultdict, deque
+    from decimal import Decimal
+    from statistics import median
+
+    times, rss = measurements(extra, files, folder)
+    if not times:
+        raise ValueError('pass the shared builds directory before --ledger')
+    queue = deque()
+    table = git('show', '7525471ec:docs/reduction/StepCensusA52752.md')
+    for line in table.splitlines():
+        if not line.startswith('| 7'):
+            continue
+        fields = line.split('|')
+        row, proof = fields[1].strip(), fields[8].split()[2]
+        if proof.endswith('.lean'):
+            queue.append((proof[:-5], row))
+    queue.extend(zip(roots, ('7.2', '7.6', '7.6.1', '7.7')))
+    owner = {}
+    while queue:
+        m, row = queue.popleft()
+        if m not in extra or m in owner:
+            continue
+        owner[m] = row
+        queue.extend((child, row) for child in get(m)[1])
+    assert owner.keys() == extra
+
+    def group(m):
+        if m.startswith(('SignMenu', 'ReaderPhysical', 'ReaderMenu', 'ReaderOwner')):
+            return '3.1'
+        if m.startswith('Uniform2752LowTables'):
+            return '7.8.5.5.' + str(3-int(m[len('Uniform2752LowTables')]))
+        row = owner[m]
+        return '.'.join(row.split('.')[:2])
+
+    groups = defaultdict(set)
+    for m in owner:
+        groups[group(m)].add(m)
+    seconds = median(times.values())
+    peak = max(rss.values())
+    print('median', seconds, 'observed peak GiB', Decimal(peak)/2**30)
+    print('row files bytes timed seconds missing planning_seconds peaks sample_peak_GiB')
+    def report(row, modules):
+        sampled = modules & times.keys()
+        peaks = modules & rss.keys()
+        elapsed = sum((times[m] for m in sampled), Decimal(0))
+        missing = len(modules - sampled)
+        high = max((rss[m] for m in peaks), default=0)
+        est = elapsed + missing*seconds
+        print(row, len(modules), sum(get(m)[0] for m in modules), len(sampled), elapsed,
+              missing, est, len(peaks), round(Decimal(high)/2**30, 4) if peaks else '?')
+    for row in sorted(groups):
+        report(row, groups[row])
+    report('all', extra)
+    report('W2', extra - groups['3.1'])
+    report('7.8-total', {m for m in extra if group(m).startswith('7.8')})
+    for prefix in ('SignLogCapWalk', 'SignLogCapIssue', 'SignLogA5', 'SignLogCapMoment',
+                   'SignLogCapMeter', 'SignLogCapReserve', 'SignIssueWire', 'SignLogCapBoot'):
+        report(prefix, {m for m in extra if m.startswith(prefix)})
+    if '--assignments' in sys.argv:
+        for m in sorted(extra):
+            print('assignment', group(m), owner[m], m, files[m], get(m)[0], times.get(m, '?'),
+                  rss.get(m, '?'), sep='\t')
 
 
 def inventory():
@@ -192,7 +261,7 @@ def inventory():
 
         if sys.argv[1:2] == ['--census']:
             extra = census(files, excluded, get, walk, (ENTRY, *FLOOR, LOCAL))
-            if len(sys.argv) >= 3 and sys.argv[2] != '--paths':
+            if len(sys.argv) >= 3 and sys.argv[2] != '--paths' and '--ledger' not in sys.argv:
                 measurements(extra, files, Path(sys.argv[2]))
             reader.stdin.close()
             return
