@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 553. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (388), 6 (7). Risk low (214), med (265), high (74).
+Total 554. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (389), 6 (7). Risk low (214), med (266), high (74).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -455,6 +455,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.8.5.6.5.1 | Cover every earlier physical call including discarded replies before the next live scan | 7.8.5.6.5 | 4 | w2 | high | M | bramcohen/w2-a5-census 68603da1e SignerPhysicalCalls2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.5.1.1 | Project common for all top calls from topAgreement on a hit | 7.8.5.6.5.1 | 5 | w2 | med | S | bramcohen/a5follow-1231 5f12e8379 SignLogA5Actual2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.5.1.2 | Classify the seed call by common_seed | 7.8.5.6.5.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogIndexedBootSeed2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.8.5.6.5.1.2.1 | Preserve the six token words across the seed stores using the explicit address bounds | 7.8.5.6.5.1.2 | 5 | w2 | med | S | bramcohen/w2-a5-integrate ef1f1033c SignLogIndexedBootFrame2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +78 B · indexed boot frame elaboration repair ef1f1033c |
 | 7.8.5.6.5.1.3 | Retain both actual traces in lowerReturnsOfRecords and concatenate across the empty setup | 7.8.5.6.5.1 | 4 | w2 | med | S | bramcohen/w2-a5-census 68603da1e SignerPhysicalCalls2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.5.1.3.1 | Extract the permitted builder list from builders | 7.8.5.6.5.1.3 | 5 | w2 | med | S | bramcohen/a5follow-1231 5f12e8379 SignLogA5Triples2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.5.1.3.2 | Retain taggedSearch trail to the first stopped phase | 7.8.5.6.5.1.3 | 5 | w2 | med | S | bramcohen/a5follow-1231 5f12e8379 SignLogA5Tagged2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
