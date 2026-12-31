@@ -7559,6 +7559,7 @@ globs = [
   "Uniform2752InteriorBandSieveExtraGroup",
   "Uniform2752InteriorBandSieveGroup",
   "Uniform2752InteriorBandSieveImagesFast",
+  "Uniform2752InteriorBandSieveJoin",
   "Uniform2752InteriorBandSieveKey",
   "Uniform2752InteriorBandSieveMinimal",
   "Uniform2752InteriorBandSieveMinimalLookup",
