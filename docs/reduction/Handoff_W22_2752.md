@@ -1,0 +1,98 @@
+# W22 handoff to W23
+
+Queue inventory frozen 2026-12-31 06:04 UTC, followed by primary's withdrawal request. Main ba77e73e238c6e12f276bce4e08786de37de61dc. All branch names below take the prefix `bramcohen/`. Fetch the cited refs before replay. Keep development kernel checking and all axiom probes enabled. Use the queue for Lean, including import checks. Do not wait on builds. Send paper arguments for audit before transcription. This handoff adds no resource credit.
+
+## First actions
+
+1. Take **astra-w23-census 09e8e20a4c801c643479e3ba4314b4ef98561cca** as the packaging forecast. KTC is adopted once. Do not merge my parallel forecast 113718a8f. W22.I20 evidence is 47d4472a5 on astra-w22-kernel-cost. W23 and I agree on 70130507 B, 107543 build CPU s, 46090 export and 46090 replay, 199723 total CPU and 155895 wall seconds. The central gaps are 36576075 B and 119895 wall seconds. Use W23's variable 45/30/15% kernel share for the three scenarios. Replace with the profiler results. Apply the setting only in the packager after imports in every output file, never to development sources. No packager change is delivered here. Confirm full comparator replay. Independent late failure remains possible.
+2. Keep W2's reader repairs at the next integration pin. Main already cites 9837027a0 in 5.8.2.1–3. **astra-w22-reader-evidence2 c7fbbc5e6** adds the later evidence to 5.8.2, 5.8.2.1, 5.8.3.7, 5.8.5 and 5.8.6. Incorporate those references if missing, retaining the FS tags. Do not take the older evidence patch 6bc602dcf. W2's source is **w2-a5-integrate 3ad7f2a43c69674b7e5419c7a5b88b8a6d04c57c** atop 9837027a074918ef01eaf88186fce13782e4461f. Earlier Start, Absorb and Lower fixes add 202 B. Removal of unused variables at ReaderPassingMachine and dependent binder fixes at ReaderVerifierRelease add another 218 B net. Count each once. W2 reports follow3 failed, 18 direct errors. The repairs are candidates until the next integrated check.
+3. Primary owns the four priority import jobs below. Compare when notified. No import pilot resulted in a measured saving at handoff. Do not send duplicate jobs.
+4. No legacy W22 jobs kept. Recheck the eventual shared pin. The principal unfinished Lean work in section 5 is the common population and the receipt comparison, followed by release. Paper coverage is not an integrated proof.
+
+## Import experiments
+
+Job prefix `P-20261231T052829-primary-`. All four were incoming at the snapshot. Complete each branch below by prefixing `bramcohen/astra-w22-`.
+
+| Job suffix | Branch suffix | Commit |
+|---|---|---|
+| i14ctl | i14-control | 76bdfb28ccaf311e8152ef0aa2ba9258ec07018f |
+| i14trt | i14-treatment | 5c40f162c0d18bb20f99984863e74cf39dc0bc14 |
+| i15ctl | i15-control | 39a4764db080d88c9719f63dbd5cc9c81593da43 |
+| i15trt | i15-treatment | 91b41509b154e30859b59be3581e7c0e1badea9c |
+
+I14 probes Alias29PortProb, Expand, Uniform2752CoupledExchange, Uniform2752PlayerPathCount, Uniform2752SpillTail, Uniform2752MarkedTail and Uniform2752ReaderExchange. I15 adds ReaderPMCopies2752 and ReaderPMTuple2752 before the last two. These two absent on 694d149ea were restored identically from f39df76ba. Clients import only SpillTail or CoupledExchange respectively. Each arm differs from its reference by an identical trailing marker within each pair. The 32 traces were distinct and absent at dispatch. The only within-pair differences are replacing the full Mathlib header with Mathlib.Tactic and Mathlib.Data.Nat.Bitwise. Do not run clean variants 733562c30, 60ab3d7a1 or interim a23aaa0fb. Their control cache behavior differs.
+
+Use the committed copy of pairmeasurement.py. Set B to the private queue builds directory and S to docs/reduction/scripts. The report needs the checked-out Git objects. With both logs available run
+
+```
+P="$B/P-20261231T052829-primary-"
+python3 -I -B "$S/NoncePairMeasurement2752.py" "${P}i14ctl" "${P}i14trt" 76bdfb28c 5c40f162c
+python3 -I -B "$S/NoncePairMeasurement2752.py" "${P}i15ctl" "${P}i15trt" 39a4764db 91b41509b
+```
+
+Check the job result and all error logs even if all modules have objects. Preserve #print axioms lines, report missing coverage, and distinguish per-process RSS from total memory. The script flags incomplete pairs with exit 2. Its timing arithmetic and cache exclusion were tested on synthetic inputs. NonceMathPilot2752 at cf03cf80d on astra-w22-import-pilot preregistered treatment minus control of −0.31 user and −0.22 system seconds and −2913959936 B RSS per process. Total −3.71 CPU s at +195 B or −4.77 at +273 B. Overlapping comparisons, neither additive nor suitable for direct extrapolation to a merged build.
+
+For a broader trial first target Expand and Alias29PortProb together. W22.I12 on Frontier.189 has 164 affected launches against 10 for the best singleton. Use **NonceMathClients2752 e82999175** for eight downstream repairs with five extra imports, +362 B total. The 6181 exact clients out of 6182 omit Assembly2752Limits. Explicit references miss syntax and instances. Every Frontier plan already reaches Mathlib.Tactic via Alt131 (I13). Do not spend effort removing it just at the pilot sites. The I5 9.91-second no-Mathlib contrast had only seven late controls and is not the cost of narrowing an umbrella. No credit from I6–I8 in either schedule.
+
+## Legacy Lean and paper trail
+
+Use astra-w22-nonce **90e738c0195777e986eaf1cb963e93fb1a1bce1a** for the historical notes and scripts. Its src tree is unchanged after 16bdc0301. Do not merge this whole branch. Other source tips are astra-w22-interior f403bea40660a78a4d21b4f717e3270cf14d0258, astra-w22-a5reach f07aeb3b33ea2e3fecdb67890148234fc7256a37 and astra-w22-s11 16470c1ec7eccd6b5316efc73e08b9196cf62907. Preserve history, including ee54b8322 per primary. Uniform2752NonceRow at 113fa4d2c was withdrawn and restored at 4da62e8f1. Use the CellRow development instead.
+
+At primary's request I withdrew every remaining legacy job. No active consumer needs these historical versions. The four primary-owned jobs are untouched. The pre-withdrawal private queue snapshot queue22.tsv has 234 jobs, 248 probe rows, no running W22 job. Columns give job ID, full commit, module, source blob and identical direct source tips. 140 rows match nonce alone, seven nonce and s11, two s11 alone, 61 a5reach and 38 interior. Equal direct source does not validate the dependencies. Rebuild the index from the queue root Q, parent of B, with `python3 -I -B "$S/NonceHandoffQueue2752.py" "$Q" NEW`. It follows all three metadata directories through the last old submission, subtracting markers earlier than the snapshot. Regeneration depends on preserved marker timestamps. SHA256 ec91dfb2a9ec2fc85e4fe6e4f9ef9e83676c195d3af58052f61e6ee8513f435e. Do not infer success from a done filename or an object alone. Use the original queue IDs to trace versions only.
+
+Before that snapshot I withdrew six obsolete jobs, nsource, nrung, nownerwalk, nownerfront, nreceipts and nretain12. Superseding changes are 479fbbf68, 1ae07335b, ab6206f1e and c981202d8. At the next integrated check include the unchanged companions SignLogA5FirstAppend2752, SignLogA5ChildPair2752, SignLogA5MatchPair2752, SignLogA5MenuProbe2752, SignLogRingReadStart2752 and Uniform2752NonceSignedPopulation. Avoid one-off resubmissions of obsolete snapshots.
+
+On ba77e73e2 the 643 W22 child rows in §5 have 421 stage 4, 218 stage 5, four stage 6. Use the current StepCensus evidence over older local row numbers. For §5.1 keep one installed finite population, preserving decoded ticket identity through transport (NonceCensus2752, NonceJointAudit2752 and NonceProjectionAudit2752). For §5.2–5.6, follow NonceCount2752 and NonceRun2752, especially the grid population extensions b15134d40 and 12c774beb. Keep marked-fibre and launch hypotheses at their actual scope. For §5.7 compare receipts through the same catalog and ticket. For §5.8 check W2's integrated pin before rewriting verifier interfaces. For §5.9 count the pre-exchange population, not an arbitrary post-exchange marginal. The local accounts in §5.10–12 do not settle global measurements. Never count coverage stages as success on the final submitted closure.
+
+## Timing, resource and import evidence
+
+The following private aliases are supplied via relay. No local paths belong in a public commit. W is W22 scratch, J is W20 scratch, Q is the queue root, B is Q/builds, U is the upstream library path list, F is W23's frozen scope directory, and M is the lead minifier directory. The private handoff22.zip in W freezes the 22 essential data and script files, including queue22.tsv, both Whole scripts, the signer manifest and timing reports. Its SHA256 is 2e2f898e4b582cb440b9e1460ed714405c19f998cd98d718a3637a92c0eacc22. It omits source copies and the queue archive. Regenerate ub from Git. Treat this as a private snapshot, never as a submission or Git artifact. Scripts live in docs/reduction/scripts on the indicated refs and run under `python3 -I -B` from the repository root. Preserve historical extracts. Current queue directories grow and a changed digest means a new observation, not a replay.
+
+### Inventory and archive
+
+Use **astra-w22-archive c8f0ec3a865691abc3e7e9c20cda08299c953faf** for all archive and calibration scripts. The report at 04cc3692e recovered 305 new exact records in addition to the earlier 710 out of 8938. Of 10380 residuals, 2457 measured and **7923 unknown** at 05:30 UTC. Keep 110 other-version logs and four missing targets separate. The fitted model had 679.55 s on the 305 versus 362.49 observed. Replacing those rows gives 21532.05 s for this historical residual sample (feb82585f). Do not add to FullScope, which already uses its own subset and overlaps. Next refresh with a new dated cutoff only if requested, keeping user, system and RSS from the same successful log.
+
+To recreate the frozen inputs use the committed NonceHandoffTable2752.py from this handoff, the WholeTime2752.py and WholeBundles2752.py files from e05ab6760 staged together as W/wt, and J/jobs and J/add.tsv from WholeFresh2752 at 0e1231541. WholeBundles pins the input digests. W/w22-manifest.tsv is a preserved copy of the SignerBoundary manifest. Use a fresh output directory X. From the archive ref use the following commands with H pointing to the handoff script directory.
+
+```
+python3 -I -B "$H/NonceHandoffTable2752.py" "$J/jobs" "$W/w22-manifest.tsv" "$B" --shard "$W/wt" "$J/add.tsv" "$X"
+python3 -I -B "$S/NonceArchiveHashes2752.py" "$X/uexact" > "$X/usrcsha"
+python3 -I -B "$S/NonceArchiveLogs2752.py" "$B" "$X/alltimings"
+python3 -I -B "$S/NonceArchive2752.py" "$X/uexact" "$X/usrcsha" "$X/alltimings" "$W/imports22.tsv" "$X/recover22.tsv" "$X/add22.tsv"
+python3 -I -B "$S/NonceArchiveFit2752.py" "$X/uexact" "$X/ub" "$X/utree" "$X/add22.tsv"
+```
+
+The archives before regeneration live directly in W. The source directory ub is keyed by Git blob and verified by Untimed2752.py. Its input tree is git ls-tree -r 7804c3cce7 src/. See NonceArchive2752 for LOGS, REPORT and ADD SHA256, and append add22.tsv only to the earlier 710. No new queue submissions for data mining.
+
+### Signer calibration
+
+See 1af205e34, 4d4bd2ef8 and c8f0ec3a8 in order. NonceSignerRates2752.py B REPORT SAMPLE recreates signer30.tsv. Copy the exact named .lean sources from B/job into a clean folder. Run M/minify.py with those inputs, a fresh output folder and --stats STATS. Run NonceSignerSize2752.py SAMPLE STATS OUTPUT NEW to regenerate signer30mini. NonceSignerCross2752.py M/permodule.tsv NEW checks the shared cut. These three notes pin the sample, minifier, stats, result and shared table hashes. The 24 signer files cost 116327 B after direct minification over 192 declarations. With W23's declaration convention use 605.87 B and 0.37510 s per declaration including the launch allowance. FullScope uses theorem denominators instead. Never mix the two denominators. Shared permodule contains no SignLog entries, so do not extrapolate removal of unused reference proofs to newly required declarations.
+
+### Historical comparisons
+
+The following live on astra-w22-nonce. Reproduce in order using the named notes and matching scripts. They give argument order and hashes. Do not overwrite frozen outputs.
+
+* NonceTimeRank2752 da60e4f09 and NonceTimeSpan2752 86febb2f9 use J/jobs/rest8847.tsv, W/w22-manifest.tsv, B, W/ProductTimes.tsv and J/Fresh.364.tsv. For extraction see NonceTimeGate2752 and NonceProductAudit2752 using the historical capsplit3 report. ProductTimes contains a censored ScalarCellsE failure despite its flag. W20 WholeStatus2752 supersedes the old successful count, 588 successes. Treat C and E as repair targets. Do not book the 375/380 split schedules as feasible. Critical path, peak, idle and async-disabled large files require integrated measurement.
+* NonceTimeRepeat2752 840261128 creates the string report, stored as W/repeated with LF. NonceTimeImports2752 736d2e291 documents the Counters, Imports and Fit scripts for W/metrics and W/imports22.tsv. Same-reach pruning removes edges without reducing transitive bytes. Do not claim the unbundled savings after merging.
+* NonceTimeExternal2752 0a92e9c62 gives the Entries, Library and External commands. Use U for the first Library argument. W/needed2 and W/xlib are also used by the client coverage scripts. W/ext22.tsv measures file lengths, not mapped or resident reductions. Use J/Trim.670.tsv for its Trim comparison. NonceTimeRelief2752 5033f80ec covers only six isolated bundles. W20 WholeExternal2752 932f40e92 includes the others. Use at least 749012992 B peak relief per affected process even with the full sensitivity in that model, and 826611712 without CPU credit. Neither suffices to prove feasibility.
+* NonceMathQueue2752 f6a031b9f gives W/mcost2. NonceMathDirect2752 d7fa60e36 gives W/direct22, the 128-row reference report. NonceMathFrontier2752 532ff007a and NonceMathTactic2752 90e738c01 use J/Frontier.*.tsv from W20 WholeEntries2752 86988742a. NonceMathClients2752 e82999175 gives the superseding header plan. Preserve ordinary imports, 1000 entries counting directories, 8388608 B per file and 33554432 B total. A schedule satisfying the entry limit alone does not meet the other gates.
+* For the accepted forecast use W23 FullScope2752.py F and CensusGates2752.py on W23's projection sizes.tsv. The scripts pin inputs. Keep original checked process measurements for reference rates, remove the packaged kernel share once, and preserve the two serial costs. Do not take a second kernel credit from a proposal already expressed as one check.
+
+### SHA256 quick reference
+
+| Input | SHA256 |
+|---|---|
+| w22-manifest.tsv | a7ccdeff471d087ecff867fe29232732b3f3d423860b73d6f26ee9b54d75e4ce |
+| uexact | b8a37f157f9df907c5660211821758c893f2d479fc01839a8998115afd3594da |
+| usrcsha | d86549aa9a1027e1f0f057405543f83c1f49348447ce1d1e8360f01a639e4909 |
+| utree | 4b66ea62a2565e38e41b7a5b0f2e6ffdad9c2cafeb0c9af0860397756359fb32 |
+| ProductTimes.tsv | cad502af43e3f09f97cff8c3076365ffa4ee0718f67e2fbc71c75d20bf0c8ec8 |
+| metrics | c2ff493ad80f4f973b932bfd817091e1e2ef90727d9f04a729b6bacf6309ed9b |
+| imports22.tsv | 2eae5e1e7d0109952dc58d2c02c4b8261f21b049b215a877b225f06f6e6ffab0 |
+| needed2 | db383c2c8cd008a446f7734e3a8c39bc342649a0fb21c891b5350a1e86a88fdf |
+| xlib | 64252688683fd75fbaa9a8380e2c40879b3847edd9ae8c5e9d574bfb3e5b023b |
+| Fresh.364.tsv | 35d9502a11668071f759db0a8b1551c834183ddb9a8516be8fc5cd70d90cf97f |
+| Trim.670.tsv | fa0e90b5b2e47476065f425beed01024383e1675ded5b45c642fb497abcb68ce |
+| add.tsv | 2a1e4347006a3d23580e366352ce12c0d29814298e0de9de3e78b4776f581c65 |
+
+For historical math and price inputs keep the named commit snapshots. Additional source estimates in NonceCensus2752 and NonceResources2752 are alternatives with overlap. The integrated census owns the current charges. I recommend the shared reader pin, measured import comparison and profiler calibration ahead of further independent proxy fitting.
