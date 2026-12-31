@@ -39,7 +39,7 @@ the reductions. Registers can start at zero. In particular
 MenuMiss.degree at both indices is zero by the byte definition
 on 5120, so Parameters.of_loaded applies. At the high addresses
 any one fixed input suffices. To compare to another initial state,
-unfold initialState as in SignLookupTable2752 (file SignLookupTable).
+unfold initialState as in SignLookupTable.
 The common image data is written first. The two subsequent 32-byte
 writes start at 0 and 48. Expand each as the four word writes,
 each address strictly below 80. A final register write leaves
@@ -233,7 +233,8 @@ ReaderPhysicalFlags suffices. In its namespace take
 theorem controlOfHot {p : P} {r s : Snapshot p} {i : MachineState}
     (l : r.Returns i) (u : s.Returns i)
     (hl : ∀ z, Hot r.after z ↔ z ∈ r.kept)
-    (hu : ∀ z, Hot s.after z ↔ z ∈ s.kept) :
+    (hu : ∀ z, Hot s.after z ↔ z ∈ s.kept)
+    (covered : r.Covered) :
     r.present = s.present ∧ r.pick = s.pick
 ```
 
@@ -249,8 +250,141 @@ by SameFlags.roots and repeat the link argument in matchesPointer.
 In its quarter branch the needed child equality at the selected
 half must hold. For that branch use a Covered witness at the
 parent side to exhibit a hot half slot at that pointer.
-Accordingly **include** `(covered : r.Covered)` before the colon
-in controlOfHot when using this argument. Transport Covered to
+Transport Covered to
 s by the same links and roots. Equal predicates give identical
 pick by proof irrelevance, including the default. No choice of
 physical reading on the synthetic side occurs.
+
+## 4. Completed visits and validation
+
+I pass the mixed rule in ReaderPhysicalSynthetic at eac0ad2db
+and the endpoint projection of ReaderPhysicalIsolated at
+1bc6a3bd1 with the following localization of the public premise.
+Require equality only for the public part of E(p). In particular
+do not assert that the focused hash equals the physical hash at
+every PublicAt query. PublicAt alone allows addresses outside
+the leaf. The use sites are exactly the offer, root and join
+in ReaderPhysicalPublic and have the stronger row equation by §2.
+The equation at the offer suffices for both responses after
+rewriting query u = query s. The right menu parameters come
+from SearchStart without a right Front. OfferAgreement.cases
+can be replaced directly by the two response.casesAt proofs
+and the three tests in branches. The status-four case already
+has Back zero after dryRefused. No right Opening.Typed or
+successful payment premise enters these splits.
+
+Here are the details ensuring that the validation in §3 never
+discards a completed actual success. At the fixed actual launch
+take the synthetic comparison function of ReaderPhysicalIsolated
+with the public restriction just specified, full low ring replies,
+and top quarter answers from the installed genuine tuple. Call
+this function G. It has the required vector equation by the
+pointwise tuple equality and induction through the seven calls
+of each trail. Apply the mixed traversal before assuming that
+the normalized ordinary record is active. This gives a right
+prefix under G. Prepending the actual left start as in Synthetic
+identifies the left endpoint with the actual one by exitUnique.
+If that endpoint is a success, retain the actual snapshot r
+from the reached visit. Apply ReaderPhysicalPeer with the left
+typed endpoint and the right Back one. This gives r.Returns
+on the right. Use hot_iff and covered of the left Realized
+and §3 with s the synthetic endpoint snapshot. In particular
+Covered transfers by the link equations. All present half
+ranks have their two specific present children by unfolding
+linked, independently of Covered.
+
+For the query check keep the following extra conjunct on every
+mixed segment, with L the *output* live slot set and the links
+at its output state. Each query in the right TracePrefix is
+public or a member of the §3 list for some rank present with
+these flags and links. The header and vector in these lists
+are fixed at p and G. The proof is by concatenation.
+
+* A segment with no hash calls contributes the empty list.
+  With slots unchanged, the ordinary frame preserves flags and
+  both children at every live half. At an insertion the same
+  equations hold on the old set, since a miss inserts only
+  at a cleared slot. Thus a witness for present transports
+  forward including the existential half address. The reads
+  of an earlier segment remain justified at the new output.
+* For a quarter completion the first request is the specified
+  zero-pair packet at its nonce. At d steps beyond this request
+  the projected response is qValue at d by the base equation
+  and the recurrence for trail. The next decrement uses the
+  stepPort at 6−d for 0 ≤ d < 7. These are precisely the
+  seven listed packets. Charge them to the now-live quarter
+  rank. For a half completion the two quarter calls have
+  already completed or were hits. Their actual endpoint loads
+  give the two endValue operands by the warm and cold rules
+  in Synthetic. Thus the initial call is pairRead and the
+  same recurrence gives the seven hValue calls. The now-live
+  half and the two stored child addresses witness linked at
+  the rank of those two nonce coordinates. The cache hits
+  themselves have no fill queries. This argument groups a
+  whole fill as one segment, so it does not require presence
+  before the flag store.
+* Tip root, heap join and offer each have the public equation
+  of §2. A resumed offer preserves prior flags and links.
+  The final callback does also by the peer frame. Concatenate
+  the trace lists and use list membership in an append at
+  each sequential composition. The proof is required only
+  on successful terminal branches. A failed branch has no
+  validation requirement.
+
+Thus the right run at G passes the query test. Extend the
+output record by the full dependency lists, including answers,
+for every present rank, in quarter-before-half order. Keep the
+union of their query indices and all actual nondefault reads of
+the prefix as used. At a rejected success the snapshot still
+defines these lists, and a default output for missing data can
+be used consistently. At a validated success every request
+lies in the public or dependency part. Replay of the prefix
+and then the lists needs only these specified answers.
+
+## 5. Refill, deletion and the mask implication
+
+I pass the **filtered specialization** of NonceIsolated2752 at
+3cbcff74b, with public indices restricted as in §2. Its
+readExamined and readMiddle are full-word equalities as required
+for replay of machine states. For the inactive comparison use
+inRecord and RecordsLeaf for every low ring and inactiveQuarter
+for the full tuple. A changed ordinary hash and the installed
+completion of the old gate can differ at genuine seed cells.
+The required equality is at the projected coordinates only.
+The deep calculation identifies the zero operands first.
+The three public shapes have Direct and the stronger leaf
+test implies the away clause for every distinct deletion.
+Consequently the common_exit proof applies both on refill and
+through the common installed projection away from the deleted
+owner. Higher enable and carry equality are from the upper
+projection cylinders, with the same disabled default. The
+argument does not need classification of successes which fail
+the extra validation. The mask still uses the unguarded first
+bit on the focused input.
+
+For an actual completed visit obtain equality of the normalized
+ordinary observation to the observation at G by the *old*
+activity split of NonceIsolated. On the active side this uses
+the finite validated ordinary success and its dependency lists.
+On the inactive side the entire projected inputs agree. There
+is no inference from existence of a payment after changing a
+table. Thus for an actual success the validation just proved at
+G transfers back to the ordinary observation. The higher records
+are present by the reached launch. Its only remaining obstruction
+to activity is duplicate labels. For an actual failed owner
+visit the paired right Back zero and at_return give the negated
+first bit at G, hence the same negation on the ordinary record.
+Use the failed launch while its receipt and prefix are still
+available as specified in Synthetic. If the higher path is
+clear, mem_leafField puts the failed place in the mask's
+exclusion field. If a higher zero already excludes it the
+same exclusion follows from that upper address. This is the
+owner case of ReaderMaskPlan §3. No failure inference from a
+bare FailedAt after dropping the receipt is used.
+
+This establishes the control bridge conditional on the existing
+higher projection, physical row-bank equations and installation
+laws. A probability estimate for the owner first pass remains
+a distinct premise of the source law. Apply that estimate to
+the specified focused decision. A proof about an arbitrary
+different owner predicate cannot be substituted.
