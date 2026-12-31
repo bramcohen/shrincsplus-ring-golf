@@ -120,3 +120,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.94 | Replay FullScope half unit pricing on written section 4 rows and bound support under equal mean costs | 2 | astra-w21 | high | 6c2047280 ReaderJoinRate2752.md | 0 | 0 | 0 |
 | W21.95 | Leave the 24 matched reader observations out of FullScope class R for 1107 stage 4 rows | 2 | astra-w21 | medium | eae963da5 ReaderHoldout2752.md | 0 | +21579 | +22.595 |
 | W21.96 | Apply measured reader and warm trace body rates to their own untimed subsets in FullScope | 2 | astra-w21 | high | 3edb06cd6 ReaderTransferRate2752.md | 0 | 0 | +58.633 |
+| W21.97 | Repair intermediate pruned Product Data reports q≥9 or chosen only after W21.88 | 3 | astra-w21 | medium | c8a6bf093 ReaderReportRepair2752.md | 0 | −3694/-3297 | 0 |
