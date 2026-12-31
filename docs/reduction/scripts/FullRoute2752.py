@@ -45,6 +45,8 @@ if '--direct' in sys.argv:
           measure('8c645b4c8','Tip Pair AnyMode PairWide UseTurn','Top2752Scan'),
           inc('Top2752ScanPairIdx'),inc('Top2752ScanUseOne'),
           inc('SignLogCapMeterLoop2752 SignLogCapMeterNext2752'))
+    print('frontier',*(measure('21c252e51',name)-measure('8c645b4c8',name)
+          for name in ('SignGiveUpCover2752','Top2752ScanPackets')))
     print('narrow',measure('58be7ded5',nr,'Uniform2752FinalPProduct')-
           measure('870cf656d',nr,'Uniform2752FinalPProduct'))
     print('outside',measure('3ccb87e8f','InteriorPacked DepleteWholeTable OverlapUnits',
@@ -94,10 +96,10 @@ rows=[
 ]
 for name,n in [('Tree',3955236),('Programs',11176301),('Reduction',7299387),
                ('Support',950431),('Assembly',161129)]:
-    change={'Tree':3218-30973-1968165+83934-sum([26621,53649,28503,58235,20115,21214,21989,62320])+46164-90269+34814+8-38155+18729-53631+23110+2402+34,
-            'Programs':-6684-159036+18741-128851+4056-85076+36908-102481+68504-47091+6350-26997+12236-4706+1496+2355+52,
+    change={'Tree':3218-30973-1968165+83934-sum([26621,53649,28503,58235,20115,21214,21989,62320])+46164-90269+34814+8-38155+18729-53631+23110+2402+34-17613+118,
+            'Programs':-6684-159036+18741-128851+4056-85076+36908-102481+68504-47091+6350-26997+12236-4706+1496+2355+52-33119-4830+49,
             'Support':-19442-42192-200195+86353+901+704,
-            'Reduction':-209880+35569-113270+15159-127728-37898-35522+205-5580+7483+2471+6528-5297-6079-3674+9965-74170+13584-70646+4063-79568+30773-34857+63506-117419+26382-37806}
+            'Reduction':-209880+35569-113270+15159-127728-37898-35522+205-5580+7483+2471+6528-5297-6079-3674+9965-74170+13584-70646+4063-79568+30773-34857+63506-117419+26382-37806-33256}
     rows.append((name,n,n+change.get(name,0),n))
 for row in rows:
     print(*row)

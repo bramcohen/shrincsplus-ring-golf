@@ -36,3 +36,12 @@ Both closure differences are disjoint. The 88,818 B subtotal precedes
 the import charge. Require the full client builds and a fresh closure
 check after integration. This graph calculation says nothing about
 other branches adding clients or about inferred instance use.
+
+## Replay
+
+Run `python3 -I -B docs/reduction/scripts/SignerFrontier2752.py DIR REPORT`
+with the same count inventory and module report as LeafValues2752.
+The nine output lines have SHA256
+`7b0936b8376f27435268f56a7a2e4ddbccba3e1946adfc9b43cc5c79218c34f2`.
+The two import changes at 21c252e51 cost 49 and 118 B respectively.
+The conditional reduction after both charges is 88,651 B.

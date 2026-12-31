@@ -2331,7 +2331,7 @@ sha256 = "5054865038b62ecd1064075a35c42b102f25e0302105d473027a2f97a8a321dd"
 [FullRoute2752]
 note = "FullRoute2752.md"
 line_count = 19
-sha256 = "9151685763dda6757166cf346f5ab5d57c3a2069841f72121da30de3d9a96b3a"
+sha256 = "3ef06c67f0bf1c19c43882e4debdba218b13a55baab08f9fb2ea654dc375f5ca"
 
 [ShellTrials2752]
 note = "ShellTrials2752.md"
@@ -2371,7 +2371,7 @@ sha256 = "b99b736371dc6717baf0065c3f1f1ef14c6b0054de2452883690da0481816ce7"
 [ShellInterfaces2752]
 note = "ShellInterfaces2752.md"
 line_count = 7
-sha256 = "b55e0f53f90f08f2bf688d5d9472662a7b098b15d9fc79e8f6fccb3e68375d03"
+sha256 = "88d6620dcb872e167f6116edcbc2e067d20d087a5a6f34dfbc40ddd9f40d8635"
 
 [FrameLeaves2752]
 note = "FrameLeaves2752.md"
@@ -2420,3 +2420,7 @@ missing = "Requires pinned signer and log replay git objects on the audit branch
 [ProbeExceptions2752]
 note = "ProbeExceptions2752.md"
 missing = "Requires frozen OutsideStored DepleteTable, ExceptionTable and FutureTable"
+
+[SignerFrontier2752]
+note = "SignerFrontier2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
