@@ -1,3 +1,4 @@
+import SignLogCapMeterFill2752
 import Top2752ScanLoopW
 
 /-! The two phase induction of docs/reduction/LogCapMeter2752.md.
@@ -14,22 +15,6 @@ set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8500
 variable {im : Image} {b : Word}
-
-def ExactCost (c : ExecCost) : Prop := c.cycles = c.steps + 147*c.blocks ∧ 6*c.blocks ≤ c.steps
-
-theorem ExactCost.add {c d : ExecCost} (a : ExactCost c) (e : ExactCost d) :
-    ExactCost (c.add d) := by
-  unfold ExactCost at *
-  simp only [ExecCost.add]
-  omega
-
-theorem straight {s t : MachineState} {k : ℕ} (_ : Steps im s k k t) :
-    ExactCost ⟨k,k,0,0⟩ := by simp [ExactCost]
-
-theorem pair_charge (k : ℕ) : ExactCost ⟨43+k,190+k,1,1⟩ := by
-  unfold ExactCost
-  dsimp only
-  omega
 
 def unitCost (P : ℕ) (K : Ch) := 200 + 4 * (K.X.length + K.Y.length) + 7 * capAt P
 

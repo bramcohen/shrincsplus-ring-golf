@@ -273,3 +273,43 @@ theorem visit_priced (c : HT3.Matched.Blocks im b) (T : Leaves) :
 #print axioms visit_join
 #print axioms visit_priced
 end Alias29.U2752.Top.Mem.Meter
+
+namespace Alias29.U2752.Top.Mem
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open Alias29.Images
+open Alias29.Images.FieldTree (nodeLo0 nodeLo1 InMerkle)
+open Alias29.U2752.HT3.Frames (addr lists)
+set_option autoImplicit false
+
+variable {im : Image} {base b : Word}
+theorem visit_priced (c : HT3.Matched.Blocks im b) (T : Leaves) :
+    ∀ (S : Shape), Wf S → S.nodes.Nodup →
+      Meter.PricedVisit im (TopCombine.loc b 141) T S := Meter.visit_priced c T
+
+theorem fill_run (c : CodeAt im base TopSeek.code) {T : Leaves} {P : Nat} {sl sr : Shape}
+    (k : Kids P sl sr) (vl : Meter.PricedVisit im base T sl)
+    (vr : Meter.PricedVisit im base T sr) {f : Nat}
+    {s : MachineState} {x : Half} {E : Bool} (a : At base T P sl sr E s x) (hr : room sl sr x ≤ f) :
+    SimRun im s (fillP P (nextP T sl) (nextP T sr) (f + 1) x)
+      (idleV sl sr x + drawPrice sl sr)
+      (fun t y c => FillOut base T P sl sr E s t y ∧ Fair c ∧
+        Credit (idleV sl sr x + drawPrice sl sr) (idleQ sl sr x) y.1
+          (idleV sl sr y.2) (idleQ sl sr y.2) c) := by
+  refine (Meter.fill_run c k vl vr a hr).conseq le_rfl ?_
+  rintro _ _ _ ⟨out,exactCost,credit⟩ _
+  exact ⟨out,exactCost.fair,credit⟩
+
+/-- The state-independent visit bound is the price of a fully empty subtree. -/
+theorem visit (c : HT3.Matched.Blocks im b) (T : Leaves) (S : Shape)
+    (w : Wf S) (nd : S.nodes.Nodup) : Visit im (TopCombine.loc b 141) T S (vcost S) := by
+  intro s st E pc p4 ctx rep tw
+  exact (visit_priced c T S w nd s st E pc p4 ctx rep tw).conseq (fuel_price_le S st).1
+    (fun _ _ _ h _ => ⟨h.1, h.2.1.fair⟩)
+
+
+#print axioms fill_run
+#print axioms visit_priced
+#print axioms visit
+end Alias29.U2752.Top.Mem

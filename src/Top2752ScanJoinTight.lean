@@ -16,12 +16,6 @@ def joinSteps2 (P : Nat) : Nat :=
     (8 * HT3.Frames.capacity P + 10))
 
 
-theorem Meter.ExactCost.fair {c : ExecCost} (h : Meter.ExactCost c) :
-    Fair c := by
-  unfold Meter.ExactCost at h
-  unfold Fair
-  omega
-
 theorem meter_join_le (P : Nat) : Meter.joinSteps2 P ≤ joinSteps2 P := by
   have bound (C X : Nat) :
       (C+X+1)*(200+4*X+7*C)+100 ≤ (2*(C+X)+3)*(100+8*X+7*C) := by
@@ -43,7 +37,6 @@ theorem join_batch2 (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412)
   rintro u R cost ⟨⟨o,blocks⟩,done⟩ _
   exact ⟨⟨⟨o.pc,o.frame,o.mode,o.env,o.fin,o.regs,o.mem,o.fair.fair⟩,blocks⟩,done⟩
 
-#print axioms Meter.ExactCost.fair
 #print axioms meter_join_le
 #print axioms join_batch2
 

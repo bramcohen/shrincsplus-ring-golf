@@ -1,4 +1,4 @@
-import SignLogHT3HeapFirst2752
+import SignLogHT3HeapStore2752
 import SignLogCapMeterNext2752
 
 /-! Strengthening of Top2752ScanRoot.root_priced before decide1.
@@ -18,6 +18,10 @@ variable {im : Image} {b : Word}
 open SignerLog.HT3Walk (InList Lists Records)
 set_option maxRecDepth 9000
 set_option maxHeartbeats 1300000
+
+def Extra (t : MachineState) : Outcome → Prop
+  | .retry x => HalfIndexed 1 rootShapes.1 rootShapes.2 x
+  | .picked _ _ => Lists t ∧ Records t ∧ InList t 2 (t.getReg .x17) ∧ InList t 3 (t.getReg .x18)
 
 theorem root_metered (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T : Leaves)
     {s : MachineState} {x : Half}

@@ -1,5 +1,4 @@
 import Top2752ScanFill
-import SignLogCapMeterLoop2752
 
 /-! Cycle accounting for Top2752ScanFill.
 See docs/reduction/LogCapMeter2752.md. -/
@@ -19,6 +18,30 @@ theorem meter_lists : ∀ i, i < 824 → 0xc0000 ≤ (lists i).toNat ∧
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8500
 variable {im : Image} {base : Word}
+
+def ExactCost (c : ExecCost) : Prop := c.cycles = c.steps + 147*c.blocks ∧ 6*c.blocks ≤ c.steps
+
+theorem ExactCost.add {c d : ExecCost} (a : ExactCost c) (e : ExactCost d) :
+    ExactCost (c.add d) := by
+  unfold ExactCost at *
+  simp only [ExecCost.add]
+  omega
+
+theorem straight {s t : MachineState} {k : ℕ} (_ : Steps im s k k t) :
+    ExactCost ⟨k,k,0,0⟩ := by simp [ExactCost]
+
+theorem pair_charge (k : ℕ) : ExactCost ⟨43+k,190+k,1,1⟩ := by
+  unfold ExactCost
+  dsimp only
+  omega
+
+theorem ExactCost.fair {c : ExecCost} (h : ExactCost c) :
+    Fair c := by
+  unfold ExactCost at h
+  unfold Fair
+  omega
+
+#print axioms ExactCost.fair
 
 theorem empty_cost : ExactCost ⟨0,0,0,0⟩ := by simp [ExactCost]
 
