@@ -7,6 +7,8 @@ import re
 import sys
 
 DIGEST = {
+    'checked.tsv': '928550a8ab0a6dd12a75d8dba96ce218b1b09d3331497f34d87f2bc73d239da7',
+    'cuts': '095f2f2861e65ee1691c1627fe6db1e7b5f71e68ae9b2c683d1321d3b38f1f09',
     'edges': '3aacc37dd5712f2ef4ab8221c16061c3607d1845510e8aa195a4a38aef17a2f6',
     'refs': '302350f2f1bc7ec8e1f7cb590c70f01c01f6d83932184c7f39c7875b24e8ad40',
     'new': '07c8d8e8a44404f058fe56d2a0c7ed18022254da9c70d50d541809f3f67f2d0c',
@@ -295,6 +297,63 @@ def reach(root, steps):
             print(part, *measure({n for n in exclusive if part in n}))
 
 
+def support_audit(root, steps, original):
+    import json
+    from collections import deque
+
+    def report(path, digest):
+        data = path.read_bytes()
+        if sha256(data).hexdigest() != digest:
+            raise ValueError(path.name)
+        return json.loads(data)['per_module']
+
+    existing = report(original, '26e7ea63a93deed238d06639aa3022415a8e86888373e9a69e41cdf97903260c')
+    guarded = report(root/'guarded.json', 'd18bedd65ff63a665488951302e1be908487e2514fa9a4cfc51e99b584188f47')
+    rows = {r[1]:r for r in load(root,'new')}
+    support = set(rows)
+    for k,*ms in load(root,'mapping'):
+        if steps[k][3]=='5':
+            support.difference_update(ms)
+    assert rows.keys() == guarded.keys() and not support.intersection(existing)
+    deps = {n:ms for n,*ms in load(root,'edges')}
+    protected = {n for n,r in guarded.items() if not r[4]}
+    todo = list(protected)
+    while todo:
+        for n in deps[todo.pop()]:
+            if n not in protected:
+                protected.add(n)
+                todo.append(n)
+    for group in (support, support-protected, support & protected):
+        print(len(group),sum(int(rows[n][6]) for n in group),
+              sum(guarded[n][0]-guarded[n][1] for n in group),
+              sum(guarded[n][3] for n in group))
+    info, graph, paths = {}, {}, {}
+    for i,n,d,l,e,*targets in load(root,'checked.tsv'):
+        info[i] = (n,d.split('.')[-1],l)
+        graph[i] = targets
+        if rows[n][-1]=='1':
+            paths[i] = [i]
+    queue = deque(sorted(paths))
+    while queue:
+        i = queue.popleft()
+        for j in graph[i]:
+            if j not in paths:
+                paths[j] = paths[i]+[j]
+                queue.append(j)
+    top = sorted(support,key=lambda n:(-int(rows[n][6]),n))[:20]
+    print('Top twenty',sum(int(rows[n][6]) for n in top))
+    for n in top:
+        options = [path for j,path in paths.items() if info[j][0]==n]
+        chain = min(options,key=len,default=[])
+        print(n,rows[n][6], ' -> '.join(':'.join(info[j]) for j in chain) or 'source inspection')
+
+    cuts = {n:list(map(int,r)) for n,*r in load(root,'cuts')}
+    assert cuts.keys() == support-protected
+    for n,r in cuts.items():
+        assert r[:5] == guarded[n] and r[5] == int(rows[n][6])
+    print('Layout difference',sum(r[5]-r[6] for r in cuts.values()))
+
+
 def census(path):
     rows = {}
     for line in path.read_text().splitlines():
@@ -317,3 +376,5 @@ if __name__ == '__main__':
     print(result[2],result[3],result[4],result[5])
     if '--reach' in sys.argv[2:]:
         reach(Path(sys.argv[1]), steps)
+    if '--support' in sys.argv[2:]:
+        support_audit(Path(sys.argv[1]), steps, Path(sys.argv[sys.argv.index('--support')+1]))

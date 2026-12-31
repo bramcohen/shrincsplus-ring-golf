@@ -218,6 +218,9 @@ The allocation never enters these calculations.
 
 ## Which imports drive the forecast?
 
+See [the twenty largest support files](SupportCuts2752.md)
+for declaration paths and a separate guarded pruning run.
+
 Measure the selected historical blobs after layout cleanup and
 before declaration pruning. Of 5,255 additional files (46,820,598 B),
 370 are direct roots (2,611,724 B). The 328 cited at stage 5
