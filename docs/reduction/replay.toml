@@ -2380,3 +2380,7 @@ missing = "Requires the RoleComparison module report and count inventory"
 [OutsideLedger2752]
 note = "OutsideLedger2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[LivePick2752]
+note = "LivePick2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
