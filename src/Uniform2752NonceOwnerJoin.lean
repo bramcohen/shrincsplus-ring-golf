@@ -1,12 +1,13 @@
 import Uniform2752NonceOwnerCells
+import ReaderPhysicalExit2752
 
-/-! See ReaderOwnerJoin2752. -/
+/-! See ReaderOwnerJoin2752 and ReaderOwnerExit2752. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
 open Stores.OwnerOffer (words query)
 open Issue (Prefix ownerStop)
-open Issue.Opening (Typed)
+open Stores.OwnerOffer.Callback (Back)
 open OwnerRead (D TreeEq)
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
@@ -36,17 +37,18 @@ theorem OwnerRead.TreeEq.queryEq {d : ℕ} {p : Uniform2752.Digest.Place}
   rw [query,query,eq]
 
 def OwnerRead.Mixed (x : Paid) (i b : MachineState) (q : Hash) : Prop :=
-  ∃ a j n, Live.SuccessAt x a b i j ∧ Prefix image q ownerStop b j n ∧ Typed j
+  ∃ a j n, good q ownerStop (.leaf x.p) b j n ∧
+    Live.PairedHit x a b i j ∧ Back x.caller j 1
 
 theorem OwnerRead.Mixed.join {y : Paid} {u v : MachineState}
     (l : OwnerRead.Mixed x i b q) (r : OwnerRead.Mixed y j b q)
     (left : ReturnedOffer x u i) (right : ReturnedOffer y v j) (pos : x.p = y.p) :
     TreeEq (D x) u v := by
-  obtain ⟨_,_,_,hit,path,typed⟩ := l
-  obtain ⟨_,_,_,other,run,ok⟩ := r
-  have eq := (typedUnique path run typed ok).1
-  have a := left.ownerTrees.1.trans hit.2.ownerTrees.2
-  have c := right.ownerTrees.1.trans other.2.ownerTrees.2
+  obtain ⟨_,_,_,path,hit,back⟩ := l
+  obtain ⟨_,_,_,run,other,ok⟩ := r
+  have eq := (exitUnique path.1 run.1 ⟨backPC back,.inr back.2⟩ ⟨backPC ok,.inr ok.2⟩).1
+  have a := left.ownerTrees.1.trans hit.ownerTrees.2
+  have c := right.ownerTrees.1.trans other.ownerTrees.2
   rw [eq] at a
   unfold OwnerRead.D at c
   rw [← pos] at c

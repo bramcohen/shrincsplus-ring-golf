@@ -4319,6 +4319,7 @@ globs = [
   "ReaderInstalledMiddle2752",
   "ReaderInstalledSelectedResult2752",
   "ReaderPhysicalBlock2752",
+  "ReaderPhysicalExit2752",
   "ReaderPhysicalRank2752",
   "ReaderPhysicalLive2752",
   "ReaderPhysicalHit2752",
