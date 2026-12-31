@@ -1,8 +1,5 @@
 import BinDifferences2752
 
-/-! `bins(30)` as Python prints it, by `(M, eta)`, with the check that it
-holds the reference `bins 30`. -/
-
 namespace Uniform2752InteriorBandSieveBinsData30
 open Uniform2752InteriorBandSieveBinsTab
 
@@ -10,7 +7,7 @@ set_option Elab.async false
 set_option maxRecDepth 100000
 
 set_option maxHeartbeats 120000000
-noncomputable def rows : Rows := (eval% replayRows 30 91 "4)To-7!DW?^p6e{77h~@fdB?26cZ8=2MGWH^^p!34hQy;6c!T{76Aqc4G|O)69o(e3j+!Q_mhACCx!qk6%7Fl3kvy_0SpZW1ql-r5fTdo3IhT")
+noncomputable def rows : Rows := (eval% sortedRows 30)
 
 theorem good00 : goodE 30 rows 0 0 = true := by decide +kernel
 

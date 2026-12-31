@@ -1,5 +1,4 @@
-"""Rebuild all sparse bin modules. Use --write to install."""
-from ast import literal_eval
+"""Rebuild all sorted sparse bin modules. Use --write to install."""
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -13,13 +12,11 @@ for i in range(34):
     path = 'src/Uniform2752InteriorBandSieve' + name + '.lean'
     source = tools['original'](name)
     header, rest = source.split('noncomputable def rows : Rows := ')
-    literal, checks = rest.split('theorem', 1)
-    data = tools['positions'](literal_eval(literal.strip()))
-    encoded = tools['codec']['encode'](data)
-    assert tools['codec']['decode'](encoded) == data
+    _, checks = rest.split('theorem', 1)
+    header = header[:header.index('/-!')] + header[header.index('namespace Uniform'):]
     output = header.replace('import Uniform2752InteriorBandSieveBinsTab', 'import BinDifferences2752')
     output += 'set_option maxHeartbeats 120000000\n'
-    output += f'noncomputable def rows : Rows := (eval% replayRows {i} {len(data)} "{encoded}")\n\n'
+    output += f'noncomputable def rows : Rows := (eval% sortedRows {i})\n\n'
     output += 'theorem' + checks
     names = re.findall(r'^theorem (\w+)', output, re.M)
     assert len(names) == 10

@@ -1,25 +1,8 @@
-import ImageStreamCodec2752
+import Mathlib.Tactic.Eval
 import Uniform2752InteriorBandSieveBinsTab
 
 namespace Uniform2752InteriorBandSieveBinsTab
 open Uniform2752InteriorBandSieveBinsPack Uniform2752InteriorBandSievePacked
-
-private abbrev Steps := List (Nat × List Nat)
-
-private def positions (bytes : List Nat) : List (Nat × Nat × Steps) := Id.run do
-  let mut cols : List Nat := []
-  let mut steps : Steps := []
-  let mut keys : List (Nat × Nat × Steps) := []
-  for t in bytes.reverse do
-    if t < 21 then
-      cols := t :: cols
-    else if t < 150 then
-      steps := (t - 20, cols) :: steps
-      cols := []
-    else
-      keys := ((t - 150) / 3, (t - 150) % 3, steps) :: keys
-      steps := []
-  return keys
 
 private def words (a w : Array Nat) (i m e : Nat) : Array Nat := Id.run do
   if m < i then return #[]
@@ -41,17 +24,33 @@ private def words (a w : Array Nat) (i m e : Nat) : Array Nat := Id.run do
     result := result.push (v % modulus)
   return result
 
-private def fill (packed : Array Nat) :
-    Nat → Steps → List (Nat × List (Nat × Nat))
-  | _, [] => []
-  | p, (d, cs) :: ds =>
-    let l := p - d
-    (l, cs.map fun c => (c, fieldAt 288 (packed[c]?.getD 0) l)) :: fill packed l ds
+private def levels (packed : Array Nat) : List (Nat × List (Nat × Nat)) := Id.run do
+  if packed.isEmpty then return []
+  let mut buckets : Array (List (Nat × Nat)) := Array.replicate 129 []
+  for j in [:packed.size] do
+    let c := packed.size - 1 - j
+    let mut q := packed[c]!
+    for l in [:129] do
+      if q == 0 then break
+      let v := q % (2^288)
+      if v != 0 then
+        let xs := buckets[l]!
+        buckets := buckets.set! l ((c,v) :: xs)
+      q := q >>> 288
+  let mut result := []
+  for l in [:129] do
+    let xs := buckets[l]!
+    if !xs.isEmpty then result := (l,xs) :: result
+  return result
 
-def replayRows (i n : Nat) (s : String) : Rows :=
-  let keys := positions (Alias29.Streams.decode s (List.replicate n 1))
+def sortedRows (i : Nat) : Rows := Id.run do
   let a := ((List.range 63).map fun j => aggN (j / 21) (j % 21)).toArray
   let w := ((List.range 129).map (wtN i)).toArray
-  keys.map fun (m, e, ds) => (m, e, fill (words a w i m e) 129 ds)
+  let mut rows : Rows := []
+  for m in [i:34] do
+    for e in [:3] do
+      let ls := levels (words a w i m e)
+      if !ls.isEmpty then rows := (m,e,ls) :: rows
+  return rows.reverse
 
 end Uniform2752InteriorBandSieveBinsTab

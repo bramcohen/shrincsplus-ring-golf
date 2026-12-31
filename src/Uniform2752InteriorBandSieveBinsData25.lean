@@ -1,8 +1,5 @@
 import BinDifferences2752
 
-/-! `bins(25)` as Python prints it, by `(M, eta)`, with the check that it
-holds the reference `bins 25`. -/
-
 namespace Uniform2752InteriorBandSieveBinsData25
 open Uniform2752InteriorBandSieveBinsTab
 
@@ -10,7 +7,7 @@ set_option Elab.async false
 set_option maxRecDepth 100000
 
 set_option maxHeartbeats 120000000
-noncomputable def rows : Rows := (eval% replayRows 25 714 "1LJuP7>WP_2jzPX6c!E>7J>i<01}G;2LKV000;>b6A}>z2>=1+eTo1}5C`Xd6c!T{78DZ}5)=~_6cUF32mld*01X2a5fc)P015*E1_=#;00{^M3<L`U3IgbVfB;>C0F8kFga8tX011Ksj{*`C5sm;0h5(WX4FL=b3h99k7LWh}1PAJY6cd90p8^sV5{m!`1rZhz6BH7N016NR3=IYa2@@0%5(@+h0|M)VfdH3;00aOMkN^b%5fX<0iU1LW01|}&kOAz4j{uAV?S&K*fdMFl0Cs@^FoXaIfB@8j07DP~4GRej5)%dm1QZbp0|M@cg8>-;6ommAhX9O)0UUw=3knAb5dZ-V3=0bHiHiVo0q}`}0RD;qZh`@U4h;$n2@4Su5(WhX0~GO#i~whb016EU6bTa%5&!`W3k(YKjfDYL0|yTCjf(+R2?-4W6ATm*3lR!|08s(-kBR_L4hIeZ4FL-Z3<(hu6BPB4g8)JS_K|}CLI?~23keYl5)BlA0QCX`_mhACI)VT(3JePY3JDPs6chQCg#ZkL03!")
+noncomputable def rows : Rows := (eval% sortedRows 25)
 
 theorem good00 : goodE 25 rows 0 0 = true := by decide +kernel
 
