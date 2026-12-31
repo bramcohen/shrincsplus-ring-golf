@@ -8681,6 +8681,8 @@ globs = [
   "Uniform2752QuietUpper",
   "Uniform2752QuietWitness",
   "Uniform2752R1Allowance",
+  "Uniform2752RadiusCounter",
+  "Uniform2752RadiusTickets",
   "Uniform2752RankCount",
   "Uniform2752RankList",
   "Uniform2752Raw",
