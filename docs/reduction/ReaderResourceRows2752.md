@@ -149,3 +149,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.123 | Interior menu_split drawSource and draw_length transcription 529f4ba74 | 2 | astra-w21 | medium | bb52c80ce ReaderDrawRate2752.md | 0 | 0 | 0 |
 | W21.124 | Interior frozen quote transport 15c95e212 with explicit case membership | 2 | astra-w21 | medium | 9301435cc ReaderFrozenQuote2752.md | 0 | 0 | 0 |
 | W21.125 | Interior exact source and rounded corollaries 101b15815 pending queue | 2 | astra-w21 | medium | 77224baa9 ReaderExactSource2752.md | 0 | 0 | 0 |
+| W21.126 | Interior suffix flag comparison 15485934d pending queue | 2 | astra-w21 | medium | f5ed3464a ReaderSuffixFlag2752.md | 0 | 0 | 0 |
