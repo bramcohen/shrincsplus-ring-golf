@@ -302,3 +302,73 @@ skipped, failed or cached work cannot certify the integrated release.
 Use one complete run from a clean starting point for wall time and
 a peak for every module on that run. Both final measurements remain
 outstanding.
+
+### Size of the signer contribution
+
+Run `python3 -I -B docs/reduction/scripts/SignerClosure2752.py`
+in a checkout containing the two source snapshots. The script uses
+the repository header parser, reads Git blobs, and changes import
+edges only in memory. The roots are SignLogOwnerComplete2752,
+SignCallFloor2752, SignLogBootComplete2752 and SignLogCapLocalWitness2752.
+The last root measures the local witness interface on the same snapshot.
+It does not include all reserve, owner walk or moment extensions.
+
+| Graph | Present files | Source bytes | Excluded tables | Historical table bytes | Other missing |
+|---|---:|---:|---:|---:|---:|
+| SecurityClose2752 alone | 8790 | 44870440 | 485 | 151473211 | 0 |
+| Four roots at 7861ba0a8 | 11545 | 59847921 | 485 | 151473211 | 4 |
+| Separate completeness | 8860 | 38531453 | 298 | 118203029 | 4 |
+| Also separate OwnerFacts | 4621 | 24260805 | 15 | 1193529 | 4 |
+| Include seven missing dependencies from df3dfa691 | 4628 | 24301774 | 15 | 1193529 | 0 |
+| Rejoin SecurityClose2752 | 11552 | 59888890 | 485 | 151473211 | 0 |
+
+The first proposed change moves images2752_complete into a module
+importing Assembly2752Limits and imports that module in SignLogComplete2752.
+The second moves just the OwnerFacts structure from Uniform2752MaskFirstFacts
+into a module importing Uniform2752MaskOwnerWitness, which already reaches
+Uniform2752MaskRows via Uniform2752MaskUpperWitness. ReaderOwnerIssue2752
+can then use the structure without importing the product-law application.
+Both original users would also import the new declarations. The projection
+omits the new wrapper bytes, assumes the narrower dependencies suffice
+and does not establish elaboration.
+
+The missing direct modules share the SignLogCap prefix and 2752 suffix.
+They are LowerSweep, MenuExit, MenuQuarter and PairPartner. Resolving
+them against the walk branch also requires MenuScan, WalkLeg and
+WalkWindow. The 15 excluded tables are a separate dependency class.
+Historical byte counts come from tables/EXCLUDED.csv. Regeneration or
+replacement may change those counts and expose further imports.
+
+At historical table sizes the isolated projection leaves 8059129 bytes
+before adding any wrappers or new proofs. Adding the security root back
+gives 211362101 bytes on the same convention. Thus an isolated split
+cannot establish the combined gate. In the combined graph the signer
+adds 15018450 present bytes beyond SecurityClose2752 and no further
+listed tables. Holding this increment fixed would leave strictly less
+than 18535982 bytes for security and everything else. This budget
+for the rest of the proof requires further compression.
+The file count also requires repackaging under the inventory limits in
+tools/build.py. No source dependency was actually removed.
+
+### Time and memory exposure
+
+For a historical sample, supply a directory of shared build logs as the
+script's optional argument. It uses capsplit2, capsplit3 and a5lower2.
+Match each module's source blob to the projected signer graph before
+using its measurements. Use the minimum recorded real time per module
+with an olean and no logged Lean error. For memory take the maximum RSS
+over matched logs, including failed attempts. Equal source blobs do not
+ensure equal compiler state, dependencies or machine load.
+
+Of 4628 present modules, 596 have such times totaling 24644.02 serial
+seconds. A single-worker projection at these times would leave 11355.98
+seconds for 4032 untimed modules, less than 2.817 seconds each. Under
+ideal two-way parallelism the corresponding allowance is less than
+11.746 seconds each. Neither figure includes new modules, tables,
+security-only work or the dependency critical path. The measured
+mean of 41.35 seconds for the timed subset should not be extrapolated
+to the rest. For RSS, 606 modules have observations, leaving 4022
+unmeasured. The maximum stays at 7747715072 bytes. The measurements
+supply planning estimates only. The final wall time and the full list
+of per-module peaks still require the integrated run in sections 11
+and 12 of the overall census.
