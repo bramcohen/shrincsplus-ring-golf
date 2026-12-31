@@ -107,3 +107,42 @@ for j in range(14, -1, -1):
 assert v <= Q(20323937922, 10**6) < 20324
 assert price(395261)*v <= Q(65517501596, 10**6) < 65536
 print('moment in upper millionths', int(ceiling(price(395261)*v, 10**6)*10**6))
+
+
+# Match the screened offer rates to the three actual child/root certificates.
+# These checks read the Lean declarations. They do not validate Lean proofs.
+def check_lower(i, part, siblings, setup):
+    cert = (SRC / f'Uniform2752LowTables{i}Root.lean').read_text()
+    children = (SRC / f'Uniform2752LowTables{i}P{part}.lean').read_text()
+    bill = list(map(int, re.search(r'def J : .*?⟨([0-9, ]+)⟩', cert)[1].split(',')))
+    modulus, cap, hits = bill[:3]
+    modulus += 1
+    _, count, _, _, screened, _, mult, _ = DATA[i+1]
+    assert hits == (2**24//131)*screened
+    assert modulus == MOD[i+1] and cap == [10611, 9270, 10988][i]
+    left, right = siblings
+    assert f'Trees.ht{i} = .join {modulus} {cap} {count} {left}.shape {right}.shape' in children
+    assert f'checkBill za zn J {left}.table {right}.table = true' in cert
+    for side, name in zip('LR', siblings):
+        declaration = children.split(f'theorem child{side} ')[1].split(':=')[0]
+        assert f'Table z {1 if i == 0 else 2} {name}.shape {name}.table' in declaration
+    fee = PRICES[i+4] - setup
+    assert f'({bill[-1]} + 1099511627777) * 10^10 ≤ Alias29.SearchCost.pwL za 16 {fee} * {mult}' in cert
+    # Use a direct lower power, rounding down at each multiplication.
+    s = 2**64
+    za = Q(18446798701602677371, s)
+    assert power(za, 3744996) < 65536
+    scale = 2**192
+    lower = scale
+    for _ in range(fee):
+        lower = lower*za.numerator//za.denominator
+    inflated = power(1 + Q(1, 2**110), 21976*1023)
+    assert inflated < 1 + Q(1, 2**80)
+    assert inflated * Q(bill[-1], s) <= Q(bill[-1] + 2**40 + 1, s)
+    assert Q(bill[-1]+2**40+1, s) <= Q(lower*mult, scale*10**10)
+    print('HT', i, 'modulus', modulus, 'root width', cap, 'fixed', setup, 'fee', fee)
+
+
+check_lower(0, 3, ('c8', 'c8'), 570411)
+check_lower(1, 6, ('c9', 'c16'), 917683)
+check_lower(2, 3, ('c8', 'c8'), 570411)
