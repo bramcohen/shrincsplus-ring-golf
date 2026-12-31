@@ -133,7 +133,20 @@ actual stored data still needs the indicated link to the machine.
   The machine comparison must use siblingAt at x.rowIndex and the
   actual observed profile. Comparing only unordered sets or using
   the forward traversal index would fail already on two unequal
-  siblings.
+  siblings. In SignPathModuli.lean, dst_eq and slot_inverse put
+  traversal step 35−i.val at address 0x70000 + 24·(144+i.val)
+  for each i : Fin 36. This agrees with path_position in
+  SignLogReaderFields2752.lean. The layout theorem in
+  SignPathModuli.lean fixes entry 144+i.val of Wire.layout k to
+  (104, Verifier.pathRadix (Wire.pathMod k i)) for every k : Fin 4.
+  For this profile and output slot set m = Wire.pathMod k i.
+  First identify the raw opposite sibling as HT3.value x y.
+  Under 0 < m ≤ 512 and HT3.value x y < 131·2^120, encoded_eq
+  in SignPathEncoding.lean then identifies the stored words as
+  low and high of Verifier.pathQuotient m (HT3.value x y).
+  This comparison still requires the value bounds and padding
+  conditions. It covers slots 144 through 179 separately from
+  the four special quotients.
 * The upper records give the screened answers for the three
   returned callbacks. At layer l compare to the first state of
   r.pr at Attached.lower l. The sufficient witness is Completed
