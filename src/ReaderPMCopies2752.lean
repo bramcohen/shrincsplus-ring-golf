@@ -52,3 +52,4 @@ theorem completed_equal [Nonempty C] (G H : X → ℚ) (same : (∑ x, G x) = �
 #print axioms completed_equal
 end
 end Uniform2752.Reader.PM
+-- probe 1231b

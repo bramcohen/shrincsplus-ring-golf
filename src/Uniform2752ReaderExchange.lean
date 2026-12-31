@@ -51,3 +51,4 @@ theorem exchange_mixture [Fintype A] {I : Type} [Fintype I] {M : Type} [Semiring
 
 end
 end Alias29.U2752.Coupled
+-- probe 1231b

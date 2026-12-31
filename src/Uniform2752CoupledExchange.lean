@@ -135,3 +135,4 @@ theorem destFull_restrict (T : Q → A) (d : Fin n → A) (c : Cells N) :
 #print axioms dest_fresh
 end
 end Alias29.U2752.Coupled
+-- probe 1231b
