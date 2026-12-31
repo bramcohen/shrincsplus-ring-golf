@@ -113,3 +113,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.87 | Audit eight surviving theorem modules beyond seven WholePrune rewire names | 3 | astra-w21 | high | 408907efb ReaderTrimUses2752.md | 0 | 0 | 0 |
 | W21.88 | Specialize the S11 narrow dispatcher through columnsD and existing scalar fallback | 3 | astra-w21 | high | a74d7f0a9 ReaderChosen2752.md | 0 | 0 | 0 |
 | W21.89 | Omit six GBankQ7 and Q8 modules after chosen-only specialization W21.88 | 3 | astra-w21 | high | e24eddc3f ReaderSmallBank2752.md | 0 | −10000 | −10 |
+| W21.90 | Materialize guard banks in two halves and keep 32 decisions per load after W21.89 | 3 | astra-w21 | high | cf14c782f ReaderBankHalves2752.md | 0 | −110000 | +35 |
