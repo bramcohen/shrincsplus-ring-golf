@@ -117,3 +117,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.91 | Use histogram moments for the two uniform guard branches after W21.89 | 3 | astra-w21 | high | ae4c35939 ReaderMoments2752.md | 0 | +12000 | −20 |
 | W21.92 | Calibrate unwritten reader proofs in sections 1 2 4 5 8 and 9 with 24 timed modules | 2 | astra-w21 | medium | 391c57822 ReaderCalibration2752.md | 0 | 0 | 0 |
 | W21.93 | Check reader census row to theorem ratios in the transcribed section 4 sample | 2 | astra-w21 | medium | ae5e3cddd ReaderStepUnits2752.md | 0 | 0 | 0 |
+| W21.94 | Replay FullScope half unit pricing on written section 4 rows and bound support under equal mean costs | 2 | astra-w21 | high | 6c2047280 ReaderJoinRate2752.md | 0 | 0 | 0 |
