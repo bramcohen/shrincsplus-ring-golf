@@ -105,3 +105,14 @@ The following work was assigned after the first handoff. Continue to use primary
 * W22.I23. astra-w22-port-alias e5218de4e6e82e71d16cc62501eff15100042dc3 applies all 131 rows from alias.tsv SHA256 602252f8742fcb70d8eb7c0f9b2d059da57e3d07c17646b9527e45aae8e07091. Primary queued portalias1. All 75 files passed the static scan. Do not add the same branch a second time to int1.
 * W22.I24. astra-w22-port-int1 bfbbe5383907729d046516b0179ff304c574e4c8 combines profile 2af9b43d8, width e6368586a and q6 a5e60680a with the DigitCore mask import, alias at f5e56f729 and all six review RECOVER blobs at the tip. Primary queued portint1 on 12 probes, omitting Uniform2754RetainedLedger until the high port arrives. Use Uniform2754PairedLowWidthRun7DoneClosed2752 for the run probe. All 337 Lean files passed the static scan. Integrate opus-h1's high port as a separate commit on this branch when available. Recheck RetainedLedger. The extra recovered chain roots have further HighSource and Outside dependencies.
 * W22.I25. Use astra-w22-norvtactic-w17 c9a4bd4c9f04c34d41069d42cc54dbc0d9218b7b, based on W17 6a69d62ea. Its tree matches a clean merge of the earlier 17a7637b3 with W17. Argument note NoRvTactic2752.md precedes the change. Static scan clean on 238 clients. Primary has the probe list. Check for heartbeat or memory failures from literal expansion and verify all axiom reports. The independent S scope audit stays on astra-w22-norvtactic 8f47ebac2. It confirms all 540 selected S goals. Use the +152176 raw byte estimate including axiom queries for the selected cross-cohort inventory. Apply NoRvTactic2752.py to SignLogSeekRootRows2752 and SignLogStoreSite2752 when they enter the assembly. Both were absent on main. W20 has the signer scope.
+
+## Superseding assignments at 07:27 UTC
+
+* Primary selected the exact W17 056a1d28a7 base. Queue **astra-w22-norvtactic-056 b590551dbc6342325983c18a906742f54fb5e09e** with argument 6f9f691b4. This supersedes c9a4bd4c9 for queue purposes. Do not stack the two versions. The tree matches the clean merge of 17a7637b3 and 056a1d28a7. The 238 remaining clients scan clean. Probe list sent to primary at 07:17 and 07:27 UTC.
+
+```
+Alias29Blocks VerifierPositionCode Alias29ColumnKG Alias29PreBlocks Alias29PreTools Alias29SrBatch Alias29SrBatchUBlk Alias29SrSort Alias29TreePoly SignPackSplit
+```
+
+* W19 owns high and small integration into int3. W19 int2 f480d41e2 already descends from W22 int1 bfbbe5383 and adds Outside. No further high merge on int1.
+* NonceFreshTiming2752.md at 5b849dbc4 records both import pairs. I14 and I15 passed in all four jobs and matched 12 and 21 axiom lines respectively. I14 saved 25.61 CPU s for +195 B. I15 saved 34.14 CPU s for +273 B. They overlap on seven modules. The two additional modules account for 6.83 s in I15. Compare only at this granularity. The isolated KTC measurements and orig003 still require the paired analyses.
