@@ -92,9 +92,4 @@ def forecast (m : Nat) (big : Bool) : Array Nat := Id.run do
     if m.testBit (3-i) then x := layer (3-i) big x
   return x
 
-elab "terminalWords " m:num : term => do
-  let lo := forecast m.getNat false
-  let hi := forecast m.getNat true
-  let xs := (List.range 15).map fun i => Lean.mkNatLit (if i≤12 then lo[i]! else hi[i]!)
-  return ← Lean.Meta.mkListLit (Lean.mkConst `Nat) xs
 end RadiusMini.Propose
