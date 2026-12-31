@@ -65,3 +65,33 @@ TreeExit. Apply at_return on the composed prefix starting at b.
 This establishes the desired winning first exit without using
 Ordered.loss or requiring ownerStart as the origin. Keep this
 same strengthened reset in the comparison to the real invocation.
+
+## Projecting the same choice to the physical comparison
+
+For each p and word-sized y fix the pair (S,b) from the
+strengthened existence proof, with the same fixed input used
+for High. Select the pair before quantifying over the block,
+its replacements or the actual invocation. Project this pair
+to LocalSeek of ReaderPhysicalSynthetic2752. The first six
+fields are the original SearchStart witness with S, OfferAt,
+target, FreshCounters, HasCounts and installed headers. For the
+seventh write i < 8*(height p).count ≤ 512. The label addresses
+are 0x44000 + 32*i + d for d in {0,8,16}. The maximum is
+0x47ff0. The interval-zero projection thus gives all three
+limbs. For the other premise compose High from the same initial
+data to b with the reverse high memory equality on the physical
+side. If its input differs, use the high-data argument of
+ReaderNormalizedStart2752 §1. The two real-to-synthetic
+OfferAt comparisons still use only 4320 and 4328.
+
+On this b keep two distinct assertions. At the focused hash the
+prepared proof implies success on a winning order. At the
+comparison override the paired computation gives the same
+status as the real invocation. To identify their statuses for
+a completed recorded trace one still needs agreement on its
+reads. Replay that finite trace on the second hash and apply
+exitUnique there to the replay and the paired right prefix.
+This requires neither equality of the two full hashes nor
+equality of their typed writer data. In particular choosing
+a strengthened reset does not replace the recorded-read or
+incoming carry hypotheses of the comparison.
