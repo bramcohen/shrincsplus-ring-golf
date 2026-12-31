@@ -9945,6 +9945,7 @@ globs = [
   "Uniform2752NonceOrdered",
   "Uniform2752NonceOrdinal",
   "Uniform2752NonceOverwrite",
+  "Uniform2752NonceOwnerCache",
   "Uniform2752NonceOwnerObserved",
   "Uniform2752NonceOwnerOffer",
   "Uniform2752NonceOwnerPeer",
