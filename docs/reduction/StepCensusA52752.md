@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 613. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (448), 6 (7). Risk low (214), med (323), high (76).
+Total 618. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (453), 6 (7). Risk low (214), med (328), high (76).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -247,6 +247,10 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.5.9.31 | Use the saved scan pointer for the bucket read as in 72aec698c | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 1e9519240 SignLogOwnerBucketRead2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +28 B · saved pointer vs follow13 1e9519240 |
 | 7.5.9.32 | Bind the zero continuation in the extended clear dispatch proof | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 1e9519240 SignLogCapIssueExtra2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +9 B · extra dispatch vs follow13 1e9519240 |
 | 7.5.9.33 | Use the HT3 frame and normalize the forty-eight byte offset for the used pointer | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 1e9519240 SignLogWalkWrites2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +81 B · walk frame vs follow13 1e9519240 |
+| 7.5.9.34 | Evaluate the three literal word offsets before comparing addresses of distinct cells | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 234c1c7cd SignLogA5RingWrites2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +283 B · write offsets vs follow14 234c1c7cd |
+| 7.5.9.35 | Qualify both attached route row references in sourceBounds as in 48e923795 | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 234c1c7cd SignLogA5History2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +30 B · history row vs follow14 234c1c7cd |
+| 7.5.9.36 | Qualify the append and scan projections and check scan exits over a fresh height | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 234c1c7cd SignLogOwnerCallCharge2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +340 B · owner exits vs follow14 234c1c7cd |
+| 7.5.9.37 | Bind the explicit terminal state before applying terminalLive | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 234c1c7cd SignLogBootWalk2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +17 B · walk return vs follow14 234c1c7cd |
 | 7.5.10 | Carry owner menu parameters across installation before specializing to the decoded state | 7.5 | 5 | w2 | high | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +758 B · proposed owner installation memory repair 66c62ad3f |
 | 7.5.10.1 | Identify the owner profile word with the height selected for the route | 7.5.10 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.10.2 | Check salt words before installing the cursor in the owner state | 7.5.10 | 5 | w2 | high | S | bramcohen/w2-a5-integrate 43f32c7bb SignLogOwnerSalt2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +272 B · salt installation repair vs follow4 43f32c7bb |
@@ -304,6 +308,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.7.3.2.5.1.14 | Bind the phase configuration and expose its heap index in the tip trace bound | 7.7.3.2.5.1 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 2cde5f1d0 SignLogHeapTraceBound2752.lean | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +92 B · trail length vs follow12 2cde5f1d0 |
 | 7.7.3.2.5.1.15 | Close the normalized matched record equality directly without generalizing the flag | 7.7.3.2.5.1 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 1e9519240 SignLogHeapLinksStep2752.lean | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / −143 B · matched frame vs follow13 1e9519240 |
 | 7.7.3.2.5.1.16 | Select the concrete successor iterate when applying trace_step | 7.7.3.2.5.1 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 1e9519240 SignLogHeapTraceBound2752.lean | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +26 B · trace iteration vs follow13 1e9519240 |
+| 7.7.3.2.5.1.17 | Import the schedule lemma and make the configuration, phase tests and row rewrites explicit | 7.7.3.2.5.1 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 234c1c7cd SignLogHeapCostBound2752.lean | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +524 B · ledger potential vs follow14 234c1c7cd |
 | 7.7.3.2.5.2 | Transfer the frame, padding, stop and Again invariant through lower_search | 7.7.3.2.5 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerSupply2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.2.5.3 | Compute 40 + setupCost l ≤ 200000 and identify the two work prices by cases | 7.7.3.2.5 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerSupply2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.2.5.4 | Supply the initial meter with b ≤ twice totalRecords and the ordinary price bound | 7.7.3.2.5 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerSupply2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
