@@ -263,3 +263,69 @@ checks are the actual marked-cylinder partition, all enlarged
 prescriptions and the dependence of the fixed catalog on exposed
 data only. A schedule or a catalog inspecting the discarded free
 fill would defeat the reduced-record argument in §4.
+
+## 6. A joint lift for the middle probe
+
+Row 4.4.4.5.3.1 concerns the law premise of request_eM at
+fea73fa26. Fix one step, so M and Z there are **one-step**
+values. The law quantifies over every function of the destination
+grid point. A projected hit probability alone would be inadequate.
+
+For each projected class c let X be the subtype of its allowed
+label box and w(x) the box weight used by request_eM. Put Y equal
+to the full grid of row and two key coordinates. Suppose the
+contribution to the counting measure on Y from c and x is
+
+    a(c) w(x) K(x,y),
+
+where K(x,·) is a probability on Y supported on compatible lifts.
+This factorization follows by dividing the mass of each lift
+by its own box sum, provided the projected total is a(c) w(x).
+Drop zero-scale classes. If a zero-weight label has no lift, this
+procedure cannot supply the val and event hypotheses at that
+label. In the intended box every allowed label has positive mass
+by the nonempty projection fibres. For an inactive point with
+no middle observer use a singleton class with empty variable
+type, an inactive request and unit weight.
+
+Refine c by a function g choosing one supported lift **for every**
+x. Its scale is a(c) times the product over x of K(x,g(x)).
+Keep E, w and the projected probe unchanged. Use g(x) as dst on
+the box and any fixed grid point elsewhere. The grid is nonempty.
+For each fixed x the following identity proves the required sum.
+
+~~~lean
+theorem lift_coordinate {X Y : Type} [Fintype X] [Fintype Y]
+    (K : X → Y → ℚ) (one : ∀ j, ∑ y, K j y = 1)
+    (x : X) (f : Y → ℚ) :
+    (∑ g : X → Y, (∏ j, K j (g j)) * f (g x)) =
+      ∑ y, K x y * f y
+~~~
+
+Use classical decidable equality. In the product replace the factor
+at j = x by K j y times f y. Each product acquires exactly the
+factor f (g x), by splitting off x. Distribute the finite product
+of sums over the function space. Every coordinate except x sums
+to one. The remaining coordinate is the claimed right side.
+Discard functions containing a zero factor before applying the
+pointwise premises. Multiply by a(c) w(x), interchange the two
+finite sums, then sum over c. This gives law even for an indicator
+of a single grid point. Unequal sizes of lift fibres are harmless.
+
+A necessary check on this refinement is the prefix comparison.
+The projected request must either work for every supported lift
+or comparison must hold for all pairs of independently chosen
+lifts at adjacent x. For example two fair label values and two
+fair lifts can have a probe equal to the lift bit. Holding that
+bit fixed works, whereas the choice g(0)=0, g(1)=1 changes the
+probe. To handle a visible nuisance variable, include it in c
+and prove the same box total conditional on that variable.
+For unequal finite conditional kernels one can also share a
+uniform interval index from §3 across x, using the same s to
+select each lift. This last refinement requires comparison only
+for the chosen pairs. In either case first project away the
+discarded copies of free words. Keep every already visible reply
+in the common record. The obligation for this reader is the
+marked-cylinder total with the projected local laws, including
+grants and saved fields. The calculation here supplies no
+independence of a public payload from an examined label.
