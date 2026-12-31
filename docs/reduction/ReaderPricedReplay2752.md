@@ -142,3 +142,62 @@ or keep premise. Together with ReaderSourceRows2752 §3 this
 proves source_counts for these slots and charges. The reached
 comparison is used only to compare the separately estimated
 physical path with these ticks.
+
+## 5. Decoder identification at both failure thresholds
+
+Use the namespace and opens of Uniform2752FinalPOuterDecoderP,
+and open Uniform2752.Digest.Payment for installed. A convenient
+exact form allows any carry factoring through place.
+
+```lean
+theorem decode_place (v : Wide.Scan2754P.Input installed)
+    (f : Failures) (live : usable f)
+    (token : Uniform2752.Digest.Place → Uniform2752.Digest.Token)
+    (ct : ∀ p i r d j, v.t p i r d j = token p)
+    (a : BitVec 256) :
+    decoderP installed v f a =
+      (Uniform2752.Digest.pick (fun x => token x.1) a).bind
+        (fun p => if p ∈ Census.keep f.leaf f.branch f.suffix f.top
+          then some a.toFin else none)
+```
+
+Use the same installed point in both types, or substitute the
+point by extensionality as in read_pick. Split strong f.
+In the positive branch reduce postedMasked.m.allowed to
+Census.keep of the four fields. In the negative branch use
+live in the second test and expand Wide.Scan2754P.good.
+Wide.data live is ofFailures with s definitionally this same
+keep. Search.bare.allowed is univ by extensionality and
+simplification of the four empty sets. In the latter branch
+retain the external test of membership in s. Now unfold
+screened and numberOf. Split good a. On failure both
+Draw2754P.check tests are false, so the default read in the
+wide case is irrelevant and both results are none.
+
+On acceptance write A = ⟨a,ha⟩ and
+z = DigestP.layout installed ⟨a.toFin,ha⟩. Rewrite check
+and read using dif_pos ha. The equality tested by check is
+
+    z.2.2.2.2.1 = v.t z.1 z.2.1 z.2.2.1 z.2.2.2.1 z.2.2.2.2.2.
+
+By ct the right side is token z.1. The left side is
+(Uniform2752.Digest.layout A).2 by reduction. In the notation
+of ReaderVisibleGrants2752 §6 this is h, the low remainder
+modulo 75723 of the split field. The order permutation keeps
+it as the third Aux coordinate. Apply layout_eq to z.1.
+Both cases now test the same token equality and keep membership
+as pick followed by the displayed bind. Split these two tests
+and simplify decide, conjunction and Option.bind. This proves
+the pointwise equality, including the wide case with top
+failures.
+
+For the exposed node pair use token p equal to the bounded
+Top.markFor pair p.2.2.2.val of SignTopTokens. Set v.t to the
+displayed constant-in-auxiliary-arguments carry and v.oth
+to pure false. This gives ct and quiet by reflexivity. Use
+keep membership for menu.active, so held is its decision.
+At each l substitute a = selector (l,H l). The support of
+the fibre gives decoderP installed v f a = H l. Applying
+decode_place in reverse after the message placement proves
+the digest equation in §2 by funext. There is no appeal to
+equality merely in distribution.
