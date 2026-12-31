@@ -93,7 +93,7 @@ theorem paid_eval (sk : SecretKey) (m : Message) (s : MachineState) (h : Hash)
   change fromResult st.1 w p ((S sk m (nonce (baseOf s g) (2^25) n) a).outcome g p) = _
   rw [base, ← Stages.compose_eval, ← compose, (overlay_visit sk m _ a p s h n w).1]
 
-theorem Started.decision (start : Started sk m h v) (load : Loaded z m) (T : Tariff)
+theorem Started.decision (start : Started sk m h v) (load : Uniform2752.Loop.Loaded z m) (T : Tariff)
     (hn : n < 2^25) (k : ℕ) (sel : selectPhys mark st.1 a = some p)
     (ok : Reached h ((program v).S (nonce (baseOf z h) (2^25) n) a) p) :
     (bridgePhys T mark (visit sk m) m z (SaltWire.hide z h)).visit n k st a =
