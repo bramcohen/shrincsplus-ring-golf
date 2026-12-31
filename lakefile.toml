@@ -60,6 +60,9 @@ name = "Uniform2754"
 srcDir = "src"
 roots = ["Uniform2754Roots"]
 globs = [
+  "ImageStreamChunks2752",
+  "ImageStreamCodec2752",
+  "SignerPayloadBlocks2752",
   "Active",
   "ActiveCells",
   "Actual",
