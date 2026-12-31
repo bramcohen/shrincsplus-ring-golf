@@ -60,6 +60,7 @@ name = "Uniform2754"
 srcDir = "src"
 roots = ["Uniform2754Roots"]
 globs = [
+  "Uniform2754LoadPrefix",
   "TrioOptionalWide",
   "MorePairsAudit",
   "ImageStreamFields2752",

@@ -14,15 +14,6 @@ set_option maxRecDepth 75000
 set_option maxHeartbeats 150000000
 set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
-theorem w1 : Tree.test b1 z1 = true := by decide +kernel
-theorem V1 : v1 = uniform 16 15 1 := cached _ _ _ w1 B1
-theorem C1 : c1 = phase 16 15 1 := cached _ _ _ q1 A1
-theorem A2 : a2 = phase 16 15 2 := phaseNext 16 15 1 _ _ V1 C1
-theorem B2 : b2 = uniform 16 15 2 := by unfold b2; rw [V1];rfl
-theorem w2 : Tree.test b2 z2 = true := by decide +kernel
-theorem V2 : v2 = uniform 16 15 2 := cached _ _ _ w2 B2
-theorem C2 : c2 = phase 16 15 2 := cached _ _ _ q2 A2
-theorem A3 : a3 = phase 16 15 3 := phaseNext 16 15 2 _ _ V2 C2
 theorem B3 : b3 = uniform 16 15 3 := by unfold b3; rw [V2];rfl
 theorem w3 : Tree.test b3 z3 = true := by decide +kernel
 theorem V3 : v3 = uniform 16 15 3 := cached _ _ _ w3 B3
