@@ -1,12 +1,12 @@
 # Proof steps for security at 2,752 bytes
 
-**5335 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5341 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
 **Milestone C reached. Working toward milestone D.** 565 steps at stages 0–3 still block it.
 
 **Measurements pending** 182 of 182. Only stage 6 records a completed real-run measurement.
 
-The 5,153 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
+The 5,159 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
@@ -49,15 +49,15 @@ only. Stage 4 on an allocation or argument does not validate a run.
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 182 | 182 |
 | 3 | Paper written | 565 | 0 | 565 |
-| 4 | Paper audited | 2378 | 0 | 2378 |
+| 4 | Paper audited | 2384 | 0 | 2384 |
 | 5 | Lean written | 1450 | 0 | 1450 |
 | 6 | Lean validated on main or real run measured | 760 | 0 | 760 |
 
 | Risk of restatement | Steps |
 |---|---:|
 | low | 2844 |
-| med | 1818 |
-| high | 673 |
+| med | 1820 |
+| high | 677 |
 
 ## Coverage by section
 
@@ -72,11 +72,11 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 4. Measure and lookup | 587 | 0 | 129 | 0 | 189 | 343 |
 | 5. Nonce, injection and verifier release | 672 | 0 | 218 | 4 | 2 | 500 |
 | 6. Retained, interior and late bills | 719 | 0 | 73 | 272 | 43 | 350 |
-| 7. Image and signer | 522 | 0 | 372 | 7 | 56 | 399 |
+| 7. Image and signer | 525 | 0 | 372 | 7 | 58 | 402 |
 | 8. Payment and ring read | 154 | 0 | 83 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
-| 10. Source size | 384 | 0 | 7 | 0 | 94 | 355 |
-| 11. Checking time | 305 | 0 | 3 | 0 | 75 | 279 |
+| 10. Source size | 386 | 0 | 7 | 0 | 95 | 357 |
+| 11. Checking time | 306 | 0 | 3 | 0 | 76 | 280 |
 | 12. Peak memory | 220 | 0 | 3 | 0 | 6 | 198 |
 
 
@@ -4375,10 +4375,13 @@ for review and does not authorize spending margin.
 | 7.10.1.15 | Reprice local opens in the 117 surviving groups after terminal pruning | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 4ae463cd3 SignerBypass2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −39734 B · replaces 6888 B on 7.10.1.3 4ae463cd3 |
 | 7.10.1.16 | Screen 4500 internal signer names after terminal pruning and cap credit per name | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 4ae463cd3 SignerBypass2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −39163 B · internal names only 4ae463cd3 |
 | 7.10.1.17 | Evaluate a common bounded carry at fromLeaf against installed word equality and rebuild scope | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 3cf2c5338 SignerBypass2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / 0 B · decline model change for 9296 B gross 3cf2c5338 |
+| 7.10.1.18 | Specialize tip_any and pair_idx to three existing scan interfaces | 7.10.1 | 4 | w2 | med | S | bramcohen/w2-a5-census 4592acc71 SignerSpecialize2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −17873 B · mode and capacity specialization 4592acc71 |
+| 7.10.1.19 | Project descendLogged to descendStamped and reorder its eight later dependencies | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 4592acc71 SignerSpecialize2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −14018 B · remove private stamped induction 4592acc71 |
 | 7.10.2 | Check the complete build within 10 hours | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · [MeasurementProtocol](MeasurementProtocol2752.md) G7 | measurement | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.1 | Check elapsed time through successful completion on the integrated commit using the signer time estimate | 7.10.2 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final run searched, none) · [MeasurementProtocol](MeasurementProtocol2752.md) G7 | measurement | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.2 | Compare observed incomplete run duration with 36000 seconds | 7.10.2 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | proof | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.3 | Sum 607 matching durations in the projected increment and count missing observations | 7.10.2 | 4 | w2 | low | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −4.45 s / +6144 B · skip packed blocks before decoding signer windows, high timing risk 4ceeb2c18 |
+| 7.10.2.4 | Price a common pointer induction over distinct lower and heap capacity schedules | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census 4592acc71 SignerSpecialize2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −15.21 s / +2048 B · range induction pilot target only 4592acc71 |
 | 7.10.3 | Check every module within 24 GiB | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · [MeasurementProtocol](MeasurementProtocol2752.md) G7 | measurement | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.1 | Check per-module peaks on the integrated run using the available signer RSS estimates | 7.10.3 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final peaks searched, none) · [MeasurementProtocol](MeasurementProtocol2752.md) G7 | measurement | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.2 | Compare the available maximum resident set measurements with 25769803776 bytes | 7.10.3 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | proof | — | @G7 | @G7 | @G7 | — |
@@ -5046,6 +5049,8 @@ for review and does not authorize spending margin.
 | 10.10.87 | W19.17 · fold repeated PairBatch triples · timing unpriced | 10.10 | 2 | astra-w19 | high | M | ReaderPairFold2752 · ReaderTradeCensus2752 b34d1ad8e · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10 | pending | measurement pending | measurement | 0 | 6000 | 0 | — | — |
 | 10.10.88 | W21.47 · exclude aggregate wrappers from block route · 22984 B gross outside S | 10.10 | 3 | astra-w21 | med | M | ReaderGateSuppliers2752 dd42e9cdd · 4.7.5.4 | included in 10 | estimate | outside S | proof | 0 | 0 | 0 | — | — |
 | 10.10.89 | S11 after bypass · only 1295301 B exclusive of 3073659, remaining 1778358 B shared | 10.10 | 3 | astra-w17 | med | M | S11SupplierShare2752 a18654c92 · 10.9.1 | included in 10 | estimate | reach only · no credit | proof | 0 | 0 | 0 | — | — |
+| 10.10.90 | Specialize tip_any and pair_idx to three existing scan interfaces | 10.10 | 4 | bramcohen-w2 | med | M | bramcohen/w2-a5-census 4592acc71 SignerSpecialize2752.md · 7.10.1.18 | included in 10 | estimate | alternative · reprice overlaps | proof | 0 | -17873 | 0 | — | — |
+| 10.10.91 | Project descendLogged to descendStamped and reorder its eight later dependencies | 10.10 | 4 | bramcohen-w2 | high | M | bramcohen/w2-a5-census 4592acc71 SignerSpecialize2752.md · 7.10.1.19 | included in 10 | estimate | alternative · reprice overlaps | proof | 0 | -14018 | 0 | — | — |
 
 ## 11. Checking time
 
@@ -5356,6 +5361,7 @@ for review and does not authorize spending margin.
 | 11.7.70 | W21.42 · New grid 216 | 11.7 | 3 | astra-w21 | high | M | 271b49ae3 ReaderSweep2752.md | included in 11 | estimate | sensitivity · excluded | proof | +446733/1048576 | 0 | −148 | — | — |
 | 11.7.71 | W21.43 · New grid 244 vs old 624 | 11.7 | 3 | astra-w21 | high | M | 271b49ae3 ReaderSweep2752.md | included in 11 | estimate | sensitivity · excluded | proof | −7482/1048576 | +4096 | −792 | — | — |
 | 11.7.72 | W22.PS · Product stride alternative to RS | 11.7 | 2 | astra-w22 | high | M | NonceProductStride2752 657f0d44e · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 11 | pending | alternative | measurement | 0 | +12000 | 0 | — | — |
+| 11.7.73 | Price a common pointer induction over distinct lower and heap capacity schedules | 11.7 | 4 | bramcohen-w2 | high | M | bramcohen/w2-a5-census 4592acc71 SignerSpecialize2752.md · 7.10.2.4 | included in 11 | estimate | pilot only | proof | 0 | 2048 | -15.21 | — | — |
 
 ## 12. Peak memory
 

@@ -667,7 +667,10 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 7.10.1.15 | Reprice local opens in the 117 surviving groups after terminal pruning | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −39734 B · replaces 6888 B on 7.10.1.3 4ae463cd3 |
 | 7.10.1.16 | Screen 4500 internal signer names after terminal pruning and cap credit per name | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −39163 B · internal names only 4ae463cd3 |
 | 7.10.1.17 | Evaluate a common bounded carry at fromLeaf against installed word equality and rebuild scope | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / 0 B · decline model change for 9296 B gross 3cf2c5338 |
+| 7.10.1.18 | Specialize tip_any and pair_idx to three existing scan interfaces | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −17873 B · mode and capacity specialization 4592acc71 |
+| 7.10.1.19 | Project descendLogged to descendStamped and reorder its eight later dependencies | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −14018 B · remove private stamped induction 4592acc71 |
 | 7.10.2.3 | Sum 607 matching durations in the projected increment and count missing observations | — | @G7 | @G7 | @G7 | spend · 0 μG / −4.45 s / +6144 B · skip packed blocks before decoding signer windows, high timing risk 4ceeb2c18 |
+| 7.10.2.4 | Price a common pointer induction over distinct lower and heap capacity schedules | — | @G7 | @G7 | @G7 | spend · 0 μG / −15.21 s / +2048 B · range induction pilot target only 4592acc71 |
 
 Section 2 at `b338fc2e1` on `bramcohen/astra-w19-supplier` uses
 ReaderPhysicalBudget2752. The 2,975.53 s figure is a sensitivity

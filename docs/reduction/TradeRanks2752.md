@@ -225,6 +225,8 @@ cannot be claimed from a design that already uses those tightenings.
 | 7.6.1 | project weaker HT3 walk proofs from event witnesses, high risk 27433c21f | 27,879 | 0 |
 | 2.4.3 | reuse traversal with two tip rules | 24,000 | 66 |
 | 7.6.4 | extract CallTrace.of_run once with 1.4, medium risk f0f84c77e | 20,414 | 0 |
+| 7.10.1.18 | mode and capacity specialization 4592acc71 | 17,873 | 0 |
+| 7.10.1.19 | remove private stamped induction 4592acc71 | 14,018 | 0 |
 | 3.4 | 2 GiB fallback vs aligned fours | 1,024 | 62 |
 | 6.2.3.2 | drop splits instead of binary profile | 0 | 13.65260 |
 | 7.10.1.10 | retain completeness for reader and certificate 090ff7f46 | 0 | 0 |
@@ -237,10 +239,11 @@ cannot be claimed from a design that already uses those tightenings.
 | Vcopy | Narrow CopyHigh | 0 | 120.11 |
 | Vwide | Wider CopyHigh cut | 0 | 258.01 |
 | Vrow | Closed form for Forward.unpack_row | 0 | 3.61 |
+| 7.10.2.4 | range induction pilot target only 4592acc71 | -2,048 | 15.21 |
 | H565 | 565 sweep brackets | -4,096 | 123 |
 | 7.10.2.3 | skip packed blocks before decoding signer windows, high timing risk 4ceeb2c18 | -6,144 | 4.45 |
 
-By positive time estimate, the zero-cost order is V1 (460.8 s), V3 (449.28 s), 4 (429.80 s), V9 (414.72 s), 5.10.2.3 (319.49 s), V27 (311.04 s), Vwide (258.01 s), H565 (123 s), Vcopy (120.11 s), 2.4.3 (66 s), 3.4 (62 s), 7.8.5.5 (39 s), 6.2.3.2 (13.65260 s), 7.10.2.3 (4.45 s), Vrow (3.61 s).
+By positive time estimate, the zero-cost order is V1 (460.8 s), V3 (449.28 s), 4 (429.80 s), V9 (414.72 s), 5.10.2.3 (319.49 s), V27 (311.04 s), Vwide (258.01 s), H565 (123 s), Vcopy (120.11 s), 2.4.3 (66 s), 3.4 (62 s), 7.8.5.5 (39 s), 7.10.2.4 (15.21 s), 6.2.3.2 (13.65260 s), 7.10.2.3 (4.45 s), Vrow (3.61 s).
 
 ### Purchases by margin per added second
 
