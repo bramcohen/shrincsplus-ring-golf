@@ -27,3 +27,9 @@ The self-test passed on all 19 source hashes and 308 probe commands.
 It also rejected peak RSS equal to the limit, a memory exception,
 a duplicate name replacing a different probe, an unexpected axiom
 and duplicated timing records. These are parser tests only.
+
+The self-test also compares each C and E family's theorem declarations
+with its probe names using multiplicities. C has 143 distinct theorems
+and 151 commands. E has 144 and 152. The only duplicate names are
+the eight cellScalar_ok names in each family. In particular all 120
+previously unprobed names per family occur in the new pieces.

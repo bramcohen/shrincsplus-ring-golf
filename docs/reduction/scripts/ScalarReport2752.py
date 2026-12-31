@@ -94,11 +94,22 @@ def test():
     assert 'axioms' in flags(log.replace('propext','unknown'))
     assert 'timing' in flags(log+log)
     count = 0
+    sources = {}
     for digest, name in expected():
         data = subprocess.check_output(['git','show',BASE+':src/'+name+'.lean'],cwd=ROOT)
         assert sha256(data).hexdigest()==digest
+        sources[name] = data.decode()
         count += len(re.findall(rb'^#print axioms (\w+)$',data,re.M))
     assert count == 308
+    for suffix, total in [('C',143), ('E',144)]:
+        parent = sources[PREFIX+'Cells'+suffix]
+        keys = re.findall(r'^theorem fullRadius_(\d+_\d+) ', parent, re.M)
+        family = parent+''.join(sources[PREFIX+'Piece'+k] for k in keys)
+        decl = re.findall(r'^theorem (\w+) ', family, re.M)
+        probes = re.findall(r'^#print axioms (\w+)$', family, re.M)
+        assert len(keys) == 8 and len(decl) == len(set(decl)) == total
+        assert Counter(probes) == Counter(decl)+Counter('cellScalar_ok_'+k for k in keys)
+        print(suffix, total, 'distinct theorems,', len(probes), 'probe commands')
     print('self-test passed, 19 sources and 308 probes')
 
 
