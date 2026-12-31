@@ -1,6 +1,6 @@
 import Images2752
 import Alias29DpMath
-import Alias29TreePoly
+import Alias29TreePolyInputs
 import Uniform2752Unrank
 
 /-! Shared signer half decoding from the stored count table. The branch at

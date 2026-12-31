@@ -1,5 +1,5 @@
-import Alias29TreePackets
-import Alias29TreeMul
+import Alias29TreePolyInputs
+import Alias29TreeMulRun
 /- Adapted from 2756 Match/Machine/TreeLeafField and S2795/Machine helpers. -/
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
@@ -22,28 +22,8 @@ theorem jal_getReg_ne (s : MachineState) (v pc : Word) {r : Reg} (hne : r ≠ .x
 theorem jal_getMem (s : MachineState) (v pc a : Word) :
     ((s.setReg .x1 v).setPC pc).getMem a = s.getMem a := by
   rw [MachineState.getMem_setPC]; rfl
-theorem bv_and_not_one_of_even {a : Word} (h : a.toNat % 2 = 0) : a &&& ~~~1#64 = a := by
-  apply BitVec.eq_of_getLsbD_eq; intro i hi
-  simp only [BitVec.getLsbD_and, BitVec.getLsbD_not, hi, decide_true, Bool.true_and]
-  by_cases hi0 : i = 0
-  · subst hi0
-    have ha0 : a.getLsbD 0 = false := by
-      rw [BitVec.getLsbD, Nat.testBit_zero]; simp [h]
-    have ha0' : a[0] = false := by rw [← BitVec.getLsbD_eq_getElem]; exact ha0
-    simp [ha0']
-  · simp [hi0]
 abbrev FIELD_poly_at := 0x208#64
 open Alias29.Images.Tree (coefBufA coefBufB)
-def StackOK (s : MachineState) (n : Nat) : Prop :=
-  (s.getReg .x2).toNat % 8 = 0 ∧ 0x200000 + n ≤ (s.getReg .x2).toNat ∧ (s.getReg .x2).toNat ≤ MEMORY_BYTES
-/-- The `n` bytes below the stack pointer. -/
-def stk (s : MachineState) (n : Nat) : Nat × Nat := ((s.getReg .x2).toNat - n, (s.getReg .x2).toNat)
-def NodeRegs (s : MachineState) (a b c : Reg) (nd : Node) : Prop :=
-  s.getReg a = nodeLo0 nd ∧ s.getReg b = nodeLo1 nd ∧ s.getReg c = BitVec.ofNat 64 (nodeHiBit nd)
-def NodeAt (s : MachineState) (addr : Word) (nd : Node) : Prop :=
-  s.getMem addr = nodeLo0 nd ∧
-  s.getMem (addr + 8#64) = nodeLo1 nd ∧
-  s.getMem (addr + 16#64) = BitVec.ofNat 64 (nodeHiBit nd)
 abbrev CBuf (b : Word) : Prop := b = coefBufA ∨ b = coefBufB ∨ b = 0x6400#64
 theorem cbuf {b : Word} (h : b = coefBufA ∨ b = coefBufB) : CBuf b := h.imp_right Or.inl
 
@@ -54,14 +34,6 @@ structure CoefAt (s : MachineState) (a : Word) (cs : List Nat) : Prop where
   lt : ∀ x ∈ cs, x < P_F
   mem : ∀ i < cs.length, NodeAt s (a + BitVec.ofNat 64 (32 * i)) (BitVec.ofNat 129 (cs.getD i 0))
   last : s.getMem (a + 800#64) = a + BitVec.ofNat 64 (32 * (cs.length - 1))
-def polyAt (x : Nat) : List Nat → Nat
-  | [] => 0
-  | c :: cs => (c + x * polyAt x cs) % P_F
-
-theorem polyAt_lt (x : Nat) (cs : List Nat) : polyAt x cs < P_F := by
-  cases cs
-  · exact show 0 < P_F by decide
-  · exact Nat.mod_lt _ (by decide : 0 < P_F)
 /-- Not `rfl` lemmas on purpose: with those, `simp` leaves casts that the kernel checks very slowly for large numbers. -/
 theorem wadd (a b : Word) : (a + b).toNat = (a.toNat + b.toNat) % 18446744073709551616 := by rw [BitVec.toNat_add]
 theorem wof (k : Nat) : (BitVec.ofNat 64 k).toNat = k % 18446744073709551616 := by rw [BitVec.toNat_ofNat]
@@ -97,27 +69,11 @@ theorem mmCall {image : Image} {b : Word} (hc : CodeAt image b mulmodC) {s : Mac
   simp only [List.mem_cons, not_or] at h
   exact (rr r h.2).trans (hr r h.1)
 
-/-- The three words of a field element. -/
-theorem node_nat {x : Nat} (hx : x < P_F) : nodeLo0 (BitVec.ofNat 129 x) = BitVec.ofNat 64 x ∧ nodeLo1 (BitVec.ofNat 129 x) = BitVec.ofNat 64 (x / 2 ^ 64) ∧
-    nodeHiBit (BitVec.ofNat 129 x) = x / 2 ^ 128 := by
-  have hP : P_F < 2 ^ 129 := by norm_num [P_F]
-  have e : (BitVec.ofNat 129 x).toNat = x := by rw [BitVec.toNat_ofNat]; omega
-  refine ⟨?_, ?_, ?_⟩
-  · apply BitVec.eq_of_toNat_eq; rw [nodeLo0, BitVec.extractLsb'_toNat, e]; simp
-  · apply BitVec.eq_of_toNat_eq; rw [nodeLo1, BitVec.extractLsb'_toNat, e, Nat.shiftRight_eq_div_pow, BitVec.toNat_ofNat]
-  · rw [nodeHiBit, BitVec.getLsbD, e, Nat.testBit_eq_decide_div_mod_eq]; simp only [decide_eq_true_eq]
-    have : x / 2 ^ 128 < 2 := by omega
-    split_ifs <;> omega
-
 /-- A number in a 32-byte slot, read as three words. -/
 theorem nodeAt_nat {s : MachineState} {a : Word} {x : Nat} (hx : x < P_F) : NodeAt s a (BitVec.ofNat 129 x) ↔
     s.getMem a = BitVec.ofNat 64 x ∧ s.getMem (a + 8#64) = BitVec.ofNat 64 (x / 2 ^ 64) ∧ s.getMem (a + 16#64) = BitVec.ofNat 64 (x / 2 ^ 128) := by
   obtain ⟨h0, h1, h2⟩ := node_nat hx
   rw [NodeAt, h0, h1, h2]
-
-theorem nodeRegs_nat {s : MachineState} {a b c : Reg} {x : Nat} (hx : x < P_F) (h : NatRegs s a b c x) : NodeRegs s a b c (BitVec.ofNat 129 x) := by
-  obtain ⟨h0, h1, h2⟩ := node_nat hx
-  rw [NodeRegs, h0, h1, h2]; exact h
 
 /-- A sum that does not wrap. -/
 theorem add_nat {a : Word} {k : Nat} (h : a.toNat + k < 2 ^ 64) : (a + BitVec.ofNat 64 k).toNat = a.toNat + k := by

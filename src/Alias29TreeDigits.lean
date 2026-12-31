@@ -1,4 +1,4 @@
-import Alias29TreePoly
+import Alias29TreePolyInputs
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
