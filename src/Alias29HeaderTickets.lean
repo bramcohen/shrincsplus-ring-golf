@@ -143,3 +143,5 @@ theorem high : ∀ q : Fin 20, ∀ k : Fin 3,
     ticket (79+q.val) k = avoid (79+q.val) (16*2^k.val) := by decide +kernel
 theorem low : ∀ q : Fin 16, ∀ k : Fin 3, ticket q k = 0 := by decide +kernel
 end Alias29.Header.Price
+
+-- Paired timing sample of twenty modules.

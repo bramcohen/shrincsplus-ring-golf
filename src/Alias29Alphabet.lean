@@ -38,3 +38,5 @@ theorem total : 8+9+6*12+3*12+22 = 147 ∧
 #print axioms lastOK
 #print axioms guardOK
 end Alias29.Alphabet
+
+-- Paired timing sample of twenty modules.

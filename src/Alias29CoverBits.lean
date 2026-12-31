@@ -290,3 +290,5 @@ theorem bitsChecked : ∀ h≤11, ∀ i < h, ∀ x≤(2^i : Nat), bcheck h i x :
   omega
 #print axioms bitsChecked
 end Short2755.Primary.RootGame.Alias29.Reentry.Cover
+
+-- Paired timing sample of twenty modules.

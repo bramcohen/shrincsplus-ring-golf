@@ -105,3 +105,5 @@ theorem pick {s' : Stream q} {v : Fin q → Ω} (hm : aligned s d s' v) (a : ℕ
 
 end
 end Alias29.Header.Price
+
+-- Paired timing sample of twenty modules.

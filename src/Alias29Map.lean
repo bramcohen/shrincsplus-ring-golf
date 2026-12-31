@@ -159,3 +159,5 @@ theorem row_bound (y : Fin 412) :
   split <;> decide
 
 end Alias29
+
+-- Paired timing sample of twenty modules.
