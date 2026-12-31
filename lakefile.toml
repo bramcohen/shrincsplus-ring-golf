@@ -1952,6 +1952,8 @@ globs = [
   "AllRowsRunAt",
   "AllRowsShort",
   "Allocation",
+  "AlphabetAudit2752",
+  "AlphabetRuns2752",
   "Alt130",
   "Alt131",
   "Alt131Long",
