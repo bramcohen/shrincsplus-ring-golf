@@ -164,3 +164,39 @@ names in the selected proofs. No removal has been validated against
 future clients, syntax extensions, proof attributes, generated references
 or elaboration. Treat every later round as dependent on the preceding
 deletions. This is a search list for the integrated build.
+
+## Names on the surviving four-root files
+
+Run SignerNames2752.py with the frozen manifest, the original 117
+membership lines and the full output of SignerTerminal2752.py, in
+that order. Add --paths to see labels and group imports. Exclude
+all 58 bypassed files and 164 proposed theorem deletions. Skip
+scope commands, quoted lines, imports, comments and diagnostics.
+No whitespace or field-notation savings are included. Both rows
+have high risk and book 0 μG and 0 CPU s.
+
+* Bundle-local renaming opens replace the old 6888 B signer-only
+  alias scenario at 7.10.1.3. Keep the S figure separate. The
+  command and three-character label prices are the same as in
+  SignerResourceTrade2752. The 117 groups net 79469 B before a
+  half reserve. MachineState contributes 44763 B, BitVec.ofNat
+  another 11356 B. Price 39734 B after reserve. Place commands
+  after imports and before the shared section. Revert an open
+  wherever it changes a resolved term or shadows a needed name.
+* Adapting NonceNames2752 to this disjoint inventory gives 4500
+  candidate internal declaration names. Keep simple ASCII final
+  components of at least six characters appearing once as a matched
+  declaration. Exclude known namespace, public, binder and alias
+  spellings. Assign fresh y-prefixed labels shortest first, descending
+  by capped occurrence count. Swapping a shorter label onto the
+  more frequent name cannot increase the byte total. The cap of 12
+  includes the declaration and only same-file occurrences. Price
+  33725 B at declarations and 44601 B elsewhere in those files,
+  or 39163 B after reserving half. Keep public interfaces stable.
+  Update dependent references and diagnostics consistently, with
+  no saving assumed from those updates.
+
+These lexical tests cannot resolve namespace collisions, private
+name generation, attributes or inactive source variants. Verify
+freshness against the actual combined submission, retain definitions
+needed by later consumers and recheck every surviving proof.
