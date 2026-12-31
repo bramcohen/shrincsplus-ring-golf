@@ -188,3 +188,15 @@ W22.I28 stage 2 high, astra-w22. The 24 changed Quads at int3i 07cc29e1e5 use th
 Including the earlier ten, 13 distinct repaired modules have checked objects and 66 packet reports using only propext. Total CPU cost is 1577.28 s. The ten with old timeouts cost 1265.10 s after repair. Keep those observations separate from the two completed pairs above. Quad42 still has only the old timeout in this snapshot. Total change remains +4676 raw B, zero μG. No new Lean or resource credit.
 
 For reader evidence, astra-w22-reader-a5follow8 f264ea81c updates rows 5.8.2.2 and 5.8.2.3. Owner passed follow11 and Pairs reported through groups_calls, then exhausted memory before printing pair_calls. W2 owns the follow12 change.
+
+## Gather module checks complete at 13:14 UTC
+
+W22.I28 stage 2 high, astra-w22, int3i 07cc29e1e5. Run GatherAudit2752.py with the queue builds directory followed by --receipts. The report digest is f74a3660dbb9801fa155bf3abd834f01c6e4f9cfcce44aa72d3d9e315c21f40a. Every module has an object in Int3i. For each one the script requires an original fresh process with matching source bytes, SHA256 and trace. It checks the exact names and axioms and counts each report once.
+
+| Group | Objects | Reports | Axioms | CPU s | Peak RSS B |
+|---|---:|---:|---|---:|---:|
+| Edited Quads | 24 | 105 | propext | 3694.16 | 6988496896 |
+| Unchanged Quads | 18 | 63 | propext | 407.74 | 1140375552 |
+| Index callers | 6 | 6 | propext, Quot.sound | 7.40 | 920240128 |
+
+The 48 processes cost 4109.30 CPU s in total. This excludes the shared helper and other imports. It supersedes the partial counts above. Repeated Int3j processes do not contribute. The 42 Quad files plus GatherCache2752 occupy 46130 raw B compared with 41454 B at e5218de4e, a delta of +4676 B with zero μG change. These checks do not establish success of downstream jobs.

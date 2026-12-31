@@ -167,5 +167,55 @@ def main(root):
           "old timeouts",sum(v[2] for v in combined.values()))
 
 
+def close_gather(root):
+    """Replay archived individual objects, independent of downstream job status."""
+    final = "07cc29e1e5e1d7d8eef4ea0a636fadfc868e3cfd"
+    jobs = {
+        "i": "P-20261231T123730-primary-int3i",
+        "e": "P-20261231T121056-primary-int3e",
+        "cache": "P-20261231T100020-primary-gathercache1",
+        "pos": "P-20261231T120229-primary-gatherpos1",
+        "old": "P-20261231T065249-primary-portalias1",
+    }
+    rows = {}
+    for k, j in jobs.items():
+        with (root/j/"MANIFEST.tsv").open() as f:
+            rows[k] = {r["module"]:r for r in csv.DictReader(f, delimiter="\t")}
+    total = Counter()
+    reports = set()
+    for m in [prefix+f"Quad{i}{j}" for i in range(6) for j in range(7)] + indices:
+        raw = source(final, m)
+        h = hashlib.sha256(raw).hexdigest()
+        current = rows["i"][m]
+        if h != current["sha256"] or not (root/jobs["i"]/(m+".olean")).is_file():
+            raise ValueError(("missing final object or source mismatch",m))
+        for k,job in jobs.items():
+            row = rows[k].get(m)
+            if not row or row["state"]!="build" or row["sha256"]!=h or row["trace"]!=current["trace"]:
+                continue
+            times,_,lines = pair["read"](root/job, m, raw)
+            break
+        else:
+            raise ValueError(("missing source and trace matched process",m))
+        group = "index" if m in indices else "original" if k=="old" else "edited"
+        if (raw==source(base,m)) != (group!="edited"):
+            raise ValueError(("edit classification",m))
+        expected = {"Alias29.PairLite."+q for q in re.findall(r"(?m)^#print axioms +(\S+)",raw.decode())}
+        allowed = "propext, Quot.sound" if group=="index" else "propext"
+        if (len(lines)!=len(expected) or expected & reports or
+                set(lines)!={(n,allowed) for n in expected}):
+            raise ValueError(("unexpected report",m,lines))
+        reports.update(expected)
+        total[group]+=1
+        total[group+"Reports"]+=len(lines)
+        total[group+"CPUcs"]+=times[2]
+        total[group+"PeakB"]=max(total[group+"PeakB"],times[4])
+        print("receipt",group,k,m,times[2],times[3],times[4],len(lines),allowed)
+    if (total["edited"],total["editedReports"],total["original"],total["originalReports"],
+            total["index"],total["indexReports"])!=(24,105,18,63,6,6):
+        raise ValueError(total)
+    print("Gather receipts",sorted(total.items()))
+
+
 if __name__=="__main__":
-    main(Path(sys.argv[1]))
+    (close_gather if sys.argv[2:]==["--receipts"] else main)(Path(sys.argv[1]))
