@@ -218,3 +218,33 @@ payloads have 1,187, 2,338 and 1,974 nonzero entries and the
 combined digest agrees with MarkStripe2752. This cross-check
 supports the shared data only. Stages, Lean status and resource
 figures are unchanged.
+
+### Historical indices for the W23 FinalP duplicate check
+
+This is evidence for the concrete R7/R7N trial in W23.PH,
+ProofHeaders2752 at 889421dbe. The mounted lcbase1 and h1menu15
+queue jobs each contain successful logs and declaration indices
+for Uniform2752FinalPProductStepsR7, R7N and R8N. All six
+sibling source files match the corresponding blobs at f480d41e.
+
+For grouped_sectors_le_scaledCst, compare constant usages inside
+the declaration spans from the two indices. Normalize the source
+position relative to the theorem start and map the local R7 and
+R7N module and namespace names to one name. Leave imported
+module and constant names unchanged. In both jobs the two
+multisets match exactly, with 197 distinct constant identities
+and 1,312 usages in each. The only indexed RankStepHolds or
+RankStepHoldsNarrow occurrence is at its section variable,
+outside the theorem span. R8N's index resolves its step call
+to Narrow.retained_sector_step_le from R6N and the grouped call
+to Narrow.grouped_sectors_le_scaledCst from R7N.
+
+Both versions of grouped_sectors_le_scaledCst printed
+[propext, Classical.choice, Quot.sound] in both jobs.
+The original R7N log reports 20.88 real seconds, 12.18 user
+seconds and 6.86 system seconds in lcbase1, and 43.90 real
+seconds, 8.65 user seconds and 4.73 system seconds in h1menu15.
+These are observations of the current source files, with no
+credit for a replacement. The index records named usages,
+so the comparison leaves the elaborated parameter types
+and the proposed replacement call for a queued check.
