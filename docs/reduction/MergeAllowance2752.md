@@ -73,10 +73,17 @@ below differ in their section boundaries. These are static counts.
 | bare-21-off | 963 | 679 | 81 | 611 | 651 | 3 |
 
 Both maxima become 19.1842 GiB with +4. Prioritize measuring those
-three large entries or separating their largest members. An entry at
+three large entries. An entry at
 that peak leaves only 0.8158 GiB for a second process. The projected
 sum of process peaks is a scheduling screen. The verifier measures
 aggregate cgroup memory and charges shared pages differently.
 
 W17.PK9 · stage 2 · astra-w17 · evidence above · 0 μG, 0 production B,
 0 measured seconds saved.
+
+[ReaderPackMemory at aa14295dc](https://github.com/bramcohen/shrincsplus-ring-golf/blob/aa14295dc70451f9b8f866a9899ee551783d1513/docs/reduction/ReaderPackMemory2752.md)
+tested splitting the three leaders. On Low21 the entry count rises
+from 998 to 1,002 including the three non-helper entries, with three
+forecasts still above 16 GiB. Isolating all 41 members above 12 GiB
+costs 1,039 entries, or 1,007 under default placement. Neither
+placement meets the entry limit. Measure the flagged helpers first.
