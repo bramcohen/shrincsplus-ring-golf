@@ -2108,3 +2108,7 @@ missing = "The retained reference trace, declaration snapshot, S graph and three
 [SPortNames2752]
 note = "SPorts2752.md"
 missing = "The S task list, graph, supplier blobs and recorded main reference index are external inputs"
+
+[SyntaxReach2752]
+note = "SyntaxReach2752.md"
+missing = "The frozen S, signer, support, main scan and command manifests are external inputs"

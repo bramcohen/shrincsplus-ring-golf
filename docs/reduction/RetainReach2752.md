@@ -87,6 +87,6 @@ The Chain subset in original row order with header has SHA256
 The calculation reads existing reference records. It does not infer
 unrecorded implicit uses, prove that every referenced declaration
 survives optimization, or check the proposed Lean replacements.
-No signer input is needed for these two positive paths. A broader
-static input survey lacked the historical SignLogRetainedOrder2752
-blob, so no negative reach claim is made for the signer.
+No signer input is needed for these two positive paths. The separate
+[syntax scan](SyntaxReach2752.md) includes the recovered historical
+signer blob. No negative reach claim is made for the signer.

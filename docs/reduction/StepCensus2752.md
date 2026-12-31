@@ -5182,7 +5182,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 11.9 | Measure paired Mathlib cuts against matched full-import controls · I12 or I3 | 11 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f · NonceMathFrontier2752 532ff007a · NonceMathClients2752 e82999175 | paired G0 | I3 −353.51 CPU s sensitivity on 667 affected launches | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 | 11.9.1 | Check ordinary replacement imports and replay all affected clients with the same statements and axioms | 11.9 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | G0 · 8000 B allowance | seven entry files · no coverage inference from cached names | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 | 11.9.2 | Compare user, system and wall time per affected launch through comparator replay | 11.9 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | included in 11.9 | 0.53 CPU s per launch sensitivity · I5 gives no marginal credit | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
-| 11.10 | Inventory and remove every custom elab, macro and syntax declaration and use from submission reach | 11 | 2 | W17 | high | M | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · JointPropose22 terminalWords and downstream consumers | zero remaining | inventory pending · no credit | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
+| 11.10 | Inventory and remove every custom elab, macro and syntax declaration and use from submission reach | 11 | 2 | W17 | high | M | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · JointPropose22 terminalWords and downstream consumers · W17 MainScan2752 04c5320c3 and [SyntaxReach2752](SyntaxReach2752.md) | zero remaining | 92 commands in 69 main files · 42 in 33 forecast files · replacement costs unknown | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 
 ## 12. Peak memory
 
@@ -5952,7 +5952,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.78 | Alias29Pooled branches if retained | neutral | 0 | −6000 | 3 | med | proposed | W19 · ReaderPooledForms2752 95eca6500 |
 | W19.79 | Alias29Pooled compatibility if retained | neutral | 0 | 5000 | 0 | med | proposed | W19 · ReaderPooledScan2752 19dcc3ab6 |
 | W19.80 | Alias29Weights Horner if retained | neutral | 0 | 4000 | 0 | med | proposed | W19 · ReaderExpHorner2752 fb3fc6569 |
-| W21.105 | Three rounded main walks after W19.19 excluding W19.05 | neutral | 0 | −300000 | 70 | high | proposed | W21 · ReaderFrontBlocks2752 0612043c3 |
+| W21.105 | Three rounded main walks after W19.19 excluding W19.05 | neutral | 0 | −300000 | 70 | high | proposed | W21 · ReaderFrontBlocks2752 0612043c3 on bramcohen/astra-w21-measure |
 | W21.106 | Retained front menu IDs and signed triples | neutral | 0 | −120000 | 40 | high | proposed | W21 · ReaderMenuPages2752 46a72b9dc |
 | W21.107 | Shared bin masks after W17.BP2 | neutral | 0 | −170000 | 40 | high | proposed | W21 · ReaderBinDirectory2752 1eb76f561 |
 | W23.FC | Rate-independent field cap · remove 600 width-zero walks, keep width 320 | neutral | 0 | ? | ? | high | proposed | W23 · [FrontCap2752](FrontCap2752.md) 142383db8 |
@@ -5961,8 +5961,8 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.109 | Clipped erasure product per live BP2 column · fold g≤d into field zero | neutral | 0 | 22000 | −60 | high | proposed | W21 · ReaderBinProduct2752 060b80020 · BinSharing2752 |
 | W21.110 | Textual axiom command coverage only | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderProbeCoverage2752 b148036f5 |
 | W22.I21 | Fresh timing and merged pilot reconstruction · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 8acdf6a0b · 9c7c2a12 · NonceFreshTiming2752 ffbe816a0 |
-| W23.FM | Aggregate mass cap instead of FC · omit zero-width checks and walk at 288 | neutral | 0 | ? | ? | high | proposed | W23 · [FrontMass2752](FrontMass2752.md) |
-| W23.FR | Parallel ceiling division after FM · replace scalar rounding in W21.105 | neutral | 0 | ? | ? | high | proposed | W23 · [FrontRound2752](FrontRound2752.md) |
+| W23.FM | Aggregate mass cap instead of FC · omit zero-width checks and walk at 288 | neutral | 0 | ? | ? | high | audited | W23 · [FrontMass2752](FrontMass2752.md) · independent paper audit e1f9423dda |
+| W23.FR | Parallel ceiling division after FM · replace scalar rounding in W21.105 | neutral | 0 | ? | ? | high | audited | W23 · [FrontRound2752](FrontRound2752.md) · independent paper audit e1f9423dda |
 | W21.111 | Reader replay inventory · no build credit | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderReplayAudit2752 d732e7153 |
 | W22.I22 | Isolated timing controls · measurement only, never merge | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 deb73dd04 · NonceFreshTiming2752 ffbe816a0 |
 | W23.DR | Donor row deltas before overlap · conditional forecast saving 460139 B | neutral | 0 | −850000 | ? | med | proposed | W23 · [SizeRoutes2752](SizeRoutes2752.md) · independent ReaderDonorAudit2752 d80c359b3 |
@@ -5971,5 +5971,5 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.113 | ScalarSplit audit and original axiom command gaps | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderSplitAudit2752 5a7457bae and ReaderScalarLogs2752 52202ea81 · probes included ef4b2500e |
 | W23.UH | Uniform heavy supplier in H221 instead of the recorded split · 11836710 B break-even, no saving booked | neutral | 0 | ? | ? | high | proposed | W23 · [UniformHeavy2752](UniformHeavy2752.md) 49ff499f9 · conditional consumer 91d409e0a |
 | W23.PB | Paired replays · at most 1837868 raw B on the specified cuts, replacement inequalities open | neutral | 0 | ? | ? | high | proposed | W23 · [PairedBudget2752](PairedBudget2752.md) ac242414f at unchanged prices |
-| W21.114 | Static port batch audit and review drift checks | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderPortAudit2752 9fea16cef |
+| W21.114 | Static port batch audit and review drift checks | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderPortAudit2752 9fea16cef · coordinated exceptions 9a5d4d7ed |
 | W22.I23 | Alias port static integration · already charged in S | neutral | 0 | 0 | 0 | high | proposed | W22 · bramcohen/astra-w22-port-alias e5218de4e |
