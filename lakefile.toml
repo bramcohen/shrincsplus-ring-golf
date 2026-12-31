@@ -9889,6 +9889,7 @@ globs = [
   "Uniform2752NonceFixedLabels",
   "Uniform2752NonceFlat",
   "Uniform2752NonceFocusedInput",
+  "Uniform2752NonceFocusedReplay",
   "Uniform2752NonceGate",
   "Uniform2752NonceGateRanks",
   "Uniform2752NonceGrantCount",
