@@ -71,7 +71,7 @@ outcome of the request is part of the kind test.
 
 To justify both projection identities for one i, first split
 off the dead subtype. On the live subtype use Template.link
-in SignLogInstalledGridCarrier2752:135–159. After reverting the
+in SignLogInstalledGridCarrier2752:135–159 at b15134d40. After reverting the
 link, the layer, suffix, labels and tree are the member fields
 and the very same tape d. fullGate changes only T and Place.
 The hit predicates and pre-answer kind must ignore those two

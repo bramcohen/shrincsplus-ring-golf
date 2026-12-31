@@ -3,7 +3,7 @@
 This supplies the finite construction for 4.7.5.2.2 on the fresh
 alternative in ReaderJointAssembly2752 §6. The same decoder can
 precede the old-ticket permutation. Use the existing Tickets of
-SignLogInstalledGridPool2752:22–63 at 339386afd1. One finite
+SignLogInstalledGridPool2752:22–63 at b15134d40. One finite
 equivalence will preserve the physical projections and retain
 the index inside each decoded fibre.
 
