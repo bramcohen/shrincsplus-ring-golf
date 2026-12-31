@@ -2,11 +2,16 @@
 
 | ID | Stage | Owner | Evidence | μG | B | CPU s |
 |---|---|---|---|---:|---:|---:|
-| WS5 | conditional source comparison, excluded | astra-w20 | TraceLight 5–65 and TraceLightBridge.state at 339386afd, recovered TraceRootRates required | 0 | −58000 | 0 credited |
+| WS5 | matched source, pending integration | astra-w20 | TraceLight 5–65 and TraceLightBridge.state at 339386afd, recovered TraceRootRates line 37 compared by primary | 0 | −58000 | 0 credited |
 
 Apply only against WalkHeaders 6.1 with LT where both modules
 survive and the 63578 B excluded-file debit is present. No overlap
-with sheet cuts. No change to published totals yet.
+with sheet cuts. Primary compared all three recovered copies (SHA256 prefix
+932b9a1c) on 31 December. All 58 clauses and the default
+agree up to whitespace and the equivalent type names ℕ and
+Nat. With WQ the four remaining excluded files still include
+TraceRootRates. WS5 therefore reduces the WQ sensitivity from
+1807503 B to 1749503 B before integration checks.
 
 For modules prefixed Uniform2754ChainWarmProof, TraceChainLink uses
 RootRates.digits at exactly the arguments of Light.digits in

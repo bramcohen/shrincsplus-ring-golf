@@ -3,7 +3,7 @@
 | ID | Stage | Owner | Evidence | μG | B | CPU s |
 |---|---|---|---|---:|---:|---:|
 | WQ | paper and arithmetic, high | astra-w20 | WalkSmall2752.py and WalkUnion2752.py --tickets --small | 0 | −352918 supplier | 0 net credited, new checks unmeasured |
-| WQB | conditional S removal after CW3 and WQ | astra-w20 | WalkUnion2752.py WQ | 0 | −40000 S | −474.52 gross plus one unknown |
+| WQB | conditional S removal after CW3 and WQ | astra-w20 | WalkUnion2752.py WQ | 0 | −10000 S | −474.52 gross plus one unknown |
 | WQT | optional tighter subtotal only | astra-w20 | nine exact ceilings below | −1.382498951 Walk subtotal | 0 | 0 incremental |
 
 ## The substitution
@@ -81,8 +81,11 @@ Use the WalkHeaders ledger with --tickets --small. After CW3,
 OW, PX, WF and LT the additional cut has 180 modules, SHA256
 `faec0f0784384c4fca0bc62ddf44123069b0ea9d8124a8cb8ed8a298a250ff58`.
 38 in S (WarmProof Bulk family and Menu) are 54105 ledger B and
-31 whole bundles. Reserve 14105 B and recheck overlap with other
-S cuts. No credit for launches. The 142 outside S save 419637
+31 whole bundles. For the 37 tracked modules SourceStructure2752.classify
+at 339386afd gives 31682 setup and 5276 scope bytes. Exclude
+both completely to avoid overlap with packaging. Of 13548
+remaining tracked B keep 3548 as reserve and claim nothing
+for the 3599 B missing Bulk file. No credit for launches. The 142 outside S save 419637
 tracked B plus 58281 from six excluded files. This assumes no
 other root uses RetainWalkInputs2752 or the old paid lemmas.
 
