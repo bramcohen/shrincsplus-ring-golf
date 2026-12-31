@@ -1,0 +1,121 @@
+# Measurement protocol for the integrated submission
+
+Every measurement in the [census](StepCensus2752.md) is pending
+until a real run at the submitted revision supplies the evidence
+below. Historical counts, computations and estimates named on
+these rows are baselines to recheck. Keep them attached to the
+new observations. Cost estimates describe the same run from
+several viewpoints. They are neither disjoint nor additive.
+
+## Estimates and budgets
+
+Each descendant inherits the envelope of its named family.
+The [resource ledger](ResourceLedger2752.md) gives the source
+inventories, sample timings, alternative scenarios and the
+suballocations used when splitting a family. A shared target
+is charged once however many checks use the same log.
+
+| Census scope | Budget group | Budget B | Budget serial s | Scenario B | Scenario s | Peak scenario |
+|---|---|---:|---:|---:|---:|---|
+| 2.7–9 | G3.1 | 524288 | 490 | 470541 | 2975.53 | 10 GiB worker assumption |
+| 3.6 | G2 | 4718592 | 6900 | 14928558 | 13760 partial | 6.15 GiB component, 18.16 GiB stress |
+| 6.8 | G4–6 | 4718592 | 6200 | 40529261 | 75687 | 7.2 GiB component |
+| 7.10 | G7 | 2097152 | 1400 | 15018450 incremental | 24644.02 sample | 7747715072 B sample |
+| 10–12 | G0 | 28520448 | 30600 | 52504112 bundled | 62838.5 wall before replay | 31.6 GB simultaneous stress |
+
+For every family allow 10 GiB per worker in two slots, plus
+4 GiB shared for the whole run. Distinguish decimal GB from
+binary GiB. A component estimate cannot bound process RSS.
+The whole-run time scenario differs from the serial costs.
+The actual global limits are those in the [gate plan](../Uniform2754GatePlan.md).
+The 32 MiB and ten hour comparisons use strict inequalities.
+No margin from a partial check licenses exceeding any gate.
+
+## Evidence to retain
+
+1. Freeze the commit, byte image, target statement, toolchain,
+   host limits and clean working manifest. Preserve a digest per
+   deployed file, the generated source recipe, the root list,
+   and the resolved import graph in dependency order. For each
+   replacement compare the exported signatures and axiom reports
+   in the queued builds. Compare the full indexed data after
+   reconstruction, covering every index including empty cases.
+   Missing declarations, shadowed originals, mismatched digests
+   or changed types invalidate the affected comparison.
+2. For source checks use the deployed tree, count all submitted
+   entries including directories and record raw file lengths.
+   Verify at most 1000 entries, each file at most 8388608 bytes,
+   and the official total strictly below 33554432 bytes. Compare
+   that total to the sum by path, including generated and private
+   dependencies and packaging files. Record differences from
+   the baseline by path. Attribute a shared file once in the
+   global union. For marginal cost report the difference of
+   unions with and without the family. Keep bundled overhead
+   separate when a path contains several families.
+3. For time checks record monotonic start and end, phase, module,
+   dependencies, status and cache use. Use the prescribed clean
+   two-CPU environment through successful build, export and
+   kernel replay. Check wall duration below 36000 seconds. Report
+   module serial totals separately, with a shared job counted
+   once. Recount sweep actions, generated products, emissions
+   and maximum live entries at the measured parameters when
+   comparing the heavy scenarios. Mark replaced probes as such
+   and measure their surviving substitutes. A cache hit or a
+   stopped run cannot stand in for a successful clean job.
+4. For memory checks retain per-job peaks and aggregate peak
+   for the same run, including resident mappings and workers
+   active together. Record the enforcement scope, memory and
+   swap counters and out-of-memory events. Require at most
+   24 × 2^30 bytes, no swap, no kills and all successful exits.
+   Compare affected jobs before and after every split. Rerun
+   the integrated gates on the revised manifest. Adding
+   separately timed maxima cannot demonstrate compliance.
+5. For each row attach the relevant manifest paths, log offsets,
+   measured numbers, comparison and verdict. A family total
+   requires coverage of all its submitted jobs. A real measured
+   deficit is a failed verdict even if the measurement itself
+   is complete. Acceptance still requires every gate to pass.
+   A missing artifact leaves its measurement pending.
+
+## 11.8 · Three-shard pilot predictions
+
+Use the three shards selected for the WB360 pilot by the queue
+coordinator. This tests the six-table partition shared with WF364.
+The full WB360 schedule fails the updated memory screen. Treat the
+three files as three isolated launches, excluding prerequisite builds.
+Record revision, module names, byte sizes, build order, job IDs,
+wall, user, system, maximum resident bytes and success for each.
+Keep failures and retries separate. Use the first successful fresh
+compile of each. Do not count cached hits as zero seconds.
+
+The three queue files are bundles. Use the exact members in field 7
+of WholeShards2752 WB.360.tsv at d1f75214f, base aa18b5071.
+Freeze the following unconditional donor predictions before reading
+results. The memory column is the original bundle screen in bytes.
+
+| File | Members | Raw B | TR6 CPU s | TR7 CPU s | Screen B |
+|---|---:|---:|---:|---:|---:|
+| WholePilotB003 | 17 | 253330 | 19.26 | 42.10 | 11199537152 |
+| WholePilotB032 | 40 | 188813 | 32.60 | 86.34 | 11178504192 |
+| WholePilotB009 | 72 | 90720 | 51.16 | 147.88 | 11046879232 |
+| Total | 129 | 532863 | 103.02 | 276.32 | compare separately |
+
+Charge one 3.00 user plus 6.40 system launch per bundle. Per member
+TR6 adds 0.58 user and zero system. TR7 adds the empirical clipped
+mean (80906.19 − 56804.815242 − 517 × 9.40) / 10004 CPU seconds
+from NonceTimeSplit2752 at 03b21c12e. WholePilot2752 on bramcohen/astra-w20-wbpilot at 4fd523b6f
+splits this into 2405.33 / 1573 user and 620.16 / 1573 system
+per member. Compute totals before rounding.
+Serial wall proxy equals CPU assuming a fully occupied worker.
+Both models treat all members as unknown for this comparison.
+These are predictions, including for memory. No parallel admission
+decision follows from the original screen.
+
+For the primary comparison sum max(0,user−3) + max(0,system−6.4)
+per bundle and compare the total to 74.82 and 248.12 seconds by
+absolute error. Report both errors and raw times. Three selected
+bundles cannot calibrate the entire submission.
+
+The wrapped sources at 4fd523b6f have sizes 253212, 188348 and
+90006 B in table order. Compare queue inputs to the three hashes
+in WholePilot2752, retaining 21, 60 and 66 axiom commands respectively.
