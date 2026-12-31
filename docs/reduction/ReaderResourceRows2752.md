@@ -132,3 +132,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.106 | Pack retained front menu identifiers and signed triples on the surviving file independently of W21.103 | 3 | astra-w21 | high | 46a72b9dc ReaderMenuPages2752.md | 0 | −120000 | +40 |
 | W21.107 | Share low masks and ordered column lists after positions-only W17.BP | 3 | astra-w21 | high | 1eb76f561 ReaderBinDirectory2752.md | 0 | −170000 | +40 |
 | W21.108 | Derive all 21 goodE column equalities by one dominated sum after W17.BP2 including W21.107 | 3 | astra-w21 | high | 9ebc243b2 ReaderBinBalance2752.md | 0 | +18000 | −25 |
+| W21.109 | Fold clipped erasure rows by one product per live column after W17.BP2 | 3 | astra-w21 | high | 8a15d37f8 ReaderBinProduct2752.md | 0 | +22000 | −60 |
