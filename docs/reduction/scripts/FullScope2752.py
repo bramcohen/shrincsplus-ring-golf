@@ -325,13 +325,15 @@ def support_audit(root, steps, original):
     import json
     from collections import deque
 
-    def report(path, digest):
+    def report(path, digest, *alternatives):
         data = path.read_bytes()
-        if sha256(data).hexdigest() != digest:
+        if sha256(data).hexdigest() not in (digest, *alternatives):
             raise ValueError(path.name)
         return json.loads(data)['per_module']
 
-    existing = report(original, '26e7ea63a93deed238d06639aa3022415a8e86888373e9a69e41cdf97903260c')
+    existing = report(original,
+                      '26e7ea63a93deed238d06639aa3022415a8e86888373e9a69e41cdf97903260c',
+                      '96960b74958c11762397813307287bce39482737771453a7bcc9ce65f073eb67')
     guarded = report(root/'guarded.json', 'd18bedd65ff63a665488951302e1be908487e2514fa9a4cfc51e99b584188f47')
     rows = {r[1]:r for r in load(root,'new')}
     support = set(rows)

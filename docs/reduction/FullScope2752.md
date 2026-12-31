@@ -382,3 +382,28 @@ space between module, Git blob, raw bytes, wall, user, system,
 peak bytes and trace. Verify the blob against ea9004631 and the
 source hash and trace against the job manifest. The checker
 verifies the digest, twenty names and timing arithmetic.
+
+## Fresh merged pilots against the frozen fit
+
+Use the 4fd523b6f targets and the frozen 129-source price
+extract in [ProbeScores2752](ProbeScores2752.md). Each target
+was freshly built and passed. The 147 axiom reports contain
+only standard axioms or none. CPU times are seconds, peak
+memory is per process. Body is max(user−3,0)+max(sys−6.40,0).
+The last column is measured body less fitted body.
+
+| Shard | Members | Real | User | System | CPU | Peak B | Fitted body | Measured body | Difference |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| B003 | 17 | 120.99 | 98.77 | 4.96 | 103.73 | 6919290880 | 116.092438 | 95.77 | −20.322438 |
+| B032 | 40 | 90.14 | 51.92 | 5.75 | 57.67 | 7196590080 | 73.319526 | 48.92 | −24.399526 |
+| B009 | 72 | 552.05 | 516.14 | 13.76 | 529.90 | 6250086400 | 440.348156 | 520.50 | +80.151844 |
+
+The fit underestimates total body CPU by 35.429880 s
+(629.760120 fitted, 665.19 measured). Absolute errors sum to
+124.873808 s. B009 alone accounts for 78.25% of measured body
+CPU. Replacing exactly these three fitted bodies in an identical
+grouping would add 35.429880 s before packaging adjustments.
+Keep the forecast frozen. This batch cannot separate merging
+effects from errors in standalone costs. The paired controls
+must be fresh, and the comparison must preserve the clipping
+rule. The registered TR6 and TR7 forecasts remain separate.

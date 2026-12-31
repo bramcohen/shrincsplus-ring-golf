@@ -105,3 +105,10 @@ before and after applying the pass. Use LF and the same layout
 proxy as new, stripping nested block comments up to eight rounds,
 line comments and surrounding whitespace, skipping empty lines
 and adding LF per retained line. This proxy is for accounting only.
+
+The refreshed dead3.json at 06:18 UTC on December 31 has SHA-256
+`96960b74958c11762397813307287bce39482737771453a7bcc9ce65f073eb67`.
+Its 10195 module keys have zero overlap with all 5255 resolved
+names, hence also with the support subset. The script accepts this
+second exact digest for the disjointness check only. It retains the
+original digest and the separate guarded report unchanged.

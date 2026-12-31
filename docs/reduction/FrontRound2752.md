@@ -131,3 +131,35 @@ reciprocals, two products per parity and masks. The masks
 depend only on eight possible lengths. Pilot against scalar
 rounding on identical walks before assigning any cost change.
 In particular kernel evaluation might duplicate a shared term.
+
+## Direct replay of all 600 walks
+
+The same command also checks RetainedFrontGaps and BinsData0
+through BinsData29 against front.tsv. For each original rate
+and index reconstruct profilesF at caps29. Compute the terminal
+smallLoop quadruple, then evaluate level j directly by the
+falling-factor identity in FrontCap2752. For j at or above
+max(0,7−i) take the maximum of all remaining levels. This
+agrees with levelsTop because the successor ratio
+
+    (i+j+1)·(k−j)·1024 / ((j+1)·d)
+
+is nonincreasing for j < k. Its first factor (i+j+1)/(j+1)
+and the nonnegative factor k−j both decrease weakly. Rounding
+up preserves the maximum. When k precedes the cutoff, later
+levels are the specified zeros.
+
+Use exact-gap matching for i=0 and descending cumulative maxima
+otherwise. Accumulate the field vector and the packed products
+independently, and require equality before rounding. Compare
+both scalar and parallel ceilings against all supplied terms.
+This checks the walk given the original bins. It does not verify
+the construction of those bins.
+
+All 600 walks agree. The largest input field needs 276 bits.
+Of 20240 positive entries, 718 divide exactly and 19522 require
+the correction. The synthetic small cases still matter because
+an inexact quotient can also need zero correction in general.
+SHA-256 over unrounded 288-bit packed words, 6048 little-endian
+bytes each in rate then i order, is
+`4e63d42fb586eefa0ee0828e3f5f7b20593740c32c49db8b755e5b708925e528`.
