@@ -1,21 +1,15 @@
+import Alias29CheckedStage
 import Alias29Check08A
 namespace Alias29.Integer.Alias29Check08
 set_option maxRecDepth 65000
 set_option maxHeartbeats 90000000
 set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
-def z1 := fetch data 1
-theorem w1 : Tree.test b1 z1 = true := by decide +kernel
-def v1 := Tree.read b1 z1
-theorem V1 : v1 = uniform 16 8 1 := cached _ _ _ w1 B1
+def s0 : CheckedStage 8 0 := ⟨v0,a0,V0,A0⟩
 def t1 := fetch data 2
 theorem q1 : Tree.test a1 t1 = true := by
   apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> decide +kernel
 #print axioms q1
-def c1 := Tree.read a1 t1
-theorem C1 : c1 = phase 16 8 1 := cached _ _ _ q1 A1
-def a2 := uncached 16 8 1 v1 c1
-theorem A2 : a2 = phase 16 8 2 := phaseNext 16 8 1 _ _ V1 C1
-def b2 := fun k => broad 16 8 9 k (memo v1)
-theorem B2 : b2 = uniform 16 8 2 := by unfold b2; rw [V1];rfl
+def s1 := s0.advance data (by decide +kernel) q1
+#print axioms s1
 end Alias29.Integer.Alias29Check08
