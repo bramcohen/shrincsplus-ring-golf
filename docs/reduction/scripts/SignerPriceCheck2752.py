@@ -64,7 +64,11 @@ for i, (w, k, limits, fixed) in enumerate([
     menu = 8*w*(2*k + 20)
     cost = fixed + 97 + slots + menu + LIMIT[0]
     assert cost <= PRICES[i+1] + 1250000
-    print('width', w, 'first-list bound', cost, 'slack', PRICES[i+1]+1250000-cost)
+    bank = 8*((0x100000 - 0x80000)//64)
+    uniform = fixed + 97 + slots + bank + LIMIT[0]
+    slack = PRICES[i+1] + 1250000 - uniform
+    assert bank == 65536 and slack == [10680, 12656, 16316][i]
+    print('width', w, 'first-list bound', cost, 'whole-cache bound', uniform, 'slack', slack)
 
 a, f = [], []
 for i, (_, old, nx, ns, good, carries, mult, _) in enumerate(DATA):
