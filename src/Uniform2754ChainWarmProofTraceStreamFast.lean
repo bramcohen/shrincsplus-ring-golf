@@ -5,6 +5,19 @@ namespace WarmCore.Intake.Light.Stream.Proposal
 open Lean Token
 set_option exponentiation.threshold 65536
 
+/-- Read a predecessor table directly from the proposal literal. The dependent
+    verifier only consumes the table after checking all rows against the rank. -/
+partial def listData (a : Expr) : List Expr :=
+  if a.isAppOfArity ``List.cons 3 then a.appFn!.appArg! :: listData a.appArg!
+  else []
+
+def oldGrid (e : Expr) : Grid :=
+  (listData e.appArg!).map fun row =>
+    (listData row).map fun t => (listData t).map fun u =>
+      (listData u).map fun v => match (if v.isAppOfArity ``OfNat.ofNat 3 then v.appFn!.appArg! else v) with
+        | .lit (.natVal x) => x
+        | _ => 0
+
 def nextData (s : Setup) (n : Nat) (w : Occupancy) : Data :=
   let (a,b) := Setup.age s.u n
   let ac := memo s.q fun l i g F G =>
