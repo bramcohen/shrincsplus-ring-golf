@@ -2191,6 +2191,7 @@ globs = [
   "ExactBit",
   "ExactMaskPatch2752",
   "ExactMaskReplay2752",
+  "ExactMaskRunData2752",
   "ExactMaskSevenDone2752",
   "ExactMaskSheet2752",
   "ExactMaskStage7B2X2752",
