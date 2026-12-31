@@ -8897,6 +8897,7 @@ globs = [
   "Uniform2752RetainedFrontMenusCheck2",
   "Uniform2752RetainedFrontMenusCheck3",
   "Uniform2752RetainedFrontWalk",
+  "Uniform2752RetainedSelectionTab224",
   "Uniform2752RetryAdapter",
   "Uniform2752RetryH",
   "Uniform2752RetrySetupPrice",

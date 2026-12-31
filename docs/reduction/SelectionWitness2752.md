@@ -64,3 +64,11 @@ Pilot 224 first. Verify the supplier, the two kernel checks and
 both axiom reports per module, followed by RetainedSelectionTabs
 and its consumers. No elapsed time or integrated byte saving is
 claimed before the queue validates the materialization.
+
+## Pilot regeneration
+
+Generator cc84d24e06c6cd9a7aa18ec7540f12174741e158.
+Run `python3 -I -B docs/reduction/scripts/SelectionWitness2752.py --pilot --check`.
+Use --write in place of --check to regenerate the Lean file.
+Tab224 SHA256 is 77db8ed41ebfe111d75d5761f046bc6f1a3cd0e7fbdf90b4c24f9ad05d82486d.
+It has 788 raw bytes versus 204454 in the historical source.
