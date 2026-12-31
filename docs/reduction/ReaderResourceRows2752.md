@@ -101,3 +101,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.75 | Clip five remaining FullLow triangles after W21.65–66, 71 and 74 | 3 | astra-w21 | high | 4da06e37a ReaderClip2752.md | 0 | +5000 | −10 |
 | W21.76 | Certify one selector endpoint after W21.67–68 on 4804 rows | 3 | astra-w21 | high | 841bb0c6d ReaderEndpoint2752.md | 0 | +16000 | −40 |
 | W21.77 | Regenerate continuation words after ScalarWords from sparse choices | 3 | astra-w21 | high | d1c3893f6 ReaderEnvelope2752.md | 0 | −220000 | +50 |
+| W21.78 | Grow reverse parity words across all degrees after W21.69 | 3 | astra-w21 | high | 27c3fbae7 ReaderReverse2752.md | 0 | +6000 | −10 |
