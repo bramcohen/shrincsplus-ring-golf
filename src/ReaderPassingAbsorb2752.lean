@@ -108,7 +108,7 @@ theorem turn_calls (a : Live s u l v g i.val ys) (lo : g.head.val ≤ i.val) (hi
     ((r.regs .x3 (by decide)).trans a.limit) r.live
   obtain ⟨fr,ready⟩ := advance a lo r saved
   refine ⟨z,fr,ready,?_⟩
-  simpa only [List.nil_append,List.append_nil] using
+  simpa only [requests,List.nil_append,List.append_nil] using
     (steps_calls h first).trans (run.trans (steps_calls h last))
 
 #print axioms round_calls

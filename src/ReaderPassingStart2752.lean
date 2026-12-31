@@ -68,6 +68,7 @@ theorem message_first {h : Hash} {m : Message} (d : Reference.Decoded h m) (pk :
   let input : ShrincsGolf.Input size .verify := (m,pk,d.encode)
   obtain ⟨t,_,_,_,i,hi⟩ := parsed_calls Keygen.Image2752.image SignerLog.image input h
   refine ⟨queryList h (Riscv.execute image CYCLE_LIMIT t),?_⟩
+  change queryList h (machinePrograms images2752 .verify input) = _
   unfold machinePrograms
   rw [map_calls]
   simp only [Submission.run,queryList_bind,queryList_pure,List.append_nil]
