@@ -71,3 +71,18 @@ All three respect path scope, Lake membership and the signer pins.
 The retained cells are compared to their full main blobs. No signature
 difference was found for the actual copies apart from the qualification
 change described above.
+
+## Integration and compile fix
+
+The coordinated rename is an accepted compile fix. Existing main callers
+use Profile, including Run7 through Run28 Done and the 28B7 and 28B9 L
+and W modules. The coordinated checker now also scans all tracked Lean
+files for any occurrence of ClosedProfile. None was present on baseline,
+the initial profile, width or product tips, or the integration tip below.
+
+Use GROUP=profile+width+q6 with `--coordinated` for integration
+343da9ecbaa7ece13de16f0ec5c4c50990f87276. The combined check accepts
+the union of these paths and compares each file to its own manifest.
+All 749 rows in 256 targets match, including all four Q6 files.
+All 397 profile references now have suppliers. The only open names
+at this revision are the high schedule and RaisedPrice, 23 uses total.

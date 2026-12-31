@@ -17,6 +17,7 @@ PINS = dict(zip(GROUPS, [
     "c910f607d05a85d19019c0874b4d640259321903540aab1f257169f51cf5a877",
     "2a721479886a4b4ffa939c187650a1aef79089bd6b1998d78055894d623642cd",
 ], strict=True))
+PINS["q6"] = "168d4ec4e64438233a76794b032b92b70816cbaa36b9b1be6c3535b306bbdd8d"
 EXTERNAL = set("VCVio RiscvZkvm Mathlib Lean Init Std Batteries Aesop Qq Plausible ProofWidgets ImportGraph LeanSearchClient".split())
 IMPORT = re.compile(rb"^(import[ \t]+)([^ \t\r\n]+)", re.M)
 HEADER = re.compile(rb"^(?:[ \t]*(?:@\[[^\n]*?\]|private|protected|unsafe|partial|noncomputable|local|scoped|nonrec)[ \t]+)*[ \t]*(?:theorem|lemma|def|abbrev)\s+\S+", re.M)
@@ -100,8 +101,12 @@ def lake(data):
 def audit(args, proc):
     tasks = defaultdict(list)
     owners = {}
-    for group in GROUPS:
-        manifest = args.directory / (group + ".tsv")
+    groups = set(args.group.split("+"))
+    if not groups <= PINS.keys():
+        raise ValueError("unknown group")
+    for group in GROUPS + sorted(groups - set(GROUPS)):
+        directory = args.directory if group in GROUPS else args.directory.parent / "batch2"
+        manifest = directory / (group + ".tsv")
         if hashlib.sha256(manifest.read_bytes()).hexdigest() != PINS[group]:
             raise ValueError("unexpected manifest " + group)
         with manifest.open() as f:
@@ -109,7 +114,7 @@ def audit(args, proc):
                 name = row["target"]
                 if owners.setdefault(name, group) != group:
                     raise ValueError("overlapping groups " + name)
-                if group == args.group:
+                if group in groups:
                     tasks[name].append((i, row))
     issues = []
     review = args.directory.parent / "batch2" / "review.tsv"
@@ -121,6 +126,12 @@ def audit(args, proc):
     tip = git("rev-parse", "--verify", args.rev + "^{commit}")[0] if args.rev else None
     actual = inventory(tip) if tip else dict.fromkeys(tasks) | base
     if tip:
+        if args.coordinated:
+            scan = subprocess.run(["git", "grep", "-lF", "ClosedProfile", tip, "--", "*.lean"],
+                                  stdout=subprocess.PIPE, text=True)
+            if scan.returncode != 1:
+                scan.check_returncode()
+            issues.extend("stale ClosedProfile " + p for p in scan.stdout.splitlines())
         fork = git("merge-base", tip, args.main)[0]
         allowed = {"src/" + name + ".lean" for name in tasks} | {"lakefile.toml"}
         paths = set(git("log", "--first-parent", "--diff-merges=first-parent",
@@ -165,7 +176,7 @@ def audit(args, proc):
     for name, group in tasks.items():
         rows = [r for _, r in group]
         r = rows[0]
-        prefix = ",".join(str(i) for i, _ in group) + " " + name + " "
+        prefix = (owners[name] + ":" if len(groups) > 1 else "") + ",".join(str(i) for i, _ in group) + " " + name + " "
         def report(msg):
             issues.append(prefix + msg)
         if any(len({x[key] for x in rows}) != 1 for key in ("ref", "source", "blob", "mainBlob", "Sbytes")):
@@ -188,14 +199,14 @@ def audit(args, proc):
         expected = transform(data, rows, report)
         if len(expected) != int(r["Sbytes"]) - 10 * sum(x["action"] == "RENAME" for x in rows):
             report("Sbytes discrepancy " + str(len(expected) - int(r["Sbytes"])))
-        if args.coordinated and args.group in ("profile", "width") and b"ClosedProfile" in expected:
+        if args.coordinated and owners[name] in ("profile", "width") and b"ClosedProfile" in expected:
             expected = expected.replace(b"ClosedProfile", b"Profile")
             coordinated += 1
         if name not in actual:
             report("absent")
             continue
         result = read(proc, tip + ":src/" + name + ".lean") if tip else expected
-        keep = (args.retain_cells and args.group == "product"
+        keep = (args.retain_cells and owners[name] == "product"
                 and name in {"Uniform2752FinalPProductScalarCellsC", "Uniform2752FinalPProductScalarCellsE"}
                 and blob(result) == r["mainBlob"])
         if keep:
@@ -237,7 +248,7 @@ def audit(args, proc):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("group", choices=GROUPS)
+    parser.add_argument("group", help="one or more names joined with + from " + ", ".join(PINS))
     parser.add_argument("rev", nargs="?", help="omit for reference-only preflight")
     parser.add_argument("--coordinated", action="store_true",
                         help="require Profile in both profile and width instead of ClosedProfile")
