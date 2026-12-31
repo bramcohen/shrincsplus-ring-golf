@@ -4,7 +4,7 @@ Use the namespace and opens of R3uCalls2752 at
 `bramcohen/astra-w17-reader-calls` `a4561e219`. The question is
 whether all actual failed visits can be installed as zeros for a fixed
 successful cylinder family. The answer depends only on the selector,
-even if the cylinder family contains redundant witnesses.
+without having to identify its selected output.
 
 ## Local characterization
 
@@ -27,10 +27,12 @@ theorem filtered_iff :
 Unfold Cylinders.select in the forward direction of separate_iff_none.
 If some witness exists, take its output o, cylinder r, success proof
 and matchesBlock proof. SeparateFrom applied to these contradicts
-run. Otherwise the dependent conditional gives none. Conversely, for
-any matching success, Cylinders.select_of_success gives some o.
-Assuming run gives none by the right side, which contradicts the
-disjoint constructors. No uniqueness of witnesses is needed here.
+run. Otherwise the dependent conditional gives none. Conversely, given a matching success and run, apply the right
+side to get select v = none. Unfold select there. The witness
+⟨o,r,good,same⟩ selects the positive branch by dif_pos, contradicting
+disjointness of some and none. Cylinders.common would identify any
+two matching success records and outputs, but this proof needs
+only existence.
 
 For exact_zeros_iff take b.separate and rewrite the projections using
 the two equalities, giving SeparateFrom a run. Apply the equivalence
