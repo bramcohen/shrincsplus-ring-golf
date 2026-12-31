@@ -2322,3 +2322,8 @@ sha256 = "e1a5e363fd686defc9738756faad02b8d86ca501372b6f332a88e1f556e9720a"
 note = "ProductSegments2752.md"
 line_count = 18
 sha256 = "90a9ed37910eadf3ccc2c7ba2e075c2e08648e2b14da0a5f9bb38d504971989b"
+
+[ProductGroups2752]
+note = "ProductGroups2752.md"
+line_count = 23
+sha256 = "5054865038b62ecd1064075a35c42b102f25e0302105d473027a2f97a8a321dd"
