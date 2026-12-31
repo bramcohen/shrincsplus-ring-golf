@@ -222,3 +222,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.196 | Ordered issued receipt 34a4b7d86 pending queue | 2 | astra-w21 | medium | ea4039063 ReaderOwnerOrdered2752.md | 0 | +3410 | 0 |
 | W21.197 | Marked ordered catalog d2520b84a pending queue | 2 | astra-w21 | medium | 179517b90 ReaderOwnerMarked2752.md | 0 | +5398 | 0 |
 | W21.198 | Catalog rank extraction 8d5191e3f pending queue | 2 | astra-w21 | medium | 25aaf4e89 ReaderOwnerRanks2752.md | 0 | +3182 | 0 |
+| W21.199 | Fixed owner start 8a706898c pending queue | 2 | astra-w21 | medium | 5f99442b8 ReaderOwnerStart2752.md | 0 | +3574 | 0 |
