@@ -1,14 +1,14 @@
 # Proof steps for security at 2,752 bytes
 
-**4865 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**4874 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone A reached. Working toward milestone B.** 216 steps at stages 0–1 still block it.
+**Milestone A reached. Working toward milestone B.** 210 steps at stages 0–1 still block it.
 
 A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means all paper arguments have been audited.
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 216 | 917 | 1,965 |
+| Blocking steps | 0 | 210 | 911 | 1,968 |
 
 ## Resource totals
 
@@ -26,18 +26,18 @@ are planning targets. Sum sibling allocations only. Each worker has
 | Stage | Evidence | Steps |
 |---|---|---:|
 | 0 | Unresolved stub | 0 |
-| 1 | Approach known | 216 |
+| 1 | Approach known | 210 |
 | 2 | Estimate or numbers checked | 701 |
-| 3 | Paper written | 1048 |
+| 3 | Paper written | 1057 |
 | 4 | Paper audited | 639 |
-| 5 | Lean written | 1508 |
+| 5 | Lean written | 1514 |
 | 6 | Lean validated on main | 753 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 2834 |
+| low | 2840 |
 | med | 1594 |
-| high | 437 |
+| high | 440 |
 
 ## Coverage by section
 
@@ -46,7 +46,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | Section | Steps | Stubs | Written (5) | Validated (6) | High risk | Terminal at 1–5 |
 |---|---:|---:|---:|---:|---:|---:|
 | 0. Scope | 1 | 0 | 0 | 0 | 1 | 0 |
-| 1. Security and its inputs | 773 | 0 | 152 | 445 | 95 | 273 |
+| 1. Security and its inputs | 782 | 0 | 158 | 445 | 98 | 282 |
 | 2. Physical cache and menu | 331 | 0 | 192 | 0 | 7 | 223 |
 | 3. Heavy bill | 517 | 0 | 196 | 25 | 24 | 375 |
 | 4. Measure and lookup | 496 | 0 | 140 | 0 | 139 | 265 |
@@ -219,10 +219,13 @@ for review and does not authorize spending margin.
 | 1.1.1.5.7 | R2 — compare the old-width prefix and retained prefix only at actually shared indices | 1.1.1.5 | 3 | astra-w23 | med | M | [ReaderShortListsLog](ReaderShortListsLog2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.5.7.1 | Bound addresses before the old cap | 1.1.1.5.7 | 3 | astra-w23 | med | M | [ReaderShortListsLog](ReaderShortListsLog2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.5.7.2 | Route the overhang through the explicit exhaustion alternative | 1.1.1.5.7 | 3 | astra-w23 | med | M | [ReaderShortListsLog](ReaderShortListsLog2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.5.8 | Supply the premises of recordedTop | 1.1.1.5 | 1 | astra-w23 | high | L | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.5.8.1 | Instantiate Calls for the installed capped traversal | 1.1.1.5.8 | 1 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 and [LeanRemaining](LeanRemaining2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.5.8.2 | Prove the zero-to-run implication for this row of RecordedZeros | 1.1.1.5.8 | 1 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 and [LeanRemaining](LeanRemaining2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.5.8 | Use the common call family sep.calls for the top row given exact failed-visit separation and bank inclusion | 1.1.1.5 | 3 | astra-w23 | high | L | [VisitSelector](VisitSelector2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.5.8.1 | Install paidVisit as zero at ht2 while preserving all successful cylinders via SeparateVisits.calls | 1.1.1.5.8 | 5 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.5.8.2 | Project top from sep.visits.records to obtain the recorded zero implication | 1.1.1.5.8 | 5 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.5.8.3 | Show Bank.book is a subset of the common domain | 1.1.1.5.8 | 3 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 and [LeanRemaining](LeanRemaining2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.5.8.4 | For ht2 prove a matched successful cylinder on the actual tagged block forces treeRun to return successPC | 1.1.1.5.8 | 1 | astra-w23 | high | M | [VisitSelector](VisitSelector2752.md) and bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.5.8.5 | Equate separation at ht2 with selector absence at every failed visit | 1.1.1.5.8 | 3 | astra-w23 | low | S | [VisitSelector](VisitSelector2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.5.8.6 | Check exact zero coverage and avoid restricting the failure row by an unproved old predicate | 1.1.1.5.8 | 3 | astra-w23 | low | S | [VisitSelector](VisitSelector2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.6 | fs — prove UpperFacts for each suffix replacement at level 2 given RecordedZeros and book inclusion | 1.1.1 | 5 | astra-w23 | high | L | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.6.1 | sp — split the row draw into independent parts | 1.1.1.6 | 5 | astra-w23 | med | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.6.2 | short — specify the insufficient-draw event | 1.1.1.6 | 5 | astra-w23 | med | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -233,10 +236,13 @@ for review and does not authorize spending margin.
 | 1.1.1.6.7 | R2 — compare the old-width prefix and retained prefix only at actually shared indices | 1.1.1.6 | 3 | astra-w23 | med | M | [ReaderShortListsLog](ReaderShortListsLog2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.6.7.1 | Bound addresses before the old cap | 1.1.1.6.7 | 3 | astra-w23 | med | M | [ReaderShortListsLog](ReaderShortListsLog2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.6.7.2 | Route the overhang through the explicit exhaustion alternative | 1.1.1.6.7 | 3 | astra-w23 | med | M | [ReaderShortListsLog](ReaderShortListsLog2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.6.8 | Supply the premises of recordedSuffix | 1.1.1.6 | 1 | astra-w23 | high | L | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.6.8.1 | Instantiate Calls for the installed capped traversal | 1.1.1.6.8 | 1 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 and [LeanRemaining](LeanRemaining2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.6.8.2 | Prove the zero-to-run implication for this row of RecordedZeros | 1.1.1.6.8 | 1 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 and [LeanRemaining](LeanRemaining2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.6.8 | Use the common call family sep.calls for the suffix row given exact failed-visit separation and bank inclusion | 1.1.1.6 | 3 | astra-w23 | high | L | [VisitSelector](VisitSelector2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.6.8.1 | Install paidVisit as zero at ht1 while preserving all successful cylinders via SeparateVisits.calls | 1.1.1.6.8 | 5 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.6.8.2 | Project suffix from sep.visits.records to obtain the recorded zero implication | 1.1.1.6.8 | 5 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.6.8.3 | Show Bank.book is a subset of the common domain | 1.1.1.6.8 | 3 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 and [LeanRemaining](LeanRemaining2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.6.8.4 | For ht1 prove a matched successful cylinder on the actual tagged block forces treeRun to return successPC | 1.1.1.6.8 | 1 | astra-w23 | high | M | [VisitSelector](VisitSelector2752.md) and bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.6.8.5 | Equate separation at ht1 with selector absence at every failed visit | 1.1.1.6.8 | 3 | astra-w23 | low | S | [VisitSelector](VisitSelector2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.6.8.6 | Check exact zero coverage and avoid restricting the failure row by an unproved old predicate | 1.1.1.6.8 | 3 | astra-w23 | low | S | [VisitSelector](VisitSelector2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.7 | fb — prove UpperFacts for each branch replacement at level 1 given RecordedZeros and book inclusion | 1.1.1 | 5 | astra-w23 | high | L | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.7.1 | sp — split the row draw into independent parts | 1.1.1.7 | 5 | astra-w23 | med | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.7.2 | short — specify the insufficient-draw event | 1.1.1.7 | 5 | astra-w23 | med | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -247,10 +253,13 @@ for review and does not authorize spending margin.
 | 1.1.1.7.7 | R2 — compare the old-width prefix and retained prefix only at actually shared indices | 1.1.1.7 | 3 | astra-w23 | med | M | [ReaderShortListsLog](ReaderShortListsLog2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.7.7.1 | Bound addresses before the old cap | 1.1.1.7.7 | 3 | astra-w23 | med | M | [ReaderShortListsLog](ReaderShortListsLog2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.7.7.2 | Route the overhang through the explicit exhaustion alternative | 1.1.1.7.7 | 3 | astra-w23 | med | M | [ReaderShortListsLog](ReaderShortListsLog2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.7.8 | Supply the premises of recordedBranch | 1.1.1.7 | 1 | astra-w23 | high | L | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.7.8.1 | Instantiate Calls for the installed capped traversal | 1.1.1.7.8 | 1 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 and [LeanRemaining](LeanRemaining2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.7.8.2 | Prove the zero-to-run implication for this row of RecordedZeros | 1.1.1.7.8 | 1 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 and [LeanRemaining](LeanRemaining2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.7.8 | Use the common call family sep.calls for the branch row given exact failed-visit separation and bank inclusion | 1.1.1.7 | 3 | astra-w23 | high | L | [VisitSelector](VisitSelector2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.7.8.1 | Install paidVisit as zero at ht0 while preserving all successful cylinders via SeparateVisits.calls | 1.1.1.7.8 | 5 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.7.8.2 | Project branch from sep.visits.records to obtain the recorded zero implication | 1.1.1.7.8 | 5 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.7.8.3 | Show Bank.book is a subset of the common domain | 1.1.1.7.8 | 3 | astra-w23 | high | M | bramcohen/astra-w17-reader-calls `a4561e219` R3uFacts2752 and [LeanRemaining](LeanRemaining2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.7.8.4 | For ht0 prove a matched successful cylinder on the actual tagged block forces treeRun to return successPC | 1.1.1.7.8 | 1 | astra-w23 | high | M | [VisitSelector](VisitSelector2752.md) and bramcohen/astra-w17-reader-calls `a4561e219` R3uCalls2752, R3uVisits2752 and R3uFacts2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.7.8.5 | Equate separation at ht0 with selector absence at every failed visit | 1.1.1.7.8 | 3 | astra-w23 | low | S | [VisitSelector](VisitSelector2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.7.8.6 | Check exact zero coverage and avoid restricting the failure row by an unproved old predicate | 1.1.1.7.8 | 3 | astra-w23 | low | S | [VisitSelector](VisitSelector2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.8 | fo — prove OwnerFacts for each owner replacement at level 0 given the ownerOfOrders inputs | 1.1.1 | 5 | astra-w23 | high | L | bramcohen/astra-w19-r3o `230eb322a` ReaderOwnerIssue2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.8.1 | sp — split the row draw into independent parts | 1.1.1.8 | 5 | astra-w23 | med | M | bramcohen/astra-w19-r3o `230eb322a` ReaderOwnerIssue2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.8.2 | short — specify the insufficient-draw event | 1.1.1.8 | 5 | astra-w23 | med | M | bramcohen/astra-w19-r3o `230eb322a` ReaderOwnerIssue2752 | — | @G3.5 | @G3.5 | @G3.5 | — |
