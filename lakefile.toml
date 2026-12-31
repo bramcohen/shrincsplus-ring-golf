@@ -9961,6 +9961,7 @@ globs = [
   "Uniform2752NonceReplayFields",
   "Uniform2752NonceRequestPaths",
   "Uniform2752NonceReturnBlocked",
+  "Uniform2752NonceReturnBytes",
   "Uniform2752NonceReturnChoice",
   "Uniform2752NonceReturnFields",
   "Uniform2752NonceReturnPack",
