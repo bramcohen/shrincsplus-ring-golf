@@ -144,3 +144,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.118 | Audit five valid report losses across all staged minifier paths | 2 | astra-w21 | medium | 35e2b8995 ReaderReportRepair2752.md | 0 | 0 | 0 |
 | W21.119 | Carrier inverse lane_single and phi_single transcription 7f08d4bf5 | 2 | astra-w21 | medium | 33c807d1d ReaderCarrierInverse2752.md | 0 | 0 | 0 |
 | W21.120 | Late kernel pad_iff and late_iff transcription a9d7c0ed6 | 2 | astra-w21 | medium | 34c2be065 ReaderLateBudget2752.md | 0 | 0 | 0 |
+| W21.121 | Pair proposal 32b94b58f with 36 unchanged checks overlapping W19.15 and W19.17 | 2 | astra-w21 | medium | b14dc49b2 ReaderPairProposal2752.md | 0 | 0 | 0 |
