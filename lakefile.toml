@@ -9906,6 +9906,7 @@ globs = [
   "Uniform2752NonceInputs",
   "Uniform2752NonceInstalled",
   "Uniform2752NonceIsolated",
+  "Uniform2752NonceIsolatedBank",
   "Uniform2752NonceIssuedInputs",
   "Uniform2752NonceIssuedPay",
   "Uniform2752NonceIssuedService",
