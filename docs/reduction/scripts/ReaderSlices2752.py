@@ -60,6 +60,7 @@ def main():
     for key in sorted(counts):
         digest.update((repr((*key,counts[key]))+'\n').encode())
     print(total,digest.hexdigest())
+    return counts
 
 
 if __name__=='__main__':
