@@ -90,3 +90,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.64 | Share adjacent Product prefixes within each offer cut after W21.63 | 3 | astra-w21 | high | 57a9862d1 ReaderPrefix2752.md | 0 | +14000 | −150 |
 | W21.65 | Transpose FullLowShape4 and 5 and check grouping by center beyond W21.55 | 3 | astra-w21 | high | 1a848a9ca ReaderCenter2752.md | 0 | +30000 | −400 |
 | W21.66 | Group FullLowShape0 through 3 by entrant using W21.65 helpers | 3 | astra-w21 | high | 9e9bef727 ReaderEntrant2752.md | 0 | +16000 | −350 |
+| W21.67 | Reuse scalar selector totals after ScalarSuffix on selectorBill only | 3 | astra-w21 | high | b672fff03 ReaderSelector2752.md | 0 | +18000 | −150 |
