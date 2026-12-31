@@ -62,7 +62,7 @@ serial = sum(cpu[m] for m in solo)
 print('exclusive', (worker + serial)/2, (worker + serial)/2 - 36000)
 print('exclusive Product only', (sum(cpu.values())+serial)/2)
 goal = (5328296*60 + 1676323*60 + 577281*50 + 553465*30)/D(10000)
-print('redesign', goal, 72000 - worker + goal - (1950-600-100+5+20+15+16))
+print('redesign', goal, 72000 - worker + goal - (1950-600-100+5+20+15+16+30+2))
 print('missing names', len(product - sizes.keys()))
 
 assert value == 33469859
@@ -76,10 +76,18 @@ for label, extra in [
     ('sign blocks', 39089-2048),
     ('spacing', 307705//2),
     ('open and options', 148665+35958-32*766-97565),
+    ('unused expected', 27576+86769),
+    ('stripe', 140562+78890),
+    ('rim bucket', 229006-169000),
+    ('edge block', 44149-8386),
+    ('scalar suffix', 282582-113033-24549),
+    ('residual proof', 111203-61203),
+    ('residual names', 83428//2),
+    ('operators', 122939//2),
 ]:
     value -= extra
     print(label, extra, value, 32*2**20-value)
-assert value == 32227842
+assert value == 31500093
 room = D('6897.5847575') - D('1043.53')
 print('no LC room', room, 'PB rounded deficits', [v-room for v in (34769,39979,47436)])
 
@@ -87,3 +95,10 @@ for model, area in [('mixed regular', '10410.47'), ('mixed aligned sparse', '898
                     ('variable 150', '8127.552'), ('variable 300', '8914.858')]:
     print(model, 'area CPU', area, 'optimistic and central gaps',
           [v-room + D(area)-D('6083.53') for v in (34769,39979)])
+
+for a,b in [('1.5','1'), ('2','1.5'), ('3','2')]:
+    x = D('8930.18') + D('1914.59') + D('.20')*D('17238.08') + 3000 + D('55749.16')*(
+        D('.5')*D(a)*65462/64080*77246/844460 + D('.25')*89283/376365
+        + D('.25')*D(b)*62480/62208*1324128/4572309)
+    y = x + (x-D('11939.73'))/32
+    print('paired', a, b, y, 'deficit', y-room, 'mixed variable', y-room+D('8127.552')-D('6083.53'))

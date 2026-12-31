@@ -1,7 +1,7 @@
 # Joint gate verdict at 2752
 
 **The paper plan does not fit.** The optimistic source targets
-now clear 32 MiB for the two roots alone by 1326590 B.
+now clear 32 MiB for the two roots alone by 2054339 B.
 All missing suppliers must fit in that space or displace other code.
 Even the optimistic coverage scenario with Product redesigned exceeds
 ten hours. The historical partial workload exceeds ten hours before
@@ -11,7 +11,7 @@ by this table.
 
 | Gate | Best compatible scenario priced here | Gap to limit | Structural alternative and security price |
 |---|---|---|---|
-| Source ≤ 33554432 B | 32227842 B after S11 and the replacements below | **1326590 B spare** before additional suppliers, forced splits and packaging | All cuts in this subtotal spend 0 μG. Start with shared Alias29Check proofs, the two End rewrites and shared image literals. |
+| Source ≤ 33554432 B | 31500093 B after S11 and the replacements below | **2054339 B spare** before additional suppliers, forced splits and packaging | All cuts in this subtotal spend 0 μG. Start with shared Alias29Check proofs, the two End rewrites and shared image literals. |
 | Clean build, export and replay ≤ 36000 wall s on two CPUs | 114442.56 worker s, ideal 57221.28 wall s, partial workload only | **21221.28 s over** even with perfect overlap. With the six exclusive jobs below, approximately **24793.59 s over** in that scheduling model | Heavy total ≤ 713.49 μG and low changes within the direct balance below. New Product checks target 46574.514 CPU s less at 0 extra μG. |
 | Group ≤ 24 GiB without swap | Six exclusive Product jobs, otherwise pairs. Historical Product process sums ≤ 19.924 GiB. With a hypothetical 4 GiB for all else, ≤ 23.924 GiB | **Unknown** on the whole verifier. Only 0.076 GiB modeled headroom with that allowance. Unrestricted top pair exceeds the gate by 7.442 GiB before sharing | Split scalar cells and FullLow shape checks, or serialize oversized jobs, 0 μG. A single verifier batch has unknown peak. |
 
@@ -41,6 +41,14 @@ nor their byte count implies any checking speedup.
 | Signer block sharing after image trim | 37041 | −1110192 | medium |
 | Residual spacing after exclusions | 153852 | −1264044 | medium |
 | Common open and option commands | 62546 | −1326590 | medium to high |
+| Unused expected lists beyond row 2 | 114345 | −1440935 | low |
+| Single Reduced dispatcher and stripe constructors | 219452 | −1660387 | medium |
+| Rim buckets replacing row 18 | 60006 | −1720393 | high |
+| Edge table beyond row 9 | 35763 | −1756156 | medium |
+| [Scalar suffix](ScalarSuffix2752.md) beyond row 7 | 145000 | −1901156 | medium |
+| [Residual proof bodies](ResidualProof2752.md) | 50000 | −1951156 | high |
+| Short names outside those modules | 41714 | −1992870 | high |
+| Additional operator spacing | 61469 | −2054339 | medium |
 
 Use SourceStructure2752 at f5ee41038 on bramcohen/astra-w20-census.
 Those twenty sensitivities total 9642000 B. Replace its **entire**
@@ -111,6 +119,20 @@ of open commands and 35958 of options less 32 per repeat, leaving
 S7 covers namespace lines and spacing excludes both commands. Validate
 name resolution, local effects and order after the final merge.
 
+RimUnusedExpected2752 at a93f585b4 reserves 40% of the 190575 B
+remaining after the early encoding. RimRankShare2752 at 77cf0efc4
+replaces the smaller dispatcher by Stripe and shares its constructors,
+charging 30 extra worker seconds. RimBucketShare2752 at 5a3ef33a6
+replaces 169000 B by 229006 B. EdgeBlockFold2752 at 70a505627
+reserves 8386 B of 44149 B and charges two more seconds. The TrimSmall
+fallback at d17e26ed6 would reduce spare space by 17509 B.
+For names use only NonceNames2752 at fcd5ddcb4 on the reduced scope
+in ResidualProof. Do not combine with ReaderNames, ReaderShortNames
+or ReaderTerminals. Reprice headers if proof deletions split a run.
+SignerResourceTrade2752 at 7eb87f6e8 adds half of 122939 B on
+operators and selected signer spacing. Count no whitespace in the
+proof-body estimate. Its separate 165649 B outside S is excluded.
+
 ### Changes outside that subtotal
 
 Use a union of surviving modules with each replacement charged once.
@@ -174,9 +196,9 @@ StepG, StepG, scalar work and system respectively. Target 60%, 60%,
 50% and 30% cuts via shared range checks and packed comparisons,
 guard representatives with per-pair validation, the folded maximum
 and reduced imports. Applying the percentages before rounding gives
-46574.514 CPU s. The remaining family pilots have 1950 − 600 − 100 + 5 + 20 + 15 + 16 = 1306
+46574.514 CPU s. The remaining family pilots have 1950 − 600 − 100 + 5 + 20 + 15 + 16 + 30 + 2 = 1338
 extra seconds of ceilings. If all those ceilings are used and all
-speed targets hold, only 2825.96 CPU seconds remain for omissions
+speed targets hold, only 2793.96 CPU seconds remain for omissions
 and scheduling losses. Recompute the six exclusive durations after
 the redesign. Leaving them unchanged costs 7144.63 idle CPU seconds
 and already exhausts that allowance.
@@ -215,6 +237,34 @@ seconds for 6500 B in the corresponding supplier. It is excluded
 until the common G2 front and G4.1 are reconciled. Likewise the
 signer import change in ReaderSignerImports2752 at 0ee8dd0c5 needs
 a count of merged launches that actually lose the import.
+
+### Paired widths as a separate timing scenario
+
+ReaderWidth2752 at 065cbb50c combines Fuse and ReaderStride with
+suffix sharing. Use 77246 contracts, 89283 offers and 1324128
+merged terms with the original denominators and the missing cell
+correction. The [Fuse audit](AuditBatchFuse2752.md) isolates the
+second sum. ScalarSuffix supplies the rebuilt radius equality
+required by the paired route. Recheck that equality if changing
+the continuation. Replace the original PB time in full.
+
+| Cost multipliers a,b | Product CPU s | Over at 56 regular D16 | Over at mixed 60 variable 150 |
+|---|---:|---:|---:|
+| 1.5, 1 | 29079.05 | 23225.00 | 25269.02 |
+| 2, 1.5 | 32512.41 | 26658.36 | 28702.38 |
+| 3, 2 | 37288.86 | 31434.81 | 33478.83 |
+
+All gaps are CPU s before 7373r and omissions. Reserve up to
+16000 + 12000 + 16000 B for Fuse, stride and width sharing
+beyond the original design if no proof allowance remains.
+[Late masking](BatchLateMask2752.md) and NonceProductDense2752
+at 0e28f3032 each add 8000 B if used, with no extra timing credit.
+The alternative stride of NonceProductStride2752 at 657f0d44e
+requires different counts. LaunchBundles2752 at 3dd96b4d7 uses
+an LC-based schedule. Keep its time separate. Its S header estimate
+443650 B replaces the overlapping window model if adopted. The
+extra 1858 source names it identifies need a fresh union and reachability
+check. They are absent from the partial coverage test.
 
 ## Memory and replay
 
