@@ -2165,3 +2165,11 @@ sha256 = "a5ef8e06a5db53af1af1930c652f55bca719e3d920a4fefb656b9af52952aa8b"
 [RankReuse2752]
 note = "RankReuse2752.md"
 missing = "The two-root graph, source sizes and four trial modules are external inputs"
+
+[TrialUnion2752]
+note = "TrialUnion2752.md"
+missing = "The residual and trial sources are external inputs"
+
+[RoleComparison2752]
+note = "RoleComparison2752.md"
+missing = "The two pinned count ledgers and residual extracts are external inputs"
