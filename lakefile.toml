@@ -9852,6 +9852,7 @@ globs = [
   "Uniform2752NonceBuilderCoefficients",
   "Uniform2752NonceBuilderInputs",
   "Uniform2752NonceBuilderSchedule",
+  "Uniform2752NonceBuilderStart",
   "Uniform2752NonceBuilderWalk",
   "Uniform2752NonceCache",
   "Uniform2752NonceCacheGrid",
