@@ -82,18 +82,24 @@ theorem Receipt.At.entryMatches (a : l.At s w m q z) : l.Matches l.entry q := by
       then l.entry.saved i h else 0) = _
     rw [dif_pos hi] <;> rfl
 
-def backed (s : Source V) (D : Finset Query) (q : TicketRow.Key) (row : TicketRow) : Prop :=
-  ∃ (v : Trial Empty) n y (r : Receipt), s.Reached D v n y ∧ q = issuedKey v n y ∧
-    r.At s v n q y ∧ Traced r ∧ r.Matches row q
+/-- The rule is fixed before selecting any catalog row. See ReaderBackedPredicate2752. -/
+abbrev ReceiptRule := Trial Empty → Message → Signature size → Receipt → Prop
+def anyReceipt : ReceiptRule := fun _ _ _ _ => True
 
-def reachedTable (s : Source V) (D : Finset Query) : TicketRow.Table := fun q =>
+def backedBy (s : Source V) (D : Finset Query) (rule : ReceiptRule) (q : TicketRow.Key) (row : TicketRow) : Prop :=
+  ∃ (v : Trial Empty) n y (r : Receipt), s.Reached D v n y ∧ q = issuedKey v n y ∧
+    r.At s v n q y ∧ Traced r ∧ rule v n y r ∧ r.Matches row q
+
+def reachedTableBy (s : Source V) (D : Finset Query) (rule : ReceiptRule) : TicketRow.Table := fun q =>
   if s.catalogGuard q then
-    if h : ∃ row, s.backed D q row then some h.choose else none
+    if h : ∃ row, s.backedBy D rule q row then some h.choose else none
   else none
 
-theorem reachedHit {row : TicketRow} (hit : s.reachedTable D q = some row) :
-    s.catalogGuard q ∧ s.backed D q row := by
-  unfold reachedTable at hit
+variable {rule : ReceiptRule}
+
+theorem reachedHitBy {row : TicketRow} (hit : s.reachedTableBy D rule q = some row) :
+    s.catalogGuard q ∧ s.backedBy D rule q row := by
+  unfold reachedTableBy at hit
   split at hit
   · rename_i activeQ
     split at hit
@@ -103,12 +109,49 @@ theorem reachedHit {row : TicketRow} (hit : s.reachedTable D q = some row) :
     · contradiction
   · contradiction
 
+theorem Reached.lookupBy (a : s.Reached D w m z) (atQ : l.At s w m (issuedKey w m z) z)
+    (trace : Traced l) (ok : rule w m z l) :
+    ∃ row, s.reachedTableBy D rule (issuedKey w m z) = some row := by
+  have h : ∃ row, s.backedBy D rule (issuedKey w m z) row :=
+    ⟨l.entry,w,m,z,l,a,rfl,atQ,trace,ok,atQ.entryMatches⟩
+  exact ⟨h.choose,by rw [reachedTableBy,if_pos (a.guard atQ),dif_pos h]⟩
+
+def ReachedComparisonsBy (s : Source V) (D : Finset Query) (rule : ReceiptRule) : Prop :=
+  ∀ (w v : Trial Empty) m n z y, s.Reached D w m z → s.Reached D v n y →
+    ∀ q, q = issuedKey w m z → q = issuedKey v n y →
+    ∀ l r : Receipt, l.At s w m q z → r.At s v n q y →
+      Traced l → Traced r → rule w m z l → rule v n y r → l.Shared r → l.Comparisons r
+
+theorem Reached.catalogBy (a : s.Reached D w m z)
+    (produce : ∃ l : Receipt, l.At s w m (issuedKey w m z) z ∧ Traced l ∧ rule w m z l)
+    (compare : s.ReachedComparisonsBy D rule) :
+    s.CatalogProof D w m z (s.reachedTableBy D rule) := by
+  obtain ⟨l,atQ,tl,pl⟩ := produce
+  obtain ⟨row,hit⟩ := a.lookupBy (rule := rule) atQ tl pl
+  obtain ⟨v,n,y,r,b,eq,atR,tr,pr,c⟩ := (reachedHitBy hit).2
+  exact ⟨l,atQ,tl,row,hit,.inr ⟨v,n,y,r,b.fit,b.out,b.kept,eq,atR,tr,c,
+    fun x y₁ => compare w v m n z y a b _ rfl eq l r atQ atR x y₁ pl pr⟩⟩
+
+#print axioms reachedHitBy
+#print axioms Reached.lookupBy
+#print axioms Reached.catalogBy
+
+def backed (s : Source V) (D : Finset Query) (q : TicketRow.Key) (row : TicketRow) : Prop :=
+  ∃ (v : Trial Empty) n y (r : Receipt), s.Reached D v n y ∧ q = issuedKey v n y ∧
+    r.At s v n q y ∧ Traced r ∧ r.Matches row q
+
+def reachedTable (s : Source V) (D : Finset Query) : TicketRow.Table :=
+  s.reachedTableBy D anyReceipt
+
+theorem reachedHit {row : TicketRow} (hit : s.reachedTable D q = some row) :
+    s.catalogGuard q ∧ s.backed D q row := by
+  obtain ⟨guard,v,n,y,r,b,eq,atR,tr,_,c⟩ := reachedHitBy (s := s) (D := D) (rule := anyReceipt) hit
+  exact ⟨guard,v,n,y,r,b,eq,atR,tr,c⟩
+
 theorem Reached.lookup (a : s.Reached D w m z) (atQ : l.At s w m (issuedKey w m z) z)
     (trace : Traced l) :
-    ∃ row, s.reachedTable D (issuedKey w m z) = some row := by
-  have h : ∃ row, s.backed D (issuedKey w m z) row :=
-    ⟨l.entry,w,m,z,l,a,rfl,atQ,trace,atQ.entryMatches⟩
-  exact ⟨h.choose,by rw [reachedTable,if_pos (a.guard atQ),dif_pos h]⟩
+    ∃ row, s.reachedTable D (issuedKey w m z) = some row :=
+  a.lookupBy (rule := anyReceipt) atQ trace trivial
 
 def ReachedComparisons (s : Source V) (D : Finset Query) : Prop :=
   ∀ (w v : Trial Empty) m n z y, s.Reached D w m z → s.Reached D v n y →
@@ -121,10 +164,8 @@ theorem Reached.catalog (a : s.Reached D w m z)
     (compare : s.ReachedComparisons D) :
     s.CatalogProof D w m z (s.reachedTable D) := by
   obtain ⟨l,atQ,tl⟩ := produce
-  obtain ⟨row,hit⟩ := a.lookup atQ tl
-  obtain ⟨v,n,y,r,b,eq,atR,tr,c⟩ := (reachedHit hit).2
-  exact ⟨l,atQ,tl,row,hit,.inr ⟨v,n,y,r,b.fit,b.out,b.kept,eq,atR,tr,c,
-    compare w v m n z y a b _ rfl eq l r atQ atR⟩⟩
+  exact a.catalogBy (rule := anyReceipt) ⟨l,atQ,tl,trivial⟩
+    (fun w v m n z y a b q e f l r al ar tl tr _ _ => compare w v m n z y a b q e f l r al ar tl tr)
 
 #print axioms Reached.guard
 #print axioms Receipt.At.entryMatches
@@ -138,8 +179,38 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆ D) (Q : ℕ)
 
+section
+variable (rule : ReturnChoice.Source.ReceiptRule)
+
+def withReachedCatalogBy : DirectData (Member F T a D R) :=
+  {d with catalog := fun t => (issuedSource d hb Q t).reachedTableBy D rule}
+
+variable (t : Member F T a D R)
+
+theorem issuedSource_unchangedBy :
+    issuedSource (withReachedCatalogBy d hb Q rule) hb Q t = issuedSource d hb Q t := rfl
+
+theorem reachedRowsBy :
+    (directRows (withReachedCatalogBy d hb Q rule) hb t).signing.rows =
+      (issuedSource d hb Q t).reachedTableBy D rule := rfl
+
+theorem catalogAtMemberBy {w : Trial Empty} {m : Message} {z : Signature size}
+    (reach : (issuedSource d hb Q t).Reached D w m z)
+    (produce : ∃ l : ReturnChoice.Source.Receipt,
+      l.At (issuedSource d hb Q t) w m (issuedKey w m z) z ∧ ReturnChoice.Source.Traced l ∧ rule w m z l)
+    (compare : (issuedSource d hb Q t).ReachedComparisonsBy D rule) :
+    (issuedSource (withReachedCatalogBy d hb Q rule) hb Q t).CatalogProof D w m z
+      (directRows (withReachedCatalogBy d hb Q rule) hb t).signing.rows := by
+  rw [issuedSource_unchangedBy,reachedRowsBy]
+  exact reach.catalogBy produce compare
+
+#print axioms issuedSource_unchangedBy
+#print axioms reachedRowsBy
+#print axioms catalogAtMemberBy
+end
+
 def withReachedCatalog : DirectData (Member F T a D R) :=
-  {d with catalog := fun t => (issuedSource d hb Q t).reachedTable D}
+  withReachedCatalogBy d hb Q ReturnChoice.Source.anyReceipt
 
 variable (t : Member F T a D R)
 

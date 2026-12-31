@@ -1,0 +1,83 @@
+import Uniform2752NonceSelectedLower
+
+/-! Compare the paid receipts used to back this particular catalog.
+See ReaderBackedPredicate2752. -/
+namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open Uniform2754.Compiler
+open CappedWriter (Trial size)
+open Uniform2752.Reader.PM
+open _root_.Alias29.U2752
+open _root_.Alias29.U2752.Signer.Scan
+open _root_.Alias29.U2752.Signer.Scan.Attached (threeWords)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (PaidKept)
+open _root_.Alias29.U2754.Images
+open ReaderService (TicketRow)
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 24000
+set_option exponentiation.threshold 10000
+set_option synthInstance.maxSize 35000
+set_option synthInstance.maxHeartbeats 200000
+attribute [local irreducible] Bank.book
+
+namespace ReturnChoice.Source
+variable {V : Type} {D : Finset Query} {s : Source V} {l r : Receipt}
+  {w v : Trial Empty} {m n : Message} {z y : Signature size} {q : TicketRow.Key}
+
+open _root_.Alias29.U2752.Signer.PackValue (addr)
+open PathWire (profile topNode)
+open Reveal.Opening (quarter)
+open Receipt (menuWords)
+
+def paidReceipt : ReceiptRule := fun _ _ _ l => PaidKept l.x
+
+structure Receipt.PaidCells (l r : Receipt) : Prop where
+  saved : ∀ j, j = 1 ∨ 4 ≤ j ∧ j < 48 → threeWords l.v r.v (addr j)
+  left : menuWords l.tipAt r.tipAt l.leftPtr r.leftPtr
+  right : menuWords l.tipAt r.tipAt l.rightPtr r.rightPtr
+  ring : l.tipAt.getWord32 (quarter l.tipAt + 48) = r.tipAt.getWord32 (quarter r.tipAt + 48)
+  top : HT3.nonceValue l.d l.x.p.2.2.2.val = HT3.nonceValue r.d r.x.p.2.2.2.val ∧
+    HT3.label l.d l.x.p.2.2.2.val = HT3.label r.d r.x.p.2.2.2.val
+  topPath : ∀ j, j < PathWire.topCount (profile l.x.p) →
+    topNode l.x.p l.d j = topNode r.x.p r.d j
+  ownerPath : ∀ j, j ≤ OwnerPath.top (PathWire.owner (profile l.x.p)) →
+    l.ownNode j = r.ownNode j
+  matched : l.MatchedChoices r
+  marks : l.SelectedMarks r
+
+def ReachedPaidCells (s : Source V) (D : Finset Query) : Prop :=
+  ∀ (w v : Trial Empty) m n z y, s.Reached D w m z → s.Reached D v n y →
+    ∀ q, q = issuedKey w m z → q = issuedKey v n y →
+    ∀ l r : Receipt, l.At s w m q z → r.At s v n q y →
+      l.Calls → r.Calls → PaidKept l.x → PaidKept r.x → l.Shared r →
+        l.x.rowIndex = r.x.rowIndex → l.PaidCells r
+
+theorem paidComparisons (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
+    (pack : s.menu.chainPacket = (UpperWalk.undo s.raw s.hash D).packet hb)
+    (cells : s.ReachedPaidCells D) : s.ReachedComparisonsBy D paidReceipt := by
+  intro w v m n z y left right q e f l r al ar tl tr pl pr same
+  have c := cells w v m n z y left right q e f l r al ar
+    (Receipt.callsOf tl) (Receipt.callsOf tr) pl pr same same.row
+  obtain ⟨sel,bank⟩ := al.allSelected ar left right hb pack pl pr c.marks
+  have a : l.RemainingCells r :=
+    ⟨c.saved,c.left,c.right,bank,c.ring,c.top,c.topPath,c.ownerPath,c.matched,sel⟩
+  obtain ⟨answer,upper⟩ := same.callbacks (al.directReads left.fit hb fixed)
+    (ar.directReads right.fit hb fixed) c.matched.pairs sel
+  exact same.compareRemaining a answer upper
+
+theorem Reached.paidCatalog (a : s.Reached D w m z)
+    (produce : ∃ l : Receipt, l.At s w m (issuedKey w m z) z ∧ Traced l ∧ PaidKept l.x)
+    (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
+    (pack : s.menu.chainPacket = (UpperWalk.undo s.raw s.hash D).packet hb)
+    (cells : s.ReachedPaidCells D) :
+    s.CatalogProof D w m z (s.reachedTableBy D paidReceipt) :=
+  a.catalogBy (rule := paidReceipt) produce (paidComparisons hb fixed pack cells)
+
+#print axioms paidComparisons
+#print axioms Reached.paidCatalog
+end ReturnChoice.Source
+end
+end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
