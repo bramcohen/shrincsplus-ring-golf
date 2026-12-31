@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 472. Stages 0 (0), 1 (0), 2 (7), 3 (108), 4 (0), 5 (350), 6 (7). Risk low (206), med (225), high (41).
+Total 477. Stages 0 (0), 1 (0), 2 (7), 3 (113), 4 (0), 5 (350), 6 (7). Risk low (209), med (227), high (41).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -516,9 +516,14 @@ are already counted. Neither measurement certifies the final release.
 | 7.10.1.4 | Isolate 44870440 bytes in SecurityClose2752 reached through SignLogComplete2752 | 7.10.1 | 3 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (static import count) |
 | 7.10.1.5 | Project two signer import cuts and compute their effect when rejoined to the security graph | 7.10.1 | 3 | w2 | med | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md |
 | 7.10.1.6 | Account for generated dependencies and the full source union at integration | 7.10.1 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final integrated closure searched, none) |
+| 7.10.1.7 | Deduplicate 146 cited modules and four roots against the unchanged security graph in the projected overlay | 7.10.1 | 3 | w2 | med | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md |
+| 7.10.1.8 | Attribute 2276448 of the extra 3692818 evidence bytes to the six direct low table citations | 7.10.1 | 3 | w2 | low | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md |
+| 7.10.1.9 | Identify 64 potential shared menu and reader paths for group 3.1 before merging ledgers | 7.10.1 | 3 | w2 | med | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md |
 | 7.10.2 | Check the complete build within 10 hours | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md |
 | 7.10.2.1 | Check elapsed time through successful completion on the integrated commit using the signer time estimate | 7.10.2 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final run searched, none) |
 | 7.10.2.2 | Compare observed incomplete run duration with 36000 seconds | 7.10.2 | 3 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md |
+| 7.10.2.3 | Sum 607 matching durations in the projected increment and count missing observations | 7.10.2 | 3 | w2 | low | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md |
 | 7.10.3 | Check every module within 24 GiB | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md |
 | 7.10.3.1 | Check per-module peaks on the integrated run using the available signer RSS estimates | 7.10.3 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final peaks searched, none) |
 | 7.10.3.2 | Compare the available maximum resident set measurements with 25769803776 bytes | 7.10.3 | 3 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md |
+| 7.10.3.3 | Check the maximum of 616 sampled peaks in the projected increment | 7.10.3 | 3 | w2 | low | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md |
