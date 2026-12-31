@@ -10,7 +10,7 @@ import D1Schedule2752 as schedule
 sg = schedule.sg
 
 
-def main(exe):
+def main(exe,emit=None):
     assert __debug__
     digest = sha256()
     fields = full = aligned = sweeps = peak = 0
@@ -33,6 +33,8 @@ def main(exe):
         N = 2049-L
         left,right = [list(map(int,line.split())) for line in data.splitlines()]
         assert len(left)==len(right) and N<=len(left)<=2048
+        if emit is not None:
+            emit(lane,left,right)
         bill = sum(x*y for x,y in zip(left[:N],reversed(right[:N]),strict=True))
         digest.update(f"{L} {lane['tag']} {bill}\n".encode())
         size = D*P["S"]
