@@ -30,11 +30,11 @@ attribute [local irreducible] msg
 
 variable {h : Hash} {sk : SecretKey} {m : Message} {pk : PublicKey} {pg : Programs size}
     {d : Decoded h m} {es : History size} {need : Query → Prop}
-    {P : Point} {xs : List Answer} {y : Answer} {E : Prop}
+    {P : _root_.Alias29.U2754.DigestP.Point} {xs : List Answer} {y : Answer} {E : Prop}
 
 abbrev LogEntry (sz : Sizes) := (a : Message) × (SigningSpec sz).Range a
 
-def saltOf (d : Decoded h m) : Salt := (d.fields.salt.val : Nat)
+def saltOf (d : Decoded h m) : Short2755.Primary.RootGame.Counter92.Salt := (d.fields.salt.val : Nat)
 
 def Read (h : Hash) (es : History size) (q : Query) := Event.read q (h q) ∈ es
 
@@ -78,8 +78,8 @@ theorem same_bytes {k : Fin 4} {w v : Sig2752 k} (f : Fields w v) : pack w = pac
   have marks : (fun i : Fin 131 => (w.marks i).val) = (fun i => (v.marks i).val) := by
     funext i
     exact (lt_or_ge i.val 46).elim (f.mate i) (f.upper i)
-  have eq : fields w = fields v := by
-    unfold fields
+  have eq : _root_.Alias29.U2752.Wire.fields w = _root_.Alias29.U2752.Wire.fields v := by
+    unfold _root_.Alias29.U2752.Wire.fields
     rw [f.salt,f.guard,marks,f.lastTip,funext f.leafNonce,f.ringNonce,f.top,
       funext f.leaf,funext f.path]
   apply BitVec.eq_of_toNat_eq
@@ -92,13 +92,13 @@ field comparisons indexed by the particular verifier row endpoints. -/
 def SameOpening (pg : Programs size) (sk : SecretKey) (d : Decoded h m)
     (es : History size) (g : Game _root_.Alias29.Digest.Answer) (r : Starts) (T : DigTab)
     (S : StepsAt P xs y) : Prop :=
-  ∀ v, Event.issue m v ∈ es → chosen (config g) r T m = some (saltOf d) →
+  ∀ v, Event.issue m v ∈ es → Projection.chosen (config g) r T m = some (saltOf d) →
     ∃ w : Sig2752 (profileIndex d.digest),
       evalWithAnswerFn h (pg .sign (sk,m)) = some (pack w) ∧ (Ends S → Fields d.fields w)
 
 theorem no_issue (f : Machine pg sk h m pk d es need log)
     {S : StepsAt P xs y} (same : SameOpening pg sk d es g r T S) (ends : Ends S) :
-    ∀ v, Event.issue m v ∈ es → chosen (config g) r T m ≠ some (saltOf d) := by
+    ∀ v, Event.issue m v ∈ es → Projection.chosen (config g) r T m ≠ some (saltOf d) := by
   intro v hv hc
   have entry := f.issues v hv
   obtain ⟨w,hw,eq⟩ := same v hv hc
@@ -111,12 +111,12 @@ The upper reversal supplies start, table presence and the active place.
 Lower packet rules use the actual history membership at each call. -/
 structure Installed (pg : Programs size) (sk : SecretKey) (h : Hash) (m : Message)
     (d : Decoded h m) (es : History size) (need : Query → Prop)
-    (P : Point) (xs : List Answer) (y : Answer) (E : Prop)
+    (P : _root_.Alias29.U2754.DigestP.Point) (xs : List Answer) (y : Answer) (E : Prop)
     (g : Game _root_.Alias29.Digest.Answer) (r : Starts) (T : DigTab) where
   list_eq : xs = (historyCore (config g) r T es).sd
   answer_eq : y = (h (msg (saltOf d) m)).toFin
   present : (∀ q, need q → Read h es q) → T (saltOf d,m) = some y
-  covered : event P xs y → g.covered xs y
+  covered : Wide.Scan2754P.event P xs y → g.covered xs y
   alarm : Stopped.signal g (historyCore (config g) r T es) → E
   rows : (∀ q, need q → Read h es q) → PacketsAt P xs y need (Read h es)
   writer : ∀ actual : ∀ q, need q → Read h es q,
@@ -124,7 +124,7 @@ structure Installed (pg : Programs size) (sk : SecretKey) (h : Hash) (m : Messag
 
 theorem localRun (f : Machine pg sk h m pk d es need log)
     (u : Installed pg sk h m d es need P xs y E g r T) :
-    Nonempty (StepsAt P xs y) ∧ (event P xs y → E) := by
+    Nonempty (StepsAt P xs y) ∧ (Wide.Scan2754P.event P xs y → E) := by
   obtain ⟨steps,ends⟩ := tables_and_ends ((u.rows f.actual).steps f.actual)
   refine ⟨steps,fun ev => u.alarm ?_⟩
   have cov := u.covered ev
@@ -135,16 +135,16 @@ theorem localRun (f : Machine pg sk h m pk d es need log)
 
 theorem release_pair {K : Type} (pg : Programs size) (sk : SecretKey) (h : Hash)
     (p : Service size (K × Coord)) (t : Raw size Bool) (x : K × Coord → Label)
-    (N : Nat) (Kp Gen Fail E : Prop) (bad : Nat → Prop) (P : Point)
+    (N : Nat) (Kp Gen Fail E : Prop) (bad : Nat → Prop) (P : _root_.Alias29.U2754.DigestP.Point)
     (xs : List Answer) (y : Answer) (off : Fail → xs = [])
     (supply : Kp → ¬ Gen → (¬ ∃ j < N, bad j) →
       (∀ i ≤ N, real pg sk h p t i = Run p t x i) → ¬ Fail → ¬ E →
       let es := (Run p t x N).1.2
-      ∃ m pk (d : Decoded h m) need log g r T, Machine pg sk h m pk d es need log ∧
+      ∃ m pk, ∃ d : Decoded h m, ∃ need log g r T, Machine pg sk h m pk d es need log ∧
         Nonempty (Installed pg sk h m d es need P xs y E g r T)) :
     StepsOff pg sk h p t x (fun _ => 1) Kp bad Gen False Fail False E P xs y N ∧
     (Kp → ¬ Gen → (¬ ∃ j < N, bad j) → (∀ i ≤ N, real pg sk h p t i = Run p t x i) →
-      event P xs y → E) := by
+      Wide.Scan2754P.event P xs y → E) := by
   constructor
   · intro kp _ ng nb ag _ nf _ ne
     obtain ⟨_,_,_,_,_,_,_,_,f,⟨u⟩⟩ := supply kp ng nb ag nf ne
