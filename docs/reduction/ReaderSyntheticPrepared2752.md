@@ -63,26 +63,22 @@ Primed on S, with no claim of Primed on b.
 
 ## 2. Retaining the installation and the two range proofs
 
-In the proof of seekHeaders replace the call to dispatch by
-dispatchInstalled start.pc start.stack start.depth. Keep the
-first three results t,run,out for that proof, setting b = t.
-Use its additional witnesses w,pc,steps,ready,stack,pos and
-seek = search_start a ⟨u,rClear,start⟩ out. The Installation
-tuple is exactly
-
-```lean
-⟨w,pc,stack,ready.link.symm.trans seek.ready.link,pos,ready,steps⟩
-```
-
-as in SignLogCapOwnerStart2752.physical_tight. In particular this
-is the same b for the stored labels, ExtraFrame, counts, header
-and installation. SearchStart.installed alone would lose steps.
+Use the strengthened dispatch of w23 FocusedStart2752 at
+b9515d419. In the proof of seekHeaders replace dispatch by
+ChoiceKeep.dispatchAbove start.pc start.stack start.depth.
+Keep b,run,out and the two additional witnesses inst and high.
+Use search_start a ⟨u,rClear,start⟩ out as before. In particular
+inst is Installation at this very b. SearchStart.installed alone
+would lose steps. For the upper memory use start.frame on the
+right alternative of OutsideMenu followed by high. This uses
+the direct step proof on w8 and avoids any need to reconcile
+different Ready.high projections on the two branches.
 
 For Choices at b take j : Fin 21 and d : Fin 54. The bank base
 is 0x800000 + 24*(54*j.val+d.val). The three word addresses
 base, base+8, base+16 lie in [0x800000,0x806a50). Indeed the
 largest start is 0x800000 + 24*1133 + 16 = 0x806a48.
-Use ExtraFrame u b on each. All three were zero in u. Therefore
+Use the composed Above u b on each. All three were zero in u. Therefore
 Reveal.lowerValue has three zero limbs and OwnerCodec.bytes is
 zero, below 2^121 * 131.
 

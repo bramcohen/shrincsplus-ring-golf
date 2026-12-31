@@ -33,7 +33,7 @@ Here sizes is the width proof used in fixed.
 ```lean
 theorem focused_rows {Q : Type} [DecidableEq Q]
     {p : Place} {g : Hash} {t : MachineState}
-    (bank : Inputs) (e : Atom ↪ Q) (z : Q → Ans)
+    (bank : Uniform2752.GiveUp.LogRows.Orders.OwnerModel.Inputs) (e : Atom ↪ Q) (z : Q → Ans)
     (hp : (t.getMem 4320).toNat = Keys.pos p)
     (sel : Selectors t) (got : AtLoad (height p) t bank)
     (read : ∀ i : Ports (height p).count,
