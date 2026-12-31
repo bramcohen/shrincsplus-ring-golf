@@ -2260,3 +2260,7 @@ missing = "Requires RetainedDated and RetainedArithmetic at 2a54a2d0d"
 [FrontSelect2752]
 note = "FrontSelect2752.md"
 missing = "Requires the literal selection witnesses at e9265d769"
+
+[FrontTotal2752]
+note = "FrontTotal2752.md"
+missing = "Requires the twenty MainR modules at 3ebc95883"
