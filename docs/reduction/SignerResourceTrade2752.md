@@ -129,14 +129,14 @@ A missing time estimate leaves the time comparison open. Peak memory
 still needs per-module checks. This section has no priced buy to fund
 a spend elsewhere.
 
-## Two import changes
+## Three import changes
 
 Run `python3 -IB docs/reduction/scripts/SignerClosure2752.py --cuts`.
 Add `--paths` to list the affected blobs. This uses the 164 primary
 Lean citations at 8b8208eba, the four signer roots and both security
 roots, taking the cited version of SignLogA5Returns2752. The static
 union has 11885 modules. The 485 unresolved import names stay the
-same through both changes. This is an estimate on a mixed source
+same through all three changes. This is an estimate on a mixed source
 graph, conditional on those missing sources and other suppliers
 requiring no removed imports. It is not a checked release manifest.
 
@@ -144,6 +144,7 @@ requiring no removed imports. It is not a checked release manifest.
 |---|---|---:|---:|---:|---:|---:|---|
 | 7.8.5.5.12.15 | spend | 0 | 1269041 | 4096 | −1264945 | 0 | medium |
 | 7.6.4 | spend | 0 | 24510 | 4096 | −20414 | 0 | medium |
+| 7.8.5.5.12.11 | spend | 0 | 716793 | 4096 | −712697 | 0 | medium |
 
 ### Direct refusal
 
@@ -190,5 +191,39 @@ modules, namely HT3LaunchImageCalls, HT3LaunchAfterAppendCalls,
 HT3LaunchAfterAppendLoaded2752, HT3LaunchAfterAppend2752 and
 HT3LaunchRefill1282752. Count this saving once across 1.4 and 7.6.
 Neither cut changes SignImage2752 or the literal HT row lists.
-The script checks the two changes sequentially. Recompute on the
+The script checks these changes sequentially. Recompute on the
 union with other owners before combining. No timing is promised.
+
+### Leaf comparisons
+
+Uniform2752JoinLeafFlags imports Uniform2752JoinLeafDet. The latter
+imports Uniform2752JoinInitialTip to derive the old join preparation.
+The A5 clients need the LowerLeaf comparisons. Use the following
+split at 7861ba0a8, keeping the original namespace at every step.
+
+* Import Uniform2752JoinLeafBuild in the first part of
+  Uniform2752JoinLeafFlags through the end of LowerLeaf. This keeps
+  the leaf bit proofs through All.CutJ.bits. LeafBuild supplies CutJ.
+  Put the second namespace, with the physical triple address and
+  leafFlags for the old join, in a separate old-join client.
+* Keep Uniform2752JoinLeafDetChain above this first part. Its
+  chain and mark comparisons operate on lower endpoints. In
+  Uniform2752JoinLeafDetLeaf keep the first namespace through
+  cut_agree. Leave the second namespace with leafDet and
+  leafFunction' in the old-join client. The old client can still
+  import Uniform2752JoinLeafDet. Keep it outside the A5 graph.
+* SignLogA5Marks2752 and SignLogA5Leaf2752 import the retained
+  chain and leaf parts. The script checks 387 downstream modules
+  including the retained sections for a list of names from the old
+  join proof after removing comments. No matches were found. This
+  lexical check cannot rule out transitive instances or other hidden
+  dependencies. Check both clients on the integrated graph.
+
+The estimate charges both split files in full and allows 4096 more
+bytes. The 204 disconnected files are additional to the first two
+cuts. Running with `--cuts --timings BUILDS` finds 68 historical
+source matches with a sum of 2860.62 real seconds. The other 136 have
+no sample. Queue contention, import caching and bundling preclude a
+release timing estimate from this sample. As with direct refusal
+this is supplier growth avoided. Check the union with every other
+section and count each removed file once.

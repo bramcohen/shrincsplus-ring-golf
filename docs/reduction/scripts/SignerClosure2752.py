@@ -217,6 +217,41 @@ def ledger(extra, files, get, roots, folder):
                   rss.get(m, '?'), sep='\t')
 
 
+def check_leaf_clients(files, get, kept):
+    """Static screen for named uses. Does not test implicit instances or elaboration."""
+    import re
+    clients = {'Uniform2752JoinLeafFlags'}
+    while True:
+        more = {m for m in kept if m not in clients and clients.intersection(get(m)[1])}
+        if not more:
+            break
+        clients.update(more)
+    names = re.compile(r'\b(?:LeafFlags|LeafDet|leafFunction|leafFlags|leafDet|triple9|'
+                       r'tripleBase|JoinSweep|JoinHeap|JoinProducer|JoinTip|JoinRecover|'
+                       r'JoinClean|JoinReplay|JoinRows|layer_count|Seeded)\b')
+    boundary = 'namespace Alias29.U2752.Signer.Scan.Attached.Route.LowerCall\n'
+    with subprocess.Popen(['git', 'cat-file', '--batch'], cwd=ROOT,
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as reader:
+        for m in sorted(clients):
+            reader.stdin.write((files[m] + '\n').encode())
+            reader.stdin.flush()
+            sha, kind, length = reader.stdout.readline().split()
+            if sha.decode() != files[m] or kind != b'blob':
+                raise ValueError(m)
+            src = reader.stdout.read(int(length)).decode()
+            if reader.stdout.read(1) != b'\n':
+                raise EOFError(m)
+            if m in {'Uniform2752JoinLeafFlags', 'Uniform2752JoinLeafDetLeaf'}:
+                if boundary not in src:
+                    raise ValueError(m)
+                src = src.split(boundary, 1)[0]
+            hits = names.findall(re.sub(r'/-.*?-/|--[^\n]*', '', src, flags=re.S))
+            if hits:
+                raise ValueError((m, sorted(set(hits))))
+        reader.stdin.close()
+    print('leaf clients screened', len(clients))
+
+
 def cuts(files, excluded, get, walk, redirects):
     """Sequential import substitutions. Keep all direct evidence and both security roots."""
     roots = census(files, excluded, get, walk, (ENTRY, *FLOOR, LOCAL), cuts=True)
@@ -229,6 +264,8 @@ def cuts(files, excluded, get, walk, redirects):
         ('calls', 'HT3LaunchImageCalls', 'HT3LaunchCallTrace',
          {'Uniform2752KeygenPrefix', 'SignLogA5TraceBound2752', 'SignLogHT3LeafPart2752'},
          {'HT3FirstEntry2752', 'HT3Descent2752'}),
+        ('leaves', 'Uniform2752JoinLeafDet', 'Uniform2752JoinLeafBuild',
+         {'Uniform2752JoinLeafFlags'}, set()),
     ]:
         actual = {m for m in current if old in get(m)[1]}
         if callers != actual:
@@ -245,6 +282,10 @@ def cuts(files, excluded, get, walk, redirects):
         if '--paths' in sys.argv:
             for m in sorted(removed):
                 print(title, m, files[m], get(m)[0], sep='\t')
+        if title == 'leaves':
+            check_leaf_clients(files, get, kept)
+            if '--timings' in sys.argv:
+                measurements(removed, files, Path(sys.argv[sys.argv.index('--timings') + 1]))
         current = kept
 
 
