@@ -60,6 +60,7 @@ name = "Uniform2754"
 srcDir = "src"
 roots = ["Uniform2754Roots"]
 globs = [
+  "Uniform2752LateWords",
   "Uniform2752LateLaneCap",
   "Uniform2752LateDiagonal",
   "Uniform2752LateFormula",
