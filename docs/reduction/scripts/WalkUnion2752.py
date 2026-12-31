@@ -22,7 +22,7 @@ def index(ref):
             if line.endswith('.lean')}
 
 
-def run(folder, reader, launches=None, tickets=False, small=False):
+def run(folder, reader, launches=None, tickets=False, small=False, uniform=False):
     def ledger(filename,digest):
         path = folder / filename
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
@@ -82,7 +82,7 @@ def run(folder, reader, launches=None, tickets=False, small=False):
             if 'P' in flags and m in {shift+'ModeKernel',shift+'BroadKernel'}:
                 d = [x for x in d if x!='Uniform2754ChainPrefixProofCell']
             if 'F' in flags and m == shift+'LightJoined':
-                d = d[:2]+['Uniform2752WalkGuardGrid']
+                d = d[:1 if 'U' in flags else 2]+['Uniform2752WalkGuardGrid']
             work.extend(d)
         return found
 
@@ -105,12 +105,17 @@ def run(folder, reader, launches=None, tickets=False, small=False):
     if small:
         assert tickets
         scenarios.append(('Q','WQ'))
+    if uniform:
+        assert small
+        scenarios.append(('U','WU'))
     for flag,label in scenarios:
         old = close(roots,flags)
         flags += flag
         new = close(roots,flags)
         assert new <= old
         cut = old-new
+        if flag == "U":
+            cut.discard("Lean")
         if flag=='C':
             cut &= fixed.keys()
         if flag=='O':
@@ -163,7 +168,7 @@ def run(folder, reader, launches=None, tickets=False, small=False):
         if small and m=='SourceWalkGrid2752':
             ds=ds[:3]
         if m==shift+'LightJoined':
-            ds = ds[:2]+['Uniform2752WalkGuardGrid']
+            ds = ds[:1 if uniform else 2]+['Uniform2752WalkGuardGrid']
         if m in (shift+'ModeKernel',shift+'BroadKernel'):
             ds = [x for x in ds if x!='Uniform2754ChainPrefixProofCell']
         needs[m] = set(ds)&other
@@ -249,5 +254,5 @@ def run(folder, reader, launches=None, tickets=False, small=False):
 
 if __name__ == '__main__':
     with subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
-        args = [Path(x) for x in sys.argv[1:] if x not in ('--tickets','--small')]
-        run(args[0],proc,args[1] if len(args)>1 else None,'--tickets' in sys.argv,'--small' in sys.argv)
+        args = [Path(x) for x in sys.argv[1:] if x not in ('--tickets','--small','--uniform')]
+        run(args[0],proc,args[1] if len(args)>1 else None,'--tickets' in sys.argv,'--small' in sys.argv,'--uniform' in sys.argv)

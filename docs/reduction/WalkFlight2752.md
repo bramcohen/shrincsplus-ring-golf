@@ -117,3 +117,32 @@ includes that 20000 B debit. With the same other assumptions as
 WalkHeaders the revised total is 2260421 B, 442047 B above the
 old family inventory. Test SourceWalkGrid2752 and SourceFinalCheck2752
 as well as the earlier roots before integration.
+
+## Extend the uniform guard after WQ
+
+| ID | Stage | Owner | Evidence | μG | B | CPU s |
+|---|---|---|---|---:|---:|---:|
+| WU | paper after WQ or WQP | astra-w20 | WalkUnion2752.py --tickets --small --uniform | 0 | −18000 supplier | 0 credited |
+
+With all 78 widths checked, drop import 2 as well in LightJoined.
+Copy settings3, settings4, settings5 from LightSmallUse3to5 lines
+11, 44, 77 into the same location as the other settings. For
+q=3,4,5 apply flight_grid at settingsQ and t=q−1 in joinedBound
+exactly as for q=6 above. The universal quantifiers include these
+three inputs. The separate small paid routes are gone in WQ,
+so there is no remaining use of the earlier specialized proofs
+in the selected graph. This applies equally to the padded ceilings
+in WalkPadding2752 at 2d58e6319.
+
+The eight files are LightSmallUse3to5, LightSmall3 through 5
+and WarmProof TraceStreamFast, Proposal, Sparse and Support
+(all four with the TraceStream prefix). Ignore the external Lean
+import. SHA256 of sorted module lines is
+`5da15f57e86333d4e9abf56ab86f745dbce77d8209183788155f97c613814e23`.
+Of 22940 B reserve 4940 for settings, adapters and overlap. WH,
+WD, WN capped and WSpace gross opportunities remain 48914,
+60617, 44079 and 93482 B, above the WQ allocations. The current
+supplier sensitivity with WQ and matched WS5 becomes 1731503 B.
+The dropped files include at least 21 literal kernel decisions.
+Check descendants for implicit uses and require standard axiom
+reports before taking credit.
