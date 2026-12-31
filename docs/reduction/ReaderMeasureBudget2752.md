@@ -114,3 +114,50 @@ If the common R9a change requires a second traversal after all,
 cancel the first seven-file saving and price its replacement
 separately. This is conditional on the common source selection,
 the dependent caller changes and later queue validation.
+
+## Share the stamped row traversal with the original log
+
+Trade flag F, spend 0 μG, save 37998 B and about 99.18 s,
+medium proof risk. Only count this if the final manifest still
+includes both versions. At a4412503b the following four files
+total 40046 B. Names are between SignLogRingRead and 2752.lean.
+
+|Trace|Clear|Search|Start|
+|---:|---:|---:|---:|
+|27800|3127|5773|3346|
+
+The largest installed file is ReaderInstalledForwardTrace2752
+at 28404 B. It already proves a strengthening of descendLogged
+via descendForward, carrying actual seed reads and intermediate
+words through all 44 rows. Keep this stronger version once.
+The later ForwardClear, ForwardSearch and ForwardStart preserve
+the stronger witness. The public consumer in SignLogRingReadSeek
+only needs the following statement, in the scope of the old Start.
+
+```lean
+theorem firstSeeksLogged (launch : Launch x d w)
+    (ready : nextReady x d w .ht0 y u) :
+    ∃ s a b, Front x d w y u s a b ∧ StoredLog x.h x.p s a
+```
+
+Obtain s,a,b,f,log from firstSeeksForward launch ready and return
+⟨s,a,b,f,log.erase⟩ using ReaderInstalledErase2752. ForwardStored.erase
+retains the same clearing endpoint and KeptCopy. Its descent projection
+recurses on the stronger log, erasing each forward column in the
+same row. Hence no run, time bound or equality of independently
+chosen endpoints has to be reconstructed.
+
+Keep the two short definitions CopiedLog and StoredLog beside
+their stronger counterparts, in their original namespaces,
+before the erasure proof. Move the displayed projection after
+erasure. Retain any required shared declarations before that
+proof to avoid a cycle. No other proof consumers of loggedSearch,
+paidLogged, clearLogged or descendLogged were found outside the
+four files on this branch. Allow 2048 B in one additional file
+for definitions, projection and rewiring. Four processes down to
+one saves 3 × 694.29 / 21 scenario seconds. Debit the saving once
+on the SignLog side or by moving the common implementation there
+and charging its byte increase against the reader cut. This is
+disjoint from the fourteen Receipt and Order files. If the old
+path is already absent, the incremental saving is zero. No Lean
+timing, closure or peak check is claimed.
