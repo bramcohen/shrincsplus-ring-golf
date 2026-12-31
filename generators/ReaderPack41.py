@@ -390,7 +390,8 @@ def main():
     parser.add_argument('--export-extra', type=Path)
     parser.add_argument('--peaks', type=Path, help='TSV with module, sha256, peak_B')
     parser.add_argument('--forecast', type=Path)
-    parser.add_argument('--merge-bytes', type=int, help='allowance per multi-member entry')
+    parser.add_argument('--merge-bytes', type=int, default=2 * GIB,
+                        help='allowance per merged entry in bytes (temporary default 2 GiB)')
     parser.add_argument('--parts-per-entry', type=int, help='limit sibling checks per high parent')
     parser.add_argument('--solo-bounds', action='store_true', help='isolate high-parent scalar bounds')
     parser.add_argument('--solo-checks', action='store_true', help='isolate every high-parent check')
@@ -401,7 +402,7 @@ def main():
         parser.error('boundary controls require --full and --peaks')
     if args.parts_per_entry is not None and args.parts_per_entry < 1:
         parser.error('sibling cap must be positive')
-    if args.forecast and (args.merge_bytes is None or args.merge_bytes < 0):
+    if args.merge_bytes < 0:
         parser.error('specify nonnegative --merge-bytes for --forecast')
     if args.report_probes and not args.full:
         parser.error('--report-probes requires --full')
