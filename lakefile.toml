@@ -14830,6 +14830,7 @@ globs = [
   "Uniform2754HighSourceRolling",
   "Uniform2754HighSourceRollingBlock",
   "Uniform2754HighSourceRollingCap",
+  "Uniform2754HighSourceRollingCarrierInverse",
   "Uniform2754HighSourceRollingDyadic",
   "Uniform2754HighSourceRollingEndpoint",
   "Uniform2754HighSourceRollingHomogeneous",
