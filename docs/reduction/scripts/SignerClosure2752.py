@@ -329,6 +329,21 @@ def boundary(files, get, roots, initial, redirects, folder):
         assert b-a == {carry}
         for group in [a, b, a & b, a-b, b-a]:
             print('upper-set', len(group), total(group))
+        for tag in ('Segments', 'IssueStages', 'RetryPrefix'):
+            clients = {'SignLog' + tag + '2752'}
+            previous = 0
+            while len(clients) > previous:
+                previous = len(clients)
+                clients |= {m for m in owner if any(redirects.get((m, d), d) in clients
+                                                    for d in get(m)[1])}
+            print('upper-clients', tag, len(clients), total(clients))
+        pair, divisor, recorded = ['SignLogUpper' + tag + '2752'
+                                   for tag in ('Pair', 'Divisor', 'Recorded')]
+        # A replacement for Recorded retaining both direct Pair dependencies.
+        assert list(get(recorded)[1]) == [divisor]
+        assert list(get(divisor)[1]) == [pair]
+        gone = core - avoid({pair, divisor}) - reach(get(pair)[1], redirects)[0]
+        print('upper-modulo', sorted(gone), total(gone))
         for other in [set(), {*FLOOR, LOCAL, 'SignLogS11Complete2752', 'SignLogOwnerPhysical2752'}]:
             for cut in [set(), {upper}, {carry}, {upper, carry}]:
                 mods = avoid(other | cut)

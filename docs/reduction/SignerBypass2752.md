@@ -200,3 +200,46 @@ These lexical tests cannot resolve namespace collisions, private
 name generation, attributes or inactive source variants. Verify
 freshness against the actual combined submission, retain definitions
 needed by later consumers and recheck every surviving proof.
+
+## A common carry bound by construction
+
+Do not book this redesign. It would change an early model definition
+for a small saving. Run --upper to reproduce the dependency counts.
+
+At SignLogSegments2752.fromLeaf, consider returning the recorded
+readTarget reduced modulo Lower.divisor (lower l) at every chosen
+leaf. Keep the base success bit, blocks and queries unchanged.
+The new reference bound then follows for all oracles by positivity
+of the three divisors and Nat.mod_lt. In particular the replayed
+oracle needs no separate paired physical execution for this bound.
+The ht0 instance supplies the owner bound and the ht1 and ht2
+instances supply the nonconstant previous_bound cases. This would
+replace the replay argument in UpperRecorded.
+
+There is a real proof obligation at successful transitions. Updating
+only the Fin constructor would fail, since ready_of_order requires
+equality with the installed word, and OwnerAt starts the owner at
+the exact r1 value. Instead change leaf_eval and the next argument
+in Issue.Pass and compare_of_paths to the reduced target. At each
+successful physical report in SignLogCompareReport2752,
+SignLogFailureCounts2752 and SignLogA5Lower2752 there is a state
+u with the Lower.Output proof out and equality same from its
+readTarget to the chosen value. By path_target out the former is a
+remainder at precisely that divisor. Transport Nat.mod_lt through
+same and use Nat.mod_eq_of_lt. Thus each existing successful handoff
+can use its original target. No such equality is needed on a miss
+because the continuation stops there. Failure flags, query traces,
+all generic clients and the modified model transfer would still
+require rechecking. No claim of pointwise equality on arbitrary
+unreachable inputs is needed or established.
+
+Redirect UpperRecorded past UpperDivisor and UpperPair to UpperCoords
+and A5TreeEntry. The only removed imports in the four-root graph
+are those two files, 9296 B gross, before overlap with terminal
+proofs and before statement and adapter changes. In the Owner
+graph Segments has 988 reverse-reachable modules including itself
+(4465232 B), IssueStages has 675 (2720846 B), and RetryPrefix has
+652 (2658252 B). These sets overlap. UpperCoords still supplies
+seed_eq and index_eq to ready_of_order. Its transitive graph cannot
+be counted in the saving. Retain the existing proof. Price 0 B,
+0 μG and 0 s.
