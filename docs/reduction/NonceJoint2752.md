@@ -37,8 +37,28 @@ Obtain ReaderAllowance.Inputs with unusableMass exactly as
 in readerPopulation.
 
 Write B for installedDraw at b, N = Q−6 and w for runTrial at
-this b and a particular triple. Choose Ω₀ to be the entire
-LocalPool, Us = B.usable. Use B.layer, B.suffix, B.tree,
+this b and a particular triple. Put P = plan (compiled rows Q) sites.
+Choose Ω₀ = SignedRow.carrier rows Q sites = P.space N and
+Us = B.usable. By Template.flatten in SignLogInstalledGridCarrier2752
+this is equivalent to LocalPool (Rows T a D R) D N × P.spare.
+Only the first projection feeds b. Omitting the spare in the
+population could give one point in place of two even for a singleton
+local domain with two spare choices. The expanded gate uses that
+choice via P.decode and swapCells. Template.before_eq identifies
+the before table after projection. It does not identify the gates.
+
+Explicitly put E₀ = Rows T a D R × Tables D × P.spare.
+For ((r,h,s),d) in E₀ × Tp N take (P.flatten N).symm ((r,h,d),s).
+The inverse flattens and reverses this rearrangement. Both
+composites reduce by the inverse laws of flatten and the product
+projections. The ready test uses only r. At a usable point
+(P.link N).symm recovers the corresponding member, h, s and d,
+so B.suffix returns d. This gives the pre-exchange equivalence
+of 5.9.1.1. In the dead count the full spare cardinality multiplies
+both sides since ready ignores s. In the live sum keep s through
+the actual gate lookup, including the post-exchange permutations.
+
+Use B.layer, B.suffix, B.tree,
 B.labels and B.gate in this order. The draw gives hΔ and hk.
 In particular the tree and the service before the exterior key
 halves are supplied once. Use CappedWriter.programs, K = Empty,
