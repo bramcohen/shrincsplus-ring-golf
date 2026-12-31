@@ -9934,6 +9934,7 @@ globs = [
   "Uniform2752NoncePayments",
   "Uniform2752NoncePhysical",
   "Uniform2752NoncePicked",
+  "Uniform2752NoncePickedReads",
   "Uniform2752NoncePickedWords",
   "Uniform2752NoncePoint",
   "Uniform2752NoncePoolComplete",
