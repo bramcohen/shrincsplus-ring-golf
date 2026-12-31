@@ -154,3 +154,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.128 | Shared Trio face 9f2138d9b raw linked −12439 B against W21.122 pending queue with no stacked discount | 2 | astra-w21 | medium | 65c4e1767 ReaderTrioFace2752.md | 0 | 0 | 0 |
 | W21.129 | Direct Reader excluding marker alternative cca222e11 vs OnePath 37806 only pending queue | 2 | astra-w21 | medium | 27c073dff ReaderMarkerSplit2752.md | 0 | −11424 | 0 |
 | W21.130 | Direct verifier paired release 3d72564d9 conditional on physical supply pending queue, raw addition within section 5.8 | 2 | astra-w21 | medium | 4277f1664 ReaderDirectRelease2752.md | 0 | +4628 | 0 |
+| W21.131 | Direct linked tape estimate ef8f0414e pending queue section 5.9 raw file addition, events conditional | 2 | astra-w21 | medium | fe813ad4c ReaderDirectTape2752.md | 0 | +4106 | 0 |
