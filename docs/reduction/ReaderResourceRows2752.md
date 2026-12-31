@@ -134,3 +134,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.108 | Derive all 21 goodE column equalities by one dominated sum after W17.BP2 including W21.107 | 3 | astra-w21 | high | 9ebc243b2 ReaderBinBalance2752.md | 0 | +18000 | −25 |
 | W21.109 | Fold clipped erasure rows by one product per live column after W17.BP2 | 3 | astra-w21 | high | 8a15d37f8 ReaderBinProduct2752.md | 0 | +22000 | −60 |
 | W21.110 | Textual report coverage of 159 historical reader modules only excluding kernel validation | 2 | astra-w21 | medium | b148036f5 ReaderProbeCoverage2752.md | 0 | 0 | 0 |
+| W21.111 | Register 87 reader replay entries and distinguish historical capped input failure from main | 2 | astra-w21 | medium | 7a38414de ReaderReplayAudit2752.md | 0 | 0 | 0 |
