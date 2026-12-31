@@ -137,7 +137,7 @@ theorem Entry.isolated (entry : Entry x d w l y u s) (launch : Launch x d w) (h 
     rw [mem 0x18f0 (by decide)]
     cases l with
     | ht2 => contradiction
-    | ht1 | ht0 => simp only [start,install_target,← ty,readTarget,BitVec.ofNat_toNat]
+    | ht1 | ht0 => simp only [start,install_target,← ty,readTarget,BitVec.ofNat_toNat,BitVec.setWidth_eq]
   · rw [mem 0x1908 (by decide)]
     cases l with
     | ht2 => contradiction
