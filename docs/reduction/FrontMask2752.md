@@ -54,3 +54,21 @@ contribute additively even when their masks coincide. Preserve the
 division after summation by deletion count. No rounding changes and
 0 additional μG. This is a representation of the same stream, so
 there is no additional source credit on top of FrontStream.
+
+## Weight replay
+
+Run `python3 -I -B docs/reduction/scripts/FrontMask2752.py`. The
+24 first-arc parts yield 109,725 partial keys and 84,457 distinct
+keys. Exactly 9,929 keys span multiple prefixes, with up to 15
+prefixes for a key. After union the entire weight map equals the
+one from RetainedFrontSieve2752.agg, after canonicalizing menu order.
+This comparison includes all columns.
+
+For a size check the script serializes each triple as a two-byte word
+with 3 bits of m, 6 of g and 7 of c+32. Each (i, mask) occupies
+30 bytes. Each sparse weight takes six bytes for its 12-bit menu
+address, 5-bit column and 31-bit value. All words are little-endian.
+The 136,296 binary bytes have SHA256
+`3e6b688d6a2585751d17f50fc8449b4e96ac19082e07938295872ded820d8f46`.
+This excludes source encoding, the checker and the proof of provenance.
+It is not a verified submission size.
