@@ -9836,6 +9836,7 @@ globs = [
   "Uniform2752NetworkClash",
   "Uniform2752Node",
   "Uniform2752NonceAcrossBudget",
+  "Uniform2752NonceAcrossProgress",
   "Uniform2752NonceActivePath",
   "Uniform2752NonceActiveRead",
   "Uniform2752NonceActiveVector",
