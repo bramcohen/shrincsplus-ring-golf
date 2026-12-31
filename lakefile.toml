@@ -5008,6 +5008,7 @@ globs = [
   "SignLogReaderLimbApart",
   "SignLogReaderLocal2752",
   "SignLogReaderOpening2752",
+  "SignLogReaderOpeningFrame",
   "SignLogReaderPathKeep",
   "SignLogReaderPathWritten",
   "SignLogReaderPlaced2752",
