@@ -288,3 +288,17 @@ selection revision has source for every name. This is a
 port boundary check. The planned inventory may already
 account for those files, and no additional charge or credit
 is recorded here.
+
+### Direct numerical replay of the Front slice
+
+scripts/ReaderFrontSliceCross2752.py supplements W19.09's
+Front evaluation evidence. It independently evaluates the
+specific W23 FrontSlice slice_check at 29a5e9dab with the
+early sieve enumerator pinned at 3ebc95883. Select the
+short paths starting with arc 23, exclude the three-arc
+zero-gap case and retain column 1. The 7 paths produce
+72 records over 68 complete keys. At q=29, r=66 and
+i=h=2, the direct maxima and the 25 nonzero route buckets
+sum to the same literal in slice_check. This checks the
+selected numerical input. It does not check the Lean
+theorem or extrapolate to the complete Front population.

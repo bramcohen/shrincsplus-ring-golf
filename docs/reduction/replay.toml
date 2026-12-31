@@ -2442,3 +2442,9 @@ note = "ReaderTradeCensus2752.md"
 needs = ["git"]
 commits = ["2c958aae7382c8e92f851c210ff5c0e336e76c28", "315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
 lines = ["7f587c3b15082a8e5a9d79623251386ea59d62e38ef4026707b308d196355e95", "checked 20657"]
+
+[ReaderFrontSliceCross2752]
+note = "ReaderTradeCensus2752.md"
+needs = ["git"]
+commits = ["3ebc9588313a461fe839d02c28a575bafeb3e74a", "29a5e9dabb3cc6c9f9857998b91ebd13d08d18a6"]
+lines = ["prefixes 7 keys 68 records 72 nonzero buckets 25", "slice value 40700010252424606118271243117028241221392426722859314265331675"]
