@@ -109,7 +109,88 @@ def run(folder, reader, launches=None):
         report(label,cut)
     other = close(roots,flags)-fixed.keys()-{'Init','Mathlib','Lean','Std'}
     report('non-S',other)
+    # Keep the original per-file body. Share only complete matching scope prefixes.
+    omitted = {warm+'Trace'+x for x in ['Total','Final','EndTotal','Limited']}
+    omitted |= {shift+x for x in ('Warm','Invoice','Joined','EventScope','Compressed',
+               'ReplayTotal','SlicedTotal','Whole','Forecast','LightJoined')}
+    loaded = {}
+    heads = {}
+    tail = {}
+    for m in sorted(other):
+        if m not in raw:
+            loaded[m] = ''
+        else:
+            reader.stdin.write((objects[m]+'\n').encode())
+            reader.stdin.flush()
+            data = reader.stdout.read(int(reader.stdout.readline().split()[2]))
+            assert reader.stdout.read(1)==b'\n'
+            loaded[m] = data.decode()
+        heads[m],tail[m] = (),0
+        if m in omitted or re.fullmatch(warm+'TraceSlice(16B1|32B1|64B1|16B7)Q[0-9]+',m):
+            continue
+        lines = [l for l in loaded[m].splitlines() if l.strip() and not l.startswith('import ')]
+        header,ends = [],[]
+        for line in lines:
+            if line.startswith('namespace '):
+                ends.append('end '+line[10:])
+            elif line in ('noncomputable section','section'):
+                ends.append('end')
+            elif not line.startswith(('open ','set_option ','local notation ')):
+                break
+            header.append(line)
+        if ends and lines[-len(ends):]==ends[::-1]:
+            heads[m] = tuple(header)
+            tail[m] = sum(len(l.encode())+1 for l in ends)
+    # Rebuild outgoing edges for the only changed supplier files.
+    needs = {}
+    for m in other:
+        ds = deps(m)
+        if m==shift+'LightJoined':
+            ds = ds[:2]+['Uniform2752WalkGuardGrid']
+        if m in (shift+'ModeKernel',shift+'BroadKernel'):
+            ds = [x for x in ds if x!='Uniform2754ChainPrefixProofCell']
+        needs[m] = set(ds)&other
+    schedule = []
+    left = set(other)
+    done = set()
+    while left:
+        group = []
+        cost = checks = 0
+        while len(group)<8:
+            candidates = [m for m in left if needs[m]<=done and
+                          (not group or (heads[m] and heads[m]==heads[group[0]]
+                           and cost+raw.get(m,0)<=65536 and checks+loaded[m].count('decide +kernel')<=64))]
+            if not candidates:
+                break
+            m = min(candidates)
+            group.append(m)
+            left.remove(m)
+            done.add(m)
+            cost += raw.get(m,0)
+            checks += loaded[m].count('decide +kernel')
+        assert group
+        schedule.append(group)
+    repeated = [m for group in schedule for m in group[1:]]
+    saved = sum(sum(len(l.encode())+1 for l in heads[m])+tail[m]-13 for m in repeated)
+    print('WH',len(schedule),sum(len(g)>1 for g in schedule),len(repeated),saved,
+          hashlib.sha256(''.join(' '.join(g)+'\n' for g in schedule).encode()).hexdigest())
     print('absent',sorted(other-raw.keys()))
+    docs = 0
+    docs_files = 0
+    for m,x in loaded.items():
+        if m in omitted or m.startswith(warm+'TraceSlice'):
+            continue
+        blocks = re.findall(r'(?ms)^/(?:-!|--)(?:(?!/-|-/).)*?-/[ \t]*\n',x)
+        docs += sum(len(v.encode()) for v in blocks)
+        docs_files += bool(blocks)
+    print('WD',docs_files,docs)
+    manifest = subprocess.check_output(['git','show',main+':tables/EXCLUDED.csv']).decode()
+    excluded = {r['module']:int(r['bytes']) for r in csv.DictReader(manifest.splitlines())}
+    print('excluded bytes',sum(excluded[m] for m in other-raw.keys()))
+    prefixes = ('Source','Retain','Uniform2752WalkGuard','Uniform2752Retain')
+    for flag in (True,False):
+        names = [m for m in other if m.startswith(prefixes)==flag]
+        print('old prefixes',flag,len(names),sum(raw.get(m,0) for m in names))
     reader.stdin.close()
 
 
