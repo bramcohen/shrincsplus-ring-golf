@@ -5407,7 +5407,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 565 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 566 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5889,7 +5889,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.55 | Merge SmallReplay bases 0–2 after W19.54 | neutral | 0 | 14000 | 0 | med | proposed | W19 · ReaderTradeCensus2752 551c0ce92 |
 | W19.56 | Factor SmallReplay by one coordinate after W19.54–55 | neutral | 0 | 17000 | 0 | high | proposed | W19 · ReaderTradeCensus2752 89bfaa989 |
 | W21.82 | Collapse equal terminal guard reads inside contracts after W21.63 | neutral | 0 | 18000 | −150 | high | proposed | W21 · ReaderGuardContract2752 cd573c2b1 |
-| W22.I14 | Paired imports five entries seven launches · pilot only no schedule credit | neutral | 0 | 195 | −3.71 | high | proposed | W22 · NonceMathPilot2752 cf03cf80d |
+| W22.I14 | Paired imports five entries seven launches · pilot only no schedule credit | neutral | 0 | 195 | −25.61 | high | proposed | W22 · NonceMathPilot2752 cf03cf80d · seven paired passes eb69979f4 vs −3.71 estimate, overlaps I15 |
 | W22.I15 | Paired imports seven entries nine launches · pilot only no schedule credit | neutral | 0 | 273 | −4.77 | high | proposed | W22 · NonceMathPilot2752 cf03cf80d |
 | W19.57 | SmallReplay signed 128/160-bit evaluation with W19.54–56 | neutral | 0 | 15000 | 0 | med | proposed | W19 · ReaderTradeCensus2752 a86fa4d06 |
 | W21.83 | Extend Product to ten and nine cells after W21.82 · memory pilot required | neutral | 0 | 12000 | −500 | high | proposed | W21 · ReaderTen2752 3e892d9cb |
@@ -5980,3 +5980,4 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W23.ST | Selection tables from polynomial and unchanged kernel equalities | neutral | 0 | −1472839 | 110 | high | proposed | W23 · [ResidualMix2752](ResidualMix2752.md) CPU trial allowance |
 | W23.LC | Differential child certificate lists in LowTables | neutral | 0 | −1184286 | 230 | high | proposed | W23 · [ResidualMix2752](ResidualMix2752.md) CPU trial allowance |
 | W23.IS | Short sets and stable interleavings above SSC | neutral | 0 | −573781 | 340 | high | proposed | W23 · [ResidualMix2752](ResidualMix2752.md) CPU trial allowance |
+| W23.SR | Share private owner result across three signer proofs before overlap | neutral | 0 | −8359 | 0 | med | proposed | W23 · [SignerRepeat2752](SignerRepeat2752.md) |

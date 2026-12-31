@@ -2136,3 +2136,7 @@ missing = "The two historical Fusion grid sources are external inputs"
 [ResidualMix2752]
 note = "ResidualMix2752.md"
 missing = "The ten pinned FullScope ledgers and selected supplier sources are external inputs"
+
+[SignerRepeat2752]
+note = "SignerRepeat2752.md"
+missing = "The selected signer and support ledgers and their historical sources are external inputs"
