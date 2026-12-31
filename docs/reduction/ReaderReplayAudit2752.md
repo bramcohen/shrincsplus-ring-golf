@@ -120,3 +120,16 @@ ReaderGroups2752 and ReaderGuardCases2752 both pass. This checks
 the manifest composition and those two replays only. It does not
 establish that all referenced historical revisions will be
 available to a shallow checkout.
+
+## Executing reader checks with main sources
+
+The pinned 1c37db3f2 overlay plus reader additions through
+572f664c4 passes inventory validation at 553 total entries.
+Across batches all 57 runnable reader entries pass. The initial
+temporary tree omitted Alias29Alphabet and Alias29WaveNumbers.
+Envelope and Sweep failed with missing files there. With the
+original Alias29 sources restored from 1c37db3f2 both passed.
+ReaderRowsShortLog also passed with the original main image.
+The two newer entries WalkAudit and SplitAudit ran separately
+on the updated overlay. This is a reader-only Python result,
+with the local Git history available and no code built.

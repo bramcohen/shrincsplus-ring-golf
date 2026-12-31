@@ -216,3 +216,22 @@ is unchanged at 85197 B. This is an inventory check with no
 change to either census row.
 
 Recompute the layout table with scripts/ReaderCalibrationLayout2752.py.
+
+## Individual reports in the historical samples
+
+For W21.92 and W21.99 run scripts/ReaderSampleLogs2752.py with
+python3 -I -B and the queue builds directory. This matches
+manifest digests, source bytes, trace files and nonempty oleans
+for all 30 selected observations. SHA-256 over the concatenated
+binary SHA-256 log digests in original then extra TSV order is
+ee4015b304ab129d73b45cbcab0e27877db5667b861cca4f31f1627e141d8f36.
+
+The original 24 files have 123 theorems and no individual report
+commands. The six added files have 33 theorems, 30 commands and
+30 matching reports using only standard axioms. The three extra
+declarations without individual commands are ringQuery_val,
+hit_live and deleted_background in ReaderMiddleGate2752. The
+ReaderReleaseTrace2752 observation is the successful 015944
+version. Earlier failed versions are outside this sample.
+These records support historical timing. They supply no
+individual axiom report for the remaining 126 theorems.

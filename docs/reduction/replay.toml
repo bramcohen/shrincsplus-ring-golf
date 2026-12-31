@@ -2495,3 +2495,7 @@ lines = ["C 1584 5390550 15254283 11088 138138", "E 1672 6402308 18657023 11880 
 [ReaderScalarLogs2752]
 note = "ReaderSplitAudit2752.md"
 missing = "Requires the thirteen archived queue module logs and build artifacts"
+
+[ReaderSampleLogs2752]
+note = "ReaderCalibration2752.md"
+missing = "Requires the thirty queue observations and build artifacts"
