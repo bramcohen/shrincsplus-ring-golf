@@ -43,8 +43,8 @@ only. Neither the old ratios nor their extrapolation certify the tail.
 The corrected replay changes every positive tag to 2 at entry and
 after each hit. It bypasses young, which only handles start tags
 0 and 1. It retains all three modes, the same guide, the RefinedGate
-spares and the ordinary width ceilings. At q=6 it gives 297494
-against 232209 and at q=12 it gives 741559022 against 599609169,
+spares and the ordinary width ceilings. At q=6 it gives 297565
+against 232209 and at q=12 it gives 741831515 against 599609169,
 in billionths of a μG. Compare prices before adding the unchanged
 paid low-load allowance.
 
@@ -102,3 +102,13 @@ mask it or prove dependence only on the permitted coordinates.
 The forgetful bridge explicitly pairs the observation with the answer
 table. Consume the installed equations directly wherever exposure is
 needed and require the four concrete factorizations and joint law.
+
+At q=28 the same first-call sample had 720 distinct calls with
+identical maps. Calls to push fell from 730541 to 208084 and input
+entries from 100340364 to 42802173. The sample took 60.27 versus
+35.99 Python CPU seconds, a saving of 24.28 s.
+
+Correction to the initial samples above, now reflected in the prices.
+At block seven a start bypasses the ordinary start conversion, so its
+third tag must be doubled immediately. Leaving it at 1 on this path
+gave 297494 and 741559022 for loads 6 and 12. Use 297565 and 741831515.
