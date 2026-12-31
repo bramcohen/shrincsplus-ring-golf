@@ -81,7 +81,7 @@ The scalar split and folded checks need their own measurement.
 
 Use the same first-match partition for S and C. Under the prefix
 Uniform2752FinalPProduct, assign numbered Cell modules by load and
-width. Assign StepG modules to the guard specialization at that pair.
+width. Assign StepG, Guard and GBank suffixes to the guard bundle at that pair. Include StepC for loads 7 and 8 because these combine checks.
 They may also check radius and well-formedness. This is whole-module
 accounting. GBankQ is shared by load. Split the remainder by Scalar,
 Rank, FullLow or EBank, then residual Product. Outside this prefix,
@@ -132,3 +132,19 @@ present modules include shared dependencies. The time comparison flags
 a risk to the overall gate and cannot measure incremental signer cost.
 The signer and separate file-set figures replace the corresponding
 partial family views in the census. Do not add them to S or C.
+
+The nine-load H3 alternative in HeavyNineLoads2752 at
+`bramcohen/astra-w20-census` `59a32bb43` reduces 408 dates to 72
+conditional on the extension argument. Two passes over about 70.14
+million runs take 2,698–7,383 seconds at the same proxy rates.
+The largest group at one KiB per run needs 9.14 GiB before overhead.
+The shared inventory plus wiring is 1,539,521 + 27,648 = 1,567,169
+bytes before new proofs. Both the 4,000 s and 10 GiB tests remain open.
+
+For each of the 44 aligned applications, model zero separate source
+bytes, process launches and standalone process memory under S.
+ProductScalarStore2752 at `6263f64d0` proves tables_of_receipts_store
+once for arbitrary indices, using the three projections of the same
+bounds. Charge that module once in the residual bucket. Reduction
+inside shared modules can still cost time and memory for individual
+indices. Keep the allocations until a build measures the shared work.
