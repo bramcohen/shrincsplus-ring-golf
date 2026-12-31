@@ -666,6 +666,35 @@ in the signer overlay. There is no timing sample for these 15
 modules and the seconds are a sensitivity estimate. This does
 not reduce the G7 target.
 
+### G4–6 · serious source and time overrun
+
+Book this as a serious item for the size and time trade review.
+LowBillGates2752 at `bramcohen/astra-w17-census` `4cc52ca34`
+compares the §6 scenarios with the eight terminal allocations.
+
+| Group | Scenario B | Budget B | Excess B | Scenario serial s | Budget s | Excess s |
+|---|---:|---:|---:|---:|---:|---:|
+| G4 retained | 1818374 | 1048576 | 769798 | 65767 | 1400 | 64367 |
+| G5 interior | 22533051 | 2097152 | 20435899 | 3920 | 2700 | 1220 |
+| G6 late | 16177836 | 1572864 | 14604972 | 6000 | 2100 | 3900 |
+| Combined | 40529261 | 4718592 | 35810669 | 75687 | 6200 | 69487 |
+
+G5 and G6 account for 35040871 B of the excess. G4 includes
+64453 s for the dense Walk broad rank proxy alone. Even if all
+other groups cost zero, the displayed scenario requires at least
+6974830 B of reduction to clear the strict source gate and at
+least 37843.5 s on two fully occupied serial lanes before changes.
+Treat the latter as a stress calculation assuming each interval
+occupies one lane. The 7.2 GiB component scenario leaves aggregate
+memory unresolved.
+
+Do not add this view to S, C or H or deduct overlapping savings
+twice. For each proposed change recompute the surviving path union
+and affected jobs at the same revision. Record marginal bytes and
+seconds against that union, including shared dependencies and
+replacement proofs. Keep all thirteen §6.8 measurements pending
+under [MeasurementProtocol](MeasurementProtocol2752.md).
+
 ### H · historical checks matched by source
 
 Run [ResourceHistory2752.py](scripts/ResourceHistory2752.py) on the
