@@ -14,7 +14,7 @@ for x in sorted(before - skip):
     if old:
         print(x,role[x],*sorted(old))
         g[x].difference_update(old)
-        g[x].add('Alias29TreePoly')
+        g[x].update(['Alias29TreePoly','Alias29PkCalls'])
 assert reach() == before - skip
 for x in sorted(skip):
     print(x,role[x],cost[x])

@@ -18,7 +18,9 @@ bound and alignment. Keep FIELD_coefs and the register proofs
 in TreeDiv. The recursive coefficient definition is unchanged,
 including its low digit first and all leading zero padding.
 
-In Alias29TreeGroups import TreeDigits. Use the opens of TreePrf and
+In Alias29TreeGroups import TreeDigits and keep Alias29PkCalls
+from TreePrf. The latter is already reachable on another path.
+Use the opens of TreePrf and
 the htN open from TreeCoef. Move the following declarations.
 
 ```lean
