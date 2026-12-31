@@ -41,3 +41,13 @@ All 50 and 56 values matched cee444f0a, including 26 and 56 nonzero
 entries respectively. The probe took 1.848 s with sampled peak
 437911552 B. It did not run the signed kernel comparisons. Retain the
 three independent checks per tab and the downstream query tests.
+
+## Exponent schedule
+
+At 2d59c8c6e the 45 modules of CachePowers2752 cost 29956 B, saving
+117299 B against the integrated halves including the MEval debit.
+The route becomes 34408305 B with 853873 B over. Run
+python3 -I -B docs/reduction/scripts/CachePowers2752.py --all to
+evaluate the predecessor recurrence against all 978 old literals.
+The cache now reaches only Alias29Cache and Alias29FastRows at this
+boundary. Keep the codec charge for bins, transport and images.

@@ -54,3 +54,30 @@ actual nonzero stencil points the 3025992 requested monomials use
 3306138 single multiplications including those intermediate entries.
 Time and memory must still be measured. Do not count the reduction
 of repeated powers as a reduction in the signed kernel checks.
+
+## Comparison on the second alphabet
+
+Use the actual 255-word second alphabet and b = 1 in a single small
+file with no imports. At prefix 306 the 50 marked entries use s = 1,
+m = 1. At prefix 32 the 56 unmarked entries use s = 1, m = 2.
+Comparing the output of each supplier with the literal values gave
+exact agreement in both groups. For timing, run both methods on the
+same inputs, reading the prefix from an IO reference and storing the
+result in another between clock samples. In the initial version both
+times read zero because the pure terms could be evaluated outside the
+timed interval. Exclude those readings. Repeat three times in each
+order and compare the resulting lists after stopping the clock.
+
+| Prefix | First method | Direct powers ms | Predecessor ms |
+|---|---|---|---|
+| 306 | Direct | 107, 104, 102 | 76, 75, 80 |
+| 306 | Predecessor | 109, 109, 119 | 101, 83, 84 |
+| 32 | Direct | 745, 810, 748 | 454, 447, 454 |
+| 32 | Predecessor | 786, 761, 785 | 524, 456, 453 |
+
+Medians are 108 versus 81.5 ms and 773 versus 454 ms. Both methods
+include grid and signed difference construction. Predecessor timing
+also includes the order, links and final index pairing. Direct triple
+inputs were prepared outside the timed interval. The two paired runs
+peaked at 440320000 and 439746560 B sampled RSS. No timing for other
+groups, imported elaboration or proof validation follows.

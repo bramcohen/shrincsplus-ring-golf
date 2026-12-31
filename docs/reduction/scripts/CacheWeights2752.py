@@ -72,7 +72,7 @@ def table(mark, b):
     return n, counts, [(j, v) for j, v in enumerate(diff) if v]
 
 
-def check():
+def check(schedule=None):
     hits = re.findall(r'\.entry ⟨(true|false),([0-9,]+)⟩ \((0x[0-9a-f]+):Int\)', read('CachedRows'))
     rows = [((flag == 'true', *map(int, s.split(','))), int(v, 16)) for flag, s, v in hits]
     assert len(rows) == 978
@@ -97,6 +97,9 @@ def check():
                     val += counts[idx] << (((item >> 7) & 7) + (136 if mark else 1632)*(item >> 10))
                 values.append(val)
             terms.append((d, *values))
+        if schedule:
+            schedule(275*mark+25*b+5*s+m, list(entries), terms)
+            continue
         for query, expected in entries:
             k, a, c = query[4:]
             total = sum(d*x**k*y**a*z**c for d, x, y, z in terms)

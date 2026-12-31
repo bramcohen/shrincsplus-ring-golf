@@ -8,6 +8,7 @@ state = runpy.run_path(str(Path(__file__).with_name('ShortPrice2752.py')))
 baseline = '80eebe9a3b5f0e231689970d78d2438123545143'
 control = '6d697075584129125c34cf517c19634b0e3bc106'
 shared = '679b0edb638e832881fac597407f538ada45a526'
+powers = '2d59c8c6ef3d419fbc3a041acfd11c82ca49b62f'
 main = 'Alias29CachedRows'
 batch = 'CacheBatch2752'
 weight = 'CacheSliceWeights2752'
@@ -61,8 +62,10 @@ def cost(ref, expected):
     if ref != baseline:
         assert boundary.isdisjoint(grid | mark)
         assert declared(files[main]) == tables
-        if ref == shared:
+        if ref in (shared, powers):
             assert batch not in boundary
+    if ref == powers:
+        assert 'ImageStreamCodec2752' not in boundary
     size = sum(len(t.encode()) for t in files.values())
     print(ref[:9], len(seen), size, sorted(boundary - mark))
     return size
@@ -70,7 +73,7 @@ def cost(ref, expected):
 
 raw = cost(baseline, grid | {main, batch})
 assert raw == 99045
-for ref, helper in [(control, batch), (shared, weight)]:
+for ref, helper in [(control, batch), (shared, weight), (powers, weight)]:
     size = cost(ref, common | {helper})
     gap = state['gap'] - (213624 + 48210) + size
     print('difference from overlay, route, gap', raw + 48210 - size, 2**25+gap, gap)
