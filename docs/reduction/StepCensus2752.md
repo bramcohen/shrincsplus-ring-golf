@@ -5407,7 +5407,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 561 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 562 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5976,3 +5976,4 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W22.I24 | Profile, width and Q6 integration with DigitCore · charged in S | neutral | 0 | 0 | 0 | high | proposed | W22 · bramcohen/astra-w22-port-int1 343da9ecb · alias and six recovered review sources bfbbe5383 |
 | W23.RR | Three replay cuts · 7768696 raw B before overlap, numerical proof obligations open | neutral | 0 | ? | ? | high | proposed | W23 · [ReplayRoutes2752](ReplayRoutes2752.md) supersedes separate PB credits · [FusionMoments2752](FusionMoments2752.md) 108 equalities and 51 signs · [FusionIntervals2752](FusionIntervals2752.md) precision test · eight-row overlap scenario 3106377 B |
 | W22.I25 | Explicit run witnesses with kernel equalities replacing Alias29RvTactic · costs pending | neutral | 0 | ? | ? | high | proposed | W22 · NoRvTactic2752 17dce669e · 17a7637b3 main +193640 raw B, selection +152176 B incl probes · S audit 8f47ebac2 and joint port c9a4bd4c9 |
+| W23.FG | Degree 28 and late radius grid · inside RR only | neutral | 0 | −107275 | ? | high | proposed | W23 · [FusionGrid2752](FusionGrid2752.md) |
