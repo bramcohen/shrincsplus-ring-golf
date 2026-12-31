@@ -1,4 +1,4 @@
-import Alias29JointWord
+import Alias29JointDefinitions
 import Alias29SrWire
 namespace Alias29.Shortage.Keys.Family
 open ShrincsGolf ShrincsGolfCandidate.S2795.Wire

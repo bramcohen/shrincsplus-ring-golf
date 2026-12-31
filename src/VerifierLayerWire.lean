@@ -1,5 +1,5 @@
 import VerifierLayerPacket
-import Alias29JointWord
+import Alias29JointDefinitions
 import VerifierRing2752
 
 /-! The address and pair in the machine query are the counter-zero

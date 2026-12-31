@@ -1,3 +1,4 @@
+import Alias29JointCarry
 import Alias29SrContext
 import Alias29AttemptLink
 /- Adapted from 2756 Match/Machine/SignPre0. -/
@@ -16,7 +17,6 @@ theorem accN0 {a : Nat} (h8 : a % 8 = 0) (hhi : a + 8 ≤ 2 ^ 24) : accessValid 
 abbrev ADDR_UB : Nat := 0x4900
 def ubA (i : Nat) : Word := BitVec.ofNat 64 (ADDR_UB+i)
 abbrev ADDR_AUTH0 : Word := 0x1360#64
-def htCarryT (l : Nat) := if l%2 = 0 then 54398 else 55563
 def CODE_hs_pre0 := unpack 32 55 Sections.CODE_hs_pre0
 theorem codeAt_SG_hs_pre0 : CodeAt Sign.image Sign.PC_CODE_hs_pre0 CODE_hs_pre0 := Sections.sign_CODE_hs_pre0_at
 def CODE_hs_coefs := (unpack 32 21 Sections.CODE_sg_mt_pad).drop 13
