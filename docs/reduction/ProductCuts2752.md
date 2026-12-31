@@ -59,3 +59,12 @@ over lexicographically sorted module name, NUL, source triples is
 `a720da191c3878c9463ccf2e01c27fc01a617094622be7dcee2cd1281d55d1d4`.
 The row cuts are 2, 5, 9, 15 and q+1. Each cell separates the
 continuation and seed, blocks 0–3, 4–7, 8–10, and final assembly.
+
+Full generation with argument all gives 89 modules, with SHA256
+`47e00bee574d5fd891436ab79e0aa93f7fb93aa81a77ec6f3b0a71e9d8885166`
+under the same convention. An independent source comparison checked
+that all 717 public theorem names and statements, all 40 valT
+definitions and the ten pilot modules match exactly. Loads below
+18 keep whole blocks. Loads 18 and higher use the five cuts, adding
+1,045 private interval checks. Loads 22 and higher split the cell
+across five modules. The five old module names remain dispatchers.
