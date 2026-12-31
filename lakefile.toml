@@ -10334,6 +10334,7 @@ globs = [
   "Uniform2752ReaderPhysicalRemainder",
   "Uniform2752ReaderPhysicalSchedule",
   "Uniform2752ReaderPhysicalSite",
+  "Uniform2752ReaderPhysicalUniform",
   "Uniform2752ReaderPhysicalUpper",
   "Uniform2752ReaderPlace",
   "Uniform2752ReaderPlaceLayers",
