@@ -65,9 +65,9 @@ theorem Outcome.dest (a : Outcome h s u j n k p) :
 
 theorem pair (q : Hash) (d : Place) {len : ℕ} (hi : j < 128)
     (l : Steps image s len len u) (r : Steps image t len len v)
-    (x : Outcome h s u j n k p) (y : Outcome h t v j n k p) :
-    OwnerWalk q d s t u v len := by
-  refine OwnerWalk.ordinary q d (x.stable hi) (y.stable hi) l r le_rfl le_rfl ?_
+    (x : Outcome h s u j n k p) (y : Outcome h t v j n k p) (g : Hash := q) :
+    OwnerWalkFor q g d s t u v len := by
+  refine OwnerWalkFor.ordinary q g d (x.stable hi) (y.stable hi) l r le_rfl le_rfl ?_
     (y.dest.trans x.dest.symm)
   rw [x.dest]
   split <;> cases h <;> decide
@@ -79,13 +79,13 @@ structure Ready (h : Height) (s : MachineState) (j n : ℕ) : Prop where
   link : word s (framePtr (Lazy.source j n)) 20 = framePtr j
 
 theorem freshPair (q : Hash) (d : Place) (l : Ready h s j n) (r : Ready h t j n)
-    (deep : 1 < j) (same : Agree s t j n 0) :
-    ∃ u v p, OwnerWalk q d s t u v (19+price n 0 p) ∧ Plan s j n 0 p ∧
+    (deep : 1 < j) (same : Agree s t j n 0) (g : Hash := q) :
+    ∃ u v p, OwnerWalkFor q g d s t u v (19+price n 0 p) ∧ Plan s j n 0 p ∧
       Outcome h s u j n 0 p ∧ Outcome h t v j n 0 p := by
   obtain ⟨p,plan⟩ := choose s j n 0
   obtain ⟨u,a,x⟩ := fresh l.row deep l.pc l.child l.link plan
   obtain ⟨v,b,y⟩ := fresh r.row deep r.pc r.child r.link (plan.move same)
-  exact ⟨u,v,p,pair q d (by have := l.row.high; omega) a b x y,plan,x,y⟩
+  exact ⟨u,v,p,pair q d (by have := l.row.high; omega) a b x y g,plan,x,y⟩
 
 structure Pending (h : Height) (s : MachineState) (j n k : ℕ) : Prop where
   row : Lazy.Row s j n k
@@ -95,13 +95,13 @@ structure Pending (h : Height) (s : MachineState) (j n k : ℕ) : Prop where
   saved : word s (framePtr j) 28 = Lazy.partner s j n k
 
 theorem pendingPair (q : Hash) (d : Place) (l : Pending h s j n k) (r : Pending h t j n k)
-    (deep : 1 < j) (same : Agree s t j n k) :
-    ∃ u v p, OwnerWalk q d s t u v (Lazy.tests j+22+price n k p) ∧ Plan s j n k p ∧
+    (deep : 1 < j) (same : Agree s t j n k) (g : Hash := q) :
+    ∃ u v p, OwnerWalkFor q g d s t u v (Lazy.tests j+22+price n k p) ∧ Plan s j n k p ∧
       Outcome h s u j n k p ∧ Outcome h t v j n k p := by
   obtain ⟨p,plan⟩ := choose s j n k
   obtain ⟨u,a,x⟩ := suspended l.row deep l.pc l.ptr l.room l.saved plan
   obtain ⟨v,b,y⟩ := suspended r.row deep r.pc r.ptr r.room r.saved (plan.move same)
-  exact ⟨u,v,p,pair q d (by have := l.row.high; omega) a b x y,plan,x,y⟩
+  exact ⟨u,v,p,pair q d (by have := l.row.high; omega) a b x y g,plan,x,y⟩
 
 #print axioms Plan.move
 #print axioms Outcome.change

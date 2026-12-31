@@ -63,9 +63,9 @@ theorem scanRoom (a : Update s u j 0) (room : endAt s j < limitAt s j) :
   have eq : limitAt u j = limitAt s j := congrArg BitVec.toNat (a.field a.bound 8 (.inl rfl))
   simpa [eq,a.finish] using room
 
-structure MatchCut (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
+structure MatchCutFor (D : MenuRelation) (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
     (s t : MachineState) (j n k r : ℕ) : Prop where
-  both : Both x A c L s t
+  both : BothFor D x A c L s t
   deep : 1 < j
   hi : j < h.count
   room : endAt s j < limitAt s j
@@ -74,9 +74,9 @@ structure MatchCut (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
   rest : Resting h A c s t j
   rows : ∃ b d, MatchedRow h A c b s j n k r ∧ MatchedRow h A c d t j n k r
 
-structure Scanning (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
+structure ScanningFor (D : MenuRelation) (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
     (s t : MachineState) (j n k B : ℕ) : Prop where
-  both : Both x A c L s t
+  both : BothFor D x A c L s t
   deep : 1 < j
   hi : j < h.count
   room : endAt s j < limitAt s j
@@ -86,6 +86,9 @@ structure Scanning (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
   left : Lazy.Row s j n k
   right : Lazy.Row t j n k
   balance : Reserve.ScanBalance A c L s j n k B
+
+abbrev MatchCut (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) := MatchCutFor MenuData x A c L
+abbrev Scanning (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) := ScanningFor MenuData x A c L
 
 #print axioms scanCopy
 #print axioms scanControl

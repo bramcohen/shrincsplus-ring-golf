@@ -68,18 +68,18 @@ theorem Book.scan (a : Book A c L s t) (lo : 1 ≤ j) (hi : j < h.count)
 
 theorem Book.fresh (a : Book A c L s t) (q : Hash) (dest : Place)
     (lo : 1 < j) (hi : j < h.count) (draw : Drawn c j n)
-    (l : Deep.Ready h s j n) (r : Deep.Ready h t j n) :
-    ∃ u v p, OwnerWalk q dest s t u v (19+Deep.price n 0 p) ∧ Book A c L u v ∧
+    (l : Deep.Ready h s j n) (r : Deep.Ready h t j n) (g : Hash := q) :
+    ∃ u v p, OwnerWalkFor q g dest s t u v (19+Deep.price n 0 p) ∧ Book A c L u v ∧
       Deep.Plan s j n 0 p ∧ Deep.Outcome h s u j n 0 p ∧ Deep.Outcome h t v j n 0 p := by
-  obtain ⟨u,v,p,walk,plan,x,y⟩ := Deep.freshPair q dest l r lo (a.agree (by omega) hi draw 0)
+  obtain ⟨u,v,p,walk,plan,x,y⟩ := Deep.freshPair q dest l r lo (a.agree (by omega) hi draw 0) g
   exact ⟨u,v,p,walk,a.scan (by omega) hi x y,plan,x,y⟩
 
 theorem Book.suspended (a : Book A c L s t) (q : Hash) (dest : Place)
     (lo : 1 < j) (hi : j < h.count) (draw : Drawn c j n)
-    (l : Deep.Pending h s j n k) (r : Deep.Pending h t j n k) :
-    ∃ u v p, OwnerWalk q dest s t u v (Lazy.tests j+22+Deep.price n k p) ∧ Book A c L u v ∧
+    (l : Deep.Pending h s j n k) (r : Deep.Pending h t j n k) (g : Hash := q) :
+    ∃ u v p, OwnerWalkFor q g dest s t u v (Lazy.tests j+22+Deep.price n k p) ∧ Book A c L u v ∧
       Deep.Plan s j n k p ∧ Deep.Outcome h s u j n k p ∧ Deep.Outcome h t v j n k p := by
-  obtain ⟨u,v,p,walk,plan,x,y⟩ := Deep.pendingPair q dest l r lo (a.agree (by omega) hi draw k)
+  obtain ⟨u,v,p,walk,plan,x,y⟩ := Deep.pendingPair q dest l r lo (a.agree (by omega) hi draw k) g
   exact ⟨u,v,p,walk,a.scan (by omega) hi x y,plan,x,y⟩
 
 #print axioms Layout.cursor
