@@ -1,6 +1,6 @@
 import SignLogA5MenuSlots2752
 
-/-! Cache flags are exact and only installed payloads agree.
+/-! Cache flags are exact. Installed roots agree and each capture mark has its own bound.
 See SignLogA5MenuCache2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64

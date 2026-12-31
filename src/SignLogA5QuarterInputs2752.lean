@@ -1,6 +1,7 @@
 import SignLogA5QuarterSlices2752
 
-/-! Read common degree bytes and both row operands. See SignLogA5Quarter2752.md. -/
+/-! Read both row operands and bound the degree bytes of the second state.
+See SignLogA5Quarter2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
