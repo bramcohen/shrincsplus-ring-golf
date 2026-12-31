@@ -1,7 +1,8 @@
 """Compare one complete fresh timing batch with the frozen forecasts."""
 import csv
 from decimal import Decimal as D
-from hashlib import sha256
+from hashlib import sha1, sha256
+from io import StringIO
 from pathlib import Path
 import re
 import sys
@@ -17,8 +18,8 @@ PILOTS = {
 def forecasts(mode):
     if mode == 'pilot':
         return {name: (h, D(a)-D('9.4'), D(b)-D('9.4')) for name, (h,a,b) in PILOTS.items()}
-    if mode != 'forty':
-        raise ValueError('use forty or pilot')
+    if mode not in ('forty','fortyb'):
+        raise ValueError('use forty, fortyb or pilot')
     note = Path(__file__).resolve().parents[1] / 'Untimed2752.md'
     block = note.read_text().split('## Choosing forty probes')[1].split('## Replay')[0]
     lines = [s for s in block.splitlines() if re.match(r'^\| \d+ \|', s)]
@@ -31,31 +32,90 @@ def forecasts(mode):
     return result
 
 
-def read_batch(path, plan):
-    rows = {}
+def launch(directory, name, record):
+    if record['state'] != 'build':
+        raise ValueError(f'{name} was cached')
+    source = (directory / (name+'.lean')).read_bytes()
+    if sha256(source).hexdigest() != record['sha256']:
+        raise ValueError(f'{name} source differs from manifest')
+    trace = (directory / (name+'.trace')).read_text().strip()
+    if not trace or trace != record['trace'] or not (directory / (name+'.olean')).stat().st_size:
+        raise ValueError(f'{name} missing artifact or wrong trace')
+    log = (directory / (name+'.log')).read_text()
+    if re.search(r'terminated abnormally|memory_exception|uncaught exception|error:|error\(|\bsorryAx\b|non-zero status', log):
+        raise ValueError(f'{name} failed')
+    (w,u,s), = re.findall(r'([\d.]+) real\s+([\d.]+) user\s+([\d.]+) sys',log)
+    peak, = re.findall(r'(\d+)\s+maximum resident set size',log)
+    commands = re.findall(r'^\s*#print axioms (\S+)',source.decode(),re.M)
+    results = re.findall(r"'([^'\n]+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])",log)
+    if len(commands) != len(results):
+        raise ValueError(f'{name} missing or extra axiom reports')
+    for command,(decl,axioms) in zip(commands,results):
+        if decl != command and not decl.endswith('.'+command):
+            raise ValueError(f'{name} unexpected declaration {decl}')
+        if axioms and {a.strip() for a in axioms.split(',')} - {'propext','Quot.sound','Classical.choice'}:
+            raise ValueError(f'{name} unexpected axioms for {decl}')
+    blob = sha1(b'blob %d\0'%len(source)+source).hexdigest()
+    return (name,blob,w,u,s,peak,'fresh-pass')
+
+
+def read_job(directory, plan, mode):
+    if mode not in ('forty','fortyb'):
+        raise ValueError('use the three-job report for pilots')
+    report = (directory / 'build.out').read_text()
+    if not re.search(r'^built \d+ failed 0 ', report, re.M):
+        raise ValueError('missing successful job summary')
+    with (directory / 'MANIFEST.tsv').open() as f:
+        records = [r for r in csv.DictReader(f, delimiter='\t') if r['module'] in plan]
+    if len(records) != len(plan) or {r['module'] for r in records} != set(plan):
+        raise ValueError('missing or duplicate manifest entries')
+    data = StringIO()
+    writer = csv.writer(data,delimiter='\t')
+    writer.writerow(HEADER)
+    for record in records:
+        writer.writerow(launch(directory, record['module'], record))
+    data.seek(0)
+    return parse_batch(data, plan, mode)
+
+
+def read_batch(path, plan, mode=None):
+    if path.is_dir():
+        return read_job(path,plan,mode)
     with path.open() as src:
-        reader = csv.reader(src, delimiter='\t')
-        if next(reader, None) != HEADER:
-            raise ValueError('unexpected fields')
-        for name, h, wall, user, system, peak, status in reader:
-            if name in rows or name not in plan or status != 'fresh-pass':
-                raise ValueError(f'duplicate, unknown or unscored module {name}')
-            prefix = plan[name][0]
-            size = 64 if len(prefix) == 64 else 40
-            if len(h) != size or not h.startswith(prefix) or not re.fullmatch('[0-9a-f]+', h):
-                raise ValueError(f'wrong source for {name}')
-            w,u,s = map(D, (wall,user,system))
-            if not all(v.is_finite() and v >= 0 for v in (w,u,s)) or not w or not u+s or int(peak) <= 0:
-                raise ValueError(f'invalid timing for {name}')
-            rows[name] = (h,w,u,s,int(peak),max(0,u-3)+max(0,s-D('6.4')))
+        return parse_batch(src,plan,mode)
+
+
+def parse_batch(src,plan,mode):
+    rows = {}
+    reader = csv.reader(src, delimiter='\t')
+    if next(reader, None) != HEADER:
+        raise ValueError('unexpected fields')
+    for name, h, wall, user, system, peak, status in reader:
+        if name in rows or name not in plan or status != 'fresh-pass':
+            raise ValueError(f'duplicate, unknown or unscored module {name}')
+        prefix = plan[name][0]
+        size = 64 if len(prefix) == 64 else 40
+        if len(h) != size or (mode != 'fortyb' and not h.startswith(prefix)) or not re.fullmatch('[0-9a-f]+', h):
+            raise ValueError(f'wrong source for {name}')
+        w,u,s = map(D, (wall,user,system))
+        if not all(v.is_finite() and v >= 0 for v in (w,u,s)) or not w or not u+s or int(peak) <= 0:
+            raise ValueError(f'invalid timing for {name}')
+        rows[name] = (h,w,u,s,int(peak),max(0,u-3)+max(0,s-D('6.4')))
     if rows.keys() != plan.keys():
         raise ValueError(f'missing {sorted(plan.keys()-rows.keys())}')
+    if mode in ('forty','fortyb'):
+        ids = ''.join(f'{n} {rows[n][0]}\n' for n in sorted(rows))
+        expected = {'forty':'392a78bfba3e3859ce57f27e33ea233f4694914a0f851973721b9e94224f68bc',
+                    'fortyb':'22b51a700c2e9d1a2e5ace989abaddb06b06a33da0ed17e6c5e6e507af1dc73c'}
+        if sha256(ids.encode()).hexdigest() != expected[mode]:
+            raise ValueError('wrong source batch')
     return rows
 
 
 def report(mode, path, plan, rows):
     a,b = ('TR6','TR7') if mode == 'pilot' else ('Fit','Flat')
-    print(path.name)
+    if not path.is_dir():
+        print(path.name)
     print(f'| Module | Wall s | User s | System s | Peak B | Body s | {a} s | {b} s | {a} − body | {b} − body |')
     print('|---|' + '---:|'*9)
     for name, (_,p,q) in plan.items():
@@ -72,11 +132,11 @@ def report(mode, path, plan, rows):
 
 if __name__ == '__main__':
     if len(sys.argv) not in (3,4):
-        raise SystemExit('usage: ProbeScores2752.py forty|pilot baseline.tsv [rerun.tsv]')
+        raise SystemExit('usage: ProbeScores2752.py forty|fortyb|pilot baseline.tsv [rerun.tsv]')
     mode = sys.argv[1]
     plan = forecasts(mode)
     paths = list(map(Path,sys.argv[2:]))
-    batches = [read_batch(path,plan) for path in paths]
+    batches = [read_batch(path,plan,mode) for path in paths]
     if len(batches)==2:
         x,y = batches
         if any(x[n][0] != y[n][0] for n in plan):

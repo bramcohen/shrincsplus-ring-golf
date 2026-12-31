@@ -2052,3 +2052,7 @@ missing = "Fresh source-verified measurement TSVs are external inputs"
 [ScalarScreen2752]
 note = "ScalarScreen2752.md"
 missing = "Frozen archive of 93 bundle schedules is an external input"
+
+[FullScope2752]
+note = "FullScope2752.md"
+missing = "Frozen source, citation, reference class and timing extracts are external inputs"

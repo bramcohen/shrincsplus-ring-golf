@@ -92,15 +92,15 @@ an intermediate definition.
    keptScan at the raw projection and g u. Use the resulting option
    for scanInput before applying getD. Add the same held addresses
    to both keep and fixed.
-2. In Uniform2752NonceVectorRanks form the vector at p from
-   ordinaryZeros of that seed, g u and p, then Count.vectorAt with
-   g u. In Uniform2752NoncePoolFields select rules by raw and coins,
-   the cache by these vector reads and hide by grantHide at g u.
-   Uniform2752NonceGrantSource resets hide, so its grantInput must
-   use the same g u too. Use tab u in sourceRows when calling
-   MenuSource.build. Apply MenuSource.column at this very table.
-   In the examined and recorded arguments instantiate the local
-   hash with g u, including the packet and ring reads.
+2. Use the direct MenuSource of ReaderPhysicalNormalizedSource2752
+   at d8f0aeca2 and NonceSplice2752 at 9a225f02b. At p use
+   ordinaryZeros of that seed and g u. Read the packets at g u
+   for the normalized cache. Use the constant profile and cap,
+   grantHide at g u and the frozen release for this member.
+   Pass the source directly to MenuSource.build with tab u.
+   Using grantSource would rebuild the cache. Keep the extensions
+   to recorded and examined from the direct construction. See
+   [SignedMenuReview2752](SignedMenuReview2752.md).
 3. In ReaderInstalledCompiled compute rootCells and packetKey from
    g u and the selected pair. Compile treeAt with the original coin
    projection. In ReaderInstalledExpanded call atHash with g u.
