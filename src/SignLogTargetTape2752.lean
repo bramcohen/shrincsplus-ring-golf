@@ -55,13 +55,13 @@ theorem outside (s : MachineState) (h : Hash) (n : ℕ) (w : Fin (2^25) → BitV
 
 theorem off_agree {α : Type} {x : OracleComp HashSpec α} (h g : Hash)
     (agree : ∀ q, offMessage q → g q = h q) (ok : QAll offMessage x) :
-    evalWithAnswerFn g x = evalWithAnswerFn h x ∧ calls g x = calls h x := by
+    evalWithAnswerFn g x = evalWithAnswerFn h x ∧ Uniform2752.Asked.calls g x = Uniform2752.Asked.calls h x := by
   induction x using OracleComp.inductionOn with
   | pure _ => exact ⟨rfl,rfl⟩
   | query_bind q k ih =>
     change offMessage q ∧ ∀ a, QAll offMessage (k a) at ok
     change evalWithAnswerFn g (k (g q)) = evalWithAnswerFn h (k (h q)) ∧
-      q :: calls g (k (g q)) = q :: calls h (k (h q))
+      q :: Uniform2752.Asked.calls g (k (g q)) = q :: Uniform2752.Asked.calls h (k (h q))
     rw [agree q ok.1]
     obtain ⟨e,t⟩ := ih (h q) (ok.2 _)
     exact ⟨e,congrArg (List.cons q) t⟩
@@ -73,7 +73,7 @@ theorem overlay_visit (sk : SecretKey) (m : Message) (r : Salt) (a : BitVec 256)
     (s : MachineState) (h : Hash) (n : ℕ) (w : Fin (2^25) → BitVec 256) :
     let g := overlay s (SaltWire.hide s h) n w
     let x := visit sk m r a p
-    evalWithAnswerFn g x = evalWithAnswerFn h x ∧ calls g x = calls h x := by
+    evalWithAnswerFn g x = evalWithAnswerFn h x ∧ Uniform2752.Asked.calls g x = Uniform2752.Asked.calls h x := by
   refine off_agree _ _ ?_ (visit_off sk m r a p)
   intro q nq
   apply outside
