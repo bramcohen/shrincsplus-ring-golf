@@ -15,7 +15,7 @@ measured from a clean start.
 |---|---|---|
 | Is the candidate fixed? | [Images2752](../src/Images2752.lean) defines the three programs and proves admission. | Use that exact submission in every field. |
 | Is the proof complete? | [Assembly2752Limits](../src/Assembly2752Limits.lean) gives a conditional certificate. | Supply the key generation, signing, average cost and security arguments with no open premises. |
-| Do the components work together? | `int3m` and `int3n` exercise 41 roots on one revision. | Check every required declaration and its axioms, then build the final root on the target images. |
+| Do the components work together? | `low21` and the packed VM run supersede the earlier integration probes. | Check every required declaration and its axioms, then build the final root on the target images. |
 | Does the package fit? | The source forecast depends on which suppliers remain. Cached runs leave the time gate indeterminate. | Count the actual files and measure clean build, export, replay and peak memory. |
 
 ## Candidate and certificate
@@ -85,22 +85,30 @@ bounds. Do not count the two interfaces as separate obligations.
 
 ## Integration route
 
-Both jobs use [`d567274d44`](https://github.com/bramcohen/shrincsplus-ring-golf/commit/d567274d446ca8cf5e1454e2cc4c305627e170eb).
-The 41 distinct roots exercise overlapping dependency trees. The manifests
+**Superseded jobs.** The queue records `int3m`, `int3n`, `exact7`,
+`exactpatch`, `sheet7` and `minctl2` as withdrawn. The replacement work
+uses `low21` at `bb78665fdc` for 25 low-side probes and the packed VM
+run for the package. Check the replacement results separately. A
+withdrawal gives no verdict on the proof.
+
+### Earlier integration snapshot
+
+The two superseded integration jobs used [`d567274d44`](https://github.com/bramcohen/shrincsplus-ring-golf/commit/d567274d446ca8cf5e1454e2cc4c305627e170eb).
+The 41 distinct roots targeted overlapping dependency trees. The manifests
 contain 8,520 and 8,970 modules respectively, with 8,296 in common and
 9,194 in the union. These counts exclude preloaded dependencies. A probe
 can exercise imports alone. Check for the actual compiled declaration and
 its axiom report before treating a root as proved.
 
-**Image boundary.** The [integration revision](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d567274d446ca8cf5e1454e2cc4c305627e170eb/src/Images2752.lean)
+**Image boundary.** The [earlier integration revision](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d567274d446ca8cf5e1454e2cc4c305627e170eb/src/Images2752.lean)
 uses `Signer.image` and totals 190,664 image bytes. This is the image set
 called `legacy2752` on `main`. The A5 integration line carries the switch to
 `SignerLog.image`.
 
-- [ ] Merge A5 into `int3` before final validation. Recheck the signer,
+- [ ] Include A5 in the packed submission before final validation. Recheck the signer,
   its consumers and the certificate against the same `images2752` definition.
 
-### The 41 roots
+### The 41 roots in the superseded jobs
 
 A range includes both endpoints. For the scalar rows substitute each listed
 cell for `{cell}` in `ProductScalar{cell}Cuts2752`.
@@ -121,7 +129,7 @@ cell for `{cell}` in `ProductScalar{cell}Cuts2752`.
 | | 2 | `Uniform2752TopInputsComposed`, `Uniform2752FinalPProductScalarAllV2` |
 | **Subtotal** | **20** | |
 
-### Checks specific to the integration revision
+### Checks specific to the earlier integration revision
 
 - **Width split.** [`9ab6d45d7`](https://github.com/bramcohen/shrincsplus-ring-golf/commit/9ab6d45d79903e2f32c3689a9c28a87c7468848d)
   splits the `WidthRun26` fit checks for B2 through B7 into 9, 20, 31,
@@ -187,7 +195,7 @@ include shared and parent measurements. They need not each run separately.
 | Checking time | The [writing plan](reduction/WritingPlan2752.md#reading-the-time-ranges) gives conditional CPU ranges. | Under 36,000 wall seconds | Clean build, export and replay pending. |
 
 The forecast counts a file as verified as built only when its full raw
-charge, name, size and digest match the 41-root manifest. Discounted
+charge, name, size and digest match the earlier 41-root manifest. Discounted
 charges can include existing code. The unresolved amount therefore
 cannot measure how much Lean remains to write.
 
