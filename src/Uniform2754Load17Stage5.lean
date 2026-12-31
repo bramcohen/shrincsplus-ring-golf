@@ -1,3 +1,4 @@
+import Uniform2754LoadComplement
 import Uniform2754Load17Defs
 noncomputable section
 namespace Alias29.Integer.Recover.Load17
@@ -5,23 +6,34 @@ set_option maxRecDepth 75000
 set_option maxHeartbeats 150000000
 set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
+theorem w5 : Tree.test b5 z5 = true := by decide +kernel
+#print axioms w5
+
+theorem rapid5 : accelerated 17 6 (memo v4) (memo c4) v5 = a5 :=
+  accelerate_eq 17 6 (by decide) (memo v4) (memo c4) z5 w5
+#print axioms rapid5
+
 theorem q5LL : Tree.test a5 t5.left.left = true := by
-  apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> decide +kernel
+  rw [← rapid5]
+  apply Tree.join <;> apply Tree.join <;> decide +kernel
 
 #print axioms q5LL
 
 theorem q5LR : Tree.test a5 t5.left.right = true := by
-  apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> decide +kernel
+  rw [← rapid5]
+  apply Tree.join <;> apply Tree.join <;> decide +kernel
 
 #print axioms q5LR
 
 theorem q5RL : Tree.test a5 t5.right.left = true := by
-  apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> decide +kernel
+  rw [← rapid5]
+  apply Tree.join <;> apply Tree.join <;> decide +kernel
 
 #print axioms q5RL
 
 theorem q5RR : Tree.test a5 t5.right.right = true := by
-  apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> decide +kernel
+  rw [← rapid5]
+  apply Tree.join <;> apply Tree.join <;> decide +kernel
 
 #print axioms q5RR
 
