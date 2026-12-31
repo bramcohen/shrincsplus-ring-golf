@@ -1,12 +1,47 @@
-import Uniform2754PairedLowQ6S3
+import Uniform2754PairedLowQ6S6Rows0To1Check2752
+import Uniform2754PairedLowQ6S6Rows1To2Check2752
+import Uniform2754PairedLowQ6S6Rows2To3Check2752
+import Uniform2754PairedLowQ6S6Rows3To4Check2752
+import Uniform2754PairedLowQ6S6Rows4To5Check2752
+import Uniform2754PairedLowQ6S6Rows5To6Check2752
+import Uniform2754PairedLowQ6S6Rows6To7Check2752
+import Uniform2754PairedLowQ6S6Rows7To8Check2752
+import Uniform2754PairedLowQ6S6Rows8To9Check2752
+import Uniform2754PairedLowQ6S6Rows9To10Check2752
+import Uniform2754PairedLowQ6S6Rows10To11Check2752
+import Uniform2754PairedLowQ6S6Rows11To12Check2752
+import Uniform2754PairedLowQ6S6Rows12To13Check2752
+import Uniform2754PairedLowQ6S6Rows13To14Check2752
+import Uniform2754PairedLowQ6S6Rows14To15Check2752
+import Uniform2754PairedLowQ6S6Rows15To16Check2752
+import Uniform2754PairedLowQ6S6Rows16To17Check2752
+import Uniform2754PairedLowQ6S6Rows17To18Check2752
+import Uniform2754PairedLowQ6S6Rows18To21Check2752
+import Uniform2754PairedLowQ6S6Rows21To24Check2752
+import Uniform2754PairedLowQ6S6Rows24To27Check2752
+import Uniform2754PairedLowQ6S6Rows27To30Check2752
+import Uniform2754PairedLowQ6S6Rows30To33Check2752
+import Uniform2754PairedLowQ6S6Rows33To36Check2752
+import Uniform2754PairedLowQ6S6Rows36To39Check2752
+import Uniform2754PairedLowQ6S6Rows39To42Check2752
+import Uniform2754PairedLowQ6S6Rows42To45Check2752
+import Uniform2754PairedLowQ6S6Rows45To48Check2752
+import Uniform2754PairedLowQ6S6Rows48To51Check2752
+import Uniform2754PairedLowQ6S6Rows51To54Check2752
+import Uniform2754PairedLowQ6S6Rows54To57Check2752
+import Uniform2754PairedLowQ6S6Rows57To60Check2752
+import Uniform2754PairedLowQ6S6Rows60To63Check2752
+import Uniform2754PairedLowQ6S6Rows63To66Check2752
+import Uniform2754PairedLowQ6S6Rows66To69Check2752
+import Uniform2754PairedLowQ6S6Rows69To72Check2752
+import Uniform2754PairedLowQ6S6Rows72To75Check2752
+import Uniform2754PairedLowQ6S6Rows75To78Check2752
+import Uniform2754PairedLowQ6S6Rows78To81Check2752
 namespace Alias29.PairLite.Tape.P1.Q6M6
 set_option maxHeartbeats 155000000
 set_option maxRecDepth 55000
 set_option exponentiation.threshold 450000
-def base := restart 16 6 8 3 Q6M3.edge 3
-def cols := MaskColumns.offers Q6M3.commonMask base
-def edge := lookup cols base
 theorem checked : test base cols 0 9 = true :=
-  MaskColumns.slice_of_fits (mask:=Q6M3.commonMask) (B:=base) (lo:=0) (n:=9) (by decide +kernel) (by decide)
+  MaskColumns.slice_of_fits (mask:=Q6M3.commonMask) (B:=base) (lo:=0) (n:=9) (MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join (MaskColumns.rows_join (MaskColumns.rows_join (MaskColumns.rows_join rows0To1 rows1To2) (MaskColumns.rows_join rows2To3 rows3To4)) (MaskColumns.rows_join (MaskColumns.rows_join rows4To5 rows5To6) (MaskColumns.rows_join rows6To7 (MaskColumns.rows_join rows7To8 rows8To9)))) (MaskColumns.rows_join (MaskColumns.rows_join (MaskColumns.rows_join rows9To10 rows10To11) (MaskColumns.rows_join rows11To12 rows12To13)) (MaskColumns.rows_join (MaskColumns.rows_join rows13To14 rows14To15) (MaskColumns.rows_join rows15To16 (MaskColumns.rows_join rows16To17 rows17To18))))) (MaskColumns.rows_join (MaskColumns.rows_join (MaskColumns.rows_join (MaskColumns.rows_join rows18To21 rows21To24) (MaskColumns.rows_join rows24To27 (MaskColumns.rows_join rows27To30 rows30To33))) (MaskColumns.rows_join (MaskColumns.rows_join rows33To36 rows36To39) (MaskColumns.rows_join rows39To42 (MaskColumns.rows_join rows42To45 rows45To48)))) (MaskColumns.rows_join (MaskColumns.rows_join (MaskColumns.rows_join rows48To51 rows51To54) (MaskColumns.rows_join rows54To57 (MaskColumns.rows_join rows57To60 rows60To63))) (MaskColumns.rows_join (MaskColumns.rows_join rows63To66 (MaskColumns.rows_join rows66To69 rows69To72)) (MaskColumns.rows_join rows72To75 (MaskColumns.rows_join rows75To78 rows78To81))))))) (by decide)
 #print axioms checked
 end Alias29.PairLite.Tape.P1.Q6M6
