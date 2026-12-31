@@ -1,17 +1,5 @@
 import Top2752ScanPairWide
 
-/-!
-# A matched pair at any mode and any list capacity, with the new indices
-
-Status: proves the join step from `matched` for a frame list of any capacity `cc` inside the
-heap; not shown: how the scan reaches it.
-
-Statement (`pair_idx`). `pair_wide` (`Top2752ScanPairWide`) for child indices up to two child
-capacities, `li < 2·capacity (2j)` and `ri < 2·capacity (2j + 1)`, with two more facts in its
-post: the new entry `e` has `e.li = li` and `e.ri = ri`. A join child's output can point at the
-records its own combine added, and the combine needs the new entry's indices.
--/
-
 namespace Alias29.U2752.Top.Mem
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -212,6 +200,55 @@ theorem pair_idx (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
       · left; omega
     rw [memw _ n1, memW _ n2, entry.mem _ far, parsed.mem _ buf]
 
-#print axioms pair_idx
+theorem pair_any (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
+    (pc : s.pc = TopCombine.loc b 240)
+    (p4 : s.getReg .x4 = addr j) (p6 : s.getReg .x6 = addr 1) {md : Word} (mode : s.getReg .x7 = md)
+    (ports : TopHash.Ports s) (node : Node s j es (joinLR j) (capAt j))
+    (len : es.length < capAt j) (st : Static s j) (sp : Static s (j / 2))
+    (tree : s.getMem 0x2008 = 0) (l r : St) {li ri : Nat}
+    (hli : li < HT3.Frames.capacity (2 * j)) (hri : ri < HT3.Frames.capacity (2 * j + 1))
+    (p17 : s.getReg .x17 = slotAt (2 * j) li) (p18 : s.getReg .x18 = slotAt (2 * j + 1) ri)
+    (hx : InMerkle (l.at' li)) (hy : InMerkle (r.at' ri))
+    (lx0 : s.getMem (slotAt (2 * j) li) = nodeLo0 (l.at' li))
+    (lx1 : s.getMem (slotAt (2 * j) li + 8) = nodeLo1 (l.at' li))
+    (ry0 : s.getMem (slotAt (2 * j + 1) ri) = nodeLo0 (r.at' ri))
+    (ry1 : s.getMem (slotAt (2 * j + 1) ri + 8) = nodeLo1 (r.at' ri)) :
+    SimRun im s (askP j l r (li, ri)) (43 + (7 * es.length + 8))
+      (fun t e cost => t.pc = HT3.Matched.destination b md ∧
+        Inserted s t j (capAt j) (joinLR j) es e ∧
+        ∃ k ≤ 7 * es.length + 8, cost = ⟨43 + k, 190 + k, 1, 1⟩) := by
+  have cap : HT3.Frames.capacity j = capAt j := by
+    unfold HT3.Frames.capacity capAt
+    rw [if_neg (show ¬ j < 2 by omega)]
+  have room := (lists_facts_i j (by omega)).2.2
+  rw [cap] at room
+  refine (pair_idx c hj hj2 pc p4 p6 mode ports (cc := capAt j) (by omega)
+    node len st sp tree l r (li := li) (ri := ri) (by omega) (by omega)
+    p17 p18 hx hy lx0 lx1 ry0 ry1).conseq le_rfl ?_
+  rintro _ _ _ ⟨atPC,ins,_,_,_,price⟩ _
+  exact ⟨atPC,ins,price⟩
 
+theorem pair_step (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
+    (pc : s.pc = TopCombine.loc b 240)
+    (p4 : s.getReg .x4 = addr j) (p6 : s.getReg .x6 = addr 1) (mode : s.getReg .x7 = 0)
+    (ports : TopHash.Ports s) (node : Node s j es (joinLR j) (capAt j))
+    (len : es.length < capAt j) (st : Static s j) (sp : Static s (j / 2))
+    (tree : s.getMem 0x2008 = 0) (l r : St) {li ri : Nat}
+    (hli : li < HT3.Frames.capacity (2 * j)) (hri : ri < HT3.Frames.capacity (2 * j + 1))
+    (p17 : s.getReg .x17 = slotAt (2 * j) li) (p18 : s.getReg .x18 = slotAt (2 * j + 1) ri)
+    (hx : InMerkle (l.at' li)) (hy : InMerkle (r.at' ri))
+    (lx0 : s.getMem (slotAt (2 * j) li) = nodeLo0 (l.at' li))
+    (lx1 : s.getMem (slotAt (2 * j) li + 8) = nodeLo1 (l.at' li))
+    (ry0 : s.getMem (slotAt (2 * j + 1) ri) = nodeLo0 (r.at' ri))
+    (ry1 : s.getMem (slotAt (2 * j + 1) ri + 8) = nodeLo1 (r.at' ri)) :
+    SimRun im s (askP j l r (li, ri)) (43 + (7 * es.length + 8))
+      (fun t e cost => t.pc = TopCombine.loc b 159 ∧
+        Inserted s t j (capAt j) (joinLR j) es e ∧
+        ∃ k ≤ 7 * es.length + 8, cost = ⟨43 + k, 190 + k, 1, 1⟩) := by
+  exact pair_any c hj hj2 pc p4 p6 mode ports node len st sp tree l r hli hri
+    p17 p18 hx hy lx0 lx1 ry0 ry1
+
+#print axioms pair_idx
+#print axioms pair_any
+#print axioms pair_step
 end Alias29.U2752.Top.Mem

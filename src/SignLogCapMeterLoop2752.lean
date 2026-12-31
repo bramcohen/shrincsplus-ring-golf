@@ -1,3 +1,4 @@
+import Top2752ScanPairIdx
 import SignLogCapMeterFill2752
 import Top2752ScanLoopW
 

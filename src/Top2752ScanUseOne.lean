@@ -1,3 +1,4 @@
+import SignLogCapMeterUse2752
 import Top2752ScanUseLookup
 
 /-! One hit and its exact contribution to the growing list. Reuse appends
@@ -65,14 +66,14 @@ theorem CombAt.one_hit (code : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P 
   rcases result with ⟨miss,atNew,mem,kept,left,right,row,col⟩ | ⟨l,found,_,kept,mem,exit⟩
   · rw [useB_new (p := (Lu[i],Ru[j])) miss]
     have fresh : es.length < 2 * HT3.Frames.capacity P := by have := h.fcap; omega
-    have turn := fresh_turn_counted code hP hP2 kept atNew room fresh hi hj left right row col
+    have turn := Meter.fresh_turn1 code hP hP2 kept atNew room fresh hi hj left right row col
     let pack := fun e : Ent => (es ++ [e], out ++ [es.length])
     have got := SimRun.map pack turn
     rw [map_eq_bind_pure_comp] at got
     refine (SimRun.steps_then step got).conseq (by omega) ?_
     rintro u z cost ⟨fee,⟨e,⟨after,_,_,r29,r31,keptR,away,pc',fair,blocks⟩,rfl⟩,_,rfl⟩ _
     refine ⟨after, by simp [pack], by simp [pack, ExecCost.add, blocks],
-      by simp [ExecCost.add, blocks], Fair.add (fair_steps step) fair,
+      by simp [ExecCost.add, blocks], Fair.add (fair_steps step) fair.fair,
       regs.trans keptR (by decide) (by decide),
       fun p hp => (away p hp).trans (getMem_of_mem mem p), ?_⟩
     rcases pc' with ⟨loc,space⟩ | full
