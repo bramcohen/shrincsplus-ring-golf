@@ -2,7 +2,7 @@
 
 Run from the repository root with Python 3.10 or later. Supply an empty
 output directory and supplemental Lean source directories in queue order.
-The default emits the 50-entry pilot. Pass --full for all entries.
+Omit source directories for the self-contained 50-entry archive pilot. Pass --full for all entries.
 """
 import argparse
 import graphlib
@@ -55,6 +55,48 @@ Uniform2754SmallReplay3
 Uniform2754SmallReplay4
 Uniform2754SmallReplay5
 """.split()
+# The maximal original modules in the 50-entry pilot. All are tracked.
+PILOT_ROOTS = """
+Alias29BiPack
+Alias29CDF
+Alias29ContactsPairMatrix
+Alias29Convolve
+Alias29Distinct
+Alias29FieldOps
+Alias29Tree
+Alias29Wire
+ExtractWindow
+FaceWide
+FiveColumns
+FlowLocal
+FlowMap
+HighScaled
+HonestAbsoluteRetry
+MomentBound
+PrefixRecord
+PrefixUnion
+PulseFacts
+RootEarlyCondition
+RootFitsStages
+RootPrefixSplit
+SiblingPool
+Uniform2752CoupledExchange
+Uniform2752PlayerPathCount
+Uniform2752QuietFeeMono
+Uniform2752SpillTail
+Uniform2754CallsAccess
+Uniform2754CallsGather
+Uniform2754CallsRows
+Uniform2754HighSourceTable
+Uniform2754RetryFrames
+""".split()
+PILOT_IDS = (
+    1, 13, 16, 17, 23, 63, 69, 106, 107, 108, 110, 111, 146, 147, 150, 181,
+    182, 215, 216, 247, 268, 286, 299, 360, 361, 372, 379, 380, 387, 388,
+    389, 396, 402, 412, 422, 431, 439, 452, 464, 465, 466, 477, 483, 484,
+    492, 493, 500, 509, 510, 519,
+)
+PILOT_SHA256 = 'af08294ccebc1ac4ecd6e8d82e4ad736d94851aaa6909ebc132f4ebcfa5536d1'
 EXTERNAL = {'Lean', 'ShrincsGolf', 'VCVio', 'Init', 'Mathlib', 'Std'}
 HEADER = re.compile(rb'(?m)^[ \t]*import +([^\n]*)\n?')
 TOKENS = re.compile(r'/-|-/|--[^\n]*|"(?:\\.|[^"\\])*"|«[^»]*»'.encode())
@@ -65,8 +107,8 @@ DECL = re.compile(
 PARSER = re.compile(r'^(?:(?:local|scoped) )?(?:syntax|macro|elab|notation|infix\w*|prefix|postfix|initialize)\b')
 
 
-def read_sources(dirs):
-    todo = ROOTS.copy()
+def read_sources(dirs, roots):
+    todo = roots.copy()
     bodies, imports = {}, {}
     while todo:
         name = todo.pop()
@@ -209,13 +251,24 @@ def make_plan(bodies, imports):
     return [groups[i] for i in ordered(graph)], ends
 
 
+def pilot_groups(plan):
+    """Recover the original numbering and one tie from the full order."""
+    groups = dict(zip(PILOT_IDS, plan, strict=True))
+    group = groups[13]
+    first = group.index('Uniform2752PlayerPathCount')
+    second = group.index('Uniform2752SpillTail')
+    if first < second:
+        group[first], group[second] = group[second], group[first]
+    return groups
+
+
 def entry(i):
     return f'ReaderPack41E{i:03d}'
 
 
 def emit(out, groups, ends, bodies, imports, full):
-    owner = {m: i for i, group in enumerate(groups) for m in group}
-    todo = list(range(len(groups))) if full else [519]
+    owner = {m: i for i, group in groups.items() for m in group}
+    todo = list(groups) if full else [519]
     selected = set()
     while todo:
         i = todo.pop()
@@ -245,6 +298,8 @@ def emit(out, groups, ends, bodies, imports, full):
         (out / filename).write_bytes(data)
         digest.update((hashlib.sha256(data).hexdigest() + '  ' + filename + '\n').encode())
         index[entry(i)] = group
+    if not full and digest.hexdigest() != PILOT_SHA256:
+        raise ValueError('Generated pilot differs from the recorded digest')
     print(len(selected), sum(map(len, index.values())), digest.hexdigest())
     print(' '.join(dict.fromkeys(entry(owner[r]) for r in ROOTS)) if full else entry(519))
     return index
@@ -273,8 +328,10 @@ def main():
     args = parser.parse_args()
     if args.report_probes and not args.full:
         parser.error('--report-probes requires --full')
-    bodies, imports = read_sources(args.sources)
-    groups, ends = make_plan(bodies, imports)
+    archive = not args.full and not args.sources
+    bodies, imports = read_sources(args.sources, PILOT_ROOTS if archive else ROOTS)
+    plan, ends = make_plan(bodies, imports)
+    groups = pilot_groups(plan) if archive else dict(enumerate(plan))
     index = emit(args.output, groups, ends, bodies, imports, args.full)
     if args.report_probes:
         report_probes(index, args.report_probes)

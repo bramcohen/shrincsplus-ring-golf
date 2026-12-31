@@ -131,3 +131,20 @@ The 596 pilot originals all had cached entries in int3n. Int3m had
 both the original source SHA256 and trace for any of these members
 at 20:40 UTC. Record pilot elapsed time separately from the aggregate
 of process times. A matched speedup comparison requires cold originals.
+
+## Self-contained archive for the VM pilot
+
+Archive the tracked source tree and generator at this commit. Inside
+the extracted tree, run the following with Python 3.10 or later.
+
+```sh
+python3 -I -B generators/ReaderPack41.py pilot --index members.json
+```
+
+This invocation uses no supplemental sources, Git, network or local
+cache. The 32 pilot roots reach all 596 tracked modules. Restricting
+the graph changes one topological tie in E013. Use the original order
+SpillTail then PlayerPathCount and retain the full entry numbers.
+The generator checks the pilot digest before reporting success.
+Queue the 50 flat files in pilot with probe ReaderPack41E519. The
+index is separate from that directory. Keep normal kernel checking.
