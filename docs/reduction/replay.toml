@@ -2282,3 +2282,7 @@ sha256 = "ca30a92f2fd32a3d2b6ca7d71f827881a087cc8515e2cd23fb593736b12d203e"
 note = "ProductEdges2752.md"
 line_count = 3
 sha256 = "5172e7e98fb1481151dd8044bd97fe3e04c6dd6d63bca5276c5b38f304c19513"
+
+[DonorScale2752]
+note = "DonorScale2752.md"
+missing = "Requires Dated, Arithmetic and Donor at 1b6c24256"
