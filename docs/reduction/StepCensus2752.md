@@ -1,22 +1,22 @@
 # Proof steps for security at 2,752 bytes
 
-**1284 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**2458 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
 | Stage | Evidence | Steps |
 |---|---|---:|
-| 0 | Unresolved stub | 502 |
-| 1 | Approach known | 196 |
-| 2 | Estimate or numbers checked | 15 |
-| 3 | Paper written | 144 |
-| 4 | Paper audited | 68 |
-| 5 | Lean written | 337 |
-| 6 | Lean validated on main | 22 |
+| 0 | Unresolved stub | 520 |
+| 1 | Approach known | 233 |
+| 2 | Estimate or numbers checked | 194 |
+| 3 | Paper written | 230 |
+| 4 | Paper audited | 73 |
+| 5 | Lean written | 495 |
+| 6 | Lean validated on main | 713 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 442 |
-| med | 696 |
-| high | 146 |
+| low | 1267 |
+| med | 1000 |
+| high | 191 |
 
 ## Reading the census
 
@@ -47,6 +47,20 @@ stops at the old cap. HT0 can request 898,520 despite the old 761,952
 cap. The menu comparison concerns a partial probe because changing a
 selected zero can change the full trace.
 
+## Counting the completed cells
+
+The X0 inventory follows [LeanRemaining](LeanRemaining2752.md) and
+[the checklist](../CHECKLIST.md). The 40 Product rows in 1.6.2 come from
+the numbered rootCostV declarations in RootCostV2N, V3N and V4N.
+Each has its own quota and hGV2 bank comparison. Load 6 at width 16
+uses supported states. The other 39 use bank equality. The 44 remaining
+pairs in the three widths and 28 loads specialize the two generic
+[aligned bounds](../../src/Uniform2752FinalPProductAssemblyStore.lean).
+The 33 chosen Product pairs each contribute three
+[readout inequalities](../../src/Uniform2752ColumnsTBoundsCells.lean).
+These are instances of proved statements. Counts do not measure files,
+independent proofs or build time.
+
 ## Measurement baseline
 
 The two-root source projection through `b2cc1eb15` was 65,485,684
@@ -61,8 +75,9 @@ validation. The earlier C failure and E abort occurred near the local
 ## Supplier revisions
 
 * Section 2 uses astra-w19 `ReaderPhysicalCensus2752.md` at `ba9a29c00c084569764b8aa96aa4dbf5262a762b`.
-* Section 3 uses astra-w20 `HeavyStepCensus2752.md` at `e202e7cd4f2a59dab8be8b6672175f6f78e39636`.
+* Section 3 uses astra-w20 `HeavyStepCensus2752.md` at `0a2b24b7d344d1e1dbbec0b8fad7afe566da40f3`.
 * Section 5 uses astra-w22 `NonceCensus2752.md` at `b4ea3ba41015dc34983c4a1448295e01cc8380db`.
+* Section 6 uses astra-w17 `LowBillCensus2752.md` at `20cfc98a02fbbb23d80f6a862c3227086c4a8af7`.
 
 ## 0. Scope
 
@@ -76,20 +91,6 @@ validation. The earlier C failure and E abort occurred near the local
 |---|---|---|---:|---|---|---|
 | 1 | Supply Alias29.U2752.images2752_security with no remaining named inputs | 0 | 1 | astra-w23 | high | L |
 | 1.1 | R — construct Reader2752 a Q uniformly for every admissible adversary and budget | 1 | 1 | astra-w23 | high | L |
-| 1.2 | hM1 — 10⁶ (5713/4002) tableCost repairRate ≤ 10375 | 1 | 5 | astra-w23 | med | L |
-| 1.3 | hH1 — 10⁶ largeBill coreHeavy ≤ 71358/100 | 1 | 5 | astra-w23 | med | L |
-| 1.4 | hkg — KeygenFloor.hkg gives 380724 ≤ calls for every h and sk | 1 | 6 | astra-w23 | low | S |
-| 1.5 | Identify the exact image used by every physical witness with the security target | 1 | 1 | astra-w23 | med | M |
-| 1.6 | X0 — specialize Narrow.security_images2752_rankStep on the same images | 1 | 5 | astra-w23 | low | S |
-| 1.6.1 | RankStepHoldsNarrow instantiated by RankSlicesAll | 1.6 | 6 | astra-w23 | low | S |
-| 1.6.2 | RootCostV5N supplies the chosen root comparisons | 1.6 | 6 | astra-w23 | low | S |
-| 1.6.3 | Discharge the 99 column targets via ColumnsTBoundsCells | 1.6 | 6 | astra-w23 | low | S |
-| 1.6.4 | Use the three column sums of ColumnsTargets | 1.6 | 6 | astra-w23 | low | S |
-| 1.6.5 | Validate the memory-safe replacement for the scalar and store proofs on both roots | 1.6 | 1 | astra-w23 | med | S |
-| 1.6.5.1 | Check the folded scalar selector on the compiled cell inputs | 1.6.5 | 0 | astra-w23 | low | S |
-| 1.6.5.2 | Check the store assembly at empty aligned set | 1.6.5 | 0 | astra-w23 | low | S |
-| 1.6.5.3 | Check the rebuilt narrow rank consumer | 1.6.5 | 0 | astra-w23 | low | S |
-| 1.7 | Close the conditional root in SecurityClose2752 on the final main revision | 1 | 0 | astra-w23 | low | S |
 | 1.1.1 | Instantiate the physicalReader binder list with one record, tag space and grid | 1.1 | 5 | astra-w23 | med | M |
 | 1.1.1.1 | low — introduce 380724 ≤ Q | 1.1.1 | 0 | astra-w23 | low | S |
 | 1.1.1.2 | hi — introduce Q−2 ≤ 2^127 | 1.1.1 | 0 | astra-w23 | low | S |
@@ -106,6 +107,28 @@ validation. The earlier C failure and E abort occurred near the local
 | 1.1.1.4.1.4 | zeros — define completed-zero witnesses | 1.1.1.4.1 | 0 | astra-w23 | med | M |
 | 1.1.1.4.1.5 | enabled_hi — agreement on Hi preserves activation | 1.1.1.4.1 | 0 | astra-w23 | med | M |
 | 1.1.1.4.1.6 | e_hi — agreement on Hi preserves the input record | 1.1.1.4.1 | 0 | astra-w23 | med | M |
+| 1.1.1.4.2 | Us — freeze the suffix row without reading the exterior raw table | 1.1.1.4 | 1 | astra-w23 | med | M |
+| 1.1.1.4.2.1 | E — choose the retained input type | 1.1.1.4.2 | 0 | astra-w23 | med | M |
+| 1.1.1.4.2.2 | enabled — define the activation predicate | 1.1.1.4.2 | 0 | astra-w23 | med | M |
+| 1.1.1.4.2.3 | e — define the input record | 1.1.1.4.2 | 0 | astra-w23 | med | M |
+| 1.1.1.4.2.4 | zeros — define completed-zero witnesses | 1.1.1.4.2 | 0 | astra-w23 | med | M |
+| 1.1.1.4.2.5 | enabled_hi — agreement on Hi preserves activation | 1.1.1.4.2 | 0 | astra-w23 | med | M |
+| 1.1.1.4.2.6 | e_hi — agreement on Hi preserves the input record | 1.1.1.4.2 | 0 | astra-w23 | med | M |
+| 1.1.1.4.3 | Ub — freeze the branch row without reading the exterior raw table | 1.1.1.4 | 1 | astra-w23 | med | M |
+| 1.1.1.4.3.1 | E — choose the retained input type | 1.1.1.4.3 | 0 | astra-w23 | med | M |
+| 1.1.1.4.3.2 | enabled — define the activation predicate | 1.1.1.4.3 | 0 | astra-w23 | med | M |
+| 1.1.1.4.3.3 | e — define the input record | 1.1.1.4.3 | 0 | astra-w23 | med | M |
+| 1.1.1.4.3.4 | zeros — define completed-zero witnesses | 1.1.1.4.3 | 0 | astra-w23 | med | M |
+| 1.1.1.4.3.5 | enabled_hi — agreement on Hi preserves activation | 1.1.1.4.3 | 0 | astra-w23 | med | M |
+| 1.1.1.4.3.6 | e_hi — agreement on Hi preserves the input record | 1.1.1.4.3 | 0 | astra-w23 | med | M |
+| 1.1.1.4.4 | Uo — freeze the owner row without reading the exterior raw table | 1.1.1.4 | 1 | astra-w23 | med | M |
+| 1.1.1.4.4.1 | T — choose the owner input type | 1.1.1.4.4 | 0 | astra-w23 | med | M |
+| 1.1.1.4.4.2 | N — choose the neighbour record type | 1.1.1.4.4 | 0 | astra-w23 | med | M |
+| 1.1.1.4.4.3 | t — freeze owner inputs | 1.1.1.4.4 | 0 | astra-w23 | med | M |
+| 1.1.1.4.4.4 | nb — extract leaf-neighbour data | 1.1.1.4.4 | 0 | astra-w23 | med | M |
+| 1.1.1.4.4.5 | exitOne — specify the first finite return of one | 1.1.1.4.4 | 0 | astra-w23 | med | M |
+| 1.1.1.4.4.6 | t_hi — equality on upperHiLeaf preserves inputs | 1.1.1.4.4 | 0 | astra-w23 | med | M |
+| 1.1.1.4.4.7 | nb_F — leaf-fibre agreement preserves neighbours | 1.1.1.4.4 | 0 | astra-w23 | med | M |
 | 1.1.1.5 | ft — prove UpperFacts for each top replacement at level 3 | 1.1.1 | 1 | astra-w23 | high | L |
 | 1.1.1.5.1 | sp — split the row draw into independent parts | 1.1.1.5 | 0 | astra-w23 | med | M |
 | 1.1.1.5.2 | short — specify the insufficient-draw event | 1.1.1.5 | 0 | astra-w23 | med | M |
@@ -116,13 +139,6 @@ validation. The earlier C failure and E abort occurred near the local
 | 1.1.1.5.7 | R2 — compare the old-width prefix and retained prefix only at actually shared indices | 1.1.1.5 | 3 | astra-w23 | med | M |
 | 1.1.1.5.7.1 | Bound addresses before the old cap | 1.1.1.5.7 | 0 | astra-w23 | med | M |
 | 1.1.1.5.7.2 | Route the overhang through the explicit exhaustion alternative | 1.1.1.5.7 | 0 | astra-w23 | med | M |
-| 1.1.1.4.2 | Us — freeze the suffix row without reading the exterior raw table | 1.1.1.4 | 1 | astra-w23 | med | M |
-| 1.1.1.4.2.1 | E — choose the retained input type | 1.1.1.4.2 | 0 | astra-w23 | med | M |
-| 1.1.1.4.2.2 | enabled — define the activation predicate | 1.1.1.4.2 | 0 | astra-w23 | med | M |
-| 1.1.1.4.2.3 | e — define the input record | 1.1.1.4.2 | 0 | astra-w23 | med | M |
-| 1.1.1.4.2.4 | zeros — define completed-zero witnesses | 1.1.1.4.2 | 0 | astra-w23 | med | M |
-| 1.1.1.4.2.5 | enabled_hi — agreement on Hi preserves activation | 1.1.1.4.2 | 0 | astra-w23 | med | M |
-| 1.1.1.4.2.6 | e_hi — agreement on Hi preserves the input record | 1.1.1.4.2 | 0 | astra-w23 | med | M |
 | 1.1.1.6 | fs — prove UpperFacts for each suffix replacement at level 2 | 1.1.1 | 1 | astra-w23 | high | L |
 | 1.1.1.6.1 | sp — split the row draw into independent parts | 1.1.1.6 | 0 | astra-w23 | med | M |
 | 1.1.1.6.2 | short — specify the insufficient-draw event | 1.1.1.6 | 0 | astra-w23 | med | M |
@@ -133,13 +149,6 @@ validation. The earlier C failure and E abort occurred near the local
 | 1.1.1.6.7 | R2 — compare the old-width prefix and retained prefix only at actually shared indices | 1.1.1.6 | 3 | astra-w23 | med | M |
 | 1.1.1.6.7.1 | Bound addresses before the old cap | 1.1.1.6.7 | 0 | astra-w23 | med | M |
 | 1.1.1.6.7.2 | Route the overhang through the explicit exhaustion alternative | 1.1.1.6.7 | 0 | astra-w23 | med | M |
-| 1.1.1.4.3 | Ub — freeze the branch row without reading the exterior raw table | 1.1.1.4 | 1 | astra-w23 | med | M |
-| 1.1.1.4.3.1 | E — choose the retained input type | 1.1.1.4.3 | 0 | astra-w23 | med | M |
-| 1.1.1.4.3.2 | enabled — define the activation predicate | 1.1.1.4.3 | 0 | astra-w23 | med | M |
-| 1.1.1.4.3.3 | e — define the input record | 1.1.1.4.3 | 0 | astra-w23 | med | M |
-| 1.1.1.4.3.4 | zeros — define completed-zero witnesses | 1.1.1.4.3 | 0 | astra-w23 | med | M |
-| 1.1.1.4.3.5 | enabled_hi — agreement on Hi preserves activation | 1.1.1.4.3 | 0 | astra-w23 | med | M |
-| 1.1.1.4.3.6 | e_hi — agreement on Hi preserves the input record | 1.1.1.4.3 | 0 | astra-w23 | med | M |
 | 1.1.1.7 | fb — prove UpperFacts for each branch replacement at level 1 | 1.1.1 | 1 | astra-w23 | high | L |
 | 1.1.1.7.1 | sp — split the row draw into independent parts | 1.1.1.7 | 0 | astra-w23 | med | M |
 | 1.1.1.7.2 | short — specify the insufficient-draw event | 1.1.1.7 | 0 | astra-w23 | med | M |
@@ -150,14 +159,6 @@ validation. The earlier C failure and E abort occurred near the local
 | 1.1.1.7.7 | R2 — compare the old-width prefix and retained prefix only at actually shared indices | 1.1.1.7 | 3 | astra-w23 | med | M |
 | 1.1.1.7.7.1 | Bound addresses before the old cap | 1.1.1.7.7 | 0 | astra-w23 | med | M |
 | 1.1.1.7.7.2 | Route the overhang through the explicit exhaustion alternative | 1.1.1.7.7 | 0 | astra-w23 | med | M |
-| 1.1.1.4.4 | Uo — freeze the owner row without reading the exterior raw table | 1.1.1.4 | 1 | astra-w23 | med | M |
-| 1.1.1.4.4.1 | T — choose the owner input type | 1.1.1.4.4 | 0 | astra-w23 | med | M |
-| 1.1.1.4.4.2 | N — choose the neighbour record type | 1.1.1.4.4 | 0 | astra-w23 | med | M |
-| 1.1.1.4.4.3 | t — freeze owner inputs | 1.1.1.4.4 | 0 | astra-w23 | med | M |
-| 1.1.1.4.4.4 | nb — extract leaf-neighbour data | 1.1.1.4.4 | 0 | astra-w23 | med | M |
-| 1.1.1.4.4.5 | exitOne — specify the first finite return of one | 1.1.1.4.4 | 0 | astra-w23 | med | M |
-| 1.1.1.4.4.6 | t_hi — equality on upperHiLeaf preserves inputs | 1.1.1.4.4 | 0 | astra-w23 | med | M |
-| 1.1.1.4.4.7 | nb_F — leaf-fibre agreement preserves neighbours | 1.1.1.4.4 | 0 | astra-w23 | med | M |
 | 1.1.1.8 | fo — prove OwnerFacts for each owner replacement at level 0 | 1.1.1 | 1 | astra-w23 | high | L |
 | 1.1.1.8.1 | sp — split the row draw into independent parts | 1.1.1.8 | 0 | astra-w23 | med | M |
 | 1.1.1.8.2 | short — specify the insufficient-draw event | 1.1.1.8 | 0 | astra-w23 | med | M |
@@ -189,7 +190,7 @@ validation. The earlier C failure and E abort occurred near the local
 | 1.1.1.10.2 | κ or keyRec — define the key observation | 1.1.1.10 | 0 | astra-w23 | med | M |
 | 1.1.1.10.3 | rep — choose a representative for each record | 1.1.1.10 | 0 | astra-w23 | med | M |
 | 1.1.1.10.4 | top — the top function factors through rep | 1.1.1.10 | 0 | astra-w23 | med | M |
-| 1.1.1.10.5 |  suffix — the suffix function factors through rep | 1.1.1.10 | 0 | astra-w23 | med | M |
+| 1.1.1.10.5 | suffix — the suffix function factors through rep | 1.1.1.10 | 0 | astra-w23 | med | M |
 | 1.1.1.10.6 | branch — the branch function factors through rep | 1.1.1.10 | 0 | astra-w23 | med | M |
 | 1.1.1.10.7 | owner — the owner function factors through rep | 1.1.1.10 | 0 | astra-w23 | med | M |
 | 1.1.1.10.8 | Bx — fix the private fine-record type | 1.1.1.10 | 0 | astra-w23 | med | M |
@@ -211,23 +212,6 @@ validation. The earlier C failure and E abort occurred near the local
 | 1.1.1.12.7 | pk — identify the public key | 1.1.1.12 | 0 | astra-w19 | med | M |
 | 1.1.1.12.8 | paid — prove each service is Four for every default | 1.1.1.12 | 0 | astra-w19 | med | M |
 | 1.1.1.13 | bounds — construct GridBounds for every default b₀ via gridBounds_of_gates_pop | 1.1.1 | 5 | astra-w23 | high | L |
-| 1.1.1.14 | transfer — bound logWin by FAILURE plus castQ biasFactor times castQ (gridMean X) | 1.1.1 | 1 | astra-w23 | high | L |
-| 1.1.1.14.1 | Identify win with logWin at the capped image | 1.1.1.14 | 0 | astra-w23 | med | M |
-| 1.1.1.14.2 | Apply the domain coverage to the retained execution | 1.1.1.14 | 0 | astra-w23 | med | M |
-| 1.1.1.14.3 | Transport the joint observation to X under the identical law | 1.1.1.14 | 0 | astra-w23 | med | M |
-| 1.1.1.14.4 | Check that the single FAILURE payment suffices | 1.1.1.14 | 0 | astra-w23 | med | M |
-| 1.1.2 | Close Reader2752 fields after preparedReader and the image transport | 1.1 | 5 | astra-w23 | low | S |
-| 1.1.2.1 | Msg — fix the message type | 1.1.2 | 0 | astra-w23 | low | S |
-| 1.1.2.2 | C — fix the coin type | 1.1.2 | 0 | astra-w23 | low | S |
-| 1.1.2.3 | fMsg — supply Fintype Msg | 1.1.2 | 0 | astra-w23 | low | S |
-| 1.1.2.4 | dMsg — supply DecidableEq Msg | 1.1.2 | 0 | astra-w23 | low | S |
-| 1.1.2.5 | fC — supply Fintype C | 1.1.2 | 0 | astra-w23 | low | S |
-| 1.1.2.6 | coin — instantiate the conditional coin law | 1.1.2 | 0 | astra-w23 | low | S |
-| 1.1.2.7 | v — instantiate the scan input | 1.1.2 | 0 | astra-w23 | low | S |
-| 1.1.2.8 | adv — instantiate the digest adversary | 1.1.2 | 0 | astra-w23 | low | S |
-| 1.1.2.9 | amount — identify the nonnegative charge | 1.1.2 | 0 | astra-w23 | low | S |
-| 1.1.2.10 | cmp — obtain Comparison at point2752 | 1.1.2 | 0 | astra-w23 | low | S |
-| 1.1.2.11 | top — bound win by the scaled expected amount | 1.1.2 | 0 | astra-w23 | low | S |
 | 1.1.1.13.1 | Instantiate the shared population and grid parameters | 1.1.1.13 | 1 | astra-w21 | med | M |
 | 1.1.1.13.1.1 | Ω₀ — choose the full finite exterior population | 1.1.1.13.1 | 0 | astra-w21 | med | S |
 | 1.1.1.13.1.2 | Supply Fintype Ω₀ | 1.1.1.13.1 | 0 | astra-w21 | med | S |
@@ -251,8 +235,6 @@ validation. The earlier C failure and E abort occurred near the local
 | 1.1.1.13.3.3 | tω — specify the raw player | 1.1.1.13.3 | 0 | astra-w23 | high | M |
 | 1.1.1.13.3.4 | xω — install its labels | 1.1.1.13.3 | 0 | astra-w23 | high | M |
 | 1.1.1.13.3.5 | G — instantiate the gate family | 1.1.1.13.3 | 1 | astra-w23 | high | M |
-| 1.1.1.13.3.6 | hΔ — prove every gate has the common deep data | 1.1.1.13.3 | 0 | astra-w23 | high | M |
-| 1.1.1.13.3.7 | hk — prove the secret is exactly key a s | 1.1.1.13.3 | 0 | astra-w23 | high | M |
 | 1.1.1.13.3.5.1 | Δ — specify the deep reader | 1.1.1.13.3.5 | 0 | astra-w23 | med | M |
 | 1.1.1.13.3.5.2 | allSites — prove siteOK at every pair of indices | 1.1.1.13.3.5 | 0 | astra-w23 | high | M |
 | 1.1.1.13.3.5.3 | Q — give ring query data | 1.1.1.13.3.5 | 0 | w12 | med | M |
@@ -283,6 +265,8 @@ validation. The earlier C failure and E abort occurred near the local
 | 1.1.1.13.3.5.28 | Inst — define installed queries | 1.1.1.13.3.5 | 0 | astra-w23 | med | M |
 | 1.1.1.13.3.5.29 | hT — other uninstalled queries agree with background | 1.1.1.13.3.5 | 0 | astra-w23 | high | M |
 | 1.1.1.13.3.5.30 | hI — every installed query was generated under sk | 1.1.1.13.3.5 | 0 | astra-w23 | high | M |
+| 1.1.1.13.3.6 | hΔ — prove every gate has the common deep data | 1.1.1.13.3 | 0 | astra-w23 | high | M |
+| 1.1.1.13.3.7 | hk — prove the secret is exactly key a s | 1.1.1.13.3 | 0 | astra-w23 | high | M |
 | 1.1.1.13.4 | R9a — supply the installed path and its payment interface | 1.1.1.13 | 1 | w12 | high | L |
 | 1.1.1.13.4.1 | Keep — define the retained event | 1.1.1.13.4 | 0 | w12 | med | M |
 | 1.1.1.13.4.2 | I — identify launches | 1.1.1.13.4 | 0 | w12 | med | M |
@@ -331,6 +315,462 @@ validation. The earlier C failure and E abort occurred near the local
 | 1.1.1.13.8 | path — combine the gate implications and finite population totals | 1.1.1.13 | 5 | astra-w23 | low | S |
 | 1.1.1.13.8.1 | Identify the states and service in installedPath2752_gates_pop | 1.1.1.13.8 | 0 | astra-w23 | low | S |
 | 1.1.1.13.8.2 | Check the normalized path inequality is precisely GridBounds.path | 1.1.1.13.8 | 0 | astra-w23 | low | S |
+| 1.1.1.14 | transfer — bound logWin by FAILURE plus castQ biasFactor times castQ (gridMean X) | 1.1.1 | 1 | astra-w23 | high | L |
+| 1.1.1.14.1 | Identify win with logWin at the capped image | 1.1.1.14 | 0 | astra-w23 | med | M |
+| 1.1.1.14.2 | Apply the domain coverage to the retained execution | 1.1.1.14 | 0 | astra-w23 | med | M |
+| 1.1.1.14.3 | Transport the joint observation to X under the identical law | 1.1.1.14 | 0 | astra-w23 | med | M |
+| 1.1.1.14.4 | Check that the single FAILURE payment suffices | 1.1.1.14 | 0 | astra-w23 | med | M |
+| 1.1.2 | Close Reader2752 fields after preparedReader and the image transport | 1.1 | 5 | astra-w23 | low | S |
+| 1.1.2.1 | Msg — fix the message type | 1.1.2 | 0 | astra-w23 | low | S |
+| 1.1.2.2 | C — fix the coin type | 1.1.2 | 0 | astra-w23 | low | S |
+| 1.1.2.3 | fMsg — supply Fintype Msg | 1.1.2 | 0 | astra-w23 | low | S |
+| 1.1.2.4 | dMsg — supply DecidableEq Msg | 1.1.2 | 0 | astra-w23 | low | S |
+| 1.1.2.5 | fC — supply Fintype C | 1.1.2 | 0 | astra-w23 | low | S |
+| 1.1.2.6 | coin — instantiate the conditional coin law | 1.1.2 | 0 | astra-w23 | low | S |
+| 1.1.2.7 | v — instantiate the scan input | 1.1.2 | 0 | astra-w23 | low | S |
+| 1.1.2.8 | adv — instantiate the digest adversary | 1.1.2 | 0 | astra-w23 | low | S |
+| 1.1.2.9 | amount — identify the nonnegative charge | 1.1.2 | 0 | astra-w23 | low | S |
+| 1.1.2.10 | cmp — obtain Comparison at point2752 | 1.1.2 | 0 | astra-w23 | low | S |
+| 1.1.2.11 | top — bound win by the scaled expected amount | 1.1.2 | 0 | astra-w23 | low | S |
+| 1.2 | hM1 — 10⁶ (5713/4002) tableCost repairRate ≤ 10375 | 1 | 5 | astra-w23 | med | L |
+| 1.3 | hH1 — 10⁶ largeBill coreHeavy ≤ 71358/100 | 1 | 5 | astra-w23 | med | L |
+| 1.4 | hkg — KeygenFloor.hkg gives 380724 ≤ calls for every h and sk | 1 | 6 | astra-w23 | low | S |
+| 1.4.1 | KeygenFloor.keygen_prefix accounts for the calls in the key generation prefix | 1.4 | 6 | astra-w23 | low | S |
+| 1.4.1.1 | KeygenFloor.treeSeg accounts for the calls in the tree traversal from the prologue | 1.4.1 | 6 | astra-w23 | low | S |
+| 1.4.1.1.1 | KeygenFloor.partSeg accounts for the calls in the tree part for group g | 1.4.1.1 | 6 | astra-w23 | low | S |
+| 1.4.1.1.1.1 | KeygenFloor.groupSeg accounts for the calls in the single group starting at coefficient entry | 1.4.1.1.1 | 6 | astra-w23 | low | S |
+| 1.4.1.1.1.1.1 | KeygenFloor.leavesSeg accounts for the calls in the remaining leaf sequence | 1.4.1.1.1.1 | 6 | astra-w23 | low | S |
+| 1.4.1.1.1.1.1.1 | KeygenFloor.leafSeg accounts for the calls in the one leaf from entry | 1.4.1.1.1.1.1 | 6 | astra-w23 | low | S |
+| 1.4.1.1.1.1.1.1.1 | KeygenFloor.allChainsSeg accounts for the calls in the sequence of bounded chains | 1.4.1.1.1.1.1.1 | 6 | astra-w23 | low | S |
+| 1.4.1.1.1.1.1.1.1.1 | KeygenFloor.chainOne accounts for the calls in the one positive chain | 1.4.1.1.1.1.1.1.1 | 6 | astra-w23 | low | S |
+| 1.4.1.1.1.1.1.1.1.1.1 | KeygenFloor.chainSeg accounts for the calls in the chain segment | 1.4.1.1.1.1.1.1.1.1 | 6 | astra-w23 | low | S |
+| 1.5 | Identify the exact image used by every physical witness with the security target | 1 | 1 | astra-w23 | med | M |
+| 1.6 | X0 — specialize Narrow.security_images2752_rankStep on the same images | 1 | 5 | astra-w23 | low | S |
+| 1.6.1 | RankStepHoldsNarrow instantiated by RankSlicesAll | 1.6 | 6 | astra-w23 | low | S |
+| 1.6.1.1 | RankCert.sliceK_0_0 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.2 | RankCert.sliceK_1_0 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.3 | RankCert.sliceK_1_1 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.4 | RankCert.sliceK_1_2 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.5 | RankCert.sliceK_1_3 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.6 | RankCert.sliceK_1_4 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.7 | RankCert.sliceK_2_0 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.8 | RankCert.sliceK_2_1 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.9 | RankCert.sliceK_2_2 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.10 | RankCert.sliceK_2_3 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.11 | RankCert.sliceK_2_4 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.12 | RankCert.sliceK_4_0 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.13 | RankCert.sliceK_4_1 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.14 | RankCert.sliceK_4_2 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.15 | RankCert.sliceK_4_3 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.16 | RankCert.sliceK_4_4 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.17 | RankCert.sliceK_5_0 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.18 | RankCert.sliceK_5_1 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.19 | RankCert.sliceK_5_2 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.20 | RankCert.sliceK_5_3 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.1.21 | RankCert.sliceK_5_4 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S |
+| 1.6.2 | RootCostV5N supplies the chosen root comparisons | 1.6 | 6 | astra-w23 | low | S |
+| 1.6.2.1 | Product rootCostV_6_16 under the shared narrow rank instance for load 6, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.1.1 | quota6_16_ok certifies the Product quota for load 6, width 16 | 1.6.2.1 | 6 | astra-w23 | low | S |
+| 1.6.2.1.2 | Use G6_16_supported on supported states to specialize the bank guard comparison of 1.6.7 for load 6, width 16 | 1.6.2.1 | 6 | astra-w23 | low | S |
+| 1.6.2.1.3 | Oe6_16_pay_eq identifies the exact payment | 1.6.2.1 | 6 | astra-w23 | low | S |
+| 1.6.2.1.4 | Oe6_16_items_eq identifies the supported items | 1.6.2.1 | 6 | astra-w23 | low | S |
+| 1.6.2.2 | Product rootCostV_7_16 under the shared narrow rank instance for load 7, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.2.1 | quota7_16_ok certifies the Product quota for load 7, width 16 | 1.6.2.2 | 6 | astra-w23 | low | S |
+| 1.6.2.2.2 | Use G7_16_bankG to specialize the bank guard comparison of 1.6.7 for load 7, width 16 | 1.6.2.2 | 6 | astra-w23 | low | S |
+| 1.6.2.3 | Product rootCostV_8_16 under the shared narrow rank instance for load 8, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.3.1 | quota8_16_ok certifies the Product quota for load 8, width 16 | 1.6.2.3 | 6 | astra-w23 | low | S |
+| 1.6.2.3.2 | Use G8_16_bankG to specialize the bank guard comparison of 1.6.7 for load 8, width 16 | 1.6.2.3 | 6 | astra-w23 | low | S |
+| 1.6.2.4 | Product rootCostV_9_16 under the shared narrow rank instance for load 9, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.4.1 | quota9_16_ok certifies the Product quota for load 9, width 16 | 1.6.2.4 | 6 | astra-w23 | low | S |
+| 1.6.2.4.2 | Use G9_16_bankG to specialize the bank guard comparison of 1.6.7 for load 9, width 16 | 1.6.2.4 | 6 | astra-w23 | low | S |
+| 1.6.2.5 | Product rootCostV_10_16 under the shared narrow rank instance for load 10, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.5.1 | quota10_16_ok certifies the Product quota for load 10, width 16 | 1.6.2.5 | 6 | astra-w23 | low | S |
+| 1.6.2.5.2 | Use G10_16_bankG to specialize the bank guard comparison of 1.6.7 for load 10, width 16 | 1.6.2.5 | 6 | astra-w23 | low | S |
+| 1.6.2.6 | Product rootCostV_11_16 under the shared narrow rank instance for load 11, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.6.1 | quota11_16_ok certifies the Product quota for load 11, width 16 | 1.6.2.6 | 6 | astra-w23 | low | S |
+| 1.6.2.6.2 | Use G11_16_bankG to specialize the bank guard comparison of 1.6.7 for load 11, width 16 | 1.6.2.6 | 6 | astra-w23 | low | S |
+| 1.6.2.7 | Product rootCostV_12_16 under the shared narrow rank instance for load 12, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.7.1 | quota12_16_ok certifies the Product quota for load 12, width 16 | 1.6.2.7 | 6 | astra-w23 | low | S |
+| 1.6.2.7.2 | Use G12_16_bankG to specialize the bank guard comparison of 1.6.7 for load 12, width 16 | 1.6.2.7 | 6 | astra-w23 | low | S |
+| 1.6.2.8 | Product rootCostV_13_16 under the shared narrow rank instance for load 13, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.8.1 | quota13_16_ok certifies the Product quota for load 13, width 16 | 1.6.2.8 | 6 | astra-w23 | low | S |
+| 1.6.2.8.2 | Use G13_16_bankG to specialize the bank guard comparison of 1.6.7 for load 13, width 16 | 1.6.2.8 | 6 | astra-w23 | low | S |
+| 1.6.2.9 | Product rootCostV_14_16 under the shared narrow rank instance for load 14, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.9.1 | quota14_16_ok certifies the Product quota for load 14, width 16 | 1.6.2.9 | 6 | astra-w23 | low | S |
+| 1.6.2.9.2 | Use G14_16_bankG to specialize the bank guard comparison of 1.6.7 for load 14, width 16 | 1.6.2.9 | 6 | astra-w23 | low | S |
+| 1.6.2.10 | Product rootCostV_15_16 under the shared narrow rank instance for load 15, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.10.1 | quota15_16_ok certifies the Product quota for load 15, width 16 | 1.6.2.10 | 6 | astra-w23 | low | S |
+| 1.6.2.10.2 | Use G15_16_bankG to specialize the bank guard comparison of 1.6.7 for load 15, width 16 | 1.6.2.10 | 6 | astra-w23 | low | S |
+| 1.6.2.11 | Product rootCostV_16_16 under the shared narrow rank instance for load 16, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.11.1 | quota16_16_ok certifies the Product quota for load 16, width 16 | 1.6.2.11 | 6 | astra-w23 | low | S |
+| 1.6.2.11.2 | Use G16_16_bankG to specialize the bank guard comparison of 1.6.7 for load 16, width 16 | 1.6.2.11 | 6 | astra-w23 | low | S |
+| 1.6.2.12 | Product rootCostV_17_16 under the shared narrow rank instance for load 17, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.12.1 | quota17_16_ok certifies the Product quota for load 17, width 16 | 1.6.2.12 | 6 | astra-w23 | low | S |
+| 1.6.2.12.2 | Use G17_16_bankG to specialize the bank guard comparison of 1.6.7 for load 17, width 16 | 1.6.2.12 | 6 | astra-w23 | low | S |
+| 1.6.2.13 | Product rootCostV_18_16 under the shared narrow rank instance for load 18, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.13.1 | quota18_16_ok certifies the Product quota for load 18, width 16 | 1.6.2.13 | 6 | astra-w23 | low | S |
+| 1.6.2.13.2 | Use G18_16_bankG to specialize the bank guard comparison of 1.6.7 for load 18, width 16 | 1.6.2.13 | 6 | astra-w23 | low | S |
+| 1.6.2.14 | Product rootCostV_19_16 under the shared narrow rank instance for load 19, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.14.1 | quota19_16_ok certifies the Product quota for load 19, width 16 | 1.6.2.14 | 6 | astra-w23 | low | S |
+| 1.6.2.14.2 | Use G19_16_bankG to specialize the bank guard comparison of 1.6.7 for load 19, width 16 | 1.6.2.14 | 6 | astra-w23 | low | S |
+| 1.6.2.15 | Product rootCostV_20_16 under the shared narrow rank instance for load 20, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.15.1 | quota20_16_ok certifies the Product quota for load 20, width 16 | 1.6.2.15 | 6 | astra-w23 | low | S |
+| 1.6.2.15.2 | Use G20_16_bankG to specialize the bank guard comparison of 1.6.7 for load 20, width 16 | 1.6.2.15 | 6 | astra-w23 | low | S |
+| 1.6.2.16 | Product rootCostV_21_16 under the shared narrow rank instance for load 21, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.16.1 | quota21_16_ok certifies the Product quota for load 21, width 16 | 1.6.2.16 | 6 | astra-w23 | low | S |
+| 1.6.2.16.2 | Use G21_16_bankG to specialize the bank guard comparison of 1.6.7 for load 21, width 16 | 1.6.2.16 | 6 | astra-w23 | low | S |
+| 1.6.2.17 | Product rootCostV_22_16 under the shared narrow rank instance for load 22, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.17.1 | quota22_16_ok certifies the Product quota for load 22, width 16 | 1.6.2.17 | 6 | astra-w23 | low | S |
+| 1.6.2.17.2 | Use G22_16_bankG to specialize the bank guard comparison of 1.6.7 for load 22, width 16 | 1.6.2.17 | 6 | astra-w23 | low | S |
+| 1.6.2.18 | Product rootCostV_23_16 under the shared narrow rank instance for load 23, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.18.1 | quota23_16_ok certifies the Product quota for load 23, width 16 | 1.6.2.18 | 6 | astra-w23 | low | S |
+| 1.6.2.18.2 | Use G23_16_bankG to specialize the bank guard comparison of 1.6.7 for load 23, width 16 | 1.6.2.18 | 6 | astra-w23 | low | S |
+| 1.6.2.19 | Product rootCostV_24_16 under the shared narrow rank instance for load 24, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.19.1 | quota24_16_ok certifies the Product quota for load 24, width 16 | 1.6.2.19 | 6 | astra-w23 | low | S |
+| 1.6.2.19.2 | Use G24_16_bankG to specialize the bank guard comparison of 1.6.7 for load 24, width 16 | 1.6.2.19 | 6 | astra-w23 | low | S |
+| 1.6.2.20 | Product rootCostV_25_16 under the shared narrow rank instance for load 25, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.20.1 | quota25_16_ok certifies the Product quota for load 25, width 16 | 1.6.2.20 | 6 | astra-w23 | low | S |
+| 1.6.2.20.2 | Use G25_16_bankG to specialize the bank guard comparison of 1.6.7 for load 25, width 16 | 1.6.2.20 | 6 | astra-w23 | low | S |
+| 1.6.2.21 | Product rootCostV_26_16 under the shared narrow rank instance for load 26, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.21.1 | quota26_16_ok certifies the Product quota for load 26, width 16 | 1.6.2.21 | 6 | astra-w23 | low | S |
+| 1.6.2.21.2 | Use G26_16_bankG to specialize the bank guard comparison of 1.6.7 for load 26, width 16 | 1.6.2.21 | 6 | astra-w23 | low | S |
+| 1.6.2.22 | Product rootCostV_27_16 under the shared narrow rank instance for load 27, width 16 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.22.1 | quota27_16_ok certifies the Product quota for load 27, width 16 | 1.6.2.22 | 6 | astra-w23 | low | S |
+| 1.6.2.22.2 | Use G27_16_bankG to specialize the bank guard comparison of 1.6.7 for load 27, width 16 | 1.6.2.22 | 6 | astra-w23 | low | S |
+| 1.6.2.23 | Product rootCostV_9_32 under the shared narrow rank instance for load 9, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.23.1 | quota9_32_ok certifies the Product quota for load 9, width 32 | 1.6.2.23 | 6 | astra-w23 | low | S |
+| 1.6.2.23.2 | Use G9_32_bankG to specialize the bank guard comparison of 1.6.7 for load 9, width 32 | 1.6.2.23 | 6 | astra-w23 | low | S |
+| 1.6.2.24 | Product rootCostV_10_32 under the shared narrow rank instance for load 10, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.24.1 | quota10_32_ok certifies the Product quota for load 10, width 32 | 1.6.2.24 | 6 | astra-w23 | low | S |
+| 1.6.2.24.2 | Use G10_32_bankG to specialize the bank guard comparison of 1.6.7 for load 10, width 32 | 1.6.2.24 | 6 | astra-w23 | low | S |
+| 1.6.2.25 | Product rootCostV_11_32 under the shared narrow rank instance for load 11, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.25.1 | quota11_32_ok certifies the Product quota for load 11, width 32 | 1.6.2.25 | 6 | astra-w23 | low | S |
+| 1.6.2.25.2 | Use G11_32_bankG to specialize the bank guard comparison of 1.6.7 for load 11, width 32 | 1.6.2.25 | 6 | astra-w23 | low | S |
+| 1.6.2.26 | Product rootCostV_12_32 under the shared narrow rank instance for load 12, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.26.1 | quota12_32_ok certifies the Product quota for load 12, width 32 | 1.6.2.26 | 6 | astra-w23 | low | S |
+| 1.6.2.26.2 | Use G12_32_bankG to specialize the bank guard comparison of 1.6.7 for load 12, width 32 | 1.6.2.26 | 6 | astra-w23 | low | S |
+| 1.6.2.27 | Product rootCostV_13_32 under the shared narrow rank instance for load 13, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.27.1 | quota13_32_ok certifies the Product quota for load 13, width 32 | 1.6.2.27 | 6 | astra-w23 | low | S |
+| 1.6.2.27.2 | Use G13_32_bankG to specialize the bank guard comparison of 1.6.7 for load 13, width 32 | 1.6.2.27 | 6 | astra-w23 | low | S |
+| 1.6.2.28 | Product rootCostV_14_32 under the shared narrow rank instance for load 14, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.28.1 | quota14_32_ok certifies the Product quota for load 14, width 32 | 1.6.2.28 | 6 | astra-w23 | low | S |
+| 1.6.2.28.2 | Use G14_32_bankG to specialize the bank guard comparison of 1.6.7 for load 14, width 32 | 1.6.2.28 | 6 | astra-w23 | low | S |
+| 1.6.2.29 | Product rootCostV_15_32 under the shared narrow rank instance for load 15, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.29.1 | quota15_32_ok certifies the Product quota for load 15, width 32 | 1.6.2.29 | 6 | astra-w23 | low | S |
+| 1.6.2.29.2 | Use G15_32_bankG to specialize the bank guard comparison of 1.6.7 for load 15, width 32 | 1.6.2.29 | 6 | astra-w23 | low | S |
+| 1.6.2.30 | Product rootCostV_16_32 under the shared narrow rank instance for load 16, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.30.1 | quota16_32_ok certifies the Product quota for load 16, width 32 | 1.6.2.30 | 6 | astra-w23 | low | S |
+| 1.6.2.30.2 | Use G16_32_bankG to specialize the bank guard comparison of 1.6.7 for load 16, width 32 | 1.6.2.30 | 6 | astra-w23 | low | S |
+| 1.6.2.31 | Product rootCostV_17_32 under the shared narrow rank instance for load 17, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.31.1 | quota17_32_ok certifies the Product quota for load 17, width 32 | 1.6.2.31 | 6 | astra-w23 | low | S |
+| 1.6.2.31.2 | Use G17_32_bankG to specialize the bank guard comparison of 1.6.7 for load 17, width 32 | 1.6.2.31 | 6 | astra-w23 | low | S |
+| 1.6.2.32 | Product rootCostV_18_32 under the shared narrow rank instance for load 18, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.32.1 | quota18_32_ok certifies the Product quota for load 18, width 32 | 1.6.2.32 | 6 | astra-w23 | low | S |
+| 1.6.2.32.2 | Use G18_32_bankG to specialize the bank guard comparison of 1.6.7 for load 18, width 32 | 1.6.2.32 | 6 | astra-w23 | low | S |
+| 1.6.2.33 | Product rootCostV_19_32 under the shared narrow rank instance for load 19, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.33.1 | quota19_32_ok certifies the Product quota for load 19, width 32 | 1.6.2.33 | 6 | astra-w23 | low | S |
+| 1.6.2.33.2 | Use G19_32_bankG to specialize the bank guard comparison of 1.6.7 for load 19, width 32 | 1.6.2.33 | 6 | astra-w23 | low | S |
+| 1.6.2.34 | Product rootCostV_20_32 under the shared narrow rank instance for load 20, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.34.1 | quota20_32_ok certifies the Product quota for load 20, width 32 | 1.6.2.34 | 6 | astra-w23 | low | S |
+| 1.6.2.34.2 | Use G20_32_bankG to specialize the bank guard comparison of 1.6.7 for load 20, width 32 | 1.6.2.34 | 6 | astra-w23 | low | S |
+| 1.6.2.35 | Product rootCostV_21_32 under the shared narrow rank instance for load 21, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.35.1 | quota21_32_ok certifies the Product quota for load 21, width 32 | 1.6.2.35 | 6 | astra-w23 | low | S |
+| 1.6.2.35.2 | Use G21_32_bankG to specialize the bank guard comparison of 1.6.7 for load 21, width 32 | 1.6.2.35 | 6 | astra-w23 | low | S |
+| 1.6.2.36 | Product rootCostV_22_32 under the shared narrow rank instance for load 22, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.36.1 | quota22_32_ok certifies the Product quota for load 22, width 32 | 1.6.2.36 | 6 | astra-w23 | low | S |
+| 1.6.2.36.2 | Use G22_32_bankG to specialize the bank guard comparison of 1.6.7 for load 22, width 32 | 1.6.2.36 | 6 | astra-w23 | low | S |
+| 1.6.2.37 | Product rootCostV_23_32 under the shared narrow rank instance for load 23, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.37.1 | quota23_32_ok certifies the Product quota for load 23, width 32 | 1.6.2.37 | 6 | astra-w23 | low | S |
+| 1.6.2.37.2 | Use G23_32_bankG to specialize the bank guard comparison of 1.6.7 for load 23, width 32 | 1.6.2.37 | 6 | astra-w23 | low | S |
+| 1.6.2.38 | Product rootCostV_24_32 under the shared narrow rank instance for load 24, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.38.1 | quota24_32_ok certifies the Product quota for load 24, width 32 | 1.6.2.38 | 6 | astra-w23 | low | S |
+| 1.6.2.38.2 | Use G24_32_bankG to specialize the bank guard comparison of 1.6.7 for load 24, width 32 | 1.6.2.38 | 6 | astra-w23 | low | S |
+| 1.6.2.39 | Product rootCostV_25_32 under the shared narrow rank instance for load 25, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.39.1 | quota25_32_ok certifies the Product quota for load 25, width 32 | 1.6.2.39 | 6 | astra-w23 | low | S |
+| 1.6.2.39.2 | Use G25_32_bankG to specialize the bank guard comparison of 1.6.7 for load 25, width 32 | 1.6.2.39 | 6 | astra-w23 | low | S |
+| 1.6.2.40 | Product rootCostV_26_32 under the shared narrow rank instance for load 26, width 32 | 1.6.2 | 6 | astra-w23 | low | S |
+| 1.6.2.40.1 | quota26_32_ok certifies the Product quota for load 26, width 32 | 1.6.2.40 | 6 | astra-w23 | low | S |
+| 1.6.2.40.2 | Use G26_32_bankG to specialize the bank guard comparison of 1.6.7 for load 26, width 32 | 1.6.2.40 | 6 | astra-w23 | low | S |
+| 1.6.3 | Discharge the 99 column targets via ColumnsTBoundsCells | 1.6 | 6 | astra-w23 | low | S |
+| 1.6.3.1 | readout_0_8 supplies tgt33 at load 9, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.1.1 | Bound meanRoot by its column target at load 9, width 16 for CellDataV.tbounds | 1.6.3.1 | 6 | astra-w23 | low | S |
+| 1.6.3.1.2 | Bound weighted Phi at 2 by its column target at load 9, width 16 for CellDataV.tbounds | 1.6.3.1 | 6 | astra-w23 | low | S |
+| 1.6.3.1.3 | Bound feeRoot by its column target at load 9, width 16 for CellDataV.tbounds | 1.6.3.1 | 6 | astra-w23 | low | S |
+| 1.6.3.2 | readout_0_9 supplies tgt33 at load 10, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.2.1 | Bound meanRoot by its column target at load 10, width 16 for CellDataV.tbounds | 1.6.3.2 | 6 | astra-w23 | low | S |
+| 1.6.3.2.2 | Bound weighted Phi at 2 by its column target at load 10, width 16 for CellDataV.tbounds | 1.6.3.2 | 6 | astra-w23 | low | S |
+| 1.6.3.2.3 | Bound feeRoot by its column target at load 10, width 16 for CellDataV.tbounds | 1.6.3.2 | 6 | astra-w23 | low | S |
+| 1.6.3.3 | readout_0_10 supplies tgt33 at load 11, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.3.1 | Bound meanRoot by its column target at load 11, width 16 for CellDataV.tbounds | 1.6.3.3 | 6 | astra-w23 | low | S |
+| 1.6.3.3.2 | Bound weighted Phi at 2 by its column target at load 11, width 16 for CellDataV.tbounds | 1.6.3.3 | 6 | astra-w23 | low | S |
+| 1.6.3.3.3 | Bound feeRoot by its column target at load 11, width 16 for CellDataV.tbounds | 1.6.3.3 | 6 | astra-w23 | low | S |
+| 1.6.3.4 | readout_0_11 supplies tgt33 at load 12, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.4.1 | Bound meanRoot by its column target at load 12, width 16 for CellDataV.tbounds | 1.6.3.4 | 6 | astra-w23 | low | S |
+| 1.6.3.4.2 | Bound weighted Phi at 2 by its column target at load 12, width 16 for CellDataV.tbounds | 1.6.3.4 | 6 | astra-w23 | low | S |
+| 1.6.3.4.3 | Bound feeRoot by its column target at load 12, width 16 for CellDataV.tbounds | 1.6.3.4 | 6 | astra-w23 | low | S |
+| 1.6.3.5 | readout_0_12 supplies tgt33 at load 13, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.5.1 | Bound meanRoot by its column target at load 13, width 16 for CellDataV.tbounds | 1.6.3.5 | 6 | astra-w23 | low | S |
+| 1.6.3.5.2 | Bound weighted Phi at 2 by its column target at load 13, width 16 for CellDataV.tbounds | 1.6.3.5 | 6 | astra-w23 | low | S |
+| 1.6.3.5.3 | Bound feeRoot by its column target at load 13, width 16 for CellDataV.tbounds | 1.6.3.5 | 6 | astra-w23 | low | S |
+| 1.6.3.6 | readout_0_13 supplies tgt33 at load 14, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.6.1 | Bound meanRoot by its column target at load 14, width 16 for CellDataV.tbounds | 1.6.3.6 | 6 | astra-w23 | low | S |
+| 1.6.3.6.2 | Bound weighted Phi at 2 by its column target at load 14, width 16 for CellDataV.tbounds | 1.6.3.6 | 6 | astra-w23 | low | S |
+| 1.6.3.6.3 | Bound feeRoot by its column target at load 14, width 16 for CellDataV.tbounds | 1.6.3.6 | 6 | astra-w23 | low | S |
+| 1.6.3.7 | readout_0_14 supplies tgt33 at load 15, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.7.1 | Bound meanRoot by its column target at load 15, width 16 for CellDataV.tbounds | 1.6.3.7 | 6 | astra-w23 | low | S |
+| 1.6.3.7.2 | Bound weighted Phi at 2 by its column target at load 15, width 16 for CellDataV.tbounds | 1.6.3.7 | 6 | astra-w23 | low | S |
+| 1.6.3.7.3 | Bound feeRoot by its column target at load 15, width 16 for CellDataV.tbounds | 1.6.3.7 | 6 | astra-w23 | low | S |
+| 1.6.3.8 | readout_0_15 supplies tgt33 at load 16, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.8.1 | Bound meanRoot by its column target at load 16, width 16 for CellDataV.tbounds | 1.6.3.8 | 6 | astra-w23 | low | S |
+| 1.6.3.8.2 | Bound weighted Phi at 2 by its column target at load 16, width 16 for CellDataV.tbounds | 1.6.3.8 | 6 | astra-w23 | low | S |
+| 1.6.3.8.3 | Bound feeRoot by its column target at load 16, width 16 for CellDataV.tbounds | 1.6.3.8 | 6 | astra-w23 | low | S |
+| 1.6.3.9 | readout_0_16 supplies tgt33 at load 17, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.9.1 | Bound meanRoot by its column target at load 17, width 16 for CellDataV.tbounds | 1.6.3.9 | 6 | astra-w23 | low | S |
+| 1.6.3.9.2 | Bound weighted Phi at 2 by its column target at load 17, width 16 for CellDataV.tbounds | 1.6.3.9 | 6 | astra-w23 | low | S |
+| 1.6.3.9.3 | Bound feeRoot by its column target at load 17, width 16 for CellDataV.tbounds | 1.6.3.9 | 6 | astra-w23 | low | S |
+| 1.6.3.10 | readout_0_17 supplies tgt33 at load 18, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.10.1 | Bound meanRoot by its column target at load 18, width 16 for CellDataV.tbounds | 1.6.3.10 | 6 | astra-w23 | low | S |
+| 1.6.3.10.2 | Bound weighted Phi at 2 by its column target at load 18, width 16 for CellDataV.tbounds | 1.6.3.10 | 6 | astra-w23 | low | S |
+| 1.6.3.10.3 | Bound feeRoot by its column target at load 18, width 16 for CellDataV.tbounds | 1.6.3.10 | 6 | astra-w23 | low | S |
+| 1.6.3.11 | readout_0_18 supplies tgt33 at load 19, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.11.1 | Bound meanRoot by its column target at load 19, width 16 for CellDataV.tbounds | 1.6.3.11 | 6 | astra-w23 | low | S |
+| 1.6.3.11.2 | Bound weighted Phi at 2 by its column target at load 19, width 16 for CellDataV.tbounds | 1.6.3.11 | 6 | astra-w23 | low | S |
+| 1.6.3.11.3 | Bound feeRoot by its column target at load 19, width 16 for CellDataV.tbounds | 1.6.3.11 | 6 | astra-w23 | low | S |
+| 1.6.3.12 | readout_0_19 supplies tgt33 at load 20, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.12.1 | Bound meanRoot by its column target at load 20, width 16 for CellDataV.tbounds | 1.6.3.12 | 6 | astra-w23 | low | S |
+| 1.6.3.12.2 | Bound weighted Phi at 2 by its column target at load 20, width 16 for CellDataV.tbounds | 1.6.3.12 | 6 | astra-w23 | low | S |
+| 1.6.3.12.3 | Bound feeRoot by its column target at load 20, width 16 for CellDataV.tbounds | 1.6.3.12 | 6 | astra-w23 | low | S |
+| 1.6.3.13 | readout_0_20 supplies tgt33 at load 21, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.13.1 | Bound meanRoot by its column target at load 21, width 16 for CellDataV.tbounds | 1.6.3.13 | 6 | astra-w23 | low | S |
+| 1.6.3.13.2 | Bound weighted Phi at 2 by its column target at load 21, width 16 for CellDataV.tbounds | 1.6.3.13 | 6 | astra-w23 | low | S |
+| 1.6.3.13.3 | Bound feeRoot by its column target at load 21, width 16 for CellDataV.tbounds | 1.6.3.13 | 6 | astra-w23 | low | S |
+| 1.6.3.14 | readout_0_21 supplies tgt33 at load 22, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.14.1 | Bound meanRoot by its column target at load 22, width 16 for CellDataV.tbounds | 1.6.3.14 | 6 | astra-w23 | low | S |
+| 1.6.3.14.2 | Bound weighted Phi at 2 by its column target at load 22, width 16 for CellDataV.tbounds | 1.6.3.14 | 6 | astra-w23 | low | S |
+| 1.6.3.14.3 | Bound feeRoot by its column target at load 22, width 16 for CellDataV.tbounds | 1.6.3.14 | 6 | astra-w23 | low | S |
+| 1.6.3.15 | readout_0_22 supplies tgt33 at load 23, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.15.1 | Bound meanRoot by its column target at load 23, width 16 for CellDataV.tbounds | 1.6.3.15 | 6 | astra-w23 | low | S |
+| 1.6.3.15.2 | Bound weighted Phi at 2 by its column target at load 23, width 16 for CellDataV.tbounds | 1.6.3.15 | 6 | astra-w23 | low | S |
+| 1.6.3.15.3 | Bound feeRoot by its column target at load 23, width 16 for CellDataV.tbounds | 1.6.3.15 | 6 | astra-w23 | low | S |
+| 1.6.3.16 | readout_0_23 supplies tgt33 at load 24, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.16.1 | Bound meanRoot by its column target at load 24, width 16 for CellDataV.tbounds | 1.6.3.16 | 6 | astra-w23 | low | S |
+| 1.6.3.16.2 | Bound weighted Phi at 2 by its column target at load 24, width 16 for CellDataV.tbounds | 1.6.3.16 | 6 | astra-w23 | low | S |
+| 1.6.3.16.3 | Bound feeRoot by its column target at load 24, width 16 for CellDataV.tbounds | 1.6.3.16 | 6 | astra-w23 | low | S |
+| 1.6.3.17 | readout_0_24 supplies tgt33 at load 25, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.17.1 | Bound meanRoot by its column target at load 25, width 16 for CellDataV.tbounds | 1.6.3.17 | 6 | astra-w23 | low | S |
+| 1.6.3.17.2 | Bound weighted Phi at 2 by its column target at load 25, width 16 for CellDataV.tbounds | 1.6.3.17 | 6 | astra-w23 | low | S |
+| 1.6.3.17.3 | Bound feeRoot by its column target at load 25, width 16 for CellDataV.tbounds | 1.6.3.17 | 6 | astra-w23 | low | S |
+| 1.6.3.18 | readout_0_25 supplies tgt33 at load 26, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.18.1 | Bound meanRoot by its column target at load 26, width 16 for CellDataV.tbounds | 1.6.3.18 | 6 | astra-w23 | low | S |
+| 1.6.3.18.2 | Bound weighted Phi at 2 by its column target at load 26, width 16 for CellDataV.tbounds | 1.6.3.18 | 6 | astra-w23 | low | S |
+| 1.6.3.18.3 | Bound feeRoot by its column target at load 26, width 16 for CellDataV.tbounds | 1.6.3.18 | 6 | astra-w23 | low | S |
+| 1.6.3.19 | readout_0_26 supplies tgt33 at load 27, width 16 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.19.1 | Bound meanRoot by its column target at load 27, width 16 for CellDataV.tbounds | 1.6.3.19 | 6 | astra-w23 | low | S |
+| 1.6.3.19.2 | Bound weighted Phi at 2 by its column target at load 27, width 16 for CellDataV.tbounds | 1.6.3.19 | 6 | astra-w23 | low | S |
+| 1.6.3.19.3 | Bound feeRoot by its column target at load 27, width 16 for CellDataV.tbounds | 1.6.3.19 | 6 | astra-w23 | low | S |
+| 1.6.3.20 | readout_1_11 supplies tgt33 at load 12, width 32 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.20.1 | Bound meanRoot by its column target at load 12, width 32 for CellDataV.tbounds | 1.6.3.20 | 6 | astra-w23 | low | S |
+| 1.6.3.20.2 | Bound weighted Phi at 2 by its column target at load 12, width 32 for CellDataV.tbounds | 1.6.3.20 | 6 | astra-w23 | low | S |
+| 1.6.3.20.3 | Bound feeRoot by its column target at load 12, width 32 for CellDataV.tbounds | 1.6.3.20 | 6 | astra-w23 | low | S |
+| 1.6.3.21 | readout_1_12 supplies tgt33 at load 13, width 32 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.21.1 | Bound meanRoot by its column target at load 13, width 32 for CellDataV.tbounds | 1.6.3.21 | 6 | astra-w23 | low | S |
+| 1.6.3.21.2 | Bound weighted Phi at 2 by its column target at load 13, width 32 for CellDataV.tbounds | 1.6.3.21 | 6 | astra-w23 | low | S |
+| 1.6.3.21.3 | Bound feeRoot by its column target at load 13, width 32 for CellDataV.tbounds | 1.6.3.21 | 6 | astra-w23 | low | S |
+| 1.6.3.22 | readout_1_13 supplies tgt33 at load 14, width 32 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.22.1 | Bound meanRoot by its column target at load 14, width 32 for CellDataV.tbounds | 1.6.3.22 | 6 | astra-w23 | low | S |
+| 1.6.3.22.2 | Bound weighted Phi at 2 by its column target at load 14, width 32 for CellDataV.tbounds | 1.6.3.22 | 6 | astra-w23 | low | S |
+| 1.6.3.22.3 | Bound feeRoot by its column target at load 14, width 32 for CellDataV.tbounds | 1.6.3.22 | 6 | astra-w23 | low | S |
+| 1.6.3.23 | readout_1_14 supplies tgt33 at load 15, width 32 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.23.1 | Bound meanRoot by its column target at load 15, width 32 for CellDataV.tbounds | 1.6.3.23 | 6 | astra-w23 | low | S |
+| 1.6.3.23.2 | Bound weighted Phi at 2 by its column target at load 15, width 32 for CellDataV.tbounds | 1.6.3.23 | 6 | astra-w23 | low | S |
+| 1.6.3.23.3 | Bound feeRoot by its column target at load 15, width 32 for CellDataV.tbounds | 1.6.3.23 | 6 | astra-w23 | low | S |
+| 1.6.3.24 | readout_1_15 supplies tgt33 at load 16, width 32 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.24.1 | Bound meanRoot by its column target at load 16, width 32 for CellDataV.tbounds | 1.6.3.24 | 6 | astra-w23 | low | S |
+| 1.6.3.24.2 | Bound weighted Phi at 2 by its column target at load 16, width 32 for CellDataV.tbounds | 1.6.3.24 | 6 | astra-w23 | low | S |
+| 1.6.3.24.3 | Bound feeRoot by its column target at load 16, width 32 for CellDataV.tbounds | 1.6.3.24 | 6 | astra-w23 | low | S |
+| 1.6.3.25 | readout_1_16 supplies tgt33 at load 17, width 32 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.25.1 | Bound meanRoot by its column target at load 17, width 32 for CellDataV.tbounds | 1.6.3.25 | 6 | astra-w23 | low | S |
+| 1.6.3.25.2 | Bound weighted Phi at 2 by its column target at load 17, width 32 for CellDataV.tbounds | 1.6.3.25 | 6 | astra-w23 | low | S |
+| 1.6.3.25.3 | Bound feeRoot by its column target at load 17, width 32 for CellDataV.tbounds | 1.6.3.25 | 6 | astra-w23 | low | S |
+| 1.6.3.26 | readout_1_17 supplies tgt33 at load 18, width 32 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.26.1 | Bound meanRoot by its column target at load 18, width 32 for CellDataV.tbounds | 1.6.3.26 | 6 | astra-w23 | low | S |
+| 1.6.3.26.2 | Bound weighted Phi at 2 by its column target at load 18, width 32 for CellDataV.tbounds | 1.6.3.26 | 6 | astra-w23 | low | S |
+| 1.6.3.26.3 | Bound feeRoot by its column target at load 18, width 32 for CellDataV.tbounds | 1.6.3.26 | 6 | astra-w23 | low | S |
+| 1.6.3.27 | readout_1_18 supplies tgt33 at load 19, width 32 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.27.1 | Bound meanRoot by its column target at load 19, width 32 for CellDataV.tbounds | 1.6.3.27 | 6 | astra-w23 | low | S |
+| 1.6.3.27.2 | Bound weighted Phi at 2 by its column target at load 19, width 32 for CellDataV.tbounds | 1.6.3.27 | 6 | astra-w23 | low | S |
+| 1.6.3.27.3 | Bound feeRoot by its column target at load 19, width 32 for CellDataV.tbounds | 1.6.3.27 | 6 | astra-w23 | low | S |
+| 1.6.3.28 | readout_1_19 supplies tgt33 at load 20, width 32 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.28.1 | Bound meanRoot by its column target at load 20, width 32 for CellDataV.tbounds | 1.6.3.28 | 6 | astra-w23 | low | S |
+| 1.6.3.28.2 | Bound weighted Phi at 2 by its column target at load 20, width 32 for CellDataV.tbounds | 1.6.3.28 | 6 | astra-w23 | low | S |
+| 1.6.3.28.3 | Bound feeRoot by its column target at load 20, width 32 for CellDataV.tbounds | 1.6.3.28 | 6 | astra-w23 | low | S |
+| 1.6.3.29 | readout_1_20 supplies tgt33 at load 21, width 32 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.29.1 | Bound meanRoot by its column target at load 21, width 32 for CellDataV.tbounds | 1.6.3.29 | 6 | astra-w23 | low | S |
+| 1.6.3.29.2 | Bound weighted Phi at 2 by its column target at load 21, width 32 for CellDataV.tbounds | 1.6.3.29 | 6 | astra-w23 | low | S |
+| 1.6.3.29.3 | Bound feeRoot by its column target at load 21, width 32 for CellDataV.tbounds | 1.6.3.29 | 6 | astra-w23 | low | S |
+| 1.6.3.30 | readout_1_21 supplies tgt33 at load 22, width 32 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.30.1 | Bound meanRoot by its column target at load 22, width 32 for CellDataV.tbounds | 1.6.3.30 | 6 | astra-w23 | low | S |
+| 1.6.3.30.2 | Bound weighted Phi at 2 by its column target at load 22, width 32 for CellDataV.tbounds | 1.6.3.30 | 6 | astra-w23 | low | S |
+| 1.6.3.30.3 | Bound feeRoot by its column target at load 22, width 32 for CellDataV.tbounds | 1.6.3.30 | 6 | astra-w23 | low | S |
+| 1.6.3.31 | readout_1_22 supplies tgt33 at load 23, width 32 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.31.1 | Bound meanRoot by its column target at load 23, width 32 for CellDataV.tbounds | 1.6.3.31 | 6 | astra-w23 | low | S |
+| 1.6.3.31.2 | Bound weighted Phi at 2 by its column target at load 23, width 32 for CellDataV.tbounds | 1.6.3.31 | 6 | astra-w23 | low | S |
+| 1.6.3.31.3 | Bound feeRoot by its column target at load 23, width 32 for CellDataV.tbounds | 1.6.3.31 | 6 | astra-w23 | low | S |
+| 1.6.3.32 | readout_1_23 supplies tgt33 at load 24, width 32 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.32.1 | Bound meanRoot by its column target at load 24, width 32 for CellDataV.tbounds | 1.6.3.32 | 6 | astra-w23 | low | S |
+| 1.6.3.32.2 | Bound weighted Phi at 2 by its column target at load 24, width 32 for CellDataV.tbounds | 1.6.3.32 | 6 | astra-w23 | low | S |
+| 1.6.3.32.3 | Bound feeRoot by its column target at load 24, width 32 for CellDataV.tbounds | 1.6.3.32 | 6 | astra-w23 | low | S |
+| 1.6.3.33 | readout_1_24 supplies tgt33 at load 25, width 32 | 1.6.3 | 6 | astra-w23 | low | S |
+| 1.6.3.33.1 | Bound meanRoot by its column target at load 25, width 32 for CellDataV.tbounds | 1.6.3.33 | 6 | astra-w23 | low | S |
+| 1.6.3.33.2 | Bound weighted Phi at 2 by its column target at load 25, width 32 for CellDataV.tbounds | 1.6.3.33 | 6 | astra-w23 | low | S |
+| 1.6.3.33.3 | Bound feeRoot by its column target at load 25, width 32 for CellDataV.tbounds | 1.6.3.33 | 6 | astra-w23 | low | S |
+| 1.6.4 | Use the three column sums of ColumnsTargets | 1.6 | 6 | astra-w23 | low | S |
+| 1.6.5 | Validate the memory-safe replacement for the scalar and store proofs on both roots | 1.6 | 1 | astra-w23 | med | S |
+| 1.6.5.1 | Check the folded scalar selector on the compiled cell inputs | 1.6.5 | 0 | astra-w23 | low | S |
+| 1.6.5.2 | Check the store assembly at empty aligned set | 1.6.5 | 0 | astra-w23 | low | S |
+| 1.6.5.3 | Check the rebuilt narrow rank consumer | 1.6.5 | 0 | astra-w23 | low | S |
+| 1.6.6 | Apply the aligned table estimates outside isProductCell | 1.6 | 6 | astra-w23 | low | S |
+| 1.6.6.1 | Aligned cell at load 1, width 16 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.1.1 | aligned_mean bounds the linear fee at load 1, width 16 | 1.6.6.1 | 6 | astra-w23 | low | S |
+| 1.6.6.1.2 | aligned_fee bounds the true direct fee at load 1, width 16 | 1.6.6.1 | 6 | astra-w23 | low | S |
+| 1.6.6.2 | Aligned cell at load 2, width 16 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.2.1 | aligned_mean bounds the linear fee at load 2, width 16 | 1.6.6.2 | 6 | astra-w23 | low | S |
+| 1.6.6.2.2 | aligned_fee bounds the true direct fee at load 2, width 16 | 1.6.6.2 | 6 | astra-w23 | low | S |
+| 1.6.6.3 | Aligned cell at load 3, width 16 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.3.1 | aligned_mean bounds the linear fee at load 3, width 16 | 1.6.6.3 | 6 | astra-w23 | low | S |
+| 1.6.6.3.2 | aligned_fee bounds the true direct fee at load 3, width 16 | 1.6.6.3 | 6 | astra-w23 | low | S |
+| 1.6.6.4 | Aligned cell at load 4, width 16 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.4.1 | aligned_mean bounds the linear fee at load 4, width 16 | 1.6.6.4 | 6 | astra-w23 | low | S |
+| 1.6.6.4.2 | aligned_fee bounds the true direct fee at load 4, width 16 | 1.6.6.4 | 6 | astra-w23 | low | S |
+| 1.6.6.5 | Aligned cell at load 5, width 16 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.5.1 | aligned_mean bounds the linear fee at load 5, width 16 | 1.6.6.5 | 6 | astra-w23 | low | S |
+| 1.6.6.5.2 | aligned_fee bounds the true direct fee at load 5, width 16 | 1.6.6.5 | 6 | astra-w23 | low | S |
+| 1.6.6.6 | Aligned cell at load 28, width 16 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.6.1 | aligned_mean bounds the linear fee at load 28, width 16 | 1.6.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.6.2 | aligned_fee bounds the true direct fee at load 28, width 16 | 1.6.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.7 | Aligned cell at load 1, width 32 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.7.1 | aligned_mean bounds the linear fee at load 1, width 32 | 1.6.6.7 | 6 | astra-w23 | low | S |
+| 1.6.6.7.2 | aligned_fee bounds the true direct fee at load 1, width 32 | 1.6.6.7 | 6 | astra-w23 | low | S |
+| 1.6.6.8 | Aligned cell at load 2, width 32 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.8.1 | aligned_mean bounds the linear fee at load 2, width 32 | 1.6.6.8 | 6 | astra-w23 | low | S |
+| 1.6.6.8.2 | aligned_fee bounds the true direct fee at load 2, width 32 | 1.6.6.8 | 6 | astra-w23 | low | S |
+| 1.6.6.9 | Aligned cell at load 3, width 32 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.9.1 | aligned_mean bounds the linear fee at load 3, width 32 | 1.6.6.9 | 6 | astra-w23 | low | S |
+| 1.6.6.9.2 | aligned_fee bounds the true direct fee at load 3, width 32 | 1.6.6.9 | 6 | astra-w23 | low | S |
+| 1.6.6.10 | Aligned cell at load 4, width 32 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.10.1 | aligned_mean bounds the linear fee at load 4, width 32 | 1.6.6.10 | 6 | astra-w23 | low | S |
+| 1.6.6.10.2 | aligned_fee bounds the true direct fee at load 4, width 32 | 1.6.6.10 | 6 | astra-w23 | low | S |
+| 1.6.6.11 | Aligned cell at load 5, width 32 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.11.1 | aligned_mean bounds the linear fee at load 5, width 32 | 1.6.6.11 | 6 | astra-w23 | low | S |
+| 1.6.6.11.2 | aligned_fee bounds the true direct fee at load 5, width 32 | 1.6.6.11 | 6 | astra-w23 | low | S |
+| 1.6.6.12 | Aligned cell at load 6, width 32 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.12.1 | aligned_mean bounds the linear fee at load 6, width 32 | 1.6.6.12 | 6 | astra-w23 | low | S |
+| 1.6.6.12.2 | aligned_fee bounds the true direct fee at load 6, width 32 | 1.6.6.12 | 6 | astra-w23 | low | S |
+| 1.6.6.13 | Aligned cell at load 7, width 32 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.13.1 | aligned_mean bounds the linear fee at load 7, width 32 | 1.6.6.13 | 6 | astra-w23 | low | S |
+| 1.6.6.13.2 | aligned_fee bounds the true direct fee at load 7, width 32 | 1.6.6.13 | 6 | astra-w23 | low | S |
+| 1.6.6.14 | Aligned cell at load 8, width 32 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.14.1 | aligned_mean bounds the linear fee at load 8, width 32 | 1.6.6.14 | 6 | astra-w23 | low | S |
+| 1.6.6.14.2 | aligned_fee bounds the true direct fee at load 8, width 32 | 1.6.6.14 | 6 | astra-w23 | low | S |
+| 1.6.6.15 | Aligned cell at load 27, width 32 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.15.1 | aligned_mean bounds the linear fee at load 27, width 32 | 1.6.6.15 | 6 | astra-w23 | low | S |
+| 1.6.6.15.2 | aligned_fee bounds the true direct fee at load 27, width 32 | 1.6.6.15 | 6 | astra-w23 | low | S |
+| 1.6.6.16 | Aligned cell at load 28, width 32 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.16.1 | aligned_mean bounds the linear fee at load 28, width 32 | 1.6.6.16 | 6 | astra-w23 | low | S |
+| 1.6.6.16.2 | aligned_fee bounds the true direct fee at load 28, width 32 | 1.6.6.16 | 6 | astra-w23 | low | S |
+| 1.6.6.17 | Aligned cell at load 1, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.17.1 | aligned_mean bounds the linear fee at load 1, width 64 | 1.6.6.17 | 6 | astra-w23 | low | S |
+| 1.6.6.17.2 | aligned_fee bounds the true direct fee at load 1, width 64 | 1.6.6.17 | 6 | astra-w23 | low | S |
+| 1.6.6.18 | Aligned cell at load 2, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.18.1 | aligned_mean bounds the linear fee at load 2, width 64 | 1.6.6.18 | 6 | astra-w23 | low | S |
+| 1.6.6.18.2 | aligned_fee bounds the true direct fee at load 2, width 64 | 1.6.6.18 | 6 | astra-w23 | low | S |
+| 1.6.6.19 | Aligned cell at load 3, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.19.1 | aligned_mean bounds the linear fee at load 3, width 64 | 1.6.6.19 | 6 | astra-w23 | low | S |
+| 1.6.6.19.2 | aligned_fee bounds the true direct fee at load 3, width 64 | 1.6.6.19 | 6 | astra-w23 | low | S |
+| 1.6.6.20 | Aligned cell at load 4, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.20.1 | aligned_mean bounds the linear fee at load 4, width 64 | 1.6.6.20 | 6 | astra-w23 | low | S |
+| 1.6.6.20.2 | aligned_fee bounds the true direct fee at load 4, width 64 | 1.6.6.20 | 6 | astra-w23 | low | S |
+| 1.6.6.21 | Aligned cell at load 5, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.21.1 | aligned_mean bounds the linear fee at load 5, width 64 | 1.6.6.21 | 6 | astra-w23 | low | S |
+| 1.6.6.21.2 | aligned_fee bounds the true direct fee at load 5, width 64 | 1.6.6.21 | 6 | astra-w23 | low | S |
+| 1.6.6.22 | Aligned cell at load 6, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.22.1 | aligned_mean bounds the linear fee at load 6, width 64 | 1.6.6.22 | 6 | astra-w23 | low | S |
+| 1.6.6.22.2 | aligned_fee bounds the true direct fee at load 6, width 64 | 1.6.6.22 | 6 | astra-w23 | low | S |
+| 1.6.6.23 | Aligned cell at load 7, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.23.1 | aligned_mean bounds the linear fee at load 7, width 64 | 1.6.6.23 | 6 | astra-w23 | low | S |
+| 1.6.6.23.2 | aligned_fee bounds the true direct fee at load 7, width 64 | 1.6.6.23 | 6 | astra-w23 | low | S |
+| 1.6.6.24 | Aligned cell at load 8, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.24.1 | aligned_mean bounds the linear fee at load 8, width 64 | 1.6.6.24 | 6 | astra-w23 | low | S |
+| 1.6.6.24.2 | aligned_fee bounds the true direct fee at load 8, width 64 | 1.6.6.24 | 6 | astra-w23 | low | S |
+| 1.6.6.25 | Aligned cell at load 9, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.25.1 | aligned_mean bounds the linear fee at load 9, width 64 | 1.6.6.25 | 6 | astra-w23 | low | S |
+| 1.6.6.25.2 | aligned_fee bounds the true direct fee at load 9, width 64 | 1.6.6.25 | 6 | astra-w23 | low | S |
+| 1.6.6.26 | Aligned cell at load 10, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.26.1 | aligned_mean bounds the linear fee at load 10, width 64 | 1.6.6.26 | 6 | astra-w23 | low | S |
+| 1.6.6.26.2 | aligned_fee bounds the true direct fee at load 10, width 64 | 1.6.6.26 | 6 | astra-w23 | low | S |
+| 1.6.6.27 | Aligned cell at load 11, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.27.1 | aligned_mean bounds the linear fee at load 11, width 64 | 1.6.6.27 | 6 | astra-w23 | low | S |
+| 1.6.6.27.2 | aligned_fee bounds the true direct fee at load 11, width 64 | 1.6.6.27 | 6 | astra-w23 | low | S |
+| 1.6.6.28 | Aligned cell at load 12, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.28.1 | aligned_mean bounds the linear fee at load 12, width 64 | 1.6.6.28 | 6 | astra-w23 | low | S |
+| 1.6.6.28.2 | aligned_fee bounds the true direct fee at load 12, width 64 | 1.6.6.28 | 6 | astra-w23 | low | S |
+| 1.6.6.29 | Aligned cell at load 13, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.29.1 | aligned_mean bounds the linear fee at load 13, width 64 | 1.6.6.29 | 6 | astra-w23 | low | S |
+| 1.6.6.29.2 | aligned_fee bounds the true direct fee at load 13, width 64 | 1.6.6.29 | 6 | astra-w23 | low | S |
+| 1.6.6.30 | Aligned cell at load 14, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.30.1 | aligned_mean bounds the linear fee at load 14, width 64 | 1.6.6.30 | 6 | astra-w23 | low | S |
+| 1.6.6.30.2 | aligned_fee bounds the true direct fee at load 14, width 64 | 1.6.6.30 | 6 | astra-w23 | low | S |
+| 1.6.6.31 | Aligned cell at load 15, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.31.1 | aligned_mean bounds the linear fee at load 15, width 64 | 1.6.6.31 | 6 | astra-w23 | low | S |
+| 1.6.6.31.2 | aligned_fee bounds the true direct fee at load 15, width 64 | 1.6.6.31 | 6 | astra-w23 | low | S |
+| 1.6.6.32 | Aligned cell at load 16, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.32.1 | aligned_mean bounds the linear fee at load 16, width 64 | 1.6.6.32 | 6 | astra-w23 | low | S |
+| 1.6.6.32.2 | aligned_fee bounds the true direct fee at load 16, width 64 | 1.6.6.32 | 6 | astra-w23 | low | S |
+| 1.6.6.33 | Aligned cell at load 17, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.33.1 | aligned_mean bounds the linear fee at load 17, width 64 | 1.6.6.33 | 6 | astra-w23 | low | S |
+| 1.6.6.33.2 | aligned_fee bounds the true direct fee at load 17, width 64 | 1.6.6.33 | 6 | astra-w23 | low | S |
+| 1.6.6.34 | Aligned cell at load 18, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.34.1 | aligned_mean bounds the linear fee at load 18, width 64 | 1.6.6.34 | 6 | astra-w23 | low | S |
+| 1.6.6.34.2 | aligned_fee bounds the true direct fee at load 18, width 64 | 1.6.6.34 | 6 | astra-w23 | low | S |
+| 1.6.6.35 | Aligned cell at load 19, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.35.1 | aligned_mean bounds the linear fee at load 19, width 64 | 1.6.6.35 | 6 | astra-w23 | low | S |
+| 1.6.6.35.2 | aligned_fee bounds the true direct fee at load 19, width 64 | 1.6.6.35 | 6 | astra-w23 | low | S |
+| 1.6.6.36 | Aligned cell at load 20, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.36.1 | aligned_mean bounds the linear fee at load 20, width 64 | 1.6.6.36 | 6 | astra-w23 | low | S |
+| 1.6.6.36.2 | aligned_fee bounds the true direct fee at load 20, width 64 | 1.6.6.36 | 6 | astra-w23 | low | S |
+| 1.6.6.37 | Aligned cell at load 21, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.37.1 | aligned_mean bounds the linear fee at load 21, width 64 | 1.6.6.37 | 6 | astra-w23 | low | S |
+| 1.6.6.37.2 | aligned_fee bounds the true direct fee at load 21, width 64 | 1.6.6.37 | 6 | astra-w23 | low | S |
+| 1.6.6.38 | Aligned cell at load 22, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.38.1 | aligned_mean bounds the linear fee at load 22, width 64 | 1.6.6.38 | 6 | astra-w23 | low | S |
+| 1.6.6.38.2 | aligned_fee bounds the true direct fee at load 22, width 64 | 1.6.6.38 | 6 | astra-w23 | low | S |
+| 1.6.6.39 | Aligned cell at load 23, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.39.1 | aligned_mean bounds the linear fee at load 23, width 64 | 1.6.6.39 | 6 | astra-w23 | low | S |
+| 1.6.6.39.2 | aligned_fee bounds the true direct fee at load 23, width 64 | 1.6.6.39 | 6 | astra-w23 | low | S |
+| 1.6.6.40 | Aligned cell at load 24, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.40.1 | aligned_mean bounds the linear fee at load 24, width 64 | 1.6.6.40 | 6 | astra-w23 | low | S |
+| 1.6.6.40.2 | aligned_fee bounds the true direct fee at load 24, width 64 | 1.6.6.40 | 6 | astra-w23 | low | S |
+| 1.6.6.41 | Aligned cell at load 25, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.41.1 | aligned_mean bounds the linear fee at load 25, width 64 | 1.6.6.41 | 6 | astra-w23 | low | S |
+| 1.6.6.41.2 | aligned_fee bounds the true direct fee at load 25, width 64 | 1.6.6.41 | 6 | astra-w23 | low | S |
+| 1.6.6.42 | Aligned cell at load 26, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.42.1 | aligned_mean bounds the linear fee at load 26, width 64 | 1.6.6.42 | 6 | astra-w23 | low | S |
+| 1.6.6.42.2 | aligned_fee bounds the true direct fee at load 26, width 64 | 1.6.6.42 | 6 | astra-w23 | low | S |
+| 1.6.6.43 | Aligned cell at load 27, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.43.1 | aligned_mean bounds the linear fee at load 27, width 64 | 1.6.6.43 | 6 | astra-w23 | low | S |
+| 1.6.6.43.2 | aligned_fee bounds the true direct fee at load 27, width 64 | 1.6.6.43 | 6 | astra-w23 | low | S |
+| 1.6.6.44 | Aligned cell at load 28, width 64 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S |
+| 1.6.6.44.1 | aligned_mean bounds the linear fee at load 28, width 64 | 1.6.6.44 | 6 | astra-w23 | low | S |
+| 1.6.6.44.2 | aligned_fee bounds the true direct fee at load 28, width 64 | 1.6.6.44 | 6 | astra-w23 | low | S |
+| 1.6.7 | Derive the supported hGV2 bound for the built bank via QuietHGVFinal.hGV2_final | 1.6 | 6 | astra-w23 | low | S |
+| 1.6.7.1 | Bound the flat guard fee by guardFee_flat | 1.6.7 | 6 | astra-w23 | low | S |
+| 1.6.7.2 | Bound the witness cost | 1.6.7 | 6 | astra-w23 | low | S |
+| 1.6.7.3 | Bound the fill cost | 1.6.7 | 6 | astra-w23 | low | S |
+| 1.6.7.4 | Transport runs by bridge_run | 1.6.7 | 6 | astra-w23 | low | S |
+| 1.6.7.5 | Bound the pending kind counts | 1.6.7 | 6 | astra-w23 | low | S |
+| 1.6.7.6 | Apply the supported cell guard fee | 1.6.7 | 6 | astra-w23 | low | S |
+| 1.6.7.7 | Sum slot masses | 1.6.7 | 6 | astra-w23 | low | S |
+| 1.7 | Close the conditional root in SecurityClose2752 on the final main revision | 1 | 0 | astra-w23 | low | S |
 
 ## 2. Physical cache and menu
 
@@ -683,7 +1123,14 @@ validation. The earlier C failure and E abort occurred near the local
 | 3.2.3.3.2 | TransportSpec.arrival checks dates 6…43 for four indices with argument 2i+1 and arrive/32 | 3.2.3.3 | 3 | astra-w20 | med | S |
 | 3.2.3.3.3 | TransportSpec.guard checks both flags at 44 with arguments 7 and 3 | 3.2.3.3 | 3 | astra-w20 | med | S |
 | 3.2.3.4 | Combine words_complete with Concrete.physical_of_tables for early_of_tables | 3.2.3 | 5 | astra-w20 | low | S |
+| 3.2.3.4.1 | Evaluate threshold_dates by coverage lookup for each s < 36 | 3.2.3.4 | 5 | astra-w20 | low | S |
+| 3.2.3.4.2 | Evaluate Words.complete at 206,207,208,209,211,214,217,220,224,225,227 | 3.2.3.4 | 5 | astra-w20 | low | S |
+| 3.2.3.4.3 | Instantiate concrete_funding with he, hj, hb and the tests in 3.2.3.1–3 | 3.2.3.4 | 5 | astra-w20 | med | S |
+| 3.2.3.4.4 | Apply histories_of_funding at the recorded first rate and Q29 wave | 3.2.3.4 | 5 | astra-w20 | med | S |
+| 3.2.3.4.5 | Specialize physical_of_priced to width 32 with j < 36 | 3.2.3.4 | 5 | astra-w20 | med | S |
 | 3.2.3.5 | Combine words_complete with Concrete.physical_of_tables for middle_of_tables | 3.2.3 | 5 | astra-w20 | low | S |
+| 3.2.3.5.1 | Extract j < 36 from membership in Ico 26 36 | 3.2.3.5 | 5 | astra-w20 | low | S |
+| 3.2.3.5.2 | Reuse the five shared inputs in 3.2.3.4 at the middle quote indices | 3.2.3.5 | 5 | astra-w20 | med | S |
 | 3.2.4 | Pass from firstOriginal to firstPrice by saving 1518252 ticks in the split cell | 3.2 | 4 | astra-w20 | low | S |
 | 3.2.4.1 | Match all brackets except (3,5] term for term in the early quote | 3.2.4 | 4 | astra-w20 | low | S |
 | 3.2.4.2 | Check old early (3,5] lower ≥ 4852425043877 millionths | 3.2.4 | 4 | astra-w20 | low | S |
@@ -694,12 +1141,25 @@ validation. The earlier C failure and E abort occurred near the local
 | 3.3.1 | Select the physical first deep date and its eligible timelines | 3.3 | 5 | astra-w20 | low | S |
 | 3.3.1.1 | Infer 29 ≤ q ≤ 45 from live, i in range 98 and q < 46 | 3.3.1 | 5 | astra-w20 | low | S |
 | 3.3.1.2 | date_partition places each allowed draw at its unique adjusted peak endpoint | 3.3.1 | 5 | astra-w20 | low | S |
-| 3.3.1.3 | deep_route supplies regularity for gate | 3.3.1 | 5 | astra-w20 | low | S |
+| 3.3.1.2.1 | Uniform2752MarkedPartition.date_partition with the extra endpoint iff k=1 and q=29 | 3.3.1.2 | 6 | astra-w20 | low | S |
+| 3.3.1.3 | Project regularity from deepAt for gate | 3.3.1 | 5 | astra-w20 | low | S |
 | 3.3.1.4 | Recover Paid.prior for all earlier dates | 3.3.1 | 5 | astra-w20 | low | S |
 | 3.3.1.5 | Recover Meeting.blocked at the selected date | 3.3.1 | 5 | astra-w20 | low | S |
 | 3.3.1.6 | Select a canonical enumerated large arc family by flag | 3.3.1 | 5 | astra-w20 | med | S |
+| 3.3.1.6.1 | Recover the finite subset of arcs by converting the enumerated list to a set | 3.3.1.6 | 5 | astra-w20 | med | S |
+| 3.3.1.6.2 | Compare the ordered list of this set to the input by canonical order | 3.3.1.6 | 5 | astra-w20 | med | S |
+| 3.3.1.6.3 | Filter the powerset image by enumeration and the triple membership bit | 3.3.1.6 | 5 | astra-w20 | low | S |
 | 3.3.1.7 | Verify demand and length for supported first choices | 3.3.1 | 5 | astra-w20 | med | S |
+| 3.3.1.7.1 | For length ≤ 5 and gaps ≤ 144 substitute windowDemand directly | 3.3.1.7 | 5 | astra-w20 | low | S |
+| 3.3.1.7.2 | Otherwise compare the h=2 residual with the supremum over 2…6 then subtract 4 eta | 3.3.1.7 | 5 | astra-w20 | low | S |
+| 3.3.1.7.3 | If 8 fuel < c take fuel+1 and simplify the length inequality | 3.3.1.7 | 5 | astra-w20 | low | S |
+| 3.3.1.7.4 | Check zero fuel and every extension preserves i=0 or 8(i−1)<c | 3.3.1.7 | 5 | astra-w20 | low | S |
+| 3.3.1.7.5 | Uniform2752LargeFirstRoute.deep_route gives a paying arc list at live load and j < 36 | 3.3.1.7 | 6 | astra-w20 | low | S |
 | 3.3.1.8 | Average the pointwise inequality over assignments and targets and sum marked flags | 3.3.1 | 5 | astra-w20 | low | S |
+| 3.3.1.8.1 | Expand public_sum on a singleton to check nonnegativity of each route | 3.3.1.8 | 5 | astra-w20 | low | S |
+| 3.3.1.8.2 | Select the paying summand in the sum over its flag and then the sum over flags | 3.3.1.8 | 5 | astra-w20 | low | S |
+| 3.3.1.8.3 | Check support inequality 7−k ≤ j+2 for every middle date | 3.3.1.8 | 5 | astra-w20 | low | S |
+| 3.3.1.8.4 | Swap the two finite averages with the two-flag sum term by term | 3.3.1.8 | 5 | astra-w20 | low | S |
 | 3.3.1.9 | Restrict PositionBounds to chosen timelines satisfying every block test ≤ e | 3.3.1 | 5 | astra-w20 | low | S |
 | 3.3.2 | Supply RequiredBooks on each supported timeline and endpoint | 3.3 | 1 | astra-w20 | high | L |
 | 3.3.2.1 | Construct Provider from liveSet for every initial subset, core, shift vector and N < 5 | 3.3.2 | 3 | astra-w20 | med | M |
@@ -836,24 +1296,68 @@ validation. The earlier C failure and E abort occurred near the local
 | 3.3.2.4.18 | Check arrived deduction equals incoming plus rank | 3.3.2.4 | 3 | astra-w20 | med | S |
 | 3.3.3 | Bound charges by installed rates and pass to the chronological history sum | 3.3 | 5 | astra-w20 | med | M |
 | 3.3.3.1 | Transfer representative sites through 44 and directions strictly before 44 | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.1.1 | Compare path sites on the retained prefix including the shift anchor at 44 | 3.3.3.1 | 5 | astra-w20 | med | S |
+| 3.3.3.1.2 | Compare direction bits on the half-open prefix ending at 44 | 3.3.3.1 | 5 | astra-w20 | med | S |
 | 3.3.3.2 | Recover chronological records from ordered helper tapes injectively | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.2.1 | Recover helper ordinals from initial labels and ordered entry lists | 3.3.3.2 | 5 | astra-w20 | med | S |
+| 3.3.3.2.2 | Recover the settings and references by reading the forced singleton or empty set | 3.3.3.2 | 5 | astra-w20 | med | S |
+| 3.3.3.2.3 | Compare recovered histories componentwise to cancel the encoding | 3.3.3.2 | 5 | astra-w20 | med | S |
 | 3.3.3.3 | Sort the disjoint union of guards, arrivals and first positions with tie rules | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.3.1 | Compute offsets for the three disjoint position classes | 3.3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.3.2 | Check sorting by date and the prescribed order on ties | 3.3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.3.3 | Compare the inverse permutation with the named first and sink positions | 3.3.3.3 | 5 | astra-w20 | med | S |
 | 3.3.3.4 | Verify adjacent visits by signed intervals including terminal tips | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.4.1 | Compare signed interval endpoints on consecutive distinct dates | 3.3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.3.4.2 | Check equal-date cases using the corrected Grid35 and LastBook tests | 3.3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.3.4.3 | Check terminal visits separately at 44 and 45 | 3.3.3.4 | 5 | astra-w20 | med | S |
 | 3.3.3.5 | Install Ranked and Ground into physical_schedule | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.5.1 | Read Ground from the target, occupant and arrival cases | 3.3.3.5 | 5 | astra-w20 | med | S |
+| 3.3.3.5.2 | Read Ranked from the sorted union and local offsets | 3.3.3.5 | 5 | astra-w20 | med | S |
 | 3.3.3.6 | Apply guard lag 9 and 10 and exit minima to the ledger contributions | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.6.1 | Compute guard contributions at lag nine | 3.3.3.6 | 5 | astra-w20 | med | S |
+| 3.3.3.6.2 | Compute guard contributions at lag ten and the older release case | 3.3.3.6 | 5 | astra-w20 | med | S |
+| 3.3.3.6.3 | Take the smaller admissible exit allowance at each boundary | 3.3.3.6 | 5 | astra-w20 | med | S |
 | 3.3.3.7 | Eliminate partial root matchings and the R sinks | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.7.1 | Enumerate partial donor-to-sink matches with distinct donor labels | 3.3.3.7 | 5 | astra-w20 | med | S |
+| 3.3.3.7.2 | Multiply the remaining root charges after summing over the allowed targets | 3.3.3.7 | 5 | astra-w20 | med | S |
 | 3.3.3.8 | Combine common_charge with charge_offer to give Paid.Charged | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.8.1 | Supply actual from rows_of_live with sub, live, refs and the trial witness | 3.3.3.8 | 5 | astra-w20 | med | S |
+| 3.3.3.8.2 | Supply group by the four cohort cases of 3.3.2.1 | 3.3.3.8 | 5 | astra-w20 | med | S |
+| 3.3.3.8.3 | Supply ready by evaluating Provider at this nonempty history fibre | 3.3.3.8 | 5 | astra-w20 | med | S |
 | 3.3.3.9 | Apply column_of_tables with Refers, blocked and nonnegative column cost | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.9.1 | Evaluate Refers on every selected reference | 3.3.3.9 | 5 | astra-w20 | med | S |
+| 3.3.3.9.2 | Project blocked from gate | 3.3.3.9 | 5 | astra-w20 | low | S |
+| 3.3.3.9.3 | Multiply nonnegative frontUnit by (G/2048)^N | 3.3.3.9 | 5 | astra-w20 | low | S |
 | 3.3.3.10 | Combine basic_columns, waived_columns and forced_columns into NearArc.Costs | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.10.1 | Sum the basic subcolumns over the empty setting | 3.3.3.10 | 5 | astra-w20 | med | S |
+| 3.3.3.10.2 | Sum the waived subcolumns over the one free date | 3.3.3.10 | 5 | astra-w20 | med | S |
+| 3.3.3.10.3 | Sum the forced subcolumns over the named joins | 3.3.3.10 | 5 | astra-w20 | med | S |
 | 3.3.3.11 | Use Selected, Enumerated and Books in cost_from_books to supply PositionBounds | 3.3.3 | 5 | astra-w20 | med | S |
+| 3.3.3.11.1 | Unfold source.charge to obtain Selected by equality | 3.3.3.11 | 5 | astra-w20 | low | S |
+| 3.3.3.11.2 | Project Enumerated from the family filter | 3.3.3.11 | 5 | astra-w20 | low | S |
+| 3.3.3.11.3 | Instantiate Books at flag zero with the given initial cardinality | 3.3.3.11 | 5 | astra-w20 | low | S |
 | 3.3.4 | Sum histories using exact masks and average the target profiles | 3.3 | 5 | astra-w20 | med | M |
 | 3.3.4.1 | Project physical histories onto central blocks preserving missing turns | 3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.4.1.1 | Compute entering and departing counts on each boundary | 3.3.4.1 | 5 | astra-w20 | med | S |
+| 3.3.4.1.2 | Compare each of the four miss indicators before and after projection | 3.3.4.1 | 5 | astra-w20 | med | S |
 | 3.3.4.2 | Place the compulsory arrival inside m and remove its extra factorial cost | 3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.4.2.1 | Identify the turn and ordinal occupied by the compulsory label | 3.3.4.2 | 5 | astra-w20 | med | S |
+| 3.3.4.2.2 | Count permutations of the remaining m−1 additional arrivals | 3.3.4.2 | 5 | astra-w20 | med | S |
 | 3.3.4.3 | Sum inclusive misses over the common target before exact inversion | 3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.4.3.1 | Sum common target weights over the miss subset constraints | 3.3.4.3 | 5 | astra-w20 | med | S |
+| 3.3.4.3.2 | Invert the 16 inclusive counts by descending subset size | 3.3.4.3 | 5 | astra-w20 | med | S |
 | 3.3.4.4 | Separate first-one and forced contributions over seven target bits | 3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.4.4.1 | Enumerate seven-bit profiles by first one including the all-zero case | 3.3.4.4 | 5 | astra-w20 | med | S |
+| 3.3.4.4.2 | Subdivide by forced identity with its actual entry position | 3.3.4.4 | 5 | astra-w20 | med | S |
 | 3.3.4.5 | Convolve a single changed block with ordinary blocks | 3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.4.5.1 | Check the ordinary vector component equals VX | 3.3.4.5 | 5 | astra-w20 | med | S |
+| 3.3.4.5.2 | Check the modified vector component equals ZX+VY | 3.3.4.5 | 5 | astra-w20 | med | S |
 | 3.3.4.6 | Apply terminal guard before contracting the date bands | 3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.4.6.1 | Apply the flag-dependent terminal lookup to each final state | 3.3.4.6 | 5 | astra-w20 | med | S |
+| 3.3.4.6.2 | Compare the contracted coefficients by summing the intermediate state | 3.3.4.6 | 5 | astra-w20 | med | S |
 | 3.3.4.7 | Identify the resulting envelope with compactTicks of install | 3.3.4 | 5 | astra-w20 | med | S |
+| 3.3.4.7.1 | Substitute installed V and R into the original and extra endpoint tables | 3.3.4.7 | 5 | astra-w20 | med | S |
+| 3.3.4.7.2 | Compare the compact and expanded sums over accepted dates termwise | 3.3.4.7 | 5 | astra-w20 | med | S |
 | 3.3.5 | Supply Bounds on compactTicks including the shared 3.2.3 split for midPrice | 3.3 | 4 | astra-w20 | med | M |
 | 3.3.5.1 | original compares all 51 unmodified totals to middleOriginal | 3.3.5 | 4 | astra-w20 | med | S |
 | 3.3.5.1.1 | Apply triple and other guard increments (15,27),(3,63),(3,3),(0,3),(0,0) by distance | 3.3.5.1 | 4 | astra-w20 | med | S |
@@ -867,9 +1371,17 @@ validation. The earlier C failure and E abort occurred near the local
 | 3.4 | finalDate via RouteDigits.final_of_paired for 408 unrestricted date cells | 3 | 5 | astra-w20 | low | M |
 | 3.4.1 | Transport deepAt to a joint finite history with a loss bound | 3.4 | 5 | astra-w20 | low | S |
 | 3.4.1.1 | For 36…39 apply ordered outerDraw to the first eight labels and bound inside the average | 3.4.1 | 4 | astra-w20 | low | S |
+| 3.4.1.1.1 | Check j ≥ 36 rules out the residual branch j < 34 | 3.4.1.1 | 4 | astra-w20 | low | S |
+| 3.4.1.1.2 | Reindex the first eight ordered labels and fold the regional sum | 3.4.1.1 | 4 | astra-w20 | low | S |
 | 3.4.1.2 | For 40…43 apply closeOuter to the whole event before regrouping the charge | 3.4.1 | 4 | astra-w20 | low | S |
+| 3.4.1.2.1 | Apply guardAt at fixed target and sum before splitting at degree eleven | 3.4.1.2 | 4 | astra-w20 | low | S |
+| 3.4.1.2.2 | Compare the regrouped bySize sum with the whole upper charge | 3.4.1.2 | 4 | astra-w20 | low | S |
 | 3.4.1.3 | Preserve restricted joint tariff legality and identify decoded center count | 3.4.1 | 5 | astra-w20 | med | S |
+| 3.4.1.3.1 | Compare restricted and original fees on a surviving pattern | 3.4.1.3 | 5 | astra-w20 | med | S |
+| 3.4.1.3.2 | Check zero completion by positivity and positive completion by decoded_C | 3.4.1.3 | 5 | astra-w20 | med | S |
 | 3.4.1.4 | Propagate the allowance for every coherent frame and telescope at the root | 3.4.1 | 5 | astra-w20 | med | S |
+| 3.4.1.4.1 | Check frame_step on a nonnegative continuation | 3.4.1.4 | 5 | astra-w20 | med | S |
+| 3.4.1.4.2 | Sum the root coefficients after applying step_bound | 3.4.1.4 | 5 | astra-w20 | med | S |
 | 3.4.1.5 | Bound discarded prefix weight using 1+4p before reset | 3.4.1 | 5 | astra-w20 | med | S |
 | 3.4.1.5.1 | Sum idle, direct and far moves with the nonvirgin rates | 3.4.1.5 | 4 | astra-w20 | low | S |
 | 3.4.1.5.2 | Sum ordered distinct pairs using n(n−1) and weight five | 3.4.1.5 | 4 | astra-w20 | low | S |
@@ -881,17 +1393,45 @@ validation. The earlier C failure and E abort occurred near the local
 | 3.4.1.6.2 | Enumerate the at most two compatible terminal profiles away from a boundary | 3.4.1.6 | 4 | astra-w20 | low | S |
 | 3.4.2 | Price history prefixes and closing moves with packed digits | 3.4 | 5 | astra-w20 | med | M |
 | 3.4.2.1 | Encode the grouped rank alphabet in 315 runs | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.1.1 | Check alphabet and word count at t ≥ 32 against block eight | 3.4.2.1 | 5 | astra-w20 | med | S |
+| 3.4.2.1.2 | Intersect competitor masks for each subset and use packed ranks below 16 | 3.4.2.1 | 5 | astra-w20 | med | S |
+| 3.4.2.1.3 | Retain the original cost for larger masks and use rankOracleEq below date 32 | 3.4.2.1 | 5 | astra-w20 | med | S |
 | 3.4.2.2 | Recover the joint census by indexed reads at the compatible profiles | 3.4.2 | 5 | astra-w20 | med | S |
-| 3.4.2.3 | Compute four premium dates and preserve both shifted center prices | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.2.1 | Compare the joint key before and after sorted mask updates | 3.4.2.2 | 5 | astra-w20 | med | S |
+| 3.4.2.2.2 | Sum indexed contributions including zero for absent keys | 3.4.2.2 | 5 | astra-w20 | med | S |
+| 3.4.2.3 | Compute four premium profile factors and preserve both shifted center prices | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.3.1 | Evaluate high < 4 and mid < 2 on the reachable profile grid | 3.4.2.3 | 5 | astra-w20 | low | S |
+| 3.4.2.3.2 | Check digit growth by nine for four factors and by three thereafter | 3.4.2.3 | 5 | astra-w20 | low | S |
+| 3.4.2.3.3 | Check 3^49 < 2^96 and the factorial rescaling at each degree | 3.4.2.3 | 5 | astra-w20 | low | S |
 | 3.4.2.4 | Bound packed digit coefficients to prevent carries | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.4.1 | Compare both linear lane evaluations with the carried terminal | 3.4.2.4 | 5 | astra-w20 | med | S |
+| 3.4.2.4.2 | Clear the stop-40 denominator with powers of 32400 | 3.4.2.4 | 5 | astra-w20 | med | S |
+| 3.4.2.4.3 | Bound each stop-44 digit by 2^57 × 4096^i including unused positions | 3.4.2.4 | 5 | astra-w20 | low | S |
 | 3.4.2.5 | Match reversed triangular indices to the original polynomial coefficients | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.5.1 | Check d=24−6c−5r recovers all fifteen positions for c+r ≤ 4 | 3.4.2.5 | 5 | astra-w20 | low | S |
+| 3.4.2.5.2 | Check offsets five and six and zero continuations at total four | 3.4.2.5 | 5 | astra-w20 | low | S |
+| 3.4.2.5.3 | Extract positions 24 and 18 after reduction modulo the 25th radix power | 3.4.2.5 | 5 | astra-w20 | low | S |
 | 3.4.2.6 | Share checkpoints across even dates and preserve the selected cut | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.6.1 | Check coincidence through layer 24 for all eight dates | 3.4.2.6 | 5 | astra-w20 | low | S |
+| 3.4.2.6.2 | Check coincidence through layer 28 for dates at least 38 | 3.4.2.6 | 5 | astra-w20 | low | S |
+| 3.4.2.6.3 | For each adjacent pair stop sharing before the even date rebate | 3.4.2.6 | 5 | astra-w20 | low | S |
 | 3.4.2.7 | Pool Skip, Old and Join closing moves by destination | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.7.1 | Apply the cut before reset and record pending weight for dropped states | 3.4.2.7 | 5 | astra-w20 | med | S |
+| 3.4.2.7.2 | Compute Skip on all masks and Join and leave with the added bit | 3.4.2.7 | 5 | astra-w20 | med | S |
+| 3.4.2.7.3 | Compute Old by Marks.update retaining the k > 3 exception | 3.4.2.7 | 5 | astra-w20 | med | S |
 | 3.4.2.8 | Fuse the last two phases without an intermediate cut | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.8.1 | Restrict fusion to phase two strictly before the final date | 3.4.2.8 | 5 | astra-w20 | med | S |
+| 3.4.2.8.2 | Send all emitted edges directly to the closing pool with zero intermediate discard | 3.4.2.8 | 5 | astra-w20 | med | S |
 | 3.4.2.9 | Sum penultimate marked splits with binomial multiplicity before componentwise ceilings | 3.4.2 | 5 | astra-w20 | med | S |
+| 3.4.2.9.1 | Check multiplicity choose(k−a,i−h) on h ≤ i ≤ h+k−a and zero elsewhere | 3.4.2.9 | 5 | astra-w20 | low | S |
+| 3.4.2.9.2 | Group next prices by i, check bit and destination center | 3.4.2.9 | 5 | astra-w20 | med | S |
+| 3.4.2.9.3 | Round each of the three pooled components separately after applying the move coefficient | 3.4.2.9 | 5 | astra-w20 | med | S |
 | 3.4.2.10 | Use result_eq for paired_eq and apply earlyTicks_bound through late_exact | 3.4.2 | 5 | astra-w20 | low | S |
+| 3.4.2.10.1 | Convert k,u,t to live indices and prove 0 < u+29 ≤ 45 and 36 ≤ t+36 < 44 | 3.4.2.10 | 5 | astra-w20 | low | S |
+| 3.4.2.10.2 | Substitute result_eq at those indices and cast the integer ceiling comparison | 3.4.2.10 | 5 | astra-w20 | low | S |
 | 3.4.3 | Supply L.valid via Packed.valid_bare | 3.4 | 5 | astra-w20 | low | S |
 | 3.4.3.1 | Use same4 at depth nine to show nonnegative evaluate | 3.4.3 | 5 | astra-w20 | low | S |
+| 3.4.3.1.1 | Alias29PinAllAccess.same4 at b=9 identifies evaluate with a natural cast | 3.4.3.1 | 6 | astra-w20 | low | S |
 | 3.4.3.2 | Check both integer-to-natural identities in bare.valid | 3.4.3 | 5 | astra-w20 | low | S |
 | 3.4.4 | Supply checks with one common cut per row for all eight pairedTicks caps | 3.4 | 3 | astra-w20 | med | M |
 | 3.4.4.1 | Select one cut for each of the 51 width and load pairs | 3.4.4 | 3 | astra-w20 | med | S |
@@ -1243,18 +1783,667 @@ validation. The earlier C failure and E abort occurred near the local
 
 | id | statement | consumed by | stage | owner | risk | size |
 |---|---|---|---:|---|---|---|
-| 6 | Meet the three Bands inputs of images2752_low_bill_of_bands | 1.2 | 1 | astra-w17 | high | L |
-| 6.1 | retain — sum of retainedAt ≤ 1136 + 123/1000 | 6 | 1 | astra-w17 | med | M |
-| 6.1.1 | Prove each commonPairRow upper bound | 6.1 | 0 | astra-w17 | med | M |
-| 6.1.2 | Certify the 69 width costs | 6.1 | 0 | astra-w17 | med | M |
-| 6.1.3 | Connect the grid to dutyPrice and retainedAt | 6.1 | 0 | astra-w17 | med | M |
-| 6.2 | joint — 2^20 totalCost exactRows ≤ 2530580843 | 6 | 1 | astra-w17 | med | M |
-| 6.2.1 | Check the BandProof recurrence on supported traces | 6.2 | 0 | astra-w17 | med | M |
-| 6.2.2 | Pay the complete selected fibres | 6.2 | 0 | astra-w17 | med | M |
-| 6.2.3 | Accumulate the integer ticks | 6.2 | 0 | astra-w17 | med | M |
-| 6.3 | late — lateSum ≤ 1144 | 6 | 1 | astra-w17 | med | M |
-| 6.3.1 | Identify the checked late theorem with the Bands input | 6.3 | 0 | astra-w17 | med | M |
-| 6.3.2 | Check its use of the same rates | 6.3 | 0 | astra-w17 | med | M |
+| 6 | Supply retain, joint and late to images2752_low_bill_of_bands | 1.2 | 5 | astra-w17 | med | M |
+| 6.1 | retain via retain_of_numerators at F=1136 gives ∑ retainedAt ≤ 1136.123 | 6 | 5 | astra-w17 | med | M |
+| 6.1.1 | retainOfCommon consumes CommonPairRows and dutyPrice at the installed grid | 6.1 | 5 | astra-w17 | low | S |
+| 6.1.1.1 | Uniform2752RetainAssembly.retainOfCommon | 6.1.1 | 6 | astra-w17 | low | S |
+| 6.1.1.2 | CommonPairRows follows by applying direct_budget to 6.1.2 | 6.1.1 | 5 | astra-w17 | low | S |
+| 6.1.1.2.1 | directLimit divides pairTicks·2^512 down by 10^6 so direct_budget by Nat.div_mul_le_self | 6.1.1.2 | 5 | astra-w17 | low | S |
+| 6.1.1.3 | source_walk gives dutyPrice ≤ 117578906/10^6 | 6.1.1 | 5 | astra-w17 | low | S |
+| 6.1.1.3.1 | WidthRows via FixedUnit.receipts on bound 6.1.3 and pay first_budget | 6.1.1.3 | 5 | astra-w17 | low | S |
+| 6.1.1.3.1.1 | first_budget by floor division of widthTicks times the population denominator | 6.1.1.3.1 | 5 | astra-w17 | low | S |
+| 6.1.1.3.1.2 | FixedUnit.total_eq identifies the rational cost after cancelling the positive population unit | 6.1.1.3.1 | 5 | astra-w17 | low | S |
+| 6.1.1.3.1.2.1 | positive_unit for every installed width and load by positivity of its factors | 6.1.1.3.1.2 | 5 | astra-w17 | low | S |
+| 6.1.1.3.2 | source_joined sums the three widths at sourceCuts for q≥6 | 6.1.1.3 | 5 | astra-w17 | low | S |
+| 6.1.1.3.2.1 | joined_eq_sum at settingsAt up to load 19 | 6.1.1.3.2 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.2 | Sources.joined_large and flightUpper give eight subtotals for larger loads via entire | 6.1.1.3.2 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.2.1 | Capped.validated supplies Correct grid | 6.1.1.3.2.2 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.2.2 | flightUpper uses the Check and ready proofs of 6.1.1.3.2.3–4 | 6.1.1.3.2.2 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.2.3 | entire bounds the measured cost by the eight subtotals | 6.1.1.3.2.2 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.3 | Reuse.check_grid verifies the cuts | 6.1.1.3.2 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.3.1 | check_of_links applies tests_all for every requested stage | 6.1.1.3.2.3 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.3.1.1 | la identifies grid.a with Cube16B1.data by reflexivity | 6.1.1.3.2.3.1 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.3.1.2 | lb identifies grid.b with Cube32B1.data by reflexivity | 6.1.1.3.2.3.1 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.3.1.3 | lc identifies grid.c with Cube64B1.data by reflexivity | 6.1.1.3.2.3.1 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.3.1.4 | lm identifies grid.m with Cube16B7.data by reflexivity | 6.1.1.3.2.3.1 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.3.1.5 | curve_cube and LeanBridge.stage dispatch early widths and shared late book | 6.1.1.3.2.3.1 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.3.1.6 | seed_bound for q≤28 and u in {16,32,64} | 6.1.1.3.2.3.1 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.4 | Reuse.ready_grid supplies grid readiness | 6.1.1.3.2 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.4.1 | ready_of_links uses the same la, lb, lc, lm identities at 6.1.1.3.2.3.1 | 6.1.1.3.2.4 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.4.2 | mass_lt_all bounds every saved mass from cubes and seed | 6.1.1.3.2.4 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.4.3 | tests_all and reflexivity produce Stream.Saved | 6.1.1.3.2.4 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.4.4 | column_lt controls each gross column of the eligible state | 6.1.1.3.2.4 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.4.5 | fromSaved combines the column bounds and the saved stream | 6.1.1.3.2.4 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.5 | glue combines structural subtotal bound and three width bounds | 6.1.1.3.2 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.6 | joinedBound gives measured t ≤ joined t | 6.1.1.3.2 | 6 | astra-w17 | low | S |
+| 6.1.1.3.2.7 | RetainRefinedCaps2752.ticks sums widthTicks by reduction at q≥6 | 6.1.1.3.2 | 6 | astra-w17 | low | S |
+| 6.1.1.3.3 | paidThree, paidFourOnce and FiveCandidate.paidFive cover q=3,4,5 | 6.1.1.3 | 6 | astra-w17 | low | S |
+| 6.1.1.3.3.1 | paidThree at q=3 gives measured 2 ≤ 350957700/10^9 | 6.1.1.3.3 | 6 | astra-w17 | low | S |
+| 6.1.1.3.3.2 | paidFourOnce at q=4 gives measured 3 ≤ 54626071/10^9 | 6.1.1.3.3 | 6 | astra-w17 | low | S |
+| 6.1.1.3.3.3 | FiveCandidate.paidFive at q=5 gives measured 4 ≤ 976935797/10^9 | 6.1.1.3.3 | 6 | astra-w17 | low | S |
+| 6.1.1.3.4 | q≤2 has zero forward rate and refinedSum fits the duty budget by finite arithmetic | 6.1.1.3 | 5 | astra-w17 | low | S |
+| 6.1.1.3.5 | measuredBound supplies the measured sum bound for dutyPrice | 6.1.1.3 | 6 | astra-w17 | low | S |
+| 6.1.2 | DirectNumerators for t=q−1 from final_sound.1 and 6.1.4 | 6.1 | 3 | astra-w17 | med | M |
+| 6.1.2.1 | direct_checked turns DirectChecks into commonPairRow ≤ directLimit/2^512 | 6.1.2 | 5 | astra-w17 | low | S |
+| 6.1.2.1.1 | Substitute packedNat_eq, jointNat_eq and pooledNat_eq in PackedChecks | 6.1.2.1 | 5 | astra-w17 | low | S |
+| 6.1.2.1.1.1 | SourceCertificate.certificate_iff extracts PackedChecks by List.all and Boolean conjunction | 6.1.2.1.1 | 5 | astra-w17 | low | S |
+| 6.1.2.1.2 | sourceRow_le bounds commonPairRow via the upper prefix and terminal ranks | 6.1.2.1 | 5 | astra-w17 | low | S |
+| 6.1.2.1.2.1 | upper applies at 3≤q | 6.1.2.1.2 | 5 | astra-w17 | low | S |
+| 6.1.2.1.2.2 | ledger uses allRanks, HistU16B8N1.checked and positive scale 2^500 | 6.1.2.1.2 | 5 | astra-w17 | low | S |
+| 6.1.2.1.2.3 | commonPrefix_mono uses terminalNat_eq on sound nonzero starts and zero otherwise | 6.1.2.1.2 | 5 | astra-w17 | low | S |
+| 6.1.2.1.3 | direct_eq combines the three widths using source_sum and combine_three | 6.1.2.1 | 5 | astra-w17 | low | S |
+| 6.1.2.1.4 | directDen_pos by widthDen and three positive root units | 6.1.2.1 | 5 | astra-w17 | low | S |
+| 6.1.2.2 | All active direct conjuncts of finalRow by load | 6.1.2 | 3 | astra-w17 | med | S |
+| 6.1.2.2.1 | q=3 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.2 | q=4 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.3 | q=5 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.4 | q=6 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.5 | q=7 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.6 | q=8 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.7 | q=9 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.8 | q=10 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.9 | q=11 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.10 | q=12 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.11 | q=13 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.12 | q=14 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.13 | q=15 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.14 | q=16 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.15 | q=17 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.16 | q=18 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.17 | q=19 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.18 | q=20 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.19 | q=21 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.20 | q=22 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.21 | q=23 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.22 | q=24 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.23 | q=25 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.24 | q=26 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.25 | q=27 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.2.2.26 | q=28 check zeroNat t · 2^512 ≤ directLimit t · directDen t | 6.1.2.2 | 2 | astra-w17 | med | S |
+| 6.1.3 | WalkNumerators for t=q−1 from final_sound.2 and 6.1.4 | 6.1 | 3 | astra-w17 | med | M |
+| 6.1.3.1 | walk_checked converts WalkChecks to FixedUnit.total ≤ firstLimit | 6.1.3 | 5 | astra-w17 | low | S |
+| 6.1.3.1.1 | checkWidths_iff and certificate_iff unpack three checks at each active load | 6.1.3.1 | 5 | astra-w17 | low | S |
+| 6.1.3.1.1.1 | Extract each width by the protected weights in the triple check | 6.1.3.1.1 | 5 | astra-w17 | low | S |
+| 6.1.3.1.1.1.1 | separateWalk_eq follows by unionScore_eq and expansion of the three protected weights | 6.1.3.1.1.1 | 5 | astra-w17 | low | S |
+| 6.1.3.1.2 | FixedUnit.content_score identifies each scoreContent with its total | 6.1.3.1 | 5 | astra-w17 | low | S |
+| 6.1.3.2 | All active finalWidths conjuncts by load and width | 6.1.3 | 3 | astra-w17 | med | S |
+| 6.1.3.2.1 | q=6, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.2 | q=6, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.3 | q=6, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.4 | q=7, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.5 | q=7, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.6 | q=7, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.7 | q=8, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.8 | q=8, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.9 | q=8, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.10 | q=9, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.11 | q=9, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.12 | q=9, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.13 | q=10, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.14 | q=10, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.15 | q=10, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.16 | q=11, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.17 | q=11, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.18 | q=11, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.19 | q=12, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.20 | q=12, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.21 | q=12, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.22 | q=13, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.23 | q=13, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.24 | q=13, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.25 | q=14, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.26 | q=14, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.27 | q=14, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.28 | q=15, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.29 | q=15, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.30 | q=15, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.31 | q=16, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.32 | q=16, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.33 | q=16, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.34 | q=17, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.35 | q=17, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.36 | q=17, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.37 | q=18, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.38 | q=18, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.39 | q=18, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.40 | q=19, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.41 | q=19, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.42 | q=19, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.43 | q=20, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.44 | q=20, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.45 | q=20, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.46 | q=21, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.47 | q=21, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.48 | q=21, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.49 | q=22, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.50 | q=22, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.51 | q=22, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.52 | q=23, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.53 | q=23, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.54 | q=23, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.55 | q=24, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.56 | q=24, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.57 | q=24, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.58 | q=25, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.59 | q=25, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.60 | q=25, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.61 | q=26, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.62 | q=26, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.63 | q=26, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.64 | q=27, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.65 | q=27, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.66 | q=27, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.67 | q=28, width 16 check singleWalk t 0 ≤ firstLimit t 0 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.68 | q=28, width 32 check singleWalk t 1 ≤ firstLimit t 1 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.3.2.69 | q=28, width 64 check singleWalk t 2 ≤ firstLimit t 2 | 6.1.3.2 | 2 | astra-w17 | med | S |
+| 6.1.4 | final_sound transports the two sets of comparisons 6.1.2.2 and 6.1.3.2 to numeratorCertificate | 6.1 | 5 | astra-w17 | low | S |
+| 6.1.4.1 | h of final_sound is finalCertificate=true by List.all over 28 rows | 6.1.4 | 5 | astra-w17 | low | S |
+| 6.1.4.1.1 | q<3 skips both tests and q=3 through 5 skips the width test by reduction | 6.1.4.1 | 5 | astra-w17 | low | S |
+| 6.1.4.2 | Transport by rewriting the following equalities in order | 6.1.4 | 5 | astra-w17 | low | S |
+| 6.1.4.2.1 | final_eq rewrites the certificate to scanCertificate | 6.1.4.2 | 5 | astra-w17 | low | S |
+| 6.1.4.2.2 | scan_eq rewrites the certificate to selectedCertificate | 6.1.4.2 | 5 | astra-w17 | low | S |
+| 6.1.4.2.3 | selected_eq rewrites the certificate to zeroPeakCertificate | 6.1.4.2 | 5 | astra-w17 | low | S |
+| 6.1.4.2.4 | zeroPeak_eq rewrites the certificate to sliceCertificate | 6.1.4.2 | 5 | astra-w17 | low | S |
+| 6.1.4.2.5 | slice_eq rewrites the certificate to wordCertificate | 6.1.4.2 | 5 | astra-w17 | low | S |
+| 6.1.4.2.6 | word_eq rewrites the certificate to quickCertificate | 6.1.4.2 | 5 | astra-w17 | low | S |
+| 6.1.4.2.7 | quick_eq rewrites the certificate to adaptiveCertificate | 6.1.4.2 | 5 | astra-w17 | low | S |
+| 6.1.4.2.8 | adaptiveCertificate_eq rewrites the certificate to centralCertificate | 6.1.4.2 | 5 | astra-w17 | low | S |
+| 6.1.4.2.9 | central_eq rewrites the certificate to fusedCertificate | 6.1.4.2 | 5 | astra-w17 | low | S |
+| 6.1.4.2.10 | fused_eq rewrites the certificate to reducedCertificate | 6.1.4.2 | 5 | astra-w17 | low | S |
+| 6.1.4.2.11 | reduced_eq rewrites the certificate to numeratorCertificate | 6.1.4.2 | 5 | astra-w17 | low | S |
+| 6.2 | joint gives 2^20·totalCost exactRows ≤ 2530580843 via ticketJoint at 4271/2 | 6 | 3 | astra-w17 | med | L |
+| 6.2.1 | ticketJoint reduces to checks 6.2.2 and price 6.2.3 at the same kernel | 6.2 | 5 | astra-w17 | low | S |
+| 6.2.1.1 | integrated specializes unroundedJoint to the physical ticket source | 6.2.1 | 5 | astra-w17 | low | S |
+| 6.2.1.1.1 | unroundedPair sums SourceCheck.bound across cases selected with S.covers on the event | 6.2.1.1 | 5 | astra-w17 | low | S |
+| 6.2.1.1.1.1 | Uniform2752InteriorJointPaths.Family.cover gives the simultaneous path cover from family fields | 6.2.1.1.1 | 6 | astra-w17 | low | S |
+| 6.2.1.1.1.2 | ParamSource.tapeFacts supplies the actual first failure date, first book and slot facts | 6.2.1.1.1 | 5 | astra-w17 | low | S |
+| 6.2.1.1.1.2.1 | firstLimit gives triple lower date 5−k from minimality | 6.2.1.1.1.2 | 5 | astra-w17 | low | S |
+| 6.2.1.1.1.2.2 | bookFirst combines large arcs with clipped legal small tuples | 6.2.1.1.1.2 | 5 | astra-w17 | low | S |
+| 6.2.1.1.1.2.3 | bookSlotFacts uses completeAtLoad for the late tariff keys | 6.2.1.1.1.2 | 5 | astra-w17 | low | S |
+| 6.2.1.1.1.2.3.1 | completeEverywhere by distinct base-five keys under bounded splitting | 6.2.1.1.1.2.3 | 5 | astra-w17 | low | S |
+| 6.2.1.1.1.3 | fromTickets fixes near placement and any compulsory arrival from the least occupying helper | 6.2.1.1.1 | 5 | astra-w17 | low | S |
+| 6.2.1.1.1.3.1 | actualLabels obtains term-indexed witnesses without assuming at most four sites | 6.2.1.1.1.3 | 5 | astra-w17 | low | S |
+| 6.2.1.1.1.3.2 | Classify first oriented turn into direct, outer, entry or arrival by finite frame cases | 6.2.1.1.1.3 | 5 | astra-w17 | low | S |
+| 6.2.1.1.2 | exactTotal adds spill to the once-scaled selected sum | 6.2.1.1 | 5 | astra-w17 | low | S |
+| 6.2.1.1.2.1 | spill_ceil_sum gives 3752528 ticks | 6.2.1.1.2 | 6 | astra-w17 | low | S |
+| 6.2.1.1.2.2 | (4271·2^19−3752528)·256 = 572283269120 | 6.2.1.1.2 | 5 | astra-w17 | low | S |
+| 6.2.1.2 | SourceCheck.bound derives each averaged fibre bound via Certificate | 6.2.1 | 5 | astra-w17 | low | S |
+| 6.2.1.2.1 | sourceSlices converts Quoted by guardStrings with physical offsets | 6.2.1.2 | 5 | astra-w17 | low | S |
+| 6.2.1.2.1.1 | TokenSlice.bound via slice_bound and Histories.paid after prefix pruning | 6.2.1.2.1 | 5 | astra-w17 | low | S |
+| 6.2.1.2.1.1.1 | Geometry.toPrefix uses localBudget and latest_spec for free sites and recorded incoming edges | 6.2.1.2.1.1 | 5 | astra-w17 | low | S |
+| 6.2.1.2.1.1.2 | The empty support case pays zero by inactive with nonnegative weights | 6.2.1.2.1.1 | 5 | astra-w17 | low | S |
+| 6.2.1.2.2 | PhysicalDate.check gives a checked row from Ends, EntryFit, MixFit and b<11 | 6.2.1.2 | 6 | astra-w17 | low | S |
+| 6.2.1.2.3 | Uniform2752InteriorBandProgramSound.BandProof.bound prices the trace sum | 6.2.1.2 | 6 | astra-w17 | low | S |
+| 6.2.2 | checks for each k and 4≤q≤28 choose one rate for all selected cases with SourceCheck | 6.2 | 1 | astra-w17 | high | L |
+| 6.2.2.1 | Match one menuAt rate per pair to all charged first profiles or prove simultaneous domination | 6.2.2 | 1 | astra-w17 | high | M |
+| 6.2.2.1.1 | menuExact recovers legal length and clipping identity for arbitrary rate on interiorD | 6.2.2.1 | 5 | astra-w17 | low | S |
+| 6.2.2.1.1.1 | menuRoom by injecting large arcs and any legal small tuple into Fin q | 6.2.2.1.1 | 5 | astra-w17 | low | S |
+| 6.2.2.1.1.2 | loopLegal preserves size and demand bounds by induction on the remaining fuel | 6.2.2.1.1 | 5 | astra-w17 | low | S |
+| 6.2.2.1.2 | Compare tuned rates across bands at fixed pair and common first set | 6.2.2.1 | 0 | astra-w17 | high | M |
+| 6.2.2.2 | Fix SourceCheck.p, rate, w, phys, H and firstDate from matrixInputs and physical draw | 6.2.2 | 3 | astra-w17 | med | M |
+| 6.2.2.2.1 | atDate by firstDate=c.date/4 with c.date<28 | 6.2.2.2 | 3 | astra-w17 | low | S |
+| 6.2.2.2.2 | pos by guard rate numerators and positive divisors | 6.2.2.2 | 3 | astra-w17 | low | S |
+| 6.2.2.2.3 | nn on all eleven steps by nonnegative row weights including inactive states | 6.2.2.2 | 3 | astra-w17 | med | S |
+| 6.2.2.2.4 | ends for reversed block list and guardRate | 6.2.2.2 | 3 | astra-w17 | low | S |
+| 6.2.2.2.4.1 | blocks length equals 11 by list construction | 6.2.2.2.4 | 3 | astra-w17 | low | S |
+| 6.2.2.2.4.2 | rows by checking mix lengths against width at reversed index | 6.2.2.2.4 | 3 | astra-w17 | low | S |
+| 6.2.2.2.4.3 | initial equals binomial u q by evaluating the starting vector | 6.2.2.2.4 | 3 | astra-w17 | low | S |
+| 6.2.2.2.4.4 | T0 terminal vector covers guard at zero by component comparisons | 6.2.2.2.4 | 3 | astra-w17 | low | S |
+| 6.2.2.2.4.5 | T4 terminal vector covers guard at four by component comparisons | 6.2.2.2.4 | 3 | astra-w17 | low | S |
+| 6.2.2.3 | fit at DEN_FOLD for every stored mode and position | 6.2.2 | 3 | astra-w17 | med | M |
+| 6.2.2.3.1 | Response.fits_of_overflow bounds physical coefficients by stored entries | 6.2.2.3 | 6 | astra-w17 | low | S |
+| 6.2.2.3.2 | Verify absence of overflow on all installed block inputs | 6.2.2.3 | 2 | astra-w17 | med | S |
+| 6.2.2.4 | mix at FRONT=2^231 for first-date rows | 6.2.2 | 3 | astra-w17 | med | L |
+| 6.2.2.4.1 | Bound the first-date profile sums at fixed h and near age by the common H quote | 6.2.2.4 | 3 | astra-w17 | med | M |
+| 6.2.2.4.1.1 | Check integer shard shares 65535·N ≤ t·d·H including zero H | 6.2.2.4.1 | 3 | astra-w17 | med | S |
+| 6.2.2.4.1.2 | Sum additive shares consistently across columns before the competing-profile maximum | 6.2.2.4.1 | 3 | astra-w17 | low | S |
+| 6.2.2.4.1.3 | Check total share per key against the 257/256 allowance by integer comparison | 6.2.2.4.1 | 3 | astra-w17 | low | S |
+| 6.2.2.4.2 | Compare the unscaled H table with stored mixes for all flags and destinations | 6.2.2.4 | 3 | astra-w17 | med | S |
+| 6.2.2.5 | slices produce finite alphabets and Quoted on every supported trace | 6.2.2 | 1 | astra-w17 | high | L |
+| 6.2.2.5.1 | Quoted.code partitions each draw by a finite block string at every trace index | 6.2.2.5 | 1 | astra-w17 | med | M |
+| 6.2.2.5.1.1 | Read ordered exits, masks, first markers and guard offsets from the actual tapes | 6.2.2.5.1 | 3 | astra-w17 | med | S |
+| 6.2.2.5.1.2 | Strip exactly the compulsory label when present and retain the order of every extra | 6.2.2.5.1 | 3 | astra-w17 | med | S |
+| 6.2.2.5.1.3 | Check the 13·8·29·2 trace addresses and all boundary marks | 6.2.2.5.1 | 2 | astra-w17 | low | S |
+| 6.2.2.5.2 | Quoted.law gives nonnegative weight and an upper price for each finite alphabet | 6.2.2.5 | 1 | astra-w17 | med | M |
+| 6.2.2.5.2.1 | Empty extra string has one term and denominator one by emptyRow | 6.2.2.5.2 | 5 | astra-w17 | low | S |
+| 6.2.2.5.2.2 | mandatoryRow leaves the compulsory factor outside the rank product and divisor | 6.2.2.5.2 | 5 | astra-w17 | low | S |
+| 6.2.2.5.2.3 | ordinaryRow charges the first extra separately and uses the remaining tail | 6.2.2.5.2 | 5 | astra-w17 | low | S |
+| 6.2.2.5.2.4 | Check cap on each digit and nonnegative factors of all three laws | 6.2.2.5.2 | 2 | astra-w17 | med | S |
+| 6.2.2.5.3 | Quoted.fit gives law.price ≤ rowWeight at each index | 6.2.2.5 | 1 | astra-w17 | high | M |
+| 6.2.2.5.3.1 | Identify the entry flag, center count, previous band and next mark | 6.2.2.5.3 | 1 | astra-w17 | med | M |
+| 6.2.2.5.3.1.1 | Evaluate addr on the supported trace and check transition indexing | 6.2.2.5.3.1 | 3 | astra-w17 | med | S |
+| 6.2.2.5.3.2 | Compare the joint law including multiplicities with each stored ordinary and first contribution | 6.2.2.5.3 | 0 | astra-w17 | high | M |
+| 6.2.2.5.4 | Quoted.price for each string, initial subset of specified cardinality and offsets | 6.2.2.5 | 1 | astra-w17 | high | L |
+| 6.2.2.5.4.1 | Construct TokenSlice.ofRecords on the entire splitDraw fibre | 6.2.2.5.4 | 1 | astra-w17 | high | L |
+| 6.2.2.5.4.1.1 | Histories plan and src for all roots, terms, incoming heads and tails | 6.2.2.5.4.1 | 1 | astra-w17 | med | M |
+| 6.2.2.5.4.1.1.1 | Enumerate supported configurations and labels in tape order | 6.2.2.5.4.1.1 | 3 | astra-w17 | med | S |
+| 6.2.2.5.4.1.1.2 | pos from the local base formula | 6.2.2.5.4.1.1 | 3 | astra-w17 | low | S |
+| 6.2.2.5.4.1.1.3 | unique recovers the record from fixed terms and labels on present sites | 6.2.2.5.4.1.1 | 1 | astra-w17 | high | M |
+| 6.2.2.5.4.1.1.3.1 | Check reconstruction when the legacy late witness is absent and several labels can occupy a term | 6.2.2.5.4.1.1.3 | 0 | astra-w17 | high | M |
+| 6.2.2.5.4.1.2 | fallback label exists since q≥4 and nn follows by nonnegative common factors | 6.2.2.5.4.1 | 3 | astra-w17 | low | S |
+| 6.2.2.5.4.1.3 | cover by grouping every contributing description into its actual history without dropping multiplicity | 6.2.2.5.4.1 | 1 | astra-w17 | high | M |
+| 6.2.2.5.4.1.3.1 | Check preimages with repeated marker sites, suppressed edges and guard permutations | 6.2.2.5.4.1.3 | 0 | astra-w17 | high | M |
+| 6.2.2.5.4.1.4 | positive bounds normalized history mass via TapePrice.intervals | 6.2.2.5.4.1 | 1 | astra-w17 | high | L |
+| 6.2.2.5.4.1.4.1 | inj gives distinct active labels per digit vector and nn bounds tests below by zero | 6.2.2.5.4.1.4 | 3 | astra-w17 | med | M |
+| 6.2.2.5.4.1.4.1.1 | Check disjoint active roles and group repeated uses of the same helper into one vector | 6.2.2.5.4.1.4.1 | 3 | astra-w17 | med | S |
+| 6.2.2.5.4.1.4.2 | vectors gives pointwise factorization after splitAll | 6.2.2.5.4.1.4 | 1 | astra-w17 | high | M |
+| 6.2.2.5.4.1.4.2.1 | Check the selected case indicator and string conditions survive the projection to outside bits | 6.2.2.5.4.1.4.2 | 0 | astra-w17 | high | M |
+| 6.2.2.5.4.1.4.3 | turns gives OriginalCover on disjoint bit intervals per helper | 6.2.2.5.4.1.4 | 1 | astra-w17 | high | M |
+| 6.2.2.5.4.1.4.3.1 | Check interval endpoints, shared turn, last record, guard and any empty interval | 6.2.2.5.4.1.4.3 | 3 | astra-w17 | med | S |
+| 6.2.2.5.4.1.4.4 | owners separates the owner tests from the remaining column average | 6.2.2.5.4.1.4 | 1 | astra-w17 | med | M |
+| 6.2.2.5.4.1.4.4.1 | Check per-label thresholds against splitOwners projections | 6.2.2.5.4.1.4.4 | 3 | astra-w17 | med | S |
+| 6.2.2.5.4.1.4.5 | factors covers the averaged product scaled by u^q·2^200 | 6.2.2.5.4.1.4 | 1 | astra-w17 | high | M |
+| 6.2.2.5.4.1.4.5.1 | Verify cancellation of initial, digit, turn and path denominators on all supported types | 6.2.2.5.4.1.4.5 | 0 | astra-w17 | high | M |
+| 6.2.2.5.4.1.5 | h supplies Model.Hyp for actual roots | 6.2.2.5.4.1 | 3 | astra-w17 | med | M |
+| 6.2.2.5.4.1.5.1 | B0 from denominator 2048 | 6.2.2.5.4.1.5 | 3 | astra-w17 | low | S |
+| 6.2.2.5.4.1.5.2 | κ0 by nonnegative term weights | 6.2.2.5.4.1.5 | 3 | astra-w17 | low | S |
+| 6.2.2.5.4.1.5.3 | δ0 by nonnegative edge charges | 6.2.2.5.4.1.5 | 3 | astra-w17 | low | S |
+| 6.2.2.5.4.1.5.4 | a0 by nonnegative selection factors | 6.2.2.5.4.1.5 | 3 | astra-w17 | low | S |
+| 6.2.2.5.4.1.5.5 | Y0 by separating unrooted sites | 6.2.2.5.4.1.5 | 3 | astra-w17 | med | S |
+| 6.2.2.5.4.1.5.6 | mon by the root tag of each monomial site | 6.2.2.5.4.1.5 | 3 | astra-w17 | med | S |
+| 6.2.2.5.4.1.5.7 | sel bounds all terms containing a fixed set of sites | 6.2.2.5.4.1.5 | 3 | astra-w17 | med | M |
+| 6.2.2.5.4.1.5.7.1 | Layout.priced_sel at the physical slot layout | 6.2.2.5.4.1.5.7 | 6 | astra-w17 | low | S |
+| 6.2.2.5.4.1.5.7.2 | Check selection at first, late and empty sites with installed tariff keys | 6.2.2.5.4.1.5.7 | 2 | astra-w17 | med | S |
+| 6.2.2.5.4.1.6 | geom supplies Geometry for every compatible prefix | 6.2.2.5.4.1 | 1 | astra-w17 | high | L |
+| 6.2.2.5.4.1.6.1 | den by normalization to 2048 | 6.2.2.5.4.1.6 | 3 | astra-w17 | low | S |
+| 6.2.2.5.4.1.6.2 | inj orders present sites by date, role and tie index | 6.2.2.5.4.1.6 | 3 | astra-w17 | med | S |
+| 6.2.2.5.4.1.6.3 | last identifies the most recent equal label at every charged head | 6.2.2.5.4.1.6 | 3 | astra-w17 | med | M |
+| 6.2.2.5.4.1.6.3.1 | Check tail precedes the head and no intervening equal label survives | 6.2.2.5.4.1.6.3 | 3 | astra-w17 | med | S |
+| 6.2.2.5.4.1.6.4 | site gives RecordLocal or Seeded at every free site with an agreeing extension | 6.2.2.5.4.1.6 | 1 | astra-w17 | high | L |
+| 6.2.2.5.4.1.6.4.1 | enough counts d exclusions in E | 6.2.2.5.4.1.6.4 | 3 | astra-w17 | med | S |
+| 6.2.2.5.4.1.6.4.2 | live uses L≥q only at live dates with u·2^s>1024 | 6.2.2.5.4.1.6.4 | 4 | astra-w17 | med | S |
+| 6.2.2.5.4.1.6.4.3 | bill equals max(L−d,0)+A at each site | 6.2.2.5.4.1.6.4 | 3 | astra-w17 | med | S |
+| 6.2.2.5.4.1.6.4.4 | pos gives nonnegative allowances on available tails | 6.2.2.5.4.1.6.4 | 3 | astra-w17 | med | S |
+| 6.2.2.5.4.1.6.4.5 | allow sums the allowances within A | 6.2.2.5.4.1.6.4 | 3 | astra-w17 | med | S |
+| 6.2.2.5.4.1.6.4.6 | avoid excludes E uniformly over agreeing extensions | 6.2.2.5.4.1.6.4 | 1 | astra-w17 | high | M |
+| 6.2.2.5.4.1.6.4.6.1 | Check excluded labels remain determined when only prefix labels are fixed | 6.2.2.5.4.1.6.4.6 | 0 | astra-w17 | high | M |
+| 6.2.2.5.4.1.6.4.7 | transition bounds base by the fresh term or the latest available tail allowance | 6.2.2.5.4.1.6.4 | 1 | astra-w17 | high | M |
+| 6.2.2.5.4.1.6.4.7.1 | Check suppressed incoming edges, owners and exits for each site type | 6.2.2.5.4.1.6.4.7 | 0 | astra-w17 | high | M |
+| 6.2.2.5.4.1.7 | hit gives nonnegative p bounded by recorded charge plus base | 6.2.2.5.4.1 | 1 | astra-w17 | high | M |
+| 6.2.2.5.4.1.7.1 | Check the split for forced, extra, near-shared and guard requests | 6.2.2.5.4.1.7 | 0 | astra-w17 | high | M |
+| 6.2.2.5.4.1.8 | b0 and budget bound Model.total by cap | 6.2.2.5.4.1 | 3 | astra-w17 | med | M |
+| 6.2.2.5.4.1.8.1 | Check nonnegative basic budgets for all free sites | 6.2.2.5.4.1.8 | 3 | astra-w17 | low | S |
+| 6.2.2.5.4.1.8.2 | Fanout.physical_bill bounds the site fee including transport | 6.2.2.5.4.1.8 | 6 | astra-w17 | low | S |
+| 6.2.2.5.4.1.8.2.1 | Cert and Positive for installed tables by checking rates and prices | 6.2.2.5.4.1.8.2 | 2 | astra-w17 | med | S |
+| 6.2.2.5.4.1.8.2.2 | shape by length eight and first by the first date index | 6.2.2.5.4.1.8.2 | 3 | astra-w17 | low | S |
+| 6.2.2.5.4.1.8.2.3 | cert checks Certified on each installed table | 6.2.2.5.4.1.8.2 | 2 | astra-w17 | med | S |
+| 6.2.2.5.4.1.8.2.4 | date and guard from the site role, live by checking the active date | 6.2.2.5.4.1.8.2 | 3 | astra-w17 | med | S |
+| 6.2.2.5.4.1.8.2.5 | real and endpt from tape positions and terminal offsets | 6.2.2.5.4.1.8.2 | 1 | astra-w17 | med | M |
+| 6.2.2.5.4.1.8.2.5.1 | Check guard offset lies between 512 and 1537 | 6.2.2.5.4.1.8.2.5 | 3 | astra-w17 | med | S |
+| 6.2.2.5.4.1.8.2.6 | fee bounds firstFee by directFee | 6.2.2.5.4.1.8.2 | 1 | astra-w17 | med | M |
+| 6.2.2.5.4.1.8.2.6.1 | Compare installed first sharing and direct schedules | 6.2.2.5.4.1.8.2.6 | 2 | astra-w17 | med | S |
+| 6.2.2.5.4.1.8.2.7 | fit supplies enabled preceding lags and injective representing ports | 6.2.2.5.4.1.8.2 | 1 | astra-w17 | high | M |
+| 6.2.2.5.4.1.8.2.7.1 | Check port injection against every represented term including five-marker terms | 6.2.2.5.4.1.8.2.7 | 0 | astra-w17 | high | M |
+| 6.2.2.5.4.1.8.2.7.2 | Check donor bounds against each eligible column of v | 6.2.2.5.4.1.8.2.7 | 0 | astra-w17 | med | M |
+| 6.2.2.5.4.1.8.3 | Pass from site and selection bounds to the full Model.total budget | 6.2.2.5.4.1.8 | 1 | astra-w17 | high | M |
+| 6.2.2.5.4.1.8.3.1 | Check the matching elimination hypotheses for the actual root and donor sets | 6.2.2.5.4.1.8.3 | 0 | astra-w17 | high | M |
+| 6.2.2.5.4.1.9 | price gives common·cap ≤ cost | 6.2.2.5.4.1 | 1 | astra-w17 | med | M |
+| 6.2.2.5.4.1.9.1 | Compare normalized matching, rank and guard factors on installed rows | 6.2.2.5.4.1.9 | 2 | astra-w17 | med | S |
+| 6.2.2.5.4.2 | Bound cost by (u−1)^(q−initial) times guardCost times the string weights | 6.2.2.5.4 | 1 | astra-w17 | high | M |
+| 6.2.2.5.4.2.1 | Check the handoff to product weights before summing initial choices and offsets | 6.2.2.5.4.2 | 0 | astra-w17 | high | M |
+| 6.2.2.6 | first gives PhysicalDate for the once-scaled program at firstDate | 6.2.2 | 1 | astra-w17 | high | L |
+| 6.2.2.6.1 | addr has zero change at entry and the correct flag and center count | 6.2.2.6 | 3 | astra-w17 | med | S |
+| 6.2.2.6.2 | atB looks up block 10−b with b=firstDate | 6.2.2.6 | 3 | astra-w17 | low | S |
+| 6.2.2.6.3 | nd by checking flag distinctness | 6.2.2.6 | 3 | astra-w17 | low | S |
+| 6.2.2.6.4 | hf by flag membership | 6.2.2.6 | 3 | astra-w17 | low | S |
+| 6.2.2.6.5 | fst by checking the first block indicator | 6.2.2.6 | 3 | astra-w17 | low | S |
+| 6.2.2.6.6 | hc by center count ≤28 | 6.2.2.6 | 3 | astra-w17 | low | S |
+| 6.2.2.6.7 | r0 by nonnegative rates on alternatives | 6.2.2.6 | 3 | astra-w17 | low | S |
+| 6.2.2.6.8 | cap puts all alternative rates below H using the same scaling as 6.2.2.4 | 6.2.2.6 | 1 | astra-w17 | high | M |
+| 6.2.2.6.8.1 | Check passage from the physical menu to the tuned first-date samples | 6.2.2.6.8 | 0 | astra-w17 | high | M |
+| 6.2.2.6.9 | steps produces PhysicalStep for every ChangeSource | 6.2.2.6 | 1 | astra-w17 | med | M |
+| 6.2.2.6.9.1 | stored checks mode and operator membership | 6.2.2.6.9 | 3 | astra-w17 | med | S |
+| 6.2.2.6.9.2 | nn checks nonnegative transition weights | 6.2.2.6.9 | 3 | astra-w17 | low | S |
+| 6.2.2.6.9.3 | cost bounds sidePair at every position by the corresponding PhysicalRow | 6.2.2.6.9 | 1 | astra-w17 | high | M |
+| 6.2.2.6.9.3.1 | Compare marked and unmarked totals after summing all same-destination transitions | 6.2.2.6.9.3 | 0 | astra-w17 | high | M |
+| 6.2.2.6.9.4 | link checks next change and shifted flag on nonzero transitions | 6.2.2.6.9 | 3 | astra-w17 | med | S |
+| 6.2.2.6.10 | up bounds the scaled weight by scale times the alternative mixture | 6.2.2.6 | 1 | astra-w17 | high | M |
+| 6.2.2.6.10.1 | Check the factor 257/256 occurs exactly once in the first mixture | 6.2.2.6.10 | 0 | astra-w17 | high | M |
+| 6.2.2.6.11 | inactive uses dead when every outgoing weight vanishes | 6.2.2.6 | 3 | astra-w17 | med | S |
+| 6.2.2.7 | other gives PhysicalDate for every different b<11 | 6.2.2 | 1 | astra-w17 | med | L |
+| 6.2.2.7.1 | addr gives current change, flag and center count | 6.2.2.7 | 3 | astra-w17 | med | S |
+| 6.2.2.7.2 | atB checks the reversed index for each ordinary block | 6.2.2.7 | 3 | astra-w17 | low | S |
+| 6.2.2.7.3 | nd checks distinct flags | 6.2.2.7 | 3 | astra-w17 | low | S |
+| 6.2.2.7.4 | hf checks stored flag membership | 6.2.2.7 | 3 | astra-w17 | low | S |
+| 6.2.2.7.5 | ord checks the first indicator is false | 6.2.2.7 | 3 | astra-w17 | low | S |
+| 6.2.2.7.6 | unique checks distinct alternative change keys | 6.2.2.7 | 3 | astra-w17 | med | S |
+| 6.2.2.7.7 | src selects plain, local or carried ChangeSource | 6.2.2.7 | 3 | astra-w17 | med | S |
+| 6.2.2.7.8 | plain at change zero uses the default operator and continuation | 6.2.2.7 | 3 | astra-w17 | med | S |
+| 6.2.2.7.9 | step supplies PhysicalStep for this source | 6.2.2.7 | 1 | astra-w17 | med | M |
+| 6.2.2.7.9.1 | stored checks default or local operator | 6.2.2.7.9 | 3 | astra-w17 | med | S |
+| 6.2.2.7.9.2 | nn for ordinary weights by direct arithmetic | 6.2.2.7.9 | 3 | astra-w17 | low | S |
+| 6.2.2.7.9.3 | cost bounds both components of the ordinary sidePair | 6.2.2.7.9 | 1 | astra-w17 | med | M |
+| 6.2.2.7.9.3.1 | Check all mark and destination fibres including carried changes | 6.2.2.7.9.3 | 0 | astra-w17 | med | M |
+| 6.2.2.7.9.4 | link preserves the correct next change and shifted flag | 6.2.2.7.9 | 3 | astra-w17 | med | S |
+| 6.2.2.7.10 | up compares ordinary row weights with the scaled physical step | 6.2.2.7 | 1 | astra-w17 | med | S |
+| 6.2.2.7.10.1 | Check scale and index for all nonzero weights | 6.2.2.7.10 | 2 | astra-w17 | med | S |
+| 6.2.2.7.11 | inactive uses dead outside the ordinary support | 6.2.2.7 | 3 | astra-w17 | med | S |
+| 6.2.2.8 | recur proves rounded value exists and covers ratValue | 6.2.2 | 3 | astra-w17 | med | M |
+| 6.2.2.8.1 | Check all intermediate value options succeed for the selected cases | 6.2.2.8 | 3 | astra-w17 | med | S |
+| 6.2.2.8.2 | Backward induction through plain, changed and mixed advances preserves upper rounding | 6.2.2.8 | 3 | astra-w17 | low | M |
+| 6.2.2.9 | eval returns some (f k q c (previous k q c)) for the same case inputs | 6.2.2 | 3 | astra-w17 | med | M |
+| 6.2.2.9.1 | Compute previous from the selected order without dropping tied dates | 6.2.2.9 | 3 | astra-w17 | low | S |
+| 6.2.2.9.2 | Check roundedValue against the reference evaluator in every case | 6.2.2.9 | 3 | astra-w17 | med | S |
+| 6.2.3 | price gives 257·exactSum f ≤ 572283269120 | 6.2 | 3 | astra-w17 | med | M |
+| 6.2.3.1 | Sum cs75 to 2220768243 and multiply by 257 to check the budget | 6.2.3 | 3 | astra-w17 | low | S |
+| 6.2.3.2 | Bound W·pairY / ((16·2^k)^q·2^200) by cs75 over 75 pairs | 6.2.3 | 3 | astra-w17 | med | M |
+| 6.2.3.2.1 | q=4, width 16 check exactPair f 0 4 ≤ 2967 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.2 | q=4, width 32 check exactPair f 1 4 ≤ 125 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.3 | q=4, width 64 check exactPair f 2 4 ≤ 2 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.4 | q=5, width 16 check exactPair f 0 5 ≤ 51058 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.5 | q=5, width 32 check exactPair f 1 5 ≤ 2402 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.6 | q=5, width 64 check exactPair f 2 5 ≤ 22 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.7 | q=6, width 16 check exactPair f 0 6 ≤ 551535 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.8 | q=6, width 32 check exactPair f 1 6 ≤ 28989 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.9 | q=6, width 64 check exactPair f 2 6 ≤ 258 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.10 | q=7, width 16 check exactPair f 0 7 ≤ 3212286 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.11 | q=7, width 32 check exactPair f 1 7 ≤ 246342 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.12 | q=7, width 64 check exactPair f 2 7 ≤ 2170 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.13 | q=8, width 16 check exactPair f 0 8 ≤ 3897056 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.14 | q=8, width 32 check exactPair f 1 8 ≤ 1444635 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.15 | q=8, width 64 check exactPair f 2 8 ≤ 12729 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.16 | q=9, width 16 check exactPair f 0 9 ≤ 5064699 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.17 | q=9, width 32 check exactPair f 1 9 ≤ 3047211 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.18 | q=9, width 64 check exactPair f 2 9 ≤ 64359 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.19 | q=10, width 16 check exactPair f 0 10 ≤ 7022851 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.20 | q=10, width 32 check exactPair f 1 10 ≤ 2919533 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.21 | q=10, width 64 check exactPair f 2 10 ≤ 269060 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.22 | q=11, width 16 check exactPair f 0 11 ≤ 11768961 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.23 | q=11, width 32 check exactPair f 1 11 ≤ 2816488 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.24 | q=11, width 64 check exactPair f 2 11 ≤ 965926 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.25 | q=12, width 16 check exactPair f 0 12 ≤ 18612618 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.26 | q=12, width 32 check exactPair f 1 12 ≤ 5031196 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.27 | q=12, width 64 check exactPair f 2 12 ≤ 2612666 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.28 | q=13, width 16 check exactPair f 0 13 ≤ 28594227 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.29 | q=13, width 32 check exactPair f 1 13 ≤ 7917636 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.30 | q=13, width 64 check exactPair f 2 13 ≤ 3603951 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.31 | q=14, width 16 check exactPair f 0 14 ≤ 43254278 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.32 | q=14, width 32 check exactPair f 1 14 ≤ 10388030 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.33 | q=14, width 64 check exactPair f 2 14 ≤ 1872417 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.34 | q=15, width 16 check exactPair f 0 15 ≤ 60186537 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.35 | q=15, width 32 check exactPair f 1 15 ≤ 14482458 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.36 | q=15, width 64 check exactPair f 2 15 ≤ 798011 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.37 | q=16, width 16 check exactPair f 0 16 ≤ 84648084 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.38 | q=16, width 32 check exactPair f 1 16 ≤ 20427540 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.39 | q=16, width 64 check exactPair f 2 16 ≤ 521547 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.40 | q=17, width 16 check exactPair f 0 17 ≤ 105792250 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.41 | q=17, width 32 check exactPair f 1 17 ≤ 24797455 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.42 | q=17, width 64 check exactPair f 2 17 ≤ 790235 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.43 | q=18, width 16 check exactPair f 0 18 ≤ 125578544 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.44 | q=18, width 32 check exactPair f 1 18 ≤ 31502097 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.45 | q=18, width 64 check exactPair f 2 18 ≤ 826465 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.46 | q=19, width 16 check exactPair f 0 19 ≤ 145946976 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.47 | q=19, width 32 check exactPair f 1 19 ≤ 38805614 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.48 | q=19, width 64 check exactPair f 2 19 ≤ 1218044 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.49 | q=20, width 16 check exactPair f 0 20 ≤ 160592153 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.50 | q=20, width 32 check exactPair f 1 20 ≤ 45735612 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.51 | q=20, width 64 check exactPair f 2 20 ≤ 1532298 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.52 | q=21, width 16 check exactPair f 0 21 ≤ 169350537 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.53 | q=21, width 32 check exactPair f 1 21 ≤ 53248078 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.54 | q=21, width 64 check exactPair f 2 21 ≤ 1807124 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.55 | q=22, width 16 check exactPair f 0 22 ≤ 164986658 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.56 | q=22, width 32 check exactPair f 1 22 ≤ 57546385 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.57 | q=22, width 64 check exactPair f 2 22 ≤ 2052805 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.58 | q=23, width 16 check exactPair f 0 23 ≤ 119561937 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.59 | q=23, width 32 check exactPair f 1 23 ≤ 46661788 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.60 | q=23, width 64 check exactPair f 2 23 ≤ 1765689 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.61 | q=24, width 16 check exactPair f 0 24 ≤ 109612373 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.62 | q=24, width 32 check exactPair f 1 24 ≤ 47611078 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.63 | q=24, width 64 check exactPair f 2 24 ≤ 2010571 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.64 | q=25, width 16 check exactPair f 0 25 ≤ 87253211 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.65 | q=25, width 32 check exactPair f 1 25 ≤ 42314120 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.66 | q=25, width 64 check exactPair f 2 25 ≤ 1501595 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.67 | q=26, width 16 check exactPair f 0 26 ≤ 68062300 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.68 | q=26, width 32 check exactPair f 1 26 ≤ 36457016 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.69 | q=26, width 64 check exactPair f 2 26 ≤ 1276600 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.70 | q=27, width 16 check exactPair f 0 27 ≤ 59420111 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.71 | q=27, width 32 check exactPair f 1 27 ≤ 35299189 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.72 | q=27, width 64 check exactPair f 2 27 ≤ 1307753 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.73 | q=28, width 16 check exactPair f 0 28 ≤ 49507255 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.74 | q=28, width 32 check exactPair f 1 28 ≤ 31753215 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.3.2.75 | q=28, width 64 check exactPair f 2 28 ≤ 940252 | 6.2.3.2 | 2 | astra-w17 | med | S |
+| 6.2.4 | Convert 4271/2 to the Bands premise by 2^20·4271/2=2239234048≤2530580843 | 6.2 | 3 | astra-w17 | low | S |
+| 6.3 | late via Uniform2752LatePort.lateSum2752 gives lateSum ≤ 1144 | 6 | 6 | astra-w17 | low | S |
+| 6.3.1 | lateBatched2752 via weightedLate gives Edge.late·10^6 ≤ batchedTargets.late | 6.3 | 6 | astra-w17 | low | S |
+| 6.3.1.1 | lateDirect2752 uses Six.weighted to give pooled direct ≤ 723609753 | 6.3.1 | 6 | astra-w17 | low | S |
+| 6.3.1.1.1 | lo2752 rewrites early directTicks then invokes lowTicks2752 at q=3 through 6 | 6.3.1.1 | 6 | astra-w17 | low | S |
+| 6.3.1.1.1.1 | q=3, width 16 via totalTrace3U16 gives pooled charge ≤ 78 | 6.3.1.1.1 | 6 | astra-w17 | low | S |
+| 6.3.1.1.1.2 | q=3, width 32 via totalTrace3U32 gives pooled charge ≤ 6 | 6.3.1.1.1 | 6 | astra-w17 | low | S |
+| 6.3.1.1.1.3 | q=3, width 64 via totalTrace3U64 gives pooled charge ≤ 1 | 6.3.1.1.1 | 6 | astra-w17 | low | S |
+| 6.3.1.1.1.4 | q=4, width 16 via totalRoll4U16 gives pooled charge ≤ 745299 | 6.3.1.1.1 | 6 | astra-w17 | low | S |
+| 6.3.1.1.1.5 | q=4, width 32 via totalSimple4U32 gives pooled charge ≤ 39544 | 6.3.1.1.1 | 6 | astra-w17 | low | S |
+| 6.3.1.1.1.6 | q=4, width 64 via totalSimple4U64 gives pooled charge ≤ 320 | 6.3.1.1.1 | 6 | astra-w17 | low | S |
+| 6.3.1.1.1.7 | q=5, width 16 via totalMiddle5U16 gives pooled charge ≤ 3870819 | 6.3.1.1.1 | 6 | astra-w17 | low | S |
+| 6.3.1.1.1.8 | q=5, width 32 via totalLeanOnly5U32 gives pooled charge ≤ 596996 | 6.3.1.1.1 | 6 | astra-w17 | low | S |
+| 6.3.1.1.1.9 | q=5, width 64 via totalLeanOnly5U64 gives pooled charge ≤ 8515 | 6.3.1.1.1 | 6 | astra-w17 | low | S |
+| 6.3.1.1.1.10 | q=6, width 16 via totalRollSix gives pooled charge ≤ 8189112 | 6.3.1.1.1 | 6 | astra-w17 | low | S |
+| 6.3.1.1.1.11 | q=6, width 32 via totalLeanOnly6U32 gives pooled charge ≤ 2774833 | 6.3.1.1.1 | 6 | astra-w17 | low | S |
+| 6.3.1.1.1.12 | q=6, width 64 via totalLeanOnly6U64 gives pooled charge ≤ 109062 | 6.3.1.1.1 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2 | LateDirectChecked.verified via from_loads bounds acrossDates by directFee for q≥7 | 6.3.1.1 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.1 | tables_ok verifies the shared direct bank | 6.3.1.1.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2 | loads supplies all direct Load certificates by width and load | 6.3.1.1.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.1 | N7.load16 verifies direct Load at q=7, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.2 | N7.load32 verifies direct Load at q=7, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.3 | N7.load64 verifies direct Load at q=7, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.4 | N8.load16 verifies direct Load at q=8, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.5 | N8.load32 verifies direct Load at q=8, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.6 | N8.load64 verifies direct Load at q=8, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.7 | N9.load16 verifies direct Load at q=9, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.8 | N9.load32 verifies direct Load at q=9, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.9 | N9.load64 verifies direct Load at q=9, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.10 | N10.load16 verifies direct Load at q=10, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.11 | N10.load32 verifies direct Load at q=10, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.12 | N10.load64 verifies direct Load at q=10, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.13 | N11.load16 verifies direct Load at q=11, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.14 | N11.load32 verifies direct Load at q=11, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.15 | N11.load64 verifies direct Load at q=11, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.16 | N12.load16 verifies direct Load at q=12, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.17 | N12.load32 verifies direct Load at q=12, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.18 | N12.load64 verifies direct Load at q=12, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.19 | N13.load16 verifies direct Load at q=13, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.20 | N13.load32 verifies direct Load at q=13, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.21 | N13.load64 verifies direct Load at q=13, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.22 | N14.load16 verifies direct Load at q=14, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.23 | N14.load32 verifies direct Load at q=14, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.24 | N14.load64 verifies direct Load at q=14, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.25 | N15.load16 verifies direct Load at q=15, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.26 | N15.load32 verifies direct Load at q=15, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.27 | N15.load64 verifies direct Load at q=15, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.28 | N16.load16 verifies direct Load at q=16, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.29 | N16.load32 verifies direct Load at q=16, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.30 | N16.load64 verifies direct Load at q=16, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.31 | N17.load16 verifies direct Load at q=17, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.32 | N17.load32 verifies direct Load at q=17, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.33 | N17.load64 verifies direct Load at q=17, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.34 | N18.load16 verifies direct Load at q=18, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.35 | N18.load32 verifies direct Load at q=18, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.36 | N18.load64 verifies direct Load at q=18, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.37 | N19.load16 verifies direct Load at q=19, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.38 | N19.load32 verifies direct Load at q=19, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.39 | N19.load64 verifies direct Load at q=19, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.40 | N20.load16 verifies direct Load at q=20, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.41 | N20.load32 verifies direct Load at q=20, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.42 | N20.load64 verifies direct Load at q=20, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.43 | N21.load16 verifies direct Load at q=21, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.44 | N21.load32 verifies direct Load at q=21, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.45 | N21.load64 verifies direct Load at q=21, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.46 | N22.load16 verifies direct Load at q=22, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.47 | N22.load32 verifies direct Load at q=22, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.48 | N22.load64 verifies direct Load at q=22, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.49 | N23.load16 verifies direct Load at q=23, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.50 | N23.load32 verifies direct Load at q=23, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.51 | N23.load64 verifies direct Load at q=23, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.52 | N24.load16 verifies direct Load at q=24, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.53 | N24.load32 verifies direct Load at q=24, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.54 | N24.load64 verifies direct Load at q=24, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.55 | N25.load16 verifies direct Load at q=25, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.56 | N25.load32 verifies direct Load at q=25, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.57 | N25.load64 verifies direct Load at q=25, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.58 | N26.load16 verifies direct Load at q=26, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.59 | N26.load32 verifies direct Load at q=26, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.60 | N26.load64 verifies direct Load at q=26, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.61 | N27.load16 verifies direct Load at q=27, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.62 | N27.load32 verifies direct Load at q=27, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.63 | N27.load64 verifies direct Load at q=27, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.64 | N28.load16 verifies direct Load at q=28, width 16 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.65 | N28.load32 verifies direct Load at q=28, width 32 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.1.2.2.66 | N28.load64 verifies direct Load at q=28, width 64 | 6.3.1.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2 | weightedIncompleteClosed gives pooled incomplete ≤ 384789314 | 6.3.1 | 6 | astra-w17 | low | S |
+| 6.3.1.2.1 | weightedIncomplete_of_series reduces the last rows by terminal_all and series_start | 6.3.1.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2 | SeriesChecks.ofRows supplies series at every width, q=7 through 28 and c<2 | 6.3.1.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.1 | Fast.words_of_matrices uses lateMatrices | 6.3.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2 | Fast.allRows dispatches the installed RowChecks | 6.3.1.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.1 | rowsN7U16C0 gives RowChecks words 7 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.2 | rowsN7U16C1 gives RowChecks words 7 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.3 | rowsN7U32C0 gives RowChecks words 7 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.4 | rowsN7U32C1 gives RowChecks words 7 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.5 | rowsN7U64C0 gives RowChecks words 7 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.6 | rowsN7U64C1 gives RowChecks words 7 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.7 | rowsN8U16C0 gives RowChecks words 8 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.8 | rowsN8U16C1 gives RowChecks words 8 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.9 | rowsN8U32C0 gives RowChecks words 8 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.10 | rowsN8U32C1 gives RowChecks words 8 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.11 | rowsN8U64C0 gives RowChecks words 8 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.12 | rowsN8U64C1 gives RowChecks words 8 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.13 | rowsN9U16C0 gives RowChecks words 9 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.14 | rowsN9U16C1 gives RowChecks words 9 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.15 | rowsN9U32C0 gives RowChecks words 9 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.16 | rowsN9U32C1 gives RowChecks words 9 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.17 | rowsN9U64C0 gives RowChecks words 9 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.18 | rowsN9U64C1 gives RowChecks words 9 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.19 | rowsN10U16C0 gives RowChecks words 10 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.20 | rowsN10U16C1 gives RowChecks words 10 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.21 | rowsN10U32C0 gives RowChecks words 10 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.22 | rowsN10U32C1 gives RowChecks words 10 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.23 | rowsN10U64C0 gives RowChecks words 10 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.24 | rowsN10U64C1 gives RowChecks words 10 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.25 | rowsN11U16C0 gives RowChecks words 11 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.26 | rowsN11U16C1 gives RowChecks words 11 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.27 | rowsN11U32C0 gives RowChecks words 11 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.28 | rowsN11U32C1 gives RowChecks words 11 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.29 | rowsN11U64C0 gives RowChecks words 11 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.30 | rowsN11U64C1 gives RowChecks words 11 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.31 | rowsN12U16C0 gives RowChecks words 12 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.32 | rowsN12U16C1 gives RowChecks words 12 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.33 | rowsN12U32C0 gives RowChecks words 12 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.34 | rowsN12U32C1 gives RowChecks words 12 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.35 | rowsN12U64C0 gives RowChecks words 12 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.36 | rowsN12U64C1 gives RowChecks words 12 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.37 | rowsN13U16C0 gives RowChecks words 13 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.38 | rowsN13U16C1 gives RowChecks words 13 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.39 | rowsN13U32C0 gives RowChecks words 13 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.40 | rowsN13U32C1 gives RowChecks words 13 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.41 | rowsN13U64C0 gives RowChecks words 13 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.42 | rowsN13U64C1 gives RowChecks words 13 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.43 | rowsN14U16C0 gives RowChecks words 14 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.44 | rowsN14U16C1 gives RowChecks words 14 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.45 | rowsN14U32C0 gives RowChecks words 14 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.46 | rowsN14U32C1 gives RowChecks words 14 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.47 | rowsN14U64C0 gives RowChecks words 14 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.48 | rowsN14U64C1 gives RowChecks words 14 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.49 | rowsN15U16C0 gives RowChecks words 15 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.50 | rowsN15U16C1 gives RowChecks words 15 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.51 | rowsN15U32C0 gives RowChecks words 15 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.52 | rowsN15U32C1 gives RowChecks words 15 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.53 | rowsN15U64C0 gives RowChecks words 15 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.54 | rowsN15U64C1 gives RowChecks words 15 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.55 | rowsN16U16C0 gives RowChecks words 16 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.56 | rowsN16U16C1 gives RowChecks words 16 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.57 | rowsN16U32C0 gives RowChecks words 16 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.58 | rowsN16U32C1 gives RowChecks words 16 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.59 | rowsN16U64C0 gives RowChecks words 16 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.60 | rowsN16U64C1 gives RowChecks words 16 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.61 | rowsN17U16C0 gives RowChecks words 17 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.62 | rowsN17U16C1 gives RowChecks words 17 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.63 | rowsN17U32C0 gives RowChecks words 17 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.64 | rowsN17U32C1 gives RowChecks words 17 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.65 | rowsN17U64C0 gives RowChecks words 17 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.66 | rowsN17U64C1 gives RowChecks words 17 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.67 | rowsN18U16C0 gives RowChecks words 18 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.68 | rowsN18U16C1 gives RowChecks words 18 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.69 | rowsN18U32C0 gives RowChecks words 18 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.70 | rowsN18U32C1 gives RowChecks words 18 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.71 | rowsN18U64C0 gives RowChecks words 18 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.72 | rowsN18U64C1 gives RowChecks words 18 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.73 | rowsN19U16C0 gives RowChecks words 19 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.74 | rowsN19U16C1 gives RowChecks words 19 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.75 | rowsN19U32C0 gives RowChecks words 19 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.76 | rowsN19U32C1 gives RowChecks words 19 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.77 | rowsN19U64C0 gives RowChecks words 19 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.78 | rowsN19U64C1 gives RowChecks words 19 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.79 | rowsN20U16C0 gives RowChecks words 20 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.80 | rowsN20U16C1 gives RowChecks words 20 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.81 | rowsN20U32C0 gives RowChecks words 20 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.82 | rowsN20U32C1 gives RowChecks words 20 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.83 | rowsN20U64C0 gives RowChecks words 20 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.84 | rowsN20U64C1 gives RowChecks words 20 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.85 | rowsN21U16C0 gives RowChecks words 21 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.86 | rowsN21U16C1 gives RowChecks words 21 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.87 | rowsN21U32C0 gives RowChecks words 21 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.88 | rowsN21U32C1 gives RowChecks words 21 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.89 | rowsN21U64C0 gives RowChecks words 21 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.90 | rowsN21U64C1 gives RowChecks words 21 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.91 | rowsN22U16C0 gives RowChecks words 22 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.92 | rowsN22U16C1 gives RowChecks words 22 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.93 | rowsN22U32C0 gives RowChecks words 22 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.94 | rowsN22U32C1 gives RowChecks words 22 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.95 | rowsN22U64C0 gives RowChecks words 22 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.96 | rowsN22U64C1 gives RowChecks words 22 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.97 | rowsN23U16C0 gives RowChecks words 23 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.98 | rowsN23U16C1 gives RowChecks words 23 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.99 | rowsN23U32C0 gives RowChecks words 23 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.100 | rowsN23U32C1 gives RowChecks words 23 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.101 | rowsN23U64C0 gives RowChecks words 23 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.102 | rowsN23U64C1 gives RowChecks words 23 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.103 | rowsN24U16C0 gives RowChecks words 24 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.104 | rowsN24U16C1 gives RowChecks words 24 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.105 | rowsN24U32C0 gives RowChecks words 24 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.106 | rowsN24U32C1 gives RowChecks words 24 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.107 | rowsN24U64C0 gives RowChecks words 24 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.108 | rowsN24U64C1 gives RowChecks words 24 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.109 | rowsN25U16C0 gives RowChecks words 25 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.110 | rowsN25U16C1 gives RowChecks words 25 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.111 | rowsN25U32C0 gives RowChecks words 25 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.112 | rowsN25U32C1 gives RowChecks words 25 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.113 | rowsN25U64C0 gives RowChecks words 25 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.114 | rowsN25U64C1 gives RowChecks words 25 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.115 | rowsN26U16C0 gives RowChecks words 26 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.116 | rowsN26U16C1 gives RowChecks words 26 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.117 | rowsN26U32C0 gives RowChecks words 26 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.118 | rowsN26U32C1 gives RowChecks words 26 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.119 | rowsN26U64C0 gives RowChecks words 26 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.120 | rowsN26U64C1 gives RowChecks words 26 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.121 | rowsN27U16C0 gives RowChecks words 27 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.122 | rowsN27U16C1 gives RowChecks words 27 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.123 | rowsN27U32C0 gives RowChecks words 27 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.124 | rowsN27U32C1 gives RowChecks words 27 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.125 | rowsN27U64C0 gives RowChecks words 27 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.126 | rowsN27U64C1 gives RowChecks words 27 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.127 | rowsN28U16C0 gives RowChecks words 28 16 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.128 | rowsN28U16C1 gives RowChecks words 28 16 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.129 | rowsN28U32C0 gives RowChecks words 28 32 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.130 | rowsN28U32C1 gives RowChecks words 28 32 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.131 | rowsN28U64C0 gives RowChecks words 28 64 0 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.1.2.2.2.132 | rowsN28U64C1 gives RowChecks words 28 64 1 | 6.3.1.2.2.2 | 6 | astra-w17 | low | S |
+| 6.3.2 | batched_late_le_cap checks 1199570944/2^20 ≤ 1144 | 6.3 | 6 | astra-w17 | low | S |
+| 6.3.3 | lateSum and Edge.late·10^6 coincide by definition on the Bands input | 6.3 | 6 | astra-w17 | low | S |
+| 6.4 | LowBalance2752.images2752_low_bill_of_bands applies hM1_of_balance | 6 | 6 | astra-w17 | low | S |
+| 6.4.1 | Ledger scale 5713/4002 by reflexivity | 6.4 | 6 | astra-w17 | low | S |
+| 6.4.2 | Tick denominator 2^20 is positive | 6.4 | 6 | astra-w17 | low | S |
+| 6.4.3 | Check 1136 + 2530580843/2^20 + 1144 ≤ 4711.5 | 6.4 | 6 | astra-w17 | low | S |
+| 6.8 | Section 6 contribution to source, time and memory gates | 6 | 1 | astra-w17 | high | M |
+| 6.8.1 | Closure contribution fits the 32 MiB root limit | 6.8 | 1 | astra-w17 | high | M |
+| 6.8.1.1 | Measure retained closure against the 1 MB working allocation after import pruning | 6.8.1 | 0 | astra-w17 | high | M |
+| 6.8.1.2 | Measure interior source and tables after deduplicating shared dependencies | 6.8.1 | 0 | astra-w17 | high | M |
+| 6.8.1.3 | Measure late and fold closure not already counted | 6.8.1 | 0 | astra-w17 | med | S |
+| 6.8.2 | Total kernel contribution fits the 10 h root limit | 6.8 | 1 | astra-w17 | high | L |
+| 6.8.2.1 | Reduce retained computation to about 30 minutes or less and measure all 95 cells | 6.8.2 | 0 | astra-w17 | high | L |
+| 6.8.2.2 | Measure all interior load and matrix shards including shared checks | 6.8.2 | 0 | astra-w17 | high | L |
+| 6.8.2.3 | Measure incremental late and fold time | 6.8.2 | 0 | astra-w17 | med | S |
+| 6.8.3 | Every module stays within 24 GiB | 6.8 | 1 | astra-w17 | med | M |
+| 6.8.3.1 | Record peak retained shard memory for all loads | 6.8.3 | 0 | astra-w17 | med | S |
+| 6.8.3.2 | Record peak interior shard memory for all case groups | 6.8.3 | 0 | astra-w17 | med | S |
+| 6.8.3.3 | Verify late and fold module peaks on the final closure | 6.8.3 | 0 | astra-w17 | low | S |
 
 ## 7. Image and signer
 
@@ -1309,6 +2498,8 @@ validation. The earlier C failure and E abort occurred near the local
 | 9.5 | Cross-trial menu probe | 9 | 1 | astra-w21 | high | M |
 | 9.5.1 | Fix every other coordinate before changing one selected zero | 9.5 | 0 | astra-w21 | high | M |
 | 9.5.2 | Preserve only the partial probe needed by eM | 9.5 | 5 | astra-w21 | high | M |
+| 9.5.2.1 | Check the compiled partial-probe theorem at the actual menu | 9.5.2 | 0 | astra-w21 | med | M |
+| 9.5.2.2 | Transport the probe equality through the installed fee integrand | 9.5.2 | 0 | astra-w21 | med | M |
 | 9.5.3 | Check that the numerical readerGamma is unchanged | 9.5 | 0 | astra-w21 | high | M |
 | 9.6 | Physical upper gate in one trial | 9 | 1 | astra-w23 | med | M |
 | 9.6.1 | Choose UData.cells, the finite upper family | 9.6 | 0 | astra-w23 | med | M |
@@ -1324,8 +2515,6 @@ validation. The earlier C failure and E abort occurred near the local
 | 9.7.2 | Prove UpShape for every upper query | 9.7 | 0 | astra-w23 | med | M |
 | 9.7.3 | Identify prescribed upper words with T₀ | 9.7 | 0 | astra-w23 | med | M |
 | 9.7.4 | Use hΔ at fixed exterior and hk at each key pair | 9.7 | 0 | astra-w23 | med | M |
-| 9.5.2.1 | Check the compiled partial-probe theorem at the actual menu | 9.5.2 | 0 | astra-w21 | med | M |
-| 9.5.2.2 | Transport the probe equality through the installed fee integrand | 9.5.2 | 0 | astra-w21 | med | M |
 
 ## 10. Source size
 
@@ -1342,24 +2531,24 @@ validation. The earlier C failure and E abort occurred near the local
 | 10.2.3 | Compare against the contest size rule on the final tree | 10.2 | 0 | astra-w23 | med | M |
 | 10.3 | Reduce the dependency graph | 10 | 1 | astra-w23 | med | M |
 | 10.3.1 | Apply the two-root import changes only after validation | 10.3 | 5 | astra-w23 | med | M |
+| 10.3.1.1 | Verify the committed direct imports on the chosen roots | 10.3.1 | 0 | astra-w23 | low | S |
 | 10.3.2 | Remove the unused aligned pages through scalar store assembly | 10.3 | 5 | astra-w23 | med | M |
+| 10.3.2.1 | Check the three formulas at empty aligned set in quotes_empty | 10.3.2 | 0 | astra-w23 | low | S |
 | 10.3.3 | Recalculate overlap with earlier source savings | 10.3 | 0 | astra-w23 | med | M |
 | 10.4 | Reduce numerical source | 10 | 1 | astra-w23 | med | M |
 | 10.4.1 | Validate the F2, scale and shared bank replacements | 10.4 | 5 | astra-w23 | med | M |
+| 10.4.1.1 | Compare the generated bank outputs with all original statements | 10.4.1 | 0 | astra-w23 | low | S |
 | 10.4.2 | Validate low width and high sheet replacements | 10.4 | 5 | astra-w23 | med | M |
+| 10.4.2.1 | Emit all width replacements and verify the redirects | 10.4.2 | 0 | astra-w23 | low | S |
 | 10.4.3 | Validate the retained ledger and grid representations | 10.4 | 5 | astra-w23 | med | M |
+| 10.4.3.1 | Certify equality of the reconstructed lists on every index | 10.4.3 | 0 | astra-w23 | low | S |
 | 10.4.4 | Validate the remaining private literal pilots | 10.4 | 5 | astra-w23 | med | M |
+| 10.4.4.1 | Record each pending kernel result and withdraw failed variants | 10.4.4 | 0 | astra-w23 | low | S |
 | 10.4.5 | Reduce tracked source by the remaining measured deficit | 10.4 | 0 | astra-w23 | med | M |
 | 10.5 | Certify the final size | 10 | 1 | astra-w23 | med | M |
 | 10.5.1 | Regenerate the manifest from a clean checkout | 10.5 | 0 | astra-w23 | med | M |
 | 10.5.2 | Compare hashes of generated sources | 10.5 | 0 | astra-w23 | med | M |
 | 10.5.3 | Run the official source-size measurement on the submission | 10.5 | 0 | astra-w23 | med | M |
-| 10.3.1.1 | Verify the committed direct imports on the chosen roots | 10.3.1 | 0 | astra-w23 | low | S |
-| 10.3.2.1 | Check the three formulas at empty aligned set in quotes_empty | 10.3.2 | 0 | astra-w23 | low | S |
-| 10.4.1.1 | Compare the generated bank outputs with all original statements | 10.4.1 | 0 | astra-w23 | low | S |
-| 10.4.2.1 | Emit all width replacements and verify the redirects | 10.4.2 | 0 | astra-w23 | low | S |
-| 10.4.3.1 | Certify equality of the reconstructed lists on every index | 10.4.3 | 0 | astra-w23 | low | S |
-| 10.4.4.1 | Record each pending kernel result and withdraw failed variants | 10.4.4 | 0 | astra-w23 | low | S |
 
 ## 11. Checking time
 
@@ -1372,25 +2561,25 @@ validation. The earlier C failure and E abort occurred near the local
 | 11.1.3 | Confirm the official timing convention | 11.1 | 0 | astra-w23 | med | M |
 | 11.2 | Reduce Product cost | 11 | 1 | astra-w23 | med | M |
 | 11.2.1 | Fold the scalar selector before maximizing | 11.2 | 5 | astra-w23 | med | M |
+| 11.2.1.1 | Check survivorTotals lookup at i+j | 11.2.1 | 0 | astra-w23 | low | S |
+| 11.2.1.2 | Validate selected_exactRad_le on the new common selector | 11.2.1 | 0 | astra-w23 | low | S |
 | 11.2.2 | Batch the fast step lane comparisons | 11.2 | 3 | astra-w23 | med | M |
+| 11.2.2.1 | Prove the 143-bit guard precludes carries | 11.2.2 | 0 | astra-w23 | low | S |
+| 11.2.2.2 | Derive all 48 per-lane inequalities | 11.2.2 | 0 | astra-w23 | low | S |
 | 11.2.3 | Replace the monotonicity scan by an adjacent-word comparison | 11.2 | 3 | astra-w23 | med | M |
+| 11.2.3.1 | Prove the shifted word test implies adjacent comparisons | 11.2.3 | 0 | astra-w23 | low | S |
 | 11.2.4 | Check repeated endpoint padding | 11.2 | 3 | astra-w23 | med | M |
+| 11.2.4.1 | Transport equality at both endpoints through weak monotonicity | 11.2.4 | 0 | astra-w23 | low | S |
 | 11.2.5 | Reduce contract and guard work on the remaining hot cells | 11.2 | 0 | astra-w23 | med | M |
 | 11.3 | Reduce the rest of the graph | 11 | 1 | astra-w23 | med | M |
 | 11.3.1 | Remove the timed ChainBins dependencies | 11.3 | 5 | astra-w23 | med | M |
+| 11.3.1.1 | Confirm the 110 measured names are absent after full integration | 11.3.1 | 0 | astra-w23 | low | S |
 | 11.3.2 | Budget the other heavy and retained computations | 11.3 | 0 | astra-w23 | med | M |
 | 11.3.3 | Reconcile the runtime cost of source regeneration | 11.3 | 0 | astra-w23 | med | M |
 | 11.4 | Check the whole submission | 11 | 1 | astra-w23 | med | M |
 | 11.4.1 | Confirm the same target and toolchain as the final size run | 11.4 | 0 | astra-w23 | med | M |
 | 11.4.2 | Measure the official clean run to completion | 11.4 | 0 | astra-w23 | med | M |
 | 11.4.3 | Compare elapsed time with 36,000 seconds | 11.4 | 0 | astra-w23 | med | M |
-| 11.2.1.1 | Check survivorTotals lookup at i+j | 11.2.1 | 0 | astra-w23 | low | S |
-| 11.2.1.2 | Validate selected_exactRad_le on the new common selector | 11.2.1 | 0 | astra-w23 | low | S |
-| 11.2.2.1 | Prove the 143-bit guard precludes carries | 11.2.2 | 0 | astra-w23 | low | S |
-| 11.2.2.2 | Derive all 48 per-lane inequalities | 11.2.2 | 0 | astra-w23 | low | S |
-| 11.2.3.1 | Prove the shifted word test implies adjacent comparisons | 11.2.3 | 0 | astra-w23 | low | S |
-| 11.2.4.1 | Transport equality at both endpoints through weak monotonicity | 11.2.4 | 0 | astra-w23 | low | S |
-| 11.3.1.1 | Confirm the 110 measured names are absent after full integration | 11.3.1 | 0 | astra-w23 | low | S |
 
 ## 12. Peak memory
 
@@ -1403,12 +2592,12 @@ validation. The earlier C failure and E abort occurred near the local
 | 12.1.3 | Separate the local queue cap from the contest limit | 12.1 | 0 | astra-w23 | med | M |
 | 12.2 | Reduce the peak | 12 | 1 | astra-w23 | med | M |
 | 12.2.1 | Split the C and E scalar continuations | 12.2 | 5 | astra-w23 | med | M |
+| 12.2.1.1 | Measure q=26 and q=27 at width 16 separately | 12.2.1 | 0 | astra-w23 | low | S |
 | 12.2.2 | Check each block slice against its unchanged interval | 12.2 | 5 | astra-w23 | med | M |
+| 12.2.2.1 | Join the five half-open ranges and recheck the block statement | 12.2.2 | 0 | astra-w23 | low | S |
 | 12.2.3 | Recheck A through E under the queue memory cap | 12.2 | 0 | astra-w23 | med | M |
 | 12.2.4 | Reduce any remaining failing cell, plane or guard peak | 12.2 | 0 | astra-w23 | med | M |
 | 12.3 | Check the whole submission | 12 | 1 | astra-w23 | med | M |
 | 12.3.1 | Record each module peak under the official checker | 12.3 | 0 | astra-w23 | med | M |
 | 12.3.2 | Check every exit status and detect truncated runs | 12.3 | 0 | astra-w23 | med | M |
 | 12.3.3 | Compare the maximum against 24 × 2^30 bytes | 12.3 | 0 | astra-w23 | med | M |
-| 12.2.1.1 | Measure q=26 and q=27 at width 16 separately | 12.2.1 | 0 | astra-w23 | low | S |
-| 12.2.2.1 | Join the five half-open ranges and recheck the block statement | 12.2.2 | 0 | astra-w23 | low | S |
