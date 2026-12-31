@@ -2088,3 +2088,7 @@ missing = "The frozen alphabet source blob is an external input"
 [SPorts2752]
 note = "SPorts2752.md"
 missing = "The frozen source and header manifests and three S graph ledgers are external inputs"
+
+[PairedBudget2752]
+note = "PairedBudget2752.md"
+missing = "The two frozen S graph and size ledgers are external inputs"
