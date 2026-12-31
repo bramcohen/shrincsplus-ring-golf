@@ -34,7 +34,7 @@ column replace the old list unless marked as a subtraction.
 | OwnerLift22 | Owner22, Upper, Bulk | delete 77–91 |
 | OwnerFlag22 | unchanged | delete 66–83 |
 | OwnerMerge22 | OwnerFamily | delete 46–86 |
-| OwnerLedger | OwnerUnmuted, OwnerBookMenu | keep only imports, both are used downstream |
+| OwnerLedger | OwnerUnmuted, OwnerBookMenu | delete 23–27 and 47–73, keep lines 28–46 |
 | LaneCore | Sparse | keep 2–32 and 107–111, insert Roll22 lines 406–412 just before laneCore |
 
 For the fallback leave LaneCore and its original prerequisites
@@ -96,7 +96,20 @@ raw, 474852 modeled, 410005 without setup and reserves 35005 B.
 Unchanged LaunchBundles packing loses 15 or 8 whole bundles. Charge
 those launch savings only if that packing is still in use.
 
-The source screen found the LaneCore link through LightFeeCore.
+The extended supplier screen found the LaneCore link through
+LightFeeCore and a second obligation in OwnerLedger. Keep
+componentCost, componentSum and bookRetain. The S roots by
+themselves do not explain this requirement. ShiftInvoice lines
+30–35 use componentCost and bookRetain, and ShiftWarm lines
+31–32 use componentSum. These general lemmas use familyRetain
+and gridUnit without the baseline or inserted book. The file
+was already charged in full, so the census is unchanged.
+
+The supplier screen used the S edges where retained, the edits
+above, and source import lines outside S at 339386afd. It starts
+from both security roots, RetainWalkInputs2752, Uniform2752WalkGuardGrid,
+Uniform2752RetainAssembly, Uniform2752RetainFeeGrid and
+Uniform2752RetainPairPrices. None of the 159 names reappears.
 The shadow graph by itself misses it. The graph also includes
 recovered sources. Lexical checks cannot certify namespace, instance
 or notation dependencies. Queue the edited modules, ShiftDeck,
