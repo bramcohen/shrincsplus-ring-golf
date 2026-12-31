@@ -336,3 +336,41 @@ The S manifest contains the five removable HT3Launch files from
 7.6.4 with total 24482 B, hence 20386 B after the allowance in S.
 Use 20414 B only in the supplier estimate. Neither the 236 direct
 refusal files nor the 204 old join files appear in this S manifest.
+
+## Short names within a bundle
+
+Append `--aliases WINDOW780.tsv` to the spacing command above.
+Use the frozen window order at digest
+`6a73152d19401fac81cf8dbbd7ab89f7e227bf616146ee553b949c0f8d312359`.
+After the same file and line exclusions, count exact identifier tokens
+and charge one new open command per profitable name per S bundle.
+Charge once per file outside S. In each case the full UTF-8 command
+cost and newline come out of the savings. The original open commands
+still count. The candidate aliases have three ASCII characters.
+For instance, after importing the dependency one can use
+
+    open BitVec renaming ofNat → bN7
+
+A project precedent is IssuedOfferExample at 9b5586cc3. Replace
+BitVec.ofNat by bN7 only where both resolve to the same declaration.
+Do not replace the prefix of a longer name, string, declaration name,
+quotation or diagnostic. The script counts text candidates and leaves
+the actual name resolution check to the verifier. Revert any scope
+with an unavailable import, name conflict, change to a declaration or
+expensive extra lookup. The intended change leaves every proof term
+unchanged. In particular there is no new definition to reduce.
+
+| Group | Profitable commands including fields | B after commands | Field B withheld | Half of remainder |
+|---|---:|---:|---:|---:|
+| 7.10.1.2 S | 355 | 75960 | 18068 | 28946 |
+| 7.10.1.3 extra signer | 602 | 19093 | 5317 | 6888 |
+
+Use spend at zero μG, zero seconds credited and medium risk for
+each. The largest two S contributions before the reserve are 22485 B
+for BitVec.ofNat and 20329 B for MachineState. Keep all field
+applications unchanged in the priced plan. Rewriting dot notation as
+an ordinary application may need parentheses or different arguments.
+The table withholds those proposals in full. Candidate bytes are
+within names and exclude the spaces priced above. Recount on the
+retained declarations after any pruning. The reserve also covers
+possible splits into smaller scopes. No timing benefit is assumed.

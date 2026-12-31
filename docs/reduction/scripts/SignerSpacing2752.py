@@ -17,6 +17,73 @@ SIGNER = ('SignLog', 'UpperOffer', 'SignGate', 'SignHistory', 'SignRetry', 'Sign
           'SignUpper', 'Top2752', 'HT3', 'SignOwner', 'OwnerMatched', 'SignLoop')
 
 
+ALIASES = {
+    'RiscvZkvm.Rv64.MachineState': 'mS7',
+    'RiscvZkvm.Rv64.MachineState.getMem': 'mM7',
+    'RiscvZkvm.Rv64.MachineState.getReg': 'mR7',
+    'BitVec.ofNat': 'bN7',
+    'BitVec.toNat_ofNat': 'bT7',
+    'BitVec.eq_of_toNat_eq': 'bE7',
+    'BitVec.zeroExtend': 'bZ7',
+    'Nat.mod_eq_of_lt': 'nM7',
+    'Nat.add_comm': 'nC7',
+    'Nat.add_assoc': 'nA7',
+    'Fintype.card': 'fC7',
+    'Finset.mem_univ': 'fU7',
+    'Finset.sum_le_sum': 'fL7',
+    'Finset.sum_congr': 'fS7',
+    'Finset.mem_filter': 'fF7',
+    'List.mem_cons': 'lC7',
+    'List.length_append': 'lA7',
+    'List.length_cons': 'lN7',
+    'List.append_assoc': 'lS7',
+}
+TOKENS = {name: name for name in ALIASES}
+for name in ALIASES:
+    if name.startswith('RiscvZkvm.Rv64.'):
+        TOKENS[name.removeprefix('RiscvZkvm.Rv64.')] = name
+DIRECT = re.compile(r"(?<![\w'.])(" + '|'.join(re.escape(k) for k in TOKENS) + r")(?![\w'.])")
+FIELD = re.compile(r"(?<![\w'.])([a-z][0-9]?)[.](getReg|getMem)(?= )")
+
+
+def uses(line):
+    for found in DIRECT.finditer(line):
+        key = TOKENS[found[1]]
+        yield key, len(found[1]) - len(ALIASES[key])
+    for found in FIELD.finditer(line):
+        key = 'RiscvZkvm.Rv64.MachineState.' + found[2]
+        yield key, len(found[2]) - len(ALIASES[key])
+
+
+def price_aliases(data, windows):
+    import hashlib
+    if hashlib.sha256(windows.read_bytes()).hexdigest() != (
+            '6a73152d19401fac81cf8dbbd7ab89f7e227bf616146ee553b949c0f8d312359'):
+        raise ValueError('window order changed')
+    bundles = {m: group for group, row in
+               (line.split('\t') for line in windows.read_text().splitlines())
+               for m in row.split()}
+    for label, group in [('S', True), ('supplier', False)]:
+        costs = Counter()
+        for m, hits in data.items():
+            if (m in bundles) != group:
+                continue
+            for name in ALIASES:
+                costs[bundles.get(m, m), name] += hits[name]
+        net = Counter()
+        commands = 0
+        for (_, name), saving in costs.items():
+            scope, decl = name.rsplit('.', 1)
+            command = f'open {scope} renaming {decl} → {ALIASES[name]}\n'
+            residual = saving - len(command.encode())
+            if residual > 0:
+                net[name] += residual
+                commands += 1
+        print(label, 'commands', commands, 'net', sum(net.values()), 'half', sum(net.values())//2,
+              'fields', sum(net[k] for k in ALIASES if k.endswith(('.getMem', '.getReg'))))
+        print(net.most_common(6))
+
+
 def count(src):
     """Skip whole lines crossing strings or comments. Do not join lines or arguments."""
     hits = Counter(files=1, source=len(src.encode()))
@@ -51,6 +118,8 @@ def count(src):
                 i += 1
         if skip or SKIP.search(line):
             continue
+        for key, delta in uses(line):
+            hits[key] += delta
         for symbol in PAIR.findall(line):
             hits[symbol] += 2
         hits[','] += len(COMMA.findall(line))
@@ -112,6 +181,7 @@ def measure(files, kept, folder):
     extra = {m: files[m] for m in kept - all_names if m.startswith(SIGNER)
              and not m.startswith(('SignLogBoot', 'SignLogHT3', 'HT3Launch'))
              and 'Image' not in m and 'Code2752' not in m}
+    names = {}
     groups = [Counter() for _ in range(3)]
     saved = [Counter() for _ in range(3)]
     digest = hashlib.sha256()
@@ -131,6 +201,7 @@ def measure(files, kept, folder):
             if group == 0:
                 for key in (':', ':=', ','):
                     hits[key] = 0
+            names[m] = hits
             groups[group].update(hits)
             delta = sum(hits[key] for key in (':', ':=', ',', '=', '→', '∧', '≤', '≥', '≠', '↔', '∈'))
             saved[group][m] = delta
@@ -142,6 +213,8 @@ def measure(files, kept, folder):
         print(label, 'residual after 100,250,500 reversions',
               [sum(data.values()) - sum(v for _, v in data.most_common(k)) for k in (100, 250, 500)])
     print('counts digest', digest.hexdigest())
+    if '--aliases' in sys.argv:
+        price_aliases(names, Path(sys.argv[sys.argv.index('--aliases') + 1]))
 
 if __name__ == '__main__':
     folder = Path(sys.argv[1])
