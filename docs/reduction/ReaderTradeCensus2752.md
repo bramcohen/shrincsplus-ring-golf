@@ -203,3 +203,18 @@ FinalP and LocalFour names. These are module paths. The current
 load-cut candidate was not available as a complete source tree
 for the same walk. The four proposal rows remain conditional
 on the enacted route and retain their current resource entries.
+
+### Independent replay of the marked row payload
+
+scripts/ReaderMarkStripeCross2752.py updates the evidence for
+W19.36 and W23.MS. It runs W23's serializer at 2c958aae7,
+captures its three base85 payloads and decodes every entry.
+Independently, it counts the signed corners from the W19.36
+alphabet at 315d20a4c. These are the same alphabet bytes, Git
+blob 21d0e0fc757c573723a6c367771f7d61d9278e72.
+
+All 20,657 coordinates agree, including zeros. The three
+payloads have 1,187, 2,338 and 1,974 nonzero entries and the
+combined digest agrees with MarkStripe2752. This cross-check
+supports the shared data only. Stages, Lean status and resource
+figures are unchanged.

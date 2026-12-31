@@ -2436,3 +2436,9 @@ needs = ["git"]
 commits = ["cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f"]
 line_count = 2
 sha256 = "810ef37d35b57667cd3a7fe9e370cd854133c145d1b1967a6325dff1cac367df"
+
+[ReaderMarkStripeCross2752]
+note = "ReaderTradeCensus2752.md"
+needs = ["git"]
+commits = ["2c958aae7382c8e92f851c210ff5c0e336e76c28", "315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+lines = ["7f587c3b15082a8e5a9d79623251386ea59d62e38ef4026707b308d196355e95", "checked 20657"]
