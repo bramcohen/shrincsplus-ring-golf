@@ -90,6 +90,7 @@ globs = [
   "Uniform2752InteriorJointRoster",
   "Uniform2752InteriorJointFar",
   "Uniform2752InteriorJointForestPins",
+  "Uniform2752InteriorJointPlainPins",
   "Uniform2752InteriorJointReach",
   "Uniform2752InteriorJointGather",
   "Uniform2752InteriorJointCross",
