@@ -95,6 +95,36 @@ variable (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (inside : trialSites a Q ⊆ D) {E : Type} [Fintype E]
     (u : PoolReadout (installedDraw (orderedRows d f hb) Q sites back) a sites E)
 
+/-- NonceMixedInactive2752. Transfer an installed observation at a reached offer. -/
+theorem orderedInactive
+    (installed :
+      let rs := orderedRows d f hb
+      ∀ (z : carrier rs Q sites × Half × Half)
+        (ok : (installedDraw rs Q sites back).usable z.1) (p : P),
+        let t := indexAt rs Q sites back ⟨z.1,ok⟩
+        let w := runTrial rs Q sites back inside z
+        ¬ (rs t).menu.active p → Offered w.sk w.h p →
+          ∃ r, Ordered.observed p (Count.physicalZeros w.sk w.h p) w.h
+            (f.start t p) (f.higher t p) = some r) :
+    InactiveOffers (orderedData d f) hb Q sites back inside := by
+  unfold InactiveOffers
+  intro rs z ok p t w off out
+  let B := installedDraw rs Q sites back
+  let ω : {o // B.usable o} := ⟨z.1,ok⟩
+  have attach : Attached (compiled rs Q t).menu (rs t).seed (ordinaryHash t)
+      w.sk (B.gate ω z.2.1 z.2.2) :=
+    attachedExpanded (prepare (compiled rs Q)) sites (Q-6) back ω z.2.1 z.2.2
+  have keep : Keeps (B.gate ω z.2.1 z.2.2) D w.h := lastKeeps B ω z.2.1 z.2.2
+  have inactive : ¬ (compiled rs Q t).menu.active p := off
+  have record : RecordsLeaf (compiled rs Q t).menu p :=
+    fun a pos low => Or.inr ⟨p,off,a,pos,low,rfl⟩
+  have replay := Ordered.inactiveObserved attach keep hb inactive
+    (directFixed (orderedData d f) hb Q t) record (f.start t p) (f.higher t p)
+  obtain ⟨r,yes⟩ := installed z ok p off out
+  exact ⟨r,replay.symm.trans yes⟩
+
+#print axioms orderedInactive
+
 theorem orderedRanks (ok : DirectAgreement (orderedData d f) hb Q sites back inside u)
     (offers : InactiveOffers (orderedData d f) hb Q sites back inside) :
     ReadoutRanks (orderedRows d f hb) Q sites back inside hb u
