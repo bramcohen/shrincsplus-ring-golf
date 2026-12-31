@@ -5943,6 +5943,7 @@ globs = [
   "Uniform2752CarryPath",
   "Uniform2752CarryTable",
   "Uniform2752ChainPhysicalInvoiceWarm",
+  "Uniform2752ChainPrice",
   "Uniform2752ChainRimWarmCurrent",
   "Uniform2752ChainWarmFour",
   "Uniform2752ChargedFeed",
