@@ -8179,6 +8179,7 @@ globs = [
   "Uniform2752LargeSweepWhole",
   "Uniform2752LargeSweepWindow",
   "Uniform2752LatePort",
+  "Uniform2752LateRoute",
   "Uniform2752Layout",
   "Uniform2752Leaf221Glue",
   "Uniform2752LedgerCore",
