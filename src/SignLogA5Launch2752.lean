@@ -19,9 +19,9 @@ set_option maxHeartbeats 2200000
 
 structure TopBounds (tree : MachineState) : Prop where
   nonce : ∀ i : ℕ, 412 ≤ i → i < 824 →
-    (extractWord32 (tree.getMem (SaveTop.source tree i + 16)) 0).toNat < 5
+    (extractWord32 (tree.getMem (Signer.SaveTop.source tree i + 16)) 0).toNat < 5
   sibling : ∀ i : ℕ, 2 ≤ i → i < 824 →
-    let a := SaveTop.source tree i
+    let a := Signer.SaveTop.source tree i
     HT3.value (tree.getMem a) (tree.getMem (a+8)) < 131 * 2^120
 
 variable {tree : MachineState} {c : VT × VT}
@@ -63,7 +63,7 @@ theorem boundsOfRoots (roots : Roots tree c) : TopBounds tree := by
     have b := lab.bound
     rw [← lab.read,Signer.TopTokens.child,BitVec.toNat_setWidth_of_le (by decide),
       BitVec.toNat_append,← Nat.shiftLeft_add_eq_or_of_lt
-        (tree.getMem (SaveTop.source tree i)).isLt,
+        (tree.getMem (Signer.SaveTop.source tree i)).isLt,
       Nat.shiftLeft_eq,Nat.add_comm] at b
     exact b
 
@@ -74,13 +74,13 @@ private theorem decodedBounds {d : MachineState} (bounds : TopBounds tree)
   · obtain ⟨lo,hi⟩ := HT3.leaf_bounds hr
     have leaf := saved.saved (HT3.leaf r) (by omega) hi
     rw [HT3.nonceValue,BitVec.zeroExtend_eq_setWidth,BitVec.toNat_setWidth_of_le (by decide)]
-    change (extractWord32 (d.getMem (SaveTop.slot (HT3.leaf r)+16)) 0).toNat < 5
+    change (extractWord32 (d.getMem (Signer.SaveTop.slot (HT3.leaf r)+16)) 0).toNat < 5
     rw [leaf.leaf lo]
     exact bounds.nonce _ lo hi
   · obtain ⟨lo,hi⟩ := HT3.sibling_bounds hr (Nat.zero_le _)
     have peer := saved.saved _ lo hi
-    change HT3.value (d.getMem (SaveTop.slot (HT3.sibling r 0)))
-      (d.getMem (SaveTop.slot (HT3.sibling r 0)+8)) < _
+    change HT3.value (d.getMem (Signer.SaveTop.slot (HT3.sibling r 0)))
+      (d.getMem (Signer.SaveTop.slot (HT3.sibling r 0)+8)) < _
     rw [peer.low,peer.high]
     exact bounds.sibling _ lo hi
 
@@ -92,7 +92,7 @@ theorem decodedSiblings {p : Place} {d : MachineState} (bounds : TopBounds tree)
   have lim : depth ≤ HT3.top p.2.2.2.val := by unfold depth; omega
   obtain ⟨lo,hi⟩ := HT3.sibling_bounds p.2.2.2.isLt lim
   have peer := saved.saved _ lo hi
-  let a := SaveTop.slot (HT3.sibling p.2.2.2.val depth)
+  let a := Signer.SaveTop.slot (HT3.sibling p.2.2.2.val depth)
   change HT3.value (d.getMem a) (d.getMem (a+8)) < _
   unfold a
   rw [peer.low,peer.high]
@@ -129,6 +129,8 @@ theorem launchOfBounds (x : Paid) (bank : TopBank x.old) (bounds : TopBounds x.t
           decode_pack hit 5016 (.inr (by unfold LogCap.RootQuotientWord; decide))]
       exact lt_of_eq_of_lt stored.leftQuotient left
 
+#print axioms sourceAt
+#print axioms decodedBounds
 #print axioms boundsOfRoots
 #print axioms decodedSiblings
 #print axioms launchOfBounds

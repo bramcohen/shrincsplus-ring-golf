@@ -137,7 +137,9 @@ theorem entryOfIncoming (launch : Launch x d w) (inc : incoming x d w l y u) :
     ∃ s, Entry x d w l y u s := by
   cases l with
   | ht2 =>
-    obtain ⟨rfl,rfl⟩ := inc
+    change y = 0 ∧ u = w at inc
+    obtain ⟨hy,hu⟩ := inc
+    subst y u
     exact ⟨w,launch.bank,launch.bank,rfl,launch.request,launch.counts,⟨0,Prefix.refl,by decide⟩,
       ⟨fun _ _ => rfl,fun _ _ => rfl⟩,.inl ⟨rfl,rfl⟩⟩
   | ht1 =>

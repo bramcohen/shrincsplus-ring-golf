@@ -314,7 +314,8 @@ theorem label_lt {H : Heap} (one : H.active = 2 ∨ H.active = 3) (v : BitVec 25
   have := Nat.mod_lt (v.toNat % 2 ^ 120) m.1
   omega
 
-open scoped Classical
+noncomputable section
+local instance costPhaseEq : DecidableEq Phase := Classical.typeDecidableEq _
 
 theorem cost_step {c : Config} (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
     (succ l I h c).L.steps + kappa l (succ l I h c) ≤
@@ -374,7 +375,7 @@ theorem cost_step {c : Config} (r : Real l I Offer Inv c s) (go : c.phase ≠ .s
     set v := tipAnswerH l I h H
     set tw := firstTwin H.top.recs (v.extractLsb' 0 64)
       (Signer.Scan.Attached.Route.LowerCall.Tip.high l v)
-    have fs := freeSlots_insert (l := l) (H' := H.tipped l v tw) (by omega) act.2 ta.room
+    have fs := freeSlots_insert (l := l) (H := H) (H' := H.tipped l v tw) (by omega) act.2 ta.room
       (fun j e => by rw [tipped_frame_other e])
       (by rw [tipped_frame_self]; exact tipFrame_length H _ _)
     have T := allowT_tipped (l := l) (H := H) (v := v) (tw := tw) _ mem ta.room
@@ -382,7 +383,7 @@ theorem cost_step {c : Config} (r : Real l I Offer Inv c s) (go : c.phase ≠ .s
       allowD_congr (by rw [tipped_frame_other (by omega)]) (by rw [tipped_frame_other (by omega)])
     have Q : Qpot l (H.tipped l v tw) = Qpot l H := Qpot_congr (fun j _ => by
       by_cases e : j = H.active
-      · subst e; rw [tipped_frame_self]; unfold tipFrame; split <;> exact ⟨rfl,rfl⟩
+      · subst e; rw [tipped_frame_self]; exact ⟨rfl,rfl⟩
       · rw [tipped_frame_other e]; exact ⟨rfl,rfl⟩)
     show ((L.add (body (7 * H.top.recs.length))).steps : ℤ) +
         kappa l ⟨H.tipped l v tw,.resume H.top.recs.length,L.add (body (7 * H.top.recs.length))⟩ ≤
@@ -428,7 +429,8 @@ theorem cost_step {c : Config} (r : Real l I Offer Inv c s) (go : c.phase ≠ .s
         have p := shp.partner H.active (by omega) ac
         have rm := hr.real.room (H.pa H.active) (by unfold Heap.pa; omega) olt
         unfold width; rw [← ocap]; have : H.top = H.frame H.active := rfl; rw [this]; omega
-      have ci : cIdx l H H.active = c := cIdx_rec olt (by rw [ocap]; unfold width at cw wm; omega) ce
+      change c ≤ width H.top.step at cw
+      have ci : cIdx l H H.active = c := cIdx_rec olt (by rw [ocap]; exact cw.trans wm) ce
       have idx : H.curIdx l = c := ci
       have sl : H.top.step + 1 ≤ 2 * capacity l (2 * H.active) := by
         have d := shp.drawn H.active (by omega) ac
@@ -442,7 +444,7 @@ theorem cost_step {c : Config} (r : Real l I Offer Inv c s) (go : c.phase ≠ .s
         have : H.top = H.frame H.active := rfl
         rw [this]; omega
       rw [idx]
-      have RL := row_loops (l := l) H c L a2 ac sl (by unfold width at cw ⊢; omega) ci
+      have RL := row_loops (l := l) H c L a2 ac sl cw ci
       obtain ⟨st,le⟩ := rowNext_steps (l := l) (L := L) H c
       obtain ⟨T,D,F,A⟩ := rowNext_TD (l := l) (L := L) H c
       have chn := rowNext_chi (l := l) (L := L) H c
@@ -484,7 +486,7 @@ theorem cost_step {c : Config} (r : Real l I Offer Inv c s) (go : c.phase ≠ .s
         allowD_congr (by rw [matched_frame_other (by omega)]) (by rw [matched_frame_other (by omega)])
       have Q : Qpot l (H.matched l li ri v tw) = Qpot l H := Qpot_congr (fun j _ => by
         by_cases e : j = H.active
-        · subst e; rw [matched_frame_self]; unfold matchedFrame; split <;> exact ⟨rfl,rfl⟩
+        · subst e; rw [matched_frame_self]; exact ⟨rfl,rfl⟩
         · rw [matched_frame_other e]; exact ⟨rfl,rfl⟩)
       have hs : (L.add (body (7 * H.top.recs.length))).steps =
           L.steps + 160 + 7 * H.top.recs.length := by
@@ -565,8 +567,8 @@ theorem cost_step {c : Config} (r : Real l I Offer Inv c s) (go : c.phase ≠ .s
     · rename_i d4
       set P := H.popped
       have pa2 : 2 ≤ P.active := by show 2 ≤ H.active / 2; omega
-      have pac : P.active < count l / 2 := by show H.active / 2 < count l / 2; have := a.active.2; omega
-      have tc := Schedule.twin_cap l P.active
+      have pac : P.active < count l / 2 := by show H.active / 2 < count l / 2; have := a.active.2; have even := count_even l; omega
+      have tc := Schedule.twin_cap l (H.active / 2)
       have pcur : (P.frame P.active).cur = 0 :=
         (shp.path H.active (UpPath.self _) a.active.1).2.1
       have ci : cIdx l P P.active = 0 := cIdx_zero pcur
@@ -591,7 +593,7 @@ theorem cost_step {c : Config} (r : Real l I Offer Inv c s) (go : c.phase ≠ .s
       have : loopPot l (rowNext l P 0 L).H = Qpot l (rowNext l P 0 L).H +
           allowT l (rowNext l P 0 L).H (Finset.Ico 4 (count l)) + allowD l (rowNext l P 0 L).H := rfl
       have lpH : loopPot l H = Qpot l P + allowT l P (Finset.Ico 4 (count l)) + allowD l P := by
-        rw [← lpp]
+        rw [← lpp]; exact lpP
       rw [st,this,T,D,F,A,c134,ap,lpH,fp]
       split_ifs <;> push_cast <;> omega
     · rename_i d4
@@ -702,4 +704,5 @@ theorem cost_le (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H 
 #print axioms free_mono
 #print axioms cost_le
 
+end
 end Alias29.U2752.LogHeap.Logical.Traverse
