@@ -38,6 +38,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.27 | S SmallV packed diagonal instead of W19.26 | 2 | astra-w19 | high | ReaderSmallPacked2752.md and scripts/ReaderSmallDiagonal2752.py | 0 | +19000 | 0 |
 | W19.28 | S SmallV packed wide dot table instead of W19.25 | 2 | astra-w19 | high | ReaderSmallPackedMoments2752.md and scripts/ReaderSmallMoments2752.py | 0 | +21000 | 0 |
 | W19.29 | S SmallV date zero scalar check, exclude date zero from W19.25–28 | 2 | astra-w19 | medium | ReaderSmallInitial2752.md and scripts/ReaderSmallDiagonal2752.py | 0 | +9000 | 0 |
+| W19.30 | S SmallV monotone endpoint checks at positive dates | 2 | astra-w19 | medium | ReaderSmallEndpoints2752.md and scripts/ReaderSmallDiagonal2752.py | 0 | +15000 | 0 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12

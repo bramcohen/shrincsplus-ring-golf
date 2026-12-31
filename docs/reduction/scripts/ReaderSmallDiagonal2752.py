@@ -120,7 +120,21 @@ def advance(n,u,date,word):
                     stats["removed terms"] += j+1
                 else:
                     stats["initial kept"] += 1
+        assert 0 <= p <= 4*q and 111*p <= 400*q
+        guard = (B**N-1)//(B-1)*(B//2)
+        lo = 11*q*(z//B)
+        hi = (400*q-111*p)*(z%B**N)
+        left = ((guard+lo-hi)&guard)==guard
+        right = ((guard+hi-lo)&guard)==guard
+        scores = [(400*q-111*p)*w-11*q*v for v,w in zip(row,row[1:])]
+        assert left == all(s<=0 for s in scores)
+        assert right == all(s>=0 for s in scores)
+        if date:
+            tag = "left" if left else "right" if right else "mixed"
+            stats[tag+" rows"] += 1
+            stats[tag+" saved"] += N if left or right else 0
         target = 0
+        targets = []
         fast = diagonal(row,p,q)
         assert packed(z,N,p,q) == fast
         for w in range(N+1):
@@ -132,7 +146,12 @@ def advance(n,u,date,word):
             stats["checks"] += 1
             den = q**(N-w)*111**w
             assert 5**w*(p+q)**(N-w)*2**256 < B
-            target = max(target,(limb*100**w+den-1)//den)
+            targets.append((limb*100**w+den-1)//den)
+            target = max(target,targets[-1])
+        if left:
+            assert targets == sorted(targets,reverse=True) and targets[0] == target
+        if right:
+            assert targets == sorted(targets) and targets[-1] == target
         if date == 0:
             assert target == row[0]
         assert target < 2**256
