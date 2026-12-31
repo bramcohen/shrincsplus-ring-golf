@@ -5775,6 +5775,7 @@ globs = [
   "SignLogInstalledGridGenuine2752",
   "SignLogInstalledGridIndex2752",
   "SignLogInstalledGridLocal2752",
+  "SignLogInstalledGridMask2752",
   "SignLogInstalledGridMatch2752",
   "SignLogInstalledGridMean2752",
   "SignLogInstalledGridPair2752",
