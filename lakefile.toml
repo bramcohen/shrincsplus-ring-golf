@@ -5902,6 +5902,7 @@ globs = [
   "SignLogReaderFinalValue",
   "SignLogReaderGrid2752",
   "SignLogReaderHT3NonceWrite",
+  "SignLogReaderHT3SiblingWrite",
   "SignLogReaderHeadFrame",
   "SignLogReaderLast2752",
   "SignLogReaderLimbApart",
