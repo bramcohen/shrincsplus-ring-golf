@@ -1,9 +1,9 @@
 # Reader measure and lookup steps at 2,752 bytes
 
-Section 4 has 542 steps. Milestone A has 0 unresolved stubs. Milestone B has 0 steps remaining.
-Milestone C has 0 steps remaining. Milestone D has 69 steps remaining.
-Stage counts from 0 through 6 are 0, 0, 0, 69, 344, 129, 0.
-Restatement risk is low for 217, medium for 168 and high for 157.
+Section 4 has 583 steps. Milestone A has 0 unresolved stubs. Milestone B has 0 steps remaining.
+Milestone C has 0 steps remaining. Milestone D has 110 steps remaining.
+Stage counts from 0 through 6 are 0, 0, 0, 110, 344, 129, 0.
+Restatement risk is low for 217, medium for 179 and high for 187.
 
 [ReaderMeasureBudget2752](ReaderMeasureBudget2752.md) gives the shared
 G3.2 planning scenario. Zero means no incremental charge.
@@ -13,6 +13,11 @@ hypotheses, superseded alternatives and the physical application.
 Short citations use bramcohen/astra-w21-measure unless another worker
 is specified. The w23 and w22 papers are on bramcohen/astra-w23-census
 and bramcohen/astra-w22-nonce respectively.
+
+[ReaderGateSuppliers2752](ReaderGateSuppliers2752.md) separates
+the physical application at 4.7 from conditional arguments at
+4.2–4.4. All 4.7 rows await physical Lean supply. The references
+to §4 costs avoid double counting and give no new savings.
 
 Evidence uses main at 9b5586cc3 and the branch snapshots in the table.
 Stage 5 includes unvalidated transcriptions. Conditional results leave
@@ -580,3 +585,44 @@ success at the active prefix. Row 4.5.6.5.3 tracks this change.
 | 4.6.5.3.1 | Establish constant E on the initial cylinder before selecting active records | 4.6.5.3 | 4 | astra-w21 | high | M | ReaderPoolLaw2752 §11 d4afbaa6b at bramcohen/astra-w21-measure + AuditReaderRefill2752 cf9315261 at bramcohen/astra-w19-supplier (conditional) | 0 | @4 | @4 | @4 | — |
 | 4.6.5.3.2 | Compare support sets by the shared present ranks of eligible readings | 4.6.5.3 | 4 | astra-w21 | high | M | ReaderPoolLaw2752 §11 d4afbaa6b at bramcohen/astra-w21-measure + AuditReaderRefill2752 cf9315261 at bramcohen/astra-w19-supplier (conditional) | 0 | @4 | @4 | @4 | — |
 | 4.6.5.3.3 | Recover inactive vectors including duplicate failures from the retained tuple | 4.6.5.3 | 4 | astra-w21 | high | M | ReaderPoolLaw2752 §11 d4afbaa6b at bramcohen/astra-w21-measure + AuditReaderRefill2752 cf9315261 at bramcohen/astra-w19-supplier (conditional) | 0 | @4 | @4 | @4 | — |
+| 4.7 | Apply the population gate to the actual installed grid with all physical suppliers | 4 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §§1–4 at 78aa485f9 + ReaderPopulationGates2752:38,129 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.1 | Construct G on usable exteriors and both key halves with the actual filled placement | 4.7 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.1 | Q — construct QData at row-one degree-seven pairs, retaining inactive prescriptions | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.2 | zavail — recover the processed closure from the pre-answer history | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.3 | M — build the actual MData candidates and selection from distinct examined requests | 4.7.1 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.4 | hid — use absence from the same projected grant, false on unused indices | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.5 | U — classify physical upper chains and the remaining disjoint upper blocks | 4.7.1 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.6 | R — remove both decoder domains from the actual owner blocks | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.7 | T — prove the placed fixed point and use the decoded spare for the free fill at each column | 4.7.1 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.8 | bg — share the prepared seed background and selector replies with Δ | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.9 | Δ — realize the common service, labels and representatives with AllSites | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.10 | vs — selected variable occurrences satisfy VarSel at the actual menu | 4.7.1 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.11 | fi — every fixed source has membership in the physical exclusion set | 4.7.1 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.12 | vo — the selected label avoids that exclusion set by examined distinctness | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.13 | un — prove UniqueM for matching unary and half requests after deduplication | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.14 | pl — apply PhysLive to this U with the same release history as 9.7.1 | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.15 | ho — construct Δ.other with precisely these four families and background | 4.7.1 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.16 | hb — identify Δ.bg with bg on the same member | 4.7.1 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.17 | rs — verify RecShape for the residual block addresses | 4.7.1 | 3 | astra-w21 | med | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.18 | us — apply UpShape of 9.7.2 to this same classified U | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.19 | hΔ — transport the exterior layer through the expansion and fill | 4.7.1 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.1.20 | hk — preserve key a s through the expansion and fill | 4.7.1 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | 0 | @4 | @4 | @4 | — |
+| 4.7.2 | Supply all three mass identities on one physical pre-exchange law | 4.7 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.2.1 | CM — specialize 4.2 to this exterior, including common mask and equal column masses | 4.7.2 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.2.2 | PM — identify physical T on D at fixed key and coin prefix, including unusable leaves | 4.7.2 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.2.3 | FF — specialize 4.3 to joint free words and suffix on each schedule class | 4.7.2 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.3 | Instantiate all paid-hit and residual bounds with the assembled G and one set of charges | 4.7 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.3.1 | hD0 — apply 4.4.1.1 to HitDQ with this Q and zavail | 4.7.3 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.3.2 | hM — apply 4.4.1.2 to HitMid with this MData and hid | 4.7.3 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.3.3 | hA — apply 4.4.1.3 to HitUp with this U | 4.7.3 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.3.4 | eD — apply 4.4.3 to the physical D0 and H0 totals | 4.7.3 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.3.5 | eM — apply 4.4.4 to physical middle counts and readerGamma times total Z | 4.7.3 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.3.6 | eA — apply 4.4.5 to the physical A and Hu totals | 4.7.3 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.3.7 | hI — transport 5.3 and 5.1.2.10 to the installed I and Kc | 4.7.3 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.3.8 | hK — sum 5.1.2.11 on the same Kc, star and middle counts with the actual unusable fraction | 4.7.3 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.3.9 | hL — apply 5.9 to the same pre-exchange population with off-mask zeros | 4.7.3 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.4 | Realize the three transcription targets of ReaderMeasureProof2752 §6 even if split across files | 4.7 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | 0 | @4 | @4 | @4 | — |
+| 4.7.4.1 | ActiveMenu — supply projected replay, ancestry, cache induction and order-indexed menu laws | 4.7.4 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | 0 | @4 | @4 | @4 | — |
+| 4.7.4.2 | JointSpace — supply the eight-block partition, grouped tags and physical law of 4.7.2 | 4.7.4 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | 0 | @4 | @4 | @4 | — |
+| 4.7.4.3 | LiveProof — supply weighted context counting and closure for all three live kinds | 4.7.4 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | 0 | @4 | @4 | @4 | — |
+| 4.7.5 | Select the aggregate hK placement signature or adapt the hKb version without a duplicate declaration name | 4.7 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §1 at 78aa485f9 + ReaderGridPPop2752:38 and ReaderPopulationGates2752:129 main 339386afd1 | 0 | @4 | @4 | @4 | — |
