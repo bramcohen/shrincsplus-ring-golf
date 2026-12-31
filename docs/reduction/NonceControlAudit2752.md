@@ -101,3 +101,19 @@ establish the mixed traversal, the exposed upper code, or a grant
 supplier. If the isolated first-exit comparison is available for
 both actual visits and synthetic fronts, normalized control avoids
 this extra selector and the need to transport C.
+
+## Shorter specialization for ShotTransfer
+
+AuditReaderMaskControl2752 at bb3ced19e removes the synthetic
+left-front obligation above. I checked this against Receipt.At.
+Take the reference at l.x itself. At.place gives its index
+v.place m z and At.hash identifies v.h. Obtain Shot at this
+index by shot_iff with that place equality and the HasOffer
+witness ⟨l.v,l.i,l.offer⟩. The prefix l.reached and the offer
+provide the actual completed visit for the normalized comparison.
+Use l.launch and l.front there. The right witness still starts
+at FirstTrial y with the incoming digest l.x.a by definition.
+Apply the common upper comparison and the model argument above
+with this reference. There is no need to compare two left
+fronts or to show the left synthetic trial corresponds to an
+actual issuance. This is the preferred specialization of §4.
