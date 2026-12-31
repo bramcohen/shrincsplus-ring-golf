@@ -1,4 +1,4 @@
-import SignDirectList2752
+import SignDirectTape2752
 
 namespace Uniform2752.GiveUp.LogRows
 open Alias29.Shortage (Ans)
