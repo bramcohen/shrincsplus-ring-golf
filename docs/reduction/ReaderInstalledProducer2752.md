@@ -2146,3 +2146,40 @@ requires no extra budget and no predicate about unseen callbacks.
 
 ReaderInstalledOrderBudget2752 transcribes the strengthened receipt
 operations. Verification pending.
+
+## 51. A winning order on the very payment that returns
+
+```lean
+def PaidOrder (x : Paid) : Prop :=
+  Passed (S x.sk x.m 0 0) x.h x.p ∧ WinningOrder x.sk x.m x.h x.p x.r x.a
+
+theorem paidOrdered (x : Paid) (bank : TopBank x.old) :
+    (∃ r t, FailedAt x r t ∧
+      evalWithAnswerFn x.h (visit x.sk x.m x.r x.a x.p) = Sum.inl (failedStage r)) ∨
+    ∃ v t, ReturnedOffer x v t ∧ LoggedAt x v ∧ PaidOrder x
+```
+
+In §41 replace the receipt budget throughout the induction by §50
+at tree x.caller. Only the paired callback and owner walks build
+successful paths. Use stepOrder and prependOrder there, and use
+heapOrderZero for an empty heap. At first seek both budgets can be
+666311421 because the fresh credits coincide and the initial bound
+used on the left is shared.
+
+At a ring cut the three upper successes are known. Apply Started.leaf_eq
+to the clean calls from launchVisit in descending order, substituting
+each actual carry into the next restricted stage. This proves Passed
+since the three upper calculations ignore salt and digest, and identifies
+the value passed to the model owner. Started.launch_eq identifies the
+model startup state. Concatenate the model jump and the permitted run
+to the first seek and replay under the mask. Its length is at most
+33688580. At success the order has noncallback cost at most j where
+j+84845 ≤ 666311421. Thus the two costs sum to at most 700000000,
+including the single jump. FreshCounters gives zero pad and 1150000
+slots. Apply winningOfSequence to obtain PaidOrder at this seek.
+
+Convert the strengthened budget back to an ordinary receipt by pairing
+PaidOrder with the selection before prepending the entry runs. This
+avoids requiring the order to start before the counters are initialized.
+The retry branch is unchanged. Unpack the result exactly as in §41,
+with paidSplitForward recovered by projection.
