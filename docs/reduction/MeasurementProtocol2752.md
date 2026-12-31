@@ -88,23 +88,28 @@ wall, user, system, maximum resident bytes and success for each.
 Keep failures and retries separate. Use the first successful fresh
 compile of each. Do not count cached hits as zero seconds.
 
-With 3.00 user and 6.40 system seconds per launch the preregistered
-comparisons from NonceTimeSplit2752 at 03b21c12e are
+The three queue files are bundles. Use the exact members in field 7
+of WholeShards2752 WB.360.tsv at d1f75214f, base aa18b5071.
+Freeze the following unconditional donor predictions before reading
+results. The memory column is the original bundle screen in bytes.
 
-| Model | Predicted CPU s per shard | Total CPU s | Serial wall proxy s |
-|---|---:|---:|---:|
-| TR6 · 3.58 user and 6.40 system | 9.98 | 29.94 | 29.94 |
-| TR7 · empirical clipped mean | 11.3234 | 33.97 | 33.97 |
+| File | Members | Raw B | TR6 CPU s | TR7 CPU s | Screen B |
+|---|---:|---:|---:|---:|---:|
+| WholePilotB003 | 17 | 253330 | 19.26 | 42.10 | 11199537152 |
+| WholePilotB032 | 40 | 188813 | 32.60 | 86.34 | 11178504192 |
+| WholePilotB009 | 72 | 90720 | 51.16 | 147.88 | 11046879232 |
+| Total | 129 | 532863 | 103.02 | 276.32 | compare separately |
 
-TR7 adds (80906.19 − 56804.815242 − 517 × 9.40) / 10004
-seconds per launch to 9.40. It gives no separate coordinate
-prediction. Wall assumes one fully occupied worker per file.
-For an unobserved shard of b source bytes use the WholeBundles
-screen of 7 GiB + 32 MiB + 12288b bytes. This is a proxy.
-Compare each peak independently. Do not pair large files based
-on this prediction.
+Charge one 3.00 user plus 6.40 system launch per bundle. Per member
+TR6 adds 0.58 user and zero system. TR7 adds the empirical clipped
+mean (80906.19 − 56804.815242 − 517 × 9.40) / 10004 CPU seconds
+from NonceTimeSplit2752 at 03b21c12e. TR7 gives no coordinate split.
+Serial wall proxy equals CPU assuming a fully occupied worker.
+Both models treat all members as unknown for this comparison.
+These are predictions, including for memory. No parallel admission
+decision follows from the original screen.
 
 For the primary comparison sum max(0,user−3) + max(0,system−6.4)
-per file, then compare the total with 1.74 and 5.77 seconds by
-absolute error. Report both errors and raw times. A sample of
-three related tables cannot calibrate the entire submission.
+per bundle and compare the total to 74.82 and 248.12 seconds by
+absolute error. Report both errors and raw times. Three selected
+bundles cannot calibrate the entire submission.

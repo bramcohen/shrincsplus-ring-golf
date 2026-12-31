@@ -5104,7 +5104,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 11.5.9.6 | Build and replay allocation · Other FinalP and columns | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 500 s | 375 s · C | redo | proof | — | @G9.6 | @G9.6 | @G9.6 | — |
 | 11.5.9.7 | Build and replay allocation · Transport and outside | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 750 s | 43 s · C | redo | proof | — | @G9.7 | @G9.7 | @G9.7 | — |
 | 11.5.9.8 | Build and replay allocation · Shared dependencies and remaining roots | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 1,312 s | 290 s · C | redo | proof | — | @G9.8 | @G9.8 | @G9.8 | — |
-| 11.8 | Measure three isolated table shards · wall, user, system and peak per file | 11 | 2 | W20 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · §11.8 · NonceTimeSplit2752 03b21c12e | 33.97 CPU s comparison | TR6 29.94 vs TR7 33.97 CPU s · three launches | pending pilot | measurement | 0 | @G0 | @G0 | @G0 | — |
+| 11.8 | Measure three isolated table shards · wall, user, system and peak per file | 11 | 2 | W20 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · §11.8 · NonceTimeSplit2752 03b21c12e | 276.32 CPU s comparison | TR6 103.02 vs TR7 276.32 CPU s · 129 members across B003, B032 and B009 | pending pilot | measurement | 0 | @G0 | @G0 | @G0 | — |
 
 ## 12. Peak memory
 
