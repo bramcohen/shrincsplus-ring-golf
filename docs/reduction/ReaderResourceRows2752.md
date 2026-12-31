@@ -70,3 +70,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.44 | New grid implicit 239 with deletion vs tight 624, 11.7.13 | 3 | astra-w21 | high | 271b49ae3 ReaderSweep2752.md | −10891/1048576 | ? | −1973 |
 | W21.45 | Narrow route only, retire wide copies net of 10.8.8 and SS6 allowance in 10.8.17 | 3 | astra-w21 | medium | 5a3a968aa ReaderRankCut2752.md | 0 | −96000 | 0 |
 | W21.46 | FastRows and MarkRows shared list fold, reprice residual name and proof overlap | 3 | astra-w21 | medium | c23724141 ReaderListFold2752.md | 0 | −30000 | 0 |
+| W21.47 | Block population route only, exclude aggregate-only pair if both included, 22984 gross outside S, 4.7.5.4 | 3 | astra-w21 | medium | dd42e9cdd ReaderGateSuppliers2752.md | 0 | 0 | 0 |
