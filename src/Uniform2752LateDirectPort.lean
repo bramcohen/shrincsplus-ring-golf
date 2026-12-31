@@ -13,7 +13,6 @@ import Uniform2754ChainPrefixProofLeanOnly6U32QuickTotal
 import Uniform2754ChainPrefixProofLeanOnly6U64QuickTotal
 import LateDirectChecked
 import Uniform2754ChainLateProofDpWeightedClose
-import Uniform2752LocalFourHM1Caps
 
 /-!
 # The 2752 late bound from the twelve low-load suppliers
