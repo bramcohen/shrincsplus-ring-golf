@@ -1,0 +1,66 @@
+# Checked selection table materialization
+
+Apply W23.ST from ResidualMix2752 at
+2ca6c797ac21368ff08d9215f36d1213d632f0b6. Historical reference
+bramcohen/opus-e1-selection at e9265d769a2d8e403864204539ab85bf2c54eaa2.
+The module prefix is Uniform2752RetainedSelectionTab and the
+coverage suffixes are 206,207,208,209,211,214,217,220,224,225,227.
+Main 7eb47ddebe0ef098ff0499388ae765d7e6012c25 lacks their common
+Uniform2752RetainedSelectionCheck supplier. Use a queue integration
+with that supplier present.
+
+## Exact interface
+
+In the original Recorded.SelCheck namespace with TK open, the pilot
+uses the following declarations. Keep the two theorem statements
+and proofs verbatim for every suffix.
+
+~~~lean
+def computeTab224 : List (List ℕ × List (ℕ × List ℕ)) :=
+  table (Uniform2752InteriorBandTariff.polynomial TK 29 224)
+
+def tab224 : List (List ℕ × List (ℕ × List ℕ)) := eval% computeTab224
+
+theorem small224 : small (Uniform2752InteriorBandTariff.polynomial TK 29 224) = true := by decide +kernel
+
+theorem table224 : table (Uniform2752InteriorBandTariff.polynomial TK 29 224) = tab224 := by decide +kernel
+~~~
+
+For each coverage c let T be the original polynomial and v the
+candidate literal. The result type contains only naturals, products
+and lists. Its equality test is decidable component by component.
+The old table theorem checks table T = v directly in the kernel.
+By unfolding computeTab this is exactly computeTab = v. No second
+equality or assumption about the evaluator is needed. List equality
+forces the same length and equality at every position by constructor
+injectivity, recursively for the inner entries. Thus reordering,
+dropping a duplicate or changing a coefficient to a different
+value cannot pass when it changes the list. Keep the small check
+separately since equality itself gives no bound on term size.
+Clients still use tab and the same equality orientation. The
+specification does not depend on the old literal surviving in the
+submission.
+
+## Reference comparison
+
+At the historical reference, running
+`python3 -I -B docs/reduction/scripts/RetainedSelectionTables2752.py`
+reported 11 tables matching 11 source files. Their raw source
+total is 2119663 bytes. This is distinct from the 1546839-byte
+budget category in ResidualMix2752. Each table enumerates eight
+natural counts of total at most four. Appending the slack yields
+nine counts summing to four, giving 12 choose 4 = 495 keys.
+In the historical literals these occur in lexicographic order.
+The inner list entry totals by suffix are as follows.
+
+| Suffixes | Entries per table |
+|---|---:|
+| 206,207,208 | 3862 |
+| 209,211,214 | 3906 |
+| 217,220 | 3950 |
+| 224,225,227 | 4262 |
+
+Pilot 224 first. Verify the supplier, the two kernel checks and
+both axiom reports per module, followed by RetainedSelectionTabs
+and its consumers. No elapsed time or integrated byte saving is
+claimed before the queue validates the materialization.
