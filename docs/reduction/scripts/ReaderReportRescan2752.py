@@ -6,7 +6,9 @@ import json,re,sys
 
 root=Path(sys.argv[1])
 raw=(root/'dead3.json').read_bytes()
-assert sha256(raw).hexdigest()=='26e7ea63a93deed238d06639aa3022415a8e86888373e9a69e41cdf97903260c'
+assert sha256(raw).hexdigest() in {
+    '96960b74958c11762397813307287bce39482737771453a7bcc9ce65f073eb67',
+    '26e7ea63a93deed238d06639aa3022415a8e86888373e9a69e41cdf97903260c'}
 dead=json.loads(raw)['dead']
 counts=Counter()
 seen=[]

@@ -58,3 +58,43 @@ Whole-branch validation also has 79 missing SignLog manifest
 entries outside the reader set. These missing paths are absent
 at the cited main revision. This report concerns the reader
 inventory only.
+
+## W21.111 checks with shared external snapshots
+
+The checkout-only skips remain. With shared inputs, 22 of 23
+external scripts ran successfully. Use the argument orders and
+pinned inputs from their cited notes. For CrossNames run the
+transformation on the pinned signer screen first. Compare against
+the published results as follows, omitting Reader and 2752.
+
+* CheckedTree, Donors, Headers, Names, SmallBank, Terminals
+  and TrimUses reproduced the published whole output digest
+  on the selected run. Use --rows for the four lexical screens
+  with that option. This tests the original Terminals mode.
+* BankHalves, BundleAlias, CacheGenerate, CrossNames, LoadCut,
+  Moments, Open and SmallGuard reproduced the cited internal
+  digest in their output. The generated CrossNames program
+  also matched its published program digest.
+* DefaultProof reproduced 7871 and 10127 signer occurrences,
+  82119 gross bytes and 38516 after exclusions. Holdout gave
+  591234 and 612813 B with 276.326 and 298.921 s for all and
+  the other 164. ImageSteps reproduced both raw and clipped
+  pairs (2811,1702) and (5363,3223). RankCut reproduced 52143,
+  48672 and 25771 B for StepsR6 through StepsR8. TransferRate
+  reproduced the R and Trace differences −13.370 and +72.004 s
+  at the published precision.
+* PerModule now accepts the fixup schema only for the pinned
+  permodule.tsv SHA-256
+  08a46de578ccc52453a146e0b6508a4955ddfa2bf3770a57e4aa3575f1b2fbdc.
+  The 1112 surviving Uniform2752 modules go from 16089192 B
+  after fixup to 14748098 B after indentation. All 30 measured
+  names remain outside this 10195-file inventory.
+* ReportRescan now also accepts dead3.json SHA-256
+  96960b74958c11762397813307287bce39482737771453a7bcc9ce65f073eb67.
+  All 37 Product report lists agree. The sole candidate is
+  still CoverageRun line 158 in Inline, as in W21.97.
+
+ReportRepair needs the previous intermediate tree before report
+cleanup. The current trees no longer contain that input. No new
+claim is made for this superseded repair or for untested variants.
+There are no price changes.
