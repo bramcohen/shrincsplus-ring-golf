@@ -1,6 +1,8 @@
 import Uniform2752PhysJob
 import SignRows2752
-import Uniform2752FreshFromQuotes
+import PaidRetry2752
+import Uniform2752FreshVisitAvg2
+import Uniform2752PaidBridge
 
 /-!
 The give-up row cover restated for the 2,752 visit (`docs/reduction/SignerGiveUpCover2752.md`).
