@@ -77,13 +77,26 @@ def total :=
   factor i q 7 * numerator grid gridUnit i q e t 0 +
     mass i q e t 7 (terminal gridUnit i q false)
 
+private theorem atZero (R : ℕ) (i : Fin 3) (q : ℕ) :
+    divisor R i q 0 = populationUnit R i q 7 := by rfl
+
+private theorem joinScaled (a b c u v : ℕ)
+    (eq : (↑(a*b) : ℚ) / u = (b : ℚ) / v) :
+    (b : ℚ) / v + (c : ℚ) / u = (↑(a*b+c) : ℚ) / u := by
+  rw [Nat.cast_add, add_div, eq]
+
 theorem total_eq (pos : 0 < populationUnit gridUnit i q 1) :
     charge grid gridUnit i q e t 0 + table i q e t 7 (terminal gridUnit i q false) =
       (total i q e t : ℚ) / populationUnit gridUnit i q 1 := by
-  unfold total
-  rw [Nat.cast_add,add_div,rescale i q pos 7 (by decide) (by decide)]
-  rfl
+  exact joinScaled (factor i q 7) (numerator grid gridUnit i q e t 0)
+    (mass i q e t 7 (terminal gridUnit i q false)) (populationUnit gridUnit i q 1)
+    (divisor gridUnit i q 0)
+    ((rescale i q pos 7 (by decide) (by decide) (numerator grid gridUnit i q e t 0)).trans
+      (congrArg (fun v : ℕ => (numerator grid gridUnit i q e t 0 : ℚ) / v)
+        (atZero gridUnit i q).symm))
 
+#print axioms atZero
+#print axioms joinScaled
 #print axioms unit_eq
 #print axioms rescale
 #print axioms forward

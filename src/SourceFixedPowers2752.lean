@@ -32,6 +32,7 @@ theorem slice_eq {A : Type} [Fintype A] (r : A → Row) (w : A → ℕ)
     apply Nat.mul_le_mul_left
     have hb := slice_bound (r i) (fit i) k l t
     rw [h] at hb
+    simp only [eval_mul] at hb
     exact hb.trans (Nat.pow_le_pow_right (by decide) hq)
   have e := Small.Packed.polynomial_limb P scale bound j
   simp only [P, eval_finsetSum, eval_mul, eval_pow, eval_C, Linear.digits_eq,

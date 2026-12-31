@@ -41,7 +41,7 @@ theorem block_coeff (w : State) (u b q r : ℕ) :
     (block w u b q).coeff r = incoming u b q w r := by
   have h := packed_digit r (1 + (block w u b q).eval 1) (block w u b q)
     (by omega)
-  simp only [block_eval] at h
+  simp only [block_eval, one_pow] at h
   exact h.symm
 
 def total (u b q : ℕ) : Batch Output → Polynomial ℕ

@@ -12,7 +12,7 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 16000
 noncomputable section
 
-def stepWord (a : ℕ) : Polynomial ℕ := C 2048 + C a * X
+def stepWord (a : ℕ) : Polynomial ℕ := C 2048 + C a * Polynomial.X
 
 def reverseRow (N : ℕ) (f : ℕ → ℕ) := seriesTo N (fun i => f (N-i))
 
@@ -20,7 +20,7 @@ theorem stepWord_coeff (a N y : ℕ) (P : Polynomial ℕ) (hy : y < N) :
     (stepWord a * P).coeff (N-y) =
       2048 * P.coeff (N-y) + a * P.coeff (N-(y+1)) := by
   rw [stepWord, add_mul, coeff_add, coeff_C_mul,
-    show C a * X * P = C a * (P * X^1) by ring,
+    show C a * Polynomial.X * P = C a * (P * Polynomial.X^1) by ring,
     coeff_C_mul, coeff_mul_X_pow', if_pos (by omega),
     show N-y-1 = N-(y+1) by omega]
 

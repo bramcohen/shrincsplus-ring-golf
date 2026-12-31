@@ -70,15 +70,17 @@ theorem cooked (R : Recipe) (V : ℕ → NOp)
       intro i _
       exact scale _ (hv i _ (ih h (k-i)))
     | split c =>
-      split
-      · apply total
+      by_cases ok : k ≤ c*h
+      · simp only [if_pos ok]
+        apply total
         intro m _
         apply scale
         apply iterate _ (hv h)
         split
         · exact a
         · exact ih _ _
-      · exact a
+      · simp only [if_neg ok]
+        exact a
 
 theorem layer (J due : Fin 4 → ℕ) (rule : Rules) (n : ℕ)
     (M : Finset Wide.Ticket → Op) (V : Finset Wide.Ticket → NOp)
@@ -130,9 +132,11 @@ theorem rear (q h : ℕ) (v : Mask) (big : Bool) :
   cases Wide.History2754.firstLoss (fun i => i ∈ v) [0,1,2,3] with
   | none => exact layer _ _ _ _ _ _ (late q big) start _
   | some i =>
-    split
-    · exact cooked _ _ (fun _ => late q big _) start _ _ _
-    · exact layer _ _ _ _ _ _ (late q big) start _
+    by_cases z : 2 ≤ i.val ∧ (∀ j,j ∈ v → j=i)
+    · simp only [if_pos z]
+      exact cooked _ _ (fun _ => late q big _) start _ _ _
+    · simp only [if_neg z]
+      exact layer _ _ _ _ _ _ (late q big) start _
 
 #print axioms empty
 #print axioms plus
