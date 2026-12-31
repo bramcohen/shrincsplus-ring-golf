@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 551. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (386), 6 (7). Risk low (214), med (263), high (74).
+Total 552. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (387), 6 (7). Risk low (214), med (264), high (74).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -214,6 +214,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.5.8.2 | Combine the refresh and continuation trace with the final short group | 7.5.8 | 5 | w2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.9 | Initialize the zero range using the signing submission input | 7.5 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 93f4e903d SignLogBootBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +5 B · boot range and address rewrites 93f4e903d |
 | 7.5.9.1 | Cover all three mark words using the buffer address returned by mark_nat | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 93f4e903d SignLogBootBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.9.2 | Expand the excluded end range before using the mark address and distinguish successive layers by constructors | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate bac0d552a LowerLeafBankProof.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +20 B · lower bank proof elaboration repair bac0d552a |
 | 7.5.10 | Carry owner menu parameters across installation before specializing to the decoded state | 7.5 | 5 | w2 | high | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +758 B · proposed owner installation memory repair 66c62ad3f |
 | 7.5.10.1 | Identify the owner profile word with the height selected for the route | 7.5.10 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.6 | successful_sign_calls_of_boot proves at least 3217187 calls on each successful sign | 7 | 5 | w2 | med | L | bramcohen/astra-w17-owner-rows 7861ba0a8 SignCallFloor2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
