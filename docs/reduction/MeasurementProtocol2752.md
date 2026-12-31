@@ -154,6 +154,20 @@ edit of NonceMathFrontier2752 at 532ff007a. On Frontier.189 the
 full-import ancestry calculation gives 164 affected launches for the
 pair versus at most ten for any single edit. One remaining ancestor
 can retain the entire umbrella. Hold the other five headers fixed
-in this arm. The +78 B quote is before repairs. Count the 86.92 CPU
+in this arm. Use the +362 B revision in NonceMathClients2752 at e82999175.
+The two initial replacements cost 78 B, with 284 B for eight client
+imports. Add Mathlib.Data.BitVec at Alias29Gate, Alias29Scan,
+Alias29SearchMoment and Uniform2754CallsCell. Add these four imports
+at the indicated clients.
+
+| Client | Ordinary import |
+|---|---|
+| Alias29PortGeo | Mathlib.Analysis.Convex.SpecificFunctions.Basic |
+| Uniform2752FinalPProductPairsV2 | Mathlib.Data.NNRat.BigOperators |
+| Uniform2754OrdinaryHistoryProbeMiddle | Mathlib.Data.Nat.Choose.Multinomial |
+| Uniform2754OutsideTripleResidualScreen | Mathlib.Algebra.Order.Chebyshev |
+
+The archive lacks Assembly2752Limits, and the source review alone
+cannot certify any client. Count the 86.92 CPU
 second sensitivity only as an alternative to I3. Recheck the ancestry
 after packaging, including generated imports, for both arms.
