@@ -9941,6 +9941,7 @@ globs = [
   "Uniform2752NoncePoolRaw",
   "Uniform2752NoncePoolReadout",
   "Uniform2752NoncePoolScope",
+  "Uniform2752NoncePoolScore",
   "Uniform2752NoncePortPool",
   "Uniform2752NoncePorts",
   "Uniform2752NoncePreColumn",
