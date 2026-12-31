@@ -1,4 +1,6 @@
 import Uniform2752NoncePhysicalPair
+import Uniform2752NonceTopFields
+import Uniform2752NonceTopPass
 
 /-! Compare the paid receipts used to back this particular catalog.
 See ReaderBackedPredicate2752. -/
@@ -31,7 +33,8 @@ variable {V : Type} {D : Finset Query} {s : Source V} {l r : Receipt}
   {w v : Trial Empty} {m n : Message} {z y : Signature size} {q : TicketRow.Key}
 
 open _root_.Alias29.U2752.Signer.PackValue (addr)
-open PathWire (profile topNode)
+open PathWire (profile)
+open _root_.Alias29.U2752.Top.Mem.SignerHeap (topFields inputLeaves)
 open Reveal.Opening (quarter)
 open Receipt (menuWords)
 
@@ -42,10 +45,6 @@ structure Receipt.PaidCells (l r : Receipt) : Prop where
   left : menuWords l.tipAt r.tipAt l.leftPtr r.leftPtr
   right : menuWords l.tipAt r.tipAt l.rightPtr r.rightPtr
   ring : l.tipAt.getWord32 (quarter l.tipAt + 48) = r.tipAt.getWord32 (quarter r.tipAt + 48)
-  top : HT3.nonceValue l.d l.x.p.2.2.2.val = HT3.nonceValue r.d r.x.p.2.2.2.val ∧
-    HT3.label l.d l.x.p.2.2.2.val = HT3.label r.d r.x.p.2.2.2.val
-  topPath : ∀ j, j < PathWire.topCount (profile l.x.p) →
-    topNode l.x.p l.d j = topNode r.x.p r.d j
   ownerPath : ∀ j, j ≤ OwnerPath.top (PathWire.owner (profile l.x.p)) →
     l.ownNode j = r.ownNode j
   owner : Stores.OwnerOffer.query l.v = Stores.OwnerOffer.query r.v
@@ -66,8 +65,14 @@ theorem paidComparisons (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
   obtain ⟨sel,bank⟩ := al.allSelected ar left right hb pack pl pr (al.selectedMarks ar left right hb pack same)
   have dl := al.directReads left.fit hb fixed
   have dr := ar.directReads right.fit hb fixed
+  have pass : evalWithAnswerFn l.x.h (Top.fullPass (inputLeaves l.x.h l.x.sk)) =
+      evalWithAnswerFn r.x.h (Top.fullPass (inputLeaves r.x.h r.x.sk)) := by
+    unfold inputLeaves
+    rw [al.commonTop ar left right hb pack]
+    exact TopReplay.passRead _ _ _ (fun t h => (dl t h).trans (dr t h).symm)
+  obtain ⟨top,topPath⟩ := topFields l.launch r.launch same.place pass
   have target : l.mid.getMem 0x18f0 = r.mid.getMem 0x18f0 := by
-    rw [l.launch.top.target,r.launch.top.target,c.top.2]
+    rw [l.launch.top.target,r.launch.top.target,top.2]
   have matched : l.MatchedChoices r := by
     refine ⟨c.owner,?_⟩
     obtain ⟨cx,sx⟩ := al.setupBuilder left hb pack
@@ -89,7 +94,7 @@ theorem paidComparisons (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
     | ht1 => exact mid.1
     | ht0 => exact low.1
   have a : l.RemainingCells r :=
-    ⟨c.saved,c.left,c.right,bank,c.ring,c.top,c.topPath,c.ownerPath,matched,sel⟩
+    ⟨c.saved,c.left,c.right,bank,c.ring,top,topPath,c.ownerPath,matched,sel⟩
   obtain ⟨answer,upper⟩ := same.callbacks dl dr matched.pairs sel
   exact same.compareRemaining a answer upper
 
