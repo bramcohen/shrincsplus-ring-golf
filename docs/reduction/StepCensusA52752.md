@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 301. Stages 0 (0), 1 (39), 2 (7), 3 (17), 4 (0), 5 (231), 6 (7). Risk low (132), med (134), high (35).
+Total 320. Stages 0 (0), 1 (4), 2 (28), 3 (38), 4 (0), 5 (243), 6 (7). Risk low (143), med (141), high (36).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -21,6 +21,11 @@ Main S8–10, S12 and A-budget use WrittenCoverage2752 and unchanged source sinc
 Rows at stage 1 cite the available approach or interface only. The owner walk
 has a paper argument with local Lean results. A complete physical walk remains open.
 
+The paper refinements and estimates are in SignerCensusEstimates2752.md
+at `246a10be9`. Stage 2 for a gate records a partial measurement. No
+gate has passed on a final build. The physical inequalities behind the
+average are separated from the scalar account choices.
+
 The size figures count each present src module once from the named root by
 following import lines at `7861ba0a8`. They exclude external dependencies and
 missing imports. SecurityClose2752 occurs inside the signer closure, so its bytes
@@ -28,7 +33,7 @@ are already counted. Neither measurement certifies the final release.
 
 | id | statement | consumed by | stage | owner | risk | size | evidence |
 |---|---|---|---|---|---|---|---|
-| 7 | Supply the installed signer facts to the reader and close the companion certificate obligations | 1.5 | 1 | w2 | high | L | main 9b5586cc3 OpenMath2752.md |
+| 7 | Assemble the reader and companion certificate from the installed signer fields | 1.5 | 3 | w2 | med | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.1 | Switch images2752 to SignerLog.sub and transport only the unchanged interfaces | 7 | 5 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogImage2752.lean |
 | 7.1.1 | Images2752 selects the log signer and LegacyImages2752 preserves the earlier triple | 7.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Images2752.lean |
 | 7.1.1.1 | Compute equality of keygen and verifier images by unfolding both triples | 7.1.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Images2752.lean |
@@ -48,7 +53,7 @@ are already counted. Neither measurement certifies the final release.
 | 7.1.6.1 | Reduce the verification path and limits definitionally after the switch | 7.1.6 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogAdmission2752.lean |
 | 7.1.7 | Separate earlier live witnesses by image before transferring any target reader use | 7.1 | 3 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogSwitch2752.md |
 | 7.1.7.1 | Keep the leaf split and retained launch witnesses tied to legacy2752 | 7.1.7 | 3 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogSwitch2752.md |
-| 7.1.7.2 | Check both sign inputs in any two-message reader application use the installed triple | 7.1.7 | 1 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Uniform2752ReaderLogAssembly.lean (combined check searched, none) |
+| 7.1.7.2 | Check both sign inputs in any two-message reader application use the installed triple | 7.1.7 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.2 | installedCompleteOfPhysicalOwners supplies images2752.Completeness | 7 | 5 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerComplete2752.lean |
 | 7.2.1 | installedCompleteOfOwnerRows instantiates owner with InstalledRows.physicalOwners from 7.5 | 7.2 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogS11Owner2752.lean |
 | 7.2.1.1 | Derive the found tree witness for every successful root using topAgreement.returned from 7.4 | 7.2.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogS11Owner2752.lean |
@@ -258,7 +263,7 @@ are already counted. Neither measurement certifies the final release.
 | 7.7.5.2 | Compute the remaining allowance after skip at (i+1,j) | 7.7.5 | 5 | w2 | low | S | bramcohen/w12-cap-reserve ccebffd66 SignLogCapReserve2752.lean |
 | 7.7.5.3 | Compute the allowance after payment at (i+1,j+1) including 8924590 blocks and 2773897842 ordinary cycles | 7.7.5 | 5 | w2 | low | S | bramcohen/w12-cap-reserve ccebffd66 SignLogCapReserve2752.lean |
 | 7.7.5.4 | Compute totals of 138672206 blocks and 50692089955 ordinary cycles giving 68719476735 cycles | 7.7.5 | 5 | w2 | low | S | bramcohen/w12-cap-reserve ccebffd66 SignLogCapReserve2752.lean |
-| 7.8 | Establish the installed signing compression moment for each fixed secret | 7 | 1 | w2 | high | L | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
+| 7.8 | Establish the installed signing compression moment for each fixed secret | 7 | 2 | w2 | high | L | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.1 | Apply SignLogCapMomentAverage2752.average with path, fit, cover, key, covers, setup, laws, replay and owner | 7.8 | 5 | w2 | med | S | bramcohen/w12-cap-rate d4afffb0a SignLogCapMomentAverage2752.lean |
 | 7.8.1.1 | Use keygen path and fit from 7.2.3 and 7.2.4 | 7.8.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Top2752KeygenTieFull.lean |
 | 7.8.1.2 | Supply cover by including the lifted keygen tree footprint in D | 7.8.1 | 3 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
@@ -268,64 +273,83 @@ are already counted. Neither measurement certifies the final release.
 | 7.8.2 | tree_rate lowers the rate on the unconditional enlarged table | 7.8 | 5 | w2 | med | S | bramcohen/w12-cap-rate d4afffb0a SignLogCapMoment2752.lean |
 | 7.8.2.1 | Compute the exponent ratio 395263 / 3744996 strictly between zero and one | 7.8.2 | 5 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a SignLogCapMoment2752.lean |
 | 7.8.2.2 | Apply lower_rate at the tree cost with reference exponent 395260 | 7.8.2 | 5 | w2 | med | S | bramcohen/w12-cap-rate d4afffb0a SignLogCapMoment2752.lean |
-| 7.8.3 | Supply setup by constructing SetupTrace at the actual trace | 7.8 | 1 | w2 | high | L | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.3.1 | Bound fee 0 by treeCost + 1 on a successful root, matching repeated calls | 7.8.3 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.3.1.1 | Compare the HT3 execution with the mapped keygen tree on both passes | 7.8.3.1 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.3.2 | Bound fee 0 on a missing root, including each early return | 7.8.3 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.3.2.1 | Compare each missing-root prefix to the corresponding stopped keygen tree | 7.8.3.2 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.3.3 | Establish initial as stopped or live at level zero | 7.8.3 | 1 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.3.4 | Establish terminal at 2^25 by the scan guard | 7.8.3 | 1 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.3.5 | Establish dominates by charging every physical operation through the final output or rejection | 7.8.3 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
+| 7.8.3 | Supply setup by constructing SetupTrace at the actual trace | 7.8 | 3 | w2 | high | L | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.3.1 | Bound fee 0 by treeCost + 1 on a successful root, matching repeated calls | 7.8.3 | 3 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.3.1.1 | Compare the HT3 execution with the mapped keygen tree on both passes | 7.8.3.1 | 3 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.3.2 | Bound fee 0 on a missing root, including each early return | 7.8.3 | 3 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.3.2.1 | Compare each missing-root prefix to the corresponding stopped keygen tree | 7.8.3.2 | 3 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.3.3 | Establish initial as stopped or live at level zero | 7.8.3 | 3 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.3.4 | Establish terminal at 2^25 by the scan guard | 7.8.3 | 3 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.3.5 | Establish dominates by charging every physical operation through the final output or rejection | 7.8.3 | 3 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.4 | Instantiate the numeric Sheet at all 15 live levels | 7.8 | 3 | w2 | med | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
 | 7.8.4.1 | Compute nonneg for all three gain factors | 7.8.4 | 2 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
 | 7.8.4.2 | Compute start from V₀ = 20323.946064 ≤ 20324 | 7.8.4 | 2 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
 | 7.8.4.3 | Check step at each level with upward rounding and positive denominators | 7.8.4 | 2 | w2 | med | S | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.5 | Prove StageLaws on the same finite sample and trace | 7.8 | 1 | w2 | high | L | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.5.1 | Freeze both fee and status after stopping to keep the quote unchanged | 7.8.5 | 3 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.5.2 | Bound skip by the level-dependent mass including previous exclusions | 7.8.5 | 3 | w2 | med | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.5.3 | Bound ht0 by gain 0 and loss 0 on fresh inputs | 7.8.5 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.5.4 | Bound ht1 by gain 1 and loss 1 after the HT0 estimate | 7.8.5 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.5.5 | Bound ht2 by gain 2 and loss 2 for the fresh part | 7.8.5 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.5.6 | Prove unexposed coordinates remain uniform conditional on each complete charged transcript | 7.8.5 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.5.6.1 | Partition on setup and completed replies so that T and the saved history are fixed | 7.8.5.6 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.6 | Prove Replay on the shared part at each scan and level | 7.8 | 1 | w2 | high | L | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.6.1 | Compare a repeated successful upper stage with its earlier execution at identical inputs | 7.8.6 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.6.2 | Compare a prior failed prefix with a later candidate and show exclusion | 7.8.6 | 1 | w2 | med | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.6.3 | Compare both directory overflow tests and resets across the two attempts | 7.8.6 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.6.3.1 | Preserve earlier replies across retries and check the directory reset before reusing a choice | 7.8.6.3 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.6.4 | Include the charged calls of every revisit in the conditional shared price | 7.8.6 | 1 | w2 | med | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.7 | Prove OwnerCost on fresh owner inputs | 7.8 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.7.1 | Use the actual width price at fixed digest before averaging | 7.8.7 | 3 | w2 | med | S | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.7.2 | Verify the width distribution and cache cost under the same history as StageLaws | 7.8.7 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
-| 7.8.7.2.1 | Prove the charged owner cache prices remain valid on every exposed prefix | 7.8.7.2 | 1 | w2 | high | M | bramcohen/w12-cap-rate d4afffb0a LogCapMoment2752.md |
+| 7.8.5 | Prove StageLaws on the same finite sample and trace | 7.8 | 2 | w2 | high | L | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.5.1 | Freeze both fee and status after stopping to keep the quote unchanged | 7.8.5 | 3 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.5.2 | Bound skip by the level-dependent mass including previous exclusions | 7.8.5 | 3 | w2 | med | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.5.3 | Set the first upper account using gain 0 and loss 0 after the owner estimate | 7.8.5 | 3 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.5.4 | Set the second upper account using gain 1 and loss 1 | 7.8.5 | 3 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.5.5 | Bound the actual fresh charge by the HT2 account using all four conditional laws | 7.8.5 | 2 | w2 | high | L | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.5.5.1 | Bound the fresh HT2 success and failure indicators under exposed replies | 7.8.5.5 | 2 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.5.5.2 | Bound the fresh HT1 indicators after observing HT2 | 7.8.5.5 | 2 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.5.5.3 | Bound the fresh HT0 indicators after observing HT2 and HT1 | 7.8.5.5 | 2 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.5.5.4 | Bound the actual fresh owner indicators using 7.8.7.2 under the incoming carry | 7.8.5.5 | 2 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.5.5.5 | Sum the two outcomes after conditioning separately on each successful fibre | 7.8.5.5 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.5.6 | Prove unexposed coordinates remain uniform conditional on each complete charged transcript | 7.8.5 | 3 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.5.6.1 | Partition on setup and completed replies so that T and the saved history are fixed | 7.8.5.6 | 3 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.6 | Prove Replay on the shared part at each scan and level | 7.8 | 2 | w2 | high | L | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.6.1 | Compare successful flags on the shared upper prefix via shared_fails_low | 7.8.6 | 5 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignRowsReplay2752.lean |
+| 7.8.6.1.1 | Use shared_upper to find a record that passed all stages above the shared stratum | 7.8.6.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignRows2752.lean |
+| 7.8.6.1.2 | Compare outer success flags for the two digests under Shares 3 | 7.8.6.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogTarget2752.lean |
+| 7.8.6.1.3 | Compare outgoing carry3 under Shares 2 before applying ok2 | 7.8.6.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogTarget2752.lean |
+| 7.8.6.1.4 | Compare outgoing carry2 under Shares 1 before applying ok1 | 7.8.6.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogTarget2752.lean |
+| 7.8.6.1.5 | Use the location bounds to transport the comparisons between locked and refreshed tables | 7.8.6.1 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignRowsReplay2752.lean |
+| 7.8.6.2 | Exclude any later selection matching a retained earlier failure at its failing address | 7.8.6 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Uniform2752PhysJob.lean |
+| 7.8.6.3 | Compare both directory overflow tests and resets across the two attempts | 7.8.6 | 2 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.6.3.1 | Preserve locked oracle answers and clear mutable head arrays on each visit | 7.8.6.3 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.6.3.2 | Clear both arrays of 128 head pointers and x26 in 390 ordinary steps | 7.8.6.3 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogHeadClear2752.lean |
+| 7.8.6.3.3 | Apply the clear routine on each upper entry using install | 7.8.6.3 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogHeadInstall2752.lean |
+| 7.8.6.3.4 | Apply Inventory.clear_heads on owner entry with the owner root pointer | 7.8.6.3 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerHeads2752.lean |
+| 7.8.6.3.5 | Update each directory under Directory.insert through 256 admissible records | 7.8.6.3 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapDirectory2752.lean |
+| 7.8.6.3.6 | Compare the physical refusal on an attempted 257th distinct record on both visits | 7.8.6.3 | 2 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.6.4 | Include the charged calls of every revisit in the conditional shared price | 7.8.6 | 2 | w2 | med | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.7 | Set the owner account to W times the sheet owner coefficient | 7.8 | 3 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.7.1 | Use the actual width price at fixed digest before averaging | 7.8.7 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.7.2 | Verify the width distribution and cache cost under the same history as StageLaws | 7.8.7 | 2 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.7.2.1 | Prove the charged owner cache prices remain valid on every exposed prefix | 7.8.7.2 | 2 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.7.2.2 | Use width_law for each mark before applying the exclusion filter | 7.8.7.2 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Uniform2752DigestStep.lean |
+| 7.8.7.2.3 | Extend the nonnegative fresh majorant to all accepted digests before taking the mean | 7.8.7.2 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.8.7.2.4 | Transport the two-list coupling to the capped index and its first-full exit | 7.8.7.2 | 2 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.8 | scans bounds the terminal mean by initial_quote | 7.8 | 5 | w2 | med | S | bramcohen/w12-cap-rate d4afffb0a SignLogCapMomentSteps2752.lean |
 | 7.8.8.1 | live_bound adds the skip, shared and fresh parts with Replay and OwnerCost | 7.8.8 | 5 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a SignLogCapMomentFlow2752.lean |
 | 7.8.8.2 | one_scan sums live levels with the frozen part and iterates to 2^25 | 7.8.8 | 5 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a SignLogCapMomentSteps2752.lean |
 | 7.8.8.3 | Compute full_room at the signing rate r as r^395260 times r times 20324 ≤ 2^16 | 7.8.8 | 5 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a SignLogCapMomentAverage2752.lean |
-| 7.9 | Connect the installed interfaces to the reader and companion certificate | 7 | 1 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 Uniform2752ReaderLogAssembly.lean |
-| 7.9.1 | retained_transfer uses the installed completeness from 7.2 | 7.9 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Uniform2752ReaderLogAssembly.lean |
+| 7.9 | Connect the installed interfaces to the reader and companion certificate | 7 | 3 | w2 | med | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.9.1 | retained_transfer uses the installed completeness from 7.2 | 7.9 | 5 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.9.1.1 | Supply domain via scope_log with D = scope a extra | 7.9.1 | 5 | w2 | low | S | bramcohen/w2-installed-grid 06ca3c7e4 SignLogInstalledGridScope2752.lean |
 | 7.9.1.2 | Supply sites via scope_request at installationSeed sk for every address | 7.9.1 | 5 | w2 | low | S | bramcohen/w2-installed-grid 06ca3c7e4 SignLogInstalledGridScope2752.lean |
 | 7.9.1.3 | Supply covers via scope_honest for every secret | 7.9.1 | 5 | w2 | low | S | bramcohen/w2-installed-grid 06ca3c7e4 SignLogInstalledGridScope2752.lean |
-| 7.9.1.4 | Apply retained_win and failure_floor with complete and the three table inclusions | 7.9.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Uniform2752ReaderLogAssembly.lean |
-| 7.9.2 | Construct the certificate directly from the installed fields | 7.9 | 1 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 Assembly2752.lean |
+| 7.9.1.4 | Apply retained_win and failure_floor with complete and the three table inclusions | 7.9.1 | 5 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.9.2 | Construct the certificate directly from the installed fields | 7.9 | 3 | w2 | med | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.9.2.1 | Take admission from 7.1 and completeness from 7.2 | 7.9.2 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerComplete2752.lean |
-| 7.9.2.2 | Combine key and sign moments under compressionBudgets_iff with signMoment_le_direct, given both models | 7.9.2 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Assembly2752.lean |
-| 7.9.2.3 | Apply fixed_candidate_limits with size equality, verify_room ≤ 256990 and verify_path | 7.9.2 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Assembly2752.lean |
-| 7.9.2.3.1 | Compute the verifier allowance as ordinary + 130 times 2257 = ordinary + 293410 | 7.9.2.3 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Assembly2752.lean |
+| 7.9.2.2 | Combine key and sign moments under compressionBudgets_iff with signMoment_le_direct, given both models | 7.9.2 | 5 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.9.2.3 | Use Verifier.LayerBudget.limits_proved at the installed images to supply cycles, ceiling and blocks | 7.9.2 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Assembly2752Limits.lean |
+| 7.9.2.3.1 | Compute the installed verifier allowance of 502029 cycles | 7.9.2.3 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Assembly2752Limits.lean |
 | 7.9.2.3.2 | Transport the cycle ceiling and compression bound through the image switch | 7.9.2.3 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogAdmission2752.lean |
-| 7.9.2.4 | Import the parent security conclusion only for final assembly | 7.9.2 | 1 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SecurityClose2752.lean |
+| 7.9.2.4 | Import the parent security conclusion only for final assembly | 7.9.2 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.9.2.5 | Supply termination by 7.7 with the reserve prices given the universal witness | 7.9.2 | 5 | w2 | high | S | bramcohen/w12-cap-reserve ccebffd66 SignLogCapReserveWitness2752.lean |
-| 7.10 | Check release gates on a single integrated proof closure | 7 | 1 | w2 | high | M | main 9b5586cc3 EndToEnd2752.md |
+| 7.10 | Check release gates on a single integrated proof closure | 7 | 2 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.10.1 | Check closure size within 32 MiB after pruning the oversized candidate imports | 7.10 | 2 | w2 | high | S | main 9b5586cc3 ReaderCostAudit2752.md |
-| 7.10.1.1 | Enumerate transitive project imports once from the final certificate root | 7.10.1 | 1 | w2 | low | S | main 9b5586cc3 ReaderCostAudit2752.md |
-| 7.10.1.2 | Compute the combined source bytes including shared imports once against 33554432 | 7.10.1 | 1 | w2 | med | S | main 9b5586cc3 ReaderCostAudit2752.md |
+| 7.10.1.1 | Count transitive project imports once per module for the candidate completeness root | 7.10.1 | 2 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.10.1.2 | Compare present candidate source bytes to 33554432 and count the excess | 7.10.1 | 2 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.10.1.3 | Count 59833334 raw source bytes in 11540 present imports of SignLogOwnerComplete2752 including itself | 7.10.1 | 2 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerComplete2752.lean (static import count) |
 | 7.10.1.4 | Isolate 44870440 bytes in SecurityClose2752 reached through SignLogComplete2752 | 7.10.1 | 2 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogComplete2752.lean (static import count) |
-| 7.10.1.5 | Reduce the combined closure before a final size check | 7.10.1 | 1 | w2 | high | M | main 9b5586cc3 ReaderCostAudit2752.md |
-| 7.10.2 | Check the complete build within 10 hours | 7.10 | 1 | w2 | high | S | main 9b5586cc3 DeepLargeClosure.md |
-| 7.10.2.1 | Record clean shared-service start and successful completion on the integrated commit | 7.10.2 | 1 | w2 | med | S | main 9b5586cc3 DeepLargeClosure.md (final run searched, none) |
-| 7.10.2.2 | Compare total elapsed time with 36000 seconds | 7.10.2 | 1 | w2 | low | S | main 9b5586cc3 DeepLargeClosure.md |
-| 7.10.3 | Check every module within 24 GiB | 7.10 | 1 | w2 | high | S | main 9b5586cc3 EndToEnd2752.md |
-| 7.10.3.1 | Collect peak memory per module on the same successful build | 7.10.3 | 1 | w2 | med | S | main 9b5586cc3 EndToEnd2752.md (final peaks searched, none) |
-| 7.10.3.2 | Compare the largest peak with 25769803776 bytes | 7.10.3 | 1 | w2 | low | S | main 9b5586cc3 EndToEnd2752.md |
+| 7.10.1.5 | Reduce the combined closure before a final size check | 7.10.1 | 1 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.10.1.6 | Check every generated dependency and the final union of sources at integration | 7.10.1 | 1 | w2 | high | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md (final integrated closure searched, none) |
+| 7.10.2 | Check the complete build within 10 hours | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.10.2.1 | Record clean shared-service start and successful completion on the integrated commit | 7.10.2 | 1 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md (final run searched, none) |
+| 7.10.2.2 | Compare observed incomplete run duration with 36000 seconds | 7.10.2 | 2 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.10.3 | Check every module within 24 GiB | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.10.3.1 | Collect peak memory per module on the same successful build | 7.10.3 | 1 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md (final peaks searched, none) |
+| 7.10.3.2 | Compare the available maximum resident set measurements with 25769803776 bytes | 7.10.3 | 2 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
