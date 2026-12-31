@@ -1930,6 +1930,7 @@ globs = [
   "BuildClose",
   "BuildTrial",
   "ByOwner",
+  "CacheHits2752",
   "CacheSliceSource2752",
   "CacheSliceTab0",
   "CacheSliceTab120",
