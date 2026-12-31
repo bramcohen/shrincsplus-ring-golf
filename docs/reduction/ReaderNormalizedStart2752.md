@@ -388,3 +388,40 @@ laws. A probability estimate for the owner first pass remains
 a distinct premise of the source law. Apply that estimate to
 the specified focused decision. A proof about an arbitrary
 different owner predicate cannot be substituted.
+
+## 6. Audit of the focused footprint
+
+I pass local_replace in FocusedOwner2752 at e1d14797b on
+bramcohen/astra-w23-census. In ReaderMeasureOwnerNeed2752
+the whole argument of touched_eq is the one-sided Retained
+of ReaderMeasureLive2752. For clarity, with the binders of
+local_replace its proof term can be obtained by the following
+steps after introducing the agreement hypothesis.
+
+```lean
+  have keep : Retained R (localHash E p x) (localHash E p y) s := by
+    intro i live q mem
+    unfold localHash
+    rw [focused, focused]
+    by_cases e : E p q
+    · rw [if_pos e, if_pos e]
+      let B := (layoutDeep D).leaf.block p
+      by_cases h : ∃ j, (B j).val = q
+      · obtain ⟨j, rfl⟩ := h
+        rw [on_row, on_row]
+        exact agree (B j) ⟨⟨j, rfl⟩, e, i, live, mem⟩
+      · simp only [extend, dif_neg h]
+    · rw [if_neg e, if_neg e]
+  refine ⟨first_retained R keep, ?_⟩
+  funext d
+  unfold localNeed
+  rw [touched_eq R keep]
+```
+
+Here the rewrites by focused change only the goal, leaving
+mem at the local hash. This is important even though focus
+is static. At a query outside E, changing the answer to zero
+can select a different next address. In the policy the start
+state must also be fixed by substituting the common upper
+carry before using this result. The argument makes no claim
+that touched is the entire support of a menu.
