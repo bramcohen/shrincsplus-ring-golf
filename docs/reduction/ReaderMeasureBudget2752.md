@@ -161,3 +161,54 @@ and charging its byte increase against the reader cut. This is
 disjoint from the fourteen Receipt and Order files. If the old
 path is already absent, the incremental saving is zero. No Lean
 timing, closure or peak check is claimed.
+
+## Share repeated scopes in the surviving reader files
+
+Trade flag G, spend 0 μG, save up to 42912 B and about 1273 s,
+high integration risk. This replaces the earlier fifteen-file
+grouping estimate in full. It excludes every source in the
+fourteen-file receipt proposal and every SignLog source in F.
+Do not add savings for these same headers from a global bundler.
+
+Run python3 -I -B docs/reduction/scripts/ReaderGroups2752.py on
+the inventory at 271b49ae3. The 125 surviving sources before the
+new receipt wrapper have 413134 bytes. The script compares exact
+leading sequences after the first namespace, including its paired
+closing line and consecutive open, option and noncomputable section
+commands. It stops before local declarations. It does not compare
+dependencies. Choose the largest incremental byte gain among pairs
+of groups at each step, with a scenario cap of five sources and
+24000 input bytes per group. No optimality claim. The SHA256 of
+the proposed group lines in script order including LF is
+`8611fed3f444bdceba41d42ffe5a195c16d749d769f8f36deda7ea4dac500f09`.
+
+|Alternative|Groups changed|Processes avoided|Net B saved|Scenario s saved|
+|---|---:|---:|---:|---:|
+|Only groups grossing at least 3000 B|6|21|30389|347|
+|At least 1000 B|9|29|35499|479|
+|All positive candidates|38|77|42912|1273|
+
+For example Evidence, Expanded, Panel and Prior share 2097 B
+per duplicate scope. They cost 19700 B before grouping. Sharing
+the common commands once removes 6291 B before reserve.
+The six largest cases give most of the source return. Across
+the full plan the gross saving is 45376 B. Reserve 32 B per
+removed process for paired local section boundaries. For g ≥ 2
+members, g pairs of section and end cost 12g ≤ 32(g−1) bytes.
+When noncomputable section is common, close it once outside
+these local sections and remove the redundant closing commands
+without taking credit. Keep variable, attribute, private helper
+and print-axiom scopes local. Debit any required disambiguation,
+renaming or external boundary separately. Preserve the order
+of declarations required by the proofs, regardless of the
+alphabetic order printed for reproducibility.
+
+The common-scope change leaves each mathematical statement and
+proof intact provided name resolution, instance selection and
+options agree. The script is a screening estimate only. Drop or
+split groups that cross a dependency boundary, change resolution
+or exceed the memory ceiling. Recompute the gain by charging
+one copy of the shared prefix per surviving group. The time model
+attributes half of 694.29/21 s to startup, zero if all the cost
+is elaboration. Neither the source projection nor timings are
+validated until queue checks on a selected closure.
