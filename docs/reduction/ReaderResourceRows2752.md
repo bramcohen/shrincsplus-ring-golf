@@ -104,3 +104,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.78 | Grow reverse parity words across all degrees after W21.69 | 3 | astra-w21 | high | 27c3fbae7 ReaderReverse2752.md | 0 | +6000 | −10 |
 | W21.79 | Group quota shifts at stage three after W21.64 | 3 | astra-w21 | high | 5cd3b58a9 ReaderShiftMerge2752.md | 0 | +24000 | −150 |
 | W21.80 | Simplify terminal guards for k=0 and k≥4 on the W21.63 domain | 3 | astra-w21 | high | 1af603509 ReaderGuardCases2752.md | 0 | +16000 | −450 |
+| W21.81 | Test W21.73 plus 74, 75 and 80 against the WSR283 replay allowance with optional 79 | 2 | astra-w21 | high | 484053cb9 ReaderReplayBudget2752.md | 0 | 0 | 0 |
