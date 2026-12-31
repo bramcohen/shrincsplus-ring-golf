@@ -77,3 +77,54 @@ For the strict bound reuse f.held.small since its type mentions only
 a. These are all eleven fields of Held. In particular this argument
 requires no equality of high memory between machines. Such equality
 belongs to MenuData and still has to be supplied there.
+
+## From the mixed pair to the root boundary
+
+In addition take rows : OrdinaryRows x a, labels : SameLabels
+(height x.p).value.toNat a b, and high : Stores.Menu.High a b.
+Then
+
+    Seeking x (beginAt a) (fun _ => 0)
+      (∅ : Finset (Slot (height x.p))) a b 1
+
+holds. Here are the substitutions in the proof of startSeek and
+startBoth of SignLogA5Base2752. Write I and H for the mixed
+InitialPair and Held above. Use left start F = f.pair.first,
+right start G = g.pair.second at the rewritten height, and L,R
+for f.vacant.1 and g.vacant.2 with the same rewrite on R.
+
+1. For Descriptors use firstFixed F f.headers.1 f.offers.1 on the
+   left. On the right apply firstFixed to G with g.headers.2 and
+   g.offers.2 transported to the common height and place. Use
+   congrArg BitVec.toNat on I.limits at every index, rootAt F for
+   modulus 128 and I.divisors for comparison. For MenuData take
+   labels, high and G.ready.parameters.digits. The last field may
+   equivalently be transported by keep along H.right at 5120.
+2. Origins.empty f rows uses only the original left front and its
+   rows. Pair empty I.frames (Cache.empty F.ready.clear G.ready.clear)
+   with valuesEmpty at the zero counts. Use the preceding descriptors
+   and menu, initialDirectory I at beginAt a and L.heads.
+3. The two active facts are L.root.ready.active and R.root.ready.active.
+   Use L.spacing, R.spacing and startControl (x := x) on each
+   search start, including G. Its input only names the height, not
+   the message. For twin use G.ready.seek.twin followed by the
+   inverse of F.ready.seek.twin. The final small count follows by
+   rewriting f.fresh.1.1 and deciding the resulting numeral comparison.
+   This completes Both.
+4. The root index has lower bound by reflexivity and upper bound
+   by width at the common height. Take L.root.pc, R.root.pc,
+   L.root.ptr, R.root.ptr, the root constructor and initialResting
+   L R (beginAt a). This gives the stated Seeking.
+
+Thus if p : Progress x (height x.p) a b, apply p.run to H and
+the seek boundary just constructed. For the resulting Within use
+Reserve.initialRank F L (beginAt a). Rewrite the credit/slot terms
+with f.fresh.1.amount.1, f.fresh.1.amount.2.2 and
+g.fresh.2.amount.2.2 respectively. The remaining arithmetic is
+identical to initialBudget since rank uses only F and L. In
+particular the two numeric bounds 666311421 and CYCLE_LIMIT -
+33688580 are in increasing order as soon as CYCLE_LIMIT ≥ 700000001,
+which is the closed inequality checked in initialBudget. Weakening
+gives pairBudgetFor (SuccessAt x a b) x.h x.p a b with those
+bounds. Both sides still use x.h. Replaying the right trace with
+X.h requires the separate permitted-query argument of 2.5.5.3.
