@@ -30,4 +30,8 @@ for k,t,d in [('HT3WalkMatchInsert','match_insert','9ac1826b48421a70f43f0a0b460a
     size = len(''.join(words.split()).encode())
     print(t,len(a),len(b),len(kept),size)
     total += size
-print(total,total-4300)
+local = (p/'locals.tsv').read_bytes()
+assert sha256(local).hexdigest()=='d95b807fc847eb5679da3a467a8d625f99127898b3d3cf55a29721880de48305'
+debit = sum(int(w[5]) for w in map(str.split,local.decode().splitlines())
+            if w[1] in {'SignLogHT3JoinMatch2752','SignLogHT3WalkMatchInsert2752'})
+print(total,debit,total-4300-debit)

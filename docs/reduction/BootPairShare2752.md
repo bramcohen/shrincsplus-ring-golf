@@ -55,16 +55,16 @@ declaration is referenced from either joint proof.
 
 Run python3 -I -B docs/reduction/scripts/BootPairShare2752.py with the
 frozen SignerBypass2752 directory. Output SHA256
-e2a3f12cca1528d5166bc138af1c68fef53d390222b0e9b75abdfc89df043f3d.
+a0f239a747a2e38a76c36a500fb6e4cbd663ed92baf87e04d890bcdd8d2c6f34.
 All 92 and 90 lines respectively match. Drop whitespace, line comments
 and name-list tokens for 3460 + 3667 B. Neither duplicate is terminal
 or bypassed. No header, statement, print, CodeAt.of_take, or downstream
 proof credit. Reserve 1800 B for PairMove, ext, scope and prints,
 1600 B for two additional joint signatures, and 900 B for adapting the
-four projections and endpoint evidence. Existing tags and input proof
+four projections and endpoint evidence. Deduct the entire 518 B locals.tsv allowance on the fixed side. Keep the boot bodies as the surviving copy. Existing tags and input proof
 bodies are relocated. No cycle or time credit for removing repeated
 derivations until the actual build.
 
 | Parent and key | Stage | Owner | Evidence | ΔμG | ΔB | Δs |
 |---|---:|---|---|---:|---:|---:|
-| 10.9.1 W17.BP | 3 | astra-w17 | BootPairShare2752 two conditional write witnesses, paper | 0 | −2827 | 0 |
+| 10.9.1 W17.BP | 3 | astra-w17 | BootPairShare2752 two conditional write witnesses, paper | 0 | −2309 | 0 |
