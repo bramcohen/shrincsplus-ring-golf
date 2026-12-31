@@ -77,8 +77,13 @@ separate from the registered TR6 and TR7 scores.
 | Shard | Files | Original raw B | Cached occurrences | Later fitted body CPU s | Measured merged body CPU s |
 |---|---:|---:|---:|---:|---:|
 | B003 | 17 | 253330 | 1179 | 116.092438 | 95.77 |
-| B032 | 40 | 188813 | 2551 | 73.319526 | pending |
-| B009 | 72 | 90720 | 4028 | 440.348156 | pending |
+| B032 | 40 | 188813 | 2551 | 73.319526 | 48.92 |
+| B009 | 72 | 90720 | 4028 | 440.348156 | 520.50 |
+
+The later fit totals 629.760120 s against 665.19 s observed.
+Its 35.429880 s shortfall masks 124.873808 s of absolute error
+summed over individual shards. This diagnostic supplements the
+[registered comparison](MeasurementProtocol2752.md).
 
 The B003 gross CPU of 103.73 s is 5.39 times the TR6 forecast
 of 19.26 s and 2.46 times the TR7 forecast of 42.10 s. The

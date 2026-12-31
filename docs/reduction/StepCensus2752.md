@@ -4,7 +4,7 @@
 
 **Milestone D reached.** All proof rows are at stage 4 or higher. Integrated Lean verification and resource checks remain separate.
 
-**Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
+**Run checks pending** 123 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
 The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
 
@@ -100,11 +100,11 @@ are targets. Observations from the same run are shared across checks.
 |---|---|---:|---:|---:|
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
-| 2 | Estimate or numbers checked | 0 | 124 | 124 |
+| 2 | Estimate or numbers checked | 0 | 123 | 123 |
 | 3 | Paper written | 0 | 0 | 0 |
 | 4 | Paper audited | 2745 | 0 | 2745 |
 | 5 | Lean written | 1444 | 0 | 1444 |
-| 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
+| 6 | Lean validated on main or real run measured | 789 | 1 | 790 |
 
 | Risk of restatement | Steps |
 |---|---:|
@@ -129,7 +129,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 8. Payment and ring read | 154 | 0 | 92 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
 | 10. Source size | 230 | 0 | 7 | 0 | 1 | 201 |
-| 11. Checking time | 222 | 0 | 3 | 0 | 7 | 199 |
+| 11. Checking time | 222 | 0 | 3 | 1 | 7 | 198 |
 | 12. Peak memory | 216 | 0 | 3 | 0 | 2 | 194 |
 
 
@@ -4591,7 +4591,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | class | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|
-| 9 | Combine the conditional builder comparison, paid projections and common installed column law | 1.1 | 4 | W23 | high | L | [SharedBuilder](SharedBuilder2752.md) and 4.5.2.2.3, [AuditJointPopulation](AuditJointPopulation2752.md) · [ComparisonReview2752](ComparisonReview2752.md) (conditional) · FS R-Compare×2 1151 B / 0.529 s / 6.53 GiB | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9 | Combine the conditional builder comparison, paid projections and common installed column law | 1.1 | 4 | W23 | high | L | [SharedBuilder](SharedBuilder2752.md) and 4.5.2.2.3, [AuditJointPopulation](AuditJointPopulation2752.md) · [ComparisonReview2752](ComparisonReview2752.md) (conditional) · 20 paper rows audited at 8a88313b5f · FS R-Compare×2 1151 B / 0.529 s / 6.53 GiB | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1 | Cross-secret upper gate at fixed usable exterior | 9 | 4 | W23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by W21 · FS R-Law×1 931 B / 0.536 s / 6.48 GiB | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.1 | Fix one usable exterior ω and a single Deep record Δω ω before choosing either key half | 9.1 | 4 | W23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by W21 · FS R-Law×1 931 B / 0.536 s / 6.48 GiB | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.1.1 | Fix the exterior data determining the common rule without projecting a key | 9.1.1 | 4 | W23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by W21 · FS R-Law×2 1863 B / 1.073 s / 6.48 GiB | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -5159,7 +5159,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 11.5.9.6 | Build and replay allocation · Other FinalP and columns | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only · FS Z 0 B / 0.000 s / 0.00 GiB | 500 s | 375 s · C | redo | proof | — | @G9.6 | @G9.6 | @G9.6 | — |
 | 11.5.9.7 | Build and replay allocation · Transport and outside | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only · FS Z 0 B / 0.000 s / 0.00 GiB | 750 s | 43 s · C | redo | proof | — | @G9.7 | @G9.7 | @G9.7 | — |
 | 11.5.9.8 | Build and replay allocation · Shared dependencies and remaining roots | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only · FS Z 0 B / 0.000 s / 0.00 GiB | 1,312 s | 290 s · C | redo | proof | — | @G9.8 | @G9.8 | @G9.8 | — |
-| 11.8 | Measure three isolated table shards · wall, user, system and peak per file | 11 | 2 | W20 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · §11.8 · NonceTimeSplit2752 03b21c12e · WholePilot2752 4fd523b6f on bramcohen/astra-w20-wbpilot | 276.32 CPU s comparison | TR6 103.02 vs TR7 276.32 CPU s · 129 members across B003, B032 and B009 | pending pilot | measurement | 0 | @G0 | @G0 | @G0 | — |
+| 11.8 | Measure three isolated table shards · wall, user, system and peak per file | 11 | 6 | W20 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · §11.8 · NonceTimeSplit2752 03b21c12e · WholePilot2752 4fd523b6f on bramcohen/astra-w20-wbpilot | 691.30 CPU s observed | TR6 103.02 vs TR7 276.32 CPU s · 129 members across B003, B032 and B009 | 3 fresh passes at 4fd523b6f · 147 standard-only axiom reports · pilot only | measurement | 0 | @G0 | @G0 | @G0 | — |
 | 11.9 | Measure paired Mathlib cuts against matched full-import controls · I12 or I3 | 11 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f · NonceMathFrontier2752 532ff007a · NonceMathClients2752 e82999175 | paired G0 | I3 −353.51 CPU s sensitivity on 667 affected launches | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 | 11.9.1 | Check ordinary replacement imports and replay all affected clients with the same statements and axioms | 11.9 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | G0 · 8000 B allowance | seven entry files · no coverage inference from cached names | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 | 11.9.2 | Compare user, system and wall time per affected launch through comparator replay | 11.9 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | included in 11.9 | 0.53 CPU s per launch sensitivity · I5 gives no marginal credit | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
@@ -5387,7 +5387,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 536 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 541 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5931,3 +5931,8 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.104 | Direct packed ID membership after W21.103 | neutral | 0 | 14000 | −20 | high | proposed | W21 · ReaderGroupMember2752 5ebd55984 |
 | W19.78 | Alias29Pooled branches if retained | neutral | 0 | −6000 | 3 | med | proposed | W19 · ReaderPooledForms2752 95eca6500 |
 | W19.79 | Alias29Pooled compatibility if retained | neutral | 0 | 5000 | 0 | med | proposed | W19 · ReaderPooledScan2752 19dcc3ab6 |
+| W19.80 | Alias29Weights Horner if retained | neutral | 0 | 4000 | 0 | med | proposed | W19 · ReaderExpHorner2752 fb3fc6569 |
+| W21.105 | Three rounded main walks after W19.19 excluding W19.05 | neutral | 0 | −300000 | 70 | high | proposed | W21 · ReaderFrontBlocks2752 0612043c3 |
+| W21.106 | Retained front menu IDs and signed triples | neutral | 0 | −120000 | 40 | high | proposed | W21 · ReaderMenuPages2752 46a72b9dc |
+| W21.107 | Shared bin masks after W17.BP2 | neutral | 0 | −170000 | 40 | high | proposed | W21 · ReaderBinDirectory2752 1eb76f561 |
+| W23.FC | Rate-independent field cap · remove 600 width-zero walks, keep width 320 | neutral | 0 | ? | ? | high | proposed | W23 · [FrontCap2752](FrontCap2752.md) 142383db8 |
