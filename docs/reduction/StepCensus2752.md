@@ -41,6 +41,10 @@ These are the contest’s submission limits.
 | TR5 · 20 per group | parent cuts | −46,609.37 + 8,431r CPU s | unknown | 67,833.19 CPU s plus r seconds per missing body. |
 | TR6 · median | parent cuts | −44,862.47 CPU s | unknown | 69,580.09 CPU s at 517 launches. |
 | TR7 · empirical | parent cuts | −33,536.37 CPU s | unknown | 80,906.19 CPU s at 517 launches. |
+| WB360 · split six tables | parent cuts plus 59,392 | −46,338.27 CPU s | 20.875 GiB active limit | TR6 distributed by weight, 35,377–35,388 wall s. |
+| WB378 · split six tables | parent cuts plus 59,392 | −46,169.07 CPU s | 20.5 GiB active limit | TR6 distributed by weight, 35,472–35,837 wall s. |
+
+[PairIdle2752](PairIdle2752.md) gives these conditional wall bounds before omitted work. WB replaces the parent launch model. Both fixed plans fail at 20 GiB active, and TR7 exceeds the CPU budget. The active limits are scheduling assumptions. Integrated memory deltas remain unknown.
 
 TR1–3 replace the partial inventory and assume ProductBatch, Fuse and conditional LC. They use the displayed rounded baseline. LC needs caller validation. See NonceTimeRank2752 at da60e4f09 on bramcohen/astra-w22-nonce.
 
@@ -5326,7 +5330,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 317 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 331 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5649,3 +5653,17 @@ Positive deltas add cost and negative deltas save it. Buy reduces the security b
 | W22.T14 | Dominator screen on remaining S families · no credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceTimeFamilies2752 77bab97cc |
 | W21.56 | EBank variable length weights after S10 · 95 masks | neutral | 0 | −70000 | 10 | med | proposed | W21 · ReaderEdgePack2752 86586ea57 |
 | W19.23 | Supplier only · raw fee words excluding front and LawBox | neutral | 0 | −370000 | 40 | med | proposed | W19 · ReaderFeeWords2752 36e33db54 |
+| WB364 | Split two tables · 364 launches vs 517 at 9.40 · 20.5 GiB active | neutral | 0 | 4096 | −1438.2 | high | proposed | W20 · WholeBundles2752 424231ae0 · [PairIdle2752](PairIdle2752.md) 81d571db6 |
+| WB377 | Split two tables · 377 launches vs 517 at 9.40 · 20.25 GiB active | neutral | 0 | 4096 | −1316 | high | proposed | W20 · WholeBundles2752 424231ae0 · [PairIdle2752](PairIdle2752.md) 81d571db6 |
+| WB393 | Split two tables · 393 launches vs 517 at 9.40 · 20 GiB active | neutral | 0 | 4096 | −1165.6 | high | proposed | W20 · WholeBundles2752 424231ae0 · [PairIdle2752](PairIdle2752.md) 81d571db6 |
+| WB376K | Keep LC and signer · 376 launches vs 517 at 9.40 · 21.625 GiB active | neutral | 0 | 4096 | −1325.4 | high | proposed | W20 · WholeBundles2752 424231ae0 · [PairIdle2752](PairIdle2752.md) 81d571db6 |
+| WB360 | Split six tables · 360 launches vs 517 at 9.40 · 20.875 GiB active | neutral | 0 | 59392 | −1475.8 | high | proposed | W20 · WholeShards2752 d1f75214f · [PairIdle2752](PairIdle2752.md) 81d571db6 |
+| WB378 | Split six tables · 378 launches vs 517 at 9.40 · 20.5 GiB active | neutral | 0 | 59392 | −1306.6 | high | proposed | W20 · WholeShards2752 d1f75214f · [PairIdle2752](PairIdle2752.md) 81d571db6 |
+| W19.24 | Supplier only · direction and certificate proofs, 33 bytes per value | neutral | 0 | −290000 | 90 | high | proposed | W19 · ReaderQuoteForms2752 1f47b5791 |
+| W21.57 | Default arithmetic proofs after 58 signer bypasses | neutral | 0 | −25000 | 18 | high | proposed | W21 · ReaderDefaultProof2752 fe12bac02 |
+| W21.58 | Default arithmetic proofs in S excluding five families | neutral | 0 | −22000 | 17 | high | proposed | W21 · ReaderDefaultProof2752 fe12bac02 |
+| W17.C56 | Combined PT DR ST GM A56 after T4 and T10 · replaces individual rows | neutral | 0 | 239000 | −5141.620038 | high | proposed | W17 · LowBillClock2752 6b42a351c |
+| W17.C60 | Combined PT DR ST GM A60 against mixed · replaces individual rows | neutral | 0 | 239000 | −6887.374782 | high | proposed | W17 · LowBillClock2752 6b42a351c |
+| W22.T15 | Bypass Outside13 after WB · recheck source sizes | neutral | 0 | −15000 | −9.72 | high | proposed | W22 · NonceTimeBypass2752 e7177e993 |
+| W22.T16 | Bypass Ranks2 after WB · recheck source sizes | neutral | 0 | −2500 | −0.08 | high | proposed | W22 · NonceTimeBypass2752 e7177e993 |
+| W22.T17 | Bypass Final4 after WB · recheck source sizes | neutral | 0 | −7000 | −7.76 | high | proposed | W22 · NonceTimeBypass2752 e7177e993 |
