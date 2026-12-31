@@ -1,5 +1,9 @@
 # Item 14 · fourteen ordinary cells at width 16
 
+> **Walk update.** The numerical input F below uses superseded Walk rows.
+> Reprice F before using the combined bound.
+> See [Refined Walk bills](Uniform2754WorkerThreeWalkBill2752.md).
+
 **Conditional paper proof, unrefereed.** At K=5713 the long, short
 and weak estimates in [Trial](Uniform2754WorkerThreeTrial.md) can use
 just the **width 16, load 11–24** part of the ordinary grid, both

@@ -26,6 +26,27 @@ words at entry to HT2.
 `ht3_log_word` preserves the failure count and all 26 slots.
 Execution inside HT2 remains separate.
 
+[SignLogToHT22752](../src/SignLogToHT22752.lean) starts at `0x13c0`
+after a successful history check on a live scan. `Live'.to_ht2`
+includes the 310-instruction decoder and the HT3 walk in at most
+5,833 ordinary instructions and 6,058 cycles. `ht2_band` preserves the
+interval `[0x58000, 0x70000)`, including both bitmaps, the failure count
+and all log slots. `HT2Entry` carries the logical log invariant,
+the decoded entry and the tree-walk output and memory frame.
+`HT2Entry.records` transfers the bitmap invariant and the coordinate
+limits from any live scan satisfying `Records`.
+
+`HT2Only'.paidOnly` reduces the paid branch to the heap and modulus
+premises and the continuation from a reachable HT2 call. The remaining
+compression allowance still excludes exactly the scan query.
+
+[SignLogSavedHT22752](../src/SignLogSavedHT22752.lean) discharges the
+heap and modulus premises when the live scan retains the
+[saved path data](../src/SignSavedPath.lean). `Live'.saved_to_ht2`
+recovers all 822 records and the path tables in the decoder and HT2
+states. `paidOnly_of_saved` needs the charge and a continuation at
+this reachable call, including the remaining execution inside HT2.
+
 ## Entry requirements
 
 * Register x2 is `0x18d0`. Memory at 4352 holds the selected row

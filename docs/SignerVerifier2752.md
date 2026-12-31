@@ -56,6 +56,8 @@ selection are inputs. The words at `0x70000` and `0x70008` must
 be preserved between the attachment and owner offer. The theorem
 does not assume a profile, salt or parser equality between programs.
 
-It remains to establish the required signer execution and memory
-preservation, and to prove the computed candidate equals the
-key returned by keygen on honest inputs.
+[The winning callback](SignerWinningVerifier2752.md) constructs the
+emission and tracks the salt from a paid visit, given the intervening
+execution and packing conditions. It remains to prove these conditions
+from startup and to show that the computed candidate equals the key
+returned by keygen on honest inputs.

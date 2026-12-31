@@ -1,5 +1,9 @@
 # A Lean plan for the grouped interior bound at 2,752 bytes
 
+> **Walk update.** The illustration for F below uses an earlier Walk total.
+> The proposed interior proof is separate from that numerical assumption.
+> See [Refined Walk bills](Uniform2754WorkerThreeWalkBill2752.md).
+
 **Paper plan.** Prove the single inequality
 `totalCost exactRows ≤ 4271/2` in µG. Use the extra room
 to check one first date, branch and exit limit at a time.

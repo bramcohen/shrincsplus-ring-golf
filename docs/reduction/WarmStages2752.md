@@ -257,6 +257,50 @@ construction, scale selection and extraction. Earlier blocks
 reuse the same kernels. Charge the direct proofs separately as in
 [Warm pieces](WarmPieces2752.md).
 
+## Optional closed ceiling for the ordinary widths
+
+Only if trading slack for time, replace the width in **ordinary**
+blocks 2–4 of width 64 by 16. At width 32 replace block 4 and also
+block 3 for q ≥ 24. Keep all original thresholds, prefixes, weights
+and young starts. Share ratios to the suffix deck, converting their
+denominators when changing widths.
+
+Divide both variables of [incoming](scripts/Uniform2754WorkerThreeSixFlow.py)
+by den to absorb den^(q−e−l)/den^q. Only spare factors now depend
+on width. Their linear coefficients are fixed 1/2048 or num/den.
+In units of 1/4096 the latter at blocks 2,3,4 equal respectively
+
+    1+1/(u−1),     1+1/(2(u−1)),     1+1/(32(u−1)).
+
+Thus replacement increases coefficients. In a path monomial let f_b
+count nonconstant spare factors chosen at block b. Then Σ f_b ≤ q.
+Indeed c₂ ≥ f₂, the first two counts at block 3 sum to c₂, and
+the first three at block 4 sum to c₃+x₃ ≥ c₂+f₃. This leaves at
+most q−f₂−f₃ spare for f₄, independently of oldest-age clipping.
+For shorter suffixes start the argument later with omitted f's zero.
+
+The whole nonnegative sum therefore grows by at most R^q, using
+the largest replaced coefficient ratio R. At width 64 take 21/20,
+at width 32 take 14911/14895 below load 24 and 961/945 thereafter.
+The original paper caps predict sufficiency of ⌈R^q U⌉. Check the
+larger walk directly against that ceiling in Lean, using one width
+ceiling after scaling all seven numerators to L₁. Individual upward
+roundings of the enlarged prices need not fit. The omitted passes
+are unnecessary even for that check. Recheck any fixed-precision
+version against its ceiling.
+
+The extra sums are 5.595408402 and 0.389405429 µG for widths 32
+and 64. The alternative terminal cap is 109.698717495 µG, joint
+after fee 1,068.735902278 µG, leaving 0.590003722 µG. Ordinary
+pairs drop from 11 to 7 below 24 and 6 thereafter. The resulting
+15,635,982 products cover 18,776,676,413 digits. At 192 bits the
+probe with `--envelope` instead of `--shapes` gave 2,024 CPU seconds
+versus about 3,900 (5.4% of 20 thread-hours) by default. At 1 µs
+per constructed matrix, vector and output digit add 947 + 898 +
+270 seconds. Prefix, end, menu and kernel overheads remain open.
+
+## Reproduction
+
 From the repository root run
 
     python3 -I -B docs/reduction/scripts/warm_stages_2752.py

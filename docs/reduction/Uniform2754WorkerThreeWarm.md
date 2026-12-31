@@ -1,5 +1,10 @@
 # Which no-ticket rate pays for an actual history?
 
+> **Walk update.** The later Walk totals quoted below used the earlier
+> admission rule. The corrected terminal total with the three small paid
+> bounds is 114.847216979 µG. It still fits the 117.578906 µG allowance.
+> See [Refined Walk bills](Uniform2754WorkerThreeWalkBill2752.md).
+
 **Paper proof, unrefereed.** The factor **4/2048** is a valid upper
 bound on the affected histories. The installed factor 8/2048 also
 bounds them. The equality `Current` and even the restricted conclusion

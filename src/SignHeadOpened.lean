@@ -31,13 +31,13 @@ theorem pad_range {x : Word} (hx : x ∈ pads) :
   simp only [pads,List.mem_cons,List.not_mem_nil,or_false] at hx
   rcases hx with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide
 
-theorem Blank.initial (input : ShrincsGolf.Input images2752.sizes .sign) :
-    Blank (initialState images2752 .sign input) := by
+theorem Blank.initial (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    Blank (initialState legacy2752 .sign input) := by
   intro x hx
   obtain ⟨lo,hi⟩ := pad_range hx
-  have base : dataBase (images2752.image .sign) = 0xff6000 := base_eq
-  have len : (images2752.image .sign).data.length = 40960 := data_length
-  exact initialState_sign_getMem_zero images2752 input x rfl rfl (by omega)
+  have base : dataBase (legacy2752.image .sign) = 0xff6000 := base_eq
+  have len : (legacy2752.image .sign).data.length = 40960 := data_length
+  exact initialState_sign_getMem_zero legacy2752 input x rfl rfl (by omega)
     (by rw [base]; omega) (by rw [base,len]; decide)
 
 theorem Blank.transfer (z : Blank tree) (frame : ∀ x : Word,

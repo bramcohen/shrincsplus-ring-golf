@@ -33,7 +33,7 @@ theorem keygen_second_insert (sk : SecretKey) (h : Hash) :
   exact ⟨t,v,w,u,_,_,k,LeafAll.join front path,by omega,by omega,r,a,b⟩
 
 theorem signer_second_insert (sk : SecretKey) (msg : Message) (h : Hash) :
-    let s := initialState images2752 .sign (sk,msg)
+    let s := initialState legacy2752 .sign (sk,msg)
     ∃ t v w u i j k, Runs .sign h s u i j 380729 ∧ i ≤ 31226955 ∧ j ≤ 89049102 ∧
       First sk h t ∧ FourthSeek .sign h t v k ∧ SecondInsertion .sign h t v w u ∧
       Retained.Range h s u 0 389340 i := by

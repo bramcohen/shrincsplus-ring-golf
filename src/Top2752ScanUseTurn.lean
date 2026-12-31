@@ -16,7 +16,7 @@ Statements.
 * `fresh_turn`: at `matched` in the combine state, the new record `e` for `(Lu[i], Ru[j])` is
   inserted and its pointer appended; the state then holds `es ++ [e]` and `out ++ [|es|]`, at
   `right_out` when the output has room and at `filter` when it is full. Words in `Away P`
-  and registers outside `tipRegs` are kept.
+  and registers outside `tipRegs` are kept. `fresh_turn_counted` also records the one HASH block.
 -/
 
 namespace Alias29.U2752.Top.Mem
@@ -124,7 +124,7 @@ def Away (P : Nat) (p : Word) : Prop :=
   (p.toNat + 8 ≤ 0x92000 + 64 * P + 40 ∨ 0x92000 + 64 * P + 56 ≤ p.toNat) ∧
   (p.toNat + 8 ≤ outAt P ∨ outAt P + 4 * HT3.Frames.capacity P ≤ p.toNat)
 
-theorem fresh_turn (c : HT3.Matched.Blocks im b) {T : Leaves} {P : Nat} {F le re : List Ent}
+theorem fresh_turn_counted (c : HT3.Matched.Blocks im b) {T : Leaves} {P : Nat} {F le re : List Ent}
     {lx ly : Nat → Ent → Nat × Nat} {cx cy : Nat} {Lu Ru : List Nat} (hP : 2 ≤ P) (hP2 : P < 412)
     {t : MachineState} {es : List Ent} {out : List Nat} {i j : Nat}
     (h : CombAt T P F le re lx ly cx cy Lu Ru t es out) (pc : t.pc = TopCombine.loc b 240)
@@ -141,7 +141,7 @@ theorem fresh_turn (c : HT3.Matched.Blocks im b) {T : Leaves} {P : Nat} {F le re
         RegsPreserved tipRegs t u ∧ (∀ p, Away P p → u.getMem p = t.getMem p) ∧
         ((u.pc = TopCombine.loc b 324 ∧ out.length + 1 < HT3.Frames.capacity P) ∨
           (u.pc = TopCombine.loc b 351 ∧ out.length + 1 = HT3.Frames.capacity P)) ∧
-        Fair cost) := by
+        Fair cost ∧ cost.blocks = 1) := by
   have P8 : P < 824 := by omega
   have li := h.kl.idx _ (List.getElem_mem hi)
   have rj := h.kr.idx _ (List.getElem_mem hj)
@@ -201,8 +201,31 @@ theorem fresh_turn (c : HT3.Matched.Blocks im b) {T : Leaves} {P : Nat} {F le re
     · refine .inr ⟨by rw [upc, if_neg ms], ?_⟩
       have h1 : ¬ (out.length + 1 < HT3.Frames.capacity P) := fun h => ms (rem.mpr h)
       omega
-  · exact Fair.add (fair_cost (by omega) (by omega)) (fair_steps run)
+  · exact ⟨Fair.add (fair_cost (by omega) (by omega)) (fair_steps run), rfl⟩
 
+theorem fresh_turn (c : HT3.Matched.Blocks im b) {T : Leaves} {P : Nat} {F le re : List Ent}
+    {lx ly : Nat → Ent → Nat × Nat} {cx cy : Nat} {Lu Ru : List Nat} (hP : 2 ≤ P) (hP2 : P < 412)
+    {t : MachineState} {es : List Ent} {out : List Nat} {i j : Nat}
+    (h : CombAt T P F le re lx ly cx cy Lu Ru t es out) (pc : t.pc = TopCombine.loc b 240)
+    (room : out.length < HT3.Frames.capacity P) (fresh : es.length < 2 * HT3.Frames.capacity P)
+    (hi : i < Lu.length) (hj : j < Ru.length)
+    (x17 : t.getReg .x17 = TopBatch.w (ptrP (2 * P) Lu[i]))
+    (x18 : t.getReg .x18 = TopBatch.w (ptrP (2 * P + 1) Ru[j]))
+    (x29 : t.getReg .x29 = TopBatch.w (outAt (2 * P) + 4 * i))
+    (x31 : t.getReg .x31 = TopBatch.w (outAt (2 * P + 1) + 4 * (j + 1))) :
+    SimRun im t (askB P le re (Lu[i], Ru[j])) (43 + (7 * es.length + 8) + 7)
+      (fun u e cost => CombAt T P F le re lx ly cx cy Lu Ru u (es ++ [e]) (out ++ [es.length]) ∧
+        e.li = Lu[i] ∧ e.ri = Ru[j] ∧
+        u.getReg .x29 = t.getReg .x29 ∧ u.getReg .x31 = t.getReg .x31 ∧
+        RegsPreserved tipRegs t u ∧ (∀ p, Away P p → u.getMem p = t.getMem p) ∧
+        ((u.pc = TopCombine.loc b 324 ∧ out.length + 1 < HT3.Frames.capacity P) ∨
+          (u.pc = TopCombine.loc b 351 ∧ out.length + 1 = HT3.Frames.capacity P)) ∧
+        Fair cost) := by
+  exact (fresh_turn_counted c hP hP2 h pc room fresh hi hj x17 x18 x29 x31).conseq le_rfl
+    (fun _ _ _ ⟨hu,li,ri,r29,r31,regs,mem,exit,fair,_⟩ _ =>
+      ⟨hu,li,ri,r29,r31,regs,mem,exit,fair⟩)
+
+#print axioms fresh_turn_counted
 #print axioms fresh_turn
 
 end Alias29.U2752.Top.Mem

@@ -39,7 +39,7 @@ theorem keygen_hit (h : Ready s 0x1148 0x1020 m n)
     Keygen.FinalPath images2752 s (root (TopCall.pair (chosen s i j))) 3 (successCost n i j+94) := by
   obtain ⟨t,run,out⟩ := accept TopBatch.keygen_batch TopCall.keygen h first al
   exact ⟨⟨t,run,out⟩,prefix_path run
-    (Keygen.Image2752.finish Signer.image Verifier.image t _ out.pc out.limbs)⟩
+    (Keygen.Image2752.finish (images2752.image .sign) Verifier.image t _ out.pc out.limbs)⟩
 
 theorem keygen_miss (h : Ready s 0x1148 0x1020 m n) (none : NoRows (prepared s) m n) :
     (∃ t, Steps Keygen.Image2752.image s (missCost m n) (missCost m n) t ∧
@@ -47,7 +47,7 @@ theorem keygen_miss (h : Ready s 0x1148 0x1020 m n) (none : NoRows (prepared s) 
     Keygen.FinalPath images2752 s (root (0,0)) 3 (missCost m n+94) := by
   obtain ⟨t,run,out⟩ := miss TopBatch.keygen_batch TopCall.keygen h none
   exact ⟨⟨t,run,out⟩,prefix_path run
-    (Keygen.Image2752.finish Signer.image Verifier.image t _ out.pc out.limbs)⟩
+    (Keygen.Image2752.finish (images2752.image .sign) Verifier.image t _ out.pc out.limbs)⟩
 
 /-- The input words alone determine which root packet is used. -/
 theorem keygen (h : Ready s 0x1148 0x1020 m n)

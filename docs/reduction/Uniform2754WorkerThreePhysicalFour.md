@@ -1,5 +1,10 @@
 # Four retained layers via `lowBill exactValid` → `ClosedHigh.Screened`
 
+> **Walk update.** Both terminal choices in the price table below use
+> superseded Walk rows. Recheck the combined price before using either
+> budget.
+> See [Refined Walk bills](Uniform2754WorkerThreeWalkBill2752.md).
+
 **Paper implication.** Keep the rates on `57fda330`. Given the direct
 witnesses and terminal inequalities below, the four physical layers
 cost at most **1,062.751088447 µG including the 0.123 fee**. With the

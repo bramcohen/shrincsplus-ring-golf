@@ -1,5 +1,10 @@
 # Walking the terminal sum through load nine
 
+> **Walk update.** The original stage prices below use the earlier
+> admission rule. The refined calculation gives 0.043159808 µG for loads
+> 6–9, with loads 3–5 paid separately.
+> See [Refined Walk bills](Uniform2754WorkerThreeWalkBill2752.md).
+
 **Paper result, unrefereed.** Work at the [midpoint source](https://github.com/bramcohen/shrincsplus-ring-golf/tree/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src)
 with the rank, menu, prefix and terminal inputs specified below.
 For each load q in the table, [joined](../../src/Uniform2754ChainRadiusProofJointShiftLightJoined.lean) 67–75 at index
