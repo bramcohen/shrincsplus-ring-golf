@@ -260,3 +260,117 @@ key map evaluated at π u.val. Never build a Member from π u.val
 with u.property. Keep u for eligibility and use the single
 transported tuple of TransportedMember for the decoded facts.
 Neither the suffix nor the spare is selected again per key column.
+
+## 6. Audit of direct eligibility and the decoded key
+
+NonceFreshCarrier2752 at 12c774beb on bramcohen/astra-w22-nonce
+passes the finite counting and §5 support check under its stated
+hypotheses. This is an alternative for 4.7.5.2. Keep the block
+choice in 4.7.5.1. No cost or probability improvement is assumed.
+The change concerns the member predicate and its supporting count.
+It requires a coordinated change of the member type.
+
+For fresh_product, reindex E by the dependent sum over x of
+{e // dec e = x}. The map sends e to its own image and itself.
+The inverse forgets the image and the two inverse equations
+follow by the fibre equality. At fixed x,a the summand is
+constant on this fibre, so the inner sum is the cardinality
+times f x a. Substitute mass and distribute over x and a.
+This works even with empty fibres and arbitrary signed f.
+
+For the expanded row define leaf r from the decoded experiment,
+ignoring the independent prefix attached to r. The useful
+intermediate equation in the notation of §5 is
+
+```lean
+theorem decoded_live_key {E : Type} [Fintype E]
+    (leaf : E → Z)
+    (law : ∀ z, (Fintype.card {r // leaf r = z} : ℚ) =
+      (Fintype.card E : ℚ) * T.p z)
+    (full : ∀ k, usable (F k) → 0 < T.toLeaves.mass k → T.live k)
+    (r : E) (hr : usable (F (T.key (leaf r)))) :
+    0 < T.p (leaf r) ∧ T.live (T.key (leaf r))
+```
+
+Take fresh_product with the indicator of sourceLeaf x = z
+and A the prefix type. Reorder Rows as E₀ × A where E₀ is
+the decoder domain. Sum the indicator over A and use the
+sourceLeaf marginal. This proves law with E = Rows T a D R.
+The marginal is the full leaf identity, stronger than matching
+only key masses. For the construction of §1 keep the actual
+forward leaf in x before adding the decorations, including for
+the dummy service. Each decoration sums to one given the leaf
+and all previous choices. The fibre indicator now tests the leaf
+in place of the key in refine_mass. Iterate that lemma to obtain
+T.p z. Repeated keys need no injectivity.
+
+To prove decoded_live_key, the fibre for leaf r contains
+⟨r,rfl⟩. Its cardinality is positive. If T.p (leaf r) ≤ 0,
+law makes it nonpositive since card E ≥ 0. Use the positive
+leaf as one summand of the key mass, all others nonnegative by
+T.p_nn. Apply full using hr. The same proof also gives the
+positive decoded support required for any record property
+proved on supported draws.
+
+### Replacement of the simultaneous statement
+
+Use the §5 context with P generalized to the template predicate
+`fun r => usable (F (T.key (leaf r)))`. Change Member and the
+live subtype of link accordingly. Set expanded.usable w to the
+same predicate at (P.flatten n w).1.1. With leaf and law as above
+the exact target after this generalization is
+
+```lean
+theorem Template.fresh_usable_record
+    (full : ∀ k, usable (F k) → 0 < T.toLeaves.mass k → T.live k)
+    (ω : {w // (P.expanded n back).usable w}) :
+    let B := P.expanded n back
+    let t := (P.link n).symm ω
+    let u := t.1
+    let z := leaf u.val
+    let k := T.key z
+    0 < T.p z ∧ usable (F k) ∧ T.live k ∧
+    B.layer ω = P.layer u ∧ B.tree ω = P.tree u ∧
+    B.labels ω = P.labels u ∧ B.suffix ω = t.2.2.2 ∧
+    (∀ i j, (B.gate ω i j).Δ = B.layer ω ∧
+      (B.gate ω i j).sk = key i j ∧
+      B.gate ω i j = fullGate (P.gate u i j)
+        (swapCells t.2.1 (P.decode i j u t.2.2.1).2).2)
+```
+
+Include law as a section hypothesis in the theorem. Apply
+decoded_live_key leaf law full u.val u.property. This gives the
+first and third conjuncts. The middle one is u.property itself.
+The rest is exactly the definitional expansion in §5. P.decode
+still denotes the later spare equivalence, distinct from the
+posterior decoder. There is one u for both columns and all
+spare choices. Never use u.val.1.1 as z on this route. For
+independent fair ticket and background bits t,h take leaf = h,
+with usability testing one. The row t = 0, h = 1 is live while
+the old key at t fails the test.
+
+### Limits of the count
+
+For hε sum law over all rejected leaves and multiply by the
+common sizes of the swap table, spare and suffix. This gives
+lostMass F T times the full carrier cardinality. Positivity of
+that cardinality and lost_small give a live row by contradiction,
+including for the initial menu in ReaderLookupSupport2752.
+No equality with old ready or match_rows is used. Keep all
+columns in the source test. For an arbitrary column test
+depending on the original e beyond dec e, fresh_product alone
+does not rewrite that test. Either prove constancy on every
+decoder fibre or retain the fibre index in the inner sum
+before normalization. For example a constant decoder on two
+points does not determine the indicator of the first point.
+The hε and sourceLeaf tests above are constant on fibres.
+
+The fillFallback permutation used by poolReadout acts on the
+whole local pool and is still required. The subsequent exchange
+can also depend on the column. Template.before_eq now splits on
+fresh at the first flattened row in both draws. Its positive
+case uses swap_read, its negative case uses the identical
+fallback. The actual Room inequality and prescription replay
+remain open inputs. No claim is made here that the old
+Template.carrierTransfer or Assembly.bridge can consume the
+new predicate.
