@@ -38,6 +38,9 @@ if '--direct' in sys.argv:
     print('payload',measure('e8da4100f','SignImage2752 SignerPayloadBlocks2752'))
     print('front',measure('b33990c64','ShortData SetReplay '+' '.join('SetsData'+str(i)
         for i in range(6)),'Uniform2752InteriorBandSieve'))
+    print('hot',measure('c321d5cdb','Alias29Blocks'))
+    print('probes',measure('69b36a4d8','ProbeSeries DepleteTable ExceptionTable FutureTable',
+                            'Uniform2754OutsideTriple'))
     print('dated',measure('dd3892580','Uniform2752RetainedDated'))
     print('delta',measure('dd3892580','RetainedArithmetic RetainedDonor RetainedRankPacking RankFlag LawRebuild DonorScale RetainedFeeWord','Uniform2752'),measure('dd3892580','Uniform2752RetainedConcrete'))
     print('rolling',measure('3be20c474','Book SparseBook Archive','Uniform2754HighSourceEncoded'))
@@ -68,13 +71,13 @@ rows=[
     ('History',1613817,1613817-28238+5172+3396,952501),
     ('Gap',848793,848793-401259+140513+2652+955,597820),
     ('Replay',695072,695072-513729+213624,490830),
-    ('OtherFTS',6562741,6562741-157928+1791+1732+2325+6821-154995+111055-93268+26069-62537-5023-36979+8735-162445+63362,6562741),
+    ('OtherFTS',6562741,6562741-157928+1791+1732+2325+6821-154995+111055-93268+26069-62537-5023-36979+8735-162445+63362-22164+6632,6562741),
     ('Shared',0,9092+10708+26403+8762+6782+8*26403,272971),
 ]
 for name,n in [('Tree',3955236),('Programs',11176301),('Reduction',7299387),
                ('Support',950431),('Assembly',161129)]:
     change={'Tree':3218-30973-1968165+83934-sum([26621,53649,28503,58235,20115,21214,21989,62320])+46164,
-            'Programs':-6684-159036+18741-128851+4056-85076+36908-102481+68504-47091+6350,
+            'Programs':-6684-159036+18741-128851+4056-85076+36908-102481+68504-47091+6350-26997+12236,
             'Support':-19442-42192,
             'Reduction':-209880+35569-113270+15159-127728-37898-35522+205-5580+7483+2471+6528-5297-6079-3674+9965-74170+13584-70646+4063-79568+30773-34857+63506-117419+26382-37806}
     rows.append((name,n,n+change.get(name,0),n))

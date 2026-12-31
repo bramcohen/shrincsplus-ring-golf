@@ -1,10 +1,10 @@
 # Interfaces for the unwritten reduction rows
 
-Start from [FullRoute](FullRoute2752.md) after the image substitutions. Treat the
+Start from [FullRoute](FullRoute2752.md) after the weighted probes. Treat the
 following as targets for new Lean source, including helper imports
 and axiom queries. The conditional saving is 694076 bytes if every
 target holds and all required dependencies are already allocated.
-That scenario still exceeds 32 MiB by 2054578 bytes. No change to
+That scenario still exceeds 32 MiB by 2024285 bytes. No change to
 FullRoute, μG or time is booked here.
 
 | Section | Rows | Forecast B | Ceiling B | Difference B |
@@ -65,7 +65,7 @@ verifying the full import closure.
 
 Run `python3 -I -B docs/reduction/scripts/ShellInterfaces2752.py`
 against this census. Seven lines, SHA256
-`b3f989a2fe82f5bb690c531c88e99e30c238a0833a27fd707dd75d7c022add15`.
+`1689e73d6a5ebfbf26ae6b58d070ae914579515b5eb409bf0c6f1d349c7539cc`.
 
 ## Partial raw measurements
 
@@ -85,10 +85,10 @@ elsewhere and do not imply linked savings. All ceilings still apply.
 | 5.7 | 40,521 | 479 | through e4b11afe7 |
 | 5.8 | 4,628 | 21,372 | 3d72564d9 |
 | 5.9 | 4,106 | 7,894 | ef8f0414e |
-| 5 ranks and observations | 67,893 | pooled | e4b11afe7 to a737c490b |
+| 5 ranks and observations | 71,744 | pooled | e4b11afe7 to 18381c66a |
 | 5 traced comparison | 74,104 | pooled | 5a722ceb2 to 1ad5fd4d7 |
 | 9 | 3,379 | 61,621 | 48f281f1c |
-| Partial total | 260,865 | 291,135 | Includes the entire 24,000 reserve for section 2 in room |
+| Partial total | 264,716 | 287,284 | Includes the entire 24,000 reserve for section 2 in room |
 
 The first line includes the 35 byte reduction in ReaderMeasureDescent
 against 09fb8e3a4 for reusing the existing carry. The owner and
@@ -98,9 +98,9 @@ includes both catalog helpers exactly once and excludes an unrelated
 The next two increments touch disjoint sets of Lean files. Both
 descend from the same catalog. Charge the later ranks, observations,
 traced receipt and comparisons in full, including the ordered lookup
-and the payment changes. This puts section 5 at 232,441 raw bytes,
-87,441 over target even before the remaining physical witnesses.
+and the payment changes. This puts section 5 at 236,292 raw bytes,
+91,292 over target even before the remaining physical witnesses.
 If the other targets hold and section 5 stops here, the gap becomes
-2,142,019 B. Do not assume this is a final cost. Reconcile shared
+2,115,577 B. Do not assume this is a final cost. Reconcile shared
 payment work with its producer allocation and measure the integrated
 imports. No unmeasured row is certified to fit.
