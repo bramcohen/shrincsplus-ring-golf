@@ -75,3 +75,25 @@ singleton cores (zero sentinel on TR14), then three launch
 caps in seconds, reduced rational strings, space-separated
 with LF. SHA256
 9e421ef0dd820f0b5875ebd7f70391e808eaa8f69c2efdedf4aea537f6c58bb7.
+
+## Scoring the queued runs
+
+Use WholePilotReport2752.py with three fresh queue job directories
+in B003, B032, B009 order, once per thread count. Select the
+first successful fresh compile of each under MeasurementProtocol2752
+at 7804c3cce. Record the revision, order, thread count, cache
+conditions and failed attempts separately. A historical failure
+can leave a complete-looking time line. The script checks the
+pinned pilot hashes, olean presence, job completion, timing
+multiplicity and all 21, 60 and 66 axiom reports. It prints
+the reports for review. Incomplete or unexpected logs require
+manual inspection and do not produce a triple score.
+
+Use the original single-thread comparison for the preregistered
+test. For each bundle independently floor user minus 3.00
+and system minus 6.40 at zero. Sum both coordinates over all
+three bundles and compare by absolute error to 74.82 and
+248.12 seconds. A second thread count is a separate sensitivity.
+Do not combine the fastest coordinates from different attempts.
+The --self-test option checks clipping, parsing and the rejection
+of abnormal or ambiguous logs. No new Lean result is claimed.
