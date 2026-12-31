@@ -2068,3 +2068,7 @@ missing = "The exclusive front manifest and seven aggregate data blobs are exter
 [FrontMass2752]
 note = "FrontMass2752.md"
 missing = "The exclusive front manifest and seven aggregate data blobs are external inputs"
+
+[FrontRound2752]
+note = "FrontRound2752.md"
+missing = "The exclusive front manifest and twenty main rate source blobs are external inputs"
