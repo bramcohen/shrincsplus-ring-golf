@@ -2197,3 +2197,8 @@ sha256 = "1d3ea81e904d1640be136942d8aa7c07b60c42cae01a2c728c1dffdc08182a26"
 note = "TerminalThree2752.md"
 line_count = 8
 sha256 = "0d5faf92f08821d259fe5f54fcfba156ee0a050b5bbec147d9e59b37733390a2"
+
+[TerminalNormalized2752]
+note = "TerminalNormalized2752.md"
+line_count = 5
+sha256 = "45f4bed4fc601d5112b74c226c75b8a5025e036a5f8c11c7ae9f090163d00ba5"
