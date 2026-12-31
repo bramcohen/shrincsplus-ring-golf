@@ -1,7 +1,6 @@
 import SecurityClose2752
 import LowBalance2752
 import Uniform2752RetainAssembly
-import Uniform2752LatePort
 import Uniform2752LargeRetained
 import Uniform2752ReaderLogRecord
 import Uniform2752ReaderLogAssembly
@@ -16,12 +15,14 @@ input is one field of one of three structures:
 * `ReaderInputs a Q` (14 inputs, census 1.1.1): the 13 premises of `physicalReader` (`domain`,
   `ft`, `fs`, `fb`, `fo`, `rows`, `T`, `rep`, `hu`, `full`, `panels`, `bounds`, `transfer`) and the
   record `factors`. The other fields (`D`, `Ut`, …, `η`, `K`, `κ`) are the data they range over.
-* `LowInputs` (3 inputs, census 6.1 and 6.2): `rows`, `terminal`, `joint`.
+* `LowInputs` (4 inputs, census 6.1 to 6.3): `rows`, `terminal`, `joint`, `late`.
 * `HeavyInputs` (4 inputs, census 3.1 to 3.4): the premises of `LargePort.heavy_of_retained`.
 
 As an input is proved, its field is filled by that lemma and leaves the structure.
 
-`hkg` is `KeygenFloor.hkg`, `late` is `lateSum2752`, and the image identity is `SignerLog.sub_eq`.
+`hkg` is `KeygenFloor.hkg` and the image identity is `SignerLog.sub_eq`. `late` is proved by
+`lateSum2752` (Uniform2752LatePort), but that module reaches 290 private-only modules, so it
+stays an input until they are ported.
 -/
 set_option autoImplicit false
 
@@ -61,13 +62,14 @@ open scoped Classical
 noncomputable section
 
 /-- The low-bill inputs: the two premises of `retainOfCommon` (census 6.1.1, 6.1.2 to 6.1.4)
-and the joint tick bound (census 6.2). -/
+the joint tick bound (census 6.2) and the late cap (census 6.3, proved by `lateSum2752`). -/
 structure LowInputs : Prop where
   rows : CommonPairRows
   terminal : dutyPrice (Radius.naturalDeck gridUnit) ≤ 117578906 / 10^6
   joint : 2^20 * _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.totalCost
     _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.exactRows
       ≤ 2530580843
+  late : _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.lateSum ≤ 1144
 
 theorem LowInputs.retain (g : LowInputs) :
     (∑ i : Fin 26, retainedAt i) ≤ 1136 + 123/1000 :=
@@ -164,10 +166,10 @@ open Ordinary2754.Triple.Repair.Lag.Physical
 theorem hM1_of_inputs
     (g : Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752.LowInputs) :
     10^6 * (5713/4002 : ℚ) * tableCost repairRate ≤ 10375 :=
-  images2752_low_bill_of_bands g.retain g.joint lateSum2752
+  images2752_low_bill_of_bands g.retain g.joint g.late
 
 /-- `images2752.Security` from the three input structures: 14 reader inputs for each admissible
-adversary and call bound, 3 low-bill inputs and 4 heavy estimates (21 in all). -/
+adversary and call bound, 4 low-bill inputs and 4 heavy estimates (22 in all). -/
 theorem images2752_security_of_inputs
     (R : ∀ (a : ShrincsGolf.Adversary images2752.sizes) (Q : ℕ),
       380724 ≤ Q → Q - 2 ≤ 2^127 → Nonempty (ReaderCharge.Log.ReaderInputs a Q))

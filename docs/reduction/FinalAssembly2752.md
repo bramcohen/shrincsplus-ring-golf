@@ -22,7 +22,6 @@ lemma and drops out of the structure.
 |---|---|---|
 | hkg | `KeygenFloor.hkg` (Uniform2752KeygenPrefix) | 1.4, stage 6 |
 | image identity for R | `SignerLog.sub_eq : sub = images2752 := rfl` (SignLogImage2752) | 1.5, stage 6 |
-| late (for hM1) | `lateSum2752 : lateSum ≤ 1144` (Uniform2752LatePort) | 6.3, stage 6 |
 | hM1 from retain, joint, late | `images2752_low_bill_of_bands` (LowBalance2752) | 6.4, stage 6 |
 | hH1 from four estimates | `LargePort.heavy_of_retained` (Uniform2752LargeRetained), through `heavy_of_pointwise` at `p := direct`, which instantiates `Physical direct` and `Arithmetic direct` | 3.5, stage 6 |
 | R from a LogReader | `LogReader.ofRecord … SignerLog.sub_eq.symm` (Uniform2752ReaderLogRecord) | 1.1.2, stage 5 |
@@ -30,12 +29,13 @@ lemma and drops out of the structure.
 
 ## Remaining gaps
 
-hM1 side, in the structure `LowInputs` (3 inputs):
+hM1 side, in the structure `LowInputs` (4 inputs):
 
 | Field | Statement | Census | Stage | Branch with work |
 |---|---|---|---|---|
 | `rows` | `CommonPairRows`: `commonPairRow t ≤ pairCap t` at the 26 charged loads | 6.1.1 | 5 | astra-w23-source 275c88ebb6 |
 | `terminal` | `dutyPrice (Radius.naturalDeck gridUnit) ≤ 117578906/10^6` | 6.1.2–6.1.4 | 4–5 | astra-w23-source 275c88ebb6 |
+| `late` | `lateSum ≤ 1144`; proved by `lateSum2752` (Uniform2752LatePort), whose closure reaches 290 private-only modules (215 in excluded-src, 75 in recovered-src, about 16.5 MB), so it is held as an input until they are ported | 6.3 | 6 | main |
 | `joint` | `2^20 · totalCost exactRows ≤ 2530580843`; producer `Bands.joint_of_kernel` needs a kernel and schedule with `pos`, `dom`, `Sound` and `Certified` | 6.2.1–6.2.4 (6.2.2 high risk) | 4 | astra-w22-interior f403bea406 (support) |
 
 hH1 side, in the structure `HeavyInputs` (4 inputs, the premises of `heavy_of_retained`):
@@ -62,7 +62,7 @@ premises of `physicalReader` plus the record factors):
 | `transfer : logWin a Q ≤ FAILURE + …` | 1.1.1.14 (high risk) | 4 | none |
 | `factors : RowFactors` | 1.1.1.10 | 4 | none (`fixedFactors` for constant rows) |
 
-Total: 21 named inputs (14 + 3 + 4). Eleven census rows are high risk.
+Total: 22 named inputs (14 + 4 + 4), of which `late` is already proved. Eleven census rows are high risk.
 
 ## Source closure
 
