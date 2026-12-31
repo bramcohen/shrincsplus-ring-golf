@@ -64,7 +64,7 @@ def families():
         assert h[t,t,t,t]==n
         def center(x,y,z,w):
             return (8*n*(x==t)+4*h[x,t,t,t]*(y==t)+2*h[x,y,t,t]*(z==t)+h[x,y,z,t]*(w==t),h[x,y,z,w])
-        def tariff(pt,s,i,d,R,signed):
+        def tariff(pt,s,i,d,R,signed,*,inputs=False):
             x,y,z,w=pt
             def offers(v):
                 a=0 if v else 32
@@ -76,6 +76,7 @@ def families():
             a=offers(False)
             p=sum(a[s:])
             q=sum(offers(True)[s:])
+            if inputs:return p,q,a
             def coeff(j,r):
                 return (0 if j<s else 128*n*(16*n+a[j])) if r else 2
             def sign(j,r):
