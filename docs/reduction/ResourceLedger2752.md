@@ -220,7 +220,7 @@ The measured subset has a 388.35 s dependency path at those durations.
 
 ### Physical reader and signer menu ownership
 
-Worker astra-w19 owns both parts of group 3.1 pending deduplication by
+Worker W19 owns both parts of group 3.1 pending deduplication by
 packaged path. Charge the shared allocation of 512 KiB and 490 serial
 seconds once. Both parts reuse the same 10 GiB per-process limit.
 
@@ -656,6 +656,7 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 7.8.5.5 | Bound the actual fresh charge by the HT2 account using all four conditional laws | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −39 s / −2144396 B · exact row runs and endpoint checks, scenario at 3e8401093 |
 | 7.8.5.5.12.11 | Carry the target agreement through productOfReturns | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / −712697 B · split lower leaf comparisons from old join in signer overlay, medium risk 7ff9406e1 |
 | 7.8.5.5.12.15 | Identify matchOffer and strictHit with the actual cutoff, carry and unrank tests | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / −1264945 B · extract exhausted_eq_lost in signer overlay, medium risk f0f84c77e |
+| 7.8.5.5.12.17 | Derive the upper status from the answer and decode table | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +205 B · three offer pin corrections and diagnostics c93f8e18a |
 | 7.10.1.2 | Compare present candidate source bytes to 33554432 and count the excess | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −28946 B · short local names in S after command costs, medium risk 473068e5e |
 | 7.10.1.4 | Isolate 44870440 bytes in SecurityClose2752 reached through SignLogComplete2752 | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −61469 B · additional spacing on S after W22 exclusions, medium risk 7eb87f6e8 |
 | 7.10.1.7 | Deduplicate 146 cited modules and four roots against the unchanged security graph in the projected overlay | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −165649 B · additional signer spacing outside S, medium risk 7eb87f6e8 |
@@ -675,6 +676,7 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 7.10.1.23 | Bound the separate local binder saving on residual security sources | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −1901 B · residual S local binders 94d8a0238 |
 | 7.10.2.3 | Sum 607 matching durations in the projected increment and count missing observations | — | @G7 | @G7 | @G7 | spend · 0 μG / −4.45 s / +6144 B · skip packed blocks before decoding signer windows, high timing risk 4ceeb2c18 |
 | 7.10.2.4 | Price a common pointer induction over distinct lower and heap capacity schedules | — | @G7 | @G7 | @G7 | spend · 0 μG / −15.21 s / +2048 B · range induction pilot target only 4592acc71 |
+| 7.10.2.5 | Measure partial signer proof cost beyond the 117 launches on 533 matched service outputs | — | @G7 | @G7 | @G7 | spend · 0 μG / +2552.07 s / 0 B · partial CPU scenario beyond group launches c93f8e18a |
 
 Section 2 at `b338fc2e1` on `bramcohen/astra-w19-supplier` uses
 ReaderPhysicalBudget2752. The 2,975.53 s figure is a sensitivity

@@ -55,6 +55,31 @@ Take the nine signer changes at 1008719 B, then CW3 and OW at
 15000 and 380000 B after the SS11 debit. Add Walk at 2800228 B,
 10000 B for the moved WF material, less 140000 for WS4, 120000
 for WH and 70000 for WD. Finally apply the 40000 B grouping
-target. The resulting 44180742 B is 10626310 B over 32 MiB.
+target. The resulting 44471742 B is 10917310 B over 32 MiB.
 The delta is +1036509 B. Exclude other missing suppliers, numerical
 payloads and any extra costs for restoring the ten absent modules.
+
+## Small loads with LT and WQ
+
+Use the same inputs with `--small`. Replace the ticket dependencies
+with LightJoinedSplit and retain the first three SourceWalkGrid
+edges, conditional on WalkFlight2752 and WalkSmall2752. The same
+closure proof applies. All 213 boundary names survive. Exactly 48
+S names return and the 594 extra names are disjoint from the signer
+inventory. The four absent files cost an estimated 121718 B beyond
+1960785 tracked B. Apply WF and WQ reserves of 10000 and 25000,
+then WS4, WH, WD, WN, WSpace and WS5 at 140000, 35000, 50000,
+25000, 60000 and 58000 B per WalkDigits2752 at 81e76727b.
+This leaves 1749503 B before grouping.
+
+Pack the 523 scope groups ten at a time. The largest pack weighs
+100528 B before edits. The 53 new packs give 950 files overall.
+Canonical imports shrink from 46419 to 5156 B including the new
+targets. Allow 12 × 594 B for sections. WQG models 25000 of the
+34135 B difference, reserving 9135 B for repairs. At 5.76 s per
+launch the 53 packs add 305.28 CPU s before body changes.
+Deduct 1008719 for signer changes, 15000 CW3, 380000 OW, 10000 WQB
+and 25000 WQG from 1749503 B. The resulting delta is +310784 B,
+giving 43746017 B or 10191585 B over. Exclude WU until regrouped.
+These estimates require the changed implementations to preserve
+their interfaces and the surviving source edits to remain disjoint.

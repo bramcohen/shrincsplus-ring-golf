@@ -48,6 +48,14 @@ def run(folder, reader):
         raw[m] = len(data)
         return [d for d in header_imports(data.decode()) if d.partition('.')[0] not in EXTERNAL_ROOTS]
 
+    small = '--small' in sys.argv
+    def small_edges(m, edges):
+        if small and m == 'Uniform2754LightLargeTickets':
+            return ['Uniform2754LightJoinedSplit']
+        if small and m == 'SourceWalkGrid2752':
+            return edges[:3]
+        return edges
+
     def close(start, flags):
         work = list(start)
         found = set()
@@ -76,7 +84,7 @@ def run(folder, reader):
                 d = [x for x in d if x!='Uniform2754ChainPrefixProofCell']
             if 'F' in flags and m == shift+'LightJoined':
                 d = d[:2]+['Uniform2752WalkGuardGrid']
-            work.extend(d)
+            work.extend(small_edges(m,d) if flags else d)
         return found
 
 
@@ -87,12 +95,12 @@ def run(folder, reader):
     extra = both-fixed.keys()
     missing = extra-raw.keys()
     reentered = (both-base)&fixed.keys()
-    assert (len(extra),len(missing),len(reentered))==(776,10,86)
+    assert (len(extra),len(missing),len(reentered)) == ((594,4,48) if small else (776,10,86))
     excluded = subprocess.check_output(['git','show',main+':tables/EXCLUDED.csv'],text=True)
     prices = {r['module']:int(r['bytes']) for r in csv.DictReader(excluded.splitlines())}
     estimated = sum(prices[m] for m in missing)
     measured = sum(raw[m] for m in extra-missing)
-    assert (estimated,measured)==(179999,2620229)
+    assert (estimated,measured)==((121718,1960785) if small else (179999,2620229))
     signer = runpy.run_path(str(Path(__file__).with_name('OwnerBundles2752.py')))
     inventory = {line.decode().split()[1] for line in signer['data']['lines']}
     assert len(inventory)==2430 and not inventory.intersection(extra)
@@ -143,7 +151,7 @@ def run(folder, reader):
     # Rebuild outgoing edges for the only changed supplier files.
     needs = {}
     for m in other:
-        ds = deps(m)
+        ds = small_edges(m,deps(m))
         if m==shift+'LightJoined':
             ds = ds[:2]+['Uniform2752WalkGuardGrid']
         if m in (shift+'ModeKernel',shift+'BroadKernel'):
@@ -171,7 +179,9 @@ def run(folder, reader):
         schedule.append(group)
 
     fingerprint = hashlib.sha256(''.join(' '.join(g)+'\n' for g in schedule).encode()).hexdigest()
-    assert fingerprint=='0b241fbafe38aa3e1c8fd6d08a4585741a354becb4814dc67eecdbd2f75a6dd2'
+    print(fingerprint,len(schedule))
+    assert fingerprint == ('8e2668e51f8f031393fcff35e16d0e48c53e070a79aa5caf14559ca29319cde0'
+                           if small else '0b241fbafe38aa3e1c8fd6d08a4585741a354becb4814dc67eecdbd2f75a6dd2')
     weight = {m:raw[m] if m in raw else prices[m] for m in extra}
     for count in (7,8,10,12):
         packs = [sum(schedule[i:i+count],[]) for i in range(0,len(schedule),count)]
@@ -187,10 +197,13 @@ def run(folder, reader):
                 ds = header_imports(loaded[m])
                 before += signer['cost'](ds)
                 req.update(ds)
+                req.update(small_edges(m, ds))
                 if m == shift+'LightJoined':
                     req.add('Uniform2752WalkGuardGrid')
             targets = {owner.get(d,d) for d in req}-{f'R{i:03}'}
             after += signer['cost'](targets)
+        if small and count == 10:
+            assert (before,after,len(packs)) == (46419,5156,53)
         print('imports',before,after,'net',before-after-12*len(other))
         size = max(sum(weight[m] for m in g) for g in packs)
         print('grouping',count,len(packs),780+117+len(packs),size,max(map(len,packs)))

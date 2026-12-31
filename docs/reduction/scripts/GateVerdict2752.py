@@ -102,7 +102,9 @@ for label,extra in [
 ]:
     value -= extra
     print(label,extra,value,32*2**20-value)
-assert value == 31548427
+value += 291000
+print('Exclude SS8',-291000,value,32*2**20-value)
+assert value == 31839427
 owner = sum([6560036,3151861,585352,1194,1266969,3519])
 assert owner == 11568931
 assert 11583518 - owner == 14587

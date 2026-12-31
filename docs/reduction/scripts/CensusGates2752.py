@@ -53,9 +53,11 @@ def check(manifest):
     full = core + added
     cut = -total('Signer',4)
     assert total('Signer',5)==D('673.92')
-    assert total('Base',5)==1438
+    assert total('Base',5)==1198
     walk = -cut+2800228+10000-140000-120000-70000-40000-15000-380000
-    for n in (core,added,full,full-2**25,cut,full-cut-2**25,walk,full+walk-2**25):
+    small = -cut+1960785+121718+10000+25000-140000-35000-50000-25000-60000-58000-25000-15000-380000-10000
+    assert options['10.8.19'][7]=='rejected'
+    for n in (small,full+small-2**25,core,added,full,full-2**25,cut,full-cut-2**25,walk,full+walk-2**25):
         assert f'{n:,} B' in summary or f'{n:,} |' in summary,n
     worker = D('83832.01')+11623+D('2694.082932')+3920-D('42.53485')+12083+D('.53')
     worker += D('798.36')-D('460.80')-D('120.11')/81-D('3.61')

@@ -53,5 +53,5 @@ With 696485 B for the repriced SH, SR and IN2 changes, total
 conditional savings are 1008719 B. The 12 B local section charge
 is retained even where SR also budgets a section. The separate
 130-group header route is excluded. Starting from GateVerdict2752
-at 02b9886df gives 42135514 B or 8581082 B over before other
+with SS8 excluded gives 42426514 B or 8872082 B over before other
 suppliers. No credit for raw closure deletions outside this scope.

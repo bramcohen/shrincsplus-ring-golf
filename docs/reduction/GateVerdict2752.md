@@ -1,7 +1,7 @@
 # Joint gate verdict at 2752
 
 **The paper plan does not fit.** Adding the four signer roots
-leaves **9589801 B over 32 MiB** even with the optimistic S cuts.
+leaves **9880801 B over 32 MiB** even with the optimistic S cuts.
 Start with SignLogOwnerComplete2752. Its boot and S11 evidence
 alone add 9711897 B before further compression.
 Even the optimistic coverage scenario with Product redesigned exceeds
@@ -12,9 +12,9 @@ by this table.
 
 | Gate | Best compatible scenario priced here | Gap to limit | Structural alternative and security price |
 |---|---|---|---|
-| Source ≤ 33554432 B with signer | 43144233 B including 12288 B of allowances | **9589801 B over** before other suppliers, splits and packaging | Reduce OwnerComplete while preserving the physical owner witness and the actual run. |
-| Four roots after signer changes | 42135514 B | **8581082 B over** | 58 bypasses and repriced 117-group schedule, conditional |
-| Two roots alone | 31548427 B | 2006005 B spare before suppliers | All changes in this subtotal spend 0 μG. |
+| Source ≤ 33554432 B with signer | 43435233 B including 12288 B of allowances | **9880801 B over** before other suppliers, splits and packaging | Reduce OwnerComplete while preserving the physical owner witness and the actual run. |
+| Four roots after signer changes | 42426514 B | **8872082 B over** | 58 bypasses and repriced 117-group schedule, conditional |
+| Two roots alone | 31839427 B | 1715005 B spare before suppliers | All changes in this subtotal spend 0 μG. |
 | Clean build, export and replay ≤ 36000 wall s on two CPUs | 114442.56 worker s, ideal 57221.28 wall s, partial workload only | **21221.28 s over** even with perfect overlap. With the six exclusive jobs below, approximately **24793.59 s over** in that scheduling model | Heavy total ≤ 713.49 μG and low changes within the direct balance below. New Product checks target 46574.514 CPU s less at 0 extra μG. |
 | Group ≤ 24 GiB without swap | Six exclusive Product jobs, otherwise pairs. Historical Product process sums ≤ 19.924 GiB. With a hypothetical 4 GiB for all else, ≤ 23.924 GiB | **Unknown** on the whole verifier. Only 0.076 GiB modeled headroom with that allowance. Unrestricted top pair exceeds the gate by 7.442 GiB before sharing | Split scalar cells and FullLow shape checks, or serialize oversized jobs, 0 μG. A single verifier batch has unknown peak. |
 
@@ -60,9 +60,14 @@ nor their byte count implies any checking speedup.
 | ChainRim and Outside scopes | 18280 | −1884005 | medium |
 | Redundant Alt branches | 14000 | −1898005 | medium |
 | MorePairs diagnostic | 108000 | −2006005 | medium |
-| SignLogOwnerComplete2752 after redirects | −11568931 | 9562926 | conditional |
-| Other signer roots beyond OwnerComplete | −14587 | 9577513 | conditional |
-| Redirect allowances | −12288 | 9589801 | conditional |
+| Exclude SS8 paired profiles | −291000 | −1715005 | rejected |
+| SignLogOwnerComplete2752 after redirects | −11568931 | 9853926 | conditional |
+| Other signer roots beyond OwnerComplete | −14587 | 9868513 | conditional |
+| Redirect allowances | −12288 | 9880801 | conditional |
+
+Exclude SS8. ReaderProfileAudit2752 at 13af7017e finds only 414 B
+in scope across 28B7 and 28B9. The 291000 B saving cannot fit.
+Remove its 240 s pilot ceiling only from the redesign scenario.
 
 Suspend row 20. The 115 Uniform2752FinalPProductRankCertK_
 modules total 360904 B before any earlier discounts. Even deleting
@@ -203,8 +208,8 @@ for new launches plus unpriced proof work. Recheck all 33 clients.
 
 As an alternative inventory the 164 citations plus roots add
 2430 modules or 15292628 B including LowTables. With 12288 B
-of allowances and a 2144396 B HT saving this gives 44708947 B,
-or 11154515 B over. Some citations may be unnecessary. Neither
+of allowances and a 2144396 B HT saving this gives 44999947 B,
+or 11445515 B over. Some citations may be unnecessary. Neither
 scenario is a lower bound. Keep the owner completeness premise
 discharged on the same fixed hash and run in any replacement.
 
@@ -249,9 +254,9 @@ StepG, StepG, scalar work and system respectively. Target 60%, 60%,
 50% and 30% cuts via shared range checks and packed comparisons,
 guard representatives with per-pair validation, the folded maximum
 and reduced imports. Applying the percentages before rounding gives
-46574.514 CPU s. The remaining family pilots have 1950 − 600 − 100 + 5 + 20 + 15 + 16 + 30 + 2 + 100 = 1438
+46574.514 CPU s. The remaining family pilots have 1950 − 600 − 100 + 5 + 20 + 15 + 16 + 30 + 2 + 100 − 240 = 1198
 extra seconds of ceilings. If all those ceilings are used and all
-speed targets hold, only 2693.96 CPU seconds remain for omissions
+speed targets hold, only 2933.96 CPU seconds remain for omissions
 and scheduling losses. Recompute the six exclusive durations after
 the redesign. Leaving them unchanged costs 7144.63 idle CPU seconds
 and already exhausts that allowance.
