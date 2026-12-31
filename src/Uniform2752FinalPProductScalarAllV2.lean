@@ -248,3 +248,5 @@ def productCellDataCV2 (k : Fin 3) (i : Fin 28) (h : (k, i) ∉ alignedCells)
 #print axioms productCellDataCV2
 end
 end Uniform2754.ChainDetailed.Product
+
+-- W20 scalar measurement v1 ScalarAllV2

@@ -1,0 +1,53 @@
+# Scalar C and E, whole-cell trial
+
+Implements step 2 of ScalarSplit2752 at
+16c189109047fdb624c0393bff3dd8b29800af67 following ScalarSplitAudit2752
+at dde5e7e8ed86eb04639bdb8eee403c8d90e885d0. Base main is
+1c37db3f2295bb15074ce1b23556db22157264b1. The scalar sources on
+bramcohen/w11-reader-land at 007627568de8f73a1edaee3047a7285ac1124c49
+have no changes against this base.
+
+Generator commit 87768c872f36f570302ab05b67b8d1689827859a.
+Run `python3 -I -B docs/reduction/scripts/ScalarPieces2752.py --write`
+on that revision or use --check on this one. The check regenerates
+and compares all bytes, then reports the hashes below. Removing the
+extra probes and interleaving the extracted cell cores with the
+retained noncomputable sections recovers both original bodies byte
+for byte. All original public declarations, settings, namespace,
+proofs and probes are preserved. Each piece probes all sixteen
+theorems locally, including the joined certificate. Each parent
+keeps the original downstream probes, including just two for 8_16.
+
+Queue ScalarPiece26_16 and ScalarPiece27_16 first, then remaining
+pieces, ScalarCellsC, ScalarCellsE and ScalarAllV2. Prefix every
+suffix with Uniform2752FinalPProduct. Each target has a distinct
+measurement comment. The consumer changes only by that comment.
+Require a fresh success with no memory exception, nonempty olean,
+standard axiom reports and peak RSS below 8000000000 B per module.
+The static reconstruction test gives no Lean or memory result.
+If needed, use the finer split already described in step 3.
+
+## SHA256 manifest
+
+~~~
+947d87f26b6edbac6dc0686c2fd7be5de21297da422aa0e4f2645eea0775cc93 src/Uniform2752FinalPProductScalarPiece8_16.lean
+b5c371e2a84a01bea2f9db427d0de80af3745e143d1cb012a7b581302c456774 src/Uniform2752FinalPProductScalarPiece11_16.lean
+e3c3b473ee63b63ba3c18ce20108d016777b6431a1d8fd2cfaa0d2548e3f8adf src/Uniform2752FinalPProductScalarPiece13_32.lean
+5b8a11ecf84166175125c5fe9bb3a293924d5579cbbb32070d0235aaac34381a src/Uniform2752FinalPProductScalarPiece16_16.lean
+6f42caae17a04336d5a75e488e78c6a03f42ac0298a32ffee492d456d92cb89a src/Uniform2752FinalPProductScalarPiece18_32.lean
+c67a0e5fc251e61de83aee8b5bcadabd7b22e8bf415135bd6c3341e27ca0fb07 src/Uniform2752FinalPProductScalarPiece21_16.lean
+2c6ea7486c0b580705535f4d1b07ec0b1654cd41c0265b42141d7dbdcb57f1fc src/Uniform2752FinalPProductScalarPiece23_32.lean
+98942b204dec29c29f83bca37969d17d5a0c2a52c293029071102dc7a2acc2e0 src/Uniform2752FinalPProductScalarPiece26_16.lean
+1eededc076ce63fbe0dd344d139b8da38e985be8ddb99da8f490eedc1398c500 src/Uniform2752FinalPProductScalarCellsC.lean
+e432a3ffa0824e4d5a7c22b22660946aa27a0eb04fd13ae74b70ba5b86594d51 src/Uniform2752FinalPProductScalarPiece9_32.lean
+b6259d675b9d5bd0fb45d9266cb0f1b4aef6c62e52cc091a6f1c99788b32f001 src/Uniform2752FinalPProductScalarPiece12_16.lean
+795db230683c75677c511d9a0254bb7c4e5c23dca53eddcee49b6da09827a0b0 src/Uniform2752FinalPProductScalarPiece14_32.lean
+c31b82bb98928b203e373810f116ccbca17673df93cf5ca6467fcbc30cbc6225 src/Uniform2752FinalPProductScalarPiece17_16.lean
+b648f3dc3946018bd87921b339ec3489eae76d82c5661a8ccf341754f89cf7be src/Uniform2752FinalPProductScalarPiece19_32.lean
+f7c62e26a5a4be04f14ebcc3dd64a589185ba45af9298c3d5ae1920e6e70269d src/Uniform2752FinalPProductScalarPiece22_16.lean
+a21ca6aba199cc0dd86279de74f0c66cb8bb8526876f7a023c2f934ee0de67f7 src/Uniform2752FinalPProductScalarPiece24_32.lean
+909358effc305fb3b6fa86168a2e9a8651100ac9faa035e3b3635a3c8ce69f39 src/Uniform2752FinalPProductScalarPiece27_16.lean
+28efa55a694c808c748134c9c4b883f704b1209abdaf5db893adeda8247cd50d src/Uniform2752FinalPProductScalarCellsE.lean
+19117f5f8596924148268a6de8d8b4c820afb59b2e2d9abefde67714cd0bd3c1 src/Uniform2752FinalPProductScalarAllV2.lean
+84f19382bf8df7a973e93d156b0df897521ef0ae37eb47fb171473cdb5af4d6d lakefile.toml
+~~~
