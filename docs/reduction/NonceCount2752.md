@@ -1027,3 +1027,42 @@ with q.1 definitionally the salt of z. This proves Packable for every
 compatible relation independently of the supplier consistency tests.
 The existential row is local. Only the earlier choice theorem installs
 one common table, after proving agreement.
+
+### The earlier failed payment invariant
+
+Fix a trial w, message m and pair b. Say Blocked v if some Paid x on
+this trial and message with roots b, reached at x.t, has FailedAt x r t
+and addrEq (failedStage r) v x.p. This includes exactly the evidence
+needed below, including the physical failure and its model outcome.
+Define Pick i using the actual answer at i and mark b.
+
+Maintain two clauses at the banked scan with history fs and index i.
+
+    ∀ v, excluded fs v → Blocked v
+    ∀ k < i, ∀ v, Pick k = some v → Blocked v
+
+Both are empty initially. A skipped index with a pick must have been
+excluded, by the definition of selectPhys. On a payment failure the
+new history head is (p,failedStage r). Every place excluded by this
+head is blocked by the current payment. Old entries retain their
+proofs. At index i the only possible pick is p, which shares its own
+address at each of the four stages. This proves the second clause at
+i+1. On return retain x, its reached path, the ReturnedOffer, i below
+the limit, Pick i = some x.p, the earlier clause, and the decoded
+salt and place from from_offer and selectedPlace. This is a simultaneous
+induction on 2^25 - i with the same progress edges as bankPack.
+
+For two compatible successful returns at m, pick streams coincide
+through the physical limit. SaltAt gives the same base via starts_eq.
+At bounded i use nonce_index on the loaded initial message to identify
+the physical query with msg (starts s.salt m + i) m. Apply message_eq
+and use the common top pair. The returned salt at i is that same
+base plus i by the subtraction identities in remFuel.
+
+It now suffices that a reached failure on one compatible trial cannot
+block the retained returned place on another compatible trial at m.
+Indeed if the right return is earlier, its pick appears in the left
+earlier clause and hence is blocked, a contradiction. Exchange the
+two runs for the opposite strict inequality. At equal indices the
+salt formulas agree. No comparison of successful visits at unused
+places, or of failures against other failures, enters the argument.
