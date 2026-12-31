@@ -8,6 +8,10 @@ below, matching the accepted shell would put this scenario
 6,481,565 B reduction shell by 3,308,891 B. The unwritten section
 targets alone leave a gap of 1,004,450 B.
 
+[Owner inventory](OwnerInventory2752.md) checks the d92a4a6c3 landing.
+Of 332 additions outside its combined test roots, 239 remain charged
+at 618,613 B here. No further saving is assumed.
+
 The first eight lines reconcile the input to the allocation. Sum only
 the rows between the allocation line and the total. All sizes are B.
 Raw differences do not measure the linked route. No

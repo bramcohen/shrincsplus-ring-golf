@@ -2472,3 +2472,7 @@ missing = "Requires the integrated source object 07cc29e1e."
 [WalkMeasured2752]
 note = "WalkMeasured2752.md"
 missing = "Requires the RoleComparison module report and count inventories."
+
+[OwnerInventory2752]
+note = "OwnerInventory2752.md"
+missing = "Requires the planned module inventory and landing and signer Git objects."
