@@ -1,10 +1,10 @@
 # Proof steps for security at 2,752 bytes
 
-**5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5103 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
 **Milestone D reached.** All proof rows are at stage 4 or higher. Integrated Lean verification and resource checks remain separate.
 
-**Run checks pending** 123 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
+**Run checks pending** 124 of 125 across 54 supplier and 71 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
 The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
 
@@ -119,7 +119,7 @@ are targets. Observations from the same run are shared across checks.
 |---|---|---:|---:|---:|
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
-| 2 | Estimate or numbers checked | 0 | 123 | 123 |
+| 2 | Estimate or numbers checked | 0 | 124 | 124 |
 | 3 | Paper written | 0 | 0 | 0 |
 | 4 | Paper audited | 2745 | 0 | 2745 |
 | 5 | Lean written | 1444 | 0 | 1444 |
@@ -129,7 +129,7 @@ are targets. Observations from the same run are shared across checks.
 |---|---:|
 | low | 2837 |
 | med | 1759 |
-| high | 506 |
+| high | 507 |
 
 ## Coverage by section
 
@@ -148,7 +148,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 8. Payment and ring read | 154 | 0 | 92 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
 | 10. Source size | 230 | 0 | 7 | 0 | 1 | 201 |
-| 11. Checking time | 222 | 0 | 3 | 1 | 7 | 198 |
+| 11. Checking time | 223 | 0 | 3 | 1 | 8 | 199 |
 | 12. Peak memory | 216 | 0 | 3 | 0 | 2 | 194 |
 
 
@@ -5182,6 +5182,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 11.9 | Measure paired Mathlib cuts against matched full-import controls · I12 or I3 | 11 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f · NonceMathFrontier2752 532ff007a · NonceMathClients2752 e82999175 | paired G0 | I3 −353.51 CPU s sensitivity on 667 affected launches | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 | 11.9.1 | Check ordinary replacement imports and replay all affected clients with the same statements and axioms | 11.9 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | G0 · 8000 B allowance | seven entry files · no coverage inference from cached names | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 | 11.9.2 | Compare user, system and wall time per affected launch through comparator replay | 11.9 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | included in 11.9 | 0.53 CPU s per launch sensitivity · I5 gives no marginal credit | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
+| 11.10 | Inventory and remove every custom elab, macro and syntax declaration and use from submission reach | 11 | 2 | W17 | high | M | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · JointPropose22 terminalWords and downstream consumers | zero remaining | inventory pending · no credit | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 
 ## 12. Peak memory
 
@@ -5959,11 +5960,11 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.81 | Single denominator per 84-term contact bill if retained | neutral | 0 | 5000 | 0 | med | proposed | W19 · ReaderContactBill2752 826ba7b72 |
 | W21.109 | Clipped erasure product per live BP2 column · fold g≤d into field zero | neutral | 0 | 22000 | −60 | high | proposed | W21 · ReaderBinProduct2752 060b80020 · BinSharing2752 |
 | W21.110 | Textual axiom command coverage only | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderProbeCoverage2752 b148036f5 |
-| W22.I21 | Fresh timing and merged pilot reconstruction · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 8acdf6a0b · 9c7c2a12 |
+| W22.I21 | Fresh timing and merged pilot reconstruction · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 8acdf6a0b · 9c7c2a12 · NonceFreshTiming2752 ffbe816a0 |
 | W23.FM | Aggregate mass cap instead of FC · omit zero-width checks and walk at 288 | neutral | 0 | ? | ? | high | proposed | W23 · [FrontMass2752](FrontMass2752.md) |
 | W23.FR | Parallel ceiling division after FM · replace scalar rounding in W21.105 | neutral | 0 | ? | ? | high | proposed | W23 · [FrontRound2752](FrontRound2752.md) |
 | W21.111 | Reader replay inventory · no build credit | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderReplayAudit2752 d732e7153 |
-| W22.I22 | Isolated timing controls · measurement only, never merge | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 deb73dd04 |
+| W22.I22 | Isolated timing controls · measurement only, never merge | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 deb73dd04 · NonceFreshTiming2752 ffbe816a0 |
 | W23.DR | Donor row deltas before overlap · conditional forecast saving 460139 B | neutral | 0 | −850000 | ? | med | proposed | W23 · [SizeRoutes2752](SizeRoutes2752.md) · independent ReaderDonorAudit2752 d80c359b3 |
 | W21.112 | Aggregate-only integer audit of all 600 walks and block payloads | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderWalkAudit2752 4e4ed642f |
 | W23.MS | Row equality certificate within W19.36 instead of W19.45 · reprice on integration | neutral | 0 | 0 | 0 | high | proposed | W23 · [MarkStripe2752](MarkStripe2752.md) · independent ReaderStripeAudit2752 1b6a56fc6 |

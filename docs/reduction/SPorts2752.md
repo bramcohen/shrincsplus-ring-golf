@@ -24,8 +24,11 @@ per module, repeated on every edge. Keep newer main changes.
 | Small | 52 | Small, ShrinkSmall and ChainBinsPlane modules | 1474364 |
 | Reserve Q6 | 4 | PairedLowQ6S3, Q6S6, Q6Prefix and PairedLowSeven | 359106 |
 
-These are disjoint editing scopes. Width consumes Profile. Preserve
-ClosedProfile declaration names when mapping file names. In Product,
+These are disjoint editing scopes. Width consumes Profile. Use matching
+profile namespaces across clients and providers. The generated
+baseline uses ClosedProfile. The paired trials 2af9b43d8 and
+e6368586a consistently substitute Profile in both sets of files.
+Check that no competing old definitions remain. In Product,
 coordinate with the scalar split owner before editing Cells or Assembly.
 Port the actual call sites AssemblyStoreB, AssemblyStoreC and
 TopPoint36StoreLP, including qualified references. Check that the
@@ -96,3 +99,34 @@ edges represent graph aliases for Closed2752. Physically shortening
 these imports saves another 2610 B before layout relative to the
 53042366 B model. This difference is left uncredited. Recompute
 reach, printed axioms, size, CPU and memory after integration.
+
+## Caller name checks
+
+Run [SPortNames2752.py](scripts/SPortNames2752.py) under python3 -I -B
+with the SPortReach directory and the original ilean_map.tsv. Include
+graph.tsv and place each ADD and RECONCILE input under supplier-blobs
+by its Git blob ID. For each old supplier on a REDIRECT row, look for
+explicit references from original modules still in S, excluding
+replaced sources. Compare the referenced final name component with
+declaration spellings on the replacement and its new suppliers.
+Include the SearchRows Jn fields and Pl constructors explicitly.
+
+There are 200 distinct old names. The scan covers 189, with 1774
+supplier and short-name pairs. The spelling exception is
+ChainRimAccepted line 14. Use Fusion.completed34_by_rows.2 instead
+of Fusion.completed34.2 when importing ShrinkTrimComplete2752.
+The two theorem headers agree apart from the name. Eleven old
+suppliers have no reference in this test. The test cannot establish
+matching types, namespace resolution, import sufficiency or kernel
+acceptance.
+
+At 30de3cd1af9076eb5abd4fcf224280e10971261c the fifteen Rim
+suppliers mapped from Closed2752 file names still have ClosedAB,
+ClosedBanks or ClosedTables namespace suffixes. All 41 short names
+referenced from outside these fifteen match. For integration restore
+the original namespaces on these fifteen files, including both
+namespace and end, retaining Reduced in DefReducedAtoms. For example
+DefOneCore uses abCompact and EndCenter uses centerLiteral. Keep
+EndExact78Closed2752 separate, since EndExact78Share2752 explicitly
+wraps its ClosedTables declarations. Product trial 06edbfa74 keeps
+CellsC and CellsE at the main versions pending the scalar split.

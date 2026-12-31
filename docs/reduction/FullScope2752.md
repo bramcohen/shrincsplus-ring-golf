@@ -29,7 +29,7 @@ classes, 425 use the reader class as a proxy for nonce work and
 625 add no Lean. Of 1,444 stage 5 rows, 643 use reference rates,
 385 are guesses, 13 use measured shares and 403 add no charge.
 The 789 validated rows remain in the target infrastructure. The
-124 measurement checks are separate. Zero for B or Z means no
+125 measurement checks are separate. Zero for B or Z means no
 additional job. A zero CPU component on an arithmetic file means
 the family computation is already charged.
 
