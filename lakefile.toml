@@ -5005,6 +5005,7 @@ globs = [
   "SignLogReaderFinalOfMem",
   "SignLogReaderFinalValue",
   "SignLogReaderGrid2752",
+  "SignLogReaderHeadFrame",
   "SignLogReaderLast2752",
   "SignLogReaderLimbApart",
   "SignLogReaderLocal2752",
