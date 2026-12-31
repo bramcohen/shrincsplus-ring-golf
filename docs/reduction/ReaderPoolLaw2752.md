@@ -487,3 +487,134 @@ of these extra upper records under a one-sided agreement test.
 The unchanged baseline keep/fixed inputs and owner prescriptions
 are separate premises. The proof does not treat a re-decoded
 arbitrary new ticket as the same reduced record.
+
+## 9. The unfiltered column count on the transported rows
+
+Use the namespace and opens of SignLogInstalledGridColumn2752.
+Here E is the fresh carrier of §3. Pull back by π for the old
+carrier. Define physical i j e on **every** row, including dead
+ones, from the forward draw as follows. Start with its ordinary
+D-table h. Install raw at the requests for σ = installationSeed
+(key i j), the message salt words at candidate α = (key i j)
+modulo 2^128, and S at exactly the seedCell locations of form
+seed for this key. Neither an address with nonzero second operand
+nor an arbitrary coefficient-shaped query outside the request
+range receives an extra overwrite.
+
+Here is a finite counting lemma using the section variables E,
+live, D, P, coins, original of SignLogInstalledGridColumn2752.
+
+~~~lean
+def liveCount (physical : Half → Half → E → Tables D)
+    (i j : Half) (c : Coins) (A : D → Prop) (y : Tables D) : ℕ :=
+  Fintype.card {u : {e // live e} //
+    coins u.val = c ∧ P.mask i j D u = A ∧ physical i j u.val = y}
+
+theorem columnOfCounts (physical : Half → Half → E → Tables D)
+    (fixed : ∀ i j (u : {e // live e}) q, ¬ P.mask i j D u q →
+      physical i j u.val q = P.fixedTable i j D u q)
+    (allRows : ∀ i j c (y : Tables D),
+      Fintype.card {e : E // (coins e, physical i j e) = (c,y)} =
+      Fintype.card {e : E // (coins e, original e i j) = (c,y)})
+    (stable : ∀ i j c A y z, liveCount P coins physical i j c A y ≤
+      liveCount P coins physical i j c A (overlay A y z)) :
+    Nonempty (ColumnLaw P coins original)
+~~~
+
+Use classical instances. On live rows let sample return the overlay
+of physical with z on the actual mask. Else return physical itself.
+The first premise gives live_eq by extensionality, splitting at each
+q. For law fix i,j,c and output y. Each dead row with that coin
+and physical table y contributes card (Tables D), the others zero.
+Group live rows at c by A and old table h'. The contribution for A is
+
+    ∑ h' z, liveCount P coins physical i j c A h' · [overlay A h' z = y].
+
+Swap (h',z) by the involution of NonceCylinder2752 at 7a6489a3d,
+using stable in each direction. This is exactly the same count as
+without replacement, namely card (Tables D) times the liveCount
+at y for that A. Summing and adjoining the dead count gives allRows
+times card (Tables D). This proof uses natural numbers throughout.
+The masks are finite predicates on D, with extensional equality.
+Reindexing the e-coordinate by π preserves coins. On the original
+side count over the whole carrier, where change of variable by π
+requires no pointwise invariance of originalAt.
+
+### The genuine forms and the fixed premise
+
+Use GenuineSource.template at a fresh live u, with Ordinary O from
+Installed.source and O.Δ.bg restricted to D equal to h by agree.
+Set g = P.gate u i j. The mask is membership in freeP, hence no
+Gen address belongs to it. On a genuine q use Ordinary.installed_read
+and split Ordinary.answers exactly as follows.
+
+* Salt has low word 2 and value below 2^448. With candA = α its
+  value is uniquely 2 + α·2^64 + m·2^192, m = saltPayload q.
+  Therefore q = saltQuery (key i j) m by salt_value and equality
+  of block counts. Apply installed_salt. There are 2^92 starts and
+  2^164 high words. For a prescribed word v the unique choices are
+  v modulo 2^92 and floor(v/2^92), by SaltWire.start. For k distinct
+  retained messages there are 2^(92k) start tuples and 2^(164k)
+  high tuples, one pair for each prescribed vector. Repeated reads
+  of the same message reuse the same pair.
+* Coef has low byte 1. It is neither Salt nor deep by deep_low.
+  Ordinary.table is precisely raw installation in h. Apply
+  installed_request on the request range, Ordinary.off elsewhere.
+* Bottom has low byte 231. If decoded by deepAt as c, genuine_kind
+  gives seed, and deepAt_some gives the packet. Its x operand equals
+  σ from candS and Bottom.test_layout (divide by 2^383). Split on
+  c.2.2.val = 0. With zero this is seedCell (key i j) c.1 and
+  installed_seed gives S c.1. With nonzero Ordinary.answers gives
+  h q. With no decoding it gives Ordinary.table, hence h q by
+  request_low. Conversely every targeted seedCell decodes by
+  Installed.decode and is genuine by seed_gen, as in readSeed.
+  The nonseed case is excluded even if the operands coincide.
+
+On a nongenuine q outside the mask use the proof of place_fill_iff.
+With a deep hit c, failure of FreeDeep forces nonseed and c.2 equal
+to gen. Thus the value in g.T is O.deep's right hand side by
+g.place.1 and equals h q by O.deep. With a deep miss and a gate
+hit, failure of FreeGate forces Presc, so g.place.2.1 and O.gates
+give the same equality. With two misses use g.place.2.2.
+None of the three target overwrites occurs here. This proves fixed
+on every D cell, including malformed packets. On free cells the
+overlay reads z by definition. In particular one never requires
+g.T to be h on the unused free branches of placeT.
+
+### Exact unfiltered marginal needed for allRows
+
+Condition on the raw and coin **tickets**, not the tag. Write d
+for card D, r₀ for the number of raw requests, s₀ for the number
+of seed locations and m₀ for the number of salt messages. Assume
+the bank covers the three sets. Each map is injective by request
+injectivity, decode with the location projection, and saltPayload
+respectively. The low bytes 1,231,2 separate the sets. Let
+b = d − r₀ − s₀ − m₀. What is required of §2 is the **joint**
+law of the ordinary complement, seed values and salt values.
+For each tuple the product is
+
+    M^(−b) · M^(−s₀) · 2^(−92m₀) · 2^(−164m₀) = M^(r₀−d).
+
+To obtain this calculation fix the full seed and salt vectors in
+the generation order as they are drawn, integrating downstream
+choices in reverse order. It suffices that the conditional ordinary
+table is uniform given these vectors, or that its restriction to
+the b sites is. This is stronger than equation (1) in isolation.
+For example if one uniform seed bit is copied to a different
+ordinary bit, the latter has fair marginal but the pair never
+takes (0,1). The upper, deep, owner and frame conditional checks
+must respect this distinction. In particular no eligibility or
+selector is fixed when averaging the options.
+
+At that raw ticket a prescribed y with wrong raw entries has
+probability zero. Otherwise the display is the probability of y.
+The exact same value follows for originalAt by leaving r₀ dummy
+words arbitrary in the independent uniform table. Thus changing
+the target column needs no permutation theorem about a fixed
+decoded ticket. Repeating the count at either column only changes
+the raw subvector tested, not the exponent. Sum over the raw
+tickets, then the coin tickets representing c. Under the common
+decoder multiplicities of §§3–4 multiply by card E to obtain
+allRows. This gives the conditional reduction of 4.6.1. The
+conditional block laws and the live-mask stability for the actual
+selector remain distinct obligations.
