@@ -4904,6 +4904,7 @@ globs = [
   "ShrincsGolfCandidate.Bgs4.Security.WaveD.ShortR",
   "ShrincsGolfCandidate.Bgs4.Security.WaveD.ShortRAdaptive",
   "ShrincsGolfCandidate.Bgs4.Security.WaveD.WaveDKernel",
+  "SearchProposal2752",
   "ShrinkCostDiff2752",
   "ShrinkExactRows2752",
   "ShrinkFieldTags2752",
