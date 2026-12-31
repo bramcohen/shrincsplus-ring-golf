@@ -186,3 +186,24 @@ eleven more calls and MediumGen for thirteen. No separate timing isolates
 either Direct word. Which change to test remains a decision for the lead.
 All byte differences here are hypothetical raw source differences.
 The audit makes no source change and claims no resource saving.
+
+### Int3k static replay at e2ef9d410
+
+The nine-group coordinated check through product counted 1,438 rows,
+5,473 source signatures and zero interim retained Cells files. CellsC is
+the eight-import wrapper matching its manifest. The 31 diagnostics are
+fully accounted for by the following differences.
+
+* Two Tops files, the GatherCache document and source and its glob account
+  for five.
+* All 24 GatherQuad hash differences match f2786807e exactly after replacing
+  `import ShrinkGather2752` with `import GatherCache2752` and
+  `eval% gatherData` with `eval% gatherCached`.
+* The ShrinkMaskColumns hash and seven-to-seven signature diagnostic
+  account for two. Replacing all 15 occurrences of ℕ by Nat in 07cc29e1
+  reproduces e2ef9d410 byte for byte.
+
+PairedHigh sources and ShrinkHighWords are unchanged from cd37e8398.
+Running the pilot generator from 315d20a4c on the recovered Kernel, Run
+and MediumRun reproduces Direct, Gen and MediumGen byte for byte. This
+checks source provenance only. It leaves the Direct timeout open.
