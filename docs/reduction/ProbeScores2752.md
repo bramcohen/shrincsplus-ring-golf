@@ -144,3 +144,28 @@ it implies slower merged bodies. Thus gross saving and a body
 penalty can coexist. The threshold is a sensitivity calculation,
 not a measurement of startup. Compare peak process RSS by maxima.
 Summed process wall times cannot establish parallel elapsed time.
+
+## Mathlib pilot pairs
+
+Use `ProbeScores2752.py i14 CONTROL TREATMENT` or the same
+invocation with `i15`, under isolated Python. This supplements
+NoncePairMeasurement2752 at 1ee04a01b with an exact ordered
+source digest, trace comparison, job success and probe checks.
+Use that report as well for job metadata and page statistics.
+
+| Arm | Control | Treatment | Fresh targets per arm | Expected axiom commands per arm |
+|---|---|---|---:|---:|
+| I14 | 76bdfb28c | 5c40f162c | 7 | 12 |
+| I15 | 39a4764db | 91b41509b | 9 | 21 |
+
+For the digest use the target order in the script and LF lines
+of module, control SHA-256 and treatment SHA-256 with single
+spaces. Use each exact src file including its probe marker.
+The control and treatment differ only in five or seven headers,
+respectively. Both include the same two downstream clients.
+Alias29PortProb, Uniform2752MarkedTail and Uniform2752ReaderExchange
+have no axiom commands in these sources. Count no probe coverage
+for them. Report every missing or failed pair separately before
+making any time comparison. The two trials overlap. Neither
+isolated process maxima nor their differences establish a
+simultaneous memory peak for the submitted build.

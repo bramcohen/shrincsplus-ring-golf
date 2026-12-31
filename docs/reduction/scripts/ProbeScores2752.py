@@ -216,7 +216,44 @@ def control(root, merged, separate):
     print('Break-even uniform launch CPU',(a-x)/(len(readings)-1))
 
 
+def import_pair(mode, control, treatment):
+    from statistics import median
+    digest = {'i14':'5e2951c50277086150fbe6184ee1d7a068f4964a37c291820142fc05d4ccfbf3',
+              'i15':'a17bf8313e9f7835d5fc5235b7a20345ea91c4c73fe237213faa85eee5019223'}
+    names = 'Alias29PortProb Expand Uniform2752CoupledExchange Uniform2752PlayerPathCount Uniform2752SpillTail'.split()
+    if mode=='i15':
+        names += ['ReaderPMCopies2752','ReaderPMTuple2752']
+    names += ['Uniform2752MarkedTail','Uniform2752ReaderExchange']
+    manifests = []
+    for directory in (control,treatment):
+        if not re.search(r'^built \d+ failed 0 ',(directory/'build.out').read_text(),re.M):
+            raise ValueError('failed or incomplete import arm')
+        with (directory/'MANIFEST.tsv').open() as f:
+            rows = list(csv.DictReader(f,delimiter='\t'))
+        index = {r['module']:r for r in rows}
+        if len(index)!=len(rows):
+            raise ValueError('duplicate manifest entry')
+        manifests.append(index)
+    encoded = ''.join(n+' '+manifests[0][n]['sha256']+' '+manifests[1][n]['sha256']+'\n' for n in names)
+    if sha256(encoded.encode()).hexdigest()!=digest[mode]:
+        raise ValueError('different import arms')
+    deltas = []
+    for n in names:
+        pair = []
+        for d,manifest in zip((control,treatment),manifests):
+            _,_,w,u,s,peak,_ = launch(d,n,manifest[n])
+            pair.append((D(u),D(s),D(u)+D(s),D(w),int(peak)))
+        deltas.append([b-a for a,b in zip(*pair)])
+    print('Treatment minus control: user, system, CPU, wall, peak bytes')
+    for n,row in zip(names,deltas):
+        print(n,*row)
+    print('Summed process CPU, median peak change',sum(r[2] for r in deltas),median(r[4] for r in deltas))
+
+
 if __name__ == '__main__':
+    if len(sys.argv)==4 and sys.argv[1] in ('i14','i15'):
+        import_pair(sys.argv[1],Path(sys.argv[2]),Path(sys.argv[3]))
+        raise SystemExit(0)
     if len(sys.argv)==5 and sys.argv[1]=='control':
         control(*map(Path,sys.argv[2:]))
         raise SystemExit(0)
