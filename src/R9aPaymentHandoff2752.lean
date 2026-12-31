@@ -50,9 +50,18 @@ theorem HandedAt.next {target : ℕ} {v z : MachineState}
     (a : HandedAt x d w l y u s t target v z) : nextReady x d w l target v :=
   ⟨s,z,a.search.entry.prior,a.step⟩
 
-theorem Search.pass (r : Search x d w l y u s t) :
+/-- Keep the actual search state on the stage used for all the head data. -/
+def TracedStep (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
+    (u s t : MachineState) (target : ℕ) (v z : MachineState) : Prop :=
+  HandedAt x d w l y u s t target v z ∧
+  ∃ a : PathWire.Stage x.p (lower l) s z, a.first = t ∧
+    StageReturn x d l s a.first ∧ Picked x.p l a.pairs a.first ∧
+    Attached.Route.Handed l a ∧ sourceBounds x.p l a.first a.pairs ∧
+    PathWire.LowerSiblings x.p (lower l) a.pairs a.first
+
+theorem Search.passTrace (r : Search x d w l y u s t) :
     Issue.Pass x.h x.v u l y (baseAt x.p l) (chosenAt x.p l)
-      (fun target v => ∃ z, HandedAt x d w l y u s t target v z) (allowance l) := by
+      (fun target v => ∃ z, TracedStep x d w l y u s t target v z) (allowance l) := by
   intro rep pick actual yes
   obtain ⟨one,sub,eq⟩ := r.compare.1 yes
   obtain ⟨bank,span,head,pairs,picked,⟨bounds,call,archive⟩,slots⟩ := r.selected one
@@ -80,12 +89,21 @@ theorem Search.pass (r : Search x d w l y u s t) :
   refine ⟨sub,?_,?_⟩
   · dsimp only [actual]
     rw [result.1]
-    exact ⟨z,r,one,⟨j,tree,len⟩,⟨same,back tab,post,last,next,carry.trans same,tab,
+    exact ⟨z,⟨r,one,⟨j,tree,len⟩,⟨same,back tab,post,last,next,carry.trans same,tab,
       stage,⟨rfl,⟨r.entry.req,r.kept,call,r.top,archive⟩,picked⟩,⟨head,hand⟩,bounds,slots,
       r.top.extend (fun q lo _ => high q lo),high.next bank⟩,
-      stage,rfl,rfl,⟨head,hand⟩,bounds,slots⟩
+      stage,rfl,rfl,⟨head,hand⟩,bounds,slots⟩,
+      stage,rfl,⟨r.entry.req,r.kept,call,r.top,archive⟩,picked,⟨head,hand⟩,bounds,slots⟩
   · exact result.2.le.trans cost
 
+theorem Search.pass (r : Search x d w l y u s t) :
+    Issue.Pass x.h x.v u l y (baseAt x.p l) (chosenAt x.p l)
+      (fun target v => ∃ z, HandedAt x d w l y u s t target v z) (allowance l) := by
+  intro rep pick actual yes
+  obtain ⟨sub,⟨z,h,_⟩,cost⟩ := r.passTrace yes
+  exact ⟨sub,⟨z,h⟩,cost⟩
+
+#print axioms Search.passTrace
 #print axioms protectedBanks
 #print axioms HandedAt.next
 #print axioms Search.pass

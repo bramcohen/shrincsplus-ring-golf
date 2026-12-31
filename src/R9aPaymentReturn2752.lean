@@ -28,15 +28,25 @@ theorem AtSelection.offer (sel : AtSelection x s t) :
   obtain ⟨d,w,y,u,z,a,b,launch,f,_,_,_,_,keep,roots,reads,chosen⟩ := sel
   exact f.physicalOffer launch keep roots reads chosen.done chosen.hit
 
-theorem Front.receipts (f : Front x d w y u s a b) (launch : Launch x d w)
+theorem Front.pairReceipts (f : Front x d w y u s a b) (launch : Launch x d w)
     (ready : nextReady x d w .ht0 y u) (rows : OrdinaryRows x a) :
-    receiptBudget x.h x.p (AtSelection x) s (model x y) 700000000 CYCLE_LIMIT := by
+    receiptBudget x.h x.p (AtPair x a b) s (model x y) 700000000 CYCLE_LIMIT := by
   have tail := Live.pairedReceipts f rows launch ready (startupBanksOfPaid x).2
   obtain ⟨i,left,il⟩ := f.actualTrace
   obtain ⟨j,path,jl⟩ := f.permittedRun
   have room : 33688580 ≤ CYCLE_LIMIT := by decide
   have both := goodTrans x.h ownerStop (.leaf x.p) _ _ _ _ _ f.jump path
   exact tail.prepend left f.lower f.counts f.kept both (by omega) (by omega)
+
+#print axioms Front.pairReceipts
+
+theorem Front.receipts (f : Front x d w y u s a b) (launch : Launch x d w)
+    (ready : nextReady x d w .ht0 y u) (rows : OrdinaryRows x a) :
+    receiptBudget x.h x.p (AtSelection x) s (model x y) 700000000 CYCLE_LIMIT := by
+  obtain ⟨i,j,n,m,li,rj,success | failure⟩ := f.pairReceipts launch ready rows
+  · obtain ⟨⟨v,l,r,pre,post,eq,sel⟩,rest⟩ := success
+    exact ⟨i,j,n,m,li,rj,.inl ⟨⟨v,l,r,pre,post,eq,d,w,y,u,s,a,b,launch,f,ready,sel⟩,rest⟩⟩
+  · exact ⟨i,j,n,m,li,rj,.inr failure⟩
 
 theorem frameAtReturn (fr : LowerFrame s t) (cf : countFrame s t) :
     ∀ q, LogCap.FrameWord q → t.getMem q = s.getMem q := by

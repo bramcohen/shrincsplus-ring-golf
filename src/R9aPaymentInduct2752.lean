@@ -32,7 +32,7 @@ open TopSeek (loc)
 
 theorem MatchCut.deepReturnReceipt (cut : MatchCut x A c L s t j n k r) (deep : 4 ≤ j)
     (held : Held a b s t) (ih : SmallerReceipts x h a b B) (less : rank A c L s j - 40 < B) :
-    Receipts x s t (rank A c L s j - 40) := by
+    Receipts x a b s t (rank A c L s j - 40) := by
   have w := cut.both
   obtain ⟨b₁,b₂,l,z⟩ := cut.rows
   obtain ⟨u,v,walk,ok,left,right,write,twins,desc⟩ :=
@@ -92,7 +92,7 @@ theorem MatchCut.indexedReturnReceipt (cut : MatchCut x A c L s t j n k r)
     (launch : Launch x d w)
     (ready : nextReady x d w .ht0 target y) (init : nextBank .ht0 x.v) (eq : h = height x.p)
     (held : Held a b s t) (ih : SmallerReceipts x h a b B) (less : rank A c L s j - 40 < B) :
-    Receipts x s t (rank A c L s j - 40) := by
+    Receipts x a b s t (rank A c L s j - 40) := by
   have old := cut.both
   have floor := Reserve.floor A c L s j
   obtain ⟨b₁,b₂,left,right⟩ := cut.rows
@@ -171,7 +171,7 @@ variable {d w y z : MachineState} {target : ℕ}
 theorem Seeking.tipReceipt (a' : Seeking x A c L s t j)
     (leaf : h.count ≤ j) (room : endAt s j < limitAt s j)
     (f : Front x d w target y z a b) (held : Held a b s t)
-    (ih : SmallerReceipts x h a b (rank A c L s j)) : Receipts x s t (rank A c L s j) := by
+    (ih : SmallerReceipts x h a b (rank A c L s j)) : Receipts x a b s t (rank A c L s j) := by
   have old := a'.both
   have free := old.room a'.lo a'.hi room
   obtain ⟨i,run,pc,ptr,one⟩ := tipTest old.left a'.pc a'.ptr leaf a'.hi room
@@ -225,7 +225,7 @@ theorem Seeking.runReceipt (atNode : Seeking x A c L s t j) (f : Front x d w tar
     (launch : Launch x d w)
     (ready : nextReady x d w .ht0 target y) (init : nextBank .ht0 x.v) (eq : h = height x.p)
     (held : Held a b s t) (ih : SmallerReceipts x h a b (rank A c L s j)) :
-    Receipts x s t (rank A c L s j) := by
+    Receipts x a b s t (rank A c L s j) := by
   have lo := atNode.lo
   have size : 3 < h.count := by cases h <;> decide
   by_cases room : j = 1 ∨ endAt s j < limitAt s j
@@ -255,7 +255,7 @@ theorem pairedReceipts (f : Front x d w target y z a b) (rows : OrdinaryRows x a
     (launch : Launch x d w)
     (ready : nextReady x d w .ht0 target y)
     (init : nextBank .ht0 x.v) :
-    receiptBudget x.h x.p (AtSelection x) a b 666311421 (CYCLE_LIMIT - 33688580) :=
+    receiptBudget x.h x.p (AtPair x a b) a b 666311421 (CYCLE_LIMIT - 33688580) :=
   initialReceipts f rows (receiptProgress f launch ready init rfl)
 
 #print axioms pairedReceipts

@@ -74,8 +74,8 @@ theorem Front.offerPairReceipt {L R : ℕ} (f : Front x d w y u z a b)
     (again : ∀ i j, Done x.caller s i (x.h (query s)) → Done x.caller t j (x.h (query t)) →
       Resume x.caller s i → Resume x.caller t j → Held a b i j → j.pc = i.pc →
       j.getMem 0x2008 = i.getMem 0x2008 → slots i < slots s →
-      receiptBudget x.h x.p (AtSelection x) i j (L + credit i) (R + credit j)) :
-    receiptBudget x.h x.p (AtSelection x) s t (L + credit s) (R + credit t) := by
+      receiptBudget x.h x.p (AtPair x a b) i j (L + credit i) (R + credit j)) :
+    receiptBudget x.h x.p (AtPair x a b) s t (L + credit s) (R + credit t) := by
   obtain ⟨ls,rs,agree⟩ := p.agree f.pair.offer k
   have left : Ready x.caller s :=
     ⟨l.pc,l.ctrl,l.link,l.stack,more,ls,fun m hm n hn => k.ltables.1 m hm n hn⟩
@@ -85,7 +85,7 @@ theorem Front.offerPairReceipt {L R : ℕ} (f : Front x d w y u z a b)
   apply agree.stepReceipt left right (f.offers.1.move k.left) (f.offers.2.move k.right) k.small ml mr
   · intro i j dn dn' hit hit'
     obtain ⟨v,v'⟩ := select i j dn dn' hit hit'
-    refine ⟨⟨d,w,y,u,z,a,b,launch,f,ready,t,h,c,k,p,v,
+    refine ⟨⟨t,h,c,k,p,v,
       ⟨ls,v.links,v.menu,v.small,v.bounds,dn,hit⟩⟩,?_⟩
     exact (f.typed (t := i) (v := j) launch init k.left k.right k.lh k.rh
       ⟨ls,v.links,v.menu,v.small,v.bounds,dn,hit⟩ ⟨rs,v'.links,v'.menu,v'.small,v'.bounds,dn',hit'⟩).2
