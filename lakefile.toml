@@ -9849,6 +9849,7 @@ globs = [
   "Uniform2752NonceBankPay",
   "Uniform2752NonceBlockRanks",
   "Uniform2752NonceBranchPath",
+  "Uniform2752NonceBuilderAcross",
   "Uniform2752NonceBuilderChains",
   "Uniform2752NonceBuilderCoefficients",
   "Uniform2752NonceBuilderInputs",
