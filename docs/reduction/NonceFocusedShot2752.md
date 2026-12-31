@@ -21,16 +21,21 @@ X.p, X.sk and X.h with p, v.sk and v.h. Retain l.reached.
 Open l.offer as in R9aPaymentSplit, keeping the launch, cut,
 front, both prefixes and AtSelection **from this opening**.
 They supply the physical returned path for the one-sided
-traversal. For the left reading use snapshotOfReturned l.offer directly,
-as in AuditFocusedShotBuilder at 5a9623dce. At X.p take
-(X.sk,X.h,r) with its reflexive projections, r.Realized and
-r.ForPaid from that theorem, then transport by l.At's place
-equation. A bare existential from shot_iff would lose the link
-to this receipt. Keep the prefix to the physical seek for
-ReachLeft. Keep the full path separately for the endpoint.
-If the decompositions differ, compare CallbackAt.run at the
-same reached state and compose Returns to identify flags and
-live child links as in ReaderPhysicalPreview.
+traversal. For the left reading use snapshotAtReceipt from
+AuditFocusedShotBuilder at 09b42c692. In the body of
+snapshotOfReturned keep run : Reached X a i l.i from pairedHit
+before packaging. At i use keep.flags, keep.links and
+keep.halfAt view as in Snapshot.returnRun. Transport the resulting
+Returns proof by run.exactReturn to l.i. At X.p use
+(X.sk,X.h,r), the three reflexive projections, r.Realized and
+r.ForPaid for the reading. Carry r.Returns l.i separately through
+the place rewrite. ForPaid alone forgets the terminal state.
+Keep the prefix to the physical seek for ReachLeft and the full
+path separately for the endpoint. Compare the live links and
+flags at the common terminal state. The same strengthened
+construction is needed in the reached positive validation of
+NonceSourceAudit, before identifying the physical snapshot
+with the normalized one.
 The synthetic x and its supplied Shot in the universal target
 can be ignored. No agreement between their paths is used.
 
