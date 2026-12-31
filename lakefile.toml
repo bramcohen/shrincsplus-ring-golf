@@ -91,6 +91,7 @@ globs = [
   "Uniform2752InteriorJointFar",
   "Uniform2752InteriorJointForestPins",
   "Uniform2752InteriorJointPlainPins",
+  "Uniform2752InteriorJointSupportedRuns",
   "Uniform2752InteriorJointPolyRead",
   "Uniform2752InteriorJointTailValue",
   "Uniform2752InteriorJointRunMarginal",
