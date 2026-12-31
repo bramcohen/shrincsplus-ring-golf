@@ -1,4 +1,4 @@
-import Uniform2752FinalPProductStepsR7N
+import Uniform2752FinalPProductStepsR6N
 import Uniform2752FinalPProductStepsR8
 /-!
 Statement and proofs; built by the lead before landing.
@@ -284,7 +284,7 @@ theorem prefix_tree_bound {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
           have hol0 := (ordStatus_early_pools (recOrdStatus K R₀ j)).2.2 (by omega)
           change (Reentry.ChainBins.Group.pool s_kind .older).card = 0
           rw [show Reentry.ChainBins.Group.pool s_kind .older = ∅ from hol0]; rfl
-        exact grouped_sectors_le_scaledCst hk hquota hj s_kind hj0_w0 hr_j
+        exact _root_.Uniform2754.ChainDetailed.Product.StepsR.grouped_sectors_le_scaledCst hk hquota hj s_kind hj0_w0 hr_j
       · -- Some `S_j h₀` is empty: `piFinset S_j = ∅`
         obtain ⟨h₀, hh₀⟩ := Classical.not_forall.mp hne_j
         rw [Finset.not_nonempty_iff_eq_empty] at hh₀
@@ -539,6 +539,7 @@ theorem cellBounds_of_exactCell (k : Fin 3) (i : Fin 28)
     (hfeeAt_prod k i)
     (fun j hj _ hr => rootCost_of_exactCell hk hq2 hq28 hlow hcell hquota hOe hpay hitems j hj hr)
 
+#print axioms prefix_tree_bound
 #print axioms CstPhysV2_congr_supported
 #print axioms rootCost_of_exactOffersOf
 #print axioms rootCost_of_exactCell
