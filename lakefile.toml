@@ -5574,7 +5574,6 @@ globs = [
   "SignWireRingNonceField",
   "SignWireTopField",
   "Signal",
-  "SignerPayloadAudit2752",
   "SignerPayloadBlocks2752",
   "Signing131",
   "Signing2755",
