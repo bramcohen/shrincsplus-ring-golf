@@ -18,7 +18,8 @@ paper targets. Work noncomputably with classical membership.
 open Alias29.U2752.LogHeap.Logical (H₀)
 open Alias29.U2752.LogHeap.Logical.Traverse (FinishRun Won)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-  (SeekEntry Shared)
+  (Builder SeekEntry Shared)
+open Alias29.U2754.Images (Bank)
 open Alias29.U2752.Signer.Scan (Lower)
 open Alias29.U2752.Signer.Scan.Attached (lower)
 open Alias29.U2752.Signer.Scan.Attached.Route (row Picked)
@@ -83,7 +84,7 @@ I.tree.toNat = treeNumber x.p l follows by substituting the first
 Source equality, build.tree and Entry.physicalTree. Apply
 build.setupSeek shared entry.counts, keeping the setup path and
 price for §6. The returned a and ready give startsPaid. From **any**
-startsPaid witness get Caller by ready.caller shared entry.req.pad,
+startsPaid witness get Caller by (ready.caller shared entry.req.pad).1,
 AtSeek by ready.seek and OffersAt from Entry.callbackAllowed composed
 with ready.frame. No equality between the two pre-builder states or
 between their hashes is used.
@@ -163,12 +164,11 @@ predicate
     ∀ d, 0 < d → d ≤ j → ∃ b, Prefix image g (stop l) z b d ∧
       b.pc ≠ resultPC l.
 
-For the induction use the current to next ordinary prefix for
-d = 1, and prepend it to the induction witness at d-1 otherwise.
-The next state is either the last or the head of the nonempty
-induction, where the preceding window argument excludes resultPC.
-Equivalently carry the non-strict offset version starting at
-pathPC and prepend the three dispatch instructions individually.
+Starting at pathPC carry the non-strict version (include offset
+zero). The current state handles zero using windows or the final
+PC as above. At d+1 prepend the ordinary prefix to the induction
+witness at d, including d = 0. Finally prepend the three dispatch
+instructions individually to get the strict version at resultPC.
 
 If n < m, complete the first path at n+j. Then m ≤ n+j by
 evaluating the completed prefix with finish at m+(n+j) and the
