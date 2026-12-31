@@ -100,6 +100,7 @@ def decode(text):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, help='write the ASCII streams outside source control')
+    parser.add_argument('--check', action='store_true', help='verify both embedded Lean strings')
     args = parser.parse_args()
     for name, data in originals():
         text = encode(data)
@@ -107,6 +108,9 @@ def main():
         assert hashlib.sha256(data).hexdigest() == raw
         assert hashlib.sha256(text.encode()).hexdigest() == compressed
         assert decode(text) == data
+        if args.check:
+            code = (SRC / f'ImageStream{name.title()}2752.lean').read_text()
+            assert re.findall(r'eval% decode "([^"]+)"', code) == [text]
         if args.out:
             args.out.mkdir(parents=True, exist_ok=True)
             (args.out / (name+'.b85')).write_text(text)
