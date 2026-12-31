@@ -16,9 +16,8 @@ open Alias29.U2752.LowerLeaf (rounds plain)
 open Alias29.U2752 (PairWrite Verifier)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
   (wireIndex plainAddr foldAddr)
-open RiscvZkvm.Rv64 (Word)
 
-def finalPacket (l : Layer) (tree : Word) (f : ℕ) (a : Fin 3)
+def finalPacket (l : Layer) (tree : BitVec 64) (f : ℕ) (a : Fin 3)
     (ys : PairWrite.Ends) (X : BitVec 129) : Query :=
   let i : Fin 9 := ⟨6+a.val,by omega⟩
   let q := plainAddr l tree f (plain l + i.val)
@@ -166,3 +165,125 @@ and word_of_triple give equality of every one of the nine
 stored words, even with different keys. This final comparison
 uses no common raw seed, no equality of other memory, and no
 universal agreement outside either trace.
+
+## 5. The distinguished coordinate is literally q_end
+
+In LogRows open Uniform2752.Reader.PlaceLayers and
+Uniform2752.Reader.Program, using the names of
+Uniform2752ReaderEndpoints. All indices below refer to valid trees.
+No statement is made about padded indices outside treesL.
+
+```lean
+def termIndex (l n : ℕ) (j : Fin (leaves l)) (a : Fin 3) :=
+  idxL l n j.val (18 + l%2 + a.val) (stop l)
+
+theorem terminal_d0 (sk : SecretKey) (l n : ℕ) (hl : l < 4)
+    (hn : n < treesL l) (j : Fin (leaves l)) (a : Fin 3) :
+    (allSched sk).d0 (termIndex l n j a) = q_end l n j a ∧
+    termIndex l n j a < total
+
+theorem terminal_placed (sk : SecretKey) (l n : ℕ) (hl : l < 4)
+    (hn : n < treesL l) (j : Fin (leaves l)) (a : Fin 3)
+    (y : Hash) (q : Query)
+    (seen : q ∈ queryList ((allSched sk).placeUpTo (allSched sk).n y)
+      (allTrees sk))
+    (tag : cls q = some (termIndex l n j a)) :
+    (allSched sk).placeUpTo (allSched sk).n y q = y (q_end l n j a)
+```
+
+A direct proof can omit the general indexed equality in
+ReaderIndexedPackets2752. Write c = 18 + l%2 + a.val and
+k = stop l. In the four cases on l we have leaves l = htN l,
+plainL l ≤ c < chainsL l, 0 < k and k+2 = widthL l c.
+Every earlier chain has width at least 42, including HT3 chain
+zero. Use the constant-zero hash Z. For arbitrary seed and
+coefficients, in chainL with positive remaining count the last
+node is zero. At one remaining turn the last node is chainNodeOf
+zero, which reduces to zero, and the longer case follows by the
+induction hypothesis on the nonempty tail. This does not require
+startOf to be zero.
+
+Induct through chainsLs at the desired leaf from empty ends.
+Maintain all stored ends equal to zero, appending the preceding
+last node at each step. At chain c take k successors in chainL.
+After the first turn its running input is zero. The final query
+is stepL l n j.val c k ends 0. Each getD in
+VerifyChains.Fold.fromList is zero by membership or the default,
+and the padding case is also zero. Hence pairL is (0,0).
+Thus this packet equals q_end by TopChain.oneBlock. At index
+zero of the eight words, hiMaskOf [0,0,0] = 0 and the packHdr0
+expression reduces to ChainDigit.Address.low plus the masked
+step times 2^33. At one both give the tree word. At indices
+two through seven all words are zero. Use queryList_cons
+and queryList_bind along this derivation to retain membership.
+Specifically, induct on the number of skipped digits with
+the starting digit and prefix generalized. For a successor
+skip the full current chain and use the continuation with its
+actual last node appended. At zero skips use the first factor
+of the bind. Repeat for walkL at the desired leaf with arbitrary
+current coefficients (refresh may return any list), then for
+treeSeq at n and the corresponding bind of allTrees. Thus
+q_end occurs in queryList Z (allTrees sk).
+
+Its class is some (termIndex l n j a) by cls_step applied to
+the stepL presentation above. As in UpperWalk.fixed in
+Uniform2752NonceUpperMix, retain this occurrence in classified,
+obtain its list index i, and apply ordered_get to good_all sk Z.
+It gives i = termIndex l n j a. The length field of good_all
+gives the strict bound and the getElem? equality reduces kth
+at that index to q_end. By ofProgram the latter kth on Z is
+exactly d0. This proves terminal_d0. Applying the same occurrence
+argument to seen and tag now identifies the true packet tp at
+the placed table with q. Substitute into all_placed and rewrite
+with terminal_d0 to get terminal_placed.
+
+## 6. The inverse walk and the physical source
+
+Use UpperWalk from astra-w22-nonce Uniform2752NonceUndoWalk
+and its opens. Write x for the ordinary hash, r for the raw
+table, hb for bank inclusion, M = mix (rawRef r) x and
+u = undo r x D. For q in queryList M (allTrees 0) with
+cls q = some (termIndex l n j a), the exact identity is
+
+    x q = u.reference hb (q_end l n j a).
+
+Indeed sameWalk makes q a member on u.placed hb. Apply §5 at
+this reference and use undoPlaced at q. This is also the
+physical answer at any h satisfying Scheduled r x h of
+NonceBuilder2752, by specializing that premise to q.
+
+For the forward source y of ReaderPoolLaw2752 §10, take the
+zero-secret reference z installing the raw coefficients on y.
+Then z (q_end l n j a) = y (endpoint hb l n j a) by untouched,
+since a PRF request has cls none by cls_prfL while q_end has
+the class proved above. In the chain part take exactly the
+Sched placement, swapping the true and distinguished cell
+within each class. Its complement bijection is that transposition
+restricted to the two complements. The rank bijection described
+in §10 is another possible convention and need not coincide on
+unseen words. The transposition has the same conditional
+counting proof and matches the existing inverse. The ordinary
+hash x after later operations agrees with placed z on all chain
+cells. The later operations concern disjoint classes. For the
+allTrees run, M and placed z therefore have identical answers
+on its query list. At a classified query this is the chain
+agreement. At a PRF query use UpperWalk.allowed and placed_off,
+since z and rawRef r both return the scattered word there.
+By UpperWalk.onList the lists agree. Apply terminal_placed at
+z to the corresponding member and specialize Scheduled.
+This yields the full physical answer y (endpoint hb l n j a).
+
+To apply this at lower builders, the single-side induction of
+NonceBuilder2752 (reference run and one physical leaf) gives
+the three stored endpoint nodes from the reference chain list.
+Retain the final query in each of its last three chains using
+queryList_bind as there. Its class follows from cls_step,
+so the preceding equation and chainNodeOf give tau at that
+leaf by §2's limb arithmetic. This directly supplies storesTri.
+Alternatively apply §4 when the physical trace is already
+classified into scheduled queries. For HT3 apply TopReplay.trueLeaf
+on the same reference and use the three terminal members in
+layerLeaves 0 3 0. The top equality is one of lists via triples,
+as in ReaderTopCylinder2752 §3. Both applications require the
+member's coefficient and Scheduled facts. The inverse-walk
+identity alone gives no relation for a query outside the walk.
