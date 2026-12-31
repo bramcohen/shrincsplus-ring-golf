@@ -41,3 +41,33 @@ target service. In particular any physical comparison needed for
 the target output must work under the transferred evaluation and
 retention alone. The later witness for the mark is never used to
 authorize a grant before t.
+
+## Per-query consumption
+
+Fix two relations L and R of type
+`Message → Signature CappedWriter.size → Query → Prop` for the
+selected old and target rows before varying the time of the ask.
+They describe the two frozen per-issue grants of NoncePriorRelease2752.
+At an actual ask before the stop, for a chain query q, require
+
+```lean
+(oldBit = true ↔ ∃ m z, Event.issue m (some z) ∈ es ∧ L m z q) ∧
+(newBit = true ↔ ∃ m z, Event.issue m (some z) ∈ es ∧ R m z q) ∧
+(∀ m z, Event.issue m (some z) ∈ es → EarlierIssue a t m z →
+  (L m z q ↔ R m z q))
+```
+
+Here oldBit and newBit are the two availability values at es and q.
+Both descriptions use the old history. For the forward direction
+unpack the old existential. The preceding proof supplies EarlierIssue,
+so the very same member of es satisfies R. Reverse the argument
+starting from a witness for the new bit. Boolean extensionality
+finishes even if es contains no successful issues. The physical
+content of the last premise is precisely equality of membership
+at q from the paired cuts, not equality of the full grant tables.
+
+For the application, project j, the stop bound and First from
+AtSource. Use SourceRow.old for the point equality and the forward
+retention from markedTransfer at the same source row. This does
+not require a target sign node. The two grant descriptions and
+the per-contribution physical comparison remain producer inputs.
