@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 522. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (136), 5 (372), 6 (7). Risk low (215), med (251), high (56).
+Total 525. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (139), 5 (372), 6 (7). Risk low (215), med (252), high (58).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -572,10 +572,13 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.10.1.15 | Reprice local opens in the 117 surviving groups after terminal pruning | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 4ae463cd3 SignerBypass2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −39734 B · replaces 6888 B on 7.10.1.3 4ae463cd3 |
 | 7.10.1.16 | Screen 4500 internal signer names after terminal pruning and cap credit per name | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 4ae463cd3 SignerBypass2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −39163 B · internal names only 4ae463cd3 |
 | 7.10.1.17 | Evaluate a common bounded carry at fromLeaf against installed word equality and rebuild scope | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 3cf2c5338 SignerBypass2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / 0 B · decline model change for 9296 B gross 3cf2c5338 |
+| 7.10.1.18 | Specialize tip_any and pair_idx to three existing scan interfaces | 7.10.1 | 4 | w2 | med | S | bramcohen/w2-a5-census 4592acc71 SignerSpecialize2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −17873 B · mode and capacity specialization 4592acc71 |
+| 7.10.1.19 | Project descendLogged to descendStamped and reorder its eight later dependencies | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 4592acc71 SignerSpecialize2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −14018 B · remove private stamped induction 4592acc71 |
 | 7.10.2 | Check the complete build within 10 hours | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.1 | Check elapsed time through successful completion on the integrated commit using the signer time estimate | 7.10.2 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final run searched, none) | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.2 | Compare observed incomplete run duration with 36000 seconds | 7.10.2 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.3 | Sum 607 matching durations in the projected increment and count missing observations | 7.10.2 | 4 | w2 | low | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −4.45 s / +6144 B · skip packed blocks before decoding signer windows, high timing risk 4ceeb2c18 |
+| 7.10.2.4 | Price a common pointer induction over distinct lower and heap capacity schedules | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census 4592acc71 SignerSpecialize2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −15.21 s / +2048 B · range induction pilot target only 4592acc71 |
 | 7.10.3 | Check every module within 24 GiB | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.1 | Check per-module peaks on the integrated run using the available signer RSS estimates | 7.10.3 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final peaks searched, none) | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.2 | Compare the available maximum resident set measurements with 25769803776 bytes | 7.10.3 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7 | @G7 | @G7 | — |
