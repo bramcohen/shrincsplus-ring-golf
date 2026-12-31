@@ -1,10 +1,10 @@
 # Proof steps for security at 2,752 bytes
 
-**5096 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5100 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
 **Milestone C reached. Working toward milestone D.** 283 steps at stages 0–3 still block it.
 
-**Run checks pending** 120 of 120 across 54 supplier and 66 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
+**Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
 The 4,976 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
 
@@ -70,7 +70,7 @@ are targets. Observations from the same run are shared across checks.
 |---|---|---:|---:|---:|
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
-| 2 | Estimate or numbers checked | 0 | 120 | 120 |
+| 2 | Estimate or numbers checked | 0 | 124 | 124 |
 | 3 | Paper written | 283 | 0 | 283 |
 | 4 | Paper audited | 2462 | 0 | 2462 |
 | 5 | Lean written | 1442 | 0 | 1442 |
@@ -80,7 +80,7 @@ are targets. Observations from the same run are shared across checks.
 |---|---:|
 | low | 2837 |
 | med | 1758 |
-| high | 501 |
+| high | 505 |
 
 ## Coverage by section
 
@@ -99,8 +99,8 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 8. Payment and ring read | 154 | 0 | 92 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
 | 10. Source size | 230 | 0 | 7 | 0 | 1 | 201 |
-| 11. Checking time | 219 | 0 | 3 | 0 | 4 | 196 |
-| 12. Peak memory | 215 | 0 | 3 | 0 | 1 | 193 |
+| 11. Checking time | 222 | 0 | 3 | 0 | 7 | 199 |
+| 12. Peak memory | 216 | 0 | 3 | 0 | 2 | 194 |
 
 
 ## Reading the census
@@ -4703,11 +4703,11 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 10.5.1 | Regenerate the manifest from a clean checkout | 10.5 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.5.2 | Compare hashes of generated sources | 10.5 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.5.3 | Run the official source-size measurement on the submission | 10.5 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
-| 10.6 | Check the file and entry caps on the materialized submission | 10 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
-| 10.6.1 | Count all entries ≤ 1,000 · at most 997 helpers with one directory, claim and solution | 10.6 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · [PackageLimits2752](PackageLimits2752.md) | 850 entries | 780 + 130 files before directories and splits | measure | measurement | — | @G0 | @G0 | @G0 | — |
-| 10.6.2 | Verify each file ≤ 8,388,608 B and claim.json ≤ 512 B after bundling | 10.6 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · [PackageLimits2752](PackageLimits2752.md) | 6.8 MiB | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
+| 10.6 | Check the file and entry caps on the materialized submission | 10 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W20 WET WholeEntries2752 86988742a | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
+| 10.6.1 | Count all entries ≤ 1,000 · at most 997 helpers with one directory, claim and solution | 10.6 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · [PackageLimits2752](PackageLimits2752.md) · W20 WEN WholeEntries2752 86988742a | 850 entries | 780 + 130 files before directories and splits | measure | measurement | — | @G0 | @G0 | @G0 | — |
+| 10.6.2 | Verify each file ≤ 8,388,608 B and claim.json ≤ 512 B after bundling | 10.6 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · [PackageLimits2752](PackageLimits2752.md) · W20 WEF WholeEntries2752 86988742a | 6.8 MiB | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.6.3 | Recompute the dependency order and namespace boundaries after bundling | 10.6 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
-| 10.6.3.1 | Require ASCII identifiers and ordinary import headers to permitted roots or prior helpers · reject prelude, module and public or private imports | 10.6.3 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · [PackageLimits2752](PackageLimits2752.md) | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
+| 10.6.3.1 | Require ASCII identifiers and ordinary import headers to permitted roots or prior helpers · reject prelude, module and public or private imports | 10.6.3 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · [PackageLimits2752](PackageLimits2752.md) · W20 WEH WholeEntries2752 86988742a | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.6.3.2 | Check private names and scoped declarations retain their intended meaning | 10.6.3 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.7 | Source allocation · Total | 10 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only · [GateVerdict2752](GateVerdict2752.md) 02b9886df | 27,852 KiB | 43,144,233 B modeled | 9,589,801 B over | proof | — | @G0 | @G0 | @G0 | — |
 | 10.7.1 | Source allocation · FinalPProduct | 10.7 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 7,168 KiB | 13,809,798 B · S | redesign | proof | — | @G1 | @G1 | @G1 | — |
@@ -5128,6 +5128,9 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 11.5.9.7 | Build and replay allocation · Transport and outside | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 750 s | 43 s · C | redo | proof | — | @G9.7 | @G9.7 | @G9.7 | — |
 | 11.5.9.8 | Build and replay allocation · Shared dependencies and remaining roots | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 1,312 s | 290 s · C | redo | proof | — | @G9.8 | @G9.8 | @G9.8 | — |
 | 11.8 | Measure three isolated table shards · wall, user, system and peak per file | 11 | 2 | W20 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · §11.8 · NonceTimeSplit2752 03b21c12e · WholePilot2752 4fd523b6f on bramcohen/astra-w20-wbpilot | 276.32 CPU s comparison | TR6 103.02 vs TR7 276.32 CPU s · 129 members across B003, B032 and B009 | pending pilot | measurement | 0 | @G0 | @G0 | @G0 | — |
+| 11.9 | Measure the seven-entry Mathlib cut against a matched full-import control | 11 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | paired G0 | I3 −353.51 CPU s sensitivity on 667 affected launches | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
+| 11.9.1 | Check ordinary replacement imports and replay all affected clients with the same statements and axioms | 11.9 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | G0 · 8000 B allowance | seven entry files · no coverage inference from cached names | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
+| 11.9.2 | Compare user, system and wall time per affected launch through comparator replay | 11.9 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | included in 11.9 | 0.53 CPU s per launch sensitivity · I5 gives no marginal credit | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 
 ## 12. Peak memory
 
@@ -5348,10 +5351,11 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 12.5.9.6 | Peak allocation · Other FinalP and columns | 12.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 10 GiB per process | 6.4 GB · C | redo | proof | — | @G9.6 | @G9.6 | @G9.6 | — |
 | 12.5.9.7 | Peak allocation · Transport and outside | 12.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 10 GiB per process | 6.4 GB · C | redo | proof | — | @G9.7 | @G9.7 | @G9.7 | — |
 | 12.5.9.8 | Peak allocation · Shared dependencies and remaining roots | 12.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 10 GiB per process | 6.4 GB · C | redo | proof | — | @G9.8 | @G9.8 | @G9.8 | — |
+| 12.7 | Measure simultaneous RSS and group peak for the matched import cut | 12 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | 24 GiB · no swap | Trim.670 thresholds conditional · no measured relief | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 
 ## Options
 
-These 422 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 426 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5781,3 +5785,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | WSR371 | Serial jobs on two CPUs · 371 launches vs 517 · isolate at 10 GiB | neutral | 0 | 59392 | −1372.4 | high | proposed | W20 · WholeSerial2752 565d3a29c |
 | W21.67 | Scalar totals per choice after ScalarSuffix · selectorBill only | neutral | 0 | 18000 | −150 | high | proposed | W21 · ReaderSelector2752 b672fff03 |
 | WAS | Serial occupancy test on nine Product modules · conditional | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeAsync2752 d4804dbd1 |
+| W19.38 | Project active coordinates for Alias29Eval · checks only | neutral | 0 | 23000 | 0 | high | proposed | W19 · ReaderEvalProjection2752 4081a7be4 |
+| W21.68 | Reuse radius bills for 1 ≤ k ≤ 8 after W21.67 and RadiusRebuild · excludes k zero | neutral | 0 | 14000 | −75 | high | proposed | W21 · ReaderRadBill2752 abdfd5e4d |
+| W22.I5 | Late small-module comparison with Mathlib · seven controls only · no credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceMathQueue2752 f6a031b9f |
+| WSF189 | Serial packing · 45 singletons and 144 ordinary bundles vs 517 | neutral | 0 | 59392 | −3083.2 | high | proposed | W20 · WholeEntries2752 86988742a |

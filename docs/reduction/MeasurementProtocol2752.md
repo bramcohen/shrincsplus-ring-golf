@@ -120,3 +120,31 @@ bundles cannot calibrate the entire submission.
 The wrapped sources at 4fd523b6f have sizes 253212, 188348 and
 90006 B in table order. Compare queue inputs to the three hashes
 in WholePilot2752, retaining 21, 60 and 66 axiom commands respectively.
+
+## 11.9 and 12.7 · Narrow Mathlib imports
+
+Compare the seven-entry cut in NonceTimeExternal2752 at 0a92e9c62
+with the same pinned source, grouping and toolchain using the old
+imports. The entries are Alias29PortProb, Expand, Uniform2752CoupledExchange,
+Uniform2752PlayerPathCount, Uniform2752SpillTail, ReaderPMCopies2752
+and ReaderPMTuple2752. The candidate replaces the Mathlib root with
+ordinary imports of Mathlib.Tactic and Mathlib.Data.Nat.Bitwise.
+Keep all other imports. Include any client repairs in the source delta
+and check the package limits again.
+
+Use paired queued runs with matching prerequisite cache conditions.
+Require clean logs, compiled outputs, unchanged target statements
+and permitted axioms for every affected client. Include the final
+comparator replay. Record failures separately. Keep Mathlib cached
+in both arms and account for loading it in each affected launch.
+The historical 667 affected launches belong to Trim.670. Recompute
+the affected set on any new graph. Measure wall, user and system
+differences and all paired process and group peaks. Report time to
+failure separately, with no saving assigned to a missing result.
+
+The 0.53 s per launch figure is a sensitivity. NonceMathQueue2752
+at f6a031b9f compares small modules with only seven controls across
+three jobs. That contrast does not estimate the change from a broad
+to a narrower Mathlib import. The [overlap test](OverlapWindow2752.md)
+uses modeled relief. Only a matched run can establish an actual
+change. Do not stack I3, I4 and I5 savings.
