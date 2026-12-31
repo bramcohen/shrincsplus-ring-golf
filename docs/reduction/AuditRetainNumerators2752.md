@@ -95,3 +95,6 @@ the packed comparison without separate per-stage ceilings.
 Use the union equalities through final_eq and final_sound on
 all active widths together with the direct conjunct. No pooling
 credit or change to either price follows from this audit.
+
+The SHA256 of AuditWalkLimits2752.py stdout including final LF is
+929427c63ba39954f466d5b2f93819c890983746ec296de344109db2cc408a62.
