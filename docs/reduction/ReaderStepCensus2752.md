@@ -1,9 +1,9 @@
 # Reader measure and lookup steps at 2,752 bytes
 
-Section 4 has 583 steps. Milestone A has 0 unresolved stubs. Milestone B has 0 steps remaining.
-Milestone C has 0 steps remaining. Milestone D has 110 steps remaining.
-Stage counts from 0 through 6 are 0, 0, 0, 110, 344, 129, 0.
-Restatement risk is low for 217, medium for 179 and high for 187.
+Section 4 has 587 steps. Milestone A has 0 unresolved stubs. Milestone B has 0 steps remaining.
+Milestone C has 0 steps remaining. Milestone D has 114 steps remaining.
+Stage counts from 0 through 6 are 0, 0, 0, 114, 344, 129, 0.
+Restatement risk is low for 217, medium for 181 and high for 189.
 
 [ReaderMeasureBudget2752](ReaderMeasureBudget2752.md) gives the shared
 G3.2 planning scenario. Zero means no incremental charge.
@@ -626,3 +626,7 @@ success at the active prefix. Row 4.5.6.5.3 tracks this change.
 | 4.7.4.2 | JointSpace — supply the eight-block partition, grouped tags and physical law of 4.7.2 | 4.7.4 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | 0 | @4 | @4 | @4 | — |
 | 4.7.4.3 | LiveProof — supply weighted context counting and closure for all three live kinds | 4.7.4 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | 0 | @4 | @4 | @4 | — |
 | 4.7.5 | Select the aggregate hK placement signature or adapt the hKb version without a duplicate declaration name | 4.7 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §1 at 78aa485f9 + ReaderGridPPop2752:38 and ReaderPopulationGates2752:129 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.5.1 | Use block signatures for both same-name pairs at the three ReaderPopulation2752 calls on route 5.1.1 | 4.7.5 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §5 at dd42e9cdd + ReaderPopulation2752:146,287,372 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.5.2 | hε — instantiate the unusable cardinality equality from the same expanded population | 4.7.5 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §5 at dd42e9cdd + ReaderPopulation2752:146,287,372 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.5.3 | hKb — apply 5.1.2.11 at every installed exterior before summing to 4.7.3.8 | 4.7.5 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §5 at dd42e9cdd + ReaderPopulation2752:146,287,372 main 339386afd1 | 0 | @4 | @4 | @4 | — |
+| 4.7.5.4 | Exclude the aggregate-only variants on the block route, 22984 B gross only if both files present, zero S credit | 4.7.5 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §5 at dd42e9cdd + ReaderPopulation2752:146,287,372 main 339386afd1 | 0 | @4 | @4 | @4 | — |
