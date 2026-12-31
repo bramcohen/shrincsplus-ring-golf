@@ -9855,6 +9855,7 @@ globs = [
   "Uniform2752NonceCatalog",
   "Uniform2752NonceCatalogProjection",
   "Uniform2752NonceCellRow",
+  "Uniform2752NonceCheckedObservation",
   "Uniform2752NonceClassify",
   "Uniform2752NonceClip",
   "Uniform2752NonceColumnMenu",
