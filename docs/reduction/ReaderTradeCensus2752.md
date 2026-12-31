@@ -320,3 +320,16 @@ maxima before those same roundings gives a strictly higher value
 in this coordinate. scripts/ReaderFrontMaskCross2752.py replays
 this check for W19.09. The census deltas and Lean status are
 unchanged.
+
+### Complete replay of the stored Front prices
+
+scripts/ReaderFrontPackedCross2752.py checks the W19.09 numerical
+input used by W23's FrontMenu at b2e03c189. It reads the two
+retained tables at 2a54a2d0d and extracts their 16-bit dated slots
+and 225-bit price fields by repeated division. The earlier sieve at
+3ebc95883 supplies the 324 ordinary rows, and the triple formula
+supplies the other 288 rows. All 4,284 values agree over the
+612 cases. The complete row payload reproduces the published
+FrontPrices report when combined with its group and menu counts.
+This adds replay evidence for the existing row with zero change
+to its census deltas or Lean status.
