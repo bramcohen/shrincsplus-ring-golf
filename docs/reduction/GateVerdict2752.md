@@ -1,16 +1,16 @@
 # Joint gate verdict at 2752
 
 **The paper plan does not fit.** The optimistic source targets
-now clear 32 MiB for the two roots alone by just 84573 B.
-All missing suppliers must fit in that space or displace other code. The optimistic
-partial workload exceeds ten hours before enforcing any memory
+now clear 32 MiB for the two roots alone by 1464347 B.
+All missing suppliers must fit in that space or displace other code. Even the optimistic coverage scenario with legacy Load removed and
+Product redesigned exceeds ten hours. The historical partial workload exceeds ten hours before enforcing any memory
 scheduling. No whole-verifier memory measurement exists. These are
 estimates for one proposed design. No trade is authorized or validated
 by this table.
 
 | Gate | Best compatible scenario priced here | Gap to limit | Structural alternative and security price |
 |---|---|---|---|
-| Source ≤ 33554432 B | 33469859 B after S11, eighteen family targets and replacements below | **84573 B spare** before additional suppliers, forced splits and packaging | All cuts in this subtotal spend 0 μG. Start with shared Load and Alias29Check proofs, the two End rewrites and shared image literals. |
+| Source ≤ 33554432 B | 32090085 B after S11 and the replacements below | **1464347 B spare** before additional suppliers, forced splits and packaging | All cuts in this subtotal spend 0 μG. Start with the legacy Load cut and shared Alias29Check proofs, the two End rewrites and shared image literals. |
 | Clean build, export and replay ≤ 36000 wall s on two CPUs | 113399.03 worker s, ideal 56699.51 wall s, partial workload only | **20699.51 s over** even with perfect overlap. With the six exclusive jobs below, approximately **24271.83 s over** in that scheduling model | Heavy total ≤ 713.49 μG and low changes within the direct balance below. New Product checks target 46574.514 CPU s less at 0 extra μG. |
 | Group ≤ 24 GiB without swap | Six exclusive Product jobs, otherwise pairs. Historical Product process sums ≤ 19.924 GiB. With a hypothetical 4 GiB for all else, ≤ 23.924 GiB | **Unknown** on the whole verifier. Only 0.076 GiB modeled headroom with that allowance. Unrestricted top pair exceeds the gate by 7.442 GiB before sharing | Split scalar cells and FullLow shape checks, or serialize oversized jobs, 0 μG. A single verifier batch has unknown peak. |
 
@@ -32,6 +32,14 @@ nor their byte count implies any checking speedup.
 | InteriorPackedFold after reserving the row 9 share | 93083 | 148362 | medium |
 | Nine route folds replacing **all** of row 12 | 222582 | −74220 | high |
 | Fixed salt layout | 10353 | −84573 | medium |
+| Legacy Load cut replacing row 16 | 200303 | −284876 | medium |
+| Batched Product checks replacing row 1 | 312094 | −596970 | high |
+| [Radius reconstruction](RadiusRebuild2752.md) replacing row 3 | 174561 | −771531 | high |
+| Trim blocks above row 2 | 222847 | −994378 | high |
+| Trim rows | 238158 | −1232536 | high |
+| Outside overlap costs above row 9 | 40918 | −1273454 | medium |
+| Signer block sharing after image trim | 37041 | −1310495 | medium |
+| Residual spacing after exclusions | 153852 | −1464347 | medium |
 
 Use SourceStructure2752 at f5ee41038 on bramcohen/astra-w20-census.
 Those twenty sensitivities total 9642000 B. Replace its **entire**
@@ -42,7 +50,7 @@ to row 2. The step-reference estimate belongs inside row 1.
 For InteriorPackedFold2752 at fb563383e reserve 18545 B of its
 111628 B for the 15% already charged on 123628 B in row 9.
 Allow another five worker seconds. If row 9 cannot be separated
-by file, drop this incremental credit and the model misses by 8510 B.
+by file, drop both row 9 increments.
 
 RimRouteFold2752 at 20d0e7601 replaces the entire 576000 B Scale
 estimate by 798582 B, retaining the old sorting and verification
@@ -57,6 +65,33 @@ other family targets all fail, the two End cuts and image sharing
 alone leave 8469445 B over. The [window model](BundlePlan2752.md)
 has 780 files and maximum 1917111 B. Recheck the 1000-entry limit
 including directories and the 8 MiB individual limit after all merges.
+
+### Incremental assumptions
+
+ReaderLoadCut2752 at 080ae0e8d saves a conservative 883839 − 65536 B against
+618000 B already charged. See [the declaration audit](AuditRoute2752.md).
+If 17 and 18 stay, reduce spare space by 249354 B. ProductBatch2752
+at 0cc2e83de budgets 1600000 B against 3476094 B of Step after S11.
+Charge the old 1564000 B target in full. Radius reconstruction uses
+Defs only and retains the bank interface. Allow the full old row 3
+pilot. RimTrimFold2752 at 980760c06 reserves 512274 B on 1280684 B
+inside row 2. The 735121 B block saving requires shared support
+slices. Charge each projection change only once. RimTrimRow2752 at
+c33a216dd affects separate ShrinkTrimB slices, excluding options.
+OverlapCostFold2752 at 11af4a4b2 reserves 10981 B of 51899 B against
+row 9. Add 15 and 16 worker seconds for blocks and overlap.
+
+Both SignImage2752 and SignLogCode2752 occur in S. Use only the
+37041 B net in SignerResourceTrade2752 at bf403d3e7, after zero
+trimming. ReaderSignBlocks2752 prices the same blocks. For spacing
+rerun NonceSpacing2752.py at 9a50903ef with an additional exclusion
+before assigning tree[m], skipping modules matching Python
+`re.match("ShrinkTrim|Sign|Uniform2754(Final|.*Ledger|Remaining|Limited|ChainBins|Replay|Certified)",m)`.
+This excludes all new mixed Load files as well as the signer and
+trim rows. Of 2565 files screened, 2556 change. Divide 307705 B
+gross by two as in the original reserve. Digest
+2185ee930189a6d18118ec668d8a0e4401ae72e06656c2c0d56135789bcc7756.
+Recheck parsing and declaration identity after selection.
 
 ### Changes outside that subtotal
 
@@ -76,8 +111,9 @@ are not stacked against the two roots.
 | Nonce N9 beyond 5.10.2.3 | spend 0 | 66415 | 80 | medium, grouping and peak |
 | Signer trace helper | spend 0 | 20414 | 0 | medium, five modules on four-root overlay, recheck families |
 
-The proposed owner refusal split may avoid another 1264945 B
-on the signer overlay. Neither that estimate nor the terminal
+On the signer overlay the owner split, trace helper above and third
+cut at 7ff9406e1 sum to 1264945 + 20414 + 712697 = 1998056 B.
+With the prior HT run target this is 4142452 B on that overlay only. Neither that estimate nor the terminal
 deletions count toward S. Recompute reachability jointly before
 stacking them. F, W and G are ReaderMeasureBudget2752 at 57d173a97. Use G at
 33458 B with W, replacing the 42912 B standalone estimate. The 526170 B
@@ -120,12 +156,27 @@ StepG, StepG, scalar work and system respectively. Target 60%, 60%,
 50% and 30% cuts via shared range checks and packed comparisons,
 guard representatives with per-pair validation, the folded maximum
 and reduced imports. Applying the percentages before rounding gives
-46574.514 CPU s. The remaining family pilots have 1950 − 600 − 100 + 5 + 20 = 1275
+46574.514 CPU s. The remaining family pilots have 1950 − 600 − 100 + 5 + 20 + 15 + 16 = 1306
 extra seconds of ceilings. If all those ceilings are used and all
-speed targets hold, only 3900.49 CPU seconds remain for omissions
+speed targets hold, only 3869.49 CPU seconds remain for omissions
 and scheduling losses. Recompute the six exclusive durations after
 the redesign. Leaving them unchanged costs 7144.63 idle CPU seconds
 and already exhausts that allowance.
+
+### Coverage sensitivity with both replacements
+
+Use a separate model for the larger union in NonceRestGate2752
+at ce555759e. The historical partial workload above omits the Load
+body cost, so never subtract LC there. With launches fixed at 738
+bundles and 5.76 s each, full LC leaves 6897.5847575 + 24824.38
+− 106 × 5.76 = 31111.4047575 CPU s for Product and omissions,
+less 7373r for r residual seconds per untimed file. ProductBatch2752
+includes an imputed cell for missing Step and StepG in 10_16.
+At rounded-up costs 34769, 39979 and 47436 CPU s the respective
+deficits are 3657.60, 8867.60 and 16324.60 CPU s even at r = 0,
+before other omissions, extra pilots and idle time. These are
+scenario estimates. ScalarCellsC replacement remains unpriced.
+The historical percentage redesign and PB are alternatives.
 
 ## Memory and replay
 

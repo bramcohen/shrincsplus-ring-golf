@@ -62,5 +62,23 @@ serial = sum(cpu[m] for m in solo)
 print('exclusive', (worker + serial)/2, (worker + serial)/2 - 36000)
 print('exclusive Product only', (sum(cpu.values())+serial)/2)
 goal = (5328296*60 + 1676323*60 + 577281*50 + 553465*30)/D(10000)
-print('redesign', goal, 72000 - worker + goal - (1950-600-100+5+20))
+print('redesign', goal, 72000 - worker + goal - (1950-600-100+5+20+15+16))
 print('missing names', len(product - sizes.keys()))
+
+assert value == 33469859
+assert {'SignImage2752','SignLogCode2752'} <= sizes.keys()
+for label, extra in [
+    ('LC', 883839-65536-618000),
+    ('PB', 3476094-1600000-1564000),
+    ('radius', 2568924-1406363-128000-860000),
+    ('trim blocks', 735121-512274),
+    ('trim rows', 281667-43509),
+    ('outside', 51899-10981),
+    ('sign blocks', 39089-2048),
+    ('spacing', 307705//2)
+]:
+    value -= extra
+    print(label, extra, value, 32*2**20-value)
+assert value == 32090085
+room = D('6897.5847575') + D('24824.38') - 106*D('5.76')
+print('LC room', room, 'PB rounded deficits', [v-room for v in (34769,39979,47436)])

@@ -1,7 +1,7 @@
 # Declaration audit of the legacy load proofs
 
 At main 339386afd172a8757d2d44c12a1465f0d8a734ff I confirm the
-separation in ReaderLoadCut2752 (c8fae0282) for the projected S
+separation in the corrected ReaderLoadCut2752 (080ae0e8d) for the projected S
 sources. The two-consumer assertion requires that restriction.
 This is a source audit. The final selected modules and suppliers
 still need a queued build and axiom check.
@@ -45,9 +45,26 @@ The remaining entry points matter. Checked sizes and values for
 15,16,19,20,21 feed route16 and route19 (terminal) or route20 →
 route15 → route21. For 17 and 18, checkedMixed and checkedPrices
 feed Ledger.joint and forecast, with flexible also using the
-checked constants directly. Their descendants half, fallback,
+checked constants directly. Their direct descendants half, fallback,
 forecastRoom and PairedLowSix.directLedger stop there. protectedHalf
-also terminates. The other branch threeOK feeds fourOK then fiveOK
+also terminates.
+
+**Correction.** The first audit missed unqualified applications
+of flexible. At RaisedLedger:34 and Remaining:36, screenedFits
+uses it directly. In particular FinalBudget:39 two_loads uses
+ClosedHigh.screenedFits, so the earlier proposed selection fails.
+Use the full 124-module and 20-mixed-file selection at 080ae0e8d,
+including FinalBudget lines 36–54. The screened paths feed
+combinedScreened and its totals, and replayFits and the pooled
+proofs in ChainBins and ClosedHigh. The latter lead to pooledMemo
+and fundedDetailed, the latter used in Joined21. The Route.funded
+case split also uses screenedFits. Rechecking the added theorem
+names in S leaves the distinct PairedHighPrice.replayFits and
+OrdinaryGapLimits.forecast26 intact. Outside S, ScreenedWide:14
+also applies flexible and ReplayWide uses screenedFitsWide.
+The table of route21 callers above is unchanged.
+
+The other branch threeOK feeds fourOK then fiveOK
 and route20, threePooled then threeThreshold, three_loads, and
 Route.funded (also from fourOK). Searching method notation
 `route.funded` gives funded_execution, fundedAverage and
