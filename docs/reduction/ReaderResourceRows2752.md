@@ -172,3 +172,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.146 | Listed reference walk 1ef7780de pending queue | 2 | astra-w21 | medium | bcc630997 ReaderBuilderWalk2752.md | 0 | +4185 | 0 |
 | W21.147 | Lower reference coefficients a13dfba9c pending queue | 2 | astra-w21 | medium | b91f632c8 ReaderBuilderCoefficients2752.md | 0 | +3469 | 0 |
 | W21.148 | Exact chain start 71d1dccc5 pending queue | 2 | astra-w21 | medium | 0ad93912f ReaderBuilderStart2752.md | 0 | +1941 | 0 |
+| W21.149 | Arbitrary flag physical packets 374dddb96 pending queue | 2 | astra-w21 | medium | 1c96d4952 ReaderBuilderPacket2752.md | 0 | +8122 | 0 |
