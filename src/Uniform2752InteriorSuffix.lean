@@ -33,9 +33,11 @@ theorem read_le {V : QFlags} {W : Flags} (h : FlagsLE V W) (f : ℕ)
     simp only [qlookup, lookup, List.find?_cons, h.1]
     split
     · rename_i test
-      simpa only [test] using h.2
+      simp only [test]
+      exact h.2
     · rename_i test
-      simpa only [test, qlookup, lookup] using ih
+      simp only [test]
+      exact ih
 
 #print axioms vec_at
 #print axioms read_le

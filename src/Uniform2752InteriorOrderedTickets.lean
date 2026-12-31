@@ -1,5 +1,4 @@
 import Uniform2752InteriorProposal
-import Uniform2752InteriorPrefixBill
 import Uniform2752InteriorOrderedPool
 
 /-! Exact source payments before prefix pooling. See InteriorOrderedTickets2752. -/
@@ -42,23 +41,29 @@ theorem OrderedBill.paid {s : Finset Case} {n : ℕ} (p : OrderedBill S s n) :
     (∑ c ∈ s, ∑ x ∈ S.family.toPaths.members selected c,
       avg (fun a => avg (S.family.toPaths.mass x a))) ≤
       handoff * ((n : ℚ) / denom k q) := by
-  refine prefix_members k q S s p.init.length (fun i => p.init.getD i.val 0)
-    (fun i => p.V 0 (p.read i.val)) (fun c i => p.Y c 0 (p.read i.val)) n ?_ ?_ ?_
-  · intro c hc
+  refine le_trans (b := ∑ c ∈ s, handoff * ((∑ i ∈ range p.init.length,
+    (p.init.getD i 0 : ℚ) * p.Y c 0 (p.read i)) / denom k q)) ?_ ?_
+  · refine sum_le_sum fun c hc => ?_
+    rw [← S.family.toPaths.average selected c]
     obtain ⟨h,eq,up⟩ := p.physical c hc
     unfold denom
     refine h.bound.trans ?_
     refine mul_le_mul_of_nonneg_left
       (div_le_div_of_nonneg_right ?_ (by positivity)) (by norm_num [handoff])
-    rw [Inputs.exactValue, rat_sum, eq,
-      Fin.sum_univ_eq_sum_range (fun i => (p.init.getD i 0 : ℚ) * p.Y c 0 (p.read i))]
-    refine sum_le_sum fun i hi => ?_
-    exact mul_le_mul_of_nonneg_left (up i (mem_range.mp hi)) (Nat.cast_nonneg _)
-  · intro i
-    exact ordered_pool s p.sz p.depth p.d p.hd p.M p.R p.Y p.A p.V p.ord p.shift p.top
-      p.step p.last p.row (p.read i.val)
-  · rw [Fin.sum_univ_eq_sum_range (fun i => p.init.getD i 0 * p.V 0 (p.read i))]
-    exact p.cap
+    rw [Inputs.exactValue, rat_sum, eq]
+    exact sum_le_sum fun i hi =>
+      mul_le_mul_of_nonneg_left (up i (mem_range.mp hi)) (Nat.cast_nonneg _)
+  have cap := (Nat.cast_le (α := ℚ)).mpr p.cap
+  simp only [Nat.cast_sum, Nat.cast_mul] at cap
+  rw [← Finset.mul_sum, ← Finset.sum_div, Finset.sum_comm]
+  refine mul_le_mul_of_nonneg_left
+    (div_le_div_of_nonneg_right (le_trans ?_ cap) (by unfold denom; positivity))
+    (by norm_num [handoff])
+  refine sum_le_sum fun i _ => ?_
+  rw [← Finset.mul_sum]
+  exact mul_le_mul_of_nonneg_left
+    (ordered_pool s p.sz p.depth p.d p.hd p.M p.R p.Y p.A p.V p.ord p.shift p.top
+      p.step p.last p.row (p.read i)) (Nat.cast_nonneg _)
 
 theorem ordered_tickets
     (data : ∀ (k : Fin 3) (i : Fin 28) (_lo : 4 ≤ i.val+1),
