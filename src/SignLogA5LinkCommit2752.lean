@@ -60,7 +60,7 @@ theorem Linked.copy (l : Linked h s t j q x) : KeptCopy s t :=
 theorem Linked.transfer (l : Linked h s t j q x) : Transfer h s t :=
   Transfer.update h l.update l.stable (l.staticWords _ (by decide))
 
-theorem Staged.beforeLink (st : Staged h A c L p j b d s t a) (lo : 1 ≤ k) (hi : k < 2*h.count)
+theorem StagedFor.beforeLink {D : MenuRelation} (st : StagedFor D h A c L p j b d s t a) (lo : 1 ≤ k) (hi : k < 2*h.count)
     (lt : i < bump c j 1 k) :
     Cell A (bump c j 1) L s t k (A k+32*i) ∧ Fit s (w (A k+32*i)) := by
   by_cases old : i < c k
@@ -74,9 +74,9 @@ theorem Staged.beforeLink (st : Staged h A c L p j b d s t a) (lo : 1 ≤ k) (hi
   rw [show i = c j by omega]
   exact ⟨st.cell,by rw [← st.left.position.1]; exact st.left.tagged.2.2⟩
 
-theorem Staged.commit (st : Staged h A c L p j b d s t a) (term : Terminal h A c s j q)
+theorem StagedFor.commit {D : MenuRelation} [MenuMoves D] (st : StagedFor D h A c L p j b d s t a) (term : Terminal h A c s j q)
     (l : Linked h s u j q x) (r : Linked h t v j q x) :
-    Sound A (bump c j 1) L u v ∧ Context h p u v := by
+    Sound A (bump c j 1) L u v ∧ ContextFor D h p u v := by
   have size : 3 < h.count := by cases h <;> decide
   have := term.child
   have lo : 1 ≤ j := by omega
@@ -89,7 +89,7 @@ theorem Staged.commit (st : Staged h A c L p j b d s t a) (term : Terminal h A c
   have lc : Cache.Keep L s u := Cache.Keep.region L (fun z _ lt => l.staticWords z (by omega))
   have rc : Cache.Keep L t v := Cache.Keep.region L (fun z _ lt => r.staticWords z (by omega))
   refine ⟨⟨⟨left,right,st.sound.book.cache.move lc rc,?_⟩,?_⟩,
-    st.context.desc.move l.transfer r.transfer,st.context.data.move l.copy r.copy⟩
+    st.context.desc.move l.transfer r.transfer,MenuMoves.move st.context.data l.copy r.copy⟩
   · intro k low high i lt
     obtain ⟨al,min,_,max⟩ := left.span low high lt
     exact l.written.cell r.written min max al term.align (term.clear low high lt)
@@ -101,6 +101,6 @@ theorem Staged.commit (st : Staged h A c L p j b d s t a) (term : Terminal h A c
 #print axioms linked
 #print axioms Linked.copy
 #print axioms Linked.transfer
-#print axioms Staged.beforeLink
-#print axioms Staged.commit
+#print axioms StagedFor.beforeLink
+#print axioms StagedFor.commit
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

@@ -50,8 +50,8 @@ theorem Directory.advance (dir : Directory A c s t) (f : Descriptors h p s t)
   rw [← f.head child]
   exact two k child
 
-theorem Directory.pending (dir : Directory A c b d) (f : Descriptors h p b d)
-    (st : Staged h A c L p j b d s t a) (left : Spacing h b) (right : Spacing h d) :
+theorem Directory.pending {D : MenuRelation} (dir : Directory A c b d) (f : Descriptors h p b d)
+    (st : StagedFor D h A c L p j b d s t a) (left : Spacing h b) (right : Spacing h d) :
     Directory A c s t :=
   dir.advance f (fun _ => le_rfl) st.left.transfer (fun _ hj => st.left.reads left hj)
     (fun _ hj => st.right.reads right hj)

@@ -64,7 +64,7 @@ theorem Resting.fill (r : Resting h A c s t j) (a : Rest A c s t j) :
   · subst i; exact a
   exact r i lo hi eq
 
-theorem IndexedPair.rest {L : Finset (Slot h)} (f : IndexedPair h A c L p s t u v j n k)
+theorem IndexedPairFor.rest {D : MenuRelation} {L : Finset (Slot h)} (f : IndexedPairFor D h A c L p s t u v j n k)
     (child : j = 2 ∨ j = 3) (draw : Drawn c j n) :
     Rest A (bump c j 1) u v j := by
   have size : 3 < h.count := by cases h <;> decide
@@ -78,5 +78,5 @@ theorem IndexedPair.rest {L : Finset (Slot h)} (f : IndexedPair h A c L p s t u 
 #print axioms Paused.restore
 #print axioms pauseRow
 #print axioms Resting.fill
-#print axioms IndexedPair.rest
+#print axioms IndexedPairFor.rest
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

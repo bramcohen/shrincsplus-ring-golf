@@ -40,7 +40,8 @@ structure OwnerWalkFor (h g : Hash) (p : Place) (s t u v : MachineState) (n : �
   physicalRun : ∃ i, good h ownerStop (.leaf p) s u i ∧ i ≤ n
   modelRun : ∃ j, good g ownerStop (.leaf p) t v j ∧ j ≤ n
 
-abbrev OwnerWalk (h : Hash) := OwnerWalkFor h h
+abbrev OwnerWalk (h : Hash) (p : Place) (s t u v : MachineState) (n : ℕ) (g : Hash := h) :=
+  OwnerWalkFor h g p s t u v n
 
 theorem OwnerWalk.physical (f : OwnerWalk h p s t u v n) :
     ∃ i, Prefix image h ownerStop s u i ∧ i ≤ n := by
