@@ -12,7 +12,8 @@ set_option Elab.async false
 def lowMask (k : Nat) := (2^4096-1) / (2^(2^k)+1)
 
 theorem lowMask_eq (k : Nat) (hk : k < 12) : lowMask k = maskOf k := by
-  interval_cases k <;> decide +kernel
+  have cases12 : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5 ∨ k = 6 ∨ k = 7 ∨ k = 8 ∨ k = 9 ∨ k = 10 ∨ k = 11 := by omega
+  rcases cases12 with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
 
 def level : Nat → Nat → Nat
   | 0, x => x
@@ -33,7 +34,7 @@ theorem quick_eq : quickImages = imagesFast := by
   unfold quickImages imagesFast
   apply List.map_congr_left
   intro k _
-  exact level_eq 12 _ le_rfl
+  exact level_eq 12 _ (Nat.le_refl _)
 
 def quickProfile (A : List Arc) (p : List Nat) : Profile :=
   (p.length, gapA A 0 p, eta (firstAge1A A p) (lastAge1A A p),
