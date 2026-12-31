@@ -58,3 +58,24 @@ of pieces in each resulting equality by flatten_cons and flatten_nil,
 then foldl_append. The final fold expression is exactly the left side of
 the original sequence of n rewrites, with its last right side as output.
 Apply the module equalities in the original order. Leave m zero unchanged.
+
+## Rewriting the positive slices
+
+Run `python3 -I -B docs/reduction/scripts/ProductSegments2752.py` against
+the original RankCertK files at cee444f0a. An optional fresh directory
+receives the proposed 60 replacement folds and 16 modified slice files.
+Use the Run.out extension of Uniform2752ProductSegments. The generator
+checks the input and output endpoints of each transition, store offsets,
+corner group names and complete order of the original rewriting chain.
+The 18-line report has SHA256
+`90a9ed37910eadf3ccc2c7ba2e075c2e08648e2b14da0a5f9bb38d504971989b`.
+The proposed source has SHA256
+`e826d39774104de197be885598272c92b1085757394a33bd1b8ce539d109e269`
+over sorted basename, NUL, file contents, NUL records.
+
+The 368 kernel decisions stay separate. Fold source drops from 175,968
+to 63,392 raw B. Slice assembly drops another 1,604 B. The raw reduction
+is 114,180 B before the helper. For a cautious projection subtract the
+118,504 B *planned* charge for those 60 folds, add 63,392 B, and take
+no credit for the assembly change. The resulting 55,112 B improvement
+excludes the helper change and remains conditional on validation.
