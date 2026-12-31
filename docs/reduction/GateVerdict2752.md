@@ -7,6 +7,12 @@ user s. Both unsplit modules remain blocked pending measured W11
 replacements. The older timing figures below retain their historical
 meaning. See [the affected bundles](ScalarScreen2752.md).
 
+[The archive check](Untimed2752.md) recovered 298 additional
+module timings. Replacing those predictions by historical medians
+reduces projected body CPU by 280.76 seconds. Under the 701-launch
+ordinary-slot assumptions, the remaining 7,930 would still need
+to average under 0.563 seconds. This gives no schedule credit.
+
 **The paper plan does not fit.** Adding the four signer roots
 leaves **9880801 B over 32 MiB** even with the optimistic S cuts.
 Start with SignLogOwnerComplete2752. Its boot and S11 evidence

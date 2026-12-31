@@ -202,3 +202,52 @@ raises forced idle to 5935.87 s. Using that displayed rounded figure
 reduces the 670-launch allowance to about 3897.37 seconds. Even
 flat pricing needs 4772.24. This stronger test depends on fixed
 bundles and their precedence edges.
+
+## Additional historical measurements
+
+The 8,228 figure describes the frozen table. A cache hit gives no
+new measurement. Search the earlier logs before treating an entry
+as unmeasured. In a snapshot of 1,266 queue directories with 15,744
+logs, 435 of the 8,228 names occurred. For these names 501 logs
+matched the frozen source blob. Exclude 22 without a manifest
+and 92 without matching trace evidence. The remaining 387 logs
+cover 325 module and trace pairs and 298 distinct modules. None
+of the forty chosen probes appeared in the logs.
+
+Use the median clipped body per module across retained logs. For
+sensitivity also sum the individual minima and maxima. The different
+traces can have different dependencies. This comparison measures
+historical cost at identical source, without certifying a fresh
+launch in the target build.
+
+| Inventory | Modules | Frozen fit s | Minimum sum s | Median sum s | Maximum sum s |
+|---|---:|---:|---:|---:|---:|
+| Added | 13 | 8.146 | 1.940 | 1.940 | 1.940 |
+| Signer outside added | 162 | 455.807 | 297.000 | 302.960 | 310.680 |
+| R | 15 | 15.477 | 2.040 | 2.195 | 2.350 |
+| Fixed | 108 | 185.064 | 55.990 | 76.640 | 107.090 |
+| Total | 298 | 664.493 | 356.970 | 383.735 | 422.060 |
+
+Replacing only these fitted values changes 17,643.54 to 17,362.79
+CPU seconds. Under the same ordinary-slot assumptions above,
+using 383.735 for these modules leaves at most 4,464.189796
+seconds for 7,930 others, a mean below 0.563. This substitution
+leaves the forty original predictions intact.
+
+For replay append the archive TSV as a fourth input to the
+Untimed2752 script. Select matching Git blobs with manifest
+state build, matching source SHA-256, matching trace file, output
+olean, one timing line, one maximum RSS line and no failure
+diagnostic. Sort tuples as strings, one per log. Write module,
+Git blob, trace, wall, user, system, maximum resident bytes and
+SHA-256 of the UTF-8 log text, tab-separated with LF endings
+and no header. The script pins the aggregate digest.
+
+## Replacement of the cached probes
+
+The original batch was withdrawn. At 70f8e96eeb relative to
+7804c3cce7 exactly the forty selected source blobs changed.
+Each appends one LF then the line `-- probe untimed40 1231`
+and one LF. The changed sources allow fresh trace keys. Check
+the actual manifest and logs before counting any timings. Use
+[ProbeScores2752](ProbeScores2752.md) mode `fortyb` for these IDs.

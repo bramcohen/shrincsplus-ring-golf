@@ -1,6 +1,6 @@
 # Comparing fresh launches with frozen prices
 
-Use scripts/ProbeScores2752.py with mode `forty` or `pilot`, followed
+Use scripts/ProbeScores2752.py with mode `fortyb`, `forty` or `pilot`, followed
 by a tab-separated measurement file and optionally a second file for
 the paired rerun. Take each file from one thread setting. Use these
 seven columns in order.
@@ -8,8 +8,10 @@ seven columns in order.
     module  source  wall  user  system  peak  status
 
 For [the forty](Untimed2752.md) give the full Git blob ID verified
-against the source at 7804c3cce7. The script checks the ten-character
-prefix in the frozen table. For [the pilot](MeasurementProtocol2752.md)
+against 70f8e96eeb for the replacement batch (`fortyb`) or
+7804c3cce7 for the original (`forty`). Both modes pin SHA-256
+of the sorted lines of module, space, full Git blob and LF.
+Use the same frozen prices in both modes. For [the pilot](MeasurementProtocol2752.md)
 give the SHA-256 of each wrapped file as in WholePilotReport2752 at
 7d5042a9a. Use seconds for the three times and bytes for peak RSS.
 Only mark a row `fresh-pass` after checking the source, successful

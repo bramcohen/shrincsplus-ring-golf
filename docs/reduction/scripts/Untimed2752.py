@@ -7,7 +7,7 @@ from random import Random
 from math import sqrt
 import re, sys
 
-table, root, tree = map(Path, sys.argv[1:])
+table, root, tree = map(Path, sys.argv[1:4])
 data = table.read_bytes()
 assert sha256(data).hexdigest() == 'b8a37f157f9df907c5660211821758c893f2d479fc01839a8998115afd3594da'
 X, Y, group, blob = {}, {}, {}, {}
@@ -128,3 +128,21 @@ for i in range(40):
     variance[f] = 1/(1/variance[f]+sd[m]**2/noise)
     weight[f] -= sd[m]
     eligible.remove(m)
+
+if len(sys.argv) == 5:
+    from statistics import median
+    data = Path(sys.argv[4]).read_bytes()
+    assert sha256(data).hexdigest() == '044bd7a8b83daf6c9d37e829c8f08bd9ab55c24cfec6436e66ec720be94fc857'
+    samples = defaultdict(list)
+    traces = set()
+    for line in data.decode().splitlines():
+        name,source,trace,wall,user,system,peak,log = line.split()
+        assert source == blob[name] and name in P
+        traces.add((name,trace))
+        samples[name].append(max(0.,float(user)-3)+max(0.,float(system)-6.4))
+    print('archive',len(samples),len(traces),sum(map(len,samples.values())))
+    for g in [0,1,2,3,None]:
+        names = [n for n in samples if g is None or group[n]==g]
+        print(g,len(names),round(sum(mean(P[n]) for n in names),3),
+              *(round(sum(fn(samples[n]) for n in names),3) for fn in [min,median,max]))
+    print('updated',sum(median(samples[n]) if n in samples else mean(P[n]) for n in P))

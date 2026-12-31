@@ -17,8 +17,8 @@ PILOTS = {
 def forecasts(mode):
     if mode == 'pilot':
         return {name: (h, D(a)-D('9.4'), D(b)-D('9.4')) for name, (h,a,b) in PILOTS.items()}
-    if mode != 'forty':
-        raise ValueError('use forty or pilot')
+    if mode not in ('forty','fortyb'):
+        raise ValueError('use forty, fortyb or pilot')
     note = Path(__file__).resolve().parents[1] / 'Untimed2752.md'
     block = note.read_text().split('## Choosing forty probes')[1].split('## Replay')[0]
     lines = [s for s in block.splitlines() if re.match(r'^\| \d+ \|', s)]
@@ -31,7 +31,7 @@ def forecasts(mode):
     return result
 
 
-def read_batch(path, plan):
+def read_batch(path, plan, mode=None):
     rows = {}
     with path.open() as src:
         reader = csv.reader(src, delimiter='\t')
@@ -42,7 +42,7 @@ def read_batch(path, plan):
                 raise ValueError(f'duplicate, unknown or unscored module {name}')
             prefix = plan[name][0]
             size = 64 if len(prefix) == 64 else 40
-            if len(h) != size or not h.startswith(prefix) or not re.fullmatch('[0-9a-f]+', h):
+            if len(h) != size or (mode != 'fortyb' and not h.startswith(prefix)) or not re.fullmatch('[0-9a-f]+', h):
                 raise ValueError(f'wrong source for {name}')
             w,u,s = map(D, (wall,user,system))
             if not all(v.is_finite() and v >= 0 for v in (w,u,s)) or not w or not u+s or int(peak) <= 0:
@@ -50,6 +50,12 @@ def read_batch(path, plan):
             rows[name] = (h,w,u,s,int(peak),max(0,u-3)+max(0,s-D('6.4')))
     if rows.keys() != plan.keys():
         raise ValueError(f'missing {sorted(plan.keys()-rows.keys())}')
+    if mode in ('forty','fortyb'):
+        ids = ''.join(f'{n} {rows[n][0]}\n' for n in sorted(rows))
+        expected = {'forty':'392a78bfba3e3859ce57f27e33ea233f4694914a0f851973721b9e94224f68bc',
+                    'fortyb':'22b51a700c2e9d1a2e5ace989abaddb06b06a33da0ed17e6c5e6e507af1dc73c'}
+        if sha256(ids.encode()).hexdigest() != expected[mode]:
+            raise ValueError('wrong source batch')
     return rows
 
 
@@ -72,11 +78,11 @@ def report(mode, path, plan, rows):
 
 if __name__ == '__main__':
     if len(sys.argv) not in (3,4):
-        raise SystemExit('usage: ProbeScores2752.py forty|pilot baseline.tsv [rerun.tsv]')
+        raise SystemExit('usage: ProbeScores2752.py forty|fortyb|pilot baseline.tsv [rerun.tsv]')
     mode = sys.argv[1]
     plan = forecasts(mode)
     paths = list(map(Path,sys.argv[2:]))
-    batches = [read_batch(path,plan) for path in paths]
+    batches = [read_batch(path,plan,mode) for path in paths]
     if len(batches)==2:
         x,y = batches
         if any(x[n][0] != y[n][0] for n in plan):

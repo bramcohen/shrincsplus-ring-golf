@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 481 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 485 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5846,3 +5846,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.58 | Alias29Bundle safe constructors conditional on retaining SizeBundle · minifier overlap | neutral | 0 | −7000 | 2 | med | proposed | W19 · ReaderTradeCensus2752 d313fae00 |
 | W21.84 | Combine widened Product runs after W21.83 with cap 22 contracts | neutral | 0 | 18000 | −600 | high | proposed | W21 · ReaderNineteen2752 ff1d7f888 |
 | W17.ET | Exact tree at rank three replaces K2R/FH/CS | neutral | 0 | 20000 | −7.228 | high | proposed | W17 · ExactTree2752 c39688a00 |
+| W21.85 | WholeBatch half coverage and WSR283 all45 timing · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W21 · ReaderCoverage2752 4b561a0c9 |
+| W19.59 | Alias29HeaderTickets tilt stream and rates · minifier overlap | neutral | 0 | −10000 | 10 | med | proposed | W19 · ReaderTradeCensus2752 52b8fc04a |
+| W19.60 | HeaderNumeric powUp residue bank with W19.59 | neutral | 0 | 6500 | 0 | med | proposed | W19 · ReaderTradeCensus2752 202ae0ff5 |
+| W21.86 | Bound Product donor coverage outside ScalarCells after WholeBatch · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W21 · ReaderDonors2752 da8bd29ba |
