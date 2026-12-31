@@ -178,3 +178,37 @@ with Width.budget_le. I also obtain 107139301376 places,
 26-fold allowance. The stride and address calculations retain
 their common base hypotheses. The horizon bound follows from
 antitonicity of truncated subtraction in the subtrahend.
+
+## Sorted cache and inactive ranks
+
+For the amended NonceSplice at 9a225f02b replace the stronger
+rank premise above by InactiveRanks. The order matters. The last
+lines of Uniform2752NonceInactiveCount.inactivePopulation first
+derive inactivity by unkept and trialKept. The very same proof
+is the extra argument to links and, after rewriting the active
+equation, the missing input of fromCache. This argument requires
+no evidence on active ranks. Reuse that tail after constructing
+RunGrid directly. The claim remains conditional on the supplied
+cache and comparisons for these particular sorted rows.
+Construct the menu source directly and keep the rebuilt signing
+field. The old returnRows definition invokes scanRows again,
+so its use would require an additional equality of caches.
+
+## Resource arithmetic for section 5
+
+Pass on NonceResourcePlan2752 at f6b0ab195 as an accounting
+scenario. Recounting git blob sizes at 16bdc0301 gives 211 nonce
+files of 770413 bytes and 418 files of 1752102 bytes under the
+second broad filter. The narrow group adds NonceCoverage,
+ReaderReleaseRows, ReaderReleaseTrace and ReaderVerifierRelease
+at 3349, 4694, 5071 and 8174 bytes respectively. Three of these
+already occur in the broad second filter. The inventories are
+alternative counts. The narrow excess over 524288 is 267413,
+or 200728 after a 66685 byte saving. The timing proxy in seconds
+is 69429 × 215 / 2100, giving an excess over 490 of
+6618.207142857… before further additions. A fixed ordering of
+groups assigns a shared path to its first incident group once.
+This partitions source bytes but says nothing about the peak
+resident set. The 4096 MiB residual requires the two slot bounds
+and all remaining charges to hold simultaneously. No estimate
+here supplies a final resource measurement.

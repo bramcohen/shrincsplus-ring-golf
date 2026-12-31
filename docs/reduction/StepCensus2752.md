@@ -1,14 +1,14 @@
 # Proof steps for security at 2,752 bytes
 
-**5001 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5024 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone A reached. Working toward milestone B.** 16 steps at stages 0–1 still block it.
+**Milestone A reached. Working toward milestone B.** 15 steps at stages 0–1 still block it.
 
 A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means all paper arguments have been audited.
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 16 | 736 | 1,943 |
+| Blocking steps | 0 | 15 | 735 | 1,950 |
 
 ## Resource totals
 
@@ -26,18 +26,18 @@ are planning targets. Sum sibling allocations only. Each worker has
 | Stage | Evidence | Steps |
 |---|---|---:|
 | 0 | Unresolved stub | 0 |
-| 1 | Approach known | 16 |
+| 1 | Approach known | 15 |
 | 2 | Estimate or numbers checked | 720 |
-| 3 | Paper written | 1207 |
+| 3 | Paper written | 1215 |
 | 4 | Paper audited | 835 |
-| 5 | Lean written | 1463 |
+| 5 | Lean written | 1479 |
 | 6 | Lean validated on main | 760 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 2854 |
-| med | 1711 |
-| high | 436 |
+| low | 2858 |
+| med | 1725 |
+| high | 441 |
 
 ## Coverage by section
 
@@ -52,7 +52,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 4. Measure and lookup | 513 | 0 | 129 | 0 | 151 | 279 |
 | 5. Nonce, injection and verifier release | 697 | 0 | 239 | 4 | 4 | 521 |
 | 6. Retained, interior and late bills | 719 | 0 | 73 | 272 | 43 | 350 |
-| 7. Image and signer | 491 | 0 | 356 | 7 | 43 | 375 |
+| 7. Image and signer | 514 | 0 | 372 | 7 | 48 | 391 |
 | 8. Payment and ring read | 154 | 0 | 91 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
 | 10. Source size | 230 | 0 | 7 | 0 | 0 | 201 |
@@ -3830,7 +3830,7 @@ for review and does not authorize spending margin.
 | 7.3.3 | Set accepts to the verifier paths before and after writing the digest | 7.3 | 6 | w2 | low | S | main 9b5586cc3 SignIssueWire2752.lean (WrittenCoverage S8–10) | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.3.3.1 | Require QueryAt for the message and salt from the packed signature | 7.3.3 | 5 | w2 | low | S | main 9b5586cc3 SignIssueWire2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.3.3.2 | Require Halt after writeHash on the same verifier state | 7.3.3 | 5 | w2 | low | S | main 9b5586cc3 SignIssueWire2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
-| 7.3.4 | Transfer main IssueWire.verify via verify_issued to the switched verifier | 7.3 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignIssueWire2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
+| 7.3.4 | Apply the legacy IssueWire.verify at the installed verifier in completeOfCappedRows | 7.3 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogS11Complete2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.3.4.1 | Derive wire.pack b = buf from parsed by raw_exact | 7.3.4 | 6 | w2 | low | S | main 9b5586cc3 SignIssueWire2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.3.4.2 | Rewrite ok using packed bytes and the recovered salt to prove Issued.Verify | 7.3.4 | 6 | w2 | low | S | main 9b5586cc3 SignIssueWire2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.3.4.3 | IssueWire.verify proves Issued.Verify for every oracle, message and public key on main | 7.3.4 | 6 | w2 | low | S | main 9b5586cc3 SignIssueWire2752.lean (WrittenCoverage S12) | — | @G7.3 | @G7.3 | @G7.3 | — |
@@ -3983,12 +3983,31 @@ for review and does not authorize spending margin.
 | 7.7.3.3.2.4.4 | Include 77124 additional blocks and 15168175 ordinary cycles within both ceilings | 7.7.3.3.2.4 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkBudget2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.5 | Sum cumulative charges along every prefix including the last incomplete request | 7.7.3.3.2 | 4 | w2 | high | M | bramcohen/w12-cap-walk df3dfa691 LogCapOwnerMeter2752.md · bramcohen/astra-w20-census ceb1764bb AuditSignerHigh2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.6 | Deduce termination from positive instruction progress and the uniform prefix bound | 7.7.3.3.2 | 4 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 LogCapOwnerMeter2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
-| 7.7.3.3.2.7 | Derive Walk from initial states and progress of the live edge relation | 7.7.3.3.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkEntry2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7 | Apply walk_of_edges given an initial Live and progress at every live cut | 7.7.3.3.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkEntry2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.1 | Construct Live from the pending physical cuts with spent counters and one Source and Start | 7.7.3.3.2.7 | 3 | w2 | high | M | bramcohen/w2-a5-census 00f0d8e4b SignerHypotheses2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.1.1 | Apply Store.start to the Ready and Steps fields of Installation | 7.7.3.3.2.7.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkStore2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.2 | Construct progress across the physical cuts with separate remaining ticket balances | 7.7.3.3.2.7 | 3 | w2 | high | L | bramcohen/w2-a5-census 00f0d8e4b SignerHypotheses2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.2.1 | Spend.decrease gives strict descent from positive fee | 7.7.3.3.2.7.2 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkTicket2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.2.2 | Apply follow given Edge progress and initial membership | 7.7.3.3.2.7.2 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkSteps2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.2.3 | Use miss_edge and empty_edge with the link, stack and ordinary allowance | 7.7.3.3.2.7.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkExit2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.3 | Construct the selected continuation of paid_edge at the actual occupied root pair | 7.7.3.3.2.7 | 3 | w2 | high | M | bramcohen/w2-a5-census 00f0d8e4b SignerHypotheses2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.3.1 | Use Slots.stored with the two occupied pointers | 7.7.3.3.2.7.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkSlots2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.3.2 | Preserve Header by of_seek, fixed and callback | 7.7.3.3.2.7.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignPathSelectors.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.3.3 | Apply Stored.selected given the header, row, path, base menu links, Done and Back | 7.7.3.3.2.7.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkDescent2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.4 | Construct the resume continuation of paid_edge with orientation still pending | 7.7.3.3.2.7 | 3 | w2 | high | M | bramcohen/w2-a5-census 00f0d8e4b SignerHypotheses2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.4.1 | Apply retry_callback with the protected-word frame | 7.7.3.3.2.7.4 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkFrame2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.7.4.2 | Use debit_resume and pad_resume to retain 56 ordinary units beside the new credit | 7.7.3.3.2.7.4 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkDebit2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.8 | Clear both owner banks and preserve the peer across publication | 7.7.3.3.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkBank2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.9 | Transport W8 active validity through the W12 counted walk | 7.7.3.3.2 | 4 | w2 | high | M | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md · bramcohen/astra-w20-census ceb1764bb AuditSignerHigh2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.9.1 | Keep the depth word for Store.leaf and pass its owner bound through Slots.tip | 7.7.3.3.2.9 | 4 | w2 | med | S | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.9.2 | Rewrite activity at Cached.args and pass through both advancePrice calls | 7.7.3.3.2.9 | 4 | w2 | med | S | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.2.9.3 | Apply the quarter key activity argument in WalkHalf.halfPrice | 7.7.3.3.2.9 | 4 | w2 | med | S | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.9.4 | Carry active validity through later reads of a stored tip | 7.7.3.3.2.9 | 3 | w2 | high | M | bramcohen/w2-a5-census 00f0d8e4b SignerHypotheses2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.9.4.1 | Use LiveTip.move given equality of the depth word and the preserved child links | 7.7.3.3.2.9.4 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapChildLive2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.9.4.2 | Result.liveTip needs activity in the returned state as well as both live flags | 7.7.3.3.2.9.4 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapChildExtend2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.9.4.3 | Thread equality at 4376 through moveOne, move, append and bumpAt | 7.7.3.3.2.9.4 | 3 | w2 | med | S | bramcohen/w2-a5-census 00f0d8e4b SignerHypotheses2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.9.4.4 | Use Frozen in Slots.menu to specialize physicalLinks at the active half key | 7.7.3.3.2.9.4 | 3 | w2 | med | S | bramcohen/w2-a5-census 00f0d8e4b SignerHypotheses2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.7.3.3.2.9.4.5 | W12 physicalLinks needs the global cache predicate before the active-key revision | 7.7.3.3.2.9.4 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkPhysical2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.3 | Apply close on Returned and compose the owner continuation | 7.7.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.3.1 | On selection compose selected_segment with log_layout, tail_code and the installed reject path | 7.7.3.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.3.3.2 | On retry restore the link PC and stack at status 0 or 4 and close by exit | 7.7.3.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
@@ -4030,7 +4049,7 @@ for review and does not authorize spending margin.
 | 7.8.3.5 | Establish dominates by charging every physical operation through the final output or rejection | 7.8.3 | 4 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md · bramcohen/astra-w20-census ceb1764bb AuditSignerHigh2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.3.5.1 | Close the selected owner suffix at zero blocks after charging the successful callback | 7.8.3.5 | 4 | w2 | med | S | bramcohen/w2-a5-census 29dcf1cc2 SignerSelectedExit2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.3.5.1.1 | Include the last offer query, judge and return within the one-block debit | 7.8.3.5.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkOffer2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
-| 7.8.3.5.1.2 | Apply the selected continuation at a paid edge under the child and no-veto premises | 7.8.3.5.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkPay2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.8.3.5.1.2 | Apply paid_edge given selected and resume continuations constructed on paper at 7.7.3.3.2.7 | 7.8.3.5.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkPay2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.3.5.1.3 | Extract the returned codec, path length and ready opening from SelectedReturn | 7.8.3.5.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogOwnerRow2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.3.5.1.4 | Close rejection at PC 0x136c with zero blocks | 7.8.3.5.1 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapGuard2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.3.5.1.5 | Close packing failure with status_fail | 7.8.3.5.1 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogOwnerStatus2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
@@ -4151,7 +4170,7 @@ for review and does not authorize spending margin.
 | 7.8.5.6.6 | Apply the history filter with the bitmap, limits and log premises | 7.8.5.6 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapScan2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.6.7 | Identify the installed filter with selectPhys | 7.8.5.6 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogLoop2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.6 | Derive Replay at each level from installed outcomes, hard prefix prices and fresh tail inequalities | 7.8 | 4 | w2 | high | M | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md · bramcohen/astra-w20-census ceb1764bb AuditSignerHigh2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
-| 7.8.6.1 | Compare successful flags on the shared upper prefix via shared_fails_low | 7.8.6 | 5 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignRowsReplay2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.8.6.1 | shared_fails_low only bounds idx with ReplayFacts, ReadyPhys and a frameTape failure, bypassed in 7.8.6.5 | 7.8.6 | 5 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignRowsReplay2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.6.1.1 | Use shared_upper to find a record that passed all stages above the shared stratum | 7.8.6.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignRows2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.6.1.2 | Compare outer success flags for the two digests under Shares 3 | 7.8.6.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogTarget2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.6.1.3 | Compare outgoing carry3 under Shares 2 before applying ok2 | 7.8.6.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogTarget2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
@@ -4178,6 +4197,8 @@ for review and does not authorize spending margin.
 | 7.8.6.4 | Include every revisit in the conditional shared price using the reserve bounds | 7.8.6 | 4 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.6.5 | Use actual prior failures on the same hash without imposing the 26-count ReadyPhys premise | 7.8.6 | 4 | w2 | med | S | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.6.5.1 | Recover earlier passing flags via compose_eval and passed | 7.8.6.5 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignRowsStages2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.8.6.5.2 | Apply ok3, carry3, ok2, carry2 and ok1 only across the shared prefix at one hash | 7.8.6.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogTarget2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.8.6.5.3 | Obtain the earlier failure and shared suffix by shared_upper | 7.8.6.5 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignRows2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.6.6 | Exclude earlier reached addresses at every fresh tail stage via shared_unreached | 7.8.6 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignRows2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.6.7 | Bound shared mass jointly across widths by j times strat i | 7.8.6 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752PhysSelect.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.6.8 | Apply the conditional fresh inequalities to the new carry after charging every repeated stage | 7.8.6 | 4 | w2 | med | S | bramcohen/w2-a5-census e3e5e8aae SignerReplayPrice2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
@@ -4233,19 +4254,21 @@ for review and does not authorize spending margin.
 | 7.8.9 | Transfer the finite table moment by AverageSign.direct | 7.8 | 5 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a SignAverageMoment.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.10 | Bound the signing component in the shared keygen experiment by signMoment_le_direct | 7.8 | 5 | w2 | low | S | bramcohen/w12-cap-rate d4afffb0a HonestDirectMoments.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.9 | Connect the installed interfaces to the reader and companion certificate | 7 | 4 | w2 | med | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7.3 | @G7.3 | @G7.3 | — |
-| 7.9.1 | retained_transfer uses the installed completeness from 7.2 | 7.9 | 5 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md | — | @G7.3 | @G7.3 | @G7.3 | — |
+| 7.9.1 | Apply retained_transfer given completeness from 7.2 and the three scope inclusions | 7.9 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Uniform2752ReaderLogAssembly.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.9.1.1 | Supply domain via scope_log with D = scope a extra | 7.9.1 | 5 | w2 | low | S | bramcohen/w2-installed-grid 06ca3c7e4 SignLogInstalledGridScope2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.9.1.2 | Supply sites via scope_request at installationSeed sk for every address | 7.9.1 | 5 | w2 | low | S | bramcohen/w2-installed-grid 06ca3c7e4 SignLogInstalledGridScope2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.9.1.3 | Supply covers via scope_honest for every secret | 7.9.1 | 5 | w2 | low | S | bramcohen/w2-installed-grid 06ca3c7e4 SignLogInstalledGridScope2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
-| 7.9.1.4 | Apply retained_win and failure_floor with complete and the three table inclusions | 7.9.1 | 5 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md | — | @G7.3 | @G7.3 | @G7.3 | — |
+| 7.9.1.4 | Apply retained_win and failure_floor with complete and the three table inclusions | 7.9.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Uniform2752ReaderLogAssembly.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.9.2 | Construct the certificate directly from the installed fields | 7.9 | 4 | w2 | med | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.9.2.1 | Take admission from 7.1 and completeness from 7.2 | 7.9.2 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerComplete2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
-| 7.9.2.2 | Combine key and sign moments under compressionBudgets_iff with signMoment_le_direct, given both models | 7.9.2 | 5 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md | — | @G7.3 | @G7.3 | @G7.3 | — |
-| 7.9.2.3 | Use Verifier.LayerBudget.limits_proved at the installed images to supply cycles, ceiling and blocks | 7.9.2 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Assembly2752Limits.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
-| 7.9.2.3.1 | Compute the installed verifier allowance of 502029 cycles | 7.9.2.3 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Assembly2752Limits.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
+| 7.9.2.2 | Apply compressionBudgets_iff given moment_2752 and the signing model at 7.8 | 7.9.2 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 CompressionBudgetCases.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
+| 7.9.2.2.1 | Supply moment_2752 on the installed keygen image | 7.9.2.2 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Top2752KeygenTieFull.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
+| 7.9.2.2.2 | Use AverageSign.direct as in the second conjunct of honest_fields_of_average given the signing model | 7.9.2.2 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignAverageMoment.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
+| 7.9.2.3 | Use Verifier.LayerBudget.limits_proved at the installed images to supply cycles, ceiling and blocks | 7.9.2 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 VerifierLimits2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
+| 7.9.2.3.1 | Compute the installed verifier allowance of 502029 cycles | 7.9.2.3 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 VerifierLimits2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.9.2.3.2 | Transport the cycle ceiling and compression bound through the image switch | 7.9.2.3 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogAdmission2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.9.2.4 | Import the parent security conclusion only for final assembly | 7.9.2 | 4 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7.3 | @G7.3 | @G7.3 | — |
-| 7.9.2.5 | Supply termination by 7.7 with the reserve prices given the universal witness | 7.9.2 | 5 | w2 | high | S | bramcohen/w12-cap-reserve ccebffd66 SignLogCapReserveWitness2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
+| 7.9.2.5 | Apply termination_of_witness given keyEvidence and the universal Witness in 7.7.3 | 7.9.2 | 5 | w2 | high | S | bramcohen/w12-cap-reserve ccebffd66 SignLogCapReserveWitness2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.10 | Check release gates on a single integrated proof closure | 7 | 2 | w2 | high | M | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.1 | Check closure size within 32 MiB after pruning the oversized candidate imports | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.1.1 | Count transitive project imports once per module for the candidate completeness root | 7.10.1 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7 | @G7 | @G7 | — |
@@ -4281,19 +4304,19 @@ for review and does not authorize spending margin.
 | 8.1.2 | Use the trial counter N = Q−6 after accounting for the padded tree | 8.1 | 5 | w12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2.1 | Apply the capped floor at successful invocations, using the same program and domain | 8.1.2 | 5 | w12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 and §7 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2.1.1 | Supply OwnerWithDecode by composing the physical front, charged walk and return for the matched payment | 8.1.2.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.1.2.1.1.1 | Recover ScanAt at the old state | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.1.2.1.1.2 | Identify selectPhys on the indexed word | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.1.2.1.1.3 | Preserve Paying to the decode entry | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.1.2.1.1.4 | Track the 310 and 424 step indices to the decoded state | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.1.2.1.1.5 | Identify Ring with residual counters 2^25−(i+1) and 26−(j+1) | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.1.2.1.1.6 | Supply Tables at the ring state | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.1.2.1.1.1 | Extract ScanAt from the matched Pay witness | 8.1.2.1.1 | 5 | w12 | low | S | df3dfa691 SignLogCapPaidWitness2752 Pay.rows_with_decode and row_with_decode | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.1.2.1.1.2 | Extract the selection equation from that Pay witness | 8.1.2.1.1 | 5 | w12 | low | S | df3dfa691 SignLogCapPaidWitness2752 Pay.rows_with_decode and row_with_decode | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.1.2.1.1.3 | Keep the Paying proof from that same Pay witness | 8.1.2.1.1 | 5 | w12 | low | S | df3dfa691 SignLogCapPaidWitness2752 Pay.rows_with_decode and row_with_decode | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.1.2.1.1.4 | Get the decode with 310 and 424 indices from launch_with_decode | 8.1.2.1.1 | 5 | w12 | low | S | df3dfa691 SignLogCapPaidWitness2752 Pay.rows_with_decode and row_with_decode | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.1.2.1.1.5 | Use the final ht0 row postcondition to obtain Ring with both residual counters | 8.1.2.1.1 | 5 | w12 | low | S | df3dfa691 SignLogCapPaidWitness2752 Pay.rows_with_decode and row_with_decode | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.1.2.1.1.6 | Obtain Tables from the same ring postcondition | 8.1.2.1.1 | 5 | w12 | low | S | df3dfa691 SignLogCapPaidWitness2752 Pay.rows_with_decode and row_with_decode | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2.1.1.7 | Use physical_tight to produce the Start state | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.1.2.1.1.8 | Produce the charged owner walk for all hash replies, even without a successful list | 8.1.2.1.1 | 1 | w12 | high | L | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 and LogCapOwnerMeter2752.md | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.1.2.1.1.8 | Apply walk_of_edges to the common live invariant and progress of §7.7.3.3.2.7 for arbitrary replies including incomplete requests | 8.1.2.1.1 | 3 | w12 | high | L | bramcohen/w2-a5-census 00f0d8e4b SignerHypotheses2752 §7.7.3.3.2.7 and df3dfa691 SignLogCapWalkEntry2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2.1.1.9 | Use close to turn Returned into Cut | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2.1.1.9.1 | Use selected_segment on SelectedReturn | 8.1.2.1.1.9 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.1.2.1.1.9.2 | On Retry identify the height link PC | 8.1.2.1.1.9 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.1.2.1.1.9.3 | Carry the stack register value 0x18d0 | 8.1.2.1.1.9 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.1.2.1.1.9.4 | Check status zero or four before retry.back and exit | 8.1.2.1.1.9 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.1.2.1.1.9.2 | Use out.back.trans link for a miss and the callback return address for a failed offer | 8.1.2.1.1.9 | 5 | w12 | low | S | df3dfa691 SignLogCapWalkExit2752 Miss.returned, SignLogCapWalkPay2752 paid_edge and SignLogCapOwnerClose2752 close | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.1.2.1.1.9.3 | Use out.stack.trans stack or the callback stack proof to recover x2 = 0x18d0 | 8.1.2.1.1.9 | 5 | w12 | low | S | df3dfa691 SignLogCapWalkExit2752 Miss.returned, SignLogCapWalkPay2752 paid_edge and SignLogCapOwnerClose2752 close | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.1.2.1.1.9.4 | Return status zero on a miss or failed callback and accept either zero or four in close | 8.1.2.1.1.9 | 5 | w12 | low | S | df3dfa691 SignLogCapWalkExit2752 Miss.returned, SignLogCapWalkPay2752 paid_edge and SignLogCapOwnerClose2752 close | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2.1.1.10 | Add 807293 + 1938936 + 0 = 2746229 | 8.1.2.1.1 | 2 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2.1.1.11 | Add 32881286 + 655300207 + 84945 = 688266438 | 8.1.2.1.1 | 2 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2.2 | Apply counted with the key generation evaluation and call floor | 8.1.2 | 5 | w12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 | — | @G3.4 | @G3.4 | @G3.4 | — |
