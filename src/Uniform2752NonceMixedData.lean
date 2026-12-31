@@ -65,14 +65,15 @@ theorem mixedData {x : Paid} {d w b₀ : MachineState} {y : ℕ}
 open Signer.MenuMiss (row)
 open Signer.MenuChain (load)
 
-theorem MixedData.loads {p : Uniform2752.Digest.Place} {y o i j : ℕ}
-    (f : MixedData (height p) a b s t) (r : LocalSeek p y b)
-    (ho : o < (height p).count) (hi : i < 2) (hj : j < 2) :
+theorem MixedData.loads {o i j : ℕ}
+    (f : MixedData h a b s t)
+    (ho : o < h.count) (hi : i < 2) (hj : j < 2) :
     load s (row o i j) = load a (row o i j) ∧
     load s (row o i j + 32) = load a (row o i j + 32) ∧
-    load t (row o i j) = Signer.MenuChain.zero ∧ load t (row o i j + 32) = Signer.MenuChain.zero := by
-  have atIndex {s t : MachineState} (labels : SameLabels (height p).value.toNat s t)
-      (m : ℕ) (hm : m < 8*(height p).count) :
+    load t (row o i j) = load b (row o i j) ∧
+    load t (row o i j + 32) = load b (row o i j + 32) := by
+  have atIndex {s t : MachineState} (labels : SameLabels h.value.toNat s t)
+      (m : ℕ) (hm : m < 8*h.count) :
       load t (Row2.dst .labels m) = load s (Row2.dst .labels m) := by
     have eq := labels m hm
     have z := eq 0 (.inl rfl)
@@ -97,11 +98,10 @@ theorem MixedData.loads {p : Uniform2752.Digest.Place} {y o i j : ℕ}
     unfold m
     omega
   rw [right,left]
-  have lo : m < 8*(height p).count := by unfold m; omega
-  have up : m+1 < 8*(height p).count := by unfold m; omega
+  have lo : m < 8*h.count := by unfold m; omega
+  have up : m+1 < 8*h.count := by unfold m; omega
   exact ⟨atIndex f.left m lo,atIndex f.left (m+1) up,
-    (atIndex f.right m lo).trans (r.zeros m lo),
-    (atIndex f.right (m+1) up).trans (r.zeros (m+1) up)⟩
+    atIndex f.right m lo,atIndex f.right (m+1) up⟩
 
 #print axioms MixedData.loads
 #print axioms MixedData.move
