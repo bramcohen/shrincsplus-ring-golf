@@ -80,3 +80,4 @@ theorem flat [Fintype D] [Fintype A] (P : (D → A) → Prop)
 #print axioms flat
 end
 end Uniform2752.Reader.PM
+-- Paired import measurement W22.I15.
