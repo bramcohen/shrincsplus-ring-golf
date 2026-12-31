@@ -1,4 +1,4 @@
-import Uniform2754Suffix
+import Uniform2754LoadPrefix
 
 namespace Alias29.Integer.Recover
 open FastRows
@@ -95,6 +95,16 @@ theorem accelerate_eq (q j : Nat) (hj : 3 ≤ j) (U F : Nat → Nat)
   unfold accelerated
   rw [Tree.ok _ _ hw, residual_eq q j hj] <;> rfl
 
+theorem stageTest (q j : Nat) (hj : 3 ≤ j) (U F : Nat → Nat)
+    (z : Tree) (hw : Tree.test (fun k => broad 16 q j k U) z = true)
+    (t : Tree)
+    (h : Tree.test (accelerated q j U F
+      (Tree.read (fun k => broad 16 q j k U) z)) t = true) :
+    Tree.test (fastAt 16 q j U F) t = true := by
+  rw [accelerate_eq q j hj U F z hw] at h
+  exact h
+
+#print axioms stageTest
 #print axioms splitSumm
 #print axioms triangle_split
 #print axioms residual_eq
