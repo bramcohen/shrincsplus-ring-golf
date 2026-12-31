@@ -2227,3 +2227,8 @@ sha256 = "df9692155040fd091024e3990404fe25cc0f2aed4e653ddb7349cd48c6db2016"
 note = "InteriorSix2752.md"
 line_count = 32
 sha256 = "9382dd1fa8c62bf25aed5386fa7c280829d888114b9df27bef1f8a3857dd4f2b"
+
+[ChainPacket2752]
+note = "ChainPacket2752.md"
+line_count = 11
+sha256 = "afb93c88f348ad6debd30c7865609be8e28b1eebe44bdde1288776331b1fb240"
