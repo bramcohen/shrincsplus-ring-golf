@@ -1,0 +1,28 @@
+# Reader resource trade census
+
+Local proposal IDs for incorporation into the master census.
+Stage 2 records a priced proposal, with no claim of implementation,
+audit approval or measured replay. Evidence is on
+bramcohen/astra-w19-supplier in docs/reduction. Each resource
+column is a delta relative to the named scope. Zero CPU means
+no credit claimed. These rows are alternatives, not a total.
+
+| ID | Scope and change | Stage | Owner | Risk | Evidence | Δ μG | Δ B | Δ CPU s |
+|---|---|---:|---|---|---|---:|---:|---:|
+| W19.01 | ChainBinsPlane coefficient extraction | 2 | astra-w19 | high | 49cf9d049 ReaderTimeRank2752.md | 0 | +8000 | −40 |
+| W19.02 | H G5.1 fuse suffix deletion | 2 | astra-w19 | high | 340ce7e29 ReaderSieveDelete2752.md | 0 | +12000 | −176 |
+| W19.03 | H signer imports in 18 bundles | 2 | astra-w19 | high | 0ee8dd0c5 ReaderSignerImports2752.md | 0 | +4096 | −25.92 |
+| W19.04 | S imports in 204 bundles instead of W19.03 | 2 | astra-w19 | high | 0ee8dd0c5 ReaderSignerImports2752.md | 0 | +4096 | −293.76 |
+| W19.05 | H G4.1 MainR30 rounded packing | 2 | astra-w19 | medium | a93aacc5b ReaderFrontPacked2752.md | 0 | +3600 | −15 |
+| W19.06 | H G4.1 Gaps linear shape | 2 | astra-w19 | medium | a93aacc5b ReaderFrontPacked2752.md | 0 | +2900 | −17 |
+| W19.07 | Historical H G5.2 generate ticks and fold | 2 | astra-w19 | medium | 669d1dfaf ReaderTickFold2752.md | 0 | −59000 | −247 |
+| W19.08 | Residual S internal names | 2 | astra-w19 | high | 9ee1ead29 ReaderShortNames2752.md | 0 | −100000 | 0 |
+| W19.09 | G2 two passes of twenty front rates, overlaps W19.05 | 2 | astra-w19 | high | a6435d803 ReaderFrontRates2752.md | 0 | +90000 | −2600 |
+| W19.10 | S MorePairs diagnostic table | 2 | astra-w19 | medium | b4cc862d6 ReaderPairErase2752.md | 0 | −108000 | 0 |
+| W19.11 | S 1.6.3 share exact column checks | 2 | astra-w19 | low | 6c774c9ce ReaderColumnWeakening2752.md | 0 | −16000 | 0 |
+| W19.12 | S proof leaves excluding W19.10 and W19.11 | 2 | astra-w19 | high | 04d849eef ReaderLeaf2752.md | 0 | −25000 | 0 |
+
+Use half the W19.09 CPU delta for one pass. Keep the historical
+H and current S populations separate. W19.10 through W19.12
+reserve overlap with names and spacing. Before taking credit
+verify the corresponding current modules and required diagnostics.
