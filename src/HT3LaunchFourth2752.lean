@@ -221,7 +221,7 @@ theorem keygen_fourth_seek (sk : SecretKey) (h : Hash) :
   exact ⟨t,y,_,_,k,LeafAll.join front path,by omega,by omega,loaded,out⟩
 
 theorem signer_fourth_seek (sk : SecretKey) (msg : Message) (h : Hash) :
-    let s := initialState images2752 .sign (sk,msg)
+    let s := initialState legacy2752 .sign (sk,msg)
     ∃ t y i j k, Runs .sign h s y i j 380727 ∧ i ≤ 31226811 ∧ j ≤ 89048664 ∧
       First sk h t ∧ FourthSeek .sign h t y k ∧ Retained.Range h s y 0 389340 i := by
   obtain ⟨t,i,j,front,hi,hj,loaded,marks⟩ := loaded_signer_retained sk msg h
