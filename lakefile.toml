@@ -8970,6 +8970,7 @@ globs = [
   "Uniform2752TerminalMenu",
   "Uniform2752TerminalRate",
   "Uniform2752TerminalRow",
+  "Uniform2752TerminalTrace",
   "Uniform2752ToTreesInj",
   "Uniform2752TopCaps",
   "Uniform2752TopCombine",
