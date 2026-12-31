@@ -9956,6 +9956,7 @@ globs = [
   "Uniform2752NonceMixedSeek",
   "Uniform2752NonceMixedSide",
   "Uniform2752NonceMixedStart",
+  "Uniform2752NonceMixedTrace",
   "Uniform2752NonceNoIssue",
   "Uniform2752NonceObservation",
   "Uniform2752NonceOffered",
