@@ -93,3 +93,5 @@ theorem coeff_succ (i : Nat) : coeff (i+1) = coeff i + 24 := by
 
 #print axioms call_run
 end Alias29.U2752.LeafPoly
+
+-- rss41002

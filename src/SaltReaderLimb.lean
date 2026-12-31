@@ -98,3 +98,5 @@ theorem size_split (p n q m : Nat) : (collect p n q m).length ≤ 21 := by
 
 #print axioms collect_run
 end Alias29.U2752.SaltReader
+
+-- rss41002

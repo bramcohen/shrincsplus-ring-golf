@@ -71,3 +71,5 @@ theorem madd_at (sign : Bool) : CodeAt (image sign) (maddPC sign) maddCode := by
 #print axioms chain_at
 #print axioms madd_at
 end Alias29.U2752.LeafPoly
+
+-- rss41002

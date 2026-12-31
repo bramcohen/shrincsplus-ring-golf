@@ -158,3 +158,5 @@ theorem cost : (∀ i : Fin 4, (total i).steps = if i = 0 ∨ i = 3 then 5 else 
 #print axioms Ready.sim
 #print axioms cost
 end Alias29.U2752.LeafDispatch
+
+-- rss41002

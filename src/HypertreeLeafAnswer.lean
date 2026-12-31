@@ -109,3 +109,5 @@ theorem parity (i : Fin 4) (p : Nat) : index i p % 2 = p % 2 := by
 #print axioms parts
 #print axioms parity
 end Alias29.U2752.LeafAnswer
+
+-- rss41002

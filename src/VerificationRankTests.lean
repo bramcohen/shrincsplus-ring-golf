@@ -110,3 +110,5 @@ theorem clip_steps {im : Image} {s : MachineState} {off : BitVec 13} {i : Fin 4}
 #print axioms select_steps
 #print axioms clip_steps
 end Alias29.U2752.RankTests
+
+-- rss41002

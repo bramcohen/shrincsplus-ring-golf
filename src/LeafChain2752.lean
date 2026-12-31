@@ -90,3 +90,5 @@ theorem chain_run (pc : s.pc = chain sign) (pos : 0 < n) (bound : n ≤ 25)
 
 #print axioms chain_run
 end Alias29.U2752.LeafPoly
+
+-- rss41002

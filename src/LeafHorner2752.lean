@@ -121,3 +121,5 @@ theorem poly_run (n : Nat) (small : n ≤ 25)
 
 #print axioms poly_run
 end Alias29.U2752.LeafPoly
+
+-- rss41002

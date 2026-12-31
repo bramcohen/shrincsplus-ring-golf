@@ -66,3 +66,5 @@ theorem sum147 (u : Symbols) : sumOf u = 147 := by
 #print axioms positions
 #print axioms sum147
 end Alias29.Alphabet
+
+-- rss41002
