@@ -2286,3 +2286,7 @@ sha256 = "5172e7e98fb1481151dd8044bd97fe3e04c6dd6d63bca5276c5b38f304c19513"
 [DonorScale2752]
 note = "DonorScale2752.md"
 missing = "Requires Dated, Arithmetic and Donor at 1b6c24256"
+
+[LawRebuild2752]
+note = "LawRebuild2752.md"
+missing = "Requires Arithmetic and RankPacking at 1b6c24256"
