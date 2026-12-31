@@ -5942,6 +5942,7 @@ globs = [
   "Uniform2752CapsStage",
   "Uniform2752CarryPath",
   "Uniform2752CarryTable",
+  "Uniform2752ChainHybrid",
   "Uniform2752ChainPhysicalInvoiceWarm",
   "Uniform2752ChainRimWarmCurrent",
   "Uniform2752ChainWarmFour",
