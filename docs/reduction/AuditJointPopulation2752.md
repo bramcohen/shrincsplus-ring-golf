@@ -1,10 +1,57 @@
 # Common population audit
 
 Conditional pass for ReaderJointAssembly2752 at 1f8852536 and
-NonceJoint2752 at a2bd37aba. This checks the assembly given the
+NonceJoint2752 at a2bd37aba **after the carrier correction below**. This checks the assembly given the
 local laws, including the joint decoder, physical template,
 focused source bound and the revised return and release arguments.
 It does not certify those inputs.
+
+## Carrier correction and gate construction
+
+The instruction in NonceJoint to take the whole LocalPool as Ω₀
+fails literally. LocalPool indexes the fallback. At a2bd37aba
+ReaderInstalledCompiled2752.installedDraw unfolds through
+ReaderInstalledExpanded2752.draw to Template.expanded. Write
+P for plan (compiled rows Q) sites and n for Q−6. Use P.space n
+for Ω₀ throughout. In SignLogInstalledGridCarrier2752 the map
+
+    P.flatten n : P.space n ≃ LocalPool (Rows T a D R) D n × P.spare
+
+shows the missing factor. Even a single local index with two spare
+choices gives two points instead of one. More generally the sizes
+differ for any nonempty local type and spare size greater than one.
+The fallback is b (P.flatten n w).1, which is constant on each
+spare fibre. The completed table can depend on the spare through
+P.decode, so discarding it before comparing arbitrary tests is
+unjustified. For tests independent of the spare, summing it out
+multiplies numerator and denominator by its positive cardinality.
+
+At a live w write (u,z,s,d) = (P.link n).symm w. By expansion
+the common data are P.layer u, P.tree u, P.labels u and d.
+For each i,j take
+
+    fullGate (P.gate u i j) (swapCells z (P.decode i j u s).2).2.
+
+The plan is GenuineSource.template in SignLogInstalledGridColumn2752.
+It installs recordAt u on key i j. Its hd and hk proofs are
+reflexivity. fullGate updates only the answer function and proof
+of placement. Hence the same hd and hk prove both comparisons
+on the actual usable subtype. They need no agreement of the two
+completed tables. In particular they do not need ColumnLaw.
+
+To supply the record use the transported member of section 4 and
+the signed rows of section 5. ReaderInstalledCompiled2752.compiled
+adds rootCells to keep and fixed, and sets the tree using coinAt
+and packetKey before any column choice. ReaderInstalledExpanded2752
+uses prepare and atHash at the member's ordinary table.
+ReaderInstalledSource2752.source uses Menu.ordinary there.
+ReaderInstalledOrdinary2752 constructs the four families including
+the membership and uniqueness proofs, the live operand proof
+and both shape proofs. Thus the inner comparison is conditional
+on the actual signed row construction. In particular the revised
+release rule must still supply a function on every history, even
+those for which no read agreement is needed. This route bypasses
+the snapshot Factory and its rebase field completely.
 
 ## The measure seen by both consumers
 
@@ -69,3 +116,13 @@ The remaining summand is literally the fee plus the indicator
 of the mark for the same tagged service. This last identification
 requires the joint observation count above. Neither a marginal
 over options nor a separate successful verifier history suffices.
+
+## Recheck
+
+NonceJoint2752 at 40047e9e7 incorporates the correction. Its map
+from the pre-exchange product first moves the suffix next to the
+table and then applies the inverse of flatten. The opposite
+map takes flatten and restores the spare next to the table.
+The inverse identities follow by projection. In particular
+the live inverse link returns the original suffix. Conditional
+pass on that revision without further carrier changes.
