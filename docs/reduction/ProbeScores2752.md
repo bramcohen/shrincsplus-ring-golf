@@ -56,3 +56,54 @@ The script checks the batch of source IDs before reporting costs.
 For a paired run verify the thread settings separately. Pilot
 jobs remain under the three-directory check of WholePilotReport2752
 before TSV conversion.
+
+## First fresh result and the original modules
+
+WholePilotB003 passed at one thread and a 16,000 MB Lean limit.
+Its wrapped source matches the registered SHA-256, the job has
+zero failed modules and all 21 axiom reports pass the standard
+allowlist. The process used 120.99 wall s, 98.77 user s, 4.96
+system s and 6,919,290,880 B maximum RSS (6.44 GiB).
+
+**There is no measured unmerged control in this archive.** Entry
+appears 315 times, Alias29Corners and each of the fifteen
+Alias29Eval members 54 times each. Every occurrence is cached.
+The 337 manifests have no corresponding timed process logs for
+these originals. A cached appearance does not measure a zero cost.
+The much later residual fit in FullScope2752 predates this pilot
+result and prices these same source blobs. Keep that comparison
+separate from the registered TR6 and TR7 scores.
+
+| Shard | Files | Original raw B | Cached occurrences | Later fitted body CPU s | Measured merged body CPU s |
+|---|---:|---:|---:|---:|---:|
+| B003 | 17 | 253330 | 1179 | 116.092438 | 95.77 |
+| B032 | 40 | 188813 | 2551 | 73.319526 | pending |
+| B009 | 72 | 90720 | 4028 | 440.348156 | pending |
+
+The B003 gross CPU of 103.73 s is 5.39 times the TR6 forecast
+of 19.26 s and 2.46 times the TR7 forecast of 42.10 s. The
+body proxy clips the user and system components separately,
+giving 98.77 − 3 + max(0, 4.96 − 6.40) = 95.77 s. The later
+fit overpredicts that by 20.322438 s. It allocates 113.026469 s
+to the fifteen Eval modules alone. There is no reason here to
+multiply all later fitted prices by the TR6 error ratio.
+
+Let U be unmerged actual body time, M the observed merged body
+and P a forecast. The excess M − P is (U − P) + (M − U).
+Without U even the sign of M − U is unknown. For example
+U = 80 and U = 110 give opposite signs with the observed M.
+The forty-file replacement batch includes Eval5206 and Eval5207
+under the Alias29 prefix. Those two observations alone cannot
+identify U for all seventeen modules.
+
+For this partial diagnostic use `ProbeScores2752.py contrast DIR JOB`
+with the usual isolated Python invocation. DIR contains the pinned
+FullScope price file and members extract. In B003, B032, B009
+order, take field seven in WB.360.tsv, keeping the given order
+within each row. Use src at 7804c3cce, checking all 129 blobs
+against price. For each original match the manifest module and
+source SHA-256, check the cache state and absence of a timing
+log. Emit shard, module, blob, bytes and cached count separated
+by spaces with LF. The checker verifies the frozen digests,
+aggregates and each supplied pilot job independently. Continue
+using the three-job protocol for scoring a complete batch.

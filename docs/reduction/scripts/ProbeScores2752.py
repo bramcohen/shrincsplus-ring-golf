@@ -130,7 +130,45 @@ def report(mode, path, plan, rows):
               'MAE',round(sum(map(abs,e))/len(e),4),'RMSE',round((sum(x*x for x in e)/len(e)).sqrt(),4))
 
 
+def contrast(root, jobs):
+    """Score available pilots separately, never certify an incomplete batch."""
+    def lines(file, digest):
+        raw = (root/file).read_bytes()
+        if sha256(raw).hexdigest() != digest:
+            raise ValueError(file)
+        return [r.split() for r in raw.decode().splitlines()]
+
+    price = {(n,h):D(t) for n,h,g,t in lines('price',
+        '5a3c927db7191254ceca5b449a6549055080c64491bcdd484d8229f4eb97be46')}
+    members = lines('members',
+        'a9a36bea83ba2d35a6de67168fc06ded39751c030298e691dc76bf311418b5a8')
+    for name in PILOTS:
+        group = [(n,h,int(b),int(c)) for k,n,h,b,c in members if name=='WholePilot'+k]
+        print(name,len(group),sum(b for n,h,b,c in group),
+              sum(c for n,h,b,c in group),sum(price[n,h] for n,h,b,c in group))
+    seen = set()
+    for directory in jobs:
+        with (directory/'MANIFEST.tsv').open() as src:
+            record, = [r for r in csv.DictReader(src,delimiter='\t') if r['module'] in PILOTS]
+        name = record['module']
+        summary = (directory/'build.out').read_text()
+        if name in seen or not re.search(r'^built \d+ failed 0 ',summary,re.M):
+            raise ValueError('duplicate or unfinished pilot')
+        seen.add(name)
+        if record['sha256'] != PILOTS[name][0]:
+            raise ValueError('different pilot')
+        counts = dict(zip(PILOTS,(21,60,66)))
+        source = (directory/(name+'.lean')).read_text()
+        if len(re.findall(r'^\s*#print axioms ',source,re.M)) != counts[name]:
+            raise ValueError('different probe count')
+        _,_,w,u,s,r,_ = launch(directory,name,record)
+        print(name,w,u,s,r,D(u)+D(s),max(0,D(u)-3)+max(0,D(s)-D('6.4')))
+
+
 if __name__ == '__main__':
+    if len(sys.argv)>=3 and sys.argv[1]=='contrast':
+        contrast(Path(sys.argv[2]), list(map(Path,sys.argv[3:])))
+        raise SystemExit(0)
     if len(sys.argv) not in (3,4):
         raise SystemExit('usage: ProbeScores2752.py forty|fortyb|pilot baseline.tsv [rerun.tsv]')
     mode = sys.argv[1]
