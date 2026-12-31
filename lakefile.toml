@@ -91,6 +91,7 @@ globs = [
   "Uniform2752InteriorJointFar",
   "Uniform2752InteriorJointForestPins",
   "Uniform2752InteriorJointPlainPins",
+  "Uniform2752InteriorJointPiecePay",
   "Uniform2752InteriorJointLookupWords",
   "Uniform2752InteriorJointCellFields",
   "Uniform2752InteriorJointFieldWords",
