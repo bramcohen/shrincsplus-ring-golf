@@ -93,7 +93,7 @@ private theorem header_run (pc : s.pc = hashPC l) (ports : Ports s) :
     rw [mem,if_neg (by rintro rfl; revert ha; decide),if_neg (by rintro rfl; revert ha; decide),
       if_neg (by rintro rfl; revert ha; decide)]
 
-private theorem answer_run (pc : u.pc = hashPC l + 28) (ports : Ports u) (a : BitVec 256) :
+theorem answer_run (pc : u.pc = hashPC l + 28) (ports : Ports u) (a : BitVec 256) :
     ∃ v, Steps Signer.image (writeHash u a) 11 14 v ∧ v.pc = markPC l ∧
       v.getReg .x29 = u.getReg .x29 + 1 ∧ LeafMark.live v (FoldRound.result a) ∧
       RegsPreserved scratch u v ∧
@@ -141,6 +141,8 @@ private theorem answer_run (pc : u.pc = hashPC l + 28) (ports : Ports u) (a : Bi
     simp only [MachineState.writeWords]
     repeat' rw [MachineState.getMem_setMem_ne]
     all_goals rintro rfl; revert hw; decide
+
+#print axioms answer_run
 
 def awayPacket (p : Word) := p.toNat < 0x2000 ∨ 0x2060 ≤ p.toNat ∨ p.toNat = 0x2008
 

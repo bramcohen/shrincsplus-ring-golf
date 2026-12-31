@@ -47,7 +47,7 @@ structure Result (q : Hash) (s u t : MachineState) (p : Word) (f a n : Nat) : Pr
     (z.toNat < a+32*n ∨ a+32*n+32 ≤ z.toNat) →
     (∀ i, (plan q s u f a n).found = some i → z.toNat ≠ i+24) → t.getMem z = s.getMem z
 
-private theorem result (e : Entry s p f a n) (b : Back q s u v p f a n)
+protected theorem result (e : Entry s p f a n) (b : Back q s u v p f a n)
     (d : OwnerTip.Done v t p f a n) : Result q s u t p f a n := by
   have lo := e.frame_lo
   have hi := e.room
@@ -122,6 +122,8 @@ private theorem result (e : Entry s p f a n) (b : Back q s u v p f a n)
   · intro z out sep away old
     exact (keep z sep (by omega) old).trans (b.mem z out (by omega))
 
+#print axioms OwnerMenu.result
+
 /-- The complete path stops at resume or seek. The two cold/hot decisions
 are priced using the flags at entry. The intervening state u is the
 actual root HASH setup, after both child links have been installed. -/
@@ -130,7 +132,7 @@ theorem run (q : Hash) (e : Entry s p f a n) :
       MenuMiss.Path q u t 1 ∧ Result q s u t p f a n := by
   obtain ⟨u,v,prefix',pc,tail,b⟩ := front q e
   obtain ⟨t,finish',d⟩ := OwnerTip.finish e.site.code_at b.toReturned
-  exact ⟨u,t,prefix',pc,tail.trans (.steps finish'),result e b d⟩
+  exact ⟨u,t,prefix',pc,tail.trans (.steps finish'),OwnerMenu.result e b d⟩
 
 theorem priced (q : Hash) (e : Entry s p f a n) :
     PaidSign.Piece image q (fun t => ∃ u, Result q s u t p f a n) s

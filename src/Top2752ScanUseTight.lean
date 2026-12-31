@@ -56,68 +56,8 @@ theorem fresh_turn1 (c : HT3.Matched.Blocks im b) {T : Leaves} {P : Nat} {F le r
         RegsPreserved tipRegs t u ∧ (∀ p, Away P p → u.getMem p = t.getMem p) ∧
         ((u.pc = TopCombine.loc b 324 ∧ out.length + 1 < HT3.Frames.capacity P) ∨
           (u.pc = TopCombine.loc b 351 ∧ out.length + 1 = HT3.Frames.capacity P)) ∧
-        Fair cost ∧ cost.blocks = 1) := by
-  have P8 : P < 824 := by omega
-  have li := h.kl.idx _ (List.getElem_mem hi)
-  have rj := h.kr.idx _ (List.getElem_mem hj)
-  have bl := h.kl.node.bound
-  have br := h.kr.node.bound
-  have cl := h.kl.cap
-  have cr := h.kr.cap
-  have W := wideL P P8
-  have W2 := wideL (2 * P) (by omega)
-  have W3 := wideL (2 * P + 1) (by omega)
-  have eX : (St.tip le).at' Lu[i] = le[Lu[i]].v := by
-    show (le.getD Lu[i] default).v = _
-    rw [List.getD_eq_getElem _ _ li]
-  have eY : (St.tip re).at' Ru[j] = re[Ru[j]].v := by
-    show (re.getD Ru[j] default).v = _
-    rw [List.getD_eq_getElem _ _ rj]
-  have pr := pair_idx c hP hP2 pc h.frame h.env.root h.mode h.env.ports
-    (cc := 2 * HT3.Frames.capacity P) (by omega) h.node fresh h.st
-    (h.env.statics (P / 2) (by omega) (by omega) (by omega)) h.env.tree
-    (.tip le) (.tip re) (li := Lu[i]) (ri := Ru[j]) (by omega) (by omega) x17 x18
-    (by rw [eX]; exact h.kl.node.small _ (List.getElem_mem li))
-    (by rw [eY]; exact h.kr.node.small _ (List.getElem_mem rj))
-    (by rw [eX]; exact (h.kl.node.slots _ li).lo) (by rw [eX]; exact (h.kl.node.slots _ li).hi)
-    (by rw [eY]; exact (h.kr.node.slots _ rj).lo) (by rw [eY]; exact (h.kr.node.slots _ rj).hi)
-  rw [← askB_eq] at pr
-  refine pr.then_steps_var (M := 7) ?_
-  rintro w e cost ⟨wpc, ins, w8, eli, eri, k, hk, rfl⟩ -
-  have hw := h.ins hP hP2 ins (by rw [eli]; omega) (by rw [eri]; omega)
-  have w29 := ins.regs .x29 (by decide)
-  have w31 := ins.regs .x31 (by decide)
-  have cur := hw.cursor hP hP2 room hi (Nat.succ_le_of_lt hj) (w29.trans x29) (w31.trans x31)
-  obtain ⟨u, run, upc, regs2, saved, -, -⟩ :=
-    TopCombine.reuse c.batch.combine (wpc.trans (dest2 b)) cur.writable
-  rw [w8, show slotAt P es.length = TopBatch.w (ptrP P es.length) from rfl] at saved
-  have len : (itemsOf w P out).length = out.length := by simp [itemsOf]
-  have memE : u.mem = (TopBatch.put (TopBatch.put w (outAt P + 4 * out.length)
-      (ptrP P es.length)) (0x92000 + 64 * P + 52) (outAt P + 4 * out.length + 4)).mem := by
-    rw [saved_put cur.ready saved]; simp only [TopBatch.Next.Layout.pos, len]; rfl
-  have regsC : RegsPreserved clob w u :=
-    fun r hr => regs2 r (fun hm => hr ((by decide : ∀ x ∈ [Reg.x8, .x9], x ∈ clob) r hm))
-  have hu := hw.put2 hP hP2 room (l := es.length) (by simp) memE regsC
-  have rem := cur.remaining
-  rw [len] at rem
-  obtain ⟨L1, L2, L3, L4, L5, L6, L7, L8, L9, L10⟩ := lay_facts hP2
-  have vpos : TopBatch.Valid (outAt P + 4 * out.length) := ⟨by omega, by omega⟩
-  have vu : TopBatch.Valid (0x92000 + 64 * P + 52) := ⟨by omega, by omega⟩
-  refine ⟨_, _, u, by split <;> omega, run, ⟨hu, eli, eri, (regs2 .x29 (by decide)).trans w29,
-    (regs2 .x31 (by decide)).trans w31, ?_, ?_, ?_, ?_⟩⟩
-  · intro r hr
-    rw [regs2 r (fun hm => hr ((by decide : ∀ x ∈ [Reg.x8, .x9], x ∈ tipRegs) r hm)),
-      ins.regs r hr]
-  · rintro p ⟨nw, w1, w2⟩
-    rw [getMem_of_mem memE, TopBatch.mem_other _ _ vu p (by omega),
-      TopBatch.mem_other _ _ vpos p (by omega), ins.mem p nw]
-  · by_cases ms : TopCombine.moreSpace w = true
-    · exact .inl ⟨by rw [upc, if_pos ms], rem.mp ms⟩
-    · refine .inr ⟨by rw [upc, if_neg ms], ?_⟩
-      have h1 : ¬ (out.length + 1 < HT3.Frames.capacity P) := fun h => ms (rem.mpr h)
-      omega
-  · exact ⟨Fair.add (fair_cost (by omega) (by omega)) (fair_steps run), rfl⟩
-
+        Fair cost ∧ cost.blocks = 1) :=
+  fresh_turn_counted c hP hP2 h pc room fresh hi hj x17 x18 x29 x31
 
 /-- The steps of one label hit at most. -/
 def hitB (P : Nat) : Nat := 21 * HT3.Frames.capacity P + 74

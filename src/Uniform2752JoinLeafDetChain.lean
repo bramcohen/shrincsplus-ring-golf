@@ -6,8 +6,8 @@ The two runs may differ in the selected-leaf flag (`difference`, read from `chos
 gates only the mark stores at 0x800000.. and their step counts.  So the agreement below never
 mentions x6, x24 or the mark buffer, and each relational lemma takes one flag per run.
 
-* `turn_spec`: one round, rerun through the copied header and answer blocks (private in
-  LowerLeafHash) and pinned to the trace's state by `det`.  The new x13-x15 represent
+* `turn_spec`: one round, rerun through the copied header and shared answer block in
+  LowerLeafHash and pinned to the trace's state by `det`.  The new x13-x15 represent
   `result (h (mkQuery (packet w)))`, where `w` is the state at the header, and `w` is described
   by the state at the mark: registers, the tree word at 0x2008, and the packet words 4-7
   (unchanged in plain chains, loaded from earlier endpoints in fold chains).
@@ -31,8 +31,6 @@ set_option maxRecDepth 19000
 set_option maxHeartbeats 1900000
 
 variable {l : Layer} {h : Hash} {s u : MachineState} {d : Nat}
-
-private def back' : Layer → Result | .ht1 => back1.res | _ => back0.res
 
 private theorem header_run' (pc : s.pc = hashPC l) (ports : Ports s) :
     ∃ u, Steps Signer.image s 7 7 u ∧ u.pc = hashPC l + 28 ∧
@@ -71,51 +69,10 @@ private theorem answer_run' (pc : u.pc = hashPC l + 28) (ports : Ports u) (a : B
     ∃ v, Steps Signer.image (writeHash u a) 11 14 v ∧ v.pc = markPC l ∧
       v.getReg .x29 = u.getReg .x29 + 1 ∧ LeafMark.live v (FoldRound.result a) ∧
       RegsPreserved scratch u v ∧
-      ∀ w : Word, w.toNat < 0x2040 ∨ 0x2060 ≤ w.toNat → v.getMem w = u.getMem w := by
-  let b := writeHash u a
-  have next : b.pc = hashPC l + 32 := by
-    change u.pc + 4 = _
-    rw [pc,BitVec.add_assoc]
-    rfl
-  have dest : b.getReg .x12 = 0x2040 := ports.output
-  have ok : (back' l).obligs b := by
-    cases l <;> simp only [back',Result.obligs,back0.res,back1.res,Oblig.all,
-      Oblig.holds,Addr.eval,E.eval,dest] <;> decide
-  let v := (back' l).st.toState b ((back' l).pc.eval b + (hashPC l + 32 - 4096))
-  have r : Steps Signer.image b 11 14 v := by
-    have sub := CodeAt.sub (hash_at l) 8 11 (by cases l <;> decide)
-    cases l with
-    | ht0 | ht2 => exact symRun_reloc back0 rfl sub b next ok
-    | ht1 => exact symRun_reloc back1 rfl sub b next ok
-  have answer : b.getMem (b.getReg .x12) = a.extractLsb' 0 64 ∧
-      b.getMem (b.getReg .x12 + 8) = a.extractLsb' 64 64 ∧
-      b.getMem (b.getReg .x12 + 16) = a.extractLsb' 128 64 := by
-    rw [dest]
-    unfold b writeHash
-    rw [ports.output]
-    exact ⟨rfl,rfl,rfl⟩
-  refine ⟨v,r,by cases l <;> rfl,by cases l <;> rfl,?_,?_,?_⟩
-  · let q := rv64_remu (b.getMem (b.getReg .x12 + 16)) (b.getReg .x26)
-    have repr : FoldRound.Represents (b.getMem (b.getReg .x12))
-        ((((b.getMem (b.getReg .x12 + 8)) <<< (7 : Nat)) >>> (7 : Nat)) ||| (q <<< (57 : Nat)))
-        (q >>> (7 : Nat)) (FoldRound.result a) := by
-      unfold q
-      rw [answer.1,answer.2.1,answer.2.2,show b.getReg .x26 = 131 from ports.radix]
-      exact FoldRound.result_rep a
-    cases l <;> exact repr
-  · have keep : RegsPreserved scratch b v :=
-      SymState.regsPreserved (st := (back' l).st) (by cases l <;> decide) b _
-    intro x hx
-    exact (keep x hx).trans (by cases x <;> rfl)
-  · intro w hw
-    have noStore : v.getMem w = b.getMem w := by cases l <;> rfl
-    rw [noStore]
-    unfold b writeHash
-    rw [MachineState.getMem_setPC,ports.output]
-    simp only [MachineState.writeWords]
-    repeat' rw [MachineState.getMem_setMem_ne]
-    all_goals rintro rfl; revert hw; decide
+      ∀ w : Word, w.toNat < 0x2040 ∨ 0x2060 ≤ w.toNat → v.getMem w = u.getMem w :=
+  answer_run pc ports a
 
+#print axioms answer_run'
 
 /-- `LowerLeafRound.route`, also returning the plain case and the fold pair. -/
 private theorem route2 {k : Nat} (pc : s.pc = if d < plain l then hashPC l else foldPC l)
