@@ -28,3 +28,35 @@ alphabet input is now pinned at 027fe2d8420f1a2b85bbc220dced730450510188.
 For the complete schedule comparison run docs/reduction/scripts/CachePowers2752.py
 with --all. Historical price scripts require the trial commits listed
 in replay.toml.
+
+## Reconciliation against the selected sources
+
+Run scripts/ProductionTrial2752.py from the repository root using the
+path docs/reduction/scripts/ProductionTrial2752.py. Pass the optional
+arguments of SlicePrice2752 for the frozen inventory comparison.
+
+| Group | Files | Original source B | Prior charge B | Combined source B |
+|---|---:|---:|---:|---:|
+| Front and transport | 54 | 6019554 | 803664 | 182401 |
+| Images | 5 | 225419 | 120362 | 51665 |
+| Alphabet | 2 | 18229 | 12481 | 3448 |
+| Warm data | 1 | 34059 | 23319 | 11686 |
+| Header tickets | 1 | 25056 | 17155 | 9995 |
+| Checked cache | 45 | 1029074 | 261834 | 29956 |
+| Total | 108 | 7351391 | 1238815 | 289151 |
+
+The six sets partition the source diff at 228a314de. The written
+difference is 7062240 B. Only 949664 B can be credited against the
+prior projected route. The 142 historical evaluator files occupy
+983892 B in both trees. The prior cache charge already covers their
+projected contribution. The frozen graph has no issued evaluator
+root and only one incoming client, Alias29CachedRows.
+
+Nine trial roots reach 54 of 56 replaced sources in the frozen graph.
+The tenth, InteriorBandRatesCheck, is outside that inventory. Use
+c1b519f4a on 1b6c24256 for the additional RetainedTransportAll test.
+The archived sources match the two old transport tables and all 11
+frozen callers. The test reuses exactly the two new tables and codec
+from 228a314de. Only 14 axiom queries have been added among the
+callers. This covers the remaining two old sources in the inventory.
+It does not demonstrate a single integrated Lean build.

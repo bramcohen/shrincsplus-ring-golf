@@ -2233,3 +2233,14 @@ sha256 = "efabc46d4fdd1038912841cb14fd7796ba56bd34bdfa3215376be17e6978e2b2"
 [NextFive2752]
 note = "NextFive2752.md"
 missing = "the frozen hand-source inventory, role report and IssuedRoots2752.py"
+
+[ProductionTrial2752]
+note = "ProductionTrial2752.md"
+needs = ["git"]
+commits = [
+    "3e604e076ef0fd7f7ba26669eb44325680d6e0f3",
+    "228a314def3f75e5450d9309f94208e4b0ba7dad",
+    "1b6c2425612319496d2788a0e18fea44dd1d123e",
+    "c1b519f4ad8e1715140b167469a9dea5e8d760b2",
+]
+lines = ["projected 1238815 289151 949664 34408305 853873", "matched retained callers 11"]
