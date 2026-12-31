@@ -167,3 +167,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.141 | Selected HT2 records via common fitted leaf list e94cee8eb pending queue | 2 | astra-w21 | medium | 57813c4ff ReaderSelectedTop2752.md | 0 | +4023 | 0 |
 | W21.142 | Transport selected builder marks to actual reads 4103c9144 pending queue | 2 | astra-w21 | medium | f03247106 ReaderSelectedLower2752.md | 0 | +4028 | 0 |
 | W21.143 | Indexed catalog and paid comparison 57cca3ad6 pending queue | 2 | astra-w21 | medium | d5ee102e3 ReaderBackedPredicate2752.md | 0 | +7369 | 0 |
+| W21.144 | Actual kept bank producer 1ad5fd4d7 pending queue | 2 | astra-w21 | medium | de18c7504 ReaderPaidProducer2752.md | 0 | +8796 | 0 |
