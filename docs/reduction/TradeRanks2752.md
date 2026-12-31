@@ -173,9 +173,9 @@ cannot be claimed from a design that already uses those tightenings.
 | 3.2.3.1 | merge (13,33] in both rows, omit rates 50/52/53 | 0.000003 | 1,170 | 268,230 | 89,410,000,000.00 |
 | H13 | Drop endpoint 13 | 0.0349884033203125 | 1,170 | 265,119 | 7,577,339.20 |
 | 6.2 | strict binary profile | 47 | 42.53485 | 15,000 | 319.15 |
+| 10.7.6.2 | D8→16 regular rows, 56 lanes | 27.15 | 3,996.47 | 0 | 0.00 |
 | 3.2.4 | drop split including middle, compare to tight split | 1.476013 | 60 | 0 | 0.00 |
 | 3.4.4 | raise four projected cuts by two | 0.708087 | 48 | 0 | 0.00 |
-| 10.7.6.2 | D8→16 regular rows, 56 lanes | 27.15 | 3,996.47 | 0 | 0.00 |
 | H194 | 194 sweep brackets | 1.786750 | 896 | -4,096 | -2,292.43 |
 | 6.2.3 | 27 removals | 0.961780548095703125 | 13.33428 | -4,096 | -4,258.77 |
 | H221 | 221 sweep brackets | 0.493100 | 840 | -4,096 | -8,306.63 |

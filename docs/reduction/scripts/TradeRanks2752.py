@@ -1,4 +1,4 @@
-"""Print the return tables from the step census and the ten post-bundling estimates."""
+"""Print the return tables from the resource register and the ten post-bundling estimates."""
 from decimal import Decimal
 from pathlib import Path
 import re
@@ -21,13 +21,16 @@ estimates = [
 
 def read():
     entries, buys = {}, {}
-    for line in (root / 'StepCensus2752.md').read_text().splitlines():
-        if not re.match(r'^\| \d', line):
-            continue
+    ledger = (root / 'ResourceLedger2752.md').read_text()
+    for line in ledger.splitlines():
         cells = [x.strip() for x in re.split(r'(?<!\\)\|', line)[1:-1]]
-        if len(cells) < 14 or cells[-1] == '—':
+        if len(cells) != 7 or not cells[-1].startswith(('spend · ', 'buy · ')):
             continue
         key, flag = cells[0], cells[-1]
+        if key.startswith('G'):
+            key = '10.7' + ('' if key == 'G0' else '.' + key[1:])
+        if not re.fullmatch(r'\d+(?:\.\d+)*',key):
+            continue
         if key in {'6.1.3.1', '10.7.1.1', '10.7.1.4'}:
             continue
         spend, *offers = flag.split(' ↔ ')

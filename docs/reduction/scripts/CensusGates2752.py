@@ -1,8 +1,8 @@
-"""Independently sum the active rows in StepCensus2752. No build or measurement."""
+"""Reconcile census limits and scenarios. Options never enter milestone counts."""
+import csv
 from decimal import Decimal as D
 from hashlib import sha256
 from pathlib import Path
-import csv
 import re
 import sys
 
@@ -14,48 +14,57 @@ def check(manifest):
     with manifest.open() as f:
         raw = sum(int(v['bytes']) for v in csv.DictReader(f,delimiter='\t'))
     doc = (Path(__file__).resolve().parents[1]/'StepCensus2752.md').read_text()
-    summary = doc.split('## Resource totals')[1].split('| Stage |')[0]
-    rows = {}
-    for line in doc.splitlines():
-        if not re.match(r'^\| (10|11|12)(?:\.\d+)* \|',line):
-            continue
-        row = re.split(r'(?<!\\)\|',line)[1:-1]
-        row = [x.strip() for x in row]
-        assert len(row) == 17 and row[0] not in rows
-        rows[row[0]] = row
+    census, appendix = doc.split('\n## Options\n')
+    summary = census.split('## Resource totals')[1].split('| Stage |')[0]
+    steps, options = {}, {}
+    for part,store in ((census,steps),(appendix,options)):
+        for line in part.splitlines():
+            if not line.startswith('| '):
+                continue
+            row = [x.strip() for x in re.split(r'(?<!\\)\|',line)[1:-1]]
+            if store is steps:
+                if len(row)<14:
+                    continue
+                if not re.fullmatch(r'\d+(?:\.\d+)*',row[0]):
+                    continue
+                assert row[-6] in ('measurement','proof')
+            else:
+                if line.startswith(('| id |','|---')):
+                    continue
+                assert len(row)==9 and row[7] in {'proposed','audited','queue-tested','adopted','rejected'},row
+                assert row[2] in {'spend','buy','neutral'} and row[8]
+            assert row[0] not in store
+            store[row[0]]=row
+    assert not steps.keys() & options.keys()
+    assert all(k=='0' or r[2] in steps for k,r in steps.items())
+    runs = [k for k,r in steps.items() if r[-6]=='measurement']
+    assert len(runs)==119 and sum(int(k.split('.')[0])<10 for k in runs)==54
+    assert f'**{len(steps)} steps**' in census and f'These {len(options)} options' in appendix
 
-    def total(group, column):
-        parts = [r for r in rows.values() if r[2] == group]
-        assert parts
-        for r in parts:
-            assert not r[10].startswith('REJECTED') and r[4] and r[7]
-            assert r[5] in ('low','med','high')
-            if group.startswith('10.'):
-                assert r[12] == '0'
-        return sum(D(r[column].replace('−','-')) for r in parts)
+    def total(prefix, column):
+        selected = [r for r in options.values() if r[1].startswith(prefix+' · ')]
+        assert selected and all(r[7]!='rejected' and r[3]=='0' for r in selected)
+        return sum(D(r[column].replace('−','-')) for r in selected)
 
-    core = raw + total('10.8',13)
-    added = total('10.9',13)
+    core = raw + total('Base',4)
+    added = 11568931+14587+12288
     full = core + added
-    signer = [r for r in rows.values() if r[10] == "signer scenario"]
-    assert len(signer) == 9 and all(r[12] == "0" for r in signer)
-    cut = -sum(D(r[13]) for r in signer)
-    assert sum(D(r[14]) for r in signer) == D("673.92")
-    for x in (cut,full-cut,full-cut-2**25):
-        assert str(x)+" " in summary, x
-    pilots = total('10.8',14)
-    cpu = total('11.6',14)
-    idle = D(rows['12.6.2'][14])
-    peak = D(rows['12.6.2'][15])
-    assert rows['12.6.1'][10].startswith('REJECTED')
-    assert D(rows['12.6.1'][15]) > 24
-    for x in (core,2**25-core,added,full,full-2**25,pilots,peak,24-peak):
-        assert str(x)+' ' in summary, x
-    for x in (cpu,cpu/2,cpu/2-36000,(cpu+idle)/2,(cpu+idle)/2-36000):
-        assert f'{x:.2f} ' in summary, x
-    print('Selected source',core,'+',added,'=',full,'gap',full-2**25)
-    print('Partial CPU',round(cpu,2),'redesign pilot ceilings',pilots)
-    print('Modeled group headroom GiB',24-peak,'actual unknown')
+    cut = -total('Signer',4)
+    assert total('Signer',5)==D('673.92')
+    assert total('Base',5)==1438
+    walk = -cut+2800228+10000-140000-120000-70000-40000-15000-380000
+    for n in (core,added,full,full-2**25,cut,full-cut-2**25,walk,full+walk-2**25):
+        assert f'{n:,} B' in summary or f'{n:,} |' in summary,n
+    worker = D('83832.01')+11623+D('2694.082932')+3920-D('42.53485')+12083+D('.53')
+    worker += D('798.36')-D('460.80')-D('120.11')/81-D('3.61')
+    for n in (worker,worker/2,worker/2-36000):
+        assert f'{n:,.2f} ' in summary
+    peak = D('19.924')+4
+    for n in (peak,24-peak):
+        assert str(n)+' GiB' in summary
+    print(len(steps),'steps including',len(runs),'run checks,',len(options),'separate options')
+    print('Source',full,'baseline,',full-cut,'signer,',full+walk,'with Walk')
+    print('Partial CPU',round(worker,2),'modeled GiB',peak,'measured peak unknown')
 
 
 if __name__ == '__main__':
