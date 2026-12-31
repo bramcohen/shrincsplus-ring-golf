@@ -1,12 +1,5 @@
 import Uniform2752FinalPProductStepsR7
-/-!
-Statement and proofs; built by the lead before landing.
-
-Part 8 of 8 of the StepsR chain: a port of `Uniform2752FinalPProductStepsV2` (carbon-a1, never
-built) with the one-block rank step taken as the NAMED INPUT `[Fact (RankStepHolds sharedEBank)]`
-(`Uniform2752FinalPProductRankStep`) in place of `RanksV2.rankGroup_step_le`, from
-`retained_sector_step_le` (part 6) on. Namespace `Uniform2754.ChainDetailed.Product.StepsR`.
--/
+/-! Prove the prefix induction with the narrow rank hypothesis, then specialize it to wide inputs. -/
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 8000000
@@ -27,7 +20,9 @@ noncomputable section
 
 namespace StepsR
 
-variable [Fact (RankStepHolds sharedEBank)]
+namespace Narrow
+
+variable [Fact (RankStepHoldsNarrow sharedEBank)]
 
 /-! ### Backward Stopped-Tree Induction from `j = 11` down to `j = 0` -/
 
@@ -282,7 +277,7 @@ theorem prefix_tree_bound {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
           have hol0 := (ordStatus_early_pools (recOrdStatus K R₀ j)).2.2 (by omega)
           change (Reentry.ChainBins.Group.pool s_kind .older).card = 0
           rw [show Reentry.ChainBins.Group.pool s_kind .older = ∅ from hol0]; rfl
-        exact grouped_sectors_le_scaledCst hk hquota hj s_kind hj0_w0 hr_j
+        exact _root_.Uniform2754.ChainDetailed.Product.StepsR.grouped_sectors_le_scaledCst hk hquota hj s_kind hj0_w0 hr_j
       · -- Some `S_j h₀` is empty: `piFinset S_j = ∅`
         obtain ⟨h₀, hh₀⟩ := Classical.not_forall.mp hne_j
         rw [Finset.not_nonempty_iff_eq_empty] at hh₀
@@ -351,6 +346,44 @@ theorem CstPhysV2_congr_supported (k : Fin 3) {q : ℕ} {Oe₁ Oe₂ : ExactOffe
   rw [if_pos hj11, if_pos hj11]
   have hsub : 11 - (11 - j) = j := by omega
   exact haux (11 - j) (by omega) s (by rwa [hsub]) r
+
+end Narrow
+
+variable [Fact (RankStepHolds sharedEBank)]
+
+theorem prefix_tree_bound {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
+    {q : ℕ} (hq2 : 2 ≤ q) (hq28 : q ≤ 28)
+    {fullLow : Uniform2754.Small.Packed.Low}
+    (hlow : ∀ s < 6, ∀ k' m, k' + m ≤ 28 → ∀ i ≤ k' + m,
+      Reentry.ChainBins.Spill.template s k' m i ≤ fullLow s k' m i)
+    {valT : ℕ → ℕ → ℕ} {scalar0 : ℕ → ℕ} {rad : ℕ → ℕ → ℕ → ℕ}
+    (hcell : checkCellScalar fullLow q (Event.width k) valT scalar0 rad = true)
+    {quota : ℕ → List (ℕ × ℕ × ℕ)}
+    (hquota : checkQuotaTable (Event.width k) q quota = true)
+    (z : Reentry.Core k) {K : Finset (Fin q)} (hK1 : 1 ≤ K.card)
+    {r : ℕ} (hr : r ≤ 48)
+    (j : ℕ) (hj11 : j ≤ 11) :
+    ∀ (Rp : Fin j → Fin q → Reentry.Run),
+      ValidPrefix (Event.width k) K Rp →
+      (∑ a ∈ Fintype.piFinset (recSet k z K (extRun Rp) j),
+        (suffixScoreAtV2 k a (Reentry.coreWord k z) 0 r : ℚ)) ≤
+      prefixFactor k K Rp *
+        prefixApply (Event.width k) K Rp
+          (scaledCst k q (exactOffersOf q (Event.width k) rad quota sharedEBank) j
+            (statusToMix j (recStatus K (extRun Rp) j))) r := by
+  letI : Fact (RankStepHoldsNarrow sharedEBank) :=
+    ⟨narrow_of_rankStep (@Fact.out (RankStepHolds sharedEBank) _)⟩
+  exact Narrow.prefix_tree_bound hk hq2 hq28 hlow hcell hquota z hK1 hr j hj11
+
+theorem CstPhysV2_congr_supported (k : Fin 3) {q : ℕ} {Oe₁ Oe₂ : ExactOffers}
+    (hOe₁ : OffersOK q Oe₁)
+    (hpay : ∀ j < 11, ∀ s, Supported q j s → Oe₁.exactPayment j s = Oe₂.exactPayment j s)
+    (hitems : ∀ j < 11, ∀ s, Supported q j s → Oe₁.exactItems j s = Oe₂.exactItems j s) :
+    ∀ j ≤ 11, ∀ s, Supported q j s → ∀ r,
+      CstPhysV2 k q Oe₁ j s r = CstPhysV2 k q Oe₂ j s r := by
+  letI : Fact (RankStepHoldsNarrow sharedEBank) :=
+    ⟨narrow_of_rankStep (@Fact.out (RankStepHolds sharedEBank) _)⟩
+  exact Narrow.CstPhysV2_congr_supported (Oe₂ := Oe₂) k hOe₁ hpay hitems
 
 omit [Fact (RankStepHolds sharedEBank)] in
 theorem rootSet_piFinset_eq_coreSetFiber (k : Fin 3) {q : ℕ} (z : Reentry.Core k)
