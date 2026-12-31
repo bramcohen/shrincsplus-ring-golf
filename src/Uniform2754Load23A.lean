@@ -5,7 +5,8 @@ set_option maxRecDepth 600000
 set_option maxHeartbeats 600000000
 set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
-@[irreducible] def data : List Tree := earlyTables 16 23
+open scoped Alias29.Integer.Recover.Suggest in
+@[irreducible] def data : List Tree := eval% (Alias29.Integer.Recover.Suggest.eval 16 23 false)
 def a0 := stopAt 23
 theorem A0 : a0 = phase 16 23 0 := rfl
 def b0 := fun k => uniform 16 23 0 k
