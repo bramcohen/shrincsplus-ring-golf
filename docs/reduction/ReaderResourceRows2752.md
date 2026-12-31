@@ -151,3 +151,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.125 | Interior exact source and rounded corollaries 101b15815 pending queue | 2 | astra-w21 | medium | 77224baa9 ReaderExactSource2752.md | 0 | 0 | 0 |
 | W21.126 | Interior suffix flag comparison 15485934d pending queue | 2 | astra-w21 | medium | f5ed3464a ReaderSuffixFlag2752.md | 0 | 0 | 0 |
 | W21.127 | Tagged settlement 942aeba0a raw linked −10167 B without optional budget or −41 B with it pending queue, no compressed credit | 2 | astra-w21 | medium | 3bce50b3c ReaderTransportTagged2752.md | 0 | 0 | 0 |
+| W21.128 | Shared Trio face 9f2138d9b raw linked −12439 B against W21.122 pending queue with no stacked discount | 2 | astra-w21 | medium | 65c4e1767 ReaderTrioFace2752.md | 0 | 0 | 0 |
