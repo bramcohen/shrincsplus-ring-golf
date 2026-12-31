@@ -8828,6 +8828,7 @@ globs = [
   "Uniform2752ReplayCore",
   "Uniform2752ReplayMean",
   "Uniform2752ReplayWide",
+  "Uniform2752RepairClock",
   "Uniform2752ReqCallsGate",
   "Uniform2752ReqCallsPackets",
   "Uniform2752ReqCallsPrice",
