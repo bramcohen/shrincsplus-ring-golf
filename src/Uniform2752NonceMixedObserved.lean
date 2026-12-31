@@ -27,12 +27,7 @@ theorem GoodAt.observed {p : Place} {sk : SecretKey} {q : Hash} {z : Zeros p}
   rw [← size] at path
   have valid := path.valid real ret same
   rw [Ordered.focusedVector] at valid
-  have eq := Ordered.resultAt p (h := Ordered.focused p z q) (b := s) (t := t) (n := n) path.1
-  have ok : Ordered.Checked p (Ordered.focused p z q) s U (Ordered.allowed (vectorAt p z q)) n := by
-    refine ⟨first,upper,?_,?_⟩ <;> rw [eq]
-    · exact cov
-    · exact valid
-  exact (Ordered.checkedAt ok).trans (congrArg some eq)
+  exact Ordered.checkedPrefix path.1 first upper cov valid
 
 #print axioms GoodAt.observed
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
