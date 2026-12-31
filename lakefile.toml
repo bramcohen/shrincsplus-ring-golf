@@ -8555,6 +8555,7 @@ globs = [
   "Uniform2752ProductNative",
   "Uniform2752ProductPacked",
   "Uniform2752ProductPhysical",
+  "Uniform2752ProductQuick",
   "Uniform2752ProductRankPaid",
   "Uniform2752ProductReadout",
   "Uniform2752ProductScalarFold",
