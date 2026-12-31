@@ -137,3 +137,32 @@ the direct arbitrary-usability call as in NonceFreshCarrier2752.
 This application proves no equality of old and fresh masks,
 and makes no claim of a compiled replacement. The physical
 premises and all prices remain unchanged.
+
+## 5. Keep the witnesses when comparing their indices
+
+FreshReview2752 at cbd51b0f6 correctly distinguishes the two
+Nonempty conclusions from a relation between chosen witnesses.
+If that relation is needed, strengthen joint_readout by keeping
+its exact binders through free and replacing its conclusion with
+
+~~~lean
+    ∃ h : ∀ i j, Physical B a installationSeed sites i j,
+    ∃ r : PoolReadout B a sites E,
+    ∃ ρ : Half → Half → Equiv.Perm Ω,
+      ∀ i j w,
+        B.before (ρ i j w) i j = B.lastTable w i j ∧
+        B.coins (ρ i j w) = B.coins w ∧
+        r.pool i j w = p i j (ρ i j w) ∧
+        (h i j).index (ρ i j w) = readIndex (r.pool i j w)
+~~~
+
+Choose h by physicalOfPool on p, ρ by Draw.free and r as in
+§1 using that ρ. The first two conjuncts are the specification
+of ρ. The third holds by the definition of Equiv.trans. For the
+last, physicalOfPool assigns readIndex of its argument as the
+index at SignLogInstalledGridIndex2752:78–81. The third equality
+therefore proves the fourth. Projecting h and r separately gives
+the original conclusion. There is no deduction from independent
+choices back to the strengthened statement. For example two
+permutations on two points with constant observed table and coins
+can have identical observation laws yet disagree on both indices.
