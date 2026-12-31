@@ -158,3 +158,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.132 | Same member layer and ticket comparison 48f281f1c pending queue raw addition section 9 | 2 | astra-w21 | medium | 811ae2fe9 ReaderSameLayer2752.md | 0 | +3379 | 0 |
 | W21.133 | Retained catalog projection 5bb15a7fc pending queue section 5.7 without restoring Pieces | 2 | astra-w21 | medium | 0000c1528 ReaderCatalogProjection2752.md | 0 | +3103 | 0 |
 | W21.134 | Guarded reached catalog and provenance 5a722ceb2 pending queue section 5.7 raw addition | 2 | astra-w21 | medium | 8cc593f10 ReaderReachedCatalog2752.md | 0 | +7185 | 0 |
+| W21.135 | Actual traced receipt and paired owner induction e7c45c1e7 pending queue raw source change | 2 | astra-w21 | medium | 863e1facc ReaderTracedReceipt2752.md | 0 | +23890 | 0 |
