@@ -2268,3 +2268,7 @@ missing = "Requires the twenty MainR modules at 3ebc95883"
 [FrontSplit2752]
 note = "FrontSplit2752.md"
 missing = "Requires the main and extra arms and rowL at 3ebc95883"
+
+[ProductScalarFold2752]
+note = "ProductScalarFold2752.md"
+missing = "Requires Product cuts 06edbfa74 plus generated ChainGuardSeeds"
