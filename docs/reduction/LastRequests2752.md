@@ -57,3 +57,40 @@ path argument never has to reduce a concrete computed child.
 Check both private lemmas and the four existing reports. A report that
 still mentions last_requests as a dependency after a kernel error gives
 no proof credit.
+
+## Follow14 refinement with a variable layer
+
+At 1e9519240 the kernel ran out of memory in both last_dispatch and
+last_requests. A symbolic next and qs alone did not suffice. The first
+failure occurs even without the final path argument. The following
+refinement keeps the concrete layer out of the screen split and avoids
+comparing two independently compiled matches in the final application.
+This is a proposed proof boundary, not a measured diagnosis.
+
+Define `dispatchRequests h a w (l : Fin 4) p qs` to be R(qs) from above
+with **every** layer 3 replaced by l. In particular the entry in the
+some branch now has type `Uniform2752.CountScreen.Draw.Entry l.val`.
+Use the same binder order and types as Reference.dispatch, except that
+qs returns List Query. Define lastRequests by applying dispatchRequests
+at 3 to the explicit topCalls function in the previous section. Its two
+branch values are unchanged, by substitution alone. Do this before
+defining upperRequests so the same constant occurs in every caller.
+
+In the dispatch lemma, bind an arbitrary `{l : Fin 4}` and replace all
+layer arguments in Before, After and dispatch by l. The conclusion is
+`FinishCalls h image s (dispatchRequests h a w l p qs)`. Unfold the two
+dispatch definitions and use the same proof as above, replacing 3 by l
+also in bits, screen and children. The argument is uniform since
+dispatch_calls quantifies over exactly this l and its dependent entry.
+No inequality or case split on l is needed. In particular this proof
+does not instantiate Draw.decode or the layer membership predicate at
+a concrete layer. Reference.dispatch_run already uses such a variable.
+
+Prove the free-child tail separately as above. For last_requests,
+unfold last only in ok and lastRequests only in the goal. Apply the
+polymorphic dispatch theorem at l = 3 with both functions given explicitly,
+ok and the free-child theorem. The success premise and result now have
+literally the same heads as the specialized theorem, dispatch and
+dispatchRequests respectively. No equation between functions by cases
+on a concrete screen is needed. Require named axiom checks for the two
+private lemmas as well as every public theorem before crediting the row.
