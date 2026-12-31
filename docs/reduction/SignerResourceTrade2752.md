@@ -374,3 +374,53 @@ The table withholds those proposals in full. Candidate bytes are
 within names and exclude the spaces priced above. Recount on the
 retained declarations after any pruning. The reserve also covers
 possible splits into smaller scopes. No timing benefit is assumed.
+
+## Buying checking time with packed windows
+
+7.10.2.3 spend · 0 μG / −4.45 s / +6144 B · skip packed blocks
+before decoding signer windows, high timing risk.
+
+Run `python3 -IB docs/reduction/scripts/SignerWindowCosts2752.py BUILDS`.
+In SignOfferZeroCode and SignOfferUpperCode there are 22 concrete
+symbolic runs using OfferZero.region. SignLogRun2752 takes the
+42-word extension by dropping 7964 words. These sources are identical
+at 2d983209f, 7861ba0a8 and 5f12e83796 and in the shared a5lower2
+job at 20261230T150400. Their logs give the following CPU sample.
+
+| Source | User s | System s |
+|---|---:|---:|
+| SignOfferZeroCode | 45.35 | 3.67 |
+| SignOfferUpperCode | 52.80 | 3.88 |
+| SignLogRun2752 | 41.30 | 3.47 |
+
+Factor the list of full 64-word Nat blocks X out of each code
+definition, retaining the short tail T. Let D decode a list of
+blocks by the existing flatMap. For the original drop index i put
+q = min (i / 64) X.length. Replace the dropped list by
+
+    (D (X.drop q) ++ T).drop (i − 64*q)
+
+before taking the same length. Indeed X is its take q followed by
+its drop q. FlatMap preserves that append and the existing length
+lemma gives exactly 64q decoded words on the left. Since 64q ≤ i,
+dropping i removes this prefix and drops the difference from the
+remainder. This includes the short tail and windows crossing blocks.
+Expose this identity as a lemma and rewrite at the placement proofs
+at_region and code_at. Keep symbolic evaluation on the reduced
+expression. Neither the instruction list nor any query changes.
+The shared full-block names of 7.1.1.2 still work in X.
+
+The script checks all 23 windows on the digest-checked inputs.
+Instead of dropping 41672 decoded words, the expression skips
+642 blocks and 584 decoded words in total. This is a count in
+the expression. It is not an interpreter profile. In particular
+kernel sharing or eager evaluation could remove the advantage.
+
+Allow 6144 B of additional source and 6 CPU seconds for the generic
+lemma and changes to consumers. Hold system time fixed. At 10 percent
+of user time in old prefix reduction and 75 percent of that cost
+removed, the saving is 139.45 × 0.10 × 0.75 − 6 = 4.45875 CPU seconds.
+The same assumptions at 20 percent give 14.9175 s, at 5 percent lose
+0.770625 s and at zero lose 6 s. Use no measured time credit until
+a matched build including downstream callers and kernel replay.
+Do not also count the 150.47 CPU seconds as a separate saving.
