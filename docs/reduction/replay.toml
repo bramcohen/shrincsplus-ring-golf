@@ -2244,3 +2244,15 @@ commits = [
     "c1b519f4ad8e1715140b167469a9dea5e8d760b2",
 ]
 lines = ["projected 1238815 289151 949664 34408305 853873", "matched retained callers 11"]
+
+[SelectorPrice2752]
+note = "SelectorPrice2752.md"
+needs = ["git"]
+commits = [
+    "3e604e076ef0fd7f7ba26669eb44325680d6e0f3",
+    "228a314def3f75e5450d9309f94208e4b0ba7dad",
+    "7e3285ac7eab26cb2309238ee5d714f06e6d1773",
+    "bc980c847d69ea01abca4161043aa5f06c43f2bc",
+    "d94caa134b9a7f21655a08c8834d8e1a28516bed",
+]
+lines = ["228a314de 126074 28327 289151 34408305 853873", "d94caa134 16530 11775 163055 34282209 727777"]
