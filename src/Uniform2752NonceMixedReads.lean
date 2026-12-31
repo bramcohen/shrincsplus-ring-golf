@@ -1,3 +1,4 @@
+import ReaderOwnerSides2752
 import ReaderOwnerSideReads2752
 import ReaderOwnerSlots2752
 import Uniform2752NonceMixedHalf
@@ -44,4 +45,23 @@ theorem mixedReads {x : Paid} {y : ℕ} {g : Hash} {L : Finset (Slot (height x.p
       (nl.symm.trans (ok k false)) (nr.symm.trans (ok k true)) hl hr ls lv mw mz lw rw' lz rz
 
 #print axioms mixedReads
+
+open _root_.Alias29.U2752.Signer (OwnerMenu)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Sides tipLimit)
+
+theorem mixedProbeReads {x : Paid} {y : ℕ} {g : Hash} {L : Finset (Slot (height x.p))}
+    {a a₀ b s v : MachineState} (rows : OrdinaryRows x a) (hist : History x.h x.p a L s)
+    (start : LocalSeek x.p y b) (data : MixedData (height x.p) a₀ b s v)
+    (same : vectorAt x.p (physicalZeros x.sk x.h x.p) x.h =
+      vectorAt x.p (Ordered.canonical x.p) g)
+    {w : MachineState} {pc : BitVec 64} {F B N : ℕ}
+    (entry : OwnerMenu.Entry w pc F B N) (limit : N < tipLimit (height x.p))
+    (o : Fin (height x.p).count) :
+    Sides.ProbeReads x.h g x.p (OwnerMenu.args w F B N) o L s v := by
+  intro M c d l r grow i k key
+  have next := grow.advance hist
+  obtain ⟨bound,sq⟩ := mixedSide rows next entry limit (snapshotSize x.p) i k key
+  exact mixedReads rows next start (data.move l r) same o i k bound sq
+
+#print axioms mixedProbeReads
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count

@@ -55,7 +55,7 @@ theorem runBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
   rw [same] at side
   have size := bounds ac e.valid (e.table.bounds e.valid e.degree)
   obtain ⟨l,r,m,M,left,right,post,g1,sub,cost,k,j,x,hx,y,hy,ex,ey,dx,dy,hl,hr,U,V⟩ :=
-    bothBorn q e.valid owner (data.move ac bc) pair size (la.move ac.inputs) (lb.move bc.inputs)
+    bothBorn q (z := q) e.valid owner (ProbeReads.single (data.move ac bc)) pair size (la.move ac.inputs) (lb.move bc.inputs)
       A.pc B.pc A.side side
   have leftPos := (la.move ac.inputs).move U.copy.inputs
   have rightPos := (lb.move bc.inputs).move V.copy.inputs

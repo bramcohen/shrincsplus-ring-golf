@@ -71,12 +71,12 @@ private theorem branch (a : Probe.Tested g i.val s u)
   · rw [if_pos e,if_neg (fun m => iff.mpr m e)]
   · rw [if_neg e,if_pos (iff.mp e)]
 
-theorem routeBorn (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
-    (data : MenuData h s t) (cache : Paired L s t)
+theorem routeBorn (q : Hash) {z : Hash} (valid : Valid g) (owner : g.owner.toNat = o.val)
+    (data : SideReads q z p o i k L s t) (cache : Paired L s t)
     (a : Probe.Tested g i.val s u) (b : Probe.Tested g i.val t v)
     (key : (s.getByte (g.table i.val)).toNat = k.val) (size : Menu.Bounds g s)
     (la : OfferAt p s) (lb : OfferAt p t) :
-    ∃ l r len M, good q ownerStop (.leaf p) u l len ∧ good q ownerStop (.leaf p) v r len ∧
+    ∃ l r len M, good q ownerStop (.leaf p) u l len ∧ good z ownerStop (.leaf p) v r len ∧
       Paired M l r ∧ Cache.Growth q p L M s l ∧ L ⊆ M ∧ halfSlot o i k ∈ M ∧ len + credit M ≤ 72 + credit L ∧
       Arrived g i.val u l ∧ Arrived g i.val v r := by
   have key' : (t.getByte (g.table i.val)).toNat = k.val := by
@@ -95,10 +95,10 @@ theorem routeBorn (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
   rw [if_neg hit] at l r
   obtain ⟨left,lk⟩ := input a valid owner key
   obtain ⟨right,rk⟩ := input b valid owner key'
-  have same := data.move (heapCopy x) (heapCopy y)
+  have same := data.move (heapCopy x) (heapCopy y) grow
   have ok := bounds (heapCopy x) valid size
   obtain ⟨l',r',len,M,pre,post,pair,more,sub,live,cost,first,second⟩ :=
-    HalfPath.fillBothBorn q (g := q) (SideReads.single same) stage hit left right l r lk rk
+    HalfPath.fillBothBorn q same stage hit left right l r lk rk
       (la.move (heapCopy x).inputs) (lb.move (heapCopy y).inputs) (ok.nonce k.val k.isLt) ok.degree
   exact ⟨l',r',len,M,pre,post,pair,grow.trans more,sub,live,cost,arrive a.side owner first,arrive b.side owner second⟩
 

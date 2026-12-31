@@ -86,23 +86,46 @@ private theorem finish {a : MachineState} {n : ℕ} (q : Hash) (hi : j < 2)
       w.trans (arr.regs.trans test.regs)⟩,m⟩
 end
 
-theorem turnBorn (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
-    (data : MenuData h s t) (cache : Paired L s t) (size : Menu.Bounds g s)
+def ProbeReads (q z : Hash) (p : Place) (g : Args) (o : Fin h.count)
+    (L : Finset (Slot h)) (s t : MachineState) :=
+  ∀ {M : Finset (Slot h)} {u v : MachineState},
+    KeptCopy s u → KeptCopy t v → Cache.Growth q p L M s u →
+    ∀ (i : Fin 2) (k : Fin 25), (u.getByte (g.table i.val)).toNat = k.val →
+      SideReads q z p o i k M u v
+
+theorem ProbeReads.move {q z : Hash} {M : Finset (Slot h)} (d : ProbeReads q z p g o L s t)
+    (l : KeptCopy s u) (r : KeptCopy t v) (grow : Cache.Growth q p L M s u) :
+    ProbeReads q z p g o M u v := by
+  intro N a b left right more
+  exact d (Cache.copies l left) (Cache.copies r right) (grow.trans more)
+
+theorem ProbeReads.single {q : Hash} (d : MenuData h s t) : ProbeReads q q p g o L s t := by
+  intro M a b l r _ i k _
+  exact SideReads.single (d.move l r)
+
+#print axioms ProbeReads.move
+#print axioms ProbeReads.single
+
+theorem turnBorn (q : Hash) {z : Hash} (valid : Valid g) (owner : g.owner.toNat = o.val)
+    (reads : ProbeReads q z p g o L s t) (cache : Paired L s t) (size : Menu.Bounds g s)
     (la : OfferAt p s) (lb : OfferAt p t) (i : Fin 2)
     (pc : s.pc = 0x6e00) (pc' : t.pc = 0x6e00) (l : Side g i.val s) (r : Side g i.val t) :
-    ∃ u v n M, good q ownerStop (.leaf p) s u n ∧ good q ownerStop (.leaf p) t v n ∧
+    ∃ u v n M, good q ownerStop (.leaf p) s u n ∧ good z ownerStop (.leaf p) t v n ∧
       Paired M u v ∧ Cache.Growth q p L M s u ∧ L ⊆ M ∧ n + credit M ≤ 88 + credit L ∧
       Advanced g i.val s u ∧ Advanced g i.val t v ∧
       ∃ k, halfSlot o i k ∈ M ∧ ptr g s i.val = addrOf (halfSlot o i k) ∧
         ptr g t i.val = addrOf (halfSlot o i k) := by
   let k : Fin 25 := ⟨_,size.half_index i.val i.isLt⟩
   have key : (s.getByte (g.table i.val)).toNat = k.val := rfl
+  have idc (w : MachineState) : KeptCopy w w := ⟨fun _ _ => rfl,fun _ _ _ => rfl⟩
+  have data := reads (M := L) (idc s) (idc t)
+    (Cache.Growth.stay (idc s) (fun _ _ _ _ => rfl)) i k key
   obtain ⟨a,pre,x⟩ := Probe.test pc valid l i.isLt
   obtain ⟨b,pre',y⟩ := Probe.test pc' valid r i.isLt
   obtain ⟨u,v,n,M,left,right,pair,grow,sub,live,cost,ra,rb⟩ :=
     routeBorn (i := i) q valid owner data cache x y key size la lb
   obtain ⟨u',one,out,mem⟩ := finish q i.isLt pre x left ra
-  obtain ⟨v',two,out',mem'⟩ := finish q i.isLt pre' y right rb
+  obtain ⟨v',two,out',mem'⟩ := finish z i.isLt pre' y right rb
   have post := pair.move (Cache.Keep.region M (t := u') (fun z _ _ => congrFun mem z))
     (Cache.Keep.region M (t := v') (fun z _ _ => congrFun mem' z))
   have more : Cache.Growth q p M M u u' := Cache.Growth.stay
@@ -122,20 +145,20 @@ private theorem link (valid : Valid g) (a : Advanced g 0 s u) (b : Advanced g 1 
     ⟨fun z hz => (e.inputs z hz).trans (f.inputs z hz),
     fun z lo hi => (e.labels z lo hi).trans (f.labels z lo hi)⟩,x,((commonHalf high valid (i := 1) (by decide)).2.symm.trans y)⟩
 
-theorem bothBorn (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
-    (data : MenuData h s t) (cache : Paired L s t) (size : Menu.Bounds g s)
+theorem bothBorn (q : Hash) {z : Hash} (valid : Valid g) (owner : g.owner.toNat = o.val)
+    (reads : ProbeReads q z p g o L s t) (cache : Paired L s t) (size : Menu.Bounds g s)
     (la : OfferAt p s) (lb : OfferAt p t)
     (pc : s.pc = 0x6e00) (pc' : t.pc = 0x6e00) (l : Side g 0 s) (r : Side g 0 t) :
-    ∃ u v n M, good q ownerStop (.leaf p) s u n ∧ good q ownerStop (.leaf p) t v n ∧
+    ∃ u v n M, good q ownerStop (.leaf p) s u n ∧ good z ownerStop (.leaf p) t v n ∧
       Paired M u v ∧ Cache.Growth q p L M s u ∧ L ⊆ M ∧ n + credit M ≤ 176 + credit L ∧
       ∃ k j : Fin 25, ∃ x ∈ M, ∃ y ∈ M, x = halfSlot o 0 k ∧ y = halfSlot o 1 j ∧ 20 ≤ x.2.val ∧ 20 ≤ y.2.val ∧ Cached.Half (addrOf x) ∧ Cached.Half (addrOf y) ∧
         Linked g (addrOf x) (addrOf y) s u ∧ Linked g (addrOf x) (addrOf y) t v := by
   obtain ⟨a,b,n,N,one,two,mid,g1,sub,cost,f,e,k,live,x,x'⟩ :=
-    turnBorn q valid owner data cache size la lb 0 pc pc' l r
+    turnBorn q valid owner reads cache size la lb 0 pc pc' l r
   have first := f.copy valid (by decide)
   have second := e.copy valid (by decide)
   obtain ⟨u,v,m,M,three,four,last,g2,sub',cost',d,c,j,live',y,y'⟩ :=
-    turnBorn q valid owner (data.move first second) mid (bounds first valid size)
+    turnBorn q valid owner (reads.move first second g1) mid (bounds first valid size)
       (la.move first.inputs) (lb.move second.inputs) 1 (f.pc.trans rfl) (e.pc.trans rfl) f.side e.side
   exact ⟨u,v,n+m,M,goodTrans _ _ _ _ _ _ _ _ one three,goodTrans _ _ _ _ _ _ _ _ two four,
     last,g1.trans g2,fun _ hz => sub' (sub hz),by omega,k,j,_,sub' live,_,live',rfl,rfl,by change 20 ≤ 20+25*(0 : Fin 2).val+k.val; omega,by change 20 ≤ 20+25*(1 : Fin 2).val+j.val; omega,x ▸ valid.half (i := 0) (by decide) s,
