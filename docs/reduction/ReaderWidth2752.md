@@ -100,3 +100,55 @@ there are three batches at each of six late steps instead of
 five, three sets of contractions at stage 4, and five full
 batches at earlier steps. Guard evaluations were already
 shared in PB and receive no additional credit.
+
+## Replay result and timing sensitivity
+
+All 33 cell comparisons to the pinned 84-row report and all
+33 independent rational targets pass. All 4200 requests for
+stage 4 contracts on width 32 hit the saved addresses. Output
+SHA256 with LF is
+`f146a118acd11887eecc14965339a18d203a279c431d123c3f5c6436ec6f01f9`.
+The totals are 28079.496725589, 9623.986783155 and 7034.283003746
+μG for mean, fee and fixed diagonal. One run used 77.10 Python
+CPU s versus 108.27 for RS alone. No Lean timing is implied.
+
+|Work|RS|RS with PW|
+|---|---:|---:|
+|Grouped contracts|109490|77246|
+|Edges|1174140|822160|
+|Shift contributions|8508907|5946689|
+|Offers|121539|89283|
+|Merged weighted terms|1641508|1324128|
+|Rows|376365|274809|
+|Guard representatives|13566|13566|
+
+Relative to the original PB budget use
+
+    X = 8930.18 + 1914.59 + 0.20·17238.08 + 3000
+        + 55749.16·(0.50 a·(65462/64080)·77246/844460
+                    + 0.25·89283/376365
+                    + 0.25 b·(62480/62208)·1324128/4572309)
+    Y = X + (X − 8930.18 − 3000 − 9.55)/32.
+
+Keep the original denominators since the physical task still
+covers both widths. With this linear word-length adjustment
+and the missing-cell correction the CPU estimates are
+
+|a|b|RS|RS with PW|Incremental saving|
+|---:|---:|---:|---:|---:|
+|1.5|1|32994.79|29079.05|3915.74|
+|2|1|34898.52|30422.15|4476.37|
+|2|1.5|37489.80|32512.41|4977.39|
+|3|1|38705.97|33108.33|5597.64|
+|3|2|43888.53|37288.86|6599.67|
+
+Use 0 μG, reserve another 16000 B for PW on top of RS and
+Fuse, high integration risk. No savings credited for radius
+source. The 4977.39 s central difference is a sensitivity
+before added proof overhead, not a build result. Against
+31178.9747575 CPU s of hypothetical room after LC18 at r = 0
+the central figure still misses by 1333.44 s. The optimistic
+case leaves 2099.92 s before omissions. Validate cache retention,
+per-stage sharing and peak memory in the queue. Do not combine
+this table with savings for a different stride scheme without
+recomputing counts.
