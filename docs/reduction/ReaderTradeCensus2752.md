@@ -79,6 +79,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.68 | S shared SignImage2752 payload after image trim | 2 | astra-w19 | medium | ReaderSignerData2752.md and scripts/ReaderSignerData2752.py | 0 | −50000 | +5 |
 | W19.69 | S Alias29Alphabet multiplicities outside W19.68 | 2 | astra-w19 | medium | ReaderAlphabetForms2752.md and scripts/ReaderAlphabetForms2752.py | 0 | −10000 | +3 |
 | W19.70 | S FinalP guard histogram literals with SS19 reserve | 2 | astra-w19 | medium | ReaderGuardHist2752.md and scripts/ReaderGuardHist2752.py | 0 | −30000 | +10 |
+| W19.71 | S FastPairs input tables outside W19.69–70 | 2 | astra-w19 | medium | ReaderGuardTables2752.md and scripts/ReaderGuardTables2752.py | 0 | −3000 | +2 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
