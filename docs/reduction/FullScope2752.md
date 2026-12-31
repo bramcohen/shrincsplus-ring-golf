@@ -407,3 +407,11 @@ Keep the forecast frozen. This batch cannot separate merging
 effects from errors in standalone costs. The paired controls
 must be fresh, and the comparison must preserve the clipping
 rule. The registered TR6 and TR7 forecasts remain separate.
+
+## Public and private reach caveat
+
+[PrivateReach2752](PrivateReach2752.md) reconciles the 06:18
+main snapshot at 158812405 layout B with the planned S graph.
+This forecast already assumes replacement of the M1 profiles,
+width replay, high sheets and compact stores. It is conditional
+on those integrations and is not the size of the current root.
