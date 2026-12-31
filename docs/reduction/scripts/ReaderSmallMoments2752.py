@@ -63,6 +63,30 @@ def moments(v,a,b):
     return d
 
 
+def packed(v,a,b):
+    n = len(v)-1
+    if n < 9:
+        return {}
+    base = 1 << 896
+    z = sum(x << (896*(n-i)) for i,x in enumerate(v))
+    pure = 0
+    for i in range(n,-1,-1):
+        pure = pure*base + (z >> (896*i))
+        if i:
+            z = (15*X*(z >> 896)+Y*z) % (1 << (896*i))
+            stats["packed pure"] += 1
+    d = {}
+    for m in range(n+1):
+        i = n-m
+        for k in range(i+1):
+            d[k,m] = (pure >> (896*(i-k))) % base
+        if i:
+            pure = b*(pure % (1 << (896*i))) - (15*b-a)*X*(pure >> 896)
+            assert 0 <= pure < (1 << (896*i))
+            stats["packed mixed"] += 1
+    return d
+
+
 def advance(n,u,date,word):
     skip = 4 if date == 0 else {16:3,32:2,64:1}[u] if date == 1 else 0
     b = 16 - 2**skip
@@ -74,6 +98,7 @@ def advance(n,u,date,word):
     q = [u-1,u-1,u-1,2*(u-1),32*(u-1)][date] if date < 5 else 1
     v = [(word >> (256*i)) % (1 << 256) for i in range(n+1)]
     d = moments(v,a,b)
+    assert d == packed(v,a,b)
     result = 0
     for k in range(n+1):
         N = n-k
