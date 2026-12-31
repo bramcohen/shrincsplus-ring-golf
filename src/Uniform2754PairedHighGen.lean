@@ -1,5 +1,6 @@
 import Uniform2754PairedHighBatch
 import ShrinkHighWords2752
+set_option debug.skipKernelTC false
 namespace Alias29.PairLite.Tape.P2Kernel
 def w10 := cached g10 z10
 def stage9 := sharedBroad 16 9 73 (expand w10)

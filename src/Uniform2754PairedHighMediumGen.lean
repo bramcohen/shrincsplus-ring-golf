@@ -1,5 +1,6 @@
 import Uniform2754PairedHighBatch
 import ShrinkHighWords2752
+set_option debug.skipKernelTC false
 namespace Alias29.PairLite.Tape.P2Kernel.M
 def cache (g : Wide) (z : Nat) : Wide := fun f k =>
   if f<3 ∧ k<51 then read z f k else g f k
