@@ -16,6 +16,7 @@ B = 144
 R = 1 << B
 STRIDE = 55*B
 stats = Counter()
+DENSE = '--dense' in sys.argv
 TOP_SHIFT = B*51
 
 
@@ -70,9 +71,14 @@ def stage(keys,cells,edges,bank,j):
     low = (1 << cell)-1
     window = (1 << (cell-13*B))-1
     ones = window//(R-1)
-    word = sum(1 << (cell*i) for i in range(len(keys)))
-    panels = window*word
-    starts = (R-1)*word
+    if DENSE:
+        # Two adjacent digits per cell suffice for the scalar sums.
+        tops = {s:sum(v << (2*B*i) for i,(v,p) in enumerate(row))
+                for s,row in bank.items()}
+    else:
+        word = sum(1 << (cell*i) for i in range(len(keys)))
+        panels = window*word
+        starts = (R-1)*word
     packed = {s:sum((p & low) << (cell*i) for i,(v,p) in enumerate(row))
               for s,row in bank.items()}
     stats['packed'] += len(packed)
@@ -80,17 +86,32 @@ def stage(keys,cells,edges,bank,j):
     def contract(shape,k,x,y,m,role,older):
         stats['contractions'] += 1
         group = edges.get((shape,role,k,m),())
-        top = flat = acc = 0
+        if DENSE:
+            both = acc = 0
+        else:
+            top = flat = acc = 0
         for a,b,v,f,poly,n in group:
-            p = packed[k+m-a-b,y+b,a,x,older]
-            t = p & starts
-            top += v*t
-            flat += f*t
-            acc += p*poly
+            if DENSE:
+                key = k+m-a-b,y+b,a,x,older
+                both += (v + (f << B))*tops[key]
+                if poly:
+                    acc += packed[key]*poly
+                else:
+                    stats['flatOnly'] += 1
+            else:
+                p = packed[k+m-a-b,y+b,a,x,older]
+                t = p & starts
+                top += v*t
+                flat += f*t
+                acc += p*poly
             stats['edges'] += 1
             stats['shifts'] += n
         assert acc.bit_length() <= 65536
-        return top,((acc >> (B*13)) & panels) + flat*ones
+        if DENSE:
+            assert both < 1 << (2*B*len(keys))
+            return both,acc
+        else:
+            return top,((acc >> (B*13)) & panels) + flat*ones
 
     @cache
     def offers(i,k,d,h,w):
@@ -114,8 +135,15 @@ def stage(keys,cells,edges,bank,j):
         for x in reversed(range(start,min(start+8,d+1))):
             key = shape,k,x,d-x,m,role,older
             v,p = contract(*key)
-            a = (a << STRIDE) + ((v >> (cell*i)) & (R-1))
-            b = (b << STRIDE) + ((p >> (cell*i)) & window)
+            if DENSE:
+                vf = v >> (2*B*i)
+                a = (a << STRIDE) + (vf & (R-1))
+                flat = (vf >> B) & (R-1)
+                b = (b << STRIDE) + ((p >> (cell*i+13*B)) & window) + flat*ones
+                stats['project'] += 1
+            else:
+                a = (a << STRIDE) + ((v >> (cell*i)) & (R-1))
+                b = (b << STRIDE) + ((p >> (cell*i)) & window)
         # Four top copies let the same shift serve both projections.
         two = a + (a << B)
         return b + ((two + (two << (2*B))) << TOP_SHIFT)
