@@ -69,3 +69,25 @@ RetainAssembly. Recheck closure if selecting the separate
 WarmDirect2752 or ChainRadiusProofJointShiftLightBulk routes,
 which import Rows or Bulk pieces independently. Keep the older
 files available outside the selected submission.
+
+## CW2 for the actual terminal supplier
+
+Correction at main 339386afd. The S count above is valid for
+the two roots alone. WalkTerminalCaps2752 uses paidThree at q=3.
+RetainWalkInputs2752 therefore needs ShiftLightBulk, whose
+threeGroupLe uses upperCellBound, frontMenu and backMenu from the
+three imports BulkCell, BulkFronts and BulkRears under
+Uniform2754ChainWarmProof. Restore the closure of those imports
+before counting. This returns 38 modules. In particular the 33
+F and G leaf certificates remain necessary on that route.
+
+Use the same LocalFourNatural edit. Drop only Uniform2752ChainWarmFour
+and Uniform2754ChainWarmProof with suffix empty, BulkTail, Invoice,
+Rows or Q3*. Q3Data was already absent on main. This drops 23 S
+names, 22 tracked sources and lake entries, 59019 raw bytes,
+54914 modeled and 35601 excluding setup. Credit **25000 B**,
+0 μG and 176.69 residual CPU seconds plus r for Q3Data. Under
+unchanged LB packing only, add 12 whole bundles or 69.12 seconds.
+This replaces CW in the integrated model. Check RetainWalkInputs2752
+in addition to the S and Retain roots. The independent WarmDirect2752
+alternative still needs Rows. Keep outside the selected closure.
