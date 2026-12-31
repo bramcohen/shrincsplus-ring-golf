@@ -84,6 +84,10 @@ if '--direct' in sys.argv:
             for n in ('Alias29TreeDigits','SignHalfUpper2752')))
     print('histogram',*(measure(ref,'Uniform2752FinalPGuardHistReplay')
                        for ref in ('07cc29e1e','dc89429af')))
+    print('tiles and seeds',measure('a3a956713','Alias29PinWeightData'),
+          measure('7377c550e','Uniform2754SmallSeed'),
+          measure('0829321d1',' '.join('Uniform2754SmallBuilt'+str(i) for i in range(6))),
+          measure('0829321d1','ShrinkSmallPlane2752')-measure('7377c550e','ShrinkSmallPlane2752'))
     print('frontier',*(measure('21c252e51',name)-measure('8c645b4c8',name)
           for name in ('SignGiveUpCover2752','Top2752ScanPackets')))
     print('narrow',measure('58be7ded5',nr,'Uniform2752FinalPProduct')-
@@ -130,7 +134,7 @@ rows=[
     ('History',1613817,1613817-28238+5172+3396-34023-55353+347+2140,952501),
     ('Gap',848793,848793-401259+140513+2652+955-7093+1,597820),
     ('Replay',695072,695072-513729+213624,490830),
-    ('OtherFTS',6562741,6562741-157928+1791+1732+2325+6821-154995+111055-93268+26069-62537-5023-36979+8735-162445+63362-22164+6632-52981+458-31438+21512,6562741),
+    ('OtherFTS',6562741,6562741-157928+1791+1732+2325+6821-154995+111055-93268+26069-62537-5023-36979+8735-162445+63362-22164+6632-52981+458-31438+21512-15671+1996-24655+5780-12505+2151+179,6562741),
     ('Shared',0,9092+10708+26403+8762+6782+8*26403,272971),
 ]
 for name,n in [('Tree',3955236),('Programs',11176301),('Reduction',7299387),
