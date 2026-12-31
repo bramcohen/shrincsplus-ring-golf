@@ -48,3 +48,8 @@ without the direct floors. The remaining branches and header
 dictionary are unchanged. Keep the selection, validity and budget
 checks. The calculation is a proposal only, with no new assumption
 about the physical price or the consumer's evaluation cost.
+
+Run `python3 -I -B docs/reduction/scripts/LaterPolynomial2752.py SRC`
+where SRC contains Uniform2752RetainedDated.lean and
+Uniform2752RetainedArithmetic.lean at 1db8df402. The replay prints
+`10134 144` for the total and the unfloored mismatch count.
