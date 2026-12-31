@@ -100,7 +100,7 @@ The two options are alternatives and cannot both claim the savings.
 
 ## Direction and compatibility
 
-The direction of 7.8.5.5 is neutral. A positive change spends μG
+The register labels 7.8.5.5 as spend at zero μG. A positive change spends μG
 and a negative change buys μG. Reconstructing the very same table
 has change zero in both directions. In a combined plan add this
 saving once if the 23 literal lists are still present. A competing
