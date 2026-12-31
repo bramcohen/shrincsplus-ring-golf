@@ -7,14 +7,14 @@ set_option linter.unusedVariables false
 def a8 := s7.a
 def t8 := fetch data 16
 theorem q8 : Tree.test a8 t8 = true := by
-  apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> decide +kernel
+  apply Tree.join <;> apply Tree.join <;> decide +kernel
 #print axioms q8
 def s8 := s7.advance data (by decide +kernel) q8
 #print axioms s8
 def a9 := s8.a
 def t9 := fetch data 18
 theorem q9 : Tree.test a9 t9 = true := by
-  apply Tree.join <;> decide +kernel
+  decide +kernel
 #print axioms q9
 def s9 := s8.advance data (by decide +kernel) q9
 #print axioms s9

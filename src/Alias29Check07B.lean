@@ -8,7 +8,7 @@ set_option linter.unusedVariables false
 def s0 : CheckedStage 7 0 := ⟨v0,a0,V0,A0⟩
 def t1 := fetch data 2
 theorem q1 : Tree.test a1 t1 = true := by
-  apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> decide +kernel
+  apply Tree.join <;> apply Tree.join <;> decide +kernel
 #print axioms q1
 def s1 := s0.advance data (by decide +kernel) q1
 #print axioms s1
