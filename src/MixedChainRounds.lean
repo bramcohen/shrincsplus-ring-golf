@@ -1,7 +1,7 @@
 import VerificationChainCounts
 
 /-! Count exactly how often the nine absorbing chains can need a
-pair selection in the 2,752 schedule. The verifier must admit at least
+pair selection in the 2,752 schedule. The verifier must accept at least
 the covering words. Only the signer may use the two-start limit. -/
 
 namespace Alias29.U2752.VerifyChains.Mixed

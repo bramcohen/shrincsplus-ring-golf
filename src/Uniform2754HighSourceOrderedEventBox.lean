@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventFinal
 import Uniform2754HighSourceInitial
 /-!
-`bucket_factor` in the box form (amine-s1).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+`bucket_factor` in the box form (amine-s1).  DRAFT, UNTESTED (not built).  All proofs are explicit.  Additive.
 
 * `lawB H out zc` : the unnormalised helper laws of a box `H`: `none` the point mass at `zc` (the degenerate cover), `some i` the law `z ↦ P(H i, out = z)` (mass `P(H i)`).
 * `box_factor` : for every `G` on joint outcomes,
