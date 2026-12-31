@@ -78,3 +78,28 @@ are in 28 isolated parser providers. The remaining 26 are in entries
 substrings relab and extern, including public theorem names. Preserve
 the names and the original parser definitions pending review. The
 full digest describes generated source, without a build result.
+
+## Root reports
+
+An independent body comparison against the int3m/n source inventory
+with low16 overlaid finds all 9683 member bodies in order, allowing the
+three documented binder edits. Of these, 9178 match the original flat
+source SHA256, 488 are low16 files and 17 are nested sources. The
+per-helper counts agree for all 33666 option commands, 743 local notation
+commands and 20749 axiom reports. The 41 root files contribute 444 reports.
+
+SecurityClose2752 is in ReaderPack41E960. Its four theorems have no
+explicit axiom reports in the original file. To request these reports,
+pass --full --report-probes with the path to a new directory separate
+from the helper output. Use just one probe per queue run. The original
+probe imports all 41 roots on low16. The packed probe imports the
+17 corresponding helpers. Compare the output for the four fully
+qualified names. Do not include the probes in submission size accounting.
+
+| Probe | SHA256 |
+|---|---|
+| ReaderPack41OriginalReports.lean | 8e193dda34be60310b4a824f1c3ffa404dcf7f9cbfbc55fbb5f61f9287b06ffa |
+| ReaderPack41PackedReports.lean | 4d4d9021ff6634230ac0f1dd667493153d6be3fdb737834e2bdbeeba75f41572 |
+
+Source preservation alone does not establish successful elaboration,
+axiom equality or timing. Those require queue results.

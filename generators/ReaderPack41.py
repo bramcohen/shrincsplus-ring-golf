@@ -250,16 +250,34 @@ def emit(out, groups, ends, bodies, imports, full):
     return index
 
 
+def report_probes(index, directory):
+    """Write separate queue probes. Never mix the two declaration sets."""
+    owner = {m: name for name, members in index.items() for m in members}
+    names = ('complete', 'low_bill', 'low_bill_of_ticks', 'security')
+    reports = ''.join(f'#print axioms Alias29.U2752.images2752_{n}\n' for n in names)
+    directory.mkdir(parents=True, exist_ok=False)
+    for mode, roots in [('Original', ROOTS), ('Packed', dict.fromkeys(owner[r] for r in ROOTS))]:
+        probe = directory / f'ReaderPack41{mode}Reports.lean'
+        data = (''.join(f'import {m}\n' for m in roots) + reports).encode()
+        probe.write_bytes(data)
+        print(probe.name, hashlib.sha256(data).hexdigest())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('sources', type=Path, nargs='*')
     parser.add_argument('--full', action='store_true')
     parser.add_argument('--index', type=Path)
+    parser.add_argument('--report-probes', type=Path)
     args = parser.parse_args()
+    if args.report_probes and not args.full:
+        parser.error('--report-probes requires --full')
     bodies, imports = read_sources(args.sources)
     groups, ends = make_plan(bodies, imports)
     index = emit(args.output, groups, ends, bodies, imports, args.full)
+    if args.report_probes:
+        report_probes(index, args.report_probes)
     if args.index:
         args.index.write_text(json.dumps(index, indent=2) + '\n')
 
