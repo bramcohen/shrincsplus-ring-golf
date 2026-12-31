@@ -27,7 +27,7 @@ noncomputable section
 
 namespace StepsR
 
-variable [Fact (RankStepHolds sharedEBank)]
+-- Both rank routes use these six lemmas before choosing the retained step.
 
 theorem mix_foldl_val_gen (m role older w1 d1 s1 e1 : ℕ)
     (mix : List (ℕ × ℕ × ℕ)) (a3 : List ExactRawTerm)
