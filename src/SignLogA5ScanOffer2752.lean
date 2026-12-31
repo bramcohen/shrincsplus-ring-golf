@@ -53,8 +53,8 @@ theorem ScanCaller.post (a : ScanCaller d s)
 theorem RootScan.offer (f : RootScan h place d c s t u v (p::xs) q)
     (l : ScanCaller d s) (r : ScanCaller d t) (used : Occupied d c s (s.getReg .x20))
     (pass : t.getReg .x7 = s.getReg .x7) (side : t.getReg .x14 = s.getReg .x14)
-    (src : t.getReg .x20 = s.getReg .x20) (twins : t.getReg .x26 = s.getReg .x26) :
-    OwnerWalk h place u v (atOffer d u) (atOffer d v) 5 ∧
+    (src : t.getReg .x20 = s.getReg .x20) (twins : t.getReg .x26 = s.getReg .x26) (oracle : Hash := h) :
+    OwnerWalk h place u v (atOffer d u) (atOffer d v) 5 oracle ∧
     Roots d c (atOffer d u) (atOffer d v) ∧
     Station (rootTree d) (atOffer d u) ∧ Station (rootTree d) (atOffer d v) := by
   have off : OffCursor s u ∧ OffCursor t v := f.out.off l.scan.root
@@ -62,7 +62,7 @@ theorem RootScan.offer (f : RootScan h place d c s t u v (p::xs) q)
   obtain ⟨rv,station'⟩ := r.post f.out.right off.2
   have pc : u.pc = d.seek+176 := f.pc.trans (if_neg (by simp))
   have unchanged (x : MachineState) : HeapOnly x (atOffer d x) := fun _ _ => rfl
-  have walk := OwnerWalk.ordinary h place (unchanged u).stable (unchanged v).stable
+  have walk := OwnerWalkFor.ordinary h oracle place (unchanged u).stable (unchanged v).stable
     (offerSteps pc lu) (offerSteps (f.out.pc.trans pc) rv) le_rfl le_rfl
     (by change ¬ Direct.inside Issue.OwnerExit.windows (rootTree d).base; cases d <;> decide) rfl
   have eq : CommonWrite u v (atOffer d u) (atOffer d v) := fun _ a => a

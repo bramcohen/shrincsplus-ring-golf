@@ -35,6 +35,7 @@ theorem cursorLive (f : OffCursor s u) {x : Word} (live : Occupied d c s x) :
 structure RootScan (h : Hash) (p : Place) (d : Height) (c : ℕ → ℕ)
     (s t u v : MachineState) (xs : List Word) (q : Word) : Prop where
   walk : OwnerWalk h p s t u v 14
+  across : ∀ g, OwnerWalkFor h g p s t u v 14
   dryLeft : ∃ i, Dry h s u i ∧ i ≤ 14
   dryRight : ∃ j, Dry h t v j ∧ j ≤ 14
   out : Scanned (scanning d s) (scanning d t) u v xs
@@ -59,7 +60,8 @@ theorem rootScan (h : Hash) (p : Place) (frames : PairedInventory d c s t)
     left right li rj outside out.pc
   have first := drySteps (Issue.OwnerExit.stopped h left outside) left
   have second := drySteps (Issue.OwnerExit.stopped h right (by rw [out.pc]; exact outside)) right
-  refine ⟨u,v,walk,⟨i,first,li⟩,⟨j,second,rj⟩,out,pc,off_frames off.1 off.2 frames,
+  have mixed (g : Hash) := OwnerWalkFor.ordinary h g p walk.left walk.right left right li rj outside out.pc
+  refine ⟨u,v,walk,mixed,⟨i,first,li⟩,⟨j,second,rj⟩,out,pc,off_frames off.1 off.2 frames,
     fun x hx => cursorLive off.1 (live x hx),?_⟩
   rintro x ys rfl
   have used : ∀ z ∈ x::ys, Stores.OwnerOffer.Entry z := fun z hz => (live z hz).entry frames.left

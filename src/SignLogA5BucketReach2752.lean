@@ -54,8 +54,8 @@ structure Continuations (P : MachineState → MachineState → Prop) (x : Paid) 
 variable {x : Paid} {d : Height} {c : ℕ → ℕ} {q : Word} {s t u v : MachineState}
 
 theorem BucketState.empty (st : BucketState d c s t [] q)
-    (scan : RootScan x.h x.p d c s t u v [] q) :
-    ∃ i j, OwnerWalk x.h x.p u v i j 4 ∧ Moved d c u v i j := by
+    (scan : RootScan x.h x.p d c s t u v [] q) (oracle : Hash := x.h) :
+    ∃ i j, OwnerWalk x.h x.p u v i j 4 oracle ∧ Moved d c u v i j := by
   have pc : u.pc = d.seek+204 := scan.pc.trans (if_pos rfl)
   have node : u.getReg .x4 = 0x101040 :=
     (scan.out.left.regs .x4 (by unfold scratch; decide)).trans st.left.caller.scan.root
@@ -66,7 +66,7 @@ theorem BucketState.empty (st : BucketState d c s t [] q)
       scan.out.right.regs .x13 (by unfold scratch; decide)]
     exact st.right.step.trans (st.step.trans st.left.step.symm)
   obtain ⟨i,j,walk,inv,a,b,f,g,e,z,w⟩ :=
-    emptyWalk x.h x.p scan.frames pc (scan.out.pc.trans pc) node node' same
+    emptyWalk x.h x.p scan.frames pc (scan.out.pc.trans pc) node node' same oracle
   exact ⟨i,j,walk,inv,a,b,f,g,e,z,w⟩
 
 #print axioms BucketState.empty

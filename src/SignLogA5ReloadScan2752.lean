@@ -38,10 +38,10 @@ theorem Active.scan (a : Active d s) (e : Stores.OwnerOffer.Entry (supply s))
   · rw [selected,if_neg nz,same]
     exact chain.keep rfl
 
-theorem walk (h : Hash) (p : Place) (l : Active d s) (r : Active d t) :
-    OwnerWalk h p s t (reload d s) (reload d t) 19 := by
+theorem walk (h : Hash) (p : Place) (l : Active d s) (r : Active d t) (oracle : Hash := h) :
+    OwnerWalk h p s t (reload d s) (reload d t) 19 oracle := by
   have keep (x : MachineState) : HeapOnly x (reload d x) := fun _ _ => rfl
-  exact OwnerWalk.ordinary h p (keep s).stable (keep t).stable l.run.1 r.run.1 le_rfl le_rfl
+  exact OwnerWalkFor.ordinary h oracle p (keep s).stable (keep t).stable l.run.1 r.run.1 le_rfl le_rfl
     (by rw [l.run.2]; cases d <;> decide) (r.run.2.trans l.run.2.symm)
 
 theorem advanced (node : s.getReg .x4 = 0x101040) (wr : Write s u (incWord s)) :
@@ -63,15 +63,15 @@ theorem advanced (node : s.getReg .x4 = 0x101040) (wr : Write s u (incWord s)) :
 theorem emptyWalk (h : Hash) (p : Place) (inv : PairedInventory d c s t)
     (pc : s.pc = d.seek+204) (pc' : t.pc = d.seek+204)
     (node : s.getReg .x4 = 0x101040) (node' : t.getReg .x4 = 0x101040)
-    (same : t.getReg .x13 = s.getReg .x13) :
-    ∃ u v, OwnerWalk h p s t u v 4 ∧ PairedInventory d c u v ∧ u.pc = d.seek ∧ v.pc = d.seek ∧
+    (same : t.getReg .x13 = s.getReg .x13) (oracle : Hash := h) :
+    ∃ u v, OwnerWalk h p s t u v 4 oracle ∧ PairedInventory d c u v ∧ u.pc = d.seek ∧ v.pc = d.seek ∧
       Write s u (incWord s) ∧ Write t v (incWord t) ∧ field v 24 = field u 24 ∧
       field u 28 = 0 ∧ field v 28 = 0 := by
   obtain ⟨u,left,lu,a,_⟩ := advance pc node
   obtain ⟨v,right,rv,b,_⟩ := advance pc' node'
   obtain ⟨f,i,zero⟩ := advanced node a
   obtain ⟨g,j,zero'⟩ := advanced node' b
-  exact ⟨u,v,OwnerWalk.ordinary h p (cursorStable f) (cursorStable g) left right le_rfl le_rfl
+  exact ⟨u,v,OwnerWalkFor.ordinary h oracle p (cursorStable f) (cursorStable g) left right le_rfl le_rfl
     (by rw [lu]; cases d <;> decide) (rv.trans lu.symm),off_frames f g inv,lu,rv,
     a,b,by rw [j,i,same],zero,zero'⟩
 
