@@ -32,4 +32,19 @@ theorem transportSpec_all (e : ℕ) (he : e ∈ MiddleBand.endpoints false (four
   · exact spec_of_triples triples20 hj' hb
   · exact spec_of_triples triples33 hj' hb
 
+#print axioms transportSpec_all
+#print axioms tables_cert
+#print axioms wireBill_le
+#print axioms spec_of
+#print axioms spec_of_triples
+#print axioms triples1
+#print axioms triples13
+#print axioms triples2
+#print axioms triples20
+#print axioms triples3
+#print axioms triples33
+#print axioms triples4
+#print axioms triples5
+#print axioms triples8
+
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff.Board
