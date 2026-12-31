@@ -341,9 +341,6 @@ theorem evL (x : Word) (k : Nat) (hk : k < 64) : BinOp.sll.eval x (BitVec.ofNat 
   show x <<< (_ % 64) = _; rw [bv_ofNat_toNat_of_lt (by omega), Nat.mod_eq_of_lt hk]
 theorem evR (x : Word) (k : Nat) (hk : k < 64) : BinOp.srl.eval x (BitVec.ofNat 64 k) = x >>> k := by
   show x >>> (_ % 64) = _; rw [bv_ofNat_toNat_of_lt (by omega), Nat.mod_eq_of_lt hk]
-macro "sr_ev" b:ident : tactic => `(tactic| simp only [Result.obligs, SymState.toState_getMem, $b:ident, Oblig.all, Oblig.holds, memEval, Addr.eval, E.eval, evA, evN,
-  evL _ 48 (by decide), evL _ 32 (by decide), evL _ 3 (by decide), evL _ 1 (by decide), evR _ 45 (by decide), evR _ 48 (by decide), hlA, riA, mwA, BitVec.add_zero])
-
 /-- `m2_hl`: one entry. The word before `x6` is the last word of the entry. -/
 theorem lH1 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc = ad b 189) {w e : Word} (hw : s.getMem (s.getReg .x6 + 18446744073709551608#64) = w)
     (he : s.getReg .x31 + hlA w = e) (h1 : Ok (s.getReg .x6 + 18446744073709551608#64)) (h2 : Ok e) (h3 : Ok (s.getReg .x30 + 18446744073709551608#64)) :
@@ -354,8 +351,8 @@ theorem lH1 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc 
       ∀ a, t.getMem a = if a = e then s.getReg .x5 else if a = s.getReg .x30 + 18446744073709551608#64 then s.getMem e else s.getMem a := by
   subst hw; subst he
   refine ⟨_, ⟨symRun_reloc ms2H1 rfl (CodeAt.sub hc 189 11 (by decide)) s hpc (by
-      sr_ev ms2H1.res; exact ⟨h3, h2, h1⟩), ?_, SymState.regsPreserved rfl s _⟩,
-    (rfl), (rfl), (rfl), fun a => by sr_ev ms2H1.res⟩
+      simp only [Result.obligs, SymState.toState_getMem, ms2H1.res, Oblig.all, Oblig.holds, memEval, Addr.eval, E.eval, evA, evN, evL _ 48 (by decide), evL _ 32 (by decide), evL _ 3 (by decide), evL _ 1 (by decide), evR _ 45 (by decide), evR _ 48 (by decide), hlA, riA, mwA, BitVec.add_zero]; exact ⟨h3, h2, h1⟩), ?_, SymState.regsPreserved rfl s _⟩,
+    (rfl), (rfl), (rfl), fun a => by simp only [Result.obligs, SymState.toState_getMem, ms2H1.res, Oblig.all, Oblig.holds, memEval, Addr.eval, E.eval, evA, evN, evL _ 48 (by decide), evL _ 32 (by decide), evL _ 3 (by decide), evL _ 1 (by decide), evR _ 45 (by decide), evR _ 48 (by decide), hlA, riA, mwA, BitVec.add_zero]⟩
   rw [SymState.toState_pc]; dsimp only [ms2H1.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl
 
 /-- `mm_loop`: end test. -/
@@ -372,11 +369,11 @@ theorem lM1 (hc : CodeAt image b CODE_ms_mark) (s : MachineState) (hpc : s.pc = 
       ∀ a, t.getMem a = if a = e then s.getReg .x5 &&& s.getReg .x14 else s.getMem a := by
   subst hw; subst he; subst hn; subst ha
   refine ⟨_, ⟨symRun_reloc ms2M1 rfl (CodeAt.sub hc 10 17 (by decide)) s hpc (by
-      sr_ev ms2M1.res; exact ⟨hne, h3, h2, h1⟩), ?_, SymState.regsPreserved rfl s _⟩,
+      simp only [Result.obligs, SymState.toState_getMem, ms2M1.res, Oblig.all, Oblig.holds, memEval, Addr.eval, E.eval, evA, evN, evL _ 48 (by decide), evL _ 32 (by decide), evL _ 3 (by decide), evL _ 1 (by decide), evR _ 45 (by decide), evR _ 48 (by decide), hlA, riA, mwA, BitVec.add_zero]; exact ⟨hne, h3, h2, h1⟩), ?_, SymState.regsPreserved rfl s _⟩,
     by
       refine (SymState.toState_getReg _ s _ .x5).trans ?_
       refine Eq.trans (b := E.eval s (E.ld (E.bin .add (E.bin .sll (E.bin .add (E.reg .x5) (E.c 18446744073709551615#64)) (E.c 3#64)) (E.c 0x172000#64)))) rfl ?_
-      sr_ev ms2M1.res, fun a => by sr_ev ms2M1.res⟩
+      simp only [Result.obligs, SymState.toState_getMem, ms2M1.res, Oblig.all, Oblig.holds, memEval, Addr.eval, E.eval, evA, evN, evL _ 48 (by decide), evL _ 32 (by decide), evL _ 3 (by decide), evL _ 1 (by decide), evR _ 45 (by decide), evR _ 48 (by decide), hlA, riA, mwA, BitVec.add_zero], fun a => by simp only [Result.obligs, SymState.toState_getMem, ms2M1.res, Oblig.all, Oblig.holds, memEval, Addr.eval, E.eval, evA, evN, evL _ 48 (by decide), evL _ 32 (by decide), evL _ 3 (by decide), evL _ 1 (by decide), evR _ 45 (by decide), evR _ 48 (by decide), hlA, riA, mwA, BitVec.add_zero]⟩
   rw [SymState.toState_pc]; dsimp only [ms2M1.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl
 
 end Alias29.Images.FieldTree.Sr
