@@ -159,3 +159,28 @@ record every substring match excluded from the command counts.
 ### `relab` (5 lines)
 
 - `ShrincsGolfCandidate/Bgs4/Ext2899/AdaptivePoissonDom` lines 729, 732, 748, 754, 758
+
+## Historical inputs outside main
+
+The additional recovered Radius inputs had three custom commands across
+17,119 bytes. These are separate from the main counts above.
+
+- `Uniform2754ChainRadiusProofJointFrontAll22` blob `f96718c4e0998958200d840b10d85a784c912384` line 30 defined `allFront22`.
+- `Uniform2754ChainRadiusProofJointSpecial22` blob `d75642250b72d800c17453e4a485a0cb8a9d5d96` lines 83 and 85 defined `isolatedWord` and `isolatedWords`.
+
+At ddc0c08df48441a28386bf4645e1d006e87db718 the scan of the 72 port
+files has zero hits. The replacements use Mathlib's `eval%` to propose
+values. The original `compute` is partial. The obligations compare the
+proposed literals with the payment functions. The source contains 23
+`firstGuard` checks and 112 `bill10` or `bill11` checks with `decide +kernel`.
+These are source checks. Queue validation is separate.
+
+For the outstanding historical `SignLogRetainedOrder2752` lookup, the
+scanner found zero hits in each of the following versions. Match by blob
+before counting one of them toward a particular closure.
+
+| Commit | Blob | Bytes |
+|---|---|---:|
+| af8e2d3d9 | 16814fc3daabbbeb8d71ed70503e45e582c8766e | 9714 |
+| ee1e4466a | 396ad5139aa1e54be784005067cff955c3f61148 | 9364 |
+| b82cd6f54 | 2ae5d54dde9c1c254e3f8d0ee7a8056b946be6c5 | 9310 |
