@@ -4491,6 +4491,7 @@ globs = [
   "ReaderProbeClasses2752",
   "ReaderProbeFlow2752",
   "ReaderProbeMass2752",
+  "ReaderProbeSeed2752",
   "ReaderReleaseRows2752",
   "ReaderReleaseTrace2752",
   "ReaderResidual2752",
