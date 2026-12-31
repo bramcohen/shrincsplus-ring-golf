@@ -1,10 +1,10 @@
 # Proof steps for security at 2,752 bytes
 
-**5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5103 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
 **Milestone D reached.** All proof rows are at stage 4 or higher. Integrated Lean verification and resource checks remain separate.
 
-**Run checks pending** 123 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
+**Run checks pending** 124 of 125 across 54 supplier and 71 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
 The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
 
@@ -43,6 +43,25 @@ This forecast covers the existing core and signer, additional written modules an
 The [row tags](FullScope2752.md) cover 4,189 steps including 810 guesses. The allocation is a target. The historical estimates below have narrower scope.
 
 **KTC adopted for submission packaging only.** Development builds keep full kernel checking. The packaged build defers checking to compulsory fresh comparator replay. With a placeholder 30% share removed, projected wall falls by 25,835 s. A replay failure can still invalidate the submission.
+
+### Main reach versus the S forecast
+
+| Scope | Source B | Gap to 33,554,432 B | Requires S |
+|---|---:|---:|---|
+| Main 1c37db3f2, current two-root reach after layout | 158,812,405 | +125,257,973 | No |
+| S, planned two-root graph before structural cuts and minification | 53,042,366 | +19,487,934 | Yes |
+| Full central submission above | 74,664,543 | +41,110,111 | Yes |
+| Full central after all ranked cuts, conditional | 61,110,406 | +27,555,974 | Yes |
+
+The first two rows use different processing passes. Their difference is
+not a measured saving. [Current reach](PrivateReach2752.md) includes
+28,313,352 public and 130,499,053 private bytes. [S ports](SPorts2752.md)
+are prerequisites for the 53,042,366 B component of raw S plus signer
+(11,595,806 B additional), hence for the combined 46,911,215 B structural
+and 32,358,288 B net lines. The 2,446,856 B direct and 37,057,112 B
+support lines deduplicate against S and must be recomputed if S changes.
+The 2,762,287 B proof allowance and 40,000 B packaging charge carry no
+direct S saving. No full main packaging measurement is available.
 
 ### Historical partial baseline
 
@@ -100,7 +119,7 @@ are targets. Observations from the same run are shared across checks.
 |---|---|---:|---:|---:|
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
-| 2 | Estimate or numbers checked | 0 | 123 | 123 |
+| 2 | Estimate or numbers checked | 0 | 124 | 124 |
 | 3 | Paper written | 0 | 0 | 0 |
 | 4 | Paper audited | 2745 | 0 | 2745 |
 | 5 | Lean written | 1444 | 0 | 1444 |
@@ -110,7 +129,7 @@ are targets. Observations from the same run are shared across checks.
 |---|---:|
 | low | 2837 |
 | med | 1759 |
-| high | 506 |
+| high | 507 |
 
 ## Coverage by section
 
@@ -129,7 +148,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 8. Payment and ring read | 154 | 0 | 92 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
 | 10. Source size | 230 | 0 | 7 | 0 | 1 | 201 |
-| 11. Checking time | 222 | 0 | 3 | 1 | 7 | 198 |
+| 11. Checking time | 223 | 0 | 3 | 1 | 8 | 199 |
 | 12. Peak memory | 216 | 0 | 3 | 0 | 2 | 194 |
 
 
@@ -4432,7 +4451,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | class | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|
-| 8 | Transport the sign agreement, fits and launch implications together from the trial at the installed table given the reached opening and catalog supply in 5.6.4 | 1.1 | 4 | W12 | high | L | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and [TrialScope](TrialScope2752.md) and §5.6 · [TrajectoryReview2752](TrajectoryReview2752.md) (conditional) · eight paper rows audited at a61eb857f6 · FS R-Read×2 1287 B / 0.711 s / 6.55 GiB | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8 | Transport the sign agreement, fits and launch implications together from the trial at the installed table given the reached opening and catalog supply in 5.6.4 | 1.1 | 4 | W12 | high | L | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and [TrialScope](TrialScope2752.md) and §5.6 · [TrajectoryReview2752](TrajectoryReview2752.md) (conditional) · eight paper rows audited at a61eb857f6 · 1d4fcd5e1d · FS R-Read×2 1287 B / 0.711 s / 6.55 GiB | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1 | Set the visit predicates and call budget of the capped trial | 8 | 5 | W12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 · FS R-file 215 B / 0.063 s / 6.42 GiB | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.1 | Realize an agreed signing step on the actual draw from OnDraw and advance | 8.1 | 4 | W12 | low | S | [SelectedWriter](SelectedWriter2752.md) · reviewed by W22 · FS R-Read×0.5 322 B / 0.178 s / 6.55 GiB | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.1.1 | Use Common.on_cell at the underlying reference row and chosen column | 8.1.1 | 5 | W12 | low | S | [RowGate](RowGate2752.md) and ReaderMeasureDestination2752 at `db06cde4d` · FS R-file 1525 B / 0.972 s / 6.54 GiB | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
@@ -5163,6 +5182,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 11.9 | Measure paired Mathlib cuts against matched full-import controls · I12 or I3 | 11 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f · NonceMathFrontier2752 532ff007a · NonceMathClients2752 e82999175 | paired G0 | I3 −353.51 CPU s sensitivity on 667 affected launches | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 | 11.9.1 | Check ordinary replacement imports and replay all affected clients with the same statements and axioms | 11.9 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | G0 · 8000 B allowance | seven entry files · no coverage inference from cached names | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 | 11.9.2 | Compare user, system and wall time per affected launch through comparator replay | 11.9 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | included in 11.9 | 0.53 CPU s per launch sensitivity · I5 gives no marginal credit | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
+| 11.10 | Inventory and remove every custom elab, macro and syntax declaration and use from submission reach | 11 | 2 | W17 | high | M | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · JointPropose22 terminalWords and downstream consumers · W17 MainScan2752 04c5320c3 and [SyntaxReach2752](SyntaxReach2752.md) | zero remaining | 92 commands in 69 main files · 42 in 33 forecast files · replacement costs unknown | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 
 ## 12. Peak memory
 
@@ -5387,7 +5407,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 548 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 558 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5921,7 +5941,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W17.BP2 | Bins positions · alternative to BF | neutral | 0 | −4556883 | 212.63568 | high | proposed | W17 · FrontPayload2752 b633c6274 · BP2 is bins BP · SingleKernel2752 f7e094f88 |
 | W21.100 | 128-bit lanes after W21.84 | neutral | 0 | 16000 | −50 | high | proposed | W21 · ReaderRadix2752 b7a8cf855 |
 | W21.101 | Depth ten guard bank after W21.89–91 · direct reads below 4096 only | neutral | 0 | 10000 | −10 | high | proposed | W21 · ReaderSmallGuard2752 42e6fa4cb |
-| W17.FC | Front consumer pointwise audit · no separate credit | neutral | 0 | 0 | 0 | high | audited | W17 · FrontConsumer2752 37f927081 |
+| W17.FC | Front consumer pointwise audit · no separate credit | neutral | 0 | 0 | 0 | high | audited | W17 · FrontConsumer2752 37f927081 · 18c6f0a85 · FrontBinsReplay2752 f378a170b and arithmetic 613be6896 |
 | W17.PT | Paired Walk tags after RP | neutral | 0 | 26000 | −169.342560 | high | proposed | W17 · WalkPairedTags2752 9b44b7df1 · SingleKernel2752 f7e094f88 |
 | W19.75 | Guard g0 and g8 intervals after W19.73 | neutral | 0 | 18000 | 0 | high | proposed | W19 · ReaderGuardRanges2752 edd17197d |
 | W19.76 | SmallSeed from alphabet | neutral | 0 | −18000 | 20 | high | proposed | W19 · ReaderSeedForms2752 1ba602fb7 |
@@ -5932,7 +5952,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.78 | Alias29Pooled branches if retained | neutral | 0 | −6000 | 3 | med | proposed | W19 · ReaderPooledForms2752 95eca6500 |
 | W19.79 | Alias29Pooled compatibility if retained | neutral | 0 | 5000 | 0 | med | proposed | W19 · ReaderPooledScan2752 19dcc3ab6 |
 | W19.80 | Alias29Weights Horner if retained | neutral | 0 | 4000 | 0 | med | proposed | W19 · ReaderExpHorner2752 fb3fc6569 |
-| W21.105 | Three rounded main walks after W19.19 excluding W19.05 | neutral | 0 | −300000 | 70 | high | proposed | W21 · ReaderFrontBlocks2752 0612043c3 |
+| W21.105 | Three rounded main walks after W19.19 excluding W19.05 | neutral | 0 | −300000 | 70 | high | proposed | W21 · ReaderFrontBlocks2752 0612043c3 on bramcohen/astra-w21-measure |
 | W21.106 | Retained front menu IDs and signed triples | neutral | 0 | −120000 | 40 | high | proposed | W21 · ReaderMenuPages2752 46a72b9dc |
 | W21.107 | Shared bin masks after W17.BP2 | neutral | 0 | −170000 | 40 | high | proposed | W21 · ReaderBinDirectory2752 1eb76f561 |
 | W23.FC | Rate-independent field cap · remove 600 width-zero walks, keep width 320 | neutral | 0 | ? | ? | high | proposed | W23 · [FrontCap2752](FrontCap2752.md) 142383db8 |
@@ -5940,6 +5960,16 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.81 | Single denominator per 84-term contact bill if retained | neutral | 0 | 5000 | 0 | med | proposed | W19 · ReaderContactBill2752 826ba7b72 |
 | W21.109 | Clipped erasure product per live BP2 column · fold g≤d into field zero | neutral | 0 | 22000 | −60 | high | proposed | W21 · ReaderBinProduct2752 060b80020 · BinSharing2752 |
 | W21.110 | Textual axiom command coverage only | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderProbeCoverage2752 b148036f5 |
-| W22.I21 | Fresh timing and merged pilot reconstruction · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 8acdf6a0b |
-| W23.FM | Aggregate mass cap instead of FC · omit zero-width checks and walk at 288 | neutral | 0 | ? | ? | high | proposed | W23 · [FrontMass2752](FrontMass2752.md) |
-| W23.FR | Parallel ceiling division after FM · replace scalar rounding in W21.105 | neutral | 0 | ? | ? | high | proposed | W23 · [FrontRound2752](FrontRound2752.md) |
+| W22.I21 | Fresh timing and merged pilot reconstruction · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 8acdf6a0b · 9c7c2a12 · NonceFreshTiming2752 ffbe816a0 |
+| W23.FM | Aggregate mass cap instead of FC · omit zero-width checks and walk at 288 | neutral | 0 | ? | ? | high | audited | W23 · [FrontMass2752](FrontMass2752.md) · independent paper audit e1f9423dda |
+| W23.FR | Parallel ceiling division after FM · replace scalar rounding in W21.105 | neutral | 0 | ? | ? | high | audited | W23 · [FrontRound2752](FrontRound2752.md) · independent paper audit e1f9423dda |
+| W21.111 | Reader replay inventory · no build credit | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderReplayAudit2752 d732e7153 |
+| W22.I22 | Isolated timing controls · measurement only, never merge | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 deb73dd04 · NonceFreshTiming2752 ffbe816a0 |
+| W23.DR | Donor row deltas before overlap · conditional forecast saving 460139 B | neutral | 0 | −850000 | ? | med | proposed | W23 · [SizeRoutes2752](SizeRoutes2752.md) · independent ReaderDonorAudit2752 d80c359b3 |
+| W21.112 | Aggregate-only integer audit of all 600 walks and block payloads | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderWalkAudit2752 4e4ed642f |
+| W23.MS | Row equality certificate within W19.36 instead of W19.45 · reprice on integration | neutral | 0 | 0 | 0 | high | proposed | W23 · [MarkStripe2752](MarkStripe2752.md) · independent ReaderStripeAudit2752 1b6a56fc6 |
+| W21.113 | ScalarSplit audit and original axiom command gaps | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderSplitAudit2752 5a7457bae and ReaderScalarLogs2752 52202ea81 · probes included ef4b2500e |
+| W23.UH | Uniform heavy supplier in H221 instead of the recorded split · 11836710 B break-even, no saving booked | neutral | 0 | ? | ? | high | proposed | W23 · [UniformHeavy2752](UniformHeavy2752.md) 49ff499f9 · conditional consumer 91d409e0a |
+| W23.PB | Paired replays · at most 1837868 raw B on the specified cuts, replacement inequalities open | neutral | 0 | ? | ? | high | proposed | W23 · [PairedBudget2752](PairedBudget2752.md) ac242414f at unchanged prices |
+| W21.114 | Static port batch audit and review drift checks | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderPortAudit2752 9fea16cef · coordinated exceptions 9a5d4d7ed |
+| W22.I23 | Alias port static integration · already charged in S | neutral | 0 | 0 | 0 | high | proposed | W22 · bramcohen/astra-w22-port-alias e5218de4e |

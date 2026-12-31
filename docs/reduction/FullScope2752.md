@@ -29,7 +29,7 @@ classes, 425 use the reader class as a proxy for nonce work and
 625 add no Lean. Of 1,444 stage 5 rows, 643 use reference rates,
 385 are guesses, 13 use measured shares and 403 add no charge.
 The 789 validated rows remain in the target infrastructure. The
-124 measurement checks are separate. Zero for B or Z means no
+125 measurement checks are separate. Zero for B or Z means no
 additional job. A zero CPU component on an arithmetic file means
 the family computation is already charged.
 
@@ -407,3 +407,11 @@ Keep the forecast frozen. This batch cannot separate merging
 effects from errors in standalone costs. The paired controls
 must be fresh, and the comparison must preserve the clipping
 rule. The registered TR6 and TR7 forecasts remain separate.
+
+## Public and private reach caveat
+
+[PrivateReach2752](PrivateReach2752.md) reconciles the 06:18
+main snapshot at 158812405 layout B with the planned S graph.
+This forecast already assumes replacement of the M1 profiles,
+width replay, high sheets and compact stores. It is conditional
+on those integrations and is not the size of the current root.

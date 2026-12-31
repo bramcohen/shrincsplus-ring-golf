@@ -5,7 +5,7 @@ width-zero walk for each of 30 indices. Replace these 600
 checks by 30 bounds on the existing bin tables. Keep the 600
 width-320 walks and all their rounded comparisons. This works
 with individual literals or the block approach of
-ReaderFrontBlocks2752 at 0612043c3. The following is a paper
+ReaderFrontBlocks2752 at 0612043c3 on bramcohen/astra-w21-measure. The following is a paper
 proof and a check on the original data. No runtime credit yet.
 
 ## Statement
