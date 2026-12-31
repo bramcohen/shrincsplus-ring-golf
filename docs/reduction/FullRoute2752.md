@@ -1,10 +1,10 @@
 # Full route after the nine fold trials
 
-**The current conditional route is 37,475,729 B, or 3,921,297 B over
+**The current conditional route is 37,396,834 B, or 3,842,402 B over
 32 MiB.** Meeting every original [FoldPlan](FoldPlan2752.md) target
 would still leave 6,164,407 B to save. With the measured source substitutions
 below, matching the accepted shell would still leave
-674,507 B to save.
+595,612 B to save.
 
 The first six lines reconcile the input to the allocation. Sum only
 the rows between the allocation line and the total. All sizes are B.
@@ -25,7 +25,7 @@ column measures a linked submission.
 | 3 [FinalP and ProductScalar](ProductGroups2752.md) | 5,515,114 | 1,969,462 | 1,711,840 | Rank trial plus mask cut |
 | 4 [Retained arithmetic, donor and rank](RetainedSupply2752.md) | 3,637,490 | 845,345 | 1,294,379 | Generated source and helpers measured, substitution conditional |
 | 5 InteriorBand and InteriorFold | 1,583,554 | 859,557 | 666,321 | Pool and scaled adapter, conditional |
-| 6 LargeFirst and HighSource | 1,874,430 | 1,784,250 | 1,017,303 | Book proposals and shared decoder |
+| 6 LargeFirst and HighSource | 1,874,430 | 1,705,355 | 1,017,303 | Books, rolling bounds and shared decoder |
 | 7 OrdinaryHistory and OutsideTriple | 1,613,817 | 1,594,147 | 952,501 | Edge replacement and history helper |
 | 8 IncompleteD and LatePrefix | 848,793 | 591,654 | 597,820 | Packed ranks and two helpers |
 | 9 Cached execution and PairedLow/High | 695,072 | 394,967 | 490,830 | Cache proposals, paired costs held |
@@ -36,8 +36,8 @@ column measures a linked submission.
 | Reduction shell | 7,299,387 | 6,555,681 | 7,299,387 | Shell trials including 1,246,076 unwritten |
 | Support | 950,431 | 888,797 | 950,431 | Word and leaf interfaces |
 | Assembly | 161,129 | 161,129 | 161,129 | Includes allowances |
-| **Full route** | **58,155,384** | **37,475,729** | **39,718,839** | Conditional |
-| **Above 33,554,432** | **24,600,952** | **3,921,297** | **6,164,407** | Conditional |
+| **Full route** | **58,155,384** | **37,396,834** | **39,718,839** | Conditional |
+| **Above 33,554,432** | **24,600,952** | **3,842,402** | **6,164,407** | Conditional |
 
 ## Conditional changes since the first four designs
 
@@ -67,6 +67,12 @@ helper reuse. No μG or build-time credit.
   Charge the 913 B decoder at 0f0858b95 once across stages
   5 and 6, plus 2,268 for [carrier inversion](CarrierInverse2752.md)
   7f08d4bf5. No savings assumed for the inverse itself.
+  [Rolling bounds](RollingExtrema2752.md) 3be20c474 replaces
+  34,099 + 34,097 + 29,661 by 18,962, saving 78,895 against
+  discounted allocations. Both receipt tables increase weakly
+  and the covering archive decreases weakly. This requires client
+  validation on the changed values, including the margin and
+  threshold tests. No additional credit for the original literals.
 * 7. Replace 28,238 by 5,172 for [backward edges](OutsideBackward2752.md)
   25db2a550 and charge 3,396 for the history helper 9a90e5fb3.
 * 8. Replace 401,259 by 140,513 for [rank suppliers](IncompletePacked2752.md)
@@ -170,18 +176,18 @@ graph](PrivateReach2752.md). Only a fresh reachable closure can price
 their incremental contribution. No separate cut for old profile
 literals, Fusion, selection witnesses, minification or pruning is added.
 Holding Chain instead of assuming its design allowance raises the
-current gap to 7,882,554 B. Spending the unused Front allowance would
+current gap to 7,803,659 B. Spending the unused Front allowance would
 add another 170,657 B. Compare [roles](RoleComparison2752.md) on the
 same basis before replacing the shell figure.
 
 Run `python3 -I -B docs/reduction/scripts/FullRoute2752.py`. The 19
 lines have SHA256
-`f86bbdd65ef8fbf3ecb8c6cb23b20d4995b293a60a4d9eb8975bb4b2f612868c`.
+`7d8a5349f95b70dda5517e9239ebe113b40e7186e4708fe7b863d8c43b8daa8d`.
 With the Git trees present, append `--recount` for Int3 or
 `--recount --int3b` for the subsequent 86 additions and 13 edits.
 Use `--recount --int3c` for c1134dff0, changing only the scalar E
 wrapper to the eight imports at 6e0acc182. Its cut dependencies
 were already on the integration branch and in the forecast.
 
-Use `--direct` for the twelve recent Git size checks. See the separate
+Use `--direct` for the thirteen recent Git size checks. See the separate
 [unwritten interfaces](ShellInterfaces2752.md) for design limits.
