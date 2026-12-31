@@ -2331,7 +2331,7 @@ sha256 = "5054865038b62ecd1064075a35c42b102f25e0302105d473027a2f97a8a321dd"
 [FullRoute2752]
 note = "FullRoute2752.md"
 line_count = 19
-sha256 = "c49fe15f637c276dac89bfdbbc1c53ced4f5c25db98ba45c1941744d7954f691"
+sha256 = "00d05e2e91dd3d273af2d54237cbdf9435be670287711ad3c435e70b897f2238"
 
 [ShellTrials2752]
 note = "ShellTrials2752.md"
@@ -2371,7 +2371,7 @@ sha256 = "b99b736371dc6717baf0065c3f1f1ef14c6b0054de2452883690da0481816ce7"
 [ShellInterfaces2752]
 note = "ShellInterfaces2752.md"
 line_count = 7
-sha256 = "a89330c1ffeeee959f14529af3da40e090abbb82c984ca4a7f85c0eecec5325f"
+sha256 = "7214c2f00ed97ff55eb7cbd262fb11969fcf51bc1f1d77effd5e0c2d844834e5"
 
 [FrameLeaves2752]
 note = "FrameLeaves2752.md"
