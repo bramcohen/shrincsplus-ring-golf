@@ -104,3 +104,43 @@ The only dropped Uniform2752 modules are FinalPCellDiagAligned,
 FinalPCellDiagAlignedMain and FinalPProductAssemblyStore. The old
 loose-fee Store remains independently available. The theorem
 quotes_empty exposes all three negative branches together.
+
+## Contract before maximizing over w
+
+Cost 0 μG, same tables, same selected_exactRad_le statement.
+The old check took a separate maximum over w for each survivor
+index. The physical statement has a single w for the entire sum.
+At q,u,b,k let N=q−k, p=num u b, d=den u b and
+D=d^N 111^N yCommonDen(u,b,q,k). Precompute once per row
+
+    F[m] = ∑_{z=0}^q yInt(fullLow,u,b,q,k,m,z) T[b+1,z]
+
+for m=0 through N. For each w=0 through N check just
+
+    ∑_{i=0}^w ∑_{j=0}^{N−w} selPairInt(p,d,N,w,i,j) F[i+j]
+      ≤ T[b,k] D.
+
+This expression equals the scanned selected value times
+d^N 100^w 111^(N−w) yCommonDen(u,b,q,k) 2^244.
+Indeed i+j≤N, so the array read is exact. The existing
+yInt_div_eq and exactRad_eq_sum_q give the radius with denominator
+yCommonDen times 2^244. The identity selPairInt_eq gives the two
+selection coefficients after the remaining denominator is cleared.
+Distribute multiplication over the two sums. Dividing the right
+side by this same positive factor gives T[b,k] (111/100)^w / 2^244,
+as required. The check is sufficient even for tables on which
+the former stronger check would fail.
+
+For previously certified inputs, group terms by i+j=m, interchange
+the finite sums, and majorize each survivor coefficient by its old
+maximum. All T are natural numbers. Thus every formerly accepted
+row passes. This argument is one-way and makes no change to the
+numerator, denominator, radii, root or guard conventions.
+
+Across the 40 cells and 11 blocks, the old loops have 76,251,296
+selector equality tests and 26,936,019 selector-matrix products.
+The new loops have 1,757,371 survivor products and 4,067,228
+selector pairs. For each k these counts are respectively
+(N+1) P, (N+1)^2(q+1), (N+1)(q+1), P with
+P = sum over w of (w+1)(N−w+1). These are operation counts.
+Kernel time and peak memory require queue measurements.
