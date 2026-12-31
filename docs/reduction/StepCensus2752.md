@@ -1,20 +1,24 @@
 # Proof steps for security at 2,752 bytes
 
-**3293 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**3295 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+
+**Working toward milestone A.** 288 steps at stages below 1 still block it.
+
+A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means all paper arguments have been audited.
 
 | Stage | Evidence | Steps |
 |---|---|---:|
-| 0 | Unresolved stub | 326 |
-| 1 | Approach known | 516 |
+| 0 | Unresolved stub | 288 |
+| 1 | Approach known | 554 |
 | 2 | Estimate or numbers checked | 213 |
 | 3 | Paper written | 406 |
 | 4 | Paper audited | 101 |
-| 5 | Lean written | 1010 |
+| 5 | Lean written | 1012 |
 | 6 | Lean validated on main | 721 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 1703 |
+| low | 1705 |
 | med | 1247 |
 | high | 343 |
 
@@ -25,7 +29,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | Section | Steps | Stubs | Written (5) | Validated (6) | High risk | Terminal at 1–5 |
 |---|---:|---:|---:|---:|---:|---:|
 | 0. Scope | 1 | 0 | 0 | 0 | 1 | 0 |
-| 1. Security and its inputs | 699 | 4 | 78 | 430 | 49 | 223 |
+| 1. Security and its inputs | 699 | 0 | 78 | 430 | 49 | 227 |
 | 2. Physical cache and menu | 286 | 28 | 185 | 0 | 26 | 172 |
 | 3. Heavy bill | 505 | 15 | 191 | 25 | 28 | 360 |
 | 4. Measure and lookup | 318 | 81 | 62 | 0 | 84 | 84 |
@@ -33,10 +37,10 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 6. Retained, interior and late bills | 667 | 27 | 65 | 263 | 45 | 288 |
 | 7. Image and signer | 265 | 9 | 194 | 0 | 32 | 175 |
 | 8. Payment and ring read | 10 | 6 | 0 | 0 | 1 | 0 |
-| 9. Comparisons between trials | 67 | 9 | 1 | 0 | 37 | 42 |
-| 10. Source size | 35 | 13 | 7 | 0 | 0 | 8 |
-| 11. Checking time | 30 | 9 | 3 | 0 | 0 | 10 |
-| 12. Peak memory | 20 | 8 | 3 | 0 | 0 | 5 |
+| 9. Comparisons between trials | 69 | 5 | 3 | 0 | 37 | 47 |
+| 10. Source size | 35 | 0 | 7 | 0 | 0 | 21 |
+| 11. Checking time | 30 | 0 | 3 | 0 | 0 | 19 |
+| 12. Peak memory | 20 | 0 | 3 | 0 | 0 | 13 |
 
 
 ## Reading the census
@@ -104,6 +108,21 @@ memory cap with no swap. Section 12 tracks both individual module peaks
 and the concurrent verifier group. No complete
 measurement of the integrated closure is available. The projected
 Product graph at `a647c8cea` contains 38 ChainBins modules.
+
+Use one clean checkout and one root manifest for all three measurements.
+Compare generated files to the committed digests, resolve imports to the
+deployed paths, sort and deduplicate paths, and count raw bytes and parent
+directories. Check the maximum file size separately. For each bundled
+module compare its imports, exported names and axiom reports with the
+unbundled version. Count redirects and common decoders once.
+
+For time and memory, separate clean jobs from cache hits by matching the
+manifest to the successful module reports. Compare module costs only on
+the intersection. Use elapsed time from clean build start to successful
+kernel replay for the wall limit. Measure the verifier group peak in the
+same run, including mapped files. Inspect swap and out-of-memory events
+and require successful exits in all phases. A failed or missing module
+leaves the measurement open. A method at stage 1 supplies no measurement.
 
 
 ## 0. Scope
@@ -670,9 +689,9 @@ Product graph at `a647c8cea` contains 38 ChainBins modules.
 | 1.6.3.33.3 | Bound feeRoot by its column target at load 25, width 32 for CellDataV.tbounds | 1.6.3.33 | 6 | astra-w23 | low | S | [Uniform2752ColumnsTBoundsCells](../../src/Uniform2752ColumnsTBoundsCells.lean) |
 | 1.6.4 | Use the three column sums of ColumnsTargets | 1.6 | 6 | astra-w23 | low | S | [Uniform2752ColumnsTargets](../../src/Uniform2752ColumnsTargets.lean) |
 | 1.6.5 | Validate the memory-safe replacement for the scalar and store proofs on both roots | 1.6 | 1 | astra-w23 | med | S | bramcohen/astra-w23-product `6263f64d0` |
-| 1.6.5.1 | Check the folded scalar selector on the compiled cell inputs | 1.6.5 | 0 | astra-w23 | low | S | bramcohen/astra-w23-product `6263f64d0` |
-| 1.6.5.2 | Check the store assembly at empty aligned set | 1.6.5 | 0 | astra-w23 | low | S | bramcohen/astra-w23-product `6263f64d0` |
-| 1.6.5.3 | Check the rebuilt narrow rank consumer | 1.6.5 | 0 | astra-w23 | low | S | bramcohen/astra-w23-product `6263f64d0` |
+| 1.6.5.1 | Run the scalar cell modules with the folded selector and compare their exported statement names with the consumers | 1.6.5 | 1 | astra-w23 | low | S | bramcohen/astra-w23-product `6263f64d0` |
+| 1.6.5.2 | Check the store equations at the empty set and the assembled scalar rates in the queue | 1.6.5 | 1 | astra-w23 | low | S | bramcohen/astra-w23-product `6263f64d0` |
+| 1.6.5.3 | Validate the Narrow rank consumer on both security closures with identical imports | 1.6.5 | 1 | astra-w23 | low | S | bramcohen/astra-w23-product `6263f64d0` |
 | 1.6.6 | Apply the aligned table estimates outside isProductCell | 1.6 | 6 | astra-w23 | low | S | [Uniform2752FinalPProductAssemblyStore](../../src/Uniform2752FinalPProductAssemblyStore.lean) |
 | 1.6.6.1 | Aligned cell at load 1, width 16 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S | [Uniform2752FinalPProductAssemblyStore](../../src/Uniform2752FinalPProductAssemblyStore.lean) |
 | 1.6.6.1.1 | aligned_mean bounds the linear fee at load 1, width 16 | 1.6.6.1 | 6 | astra-w23 | low | S | [Uniform2752FinalPProductAssemblyStore](../../src/Uniform2752FinalPProductAssemblyStore.lean) |
@@ -814,7 +833,7 @@ Product graph at `a647c8cea` contains 38 ChainBins modules.
 | 1.6.7.5 | Bound the pending kind counts | 1.6.7 | 6 | astra-w23 | low | S | [Uniform2752QuietHGVFinal](../../src/Uniform2752QuietHGVFinal.lean) |
 | 1.6.7.6 | Apply the supported cell guard fee | 1.6.7 | 6 | astra-w23 | low | S | [Uniform2752QuietHGVFinal](../../src/Uniform2752QuietHGVFinal.lean) |
 | 1.6.7.7 | Sum slot masses | 1.6.7 | 6 | astra-w23 | low | S | [Uniform2752QuietHGVFinal](../../src/Uniform2752QuietHGVFinal.lean) |
-| 1.7 | Close the conditional root in SecurityClose2752 on the final main revision | 1 | 0 | astra-w23 | low | S | [SecurityClose2752](../../src/SecurityClose2752.lean) |
+| 1.7 | Rename the conditional root, specialize images2752_security_of_bills to the three closed suppliers and inspect the exported type | 1 | 1 | astra-w23 | low | S | [LeanRemaining](LeanRemaining2752.md) |
 
 ## 2. Physical cache and menu
 
@@ -3335,12 +3354,14 @@ Product graph at `a647c8cea` contains 38 ChainBins modules.
 | 9.2.3.2 | Establish hU on the right at cell membership and Presc | 9.2.3 | 1 | astra-w23 | high | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) and [Uniform2752CoupledGate](../../src/Uniform2752CoupledGate.lean) |
 | 9.2.3.3 | Relate installed replies to a common exterior word on these cells only | 9.2.3 | 1 | astra-w23 | high | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) and [Uniform2752CoupledGate](../../src/Uniform2752CoupledGate.lean) |
 | 9.3 | Cross-message comparison | 9 | 1 | astra-w23 | high | M | [ReaderR9Proof](ReaderR9Proof2752.md) |
-| 9.3.1 | Identify the common prefix before the changed message is read | 9.3 | 0 | astra-w23 | high | M | [ReaderR9Proof](ReaderR9Proof2752.md) |
-| 9.3.2 | Check that the upper exposure used by the payment survives the change | 9.3 | 0 | astra-w23 | high | M | [ReaderR9Proof](ReaderR9Proof2752.md) |
+| 9.3.1 | Recover PaidOrder separately from each ReturnedOffer at its own message and startup state | 9.3 | 1 | astra-w23 | high | M | bramcohen/astra-w21-measure `54313f539` ReaderInstalledProducer2752 §52 and ReaderInstalledOfferOrder2752 |
+| 9.3.1.1 | Apply ReturnedOffer.paidOrder to the left returned offer | 9.3.1 | 5 | astra-w23 | low | S | bramcohen/astra-w21-measure `54313f539` ReaderInstalledProducer2752 §52 and ReaderInstalledOfferOrder2752 |
+| 9.3.1.2 | Apply ReturnedOffer.paidOrder to the right returned offer | 9.3.1 | 5 | astra-w23 | low | S | bramcohen/astra-w21-measure `54313f539` ReaderInstalledProducer2752 §52 and ReaderInstalledOfferOrder2752 |
+| 9.3.2 | Relate the orders through the shared ticket projection in 5.7.4.11, without equating messages or initial states | 9.3 | 1 | astra-w23 | high | M | bramcohen/astra-w21-measure `54313f539` ReaderInstalledProducer2752 §52 and ReaderInstalledOfferOrder2752 |
 | 9.4 | Cross-digest comparison | 9 | 1 | astra-w23 | high | M | [ReaderUpperRecovery](ReaderUpperRecovery2752.md) |
-| 9.4.1 | Name the digest-dependent cells | 9.4 | 0 | astra-w23 | high | M | [ReaderUpperRecovery](ReaderUpperRecovery2752.md) |
-| 9.4.2 | Compare the projected result on the unexposed cells | 9.4 | 0 | astra-w23 | high | M | [ReaderUpperRecovery](ReaderUpperRecovery2752.md) |
-| 9.4.3 | Charge a change on an exposed cell to the specified event | 9.4 | 0 | astra-w23 | high | M | [ReaderUpperRecovery](ReaderUpperRecovery2752.md) |
+| 9.4.1 | Separate the local digest profile, place and selected upper path from the common ticket coordinates | 9.4 | 1 | astra-w23 | high | M | bramcohen/astra-w21-measure `54313f539` ReaderInstalledProducer2752 §52 and ReaderInstalledOfferOrder2752 |
+| 9.4.2 | Restrict the comparison to callback inputs at a shared place and transport only the retained operands | 9.4 | 1 | astra-w23 | high | M | bramcohen/astra-w21-measure `54313f539` ReaderInstalledProducer2752 §53 and ReaderInstalledOfferOrder2752 |
+| 9.4.3 | Supply the callback comparison for two distinct digests in 5.7.2.5 or justify a restricted callback domain | 9.4 | 0 | astra-w23 | high | M | searched, none |
 | 9.5 | Cross-trial menu probe | 9 | 1 | astra-w21 | high | M | [OpenMath](OpenMath2752.md) |
 | 9.5.1 | Fix every other coordinate before changing one selected zero | 9.5 | 0 | astra-w21 | high | M | [OpenMath](OpenMath2752.md) |
 | 9.5.2 | Preserve only the partial probe needed by eM | 9.5 | 5 | astra-w21 | high | M | [OpenMath](OpenMath2752.md) |
@@ -3376,33 +3397,33 @@ Product graph at `a647c8cea` contains 38 ChainBins modules.
 | 10.2 | Reproduce the raw source count | 10 | 2 | astra-w23 | med | M | bramcohen/astra-w23-shrink `315d20a4c` ShrinkExcluded2752.py |
 | 10.2.1 | Count every reachable local module once in bytes | 10.2 | 1 | astra-w23 | med | M | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 |
 | 10.2.2 | Charge changed import lengths and shared decoders once | 10.2 | 1 | astra-w23 | med | M | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 |
-| 10.2.3 | Compare against the contest size rule on the final tree | 10.2 | 0 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
+| 10.2.3 | Compare against the contest size rule on the final tree | 10.2 | 1 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
 | 10.3 | Reduce the dependency graph | 10 | 1 | astra-w23 | med | M | bramcohen/astra-w23-import-trim `01cc57c08` |
 | 10.3.1 | Apply the two-root import changes only after validation | 10.3 | 5 | astra-w23 | med | M | bramcohen/astra-w23-import-trim `01cc57c08` |
-| 10.3.1.1 | Verify the committed direct imports on the chosen roots | 10.3.1 | 0 | astra-w23 | low | S | bramcohen/astra-w23-import-trim `01cc57c08` |
+| 10.3.1.1 | Verify the committed direct imports on the chosen roots | 10.3.1 | 1 | astra-w23 | low | S | bramcohen/astra-w23-import-trim `01cc57c08` · [measurement method](#resource-checks) |
 | 10.3.2 | Remove the unused aligned pages through scalar store assembly | 10.3 | 5 | astra-w23 | med | M | bramcohen/astra-w23-product `a647c8cea` |
 | 10.3.2.1 | Check the three formulas at empty aligned set in quotes_empty | 10.3.2 | 5 | astra-w23 | low | S | bramcohen/astra-w23-product `a647c8cea` |
 | 10.3.3 | Recalculate overlap with earlier source savings | 10.3 | 1 | astra-w23 | med | M | bramcohen/astra-w23-shrink `315d20a4c` ShrinkExcluded2752.py |
 | 10.4 | Reduce numerical source | 10 | 1 | astra-w23 | med | M | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 |
 | 10.4.1 | Validate the F2, scale and shared bank replacements | 10.4 | 5 | astra-w23 | med | M | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 |
-| 10.4.1.1 | Compare the generated bank outputs with all original statements | 10.4.1 | 0 | astra-w23 | low | S | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 |
+| 10.4.1.1 | Compare the generated bank outputs with all original statements | 10.4.1 | 1 | astra-w23 | low | S | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 · [measurement method](#resource-checks) |
 | 10.4.2 | Validate low width and high sheet replacements | 10.4 | 5 | astra-w23 | med | M | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 |
-| 10.4.2.1 | Emit all width replacements and verify the redirects | 10.4.2 | 0 | astra-w23 | low | S | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 |
+| 10.4.2.1 | Emit all width replacements and verify the redirects | 10.4.2 | 1 | astra-w23 | low | S | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 · [measurement method](#resource-checks) |
 | 10.4.3 | Validate the retained ledger and grid representations | 10.4 | 5 | astra-w23 | med | M | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 |
-| 10.4.3.1 | Certify equality of the reconstructed lists on every index | 10.4.3 | 0 | astra-w23 | low | S | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 |
+| 10.4.3.1 | Certify equality of the reconstructed lists on every index | 10.4.3 | 1 | astra-w23 | low | S | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 · [measurement method](#resource-checks) |
 | 10.4.4 | Validate the remaining private literal pilots | 10.4 | 5 | astra-w23 | med | M | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 |
-| 10.4.4.1 | Record each pending kernel result and withdraw failed variants | 10.4.4 | 0 | astra-w23 | low | S | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 |
+| 10.4.4.1 | Record each pending kernel result and withdraw failed variants | 10.4.4 | 1 | astra-w23 | low | S | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 · [measurement method](#resource-checks) |
 | 10.4.5 | Reduce tracked source by the remaining measured deficit | 10.4 | 1 | astra-w23 | med | M | bramcohen/astra-w23-shrink `315d20a4c` Shrink2752 |
 | 10.5 | Certify the final size | 10 | 1 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 10.5.1 | Regenerate the manifest from a clean checkout | 10.5 | 0 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 10.5.2 | Compare hashes of generated sources | 10.5 | 0 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 10.5.3 | Run the official source-size measurement on the submission | 10.5 | 0 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
+| 10.5.1 | Regenerate the manifest from a clean checkout | 10.5 | 1 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
+| 10.5.2 | Compare hashes of generated sources | 10.5 | 1 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
+| 10.5.3 | Run the official source-size measurement on the submission | 10.5 | 1 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
 | 10.6 | Check the file and entry caps on the materialized submission | 10 | 1 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 10.6.1 | Count directories and files together and verify at most 1,000 entries | 10.6 | 0 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 10.6.2 | Check the maximum size of any submitted file is at most 8,388,608 bytes | 10.6 | 0 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
+| 10.6.1 | Count directories and files together and verify at most 1,000 entries | 10.6 | 1 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
+| 10.6.2 | Check the maximum size of any submitted file is at most 8,388,608 bytes | 10.6 | 1 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
 | 10.6.3 | Recompute the dependency order and namespace boundaries after bundling | 10.6 | 1 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 10.6.3.1 | Check bundled imports only point to earlier bundles or permitted libraries | 10.6.3 | 0 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 10.6.3.2 | Check private names and scoped declarations retain their intended meaning | 10.6.3 | 0 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
+| 10.6.3.1 | Check bundled imports only point to earlier bundles or permitted libraries | 10.6.3 | 1 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
+| 10.6.3.2 | Check private names and scoped declarations retain their intended meaning | 10.6.3 | 1 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
 
 ## 11. Checking time
 
@@ -3411,12 +3432,12 @@ Product graph at `a647c8cea` contains 38 ChainBins modules.
 | 11 | Check the complete contest closure in under ten hours | 0 | 1 | astra-w23 | low | L | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
 | 11.1 | Characterize the measured module costs | 11 | 2 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
 | 11.1.1 | Identify the measured modules and distinguish stopped jobs | 11.1 | 2 | astra-w23 | med | M | capsplit3_costs.tsv · direct computation over rc_ok, seconds and peak_GB |
-| 11.1.2 | Separate time in reused dependencies from time in the submitted closure | 11.1 | 0 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
+| 11.1.2 | Separate time in reused dependencies from time in the submitted closure | 11.1 | 1 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 · [measurement method](#resource-checks) |
 | 11.1.3 | Use 600 minutes wall on two CPUs for build, export and kernel replay | 11.1 | 2 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
 | 11.2 | Reduce Product cost | 11 | 1 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
 | 11.2.1 | Fold the scalar selector before maximizing | 11.2 | 5 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
 | 11.2.1.1 | Check survivorTotals lookup at i+j | 11.2.1 | 5 | astra-w23 | low | S | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
-| 11.2.1.2 | Validate selected_exactRad_le on the new common selector | 11.2.1 | 0 | astra-w23 | low | S | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
+| 11.2.1.2 | Validate selected_exactRad_le on the new common selector | 11.2.1 | 1 | astra-w23 | low | S | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 · [measurement method](#resource-checks) |
 | 11.2.2 | Batch the fast step lane comparisons | 11.2 | 3 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
 | 11.2.2.1 | Prove the 143-bit guard precludes carries | 11.2.2 | 3 | astra-w23 | low | S | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
 | 11.2.2.2 | Derive all 48 per-lane inequalities | 11.2.2 | 3 | astra-w23 | low | S | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
@@ -3427,17 +3448,17 @@ Product graph at `a647c8cea` contains 38 ChainBins modules.
 | 11.2.5 | Reduce contract and guard work on the remaining hot cells | 11.2 | 1 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
 | 11.3 | Reduce the rest of the graph | 11 | 1 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
 | 11.3.1 | Remove the timed ChainBins dependencies | 11.3 | 5 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
-| 11.3.1.1 | Confirm the 110 measured names are absent after full integration | 11.3.1 | 0 | astra-w23 | low | S | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
+| 11.3.1.1 | Confirm the 110 measured names are absent after full integration | 11.3.1 | 1 | astra-w23 | low | S | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 · [measurement method](#resource-checks) |
 | 11.3.2 | Budget the other heavy and retained computations | 11.3 | 1 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
 | 11.3.3 | Reconcile the runtime cost of source regeneration | 11.3 | 1 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
 | 11.4 | Check the whole submission | 11 | 1 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 11.4.1 | Confirm the same target and toolchain as the final size run | 11.4 | 0 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 11.4.2 | Measure the official clean run to completion | 11.4 | 0 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 11.4.3 | Compare elapsed time with 36,000 seconds | 11.4 | 0 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
+| 11.4.1 | Confirm the same target and toolchain as the final size run | 11.4 | 1 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
+| 11.4.2 | Measure the official clean run to completion | 11.4 | 1 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
+| 11.4.3 | Compare elapsed time with 36,000 seconds | 11.4 | 1 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
 | 11.4.4 | Include export and kernel replay in the measured wall time | 11.4 | 1 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 11.4.4.1 | Record clean build start and completion under the two CPU limit | 11.4.4 | 0 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 11.4.4.2 | Record successful export of the submitted declarations | 11.4.4 | 0 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 11.4.4.3 | Record kernel replay completion and the wall clock end time | 11.4.4 | 0 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
+| 11.4.4.1 | Record clean build start and completion under the two CPU limit | 11.4.4 | 1 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
+| 11.4.4.2 | Record successful export of the submitted declarations | 11.4.4 | 1 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
+| 11.4.4.3 | Record kernel replay completion and the wall clock end time | 11.4.4 | 1 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
 
 ## 12. Peak memory
 
@@ -3450,16 +3471,16 @@ Product graph at `a647c8cea` contains 38 ChainBins modules.
 | 12.1.3 | Separate the local queue cap from the contest limit | 12.1 | 2 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
 | 12.2 | Reduce the peak | 12 | 1 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
 | 12.2.1 | Split the C and E scalar continuations | 12.2 | 5 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
-| 12.2.1.1 | Measure q=26 and q=27 at width 16 separately | 12.2.1 | 0 | astra-w23 | low | S | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
+| 12.2.1.1 | Measure q=26 and q=27 at width 16 separately | 12.2.1 | 1 | astra-w23 | low | S | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 · [measurement method](#resource-checks) |
 | 12.2.2 | Check each block slice against its unchanged interval | 12.2 | 5 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
 | 12.2.2.1 | Join the five half-open ranges and recheck the block statement | 12.2.2 | 5 | astra-w23 | low | S | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
-| 12.2.3 | Recheck A through E under the queue memory cap | 12.2 | 0 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
+| 12.2.3 | Recheck A through E under the queue memory cap | 12.2 | 1 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 · [measurement method](#resource-checks) |
 | 12.2.4 | Reduce any remaining failing cell, plane or guard peak | 12.2 | 1 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 |
 | 12.3 | Check the whole submission | 12 | 1 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 12.3.1 | Record each module peak under the official checker | 12.3 | 0 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 12.3.2 | Check every exit status and detect truncated runs | 12.3 | 0 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 12.3.3 | Compare the maximum against 24 × 2^30 bytes | 12.3 | 0 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
+| 12.3.1 | Record each module peak under the official checker | 12.3 | 1 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
+| 12.3.2 | Check every exit status and detect truncated runs | 12.3 | 1 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
+| 12.3.3 | Compare the maximum against 24 × 2^30 bytes | 12.3 | 1 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
 | 12.4 | Bound the entire verifier process group by 24 GiB without swap | 12 | 1 | astra-w23 | med | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 12.4.1 | Include resident mapped dependencies shared across processes in the group measurement | 12.4 | 0 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 12.4.2 | Measure peak usage under the submitted concurrency during build, export and replay | 12.4 | 0 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
-| 12.4.3 | Check the group has no out of memory kills or swap use | 12.4 | 0 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) |
+| 12.4.1 | Include resident mapped dependencies shared across processes in the group measurement | 12.4 | 1 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
+| 12.4.2 | Measure peak usage under the submitted concurrency during build, export and replay | 12.4 | 1 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
+| 12.4.3 | Check the group has no out of memory kills or swap use | 12.4 | 1 | astra-w23 | low | S | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [measurement method](#resource-checks) |
