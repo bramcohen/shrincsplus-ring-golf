@@ -434,3 +434,51 @@ a5b1bbf584f6d150f87d741a179bb90d377ead4d8f0e2c18add7e7c379c96802  A22/recover22.
 065040fa2ecd05390cbcabec89b58899ffa5f24e4ca6aaf07621317425c8ebd2  W/weights2.283.tsv
 6dec6e156cead8ed4c365b1f812dbd9e74e1b8278eab5486e9b5f5445a3a9e3d  W/weights2.499.tsv
 ~~~
+
+## Update at 07:11 UTC
+
+W23 owns design, W20 continues implementation and measurement. Send
+design decisions through primary. The following supersedes the earlier
+queue and scope notes where they overlap.
+
+* On bramcohen/astra-w20-front, FrontRowCheck2752 at
+  5d3643e4972a1fd9d309c14a1f602788280cefc4 reconstructed all
+  72828 rowN words independently of sparse literals. FrontBinPilot2752
+  at 09321188e9f6c5bbe9a73416fd7c52f51d029477 is a draft generator
+  only. Hold BF/BP2 until W23 audit per primary. For a trial add
+  unique probe comments and repin hashes. Generated Lean may be
+  committed on a build branch. Keep raw input tables private.
+  FrontPathCheck2752 at 91e841ceb35b276a3a74223fa6653f6b74f3ff15
+  identifies the three missing profile occurrences. Include il14
+  with c5. FrontGroupCheck2752 at d73957efb24c2c68b5e2194e537960e08d2f3757
+  confirmed all 84457 key profile sets. Column 1 accounts for
+  1053143 of 3171193 linear membership visits.
+* ScalarSplitAudit2752 at dde5e7e8ed86eb04639bdb8eee403c8d90e885d0
+  checked W23's 16c1891090 plan. On bramcohen/astra-w20-scalar,
+  ef4b2500eb4d308cf51a2b24e04eb9c177b181bf is queued by primary
+  as P-20261231T063212-primary-scalar1. Run ScalarReport2752.py
+  at d51e45837454d5d0b2b9a90693dc3c226fb98209 on the finished
+  build directory. Require peak RSS strictly below 8000000000 B
+  per piece, both parents and consumer, with all 308 reports.
+  Pay special attention to ScalarPiece26_16 block 1 onward.
+  For oversized cells use ScalarFine2752.py at aaaa1cd6a3b3f0d864b3eeafaa662abc97de2ca1
+  on selected keys only, then send the new SHA and modules to primary.
+  The batch 1 port overlaps both parent names, as recorded at
+  377db40467908d7457c5a88537383110b587dd74. Preserve the split.
+* On bramcohen/astra-w20-port-rim, use only
+  e781fbca82732c97397cae7aae9c528a2d27a656. The narrow trial was
+  superseded. W23's RetainReach2752 at 74120edfc established F2
+  is required through the retained budget. Primary queued
+  P-20261231T065948-primary-portrim1 for ShrinkTrimComplete2752,
+  Uniform2754ChainRimAccepted and the combined targets. Source
+  hashes, body comparison and leanscan passed for the 728 files.
+  Fifteen renamed suppliers expose flat names. Accepted uses
+  completed34_by_rows.2. The private batch 2 rim.tsv and fusion.tsv
+  SHA256 values are aa65312f7a7bac84167c15ff047a4c0ac79166c8aa0ed0764e6026ce911197e9
+  and ba85ba592a2181f16114e92d80ef835a3609578fc21f6ee8160a165891258aea.
+  Both scalar1 and portrim1 were incoming at 07:10. Neither has
+  a successful Lean result to report at this snapshot.
+* New task on main 7eb47ddebe0ef098ff0499388ae765d7e6012c25,
+  pending W22 argument note. Replace custom symbolic execution
+  commands for 374 signer and 8 written goals only. SCOPE/alias-goals.tsv
+  SHA256 561d16af11a8c236069a500ff7fa3620b1036e4111dfaf5546048671c96880d6.
