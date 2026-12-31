@@ -9960,6 +9960,7 @@ globs = [
   "Uniform2752NonceReturnBlocked",
   "Uniform2752NonceReturnChoice",
   "Uniform2752NonceReturnPack",
+  "Uniform2752NonceReturnPicks",
   "Uniform2752NonceReturnPopulation",
   "Uniform2752NonceReturnPrior",
   "Uniform2752NonceReturnRelation",
