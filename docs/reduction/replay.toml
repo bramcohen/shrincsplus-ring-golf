@@ -2432,3 +2432,7 @@ missing = "Requires the RoleComparison module report and count inventory"
 [FoldImports2752]
 note = "FoldImports2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[HistoryImports2752]
+note = "HistoryImports2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
