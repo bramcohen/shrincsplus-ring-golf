@@ -48,3 +48,19 @@ modeled CPU change. Claim no credit if the final pass
 already replaces these reports. Loads 6–8 have different
 declarations and are outside this check. Revalidate the
 rendered files and reports via the queue at integration.
+
+## Packaging decision
+
+The selected report pass drops reports for removed
+declarations, keeps reports for retained declarations
+and adds none. This supersedes the proposed insertion
+above. The retained receipt0_T declaration stays unchanged
+without a new report in this packaging pass. This decision
+concerns generated package output only.
+
+Relative to the intermediate tree, subtract 4765 B for
+37 files or 4253 B for the chosen 33 files, leaving 73573 B
+or 65656 B respectively. Because this change belongs to
+the central minifier pass, W21.97 is superseded with
+zero separate credit in every column. Use a fresh table
+after the pass to price the package.
