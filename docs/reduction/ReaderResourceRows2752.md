@@ -228,3 +228,6 @@ Its byte delta remains open pending shared decoder costs.
 | W21.202 | Medium terminal blob 866a1dfc2 pending queue | 2 | astra-w21 | medium | d567274d4 ReaderMediumWord2752.md | 0 | +615 | 0 |
 | W21.203 | Timing scenarios for 41 integration roots, no verified savings | 2 | astra-w21 | high | 023541dad ReaderRouteTime2752.md | 0 | 0 | 0 |
 | W21.204 | Six h3batch repairs and five downstream name qualifications, pending queue | 2 | astra-w21 | high | f3a607438 HeavyBatchRepair2752.md | 0 | +1207 | 0 |
+| W21.205 | WidthRun10B4, Q6 and WidthRun11/12B5 splits through fd13c5db2, queued | 2 | astra-w21 | high | 5b3248890 ReaderLowRows2752.md | 0 | +51983 | 0 |
+| W21.206 | 167 further width splits and Q6S6 428f9632b, unvalidated | 2 | astra-w21 | high | 49a24adc7 ReaderLowFamily2752.md | 0 | +2664146 | 0 |
+| W21.207 | Syntax retention ee5ab7ecc, unpackaged control delta against W21.118 | 2 | astra-w21 | high | ReaderSyntaxRetention2752.md | 0 | +3783130 | 0 |
