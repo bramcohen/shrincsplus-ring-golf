@@ -251,3 +251,29 @@ Each appends one LF then the line `-- probe untimed40 1231`
 and one LF. The changed sources allow fresh trace keys. Check
 the actual manifest and logs before counting any timings. Use
 [ProbeScores2752](ProbeScores2752.md) mode `fortyb` for these IDs.
+
+## Cache evidence for the remaining 7,930
+
+In 333 archived manifests, compare the manifest SHA-256 with
+the source bytes of each frozen Git blob. Among the 6,510 with
+source, 4,973 occurred only as cached, 688 only marked build,
+eight in both states and 841 had no matching entry. The other
+1,420 have no source in the frozen inventory. Of these, 64 names
+appear in the manifests without establishing source identity.
+
+All forty probe sources occur exclusively as cached, in 2,241
+entries altogether. Per source the range is 17 to 280, with 54 for
+Alias29Eval5207. The build driver writes the manifest before
+running its work list. Thus even a build entry can lack an actual
+launch. Neither state gives a measured duration.
+
+To reproduce the counts, use one MANIFEST.tsv per job directory.
+The SHA-256 of sorted lowercase manifest SHA-256 values, each
+followed by LF, is
+`e02cbfa442a9915cae54ff126ca32f2dedf9238ded2b4f934ccf6069794e2918`.
+Remove the 298 archive matches from the frozen unseen set. For
+each remaining name count cached and build entries with matching
+source, then the same two counts ignoring source. Sort by name.
+Write name, blob or dash and these four counts separated by single
+spaces, one LF per row. The result has SHA-256
+`09e1f66364f7337e02c268940dd356677b24393fd2f141b619adbc183115d968`.
