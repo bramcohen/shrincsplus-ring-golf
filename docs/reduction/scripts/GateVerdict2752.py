@@ -1,0 +1,64 @@
+"""Arithmetic for the joint scenarios. Run with S sizes.tsv and lead-build."""
+import csv
+from decimal import Decimal
+from hashlib import sha256
+from pathlib import Path
+import re
+import sys
+
+D = Decimal
+GiB = 2**30
+s, lead = map(Path, sys.argv[1:])
+c = lead / 'reports/capsplit3_costs.tsv'
+logs = lead / 'buildq/builds/P-20261230T032701-primary-capsplit3'
+assert sha256(s.read_bytes()).hexdigest() == '430bf47e3e789fffa19e2c315da9b6a3e0c020190e531a96d465ed75f369cf13'
+assert sha256(c.read_bytes()).hexdigest() == 'f8a9932d62161e919d8fd20cc582fcf2b0db05db234c7da79ec6685da8837c11'
+
+
+def read(path):
+    with path.open() as fp:
+        return {r['module']: r for r in csv.DictReader(fp, delimiter='\t')}
+
+
+sizes = read(s)
+cost = read(c)
+amount = sum(int(r['bytes']) for r in sizes.values())
+assert amount == 53042366
+start = amount - 538254 - 8203072 - 569136
+family = [1564, 909, 860, 1414, 277, 337, 607, 291, 205, 192, 250, 576,
+          166, 148, 97, 618, 477, 169, 122, 363]
+assert sum(family) == 9642
+residual = start - 1000 * sum(family) - 128000
+for label, value in [('S11', start), ('20 plus image', residual),
+                     ('replace End', residual + 1414000 - 1111862 - 468165),
+                     ('fold', residual + 1414000 - 1111862 - 468165 - 93084)]:
+    print(label, value, value - 32 * 2**20)
+
+removed = re.compile(r'(?:Uniform2752FinalPProductCell|ProductScalar)(?:6_16|7_16|8_16|9_32|10_32|11_32|26_32)(?![0-9])')
+overlap = sizes.keys() & cost.keys()
+pruned = {m for m in overlap if removed.match(m)}
+clean = {m for m in overlap - pruned if cost[m]['rc_ok'] == 'True'}
+
+product = {m for m in cost if m.startswith('Uniform2752FinalPProduct')
+           and not removed.match(m) and cost[m]['rc_ok'] == 'True'}
+peak, cpu = {}, {}
+for m in sorted(product):
+    log = (logs / (m + '.log')).read_text()
+    peak[m] = int(re.findall(r'(\d+)\s+maximum resident set size', log)[-1])
+    cpu[m] = sum(map(D, re.findall(r'([\d.]+) user\s+([\d.]+) sys', log)[-1]))
+assert sum(cpu.values()) == D('83832.01')
+solo = {m for m in product if peak[m] > 10*GiB}
+print(len(product), len(solo), sum(cpu[m] for m in solo))
+print('largest two GiB',sum(sorted(peak.values())[-2:])/GiB)
+print('controlled peak',max(max(peak.values()), 2*max(peak[m] for m in product-solo))/GiB)
+for m in sorted(solo):
+    print(m, cpu[m], peak[m], peak[m]/GiB)
+worker = sum(cpu.values()) + D(11623) + D('2694.082932') + 3920 - D('42.53485') + 6000 + 5040
+worker += D('798.36') - D('460.80') - D('120.11')/81 - D('3.61')
+print('ideal', worker, worker/2, worker/2 - 36000)
+serial = sum(cpu[m] for m in solo)
+print('exclusive', (worker + serial)/2, (worker + serial)/2 - 36000)
+print('exclusive Product only', (sum(cpu.values())+serial)/2)
+goal = (5328296*60 + 1676323*60 + 577281*50 + 553465*30)/D(10000)
+print('redesign', goal, 72000 - worker + goal - (1950-600+5))
+print('missing names', len(product - sizes.keys()))

@@ -78,7 +78,9 @@ a complete build nor a complete replay. The 651 FinalPProduct rows
 alone total 125,184 serial seconds, including the failure. At perfect
 two-way parallelism even the 123,207 successful seconds would take
 61,603.5 seconds. This work would exceed the wall limit before the
-rest of the proof. The peak is 15.8 reported GB in ScalarCellsD.
+rest of the proof. The peak is 16982622208 B in ScalarCellsD.
+Use the [joint verdict](GateVerdict2752.md) for corrected raw RSS
+units, compatible changes and the remaining projected gaps.
 The scalar split and folded checks need their own measurement.
 
 Use the same first-match partition for S and C. Under the prefix
@@ -292,7 +294,7 @@ At the root, the window model exceeds the source cap by 18,949,680
 bytes. Even perfect division of the overlapping names' serial time
 between two workers exceeds ten hours by 26,838.5 seconds. This
 assumes unchanged timings on those names. Two simultaneous jobs at
-the C maximum would sum to 31.6 decimal GB or about 29.43 GiB.
+the C maximum would sum to about 31.63 GiB before sharing.
 Scheduling, shared pages and the rest of the verifier can change
 that figure. It is a stress case, with no evidence the jobs overlap.
 
@@ -356,10 +358,10 @@ The group peak must count shared mappings once and include
 descendants. With two slots at 10 GiB, at most 4 GiB remains
 for all additional resident charges. For the q = 26 and 27 width
 16 pilots compare each of five modules per cell to the same slot
-limit. The C and E parent peaks were 15.7 and 15.6 decimal GB
+limit. The C and E parent peaks were 15.67 and 15.63 GiB
 respectively, so the required reductions to fit a slot are about
-4.96 and 4.86 GB. The C run failed, so its figure is only an
-observed threshold. The largest C sample overall is 15.8 GB.
+5.67 and 5.63 GiB. The C run failed, so its figure is only an
+observed threshold. The largest C sample overall is 15.82 GiB.
 
 [Allocation proof and reproducible check](AllocationProof2752.md) cover planning totals and shared slots. Measurements and gate decisions remain separate.
 
@@ -370,7 +372,7 @@ Read each G number against the matching suffix of census rows 10.7,
 shared target followed by the S or C sample where present. Only the
 targets partition the allocation. C is partial, includes unsuccessful
 work and excludes some suppliers. Peak shows the per-process target.
-The queue's peak_GB field stays in its original units in section 12.
+For C use peak_GB as a rounded label and the raw byte logs for arithmetic.
 Supplementary R estimates are in the individual gate rows. A target
 alone gives no observation. @ followed by a number refers to a census
 step. Each referenced cap applies once to the entire bill. A dash
