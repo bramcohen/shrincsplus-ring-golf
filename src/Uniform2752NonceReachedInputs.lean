@@ -1,5 +1,5 @@
 import Uniform2752NonceEarlierIssue
-import Uniform2752NonceReachedCatalog
+import Uniform2752NonceTracedReceipt
 
 /-! Use the same reached catalog at each marked sign. See NonceDispatchMask2752. -/
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -60,8 +60,7 @@ def ReachedInputs : Prop :=
         let p := v.place m y
         r.accepted = BankHistory.acceptedAt f ∧ BankHistory.DispatchCuts v m r.pair y f ∧
         p ∉ f.leaf ∧ p.2 ∉ f.branch ∧ p.2.2 ∉ f.suffix ∧ p.2.2.2 ∉ f.top ∧
-        (∃ l : ReturnChoice.Source.Receipt, l.At b v m (issuedKey v m y) y ∧
-          ReturnChoice.Source.Traced l) ∧ b.ReachedComparisons D)
+        b.ReachedComparisons D)
 
 theorem reachedInputs (messages : ∀ r m, msg r m ∈ D)
     (agreement : DirectAgreement (withReachedCatalog d hb Q) hb Q sites back inside u)
@@ -84,7 +83,8 @@ theorem reachedInputs (messages : ∀ r m, msg r m ∈ D)
   intro rows v t r b ag act fit m k es rel node y out kept
   have reach : (issuedSource d hb Q t).Reached D v m y :=
     ⟨fit,⟨n,k,es,rel,ag,act,node⟩,out,kept⟩
-  obtain ⟨tag,cuts,l,j,c,o,produce,compare⟩ := pair.2 m k es rel node y reach ag act
+  obtain ⟨tag,cuts,l,j,c,o,compare⟩ := pair.2 m k es rel node y reach ag act
+  have produce := ReturnChoice.Source.produceReached (issuedSource d hb Q t) D v fit m y out kept
   exact ⟨tag,cuts,l,j,c,o,catalogAtMember d hb Q t reach produce compare⟩
 
 theorem reachedAtDraw [Fintype E] [Nonempty R] {keys : ProbComp J}

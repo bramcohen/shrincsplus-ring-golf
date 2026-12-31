@@ -13,6 +13,9 @@ set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
 
+def AtPair (x : Paid) (a b v t : MachineState) : Prop :=
+  ∃ right h c, Held a b v right ∧ Roots h c v right ∧ OfferReads x v ∧ ChosenOffer x v t
+
 /-- The chosen callback retains the ring entry, protected operands and both bank bounds. -/
 def AtSelection (x : Paid) (v t : MachineState) : Prop :=
   ∃ d w y u z a b, Launch x d w ∧ Front x d w y u z a b ∧

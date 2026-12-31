@@ -54,19 +54,27 @@ theorem Search.tag (r : Search x d w l (input x l) u s t) :
   by_contra miss
   exact absurd ((r.compare.2 miss).symm.trans one) (by decide)
 
-theorem Search.carry (r : Search x d w l (input x l) u s t)
+theorem Search.carryTrace (r : Search x d w l (input x l) u s t)
     (hit : (result x l).2.1 = true) :
-    ∃ z, HandedAt x d w l (input x l) u s t (result x l).2.2 (treeRun x.h u l).1 z := by
+    ∃ z, TracedStep x d w l (input x l) u s t (result x l).2.2 (treeRun x.h u l).1 z := by
   cases l with
   | ht2 =>
     exact (Issue.Pass.transfer (v := x.v) (h := x.h) (w := u)
-      (fun c => (0,0,c,x.p.2.2.2)) 0 x.p.2.2.1 .ht2 0 r.pass hit).1
+      (fun c => (0,0,c,x.p.2.2.2)) 0 x.p.2.2.1 .ht2 0 r.passTrace hit).1
   | ht1 =>
     exact (Issue.Pass.transfer (v := x.v) (h := x.h) (w := u)
-      (fun b => (0,b,x.p.2.2)) 0 x.p.2.1 .ht1 (input x .ht1) r.pass hit).1
+      (fun b => (0,b,x.p.2.2)) 0 x.p.2.1 .ht1 (input x .ht1) r.passTrace hit).1
   | ht0 =>
     exact (Issue.Pass.transfer (v := x.v) (h := x.h) (w := u)
-      (fun a => (a,x.p.2)) 0 x.p.1 .ht0 (input x .ht0) r.pass hit).1
+      (fun a => (a,x.p.2)) 0 x.p.1 .ht0 (input x .ht0) r.passTrace hit).1
+
+theorem Search.carry (r : Search x d w l (input x l) u s t)
+    (hit : (result x l).2.1 = true) :
+    ∃ z, HandedAt x d w l (input x l) u s t (result x l).2.2 (treeRun x.h u l).1 z := by
+  obtain ⟨z,a,_⟩ := r.carryTrace hit
+  exact ⟨z,a⟩
+
+#print axioms Search.carryTrace
 
 /-- The comparison applies to the very caller where the physical search stops. -/
 theorem compared (launch : Launch x d w) (inc : incoming x d w l (input x l) u) :

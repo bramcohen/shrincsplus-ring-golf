@@ -36,8 +36,8 @@ theorem receiptBucketContext {a b e w y z : MachineState} {target B : ℕ}
     (empty : ∀ {s t u v i j}, Reach x h c q l r ys s t [] →
       BucketState h c s t [] q → RootScan x.h x.p h c s t u v [] q →
       Moved h c u v i j → Held a b i j → Sound A c L i j → Context h x.p i j →
-      receiptBudget x.h x.p (AtSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
-    receiptBudget x.h x.p (AtSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
+      receiptBudget x.h x.p (AtPair x a b) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
+    receiptBudget x.h x.p (AtPair x a b) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
   apply receiptBucketReads f launch ready init eq room held st live
   intro s t u v i j path now scan moved keep sound
   exact empty path now scan moved keep sound ((ctx.reach path).empty now scan moved)
@@ -80,8 +80,8 @@ theorem receiptBucketDirectory {a b e w y z : MachineState} {target B : ℕ}
     (empty : ∀ {s t u v i j}, Reach x h c q l r ys s t [] →
       BucketState h c s t [] q → RootScan x.h x.p h c s t u v [] q →
       Moved h c u v i j → Held a b i j → Sound A c L i j → Context h x.p i j → Directory A c i j →
-      receiptBudget x.h x.p (AtSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
-    receiptBudget x.h x.p (AtSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
+      receiptBudget x.h x.p (AtPair x a b) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
+    receiptBudget x.h x.p (AtPair x a b) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
   apply receiptBucketContext f launch ready init eq room held st live ctx
   intro s t u v i j path now scan moved keep sound next
   exact empty path now scan moved keep sound next
@@ -126,8 +126,8 @@ theorem receiptBucketExit {a b e w y z : MachineState} {target B : ℕ}
     (small : n+1 < 2^21) (draw : Drawn c 1 n)
     (empty : ∀ {i j}, Held a b i j → Sound A c L i j → Context h x.p i j →
       Directory A c i j → Origins x h A c L i → RootExit x h A c i j → Update l i 1 0 →
-      receiptBudget x.h x.p (AtSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
-    receiptBudget x.h x.p (AtSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
+      receiptBudget x.h x.p (AtPair x a b) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
+    receiptBudget x.h x.p (AtPair x a b) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
   apply receiptBucketDirectory f launch ready init eq room held st live ctx dir
   intro s t u v i j path now scan moved keep sound next tables
   exact empty keep sound next tables
@@ -176,8 +176,8 @@ theorem Context.indexedReceipt {B : ℕ} (ctx : Context h x.p s t) (eq : h = hei
       (∃ stage q val, Pending h A c j s stage (x.h (request s)) ∧
         Terminal h A c stage j q ∧ Linked h stage u j q val) →
       IndexedPair h A c L x.p s t u v j n (k+r+1) →
-      receiptBudget x.h x.p (AtSelection x) u v (B+credit u) (B+credit v)) :
-    receiptBudget x.h x.p (AtSelection x) s t (B+2613+credit s) (B+2613+credit t) := by
+      receiptBudget x.h x.p (AtPair x e g) u v (B+credit u) (B+credit v)) :
+    receiptBudget x.h x.p (AtPair x e g) s t (B+2613+credit s) (B+2613+credit t) := by
   obtain ⟨i,o,enter,st⟩ := ctx.childPair ok x.h l m child draw room same
   have tables := dir.pending ctx.desc st l.space m.space
   obtain ⟨items,ends,table,live,keys⟩ := tables j child
@@ -185,7 +185,7 @@ theorem Context.indexedReceipt {B : ℕ} (ctx : Context h x.p s t) (eq : h = hei
   obtain ⟨u,v,walk,lu,rv,out,yes,no⟩ := headWrite x.h x.p head st.sound.book.frames child
     st.first st.second st.low st.high (st.context.desc.head child) st.left.roomAfter table
     (fun i y hy => (live i y hy).index st.sound.book.left child)
-  suffices tail : receiptBudget x.h x.p (AtSelection x) u v (B+3+credit u) (B+3+credit v) from
+  suffices tail : receiptBudget x.h x.p (AtPair x e g) u v (B+3+credit u) (B+3+credit v) from
     by rw [show B+2613 = B+3+2568+42 by omega]; exact enter.prependReceipt (walk.prependReceipt tail)
   by_cases accept : Accept i (items (childTag (x.h (request s)))) 256
   · obtain ⟨pc,changed⟩ := yes accept
@@ -243,8 +243,8 @@ theorem IndexedPair.bucketReceipt {a b' e w y z : MachineState} {target B : ℕ}
     (empty : ∀ {i o}, Held a b' i o → Sound A (bump c j 1) L i o → Context h x.p i o →
       Directory A (bump c j 1) i o → Origins x h A (bump c j 1) L i →
       RootExit x h A (bump c j 1) i o → Update s i 1 0 →
-      receiptBudget x.h x.p (AtSelection x) i o (B+40*slots i+credit i) (B+40*slots i+credit o)) :
-    receiptBudget x.h x.p (AtSelection x) s t (B+33+40*slots s+credit s) (B+33+40*slots s+credit t) := by
+      receiptBudget x.h x.p (AtPair x a b') i o (B+40*slots i+credit i) (B+40*slots i+credit o)) :
+    receiptBudget x.h x.p (AtPair x a b') s t (B+33+40*slots s+credit s) (B+33+40*slots s+credit t) := by
   have l := pair.left.root src sup.draw sup.step sup.zero left
   have r := pair.right.root src sup.draw sup.other sup.zero' right
   obtain ⟨u,v,walk,enter,off,cut⟩ := rootPair eq sup.draw l r pair.sound pair.context pair.heads

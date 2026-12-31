@@ -29,14 +29,14 @@ variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {x : Paid} {a b : MachineStat
 open TopSeek (Kept loc field seekCost root full)
 open Stores.Owner.Lazy (frame_span frame_ne)
 
-theorem Seeking.fullReceipt (a : Seeking x A c L s t j) (eq : h = height x.p)
-    (lo : 1 < j) (done : limitAt s j ≤ endAt s j) : Receipts x s t (rank A c L s j) := by
-  have b := a.both
+theorem Seeking.fullReceipt (seeking : Seeking x A c L s t j) (eq : h = height x.p)
+    (lo : 1 < j) (done : limitAt s j ≤ endAt s j) : Receipts x a b s t (rank A c L s j) := by
+  have b := seeking.both
   have other : limitAt t j ≤ endAt t j := by
-    rw [b.ctx.desc.limits j a.lo a.hi,b.ok.book.frames.finish a.lo a.hi]
+    rw [b.ctx.desc.limits j seeking.lo seeking.hi,b.ok.book.frames.finish seeking.lo seeking.hi]
     exact done
-  obtain ⟨u,l,f,one⟩ := fullMiss eq b.left b.ctrl a.pc a.ptr lo a.hi done
-  obtain ⟨v,r,g,two⟩ := fullMiss eq b.right b.ctrl' a.pc' a.ptr' lo a.hi other
+  obtain ⟨u,l,f,one⟩ := fullMiss eq b.left b.ctrl seeking.pc seeking.ptr lo seeking.hi done
+  obtain ⟨v,r,g,two⟩ := fullMiss eq b.right b.ctrl' seeking.pc' seeking.ptr' lo seeking.hi other
   have walk := staticWalk x l r f g
     (by rw [one.pc]; generalize x.caller = tree; cases tree <;> decide) (two.pc.trans one.pc.symm)
   have := Reserve.floor A c L s j
@@ -78,7 +78,7 @@ theorem Seeking.descendReceipt (atNode : Seeking x A c L s t j) (hi : j < h.coun
     (room : j = 1 ∨ endAt s j < limitAt s j)
     (l : Waiting s c j n) (r : Waiting t c j n)
     (ih : SmallerReceipts x h a b (rank A c L s j)) (held : Held a b s t) :
-    Receipts x s t (rank A c L s j) := by
+    Receipts x a b s t (rank A c L s j) := by
   have lo := atNode.lo
   have w := atNode.both
   obtain ⟨one,two⟩ := w.openAt lo atNode.hi room
@@ -125,13 +125,13 @@ variable {result : Option ℕ} {r : ℕ} {l o : MachineState}
 def KeepMatch (x : Paid) (h : Height) (a b : MachineState) (B : ℕ) :=
   ∀ {A c : ℕ → ℕ} {L : Finset (Slot h)} {u v j n k r},
     Held a b u v → MatchCut x A c L u v j n k r →
-    rank A c L u j - 40 < B → Receipts x u v (rank A c L u j - 40)
+    rank A c L u j - 40 < B → Receipts x a b u v (rank A c L u j - 40)
 
 theorem Scanning.runReceipt (cut : Scanning x A c L s t j n k B)
     (held : Held a b s t) (ih : SmallerReceipts x h a b B) (matchStep : KeepMatch x h a b B)
     (walk : OwnerWalk x.h x.p s t u v (M+Deep.price n k result)) (cost : M ≤ 28)
     (l : Deep.Outcome h s u j n k result) (r : Deep.Outcome h t v j n k result) :
-    Receipts x s t B := by
+    Receipts x a b s t B := by
   have lo := cut.deep
   have hi := cut.hi
   have := width h
@@ -167,7 +167,7 @@ theorem Scanning.runReceipt (cut : Scanning x A c L s t j n k B)
 theorem NewRow.runReceipt (a' : NewRow x A c L s t j n) (held : Held a b s t)
     (ih : SmallerReceipts x h a b (rank A c L s j + suffix n 0))
     (hit : KeepMatch x h a b (rank A c L s j + suffix n 0)) :
-    Receipts x s t (rank A c L s j + suffix n 0) := by
+    Receipts x a b s t (rank A c L s j + suffix n 0) := by
   obtain ⟨u,v,res,go,_,_,l,r⟩ := a'.both.ok.book.fresh x.h x.p a'.deep a'.hi a'.draw a'.left a'.right
   have cut : Scanning x A c L s t j n 0 (rank A c L s j + suffix n 0) :=
     ⟨a'.both,a'.deep,a'.hi,a'.room,a'.draw,a'.spine,a'.rest,a'.left.row,a'.right.row,
@@ -181,7 +181,7 @@ theorem Seeking.pausedReceipt (a' : Seeking x A c L s t j) (hi : j < h.count)
     (room : j = 1 ∨ endAt s j < limitAt s j) (deep : 1 < j) (draw : Drawn c j n)
     (seen : k ≤ Lazy.count n) (l : Paused A s j n k) (r : Paused A t j n k)
     (held : Held a b s t) (ih : SmallerReceipts x h a b (rank A c L s j))
-    (hit : KeepMatch x h a b (rank A c L s j)) : Receipts x s t (rank A c L s j) := by
+    (hit : KeepMatch x h a b (rank A c L s j)) : Receipts x a b s t (rank A c L s j) := by
   have f := a'.both
   obtain ⟨one,two⟩ := f.openAt a'.lo a'.hi room
   obtain ⟨row,ptr⟩ := l.restore f.ok.book.left f.left a'.lo hi draw seen

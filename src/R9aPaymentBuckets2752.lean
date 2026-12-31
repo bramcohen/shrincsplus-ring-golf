@@ -26,7 +26,7 @@ structure ReceiptCallbacks (x : Paid) (d : Height) (c : ℕ → ℕ) (q : Word)
   empty : ∀ {s t u v i j}, Reach x d c q l r ys s t [] →
     BucketState d c s t [] q → RootScan x.h x.p d c s t u v [] q →
     Moved d c u v i j → Held a b i j →
-    receiptBudget x.h x.p (AtSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)
+    receiptBudget x.h x.p (AtPair x a b) i j (B+40*slots i+credit i) (B+40*slots i+credit j)
 variable {x : Paid} {d : Height} {c : ℕ → ℕ} {q : Word} {s t u v : MachineState}
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Reload
 
@@ -49,7 +49,7 @@ theorem receiptLoop (f : Front x e w target y z a b) (launch : Launch x e w)
     (cont : ReceiptCallbacks x d c q a b l r ys B) (room : 84845 ≤ B)
     (s t : MachineState) (xs : List Word) (reach : Reach x d c q l r ys s t xs)
     (held : Held a b s t) (st : BucketState d c s t xs q) :
-    receiptBudget x.h x.p (AtSelection x) s t (B+18+40*slots s+credit s) (B+18+40*slots s+credit t) := by
+    receiptBudget x.h x.p (AtPair x a b) s t (B+18+40*slots s+credit s) (B+18+40*slots s+credit t) := by
   induction xs generalizing s t with
   | nil =>
     obtain ⟨u,v,scan⟩ := rootScan x.h x.p st.inv st.left.caller.scan st.right.caller.scan
@@ -81,7 +81,7 @@ theorem receiptLoop (f : Front x e w target y z a b) (launch : Launch x e w)
       omega
     let L := B+39+40*(slots s-1)
     have enough : 84845 ≤ L := by unfold L; omega
-    have offer : receiptBudget x.h x.p (AtSelection x) (atOffer d u) (atOffer d v)
+    have offer : receiptBudget x.h x.p (AtPair x a b) (atOffer d u) (atOffer d v)
         (L + credit (atOffer d u)) (L + credit (atOffer d v)) := by
       apply f.offerPairReceipt launch ready init keep roots left right more enough enough
       · intro i j dl dr hit hit'
@@ -104,7 +104,7 @@ theorem receiptBucketLoop (f : Front x e w target y z a b) (launch : Launch x e 
     (init : nextBank .ht0 x.v) (tree : rootTree d = x.caller)
     (cont : ReceiptCallbacks x d c q a b l r ys B) (room : 84845 ≤ B)
     (held : Held a b l r) (st : BucketState d c l r ys q) :
-    receiptBudget x.h x.p (AtSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) :=
+    receiptBudget x.h x.p (AtPair x a b) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) :=
   receiptLoop f launch ready init tree cont room l r ys .start held st
 
 #print axioms receiptBucketLoop
@@ -142,8 +142,8 @@ theorem receiptBucketReads {a b e w y z : MachineState} {target B : ℕ}
     (empty : ∀ {s t u v i j}, Reach x h c q l r ys s t [] →
       BucketState h c s t [] q → RootScan x.h x.p h c s t u v [] q →
       Moved h c u v i j → Held a b i j → Sound A c L i j →
-      receiptBudget x.h x.p (AtSelection x) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
-    receiptBudget x.h x.p (AtSelection x) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
+      receiptBudget x.h x.p (AtPair x a b) i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
+    receiptBudget x.h x.p (AtPair x a b) l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
   refine receiptBucketLoop f launch ready init (by rw [eq,x.rootTree_eq]) ⟨?_,?_⟩ room held st
   · intro s t u v i j p xs path now scan _ _ _ _ _
     exact (live.reach path).hit eq now scan
