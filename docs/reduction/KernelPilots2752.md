@@ -74,3 +74,14 @@ J1 is in SieveKeptPilot2752.lean. Its imported sl5 is the original literal. No o
 J2 is in LatePowersPilot2752.lean. The rateEq function equality rewrites the partially applied reader before the closed check. Queue confirmation is pending.
 
 J3 is in LateAxesPilot2752.lean. The same signed pair feeds the two rate projections. Queue confirmation is pending.
+
+## Timing controls
+
+If only module times are available, pair SieveKept, LatePowers and
+LateAxes with suffixes Control2752 and Pilot2752 in one queued job.
+Each control repeats just the corresponding original declaration
+and proof with the pilot's header and a distinct namespace. The
+whole original files also check other columns and would overstate
+the savings. Compare only fresh module launches, excluding the
+common import build. Record each axiom report. No new census row
+or source credit for measurement-only controls outside the entry.
