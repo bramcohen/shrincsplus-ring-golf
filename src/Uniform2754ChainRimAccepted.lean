@@ -1,6 +1,6 @@
 import Uniform2754ChainRimBridge
 import Uniform2754OrdinaryHistoryProbePickGuide
-import Uniform2754RimArithmeticFusionCompleted34
+import ShrinkTrimComplete2752
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 open Pool Signed Reentry.Uniform2754.HighSource.Rolling RimArithmetic
 open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
@@ -11,7 +11,7 @@ set_option maxRecDepth 18000
 noncomputable section
 
 theorem finalPrice (c i : ℕ) (hi : c+i ≤ 28) :
-    rateTable c i = price c i := priceEq Fusion.completed34.2 c i hi
+    rateTable c i = price c i := priceEq Fusion.completed34_by_rows.2 c i hi
 
 theorem netLength {n : ℕ} (first : Bool) (fee : Fin n → Bool → ℚ) :
     (netList first fee).length = n := by

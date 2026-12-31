@@ -1,6 +1,6 @@
 import Uniform2754RimArithmeticDefHalf
 
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedBanks
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 18000
 
@@ -19,4 +19,4 @@ theorem shutSideBank_eval (p : List Bool) (c : ℕ) :
 
 #print axioms shutSideBank_eq
 #print axioms shutSideBank_eval
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedBanks
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

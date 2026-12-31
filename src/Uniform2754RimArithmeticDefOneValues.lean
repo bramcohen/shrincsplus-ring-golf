@@ -1,7 +1,7 @@
 import Uniform2754RimArithmeticDefOneBank
 import Uniform2754RimArithmeticEndKernel
 
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedTables
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 18000
 
@@ -19,4 +19,4 @@ theorem onePairs_zero (c : ℕ) (hc : 77 < c) : onePairs c = (0,0) :=
 
 #print axioms onePairs_eq
 #print axioms onePairs_zero
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedTables
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

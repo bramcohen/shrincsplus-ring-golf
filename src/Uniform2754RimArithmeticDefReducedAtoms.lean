@@ -1,5 +1,5 @@
 import Uniform2754RimArithmeticDefReduced
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Reduced.ClosedBanks
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Reduced
 set_option maxRecDepth 18000
 set_option maxHeartbeats 12000000
 
@@ -70,4 +70,4 @@ theorem quickRanks_eq (p : Pattern) : quickRanks p = fastRanks p := by
 
 #print axioms lookup_eq
 #print axioms quickRanks_eq
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Reduced.ClosedBanks
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Reduced

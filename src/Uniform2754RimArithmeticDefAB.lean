@@ -1,6 +1,6 @@
 import Uniform2754RimArithmeticDefFast
 
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedAB
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 16000
 
@@ -44,4 +44,4 @@ theorem abRanks_eq (p : Pattern) :
 #print axioms abLookup_eq
 #print axioms center_projection
 #print axioms abRanks_eq
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedAB
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

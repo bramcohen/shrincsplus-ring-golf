@@ -1,6 +1,6 @@
 import Uniform2754RimArithmeticDefOneCore
 
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedBanks
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 18000
 
@@ -26,4 +26,4 @@ theorem lagBank_eval (p : List Bool) (c : ℕ) :
 
 #print axioms lagBank_eq
 #print axioms lagBank_eval
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedBanks
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

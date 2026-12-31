@@ -1,7 +1,7 @@
 import Uniform2754RimArithmeticDefDoubleBank
 import Uniform2754RimArithmeticEndKernel
 
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedTables
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 18000
 
@@ -19,4 +19,4 @@ theorem doublePairs_zero (c : ℕ) (hc : 76 < c) : doublePairs c = (0,0) :=
 
 #print axioms doublePairs_eq
 #print axioms doublePairs_zero
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedTables
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

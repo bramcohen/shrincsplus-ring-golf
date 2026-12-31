@@ -1,7 +1,7 @@
 import Uniform2754RimArithmeticDefAB
 import Mathlib.Data.List.Sort
 
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedAB
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 16000
 
@@ -90,4 +90,4 @@ theorem abCompressed_eq (p : List Bool) (g : ℕ → ℕ → ℕ) :
 #print axioms abCompact_eq
 #print axioms abCompressed_compact
 #print axioms abCompressed_eq
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedAB
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
