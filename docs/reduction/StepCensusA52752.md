@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 556. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (391), 6 (7). Risk low (214), med (268), high (74).
+Total 557. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (392), 6 (7). Risk low (214), med (269), high (74).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -440,6 +440,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.8.5.5.12.17.2 | Decrement the lower callback slot count using the explicit slot definition | 7.8.5.5.12.17 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 61835d698 SignLogOfferEnd2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.17.3 | Check the stop condition on the actual division slice | 7.8.5.5.12.17 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 42d70567f SignLogOfferDivide2752.lean | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +487 B · five offer slice corrections and diagnostics 91f803db2 |
 | 7.8.5.5.12.17.4 | Check the stop condition on the actual half decode slice | 7.8.5.5.12.17 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 42d70567f SignLogOfferHalf2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.8.5.5.12.17.5 | Select UpperScreen costs and answer in screened and finishScreen | 7.8.5.5.12.17 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 7936f0a9d SignLogOfferMask2752.lean | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +135 B · upper screening name repair 7936f0a9d |
 | 7.8.5.5.12.18 | Derive the owner status from the answer and owner table | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerBody2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.19 | Obtain an upper selection or Again with the updated pad and slot bounds | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWin2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.20 | Iterate the ordered upper callbacks through a winning prefix | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWalk2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
