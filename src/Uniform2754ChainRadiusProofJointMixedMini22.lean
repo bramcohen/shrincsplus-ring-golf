@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Eval
 import Uniform2754ChainRadiusProofJointMaster22
 import Lean.Elab.Term
 namespace RadiusMini.Mixed
@@ -28,11 +29,7 @@ def price (s p D y γ : Nat) :=
   let den := 2^500*(2^42)^44*den*2048^88
   (((List.finRange 16).map (quoteAt s p D y γ)).sum * 2^320 + den - 1) / den
 
-elab "mixedPrice22 " s:num p:num D:num y:num γ:num : term => do
-  return Lean.mkNatLit (price s.getNat p.getNat D.getNat y.getNat γ.getNat)
-
-def sample := mixedPrice22 3 1 2 1 1
+def sample := eval% (price 3 1 2 1 1)
 theorem sample_ok : validate 3 1 2 1 1 sample := by unfold validate;decide +kernel
 #print axioms sample_ok
-#eval sample
 end RadiusMini.Mixed
