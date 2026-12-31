@@ -3,9 +3,11 @@
 **The certificate and the submission gates remain open.** The target is one
 Lean term of type `ShrincsGolf.Certificate Alias29.U2752.images2752 502029`
 in a package that passes the [competition](https://github.com/Layr-Labs/shrincs.golf)
-verifier. The proof census has reached milestone D, meaning every proof step
-has at least an independent paper audit. The remaining work is to supply the remaining Lean inputs, validate them together on the submitted images
-and measure that same package from a clean start.
+verifier. One step remains below milestone D. The proof of the late bill
+uses about 520 MB of private modules, so [step 6.3](reduction/StepCensus2752.md#6-retained-interior-and-late-bills)
+needs a smaller proof for the 32 MiB package. The remaining Lean inputs
+must be validated together on the submitted images and the package
+measured from a clean start.
 
 | Question | Current evidence | What closes it |
 |---|---|---|
@@ -54,7 +56,9 @@ a theorem that transports the required property.
 - [ ] **Termination.** The verifier bound is available. Supply the key
   generation and signing bounds for every run, including failure paths,
   below the cycle limit of `2^36`.
-- [ ] **Security.** Close the inputs to
+- [ ] **Security.** The final assembly needs 22 inputs.
+  Supply 14 for the reader, four for the low bill and four for the heavy
+  bill to close
   [`images2752_security`](../src/SecurityClose2752.lean) on the target
   submission. Check that the final type is exactly `images2752.Security`.
 
@@ -132,7 +136,7 @@ cell for `{cell}` in `ProductScalar{cell}Cuts2752`.
 
 ## Stage counts
 
-The [step census](reduction/StepCensus2752.md) at `c3086f1b9` is the detailed
+The [step census](reduction/StepCensus2752.md) is the detailed
 work list. Each row below counts all numbered steps in that section, including
 parents. A step can be a statement or a required input. A checked implication
 can still have open premises. Counting modules, probes or checked boxes gives
@@ -150,22 +154,23 @@ snapshots. The totals and stages below follow the main census only.
 | 3. Heavy bill | 0 | 0 | 24 | 0 | 271 | 197 | 25 | 517 |
 | 4. Measure and lookup | 0 | 0 | 0 | 0 | 458 | 129 | 0 | 587 |
 | 5. Nonce, injection and verifier release | 0 | 0 | 0 | 0 | 450 | 218 | 4 | 672 |
-| 6. Retained, interior and late bills | 0 | 0 | 13 | 0 | 361 | 73 | 272 | 719 |
+| 6. Retained, interior and late bills | 0 | 0 | 13 | 1 | 361 | 73 | 271 | 719 |
 | 7. Image and signer | 0 | 0 | 7 | 0 | 123 | 356 | 44 | 530 |
 | 8. Payment and ring read | 0 | 0 | 0 | 0 | 62 | 92 | 0 | 154 |
 | 9. Comparisons between trials | 0 | 0 | 0 | 0 | 96 | 14 | 0 | 110 |
 | 10. Source size | 0 | 0 | 28 | 0 | 195 | 7 | 0 | 230 |
 | 11. Checking time | 0 | 0 | 24 | 0 | 195 | 3 | 1 | 223 |
 | 12. Peak memory | 0 | 0 | 18 | 0 | 195 | 3 | 0 | 216 |
-| **Total** | **0** | **0** | **124** | **0** | **2,723** | **1,413** | **843** | **5,103** |
+| **Total** | **0** | **0** | **124** | **1** | **2,723** | **1,413** | **842** | **5,103** |
 
 [Stages](PROCESS.md#stages) run from 0 (stub), 1 (approach), 2 (estimate),
 3 (paper written) and 4 (independent audit) to 5 (Lean written) and
 6 (Lean validated on `main`). For a measurement, stage 6 means the run
 has been checked. A branch build alone cannot promote a proof to stage 6.
 
-**Milestone D covers the 4,978 proof steps.** Of these, 2,723 are at stage 4,
-1,413 at stage 5 and 842 at stage 6. Of 125 measurement rows, 124 are at
+**One proof step blocks milestone D.** Of the 4,978 proof steps, row 6.3
+is at stage 3, 2,723 are at stage 4, 1,413 at stage 5 and 841 at stage 6.
+Of 125 measurement rows, 124 are at
 stage 2 and one is at stage 6. The 54 supplier checks and 71 submission checks
 include shared and parent measurements. They need not each run separately.
 

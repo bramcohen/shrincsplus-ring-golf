@@ -2,9 +2,9 @@
 
 **5103 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone D reached.** All proof rows are at stage 4 or higher. Integrated Lean verification and resource checks remain separate.
+**One step blocks milestone D.** Row 6.3 needs an independently audited replacement that fits the source limit. Integrated Lean verification and resource checks remain separate.
 
-**Lean coverage.** Of the 4,978 proof rows, 2,723 have an audited paper argument, 1,413 have written Lean awaiting validation on main and 842 have validated Lean on main. [Branch coverage](BranchCoverage2752.md) records an earlier mapping. A family match alone does not establish a row.
+**Lean coverage.** Of the 4,978 proof rows, one is at stage 3, 2,723 have an audited paper argument, 1,413 have written Lean awaiting validation on main and 841 have validated Lean on main. [Branch coverage](BranchCoverage2752.md) records an earlier mapping. A family match alone does not establish a row.
 
 For the owner landing at d92a4a6c3f, w8land3i and w8land3iL passed at 4af9807da8. The 31 rows promoted from stage 5 match the source on main for all 12 distinct mapped modules. Each cached object matches the original compiled file, source and trace from the job cited for its standard axiom reports. Files outside the checked roots or missing reports stay at stage 5.
 
@@ -16,7 +16,7 @@ The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 0 |
+| Blocking steps | 0 | 0 | 0 | 1 |
 
 ## Resource totals
 
@@ -130,16 +130,16 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 124 | 124 |
-| 3 | Paper written | 0 | 0 | 0 |
+| 3 | Paper written | 1 | 0 | 1 |
 | 4 | Paper audited | 2723 | 0 | 2723 |
 | 5 | Lean written | 1413 | 0 | 1413 |
-| 6 | Lean validated on main or real run measured | 842 | 1 | 843 |
+| 6 | Lean validated on main or real run measured | 841 | 1 | 842 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 2837 |
+| low | 2836 |
 | med | 1759 |
-| high | 507 |
+| high | 508 |
 
 ## Coverage by section
 
@@ -153,7 +153,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 3. Heavy bill | 517 | 0 | 197 | 25 | 24 | 375 |
 | 4. Measure and lookup | 587 | 0 | 129 | 0 | 189 | 343 |
 | 5. Nonce, injection and verifier release | 672 | 0 | 218 | 4 | 2 | 500 |
-| 6. Retained, interior and late bills | 719 | 0 | 73 | 272 | 43 | 350 |
+| 6. Retained, interior and late bills | 719 | 0 | 73 | 271 | 44 | 350 |
 | 7. Image and signer | 530 | 0 | 356 | 44 | 54 | 373 |
 | 8. Payment and ring read | 154 | 0 | 92 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
@@ -3681,7 +3681,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 6.2.3.2.74 | q=28, width 32 check exactPair f 1 28 ≤ 31753215 | 6.2.3.2 | 4 | W17 | med | S | bramcohen/astra-w17-census ee78985fa InteriorStrictPairs2752 (strict direct replay), [InteriorJointClosure2752](InteriorJointClosure2752.md) §4.4, [InteriorJointReview2752](InteriorJointReview2752.md), bramcohen/astra-w20-census ef5f15b29 AuditInteriorCertificates2752 · FS R-Ticks×1 2633 B / 2.229 s / 8.93 GiB | none | proof | 30.282225608826 | @6.2 | @6.2 | @6.2 | — |
 | 6.2.3.2.75 | q=28, width 64 check exactPair f 2 28 ≤ 940252 | 6.2.3.2 | 4 | W17 | med | S | bramcohen/astra-w17-census ee78985fa InteriorStrictPairs2752 (strict direct replay), [InteriorJointClosure2752](InteriorJointClosure2752.md) §4.4, [InteriorJointReview2752](InteriorJointReview2752.md), bramcohen/astra-w20-census ef5f15b29 AuditInteriorCertificates2752 · FS R-Ticks×1 2633 B / 2.229 s / 8.93 GiB | none | proof | 0.896694183350 | @6.2 | @6.2 | @6.2 | — |
 | 6.2.4 | Convert 4271/2 to the Bands premise by 2^20·4271/2=2239234048≤2530580843 | 6.2 | 4 | W17 | low | S | [InteriorJointClosure2752](InteriorJointClosure2752.md) §1.2, bramcohen/astra-w20-census ef5f15b29 AuditInteriorCertificates2752 · FS R-Ticks×1 2633 B / 2.229 s / 8.93 GiB | none | proof | @6.2 | @6.2 | @6.2 | @6.2 | — |
-| 6.3 | late via Uniform2752LatePort.lateSum2752 gives lateSum ≤ 1144 | 6 | 6 | W17 | low | S | bramcohen/astra-w17-census 23ed56d2e LowBillTrades2752 (scenario), [Uniform2752LatePort](../../src/Uniform2752LatePort.lean) | — | proof | 1144 | 16177836 | 6000 | 6 | — |
+| 6.3 | Prove lateSum ≤ 1144 within the 32 MiB submission limit | 6 | 3 | W23 | high | S | [Uniform2752LatePort](../../src/Uniform2752LatePort.lean) proves lateSum2752 · Final assembly sizing puts its private dependencies at about 520 MB, exceeding the entire source limit · replace the incomplete half with a closed form | none | proof | 1144 | 16177836 | 6000 | 6 | — |
 | 6.3.1 | lateBatched2752 via weightedLate gives Edge.late·10^6 ≤ batchedTargets.late | 6.3 | 6 | W17 | low | S | [Uniform2752LatePort](../../src/Uniform2752LatePort.lean) | — | proof | 1142.5101480484009 | @6.3 | @6.3 | @6.3 | — |
 | 6.3.1.1 | lateDirect2752 uses Six.weighted to give pooled direct ≤ 723609753 | 6.3.1 | 6 | W17 | low | S | bramcohen/astra-w17-census c7e7dfde5 LateDeltaRates2752 (trade), bramcohen/astra-w17-census 23ed56d2e LowBillTrades2752 (scenario), [Uniform2752LatePort](../../src/Uniform2752LatePort.lean) | — | proof | 690.0880365371704 | @6.3 | @6.3 | @6.3 | — |
 | 6.3.1.1.1 | lo2752 rewrites early directTicks then invokes lowTicks2752 at q=3 through 6 | 6.3.1.1 | 6 | W17 | low | S | [Uniform2752LatePort](../../src/Uniform2752LatePort.lean) | — | proof | 15.577874183654785 | @6.3 | @6.3 | @6.3 | — |
