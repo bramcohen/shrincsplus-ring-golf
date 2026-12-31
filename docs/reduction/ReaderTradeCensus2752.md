@@ -183,3 +183,23 @@ manifest tables and 301 cited note and script paths.
 The standard runner's --check accepted all 157 names.
 This checks manifest composition, citations and helper
 registration. It adds no new replay, Lean or resource result.
+
+### Baseline reach of W19.78–W19.81
+
+Both the frozen S module graph used by SPorts2752 and a textual
+import walk at main 1c37db3f2 reach all six named Alias29 modules
+from SecurityBands2752. Their combined 44,301 bytes in the
+frozen S inventory are baseline source bytes.
+
+| Modules | Witness edge or branch on the path from SecurityBands2752 |
+|---|---|
+| Alias29Pooled | FinalPDiagDischarge → Alias29Totals → Alias29HeavySum → Alias29Heavy → Alias29Tail → Alias29Normalize → Alias29Pooled |
+| Alias29Mass and Alias29Weights | FinalPFromDrawsOffsetA → Alias29Trajectories → Alias29Product → Alias29Grid → Alias29Average → Alias29Mass → Alias29Weights |
+| Alias29CostLiteral | LowBalance2752 → LocalFourHM1Fold → LocalFourHM1Joint → LocalFourHM1Caps → LocalFourHM1 → Alias29Balance → Alias29CostTight → Alias29CostLiteral |
+| Alias29AdaptiveH and Alias29AdaptivePrices | LowBalance2752 → LocalFourHM1Fold → LocalFourHM1Joint → LocalFourHM1Caps → LocalFourHM1 → LocalFourM1 → Uniform2752PhysicalFour → Uniform2752M1 → Uniform2752Receipt → Uniform2754FinalLoads21 → Uniform2754FinalOccurrence21 → Uniform2754OrdinaryWhole → Uniform2754Ordinary → Uniform2754OrdinaryPrices → Alias29FifthPrices → Alias29AdaptiveH → Alias29AdaptivePrices |
+
+The table omits the Uniform2752 prefix in the abbreviated
+FinalP and LocalFour names. These are module paths. The current
+load-cut candidate was not available as a complete source tree
+for the same walk. The four proposal rows remain conditional
+on the enacted route and retain their current resource entries.
