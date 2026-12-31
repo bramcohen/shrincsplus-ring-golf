@@ -95,3 +95,20 @@ ded0d12531b34dcef3999ccee0f27868eefb6beb3f45c996e485ad2b6f99571f src/Uniform2752
 45954039c98c23371c1cb3eea59733272f5445595a58067cbe3dddfd3ba803e3 src/Uniform2752RetainedSelectionTab227.lean
 raw bytes 2119663 8668 difference 2110995
 ~~~
+
+## Queue targets
+
+At 1db8df4020e9b207311d6fc01815ee3fba89a5de the branch supplies
+the missing 120 historical source modules at their exact blobs,
+including Uniform2752RetainedSelectionCheck
+85fa49fa37c5486a86cd69a6e38b061e7fd671b7. The pilot target is
+Uniform2752RetainedSelectionTab224. The source inventory also
+encounters 47 standard excluded modules provided by the queue.
+
+For the integrated trial use Uniform2752RetainedSelectionProbe
+on the follow-up commit. This imports the original eleven
+consumer files unchanged, namely Tabs, Rows for nine endpoints,
+and All. Require the 22 table probes, the thirteen consumer
+reports, and actual success of all nine rowsOk checks. No
+rechecking of the historical literal generators is needed in
+a submission. Source scans alone do not verify the checks.
