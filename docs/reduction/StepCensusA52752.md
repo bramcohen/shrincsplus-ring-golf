@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 334. Stages 0 (0), 1 (0), 2 (20), 3 (60), 4 (0), 5 (247), 6 (7). Risk low (152), med (145), high (37).
+Total 352. Stages 0 (0), 1 (0), 2 (17), 3 (63), 4 (0), 5 (265), 6 (7). Risk low (152), med (166), high (34).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -28,7 +28,8 @@ average are separated from the scalar account choices.
 
 SignerPriceCheck2752.md at `6802cdd76` uses an all-stage surcharge and a
 tighter rate. Its conditional price supersedes the scalar example in 7.8.4.
-The fresh machine comparisons remain at stage 2.
+SignerCacheBudget2752.md at `b8f020cba` treats cache retention, pending saves
+and the upper directory under the walk invariant. The fresh machine comparisons remain at stage 2.
 
 The size figures count each present src module once from the named root by
 following import lines at `7861ba0a8`. They exclude external dependencies and
@@ -246,6 +247,8 @@ are already counted. Neither measurement certifies the final release.
 | 7.7.3.3.2.4.4 | Include 77124 additional blocks and 15168175 ordinary cycles within both ceilings | 7.7.3.3.2.4 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkBudget2752.lean |
 | 7.7.3.3.2.5 | Sum cumulative charges along every prefix including the last incomplete request | 7.7.3.3.2 | 3 | w2 | high | M | bramcohen/w12-cap-walk df3dfa691 LogCapOwnerMeter2752.md |
 | 7.7.3.3.2.6 | Deduce termination from positive instruction progress and the uniform prefix bound | 7.7.3.3.2 | 3 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 LogCapOwnerMeter2752.md |
+| 7.7.3.3.2.7 | Derive Walk from initial states and progress of the live edge relation | 7.7.3.3.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkEntry2752.lean |
+| 7.7.3.3.2.8 | Clear both owner banks and preserve the peer across publication | 7.7.3.3.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkBank2752.lean |
 | 7.7.3.3.3 | Apply close on Returned and compose the owner continuation | 7.7.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean |
 | 7.7.3.3.3.1 | On selection compose selected_segment with log_layout, tail_code and the installed reject path | 7.7.3.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean |
 | 7.7.3.3.3.2 | On retry restore the link PC and stack at status 0 or 4 and close by exit | 7.7.3.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean |
@@ -325,14 +328,30 @@ are already counted. Neither measurement certifies the final release.
 | 7.8.6.3.6.1 | Accept requires chain length strictly below the counter and unequal values at every earlier slot | 7.8.6.3.6 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogHeadChain2752.lean |
 | 7.8.6.3.6.2 | indexed_exact produces Outcome at counter 256 in at most 2567 ordinary steps | 7.8.6.3.6 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogHeadAppendExact2752.lean |
 | 7.8.6.3.6.3 | Outcome.miss preserves memory and transfers control to the masked link plus 624 | 7.8.6.3.6 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogHeadAppend2752.lean |
-| 7.8.6.3.7 | Discharge the entry layout and chain premises at each actual indexed call on a replay | 7.8.6.3 | 2 | w2 | high | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
+| 7.8.6.3.7 | Discharge the entry layout and chain premises at each actual indexed call on a replay | 7.8.6.3 | 3 | w2 | med | S | bramcohen/w2-a5-census b8f020cba SignerCacheBudget2752.md |
+| 7.8.6.3.7.1 | Obtain Indexed and the empty arena at the actual First state | 7.8.6.3.7 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerBoot2752.lean |
+| 7.8.6.3.7.2 | Transport the arena through continuing callbacks | 7.8.6.3.7 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerArena2752.lean |
+| 7.8.6.3.7.3 | Split deep saves from saves on root children 2 and 3 | 7.8.6.3.7 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerCommit2752.lean |
+| 7.8.6.3.7.4 | Preserve the banks through hashing and stage a fresh record | 7.8.6.3.7 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerIndexed2752.lean |
+| 7.8.6.3.7.5 | Choose distinct resident banks at j and 5−j | 7.8.6.3.7 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerStage2752.lean |
+| 7.8.6.3.7.6 | Establish the bounded append outcome within 256 iterations | 7.8.6.3.7 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerCalls2752.lean |
 | 7.8.6.4 | Include every revisit in the conditional shared price using the reserve bounds | 7.8.6 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.7 | Set the owner account to W times the sheet owner coefficient | 7.8 | 3 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.7.1 | Use the actual width price at fixed digest before averaging | 7.8.7 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.7.2 | Verify the width distribution and cache cost under the same history as StageLaws | 7.8.7 | 2 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.7.2.1 | Bound cache work at each exposed prefix under the one-fill and slot invariants | 7.8.7.2 | 3 | w2 | med | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
-| 7.8.7.2.1.1 | Show a menu key fills at most once in the installed capped visit even when the answer is zero | 7.8.7.2.1 | 2 | w2 | high | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
-| 7.8.7.2.1.2 | Inject all pending and completed nonroot productions into the first-list slots before the first-full stop | 7.8.7.2.1 | 2 | w2 | high | M | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
+| 7.8.7.2.1.1 | Show a menu key fills at most once in the installed capped visit even when the answer is zero | 7.8.7.2.1 | 3 | w2 | med | M | bramcohen/w2-a5-census b8f020cba SignerCacheBudget2752.md |
+| 7.8.7.2.1.1.1 | Separate the zero chain charge of a hot advance before weakening | 7.8.7.2.1.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkAdvance2752.lean |
+| 7.8.7.2.1.1.2 | Distinguish cold resolves from reads of an occupied slot | 7.8.7.2.1.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkResolve2752.lean |
+| 7.8.7.2.1.1.3 | Bound the second half of a fill | 7.8.7.2.1.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkHalf2752.lean |
+| 7.8.7.2.1.1.4 | Write a nonzero flag independently of the payload | 7.8.7.2.1.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 MenuChainSpec2752.lean |
+| 7.8.7.2.1.1.5 | Preserve earlier hot slots under Retained | 7.8.7.2.1.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapChildCache2752.lean |
+| 7.8.7.2.1.1.6 | Compose silent steps between menu calls | 7.8.7.2.1.1 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapMenuSilent2752.lean |
+| 7.8.7.2.1.2 | Inject all pending and completed nonroot productions into the first-list slots before the first-full stop | 7.8.7.2.1 | 3 | w2 | med | M | bramcohen/w2-a5-census b8f020cba SignerCacheBudget2752.md |
+| 7.8.7.2.1.2.1 | Dispatch immediately on a full first list | 7.8.7.2.1.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkFull2752.lean |
+| 7.8.7.2.1.2.2 | Save the next leaf at the current ordinal | 7.8.7.2.1.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkLeafSave2752.lean |
+| 7.8.7.2.1.2.3 | Account for an interior save at the current ordinal | 7.8.7.2.1.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkDeepSave2752.lean |
+| 7.8.7.2.1.2.4 | Charge the root-child insert even on a rejected publication | 7.8.7.2.1.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkPublish2752.lean |
 | 7.8.7.2.1.3 | Count slot, cache, fixed and callback charges for widths 16, 32 and 64 | 7.8.7.2.1 | 3 | w2 | low | S | bramcohen/w2-a5-census 6802cdd76 SignerPriceCheck2752.md |
 | 7.8.7.2.2 | Use width_law for each mark before applying the exclusion filter | 7.8.7.2 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 Uniform2752DigestStep.lean |
 | 7.8.7.2.3 | Extend the nonnegative fresh majorant to all accepted digests before taking the mean | 7.8.7.2 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
