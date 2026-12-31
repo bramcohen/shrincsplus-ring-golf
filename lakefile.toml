@@ -9838,6 +9838,7 @@ globs = [
   "Uniform2752NonceAcrossBudget",
   "Uniform2752NonceAcrossDeep",
   "Uniform2752NonceAcrossIndex",
+  "Uniform2752NonceAcrossOffer",
   "Uniform2752NonceAcrossProgress",
   "Uniform2752NonceAcrossScan",
   "Uniform2752NonceAcrossSeek",
