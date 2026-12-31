@@ -82,3 +82,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.56 | Encode EBank positive weights in two-bit units after S10 and 96384 B SS6 allocation | 3 | astra-w21 | medium | 86586ea57 ReaderEdgePack2752.md | 0 | −70000 | +10 |
 | W21.57 | Default arithmetic proof arguments in signer after bypasses | 3 | astra-w21 | high | fe12bac02 ReaderDefaultProof2752.md | 0 | −25000 | +18 |
 | W21.58 | Default arithmetic proof arguments in S after family exclusions | 3 | astra-w21 | high | fe12bac02 ReaderDefaultProof2752.md | 0 | −22000 | +17 |
+| W21.59 | Share the narrow and owner screen execution at two checked placements beyond W21.57 | 3 | astra-w21 | medium | f2e8e95c3 ReaderImageSteps2752.md | 0 | −1500 | 0 |
