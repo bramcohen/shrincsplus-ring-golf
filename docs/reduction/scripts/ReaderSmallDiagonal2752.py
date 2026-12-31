@@ -148,6 +148,26 @@ def advance(n,u,date,word):
             assert 5**w*(p+q)**(N-w)*2**256 < B
             targets.append((limb*100**w+den-1)//den)
             target = max(target,targets[-1])
+        if date and not left and not right:
+            assert 0 < p < 4*q
+            pattern = "".join("+" if x>0 else "-" for x in scores if x)
+            pattern = re.sub(r"(.)\1+", r"\1", pattern)
+            slopes = [100*q*y-111*x for x,y in zip(fast,fast[1:])]
+            stats[pattern+" rows"] += 1
+            if pattern == "+-":
+                peak = next((w for w,x in enumerate(slopes) if x <= 0),N)
+                assert all(x>0 for x in slopes[:peak])
+                assert all(x<=0 for x in slopes[peak:])
+                assert targets[peak] == target
+                stats["peak saved"] += N-(peak>0)-(peak<N)
+            elif pattern == "-+":
+                trough = next((w for w,x in enumerate(slopes) if x >= 0),N)
+                assert all(x<0 for x in slopes[:trough])
+                assert all(x>=0 for x in slopes[trough:])
+                assert max(targets[0],targets[-1]) == target
+                stats["trough saved"] += N-1
+            else:
+                assert pattern == "+-+"
         if left:
             assert targets == sorted(targets,reverse=True) and targets[0] == target
         if right:
