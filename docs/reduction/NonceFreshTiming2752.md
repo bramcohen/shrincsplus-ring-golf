@@ -102,3 +102,26 @@ W22.I15 | stage 2 | astra-w22 | high extrapolation risk | nine matched processes
 The direct entries saved 25.36 CPU s. The two unchanged clients saved 8.78 s. All nine CPU and elapsed differences were negative. The median paired RSS reduction was 2889646080 B. On the same seven modules the measured reduction was 27.31 CPU s in I15 and 25.61 s in I14. The additional two entries contributed 6.83 s. Thus subtracting the two headline savings overstates the two extra modules by 1.70 s. Do not add both pilots or apply per-process savings to untested bundles.
 
 The corresponding I21 increment SHA256 755e0ff5eb7bbf481edcc46f3fabfb39799664f339e10d96d8c33e7b759bb64d replaces earlier increments with 126 additional exact matches, 2134.25 clipped seconds and 7797 unknowns.
+
+## Minifier controls
+
+W22.I26 | stage 2 | astra-w22 | high extrapolation risk | ten selected sources | 0 μG | −191448 raw B in sample | CPU unmeasured, zero credit
+
+At f9d2b4ebb5fd92237ad64dcdc8a64a9801c2627b the ten mintest1 targets occupy 127663 B including ten 22 B probe lines, or 127443 B without them. Their parent cbe2fa0a92 agrees byte for byte with main 7eb47ddeb on these files. The baseline is 318891 B. Seventeen of the 21 original axiom queries disappear. The corresponding theorem or definition headers are absent in the same source files on a textual check. This does not prove that removing those declarations is safe.
+
+| Module | Original B | Test B with marker | Queries before | After | Historical CPU s |
+|---|---:|---:|---:|---:|---:|
+| Alias29Fees | 17452 | 940 | 2 | 0 | unknown |
+| Alias29Sections | 124257 | 18738 | 2 | 0 | unknown |
+| Alias29Images | 75742 | 66170 | 2 | 0 | unknown |
+| Alias29WaveGaps | 11191 | 948 | 3 | 1 | unknown |
+| Short2755 | 11692 | 1124 | 3 | 0 | unknown |
+| Match_CodeWBase | 32211 | 7366 | 0 | 0 | unknown |
+| Alias29Blocks | 39430 | 28845 | 2 | 0 | unknown |
+| Uniform2754FinalPStrong | 1122 | 1139 | 0 | 0 | 14.69 |
+| Uniform2754PairedLowVector | 1135 | 380 | 0 | 0 | unknown |
+| Uniform2752FinalPProductCell17_16Data | 4659 | 2013 | 7 | 3 | 8.50 |
+
+The retained queries are forecast28, step_ok_all, hOe17_16 and receipt17_16. The last three have two historical records each reporting propext, Classical.choice and Quot.sound. The 8.50 s median comes from 8.16 and 8.84 s. For FinalPStrong only one exact record had the required manifest. No axiom comparison is possible in a module with zero retained queries.
+
+Run scripts/NonceMinTest2752.py with the mintest1 job's source repository, queue builds directory and fresh output path. Supply a fourth argument naming a separate control job to use it instead of historical records. The script checks complete reports including multiline lists by full declaration name, preserves multiplicities, and compares only retained names. The report stores times in centiseconds and RSS in bytes. The initial historical snapshot has SHA256 241df6b66b52656250fccea01ea52a71ba3d14d3004a197b013f3320a27d913f. Require completed job status before using process records as a paired result.
