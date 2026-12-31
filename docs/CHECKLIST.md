@@ -132,7 +132,7 @@ cell for `{cell}` in `ProductScalar{cell}Cuts2752`.
 
 ## Stage counts
 
-The [step census](reduction/StepCensus2752.md) at `7eb47ddeb` is the detailed
+The [step census](reduction/StepCensus2752.md) at `c3086f1b9` is the detailed
 work list. Each row below counts all numbered steps in that section, including
 parents. A step can be a statement or a required input. A checked implication
 can still have open premises. Counting modules, probes or checked boxes gives
@@ -141,27 +141,27 @@ a different total.
 | Section | 0 | 1 | 2 | 3 | 4 | 5 | 6 | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0. Scope | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
-| 1. Security and its inputs | 0 | 0 | 0 | 0 | 199 | 133 | 481 | 813 |
+| 1. Security and its inputs | 0 | 0 | 0 | 0 | 184 | 132 | 497 | 813 |
 | 2. Physical cache and menu | 0 | 0 | 10 | 0 | 132 | 189 | 0 | 331 |
 | 3. Heavy bill | 0 | 0 | 24 | 0 | 271 | 197 | 25 | 517 |
 | 4. Measure and lookup | 0 | 0 | 0 | 0 | 458 | 129 | 0 | 587 |
 | 5. Nonce, injection and verifier release | 0 | 0 | 0 | 0 | 450 | 218 | 4 | 672 |
 | 6. Retained, interior and late bills | 0 | 0 | 13 | 0 | 361 | 73 | 272 | 719 |
-| 7. Image and signer | 0 | 0 | 7 | 0 | 130 | 386 | 7 | 530 |
+| 7. Image and signer | 0 | 0 | 7 | 0 | 123 | 356 | 44 | 530 |
 | 8. Payment and ring read | 0 | 0 | 0 | 0 | 62 | 92 | 0 | 154 |
 | 9. Comparisons between trials | 0 | 0 | 0 | 0 | 96 | 14 | 0 | 110 |
 | 10. Source size | 0 | 0 | 28 | 0 | 195 | 7 | 0 | 230 |
 | 11. Checking time | 0 | 0 | 24 | 0 | 195 | 3 | 1 | 223 |
 | 12. Peak memory | 0 | 0 | 18 | 0 | 195 | 3 | 0 | 216 |
-| **Total** | **0** | **0** | **124** | **0** | **2,745** | **1,444** | **790** | **5,103** |
+| **Total** | **0** | **0** | **124** | **0** | **2,723** | **1,413** | **843** | **5,103** |
 
 [Stages](PROCESS.md#stages) run from 0 (stub), 1 (approach), 2 (estimate),
 3 (paper written) and 4 (independent audit) to 5 (Lean written) and
 6 (Lean validated on `main`). For a measurement, stage 6 means the run
 has been checked. A branch build alone cannot promote a proof to stage 6.
 
-**Milestone D covers the 4,978 proof steps.** Of these, 2,745 are at stage 4,
-1,444 at stage 5 and 789 at stage 6. Of 125 measurement rows, 124 are at
+**Milestone D covers the 4,978 proof steps.** Of these, 2,723 are at stage 4,
+1,413 at stage 5 and 842 at stage 6. Of 125 measurement rows, 124 are at
 stage 2 and one is at stage 6. The 54 supplier checks and 71 submission checks
 include shared and parent measurements. They need not each run separately.
 
@@ -169,7 +169,17 @@ include shared and parent measurements. They need not each run separately.
 
 ### Source size
 
-**The current conditional forecast is 35,357,969 bytes, or 1,803,537 bytes
+| Gate | Evidence | Limit | Status |
+|---|---|---:|---|
+| Source size | [ForecastSplit2752](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f7cc838a29ec65f5d9c950fef316dc48747c5e58/docs/reduction/ForecastSplit2752.md) assigns 0 B to verified as-built files, 1,920,786 B to written but unintegrated files and 32,361,423 B to projected or unresolved charges. | 33,554,432 B | **34,282,209 B forecast, 727,777 B over** |
+| File count | `pack41` gives 957 entries. | 1,000 entries | **43 entries spare.** Checking time remains uncertified. |
+
+The forecast counts a file as verified as built only when its full raw
+charge, name, size and digest match the 41-root manifest. Discounted
+charges can include existing code. The unresolved amount therefore
+cannot measure how much Lean remains to write.
+
+**The separate census forecast is 35,357,969 bytes, or 1,803,537 bytes
 over the 32 MiB cap.** It assumes that `allreplay1`, `sheet1` and
 `cacheall1` all pass and that their replacements work together in the
 final import graph. All three checks remain pending. The high-side
@@ -188,7 +198,7 @@ occupy 1,900,829 raw bytes. The low side uses 238,701 bytes and the high
 side 121,037 bytes, counting shared support once. Caller edits save 906
 bytes, leaving 358,832 raw bytes. Applying the census factor
 `(341/467) × (4411/4670)` to that total gives 247,485 forecast bytes
-after rounding. Adding this to 35,110,484 gives the current estimate.
+after rounding. Adding this to 35,110,484 gives the census estimate.
 The width split and packed words earn no further saving in this calculation.
 
 - [ ] Materialize the selected imports, generated sources, adapters,
