@@ -112,3 +112,19 @@ Correction to the initial samples above, now reflected in the prices.
 At block seven a start bypasses the ordinary start conversion, so its
 third tag must be doubled immediately. Leaving it at 1 on this path
 gave 297494 and 741559022 for loads 6 and 12. Use 297565 and 741831515.
+
+## Reproduction
+
+Run `python3 -I -B docs/reduction/scripts/FoldReview2752.py 6` for
+the counter comparison or substitute 15 or 28. Add `--clock` to time
+both loops on the current host. The original timings used the same
+loops in MenuRows.cook instrumented at push. Check operation counts
+across hosts. Add `--walk` for the projected replay instead. This
+generates the HighWalk input stream, which is expensive at large q.
+Alternatively supply `--input FILE` with the corresponding unchanged
+stream from HighWalk.output. The walk line gives load, baseline total,
+projected total, the three width prices and the SHA-256 of the three
+mantissa/exponent lines. The tag stride skips the unreachable tags
+1 and 3. This implementation keeps the old allocated index range.
+The q=6 walk digest is
+`1be08708be491430c42c5808c87ec9ba0a3c12c69b68f0a8828a3700a5092e70`.
