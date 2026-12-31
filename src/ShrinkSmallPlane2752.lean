@@ -17,4 +17,8 @@ def packedCode (u b x y z w : Nat) :=
 def packedPlane (u b L x y : Nat) : Nat :=
   (List.range (L*L)).foldr (fun j tail =>
     packedCode u b x y (j/L) (j%L) + (tail <<< 96)) 0
+
+def planeRows (u b L t : Nat) : List (List Nat) :=
+  (List.range L).map fun x => (List.range L).map fun y =>
+    if max x y = L-1 ∨ x+y ≤ t then packedPlane u b L x y else 0
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill
