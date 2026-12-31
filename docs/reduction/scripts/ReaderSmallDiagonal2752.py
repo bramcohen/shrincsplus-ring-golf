@@ -168,6 +168,31 @@ def advance(n,u,date,word):
                 stats["trough saved"] += N-1
             else:
                 assert pattern == "+-+"
+                ndeg = N-1
+                heads = scores[:]
+                for i in range(1,N):
+                    heads[i:] = [x+4*z for x,z in zip(heads[i-1:],heads[i:])]
+                y = [v*(4*q-p)**i for i,v in enumerate(reversed(heads))]
+                for i in range(1,N):
+                    y[i:] = [p*x+z for x,z in zip(y[i-1:],y[i:])]
+                assert y == [x*4**w for w,x in enumerate(reversed(slopes))]
+                pat = re.sub(r"(.)\1+", r"\1", "".join("+" if x>0 else "-" for x in slopes if x))
+                assert "-+-" not in pat
+                if slopes[0]<0:
+                    assert target == max(targets[0],targets[-1])
+                    stats["trough2"] += 1
+                    stats["trough2 saved"] += N-2
+                elif any(v<0 for v in slopes):
+                    i = next(i for i,x in enumerate(slopes) if x<0)
+                    assert i and slopes[i-1]>0
+                    assert target == max(targets[i],targets[-1])
+                    stats["peak2"] += 1
+                    stats["peak2 saved"] += N+1-len({i-1,i,i+1,N})
+                else:
+                    stats["positive"] += 1
+                    assert min(heads) >= 0
+                    stats["positive saved"] += N
+                    assert target == targets[-1]
         if left:
             assert targets == sorted(targets,reverse=True) and targets[0] == target
         if right:
