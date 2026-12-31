@@ -548,6 +548,18 @@ def doubleTip [DecidableEq V] (cap : ℕ) (pkt1 : Fin cap ↪ Q)
     split_ifs at hnone with hnd
     exact Or.inr (slotRead_not_nodup_cover _ dec hlow ω hnd)
 
+private theorem packet_slot {A : Type} {xs : List A} (nd : xs.Nodup)
+    (pkt : A ↪ Q) {i j : ℕ} {q : Q}
+    (a : xs[i]?.map pkt = some q) (b : xs[j]?.map pkt = some q) :
+    i = j := by
+  obtain ⟨x, hi, hx⟩ := Option.map_eq_some_iff.mp a
+  obtain ⟨y, hj, hy⟩ := Option.map_eq_some_iff.mp b
+  obtain ⟨_, hxi⟩ := List.getElem?_eq_some_iff.mp hi
+  obtain ⟨_, hyj⟩ := List.getElem?_eq_some_iff.mp hj
+  exact (List.Nodup.getElem_inj_iff nd).mp
+    (hxi.trans ((pkt.injective (hx.trans hy.symm)).trans hyj.symm))
+#print axioms packet_slot
+
 /-- Combinator 3: Unary chain step (e.g. Owner quarter/half unary degrees `6..0`). -/
 def unaryStep [DecidableEq V] (child : TreeModel Q V)
     (pkt : V ↪ Q) (hdisj : Disjoint child.region (Set.range pkt))
@@ -574,11 +586,8 @@ def unaryStep [DecidableEq V] (child : TreeModel Q V)
       | some xs =>
         rw [hch] at hq
         dsimp only at hq
-        cases hget : xs[t.val - child.T]? with
-        | none => rw [hget] at hq; cases hq
-        | some v =>
-          rw [hget] at hq
-          exact Or.inr ⟨v, Option.some.inj hq⟩
+        obtain ⟨v, _, hv⟩ := Option.map_eq_some_iff.mp hq
+        exact Or.inr ⟨v, hv⟩
   have hfresh_fn : ∀ (t : Fin (child.T + child.newCap)) ω q,
       askFn t ω = some q → FreshAt askFn t ω q := by
     intro t ω q hq
@@ -594,26 +603,14 @@ def unaryStep [DecidableEq V] (child : TreeModel Q V)
         rw [hch] at hq
         dsimp only at hq
         obtain ⟨hnd, _, _⟩ := child.slot_spec (ω ∘ eL) xs hch
-        cases hget : xs[t.val - child.T]? with
-        | none => rw [hget] at hq; cases hq
-        | some vt =>
-          rw [hget] at hq
-          obtain rfl := Option.some.inj hq
-          split_ifs at heq with hst
-          · have hreg1 := child.in_region ⟨s.val, hst⟩ (ω ∘ eL) (pkt vt) heq
-            exact Set.disjoint_left.mp hdisj hreg1 ⟨vt, rfl⟩
-          · rw [hch] at heq
-            dsimp only at heq
-            cases hgets : xs[s.val - child.T]? with
-            | none => rw [hgets] at heq; cases heq
-            | some vs =>
-              rw [hgets] at heq
-              have hveq : vs = vt := pkt.injective (Option.some.inj heq)
-              subst hveq
-              obtain ⟨ht_lt, hvt⟩ := List.getElem?_eq_some_iff.mp hget
-              obtain ⟨hs_lt, hvs⟩ := List.getElem?_eq_some_iff.mp hgets
-              have hidx := (List.Nodup.getElem_inj_iff hnd).mp (hvs.trans hvt.symm)
-              omega
+        split_ifs at heq with hst
+        · obtain ⟨v, _, hv⟩ := Option.map_eq_some_iff.mp hq
+          exact Set.disjoint_left.mp hdisj
+            (child.in_region ⟨s.val, hst⟩ (ω ∘ eL) q heq) ⟨v, hv⟩
+        · rw [hch] at heq
+          dsimp only at heq
+          have hidx := packet_slot hnd pkt heq hq
+          omega
   { T := child.T + child.newCap
     oldCap := child.oldCap
     newCap := child.newCap
@@ -776,11 +773,8 @@ def joinNode [DecidableEq V] (agree : V → V → Bool)
         | some ys =>
           rw [hL, hR] at hq
           dsimp only at hq
-          cases hget : ((disc agree xs ys (stopStep xs ys)).take newCap)[t.val - T_LR]? with
-          | none => rw [hget] at hq; cases hq
-          | some pq =>
-            rw [hget] at hq
-            exact Or.inr ⟨pq, Option.some.inj hq⟩
+          obtain ⟨v, _, hv⟩ := Option.map_eq_some_iff.mp hq
+          exact Or.inr ⟨v, hv⟩
   have hfresh_fn : ∀ (t : Fin (T_LR + newCap)) ω q,
       askFn t ω = some q → FreshAt askFn t ω q := by
     intro t ω q hq
@@ -809,36 +803,18 @@ def joinNode [DecidableEq V] (agree : V → V → Bool)
           have hps_nd : ps.Nodup :=
             ((disc_nodup agree xs ys (left.slot_spec _ xs hL).1
               (right.slot_spec _ ys hR).1 _).sublist (List.take_sublist _ _))
-          cases hget : ps[t.val - T_LR]? with
-          | none =>
-            rw [show ((disc agree xs ys (stopStep xs ys)).take newCap)[t.val - T_LR]? =
-              none from hget] at hq
-            cases hq
-          | some pqt =>
-            rw [show ((disc agree xs ys (stopStep xs ys)).take newCap)[t.val - T_LR]? =
-              some pqt from hget] at hq
-            obtain rfl := Option.some.inj hq
-            split_ifs at heq with hs1 hs2
-            · have hqL := left.in_region ⟨s.val, hs1⟩ (ω ∘ eL) (pkt pqt) heq
-              exact Set.disjoint_left.mp hdisjPkt (Or.inl hqL) ⟨pqt, rfl⟩
-            · have hqR := right.in_region ⟨s.val - left.T, by omega⟩ (ω ∘ eR) (pkt pqt) heq
-              exact Set.disjoint_left.mp hdisjPkt (Or.inr hqR) ⟨pqt, rfl⟩
-            · rw [hL, hR] at heq
-              dsimp only at heq
-              cases hgets : ps[s.val - T_LR]? with
-              | none =>
-                rw [show ((disc agree xs ys (stopStep xs ys)).take newCap)[s.val - T_LR]? =
-                  none from hgets] at heq
-                cases heq
-              | some pqs =>
-                rw [show ((disc agree xs ys (stopStep xs ys)).take newCap)[s.val - T_LR]? =
-                  some pqs from hgets] at heq
-                have hpq : pqs = pqt := pkt.injective (Option.some.inj heq)
-                subst hpq
-                obtain ⟨ht_lt, hpqt⟩ := List.getElem?_eq_some_iff.mp hget
-                obtain ⟨hs_lt, hpqs⟩ := List.getElem?_eq_some_iff.mp hgets
-                have hidx := (List.Nodup.getElem_inj_iff hps_nd).mp (hpqs.trans hpqt.symm)
-                omega
+          have hr : q ∈ Set.range pkt := by
+            obtain ⟨v, _, hv⟩ := Option.map_eq_some_iff.mp hq
+            exact ⟨v, hv⟩
+          split_ifs at heq with hs1 hs2
+          · exact Set.disjoint_left.mp hdisjPkt
+              (Or.inl (left.in_region ⟨s.val, hs1⟩ (ω ∘ eL) q heq)) hr
+          · exact Set.disjoint_left.mp hdisjPkt
+              (Or.inr (right.in_region ⟨s.val - left.T, by omega⟩ (ω ∘ eR) q heq)) hr
+          · rw [hL, hR] at heq
+            dsimp only at heq
+            have hidx := packet_slot hps_nd pkt heq hq
+            omega
   { T := T_LR + newCap
     oldCap := oldCap
     newCap := newCap
