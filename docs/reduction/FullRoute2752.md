@@ -1,14 +1,14 @@
 # Full route after the nine fold trials
 
-**The current conditional route is 35,767,257 B, or 2,212,825 B over
+**The current conditional route is 35,586,610 B, or 2,032,178 B over
 32 MiB.** Meeting every original [FoldPlan](FoldPlan2752.md) target
 would still leave 6,164,407 B to save. With the measured source substitutions
 below, matching the accepted shell would put this scenario
-1,000,709 B under the gate. That would require replacing the entire
-6,522,425 B reduction shell by 3,308,891 B. The unwritten section
-targets alone leave a gap of 1,518,749 B.
+1,140,494 B under the gate. That would require replacing the entire
+6,481,563 B reduction shell by 3,308,891 B. The unwritten section
+targets alone leave a gap of 1,338,102 B.
 
-The first six lines reconcile the input to the allocation. Sum only
+The first eight lines reconcile the input to the allocation. Sum only
 the rows between the allocation line and the total. All sizes are B.
 Raw differences do not measure the linked route. No
 column measures a linked submission.
@@ -19,27 +19,29 @@ column measures a linked submission.
 | Int3 changes, raw old → new | 209,552 → 3,243,830 | 0 extra credit | 0 extra credit | Measured, outside sum |
 | Int3b relative to Int3 | 1,048,679 → 1,859,514 | 0 extra credit | 0 extra credit | Measured, outside sum |
 | Int3c relative to Int3b | 291,536 → 271 | 0 extra credit | 0 extra credit | Measured, outside sum |
+| Int3g relative to Int3c | 25,506 → 30,182 | 0 extra credit | 0 extra credit | Measured, outside sum |
+| Int3i relative to Int3g | 276,546 → 271 | 0 extra credit | 0 extra credit | Measured, outside sum |
 | [Data cuts](SizeRoutes2752.md) | −13,554,137 | included | included | Conditional |
 | [Replay cuts](ResidualMix2752.md) | −2,955,022 | included | included | Conditional after overlap reserves |
 | **Allocation after cuts** | **58,155,384** | | | Starting ledger |
 | 1 [Front and selection](FrontStatus2752.md) | 6,845,476 | 989,498 | 1,134,493 | Projection before integration overhead |
 | 2 [Chain](ChainStatus2752.md) | 5,436,413 | 1,475,156 | 1,475,156 | Design allowance only |
-| 3 [FinalP and ProductScalar](ProductGroups2752.md) | 5,515,114 | 1,871,212 | 1,711,840 | Rank trial, masks and narrow roots |
+| 3 [FinalP and ProductScalar](ProductGroups2752.md) | 5,515,114 | 1,799,025 | 1,711,840 | Rank trial, masks and narrow roots |
 | 4 [Retained arithmetic, donor and rank](RetainedSupply2752.md) | 3,637,490 | 253,097 | 1,294,379 | Generated source and helpers measured, substitution conditional |
 | 5 InteriorBand and InteriorFold | 1,583,554 | 859,557 | 666,321 | Pool and scaled adapter, conditional |
 | 6 LargeFirst and HighSource | 1,874,430 | 1,672,239 | 1,017,303 | Books, rolling bounds and shared decoder |
 | 7 OrdinaryHistory and OutsideTriple | 1,613,817 | 1,507,258 | 952,501 | Edge replacement and history helper |
-| 8 IncompleteD and LatePrefix | 848,793 | 591,654 | 597,820 | Packed ranks and two helpers |
+| 8 IncompleteD and LatePrefix | 848,793 | 584,562 | 597,820 | Packed ranks and two helpers |
 | 9 Cached execution and PairedLow/High | 695,072 | 394,967 | 490,830 | Cache proposals, paired costs held |
-| Other few-time proofs | 6,562,741 | 6,095,924 | 6,562,741 | Outside ledger, Concrete and Dated, including 1,367,676 unwritten |
+| Other few-time proofs | 6,562,741 | 6,043,401 | 6,562,741 | Outside ledger, Concrete and Dated, including 1,367,676 unwritten |
 | Shared fold proofs | 0 | 272,971 | 272,971 | New allowance counted once |
-| Tree and search | 3,955,236 | 1,676,315 | 3,955,236 | Mask core, low runs, Diff and scan |
-| Programs | 11,176,301 | 10,668,399 | 11,176,301 | Frame, word, leaf and image substitutions |
-| Reduction shell | 7,299,387 | 6,522,425 | 7,299,387 | Shell trials including 1,246,076 unwritten |
-| Support | 950,431 | 755,456 | 950,431 | Word, leaf and Alias checks |
+| Tree and search | 3,955,236 | 1,673,125 | 3,955,236 | Mask core, low runs, Diff and scan |
+| Programs | 11,176,301 | 10,667,930 | 11,176,301 | Frame, word, leaf and image substitutions |
+| Reduction shell | 7,299,387 | 6,481,563 | 7,299,387 | Shell trials including 1,246,076 unwritten |
+| Support | 950,431 | 751,132 | 950,431 | Word, leaf and Alias checks |
 | Assembly | 161,129 | 161,129 | 161,129 | Includes allowances |
-| **Full route** | **58,155,384** | **35,767,257** | **39,718,839** | Conditional |
-| **Above 33,554,432** | **24,600,952** | **2,212,825** | **6,164,407** | Conditional |
+| **Full route** | **58,155,384** | **35,586,610** | **39,718,839** | Conditional |
+| **Above 33,554,432** | **24,600,952** | **2,032,178** | **6,164,407** | Conditional |
 
 ## Conditional changes since the first four designs
 
@@ -263,6 +265,15 @@ for the displaced proofs. No credit for the header trial or removing the conflic
   on 07cc29e1e removes 34,023 and 55,353 and adds 347 and 2,140.
   Preserve the supplier redirects on both stacks and check the
   combined roots. This counts no change to the books or tables.
+* [Offset imports](OffsetImports2752.md) 3b89e1a3e removes
+  74,512 other FinalP bytes and adds 2,325. Apply all eleven edits.
+* [Residual imports](ResidualImports2752.md) f31bae9eb adds
+  1,109 B and removes 109,569. Charge the changes by the six
+  rows there. The other few-time row includes the extra byte
+  at ChainCompactWindowPrice. The net shell cut is 40,862 B,
+  so only 67,598 of this saving survives replacing the shell
+  completely. Verify the 92 clients on the history stack and
+  recompute reachability before treating any cuts as realized.
 * [Section words](SectionSlices2752.md) cab824e21 replaces
   85,076 planned program bytes by 36,908. Keep Alias29Images.
   [Hot windows](SectionSlices2752.md) c321d5cdb separately replaces
@@ -289,18 +300,23 @@ graph](PrivateReach2752.md). Only a fresh reachable closure can price
 their incremental contribution. No separate cut for old profile
 literals, Fusion, selection witnesses, minification or pruning is added.
 Holding Chain instead of assuming its design allowance raises the
-current gap to 6,174,082 B. Spending the unused Front allowance would
+current gap to 5,993,435 B. Spending the unused Front allowance would
 add another 144,995 B. Compare [roles](RoleComparison2752.md) on the
 same basis before replacing the shell figure.
 
 Run `python3 -I -B docs/reduction/scripts/FullRoute2752.py`. The 19
 lines have SHA256
-`5de71edd1734b1f422fced7aa3c612bced83825162362055bf1a361073d9f4d7`.
+`7ee220e76059476d18fb17f311b3823b38388eb3dc35c3d82e04f400a0a2e05f`.
 With the Git trees present, append `--recount` for Int3 or
 `--recount --int3b` for the subsequent 86 additions and 13 edits.
 Use `--recount --int3c` for c1134dff0, changing only the scalar E
 wrapper to the eight imports at 6e0acc182. Its cut dependencies
 were already on the integration branch and in the forecast.
+Use the same switch with `--int3g` for 63f144bd7, one addition
+and 24 edits in Gather, then `--int3i` for 07cc29e1e, the single
+scalar C wrapper. These are raw integration deltas only. The
+history stack starts after both, with no additional credit for
+either change.
 
 Use `--direct` for the Git size checks. See the separate
 [unwritten interfaces](ShellInterfaces2752.md) for design limits.

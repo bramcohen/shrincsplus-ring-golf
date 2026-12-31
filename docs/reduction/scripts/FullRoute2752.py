@@ -15,6 +15,12 @@ if '--recount' in sys.argv:
     if '--int3c' in sys.argv:
         base='f2786807ec88d17be2b73f837870e21066ab5f8c'
         tip='c1134dff023070464370d47d1f961064766b2de1'
+    if '--int3g' in sys.argv:
+        base='c1134dff023070464370d47d1f961064766b2de1'
+        tip='63f144bd71d6aecc1c735b896fd7d5d33f8e0171'
+    if '--int3i' in sys.argv:
+        base='63f144bd71d6aecc1c735b896fd7d5d33f8e0171'
+        tip='07cc29e1e5e1d7d8eef4ea0a636fadfc868e3cfd'
     a,b=tree(base),tree(tip)
     changed=[f for f in b if b[f]!=a.get(f)]
     print(len(changed),sum(f not in a for f in changed),len(a.keys()-b.keys()),
@@ -23,8 +29,11 @@ if '--recount' in sys.argv:
 
 if '--direct' in sys.argv:
     def measure(ref, names, prefix=''):
-        return sum(int(subprocess.check_output(['git','cat-file','-s',
-            ref+':src/'+prefix+n+'.lean'])) for n in names.split())
+        paths = ''.join(ref+':src/'+prefix+n+'.lean\n' for n in names.split())
+        sizes = subprocess.check_output(['git','cat-file','--batch-check=%(objectsize)'],
+                                        input=paths, text=True).splitlines()
+        assert len(sizes) == len(names.split())
+        return sum(map(int, sizes))
     parts=' '.join(f'Tables{i}P{j}' for i,n in enumerate((3,6,3)) for j in range(1,n+1))
     nr='StepsR8N RootCostV2N RootCostV3N RootCostV4N'
     alias=' '.join(f'{n:02}{suffix}' for n in range(7,29) for suffix in 'BCDEF')
@@ -54,6 +63,8 @@ if '--direct' in sys.argv:
           import_delta('46a9729c4','a53fbf79a'))
     print('fold and history',import_delta('55ad2c65f','6a2082ae9'),
           import_delta('3be20c474','f44fbb977'),import_delta('07cc29e1e','a733f50da'))
+    print('offset and residual',import_delta('a733f50da','3b89e1a3e'),
+          import_delta('3b89e1a3e','f31bae9eb'))
     print('frontier',*(measure('21c252e51',name)-measure('8c645b4c8',name)
           for name in ('SignGiveUpCover2752','Top2752ScanPackets')))
     print('narrow',measure('58be7ded5',nr,'Uniform2752FinalPProduct')-
@@ -93,22 +104,22 @@ assert before==58155384
 rows=[
     ('Front',6845476,963836+25662,1134493),
     ('Chain',5436413,1475156,1475156),
-    ('Product',5515114,2031433-61971-124983+26733,1711840),
+    ('Product',5515114,2031433-61971-124983+26733-74512+2325,1711840),
     ('Retained',3637490,253097,1294379),
     ('Interior',1583554,1583554-215376+65286-576341+1809+10436+15857+13537-98669+42438+3499+1114+3444+1442+1440+1191+4896,666321),
     ('First',1874430,1874430-138888+45527+2268+913-34099-34097-29661+18962-33499+383,1017303),
     ('History',1613817,1613817-28238+5172+3396-34023-55353+347+2140,952501),
-    ('Gap',848793,848793-401259+140513+2652+955,597820),
+    ('Gap',848793,848793-401259+140513+2652+955-7093+1,597820),
     ('Replay',695072,695072-513729+213624,490830),
-    ('OtherFTS',6562741,6562741-157928+1791+1732+2325+6821-154995+111055-93268+26069-62537-5023-36979+8735-162445+63362-22164+6632,6562741),
+    ('OtherFTS',6562741,6562741-157928+1791+1732+2325+6821-154995+111055-93268+26069-62537-5023-36979+8735-162445+63362-22164+6632-52981+458,6562741),
     ('Shared',0,9092+10708+26403+8762+6782+8*26403,272971),
 ]
 for name,n in [('Tree',3955236),('Programs',11176301),('Reduction',7299387),
                ('Support',950431),('Assembly',161129)]:
-    change={'Tree':3218-30973-1968165+83934-sum([26621,53649,28503,58235,20115,21214,21989,62320])+46164-90269+34814+8-38155+18729-53631+23110+2402+34-17613+118,
-            'Programs':-6684-159036+18741-128851+4056-85076+36908-102481+68504-47091+6350-26997+12236-4706+1496+2355+52-33119-4830+49-41834+783-15827+281-3205+24,
-            'Support':-19442-42192-200195+86353+901+704-21105+1,
-            'Reduction':-209880+35569-113270+15159-127728-37898-35522+205-5580+7483+2471+6528-5297-6079-3674+9965-74170+13584-70646+4063-79568+30773-34857+63506-117419+26382-37806-33256}
+    change={'Tree':3218-30973-1968165+83934-sum([26621,53649,28503,58235,20115,21214,21989,62320])+46164-90269+34814+8-38155+18729-53631+23110+2402+34-17613+118-3214+24,
+            'Programs':-6684-159036+18741-128851+4056-85076+36908-102481+68504-47091+6350-26997+12236-4706+1496+2355+52-33119-4830+49-41834+783-15827+281-3205+24-469,
+            'Support':-19442-42192-200195+86353+901+704-21105+1-4441+117,
+            'Reduction':-209880+35569-113270+15159-127728-37898-35522+205-5580+7483+2471+6528-5297-6079-3674+9965-74170+13584-70646+4063-79568+30773-34857+63506-117419+26382-37806-33256-41371+509}
     rows.append((name,n,n+change.get(name,0),n))
 for row in rows:
     print(*row)
