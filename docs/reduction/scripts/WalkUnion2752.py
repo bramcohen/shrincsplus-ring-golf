@@ -22,7 +22,7 @@ def index(ref):
             if line.endswith('.lean')}
 
 
-def run(folder, reader, launches=None, tickets=False):
+def run(folder, reader, launches=None, tickets=False, small=False):
     def ledger(filename,digest):
         path = folder / filename
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
@@ -59,6 +59,9 @@ def run(folder, reader, launches=None, tickets=False):
                 continue
             found.add(m)
             d = deps(m)
+            if 'Q' in flags and m=='SourceWalkGrid2752':
+                assert d[3:]==[shift+'Light'+v for v in ['PriceThree','FourOnce','FiveTotal']]
+                d=d[:3]
             if 'L' in flags and m=='Uniform2754LightLargeTickets':
                 d=['Uniform2754LightJoinedSplit']
             if 'C' in flags:
@@ -99,6 +102,9 @@ def run(folder, reader, launches=None, tickets=False):
     scenarios = list(zip('COPF',['CW3','OW','PX','WF']))
     if tickets:
         scenarios.append(('L','LT'))
+    if small:
+        assert tickets
+        scenarios.append(('Q','WQ'))
     for flag,label in scenarios:
         old = close(roots,flags)
         flags += flag
@@ -154,6 +160,8 @@ def run(folder, reader, launches=None, tickets=False):
         ds = deps(m)
         if tickets and m=='Uniform2754LightLargeTickets':
             ds=['Uniform2754LightJoinedSplit']
+        if small and m=='SourceWalkGrid2752':
+            ds=ds[:3]
         if m==shift+'LightJoined':
             ds = ds[:2]+['Uniform2752WalkGuardGrid']
         if m in (shift+'ModeKernel',shift+'BroadKernel'):
@@ -241,5 +249,5 @@ def run(folder, reader, launches=None, tickets=False):
 
 if __name__ == '__main__':
     with subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
-        args = [Path(x) for x in sys.argv[1:] if x!='--tickets']
-        run(args[0],proc,args[1] if len(args)>1 else None,'--tickets' in sys.argv)
+        args = [Path(x) for x in sys.argv[1:] if x not in ('--tickets','--small')]
+        run(args[0],proc,args[1] if len(args)>1 else None,'--tickets' in sys.argv,'--small' in sys.argv)
