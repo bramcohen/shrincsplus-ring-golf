@@ -20,12 +20,13 @@ the axioms in a compiled declaration. Historical jobs were withdrawn
 in the queue cleanup. Check the integrated route through the queue
 before relying on those proofs. W21.110 has no cost or savings.
 
-## W21.110 queue evidence for one module
+## W21.110 scope check against queue evidence
 
 Of 340 local build manifests inspected, three list
-ReaderInstalledHistory2752. One has the corresponding build log
-and olean, in P-20261231T015944-primary-a5follow3. The source
-matches the audited snapshot. SHA-256 digests are
+ReaderInstalledHistory2752. This is a merged file outside the
+159-file first-parent inventory. One has the corresponding build log
+and olean, in P-20261231T015944-primary-a5follow3. Its source
+matches 113930c70. SHA-256 digests are
 89661235bb5c3167529e07489ac1599322d16a27d7192364d1dc9374a78b85b2
 for source and
 3483109eefb326ef27b13d1dbeb49e873642c9305a3e469f592550d73c0a49fb
@@ -40,5 +41,6 @@ the log reports the following.
 
 The module took 45.65 real, 2.72 user and 5.22 system seconds
 with 6831144960 B peak RSS. This only records that specific
-module result. There is no result here for the other 484 theorems
-or for the parent job as a whole. No budget adjustment.
+module result. None of the 159 audited paths occurs
+in those manifests. This log supplies no build result for any of the
+487 audited theorems or for the parent job as a whole. No budget adjustment.
