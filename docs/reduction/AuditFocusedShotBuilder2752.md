@@ -16,23 +16,41 @@ the later signing update.
 
 In the universal target at Receipt.At fix p from v's output.
 Use its place, hash and sk equations and l.reached. For the
-physical reading **apply snapshotOfReturned l.offer directly**.
-This gives r.Realized l.x.sk l.x.h and r.ForPaid l.x. At
-l.x.p take (l.x.sk,l.x.h,r) with the three reflexive equations
-and these proofs, then transport to p along the place equation.
-The type of shot_iff alone forgets which receipt produced the
-existential. No claim that its choice is this reading is needed.
+physical reading strengthen the construction of snapshotOfReturned
+at l.offer. In the namespace of ReaderPhysicalHit2752, after
+importing the definitions of ReaderPhysicalReturn2752, take
+
+~~~lean
+theorem snapshotAtReceipt {x : Paid} {v t : MachineState}
+    (receipt : ReturnedOffer x v t) :
+    ∃ r : Snapshot x.p, r.Realized x.sk x.h ∧ r.ForPaid x ∧ r.Returns t
+~~~
+
+Use the **proof body** of snapshotOfReturned through the
+construction of r. Before closing the existential, retain
+run : Reached x a i t from receipt.pairedHit. The existing
+keep and view give r.Returns i exactly as in Snapshot.returnRun:
+take keep.flags at (r.owner o,j), keep.links at the indicated
+halfSlot and keep.halfAt view (r.owner o) u. No place transport
+is needed at x.p. Rewrite this entire proof by run.exactReturn
+to get r.Returns t. Conjoin it with the previous two proofs.
+In particular do not extract the return from keep.run after
+packaging. ForPaid fixes x but the type of CallbackAt.run
+binds its own existential terminal state.
+
+At l.x.p take (l.x.sk,l.x.h,r) with the three reflexive
+equations and these Realized and ForPaid proofs, then transport
+to p along the place equation. Keep Returns l.i separately.
 For the right conclusion shot_iff suffices without strengthening.
 
 The retained payment is X = l.x, independent of the quantified
 first trial x. Use the cut u₀ inside the opening of l.offer.
-The initial ReachLeft is its physical pre-seek prefix, not the
-entire successful run. Retain the latter for comparing endpoints.
-If snapshotOfReturned used another decomposition, use its
-CallbackAt.run and Reached equality and the original return
-from u₀ as in ReaderPhysicalPreview. At the common returned
-state compare flags and child links via Returns. Thus the
-support for preview belongs to this actual paid success.
+The initial ReachLeft is its physical pre-seek prefix. Retain
+the entire successful run for comparing endpoints. Now the
+support for preview belongs to this actual paid success by
+Returns l.i regardless of the decomposition of the front.
+Use the same strengthened construction when projecting a
+reached physical success into the validation proof.
 
 At the same p, v's kept and Fits identify ordinary activity.
 The physical successful observation at v validates by the
