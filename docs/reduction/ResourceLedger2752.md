@@ -526,12 +526,14 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 5.10.2.3 | Reproduce group 3.3 at 791701 bytes for 215 files and compare to 512 KiB | 0 | @5 | @5 | @5 | +0 μG / −63 s / −66685 B · share repeated setup |
 | 6 | Supply retain, joint and late to images2752_low_bill_of_bands | 10375 | 40529261 | 75687 | 7.2 | — |
 | 6.1 | retain via retain_of_numerators at F=1136 gives ∑ retainedAt ≤ 1136.123 | 1136 | 1818374 | 65767 | 7 | — |
-| 6.1.2 | DirectNumerators for t=q−1 from final_sound.1 and 6.1.4 | 1016.573717 | @6.1 | 1314 | @6.1 | +0.1 μG / −168 s / +20000 B · open ranks from six entrants |
+| 6.1.2 | DirectNumerators for t=q−1 from final_sound.1 and 6.1.4 | 1016.573717 | @6.1 | 1314 | @6.1 | +0.028091 μG / −168 s / +20000 B · open ranks from six entrants |
 | 6.1.3 | WalkNumerators for t=q−1 from final_sound.2 and 6.1.4 | 113.464697411 | @6.1 | 64453 | @6.1 | +2 μG / −63244 s / +95000 B · broad rank envelope and one late entrant |
 | 6.1.3.2 | All active finalWidths conjuncts by load and width | @6.1.3 | @6.1 | @6.1.3 | @6.1 | +0.14 μG / −443 s / +25000 B · terminal panel pooling at seven |
 | 6.2 | joint gives 2^20·totalCost exactRows ≤ 2530580843 via ticketJoint at 4271/2 | 2135.5 | 22533051 | 3920 | 7.2 | +47 μG / −42 s / −15000 B · strict binary profile |
+| 6.2.3.2 | Bound W·pairY / ((16·2^k)^q·2^200) by cs75 over 75 pairs | 2117.889636039734 | @6.2 | @6.2 | @6.2 | +0 μG / −14 s / +0 B · drop splits instead of binary profile |
 | 6.3 | late via Uniform2752LatePort.lateSum2752 gives lateSum ≤ 1144 | 1144 | 16177836 | 6000 | 6 | — |
-| 6.3.1.1.2 | LateDirectChecked.verified via from_loads bounds acrossDates by directFee for q≥7 | 674.5101623535156 | @6.3 | @6.3 | @6.3 | +9 μG / −0 s / −162077 B · nine stored mantissa bits |
+| 6.3.1.1 | lateDirect2752 uses Six.weighted to give pooled direct ≤ 723609753 | 690.0880365371704 | @6.3 | @6.3 | @6.3 | +0 μG / +13 s / −808473 B · lossless exponent predictor on shared banks |
+| 6.3.1.1.2 | LateDirectChecked.verified via from_loads bounds acrossDates by directFee for q≥7 | 674.5101623535156 | @6.3 | @6.3 | @6.3 | +0 μG / +0 s / −162088 B · nine stored mantissa bits after prediction |
 | 7 | Assemble the reader and companion certificate from the installed signer fields | — | @G7 | @G7 | @G7 | — |
 | 7.8.5.5 | Bound the actual fresh charge by the HT2 account using all four conditional laws | — | @G7.2 | @G7.2 | @G7.2 | 0 μG / −39 s / −2144396 B · exact row runs and endpoint checks, scenario at 3e8401093 |
 
