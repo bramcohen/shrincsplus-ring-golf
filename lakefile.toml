@@ -61,6 +61,7 @@ srcDir = "src"
 roots = ["Uniform2754Roots"]
 globs = [
   "Uniform2752InteriorJointGather",
+  "Uniform2752InteriorJointCross",
   "Uniform2752InteriorJointEnds",
   "Uniform2752InteriorJointDated",
   "Uniform2752InteriorJointResidual",
