@@ -52,11 +52,13 @@ def run(criterion):
         b+=x
         t+=y
     return b,round(t,3)
-for g,a in data.items():
-    print(g,sum(rows[g].values()),fit(g,a))
-print('base',run(lambda r:True))
-for j in sorted(set(r[0] for a in data.values() for r in a)):
-    print(j,run(lambda r:r[0]!=j))
-for a in data.values():
-    for x in a:
-        print(x[1],run(lambda r:r!=x))
+
+if __name__ == "__main__":
+    for g,a in data.items():
+        print(g,sum(rows[g].values()),fit(g,a))
+    print('base',run(lambda r:True))
+    for j in sorted(set(r[0] for a in data.values() for r in a)):
+        print(j,run(lambda r:r[0]!=j))
+    for a in data.values():
+        for x in a:
+            print(x[1],run(lambda r:r!=x))
