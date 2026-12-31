@@ -7098,6 +7098,7 @@ globs = [
   "Uniform2752FrontBuckets",
   "Uniform2752FrontMask",
   "Uniform2752FrontPrefix",
+  "Uniform2752FrontRoute",
   "Uniform2752FrontSlice",
   "Uniform2752FrontStream",
   "Uniform2752FullBuild",
