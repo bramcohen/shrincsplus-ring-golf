@@ -2028,3 +2028,7 @@ sha256 = "1203a84359be6421ede9f44977dc2838e31015653f23d27e25e6e0ac15a7fbfd"
 [WalkSigner2752]
 note = "WalkSigner2752.md"
 missing = "Replay requires the signer closure manifest and its content-addressed source files"
+
+[PairIdle2752]
+note = "PairIdle2752.md"
+missing = "The four WholeBundles schedule TSVs at 424231ae0 are external inputs"
