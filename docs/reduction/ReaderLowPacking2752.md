@@ -123,3 +123,18 @@ Overlay these five from 428f9632b2 on the adopted sixteen, counting
 with 12 targets recombined into one helper each. W21.208 continues to
 charge only the adopted sixteen. No source or queue change accompanies
 this sensitivity calculation.
+
+## Adopted five further aborts
+
+The later decision selects 15B6 through 19B6 on top of the original
+sixteen. This differs from the 20:30 sensitivity set in three targets.
+The source revision bb78665fdc0fcddca2c673adf063da431b0c0f7e adds
+140 modules and changes five wrappers. Its 9823 minified inputs cost
+406749984 B before packing. Payload is 405929062 B, header 105835 B
+and fences 148803 B. With 963 option lines, 561 root import bytes and
+966 entries, the subtotal is 406217966 B, an increment of 53127 B
+from the adopted sixteen and 230650 B from d567274d44.
+
+This supersedes the former W21.208 charge. Fourteen of the 21 targets
+recombine completely in one helper per target. The new selection
+addresses source failures without establishing the packed peak.

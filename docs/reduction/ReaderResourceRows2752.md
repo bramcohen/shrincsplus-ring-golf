@@ -231,6 +231,6 @@ Its byte delta remains open pending shared decoder costs.
 | W21.205 | WidthRun10B4, Q6 and WidthRun11/12B5 splits through fd13c5db2, queued | 2 | astra-w21 | high | 5b3248890 ReaderLowRows2752.md | 0 | +51983 | 0 |
 | W21.206 | 167 further width splits and Q6S6 428f9632b, unvalidated | 2 | astra-w21 | high | 49a24adc7 ReaderLowFamily2752.md | 0 | +2664146 | 0 |
 | W21.207 | Syntax retention ee5ab7ecc, unpackaged control delta against W21.118 | 2 | astra-w21 | high | ReaderSyntaxRetention2752.md | 0 | +3783130 | 0 |
-| W21.208 | Adopted 16 splits d80a687bb5 vs d567 after Pack41, replaces W21.205–206 for this alternative only, 964 entries | 2 | astra-w21 | high | ReaderLowPacking2752.md | 0 | +177523 | 0 |
+| W21.208 | Adopted 21 splits bb78665fdc vs d567 after Pack41, replaces W21.205–206 for this alternative only, 966 entries | 2 | astra-w21 | high | ReaderLowPacking2752.md | 0 | +230650 | 0 |
 | W21.209 | Six fresh probe pairs at 20:21, no forecast credit | 2 | astra-w21 | medium | ReaderMinProbePairs2752.md | 0 | 0 | 0 |
 | W21.210 | Historical import controls for all 16 targets, no verified split removal | 2 | astra-w21 | high | ReaderLowImports2752.md | 0 | 0 | 0 |
