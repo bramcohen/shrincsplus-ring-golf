@@ -180,6 +180,22 @@ appends the same record on both sides. The lengths therefore agree
 before each capacity test. This deduction requires the same sequence
 of records and comparison keys. Its application to the physical upper
 visits, including refusal, remains open.
+The reset itself has a uniform bound. The clear at 0x3be8 has 64
+iterations, each zeroing one doubleword at each of the two child
+bases. The 512 bytes at either base cover 128 word-sized heads
+exactly, enough for the four moduli 124, 78, 90 and 128. The
+bases and their disjoint allocations are tabulated in §2 of
+Uniform2754WorkerThreeLogCap2752. SignLogHeadClear2752.clear proves
+390 ordinary steps and resets x26. SignLogHeadInstall2752.install
+invokes this clear on each upper entry, and Inventory.clear_heads
+in SignLogOwnerHeads2752 does so at owner entry. For a fixed sequence
+of admissible fresh records with the same labels on both visits,
+SignLogCapDirectory2752.Directory.accept and Directory.insert cover
+the update through length 256. At length 256 the next new record
+in this bucket would make 257 on both visits. The acceptance lemma
+cannot be applied there. The branch on reaching this limit must be
+proved separately. These counts give an explicit test for the
+remaining overflow correspondence.
 A saved oracle reply remains fixed across this reset. These two facts
 concern different state. The deterministic selection lemma alone says
 nothing about the clearing stores.
@@ -246,11 +262,16 @@ For the width-specific hard prices the additional reserve is 1250000
 blocks. Even at width 64 this gives only 2102862 blocks, leaving a
 gap of 643367 to the termination allowance 2746229. FSOwnerCount2752
 §3 gives margins of 18403, 12923 and 2343 under its cache accounting
-for the earlier signer. Its §7 lists the outstanding coupling. The
+for the earlier signer. Its §7 states the coupling problem. FSOwnerCoupling2752 gives a paper
+solution under the earlier entry and storage invariants. It compares
+physical work to the prefix visit off the flawed event and charges
+Shortage.bill for that event. The
 new machine needs a bound on the two lists and cache fills on the
 same conditional history as the width law. A fresh digest selected
 after exclusions cannot simply be assigned the unconditional widths.
-One valid upper-bound step is to extend a nonnegative fresh majorant
+Uniform2752DigestStep.width_law gives
+acceptance times the width weight for the original unfiltered pick
+at each mark. One valid upper-bound step is to extend a nonnegative fresh majorant
 to all accepted digests before taking the width mean, and separately
 charge all shared exceptions as above.
 
