@@ -1,0 +1,119 @@
+# Reader reference costs for unwritten Lean
+
+W21.92 is calibration only. Incremental charge zero in all
+three columns. Do not charge these modules again.
+
+## Which rate to use
+
+Match the proof operation before matching the section number.
+Each group has four purposively chosen modules. Use the
+ratio of totals for a comparable mix. Individual rates vary
+with the size of a file sharing one launch. One paper step
+may require several Lean theorems or only a term in another
+proof. Estimate declarations first. The byte and theorem
+rates predict the same CPU quantity, so use one at a time.
+
+* Assembly fits §1.1 and §1.7 supplier composition and
+  §5.1–3 or §4.7 record wiring. Route is a long combined
+  file. Without it the three smaller interfaces cost
+  31.08/11 = 2.825 CPU s per theorem and 31.08/12.313 =
+  2.524 per KB. Use that case when estimating isolated files.
+* Cache fits §2.2 local saved state, scan, update and list
+  order proofs. Its 1.25–1.59 GB RSS is distinct from the
+  heavier reader context. For physical cache transfer in a
+  large environment use Compare. The clipped zero in Cache
+  cannot price new proofs. Keep full cost for these files.
+* Law fits §4.1–3 coordinate laws, exterior conditioning,
+  fibre and expectation identities and §9.1 mass transport.
+  A single conditional law may require the whole module.
+* Count fits §4.4 live fee arithmetic, §5.4–5 collision
+  counts and service charges and §9.5 probe budgets.
+  Use Law for distributional premises of those arguments.
+* Read fits §4.5 issued lookups, §5.6–8 common ticket
+  decoding and verifier fields, §8.2–5 reached agreement,
+  ring fields and paid visits. Use Count for numerical
+  payment bounds and Assembly for the resulting interface.
+* Compare fits §2.4–5, §9.2–4 and §9.6–7 when transferring
+  equality of physical fields, comparing headers or joining
+  local gates. Repeated sampling arguments belong in Law.
+
+## Observed class totals
+
+RSS is the largest per-process maximum in bytes. It does
+not forecast simultaneous resident memory. Clipped CPU is
+the sum of max(user−3,0) + max(sys−6.40,0) per module for
+comparison with models that price launches separately.
+It is a sensitivity, with no measured marginal time.
+Full CPU includes launches and uses user plus system.
+
+| Class | Theorems | Defs | Raw B | B/theorem | CPU s | Clipped s | RSS B |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Assembly | 31 | 26 | 31059 | 1001.9 | 43.32 | 5.72 | 7013138432 |
+| Cache | 17 | 8 | 10597 | 623.4 | 9.37 | 0 | 1583038464 |
+| Compare | 18 | 14 | 11451 | 636.2 | 39.37 | 2.41 | 7012646912 |
+| Count | 26 | 13 | 14752 | 567.4 | 43.88 | 6.28 | 7043678208 |
+| Law | 11 | 11 | 11144 | 1013.1 | 40.39 | 3.55 | 6953287680 |
+| Read | 20 | 11 | 13839 | 692.0 | 42.36 | 4.76 | 7034503168 |
+| All | 123 | 83 | 92842 | 754.8 | 218.69 | 22.72 | 7043678208 |
+
+## Rate spread
+
+Each entry gives pooled / minimum / median / maximum.
+The last three use one rate per module. KB means 1000
+source bytes with comments and whitespace included.
+
+| Class | CPU s/theorem | CPU s/KB | Clipped s/theorem | Clipped s/KB |
+|---|---:|---:|---:|---:|
+| Assembly | 1.397 / 0.612 / 2.730 / 3.483 | 1.395 / 0.653 / 2.383 / 2.918 | 0.185 / 0.142 / 0.224 / 0.350 | 0.184 / 0.151 / 0.217 / 0.256 |
+| Cache | 0.551 / 0.314 / 0.568 / 1.450 | 0.884 / 0.651 / 0.950 / 1.097 | 0.000 / 0.000 / 0.000 / 0.000 | 0.000 / 0.000 / 0.000 / 0.000 |
+| Compare | 2.187 / 1.513 / 2.142 / 4.835 | 3.438 / 2.436 / 3.805 / 5.338 | 0.134 / 0.053 / 0.154 / 0.195 | 0.210 / 0.086 / 0.204 / 0.409 |
+| Count | 1.688 / 0.654 / 3.025 / 5.990 | 2.975 / 1.644 / 3.749 / 5.398 | 0.242 / 0.101 / 0.283 / 1.290 | 0.426 / 0.246 / 0.425 / 0.954 |
+| Law | 3.672 / 1.960 / 4.519 / 8.800 | 3.624 / 2.795 / 3.742 / 4.477 | 0.323 / 0.060 / 0.340 / 0.625 | 0.319 / 0.019 / 0.329 / 0.699 |
+| Read | 2.118 / 0.820 / 3.324 / 9.860 | 3.061 / 1.342 / 4.845 / 5.946 | 0.238 / 0.037 / 0.414 / 0.797 | 0.344 / 0.060 / 0.395 / 1.205 |
+| All | 1.778 / 0.314 / 2.594 / 9.860 | 2.356 / 0.651 / 2.857 / 5.946 | 0.185 / 0.000 / 0.184 / 1.290 | 0.245 / 0.000 / 0.250 / 1.205 |
+
+## Timed sample
+
+Prefix each suffix with Uniform2752Reader. The queue job
+timestamp and module locate the evidence. Require state
+build in MANIFEST.tsv, matching source SHA-256, an olean
+and a single time record with RSS in the module log.
+Exclude error and sorry logs. Count explicit theorem and
+lemma declarations together, def separately, including
+private and noncomputable forms. Structures and generated
+declarations are excluded. Each KB includes all source.
+This sample measures existing modules across seven jobs,
+without any claim of independent build conditions.
+
+| Class | Suffix | Job | Raw B | Thm | Def | User s | Sys s | RSS B | CPU s/thm | CPU s/KB |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Assembly | RiskApply | 20261230T032918 | 4115 | 3 | 0 | 3.61 | 6.84 | 6944030720 | 3.483 | 2.539 |
+| Assembly | RiskRestore | 20261230T032918 | 4768 | 5 | 2 | 3.59 | 7.03 | 6967853056 | 2.124 | 2.227 |
+| Assembly | RiskStages | 20261230T032918 | 3430 | 3 | 7 | 3.44 | 6.57 | 6956515328 | 3.337 | 2.918 |
+| Assembly | Route | 20261230T032918 | 18746 | 20 | 17 | 5.01 | 7.23 | 7013138432 | 0.612 | 0.653 |
+| Cache | IssueCache | 20261230T011552 | 1923 | 3 | 3 | 0.80 | 1.31 | 1247395840 | 0.703 | 1.097 |
+| Cache | IssueChain | 20261230T011552 | 3317 | 5 | 0 | 0.86 | 1.30 | 1256800256 | 0.432 | 0.651 |
+| Cache | IssueLoop | 20261230T011552 | 2726 | 2 | 0 | 1.14 | 1.76 | 1583038464 | 1.450 | 1.064 |
+| Cache | IssueStrip | 20261230T011552 | 2631 | 7 | 5 | 0.93 | 1.27 | 1260830720 | 0.314 | 0.836 |
+| Compare | MatchProduct | 20261230T171115 | 1977 | 2 | 0 | 3.25 | 6.42 | 6946193408 | 4.835 | 4.891 |
+| Compare | PhysicalGates | 20261230T005403 | 3839 | 6 | 7 | 3.44 | 7.00 | 7012646912 | 1.740 | 2.719 |
+| Compare | PhysicalLower | 20261230T005403 | 1907 | 4 | 2 | 3.69 | 6.49 | 6942949376 | 2.545 | 5.338 |
+| Compare | PhysicalUpper | 20261230T005403 | 3728 | 6 | 5 | 3.32 | 5.76 | 6474989568 | 1.513 | 2.436 |
+| Count | MarkerService | 20261230T014650 | 2703 | 2 | 2 | 3.87 | 8.11 | 6934691840 | 5.990 | 4.432 |
+| Count | Nonce | 20261230T171115 | 6757 | 17 | 4 | 4.06 | 7.05 | 7043678208 | 0.654 | 1.644 |
+| Count | RiskCount | 20261230T032918 | 1958 | 4 | 4 | 3.65 | 6.92 | 6952894464 | 2.642 | 5.398 |
+| Count | RiskException | 20261230T032918 | 3334 | 3 | 3 | 3.41 | 6.81 | 6958317568 | 3.407 | 3.065 |
+| Law | CoordinateLaw | 20261230T032918 | 2488 | 3 | 3 | 3.74 | 7.40 | 6944751616 | 3.713 | 4.477 |
+| Law | FibreLaw | 20261230T171115 | 3148 | 1 | 4 | 3.06 | 5.74 | 6953287680 | 8.800 | 2.795 |
+| Law | JointMean | 20261230T171115 | 2561 | 2 | 2 | 3.80 | 6.85 | 6945734656 | 5.325 | 4.159 |
+| Law | TagLaw | 20261230T013308 | 2947 | 5 | 2 | 3.50 | 6.30 | 6489161728 | 1.960 | 3.325 |
+| Read | Agreement | 20261230T171115 | 1680 | 1 | 0 | 3.43 | 6.43 | 6940426240 | 9.860 | 5.869 |
+| Read | DeepRead | 20261230T171115 | 2845 | 4 | 0 | 3.72 | 7.15 | 7034503168 | 2.718 | 3.821 |
+| Read | MarkerQuery | 20261230T014650 | 1983 | 3 | 1 | 3.95 | 7.84 | 6954188800 | 3.930 | 5.946 |
+| Read | Ticket | 20261230T032701 | 7331 | 12 | 10 | 3.41 | 6.43 | 6948634624 | 0.820 | 1.342 |
+
+Run python3 -I -B docs/reduction/scripts/ReaderCalibration2752.py
+to reproduce the tables from the adjacent TSV. Supply the
+queue builds directory as the first argument to verify
+all raw records against the manifests, sources and logs.
+Minified sizes await the per-module table.
