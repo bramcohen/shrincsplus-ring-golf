@@ -45,7 +45,9 @@ namespace BankHistory
 
 def Blocked (m : Message) (b : Node × Node) (v : P) :=
   ∃ (x : Paid) r t, x.sk = w.sk ∧ x.h = w.h ∧ x.m = m ∧ x.roots = b ∧
-    Arrived x.entry x.h x.t ∧ FailedAt x r t ∧ addrEq (failedStage r) v x.p
+    Arrived x.entry x.h x.t ∧ FailedAt x r t ∧
+    evalWithAnswerFn x.h (visit x.sk x.m x.r x.a x.p) = Sum.inl (failedStage r) ∧
+    addrEq (failedStage r) v x.p
 
 def picked (m : Message) (b : Node × Node) (i : ℕ) :=
   pick (mark b) (answer (tailEntry w.sk m) w.h i)

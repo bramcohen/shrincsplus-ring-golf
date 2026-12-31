@@ -79,7 +79,7 @@ theorem bankWinner (height : w.P.h = 197) (token : w.P.T = 75723)
       have atE := (here.trans path).trans again
       have next := live_cut atE run halt cut
       exact ih (i := i+1) (by omega) atE next (prior.fail sel (failedStage row)
-        (fun v eq => ⟨x,row,t,rfl,rfl,rfl,rfl,here,save,eq⟩))
+        (fun v eq => ⟨x,row,t,rfl,rfl,rfl,rfl,here,save,bad,eq⟩))
     · obtain ⟨_,_,_,_,salt⟩ := from_offer run halt (here.trans out.arrived) out.offer
       rw [buf] at salt
       have pos := selectedPlace w height token hi sel salt
