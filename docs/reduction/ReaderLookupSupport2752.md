@@ -385,3 +385,101 @@ two sides, is still a section 2 input. This argument discharges
 the matching of its two endpoints and the use of its conclusion.
 In particular it never tries to project this unconditional
 transfer from ShotTransfer restricted to an already issued receipt.
+
+## 7. Completing the grid arguments on routed rows
+
+Use astra-w22-nonce 0273e681c and TransportedMember2752 at
+d652d06dd for the hash parameter. Here is the specialization of
+ReaderInstalledCatalogGrid2752 at 113930c70. It requires the
+following changes when combined with the newer reader definitions.
+
+### Order of construction
+
+Start with the input rows r having selector none. Write S r for
+scanRows r rules hb, using the matched ordinary table throughout.
+Let L t be the chosen catalog lookup. At t form
+
+    R t = Routed.table ((S r t).signing.pair) ((S r t).menu.active) (L t).
+
+Set r' t to r t with only signing.rows replaced by R t.
+In the context of Uniform2752NonceTopInstalled, the desired
+commutation for arbitrary ticket tables is
+
+```lean
+theorem scan_route (f : Member F T a D R → TicketRow.Table)
+    (t : Member F T a D R) :
+    let rs := fun u => { rows u with signing :=
+      { (rows u).signing with rows := f u } }
+    let x := scanRows rows rules hb t
+    scanRows rs rules hb t =
+      { x with signing := { x.signing with rows := f t } }
+```
+
+Unfold scanInput. The raw, memberScan and held have no rows
+argument. Both keep and fixed add exactly held. The inner pair
+update commutes with replacing rows. In ordinaryVector, the only
+projection taken from scanInput is seed, unchanged. In poolInput
+the rule arguments are raw and coinAt, the cache uses ordinaryVector
+and the hide uses the fixed ordinary hash. Thus every selected
+field except the carried row is unchanged. In grantSource the hide
+is recomputed from the same data. Finally MenuSource.build uses
+the same raw and table in UpperWalk.undo, installs the cache into
+the same input and preserves the signing record. This gives the
+displayed equality by field reduction, including profile, cap,
+active, pair and selector. In the transported version replace
+ordinaryHash and tab together by their fixed functions of the
+member, before this calculation.
+
+Apply funext with f = R. This identifies S r' with routeRows
+(S r) L. Rewrite the whole dependent application by this equality.
+In particular use scanOfMembers r' for top and form the plan,
+back, PoolReadout u and B on S r'. A path or mask theorem about the
+unrouted draw cannot be transported by this equality. The order
+here needs a preselected member index and raw/hash preparation
+independent of f. It gives no circular definition of that index.
+
+### Destination, key and coins
+
+Take base z = (u.index z).1. Take dest to be destination with
+PoolReadout.split, identity, shuffle, seed, cover sites, raw and
+u.index as in Uniform2752NoncePoolIndex.destinationAt. Apply
+u.destinationAt, u.secretAt and u.commonCoins literally to the
+three arguments of catalogGrid. To check the projections let
+t = u.pool i j ω. The base is (i,j,t.1,t.2.2), the middle
+coordinate is unit and the remaining table is t.2.1. Substituting
+in the inverse gives the original ω by symm_apply_apply and the
+same i,j. The destination equation is (u.last ω i j).symm.
+The key is key i j by reduction, without an assumption that
+the top scan succeeded. For equal bases apply congrArg tape
+and compose with u.tapeAt on the left and its symmetric equation
+on the right. This uses the full coin ticket projection even
+if several different tickets have identical output.
+
+### Menu and prior
+
+Use section 5's supplier on S r'. More explicitly, at the same u
+feed poolFields on scanInput r' into grantInfo with messages,
+secret and u.secretAt. From the resulting SourceData use
+sourceEvidence and sourceBefore, then fromColumns with preBasis
+as in measuredPopulation. These give the two premises ev and
+origin of menusOfSupplier. In a version with restricted traces
+replace the construction up to SourceData by its restricted
+counterpart. The needed outputs are the same two premises.
+Take a usable ω by ready_nonempty and w = (ω.val,0,0). Apply
+menusOfSupplier at w with ω.property, eliminating the existential
+to obtain rebuild and menus together. In menuOfCache the observed
+hash is exactly (runTrial (S r') Q sites back inside z).h.
+For equal snapshots at p, apply congrFun at each q in D away
+from p and simplify the two if branches. This gives the local
+read agreement for cacheOfSupplier. chooseObserved thus builds
+one function of base, p and snapshot for all usable z, including
+the actual chosen column. No uniqueness of complete cache states
+or agreement of different trial paths is used.
+
+To adapt ofCatalog, reduce PriorNode to AtNode via selector none,
+keep the defaulted scan for runMatch and use activeTop act sign scan
+for the successful top equation. The remainder uses CatalogPrior
+as in §4. Pass this PriorEvidence and the recorded menu with the
+three preceding equalities to runGrid. The construction needs
+section 5's actual cache agreement and the live prior comparison
+of §§1–6. It does not deduce either from equality of bases alone.
