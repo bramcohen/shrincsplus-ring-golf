@@ -18,7 +18,9 @@ def dispatchCode := (unpack.drop 84).take 8
 theorem dispatch_at : CodeAt image 6192 dispatchCode :=
   CodeAt.sub CopyHigh.unpack_at 84 8 (by decide +kernel)
 
-shrincs_block selectRow := symRun {} dispatchCode 6192 8
+abbrev selectRow.res : Result := eval% ((symRun {} dispatchCode 6192 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem selectRow : (symRun {} dispatchCode 6192 8) = some selectRow.res := Eq.refl (some selectRow.res)
+#print axioms selectRow
 
 /-- The last fixed descriptor leaves x12 pointing to the start of
 the path table. The chosen row has its own output cursor and limit. -/

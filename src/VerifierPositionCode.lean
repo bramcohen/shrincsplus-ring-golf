@@ -25,18 +25,38 @@ theorem partAt (off len : ℕ) (h : off + len ≤ 90) :
   exact CodeAt.sub headAt (68 + off) len
     (by rw [show (entry ++ position).length = 158 by decide +kernel]; omega)
 
-shrincs_block test := symRun {} (part 0 1) 4368#64 1
-shrincs_block deny := symRun {} (part 1 3) 4372#64 3
-shrincs_block prepare := symRun {} (part 4 27) 4384#64 27
-shrincs_block check0 := symRun {} (part 31 3) 4492#64 3
-shrincs_block check1 := symRun {} (part 34 3) 4504#64 3
-shrincs_block check2 := symRun {} (part 37 3) 4516#64 3
+abbrev test.res : Result := eval% ((symRun {} (part 0 1) 4368#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem test : (symRun {} (part 0 1) 4368#64 1) = some test.res := Eq.refl (some test.res)
+#print axioms test
+abbrev deny.res : Result := eval% ((symRun {} (part 1 3) 4372#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem deny : (symRun {} (part 1 3) 4372#64 3) = some deny.res := Eq.refl (some deny.res)
+#print axioms deny
+abbrev prepare.res : Result := eval% ((symRun {} (part 4 27) 4384#64 27).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem prepare : (symRun {} (part 4 27) 4384#64 27) = some prepare.res := Eq.refl (some prepare.res)
+#print axioms prepare
+abbrev check0.res : Result := eval% ((symRun {} (part 31 3) 4492#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem check0 : (symRun {} (part 31 3) 4492#64 3) = some check0.res := Eq.refl (some check0.res)
+#print axioms check0
+abbrev check1.res : Result := eval% ((symRun {} (part 34 3) 4504#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem check1 : (symRun {} (part 34 3) 4504#64 3) = some check1.res := Eq.refl (some check1.res)
+#print axioms check1
+abbrev check2.res : Result := eval% ((symRun {} (part 37 3) 4516#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem check2 : (symRun {} (part 37 3) 4516#64 3) = some check2.res := Eq.refl (some check2.res)
+#print axioms check2
 
 -- The latter three paths have one, two or three jumps to reach the join.
-shrincs_block box0 := pathRun {} image 4728#64 11 4684#64 SymState.init
-shrincs_block box1 := pathRun {} image 4728#64 13 4632#64 SymState.init
-shrincs_block box2 := pathRun {} image 4728#64 14 4580#64 SymState.init
-shrincs_block box3 := pathRun {} image 4728#64 15 4528#64 SymState.init
+abbrev box0.res : Result := eval% ((pathRun {} image 4728#64 11 4684#64 SymState.init).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem box0 : (pathRun {} image 4728#64 11 4684#64 SymState.init) = some box0.res := Eq.refl (some box0.res)
+#print axioms box0
+abbrev box1.res : Result := eval% ((pathRun {} image 4728#64 13 4632#64 SymState.init).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem box1 : (pathRun {} image 4728#64 13 4632#64 SymState.init) = some box1.res := Eq.refl (some box1.res)
+#print axioms box1
+abbrev box2.res : Result := eval% ((pathRun {} image 4728#64 14 4580#64 SymState.init).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem box2 : (pathRun {} image 4728#64 14 4580#64 SymState.init) = some box2.res := Eq.refl (some box2.res)
+#print axioms box2
+abbrev box3.res : Result := eval% ((pathRun {} image 4728#64 15 4528#64 SymState.init).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem box3 : (pathRun {} image 4728#64 15 4528#64 SymState.init) = some box3.res := Eq.refl (some box3.res)
+#print axioms box3
 
 theorem path {s : MachineState} {fuel : ℕ} {pc : Word} {r : Result}
     (cert : pathRun {} image 4728#64 fuel pc SymState.init = some r)

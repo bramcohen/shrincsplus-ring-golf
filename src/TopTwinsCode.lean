@@ -20,14 +20,30 @@ theorem keygen : CodeAt (images2752.image .keygen) 0x15b4 code :=
 theorem signer : CodeAt (images2752.image .sign) 0x5c74 code :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block test := symRun {} (code.take 1) 4096 1
-shrincs_block low := symRun {} ((code.drop 1).take 2) 4096 2
-shrincs_block high := symRun {} ((code.drop 3).take 2) 4096 2
-shrincs_block mark := symRun {noAlias := true} ((code.drop 5).take 4) 4096 4
-shrincs_block older := symRun {} ((code.drop 9).take 2) 4096 2
-shrincs_block save := symRun {} ((code.drop 11).take 3) 4096 3
-shrincs_block again := symRun {} ((code.drop 14).take 2) 4096 2
-shrincs_block jump := symRun {} ((code.drop 16).take 1) 4096 1
+abbrev test.res : Result := eval% ((symRun {} (code.take 1) 4096 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem test : (symRun {} (code.take 1) 4096 1) = some test.res := Eq.refl (some test.res)
+#print axioms test
+abbrev low.res : Result := eval% ((symRun {} ((code.drop 1).take 2) 4096 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem low : (symRun {} ((code.drop 1).take 2) 4096 2) = some low.res := Eq.refl (some low.res)
+#print axioms low
+abbrev high.res : Result := eval% ((symRun {} ((code.drop 3).take 2) 4096 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem high : (symRun {} ((code.drop 3).take 2) 4096 2) = some high.res := Eq.refl (some high.res)
+#print axioms high
+abbrev mark.res : Result := eval% ((symRun {noAlias := true} ((code.drop 5).take 4) 4096 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mark : (symRun {noAlias := true} ((code.drop 5).take 4) 4096 4) = some mark.res := Eq.refl (some mark.res)
+#print axioms mark
+abbrev older.res : Result := eval% ((symRun {} ((code.drop 9).take 2) 4096 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem older : (symRun {} ((code.drop 9).take 2) 4096 2) = some older.res := Eq.refl (some older.res)
+#print axioms older
+abbrev save.res : Result := eval% ((symRun {} ((code.drop 11).take 3) 4096 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem save : (symRun {} ((code.drop 11).take 3) 4096 3) = some save.res := Eq.refl (some save.res)
+#print axioms save
+abbrev again.res : Result := eval% ((symRun {} ((code.drop 14).take 2) 4096 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem again : (symRun {} ((code.drop 14).take 2) 4096 2) = some again.res := Eq.refl (some again.res)
+#print axioms again
+abbrev jump.res : Result := eval% ((symRun {} ((code.drop 16).take 1) 4096 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem jump : (symRun {} ((code.drop 16).take 1) 4096 1) = some jump.res := Eq.refl (some jump.res)
+#print axioms jump
 
 structure Ready (s : MachineState) (n : Nat) : Prop where
   aligned : (s.getReg .x16).toNat % 8 = 0

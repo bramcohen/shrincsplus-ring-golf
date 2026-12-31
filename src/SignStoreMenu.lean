@@ -13,9 +13,15 @@ set_option maxHeartbeats 1800000
 def setupCode : List (BitVec 32) := [0x00080337, 0x00dd1393, 0x007303b3]
 def loopCode : List (BitVec 32) := [0x02033c23, 0x04030313, 0xfe736ce3]
 def endCode : List (BitVec 32) := [0x3c00006f]
-shrincs_block setup := symRun {} setupCode 0x6d8c#64 3
-shrincs_block turn := symRun {} loopCode 0x6d98#64 3
-shrincs_block finish := symRun {} endCode 0x6da4#64 1
+abbrev setup.res : Result := eval% ((symRun {} setupCode 0x6d8c#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun {} setupCode 0x6d8c#64 3) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
+abbrev turn.res : Result := eval% ((symRun {} loopCode 0x6d98#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem turn : (symRun {} loopCode 0x6d98#64 3) = some turn.res := Eq.refl (some turn.res)
+#print axioms turn
+abbrev finish.res : Result := eval% ((symRun {} endCode 0x6da4#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem finish : (symRun {} endCode 0x6da4#64 1) = some finish.res := Eq.refl (some finish.res)
+#print axioms finish
 
 private theorem code_at : CodeAt image 0x6d8c (setupCode ++ loopCode ++ endCode) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

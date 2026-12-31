@@ -25,7 +25,9 @@ theorem packHdr0_or_pair_hiN (kind layer idx1 idx2 step : Nat) (l r : Node) :
   exact packHdr0_or_hiMask kind layer idx1 idx2 step (hiMaskOf [l, r]) (by rw [hiMaskOf_pair]; omega)
 
 private def hmmBlk : List (BitVec 32) := CODE_hash_merge_m.take 18
-shrincs_block hmmSym := symRun {} hmmBlk 0x1000#64 24
+abbrev hmmSym.res : Result := eval% ((symRun {} hmmBlk 0x1000#64 24).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem hmmSym : (symRun {} hmmBlk 0x1000#64 24) = some hmmSym.res := Eq.refl (some hmmSym.res)
+#print axioms hmmSym
 private theorem hmmIndep : allPcIndep hmmBlk = true := rfl
 private theorem hmmPres : regFilePreserved hashMergeMClob hmmSym.res.st.regs = true := rfl
 

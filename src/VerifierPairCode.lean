@@ -14,8 +14,12 @@ set_option autoImplicit false
 set_option maxRecDepth 12000
 set_option maxHeartbeats 1200000
 
-shrincs_block parity := symRun {} (part 354 2) 9592 2
-shrincs_block raiseLimit := symRun {} (part 369 1) 9652 1
+abbrev parity.res : Result := eval% ((symRun {} (part 354 2) 9592 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem parity : (symRun {} (part 354 2) 9592 2) = some parity.res := Eq.refl (some parity.res)
+#print axioms parity
+abbrev raiseLimit.res : Result := eval% ((symRun {} (part 369 1) 9652 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem raiseLimit : (symRun {} (part 369 1) 9652 1) = some raiseLimit.res := Eq.refl (some raiseLimit.res)
+#print axioms raiseLimit
 
 def extra (l : Fin 4) := if oddRow l then 1 else 0
 def cost (l : Fin 4) := cycles l 0 + 2

@@ -32,8 +32,12 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base Startup Dp
 
-shrincs_block b34 := symRun {noAlias:=true} (segment 34 6) 4096#64 24
-shrincs_block b42 := symRun {noAlias:=true} (segment 42 1) 4096#64 24
+abbrev b34.res : Result := eval% ((symRun {noAlias:=true} (segment 34 6) 4096#64 24).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b34 : (symRun {noAlias:=true} (segment 34 6) 4096#64 24) = some b34.res := Eq.refl (some b34.res)
+#print axioms b34
+abbrev b42.res : Result := eval% ((symRun {noAlias:=true} (segment 42 1) 4096#64 24).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b42 : (symRun {noAlias:=true} (segment 42 1) 4096#64 24) = some b42.res := Eq.refl (some b42.res)
+#print axioms b42
 
 section
 variable (m : Mode) {F l tree H M : Nat} {pr op : Word} {i : Nat}

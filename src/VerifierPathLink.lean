@@ -13,7 +13,9 @@ set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
 
-shrincs_block saveCursor := symRun {} (draw.take 2) 8188 2
+abbrev saveCursor.res : Result := eval% ((symRun {} (draw.take 2) 8188 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem saveCursor : (symRun {} (draw.take 2) 8188 2) = some saveCursor.res := Eq.refl (some saveCursor.res)
+#print axioms saveCursor
 
 variable {s t u v : MachineState} {k l : Fin 4} {sig : Wire.Sig2752 k}
 

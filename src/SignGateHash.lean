@@ -25,7 +25,9 @@ structure Ready (entry : MachineState) (h : Hash) (i : Nat) (s : MachineState) :
   limit : s.getReg .x26 = 2^25
 
 def copied (s : MachineState) := execInstrBr s (.ADDI .x18 .x25 0)
-shrincs_block prepare := symRun {} scanCode 0x123c 12
+abbrev prepare.res : Result := eval% ((symRun {} scanCode 0x123c 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem prepare : (symRun {} scanCode 0x123c 12) = some prepare.res := Eq.refl (some prepare.res)
+#print axioms prepare
 def atHash (s : MachineState) := prepare.res.toState (copied s)
 def reply (s : MachineState) (a : BitVec 256) := writeHash (atHash s) a
 

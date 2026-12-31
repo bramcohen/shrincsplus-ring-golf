@@ -14,12 +14,24 @@ set_option maxHeartbeats 800000
 
 def part (i n : Nat) := (combine.drop i).take n
 
-shrincs_block test64 := symRun {} (part 0 2) 4096 2
-shrincs_block bodyWide := symRun {} (part 2 9) 4096 9
-shrincs_block test0 := symRun {} (part 11 1) 4096 1
-shrincs_block bodyTop := symRun {} (part 12 7) 4096 7
-shrincs_block bodyNonce := symRun {} (part 19 3) 4096 3
-shrincs_block stores := symRun {} (part 22 6) 4096 6
+abbrev test64.res : Result := eval% ((symRun {} (part 0 2) 4096 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem test64 : (symRun {} (part 0 2) 4096 2) = some test64.res := Eq.refl (some test64.res)
+#print axioms test64
+abbrev bodyWide.res : Result := eval% ((symRun {} (part 2 9) 4096 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bodyWide : (symRun {} (part 2 9) 4096 9) = some bodyWide.res := Eq.refl (some bodyWide.res)
+#print axioms bodyWide
+abbrev test0.res : Result := eval% ((symRun {} (part 11 1) 4096 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem test0 : (symRun {} (part 11 1) 4096 1) = some test0.res := Eq.refl (some test0.res)
+#print axioms test0
+abbrev bodyTop.res : Result := eval% ((symRun {} (part 12 7) 4096 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bodyTop : (symRun {} (part 12 7) 4096 7) = some bodyTop.res := Eq.refl (some bodyTop.res)
+#print axioms bodyTop
+abbrev bodyNonce.res : Result := eval% ((symRun {} (part 19 3) 4096 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bodyNonce : (symRun {} (part 19 3) 4096 3) = some bodyNonce.res := Eq.refl (some bodyNonce.res)
+#print axioms bodyNonce
+abbrev stores.res : Result := eval% ((symRun {} (part 22 6) 4096 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem stores : (symRun {} (part 22 6) 4096 6) = some stores.res := Eq.refl (some stores.res)
+#print axioms stores
 
 def width (s : MachineState) := (s.getReg .x21).toNat
 

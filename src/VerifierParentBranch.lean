@@ -17,7 +17,9 @@ theorem Site.finishAt {pc : Word} (h : Site pc) : CodeAt image (pc + 416) finish
   rcases h with rfl | rfl
   all_goals exact CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl
 
-shrincs_block update := symRun {} finish 4096 4
+abbrev update.res : Result := eval% ((symRun {} finish 4096 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem update : (symRun {} finish 4096 4) = some update.res := Eq.refl (some update.res)
+#print axioms update
 
 def changed : List Reg := [.x20,.x21,.x28] ++ scratch
 

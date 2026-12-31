@@ -73,8 +73,12 @@ def exchange : List (BitVec 32) := [
 
 def code := convert ++ [0x02030263] ++ exchange
 
-shrincs_block pack := symRun {} convert 0x1000#64 19
-shrincs_block flip := symRun {} exchange 0x1000#64 9
+abbrev pack.res : Result := eval% ((symRun {} convert 0x1000#64 19).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pack : (symRun {} convert 0x1000#64 19) = some pack.res := Eq.refl (some pack.res)
+#print axioms pack
+abbrev flip.res : Result := eval% ((symRun {} exchange 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem flip : (symRun {} exchange 0x1000#64 9) = some flip.res := Eq.refl (some flip.res)
+#print axioms flip
 
 theorem counts : pack.res.steps = 18 ∧ pack.res.cycles = 21 ∧
     flip.res.steps = 8 ∧ flip.res.cycles = 8 ∧ code.length = 27 :=

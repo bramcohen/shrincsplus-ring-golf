@@ -35,8 +35,12 @@ theorem signer : Code Signer.image 0x5808 :=
   ⟨CodeAt.of_take (by decide) (by decide) (by decide) rfl,
    CodeAt.of_take (by decide) (by decide) (by decide) rfl⟩
 
-shrincs_block save := symRun {} (enterCode.take 3) 0x1000 3
-shrincs_block setup := symRun {} (enterCode.drop 4) 0x1000 9
+abbrev save.res : Result := eval% ((symRun {} (enterCode.take 3) 0x1000 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem save : (symRun {} (enterCode.take 3) 0x1000 3) = some save.res := Eq.refl (some save.res)
+#print axioms save
+abbrev setup.res : Result := eval% ((symRun {} (enterCode.drop 4) 0x1000 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun {} (enterCode.drop 4) 0x1000 9) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
 
 variable {im : Image} {base : Word} {s t : MachineState}
 

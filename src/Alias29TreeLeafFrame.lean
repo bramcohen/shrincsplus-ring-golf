@@ -11,7 +11,9 @@ open Pk (hashBufRange writeHash_getMem_ne writeHash_getMem_words writeHash_regsP
 open Alias29.Images.Tree (htN below_sp coefBufA coefBufB)
 open Alias29.Images.Tree (shl_ofNat)
 def CODE_zeroLoop : List (BitVec 32) := [0x0002b023#32, 0x00828293#32, 0xfe62ece3#32]
-shrincs_block zeroLoopSym := symRun {} CODE_zeroLoop 0x1000#64 6
+abbrev zeroLoopSym.res : Result := eval% ((symRun {} CODE_zeroLoop 0x1000#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem zeroLoopSym : (symRun {} CODE_zeroLoop 0x1000#64 6) = some zeroLoopSym.res := Eq.refl (some zeroLoopSym.res)
+#print axioms zeroLoopSym
 private theorem zeroLoopIndep : allPcIndep CODE_zeroLoop = true := rfl
 private theorem zeroLoopPres : regFilePreserved [.x5] zeroLoopSym.res.st.regs = true := rfl
 
@@ -112,15 +114,25 @@ theorem zeroLoop_spec {image : Image} {base : Word}
         simp only [List.mem_cons, List.not_mem_nil, or_false] at hr; subst hr; omega)]
       exact hmem1 a ha
 def lfZ := (CODE_ht_leaf.drop 25).take 1
-shrincs_block lfZSym := symRun {} lfZ 0x1000#64 30
+abbrev lfZSym.res : Result := eval% ((symRun {} lfZ 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lfZSym : (symRun {} lfZ 0x1000#64 30) = some lfZSym.res := Eq.refl (some lfZSym.res)
+#print axioms lfZSym
 def lfX : List (BitVec 32) := (CODE_ht_leaf_s5.drop 0).take 11
-shrincs_block lfXSym := symRun {} lfX 0x1000#64 30
+abbrev lfXSym.res : Result := eval% ((symRun {} lfX 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lfXSym : (symRun {} lfX 0x1000#64 30) = some lfXSym.res := Eq.refl (some lfXSym.res)
+#print axioms lfXSym
 def lfInit : List (BitVec 32) := CODE_ht_leaf.take 22
-shrincs_block lfInitSym := symRun {} lfInit 0x1000#64 30
+abbrev lfInitSym.res : Result := eval% ((symRun {} lfInit 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lfInitSym : (symRun {} lfInit 0x1000#64 30) = some lfInitSym.res := Eq.refl (some lfInitSym.res)
+#print axioms lfInitSym
 def lfN : List (BitVec 32) := (leafC4.drop 10).take 1
 def lfR : List (BitVec 32) := (leafC5.drop 0).take 13
-shrincs_block lfNSym := symRun {} lfN 0x1000#64 30
-shrincs_block lfRSym := symRun {} lfR 0x1000#64 30
+abbrev lfNSym.res : Result := eval% ((symRun {} lfN 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lfNSym : (symRun {} lfN 0x1000#64 30) = some lfNSym.res := Eq.refl (some lfNSym.res)
+#print axioms lfNSym
+abbrev lfRSym.res : Result := eval% ((symRun {} lfR 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lfRSym : (symRun {} lfR 0x1000#64 30) = some lfRSym.res := Eq.refl (some lfRSym.res)
+#print axioms lfRSym
 
 section
 variable {image : Image} {T : TreeEnt} {pad : Word} (hT : TreeLayout image T pad) {F l tree lf sv : Nat} {cb : Word}

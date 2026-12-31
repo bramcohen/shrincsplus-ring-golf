@@ -25,8 +25,12 @@ theorem copy_at : CodeAt image 5856 copyHigh :=
 def setupCode := copyHigh.take 8
 def advanceCode := (copyHigh.drop 10).take 3
 
-shrincs_block setup := symRun {} setupCode 5856 8
-shrincs_block advance := symRun {} advanceCode 5896 3
+abbrev setup.res : Result := eval% ((symRun {} setupCode 5856 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun {} setupCode 5856 8) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
+abbrev advance.res : Result := eval% ((symRun {} advanceCode 5896 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem advance : (symRun {} advanceCode 5896 3) = some advance.res := Eq.refl (some advance.res)
+#print axioms advance
 
 def src (i : Nat) := BitVec.ofNat 64 (2629+i)
 def dst (i : Nat) := BitVec.ofNat 64 (0x6000+i)

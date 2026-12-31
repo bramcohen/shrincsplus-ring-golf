@@ -36,15 +36,33 @@ theorem normal_ptr (l : Level) (j : Nat) :
     rw [normal,eq,BitVec.add_assoc,show 4096#64 + 0xfffffffffffff000#64 = 0#64 from rfl,
       BitVec.add_zero]
 
-shrincs_block div1 := symRun {} (region 0x27c4 4) 0x27c4 4
-shrincs_block div2 := symRun {} (region 0x2d8c 4) 0x2d8c 4
-shrincs_block div3 := symRun {} (region 0x32e8 4) 0x32e8 4
-shrincs_block first1 := symRun {} (region 0x27d4 5) 0x27d4 5
-shrincs_block first2 := symRun {} (region 0x2d9c 5) 0x2d9c 5
-shrincs_block first3 := symRun {} (region 0x32f8 7) 0x32f8 7
-shrincs_block second1 := symRun {} (region 0x27e8 4) 0x27e8 4
-shrincs_block second2 := symRun {} (region 0x2db0 4) 0x2db0 4
-shrincs_block second3 := symRun {} (region 0x3314 4) 0x3314 4
+abbrev div1.res : Result := eval% ((symRun {} (region 0x27c4 4) 0x27c4 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem div1 : (symRun {} (region 0x27c4 4) 0x27c4 4) = some div1.res := Eq.refl (some div1.res)
+#print axioms div1
+abbrev div2.res : Result := eval% ((symRun {} (region 0x2d8c 4) 0x2d8c 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem div2 : (symRun {} (region 0x2d8c 4) 0x2d8c 4) = some div2.res := Eq.refl (some div2.res)
+#print axioms div2
+abbrev div3.res : Result := eval% ((symRun {} (region 0x32e8 4) 0x32e8 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem div3 : (symRun {} (region 0x32e8 4) 0x32e8 4) = some div3.res := Eq.refl (some div3.res)
+#print axioms div3
+abbrev first1.res : Result := eval% ((symRun {} (region 0x27d4 5) 0x27d4 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem first1 : (symRun {} (region 0x27d4 5) 0x27d4 5) = some first1.res := Eq.refl (some first1.res)
+#print axioms first1
+abbrev first2.res : Result := eval% ((symRun {} (region 0x2d9c 5) 0x2d9c 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem first2 : (symRun {} (region 0x2d9c 5) 0x2d9c 5) = some first2.res := Eq.refl (some first2.res)
+#print axioms first2
+abbrev first3.res : Result := eval% ((symRun {} (region 0x32f8 7) 0x32f8 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem first3 : (symRun {} (region 0x32f8 7) 0x32f8 7) = some first3.res := Eq.refl (some first3.res)
+#print axioms first3
+abbrev second1.res : Result := eval% ((symRun {} (region 0x27e8 4) 0x27e8 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem second1 : (symRun {} (region 0x27e8 4) 0x27e8 4) = some second1.res := Eq.refl (some second1.res)
+#print axioms second1
+abbrev second2.res : Result := eval% ((symRun {} (region 0x2db0 4) 0x2db0 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem second2 : (symRun {} (region 0x2db0 4) 0x2db0 4) = some second2.res := Eq.refl (some second2.res)
+#print axioms second2
+abbrev second3.res : Result := eval% ((symRun {} (region 0x3314 4) 0x3314 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem second3 : (symRun {} (region 0x3314 4) 0x3314 4) = some second3.res := Eq.refl (some second3.res)
+#print axioms second3
 
 variable {s t : MachineState} {l : Level} {j v : Nat}
 

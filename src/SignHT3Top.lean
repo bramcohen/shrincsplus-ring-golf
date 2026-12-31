@@ -10,10 +10,18 @@ set_option autoImplicit false
 set_option maxRecDepth 14000
 set_option maxHeartbeats 1200000
 
-shrincs_block edge := symRun {} (part 22 3) 0x1ba0 3
-shrincs_block address := symRun {} (part 25 4) 0x1bac 4
-shrincs_block special := symRun {} (part 29 7) 0x1bbc 7
-shrincs_block more := symRun {} (part 59 4) 0x1c34 4
+abbrev edge.res : Result := eval% ((symRun {} (part 22 3) 0x1ba0 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem edge : (symRun {} (part 22 3) 0x1ba0 3) = some edge.res := Eq.refl (some edge.res)
+#print axioms edge
+abbrev address.res : Result := eval% ((symRun {} (part 25 4) 0x1bac 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem address : (symRun {} (part 25 4) 0x1bac 4) = some address.res := Eq.refl (some address.res)
+#print axioms address
+abbrev special.res : Result := eval% ((symRun {} (part 29 7) 0x1bbc 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem special : (symRun {} (part 29 7) 0x1bbc 7) = some special.res := Eq.refl (some special.res)
+#print axioms special
+abbrev more.res : Result := eval% ((symRun {} (part 59 4) 0x1c34 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem more : (symRun {} (part 59 4) 0x1c34 4) = some more.res := Eq.refl (some more.res)
+#print axioms more
 
 variable {s t : MachineState} {i r j : Nat} {m d : Word}
 

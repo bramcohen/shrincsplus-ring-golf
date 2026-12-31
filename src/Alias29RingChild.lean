@@ -10,13 +10,27 @@ open Dp (MemEqOutside)
 set_option linter.unusedSimpArgs false
 open ShrincsGolfCandidate.S2795.Scheme
 
-shrincs_block selectBody := symRun {} (part 91 3) (pc 91) 60
-shrincs_block loadSeed := symRun {} (part 94 6) (pc 94) 60
-shrincs_block selectLeft := symRun {} (part 119 2) (pc 119) 60
-shrincs_block modLeft := symRun {} (part 121 1) (pc 121) 60
-shrincs_block selectRight := symRun {} (part 122 2) (pc 122) 60
-shrincs_block modRight := symRun {} (part 124 1) (pc 124) 60
-shrincs_block loadPair := symRun {} (part 125 11) (pc 125) 60
+abbrev selectBody.res : Result := eval% ((symRun {} (part 91 3) (pc 91) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem selectBody : (symRun {} (part 91 3) (pc 91) 60) = some selectBody.res := Eq.refl (some selectBody.res)
+#print axioms selectBody
+abbrev loadSeed.res : Result := eval% ((symRun {} (part 94 6) (pc 94) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem loadSeed : (symRun {} (part 94 6) (pc 94) 60) = some loadSeed.res := Eq.refl (some loadSeed.res)
+#print axioms loadSeed
+abbrev selectLeft.res : Result := eval% ((symRun {} (part 119 2) (pc 119) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem selectLeft : (symRun {} (part 119 2) (pc 119) 60) = some selectLeft.res := Eq.refl (some selectLeft.res)
+#print axioms selectLeft
+abbrev modLeft.res : Result := eval% ((symRun {} (part 121 1) (pc 121) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem modLeft : (symRun {} (part 121 1) (pc 121) 60) = some modLeft.res := Eq.refl (some modLeft.res)
+#print axioms modLeft
+abbrev selectRight.res : Result := eval% ((symRun {} (part 122 2) (pc 122) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem selectRight : (symRun {} (part 122 2) (pc 122) 60) = some selectRight.res := Eq.refl (some selectRight.res)
+#print axioms selectRight
+abbrev modRight.res : Result := eval% ((symRun {} (part 124 1) (pc 124) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem modRight : (symRun {} (part 124 1) (pc 124) 60) = some modRight.res := Eq.refl (some modRight.res)
+#print axioms modRight
+abbrev loadPair.res : Result := eval% ((symRun {} (part 125 11) (pc 125) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem loadPair : (symRun {} (part 125 11) (pc 125) 60) = some loadPair.res := Eq.refl (some loadPair.res)
+#print axioms loadPair
 
 def tmp := [Reg.x6,.x7]
 theorem norm {z : Nat} {v : Word} (lt : z < 4098) (h : v = BitVec.ofNat 64 z) :

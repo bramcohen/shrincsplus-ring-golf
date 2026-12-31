@@ -46,7 +46,9 @@ theorem ring_at : CodeAt image 6496 ring := by
   · decide +kernel
   · decide +kernel
 
-shrincs_block deny := symRun {} reject 6484 3
+abbrev deny.res : Result := eval% ((symRun {} reject 6484 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem deny : (symRun {} reject 6484 3) = some deny.res := Eq.refl (some deny.res)
+#print axioms deny
 
 structure Rejected (s t : MachineState) : Prop where
   steps : Steps image s 3 3 t

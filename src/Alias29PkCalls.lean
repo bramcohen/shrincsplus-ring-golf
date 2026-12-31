@@ -140,8 +140,12 @@ theorem call (s : MachineState) (p : Node × Node) (j : Nat) (z : BitVec 256)
     exacts [hm.1,hm.2.1,hm.2.2.1,hm.2.2.2]
   · exact le_rfl
 
-shrincs_block p0 := symRun ⟨true⟩ (part 0 33) 0x1000#64 60
-shrincs_block p34 := symRun ⟨true⟩ (part 34 12) 0x1000#64 60
+abbrev p0.res : Result := eval% ((symRun ⟨true⟩ (part 0 33) 0x1000#64 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem p0 : (symRun ⟨true⟩ (part 0 33) 0x1000#64 60) = some p0.res := Eq.refl (some p0.res)
+#print axioms p0
+abbrev p34.res : Result := eval% ((symRun ⟨true⟩ (part 34 12) 0x1000#64 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem p34 : (symRun ⟨true⟩ (part 34 12) 0x1000#64 60) = some p34.res := Eq.refl (some p34.res)
+#print axioms p34
 
 theorem first (hc : CodeAt im base CODE_pk_chain) (s : MachineState) (p : Node × Node)
     (z : BitVec 256) (hp : s.pc = pc base 0) (hi : RootInput s p)

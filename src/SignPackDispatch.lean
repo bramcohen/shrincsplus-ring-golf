@@ -12,9 +12,15 @@ set_option maxHeartbeats 2500000
 
 variable {s t u : MachineState} {pc : Word} {n : Nat}
 
-shrincs_block first := symRun {} (words 0x626c 3) 4096 3
-shrincs_block second := symRun {} (words 0x63d4 2) 4096 2
-shrincs_block third := symRun {} (words 0x6538 2) 4096 2
+abbrev first.res : Result := eval% ((symRun {} (words 0x626c 3) 4096 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem first : (symRun {} (words 0x626c 3) 4096 3) = some first.res := Eq.refl (some first.res)
+#print axioms first
+abbrev second.res : Result := eval% ((symRun {} (words 0x63d4 2) 4096 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem second : (symRun {} (words 0x63d4 2) 4096 2) = some second.res := Eq.refl (some second.res)
+#print axioms second
+abbrev third.res : Result := eval% ((symRun {} (words 0x6538 2) 4096 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem third : (symRun {} (words 0x6538 2) 4096 2) = some third.res := Eq.refl (some third.res)
+#print axioms third
 
 theorem firstSteps (p : s.pc = 0x626c) :
     Steps program s 3 3 (first.res.st.toState s

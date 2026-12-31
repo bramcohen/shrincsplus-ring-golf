@@ -19,9 +19,15 @@ def ending (l : Layer) : List (BitVec 32) := LeafMark.endCode.take 7 ++
 theorem end_at (l : Layer) : CodeAt Signer.image (endpointPC l) (ending l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block end0 := symRun {} (ending .ht0) 0x40ac 9
-shrincs_block end1 := symRun {} (ending .ht1) 0x4bd8 9
-shrincs_block end2 := symRun {} (ending .ht2) 0x56c8 9
+abbrev end0.res : Result := eval% ((symRun {} (ending .ht0) 0x40ac 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem end0 : (symRun {} (ending .ht0) 0x40ac 9) = some end0.res := Eq.refl (some end0.res)
+#print axioms end0
+abbrev end1.res : Result := eval% ((symRun {} (ending .ht1) 0x4bd8 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem end1 : (symRun {} (ending .ht1) 0x4bd8 9) = some end1.res := Eq.refl (some end1.res)
+#print axioms end1
+abbrev end2.res : Result := eval% ((symRun {} (ending .ht2) 0x56c8 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem end2 : (symRun {} (ending .ht2) 0x56c8 9) = some end2.res := Eq.refl (some end2.res)
+#print axioms end2
 
 def finishing : Layer → Result | .ht0 => end0.res | .ht1 => end1.res | .ht2 => end2.res
 

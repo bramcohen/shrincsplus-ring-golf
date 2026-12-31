@@ -25,10 +25,18 @@ def loop2Code : List (BitVec 32) :=
    0x00923023, 0x00843483, 0x00923423, 0x01043483, 0x00923823, 0x00818193,
    0x01820213, 0x51028293, 0xfff30313, 0xfc0312e3]
 
-shrincs_block setup1 := symRun {} setup1Code 0x2054#64 6
-shrincs_block loop1 := symRun { noAlias := true } loop1Code 0x206c#64 16
-shrincs_block setup2 := symRun {} setup2Code 0x1f0c#64 6
-shrincs_block loop2 := symRun { noAlias := true } loop2Code 0x1f24#64 16
+abbrev setup1.res : Result := eval% ((symRun {} setup1Code 0x2054#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup1 : (symRun {} setup1Code 0x2054#64 6) = some setup1.res := Eq.refl (some setup1.res)
+#print axioms setup1
+abbrev loop1.res : Result := eval% ((symRun { noAlias := true } loop1Code 0x206c#64 16).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem loop1 : (symRun { noAlias := true } loop1Code 0x206c#64 16) = some loop1.res := Eq.refl (some loop1.res)
+#print axioms loop1
+abbrev setup2.res : Result := eval% ((symRun {} setup2Code 0x1f0c#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup2 : (symRun {} setup2Code 0x1f0c#64 6) = some setup2.res := Eq.refl (some setup2.res)
+#print axioms setup2
+abbrev loop2.res : Result := eval% ((symRun { noAlias := true } loop2Code 0x1f24#64 16).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem loop2 : (symRun { noAlias := true } loop2Code 0x1f24#64 16) = some loop2.res := Eq.refl (some loop2.res)
+#print axioms loop2
 
 private theorem code1 : CodeAt image 0x2054 (setup1Code ++ loop1Code) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

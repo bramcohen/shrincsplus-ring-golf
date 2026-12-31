@@ -82,13 +82,27 @@ theorem right_at (l : Layer) :
   all_goals exact part _ 43 7 (by decide)
 theorem pad_at : CodeAt image (site .ht1 53) padCode := part .ht1 53 2 (by decide)
 
-shrincs_block evenEarly := symRun {} firstEven 0x1000 5
-shrincs_block evenFlip := symRun {} flipEven 0x1000 4
-shrincs_block evenLast := symRun {} lastEven 0x1000 2
-shrincs_block evenRotate := symRun {} rotateEven 0x1000 12
-shrincs_block evenShift := symRun {} shiftEven 0x1000 2
-shrincs_block evenLeft := symRun { noAlias := true } (leftCode.take 10) 0x1000 10
-shrincs_block evenRight := symRun { noAlias := true } (rightCode.take 7) 0x1000 7
+abbrev evenEarly.res : Result := eval% ((symRun {} firstEven 0x1000 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem evenEarly : (symRun {} firstEven 0x1000 5) = some evenEarly.res := Eq.refl (some evenEarly.res)
+#print axioms evenEarly
+abbrev evenFlip.res : Result := eval% ((symRun {} flipEven 0x1000 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem evenFlip : (symRun {} flipEven 0x1000 4) = some evenFlip.res := Eq.refl (some evenFlip.res)
+#print axioms evenFlip
+abbrev evenLast.res : Result := eval% ((symRun {} lastEven 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem evenLast : (symRun {} lastEven 0x1000 2) = some evenLast.res := Eq.refl (some evenLast.res)
+#print axioms evenLast
+abbrev evenRotate.res : Result := eval% ((symRun {} rotateEven 0x1000 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem evenRotate : (symRun {} rotateEven 0x1000 12) = some evenRotate.res := Eq.refl (some evenRotate.res)
+#print axioms evenRotate
+abbrev evenShift.res : Result := eval% ((symRun {} shiftEven 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem evenShift : (symRun {} shiftEven 0x1000 2) = some evenShift.res := Eq.refl (some evenShift.res)
+#print axioms evenShift
+abbrev evenLeft.res : Result := eval% ((symRun { noAlias := true } (leftCode.take 10) 0x1000 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem evenLeft : (symRun { noAlias := true } (leftCode.take 10) 0x1000 10) = some evenLeft.res := Eq.refl (some evenLeft.res)
+#print axioms evenLeft
+abbrev evenRight.res : Result := eval% ((symRun { noAlias := true } (rightCode.take 7) 0x1000 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem evenRight : (symRun { noAlias := true } (rightCode.take 7) 0x1000 7) = some evenRight.res := Eq.refl (some evenRight.res)
+#print axioms evenRight
 
 #print axioms at_code
 end Alias29.U2752.LowerFold

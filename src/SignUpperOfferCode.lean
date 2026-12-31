@@ -63,24 +63,60 @@ theorem run (h : Tree) (i n : Nat) {r : Result}
     Steps image s r.steps r.cycles (post r s (h.pc i)) :=
   symRun_reloc hr indep (same ▸ CodeAt.sub (code_at h) i n (show _ from hi)) s pc ok
 
-shrincs_block budget := symRun {} (part 0 2) 0x1000#64 2
-shrincs_block save := symRun {} (part 2 14) 0x1000#64 14
-shrincs_block pair := symRun {} (part 16 4) 0x1000#64 4
-shrincs_block call1 := symRun {} (part 20 2) 0x3d70#64 2
-shrincs_block call2 := symRun {} (((code .two).drop 20).take 2) 0x4884#64 2
-shrincs_block call3 := symRun {} (((code .three).drop 20).take 2) 0x5388#64 2
-shrincs_block restore := symRun {} (part 22 14) 0x1000#64 14
-shrincs_block status := symRun {} (part 36 1) 0x1000#64 1
-shrincs_block remaining := symRun {} (part 37 2) 0x1000#64 2
-shrincs_block ports := symRun {} (part 39 7) 0x1000#64 7
-shrincs_block seek1 := symRun {} (part 46 1) 0x3dd8#64 1
-shrincs_block seek2 := symRun {} (((code .two).drop 46).take 1) 0x48ec#64 1
-shrincs_block seek3 := symRun {} (((code .three).drop 46).take 1) 0x53f0#64 1
-shrincs_block batch := symRun {} (part 47 1) 0x1000#64 1
-shrincs_block twin := symRun {} (part 48 1) 0x1000#64 1
-shrincs_block selected := symRun {} (part 49 6) 0x1000#64 6
-shrincs_block miss := symRun {} (part 55 1) 0x1000#64 1
-shrincs_block link := symRun {} (part 56 1) 0x1000#64 1
+abbrev budget.res : Result := eval% ((symRun {} (part 0 2) 0x1000#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem budget : (symRun {} (part 0 2) 0x1000#64 2) = some budget.res := Eq.refl (some budget.res)
+#print axioms budget
+abbrev save.res : Result := eval% ((symRun {} (part 2 14) 0x1000#64 14).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem save : (symRun {} (part 2 14) 0x1000#64 14) = some save.res := Eq.refl (some save.res)
+#print axioms save
+abbrev pair.res : Result := eval% ((symRun {} (part 16 4) 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pair : (symRun {} (part 16 4) 0x1000#64 4) = some pair.res := Eq.refl (some pair.res)
+#print axioms pair
+abbrev call1.res : Result := eval% ((symRun {} (part 20 2) 0x3d70#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem call1 : (symRun {} (part 20 2) 0x3d70#64 2) = some call1.res := Eq.refl (some call1.res)
+#print axioms call1
+abbrev call2.res : Result := eval% ((symRun {} (((code .two).drop 20).take 2) 0x4884#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem call2 : (symRun {} (((code .two).drop 20).take 2) 0x4884#64 2) = some call2.res := Eq.refl (some call2.res)
+#print axioms call2
+abbrev call3.res : Result := eval% ((symRun {} (((code .three).drop 20).take 2) 0x5388#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem call3 : (symRun {} (((code .three).drop 20).take 2) 0x5388#64 2) = some call3.res := Eq.refl (some call3.res)
+#print axioms call3
+abbrev restore.res : Result := eval% ((symRun {} (part 22 14) 0x1000#64 14).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem restore : (symRun {} (part 22 14) 0x1000#64 14) = some restore.res := Eq.refl (some restore.res)
+#print axioms restore
+abbrev status.res : Result := eval% ((symRun {} (part 36 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem status : (symRun {} (part 36 1) 0x1000#64 1) = some status.res := Eq.refl (some status.res)
+#print axioms status
+abbrev remaining.res : Result := eval% ((symRun {} (part 37 2) 0x1000#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem remaining : (symRun {} (part 37 2) 0x1000#64 2) = some remaining.res := Eq.refl (some remaining.res)
+#print axioms remaining
+abbrev ports.res : Result := eval% ((symRun {} (part 39 7) 0x1000#64 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem ports : (symRun {} (part 39 7) 0x1000#64 7) = some ports.res := Eq.refl (some ports.res)
+#print axioms ports
+abbrev seek1.res : Result := eval% ((symRun {} (part 46 1) 0x3dd8#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem seek1 : (symRun {} (part 46 1) 0x3dd8#64 1) = some seek1.res := Eq.refl (some seek1.res)
+#print axioms seek1
+abbrev seek2.res : Result := eval% ((symRun {} (((code .two).drop 46).take 1) 0x48ec#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem seek2 : (symRun {} (((code .two).drop 46).take 1) 0x48ec#64 1) = some seek2.res := Eq.refl (some seek2.res)
+#print axioms seek2
+abbrev seek3.res : Result := eval% ((symRun {} (((code .three).drop 46).take 1) 0x53f0#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem seek3 : (symRun {} (((code .three).drop 46).take 1) 0x53f0#64 1) = some seek3.res := Eq.refl (some seek3.res)
+#print axioms seek3
+abbrev batch.res : Result := eval% ((symRun {} (part 47 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem batch : (symRun {} (part 47 1) 0x1000#64 1) = some batch.res := Eq.refl (some batch.res)
+#print axioms batch
+abbrev twin.res : Result := eval% ((symRun {} (part 48 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem twin : (symRun {} (part 48 1) 0x1000#64 1) = some twin.res := Eq.refl (some twin.res)
+#print axioms twin
+abbrev selected.res : Result := eval% ((symRun {} (part 49 6) 0x1000#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem selected : (symRun {} (part 49 6) 0x1000#64 6) = some selected.res := Eq.refl (some selected.res)
+#print axioms selected
+abbrev miss.res : Result := eval% ((symRun {} (part 55 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem miss : (symRun {} (part 55 1) 0x1000#64 1) = some miss.res := Eq.refl (some miss.res)
+#print axioms miss
+abbrev link.res : Result := eval% ((symRun {} (part 56 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem link : (symRun {} (part 56 1) 0x1000#64 1) = some link.res := Eq.refl (some link.res)
+#print axioms link
 
 /-- The register snapshot shared between callback entry and resumption. -/
 structure Snapshot where

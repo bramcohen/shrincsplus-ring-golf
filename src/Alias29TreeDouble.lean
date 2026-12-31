@@ -15,7 +15,9 @@ def CODE_hout_nodem := unpack 32 13 Sections.CODE_hout_nodem
 def houtNodeC1Clob : List Reg := [.x5, .x6, .x7, .x10, .x11, .x12]
 def HoutAt (s : MachineState) (ans : BitVec 256) : Prop := ∀ i < 4, s.getMem (ADDR_HOUT + BitVec.ofNat 64 (8 * i)) = ans.extractLsb' (64 * i) 64
 private def hnmBlk : List (BitVec 32) := CODE_hout_nodem.take 12
-shrincs_block hnmSym := symRun {} hnmBlk 0x1000#64 20
+abbrev hnmSym.res : Result := eval% ((symRun {} hnmBlk 0x1000#64 20).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem hnmSym : (symRun {} hnmBlk 0x1000#64 20) = some hnmSym.res := Eq.refl (some hnmSym.res)
+#print axioms hnmSym
 private theorem hnmIndep : allPcIndep hnmBlk = true := rfl
 private theorem hnmPres : regFilePreserved houtNodeC1Clob hnmSym.res.st.regs = true := rfl
 private theorem hnmMemNil : hnmSym.res.st.mem = [] := rfl

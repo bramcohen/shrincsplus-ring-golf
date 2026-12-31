@@ -19,7 +19,9 @@ def init : List (BitVec 32) :=
    0x00004a37, 0x185a0a13, 0x001a1a93,                           -- x20, x21
    0x19c91b37, 0x93bb0b13, 0x00012bb7, 0x7cbb8b93]               -- x22, x23
 
-shrincs_block setup := symRun {} init 0x1000#64 17
+abbrev setup.res : Result := eval% ((symRun {} init 0x1000#64 17).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun {} init 0x1000#64 17) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
 
 def prepared (s : MachineState) := setup.res.st.toState s (s.pc + 68#64)
 def constants : List Reg := [.x18,.x19,.x20,.x21,.x22,.x23]

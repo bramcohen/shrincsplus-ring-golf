@@ -27,8 +27,12 @@ private theorem setup_at : CodeAt image 4372 setupCode :=
 private theorem body_at : CodeAt image 4400 bodyCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block setup := symRun {} setupCode 4372#64 7
-shrincs_block body := symRun {} bodyCode 4400#64 9
+abbrev setup.res : Result := eval% ((symRun {} setupCode 4372#64 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun {} setupCode 4372#64 7) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
+abbrev body.res : Result := eval% ((symRun {} bodyCode 4400#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem body : (symRun {} bodyCode 4400#64 9) = some body.res := Eq.refl (some body.res)
+#print axioms body
 
 def addr (base i : Nat) := BitVec.ofNat 64 (base + 8 * i)
 

@@ -26,7 +26,9 @@ def setup : List (BitVec 32) := [
   0x00004a37, 0x00b00a93,             -- li x20,0x4000 and li x21,11
   0x001bfb13, 0x00ab0b13]             -- x22 = 10 + (x23 & 1)
 
-shrincs_block setupRun := symRun {} setup 0x1000#64 15
+abbrev setupRun.res : Result := eval% ((symRun {} setup 0x1000#64 15).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setupRun : (symRun {} setup 0x1000#64 15) = some setupRun.res := Eq.refl (some setupRun.res)
+#print axioms setupRun
 
 def wordAt (layer : Word) (j : Nat) := (layer <<< (5 : Nat)) + BitVec.ofNat 64 (start+8*j)
 

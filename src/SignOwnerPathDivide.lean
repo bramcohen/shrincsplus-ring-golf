@@ -51,9 +51,15 @@ private theorem loadMod (pc : s.pc = descend l + 32) (hi : i ≤ top l)
     LoadKind.width,if_pos valid,pc,← table i hi]
   cases l <;> rfl
 
-shrincs_block call4 := symRun {} [jump .h4] 0x71f4 1
-shrincs_block call5 := symRun {} [jump .h5] 0x72ac 1
-shrincs_block call6 := symRun {} [jump .h6] 0x7364 1
+abbrev call4.res : Result := eval% ((symRun {} [jump .h4] 0x71f4 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem call4 : (symRun {} [jump .h4] 0x71f4 1) = some call4.res := Eq.refl (some call4.res)
+#print axioms call4
+abbrev call5.res : Result := eval% ((symRun {} [jump .h5] 0x72ac 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem call5 : (symRun {} [jump .h5] 0x72ac 1) = some call5.res := Eq.refl (some call5.res)
+#print axioms call5
+abbrev call6.res : Result := eval% ((symRun {} [jump .h6] 0x7364 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem call6 : (symRun {} [jump .h6] 0x7364 1) = some call6.res := Eq.refl (some call6.res)
+#print axioms call6
 
 private theorem invoke (pc : s.pc = atOp l 6) :
     ∃ t, Steps image s 1 1 t ∧ t.pc = 0x151c ∧ t.getReg .x1 = atOp l 7 ∧ regs t = regs s ∧

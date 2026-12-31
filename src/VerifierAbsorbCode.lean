@@ -44,9 +44,15 @@ def markCode := [mv 30 0] ++ Verifier.mark
 def setupCode := ChainDigit.setup ++ [ld 8 9 0,addi 9 9 8] ++ FoldRound.Cursor.init
 def saveCode := ChainDigit.finish ++ Verifier.save ++ [Verifier.branch 6 25 3 (-75)]
 
-shrincs_block markRun := symRun {} markCode 0x1000#64 21
-shrincs_block setupRun := symRun { noAlias := true } setupCode 0x1000#64 21
-shrincs_block saveRun := symRun {} saveCode 0x1000#64 12
+abbrev markRun.res : Result := eval% ((symRun {} markCode 0x1000#64 21).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem markRun : (symRun {} markCode 0x1000#64 21) = some markRun.res := Eq.refl (some markRun.res)
+#print axioms markRun
+abbrev setupRun.res : Result := eval% ((symRun { noAlias := true } setupCode 0x1000#64 21).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setupRun : (symRun { noAlias := true } setupCode 0x1000#64 21) = some setupRun.res := Eq.refl (some setupRun.res)
+#print axioms setupRun
+abbrev saveRun.res : Result := eval% ((symRun {} saveCode 0x1000#64 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem saveRun : (symRun {} saveCode 0x1000#64 12) = some saveRun.res := Eq.refl (some saveRun.res)
+#print axioms saveRun
 
 theorem markAt (g : Tier) : CodeAt image g.pc markCode := by
   cases g

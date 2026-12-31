@@ -139,7 +139,9 @@ theorem opens_pair {s : MachineState} {heap : Word} {j n : Nat} {t : Tr} {p : VT
 
 /-! ### The copy loop -/
 
-shrincs_block bL := symRun {} ((code.drop 249).take 12) 0x3274#64 40
+abbrev bL.res : Result := eval% ((symRun {} ((code.drop 249).take 12) 0x3274#64 40).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bL : (symRun {} ((code.drop 249).take 12) 0x3274#64 40) = some bL.res := Eq.refl (some bL.res)
+#print axioms bL
 
 /-- Words written at `a`, `a + 8`, `a + 16`, as the symbolic blocks do it. -/
 theorem sto3 {s t : MachineState} {a : Nat} {x y z : Word} (ha : a + 24 < 2 ^ 64)

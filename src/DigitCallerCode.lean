@@ -61,8 +61,12 @@ private theorem access {a : Nat} (aligned : a % 8 = 0) (fits : a + 8 ≤ MEMORY_
     rw [bv_ofNat_toNat_of_lt (by omega)]
     assumption
 
-shrincs_block readRun := symRun {} ((code.drop 1).take 2) 4096#64 2
-shrincs_block saveRun := symRun {} ((code.drop 16).take 5) 4096#64 5
+abbrev readRun.res : Result := eval% ((symRun {} ((code.drop 1).take 2) 4096#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem readRun : (symRun {} ((code.drop 1).take 2) 4096#64 2) = some readRun.res := Eq.refl (some readRun.res)
+#print axioms readRun
+abbrev saveRun.res : Result := eval% ((symRun {} ((code.drop 16).take 5) 4096#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem saveRun : (symRun {} ((code.drop 16).take 5) 4096#64 5) = some saveRun.res := Eq.refl (some saveRun.res)
+#print axioms saveRun
 
 theorem read (hc : CodeAt im pc code) (here : s.pc = pc + 4#64)
     (ptr : s.getReg .x19 = BitVec.ofNat 64 desc)

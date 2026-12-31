@@ -1,6 +1,7 @@
 import SignImage2752
 import Alias29StartBase
-import Alias29RvTactic
+import Alias29RvPath
+import Mathlib.Tactic.Eval
 
 /-! The setup, one heap visit and the back edge of `save_top` in
 generators/sign_image_2752.py, checked against the 2,752 signer. -/
@@ -38,11 +39,21 @@ theorem move_at : CodeAt image 0x1034 moveCode := CodeAt.sub code_at 7 8 (by dec
 theorem link_at : CodeAt image 0x1054 linkCode := CodeAt.sub code_at 15 7 (by decide)
 theorem next_at : CodeAt image 0x1070 nextCode := CodeAt.sub code_at 22 3 (by decide)
 
-shrincs_block seed := symRun {} seedCode 0x1018 4
-shrincs_block pointers := symRun {} readCode 0x1028 3
-shrincs_block transfer := symRun {noAlias := true} moveCode 0x1034 8
-shrincs_block links := symRun {noAlias := true} linkCode 0x1054 7
-shrincs_block advance := symRun {} nextCode 0x1070 3
+abbrev seed.res : Result := eval% ((symRun {} seedCode 0x1018 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem seed : (symRun {} seedCode 0x1018 4) = some seed.res := Eq.refl (some seed.res)
+#print axioms seed
+abbrev pointers.res : Result := eval% ((symRun {} readCode 0x1028 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pointers : (symRun {} readCode 0x1028 3) = some pointers.res := Eq.refl (some pointers.res)
+#print axioms pointers
+abbrev transfer.res : Result := eval% ((symRun {noAlias := true} moveCode 0x1034 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem transfer : (symRun {noAlias := true} moveCode 0x1034 8) = some transfer.res := Eq.refl (some transfer.res)
+#print axioms transfer
+abbrev links.res : Result := eval% ((symRun {noAlias := true} linkCode 0x1054 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem links : (symRun {noAlias := true} linkCode 0x1054 7) = some links.res := Eq.refl (some links.res)
+#print axioms links
+abbrev advance.res : Result := eval% ((symRun {} nextCode 0x1070 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem advance : (symRun {} nextCode 0x1070 3) = some advance.res := Eq.refl (some advance.res)
+#print axioms advance
 
 #print axioms seed_at
 #print axioms next_at

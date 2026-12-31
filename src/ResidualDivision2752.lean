@@ -119,7 +119,9 @@ def code : List (BitVec 32) := [0x04000893] ++ body ++ [0xfc089ce3]
 
 def clobber : List Reg := [.x10, .x11, .x15, .x16, .x17]
 
-shrincs_block bodyRun := symRun {} body 0x1000#64 11
+abbrev bodyRun.res : Result := eval% ((symRun {} body 0x1000#64 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bodyRun : (symRun {} body 0x1000#64 11) = some bodyRun.res := Eq.refl (some bodyRun.res)
+#print axioms bodyRun
 
 private def updated (s : MachineState) (base : Word) :=
   bodyRun.res.st.toState s (base + 44#64)

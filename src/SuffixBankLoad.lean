@@ -19,7 +19,9 @@ def load : List (BitVec 32) := [0x40e687b3, 0x00379793, 0x00f407b3, 0x0007b783]
 /-- Clear x15 and branch past the four-word load on unsigned underflow. -/
 def code : List (BitVec 32) := 0x00000793 :: 0x00e6ea63 :: load
 
-shrincs_block loadRun := symRun {} load 0x1000#64 5
+abbrev loadRun.res : Result := eval% ((symRun {} load 0x1000#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem loadRun : (symRun {} load 0x1000#64 5) = some loadRun.res := Eq.refl (some loadRun.res)
+#print axioms loadRun
 
 structure Output (s u : MachineState) (delta value : Word) : Prop where
   pc : u.pc = s.pc + delta

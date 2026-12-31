@@ -14,10 +14,18 @@ variable {s t : MachineState}
 
 variable {d j : Nat}
 
-shrincs_block power := symRun {} (part 63 6) (pc 63) 6
-shrincs_block clamp := symRun {} (part 69 1) (pc 69) 1
-shrincs_block config := symRun {} (part 70 14) (pc 70) 14
-shrincs_block top := symRun {} (part 84 7) (pc 84) 7
+abbrev power.res : Result := eval% ((symRun {} (part 63 6) (pc 63) 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem power : (symRun {} (part 63 6) (pc 63) 6) = some power.res := Eq.refl (some power.res)
+#print axioms power
+abbrev clamp.res : Result := eval% ((symRun {} (part 69 1) (pc 69) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem clamp : (symRun {} (part 69 1) (pc 69) 1) = some clamp.res := Eq.refl (some clamp.res)
+#print axioms clamp
+abbrev config.res : Result := eval% ((symRun {} (part 70 14) (pc 70) 14).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem config : (symRun {} (part 70 14) (pc 70) 14) = some config.res := Eq.refl (some config.res)
+#print axioms config
+abbrev top.res : Result := eval% ((symRun {} (part 84 7) (pc 84) 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem top : (symRun {} (part 84 7) (pc 84) 7) = some top.res := Eq.refl (some top.res)
+#print axioms top
 
 private def proposed (s : MachineState) : Word :=
   1#64 <<< ((s.getMem (s.getReg .x10 + 280#64) + s.getReg .x9 + 1#64).toNat % 64)

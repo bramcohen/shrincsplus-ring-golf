@@ -39,8 +39,12 @@ theorem unmark_loop (F : List PEnt) (x y : Nat) : (withL F x).foldl (fun (m : Na
   · rfl
   · exact mark_zero fun j hj e => h ⟨j, hj, e⟩
 
-shrincs_block mk0 := symRun {} (bm 0 1) 0x1000#64 1
-shrincs_block mk1 := symRun {} (bm 2 7) 0x1000#64 7
+abbrev mk0.res : Result := eval% ((symRun {} (bm 0 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mk0 : (symRun {} (bm 0 1) 0x1000#64 1) = some mk0.res := Eq.refl (some mk0.res)
+#print axioms mk0
+abbrev mk1.res : Result := eval% ((symRun {} (bm 2 7) 0x1000#64 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mk1 : (symRun {} (bm 2 7) 0x1000#64 7) = some mk1.res := Eq.refl (some mk1.res)
+#print axioms mk1
 
 /-- `ms_mark` for a list `l` of entries. -/
 theorem mark_core (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState} {i x ny : Nat} {F : List PEnt} (e : Env T s) (hi : T.Nd i) (hA : AtN T s i) (hpc : s.pc = ad b 467)
@@ -163,8 +167,12 @@ set_option maxRecDepth 8000
 
 variable {image : Image} {b : Word}
 
-shrincs_block fu0 := symRun { noAlias := true } (bs 168 7) 0x1000#64 7
-shrincs_block fu1 := symRun {} (bs 179 9) 0x1000#64 9
+abbrev fu0.res : Result := eval% ((symRun { noAlias := true } (bs 168 7) 0x1000#64 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem fu0 : (symRun { noAlias := true } (bs 168 7) 0x1000#64 7) = some fu0.res := Eq.refl (some fu0.res)
+#print axioms fu0
+abbrev fu1.res : Result := eval% ((symRun {} (bs 179 9) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem fu1 : (symRun {} (bs 179 9) 0x1000#64 9) = some fu1.res := Eq.refl (some fu1.res)
+#print axioms fu1
 
 /-- Memory that `m2_full` writes. -/
 abbrev fuR (i n : Nat) : List (Nat × Nat) := [(Tab.sa i + 8, Tab.sa i + 16), (aHL, aHL + 8 * 6144), (aHN, aHN + 8 * n)]

@@ -26,9 +26,15 @@ def packetCode (h : Tree) : List (BitVec 32) :=
 private theorem packet_at (h : Tree) : CodeAt image h.callback (packetCode h) := by
   cases h <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block pack1 := symRun {noAlias := true} (packetCode .one) 0x2648#64 18
-shrincs_block pack2 := symRun {noAlias := true} (packetCode .two) 0x2c10#64 18
-shrincs_block pack3 := symRun {noAlias := true} (packetCode .three) 0x316c#64 18
+abbrev pack1.res : Result := eval% ((symRun {noAlias := true} (packetCode .one) 0x2648#64 18).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pack1 : (symRun {noAlias := true} (packetCode .one) 0x2648#64 18) = some pack1.res := Eq.refl (some pack1.res)
+#print axioms pack1
+abbrev pack2.res : Result := eval% ((symRun {noAlias := true} (packetCode .two) 0x2c10#64 18).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pack2 : (symRun {noAlias := true} (packetCode .two) 0x2c10#64 18) = some pack2.res := Eq.refl (some pack2.res)
+#print axioms pack2
+abbrev pack3.res : Result := eval% ((symRun {noAlias := true} (packetCode .three) 0x316c#64 18).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pack3 : (symRun {noAlias := true} (packetCode .three) 0x316c#64 18) = some pack3.res := Eq.refl (some pack3.res)
+#print axioms pack3
 
 def packed : Tree → Result
   | .one => pack1.res | .two => pack2.res | .three => pack3.res

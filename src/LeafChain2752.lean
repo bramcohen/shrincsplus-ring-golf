@@ -29,8 +29,12 @@ structure ChainExit (s t : MachineState) (sign : Bool) (n : Nat) : Prop where
 
 private def initialCode := (chainCode false).take 9
 private def packetCode := ((chainCode false).drop 15).take 13
-shrincs_block initialPart := symRun {} initialCode 0x1000 9
-shrincs_block packetPart := symRun {} packetCode 0x1000 13
+abbrev initialPart.res : Result := eval% ((symRun {} initialCode 0x1000 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem initialPart : (symRun {} initialCode 0x1000 9) = some initialPart.res := Eq.refl (some initialPart.res)
+#print axioms initialPart
+abbrev packetPart.res : Result := eval% ((symRun {} packetCode 0x1000 13).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem packetPart : (symRun {} packetCode 0x1000 13) = some packetPart.res := Eq.refl (some packetPart.res)
+#print axioms packetPart
 
 variable {sign : Bool} {s t : MachineState} {n : Nat}
 

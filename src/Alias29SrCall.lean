@@ -60,7 +60,9 @@ theorem rowOk {T : Tab} (h : TabOK T) {i k : Nat} (hi : T.Nd i) (hk : k < 8) : O
   have h2 := h.tb
   exact ok (by unfold Tab.row; omega) (by unfold Tab.row; omega)
 
-shrincs_block baS := symRun {} (CODE_ms_base.take 4) 0x1000#64 4
+abbrev baS.res : Result := eval% ((symRun {} (CODE_ms_base.take 4) 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem baS : (symRun {} (CODE_ms_base.take 4) 0x1000#64 4) = some baS.res := Eq.refl (some baS.res)
+#print axioms baS
 
 /-- `ms_base`, from the two table words that it reads. -/
 theorem base_core (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState} {i : Nat} (hi : T.Nd i) (w0 : s.getMem (BitVec.ofNat 64 (T.row i + 8 * 0)) = T.w i.log2 0)
@@ -84,8 +86,12 @@ theorem base_spec (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState}
 
 /-! ### `ms_twins` -/
 
-shrincs_block tw0 := symRun {} (CODE_ms_twins.take 1) 0x1000#64 1
-shrincs_block tw1 := symRun {} ((CODE_ms_twins.drop 2).take 4) 0x1000#64 4
+abbrev tw0.res : Result := eval% ((symRun {} (CODE_ms_twins.take 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem tw0 : (symRun {} (CODE_ms_twins.take 1) 0x1000#64 1) = some tw0.res := Eq.refl (some tw0.res)
+#print axioms tw0
+abbrev tw1.res : Result := eval% ((symRun {} ((CODE_ms_twins.drop 2).take 4) 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem tw1 : (symRun {} ((CODE_ms_twins.drop 2).take 4) 0x1000#64 4) = some tw1.res := Eq.refl (some tw1.res)
+#print axioms tw1
 
 theorem code_twins : CODE_ms_twins.drop 6 = CODE_sort := by decide +kernel
 

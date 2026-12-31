@@ -46,7 +46,9 @@ theorem aligned (hj : j < 1984) {a : Word} (ha : a = addr j) : a.toNat % 8 = 0 :
   rw [ha,addr_nat (Nat.le_of_lt hj),base]
   omega
 
-shrincs_block install := symRun {} (part .ht0 63 20) (pc .ht0 63) 20
+abbrev install.res : Result := eval% ((symRun {} (part .ht0 63 20) (pc .ht0 63) 20).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem install : (symRun {} (part .ht0 63 20) (pc .ht0 63) 20) = some install.res := Eq.refl (some install.res)
+#print axioms install
 
 def put (l : Layer) : Result :=
   { install.res with
@@ -97,12 +99,24 @@ def links (l : Layer) (j : Nat) (first off old : Word) : Word :=
   else if off = 40#64 then low old (72 * leaf l j first + 0x80000)
   else if off = 16#64 then low old 0 else old
 
-shrincs_block tip0 := symRun {} (part .ht0 93 4) (pc .ht0 93) 4
-shrincs_block tip1 := symRun {} (part .ht1 104 4) (pc .ht1 104) 4
-shrincs_block tip2 := symRun {} (part .ht2 94 4) (pc .ht2 94) 4
-shrincs_block short0 := symRun {} (part .ht0 97 1) (pc .ht0 97) 1
-shrincs_block short1 := symRun {} (part .ht1 108 1) (pc .ht1 108) 1
-shrincs_block short2 := symRun {} (part .ht2 98 1) (pc .ht2 98) 1
+abbrev tip0.res : Result := eval% ((symRun {} (part .ht0 93 4) (pc .ht0 93) 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem tip0 : (symRun {} (part .ht0 93 4) (pc .ht0 93) 4) = some tip0.res := Eq.refl (some tip0.res)
+#print axioms tip0
+abbrev tip1.res : Result := eval% ((symRun {} (part .ht1 104 4) (pc .ht1 104) 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem tip1 : (symRun {} (part .ht1 104 4) (pc .ht1 104) 4) = some tip1.res := Eq.refl (some tip1.res)
+#print axioms tip1
+abbrev tip2.res : Result := eval% ((symRun {} (part .ht2 94 4) (pc .ht2 94) 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem tip2 : (symRun {} (part .ht2 94 4) (pc .ht2 94) 4) = some tip2.res := Eq.refl (some tip2.res)
+#print axioms tip2
+abbrev short0.res : Result := eval% ((symRun {} (part .ht0 97 1) (pc .ht0 97) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem short0 : (symRun {} (part .ht0 97 1) (pc .ht0 97) 1) = some short0.res := Eq.refl (some short0.res)
+#print axioms short0
+abbrev short1.res : Result := eval% ((symRun {} (part .ht1 108 1) (pc .ht1 108) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem short1 : (symRun {} (part .ht1 108 1) (pc .ht1 108) 1) = some short1.res := Eq.refl (some short1.res)
+#print axioms short1
+abbrev short2.res : Result := eval% ((symRun {} (part .ht2 98 1) (pc .ht2 98) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem short2 : (symRun {} (part .ht2 98 1) (pc .ht2 98) 1) = some short2.res := Eq.refl (some short2.res)
+#print axioms short2
 
 def tip (l : Layer) := choose l tip0.res tip1.res tip2.res
 def short (l : Layer) := choose l short0.res short1.res short2.res

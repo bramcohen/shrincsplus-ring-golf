@@ -118,8 +118,12 @@ private theorem restore_regs (keep : RegsPreserved changed s t) :
   rw [restored, MachineState.getReg_setPC, MachineState.getReg_setReg_ne _ _ _ _ diff.symm]
   exact keep r hr
 
-shrincs_block loadPair := symRun {} ((exitCode.drop 2).take 6) 0x1000 6
-shrincs_block zeroPair := symRun {} ((exitCode.drop 8).take 5) 0x1000 5
+abbrev loadPair.res : Result := eval% ((symRun {} ((exitCode.drop 2).take 6) 0x1000 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem loadPair : (symRun {} ((exitCode.drop 2).take 6) 0x1000 6) = some loadPair.res := Eq.refl (some loadPair.res)
+#print axioms loadPair
+abbrev zeroPair.res : Result := eval% ((symRun {} ((exitCode.drop 8).take 5) 0x1000 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem zeroPair : (symRun {} ((exitCode.drop 8).take 5) 0x1000 5) = some zeroPair.res := Eq.refl (some zeroPair.res)
+#print axioms zeroPair
 
 theorem Code.selected (c : Code im base) (pc : s.pc = base + 0x5c8) (saved : Saved s ra)
     (left : Fits (s.getReg .x17)) (right : Fits (s.getReg .x18)) :

@@ -14,7 +14,9 @@ set_option maxRecDepth 7200
 set_option maxHeartbeats 650000
 
 private def tailCode := (code.drop 34).take 4
-shrincs_block tailBlock := symRun {} tailCode 4096#64 4
+abbrev tailBlock.res : Result := eval% ((symRun {} tailCode 4096#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem tailBlock : (symRun {} tailCode 4096#64 4) = some tailBlock.res := Eq.refl (some tailBlock.res)
+#print axioms tailBlock
 
 variable {im : Image} {p : Word} {s t : MachineState} {seed : BitVec 128} {g j n : Nat}
 
@@ -200,7 +202,9 @@ private theorem collect (hc : CodeAt im p code) (c : Before p s seed g j n) (hj 
 
 
 private def initCode := (code.drop 38).take 8
-shrincs_block initBlock := symRun {} initCode 4096#64 8
+abbrev initBlock.res : Result := eval% ((symRun {} initCode 4096#64 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem initBlock : (symRun {} initCode 4096#64 8) = some initBlock.res := Eq.refl (some initBlock.res)
+#print axioms initBlock
 
 def calls (g : Nat) := size g + 1
 

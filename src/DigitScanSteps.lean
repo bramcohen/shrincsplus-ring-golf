@@ -11,11 +11,21 @@ open Uniform2752.Rank.WordScan
 set_option autoImplicit false
 set_option maxRecDepth 6000
 
-shrincs_block initRun := symRun {} (code.take 4) 4096#64 4
-shrincs_block testRun := symRun {} ((code.drop 5).take 2) 4096#64 2
-shrincs_block skipRun := symRun {} ((code.drop 7).take 4) 4096#64 4
-shrincs_block doneRun := symRun {} ((code.drop 12).take 1) 4096#64 1
-shrincs_block defaultRun := symRun {} ((code.drop 11).take 2) 4096#64 2
+abbrev initRun.res : Result := eval% ((symRun {} (code.take 4) 4096#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem initRun : (symRun {} (code.take 4) 4096#64 4) = some initRun.res := Eq.refl (some initRun.res)
+#print axioms initRun
+abbrev testRun.res : Result := eval% ((symRun {} ((code.drop 5).take 2) 4096#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem testRun : (symRun {} ((code.drop 5).take 2) 4096#64 2) = some testRun.res := Eq.refl (some testRun.res)
+#print axioms testRun
+abbrev skipRun.res : Result := eval% ((symRun {} ((code.drop 7).take 4) 4096#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem skipRun : (symRun {} ((code.drop 7).take 4) 4096#64 4) = some skipRun.res := Eq.refl (some skipRun.res)
+#print axioms skipRun
+abbrev doneRun.res : Result := eval% ((symRun {} ((code.drop 12).take 1) 4096#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem doneRun : (symRun {} ((code.drop 12).take 1) 4096#64 1) = some doneRun.res := Eq.refl (some doneRun.res)
+#print axioms doneRun
+abbrev defaultRun.res : Result := eval% ((symRun {} ((code.drop 11).take 2) 4096#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem defaultRun : (symRun {} ((code.drop 11).take 2) 4096#64 2) = some defaultRun.res := Eq.refl (some defaultRun.res)
+#print axioms defaultRun
 
 variable {im : Image} {s u : MachineState} {a k : Nat} {t : Table} {v d r c : W}
 

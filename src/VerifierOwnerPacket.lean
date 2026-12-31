@@ -45,7 +45,9 @@ structure Request (s t : MachineState) : Prop where
   regs : RegsPreserved changed s t
   mem : ∀ p : Word, p.toNat < 4096 ∨ 4160 ≤ p.toNat → t.getMem p = s.getMem p
 
-shrincs_block build := symRun {} (part 191 30) (pc 191) 30
+abbrev build.res : Result := eval% ((symRun {} (part 191 30) (pc 191) 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem build : (symRun {} (part 191 30) (pc 191) 30) = some build.res := Eq.refl (some build.res)
+#print axioms build
 
 theorem prepare {s : MachineState} (hp : s.pc = 7260) :
     ∃ t, Steps image s 29 29 t ∧ Request s t := by

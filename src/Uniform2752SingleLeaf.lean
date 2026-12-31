@@ -29,7 +29,9 @@ open ShrincsGolfCandidate.S2795.Wire ShrincsGolfCandidate.S2795.Scheme
 open Pk (hashBufRange writeHash_getMem_ne writeHash_getMem_words writeHash_regsPreserved)
 
 def singleB : List (BitVec 32) := (dblC0.drop 1).take 3
-shrincs_block sglBS := symRun {} singleB 0x1000#64 30
+abbrev sglBS.res : Result := eval% ((symRun {} singleB 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem sglBS : (symRun {} singleB 0x1000#64 30) = some sglBS.res := Eq.refl (some sglBS.res)
+#print axioms sglBS
 
 structure SingleAt (image : Image) (E : TreeEnt) (m : BitVec 12) : Prop where
   hout_nodem : CodeAt image E.hout_nodem CODE_hout_nodem

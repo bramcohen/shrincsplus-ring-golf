@@ -11,11 +11,21 @@ set_option autoImplicit false
 set_option maxRecDepth 14000
 set_option maxHeartbeats 950000
 
-shrincs_block carry := symRun {} (part 63 3) 0x1c44 3
-shrincs_block store := symRun {} (part 66 5) 0x1c50 5
-shrincs_block nonce := symRun {} (part 71 1) 0x1c64 1
-shrincs_block finish := symRun {} (part 72 5) 0x1c68 5
-shrincs_block invoke := symRun {} (part 77 3) 0x1c7c 3
+abbrev carry.res : Result := eval% ((symRun {} (part 63 3) 0x1c44 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem carry : (symRun {} (part 63 3) 0x1c44 3) = some carry.res := Eq.refl (some carry.res)
+#print axioms carry
+abbrev store.res : Result := eval% ((symRun {} (part 66 5) 0x1c50 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem store : (symRun {} (part 66 5) 0x1c50 5) = some store.res := Eq.refl (some store.res)
+#print axioms store
+abbrev nonce.res : Result := eval% ((symRun {} (part 71 1) 0x1c64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem nonce : (symRun {} (part 71 1) 0x1c64 1) = some nonce.res := Eq.refl (some nonce.res)
+#print axioms nonce
+abbrev finish.res : Result := eval% ((symRun {} (part 72 5) 0x1c68 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem finish : (symRun {} (part 72 5) 0x1c68 5) = some finish.res := Eq.refl (some finish.res)
+#print axioms finish
+abbrev invoke.res : Result := eval% ((symRun {} (part 77 3) 0x1c7c 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem invoke : (symRun {} (part 77 3) 0x1c7c 3) = some invoke.res := Eq.refl (some invoke.res)
+#print axioms invoke
 
 variable {s t : MachineState} {r : Nat} {m d : Word}
 

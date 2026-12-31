@@ -15,15 +15,23 @@ set_option maxRecDepth 19000
 set_option maxHeartbeats 1900000
 
 private def selector (l : Layer) := (markDispatch l).drop 1
-shrincs_block sel0 := symRun {} (selector .ht0) 4096#64 2
-shrincs_block sel1 := symRun {} (selector .ht1) 4096#64 2
+abbrev sel0.res : Result := eval% ((symRun {} (selector .ht0) 4096#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem sel0 : (symRun {} (selector .ht0) 4096#64 2) = some sel0.res := Eq.refl (some sel0.res)
+#print axioms sel0
+abbrev sel1.res : Result := eval% ((symRun {} (selector .ht1) 4096#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem sel1 : (symRun {} (selector .ht1) 4096#64 2) = some sel1.res := Eq.refl (some sel1.res)
+#print axioms sel1
 private def sel : Layer → Result | .ht1 => sel1.res | _ => sel0.res
 
 private def post : Layer → List (BitVec 32)
   | .ht1 => LeafMark.postCode .sign
   | _ => LeafMark.postCode .keygen
-shrincs_block back0 := symRun {} (post .ht0) 4096#64 11
-shrincs_block back1 := symRun {} (post .ht1) 4096#64 11
+abbrev back0.res : Result := eval% ((symRun {} (post .ht0) 4096#64 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem back0 : (symRun {} (post .ht0) 4096#64 11) = some back0.res := Eq.refl (some back0.res)
+#print axioms back0
+abbrev back1.res : Result := eval% ((symRun {} (post .ht1) 4096#64 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem back1 : (symRun {} (post .ht1) 4096#64 11) = some back1.res := Eq.refl (some back1.res)
+#print axioms back1
 private def back : Layer → Result | .ht1 => back1.res | _ => back0.res
 
 def hashCode (l : Layer) := LeafMark.headerCode ++ [0x73] ++ post l

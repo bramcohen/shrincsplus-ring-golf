@@ -23,8 +23,12 @@ def body (leaf : Bool) : Code := common ++
    else [0x00741a13, 0x00da0a33, 0x01422823, 0x03223023, 0x01390933]) ++
   [0x04020213, 0x00140413]
 
-shrincs_block inner := symRun {} (body false) 0x1000#64 23
-shrincs_block lastRow := symRun {} (body true) 0x1000#64 21
+abbrev inner.res : Result := eval% ((symRun {} (body false) 0x1000#64 23).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem inner : (symRun {} (body false) 0x1000#64 23) = some inner.res := Eq.refl (some inner.res)
+#print axioms inner
+abbrev lastRow.res : Result := eval% ((symRun {} (body true) 0x1000#64 21).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lastRow : (symRun {} (body true) 0x1000#64 21) = some lastRow.res := Eq.refl (some lastRow.res)
+#print axioms lastRow
 
 def framePtr (i : Nat) : Word := atByte (0x101000 + 64*i)
 

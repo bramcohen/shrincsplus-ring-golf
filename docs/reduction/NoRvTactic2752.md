@@ -21,3 +21,9 @@ The old declaration builder installs a safe result definition with abbreviation 
 ## Coverage
 
 The initial scope table covers 922 calls in 207 modules across revisions. The main tree has 1169 calls in 233 modules, including four pathRun calls in VerifierPositionCode. Its only references to the other commands are inside the retired implementation. Two scope modules containing four calls are absent from main. Apply the same rule when integrating those modules. Replace direct imports of the command module by Alias29RvPath and Mathlib.Tactic.Eval. Drop the command module and its Lake entry when no clients remain. Check all emitted axiom reports before claiming validation.
+
+## Main rewrite
+
+Run scripts/NoRvTactic2752.py on the sorted paths returned by a Git search in src for lines starting with `shrincs_block ` or equal to `import Alias29RvTactic` at 7eb47ddeb. Its output SHA256 is 04dd1190e98926a0647263b0ccb2fd9ee22277dcb89418b2b62809e9ea0a4705. Remove the retired module and its Lake entry separately. The rewrite adds 193640 net raw Lean bytes including the axiom probes. It covers 233 calling files and 11 direct importers with six in common. The 918 scope calls present on main match module, name and exact run expression. The four remaining calls are sideTest, leftPair and rightPair from SignLogSeekRootRows2752 and storeHead from SignLogStoreSite2752. Run the same script on those files where they exist. All 1169 main equalities preserve their inputs. No queue result is assumed.
+
+Eight unrelated existing macros remain in seven changed clients. Those occur in Alias29PreBlocks, Alias29PreTools, Alias29SrBatch, Alias29SrBatchUBlk, Alias29SrSort, Alias29TreePoly and SignPackSplit. This pass only retires Alias29RvTactic.

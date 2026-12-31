@@ -1,4 +1,5 @@
-import Alias29RvTactic
+import Alias29RvPath
+import Mathlib.Tactic.Eval
 import Alias29StartBase
 import SignImage2752
 import WordMem
@@ -45,16 +46,36 @@ def part (p len : Nat) := (code.drop p).take len
 theorem here (p len : Nat) (fits : p+len ≤ 72) : CodeAt image (pc p) (part p len) :=
   CodeAt.sub code_at p len fits
 
-shrincs_block init := symRun {} (part 0 9) (pc 0) 9
-shrincs_block index0 := symRun {} (part 10 8) (pc 10) 8
-shrincs_block index1 := symRun {} (part 36 8) (pc 36) 8
-shrincs_block check0 := symRun {} (part 18 2) (pc 18) 2
-shrincs_block check1 := symRun {} (part 44 2) (pc 44) 2
-shrincs_block mark0 := symRun {} (part 20 1) (pc 20) 1
-shrincs_block mark1 := symRun {} (part 46 1) (pc 46) 1
-shrincs_block launch0 := symRun {} (part 21 14) (pc 21) 14
-shrincs_block launch1 := symRun {} (part 47 14) (pc 47) 14
-shrincs_block join := symRun {} (part 61 11) (pc 61) 11
+abbrev init.res : Result := eval% ((symRun {} (part 0 9) (pc 0) 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem init : (symRun {} (part 0 9) (pc 0) 9) = some init.res := Eq.refl (some init.res)
+#print axioms init
+abbrev index0.res : Result := eval% ((symRun {} (part 10 8) (pc 10) 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem index0 : (symRun {} (part 10 8) (pc 10) 8) = some index0.res := Eq.refl (some index0.res)
+#print axioms index0
+abbrev index1.res : Result := eval% ((symRun {} (part 36 8) (pc 36) 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem index1 : (symRun {} (part 36 8) (pc 36) 8) = some index1.res := Eq.refl (some index1.res)
+#print axioms index1
+abbrev check0.res : Result := eval% ((symRun {} (part 18 2) (pc 18) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem check0 : (symRun {} (part 18 2) (pc 18) 2) = some check0.res := Eq.refl (some check0.res)
+#print axioms check0
+abbrev check1.res : Result := eval% ((symRun {} (part 44 2) (pc 44) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem check1 : (symRun {} (part 44 2) (pc 44) 2) = some check1.res := Eq.refl (some check1.res)
+#print axioms check1
+abbrev mark0.res : Result := eval% ((symRun {} (part 20 1) (pc 20) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mark0 : (symRun {} (part 20 1) (pc 20) 1) = some mark0.res := Eq.refl (some mark0.res)
+#print axioms mark0
+abbrev mark1.res : Result := eval% ((symRun {} (part 46 1) (pc 46) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mark1 : (symRun {} (part 46 1) (pc 46) 1) = some mark1.res := Eq.refl (some mark1.res)
+#print axioms mark1
+abbrev launch0.res : Result := eval% ((symRun {} (part 21 14) (pc 21) 14).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem launch0 : (symRun {} (part 21 14) (pc 21) 14) = some launch0.res := Eq.refl (some launch0.res)
+#print axioms launch0
+abbrev launch1.res : Result := eval% ((symRun {} (part 47 14) (pc 47) 14).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem launch1 : (symRun {} (part 47 14) (pc 47) 14) = some launch1.res := Eq.refl (some launch1.res)
+#print axioms launch1
+abbrev join.res : Result := eval% ((symRun {} (part 61 11) (pc 61) 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem join : (symRun {} (part 61 11) (pc 61) 11) = some join.res := Eq.refl (some join.res)
+#print axioms join
 
 theorem add (x y : Nat) : w x + w y = w (x+y) := bv_ofNat_add _ _
 theorem shl (x n : Nat) : w x <<< n = w (x*2^n) := by

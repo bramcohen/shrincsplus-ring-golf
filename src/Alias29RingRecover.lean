@@ -12,8 +12,12 @@ set_option linter.unusedSimpArgs false
 open ShrincsGolfCandidate.S2795.Scheme
 
 open FieldTree.Sr
-shrincs_block unspill := symRun {} (part 220 4) (pc 220) 60
-shrincs_block invoke := symRun {} (part 224 16) (pc 224) 60
+abbrev unspill.res : Result := eval% ((symRun {} (part 220 4) (pc 220) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem unspill : (symRun {} (part 220 4) (pc 220) 60) = some unspill.res := Eq.refl (some unspill.res)
+#print axioms unspill
+abbrev invoke.res : Result := eval% ((symRun {} (part 224 16) (pc 224) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem invoke : (symRun {} (part 224 16) (pc 224) 60) = some invoke.res := Eq.refl (some invoke.res)
+#print axioms invoke
 
 theorem restored (s : MachineState) :
     (stack s).getMem (s.getReg .x2 + 18446744073709551504#64) = s.getReg .x25 ∧

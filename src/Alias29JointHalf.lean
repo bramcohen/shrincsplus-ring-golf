@@ -18,11 +18,21 @@ private def uhA : List (BitVec 32) := (CODE_unrank_half.drop 1).take 2
 private def uhB : List (BitVec 32) := (CODE_unrank_half.drop 3).take 2
 private def uhC : List (BitVec 32) := (CODE_unrank_half.drop 5).take 3
 private def uhD : List (BitVec 32) := (CODE_unrank_half.drop 8).take 6
-shrincs_block uhIs := symRun {} uhI 0x1000#64 30
-shrincs_block uhAs := symRun {} uhA 0x1000#64 30
-shrincs_block uhBs := symRun {} uhB 0x1000#64 30
-shrincs_block uhCs := symRun {} uhC 0x1000#64 30
-shrincs_block uhDs := symRun {} uhD 0x1000#64 30
+abbrev uhIs.res : Result := eval% ((symRun {} uhI 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem uhIs : (symRun {} uhI 0x1000#64 30) = some uhIs.res := Eq.refl (some uhIs.res)
+#print axioms uhIs
+abbrev uhAs.res : Result := eval% ((symRun {} uhA 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem uhAs : (symRun {} uhA 0x1000#64 30) = some uhAs.res := Eq.refl (some uhAs.res)
+#print axioms uhAs
+abbrev uhBs.res : Result := eval% ((symRun {} uhB 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem uhBs : (symRun {} uhB 0x1000#64 30) = some uhBs.res := Eq.refl (some uhBs.res)
+#print axioms uhBs
+abbrev uhCs.res : Result := eval% ((symRun {} uhC 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem uhCs : (symRun {} uhC 0x1000#64 30) = some uhCs.res := Eq.refl (some uhCs.res)
+#print axioms uhCs
+abbrev uhDs.res : Result := eval% ((symRun {} uhD 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem uhDs : (symRun {} uhD 0x1000#64 30) = some uhDs.res := Eq.refl (some uhDs.res)
+#print axioms uhDs
 private theorem uhIi : allPcIndep uhI = true := rfl
 private theorem uhAi : allPcIndep uhA = true := rfl
 private theorem uhBi : allPcIndep uhB = true := rfl

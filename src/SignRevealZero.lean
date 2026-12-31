@@ -16,9 +16,15 @@ def setupCode : List (BitVec 32) :=
 def callCode : List (BitVec 32) := [0x03013503, 0xd75fe0ef]
 
 -- The 16 words of the layer-2 loop occur here again at a different PC.
-shrincs_block setup := symRun {} setupCode 0x744c#64 6
-shrincs_block body := symRun { noAlias := true } loop2Code 0x7464#64 16
-shrincs_block packCall := symRun {} callCode 0x74a4#64 2
+abbrev setup.res : Result := eval% ((symRun {} setupCode 0x744c#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun {} setupCode 0x744c#64 6) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
+abbrev body.res : Result := eval% ((symRun { noAlias := true } loop2Code 0x7464#64 16).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem body : (symRun { noAlias := true } loop2Code 0x7464#64 16) = some body.res := Eq.refl (some body.res)
+#print axioms body
+abbrev packCall.res : Result := eval% ((symRun {} callCode 0x74a4#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem packCall : (symRun {} callCode 0x74a4#64 2) = some packCall.res := Eq.refl (some packCall.res)
+#print axioms packCall
 
 private theorem code_at : CodeAt image 0x744c (setupCode ++ loop2Code ++ callCode) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

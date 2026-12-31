@@ -24,8 +24,12 @@ def edit : List (BitVec 32) := [0x00053383, 0x01839393, 0x0183d393,
 
 def code : List (BitVec 32) := [0x73] ++ selectBit ++ [0x02030463] ++ edit ++ [0x73]
 
-shrincs_block choose := symRun {} selectBit 0x1000#64 4
-shrincs_block fixup := symRun {} edit 0x1000#64 9
+abbrev choose.res : Result := eval% ((symRun {} selectBit 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem choose : (symRun {} selectBit 0x1000#64 4) = some choose.res := Eq.refl (some choose.res)
+#print axioms choose
+abbrev fixup.res : Result := eval% ((symRun {} edit 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem fixup : (symRun {} edit 0x1000#64 9) = some fixup.res := Eq.refl (some fixup.res)
+#print axioms fixup
 
 theorem counts : code.length = 14 ∧ choose.res.steps = 3 ∧ choose.res.cycles = 3 ∧
     fixup.res.steps = 8 ∧ fixup.res.cycles = 8 := ⟨rfl,rfl,rfl,rfl,rfl⟩
