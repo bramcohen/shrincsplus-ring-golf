@@ -173,3 +173,39 @@ cells uses five bytes for i,M,eta,low,col followed by 36 bytes
 little endian for the count. This is arithmetic evidence on
 W17.FC only, with no change to source or timing estimates. No
 extra-part menu or kernel proof is established by this check.
+
+## Extra terms and combined reproduction
+
+Run python3 -I -B docs/reduction/scripts/FrontExtraReplay2752.py.
+Stdout SHA256 a10955bdbda24e69775fb1f13108b0190d055c4bfb58af6dc5cd52dde9a40b1c.
+This follows ShortRef and UpperRef directly at 3ebc95883. It
+does not use the grouping, column or menu certificates.
+
+Enumerate the chains of length at most five, testing the final
+gap. The 42806 accepted paths give 352211 deletion entries
+after the size-three exception. For each of the 84457 full
+keys collect the distinct triples of size, gap and mandatory
+charge. The implementation uses sets because mxOf takes only
+coordinatewise maxima. In particular erasing arcs does not
+change which original path supplies the profile. Each key
+retains its mult and its fee. For each of the twenty rates
+apply smallLoop and levels to the triples, with the levelsTop
+stop condition at the last field. Take maxima within the key,
+weight, accumulate by i,h,col and only then round with denominator
+91 times 26^i. Every one of the 3360 resulting values equals
+the corresponding litE lookup. The inner output digest uses
+40-byte little-endian values in increasing rate, h, column order.
+
+The companion rerun of FrontRound2752.py at 1c37db3f2 used
+the frozen front.tsv plus the historical Gaps, BinsData and
+MainR blobs named there. Its stdout SHA256 was
+b128ff6b9c20aa4527627cbd6340b51bf4669814bb684e803cf7eebafddeebd4.
+Both published word digests match. Thus on these frozen inputs
+the bin replay supplies the counts for all 600 main walks,
+the direct extra replay supplies every additional term, and
+FrontInputs2752 checks the common-height maxima. Finally
+FrontConsumer2752 checks the records at 1b6c24256. These are
+separate deterministic arithmetic checks, not a proof that
+the two revisions import together or that the Lean certificate
+has been accepted. This adds evidence to W17.FC without
+changing any prices.
