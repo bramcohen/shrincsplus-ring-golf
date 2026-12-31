@@ -1,3 +1,4 @@
+import Mathlib.Algebra.BigOperators.Intervals
 import ReaderGrid2752
 
 /-! Shared support for the population reader path. -/
@@ -269,33 +270,15 @@ theorem sum_ind_splitAt {A : Type} [Fintype A] [Nonempty A] {N : ℕ} (i : Fin N
     rw [h0, zero_mul, mul_zero]
 
 theorem sum_range_double (m : ℕ) : 2 * (∑ i ∈ range m, i) = m * (m - 1) := by
-  induction m with
-  | zero => rfl
-  | succ m ih =>
-    rw [sum_range_succ, Nat.mul_add, ih]
-    rcases m with _ | m
-    · rfl
-    · change (m + 1) * m + 2 * (m + 1) = (m + 2) * (m + 1)
-      ring
+  rw [Nat.mul_comm, Finset.sum_range_id_mul_two]
 
 theorem card_lt_pairs (N : ℕ) :
     (univ.filter (fun p : Fin N × Fin N => p.1 < p.2)).card = N * (N - 1) / 2 := by
-  have e1 : (univ.filter (fun p : Fin N × Fin N => p.1 < p.2)).card = ∑ j : Fin N, j.val := by
-    rw [card_filter, Fintype.sum_prod_type, sum_comm]
-    refine sum_congr rfl fun j _ => ?_
-    have h1 : (∑ i : Fin N, if i < j then 1 else 0) = (univ.filter (fun i : Fin N => i < j)).card := by
-      rw [card_filter]
-    rw [h1]
-    have hbij : (univ.filter (fun i : Fin N => i < j)).card = (range j.val).card := by
-      refine card_bij (fun i _ => i.val) (fun i hi => mem_range.mpr (mem_filter.mp hi).2)
-        (fun a _ b _ h => Fin.ext h) ?_
-      intro k hk
-      have hkj : k < j.val := mem_range.mp hk
-      exact ⟨⟨k, hkj.trans j.isLt⟩, mem_filter.mpr ⟨mem_univ _, hkj⟩, rfl⟩
-    rw [hbij, card_range]
-  rw [e1, Fin.sum_univ_eq_sum_range (fun i => i)]
-  have h2 := sum_range_double N
-  omega
+  rw [card_filter, Fintype.sum_prod_type, sum_comm, ← Finset.sum_range_id,
+    ← Fin.sum_univ_eq_sum_range (fun i => i)]
+  refine sum_congr rfl fun j _ => ?_
+  have h : univ.filter (fun i => i < j) = Iio j := by ext; simp
+  rw [← card_filter, h, Fin.card_Iio]
 
 /-- Full tape-filtration bound for `linkedL` over `d : Tp N` (PlayerResidual §5, ReaderLinks §§4–5). -/
 theorem tape_linked_sum {N : ℕ} (hN : N ≤ 2^127) (L : Tp N → Prop)
@@ -308,45 +291,37 @@ theorem tape_linked_sum {N : ℕ} (hN : N ≤ 2^127) (L : Tp N → Prop)
       Short2755.Windows.floorQ^2 * (h2_2752 + 3 * h3_2752) * (Fintype.card (Tp N) : ℚ)) :
     (∑ d : Tp N, ind (L d)) ≤
       (Fintype.card (Tp N) : ℚ) * (6 * (N : ℚ) * Short2755.Windows.floorQ^2) := by
-  have pw : ∀ d : Tp N, ind (L d) ≤
-      (∑ i : Fin N, ind (Nonterm i d)) +
-        ∑ p ∈ univ.filter (fun p : Fin N × Fin N => p.1 < p.2), ind (PairEv p.1 p.2 d) := by
-    intro d
-    have a0 : 0 ≤ ∑ i : Fin N, ind (Nonterm i d) := sum_nonneg fun _ _ => ind_nn _
-    have b0 : 0 ≤ ∑ p ∈ univ.filter (fun p : Fin N × Fin N => p.1 < p.2), ind (PairEv p.1 p.2 d) :=
-      sum_nonneg fun _ _ => ind_nn _
+  let P := univ.filter (fun p : Fin N × Fin N => p.1 < p.2)
+  have pw (d : Tp N) : ind (L d) ≤ (∑ i, ind (Nonterm i d)) +
+      ∑ p ∈ P, ind (PairEv p.1 p.2 d) := by
+    have a : 0 ≤ ∑ i, ind (Nonterm i d) := sum_nonneg fun _ _ => ind_nn _
+    have b : 0 ≤ ∑ p ∈ P, ind (PairEv p.1 p.2 d) := sum_nonneg fun _ _ => ind_nn _
     by_cases hl : L d
     · rw [ind_one hl]
       rcases hcov d hl with ⟨i, hi⟩ | ⟨v, u, hvu, hp⟩
-      · have h1 : (1 : ℚ) ≤ ∑ j : Fin N, ind (Nonterm j d) := by
-          rw [← ind_one hi]
-          exact single_le_sum (fun _ _ => ind_nn _) (mem_univ i)
-        linarith
-      · have h1 : (1 : ℚ) ≤
-            ∑ p ∈ univ.filter (fun p : Fin N × Fin N => p.1 < p.2), ind (PairEv p.1 p.2 d) := by
-          rw [← ind_one hp]
-          exact single_le_sum (fun _ _ => ind_nn _) (mem_filter.mpr ⟨mem_univ (v, u), hvu⟩)
-        linarith
-    · unfold ind at *; rw [if_neg hl]; linarith
-  calc (∑ d : Tp N, ind (L d))
-      ≤ ∑ d : Tp N, ((∑ i : Fin N, ind (Nonterm i d)) +
-          ∑ p ∈ univ.filter (fun p : Fin N × Fin N => p.1 < p.2), ind (PairEv p.1 p.2 d)) :=
-        sum_le_sum fun d _ => pw d
-    _ = (∑ i : Fin N, ∑ d : Tp N, ind (Nonterm i d)) +
-          ∑ p ∈ univ.filter (fun p : Fin N × Fin N => p.1 < p.2), ∑ d : Tp N, ind (PairEv p.1 p.2 d) := by
-        rw [sum_add_distrib]
-        exact congrArg₂ (· + ·) sum_comm sum_comm
-    _ ≤ (∑ _i : Fin N, Short2755.Windows.floorQ^2 * (Fintype.card (Tp N) : ℚ)) +
-          ∑ _p ∈ univ.filter (fun p : Fin N × Fin N => p.1 < p.2),
-            Short2755.Windows.floorQ^2 * (h2_2752 + 3 * h3_2752) * (Fintype.card (Tp N) : ℚ) := by
-        refine add_le_add (sum_le_sum fun i _ => hnt i) (sum_le_sum fun p hp => ?_)
-        exact hpair p.1 p.2 (mem_filter.mp hp).2
-    _ = (Fintype.card (Tp N) : ℚ) * ((N : ℚ) * Short2755.Windows.floorQ^2 +
-          ((N * (N - 1) / 2 : ℕ) : ℚ) * Short2755.Windows.floorQ^2 * (h2_2752 + 3 * h3_2752)) := by
-        simp only [sum_const, card_univ, Fintype.card_fin, card_lt_pairs, nsmul_eq_mul]
-        ring
-    _ ≤ (Fintype.card (Tp N) : ℚ) * (6 * (N : ℚ) * Short2755.Windows.floorQ^2) :=
-        mul_le_mul_of_nonneg_left (linked_scalar_bound hN) (Nat.cast_nonneg _)
+      · refine le_trans ?_ (le_add_of_nonneg_right b)
+        rw [← ind_one hi]
+        exact single_le_sum (fun _ _ => ind_nn _) (mem_univ i)
+      · refine le_trans ?_ (le_add_of_nonneg_left a)
+        rw [← ind_one hp]
+        exact single_le_sum (fun _ _ => ind_nn _) (mem_filter.mpr ⟨mem_univ (v,u), hvu⟩)
+    · unfold ind at *
+      rw [if_neg hl]
+      exact add_nonneg a b
+  refine (sum_le_sum fun d _ => pw d).trans ?_
+  rw [sum_add_distrib]
+  conv_lhs =>
+    lhs
+    rw [sum_comm]
+  conv_lhs =>
+    rhs
+    rw [sum_comm]
+  refine (add_le_add (sum_le_card_nsmul _ _ _ fun i _ => hnt i)
+    (sum_le_card_nsmul P _ _ fun p hp => hpair p.1 p.2 (mem_filter.mp hp).2)).trans ?_
+  refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left (linked_scalar_bound hN)
+    (Nat.cast_nonneg (Fintype.card (Tp N))))
+  simp only [P, card_univ, Fintype.card_fin, card_lt_pairs, nsmul_eq_mul]
+  ring
 
 /-- Population-level `hL` over `Ω₀ × Fin H × Fin H` from a preparation-by-tape decomposition. -/
 theorem hL_of_tapes {Ω₀ E₀ : Type} [Fintype Ω₀] [Fintype E₀] {H N : ℕ}
