@@ -1,5 +1,5 @@
 import VerifierDivideLoop
-import ExtractRun
+import ExtractFacts
 
 /-! Exact timing for the two control paths of ExtractRun. The public
 intermediate states let us count each executed instruction and reuse

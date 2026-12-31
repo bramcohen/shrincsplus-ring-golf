@@ -1,4 +1,4 @@
-import DivideRun
+import DivideFacts
 import VerifierCopyEntry
 
 /-! Recover exact cycles and the doubleword frame of the verifier's
