@@ -2242,3 +2242,8 @@ sha256 = "06b1ef3d115f2358b57143472f71b5ff6bd5b1ae0fae5074d45237192e2cdd95"
 note = "ChainPeak2752.md"
 line_count = 44
 sha256 = "cb9e6357dbf8fd45ae6902ea425ccd2805590d2657359846b7ba3f0370b567d1"
+
+[FrontReach2752]
+note = "FrontReach2752.md"
+line_count = 6
+sha256 = "215fc27262104892a1deded0fcb7ab5f219df8721b3720d6f62e72ceeee70e10"
