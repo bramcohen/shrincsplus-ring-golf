@@ -122,3 +122,37 @@ canonical test use inactiveQuarter, at public use DirectGate.read,
 at low use readRecorded with inRecord and RecordsLeaf, and otherwise
 use reflexivity. Equality of inputs works even for absent,
 unsuccessful or rejected observations.
+
+## Active focused replay
+
+Use ReaderPhysicalNormalizedSource2752 at d8f0aeca2. In the
+variables of Uniform2752NonceActiveVector define
+
+~~~lean
+def observed (p : P) (z : Zeros p) (h : Hash) (b : MachineState) (upper : Prop) :=
+  checked p (focused p z h) b upper (allowed (vectorAt p z h))
+~~~
+
+At fixed b take a successful ordinary result r. Require higher
+presence on the installed side, DirectGate.Fixed and ExaminedRank
+for each present rank of r under the same Attached, Keeps and
+bank inclusion. The goal is the identical successful observation
+at physicalZeros sk H p and H.
+
+For each dependency of a present rank compare the two full focused
+answers. At a quarter base substitute physicalZeros by actualZeros
+and the attachment, then use focusedQuarter on each side and
+readExamined on the initial visit in the quarter clause of
+ExaminedRank. Every remaining dependency is low. For a half
+base unfold vectorAt, rewrite both tips by tipValue and obtain
+the pairRead of the half clause. Its row is zero. For step k
+unfold labels in the relevant branch. This gives the stepPort
+in the corresponding TrailVisits at index k, degree 6−k.
+In all three low cases use focusedSame on both sides and
+readMiddle on that visit. At a public query use focusedSame
+and DirectGate.read. Thus replayAllowed has the needed full
+answers. Its other premise is the symmetry of examinedVector
+at each present rank. In the inactive case substitute the
+whole input by inactiveFocused and the vector by inactiveVector,
+with the same higher presence proposition. No endpoint is
+required on the inactive side.
