@@ -5182,7 +5182,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 11.9 | Measure paired Mathlib cuts against matched full-import controls · I12 or I3 | 11 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f · NonceMathFrontier2752 532ff007a · NonceMathClients2752 e82999175 | paired G0 | I3 −353.51 CPU s sensitivity on 667 affected launches | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 | 11.9.1 | Check ordinary replacement imports and replay all affected clients with the same statements and axioms | 11.9 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | G0 · 8000 B allowance | seven entry files · no coverage inference from cached names | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 | 11.9.2 | Compare user, system and wall time per affected launch through comparator replay | 11.9 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | included in 11.9 | 0.53 CPU s per launch sensitivity · I5 gives no marginal credit | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
-| 11.10 | Inventory and remove every custom elab, macro and syntax declaration and use from submission reach | 11 | 2 | W17 | high | M | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · JointPropose22 terminalWords and downstream consumers · W17 MainScan2752 04c5320c3 and [SyntaxReach2752](SyntaxReach2752.md) | zero remaining | 92 commands in 69 main files · 42 in 33 forecast files · replacement costs unknown | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
+| 11.10 | Inventory and remove every custom elab, macro and syntax declaration and use from submission reach | 11 | 2 | W17 | high | M | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · JointPropose22 terminalWords and downstream consumers · W17 MainScan2752 04c5320c3 and [SyntaxReach2752](SyntaxReach2752.md) · W17 supplement f561b5a87 and chain port ddc0c08df | zero remaining | 92 commands in 69 main files · 42 in 33 forecast files · replacement costs unknown | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 
 ## 12. Peak memory
 
@@ -5407,7 +5407,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 558 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 560 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5971,5 +5971,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.113 | ScalarSplit audit and original axiom command gaps | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderSplitAudit2752 5a7457bae and ReaderScalarLogs2752 52202ea81 · probes included ef4b2500e |
 | W23.UH | Uniform heavy supplier in H221 instead of the recorded split · 11836710 B break-even, no saving booked | neutral | 0 | ? | ? | high | proposed | W23 · [UniformHeavy2752](UniformHeavy2752.md) 49ff499f9 · conditional consumer 91d409e0a |
 | W23.PB | Paired replays · at most 1837868 raw B on the specified cuts, replacement inequalities open | neutral | 0 | ? | ? | high | proposed | W23 · [PairedBudget2752](PairedBudget2752.md) ac242414f at unchanged prices |
-| W21.114 | Static port batch audit and review drift checks | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderPortAudit2752 9fea16cef · coordinated exceptions 9a5d4d7ed |
+| W21.114 | Static port batch audit and review drift checks | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderPortAudit2752 9fea16cef · coordinated exceptions 9a5d4d7ed · integrated 749 rows checked 31186a8bd |
 | W22.I23 | Alias port static integration · already charged in S | neutral | 0 | 0 | 0 | high | proposed | W22 · bramcohen/astra-w22-port-alias e5218de4e |
+| W22.I24 | Profile, width and Q6 integration with DigitCore · charged in S | neutral | 0 | 0 | 0 | high | proposed | W22 · bramcohen/astra-w22-port-int1 343da9ecb · alias and six recovered review sources bfbbe5383 |
+| W23.RR | Three replay cuts · 7768696 raw B before overlap, numerical proof obligations open | neutral | 0 | ? | ? | high | proposed | W23 · [ReplayRoutes2752](ReplayRoutes2752.md) supersedes separate PB credits |

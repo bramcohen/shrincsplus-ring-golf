@@ -46,3 +46,19 @@ sorted module order with SHA256
 `fb48a117c2744aa0327fd5d74391f4ed143dcf8ab138b337b5a9532007b50eb9`.
 The generator checks Git blob identities. The report prints each
 flagged module, source group, line numbers and command kinds.
+
+## Chain port follow-up
+
+The W17 supplement f561b5a87 records the private inputs. At
+ddc0c08df on bramcohen/astra-w17-port-chain the two files no
+longer define those three commands. FrontAll22 evaluates allFront22
+with `eval%` and consumers such as Late22x2Big evaluate
+RadiusMini.Propose.isolate directly. Across the 72 Lean paths
+changed from 1c37db3f2, no line starts with an elab or macro
+command under the scan above. A separate literal search for
+`eval%` matches 319 lines in 45 files, including histogram
+construction. This counts matching lines, not distinct elaborators.
+Restrict the comparison to the changed paths. Other modules in
+the checkout still define commands, including terminalWords in
+Uniform2754ChainRadiusProofJointPropose22. Keep the frozen table
+unchanged until the integrated selection is measured.

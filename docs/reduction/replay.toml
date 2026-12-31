@@ -2112,3 +2112,7 @@ missing = "The S task list, graph, supplier blobs and recorded main reference in
 [SyntaxReach2752]
 note = "SyntaxReach2752.md"
 missing = "The frozen S, signer, support, main scan and command manifests are external inputs"
+
+[ReplayRoutes2752]
+note = "ReplayRoutes2752.md"
+missing = "The two frozen S graph and size ledgers are external inputs"
