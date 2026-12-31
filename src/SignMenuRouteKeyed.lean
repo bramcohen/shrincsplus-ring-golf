@@ -61,8 +61,8 @@ theorem keyed_attached {n' k' : Nat} (hit : AttachedEntry entry q s u n' k' a p)
 /-- `begin_requests`, with the seed words carried to the first request. -/
 theorem begin_requests_keyed (support : ∀ x, A x → Retained x)
     {inv : Invariant} (live : Live entry q mark inv (n+1) (b+1) st s)
-    (input : ShrincsGolf.Input images2752.sizes .sign)
-    (high : Stores.Menu.High (initialState images2752 .sign input) s)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (high : Stores.Menu.High (initialState legacy2752 .sign input) s)
     (select : Digest.select mark st.1 a = some p)
     (pay : Paying s t (2^25 - (n+1)) a p)
     (heap : HT3.Children s) :
@@ -121,8 +121,8 @@ theorem traverse_keyed (req : Request A old decoded p n b .ht2 s) (key : Keyed o
 
 theorem visit_keyed (live : Live entry q mark (withMemory entry q P) (n+1) (b+1) st old)
     (stable : Stable P A)
-    (input : ShrincsGolf.Input images2752.sizes .sign)
-    (high : Stores.Menu.High (initialState images2752 .sign input) old)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (high : Stores.Menu.High (initialState legacy2752 .sign input) old)
     (select : Digest.select mark st.1 a = some p)
     (pay : Paying old s (2^25 - (n+1)) a p)
     (heap : HT3.Children old)

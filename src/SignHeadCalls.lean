@@ -20,7 +20,7 @@ attribute [local irreducible] SaltWire.index SaltWire.hide RingRows.price
 
 variable {entry tree old d s t : MachineState} {h : Hash} {mark : Mark}
   {p : Place} {n b : Nat} {l : Layer} {a : BitVec 256} {st : St} {w : Work}
-  {input : ShrincsGolf.Input images2752.sizes .sign}
+  {input : ShrincsGolf.Input legacy2752.sizes .sign}
 
 /-- Keep both memory frames with the report of the very same run. -/
 theorem Runs.framed (r : Runs h entry tree old mark p n b w)
@@ -57,14 +57,14 @@ theorem Runs.saltCalls (r : Runs h entry tree old mark p n b w)
 three offer counters and the ring. Earlier retries retain their
 actual debit through the same endpoint predicate. -/
 theorem Runs.to_head_with {Q : MachineState → Prop}
-    (r : Runs h (initialState images2752 .sign input) tree old mark p n b w)
-    (live : Live (initialState images2752 .sign input) h mark
-      (inv (initialState images2752 .sign input) h mark) (n+1) (b+1) st old)
+    (r : Runs h (initialState legacy2752 .sign input) tree old mark p n b w)
+    (live : Live (initialState legacy2752 .sign input) h mark
+      (inv (initialState legacy2752 .sign input) h mark) (n+1) (b+1) st old)
     (select : Digest.select mark st.1 a = some p)
     (pay : Paying old s (2^25 - (n+1)) a p)
-    (start : Data (initialState images2752 .sign input) tree old mark)
+    (start : Data (initialState legacy2752 .sign input) tree old mark)
     (setup : Attached.Route.HeadSeek h region old p n b Q) :
-    let z := initialState images2752 .sign input
+    let z := initialState legacy2752 .sign input
     let limit := w.total + 3316765 + RingRows.price (height p).value.toNat 44
     Piece image h (Endpoint h s limit (fun t =>
       (∃ d u, AttachedEntry z h old d n b a p ∧
@@ -81,13 +81,13 @@ theorem Runs.to_head_with {Q : MachineState → Prop}
   exact reached (Attached.Route.to_seek_head_with live (supported _ _) setup input start.high
     select pay start.heap.children (r.headCalls start))
 
-theorem Runs.to_head (r : Runs h (initialState images2752 .sign input) tree old mark p n b w)
-    (live : Live (initialState images2752 .sign input) h mark
-      (inv (initialState images2752 .sign input) h mark) (n+1) (b+1) st old)
+theorem Runs.to_head (r : Runs h (initialState legacy2752 .sign input) tree old mark p n b w)
+    (live : Live (initialState legacy2752 .sign input) h mark
+      (inv (initialState legacy2752 .sign input) h mark) (n+1) (b+1) st old)
     (select : Digest.select mark st.1 a = some p)
     (pay : Paying old s (2^25 - (n+1)) a p)
-    (start : Data (initialState images2752 .sign input) tree old mark) :
-    let z := initialState images2752 .sign input
+    (start : Data (initialState legacy2752 .sign input) tree old mark) :
+    let z := initialState legacy2752 .sign input
     let limit := w.total + 3316765 + RingRows.price (height p).value.toNat 44
     Piece image h (Endpoint h s limit (fun t =>
       (∃ d u, AttachedEntry z h old d n b a p ∧

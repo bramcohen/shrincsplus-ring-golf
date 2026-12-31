@@ -1,6 +1,7 @@
 import TopReturn2752
 import Top2752ScanUsual
 import Images2752
+import HonestDirectMoments
 
 /-!
 # The keygen machine tie, reduced to four named image facts
@@ -30,7 +31,7 @@ Statement.
     with its narrowed pair, with the link saved.
   Each has a step allowance, a block cap and a cycle allowance `130 * blocks + X`. SimRun covers
   every branch of the ideal computation, including branches that no hash function realises.
-* `path_of_tie`: `Keygen.Local images2752 ⟨12, BL+BP+BR, XL+XP+XR+XK, 104⟩ plan sk`, given that
+* `path_of_tie`: `Keygen.Local` for the original signer with budget `⟨12, BL+BP+BR, XL+XP+XR+XK, 104⟩`, given that
   the step allowances fit (`hm`). This is `TopCall.keygen_local`, and the root tail is already
   proved there.
 * `keygen_moment_of_tie`: with `fits`, the keygen moment bound
@@ -192,8 +193,11 @@ theorem keygen_moment_of_tie (T : Tie sk)
     (hm : T.mL + (T.mP + (T.mK + T.mR)) ≤
       130 * (T.BL + T.BP + T.BR) + (T.XL + T.XP + T.XR + T.XK))
     (fits : (budgetOf T).bound < CYCLE_LIMIT) :
-    images2752.budgetMoment sk .keygen BUDGET_KEYGEN ≤ (2 : ENNReal)^COMPRESSION_TAIL_PARAMETER :=
-  Keygen.keygen_budget_map (path_of_tie T hm) fits narrow (model sk)
+    images2752.budgetMoment sk .keygen BUDGET_KEYGEN ≤ (2 : ENNReal)^COMPRESSION_TAIL_PARAMETER := by
+  have bound := Keygen.keygen_budget_map (path_of_tie T hm) fits narrow (model sk)
+  -- The two submissions share the keygen run, but their honest signers differ.
+  rw [Submission.keygenMoment_eq_direct] at bound ⊢
+  exact bound
 
 #print axioms Alias29.U2752.Keygen.Local.allowance_budget_map
 #print axioms Alias29.U2752.Keygen.keygen_budget_map
