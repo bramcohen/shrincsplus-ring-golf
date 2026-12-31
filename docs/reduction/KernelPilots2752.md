@@ -72,3 +72,5 @@ Stage 2 until matched measurements.
 J1 is in SieveKeptPilot2752.lean. Its imported sl5 is the original literal. No original proof is used. Queue confirmation is pending.
 
 J2 is in LatePowersPilot2752.lean. The rateEq function equality rewrites the partially applied reader before the closed check. Queue confirmation is pending.
+
+J3 is in LateAxesPilot2752.lean. The same signed pair feeds the two rate projections. Queue confirmation is pending.
