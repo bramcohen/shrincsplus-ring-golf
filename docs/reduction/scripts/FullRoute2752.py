@@ -33,6 +33,12 @@ if '--direct' in sys.argv:
     print('checked',measure('1200eba18',alias,'Alias29Check'),
           measure('1200eba18','Alias29CheckedStage'),
           measure('1200eba18',users,'Alias29Check')-measure('fb47747c8',users,'Alias29Check'))
+    scan='UseLoop UseEntry JoinOne JoinBatch UseTight JoinTight Fill Next'
+    def scan_delta(names):
+        return measure('b1219b496',names)-measure('d52a3b2e2',names)
+    print('scan',measure('b1219b496',scan,'Top2752Scan'),scan_delta('Top2752ScanRoot'),
+          measure('b1219b496','SignLogHT3HeapFirst2752'),scan_delta('SignLogHT3HeapJoin2752'),
+          scan_delta(' '.join('SignLogCapMeter'+n+'2752' for n in 'Fill First Loop Next State Walk'.split())))
     print('narrow',measure('58be7ded5',nr,'Uniform2752FinalPProduct')-
           measure('870cf656d',nr,'Uniform2752FinalPProduct'))
     print('outside',measure('3ccb87e8f','InteriorPacked DepleteWholeTable OverlapUnits',
@@ -82,8 +88,8 @@ rows=[
 ]
 for name,n in [('Tree',3955236),('Programs',11176301),('Reduction',7299387),
                ('Support',950431),('Assembly',161129)]:
-    change={'Tree':3218-30973-1968165+83934-sum([26621,53649,28503,58235,20115,21214,21989,62320])+46164,
-            'Programs':-6684-159036+18741-128851+4056-85076+36908-102481+68504-47091+6350-26997+12236,
+    change={'Tree':3218-30973-1968165+83934-sum([26621,53649,28503,58235,20115,21214,21989,62320])+46164-90269+34814+8,
+            'Programs':-6684-159036+18741-128851+4056-85076+36908-102481+68504-47091+6350-26997+12236-4706+1496+2355,
             'Support':-19442-42192-200195+86353+901+704,
             'Reduction':-209880+35569-113270+15159-127728-37898-35522+205-5580+7483+2471+6528-5297-6079-3674+9965-74170+13584-70646+4063-79568+30773-34857+63506-117419+26382-37806}
     rows.append((name,n,n+change.get(name,0),n))
