@@ -48,9 +48,8 @@ def bandKey (k : Fin 3) (q : ℕ) (c : Case) := (c.2.1, previous k q c)
 
 theorem grouped_tickets {cs : Fin 3 → ℕ → ℕ}
     (data : ∀ (k : Fin 3) (i : Fin 28) (lo : 4 ≤ i.val+1),
-      ∃ (rate : ℕ) (cost : ℕ × ℕ → ℕ),
+      ∃ (S : Source k (i.val+1)) (cost : ℕ × ℕ → ℕ),
         let q := i.val+1
-        let S := fromTickets k q lo i.isLt (menuAt q rate)
         let C := cases selected k q
         let key := bandKey k q
         (∀ g ∈ C.image key,
@@ -66,8 +65,7 @@ theorem grouped_tickets {cs : Fin 3 → ℕ → ℕ}
     Helpers.h₁ Helpers.h₂ Helpers.h₃ Helpers.h₄ Helpers.cover
     (fun k q => (spillTicks k q : ℚ)) (fun k q => handoff * cs k q)
     spill_ceil (fun k i lo => by
-      obtain ⟨rate,cost,paid,cap⟩ := data k i lo
-      let S := fromTickets k (i.val+1) lo i.isLt (menuAt (i.val+1) rate)
+      obtain ⟨S,cost,paid,cap⟩ := data k i lo
       exact (grouped_pair k i lo S (bandKey k (i.val+1)) cost paid).trans
         (mul_le_mul_of_nonneg_left cap (by norm_num [handoff]))) (tick_total total)
   linarith only [bound]

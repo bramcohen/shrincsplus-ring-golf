@@ -9,11 +9,10 @@ set_option autoImplicit false
 set_option maxHeartbeats 1600000
 noncomputable section
 
-theorem separate_tickets
+theorem separate_sources
     (data : ∀ (k : Fin 3) (i : Fin 28) (lo : 4 ≤ i.val+1),
-      ∃ (rate : ℕ) (f : Kernel),
+      ∃ (S : Source k (i.val+1)) (f : Kernel),
         let q := i.val+1
-        let S := fromTickets k q lo i.isLt (menuAt q rate)
         (∀ c ∈ cases selected k q, Nonempty (SourceCheck S c f)) ∧
         pairY f k q ≤ quota k q) :
     Ordinary2754.Triple.Repair.Lag.Physical.totalCost
@@ -22,9 +21,8 @@ theorem separate_tickets
     Helpers.h₁ Helpers.h₂ Helpers.h₃ Helpers.h₄ Helpers.cover
     (fun k q => (spillTicks k q : ℚ)) (fun k q => handoff * cs75 k q)
     spill_ceil (fun k i lo => by
-      obtain ⟨rate,f,cert,cap⟩ := data k i lo
+      obtain ⟨S,f,cert,cap⟩ := data k i lo
       let q := i.val+1
-      let S := fromTickets k q lo i.isLt (menuAt q rate)
       have h : exactPair f k q ≤ cs75 k q :=
         (quota_iff k q (pairY f k q)).mpr (.inr cap)
       exact (unroundedPair k i lo S cert).trans
@@ -49,7 +47,7 @@ theorem separate_members (k : Fin 3) (q : ℕ) (S : Source k q)
   obtain ⟨check⟩ := cert c hc
   exact check.bound
 
-#print axioms separate_tickets
+#print axioms separate_sources
 #print axioms separate_members
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

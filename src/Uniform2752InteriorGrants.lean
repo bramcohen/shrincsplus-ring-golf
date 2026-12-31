@@ -12,9 +12,8 @@ noncomputable section
 
 theorem grant_tickets (a : Fin 3 → ℕ → ℕ × ℕ → ℕ)
     (data : ∀ (k : Fin 3) (i : Fin 28) (lo : 4 ≤ i.val+1),
-      ∃ rate : ℕ,
+      ∃ S : Source k (i.val+1),
         let q := i.val+1
-        let S := fromTickets k q lo i.isLt (menuAt q rate)
         let C := cases selected k q
         let key := bandKey k q
         ∀ g ∈ C.image key,
@@ -26,10 +25,10 @@ theorem grant_tickets (a : Fin 3 → ℕ → ℕ × ℕ → ℕ)
       Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 4271/2 := by
   apply quota_tickets
   intro k i lo
-  obtain ⟨rate,bill⟩ := data k i lo
+  obtain ⟨S,bill⟩ := data k i lo
   let q := i.val+1
   let groups := (cases selected k q).image (bandKey k q)
-  exact ⟨rate,grant groups (quota k q) (a k q),bill,
+  exact ⟨S,grant groups (quota k q) (a k q),bill,
     Or.inr (grant_sum groups (quota k q) (a k q))⟩
 
 #print axioms grant_tickets

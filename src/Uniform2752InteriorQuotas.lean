@@ -46,9 +46,8 @@ theorem capped_groups (k : Fin 3) (q : ℕ) (cost : ℕ × ℕ → ℕ)
 
 theorem quota_tickets
     (data : ∀ (k : Fin 3) (i : Fin 28) (lo : 4 ≤ i.val+1),
-      ∃ (rate : ℕ) (cost : ℕ × ℕ → ℕ),
+      ∃ (S : Source k (i.val+1)) (cost : ℕ × ℕ → ℕ),
         let q := i.val+1
-        let S := fromTickets k q lo i.isLt (menuAt q rate)
         let C := cases selected k q
         let key := bandKey k q
         (∀ g ∈ C.image key,
@@ -61,10 +60,10 @@ theorem quota_tickets
       Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 4271/2 := by
   refine grouped_tickets (cs := cs75) ?_ total75.le
   intro k i lo
-  obtain ⟨rate,cost,bill,cap⟩ := data k i lo
-  refine ⟨rate,cost,?_,capped_groups k (i.val+1) cost cap⟩
+  obtain ⟨S,cost,bill,cap⟩ := data k i lo
+  refine ⟨S,cost,?_,capped_groups k (i.val+1) cost cap⟩
   intro g hg
-  exact paid_of_members k (i.val+1) (fromTickets k _ lo i.isLt (menuAt (i.val+1) rate))
+  exact paid_of_members k (i.val+1) S
     g (cost g) (bill g hg)
 
 #print axioms quota_iff

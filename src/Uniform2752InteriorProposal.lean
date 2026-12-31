@@ -12,9 +12,8 @@ noncomputable section
 
 theorem proposal_tickets
     (data : ∀ (k : Fin 3) (i : Fin 28) (lo : 4 ≤ i.val+1),
-      ∃ rate : ℕ,
+      ∃ S : Source k (i.val+1),
         let q := i.val+1
-        let S := fromTickets k q lo i.isLt (menuAt q rate)
         let C := cases selected k q
         let key := bandKey k q
         ∀ g ∈ C.image key,
