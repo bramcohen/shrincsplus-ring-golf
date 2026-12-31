@@ -1,12 +1,12 @@
 import Alias29SearchRates
-import Alias29Cost0
-import Alias29Cost1
-import Alias29Cost2
-import Alias29Cost3
-import Alias29Cost4
-import Alias29Cost5
-import Alias29Cost6
-import Alias29Cost7
+import Alias29Diff0
+import Alias29Diff1
+import Alias29Diff2
+import Alias29Diff3
+import Alias29Diff4
+import Alias29Diff5
+import Alias29Diff6
+import Alias29Diff7
 
 namespace Alias29.SearchCost
 open Alt131
