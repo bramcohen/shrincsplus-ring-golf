@@ -108,7 +108,7 @@ theorem prepared_loss {g ref : Hash} {c : Fin (newCT 0)} {xs : List Index}
   obtain ⟨l,I,s,n,b,order,init,pre,zero,size,room⟩ := ready
   change (evalWithAnswerFn g (segment sk m (.leaf p)
     (fun w => owner w sa a p ((S sk m sa a).r1 ref p).2.2))).2 = none at bad
-  simp only [segment,evalWithAnswerFn_bind,restrict_eval] at bad
+  simp only [TargetStages.segment,evalWithAnswerFn_bind,restrict_eval] at bad
   exact order.loss (v := evalWithAnswerFn g (launch sk m)) (p := p) (r := sa) (a := a)
     (target := ((S sk m sa a).r1 ref p).2.2) init pre zero size room bad
 
