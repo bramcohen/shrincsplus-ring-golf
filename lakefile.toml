@@ -91,6 +91,7 @@ globs = [
   "Uniform2752InteriorJointFar",
   "Uniform2752InteriorJointForestPins",
   "Uniform2752InteriorJointPlainPins",
+  "Uniform2752InteriorJointPhysicalExclusion",
   "Uniform2752InteriorJointRetainedWitness",
   "Uniform2752InteriorJointOriginalWitness",
   "Uniform2752InteriorJointSliceImage",
