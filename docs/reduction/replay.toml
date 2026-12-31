@@ -2424,3 +2424,7 @@ missing = "Requires frozen OutsideStored DepleteTable, ExceptionTable and Future
 [SignerFrontier2752]
 note = "SignerFrontier2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[SignerInterior2752]
+note = "SignerInterior2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
