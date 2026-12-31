@@ -6103,6 +6103,7 @@ globs = [
   "SignLowerFreshTip",
   "SignLowerInstall",
   "SignLowerLinks",
+  "SignLowerMarkAwayEnd",
   "SignLowerMarkSources",
   "SignLowerOneRecord",
   "SignLowerOneSlotBound",
