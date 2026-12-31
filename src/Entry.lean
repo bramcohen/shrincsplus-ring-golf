@@ -50,3 +50,4 @@ theorem early (p b : ℕ) : (2*(p%2049)+b)%2049 = (2*p+b)%2049 := by omega
 #print axioms subtreeSafe
 #print axioms counts
 end Placement
+-- probe orig003 1231

@@ -40,3 +40,4 @@ theorem corners (n : U → ℕ) (f : (U → ℕ) → ℚ) (b : U → ℕ) :
 #print axioms corners
 end
 end Alias29.Transform
+-- probe orig003 1231
