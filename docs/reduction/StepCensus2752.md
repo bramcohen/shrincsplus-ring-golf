@@ -5406,7 +5406,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 554 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 557 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5940,7 +5940,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W17.BP2 | Bins positions · alternative to BF | neutral | 0 | −4556883 | 212.63568 | high | proposed | W17 · FrontPayload2752 b633c6274 · BP2 is bins BP · SingleKernel2752 f7e094f88 |
 | W21.100 | 128-bit lanes after W21.84 | neutral | 0 | 16000 | −50 | high | proposed | W21 · ReaderRadix2752 b7a8cf855 |
 | W21.101 | Depth ten guard bank after W21.89–91 · direct reads below 4096 only | neutral | 0 | 10000 | −10 | high | proposed | W21 · ReaderSmallGuard2752 42e6fa4cb |
-| W17.FC | Front consumer pointwise audit · no separate credit | neutral | 0 | 0 | 0 | high | audited | W17 · FrontConsumer2752 37f927081 · 18c6f0a85 |
+| W17.FC | Front consumer pointwise audit · no separate credit | neutral | 0 | 0 | 0 | high | audited | W17 · FrontConsumer2752 37f927081 · 18c6f0a85 · FrontBinsReplay2752 f378a170b and arithmetic 613be6896 |
 | W17.PT | Paired Walk tags after RP | neutral | 0 | 26000 | −169.342560 | high | proposed | W17 · WalkPairedTags2752 9b44b7df1 · SingleKernel2752 f7e094f88 |
 | W19.75 | Guard g0 and g8 intervals after W19.73 | neutral | 0 | 18000 | 0 | high | proposed | W19 · ReaderGuardRanges2752 edd17197d |
 | W19.76 | SmallSeed from alphabet | neutral | 0 | −18000 | 20 | high | proposed | W19 · ReaderSeedForms2752 1ba602fb7 |
@@ -5964,7 +5964,10 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W23.FR | Parallel ceiling division after FM · replace scalar rounding in W21.105 | neutral | 0 | ? | ? | high | proposed | W23 · [FrontRound2752](FrontRound2752.md) |
 | W21.111 | Reader replay inventory · no build credit | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderReplayAudit2752 d732e7153 |
 | W22.I22 | Isolated timing controls · measurement only, never merge | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 deb73dd04 |
-| W23.DR | Donor row deltas before overlap · conditional forecast saving 460139 B | neutral | 0 | −850000 | ? | med | proposed | W23 · [SizeRoutes2752](SizeRoutes2752.md) |
+| W23.DR | Donor row deltas before overlap · conditional forecast saving 460139 B | neutral | 0 | −850000 | ? | med | proposed | W23 · [SizeRoutes2752](SizeRoutes2752.md) · independent ReaderDonorAudit2752 d80c359b3 |
 | W21.112 | Aggregate-only integer audit of all 600 walks and block payloads | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderWalkAudit2752 4e4ed642f |
-| W23.MS | Row equality certificate within W19.36 instead of W19.45 · reprice on integration | neutral | 0 | 0 | 0 | high | proposed | W23 · [MarkStripe2752](MarkStripe2752.md) |
-| W21.113 | ScalarSplit audit and original axiom command gaps | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderSplitAudit2752 5a7457bae and ReaderScalarLogs2752 52202ea81 |
+| W23.MS | Row equality certificate within W19.36 instead of W19.45 · reprice on integration | neutral | 0 | 0 | 0 | high | proposed | W23 · [MarkStripe2752](MarkStripe2752.md) · independent ReaderStripeAudit2752 1b6a56fc6 |
+| W21.113 | ScalarSplit audit and original axiom command gaps | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderSplitAudit2752 5a7457bae and ReaderScalarLogs2752 52202ea81 · probes included ef4b2500e |
+| W23.UH | Uniform heavy supplier in H221 instead of the recorded split · 11836710 B break-even, no saving booked | neutral | 0 | ? | ? | high | proposed | W23 · [UniformHeavy2752](UniformHeavy2752.md) 49ff499f9 · conditional consumer 91d409e0a |
+| W23.PB | Paired replays · at most 1837868 raw B on the specified cuts, replacement inequalities open | neutral | 0 | ? | ? | high | proposed | W23 · [PairedBudget2752](PairedBudget2752.md) ac242414f at unchanged prices |
+| W21.114 | Static port batch audit and review drift checks | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderPortAudit2752 9fea16cef |
