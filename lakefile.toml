@@ -9932,6 +9932,7 @@ globs = [
   "Uniform2752NonceMenuView",
   "Uniform2752NonceMixedArm",
   "Uniform2752NonceMixedData",
+  "Uniform2752NonceMixedHalf",
   "Uniform2752NonceMixedQuarter",
   "Uniform2752NonceMixedRoot",
   "Uniform2752NonceMixedSeek",
