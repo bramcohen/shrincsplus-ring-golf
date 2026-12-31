@@ -16,7 +16,11 @@ same T into eligible, plan and the population. At each ordinary member build Men
 sorted columns in ReaderPhysicalNormalizedLists at 09c3cd9b1.
 Supply Census.tier, Forward.rowCap, grantHide on the ordinary
 hash, member raw and the frozen release from NoncePriorRelease.
-Take row from scanInput, including its held top reads and pair.
+First pin Direct as in NonceDirect. Add extraRecorded on
+inactive low ring cells and the normalized quarterExam disjunct
+at present active quarters as in ReaderPhysicalNormalizedSource
+d8f0aeca2. Take scanInput of this row with its held top reads
+and pair. Keep both disjuncts on both constructions below.
 Apply sourceRows to these sources. Calling grantSource here
 would rebuild the cache. Use the resulting rows in place of
 scanRows in returnSource. Compute that source first, then
@@ -27,7 +31,10 @@ the inputs and seed, the signing pair and salt. In compiled
 the root cells and tree use the pair and ordinary hash, so
 the compiled menu is unchanged. The reply installed through
 signing is allowed to differ. Fits existentially accepts this
-actual signing witness.
+actual signing witness. Use the original signing field in
+Source.prior to conclude PriorNode for the installed signing.
+The update commutes with MenuSource.build since only the
+input is changed by build.
 
 Use scanOptional on the rebuilt rows by its proof body.
 The held predicate of scanInput is still a disjunct of both

@@ -21,9 +21,16 @@ X.p, X.sk and X.h with p, v.sk and v.h. Retain l.reached.
 Open l.offer as in R9aPaymentSplit, keeping the launch, cut,
 front, both prefixes and AtSelection **from this opening**.
 They supply the physical returned path for the one-sided
-traversal. For a Shot witness use shot_iff with the HasOffer
-witness ⟨l.v,l.i,l.offer⟩ and the place equation. The successful
-reading used in the comparison must be the one of this path.
+traversal. For the left reading use snapshotOfReturned l.offer directly,
+as in AuditFocusedShotBuilder at 5a9623dce. At X.p take
+(X.sk,X.h,r) with its reflexive projections, r.Realized and
+r.ForPaid from that theorem, then transport by l.At's place
+equation. A bare existential from shot_iff would lose the link
+to this receipt. Keep the prefix to the physical seek for
+ReachLeft. Keep the full path separately for the endpoint.
+If the decompositions differ, compare CallbackAt.run at the
+same reached state and compose Returns to identify flags and
+live child links as in ReaderPhysicalPreview.
 The synthetic x and its supplied Shot in the universal target
 can be ignored. No agreement between their paths is used.
 
