@@ -1,14 +1,14 @@
 # Proof steps for security at 2,752 bytes
 
-**4335 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**4418 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Working toward milestone A.** 23 steps at stage 0 still block it.
+**Milestone A reached. Working toward milestone B.** 887 steps at stages 0–1 still block it.
 
 A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means all paper arguments have been audited.
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 23 | 878 | 1,506 | 2,155 |
+| Blocking steps | 0 | 887 | 1,518 | 2,198 |
 
 ## Resource totals
 
@@ -25,19 +25,19 @@ are planning targets. Sum sibling allocations only. Each worker has
 
 | Stage | Evidence | Steps |
 |---|---|---:|
-| 0 | Unresolved stub | 23 |
-| 1 | Approach known | 855 |
-| 2 | Estimate or numbers checked | 628 |
-| 3 | Paper written | 649 |
-| 4 | Paper audited | 158 |
-| 5 | Lean written | 1284 |
+| 0 | Unresolved stub | 0 |
+| 1 | Approach known | 887 |
+| 2 | Estimate or numbers checked | 631 |
+| 3 | Paper written | 680 |
+| 4 | Paper audited | 161 |
+| 5 | Lean written | 1321 |
 | 6 | Lean validated on main | 738 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 2571 |
-| med | 1325 |
-| high | 439 |
+| low | 2633 |
+| med | 1333 |
+| high | 452 |
 
 ## Coverage by section
 
@@ -49,11 +49,11 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 1. Security and its inputs | 718 | 0 | 105 | 430 | 71 | 243 |
 | 2. Physical cache and menu | 331 | 0 | 192 | 0 | 28 | 223 |
 | 3. Heavy bill | 517 | 0 | 196 | 25 | 24 | 375 |
-| 4. Measure and lookup | 419 | 23 | 139 | 0 | 115 | 195 |
+| 4. Measure and lookup | 463 | 0 | 140 | 0 | 127 | 244 |
 | 5. Nonce, injection and verifier release | 471 | 0 | 257 | 3 | 57 | 346 |
 | 6. Retained, interior and late bills | 719 | 0 | 81 | 273 | 43 | 349 |
 | 7. Image and signer | 320 | 0 | 243 | 7 | 38 | 227 |
-| 8. Payment and ring read | 83 | 0 | 44 | 0 | 12 | 67 |
+| 8. Payment and ring read | 122 | 0 | 80 | 0 | 13 | 98 |
 | 9. Comparisons between trials | 92 | 0 | 14 | 0 | 50 | 71 |
 | 10. Source size | 228 | 0 | 7 | 0 | 0 | 200 |
 | 11. Checking time | 223 | 0 | 3 | 0 | 0 | 198 |
@@ -1753,7 +1753,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 4.1.4.1 | Form D by finite union of bank, setup, all messages, retained and test footprints before sampling | 4.1.4 | 3 | astra-w21 | low | S | SignLogInstalledGridSource2752 §§4–5 (bramcohen/astra-w21-measure 113930c70) |
 | 4.1.4.1.1 | Check each inclusion by finite union membership | 4.1.4.1 | 3 | astra-w21 | low | S | SignLogInstalledGridSource2752 §§4–5 (bramcohen/astra-w21-measure 113930c70) |
 | 4.1.4.2 | Identify the four calls and owner entry/retry with the row definitions used for R1–R3 | 4.1.4 | 1 | astra-w21 | med | M | ReaderLocalInputs2752 R1 + ReaderRowsLog2752 |
-| 4.1.4.2.1 | Check the enabled, endpoint and carry arguments of each projected row against R1 | 4.1.4.2 | 0 | astra-w21 | med | M | ReaderLocalInputs2752 R1 + ReaderRowsLog2752 (premise only, proof searched, none) |
+| 4.1.4.2.1 | Check the enabled, endpoint and carry arguments of each projected row against R1 | 4.1.4.2 | 1 | astra-w21 | med | M | ReaderLookupSupport2752 §5.4 at bramcohen/astra-w21-measure fac7cb1e4 |
 | 4.1.4.3 | Identify the live selector and record with the R6 leaf on the same positive copy | 4.1.4 | 1 | astra-w21 | med | M | SignLogInstalledGridSource2752 §6 count equations (bramcohen/astra-w21-measure 113930c70) |
 | 4.1.4.3.1 | Compare the selector readout with the actual R6 service data field by field | 4.1.4.3 | 1 | astra-w21 | med | M | ReaderPreparation2752 + ReaderMeasureProof2752 §4.1 |
 | 4.2 | CM gives exterior mass divided by 2^256 at every column and one usable mask on the actual signed rows | 4 | 1 | astra-w21 | high | L | ReaderMeasureProof2752 §4.2 + ReaderMeasureRecheck2752 |
@@ -1795,7 +1795,28 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 4.2.3.1.1.4.1 | Installed.source.agree identifies Δ.bg on D with the Pool table by evaluating extend | 4.2.3.1.1.4 | 5 | astra-w21 | low | S | ReaderInstalledSource2752 agree vs SignLogInstalledGridSource2752 §6 (bramcohen/astra-w21-measure 113930c70) |
 | 4.2.3.1.1.4.2 | GenuineSource.template places the Pool raw ticket at the installed coefficient requests by definition | 4.2.3.1.1.4 | 5 | astra-w21 | low | S | SignLogInstalledGridColumn2752 GenuineSource.template (bramcohen/astra-w21-measure 113930c70) |
 | 4.2.3.1.1.4.3 | Independent fair ticket and Pool bits disagree in two of four outcomes, ruling out pointwise identification | 4.2.3.1.1.4 | 2 | astra-w21 | low | S | SignLogInstalledGridSource2752 §6 independent copy example (bramcohen/astra-w21-measure 113930c70) |
-| 4.2.3.1.1.4.4 | Construct the required joint conditional law with these projections or generalize the producer to use the conditional preparation | 4.2.3.1.1.4 | 0 | astra-w21 | high | L | searched, none |
+| 4.2.3.1.1.4.4 | Transport the joint law at fixed raw and private tickets by reindexing the inner live predicate | 4.2.3.1.1.4 | 3 | astra-w21 | high | L | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.1 | Give the pre-overwrite ordinary table a uniform marginal at each raw and private ticket before testing eligibility | 4.2.3.1.1.4.4 | 3 | astra-w21 | high | M | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.1.1 | Multiply the conditional full assignment factors from 4.6.1.2, restoring candidate-address dummies | 4.2.3.1.1.4.4.1 | 3 | astra-w21 | med | S | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.1.2 | Integrate selector and options before conditioning on a tag by the singleton raw_ev test | 4.2.3.1.1.4.4.1 | 3 | astra-w21 | med | S | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.2 | Old and decoded usability fractions agree at fixed raw and coin tickets | 4.2.3.1.1.4.4 | 3 | astra-w21 | med | S | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.2.1 | at_key computes the normalized failure without inspecting the raw or secret arguments | 4.2.3.1.1.4.4.2 | 5 | astra-w21 | low | S | ReaderMeasureMask2752 at_key (bramcohen/astra-w21-measure 113930c70) |
+| 4.2.3.1.1.4.4.2.2 | Sum usability over normalized originals and multiply by the fixed ticket counts | 4.2.3.1.1.4.4.2 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.3 | decode_kernel realizes the posterior at fixed tickets and actual ordinary table | 4.2.3.1.1.4.4 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.3.1 | nn follows by nonnegative atom mass times a positive inverse | 4.2.3.1.1.4.4.3 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.3.2 | one follows by cancelling the ordinary marginal of 4.2.3.1.1.4.4.1 | 4.2.3.1.1.4.4.3 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.3.3 | Count the dependent sum of the cleared integer interval lengths | 4.2.3.1.1.4.4.3 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.4 | match_rows gives a permutation carrying old readiness to decoded readiness within fixed ticket pairs | 4.2.3.1.1.4.4 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.4.1 | same follows by multiplying equal usable fractions, then subtracting for the complement | 4.2.3.1.1.4.4.4 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.4.2 | Compute both composites by applying inverse equivalences on the same ticket and status fibre | 4.2.3.1.1.4.4.4 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.5 | Transport through flatten leaving independent prefix, suffix and spare factors unchanged | 4.2.3.1.1.4.4 | 3 | astra-w21 | med | S | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.5.1 | Compute both inverse index projections by cancellation of the row permutation | 4.2.3.1.1.4.4.5 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.5.2 | Evaluate the fixed raw and coin projections at the transported member | 4.2.3.1.1.4.4.5 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.6 | Localize the enlarged prescriptions to a reduced record before invoking the free-word cylinder count | 4.2.3.1.1.4.4 | 3 | astra-w21 | high | M | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.6.1 | Count one revealed word by division by M on a fresh address, leaving multiplicity unchanged on repeats | 4.2.3.1.1.4.4.6 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §§1–5 at bramcohen/astra-w21-measure 7f1c3d00f |
+| 4.2.3.1.1.4.4.6.2 | Compare the enlarged mask on two fills with the same exposed words, including keptScan and rootCells | 4.2.3.1.1.4.4.6 | 1 | astra-w21 | high | M | NonceCylinder2752 at bramcohen/astra-w22-nonce 7a6489a3d |
+| 4.2.3.1.1.4.4.6.2.1 | Compare adaptive top queries by the first different request and the common previous answers | 4.2.3.1.1.4.4.6.2 | 1 | astra-w21 | med | S | NonceCylinder2752 at bramcohen/astra-w22-nonce 7a6489a3d |
+| 4.2.3.1.1.4.4.6.2.2 | Compute the merge and two repeat addresses in order on the common optional pair | 4.2.3.1.1.4.4.6.2 | 1 | astra-w21 | med | S | NonceCylinder2752 at bramcohen/astra-w22-nonce 7a6489a3d |
 | 4.2.3.2 | Require one common tree, deep labels, lookup and release rules across the two key columns | 4.2.3 | 1 | astra-w21 | high | M | ReaderInstalledExpanded2752 prepare (bramcohen/astra-w21-measure 113930c70) |
 | 4.2.3.2.1 | Check each supplied field factors through the common member, including the menu in section 2 | 4.2.3.2 | 1 | astra-w21 | high | M | ReaderInstalledExpanded2752 prepare + ReaderMeasureSpace2752 (bramcohen/astra-w21-measure 113930c70) |
 | 4.2.3.3 | Transport count to the installed carrier including unused fallback rows | 4.2.3 | 5 | astra-w21 | med | M | Uniform2752NoncePoolScope unusableMass (bramcohen/astra-w22-nonce 16bdc0301) |
@@ -1900,16 +1921,16 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 4.4.4.2.3.1.2.1 | Sum the tested fibre sizes over allowed labels and divide by the common word count | 4.4.4.2.3.1.2 | 4 | astra-w21 | low | S | ReaderMeasureProof2752 §2, §5.2 M + ReaderMeasureRecheck2752 |
 | 4.4.4.3 | Compare two allowed labels through the visible service history at the selected index | 4.4.4 | 1 | astra-w21 | high | M | ReaderMenuPrefix2752 stable_run, local premises open (bramcohen/astra-w23-menu fea73fa26) |
 | 4.4.4.3.1 | Verify each earlier test skips the affected hidden candidate before equality and preserves other eligible sides | 4.4.4.3 | 1 | astra-w21 | high | M | ReaderMenuScan2752 MData.ans_replay (bramcohen/astra-w23-menu fea73fa26) |
-| 4.4.4.3.2 | Compare prior sign grants and cached reads including the fixed lookup in 4.5 | 4.4.4.3 | 0 | astra-w21 | high | M | ReaderInstalledCatalogGrid2752 CatalogPrior, comparison open (bramcohen/astra-w21-measure 113930c70) (premise only, proof searched, none) |
+| 4.4.4.3.2 | Compare prior sign grants and cached reads including the fixed lookup in 4.5 | 4.4.4.3 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §3 at bramcohen/astra-w21-measure fac7cb1e4 |
 | 4.4.4.3.3 | stable_run reduces StableAt to local laws for the table-indexed public machine | 4.4.4.3 | 5 | astra-w21 | med | S | ReaderMenuPrefix2752 stable_run (bramcohen/astra-w23-menu fea73fa26) |
 | 4.4.4.3.3.1 | mask sends every selected hidden active index to false in the actual symbolic release state | 4.4.4.3.3 | 1 | astra-w21 | high | M | ReaderMenuPrefix2752 stable_run + PhysicalMenu2752 (bramcohen/astra-w23-menu fea73fa26) |
 | 4.4.4.3.3.2 | Compare initial states of the two machines at adjacent allowed label tables | 4.4.4.3.3 | 1 | astra-w21 | high | M | ReaderMenuPrefix2752 menu_prefix + PhysicalMenu2752 (bramcohen/astra-w23-menu fea73fa26) |
-| 4.4.4.3.3.3 | Compare grants at the same public state under both tables | 4.4.4.3.3 | 0 | astra-w21 | high | M | ReaderMenuPrefix2752 stable_run (bramcohen/astra-w23-menu fea73fa26) (premise only, proof searched, none) |
+| 4.4.4.3.3.3 | Compare grants at the same public state under both tables | 4.4.4.3.3 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §3 at bramcohen/astra-w21-measure fac7cb1e4 |
 | 4.4.4.3.3.4 | Compare local next states at identical visible arrays when the merged mask omits the changed variable | 4.4.4.3.3 | 1 | astra-w21 | high | M | ReaderMenuPrefix2752 stable_run (bramcohen/astra-w23-menu fea73fa26) |
 | 4.4.4.3.3.4.1 | Paired middle scans agree with equal sources and equal unskipped words | 4.4.4.3.3.4 | 5 | astra-w21 | med | S | ReaderMenuScan2752 MData.ans_replay (bramcohen/astra-w23-menu fea73fa26) |
 | 4.4.4.3.3.4.1.1 | Compute skipped status from the paired heads and evaluate the first unskipped match or recurse | 4.4.4.3.3.4.1 | 5 | astra-w21 | low | S | ReaderMenuScan2752 MData.ans_replay (bramcohen/astra-w23-menu fea73fa26) |
 | 4.4.4.3.3.4.2 | Establish the paired list and unskipped reply premises from the physical menu | 4.4.4.3.3.4 | 1 | astra-w21 | high | M | ReaderMenuScan2752 MData.ans_replay + PhysicalMenu2752 (bramcohen/astra-w23-menu fea73fa26) |
-| 4.4.4.3.3.4.3 | Check every nonmiddle transition of the augmented machine, including signature payloads | 4.4.4.3.3.4 | 0 | astra-w21 | high | M | ReaderMenuPrefix2752 stable_run (bramcohen/astra-w23-menu fea73fa26) (premise only, proof searched, none) |
+| 4.4.4.3.3.4.3 | Check every nonmiddle transition of the augmented machine, including signature payloads | 4.4.4.3.3.4 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §3 at bramcohen/astra-w21-measure fac7cb1e4 + ReaderServiceRule2752 |
 | 4.4.4.3.3.5 | Compare request fields at the selected hidden active state to establish Same | 4.4.4.3.3 | 1 | astra-w21 | high | M | ReaderMenuChoice2752 + PhysicalMenu2752 (bramcohen/astra-w23-menu fea73fa26) |
 | 4.4.4.4 | Apply 4.4.2 at readerGamma | 4.4.4 | 5 | astra-w21 | low | S | ReaderMenuGrid2752 partial_eM + AuditPhysicalMenu_2752 (bramcohen/astra-w23-menu fea73fa26) |
 | 4.4.4.4.1 | Compute the bound m/(1−24m) using positive 1−24m and sum of excluded masses at most 24m | 4.4.4.4 | 5 | astra-w21 | low | S | ReaderMenuGrid2752 partial_eM + AuditPhysicalMenu_2752 (bramcohen/astra-w23-menu fea73fa26) |
@@ -1918,7 +1939,15 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 4.4.4.5.2 | small uses the two exclusion bounds in 4.4.4.2.1 | 4.4.4.5 | 3 | astra-w21 | med | S | ReaderMenuMarginal2752 request_eM (bramcohen/astra-w23-menu fea73fa26) |
 | 4.4.4.5.2.1 | Compare quarter and half maxima with 24 | 4.4.4.5.2 | 3 | astra-w21 | low | S | ReaderMenuMarginal2752 request_eM (bramcohen/astra-w23-menu fea73fa26) |
 | 4.4.4.5.3 | law reproduces the actual population sum for every test on all three indices | 4.4.4.5 | 1 | astra-w21 | high | M | ReaderMenuMarginal2752 request_eM (bramcohen/astra-w23-menu fea73fa26) |
-| 4.4.4.5.3.1 | Refine the label law by conditional lifts of the destination indices without changing the box weights | 4.4.4.5.3 | 0 | astra-w21 | high | M | searched, none |
+| 4.4.4.5.3.1 | Refine the label law by conditional lifts of the destination indices without changing the box weights | 4.4.4.5.3 | 3 | astra-w21 | high | M | ReaderPoolLaw2752 §6 at bramcohen/astra-w21-measure fe69fdb80 |
+| 4.4.4.5.3.1.1 | lift_coordinate factors the sum over all functions choosing one lift at every box value | 4.4.4.5.3.1 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §6 at bramcohen/astra-w21-measure fe69fdb80 |
+| 4.4.4.5.3.1.1.1 | one normalizes each kernel by the positive projected total | 4.4.4.5.3.1.1 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §6 at bramcohen/astra-w21-measure fe69fdb80 |
+| 4.4.4.5.3.1.1.2 | Multiply one coordinate by the test and distribute the product of finite sums | 4.4.4.5.3.1.1 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §6 at bramcohen/astra-w21-measure fe69fdb80 |
+| 4.4.4.5.3.1.2 | Sum over classes, dropping all zero-weight lift choices before testing pointwise laws | 4.4.4.5.3.1 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §6 at bramcohen/astra-w21-measure fe69fdb80 |
+| 4.4.4.5.3.1.2.1 | Compute the zero product when any coordinate lies outside support | 4.4.4.5.3.1.2 | 3 | astra-w21 | low | S | ReaderPoolLaw2752 §6 at bramcohen/astra-w21-measure fe69fdb80 |
+| 4.4.4.5.3.1.3 | Ensure the projected probe survives the lift refinement under 4.4.4.3 | 4.4.4.5.3.1 | 1 | astra-w21 | high | M | ReaderPoolLaw2752 §6 at bramcohen/astra-w21-measure fe69fdb80 |
+| 4.4.4.5.3.1.3.1 | Two fair labels and two lifts with probe equal to the lift bit disprove unrestricted independent choice by taking the diagonal | 4.4.4.5.3.1.3 | 2 | astra-w21 | low | S | ReaderPoolLaw2752 §6 at bramcohen/astra-w21-measure fe69fdb80 |
+| 4.4.4.5.3.1.3.2 | Compare requests at adjacent labels with a common conditional interval index and visible record | 4.4.4.5.3.1.3 | 1 | astra-w21 | high | M | ReaderPoolLaw2752 §6 at bramcohen/astra-w21-measure fe69fdb80 |
 | 4.4.4.5.4 | stable instantiates 4.4.4.3.3 on each actual class | 4.4.4.5 | 1 | astra-w21 | high | M | ReaderMenuMarginal2752 request_eM (bramcohen/astra-w23-menu fea73fa26) |
 | 4.4.4.5.4.1 | Identify the selected probe after adjoining the symbolic mask to the physical history | 4.4.4.5.4 | 1 | astra-w21 | high | M | ReaderMenuPrefix2752 + PhysicalMenu2752 (bramcohen/astra-w23-menu fea73fa26) |
 | 4.4.4.5.5 | val gives the encoding of each active label at the installed menu | 4.4.4.5 | 1 | astra-w21 | med | S | ReaderMenuMarginal2752 request_eM (bramcohen/astra-w23-menu fea73fa26) |
@@ -1982,7 +2011,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 4.5.1 | For each kept place on this completion supply OrderAt at the actual message | 4.5 | 1 | astra-w21 | high | L | ReaderInstalledOfferOrder2752 orderAtOffer, offer premise open (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.1.1 | Convert activity to a successful representative at this place | 4.5.1 | 1 | astra-w21 | high | M | ReaderPhysicalTrial2752 Shot + ReaderPhysicalSuccess2752 (bramcohen/astra-w19-supplier 83b7932f8) |
 | 4.5.1.1.1 | Extract the successful cache trial with its launch, actual completion, key, place and digest from section 2 | 4.5.1.1 | 1 | astra-w21 | high | M | ReaderPhysicalTrial2752 shot_iff + ReaderPhysicalSuccess2752 (bramcohen/astra-w19-supplier 83b7932f8) |
-| 4.5.1.1.2 | Compare this representative with the current column and completion off message addresses or transport to a common completion | 4.5.1.1 | 0 | astra-w21 | high | M | searched, none |
+| 4.5.1.1.2 | Compare this representative with the current column and completion off message addresses or transport to a common completion | 4.5.1.1 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §5.1 at bramcohen/astra-w21-measure fac7cb1e4 |
 | 4.5.1.2 | firstPaid constructs a banked first payment for the chosen place under firstHash | 4.5.1 | 5 | astra-w21 | low | S | ReaderInstalledFirstPaid2752 firstPaid + ReaderInstalledFirstOrder2752 (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.1.2.1 | Compute a digest preimage for the place by filling the mark-dependent fields | 4.5.1.2 | 5 | astra-w21 | low | S | ReaderInstalledFirstPaid2752 firstPaid + ReaderInstalledFirstOrder2752 (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.1.2.2 | Compare the original and firstHash boot and selected first payment | 4.5.1.2 | 5 | astra-w21 | low | S | ReaderInstalledFirstPaid2752 firstPaid + ReaderInstalledFirstOrder2752 (bramcohen/astra-w21-measure 113930c70) |
@@ -2004,7 +2033,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 4.5.2.1 | Compare HT3 targets across the two launches | 4.5.2 | 1 | astra-w21 | med | M | ReaderInstalledFirstOrder2752 + ReaderInstalledFirstPaid2752, target comparison open (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.2.1.1 | Verify every boot request affecting the target avoids tag 3 | 4.5.2.1 | 1 | astra-w21 | med | M | ReaderInstalledFirstPaid2752 firstHash_top (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.2.1.2 | Compare physical HT3 root and selected leaf at the common place | 4.5.2.1 | 1 | astra-w21 | med | S | ReaderInstalledFirstOrder2752 + ReaderInstalledFirstPaid2752, target comparison open (bramcohen/astra-w21-measure 113930c70) |
-| 4.5.2.1.2.1 | Evaluate both target reads at the selected leaf using the common boot trace | 4.5.2.1.2 | 0 | astra-w21 | med | S | ReaderInstalledFirstOrder2752 + ReaderInstalledFirstPaid2752, target comparison open (bramcohen/astra-w21-measure 113930c70) (premise only, proof searched, none) |
+| 4.5.2.1.2.1 | Evaluate both target reads at the selected leaf using the common boot trace | 4.5.2.1.2 | 1 | astra-w21 | med | S | ReaderLookupSupport2752 §5.2 at bramcohen/astra-w21-measure fac7cb1e4 |
 | 4.5.2.2 | Compare two upper entries at one layer given equal inputs | 4.5.2 | 1 | astra-w21 | med | M | SignLogLowerReturnBuild2752 + SignLogA5Triples2752 (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.2.2.1 | CallSide has equal digit, shifted parent, pad, cursor and target | 4.5.2.2 | 1 | astra-w21 | med | S | SignLogLowerReturnBuild2752 + SignLogA5Triples2752 (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.2.2.1.1 | Project each field from the layer request, equal place and input | 4.5.2.2.1 | 1 | astra-w21 | med | S | SignLogLowerReturnLead2752 Entry.modelSide (bramcohen/astra-w21-measure 113930c70) |
@@ -2012,7 +2041,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 4.5.2.2.2.1 | Evaluate the seed and tree reads, then check every query in the two builder cuts avoids tag 3 | 4.5.2.2.2 | 1 | astra-w21 | med | M | SignLogLowerReturnBuild2752 Entry.physicalTree + SignLogA5Triples2752 (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.2.2.3 | For different secret keys replace seed equality with equality of exposed built triples and starting target | 4.5.2.2 | 1 | astra-w21 | med | M | Uniform2752NonceTopInstalled + NonceCensus2752 §5.7.2.3 (bramcohen/astra-w22-nonce 16bdc0301) |
 | 4.5.2.2.3.1 | Obtain the per-leaf nine-word agreement at two actual builders from the upper supplier | 4.5.2.2.3 | 1 | astra-w21 | high | M | Uniform2752NonceTopInstalled + NonceCensus2752 §5.7.2.3 (bramcohen/astra-w22-nonce 16bdc0301) |
-| 4.5.2.2.3.2 | Check agreement on all searched packets of the two completions via recorded or background replies | 4.5.2.2.3 | 0 | astra-w21 | high | M | Uniform2752NonceTopInstalled + NonceCensus2752 §5.7.2.3 (bramcohen/astra-w22-nonce 16bdc0301) (premise only, proof searched, none) |
+| 4.5.2.2.3.2 | Compare two finish traces via the one-block offer header and DirectGate.read | 4.5.2.2.3 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §5.3 at bramcohen/astra-w21-measure fac7cb1e4 |
 | 4.5.2.3 | Compare the model searches under both hashes from a single physical seek | 4.5.2 | 1 | astra-w21 | med | L | SignLogLowerReturnLoop2752 together + SignLogLowerReturnModel2752 (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.2.3.1 | Reindex the second Shared and ModelBuild by the common active triples and tree | 4.5.2.3 | 1 | astra-w21 | med | M | SignLogLowerReturnLoop2752 together + SignLogLowerReturnModel2752 (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.2.3.1.1 | Check the active index bounds and evaluate the two common reads | 4.5.2.3.1 | 1 | astra-w21 | med | S | SignLogLowerReturnBuild2752 Entry.commonBuild (bramcohen/astra-w21-measure 113930c70) |
@@ -2047,22 +2076,30 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 4.5.3.4.3 | Evaluate the ordered pair at modulus 131 | 4.5.3.4 | 5 | astra-w21 | low | S | ReaderInstalledGenuine2752 genuine (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.4 | Supply Routed.Placed from one fixed catalog per member before expansion | 4.5 | 1 | astra-w21 | high | L | ReaderInstalledCatalog2752 Placed, supplier open (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.4.1 | Define the partial table from exposed records for all places and tickets including grants for unissued requests | 4.5.4 | 1 | astra-w21 | high | L | ReaderInstalledRoute2752 + ReaderInstalledProducer2752 §§16–17 (bramcohen/astra-w21-measure 113930c70) |
-| 4.5.4.1.1 | Enumerate supported cache and upper records without inspecting any installed completion | 4.5.4.1 | 0 | astra-w21 | high | M | ReaderInstalledRoute2752 + ReaderInstalledProducer2752 §§16–17 (bramcohen/astra-w21-measure 113930c70) (premise only, proof searched, none) |
-| 4.5.4.1.2 | Compare two physical trials with the same exposed member and ticket for identical required fields | 4.5.4.1 | 0 | astra-w21 | high | M | searched, none |
-| 4.5.4.1.3 | Show the actual retained ticket has a supported entry and resolve multiple records with the same key | 4.5.4.1 | 0 | astra-w21 | high | M | searched, none |
-| 4.5.4.2 | Matches holds at each Retained receipt satisfying ReturnedOffer, LoggedAt, Arrived and KeptHead | 4.5.4 | 1 | astra-w21 | high | L | ReaderInstalledPieces2752 Matches + ReaderInstalledProducer2752 §39 (bramcohen/astra-w21-measure 113930c70) |
+| 4.5.4.1.1 | Enumerate supported cache and upper records without inspecting any installed completion | 4.5.4.1 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §1 at bramcohen/astra-w21-measure fac7cb1e4 |
+| 4.5.4.1.2 | Compare two physical trials with the same exposed member and ticket for identical required fields | 4.5.4.1 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §2 at bramcohen/astra-w21-measure fac7cb1e4 |
+| 4.5.4.1.3 | Show the actual retained ticket has a supported entry and resolve multiple records with the same key | 4.5.4.1 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §1 at bramcohen/astra-w21-measure fac7cb1e4 |
+| 4.5.4.2 | Matches holds at each Retained receipt satisfying ReturnedOffer, LoggedAt, Arrived and KeptHead | 4.5.4 | 1 | astra-w21 | high | L | ReaderLookupSupport2752 §3 at bramcohen/astra-w21-measure fac7cb1e4 + ReaderInstalledPieces2752 |
 | 4.5.4.2.1 | left reads the retained half sibling record at the winning x17 | 4.5.4.2 | 1 | astra-w21 | high | M | ReaderPhysicalPointers2752 OwnerView.halfRecord (bramcohen/astra-w19-supplier 83b7932f8) |
 | 4.5.4.2.2 | right reads the retained quarter sibling at the selected half | 4.5.4.2 | 1 | astra-w21 | high | M | ReaderPhysicalPointers2752 OwnerView.halfPointer (bramcohen/astra-w19-supplier 83b7932f8) |
-| 4.5.4.2.3 | answer reads the actual owner offer query at the selected callback | 4.5.4.2 | 0 | astra-w21 | high | M | ReaderInstalledPieces2752 Matches + ReaderInstalledProducer2752 §39 (bramcohen/astra-w21-measure 113930c70) (premise only, proof searched, none) |
-| 4.5.4.2.4 | bank reads the lower record at every digit cut with stride 54 | 4.5.4.2 | 0 | astra-w21 | high | M | ReaderInstalledPieces2752 Matches + ReaderInstalledProducer2752 §39 (bramcohen/astra-w21-measure 113930c70) (premise only, proof searched, none) |
-| 4.5.4.2.5 | ring reads the chosen quarter word at offset 48 | 4.5.4.2 | 0 | astra-w21 | high | M | ReaderInstalledPieces2752 Matches + ReaderInstalledProducer2752 §39 (bramcohen/astra-w21-measure 113930c70) (premise only, proof searched, none) |
-| 4.5.4.2.6 | nonce identifies every stored nonce with the earlier owner trace | 4.5.4.2 | 0 | astra-w21 | med | M | ReaderInstalledPieces2752 Matches + ReaderInstalledProducer2752 §39 (bramcohen/astra-w21-measure 113930c70) (premise only, proof searched, none) |
-| 4.5.4.2.7 | tip decodes the retained HT3 words into the required labels | 4.5.4.2 | 0 | astra-w21 | med | M | ReaderInstalledPieces2752 Matches + ReaderInstalledProducer2752 §39 (bramcohen/astra-w21-measure 113930c70) (premise only, proof searched, none) |
-| 4.5.4.2.8 | path identifies all 36 ordered sibling sources at their actual indices | 4.5.4.2 | 0 | astra-w21 | med | M | ReaderInstalledPieces2752 Matches + ReaderInstalledProducer2752 §39 (bramcohen/astra-w21-measure 113930c70) (premise only, proof searched, none) |
-| 4.5.4.3 | AlignedUpper holds at the actual first state of every lower layer | 4.5.4 | 1 | astra-w21 | high | L | ReaderInstalledUpperMarks2752 AlignedUpper + ReaderInstalledProducer2752 §37 (bramcohen/astra-w21-measure 113930c70) |
-| 4.5.4.3.1 | selected recovers the screened answer with Completed and Back status one | 4.5.4.3 | 0 | astra-w21 | high | M | ReaderInstalledUpperMarks2752 AlignedUpper + ReaderInstalledProducer2752 §37 (bramcohen/astra-w21-measure 113930c70) (premise only, proof searched, none) |
-| 4.5.4.3.2 | cells reads every placed upper bank record at the cut of the selected digit | 4.5.4.3 | 0 | astra-w21 | high | M | ReaderInstalledUpperMarks2752 AlignedUpper + ReaderInstalledProducer2752 §37 (bramcohen/astra-w21-measure 113930c70) (premise only, proof searched, none) |
-| 4.5.4.3.3 | Compare two same-ticket launches for identical upper answers and selected bank records | 4.5.4.3 | 0 | astra-w21 | high | M | searched, none |
+| 4.5.4.2.3 | answer reads the actual owner offer query at the selected callback | 4.5.4.2 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §3 at bramcohen/astra-w21-measure fac7cb1e4 + ReaderInstalledPieces2752 |
+| 4.5.4.2.4 | bank reads the lower record at every digit cut with stride 54 | 4.5.4.2 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §3 at bramcohen/astra-w21-measure fac7cb1e4 + ReaderInstalledPieces2752 |
+| 4.5.4.2.5 | ring reads the chosen quarter word at offset 48 | 4.5.4.2 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §3 at bramcohen/astra-w21-measure fac7cb1e4 + ReaderInstalledPieces2752 |
+| 4.5.4.2.6 | nonce identifies every stored nonce with the earlier owner trace | 4.5.4.2 | 1 | astra-w21 | med | M | ReaderLookupSupport2752 §3 at bramcohen/astra-w21-measure fac7cb1e4 + ReaderInstalledPieces2752 |
+| 4.5.4.2.7 | tip decodes the retained HT3 words into the required labels | 4.5.4.2 | 1 | astra-w21 | med | M | ReaderLookupSupport2752 §3 at bramcohen/astra-w21-measure fac7cb1e4 + ReaderInstalledPieces2752 |
+| 4.5.4.2.8 | path identifies all 36 ordered sibling sources at their actual indices | 4.5.4.2 | 1 | astra-w21 | med | M | ReaderLookupSupport2752 §3 at bramcohen/astra-w21-measure fac7cb1e4 + ReaderInstalledPieces2752 |
+| 4.5.4.3 | AlignedUpper holds at the actual first state of every lower layer | 4.5.4 | 1 | astra-w21 | high | L | ReaderLookupSupport2752 §3 at bramcohen/astra-w21-measure fac7cb1e4 + ReaderInstalledUpperMarks2752 |
+| 4.5.4.3.1 | selected recovers the screened answer with Completed and Back status one | 4.5.4.3 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §3 at bramcohen/astra-w21-measure fac7cb1e4 + ReaderInstalledUpperMarks2752 |
+| 4.5.4.3.2 | cells reads every placed upper bank record at the cut of the selected digit | 4.5.4.3 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §3 at bramcohen/astra-w21-measure fac7cb1e4 + ReaderInstalledUpperMarks2752 |
+| 4.5.4.3.3 | Compare two same-ticket launches for identical upper answers and selected bank records | 4.5.4.3 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §3 at bramcohen/astra-w21-measure fac7cb1e4 |
+| 4.5.4.4 | NumericAt on the issued receipt suffices where the full Placed data of 4.5.4.2–3 are stronger than needed | 4.5.4 | 3 | astra-w21 | med | S | ReaderLookupSupport2752 §2 at bramcohen/astra-w21-measure fac7cb1e4 |
+| 4.5.4.4.1 | Aligned yields Sources by the seven projected fields | 4.5.4.4 | 3 | astra-w21 | low | S | ReaderLookupSupport2752 §2 at bramcohen/astra-w21-measure fac7cb1e4 |
+| 4.5.4.4.1.1 | Compute the ordered quotient vector at increasing indices 144 through 179 | 4.5.4.4.1 | 3 | astra-w21 | low | S | ReaderLookupSupport2752 §2 at bramcohen/astra-w21-measure fac7cb1e4 |
+| 4.5.4.4.2 | Compare each saved value with the actual callback memory and apply savedIff to obtain SavedLink | 4.5.4.4 | 3 | astra-w21 | low | S | ReaderLookupSupport2752 §2 at bramcohen/astra-w21-measure fac7cb1e4 |
+| 4.5.4.4.2.1 | Evaluate profile equality and the stored field projection at each valid saved slot | 4.5.4.4.2 | 3 | astra-w21 | low | S | ReaderLookupSupport2752 §2 at bramcohen/astra-w21-measure fac7cb1e4 |
+| 4.5.4.4.3 | Match each present projection to the selected issued receipt using only its allowed grants | 4.5.4.4 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §§1–3 at bramcohen/astra-w21-measure fac7cb1e4 |
+| 4.5.4.4.3.1 | Compare two issued receipts by the common ancestry, current ticket and visible cuts | 4.5.4.4.3 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §§1–3 at bramcohen/astra-w21-measure fac7cb1e4 |
+| 4.5.4.4.3.2 | Check earlier grants and unissued table entries use no ungranted field in their presence test | 4.5.4.4.3 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §§1–3 at bramcohen/astra-w21-measure fac7cb1e4 |
 | 4.5.5 | ofCatalog derives PriorEvidence on agreeing active signing prefixes from 4.5.1, 4.5.3 and 4.5.4 | 4.5 | 5 | astra-w21 | med | S | ReaderInstalledCatalogGrid2752 ofCatalog (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.5.1 | Recover the paid callback, actual issued key and retained first state via loggedPaidHit | 4.5.5 | 5 | astra-w21 | low | S | ReaderInstalledCatalog2752 loggedPaidHit (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.5.1.1 | Strengthen the paired receipt to retain the initial forward descent and the held values | 4.5.5.1 | 5 | astra-w21 | med | S | ReaderInstalledReceiptSplit2752 linkedReceipts (bramcohen/astra-w21-measure 113930c70) |
@@ -2091,9 +2128,9 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 4.5.6.5.1 | Compare the actual optional boot scan with memberScan | 4.5.6.5 | 5 | astra-w21 | high | M | Uniform2752NonceTopInstalled scanOfMembers (bramcohen/astra-w22-nonce 16bdc0301) |
 | 4.5.6.5.2 | activeTop upgrades the defaulted scan to a successful pair on an active sign | 4.5.6.5 | 5 | astra-w21 | low | S | ReaderInstalledRunGrid2752.activeTop at bramcohen/astra-w22-nonce 16bdc0301 |
 | 4.5.6.5.2.1 | Split the optional scan and exclude none by the active signing predicate | 4.5.6.5.2 | 5 | astra-w21 | low | S | ReaderInstalledRunGrid2752.activeTop at bramcohen/astra-w22-nonce 16bdc0301 |
-| 4.5.6.5.3 | Migrate ofCatalog from the all-column successful scan to activeTop after selecting the signing prefix | 4.5.6.5 | 1 | astra-w21 | med | S | ReaderInstalledRunGrid2752.activeTop at bramcohen/astra-w22-nonce 16bdc0301 |
-| 4.5.6.5.3.1 | Rewrite the actual trial key and hash at the active member and apply activeTop before orderWitness | 4.5.6.5.3 | 1 | astra-w21 | low | S | ReaderInstalledRunGrid2752.activeTop at bramcohen/astra-w22-nonce 16bdc0301 |
-| 4.5.6.5.3.1.1 | Check the routed rows preserve scanInput and activeTop at the same inverse index | 4.5.6.5.3.1 | 0 | astra-w21 | low | S | searched, none |
+| 4.5.6.5.3 | Migrate ofCatalog from the all-column successful scan to activeTop after selecting the signing prefix | 4.5.6.5 | 3 | astra-w21 | med | S | ReaderLookupSupport2752 §4 at bramcohen/astra-w21-measure fac7cb1e4 |
+| 4.5.6.5.3.1 | Rewrite the actual trial key and hash at the active member and apply activeTop before orderWitness | 4.5.6.5.3 | 3 | astra-w21 | low | S | ReaderLookupSupport2752 §4 at bramcohen/astra-w21-measure fac7cb1e4 |
+| 4.5.6.5.3.1.1 | Check the route update preserves scanInput pair and activity at each member | 4.5.6.5.3.1 | 1 | astra-w21 | low | S | ReaderLookupSupport2752 §4 at bramcohen/astra-w21-measure fac7cb1e4 |
 | 4.5.6.6 | atDest identifies the chosen destination and lastTableAt | 4.5.6 | 1 | astra-w21 | low | S | ReaderInstalledKey2752 lastTableAt (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.6.6.1 | Evaluate the choice of dest on the expanded copy | 4.5.6.6 | 1 | astra-w21 | low | S | ReaderInstalledKey2752 lastTableAt (bramcohen/astra-w21-measure 113930c70) |
 | 4.5.6.7 | keyAt recovers the actual secret from base | 4.5.6 | 1 | astra-w21 | med | S | Uniform2752NonceReaderPopulation readerPopulation (bramcohen/astra-w22-nonce 16bdc0301) |
@@ -2101,7 +2138,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 4.5.6.8 | coins agree between two trials with equal base | 4.5.6 | 1 | astra-w21 | med | S | Uniform2752NonceReaderPopulation readerPopulation (bramcohen/astra-w22-nonce 16bdc0301) |
 | 4.5.6.8.1 | Compare private coin projections after inverse indexing | 4.5.6.8 | 1 | astra-w21 | med | S | Uniform2752NonceReaderPopulation + NonceCensus2752 §5.1.2.4 (bramcohen/astra-w22-nonce 16bdc0301) |
 | 4.5.6.9 | menus supplies MenuRows at the routed rows via section 5 | 4.5.6 | 1 | astra-w21 | high | M | Uniform2752NoncePoolComplete completePopulation (bramcohen/astra-w22-nonce 16bdc0301) |
-| 4.5.6.9.1 | Compare the routed and original menu projections with the actual rebuilt menu | 4.5.6.9 | 0 | astra-w21 | high | M | Uniform2752NoncePoolComplete completePopulation (bramcohen/astra-w22-nonce 16bdc0301) (premise only, proof searched, none) |
+| 4.5.6.9.1 | Instantiate the menu supplier on the already routed rows and the resulting snapshot | 4.5.6.9 | 1 | astra-w21 | high | M | ReaderLookupSupport2752 §4 at bramcohen/astra-w21-measure fac7cb1e4 |
 | 4.6 | Room for the installed Sampling.Template at every key, coin and D-table, used by 5.1.2.5 | 4 | 1 | astra-w21 | high | L | SignLogInstalledGridSource2752 §6 + SignLogInstalledGridColumn2752 (bramcohen/astra-w21-measure 113930c70) |
 | 4.6.1 | ColumnLaw.law gives the unfiltered joint coin/table count times card (Tables D) | 4.6 | 1 | astra-w21 | high | L | SignLogInstalledGridSource2752 capacity argument, actual coupling open (bramcohen/astra-w21-measure 113930c70) |
 | 4.6.1.1 | Define sample on the whole carrier with no conditioning on eligibility | 4.6.1 | 1 | astra-w21 | high | M | SignLogInstalledGridSource2752 capacity argument, actual coupling open (bramcohen/astra-w21-measure 113930c70) |
@@ -2152,6 +2189,13 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 4.6.3.5.2 | Bound the eligible count by the full count in 4.6.1 by dropping the eligibility indicator | 4.6.3.5 | 3 | astra-w21 | low | S | SignLogInstalledGridSource2752 §6 count equations (bramcohen/astra-w21-measure 113930c70) |
 | 4.6.4 | ColumnLaw.room extends the prescribed bound to every suffix length | 4.6 | 5 | astra-w21 | low | S | SignLogInstalledGridColumn2752 ColumnLaw.room + SignLogInstalledGridCapacity2752 (bramcohen/astra-w21-measure 113930c70) |
 | 4.6.4.1 | Multiply both counts by the same tape cardinality and cancel the uniform table factor | 4.6.4 | 5 | astra-w21 | low | S | SignLogInstalledGridColumn2752 ColumnLaw.room + SignLogInstalledGridCapacity2752 (bramcohen/astra-w21-measure 113930c70) |
+| 4.6.5 | Overlay resampling preserves each eligible coin/table mass given single-free-word stability | 4.6 | 4 | astra-w21 | med | S | NonceCylinder2752 at bramcohen/astra-w22-nonce 7a6489a3d |
+| 4.6.5.1 | Compute the involution by swapping the same free words twice | 4.6.5 | 4 | astra-w21 | low | S | NonceCylinder2752 at bramcohen/astra-w22-nonce 7a6489a3d |
+| 4.6.5.2 | Sum each pair orbit with its preserved mass and count the unconstrained second table | 4.6.5 | 4 | astra-w21 | low | S | NonceCylinder2752 at bramcohen/astra-w22-nonce 7a6489a3d |
+| 4.6.5.3 | Compare assignments within the final mask cylinder, preserving eligibility and all additional recorded sets | 4.6.5 | 1 | astra-w21 | high | M | NonceCylinder2752 at bramcohen/astra-w22-nonce 7a6489a3d + ReaderPhysicalSupport2752 |
+| 4.6.5.3.1 | Establish constant E on the initial cylinder before selecting active records | 4.6.5.3 | 1 | astra-w21 | high | M | NonceCylinder2752 at bramcohen/astra-w22-nonce 7a6489a3d + ReaderPhysicalSupport2752 |
+| 4.6.5.3.2 | Compare support sets by the shared present ranks of eligible readings | 4.6.5.3 | 1 | astra-w21 | high | M | NonceCylinder2752 at bramcohen/astra-w22-nonce 7a6489a3d + ReaderPhysicalSupport2752 |
+| 4.6.5.3.3 | Recover inactive vectors including duplicate failures from the retained tuple | 4.6.5.3 | 1 | astra-w21 | high | M | NonceCylinder2752 at bramcohen/astra-w22-nonce 7a6489a3d + ReaderPhysicalSupport2752 |
 
 ## 5. Nonce, injection and verifier release
 
@@ -3690,7 +3734,23 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 8.1.1.3 | Use the same initial raw tree and tape in the trial and grid | 8.1.1 | 1 | w12 | med | M | bramcohen/astra-w21-measure `a7220268a` ReaderInstalledProducer2752 and bramcohen/astra-w21-measure `54313f539` ReaderMeasureGrid2752 |
 | 8.1.1.4 | Identify the trial event E with gridIEP at every index | 8.1.1 | 1 | w12 | med | M | bramcohen/astra-w21-measure `a7220268a` ReaderInstalledProducer2752 and bramcohen/astra-w21-measure `54313f539` ReaderMeasureGrid2752 |
 | 8.1.2 | Use the trial counter N = Q−6 after accounting for the padded tree | 8.1 | 5 | w12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 |
-| 8.1.2.1 | Use the capped signing floor at every successful invocation | 8.1.2 | 5 | w12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 |
+| 8.1.2.1 | Apply the capped floor at successful invocations, using the same program and domain | 8.1.2 | 5 | w12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 and §7 |
+| 8.1.2.1.1 | Supply OwnerWithDecode by composing the physical front, charged walk and return for the matched payment | 8.1.2.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
+| 8.1.2.1.1.1 | Recover ScanAt at the old state | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
+| 8.1.2.1.1.2 | Identify selectPhys on the indexed word | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
+| 8.1.2.1.1.3 | Preserve Paying to the decode entry | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
+| 8.1.2.1.1.4 | Track the 310 and 424 step indices to the decoded state | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
+| 8.1.2.1.1.5 | Identify Ring with residual counters 2^25−(i+1) and 26−(j+1) | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
+| 8.1.2.1.1.6 | Supply Tables at the ring state | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
+| 8.1.2.1.1.7 | Use physical_tight to produce the Start state | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
+| 8.1.2.1.1.8 | Produce the charged owner walk for all hash replies, even without a successful list | 8.1.2.1.1 | 1 | w12 | high | L | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 and LogCapOwnerMeter2752.md |
+| 8.1.2.1.1.9 | Use close to turn Returned into Cut | 8.1.2.1.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
+| 8.1.2.1.1.9.1 | Use selected_segment on SelectedReturn | 8.1.2.1.1.9 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
+| 8.1.2.1.1.9.2 | On Retry identify the height link PC | 8.1.2.1.1.9 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
+| 8.1.2.1.1.9.3 | Carry the stack register value 0x18d0 | 8.1.2.1.1.9 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
+| 8.1.2.1.1.9.4 | Check status zero or four before retry.back and exit | 8.1.2.1.1.9 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
+| 8.1.2.1.1.10 | Add 807293 + 1938936 + 0 = 2746229 | 8.1.2.1.1 | 2 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
+| 8.1.2.1.1.11 | Add 32881286 + 655300207 + 84945 = 688266438 | 8.1.2.1.1 | 2 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
 | 8.1.2.2 | Apply counted with the key generation evaluation and call floor | 8.1.2 | 5 | w12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 |
 | 8.1.2.3 | Bound the padded evaluation length by N | 8.1.2 | 5 | w12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 |
 | 8.1.2.4 | Identify the terminal history at N by Trial.terminal | 8.1.2 | 5 | w12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 |
@@ -3732,6 +3792,19 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 8.2.7.4 | Use InstalledAt.kept at every retained place | 8.2.7 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentPanel2752 |
 | 8.2.7.5 | Produce PaymentsB at every reached physical selection | 8.2.7 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentPanel2752 |
 | 8.2.7.5.1 | Apply paidSplit with the banked input | 8.2.7.5 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentPanel2752 |
+| 8.2.7.5.1.1 | Obtain the physical launch from TopBank by physicalLaunchGoal | 8.2.7.5.1 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentSplit2752 |
+| 8.2.7.5.1.2 | Apply launchSplit to the arrival on the same execution | 8.2.7.5.1 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentSplit2752 |
+| 8.2.7.5.1.2.1 | Use chain to distinguish a caller zero from a RingCut | 8.2.7.5.1.2 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentSplit2752 |
+| 8.2.7.5.1.2.2 | Project arrival, Back, status, bank size and failure from Zero.facts | 8.2.7.5.1.2 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentSplit2752 |
+| 8.2.7.5.1.2.3 | Apply ringSplit to the RingCut | 8.2.7.5.1.2 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentSplit2752 |
+| 8.2.7.5.1.2.3.1 | Extract the incoming prefix and nextReady from RingCut.facts | 8.2.7.5.1.2.3 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentSplit2752 |
+| 8.2.7.5.1.2.3.2 | Use the same first seek for Front and OrdinaryRows as in 8.3.2 | 8.2.7.5.1.2.3 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentSplit2752 |
+| 8.2.7.5.1.2.3.3 | Apply Front.receipts to those exact witnesses | 8.2.7.5.1.2.3 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentSplit2752 |
+| 8.2.7.5.1.2.3.4 | On selection retain both prefixes and the selected witness | 8.2.7.5.1.2.3 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentSplit2752 |
+| 8.2.7.5.1.2.3.5 | On failure use zeroCaller to recover the owner row | 8.2.7.5.1.2.3 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentSplit2752 |
+| 8.2.7.5.1.2.3.6 | Transport ring_frame through frameAtReturn and retain the bank bound | 8.2.7.5.1.2.3 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentSplit2752 |
+| 8.2.7.5.1.3 | Use launchVisit and compose_eval to identify failedStage on the failure arm | 8.2.7.5.1 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentSplit2752 |
+| 8.2.7.5.1.4 | Keep the original offer state and terminal state on the success arm | 8.2.7.5.1 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentSplit2752 |
 | 8.2.7.5.2 | On failure provide the Back witness, zero return and stage failure | 8.2.7.5 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentPanel2752 |
 | 8.2.7.5.3 | On success retain the actual ReturnedOffer and its arrival | 8.2.7.5 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentPanel2752 |
 | 8.2.7.5.4 | Apply FieldsAtReturn to the observed tail and retained place | 8.2.7.5 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentPanel2752 |
@@ -3765,6 +3838,16 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 8.3.4.6 | Recover the route byte at 0x144c | 8.3.4 | 5 | w12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingRead2752 |
 | 8.3.5 | Pass the two zero upper nonce words by Held.rowNonce | 8.3 | 5 | w12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingRead2752 |
 | 8.3.6 | Supply the two shallow marks and the low nonce from the same menu witness | 8.3 | 1 | w12 | high | M | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingRead2752.md and section 2 |
+| 8.4 | Keep owner progress and the caller exit on one finite retained trace | 8 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentOwner2752 |
+| 8.4.1 | Supply ScanAt at the indexed input | 8.4 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentOwner2752 |
+| 8.4.2 | Carry the arrival to the final state | 8.4 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentOwner2752 |
+| 8.4.3 | Require the actual halt | 8.4 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentOwner2752 |
+| 8.4.4 | Supply the four transitions of the owner walk | 8.4 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentOwner2752 |
+| 8.4.4.1 | Initialize J at the first owner state | 8.4.4 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentOwner2752 |
+| 8.4.4.2 | Show each seek is a positive segment ending at CallerExit or O | 8.4.4 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentOwner2752 |
+| 8.4.4.3 | At O prove Ready and OwnerFrame with the owner caller link | 8.4.4 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentOwner2752 |
+| 8.4.4.4 | After a resuming callback restore J at its actual endpoint | 8.4.4 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentOwner2752 |
+| 8.4.5 | Split the result into owner failure with zero register or Chosen with arrival | 8.4 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentOwner2752 |
 
 ## 9. Comparisons between trials
 
