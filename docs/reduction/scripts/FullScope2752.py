@@ -7,6 +7,7 @@ import re
 import sys
 
 DIGEST = {
+    'arithmetic': '687954385c70a6d96a46ec8c516ebe793d9c08ed79ccd4520adcb10e3a824586',
     'checked.tsv': '928550a8ab0a6dd12a75d8dba96ce218b1b09d3331497f34d87f2bc73d239da7',
     'cuts': '095f2f2861e65ee1691c1627fe6db1e7b5f71e68ae9b2c683d1321d3b38f1f09',
     'edges': '3aacc37dd5712f2ef4ab8221c16061c3607d1845510e8aa195a4a38aef17a2f6',
@@ -185,6 +186,16 @@ def estimate(root, steps):
     return tags,ledger,counts,stats,rates,calibration,residual
 
 
+def tariff_check(root):
+    data = load(root,'arithmetic')
+    suffixes = ['', 'Data'] + [f'{j:02}' for j in range(1,19)]
+    assert len(data)==20 and {r[0] for r in data}=={'Uniform2752RetainedArithmetic'+s for s in suffixes}
+    cpu = sum(float(r[4])+float(r[5]) for r in data)
+    peak = max(int(r[6]) for r in data)
+    assert round(cpu,2)==7199.76 and peak==4982816768
+    print('Tariff split', sum(int(r[2]) for r in data), round(cpu,2), peak)
+
+
 def totals(result):
     tags, cost, counts, stats, rates, calibration, residual = result
     # Shared sensitivity rank at 5%, 50% and 95%. Full costs include
@@ -196,15 +207,21 @@ def totals(result):
         replay = (.15,.30,1.)[i]
         efficiency = (.98,.90,.72)[i]
         core = (46911215-12288)*(1-dead)*(1-layout)+12288
-        fixed = 114442.56-1325.22+2*(1348.24,1448.12,1799.90)[i]
+        fixed = 114442.56-11623/2+7199.76-1325.22+2*(1348.24,1448.12,1799.90)[i]
         # Every residual bundle has 16 members in the launch allowance.
         extra = residual + 9.4*((9277+15)//16)
         base = fixed*(.86,1.,1.4)[i] + extra*(.55,1.,2.0)[i]
         paper = cost['paper']
         written = cost['written']
         imports = cost['imports']
+        # The guarded subset has a specific central cut. Leave the
+        # wider substitution scenarios intact for the two tails.
+        import_size = imports[0]+6449+218
+        support = (import_size*.35,
+                   17043139+(import_size-17088231)*(1-dead),
+                   import_size*1.4)[i]
         add = (paper[0]*(.5,1.,3.)[i]+written[0]*(.9,1.,1.25)[i]
-               +imports[0]*(.35,1-dead,1.40)[i])
+               +support)
         work = (paper[1]*(.35,1.,5.)[i]+written[1]*(.5,1.,2.)[i]
                 +imports[1]*(.35,1.,2.5)[i])
         checked = base+work
@@ -383,3 +400,5 @@ if __name__ == '__main__':
         reach(Path(sys.argv[1]), steps)
     if '--support' in sys.argv[2:]:
         support_audit(Path(sys.argv[1]), steps, Path(sys.argv[sys.argv.index('--support')+1]))
+    if '--tariff' in sys.argv[2:]:
+        tariff_check(Path(sys.argv[1]))

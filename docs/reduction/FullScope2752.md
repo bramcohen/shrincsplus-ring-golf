@@ -157,8 +157,15 @@ overlap support modules.
 Use the stripped source length on each file, and a pruning
 discount only on the support subtotal. For 22 unresolved names
 reserve the median of 394 measured miscellaneous files, 3,029 B
-and 3.13 clipped seconds each plus launch. Include the W2 passing
-patch at 9837027a0 once at 202 B before pruning. Both are guesses.
+and 3.13 clipped seconds each plus launch. Include the two W2
+reader patch increments at 9837027a0 and 3ad7f2a43 once at 202
+and 218 raw B before pruning. The latter changes PassingMachine
+by −59 B and VerifierRelease by +277 B. Use raw increments as
+layout proxies. Include 6,449 layout B for the tariff split below.
+Use [the guarded pass](SupportCuts2752.md) on 17,088,231 B,
+leaving 17,043,139 B. Apply the transferable discount only to
+the remaining 27,409,165 B, giving 37,057,112 B combined.
+The tail scenarios allow the support graph itself to change.
 Of the 5,255 resolved files 841 have matched timings. For the
 rest scale the median class body by stripped length divided by
 the S rate, plus one sixteenth of a launch. Borrow R for
@@ -171,7 +178,8 @@ takes the weakest evidence among its files.
 
 ## CPU and uncertainty
 
-Start with the partial 114,442.56 CPU s scenario. Remove the
+Start with the partial 114,442.56 CPU s scenario. Apply the G2
+correction below, then remove the
 1,325.22 s failure placeholder. For C and E use two copies of
 the median successful scalar sibling CPU among A, B and D
 (1,348.24, 1,448.12 and 1,799.90 seconds). This assumes viable
@@ -196,7 +204,7 @@ The low case assumes large obsolete support trees disappear.
 |---|---:|---:|---:|
 | Existing declaration removal | 40% | 12.6/46.7 | 0% |
 | Existing layout removal on remainder | 7% | 2.59/46.7 | 3% |
-| Source multiplier for paper, written, imports | .5, .9, .35 | 1, 1, 1−12.6/46.7 | 3, 1.25, 1.4 |
+| Source multiplier for paper, written, imports | .5, .9, .35 | 1, 1, guarded then 1−12.6/46.7 | 3, 1.25, 1.4 |
 | Replacement CPU per scalar | 1348.24 | 1448.12 | 1799.90 |
 | CPU multiplier for partial after replacement, residual | .86, .55 | 1, 1 | 1.4, 2 |
 | CPU multiplier for paper, written, imports | .35, .5, .35 | 1, 1, 1 | 5, 2, 2.5 |
@@ -323,7 +331,45 @@ Keep the checked row prices unchanged and apply one adjustment
 to their total including baseline and imports. With serial export E
 and serial replay R held fixed, elapsed time falls by
 kT/(2 × efficiency) if exclusive idle is unchanged. At the guessed
-k of 0.30 the saving is 46,090 CPU s and 25,606 wall s. Build CPU
-becomes 107,543 s. The two serial phases still total 92,180 s.
+k of 0.30 the saving is 46,506 CPU s and 25,837 wall s. Build CPU
+becomes 108,515 s. The two serial phases total 93,013 s.
 This option changes no security budget. The kernel share, export
 and replay need independent profiling.
+
+## Correcting the historical G2 charge
+
+HeavySchedule2752 at a1e4b58db uses two passes for its
+1,220 + 9,302 + 3,238 s. The corresponding per-pass figures
+are 610, 4,651 and 1,619. Its front estimate covers selection
+and transport while HeavyGateEstimate2752 explicitly excludes
+tariff production. Treat the 2,137 s trade in GateVerdict2752
+as reducing both passes equally. Use (13,760 − 2,137)/2 =
+5,811.50 s as the checked build proxy and price replay separately.
+The proxy rate came from a kernel benchmark. Both the elaboration
+share and the applicability of the rate remain uncertain.
+
+The 5,462,506 raw B RetainedArithmetic file at 1b6c24256 has
+the same blob as the parent of ea9004631. That split introduces
+a data module, eighteen sequential checks of 34 pairs each
+(two directions) and an umbrella module. Together they occupy
+5,469,105 raw B and 5,454,226 layout B against 5,447,777 layout
+B originally. Keep the original graph for the guarded analysis,
+which already protects the monolith. Add just the layout difference.
+
+Twenty successful archived process records match the twenty
+split blobs. Their total user plus system time is 7,199.76 s
+including launches. Peak RSS is 4,982,816,768 B. Use this cost once
+for production and checking of the tariff literals and equalities
+in the checked estimate. The old generic H-class pricing already
+suppressed the monolith. Net change to the checked baseline is
+7,199.76 − 5,811.50 = 1,388.26 CPU s. The serial dependency
+limits parallelism within this chain. Concurrent unrelated work
+is assumed available. No new peak or parallelism credit is taken.
+
+Append `--tariff` to the replay command with the pinned arithmetic
+extract. Filter the original archived successful process records by
+the Uniform2752RetainedArithmetic prefix in manifest order, one
+space between module, Git blob, raw bytes, wall, user, system,
+peak bytes and trace. Verify the blob against ea9004631 and the
+source hash and trace against the job manifest. The checker
+verifies the digest, twenty names and timing arithmetic.
