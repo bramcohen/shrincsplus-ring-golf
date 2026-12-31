@@ -74,6 +74,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.63 | S Alias29WaveNumbers and WaveGaps generated witnesses | 2 | astra-w19 | medium | ReaderWaveForms2752.md and scripts/ReaderWaveForms2752.py | 0 | −13000 | +5 |
 | W19.64 | S HeaderNumeric power intervals after W19.61 | 2 | astra-w19 | high | ReaderHeaderInterval2752.md and scripts/ReaderHeaderInterval2752.py | 0 | +6000 | 0 |
 | W19.65 | S Alias29Sections sectionAt proofs after ImageSharing | 2 | astra-w19 | medium | ReaderSectionForms2752.md and scripts/ReaderSectionForms2752.py | 0 | −14000 | +3 |
+| W19.66 | S three retained Alias29Images words after ImageSharing | 2 | astra-w19 | medium | ReaderImageWords2752.md and scripts/ReaderImageWords2752.py | 0 | −24000 | +4 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
