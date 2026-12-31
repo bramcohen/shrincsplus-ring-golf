@@ -21,12 +21,12 @@ def requests (r : Y → Option (D × Label)) (j : D) (u : Label) :=
 def part (a : Y → ℚ) (r : Y → Option (D × Label)) (j : D) (u : Label) :=
   ∑ i ∈ requests r j u, a i
 
-def wins (x : D → Label) (c : ℚ) : Option (D × Label) → ℚ
+def winningMass (x : D → Label) (c : ℚ) : Option (D × Label) → ℚ
   | none => 0
   | some (j,u) => if u = x j then c else 0
 
 theorem winningPart (x : D → Label) (a : Y → ℚ) (r : Y → Option (D × Label)) :
-    (∑ j, part a r j (x j)) = ∑ i, wins x (a i) (r i)
+    (∑ j, part a r j (x j)) = ∑ i, winningMass x (a i) (r i)
 
 theorem livePart (a : Y → ℚ) (r : Y → Option (D × Label)) :
     (∑ j, ∑ u, part a r j u) = ∑ i, if (r i).isSome then a i else 0
@@ -37,7 +37,7 @@ theorem flow_average (E : D → Finset Label) (small : ∀ j, (E j).card ≤ 24)
     (flow : ∀ x ∈ box E, ∀ j u, u ∈ allowed E j →
       let y := Function.update x j u
       CanMove (K x) (K y) (requests (r x) j (x j)) (requests (r y) j (x j))) :
-    (∑ x ∈ box E, weight E x * ∑ i, wins x (K x i) (r x i)) ≤
+    (∑ x ∈ box E, weight E x * ∑ i, winningMass x (K x i) (r x i)) ≤
       (∑ x ∈ box E, weight E x * ∑ i, if (r x i).isSome then K x i else 0) * ceiling
 ```
 
