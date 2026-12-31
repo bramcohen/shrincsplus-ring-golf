@@ -65,12 +65,19 @@ def VectorCache (c : Member F T a D R → Supplier.Cache) : Prop :=
   ∀ t, Count.Vectors.Uses (ordinaryVector rows t) (c t) ∧
     ∀ p, ¬ (rows t).menu.active p → RecordsLeaf (rows t).menu p
 
-theorem ranksOfVector (secret : C → SecretKey)
+theorem ranksOfOffer (secret : C → SecretKey)
     (dest : ∀ y, destination splitAt perm ψ sd cover r idx y =
       lastTableAt (installedDraw rows Q sites back) y)
     (keyAt : ∀ y, secret (idx y).1 = key y.2.1 y.2.2)
     (ev : CacheEvidence rows Q sites back inside (fun z => (idx z).1))
-    (cache : VectorCache rows ev.cache) :
+    (record : ∀ t p, ¬ (rows t).menu.active p → RecordsLeaf (rows t).menu p)
+    (get : ∀ (z : carrier rows Q sites × Half × Half)
+      (u : (installedDraw rows Q sites back).usable z.1) (p : P),
+      let t := indexAt rows Q sites back ⟨z.1,u⟩
+      let w := runTrial rows Q sites back inside z
+      ¬ (rows t).menu.active p → Offered w.sk w.h p →
+      Count.vectorAt p (Count.physicalZeros w.sk w.h p) w.h = ordinaryVector rows t p →
+      (ev.cache t).success p ∧ Count.Extracts (ev.cache t) p (ordinaryVector rows t p)) :
     InactiveRanks rows Q sites back inside splitAt perm ψ sd cover r idx hb secret ev := by
   intro z u p j atP off
   let B := installedDraw rows Q sites back
@@ -100,16 +107,30 @@ theorem ranksOfVector (secret : C → SecretKey)
   have keep : Keeps G D w.h := lastKeeps B ω z.2.1 z.2.2
   have off' : ¬ (compiled rows Q t).menu.active p := off
   have replay : Count.vectorAt p (Count.physicalZeros w.sk w.h p) w.h = ordinaryVector rows t p :=
-    inactiveVector attach keep hb off' ((cache t).2 p off)
-  have use := (cache t).1
-  have yes := Count.Vectors.atOffer (ordinaryVector rows t) p (atPlaceOffer w rfl rfl atP) replay
-  have ext := Count.Vectors.extract (ordinaryVector rows t) p use yes
+    inactiveVector attach keep hb off' (record t p off)
+  obtain ⟨yes,ext⟩ := get z u p off (atPlaceOffer w rfl rfl atP) replay
   have zEq : Count.physicalZeros w.sk w.h p = siteZeros G locator p := actualZeros attach keep hb p
   have arg : (fun i => w.h (ringQuery (packets p (siteZeros G locator p) i))) = v :=
     funext (fun i => (table _).trans (actual i).symm)
   have words : (fun a => w.h (ringQuery a)) = g.word z := funext table
   rw [← replay,Count.vectorAt,zEq,arg,words] at ext
-  exact ⟨(use.1 p).mpr yes,ext⟩
+  exact ⟨yes,ext⟩
+
+#print axioms ranksOfOffer
+
+theorem ranksOfVector (secret : C → SecretKey)
+    (dest : ∀ y, destination splitAt perm ψ sd cover r idx y =
+      lastTableAt (installedDraw rows Q sites back) y)
+    (keyAt : ∀ y, secret (idx y).1 = key y.2.1 y.2.2)
+    (ev : CacheEvidence rows Q sites back inside (fun z => (idx z).1))
+    (cache : VectorCache rows ev.cache) :
+    InactiveRanks rows Q sites back inside splitAt perm ψ sd cover r idx hb secret ev := by
+  refine ranksOfOffer rows Q sites back inside splitAt perm ψ sd cover r idx hb secret dest
+    keyAt ev (fun t => (cache t).2) ?_
+  intro z u p t w _ out replay
+  have use := (cache t).1
+  have yes := Count.Vectors.atOffer (ordinaryVector rows t) p out replay
+  exact ⟨(use.1 p).mpr yes,Count.Vectors.extract (ordinaryVector rows t) p use yes⟩
 
 #print axioms ranksOfVector
 end SignedRow
