@@ -19,3 +19,9 @@ The first table snapshot SHA256 is dae3f3c3d85bebae2657b46b7cbab9012196f32332ad0
 Run scripts/NonceFreshIncrement2752.py with the I16 REPORT at 04cc3692e, the new timing TSV and a fresh incremental path. This snapshot adds 38 exact matches to the previous 305, leaving 7885 unknowns. The additional clipped sum is 3.62 seconds. Increment SHA256 1ce4173eb3d1dfb63d9085ed7b57a660db01a8b26e80a6bbc08569d256b1187f. Later increments produced against the same frozen I16 reference replace this increment rather than accumulating. No change to the census projection here.
 
 W22.I21 | Fresh process timing coverage | stage 2 | astra-w22 | high extrapolation risk | this note | 0 μG | 0 incremental B | 0 incremental CPU s.
+
+## Control and axiom audit
+
+At e6ad88d47 each of the 17 original files differs from its parent only by the final probe marker. Removing those markers and applying the recorded section wrapper order with a first-use external import union reconstructs WholePilotB003 at 4fd523b6f byte for byte. This verifies the source comparison before considering timing. The job logs contain all 147 expected axiom reports. Of these, 79 require none, 3 use propext, 4 use propext and Quot.sound, and 61 use all three standard axioms. No other axiom was reported. Run scripts/NonceFreshAxioms2752.py with the queue builds directory and a fresh output path for the module, declaration and axiom table, SHA256 b3641cf1ffc7573ac89f57a75f469354da24e7c92421aef4f7f8335255ca043e.
+
+Compare CPU with the two prior predictions in WholePilot2752 at 4fd523b6f. The larger TR7 estimates of 42.10, 86.34 and 147.88 differ from observed B003, B032 and B009 by +61.63, −28.67 and +382.02 seconds respectively (actual minus predicted). B009 consumed 5.11 times B003 CPU despite 36% of its source size. Treat these as selected cases. They do not estimate population rates.
