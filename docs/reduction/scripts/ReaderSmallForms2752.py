@@ -43,14 +43,21 @@ end {ns}
 
 
 digest = sha256()
-old = inputs = bodies = 0
+old = inputs = bodies = prefixes = suffixes = 0
 for n in range(1,29):
     path = f"315d20a4c:src/Uniform2754SmallV{n}.lean"
     src = subprocess.check_output(["git","show",path],text=True)
     word = re.search(r"t16_11 : Nat := (0x[0-9a-f]+)",src)[1]
-    assert render(n,word) == src
+    radix = 1 << 256
+    prefix = int(word,16) % radix**4
+    count = max(n-3,0)
+    expanded = prefix + (1 << 244)*radix**4*((radix**count-1)//(radix-1))
+    assert f"{expanded:#x}" == word
+    assert render(n,f"{expanded:#x}") == src
+    prefixes += len(f"{prefix:#x}")
+    suffixes += count
     digest.update(src.encode())
     old += len(src.encode())
     inputs += len(word)
     bodies += len(src[src.index('private def t16_10'):src.index('#print axioms pass0')].encode())
-print(old,inputs,old-inputs,bodies,digest.hexdigest())
+print(old,inputs,old-inputs,bodies,prefixes,suffixes,digest.hexdigest())
