@@ -61,6 +61,27 @@ def diagonal(row,p,q):
     return answer[::-1]
 
 
+def packed(z,N,p,q):
+    assert p <= 4*q and max(5,p+q)**N * (1 << 258) < B
+    r = 600*N
+    pure = 0
+    for i in range(N,-1,-1):
+        pure = (pure << 600) + (z >> r)
+        if i:
+            z = ((z >> 600)+4*z) % (1 << r)
+            r -= 600
+            stats["packed pure"] += 1
+    answer = []
+    for i in range(N,-1,-1):
+        answer.append(pure%B)
+        if i:
+            y = ((4*q-p)*(pure >> 600)+p*pure) % (1 << (600*i))
+            assert y % 4 == 0
+            pure = y >> 2
+            stats["packed mixed"] += 1
+    return answer[::-1]
+
+
 def advance(n,u,date,word):
     skip = 4 if date == 0 else {16:3,32:2,64:1}[u] if date == 1 else 0
     b = 16 - 2**skip
@@ -92,6 +113,7 @@ def advance(n,u,date,word):
             row.append(raw)
         target = 0
         fast = diagonal(row,p,q)
+        assert packed(z,N,p,q) == fast
         for w in range(N+1):
             limb = ((1+4*B)**w * (q+p*B)**(N-w)*z >> (600*N))%B
             assert limb == fast[w]
