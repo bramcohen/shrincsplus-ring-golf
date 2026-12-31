@@ -159,20 +159,60 @@ signer_peaks(Path(sys.argv[3]))
 print('measured',sum(rss[m]>0 for m in g),sum(rss[m]>7*G for m in g),sum(max(0,rss[m]-7*G) for m in g)/G)
 print('top',sorted([(round(rss[m]/G,3),m) for m in g],reverse=True)[:9])
 print('raw',len(graph),sum(sizes[m] for m in graph),len(g.keys()-core))
-# Split before complete rows, leaving both original validation theorems in their old files.
-for end,token,index in [('EndExact78Closed2752','  [',26),('FusionEarly34DataClosed2752','private def g',140)]:
-    m='Uniform2754RimArithmetic'+end
-    text=git('show','315d20a4c:src/'+m+'.lean')
-    assert len(text.encode())==sizes[m]
-    offsets=[hit.start() for hit in re.finditer('^'+re.escape(token),text,re.M)]
-    assert len(offsets)==(79 if index==26 else 280)
-    prefix=m+'Head'
-    assert prefix not in g
-    sizes[prefix]=len(text[:offsets[index]].encode())+1024
-    sizes[m]-=sizes[prefix]-2048
-    g[prefix]=g[m].copy()
-    g[m].add(prefix)
-    print('split',m,sizes[prefix],sizes[m])
+# Source-aligned shards for the six large numerical files.
+def split_tables():
+    prefix='Uniform2754RimArithmetic'
+    product='Uniform2752FinalPProduct'
+    specs=[
+        (prefix+'EndExact78Closed2752',r'^  \[',79),
+        (prefix+'FusionEarly34DataClosed2752',r'^private def g',280),
+        (prefix+'EndIntervalFresh28',r'^private def g',232),
+        ('Alias29CachedRows',r'^def tab\d+ : Cache',41),
+        (product+'FullLowDefs',r'^/-- Balanced depth|^    \(\.node ',None),
+        (product+'EBankDefs',r'^  \| \d+, \d+, \d+, \d+ => \[',234)]
+    for m,pattern,count in specs:
+        text=git('show','315d20a4c:src/'+m+'.lean')
+        assert len(text.encode())==sizes[m]
+        hits=list(re.finditer(pattern,text,re.M))
+        if count is None:
+            hits=[hit for hit in hits if hit[0].startswith('/') or 8245<text.count('\n',0,hit.start())+1<16439]
+        assert len(hits)==(8 if count is None else count)
+        offsets=[len(text[:h.start()].encode()) for h in hits]+[sizes[m]]
+        ends=[0]
+        for i,end in enumerate(offsets):
+            if end-ends[-1]>265000:
+                assert i and offsets[i-1]>ends[-1]
+                ends.append(offsets[i-1])
+        ends.append(sizes[m])
+        print('boundaries',m,[(offsets.index(v),v) for v in ends[1:]])
+        old=g[m].copy()
+        for i,(lo,hi) in enumerate(zip(ends,ends[1:])):
+            key=m if hi==ends[-1] else m+'Chunk'+str(i)
+            sizes[key]=hi-lo+2048
+            if key!=m:
+                assert key not in g
+                g[key]=old.copy()
+                if i:g[key].add(m+'Chunk0')
+                g[m].add(key)
+shard='--shard' in sys.argv
+if shard:
+    assert '--keep' not in sys.argv
+    split_tables()
+else:
+    # Split before complete rows, leaving both original validation theorems in their old files.
+    for end,token,index in [('EndExact78Closed2752','  [',26),('FusionEarly34DataClosed2752','private def g',140)]:
+        m='Uniform2754RimArithmetic'+end
+        text=git('show','315d20a4c:src/'+m+'.lean')
+        assert len(text.encode())==sizes[m]
+        offsets=[hit.start() for hit in re.finditer('^'+re.escape(token),text,re.M)]
+        assert len(offsets)==(79 if index==26 else 280)
+        prefix=m+'Head'
+        assert prefix not in g
+        sizes[prefix]=len(text[:offsets[index]].encode())+1024
+        sizes[m]-=sizes[prefix]-2048
+        g[prefix]=g[m].copy()
+        g[m].add(prefix)
+        print('split',m,sizes[prefix],sizes[m])
 order.clear()
 vis.clear()
 for m in sorted(g):visit(m)
@@ -269,14 +309,18 @@ def report(lim):
     dispatch(parents,peaks,[1]*len(packs),budget)
     print('above',[(i,round(v/G,4),packs[i][0]) for i,v in enumerate(peaks) if v>(7+lim)*G][:14])
     print('counts',len(packs),sum(v>(7+lim)*G for v in peaks),sum(v>budget-7*G for v in peaks),sum(v>budget for v in peaks))
+    solo=[i for i,v in enumerate(peaks) if v+min(peaks)>budget]
+    lost=sum(durations[i] for i in solo)
+    print('forced solo',len(solo),lost,'upper utilization',sum(durations)/(sum(durations)+lost))
     lines=[]
     for i,a in enumerate(packs):
         deps=' '.join('B%03d'%d for d in sorted(parents[i]))
         lines.append(f'B{i:03d}\t{times[i][0]}\t{times[i][1]}\t{peaks[i]}\t{sum(sizes[m] for m in a)}\t{deps}\t'+ ' '.join(a)+'\n')
     data=''.join(lines).encode()
     print('digest',hashlib.sha256(data).hexdigest())
-    if len(sys.argv)>4 and sys.argv[4]!='--keep':
+    if len(sys.argv)>4 and not sys.argv[4].startswith('--'):
         Path(sys.argv[4]+f'.{len(packs)}.tsv').write_bytes(data)
 
-for lim in ([3.8125] if '--keep' in sys.argv else [3.25,3,3.125]):
+limits = [3.8125] if '--keep' in sys.argv else [3.25,3,3.125]
+for lim in ([3.25,3.4375] if shard else limits):
     report(lim)
