@@ -6536,6 +6536,7 @@ globs = [
   "SignTailLowerRepeats",
   "SignTailLowerSource",
   "SignTailNonce",
+  "SignTailOwnerDirectionBit",
   "SignTailOwnerSource",
   "SignTailRecover",
   "SignTailSelectedDraw",
