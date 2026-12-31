@@ -48,7 +48,7 @@ theorem IndexedRow.root (a : IndexedRow h A c b s j m k)
 
 theorem IndexedPair.bucket {a b' e w y z : MachineState} {target B : ℕ}
     (pair : IndexedPair h A c L x.p b d s t j m k)
-    (f : Front x e w target y z a b') (launch : Launch x e w) (init : nextBank .ht0 x.v)
+    (f : Cross x e w target y z a b') (launch : Launch x e w) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b' s t)
     (src : j = source 1 n) (sup : Supplied h (bump c j 1) s t 1 n)
     (rest : Resting h A (bump c j 1) s t 1)

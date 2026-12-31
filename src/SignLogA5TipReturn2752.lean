@@ -32,7 +32,7 @@ variable {result : Option ℕ} {r : ℕ} {l o : MachineState}
 open Stores.Owner.Lazy (source)
 variable {d w y z : MachineState} {target : ℕ}
 
-theorem tipReturn (f : Front x d w target y z a b) (held : Held a b s t)
+theorem tipReturn (f : Cross x d w target y z a b) (held : Held a b s t)
     (old : Both x A c L s t) (leaf : h.count ≤ j) (hi : j < 2*h.count)
     (left : AtTip h c s j) (right : AtTip h c t j)
     (spine : Spine h c s t j) (rest : Resting h A c s t 0) :
@@ -64,7 +64,7 @@ theorem tipReturn (f : Front x d w target y z a b) (held : Held a b s t)
 
 theorem Seeking.tip (a' : Seeking x A c L s t j)
     (leaf : h.count ≤ j) (room : endAt s j < limitAt s j)
-    (f : Front x d w target y z a b) (held : Held a b s t)
+    (f : Cross x d w target y z a b) (held : Held a b s t)
     (ih : Smaller x h a b (rank A c L s j)) : Within x a b s t (rank A c L s j) := by
   have old := a'.both
   have free := old.room a'.lo a'.hi room
@@ -73,11 +73,13 @@ theorem Seeking.tip (a' : Seeking x A c L s t j)
   have enter := staticWalk x run run' one two (by rw [pc]; cases h <;> decide) (pc'.trans pc.symm)
   have here := enter.held held
   have now := old.same one two
+  obtain ⟨_,first⟩ := f.left
+  obtain ⟨_,_,_,_,_,_,_,_,second,_⟩ := f.right
   have left : AtTip h c i j :=
-    ⟨now.left,now.space,menuParams f.pair.first here.left,pc,ptr,by
+    ⟨now.left,now.space,menuParams first.pair.first here.left,pc,ptr,by
       simpa only [(sameFrames one two c j).finish,(sameFrames one two c j).limit] using room⟩
   have right : AtTip h c o j :=
-    ⟨now.right,now.other,menuParams f.pair.second here.right,pc',ptr',now.room a'.lo a'.hi left.room⟩
+    ⟨now.right,now.other,menuParams second.pair.second here.right,pc',ptr',now.room a'.lo a'.hi left.room⟩
   obtain ⟨u,v,len,M,walk,cut,cost⟩ := tipReturn f here now leaf a'.hi left right
     (a'.spine.move (fun i _ _ _ => sameFrames one two c i))
     (a'.rest.move (fun i _ _ _ => sameFrames one two c i))

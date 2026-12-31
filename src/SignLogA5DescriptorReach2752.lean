@@ -70,7 +70,7 @@ theorem Context.empty {i j : MachineState} (d : Context h x.p s t)
   exact (d.off f g).off (advanced node moved.left).1 (advanced node' moved.right).1
 
 theorem bucketContext {P : MachineState → MachineState → Prop} {a b e w y z : MachineState} {target B : ℕ}
-    (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
+    (f : Cross x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
     (st : BucketState h c l r ys q) (live : Evidence A c L l r ys)
     (ctx : Context h x.p l r)

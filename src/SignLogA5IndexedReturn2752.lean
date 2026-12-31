@@ -41,7 +41,7 @@ theorem RootExit.seek (e : RootExit x h A c s t) (ok : Sound A c L s t)
     le_rfl,by omega,l.pc,r.pc,l.ptr,r.ptr,.root,e.rest⟩
 
 theorem MatchCut.indexedReturn (cut : MatchCut x A c L s t j n k r)
-    (child : j = 2 ∨ j = 3) (f : Front x d w target y z a b)
+    (child : j = 2 ∨ j = 3) (f : Cross x d w target y z a b)
     (launch : Launch x d w) (init : nextBank .ht0 x.v) (eq : h = height x.p)
     (held : Held a b s t) (ih : Smaller x h a b B) (less : rank A c L s j - 40 < B) :
     Within x a b s t (rank A c L s j - 40) := by
@@ -75,7 +75,7 @@ theorem MatchCut.indexedReturn (cut : MatchCut x A c L s t j n k r)
     exact next)
   exact path.weaken (by unfold R; omega) (by unfold R; omega)
 
-theorem handleMatch (f : Front x d w target y z a b) (launch : Launch x d w)
+theorem handleMatch (f : Cross x d w target y z a b) (launch : Launch x d w)
     (init : nextBank .ht0 x.v) (eq : h = height x.p) (ih : Smaller x h a b B) :
     HandleMatch x h a b B := by
   intro A c L s t j n k r held cut less

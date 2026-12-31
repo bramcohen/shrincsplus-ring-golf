@@ -101,6 +101,72 @@ theorem Front.offerPair {P : MachineState → MachineState → Prop} {L R : ℕ}
     · rw [back'.pos,back.pos,k.lp,k.rp,f.initial.position]
     · omega
 
+/- ReaderPhysicalCross2752.md. Only the first seek, position and offer inputs
+are shared. The successful openings use independent owner path indices. -/
+structure Cross (x : Paid) (d w : MachineState) (y : ℕ) (u z a b : MachineState) : Prop where
+  left : ∃ b₀, Front x d w y u z a b₀
+  right : ∃ (X : Paid) D W Y U Z A, X.p = x.p ∧ Front X D W Y U Z A b ∧ nextBank .ht0 X.v
+  offer : OfferBase a b
+  position : b.getMem 0x100008 = a.getMem 0x100008
+
+def AllReads (x : Paid) (t : MachineState) : Prop :=
+  ∀ X : Paid, X.p = x.p → OfferReads X t
+
+theorem Front.cross (f : Front x d w y u z a b) (init : nextBank .ht0 x.v) :
+    Cross x d w y u z a b :=
+  ⟨⟨b,f⟩,⟨x,d,w,y,u,z,a,rfl,f,init⟩,f.pair.offer,f.initial.position⟩
+
+theorem Cross.offers (f : Cross x d w y u z a b) : OfferAt x.p a ∧ OfferAt x.p b := by
+  obtain ⟨_,l⟩ := f.left
+  obtain ⟨X,_,_,_,_,_,_,place,r,_⟩ := f.right
+  exact ⟨l.offers.1,place ▸ r.offers.2⟩
+
+theorem Cross.offerPair {P : MachineState → MachineState → Prop} {L R : ℕ} (f : Cross x d w y u z a b)
+    (launch : Launch x d w) (_init : nextBank .ht0 x.v)
+    (k : Held a b s t) (p : Roots h c s t)
+    (l : Station x.caller s) (r : Station x.caller t) (more : count s ≠ 0)
+    (ml : 84845 ≤ L) (mr : 84845 ≤ R)
+    (select : ∀ i j, Done x.caller s i (x.h (query s)) → Done x.caller t j (x.h (query t)) →
+      i.getReg .x10 = 1 → j.getReg .x10 = 1 → (OfferReads x s ∧ AllReads x t) ∧ (Issue.Opening.Typed i → P i j))
+    (again : ∀ i j, Done x.caller s i (x.h (query s)) → Done x.caller t j (x.h (query t)) →
+      Resume x.caller s i → Resume x.caller t j → Held a b i j → j.pc = i.pc →
+      j.getMem 0x2008 = i.getMem 0x2008 → slots i < slots s →
+      pairBudgetFor P x.h x.p i j (L + credit i) (R + credit j)) :
+    pairBudgetFor P x.h x.p s t (L + credit s) (R + credit t) := by
+  obtain ⟨ls,rs,agree⟩ := p.agree f.offer k
+  have left : Ready x.caller s :=
+    ⟨l.pc,l.ctrl,l.link,l.stack,more,ls,fun m hm n hn => k.ltables.1 m hm n hn⟩
+  have right : Ready x.caller t :=
+    ⟨r.pc,r.ctrl,r.link,r.stack,by rw [k.number]; exact more,rs,
+      fun m hm n hn => k.rtables.1 m hm n hn⟩
+  apply agree.step left right (f.offers.1.move k.left) (f.offers.2.move k.right) k.small ml mr
+  · intro i j dn dn' hit hit'
+    obtain ⟨⟨v,v'⟩,cert⟩ := select i j dn dn' hit hit'
+    obtain ⟨_,first⟩ := f.left
+    have ring := first.ringFields (profile x.p)
+    have bounds := first.sources launch ring k.left
+      (v.bounds.opening (k.lh.next first.choicesAtSeek))
+    have one := ((first.saved launch).menu k.left).typed (hash := x.h)
+      (first.header k.left) dn hit ls v.links v.menu v.small (bounds.ranges _)
+    obtain ⟨X,_,_,_,_,_,_,place,second,bank⟩ := f.right
+    have reads := v' X place
+    have ring' := second.ringFields (profile X.p)
+    have caller : x.caller = X.caller := by unfold Paid.caller; rw [place]
+    rw [caller] at dn'
+    have two := (second.pair.prepared.move k.right).typed (hash := x.h) rs reads.links
+      reads.menu reads.small (second.modelFields ring' k.right)
+      (reads.bounds.opening (k.rh.next (second.isolated.next bank))) dn' hit'
+    exact ⟨cert one,two⟩
+  · intro i j dn dn' back back' dec lim num pads
+    apply again i j dn dn' back back'
+      (k.move (.callback dn.frame) (.callback dn'.frame) num pads lim)
+    · rw [back'.pc,back.pc,p.pass]
+    · rw [back'.pos,back.pos,k.lp,k.rp,f.position]
+    · omega
+
+#print axioms Front.cross
+#print axioms Cross.offers
+#print axioms Cross.offerPair
 #print axioms Roots.agree
 #print axioms Front.offerPair
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

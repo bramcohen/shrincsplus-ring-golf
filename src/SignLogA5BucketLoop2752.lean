@@ -16,7 +16,7 @@ set_option maxHeartbeats 3000000
 variable {P : MachineState → MachineState → Prop} {x : Paid} {d : Height} {c : ℕ → ℕ} {q : Word}
   {a b l r e w z y : MachineState} {target B : ℕ} {ys : List Word}
 
-theorem loop (f : Front x e w target y z a b) (launch : Launch x e w)
+theorem loop (f : Cross x e w target y z a b) (launch : Launch x e w)
     (init : nextBank .ht0 x.v) (tree : rootTree d = x.caller)
     (cont : Continuations P x d c q a b l r ys B) (room : 84845 ≤ B)
     (s t : MachineState) (xs : List Word) (reach : Reach x d c q l r ys s t xs)
@@ -68,7 +68,7 @@ theorem loop (f : Front x e w target y z a b) (launch : Launch x e w)
         exact (reloads.prepend path).weaken (by unfold L; omega) (by unfold L; omega)
     exact (scan.walk.prepend (step.prepend offer)).weaken (by unfold L; omega) (by unfold L; omega)
 
-theorem bucketLoop (f : Front x e w target y z a b) (launch : Launch x e w)
+theorem bucketLoop (f : Cross x e w target y z a b) (launch : Launch x e w)
     (init : nextBank .ht0 x.v) (tree : rootTree d = x.caller)
     (cont : Continuations P x d c q a b l r ys B) (room : 84845 ≤ B)
     (held : Held a b l r) (st : BucketState d c l r ys q) :

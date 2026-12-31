@@ -45,7 +45,7 @@ structure Continuations (P : MachineState → MachineState → Prop) (x : Paid) 
     BucketState d c s t (p::xs) q → RootScan x.h x.p d c s t u v (p::xs) q →
     Held a b (atOffer d u) (atOffer d v) → answered x d u i → answered x d v j →
     i.getReg .x10 = 1 → j.getReg .x10 = 1 →
-    (OfferReads x (atOffer d u) ∧ OfferReads x (atOffer d v)) ∧ (Issue.Opening.Typed i → P i j)
+    (OfferReads x (atOffer d u) ∧ AllReads x (atOffer d v)) ∧ (Issue.Opening.Typed i → P i j)
   empty : ∀ {s t u v i j}, Reach x d c q l r ys s t [] →
     BucketState d c s t [] q → RootScan x.h x.p d c s t u v [] q →
     Moved d c u v i j → Held a b i j →

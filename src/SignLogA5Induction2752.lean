@@ -30,7 +30,7 @@ variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {x : Paid} {a b : MachineStat
   {B M : ℕ}
 variable {d w y z : MachineState} {target : ℕ}
 
-theorem Seeking.run (atNode : Seeking x A c L s t j) (f : Front x d w target y z a b)
+theorem Seeking.run (atNode : Seeking x A c L s t j) (f : Cross x d w target y z a b)
     (launch : Launch x d w) (init : nextBank .ht0 x.v) (eq : h = height x.p)
     (held : Held a b s t) (ih : Smaller x h a b (rank A c L s j)) :
     Within x a b s t (rank A c L s j) := by
@@ -45,7 +45,7 @@ theorem Seeking.run (atNode : Seeking x A c L s t j) (f : Front x d w target y z
     · exact atNode.tip (by omega) (by omega) f held ih
   · exact atNode.full eq (by omega) (by omega)
 
-theorem progress (f : Front x d w target y z a b) (launch : Launch x d w)
+theorem progress (f : Cross x d w target y z a b) (launch : Launch x d w)
     (init : nextBank .ht0 x.v) (eq : h = height x.p) : Progress x h a b := by
   intro s t B ih held atCut
   cases atCut with
@@ -55,7 +55,7 @@ theorem progress (f : Front x d w target y z a b) (launch : Launch x d w)
 theorem pairedSeeksHit (f : Front x d w target y z a b) (rows : OrdinaryRows x a) (launch : Launch x d w)
     (init : nextBank .ht0 x.v) :
     pairBudgetFor (SuccessAt x a b) x.h x.p a b 666311421 (CYCLE_LIMIT - 33688580) :=
-  initialBudget f rows (progress f launch init rfl)
+  initialBudget f rows (progress (f.cross init) launch init rfl)
 
 theorem pairedSeeks (f : Front x d w target y z a b) (rows : OrdinaryRows x a) (launch : Launch x d w)
     (init : nextBank .ht0 x.v) :

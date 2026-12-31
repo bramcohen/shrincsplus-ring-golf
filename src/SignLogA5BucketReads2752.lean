@@ -114,7 +114,7 @@ theorem Evidence.reach (a : Evidence A c L l r ys) (path : Reach x h c q l r ys 
 
 theorem Evidence.hit (a : Evidence A c L s t (p::xs)) (eq : h = height x.p)
     (st : BucketState h c s t (p::xs) q) (scan : RootScan x.h x.p h c s t u v (p::xs) q) :
-    OfferReads x (atOffer h u) ∧ OfferReads x (atOffer h v) := by
+    OfferReads x (atOffer h u) ∧ AllReads x (atOffer h v) := by
   obtain ⟨f,g⟩ := scan.out.off st.left.caller.scan.root
   have b := a.toSound.off f g scan.frames
   have pass := st.right.row.paid.trans st.left.row.paid.symm
@@ -123,18 +123,21 @@ theorem Evidence.hit (a : Evidence A c L s t (p::xs)) (eq : h = height x.p)
     st.source st.twins
   have book : Book A c L (atOffer h u) (atOffer h v) := b.book.same rfl rfl
   have fit : Values h A c (atOffer h u) := b.fit.transport b.book.left (fun _ _ => rfl)
-  apply book.offerReads fit eq roots
-  have draw : u.getReg .x20 = s.getReg .x20 := scan.out.left.regs .x20 (by unfold scratch; decide)
-  obtain ⟨first,_,_,_⟩ := scan.out.next p xs rfl
-  have seen := a.supplier
-  have found := a.live p (by simp)
-  constructor
-  · change Level A c 0 (orderedLeft u)
-    rw [orderedLeft,first,BitVec.add_sub_cancel,draw]
-    split <;> assumption
-  · change Level A c 0 (orderedRight u)
-    rw [orderedRight,first,BitVec.add_sub_cancel,draw]
-    split <;> assumption
+  have start : Starts A c (atOffer h u) := by
+    have draw : u.getReg .x20 = s.getReg .x20 := scan.out.left.regs .x20 (by unfold scratch; decide)
+    obtain ⟨first,_,_,_⟩ := scan.out.next p xs rfl
+    have seen := a.supplier
+    have found := a.live p (by simp)
+    constructor
+    · change Level A c 0 (orderedLeft u)
+      rw [orderedLeft,first,BitVec.add_sub_cancel,draw]
+      split <;> assumption
+    · change Level A c 0 (orderedRight u)
+      rw [orderedRight,first,BitVec.add_sub_cancel,draw]
+      split <;> assumption
+  refine ⟨(book.offerReads fit eq roots start).1,?_⟩
+  intro X place
+  exact (book.offerReads (p := X) fit (eq.trans (congrArg height place.symm)) roots start).2
 
 theorem Evidence.empty (a : Evidence A c L s t []) (st : BucketState h c s t [] q)
     (scan : RootScan x.h x.p h c s t u v [] q) (moved : Moved h c u v i j) :
@@ -156,7 +159,7 @@ def OnHit (P : MachineState → MachineState → Prop) (x : Paid) (h : Height) (
     OfferReads x (atOffer h u) → Issue.Opening.Typed i → P i j
 
 theorem bucketReads {P : MachineState → MachineState → Prop} {a b e w y z : MachineState} {target B : ℕ}
-    (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
+    (f : Cross x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
     (st : BucketState h c l r ys q) (live : Evidence A c L l r ys)
     (post : OnHit P x h c q a b l r ys)
