@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 546. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (150), 5 (382), 6 (7). Risk low (214), med (260), high (72).
+Total 548. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (150), 5 (384), 6 (7). Risk low (214), med (262), high (72).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -212,6 +212,8 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.5.8 | Recover ordered HT3 builder queries for the retained startup prefix | 7.5 | 5 | w2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +971 B · attempted memory repair after interpreter failure bbbcaa9d3 |
 | 7.5.8.1 | Factor three abstract oracle binds before expanding a leaf walk step | 7.5.8 | 5 | w2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.8.2 | Combine the refresh and continuation trace with the final short group | 7.5.8 | 5 | w2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.9 | Initialize the zero range using the signing submission input | 7.5 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 93f4e903d SignLogBootBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +5 B · boot range and address rewrites 93f4e903d |
+| 7.5.9.1 | Cover all three mark words using the buffer address returned by mark_nat | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 93f4e903d SignLogBootBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.6 | successful_sign_calls_of_boot proves at least 3217187 calls on each successful sign | 7 | 5 | w2 | med | L | bramcohen/astra-w17-owner-rows 7861ba0a8 SignCallFloor2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.6.1 | Supply boot by physicalBootGoal from bootOfBatch | 7.6 | 5 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | — | @G7.3 | @G7.3 | @G7.3 | spend · 0 μG / −0 s / −27879 B · project weaker HT3 walk proofs from event witnesses, high risk 27433c21f |
 | 7.6.1.1 | installedBatchInsertion specializes batchOccupied to every in-range batch index | 7.6.1 | 5 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
