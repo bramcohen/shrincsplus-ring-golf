@@ -193,3 +193,70 @@ columns nor a change of variables inside the tagged posterior is
 required. This check assumes the readout, freeData, inhabited finite
 replicas and the separate domain, completeness and footprint facts
 of Draw.transfer. It supplies no new bound on their construction.
+
+## 5. Simultaneous gate data on usable exteriors
+
+This is §9.1.1.2 of StepCensus2752. Use the namespace, variables
+and opens of SignLogInstalledGridCarrier2752 around Template.expanded.
+The following statement is for the actual expanded carrier used
+in NonceJoint2752 (40047e9e7), with any one fixed fallback.
+The hypothesis full is the third conclusion of the tags construction
+(Leaves.full), applied before the external matching permutation.
+
+```lean
+theorem Template.usable_record
+    (full : ∀ k, usable (F k) → 0 < T.toLeaves.mass k → T.live k)
+    (ω : {w // (P.expanded n back).usable w}) :
+    let B := P.expanded n back
+    let t := (P.link n).symm ω
+    let u := t.1
+    let k := T.key u.val.1.1
+    0 < T.p u.val.1.1 ∧ usable (F k) ∧ T.live k ∧
+    B.layer ω = P.layer u ∧ B.tree ω = P.tree u ∧
+    B.labels ω = P.labels u ∧ B.suffix ω = t.2.2.2 ∧
+    (∀ i j, (B.gate ω i j).Δ = B.layer ω ∧
+      (B.gate ω i j).sk = key i j ∧
+      B.gate ω i j = fullGate (P.gate u i j)
+        (swapCells t.2.1 (P.decode i j u t.2.2.1).2).2)
+```
+
+Set z = u.val.1.1. The bound of u.val.1.2 gives positive
+copies T.p z. If T.p z ≤ 0, then T.p_nn gives equality to zero.
+Substitution in copies_cast makes the rational cast of the positive
+number of copies zero, impossible. This proves positivity even
+when T contains leaves of zero weight. Since z belongs to the filter
+for k by reflexivity, single_le_sum with T.p_nn bounds T.p z by
+T.toLeaves.mass k. The second conjunct is u.property by unfolding
+eligible. Apply full with this proof and the positive mass just
+shown. The four exterior equations are reflexive by Template.expanded,
+and the universal conjunction is ⟨B.hd ω i j, B.hk ω i j, rfl⟩.
+The proof can alternatively omit full and the live conclusion
+when only the gate comparison is requested.
+
+For the §4 installation take P from sourceWith in TransportedMember2752
+with tab u = (π u.val).2.2.1. Then expandedWith gives Attached for
+every i,j at this **one** member, fixed seed and tab. The ordinary
+record supplies vs, fi, vo, un, pl, ho, hb, rs and us. The table
+condition is provided for each completion by fullGate. To use them
+simultaneously introduce ω once, reduce t once, then introduce the
+arbitrary columns. All eight non-proof inputs of the family builder
+are the same projections of the record at u on each side, since
+fullGate changes only the completed table and placement proof.
+For comparison of the deep data use transitivity of the two hd
+equalities. In the Place field rewrite both family arguments to
+the common family before introducing a dependent cell, as in
+CommonGate2752. This specializes AuditJointPopulation2752 to
+the transported record and avoids requiring a Common.Rows
+representation of the new population.
+
+Two scope limitations matter. First, usable in MomentKeyMass gives
+exactly the four cardinal bounds 614407, 145, 12 and 5 in leaf,
+branch, suffix and top order. It does not imply a stronger mask,
+a successful signing path, or even positive probability for an
+arbitrary key outside a ticket. The record fields follow from the
+construction on all Members. Second, π preserves the eligibility
+test against the decoded experiment, not necessarily the original
+key map evaluated at π u.val. Never build a Member from π u.val
+with u.property. Keep u for eligibility and use the single
+transported tuple of TransportedMember for the decoded facts.
+Neither the suffix nor the spare is selected again per key column.
