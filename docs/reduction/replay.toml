@@ -2499,3 +2499,9 @@ missing = "Requires the thirteen archived queue module logs and build artifacts"
 [ReaderSampleLogs2752]
 note = "ReaderCalibration2752.md"
 missing = "Requires the thirty queue observations and build artifacts"
+
+[ReaderStripeAudit2752]
+note = "ReaderStripeAudit2752.md"
+needs = ["git"]
+commits = ["b8ee8499f868fb856f0aab9bf7360bf66f202434"]
+lines = ["middle 10000 1000 2338 2890 7095", "7f587c3b15082a8e5a9d79623251386ea59d62e38ef4026707b308d196355e95"]
