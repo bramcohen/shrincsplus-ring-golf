@@ -2505,3 +2505,9 @@ note = "ReaderStripeAudit2752.md"
 needs = ["git"]
 commits = ["b8ee8499f868fb856f0aab9bf7360bf66f202434"]
 lines = ["middle 10000 1000 2338 2890 7095", "7f587c3b15082a8e5a9d79623251386ea59d62e38ef4026707b308d196355e95"]
+
+[ReaderDonorAudit2752]
+note = "ReaderDonorAudit2752.md"
+needs = ["git"]
+commits = ["1b6c2425612319496d2788a0e18fea44dd1d123e"]
+lines = ["612 selection rows checked, 36 dates, 10 fields per date", "1431306 519710 1230 c50b4aaa3c87a7468251f183666e4e62fcccf577c00ace4cd616fe6150018b54"]
