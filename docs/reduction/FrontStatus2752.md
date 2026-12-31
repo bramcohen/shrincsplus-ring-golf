@@ -31,6 +31,9 @@ Do not stack the older payload or packed-block savings on top.
   keys. Integrate the path stream, literal-free price evaluator and
   collision-safe routing into one closed check.
 * [Menu](FrontMenu2752.md) verifies all 4,284 prices at 612 inputs.
+  Independent replay ReaderFrontPackedCross2752 at
+  62e02bb5d1e511cbfb4c231117c2773434c4f41d also reports agreement
+  for all fields.
   [Total](FrontTotal2752.md) verifies 3,360 post-rounding fields.
   [Split](FrontSplit2752.md) verifies the minimum shared cuts against
   the old prices. Supply the 20 concrete guard and split proofs on

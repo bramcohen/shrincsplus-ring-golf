@@ -49,8 +49,13 @@ exponents. Thus no bounds premise is needed. For short_eq use
 List.all_map and function extensionality at the predicate. Apply
 index_eq, split on sum zero and then on the entry list. In the empty
 positive-degree case the old test is 0 ≤ RHS. In particular moving
-isEmpty before the sum test would be wrong, as two positive spots and
-a zero fee already show. Certify decodeTab D T = table terms once per
+isEmpty before the sum test would be wrong. Two positive spots and
+a zero fee distinguish the inner predicate only. For a full arithmetic
+example take both dated numerators equal to 1, fee numerator 2^72,
+both donors 2^25 and one zero-degree row with an empty column.
+The two direct tests hold at equality, 2^97 = 2^72 · 2^25. The sum
+test fails since 2^129 > 2^128. This example varies the inputs freely
+and makes no assertion about occurrence in the supplied tables. Certify decodeTab D T = table terms once per
 coverage value. Rewrite by this equality and apply selection_of with
 the original small proof. Use the same checked dispatch tabOf_spec
 and coverage_eq. This changes none of the scales or bills.
