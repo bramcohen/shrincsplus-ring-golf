@@ -151,3 +151,58 @@ This comparison uses the isolated trace producer, its query
 classification, the prescribed gates and common upper data.
 The separate implication from a reached failed physical payment
 to an isolated failure is still required for maskPlan.
+
+## Filtered table and exit validation
+
+Use this specialization for the current W21 proposal. It removes
+the classification obligation for arbitrary successful executions.
+Define the **mask** bit on the filtered reset computation above,
+with the same fixed default at every missing address. Never apply
+the unfiltered equivalence argument to an arbitrary success.
+At an actual visit use ReaderPhysicalSynthetic at eac0ad2db with
+this filtered comparison hash. Indeed the proof of leafLabels
+uses only the second component and the quarter tuple, which the
+filter preserves. The public equations use only its third component.
+Hence the machine comparison works with the filter itself on
+both the failure and success branches.
+
+At a finite first success require Covered of the exit snapshot,
+the presence and linkage conditions for the two children of every
+present half, and the following additional test for **cache**
+success. For each present index enumerate its physical vector
+dependencies recursively, recording each query and answer at
+each degree. At a quarter take the tuple entry then the seven
+unaries. At a half take the two present quarters, their ordered
+pair and the seven unaries. Require each hash instruction up to
+exit to be public or to have its exact packet among these lists,
+using the zero-base tuple on the synthetic side. Keep all other
+control and capture checks functions of the trace and these lists.
+Take the cache off on a failed test, without changing the mask bit.
+Keep the Nodup test separate as before.
+
+To use common_exit let A include the raw successful trace and
+the dependency lists of its present indices, even if the test
+later rejects it. Use as used indices the union of the actual
+nondefault queries and these lists. To prove replay first
+transfer the raw trace. The snapshot and present indices are
+identical since the final memory is identical. Then induct
+through each dependency list in child-before-parent order.
+A tuple lookup agrees by assumption. At each later lookup the
+old operand is computed from equal earlier results and hence
+selects the same coordinate. This proves the enlarged output
+equality including validation. Failed validation, a duplicate
+or no exit all leave the entire inactive prescription available,
+so no one-sided replay of a rejected witness is needed.
+
+On an active record the lists themselves are covered by
+readExamined, unaryVisit, pairVisit and readMiddle at present
+ranks as above, whether or not a particular packet was executed.
+Every other query of the successful trace is public by validation.
+Thus the active argument works without classifying any synthetic
+run which failed validation. On inactive records use table equality
+as before. Both the mask bit and the stricter cache activity are
+therefore preserved in the refill and away applications. For the
+charging argument it remains essential to show that every actual
+successful visit passes validation, so that physical inactivity
+on success implies a duplicate. This is a single-visit assertion
+on the paired traversal, before forgetting its final records.
