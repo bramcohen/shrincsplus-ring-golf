@@ -1,4 +1,4 @@
-import Uniform2752NonceSelectedLower
+import Uniform2752NonceBuilderSelected
 
 /-! Compare the paid receipts used to back this particular catalog.
 See ReaderBackedPredicate2752. -/
@@ -46,7 +46,6 @@ structure Receipt.PaidCells (l r : Receipt) : Prop where
   ownerPath : ∀ j, j ≤ OwnerPath.top (PathWire.owner (profile l.x.p)) →
     l.ownNode j = r.ownNode j
   matched : l.MatchedChoices r
-  marks : l.SelectedMarks r
 
 def ReachedPaidCells (s : Source V) (D : Finset Query) : Prop :=
   ∀ (w v : Trial Empty) m n z y, s.Reached D w m z → s.Reached D v n y →
@@ -61,7 +60,7 @@ theorem paidComparisons (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
   intro w v m n z y left right q e f l r al ar tl tr pl pr same
   have c := cells w v m n z y left right q e f l r al ar
     (Receipt.callsOf tl) (Receipt.callsOf tr) pl pr same same.row
-  obtain ⟨sel,bank⟩ := al.allSelected ar left right hb pack pl pr c.marks
+  obtain ⟨sel,bank⟩ := al.allSelected ar left right hb pack pl pr (al.selectedMarks ar left right hb pack same)
   have a : l.RemainingCells r :=
     ⟨c.saved,c.left,c.right,bank,c.ring,c.top,c.topPath,c.ownerPath,c.matched,sel⟩
   obtain ⟨answer,upper⟩ := same.callbacks (al.directReads left.fit hb fixed)
