@@ -52,7 +52,7 @@ private theorem fillBorn (q : Hash) {g : Hash} {p : Place} (tag : Chain.Header p
   have idc (x : MachineState) : KeptCopy x x := ⟨fun _ _ => rfl,fun _ _ _ => rfl⟩
   have eq := data.arm (j := j) (n := n) (idc s) (idc t) tag key l r
   obtain ⟨a,pathA,outA⟩ := Chain.run q l.ready tag (l.dryLink j.isLt)
-  obtain ⟨b,pathB,outB⟩ := Chain.run g r.ready tag (r.dryLink j.isLt)
+  obtain ⟨b,pathB,outB⟩ := Chain.runListed g r.ready tag (r.dryLink j.isLt)
   obtain ⟨pa,ha,ma⟩ := l.finish left outA
   obtain ⟨pb,hb,mb⟩ := r.finish right outB
   rw [← quarterAddr o i j n] at outA outB
@@ -60,7 +60,7 @@ private theorem fillBorn (q : Hash) {g : Hash} {p : Place} (tag : Chain.Header p
       (Cache.smallSpec _ _ _ _ _ _) (meta l r)
   have pre := Cache.Keep.coldStore (t := u) cold (by rw [quarterAddr]; exact l.away)
   have post := Cache.otherSlots cold outA
-  refine ⟨a,b,pathA,pathB,cert.1,?_,pa,pb,ha,hb,ma,mb⟩
+  refine ⟨a,b,pathA,pathB.goodPath,cert.1,?_,pa,pb,ha,hb,ma,mb⟩
   refine Cache.Growth.fresh _ (copy ha.mem left.ho)
     (fun y hy => Cache.joinCell (pre.body y hy) (post y hy)) ?_
   intro start old
@@ -82,7 +82,7 @@ theorem coldRunBorn (q : Hash) {g : Hash} {p : Place} (tag : Chain.Header p hdr)
   obtain ⟨u,pre,l⟩ := arm q p left lp hd
   obtain ⟨v,pre',r⟩ := arm g p right rp (data.degrees 1 (by decide))
   obtain ⟨a,b,post,post',rest⟩ := fillBorn q tag key data cache cold left right l r
-  exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre post,goodTrans _ _ _ _ _ _ _ _ pre' post',rest⟩
+  exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre.goodPath post,goodTrans _ _ _ _ _ _ _ _ pre'.goodPath post',rest⟩
 
 #print axioms fillBorn
 #print axioms coldRunBorn

@@ -65,8 +65,8 @@ theorem fillBothBorn (q : Hash) {g : Hash} (data : SideReads q g p o i k L s t) 
         (A.frame.nonce_eq a.ho a.hk (by decide : 1 < 2)))
   have price := Cache.consume free
   refine ⟨u,v,9+len+254,insert (halfSlot o i k) N,
-    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre one) post,
-    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre' two) post',
+    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre.goodPath one) post,
+    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre'.goodPath two) post',
     cert,(g0.trans g1).trans g2,fun _ hx => Finset.mem_insert.mpr (.inr (sub hx)),Finset.mem_insert_self _ _,by omega,
     finishedHalf A (hc.trans hu) pu lu fu,finishedHalf B (he.trans hv) pv ?_ fv⟩
   rw [left,right,commonNonce data.high k.isLt (show 0 < 2 by decide),

@@ -78,7 +78,7 @@ theorem coldRun (q : Hash) {p : Place} (tag : Chain.Header p hdr)
   obtain ⟨u,pre,l⟩ := arm q p left lp hd
   obtain ⟨v,pre',r⟩ := arm q p right rp (data.degrees 1 (by decide))
   obtain ⟨a,b,post,post',rest⟩ := fill q tag data cache cold left right l r
-  exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre post,goodTrans _ _ _ _ _ _ _ _ pre' post',rest⟩
+  exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre.goodPath post,goodTrans _ _ _ _ _ _ _ _ pre'.goodPath post',rest⟩
 
 #print axioms heldData
 #print axioms fill
