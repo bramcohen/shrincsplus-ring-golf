@@ -3,7 +3,9 @@ import sys,csv
 from pathlib import Path
 from hashlib import sha256
 b=Path(sys.argv[1]).read_bytes()
-assert sha256(b).hexdigest()=='58ecbfc97fa9346e151b6eecd47fb97c04f60606f3b00b5c9b37a741b2d75c71'
+digest=sha256(b).hexdigest()
+assert digest in {'2dc76993f1a6d0f5b3996d65f1b9aef3df63cda49fa9963b770cce7d545ef1ae',
+                  '58ecbfc97fa9346e151b6eecd47fb97c04f60606f3b00b5c9b37a741b2d75c71'}
 rows=list(csv.DictReader(b.decode().splitlines(),delimiter='\t'))
 assert len(rows)==10195
 folder=Path(__file__).parent
@@ -21,3 +23,7 @@ control=[r for r in rows if r['module'].startswith('Uniform2752') and int(r['aft
 c=totals(control,['after_dead_and_import_rewire']+['after_'+p for p in passes])
 print(len(local),a,a[-1]/a[0])
 print(len(control),c,c[-1]/c[0],round(a[0]*c[-1]/c[0]))
+extra=list(csv.DictReader((folder/'ReaderExtraLayout2752.tsv').open(),delimiter='\t'))
+allnames={r['file'].removesuffix('.lean') for r in local+extra}
+assert len(allnames)==30 and allnames.isdisjoint(r['module'] for r in rows)
+print(digest, len(allnames), totals(local+extra,['orig']+passes))

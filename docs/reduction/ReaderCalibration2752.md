@@ -196,3 +196,21 @@ Run python3 -I -B docs/reduction/scripts/ReaderPerModule2752.py
 with permodule.tsv to check membership and both pass totals.
 This completes the size restatement for W21.92, at zero
 additional charge.
+
+## Inventory refresh for W21.92 and W21.99
+
+ReaderPerModule2752.py also accepts the later inventory with SHA-256
+2dc76993f1a6d0f5b3996d65f1b9aef3df63cda49fa9963b770cce7d545ef1ae.
+It checks all 30 measured names against the same 10195-module scope.
+None occurs. The 1102 surviving Uniform2752 files now have the
+following pass totals in the order above.
+
+| Cohort | Input B | Comments | Docs | Trail | Blank | Indent |
+|---|---:|---:|---:|---:|---:|---:|
+| 1102 survivors | 16068460 | 16058878 | 15176868 | 15176376 | 15157526 | 14742277 |
+| 30 measured | 148672 | 148444 | 140104 | 140068 | 139610 | 136727 |
+
+Every control total fell by 17110 B. The original comparison
+on 92842 B now rounds to 85179 B. The direct 24-file measurement
+is unchanged at 85197 B. This is an inventory check with no
+change to either census row.
