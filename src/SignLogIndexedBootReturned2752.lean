@@ -47,7 +47,10 @@ theorem Returned.of_top_back {sk : SecretKey} {m : Message} {h : Hash}
   refine ⟨back.pc,hit,chosen,pair,log,words,span,
     n,calls h (root scanFull sk),price,path,trace,?_⟩
   intro q hq
-  exact footprint_of_qall _ _ (root_common sk) q (calls_subset_footprint h _ _ hq)
+  have allowed {α : Type} {t : OracleComp HashSpec α} {A : Query → Prop}
+      (ok : Uniform2752.KeyTreeSep.QAll A t) (mem : q ∈ calls h t) : A q :=
+    footprint_of_qall A t ok q (calls_subset_footprint h t q mem)
+  exact allowed (root_common sk) hq
 
 #print axioms packed_of_top_back
 #print axioms Returned.of_top_back
