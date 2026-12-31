@@ -110,3 +110,41 @@ Use the same M and star throughout. For hL specialize §5.9 to
 the same pre-exchange population including the off-mask zeros.
 These are applications of earlier obligations. No second fee
 or checking allowance is booked by the references.
+
+## 5. Which population theorem to use
+
+At 339386afd1 there is a second identical-name pair in the same
+namespace. ReaderResidual2752 line 623 and ReaderPopulationGates2752
+line 38 both declare installedPath2752_gates_pop. Again the
+former takes hε and hKb, the latter aggregate hK.
+
+The direction matters. Take two usable exteriors, ε = 0 and
+M identically zero. In one column put Kc = 1 on the first
+exterior and star = 119808 on the second. Set all remaining
+entries to zero. Both sides of hK are 119808 and hε holds.
+The first exterior in hKb would require 119808 ≤ 0. Thus
+aggregate hK and hε cannot by themselves justify the block
+interface, even with nonnegative arrays. This counterexample
+concerns the arithmetic implication only.
+
+StepCensus2752 at 429fcb612 row 5.1.1 names the block placement
+interface in ReaderGridPPop2752. The three calls at lines 146,
+287 and 372 of ReaderPopulation2752 all supply the extra count
+equality and block inequality. The first uses hKb_of_markers
+directly. Keep those signatures for this route. ReaderResidual2752
+lines 613–618 already do the summation of §4 inside residual_pop.
+Track the actual hε and hKb instances separately. If aggregate
+inputs are the only ones available, use the other signature and
+adapt the callers explicitly.
+
+For a combined source that would contain both variants and uses
+only the block route, removing ReaderPopulationGates2752 avoids
+both duplicate names. Its two proofs are the only term callers
+of installed_population found by the whole-word source scan at
+this snapshot. The occurrence in Uniform2752ReaderPopulationGrid
+is prose. This leaves Uniform2752ReaderPopulationPath removable
+in the same scenario. Retain the population grid lemmas. The
+two files total 14319 + 8665 = 22984 B before bundling. Neither
+is in the S size list. Book zero incremental saving on S and
+verify the final source selection before using any gross credit.
+No dependency or elaboration test is implied.
