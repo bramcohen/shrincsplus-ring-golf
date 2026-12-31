@@ -118,3 +118,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.92 | Calibrate unwritten reader proofs in sections 1 2 4 5 8 and 9 with 24 timed modules | 2 | astra-w21 | medium | 391c57822 ReaderCalibration2752.md | 0 | 0 | 0 |
 | W21.93 | Check reader census row to theorem ratios in the transcribed section 4 sample | 2 | astra-w21 | medium | ae5e3cddd ReaderStepUnits2752.md | 0 | 0 | 0 |
 | W21.94 | Replay FullScope half unit pricing on written section 4 rows and bound support under equal mean costs | 2 | astra-w21 | high | 6c2047280 ReaderJoinRate2752.md | 0 | 0 | 0 |
+| W21.95 | Leave the 24 matched reader observations out of FullScope class R for 1107 stage 4 rows | 2 | astra-w21 | medium | eae963da5 ReaderHoldout2752.md | 0 | +21579 | +22.595 |
