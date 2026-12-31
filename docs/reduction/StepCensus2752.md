@@ -2,7 +2,7 @@
 
 **5091 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 337 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 334 steps at stages 0–3 still block it.
 
 **Run checks pending** 120 of 120 across 54 supplier and 66 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,971 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 337 |
+| Blocking steps | 0 | 0 | 0 | 334 |
 
 ## Resource totals
 
@@ -69,9 +69,9 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 120 | 120 |
-| 3 | Paper written | 337 | 0 | 337 |
-| 4 | Paper audited | 2410 | 0 | 2410 |
-| 5 | Lean written | 1435 | 0 | 1435 |
+| 3 | Paper written | 334 | 0 | 334 |
+| 4 | Paper audited | 2411 | 0 | 2411 |
+| 5 | Lean written | 1437 | 0 | 1437 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
 | Risk of restatement | Steps |
@@ -94,7 +94,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 5. Nonce, injection and verifier release | 672 | 0 | 218 | 4 | 2 | 500 |
 | 6. Retained, interior and late bills | 719 | 0 | 73 | 272 | 43 | 350 |
 | 7. Image and signer | 523 | 0 | 379 | 7 | 50 | 398 |
-| 8. Payment and ring read | 154 | 0 | 90 | 0 | 7 | 125 |
+| 8. Payment and ring read | 154 | 0 | 92 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
 | 10. Source size | 230 | 0 | 7 | 0 | 1 | 201 |
 | 11. Checking time | 219 | 0 | 3 | 0 | 4 | 196 |
@@ -4398,7 +4398,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 8.1.1.2 | Use programs = machinePrograms SignerLog.sub in the capped trial | 8.1.1 | 5 | W12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.1.3 | Apply OnDraw.tree, service and labels with the grid suffix tape | 8.1.1 | 5 | W12 | low | S | a2bd37aba ReaderInstalledTrial2752.onDraw, given tree equality and coin witness | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.1.4 | Apply OnDraw.event at each index | 8.1.1 | 5 | W12 | low | S | a2bd37aba ReaderInstalledTrial2752.onDraw, given tree equality and coin witness | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.1.1.5 | Transport the agreed sign step at the actual grid oracle using scope_writer | 8.1.1 | 3 | W12 | low | S | [TrialScope](TrialScope2752.md) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.1.1.5 | Transport the agreed sign step at the actual grid oracle using scope_writer | 8.1.1 | 4 | W12 | low | S | [TrialScope](TrialScope2752.md) · bramcohen/astra-w21-measure a7220268a Uniform2752NonceScope.lean · [WriterStage2752](WriterStage2752.md) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2 | Use the trial counter N = Q−6 after accounting for the padded tree | 8.1 | 5 | W12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2.1 | Apply the capped floor at successful invocations, using the same program and domain | 8.1.2 | 5 | W12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 and §7 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.2.1.1 | Supply OwnerWithDecode by composing the physical front, charged walk and return for the matched payment | 8.1.2.1 | 5 | W12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
@@ -4426,8 +4426,8 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 8.1.6 | Project ILaunch to I by hIL | 8.1 | 5 | W12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.7 | Identify a unique first active place by Trial.unique | 8.1 | 5 | W12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2 | Ordinary panel with selector none — derive the active writer given masked installation and visits | 8 | 4 | W12 | med | M | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.1 | Eliminate IsSign to fix the message, continuation, history and release | 8.2 | 3 | W12 | low | S | [ActiveWriter](ActiveWriter2752.md) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.2 | Apply Active there to recover the actual output and kept proof | 8.2 | 3 | W12 | low | S | [ActiveWriter](ActiveWriter2752.md) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.1 | Eliminate IsSign to fix the message, continuation, history and release | 8.2 | 5 | W12 | low | S | [ActiveWriter](ActiveWriter2752.md) · bramcohen/astra-w21-measure a7220268a ReaderInstalledActive2752.lean line 57 · [WriterStage2752](WriterStage2752.md) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.2 | Apply Active there to recover the actual output and kept proof | 8.2 | 5 | W12 | low | S | [ActiveWriter](ActiveWriter2752.md) · bramcohen/astra-w21-measure a7220268a ReaderInstalledActive2752.lean line 58 · [WriterStage2752](WriterStage2752.md) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.3 | Construct the masked installation given Match, top, inclusion and completed failure bits | 8.2 | 4 | W12 | med | M | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.3.1 | Apply trialPoint for height 197 on the installed trial | 8.2.3 | 5 | W12 | low | S | ReaderInstalledTrial2752 at `0254befc1` | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.3.2 | Apply trialPoint for token 75723 on the installed trial | 8.2.3 | 5 | W12 | low | S | ReaderInstalledTrial2752 at `0254befc1` | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
