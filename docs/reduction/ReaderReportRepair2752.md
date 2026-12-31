@@ -64,3 +64,26 @@ or 65656 B respectively. Because this change belongs to
 the central minifier pass, W21.97 is superseded with
 zero separate credit in every column. Use a fresh table
 after the pass to price the package.
+
+## Rescan of regenerated output
+
+Run python3 -I -B docs/reduction/scripts/ReaderReportRescan2752.py
+with the minifier directory containing dead3.json and
+the regenerated dtree. In all 37 files at q ≥ 9 the report
+list is now exactly step_ok_all, hOeT and receiptT.
+
+Across both source trees, scan single-target report lines
+matching the script's identifier pattern in files with
+removed declarations. Compare each target against full
+removed names or their dotted suffixes from the same
+module. There is one candidate at CoverageRun line 158.
+The original file has two separate run theorems. Inside
+namespace Inline the retained theorem at line 152 precedes
+the report and the namespace closes at line 159. The
+removed declaration is Alias29.U2752.VerifyCoverage.run,
+outside Inline. Deleting by unqualified name alone would
+remove a valid report. Keep this line.
+
+This is a lexical check of the generated text, with no
+kernel check or estimate change. The W21.97 independent
+credit remains zero.
