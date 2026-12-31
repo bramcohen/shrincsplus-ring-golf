@@ -33,6 +33,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.22 | Retained arithmetic cross-tree references incremental on W19.20, outside S | 2 | astra-w19 | high | ReaderLawReuse2752.md and scripts/ReaderLawReuse2752.py | 0 | −380000 | +45 |
 | W19.23 | Retained arithmetic Raw inputs outside S | 2 | astra-w19 | medium | ReaderFeeWords2752.md and scripts/ReaderFeeWords2752.py | 0 | −370000 | +40 |
 | W19.24 | Retained direction and certificate proofs outside S | 2 | astra-w19 | high | ReaderQuoteForms2752.md and scripts/ReaderQuoteForms2752.py | 0 | −290000 | +90 |
+| W19.25 | S SmallV wide dot recurrence | 2 | astra-w19 | high | ReaderSmallMoments2752.md and scripts/ReaderSmallMoments2752.py | 0 | +14000 | 0 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
