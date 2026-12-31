@@ -1,5 +1,5 @@
 import Uniform2752FinalPExtMeterBaseB
-import Uniform2754TransportBottomDriverOuterMeterBound
+import Uniform2754TransportBottomDriverLiveDigest
 import Uniform2754TransportBottomDriverLists
 
 /-!
@@ -303,23 +303,23 @@ def issueNextE {n : ℕ} (x : K × Coord → Label) (es : History sz) (rel : K �
     (U : Tape (n + 1) → Channel sz (K × Coord)) (m : Message)
     (k : Option (Signature sz) → Raw sz Bool)
     (z : Answer) (p : Option (Salt × _root_.Alias29.Digest.Answer) × State) : RunState sz (K × Coord) :=
-  let y := fun i => rel i || (Meter.pick U z).grant es m i
+  let y := fun i => rel i || (_root_.Uniform2754.Compiler.Tape.pick U z).grant es m i
   let v := PublicRun.visible x y
-  let r := (Meter.pick U z).payload es m v p.1
+  let r := (_root_.Uniform2754.Compiler.Tape.pick U z).payload es m v p.1
   ((k r, .issue m r :: es), y)
 
 def otherNextE {n : ℕ} (x : K × Coord → Label) (es : History sz) (rel : K × Coord → Bool)
     (U : Tape (n + 1) → Channel sz (K × Coord)) (q : Query) (k : BitVec 256 → Raw sz Bool)
     (z : Answer) (_ : State) : RunState sz (K × Coord) :=
   let v := PublicRun.visible x rel
-  let r := (cached q es).getD ((Meter.pick U z).other es q v)
+  let r := (cached q es).getD ((_root_.Uniform2754.Compiler.Tape.pick U z).other es q v)
   ((k r, .read q r :: es), rel)
 
 def digestNextE {n : ℕ} (x : K × Coord → Label) (es : History sz) (rel : K × Coord → Bool)
     (U : Tape (n + 1) → Channel sz (K × Coord)) (q : Query) (k : BitVec 256 → Raw sz Bool)
     (z : Answer) (p : Option _root_.Alias29.Digest.Answer × State) : RunState sz (K × Coord) :=
   let v := PublicRun.visible x rel
-  let r := (cached q es).getD ((Meter.pick U z).fiber es q v p.1)
+  let r := (cached q es).getD ((_root_.Uniform2754.Compiler.Tape.pick U z).fiber es q v p.1)
   ((k r, .read q r :: es), rel)
 
 theorem issue_bound_ext (P : ExtPolicy sz K Mem) (game : Game _root_.Alias29.Digest.Answer)
@@ -341,7 +341,7 @@ theorem issue_bound_ext (P : ExtPolicy sz K Mem) (game : Game _root_.Alias29.Dig
   intro z t
   rw [path_sign]
   have h := ok.agree 0 es (by simp) (put z t) (put z (fun _ => 0)) (by simp [put])
-  simp only [h.1, h.2.1, issueNextE, Meter.pick]
+  simp only [h.1, h.2.1, issueNextE, _root_.Uniform2754.Compiler.Tape.pick]
 
 theorem hash_bound_ext (P : ExtPolicy sz K Mem) (game : Game _root_.Alias29.Digest.Answer)
     (C : List _root_.Alias29.Digest.Answer) {n : ℕ} (L : ℕ) (es : History sz)
@@ -363,7 +363,7 @@ theorem hash_bound_ext (P : ExtPolicy sz K Mem) (game : Game _root_.Alias29.Dige
   rw [path_hash (e := e)]
   have h := (ok.agree 0 es (by simp) (put z t) (put z (fun _ => 0))
     (by simp [put])).2.2.1
-  simp only [h, digestNextE, Meter.pick]
+  simp only [h, digestNextE, _root_.Uniform2754.Compiler.Tape.pick]
 
 theorem other_bound_ext (P : ExtPolicy sz K Mem) (game : Game _root_.Alias29.Digest.Answer)
     (C : List _root_.Alias29.Digest.Answer) {n : ℕ} (L : ℕ) (es : History sz)
@@ -379,7 +379,7 @@ theorem other_bound_ext (P : ExtPolicy sz K Mem) (game : Game _root_.Alias29.Dig
     rw [path_other (e := e)]
     have h := (ok.agree 0 es (by simp) (put z t) (put z (fun _ => 0))
       (by simp [put])).2.2.2
-    simp only [h, otherNextE, Meter.pick, id]
+    simp only [h, otherNextE, _root_.Uniform2754.Compiler.Tape.pick, id]
   · rw [Stopped.silent game quiet]
     refine le_trans ?_ (fresh_move_ext P (.ask q k) game C es rel m₀ e₀ init past)
     apply add_le_add le_rfl
@@ -494,6 +494,20 @@ theorem posted_pay_ext (P : ExtPolicy sz K Mem) (pg : Raw sz Bool)
   intro AA RR
   exact averaged _ _ _ _ _ _ _ _ eq (fixed_pay_ext P pg game L V row safe quiet timed)
 
+#print axioms stepState_succ_lt
+#print axioms stepState_succ_ge
+#print axioms stepState_shift
+#print axioms traceChoices_zero
+#print axioms traceChoices_succ
+#print axioms final_front_ext
+#print axioms expose_ext
+#print axioms avg_convex
+#print axioms fresh_move_ext
+#print axioms by_digest_ext
+#print axioms issue_bound_ext
+#print axioms hash_bound_ext
+#print axioms other_bound_ext
+#print axioms stopped_pay_ext
 #print axioms bounded_ext
 #print axioms fixed_pay_ext
 #print axioms posted_pay_ext
