@@ -98,3 +98,54 @@ generic interface. This is a pilot target only. Compare the two
 instantiations together with the common proof against both old proofs
 under the same build conditions. If the time is mostly in the two
 schedule-specific proofs, the estimate fails.
+
+## Narrow scan loop
+
+In Top2752ScanLoopB the older loop uses Held and LoopOut with a
+single capacity per child. The surviving loop in Top2752ScanLoopW
+uses HeldW and LoopOutW, including completed prefix bounds. It has
+its own pre, keep24, ins, exit and recursion proofs. Leave Ch, runB,
+mu, unitB, frame_ne, node_keep24, capAt_le, step_cur_eq, both visit
+facts, the moreB equations and askB_eq where they are. Remove lines
+53–62, 71–88, 115–123, 127–176 and 223–419 at the pinned blob.
+These are the original Held and LoopOut, their private-to-this-route
+uses and the narrower loop recursion. The retained file and 63
+downstream modules in the manifest have no remaining lexical use of
+those types, claims or top-level loop entry names. Inspect the
+overloaded projection names against the actual elaborated types.
+Remove the associated obsolete diagnostic references together with
+their declarations only. No diagnostic bytes credited. At 11488 B
+after name and spacing exclusions and a 2048 B allowance, price
+9440 B, 0 μG and 0 CPU s.
+
+## Additional terminal proof screen
+
+Run SignerResidual2752.py with the same manifest, the full output
+of SignerTerminal2752.py and the --paths output of SignerNames2752.py.
+Use one source per manifest module. A different revision of that same
+module may use a declaration this version omits. This screen requires
+the chosen projection at integration. Other modules on the three
+existing guard pins still contribute 22908 distinct additional blobs.
+Ignore standalone non-nested block comments in manifest files.
+Keep files with remaining block delimiters as reference data only.
+Exclude all earlier 164 terminal candidates before counting, and
+protect the specialization files, four roots, cited modules and
+the 69 surviving files exclusive to RetainedIssue (289548 B being
+reviewed separately). The LoopB cut above is independent.
+
+| Round | New candidates | Compact B |
+|---|---:|---:|
+| 1 | 153 | 72557 |
+| 2 | 26 | 15111 |
+| 3 | 13 | 14184 |
+| 4 | 5 | 3074 |
+| 5 | 1 | 1711 |
+
+For example walk_from becomes unnecessary in the selected source.
+Only after dropping it does walk_all become a candidate, then
+Inv.run_cont. Keep every downstream member of a dependency chain
+if a client returns. Count no whitespace or diagnostics and apply
+the proposed name substitutions first. Use half of 106637 B rounded
+down, 53318 B, 0 μG and 0 CPU s. Both rows are high risk. Verify
+references against the final integrated graph and rebuild before
+crediting either. No timing improvement is assumed.
