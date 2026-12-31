@@ -6,9 +6,7 @@ import Uniform2752NonceMixedExit
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
-open Stores.OwnerOffer (Tree)
 open Stores.OwnerOffer.Callback (Back)
-open OwnerPath (Height resume)
 open Issue (ownerStop Prefix)
 open Uniform2752.Reader.Prep.Measure.Owner (first At)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
@@ -19,13 +17,6 @@ set_option maxHeartbeats 2800000
 
 variable {x : Paid} {v t b : MachineState} {g : Hash}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
-
-private theorem backPC {l : Tree} {bit : Word} (ret : Back l t bit) :
-    ∃ h : Height, t.pc = resume h := by
-  cases l with
-  | four => exact ⟨.h4,ret.1⟩
-  | five => exact ⟨.h5,ret.1⟩
-  | six => exact ⟨.h6,ret.1⟩
 
 theorem Front.mixedZero {d w u z a b₀ : MachineState} {y n : ℕ}
     (f : Front x d w y u z a b₀) (launch : Launch x d w) (rows : OrdinaryRows x a)
@@ -59,18 +50,17 @@ theorem ReturnedOffer.mixedReturn (out : ReturnedOffer x v t)
   obtain ⟨path,⟨l,r,n,ps,fields⟩,_⟩ := PathWire.Selected.witness offer
   have typed : Issue.Opening.Typed t :=
     ⟨l,r,n,ps,PathWire.profile x.p,offer.ok.head.attach path,fields⟩
-  obtain ⟨k,_,_,_,_,_,entry,_⟩ := typed
-  have done : TreeExit t := ⟨⟨k,entry.pc⟩,.inr entry.ok⟩
+  have done := typedPC typed
   obtain ⟨d,w,u,s,_,_,launch,cut,front,_,_,pre,post,_⟩ := out
   obtain ⟨z,a,b₀,f,rows⟩ := firstSeeksWithRows launch cut.facts.2.1
   obtain ⟨_,go,_⟩ := f.actualTrace
   obtain ⟨i,j,_,m,left,right,alt⟩ := Live.mixedLaunch f launch rows start high same agree
   have compare := exitUnique ((front.pre.trans pre).trans post)
-    ((f.pre.trans go.1).trans left.1) done
+    ((f.pre.trans go.1).trans left.1) ⟨done.1,.inr done.2⟩
   rcases alt with ⟨back,_⟩|⟨hit,back,ret,_⟩
   · have e := (compare ⟨backPC back,.inl back.2⟩).1
     subst i
-    exact absurd (entry.ok.symm.trans back.2) (by decide)
+    exact absurd (done.2.symm.trans back.2) (by decide)
   · have e := (compare ⟨backPC back,.inr back.2⟩).1
     subst i
     exact ⟨a,j,m,right,hit.2,ret⟩
@@ -97,7 +87,6 @@ theorem mixedReached {r : Snapshot x.p} (paid : r.ForPaid x) (real : r.Realized 
   exact ⟨j,n,right,Ordered.atOne right.1 (backPC ret) ret.2,
     left.mixedControl hit.height pair (Snapshot.hot_iff real) (r.covered real)⟩
 
-#print axioms backPC
 #print axioms Front.mixedZero
 #print axioms ReturnedOffer.mixedReturn
 #print axioms mixedReached

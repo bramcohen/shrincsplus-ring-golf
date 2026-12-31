@@ -1,4 +1,5 @@
 import ReaderPhysicalUnique2752
+import SignHT0Return
 
 /-! ReaderPhysicalExit2752 and NonceMixedExit2752. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
@@ -20,6 +21,24 @@ private def After (s : MachineState) :=
     (s.pc = 0x74bc ∧ s.getReg .x5 = 1)
 
 variable {s t : MachineState} {g : Hash}
+
+open Alias29.U2752.Signer.Scan.Stores.OwnerOffer (Tree)
+open Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Callback (Back)
+
+theorem backPC {l : Tree} {bit : Word} (ret : Back l t bit) :
+    ∃ h : Height, t.pc = resume h := by
+  cases l with
+  | four => exact ⟨.h4,ret.1⟩
+  | five => exact ⟨.h5,ret.1⟩
+  | six => exact ⟨.h6,ret.1⟩
+
+theorem typedPC (typed : Typed t) :
+    (∃ h : Height, t.pc = resume h) ∧ t.getReg .x10 = 1 := by
+  obtain ⟨k,_,_,_,_,_,ret,_⟩ := typed
+  exact ⟨⟨k,ret.pc⟩,ret.ok⟩
+
+#print axioms backPC
+#print axioms typedPC
 
 private theorem afterStep (ok : After s) :
     Canon.Stuck image ownerStop s ∨
