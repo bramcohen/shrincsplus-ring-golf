@@ -2049,3 +2049,121 @@ uncited = true
 
 [SignLogTipReply2752]
 uncited = true
+
+[ReaderSectionForms2752]
+note = "ReaderSectionForms2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 4
+sha256 = "1abe3d87de3d4dedf86e4e160574df4f5fa3889fe115a889cdd706a4ec2097fb"
+
+[ReaderImageWords2752]
+note = "ReaderImageWords2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 1
+sha256 = "cf4c213882b6cc228500c09692eb0c9cad7a84596c5bff96c27cca427b6add01"
+
+[ReaderSignerWords2752]
+note = "ReaderSignerWords2752.md"
+needs = ["git"]
+commits = ["5f12e837961a9324ff4a18cb50000bb3a6785397"]
+line_count = 1
+sha256 = "3d2dea66aef3c86a247520c683738077d9069ed9d8ba90e0c988ff413b01adfc"
+
+[ReaderSignerData2752]
+note = "ReaderSignerData2752.md"
+needs = ["git"]
+commits = ["5f12e837961a9324ff4a18cb50000bb3a6785397"]
+line_count = 1
+sha256 = "13703c516924327050e42f321f3726c0bbc1a08d44936f029eec4bc1d2270c3f"
+
+[ReaderAlphabetForms2752]
+note = "ReaderAlphabetForms2752.md"
+needs = ["git"]
+commits = ["5f12e837961a9324ff4a18cb50000bb3a6785397"]
+line_count = 6
+sha256 = "a3d0e1843ca9b8696c9923d446469c66740cd597ae3957b27c7b738ef74bed44"
+
+[ReaderGuardHist2752]
+note = "ReaderGuardHist2752.md"
+needs = ["git"]
+commits = ["cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f"]
+line_count = 1
+sha256 = "9f9de00ac95f4edbfb16aa673746645774a2161db8c166e6a82834c2787cc18d"
+
+[ReaderGuardTables2752]
+note = "ReaderGuardTables2752.md"
+needs = ["git"]
+commits = ["cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f"]
+line_count = 1
+sha256 = "5744b58fc6f34e74b9a49d6d566afa41af7c32aa3e70717c82130fd05a1fafb5"
+
+[ReaderGuardProjection2752]
+note = "ReaderGuardProjection2752.md"
+needs = ["git"]
+commits = ["cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f"]
+line_count = 2
+sha256 = "34ced878f6328fcd8903799d34673f8a27208b021a547c4d66396efb35501594"
+
+[ReaderGuardMarginals2752]
+note = "ReaderGuardMarginals2752.md"
+needs = ["git"]
+commits = ["cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f"]
+line_count = 2
+sha256 = "999ccf9cdaadda9f7b33e14c008da680a4a3571bb4323be3a4646188b1e5e039"
+
+[ReaderGuardStair2752]
+note = "ReaderGuardStair2752.md"
+needs = ["git"]
+commits = ["cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f"]
+line_count = 3
+sha256 = "a19afb65f13d7f99ee5314a4ee3882b1ddfb60284aaf630367261f36e90e3689"
+
+[ReaderGuardRanges2752]
+note = "ReaderGuardRanges2752.md"
+needs = ["git"]
+commits = ["cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f"]
+line_count = 3
+sha256 = "0603bcb8ac97cc8b888a1b3efe9a17077be0ba9bea525bc71a9556a50b58cbc2"
+
+[ReaderSeedForms2752]
+note = "ReaderSeedForms2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 16
+sha256 = "2e016971b18ba6b5753f9a92ea97ffec0a637067aa59e10ee23abce02c38b68b"
+
+[ReaderTargetForms2752]
+note = "ReaderTargetForms2752.md"
+needs = ["git"]
+commits = ["cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f"]
+line_count = 1
+sha256 = "417448d61b0ddfdb788bcbdb1143dfe82a4f12b77988c28fe5ca19087de01c3a"
+
+[ReaderPooledForms2752]
+note = "ReaderPooledForms2752.md"
+needs = ["git"]
+commits = ["cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f"]
+line_count = 1
+sha256 = "ae7d856c3394c78fd61ca2f43146582c0e797f57145db385124031b226a1e4c5"
+
+[ReaderPooledScan2752]
+note = "ReaderPooledScan2752.md"
+needs = ["git"]
+commits = ["cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f"]
+line_count = 2
+sha256 = "38a0ac6a840770ffe2550b3ade90fc36de4ff256e2cd122590955381543395d0"
+
+[ReaderExpHorner2752]
+note = "ReaderTradeCensus2752.md"
+needs = ["git"]
+commits = ["cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f"]
+lines = ["12489 93d26929384b26e9783faf6d36590e99a2ec20bee973eee4038e2929e0a064bc"]
+
+[ReaderContactBill2752]
+note = "ReaderTradeCensus2752.md"
+needs = ["git"]
+commits = ["cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f"]
+line_count = 6
+sha256 = "4740e973c23c41c924f789c928f0836a40d2658a6bc7900dc32a34b0c6e4550a"

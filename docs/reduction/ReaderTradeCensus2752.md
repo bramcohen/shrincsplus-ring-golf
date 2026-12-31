@@ -95,3 +95,10 @@ Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
 reserve overlap with names and spacing. Before taking credit
 verify the corresponding current modules and required diagnostics.
+
+The replay manifest registers all 17 scripts for W19.65–W19.81.
+The standard runner passed each with its pinned source revisions.
+Sixteen entries pin the full output digest. The Horner entry
+checks the stable source digest line and the script's exit status
+because its last two lines report local arithmetic timings.
+These checks leave stages and resource figures unchanged.
