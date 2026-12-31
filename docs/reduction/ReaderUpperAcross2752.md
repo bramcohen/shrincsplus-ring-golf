@@ -297,3 +297,87 @@ actual selected trees, before any narrowing. Apply targetAcross and
 then ringAcrossOfTarget. This establishes the fixed-key ringAcross
 of ReaderLookupSupport2752. In the different-key application the
 two fullPass hypotheses still have to come from the upper supplier.
+
+## 9. Recovering the common accepted word
+
+This supplies the selected field of AlignedUpper without asserting
+that every witness in SelectedUpper returned the same word. Use
+astra-w22-nonce 0273e681c and the opens in SignLogLowerReturnEnd2752.
+Keep the query list attached to the synchronized suffix. In Traverse
+use the following predicate and local lemma.
+
+```lean
+def LastAccepted (l : Layer) (h : Hash) (tag : Option Heap)
+    (qs : List Query) (v : MachineState) : Prop :=
+  match tag with
+  | none => True
+  | some _ => ∃ pre q u, qs = pre ++ [q] ∧ query (parent l) u = q ∧
+      Completed (parent l) u v (h q) ∧ Back (parent l) v 1
+
+theorem lastOfRoot {tag : Option Heap}
+    (a : RootAction h l t u v j) (endAt : FinishAt h l I tag v) :
+    LastAccepted l h tag (qs ++ [query (parent l) t]) v
+```
+
+For none use trivial. For some G extract won from endAt.1.
+Use qs, query (parent l) t and u as witnesses. The query equality
+is query_congr (parent l) a.same, in LogHeap.Logical as in
+SignLogLowerReturnRoot2752. Split a.result, which is CallbackResult
+at h (query (parent l) u). The status-four case gives register x10
+zero, contradicting won.one. The other case gives Completed, whose
+answer rewrites by the query equality. For Back use
+won.pc.trans (link l).symm and won.one. Crucially the Completed
+is about the actual input u of this root action. Using only the
+existential in endAt.2 would lose the connection to the query list.
+
+Replace both occurrences of FinishRun in Together by the conjunction
+of that FinishRun with LastAccepted at the same tag, list and
+terminal state. The proof of together in SignLogLowerReturnLoop2752
+requires just these additions.
+
+* In the inactive case pair both failures with trivial.
+* In the done branch apply lastOfRoot to act and mine after mode,
+  and to action and resp on the peer after mode. The existing rw
+  by eq changes the singleton suffix of calls on the peer to that
+  action's root query, which is exactly the list in lastOfRoot.
+* In the more branch use each tail FinishRun in append as before.
+  For LastAccepted split on the tail tag. On none use trivial.
+  On some prepend calls to the existential pre and reassociate
+  list append. The terminal state, callback input and answer do
+  not change. On the peer do this after the existing rewrite by
+  eq, using its own calls prefix. No bound or structural decrease
+  is changed.
+
+At a successful physical pair in NonceLowerCallback2752 use this
+strengthened Together, retaining the joint list rs under the left
+hash h. On the right use the peer at the physical seek, before
+replaying under hash g. When tag = some G, eliminate both
+LastAccepted proofs. Their root queries are equal by applying
+List.getLast? to the two decompositions of rs and simplifying.
+Call the common query q. It belongs to rs, so g q = h q by the
+same suffix agreement used for Issue.replay. The right Completed
+has no hash parameter other than the displayed word. Rewrite it
+to g q if desired. Its Back and its input query equation are
+unchanged. By hit_unique on each side, the terminal states used
+here are the Search returns at the first states of the two
+retained stages in ReaderLookupSupport2752 §8. Substitute those
+equalities. Thus the very same h q supplies both selected fields.
+Use the argument at ht2, ht1 and ht0, carrying forward the target
+as in NonceUpperAcross2752. No replay of a whole selected archive
+under the new hash occurs.
+
+A record can store this answer if its successful traversal is the
+reference side of the comparison. If the traversal is stored just
+as a query list, require that it is the successful suffix list
+used here, or prove equality to it. The proof identifies a word
+at each synchronized pair. It does not give uniqueness among
+unsynchronized searches from an abstract SelectedUpper proof.
+For a fixed stored physical reference invoked in several comparisons
+one can also use the following weaker consequence. Two Completed
+proofs at the same successful terminal state with possibly different
+answers give identical selectedDigit for every in-range j. Apply
+Completed.output with selected_iff.mp back at the bounded index
+on each side and compare the common Reveal.digit as in
+AlignedUpper.digit. Therefore all cut indices agree, which is
+sufficient for the numeric variant of §2 of ReaderLookupSupport2752
+even without recovering a common full answer across comparisons.
