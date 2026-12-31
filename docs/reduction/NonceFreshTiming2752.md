@@ -180,3 +180,20 @@ The matched minifier control is P-20261231T075148-primary-minctl1. Use that job 
 The job entered the queue's bad directory before any build manifest or process log was produced. It supplies no timing, proof or axiom evidence. The matched report with minctl1 still queued has SHA256 0c1f5372806782243ba13a4d2b78a5bfa810bfcbcefe5bd0b8c71efa8b22646b and zero pairs. No CPU difference is available.
 
 Rechecking the queue's staged source snapshot of 6259 files produced 17 scanner hits and 15 distinct flagged files across the scanner and queue regular expression. None of the ten probes was flagged directly. Twelve macro lines occur in Alias29PreBlocks, Alias29PreTools, Alias29SrBatch, Alias29SrBatchUBlk, Alias29SrSort, Alias29TreeLeafBase, Alias29TreePoly, Alias29TreeStep and Uniform2754ChainWarmProofTraceWildCore. All nine files are on the W17 rewrite list. Five substring matches in AdaptivePoissonDom come from the identifier relab. Five further expression matches are prose in MixedChainRounds, Uniform2754ChainRepairPhysicalPiece, Uniform2754HighSourceOrderedEventBox, Uniform2754HighSourceTurnExact and Uniform2754LightSleepyPascal. Any revised submission requires its own source check and queue result.
+
+## Measured isolated probes
+
+W22.I22 | stage 2 | astra-w22 | high extrapolation risk | isolated timings only | 0 incremental μG and B | CPU effects below replace placeholder assumptions in these samples only
+
+The unchecked jobs are measurements only. Uppercase F uses the same profiler settings, U uses the original unprofiled build and K is the isolated measurement process. Time columns use seconds and RSS is bytes. A positive difference means CPU saved. Each completed row had identical axiom lines in order across the three arms, and identical cached module names, source hashes and traces. NonceFreshKernel2752.py checks the cache triples before pooling.
+
+| Bundle | K user | K sys | K CPU | K real | K RSS | F − K | Share of F | U − K | Share of U | Reports |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| B003 | 2.48 | 2.57 | 5.05 | 19.45 | 3029221376 | 107.15 | 95.499% | 98.68 | 95.132% | 21 |
+| B009 | 4.19 | 1.79 | 5.98 | 14.88 | 1789657088 | 573.50 | 98.968% | 523.92 | 98.871% | 66 |
+| B032 | 62.48 | 7.94 | 70.42 | 110.64 | 7034667008 | 3.49 | 4.722% | −12.75 | −22.109% | 60 |
+| Pooled | 69.15 | 12.30 | 81.45 | 144.97 | 7034667008 | 684.14 | 89.361% | 609.85 | 88.218% | 147 |
+
+All three jobs completed successfully at the pinned measurement revision. Pooled real is a sum and pooled RSS is a maximum. The 89.361% matched estimate exceeds the 30% placeholder by 59.361 percentage points, or 454.463 CPU seconds in this sample. B032 shows the danger of extending the pooled estimate beyond this mix. It used 70.42 of the 81.45 remaining CPU seconds. The 16.24 s difference between its two controls exceeds its matched 3.49 s saving. The negative mixed result is sensitive to profiling and run variability. Give separate weights to execution-heavy and ordinary proof workloads when transferring this measurement to a forecast. Neither the unchecked runs nor agreement of their reports establishes proof validity.
+
+Timing table SHA256 5e66b30242157e7c40e83d8afa53fd2bf7f2baa223c168e6cbb57022b7b68878. Complete comparison SHA256 56338c30d4189143804bad10b54ca3fd3c75413eebc45438d5027559686732df. All nine pairwise checks of report multiplicities and order returned true.

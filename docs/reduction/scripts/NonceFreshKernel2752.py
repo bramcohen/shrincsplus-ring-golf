@@ -52,7 +52,9 @@ def read(ref, name, count, payload):
         if cpu != D(row["cpu"]):
             raise ValueError(job)
         print(job, "user sys CPU real RSS", row["user"], row["sys"], cpu, row["real"], row["maxRSSbytes"], "reports", len(lines))
-        found.append((cpu, lines))
+        dependencies = frozenset((r["module"],r["trace"],r["sha256"]) for r in rows
+                                 if r["job"]==job and r["status"]=="cached")
+        found.append((cpu, lines, dependencies))
     if len(found) > 1:
         raise ValueError(("multiple successful runs", ref, name))
     return found[0] if found else None
@@ -77,6 +79,10 @@ for k, n in (("B003", 21), ("B032", 60), ("B009", 66)):
     ref = read(original, m, n, old)
     x = read(full, m, n, a)
     y = read(probe, m, n, b)
+    if ref and x and y:
+        if not (ref[2]==x[2]==y[2]) or len(x[2])!={"B003":19,"B032":857,"B009":9}[k]:
+            raise ValueError("dependency mismatch "+k)
+        print(k, "identical cached dependencies", len(x[2]))
     if x and y:
         compare(x[1], y[1])
         report(k+" profB matched", x[0], y[0])
