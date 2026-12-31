@@ -12,6 +12,9 @@ for q in evals:
     groups[q[:3]].append(q)
 
 
+spans = Counter()
+
+
 def fold(params, queries, order):
     powers = {tuple(q[3+i] for i in order):q for q in queries}
     table = Counter()
@@ -29,11 +32,21 @@ def fold(params, queries, order):
                 continue
             exps = need[prefix]
             z = expand(rest[0])
+            hi,lo = divmod(rest[0],1 << 136)
+            assert lo+hi < 1 << 18
             for e in range(max(exps)+1):
                 if e:
                     if not z:
                         break
-                    weight *= z
+                    direct = weight*z
+                    if hi and lo:
+                        spans["both"] += 1
+                    elif hi:
+                        spans["high"] += 1
+                    else:
+                        spans["low"] += 1
+                    weight = weight*lo + ((weight*hi) << 1632)
+                    assert weight == direct
                     count += 1
                 if e in exps:
                     result[prefix+(e,),rest[1:]] += weight
@@ -59,6 +72,8 @@ for params,queries in sorted(groups.items()):
         digest.update(f"{q} {v:#x}\n".encode())
 print(len(evals),total,digest.hexdigest())
 
+print(spans)
+spans.clear()
 separate = defaultdict(list)
 for q,module in shared["modules"].items():
     separate[module,q[:3]].append(q)
@@ -67,3 +82,4 @@ for (_,params),queries in sorted(separate.items()):
     costs,_ = fold(params,queries,orders.get(params,(0,1,2)))
     separate_total += sum(costs)
 print(len(set(shared["modules"].values())),len(separate),separate_total)
+print(spans)
