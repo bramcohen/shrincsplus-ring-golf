@@ -138,3 +138,22 @@ from the adopted sixteen and 230650 B from d567274d44.
 This supersedes the former W21.208 charge. Fourteen of the 21 targets
 recombine completely in one helper per target. The new selection
 addresses source failures without establishing the packed peak.
+
+## Withdrawal snapshot
+
+At the withdrawal of int3m and int3n, seven additional successful
+width checks exceeded 11 GiB. The table shows the maximum observed
+trace-matched peak in bytes.
+
+| Block | Runs in order | Peaks |
+|---|---|---|
+| B7 | 16,17,18,19,20,21 | 14930608128,16303865856,15019868160,15429271552,14851325952,16274243584 |
+| B8 | 17 | 11920621568 |
+
+For sensitivity only, select all 28 from the 428f9632b2 inventory.
+The same static procedure gives 10019 inputs, 406841658 minified B,
+406000373 payload B, 106297 header B and 151312 fence B. Including
+561 B for root imports and 966 option lines gives 406292353 B and
+969 entries. This adds 74387 B and three entries over low21.
+Seventeen targets recombine fully into one helper per target.
+Keep W21.208 at the adopted low21 charge.
