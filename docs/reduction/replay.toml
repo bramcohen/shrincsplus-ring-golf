@@ -2100,3 +2100,7 @@ missing = "The new, edges, mapping and cuts ledgers for the full support graph a
 [SPortReach2752]
 note = "SPortReach2752.md"
 missing = "The S task TSV and four main reach snapshots are external inputs"
+
+[RetainReach2752]
+note = "RetainReach2752.md"
+missing = "The retained reference trace, declaration snapshot, S graph and three port lists are external inputs"

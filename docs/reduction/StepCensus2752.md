@@ -5406,7 +5406,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 557 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 558 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5971,3 +5971,4 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W23.UH | Uniform heavy supplier in H221 instead of the recorded split · 11836710 B break-even, no saving booked | neutral | 0 | ? | ? | high | proposed | W23 · [UniformHeavy2752](UniformHeavy2752.md) 49ff499f9 · conditional consumer 91d409e0a |
 | W23.PB | Paired replays · at most 1837868 raw B on the specified cuts, replacement inequalities open | neutral | 0 | ? | ? | high | proposed | W23 · [PairedBudget2752](PairedBudget2752.md) ac242414f at unchanged prices |
 | W21.114 | Static port batch audit and review drift checks | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderPortAudit2752 9fea16cef |
+| W22.I23 | Alias port static integration · already charged in S | neutral | 0 | 0 | 0 | high | proposed | W22 · bramcohen/astra-w22-port-alias e5218de4e |

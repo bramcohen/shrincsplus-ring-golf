@@ -1,6 +1,8 @@
 # Which S ports have live predecessors?
 
-**Defer Fusion and Chain pending the full dependency check.**
+**Keep Fusion and the Chain histogram suppliers for the retained proof.**
+[RetainReach2752](RetainReach2752.md) finds both beyond the assumptions
+of the security roots below. This supersedes the initial deferral.
 At 1c37db3f2 the December 31 06:18 declaration pass drops all
 old keys in those batches. This finding concerns only the fixed
 security roots, before adding signer and other proof suppliers.
