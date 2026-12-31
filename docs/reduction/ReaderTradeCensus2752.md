@@ -102,3 +102,6 @@ Sixteen entries pin the full output digest. The Horner entry
 checks the stable source digest line and the script's exit status
 because its last two lines report local arithmetic timings.
 These checks leave stages and resource figures unchanged.
+
+The same runner passed the 12 scripts for W19.53–W19.64 at
+315d20a4c. All 12 entries pin the full output digest.

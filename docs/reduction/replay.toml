@@ -2167,3 +2167,87 @@ needs = ["git"]
 commits = ["cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f"]
 line_count = 6
 sha256 = "4740e973c23c41c924f789c928f0836a40d2658a6bc7900dc32a34b0c6e4550a"
+
+[ReaderSmallArms2752]
+note = "ReaderSmallArms2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 1
+sha256 = "607718180f363fa4c8aa1caa84cfff57f1ce5d2028db384ace6f7481dc910be9"
+
+[ReaderSmallSparse2752]
+note = "ReaderSmallSparse2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 8
+sha256 = "87bd553c632a795a08172ea4940839692bce1bb9f081c925630c3214ddb5342e"
+
+[ReaderSmallGroup2752]
+note = "ReaderSmallGroup2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 15
+sha256 = "90a7e457e2c9961bcd7b7f09e3430318b8b9a6361074efecb53ca4776d393141"
+
+[ReaderSmallFibers2752]
+note = "ReaderSmallFibers2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 22
+sha256 = "6397e12c835dc3152f7eec494a49bdf8797d7f5e7dc362ed06b82deb85dc96f6"
+
+[ReaderSmallRadix2752]
+note = "ReaderSmallRadix2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 22
+sha256 = "4db8080f9bd4fbaec32a13bd5996492acf81f07217c3ecbd0753d188400dedc8"
+
+[ReaderSafeBundle2752]
+note = "ReaderSafeBundle2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 1
+sha256 = "f174fead438afb012102ba4e6a83c29ed228837e4d9eb993685ef31af253971f"
+
+[ReaderHeaderRates2752]
+note = "ReaderHeaderRates2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 1
+sha256 = "56b85346ba04b9b6aabda7eb17dcfb4f8b680d773ea8d13e06d865d7e37d3dfd"
+
+[ReaderHeaderPowers2752]
+note = "ReaderHeaderPowers2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 2
+sha256 = "6ec40c9840908479bd6d55a72f1ea0865eb02761ee3c122e5c1c70bf0fa2c099"
+
+[ReaderHeaderRatio2752]
+note = "ReaderHeaderRatio2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 7
+sha256 = "bff2669ebafa7d99588df2490ec4c9e111ad46edfc4741740f5d289cad63e24f"
+
+[ReaderPairNumbers2752]
+note = "ReaderPairNumbers2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 1
+sha256 = "6696e6902f376f2697cb1eecb61f31c4d7818f4e32898bfdd190321f3b69659d"
+
+[ReaderWaveForms2752]
+note = "ReaderWaveForms2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 2
+sha256 = "8b0a7ea1e519b420dce5e6bcc4d89a62442c826b515ff554ac1eba7dc8f2f466"
+
+[ReaderHeaderInterval2752]
+note = "ReaderHeaderInterval2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 6
+sha256 = "6948ec295b9247bf77bace018ee52dcd8c3ca265eed9d3b0571d724e74e796f7"
