@@ -202,3 +202,38 @@ Preserve exact retained statements and compare axiom lists. A
 missing shared definition after a whole-module cut calls for
 restoring its defining source or its visibility, not restoring a
 legacy estimate by assumption.
+
+## Correction for unqualified flexible and pooled in S
+
+The preceding list alone is insufficient. In particular the proof
+of screenedFits in both RaisedLedger and Remaining uses
+`apply flexible` inside Ledger2754. This also invalidates
+the proposed retention of two_loads. Replace the FinalBudget row by
+**36–54** (retain screen). Additionally omit these four complete
+Uniform2754 modules in S
+
+```text
+TightLedger ReplayLedger FinalPooled FinalExact
+```
+
+and add these six mixed ranges at cae8a714ff.
+
+|Module|Omit lines|Retained example|
+|---|---|---|
+|RaisedLedger|32–76|screenedPrices|
+|Remaining|34–87|screenedPrices|
+|Limited|49–66|outstanding|
+|RetainedLedger|26–45|through21|
+|ChainBinsLedger|25–49, 51|charges|
+|ChainBinsBlend|97–103, 106|costLe|
+
+This gives 124 complete modules and 20 mixed files. The paths
+are screenedFits to combinedScreened and its totals, and
+screenedFits to replayFits in ClosedHigh and ChainBins. The
+latter two feed pooledDetailed and pooled respectively, then
+fundedDetailed and pooledMemo. Keep the unrelated PairedHighPrice
+replayFits and OrdinaryGapLimits forecast26. A development tree
+with extra modules outside S should also avoid FinalFitRoute21
+which explicitly uses Policy.route21. No change in claimed savings
+or required supplier checks. This remains a lexical screen until
+the queue validates the roots.
