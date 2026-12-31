@@ -50,7 +50,8 @@ def restore(data, words):
     return rows
 
 
-def check():
+def check(canonical=False):
+    keys = levels = changed = 0
     agg = defaultdict(list)
     gaps = defaultdict(set)
     for z in range(7):
@@ -78,6 +79,27 @@ def check():
             if M < 34 and gaps[M, e]:
                 words[M, e, c] = sum(v*weights[g] for g, v in pairs if i <= g) % (
                     1 << (288*(max(gaps[M, e])+1)))
+        if canonical:
+            actual = []
+            for m,e in sorted({(m,e) for m,e,c in words if words[m,e,c]}):
+                cols = defaultdict(list)
+                for c in range(21):
+                    w = words[m,e,c]
+                    l = 0
+                    while w:
+                        v = w % (1<<288)
+                        if v: cols[l].append((c,v))
+                        l+=1
+                        w >>= 288
+                actual.append((m,e,sorted(cols.items(),reverse=True)))
+            target=[(m,e,[(l,sorted(pairs)) for l,pairs in lows]) for m,e,lows in rows]
+            assert actual==target,i
+            for m,e,ls in rows:
+                keys += 1
+                levels += len(ls)
+                for l,cs in ls:
+                    assert len({c for c,v in cs}) == len(cs)
+                    changed += sorted(cs) != cs
         data = positions(rows)
         text = codec['encode'](data)
         digest.update((text + '\n').encode())
@@ -100,7 +122,11 @@ def check():
                 new[min(d+step, 128)] += factor*v
         erasure = new
     print(total, chosen, entries, digest.hexdigest())
+    if canonical:
+        print(keys, levels, changed, entries)
+        assert (keys, levels, changed, entries) == (1584, 33951, 22325, 156588)
 
 
 if __name__ == '__main__':
-    check()
+    import sys
+    check(sys.argv[1:] == ['--sorted'])
