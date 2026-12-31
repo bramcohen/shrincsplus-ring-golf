@@ -74,3 +74,29 @@ The measured selection places the checks in only 11 helpers, up to 64
 checks per helper. Individual queue peaks cannot certify those helpers.
 Measure packed helpers before relying on parallelism. No Lean or packed
 validation was performed for this comparison.
+
+## Where the measured bytes go
+
+For d80a687bb5 subtract the same minified lines from each base by
+first token, counting line endings. The theorem category includes
+any proof on its first line. Continuations go in the remainder.
+
+| Added bytes | Over d567274d44 | Over fd13c5db29 |
+|---|---:|---:|
+| set_option | 50504 | 38520 |
+| namespace and end | 48624 | 36880 |
+| open | 5992 | 4480 |
+| theorem | 38103 | 29238 |
+| #print axioms | 11238 | 8592 |
+| remainder | 15815 | 12155 |
+| payload | 170276 | 129865 |
+| original import lines | 48390 | 36828 |
+
+Every one of the 472 new files repeats 107 bytes of options.
+In order of maxRecDepth, maxHeartbeats and exponentiation.threshold,
+428 use (66000, 250000000, 750000) and 44 use (55000, 155000000,
+450000). Options and namespace boundaries alone account for 99128
+of 170276 payload bytes. Import consolidation leaves those lines
+intact. Sharing settings across unrelated members can change the
+limits in effect. The measured cost retains all options, scopes
+and axiom reports. No additional savings are credited.
