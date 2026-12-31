@@ -76,11 +76,6 @@ structure Done (s t : MachineState) (w : Nat) : Prop extends State s t w where
   hi : t.getReg .x14 = high s w
   pair : w ≠ 0 → t.getReg .x11 = low s w ∧ t.getReg .x12 = mid s w
 
-local macro "unchanged" : tactic => `(tactic| (
-  intro r h
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at h
-  rcases h with e|e|e|e|e|e|e|e|e <;> subst r <;> rfl))
-
 private theorem read (pc : s.pc = 0x68e4) (h : room s) (width : (s.getReg .x6).toNat = w) :
     ∃ t, Steps image s 7 7 t ∧ Loaded s t w ∧ t.pc = if w < 64 then 0x6900 else 0x692c := by
   have code : CodeAt image 0x68e4 fetchCode := CodeAt.sub code_at 0 7 (by decide)
@@ -91,7 +86,7 @@ private theorem read (pc : s.pc = 0x68e4) (h : room s) (width : (s.getReg .x6).t
       BitVec.toNat_add, show (8#64).toNat = 8 from rfl, show (16#64).toNat = 16 from rfl]
     omega
   refine ⟨_, symRun_sound readField code s pc ok,
-    ⟨⟨by unchanged, ?_, rfl, width, fun _ => rfl⟩, rfl, rfl, rfl, rfl⟩, ?_⟩
+    ⟨⟨by intro r h; simp only [List.mem_cons, List.not_mem_nil, or_false] at h; rcases h with e|e|e|e|e|e|e|e|e <;> subst r <;> rfl, ?_, rfl, width, fun _ => rfl⟩, rfl, rfl, rfl, rfl⟩, ?_⟩
   · rw [BitVec.sub_eq_add_neg]
     rfl
   · simp only [Result.toState_pc, readField.res, E.eval, CmpOp.eval, BinOp.eval, BitVec.ult,
@@ -102,7 +97,7 @@ private theorem top (pc : t.pc = 0x6900) (h : Loaded s t w) :
     ∃ u, Steps image t 1 1 u ∧ Loaded s u w ∧ u.pc = if third s = 0 then 0x6904 else 0x68dc := by
   have code : CodeAt image 0x6900 checkTop := CodeAt.sub code_at 7 1 (by decide)
   refine ⟨_, symRun_sound testTop code t pc True.intro,
-    ⟨⟨h.regs.trans (by unchanged), h.fields,h.cursor,h.width,h.mem⟩, h.a,h.b,h.c,h.neg⟩, ?_⟩
+    ⟨⟨h.regs.trans (by intro r h; simp only [List.mem_cons, List.not_mem_nil, or_false] at h; rcases h with e|e|e|e|e|e|e|e|e <;> subst r <;> rfl), h.fields,h.cursor,h.width,h.mem⟩, h.a,h.b,h.c,h.neg⟩, ?_⟩
   change (if t.getReg .x13 != 0 then (0x68dc : Word) else 0x6904) = _
   rw [h.c]
   simp only [bne_iff_ne, ne_eq, ite_not]
@@ -112,7 +107,7 @@ private theorem middle (pc : t.pc = 0x6904) (h : Loaded s t w) (hw : w < 64) :
       if second s >>> w = 0 then 0x690c else 0x68dc := by
   have code : CodeAt image 0x6904 checkMid := CodeAt.sub code_at 8 2 (by decide)
   refine ⟨_, symRun_sound testMid code t pc True.intro,
-    ⟨⟨h.regs.trans (by unchanged), h.fields,h.cursor,h.width,h.mem⟩, h.a,h.b,h.c,h.neg⟩, ?_⟩
+    ⟨⟨h.regs.trans (by intro r h; simp only [List.mem_cons, List.not_mem_nil, or_false] at h; rcases h with e|e|e|e|e|e|e|e|e <;> subst r <;> rfl), h.fields,h.cursor,h.width,h.mem⟩, h.a,h.b,h.c,h.neg⟩, ?_⟩
   simp only [Result.toState_pc, testMid.res, E.eval, CmpOp.eval, BinOp.eval]
   change (if t.getReg .x12 >>> ((t.getReg .x6).toNat%64) != 0 then (0x68dc : Word) else 0x690c) = _
   rw [h.b, h.width, Nat.mod_eq_of_lt hw]
@@ -123,7 +118,7 @@ private theorem routeSmall (pc : t.pc = 0x690c) (h : Loaded s t w) (hw : w < 64)
       u.pc = if w = 0 then 0x6998 else 0x6914 := by
   have code : CodeAt image 0x690c routeCode := CodeAt.sub code_at 10 2 (by decide)
   refine ⟨_, symRun_sound route code t pc True.intro,
-    ⟨⟨h.regs.trans (by unchanged), h.fields,h.cursor,h.width,h.mem⟩, h.a,h.b,h.c,h.neg⟩, ?_, ?_⟩
+    ⟨⟨h.regs.trans (by intro r h; simp only [List.mem_cons, List.not_mem_nil, or_false] at h; rcases h with e|e|e|e|e|e|e|e|e <;> subst r <;> rfl), h.fields,h.cursor,h.width,h.mem⟩, h.a,h.b,h.c,h.neg⟩, ?_, ?_⟩
   · change t.getReg .x11 >>> ((t.getReg .x6).toNat%64) = _
     rw [h.a,h.width,Nat.mod_eq_of_lt hw]
   · change (if t.getReg .x6 == 0 then (0x6998 : Word) else 0x6914) = _
@@ -136,7 +131,7 @@ private theorem small (pc : t.pc = 0x6914) (h : Loaded s t w) (hw : w < 64) (nz 
   have amt : (t.getReg .x15).toNat%64 = 64-w := by
     rw [h.neg, neg_shift _ (by rw [h.width]; omega), h.width, Nat.mod_eq_of_lt hw]
   refine ⟨_, symRun_sound narrow code t pc True.intro,
-    ⟨⟨h.regs.trans (by unchanged), h.fields,h.cursor,h.width,h.mem⟩, ?_, ?_, ?_⟩⟩
+    ⟨⟨h.regs.trans (by intro r h; simp only [List.mem_cons, List.not_mem_nil, or_false] at h; rcases h with e|e|e|e|e|e|e|e|e <;> subst r <;> rfl), h.fields,h.cursor,h.width,h.mem⟩, ?_, ?_, ?_⟩⟩
   · rw [if_neg nz]
     rfl
   · change t.getReg .x14 ||| (t.getReg .x12 <<< ((t.getReg .x15).toNat%64)) = _
@@ -154,7 +149,7 @@ private theorem largeCheck (pc : t.pc = 0x692c) (h : Loaded s t w) :
       if third s >>> (w%64) = 0 then 0x6934 else 0x68dc := by
   have code : CodeAt image 0x692c checkWide := CodeAt.sub code_at 18 2 (by decide)
   refine ⟨_, symRun_sound testWide code t pc True.intro,
-    ⟨⟨h.regs.trans (by unchanged), h.fields,h.cursor,h.width,h.mem⟩, h.a,h.b,h.c,h.neg⟩, ?_⟩
+    ⟨⟨h.regs.trans (by intro r h; simp only [List.mem_cons, List.not_mem_nil, or_false] at h; rcases h with e|e|e|e|e|e|e|e|e <;> subst r <;> rfl), h.fields,h.cursor,h.width,h.mem⟩, h.a,h.b,h.c,h.neg⟩, ?_⟩
   simp only [Result.toState_pc, testWide.res, E.eval, CmpOp.eval, BinOp.eval]
   change (if t.getReg .x13 >>> ((t.getReg .x6).toNat%64) != 0 then (0x68dc : Word) else 0x6934) = _
   rw [h.c, h.width]
@@ -167,7 +162,7 @@ private theorem large (pc : t.pc = 0x6934) (h : Loaded s t w) (hw : 64 < w) (lim
     rw [h.neg, neg_shift _ (by rw [h.width]; omega), h.width]
   have ge : ¬w < 64 := by omega
   refine ⟨_, symRun_sound wide code t pc True.intro,
-    ⟨⟨h.regs.trans (by unchanged), h.fields,h.cursor,h.width,h.mem⟩, ?_, ?_, ?_⟩⟩
+    ⟨⟨h.regs.trans (by intro r h; simp only [List.mem_cons, List.not_mem_nil, or_false] at h; rcases h with e|e|e|e|e|e|e|e|e <;> subst r <;> rfl), h.fields,h.cursor,h.width,h.mem⟩, ?_, ?_, ?_⟩⟩
   · rw [if_neg (by omega : w ≠ 0)]
     rfl
   · change (t.getReg .x12 >>> ((t.getReg .x6).toNat%64)) |||
