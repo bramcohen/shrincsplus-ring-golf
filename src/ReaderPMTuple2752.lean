@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Tactic
+import Mathlib.Data.Nat.Bitwise
 
 /-! ReaderPM2752. Replacement at a fixed fibre's tuple addresses. -/
 namespace Uniform2752.Reader.PM

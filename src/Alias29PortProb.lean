@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Tactic
+import Mathlib.Data.Nat.Bitwise
 
 /-! Finite uniform probability, and lists of independent uniform values read from a random function. -/
 

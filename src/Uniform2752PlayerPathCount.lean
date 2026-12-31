@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Tactic
+import Mathlib.Data.Nat.Bitwise
 
 /-! The player path, §2 of `docs/reduction/Uniform2754WorkerThreePlayerPath.md`: a count on
 two key coordinates.

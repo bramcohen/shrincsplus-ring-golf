@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Tactic
+import Mathlib.Data.Nat.Bitwise
 
 /-! ReaderPM2752. Cancel the multiplicity at fixed selector,
 before combining selectors with different completion sizes. -/
