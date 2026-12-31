@@ -2,7 +2,7 @@
 
 **5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 38 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 29 steps at stages 0–3 still block it.
 
 **Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 38 |
+| Blocking steps | 0 | 0 | 0 | 29 |
 
 ## Resource totals
 
@@ -71,8 +71,8 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 124 | 124 |
-| 3 | Paper written | 38 | 0 | 38 |
-| 4 | Paper audited | 2707 | 0 | 2707 |
+| 3 | Paper written | 29 | 0 | 29 |
+| 4 | Paper audited | 2716 | 0 | 2716 |
 | 5 | Lean written | 1444 | 0 | 1444 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
@@ -363,9 +363,9 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 1.1.1.13.1 | Use one finite population, common slots, tag and observation for the charge and path given the installed construction | 1.1.1.13 | 4 | W21 | med | M | [SuffixSource](SuffixSource2752.md) and [FactoryRows](FactoryRows2752.md) · reviewed in ReaderPanelAudit2752 §3 at `2334022b6` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.1.1 | Use P.space (Q−6) for Ω₀ with P the plan of compiled rows | 1.1.1.13.1 | 5 | W21 | med | S | bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridCarrier2752 Template.expanded and ReaderInstalledExpanded2752 draw | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.1.2 | Use the finite carrier with auxiliary type R × Tables D × P.spare | 1.1.1.13.1 | 5 | W21 | med | S | bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridCarrier2752 Template.expanded and ReaderInstalledExpanded2752 draw | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.1.3 | Use flatten and hasSpare with nonempty tickets, R and zero words and tapes | 1.1.1.13.1 | 3 | W21 | med | S | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridCarrier2752 Template.expanded and ReaderInstalledExpanded2752 draw | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.1.3 | Use flatten and hasSpare with nonempty tickets, R and zero words and tapes | 1.1.1.13.1 | 4 | W21 | med | S | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridCarrier2752 Template.expanded and ReaderInstalledExpanded2752 draw · [PopulationReview2752](PopulationReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.1.4 | Set Us to ready on the full carrier | 1.1.1.13.1 | 5 | W21 | med | S | bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridCarrier2752 Template.expanded and ReaderInstalledExpanded2752 draw | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.1.5 | Take X from runTrial at the retained fallback on the full carrier | 1.1.1.13.1 | 3 | W21 | med | S | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.1.5 | Take X from runTrial at the retained fallback on the full carrier | 1.1.1.13.1 | 4 | W21 | med | S | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 · [PopulationReview2752](PopulationReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.1.6 | fee — choose the exact rational suffix rateSum or zero at an idle tag | 1.1.1.13.1 | 4 | W21 | med | S | [SuffixSource](SuffixSource2752.md) · reviewed in ReaderPanelAudit2752 §3 at `2334022b6` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.1.7 | η — use marked on the same observation or false at an idle tag | 1.1.1.13.1 | 4 | W21 | med | S | [SuffixSource](SuffixSource2752.md) · reviewed in ReaderPanelAudit2752 §3 at `2334022b6` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.1.8 | pg — use machinePrograms SignerLog.sub | 1.1.1.13.1 | 5 | W21 | med | S | [FactoryRows](FactoryRows2752.md) and [Uniform2752ReaderLogAssembly](../../src/Uniform2752ReaderLogAssembly.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -383,7 +383,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 1.1.1.13.2.2.4 | Reduce the charge to zero on tag none | 1.1.1.13.2.2 | 4 | W23 | low | S | [SuffixSource](SuffixSource2752.md) · reviewed in ReaderPanelAudit2752 §3 at `2334022b6` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.2.2.5 | Specialize suffix_bill on every active fibre with the fixed service | 1.1.1.13.2.2 | 4 | W23 | low | S | [SuffixSource](SuffixSource2752.md) · reviewed in ReaderPanelAudit2752 §3 at `2334022b6` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.2.2.6 | Apply source_counts without a physical success filter | 1.1.1.13.2.2 | 4 | W23 | low | S | [SuffixSource](SuffixSource2752.md) · reviewed in ReaderPanelAudit2752 §3 at `2334022b6` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.2.2.7 | Derive the atom count from the fixed panel and joint reference law | 1.1.1.13.2.2 | 3 | W23 | high | L | ReaderSourceRows2752 at `cb53a0247` and 4.4.7.1.3 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.2.2.7 | Derive the atom count from the fixed panel and joint reference law | 1.1.1.13.2.2 | 4 | W23 | high | L | ReaderSourceRows2752 at `cb53a0247` and 4.4.7.1.3 · [PopulationReview2752](PopulationReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.2.2.8 | Compare installed and specialized service runs on reached histories via successful issue induction given the ordinary panel | 1.1.1.13.2.2 | 4 | W23 | high | L | ReaderPricedReplay2752 §§1–5 at bramcohen/astra-w21-measure `9e231f0bd` and 4.4.7.1.2.2 · NoncePriceAudit2752 at 3ca07a879 selector none, accepted = keep and positive support required | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.2.3 | Transport the source inequality to every idle default via grid_change_idle | 1.1.1.13.2 | 4 | W23 | low | S | [FactoryRows](FactoryRows2752.md) · reviewed by W21 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.3 | Use installedDraw on the shared member and complete each column by fullGate given signed rows | 1.1.1.13 | 5 | W23 | high | L | bramcohen/astra-w22-nonce a2bd37aba SignLogInstalledGridColumn2752 GenuineSource.template and SignLogInstalledGridCarrier2752 Template.expanded | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -490,11 +490,11 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 1.1.1.13.5.7 | Use one successful verifier history and the same issued rows for Machine and Installed under the six premises | 1.1.1.13.5 | 3 | W23 | high | L | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §5.8, [ReleaseChoice](ReleaseChoice2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.5.8 | Choose the empty list and zero whenever the six supplier antecedents do not all hold | 1.1.1.13.5 | 4 | W23 | low | S | [ReleaseChoice](ReleaseChoice2752.md) · reviewed by W22 in NonceAssemblyAudit2752 at `0008d6dd7` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.5.9 | Use the actual pair and contradict Fail with the fifth antecedent on the successful branch | 1.1.1.13.5 | 4 | W23 | low | S | [ReleaseChoice](ReleaseChoice2752.md) · reviewed by W22 in NonceAssemblyAudit2752 at `0008d6dd7` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.6 | R9c — combine population launch, marker and linked estimates | 1.1.1.13 | 3 | W22 | med | L | [ReaderR9Proof](ReaderR9Proof2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.6 | R9c — combine population launch, marker and linked estimates | 1.1.1.13 | 4 | W22 | med | L | [ReaderR9Proof](ReaderR9Proof2752.md) · [PopulationReview2752](PopulationReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.6.1 | hI_pop — use ReaderAllowance.inputs with discarded and the aggregate inequalities of 5.1.2 | 1.1.1.13.6 | 5 | W22 | med | M | [RowCharges](RowCharges2752.md) and Uniform2752NonceReaderInputs at `0254befc1` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.6.2 | hKb — apply ReaderAllowance.row at the chosen auxiliary count | 1.1.1.13.6 | 5 | W22 | med | M | bramcohen/astra-w22-nonce `0254befc1` Uniform2752NonceAllowance and [RowCharges](RowCharges2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.6.3 | hL_pop — apply hL_pop_of_preExchange with the pre-exchange hypotheses of 5.9 | 1.1.1.13.6 | 6 | W22 | med | M | [ReaderPopSuppliers2752](../../src/ReaderPopSuppliers2752.lean) and 5.9 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.7 | Combine the population comparisons and the pointwise bill on the same inverse member, with zero charges off usability | 1.1.1.13 | 3 | W21 | high | L | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §4.4 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.7 | Combine the population comparisons and the pointwise bill on the same inverse member, with zero charges off usability | 1.1.1.13 | 4 | W21 | high | L | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §4.4 · [PopulationReview2752](PopulationReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.7.1 | D0 — extend the sum of HitDQ indicators by zero | 1.1.1.13.7 | 4 | W21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by W22 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.7.2 | M — extend the sum of HitMid indicators by zero | 1.1.1.13.7 | 4 | W21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by W22 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.7.3 | A — extend the sum of HitUp indicators by zero | 1.1.1.13.7 | 4 | W21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by W22 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -513,10 +513,10 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 1.1.1.13.7.16 | a0 — A nonnegative | 1.1.1.13.7 | 4 | W21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by W22 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.7.17 | z0 — Z nonnegative | 1.1.1.13.7 | 4 | W21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by W22 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.7.18 | j0 — Jx nonnegative | 1.1.1.13.7 | 4 | W21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by W22 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.7.19 | eD — total D0 ≤ total H0 under deep replacement and usability | 1.1.1.13.7 | 3 | W21 | med | M | 4.4.3 and ReaderSuffixCharges2752 at bramcohen/astra-w21-measure `18c7ca6ad` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.7.19 | eD — total D0 ≤ total H0 under deep replacement and usability | 1.1.1.13.7 | 4 | W21 | med | M | 4.4.3 and ReaderSuffixCharges2752 at bramcohen/astra-w21-measure `18c7ca6ad` · [PopulationReview2752](PopulationReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.7.20 | eM — average the pairwise probe inequalities given normalized replay and class marginals | 1.1.1.13.7 | 4 | W21 | med | M | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · conditional pass ReaderProbeAudit2752 at `a7511a363` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.7.21 | eA — total A ≤ total Hu under upper replacement and qualification | 1.1.1.13.7 | 3 | W21 | med | M | 4.4.5 and ReaderSuffixCharges2752 at bramcohen/astra-w21-measure `18c7ca6ad` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.7.22 | budget — bound the five summands by fee on the same priced panel given simultaneous selectors | 1.1.1.13.7 | 3 | W21 | med | M | 4.4.6 and ReaderSuffixCharges2752 at bramcohen/astra-w21-measure `18c7ca6ad` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.7.21 | eA — total A ≤ total Hu under upper replacement and qualification | 1.1.1.13.7 | 4 | W21 | med | M | 4.4.5 and ReaderSuffixCharges2752 at bramcohen/astra-w21-measure `18c7ca6ad` · [PopulationReview2752](PopulationReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.7.22 | budget — bound the five summands by fee on the same priced panel given simultaneous selectors | 1.1.1.13.7 | 4 | W21 | med | M | 4.4.6 and ReaderSuffixCharges2752 at bramcohen/astra-w21-measure `18c7ca6ad` · [PopulationReview2752](PopulationReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.8 | Given G and its premises, combine gate implications and finite population totals | 1.1.1.13 | 5 | W23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.8.1 | Identify the states and service in installedPath2752_place_pop | 1.1.1.13.8 | 6 | W23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) gridBounds_of_place_pop | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.8.2 | Check the normalized path inequality is precisely GridBounds.path | 1.1.1.13.8 | 6 | W23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) gridBounds_of_place_pop | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -524,7 +524,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 1.1.1.13.9.1 | Prove Place for the joint record of 4.7.1 after expanding and filling the physical table, with the same common background | 1.1.1.13.9 | 3 | W23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPlace2752:105 and 1.1.1.13.3.5.31 · [GridSplit2752](GridSplit2752.md) 9f4b11ce3 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.9.2 | Use pushRow for refinements of that population and separately discharge pointwise premises on usable zero-mass rows | 1.1.1.13.9 | 3 | W23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · 4.7.2–3 and ReaderPopulationGates2752:129–195 · [GridSplit2752](GridSplit2752.md) 9f4b11ce3 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.9.3 | Split D and free coordinates bijectively for fixed member and column · verify the fibre filter retains all word and suffix choices | 1.1.1.13.9 | 3 | W23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · [GridSplit2752](GridSplit2752.md) 9f4b11ce3 · 4.7.2.3 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.4 | Eliminate the existential scalar marker using both allowance projections at line 287 · no pointwise identification at 146 | 1.1.1.13.9 | 3 | W23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · [GridMarker2752](GridMarker2752.md) 487b38bb5 · 4.7.5.3 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.9.4 | Eliminate the existential scalar marker using both allowance projections at line 287 · no pointwise identification at 146 | 1.1.1.13.9 | 4 | W23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · [GridMarker2752](GridMarker2752.md) 487b38bb5 · 4.7.5.3 · [PopulationReview2752](PopulationReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14 | Transfer logWin to the installed score with the same readout and fallback as the path | 1.1.1 | 4 | W23 | high | L | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.1 | Identify win with logWin by transportProgram at images2752 = SignerLog.sub | 1.1.1.14 | 6 | W23 | med | M | [Uniform2752ReaderLogRecord](../../src/Uniform2752ReaderLogRecord.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.2 | Apply retained_transfer with domain, sites, completeness and footprint coverage | 1.1.1.14 | 6 | W23 | med | M | [Uniform2752ReaderLogAssembly](../../src/Uniform2752ReaderLogAssembly.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 463 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 468 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5828,3 +5828,8 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.77 | Regenerate continuation words after ScalarWords · retain radius bank | neutral | 0 | −220000 | 50 | high | proposed | W21 · ReaderEnvelope2752 d1c3893f6 |
 | W19.52 | FastRows and MarkRows atom dictionary excluding W21.46 proofs and dispatchers | neutral | 0 | −6000 | 2 | med | proposed | W19 · ReaderRowAtoms2752 e5b9c1973 |
 | W21.78 | Reverse parity words across degrees after W21.69 | neutral | 0 | 6000 | −10 | high | proposed | W21 · ReaderReverse2752 27c3fbae7 |
+| W17.J1 | Kernel pilot c5 including replay | neutral | 0 | 6000 | −35.592 | high | proposed | W17 · KernelPilots2752 64c8fd4a8 |
+| W17.J2 | Kernel pilot sum4_28_true including replay | neutral | 0 | 7000 | −5.52 | high | proposed | W17 · KernelPilots2752 64c8fd4a8 |
+| W17.J3 | Kernel pilot sum4_28_false including replay | neutral | 0 | 8000 | −8.28 | high | proposed | W17 · KernelPilots2752 64c8fd4a8 |
+| W19.53 | SmallBuilt arms and SmallReplay proofs outside SmallV and ChainBinsPlane | neutral | 0 | −11000 | 5 | med | proposed | W19 · ReaderSmallArms2752 1d0a7c47a |
+| W21.79 | Group quota shifts at stage three after W21.64 | neutral | 0 | 24000 | −150 | high | proposed | W21 · ReaderShiftMerge2752 5cd3b58a9 |
