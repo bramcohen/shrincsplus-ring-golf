@@ -30,6 +30,7 @@ for file in files:
     for b,s,d,k,a,c,z in re.findall(r'markValue (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) base = \((0x[0-9a-f]+):Int\)',src):
         cases[b,s,d].append((int(k),int(a),int(c),int(z,16)))
 tot=collections.Counter()
+computed = {}
 for b,name,n,r in [('1','second',7,255),('2','middle',9,1445),('8','last',8,2025)]:
     word=int(re.search(r'def '+name+r' : Nat := (0x[0-9a-f]+)',alphabet)[1],16)
     count=collections.Counter()
@@ -67,7 +68,9 @@ for b,name,n,r in [('1','second',7,255),('2','middle',9,1445),('8','last',8,2025
         live=[(key,h) for key,h in terms.items() if h]
         tot["groups"] += 1
         for k,a,c,z in rows:
-            assert sum(h*C**k*A**a*D**c for (C,A,D),h in live)==z
+            value = sum(h*C**k*A**a*D**c for (C,A,D),h in live)
+            assert value == z
+            computed[int(b),int(s),int(d),k,a,c] = value
             tot["checked"] += 1
             if z:
                 tot["nonzero"] += 1
