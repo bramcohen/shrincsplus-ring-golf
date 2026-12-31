@@ -1,33 +1,28 @@
 import Uniform2752FinalPProductAssemblyC
-import Uniform2752FinalPProductAssemblyStore
+import ProductScalarStore2752
 
-/-!
-Statement and proofs; built by the lead before landing.
-
-Statement first. `tables_of_receipts_storeC`: `tables_of_receipts_storeC` (Uniform2752FinalPProductAssemblyStoreB, on main) with `CellDataC` (no `hmean` field) in place of `CellDataC`; tables `qMeanSC A D`, `qFeeSC A D`, `quoteDiagSC A D`
-(same formulas) and the same three conclusions. Adapted from `Uniform2752FinalPProductAssemblyStoreB`; changes: `B` -> `C` in the names. Open inputs: the `CellDataC` fields (status (c)); the aligned half has none.
-Joint satisfiability: not claimed.
--/
+/- The positive branches use the literal scalar bounds. The negative
+   branches retain the supplied cell data. -/
 set_option autoImplicit false
 
 namespace Uniform2754.ChainDetailed
 open Finset Short2755.Primary.RootGame.Alias29
-open Reentry Contacts Batch ChainCompact.Page.Dataset
+open Reentry Contacts Batch
 open scoped Classical
 noncomputable section
 set_option maxHeartbeats 4400000
 set_option maxRecDepth 20000
 
 def qMeanSC (A : Set (Fin 3 × Fin 28)) (D : ∀ k i, (k,i) ∉ A → CellDataC k i) : Rates :=
-  fun k i => if h : (k,i) ∈ A then alMean k i
+  fun k i => if h : (k,i) ∈ A then ScalarStore.mean k i
     else repairRate k i + Load.unitCap k * (D k i h).meanRoot
 
 def qFeeSC (A : Set (Fin 3 × Fin 28)) (D : ∀ k i, (k,i) ∉ A → CellDataC k i) : Rates :=
-  fun k i => if h : (k,i) ∈ A then alFee k i
+  fun k i => if h : (k,i) ∈ A then ScalarStore.fee k i
     else repairRate k i + Load.unitCap k * (D k i h).feeRoot
 
 def quoteDiagSC (A : Set (Fin 3 × Fin 28)) (D : ∀ k i, (k,i) ∉ A → CellDataC k i) : Rates :=
-  fun k i => if h : (k,i) ∈ A then alDiag k i else Load.unitCap k * (D k i h).diagRoot
+  fun k i => if h : (k,i) ∈ A then ScalarStore.diag k i else Load.unitCap k * (D k i h).diagRoot
 
 theorem tables_of_receipts_storeC (A : Set (Fin 3 × Fin 28))
     (D : ∀ k i, (k,i) ∉ A → CellDataC k i) :
@@ -39,21 +34,21 @@ theorem tables_of_receipts_storeC (A : Set (Fin 3 × Fin 28))
     unfold qMeanSC
     by_cases hA : (k,i) ∈ A
     · rw [dif_pos hA]
-      exact aligned_mean k i
+      exact (ScalarCell.scalarCell k i).bounds.1
     · rw [dif_neg hA]
       exact (D k i hA).bounds.1
   · intro k i
     unfold qFeeSC
     by_cases hA : (k,i) ∈ A
     · rw [dif_pos hA]
-      exact aligned_fee k i
+      exact (ScalarCell.scalarCell k i).bounds.2.1
     · rw [dif_neg hA]
       exact (D k i hA).bounds.2.1
   · intro k i
     unfold quoteDiagSC
     by_cases hA : (k,i) ∈ A
     · rw [dif_pos hA]
-      exact cellDiag_aligned_main k i
+      exact (ScalarCell.scalarCell k i).bounds.2.2
     · rw [dif_neg hA]
       exact (D k i hA).bounds.2.2
 
