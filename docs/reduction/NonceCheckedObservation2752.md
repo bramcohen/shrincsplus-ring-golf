@@ -50,3 +50,41 @@ and the right trace passes the query check. Uniqueness then gives
 the same some result. On the inactive comparison use equality
 of the whole focused input and tests by substitution. There is
 no inference of successful validation merely from a mask bit.
+
+## The finite query predicate
+
+Use the explicit lists of ReaderNormalizedStart2752 §3. Encode
+one initial request and seven trail requests by Option (Fin 7).
+The canonical pair Z₀ at every site is (0,0). At a half the
+initial request is joinPacket with the two step-seven tips.
+At a quarter it is packets at Z₀. The other seven are stepPort
+at that rank and step in the corresponding row.
+
+~~~lean
+def dependency {p : P} (l : Width.Labels (width p) Alphabet) (o : Owner p)
+    (t : Fin 6) (i : Rank p t) (k : Option (Fin 7)) : Ring :=
+  if h : t.val < 2 then
+    match k with
+    | none => joinPacket p (hs o t h) (Width.tip l o t h i false) (Width.tip l o t h i true)
+    | some d => stepPort p 0 (halfSite (hs o t h)) d.val (l o t ⟨d.val,by omega⟩ i)
+  else
+    match k with
+    | none => packets p (fun _ => (0,0)) (cell o (Nat.le_of_not_lt h) i)
+    | some d => stepPort p 1 (siteIndex p (qs o t (Nat.le_of_not_lt h))) d.val
+        (l o t ⟨d.val,by omega⟩ i)
+~~~
+
+Use direct public queries restricted to row2752 q = some (.leaf p).
+This implies Away z q for every z ≠ p by injectivity of Addr.leaf.
+Allow that public case or an existential owner, sector, present
+rank and request index k whose dependency has ringQuery equal to q.
+For any two vectors agreeing at all steps on present ranks of the
+same snapshot, dependencies at present ranks are equal. Split on
+sector and k. At a step use the agreement at that step, at the
+quarter base use reflexivity, and at the half base use agreement
+at the two present children supplied by Snapshot.presentBranch.
+Transport each existential with its original indices. Apply
+checkedReplay with the answer equality on the left allowed set
+and this transport. The raw result has no dependency on this
+validation. The full answers remain to be supplied by the
+installation comparison.
