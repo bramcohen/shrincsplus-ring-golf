@@ -2,7 +2,7 @@
 
 **5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 270 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 262 steps at stages 0–3 still block it.
 
 **Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 270 |
+| Blocking steps | 0 | 0 | 0 | 262 |
 
 ## Resource totals
 
@@ -71,8 +71,8 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 124 | 124 |
-| 3 | Paper written | 270 | 0 | 270 |
-| 4 | Paper audited | 2475 | 0 | 2475 |
+| 3 | Paper written | 262 | 0 | 262 |
+| 4 | Paper audited | 2483 | 0 | 2483 |
 | 5 | Lean written | 1444 | 0 | 1444 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
@@ -4614,14 +4614,14 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 9.4.1 | Keep digest, place and chosen path local and compare the layer result by residues given both pairs of selections | 9.4 | 4 | W23 | high | M | [SelectedResidue](SelectedResidue2752.md) · reviewed in ReaderResidueAudit2752 at `f9efc4968` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.4.2 | Use the common-place four-model construction with equal keys, top and layer inputs and agreement off tag 3 | 9.4 | 3 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and [SelectedResidue](SelectedResidue2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.4.2.1 | selectedAcross identifies the result pair given equal places, four selected traces and SameCells | 9.4.2 | 5 | W23 | low | S | bramcohen/astra-w21-measure `54313f539` ReaderInstalledSelectedResult2752 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.4.2.1.1 | Use the common place hypothesis on the right chosen selection | 9.4.2.1 | 3 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.4.2.1.2 | Use Won.shared on the left base with itself then ModelRun.selected | 9.4.2.1 | 3 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.4.2.1.3 | Use the left chosen run with its build prefix and shared search suffix | 9.4.2.1 | 3 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.4.2.1.4 | Select the right base at its own row and replay its trace on the right hash | 9.4.2.1 | 3 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.4.2.1.5 | Replay the right chosen selection with the same right list, using the joint Won.shared | 9.4.2.1 | 3 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.4.2.1.6 | Project link from joint SameCells for the stronger descent comparison | 9.4.2.1 | 3 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.4.2.1.7 | Project lo at the opposite tip of the common path | 9.4.2.1 | 3 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.4.2.1.8 | Project hi at offset eight of that tip | 9.4.2.1 | 3 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.4.2.1.1 | Use the common place hypothesis on the right chosen selection | 9.4.2.1 | 4 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 · [SelectedReview2752](SelectedReview2752.md) (given four successful models) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.4.2.1.2 | Use Won.shared on the left base with itself then ModelRun.selected | 9.4.2.1 | 4 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 · [SelectedReview2752](SelectedReview2752.md) (given four successful models) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.4.2.1.3 | Use the left chosen run with its build prefix and shared search suffix | 9.4.2.1 | 4 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 · [SelectedReview2752](SelectedReview2752.md) (given four successful models) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.4.2.1.4 | Select the right base at its own row and replay its trace on the right hash | 9.4.2.1 | 4 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 · [SelectedReview2752](SelectedReview2752.md) (given four successful models) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.4.2.1.5 | Replay the right chosen selection with the same right list, using the joint Won.shared | 9.4.2.1 | 4 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 · [SelectedReview2752](SelectedReview2752.md) (given four successful models) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.4.2.1.6 | Project link from joint SameCells for the stronger descent comparison | 9.4.2.1 | 4 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 · [SelectedReview2752](SelectedReview2752.md) (given four successful models) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.4.2.1.7 | Project lo at the opposite tip of the common path | 9.4.2.1 | 4 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 · [SelectedReview2752](SelectedReview2752.md) (given four successful models) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.4.2.1.8 | Project hi at offset eight of that tip | 9.4.2.1 | 4 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 · [SelectedReview2752](SelectedReview2752.md) (given four successful models) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.4.2.2 | Identify equality of successful layer results with equality of label residues | 9.4.2 | 4 | W23 | low | S | [SelectedResidue](SelectedResidue2752.md) · reviewed in ReaderResidueAudit2752 at `f9efc4968` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.4.2.2.1 | Project path_target from each chosen finish without identifying the two cursors | 9.4.2.2 | 4 | W23 | low | S | [SelectedResidue](SelectedResidue2752.md) · reviewed in ReaderResidueAudit2752 at `f9efc4968` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.4.2.2.2 | Use the two sibling words at possibly distinct addresses to identify the residues | 9.4.2.2 | 4 | W23 | low | S | [SelectedResidue](SelectedResidue2752.md) · reviewed in ReaderResidueAudit2752 at `f9efc4968` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 451 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 452 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5816,3 +5816,4 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.47 | Compact plane passes after W19.46 | neutral | 0 | 6500 | 0 | high | proposed | W19 · ReaderEvalPlanes2752 2df0123bb |
 | W17.GC | D16 replacement by mixed 60 · choose GC or GX once · 5.85 conditional on new fit | spend | 5.85 | 295000 | −5696.322782 | high | proposed | W17 · LowBillGateBridge2752 b465178a1 |
 | W17.GX | D16 replacement by mixed 60 · choose GC or GX once · 5.85 conditional on new fit | spend | 5.85 | 493000 | −6787.854304 | high | proposed | W17 · LowBillGateBridge2752 b465178a1 |
+| W21.73 | FullLow serial threshold for W21.55,62–66,71 under WSR283 · no new credit | neutral | 0 | 0 | 0 | high | proposed | W21 · ReaderPilotWindow2752 413845117 |
