@@ -94,3 +94,4 @@ theorem conditional {q : ℕ} (k : Fin 3) (hq : q ≤ 98)
 #print axioms conditional
 end
 end Alias29.Header.Price
+-- probe orig032 1231

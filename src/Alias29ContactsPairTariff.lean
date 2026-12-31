@@ -102,3 +102,4 @@ theorem guardPrice (h : Released a w s r)
 #print axioms demandPrice
 end Paired
 end Short2755.Primary.RootGame.Alias29.Reentry
+-- probe orig032 1231

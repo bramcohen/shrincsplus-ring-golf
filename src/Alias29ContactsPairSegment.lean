@@ -72,3 +72,4 @@ theorem releasedSame (m : Matches a w s x) (n : Matches z w s x)
 #print axioms released
 #print axioms releasedSame
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Choice
+-- probe orig032 1231

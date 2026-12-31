@@ -32,3 +32,4 @@ def matrix (u b e l : Nat) (R T L : Nat) (i out : Bool) (tag : Nat) :=
   f true true true + f true true false + (f true false true + f true false false) +
     (f false true true + f false true false + (f false false true + f false false false))
 end Alias29.PairLite
+-- probe orig032 1231

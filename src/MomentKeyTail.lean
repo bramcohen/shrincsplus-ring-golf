@@ -63,3 +63,4 @@ theorem tail {m k d b : ℕ} (joint : Joint keys bad d k)
 #print axioms tail
 end
 end Short2755.Primary.RootGame.CellChoice.Build.KeyTail
+-- probe orig032 1231

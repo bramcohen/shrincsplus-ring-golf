@@ -8,3 +8,4 @@ def agrees (u b e l : Nat) (i o : Bool) (f : Nat → Nat) :=
 instance (u b e l : Nat) (i o : Bool) (f : Nat → Nat) : Decidable (agrees u b e l i o f) := by
   unfold agrees;infer_instance
 end Alias29.PairLite
+-- probe orig032 1231

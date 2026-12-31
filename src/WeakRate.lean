@@ -76,3 +76,4 @@ theorem tape {I : Type} [Fintype I] (t : Tape I) (q n : ℕ) (hn : n ≤ Nmax)
 #print axioms tape
 end
 end Short2755.Primary.RootGame.CellChoice.Build.Weak
+-- probe orig032 1231

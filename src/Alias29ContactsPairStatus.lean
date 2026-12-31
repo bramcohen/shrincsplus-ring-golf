@@ -100,3 +100,4 @@ theorem debit {g : Status} {r : Choice} {mark : Bool}
 
 #print axioms debit
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired
+-- probe orig032 1231

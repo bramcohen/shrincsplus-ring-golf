@@ -38,3 +38,4 @@ theorem fourGuard (h : Guard a b) :
   rw [q];exact .inr (.inr (.inr ⟨true,hf true⟩))
 #print axioms fourGuard
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial
+-- probe orig032 1231

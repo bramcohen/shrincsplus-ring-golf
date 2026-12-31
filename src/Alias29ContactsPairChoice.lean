@@ -82,3 +82,4 @@ theorem finish (h : Matches a w s x) :
 #print axioms assign
 end Choice
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired
+-- probe orig032 1231

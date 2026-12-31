@@ -148,3 +148,4 @@ theorem flow19 (s : MachineState) :
     ((b19.res.toState s).pc = 4932#64 → A19 s = A20 (b19.res.toState s)) := by
   exact transition (c:=4948#64) (d:=4932#64) (test:=_) rfl (by decide) _ rfl
 end Alias29.Images.Hot
+-- probe orig032 1231

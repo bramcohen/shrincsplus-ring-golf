@@ -125,3 +125,4 @@ theorem discounts : groupedPrice scoreF 0 = 71034368512 ∧
 
 #print axioms discounts
 end Short2755.Primary.RootGame.Alias29.FastPairs
+-- probe orig032 1231

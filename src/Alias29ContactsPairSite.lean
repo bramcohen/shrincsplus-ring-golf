@@ -74,3 +74,4 @@ theorem innerChoice (y : Site) (d b c : Bool) :
 #print axioms innerChoice
 #print axioms pairAssignments
 end Short2755.Primary.RootGame.Alias29.Reentry
+-- probe orig032 1231

@@ -53,3 +53,4 @@ theorem priceOrigin {a w : Path} {b : Fin 11} {j : Fin 4}
 #print axioms sparseStep
 #print axioms priceOrigin
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired
+-- probe orig032 1231

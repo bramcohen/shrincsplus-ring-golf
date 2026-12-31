@@ -59,3 +59,4 @@ theorem ownerPin {u : ℕ} {key : X → Fin u} {x y : Site}
 #print axioms pin
 #print axioms ownerPin
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial
+-- probe orig032 1231

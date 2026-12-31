@@ -60,3 +60,4 @@ theorem chain (old : Sparse p blank T t M) {y : Site} (c : ∀ v ∈ T, (p v).si
 #print axioms chain
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial
+-- probe orig032 1231

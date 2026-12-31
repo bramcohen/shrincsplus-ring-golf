@@ -84,3 +84,4 @@ theorem terminalLaw (hu : Width u) (hw : (w.site 0).val < u)
 #print axioms terminalLaw
 end
 end Short2755.Primary.RootGame.Alias29.Reentry
+-- probe orig032 1231

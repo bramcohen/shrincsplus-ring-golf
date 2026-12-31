@@ -95,3 +95,4 @@ theorem usableMass (law : Laws keys a) :
 #print axioms usableMass
 end
 end Short2755.Primary.RootGame.CellChoice.Build.KeyTail
+-- probe orig032 1231

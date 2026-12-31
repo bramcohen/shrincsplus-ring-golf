@@ -66,3 +66,4 @@ theorem subsetMass (s : Finset H) (f : H → X → Y) (B : H → Finset X)
 #print axioms subsetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial
+-- probe orig032 1231

@@ -814,3 +814,4 @@ theorem subtotal6 (a b : GuardWord) :
   simp only [directional,Fintype.sum_bool,t600,t601,t602,t603,t610,t611,t612,t613,t620,t621,t622,t623,t630,t631,t632,t633]
   ring
 end Short2755.Primary.RootGame.Alias29.FastPairs
+-- probe orig032 1231

@@ -54,3 +54,4 @@ def evaluate (k j b d X : Nat) :=
     let c := fastMass b x y z w
     if c=0 then 0 else (c:Int)*fieldVal k j b d X x y z w) 10) 10) 10) 10
 end Alias29.FastEnd
+-- probe orig032 1231

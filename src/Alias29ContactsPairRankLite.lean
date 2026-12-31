@@ -67,3 +67,4 @@ def calcSum :=
     if a=0 then 0 else a * calcTerm u b k n v R m x y z w
 
 end Alias29.PairLite
+-- probe orig032 1231

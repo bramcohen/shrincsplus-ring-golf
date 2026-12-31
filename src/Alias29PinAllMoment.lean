@@ -32,3 +32,4 @@ theorem priceWitness (s : Finset H) (f : H → X → Site × Column) (B : H → 
 #print axioms priceWitness
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial
+-- probe orig032 1231

@@ -63,3 +63,4 @@ theorem ageOuterGuard {bound : ℕ} (r : Released a w s bound)
 #print axioms quietSize
 #print axioms ageOuterGuard
 end Short2755.Primary.RootGame.Alias29.Reentry
+-- probe orig032 1231
