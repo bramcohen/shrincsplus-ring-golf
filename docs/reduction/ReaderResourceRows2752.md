@@ -181,3 +181,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.155 | Unique lower callback 7cd021ff3 pending queue | 2 | astra-w21 | medium | 259828199 ReaderHitUnique2752.md | 0 | +7207 | 0 |
 | W21.156 | Public search and retry suffix 555d8d848 pending queue | 2 | astra-w21 | medium | 96a0d3466 ReaderPublicSearch2752.md | 0 | +13250 | 0 |
 | W21.157 | Actual common winning heap 38449f3c4 pending queue | 2 | astra-w21 | medium | 901bc57c3 ReaderPhysicalPair2752.md | 0 | +5311 | 0 |
+| W21.158 | Reached heap inputs 90b74f20c pending queue | 2 | astra-w21 | medium | 901706466 ReaderReachedHeap2752.md | 0 | +742 | 0 |
