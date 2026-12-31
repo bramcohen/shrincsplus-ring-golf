@@ -41,3 +41,24 @@ the vector of lanes 1 through 48 from the vector of lanes 0 through 47
 with 2^255 added to each minuend. Each stored lane is below 2^188, so
 no borrow crosses a digit, and all sentinels survive exactly for a
 decreasing row.
+
+## Reached rows in the forty cells
+
+Run scripts/ProductSweep2752.py with no arguments or the two serialized
+CandidateProductRows outputs (scalar, edge). The optional inputs have
+pinned hashes and are reserialized before use. The script checks all
+49 lanes for every selected row, including the terminal row, and the
+supported-state restrictions at all twelve times. The distinct row
+counts in order are 317, 6117, 24310, 67070, seven copies of 42207,
+then 67736. Total 460,999. The 317 packed detailed roots hash to
+`0f6dd5420f660b053c35bd7e82f6e02444d4a231f8493f42ee2660807e59bba5`.
+The full 43-line stdout has SHA-256
+`420b38ea5d0c3a024000b986016622fbb3f83bb3393c3f7ae72024c3e1ef1161`.
+The weighted fee 9445.010844633 and mean 27802.602123923 μG are
+unchanged. These are Python checks in 256-bit lanes. The Lean checker
+uses 144-bit lanes and needs its own overflow checks.
+
+The four added modules through 9ba1bc8f0 take 10,132 raw B above the
+scenario in ProductStatus. Conditional Product is now 2,085,282 B,
+leaving 75,592 B combined with the 845,345 raw B in RetainedSupply.
+The frontier certificates and build feasibility remain outstanding.

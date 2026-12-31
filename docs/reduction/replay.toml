@@ -2302,3 +2302,8 @@ missing = "Requires Alphabet and RankPacking at 1b6c24256"
 [RetainedSupply2752]
 note = "RetainedSupply2752.md"
 missing = "Requires retained suppliers and Alphabet at 1b6c24256"
+
+[ProductSweep2752]
+note = "ProductSparse2752.md"
+line_count = 43
+sha256 = "420b38ea5d0c3a024000b986016622fbb3f83bb3393c3f7ae72024c3e1ef1161"
