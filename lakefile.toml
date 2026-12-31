@@ -5907,6 +5907,7 @@ globs = [
   "SignLogReaderPathKeep",
   "SignLogReaderPathWritten",
   "SignLogReaderPlaced2752",
+  "SignLogReaderQuarterWrite",
   "SignLogReaderReplay2752",
   "SignLogReaderRetained2752",
   "SignLogReaderSite2752",
