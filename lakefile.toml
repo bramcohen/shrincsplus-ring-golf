@@ -4607,6 +4607,7 @@ globs = [
   "SignLogCapChildLeaf2752",
   "SignLogCapChildLists2752",
   "SignLogCapChildLive2752",
+  "SignLogCapChildLiveLoads2752",
   "SignLogCapChildMark2752",
   "SignLogCapChildMatched2752",
   "SignLogCapChildMemory2752",
