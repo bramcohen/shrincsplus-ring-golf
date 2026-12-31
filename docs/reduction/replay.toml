@@ -2144,3 +2144,7 @@ missing = "The selected signer and support ledgers and their historical sources 
 [BranchCoverage2752]
 note = "BranchCoverage2752.md"
 missing = "The frozen remote tips, module maps and source ledger are external inputs"
+
+[ProofBudget2752]
+note = "ProofBudget2752.md"
+missing = "The residual model, main tree and pinned 16027 source files are external inputs"
