@@ -21,7 +21,7 @@ ReaderNormalizedStart at b4e60d4d9, including the public leaf
 restriction and 1150000 offers. A failure estimate for another
 predicate is not an input to this specialization.
 
-Follow readerPopulation with selectedRows modified by
+Use the direct sourceRows of NonceSplice with the release of
 NoncePriorRelease and the accepted mask of ReaderMaskPlan.
 Use the normalized controls of ReaderNormalizedStart §§3–5.
 At each return source supply ShotTransfer by the final section
@@ -29,12 +29,13 @@ of NonceControlAudit, starting at the actual receipt, and replace
 HeadAgreement by the produced version in NonceHeadAssembly.
 At its use in returnsOfShots obtain the two traced records before
 comparing the bytes. Use these proofs for ReturnAgreement.
-With the resulting TraceReady, rep and Room, eliminate the
-single existential returned by selectedPopulation in the
-propositional goal. Keep the very same fallback b for the
-readout, the residual estimates and the two trial families.
-Obtain ReaderAllowance.Inputs with unusableMass exactly as
-in readerPopulation.
+Use poolReadout with Room once on these final rows. Keep
+the same fallback b and readout u throughout. At that pair use
+the scan and prior proofs and the inactive count specialization
+of NonceSplice. With rep apply unusableMass on those rows and b.
+Finish with ReaderAllowance.inputs on the two resulting bounds
+as in the final line of readerPopulation. This bypasses the old
+TraceReady and selectedPopulation wrappers.
 
 Write B for installedDraw at b, N = Q−6 and w for runTrial at
 this b and a particular triple. Put P = plan (compiled rows Q) sites.

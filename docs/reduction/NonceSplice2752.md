@@ -12,15 +12,46 @@ Use ReaderMeasureRep.sampler_point and the key fibre calculation
 in ReaderJointAssembly at 1f8852536 for the new positive-support
 leaves. The old represents proof is specialized to its own tree.
 Use the common selector of NonceJointAudit. The result feeds the
-same T into eligible, plan and the population. The original
-SignedRow.poolRows takes a base rule argument. Keep its cache,
-profile, cap, hide, raw and row projections and replace only
-the release input to poolInput by the frozen function of t in
-NoncePriorRelease. This gives a function on members before any
-choice of fallback. Choose b and u together by poolReadout on
+same T into eligible, plan and the population. At each ordinary member build MenuSource directly, using the
+sorted columns in ReaderPhysicalNormalizedLists at 09c3cd9b1.
+Supply Census.tier, Forward.rowCap, grantHide on the ordinary
+hash, member raw and the frozen release from NoncePriorRelease.
+Take row from scanInput, including its held top reads and pair.
+Apply sourceRows to these sources. Calling grantSource here
+would rebuild the cache. Use the resulting rows in place of
+scanRows in returnSource. Compute that source first, then
+install the selector and rows in the signing field using
+returnInput. Rebuild with these signing fields while keeping
+the ordinary columns and frozen data fixed. This preserves
+the inputs and seed, the signing pair and salt. In compiled
+the root cells and tree use the pair and ordinary hash, so
+the compiled menu is unchanged. The reply installed through
+signing is allowed to differ. Fits existentially accepts this
+actual signing witness.
+
+Use scanOptional on the rebuilt rows by its proof body.
+The held predicate of scanInput is still a disjunct of both
+keep and fixed through cache installation, point update and
+compiled's addition of root cells. Use attachedExpanded and
+lastKeeps on the new rows and installedCoeff at this very
+member. Applying getD to TopReplay.optional gives scanAt.
+Thus the body of returnPrior applies with this scan, runMatch,
+activeTop, fitted and the produced ReturnAgreement. These
+arguments are uniform in the fallback.
+
+Choose b and u together by poolReadout on
 these rows with Room. Apply destinationAt, secretAt and
 commonCoins of PoolIndex at this u. The last two still identify
 secret and coins on equal bases. Neither identifies release.
+
+For SourceData.fields retain only raw, profile and cap,
+projected by memberRaw and the two constants. sourceEvidence
+uses the latter two and MenuSource.supplied. sourceBefore uses
+only raw after deleting the release equality from its target
+and MenuSource.column. For agree use the direct comparisons
+of the normalized columns, picks and hide at active places off
+p. As in NoncePriorRelease this comparison is a separate
+two-trial premise. No synthetic Fill is assumed.
 
 ## From the readout to RunGrid
 
@@ -52,12 +83,14 @@ that case.
 
 Use runPopulation at that RunGrid in place of the cacheGrid
 argument to signedPopulation. Keep the physical g, c, bad,
-rep, catalogRare and countAt of countedPopulation. For the
+rep, catalogRare and countAt of inactivePopulation. For the
 remaining implication take clear, j and first. If unusable,
-trialOff at j contradicts clear.2.2 by first.1. Hence RankEvidence
-at the AtPlace projection gives success and Extracts. At g.atKeep
-apply Count.fromCache. The outstanding inactivity premise follows
-by unkept at first rewritten by trialKept and (ev.supplied z u).active.
+trialOff at j contradicts clear.2.2 by first.1. Apply unkept at
+first and rewrite by trialKept to obtain inactivity of the
+cache menu. Only now use InactiveRanks at the AtPlace projection
+and this inactivity proof to obtain success and Extracts. At
+g.atKeep apply Count.fromCache. Rewrite the same inactivity
+by (ev.supplied z u).active to conclude.
 This proof uses no release equation. The conclusion is exactly
 the pair in measuredPopulation since the projection, clearIssue,
 drawStars and drawMids all use the same installed rows. In
