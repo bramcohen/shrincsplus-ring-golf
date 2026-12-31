@@ -91,6 +91,7 @@ globs = [
   "Uniform2752InteriorJointFar",
   "Uniform2752InteriorJointForestPins",
   "Uniform2752InteriorJointPlainPins",
+  "Uniform2752InteriorJointOrderAverage",
   "Uniform2752InteriorJointStableDates",
   "Uniform2752InteriorJointTupleOrders",
   "Uniform2752InteriorJointInterleave",
