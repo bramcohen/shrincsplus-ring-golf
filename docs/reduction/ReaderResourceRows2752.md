@@ -156,3 +156,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.130 | Direct verifier paired release 3d72564d9 conditional on physical supply pending queue, raw addition within section 5.8 | 2 | astra-w21 | medium | 4277f1664 ReaderDirectRelease2752.md | 0 | +4628 | 0 |
 | W21.131 | Direct linked tape estimate ef8f0414e pending queue section 5.9 raw file addition, events conditional | 2 | astra-w21 | medium | fe813ad4c ReaderDirectTape2752.md | 0 | +4106 | 0 |
 | W21.132 | Same member layer and ticket comparison 48f281f1c pending queue raw addition section 9 | 2 | astra-w21 | medium | 811ae2fe9 ReaderSameLayer2752.md | 0 | +3379 | 0 |
+| W21.133 | Retained catalog projection 5bb15a7fc pending queue section 5.7 without restoring Pieces | 2 | astra-w21 | medium | 0000c1528 ReaderCatalogProjection2752.md | 0 | +3103 | 0 |
