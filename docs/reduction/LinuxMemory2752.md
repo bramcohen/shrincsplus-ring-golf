@@ -1,37 +1,41 @@
 # Linux memory screens for the packed build and replay
 
-The five pilot RSS values reported by primary are rounded decimal GB.
-Convert to GiB before comparing to the 24 GiB group limit, which is
-25,769,803,776 bytes. The pilot toolchain, output objects and 448
-axiom lines matched across the host and guest. The cause of the RSS
-difference remains unverified. This update uses guest values for
-these five members. The rest of the inventory still has incomplete
-Linux coverage. The guest skip-true arm is pending.
+Use the exact GNU time log counts from the successful M40000 pilot,
+with archived provenance in
+[ReaderPackLinuxPeaks2752](https://github.com/bramcohen/shrincsplus-ring-golf/blob/160383ee746326b218eb5252f6915f9727bf960d/docs/reduction/ReaderPackLinuxPeaks2752.md).
+The host and guest pilot objects and 448 axiom reports agreed.
+Against int3m/n the checked source or imports differ for five of
+the eight names below and the dependency trace differs for all
+eight. The table therefore transfers historical stress evidence
+to the corresponding entries by name. The cause of the RSS
+difference remains unverified. The guest skip-true arm is pending.
 
-| Module | Guest RSS GB | Guest RSS GiB | Original Pack41 | Low21 with boundaries |
+| Module | Guest RSS bytes | Guest RSS GiB | Original Pack41 | Low21 with boundaries |
 |---|---:|---:|---|---|
-| Uniform2754PairedHighStep9 | 38.9 | 36.23 | P684 | E725 |
-| Uniform2754PairedHighStepU64 | 26.7 | 24.87 | P684 | E725 |
-| Alias29Check28B | 23.9 | 22.26 | P205 | E205 |
-| Alias29Check10B | 17.0 | 15.83 | P205 | E205 |
-| Alias29Check15B | 16.7 | 15.55 | P205 | E205 |
+| Uniform2754PairedHighStep9 | 40776929280 | 37.976 | P684 | E725 |
+| Uniform2754PairedHighStepU64 | 28045475840 | 26.119 | P684 | E725 |
+| Alias29Check28B | 25059438592 | 23.338 | P205 | E205 |
+| Alias29Check28C | 22279733248 | 20.750 | P229 | E229 |
+| Alias29Check28D | 17837064192 | 16.612 | P229 | E229 |
+| Alias29Check28E | 17609244672 | 16.400 | P229 | E229 |
+| Alias29Check10B | 17818062848 | 16.594 | P205 | E205 |
+| Alias29Check15B | 17504382976 | 16.302 | P205 | E205 |
 
-Each Low21 entry in this table has 64 members. Low28 with boundaries
-has the same entry IDs. Without boundaries, E693 and E696 contain
-the High pair in Low21 and Low28 respectively, and E205 still holds
-the three Checks. Timed41 uses P736 and P132 respectively.
+Low28 with boundaries has the same entry IDs. Without boundaries,
+E693 and E696 contain the High pair in Low21 and Low28 respectively.
+E205 and E229 hold the same Check names.
 
-Under the full-check member-plus-allowance screen, E725 replaces its
-old member maximum with at least 36.23 GiB, already above the entire
-limit. E205 has at least 22.26 GiB and just 1.74 GiB of remaining
-room under 24 GiB. Applying the provisional 4 GiB merge increment
-gives at least 40.23 and 26.26 GiB respectively. Both exceed 24 GiB
-even before the separate 4 GiB scheduling reserve. These are
-forecast screens conditional on transfer of the isolated Linux peaks.
-Actual merged peak depends on scope, sharing and combinations of
-members. The reported Step9 kernel fails at Lean memory settings
-16,000 and 24,000 and passes at 40,000. Those settings and process
-RSS are different counters from aggregate cgroup memory.
+Under the full-check member-plus-allowance screen the peak member
+of E725 exceeds the full 24 GiB limit on its own. E205 leaves at
+most 0.662 GiB under that limit and E229 at most 3.250 GiB.
+The provisional 4 GiB increment brings their screens to at least
+41.976, 27.338 and 24.750 GiB respectively, before the shared
+scheduling reserve. Actual merged peak depends on scope, sharing
+and combinations of members. The reported Step9 kernel fails at
+Lean memory settings 16,000 and 24,000 and passes at 40,000.
+Those settings and process RSS are different counters from
+aggregate cgroup memory. The remaining inventory still has
+incomplete Linux coverage.
 
 ## Comparator replay
 
@@ -47,7 +51,7 @@ measure the live memory at its addition and the high-water mark
 during the addition. Capture group memory, which includes the export
 data and shared mappings, from outside the unit.
 
-If a declaration alone requires a 36.23 GiB or 24.87 GiB working set
+If a declaration alone requires a 37.976 GiB or 26.119 GiB working set
 in replay, that check cannot fit. These values are whole-file pilot
 peaks, so they do not identify any such declaration. Peak may come
 from a single term or from retained state across many terms.
