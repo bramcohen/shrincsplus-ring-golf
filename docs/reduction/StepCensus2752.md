@@ -1,14 +1,14 @@
 # Proof steps for security at 2,752 bytes
 
-**4934 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**4935 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone A reached. Working toward milestone B.** 99 steps at stages 0–1 still block it.
+**Milestone A reached. Working toward milestone B.** 92 steps at stages 0–1 still block it.
 
 A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means all paper arguments have been audited.
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 99 | 845 | 1,918 |
+| Blocking steps | 0 | 92 | 843 | 1,918 |
 
 ## Resource totals
 
@@ -26,16 +26,16 @@ are planning targets. Sum sibling allocations only. Each worker has
 | Stage | Evidence | Steps |
 |---|---|---:|
 | 0 | Unresolved stub | 0 |
-| 1 | Approach known | 99 |
-| 2 | Estimate or numbers checked | 746 |
-| 3 | Paper written | 1073 |
+| 1 | Approach known | 92 |
+| 2 | Estimate or numbers checked | 751 |
+| 3 | Paper written | 1075 |
 | 4 | Paper audited | 760 |
-| 5 | Lean written | 1496 |
+| 5 | Lean written | 1497 |
 | 6 | Lean validated on main | 760 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 2840 |
+| low | 2841 |
 | med | 1644 |
 | high | 450 |
 
@@ -46,7 +46,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | Section | Steps | Stubs | Written (5) | Validated (6) | High risk | Terminal at 1–5 |
 |---|---:|---:|---:|---:|---:|---:|
 | 0. Scope | 1 | 0 | 0 | 0 | 1 | 0 |
-| 1. Security and its inputs | 793 | 0 | 159 | 452 | 101 | 285 |
+| 1. Security and its inputs | 794 | 0 | 160 | 452 | 101 | 285 |
 | 2. Physical cache and menu | 331 | 0 | 192 | 0 | 7 | 223 |
 | 3. Heavy bill | 517 | 0 | 196 | 25 | 24 | 375 |
 | 4. Measure and lookup | 513 | 0 | 140 | 0 | 149 | 279 |
@@ -170,7 +170,7 @@ for review and does not authorize spending margin.
 | id | statement | consumed by | stage | owner | risk | size | evidence | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|
 | 1 | Supply Alias29.U2752.images2752_security with no remaining named inputs | 0 | 1 | astra-w23 | high | L | [SecurityClose2752](../../src/SecurityClose2752.lean) | — | @G0 | @G0 | @G0 | — |
-| 1.1 | R — construct Reader2752 a Q uniformly for every admissible adversary and budget | 1 | 1 | astra-w23 | high | L | [Uniform2752ReaderPhysical](../../src/Uniform2752ReaderPhysical.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1 | Choose a reader separately for every admissible a and Q from the inhabited physical construction | 1 | 3 | astra-w23 | high | L | [RootWitness](RootWitness2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1 | Instantiate the physicalReader binder list with one record, tag space and grid | 1.1 | 5 | astra-w23 | med | M | [Uniform2752ReaderPhysical](../../src/Uniform2752ReaderPhysical.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.1 | low — introduce 380724 ≤ Q | 1.1.1 | 5 | astra-w23 | low | S | [Uniform2752ReaderPhysical](../../src/Uniform2752ReaderPhysical.lean) and [SecurityClose2752](../../src/SecurityClose2752.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.2 | hi — introduce Q−2 ≤ 2^127 | 1.1.1 | 5 | astra-w23 | low | S | [Uniform2752ReaderPhysical](../../src/Uniform2752ReaderPhysical.lean) and [SecurityClose2752](../../src/SecurityClose2752.lean) | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -535,7 +535,7 @@ for review and does not authorize spending margin.
 | 1.4.1.1.1.1.1.1.1 | KeygenFloor.allChainsSeg accounts for the calls in the sequence of bounded chains | 1.4.1.1.1.1.1.1 | 6 | astra-w23 | low | S | [Uniform2752KeygenPrefix](../../src/Uniform2752KeygenPrefix.lean) | — | @G8.2 | @G8.2 | @G8.2 | — |
 | 1.4.1.1.1.1.1.1.1.1 | KeygenFloor.chainOne accounts for the calls in the one positive chain | 1.4.1.1.1.1.1.1.1 | 6 | astra-w23 | low | S | [Uniform2752KeygenPrefix](../../src/Uniform2752KeygenPrefix.lean) | — | @G8.2 | @G8.2 | @G8.2 | — |
 | 1.4.1.1.1.1.1.1.1.1.1 | KeygenFloor.chainSeg accounts for the calls in the chain segment | 1.4.1.1.1.1.1.1.1.1 | 6 | astra-w23 | low | S | [Uniform2752KeygenPrefix](../../src/Uniform2752KeygenPrefix.lean) | — | @G8.2 | @G8.2 | @G8.2 | — |
-| 1.5 | Identify the exact image used by every physical witness with the security target | 1 | 1 | astra-w23 | med | M | [LeanRemaining](LeanRemaining2752.md) | — | @G8.1 | @G8.1 | @G8.1 | — |
+| 1.5 | Identify CappedWriter.programs and sizes with the submission via SignerLog.sub_eq | 1 | 5 | astra-w23 | med | M | [RootWitness](RootWitness2752.md) and SignLogImage2752 at `19424381b` | — | @G8.1 | @G8.1 | @G8.1 | — |
 | 1.6 | X0 — specialize Narrow.security_images2752_rankStep on the same images | 1 | 5 | astra-w23 | low | S | [LeanRemaining](LeanRemaining2752.md) | — | @G1 | @G1 | @G1 | — |
 | 1.6.1 | RankStepHoldsNarrow instantiated by RankSlicesAll | 1.6 | 6 | astra-w23 | low | S | [Uniform2752FinalPProductRankSlicesAll](../../src/Uniform2752FinalPProductRankSlicesAll.lean) | — | @G1.5 | @G1.5 | @G1.5 | — |
 | 1.6.1.1 | RankCert.sliceK_0_0 supplies its slice of FullSlicesHold | 1.6.1 | 6 | astra-w23 | low | S | [Uniform2752FinalPProductRankSlicesAll](../../src/Uniform2752FinalPProductRankSlicesAll.lean) | — | @G1.5 | @G1.5 | @G1.5 | — |
@@ -816,10 +816,10 @@ for review and does not authorize spending margin.
 | 1.6.3.33.2 | Bound weighted Phi at 2 by its column target at load 25, width 32 for CellDataV.tbounds | 1.6.3.33 | 6 | astra-w23 | low | S | [Uniform2752ColumnsTBoundsCells](../../src/Uniform2752ColumnsTBoundsCells.lean) | — | @G1 | @G1 | @G1 | — |
 | 1.6.3.33.3 | Bound feeRoot by its column target at load 25, width 32 for CellDataV.tbounds | 1.6.3.33 | 6 | astra-w23 | low | S | [Uniform2752ColumnsTBoundsCells](../../src/Uniform2752ColumnsTBoundsCells.lean) | — | @G1 | @G1 | @G1 | — |
 | 1.6.4 | Use the three column sums of ColumnsTargets | 1.6 | 6 | astra-w23 | low | S | [Uniform2752ColumnsTargets](../../src/Uniform2752ColumnsTargets.lean) | — | @G1 | @G1 | @G1 | — |
-| 1.6.5 | Validate the memory-safe replacement for the scalar and store proofs on both roots | 1.6 | 1 | astra-w23 | med | S | bramcohen/astra-w23-product `6263f64d0` | — | @G1.4 | @G1.4 | @G1.4 | — |
-| 1.6.5.1 | Run the scalar cell modules with the folded selector and compare their exported statement names with the consumers | 1.6.5 | 1 | astra-w23 | low | S | bramcohen/astra-w23-product `6263f64d0` | — | @G1.4 | @G1.4 | @G1.4 | — |
-| 1.6.5.2 | Check the store equations at the empty set and the assembled scalar rates in the queue | 1.6.5 | 1 | astra-w23 | low | S | bramcohen/astra-w23-product `6263f64d0` | — | @G1.4 | @G1.4 | @G1.4 | — |
-| 1.6.5.3 | Validate the Narrow rank consumer on both security closures with identical imports | 1.6.5 | 1 | astra-w23 | low | S | bramcohen/astra-w23-product `6263f64d0` | — | @G1.4 | @G1.4 | @G1.4 | — |
+| 1.6.5 | Validate the memory-safe replacement for the scalar and store proofs on both roots | 1.6 | 2 | astra-w23 | med | S | bramcohen/astra-w23-product `6263f64d0` · ProductCuts2752 at `1430b5574` and [ResourceLedger](ResourceLedger2752.md) · 40 scalar cells with 11 blocks each | — | @G1.4 | @G1.4 | @G1.4 | — |
+| 1.6.5.1 | Run the scalar cell modules with the folded selector and compare their exported statement names with the consumers | 1.6.5 | 2 | astra-w23 | low | S | bramcohen/astra-w23-product `6263f64d0` · ProductCuts2752 at `1430b5574` and [ResourceLedger](ResourceLedger2752.md) · 4,067,228 selector pairs in the folded model | — | @G1.4 | @G1.4 | @G1.4 | — |
+| 1.6.5.2 | Check the store equations at the empty set and the assembled scalar rates in the queue | 1.6.5 | 2 | astra-w23 | low | S | bramcohen/astra-w23-product `6263f64d0` · ProductCuts2752 at `1430b5574` and [ResourceLedger](ResourceLedger2752.md) · three empty-set equations with 110 timed names eliminated in S | — | @G1.4 | @G1.4 | @G1.4 | — |
+| 1.6.5.3 | Validate the Narrow rank consumer on both security closures with identical imports | 1.6.5 | 2 | astra-w23 | low | S | bramcohen/astra-w23-product `6263f64d0` · ProductCuts2752 at `1430b5574` and [ResourceLedger](ResourceLedger2752.md) · two roots sharing Uniform2752FinalPProductRankSlicesAll in S | — | @G1.4 | @G1.4 | @G1.4 | — |
 | 1.6.6 | Apply the aligned table estimates outside isProductCell | 1.6 | 6 | astra-w23 | low | S | [Uniform2752FinalPProductAssemblyStore](../../src/Uniform2752FinalPProductAssemblyStore.lean) | — | @G9.1 | @G9.1 | @G9.1 | — |
 | 1.6.6.1 | Aligned cell at load 1, width 16 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S | [Uniform2752FinalPProductAssemblyStore](../../src/Uniform2752FinalPProductAssemblyStore.lean) | — | @G9.1.1 | @G9.1.1 | @G9.1.1 | — |
 | 1.6.6.1.1 | aligned_mean bounds the linear fee at load 1, width 16 | 1.6.6.1 | 6 | astra-w23 | low | S | [Uniform2752FinalPProductAssemblyStore](../../src/Uniform2752FinalPProductAssemblyStore.lean) | — | @G9.1.1 | @G9.1.1 | @G9.1.1 | — |
@@ -961,7 +961,8 @@ for review and does not authorize spending margin.
 | 1.6.7.5 | Bound the pending kind counts | 1.6.7 | 6 | astra-w23 | low | S | [Uniform2752QuietHGVFinal](../../src/Uniform2752QuietHGVFinal.lean) | — | @G9.2 | @G9.2 | @G9.2 | — |
 | 1.6.7.6 | Apply the supported cell guard fee | 1.6.7 | 6 | astra-w23 | low | S | [Uniform2752QuietHGVFinal](../../src/Uniform2752QuietHGVFinal.lean) | — | @G9.2 | @G9.2 | @G9.2 | — |
 | 1.6.7.7 | Sum slot masses | 1.6.7 | 6 | astra-w23 | low | S | [Uniform2752QuietHGVFinal](../../src/Uniform2752QuietHGVFinal.lean) | — | @G9.2 | @G9.2 | @G9.2 | — |
-| 1.7 | Rename the conditional root, specialize images2752_security_of_bills to the three closed suppliers and inspect the exported type | 1 | 1 | astra-w23 | low | S | [LeanRemaining](LeanRemaining2752.md) | — | @G9 | @G9 | @G9 | — |
+| 1.7 | Specialize the three-input theorem after freeing the target name, given the three closed suppliers | 1 | 3 | astra-w23 | low | S | [RootWitness](RootWitness2752.md) | — | @G9 | @G9 | @G9 | — |
+| 1.7.1 | Check the exported target type and axioms after integrating both roots | 1.7 | 2 | astra-w23 | low | S | [RootWitness](RootWitness2752.md) and 11.4.4.2 · one target and three closed suppliers | — | @G9 | @G9 | @G9 | — |
 
 ## 2. Physical cache and menu
 
