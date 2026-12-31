@@ -491,3 +491,100 @@ estimate uses the difference 53,042,366 − 52,504,112 from
 | G9.6 | Other FinalP and columns | — | 524288 · S 969669 | 500 · C 375 | 10 target | — |
 | G9.7 | Transport and outside | — | 655360 · S 2451802 | 750 · C 43 | 10 target | — |
 | G9.8 | Shared dependencies and remaining roots | — | 1626112 · S 18447639 | 1312 · C 290 | 10 target | — |
+
+### Supplier scenarios
+
+Rows 3 and 6 give alternative designs for the Heavy and low bills.
+These replace the corresponding family estimates in their own
+scenarios. Adding them to G2 or G4–G6 would double count costs.
+
+* HeavySchedule2752 in `bramcohen/astra-w20-census` at `a1e4b58db`
+  prices a change to the 408-cell supplier and assembly together.
+  Its statement concerns only the summed endpoint. Add security
+  charges 3.1 through 3.5 once. The front and middle share F at 3.2,
+  and the middle and final share D at 3.4. The partial time uses two
+  passes at 19,000/s. The 3.4 trade compares two fallbacks only if
+  nine leaves do not fit. It saves nothing over the nine-leaf plan.
+* LowBillTrades2752 in `bramcohen/astra-w17-census` at `23ed56d2e`
+  uses a dense baseline. The large time delta in 6.1.3 cannot be
+  taken again after an alternative reduction of that loop. Positive
+  source deltas consume space. The internal caps exclude the fixed
+  0.123 correction and share the conditional balance above.
+
+| Step | Scope | μG | source B | check s | peak GiB | trade |
+|---|---|---|---:|---:|---:|---|
+| 3 | Close hH1 by LargePort.heavy_of_retained with 10^6 × largeBill coreHeavy ≤ 71358/100 | 711.717263898 | 14928558 | 13760 | ? | — |
+| 3.1 | sweepRetained for 78 live rows q ≥ 46 including sweepCharge | 5.039516449 | 273951 | 1220 | 0.0095 | — |
+| 3.2 | firstRetained for 51 live rows q < 46 summing j < 26 with spillS | 372.402800560 | 12653262 | 9302 | 6.15 | — |
+| 3.3 | middleRetained via FirstSource.middle on j ∈ [26,36) for 51 live rows without spill | 8.856187821 | @3.4 | ? | ? | — |
+| 3.4 | finalDate via RouteDigits.final_of_paired for 408 unrestricted date cells | 225.802865029 | 2001345 | 3238 | 3.59 | +0 μG / −62 s / −1024 B · 2 GiB fallback vs aligned fours |
+| 3.5 | Assemble the four estimates with heavy_of_retained | 99.615894040 | ? | ? | ? | — |
+| 6 | Supply retain, joint and late to images2752_low_bill_of_bands | 10375 | 40529261 | 75687 | 7.2 | — |
+| 6.1 | retain via retain_of_numerators at F=1136 gives ∑ retainedAt ≤ 1136.123 | 1136 | 1818374 | 65767 | 7 | — |
+| 6.1.2 | DirectNumerators for t=q−1 from final_sound.1 and 6.1.4 | 1016.573717 | @6.1 | 1314 | @6.1 | +0.1 μG / −168 s / +20000 B · open ranks from six entrants |
+| 6.1.3 | WalkNumerators for t=q−1 from final_sound.2 and 6.1.4 | 113.464697411 | @6.1 | 64453 | @6.1 | +2 μG / −63244 s / +95000 B · broad rank envelope and one late entrant |
+| 6.2 | joint gives 2^20·totalCost exactRows ≤ 2530580843 via ticketJoint at 4271/2 | 2135.5 | 22533051 | 3920 | 7.2 | +47 μG / −42 s / −15000 B · strict binary profile |
+| 6.3 | late via Uniform2752LatePort.lateSum2752 gives lateSum ≤ 1144 | 1144 | 16177836 | 6000 | 6 | — |
+| 6.3.1.1.2 | LateDirectChecked.verified via from_loads bounds acrossDates by directFee for q≥7 | 674.5101623535156 | @6.3 | @6.3 | @6.3 | +9 μG / −0 s / −162077 B · nine stored mantissa bits |
+
+Section 2 at `b338fc2e1` on `bramcohen/astra-w19-supplier` uses
+ReaderPhysicalBudget2752. The 2,975.53 s figure is a sensitivity
+scenario and 10 GiB is a ceiling. Reusing the traversal in 2.4.3
+would avoid prospective duplication outside the inventory. It does
+not shrink the bytes already counted.
+
+### H · historical checks matched by source
+
+Run [ResourceHistory2752.py](scripts/ResourceHistory2752.py) on the
+queue builds directory and S sizes.tsv. The optional --detail flag
+writes per-module observations to standard error. The report SHA256
+is `cb591c01cc353d5aa46ae33d343971826d80be65e12b9f870d843e0b4d563a20`.
+The detail SHA256 is
+`de2a9ec0c893e3cd85cccb407e78fcfa6240cbe494635e3567020801b85d7a46`.
+Two runs reproduced the same report from 702 finished job directories
+with timestamp before 20261230T220000. Compare the job list digest
+on the first line before reusing the results.
+
+H uses R's candidate inventories, splitting G3.1. It adds candidates
+from the pinned main tree by S module name for G7.3, G8 and parts of
+G9 after removing duplicates and using the script's pattern order.
+This is a sample, with incomplete coverage even by name. Each log
+needs a matching Git source blob. Take the fastest single successful
+real time per module with an olean. Take maximum resident bytes even
+on failures. Timings and peaks can come from different attempts.
+The same source can have different imports after redirection. Queue
+contention can dominate real time. Do not add H to C, R or a supplier
+scenario. Only the final timed build can decide the gate.
+
+The G8.3 name filter includes five Uniform2754ReplayVerified modules
+costing 105.23 seconds. Even after removing them, the 81 names starting
+with Verifier cost 19,436.65 seconds against the planned 400 seconds.
+VerifierPathLoop2752 alone contributes 312.53 seconds. The next two
+are VerifierForwardInputs at 308.39 and VerifierLayerCoverage at
+307.49. This calls for a separate check of shared import and scheduling
+cost before extrapolating. Historical prices do not imply corresponding
+savings from changing the verifier proof.
+
+| Group | Timed / candidates | Serial seconds | RSS count | Maximum GiB |
+|---|---:|---:|---:|---:|
+| G1.1.1 | 11/11 | 849.31 | 11 | 10.907 |
+| G1.2.1 | 2/3 | 37.01 | 2 | 6.414 |
+| G1.2.24 | 1/1 | 660.48 | 1 | 7.318 |
+| G1.2.5 | 1/1 | 673.19 | 1 | 7.542 |
+| G1.3.4 | 3/3 | 57.11 | 3 | 6.411 |
+| G3.1.1 | 20/37 | 684.73 | 20 | 5.996 |
+| G4.1 | 179/194 | 6142.23 | 179 | 7.733 |
+| G4.2 | 3/182 | 156.10 | 3 | 7.306 |
+| G5.1 | 42/115 | 3863.28 | 42 | 6.222 |
+| G5.2 | 41/523 | 2244.04 | 41 | 8.930 |
+| G6.3 | 1/6 | 170.89 | 1 | 7.273 |
+| G7.1 | 53/444 | 2273.91 | 53 | 6.138 |
+| G7.2 | 186/300 | 8748.42 | 190 | 6.868 |
+| G7.3 | 9/94 | 296.96 | 9 | 6.401 |
+| G8.1 | 3/104 | 159.44 | 3 | 8.387 |
+| G8.2 | 6/20 | 140.21 | 6 | 5.946 |
+| G8.3 | 86/260 | 19541.88 | 86 | 6.903 |
+| G9.2 | 2/89 | 78.42 | 2 | 7.076 |
+| G9.5 | 5/743 | 210.77 | 5 | 6.196 |
+| G4 | 182/376 | 6298.33 | 182 | 7.733 |
+| G8 | 95/384 | 19841.53 | 95 | 8.387 |
