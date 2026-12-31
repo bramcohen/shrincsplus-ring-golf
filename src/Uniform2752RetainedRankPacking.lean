@@ -1944,952 +1944,127 @@ theorem cell_bound (z : Fin 11) (S : Miss) (f : Option (Fin 4))
     (fun D t => eq c.val m t (by omega) hb D) v hh i hi'
 
 -- Begin interval rows
+theorem splitSegment {F : ℕ → Bool} {a n : ℕ} (_large : 4 < n)
+    (left : segment F a (n/2) = true)
+    (right : segment F (a+n/2) (n-n/2) = true) :
+    segment F a n = true := by
+  have h := segment_append left right
+  rw [Nat.add_sub_of_le (Nat.div_le_self n 2)] at h
+  exact h
+
+#print axioms splitSegment
+
 def r0 := cell poly0 255 19 1 none t0
-theorem s0_0 : segment r0 0 4 = true := by decide +kernel
-theorem s0_4 : segment r0 4 4 = true := by decide +kernel
-theorem s0_8 : segment r0 8 4 = true := by decide +kernel
-theorem s0_12 : segment r0 12 2 = true := by decide +kernel
-theorem s0_14 : segment r0 14 3 = true := by decide +kernel
-theorem s0_17 : segment r0 17 4 = true := by decide +kernel
-theorem s0_21 : segment r0 21 4 = true := by decide +kernel
-theorem s0_25 : segment r0 25 4 = true := by decide +kernel
-theorem s0_29 : segment r0 29 2 = true := by decide +kernel
-theorem s0_31 : segment r0 31 3 = true := by decide +kernel
-theorem checked0 : segment r0 0 34 = true :=
-  (@segment_append r0 0 17 17 (@segment_append r0 0 8 9 (@segment_append r0 0 4 4 s0_0 s0_4) (@segment_append r0 8 4 5 s0_8 (@segment_append r0 12 2 3 s0_12 s0_14))) (@segment_append r0 17 8 9 (@segment_append r0 17 4 4 s0_17 s0_21) (@segment_append r0 25 4 5 s0_25 (@segment_append r0 29 2 3 s0_29 s0_31))))
+set_option maxHeartbeats 200000000 in
+theorem checked0 : segment r0 0 34 = true := by
+  repeat' (apply splitSegment; decide)
+  all_goals decide +kernel
+
+#print axioms checked0
 
 def r1 := cell poly1 255 13 15 none t1
-theorem s1_0 : segment r1 0 4 = true := by decide +kernel
-theorem s1_4 : segment r1 4 4 = true := by decide +kernel
-theorem s1_8 : segment r1 8 4 = true := by decide +kernel
-theorem s1_12 : segment r1 12 2 = true := by decide +kernel
-theorem s1_14 : segment r1 14 3 = true := by decide +kernel
-theorem s1_17 : segment r1 17 4 = true := by decide +kernel
-theorem s1_21 : segment r1 21 2 = true := by decide +kernel
-theorem s1_23 : segment r1 23 3 = true := by decide +kernel
-theorem s1_26 : segment r1 26 4 = true := by decide +kernel
-theorem s1_30 : segment r1 30 2 = true := by decide +kernel
-theorem s1_32 : segment r1 32 3 = true := by decide +kernel
-theorem s1_35 : segment r1 35 4 = true := by decide +kernel
-theorem s1_39 : segment r1 39 2 = true := by decide +kernel
-theorem s1_41 : segment r1 41 3 = true := by decide +kernel
-theorem s1_44 : segment r1 44 4 = true := by decide +kernel
-theorem s1_48 : segment r1 48 2 = true := by decide +kernel
-theorem s1_50 : segment r1 50 3 = true := by decide +kernel
-theorem s1_53 : segment r1 53 4 = true := by decide +kernel
-theorem s1_57 : segment r1 57 2 = true := by decide +kernel
-theorem s1_59 : segment r1 59 3 = true := by decide +kernel
-theorem s1_62 : segment r1 62 4 = true := by decide +kernel
-theorem s1_66 : segment r1 66 2 = true := by decide +kernel
-theorem s1_68 : segment r1 68 3 = true := by decide +kernel
-theorem s1_71 : segment r1 71 4 = true := by decide +kernel
-theorem s1_75 : segment r1 75 4 = true := by decide +kernel
-theorem s1_79 : segment r1 79 4 = true := by decide +kernel
-theorem s1_83 : segment r1 83 2 = true := by decide +kernel
-theorem s1_85 : segment r1 85 3 = true := by decide +kernel
-theorem s1_88 : segment r1 88 4 = true := by decide +kernel
-theorem s1_92 : segment r1 92 2 = true := by decide +kernel
-theorem s1_94 : segment r1 94 3 = true := by decide +kernel
-theorem s1_97 : segment r1 97 4 = true := by decide +kernel
-theorem s1_101 : segment r1 101 2 = true := by decide +kernel
-theorem s1_103 : segment r1 103 3 = true := by decide +kernel
-theorem s1_106 : segment r1 106 4 = true := by decide +kernel
-theorem s1_110 : segment r1 110 2 = true := by decide +kernel
-theorem s1_112 : segment r1 112 3 = true := by decide +kernel
-theorem s1_115 : segment r1 115 4 = true := by decide +kernel
-theorem s1_119 : segment r1 119 2 = true := by decide +kernel
-theorem s1_121 : segment r1 121 3 = true := by decide +kernel
-theorem s1_124 : segment r1 124 4 = true := by decide +kernel
-theorem s1_128 : segment r1 128 2 = true := by decide +kernel
-theorem s1_130 : segment r1 130 3 = true := by decide +kernel
-theorem s1_133 : segment r1 133 4 = true := by decide +kernel
-theorem s1_137 : segment r1 137 2 = true := by decide +kernel
-theorem s1_139 : segment r1 139 3 = true := by decide +kernel
-theorem s1_142 : segment r1 142 4 = true := by decide +kernel
-theorem s1_146 : segment r1 146 4 = true := by decide +kernel
-theorem s1_150 : segment r1 150 4 = true := by decide +kernel
-theorem s1_154 : segment r1 154 2 = true := by decide +kernel
-theorem s1_156 : segment r1 156 3 = true := by decide +kernel
-theorem s1_159 : segment r1 159 4 = true := by decide +kernel
-theorem s1_163 : segment r1 163 2 = true := by decide +kernel
-theorem s1_165 : segment r1 165 3 = true := by decide +kernel
-theorem s1_168 : segment r1 168 4 = true := by decide +kernel
-theorem s1_172 : segment r1 172 2 = true := by decide +kernel
-theorem s1_174 : segment r1 174 3 = true := by decide +kernel
-theorem s1_177 : segment r1 177 4 = true := by decide +kernel
-theorem s1_181 : segment r1 181 2 = true := by decide +kernel
-theorem s1_183 : segment r1 183 3 = true := by decide +kernel
-theorem s1_186 : segment r1 186 4 = true := by decide +kernel
-theorem s1_190 : segment r1 190 2 = true := by decide +kernel
-theorem s1_192 : segment r1 192 3 = true := by decide +kernel
-theorem s1_195 : segment r1 195 4 = true := by decide +kernel
-theorem s1_199 : segment r1 199 2 = true := by decide +kernel
-theorem s1_201 : segment r1 201 3 = true := by decide +kernel
-theorem s1_204 : segment r1 204 4 = true := by decide +kernel
-theorem s1_208 : segment r1 208 2 = true := by decide +kernel
-theorem s1_210 : segment r1 210 3 = true := by decide +kernel
-theorem s1_213 : segment r1 213 4 = true := by decide +kernel
-theorem s1_217 : segment r1 217 2 = true := by decide +kernel
-theorem s1_219 : segment r1 219 3 = true := by decide +kernel
-theorem s1_222 : segment r1 222 4 = true := by decide +kernel
-theorem s1_226 : segment r1 226 2 = true := by decide +kernel
-theorem s1_228 : segment r1 228 3 = true := by decide +kernel
-theorem s1_231 : segment r1 231 4 = true := by decide +kernel
-theorem s1_235 : segment r1 235 2 = true := by decide +kernel
-theorem s1_237 : segment r1 237 3 = true := by decide +kernel
-theorem s1_240 : segment r1 240 4 = true := by decide +kernel
-theorem s1_244 : segment r1 244 2 = true := by decide +kernel
-theorem s1_246 : segment r1 246 3 = true := by decide +kernel
-theorem s1_249 : segment r1 249 4 = true := by decide +kernel
-theorem s1_253 : segment r1 253 2 = true := by decide +kernel
-theorem s1_255 : segment r1 255 3 = true := by decide +kernel
-theorem s1_258 : segment r1 258 4 = true := by decide +kernel
-theorem s1_262 : segment r1 262 2 = true := by decide +kernel
-theorem s1_264 : segment r1 264 3 = true := by decide +kernel
-theorem s1_267 : segment r1 267 4 = true := by decide +kernel
-theorem s1_271 : segment r1 271 2 = true := by decide +kernel
-theorem s1_273 : segment r1 273 3 = true := by decide +kernel
-theorem s1_276 : segment r1 276 4 = true := by decide +kernel
-theorem s1_280 : segment r1 280 2 = true := by decide +kernel
-theorem s1_282 : segment r1 282 3 = true := by decide +kernel
-theorem checked1 : segment r1 0 285 = true :=
-  (@segment_append r1 0 142 143 (@segment_append r1 0 71 71 (@segment_append r1 0 35 36 (@segment_append r1 0 17 18 (@segment_append r1 0 8 9 (@segment_append r1 0 4 4 s1_0 s1_4) (@segment_append r1 8 4 5 s1_8 (@segment_append r1 12 2 3 s1_12 s1_14))) (@segment_append r1 17 9 9 (@segment_append r1 17 4 5 s1_17 (@segment_append r1 21 2 3 s1_21 s1_23)) (@segment_append r1 26 4 5 s1_26 (@segment_append r1 30 2 3 s1_30 s1_32)))) (@segment_append r1 35 18 18 (@segment_append r1 35 9 9 (@segment_append r1 35 4 5 s1_35 (@segment_append r1 39 2 3 s1_39 s1_41)) (@segment_append r1 44 4 5 s1_44 (@segment_append r1 48 2 3 s1_48 s1_50))) (@segment_append r1 53 9 9 (@segment_append r1 53 4 5 s1_53 (@segment_append r1 57 2 3 s1_57 s1_59)) (@segment_append r1 62 4 5 s1_62 (@segment_append r1 66 2 3 s1_66 s1_68))))) (@segment_append r1 71 35 36 (@segment_append r1 71 17 18 (@segment_append r1 71 8 9 (@segment_append r1 71 4 4 s1_71 s1_75) (@segment_append r1 79 4 5 s1_79 (@segment_append r1 83 2 3 s1_83 s1_85))) (@segment_append r1 88 9 9 (@segment_append r1 88 4 5 s1_88 (@segment_append r1 92 2 3 s1_92 s1_94)) (@segment_append r1 97 4 5 s1_97 (@segment_append r1 101 2 3 s1_101 s1_103)))) (@segment_append r1 106 18 18 (@segment_append r1 106 9 9 (@segment_append r1 106 4 5 s1_106 (@segment_append r1 110 2 3 s1_110 s1_112)) (@segment_append r1 115 4 5 s1_115 (@segment_append r1 119 2 3 s1_119 s1_121))) (@segment_append r1 124 9 9 (@segment_append r1 124 4 5 s1_124 (@segment_append r1 128 2 3 s1_128 s1_130)) (@segment_append r1 133 4 5 s1_133 (@segment_append r1 137 2 3 s1_137 s1_139)))))) (@segment_append r1 142 71 72 (@segment_append r1 142 35 36 (@segment_append r1 142 17 18 (@segment_append r1 142 8 9 (@segment_append r1 142 4 4 s1_142 s1_146) (@segment_append r1 150 4 5 s1_150 (@segment_append r1 154 2 3 s1_154 s1_156))) (@segment_append r1 159 9 9 (@segment_append r1 159 4 5 s1_159 (@segment_append r1 163 2 3 s1_163 s1_165)) (@segment_append r1 168 4 5 s1_168 (@segment_append r1 172 2 3 s1_172 s1_174)))) (@segment_append r1 177 18 18 (@segment_append r1 177 9 9 (@segment_append r1 177 4 5 s1_177 (@segment_append r1 181 2 3 s1_181 s1_183)) (@segment_append r1 186 4 5 s1_186 (@segment_append r1 190 2 3 s1_190 s1_192))) (@segment_append r1 195 9 9 (@segment_append r1 195 4 5 s1_195 (@segment_append r1 199 2 3 s1_199 s1_201)) (@segment_append r1 204 4 5 s1_204 (@segment_append r1 208 2 3 s1_208 s1_210))))) (@segment_append r1 213 36 36 (@segment_append r1 213 18 18 (@segment_append r1 213 9 9 (@segment_append r1 213 4 5 s1_213 (@segment_append r1 217 2 3 s1_217 s1_219)) (@segment_append r1 222 4 5 s1_222 (@segment_append r1 226 2 3 s1_226 s1_228))) (@segment_append r1 231 9 9 (@segment_append r1 231 4 5 s1_231 (@segment_append r1 235 2 3 s1_235 s1_237)) (@segment_append r1 240 4 5 s1_240 (@segment_append r1 244 2 3 s1_244 s1_246)))) (@segment_append r1 249 18 18 (@segment_append r1 249 9 9 (@segment_append r1 249 4 5 s1_249 (@segment_append r1 253 2 3 s1_253 s1_255)) (@segment_append r1 258 4 5 s1_258 (@segment_append r1 262 2 3 s1_262 s1_264))) (@segment_append r1 267 9 9 (@segment_append r1 267 4 5 s1_267 (@segment_append r1 271 2 3 s1_271 s1_273)) (@segment_append r1 276 4 5 s1_276 (@segment_append r1 280 2 3 s1_280 s1_282)))))))
+set_option maxHeartbeats 200000000 in
+theorem checked1 : segment r1 0 285 = true := by
+  repeat' (apply splitSegment; decide)
+  all_goals decide +kernel
+
+#print axioms checked1
 
 def r2 := cell poly1 255 13 14 (some 2) t2
-theorem s2_0 : segment r2 0 4 = true := by decide +kernel
-theorem s2_4 : segment r2 4 4 = true := by decide +kernel
-theorem s2_8 : segment r2 8 4 = true := by decide +kernel
-theorem s2_12 : segment r2 12 4 = true := by decide +kernel
-theorem s2_16 : segment r2 16 4 = true := by decide +kernel
-theorem s2_20 : segment r2 20 4 = true := by decide +kernel
-theorem s2_24 : segment r2 24 4 = true := by decide +kernel
-theorem s2_28 : segment r2 28 2 = true := by decide +kernel
-theorem s2_30 : segment r2 30 3 = true := by decide +kernel
-theorem s2_33 : segment r2 33 4 = true := by decide +kernel
-theorem s2_37 : segment r2 37 4 = true := by decide +kernel
-theorem s2_41 : segment r2 41 4 = true := by decide +kernel
-theorem s2_45 : segment r2 45 4 = true := by decide +kernel
-theorem s2_49 : segment r2 49 4 = true := by decide +kernel
-theorem s2_53 : segment r2 53 4 = true := by decide +kernel
-theorem s2_57 : segment r2 57 4 = true := by decide +kernel
-theorem s2_61 : segment r2 61 2 = true := by decide +kernel
-theorem s2_63 : segment r2 63 3 = true := by decide +kernel
-theorem s2_66 : segment r2 66 4 = true := by decide +kernel
-theorem s2_70 : segment r2 70 4 = true := by decide +kernel
-theorem s2_74 : segment r2 74 4 = true := by decide +kernel
-theorem s2_78 : segment r2 78 4 = true := by decide +kernel
-theorem s2_82 : segment r2 82 4 = true := by decide +kernel
-theorem s2_86 : segment r2 86 4 = true := by decide +kernel
-theorem s2_90 : segment r2 90 4 = true := by decide +kernel
-theorem s2_94 : segment r2 94 2 = true := by decide +kernel
-theorem s2_96 : segment r2 96 3 = true := by decide +kernel
-theorem s2_99 : segment r2 99 4 = true := by decide +kernel
-theorem s2_103 : segment r2 103 4 = true := by decide +kernel
-theorem s2_107 : segment r2 107 4 = true := by decide +kernel
-theorem s2_111 : segment r2 111 2 = true := by decide +kernel
-theorem s2_113 : segment r2 113 3 = true := by decide +kernel
-theorem s2_116 : segment r2 116 4 = true := by decide +kernel
-theorem s2_120 : segment r2 120 4 = true := by decide +kernel
-theorem s2_124 : segment r2 124 4 = true := by decide +kernel
-theorem s2_128 : segment r2 128 2 = true := by decide +kernel
-theorem s2_130 : segment r2 130 3 = true := by decide +kernel
-theorem s2_133 : segment r2 133 4 = true := by decide +kernel
-theorem s2_137 : segment r2 137 4 = true := by decide +kernel
-theorem s2_141 : segment r2 141 4 = true := by decide +kernel
-theorem s2_145 : segment r2 145 4 = true := by decide +kernel
-theorem s2_149 : segment r2 149 4 = true := by decide +kernel
-theorem s2_153 : segment r2 153 4 = true := by decide +kernel
-theorem s2_157 : segment r2 157 4 = true := by decide +kernel
-theorem s2_161 : segment r2 161 2 = true := by decide +kernel
-theorem s2_163 : segment r2 163 3 = true := by decide +kernel
-theorem s2_166 : segment r2 166 4 = true := by decide +kernel
-theorem s2_170 : segment r2 170 4 = true := by decide +kernel
-theorem s2_174 : segment r2 174 4 = true := by decide +kernel
-theorem s2_178 : segment r2 178 4 = true := by decide +kernel
-theorem s2_182 : segment r2 182 4 = true := by decide +kernel
-theorem s2_186 : segment r2 186 4 = true := by decide +kernel
-theorem s2_190 : segment r2 190 4 = true := by decide +kernel
-theorem s2_194 : segment r2 194 2 = true := by decide +kernel
-theorem s2_196 : segment r2 196 3 = true := by decide +kernel
-theorem s2_199 : segment r2 199 4 = true := by decide +kernel
-theorem s2_203 : segment r2 203 4 = true := by decide +kernel
-theorem s2_207 : segment r2 207 4 = true := by decide +kernel
-theorem s2_211 : segment r2 211 4 = true := by decide +kernel
-theorem s2_215 : segment r2 215 4 = true := by decide +kernel
-theorem s2_219 : segment r2 219 4 = true := by decide +kernel
-theorem s2_223 : segment r2 223 4 = true := by decide +kernel
-theorem s2_227 : segment r2 227 2 = true := by decide +kernel
-theorem s2_229 : segment r2 229 3 = true := by decide +kernel
-theorem s2_232 : segment r2 232 4 = true := by decide +kernel
-theorem s2_236 : segment r2 236 4 = true := by decide +kernel
-theorem s2_240 : segment r2 240 4 = true := by decide +kernel
-theorem s2_244 : segment r2 244 2 = true := by decide +kernel
-theorem s2_246 : segment r2 246 3 = true := by decide +kernel
-theorem s2_249 : segment r2 249 4 = true := by decide +kernel
-theorem s2_253 : segment r2 253 4 = true := by decide +kernel
-theorem s2_257 : segment r2 257 4 = true := by decide +kernel
-theorem s2_261 : segment r2 261 2 = true := by decide +kernel
-theorem s2_263 : segment r2 263 3 = true := by decide +kernel
-theorem checked2 : segment r2 0 266 = true :=
-  (@segment_append r2 0 133 133 (@segment_append r2 0 66 67 (@segment_append r2 0 33 33 (@segment_append r2 0 16 17 (@segment_append r2 0 8 8 (@segment_append r2 0 4 4 s2_0 s2_4) (@segment_append r2 8 4 4 s2_8 s2_12)) (@segment_append r2 16 8 9 (@segment_append r2 16 4 4 s2_16 s2_20) (@segment_append r2 24 4 5 s2_24 (@segment_append r2 28 2 3 s2_28 s2_30)))) (@segment_append r2 33 16 17 (@segment_append r2 33 8 8 (@segment_append r2 33 4 4 s2_33 s2_37) (@segment_append r2 41 4 4 s2_41 s2_45)) (@segment_append r2 49 8 9 (@segment_append r2 49 4 4 s2_49 s2_53) (@segment_append r2 57 4 5 s2_57 (@segment_append r2 61 2 3 s2_61 s2_63))))) (@segment_append r2 66 33 34 (@segment_append r2 66 16 17 (@segment_append r2 66 8 8 (@segment_append r2 66 4 4 s2_66 s2_70) (@segment_append r2 74 4 4 s2_74 s2_78)) (@segment_append r2 82 8 9 (@segment_append r2 82 4 4 s2_82 s2_86) (@segment_append r2 90 4 5 s2_90 (@segment_append r2 94 2 3 s2_94 s2_96)))) (@segment_append r2 99 17 17 (@segment_append r2 99 8 9 (@segment_append r2 99 4 4 s2_99 s2_103) (@segment_append r2 107 4 5 s2_107 (@segment_append r2 111 2 3 s2_111 s2_113))) (@segment_append r2 116 8 9 (@segment_append r2 116 4 4 s2_116 s2_120) (@segment_append r2 124 4 5 s2_124 (@segment_append r2 128 2 3 s2_128 s2_130)))))) (@segment_append r2 133 66 67 (@segment_append r2 133 33 33 (@segment_append r2 133 16 17 (@segment_append r2 133 8 8 (@segment_append r2 133 4 4 s2_133 s2_137) (@segment_append r2 141 4 4 s2_141 s2_145)) (@segment_append r2 149 8 9 (@segment_append r2 149 4 4 s2_149 s2_153) (@segment_append r2 157 4 5 s2_157 (@segment_append r2 161 2 3 s2_161 s2_163)))) (@segment_append r2 166 16 17 (@segment_append r2 166 8 8 (@segment_append r2 166 4 4 s2_166 s2_170) (@segment_append r2 174 4 4 s2_174 s2_178)) (@segment_append r2 182 8 9 (@segment_append r2 182 4 4 s2_182 s2_186) (@segment_append r2 190 4 5 s2_190 (@segment_append r2 194 2 3 s2_194 s2_196))))) (@segment_append r2 199 33 34 (@segment_append r2 199 16 17 (@segment_append r2 199 8 8 (@segment_append r2 199 4 4 s2_199 s2_203) (@segment_append r2 207 4 4 s2_207 s2_211)) (@segment_append r2 215 8 9 (@segment_append r2 215 4 4 s2_215 s2_219) (@segment_append r2 223 4 5 s2_223 (@segment_append r2 227 2 3 s2_227 s2_229)))) (@segment_append r2 232 17 17 (@segment_append r2 232 8 9 (@segment_append r2 232 4 4 s2_232 s2_236) (@segment_append r2 240 4 5 s2_240 (@segment_append r2 244 2 3 s2_244 s2_246))) (@segment_append r2 249 8 9 (@segment_append r2 249 4 4 s2_249 s2_253) (@segment_append r2 257 4 5 s2_257 (@segment_append r2 261 2 3 s2_261 s2_263)))))))
+set_option maxHeartbeats 200000000 in
+theorem checked2 : segment r2 0 266 = true := by
+  repeat' (apply splitSegment; decide)
+  all_goals decide +kernel
+
+#print axioms checked2
 
 def r3 := cell poly1 255 13 14 (some 3) t3
-theorem s3_0 : segment r3 0 4 = true := by decide +kernel
-theorem s3_4 : segment r3 4 4 = true := by decide +kernel
-theorem s3_8 : segment r3 8 4 = true := by decide +kernel
-theorem s3_12 : segment r3 12 4 = true := by decide +kernel
-theorem s3_16 : segment r3 16 4 = true := by decide +kernel
-theorem s3_20 : segment r3 20 4 = true := by decide +kernel
-theorem s3_24 : segment r3 24 4 = true := by decide +kernel
-theorem s3_28 : segment r3 28 2 = true := by decide +kernel
-theorem s3_30 : segment r3 30 3 = true := by decide +kernel
-theorem s3_33 : segment r3 33 4 = true := by decide +kernel
-theorem s3_37 : segment r3 37 4 = true := by decide +kernel
-theorem s3_41 : segment r3 41 4 = true := by decide +kernel
-theorem s3_45 : segment r3 45 4 = true := by decide +kernel
-theorem s3_49 : segment r3 49 4 = true := by decide +kernel
-theorem s3_53 : segment r3 53 4 = true := by decide +kernel
-theorem s3_57 : segment r3 57 4 = true := by decide +kernel
-theorem s3_61 : segment r3 61 2 = true := by decide +kernel
-theorem s3_63 : segment r3 63 3 = true := by decide +kernel
-theorem s3_66 : segment r3 66 4 = true := by decide +kernel
-theorem s3_70 : segment r3 70 4 = true := by decide +kernel
-theorem s3_74 : segment r3 74 4 = true := by decide +kernel
-theorem s3_78 : segment r3 78 4 = true := by decide +kernel
-theorem s3_82 : segment r3 82 4 = true := by decide +kernel
-theorem s3_86 : segment r3 86 4 = true := by decide +kernel
-theorem s3_90 : segment r3 90 4 = true := by decide +kernel
-theorem s3_94 : segment r3 94 2 = true := by decide +kernel
-theorem s3_96 : segment r3 96 3 = true := by decide +kernel
-theorem s3_99 : segment r3 99 4 = true := by decide +kernel
-theorem s3_103 : segment r3 103 4 = true := by decide +kernel
-theorem s3_107 : segment r3 107 4 = true := by decide +kernel
-theorem s3_111 : segment r3 111 2 = true := by decide +kernel
-theorem s3_113 : segment r3 113 3 = true := by decide +kernel
-theorem s3_116 : segment r3 116 4 = true := by decide +kernel
-theorem s3_120 : segment r3 120 4 = true := by decide +kernel
-theorem s3_124 : segment r3 124 4 = true := by decide +kernel
-theorem s3_128 : segment r3 128 2 = true := by decide +kernel
-theorem s3_130 : segment r3 130 3 = true := by decide +kernel
-theorem s3_133 : segment r3 133 4 = true := by decide +kernel
-theorem s3_137 : segment r3 137 4 = true := by decide +kernel
-theorem s3_141 : segment r3 141 4 = true := by decide +kernel
-theorem s3_145 : segment r3 145 4 = true := by decide +kernel
-theorem s3_149 : segment r3 149 4 = true := by decide +kernel
-theorem s3_153 : segment r3 153 4 = true := by decide +kernel
-theorem s3_157 : segment r3 157 4 = true := by decide +kernel
-theorem s3_161 : segment r3 161 2 = true := by decide +kernel
-theorem s3_163 : segment r3 163 3 = true := by decide +kernel
-theorem s3_166 : segment r3 166 4 = true := by decide +kernel
-theorem s3_170 : segment r3 170 4 = true := by decide +kernel
-theorem s3_174 : segment r3 174 4 = true := by decide +kernel
-theorem s3_178 : segment r3 178 4 = true := by decide +kernel
-theorem s3_182 : segment r3 182 4 = true := by decide +kernel
-theorem s3_186 : segment r3 186 4 = true := by decide +kernel
-theorem s3_190 : segment r3 190 4 = true := by decide +kernel
-theorem s3_194 : segment r3 194 2 = true := by decide +kernel
-theorem s3_196 : segment r3 196 3 = true := by decide +kernel
-theorem s3_199 : segment r3 199 4 = true := by decide +kernel
-theorem s3_203 : segment r3 203 4 = true := by decide +kernel
-theorem s3_207 : segment r3 207 4 = true := by decide +kernel
-theorem s3_211 : segment r3 211 4 = true := by decide +kernel
-theorem s3_215 : segment r3 215 4 = true := by decide +kernel
-theorem s3_219 : segment r3 219 4 = true := by decide +kernel
-theorem s3_223 : segment r3 223 4 = true := by decide +kernel
-theorem s3_227 : segment r3 227 2 = true := by decide +kernel
-theorem s3_229 : segment r3 229 3 = true := by decide +kernel
-theorem s3_232 : segment r3 232 4 = true := by decide +kernel
-theorem s3_236 : segment r3 236 4 = true := by decide +kernel
-theorem s3_240 : segment r3 240 4 = true := by decide +kernel
-theorem s3_244 : segment r3 244 2 = true := by decide +kernel
-theorem s3_246 : segment r3 246 3 = true := by decide +kernel
-theorem s3_249 : segment r3 249 4 = true := by decide +kernel
-theorem s3_253 : segment r3 253 4 = true := by decide +kernel
-theorem s3_257 : segment r3 257 4 = true := by decide +kernel
-theorem s3_261 : segment r3 261 2 = true := by decide +kernel
-theorem s3_263 : segment r3 263 3 = true := by decide +kernel
-theorem checked3 : segment r3 0 266 = true :=
-  (@segment_append r3 0 133 133 (@segment_append r3 0 66 67 (@segment_append r3 0 33 33 (@segment_append r3 0 16 17 (@segment_append r3 0 8 8 (@segment_append r3 0 4 4 s3_0 s3_4) (@segment_append r3 8 4 4 s3_8 s3_12)) (@segment_append r3 16 8 9 (@segment_append r3 16 4 4 s3_16 s3_20) (@segment_append r3 24 4 5 s3_24 (@segment_append r3 28 2 3 s3_28 s3_30)))) (@segment_append r3 33 16 17 (@segment_append r3 33 8 8 (@segment_append r3 33 4 4 s3_33 s3_37) (@segment_append r3 41 4 4 s3_41 s3_45)) (@segment_append r3 49 8 9 (@segment_append r3 49 4 4 s3_49 s3_53) (@segment_append r3 57 4 5 s3_57 (@segment_append r3 61 2 3 s3_61 s3_63))))) (@segment_append r3 66 33 34 (@segment_append r3 66 16 17 (@segment_append r3 66 8 8 (@segment_append r3 66 4 4 s3_66 s3_70) (@segment_append r3 74 4 4 s3_74 s3_78)) (@segment_append r3 82 8 9 (@segment_append r3 82 4 4 s3_82 s3_86) (@segment_append r3 90 4 5 s3_90 (@segment_append r3 94 2 3 s3_94 s3_96)))) (@segment_append r3 99 17 17 (@segment_append r3 99 8 9 (@segment_append r3 99 4 4 s3_99 s3_103) (@segment_append r3 107 4 5 s3_107 (@segment_append r3 111 2 3 s3_111 s3_113))) (@segment_append r3 116 8 9 (@segment_append r3 116 4 4 s3_116 s3_120) (@segment_append r3 124 4 5 s3_124 (@segment_append r3 128 2 3 s3_128 s3_130)))))) (@segment_append r3 133 66 67 (@segment_append r3 133 33 33 (@segment_append r3 133 16 17 (@segment_append r3 133 8 8 (@segment_append r3 133 4 4 s3_133 s3_137) (@segment_append r3 141 4 4 s3_141 s3_145)) (@segment_append r3 149 8 9 (@segment_append r3 149 4 4 s3_149 s3_153) (@segment_append r3 157 4 5 s3_157 (@segment_append r3 161 2 3 s3_161 s3_163)))) (@segment_append r3 166 16 17 (@segment_append r3 166 8 8 (@segment_append r3 166 4 4 s3_166 s3_170) (@segment_append r3 174 4 4 s3_174 s3_178)) (@segment_append r3 182 8 9 (@segment_append r3 182 4 4 s3_182 s3_186) (@segment_append r3 190 4 5 s3_190 (@segment_append r3 194 2 3 s3_194 s3_196))))) (@segment_append r3 199 33 34 (@segment_append r3 199 16 17 (@segment_append r3 199 8 8 (@segment_append r3 199 4 4 s3_199 s3_203) (@segment_append r3 207 4 4 s3_207 s3_211)) (@segment_append r3 215 8 9 (@segment_append r3 215 4 4 s3_215 s3_219) (@segment_append r3 223 4 5 s3_223 (@segment_append r3 227 2 3 s3_227 s3_229)))) (@segment_append r3 232 17 17 (@segment_append r3 232 8 9 (@segment_append r3 232 4 4 s3_232 s3_236) (@segment_append r3 240 4 5 s3_240 (@segment_append r3 244 2 3 s3_244 s3_246))) (@segment_append r3 249 8 9 (@segment_append r3 249 4 4 s3_249 s3_253) (@segment_append r3 257 4 5 s3_257 (@segment_append r3 261 2 3 s3_261 s3_263)))))))
+set_option maxHeartbeats 200000000 in
+theorem checked3 : segment r3 0 266 = true := by
+  repeat' (apply splitSegment; decide)
+  all_goals decide +kernel
+
+#print axioms checked3
 
 def r4 := cell poly2 1445 13 15 none t4
-theorem s4_0 : segment r4 0 3 = true := by decide +kernel
-theorem s4_3 : segment r4 3 3 = true := by decide +kernel
-theorem s4_6 : segment r4 6 3 = true := by decide +kernel
-theorem s4_9 : segment r4 9 3 = true := by decide +kernel
-theorem s4_12 : segment r4 12 3 = true := by decide +kernel
-theorem s4_15 : segment r4 15 3 = true := by decide +kernel
-theorem s4_18 : segment r4 18 3 = true := by decide +kernel
-theorem s4_21 : segment r4 21 3 = true := by decide +kernel
-theorem s4_24 : segment r4 24 3 = true := by decide +kernel
-theorem s4_27 : segment r4 27 3 = true := by decide +kernel
-theorem s4_30 : segment r4 30 3 = true := by decide +kernel
-theorem s4_33 : segment r4 33 3 = true := by decide +kernel
-theorem s4_36 : segment r4 36 3 = true := by decide +kernel
-theorem s4_39 : segment r4 39 3 = true := by decide +kernel
-theorem s4_42 : segment r4 42 3 = true := by decide +kernel
-theorem s4_45 : segment r4 45 3 = true := by decide +kernel
-theorem s4_48 : segment r4 48 3 = true := by decide +kernel
-theorem s4_51 : segment r4 51 3 = true := by decide +kernel
-theorem s4_54 : segment r4 54 3 = true := by decide +kernel
-theorem s4_57 : segment r4 57 3 = true := by decide +kernel
-theorem s4_60 : segment r4 60 3 = true := by decide +kernel
-theorem s4_63 : segment r4 63 3 = true := by decide +kernel
-theorem s4_66 : segment r4 66 3 = true := by decide +kernel
-theorem s4_69 : segment r4 69 3 = true := by decide +kernel
-theorem s4_72 : segment r4 72 3 = true := by decide +kernel
-theorem s4_75 : segment r4 75 3 = true := by decide +kernel
-theorem s4_78 : segment r4 78 3 = true := by decide +kernel
-theorem s4_81 : segment r4 81 3 = true := by decide +kernel
-theorem s4_84 : segment r4 84 3 = true := by decide +kernel
-theorem s4_87 : segment r4 87 3 = true := by decide +kernel
-theorem s4_90 : segment r4 90 3 = true := by decide +kernel
-theorem s4_93 : segment r4 93 4 = true := by decide +kernel
-theorem s4_97 : segment r4 97 3 = true := by decide +kernel
-theorem s4_100 : segment r4 100 3 = true := by decide +kernel
-theorem s4_103 : segment r4 103 3 = true := by decide +kernel
-theorem s4_106 : segment r4 106 3 = true := by decide +kernel
-theorem s4_109 : segment r4 109 3 = true := by decide +kernel
-theorem s4_112 : segment r4 112 3 = true := by decide +kernel
-theorem s4_115 : segment r4 115 3 = true := by decide +kernel
-theorem s4_118 : segment r4 118 3 = true := by decide +kernel
-theorem s4_121 : segment r4 121 3 = true := by decide +kernel
-theorem s4_124 : segment r4 124 3 = true := by decide +kernel
-theorem s4_127 : segment r4 127 3 = true := by decide +kernel
-theorem s4_130 : segment r4 130 3 = true := by decide +kernel
-theorem s4_133 : segment r4 133 3 = true := by decide +kernel
-theorem s4_136 : segment r4 136 3 = true := by decide +kernel
-theorem s4_139 : segment r4 139 3 = true := by decide +kernel
-theorem s4_142 : segment r4 142 4 = true := by decide +kernel
-theorem s4_146 : segment r4 146 3 = true := by decide +kernel
-theorem s4_149 : segment r4 149 3 = true := by decide +kernel
-theorem s4_152 : segment r4 152 3 = true := by decide +kernel
-theorem s4_155 : segment r4 155 3 = true := by decide +kernel
-theorem s4_158 : segment r4 158 3 = true := by decide +kernel
-theorem s4_161 : segment r4 161 3 = true := by decide +kernel
-theorem s4_164 : segment r4 164 3 = true := by decide +kernel
-theorem s4_167 : segment r4 167 3 = true := by decide +kernel
-theorem s4_170 : segment r4 170 3 = true := by decide +kernel
-theorem s4_173 : segment r4 173 3 = true := by decide +kernel
-theorem s4_176 : segment r4 176 3 = true := by decide +kernel
-theorem s4_179 : segment r4 179 3 = true := by decide +kernel
-theorem s4_182 : segment r4 182 3 = true := by decide +kernel
-theorem s4_185 : segment r4 185 3 = true := by decide +kernel
-theorem s4_188 : segment r4 188 3 = true := by decide +kernel
-theorem s4_191 : segment r4 191 4 = true := by decide +kernel
-theorem checked4 : segment r4 0 195 = true :=
-  (@segment_append r4 0 97 98 (@segment_append r4 0 48 49 (@segment_append r4 0 24 24 (@segment_append r4 0 12 12 (@segment_append r4 0 6 6 (@segment_append r4 0 3 3 s4_0 s4_3) (@segment_append r4 6 3 3 s4_6 s4_9)) (@segment_append r4 12 6 6 (@segment_append r4 12 3 3 s4_12 s4_15) (@segment_append r4 18 3 3 s4_18 s4_21))) (@segment_append r4 24 12 12 (@segment_append r4 24 6 6 (@segment_append r4 24 3 3 s4_24 s4_27) (@segment_append r4 30 3 3 s4_30 s4_33)) (@segment_append r4 36 6 6 (@segment_append r4 36 3 3 s4_36 s4_39) (@segment_append r4 42 3 3 s4_42 s4_45)))) (@segment_append r4 48 24 25 (@segment_append r4 48 12 12 (@segment_append r4 48 6 6 (@segment_append r4 48 3 3 s4_48 s4_51) (@segment_append r4 54 3 3 s4_54 s4_57)) (@segment_append r4 60 6 6 (@segment_append r4 60 3 3 s4_60 s4_63) (@segment_append r4 66 3 3 s4_66 s4_69))) (@segment_append r4 72 12 13 (@segment_append r4 72 6 6 (@segment_append r4 72 3 3 s4_72 s4_75) (@segment_append r4 78 3 3 s4_78 s4_81)) (@segment_append r4 84 6 7 (@segment_append r4 84 3 3 s4_84 s4_87) (@segment_append r4 90 3 4 s4_90 s4_93))))) (@segment_append r4 97 49 49 (@segment_append r4 97 24 25 (@segment_append r4 97 12 12 (@segment_append r4 97 6 6 (@segment_append r4 97 3 3 s4_97 s4_100) (@segment_append r4 103 3 3 s4_103 s4_106)) (@segment_append r4 109 6 6 (@segment_append r4 109 3 3 s4_109 s4_112) (@segment_append r4 115 3 3 s4_115 s4_118))) (@segment_append r4 121 12 13 (@segment_append r4 121 6 6 (@segment_append r4 121 3 3 s4_121 s4_124) (@segment_append r4 127 3 3 s4_127 s4_130)) (@segment_append r4 133 6 7 (@segment_append r4 133 3 3 s4_133 s4_136) (@segment_append r4 139 3 4 s4_139 s4_142)))) (@segment_append r4 146 24 25 (@segment_append r4 146 12 12 (@segment_append r4 146 6 6 (@segment_append r4 146 3 3 s4_146 s4_149) (@segment_append r4 152 3 3 s4_152 s4_155)) (@segment_append r4 158 6 6 (@segment_append r4 158 3 3 s4_158 s4_161) (@segment_append r4 164 3 3 s4_164 s4_167))) (@segment_append r4 170 12 13 (@segment_append r4 170 6 6 (@segment_append r4 170 3 3 s4_170 s4_173) (@segment_append r4 176 3 3 s4_176 s4_179)) (@segment_append r4 182 6 7 (@segment_append r4 182 3 3 s4_182 s4_185) (@segment_append r4 188 3 4 s4_188 s4_191))))))
+set_option maxHeartbeats 200000000 in
+theorem checked4 : segment r4 0 195 = true := by
+  repeat' (apply splitSegment; decide)
+  all_goals decide +kernel
+
+#print axioms checked4
 
 def r5 := cell poly2 1445 13 14 (some 0) t5
-theorem s5_0 : segment r5 0 2 = true := by decide +kernel
-theorem s5_2 : segment r5 2 3 = true := by decide +kernel
-theorem s5_5 : segment r5 5 3 = true := by decide +kernel
-theorem s5_8 : segment r5 8 3 = true := by decide +kernel
-theorem s5_11 : segment r5 11 2 = true := by decide +kernel
-theorem s5_13 : segment r5 13 3 = true := by decide +kernel
-theorem s5_16 : segment r5 16 3 = true := by decide +kernel
-theorem s5_19 : segment r5 19 3 = true := by decide +kernel
-theorem s5_22 : segment r5 22 2 = true := by decide +kernel
-theorem s5_24 : segment r5 24 3 = true := by decide +kernel
-theorem s5_27 : segment r5 27 3 = true := by decide +kernel
-theorem s5_30 : segment r5 30 3 = true := by decide +kernel
-theorem s5_33 : segment r5 33 3 = true := by decide +kernel
-theorem s5_36 : segment r5 36 3 = true := by decide +kernel
-theorem s5_39 : segment r5 39 3 = true := by decide +kernel
-theorem s5_42 : segment r5 42 3 = true := by decide +kernel
-theorem s5_45 : segment r5 45 2 = true := by decide +kernel
-theorem s5_47 : segment r5 47 3 = true := by decide +kernel
-theorem s5_50 : segment r5 50 3 = true := by decide +kernel
-theorem s5_53 : segment r5 53 3 = true := by decide +kernel
-theorem s5_56 : segment r5 56 3 = true := by decide +kernel
-theorem s5_59 : segment r5 59 3 = true := by decide +kernel
-theorem s5_62 : segment r5 62 3 = true := by decide +kernel
-theorem s5_65 : segment r5 65 3 = true := by decide +kernel
-theorem s5_68 : segment r5 68 2 = true := by decide +kernel
-theorem s5_70 : segment r5 70 3 = true := by decide +kernel
-theorem s5_73 : segment r5 73 3 = true := by decide +kernel
-theorem s5_76 : segment r5 76 3 = true := by decide +kernel
-theorem s5_79 : segment r5 79 3 = true := by decide +kernel
-theorem s5_82 : segment r5 82 3 = true := by decide +kernel
-theorem s5_85 : segment r5 85 3 = true := by decide +kernel
-theorem s5_88 : segment r5 88 3 = true := by decide +kernel
-theorem s5_91 : segment r5 91 2 = true := by decide +kernel
-theorem s5_93 : segment r5 93 3 = true := by decide +kernel
-theorem s5_96 : segment r5 96 3 = true := by decide +kernel
-theorem s5_99 : segment r5 99 3 = true := by decide +kernel
-theorem s5_102 : segment r5 102 2 = true := by decide +kernel
-theorem s5_104 : segment r5 104 3 = true := by decide +kernel
-theorem s5_107 : segment r5 107 3 = true := by decide +kernel
-theorem s5_110 : segment r5 110 3 = true := by decide +kernel
-theorem s5_113 : segment r5 113 2 = true := by decide +kernel
-theorem s5_115 : segment r5 115 3 = true := by decide +kernel
-theorem s5_118 : segment r5 118 3 = true := by decide +kernel
-theorem s5_121 : segment r5 121 3 = true := by decide +kernel
-theorem s5_124 : segment r5 124 3 = true := by decide +kernel
-theorem s5_127 : segment r5 127 3 = true := by decide +kernel
-theorem s5_130 : segment r5 130 3 = true := by decide +kernel
-theorem s5_133 : segment r5 133 3 = true := by decide +kernel
-theorem s5_136 : segment r5 136 2 = true := by decide +kernel
-theorem s5_138 : segment r5 138 3 = true := by decide +kernel
-theorem s5_141 : segment r5 141 3 = true := by decide +kernel
-theorem s5_144 : segment r5 144 3 = true := by decide +kernel
-theorem s5_147 : segment r5 147 3 = true := by decide +kernel
-theorem s5_150 : segment r5 150 3 = true := by decide +kernel
-theorem s5_153 : segment r5 153 3 = true := by decide +kernel
-theorem s5_156 : segment r5 156 3 = true := by decide +kernel
-theorem s5_159 : segment r5 159 2 = true := by decide +kernel
-theorem s5_161 : segment r5 161 3 = true := by decide +kernel
-theorem s5_164 : segment r5 164 3 = true := by decide +kernel
-theorem s5_167 : segment r5 167 3 = true := by decide +kernel
-theorem s5_170 : segment r5 170 3 = true := by decide +kernel
-theorem s5_173 : segment r5 173 3 = true := by decide +kernel
-theorem s5_176 : segment r5 176 3 = true := by decide +kernel
-theorem s5_179 : segment r5 179 3 = true := by decide +kernel
-theorem checked5 : segment r5 0 182 = true :=
-  (@segment_append r5 0 91 91 (@segment_append r5 0 45 46 (@segment_append r5 0 22 23 (@segment_append r5 0 11 11 (@segment_append r5 0 5 6 (@segment_append r5 0 2 3 s5_0 s5_2) (@segment_append r5 5 3 3 s5_5 s5_8)) (@segment_append r5 11 5 6 (@segment_append r5 11 2 3 s5_11 s5_13) (@segment_append r5 16 3 3 s5_16 s5_19))) (@segment_append r5 22 11 12 (@segment_append r5 22 5 6 (@segment_append r5 22 2 3 s5_22 s5_24) (@segment_append r5 27 3 3 s5_27 s5_30)) (@segment_append r5 33 6 6 (@segment_append r5 33 3 3 s5_33 s5_36) (@segment_append r5 39 3 3 s5_39 s5_42)))) (@segment_append r5 45 23 23 (@segment_append r5 45 11 12 (@segment_append r5 45 5 6 (@segment_append r5 45 2 3 s5_45 s5_47) (@segment_append r5 50 3 3 s5_50 s5_53)) (@segment_append r5 56 6 6 (@segment_append r5 56 3 3 s5_56 s5_59) (@segment_append r5 62 3 3 s5_62 s5_65))) (@segment_append r5 68 11 12 (@segment_append r5 68 5 6 (@segment_append r5 68 2 3 s5_68 s5_70) (@segment_append r5 73 3 3 s5_73 s5_76)) (@segment_append r5 79 6 6 (@segment_append r5 79 3 3 s5_79 s5_82) (@segment_append r5 85 3 3 s5_85 s5_88))))) (@segment_append r5 91 45 46 (@segment_append r5 91 22 23 (@segment_append r5 91 11 11 (@segment_append r5 91 5 6 (@segment_append r5 91 2 3 s5_91 s5_93) (@segment_append r5 96 3 3 s5_96 s5_99)) (@segment_append r5 102 5 6 (@segment_append r5 102 2 3 s5_102 s5_104) (@segment_append r5 107 3 3 s5_107 s5_110))) (@segment_append r5 113 11 12 (@segment_append r5 113 5 6 (@segment_append r5 113 2 3 s5_113 s5_115) (@segment_append r5 118 3 3 s5_118 s5_121)) (@segment_append r5 124 6 6 (@segment_append r5 124 3 3 s5_124 s5_127) (@segment_append r5 130 3 3 s5_130 s5_133)))) (@segment_append r5 136 23 23 (@segment_append r5 136 11 12 (@segment_append r5 136 5 6 (@segment_append r5 136 2 3 s5_136 s5_138) (@segment_append r5 141 3 3 s5_141 s5_144)) (@segment_append r5 147 6 6 (@segment_append r5 147 3 3 s5_147 s5_150) (@segment_append r5 153 3 3 s5_153 s5_156))) (@segment_append r5 159 11 12 (@segment_append r5 159 5 6 (@segment_append r5 159 2 3 s5_159 s5_161) (@segment_append r5 164 3 3 s5_164 s5_167)) (@segment_append r5 170 6 6 (@segment_append r5 170 3 3 s5_170 s5_173) (@segment_append r5 176 3 3 s5_176 s5_179))))))
+set_option maxHeartbeats 200000000 in
+theorem checked5 : segment r5 0 182 = true := by
+  repeat' (apply splitSegment; decide)
+  all_goals decide +kernel
+
+#print axioms checked5
 
 def r6 := cell poly2 1445 13 14 (some 1) t6
-theorem s6_0 : segment r6 0 2 = true := by decide +kernel
-theorem s6_2 : segment r6 2 3 = true := by decide +kernel
-theorem s6_5 : segment r6 5 3 = true := by decide +kernel
-theorem s6_8 : segment r6 8 3 = true := by decide +kernel
-theorem s6_11 : segment r6 11 2 = true := by decide +kernel
-theorem s6_13 : segment r6 13 3 = true := by decide +kernel
-theorem s6_16 : segment r6 16 3 = true := by decide +kernel
-theorem s6_19 : segment r6 19 3 = true := by decide +kernel
-theorem s6_22 : segment r6 22 2 = true := by decide +kernel
-theorem s6_24 : segment r6 24 3 = true := by decide +kernel
-theorem s6_27 : segment r6 27 3 = true := by decide +kernel
-theorem s6_30 : segment r6 30 3 = true := by decide +kernel
-theorem s6_33 : segment r6 33 3 = true := by decide +kernel
-theorem s6_36 : segment r6 36 3 = true := by decide +kernel
-theorem s6_39 : segment r6 39 3 = true := by decide +kernel
-theorem s6_42 : segment r6 42 3 = true := by decide +kernel
-theorem s6_45 : segment r6 45 2 = true := by decide +kernel
-theorem s6_47 : segment r6 47 3 = true := by decide +kernel
-theorem s6_50 : segment r6 50 3 = true := by decide +kernel
-theorem s6_53 : segment r6 53 3 = true := by decide +kernel
-theorem s6_56 : segment r6 56 3 = true := by decide +kernel
-theorem s6_59 : segment r6 59 3 = true := by decide +kernel
-theorem s6_62 : segment r6 62 3 = true := by decide +kernel
-theorem s6_65 : segment r6 65 3 = true := by decide +kernel
-theorem s6_68 : segment r6 68 2 = true := by decide +kernel
-theorem s6_70 : segment r6 70 3 = true := by decide +kernel
-theorem s6_73 : segment r6 73 3 = true := by decide +kernel
-theorem s6_76 : segment r6 76 3 = true := by decide +kernel
-theorem s6_79 : segment r6 79 3 = true := by decide +kernel
-theorem s6_82 : segment r6 82 3 = true := by decide +kernel
-theorem s6_85 : segment r6 85 3 = true := by decide +kernel
-theorem s6_88 : segment r6 88 3 = true := by decide +kernel
-theorem s6_91 : segment r6 91 2 = true := by decide +kernel
-theorem s6_93 : segment r6 93 3 = true := by decide +kernel
-theorem s6_96 : segment r6 96 3 = true := by decide +kernel
-theorem s6_99 : segment r6 99 3 = true := by decide +kernel
-theorem s6_102 : segment r6 102 2 = true := by decide +kernel
-theorem s6_104 : segment r6 104 3 = true := by decide +kernel
-theorem s6_107 : segment r6 107 3 = true := by decide +kernel
-theorem s6_110 : segment r6 110 3 = true := by decide +kernel
-theorem s6_113 : segment r6 113 2 = true := by decide +kernel
-theorem s6_115 : segment r6 115 3 = true := by decide +kernel
-theorem s6_118 : segment r6 118 3 = true := by decide +kernel
-theorem s6_121 : segment r6 121 3 = true := by decide +kernel
-theorem s6_124 : segment r6 124 3 = true := by decide +kernel
-theorem s6_127 : segment r6 127 3 = true := by decide +kernel
-theorem s6_130 : segment r6 130 3 = true := by decide +kernel
-theorem s6_133 : segment r6 133 3 = true := by decide +kernel
-theorem s6_136 : segment r6 136 2 = true := by decide +kernel
-theorem s6_138 : segment r6 138 3 = true := by decide +kernel
-theorem s6_141 : segment r6 141 3 = true := by decide +kernel
-theorem s6_144 : segment r6 144 3 = true := by decide +kernel
-theorem s6_147 : segment r6 147 3 = true := by decide +kernel
-theorem s6_150 : segment r6 150 3 = true := by decide +kernel
-theorem s6_153 : segment r6 153 3 = true := by decide +kernel
-theorem s6_156 : segment r6 156 3 = true := by decide +kernel
-theorem s6_159 : segment r6 159 2 = true := by decide +kernel
-theorem s6_161 : segment r6 161 3 = true := by decide +kernel
-theorem s6_164 : segment r6 164 3 = true := by decide +kernel
-theorem s6_167 : segment r6 167 3 = true := by decide +kernel
-theorem s6_170 : segment r6 170 3 = true := by decide +kernel
-theorem s6_173 : segment r6 173 3 = true := by decide +kernel
-theorem s6_176 : segment r6 176 3 = true := by decide +kernel
-theorem s6_179 : segment r6 179 3 = true := by decide +kernel
-theorem checked6 : segment r6 0 182 = true :=
-  (@segment_append r6 0 91 91 (@segment_append r6 0 45 46 (@segment_append r6 0 22 23 (@segment_append r6 0 11 11 (@segment_append r6 0 5 6 (@segment_append r6 0 2 3 s6_0 s6_2) (@segment_append r6 5 3 3 s6_5 s6_8)) (@segment_append r6 11 5 6 (@segment_append r6 11 2 3 s6_11 s6_13) (@segment_append r6 16 3 3 s6_16 s6_19))) (@segment_append r6 22 11 12 (@segment_append r6 22 5 6 (@segment_append r6 22 2 3 s6_22 s6_24) (@segment_append r6 27 3 3 s6_27 s6_30)) (@segment_append r6 33 6 6 (@segment_append r6 33 3 3 s6_33 s6_36) (@segment_append r6 39 3 3 s6_39 s6_42)))) (@segment_append r6 45 23 23 (@segment_append r6 45 11 12 (@segment_append r6 45 5 6 (@segment_append r6 45 2 3 s6_45 s6_47) (@segment_append r6 50 3 3 s6_50 s6_53)) (@segment_append r6 56 6 6 (@segment_append r6 56 3 3 s6_56 s6_59) (@segment_append r6 62 3 3 s6_62 s6_65))) (@segment_append r6 68 11 12 (@segment_append r6 68 5 6 (@segment_append r6 68 2 3 s6_68 s6_70) (@segment_append r6 73 3 3 s6_73 s6_76)) (@segment_append r6 79 6 6 (@segment_append r6 79 3 3 s6_79 s6_82) (@segment_append r6 85 3 3 s6_85 s6_88))))) (@segment_append r6 91 45 46 (@segment_append r6 91 22 23 (@segment_append r6 91 11 11 (@segment_append r6 91 5 6 (@segment_append r6 91 2 3 s6_91 s6_93) (@segment_append r6 96 3 3 s6_96 s6_99)) (@segment_append r6 102 5 6 (@segment_append r6 102 2 3 s6_102 s6_104) (@segment_append r6 107 3 3 s6_107 s6_110))) (@segment_append r6 113 11 12 (@segment_append r6 113 5 6 (@segment_append r6 113 2 3 s6_113 s6_115) (@segment_append r6 118 3 3 s6_118 s6_121)) (@segment_append r6 124 6 6 (@segment_append r6 124 3 3 s6_124 s6_127) (@segment_append r6 130 3 3 s6_130 s6_133)))) (@segment_append r6 136 23 23 (@segment_append r6 136 11 12 (@segment_append r6 136 5 6 (@segment_append r6 136 2 3 s6_136 s6_138) (@segment_append r6 141 3 3 s6_141 s6_144)) (@segment_append r6 147 6 6 (@segment_append r6 147 3 3 s6_147 s6_150) (@segment_append r6 153 3 3 s6_153 s6_156))) (@segment_append r6 159 11 12 (@segment_append r6 159 5 6 (@segment_append r6 159 2 3 s6_159 s6_161) (@segment_append r6 164 3 3 s6_164 s6_167)) (@segment_append r6 170 6 6 (@segment_append r6 170 3 3 s6_170 s6_173) (@segment_append r6 176 3 3 s6_176 s6_179))))))
+set_option maxHeartbeats 200000000 in
+theorem checked6 : segment r6 0 182 = true := by
+  repeat' (apply splitSegment; decide)
+  all_goals decide +kernel
+
+#print axioms checked6
 
 def r7 := cell poly2 1445 13 14 (some 2) t7
-theorem s7_0 : segment r7 0 2 = true := by decide +kernel
-theorem s7_2 : segment r7 2 3 = true := by decide +kernel
-theorem s7_5 : segment r7 5 3 = true := by decide +kernel
-theorem s7_8 : segment r7 8 3 = true := by decide +kernel
-theorem s7_11 : segment r7 11 2 = true := by decide +kernel
-theorem s7_13 : segment r7 13 3 = true := by decide +kernel
-theorem s7_16 : segment r7 16 3 = true := by decide +kernel
-theorem s7_19 : segment r7 19 3 = true := by decide +kernel
-theorem s7_22 : segment r7 22 2 = true := by decide +kernel
-theorem s7_24 : segment r7 24 3 = true := by decide +kernel
-theorem s7_27 : segment r7 27 3 = true := by decide +kernel
-theorem s7_30 : segment r7 30 3 = true := by decide +kernel
-theorem s7_33 : segment r7 33 3 = true := by decide +kernel
-theorem s7_36 : segment r7 36 3 = true := by decide +kernel
-theorem s7_39 : segment r7 39 3 = true := by decide +kernel
-theorem s7_42 : segment r7 42 3 = true := by decide +kernel
-theorem s7_45 : segment r7 45 2 = true := by decide +kernel
-theorem s7_47 : segment r7 47 3 = true := by decide +kernel
-theorem s7_50 : segment r7 50 3 = true := by decide +kernel
-theorem s7_53 : segment r7 53 3 = true := by decide +kernel
-theorem s7_56 : segment r7 56 3 = true := by decide +kernel
-theorem s7_59 : segment r7 59 3 = true := by decide +kernel
-theorem s7_62 : segment r7 62 3 = true := by decide +kernel
-theorem s7_65 : segment r7 65 3 = true := by decide +kernel
-theorem s7_68 : segment r7 68 2 = true := by decide +kernel
-theorem s7_70 : segment r7 70 3 = true := by decide +kernel
-theorem s7_73 : segment r7 73 3 = true := by decide +kernel
-theorem s7_76 : segment r7 76 3 = true := by decide +kernel
-theorem s7_79 : segment r7 79 3 = true := by decide +kernel
-theorem s7_82 : segment r7 82 3 = true := by decide +kernel
-theorem s7_85 : segment r7 85 3 = true := by decide +kernel
-theorem s7_88 : segment r7 88 3 = true := by decide +kernel
-theorem s7_91 : segment r7 91 2 = true := by decide +kernel
-theorem s7_93 : segment r7 93 3 = true := by decide +kernel
-theorem s7_96 : segment r7 96 3 = true := by decide +kernel
-theorem s7_99 : segment r7 99 3 = true := by decide +kernel
-theorem s7_102 : segment r7 102 2 = true := by decide +kernel
-theorem s7_104 : segment r7 104 3 = true := by decide +kernel
-theorem s7_107 : segment r7 107 3 = true := by decide +kernel
-theorem s7_110 : segment r7 110 3 = true := by decide +kernel
-theorem s7_113 : segment r7 113 2 = true := by decide +kernel
-theorem s7_115 : segment r7 115 3 = true := by decide +kernel
-theorem s7_118 : segment r7 118 3 = true := by decide +kernel
-theorem s7_121 : segment r7 121 3 = true := by decide +kernel
-theorem s7_124 : segment r7 124 3 = true := by decide +kernel
-theorem s7_127 : segment r7 127 3 = true := by decide +kernel
-theorem s7_130 : segment r7 130 3 = true := by decide +kernel
-theorem s7_133 : segment r7 133 3 = true := by decide +kernel
-theorem s7_136 : segment r7 136 2 = true := by decide +kernel
-theorem s7_138 : segment r7 138 3 = true := by decide +kernel
-theorem s7_141 : segment r7 141 3 = true := by decide +kernel
-theorem s7_144 : segment r7 144 3 = true := by decide +kernel
-theorem s7_147 : segment r7 147 3 = true := by decide +kernel
-theorem s7_150 : segment r7 150 3 = true := by decide +kernel
-theorem s7_153 : segment r7 153 3 = true := by decide +kernel
-theorem s7_156 : segment r7 156 3 = true := by decide +kernel
-theorem s7_159 : segment r7 159 2 = true := by decide +kernel
-theorem s7_161 : segment r7 161 3 = true := by decide +kernel
-theorem s7_164 : segment r7 164 3 = true := by decide +kernel
-theorem s7_167 : segment r7 167 3 = true := by decide +kernel
-theorem s7_170 : segment r7 170 3 = true := by decide +kernel
-theorem s7_173 : segment r7 173 3 = true := by decide +kernel
-theorem s7_176 : segment r7 176 3 = true := by decide +kernel
-theorem s7_179 : segment r7 179 3 = true := by decide +kernel
-theorem checked7 : segment r7 0 182 = true :=
-  (@segment_append r7 0 91 91 (@segment_append r7 0 45 46 (@segment_append r7 0 22 23 (@segment_append r7 0 11 11 (@segment_append r7 0 5 6 (@segment_append r7 0 2 3 s7_0 s7_2) (@segment_append r7 5 3 3 s7_5 s7_8)) (@segment_append r7 11 5 6 (@segment_append r7 11 2 3 s7_11 s7_13) (@segment_append r7 16 3 3 s7_16 s7_19))) (@segment_append r7 22 11 12 (@segment_append r7 22 5 6 (@segment_append r7 22 2 3 s7_22 s7_24) (@segment_append r7 27 3 3 s7_27 s7_30)) (@segment_append r7 33 6 6 (@segment_append r7 33 3 3 s7_33 s7_36) (@segment_append r7 39 3 3 s7_39 s7_42)))) (@segment_append r7 45 23 23 (@segment_append r7 45 11 12 (@segment_append r7 45 5 6 (@segment_append r7 45 2 3 s7_45 s7_47) (@segment_append r7 50 3 3 s7_50 s7_53)) (@segment_append r7 56 6 6 (@segment_append r7 56 3 3 s7_56 s7_59) (@segment_append r7 62 3 3 s7_62 s7_65))) (@segment_append r7 68 11 12 (@segment_append r7 68 5 6 (@segment_append r7 68 2 3 s7_68 s7_70) (@segment_append r7 73 3 3 s7_73 s7_76)) (@segment_append r7 79 6 6 (@segment_append r7 79 3 3 s7_79 s7_82) (@segment_append r7 85 3 3 s7_85 s7_88))))) (@segment_append r7 91 45 46 (@segment_append r7 91 22 23 (@segment_append r7 91 11 11 (@segment_append r7 91 5 6 (@segment_append r7 91 2 3 s7_91 s7_93) (@segment_append r7 96 3 3 s7_96 s7_99)) (@segment_append r7 102 5 6 (@segment_append r7 102 2 3 s7_102 s7_104) (@segment_append r7 107 3 3 s7_107 s7_110))) (@segment_append r7 113 11 12 (@segment_append r7 113 5 6 (@segment_append r7 113 2 3 s7_113 s7_115) (@segment_append r7 118 3 3 s7_118 s7_121)) (@segment_append r7 124 6 6 (@segment_append r7 124 3 3 s7_124 s7_127) (@segment_append r7 130 3 3 s7_130 s7_133)))) (@segment_append r7 136 23 23 (@segment_append r7 136 11 12 (@segment_append r7 136 5 6 (@segment_append r7 136 2 3 s7_136 s7_138) (@segment_append r7 141 3 3 s7_141 s7_144)) (@segment_append r7 147 6 6 (@segment_append r7 147 3 3 s7_147 s7_150) (@segment_append r7 153 3 3 s7_153 s7_156))) (@segment_append r7 159 11 12 (@segment_append r7 159 5 6 (@segment_append r7 159 2 3 s7_159 s7_161) (@segment_append r7 164 3 3 s7_164 s7_167)) (@segment_append r7 170 6 6 (@segment_append r7 170 3 3 s7_170 s7_173) (@segment_append r7 176 3 3 s7_176 s7_179))))))
+set_option maxHeartbeats 200000000 in
+theorem checked7 : segment r7 0 182 = true := by
+  repeat' (apply splitSegment; decide)
+  all_goals decide +kernel
+
+#print axioms checked7
 
 def r8 := cell poly2 1445 13 14 (some 3) t8
-theorem s8_0 : segment r8 0 2 = true := by decide +kernel
-theorem s8_2 : segment r8 2 3 = true := by decide +kernel
-theorem s8_5 : segment r8 5 3 = true := by decide +kernel
-theorem s8_8 : segment r8 8 3 = true := by decide +kernel
-theorem s8_11 : segment r8 11 2 = true := by decide +kernel
-theorem s8_13 : segment r8 13 3 = true := by decide +kernel
-theorem s8_16 : segment r8 16 3 = true := by decide +kernel
-theorem s8_19 : segment r8 19 3 = true := by decide +kernel
-theorem s8_22 : segment r8 22 2 = true := by decide +kernel
-theorem s8_24 : segment r8 24 3 = true := by decide +kernel
-theorem s8_27 : segment r8 27 3 = true := by decide +kernel
-theorem s8_30 : segment r8 30 3 = true := by decide +kernel
-theorem s8_33 : segment r8 33 3 = true := by decide +kernel
-theorem s8_36 : segment r8 36 3 = true := by decide +kernel
-theorem s8_39 : segment r8 39 3 = true := by decide +kernel
-theorem s8_42 : segment r8 42 3 = true := by decide +kernel
-theorem s8_45 : segment r8 45 2 = true := by decide +kernel
-theorem s8_47 : segment r8 47 3 = true := by decide +kernel
-theorem s8_50 : segment r8 50 3 = true := by decide +kernel
-theorem s8_53 : segment r8 53 3 = true := by decide +kernel
-theorem s8_56 : segment r8 56 3 = true := by decide +kernel
-theorem s8_59 : segment r8 59 3 = true := by decide +kernel
-theorem s8_62 : segment r8 62 3 = true := by decide +kernel
-theorem s8_65 : segment r8 65 3 = true := by decide +kernel
-theorem s8_68 : segment r8 68 2 = true := by decide +kernel
-theorem s8_70 : segment r8 70 3 = true := by decide +kernel
-theorem s8_73 : segment r8 73 3 = true := by decide +kernel
-theorem s8_76 : segment r8 76 3 = true := by decide +kernel
-theorem s8_79 : segment r8 79 3 = true := by decide +kernel
-theorem s8_82 : segment r8 82 3 = true := by decide +kernel
-theorem s8_85 : segment r8 85 3 = true := by decide +kernel
-theorem s8_88 : segment r8 88 3 = true := by decide +kernel
-theorem s8_91 : segment r8 91 2 = true := by decide +kernel
-theorem s8_93 : segment r8 93 3 = true := by decide +kernel
-theorem s8_96 : segment r8 96 3 = true := by decide +kernel
-theorem s8_99 : segment r8 99 3 = true := by decide +kernel
-theorem s8_102 : segment r8 102 2 = true := by decide +kernel
-theorem s8_104 : segment r8 104 3 = true := by decide +kernel
-theorem s8_107 : segment r8 107 3 = true := by decide +kernel
-theorem s8_110 : segment r8 110 3 = true := by decide +kernel
-theorem s8_113 : segment r8 113 2 = true := by decide +kernel
-theorem s8_115 : segment r8 115 3 = true := by decide +kernel
-theorem s8_118 : segment r8 118 3 = true := by decide +kernel
-theorem s8_121 : segment r8 121 3 = true := by decide +kernel
-theorem s8_124 : segment r8 124 3 = true := by decide +kernel
-theorem s8_127 : segment r8 127 3 = true := by decide +kernel
-theorem s8_130 : segment r8 130 3 = true := by decide +kernel
-theorem s8_133 : segment r8 133 3 = true := by decide +kernel
-theorem s8_136 : segment r8 136 2 = true := by decide +kernel
-theorem s8_138 : segment r8 138 3 = true := by decide +kernel
-theorem s8_141 : segment r8 141 3 = true := by decide +kernel
-theorem s8_144 : segment r8 144 3 = true := by decide +kernel
-theorem s8_147 : segment r8 147 3 = true := by decide +kernel
-theorem s8_150 : segment r8 150 3 = true := by decide +kernel
-theorem s8_153 : segment r8 153 3 = true := by decide +kernel
-theorem s8_156 : segment r8 156 3 = true := by decide +kernel
-theorem s8_159 : segment r8 159 2 = true := by decide +kernel
-theorem s8_161 : segment r8 161 3 = true := by decide +kernel
-theorem s8_164 : segment r8 164 3 = true := by decide +kernel
-theorem s8_167 : segment r8 167 3 = true := by decide +kernel
-theorem s8_170 : segment r8 170 3 = true := by decide +kernel
-theorem s8_173 : segment r8 173 3 = true := by decide +kernel
-theorem s8_176 : segment r8 176 3 = true := by decide +kernel
-theorem s8_179 : segment r8 179 3 = true := by decide +kernel
-theorem checked8 : segment r8 0 182 = true :=
-  (@segment_append r8 0 91 91 (@segment_append r8 0 45 46 (@segment_append r8 0 22 23 (@segment_append r8 0 11 11 (@segment_append r8 0 5 6 (@segment_append r8 0 2 3 s8_0 s8_2) (@segment_append r8 5 3 3 s8_5 s8_8)) (@segment_append r8 11 5 6 (@segment_append r8 11 2 3 s8_11 s8_13) (@segment_append r8 16 3 3 s8_16 s8_19))) (@segment_append r8 22 11 12 (@segment_append r8 22 5 6 (@segment_append r8 22 2 3 s8_22 s8_24) (@segment_append r8 27 3 3 s8_27 s8_30)) (@segment_append r8 33 6 6 (@segment_append r8 33 3 3 s8_33 s8_36) (@segment_append r8 39 3 3 s8_39 s8_42)))) (@segment_append r8 45 23 23 (@segment_append r8 45 11 12 (@segment_append r8 45 5 6 (@segment_append r8 45 2 3 s8_45 s8_47) (@segment_append r8 50 3 3 s8_50 s8_53)) (@segment_append r8 56 6 6 (@segment_append r8 56 3 3 s8_56 s8_59) (@segment_append r8 62 3 3 s8_62 s8_65))) (@segment_append r8 68 11 12 (@segment_append r8 68 5 6 (@segment_append r8 68 2 3 s8_68 s8_70) (@segment_append r8 73 3 3 s8_73 s8_76)) (@segment_append r8 79 6 6 (@segment_append r8 79 3 3 s8_79 s8_82) (@segment_append r8 85 3 3 s8_85 s8_88))))) (@segment_append r8 91 45 46 (@segment_append r8 91 22 23 (@segment_append r8 91 11 11 (@segment_append r8 91 5 6 (@segment_append r8 91 2 3 s8_91 s8_93) (@segment_append r8 96 3 3 s8_96 s8_99)) (@segment_append r8 102 5 6 (@segment_append r8 102 2 3 s8_102 s8_104) (@segment_append r8 107 3 3 s8_107 s8_110))) (@segment_append r8 113 11 12 (@segment_append r8 113 5 6 (@segment_append r8 113 2 3 s8_113 s8_115) (@segment_append r8 118 3 3 s8_118 s8_121)) (@segment_append r8 124 6 6 (@segment_append r8 124 3 3 s8_124 s8_127) (@segment_append r8 130 3 3 s8_130 s8_133)))) (@segment_append r8 136 23 23 (@segment_append r8 136 11 12 (@segment_append r8 136 5 6 (@segment_append r8 136 2 3 s8_136 s8_138) (@segment_append r8 141 3 3 s8_141 s8_144)) (@segment_append r8 147 6 6 (@segment_append r8 147 3 3 s8_147 s8_150) (@segment_append r8 153 3 3 s8_153 s8_156))) (@segment_append r8 159 11 12 (@segment_append r8 159 5 6 (@segment_append r8 159 2 3 s8_159 s8_161) (@segment_append r8 164 3 3 s8_164 s8_167)) (@segment_append r8 170 6 6 (@segment_append r8 170 3 3 s8_170 s8_173) (@segment_append r8 176 3 3 s8_176 s8_179))))))
+set_option maxHeartbeats 200000000 in
+theorem checked8 : segment r8 0 182 = true := by
+  repeat' (apply splitSegment; decide)
+  all_goals decide +kernel
+
+#print axioms checked8
 
 def r9 := cell poly3 2025 13 15 none t9
-theorem s9_0 : segment r9 0 3 = true := by decide +kernel
-theorem s9_3 : segment r9 3 3 = true := by decide +kernel
-theorem s9_6 : segment r9 6 3 = true := by decide +kernel
-theorem s9_9 : segment r9 9 3 = true := by decide +kernel
-theorem s9_12 : segment r9 12 3 = true := by decide +kernel
-theorem s9_15 : segment r9 15 3 = true := by decide +kernel
-theorem s9_18 : segment r9 18 3 = true := by decide +kernel
-theorem s9_21 : segment r9 21 3 = true := by decide +kernel
-theorem s9_24 : segment r9 24 3 = true := by decide +kernel
-theorem s9_27 : segment r9 27 3 = true := by decide +kernel
-theorem s9_30 : segment r9 30 3 = true := by decide +kernel
-theorem s9_33 : segment r9 33 3 = true := by decide +kernel
-theorem s9_36 : segment r9 36 3 = true := by decide +kernel
-theorem s9_39 : segment r9 39 3 = true := by decide +kernel
-theorem s9_42 : segment r9 42 3 = true := by decide +kernel
-theorem s9_45 : segment r9 45 3 = true := by decide +kernel
-theorem s9_48 : segment r9 48 3 = true := by decide +kernel
-theorem s9_51 : segment r9 51 3 = true := by decide +kernel
-theorem s9_54 : segment r9 54 3 = true := by decide +kernel
-theorem s9_57 : segment r9 57 3 = true := by decide +kernel
-theorem s9_60 : segment r9 60 3 = true := by decide +kernel
-theorem s9_63 : segment r9 63 3 = true := by decide +kernel
-theorem s9_66 : segment r9 66 3 = true := by decide +kernel
-theorem s9_69 : segment r9 69 3 = true := by decide +kernel
-theorem s9_72 : segment r9 72 3 = true := by decide +kernel
-theorem s9_75 : segment r9 75 3 = true := by decide +kernel
-theorem s9_78 : segment r9 78 3 = true := by decide +kernel
-theorem s9_81 : segment r9 81 3 = true := by decide +kernel
-theorem s9_84 : segment r9 84 3 = true := by decide +kernel
-theorem s9_87 : segment r9 87 3 = true := by decide +kernel
-theorem s9_90 : segment r9 90 3 = true := by decide +kernel
-theorem s9_93 : segment r9 93 4 = true := by decide +kernel
-theorem s9_97 : segment r9 97 3 = true := by decide +kernel
-theorem s9_100 : segment r9 100 3 = true := by decide +kernel
-theorem s9_103 : segment r9 103 3 = true := by decide +kernel
-theorem s9_106 : segment r9 106 3 = true := by decide +kernel
-theorem s9_109 : segment r9 109 3 = true := by decide +kernel
-theorem s9_112 : segment r9 112 3 = true := by decide +kernel
-theorem s9_115 : segment r9 115 3 = true := by decide +kernel
-theorem s9_118 : segment r9 118 3 = true := by decide +kernel
-theorem s9_121 : segment r9 121 3 = true := by decide +kernel
-theorem s9_124 : segment r9 124 3 = true := by decide +kernel
-theorem s9_127 : segment r9 127 3 = true := by decide +kernel
-theorem s9_130 : segment r9 130 3 = true := by decide +kernel
-theorem s9_133 : segment r9 133 3 = true := by decide +kernel
-theorem s9_136 : segment r9 136 3 = true := by decide +kernel
-theorem s9_139 : segment r9 139 3 = true := by decide +kernel
-theorem s9_142 : segment r9 142 4 = true := by decide +kernel
-theorem s9_146 : segment r9 146 3 = true := by decide +kernel
-theorem s9_149 : segment r9 149 3 = true := by decide +kernel
-theorem s9_152 : segment r9 152 3 = true := by decide +kernel
-theorem s9_155 : segment r9 155 3 = true := by decide +kernel
-theorem s9_158 : segment r9 158 3 = true := by decide +kernel
-theorem s9_161 : segment r9 161 3 = true := by decide +kernel
-theorem s9_164 : segment r9 164 3 = true := by decide +kernel
-theorem s9_167 : segment r9 167 3 = true := by decide +kernel
-theorem s9_170 : segment r9 170 3 = true := by decide +kernel
-theorem s9_173 : segment r9 173 3 = true := by decide +kernel
-theorem s9_176 : segment r9 176 3 = true := by decide +kernel
-theorem s9_179 : segment r9 179 3 = true := by decide +kernel
-theorem s9_182 : segment r9 182 3 = true := by decide +kernel
-theorem s9_185 : segment r9 185 3 = true := by decide +kernel
-theorem s9_188 : segment r9 188 3 = true := by decide +kernel
-theorem s9_191 : segment r9 191 4 = true := by decide +kernel
-theorem checked9 : segment r9 0 195 = true :=
-  (@segment_append r9 0 97 98 (@segment_append r9 0 48 49 (@segment_append r9 0 24 24 (@segment_append r9 0 12 12 (@segment_append r9 0 6 6 (@segment_append r9 0 3 3 s9_0 s9_3) (@segment_append r9 6 3 3 s9_6 s9_9)) (@segment_append r9 12 6 6 (@segment_append r9 12 3 3 s9_12 s9_15) (@segment_append r9 18 3 3 s9_18 s9_21))) (@segment_append r9 24 12 12 (@segment_append r9 24 6 6 (@segment_append r9 24 3 3 s9_24 s9_27) (@segment_append r9 30 3 3 s9_30 s9_33)) (@segment_append r9 36 6 6 (@segment_append r9 36 3 3 s9_36 s9_39) (@segment_append r9 42 3 3 s9_42 s9_45)))) (@segment_append r9 48 24 25 (@segment_append r9 48 12 12 (@segment_append r9 48 6 6 (@segment_append r9 48 3 3 s9_48 s9_51) (@segment_append r9 54 3 3 s9_54 s9_57)) (@segment_append r9 60 6 6 (@segment_append r9 60 3 3 s9_60 s9_63) (@segment_append r9 66 3 3 s9_66 s9_69))) (@segment_append r9 72 12 13 (@segment_append r9 72 6 6 (@segment_append r9 72 3 3 s9_72 s9_75) (@segment_append r9 78 3 3 s9_78 s9_81)) (@segment_append r9 84 6 7 (@segment_append r9 84 3 3 s9_84 s9_87) (@segment_append r9 90 3 4 s9_90 s9_93))))) (@segment_append r9 97 49 49 (@segment_append r9 97 24 25 (@segment_append r9 97 12 12 (@segment_append r9 97 6 6 (@segment_append r9 97 3 3 s9_97 s9_100) (@segment_append r9 103 3 3 s9_103 s9_106)) (@segment_append r9 109 6 6 (@segment_append r9 109 3 3 s9_109 s9_112) (@segment_append r9 115 3 3 s9_115 s9_118))) (@segment_append r9 121 12 13 (@segment_append r9 121 6 6 (@segment_append r9 121 3 3 s9_121 s9_124) (@segment_append r9 127 3 3 s9_127 s9_130)) (@segment_append r9 133 6 7 (@segment_append r9 133 3 3 s9_133 s9_136) (@segment_append r9 139 3 4 s9_139 s9_142)))) (@segment_append r9 146 24 25 (@segment_append r9 146 12 12 (@segment_append r9 146 6 6 (@segment_append r9 146 3 3 s9_146 s9_149) (@segment_append r9 152 3 3 s9_152 s9_155)) (@segment_append r9 158 6 6 (@segment_append r9 158 3 3 s9_158 s9_161) (@segment_append r9 164 3 3 s9_164 s9_167))) (@segment_append r9 170 12 13 (@segment_append r9 170 6 6 (@segment_append r9 170 3 3 s9_170 s9_173) (@segment_append r9 176 3 3 s9_176 s9_179)) (@segment_append r9 182 6 7 (@segment_append r9 182 3 3 s9_182 s9_185) (@segment_append r9 188 3 4 s9_188 s9_191))))))
+set_option maxHeartbeats 200000000 in
+theorem checked9 : segment r9 0 195 = true := by
+  repeat' (apply splitSegment; decide)
+  all_goals decide +kernel
+
+#print axioms checked9
 
 def r10 := cell poly3 2025 13 14 (some 0) t10
-theorem s10_0 : segment r10 0 2 = true := by decide +kernel
-theorem s10_2 : segment r10 2 3 = true := by decide +kernel
-theorem s10_5 : segment r10 5 3 = true := by decide +kernel
-theorem s10_8 : segment r10 8 3 = true := by decide +kernel
-theorem s10_11 : segment r10 11 2 = true := by decide +kernel
-theorem s10_13 : segment r10 13 3 = true := by decide +kernel
-theorem s10_16 : segment r10 16 3 = true := by decide +kernel
-theorem s10_19 : segment r10 19 3 = true := by decide +kernel
-theorem s10_22 : segment r10 22 2 = true := by decide +kernel
-theorem s10_24 : segment r10 24 3 = true := by decide +kernel
-theorem s10_27 : segment r10 27 3 = true := by decide +kernel
-theorem s10_30 : segment r10 30 3 = true := by decide +kernel
-theorem s10_33 : segment r10 33 3 = true := by decide +kernel
-theorem s10_36 : segment r10 36 3 = true := by decide +kernel
-theorem s10_39 : segment r10 39 3 = true := by decide +kernel
-theorem s10_42 : segment r10 42 3 = true := by decide +kernel
-theorem s10_45 : segment r10 45 2 = true := by decide +kernel
-theorem s10_47 : segment r10 47 3 = true := by decide +kernel
-theorem s10_50 : segment r10 50 3 = true := by decide +kernel
-theorem s10_53 : segment r10 53 3 = true := by decide +kernel
-theorem s10_56 : segment r10 56 3 = true := by decide +kernel
-theorem s10_59 : segment r10 59 3 = true := by decide +kernel
-theorem s10_62 : segment r10 62 3 = true := by decide +kernel
-theorem s10_65 : segment r10 65 3 = true := by decide +kernel
-theorem s10_68 : segment r10 68 2 = true := by decide +kernel
-theorem s10_70 : segment r10 70 3 = true := by decide +kernel
-theorem s10_73 : segment r10 73 3 = true := by decide +kernel
-theorem s10_76 : segment r10 76 3 = true := by decide +kernel
-theorem s10_79 : segment r10 79 3 = true := by decide +kernel
-theorem s10_82 : segment r10 82 3 = true := by decide +kernel
-theorem s10_85 : segment r10 85 3 = true := by decide +kernel
-theorem s10_88 : segment r10 88 3 = true := by decide +kernel
-theorem s10_91 : segment r10 91 2 = true := by decide +kernel
-theorem s10_93 : segment r10 93 3 = true := by decide +kernel
-theorem s10_96 : segment r10 96 3 = true := by decide +kernel
-theorem s10_99 : segment r10 99 3 = true := by decide +kernel
-theorem s10_102 : segment r10 102 2 = true := by decide +kernel
-theorem s10_104 : segment r10 104 3 = true := by decide +kernel
-theorem s10_107 : segment r10 107 3 = true := by decide +kernel
-theorem s10_110 : segment r10 110 3 = true := by decide +kernel
-theorem s10_113 : segment r10 113 2 = true := by decide +kernel
-theorem s10_115 : segment r10 115 3 = true := by decide +kernel
-theorem s10_118 : segment r10 118 3 = true := by decide +kernel
-theorem s10_121 : segment r10 121 3 = true := by decide +kernel
-theorem s10_124 : segment r10 124 3 = true := by decide +kernel
-theorem s10_127 : segment r10 127 3 = true := by decide +kernel
-theorem s10_130 : segment r10 130 3 = true := by decide +kernel
-theorem s10_133 : segment r10 133 3 = true := by decide +kernel
-theorem s10_136 : segment r10 136 2 = true := by decide +kernel
-theorem s10_138 : segment r10 138 3 = true := by decide +kernel
-theorem s10_141 : segment r10 141 3 = true := by decide +kernel
-theorem s10_144 : segment r10 144 3 = true := by decide +kernel
-theorem s10_147 : segment r10 147 3 = true := by decide +kernel
-theorem s10_150 : segment r10 150 3 = true := by decide +kernel
-theorem s10_153 : segment r10 153 3 = true := by decide +kernel
-theorem s10_156 : segment r10 156 3 = true := by decide +kernel
-theorem s10_159 : segment r10 159 2 = true := by decide +kernel
-theorem s10_161 : segment r10 161 3 = true := by decide +kernel
-theorem s10_164 : segment r10 164 3 = true := by decide +kernel
-theorem s10_167 : segment r10 167 3 = true := by decide +kernel
-theorem s10_170 : segment r10 170 3 = true := by decide +kernel
-theorem s10_173 : segment r10 173 3 = true := by decide +kernel
-theorem s10_176 : segment r10 176 3 = true := by decide +kernel
-theorem s10_179 : segment r10 179 3 = true := by decide +kernel
-theorem checked10 : segment r10 0 182 = true :=
-  (@segment_append r10 0 91 91 (@segment_append r10 0 45 46 (@segment_append r10 0 22 23 (@segment_append r10 0 11 11 (@segment_append r10 0 5 6 (@segment_append r10 0 2 3 s10_0 s10_2) (@segment_append r10 5 3 3 s10_5 s10_8)) (@segment_append r10 11 5 6 (@segment_append r10 11 2 3 s10_11 s10_13) (@segment_append r10 16 3 3 s10_16 s10_19))) (@segment_append r10 22 11 12 (@segment_append r10 22 5 6 (@segment_append r10 22 2 3 s10_22 s10_24) (@segment_append r10 27 3 3 s10_27 s10_30)) (@segment_append r10 33 6 6 (@segment_append r10 33 3 3 s10_33 s10_36) (@segment_append r10 39 3 3 s10_39 s10_42)))) (@segment_append r10 45 23 23 (@segment_append r10 45 11 12 (@segment_append r10 45 5 6 (@segment_append r10 45 2 3 s10_45 s10_47) (@segment_append r10 50 3 3 s10_50 s10_53)) (@segment_append r10 56 6 6 (@segment_append r10 56 3 3 s10_56 s10_59) (@segment_append r10 62 3 3 s10_62 s10_65))) (@segment_append r10 68 11 12 (@segment_append r10 68 5 6 (@segment_append r10 68 2 3 s10_68 s10_70) (@segment_append r10 73 3 3 s10_73 s10_76)) (@segment_append r10 79 6 6 (@segment_append r10 79 3 3 s10_79 s10_82) (@segment_append r10 85 3 3 s10_85 s10_88))))) (@segment_append r10 91 45 46 (@segment_append r10 91 22 23 (@segment_append r10 91 11 11 (@segment_append r10 91 5 6 (@segment_append r10 91 2 3 s10_91 s10_93) (@segment_append r10 96 3 3 s10_96 s10_99)) (@segment_append r10 102 5 6 (@segment_append r10 102 2 3 s10_102 s10_104) (@segment_append r10 107 3 3 s10_107 s10_110))) (@segment_append r10 113 11 12 (@segment_append r10 113 5 6 (@segment_append r10 113 2 3 s10_113 s10_115) (@segment_append r10 118 3 3 s10_118 s10_121)) (@segment_append r10 124 6 6 (@segment_append r10 124 3 3 s10_124 s10_127) (@segment_append r10 130 3 3 s10_130 s10_133)))) (@segment_append r10 136 23 23 (@segment_append r10 136 11 12 (@segment_append r10 136 5 6 (@segment_append r10 136 2 3 s10_136 s10_138) (@segment_append r10 141 3 3 s10_141 s10_144)) (@segment_append r10 147 6 6 (@segment_append r10 147 3 3 s10_147 s10_150) (@segment_append r10 153 3 3 s10_153 s10_156))) (@segment_append r10 159 11 12 (@segment_append r10 159 5 6 (@segment_append r10 159 2 3 s10_159 s10_161) (@segment_append r10 164 3 3 s10_164 s10_167)) (@segment_append r10 170 6 6 (@segment_append r10 170 3 3 s10_170 s10_173) (@segment_append r10 176 3 3 s10_176 s10_179))))))
+set_option maxHeartbeats 200000000 in
+theorem checked10 : segment r10 0 182 = true := by
+  repeat' (apply splitSegment; decide)
+  all_goals decide +kernel
+
+#print axioms checked10
 
 def r11 := cell poly3 2025 13 14 (some 1) t11
-theorem s11_0 : segment r11 0 2 = true := by decide +kernel
-theorem s11_2 : segment r11 2 3 = true := by decide +kernel
-theorem s11_5 : segment r11 5 3 = true := by decide +kernel
-theorem s11_8 : segment r11 8 3 = true := by decide +kernel
-theorem s11_11 : segment r11 11 2 = true := by decide +kernel
-theorem s11_13 : segment r11 13 3 = true := by decide +kernel
-theorem s11_16 : segment r11 16 3 = true := by decide +kernel
-theorem s11_19 : segment r11 19 3 = true := by decide +kernel
-theorem s11_22 : segment r11 22 2 = true := by decide +kernel
-theorem s11_24 : segment r11 24 3 = true := by decide +kernel
-theorem s11_27 : segment r11 27 3 = true := by decide +kernel
-theorem s11_30 : segment r11 30 3 = true := by decide +kernel
-theorem s11_33 : segment r11 33 3 = true := by decide +kernel
-theorem s11_36 : segment r11 36 3 = true := by decide +kernel
-theorem s11_39 : segment r11 39 3 = true := by decide +kernel
-theorem s11_42 : segment r11 42 3 = true := by decide +kernel
-theorem s11_45 : segment r11 45 2 = true := by decide +kernel
-theorem s11_47 : segment r11 47 3 = true := by decide +kernel
-theorem s11_50 : segment r11 50 3 = true := by decide +kernel
-theorem s11_53 : segment r11 53 3 = true := by decide +kernel
-theorem s11_56 : segment r11 56 3 = true := by decide +kernel
-theorem s11_59 : segment r11 59 3 = true := by decide +kernel
-theorem s11_62 : segment r11 62 3 = true := by decide +kernel
-theorem s11_65 : segment r11 65 3 = true := by decide +kernel
-theorem s11_68 : segment r11 68 2 = true := by decide +kernel
-theorem s11_70 : segment r11 70 3 = true := by decide +kernel
-theorem s11_73 : segment r11 73 3 = true := by decide +kernel
-theorem s11_76 : segment r11 76 3 = true := by decide +kernel
-theorem s11_79 : segment r11 79 3 = true := by decide +kernel
-theorem s11_82 : segment r11 82 3 = true := by decide +kernel
-theorem s11_85 : segment r11 85 3 = true := by decide +kernel
-theorem s11_88 : segment r11 88 3 = true := by decide +kernel
-theorem s11_91 : segment r11 91 2 = true := by decide +kernel
-theorem s11_93 : segment r11 93 3 = true := by decide +kernel
-theorem s11_96 : segment r11 96 3 = true := by decide +kernel
-theorem s11_99 : segment r11 99 3 = true := by decide +kernel
-theorem s11_102 : segment r11 102 2 = true := by decide +kernel
-theorem s11_104 : segment r11 104 3 = true := by decide +kernel
-theorem s11_107 : segment r11 107 3 = true := by decide +kernel
-theorem s11_110 : segment r11 110 3 = true := by decide +kernel
-theorem s11_113 : segment r11 113 2 = true := by decide +kernel
-theorem s11_115 : segment r11 115 3 = true := by decide +kernel
-theorem s11_118 : segment r11 118 3 = true := by decide +kernel
-theorem s11_121 : segment r11 121 3 = true := by decide +kernel
-theorem s11_124 : segment r11 124 3 = true := by decide +kernel
-theorem s11_127 : segment r11 127 3 = true := by decide +kernel
-theorem s11_130 : segment r11 130 3 = true := by decide +kernel
-theorem s11_133 : segment r11 133 3 = true := by decide +kernel
-theorem s11_136 : segment r11 136 2 = true := by decide +kernel
-theorem s11_138 : segment r11 138 3 = true := by decide +kernel
-theorem s11_141 : segment r11 141 3 = true := by decide +kernel
-theorem s11_144 : segment r11 144 3 = true := by decide +kernel
-theorem s11_147 : segment r11 147 3 = true := by decide +kernel
-theorem s11_150 : segment r11 150 3 = true := by decide +kernel
-theorem s11_153 : segment r11 153 3 = true := by decide +kernel
-theorem s11_156 : segment r11 156 3 = true := by decide +kernel
-theorem s11_159 : segment r11 159 2 = true := by decide +kernel
-theorem s11_161 : segment r11 161 3 = true := by decide +kernel
-theorem s11_164 : segment r11 164 3 = true := by decide +kernel
-theorem s11_167 : segment r11 167 3 = true := by decide +kernel
-theorem s11_170 : segment r11 170 3 = true := by decide +kernel
-theorem s11_173 : segment r11 173 3 = true := by decide +kernel
-theorem s11_176 : segment r11 176 3 = true := by decide +kernel
-theorem s11_179 : segment r11 179 3 = true := by decide +kernel
-theorem checked11 : segment r11 0 182 = true :=
-  (@segment_append r11 0 91 91 (@segment_append r11 0 45 46 (@segment_append r11 0 22 23 (@segment_append r11 0 11 11 (@segment_append r11 0 5 6 (@segment_append r11 0 2 3 s11_0 s11_2) (@segment_append r11 5 3 3 s11_5 s11_8)) (@segment_append r11 11 5 6 (@segment_append r11 11 2 3 s11_11 s11_13) (@segment_append r11 16 3 3 s11_16 s11_19))) (@segment_append r11 22 11 12 (@segment_append r11 22 5 6 (@segment_append r11 22 2 3 s11_22 s11_24) (@segment_append r11 27 3 3 s11_27 s11_30)) (@segment_append r11 33 6 6 (@segment_append r11 33 3 3 s11_33 s11_36) (@segment_append r11 39 3 3 s11_39 s11_42)))) (@segment_append r11 45 23 23 (@segment_append r11 45 11 12 (@segment_append r11 45 5 6 (@segment_append r11 45 2 3 s11_45 s11_47) (@segment_append r11 50 3 3 s11_50 s11_53)) (@segment_append r11 56 6 6 (@segment_append r11 56 3 3 s11_56 s11_59) (@segment_append r11 62 3 3 s11_62 s11_65))) (@segment_append r11 68 11 12 (@segment_append r11 68 5 6 (@segment_append r11 68 2 3 s11_68 s11_70) (@segment_append r11 73 3 3 s11_73 s11_76)) (@segment_append r11 79 6 6 (@segment_append r11 79 3 3 s11_79 s11_82) (@segment_append r11 85 3 3 s11_85 s11_88))))) (@segment_append r11 91 45 46 (@segment_append r11 91 22 23 (@segment_append r11 91 11 11 (@segment_append r11 91 5 6 (@segment_append r11 91 2 3 s11_91 s11_93) (@segment_append r11 96 3 3 s11_96 s11_99)) (@segment_append r11 102 5 6 (@segment_append r11 102 2 3 s11_102 s11_104) (@segment_append r11 107 3 3 s11_107 s11_110))) (@segment_append r11 113 11 12 (@segment_append r11 113 5 6 (@segment_append r11 113 2 3 s11_113 s11_115) (@segment_append r11 118 3 3 s11_118 s11_121)) (@segment_append r11 124 6 6 (@segment_append r11 124 3 3 s11_124 s11_127) (@segment_append r11 130 3 3 s11_130 s11_133)))) (@segment_append r11 136 23 23 (@segment_append r11 136 11 12 (@segment_append r11 136 5 6 (@segment_append r11 136 2 3 s11_136 s11_138) (@segment_append r11 141 3 3 s11_141 s11_144)) (@segment_append r11 147 6 6 (@segment_append r11 147 3 3 s11_147 s11_150) (@segment_append r11 153 3 3 s11_153 s11_156))) (@segment_append r11 159 11 12 (@segment_append r11 159 5 6 (@segment_append r11 159 2 3 s11_159 s11_161) (@segment_append r11 164 3 3 s11_164 s11_167)) (@segment_append r11 170 6 6 (@segment_append r11 170 3 3 s11_170 s11_173) (@segment_append r11 176 3 3 s11_176 s11_179))))))
+set_option maxHeartbeats 200000000 in
+theorem checked11 : segment r11 0 182 = true := by
+  repeat' (apply splitSegment; decide)
+  all_goals decide +kernel
+
+#print axioms checked11
 
 def r12 := cell poly3 2025 13 14 (some 2) t12
-theorem s12_0 : segment r12 0 2 = true := by decide +kernel
-theorem s12_2 : segment r12 2 3 = true := by decide +kernel
-theorem s12_5 : segment r12 5 3 = true := by decide +kernel
-theorem s12_8 : segment r12 8 3 = true := by decide +kernel
-theorem s12_11 : segment r12 11 2 = true := by decide +kernel
-theorem s12_13 : segment r12 13 3 = true := by decide +kernel
-theorem s12_16 : segment r12 16 3 = true := by decide +kernel
-theorem s12_19 : segment r12 19 3 = true := by decide +kernel
-theorem s12_22 : segment r12 22 2 = true := by decide +kernel
-theorem s12_24 : segment r12 24 3 = true := by decide +kernel
-theorem s12_27 : segment r12 27 3 = true := by decide +kernel
-theorem s12_30 : segment r12 30 3 = true := by decide +kernel
-theorem s12_33 : segment r12 33 3 = true := by decide +kernel
-theorem s12_36 : segment r12 36 3 = true := by decide +kernel
-theorem s12_39 : segment r12 39 3 = true := by decide +kernel
-theorem s12_42 : segment r12 42 3 = true := by decide +kernel
-theorem s12_45 : segment r12 45 2 = true := by decide +kernel
-theorem s12_47 : segment r12 47 3 = true := by decide +kernel
-theorem s12_50 : segment r12 50 3 = true := by decide +kernel
-theorem s12_53 : segment r12 53 3 = true := by decide +kernel
-theorem s12_56 : segment r12 56 3 = true := by decide +kernel
-theorem s12_59 : segment r12 59 3 = true := by decide +kernel
-theorem s12_62 : segment r12 62 3 = true := by decide +kernel
-theorem s12_65 : segment r12 65 3 = true := by decide +kernel
-theorem s12_68 : segment r12 68 2 = true := by decide +kernel
-theorem s12_70 : segment r12 70 3 = true := by decide +kernel
-theorem s12_73 : segment r12 73 3 = true := by decide +kernel
-theorem s12_76 : segment r12 76 3 = true := by decide +kernel
-theorem s12_79 : segment r12 79 3 = true := by decide +kernel
-theorem s12_82 : segment r12 82 3 = true := by decide +kernel
-theorem s12_85 : segment r12 85 3 = true := by decide +kernel
-theorem s12_88 : segment r12 88 3 = true := by decide +kernel
-theorem s12_91 : segment r12 91 2 = true := by decide +kernel
-theorem s12_93 : segment r12 93 3 = true := by decide +kernel
-theorem s12_96 : segment r12 96 3 = true := by decide +kernel
-theorem s12_99 : segment r12 99 3 = true := by decide +kernel
-theorem s12_102 : segment r12 102 2 = true := by decide +kernel
-theorem s12_104 : segment r12 104 3 = true := by decide +kernel
-theorem s12_107 : segment r12 107 3 = true := by decide +kernel
-theorem s12_110 : segment r12 110 3 = true := by decide +kernel
-theorem s12_113 : segment r12 113 2 = true := by decide +kernel
-theorem s12_115 : segment r12 115 3 = true := by decide +kernel
-theorem s12_118 : segment r12 118 3 = true := by decide +kernel
-theorem s12_121 : segment r12 121 3 = true := by decide +kernel
-theorem s12_124 : segment r12 124 3 = true := by decide +kernel
-theorem s12_127 : segment r12 127 3 = true := by decide +kernel
-theorem s12_130 : segment r12 130 3 = true := by decide +kernel
-theorem s12_133 : segment r12 133 3 = true := by decide +kernel
-theorem s12_136 : segment r12 136 2 = true := by decide +kernel
-theorem s12_138 : segment r12 138 3 = true := by decide +kernel
-theorem s12_141 : segment r12 141 3 = true := by decide +kernel
-theorem s12_144 : segment r12 144 3 = true := by decide +kernel
-theorem s12_147 : segment r12 147 3 = true := by decide +kernel
-theorem s12_150 : segment r12 150 3 = true := by decide +kernel
-theorem s12_153 : segment r12 153 3 = true := by decide +kernel
-theorem s12_156 : segment r12 156 3 = true := by decide +kernel
-theorem s12_159 : segment r12 159 2 = true := by decide +kernel
-theorem s12_161 : segment r12 161 3 = true := by decide +kernel
-theorem s12_164 : segment r12 164 3 = true := by decide +kernel
-theorem s12_167 : segment r12 167 3 = true := by decide +kernel
-theorem s12_170 : segment r12 170 3 = true := by decide +kernel
-theorem s12_173 : segment r12 173 3 = true := by decide +kernel
-theorem s12_176 : segment r12 176 3 = true := by decide +kernel
-theorem s12_179 : segment r12 179 3 = true := by decide +kernel
-theorem checked12 : segment r12 0 182 = true :=
-  (@segment_append r12 0 91 91 (@segment_append r12 0 45 46 (@segment_append r12 0 22 23 (@segment_append r12 0 11 11 (@segment_append r12 0 5 6 (@segment_append r12 0 2 3 s12_0 s12_2) (@segment_append r12 5 3 3 s12_5 s12_8)) (@segment_append r12 11 5 6 (@segment_append r12 11 2 3 s12_11 s12_13) (@segment_append r12 16 3 3 s12_16 s12_19))) (@segment_append r12 22 11 12 (@segment_append r12 22 5 6 (@segment_append r12 22 2 3 s12_22 s12_24) (@segment_append r12 27 3 3 s12_27 s12_30)) (@segment_append r12 33 6 6 (@segment_append r12 33 3 3 s12_33 s12_36) (@segment_append r12 39 3 3 s12_39 s12_42)))) (@segment_append r12 45 23 23 (@segment_append r12 45 11 12 (@segment_append r12 45 5 6 (@segment_append r12 45 2 3 s12_45 s12_47) (@segment_append r12 50 3 3 s12_50 s12_53)) (@segment_append r12 56 6 6 (@segment_append r12 56 3 3 s12_56 s12_59) (@segment_append r12 62 3 3 s12_62 s12_65))) (@segment_append r12 68 11 12 (@segment_append r12 68 5 6 (@segment_append r12 68 2 3 s12_68 s12_70) (@segment_append r12 73 3 3 s12_73 s12_76)) (@segment_append r12 79 6 6 (@segment_append r12 79 3 3 s12_79 s12_82) (@segment_append r12 85 3 3 s12_85 s12_88))))) (@segment_append r12 91 45 46 (@segment_append r12 91 22 23 (@segment_append r12 91 11 11 (@segment_append r12 91 5 6 (@segment_append r12 91 2 3 s12_91 s12_93) (@segment_append r12 96 3 3 s12_96 s12_99)) (@segment_append r12 102 5 6 (@segment_append r12 102 2 3 s12_102 s12_104) (@segment_append r12 107 3 3 s12_107 s12_110))) (@segment_append r12 113 11 12 (@segment_append r12 113 5 6 (@segment_append r12 113 2 3 s12_113 s12_115) (@segment_append r12 118 3 3 s12_118 s12_121)) (@segment_append r12 124 6 6 (@segment_append r12 124 3 3 s12_124 s12_127) (@segment_append r12 130 3 3 s12_130 s12_133)))) (@segment_append r12 136 23 23 (@segment_append r12 136 11 12 (@segment_append r12 136 5 6 (@segment_append r12 136 2 3 s12_136 s12_138) (@segment_append r12 141 3 3 s12_141 s12_144)) (@segment_append r12 147 6 6 (@segment_append r12 147 3 3 s12_147 s12_150) (@segment_append r12 153 3 3 s12_153 s12_156))) (@segment_append r12 159 11 12 (@segment_append r12 159 5 6 (@segment_append r12 159 2 3 s12_159 s12_161) (@segment_append r12 164 3 3 s12_164 s12_167)) (@segment_append r12 170 6 6 (@segment_append r12 170 3 3 s12_170 s12_173) (@segment_append r12 176 3 3 s12_176 s12_179))))))
+set_option maxHeartbeats 200000000 in
+theorem checked12 : segment r12 0 182 = true := by
+  repeat' (apply splitSegment; decide)
+  all_goals decide +kernel
+
+#print axioms checked12
 
 def r13 := cell poly3 2025 13 14 (some 3) t13
-theorem s13_0 : segment r13 0 2 = true := by decide +kernel
-theorem s13_2 : segment r13 2 3 = true := by decide +kernel
-theorem s13_5 : segment r13 5 3 = true := by decide +kernel
-theorem s13_8 : segment r13 8 3 = true := by decide +kernel
-theorem s13_11 : segment r13 11 2 = true := by decide +kernel
-theorem s13_13 : segment r13 13 3 = true := by decide +kernel
-theorem s13_16 : segment r13 16 3 = true := by decide +kernel
-theorem s13_19 : segment r13 19 3 = true := by decide +kernel
-theorem s13_22 : segment r13 22 2 = true := by decide +kernel
-theorem s13_24 : segment r13 24 3 = true := by decide +kernel
-theorem s13_27 : segment r13 27 3 = true := by decide +kernel
-theorem s13_30 : segment r13 30 3 = true := by decide +kernel
-theorem s13_33 : segment r13 33 3 = true := by decide +kernel
-theorem s13_36 : segment r13 36 3 = true := by decide +kernel
-theorem s13_39 : segment r13 39 3 = true := by decide +kernel
-theorem s13_42 : segment r13 42 3 = true := by decide +kernel
-theorem s13_45 : segment r13 45 2 = true := by decide +kernel
-theorem s13_47 : segment r13 47 3 = true := by decide +kernel
-theorem s13_50 : segment r13 50 3 = true := by decide +kernel
-theorem s13_53 : segment r13 53 3 = true := by decide +kernel
-theorem s13_56 : segment r13 56 3 = true := by decide +kernel
-theorem s13_59 : segment r13 59 3 = true := by decide +kernel
-theorem s13_62 : segment r13 62 3 = true := by decide +kernel
-theorem s13_65 : segment r13 65 3 = true := by decide +kernel
-theorem s13_68 : segment r13 68 2 = true := by decide +kernel
-theorem s13_70 : segment r13 70 3 = true := by decide +kernel
-theorem s13_73 : segment r13 73 3 = true := by decide +kernel
-theorem s13_76 : segment r13 76 3 = true := by decide +kernel
-theorem s13_79 : segment r13 79 3 = true := by decide +kernel
-theorem s13_82 : segment r13 82 3 = true := by decide +kernel
-theorem s13_85 : segment r13 85 3 = true := by decide +kernel
-theorem s13_88 : segment r13 88 3 = true := by decide +kernel
-theorem s13_91 : segment r13 91 2 = true := by decide +kernel
-theorem s13_93 : segment r13 93 3 = true := by decide +kernel
-theorem s13_96 : segment r13 96 3 = true := by decide +kernel
-theorem s13_99 : segment r13 99 3 = true := by decide +kernel
-theorem s13_102 : segment r13 102 2 = true := by decide +kernel
-theorem s13_104 : segment r13 104 3 = true := by decide +kernel
-theorem s13_107 : segment r13 107 3 = true := by decide +kernel
-theorem s13_110 : segment r13 110 3 = true := by decide +kernel
-theorem s13_113 : segment r13 113 2 = true := by decide +kernel
-theorem s13_115 : segment r13 115 3 = true := by decide +kernel
-theorem s13_118 : segment r13 118 3 = true := by decide +kernel
-theorem s13_121 : segment r13 121 3 = true := by decide +kernel
-theorem s13_124 : segment r13 124 3 = true := by decide +kernel
-theorem s13_127 : segment r13 127 3 = true := by decide +kernel
-theorem s13_130 : segment r13 130 3 = true := by decide +kernel
-theorem s13_133 : segment r13 133 3 = true := by decide +kernel
-theorem s13_136 : segment r13 136 2 = true := by decide +kernel
-theorem s13_138 : segment r13 138 3 = true := by decide +kernel
-theorem s13_141 : segment r13 141 3 = true := by decide +kernel
-theorem s13_144 : segment r13 144 3 = true := by decide +kernel
-theorem s13_147 : segment r13 147 3 = true := by decide +kernel
-theorem s13_150 : segment r13 150 3 = true := by decide +kernel
-theorem s13_153 : segment r13 153 3 = true := by decide +kernel
-theorem s13_156 : segment r13 156 3 = true := by decide +kernel
-theorem s13_159 : segment r13 159 2 = true := by decide +kernel
-theorem s13_161 : segment r13 161 3 = true := by decide +kernel
-theorem s13_164 : segment r13 164 3 = true := by decide +kernel
-theorem s13_167 : segment r13 167 3 = true := by decide +kernel
-theorem s13_170 : segment r13 170 3 = true := by decide +kernel
-theorem s13_173 : segment r13 173 3 = true := by decide +kernel
-theorem s13_176 : segment r13 176 3 = true := by decide +kernel
-theorem s13_179 : segment r13 179 3 = true := by decide +kernel
-theorem checked13 : segment r13 0 182 = true :=
-  (@segment_append r13 0 91 91 (@segment_append r13 0 45 46 (@segment_append r13 0 22 23 (@segment_append r13 0 11 11 (@segment_append r13 0 5 6 (@segment_append r13 0 2 3 s13_0 s13_2) (@segment_append r13 5 3 3 s13_5 s13_8)) (@segment_append r13 11 5 6 (@segment_append r13 11 2 3 s13_11 s13_13) (@segment_append r13 16 3 3 s13_16 s13_19))) (@segment_append r13 22 11 12 (@segment_append r13 22 5 6 (@segment_append r13 22 2 3 s13_22 s13_24) (@segment_append r13 27 3 3 s13_27 s13_30)) (@segment_append r13 33 6 6 (@segment_append r13 33 3 3 s13_33 s13_36) (@segment_append r13 39 3 3 s13_39 s13_42)))) (@segment_append r13 45 23 23 (@segment_append r13 45 11 12 (@segment_append r13 45 5 6 (@segment_append r13 45 2 3 s13_45 s13_47) (@segment_append r13 50 3 3 s13_50 s13_53)) (@segment_append r13 56 6 6 (@segment_append r13 56 3 3 s13_56 s13_59) (@segment_append r13 62 3 3 s13_62 s13_65))) (@segment_append r13 68 11 12 (@segment_append r13 68 5 6 (@segment_append r13 68 2 3 s13_68 s13_70) (@segment_append r13 73 3 3 s13_73 s13_76)) (@segment_append r13 79 6 6 (@segment_append r13 79 3 3 s13_79 s13_82) (@segment_append r13 85 3 3 s13_85 s13_88))))) (@segment_append r13 91 45 46 (@segment_append r13 91 22 23 (@segment_append r13 91 11 11 (@segment_append r13 91 5 6 (@segment_append r13 91 2 3 s13_91 s13_93) (@segment_append r13 96 3 3 s13_96 s13_99)) (@segment_append r13 102 5 6 (@segment_append r13 102 2 3 s13_102 s13_104) (@segment_append r13 107 3 3 s13_107 s13_110))) (@segment_append r13 113 11 12 (@segment_append r13 113 5 6 (@segment_append r13 113 2 3 s13_113 s13_115) (@segment_append r13 118 3 3 s13_118 s13_121)) (@segment_append r13 124 6 6 (@segment_append r13 124 3 3 s13_124 s13_127) (@segment_append r13 130 3 3 s13_130 s13_133)))) (@segment_append r13 136 23 23 (@segment_append r13 136 11 12 (@segment_append r13 136 5 6 (@segment_append r13 136 2 3 s13_136 s13_138) (@segment_append r13 141 3 3 s13_141 s13_144)) (@segment_append r13 147 6 6 (@segment_append r13 147 3 3 s13_147 s13_150) (@segment_append r13 153 3 3 s13_153 s13_156))) (@segment_append r13 159 11 12 (@segment_append r13 159 5 6 (@segment_append r13 159 2 3 s13_159 s13_161) (@segment_append r13 164 3 3 s13_164 s13_167)) (@segment_append r13 170 6 6 (@segment_append r13 170 3 3 s13_170 s13_173) (@segment_append r13 176 3 3 s13_176 s13_179))))))
+set_option maxHeartbeats 200000000 in
+theorem checked13 : segment r13 0 182 = true := by
+  repeat' (apply splitSegment; decide)
+  all_goals decide +kernel
+
+#print axioms checked13
 
 -- End interval rows
 
