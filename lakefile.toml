@@ -8918,6 +8918,7 @@ globs = [
   "Uniform2752Scan",
   "Uniform2752Screen",
   "Uniform2752ScreenCensus",
+  "Uniform2752SignPriceCore",
   "Uniform2752ScreenCount",
   "Uniform2752ScreenRow",
   "Uniform2752ScreenedCore",
