@@ -9874,6 +9874,7 @@ globs = [
   "Uniform2752NonceDrawCharge",
   "Uniform2752NonceEarlierIssue",
   "Uniform2752NonceEarliest",
+  "Uniform2752NonceEndpointControl",
   "Uniform2752NonceEvent",
   "Uniform2752NonceExaminedSource",
   "Uniform2752NonceExp",
