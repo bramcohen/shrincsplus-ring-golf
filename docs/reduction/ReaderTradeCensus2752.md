@@ -82,6 +82,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.71 | S FastPairs input tables outside W19.69–70 | 2 | astra-w19 | medium | ReaderGuardTables2752.md and scripts/ReaderGuardTables2752.py | 0 | −3000 | +2 |
 | W19.72 | S FastPairs scalar checks via FinalP guard histogram | 2 | astra-w19 | high | ReaderGuardProjection2752.md and scripts/ReaderGuardProjection2752.py | 0 | +13500 | 0 |
 | W19.73 | S FinalP guard histogram marginals | 2 | astra-w19 | high | ReaderGuardMarginals2752.md and scripts/ReaderGuardMarginals2752.py | 0 | +12500 | 0 |
+| W19.74 | S guard g1 prefix and suffix after W19.73 | 2 | astra-w19 | medium | ReaderGuardStair2752.md and scripts/ReaderGuardStair2752.py | 0 | +7500 | 0 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
