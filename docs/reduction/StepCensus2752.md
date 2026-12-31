@@ -2,7 +2,7 @@
 
 **5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 12 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 7 steps at stages 0–3 still block it.
 
 **Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 12 |
+| Blocking steps | 0 | 0 | 0 | 7 |
 
 ## Resource totals
 
@@ -71,8 +71,8 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 124 | 124 |
-| 3 | Paper written | 12 | 0 | 12 |
-| 4 | Paper audited | 2733 | 0 | 2733 |
+| 3 | Paper written | 7 | 0 | 7 |
+| 4 | Paper audited | 2738 | 0 | 2738 |
 | 5 | Lean written | 1444 | 0 | 1444 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
@@ -449,7 +449,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 1.1.1.13.3.8.10.1.2 | Use the unguarded first decision with the current 1150000 offer count | 1.1.1.13.3.8.10.1 | 4 | W23 | low | S | [FocusedOwner](FocusedOwner2752.md) and ReaderNormalizedStart2752 at `b4e60d4d9` · ReaderNormalizedStart2752 §6 d69baf2a9 with common carry | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.3.8.10.1.3 | Retain the focused live reads at the current entry | 1.1.1.13.3.8.10.1 | 4 | W23 | low | S | [FocusedOwner](FocusedOwner2752.md) and ReaderNormalizedStart2752 at `b4e60d4d9` · ReaderNormalizedStart2752 §6 d69baf2a9 with common carry | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.3.8.10.1.4 | Apply first_retained and touched_eq at the carry common to both completions | 1.1.1.13.3.8.10.1 | 4 | W23 | low | S | [FocusedOwner](FocusedOwner2752.md) and ReaderNormalizedStart2752 at `b4e60d4d9` · ReaderNormalizedStart2752 §6 d69baf2a9 with common carry | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.3.8.10.2 | Fix all tickets and full private decorations before decoding the conditional member | 1.1.1.13.3.8.10 | 3 | W23 | high | M | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §§4.5, 5.1.2.7, [TransportedMember](TransportedMember2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.3.8.10.2 | Fix all tickets and full private decorations before decoding the conditional member | 1.1.1.13.3.8.10 | 4 | W23 | high | M | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §§4.5, 5.1.2.7, [TransportedMember](TransportedMember2752.md) · [MatchingReview2752](MatchingReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.3.8.10.3 | Form the signed menu from actual cache reads, validated slots and grants | 1.1.1.13.3.8.10 | 3 | W23 | high | M | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §§4.5, 5.1.2.7, [TransportedMember](TransportedMember2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.3.8.10.3.1 | Require higher presence, validated success and Nodup for activity, keeping the whole focused block otherwise | 1.1.1.13.3.8.10.3 | 4 | W23 | high | M | [FocusedOwner](FocusedOwner2752.md) and ReaderNormalizedStart2752 at `b4e60d4d9` and 4.4.4.2.2.4 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.3.8.10.3.2 | Use pick and present with the validated kept slots and the other label exclusions | 1.1.1.13.3.8.10.3 | 4 | W23 | high | M | [FocusedOwner](FocusedOwner2752.md) and ReaderNormalizedStart2752 at `b4e60d4d9` and 4.4.4.2.1 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -457,7 +457,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 1.1.1.13.3.8.10.3.4 | Use the actual keep, fixed and operand rules and extend keep and fixed by rootCells | 1.1.1.13.3.8.10.3 | 3 | W23 | high | M | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §§4.5, 5.1.2.7, [TransportedMember](TransportedMember2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.3.8.10.3.5 | Use total grant and hidden functions with the revised member release on all histories | 1.1.1.13.3.8.10.3 | 3 | W23 | high | M | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §§4.5, 5.1.2.7, [TransportedMember](TransportedMember2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.3.8.10.4 | Evaluate prepare on the matched table with the same seed, salt and packet tree | 1.1.1.13.3.8.10 | 3 | W23 | high | M | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §§4.5, 5.1.2.7, [TransportedMember](TransportedMember2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.3.8.10.5 | Identify the ordinary table at the inverse member by matching the original background ticket | 1.1.1.13.3.8.10 | 3 | W23 | high | M | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §§4.5, 5.1.2.7, [TransportedMember](TransportedMember2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.3.8.10.5 | Identify the ordinary table at the inverse member by matching the original background ticket | 1.1.1.13.3.8.10 | 4 | W23 | high | M | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §§4.5, 5.1.2.7, [TransportedMember](TransportedMember2752.md) · [MatchingReview2752](MatchingReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.4 | Assemble lastWriter, fits and hIL on the installed trial with the prior comparison of §5.6 | 1.1.1.13 | 4 | W12 | high | L | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and [TrialScope](TrialScope2752.md) · [TrajectoryReview2752](TrajectoryReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.4.1 | Keep — take Trial.Keep, equal to Draw.keep for the installed constructor | 1.1.1.13.4 | 4 | W12 | med | M | [RowExchange](RowExchange2752.md) · reviewed by W21 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.4.2 | I — take Trial.I on usable rows | 1.1.1.13.4 | 4 | W12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 · reviewed by W22 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -539,11 +539,11 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 1.1.1.14.4.1 | Apply Draw.physical to the constructed witness for every column and rational reward | 1.1.1.14.4 | 4 | W23 | high | L | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.4.2 | Keep the same fallback and carrier, using the inverse exchange only for the score | 1.1.1.14.4 | 4 | W23 | high | L | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.5 | On the expanded Pool route retain the realized fallback and use Draw.physical_transfer | 1.1.1.14 | 4 | W23 | high | M | [PoolTransport](PoolTransport2752.md) · reviewed by W22 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.14.5.1 | Match old eligibility to the fresh live predicate by one permutation preserving both tickets | 1.1.1.14.5 | 3 | W23 | med | M | ReaderPoolLaw2752 §§3–4 at `cb53a0247` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.14.5.1 | Match old eligibility to the fresh live predicate by one permutation preserving both tickets | 1.1.1.14.5 | 4 | W23 | med | M | ReaderPoolLaw2752 §§3–4 at `cb53a0247` · [MatchingReview2752](MatchingReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.5.2 | Embed old live members into the whole row type by restricting that permutation | 1.1.1.14.5 | 4 | W23 | med | M | [PoolTransport](PoolTransport2752.md) · reviewed by W22 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.5.3 | Apply the unfiltered sample count with normalized headers, seed, salt, coins and ordinary words jointly | 1.1.1.14.5 | 4 | W23 | med | M | 5.1.2.6.1 and NonceColumnAudit2752 §2 at `e10bcd73c` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.5.4 | Pull all template projections back to the same matched member | 1.1.1.14.5 | 4 | W23 | med | M | [PoolTransport](PoolTransport2752.md) · reviewed by W22 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.14.5.5 | Use the coarse overlay involution on full tickets before restriction to the live members | 1.1.1.14.5 | 3 | W23 | high | M | ReaderPoolLaw2752 §§12–13 at 1f8852536 and [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.14.5.5 | Use the overlay involution on table pairs in the weighted sum from all tickets, before bounding the live count | 1.1.1.14.5 | 4 | W23 | high | M | ReaderPoolLaw2752 §§12–13 at 1f8852536 and [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 · [MatchingReview2752](MatchingReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.5.6 | Inject the live fibre into the full sample fibre after cylinder_count with Unit | 1.1.1.14.5 | 4 | W23 | med | M | [PoolTransport](PoolTransport2752.md) · reviewed by W22 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.5.7 | Pass from prescribed to room at Q−6 | 1.1.1.14.5 | 5 | W23 | med | M | bramcohen/astra-w22-nonce `0254befc1` SignLogInstalledGridCapacity2752 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.5.8 | Obtain a single fallback with a last-table readout from Room by SignedRow.poolReadout | 1.1.1.14.5 | 5 | W23 | med | M | bramcohen/astra-w22-nonce a2bd37aba Uniform2752NoncePoolReadout | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -558,7 +558,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 1.1.1.14.5.11.6 | Use the same ordinary input for ordinaryZeros, vector, grantInput and MenuSource.build | 1.1.1.14.5.11 | 4 | W23 | med | M | [TransportedMember](TransportedMember2752.md) · reviewed by W22 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.5.11.7 | Compute rootCells, packetKey, atHash and the attached record at one hash | 1.1.1.14.5.11 | 4 | W23 | med | M | [TransportedMember](TransportedMember2752.md) · reviewed by W22 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.5.11.8 | Apply message_eq, rootRead and saltFull to transport the particular installed fields | 1.1.1.14.5.11 | 4 | W23 | med | M | [TransportedMember](TransportedMember2752.md) · reviewed by W22 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.14.5.11.9 | Use the matching permutation and support to recover one signed record, selector and service before key choice | 1.1.1.14.5.11 | 3 | W23 | high | M | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and [TransportedMember](TransportedMember2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.14.5.11.9 | Use the matching permutation and support to recover one signed record, selector and service before key choice | 1.1.1.14.5.11 | 4 | W23 | high | M | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and [TransportedMember](TransportedMember2752.md) · [MatchingReview2752](MatchingReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.2 | Close Reader2752 fields after preparedReader and the image transport | 1.1 | 5 | W23 | low | S | [Uniform2752SecurityImages2752](../../src/Uniform2752SecurityImages2752.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.2.1 | Msg — fix the message type | 1.1.2 | 5 | W23 | low | S | [Uniform2752SecurityImages2752](../../src/Uniform2752SecurityImages2752.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.2.2 | C — fix the coin type | 1.1.2 | 5 | W23 | low | S | [Uniform2752SecurityImages2752](../../src/Uniform2752SecurityImages2752.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
