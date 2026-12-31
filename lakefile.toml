@@ -7126,6 +7126,7 @@ globs = [
   "Uniform2752ImageAbstract2",
   "Uniform2752ImageLive",
   "Uniform2752ImageLiveInstance",
+  "Uniform2752InstalledRowsTest",
   "Uniform2752InteriorBandActual",
   "Uniform2752InteriorBandActualBound",
   "Uniform2752InteriorBandActualSel",
