@@ -54,9 +54,13 @@ needs Walk. OwnerWalk.walk_of_edges consumes the initial and progress
 proofs for an existential Live. It does not construct them.
 
 Use the physical cuts of LogCapOwnerMeter2752 at df3dfa691. Define
-live a u by existence of a finite path from this Source and Start to
-a pending cut u, carrying the physical invariant at that cut and
-remaining budget a. Start with the empty path and budget H at the
+live a u by existence of a finite prefix of window contracts from this
+Source and Start to a pending cut u, carrying the physical invariant at
+that cut and remaining budget a. Each extension records the postconditions
+of the window. In particular paid_edge quantifies over every t satisfying
+the displayed callback conditions. Neither continuation receives an
+execution witness. The FixedSegment is provided inside paid_edge.
+Start with the empty prefix and budget H at the
 installed height. Installation gives Ready and the installer Steps
 at the same t, enough for Store.start. SearchStart.ready gives the
 seek and clear facts. Keep the original ring witnesses from Source.
@@ -122,8 +126,14 @@ g.owner.toNat < 2^(s.getMem 4376).toNat. Use this field as follows.
    Frozen facts at 4376. For Store.cursor apply mem at 4376 since
    framePtr j + 24 lies in the frame area. For a callback use Done.frame
    there. Retained alone does not assert this equality.
-3. Give Slots.menu the frozen proof at the current state. Destructure
-   LiveTip including act, then rewrite act at 4376 using frozen.
+3. After each continuing callback rebase the cache reference to
+   rebase entry t. Keep Source, Start and hash fixed. PAD at 0x18f8
+   can increment by pad_resume, so Frozen at the old reference can
+   fail. Use callbackMenu and frozen_iff for the new Frozen proof.
+   Done.frame gives Silent.outside and hence preservation by Silent.cache.
+   Apply (MenuSame.patch entry t).transport to change the cache reference.
+4. Give Slots.menu only the equality at 4376 from the current Frozen.
+   Destructure LiveTip including act, then rewrite act by this equality.
    Setting x17 does not change memory. Pass the resulting bound to
    CacheOK.physicalLinks. In that theorem use the active half key
    before its live witness, as in SignLogCapChildOpening.CacheOK.opening
