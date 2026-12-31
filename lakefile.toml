@@ -5985,6 +5985,7 @@ globs = [
   "Uniform2752DigestRates",
   "Uniform2752DigestStep",
   "Uniform2752DigestTagged",
+  "Uniform2752DonorScale",
   "Uniform2752Draw",
   "Uniform2752DrawCount",
   "Uniform2752DrawDiv",
