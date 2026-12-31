@@ -60,6 +60,7 @@ name = "Uniform2754"
 srcDir = "src"
 roots = ["Uniform2754Roots"]
 globs = [
+  "Uniform2752InteriorJointFixed",
   "Uniform2752InteriorJointReach",
   "Uniform2752InteriorJointGather",
   "Uniform2752InteriorJointCross",
