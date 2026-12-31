@@ -58,7 +58,7 @@ proof changes requiring equivalence checks.
 | 5 | Ordinary | 1851499 | Unlikely | 15 | 277 | 0 | M | Factor common load and width arguments into sections. Retain distinct gap hypotheses and boundary cases. |
 | 6 | Other FinalPProduct | 1688274 | Unlikely | 20 | 337 | 100 | H | Generate rank groups by shape and keep EBank comparison at all active indices. Share marginal proofs in PairsV2. |
 | 7 | ProductScalar | 1518845 | Possibly | 40 | 607 | 0 | H | Parameterize seed and eleven backward blocks over one valT interface. Check by clipped ranges. Retain small memory cuts. |
-| 8 | PairedLow | 1456933 | Unknown | 20 | 291 | 240 | H | Use capital and slab for the public low and broad branches of profiles 28B7 and 28B9. Keep the high witness and its smaller-table dispatch. |
+| 8 | PairedLow | 1456933 | Rejected | 0 | 0 | 0 | H | W21.52 found both branches already use capital and slab. See ProfileShared2752 for a separate high-table proposal. |
 | 9 | Outside | 1371809 | Unlikely | 15 | 205 | 0 | M | Factor lookup correctness by offset and width for the Stored packs. Keep different comparison predicates separate. |
 | 10 | Transport | 1281493 | Unlikely | 15 | 192 | 0 | M | Share QueueSite input and wire parameters in local sections. Preserve dependent placement hypotheses. |
 | 11 | ChainRadius | 1252652 | Unlikely | 20 | 250 | 0 | H | One load-indexed batch proof with an explicit support predicate. Keep exceptional front and end cases. |
@@ -73,11 +73,11 @@ proof changes requiring equivalence checks.
 | 20 | FinalPProductRank | 806715 | Possibly | 45 | 363 | 0 | H | Generalize the K slice check and assemble by finite range induction. Retain the narrow rank hypothesis and all 21 slices. |
 
 Together these 20 families cost 28,421,072 B. The sensitivity cuts
-sum to 9,642,000 B, leaving **535,472 B** before adding any supplier.
-The seven nonzero time allowances total 1950 s. They cannot be booked
+sum to 9,351,000 B, leaving **826,472 B** before adding any supplier.
+The six nonzero time allowances total 1710 s. They cannot be booked
 as available slack. To close even the old projection solely within
 these 20 families would require 35.81% removal on average. The table
-asks for roughly 34%. The high-risk proposals may fail outright.
+asks for roughly 33%. The high-risk proposals may fail outright.
 
 ## Largest files inside those families and elsewhere
 
