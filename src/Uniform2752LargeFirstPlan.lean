@@ -6,6 +6,7 @@ open scoped Classical
 noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 900000
+set_option maxRecDepth 12000
 
 /-- Continue the ordered list exactly when the next term is cheaper
 even at the maximum surcharge for prescribed tails. -/
@@ -70,7 +71,7 @@ theorem required_le (q : ℕ) (xs : List Arc) :
   · have two := le_sup (s := Icc 2 6) (f := fun h : ℕ =>
         ((resid h (gaps xs.toFinset)).card - FirstBooks.C q h + (2^h - 1)) / 2^h)
         (show (2:ℕ) ∈ Icc 2 6 by decide)
-    rw [resid_two _ (fun _ hz => mem_Ico.mp (mem_filter.mp hz).1)] at two
+    rw [resid_two (gaps xs.toFinset) (fun _ hz => mem_Ico.mp (mem_filter.mp hz).1)] at two
     exact (two_lower _ _).trans two
 
 def firstPlan (q r : ℕ) : Plan q where
@@ -80,14 +81,14 @@ def firstPlan (q r : ℕ) : Plan q where
   legal := fun xs _ => take_legal q r xs.length (gaps xs.toFinset).card (requiredCells q xs)
 
 theorem impossible_zero {q : ℕ} (r : ℕ) (p : Tapes (Fin q)) (f : FrameOf) (t : ℕ)
-    (xs : List Arc) (over : q < xs.length ∨ 8*(q-xs.length) < requiredCells q xs) :
+    (xs : List Arc) (tooMany : q < xs.length ∨ 8*(q-xs.length) < requiredCells q xs) :
     routePrice f p t xs ((firstPlan q r).len xs) (requiredCells q xs) = 0 := by
   unfold routePrice
   apply choices_zero
   intro ys len
   have big : q < xs.length + ys.length := by
     change ys.length = takeCount q r xs.length (gaps xs.toFinset).card (requiredCells q xs) at len
-    rcases over with h | h
+    rcases tooMany with h | h
     · omega
     · rw [takeCount,if_pos h] at len
       omega
