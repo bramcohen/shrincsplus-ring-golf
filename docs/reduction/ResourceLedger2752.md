@@ -615,9 +615,15 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 2.4.3 | Construct a synchronized owner induction with two answer functions | 0 | @2 | @2 | @2 | +0 μG / −66 s / −24000 B · reuse traversal with two tip rules |
 | 3 | Close hH1 by LargePort.heavy_of_retained with 10^6 × largeBill coreHeavy ≤ 71358/100 | 711.717263898 | 14928558 | 13760 | ? | — |
 | 3.1 | sweepRetained for 78 live rows q ≥ 46 including sweepCharge | 5.039516449 | 273951 | 1220 | 0.0095 | — |
+| 3.1.3 | Compute the eight disjoint exit brackets at fixed endpoint prices | @3.1 | @3.1 | @3.1 | @3.1 | +0.048457 μG / −703 s / +4096 B · 287 sweep brackets, alternatives in HeavyTrades |
 | 3.2 | firstRetained for 51 live rows q < 46 summing j < 26 with spillS | 372.402800560 | 12653262 | 9302 | 6.15 | — |
+| 3.2.3.1 | Supply Tables.front for every endpoint and supported flag at j < 36 | @3.2 | @3.2 | @3.2 | @3.2 | +0.000003 μG / −1170 s / −268230 B · merge (13,33] in both rows, omit rates 50/52/53 |
+| 3.2.3.2 | Supply Tables.middle on the same domain for every j < s < 36 | @3.2 | @3.2 | @3.2 | @3.2 | +0 μG / −0 s / −713310 B · donor dictionary by date |
+| 3.2.3.2.5 | Check the eleven SelCheck polynomial tables at their exact coverages | @3.2 | @3.2 | @3.2 | @3.2 | +0 μG / −0 s / −2024184 B · selection term dictionary |
+| 3.2.4 | Pass from firstOriginal to firstPrice by saving 1518252 ticks in the split cell | @3.2 | @3.2 | @3.2 | @3.2 | +1.476013 μG / −60 s / −0 B · drop split including middle, compare to tight split |
 | 3.3 | middleRetained via FirstSource.middle on j ∈ [26,36) for 51 live rows without spill | 8.856187821 | @3.4 | ? | ? | — |
 | 3.4 | finalDate via RouteDigits.final_of_paired for 408 unrestricted date cells | 225.802865029 | 2001345 | 3238 | 3.59 | +0 μG / −62 s / −1024 B · 2 GiB fallback vs aligned fours |
+| 3.4.4 | Supply checks with one common cut per row for all eight pairedTicks caps | @3.4 | @3.4 | @3.4 | @3.4 | +0.708087 μG / −48 s / −0 B · raise four projected cuts by two |
 | 3.5 | Assemble the four estimates with heavy_of_retained | 99.615894040 | ? | ? | ? | — |
 | 4 | Realize the source law, common exterior, free completions, live fees and physical lookup on one installed population | 0 | 502048 | 4595.54 | 10 | 0 μG / −165.31 s / −300 B · group short files |
 | 5 | Instantiate the nonce, service and verifier inputs of installedPath2752_place_pop for the switched programs | 0 | 791701 | 7108.21 | 10 | — |
@@ -625,9 +631,9 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 6 | Supply retain, joint and late to images2752_low_bill_of_bands | 10375 | 40529261 | 75687 | 7.2 | — |
 | 6.1 | retain via retain_of_numerators at F=1136 gives ∑ retainedAt ≤ 1136.123 | 1136 | 1818374 | 65767 | 7 | — |
 | 6.1.2 | DirectNumerators for t=q−1 from final_sound.1 and 6.1.4 | 1016.573717 | @6.1 | 1314 | @6.1 | +0.028091 μG / −168 s / +20000 B · open ranks from six entrants |
-| 6.1.3 | WalkNumerators for t=q−1 from final_sound.2 and 6.1.4 | 113.464697411 | @6.1 | 64453 | @6.1 | +2 μG / −63244 s / +95000 B · broad rank envelope and one late entrant |
-| 6.1.3.1 | walk_checked converts WalkChecks to FixedUnit.total ≤ firstLimit | @6.1.3 | @6.1 | @6.1.3 | @6.1 | +33 μG / −63909 s / +190000 B · projected age and width merge, 544 s remaining rank work, replaces both Walk trades |
-| 6.1.3.2 | All active finalWidths conjuncts by load and width | @6.1.3 | @6.1 | @6.1.3 | @6.1 | +0.14 μG / −443 s / +25000 B · terminal panel pooling at seven |
+| 6.1.3 | WalkNumerators for t=q−1 from final_sound.2 and 6.1.4 | 113.464697411 | 523775 | 64453 | 7 | +2 μG / −63244 s / +95000 B · broad rank envelope and one late entrant |
+| 6.1.3.1 | walk_checked converts WalkChecks to FixedUnit.total ≤ firstLimit | @6.1.3 | @6.1 | @6.1.3 | @6.1 | REJECTED · WalkCombinedAge 21301 s loops vs 1100 s, no savings credited |
+| 6.1.3.2 | All active finalWidths conjuncts by load and width | @6.1.3 | 523775 | 64453 | 7 | +0.14 μG / −443 s / +25000 B · terminal panel pooling at seven |
 | 6.2 | joint gives 2^20·totalCost exactRows ≤ 2530580843 via ticketJoint at 4271/2 | 2135.5 | 22533051 | 3920 | 7.2 | +47 μG / −42 s / −15000 B · strict binary profile |
 | 6.2.3.2 | Bound W·pairY / ((16·2^k)^q·2^200) by cs75 over 75 pairs | 2117.889636039734 | @6.2 | @6.2 | @6.2 | +0 μG / −14 s / +0 B · drop splits instead of binary profile |
 | 6.3 | late via Uniform2752LatePort.lateSum2752 gives lateSum ≤ 1144 | 1144 | 16177836 | 6000 | 6 | — |
