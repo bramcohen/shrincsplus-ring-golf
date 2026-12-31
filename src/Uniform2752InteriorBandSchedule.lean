@@ -1,5 +1,7 @@
 import Uniform2752InteriorBandPartition
-import Uniform2752InteriorBandTicks
+import Uniform2752InteriorBandRoute
+import Uniform2752InteriorBandPlan
+import Uniform2752InteriorFoldTickDefs
 
 /-! Finite path schedules. A path can have zero mass on any draw. The
 partition is fixed before the draw, so averaging a band schedule amounts
@@ -61,31 +63,8 @@ theorem PathsAt.compare (p : PathsAt ι k q) (plan : Plan) (c : Case)
   rw [p.average]
   exact (sum_le_sum localPrice).trans bill
 
-/-- Specialize the verified tick sum to finite path schedules. The
-physical inputs are coverage, the individual path bounds and the sum
-of the prices within each band. -/
-theorem joint_of_paths {I : Fin 3 → ℕ → Type}
-    (p : ∀ k q, PathsAt (I k q) k q)
-    (cover : ∀ (k : Fin 3) (i : Fin 28), 4 ≤ i.val + 1 → ∀ a r,
-      interiorD k (i.val+1) a r → Helpers.A k (i.val+1) a r →
-        1 ≤ ∑ x ∈ (p k (i.val+1)).paths, (p k (i.val+1)).mass x a r)
-    (price : ∀ k q, Case → I k q → ℚ)
-    (cost : ∀ (k : Fin 3) (i : Fin 28), 4 ≤ i.val + 1 → ∀ c ∈ cases selected k (i.val+1),
-      ∀ x ∈ (p k (i.val+1)).members selected c,
-        avg (fun a => avg ((p k (i.val+1)).mass x a)) ≤ price k (i.val+1) c x)
-    (bill : ∀ (k : Fin 3) (i : Fin 28), 4 ≤ i.val + 1 → ∀ c ∈ cases selected k (i.val+1),
-      ∑ x ∈ (p k (i.val+1)).members selected c, price k (i.val+1) c x ≤
-        numerator k (i.val+1) c / ((16 * 2^k.val : ℚ)^(i.val+1) * 2^200)) :
-    2^20 * Ordinary2754.Triple.Repair.Lag.Physical.totalCost
-      Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 2530580843 :=
-  joint_of_schedules (fun k q => (p k q).sched selected)
-    (fun k q c _ => (p k q).nonneg selected c)
-    (fun k i hq a r hd ha =>
-      (p k (i.val+1)).dom selected (by omega) a r (cover k i hq a r hd ha))
-    (fun k i hq c hc => (p k (i.val+1)).compare selected c (price k (i.val+1) c)
-      (cost k i hq c hc) (bill k i hq c hc))
-
-#print axioms joint_of_paths
+#print axioms PathsAt.nonneg
+#print axioms PathsAt.average
 #print axioms PathsAt.dom
 #print axioms PathsAt.compare
 end InteriorFold.Bands

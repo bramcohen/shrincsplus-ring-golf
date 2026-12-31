@@ -7229,6 +7229,7 @@ globs = [
   "Uniform2752InteriorBandNumber",
   "Uniform2752InteriorBandNumbered",
   "Uniform2752InteriorBandOccupied",
+  "Uniform2752InteriorBandOld",
   "Uniform2752InteriorBandOneBin",
   "Uniform2752InteriorBandOnto",
   "Uniform2752InteriorBandOrder",
