@@ -85,10 +85,10 @@ elsewhere and do not imply linked savings. All ceilings still apply.
 | 5.7 | 40,521 | 479 | through e4b11afe7 |
 | 5.8 | 4,628 | 21,372 | 3d72564d9 |
 | 5.9 | 4,106 | 7,894 | ef8f0414e |
-| 5 ranks and observations | 71,744 | pooled | e4b11afe7 to 18381c66a |
-| 5 traced comparison | 74,104 | pooled | 5a722ceb2 to 1ad5fd4d7 |
+| 5 ranks and observations | 82,418 | pooled | e4b11afe7 to 33eb927e6 |
+| 5 traced comparison | 90,274 | pooled | 5a722ceb2 to 71d1dccc5 |
 | 9 | 3,379 | 61,621 | 48f281f1c |
-| Partial total | 264,716 | 287,284 | Includes the entire 24,000 reserve for section 2 in room |
+| Partial total | 291,560 | 260,440 | Includes the entire 24,000 reserve for section 2 in room |
 
 The first line includes the 35 byte reduction in ReaderMeasureDescent
 against 09fb8e3a4 for reusing the existing carry. The owner and
@@ -98,9 +98,11 @@ includes both catalog helpers exactly once and excludes an unrelated
 The next two increments touch disjoint sets of Lean files. Both
 descend from the same catalog. Charge the later ranks, observations,
 traced receipt and comparisons in full, including the ordered lookup
-and the payment changes. This puts section 5 at 236,292 raw bytes,
-91,292 over target even before the remaining physical witnesses.
+and the payment changes. This puts section 5 at 263,136 raw bytes,
+118,136 over target even before the remaining physical witnesses.
 If the other targets hold and section 5 stops here, the gap becomes
-2,115,577 B. Do not assume this is a final cost. Reconcile shared
+2,142,421 B. Adding the optional [mask permutation](MaskPermutation2752.md)
+at 0ed8bff50 costs 4,625 B and raises that gap to 2,147,046 B.
+This still needs a physical proof of pooled stability. Do not assume this is a final cost. Reconcile shared
 payment work with its producer allocation and measure the integrated
 imports. No unmeasured row is certified to fit.

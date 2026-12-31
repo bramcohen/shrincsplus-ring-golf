@@ -44,8 +44,8 @@ if '--direct' in sys.argv:
         ('5.7',41000,change('711dfa15e','e4b11afe7')+30),
         ('5.8',26000,change('3d72564d9^','3d72564d9')),
         ('5.9',12000,change('3d72564d9','ef8f0414e')),
-        ('5.ranks',0,change('e4b11afe7','18381c66a')),
-        ('5.traced',0,change('5a722ceb2','1ad5fd4d7')),
+        ('5.ranks',0,change('e4b11afe7','33eb927e6')),
+        ('5.traced',0,change('5a722ceb2','71d1dccc5')),
         ('9',65000,change('48f281f1c^','48f281f1c'))]
     for name,cap,n in measures:
         print(name,cap,n,cap-n)
@@ -53,3 +53,4 @@ if '--direct' in sys.argv:
     print('5',145000,n,145000-n)
     n=sum(n for _,_,n in measures)
     print('partial',552000,n,552000-n)
+    print('optional mask',files('0ed8bff50','SignLogInstalledGridMask2752'))
