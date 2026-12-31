@@ -37,16 +37,17 @@ def arrival(num, d, slots, x, y, z, ty, tz):
     return out
 
 
-def check(q):
+def check(q, two=False):
     checked = legal = kept = 0
     digest = sha256()
     for k in range(q+1):
         n = q-k
-        kept += 2*(min(n, 2)+1)
+        kept += 2*(min(n, 2)+1-int(two and n > 0))
         for x in range(n+1):
             for y in range(n-x+1):
                 for z in range(n-x-y+1):
-                    a, b = min(y, 2), n-min(y, 2)
+                    a = max(min(y, 2), int(two and n > 0))
+                    b = n-a
                     for ty, tz in product(range(4 if y else 1), range(4 if z else 1)):
                         legal += 2
                         for u, date in product((16, 32, 64), range(8)):
@@ -64,3 +65,5 @@ def check(q):
 if __name__ == '__main__':
     for q in range(3, 7):
         check(q)
+    for q in range(3, 7):
+        check(q, True)
