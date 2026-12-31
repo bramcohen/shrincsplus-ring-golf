@@ -10,6 +10,8 @@ if '--recount' in sys.argv:
         return {name:(meta.split()[2],int(meta.split()[3]))
                 for line in output.splitlines() for meta,name in [line.split(b'\t',1)]
                 if name.endswith(b'.lean')}
+    if '--int3b' in sys.argv:
+        base,tip=tip,'f2786807ec88d17be2b73f837870e21066ab5f8c'
     a,b=tree(base),tree(tip)
     changed=[f for f in b if b[f]!=a.get(f)]
     print(len(changed),sum(f not in a for f in changed),len(a.keys()-b.keys()),
@@ -22,10 +24,10 @@ assert before==58155384
 rows=[
     ('Front',6845476,963836,1134493),
     ('Chain',5436413,1475156,1475156),
-    ('Product',5515114,2031433,1711840),
+    ('Product',5515114,2031433-61971,1711840),
     ('Retained',3637490,845345,1294379),
-    ('Interior',1583554,1583554-215376+65286-576341+10565-98669+42438+3499,666321),
-    ('First',1874430,1874430-138888+45527+2268+4096,1017303),
+    ('Interior',1583554,1583554-215376+65286-576341+10565-98669+42438+3499+1114+3444+1442,666321),
+    ('First',1874430,1874430-138888+45527+2268+913,1017303),
     ('History',1613817,1613817-28238+5172+3396,952501),
     ('Gap',848793,848793-401259+140513+2652+955,597820),
     ('Replay',695072,695072-513729+213624,490830),
@@ -34,7 +36,9 @@ rows=[
 ]
 for name,n in [('Tree',3955236),('Programs',11176301),('Reduction',7299387),
                ('Support',950431),('Assembly',161129)]:
-    rows.append((name,n,n,n))
+    change={'Tree':3218-30973,
+            'Reduction':-37898-35522+205+9965-74170+13584-70646+4063-79568}
+    rows.append((name,n,n+change.get(name,0),n))
 for row in rows:
     print(*row)
 totals=[sum(r[i] for r in rows) for i in range(1,4)]
