@@ -629,7 +629,7 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 3.5 | Assemble the four estimates with heavy_of_retained | 99.615894040 | ? | ? | ? | — |
 | 4 | Realize the source law, common exterior, free completions, live fees and physical lookup on one installed population | 0 | 502048 | 4595.54 | 10 | 0 μG / −429.80 s / −80722 B · common AtPair receipt |
 | 5 | Instantiate the nonce, service and verifier inputs of installedPath2752_place_pop for the switched programs | 0 | 791701 | 7108.21 | 10 | — |
-| 5.10.2.3 | Reproduce group 3.3 at 791701 bytes for 215 files and compare to 512 KiB | 0 | @5 | @5 | @5 | +0 μG / −319.49 s / −81671 B · direct rows and residual setup |
+| 5.10.2.3 | Compare 215 files totaling 791701 bytes to 512 KiB with conditional direct rows and shared setup savings | 0 | @5 | @5 | @5 | +0 μG / −319.49 s / −81671 B · direct rows and shared setup |
 | 6 | Supply all three prices to the implication at 6.4 | 10375 | 40529261 | 75687 | 7.2 | — |
 | 6.1 | Supply both numerator families to retain_of_numerators for ∑ retainedAt ≤ 1136.123 | 1136 | 1818374 | 65767 | 7 | — |
 | 6.1.2 | DirectNumerators for t=q−1 from final_sound.1 and 6.1.4 | 1016.573717 | @6.1 | 1314 | @6.1 | +0.028091 μG / −168 s / +20000 B · open ranks from six entrants |
