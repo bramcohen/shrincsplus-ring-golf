@@ -1,5 +1,5 @@
 import Uniform2754RimArithmeticMargin
-import Uniform2754RimArithmeticEndExact78Share2752
+import Uniform2754RimArithmeticEndExact78
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
 set_option maxHeartbeats 18000000
 set_option maxRecDepth 29000
