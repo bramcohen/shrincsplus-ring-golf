@@ -7612,6 +7612,8 @@ globs = [
   "Uniform2752InteriorFoldTicks_q8",
   "Uniform2752InteriorFoldTicks_q9",
   "Uniform2752InteriorGrants",
+  "Uniform2752InteriorShareWord",
+  "Uniform2752InteriorProposal",
   "Uniform2752InteriorHistoryBridge",
   "Uniform2752InteriorHistoryCertificate",
   "Uniform2752InteriorHistoryLocal",
