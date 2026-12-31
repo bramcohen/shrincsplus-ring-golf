@@ -10289,6 +10289,7 @@ globs = [
   "Uniform2752ReaderFee",
   "Uniform2752ReaderFibre",
   "Uniform2752ReaderFixedFibre",
+  "Uniform2752ReaderFixedLog",
   "Uniform2752ReaderGateReplay",
   "Uniform2752ReaderGated",
   "Uniform2752ReaderGenuineSeed",
