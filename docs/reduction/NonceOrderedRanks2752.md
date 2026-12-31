@@ -74,3 +74,36 @@ If c.labels s = (lookup R L s).1 for every s and R p = some r,
 then Extracts c p (L p) by columnRanks. Rewrite lookup at p and
 split on decode. Use the empty case or the decoded owner, sector,
 step and live set respectively. These statements need no trace.
+## Ordered requests
+
+Continue ReaderPhysicalNormalizedLists2752 and NonceColumnsAudit2752.
+For R : Table and L : Vectors use the following predicate.
+
+~~~lean
+def linkedPair (s t : Slot) (x y : Lab) : Prop :=
+  ∃ (p : P) (r : Snapshot p) (o : Owner p) (u : Fin 6) (h : u.val < 2) (i : Rank p u),
+    R p = some r ∧
+    s = ⟨widen (packed p),1,2*(2*o.val+u.val),0⟩ ∧
+    t = ⟨widen (packed p),1,2*(2*o.val+u.val)+1,0⟩ ∧
+    r.present o u i ∧ wireLabel (Width.tip (L p) o u h i false) = x ∧
+    wireLabel (Width.tip (L p) o u h i true) = y
+~~~
+
+Parameterize the return words by the two existing read functions.
+Success means R p = some r for some r. Use the two projections of
+lookup as labels and chosen. Take the attached list at positive
+degree for unary and the attached product filtered by linkedPair
+for binary, as in ReaderPhysicalRequests. Thus every attached
+positive-degree index is requested, and the binary membership
+equivalence follows by mem_product and mem_filter.
+
+At an active p and a covered r with R p = some r, a successful
+decode gives VariableSlot by the outer test in Block.decode.
+Use chosenMem with activity to get valid and hence isSome for
+selected. For a present half rank i apply decodeChild for both
+bits and use presentBranch, then presentMem, to supply the
+attached indices of its two tips. They satisfy linkedPair with
+the same i by reflexivity. Apply Installed.pairVisit at that
+joinPacket with these selected and linked indices. Its half tag
+uses the menu activity at p and ownerLt. Neither the pair proof
+nor the membership equivalence compares the returned words.
