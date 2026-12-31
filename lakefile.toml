@@ -7613,6 +7613,7 @@ globs = [
   "Uniform2752InteriorFoldTicks_q7",
   "Uniform2752InteriorFoldTicks_q8",
   "Uniform2752InteriorFoldTicks_q9",
+  "Uniform2752InteriorFrozenQuote",
   "Uniform2752InteriorGrants",
   "Uniform2752InteriorShareWord",
   "Uniform2752InteriorProposal",
