@@ -2367,3 +2367,8 @@ missing = "Requires the strict InteriorPool2752.py --bills replay and independen
 note = "InteriorShiftRows2752.md"
 line_count = 2
 sha256 = "b99b736371dc6717baf0065c3f1f1ef14c6b0054de2452883690da0481816ce7"
+
+[ShellInterfaces2752]
+note = "ShellInterfaces2752.md"
+line_count = 7
+sha256 = "f555810550be05a45f87a73c7872bbacf87f24ae9418f5c545a6495542955625"
