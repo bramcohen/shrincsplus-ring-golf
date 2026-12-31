@@ -18,6 +18,14 @@ PINS = dict(zip(GROUPS, [
     "2a721479886a4b4ffa939c187650a1aef79089bd6b1998d78055894d623642cd",
 ], strict=True))
 PINS["q6"] = "168d4ec4e64438233a76794b032b92b70816cbaa36b9b1be6c3535b306bbdd8d"
+PINS.update(
+    alias="602252f8742fcb70d8eb7c0f9b2d059da57e3d07c17646b9527e45aae8e07091",
+    chain="32883c128014e53983e8388a56d89c17ec6e06dc9979913111dea225d08b2de2",
+    fusion="ba85ba592a2181f16114e92d80ef835a3609578fc21f6ee8160a165891258aea",
+    outside="18852ebda110d45449511d8991714ec87a28e69eb306966aaadc8a6e94994d6e",
+    review="f05e7c92e8e6e9dcd046d85e5358850f94e17cc1917d0f39033af06b9b1217c9",
+    rim="aa65312f7a7bac84167c15ff047a4c0ac79166c8aa0ed0764e6026ce911197e9",
+)
 EXTERNAL = set("VCVio RiscvZkvm Mathlib Lean Init Std Batteries Aesop Qq Plausible ProofWidgets ImportGraph LeanSearchClient".split())
 IMPORT = re.compile(rb"^(import[ \t]+)([^ \t\r\n]+)", re.M)
 HEADER = re.compile(rb"^(?:[ \t]*(?:@\[[^\n]*?\]|private|protected|unsafe|partial|noncomputable|local|scoped|nonrec)[ \t]+)*[ \t]*(?:theorem|lemma|def|abbrev)\s+\S+", re.M)
@@ -72,11 +80,16 @@ def transform(data, rows, report):
     edits = {}
     for r in rows:
         action = r["action"]
-        if action in {"REDIRECT", "RENAME", "WIDTH"}:
+        if action in {"REDIRECT", "RENAME", "WIDTH", "SCALE"}:
             key = r["old"].encode()
             if key in edits:
                 report("duplicate edit " + r["old"])
             edits[key] = r["new"].encode()
+        elif action == "DROP":
+            line = b"import " + r["old"].encode() + b"\n"
+            data, n = re.subn(b"^" + re.escape(line), b"", data, flags=re.M)
+            if n != 1:
+                report("failed DROP " + r["old"])
         elif action == "GENERATE+EXPORT":
             data, n = re.subn(rb"^((?:namespace|end) \S+\.PairedLow)\.WidthReplay$", rb"\1", data, flags=re.M)
             if n != 2:
@@ -111,6 +124,8 @@ def audit(args, proc):
             raise ValueError("unexpected manifest " + group)
         with manifest.open() as f:
             for i, row in enumerate(csv.DictReader(f, delimiter="\t"), 2):
+                if group == "review" and row["action"] != "RECOVER":
+                    continue
                 name = row["target"]
                 if owners.setdefault(name, group) != group:
                     raise ValueError("overlapping groups " + name)
@@ -118,7 +133,7 @@ def audit(args, proc):
                     tasks[name].append((i, row))
     issues = []
     review = args.directory.parent / "batch2" / "review.tsv"
-    if hashlib.sha256(review.read_bytes()).hexdigest() != "f05e7c92e8e6e9dcd046d85e5358850f94e17cc1917d0f39033af06b9b1217c9":
+    if hashlib.sha256(review.read_bytes()).hexdigest() != PINS["review"]:
         raise ValueError("unexpected review manifest")
     with review.open() as f:
         drift = list(csv.DictReader(f, delimiter="\t"))
@@ -165,7 +180,7 @@ def audit(args, proc):
                 old = list(signatures(source))
                 current = list(signatures(read(proc, base[name])))
                 print(prefix + ("signature drift" if current != old else "same lexical signatures"))
-        elif name in actual and actual[name] != row["blob"]:
+        elif tip and name in actual and actual[name] != row["blob"]:
             issues.append(prefix + "recovered input changed")
     supplied = set()
     for ref in args.supplier:

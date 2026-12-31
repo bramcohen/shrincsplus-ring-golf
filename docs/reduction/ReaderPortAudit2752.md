@@ -86,3 +86,22 @@ the union of these paths and compares each file to its own manifest.
 All 749 rows in 256 targets match, including all four Q6 files.
 All 397 profile references now have suppliers. The only open names
 at this revision are the high schedule and RaisedPrice, 23 uses total.
+
+## Review and alias integration
+
+At bfbbe5383907729d046516b0179ff304c574e4c8 run the coordinated check
+with GROUP=profile+width+q6+alias+review. Selecting review adds the six
+recovered targets. All runs independently verify the 26 historical pairs
+and keep SignLogCode2752 absent. All 886 rows across 337 files match.
+The recovered RaisedPrice resolves the 22 Done references. The only
+remaining missing name directly in these 337 files is the high schedule
+in Uniform2754Remaining. This says nothing about transitive dependencies
+through other files on main.
+
+The checker also accepts chain, fusion, outside and rim for later
+integration revisions. The no-tip preflight with all twelve lists
+and the coordinated compile fix verifies 2850 rows in 1659 targets.
+That projection uses the listed product sources. The temporary Cells
+exception applies only to delivered trees that still contain main's
+two blobs. All projected local names in the targeted files have suppliers.
+No integrated build or completed twelve-list delivery is implied.
