@@ -17,7 +17,7 @@ for k, cap in ceilings.items():
 assert len(rows) == 1310 and sum(rows.values()) == 1246076
 delta = sum(rows.values()) - sum(ceilings.values())
 print("total", len(rows), sum(rows.values()), sum(ceilings.values()), delta)
-print("scenario", 36693447 - delta, 36693447 - delta - 2**25)
+print("scenario", 36595197 - delta, 36595197 - delta - 2**25)
 
 # Optional raw source measurements on the indicated stacks.
 import subprocess

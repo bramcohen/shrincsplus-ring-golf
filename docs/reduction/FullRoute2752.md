@@ -1,12 +1,12 @@
 # Full route after the nine fold trials
 
-**The current conditional route is 36,693,447 B, or 3,139,015 B over
+**The current conditional route is 36,595,197 B, or 3,040,765 B over
 32 MiB.** Meeting every original [FoldPlan](FoldPlan2752.md) target
 would still leave 6,164,407 B to save. With the measured source substitutions
 below, matching the accepted shell would put this scenario
-107,775 B under the gate. That would require replacing the entire
+206,025 B under the gate. That would require replacing the entire
 6,555,681 B reduction shell by 3,308,891 B. The unwritten section
-targets alone leave a gap of 2,444,939 B.
+targets alone leave a gap of 2,346,689 B.
 
 The first six lines reconcile the input to the allocation. Sum only
 the rows between the allocation line and the total. All sizes are B.
@@ -24,7 +24,7 @@ column measures a linked submission.
 | **Allocation after cuts** | **58,155,384** | | | Starting ledger |
 | 1 [Front and selection](FrontStatus2752.md) | 6,845,476 | 963,836 | 1,134,493 | Projection before integration overhead |
 | 2 [Chain](ChainStatus2752.md) | 5,436,413 | 1,475,156 | 1,475,156 | Design allowance only |
-| 3 [FinalP and ProductScalar](ProductGroups2752.md) | 5,515,114 | 1,969,462 | 1,711,840 | Rank trial plus mask cut |
+| 3 [FinalP and ProductScalar](ProductGroups2752.md) | 5,515,114 | 1,871,212 | 1,711,840 | Rank trial, masks and narrow roots |
 | 4 [Retained arithmetic, donor and rank](RetainedSupply2752.md) | 3,637,490 | 253,097 | 1,294,379 | Generated source and helpers measured, substitution conditional |
 | 5 InteriorBand and InteriorFold | 1,583,554 | 859,557 | 666,321 | Pool and scaled adapter, conditional |
 | 6 LargeFirst and HighSource | 1,874,430 | 1,705,355 | 1,017,303 | Books, rolling bounds and shared decoder |
@@ -38,8 +38,8 @@ column measures a linked submission.
 | Reduction shell | 7,299,387 | 6,555,681 | 7,299,387 | Shell trials including 1,246,076 unwritten |
 | Support | 950,431 | 888,797 | 950,431 | Word and leaf interfaces |
 | Assembly | 161,129 | 161,129 | 161,129 | Includes allowances |
-| **Full route** | **58,155,384** | **36,693,447** | **39,718,839** | Conditional |
-| **Above 33,554,432** | **24,600,952** | **3,139,015** | **6,164,407** | Conditional |
+| **Full route** | **58,155,384** | **36,595,197** | **39,718,839** | Conditional |
+| **Above 33,554,432** | **24,600,952** | **3,040,765** | **6,164,407** | Conditional |
 
 ## Conditional changes since the first four designs
 
@@ -146,6 +146,13 @@ for the displaced proofs. No credit for the header trial or removing the conflic
   [Pair and More](PairProposals2752.md) 32b94b58f and 33e3db33f
   replace 70,646 by 13,584 and 79,568 by 4,063. Combined 196,772 B
   conditional saving. Do not add W19.10, W19.15 or W19.17.
+* [Narrow roots](NarrowRoots2752.md) 58be7ded5 removes the only
+  planned users of the broad chain. In the frozen inventory RootCostV2
+  to V4 feed only their N variants. V1 feeds only those three broad
+  files. StepsR8 feeds V1 and StepsR8N, while R6 and R7 feed only
+  the next broad step. None of these seven is a root. Replace 124,983
+  planned B by the 26,733 raw increase across the four narrow files.
+  The 98,250 saving assumes no new broad caller at integration.
 * [Mask core](MaskCore2752.md) e28834a6e removes 37,898 shell B
   and 61,971 of the other FinalP allocation from ProductStatus.
   None of those 12 FinalP files is in the Product or Rank replacements.
@@ -201,13 +208,13 @@ graph](PrivateReach2752.md). Only a fresh reachable closure can price
 their incremental contribution. No separate cut for old profile
 literals, Fusion, selection witnesses, minification or pruning is added.
 Holding Chain instead of assuming its design allowance raises the
-current gap to 7,100,272 B. Spending the unused Front allowance would
+current gap to 7,002,022 B. Spending the unused Front allowance would
 add another 170,657 B. Compare [roles](RoleComparison2752.md) on the
 same basis before replacing the shell figure.
 
 Run `python3 -I -B docs/reduction/scripts/FullRoute2752.py`. The 19
 lines have SHA256
-`b41a90d154361a7c69ee53c625fc66869520aac86d72aa77f70b9fdc358a2de6`.
+`590733e3ea539ad8147f9bc412f1e629a398d9390fc8652662af738ed3c392a9`.
 With the Git trees present, append `--recount` for Int3 or
 `--recount --int3b` for the subsequent 86 additions and 13 edits.
 Use `--recount --int3c` for c1134dff0, changing only the scalar E

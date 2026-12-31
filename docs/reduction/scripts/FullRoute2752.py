@@ -26,6 +26,9 @@ if '--direct' in sys.argv:
         return sum(int(subprocess.check_output(['git','cat-file','-s',
             ref+':src/'+prefix+n+'.lean'])) for n in names.split())
     parts=' '.join(f'Tables{i}P{j}' for i,n in enumerate((3,6,3)) for j in range(1,n+1))
+    nr='StepsR8N RootCostV2N RootCostV3N RootCostV4N'
+    print('narrow',measure('58be7ded5',nr,'Uniform2752FinalPProduct')-
+          measure('870cf656d',nr,'Uniform2752FinalPProduct'))
     print('dated',measure('dd3892580','Uniform2752RetainedDated'))
     print('delta',measure('dd3892580','RetainedArithmetic RetainedDonor RetainedRankPacking RankFlag LawRebuild DonorScale RetainedFeeWord','Uniform2752'),measure('dd3892580','Uniform2752RetainedConcrete'))
     print('rolling',measure('3be20c474','Book SparseBook Archive','Uniform2754HighSourceEncoded'))
@@ -49,7 +52,7 @@ assert before==58155384
 rows=[
     ('Front',6845476,963836,1134493),
     ('Chain',5436413,1475156,1475156),
-    ('Product',5515114,2031433-61971,1711840),
+    ('Product',5515114,2031433-61971-124983+26733,1711840),
     ('Retained',3637490,253097,1294379),
     ('Interior',1583554,1583554-215376+65286-576341+1809+10436+15857+13537-98669+42438+3499+1114+3444+1442+1440+1191+4896,666321),
     ('First',1874430,1874430-138888+45527+2268+913-34099-34097-29661+18962,1017303),

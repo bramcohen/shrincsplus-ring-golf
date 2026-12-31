@@ -1,10 +1,10 @@
 # Interfaces for the unwritten reduction rows
 
-Start from [FullRoute](FullRoute2752.md) after grouping dates. Treat the
+Start from [FullRoute](FullRoute2752.md) after narrow roots. Treat the
 following as targets for new Lean source, including helper imports
 and axiom queries. The conditional saving is 694076 bytes if every
 target holds and all required dependencies are already allocated.
-That scenario still exceeds 32 MiB by 2444939 bytes. No change to
+That scenario still exceeds 32 MiB by 2346689 bytes. No change to
 FullRoute, μG or time is booked here.
 
 | Section | Rows | Forecast B | Ceiling B | Difference B |
@@ -65,7 +65,7 @@ verifying the full import closure.
 
 Run `python3 -I -B docs/reduction/scripts/ShellInterfaces2752.py`
 against this census. Seven lines, SHA256
-`789df46cbc62acbc734c642badae13d168264cf187d3066b89003645907ed660`.
+`c4c31111fe473ae9770b2a3eee5a0343cffc9eed94d3c58c75af643a2d6aa678`.
 
 ## Partial raw measurements
 
@@ -101,6 +101,6 @@ traced receipt and comparisons in full, including the ordered lookup
 and the payment changes. This puts section 5 at 181,201 raw bytes,
 36,201 over target even before the remaining physical witnesses.
 If the other targets hold and section 5 stops here, the gap becomes
-2,481,140 B. Do not assume this is a final cost. Reconcile shared
+2,382,890 B. Do not assume this is a final cost. Reconcile shared
 payment work with its producer allocation and measure the integrated
 imports. No unmeasured row is certified to fit.
