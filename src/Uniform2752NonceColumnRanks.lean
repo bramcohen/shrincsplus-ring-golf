@@ -1,3 +1,5 @@
+import ReaderPhysicalChoice2752
+import Uniform2752NonceVectorView
 import Uniform2752NonceExtract
 
 /-! See NonceOrderedRanks2752. -/
@@ -67,6 +69,83 @@ theorem columnRanks {c : Cache} {p : P} {l : Width.Labels (width p) Alphabet}
   · rw [eq]
     obtain ⟨index,he⟩ := columnIndex S (l o t d)
     exact ⟨o,t,d,index,fun i => (he i).2⟩
+
+namespace Ordered
+abbrev Table := ∀ p : P, Option (Snapshot p)
+def live {p : P} (r : Snapshot p) (o : Owner p) (t : Fin 6) :=
+  Finset.univ.filter (r.present o t)
+def observe {p : P} (r : Option (Snapshot p)) (l : Width.Labels (width p) Alphabet)
+    (s : Slot) : List Lab × Option Lab :=
+  match r, Block.decode p s with
+  | some a, some c =>
+    let v := l c.owner c.sector c.step
+    (column (live a c.owner c.sector) v,
+      (a.pick c.owner c.sector).map fun i => wireLabel (v i))
+  | _, _ => ([],none)
+def lookup (R : Table) (L : Vectors) (s : Slot) : List Lab × Option Lab :=
+  if h : ∃ p : P, s.p = widen (packed p) then observe (R h.choose) (L h.choose) s
+  else ([],none)
+
+variable {p : P} {R : Table} {r a : Snapshot p}
+    {s : Slot} {c : Block.Column p}
+
+theorem lookupAt (R : Table) (L : Vectors) (pos : s.p = widen (packed p)) :
+    lookup R L s = observe (R p) (L p) s := by
+  have e : ∃ z : P, s.p = widen (packed z) := ⟨p,pos⟩
+  have eq : e.choose = p := Physical.position_inj (e.choose_spec.symm.trans pos)
+  rw [lookup,dif_pos e,eq]
+
+theorem presentMem (L : Vectors) (yes : R p = some r) (pos : s.p = widen (packed p))
+    (dec : Block.decode p s = some c) (i : Rank p c.sector)
+    (h : r.present c.owner c.sector i) :
+    wireLabel (L p c.owner c.sector c.step i) ∈ (lookup R L s).1 := by
+  rw [lookupAt R L pos,yes]
+  unfold observe
+  rw [dec]
+  have m : i ∈ live r c.owner c.sector := Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩
+  exact List.mem_map.mpr ⟨i,(Finset.mem_sort _).mpr m,rfl⟩
+
+theorem chosenMem (L : Vectors) (yes : R p = some r) (cov : r.Covered)
+    (pos : s.p = widen (packed p)) (dec : Block.decode p s = some c) :
+    ∃ x, (lookup R L s).2 = some x ∧ x ∈ (lookup R L s).1 := by
+  obtain ⟨i,eq,h⟩ := r.pickExists cov c.owner c.sector
+  refine ⟨_,?_,presentMem L yes pos dec i h⟩
+  simp only [lookupAt R L pos,yes,observe,dec,eq,Option.map_some]
+
+theorem observeEq {l m : Width.Labels (width p) Alphabet} (cov : r.Covered)
+    (sets : ∀ o t, live r o t = live a o t) (picks : ∀ o t, r.pick o t = a.pick o t)
+    (same : ∀ o t d i, i ∈ live r o t → l o t d i = m o t d i) (s : Slot) :
+    observe (some r) l s = observe (some a) m s := by
+  unfold observe
+  cases Block.decode p s with
+  | none => rfl
+  | some x =>
+    obtain ⟨o,t,d⟩ := x
+    obtain ⟨i,eq,h⟩ := r.pickExists cov o t
+    have mem : i ∈ live r o t := Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩
+    apply Prod.ext
+    · exact columnEq (sets o t) (same o t d)
+    · change (r.pick o t).map (fun j => wireLabel (l o t d j)) =
+        (a.pick o t).map (fun j => wireLabel (m o t d j))
+      rw [← picks o t,eq]
+      exact congrArg (fun z => some (wireLabel z)) (same o t d i mem)
+
+theorem extract {b : Cache} (L : Vectors) (yes : R p = some r)
+    (labels : ∀ s, b.labels s = (lookup R L s).1) : Extracts b p (L p) := by
+  apply columnRanks
+  intro s pos _
+  rw [labels,lookupAt R L pos,yes]
+  unfold observe
+  cases Block.decode p s with
+  | none => exact Or.inl rfl
+  | some x => exact Or.inr ⟨x.owner,x.sector,x.step,live r x.owner x.sector,rfl⟩
+
+#print axioms lookupAt
+#print axioms presentMem
+#print axioms chosenMem
+#print axioms observeEq
+#print axioms extract
+end Ordered
 
 #print axioms columnIndex
 #print axioms columnEq
