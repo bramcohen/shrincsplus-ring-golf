@@ -35,6 +35,32 @@ def main():
         for key, mask in part.items():
             merged[key] |= mask
             occurrences[key] += 1
+    pending = Counter()
+    closed = Counter()
+    peak = carry = col_peak = col_carry = immediate = 0
+
+    def last(key):
+        return min(23, key[0][0]) if key[0] else 23
+
+    def largest_column():
+        return max(Counter(key[3] for key in pending).values(), default=0)
+
+    assert set(parts) == set(range(24))
+    for prefix in range(24):
+        for key, mask in parts[prefix].items():
+            assert prefix <= last(key)
+            immediate += int(prefix == last(key))
+            pending[key] |= mask
+        peak = max(peak, len(pending))
+        col_peak = max(col_peak, largest_column())
+        for key in list(pending):
+            if last(key) == prefix:
+                assert key not in closed
+                closed[key] = pending.pop(key)
+        carry = max(carry, len(pending))
+        col_carry = max(col_carry, largest_column())
+    assert closed == merged and not pending
+    print('all peak carry, column peak carry, immediate', peak, carry, col_peak, col_carry, immediate)
     weights = Counter()
     for (_, ages, mult, col, fee), mask in merged.items():
         weights[len(ages), mask, col] += mult*fee

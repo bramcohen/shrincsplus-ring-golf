@@ -72,3 +72,45 @@ The 136,296 binary bytes have SHA256
 `3e6b688d6a2585751d17f50fc8449b4e96ac19082e07938295872ded820d8f46`.
 This excludes source encoding, the checker and the proof of provenance.
 It is not a verified submission size.
+
+## When to finalize a key
+
+There is no need to carry all 84,457 masks across all 24 steps.
+Read first arcs j in increasing order. Let due be the first surviving
+arc clipped at 23, with default 23 if the rest is empty. A deletion
+record from prefix j has j ≤ due. In the reference chains recursion
+the guard ok requires the next index to be at least last1 and passes
+that index plus one to the child. Hence every member of the tail
+is strictly greater than the head. Filtering cannot introduce any
+smaller index. The range j ≤ 23 follows separately from chunk_big.
+
+In Uniform2752FrontBuckets, opening the reference and ShortRef namespaces,
+
+```lean
+def due (rest : List Nat) : Nat := min 23 (rest.headD 23)
+
+theorem chain_lower (d last prior : Nat) (zero : Bool) (p : List Nat)
+    (hp : p ∈ chains d last prior zero) : ∀ x ∈ p, last ≤ x
+
+theorem prefix_due (j : Nat) (p : List Nat) (hj : j ≤ 23)
+    (hp : j :: p ∈ shortSets) (r : List Nat × List Nat × Nat)
+    (hr : r ∈ deleteRef (j :: p)) : j ≤ due r.1
+```
+
+Prove chain_lower by induction on d, extracting the chosen index from
+flatMap, then handling the head by ok and the tail by transitivity.
+For prefix_due extract the first chosen index from chains MAXM to
+apply chain_lower on the tail. Apply List.mem_filter to the head
+of the remainder when nonempty.
+
+After processing prefix j, finalize every key with due j. Inductively,
+unfinalized masks are the OR of all contributions read so far. New
+records extend these by OR, and every key removed now has its complete
+mask by prefix_due. No later step can reopen it. At step 23 nothing
+remains. In the replay 81,076 partial keys are due immediately. Across
+all columns there are at most 22,489 pending keys before finalization
+and 9,798 afterwards. Within one column the corresponding maxima are
+13,222 and 3,640. The script checks that every finalized value agrees
+with the global union. These are counts of live keys. The independent
+oracle and replay bookkeeping are excluded, and no kernel RSS estimate
+is inferred.
