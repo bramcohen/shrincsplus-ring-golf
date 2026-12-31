@@ -77,23 +77,54 @@ private theorem ends_prior (h : Hash) (s : MachineState) (l : Fin 4) (v : Draw.E
 
 attribute [local irreducible] ends tierCalls priorEnds
 
+private theorem join_lists {h : Hash} {r t w p z : MachineState} {xs ys zs : List Query}
+    (a : PrefixCalls h image u r xs) (b : PrefixCalls h image r t [])
+    (c : PrefixCalls h image t w ys) (d : PrefixCalls h image w p [])
+    (e : PrefixCalls h image p z zs) :
+    PrefixCalls h image u z (xs ++ (ys ++ zs)) := by
+  simpa only [List.nil_append] using a.trans (b.trans (c.trans (d.trans e)))
+
+#print axioms join_lists
+
+private theorem join_tiers {h : Hash} {z : MachineState}
+    (f : Fin 9 → Ends → Ends) (q : Fin 9 → Ends → List Query)
+    (b c : Ends) (i j k : Nat)
+    (hb : b = priorEnds f .first ys i) (hc : c = priorEnds f .middle b j)
+    (hi : i = 4) (hj : j = 2) (hk : k = 3)
+    (run : PrefixCalls h image u z (tierCalls f q .first ys i ++
+      (tierCalls f q .middle b j ++ tierCalls f q .last c k))) :
+    PrefixCalls h image u z (groupCalls f q ys) := by
+  subst c
+  subst b
+  subst i
+  subst j
+  subst k
+  exact run
+
+#print axioms join_tiers
+
 theorem groups_calls (a : Live s u l v .first 0 ys) (h : Hash) :
     ∃ z, Live s z l v .last 9 (allEnds h s l v ys) ∧ Preserved u z l ∧
       PrefixCalls h image u z (groupCalls (appendEnd h s l v) (requests h s l v) ys) := by
   obtain ⟨r,f₁,b,t₁⟩ := tier_calls a h
   obtain ⟨q,e₁,c,m₁⟩ := extend .afterFour b
-  obtain ⟨w,f₂,d,t₂⟩ := tier_calls c h
+  obtain ⟨w,f₂,d,t₂⟩ := tier_calls (g := .middle) c h
   obtain ⟨p,e₂,e,m₂⟩ := extend .afterSix d
-  obtain ⟨z,f₃,out,t₃⟩ := tier_calls e h
-  refine ⟨z,out,?_,?_⟩
+  obtain ⟨z,f₃,out,t₃⟩ := tier_calls (g := .last) e h
+  refine ⟨z,?_,?_,?_⟩
+  · simp only [show Tier.first.length = 4 by rfl,show Tier.middle.length = 2 by rfl,
+      show Tier.last.length = 3 by rfl] at out
+    unfold allEnds
+    exact out
   · intro x w₀ w₁ w₂
     rw [f₃.preserves (by decide) x w₀ w₁ w₂,m₂ x w₂,
       f₂.preserves (by decide) x w₀ w₁ w₂,m₁ x w₂,f₁.preserves (by decide) x w₀ w₁ w₂]
-  · have calls := t₁.trans ((steps_calls h e₁).trans (t₂.trans ((steps_calls h e₂).trans t₃)))
-    simp only [List.nil_append,ends_prior,show Tier.first.length = 4 by rfl,
-      show Tier.middle.length = 2 by rfl,show Tier.last.length = 3 by rfl] at calls
-    unfold groupCalls
-    exact calls
+  · let b₁ := ends h s l v .first ys Tier.first.length
+    let b₂ := ends h s l v .middle b₁ Tier.middle.length
+    exact join_tiers (ys := ys) (appendEnd h s l v) (requests h s l v) b₁ b₂
+      Tier.first.length Tier.middle.length Tier.last.length
+      (ends_prior h s l v .first ys _) (ends_prior h s l v .middle b₁ _)
+      rfl rfl rfl (join_lists t₁ (steps_calls h e₁) t₂ (steps_calls h e₂) t₃)
 
 #print axioms groups_calls
 end Alias29.U2752.Verifier.Absorb

@@ -12,7 +12,7 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open ShrincsGolfCandidate.S2795.Wire (query_word)
 open Alias29.U2752.SignerLog
 open Alias29.U2752.SignerLog.Scan (retryExtra packed_pos)
-open Alias29.U2752.SignerLog.Scan.TargetStages (Packets permitted)
+open Alias29.U2752.SignerLog.Scan.TargetStages
 open Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow (Charge short_run window verified)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (good goodTrans goodHash drySteps goodRefl)
@@ -84,10 +84,10 @@ theorem Stamped.hash (h : Hash) (op : fetch Signer.image s = some (.base .ECALL)
     rw [eq]
     omega
 
-theorem installedHeader {p : Place} (meta : Stores.RingMeta.Ordinary s t)
+theorem installedHeader {p : Place} (hdr : Stores.RingMeta.Ordinary s t)
     (pos : (s.getMem 4320).toNat = Packets.pos p) : RowHeader t p := by
   have lim := Packets.pos_lt p
-  rw [RowHeader,meta.head,Stores.RingMeta.header,BitVec.toNat_or,
+  rw [RowHeader,hdr.head,Stores.RingMeta.header,BitVec.toNat_or,
     BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,pos,Nat.mod_eq_of_lt (by omega)]
   change (Packets.pos p * 2^8 ||| 231) = _
   rw [← Nat.shiftLeft_eq,← Nat.shiftLeft_add_eq_or_of_lt (show 231 < 2^8 by decide),
