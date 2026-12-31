@@ -24,7 +24,7 @@ perform the following transformations inside that proof.
   stage equation. The visit equation follows by launchVisit,
   compose_eval and started.result as in paidSplit. Given the
   failure classification for this completed visit, substituting
-  an equal failed address proves mask exclusion. Use Past.retry
+  an equal failed address proves mask exclusion. Keep Arrived u h T at PaymentsB. Use Past.retry
   there and Past.skip on the resulting later skips.
 * At a ring cut use firstSeeksForward on that projection.
   Keep its front a,c as parameters of the success predicate.
@@ -32,8 +32,9 @@ perform the following transformations inside that proof.
   from the very chosen offer and its log. A retry maps the
   link by k.move with those endpoints fixed. Induction over
   the linked budget therefore preserves this strengthened
-  success predicate through orderBudget.finish. The failure
-  predicate PaidOrder x is unchanged.
+  success predicate through orderBudget.finish. PaidOrder x is an additional
+  success conjunct in that proof. The retry branch stays
+  unchanged. The shared AtPair argument can omit PaidOrder.
 * The residual comparison at f.pre and headPrior now use
   those original stages and that front. Pair the resulting
   head and searches with the Held proof from this AtPair and
@@ -79,6 +80,7 @@ of issuedKey w m z. Use the actual active guard and the preserved
 search and log bundle for the catalog comparison. Given Matches
 and the record comparisons, project at this key, rewrite supply
 by the catalog equation and use assemble_hit on that bundle.
+Apply routed and Visit.result at the same terminal buffer.
 This gives packed for z itself. When two such calls use the
 same catalog and key, both packs are the value of the same
 partial function. Transitivity and injectivity of some give
