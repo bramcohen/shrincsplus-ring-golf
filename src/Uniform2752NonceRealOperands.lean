@@ -1,7 +1,39 @@
 import Uniform2752NonceDeepRows
 import ReaderPhysicalAvailable2752
 
-/-! Recover snapshot operands from realization alone at its witness hash. See NonceCount2752.md. -/
+/-! Recover snapshot operands from realization alone at its witness hash. See NonceBeforeOwner2752.md. -/
+namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
+open RiscvZkvm.Rv64
+open Alias29.U2752.Signer.Scan
+open Attached.Route (height)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
+open Count (rowNodes signerRows)
+open Uniform2754.Calls.Wire (widen)
+open Physical (packed)
+open Installed (U sampled)
+set_option autoImplicit false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 22000
+
+theorem beforeOwner {x : Paid} {a : MachineState} (rows : OrdinaryRows x a) :
+    ∀ i, i < 8 * 2^(height x.p).value.toNat →
+      ordinaryNode a (Row2.dst .labels i) =
+        rowNodes (widen (packed x.p)) (U (sampled x.sk x.h) x.h) 2 i := by
+  obtain ⟨d,w,y,u,z,b,f,_,log⟩ := rows.logged
+  obtain ⟨v,⟨m,t,meta,input,path,last,out⟩,kept⟩ := log
+  have labels := (signerRows f meta).replayAll path input
+  intro i hi
+  have lim := Nat.pow_le_pow_right (n := 2) (by decide) last.hi
+  have fits : i < RingRows.width (height x.p).value.toNat 2 := by
+    unfold RingRows.width
+    rw [show (height x.p).value.toNat + 2 + 1 = (height x.p).value.toNat + 3 by omega,pow_add]
+    omega
+  exact (RowRead.copiedLabel out last kept i hi).trans (labels i fits)
+
+#print axioms beforeOwner
+end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
+
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
 open Finset
 open scoped Classical
@@ -40,7 +72,7 @@ open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin
   (SeedPort seedPacket keyRegs readSeedValue seedRegs)
 open _root_.Alias29.U2752.SignerLog (sub layout_ok size_lt_limit)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-  (Paid Front Launch Retained RowRead)
+  (Paid beforeOwner OrdinaryRows)
 open _root_.Alias29.U2752.Verifier (Unpack)
 open Installed (U seedCell sampled)
 variable {x : Paid} {d w₀ z s t u a b v m : MachineState} {y k : ℕ}
@@ -57,14 +89,19 @@ theorem physicalRowZeros (sk : SecretKey) (g : Hash) (p : P) :
     rowNodes,dif_pos (show 2 ≤ 2 ∧ 2 ≤ 45 by decide)]
   exact ⟨limbsSmall _,projectLimbs _,projectLimbs _⟩
 
+theorem Snapshot.beforeOperands (r : Snapshot x.p) (rows : OrdinaryRows x r.before) :
+    r.Operands (physicalZeros x.sk x.h x.p) := by
+  apply r.ofCopies _ _ _ (physicalRowZeros x.sk x.h x.p)
+  rw [numOwners]
+  exact beforeOwner rows
+
 theorem Snapshot.realOperands {p : P} (r : Snapshot p) {sk : SecretKey} {g : Hash}
     (real : r.Realized sk g) : r.Operands (physicalZeros sk g p) := by
   obtain ⟨_,_,paid,_,_,_,_,_,rfl,rfl,rfl,_,_,ordinary,d',w',z',s',t',⟨ret⟩⟩ := real
-  obtain ⟨d,w₀,y,u,z,b,f,launch,log⟩ := ordinary.logged
-  exact r.ofStored ret f launch log _ _ (fun _ meta => signerRows ret f launch meta)
-    (physicalRowZeros paid.sk paid.h paid.p)
+  exact r.beforeOperands ordinary
 
 #print axioms physicalRowZeros
+#print axioms Snapshot.beforeOperands
 #print axioms Snapshot.realOperands
 
 end

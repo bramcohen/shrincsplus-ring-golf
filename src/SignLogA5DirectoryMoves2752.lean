@@ -50,8 +50,8 @@ theorem Directory.advance (dir : Directory A c s t) (f : Descriptors h p s t)
   rw [← f.head child]
   exact two k child
 
-theorem Directory.pending (dir : Directory A c b d) (f : Descriptors h p b d)
-    (st : Staged h A c L p j b d s t a) (left : Spacing h b) (right : Spacing h d) :
+theorem Directory.pending {D : MenuRelation} (dir : Directory A c b d) (f : Descriptors h p b d)
+    (st : StagedFor D h A c L p j b d s t a) (left : Spacing h b) (right : Spacing h d) :
     Directory A c s t :=
   dir.advance f (fun _ => le_rfl) st.left.transfer (fun _ hj => st.left.reads left hj)
     (fun _ hj => st.right.reads right hj)
@@ -68,9 +68,9 @@ theorem Directory.deep (dir : Directory A c s t) (f : Descriptors h p s t)
 
 theorem Directory.tip (dir : Directory A c s t) (f : Descriptors h p s t)
     (book : Book A c L s t) (la : OfferAt p s)
-    {oracle : Hash} {len : ℕ} (walk : OwnerWalk oracle p s t u v len)
+    {oracle second : Hash} {len : ℕ} (walk : OwnerWalkFor oracle second p s t u v len)
     (leaf : h.count ≤ j) (hi : j < 2*h.count) (l : AtTip h c s j) (r : AtTip h c t j)
-    (out : Append.Extended oracle M s t u v h.tip (baseAt j) (A j) (c j)) :
+    (out : Append.ExtendedFor oracle second M s t u v h.tip (baseAt j) (A j) (c j)) :
     Directory A (bump c j 1) u v := by
   have := width h
   obtain ⟨_,_,one,two,_⟩ := out.calls

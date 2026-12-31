@@ -32,9 +32,9 @@ variable {result : Option ℕ} {r : ℕ} {l o : MachineState}
 open Stores.Owner.Lazy (source)
 variable {d w y z : MachineState} {target : ℕ}
 
-theorem RootExit.seek (e : RootExit x h A c s t) (ok : Sound A c L s t)
-    (ctx : Context h x.p s t) (dir : Directory A c s t)
-    (born : Origins x h A c L s) : Seeking x A c L s t 1 := by
+theorem RootExit.seek {D : MenuRelation} (e : RootExit x h A c s t) (ok : Sound A c L s t)
+    (ctx : ContextFor D h x.p s t) (dir : Directory A c s t)
+    (born : Origins x h A c L s) : SeekingFor D x A c L s t 1 := by
   obtain ⟨u,v,l,r⟩ := e.lanes
   have := width h
   exact ⟨⟨born,ok,ctx,dir,e.heads,l.active,r.active,l.space,r.space,l.control,r.control,e.twins,e.more⟩,

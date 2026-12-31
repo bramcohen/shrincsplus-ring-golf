@@ -54,10 +54,10 @@ theorem Transfer.callback {x : Paid} (f : answered x h s u)
   exact callbackHeap f _ (by omega)
 
 theorem Descriptors.tip (f : Descriptors h p s t) (a : Book A c L s t)
-    {q : Hash} {len : ℕ} (walk : OwnerWalk q p s t u v len)
+    {q second : Hash} {len : ℕ} (walk : OwnerWalkFor q second p s t u v len)
     (leaf : h.count ≤ j) (hi : j < 2*h.count) (l : AtTip h c s j) (z : AtTip h c t j)
     (left : OfferAt p s) (right : OfferAt p t)
-    (out : Append.Extended q M s t u v h.tip (baseAt j) (A j) (c j)) :
+    (out : Append.ExtendedFor q second M s t u v h.tip (baseAt j) (A j) (c j)) :
     Descriptors h p u v := by
   have := width h
   obtain ⟨_,_,x,y,_⟩ := out.calls
@@ -68,11 +68,12 @@ theorem Descriptors.tip (f : Descriptors h p s t) (a : Book A c L s t)
     (Transfer.update h two walk.right
     (y.position.trans (BitVec.eq_of_toNat_eq (right.pos.trans f.right.tree.symm))))
 
-theorem Descriptors.matchPair (f : Descriptors h p s t) (ok : Sound A c L s t) (oracle : Hash)
+theorem Descriptors.matchPairFor (f : Descriptors h p s t) (ok : Sound A c L s t) (oracle : Hash)
+    {g : Hash} (answers : JoinAnswers oracle g p)
     (l : MatchedRow h A c b s j n k r) (z : MatchedRow h A c d t j n k r)
     (deep : 4 ≤ j) (hi : j < h.count) (draw : Drawn c j n)
     (room : endAt s j < limitAt s j) (same : t.getReg .x26 = s.getReg .x26) :
-    ∃ u v, OwnerWalk oracle p s t u v (7*c j+55) ∧ Sound A (bump c j 1) L u v ∧
+    ∃ u v, OwnerWalkFor oracle g p s t u v (7*c j+55) ∧ Sound A (bump c j 1) L u v ∧
       Returned h A c s u j n (k+r+1) ∧ Returned h A c t v j n (k+r+1) ∧
       (∃ m flag, HT3.Matched.Table s (c j) m ∧
         WriteAt h A c j s u (oracle (OwnerMatched.request s)) m flag) ∧ v.getReg .x26 = u.getReg .x26 ∧ Descriptors h p u v := by
@@ -81,13 +82,24 @@ theorem Descriptors.matchPair (f : Descriptors h p s t) (ok : Sound A c L s t) (
     rw [header]
     exact JoinHeaders.residue (JoinHeaders.plan h) hi
   obtain ⟨u,v,walk,book,one,two,write,veto⟩ :=
-    ok.matchPair oracle p l z deep hi draw room (f.limits j (by omega) (by omega))
+    ok.matchPair oracle p answers l z deep hi draw room (f.limits j (by omega) (by omega))
       (f.divisors (j/2) (by omega) (by omega))
       ((f.right.headers j (by omega) hi).trans header.symm) tag
       (BitVec.eq_of_toNat_eq (f.right.tree.trans f.left.tree.symm)) f.left.tree same
   exact ⟨u,v,walk,book,one,two,write,veto,f.move (Transfer.update h one.update walk.left one.tree)
     (Transfer.update h two.update walk.right two.tree)⟩
 
+theorem Descriptors.matchPair (f : Descriptors h p s t) (ok : Sound A c L s t) (oracle : Hash)
+    (l : MatchedRow h A c b s j n k r) (z : MatchedRow h A c d t j n k r)
+    (deep : 4 ≤ j) (hi : j < h.count) (draw : Drawn c j n)
+    (room : endAt s j < limitAt s j) (same : t.getReg .x26 = s.getReg .x26) :
+    ∃ u v, OwnerWalk oracle p s t u v (7*c j+55) ∧ Sound A (bump c j 1) L u v ∧
+      Returned h A c s u j n (k+r+1) ∧ Returned h A c t v j n (k+r+1) ∧
+      (∃ m flag, HT3.Matched.Table s (c j) m ∧
+        WriteAt h A c j s u (oracle (OwnerMatched.request s)) m flag) ∧ v.getReg .x26 = u.getReg .x26 ∧ Descriptors h p u v :=
+  f.matchPairFor ok oracle (g := oracle) (by intro _ _ _; rfl) l z deep hi draw room same
+
+#print axioms Descriptors.matchPairFor
 #print axioms Transfer.update
 #print axioms Transfer.callback
 #print axioms Descriptors.tip

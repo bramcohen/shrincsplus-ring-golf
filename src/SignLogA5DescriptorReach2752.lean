@@ -29,9 +29,18 @@ open Alias29.U2752.LogCap.OwnerPass (slots credit)
 variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {l r : MachineState} {x : Paid}
   {xs ys : List Word} {q : Word}
 
-structure Context (h : Height) (p : Place) (s t : MachineState) : Prop where
+abbrev MenuRelation := Height → MachineState → MachineState → Prop
+
+class MenuMoves (D : MenuRelation) : Prop where
+  move : ∀ {h s t u v}, D h s t → KeptCopy s u → KeptCopy t v → D h u v
+
+instance menuDataMoves : MenuMoves MenuData := ⟨fun d l r => d.move l r⟩
+
+structure ContextFor (D : MenuRelation) (h : Height) (p : Place) (s t : MachineState) : Prop where
   desc : Descriptors h p s t
-  data : MenuData h s t
+  data : D h s t
+
+abbrev Context := ContextFor MenuData
 
 theorem copyOff (f : OffCursor s u) : KeptCopy s u := by
   refine ⟨(cursorStable f).quiet.low,?_⟩
@@ -45,29 +54,34 @@ theorem copyAnswer (f : answered x h s u) : KeptCopy s (reload h u) := by
   have keep := callbackCopy f.frame
   exact ⟨fun z hz => keep.inputs z hz,fun z lo hi => keep.labels z lo hi⟩
 
-theorem Context.off (d : Context h p s t) (f : OffCursor s u) (g : OffCursor t v) :
-    Context h p u v :=
-  ⟨d.desc.move (.off h f) (.off h g),d.data.move (copyOff f) (copyOff g)⟩
+section
+variable {D : MenuRelation} [MenuMoves D]
 
-theorem Context.reach (d : Context h x.p l r) (path : Reach x h c q l r ys s t xs) :
-    Context h x.p s t := by
+theorem ContextFor.off (d : ContextFor D h p s t) (f : OffCursor s u) (g : OffCursor t v) :
+    ContextFor D h p u v :=
+  ⟨d.desc.move (.off h f) (.off h g),MenuMoves.move d.data (copyOff f) (copyOff g)⟩
+
+theorem ContextFor.reach (d : ContextFor D h x.p l r) (path : Reach x h c q l r ys s t xs) :
+    ContextFor D h x.p s t := by
   induction path with
   | start => exact d
   | next before st scan left right gl gr ih =>
     obtain ⟨f,g⟩ := scan.out.off st.left.caller.scan.root
     have step := ih.off f g
     exact ⟨step.desc.move (.callback left gl) (.callback right gr),
-      step.data.move (copyAnswer left) (copyAnswer right)⟩
+      MenuMoves.move step.data (copyAnswer left) (copyAnswer right)⟩
 
-theorem Context.empty {i j : MachineState} (d : Context h x.p s t)
+theorem ContextFor.empty {i j : MachineState} (d : ContextFor D h x.p s t)
     (st : BucketState h c s t [] q) (scan : RootScan x.h x.p h c s t u v [] q)
-    (moved : Moved h c u v i j) : Context h x.p i j := by
+    (moved : Moved h c u v i j) : ContextFor D h x.p i j := by
   obtain ⟨f,g⟩ := scan.out.off st.left.caller.scan.root
   have node : u.getReg .x4 = 0x101040 :=
     (scan.out.left.regs .x4 (by unfold scratch; decide)).trans st.left.caller.scan.root
   have node' : v.getReg .x4 = 0x101040 :=
     (scan.out.right.regs .x4 (by unfold scratch; decide)).trans st.right.caller.scan.root
   exact (d.off f g).off (advanced node moved.left).1 (advanced node' moved.right).1
+
+end
 
 theorem bucketContext {P : MachineState → MachineState → Prop} {a b e w y z : MachineState} {target B : ℕ}
     (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
@@ -86,8 +100,9 @@ theorem bucketContext {P : MachineState → MachineState → Prop} {a b e w y z 
 
 #print axioms copyOff
 #print axioms copyAnswer
-#print axioms Context.off
-#print axioms Context.reach
-#print axioms Context.empty
+#print axioms menuDataMoves
+#print axioms ContextFor.off
+#print axioms ContextFor.reach
+#print axioms ContextFor.empty
 #print axioms bucketContext
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

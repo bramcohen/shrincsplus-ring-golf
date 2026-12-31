@@ -37,8 +37,8 @@ theorem linkedOfRecord (hist : History q p r.before r.kept r.after)
     (ok : SquareTable.Correct r.before) (o : Owner p) {t : Fin 6} (h : t.val < 2)
     (k : Fin 25) (bound : k.val < (width p).length t)
     (mem : halfSlot (r.owner o) ⟨t.val,h⟩ k ∈ r.kept)
-    (ptr : r.pointer o ⟨t.val,h⟩ = addrOf (halfSlot (r.owner o) ⟨t.val,h⟩ k)) :
-    r.linked o h ⟨k.val,bound⟩ (r.pointer o ⟨t.val,h⟩) := by
+    {w : BitVec 64} (ptr : w = addrOf (halfSlot (r.owner o) ⟨t.val,h⟩ k)) :
+    r.linked o h ⟨k.val,bound⟩ w := by
   obtain ⟨l,m,el,em,ml,mm,left,right⟩ := hist.squareChildren ok mem
   refine ⟨⟨k,mem,ptr⟩,?_⟩
   intro b
@@ -50,15 +50,21 @@ theorem linkedOfRecord (hist : History q p r.before r.kept r.after)
   · rw [r.childSlot o h ⟨k.val,bound⟩ true m em]
     exact ⟨mm,right⟩
 
+theorem squareBefore (real : r.Realized sk q) : SquareTable.Correct r.before := by
+  obtain ⟨_,_,x,_,_,_,_,_,_,_,_,_,_,ordinary,_⟩ := real
+  obtain ⟨_,_,_,_,_,_,front,_,_⟩ := ordinary.logged
+  let input : ShrincsGolf.Input sub.sizes .sign := (x.sk,x.m)
+  exact
+    SquareTable.preserve (SquareTable.initial input)
+      (fun a lo _ => front.tableHigh a (by omega))
+
 theorem covered (real : r.Realized sk q) : r.Covered := by
+  have ok := r.squareBefore real
   obtain ⟨_,hist,x,_,_,_,_,_,_,_,ep,_,view,ordinary,_⟩ := real
   have size := (snapshotSize p).symm.trans r.size
   subst p
   obtain ⟨_,_,_,_,_,_,front,_,_⟩ := ordinary.logged
   let input : ShrincsGolf.Input sub.sizes .sign := (x.sk,x.m)
-  have ok : SquareTable.Correct r.before :=
-    SquareTable.preserve (SquareTable.initial input)
-      (fun a lo _ => front.tableHigh a (by omega))
   have high := front.tableHigh.trans hist.copy.tableHigh
   intro o t h
   obtain ⟨k,mem,ptr,n,lt,ix⟩ := view.halfRecord size (r.owner o) ⟨t.val,h⟩
@@ -72,6 +78,7 @@ theorem selectedRank (real : r.Realized sk q) (o : Owner p) (t : Fin 6) :
 
 #print axioms childSlot
 #print axioms linkedOfRecord
+#print axioms squareBefore
 #print axioms covered
 #print axioms selectedRank
 end Snapshot

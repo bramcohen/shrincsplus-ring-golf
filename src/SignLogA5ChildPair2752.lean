@@ -40,12 +40,12 @@ open Stores.Owner.LogRows (Tagged)
 variable {L : Finset (Slot h)}
 variable {b d : MachineState} {r : ℕ}
 
-structure Staged (h : Height) (A c : ℕ → ℕ) (L : Finset (Slot h)) (p : Place)
+structure StagedFor (D : MenuRelation) (h : Height) (A c : ℕ → ℕ) (L : Finset (Slot h)) (p : Place)
     (j : ℕ) (s t u v : MachineState) (a : BitVec 256) : Prop where
   left : Pending h A c j s u a
   right : Pending h A c j t v a
   sound : Sound A c L u v
-  context : Context h p u v
+  context : ContextFor D h p u v
   cell : Cell A (bump c j 1) L u v j (A j+32*c j)
   first : AtAppend h c u j (childTag a)
   second : AtAppend h c v j (childTag a)
@@ -53,11 +53,15 @@ structure Staged (h : Height) (A c : ℕ → ℕ) (L : Finset (Slot h)) (p : Pla
   high : v.getReg .x15 = u.getReg .x15
   twins : v.getReg .x26 = u.getReg .x26
 
-theorem Context.childPair (ctx : Context h p s t) (ok : Sound A c L s t) (oracle : Hash)
+abbrev Staged := StagedFor MenuData
+
+theorem ContextFor.childPairFor {D : MenuRelation} [MenuMoves D]
+    (ctx : ContextFor D h p s t) (ok : Sound A c L s t) (oracle : Hash)
+    {g : Hash} (answers : JoinAnswers oracle g p)
     (l : MatchedRow h A c b s j n k r) (z : MatchedRow h A c d t j n k r)
     (child : j = 2 ∨ j = 3) (draw : Drawn c j n)
     (room : endAt s j < limitAt s j) (same : t.getReg .x26 = s.getReg .x26) :
-    ∃ u v, OwnerWalk oracle p s t u v 42 ∧ Staged h A c L p j s t u v (oracle (request s)) := by
+    ∃ u v, OwnerWalkFor oracle g p s t u v 42 ∧ StagedFor D h A c L p j s t u v (oracle (request s)) := by
   have size : 3 < h.count := by cases h <;> decide
   have lo : 1 < j := by omega
   have hi : j < h.count := by omega
@@ -73,15 +77,16 @@ theorem Context.childPair (ctx : Context h p s t) (ok : Sound A c L s t) (oracle
   obtain ⟨left,right⟩ := f.childTables ok.book l.hit.ptr z.hit.ptr child room
   obtain ⟨u,path,physicalTrace,one⟩ := childEntry oracle l.layout l.hit.ptr child room l.hit.pc
     (matchReady l.hit l.row lo l.before.ports) left
-  obtain ⟨v,path',trace,two⟩ := childEntry oracle z.layout z.hit.ptr child other z.hit.pc
+  obtain ⟨v,path',trace,two⟩ := childEntry g z.layout z.hit.ptr child other z.hit.pc
     (matchReady z.hit z.row lo z.before.ports) right
-  rw [eq] at two
-  have allowed : permitted (.leaf p) (request t) := by
-    rw [eq]
-    refine joinAllowed ?_ f.left.tree
+  have tag : (TopHash.header s).toNat % 4096 = 1536 := by
     rw [TopHash.header,l.hit.ptr,header]
     exact JoinHeaders.residue (JoinHeaders.plan h) hi
-  have walk : OwnerWalk oracle p s t u v 42 := by
+  rw [eq,answers tag f.left.tree] at two
+  have allowed : permitted (.leaf p) (request t) := by
+    rw [eq]
+    exact joinAllowed tag f.left.tree
+  have walk : OwnerWalkFor oracle g p s t u v 42 := by
     refine ⟨one.stable,two.stable,⟨42,⟨path,[request s],physicalTrace,by
       intro q hq
       rw [List.mem_singleton] at hq
@@ -93,12 +98,20 @@ theorem Context.childPair (ctx : Context h p s t) (ok : Sound A c L s t) (oracle
     exact allowed
   obtain ⟨pos,al,_,bound⟩ := one.position
   refine ⟨u,v,walk,one,two,ok.pending one two l.space z.space,
-    ⟨ctx.desc.move one.transfer two.transfer,ctx.data.move one.copy two.copy⟩,
+    ⟨ctx.desc.move one.transfer two.transfer,MenuMoves.move ctx.data one.copy two.copy⟩,
     pairedFields one.fields.1 two.fields.1 one.fields.2 two.fields.2 pos two.position.1 al bound op hi,
     one.append (l.active hi),two.append (z.active hi),?_,?_,?_⟩
   · exact two.fresh.low.trans one.fresh.low.symm
   · exact two.fresh.highWord.trans one.fresh.highWord.symm
   · rw [one.regs .x26 (by decide),two.regs .x26 (by decide),same]
 
+theorem Context.childPair (ctx : Context h p s t) (ok : Sound A c L s t) (oracle : Hash)
+    (l : MatchedRow h A c b s j n k r) (z : MatchedRow h A c d t j n k r)
+    (child : j = 2 ∨ j = 3) (draw : Drawn c j n)
+    (room : endAt s j < limitAt s j) (same : t.getReg .x26 = s.getReg .x26) :
+    ∃ u v, OwnerWalk oracle p s t u v 42 ∧ Staged h A c L p j s t u v (oracle (request s)) :=
+  ctx.childPairFor ok oracle (g := oracle) (by intro _ _ _; rfl) l z child draw room same
+
+#print axioms ContextFor.childPairFor
 #print axioms Context.childPair
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

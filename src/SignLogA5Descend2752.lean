@@ -40,8 +40,8 @@ theorem sameFrames (f : TopSeek.Kept s u) (g : TopSeek.Kept t v) (c : ℕ → �
 theorem sameUpdate (f : TopSeek.Kept s u) : Update s u 1 0 :=
   offUpdate (fun z _ => congrFun f.mem z)
 
-theorem Both.same (w : Both x A c L s t) (f : TopSeek.Kept s u) (g : TopSeek.Kept t v) :
-    Both x A c L u v := by
+theorem BothFor.same {D : MenuRelation} [MenuMoves D] (w : BothFor D x A c L s t) (f : TopSeek.Kept s u) (g : TopSeek.Kept t v) :
+    BothFor D x A c L u v := by
   have l : OffCursor s u := fun z _ => congrFun f.mem z
   have r : OffCursor t v := fun z _ => congrFun g.mem z
   refine ⟨w.origins.same w.ok.book.left (unchangedOff l) (copyOff l),w.ok.off l r (w.ok.book.same f.mem g.mem).frames,w.ctx.off l r,
@@ -51,12 +51,12 @@ theorem Both.same (w : Both x A c L s t) (f : TopSeek.Kept s u) (g : TopSeek.Kep
   · exact (g.regs _ (by decide)).trans (w.twins.trans (f.regs _ (by decide)).symm)
   · rw [(cursorStable l).quiet.number]; exact w.more
 
-theorem Both.room (w : Both x A c L s t) (lo : 1 ≤ j) (hi : j < 2*h.count)
+theorem BothFor.room {D : MenuRelation} (w : BothFor D x A c L s t) (lo : 1 ≤ j) (hi : j < 2*h.count)
     (room : endAt s j < limitAt s j) : endAt t j < limitAt t j := by
   rw [w.ctx.desc.limits j lo hi,w.ok.book.frames.finish lo hi]
   exact room
 
-theorem Both.openAt (w : Both x A c L s t) (lo : 1 ≤ j) (hi : j < 2*h.count)
+theorem BothFor.openAt {D : MenuRelation} (w : BothFor D x A c L s t) (lo : 1 ≤ j) (hi : j < 2*h.count)
     (room : j = 1 ∨ endAt s j < limitAt s j) : openAt s j ∧ openAt t j := by
   rcases room with top|free
   · exact ⟨.inl top,.inl top⟩
@@ -83,8 +83,8 @@ theorem Seeking.descend (atNode : Seeking x A c L s t j) (hi : j < h.count)
 
 #print axioms sameFrames
 #print axioms sameUpdate
-#print axioms Both.same
-#print axioms Both.room
-#print axioms Both.openAt
+#print axioms BothFor.same
+#print axioms BothFor.room
+#print axioms BothFor.openAt
 #print axioms Seeking.descend
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

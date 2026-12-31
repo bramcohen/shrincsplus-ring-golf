@@ -1,5 +1,6 @@
 import Uniform2752NonceProduced
 import ReaderWriterMiss2752
+import Alias29Census
 
 /-! Keep the actual paid failures through the successful output. See ReaderMaskPlan2752. -/
 namespace Alias29.U2752.SignerLog.Reader
@@ -72,6 +73,62 @@ open Uniform2752.Digest.Payment (held)
 
 namespace BankHistory
 
+open Short2755.Primary.RootGame.Alias29.Census (keep)
+open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
+open Uniform2754.Calls.Digest (Stage)
+open Uniform2752.PhysSelect (addrEq)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (FailedAt TopBank)
+open _root_.Alias29.U2752.SignerLog.Refusal (Row)
+open _root_.Alias29.U2752.Signer.Scan (reply)
+open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
+
+def acceptedAt (f : Failures) (p : P) : Prop :=
+  p ∈ keep f.leaf f.branch f.suffix f.top
+
+def cutAt (f : Failures) (p : P) : Stage → Prop
+  | .third => p.2.2.2 ∈ f.top
+  | .second => p.2.2 ∈ f.suffix
+  | .first => p.2 ∈ f.branch
+  | .owner => p ∈ f.leaf
+
+theorem maskExcluded {f : Failures} {v p : P} {k : Stage}
+    (cut : cutAt f p k) (same : addrEq k v p) :
+    held (acceptedAt f) v = false := by
+  unfold held
+  apply decide_eq_false
+  intro on
+  unfold acceptedAt keep at on
+  have free := (Finset.mem_filter.mp on).2
+  apply free
+  cases k with
+  | third => exact .inr (.inr (.inr ((show v.2.2.2 = p.2.2.2 from same).symm ▸ cut)))
+  | second => exact .inr (.inr (.inl ((show v.2.2 = p.2.2 from same).symm ▸ cut)))
+  | first => exact .inr (.inl ((show v.2 = p.2 from same).symm ▸ cut))
+  | owner => exact .inl ((show v = p from same).symm ▸ cut)
+
+theorem maskLive {f : Failures} {p : P} (leaf : p ∉ f.leaf) (branch : p.2 ∉ f.branch)
+    (suffix : p.2.2 ∉ f.suffix) (top : p.2.2.2 ∉ f.top) :
+    held (acceptedAt f) p = true := by
+  unfold held
+  apply decide_eq_true
+  unfold acceptedAt keep
+  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,fun h =>
+    h.elim leaf (fun i => i.elim branch (fun j => j.elim suffix top))⟩
+
+#print axioms maskExcluded
+#print axioms maskLive
+
+def DispatchCuts (w : Trial K) (m : Message) (pair : Node × Node)
+    (z : Signature CappedWriter.size) (f : Failures) : Prop :=
+  ∀ T, Arrived (tailEntry w.sk m) w.h T → Issued.Halt im T →
+    ShrincsGolf.readOutput SignerLog.sub.sizes SignerLog.sub.layout .sign T = z →
+    ∀ x : Paid, x.sk = w.sk → x.h = w.h → x.m = m → x.roots = pair →
+      Arrived x.entry x.h x.old → TopBank x.old →
+      ∀ n c, Steps im (reply x.old x.a) n c x.t → c ≤ 413 →
+        Arrived x.entry x.h x.t → Arrived x.t x.h T →
+        ∀ row t, FailedAt x row t → Arrived t x.h T →
+          cutAt f x.p (failedStage row)
+
 def maskScan (m : Message) (pair : Node × Node) (accepted : P → Prop) :=
   maskPlan (mark pair) (answer (tailEntry w.sk m) w.h) (held accepted)
 
@@ -84,7 +141,7 @@ theorem maskBank (height : w.P.h = 197) (token : w.P.T = 75723)
     (b : PanelData w) (accepted : P → Prop)
     (cells : ∀ i < 2^25, b.H (b.d.line (b.r m) i,m) =
       (maskScan w m pair accepted).scan.cell i)
-    (fails : ∀ v, Blocked w m pair v → held accepted v = false)
+    {f : Failures} (tag : accepted = acceptedAt f) (cuts : DispatchCuts w m pair z f)
     (live : held accepted (w.place m z) = true)
     (fuel : ℕ) {i j : ℕ} {fs : Uniform2752.Loop.History P} {s : MachineState}
     (bound : i + fuel = 2^25) (arr : Arrived (tailEntry w.sk m) w.h s)
@@ -97,7 +154,7 @@ theorem maskBank (height : w.P.h = 197) (token : w.P.T = 75723)
     omega
   | succ n ih =>
     have hi : i < 2^25 := by omega
-    obtain ⟨_,_,u,step,_,route⟩ := dispatch_banked scan
+    obtain ⟨steps,c,u,step,cost,route⟩ := dispatch_banked scan
     have here := arr.scan scan.1 step
     rcases route with ⟨miss,cut⟩ | ⟨p,sel,pay⟩
     · exact ih (by omega) here (live_cut here run halt cut) (prior.skip miss)
@@ -105,14 +162,17 @@ theorem maskBank (height : w.P.h = 197) (token : w.P.T = 75723)
     obtain ⟨_,_,start,front⟩ := boot.arrivedBank top
     let x : Paid := ⟨w.sk,m,w.h,pair,tree,fs,i,j,s,u,p,top,boot,front,start,scan.1,sel,pay⟩
     rcases paidSplit x scan.2 with ⟨row,t,failed,bad⟩ | ⟨v,t,out⟩
-    · have save := failed
+    · have link := cuts T run halt buf x rfl rfl rfl rfl arr scan.2 steps c step cost
+        here (here.peel run halt) row t failed ((here.trans failed.1).peel run halt)
       obtain ⟨path,back,zero,bank,_⟩ := failed
       obtain ⟨e,again,cut⟩ := back.zero_banked LogCap.installed bank zero
       have atE := (here.trans path).trans again
       have next := live_cut atE run halt cut
       have no : ∀ v, Uniform2752.PhysSelect.addrEq (failedStage row) v p →
-          held accepted v = false := fun v eq =>
-        fails v ⟨x,row,t,rfl,rfl,rfl,rfl,here,save,bad,eq⟩
+          held accepted v = false := by
+        intro v eq
+        rw [tag]
+        exact maskExcluded (p := p) (k := failedStage row) link eq
       have off : (maskScan w m pair accepted).failed i (failedStage row) :=
         mask_failure (mark := mark pair) (word := answer (tailEntry w.sk m) w.h)
           (mask := held accepted) (i := i) (selectPhys_some sel).1 no
@@ -139,7 +199,8 @@ theorem maskBank (height : w.P.h = 197) (token : w.P.T = 75723)
 end BankHistory
 
 namespace Installed.Signing
-open BankHistory (maskScan Blocked maskBank)
+open BankHistory (maskScan acceptedAt DispatchCuts maskBank)
+open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External (config)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid)
@@ -152,14 +213,14 @@ theorem Match.maskOpening (x : r.Match d h v B ω i j S) (off : r.selector = non
     (height : v.P.h = 197) (token : v.P.T = 75723)
     (top : evalWithAnswerFn v.h (root scanFull v.sk) = some r.pair)
     (out : evalWithAnswerFn v.h (programs .sign (v.sk,m)) = some z)
-    (fails : ∀ p, Blocked v m r.pair p → held r.accepted p = false)
+    {f : Failures} (tag : r.accepted = acceptedAt f) (cuts : DispatchCuts v m r.pair z f)
     (live : held r.accepted (v.place m z) = true) :
     opening (config r.game) (starts r.salt) (r.digest d h) m = some (issuedKey v m z) := by
   obtain ⟨T,_,_,_,run,halt,buf,_,_⟩ := from_result physicalBootGoal out
   obtain ⟨tree,boot⟩ := (topAgreement v.sk m v.h r.pair top).returned
   obtain ⟨arr,scan,_,_⟩ := boot.arrivedBank top
   exact maskBank v height token top boot run halt buf (x.panel off) r.accepted
-    (x.cells off m) fails live (2^25) (i := 0) rfl arr scan (maskScan v m r.pair r.accepted).start
+    (x.cells off m) tag cuts live (2^25) (i := 0) rfl arr scan (maskScan v m r.pair r.accepted).start
 
 #print axioms Match.maskOpening
 end Installed.Signing

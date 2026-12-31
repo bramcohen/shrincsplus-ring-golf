@@ -78,10 +78,10 @@ theorem Origins.same (o : Origins x h A c L s) (l : Layout h A c s)
   have g : Cache.Growth x.h x.p L L s t := .stay cp keep.body
   exact o.push g (Ledger.move (o.remap g) (Retains.same l e))
 
-theorem Origins.tip
+theorem Origins.tip {oracle : Hash}
     (o : Origins x h A c L s) (l : Layout h A c s)
     (leaf : h.count ≤ j) (hi : j < 2*h.count) (cut : AtTip h c s j)
-    (pos : OfferAt x.p s) (out : Append.BornExtended x.h x.p L M s t u v h.tip (baseAt j) (A j) (c j)) :
+    (pos : OfferAt x.p s) (out : Append.BornExtendedFor x.h oracle x.p L M s t u v h.tip (baseAt j) (A j) (c j)) :
     Origins x h A (bump c j 1) M u := by
   obtain ⟨z,y,back,done,result,_⟩ := out.birth.root.history
   have := Stores.Owner.Heap.width h

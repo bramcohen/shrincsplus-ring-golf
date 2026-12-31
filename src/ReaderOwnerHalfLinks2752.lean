@@ -28,19 +28,19 @@ private theorem packed {w : MachineState}
   exact ⟨(extractWord32_replaceWord32_other _ _).2.trans (extractWord32_replaceWord32_same _ _).1,
     (extractWord32_replaceWord32_same _ _).2⟩
 
-theorem linkBothBorn (q : Hash) (tag : Chain.Header p hdr)
-    (data : MenuData h s t) (cache : Paired L s t) (cold : halfSlot o i k ∉ L)
+theorem linkBothBorn (q : Hash) {g : Hash} (tag : Chain.Header p hdr)
+    (data : SideReads q g p o i k L s t) (cache : Paired L s t) (cold : halfSlot o i k ∉ L)
     (a : Live o.val i.val k.val hdr s) (b : Live o.val i.val k.val hdr t)
     (pcA : s.pc = pc 9) (pcB : t.pc = pc 9)
     (kl : nonce s k.val 0 = l.val) (kr : nonce s k.val 1 = r.val) (hd : degree s 1 ≤ 7) :
-    ∃ u v len M, good q ownerStop (.leaf p) s u len ∧ good q ownerStop (.leaf p) t v len ∧
+    ∃ u v len M, good q ownerStop (.leaf p) s u len ∧ good g ownerStop (.leaf p) t v len ∧
       Paired M u v ∧ Cache.Growth q p L M s u ∧ L ⊆ M ∧ quarterSlot o i 0 l ∈ M ∧ quarterSlot o i 1 r ∈ M ∧
       halfSlot o i k ∉ M ∧ len + credit M ≤ 52 + credit L ∧
       u.pc = pc 61 ∧ v.pc = pc 61 ∧ Hold o.val i.val s u ∧ Hold o.val i.val t v ∧
       Linked o i k l r u ∧ Linked o i k l r v := by
   obtain ⟨x,y,n,N,one,two,mid,g1,sub,live,still,price,leftA,leftB⟩ :=
     QuarterPath.pairedBorn (j := 0) (n := l) q tag data cache cold a b pcA pcB kl hd
-  have next := QuarterPath.heldData data a.ho leftA.hold leftB.hold
+  have next := data.move (QuarterPath.copy leftA.hold.mem a.ho) (QuarterPath.copy leftB.hold.mem a.ho) g1
   have rightKey : nonce x k.val 1 = r.val :=
     (leftA.hold.mem.nonce_eq a.ho a.hk (by decide)).trans kr
   obtain ⟨u,v,m,M,three,four,last,g2,more,right,free,cost,rightA,rightB⟩ :=

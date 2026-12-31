@@ -61,7 +61,12 @@ theorem MatchedRow.run (x : MatchedRow h A c b s j n k r) (oracle : Hash)
   exact ⟨u,p,i,path,trace,bound,back,first,
     back.returned (x.active hi) x.space pc draw x.row x.hit⟩
 
-theorem Sound.matchPair (ok : Sound A c L s t) (oracle : Hash) (pos : Place)
+def JoinAnswers (q g : Hash) (p : Place) :=
+  ∀ {s : MachineState}, (TopHash.header s).toNat % 4096 = 1536 →
+    (s.getMem 0x2008).toNat = Packets.pos p → g (request s) = q (request s)
+
+theorem Sound.matchPair (ok : Sound A c L s t) (oracle : Hash) (pos : Place) {g : Hash}
+    (answers : JoinAnswers oracle g pos)
     (l : MatchedRow h A c b s j n k r) (z : MatchedRow h A c d t j n k r)
     (deep : 4 ≤ j) (hi : j < h.count) (draw : Drawn c j n)
     (room : endAt s j < limitAt s j) (limit : limitAt t j = limitAt s j)
@@ -71,7 +76,7 @@ theorem Sound.matchPair (ok : Sound A c L s t) (oracle : Hash) (pos : Place)
     (tree : t.getMem 0x2008 = s.getMem 0x2008)
     (place : (s.getMem 0x2008).toNat = Packets.pos pos)
     (same : t.getReg .x26 = s.getReg .x26) :
-    ∃ u v, OwnerWalk oracle pos s t u v (7*c j+55) ∧ Sound A (bump c j 1) L u v ∧
+    ∃ u v, OwnerWalkFor oracle g pos s t u v (7*c j+55) ∧ Sound A (bump c j 1) L u v ∧
       Returned h A c s u j n (k+r+1) ∧ Returned h A c t v j n (k+r+1) ∧
       (∃ m flag, HT3.Matched.Table s (c j) m ∧
         WriteAt h A c j s u (oracle (OwnerMatched.request s)) m flag) ∧ v.getReg .x26 = u.getReg .x26 := by
@@ -83,13 +88,14 @@ theorem Sound.matchPair (ok : Sound A c L s t) (oracle : Hash) (pos : Place)
   have eq := op.request ok.book lo hi l.hit.ptr z.hit.ptr header tree
   obtain ⟨m,left,right⟩ := ok.book.tables lo hi l.hit.ptr z.hit.ptr room limit desc
   obtain ⟨u,p,i,path,physicalTrace,bound,one,first,x⟩ := l.run oracle deep hi room left draw
-  obtain ⟨v,q,o,path',trace,le,two,second,y⟩ := z.run oracle deep hi other right draw
-  rw [eq] at two second
+  obtain ⟨v,q,o,path',trace,le,two,second,y⟩ := z.run g deep hi other right draw
+  have tag' : (TopHash.header s).toNat % 4096 = 1536 := by rw [TopHash.header,l.hit.ptr,tag]
+  rw [eq,answers tag' place] at two second
   have twins := ok.book.twins l.hit.ptr z.hit.ptr (by omega) (by omega) first second
   subst q
   have allowed : permitted (.leaf pos) (request t) := by
     rw [eq]
-    exact joinAllowed (by rw [TopHash.header,l.hit.ptr,tag]) place
+    exact joinAllowed tag' place
   refine ⟨u,v,⟨one.stable,two.stable,⟨i,⟨path,[request s],physicalTrace,by
       intro q hq
       rw [List.mem_singleton] at hq

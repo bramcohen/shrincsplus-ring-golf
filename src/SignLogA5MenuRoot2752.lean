@@ -44,14 +44,22 @@ private theorem lowPosition (x y : Word) :
   rw [BitVec.toNat_setWidth,BitVec.toNat_setWidth] at out
   exact out
 
-theorem allowed (pos : OfferAt p s) (g : Args) (l r : Word) :
-    permitted (.leaf p) (query s g l r) := by
+theorem packetRow (pos : OfferAt p s) (g : Args) (l r : Word) :
+    Packets.w0 (query s g l r) % 4096 = 1280 ∧
+    Alias29.U2752.MaskClasses.row2752 (query s g l r) = some (.leaf p) := by
   have w : Packets.w0 (query s g l r) % 4096 = 1280 := by
     rw [Packets.w0,query,query_word 1 le_rfl _ (by decide),words]
     exact lowTag s l r
-  apply Packets.root_permitted p rfl (by omega) (by omega)
+  refine ⟨w,Packets.root_row p rfl (by omega) (by omega) ?_⟩
   rw [Packets.w1,query,query_word 1 le_rfl _ (by decide),words,lowPosition,pos.pos,
     Nat.mod_eq_of_lt (Packets.pos_lt p)]
+
+theorem allowed (pos : OfferAt p s) (g : Args) (l r : Word) :
+    permitted (.leaf p) (query s g l r) := by
+  obtain ⟨tagEq,eq⟩ := packetRow pos g l r
+  exact Packets.permitted_of_some (by omega) eq
+
+#print axioms packetRow
 
 theorem common (la : OfferAt p s) (lb : OfferAt p t) (pair : Paired L s t)
     {x y : Slot h} (a : x ∈ L) (b : y ∈ L) (g : Args) :
@@ -95,15 +103,15 @@ theorem root (q : Hash) (valid : Valid g) (pos : OfferAt p s) (pc : s.pc = 0x6f6
     (left : s.getWord32 (g.link 0) = l.truncate 32)
     (right : s.getWord32 (g.link 1) = r.truncate 32)
     (exit : ¬ Direct.inside Issue.OwnerExit.windows (s.getMem 0x1928 &&& ~~~1#64)) :
-    ∃ t, good q ownerStop (.leaf p) s t 50 ∧ Answer g s t (q (query s g l r)) := by
+    ∃ t, Chain.Listed p q s t 50 [query s g l r] ∧ Answer g s t (q (query s g l r)) := by
   obtain ⟨u,pre,op,atCall,reg,mem,w⟩ := Cached.root_packet_walk pc valid ready hl hr left right
   have before := Walk.ownerSteps oldCode newCode
     (show Walk.ownerCheck rootBlocks 23 s.pc by rw [pc]; decide +kernel) pre le_rfl
   have placed : CodeAt image 0x6f60 Cached.rootCode := newCode.1
   have ecall := (CodeAt.fetch_at placed 23 _ rfl u atCall).trans decode_ecall
-  have call : good q ownerStop (.leaf p) u (writeHash u (q (query s g l r))) 1 := by
+  have call : Chain.Listed p q u (writeHash u (q (query s g l r))) 1 [query s g l r] := by
     rw [← op.input]
-    exact goodHash (by unfold ownerStop; rw [atCall]; decide) ecall op.mode op.valid
+    exact Chain.Listed.hash (by unfold ownerStop; rw [atCall]; decide) ecall op.mode op.valid
       (by rw [op.input]; exact allowed pos g l r)
   obtain ⟨t,post,done,x27⟩ := Cached.answer_walk atCall valid reg (q (query s g l r))
   have start : (writeHash u (q (query s g l r))).pc = 0x6fc0 := congrArg (· + 4) atCall
@@ -113,7 +121,7 @@ theorem root (q : Hash) (valid : Valid g) (pos : OfferAt p s) (pc : s.pc = 0x6f6
   have ret := done.pc.trans (congrArg (· &&& ~~~1#64) (mem _ (.inl (by decide))))
   have first := quiet q p before (by rw [atCall]; decide)
   have last := quiet q p after (by rw [ret]; exact exit)
-  exact ⟨t,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ first call) last,
+  exact ⟨t,(first.trans call).trans last,
     ret,done.ports,done.regs.trans mem.saved,done.root,done.position.trans (mem _ (.inl (by decide))),
     fun z hz away => (done.frame z hz away).trans (mem z hz),
     done.x26.trans w.x26,x27.trans w.x27⟩

@@ -24,8 +24,8 @@ theorem headWrite (h : Hash) (p : Place) (heads : HeadRoom s) (frames : PairedIn
     (low : t.getReg .x13 = s.getReg .x13) (high : t.getReg .x15 = s.getReg .x15)
     (same : headPtr t j = headPtr s j) (room : endAt s j < limitAt s j)
     (table : Buckets s t (cells (headPtr s j)) items ends)
-    (used : ∀ i, ∀ x ∈ items i, ∃ m, m < c j ∧ x = record s j m) :
-    ∃ u v, OwnerWalk h p s t u v 2568 ∧ HeapOnly s u ∧ HeapOnly t v ∧
+    (used : ∀ i, ∀ x ∈ items i, ∃ m, m < c j ∧ x = record s j m) (other : Hash := h) :
+    ∃ u v, OwnerWalk h p s t u v 2568 other ∧ HeapOnly s u ∧ HeapOnly t v ∧
       Appended (loaded (appending d s)) (loaded (appending d t)) u v (ends k) (items k) ∧
       (Accept s (items k) 256 → u.pc = d.seek+576 ∧
         Buckets u v (cells (headPtr s j))
@@ -60,7 +60,7 @@ theorem headWrite (h : Hash) (p : Place) (heads : HeadRoom s) (frames : PairedIn
     by_cases ok : Accept s (items k) 256
     · rw [yes ok]; cases d <;> decide
     · rw [no ok]; cases d <;> decide
-  have walk := OwnerWalk.ordinary h p stores.1.stable stores.2.stable
+  have walk := OwnerWalkFor.ordinary h other p stores.1.stable stores.2.stable
     left right li mr outside out.pc
   refine ⟨u,v,walk,stores.1,stores.2,out,?_,?_⟩
   · intro ok

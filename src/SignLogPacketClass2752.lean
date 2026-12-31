@@ -233,14 +233,21 @@ theorem offer_addr (p : Place) (i : Fin 4) (one : q.1 = 0) (h : w0 q ≠ 3)
 
 /-- An offer packet for digit `i` of `p`: word zero `digit * 4096 + 4 + 256 i` and word one the
 upper digits. -/
-theorem offer_permitted (p : Place) (i : Fin 4) (one : q.1 = 0)
+theorem offer_row (p : Place) (i : Fin 4) (one : q.1 = 0)
     (word0 : w0 q = digit p i * 4096 + (4 + 256 * i.val)) (word1 : w1 q = upperDigits p i) :
-    permitted (addr i.val p) q := by
+    row2752 q = some (addr i.val p) := by
   have h : w0 q ≠ 3 := by omega
-  apply permitted_of_some h
   have e3 := offer_addr p i one h (offer_words p i _ _ word0 word1)
   have c := offer_class (w0 q) (w1 q) (by omega)
   rw [row2752,classify_of one h,c,kindRow,ht_offer,orElse_none,e3,orElse_some]
+
+theorem offer_permitted (p : Place) (i : Fin 4) (one : q.1 = 0)
+    (word0 : w0 q = digit p i * 4096 + (4 + 256 * i.val)) (word1 : w1 q = upperDigits p i) :
+    permitted (addr i.val p) q :=
+  permitted_of_some (by omega) (offer_row p i one word0 word1)
+
+#print axioms offer_row
+#print axioms offer_permitted
 
 /-- The owner position of a place. -/
 def pos (p : Place) : ℕ :=
@@ -290,8 +297,8 @@ theorem ring_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 231)
     | (simp only [placeOf,Option.some.injEq] at e; rw [← e]; exact place)
     | (simp [placeOf] at e)
 
-theorem root_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
-    (kind : w0 q / 256 % 16 = 5) (place : w1 q % 2^48 = pos p) : permitted (addr 0 p) q := by
+theorem root_row (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
+    (kind : w0 q / 256 % 16 = 5) (place : w1 q % 2^48 = pos p) : row2752 q = some (.leaf p) := by
   have h : w0 q ≠ 3 := by omega
   have n1 : w0 q ≠ 0x80003200 := by omega
   have n2 : ¬ w0 q % 2^33 = 0x80003a00 := by omega
@@ -300,14 +307,20 @@ theorem root_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
     dsimp only
     split_ifs <;> (first | rfl | (exfalso; omega))
   unfold cw at c
-  apply owner_permitted p one h (by rw [c]; rfl) (by simp [offerWords,tag])
-  intro n e
-  rw [c] at e
-  simp only [placeOf,Option.some.injEq] at e
-  rw [← e]; exact place
+  have off : offerWords (w0 q) (w1 q) = none := by simp [offerWords,tag]
+  rw [row2752,classify_of one h,c,kindRow,offerAddr2752,offer_of one h,off]
+  change posAddr (w1 q % 2^48) = some (.leaf p)
+  rw [place,pos_addr]
 
-theorem join_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
-    (kind : w0 q / 256 % 16 = 6) (place : w1 q = pos p) : permitted (addr 0 p) q := by
+theorem root_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
+    (kind : w0 q / 256 % 16 = 5) (place : w1 q % 2^48 = pos p) : permitted (addr 0 p) q :=
+  permitted_of_some (by omega) (root_row p one tag kind place)
+
+#print axioms root_row
+#print axioms root_permitted
+
+theorem join_row (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
+    (kind : w0 q / 256 % 16 = 6) (place : w1 q = pos p) : row2752 q = some (.leaf p) := by
   have h : w0 q ≠ 3 := by omega
   have n1 : w0 q ≠ 0x80003200 := by omega
   have n2 : ¬ w0 q % 2^33 = 0x80003a00 := by omega
@@ -317,11 +330,17 @@ theorem join_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
     dsimp only
     split_ifs <;> (first | rfl | (exfalso; omega))
   unfold cw at c
-  apply owner_permitted p one h (by rw [c]; rfl) (by simp [offerWords,tag])
-  intro n e
-  rw [c] at e
-  simp only [placeOf,Option.some.injEq] at e
-  rw [← e]; exact place
+  have off : offerWords (w0 q) (w1 q) = none := by simp [offerWords,tag]
+  rw [row2752,classify_of one h,c,kindRow,offerAddr2752,offer_of one h,off]
+  change posAddr (w1 q) = some (.leaf p)
+  rw [place,pos_addr]
+
+theorem join_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
+    (kind : w0 q / 256 % 16 = 6) (place : w1 q = pos p) : permitted (addr 0 p) q :=
+  permitted_of_some (by omega) (join_row p one tag kind place)
+
+#print axioms join_row
+#print axioms join_permitted
 
 
 end

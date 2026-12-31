@@ -72,9 +72,9 @@ theorem retryOfBack (back : Back l t 0) : RetryCut t .owner 49 := by
   | five => exact .zero .owner5 back.1 back.2
   | six => exact .zero .owner6 back.1 back.2
 
-theorem OfferAgreement.paired (agree : OfferAgreement s u)
+theorem OfferAgreement.pairedBack (agree : OfferAgreement s u)
     (first : response l s t (h (query s))) (second : response l u v (h (query u))) :
-    (RetryCut t .owner 49 ∧ RetryCut v .owner 49) ∨
+    (Back l t 0 ∧ Back l v 0) ∨
     (Done l s t (h (query s)) ∧ Done l u v (h (query u)) ∧
       ((t.getReg .x10 = 1 ∧ v.getReg .x10 = 1) ∨ (Resume l s t ∧ Resume l u v ∧ status s (h (query s)) = 0))) := by
   have x := first.casesAt
@@ -89,7 +89,18 @@ theorem OfferAgreement.paired (agree : OfferAgreement s u)
   · rw [if_pos again] at x y
     exact .inr ⟨x.1,y.1,.inr ⟨x.2.1,y.2.1,x.2.2⟩⟩
   rw [if_neg again] at x y
-  exact .inl ⟨retryOfBack x,retryOfBack y⟩
+  exact .inl ⟨x,y⟩
+
+theorem OfferAgreement.paired (agree : OfferAgreement s u)
+    (first : response l s t (h (query s))) (second : response l u v (h (query u))) :
+    (RetryCut t .owner 49 ∧ RetryCut v .owner 49) ∨
+    (Done l s t (h (query s)) ∧ Done l u v (h (query u)) ∧
+      ((t.getReg .x10 = 1 ∧ v.getReg .x10 = 1) ∨ (Resume l s t ∧ Resume l u v ∧ status s (h (query s)) = 0))) := by
+  rcases agree.pairedBack first second with ⟨x,y⟩|other
+  · exact .inl ⟨retryOfBack x,retryOfBack y⟩
+  · exact .inr other
+
+#print axioms OfferAgreement.pairedBack
 
 #print axioms agreementOfCells
 #print axioms OfferAgreement.statusEq

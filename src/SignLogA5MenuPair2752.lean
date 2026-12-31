@@ -26,14 +26,16 @@ variable {tip : Word} {f a n : ℕ}
 private theorem spillCopy (x : Probe.Spill s t) : KeptCopy s t :=
   ⟨fun z hz => x z (by omega),fun z _ _ => x z (.inr (by omega))⟩
 
-structure ResultPair (q : Hash) (L : Finset (Slot h)) (s t u v : MachineState)
+structure ResultPairFor (q z : Hash) (L : Finset (Slot h)) (s t u v : MachineState)
     (tip : Word) (f a n : ℕ) : Prop where
   cache : Paired L u v
-  calls : ∃ a' b', OwnerMenu.Back q s a' u tip f a n ∧ OwnerMenu.Back q t b' v tip f a n ∧
-    OwnerMenu.reply q t b' f a n = OwnerMenu.reply q s a' f a n
+  calls : ∃ a' b', OwnerMenu.Back q s a' u tip f a n ∧ OwnerMenu.Back z t b' v tip f a n ∧
+    OwnerMenu.reply z t b' f a n = OwnerMenu.reply q s a' f a n
   links : ∃ x ∈ L, ∃ y ∈ L, 20 ≤ x.2.val ∧ 20 ≤ y.2.val ∧
     ptr (OwnerMenu.args s f a n) s 0 = addrOf x ∧ ptr (OwnerMenu.args t f a n) t 0 = addrOf x ∧
     ptr (OwnerMenu.args s f a n) s 1 = addrOf y ∧ ptr (OwnerMenu.args t f a n) t 1 = addrOf y
+
+abbrev ResultPair (q : Hash) := ResultPairFor (h := h) q q
 
 theorem run (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
     (la : OfferAt p s) (lb : OfferAt p t) (e : OwnerMenu.Entry s tip f a n)
@@ -65,8 +67,8 @@ theorem run (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
   obtain ⟨v,two,Y⟩ := root q e'.valid rightPos V.pc V.ready hl hr V.left V.right (exit e' B V)
   obtain ⟨x₁,y₁⟩ := selectors e A U
   obtain ⟨x₂,y₂⟩ := selectors e' B V
-  refine ⟨u,v,29+m+50,M,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ first left) one,
-    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ second right) two,
+  refine ⟨u,v,29+m+50,M,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ first.goodPath left) one.goodPath,
+    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ second.goodPath right) two.goodPath,
     ⟨post.move (X.keep e.valid M) (Y.keep e'.valid M),
       ⟨l,r,back e A U X,back e' B V Y,?_⟩,x,hx,y,hy,dx,dy,x₁,x₂,y₁,y₂⟩,sub,by omega⟩
   unfold OwnerMenu.reply Menu.rootRequest

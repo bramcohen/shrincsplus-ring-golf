@@ -34,18 +34,26 @@ theorem Front.offers {x : Paid} {d w u a b : MachineState} {y : ℕ}
   exact ⟨left,(congrArg BitVec.toNat f.pair.offer.tag).trans left.tag,
     (congrArg BitVec.toNat f.pair.offer.pos).trans left.pos⟩
 
-theorem OfferAt.allowed (a : OfferAt p s) : permitted (.leaf p) (query s) := by
+theorem OfferAt.packetRow (a : OfferAt p s) : Packets.w0 (query s) % 256 = 4 ∧
+    Alias29.U2752.MaskClasses.row2752 (query s) = some (.leaf p) := by
   have lim := p.1.isLt
-  apply Packets.offer_permitted p 0 rfl
-  · rw [Packets.w0,query,query_word 1 le_rfl _ (by decide),words,BitVec.toNat_or,
+  have low : Packets.w0 (query s) = p.1.val * 4096 + 4 := by
+    rw [Packets.w0,query,query_word 1 le_rfl _ (by decide),words,BitVec.toNat_or,
       BitVec.toNat_shiftLeft,a.tag,Nat.shiftLeft_eq,Nat.mod_eq_of_lt (by omega)]
     change (p.1.val * 2^12 ||| 4) = p.1.val * 4096 + 4
     rw [← Nat.shiftLeft_eq,← Nat.shiftLeft_add_eq_or_of_lt (show 4 < 2^12 by decide)]
     rfl
-  · rw [Packets.w1,query,query_word 1 le_rfl _ (by decide),words,BitVec.toNat_ushiftRight,
-      Nat.shiftRight_eq_div_pow,a.pos,Packets.pos]
-    change _ = p.2.1.val + 1024 * (p.2.2.1.val + 512 * p.2.2.2.val)
-    omega
+  refine ⟨by omega,Packets.offer_row p 0 rfl low ?_⟩
+  rw [Packets.w1,query,query_word 1 le_rfl _ (by decide),words,BitVec.toNat_ushiftRight,
+    Nat.shiftRight_eq_div_pow,a.pos,Packets.pos]
+  change _ = p.2.1.val + 1024 * (p.2.2.1.val + 512 * p.2.2.2.val)
+  omega
+
+theorem OfferAt.allowed (a : OfferAt p s) : permitted (.leaf p) (query s) := by
+  obtain ⟨tagEq,eq⟩ := a.packetRow
+  exact Packets.permitted_of_some (by omega) eq
+
+#print axioms OfferAt.packetRow
 
 #print axioms OfferAt.move
 #print axioms Front.offers
@@ -65,14 +73,14 @@ set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
 open Uniform2752.Digest (Place)
-open TargetStages.Retry.A5 (good goodHash goodTrans drySteps OfferAt)
+open TargetStages.Retry.A5 (Chain drySteps OfferAt)
 open Callback (drawn Done status Away Returned Back)
 variable {p : Place} {l : Tree} {s : MachineState} {h : Hash}
 
 theorem enterGood (loc : OfferAt p s) (h : Hash) (pc : s.pc = l.base)
     (ctrl : s.getReg .x3 = 0x100000) (sp : s.getReg .x2 = 0x18d0)
     (more : count s ≠ 0) (pair : Pair (regs s)) :
-    ∃ u, good h ownerStop (.leaf p) s u 40 ∧ Answered l s u (h (query s)) := by
+    ∃ u, Chain.Listed p h s u 40 [query s] ∧ Answered l s u (h (query s)) := by
   obtain ⟨u,pre,pos,_,_,_,_,_⟩ := check pc ctrl
   obtain ⟨t,all,called⟩ := submit pc ctrl more pair
   obtain ⟨c,run⟩ := Walk.remove (j := 20) pre all rfl
@@ -92,14 +100,14 @@ theorem enterGood (loc : OfferAt p s) (h : Hash) (pc : s.pc = l.base)
   have fetchCall : fetch image (packet t) = some (.base .ECALL) :=
     (CodeAt.fetch_at words 17 0x73 rfl _ atHash).trans rfl
   have valid := loc.allowed
-  have ask := goodHash (h := h) (a := .leaf p) go fetchCall op.mode op.valid
+  have ask := Chain.Listed.hash (q := h) (p := p) go fetchCall op.mode op.valid
     (by rw [op.input]; exact valid)
   rw [op.input] at ask
   have ordinary := drySteps path ((a.trans b).trans d)
-  exact ⟨_,goodTrans _ _ _ _ _ _ _ _ ⟨path,[],ordinary.2,by simp⟩ ask,called.answered _⟩
+  exact ⟨_,(Chain.Listed.empty (p := p) path ordinary.2).trans ask,called.answered _⟩
 
 theorem Ready.goodBody (loc : OfferAt p s) (ready : Ready l s) (h : Hash) :
-    ∃ v i, good h ownerStop (.leaf p) s v i ∧ i ≤ 12240 ∧
+    ∃ v i, Chain.Listed p h s v i [query s] ∧ i ≤ 12240 ∧
       (¬ drawn s (h (query s)) → i ≤ 113) ∧
       Signer.Scan.Stores.OwnerOffer.Callback.Returned l s v (h (query s)) := by
   obtain ⟨u,first,out⟩ := enterGood loc h ready.pc ready.ctrl ready.sp ready.more ready.pair
@@ -108,7 +116,7 @@ theorem Ready.goodBody (loc : OfferAt p s) (ready : Ready l s) (h : Hash) :
   have bound := run.le_cycles
   have body := SignerLog.Scan.TargetStages.Issue.OwnerExit.stopped h run
     (by rw [r.pc]; cases l <;> decide)
-  exact ⟨v,_,goodTrans _ _ _ _ _ _ _ _ first ⟨body,[],(drySteps body run).2,by simp⟩,
+  exact ⟨v,_,first.trans (Chain.Listed.empty body (drySteps body run).2),
     by omega,fun no => by have := cheap no; omega,r⟩
 
 #print axioms enterGood

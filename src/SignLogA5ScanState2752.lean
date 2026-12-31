@@ -38,9 +38,9 @@ theorem scanControl (a : Control x s) (f : Deep.Outcome h s u j n k result) (bou
   ⟨(f.change.regs .x3 (by decide)).trans a.ctrl,
     (f.change.outside bound _ (by decide)).trans a.link⟩
 
-theorem Both.scan (w : Both x A c L s t) (lo : 1 < j) (hi : j < h.count)
+theorem BothFor.scan {D : MenuRelation} [MenuMoves D] (w : BothFor D x A c L s t) (lo : 1 < j) (hi : j < h.count)
     (f : Deep.Outcome h s u j n k result) (g : Deep.Outcome h t v j n k result) :
-    Both x A c L u v := by
+    BothFor D x A c L u v := by
   have := width h
   have bound : j < 128 := by omega
   have a := scanUpdate bound f.change
@@ -49,7 +49,7 @@ theorem Both.scan (w : Both x A c L s t) (lo : 1 < j) (hi : j < h.count)
     ⟨w.ok.book.scan lo.le hi f g,
     w.ok.fit.transport w.ok.book.left (fun z hz => f.change.outside bound z (by omega))⟩,
     ⟨w.ctx.desc.move (Transfer.scan bound f.change) (Transfer.scan bound g.change),
-      w.ctx.data.move (scanCopy f bound) (scanCopy g bound)⟩,
+      MenuMoves.move w.ctx.data (scanCopy f bound) (scanCopy g bound)⟩,
     w.dir.scan w.ok.book.left bound f.change g.change,headUpdate w.heads a,
     f.active w.left lo.le hi,g.active w.right lo.le hi,w.space.update a,w.other.update b,
     scanControl w.ctrl f bound,scanControl w.ctrl' g bound,?_,?_⟩
@@ -63,9 +63,9 @@ theorem scanRoom (a : Update s u j 0) (room : endAt s j < limitAt s j) :
   have eq : limitAt u j = limitAt s j := congrArg BitVec.toNat (a.field a.bound 8 (.inl rfl))
   simpa [eq,a.finish] using room
 
-structure MatchCut (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
+structure MatchCutFor (D : MenuRelation) (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
     (s t : MachineState) (j n k r : ℕ) : Prop where
-  both : Both x A c L s t
+  both : BothFor D x A c L s t
   deep : 1 < j
   hi : j < h.count
   room : endAt s j < limitAt s j
@@ -74,9 +74,9 @@ structure MatchCut (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
   rest : Resting h A c s t j
   rows : ∃ b d, MatchedRow h A c b s j n k r ∧ MatchedRow h A c d t j n k r
 
-structure Scanning (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
+structure ScanningFor (D : MenuRelation) (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
     (s t : MachineState) (j n k B : ℕ) : Prop where
-  both : Both x A c L s t
+  both : BothFor D x A c L s t
   deep : 1 < j
   hi : j < h.count
   room : endAt s j < limitAt s j
@@ -87,8 +87,11 @@ structure Scanning (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
   right : Lazy.Row t j n k
   balance : Reserve.ScanBalance A c L s j n k B
 
+abbrev MatchCut (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) := MatchCutFor MenuData x A c L
+abbrev Scanning (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) := ScanningFor MenuData x A c L
+
 #print axioms scanCopy
 #print axioms scanControl
-#print axioms Both.scan
+#print axioms BothFor.scan
 #print axioms scanRoom
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

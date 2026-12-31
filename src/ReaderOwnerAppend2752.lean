@@ -22,14 +22,14 @@ open Uniform2752.Digest (Place)
 variable {q : Hash} {h : Owner.Height} {L M : Finset (Slot h)} {d : Place}
   {s' t' u' v' : MachineState}
 
-theorem commitPairBorn (e : Entry s p f a n) (e' : Entry t p f a n)
+theorem commitPairBorn {oracle : Hash} (e : Entry s p f a n) (e' : Entry t p f a n)
     (rows : Rows L s t a n) (sub : L ⊆ M)
     (pass : s.getReg .x7 = 0) (pass' : t.getReg .x7 = 0)
     (twins : t.getReg .x26 = s.getReg .x26)
-    (pair : Sides.ResultPair q M s t u' v' p f a n) (d : Place)
-    (joint : Sides.Joint q d L M s t u' v' p f a n) :
-    ∃ x y m, good q Issue.ownerStop (.leaf d) u' x m ∧ good q Issue.ownerStop (.leaf d) v' y m ∧
-      BornExtended q d L M s t x y p f a n ∧ m ≤ 7*n+9 := by
+    (pair : Sides.ResultPairFor q oracle M s t u' v' p f a n) (d : Place)
+    (joint : Sides.Joint q oracle d L M s t u' v' p f a n) :
+    ∃ x y m, good q Issue.ownerStop (.leaf d) u' x m ∧ good oracle Issue.ownerStop (.leaf d) v' y m ∧
+      BornExtendedFor q oracle d L M s t x y p f a n ∧ m ≤ 7*n+9 := by
   obtain ⟨u,v,l,r,eq,grow,root,stable⟩ := joint
   have same := samePlan rows eq
   obtain ⟨x,run,dx,X,xpc⟩ := resume (d := d) e l pass
@@ -62,15 +62,17 @@ theorem commitPairBorn (e : Entry s p f a n) (e' : Entry t p f a n)
     | none => exact twins
     | some _ => rfl
 
-theorem runBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
+theorem runBorn (q : Hash) {oracle : Hash} {o : Fin h.count}
+    (data : Sides.ProbeReads q oracle d (args s f a n) o L s t)
+    (answers : Sides.RootAnswers q oracle d) (cache : Paired L s t)
     (la : OfferAt d s) (lb : OfferAt d t) (e : Entry s p f a n) (e' : Entry t p f a n)
-    (same : args t f a n = args s f a n) {o : Fin h.count}
+    (same : args t f a n = args s f a n)
     (owner : (args s f a n).owner.toNat = o.val)
     (rows : Rows L s t a n) (pass : s.getReg .x7 = 0) (pass' : t.getReg .x7 = 0)
     (twins : t.getReg .x26 = s.getReg .x26) :
-    ∃ x y len M, good q Issue.ownerStop (.leaf d) s x len ∧ good q Issue.ownerStop (.leaf d) t y len ∧
-      BornExtended q d L M s t x y p f a n ∧ L ⊆ M ∧ len + credit M ≤ 264 + 7*n + credit L := by
-  obtain ⟨u,v,m,M,first,second,pair,joint,sub,price⟩ := Sides.runBorn q data cache la lb e e' same owner
+    ∃ x y len M, good q Issue.ownerStop (.leaf d) s x len ∧ good oracle Issue.ownerStop (.leaf d) t y len ∧
+      BornExtendedFor q oracle d L M s t x y p f a n ∧ L ⊆ M ∧ len + credit M ≤ 264 + 7*n + credit L := by
+  obtain ⟨u,v,m,M,first,second,pair,joint,sub,price⟩ := Sides.runBorn q data answers cache la lb e e' same owner
   obtain ⟨x,y,k,l,r,out,bound⟩ := commitPairBorn e e' rows sub pass pass' twins pair d joint
   exact ⟨x,y,m+k,M,goodTrans _ _ _ _ _ _ _ _ first l,goodTrans _ _ _ _ _ _ _ _ second r,
     out,sub,by omega⟩

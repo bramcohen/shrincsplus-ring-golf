@@ -1,6 +1,6 @@
 import Uniform2752NonceSeedKey
 
-/-! Discharge every row equation for the physical signer search. See NonceCount2752.md. -/
+/-! Discharge every row equation for the physical signer search. See NonceBeforeOwner2752.md. -/
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
 open Finset
 open scoped Classical
@@ -54,19 +54,35 @@ theorem rowNodeAt (p : Position) (u : Loc → Lab) (j i : ℕ)
   have eq : (⟨i%2049,Nat.mod_lt _ (by decide)⟩ : Site) = ⟨i,hi⟩ := Fin.ext (Nat.mod_eq_of_lt hi)
   rw [rowNodes,dif_pos hj,eq]
 
-theorem signerRows {d' w' z' : MachineState} (ret : Retained x d' w' z' s t)
-    (f : Front x d w₀ y u z a b) (launch : Launch x d w₀)
-    (meta : Stores.RingMeta.Ordinary z m) :
-    RowRead.AllRows x.h ret.a m
+open _root_.Alias29.U2752.Signer.Scan.Attached.Route (height)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (Packets)
+open Stores.RingMeta (slot item read_digits)
+open Uniform2754.Calls (cap)
+
+theorem signerRows (f : Front x d w₀ y u z a b) (meta : Stores.RingMeta.Ordinary z m) :
+    RowRead.AllRows x.h (height x.p).value.toNat (Stores.RingMeta.header z) m
       (rowNodes (widen (packed x.p)) (U (sampled x.sk x.h) x.h)) := by
-  have head : (Unpack.tag ret.a).toNat = 231+(widen (packed x.p)).val*2^8 :=
-    physicalHeader (p := x.p) (H := Unpack.tag ret.a) (ret.rowHeader f)
-  have par := RowRead.params ret f launch meta
-  constructor
+  have head : (Stores.RingMeta.header z).toNat = 231+(widen (packed x.p)).val*2^8 := by
+    apply physicalHeader (p := x.p)
+    have lim := Packets.pos_lt x.p
+    change (Stores.RingMeta.header z).toNat = 256 * Packets.pos x.p + 231
+    rw [Stores.RingMeta.header,BitVec.toNat_or,BitVec.toNat_shiftLeft,
+      Nat.shiftLeft_eq,RingRows.ringPosition f.ring,Nat.mod_eq_of_lt (by omega)]
+    change (Packets.pos x.p * 2^8 ||| 231) = _
+    rw [← Nat.shiftLeft_eq,← Nat.shiftLeft_add_eq_or_of_lt (show 231 < 2^8 by decide),
+      Nat.shiftLeft_eq]
+    omega
+  refine ⟨meta.head,meta.pad,?_,?_,?_⟩
+  · intro j hj
+    have sm : cap j < 2^8 := by unfold cap; split_ifs <;> decide
+    rw [RingRows.degree,Forward.rowCap,if_neg hj.ne,if_neg hj.ne]
+    change (extractByte (m.getMem (slot j)) 5).toNat = _
+    rw [meta.saved j (by omega),item,(read_digits _ _ _ _ _ _).1,
+      f.ring.parameters.caps j hj,BitVec.toNat_ofNat,Nat.mod_eq_of_lt sm]
   · intro i hi state port
     have sm := hi.trans_le (RingRows.width_max _ _)
     let c : Site := ⟨i,sm⟩
-    have e := portRead x.h x.sk _ _ head c port par.head par.pad (portKey f meta port)
+    have e := portRead x.h x.sk _ _ head c port meta.head meta.pad (portKey f meta port)
     rw [e,rowNodeAt _ _ 45 i (by decide) sm]
     exact seedClose (sampled x.sk x.h) x.h head c
   · intro j lo lt i hi
