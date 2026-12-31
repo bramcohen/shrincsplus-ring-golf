@@ -2212,3 +2212,8 @@ sha256 = "71ffd544cd17ccff8390d2a6cbfa1cbc52029f3b9092befb614354112760b7c3"
 note = "TerminalPacked2752.md"
 line_count = 2
 sha256 = "d6eb7d990160fc6951444a9d82f0db5d759adbecfa0d717db688077858aa9a20"
+
+[InteriorPool2752]
+note = "InteriorPool2752.md"
+line_count = 2
+sha256 = "39d61e3b530d2e9aa6f81dffe485ec6ea91f2938b0030420f8e8cc9859a35c2e"
