@@ -49,7 +49,7 @@ structure LeafReturn (sk : SecretKey) (h : Hash) (z w : MachineState) (n c : Nat
 /-- Start at the loaded image. The parent sees the untouched caller workspace
 and zero path padding on the very run that supplies all the retained marks. -/
 theorem loaded_signer_leaves (sk : SecretKey) (msg : Message) (h : Hash) :
-    let z := initialState images2752 .sign (sk,msg)
+    let z := initialState legacy2752 .sign (sk,msg)
     ∃ w i j, Runs .sign h z w i j 380724 ∧ i ≤ 31226469 ∧ j ≤ 89047881 ∧
       First sk h w ∧ Retained.Range h z w 0 389340 i ∧ Root.Workspace z w ∧
       SamePads z w ∧ ZeroPads w ∧ LeafReturn sk h z w i j := by
@@ -125,7 +125,7 @@ theorem loaded_signer_leaves (sk : SecretKey) (msg : Message) (h : Hash) :
     omega
 
 theorem loaded_signer_pads (sk : SecretKey) (msg : Message) (h : Hash) :
-    let z := initialState images2752 .sign (sk,msg)
+    let z := initialState legacy2752 .sign (sk,msg)
     ∃ w i j, Runs .sign h z w i j 380724 ∧ i ≤ 31226469 ∧ j ≤ 89047881 ∧
       First sk h w ∧ Retained.Range h z w 0 389340 i ∧ Root.Workspace z w ∧
       SamePads z w ∧ ZeroPads w := by
