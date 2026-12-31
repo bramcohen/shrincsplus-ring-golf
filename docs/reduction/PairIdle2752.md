@@ -1,5 +1,12 @@
 # How much time can reordering recover?
 
+**Scalar memory screen failed.** At 007627568d the queue lead
+reported interpreter memory exceptions under `lean -M 16000`
+for ScalarCellsC after 1,603 user s and ScalarCellsE after 1,402
+user s. Both unsplit modules remain blocked pending measured W11
+replacements. The older timing figures below retain their historical
+meaning. See [the affected bundles](ScalarScreen2752.md).
+
 **Peak inputs superseded.** Historical Product observations exceed
 the memory estimates used here. All intervals below describe
 the supplied model only. Recheck memory on the actual rewritten

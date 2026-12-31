@@ -1,5 +1,12 @@
 # Bundles and the critical path
 
+**Scalar memory screen failed.** At 007627568d the queue lead
+reported interpreter memory exceptions under `lean -M 16000`
+for ScalarCellsC after 1,603 user s and ScalarCellsE after 1,402
+user s. Both unsplit modules remain blocked pending measured W11
+replacements. The older timing figures below retain their historical
+meaning. See [the affected bundles](ScalarScreen2752.md).
+
 This is a size and dependency model for S in the
 [resource ledger](ResourceLedger2752.md). It leaves the Lean files
 unchanged. The proposal puts 8,695 modules into 780 bundles and saves
