@@ -1,4 +1,4 @@
-import Uniform2752InteriorBandSieveBinsTab
+import BinDifferences2752
 
 /-! `bins(33)` as Python prints it, by `(M, eta)`, with the check that it
 holds the reference `bins 33`. -/
@@ -9,8 +9,8 @@ open Uniform2752InteriorBandSieveBinsTab
 set_option Elab.async false
 set_option maxRecDepth 100000
 
-noncomputable def rows : Rows := [
-]
+set_option maxHeartbeats 120000000
+noncomputable def rows : Rows := (eval% replayRows 33 0 "")
 
 theorem good00 : goodE 33 rows 0 0 = true := by decide +kernel
 
@@ -43,5 +43,16 @@ theorem rows_good : good 33 rows := by
   · exact good20
   · exact good21
   · exact good22
+
+#print axioms good00
+#print axioms good01
+#print axioms good02
+#print axioms good10
+#print axioms good11
+#print axioms good12
+#print axioms good20
+#print axioms good21
+#print axioms good22
+#print axioms rows_good
 
 end Uniform2752InteriorBandSieveBinsData33

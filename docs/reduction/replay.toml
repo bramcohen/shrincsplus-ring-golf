@@ -2112,3 +2112,124 @@ missing = "The S task list, graph, supplier blobs and recorded main reference in
 [SyntaxReach2752]
 note = "SyntaxReach2752.md"
 missing = "The frozen S, signer, support, main scan and command manifests are external inputs"
+
+[MinimalReplay2752]
+note = "MinimalReplay2752.md"
+needs = ["git"]
+commits = [
+    "027fe2d8420f1a2b85bbc220dced730450510188",
+]
+line_count = 8
+sha256 = "29f00a0f9cb1d951df8f18fce10b0e1d7923c287a5d37bc2ebf9bd02ab51fc67"
+
+[AggregateReplay2752]
+note = "AggregateReplay2752.md"
+needs = ["git"]
+commits = [
+    "027fe2d8420f1a2b85bbc220dced730450510188",
+]
+line_count = 1
+sha256 = "a2e39d31b644d568d621fa3d68db03164686744189e984631caa7658282b9e80"
+
+[BinDifferences2752]
+note = "BinDifferences2752.md"
+needs = ["git"]
+commits = [
+    "027fe2d8420f1a2b85bbc220dced730450510188",
+]
+line_count = 6
+sha256 = "e9dec52818719bf526d7e4241bb0f2e5511425ad852124215d996c7497b50054"
+
+[CacheOverlay2752]
+note = "CacheOverlay2752.md"
+needs = ["git"]
+commits = [
+    "4154bdc7908684cec784815e6ff61b2a8e670e0d",
+    "50e11beb72069d3c7454204fe23b4a314ee07e95",
+    "d1d43930d9e1b86af68c696c4b049604eab3ebcf",
+]
+line_count = 3
+sha256 = "649be2def10a6009da64634c029127fe1fa93d1a5e3e2d5d38e1da6b7448cfed"
+
+[CacheWeights2752]
+note = "CacheWeights2752.md"
+needs = ["git"]
+commits = [
+    "cee444f0abf4f09f2509f38dac20fcf8d441ef0a",
+]
+line_count = 1
+sha256 = "6dde43e717eacad7cc52ba88255f848f5ee1258c06e293a66e5e6a048a7319d1"
+
+[CachePowers2752]
+note = "CachePowers2752.md"
+needs = ["git"]
+commits = [
+    "cee444f0abf4f09f2509f38dac20fcf8d441ef0a",
+]
+line_count = 1
+sha256 = "ef175cb043da8a33703384116dd1153ffb08beaedddce5ee8a45f6380e66739c"
+
+[ImageOverlay2752]
+note = "ImageOverlay2752.md"
+needs = ["git"]
+commits = [
+    "027fe2d8420f1a2b85bbc220dced730450510188",
+]
+line_count = 3
+sha256 = "779bd86215a24bef935f0a54d3005c3bec3f3d80128244e7fd5fdb5ad8d3cf95"
+
+[FrontReplayPrice2752]
+note = "FrontReplayPrice2752.md"
+needs = ["git"]
+commits = [
+    "027fe2d8420f1a2b85bbc220dced730450510188",
+    "2e65da081bdc9617c777514706c11aac20b969ec",
+    "4154bdc7908684cec784815e6ff61b2a8e670e0d",
+    "92cc77e0c6a61b92312aa6ad0321090a3cb8de71",
+    "c1bcd2d8137b7d35120cc30e9c69c79dd86bf7bf",
+    "d1d43930d9e1b86af68c696c4b049604eab3ebcf",
+]
+line_count = 9
+sha256 = "386455b6e9bf96a34d67fe89884ebb51161d2b39041147887eb8d04fee381906"
+
+[ShortPrice2752]
+note = "ShortPrice2752.md"
+needs = ["git"]
+commits = [
+    "027fe2d8420f1a2b85bbc220dced730450510188",
+    "2e65da081bdc9617c777514706c11aac20b969ec",
+    "4154bdc7908684cec784815e6ff61b2a8e670e0d",
+    "50e11beb72069d3c7454204fe23b4a314ee07e95",
+    "91aa568cd875c6378773701e7a852d6214424301",
+    "92cc77e0c6a61b92312aa6ad0321090a3cb8de71",
+    "c1bcd2d8137b7d35120cc30e9c69c79dd86bf7bf",
+    "d1d43930d9e1b86af68c696c4b049604eab3ebcf",
+    "e26b605c14e993221cef2c4a08e3915de5367c5a",
+]
+line_count = 19
+sha256 = "d2bccd24681b5723414942da3ad20938282b7dd6f4d78d0587459fd9290d7022"
+
+[SlicePrice2752]
+note = "SlicePrice2752.md"
+needs = ["git"]
+commits = [
+    "027fe2d8420f1a2b85bbc220dced730450510188",
+    "2d59c8c6ef3d419fbc3a041acfd11c82ca49b62f",
+    "2e65da081bdc9617c777514706c11aac20b969ec",
+    "4154bdc7908684cec784815e6ff61b2a8e670e0d",
+    "50e11beb72069d3c7454204fe23b4a314ee07e95",
+    "679b0edb638e832881fac597407f538ada45a526",
+    "6d697075584129125c34cf517c19634b0e3bc106",
+    "80eebe9a3b5f0e231689970d78d2438123545143",
+    "91aa568cd875c6378773701e7a852d6214424301",
+    "92cc77e0c6a61b92312aa6ad0321090a3cb8de71",
+    "c1bcd2d8137b7d35120cc30e9c69c79dd86bf7bf",
+    "d1d43930d9e1b86af68c696c4b049604eab3ebcf",
+    "e26b605c14e993221cef2c4a08e3915de5367c5a",
+]
+line_count = 26
+sha256 = "efabc46d4fdd1038912841cb14fd7796ba56bd34bdfa3215376be17e6978e2b2"
+
+[NextFive2752]
+note = "NextFive2752.md"
+missing = "the frozen hand-source inventory, role report and IssuedRoots2752.py"
