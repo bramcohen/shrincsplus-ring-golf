@@ -108,3 +108,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.82 | Collapse equal terminal guard reads inside contracts after W21.63 | 3 | astra-w21 | high | cd573c2b1 ReaderGuardContract2752.md | 0 | +18000 | −150 |
 | W21.83 | Extend Product batches to ten and nine cells after W21.82 with seven low paired slots | 3 | astra-w21 | high | 3e892d9cb ReaderTen2752.md | 0 | +12000 | −500 |
 | W21.84 | Combine both widened Product runs after W21.83 with cap 22 contracts | 3 | astra-w21 | high | ff1d7f888 ReaderNineteen2752.md | 0 | +18000 | −600 |
+| W21.85 | Test WholeBatch half coverage and WSR283 all-45 timing jointly after Product cuts | 2 | astra-w21 | high | 4b561a0c9 ReaderCoverage2752.md | 0 | 0 | 0 |
