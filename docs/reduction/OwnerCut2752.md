@@ -116,3 +116,46 @@ or notation dependencies. Queue the edited modules, ShiftDeck,
 RetainWalkInputs2752, RetainAssembly under Uniform2752, the live
 Walk suppliers and both security roots before accepting either cut.
 Recheck any new supplier's use of the deleted special menu.
+
+## Integrated census correction at SourceFinalCheck2752
+
+Use this section for StepCensus2752 rows 6.1.2 through 6.1.4.
+The 159-name result above was scoped to the seven roots. The final
+numerator supplier also imports LanePolynomial in SourceSleepIndex2752,
+SourceThermalSeries2752 and SourceWideDigit2752. Keep LanePolynomial,
+LaneLift **and all of LaneCore**. LaneLift.sharedMix mentions mixCore.
+For OW replace only the LaneCore import by Sparse and insert
+whenHigh as above. Sparse already uses HistU16B8N1.catalogue,
+finalCost and maskSlot in directRank. For the fallback keep the
+original LaneCore and dependencies unchanged.
+
+| ID | Stage | Owner | Evidence | μG | Incremental B | CPU s |
+|---|---|---|---|---:|---:|---:|
+| 10.10.27 OW | paper, high | astra-w20 | WalkUnion2752.py, 157 names | 0 | −380000 | −515.97 − 90r |
+| 10.10.28 alternative | paper, high | astra-w20 | same, 123 names | 0 | −125000 | −329.91 − 74r |
+
+Restoring these two files costs 7994 raw B, 5835 excluding setup.
+Reduce the two reserves to 39209 and 29170 respectively, with
+unchanged SS11 debit. The 157 and 123 names alone would remove
+14 or 7 whole LB bundles. Do not independently add those counts
+to other cuts without rechecking the actual bundle union.
+
+Run python3 -I -B docs/reduction/scripts/WalkUnion2752.py with
+the same two inputs as OwnerCut2752.py. Start at the two S roots
+and SourceFinalCheck2752 from 275c88ebb. Use S edges inside S,
+including recovered sources. Else use source lines in 339386afd
+with missing files supplied by 275c88ebb. Recompute the whole
+union after each edit. The output columns after the label give
+name count, raw S bytes, residual CPU, untimed S count, non-S
+tracked bytes, non-S absent names and sorted LF name digest.
+The script charges all warm helpers for OW. The emitted OW digest
+is `657af4686ea984fdadb1e403f84b15378672b0c45bbbb4f1da912ba8acf87736`.
+
+This confirms the CW3 replacement to 10.10.26 at 20 S names,
+44991 B raw and 163.97 + r residual seconds. The PX and WF sets
+in 10.10.49 and 10.10.64 keep their earlier digests. The remaining
+non-S footprint includes 766 tracked sources of 2620229 raw bytes
+and ten absent sources before partial edits, wrappers, restored
+settings or other packing. This is an inventory, not a new charge
+against an existing supplier estimate. Reconcile by file, since
+some of these names may appear in other supplier budgets.
