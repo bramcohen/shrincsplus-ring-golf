@@ -76,11 +76,19 @@ def restore(s):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--check-source', action='store_true')
     args = parser.parse_args()
     original = originals()
     text = generate(original)
     assert restore(text) == original
     assert hashlib.sha256(text.encode()).hexdigest() == PIN
+    if args.check_source:
+        source = (SRC / 'ExactMaskThreshold2752.lean').read_text()
+        data = codec['decode'](text)
+        for name, word in zip(('presence', 'changed', 'values'),
+                              (data[:4921], data[4921:6638], data[6638:]), strict=True):
+            value = int.from_bytes(word, 'little')
+            assert f'def {name} : Nat := {hex(value)}' in source.splitlines()
     if args.out:
         args.out.write_text(text)
     print(len(original), sum(z.bit_count() for z in original.values()), len(text), PIN)

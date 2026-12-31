@@ -2204,6 +2204,7 @@ globs = [
   "ExactMaskStage7B7X2752",
   "ExactMaskStage7B8X2752",
   "ExactMaskStage7B9X2752",
+  "ExactMaskThreshold2752",
   "ExecCostSound",
   "ExecSimCap",
   "ExecuteHashCycles",
