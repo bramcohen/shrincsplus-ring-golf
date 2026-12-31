@@ -207,3 +207,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.181 | Observed owner path f645e9dff pending queue | 2 | astra-w21 | medium | 410e921f3 ReaderOwnerObserved2752.md | 0 | +3965 | 0 |
 | W21.182 | Physical receipt cache 8cf1b9a51 pending queue | 2 | astra-w21 | medium | d0e9e17e7 ReaderOwnerCache2752.md | 0 | +4774 | 0 |
 | W21.183 | Physical half pointer 8d36eaf95 pending queue | 2 | astra-w21 | medium | 6c8986f1e ReaderOwnerHalf2752.md | 0 | +3523 | 0 |
+| W21.184 | Actual linked fills a6bb590de pending queue | 2 | astra-w21 | medium | 037161a89 ReaderOwnerRank2752.md | 0 | +3795 | 0 |
