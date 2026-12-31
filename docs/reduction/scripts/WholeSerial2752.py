@@ -55,4 +55,5 @@ def run(threshold,cap,limit):
         print('price',round(body,6),round(solo,3),round(startup,3),round(body+startup,3),round(body/(36000-startup),6),round(2*(36000-startup)-body,3),round(startup+solo+(body-solo)/2,3))
     print('digest',sha256(data).hexdigest())
     Path(sys.argv[-2]+f'.{len(P)}.tsv').write_bytes(data)
-for args in [(2,72,10),(3,72,10),(2,72,6),(3,72,6)]:run(*args)
+if __name__=='__main__':
+    for args in [(2,72,10),(3,72,10),(2,72,6),(3,72,6)]:run(*args)
