@@ -28,6 +28,56 @@ def quantile(values, p):
     return a[i]+(index-i)*(a[min(i+1,len(a)-1)]-a[i])
 
 
+# Files, layout bytes, theorem count, clipped work (cache uses gross), peak.
+OPERATIONS = {
+    'Wire': (4,28770,31,5.72,6.531),
+    'Cache': (4,9399,17,9.37,1.474),
+    'Compare': (4,10361,18,2.41,6.531),
+    'Count': (4,13550,26,6.28,6.560),
+    'Law': (4,10245,11,3.55,6.476),
+    'Read': (4,12872,20,4.76,6.551),
+    'Bound': (4,47390,272,1240.67,3.636),
+    'Front': (4,174742,106,310.77,4.076),
+    'Prefix': (4,12416,13,1.29,6.166),
+    'Ticks': (4,126384,48,75.86,8.930),
+    'Rate': (4,22666,86,377.10,10.263),
+    'Walk': (4,15297,25,15.24,7.325),
+    'Path': (6,17603,27,.22,6.250),
+    'Sheet': (6,33517,33,13.71,8.057),
+    'Sum': (6,41730,64,38.79,7.034),
+    'Replay': (6,30120,37,1.50,6.263),
+    'Cert': (6,27820,22,7.67,6.334),
+}
+
+
+def operation(k):
+    parts = k.split('.')
+    prefix = '.'.join(parts[:2])
+    family = '.'.join(parts[:3])
+    if parts[0]=='7':
+        return {'7.7.3':'Path','7.8.3':'Replay','7.8.4':'Sheet','7.8.5':'Sum',
+                '7.8.6':'Replay','7.8.7':'Sum'}.get(family,'Cert')
+    if parts[0]=='3':
+        if family in ('3.1.3','3.1.4'):
+            return 'Bound'
+        return 'Front' if family in ('3.2.2','3.2.3') else 'Prefix'
+    if parts[0]=='6':
+        if prefix=='6.1':
+            return 'Walk'
+        return 'Rate' if '.'.join(parts[:4]) in ('6.2.2.4','6.2.2.6','6.2.2.7') else 'Ticks'
+    if prefix=='2.2':
+        return 'Cache'
+    if prefix in ('4.1','4.2','4.3','9.1'):
+        return 'Law'
+    if prefix in ('4.4','5.4','5.5','9.5'):
+        return 'Count'
+    if prefix in ('4.5','5.6','5.7','5.8') or parts[0]=='8':
+        return 'Read'
+    if parts[0] in ('2','9'):
+        return 'Compare'
+    return 'Wire'
+
+
 def estimate(root, steps):
     refs = defaultdict(list)
     for c,n,h,b,z,d,t,g in load(root,'refs'):
@@ -74,13 +124,16 @@ def estimate(root, steps):
             if not written.intersection(mapping[k]):
                 charge(k,'B',0,0,0)
             continue
-        b,t,g = rates[c,v[6]]
-        factor = .5 if k in parents else 1
-        code = ('G' if v[3]=='5' or section==5 else 'R')+'-'+c+v[6]
+        op = operation(k)
+        files,layout,proofs,clipped,g = OPERATIONS[op]
+        units = {'S':1,'M':2,'L':4}[v[6]]*(.5 if k in parents else 1)
+        b = round(layout*units/proofs)
+        t = (clipped+(0 if op=='Cache' else 9.4*files/16))*units/proofs
+        code = ('G' if v[3]=='5' or section==5 else 'R')+'-'+op
         if k.startswith('6.1.3.2.'):
-            b = int(int(v[-4])*median(r[3] for r in refs['A']))
-            code = 'R-Walk'
-        charge(k,code+('-join' if factor==.5 else ''),round(b*factor),round(t*factor,3),g)
+            b = round(int(v[-4])*15297/16535)
+            code = 'R-Width'
+        charge(k,code+'×'+f'{units:g}',b,round(t,3),round(g,2))
 
     shares = defaultdict(lambda:[0,0.,0.,set()])
     stats = Counter()

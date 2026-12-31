@@ -35,6 +35,62 @@ the family computation is already charged.
 
 ## New proof rates
 
+Use the independent reader sample of ReaderCalibration2752
+at 3728d89cc, signer observations in NonceSignerRates2752 and
+NonceSignerSize2752 at 4d4bd2ef8, and WholeRates2752 at
+0ec98aa2e with its subsequent layout measurements. The source
+rates use the comment, documentation, trailing space, blank line
+and indentation passes on the exact sample sources. Give no
+credit for deleting a requested proof. Ratio denominators here
+are theorems, so the supporting definitions are included in
+the numerator. Each code after R or G names a class below.
+
+| Operation | Files | Layout B | Proofs | Body s | B/proof | Build s/proof | Peak GiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Wire | 4 | 28770 | 31 | 5.72 | 928.1 | 0.2603 | 6.531 |
+| Cache | 4 | 9399 | 17 | 9.37 | 552.9 | 0.5512 | 1.474 |
+| Compare | 4 | 10361 | 18 | 2.41 | 575.6 | 0.2644 | 6.531 |
+| Count | 4 | 13550 | 26 | 6.28 | 521.2 | 0.3319 | 6.560 |
+| Law | 4 | 10245 | 11 | 3.55 | 931.4 | 0.5364 | 6.476 |
+| Read | 4 | 12872 | 20 | 4.76 | 643.6 | 0.3555 | 6.551 |
+| Bound | 4 | 47390 | 272 | 1240.67 | 174.2 | 4.5699 | 3.636 |
+| Front | 4 | 174742 | 106 | 310.77 | 1648.5 | 2.9540 | 4.076 |
+| Prefix | 4 | 12416 | 13 | 1.29 | 955.1 | 0.2800 | 6.166 |
+| Ticks | 4 | 126384 | 48 | 75.86 | 2633.0 | 1.6294 | 8.930 |
+| Rate | 4 | 22666 | 86 | 377.10 | 263.6 | 4.4122 | 10.263 |
+| Walk | 4 | 15297 | 25 | 15.24 | 611.9 | 0.7036 | 7.325 |
+| Path | 6 | 17603 | 27 | 0.22 | 652.0 | 0.1387 | 6.250 |
+| Sheet | 6 | 33517 | 33 | 13.71 | 1015.7 | 0.5223 | 8.057 |
+| Sum | 6 | 41730 | 64 | 38.79 | 652.0 | 0.6612 | 7.034 |
+| Replay | 6 | 30120 | 37 | 1.50 | 814.1 | 0.1358 | 6.263 |
+| Cert | 6 | 27820 | 22 | 7.67 | 1264.5 | 0.5089 | 6.334 |
+
+Use one theorem for S, two for M and four for L, halved at
+parents to price only the assembly. The multiplier appears on
+the row. It is a judgment about the transcription. Charge a
+sixteenth of a 9.4 s launch per reference file. For Cache use
+its gross 9.37 s instead because clipping removes all observed
+CPU. Peak uses the largest observed worker in that class.
+The calculation sums neither the peaks nor a second per-byte
+CPU price.
+
+Wire covers record assembly, Cache the local scans in §2.2,
+Compare physical field comparisons, Count numerical fees and
+Law distributional arguments. Read covers actual lookups and
+verifier fields. For §3 apply Bound to sweep arithmetic, Front
+to the early rate tables and Prefix to other structural work.
+In §6 use Rate for front and physical date checks, Ticks for
+other interior checks and Walk for retained interfaces. The
+69 Width tags replace only the Walk byte rate by the historical
+width estimate times 15297/16535. Their arithmetic remains in
+the selected fast Walk bill. Path, Sheet, Sum, Replay and Cert
+cover signer paths, numeric sheets, summations, deterministic
+transport and certificate assembly. The exact row mapping is
+in the operation function. These classes do not measure complete
+new table evaluations. The §5 extrapolation remains a guess.
+
+## Reference rates for existing files without timings
+
 Use successful recorded builds with a matching source digest,
 manifest state build, completed trace, olean, one time line and
 one peak. Take the median clipped CPU and median peak for each
@@ -57,21 +113,13 @@ dead-declaration discount to its measured rate.
 | R grid, Uniform2752ReaderIssueStrip | 188 | 1336 | .893 | 504, 781, 1217 | .225, .373, .641 | 6.54 |
 | S signer, SignLogHT3JoinLazy2752 | 1463 | 10427 | .911 | 670, 929, 1353 | .144, .247, .550 | 6.41 |
 
-The two letters after the evidence code give class and paper
-size. Use R for §1 and §4, P for §§2, 8 and 9, H for §3, A for
-§6 and S for §7. No matched nonce sample was available in this
-extract, hence G for §5. Physical has only six observations.
-Use the 50th, 75th and 90th percentiles of module bytes and
-clipped CPU per declaration, separately. Add 9.4 seconds divided
-by 16 modules and then by median declarations per module for
-launches. Use the 95th percentile worker peak of the class.
-A join has children and gets half a unit for assembly. This
-fraction and the mapping from paper length to percentiles are
-judgments. The 69 Walk checks use the measured class retention
-fraction on their prior 7,590 or 7,591 byte estimates. The
-selected fast Walk path already carries the numerical bill. Only
-proof overhead is additional. The alternative direct 64,453 s
-schedule is excluded.
+These are background rates for the source inventory. The
+file calculation uses only the median S rate. M and L show
+the 75th and 90th percentiles for comparison. The CPU columns
+include a launch divided by 16 times the median declaration
+count. The peak is the 95th percentile. Use the matching name
+families for heavy, arithmetic, physical, reader or signer
+modules as in the examples. The six-file P sample is small.
 
 ## Existing work and extra imports
 
