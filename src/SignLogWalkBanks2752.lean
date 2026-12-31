@@ -74,10 +74,10 @@ theorem writeFrame {w : Word} (ptr : s.getReg .x4 = frame j) (hi : j < 824)
 draw segments, cursor saves, step advances, tip and pair insertions. -/
 inductive FirstPass (r : MachineState) : MachineState → Prop
   | start : FirstPass r r
-  | read {s t} : FirstPass r s → TopSeek.Kept s t → FirstPass r t
-  | write {s t j w} : FirstPass r s → s.getReg .x4 = frame j → j < 824 →
+  | read {s t : MachineState} : FirstPass r s → TopSeek.Kept s t → FirstPass r t
+  | write {s t : MachineState} {j : Nat} {w : Word} : FirstPass r s → s.getReg .x4 = frame j → j < 824 →
       TopSeek.Write s t w → FirstPass r t
-  | insert {s t u v c st cur j base} : FirstPass r s → Heap r s c st cur →
+  | insert {s t u v : MachineState} {c st : Nat → Nat} {cur : Nat → Word} {j : Nat} {base : Word} : FirstPass r s → Heap r s c st cur →
       s.getReg .x4 = frame j → 2 ≤ j → j < 824 → c j < cap j →
       Store s t u v (c j) base → FirstPass r v
 

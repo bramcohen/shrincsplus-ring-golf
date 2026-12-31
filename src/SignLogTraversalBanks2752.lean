@@ -27,18 +27,18 @@ variable {r s t u v : MachineState} {h : Hash} {seed : BitVec 128} {ra sp : Word
 inductive WalkWrites (r : MachineState) : MachineState → Prop
   | start : WalkWrites r r
   | read {s t : MachineState} : WalkWrites r s → t.mem = s.mem → WalkWrites r t
-  | write {s t j w} : WalkWrites r s → s.getReg .x4 = frame j → j < 824 →
+  | write {s t : MachineState} {j : Nat} {w : Word} : WalkWrites r s → s.getReg .x4 = frame j → j < 824 →
       TopSeek.Write s t w → WalkWrites r t
-  | put {s t u v j n b} : WalkWrites r s → s.getReg .x4 = frame j →
+  | put {s t u v : MachineState} {j n : Nat} {b : Word} : WalkWrites r s → s.getReg .x4 = frame j →
       2 ≤ j → j < 824 → n < cap j → listEnd s j = listStart s j + 32*n →
       Store s t u v n b → WalkWrites r v
-  | tip {s t j a n d b} : WalkWrites r s → 2 ≤ j → j < 824 →
+  | tip {s t : MachineState} {j a n d : Nat} {b : Word} : WalkWrites r s → 2 ≤ j → j < 824 →
       TopBatch.Tip s (node j) a n d → TopBatch.FinishedTip b s t (node j) a n d →
       WalkWrites r t
-  | batch {s t j im b p m xs cost} {g : HT3.Loop.Layout} : WalkWrites r s →
+  | batch {s t : MachineState} {j : Nat} {im : Image} {b : Word} {p m : Nat} {xs : _} {cost : _} {g : HT3.Loop.Layout} : WalkWrites r s →
       2 ≤ j → j < 824 → g.f = node j → HT3.Loop.Input g p m s →
       HT3.Loop.Batch im b g p m s t xs cost → WalkWrites r t
-  | short {s t j im b k cycles a n d xs} : WalkWrites r s → 2 ≤ j → j < 824 →
+  | short {s t : MachineState} {j : Nat} {im : Image} {b : Word} {k cycles a n d : Nat} {xs : _} : WalkWrites r s → 2 ≤ j → j < 824 →
       TopBatch.Internal s (node j) a n d → Steps im s k cycles t →
       TopBatch.Returned b s t (node j) a n d xs → WalkWrites r t
 

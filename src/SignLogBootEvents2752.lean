@@ -6,22 +6,22 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 set_option autoImplicit false
 
 inductive Creation (j : Nat) (t u : MachineState) : Prop
-  | tip {a m} : 412 ≤ j → TopHash.Saved t u a (TopHash.nonce t) 0 m → Creation j t u
-  | pair {a l r m} : j < 412 → InList t (2*j) l → InList t (2*j+1) r →
+  | tip {a : BitVec 256} {m : Nat} : 412 ≤ j → TopHash.Saved t u a (TopHash.nonce t) 0 m → Creation j t u
+  | pair {a : BitVec 256} {l r : Word} {m : Nat} : j < 412 → InList t (2*j) l → InList t (2*j+1) r →
       TopHash.Saved t u a l r m → Creation j t u
 
 inductive BootEvents (r : MachineState) : MachineState → Prop
   | start : BootEvents r r
   | read {s t : MachineState} : BootEvents r s → t.mem = s.mem → BootEvents r t
-  | write {s t j w} : BootEvents r s → s.getReg .x4 = frame j → j < 824 →
+  | write {s t : MachineState} {j : Nat} {w : Word} : BootEvents r s → s.getReg .x4 = frame j → j < 824 →
       TopSeek.Write s t w → BootEvents r t
-  | put {s t u v j n b} : BootEvents r s → s.getReg .x4 = frame j →
+  | put {s t u v : MachineState} {j n : Nat} {b : Word} : BootEvents r s → s.getReg .x4 = frame j →
       2 ≤ j → j < 824 → n < cap j → listEnd s j = listStart s j + 32*n →
       Store s t u v n b → Creation j t u → BootEvents r v
-  | tip {s t j a n d b} : BootEvents r s → 2 ≤ j → j < 824 →
+  | tip {s t : MachineState} {j a n d : Nat} {b : Word} : BootEvents r s → 2 ≤ j → j < 824 →
       n ≤ cap j → TopBatch.Tip s (node j) a n d → TopBatch.FinishedTip b s t (node j) a n d →
       BootEvents r t
-  | batch {s t j im b p m xs cost} {g : HT3.Loop.Layout} : BootEvents r s →
+  | batch {s t : MachineState} {j : Nat} {im : Image} {b : Word} {p m : Nat} {xs : _} {cost : _} {g : HT3.Loop.Layout} : BootEvents r s →
       2 ≤ j → j < 412 → g.f = node j → g.kids = node (2*j) →
       g.cap = cap j → g.r ≤ cap j → HT3.Matched.Blocks im b → s.pc = TopCombine.loc b 300 →
       HT3.Loop.Input g p m s → HT3.Loop.Batch im b g p m s t xs cost → BootEvents r t
