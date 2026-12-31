@@ -93,6 +93,8 @@ def advance(n,u,date,word):
     q = [u-1,u-1,u-1,2*(u-1),32*(u-1)][date] if date < 5 else 1
     v = [(word >> (256*i)) % (1 << 256) for i in range(n+1)]
     result = 0
+    if date == 0:
+        stats["initial calls"] += 1
     for k in range(n+1):
         N = n-k
         z = 0
@@ -111,16 +113,28 @@ def advance(n,u,date,word):
             assert raw <= 2**256
             z = z*B+raw
             row.append(raw)
+            if date == 0:
+                stats["initial raw"] += 1
+                if m:
+                    assert h == total == raw == 0
+                    stats["removed terms"] += j+1
+                else:
+                    stats["initial kept"] += 1
         target = 0
         fast = diagonal(row,p,q)
         assert packed(z,N,p,q) == fast
         for w in range(N+1):
             limb = ((1+4*B)**w * (q+p*B)**(N-w)*z >> (600*N))%B
             assert limb == fast[w]
+            if date == 0:
+                assert limb == q**(N-w)*row[0]
+                stats["initial limbs"] += 1
             stats["checks"] += 1
             den = q**(N-w)*111**w
             assert 5**w*(p+q)**(N-w)*2**256 < B
             target = max(target,(limb*100**w+den-1)//den)
+        if date == 0:
+            assert target == row[0]
         assert target < 2**256
         result += target << (256*k)
     return result
