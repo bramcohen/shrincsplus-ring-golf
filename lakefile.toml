@@ -7686,6 +7686,7 @@ globs = [
   "Uniform2752InteriorScaled",
   "Uniform2752InteriorSeparate",
   "Uniform2752InteriorShares",
+  "Uniform2752InteriorSuffixFlag",
   "Uniform2752IssuedFrame",
   "Uniform2752JoinActOne",
   "Uniform2752JoinAction",
