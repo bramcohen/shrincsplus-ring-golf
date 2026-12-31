@@ -4694,6 +4694,7 @@ globs = [
   "Second",
   "SecurityBands2752",
   "SecurityClose2752",
+  "LCAxiomProbe2752",
   "Seven",
   "SevenMix",
   "SeventeenCap",
