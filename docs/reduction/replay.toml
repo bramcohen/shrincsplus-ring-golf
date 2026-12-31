@@ -2056,3 +2056,7 @@ missing = "Frozen archive of 93 bundle schedules is an external input"
 [FullScope2752]
 note = "FullScope2752.md"
 missing = "Frozen source, citation, reference class and timing extracts are external inputs"
+
+[FrontCap2752]
+note = "FrontCap2752.md"
+missing = "The exclusive front manifest and thirty bin source blobs are external inputs"
