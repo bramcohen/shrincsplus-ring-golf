@@ -9851,6 +9851,7 @@ globs = [
   "Uniform2752NonceBranchPath",
   "Uniform2752NonceBuilderInputs",
   "Uniform2752NonceBuilderSchedule",
+  "Uniform2752NonceBuilderWalk",
   "Uniform2752NonceCache",
   "Uniform2752NonceCacheGrid",
   "Uniform2752NonceCacheLocal",
