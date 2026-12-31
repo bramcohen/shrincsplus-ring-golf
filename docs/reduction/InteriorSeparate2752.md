@@ -50,3 +50,41 @@ ticket rate on different fibres cannot be combined by this lemma.
 Neither argument obtains SourceCheck from an integer. The eval field
 requires a successful roundedValue and the remaining fields still
 require the physical inequalities and coverage.
+
+## Independent replay
+
+Run at repository root. The first line is shared with InteriorShares2752.
+
+```sh
+python3 -I -B docs/reduction/scripts/InteriorPool2752.py --bills > bills.log
+python3 -I -B docs/reduction/scripts/InteriorSeparate2752.py > individual.log
+python3 -I -B docs/reduction/scripts/InteriorSeparate2752.py bills.log individual.log
+```
+
+The second command uses the strict terminal and blend with the
+original evaluator, without prefix sharing. The third takes every
+expected case exactly once, checks the paired digest of pooled and
+separate numerators on each group, and checks the separate ceiling
+at each load and width. It compares separate group sums against the
+grants obtained by normalizing shares derived solely from the pooled
+sums. Each summary row gives the number of comparisons, minimum
+integer slack, count below zero and count at zero.
+
+Using only independent checks removes the need for a proposal table,
+but gives up the 41,758,452 product reduction of InteriorPool2752.
+At the illustrative 10 μs per product this costs about 418 s. No
+build time or source saving is inferred for the mixed route.
+
+All 9,704 individual records (SHA256
+`49d12adea3f249f4718a7dd917f178984eec151183de38779632780606b695ca`)
+matched their paired digests after aggregation. All 75 quotas and
+all 631 grants strictly exceed their separate totals. Both lists
+have minimum slack 5,162,284,445,889,980,532,859 in numerator units.
+Units differ across pairs. The comparison output has three lines
+and SHA256
+`ae5c1bf61bd418a7affbd26afe049a94c1809e2be48adc89ca3746ff55503fc9`.
+
+Thus the same grant word works numerically for any selection of
+whole groups to evaluate separately, since each grant covers both
+versions. The digest comparison is a replay check. It supplies no
+Lean witness of the evaluations or their physical interpretation.

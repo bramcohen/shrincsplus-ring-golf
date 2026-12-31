@@ -2358,3 +2358,7 @@ missing = "Requires the RoleComparison module report and count inventory"
 [InteriorShares2752]
 note = "InteriorShares2752.md"
 missing = "Requires the strict InteriorPool2752.py --bills replay"
+
+[InteriorSeparate2752]
+note = "InteriorSeparate2752.md"
+missing = "Requires the strict InteriorPool2752.py --bills replay and independently generated case log"
