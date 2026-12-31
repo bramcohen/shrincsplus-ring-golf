@@ -1,7 +1,8 @@
 import Uniform2752NonceBuilderShared
 import Uniform2752NonceHitUnique
 import Uniform2752NoncePublicTogether
-import SignLogTraceReplay2752
+import Uniform2752NonceReplayWon
+import ReaderInstalledSelectedResult2752
 
 /-! Identify both actual search callbacks under a common heap. See ReaderPhysicalPair2752. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment
@@ -70,8 +71,9 @@ theorem Search.commonWon (left : Search x d w l (input x l) u s t)
     (sx : Scheduled r H x.h) (sy : Scheduled r H y.h)
     (same : ∀ q, SearchPublic q → y.h q = x.h q)
     (top : w.getMem 0x18f0 = z.getMem 0x18f0) (inc : input x l = input y l) :
-    ∃ (I : Inputs) (G : Heap), Won l I G t ∧ Won l I G b := by
-  obtain ⟨I,⟨_,_,ba,sa,base,_⟩,_,_,bb,sb,_,_⟩ :=
+    (∃ (I : Inputs) (G : Heap), Won l I G t ∧ Won l I G b) ∧
+      (result x l).2 = (result y l).2 := by
+  obtain ⟨I,⟨_,_,ba,sa,base,chosen⟩,_,_,bb,sb,base',chosen'⟩ :=
     left.commonInputs right one two lx ly place cx cy sx sy
   have tree : I.tree.toNat = treeNumber x.p l := by
     rw [← sa.1,ba.tree,left.entry.physicalTree]
@@ -95,9 +97,24 @@ theorem Search.commonWon (left : Search x d w l (input x l) u s t)
     obtain ⟨_,last,_,_⟩ := run.path
     obtain ⟨_,last',trace,_⟩ := peer.path
     have back := (Issue.replay (h₂ := y.h) last' trace (fun q hq => same q (visible q hq))).1
-    exact ⟨I,G,left.identify one (pre.trans (setup.trans last)) (pa.frame.trans run.frame)
+    refine ⟨⟨I,G,left.identify one (pre.trans (setup.trans last)) (pa.frame.trans run.frame)
       run.result.1,right.identify two (pre'.trans (setup'.trans back))
-      (pb.frame.trans peer.frame) peer.result.1⟩
+      (pb.frame.trans peer.frame) peer.result.1⟩,?_⟩
+    have eq : ∀ q ∈ rs, y.h q = x.h q := fun q hq => same q (visible q hq)
+    obtain ⟨i,bx⟩ := base.run left.entry pa models
+    obtain ⟨j,tx⟩ := chosen.run left.entry pa models
+    obtain ⟨_,by'⟩ := base'.replayWon right.entry pb side eq models
+    obtain ⟨_,ty⟩ := chosen'.replayWon right.entry pb side eq models
+    have wb : Won l I G i := bx.result.1
+    have wt : Won l I G j := tx.result.1
+    obtain ⟨_,f,_,_⟩ := wb.shared wb (baseAt x.p l)
+    obtain ⟨_,g,_,_⟩ := by'.result.shared by'.result (baseAt y.p l)
+    obtain ⟨_,h,k,cells⟩ := wt.shared ty.result x.p
+    rw [place] at k
+    exact selectedAcross place (bx.selected f rfl (by cases l <;> rfl))
+      (tx.selected h (by cases l <;> rfl) rfl)
+      (by'.selected g rfl (by cases l <;> rfl))
+      (ty.selected k (by cases l <;> rfl) rfl) cells
 
 #print axioms Search.hitAt
 #print axioms Search.identify

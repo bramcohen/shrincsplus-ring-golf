@@ -11,7 +11,9 @@ open _root_.Alias29.U2752
 open _root_.Alias29.U2752.Signer.Scan
 open _root_.Alias29.U2752.Signer.Scan.Attached (threeWords)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (PaidKept)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (input)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (input result)
+open _root_.Alias29.U2752.LogHeap.Logical (Inputs Heap)
+open _root_.Alias29.U2752.LogHeap.Logical.Traverse (Won)
 open _root_.Alias29.U2754.Images
 open ReaderService (TicketRow)
 open scoped Classical
@@ -48,7 +50,6 @@ structure Receipt.PaidCells (l r : Receipt) : Prop where
     l.ownNode j = r.ownNode j
   owner : Stores.OwnerOffer.query l.v = Stores.OwnerOffer.query r.v
   target : l.mid.getMem 0x18f0 = r.mid.getMem 0x18f0
-  incoming : ∀ k, input l.x k = input r.x k
 
 def ReachedPaidCells (s : Source V) (D : Finset Query) : Prop :=
   ∀ (w v : Trial Empty) m n z y, s.Reached D w m z → s.Reached D v n y →
@@ -68,14 +69,24 @@ theorem paidComparisons (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
   have dr := ar.directReads right.fit hb fixed
   have matched : l.MatchedChoices r := by
     refine ⟨c.owner,?_⟩
-    intro k
     obtain ⟨cx,sx⟩ := al.setupBuilder left hb pack
     obtain ⟨cy,sy⟩ := ar.setupBuilder right hb pack
-    obtain ⟨_,_,search,one,_⟩ := Receipt.callsOf tl k
-    obtain ⟨_,_,other,two,_⟩ := Receipt.callsOf tr k
-    obtain ⟨I,G,u,b⟩ := search.commonWon other one two l.launch r.launch same.place cx cy sx sy
-      (fun t h => (dr t h.1).trans (dl t h.1).symm) c.target (c.incoming k)
-    exact ⟨I,I,G,u,b⟩
+    have step (k : Attached.Layer) (inc : input l.x k = input r.x k) :
+        (∃ (I J : Inputs) (G : Heap), Won k I G (l.stop k) ∧ Won k J G (r.stop k)) ∧
+          (result l.x k).2 = (result r.x k).2 := by
+      obtain ⟨_,_,search,one,_⟩ := Receipt.callsOf tl k
+      obtain ⟨_,_,other,two,_⟩ := Receipt.callsOf tr k
+      obtain ⟨⟨I,G,u,b⟩,eq⟩ := search.commonWon other one two l.launch r.launch same.place cx cy sx sy
+        (fun t h => (dr t h.1).trans (dl t h.1).symm) c.target inc
+      exact ⟨⟨I,I,G,u,b⟩,eq⟩
+    have high := step .ht2 rfl
+    have mid := step .ht1 (congrArg Prod.snd high.2)
+    have low := step .ht0 (congrArg Prod.snd mid.2)
+    intro k
+    cases k with
+    | ht2 => exact high.1
+    | ht1 => exact mid.1
+    | ht0 => exact low.1
   have a : l.RemainingCells r :=
     ⟨c.saved,c.left,c.right,bank,c.ring,c.top,c.topPath,c.ownerPath,matched,sel⟩
   obtain ⟨answer,upper⟩ := same.callbacks dl dr matched.pairs sel
