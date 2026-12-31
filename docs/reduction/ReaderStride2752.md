@@ -115,3 +115,59 @@ for width 32. This avoids computing both shapes at block one.
 All support checks, physical premises, metadata and rank proofs
 outside the price replay remain obligations. In particular, a
 65536-bit bound on a word does not bound total memory or time.
+
+## Exact fused projection invariant
+
+One subtlety is the order of the checks. Before the strict
+scalar test, it would be circular to decode the panel digit by
+digit. The following is sufficient in the same namespace.
+
+```lean
+theorem strideTop (n i : ℕ) (u : ℕ → ℕ) (p : ℕ → ℕ → ℕ)
+    (hu : ∀ t < n, u t < (2^142 : ℕ)^2)
+    (hp : ∀ t < n, ∀ j < 48, p t j ≤ u t)
+    (hi : i < n) :
+    let z := stridePanel
+      (fun t => stridePanel (p t) 142 48 + u t * (2^142)^51)
+      (142*55) n
+    fieldAt (142*55) z i / (2^142)^51 = u i
+```
+
+For a Lean-friendly bound avoid a geometric division. Induct
+on k to bound a k-digit panel with digits below R² by
+(R+1)(R^k−1). At zero the sum is empty. For the step add at
+most (R²−1)R^k and use R²−1 = (R+1)(R−1). At k = 48 this is
+below R^50 because R+1 ≤ R². Thus every outer digit is below
+R^50 + (R²−1)R^51 ≤ R^53. Apply read_field at 142·55 using
+pow_mul. Divide the resulting slot by R^51 using the inner
+bound to remove the low remainder. This proves strideTop with
+no one-digit hypothesis on u. A one-digit probe is unsound
+before validation. For n = 1, u 0 = R and zero panel it reads
+zero and the full quotient reads R, which must be rejected.
+
+## Replay and price of the refinement
+
+All 33 recomputed cells pass equality to the pinned report and
+the rational targets. The maximum unrounded scalar bit length
+was 142. The strict test with rounding headroom passed in each
+slot. Output digest with LF is
+`4c0484a7f9282d1db7ef11342dd2aa555d160356397472a67ab80c326b953139`.
+The 84-row mean, fee and fixed diagonal are 28079.496725589,
+9623.986783155 and 7034.283003746 μG to nine places rounded up.
+One Python run used 108.27 CPU s. This gives no Lean timing.
+
+In the PB sensitivity formula including the missing-cell
+correction use 109490 grouped contractions, 121539 offers and
+1641508 merged weighted terms. There are 1174140 edge visits and
+8508907 shift contributions. Relative to PB Fuse with a = 2 and
+b = 1.5, this moves 39004.49 CPU s to 37295.20 CPU s. Scaling
+the new a by 65462/64080 and b by 62480/62208 to charge worst
+word lengths linearly instead gives 37489.80 CPU s. Those ratios
+compare (7·64+13)·142 to (6·72+13)·144 and 8·55·142 to 6·72·144.
+Changing a and b can reverse the benefit.
+
+Flag RS, 0 μG, allow 12000 additional B, modeled saving about
+1514 CPU s in that length sensitivity against PB Fuse, high
+integration risk. Compare at the same stage and coverage.
+Do not stack with another stride replacement or credit the
+sensitivity as a measurement.
