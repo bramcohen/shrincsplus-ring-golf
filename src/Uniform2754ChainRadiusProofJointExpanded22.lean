@@ -54,8 +54,4 @@ def largeForecast (m : Nat) (big : Bool) : Array Nat := Id.run do
     if m.testBit (3-i) then x := largeLayer (3-i) big x
   return x
 
-elab "terminalLongWords " m:num : term => do
-  let hi := largeForecast m.getNat true
-  let xs := (List.range 23).map fun i => Lean.mkNatLit (hi[i]!)
-  return ← Lean.Meta.mkListLit (Lean.mkConst `Nat) xs
 end RadiusMini.Extended
