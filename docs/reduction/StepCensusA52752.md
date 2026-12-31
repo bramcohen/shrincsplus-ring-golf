@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 447. Stages 0 (0), 1 (0), 2 (7), 3 (106), 4 (0), 5 (327), 6 (7). Risk low (203), med (204), high (40).
+Total 472. Stages 0 (0), 1 (0), 2 (7), 3 (108), 4 (0), 5 (350), 6 (7). Risk low (206), med (225), high (41).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -39,6 +39,9 @@ premise required to combine the counted and unpriced menu lemmas.
 
 SignerSelectedExit2752.md at `29dcf1cc2` checks the optional tighter
 terminal charge. The base calculation retains its original 154 blocks.
+
+SignerCarryGate2752.md at `d4964fd07` separates the HT2 launch argument
+from the judge carry and tracks the accepted offer ordinal.
 
 The size figures count each present src module once from the named root by
 following import lines at `7861ba0a8`. They exclude external dependencies and
@@ -376,6 +379,31 @@ are already counted. Neither measurement certifies the final release.
 | 7.8.5.5.11.5 | Bound the extra owner shortages with their multiplicities | 7.8.5.5.11 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752CapsRedesign.lean |
 | 7.8.5.5.11.6 | Bound the extra HT0 shortages including incomplete residues | 7.8.5.5.11 | 5 | w2 | low | S | main 9b5586cc3 Uniform2752CapsRedesign.lean |
 | 7.8.5.5.11.7 | Count full prospective repeats by site, ordinal pair and degree | 7.8.5.5.11 | 3 | w2 | low | S | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
+| 7.8.5.5.12 | Match actual judge inputs to the screened law and stop at the first accepted ordinal | 7.8.5.5 | 3 | w2 | high | M | bramcohen/w2-a5-census d4964fd07 SignerCarryGate2752.md |
+| 7.8.5.5.12.1 | Obtain LaunchSupply from the top-root return for each table | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogUpperStartup2752.lean |
+| 7.8.5.5.12.2 | Preserve the canonical launch under one classified row replacement | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogUpperLaunch2752.lean |
+| 7.8.5.5.12.3 | Compute HT2 carry as the HT3 label modulo 55304 even with zero rowTarget | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogUpperLaunch2752.lean |
+| 7.8.5.5.12.4 | Equate the actual top carry word to the base and chosen model words | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogA5TopTarget2752.lean |
+| 7.8.5.5.12.5 | Use the installed top target when launching the isolated HT2 comparison | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogLowerReturnLead2752.lean |
+| 7.8.5.5.12.6 | Bound the outgoing target of any successful recorded upper search | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogUpperRecorded2752.lean |
+| 7.8.5.5.12.7 | Specialize previous_bound to the reached HT1 and HT0 inputs | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogUpperRecorded2752.lean |
+| 7.8.5.5.12.8 | Bound the r1 output by newCT 0 on an owner launch | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerReferenceCarry2752.lean |
+| 7.8.5.5.12.9 | Derive AlignedAt on both return flags under the heap model comparisons | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogLowerReturnResult2752.lean |
+| 7.8.5.5.12.10 | Use the selected path and SameCells to identify the next target via same_target | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogReturnReports2752.lean |
+| 7.8.5.5.12.11 | Carry the target agreement through productOfReturns | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogA5Returns2752.lean |
+| 7.8.5.5.12.12 | Use the legal r1 carry in the isolated owner construction | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerPhysicalRows2752.lean |
+| 7.8.5.5.12.13 | Preserve the actual offer answer under the permitted projection | 7.8.5.5.12 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapProjection2752.lean |
+| 7.8.5.5.12.14 | Derive the owner heap from the emission and resumption fields | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapOfferModels2752.lean |
+| 7.8.5.5.12.15 | Identify matchOffer and strictHit with the actual cutoff, carry and unrank tests | 7.8.5.5.12 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapGate2752.lean |
+| 7.8.5.5.12.16 | Keep a nonempty winning suffix after a miss or a nonterminal refusal | 7.8.5.5.12 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapGate2752.lean |
+| 7.8.5.5.12.17 | Derive the upper status from the answer and decode table | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOfferBody2752.lean |
+| 7.8.5.5.12.18 | Derive the owner status from the answer and owner table | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerBody2752.lean |
+| 7.8.5.5.12.19 | Obtain an upper selection or Again with the updated pad and slot bounds | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWin2752.lean |
+| 7.8.5.5.12.20 | Iterate the ordered upper callbacks through a winning prefix | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWalk2752.lean |
+| 7.8.5.5.12.21 | Obtain Done on a winning owner callback under the actual carry and answer | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerOrdered2752.lean |
+| 7.8.5.5.12.22 | Remove one slot and preserve Wins on every continuing owner callback | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerGate2752.lean |
+| 7.8.5.5.12.23 | Derive a typed return from the ordered owner prefix | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerFirstPass2752.lean |
+| 7.8.5.5.12.24 | Identify the exact draw count up to selection including a hit on the last slot | 7.8.5.5.12 | 3 | w2 | med | S | bramcohen/w2-a5-census d4964fd07 SignerCarryGate2752.md |
 | 7.8.5.6 | Prove unexposed coordinates remain uniform conditional on each complete charged transcript | 7.8.5 | 3 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.5.6.1 | Partition on setup and completed replies so that T and the saved history are fixed | 7.8.5.6 | 3 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.8.5.6.2 | Read the retained length j and live counter bound at ScanAt | 7.8.5.6 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapState2752.lean |
