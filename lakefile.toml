@@ -7762,6 +7762,7 @@ globs = [
   "Uniform2752InteriorJointProduct",
   "Uniform2752InteriorJointSchedule",
   "Uniform2752InteriorJointSlot",
+  "Uniform2752InteriorSix",
   "Uniform2752IssuedFrame",
   "Uniform2752JoinActOne",
   "Uniform2752JoinAction",
