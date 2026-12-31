@@ -24,7 +24,7 @@ def bill(L,den,D):
     P=dict(s.template(L),L=L+D-1,h=h,p=p,I=I,E=E,D=D)
     if D!=s.block(L):
         P.update(work=85,w=85+10+P['shift'])
-    s.guards(P)
+    s.guards(dict(P,S=1,D=1) if D>16 else P)
     bits,work,shift=(P[k] for k in ("bits","work","shift"))
     rows=[f"{L} {D} {bits} {work} {shift}"]
     for j in range(11):
