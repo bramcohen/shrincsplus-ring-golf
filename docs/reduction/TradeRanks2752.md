@@ -208,17 +208,25 @@ cannot be claimed from a design that already uses those tightenings.
 | 10.7 | window bundling | 538,254 | — |
 | S7 G0 | Shorten repeated bundle scopes | 500,000 | — |
 | S8 G9.3 | Compact FusionEarly34Data | 409,411 | — |
+| 7.10.1.12 | four roots only, 227372 B if all cited, reprice headers and bundles 090ff7f46 | 242,769 | 0 |
 | S9 G9.3 | Compact EndIntervalFresh28 | 218,553 | — |
 | S10 G1.6 | Rebuild EBank edges | 180,239 | — |
+| 7.10.1.7 | additional signer spacing outside S, medium risk 7eb87f6e8 | 165,649 | 0 |
 | 6.3.1.1.2 | nine stored mantissa bits after prediction | 162,088 | 0 |
 | 5.10.2.3 | direct rows and shared setup | 81,671 | 319.49 |
 | 4 | common AtPair receipt | 80,722 | 429.80 |
+| 7.10.1.13 | 117 added groups before bypass, reprice after cuts 090ff7f46 | 70,406 | 0 |
+| 7.10.1.4 | additional spacing on S after W22 exclusions, medium risk 7eb87f6e8 | 61,469 | 0 |
 | 7.1.1.2 | share identical signer code blocks after zero trimming, medium risk bf403d3e7 | 37,041 | 0 |
+| 7.10.1.2 | short local names in S after command costs, medium risk 473068e5e | 28,946 | 0 |
 | 7.6.1 | project weaker HT3 walk proofs from event witnesses, high risk 27433c21f | 27,879 | 0 |
 | 2.4.3 | reuse traversal with two tip rules | 24,000 | 66 |
 | 7.6.4 | extract CallTrace.of_run once with 1.4, medium risk f0f84c77e | 20,414 | 0 |
+| 7.10.1.3 | short local names outside S in signer, medium risk 473068e5e | 6,888 | 0 |
 | 3.4 | 2 GiB fallback vs aligned fours | 1,024 | 62 |
 | 6.2.3.2 | drop splits instead of binary profile | 0 | 13.65260 |
+| 7.10.1.10 | retain completeness for reader and certificate 090ff7f46 | 0 | 0 |
+| 7.10.1.11 | upper proof already shared 090ff7f46 | 0 | 0 |
 | V1 | 81 files in 1 batches | 0 | 460.8 |
 | V3 | 81 files in 3 batches | 0 | 449.28 |
 | V9 | 81 files in 9 batches | 0 | 414.72 |
@@ -227,8 +235,9 @@ cannot be claimed from a design that already uses those tightenings.
 | Vwide | Wider CopyHigh cut | 0 | 258.01 |
 | Vrow | Closed form for Forward.unpack_row | 0 | 3.61 |
 | H565 | 565 sweep brackets | -4,096 | 123 |
+| 7.10.2.3 | skip packed blocks before decoding signer windows, high timing risk 4ceeb2c18 | -6,144 | 4.45 |
 
-By positive time estimate, the zero-cost order is V1 (460.8 s), V3 (449.28 s), 4 (429.80 s), V9 (414.72 s), 5.10.2.3 (319.49 s), V27 (311.04 s), Vwide (258.01 s), H565 (123 s), Vcopy (120.11 s), 2.4.3 (66 s), 3.4 (62 s), 7.8.5.5 (39 s), 6.2.3.2 (13.65260 s), Vrow (3.61 s).
+By positive time estimate, the zero-cost order is V1 (460.8 s), V3 (449.28 s), 4 (429.80 s), V9 (414.72 s), 5.10.2.3 (319.49 s), V27 (311.04 s), Vwide (258.01 s), H565 (123 s), Vcopy (120.11 s), 2.4.3 (66 s), 3.4 (62 s), 7.8.5.5 (39 s), 6.2.3.2 (13.65260 s), 7.10.2.3 (4.45 s), Vrow (3.61 s).
 
 ### Purchases by margin per added second
 

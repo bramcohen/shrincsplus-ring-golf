@@ -656,6 +656,15 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 7.8.5.5 | Bound the actual fresh charge by the HT2 account using all four conditional laws | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −39 s / −2144396 B · exact row runs and endpoint checks, scenario at 3e8401093 |
 | 7.8.5.5.12.11 | Carry the target agreement through productOfReturns | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / −712697 B · split lower leaf comparisons from old join in signer overlay, medium risk 7ff9406e1 |
 | 7.8.5.5.12.15 | Identify matchOffer and strictHit with the actual cutoff, carry and unrank tests | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / −1264945 B · extract exhausted_eq_lost in signer overlay, medium risk f0f84c77e |
+| 7.10.1.2 | Compare present candidate source bytes to 33554432 and count the excess | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −28946 B · short local names in S after command costs, medium risk 473068e5e |
+| 7.10.1.3 | Count 59833334 raw source bytes in 11540 present imports of SignLogOwnerComplete2752 including itself | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −6888 B · short local names outside S in signer, medium risk 473068e5e |
+| 7.10.1.4 | Isolate 44870440 bytes in SecurityClose2752 reached through SignLogComplete2752 | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −61469 B · additional spacing on S after W22 exclusions, medium risk 7eb87f6e8 |
+| 7.10.1.7 | Deduplicate 146 cited modules and four roots against the unchanged security graph in the projected overlay | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −165649 B · additional signer spacing outside S, medium risk 7eb87f6e8 |
+| 7.10.1.10 | Distinguish the two conditional security roots from the installed completeness supplier | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / 0 B · retain completeness for reader and certificate 090ff7f46 |
+| 7.10.1.11 | Trace both upper consumers to recordBoundEvery and count the shared 6417812 bytes once | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / 0 B · upper proof already shared 090ff7f46 |
+| 7.10.1.12 | Replace 58 signer modules with their surviving imports in 33 clients on the four-root projection | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −242769 B · four roots only, 227372 B if all cited, reprice headers and bundles 090ff7f46 |
+| 7.10.1.13 | Group the additional four-root suppliers into 117 groups before import bypasses | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −70406 B · 117 added groups before bypass, reprice after cuts 090ff7f46 |
+| 7.10.2.3 | Sum 607 matching durations in the projected increment and count missing observations | — | @G7 | @G7 | @G7 | spend · 0 μG / −4.45 s / +6144 B · skip packed blocks before decoding signer windows, high timing risk 4ceeb2c18 |
 
 Section 2 at `b338fc2e1` on `bramcohen/astra-w19-supplier` uses
 ReaderPhysicalBudget2752. The 2,975.53 s figure is a sensitivity
