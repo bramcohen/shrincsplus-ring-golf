@@ -9988,6 +9988,7 @@ globs = [
   "Uniform2752NonceOrderedVisits",
   "Uniform2752NonceOrdinal",
   "Uniform2752NonceOverwrite",
+  "Uniform2752NonceOwnerActive",
   "Uniform2752NonceOwnerAligned",
   "Uniform2752NonceOwnerCache",
   "Uniform2752NonceOwnerCells",
