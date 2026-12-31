@@ -30,6 +30,10 @@ theorem MData.ans_replay {sz : Sizes} {D : Type} (M N : MData D)
     M.ans hid es r = N.ans hid es r := by
   unfold MData.ans MData.pick
   apply paired_scan
+  revert pairs
+  generalize M.cands r = as₀
+  generalize N.cands r = bs₀
+  intro pairs
   induction pairs with
   | nil => exact .nil
   | @cons a b xs ys h _ ih =>
@@ -54,7 +58,7 @@ theorem MData.ans_replay {sz : Sizes} {D : Type} (M N : MData D)
       unfold MData.Match MData.ops
       rw [vals,h.1,kind]
     refine ⟨?_,fun _ => h.2 s⟩
-    simp only [matchEq,skip]
+    exact decide_eq_decide.mpr (and_congr matchEq (not_congr skip))
 
 #print axioms paired_scan
 #print axioms MData.ans_replay
