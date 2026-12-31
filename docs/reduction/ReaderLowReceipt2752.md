@@ -17,6 +17,6 @@ Bank.book inclusion covers deepQuery, readSeed gives seed_congr and
 readDeep gives labels_eq in reverse. Thus the full array at the paid
 secret and hash is U s.seed s.hash. Shared.place and Shared.accepted
 identify the other lowSlot arguments. Project equality of ordinaryNode
-by Unary.Node.lo, mid and hi to get the threeWords required at each
+by Unary.Node.lo, mid and high to get the threeWords required at each
 saved address. Delete saved from PaidCells. The argument uses the
-full array rather than the degree-zero projection.
+full array at every required degree.
