@@ -84,6 +84,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.73 | S FinalP guard histogram marginals | 2 | astra-w19 | high | ReaderGuardMarginals2752.md and scripts/ReaderGuardMarginals2752.py | 0 | +12500 | 0 |
 | W19.74 | S guard g1 prefix and suffix after W19.73 | 2 | astra-w19 | medium | ReaderGuardStair2752.md and scripts/ReaderGuardStair2752.py | 0 | +7500 | 0 |
 | W19.75 | S guard g0 and g8 interval sums after W19.73 | 2 | astra-w19 | high | ReaderGuardRanges2752.md and scripts/ReaderGuardRanges2752.py | 0 | +18000 | 0 |
+| W19.76 | S SmallSeed literals generated from Alias29Alphabet | 2 | astra-w19 | high | ReaderSeedForms2752.md and scripts/ReaderSeedForms2752.py | 0 | −18000 | +20 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
