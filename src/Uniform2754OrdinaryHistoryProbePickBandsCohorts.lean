@@ -63,28 +63,15 @@ theorem retained (w : ℕ) (earlier : w < b) :
   exact mem_filter.mpr ⟨mem_univ _,by rw [e];rfl,h⟩
 
 #print axioms retained
-end Cohorts
-end Seam.PhysicalSum.Bands
-namespace Seam.PhysicalSum.Bands
-open Reentry.Partial Reentry.Partial.Flex Paired
-open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
-open Wide.History2754.Witness.Discount Paired.History2754Arrival
-variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
-namespace Cohorts
-variable {g : H → Status} {r : H → Run}
-
-
-theorem allActive (h : Well b g) (mem : r ∈ Wide.available u b g) :
+theorem allActiveOfWell (h : Well b g) :
     live (moved b g r) ∪ released b (moved b g r) = live g ∪ entered g r := by
   ext j
   by_cases off : r j = .dark
-  · have notOld : j ∉ live g := fun a => activeLive mem a off
-    have keptLive : j ∉ live (moved b g r) := by
-      simpa only [live,mem_filter,movedOff (b:=b) (g:=g) j off] using notOld
-    have born : j ∉ released b (moved b g r) := by
+  · have born : j ∉ released b (moved b g r) := by
       simpa only [released,mem_filter,movedOff (b:=b) (g:=g) j off] using origin h j
-    simp [keptLive,born,notOld,entered,off]
+    have noEntry : j ∉ entered g r := by simp [entered,off]
+    simp only [mem_union,born,noEntry,or_false,live,mem_filter,movedOff (b:=b) (g:=g) j off]
   have active : j ∈ live g ∪ entered g r := by
     cases e : (g j).live <;> simp [live,entered,e,off]
   rw [iff_true_intro active,iff_true,mem_union]
@@ -94,6 +81,13 @@ theorem allActive (h : Well b g) (mem : r ∈ Wide.available u b g) :
   · exact (off ‹_›).elim
   · exact .inl rfl
   exact .inr ⟨_,_,_,rfl⟩
+
+theorem allActive (h : Well b g) (mem : r ∈ Wide.available u b g) :
+    live (moved b g r) ∪ released b (moved b g r) = live g ∪ entered g r :=
+  allActiveOfWell (r:=r) h
+
+#print axioms allActiveOfWell
+#print axioms allActive
 
 theorem separate (g : H → Status) (w : ℕ) :
     Disjoint (live g) (released w g) := by
@@ -117,17 +111,6 @@ theorem latest (h : Well b g) (mem : r ∈ Wide.available u b g) :
   omega
 
 #print axioms latest
-end Cohorts
-end Seam.PhysicalSum.Bands
-namespace Seam.PhysicalSum.Bands
-open Reentry.Partial Reentry.Partial.Flex Paired
-open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
-open Wide.History2754.Witness.Discount Paired.History2754Arrival
-variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
-
-namespace Cohorts
-variable {g : H → Status} {r : H → Run}
-
 
 theorem fail (j : H) (on : r j ≠ .dark)
     (dead : (g j).rate u b (r j).first = 0) (ix : Fin 11) (e : ix.val=b) (m : Mask) :
@@ -156,17 +139,6 @@ theorem restricted (old : Well b g) (ix : Fin 11) (e : ix.val=b) (m : Mask)
     (Assignment.twoLate old.plain h (by omega) early) ix e m)
 
 #print axioms restricted
-end Cohorts
-end Seam.PhysicalSum.Bands
-namespace Seam.PhysicalSum.Bands
-open Reentry.Partial Reentry.Partial.Flex Paired
-open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
-open Wide.History2754.Witness.Discount Paired.History2754Arrival
-variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
-
-namespace Cohorts
-variable {g : H → Status} {r : H → Run}
-
 
 def layer (b age : ℕ) (g : H → Status) :=
   if age ≤ b then released (b-age) g else ∅
@@ -206,17 +178,6 @@ theorem updated (valid : Well b g) (mem : r ∈ Wide.available u b g)
   simp only [state,Counts.advance,late,first,second,third,latest valid mem,card_sdiff]
 
 #print axioms updated
-end Cohorts
-end Seam.PhysicalSum.Bands
-namespace Seam.PhysicalSum.Bands
-open Reentry.Partial Reentry.Partial.Flex Paired
-open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
-open Wide.History2754.Witness.Discount Paired.History2754Arrival
-variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
-
-namespace Cohorts
-variable {g : H → Status} {r : H → Run}
-
 
 abbrev Weight := ℕ → ℕ → Counts → ℚ
 
@@ -249,17 +210,6 @@ theorem stable (K : Finset H) :
   simp [state,layer,eq]
 
 #print axioms follows
-end Cohorts
-end Seam.PhysicalSum.Bands
-namespace Seam.PhysicalSum.Bands
-open Reentry.Partial Reentry.Partial.Flex Paired
-open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
-open Wide.History2754.Witness.Discount Paired.History2754Arrival
-variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
-
-namespace Cohorts
-variable {g : H → Status} {r : H → Run}
-
 
 structure Certificate (u k : ℕ) (d : Fin 4) (C : RowCost H) (j : Band) (q : ℕ → ℚ) where
   value : Weight
