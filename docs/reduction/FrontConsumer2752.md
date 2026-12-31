@@ -126,3 +126,21 @@ sensitivities. No time saving is booked for this audit.
 | Parent and key | Stage | Owner | Evidence | ΔμG | ΔB | Δ CPU s |
 |---|---:|---|---|---:|---:|---:|
 | 3.2.3.1 W17.FC | 4 arithmetic | astra-w17 | FrontConsumer2752 current interface, no replacement credit | 0 | 0 | 0 |
+
+## Upstream arithmetic replay
+
+For the same W17.FC row run python3 -I -B
+docs/reduction/scripts/FrontInputs2752.py. Stdout SHA256
+fa1238cc7c339f17a4466158e0b4fb2a9061092935050b21aac816e61daded78.
+At 3ebc9588313a461fe839d02c28a575bafeb3e74a the twenty MainR
+and twenty ExtraR sources agree with the frozen front inventory.
+Read each sparse series with zero default, checking uniqueness
+of indices before using dictionary lookup. The 20240 main
+entries sum over i below 30 to all 3360 mainTab cells. Add
+the 2880 extra entries by h and column, then compute each
+common-height sum before taking the maximum over eight heights.
+All 420 results equal rowL, including the 154 entries unused
+by the current wire. This replay starts at lit and litE. It
+does not validate the main or extra certificates generating
+those inequalities. The timing, source and price entries for
+W17.FC are unchanged.
