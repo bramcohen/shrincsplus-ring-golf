@@ -2298,3 +2298,7 @@ missing = "Requires Dated and Arithmetic at 1b6c24256"
 [RankFlag2752]
 note = "RankFlag2752.md"
 missing = "Requires Alphabet and RankPacking at 1b6c24256"
+
+[RetainedSupply2752]
+note = "RetainedSupply2752.md"
+missing = "Requires retained suppliers and Alphabet at 1b6c24256"

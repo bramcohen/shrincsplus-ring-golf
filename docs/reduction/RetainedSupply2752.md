@@ -37,3 +37,24 @@ The replacement graph has to recheck all original theorems and all
 downstream clients. The numerical replays justify proposing the words,
 and the proof checks remain authoritative. A source-only comparison
 cannot establish kernel feasibility, runtime or peak memory.
+
+## Source replay
+
+Run scripts/RetainedSupply2752.py with the src directory at 1b6c24256
+and optionally a fresh output directory. Also use Uniform2752DonorScale,
+Uniform2752RetainedFeeWord, Uniform2752LawRebuild and Uniform2752RankFlag
+at f3afd0a2a (9,394 raw B). The upstream files are absent from the
+current main source graph. Never mix the two donor fallback conventions.
+
+| Supplier | Raw B | decide +kernel occurrences | SHA-256 |
+|---|---:|---:|---|
+| Arithmetic | 510180 | 1224 | 095722dc38ae07cfb9114313467583d4d1cc344b69a9313225c5dd23ad3fd182 |
+| Donor | 71356 | 0 | 61dd8f96d5797b93437aac9f61e6fef3579c1c554ccb7ff40c8fbfadbb41dda4 |
+| RankPacking | 254415 | 1035 | e42ac0cc4613418431431da31b35f02cac51d573a61eaefdb872c3078fdc04f8 |
+
+The total with helpers is **845,345 raw B**. All three source tails
+from upper1_0_0, donorRow and r0 respectively are byte-identical.
+Against the stage allowance of 1,294,379 B this gives 449,034 B of
+source headroom. With Product still conditional at 2,075,150 B the
+combined scenario leaves 85,724 B. This replaces the wrapper estimate
+in RetainedFeeWord. No build of these generated files is claimed.
