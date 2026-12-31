@@ -618,7 +618,7 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 
 | Step | Scope | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---:|---:|---|
-| 2 | Physical cache and menu for the installed reader, including success transport to lookup and to compatible signing trials | 0 | 470541 | 2975.53 | 10 | — |
+| 2 | Compose the physical reader under the Mixed, Across, eligibleCut, beforeOwner and first-transfer premises, with external payment and installation inputs | 0 | 470541 | 2975.53 | 10 | — |
 | 2.4.3 | Construct a synchronized owner induction with two answer functions | 0 | @2 | @2 | @2 | spend · +0 μG / −66 s / −24000 B · reuse traversal with two tip rules |
 | 3 | Close hH1 by LargePort.heavy_of_retained with 10^6 × largeBill coreHeavy ≤ 71358/100 | 711.717263898 | 14928558 | 13760 | ? | — |
 | 3.1 | sweepRetained for 78 live rows q ≥ 46 including sweepCharge | 5.039516449 | 273951 | 1220 | 0.0095 | — |
