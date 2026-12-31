@@ -28,3 +28,25 @@ for h in (0,25,64,128,192):
     lost=sum(9400+sum(w['models'][1][m] for m in a) for a in solo)
     assert all(len(a)==1 for a in solo)
     print('solo',h,len(solo),min(peaks),lost,(60640995.204+9400*len(packs)+lost)/2000)
+    # Propagate all ancestors over the certified bundle order.
+    ancestors=[]
+    for i,ds in enumerate(parents):
+        assert all(d<i for d in ds)
+        ancestors.append(ds.union(*(ancestors[d] for d in ds)))
+    forced=[]
+    for i,p in enumerate(peaks):
+        if all(i==j or p+q>20*G or j in ancestors[i] or i in ancestors[j]
+               for j,q in enumerate(peaks)):
+            forced.append(i)
+    witness={'TopAllowanceCheck'}|{'Uniform2752FinalPProduct'+k for k in
+        ('ScalarCellsA','ScalarCellsB','ScalarCellsD','FullLowShape4','FullLowShape5')}
+    six=[i for i in forced if len(packs[i])==1 and packs[i][0] in witness]
+    assert len(six)==6
+    for label,indices in [('six',six),('all',forced)]:
+        idle=sum(9400+sum(w['models'][1][m] for m in packs[i]) for i in indices)
+        print('isolated',h,label,len(indices),idle,(60640995.204+9400*len(packs)+idle)/2000,six)
+    for i in six:
+        if 'Shape' in packs[i][0]:
+            fits={j for j,q in enumerate(peaks) if peaks[i]+q<=20*G}
+            print('shape',i,packs[i][0],len(fits),min(fits,default=-1),
+                  sum(i in ancestors[j] for j in fits),w['models'][1][packs[i][0]])

@@ -53,7 +53,8 @@ time bound. It includes 24211.115204 unplaced CPU s. Even
 WPT670 can afford only 367.084796 worker s beyond forced idle.
 No integrated schedule or actual peak claim. In particular
 do not treat the unplaced work as divisible across open slots.
-The flat case remains unresolved.
+The flat case fails on these five fixed graphs by the stronger
+[isolation test](WholeIsolated2752.md).
 
 ## Reproduction
 
