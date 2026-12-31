@@ -63,7 +63,7 @@ theorem mode_upper (C u q : ℕ) (G : Paired.Duty.Numeric.Kernel)
       rw [← JoinedAge.Gate.word_eq (installedWindow w) u b q r,
           ← JoinedAge.Gate.word_eq (installedWindow (bitLift w)) u b q r]
       exact joinedWord_le_bitLift hw (den u b) (num u b) q r
-    rw [slicedRoll, slicedPass, modeRoll]
+    simp only [slicedRoll, slicedPass, modeRoll]
     refine sum_le_sum fun n _ => ?_
     simp only [slicedCost, bitCost, ofWindow_toWindow,
       show (installedWindow w).k = w.k from rfl,
