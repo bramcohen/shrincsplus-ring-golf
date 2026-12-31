@@ -2864,6 +2864,18 @@ theorem analyticQuotaU_sum_eq_one {u q : ℕ} (hq2 : 2 ≤ q) (hq28 : q ≤ 28) 
   rw [hT0, hT4]
   ring
 
+theorem quotaTel (f : ℕ → ℚ) (m : ℕ) :
+    f 0 + (if 1 ≤ m then f 1 - f 0 else 0) +
+      (if 2 ≤ m then f 2 - f 1 else 0) +
+      (if 3 ≤ m then f 3 - f 2 else 0) = f (min m 3) := by
+  by_cases h : 3 ≤ m
+  · rw [min_eq_right h, if_pos (show 1 ≤ m by omega), if_pos (show 2 ≤ m by omega), if_pos h]
+    ring
+  have hm : m < 3 := by omega
+  interval_cases m <;> norm_num <;> ring
+
+#print axioms quotaTel
+
 /-- Master Section 4 bound on a complete 11-block record `R`: bounds the `χ(τ)`-scaled guard fee
     sum over `piFinset (recSet k z K R 11)` by the 4-shift `analyticQuotaU` mixture on the single
     terminal witness `recordWitness k z K R`. -/
@@ -2909,32 +2921,22 @@ theorem record_quota_fee_le (k : Fin 3) {q : ℕ} (hq2 : 2 ≤ q) (hq28 : q ≤ 
   let F_i (i : ℕ) (e : Fin q → Site) : ℚ :=
     (Reentry.guardLaw (Fin q)).ev fun col =>
       Moment.fee (θ₀ * χ_i i) (z₀ * PhysicalRanks.fraction c (Reentry.couple (e, col)))
-  let D_1 (e : Fin q → Site) : ℚ :=
+  let D (i : ℕ) (e : Fin q → Site) : ℚ :=
     (Reentry.guardLaw (Fin q)).ev fun col =>
-      Moment.fee (θ₀ * χ_i 1) (z₀ * PhysicalRanks.fraction c (Reentry.couple (e, col))) -
-        Moment.fee (θ₀ * χ_i 0) (z₀ * PhysicalRanks.fraction c (Reentry.couple (e, col)))
-  let D_2 (e : Fin q → Site) : ℚ :=
-    (Reentry.guardLaw (Fin q)).ev fun col =>
-      Moment.fee (θ₀ * χ_i 2) (z₀ * PhysicalRanks.fraction c (Reentry.couple (e, col))) -
-        Moment.fee (θ₀ * χ_i 1) (z₀ * PhysicalRanks.fraction c (Reentry.couple (e, col)))
-  let D_3 (e : Fin q → Site) : ℚ :=
-    (Reentry.guardLaw (Fin q)).ev fun col =>
-      Moment.fee (θ₀ * χ_i 3) (z₀ * PhysicalRanks.fraction c (Reentry.couple (e, col))) -
-        Moment.fee (θ₀ * χ_i 2) (z₀ * PhysicalRanks.fraction c (Reentry.couple (e, col)))
-  have hD_eq : ∀ (e : Fin q → Site),
-      D_1 e = F_i 1 e - F_i 0 e ∧ D_2 e = F_i 2 e - F_i 1 e ∧ D_3 e = F_i 3 e - F_i 2 e := by
-    intro e
-    unfold D_1 D_2 D_3 F_i Short2755.Primary.RateAudit.Law.ev
-    refine ⟨?_, ?_, ?_⟩ <;> simp_rw [mul_sub, Finset.sum_sub_distrib]
+      Moment.fee (θ₀ * χ_i (i+1)) (z₀ * PhysicalRanks.fraction c (Reentry.couple (e, col))) -
+        Moment.fee (θ₀ * χ_i i) (z₀ * PhysicalRanks.fraction c (Reentry.couple (e, col)))
+  have hD_eq (i : ℕ) (e : Fin q → Site) : D i e = F_i (i+1) e - F_i i e := by
+    unfold D F_i Short2755.Primary.RateAudit.Law.ev
+    simp_rw [mul_sub, Finset.sum_sub_distrib]
   -- Pointwise telescoping on each `a ∈ piFinset (recSet 11)`
   have htele_a : ∀ a ∈ Fintype.piFinset (recSet k z K R 11),
       (Reentry.guardLaw (Fin q)).ev (fun col =>
         Moment.fee (θ₀ * Reentry.chiQuota q (Reentry.tau4 k a))
           (z₀ * (Reentry.guardData (Reentry.routeOf k ∘ a)).g (Reentry.coreWord k z) col)) ≤
       F_i 0 (Reentry.sitesOf (Reentry.routeOf k) a) +
-        (if 1 ≤ lateMultiGroupCount k K R a then D_1 (Reentry.sitesOf (Reentry.routeOf k) a) else 0) +
-        (if 2 ≤ lateMultiGroupCount k K R a then D_2 (Reentry.sitesOf (Reentry.routeOf k) a) else 0) +
-        (if 3 ≤ lateMultiGroupCount k K R a then D_3 (Reentry.sitesOf (Reentry.routeOf k) a) else 0) := by
+        (if 1 ≤ lateMultiGroupCount k K R a then D 0 (Reentry.sitesOf (Reentry.routeOf k) a) else 0) +
+        (if 2 ≤ lateMultiGroupCount k K R a then D 1 (Reentry.sitesOf (Reentry.routeOf k) a) else 0) +
+        (if 3 ≤ lateMultiGroupCount k K R a then D 2 (Reentry.sitesOf (Reentry.routeOf k) a) else 0) := by
     intro a ha
     have ha_fib : a ∈ coreSetFiber k q z.1 K := by
       rw [← recRootSet_piFinset_eq_coreSetFiber]
@@ -2946,40 +2948,18 @@ theorem record_quota_fee_le (k : Fin 3) {q : ℕ} (hq2 : 2 ≤ q) (hq28 : q ≤ 
           PhysicalRanks.fraction c
             (Reentry.couple (Reentry.sitesOf (Reentry.routeOf k) a, col)) := fun _ => rfl
     simp_rw [hg_eq]
-    obtain ⟨hd1, hd2, hd3⟩ := hD_eq (Reentry.sitesOf (Reentry.routeOf k) a)
-    rw [hd1, hd2, hd3]
-    have hpick_idx : ∃ idx : Fin 4,
-        Reentry.tau4 k a ≤ tauIdx q s₃ idx.val ∧
-        F_i idx.val (Reentry.sitesOf (Reentry.routeOf k) a) =
-          F_i 0 (Reentry.sitesOf (Reentry.routeOf k) a) +
-            (if 1 ≤ lateMultiGroupCount k K R a then F_i 1 (Reentry.sitesOf (Reentry.routeOf k) a) -
-              F_i 0 (Reentry.sitesOf (Reentry.routeOf k) a) else 0) +
-            (if 2 ≤ lateMultiGroupCount k K R a then F_i 2 (Reentry.sitesOf (Reentry.routeOf k) a) -
-              F_i 1 (Reentry.sitesOf (Reentry.routeOf k) a) else 0) +
-            (if 3 ≤ lateMultiGroupCount k K R a then F_i 3 (Reentry.sitesOf (Reentry.routeOf k) a) -
-              F_i 2 (Reentry.sitesOf (Reentry.routeOf k) a) else 0) := by
-      rcases hD : lateMultiGroupCount k K R a with _ | _ | _ | d'
-      · rw [hD] at htau_le
-        refine ⟨⟨0, by norm_num⟩, ?_, by simp⟩
-        simpa [tauIdx, s₃] using htau_le
-      · rw [hD] at htau_le
-        refine ⟨⟨1, by norm_num⟩, ?_, by norm_num <;> ring⟩
-        simpa [tauIdx, s₃] using htau_le
-      · rw [hD] at htau_le
-        refine ⟨⟨2, by norm_num⟩, ?_, by norm_num <;> ring⟩
-        simpa [tauIdx, s₃] using htau_le
-      · refine ⟨⟨3, by norm_num⟩, ?_, ?_⟩
-        · simpa [tauIdx] using tau4_le_half k a
-        · have h1 : 1 ≤ d' + 3 := by omega
-          have h2 : 2 ≤ d' + 3 := by omega
-          have h3 : 3 ≤ d' + 3 := by omega
-          rw [if_pos h1, if_pos h2, if_pos h3]
-          try ring
-    obtain ⟨idx, htau_idx, htele_eq⟩ := hpick_idx
-    rw [← htele_eq]
+    let m := lateMultiGroupCount k K R a
+    have htau_idx : Reentry.tau4 k a ≤ tauIdx q s₃ (min m 3) := by
+      by_cases h : 3 ≤ m
+      · rw [min_eq_right h]
+        exact tau4_le_half k a
+      rw [min_eq_left (by omega : m ≤ 3), tauIdx, if_neg (by omega : m ≠ 3)]
+      exact htau_le
+    rw [hD_eq 0, hD_eq 1, hD_eq 2,
+      quotaTel (fun i => F_i i (Reentry.sitesOf (Reentry.routeOf k) a)) m]
     refine Reentry.ev_mono _ fun col => ?_
     exact Draw2754P.DiagLemmas.fee_antitone
-      (mul_nonneg hθ₀ (hχ_nn idx.val))
+      (mul_nonneg hθ₀ (hχ_nn (min m 3)))
       (mul_le_mul_of_nonneg_left (chiQuota_antitone htau_idx) hθ₀)
       (mul_nonneg hz₀ (PhysicalRanks.fractionPos _ _))
   -- Sum over `a` and apply `record_tail_bound` for `b = 0, 1, 2, 3`
@@ -2988,29 +2968,21 @@ theorem record_quota_fee_le (k : Fin 3) {q : ℕ} (hq2 : 2 ≤ q) (hq28 : q ≤ 
   have hb0 := record_tail_bound k hq2 z hK1 R (F_i 0)
     (guardFeeScaled_flat (mul_nonneg hθ₀ (hχ_nn 0)) hz₀ c) (b := 0) (by norm_num)
   simp only [Nat.zero_le, ite_true] at hb0
-  have hb1 := record_tail_bound k hq2 z hK1 R D_1
+  have hb1 := record_tail_bound k hq2 z hK1 R (D 0)
     (guardFeeDiff_flat (mul_nonneg hθ₀ (hχ_nn 1))
       (mul_le_mul_of_nonneg_left hχ01 hθ₀) hz₀ c) (b := 1) (by norm_num)
-  have hb2 := record_tail_bound k hq2 z hK1 R D_2
+  have hb2 := record_tail_bound k hq2 z hK1 R (D 1)
     (guardFeeDiff_flat (mul_nonneg hθ₀ (hχ_nn 2))
       (mul_le_mul_of_nonneg_left hχ12 hθ₀) hz₀ c) (b := 2) (by norm_num)
-  have hb3 := record_tail_bound k hq2 z hK1 R D_3
+  have hb3 := record_tail_bound k hq2 z hK1 R (D 2)
     (guardFeeDiff_flat (mul_nonneg hθ₀ (hχ_nn 3))
       (mul_le_mul_of_nonneg_left hχ23 hθ₀) hz₀ c) (b := 3) (by norm_num)
   let L_F (i : ℕ) : ℚ :=
     normW * ∑ a' ∈ witnessSupport k w_R, F_i i (Reentry.sitesOf (Reentry.routeOf k) a')
-  have hL_D1 : normW * (∑ a' ∈ witnessSupport k w_R, D_1 (Reentry.sitesOf (Reentry.routeOf k) a')) =
-      L_F 1 - L_F 0 := by
+  have hL_D (i : ℕ) : normW * (∑ a' ∈ witnessSupport k w_R,
+      D i (Reentry.sitesOf (Reentry.routeOf k) a')) = L_F (i+1) - L_F i := by
     dsimp only [L_F]
-    rw [Finset.sum_congr rfl (fun a' _ => (hD_eq _).1), Finset.sum_sub_distrib, mul_sub]
-  have hL_D2 : normW * (∑ a' ∈ witnessSupport k w_R, D_2 (Reentry.sitesOf (Reentry.routeOf k) a')) =
-      L_F 2 - L_F 1 := by
-    dsimp only [L_F]
-    rw [Finset.sum_congr rfl (fun a' _ => (hD_eq _).2.1), Finset.sum_sub_distrib, mul_sub]
-  have hL_D3 : normW * (∑ a' ∈ witnessSupport k w_R, D_3 (Reentry.sitesOf (Reentry.routeOf k) a')) =
-      L_F 3 - L_F 2 := by
-    dsimp only [L_F]
-    rw [Finset.sum_congr rfl (fun a' _ => (hD_eq _).2.2), Finset.sum_sub_distrib, mul_sub]
+    rw [Finset.sum_congr rfl (fun a' _ => hD_eq i _), Finset.sum_sub_distrib, mul_sub]
   have hT0 : pairTailBound u q 0 = 1 := if_pos rfl
   have hT4 : pairTailBound u q 4 = 0 := by
     unfold pairTailBound; rw [if_neg (by norm_num), if_pos le_rfl]
@@ -3026,13 +2998,14 @@ theorem record_quota_fee_le (k : Fin 3) {q : ℕ} (hq2 : 2 ≤ q) (hq28 : q ≤ 
          ((pairTailBound u q 3 - pairTailBound u q 4) * L_F 3)) := by
     have hcomb := add_le_add (add_le_add (add_le_add hb0 hb1) hb2) hb3
     change _ ≤ (Base * pairTailBound u q 0) * L_F 0 +
-      (Base * pairTailBound u q 1) * (normW * ∑ a' ∈ witnessSupport k w_R, D_1 _) +
-      (Base * pairTailBound u q 2) * (normW * ∑ a' ∈ witnessSupport k w_R, D_2 _) +
-      (Base * pairTailBound u q 3) * (normW * ∑ a' ∈ witnessSupport k w_R, D_3 _) at hcomb
-    rw [hL_D1, hL_D2, hL_D3] at hcomb
+      (Base * pairTailBound u q 1) * (normW * ∑ a' ∈ witnessSupport k w_R, D 0 _) +
+      (Base * pairTailBound u q 2) * (normW * ∑ a' ∈ witnessSupport k w_R, D 1 _) +
+      (Base * pairTailBound u q 3) * (normW * ∑ a' ∈ witnessSupport k w_R, D 2 _) at hcomb
+    rw [hL_D 0, hL_D 1, hL_D 2] at hcomb
+    simp only [Nat.reduceAdd] at hcomb
     refine (hsum_tele.trans hcomb).trans (le_of_eq ?_)
     rw [hT0, hT4]
-    try ring
+    ring
   -- Now apply `fee_dyadic_secant` to each `L_F i` (`i = 0, 1, 2, 3`)
   let L_pow (sh : ℕ) : ℚ :=
     normW * ∑ a' ∈ witnessSupport k w_R,
