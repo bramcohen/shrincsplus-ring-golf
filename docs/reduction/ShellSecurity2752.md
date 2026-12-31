@@ -68,6 +68,6 @@ restate the entire gate telescope as a second section 1 theorem.
 Specifically use one representation, live implication and positive-mass
 converse on the same productFail, then the same panels and usable mask
 for every absent-tag default. Use the same X in transfer and bounds.
-GridBounds for one arbitrarily chosen default does not discharge the
-constructor's universal argument. All these producer obligations remain
+One GridBounds proof suffices by [changeDefault](ShellInstalled2752.md)
+for these slots. See [the specialization](PhysicalUniform2752.md). All these producer obligations remain
 open wherever no concrete witness has been checked.
