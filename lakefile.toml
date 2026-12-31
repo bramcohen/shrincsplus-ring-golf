@@ -6136,6 +6136,7 @@ globs = [
   "SignMenuCellLink",
   "SignMenuDigits2752",
   "SignMenuHalfLinks",
+  "SignMenuLaterSelectedHalf",
   "SignMenuMiss2752",
   "SignMenuNextReady",
   "SignMenuOpeningLinks",
