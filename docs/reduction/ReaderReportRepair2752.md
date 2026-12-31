@@ -127,3 +127,46 @@ snapshot the checker exits with status one. The five missing lines
 generate fifteen missing stage witnesses across the three outputs.
 The updated fixup must be checked on a freshly produced snapshot.
 The estimated cost change remains uncredited.
+
+## Controlled rerun on 31 December
+
+The fixup script with SHA256
+`239a78e4f4f1f092847d65fdc8fc13b36fca7160ae1b3034442fefd2a63ef8e1`
+preserves all five reports. In the rerun, 10,329 original reports
+become 7,329 after dead removal. All 7,329 survive minification and
+packaging in order. The checker exits successfully. The retained digest
+is `e57e630e700ffb8bc38a4ae6d035d898ecd1c7cff30934a968d2eca30d62b03b`.
+The new fixup log equals the old log with exactly the five deletions
+of report commands removed.
+
+| File under src | Axiom target | Pruned line | Minified line | Packaged line |
+|---|---|---:|---:|---:|
+| Uniform2752ColumnsTargets.lean | meanSum | 138 | 106 | 107 |
+| Uniform2752ColumnsTargets.lean | feeSum | 139 | 107 | 108 |
+| VerifierPositionCode.lean | check1 | 54 | 42 | 43 |
+| VerifierPositionCode.lean | check2 | 55 | 43 | 44 |
+| VerifierRingCode.lean | last2 | 56 | 46 | 47 |
+
+Keep the original fallback ilean inputs fixed. The 46 nonexact paths
+use newest-file lookup, and 22 changed between runs. Using the newest
+inputs now empties three more modules, Uniform2752FinalPProductScalarCells
+A, B and D, with 24 reports. Selecting the latest fallback available
+before the original dead3.json timestamp instead reproduces that JSON
+byte for byte at SHA256
+`96960b74958c11762397813307287bce39482737771453a7bcc9ce65f073eb67`.
+Run dead3 on the original sources, then fixup on the pruned copies,
+then minify and package. Use the unpackaged minified tree for checking.
+
+| Stage | Previous B | Full matched regeneration B | Five-line control B |
+|---|---:|---:|---:|
+| Pruned | 160736974 | 160737132 | 160737079 |
+| Minified | 158812352 | 158812510 | 158812457 |
+| Packaged | 159031592 | 159031750 | 159031697 |
+
+The full matched run differs from the previous tree by a separate
+53-byte open command in HonestRetryBound.lean and the five reports.
+The control takes just the three regenerated files above into a fresh
+copy of the previous tree, preserving the earlier manual edit to
+HonestRetryBound.lean. Comparing every line of all 6,264 files at
+each stage gives exactly five insertions and no other change. The
+increase is 105 bytes. These checks concern text preservation only.
