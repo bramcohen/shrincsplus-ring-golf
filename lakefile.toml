@@ -5570,6 +5570,7 @@ globs = [
   "SignWireLeafNonceField",
   "SignWireLeafQuotientField",
   "SignWireMarkField",
+  "SignWireRangesFixed",
   "SignWireRingNonceField",
   "SignWireTopField",
   "Signal",
