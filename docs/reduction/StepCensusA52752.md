@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 543. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (150), 5 (379), 6 (7). Risk low (214), med (260), high (69).
+Total 546. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (150), 5 (382), 6 (7). Risk low (214), med (260), high (72).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -209,6 +209,9 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.5.7 | Derive internal frame residue from both row bounds for the S11 owner supplier | 7.5 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 622738b4a SignLogA5InnerHeaders2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +48 B · internal header and both applications 622738b4a |
 | 7.5.7.1 | Supply the lower bound from child index two or three | 7.5.7 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 622738b4a SignLogA5ChildPair2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.7.2 | Supply the lower bound from deep index at least four | 7.5.7 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 622738b4a SignLogA5DescriptorMoves2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.8 | Recover ordered HT3 builder queries for the retained startup prefix | 7.5 | 5 | w2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +971 B · attempted memory repair after interpreter failure bbbcaa9d3 |
+| 7.5.8.1 | Factor three abstract oracle binds before expanding a leaf walk step | 7.5.8 | 5 | w2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.8.2 | Combine the refresh and continuation trace with the final short group | 7.5.8 | 5 | w2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.6 | successful_sign_calls_of_boot proves at least 3217187 calls on each successful sign | 7 | 5 | w2 | med | L | bramcohen/astra-w17-owner-rows 7861ba0a8 SignCallFloor2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.6.1 | Supply boot by physicalBootGoal from bootOfBatch | 7.6 | 5 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | — | @G7.3 | @G7.3 | @G7.3 | spend · 0 μG / −0 s / −27879 B · project weaker HT3 walk proofs from event witnesses, high risk 27433c21f |
 | 7.6.1.1 | installedBatchInsertion specializes batchOccupied to every in-range batch index | 7.6.1 | 5 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | — | @G7.3 | @G7.3 | @G7.3 | — |
