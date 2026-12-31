@@ -12,7 +12,7 @@ In Uniform2752.Reuse.Mask with the opens of
 
 ```lean
 open LogRows
-theorem recorded_factors {D : Finset Query} (hb : Bank.book ⊆ D) (C : Calls D) :
+noncomputable def recorded_factors {D : Finset Query} (hb : Bank.book ⊆ D) (C : Calls D) :
     RowFactors (D := D) (fun _ => ())
       (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
       (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C)

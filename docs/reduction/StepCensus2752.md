@@ -1,14 +1,14 @@
 # Proof steps for security at 2,752 bytes
 
-**4573 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**4581 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone A reached. Working toward milestone B.** 497 steps at stages 0–1 still block it.
+**Milestone A reached. Working toward milestone B.** 486 steps at stages 0–1 still block it.
 
 A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means all paper arguments have been audited.
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 497 | 1,150 | 2,159 |
+| Blocking steps | 0 | 486 | 1,139 | 2,139 |
 
 ## Resource totals
 
@@ -26,18 +26,18 @@ are planning targets. Sum sibling allocations only. Each worker has
 | Stage | Evidence | Steps |
 |---|---|---:|
 | 0 | Unresolved stub | 0 |
-| 1 | Approach known | 497 |
+| 1 | Approach known | 486 |
 | 2 | Estimate or numbers checked | 653 |
-| 3 | Paper written | 1009 |
-| 4 | Paper audited | 276 |
-| 5 | Lean written | 1387 |
+| 3 | Paper written | 1000 |
+| 4 | Paper audited | 297 |
+| 5 | Lean written | 1394 |
 | 6 | Lean validated on main | 751 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 2685 |
-| med | 1449 |
-| high | 439 |
+| low | 2692 |
+| med | 1446 |
+| high | 443 |
 
 ## Coverage by section
 
@@ -46,15 +46,15 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | Section | Steps | Stubs | Written (5) | Validated (6) | High risk | Terminal at 1–5 |
 |---|---:|---:|---:|---:|---:|---:|
 | 0. Scope | 1 | 0 | 0 | 0 | 1 | 0 |
-| 1. Security and its inputs | 730 | 0 | 141 | 443 | 82 | 240 |
+| 1. Security and its inputs | 735 | 0 | 145 | 443 | 85 | 242 |
 | 2. Physical cache and menu | 331 | 0 | 192 | 0 | 11 | 223 |
 | 3. Heavy bill | 517 | 0 | 196 | 25 | 24 | 375 |
 | 4. Measure and lookup | 487 | 0 | 140 | 0 | 130 | 258 |
 | 5. Nonce, injection and verifier release | 540 | 0 | 256 | 3 | 51 | 401 |
 | 6. Retained, interior and late bills | 719 | 0 | 81 | 273 | 43 | 349 |
 | 7. Image and signer | 367 | 0 | 274 | 7 | 34 | 267 |
-| 8. Payment and ring read | 125 | 0 | 80 | 0 | 13 | 100 |
-| 9. Comparisons between trials | 92 | 0 | 14 | 0 | 50 | 71 |
+| 8. Payment and ring read | 126 | 0 | 83 | 0 | 13 | 101 |
+| 9. Comparisons between trials | 94 | 0 | 14 | 0 | 51 | 71 |
 | 10. Source size | 228 | 0 | 7 | 0 | 0 | 200 |
 | 11. Checking time | 223 | 0 | 3 | 0 | 0 | 198 |
 | 12. Peak memory | 213 | 0 | 3 | 0 | 0 | 192 |
@@ -265,7 +265,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 1.1.1.9.13 | joint — construct the probability law | 1.1.1.9 | 3 | astra-w23 | med | M | [ReaderAssembly](ReaderAssembly2752.md) |
 | 1.1.1.9.14 | joint_fst — identify its first marginal with avgKeys nu (Experiment.original Dm) | 1.1.1.9 | 3 | astra-w23 | med | M | [ReaderAssembly](ReaderAssembly2752.md) |
 | 1.1.1.9.15 | rec_keep — recover the record on support | 1.1.1.9 | 3 | astra-w23 | med | M | [ReaderAssembly](ReaderAssembly2752.md) |
-| 1.1.1.10 | Factor the four constant row functions with fixedFactors given hb and normalized Calls | 1.1.1 | 3 | astra-w23 | med | M | [FactoryRows](FactoryRows2752.md) and [Uniform2752ReaderRecord](../../src/Uniform2752ReaderRecord.lean) fixedFactors |
+| 1.1.1.10 | Factor the four constant row functions with fixedFactors given hb and normalized Calls | 1.1.1 | 4 | astra-w23 | med | M | [FactoryRows](FactoryRows2752.md) and [Uniform2752ReaderRecord](../../src/Uniform2752ReaderRecord.lean) fixedFactors · reviewed by astra-w21 |
 | 1.1.1.10.1 | K — use Unit for the private key record | 1.1.1.10 | 6 | astra-w23 | med | M | [FactoryRows](FactoryRows2752.md) and [Uniform2752ReaderRecord](../../src/Uniform2752ReaderRecord.lean) fixedFactors |
 | 1.1.1.10.2 | κ — map every secret to unit | 1.1.1.10 | 6 | astra-w23 | med | M | [FactoryRows](FactoryRows2752.md) and [Uniform2752ReaderRecord](../../src/Uniform2752ReaderRecord.lean) fixedFactors |
 | 1.1.1.10.3 | rep — choose zero for the sole record | 1.1.1.10 | 6 | astra-w23 | med | M | [FactoryRows](FactoryRows2752.md) and [Uniform2752ReaderRecord](../../src/Uniform2752ReaderRecord.lean) fixedFactors |
@@ -301,7 +301,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 1.1.1.13.1.6 | fee — fix the charge function | 1.1.1.13.1 | 1 | astra-w21 | med | S | [ReaderMeasureProof](ReaderMeasureProof2752.md) |
 | 1.1.1.13.1.7 | η — specify the signal event | 1.1.1.13.1 | 1 | astra-w21 | med | S | [ReaderMeasureProof](ReaderMeasureProof2752.md) |
 | 1.1.1.13.1.8 | pg — use machinePrograms SignerLog.sub | 1.1.1.13.1 | 5 | astra-w21 | med | S | [FactoryRows](FactoryRows2752.md) and [Uniform2752ReaderLogAssembly](../../src/Uniform2752ReaderLogAssembly.lean) |
-| 1.1.1.13.1.9 | z — use Log.slots at the given default and transport along equal active slots | 1.1.1.13.1 | 3 | astra-w21 | med | S | [FactoryRows](FactoryRows2752.md) and [Uniform2752ReaderLogAssembly](../../src/Uniform2752ReaderLogAssembly.lean) |
+| 1.1.1.13.1.9 | z — use Log.slots at the given default and transport along equal active slots | 1.1.1.13.1 | 4 | astra-w21 | med | S | [FactoryRows](FactoryRows2752.md) and [Uniform2752ReaderLogAssembly](../../src/Uniform2752ReaderLogAssembly.lean) · reviewed by astra-w21 |
 | 1.1.1.13.1.10 | Use tags of the projected law with the same selector | 1.1.1.13.1 | 5 | astra-w21 | med | S | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureCount2752 and [RowGate](RowGate2752.md) |
 | 1.1.1.13.1.11 | K₀ — take RawTable × Experiment.Seed D with classical decidable equality | 1.1.1.13.1 | 5 | astra-w21 | med | S | [FactoryRows](FactoryRows2752.md) and [Uniform2752ReaderLogAssembly](../../src/Uniform2752ReaderLogAssembly.lean) |
 | 1.1.1.13.1.12 | Z₀ — take the padded book leaf type before selector draws | 1.1.1.13.1 | 5 | astra-w21 | med | S | [FactoryRows](FactoryRows2752.md) and [Uniform2752ReaderLogAssembly](../../src/Uniform2752ReaderLogAssembly.lean) |
@@ -309,7 +309,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 1.1.1.13.2 | R8b — establish normalization and the source estimate on this population | 1.1.1.13 | 1 | astra-w21 | high | M | [ReaderMeasureProof](ReaderMeasureProof2752.md) |
 | 1.1.1.13.2.1 | Apply discarded to Factory.rows with the padded placement copies | 1.1.1.13.2 | 5 | astra-w21 | high | M | [FactoryRows](FactoryRows2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderMeasureLaw2752 |
 | 1.1.1.13.2.2 | source — dominate the grid mean of fee plus signal by the weighted sum of restAt | 1.1.1.13.2 | 1 | astra-w21 | high | M | [ReaderMeasureProof](ReaderMeasureProof2752.md) |
-| 1.1.1.13.2.3 | Transport the source inequality to every idle default via grid_change_idle | 1.1.1.13.2 | 3 | astra-w23 | low | S | [FactoryRows](FactoryRows2752.md) |
+| 1.1.1.13.2.3 | Transport the source inequality to every idle default via grid_change_idle | 1.1.1.13.2 | 4 | astra-w23 | low | S | [FactoryRows](FactoryRows2752.md) · reviewed by astra-w21 |
 | 1.1.1.13.3 | R7 — supply ReaderGateP on a common usable exterior for both key coordinates | 1.1.1.13 | 1 | astra-w23 | high | L | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) |
 | 1.1.1.13.3.1 | Take m.delta on the underlying row | 1.1.1.13.3 | 4 | astra-w23 | high | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 and [RowGate](RowGate2752.md) · reviewed by astra-w21 |
 | 1.1.1.13.3.2 | Use its exterior tape r.1.2 | 1.1.1.13.3 | 4 | astra-w23 | high | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 and [RowGate](RowGate2752.md) · reviewed by astra-w21 |
@@ -342,7 +342,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 1.1.1.13.3.5.31.3 | Outside both decoders and Gen the answer is the background word | 1.1.1.13.3.5.31 | 5 | astra-w23 | low | S | bramcohen/astra-w21-measure `54313f539` ReaderMeasureGate2752 Site.install |
 | 1.1.1.13.3.6 | Apply cell_layer to the underlying row | 1.1.1.13.3 | 5 | astra-w23 | high | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 and [RowGate](RowGate2752.md) |
 | 1.1.1.13.3.7 | Apply cell_key to the underlying row | 1.1.1.13.3 | 5 | astra-w23 | high | M | bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 and [RowGate](RowGate2752.md) |
-| 1.1.1.13.3.8 | Use f.direct.pad.common given a physical Factory and instantiate RowGate | 1.1.1.13.3 | 3 | astra-w23 | high | L | [FactoryRows](FactoryRows2752.md) and [RowGate](RowGate2752.md) |
+| 1.1.1.13.3.8 | Use f.direct.pad.common given a physical Factory and instantiate RowGate | 1.1.1.13.3 | 4 | astra-w23 | high | L | [FactoryRows](FactoryRows2752.md) and [RowGate](RowGate2752.md) · reviewed by astra-w21 |
 | 1.1.1.13.3.8.1 | Use base D coin with fullTree at the given V | 1.1.1.13.3.8 | 5 | astra-w23 | high | M | [FactoryRows](FactoryRows2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderMeasureFactory2752 direct, Direct2752 common, Padding2752 pad |
 | 1.1.1.13.3.8.2 | Use spare on the sum of D and the pool of free cells | 1.1.1.13.3.8 | 5 | astra-w23 | high | M | [FactoryRows](FactoryRows2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderMeasureFactory2752 direct, Direct2752 common, Padding2752 pad |
 | 1.1.1.13.3.8.3 | Construct Snapshot.data from the service visits | 1.1.1.13.3.8 | 5 | astra-w23 | high | M | [FactoryRows](FactoryRows2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderMeasureFactory2752 direct, Direct2752 common, Padding2752 pad |
@@ -379,16 +379,21 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 1.1.1.13.3.8.10.4 | Supply sites, options, opening and tree for the installed policy | 1.1.1.13.3.8.10 | 1 | astra-w23 | high | M | [FactoryRows](FactoryRows2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderMeasureFactory2752 ServiceRecord |
 | 1.1.1.13.3.8.10.5 | Match rebase and ordinary to the selected source table | 1.1.1.13.3.8.10 | 1 | astra-w23 | high | M | [FactoryRows](FactoryRows2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderMeasureFactory2752 ServiceRecord |
 | 1.1.1.13.4 | R9a — supply the installed path and its payment interface | 1.1.1.13 | 1 | w12 | high | L | [ReaderR9Proof](ReaderR9Proof2752.md) |
-| 1.1.1.13.4.1 | Keep — define the retained event | 1.1.1.13.4 | 1 | w12 | med | M | [ReaderR9Proof](ReaderR9Proof2752.md) |
-| 1.1.1.13.4.2 | I — identify launches | 1.1.1.13.4 | 1 | w12 | med | M | [ReaderR9Proof](ReaderR9Proof2752.md) |
+| 1.1.1.13.4.1 | Keep — take Trial.Keep on usable rows | 1.1.1.13.4 | 3 | w12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 |
+| 1.1.1.13.4.2 | I — take Trial.I on usable rows | 1.1.1.13.4 | 3 | w12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 |
 | 1.1.1.13.4.3 | L — identify linked failures | 1.1.1.13.4 | 1 | w12 | med | M | [ReaderR9Proof](ReaderR9Proof2752.md) |
-| 1.1.1.13.4.4 | Active — mark the active visits | 1.1.1.13.4 | 1 | w12 | med | M | [ReaderR9Proof](ReaderR9Proof2752.md) |
-| 1.1.1.13.4.5 | Fits — define a fitting signing step | 1.1.1.13.4 | 1 | w12 | med | M | [ReaderR9Proof](ReaderR9Proof2752.md) |
-| 1.1.1.13.4.6 | x1 — prove X ≤ 1 everywhere | 1.1.1.13.4 | 1 | w12 | med | M | [ReaderR9Proof](ReaderR9Proof2752.md) |
-| 1.1.1.13.4.7 | hX — on usable points X ≤ ind Keep | 1.1.1.13.4 | 1 | w12 | med | M | [ReaderR9Proof](ReaderR9Proof2752.md) |
+| 1.1.1.13.4.4 | Active — require a kept successful issue at every sign presentation | 1.1.1.13.4 | 5 | w12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 |
+| 1.1.1.13.4.5 | Fits — use Trial.Fits with the clear event and preceding stars | 1.1.1.13.4 | 5 | w12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 |
+| 1.1.1.13.4.6 | x1 — apply Trial.x1 given X = w.X at each copy | 1.1.1.13.4 | 5 | w12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 |
+| 1.1.1.13.4.6.1 | Identify X with the retained win indicator on the fallback table when unusable | 1.1.1.13.4.6 | 1 | astra-w23 | high | M | [TrialScope](TrialScope2752.md) and 5.1 |
+| 1.1.1.13.4.7 | hX — use Trial.hX on the same usable copy | 1.1.1.13.4 | 5 | w12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 |
 | 1.1.1.13.4.8 | lastWriter — exclude Diff at each retained active signing visit | 1.1.1.13.4 | 1 | w12 | med | M | [ReaderR9Proof](ReaderR9Proof2752.md) |
-| 1.1.1.13.4.9 | fits — prove Fits on every required signing visit | 1.1.1.13.4 | 1 | w12 | med | M | [ReaderR9Proof](ReaderR9Proof2752.md) |
-| 1.1.1.13.4.10 | hIL — each exceptional launch implies I | 1.1.1.13.4 | 1 | w12 | med | M | [ReaderR9Proof](ReaderR9Proof2752.md) |
+| 1.1.1.13.4.8.1 | Convert grid agreement and Diff to the restricted trial at the simulated Run | 1.1.1.13.4.8 | 3 | astra-w23 | low | S | [TrialScope](TrialScope2752.md) |
+| 1.1.1.13.4.8.2 | Apply activeWriter given InstalledAt and OutputRows at the active sign | 1.1.1.13.4.8 | 3 | astra-w23 | low | S | [ActiveWriter](ActiveWriter2752.md) |
+| 1.1.1.13.4.8.3 | Supply the installed sign visit and output rows under the same exclusions | 1.1.1.13.4.8 | 1 | astra-w23 | high | L | 8.2–8.4 and 4.5 |
+| 1.1.1.13.4.9 | fits — apply Trial.fits to the transported exclusions | 1.1.1.13.4 | 3 | w12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 |
+| 1.1.1.13.4.10 | hIL — use scope_launch and Trial.hIL on the original finite trial | 1.1.1.13.4 | 3 | w12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 |
+| 1.1.1.13.4.10.1 | Produce the matching OnDraw on every usable row and column of the common population | 1.1.1.13.4.10 | 1 | astra-w23 | high | L | [TrialScope](TrialScope2752.md) and 5.3.2.5 |
 | 1.1.1.13.5 | R9b — discharge the verifier release interface | 1.1.1.13 | 1 | astra-w22 | high | L | [ReaderUpperRecovery](ReaderUpperRecovery2752.md) |
 | 1.1.1.13.5.1 | P — fix the digest point | 1.1.1.13.5 | 1 | astra-w22 | med | M | [ReaderUpperRecovery](ReaderUpperRecovery2752.md) |
 | 1.1.1.13.5.2 | y — give the answer parameter | 1.1.1.13.5 | 1 | astra-w22 | med | M | [ReaderUpperRecovery](ReaderUpperRecovery2752.md) |
@@ -401,24 +406,24 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 1.1.1.13.6.2 | hKb — apply ReaderAllowance.row at the chosen auxiliary count | 1.1.1.13.6 | 5 | astra-w22 | med | M | bramcohen/astra-w22-nonce `0254befc1` Uniform2752NonceAllowance and [RowCharges](RowCharges2752.md) |
 | 1.1.1.13.6.3 | hL_pop — apply hL_pop_of_preExchange with the pre-exchange hypotheses of 5.9 | 1.1.1.13.6 | 6 | astra-w22 | med | M | [ReaderPopSuppliers2752](../../src/ReaderPopSuppliers2752.lean) and 5.9 |
 | 1.1.1.13.7 | R10 — pay for the same gate data pointwise and on average | 1.1.1.13 | 1 | astra-w21 | high | L | [ReaderMeasureProof](ReaderMeasureProof2752.md) |
-| 1.1.1.13.7.1 | D0 — extend the sum of HitDQ indicators by zero | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
-| 1.1.1.13.7.2 | M — extend the sum of HitMid indicators by zero | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
-| 1.1.1.13.7.3 | A — extend the sum of HitUp indicators by zero | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
-| 1.1.1.13.7.4 | H0 — use liveH0 of the selected kinds on usable rows | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
-| 1.1.1.13.7.5 | Z — use liveZ of the selected kinds on usable rows | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
-| 1.1.1.13.7.6 | Hu — use liveHu of the selected kinds on usable rows | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
+| 1.1.1.13.7.1 | D0 — extend the sum of HitDQ indicators by zero | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.7.2 | M — extend the sum of HitMid indicators by zero | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.7.3 | A — extend the sum of HitUp indicators by zero | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.7.4 | H0 — use liveH0 of the selected kinds on usable rows | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.7.5 | Z — use liveZ of the selected kinds on usable rows | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.7.6 | Hu — use liveHu of the selected kinds on usable rows | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
 | 1.1.1.13.7.7 | Kc — use ReaderAllowance.count Us star M including the unusable correction | 1.1.1.13.7 | 5 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) and bramcohen/astra-w22-nonce `0254befc1` Uniform2752NonceAllowance |
-| 1.1.1.13.7.8 | star — use liveStar of the selected kinds on usable rows | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
-| 1.1.1.13.7.9 | Jx — extend the cast of J of suffix states by zero | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
-| 1.1.1.13.7.10 | hD0 — HitDQ indicator ≤ D0 | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
-| 1.1.1.13.7.11 | hM — HitMid indicator ≤ M | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
-| 1.1.1.13.7.12 | hA — HitUp indicator ≤ A | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
-| 1.1.1.13.7.13 | hJ — charge the number of states to Jx | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
-| 1.1.1.13.7.14 | d0 — D0 nonnegative | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
-| 1.1.1.13.7.15 | m0 — M nonnegative | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
-| 1.1.1.13.7.16 | a0 — A nonnegative | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
-| 1.1.1.13.7.17 | z0 — Z nonnegative | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
-| 1.1.1.13.7.18 | j0 — Jx nonnegative | 1.1.1.13.7 | 3 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) |
+| 1.1.1.13.7.8 | star — use liveStar of the selected kinds on usable rows | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.7.9 | Jx — extend the cast of J of suffix states by zero | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.7.10 | hD0 — HitDQ indicator ≤ D0 | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.7.11 | hM — HitMid indicator ≤ M | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.7.12 | hA — HitUp indicator ≤ A | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.7.13 | hJ — charge the number of states to Jx | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.7.14 | d0 — D0 nonnegative | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.7.15 | m0 — M nonnegative | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.7.16 | a0 — A nonnegative | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.7.17 | z0 — Z nonnegative | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.7.18 | j0 — Jx nonnegative | 1.1.1.13.7 | 4 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) · reviewed by astra-w22 |
 | 1.1.1.13.7.19 | eD — total D0 ≤ total H0 | 1.1.1.13.7 | 1 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) and 4.4.3 |
 | 1.1.1.13.7.20 | eM — total M ≤ readerGamma times total Z | 1.1.1.13.7 | 1 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) and 4.4.4 |
 | 1.1.1.13.7.21 | eA — total A ≤ total Hu | 1.1.1.13.7 | 1 | astra-w21 | med | M | [RowCharges](RowCharges2752.md) and 4.4.5 |
@@ -3881,10 +3886,11 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 8 | Supply lastWriter, fits and hIL on the same installed visit as the population bound | 1.1 | 1 | w12 | high | L | [ActiveWriter](ActiveWriter2752.md) |
 | 8.1 | Set the visit predicates and call budget of the capped trial | 8 | 5 | w12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 |
 | 8.1.1 | Realize the signing visit at the actual grid destination and service | 8.1 | 1 | w12 | high | M | bramcohen/astra-w21-measure `a7220268a` ReaderInstalledProducer2752 §3 |
-| 8.1.1.1 | Specialize Common.destination at the chosen column | 8.1.1 | 5 | w12 | low | S | bramcohen/astra-w21-measure `54313f539` ReaderMeasureGrid2752 |
-| 8.1.1.2 | Identify the issued program and the capped trial program | 8.1.1 | 1 | w12 | med | M | bramcohen/astra-w21-measure `a7220268a` ReaderInstalledProducer2752 and bramcohen/astra-w21-measure `54313f539` ReaderMeasureGrid2752 |
-| 8.1.1.3 | Use the same initial raw tree and tape in the trial and grid | 8.1.1 | 1 | w12 | med | M | bramcohen/astra-w21-measure `a7220268a` ReaderInstalledProducer2752 and bramcohen/astra-w21-measure `54313f539` ReaderMeasureGrid2752 |
-| 8.1.1.4 | Identify the trial event E with gridIEP at every index | 8.1.1 | 1 | w12 | med | M | bramcohen/astra-w21-measure `a7220268a` ReaderInstalledProducer2752 and bramcohen/astra-w21-measure `54313f539` ReaderMeasureGrid2752 |
+| 8.1.1.1 | Use Common.on_cell at the underlying reference row and chosen column | 8.1.1 | 5 | w12 | low | S | [RowGate](RowGate2752.md) and ReaderMeasureDestination2752 at `db06cde4d` |
+| 8.1.1.2 | Use programs = machinePrograms SignerLog.sub in the capped trial | 8.1.1 | 5 | w12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 |
+| 8.1.1.3 | Apply OnDraw.tree, service and labels with the grid suffix tape | 8.1.1 | 5 | w12 | low | S | [TrialScope](TrialScope2752.md) and 5.3.2.5 |
+| 8.1.1.4 | Apply OnDraw.event at each index | 8.1.1 | 5 | w12 | low | S | [TrialScope](TrialScope2752.md) and 5.3.2.5 |
+| 8.1.1.5 | Transport the agreed sign step at the actual grid oracle using scope_writer | 8.1.1 | 3 | w12 | low | S | [TrialScope](TrialScope2752.md) |
 | 8.1.2 | Use the trial counter N = Q−6 after accounting for the padded tree | 8.1 | 5 | w12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 |
 | 8.1.2.1 | Apply the capped floor at successful invocations, using the same program and domain | 8.1.2 | 5 | w12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 and §7 |
 | 8.1.2.1.1 | Supply OwnerWithDecode by composing the physical front, charged walk and return for the matched payment | 8.1.2.1 | 5 | w12 | low | S | bramcohen/w12-cap-joint `3cb018beb` SignLogCapOwnerClose2752 |
@@ -4076,13 +4082,15 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 9.5.2 | Derive stable partial requests from PublicRun replay laws with one hidden coordinate | 9.5 | 5 | astra-w21 | high | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuPrefix2752.stable_run |
 | 9.5.2.1 | Instantiate the public replay laws on the installed menu and use MData.ans_replay on skipped inputs | 9.5.2 | 1 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuScan2752 |
 | 9.5.2.2 | Use partial_eM to bound the middle grid sum from weighted cover and charge | 9.5.2 | 5 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752.partial_eM |
-| 9.5.2.2.1 | Choose the finite context type C and finite domain D c with decidable equality | 9.5.2.2 | 1 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 |
-| 9.5.2.2.2 | Fix the exclusion sets E c j and the request r c | 9.5.2.2 | 1 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 |
-| 9.5.2.2.3 | Give nonnegative scale c from the context marginal | 9.5.2.2 | 1 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 |
-| 9.5.2.2.4 | Show every excluded set has at most 24 labels | 9.5.2.2 | 1 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 |
-| 9.5.2.2.5 | Specialize StableAt to every context | 9.5.2.2 | 1 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 |
-| 9.5.2.2.6 | Dominate the M sum by the weighted winning boxes | 9.5.2.2 | 1 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 |
-| 9.5.2.2.7 | Bound the nonempty-request boxes by the Z sum | 9.5.2.2 | 1 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 |
+| 9.5.2.2.1 | Choose the finite context type C and finite domain D c with decidable equality | 9.5.2.2 | 1 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 |
+| 9.5.2.2.1.1 | At an inactive point use an empty domain for partial_eM or a Unit dummy with total mass one for request_eM | 9.5.2.2.1 | 3 | astra-w23 | low | S | bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 §3 |
+| 9.5.2.2.2 | Fix the exclusion sets E c j and the request r c | 9.5.2.2 | 1 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 |
+| 9.5.2.2.3 | Give nonnegative scale c from the context marginal | 9.5.2.2 | 1 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 |
+| 9.5.2.2.4 | Use 4.4.4.2.1 for the bounds 4 and 24 on examined indices | 9.5.2.2 | 3 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 |
+| 9.5.2.2.5 | Apply Request.transport given adjacent-label replay at the selected index | 9.5.2.2 | 3 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 |
+| 9.5.2.2.5.1 | Prove adjacent-label replay at a fixed lift, or uniqueness of the projected probe over supported lifts | 9.5.2.2.5 | 1 | astra-w23 | high | M | bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 §3 and 4.4.4 |
+| 9.5.2.2.6 | Derive cover by the marginal identity for the hit indicator and nonnegative scales | 9.5.2.2 | 3 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 |
+| 9.5.2.2.7 | Derive charge by the marginal identity for the live kind and nonnegative scales | 9.5.2.2 | 3 | astra-w21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 |
 | 9.5.3 | Identify readerGamma with Probe.ceiling by definitional equality in partial_eM | 9.5 | 5 | astra-w21 | low | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752.partial_eM |
 | 9.6 | Physical upper gate in one trial | 9 | 3 | astra-w23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) §3 |
 | 9.6.1 | Choose UData.cells, the finite upper family | 9.6 | 3 | astra-w23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) §3 |
