@@ -31,3 +31,25 @@ changed from 378.90 to 367.85 CPU seconds and from 591.25 to 443.97
 summed real seconds. The queue results include pruning and do not isolate
 whitespace removal. Neither the sample ratio nor its absolute savings
 are charged to the deployment forecast.
+
+## Final paired coverage after minctl2 withdrawal
+
+The first run ended with 1806 successes out of 4050 names. The second
+was withdrawn after 786 successes and 25 rejected logs out of 2480
+names. The intersection of their manifests is the entire second
+inventory. The same six requested probes have fresh measurements in
+both. The final intersection of successful logs contains 416 names.
+
+| Source group | Pairs | CPU s before | CPU s after | Real s before | Real s after |
+|---|---:|---:|---:|---:|---:|
+| Changed src | 22 | 116.51 | 75.80 | 255.56 | 169.88 |
+| Identical src | 291 | 3211.67 | 3494.56 | 4902.04 | 5709.77 |
+| Identical supplemental | 103 | 576.99 | 574.40 | 991.44 | 911.67 |
+
+The 22 changed modules shrink from 277778 to 108824 B. The six
+requested probes account for 32.00 of their 40.71 CPU seconds of
+observed reduction. The other 16 together move from 69.45 to 60.74
+CPU seconds. Identical src files take 282.89 CPU seconds more in the
+second run. Dependency changes, system load and incomplete coverage
+prevent attributing these differences solely to minification. W21.209
+retains zero credit.
