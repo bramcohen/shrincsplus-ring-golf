@@ -1,4 +1,59 @@
-import Uniform2754ChainRadiusProofJointOwnerFlag22
+import Uniform2754ChainRimQuote
+import Uniform2754ChainRimDuplex
+import Mathlib.Algebra.Polynomial.BigOperators
+import Uniform2754ChainRadiusProofTenCaps
+import Uniform2754ChainRadiusProofTag
+import Uniform2754SmallDuePalette
+import Uniform2754OrdinaryHistoryProbePickBandsMatrix
+import Uniform2754SmallDueShare
+import Alias29ContactsPairReplay
+import Uniform2754SmallDueClock
+import Uniform2754SmallDueMenu
+import Uniform2754FinalBalance21
+import Uniform2754SmallDueWindow
+import Uniform2754OrdinaryHistoryProbePickBandsDetail
+import Uniform2754ChainRimLists
+import Uniform2754ChainRimLocal
+import Uniform2754OrdinaryComputed
+import Init
+import Uniform2754ChainRimRelease
+import Uniform2754SmallDueTen
+import Uniform2754ChainCompactWindowPlan
+import Alias29ContactsRepair
+import Alias29ContactsKeys
+import Alias29ContactsEnvelope
+import Alias29ContactsGuardLaw
+import Alias29ContactsFill
+import Alias29PinPrice
+import Uniform2754OrdinaryHistoryProbePickNetTable
+import Uniform2754OrdinaryHistoryProbePickMarket
+import Uniform2754OrdinaryHistoryProbeSwap
+import Uniform2754OrdinaryHistoryEvidenceReplay
+import Uniform2754OrdinaryReplayBill
+import Uniform2754OrdinaryHistoryOmitWhole
+import Uniform2754FinalOccurrence21
+import Alias29Radix
+import Uniform2754SmallWide
+import Mathlib.Algebra.Polynomial.Eval.Degree
+import Alias29ContactsPairRankProbe
+import Uniform2754ChainRimAction
+import Mathlib.Algebra.Polynomial.Degree.Lemmas
+import Uniform2754ChainRimDominates
+import Uniform2754ChainRadiusProofJointPropose22
+import Alias29Alphabet
+import Lean.Elab.Term
+import Lean.Meta.AppBuilder
+import Std.Data.HashMap
+import Uniform2754ChainWarmProofMenuPack
+import Alias29PinFlexOrdinary
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+import Uniform2754ChainRimOffsetMatrix
+import Uniform2754ChainRimTickets
+import Uniform2754ChainRimBake
+import Uniform2754ChainRadiusProofJointSplit22
+import Alias29ContactsPairRankLiteEq
+import Alias29ContactsPairSignedCode
+import Uniform2754ChainRadiusProofJointOwner22
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
@@ -9,65 +64,19 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
-
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
-    {choose : Guide} {r : Fin n → Choice}
-
+ {choose : Guide} {r : Fin n → Choice}
 open PackedRow
 namespace Duty
 open Wide.History2754.Draws
-local notation "T" => afterwards 7 g defer r
-
 namespace LatePair
 namespace Joint
 open Paired.Duty
 open Bands.Cohorts.ChainRim
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 32000
-
 abbrev Tariffs := ℕ → ℕ → ℕ → OwnerFee
-
-def TariffCheck (n u : ℕ) (d : Fin 4) (m : Mask) (s μ R : ℕ) (F : Tariffs) :=
-  ∀ b, s+b+μ ≤ n → ∀ A ≤ b, ∀ p ≤ b, ∀ t ≤ p, ∀ bit, ∀ D ≤ b-p, ∀ k ≤ D,
-    t+k ≤ A → A+(p-t)+(D-k) ≤ b →
-    sharedTable n u d m s μ b A (tableDefault n d m s μ b A) p t bit D k ≤
-      (F b s A p t bit D k : ℚ)/R
-
-def FirstCheck (n : ℕ) (d : Fin 4) (m : Mask) (s R : ℕ) (F : Tariffs) :=
-  ∀ b, s+b ≤ n → ∀ A ≤ b, ∀ p ≤ b, ∀ t ≤ p, ∀ bit, ∀ D ≤ b-p, ∀ k ≤ D,
-    t+k ≤ A → A+(p-t)+(D-k) ≤ b →
-    numericTable (2^500) n d m s b A p t bit D k ≤ (F b s A p t bit D k : ℚ)/R
-
-theorem firstCheckPaid {u s R : ℕ} {F : Tariffs} (lo : 3 ≤ n) (hi : n ≤ 28)
-    (hl : m ∈ Bands.first d) (pay : FirstCheck n d m s R F) : TariffCheck n u d m s 0 R F := by
-  intro b lim A ha p hp t ht bit D hd k hk hot cold
-  exact (oneDirect (n:=n) (d:=d) (u:=u) (m:=m) (b:=b) (s:=s) (p:=p) (t:=t)
-    (bit:=bit) (D:=D) (k:=k) lo hi hl lim ha hp ht hd _).trans
-      (pay b lim A ha p hp t ht bit D hd k hk hot cold)
-
-def tariffPrice (freq : Code → ℕ) (s R : ℕ) (F : Tariffs) :=
-  let b := mass freq (fun _ => 1)
-  let A := mass freq (fun c => c.2.2.2)
-  (ownerPrice b A freq (F b s A) : ℚ)/R
-
-theorem tariffHist {w : Window} {E L u s μ R : ℕ} {freq : Code → ℕ} {F : Tariffs}
-    (ok : Possible n d w E L freq) (hi : n ≤ 28)
-    (lim : s+mass freq (fun _ => 1)+μ ≤ n) (pay : TariffCheck n u d m s μ R F) :
-    histTotal n u d m freq s μ ≤ tariffPrice freq s R F := by
-  let b := mass freq (fun _ => 1)
-  let A := mass freq (fun c => c.2.2.2)
-  have ha : A ≤ b := by
-    have h : A = tierSize freq 1 := by simp [A,mass,tierSize,ten,tier]
-    have := sizes freq
-    omega
-  let Y : ℕ → ℕ → Channel := fun p t bit D k => (F b s A p t bit D k : ℚ)/R
-  have bound := ownerPriceBound b A freq (F b s A) R Y (fun _ _ _ _ _ => rfl)
-  have eb : mass freq (fun _ => 1)=b := rfl
-  rw [shareTable ok hi u m s μ b A eb rfl (by omega) (tableDefault n d m s μ b A)]
-  exact (reachableLookup (A:=A) freq (by omega) eb rfl (pay b lim A ha)).trans
-    ((le_max_right _ _).trans bound)
-#print axioms tariffHist
 end Joint
 end LatePair
 end Duty

@@ -1,22 +1,10 @@
 import Uniform2752FinalPProductStepsR5
 import Uniform2752FinalPProductRankStepNarrow
-/-!
-Statement and proofs; built by the lead before landing.
-
-Narrow copy of `Uniform2752FinalPProductStepsR6`: every declaration of it that takes the named input is restated and
-reproved here verbatim, with the input `[Fact (RankStepHolds sharedEBank)]` replaced by
-`[Fact (RankStepHoldsNarrow sharedEBank)]` (`Uniform2752FinalPProductRankStepNarrow`; role 1: `A = ∅`,
-`|W| = 1`, `L = ∅`). Namespace `Uniform2754.ChainDetailed.Product.StepsR.Narrow`.
-The only change in a proof: the rank step is applied to `hmode : RoleModeMatchN …` directly (its body
-is that of `RankCert.RoleModeMatch`), where the original applied it to `roleModeMatch_of_narrow hmode`.
--/
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 30000
-
 namespace Uniform2754.ChainDetailed.Product
-
 open Finset
 open Uniform2754.ChainCompact
 open Short2755.Primary.RootGame
@@ -27,16 +15,9 @@ open Uniform2754.ChainDetailed.Product.SharedEBank
 open Uniform2754.ChainDetailed.Product.RankStep
 open scoped Classical BigOperators NNRat
 noncomputable section
-
 namespace StepsR
 namespace Narrow
-
 variable [Fact (RankStepHoldsNarrow sharedEBank)]
-
-
-/-- Retained-sector step bound at block `j < 11`: applies the `(j + 1)` induction hypothesis
-    on every exact key in `(A, W, L)`, pushes sums inside `prefixApply`, and bounds the continuation
-    at every lane `r_j ≤ 48` by `chordList` × `mixList` × `sharedEBank` `laneMix`. -/
 theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
     {q : ℕ} (hq2 : 2 ≤ q) (hq28 : q ≤ 28)
     {rad : ℕ → ℕ → ℕ → ℕ} {quota : ℕ → List (ℕ × ℕ × ℕ)}
@@ -154,7 +135,6 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
       obtain ⟨rn, _, rfl⟩ := List.mem_map.mp hX
       rfl
     exact key _ (List.get_mem _ _)
-  -- Step 1: Restrict `sector` sum to `exactKeys u j s_kind P`
   have hsec_to_exact :
       (∑ idx ∈ Reentry.ChainBins.Group.sector u j s_kind A W L,
         ∑ a ∈ Fintype.piFinset (fun h =>
@@ -230,13 +210,11 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
           · have := hsubL h hl'; rw [hs] at this; cases this⟩
     rw [hemp, Finset.sum_empty]
   rw [hsec_to_exact]
-  -- Disjointness of `A, W, L`
   have hdisj_pool : ∀ {B C : Finset (Fin q)} {k1 k2 : Reentry.Paired.ChainHistory.Kind},
       B ⊆ Reentry.ChainBins.Group.pool s_kind k1 →
       C ⊆ Reentry.ChainBins.Group.pool s_kind k2 → k1 ≠ k2 → Disjoint B C :=
     fun hb1 hc1 hne => Finset.disjoint_left.mpr fun _ gx gy =>
       hne (((mem_filter_iff.mp (hb1 gx)).2).symm.trans (mem_filter_iff.mp (hc1 gy)).2)
-  -- Step 2: Apply `hIH` to each `idx ∈ exactKeys u j s_kind P`
   have hexact_Props : ∀ idx (hidx : idx ∈ Reentry.ChainBins.Group.exactKeys u j s_kind P),
       let rn_idx := fun h => (Reentry.ChainBins.Group.route idx h).run
       let pk := Reentry.ChainBins.Group.shrink idx hidx
@@ -366,7 +344,6 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
       rw [hkind_eq]
       exact state_dest_eq_nextState hA hW hL pk
     exact ⟨hvp_next, hm_eq, ht_eq, hnext_st⟩
-  -- Bound each `idx ∈ exactKeys` via `hIH`
   let s_exit (ea eb : ℕ) : Mix.State := ⟨st.k + m - ea - eb, st.y + eb, ea, st.x, rem⟩
   have hper_exact : ∀ idx (hidx : idx ∈ Reentry.ChainBins.Group.exactKeys u j s_kind P),
       (∑ a ∈ Fintype.piFinset (fun h =>
@@ -414,12 +391,9 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
     try ring
   rw [← Finset.sum_attach (Reentry.ChainBins.Group.exactKeys u j s_kind P)]
   refine (Finset.sum_le_sum fun x _ => hper_exact x.1 x.2).trans ?_
-  -- Pull `prefixFactor k K Rp` and `prefixApply u K Rp` outside the `exactKeys` sum
   rw [← Finset.mul_sum, prefixApply_sum _ u K Rp _ r]
   refine mul_le_mul_of_nonneg_left ?_ (prefixFactor_nonneg k K Rp)
-  -- Pointwise bound inside `prefixApply u K Rp (...) r` for every lane `r_j ≤ 48`
   refine prefixApply_mono u hu_16_32 hq2 hq28 K Rp hvp _ _ (fun r_j hr_j => ?_) hr
-  -- Early exit when `j = 0 ∧ 1 ≤ m`: `Group.scalar u 0 A.card W.card L.card = 0` AND `exactKeys = ∅`
   by_cases hjm0 : j = 0 ∧ 1 ≤ m
   · obtain ⟨hj0, hm1⟩ := hjm0
     obtain ⟨h0_pools, _, _⟩ := ordStatus_early_pools (recOrdStatus K R₀ j)
@@ -458,11 +432,10 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
       unfold Reentry.ChainBins.Group.scalar
       rw [hrFee0, zero_pow (Finset.card_pos.mpr hA_ne).ne', zero_mul, zero_mul]
     rw [hsc0, zero_mul, zero_mul]
-  · -- Main case: `j = 0 → m = 0`
+  ·
     have hjb0_m0 : j = 0 → m = 0 := fun hj0 => by
       by_contra hne0
       exact hjm0 ⟨hj0, Nat.pos_of_ne_zero hne0⟩
-    -- Helper: `stepRowAvg` is `≥ 0`
     have hstep_nn : ∀ (idx : {x // x ∈ Reentry.ChainBins.Group.exactKeys u j s_kind P}),
         0 ≤ stepRowAvg u j st m t (fun h => (Reentry.ChainBins.Group.route idx.1 h).run)
           (scaledCst k q Oe (j + 1)
@@ -486,9 +459,6 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
             funext h; unfold snocRun; exact dif_neg (Nat.lt_irrefl j)
           simpa only [hr_eq] using hb0_cap h0)
         (fun r' _ => div_nonneg (hCst_nn (j + 1) _ r') (by positivity)) r_j
-    -- Define `W_choice` on all `r_c : Fin q → Reentry.Paired.Choice` via `quietAverageV2`-compatible `stepRowAvg`
-    -- Replace `price` by `tariff`, embed `exactKeys` into `sector`, apply `scaleBill_gen` & `oneProfile_gen`,
-    -- then restrict back to `exactKeys` via `forcedZero` and convert to `Pick` via `shrinkSum`!
     let V_w (w_next ea eb r' : ℕ) : ℚ :=
       scaledCst k q Oe (j + 1) ⟨st.k + m - ea - eb, st.y + eb, ea, st.x, w_next⟩ r'
     have hVw_nn : ∀ w_next ea eb r', r' ≤ 48 → 0 ≤ V_w w_next ea eb r' :=
@@ -496,7 +466,6 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
     have hVw_anti : ∀ w_next ea eb r', r' < 48 → V_w w_next ea eb (r' + 1) ≤ V_w w_next ea eb r' :=
       fun _ _ _ r' hr' =>
         div_le_div_of_nonneg_right (hCst_anti (j + 1) _ r' hr') (by positivity)
-    -- Rewrite `attach` sum using a key-indexed weight `W_key : Keys u j s_kind → ℚ`
     let W_key (idx : Reentry.ChainBins.Group.Keys u j s_kind) : ℚ :=
       if hidx : idx ∈ Reentry.ChainBins.Group.exactKeys u j s_kind P then
         let pk := Reentry.ChainBins.Group.shrink idx hidx
@@ -552,7 +521,6 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
       · exact le_rfl
       · exact div_le_div_of_nonneg_right
           (mul_le_mul_of_nonneg_right (ht_prof h _) (Nat.cast_nonneg _)) (by norm_num)
-    -- Apply `scaleBill` and `oneProfile` directly on `Keys`
     have hscale_key :
         (∑ idx ∈ Reentry.ChainBins.Group.sector u j s_kind A W L,
           (∏ h : Fin q, Reentry.ChainBins.tariff u j (t_prof h) (s_kind h)
@@ -603,8 +571,6 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
           simp [Reentry.ChainBins.Group.localCost, Reentry.ChainBins.Group.normalizedRate]
         exact (hf es).elim
     obtain ⟨d, hd_eq⟩ := hone_key
-    -- Collapse `sector` back to `exactKeys` (since `W_key idx = 0` outside `exactKeys`)
-    -- and biject `exactKeys` onto `Pick u j s_kind P` via `shrinkSum` + `quietAverageV2`!
     have hsec_shrink :
         (∑ idx ∈ Reentry.ChainBins.Group.sector u j s_kind A W L,
           (∏ h : Fin q, Reentry.ChainBins.Group.localCost sw sh_b
@@ -701,7 +667,6 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
               (Uniform2754.ChainActive.counts pk .one)) hoff
         rw [Fintype.card_fin] at hs
         exact hs
-    -- Verify `RoleModeMatch` and `hrole` for `(A, W, L, outR, sw, sh_b)`
     have hmode : RoleModeMatchN A W L outR sw sh_b := by
       dsimp only [outR, sw, sh_b]
       by_cases hsw : Reentry.ChainBins.Group.spikeW A.card W.card L.card = true
@@ -749,7 +714,6 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
       rw [if_neg (by omega : j ≠ 3)] at hmx
       simp only [List.mem_singleton] at hmx
       rw [hmx]
-    -- Apply `cstPhysV2_older_chord` across `chord`
     have hchord_dom : ∀ (ea eb : ℕ), ea + eb ≤ st.k + m → ∀ r' ≤ 48,
         V_w rem ea eb r' ≤
           ((chord.map fun ch => ((ch.2.1 : ℚ) / (ch.2.2 : ℚ)) * V_w ch.1 ea eb r').sum) := by
@@ -771,7 +735,6 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
           hj1_4 hj1_10 (st.k + m - ea - eb) (st.y + eb) ea st.x hrem_le hmaxW_fit hr'
         dsimp only [V_w, scaledCst]
         rw [le_iff_exists_nonneg_add] at hch_ineq ⊢
-        -- Direct division by `(maxW : ℚ) * 2^p_j1 > 0`
         obtain ⟨d_gap, hd_nn, hd_eq⟩ := hch_ineq
         have hp_pos : (0 : ℚ) < (2 : ℚ) ^ p_j1 := by positivity
         refine ⟨d_gap / ((maxW : ℚ) * (2 : ℚ) ^ p_j1),
@@ -789,7 +752,6 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
           | linarith
       · rw [if_neg hch_cond]
         simp
-    -- Bound the `Pick` sum via `hchord_dom` + `rankGroup_step_le` for each `(ch, mx)`
     have hlist_sum_rowV2 : ∀ {α : Type} (ls : List α) (wt : α → ℚ) (fn : α → ℕ → ℚ)
         (pk : Reentry.ChainBins.Group.Pick u j s_kind P) (vsh : ℕ)
         (z_j : ↥P → Fin (Paths.radix j)),
@@ -966,7 +928,6 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
         (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
       rw [← Finset.mul_sum]
       refine mul_le_mul_of_nonneg_left ?_ (hmx_nn mx hmx)
-      -- Apply `rankGroup_step_le` to `(ch, mx)`!
       have hRS := @Fact.out (RankStepHoldsNarrow sharedEBank) _
       have hrg := hRS hu_16_32 hj s_kind hA hW hL hmode hkm hm4
         (fun hj0 => ⟨hjb0_m0 hj0, hmx_j0 mx hmx hj0⟩) hrole d hr_j
@@ -995,7 +956,6 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
           laneMix (fun _ _ r' => V_w ch.1 e.a e.b r') 0 ⟨0, 0, 0, 0, 0⟩ r_j mx.1
             (edgeVec e)).sum) / (2 : ℚ) ^ 60 = _
       rw [hmap_div, div_div, mul_comm ((2 : ℚ) ^ p_j1) ((2 : ℚ) ^ 60)]
-    -- Chain `hprice_le_sec`, `hscale_key`, `hd_eq`, and `hpick_le`
     have hrho_nn : 0 ≤ rho ^ m := pow_nonneg (by unfold rho; norm_num) m
     have hsc_nn : 0 ≤ Reentry.ChainBins.Group.scalar u j A.card W.card L.card :=
       Reentry.ChainBins.Group.scalarPos ..
@@ -1023,11 +983,7 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
                     (Paths.radix j : ℚ) ^ P.card)).sum)) := by
           rw [hsec_shrink]; ring
       _ ≤ _ := mul_le_mul_of_nonneg_left hpick_le (mul_nonneg hsc_nn hrho_nn)
-
-/-! ### `rawOffersExact` Step Evaluation Across All Blocks `0 ≤ j < 11` (Including `j = 0` and `j = 3`) -/
-
 #print axioms retained_sector_step_le
-
 end Narrow
 end StepsR
 end

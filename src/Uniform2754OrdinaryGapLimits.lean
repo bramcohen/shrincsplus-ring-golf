@@ -79,91 +79,89 @@ def cap27 : ℕ := 2500559108981268199999396462692056295976852763867442158607010
 def gaps27 : ℕ := 563925574149972891144229361472347306153246451606945472813897243931368524120156200082018190913290497368042559515
 theorem forecast27 : Forecast 27 cap27 gaps27 := ⟨by decide +kernel,by decide +kernel⟩
 def cap : ℕ → ℕ
-  | 3 => cap3
-  | 4 => cap4
-  | 5 => cap5
-  | 6 => cap6
-  | 7 => cap7
-  | 8 => cap8
-  | 9 => cap9
-  | 10 => cap10
-  | 11 => cap11
-  | 12 => cap12
-  | 13 => cap13
-  | 14 => cap14
-  | 15 => cap15
-  | 16 => cap16
-  | 17 => cap17
-  | 18 => cap18
-  | 19 => cap19
-  | 20 => cap20
-  | 21 => cap21
-  | 22 => cap22
-  | 23 => cap23
-  | 24 => cap24
-  | 25 => cap25
-  | 26 => cap26
-  | 27 => cap27
-  | 28 => cap28
-  | _ => 0
+ | 3 => cap3
+ | 4 => cap4
+ | 5 => cap5
+ | 6 => cap6
+ | 7 => cap7
+ | 8 => cap8
+ | 9 => cap9
+ | 10 => cap10
+ | 11 => cap11
+ | 12 => cap12
+ | 13 => cap13
+ | 14 => cap14
+ | 15 => cap15
+ | 16 => cap16
+ | 17 => cap17
+ | 18 => cap18
+ | 19 => cap19
+ | 20 => cap20
+ | 21 => cap21
+ | 22 => cap22
+ | 23 => cap23
+ | 24 => cap24
+ | 25 => cap25
+ | 26 => cap26
+ | 27 => cap27
+ | 28 => cap28
+ | _ => 0
 def digits : ℕ → ℕ
-  | 3 => gaps3
-  | 4 => gaps4
-  | 5 => gaps5
-  | 6 => gaps6
-  | 7 => gaps7
-  | 8 => gaps8
-  | 9 => gaps9
-  | 10 => gaps10
-  | 11 => gaps11
-  | 12 => gaps12
-  | 13 => gaps13
-  | 14 => gaps14
-  | 15 => gaps15
-  | 16 => gaps16
-  | 17 => gaps17
-  | 18 => gaps18
-  | 19 => gaps19
-  | 20 => gaps20
-  | 21 => gaps21
-  | 22 => gaps22
-  | 23 => gaps23
-  | 24 => gaps24
-  | 25 => gaps25
-  | 26 => gaps26
-  | 27 => gaps27
-  | 28 => gaps28
-  | _ => 0
+ | 3 => gaps3
+ | 4 => gaps4
+ | 5 => gaps5
+ | 6 => gaps6
+ | 7 => gaps7
+ | 8 => gaps8
+ | 9 => gaps9
+ | 10 => gaps10
+ | 11 => gaps11
+ | 12 => gaps12
+ | 13 => gaps13
+ | 14 => gaps14
+ | 15 => gaps15
+ | 16 => gaps16
+ | 17 => gaps17
+ | 18 => gaps18
+ | 19 => gaps19
+ | 20 => gaps20
+ | 21 => gaps21
+ | 22 => gaps22
+ | 23 => gaps23
+ | 24 => gaps24
+ | 25 => gaps25
+ | 26 => gaps26
+ | 27 => gaps27
+ | 28 => gaps28
+ | _ => 0
 theorem forecast (n : ℕ) (lo : 3 ≤ n) (hi : n ≤ 28) :
-    Forecast n (cap n) (digits n) := by
-  interval_cases n
-  · exact forecast3
-  · exact forecast4
-  · exact forecast5
-  · exact forecast6
-  · exact forecast7
-  · exact forecast8
-  · exact forecast9
-  · exact forecast10
-  · exact forecast11
-  · exact forecast12
-  · exact forecast13
-  · exact forecast14
-  · exact forecast15
-  · exact forecast16
-  · exact forecast17
-  · exact forecast18
-  · exact forecast19
-  · exact forecast20
-  · exact forecast21
-  · exact forecast22
-  · exact forecast23
-  · exact forecast24
-  · exact forecast25
-  · exact forecast26
-  · exact forecast27
-  · exact forecast28
-
-def gapLimit (n t : ℕ) := if t = 46 then 0 else Wave.allowance (digits n) (45-t)
+  Forecast n (cap n) (digits n) := by
+ interval_cases n
+ · exact forecast3
+ · exact forecast4
+ · exact forecast5
+ · exact forecast6
+ · exact forecast7
+ · exact forecast8
+ · exact forecast9
+ · exact forecast10
+ · exact forecast11
+ · exact forecast12
+ · exact forecast13
+ · exact forecast14
+ · exact forecast15
+ · exact forecast16
+ · exact forecast17
+ · exact forecast18
+ · exact forecast19
+ · exact forecast20
+ · exact forecast21
+ · exact forecast22
+ · exact forecast23
+ · exact forecast24
+ · exact forecast25
+ · exact forecast26
+ · exact forecast27
+ · exact forecast28
 #print axioms forecast
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

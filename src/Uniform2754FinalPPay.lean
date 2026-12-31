@@ -17,25 +17,22 @@ open KeyTail
 open Distinct
 variable (P : _root_.Alias29.U2754.DigestP.Point) (a : SetData) (u : Input P) (q : ℕ) (w : Row)
 open Coverage Credit Shared Grid.Join.CoverageSplit
-
 open Final2754
-
 theorem fresh (xs : List Answer) :
-    price (game P a u) xs ≤ Alt131.c + _root_.Uniform2754.Calls.DigestP.acceptance P * density P a xs := by
-  have e : chance (dist P a u.t) (event P xs) = density P a xs := by
-    obtain ⟨lo,_,eq⟩ := chance_ok (dist P a u.t) (event P xs)
-    exact Rat.cast_injective (α:=ℝ) ((ENNReal.ofReal_eq_ofReal_iff
-      (Rat.cast_nonneg.mpr lo) (Rat.cast_nonneg.mpr (dens_nn P a xs))).mp
-        (eq.trans (cov_now P a u xs)))
-  have h0 : 0 ≤ _root_.Uniform2754.Calls.DigestP.acceptance P :=
-    (freq_pos P a).le.trans (freq_hi P a)
-  change max Alt131.c (chance (pass P a u.t) (· = true)*chance (dist P a u.t) (event P xs)) ≤ _
-  rw [pass_prob P a u.t,e]
-  exact max_le (le_add_of_nonneg_right (mul_nonneg h0 (dens_nn _ _ _)))
-    (le_add_of_nonneg_of_le (by decide +kernel) (mul_le_mul_of_nonneg_right (freq_hi P a) (dens_nn _ _ _)))
-
+  price (game P a u) xs ≤ Alt131.c + _root_.Uniform2754.Calls.DigestP.acceptance P * density P a xs := by
+ have e : chance (dist P a u.t) (event P xs) = density P a xs := by
+  obtain ⟨lo,_,eq⟩ := chance_ok (dist P a u.t) (event P xs)
+  exact Rat.cast_injective (α:=ℝ) ((ENNReal.ofReal_eq_ofReal_iff
+   (Rat.cast_nonneg.mpr lo) (Rat.cast_nonneg.mpr (dens_nn P a xs))).mp
+    (eq.trans (cov_now P a u xs)))
+ have h0 : 0 ≤ _root_.Uniform2754.Calls.DigestP.acceptance P :=
+  (freq_pos P a).le.trans (freq_hi P a)
+ change max Alt131.c (chance (pass P a u.t) (· = true)*chance (dist P a u.t) (event P xs)) ≤ _
+ rw [pass_prob P a u.t,e]
+ exact max_le (le_add_of_nonneg_right (mul_nonneg h0 (dens_nn _ _ _)))
+  (le_add_of_nonneg_of_le (by decide +kernel) (mul_le_mul_of_nonneg_right (freq_hi P a) (dens_nn _ _ _)))
 def cost := q * (Alt131.c + _root_.Uniform2754.Calls.DigestP.acceptance P * mean a (2^40+w.cap)) +
-  earlyCharge a q w
+ earlyCharge a q w
 #print axioms fresh
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P

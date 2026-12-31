@@ -1,16 +1,4 @@
 import Uniform2752QuietStep
-
-/-! Statement and proofs; built by the lead before landing.
-
-New module (no old counterpart): lifting the rates of the independent fill trials, slot by slot, against a flat test function.
-Statement first. `fill_dot`: `∑ s, fill x a p s * G s = a * G x + p * ∑ v ∈ regions x, G v + (1 - a - 6 p) * G (x + 1)`.
-`fill_lift`: if `G (x+1) ≤ G x` and `G (x+1) ≤ G v` on the six regions, and `a ≤ a'`, `p ≤ p'`, then
-`∑ s, fill x a p s * G s ≤ ∑ s, fill x a' p' s * G s` (moving mass from the neutral site to the center and the regions never decreases the average).
-`prod_mono`: for weights `μ1 μ2 : H → Site → ℚ ≥ 0` such that for every slot `h` and every vector `e0`
-`∑ s, μ1 h s * F (update e0 h s) ≤ ∑ s, μ2 h s * F (update e0 h s)`, the product measures compare:
-`∑ e, (∏ h, μ1 h (e h)) * F e ≤ ∑ e, (∏ h, μ2 h (e h)) * F e`. It is `quiet_slot_step` applied one slot at a time.
-The hypotheses are jointly satisfiable (for example `μ1 = μ2`). -/
-
 namespace Short2755.Primary.RootGame.Alias29.Reentry
 open Contacts Finset PhysicalRanks
 open scoped Classical
@@ -18,34 +6,30 @@ set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 10000
 noncomputable section
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 theorem fill_dot (x : Site) (a p : ℚ) (G : Site → ℚ) :
-    ∑ s, fill x a p s * G s =
-      a * G x + p * ∑ v ∈ regions x, G v + (1 - a - 6 * p) * G (x + 1) := by
-  have h1 : ∑ s : Site, (if s = x then a else 0) * G s = a * G x := by
-    simp [ite_mul, sum_ite_eq']
-  have h2 : ∑ s : Site, (if s ∈ regions x then p else 0) * G s = p * ∑ v ∈ regions x, G v := by
-    simp only [ite_mul, zero_mul]
-    rw [sum_ite_mem, univ_inter, mul_sum]
-  have h3 : ∑ s : Site, (if s = x + 1 then 1 - a - 6 * p else 0) * G s =
-      (1 - a - 6 * p) * G (x + 1) := by
-    simp [ite_mul, sum_ite_eq']
-  unfold fill
-  simp only [add_mul, sum_add_distrib]
-  rw [h1, h2, h3]
-
+  ∑ s, fill x a p s * G s =
+    a * G x + p * ∑ v ∈ regions x, G v + (1 - a - 6 * p) * G (x + 1) := by
+ have h1 : ∑ s : Site, (if s = x then a else 0) * G s = a * G x := by
+  simp [ite_mul, sum_ite_eq']
+ have h2 : ∑ s : Site, (if s ∈ regions x then p else 0) * G s = p * ∑ v ∈ regions x, G v := by
+  simp only [ite_mul, zero_mul]
+  rw [sum_ite_mem, univ_inter, mul_sum]
+ have h3 : ∑ s : Site, (if s = x + 1 then 1 - a - 6 * p else 0) * G s =
+   (1 - a - 6 * p) * G (x + 1) := by
+  simp [ite_mul, sum_ite_eq']
+ unfold fill
+ simp only [add_mul, sum_add_distrib]
+ rw [h1, h2, h3]
 theorem fill_lift (x : Site) (a a' p p' : ℚ) (haa : a ≤ a') (hpp : p ≤ p') (G : Site → ℚ)
-    (hmono : ∀ v ∈ regions x, G (x + 1) ≤ G v) (hcen : G (x + 1) ≤ G x) :
-    ∑ s, fill x a p s * G s ≤ ∑ s, fill x a' p' s * G s := by
-  rw [fill_dot, fill_dot]
-  have hs : 6 * G (x + 1) ≤ ∑ v ∈ regions x, G v := by
-    have := sum_le_sum (s := regions x) (f := fun _ => G (x + 1)) (g := G) hmono
-    simpa [sum_const, regionSize] using this
-  nlinarith [mul_nonneg (sub_nonneg.2 haa) (sub_nonneg.2 hcen),
-    mul_nonneg (sub_nonneg.2 hpp) (sub_nonneg.2 hs)]
-
+  (hmono : ∀ v ∈ regions x, G (x + 1) ≤ G v) (hcen : G (x + 1) ≤ G x) :
+  ∑ s, fill x a p s * G s ≤ ∑ s, fill x a' p' s * G s := by
+ rw [fill_dot, fill_dot]
+ have hs : 6 * G (x + 1) ≤ ∑ v ∈ regions x, G v := by
+  have := sum_le_sum (s := regions x) (f := fun _ => G (x + 1)) (g := G) hmono
+  simpa [sum_const, regionSize] using this
+ nlinarith [mul_nonneg (sub_nonneg.2 haa) (sub_nonneg.2 hcen),
+  mul_nonneg (sub_nonneg.2 hpp) (sub_nonneg.2 hs)]
 theorem prod_mono (μ1 μ2 : H → Site → ℚ) (hn1 : ∀ h s, 0 ≤ μ1 h s) (hn2 : ∀ h s, 0 ≤ μ2 h s)
     (F : (H → Site) → ℚ)
     (hstep : ∀ h e0, ∑ s, μ1 h s * F (Function.update e0 h s) ≤
@@ -98,7 +82,6 @@ theorem prod_mono (μ1 μ2 : H → Site → ℚ) (hn1 : ∀ h s, 0 ≤ μ1 h s) 
   have h1 : ∀ e : H → Site, ∏ h, mix univ h (e h) = ∏ h, μ2 h (e h) := fun e => by simp [mix]
   have := key univ
   simpa only [h0, h1] using this
-
 #print axioms fill_dot
 #print axioms fill_lift
 #print axioms prod_mono

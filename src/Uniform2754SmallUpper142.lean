@@ -22,8 +22,8 @@ def v1427 : List ℤ := eval% Generator.hintUpper 16 1 4 2 7
 theorem p1427 : page 1 4 2 7 = v1427 := by decide +kernel
 def a142 : List ℤ := eval% stack 4 [v1420,v1421,v1422,v1423,v1424,v1425,v1426,v1427]
 theorem b142 : band 1 4 2 = a142 := by
-  change stack 4 [page 1 4 2 0,page 1 4 2 1,page 1 4 2 2,page 1 4 2 3,page 1 4 2 4,page 1 4 2 5,page 1 4 2 6,page 1 4 2 7] = _
-  rw [p1420,p1421,p1422,p1423,p1424,p1425,p1426,p1427]
-  decide +kernel
+ change stack 4 [page 1 4 2 0,page 1 4 2 1,page 1 4 2 2,page 1 4 2 3,page 1 4 2 4,page 1 4 2 5,page 1 4 2 6,page 1 4 2 7] = _
+ rw [p1420,p1421,p1422,p1423,p1424,p1425,p1426,p1427]
+ decide +kernel
 #print axioms b142
 end Uniform2754.Small.Digits.Upper

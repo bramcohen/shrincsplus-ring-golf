@@ -14,15 +14,15 @@ theorem row6 : replay 5 9 data 6 = true := by decide +kernel
 theorem row7 : replay 5 9 data 7 = true := by decide +kernel
 theorem row8 : replay 5 9 data 8 = true := by decide +kernel
 theorem passed (k : ℕ) (hk : k ≤ 8) : replay 5 9 data k = true := by
-  interval_cases k
-  · exact row0
-  · exact row1
-  · exact row2
-  · exact row3
-  · exact row4
-  · exact row5
-  · exact row6
-  · exact row7
-  · exact row8
+ interval_cases k
+ · exact row0
+ · exact row1
+ · exact row2
+ · exact row3
+ · exact row4
+ · exact row5
+ · exact row6
+ · exact row7
+ · exact row8
 #print axioms passed
 end Uniform2754.Small.Packed.Dense.S5

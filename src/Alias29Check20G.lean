@@ -22,12 +22,11 @@ def b11 := fun k => broad 16 20 0 k (memo v10)
 theorem B11 : b11 = uniform 16 20 11 := by unfold b11; rw [V10];rfl
 theorem values : runWith 16 20 0 b11 a11 = 5921060183103084349145837439894104647487249718082 ∧ runWith 16 20 16 b11 a11 = 3317441078450960247696327156565205689418402061832 := by decide +kernel
 theorem result : finishAt 16 20 0 = 5921060183103084349145837439894104647487249718082 ∧ finishAt 16 20 16 = 3317441078450960247696327156565205689418402061832 := by
-  rw [finishWith _ _ 0 _ _ B11 A11,finishWith _ _ 16 _ _ B11 A11]
-  exact values
+ rw [finishWith _ _ 0 _ _ B11 A11,finishWith _ _ 16 _ _ B11 A11]
+ exact values
 #print axioms result
 namespace W32
 theorem VX : v9 = uniform 32 20 9 := V9
-theorem CX : c9 = phase 32 20 9 := C9
 def f10 := uncached 32 20 9 v9 c9
 theorem FH : f10 = phase 32 20 10 := phaseNext 32 20 9 _ _ V9 C9
 def g10 := fun k => broad 32 20 1 k (memo v9)
@@ -38,13 +37,12 @@ def g11 := fun k => broad 32 20 0 k (memo g10)
 theorem GK : g11 = uniform 32 20 11 := by unfold g11; rw [GH];rfl
 theorem values : runWith 32 20 0 g11 f11 = 1358241165176147813231616338531371560035642574683433443 ∧ runWith 32 20 16 g11 f11 = 704707676192742922932427541839131294895484744174055124 := by decide +kernel
 theorem result : finishAt 32 20 0 = 1358241165176147813231616338531371560035642574683433443 ∧ finishAt 32 20 16 = 704707676192742922932427541839131294895484744174055124 := by
-  rw [finishWith _ _ 0 _ _ GK FK,finishWith _ _ 16 _ _ GK FK]
-  exact values
+ rw [finishWith _ _ 0 _ _ GK FK,finishWith _ _ 16 _ _ GK FK]
+ exact values
 #print axioms result
 end W32
 namespace W64
 theorem VX : v9 = uniform 64 20 9 := V9
-theorem CX : c9 = phase 64 20 9 := C9
 def f10 := uncached 64 20 9 v9 c9
 theorem FH : f10 = phase 64 20 10 := phaseNext 64 20 9 _ _ V9 C9
 def g10 := fun k => broad 64 20 1 k (memo v9)
@@ -55,8 +53,8 @@ def g11 := fun k => broad 64 20 0 k (memo g10)
 theorem GK : g11 = uniform 64 20 11 := by unfold g11; rw [GH];rfl
 theorem values : runWith 64 20 0 g11 f11 = 365820890279896959971965385913979726035131633474062599646682 ∧ runWith 64 20 16 g11 f11 = 179962318444886307778415466889943024619665757592956970508435 := by decide +kernel
 theorem result : finishAt 64 20 0 = 365820890279896959971965385913979726035131633474062599646682 ∧ finishAt 64 20 16 = 179962318444886307778415466889943024619665757592956970508435 := by
-  rw [finishWith _ _ 0 _ _ GK FK,finishWith _ _ 16 _ _ GK FK]
-  exact values
+ rw [finishWith _ _ 0 _ _ GK FK,finishWith _ _ 16 _ _ GK FK]
+ exact values
 #print axioms result
 end W64
 end Alias29.Integer.Alias29Check20

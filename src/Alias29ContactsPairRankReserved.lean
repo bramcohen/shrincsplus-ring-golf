@@ -5,11 +5,9 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 10700
-
 variable (u b : ℕ) (v : Bool) (t : Quad) (R : ℕ)
 def forceDigit (i : Fin 4) := if i.val<starts u b then 0 else
-  128*radix b * (16*radix b+slotDigits b v t R i)
-
+ 128*radix b * (16*radix b+slotDigits b v t R i)
 theorem seatDigitsEq (h : ∀ i,t i≤cap b+1) (m : Mask) (i : Fin 4) :
     (∑ x, seat u b m v t R i x) = if i∈m then forceDigit u b v t R i else 2 := by
   by_cases a : i∈m

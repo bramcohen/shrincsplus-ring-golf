@@ -32,34 +32,17 @@ namespace Services
 attribute [local irreducible] frame opening
 variable {Q : ℕ}
 namespace Dispatch
-def fixed (Q : ℕ) (v : Network) : Dispatch Q where
-  select _ _ := v
-  exterior _ _ _ _ := rfl
-  consistent _ _ _ _ := rfl
 variable (x : Dispatch Q) (g : DigGame) (r : Starts) (h : DigTab)
 structure Record where
-  sk : SecretKey
-  oracle : Table → Hash
-  reward : Table → ℚ
-  fee : Table → Tape (Q-2) → ℚ
-  active : ∀ R k,
-    let S : Finset Table := chunk x.status R k
-    let v := x.select R k
-    (∀ U ∈ S, reward U ≤ 0 ∧ 0 ≤ feeMean Q fee U) ∨
-      SignalEvents (v.observed Q g r h) (v.cells g r h) Q sk oracle S reward fee (x.tag g r h)
-def trial (b : x.Record g r h) : Trial Q x.applyAt g r h where
-  sk := b.sk
-  oracle := b.oracle
-  reward := b.reward
-  fee := b.fee
-  tag := x.tag g r h
-  mask := x.status
-  active := by
-    intro R k
-    rcases b.active R k with idle|paid
-    · exact Or.inl idle
-    exact Or.inr ⟨x.select R k, x.uniform R k,x.exact_mask g r h R k,paid⟩
-#print axioms trial
+ sk : SecretKey
+ oracle : Table → Hash
+ reward : Table → ℚ
+ fee : Table → Tape (Q-2) → ℚ
+ active : ∀ R k,
+  let S : Finset Table := chunk x.status R k
+  let v := x.select R k
+  (∀ U ∈ S, reward U ≤ 0 ∧ 0 ≤ feeMean Q fee U) ∨
+   SignalEvents (v.observed Q g r h) (v.cells g r h) Q sk oracle S reward fee (x.tag g r h)
 end Dispatch
 end Services
 end Joint

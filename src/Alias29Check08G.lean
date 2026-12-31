@@ -22,12 +22,11 @@ def b11 := fun k => broad 16 8 0 k (memo v10)
 theorem B11 : b11 = uniform 16 8 11 := by unfold b11; rw [V10];rfl
 theorem values : runWith 16 8 0 b11 a11 = 19376279955343462648303955330831 ∧ runWith 16 8 16 b11 a11 = 3964157666990464266242214705281 := by decide +kernel
 theorem result : finishAt 16 8 0 = 19376279955343462648303955330831 ∧ finishAt 16 8 16 = 3964157666990464266242214705281 := by
-  rw [finishWith _ _ 0 _ _ B11 A11,finishWith _ _ 16 _ _ B11 A11]
-  exact values
+ rw [finishWith _ _ 0 _ _ B11 A11,finishWith _ _ 16 _ _ B11 A11]
+ exact values
 #print axioms result
 namespace W32
 theorem VX : v9 = uniform 32 8 9 := V9
-theorem CX : c9 = phase 32 8 9 := C9
 def f10 := uncached 32 8 9 v9 c9
 theorem FH : f10 = phase 32 8 10 := phaseNext 32 8 9 _ _ V9 C9
 def g10 := fun k => broad 32 8 1 k (memo v9)
@@ -38,13 +37,12 @@ def g11 := fun k => broad 32 8 0 k (memo g10)
 theorem GK : g11 = uniform 32 8 11 := by unfold g11; rw [GH];rfl
 theorem values : runWith 32 8 0 g11 f11 = 1152859091105356378742957481186257 ∧ runWith 32 8 16 g11 f11 = 209062242191438562274201296105663 := by decide +kernel
 theorem result : finishAt 32 8 0 = 1152859091105356378742957481186257 ∧ finishAt 32 8 16 = 209062242191438562274201296105663 := by
-  rw [finishWith _ _ 0 _ _ GK FK,finishWith _ _ 16 _ _ GK FK]
-  exact values
+ rw [finishWith _ _ 0 _ _ GK FK,finishWith _ _ 16 _ _ GK FK]
+ exact values
 #print axioms result
 end W32
 namespace W64
 theorem VX : v9 = uniform 64 8 9 := V9
-theorem CX : c9 = phase 64 8 9 := C9
 def f10 := uncached 64 8 9 v9 c9
 theorem FH : f10 = phase 64 8 10 := phaseNext 64 8 9 _ _ V9 C9
 def g10 := fun k => broad 64 8 1 k (memo v9)
@@ -55,8 +53,8 @@ def g11 := fun k => broad 64 8 0 k (memo g10)
 theorem GK : g11 = uniform 64 8 11 := by unfold g11; rw [GH];rfl
 theorem values : runWith 64 8 0 g11 f11 = 78703430942429903527085822399085970 ∧ runWith 64 8 16 g11 f11 = 12770787074949610687260848653193584 := by decide +kernel
 theorem result : finishAt 64 8 0 = 78703430942429903527085822399085970 ∧ finishAt 64 8 16 = 12770787074949610687260848653193584 := by
-  rw [finishWith _ _ 0 _ _ GK FK,finishWith _ _ 16 _ _ GK FK]
-  exact values
+ rw [finishWith _ _ 0 _ _ GK FK,finishWith _ _ 16 _ _ GK FK]
+ exact values
 #print axioms result
 end W64
 end Alias29.Integer.Alias29Check08

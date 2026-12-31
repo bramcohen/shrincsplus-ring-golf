@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterMeterAssembled
+import Uniform2754TransportBottomDriverOuterMeterRecord
 namespace Uniform2754.Compiler.Tape
 open ShrincsGolf OracleComp OracleSpec
 open _root_.Alias29.Contest
@@ -32,46 +32,21 @@ namespace Services
 attribute [local irreducible] frame opening
 namespace Network
 variable (x : Network) (Q : ℕ) (g : DigGame) (r : Starts) (H : DigTab)
-    (sk : SecretKey) (oracle : Table → Hash) (U : Table)
+ (sk : SecretKey) (oracle : Table → Hash) (U : Table)
 def success :=
-  let v := execute (oracle U) x.c.tp (count (after x.c.pg sk x.c.adv) 0) 0
-  v.1 = true ∧ v.2 ≤ Q
+ let v := execute (oracle U) x.c.tp (count (after x.c.pg sk x.c.adv) 0) 0
+ v.1 = true ∧ v.2 ≤ Q
 structure Valid : Prop where
-  consistent : ∀ budget p, x.seen budget U p → ∀ q, selectedRegion (physicalLayout (x.ss p).m p) q →
-    ∀ k : Menu.Transport.Cell, addr q = k.val → oracle U q = BitVec.ofFin (U k)
-  pk : evalWithAnswerFn (oracle U) (x.c.pg .keygen sk) = some x.c.pk
-  floor : 3 ≤ calls (oracle U) (x.c.pg .keygen sk)
-  low : ∀ m, 1 ≤ calls (oracle U) (x.c.pg .sign (sk,m))
-theorem uncapped (ok : x.Valid sk oracle U) (h : x.success Q sk oracle U) :
-    Passed (x.observed Q g r H) (x.cells g r H) Q sk oracle U := by
-  refine ⟨?_,ok.pk,ok.floor,ok.low,?_⟩
-  · -- keep `active` in the goal: elaborating a hypothesis of type
-    -- `x.seen Q U p` as a term makes `whnf` enumerate the finset of tables.
-    intro p
-    rw [Network.seen_same]
-    exact ok.consistent Q p
-  change let v := execute (oracle U) x.c.tp (count (after x.c.pg sk (underCap x.c.adv (Q-2))) 0) 0
-         v.1 = true ∧ v.2 ≤ Q
-  rw [under_exact x.c.pg (oracle U) x.c.tp sk x.c.adv x.c.pk Q ok.pk ok.floor ok.low h]
-  exact h
-#print axioms uncapped
+ consistent : ∀ budget p, x.seen budget U p → ∀ q, selectedRegion (physicalLayout (x.ss p).m p) q →
+  ∀ k : Menu.Transport.Cell, addr q = k.val → oracle U q = BitVec.ofFin (U k)
+ pk : evalWithAnswerFn (oracle U) (x.c.pg .keygen sk) = some x.c.pk
+ floor : 3 ≤ calls (oracle U) (x.c.pg .keygen sk)
+ low : ∀ m, 1 ≤ calls (oracle U) (x.c.pg .sign (sk,m))
 end Network
 namespace Dispatch
 variable {Q : ℕ} (x : Dispatch Q) (g : DigGame) (r : Starts) (H : DigTab)
-    (sk : SecretKey) (oracle : Table → Hash)
+ (sk : SecretKey) (oracle : Table → Hash)
 def wins (U : Table) := (x.applyAt U).success Q sk oracle U
-def reward (U : Table) := flag (x.wins sk oracle U)
-theorem positive (R : Table) (k : Mask) (U : Table) (h : x.applyAt U = x.select R k)
-    (ok : (x.applyAt U).Valid sk oracle U) (good : 0 < x.reward sk oracle U) :
-    let v := x.select R k
-    x.reward sk oracle U ≤ 1 ∧ Passed (v.observed Q g r H) (v.cells g r H) Q sk oracle U := by
-  unfold reward flag at good ⊢
-  split at good
-  · rename_i e
-    rw [if_pos e]
-    exact ⟨le_rfl,by rw [←h]; exact Network.uncapped _ Q g r H sk oracle U ok e⟩
-  exact (lt_irrefl _ good).elim
-#print axioms positive
 end Dispatch
 end Services
 end Joint

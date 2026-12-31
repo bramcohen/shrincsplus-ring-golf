@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterServiceTransfer
+import Uniform2754TransportBottomDriverOuterServiceNormalized
 namespace Uniform2754.Compiler.Tape
 open ShrincsGolf OracleComp OracleSpec
 open _root_.Alias29.Contest
@@ -32,25 +32,6 @@ namespace Services
 variable {sz : Sizes} {D K A : Type} {n : ℕ}
 variable (R : Table) (c : Common sz) (ss : Place → Spec sz) (k : Place → Prop) (d : Tape n)
 def answers (U : Table) := commonRun c ss d (fun _ => U)
-theorem equivalent (r : Place → Table) (hr : ∀ p l, ¬LocalKey l → r p l = R l) :
-    answers c ss d (readAll r) = commonRun c ss d r := by
-  have e : assemble c ss d (fun _ => readAll r) = assemble c ss d r := by
-    funext p
-    exact entry_same c (ss p) d (read_local r p)
-      (fun l hl => (hr (owner l) l hl).trans (hr p l hl).symm)
-      (fun y => actual_iff R r hr _ p _ _ _ y)
-  exact congrArg (fun parts => (joined c.fallback c.choice parts).driver c.tree) e
-theorem trace_mean (f : Run → ℚ) :
-    (∑ T ∈ accepted R c ss k, f (answers c ss d T)) / (accepted R c ss k).card =
-    (∑ r ∈ rows R c ss k, f (commonRun c ss d r)) / (rows R c ss k).card := by
-  refine (physical R c ss k (fun U => f (answers c ss d U))).trans ?_
-  apply congrArg (fun x : ℚ => x / (rows R c ss k).card)
-  apply sum_congr rfl
-  intro r hr
-  simp only [rows,band,mem_filter,surroundings_mem] at hr
-  exact congrArg f (equivalent R c ss d r hr.2)
-#print axioms equivalent
-#print axioms trace_mean
 end Services
 end Joint
 end Outer

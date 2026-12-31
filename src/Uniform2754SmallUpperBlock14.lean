@@ -11,8 +11,8 @@ set_option maxHeartbeats 120000000
 set_option maxRecDepth 28000
 set_option exponentiation.threshold 2400000
 theorem w14 : whole 1 4 = goal 1 4 := by
-  change stack 4 [band 1 4 0,band 1 4 1,band 1 4 2,band 1 4 3,band 1 4 4,band 1 4 5,band 1 4 6,band 1 4 7] = _
-  rw [b140,b141,b142,b143,b144,b145,b146,b147]
-  decide +kernel
+ change stack 4 [band 1 4 0,band 1 4 1,band 1 4 2,band 1 4 3,band 1 4 4,band 1 4 5,band 1 4 6,band 1 4 7] = _
+ rw [b140,b141,b142,b143,b144,b145,b146,b147]
+ decide +kernel
 #print axioms w14
 end Uniform2754.Small.Digits.Upper

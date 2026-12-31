@@ -7,8 +7,7 @@ set_option maxHeartbeats 1350000
 set_option maxRecDepth 10800
 variable (u b k : ℕ) (m : Mask) (v : Bool) (R : ℕ)
 def unitAsk (j : Bool) (i : Fin 4) :=
-  if j then (if i.val<starts u b then 0 else 128*(16+vacantSize v R i)) else 2
-
+ if j then (if i.val<starts u b then 0 else 128*(16+vacantSize v R i)) else 2
 theorem unitAskEq (i : Fin 4) :
     (∑ x, openSeat u b v R m i x) = unitAsk u b v R (masksEquiv m i) i := by
   by_cases h : i∈m
@@ -25,13 +24,12 @@ theorem unitAskEq (i : Fin 4) :
     simp only [unitAsk,masksEquiv,Equiv.coe_fn_mk,decide_eq_true h,if_true]
     split <;> ring
   simp [h,openSeat,masksEquiv,unitAsk]
-
 def askGroup (x : Masks.Mask) :=
-  (15+R)^k * (unitAsk u b v R (x 0) 0 * (unitAsk u b v R (x 1) 1 *
-    (unitAsk u b v R (x 2) 2*unitAsk u b v R (x 3) 3)))
+ (15+R)^k * (unitAsk u b v R (x 0) 0 * (unitAsk u b v R (x 1) 1 *
+  (unitAsk u b v R (x 2) 2*unitAsk u b v R (x 3) 3)))
 theorem askGroupEq : openCommon u b k m v R = askGroup u b k v R (masksEquiv m) := by
-  simp only [openCommon,centerBase,unitAskEq,askGroup,Fin.prod_univ_succ,Fin.prod_univ_zero,mul_one]
-  rfl
+ simp only [openCommon,centerBase,unitAskEq,askGroup,Fin.prod_univ_succ,Fin.prod_univ_zero,mul_one]
+ rfl
 #print axioms askGroupEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

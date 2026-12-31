@@ -4,42 +4,37 @@ namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired
 open Contacts Finset
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 8000
-
 variable {X K : Type} {u d : ℕ} {p : X → Path} {key : X → K} {w : Path}
-  {S T : Finset X} {M : ℚ} {g : Status}
-
+ {S T : Finset X} {M : ℚ} {g : Status}
 variable {id : X → Fin u}
-
 theorem totalHistory {b : ℕ} (hu : Width u) (hw : (w.site 0).val < u)
-    (old : History p id w S b M g) : (S.card:ℚ) ≤ M := by
-  cases g with
-  | centered => exact sparseCount old.2
-  | released a i wide mark =>
-    have h := sparseCount old.2.1
-    have c : 1 ≤ (prepaid wide mark:ℚ) := by
-      have h := prepaidPos old.2.2.2.2.1
-      have u := Nat.cast_pos.mp h
-      exact_mod_cast (show 1≤prepaid wide mark from u)
-    exact (le_mul_of_one_le_right (Nat.cast_nonneg S.card) c).trans
-      ((le_div_iff₀ (show (0:ℚ) < prepaid wide mark by linarith)).mp h)
-  | pending =>
-    have k := tailCount old.2.1 (Finset.Subset.refl S) (fun x => (id x,read (p x) 0 (44-0)))
-      ((univ.erase (⟨(w.site 0).val,hw⟩ : Fin u)) ×ˢ univ)
-      (fun x hx => mem_product.mpr ⟨mem_erase.mpr ⟨exclude hw old.2.2 x hx,mem_univ _⟩,mem_univ _⟩)
-      (fun _ _ _ _ e => Prod.mk.inj e)
-    rw [card_product,card_erase_of_mem (mem_univ _),card_univ,card_univ,Fintype.card_fin,
-      bitCount,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat] at k
-    have z : 0 < ((u-1:ℕ):ℚ) := by rcases hu with rfl|rfl|rfl <;> norm_num
-    refine le_of_mul_le_mul_right ?_ (show (0:ℚ) < 2^(44-0) by positivity)
-    exact k.trans (le_of_eq (by field_simp))
-
+  (old : History p id w S b M g) : (S.card:ℚ) ≤ M := by
+ cases g with
+ | centered => exact sparseCount old.2
+ | released a i wide mark =>
+   have h := sparseCount old.2.1
+   have c : 1 ≤ (prepaid wide mark:ℚ) := by
+    have h := prepaidPos old.2.2.2.2.1
+    have u := Nat.cast_pos.mp h
+    exact_mod_cast (show 1≤prepaid wide mark from u)
+   exact (le_mul_of_one_le_right (Nat.cast_nonneg S.card) c).trans
+    ((le_div_iff₀ (show (0:ℚ) < prepaid wide mark by linarith)).mp h)
+ | pending =>
+   have k := tailCount old.2.1 (Finset.Subset.refl S) (fun x => (id x,read (p x) 0 (44-0)))
+    ((univ.erase (⟨(w.site 0).val,hw⟩ : Fin u)) ×ˢ univ)
+    (fun x hx => mem_product.mpr ⟨mem_erase.mpr ⟨exclude hw old.2.2 x hx,mem_univ _⟩,mem_univ _⟩)
+    (fun _ _ _ _ e => Prod.mk.inj e)
+   rw [card_product,card_erase_of_mem (mem_univ _),card_univ,card_univ,Fintype.card_fin,
+    bitCount,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat] at k
+   have z : 0 < ((u-1:ℕ):ℚ) := by rcases hu with rfl|rfl|rfl <;> norm_num
+   refine le_of_mul_le_mul_right ?_ (show (0:ℚ) < 2^(44-0) by positivity)
+   exact k.trans (le_of_eq (by field_simp))
 def Status.pairRate : Status → ℚ
-  | .centered => 0
-  | .pending => 1/2048
-  | .released a _ rad mark => enter (11-a) 0 (premium rad mark) / (2048:ℚ)
+ | .centered => 0
+ | .pending => 1/2048
+ | .released a _ rad mark => enter (11-a) 0 (premium rad mark) / (2048:ℚ)
 theorem Status.pairPos (g : Status) : 0 ≤ g.pairRate := by
-  cases g <;> simp only [Status.pairRate] <;> positivity
-
+ cases g <;> simp only [Status.pairRate] <;> positivity
 theorem endCount (hu : Width u) (hw : (w.site 0).val < u)
     (old : History p id w S 11 M g) (sub : T ⊆ S)
     (r : Site) (hr : r ≠ w.site 44) (pair : Bool)
@@ -102,7 +97,6 @@ theorem endCount (hu : Width u) (hw : (w.site 0).val < u)
     all_goals
       field_simp
       nlinarith only [mul_le_mul_of_nonneg_left f nz]
-
 #print axioms totalHistory
 #print axioms endCount
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -1,17 +1,4 @@
 import Uniform2752QuietReplace
-
-/-! Statement and proofs; built by the lead before landing.
-
-Adapted from `Uniform2752QuietPairSum.pair_sum_le` (same argument); changes: the moment functional is replaced by an arbitrary test
-function `F` of the site vector that is nonnegative and, in each of the two slots, flat off `c` and `regions c`, at least its value
-at `c + 1` on `regions c`, and at `c` at least its value at `c + 1` (the hypotheses of `replace_slot`), so the exact fee shape and the
-histograms can be used instead of the second moment.
-Statement first. `pair_group_le`: for `A q` pairwise disjoint, `U = univ.biUnion A`, `(B q).card ≤ Mb` with `Bounds` at `c` for every `q`,
-`U.card ≤ MU` with `Bounds` at `c`, slots `h1 ≠ h2` and sites `e0` elsewhere:
-`∑ q, ∑ a ∈ A q, ∑ b ∈ B q, F (update (update e0 h1 (site a)) h2 (site b)) ≤
-  Mb * MU * ∑ s1, ∑ s2, fill c aU qU s1 * fill c aB qB s2 * F (update (update e0 h1 s1) h2 s2)`.
-The hypotheses are jointly satisfiable (for example `F` constant, all sets empty). -/
-
 namespace Short2755.Primary.RootGame.Alias29.Reentry
 open Contacts Finset PhysicalRanks
 open scoped Classical
@@ -19,9 +6,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 10000
 noncomputable section
-
 variable {H X P : Type} [Fintype H] [DecidableEq H] [DecidableEq X] [Fintype P]
-
 theorem pair_group_le (p : X → Path) (A B : P → Finset X)
     (hdis : Set.PairwiseDisjoint (↑(univ : Finset P)) A)
     (Mb MU : ℚ) (hMb : 0 ≤ Mb) (c : Site) (aB qB aU qU : ℚ)
@@ -93,7 +78,6 @@ theorem pair_group_le (p : X → Path) (A B : P → Finset X)
         exact sum_congr rfl fun s _ => by ring
       rw [hs]
       ring
-
 #print axioms pair_group_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -32,5 +32,4 @@ def hintChunk (u b n x y z₀ height : ℕ) : List ℤ :=
     let r := bundleRole .free (8*(i%5))
     let k := n-(t+l)
     (rows.flatten.map fun (p,q,a,d) => sparseCore k t l r p q a d).sum
-
 end Uniform2754.Small.Digits.Generator

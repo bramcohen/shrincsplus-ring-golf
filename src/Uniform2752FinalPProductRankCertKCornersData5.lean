@@ -1,19 +1,9 @@
 import Uniform2752FinalPProductRankCertKCornerGen
-
-/-! Statement and proofs; built by the lead before landing.
-
-New module (no old counterpart): data only, on the light core. Literal corner pieces `CK_5_x_j` of
-shape 5 (at most 200 corners each), made by `eval%` from the copy `Gen.cornersAt` of
-`Uniform2752FinalPProductRankCertKCornerGen`. Nothing here is assumed: every piece is checked
-against the original `cornersAt` in `Uniform2752FinalPProductRankCertKCorners5` (`cornersAtK_5_x`). -/
 set_option autoImplicit false
-
 namespace Uniform2754.ChainDetailed.Product.RankCert
-
 set_option Elab.async false
 set_option maxHeartbeats 0
 set_option maxRecDepth 64000
-
 def PCK_5_0_0 : List Corner := ((Gen.cornersAt 5 0).drop 0).take 190
 noncomputable def CK_5_0_0 : List Corner := eval% PCK_5_0_0
 def PCK_5_0_1 : List Corner := ((Gen.cornersAt 5 0).drop 190).take 190
@@ -74,5 +64,4 @@ def PCK_5_8_2 : List Corner := ((Gen.cornersAt 5 8).drop 332).take 166
 noncomputable def CK_5_8_2 : List Corner := eval% PCK_5_8_2
 def PCK_5_8_3 : List Corner := ((Gen.cornersAt 5 8).drop 498).take 166
 noncomputable def CK_5_8_3 : List Corner := eval% PCK_5_8_3
-
 end Uniform2754.ChainDetailed.Product.RankCert

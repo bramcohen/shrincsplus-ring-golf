@@ -1,16 +1,9 @@
 import GetByteWriteNe
 import BufferRoundEnd
-
-/-! UNTESTED. Range form of byte noninterference: a byte outside the whole words that
-`writeBytesAsWords` touches, that is before the base or at or past the rounded end, keeps its
-value. An empty write touches nothing. -/
-
 namespace ShrincsGolfCandidate.S2795.Machine.Base
-
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.S2795
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-
 theorem getByte_writeBytesAsWords_ne_range (s : MachineState) (base : Nat)
     (bs : List (BitVec 8)) (a : Nat) (hal : base % 8 = 0) (ha : a < 2 ^ 63)
     (hbase : base < 2 ^ 63) (hlen : bs.length < 2 ^ 62)
@@ -34,6 +27,5 @@ theorem getByte_writeBytesAsWords_ne_range (s : MachineState) (base : Nat)
     have h1 := congrArg BitVec.toNat heq
     simp only [BitVec.toNat_add, BitVec.toNat_ofNat] at h1
     omega
-
 #print axioms getByte_writeBytesAsWords_ne_range
 end ShrincsGolfCandidate.S2795.Machine.Base

@@ -1,9 +1,4 @@
 import VerifierForwardCode
-
-/-! Rotate the next position bit into the two child indices, reducing
-each by at most one subtraction. Then write the two halfwords and the
-three bytes of the verifier's row. The store proof follows
-SignStoreRingRecord with this image's code and cap addresses. -/
 namespace Alias29.U2752.Verifier.Forward
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -11,115 +6,99 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 set_option autoImplicit false
 set_option maxRecDepth 15000
 set_option maxHeartbeats 1700000
-
 def next (x y : Word) := (x <<< (1 : Nat)) + (y &&& 1)
 def reduce (x : Word) := if x.ult 2049#64 then x else x - 2049#64
 def draw (s : MachineState) := next (s.getReg .x6) (s.getReg .x7)
 def changes := [Reg.x6, .x7, .x26, .x27]
-
 variable {s : MachineState}
-
 private theorem siblingTurn (hp : s.pc = pc 23) (w : s.getReg .x23 = 2049#64) :
-    ∃ t j, Steps image s j j t ∧ 6 ≤ j ∧ j ≤ 7 ∧ t.pc = pc 30 ∧
-      t.getReg .x6 = draw s ∧ t.getReg .x7 = s.getReg .x7 >>> (1 : Nat) ∧
-      t.getReg .x26 = s.getReg .x7 &&& 1 ∧ t.getReg .x27 = reduce (draw s ^^^ 1) ∧
-      RegsPreserved changes s t ∧ t.mem = s.mem := by
-  have h := run 23 6 takeBit (by decide) s hp trivial
-  have p : (takeBit.res.toState s).pc =
-      if (draw s ^^^ 1).ult (s.getReg .x23) then pc 30 else pc 29 := rfl
-  rw [w] at p
-  unfold reduce
-  split
-  next e =>
-    rw [if_pos e] at p
-    exact ⟨_,6,h,le_rfl,by decide,p,rfl,rfl,rfl,rfl,SymState.regsPreserved rfl s _,rfl⟩
-  next e =>
-    rw [if_neg e] at p
-    have g := run 29 1 adjustS (by decide) _ p trivial
-    refine ⟨_,7,h.trans g,by decide,le_rfl,rfl,rfl,rfl,rfl,?_,?_,rfl⟩
-    · change (draw s ^^^ 1) - s.getReg .x23 = _
-      rw [w]
-    · intro r hr
-      cases r <;> first | rfl | exact absurd (by decide) hr
-
+  ∃ t j, Steps image s j j t ∧ 6 ≤ j ∧ j ≤ 7 ∧ t.pc = pc 30 ∧
+    t.getReg .x6 = draw s ∧ t.getReg .x7 = s.getReg .x7 >>> (1 : Nat) ∧
+    t.getReg .x26 = s.getReg .x7 &&& 1 ∧ t.getReg .x27 = reduce (draw s ^^^ 1) ∧
+    RegsPreserved changes s t ∧ t.mem = s.mem := by
+ have h := run 23 6 takeBit (by decide) s hp trivial
+ have p : (takeBit.res.toState s).pc =
+   if (draw s ^^^ 1).ult (s.getReg .x23) then pc 30 else pc 29 := rfl
+ rw [w] at p
+ unfold reduce
+ split
+ next e =>
+  rw [if_pos e] at p
+  exact ⟨_,6,h,le_rfl,by decide,p,rfl,rfl,rfl,rfl,SymState.regsPreserved rfl s _,rfl⟩
+ next e =>
+  rw [if_neg e] at p
+  have g := run 29 1 adjustS (by decide) _ p trivial
+  refine ⟨_,7,h.trans g,by decide,le_rfl,rfl,rfl,rfl,rfl,?_,?_,rfl⟩
+  · change (draw s ^^^ 1) - s.getReg .x23 = _
+    rw [w]
+  · intro r hr
+    cases r <;> first | rfl | exact absurd (by decide) hr
 private theorem ownTurn (hp : s.pc = pc 30) (w : s.getReg .x23 = 2049#64) :
-    ∃ t j, Steps image s j j t ∧ 1 ≤ j ∧ j ≤ 2 ∧ t.pc = pc 32 ∧
-      t.getReg .x6 = reduce (s.getReg .x6) ∧ RegsPreserved [.x6] s t ∧ t.mem = s.mem := by
-  have h := run 30 1 cmpO (by decide) s hp trivial
-  have p : (cmpO.res.toState s).pc =
-      if (s.getReg .x6).ult (s.getReg .x23) then pc 32 else pc 31 := rfl
-  rw [w] at p
-  unfold reduce
-  split
-  next e =>
-    rw [if_pos e] at p
-    exact ⟨_,1,h,le_rfl,by decide,p,rfl,SymState.regsPreserved rfl s _,rfl⟩
-  next e =>
-    rw [if_neg e] at p
-    have g := run 31 1 adjustO (by decide) _ p trivial
-    refine ⟨_,2,h.trans g,by decide,le_rfl,rfl,?_,?_,rfl⟩
-    · change s.getReg .x6 - s.getReg .x23 = _
-      rw [w]
-    · intro r hr
-      cases r <;> first | rfl | exact absurd (by decide) hr
-
+  ∃ t j, Steps image s j j t ∧ 1 ≤ j ∧ j ≤ 2 ∧ t.pc = pc 32 ∧
+    t.getReg .x6 = reduce (s.getReg .x6) ∧ RegsPreserved [.x6] s t ∧ t.mem = s.mem := by
+ have h := run 30 1 cmpO (by decide) s hp trivial
+ have p : (cmpO.res.toState s).pc =
+   if (s.getReg .x6).ult (s.getReg .x23) then pc 32 else pc 31 := rfl
+ rw [w] at p
+ unfold reduce
+ split
+ next e =>
+  rw [if_pos e] at p
+  exact ⟨_,1,h,le_rfl,by decide,p,rfl,SymState.regsPreserved rfl s _,rfl⟩
+ next e =>
+  rw [if_neg e] at p
+  have g := run 31 1 adjustO (by decide) _ p trivial
+  refine ⟨_,2,h.trans g,by decide,le_rfl,rfl,?_,?_,rfl⟩
+  · change s.getReg .x6 - s.getReg .x23 = _
+    rw [w]
+  · intro r hr
+    cases r <;> first | rfl | exact absurd (by decide) hr
 theorem positions (hp : s.pc = pc 23) (w : s.getReg .x23 = 2049#64) :
-    ∃ t j, Steps image s j j t ∧ 7 ≤ j ∧ j ≤ 9 ∧ t.pc = pc 32 ∧
-      t.getReg .x6 = reduce (draw s) ∧ t.getReg .x7 = s.getReg .x7 >>> (1 : Nat) ∧
-      t.getReg .x26 = s.getReg .x7 &&& 1 ∧ t.getReg .x27 = reduce (draw s ^^^ 1) ∧
-      RegsPreserved changes s t ∧ t.mem = s.mem := by
-  obtain ⟨a,m,r,l,u,p,x,y,b,z,regs,mem⟩ := siblingTurn hp w
-  obtain ⟨t,n,q,j,k,e,v,g,f⟩ := ownTurn p ((regs _ (by decide)).trans w)
-  rw [x] at v
-  refine ⟨_,_,r.trans q,by omega,by omega,e,v,(g _ (by decide)).trans y,
-    (g _ (by decide)).trans b,(g _ (by decide)).trans z,?_,f.trans mem⟩
-  exact regs.trans g (fun _ h => h) (by simp [changes])
-
+  ∃ t j, Steps image s j j t ∧ 7 ≤ j ∧ j ≤ 9 ∧ t.pc = pc 32 ∧
+    t.getReg .x6 = reduce (draw s) ∧ t.getReg .x7 = s.getReg .x7 >>> (1 : Nat) ∧
+    t.getReg .x26 = s.getReg .x7 &&& 1 ∧ t.getReg .x27 = reduce (draw s ^^^ 1) ∧
+    RegsPreserved changes s t ∧ t.mem = s.mem := by
+ obtain ⟨a,m,r,l,u,p,x,y,b,z,regs,mem⟩ := siblingTurn hp w
+ obtain ⟨t,n,q,j,k,e,v,g,f⟩ := ownTurn p ((regs _ (by decide)).trans w)
+ rw [x] at v
+ refine ⟨_,_,r.trans q,by omega,by omega,e,v,(g _ (by decide)).trans y,
+  (g _ (by decide)).trans b,(g _ (by decide)).trans z,?_,f.trans mem⟩
+ exact regs.trans g (fun _ h => h) (by simp [changes])
 def slot (i : Nat) : Word := BitVec.ofNat 64 (5184 + 8*i)
 def capAt (i : Nat) : Word := BitVec.ofNat 64 (0xfe8116 + i)
 def digitAt (i : Nat) : Word := BitVec.ofNat 64 (5120 + i)
-
 def fields (old x y b : Word) :=
-  replaceByte (replaceHalfword (replaceHalfword old 0 (x.truncate 16)) 1 (y.truncate 16)) 4 (b.truncate 8)
-
+ replaceByte (replaceHalfword (replaceHalfword old 0 (x.truncate 16)) 1 (y.truncate 16)) 4 (b.truncate 8)
 def packed (old x y b : Word) (c d : BitVec 8) :=
-  replaceByte (replaceByte (fields old x y b) 5 c) 6 d
-
+ replaceByte (replaceByte (fields old x y b) 5 c) 6 d
 structure Cursor (s : MachineState) (i : Nat) : Prop where
-  addr : s.getReg .x8 = slot i
-  index : s.getReg .x9 = BitVec.ofNat 64 i
-  port : s.getReg .x10 = 4096#64
-  table : s.getReg .x24 = 0xfe8116#64
-  limit : s.getReg .x25 = 46#64
-
+ addr : s.getReg .x8 = slot i
+ index : s.getReg .x9 = BitVec.ofNat 64 i
+ port : s.getReg .x10 = 4096#64
+ table : s.getReg .x24 = 0xfe8116#64
+ limit : s.getReg .x25 = 46#64
 variable {i j : Nat}
-
 theorem slot_nat (hi : i < 46) : (slot i).toNat = 5184 + 8*i := by
-  rw [slot,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
-
+ rw [slot,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
 private theorem aligned (hi : i < 46) : (slot i).toNat % 8 = 0 := by
-  rw [slot_nat hi]; omega
-
+ rw [slot_nat hi]; omega
 private theorem valid (hi : i < 46) (a : Word) (w : Nat) (h : a.toNat < 8)
-    (hw : w = 1 ∨ w = 2 ∧ a.toNat%2 = 0) : accessValid (slot i + a) w = true := by
-  apply accessValid_of_nat <;> rw [BitVec.toNat_add, slot_nat hi, Nat.mod_eq_of_lt
-    (show 5184 + 8*i + a.toNat < 2^64 by omega)]
-  · unfold MEMORY_BYTES; omega
-  · rcases hw with rfl|⟨rfl,_⟩ <;> omega
-
+  (hw : w = 1 ∨ w = 2 ∧ a.toNat%2 = 0) : accessValid (slot i + a) w = true := by
+ apply accessValid_of_nat <;> rw [BitVec.toNat_add, slot_nat hi, Nat.mod_eq_of_lt
+  (show 5184 + 8*i + a.toNat < 2^64 by omega)]
+ · unfold MEMORY_BYTES; omega
+ · rcases hw with rfl|⟨rfl,_⟩ <;> omega
 theorem disjoint (hi : i < 46) (hj : j < 46) (x : Word) (f : x = capAt i ∨ x = digitAt i) :
-    alignToDword x ≠ slot j := by
-  intro he
-  have hh := congrArg BitVec.toNat he
-  rw [alignToDword_toNat,slot_nat hj] at hh
-  rcases f with rfl|rfl <;> simp only [digitAt,capAt,BitVec.toNat_ofNat] at hh
-  · rw [Nat.mod_eq_of_lt (show 16679190+i < 2^64 by omega)] at hh; omega
-  · rw [Nat.mod_eq_of_lt (show 5120+i < 2^64 by omega)] at hh; omega
-
+  alignToDword x ≠ slot j := by
+ intro he
+ have hh := congrArg BitVec.toNat he
+ rw [alignToDword_toNat,slot_nat hj] at hh
+ rcases f with rfl|rfl <;> simp only [digitAt,capAt,BitVec.toNat_ofNat] at hh
+ · rw [Nat.mod_eq_of_lt (show 16679190+i < 2^64 by omega)] at hh; omega
+ · rw [Nat.mod_eq_of_lt (show 5120+i < 2^64 by omega)] at hh; omega
 private theorem cut8 (b : BitVec 8) : (b.zeroExtend 64).truncate 8 = b := by
-  apply BitVec.eq_of_toNat_eq
-  simp
-
+ apply BitVec.eq_of_toNat_eq
+ simp
 theorem putRow (hi : i < 46) (r : Cursor s i) (hp : s.pc = pc 32) :
     ∃ t, Steps image s 12 12 t ∧ t.pc = (if i+1 < 46 then pc 23 else pc 44) ∧
       Cursor t (i+1) ∧ RegsPreserved [.x8,.x9,.x27] s t ∧
@@ -194,7 +173,6 @@ theorem putRow (hi : i < 46) (r : Cursor s i) (hp : s.pc = pc 32) :
     split
     · next he => rw [he,mid,if_pos rfl,left,if_pos rfl]; rfl
     · next he => rw [mid,if_neg he,left,if_neg he]
-
 #print axioms positions
 #print axioms putRow
 end Alias29.U2752.Verifier.Forward
