@@ -91,9 +91,9 @@ theorem AtTip.entry (a : AtTip h c s j) (l : Layout h A c s)
   rw [← l.start j (by omega) hi]
   exact a.active.entry leaf hi a.pc a.ptr a.room a.params
 
-theorem Book.appendTip (a : Book A c L s t) (leaf : h.count ≤ j) (hi : j < 2*h.count)
+theorem Book.appendTip {oracle : Hash} (a : Book A c L s t) (leaf : h.count ≤ j) (hi : j < 2*h.count)
     (left : AtTip h c s j) (right : AtTip h c t j) (sub : L ⊆ M)
-    (out : Append.Extended q M s t u v h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j)) :
+    (out : Append.ExtendedFor q oracle M s t u v h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j)) :
     Book A (bump c j 1) M u v := by
   have := width h
   have lo : 1 ≤ j := by omega

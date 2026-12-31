@@ -36,11 +36,11 @@ theorem Returned.control (a : Returned h A c s u j n k) (ctrl : Control x s) : C
   obtain ⟨_,_,_,d⟩ := a.write
   exact ⟨(d.out.regs .x3 (by decide)).trans ctrl.ctrl,a.link.trans ctrl.link⟩
 
-theorem Both.fresh (w : Both x A c L s t) (deep : 1 < j)
+theorem BothFor.fresh {D : MenuRelation} (w : BothFor D x A c L s t) (deep : 1 < j)
     (sup : Supplied h c s t j n) (spine : Spine h c s t j) (rest : Resting h A c s t j)
     (pc : s.pc = loc h.seek 18) (pc' : t.pc = loc h.seek 18)
     (ptr : s.getReg .x4 = framePtr (source j n)) (ptr' : t.getReg .x4 = framePtr (source j n)) :
-    NewRow x A c L s t j n :=
+    NewRowFor D x A c L s t j n :=
   ⟨w,deep,sup.hi,sup.room.resolve_left (by omega),sup.draw,sup.zero,sup.zero',
     readyAfter w.left sup.lo sup.hi sup.step sup.draw pc ptr,
     readyAfter w.right sup.lo sup.hi sup.other sup.draw pc' ptr',spine,rest⟩
@@ -71,6 +71,6 @@ theorem MatchCut.deepReturn (cut : MatchCut x A c L s t j n k r) (deep : 4 ≤ j
   exact (ih le (walk.held held) (.fresh next)).prepend walk cost
 
 #print axioms Returned.control
-#print axioms Both.fresh
+#print axioms BothFor.fresh
 #print axioms MatchCut.deepReturn
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

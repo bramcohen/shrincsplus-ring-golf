@@ -49,8 +49,8 @@ theorem progress (f : Front x d w target y z a b) (launch : Launch x d w)
     (init : nextBank .ht0 x.v) (eq : h = height x.p) : Progress x h a b := by
   intro s t B ih held atCut
   cases atCut with
-  | seek node => exact node.run f launch init eq held ih
-  | fresh row => exact row.run held ih (handleMatch f launch init eq ih)
+  | seek node => exact Seeking.run node f launch init eq held ih
+  | fresh row => exact NewRow.run row held ih (handleMatch f launch init eq ih)
 
 theorem pairedSeeksHit (f : Front x d w target y z a b) (rows : OrdinaryRows x a) (launch : Launch x d w)
     (init : nextBank .ht0 x.v) :

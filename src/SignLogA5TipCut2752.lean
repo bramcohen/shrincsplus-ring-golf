@@ -77,9 +77,9 @@ structure TipOut (x : Paid) (h : Height) (c : ℕ → ℕ) (s u : MachineState) 
   update : Update s u j 1
   copy : KeptCopy s u
 
-theorem AtTip.finish (l : AtTip h c s j) (lay : Layout h A c s)
+theorem AtTip.finish {oracle : Hash} (l : AtTip h c s j) (lay : Layout h A c s)
     (leaf : h.count ≤ j) (hi : j < 2*h.count) (ctrl : Control x s)
-    (out : OwnerMenu.Result x.h s t u h.tip (baseAt j) (A j) (c j)) : TipOut x h c s u j := by
+    (out : OwnerMenu.Result oracle s t u h.tip (baseAt j) (A j) (c j)) : TipOut x h c s u j := by
   have := width h
   have e := (l.entry lay leaf hi).1
   have up := menu_update (j := j) (by omega) e out

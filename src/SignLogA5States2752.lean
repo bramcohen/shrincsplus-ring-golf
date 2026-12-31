@@ -78,11 +78,13 @@ abbrev Seeking (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) :=
 abbrev NewRow (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) :=
   NewRowFor MenuData x A c L
 
-inductive Boundary (x : Paid) (h : Height) (s t : MachineState) : ℕ → Prop where
-  | seek {A c : ℕ → ℕ} {L : Finset (Slot h)} {j : ℕ} (atNode : Seeking x A c L s t j) :
-      Boundary x h s t (rank A c L s j)
-  | fresh {A c : ℕ → ℕ} {L : Finset (Slot h)} {j n : ℕ} (row : NewRow x A c L s t j n) :
-      Boundary x h s t (rank A c L s j + suffix n 0)
+inductive BoundaryFor (D : MenuRelation) (x : Paid) (h : Height) (s t : MachineState) : ℕ → Prop where
+  | seek {A c : ℕ → ℕ} {L : Finset (Slot h)} {j : ℕ} (atNode : SeekingFor D x A c L s t j) :
+      BoundaryFor D x h s t (rank A c L s j)
+  | fresh {A c : ℕ → ℕ} {L : Finset (Slot h)} {j n : ℕ} (row : NewRowFor D x A c L s t j n) :
+      BoundaryFor D x h s t (rank A c L s j + suffix n 0)
+
+abbrev Boundary := BoundaryFor MenuData
 
 def Within (x : Paid) (a b s t : MachineState) (B : ℕ) :=
   pairBudgetFor (SuccessAt x a b) x.h x.p s t (B+40*slots s+credit s) (B+40*slots s+credit t)
