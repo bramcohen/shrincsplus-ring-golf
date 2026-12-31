@@ -4,12 +4,14 @@ Start with **S11, S06 and S10**. Their combined import closures
 save 3161368 raw source bytes if the queued replacements pass.
 Measure S11 first. It removes 142 source modules and adds 45.
 S07 and S12 together also merit an early timing run because their
-old elaborations are expensive and the kernel decisions remain.
+old full-check builds are expensive and the kernel decisions remain.
+The phase split is unknown.
 
 There is **no demonstrated saving on both axes**. The two starred
 rows are candidates only. The full 41-root source graph goes from
 408765287 B at d567274d44 to 403439683 B at 2ca184d20, a conditional
-5325604 B reduction. W17 independently reproduced all 39 deltas.
+5325604 B reduction. W17 independently reproduced all 39 deltas and checked the
+57 unique table rows, score order and numerical S intervals.
 The forecast already assumes substitutions. Subtracting that cut
 from its 615242 B gap would count them twice.
 
@@ -188,6 +190,18 @@ nested entries. Diff the union of reachable modules, never a sum
 of per-root cuts. Retain generated members at their pinned lengths
 for this source comparison. A clean regeneration and both root
 builds are still required.
+
+A static dependency audit of the stack finds 384 changed or new
+sources and 9123 reachable names including nested modules. No cycle
+was found. The three new modules outside the graph are MorePairsAudit,
+TrioOptionalWide and Uniform2752FinalPOptionalTops. Comparing the
+transitive imports of surviving names finds 5513 with at least one
+lost dependency. A declaration-name scan after excluding comments
+left 12 short names in 37 source and name pairs. These include
+namespace components, local binders, fields and tactics. For example
+the two won references bind the event Boolean locally. This scan
+cannot detect all resolution, instance or reduction changes. The
+queued caller checks and clean root rebuild remain necessary.
 
 W17's frozen TR7 timing join covers 570 of 6772 disjoint direct
 or comparison names, with 29973.51 observed CPU s before row
