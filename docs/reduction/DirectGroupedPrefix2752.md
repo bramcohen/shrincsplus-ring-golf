@@ -31,3 +31,16 @@ SHA-256 of the second command's output is
 This reports a paper argument with an integer replay, independent
 of the optional open-rank estimates. It does not establish kernel
 validation, the resource limits, or loads 24..28.
+
+## Extension through load 26
+
+The second command with final argument 26 checks the first 24
+rows. All pass with the same least slack at load 22. The
+installed subtotal is now 929680872 millionths of a μG.
+The input prefix and output have SHA-256 respectively
+
+    2ae82e950cc715e6368fda61829840e2458ba13efdcd54109886f6570d190163
+    c2cf615d71463d542945e95a78b6b42f782030eb67a39e00f26d270e65ca8264
+
+This adds the three paper comparisons for q=24,25,26 using
+the argument above. Loads 27 and 28 remain open.
