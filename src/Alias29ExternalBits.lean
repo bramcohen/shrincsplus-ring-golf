@@ -61,3 +61,5 @@ theorem pack_owner (k : Fin 3) (x : Ticket) : (pack k x).1.val / 2^17 = (owner k
 #print axioms pack
 end
 end Short2755.Primary.RootGame.Alias29.Event
+
+-- rss41004

@@ -72,3 +72,5 @@ theorem eval_mean (k : Fin 3) (q : ℕ) (o : Fin (width k)) (a : Bool) (z : Site
 #print axioms eval_mean
 end
 end Short2755.Primary.RootGame.Alias29.Event
+
+-- rss41004

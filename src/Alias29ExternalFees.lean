@@ -75,3 +75,5 @@ theorem sufficient {r : ℚ} (h : (w,r) ∈ AllRows.rows)
 #print axioms sufficient
 end
 end Short2755.Primary.RootGame.Alias29.External
+
+-- rss41004

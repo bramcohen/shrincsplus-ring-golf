@@ -159,3 +159,5 @@ theorem header (k : Fin 3) (z : ℕ) (d : Draw Ω) (hp : ∀ i, 0 ≤ d.p i)
 #print axioms header
 end
 end Alias29.Header.Price
+
+-- rss41004

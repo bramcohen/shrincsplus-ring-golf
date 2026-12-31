@@ -65,3 +65,5 @@ theorem header_forecast (hw : w ∈ tightTable) (h : HeaderBound) :
 #print axioms header_forecast
 end
 end Short2755.Primary.RootGame.Alias29.External
+
+-- rss41004

@@ -75,3 +75,5 @@ theorem under (base : Base) (m : ℕ) (hm : m ≤ Weak.Nmax) :
 #print axioms under
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide
+
+-- rss41004

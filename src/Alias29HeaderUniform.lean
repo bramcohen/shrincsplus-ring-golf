@@ -132,3 +132,5 @@ theorem sampled {q : ℕ} (k : Fin 3) (z : ℕ) (o : Fin (16*2^k.val))
 #print axioms sampled
 end
 end Alias29.Header.Price
+
+-- rss41004

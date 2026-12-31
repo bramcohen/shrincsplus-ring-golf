@@ -114,3 +114,5 @@ theorem compare (u : Key) (clean : u.m = Search.bare) (n : ℕ) (hn : n ≤ 2^40
 #print axioms Wide.compare
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide
+
+-- rss41004

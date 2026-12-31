@@ -55,3 +55,5 @@ theorem transferMany (f : (J → A) → ℚ) (hf : ∀ a, 0 ≤ f a) (r : ℚ)
 #print axioms transferMany
 end
 end Short2755.Primary.RootGame.Alias29.Column
+
+-- rss41004

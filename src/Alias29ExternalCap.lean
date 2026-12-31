@@ -65,3 +65,5 @@ theorem capRisk (h : q ≤ 380688) :
 #print axioms capRisk
 end
 end Short2755.Primary.RootGame.Alias29.External.Sm
+
+-- rss41004

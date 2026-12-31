@@ -64,3 +64,5 @@ theorem compare (low : 1 ≤ q) (hi : q ≤ 2^127) (hn : n ≤ 2^41) (hm : Exter
 #print axioms External.compare
 end
 end Short2755.Primary.RootGame.Alias29.External
+
+-- rss41004

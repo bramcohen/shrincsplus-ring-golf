@@ -99,3 +99,5 @@ theorem point (n : ℕ) (s : Cache) (k : ℕ) (x : Answer) :
 #print axioms point
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide
+
+-- rss41004

@@ -118,3 +118,5 @@ theorem leavePay [Fintype Msg] (h : q ≤ 380688) :
 #print axioms leavePay
 end
 end Short2755.Primary.RootGame.Alias29.External.Sm
+
+-- rss41004

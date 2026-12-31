@@ -106,3 +106,5 @@ theorem cov_mean (n : ℕ) :
 #print axioms Wide.cov_mean
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide
+
+-- rss41004

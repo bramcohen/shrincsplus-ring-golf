@@ -52,3 +52,5 @@ theorem same (f : Answer → ℚ) :
 #print axioms retries
 end
 end Short2755.Primary.RootGame.Alias29.External.Search
+
+-- rss41004

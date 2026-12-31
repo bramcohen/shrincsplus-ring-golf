@@ -74,3 +74,5 @@ theorem pack_end (x : Ticket) : terminal k x =
 #print axioms pack_end
 end
 end Short2755.Primary.RootGame.Alias29.Event
+
+-- rss41004

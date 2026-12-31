@@ -74,3 +74,5 @@ theorem Ledger.comparison (low : 1 ≤ q) (hi : q ≤ 2^127) (hn : n ≤ 2^41)
 #print axioms Ledger.comparison
 end
 end Short2755.Primary.RootGame.Alias29.External
+
+-- rss41004

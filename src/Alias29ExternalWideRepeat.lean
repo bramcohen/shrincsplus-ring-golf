@@ -108,3 +108,5 @@ theorem repeated (n : ℕ) (hn : n ≤ 2^41) :
 #print axioms repeated
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide
+
+-- rss41004

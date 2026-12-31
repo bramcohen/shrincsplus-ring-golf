@@ -52,3 +52,5 @@ theorem cap (hn : n ≤ 2^41) :
 #print axioms cap
 end
 end Short2755.Primary.RootGame.Alias29.External
+
+-- rss41004

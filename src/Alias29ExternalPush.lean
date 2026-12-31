@@ -60,3 +60,5 @@ theorem guard_law {q : ℕ} (z : Site) (x : Fin q → ℕ) :
 #print axioms guard_law
 end
 end Short2755.Primary.RootGame.Alias29.Event
+
+-- rss41004

@@ -41,3 +41,5 @@ theorem byTicket {r : ℚ} (h : (w,r) ∈ AllRows.rows)
 #print axioms byTicket
 end
 end Short2755.Primary.RootGame.Alias29.External
+
+-- rss41004

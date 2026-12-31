@@ -47,3 +47,5 @@ theorem extra_total (w : Row) (hw : w ∈ tightTable) (m : Mask (Fin 512)) :
 #print axioms extra_total
 end
 end Short2755.Primary.RootGame.Alias29.External
+
+-- rss41004

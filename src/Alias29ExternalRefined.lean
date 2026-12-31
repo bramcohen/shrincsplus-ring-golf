@@ -120,3 +120,5 @@ theorem blend (a : K → Failures) (law : Laws keys a) (pay : K → ℝ≥0∞)
 #print axioms blend
 end
 end Short2755.Primary.RootGame.Alias29.External.Refined
+
+-- rss41004

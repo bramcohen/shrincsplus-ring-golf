@@ -70,3 +70,5 @@ theorem earlyShort [Fintype Msg] (base : Base) (low : 1 ≤ q) (hi : q ≤ 2^48)
 #print axioms earlyShort
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide
+
+-- rss41004

@@ -78,3 +78,5 @@ theorem Ledger.weak (f : Failures) (nw : ¬strong f) (w : usable f)
 #print axioms Ledger.fixed
 end
 end Short2755.Primary.RootGame.Alias29.External
+
+-- rss41004

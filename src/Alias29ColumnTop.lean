@@ -122,3 +122,5 @@ theorem stable_choice [Fintype J] (p : Plan J) (z : Table J) (j : Fin cols) :
 #print axioms stable_choice
 end
 end Short2755.Primary.RootGame.Alias29.Column.Top
+
+-- rss41004

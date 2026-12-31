@@ -81,3 +81,5 @@ theorem short [Fintype Msg] (cap : w.cap = 8) (hq : q ≤ 2^48) :
 #print axioms short
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide
+
+-- rss41004

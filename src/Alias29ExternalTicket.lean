@@ -89,3 +89,5 @@ theorem detached (q : ℕ) :
 #print axioms detached
 end
 end Short2755.Primary.RootGame.Alias29.Event
+
+-- rss41004
