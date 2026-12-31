@@ -1,3 +1,4 @@
+import Uniform2752NonceReturnSupplier
 import Uniform2752NonceReaderInputs
 /-! Population bounds with the physical keygen fallback. See NonceCount2752.md. -/
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed

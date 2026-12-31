@@ -1,4 +1,4 @@
-import Uniform2752NonceReturnSupplier
+import Uniform2752NonceReturnRelation
 
 /-! Construct the auxiliary row count required by the reader from aggregate nonce charges. See NonceCount2752.md. -/
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
