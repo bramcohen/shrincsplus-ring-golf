@@ -40,7 +40,35 @@ def order_cost():
     print('pooled dense visits products saved', visits, total, 391919734-total)
 
 
-def pilot(q):
+def six(op, V, f):
+    left = V[2*f % 8]
+    right = V.get((2*f+1) % 8, left)
+    out = []
+    for row in op:
+        full = over = 0
+        for h, a, b, t, x, y, z in row:
+            l, p = left[h]
+            r, s = right[h]
+            if l == r:
+                new = (x+y+z)*l
+                full += (a+b+t)*l+new
+            elif l < r:
+                new = x*l+(y+z)*r
+                full += a*l+(b+t)*r+new
+            else:
+                new = (x+z)*l+y*r
+                full += (a+t)*l+b*r+new
+            if p == s:
+                over += (a+b+t)*p+new
+            elif p < s:
+                over += a*p+(b+t)*s+new
+            else:
+                over += (a+t)*p+b*s+new
+        out.append((full, over))
+    return tuple(out)
+
+
+def pilot(q, clock):
     sys.path.insert(0, str(HERE))
     import Uniform2754WorkerThreeInteriorCheap as C
     F = C.F
@@ -79,8 +107,24 @@ def pilot(q):
         assert tuple(out) == base(op, V, f)
         return tuple(out)
 
+    from time import process_time_ns
+    times = Counter()
+
+    def measured(op, V, f):
+        times['calls'] += 1
+        order = (base, six) if times['calls'] % 2 else (six, base)
+        start = process_time_ns()
+        a = order[0](op, V, f)
+        mid = process_time_ns()
+        b = order[1](op, V, f)
+        end = process_time_ns()
+        assert a == b
+        times[order[0].__name__] += mid-start
+        times[order[1].__name__] += end-mid
+        return a
+
     F.terminal = lambda g: C.terminal(g, False)
-    F.advance = alternative
+    F.advance = measured if clock else alternative
     for (u, n, j, branch), digit in C.T.load(PLAN):
         if n == q and u == 16:
             prev = 0
@@ -90,9 +134,13 @@ def pilot(q):
                 stats['cases'] += 1
                 prev = e
     print('strict', q, sorted(stats.items()))
+    F.advance = base
+    if clock:
+        print('process CPU ns', q, sorted(times.items()), file=sys.stderr)
 
 
 if __name__ == '__main__':
     order_cost()
     for load in sys.argv[1:]:
-        pilot(int(load))
+        if load != '--clock':
+            pilot(int(load), '--clock' in sys.argv)

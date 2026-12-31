@@ -57,3 +57,12 @@ entry by entry with Fold.advance. Of 2,741,316 individual max terms
 325,257 had equal child values. Counting only products with both
 factors nonzero, the reduction was 3,930,998 to 3,232,952 (17.76%).
 This sample includes no savings from prefix pooling.
+
+For the CPU comparison use `--clock 22 22 22`. Each pass alternates
+which computation goes first on successive advances. Each pair uses
+the same operands and the comparison is outside the timed region.
+There were 38,425 calls per implementation per pass. Measured process
+CPU times in seconds for the reference were 0.972040, 0.975108 and
+0.963675. The reduced version used 0.864186, 0.867656 and 0.857911.
+The median difference was about 0.108 Python CPU seconds per pass.
+The comparison excludes input preparation and all Lean work.
