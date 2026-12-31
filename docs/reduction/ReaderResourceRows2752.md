@@ -115,3 +115,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.89 | Omit six GBankQ7 and Q8 modules after chosen-only specialization W21.88 | 3 | astra-w21 | high | e24eddc3f ReaderSmallBank2752.md | 0 | −10000 | −10 |
 | W21.90 | Materialize guard banks in two halves and keep 32 decisions per load after W21.89 | 3 | astra-w21 | high | cf14c782f ReaderBankHalves2752.md | 0 | −110000 | +35 |
 | W21.91 | Use histogram moments for the two uniform guard branches after W21.89 | 3 | astra-w21 | high | ae4c35939 ReaderMoments2752.md | 0 | +12000 | −20 |
+| W21.92 | Calibrate unwritten reader proofs in sections 1 2 4 5 8 and 9 with 24 timed modules | 2 | astra-w21 | medium | 391c57822 ReaderCalibration2752.md | 0 | 0 | 0 |
