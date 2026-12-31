@@ -110,6 +110,19 @@ theorem dispatch (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
   exact ⟨t,((r.trans q).trans k).of_eq eq eq,⟨⟨v,ready,x.trans b,link,y.trans pos,
     (g _).trans pad,fun a ne => (g a).trans (m a ne)⟩⟩⟩
 
+theorem dispatchInstalled (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
+    (height : s.getMem 4376 = h.value) :
+    ∃ t, Steps SignerLog.image s (h.total+390) (h.total+390) t ∧ Dispatched h s t ∧
+      ∃ v, v.pc = h.entry ∧ Steps SignerLog.image v (h.cost+390) (h.cost+390) t ∧
+        Ready h v t ∧ v.getReg .x2 = 0x18d0 ∧ v.getReg .x11 = v.getMem 4320 := by
+  obtain ⟨u,r,p,pos,b,pad,m⟩ := select_tree pc base height
+  obtain ⟨v,q,e,link,x,y,g⟩ := call_tree p
+  obtain ⟨t,k,ready⟩ := install e
+  have eq : h.selectCost + 1 + (h.cost + 390) = h.total + 390 := (Nat.add_assoc _ _ _).symm
+  exact ⟨t,((r.trans q).trans k).of_eq eq eq,⟨⟨v,ready,x.trans b,link,y.trans pos,
+    (g _).trans pad,fun a ne => (g a).trans (m a ne)⟩⟩,
+    v,e,k,ready,x.trans b,(y.trans pos).trans ((g 4320).trans (m 4320 (by decide))).symm⟩
+
 #print axioms select_at
 #print axioms call_at
 #print axioms call_tree
@@ -118,4 +131,5 @@ theorem dispatch (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
 #print axioms third
 #print axioms select_tree
 #print axioms dispatch
+#print axioms dispatchInstalled
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

@@ -1,3 +1,4 @@
+import Uniform2752ReaderCarryLog
 import ReaderMeasureCylinder2752
 
 /-! From HT3 through all paid rows to the isolated owner carry.
@@ -13,9 +14,6 @@ set_option maxHeartbeats 2500000
 attribute [local irreducible] layoutDeep
 
 variable {D : Finset Query} (hb : Bank.book ⊆ D) (C : Calls D)
-
-def ownerCarry (p : P) (x : D → Ans) :=
-  ((Uo₀ hb C).t p x).2
 
 def clearAt (p : P) (x : D → Ans) :=
   ¬ (Ub₀ hb C).W p.2 x ∧ ¬ (Us₀ hb C).W p.2.2 x ∧ ¬ (Ut₀ hb C).W p.2.2.2 x
