@@ -1,8 +1,9 @@
 # Joint gate verdict at 2752
 
-**The paper plan does not fit.** The optimistic source targets
-now clear 32 MiB for the two roots alone by 2054339 B.
-All missing suppliers must fit in that space or displace other code.
+**The paper plan does not fit.** Adding the four signer roots
+leaves **9589801 B over 32 MiB** even with the optimistic S cuts.
+Start with SignLogOwnerComplete2752. Its boot and S11 evidence
+alone add 9711897 B before further compression.
 Even the optimistic coverage scenario with Product redesigned exceeds
 ten hours. The historical partial workload exceeds ten hours before
 enforcing any memory scheduling. No whole-verifier memory measurement exists. These are
@@ -11,7 +12,8 @@ by this table.
 
 | Gate | Best compatible scenario priced here | Gap to limit | Structural alternative and security price |
 |---|---|---|---|
-| Source ≤ 33554432 B | 31500093 B after S11 and the replacements below | **2054339 B spare** before additional suppliers, forced splits and packaging | All cuts in this subtotal spend 0 μG. Start with shared Alias29Check proofs, the two End rewrites and shared image literals. |
+| Source ≤ 33554432 B with signer | 43144233 B including 12288 B of allowances | **9589801 B over** before other suppliers, splits and packaging | Reduce OwnerComplete while preserving the physical owner witness and the actual run. |
+| Two roots alone | 31548427 B | 2006005 B spare before suppliers | All changes in this subtotal spend 0 μG. |
 | Clean build, export and replay ≤ 36000 wall s on two CPUs | 114442.56 worker s, ideal 57221.28 wall s, partial workload only | **21221.28 s over** even with perfect overlap. With the six exclusive jobs below, approximately **24793.59 s over** in that scheduling model | Heavy total ≤ 713.49 μG and low changes within the direct balance below. New Product checks target 46574.514 CPU s less at 0 extra μG. |
 | Group ≤ 24 GiB without swap | Six exclusive Product jobs, otherwise pairs. Historical Product process sums ≤ 19.924 GiB. With a hypothetical 4 GiB for all else, ≤ 23.924 GiB | **Unknown** on the whole verifier. Only 0.076 GiB modeled headroom with that allowance. Unrestricted top pair exceeds the gate by 7.442 GiB before sharing | Split scalar cells and FullLow shape checks, or serialize oversized jobs, 0 μG. A single verifier batch has unknown peak. |
 
@@ -49,6 +51,33 @@ nor their byte count implies any checking speedup.
 | [Residual proof bodies](ResidualProof2752.md) | 50000 | −1951156 | high |
 | Short names outside those modules | 41714 | −1992870 | high |
 | Additional operator spacing | 61469 | −2054339 | medium |
+| Suspend rank slice estimate | -363000 | −1691339 | unpriced |
+| Scalar words after suffix | 90000 | −1781339 | high |
+| Load blocks after row 16 | 40000 | −1821339 | high |
+| Trim profiling commands | 35000 | −1856339 | medium |
+| Shared noncomputable sections | 9386 | −1865725 | medium |
+| ChainRim and Outside scopes | 18280 | −1884005 | medium |
+| Redundant Alt branches | 14000 | −1898005 | medium |
+| MorePairs diagnostic | 108000 | −2006005 | medium |
+| SignLogOwnerComplete2752 after redirects | −11568931 | 9562926 | conditional |
+| Other signer roots beyond OwnerComplete | −14587 | 9577513 | conditional |
+| Redirect allowances | −12288 | 9589801 | conditional |
+
+Suspend row 20. The 115 Uniform2752FinalPProductRankCertK_
+modules total 360904 B before any earlier discounts. Even deleting
+all of them falls 2096 B short of 363000 B. Reprice with specific
+bridge and soundness proofs before counting the wider family.
+
+Use [ScalarWords](ScalarWords2752.md) with 100 extra pilot seconds
+and [ProjectionTrees](ProjectionTrees2752.md) only with Load retained.
+NonceHeaders2752 at 348288344 and NonceHeaderOrder2752 at b9e1cbe4a
+give 35000 for ShrinkTrimB and 71932 − 62546 for the original order.
+AreaScopeShare2752 at 872e2fab0 gives 13732 + 4548 after the bucket
+and Outside debits. Use NonceAltBranches2752 at 475e630e9 only
+without the two old Alt consumers. ReaderPairErase2752 at b4cc862d6
+requires that the diagnostic certificate is disposable. Recheck
+reachability after adding suppliers and restore 108000 B if needed.
+No time credit for these cuts.
 
 Use SourceStructure2752 at f5ee41038 on bramcohen/astra-w20-census.
 Those twenty sensitivities total 9642000 B. Replace its **entire**
@@ -71,7 +100,7 @@ Verif proposal. The negative balances mean space left in this
 model. A single omitted supplier larger than the balance, after
 its own cuts, would eliminate that margin. If the
 other family targets all fail, the two End cuts and image sharing
-alone leave 8469445 B over. The [window model](BundlePlan2752.md)
+alone leave 8469445 B over before suppliers. The [window model](BundlePlan2752.md)
 has 780 files and maximum 1917111 B. Recheck the 1000-entry limit
 including directories and the 8 MiB individual limit after all merges.
 
@@ -137,8 +166,8 @@ proof-body estimate. Its separate 165649 B outside S is excluded.
 
 Use a union of surviving modules with each replacement charged once.
 If a supplier would add X bytes before a proposed saving y, the new
-gap is the current gap plus X−y. It is incorrect to subtract y from
-the current gap alone. The following figures are provisional and
+gap is the pre-supplier gap plus X−y. It is incorrect to subtract y from
+the pre-supplier gap alone. The following figures are provisional and
 are not stacked against the two roots.
 
 | Additional scope | Direction | Saved B | Saved s | Risk and condition |
@@ -149,13 +178,28 @@ are not stacked against the two roots.
 | Reader F | spend 0 | 37998 | 99.18 | medium, requires both old and Forward paths |
 | Reader W with adjusted G | spend 0 | 53515 | 1339 | high, scope feasibility and no bundle overlap |
 | Nonce N9 beyond 5.10.2.3 | spend 0 | 66415 | 80 | medium, grouping and peak |
-| Signer trace helper | spend 0 | 20414 | 0 | medium, five modules on four-root overlay, recheck families |
+| Signer trace helper | included | 0 | 0 | already in redirects, no incremental credit |
 
-On the signer overlay the owner split, trace helper above and third
-cut at 7ff9406e1 sum to 1264945 + 20414 + 712697 = 1998056 B.
-With the prior HT run target this is 4142452 B on that overlay only. Neither that estimate nor the terminal
-deletions count toward S. Recompute reachability jointly before
-stacking them. F, W and G are ReaderMeasureBudget2752 at 57d173a97. Use G at
+### Supplier accounting
+
+Use SignerBoundary2752 at 90c049b9e on bramcohen/w2-a5-census.
+Stop at S module names and deduplicate all other imports. The
+first 2072 modules come from OwnerComplete. In order the boot,
+S11, upper assembly, reference carry, physical and final owner
+increments are 6560036, 3151861, 585352, 1194, 1266969 and
+3519 B. Five more modules bring the four-root total to 11583518 B.
+Do not deduct the three signer cuts again. The redirects are
+already applied and LowTables are absent. Check every declaration
+used at the 213 boundary names after integration.
+
+As an alternative inventory the 164 citations plus roots add
+2430 modules or 15292628 B including LowTables. With 12288 B
+of allowances and a 2144396 B HT saving this gives 44708947 B,
+or 11154515 B over. Some citations may be unnecessary. Neither
+scenario is a lower bound. Keep the owner completeness premise
+discharged on the same fixed hash and run in any replacement.
+
+F, W and G are ReaderMeasureBudget2752 at 57d173a97. Use G at
 33458 B with W, replacing the 42912 B standalone estimate. The 526170 B
 two-root helper estimate loses 94 of 99 modules to other consumers
 in the larger overlay. Require a fresh closure before any credit.
@@ -196,9 +240,9 @@ StepG, StepG, scalar work and system respectively. Target 60%, 60%,
 50% and 30% cuts via shared range checks and packed comparisons,
 guard representatives with per-pair validation, the folded maximum
 and reduced imports. Applying the percentages before rounding gives
-46574.514 CPU s. The remaining family pilots have 1950 − 600 − 100 + 5 + 20 + 15 + 16 + 30 + 2 = 1338
+46574.514 CPU s. The remaining family pilots have 1950 − 600 − 100 + 5 + 20 + 15 + 16 + 30 + 2 + 100 = 1438
 extra seconds of ceilings. If all those ceilings are used and all
-speed targets hold, only 2793.96 CPU seconds remain for omissions
+speed targets hold, only 2693.96 CPU seconds remain for omissions
 and scheduling losses. Recompute the six exclusive durations after
 the redesign. Leaving them unchanged costs 7144.63 idle CPU seconds
 and already exhausts that allowance.

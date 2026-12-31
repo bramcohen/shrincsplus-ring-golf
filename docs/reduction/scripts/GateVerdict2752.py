@@ -62,7 +62,7 @@ serial = sum(cpu[m] for m in solo)
 print('exclusive', (worker + serial)/2, (worker + serial)/2 - 36000)
 print('exclusive Product only', (sum(cpu.values())+serial)/2)
 goal = (5328296*60 + 1676323*60 + 577281*50 + 553465*30)/D(10000)
-print('redesign', goal, 72000 - worker + goal - (1950-600-100+5+20+15+16+30+2))
+print('redesign', goal, 72000 - worker + goal - (1950-600-100+5+20+15+16+30+2+100))
 print('missing names', len(product - sizes.keys()))
 
 assert value == 33469859
@@ -87,7 +87,28 @@ for label, extra in [
 ]:
     value -= extra
     print(label, extra, value, 32*2**20-value)
+rank = [int(r['bytes']) for m,r in sizes.items() if m.startswith('Uniform2752FinalPProductRankCertK_')]
+assert (len(rank),sum(rank)) == (115,360904)
 assert value == 31500093
+for label,extra in [
+    ('Suspend rank slice estimate', -363000),
+    ('Scalar words after suffix', 90000),
+    ('Load blocks after row 16', 40000),
+    ('Trim profiling commands', 35000),
+    ('Shared noncomputable sections', 9386),
+    ('ChainRim and Outside scopes', 18280),
+    ('Redundant Alt branches', 14000),
+    ('MorePairs diagnostic', 108000),
+]:
+    value -= extra
+    print(label,extra,value,32*2**20-value)
+assert value == 31548427
+owner = sum([6560036,3151861,585352,1194,1266969,3519])
+assert owner == 11568931
+assert 11583518 - owner == 14587
+for scenario, extra in [('owner',owner), ('four',11583518), ('all cited with HT',15292628-2144396)]:
+    total = value + extra + 12288
+    print(scenario,total,total-32*2**20)
 room = D('6897.5847575') - D('1043.53')
 print('no LC room', room, 'PB rounded deficits', [v-room for v in (34769,39979,47436)])
 
