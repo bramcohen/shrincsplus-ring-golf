@@ -390,8 +390,8 @@ def main():
     parser.add_argument('--export-extra', type=Path)
     parser.add_argument('--peaks', type=Path, help='TSV with module, sha256, peak_B')
     parser.add_argument('--forecast', type=Path)
-    parser.add_argument('--merge-bytes', type=int, default=2 * GIB,
-                        help='allowance per merged entry in bytes (temporary default 2 GiB)')
+    parser.add_argument('--merge-bytes', type=int, default=4 * GIB,
+                        help='allowance per merged entry in bytes (provisional default 4 GiB)')
     parser.add_argument('--parts-per-entry', type=int, help='limit sibling checks per high parent')
     parser.add_argument('--solo-bounds', action='store_true', help='isolate high-parent scalar bounds')
     parser.add_argument('--solo-checks', action='store_true', help='isolate every high-parent check')
