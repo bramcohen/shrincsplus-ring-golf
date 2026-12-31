@@ -1,5 +1,5 @@
 import Uniform2754OutsideTripleOverlapChain
-import Uniform2754OutsideTripleOverlapUnits
+import Uniform2754OutsideStoredOverlapUnits
 import Uniform2754OutsideTripleRepairPivot
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Units
