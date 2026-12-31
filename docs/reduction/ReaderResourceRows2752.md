@@ -125,3 +125,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.99 | Pool three additional Wire and three Read builds in the reader operation model | 2 | astra-w21 | high | 378ac6920 ReaderExtra2752.md | 0 | +480918 | +113.416 |
 | W21.100 | Use 128 bit lanes for Product stages ten through six and widen once after W21.84 | 3 | astra-w21 | high | b7a8cf855 ReaderRadix2752.md | 0 | +16000 | −50 |
 | W21.101 | Use a depth ten guard bank and prove inflation equal to the original depth twelve builder | 3 | astra-w21 | high | 42e6fa4cb ReaderSmallGuard2752.md | 0 | +10000 | −10 |
+| W21.102 | Give external accounting rows in sections 5 and 7 zero extra proof cost while retaining the gates | 2 | astra-w21 | medium | 8f906bb1c ReaderAccounting2752.md | 0 | −36270 | −12.326 |
