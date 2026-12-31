@@ -2851,6 +2851,7 @@ globs = [
   "HT3LiveCrossLinkApart",
   "HT3LiveCrossStart",
   "HT3LiveCrossStartApart",
+  "HT3LiveCrossWaiting",
   "HT3LiveDrainedDownCursor",
   "HT3LiveDrainedDownKeep",
   "HT3LiveDrainedDownStep",
