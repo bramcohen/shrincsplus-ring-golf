@@ -44,6 +44,8 @@ These are the contest’s submission limits.
 | WF364 · flat | parent cuts plus 59,392 | −45,238.34 CPU s | unknown | 69,204.22 CPU s, 36,339–36,356 wall s at 20.875 GiB active. |
 | WF384 · flat | parent cuts plus 59,392 | −45,050.34 CPU s | unknown | 69,392.22 CPU s, 36,455–36,660 wall s at 20.5 GiB active. |
 | WF416 · flat | parent cuts plus 59,392 | −44,749.54 CPU s | unknown | 69,693.02 CPU s, 37,525–38,017 wall s at 20 GiB active. |
+| WPP378 · flat with PC | parent cuts plus 59,392 | −45,106.74 CPU s | unknown | 69,335.82 CPU s, 35,038–35,893 wall s at 20 GiB active. An 8 MiB pair reserve forces at least 36,905 s. |
+| WPP384 · flat without PC | parent cuts plus 59,392 | −45,050.34 CPU s | unknown | 69,392.22 CPU s, 35,067–35,834 wall s at 20 GiB active. An 8 MiB pair reserve forces at least 36,337 s. |
 | WF364 · empirical | parent cuts plus 59,392 | −33,930.96 CPU s | unknown | 80,511.60 CPU s, 42,283–42,303 wall s at 20.875 GiB active. |
 | WF364 · TR14 C56 | parent cuts | −42,125.23 CPU s | unknown | Four-group projection 72,317.33 CPU s before omissions. |
 | WF364 · TR14 C60 | parent cuts | −41,022.12 CPU s | unknown | Four-group projection 73,420.44 CPU s before omissions. |
@@ -5337,7 +5339,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 350 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 361 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5695,3 +5697,14 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W17.AS150 | Area stride 150 after A60 only · select one stride | spend | 146.625 | 4000 | −899.328062 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill |
 | W19.28 | SmallV packed wide dot table instead of W19.25 | neutral | 0 | 21000 | 0 | high | proposed | W19 · ReaderSmallPackedMoments2752 553e186e3 |
 | W22.T20 | Isolate FullLow shapes and four ScalarCells bundles · 375 launches, partial span only | neutral | 0 | 16000 | 103.4 | high | proposed | W22 · NonceTimeSpan2752 86febb2f9 |
+| WPP378 | Pack 378 projected bundles with PC · replaces WF416 · 20 GiB active | neutral | 0 | 59392 | −1306.6 | high | proposed | W20 · WholePacked2752 f3fee26a5 · [PairIdle2752](PairIdle2752.md) 6888cf1e5 |
+| WPP384 | Pack 384 projected bundles without PC · replaces WF416 · 20 GiB active | neutral | 0 | 59392 | −1250.2 | high | proposed | W20 · WholePacked2752 f3fee26a5 · [PairIdle2752](PairIdle2752.md) 6888cf1e5 |
+| W21.61 | Factor short prefix masks and check signed fields before digit combination | neutral | 0 | 27000 | −150 | high | proposed | W21 · ReaderFine2752 f18238765 |
+| W19.29 | SmallV scalar initial check · exclude date zero from W19.25–28 | neutral | 0 | 9000 | 0 | medium | proposed | W19 · ReaderSmallInitial2752 cfa3c04eb |
+| W19.30 | SmallV positive dates · use W19.26/27 only for mixed rows | neutral | 0 | 15000 | 0 | medium | proposed | W19 · ReaderSmallEndpoints2752 1f7f6fd7e |
+| W17.AN0 | Area anchors 0 after A60 · choose one in place of AS | neutral | 0 | 12000 | −12.324816 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill |
+| W17.AN5 | Area anchors 5 after A60 · choose one in place of AS | spend | 4.898 | 12000 | −1042.279654 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill |
+| W17.AN20 | Area anchors 20 after A60 · choose one in place of AS | spend | 19.962 | 12000 | −1622.742734 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill |
+| W17.AN50 | Area anchors 50 after A60 · choose one in place of AS | spend | 49.86 | 12000 | −1902.563658 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill |
+| W17.AN100 | Area anchors 100 after A60 · choose one in place of AS | spend | 98.958 | 12000 | −2156.504112 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill |
+| W17.SG | Walk singleton cold domination after PT | neutral | 0 | 22000 | −114.57367 | high | proposed | W17 · WalkSingleton2752 d31c2d164 |
