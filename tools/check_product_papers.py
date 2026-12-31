@@ -3,6 +3,7 @@ from fractions import Fraction as F
 from itertools import product
 from math import comb, factorial, perm
 from pathlib import Path
+import runpy
 import sys
 
 sys.path.insert(0, str(Path.cwd()))
@@ -126,7 +127,49 @@ def check_leaf():
     print("leaf addresses", len(addresses))
 
 
+def check_merge():
+    m = runpy.run_path(str(Path("docs/reduction/scripts/ProductMerge2752.py").resolve()))
+    b, p = m["b"], m["p"]
+    B = 1 << 256
+    cap = (1 << 188) - 1
+
+    def pack(xs):
+        return sum(x << (256*i) for i, x in enumerate(xs))
+
+    def unpack(y):
+        return [(y >> (256*i)) % B for i in range(48)]
+
+    digits = [0, 1, 2**68-1, 2**68, 2**187, cap-1, cap]
+    for a in range(7):
+        for d in range(7):
+            xs = [digits[(i+a) % 7] for i in range(48)]
+            ys = [digits[(i//7+d) % 7] for i in range(48)]
+            top, panel = m["join"]((max(xs), pack(xs)), (max(ys), pack(ys)))
+            merged = list(map(max, xs, ys))
+            assert unpack(panel) == merged
+            assert top == max(merged)
+            padded = b.pad_panel(top, panel)
+            for h in range(-4, 16):
+                shifted = unpack(padded >> (256*(4+h)))
+                assert shifted == [([top]+merged)[min(48, max(0, r+h))] for r in range(1, 49)]
+    for a in range(7):
+        vals = [0, 1, 2**68-1, 2**68, 2**68+1, B-2**68-1, B-2**68]
+        xs = [vals[(i+a) % len(vals)] for i in range(48)]
+        rounded = ((pack(xs)+b.ROUND_68) >> 68) & b.OUT_PANEL_MASK
+        assert unpack(rounded) == [-(-x//2**68) for x in xs]
+    count = 0
+    for h in range(29):
+        for w in range(29-h):
+            for f in range(29-h-w):
+                dist = p.arrivals(h, w, f, True)
+                assert sum(dist) == 79872**(h+w+f)
+                count += 1
+    print("join", 49*48, "padding", 49*20*48, "round", 7*48, "mass", count)
+
+
 if __name__ == "__main__":
     check_support()
     check_quota()
     check_leaf()
+    if "--merge" in sys.argv:
+        check_merge()

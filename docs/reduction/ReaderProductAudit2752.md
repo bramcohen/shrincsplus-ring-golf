@@ -50,3 +50,16 @@ The terminal pairs for caps six through nine are (462,198), (792,299),
 The direct falling-factorial calculation agrees with the generator on
 1296 quota rows. Among 3920 lane triples there are 24 strict comparisons.
 All 2205 active maximum-load indices decode correctly and use 985 addresses.
+
+## Packed helper cross-check
+
+For the optional `--merge` test run the same checker by absolute path
+with the working directory set to the pinned census source above.
+It needs ProductMerge2752.py and the matching generators there.
+The test calls join and pad_panel, comparing with scalar maximum
+and explicit clamped indexing. It covers 2352 maximum comparisons
+and 47040 shifted reads, including alternating large and small
+values up to 2^188−1. The rounding check compares 336 results at
+zero, unit, around 2^68 and at the accumulator limit. All agree.
+The arrival generator gives mass 79872^(h+w+f) for all 4495 triples
+whose sum is at most 28.
