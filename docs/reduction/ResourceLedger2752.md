@@ -628,8 +628,8 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 4 | Realize the source law, common exterior, free completions, live fees and physical lookup on one installed population | 0 | 502048 | 4595.54 | 10 | 0 μG / −429.80 s / −80722 B · common AtPair receipt |
 | 5 | Instantiate the nonce, service and verifier inputs of installedPath2752_place_pop for the switched programs | 0 | 791701 | 7108.21 | 10 | — |
 | 5.10.2.3 | Reproduce group 3.3 at 791701 bytes for 215 files and compare to 512 KiB | 0 | @5 | @5 | @5 | +0 μG / −63 s / −66685 B · share repeated setup |
-| 6 | Supply retain, joint and late to images2752_low_bill_of_bands | 10375 | 40529261 | 75687 | 7.2 | — |
-| 6.1 | retain via retain_of_numerators at F=1136 gives ∑ retainedAt ≤ 1136.123 | 1136 | 1818374 | 65767 | 7 | — |
+| 6 | Supply all three prices to the implication at 6.4 | 10375 | 40529261 | 75687 | 7.2 | — |
+| 6.1 | Supply both numerator families to retain_of_numerators for ∑ retainedAt ≤ 1136.123 | 1136 | 1818374 | 65767 | 7 | — |
 | 6.1.2 | DirectNumerators for t=q−1 from final_sound.1 and 6.1.4 | 1016.573717 | @6.1 | 1314 | @6.1 | +0.028091 μG / −168 s / +20000 B · open ranks from six entrants |
 | 6.1.3 | WalkNumerators for t=q−1 from final_sound.2 and 6.1.4 | 113.464697411 | 523775 | 64453 | 7 | +2 μG / −63244 s / +95000 B · broad rank envelope and one late entrant |
 | 6.1.3.1 | walk_checked converts WalkChecks to FixedUnit.total ≤ firstLimit | @6.1.3 | @6.1 | @6.1.3 | @6.1 | REJECTED · WalkCombinedAge 21301 s loops vs 1100 s, no savings credited |

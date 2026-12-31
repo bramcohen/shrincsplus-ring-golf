@@ -126,3 +126,55 @@ map takes flatten and restores the spare next to the table.
 The inverse identities follow by projection. In particular
 the live inverse link returns the original suffix. Conditional
 pass on that revision without further carrier changes.
+
+## Replacing the global release premise
+
+Conditional pass on NonceSplice2752 at ffa5d0298. The relevant
+target is the last argument of the RunGrid constructor in
+Uniform2752NonceRecipe.assembleGrid. It asks for LocalFacts.
+The old argument book there has type Recorded and is used via
+replayRow. One cannot simply instantiate that argument after
+replacing the release rule.
+
+In preOrigin the release equation supplies the rel projection
+only. The packet proof uses values, bank membership, pulledEq,
+coeff and pack. Likewise in upperTransport the only use of
+origin.release is the final tuple. On chain cells the read uses
+Presc on the chain branch and origin.packet. Deleting the
+release component from both records thus preserves the operand
+comparison. At the LocalFacts constructor use the old-release
+auxiliary menu of NoncePriorRelease for the target observation,
+retaining the middle restriction. In Uniform2752NonceClassify
+both source and target range strictly below stop, as does write.
+Only retain needs a comparison at other places independently of
+that index. It compares kept status, and needs the two active
+implications from the actual cache comparisons. The restricted
+hit implication therefore suffices given those comparisons.
+This does not construct equality of release functions.
+
+With that RunGrid in runPopulation the activity proof at the
+end of countedPopulation is unchanged. A first index at an
+unusable row contradicts clear by trialOff. At a usable row
+the rank witnesses yield the two inputs of fromCache. For its
+last premise rewrite unkept first by trialKept, then by the
+active equation of the supplied cache. This still requires
+RankEvidence, the supply and the exceptional count. In
+particular no assertion about a projected input constructs its
+own rank witness.
+
+## Arithmetic recheck
+
+Pass on NonceArithmetic2752 at bb95979dd. The three factors of
+Spare have sizes 2^7, c and 2^64. Thus atom = c / 2^185 and
+fee = 2^(-128) gives atom / fee = c / 2^57. Using
+131 c ≤ 2^64 + 130, the final comparison with 63/64 reduces
+to 128 × 64 × 130 ≤ 61 × 2^64. The exponential estimate uses
+the assumed moment and exp 1 between two and three. It does
+not follow from singleton probabilities. Recomputing the
+sector subtotals before multiplying by width and eight gives
+640, 304 and 234 respectively. The maximum is 119808, agreeing
+with Width.budget_le. I also obtain 107139301376 places,
+15815577600 for the residual factor and 3115008 after the
+26-fold allowance. The stride and address calculations retain
+their common base hypotheses. The horizon bound follows from
+antitonicity of truncated subtraction in the subtrahend.
