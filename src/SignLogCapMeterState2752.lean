@@ -57,7 +57,7 @@ theorem State.join_metered (v : State b E T A j s H) (code : HT3.Matched.Blocks 
   case right =>
     unfold Meter.Charge Meter.quota
     rw [if_neg (by omega)]
-    exact ⟨bl,le_trans (le_of_eq out.fair) (Nat.le_add_right _ _)⟩
+    exact ⟨bl,le_trans (le_of_eq out.fair.1) (Nat.le_add_right _ _)⟩
   have eq : Same j s u := out.mem
   have hj : j < 824 := by omega
   refine ⟨?_,out.frame,?_,

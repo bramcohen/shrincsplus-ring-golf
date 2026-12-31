@@ -15,7 +15,7 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 8500
 variable {im : Image} {b : Word}
 
-def ExactCost (c : ExecCost) : Prop := c.cycles = c.steps + 147*c.blocks
+def ExactCost (c : ExecCost) : Prop := c.cycles = c.steps + 147*c.blocks ∧ 6*c.blocks ≤ c.steps
 
 theorem ExactCost.add {c d : ExecCost} (a : ExactCost c) (e : ExactCost d) :
     ExactCost (c.add d) := by
@@ -245,6 +245,8 @@ theorem claim0w_all (c : HT3.Matched.Blocks im b) (T : Leaves) {P : Nat} (K : Ch
   claim0w_of c T K hP hP2 (fun f' _ => claimHw_all c T K hP hP2 f')
 
 #print axioms ExactCost.add
+#print axioms straight
+#print axioms pair_charge
 #print axioms full_exit_w
 #print axioms claimHw_all
 #print axioms claim0w_all

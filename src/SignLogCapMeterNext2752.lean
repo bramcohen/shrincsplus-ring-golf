@@ -15,8 +15,10 @@ set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8500
 
-theorem exact_mk {a b c d : Nat} (eq : b = a + 147*c) :
-    ExactCost ⟨a,b,c,d⟩ := eq
+theorem exact_mk {a b c d : Nat} (eq : b = a + 147*c) (small : 6*c ≤ a) :
+    ExactCost ⟨a,b,c,d⟩ := ⟨eq,small⟩
+
+#print axioms exact_mk
 
 variable {im : Image} {b : Word}
 
@@ -60,8 +62,8 @@ theorem visit_tip (c : HT3.Matched.Blocks im b) (T : Leaves) {j : Nat} (w : Wf (
       exact tw_snoc _ _ E
     · rintro t r cost ⟨u, e, c₁, c₂, ⟨-, -, kk, hk, ce⟩, -, ⟨h, f2, zero, rfl⟩, hs, e2⟩ -
       rw [e2, ce]
-      refine ⟨h, (ExactCost.add (ExactCost.add (exact_mk (by omega))
-        (ExactCost.add (exact_mk (by omega)) (exact_mk (by omega)))) f2), ?_⟩
+      refine ⟨h, (ExactCost.add (ExactCost.add (exact_mk (by omega) (by omega))
+        (ExactCost.add (exact_mk (by omega) (by omega)) (exact_mk (by omega) (by omega)))) f2), ?_⟩
       simp only [Credit, fuelV, fuelQ, ExecCost.add, List.length_append, List.length_cons,
         List.length_nil]
       omega
@@ -223,7 +225,7 @@ theorem visit_join (c : HT3.Matched.Blocks im b) (T : Leaves) {j : Nat} {l r : S
             exact tw_snoc3 _ _ _ _ _
           · rintro u y cost ⟨v, e, c₂, c₃, ⟨-, -, kk, -, ce⟩, -, ⟨hh, f3, zero, rfl⟩, -, e3⟩ -
             rw [e3, ce]
-            exact ⟨hh, ExactCost.add (exact_mk (by omega)) f3,
+            exact ⟨hh, ExactCost.add (exact_mk (by omega) (by omega)) f3,
               by simp only [ExecCost.add]; omega, fun _ => ⟨rfl, e, q', rfl⟩⟩
         · rename_i hno
           exact (hno p q' rfl hq).elim

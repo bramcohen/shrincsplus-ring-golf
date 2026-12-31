@@ -59,7 +59,7 @@ theorem walk_metered (code : HT3.Matched.Blocks im b) (rc : TopCall.Code im b)
       exact ⟨done,by simp [Meter.Charge]⟩
     · exact recovery_metered (retry_start start.kept start.last start.outs ro extra) code rc
   · rintro _ _ _ ⟨_,_,f,_,⟨_,eq,bl⟩,_,⟨done,last⟩,_,rfl⟩ _
-    have first : Meter.Charge 59570 0 f := ⟨bl,le_of_eq eq⟩
+    have first : Meter.Charge 59570 0 f := ⟨bl,le_of_eq eq.1⟩
     exact ⟨done,first.add last⟩
 
 theorem walk_cycles {c : ExecCost} (run : Meter.Charge 176650 (1935*822) c)
