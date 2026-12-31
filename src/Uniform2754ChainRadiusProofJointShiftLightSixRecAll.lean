@@ -41,16 +41,28 @@ open WideFinal
 namespace Six
 
 
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 65000
+set_option Elab.async false
+
 namespace Rec16
 theorem valid : ∀ m < 6, TaggedCount 16 (6-m) 6 (fees m) (fees (m+1)) := by
   intro m hm
   interval_cases m
   · exact valid0
   · exact valid1
-  · exact valid2
-  · exact valid3
-  · exact valid4
-  · exact valid5
+  · apply (pairCheck_iff 16 4 6 (fees 2) (fees 3) (by decide)).mp
+    intro k
+    fin_cases k <;> decide +kernel
+  · apply (pairCheck_iff 16 3 6 (fees 3) (fees 4) (by decide)).mp
+    intro k
+    fin_cases k <;> decide +kernel
+  · apply (pairCheck_iff 16 2 6 (fees 4) (fees 5) (by decide)).mp
+    intro k
+    fin_cases k <;> decide +kernel
+  · apply (pairCheck_iff 16 1 6 (fees 5) (fees 6) (by decide)).mp
+    intro k
+    fin_cases k <;> decide +kernel
 #print axioms valid
 end Rec16
 
@@ -60,10 +72,18 @@ theorem valid : ∀ m < 6, TaggedCount 32 (6-m) 6 (fees m) (fees (m+1)) := by
   interval_cases m
   · exact valid0
   · exact valid1
-  · exact valid2
-  · exact valid3
-  · exact valid4
-  · exact valid5
+  · apply (pairCheck_iff 32 4 6 (fees 2) (fees 3) (by decide)).mp
+    intro k
+    fin_cases k <;> decide +kernel
+  · apply (pairCheck_iff 32 3 6 (fees 3) (fees 4) (by decide)).mp
+    intro k
+    fin_cases k <;> decide +kernel
+  · apply (pairCheck_iff 32 2 6 (fees 4) (fees 5) (by decide)).mp
+    intro k
+    fin_cases k <;> decide +kernel
+  · apply (pairCheck_iff 32 1 6 (fees 5) (fees 6) (by decide)).mp
+    intro k
+    fin_cases k <;> decide +kernel
 #print axioms valid
 end Rec32
 
@@ -73,10 +93,18 @@ theorem valid : ∀ m < 6, TaggedCount 64 (6-m) 6 (fees m) (fees (m+1)) := by
   interval_cases m
   · exact valid0
   · exact valid1
-  · exact valid2
-  · exact valid3
-  · exact valid4
-  · exact valid5
+  · apply (pairCheck_iff 64 4 6 (fees 2) (fees 3) (by decide)).mp
+    intro k
+    fin_cases k <;> decide +kernel
+  · apply (pairCheck_iff 64 3 6 (fees 3) (fees 4) (by decide)).mp
+    intro k
+    fin_cases k <;> decide +kernel
+  · apply (pairCheck_iff 64 2 6 (fees 4) (fees 5) (by decide)).mp
+    intro k
+    fin_cases k <;> decide +kernel
+  · apply (pairCheck_iff 64 1 6 (fees 5) (fees 6) (by decide)).mp
+    intro k
+    fin_cases k <;> decide +kernel
 #print axioms valid
 end Rec64
 end Six

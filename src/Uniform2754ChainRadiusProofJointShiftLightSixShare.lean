@@ -162,6 +162,7 @@ set_option maxHeartbeats 100000000
 set_option maxRecDepth 65000
 theorem valid1 : TaggedCount 32 5 6 (fees 1) (fees 2) :=
   share _ _ _ _ _ (by decide) (by decide) Rec16.valid1
+#print axioms valid1
 end Rec32
 end Six
 end Later
@@ -211,6 +212,7 @@ set_option maxHeartbeats 100000000
 set_option maxRecDepth 65000
 theorem valid1 : TaggedCount 64 5 6 (fees 1) (fees 2) :=
   share _ _ _ _ _ (by decide) (by decide) Rec16.valid1
+#print axioms valid1
 end Rec64
 end Six
 end Later

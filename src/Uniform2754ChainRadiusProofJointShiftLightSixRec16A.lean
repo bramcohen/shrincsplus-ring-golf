@@ -1,3 +1,4 @@
+import Uniform2752TerminalDirect
 import Uniform2754ChainRadiusProofJointShiftLightSixSample
 import Uniform2754ChainRadiusProofJointShiftLightSixSeed
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
@@ -49,10 +50,16 @@ def fees : Counter
   | 6 => readCount 0x3093170d0b1f000000000000308bbc1f10d70000000000003083da924717000000000000307afc914e68000000000000306a5cf190420000000000003033ef305d050000000000002f32c6cc3165
   | _ => fun _ _ => 0
 theorem valid0 : TaggedCount 16 6 6 (fees 0) (fees 1) := by
-  unfold TaggedCount
+  apply (pairCheck_iff 16 6 6 (fees 0) (fees 1) (by decide)).mp
   intro k
-  fin_cases k <;> intro x <;> fin_cases x <;> decide +kernel
+  fin_cases k <;> decide +kernel
 #print axioms valid0
+
+theorem valid1 : TaggedCount 16 5 6 (fees 1) (fees 2) := by
+  apply (pairCheck_iff 16 5 6 (fees 1) (fees 2) (by decide)).mp
+  intro k
+  fin_cases k <;> decide +kernel
+#print axioms valid1
 end Rec16
 end Six
 end Later
