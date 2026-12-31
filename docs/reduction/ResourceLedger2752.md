@@ -294,6 +294,71 @@ the C maximum would sum to 31.6 decimal GB or about 29.43 GiB.
 Scheduling, shared pages and the rest of the verifier can change
 that figure. It is a stress case, with no evidence the jobs overlap.
 
+## Integration checks
+
+Run [GateOverlap2752.py](scripts/GateOverlap2752.py) with the S
+manifest directory and C report as in [BundlePlan](BundlePlan2752.md).
+This is a comparison of manifests, with no imports loaded. On the
+projected roots SecurityBands2752 and SecurityClose2752 the six
+local direct edges have five distinct targets. The 998 redirected
+edges come from 869 callers, replacing 200 distinct old names by
+191 distinct new names. Every replacement target occurs among the
+listed dependencies of its caller and every replaced name is absent
+from S. The 38 ChainBins names in S have empty intersection with
+the 110 in C, whose times sum to 14,602 s. Thus subtracting this
+sum again from the 125,677 s intersection model would undercount.
+Recompute the intersection on the final graph, including new roots.
+
+For two generated manifests compare the sorted path lists and
+then the content digest at each common path. For the window model
+this entails 780 source pairs, 105,008,224 bytes read across both
+copies at one pass per copy. Compare
+the manifest of 8,695 pre-bundle modules separately. The 850-entry
+planning target allows 70 entries for directories and extras.
+The window model has 56 private input modules. Changes in visibility
+or scope require inspection even if the bundle order is valid.
+Count all submitted entries and bytes under the official procedure
+after bundling. Agreement of hashes alone is insufficient.
+
+For numerical replacements use the pilot counts from Shrink2752
+at `315d20a4c`. Cover eight direct bank producers and twenty scale
+edges, the 220 width modules with 2,386 normalized theorem headers,
+both initial B4 high sheets, 3,160 ledger products and 29 MiniGrid
+values. The two rolling pilots add 7,599 entries. These are
+different checks. Header equality and independent reconstruction
+leave kernel validation open. At a failed pilot revert its entire
+dependent replacement set and recompute the union of reachable
+modules before pricing the replacement again.
+
+For runtime use one digest of the submission and one fixed
+toolchain for all phases. Record separate monotone timestamps for
+start, end of build, end of export and end of kernel replay. Sum
+consecutive differences and include any gaps in the total. Check
+the declaration manifest, exit codes and final replay report.
+Under the unchanged C intersection scenario the ideal build
+alone exceeds 36,000 seconds, leaving no nonnegative allowance for
+export or replay. For a redesigned sensitivity case take a 24,000 s
+build. Export and replay then have 6,600 s combined within the
+planning allocation or 12,000 s to the gate. Equal division of
+the former gives 3,300 s per phase. Each extra second of source
+regeneration inside the build reduces the available total by one
+second at fixed other work. At 918 width evaluations, even one
+additional second per evaluation would consume 918 s. These are
+break-even scenarios, with no measured export or replay rate.
+
+For each process and the enclosing verifier record peak bytes and
+termination status. At 780 bundles require at least 780 module
+outcomes plus export and replay. Any absent exit status, timeout,
+out-of-memory event or nonzero swap usage prevents certification.
+The group peak must count shared mappings once and include
+descendants. With two slots at 10 GiB, at most 4 GiB remains
+for all additional resident charges. For the q = 26 and 27 width
+16 pilots compare each of five modules per cell to the same slot
+limit. The C and E parent peaks were 15.7 and 15.6 decimal GB
+respectively, so the required reductions to fit a slot are about
+4.96 and 4.86 GB. The C run failed, so its figure is only an
+observed threshold. The largest C sample overall is 15.8 GB.
+
 ## Cost and trade register
 
 Read each G number against the matching suffix of census rows 10.7,
