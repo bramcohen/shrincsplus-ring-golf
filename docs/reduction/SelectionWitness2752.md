@@ -72,3 +72,26 @@ Run `python3 -I -B docs/reduction/scripts/SelectionWitness2752.py --pilot --chec
 Use --write in place of --check to regenerate the Lean file.
 Tab224 SHA256 is 77db8ed41ebfe111d75d5761f046bc6f1a3cd0e7fbdf90b4c24f9ad05d82486d.
 It has 788 raw bytes versus 204454 in the historical source.
+
+## Full regeneration
+
+Omit --pilot in the command above to regenerate or check all eleven.
+The generator verifies lexicographic keys, counts and the exact
+source line of every theorem with its original proof. leanscan
+reported zero on all eleven sources. These raw size differences
+exclude Lake registrations and any supplier changes.
+
+~~~
+4e19f9a3be9bdf6f26544768245cf9ebb608d327773d9147d6ef85d1282afcf7 src/Uniform2752RetainedSelectionTab206.lean
+6f3db6dfe683b8d4daef5d5322792962e6b1c3f6617349ca28c79da468ac3392 src/Uniform2752RetainedSelectionTab207.lean
+f972acca7038c71d27908c8604473b182565e4c7bbcd65109e20b41c7764c158 src/Uniform2752RetainedSelectionTab208.lean
+342c451b54ae0555d8b3f669e4401bf75c211af2493ec7ab9e1c4765bf16b534 src/Uniform2752RetainedSelectionTab209.lean
+efa2079f06a4fee560093162ec6496dd7ebb1b37df69a975c6b180750ed43109 src/Uniform2752RetainedSelectionTab211.lean
+ded0d12531b34dcef3999ccee0f27868eefb6beb3f45c996e485ad2b6f99571f src/Uniform2752RetainedSelectionTab214.lean
+5a344cc15b049d92bb3239f4587ebbb290b4727dff8fdd0696137f8e6fc24839 src/Uniform2752RetainedSelectionTab217.lean
+87584e20c6f950fcedbfdc045b1d69385e5e8fdeee7a93ad89a407f7a9161b44 src/Uniform2752RetainedSelectionTab220.lean
+77db8ed41ebfe111d75d5761f046bc6f1a3cd0e7fbdf90b4c24f9ad05d82486d src/Uniform2752RetainedSelectionTab224.lean
+47245102efb740e8eaccab7935f85aa7b3fae077109b5d9cdb7decec5abb5869 src/Uniform2752RetainedSelectionTab225.lean
+45954039c98c23371c1cb3eea59733272f5445595a58067cbe3dddfd3ba803e3 src/Uniform2752RetainedSelectionTab227.lean
+raw bytes 2119663 8668 difference 2110995
+~~~
