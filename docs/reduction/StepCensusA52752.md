@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 552. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (387), 6 (7). Risk low (214), med (264), high (74).
+Total 553. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (388), 6 (7). Risk low (214), med (265), high (74).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -465,6 +465,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.8.5.6.5.1.4.3 | Transport singleton permission across childEntry and deep match request equalities | 7.8.5.6.5.1.4 | 4 | w2 | med | S | bramcohen/w2-a5-census 68603da1e SignerPhysicalCalls2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.5.1.4.4 | Preserve left.goodTotal in all three offer branches before projection | 7.8.5.6.5.1.4 | 4 | w2 | med | S | bramcohen/w2-a5-census 68603da1e SignerPhysicalCalls2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.5.1.4.5 | Use the handler owner equality and ownerCutKept for the empty retry tail through PC 0x8ce8 | 7.8.5.6.5.1.4 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 856776f5b SignLogA5OwnerCuts2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +22 B · handler rewrite with diagnostics 856776f5b |
+| 7.8.5.6.5.1.4.6 | Use the opening dispatch on a typed owner return during the empty packing trace | 7.8.5.6.5.1.4 | 5 | w2 | med | S | bramcohen/w2-a5-integrate e4561e5f0 SignLogA5Packed2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +37 B · packing dispatch qualification e4561e5f0 |
 | 7.8.5.6.5.1.5 | Concatenate the issued lists on continuing failures and skips by induction on the counter | 7.8.5.6.5.1 | 4 | w2 | med | S | bramcohen/w2-a5-census 68603da1e SignerPhysicalCalls2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.6 | Apply the history filter with the bitmap, limits and log premises | 7.8.5.6 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapScan2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.6.7 | Identify the installed filter with selectPhys | 7.8.5.6 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogLoop2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
