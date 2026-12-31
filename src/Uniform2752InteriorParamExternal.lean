@@ -43,7 +43,7 @@ theorem split_exact (code : Desc k q → Bucket q → Ticket → ∀ i, B i)
 def choices (q c : ℕ) (guards : Finset Y) :=
   powersetCard c (univ : Finset (Fin q)) ×ˢ guards
 
-theorem external_sum (live : supported F c u) (n : ℕ) (guards : Finset Y)
+theorem outerCost_sum (live : supported F c u) (n : ℕ) (guards : Finset Y)
     (guardWeight : Y → ℚ) (G : ℕ → ℕ → ℚ) (w : ℕ → State → State → ℚ)
     (endCap : ∑ y ∈ guards, guardWeight y ≤ terminal G (vert u.1 u.2 (Fin.last 11)))
     (L : ℚ) (pos : 0 ≤ L) :
@@ -71,6 +71,6 @@ theorem external_sum (live : supported F c u) (n : ℕ) (guards : Finset Y)
   exact mul_le_mul_of_nonneg_left endCap (by positivity)
 
 #print axioms split_exact
-#print axioms external_sum
+#print axioms outerCost_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

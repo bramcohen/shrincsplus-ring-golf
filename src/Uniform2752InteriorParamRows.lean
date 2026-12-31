@@ -49,7 +49,7 @@ def StringData.rows (d : StringData F c u n G w B Y) (live : supported F c u) :
   records z x hx := by
     obtain ⟨_,s,le⟩ := d.price z x hx
     exact s.weaken le
-  external z := external_sum live n d.guards d.weight G w d.guardCap _
+  outerCost z := outerCost_sum live n d.guards d.weight G w d.guardCap _
     (prod_nonneg fun i _ => (d.law i).pos (z i))
 
 theorem rowsAtStrings
