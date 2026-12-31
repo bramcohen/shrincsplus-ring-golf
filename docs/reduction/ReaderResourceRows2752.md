@@ -75,3 +75,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.49 | Generate 80 levels instead of W21.48, keep seven expensive vectors literal | 3 | astra-w21 | high | ff28306d2 ReaderLevelRegen2752.md | 0 | −390000 | +36 |
 | W21.50 | Generate 52 levels instead of W21.48, threshold ten | 3 | astra-w21 | high | ff28306d2 ReaderLevelRegen2752.md | 0 | −205000 | +14 |
 | W21.51 | Generate unmarked cache values from small polynomial coefficients, net of all S4 at 10.8.5, 20 μs per visit | 3 | astra-w21 | high | bec1895ce ReaderCacheGenerate2752.md | 0 | −500000 | +41 |
+| W21.52 | REJECT SS8 10.8.19 already present, reverse prior modeled deltas only, keep underlying CPU cost | 4 | astra-w21 | medium | 13af7017e ReaderProfileAudit2752.md | 0 | +291000 | −240 |
