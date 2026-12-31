@@ -109,3 +109,17 @@ separate sum. The SHA-256 of the two decimal numerators separated by
 one space and LF-terminated is
 `f20b3c0aaae161d44b2d0ff453388f080e9f836a61e3c2e56537895fc8ac872a`.
 Supply decimal loads instead for the selected plan.
+
+## Full grid replay
+
+With the ordinary grid recipe, passing all decimal loads from 4
+through 28 checked all 9,704 cases and 631 groups. No fallback was
+needed. Each group had identical shared matrices, ordered coefficients,
+ordered injected vectors and a pooled numerator no greater than the
+separate sum. The SHA-256 of the 633 output lines is
+`968c91627a5ba3a8baa765191c75ae6aecbb2c8506f915bd114a5e6e7e3f9a8c`.
+This tests the invariant. The ordinary grid total exceeds the tighter
+target. For the tighter pair caps use `--strict` without load arguments,
+which uses Cheap.terminal(g, False) at both guards and Cheap.blend as
+in InteriorStrictPairs2752 at ee78985fa. That mode checks the two
+integer ceilings of each pair against the corresponding joint cap.
