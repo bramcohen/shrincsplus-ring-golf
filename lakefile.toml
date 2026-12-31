@@ -8969,6 +8969,7 @@ globs = [
   "Uniform2752TariffRerunNew",
   "Uniform2752TerminalPalette",
   "Uniform2752TerminalPoly",
+  "Uniform2752TerminalThree",
   "Uniform2752ToTreesInj",
   "Uniform2752TopCaps",
   "Uniform2752TopCombine",
