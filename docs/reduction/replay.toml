@@ -2075,7 +2075,7 @@ missing = "The exclusive front manifest, gaps, thirty bin sources and twenty mai
 
 [PrivateReach2752]
 note = "PrivateReach2752.md"
-missing = "The two frozen S ledgers and four private reach snapshots are external inputs"
+missing = "The three frozen S ledgers and five private reach snapshots are external inputs"
 
 [SizeRoutes2752]
 note = "SizeRoutes2752.md"

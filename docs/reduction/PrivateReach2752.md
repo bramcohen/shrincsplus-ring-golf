@@ -26,7 +26,7 @@ without exact index data. Check the actual integrated closure again.
 | PairedHighQ | 38 | 19158512 | 290 | 208574 |
 | ChainCompactStore including Root | 11 | 11594716 | 0 | 0 |
 | ChainCompactRows | 6 | 2422960 | 0 | 0 |
-| Other private modules | 85 | 2889059 | unresolved here | — |
+| Other private modules | 85 | 2889059 | see residual table | — |
 
 The right columns are family counts, excluding shared dependencies
 and replacement callers outside each family. They are not net
@@ -114,7 +114,7 @@ from terminal and preceding outputs. The corresponding DataPacked
 readers project those words. Count the generators and verification
 path as well as the 290 PairedHighQ files. Check peak memory
 and all stage equalities in the integrated graph. The other
-2889059 B still need an individual crosswalk.
+2889059 B are classified below.
 
 ## Replay
 
@@ -122,7 +122,42 @@ Run scripts/PrivateReach2752.py with python3 -I -B and a directory
 containing the frozen graph.tsv and sizes.tsv of WholeEntries2752.
 Supply closure_full_xsrc.txt as xsrc, stats_dead_src.tsv as sd,
 stats_dead_xsrc.tsv as xd and dead3.json as dead3-0618.json.
-The script pins all six inputs. Use the final indentation column
+The script pins the first six inputs. Use the final indentation column
 for layout and the second field of each sizes row for S. This
 is a comparison of two dependency graphs. It does not apply
 the historical public discount to private replacements again.
+
+## Crosswalk of the remaining 85 private modules
+
+For this part add dead3_imports.tsv as di and the S redirect
+ledger redirects.tsv. The script pins both. The table groups
+every remaining private name by the first identifiable change.
+All listed replacement targets occur on the S path from
+SecurityBands2752.
+
+| Correspondence | Old modules | Layout B | Target names | Target source B |
+|---|---:|---:|---:|---:|
+| Identical module key | 11 | 122455 | 11 | 152404 |
+| Direct redirect in ledger | 67 | 2407520 | 67 | 369170 |
+| Pool42 and Pool52 front and back | 4 | 71750 | 2 | 2378 |
+| PairedLowQ6M3 | 1 | 180531 | 2 | 2090 |
+| ChainDetailedMean and ChainDetailedData | 2 | 106803 | 0 | 0 |
+
+For the four pool halves the immediate importers switch to
+Quad42 and Quad52. The two Q6M3 importers Half and M6 switch
+to S3 and S6. S6 is already a direct redirect. The two detailed
+inputs have only MeanMatch and Match as respective importers in
+the old snapshot. Neither is in S. Keep these omissions
+conditional on the scalar and other caller edits. The 67 direct
+redirects include SmallPlane to SmallBuilt, SmallQ to SmallV,
+SmallBase to SmallSeed and the generated high paths.
+
+The union of corresponding names in the five rows is 81 modules
+and 525529 B, counting S6 once. This is **not** a net cut.
+The separate S origin ledger still has 56 recovered sources
+totaling 653116 B. Only ten of those keys overlap the old live
+private names, for 149776 planned B. The other 46 contribute
+503340 B on the planned side. A source-only comparison restricted
+to the old private names would miss those. This resolves the
+inventory correspondence, leaving the actual builds and
+declaration checks open.

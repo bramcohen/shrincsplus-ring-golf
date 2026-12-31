@@ -5387,7 +5387,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 551 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 552 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5946,3 +5946,4 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.111 | Reader replay inventory · no build credit | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderReplayAudit2752 d732e7153 |
 | W22.I22 | Isolated timing controls · measurement only, never merge | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 deb73dd04 |
 | W23.DR | Donor row deltas before overlap · conditional forecast saving 460139 B | neutral | 0 | −850000 | ? | med | proposed | W23 · [SizeRoutes2752](SizeRoutes2752.md) |
+| W21.112 | Aggregate-only integer audit of all 600 walks and block payloads | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderWalkAudit2752 4e4ed642f |
