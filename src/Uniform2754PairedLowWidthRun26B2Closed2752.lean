@@ -1,31 +1,25 @@
-import ShrinkMaskCut2752
-import ShrinkMaskColumns2752
-import Uniform2754PairedLowProfile28B7
-import Uniform2754PairedLowDigitCore
-import Uniform2754PairedLowTrim
-import Uniform2754PairedLowWidthRun26B3Closed2752
+import Uniform2754PairedLowWidthRun26B2Rows0To9Check2752
+import Uniform2754PairedLowWidthRun26B2Rows9To18Check2752
+import Uniform2754PairedLowWidthRun26B2Rows18To27Check2752
+import Uniform2754PairedLowWidthRun26B2Rows27To36Check2752
+import Uniform2754PairedLowWidthRun26B2Rows36To45Check2752
+import Uniform2754PairedLowWidthRun26B2Rows45To54Check2752
+import Uniform2754PairedLowWidthRun26B2Rows54To63Check2752
+import Uniform2754PairedLowWidthRun26B2Rows63To72Check2752
+import Uniform2754PairedLowWidthRun26B2Rows72To81Check2752
 namespace Alias29.PairLite.Tape.P1.Compact.WidthRun26B2
 open FastRows
 set_option maxRecDepth 66000
 set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
-def source := WidthRun26B3.result
-def raw := trimStage Profile28B7.data 26 9 2 source
-def mask : Nat := 0xf00000000000000000000000000f00000000000000000000000000f0000000000000000000000000000000000000003c000000000000f0000000000007c00000000000000000000000007c00000000000000000000000007c000000000000000000000000000000000000001f0000000000007c000000000000f00000000000000000000000001f00000000000000000000000001f0000000000000000000000000000000000000007c000000000001f00000000000078000000000000000000000000078000000000000000000000000078000000000000000000000000000000000000003e00000000000078000000000001f00000000000000000000000001f00000000000000000000000001f000000000000000000000000000000000000000fc000000000001f000000000000700000000000000000000000000700000000000000000000000000f0000000000000000000000000000000000000003c00000000000070000000000001e00000000000000000000000001e00000000000000000000000001e00000000000000000000000000000000000000078000000000001e000000000000fc0000000000000000000000000fc0000000000000000000000000fc000000000000000000000000000000000000003f000000000000fc000000000003e00000000000000000000000003e00000000000000000000000003e000000000000000000000000000000000000000f8000000000003e
-def offers : Columns := MaskColumns.offers mask raw
-def enormous := MaskColumns.enormous raw 26
-def result := layer 26 raw offers enormous
-theorem wideFits : MaskColumns.fits (MaskColumns.wideDigit raw) (3*(26+1)) = true := by decide +kernel
-#print axioms wideFits
-theorem broadOK : wideTest 26 raw enormous = true :=
-  MaskColumns.wide_of_fits wideFits
-#print axioms broadOK
-theorem fits0 : MaskColumns.fitsSlice mask raw 0 4 = true := by decide +kernel
+theorem fits0 : MaskColumns.fitsSlice mask raw 0 4 = true :=
+  MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join rows0To9 rows9To18) (MaskColumns.rows_join rows18To27 rows27To36))
 #print axioms fits0
 theorem part0 : test raw offers 0 4 = true :=
   MaskColumns.slice_of_fits fits0 (by decide)
 #print axioms part0
-theorem fits4 : MaskColumns.fitsSlice mask raw 4 5 = true := by decide +kernel
+theorem fits4 : MaskColumns.fitsSlice mask raw 4 5 = true :=
+  MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join rows36To45 rows45To54) (MaskColumns.rows_join rows54To63 (MaskColumns.rows_join rows63To72 rows72To81)))
 #print axioms fits4
 theorem part4 : test raw offers 4 5 = true :=
   MaskColumns.slice_of_fits fits4 (by decide)
