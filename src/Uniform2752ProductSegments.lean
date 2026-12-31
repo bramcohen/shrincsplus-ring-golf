@@ -25,6 +25,13 @@ theorem Run.join {α β : Type} {f : α → β → α} {T : Nat → α}
   unfold Run at *
   rw [List.flatten_append, List.foldl_append, a, b]
 
+theorem Run.out {α β : Type} {f : α → β → α}
+    {xs : List (List β)} {s : α} (read : Nat → α) (d : Nat)
+    (h : Run f (fun i => if i = 0 then s else read (i-1)) 0 (d+1) xs) :
+    xs.flatten.foldl f s = read d := by
+  exact h
+
+#print axioms Run.out
 #print axioms Run.empty
 #print axioms Run.cons
 #print axioms Run.join
