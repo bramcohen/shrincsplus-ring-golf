@@ -329,3 +329,161 @@ in the common record. The obligation for this reader is the
 marked-cylinder total with the projected local laws, including
 grants and saved fields. The calculation here supplies no
 independence of a public payload from an examined label.
+
+## 7. Exact post-transport CM and FF counts
+
+Use the definitions of SignLogInstalledGridCarrier2752 at 16bdc0301.
+Let E be the product Rows before expansion. Write old and fresh for
+the two predicates from §3 and let P be a template on fresh. Keep
+π independent of both key halves. Write L for the number of fresh
+rows, L₀ for card E, Z for Tables D, n for Q−6, Tₙ for Tp n, and
+W for P.spare. The outside space has cardinality
+
+    L₀ · card Z · card W · M^n.
+
+Its reindexed flattening is a bijection to E × Z × W × Tₙ
+up to swapping the order of the last two factors. Send the first
+factor e through π and leave the others unchanged. Membership in
+the live subtype is old e on the domain and fresh (π e) on the
+codomain. For a particular member u and suffix d, the fibre has
+cardinality card Z times card W. Its preimages have first row
+π.symm u, last entry d and arbitrary remaining factors. This
+counts each old ticket, even if its decoded projection coincides
+with that of another ticket.
+
+Attach all pairs of key halves, without restricting the rows.
+At fixed exterior (u,d), any fixed pair therefore has exactly
+card Z times card W copies. Summing over pairs gives 2^256 times
+this count. If the exterior is coarsened by a function of u,d,
+sum those identical counts over its fibre. Thus CM holds with
+exactly the same live predicate. The number of dead outer rows
+before attaching the keys is
+
+    (L₀−L) · card Z · card W · M^n.
+
+By §3 this is lostMass times the outer cardinality, without any
+assumption that the physical table is independent of usability.
+
+For the field equalities, take any two columns at this same u,d.
+Their member is the first projection of the same inverse link.
+SignedRow.compiled uses the raw ordinary projection, pair, tree
+and coin of that member only. Its keep and fixed extensions use
+rootCells at those values. The seed, salt, menu, lookup table,
+carrier tree and payload are all evaluated at that same member.
+In particular the later execution of the suffix does not choose
+the ticket table. In GenuineSource.template the common layer is
+recordAt u projected to Δ, and the key is exactly key i j.
+These statements hold by projection even for a noncanonical
+function of u. The separate requirement that the rule respect
+the permitted observation is stronger and remains in 4.5.4.
+
+For FF fix one pair of halves and let F(u) be its actual free
+set, which may extend outside D. Put m(u) = M^(card F(u)).
+The width W₀ of W is the product of m over **all** members and
+columns. It is positive, with each m(u) dividing it. Split W at
+this particular member and column as
+
+    Fin (W₀ / m(u)) × WordMap (F(u)).
+
+Write a for the local table in Z and b for this word map.
+On D intersect F(u) exchange a and b pointwise. Leave all other
+coordinates fixed. This is swapCells and its inverse is itself.
+Write a',b' for the outputs. At q in the intersection the actual
+physical reply is a(q) = b'(q). At q in F(u) outside D it is
+b(q) = b'(q). At all other q the unfilled gate gives the answer.
+The assignment is therefore b' on the **entire** free set.
+
+Use (u,a',residual index) as the fine index, with the pair of
+halves fixed. Its remaining coordinates are b' and d. For any
+fine-index predicate with constant free set A, the count at one
+specified word assignment and suffix is exactly the number of
+selected fine indices. The total count is that number multiplied
+by M^(card A+n). The inverse applies swapCells, the inverse of
+the split of W, and the inverse reindexed flattening. This also
+proves the formula on empty classes, empty free sets and n = 0.
+In the notation of Template.fibres the following counting target
+is independent of the concrete reindexing.
+
+~~~lean
+theorem count_product {E W T : Type} [Fintype E] [Fintype W] [Fintype T]
+    (P : E → Prop) (w : W) (d : T) :
+    Fintype.card {x : E × W × T // P x.1 ∧ x.2 = (w,d)} =
+      Fintype.card {e // P e}
+~~~
+
+Project to the first coordinate. Its inverse appends w,d and
+the equality in the subtype proves the first composite.
+
+The schedule class is allowed to retain the entire function on
+possible suffixes. Evaluate it on an arbitrary common proposed
+suffix. Both copies have exactly the same Δ, service, labels,
+tree, key and N0 computed from the same gate families. The
+scheduler receives neither b' nor the realized d in these
+arguments. Substitution gives equality as functions. Private
+coins come from u, so both are valid fine-index projections.
+This proves FF for that coarse class by the sum above. **CM
+may retain d, FF cannot retain d** in its conditioning when
+the tape has more than one possible value.
+
+## 8. Stability of the additional upper prescriptions
+
+Use the physical mask test in NonceCylinder2752 at 7a6489a3d.
+Here h,g denote ordinary hashes at the same raw r. Let
+A(h) be the final set where the installed column can be refilled.
+On D assume an agreement on the prescribed ordinary addresses on
+the h side. Changes of genuine words require the separate
+genuine-address treatment in §2. The following tests use only
+nongenuine addresses. The relevant programs are in
+Uniform2752NonceUpperMix, Uniform2752NonceTopTrace and
+Uniform2752NonceTopOptional at 16bdc0301.
+
+~~~lean
+theorem upper_trace_fixed {r : RawTable} {h g : Hash}
+    (same : ∀ q ∈ queryList (mixed r h) (allTrees 0),
+      ∀ k, cls q = some k → h q = g q) :
+    queryList (mixed r h) (allTrees 0) =
+      queryList (mixed r g) (allTrees 0) ∧
+    UpperWalk.packet 0 (mixed r h) = UpperWalk.packet 0 (mixed r g)
+
+theorem extra_scan_fixed {r : RawTable} {h g : Hash}
+    (same : ∀ q ∈ queryList (mixed r h) (allTrees 0),
+      ∀ k, cls q = some k → h q = g q)
+    (held : ∀ q, keptScan r h q → h q = g q) :
+    normalized r h = normalized r g ∧ keptScan r h = keptScan r g
+~~~
+
+For the first apply UpperWalk.onList to allTrees. At cls none,
+mix selects rawRef r on both sides. Otherwise use same.
+For packet extensionality split on cls. At none the result is q.
+At some expand allSched_tp and kth and substitute the equal
+lists. To justify same in the physical application, undoPlaced
+and recover identify the chain packet function on h with the
+one in the display. UpperWalk.fixed makes each classified
+request of the h list its own packet. It is in D by bank and
+step and is prescribed by the chain branch of UData.Presc.
+No claim is needed about unscheduled chain packets.
+
+For the second, firstTree gives membership of each reference
+HT3 leaf request in the master list. As above the mixed answers
+agree there. TopReplay.evalList gives the same leaf array,
+so the two scan programs coincide before comparing their traces.
+Use onList on this common program with held, then evalList for
+its result. Apply Option.map to obtain normalized equality, and
+function and propositional extensionality to get keptScan equality.
+Here held is justified on the h side by the keep and fixed
+extensions of scanInput and the nonchain classification in
+scanRead. This includes an unsuccessful scan.
+
+Set p = (normalized r h).getD (0,0). The two columns just
+compared give the same p. Put q₀ = merge (KeygenTie.narrow p),
+q₁ = repeatQ 0 (h q₀), and q₂ = repeatQ 1 (h q₁).
+Each is held by compiled through rootCells. The three cases of
+rootRead show tree kind and cls none, so the nonchain prescription
+applies. At q₀ both programs start with the same p, then equal
+answers at q₀ give the same q₁, and equal answers there give
+the same q₂. The final answers agree as well. The sets rootCells
+and the resulting packetKey are identical. This proves stability
+of these extra upper records under a one-sided agreement test.
+The unchanged baseline keep/fixed inputs and owner prescriptions
+are separate premises. The proof does not treat a re-decoded
+arbitrary new ticket as the same reduced record.
