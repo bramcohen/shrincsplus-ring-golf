@@ -6536,6 +6536,7 @@ globs = [
   "SignTailHandoffSource",
   "SignTailLowerNext",
   "SignTailLowerRepeats",
+  "SignTailLowerSiblingLevel",
   "SignTailLowerSource",
   "SignTailNonce",
   "SignTailOwnerSource",
