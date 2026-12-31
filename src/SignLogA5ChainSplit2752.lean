@@ -83,19 +83,6 @@ theorem oldCode : Walk.Placed Signer.image blocks := ⟨Signer.MenuChain.code_at
 theorem newCode : Walk.Placed image blocks :=
   ⟨CodeAt.of_take (by decide) (by decide) (by decide) rfl,trivial⟩
 
-/- NonceMixedChain2752. Keep the actual trace rather than existentially
-closing the list until the insertion is charged. -/
-def Listed (p : Place) (q : Hash) (s t : MachineState) (n : ℕ) (xs : List Query) :=
-  Prefix image q ownerStop s t n ∧ TracePrefix q ownerStop s t n xs ∧
-    ∀ a ∈ xs, permitted (.leaf p) a
-
-theorem Listed.trans {xs ys : List Query} (l : Listed p q s u n xs)
-    (r : Listed p q u t m ys) : Listed p q s t (n+m) (xs ++ ys) :=
-  ⟨l.1.trans r.1,l.2.1.trans r.2.1,fun a h => (List.mem_append.mp h).elim (l.2.2 a) (r.2.2 a)⟩
-
-theorem Listed.goodPath {xs : List Query} (l : Listed p q s t n xs) :
-    good q ownerStop (.leaf p) s t n := ⟨l.1,xs,l.2⟩
-
 theorem quiet (p : Place) (q : Hash) (run : Steps Signer.image s n c t)
     (check : Walk.ownerCheck blocks m s.pc) (le : n ≤ m)
     (out : ¬ Direct.inside Issue.OwnerExit.windows t.pc) :
@@ -120,7 +107,7 @@ theorem replay {hdr tag : Word} {x y : Triple} {k : ℕ}
   have pre := quiet p q before start le_rfl stop
   have last := quiet p q after (m := k) post (by omega) out
   have call : Listed p q u (writeHash u (q (hashInput u))) 1 [hashInput u] :=
-    ⟨Prefix.hash go op' mode valid,TracePrefix.hash go op' mode valid,by simpa using key⟩
+    Listed.hash go op' mode valid key
   have path := (pre.trans call).trans last
   rw [eq,← packet.input]
   exact path
@@ -131,8 +118,6 @@ theorem replay {hdr tag : Word} {x y : Triple} {k : ℕ}
 #print axioms allowed
 #print axioms oldCode
 #print axioms newCode
-#print axioms Listed.trans
-#print axioms Listed.goodPath
 #print axioms quiet
 #print axioms replay
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain
