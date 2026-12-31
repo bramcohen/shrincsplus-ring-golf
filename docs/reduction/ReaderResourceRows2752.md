@@ -83,4 +83,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.57 | Default arithmetic proof arguments in signer after bypasses | 3 | astra-w21 | high | fe12bac02 ReaderDefaultProof2752.md | 0 | −25000 | +18 |
 | W21.58 | Default arithmetic proof arguments in S after family exclusions | 3 | astra-w21 | high | fe12bac02 ReaderDefaultProof2752.md | 0 | −22000 | +17 |
 | W21.59 | Share the narrow and owner screen execution at two checked placements beyond W21.57 | 3 | astra-w21 | medium | f2e8e95c3 ReaderImageSteps2752.md | 0 | −1500 | 0 |
-| W21.60 | Replace pooled geom calls with signed moments, inclusive of W22.T5, TR1 sensitivity | 3 | astra-w21 | high | 35f8c4124 ReaderMoment2752.md | 0 | +24000 | −1000 |
+| W21.60 | Check signed moment cells directly instead of W22.T5 plus W17.GM, TR1 sensitivity | 3 | astra-w21 | high | 35f8c4124 ReaderMoment2752.md | 0 | +24000 | −1000 |

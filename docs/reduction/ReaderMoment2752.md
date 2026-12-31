@@ -2,7 +2,14 @@
 
 W21.60 replaces the arithmetic inside the 290 paired checks of
 LateDirectPool1 through LateDirectPool5. It includes the two-flag
-traversal of W22.T5 at 5a25dd03a. Count the replacement once.
+traversal of W22.T5 at 5a25dd03a. W17.GM at 256fe6efd
+already describes the signed recurrence and finishes by Horner
+evaluation. W21.60 is an exclusive alternative to T5 plus GM.
+The extra step here checks field bounds to avoid even the final
+Horner packing and the subsequent outer divisions. Use the same
+accumulator invariant for either implementation. The +24000 B
+and −1000 s below replace both rows together. Do not add these
+figures to either row.
 Use the definitions of LateDirectBankSums and LateDirectBank at
 b8ee8499f. Keep both rate tables, all flags, the original budget,
 rounding, read positions and LateDirectBankSumsEq.test_eq.
