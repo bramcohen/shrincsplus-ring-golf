@@ -137,3 +137,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.111 | Register 87 reader replay entries and distinguish historical capped input failure from main | 2 | astra-w21 | medium | 7a38414de ReaderReplayAudit2752.md | 0 | 0 | 0 |
 | W21.112 | Verify 600 FrontRound walks and width-three block digest from AggData via W21.109 | 2 | astra-w21 | medium | 4e4ed642f ReaderWalkAudit2752.md | 0 | 0 | 0 |
 | W21.113 | Check ScalarSplit C and E loop counts and inventory 240 unreported helper names in original sources | 2 | astra-w21 | medium | 5a7457bae ReaderSplitAudit2752.md | 0 | 0 | 0 |
+| W21.114 | Static audit of the five batch one ports | 2 | astra-w21 | medium | 9fea16cef ReaderPortAudit2752.md | 0 | 0 | 0 |
