@@ -49,4 +49,5 @@ for sh,(b,start) in enumerate([(0,4),(1,3),(1,2),(1,1),(2,0),(8,0)]):
                     nxt.append((a,c,-v if h<0 else v))
             current=nxt
     assert digest.hexdigest()==expected[sh]
+    print(sh,counts['live'],counts['updates'],counts['negative'],counts['peak'])
     print(sh,counts,flush=True)

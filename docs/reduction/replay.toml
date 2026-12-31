@@ -2049,3 +2049,419 @@ uncited = true
 
 [SignLogTipReply2752]
 uncited = true
+
+[ReaderBinBalance2752]
+note = "ReaderBinBalance2752.md"
+needs = ["git"]
+commits = ["3ebc9588313a461fe839d02c28a575bafeb3e74a"]
+lines = ["1584 33951 712971 2781148 156588 156588"]
+
+[ReaderBinDirectory2752]
+note = "ReaderBinDirectory2752.md"
+needs = ["git"]
+commits = ["3ebc9588313a461fe839d02c28a575bafeb3e74a"]
+lines = ["1584 33951 156588"]
+
+[ReaderBinProduct2752]
+note = "ReaderBinProduct2752.md"
+needs = ["git"]
+commits = ["3ebc9588313a461fe839d02c28a575bafeb3e74a"]
+lines = ["72828 13022 156588 1535990", "37485 13380 fbd4232d4f257f8fe4da00e749d0beb4823fc6564721c4b33aacc10bf5945393"]
+
+[ReaderGroupMember2752]
+note = "ReaderGroupMember2752.md"
+needs = ["git"]
+commits = ["3ebc9588313a461fe839d02c28a575bafeb3e74a"]
+lines = ["42803 352211 3171193"]
+
+[ReaderGroupPages2752]
+note = "ReaderGroupPages2752.md"
+needs = ["git"]
+commits = ["3ebc9588313a461fe839d02c28a575bafeb3e74a"]
+lines = ["84457 352211"]
+
+[ReaderMenuPages2752]
+note = "ReaderMenuPages2752.md"
+needs = ["git"]
+commits = ["3ebc9588313a461fe839d02c28a575bafeb3e74a"]
+lines = ["kofC 86831 50358 36473 3427a64c4e8633ea176cf47e05248d5088187307582ad57e5c879b6b8e041d2c", "keyC 149103 44950 104153 030dc4e8de87762b6996a1fdbd33fefec914ea4d1b527372e6404aeacb53e49a"]
+
+[ReaderFrontBlocks2752]
+note = "ReaderFrontBlocks2752.md"
+needs = ["git"]
+commits = ["3ebc9588313a461fe839d02c28a575bafeb3e74a"]
+lines = ["3 273975 4945 333445 d1d58e47d0391ccdfd189496d1da5e71d64dc9bfc6bae107bbcfc03f467f76f8"]
+
+[ReaderAccounting2752]
+note = "ReaderAccounting2752.md"
+needs = ["git"]
+commits = ["2b56c6e2c6e16aac8bfb643e7ca1c8f5521e8ad3"]
+lines = ["5.10 10 7424 2.080", "7.10.3 2 2530 1.018"]
+
+[ReaderProbeCoverage2752]
+note = "ReaderProbeCoverage2752.md"
+needs = ["git"]
+commits = ["6292c654c6e71603310c306e34117548bf4e8c17", "96265cbd83310e1f974a85a18a17a1222861766d", "a3c9c42c1bef0b84ffcf1f5d21c381bf0d74a860", "113930c70915d27987adb075cce456f6b809adfa"]
+lines = ["159 Counter({'theorem': 487, 'def': 19})"]
+
+[ReaderCensusCheck2752]
+note = "ReaderCensusCheck2752.md"
+needs = ["git"]
+commits = ["48f61e2469de7c5764eb1ed5160281cf52dfa840", "d15d56ab9343e125bdd8a24e137b4c9e07319272", "3728d89ccb32a9c1db3222f48e9a57c8b2bb6d31", "ecdf0ce9dac8b0596c418d625aff2d9f4dfd872e"]
+lines = ["109 109 2"]
+
+[ReaderCalibration2752]
+note = "ReaderCalibration2752.md"
+lines = ["| All | 123 | 83 | 92842 | 754.8 | 218.69 | 22.72 | 7043678208 |"]
+
+[ReaderCalibrationLayout2752]
+note = "ReaderCalibration2752.md"
+lines = ["| All | 92842 | 85197 | 0.9177 | 692.7 | 2.567 | 0.707 / 3.048 / 6.461 |"]
+
+[ReaderBankHalves2752]
+note = "ReaderBankHalves2752.md"
+missing = "Requires the frozen S sizes.tsv outside the checkout"
+
+[ReaderCacheGenerate2752]
+note = "ReaderCacheGenerate2752.md"
+missing = "Requires the frozen S sizes.tsv outside the checkout"
+
+[ReaderCheckedTree2752]
+note = "ReaderCheckedTree2752.md"
+missing = "Requires the frozen S sizes.tsv outside the checkout"
+
+[ReaderHeaders2752]
+note = "ReaderHeaders2752.md"
+missing = "Requires the frozen S sizes.tsv outside the checkout"
+
+[ReaderNames2752]
+note = "ReaderNames2752.md"
+missing = "Requires the frozen S sizes.tsv outside the checkout"
+
+[ReaderRankCut2752]
+note = "ReaderRankCut2752.md"
+missing = "Requires the frozen S sizes.tsv outside the checkout"
+
+[ReaderTerminals2752]
+note = "ReaderTerminals2752.md"
+missing = "Requires the frozen S sizes.tsv outside the checkout"
+
+[ReaderImageSteps2752]
+note = "ReaderImageSteps2752.md"
+missing = "Requires the signer overlay, bypass list and blob archive outside the checkout"
+
+[ReaderCrossNames2752]
+note = "ReaderCrossNames2752.md"
+missing = "Requires the signer overlay, bypass list and blob archive outside the checkout"
+
+[ReaderBundleAlias2752]
+note = "ReaderBundleAlias2752.md"
+missing = "Requires the signer overlay, bypass list, blob archive and Trim.670.tsv outside the checkout"
+
+[ReaderDefaultProof2752]
+note = "ReaderDefaultProof2752.md"
+missing = "Requires the S sizes.tsv and signer overlay, bypass list and blob archive outside the checkout"
+
+[ReaderDonors2752]
+note = "ReaderDonors2752.md"
+missing = "Requires the pinned ProductTimes.tsv and PEAK snapshot outside the checkout"
+
+[ReaderHoldout2752]
+note = "ReaderHoldout2752.md"
+missing = "Requires the frozen FullScope refs file outside the checkout"
+
+[ReaderLoadCut2752]
+note = "ReaderLoadCut2752.md"
+missing = "Requires the S sizes.tsv and observed.tsv outside the checkout"
+
+[ReaderMoments2752]
+note = "ReaderMoments2752.md"
+missing = "Requires the frozen ProductTimes.tsv outside the checkout"
+
+[ReaderSmallGuard2752]
+note = "ReaderSmallGuard2752.md"
+missing = "Requires the frozen ProductTimes.tsv outside the checkout"
+
+[ReaderOpen2752]
+note = "ReaderOpen2752.md"
+missing = "Requires the S sizes.tsv and window780.tsv outside the checkout"
+
+[ReaderPerModule2752]
+note = "ReaderCalibration2752.md"
+missing = "Requires a pinned project permodule.tsv outside the checkout"
+
+[ReaderReportRepair2752]
+note = "ReaderReportRepair2752.md"
+missing = "Requires the original and pruned minifier trees outside the checkout"
+
+[ReaderReportRescan2752]
+note = "ReaderReportRepair2752.md"
+missing = "Requires the pinned dead3.json and regenerated dtree outside the checkout"
+
+[ReaderSmallBank2752]
+note = "ReaderSmallBank2752.md"
+missing = "Requires the S sizes.tsv, ProductTimes.tsv and weights2.283.tsv outside the checkout"
+
+[ReaderTransferRate2752]
+note = "ReaderTransferRate2752.md"
+missing = "Requires the frozen FullScope refs and new files outside the checkout"
+
+[ReaderTrimUses2752]
+note = "ReaderTrimUses2752.md"
+missing = "Requires the S sizes.tsv and weights2.283.tsv outside the checkout"
+
+[ReaderPrograms2752]
+note = "ReaderPrograms2752.md"
+needs = ["git"]
+commits = ["1ae4bcd6d4d188600f211ec576c11dc47422b052"]
+lines = ["Combined 464dfee66a35f9fb03f5348c218b47d72180c7615d05edf9a8b888b7e79f2c47", "Endpoint 679cf0266411e39f0a266202977aee39647a4723a64511d374e97dc61b726f5f"]
+
+[ReaderStride2752]
+note = "ReaderStride2752.md"
+helper = "ReaderPrograms2752"
+
+[ReaderWidth2752]
+note = "ReaderWidth2752.md"
+helper = "ReaderPrograms2752"
+
+[ReaderCombined2752]
+note = "ReaderCombined2752.md"
+helper = "ReaderPrograms2752"
+
+[ReaderEmpty2752]
+note = "ReaderEmpty2752.md"
+helper = "ReaderPrograms2752"
+
+[ReaderSplitInterval2752]
+note = "ReaderSplitInterval2752.md"
+helper = "ReaderPrograms2752"
+
+[ReaderPrefix2752]
+note = "ReaderPrefix2752.md"
+helper = "ReaderPrograms2752"
+
+[ReaderShiftMerge2752]
+note = "ReaderShiftMerge2752.md"
+helper = "ReaderPrograms2752"
+
+[ReaderGuardContract2752]
+note = "ReaderGuardContract2752.md"
+helper = "ReaderPrograms2752"
+
+[ReaderTen2752]
+note = "ReaderTen2752.md"
+helper = "ReaderPrograms2752"
+
+[ReaderNineteen2752]
+note = "ReaderNineteen2752.md"
+helper = "ReaderPrograms2752"
+
+[ReaderRadix2752]
+note = "ReaderRadix2752.md"
+helper = "ReaderPrograms2752"
+
+[ReaderParityDot2752]
+note = "ReaderParityDot2752.md"
+helper = "ReaderPrograms2752"
+
+[ReaderReverse2752]
+note = "ReaderReverse2752.md"
+helper = "ReaderPrograms2752"
+
+[ReaderRadBill2752]
+note = "ReaderRadBill2752.md"
+helper = "ReaderPrograms2752"
+
+[ReaderEndpoint2752]
+note = "ReaderEndpoint2752.md"
+helper = "ReaderPrograms2752"
+
+[ReaderCenter2752]
+note = "ReaderCenter2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+lines = ["49d66ae4236ff0559db41eee8ac67097671ed08adcb2897063b88e570009689c", "35b41942210285ea33f4f8ecc1334d082659d6ec908cf9d0fba6eb53f93f3e37"]
+
+[ReaderCenterStep2752]
+note = "ReaderCenterStep2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+lines = ["0 28 0 0 21736", "5 336719 314244 199334 16983737"]
+
+[ReaderClip2752]
+note = "ReaderClip2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 5
+sha256 = "d97fdbc80a1508e61fbbdf9d4b9638d9d2a41be98a5f0ddbe8ca6bd4ba3c3fbd"
+
+[ReaderEntrant2752]
+note = "ReaderEntrant2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+lines = ["b2f8b86827aa6118bf3cad36bbcf8b7d524fd1c478aff01edb95515bef401591", "11ddb8328566dffdd94abe51e36a3f875249750148468cf1071311987fb2769b"]
+
+[ReaderChosen2752]
+note = "ReaderChosen2752.md"
+needs = ["git"]
+commits = ["6263f64d0bab010f015a326d050f72f4b62a9686"]
+lines = ["roots 40 33 e8b25048ceca1575f24c0c916262011a859f12e7883f613740087acad0cbc136"]
+
+[ReaderCoverage2752]
+note = "ReaderCoverage2752.md"
+line_count = 6
+sha256 = "23a3f158a8d8be0b6ceeb7cad2b54aa8c391f67341f29d5871c714ad354fe7f8"
+
+[ReaderPilotWindow2752]
+note = "ReaderPilotWindow2752.md"
+line_count = 20
+sha256 = "258dc4ef08e03013d9c8e6ca1ac1f5f116b18f39e12557845da0efabdab7814d"
+
+[ReaderReplayBudget2752]
+note = "ReaderReplayBudget2752.md"
+line_count = 10
+sha256 = "3c11dcb38b1350567e5ef784453cc83e84693bc698dc71a38e9ea56787d32878"
+
+[ReaderEdgePack2752]
+note = "ReaderEdgePack2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+lines = ["69425ef5f0fcd3035c23173fc497084866aef2017eb2e398aa5e08ab51af1a79"]
+
+[ReaderListFold2752]
+note = "ReaderListFold2752.md"
+needs = ["git"]
+commits = ["339386afd172a8757d2d44c12a1465f0d8a734ff"]
+lines = ["Before shared proof and reserve 40096"]
+
+[ReaderKeyTree2752]
+note = "ReaderKeyTree2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+lines = ["1104461 c52c39834297a8c2d1a74b47604611d5aeeb76d840e70d4e9301596789359aeb"]
+
+[ReaderHighBase2752]
+note = "ReaderHighGenerate2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 42
+sha256 = "6a102656aa87af7fd6b11669a76e952141aa566fd12104f5677b4135894afcb8"
+
+[ReaderHighGenerate2752]
+note = "ReaderHighGenerate2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+lines = ["12a13ba60c2a0628810ad88cece0e35f28ffce8738ff83e227ca2a911aee350b"]
+
+[ReaderLevelRegen2752]
+note = "ReaderLevelRegen2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+lines = ["28ad265f6e32510e136e1f645558505d4c1c0ee070d32f43939552f6c002e734"]
+
+[ReaderLoadSelectors2752]
+note = "ReaderLoadCut2752.md"
+needs = ["git"]
+commits = ["cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f"]
+line_count = 144
+sha256 = "fd6cd2d6b63dbb4b59a4987bfd167752de4aaea9295e44a77742073673cc56e4"
+
+[ReaderJobRates2752]
+note = "ReaderJobRates2752.md"
+needs = ["git"]
+commits = ["552d8ff54b644a9497848e1e1f58c4b89a1bd5e2"]
+lines = ["base (1312598, 551.049)"]
+
+[ReaderExtra2752]
+note = "ReaderExtra2752.md"
+needs = ["git"]
+commits = ["552d8ff54b644a9497848e1e1f58c4b89a1bd5e2"]
+lines = ["extended (1793516, 664.465)"]
+
+[ReaderEmptyCuts2752]
+note = "ReaderEmpty2752.md"
+lines = ["Quartets 2003"]
+
+[ReaderGroups2752]
+note = "ReaderMeasureBudget2752.md"
+lines = ["8611fed3f444bdceba41d42ffe5a195c16d749d769f8f36deda7ea4dac500f09 48 77 45376 42912"]
+
+[ReaderEnvelope2752]
+note = "ReaderEnvelope2752.md"
+needs = ["git"]
+commits = ["6263f64d0bab010f015a326d050f72f4b62a9686"]
+lines = ["e6447ad48cbec1ad303d3ca41ff55cdc9406e519c614d30a760a502abfaa9d00"]
+
+[ReaderFine2752]
+note = "ReaderFine2752.md"
+needs = ["git"]
+commits = ["b8ee8499f868fb856f0aab9bf7360bf66f202434"]
+lines = ["4 Counter({'products': 1100909, 'checks': 19448, 'fields': 3432})", "5 Counter({'products': 938981, 'checks': 19448, 'fields': 3432})"]
+
+[ReaderGuard2752]
+note = "ReaderGuard2752.md"
+lines = ["13566 664734 41 1210 4b70e5b0f87b10ac7580bbdde3138579680807b625de9889dd416d1f0ef072a7"]
+
+[ReaderIntervalCuts2752]
+note = "ReaderSplitInterval2752.md"
+lines = ["Quartets 1979"]
+
+[ReaderMetadata2752]
+note = "ReaderMetadata2752.md"
+lines = ["{'groups': 675, 'edges': 5138, 'shifts': 37904, 'quota': 1700, 'cells': 33, 'oldGroups': 13565, 'oldEdges': 143042, 'oldShifts': 1029124} 306e9b914f157478f7e7e121490fb49603a4e294e292784cfb8d48b3e67f9528"]
+
+[ReaderMoment2752]
+note = "ReaderMoment2752.md"
+needs = ["git"]
+commits = ["b8ee8499f868fb856f0aab9bf7360bf66f202434"]
+lines = ["table 62 447"]
+
+[ReaderStepUnits2752]
+note = "ReaderStepUnits2752.md"
+needs = ["git"]
+commits = ["113930c70915d27987adb075cce456f6b809adfa", "782f528e2a6a2cf07d66b548b92e4ff2673d9db5"]
+lines = ["19 45074 59 42", "17 75370 55 25"]
+
+[ReaderGuardCases2752]
+note = "ReaderGuardCases2752.md"
+lines = ["7011 3135 2375 95651a7bce6473da84582f1c64318f4ebe2bd1b796a40744c885764ea4b40769"]
+
+[ReaderJoinRate2752]
+note = "ReaderJoinRate2752.md"
+needs = ["git"]
+commits = ["077168a8b659d52d9a938ddc3794e369ad7d50a0", "113930c70915d27987adb075cce456f6b809adfa"]
+lines = ["Measure 32 16128 42138 113", "Installed 34 17551 72923 90"]
+
+[ReaderOffer2752]
+note = "ReaderOffer2752.md"
+lines = ["{'keys': 16439, 'keyPairs': 766591, 'keyTerms': 421198, 'reads': 1033798, 'offers': 89283, 'pairs': 3347222, 'terms': 1489078} 1e9c0db829352ae54f90451923b4fda7e9b6d8dc8fd59f6263095c4dc2c389ee"]
+
+[ReaderPrefixCuts2752]
+note = "ReaderPrefix2752.md"
+lines = ["868010 755021 112989 109546 24530"]
+
+[ReaderQuartet2752]
+note = "ReaderQuartet2752.md"
+lines = ["4 788 2253 14 252336 374144"]
+
+[ReaderSelector2752]
+note = "ReaderSelector2752.md"
+needs = ["git"]
+commits = ["6263f64d0bab010f015a326d050f72f4b62a9686"]
+lines = ["Counter({'old': 2891669, 'dots': 452600, 'steps': 395195, 'bills': 57405, 'rows': 5336, 'width': 1646, 'cells': 33}) 3d9c0ca60c80157ba171049ff267605f323ecee1f2830e98b952ba54345e9fa4"]
+
+[ReaderShiftMergeCuts2752]
+note = "ReaderShiftMerge2752.md"
+lines = ["447623 395551"]
+
+[ReaderSlices2752]
+note = "ReaderCombined2752.md"
+lines = ["7831 d7a11760344e0d78c2418c1cdb2c8b8577db2cbcbb73f8dea48f4b88f0ebc8c1"]
+
+[ReaderSweep2752]
+note = "ReaderSweep2752.md"
+lines = ["287 5067183"]
+
+[ReaderTradePairs2752]
+note = "ReaderTradePairs2752.md"
+lines = ["C ('tight', 20, 287, 0) 0 pairs", "E ('tight', 0, 287, 0) 8 pairs"]

@@ -35,5 +35,6 @@ for group in ['Measure','Installed']:
         factor=.5 if join else 1
         units+=n*factor
         bytes_est+=n*round({'S':504,'M':781}[level]*factor)
+    print(group,format(units,'g'),bytes_est,layout,sum(d.values()))
     print(group,levels,d,units,bytes_est,raw,layout,sum(d.values()))
 assert not sizes

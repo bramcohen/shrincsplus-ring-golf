@@ -44,6 +44,7 @@ def audit(shape,b):
             steps['maxBits']=max(steps['maxBits'],value.bit_length())
             assert raw==value and 0<=value<1<<(768*(1+k+m))
             digest.update(value.to_bytes((k+m+1)*96,'little'))
+    print(digest.hexdigest())
     print(shape,len(t),len(groups),len(groups[0]),steps,digest.hexdigest(),flush=True)
 
 if __name__=='__main__':

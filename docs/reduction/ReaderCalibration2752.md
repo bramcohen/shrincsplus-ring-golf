@@ -214,3 +214,5 @@ Every control total fell by 17110 B. The original comparison
 on 92842 B now rounds to 85179 B. The direct 24-file measurement
 is unchanged at 85197 B. This is an inventory check with no
 change to either census row.
+
+Recompute the layout table with scripts/ReaderCalibrationLayout2752.py.

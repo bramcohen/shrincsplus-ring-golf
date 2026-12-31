@@ -44,3 +44,4 @@ for q in range(9,28):
                     assert seen.setdefault(tag,z)==z==v
                     digest.update(f'{q} {k} {d} {h} {w} {z:x}\n'.encode())
 print(stats,len(seen),sum(t[0]==0 for t in seen),digest.hexdigest())
+print(stats['full'],stats['scalar'],stats['column'],digest.hexdigest())

@@ -52,3 +52,4 @@ for q,u in [(q,16) for q in range(9,28)]+[(q,32) for q in range(12,26)]:
   stats['rows']+=rows
 assert stats['distinct']+stats['adjacent']==stats['all']
 print(stats)
+print(stats['original3'],stats['count3'])

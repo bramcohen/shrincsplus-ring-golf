@@ -30,6 +30,7 @@ def audit(shape):
             if shape==0 and m:
                 assert not value
             digest.update(value.to_bytes((k+m+1)*96,'little'))
+    print(digest.hexdigest())
     print(shape,len(t),len(groups),sum(v==0 for v in t.values()),steps,digest.hexdigest(),flush=True)
 
 for shape in range(4):

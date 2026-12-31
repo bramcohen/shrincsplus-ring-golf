@@ -65,3 +65,5 @@ for width in [2,3,5,6,10,15,30]:
         assert got==pack(tab) and got.bit_length()<=325*168
         assert [got>>(325*t)&((1<<325)-1) for t in range(168)]==tab
     print(width,values,total,largest,607420-total,digest.hexdigest())
+    if width==3:
+        print(width,total,largest,607420-total,digest.hexdigest())
