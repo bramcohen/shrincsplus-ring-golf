@@ -22,3 +22,35 @@ subset only. Private names, syntax and interactions between declarations
 from sibling modules still need validation on the full graph. In
 particular, a helper containing unrelated heavyweight checks can exceed
 the memory allowance even when each check passed separately.
+
+## Reproduction
+
+Run from the low16 tree with the four supplemental source directories
+in queue order. The output directory must be empty. The optional JSON
+index belongs outside it.
+
+```sh
+python3 -I -B generators/ReaderPack41.py "$out" "$recovered" "$unversioned" "$handover" "$excluded" --index "$index"
+```
+
+Pilot root ReaderPack41E519 covers 50 helpers, 596 members, 2299366
+bytes and 1055 axiom report directives. The ordered member lists agree
+with the raw Pack41 reference for all fifty entries. The digest below
+is SHA256 over the concatenation in numeric entry order of each file's
+lowercase SHA256, two spaces, the filename and a newline.
+
+```
+af08294ccebc1ac4ecd6e8d82e4ad736d94851aaa6909ebc132f4ebcfa5536d1
+```
+
+There is one exception to body preservation. In PrepaidD, CreditAudit
+and History the scanner matches the substring extern in two binder
+names. Rename external to hAliasCharge and externalMass to aliasChargeMass
+including bound occurrences. This changes only entry 299. The scanner
+reports zero hits after the rename. The pilot has no local notation
+lines and therefore does not test that part of the full tree. The
+generator retains those lines in their original member scope.
+
+| Row | Evidence | Stage | Owner | Risk | Source | μG | Bytes | Seconds |
+|---|---|---|---|---|---|---:|---:|---:|
+| W21.211 | Pack41 pilot pending queue, no forecast credit | 2 | astra-w21 | high | ReaderPackPilot2752.md | 0 | 0 | 0 |
