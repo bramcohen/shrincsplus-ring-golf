@@ -24,7 +24,7 @@ def atTree (s : MachineState) (j : ℕ) (p : Word) : Tree → Prop
 def atPair (s : MachineState) (a : Tree × Tree) : Prop :=
   atTree s 2 (s.getReg .x17) a.1 ∧ atTree s 3 (s.getReg .x18) a.2
 
-private theorem tree_mem {s t : MachineState} {j : ℕ} {p : Word} {a : Tree}
+theorem tree_mem {s t : MachineState} {j : ℕ} {p : Word} {a : Tree}
     (mem : ∀ q, t.getMem q = s.getMem q) (h : atTree s j p a) : atTree t j p a := by
   induction a generalizing j p with
   | low v k n =>
@@ -116,6 +116,7 @@ theorem atPickH {s : MachineState} {H : Heap} {j i f : ℕ}
       exact ⟨rfl,lo,by omega,a.lo,a.hi,ih (by omega) (by omega) room' ok.1,
         ih (by omega) (by omega) (by rw [Nat.add_mul]; omega) ok.2⟩
 
+#print axioms tree_mem
 #print axioms atPair.move
 #print axioms atPick
 #print axioms atPickH
