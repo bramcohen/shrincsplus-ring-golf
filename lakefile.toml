@@ -4730,6 +4730,8 @@ globs = [
   "SignLogCapChildSharedClear2752",
   "SignLogCapChildSharedColumn2752",
   "SignLogCapChildSharedColumns2752",
+  "SignLogCapChildSharedEntry2752",
+  "SignLogCapChildSharedLaunch2752",
   "SignLogCapChildSharedLink2752",
   "SignLogCapChildSharedMeta2752",
   "SignLogCapChildSharedOwner2752",
