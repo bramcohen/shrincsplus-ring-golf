@@ -400,9 +400,9 @@ estimate uses the difference 53,042,366 − 52,504,112 from
 
 | Group | Family | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---:|---:|---|
-| G0 | Allocation | — | 28520448 · S 53042366 | 30600 · C 142875 | 10 target | 0 μG / ? s / −538254 B · window bundling |
+| G0 | Allocation | — | 28520448 · S 53042366 | 30600 · C 142875 | 10 target | spend · 0 μG / ? s / −538254 B · window bundling |
 | G1 | FinalPProduct | — | 7340032 · S 13809798 | 6500 · C 125184 | 10 target | — |
-| G1.1 | Product cells excluding guard bundles | — | 3932160 · S 8321647 | 4000 · C 89206 | 10 target | 0 μG · pack comparisons, savings ? |
+| G1.1 | Product cells excluding guard bundles | — | 3932160 · S 8321647 | 4000 · C 89206 | 10 target | spend · 0 μG · pack comparisons, savings ? |
 | G1.1.1 | Load 6 width 16 · 1.6.2.1 | — | 98304 · S 386581 | 100 | 10 target | — |
 | G1.1.2 | Load 7 width 16 · 1.6.2.2 | — | 98304 · S 74108 | 100 · C 516 | 10 target | — |
 | G1.1.3 | Load 8 width 16 · 1.6.2.3 | — | 98304 · S 97123 | 100 · C 724 | 10 target | — |
@@ -506,7 +506,7 @@ estimate uses the difference 53,042,366 − 52,504,112 from
 | G1.3.19 | Shared bank for load 25 | — | 12288 · S 10770 | 20 · C 88 | 10 target | — |
 | G1.3.20 | Shared bank for load 26 | — | 12288 · S 10770 | 20 · C 161 | 10 target | — |
 | G1.3.21 | Shared bank for load 27 | — | 12288 · S 10770 | 20 · C 150 | 10 target | — |
-| G1.4 | Scalar checks | — | 262144 · S 85428 | 400 · C 8344 | 10 target | 0 μG · fold scalar checks, savings ? |
+| G1.4 | Scalar checks | — | 262144 · S 85428 | 400 · C 8344 | 10 target | spend · 0 μG · fold scalar checks, savings ? |
 | G1.5 | Rank certificates and bridges | — | 655360 · S 897187 | 320 · model 3083.94 s | 10 target · model 6.411 GiB | — |
 | G1.6 | FullLow and EBank | — | 1433600 · S 1845398 | 620 · C 2719 | 10 target | — |
 | G1.7 | Dispatch and shared Product lemmas | — | 471040 · S 1128624 | 340 · C 93 | 10 target | — |
@@ -530,7 +530,7 @@ estimate uses the difference 53,042,366 − 52,504,112 from
 | G5.3 | History, tags and readout | @6.2 | 524288 · S 283189 | 600 · model 2846.10 s | 10 target · model 8.930 GiB | — |
 | G6 | Late bill | @6.3 | 1572864 | 2100 | 10 target | — |
 | G6.1 | Direct | @6.3 | 524288 | 600 | 10 target | — |
-| G6.2 | Incomplete | @6.3 | 786432 | 1200 · model 10080 s | 10 target · model 8.3 GB lane | +27.15 μG / −5040 s / 0 B · D8→16 model |
+| G6.2 | Incomplete | @6.3 | 786432 | 1200 · model 10080 s | 10 target · model 8.3 GB lane | spend · +27.15 μG / −5040 s / 0 B · D8→16 model |
 | G6.3 | WalkGuardGrid and totals | @6.3 | 262144 | 300 | 10 target | — |
 | G7 | Signer | — | 2097152 · S 465981 | 1400 | 10 target | — |
 | G7.1 | A5 and lower builders | — | 917504 | 600 | 10 target | — |
@@ -616,35 +616,36 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | Step | Scope | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---:|---:|---|
 | 2 | Physical cache and menu for the installed reader, including success transport to lookup and to compatible signing trials | 0 | 470541 | 2975.53 | 10 | — |
-| 2.4.3 | Construct a synchronized owner induction with two answer functions | 0 | @2 | @2 | @2 | +0 μG / −66 s / −24000 B · reuse traversal with two tip rules |
+| 2.4.3 | Construct a synchronized owner induction with two answer functions | 0 | @2 | @2 | @2 | spend · +0 μG / −66 s / −24000 B · reuse traversal with two tip rules |
 | 3 | Close hH1 by LargePort.heavy_of_retained with 10^6 × largeBill coreHeavy ≤ 71358/100 | 711.717263898 | 14928558 | 13760 | ? | — |
 | 3.1 | sweepRetained for 78 live rows q ≥ 46 including sweepCharge | 5.039516449 | 273951 | 1220 | 0.0095 | — |
-| 3.1.3 | Compute the eight disjoint exit brackets at fixed endpoint prices | @3.1 | @3.1 | @3.1 | @3.1 | +0.048457 μG / −703 s / +4096 B · 287 sweep brackets, alternatives in HeavyTrades |
+| 3.1.3 | Compute the eight disjoint exit brackets at fixed endpoint prices | @3.1 | @3.1 | @3.1 | @3.1 | spend · +0.048457 μG / −703 s / +4096 B · 287 sweep brackets, alternatives in HeavyTrades ↔ buy · −49772 ticks / +309 s / 0 B · refine 287 to 435 |
 | 3.2 | firstRetained for 51 live rows q < 46 summing j < 26 with spillS | 372.402800560 | 12653262 | 9302 | 6.15 | — |
-| 3.2.3.1 | Supply Tables.front for every endpoint and supported flag at j < 36 | @3.2 | @3.2 | @3.2 | @3.2 | +0.000003 μG / −1170 s / −268230 B · merge (13,33] in both rows, omit rates 50/52/53 |
-| 3.2.3.2 | Supply Tables.middle on the same domain for every j < s < 36 | @3.2 | @3.2 | @3.2 | @3.2 | +0 μG / −0 s / −713310 B · donor dictionary by date |
-| 3.2.3.2.5 | Check the eleven SelCheck polynomial tables at their exact coverages | @3.2 | @3.2 | @3.2 | @3.2 | +0 μG / −0 s / −2024184 B · selection term dictionary |
-| 3.2.4 | Pass from firstOriginal to firstPrice by saving 1518252 ticks in the split cell | @3.2 | @3.2 | @3.2 | @3.2 | +1.476013 μG / −60 s / −0 B · drop split including middle, compare to tight split |
+| 3.2.3.1 | Supply Tables.front for every endpoint and supported flag at j < 36 | @3.2 | @3.2 | @3.2 | @3.2 | spend · +0.000003 μG / −1170 s / −268230 B · merge (13,33] in both rows, omit rates 50/52/53 |
+| 3.2.3.2 | Supply Tables.middle on the same domain for every j < s < 36 | @3.2 | @3.2 | @3.2 | @3.2 | spend · +0 μG / −0 s / −713310 B · donor dictionary by date |
+| 3.2.3.2.5 | Check the eleven SelCheck polynomial tables at their exact coverages | @3.2 | @3.2 | @3.2 | @3.2 | spend · +0 μG / −0 s / −2024184 B · selection term dictionary |
+| 3.2.4 | Pass from firstOriginal to firstPrice by saving 1518252 ticks in the split cell | @3.2 | @3.2 | @3.2 | @3.2 | spend · +1.476013 μG / −60 s / −0 B · drop split including middle, compare to tight split ↔ buy · −1547711 ticks / +60 s / 0 B · tight split from unsplit |
 | 3.3 | middleRetained via FirstSource.middle on j ∈ [26,36) for 51 live rows without spill | 8.856187821 | @3.4 | ? | ? | — |
-| 3.4 | finalDate via RouteDigits.final_of_paired for 408 unrestricted date cells | 225.802865029 | 2001345 | 3238 | 3.59 | +0 μG / −62 s / −1024 B · 2 GiB fallback vs aligned fours |
-| 3.4.4 | Supply checks with one common cut per row for all eight pairedTicks caps | @3.4 | @3.4 | @3.4 | @3.4 | +0.708087 μG / −48 s / −0 B · raise four projected cuts by two |
+| 3.4 | finalDate via RouteDigits.final_of_paired for 408 unrestricted date cells | 225.802865029 | 2001345 | 3238 | 3.59 | spend · +0 μG / −62 s / −1024 B · 2 GiB fallback vs aligned fours |
+| 3.4.4 | Supply checks with one common cut per row for all eight pairedTicks caps | @3.4 | @3.4 | @3.4 | @3.4 | spend · +0.708087 μG / −48 s / −0 B · raise four projected cuts by two |
 | 3.5 | Assemble the four estimates with heavy_of_retained | 99.615894040 | ? | ? | ? | — |
-| 4 | Realize the source law, common exterior, free completions, live fees and physical lookup on one installed population | 0 | 502048 | 4595.54 | 10 | 0 μG / −429.80 s / −80722 B · common AtPair receipt |
+| 4 | Realize the source law, common exterior, free completions, live fees and physical lookup on one installed population | 0 | 502048 | 4595.54 | 10 | spend · 0 μG / −429.80 s / −80722 B · common AtPair receipt |
 | 5 | Instantiate the nonce, service and verifier inputs of installedPath2752_place_pop for the switched programs | 0 | 791701 | 7108.21 | 10 | — |
-| 5.10.2.3 | Compare 215 files totaling 791701 bytes to 512 KiB with conditional direct rows and shared setup savings | 0 | @5 | @5 | @5 | +0 μG / −319.49 s / −81671 B · direct rows and shared setup |
+| 5.10.2.3 | Compare 215 files totaling 791701 bytes to 512 KiB with conditional direct rows and shared setup savings | 0 | @5 | @5 | @5 | spend · +0 μG / −319.49 s / −81671 B · direct rows and shared setup |
 | 6 | Supply all three prices to the implication at 6.4 | 10375 | 40529261 | 75687 | 7.2 | — |
-| 6.1 | Supply both numerator families to retain_of_numerators for ∑ retainedAt ≤ 1136.123 | 1136 | 1818374 | 65767 | 7 | — |
-| 6.1.2 | DirectNumerators for t=q−1 from final_sound.1 and 6.1.4 | 1016.573717 | @6.1 | 1314 | @6.1 | +0.028091 μG / −168 s / +20000 B · open ranks from six entrants |
-| 6.1.3 | WalkNumerators for t=q−1 from final_sound.2 and 6.1.4 | 113.464697411 | 523775 | 64453 | 7 | +2 μG / −63244 s / +95000 B · broad rank envelope and one late entrant |
+| 6.1 | Supply both numerator families to retain_of_numerators for ∑ retainedAt ≤ 1136.123 | 1136 | 1818374 | 65767 | 7 | buy · −4.579066021 μG / +2 s / +4096 B · retain sum before weakening |
+| 6.1.2 | DirectNumerators for t=q−1 from final_sound.1 and 6.1.4 | 1016.573717 | @6.1 | 1314 | @6.1 | spend · +0.028091 μG / −168.117936 s / +20000 B · open ranks from six entrants |
+| 6.1.3 | WalkNumerators for t=q−1 from final_sound.2 and 6.1.4 | 113.464697411 | 523775 | 64453 | 7 | spend · +2 μG / −63243.93168 s / +95000 B · broad rank envelope and one late entrant |
 | 6.1.3.1 | walk_checked converts WalkChecks to FixedUnit.total ≤ firstLimit | @6.1.3 | @6.1 | @6.1.3 | @6.1 | REJECTED · WalkCombinedAge 21301 s loops vs 1100 s, no savings credited |
-| 6.1.3.2 | All active finalWidths conjuncts by load and width | @6.1.3 | 523775 | 64453 | 7 | +0.14 μG / −443 s / +25000 B · terminal panel pooling at seven |
-| 6.2 | joint gives 2^20·totalCost exactRows ≤ 2530580843 via ticketJoint at 4271/2 | 2135.5 | 22533051 | 3920 | 7.2 | +47 μG / −42 s / −15000 B · strict binary profile |
-| 6.2.3.2 | Bound W·pairY / ((16·2^k)^q·2^200) by cs75 over 75 pairs | 2117.889636039734 | @6.2 | @6.2 | @6.2 | +0 μG / −14 s / +0 B · drop splits instead of binary profile |
+| 6.1.3.2 | All active finalWidths conjuncts by load and width | @6.1.3 | 523775 | 64453 | 7 | spend · +0.14 μG / −443.34255 s / +25000 B · terminal panel pooling at seven |
+| 6.2 | joint gives 2^20·totalCost exactRows ≤ 2530580843 via ticketJoint at 4271/2 | 2135.5 | 22533051 | 3920 | 7.2 | spend · +47 μG / −42.53485 s / −15000 B · strict binary profile |
+| 6.2.3 | price gives 257·exactSum f ≤ 572283269120 | @6.2 | @6.2 | @6.2 | @6.2 | spend · +0.961780548095703125 μG / −13.33428 s / +4096 B · 27 removals ↔ buy · −6285115 ticks / +2 s / +4096 B · strict pair ceilings |
+| 6.2.3.2 | Bound W·pairY / ((16·2^k)^q·2^200) by cs75 over 75 pairs | 2117.889636039734 | @6.2 | @6.2 | @6.2 | spend · +0 μG / −13.65260 s / +0 B · drop splits instead of binary profile |
 | 6.3 | late via Uniform2752LatePort.lateSum2752 gives lateSum ≤ 1144 | 1144 | 16177836 | 6000 | 6 | — |
-| 6.3.1.1 | lateDirect2752 uses Six.weighted to give pooled direct ≤ 723609753 | 690.0880365371704 | @6.3 | @6.3 | @6.3 | +0 μG / +13 s / −808473 B · lossless exponent predictor on shared banks |
-| 6.3.1.1.2 | LateDirectChecked.verified via from_loads bounds acrossDates by directFee for q≥7 | 674.5101623535156 | @6.3 | @6.3 | @6.3 | +0 μG / +0 s / −162088 B · nine stored mantissa bits after prediction |
+| 6.3.1.1 | lateDirect2752 uses Six.weighted to give pooled direct ≤ 723609753 | 690.0880365371704 | @6.3 | @6.3 | @6.3 | spend · +0 μG / +12.96620 s / −808473 B · lossless exponent predictor on shared banks |
+| 6.3.1.1.2 | LateDirectChecked.verified via from_loads bounds acrossDates by directFee for q≥7 | 674.5101623535156 | @6.3 | @6.3 | @6.3 | spend · +0 μG / +0 s / −162088 B · nine stored mantissa bits after prediction |
 | 7 | Assemble the reader and companion certificate from the installed signer fields | — | @G7 | @G7 | @G7 | — |
-| 7.8.5.5 | Bound the actual fresh charge by the HT2 account using all four conditional laws | — | @G7.2 | @G7.2 | @G7.2 | 0 μG / −39 s / −2144396 B · exact row runs and endpoint checks, scenario at 3e8401093 |
+| 7.8.5.5 | Bound the actual fresh charge by the HT2 account using all four conditional laws | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −39 s / −2144396 B · exact row runs and endpoint checks, scenario at 3e8401093 |
 
 Section 2 at `b338fc2e1` on `bramcohen/astra-w19-supplier` uses
 ReaderPhysicalBudget2752. The 2,975.53 s figure is a sensitivity

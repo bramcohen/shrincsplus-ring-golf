@@ -36,7 +36,7 @@ in the census. No proposed saving counts toward a passed gate.
 3. **Evaluate the joint Walk option against its own baseline.**
    The W7 projection combines disjoint broad and terminal loops.
    Its broad cost alone after the change is 1208.41632 s,
-   above the G4.2 target of 1100 s. The modeled 63687.34255 s
+   above the G4.2 target of 1100 s. The modeled 63687.27423 s
    reduction is relative to dense loops. It cannot be subtracted
    from the projected clean run. Use the separate direct change
    6.1.2 with W7 only under the joint budget check below.
@@ -55,7 +55,48 @@ for screening only. Ratios use decimal division before display
 rounding. An option with zero price has no finite ratio.
 Run [the script](scripts/TradeRanks2752.py) with
 `python3 -I -B docs/reduction/scripts/TradeRanks2752.py` to
-regenerate the following three tables.
+regenerate the following tables.
+
+## Buying margin to finance a different change
+
+The two directions compare alternative proofs of the same bound.
+The split purchase starts with both endpoints present and **no
+split**. Its exact gain is 390492639 + 9286386 + 21242 − 388974387
+− 9278169 = 1547711 ticks. The ledger already uses the split.
+Tightening that entry alone yields only 1526469 ticks. The three
+sweep purchases start at **287 brackets**, both endpoints and the
+split retained. Subtract the new cap from 5335126 and the new time
+saving from 703. Each keeps the same 4096 B interpreter allowance.
+There is no such purchase against 624. These are alternative starting
+points, never additive credits. H345 and H565 denote the destination
+in the buy table. See NonceTradesAudit2752 at f00f24615.
+
+For each buy the script tests independent positive spends in its own
+bill. The split can fund a changed sweep, an endpoint or projected
+cuts. A finer sweep can fund an endpoint, cuts or split removal.
+The endpoint price is 3 or 36688 ticks. The cut price is 742482.
+Use integer heavy ticks, never a negated rounded quote. Subtract
+the added time and source from the savings. Keep a pair exactly
+when the remaining margin and both savings are nonnegative and
+some resource improves strictly. Addition of the two inequalities
+then keeps the original cap, conditional on the common physical
+premises and changed supplier proofs. Each row is a separate choice.
+Endpoint 20 dominates 13 for every listed buy.
+
+LowBillMix2752 at d4db32c43 and LowBillROI2752 at 06c5aa641
+on bramcohen/astra-w17-census use F = 1136, J = 2135.5 and
+L = 1144 before the balance lemma. Test retaining the actual F
+or taking strict pair ceilings against direct, broad or joint Walk
+changes. Only the F purchase also permits changing the interior.
+The 27 removals replace the strict ceilings. Both low purchases cost
+4096 B so neither alone offsets a positive-source spend. The 47 μG
+binary option exceeds either gain. Include 783.47969 s of omitted
+fees when comparing Walk to the dense baseline. No low pair passes.
+Adding both late changes to strict ceilings and direct gives a
+conditional package saving 946465 B and 153.151736 s while buying
+5.99395275115966796875 − 0.028091 μG. This needs the 2088019 B
+shared banks. With fees the modeled direct and joint Walk residual
+alone is 2694.082932 s, still over 1400 s.
 
 ### Savings in s per μG
 
@@ -63,20 +104,21 @@ regenerate the following three tables.
 |---|---|---:|---:|---:|---:|
 | 3.2.3.1 | merge (13,33] in both rows, omit rates 50/52/53 | 0.000003 | 1,170 | 268,230 | 390,000,000.00 |
 | H435 | 435 sweep brackets | 0.000990 | 394 | -4,096 | 397,979.80 |
-| W7 | Joint rank, hot cap and panel 7 | 0.924123373 | 63,687.34255 | -120,000 | 68,916.49 |
+| W7 | Joint rank, hot cap and panel 7 | 0.924123373 | 63,687.27423 | -120,000 | 68,916.42 |
 | H345 | 345 sweep brackets | 0.009853 | 582 | -4,096 | 59,068.30 |
 | H13 | Drop endpoint 13 | 0.0349884033203125 | 1,170 | 265,119 | 33,439.65 |
-| 6.1.3 | broad rank envelope and one late entrant | 2 | 63,244 | -95,000 | 31,622.00 |
+| 6.1.3 | broad rank envelope and one late entrant | 2 | 63,243.93168 | -95,000 | 31,621.97 |
 | 3.1.3 | 287 sweep brackets, alternatives in HeavyTrades | 0.048457 | 703 | -4,096 | 14,507.71 |
 | H265 | 265 sweep brackets | 0.097353 | 748 | -4,096 | 7,683.38 |
-| 6.1.2 | open ranks from six entrants | 0.028091 | 168 | -20,000 | 5,980.56 |
-| 6.1.3.2 | terminal panel pooling at seven | 0.14 | 443 | -25,000 | 3,164.29 |
+| 6.1.2 | open ranks from six entrants | 0.028091 | 168.117936 | -20,000 | 5,984.76 |
+| 6.1.3.2 | terminal panel pooling at seven | 0.14 | 443.34255 | -25,000 | 3,166.73 |
 | H221 | 221 sweep brackets | 0.493100 | 840 | -4,096 | 1,703.51 |
 | H194 | 194 sweep brackets | 1.786750 | 896 | -4,096 | 501.47 |
 | 10.7.6.2 | D8→16 model | 27.15 | 5,040 | 0 | 185.64 |
 | 3.4.4 | raise four projected cuts by two | 0.708087 | 48 | 0 | 67.79 |
 | 3.2.4 | drop split including middle, compare to tight split | 1.476013 | 60 | 0 | 40.65 |
-| 6.2 | strict binary profile | 47 | 42 | 15,000 | 0.89 |
+| 6.2.3 | 27 removals | 0.961780548095703125 | 13.33428 | -4,096 | 13.86 |
+| 6.2 | strict binary profile | 47 | 42.53485 | 15,000 | 0.90 |
 
 ### Savings in B per μG
 
@@ -84,19 +126,20 @@ regenerate the following three tables.
 |---|---|---:|---:|---:|---:|
 | 3.2.3.1 | merge (13,33] in both rows, omit rates 50/52/53 | 0.000003 | 1,170 | 268,230 | 89,410,000,000.00 |
 | H13 | Drop endpoint 13 | 0.0349884033203125 | 1,170 | 265,119 | 7,577,339.20 |
-| 6.2 | strict binary profile | 47 | 42 | 15,000 | 319.15 |
+| 6.2 | strict binary profile | 47 | 42.53485 | 15,000 | 319.15 |
 | 3.2.4 | drop split including middle, compare to tight split | 1.476013 | 60 | 0 | 0.00 |
 | 3.4.4 | raise four projected cuts by two | 0.708087 | 48 | 0 | 0.00 |
 | 10.7.6.2 | D8→16 model | 27.15 | 5,040 | 0 | 0.00 |
 | H194 | 194 sweep brackets | 1.786750 | 896 | -4,096 | -2,292.43 |
+| 6.2.3 | 27 removals | 0.961780548095703125 | 13.33428 | -4,096 | -4,258.77 |
 | H221 | 221 sweep brackets | 0.493100 | 840 | -4,096 | -8,306.63 |
 | H265 | 265 sweep brackets | 0.097353 | 748 | -4,096 | -42,073.69 |
-| 6.1.3 | broad rank envelope and one late entrant | 2 | 63,244 | -95,000 | -47,500.00 |
+| 6.1.3 | broad rank envelope and one late entrant | 2 | 63,243.93168 | -95,000 | -47,500.00 |
 | 3.1.3 | 287 sweep brackets, alternatives in HeavyTrades | 0.048457 | 703 | -4,096 | -84,528.55 |
-| W7 | Joint rank, hot cap and panel 7 | 0.924123373 | 63,687.34255 | -120,000 | -129,852.79 |
-| 6.1.3.2 | terminal panel pooling at seven | 0.14 | 443 | -25,000 | -178,571.43 |
+| W7 | Joint rank, hot cap and panel 7 | 0.924123373 | 63,687.27423 | -120,000 | -129,852.79 |
+| 6.1.3.2 | terminal panel pooling at seven | 0.14 | 443.34255 | -25,000 | -178,571.43 |
 | H345 | 345 sweep brackets | 0.009853 | 582 | -4,096 | -415,710.95 |
-| 6.1.2 | open ranks from six entrants | 0.028091 | 168 | -20,000 | -711,971.81 |
+| 6.1.2 | open ranks from six entrants | 0.028091 | 168.117936 | -20,000 | -711,971.81 |
 | H435 | 435 sweep brackets | 0.000990 | 394 | -4,096 | -4,137,373.74 |
 
 ### Zero additional μG, ordered by saved bytes
@@ -109,7 +152,7 @@ regenerate the following three tables.
 | S2 G1.1 | Indexed rawRad | 1,406,363 | — |
 | S3 G0 | Trim standalone narrative in submission copy | 1,200,000 | — |
 | S4 G9.8 | Share Eval and CachedRows constants | 1,192,231 | — |
-| 6.3.1.1 | lossless exponent predictor on shared banks | 808,473 | -13 |
+| 6.3.1.1 | lossless exponent predictor on shared banks | 808,473 | -12.96620 |
 | 3.2.3.2 | donor dictionary by date | 713,310 | 0 |
 | S5 G1.6 | Rebuild FullLow | 653,039 | — |
 | S6 G9.3 | Compact EndExact78 | 640,097 | — |
@@ -123,16 +166,41 @@ regenerate the following three tables.
 | 4 | common AtPair receipt | 80,722 | 429.80 |
 | 2.4.3 | reuse traversal with two tip rules | 24,000 | 66 |
 | 3.4 | 2 GiB fallback vs aligned fours | 1,024 | 62 |
-| 6.2.3.2 | drop splits instead of binary profile | 0 | 14 |
+| 6.2.3.2 | drop splits instead of binary profile | 0 | 13.65260 |
 | V1 | 81 files in 1 batches | 0 | 460.8 |
 | V3 | 81 files in 3 batches | 0 | 449.28 |
 | V9 | 81 files in 9 batches | 0 | 414.72 |
 | V27 | 81 files in 27 batches | 0 | 311.04 |
 | Vcopy | Narrow CopyHigh | 0 | 120.11 |
+| Vwide | Wider CopyHigh cut | 0 | 258.01 |
 | Vrow | Closed form for Forward.unpack_row | 0 | 3.61 |
 | H565 | 565 sweep brackets | -4,096 | 123 |
 
-By positive time estimate, the zero-cost order is V1 (460.8 s), V3 (449.28 s), 4 (429.80 s), V9 (414.72 s), 5.10.2.3 (319.49 s), V27 (311.04 s), H565 (123 s), Vcopy (120.11 s), 2.4.3 (66 s), 3.4 (62 s), 7.8.5.5 (39 s), 6.2.3.2 (14 s), Vrow (3.61 s).
+By positive time estimate, the zero-cost order is V1 (460.8 s), V3 (449.28 s), 4 (429.80 s), V9 (414.72 s), 5.10.2.3 (319.49 s), V27 (311.04 s), Vwide (258.01 s), H565 (123 s), Vcopy (120.11 s), 2.4.3 (66 s), 3.4 (62 s), 7.8.5.5 (39 s), 6.2.3.2 (13.65260 s), Vrow (3.61 s).
+
+### Purchases by margin per added second
+
+| Buy | Alternative | μG bought | Added s | Added B | μG/s | μG/B |
+|---|---|---:|---:|---:|---:|---:|
+| 6.2.3 | strict pair ceilings | 5.99395275115966796875 | 2 | 4096 | 2.996976376 | 0.001463367 |
+| 6.1 | retain sum before weakening | 4.579066021 | 2 | 4096 | 2.289533010 | 0.001117936 |
+| 3.2.4 | tight split from unsplit | 1.47601222991943359375 | 60 | 0 | 0.024600204 | — |
+| H345 | refine 287 to 345 | 0.03860378265380859375 | 121 | 0 | 0.000319040 | — |
+| 3.1.3 | refine 287 to 435 | 0.047466278076171875 | 309 | 0 | 0.000153613 | — |
+| H565 | refine 287 to 565 | 0.0484561920166015625 | 580 | 0 | 0.000083545 | — |
+
+### Compatible pairs with a net saving
+
+| Buy | Spend | Ticks left | Net saved s | Net saved B |
+|---|---|---:|---:|---:|
+| 3.2.4 | 3.2.3.1 | 1,547,708 | 1,110 | 268,230 |
+| H345 | 3.2.3.1 | 40,476 | 1,049 | 268,230 |
+| 3.1.3 | 3.2.3.1 | 49,769 | 861 | 268,230 |
+| H565 | 3.2.3.1 | 50,807 | 590 | 268,230 |
+| 3.2.4 | H13 | 1,511,023 | 1,110 | 265,119 |
+| H345 | H13 | 3,791 | 1,049 | 265,119 |
+| 3.1.3 | H13 | 13,084 | 861 | 265,119 |
+| H565 | H13 | 14,122 | 590 | 265,119 |
 
 ## Alternatives and audit trail
 
@@ -180,6 +248,8 @@ By positive time estimate, the zero-cost order is V1 (460.8 s), V3 (449.28 s), 4
   120.11 · 9/81 ≈ 13.35 additional seconds remain in the
   linear import model. Choose a single batch count. The
   3.61 s field-read proposal is half of 9.32 − 2.10.
+  Vwide uses NonceVerifierCone2752 at 3d0792965 for 174 names
+  in S. It replaces Vcopy and assumes no global source saving.
   Reject the uniform tail bound. Dividing the alignment
   congruence by eight gives 1 + 5i ≡ 0 mod 8, so five of
   36 tails save eight cycles each. The uniform replacement
