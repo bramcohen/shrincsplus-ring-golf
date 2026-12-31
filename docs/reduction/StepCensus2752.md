@@ -2,7 +2,7 @@
 
 **5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 81 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 77 steps at stages 0–3 still block it.
 
 **Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 81 |
+| Blocking steps | 0 | 0 | 0 | 77 |
 
 ## Resource totals
 
@@ -71,8 +71,8 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 124 | 124 |
-| 3 | Paper written | 81 | 0 | 81 |
-| 4 | Paper audited | 2664 | 0 | 2664 |
+| 3 | Paper written | 77 | 0 | 77 |
+| 4 | Paper audited | 2668 | 0 | 2668 |
 | 5 | Lean written | 1444 | 0 | 1444 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
@@ -4458,12 +4458,12 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 8.2.5.2 | Take d.top from that installation for the successful scan equation | 8.2.5 | 5 | W12 | low | S | R9aPaymentPanel2752 at `1b70ad8cc` InstalledAt.top | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.3 | Obtain Genuine for the labels at the same inverse member given the exposure hypotheses | 8.2.5 | 4 | W12 | low | S | bramcohen/astra-w21-measure `1b70ad8cc` ReaderLookupSupport2752 §6 and 4.5.3 · [IssuedStage2752](IssuedStage2752.md) 55c0a5479 conditional audit with ReaderLookupSupport2752 122f4b7af | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.4 | Use one traced OnIssued witness per kept output given a fixed catalog and the field comparisons | 8.2.5 | 4 | W12 | low | S | bramcohen/astra-w21-measure `1b70ad8cc` ReaderLookupSupport2752 §§7–9 and 4.5.4 · [IssuedStage2752](IssuedStage2752.md) 55c0a5479 conditional audit with ReaderLookupSupport2752 122f4b7af | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.5.4.1 | Obtain the catalog lookup at the issued key given normalized records of all selected paths | 8.2.5.4 | 3 | W12 | high | M | ReaderLookupSupport2752 §§8–11 at bramcohen/astra-w21-measure `47df30acd` and 4.5.4 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.5.4.1 | Obtain the catalog lookup at the issued key given normalized records of all selected paths | 8.2.5.4 | 4 | W12 | high | M | ReaderLookupSupport2752 §§8–11 at bramcohen/astra-w21-measure `47df30acd` and 4.5.4 · [IssuedRecords2752](IssuedRecords2752.md) (conditional) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.4.2 | Use Matches at the traced retained record given its numeric projections | 8.2.5.4 | 4 | W12 | high | M | ReaderLookupSupport2752 §§8–11 at bramcohen/astra-w21-measure `47df30acd` and 4.5.4 · [IssuedStage2752](IssuedStage2752.md) 55c0a5479 conditional audit with ReaderLookupSupport2752 122f4b7af | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.4.2.1 | Identify ordinary sibling comparisons via earlier Source | 8.2.5.4.2 | 4 | W12 | low | S | [ReadPathFields](ReadPathFields2752.md) · reviewed by W21 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.4.2.2 | Transport ordinary siblings to the retained observation | 8.2.5.4.2 | 4 | W12 | low | S | [ReadPathFields](ReadPathFields2752.md) · reviewed by W21 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.4.2.3 | Identify HT3 tip inputs at the observed state | 8.2.5.4.2 | 4 | W12 | low | S | [ReadPathFields](ReadPathFields2752.md) · reviewed by W21 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.5.4.3 | Supply AlignedUpper for each lower layer at the traced state given the normalized upper reference | 8.2.5.4 | 3 | W12 | low | S | bramcohen/astra-w21-measure `1b70ad8cc` ReaderLookupSupport2752 §9 and 4.5.4.3 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.5.4.3 | Supply AlignedUpper for each lower layer at the traced state given the normalized upper reference | 8.2.5.4 | 4 | W12 | low | S | bramcohen/astra-w21-measure `1b70ad8cc` ReaderLookupSupport2752 §9 and 4.5.4.3 · [IssuedRecords2752](IssuedRecords2752.md) (conditional) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.4.4 | Apply outputOfCatalog only with universal Placed as an alternative to the issued proof | 8.2.5.4 | 5 | W12 | low | S | ReaderInstalledCatalog2752 at `1b70ad8cc` | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.6 | Use fieldsOfOutput at the active output, ignoring the callback retention binder | 8.2 | 4 | W12 | med | M | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.7 | Specialize the modified PreparedB body at the terminal supplied by from_result | 8.2 | 4 | W12 | med | M | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
@@ -4524,7 +4524,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 8.3.4.5 | Recover the route byte at 0x1444 | 8.3.4 | 5 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingRead2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.3.4.6 | Recover the route byte at 0x144c | 8.3.4 | 5 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingRead2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.3.5 | Pass the two zero upper nonce words by Held.rowNonce | 8.3 | 5 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingRead2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.3.6 | Read the opposite half, opposite quarter and active child nonce from the normalized selected owner given the trace bridge | 8.3 | 3 | W12 | high | M | ReaderLookupSupport2752 §§8–11 at bramcohen/astra-w21-measure `47df30acd` and 4.5.4 and 4.4.4.2.2.4.2 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.3.6 | Read the opposite half, opposite quarter and active child nonce from the normalized selected owner given the trace bridge | 8.3 | 4 | W12 | high | M | ReaderLookupSupport2752 §§8–11 at bramcohen/astra-w21-measure `47df30acd` and 4.5.4 and 4.4.4.2.2.4.2 · [IssuedRecords2752](IssuedRecords2752.md) (conditional) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.4 | Keep one paid visit through failure or through the successful search, log and head given the linked budget and completed comparisons | 8 | 4 | W12 | low | S | [IssuedAdvance](IssuedAdvance2752.md) and NoncePanelPrior2752 82f9d3cd9, ReaderLookupSupport2752 §11 at 36b31c4b1 · NonceAdvanceAudit2752 728f4c69d and ReaderIssuedAdvanceAudit2752 2731554a0 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.4.1 | Retain actual stages in launchSplitForward before forming the ring cut | 8.4 | 4 | W12 | low | S | [IssuedAdvance](IssuedAdvance2752.md) and NoncePanelPrior2752 82f9d3cd9, ReaderLookupSupport2752 §11 at 36b31c4b1 · NonceAdvanceAudit2752 728f4c69d and ReaderIssuedAdvanceAudit2752 2731554a0 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.4.2 | On zero use the actual prefix, Back and outcome to derive visit failure and preserve TopBank | 8.4 | 4 | W12 | low | S | [IssuedAdvance](IssuedAdvance2752.md) and NoncePanelPrior2752 82f9d3cd9, ReaderLookupSupport2752 §11 at 36b31c4b1 · NonceAdvanceAudit2752 728f4c69d and ReaderIssuedAdvanceAudit2752 2731554a0 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
@@ -4641,7 +4641,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 9.5.2.1 | Apply MData.ans_replay to skipped inputs given the visible record and matching replies | 9.5.2 | 4 | W21 | med | M | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · conditional pass ReaderProbeAudit2752 at `a7511a363` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2 | Use partial_eM to bound the middle grid sum from weighted cover and charge | 9.5.2 | 5 | W21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752.partial_eM | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.1 | Use the finite projected classes with erased positions and classical decidable equality | 9.5.2.2 | 4 | W21 | med | M | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · conditional pass ReaderProbeAudit2752 at `a7511a363` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.5.2.2.1.1 | At an inactive point use an empty domain for partial_eM or a Unit dummy with total mass one for request_eM | 9.5.2.2.1 | 3 | W23 | low | S | bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 §3 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5.2.2.1.1 | At an inactive point use an empty domain for partial_eM or a Unit dummy with total mass one for request_eM | 9.5.2.2.1 | 4 | W23 | low | S | bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 §3 · [IssuedRecords2752](IssuedRecords2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.2 | Use the other examined labels as exclusions and the lift projection as the request | 9.5.2.2 | 4 | W21 | med | M | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · conditional pass ReaderProbeAudit2752 at `a7511a363` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.3 | Weight each positive class by the nonnegative marginal scale before conditional lifting | 9.5.2.2 | 4 | W21 | med | M | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · conditional pass ReaderProbeAudit2752 at `a7511a363` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.4 | Use 4.4.4.2.1 for the bounds 4 and 24 on examined indices | 9.5.2.2 | 3 | W21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 454 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 455 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5819,3 +5819,4 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.73 | FullLow serial threshold for W21.55,62–66,71 under WSR283 · no new credit | neutral | 0 | 0 | 0 | high | proposed | W21 · ReaderPilotWindow2752 413845117 |
 | W19.48 | CachedRows proof skeleton outside S4 RHS · minifier overlap | neutral | 0 | −80000 | 20 | med | proposed | W19 · ReaderCacheForms2752 c184d073c |
 | W22.I13 | Retain Mathlib.Tactic at both I12 sites · Alt131 already reaches it on Frontier | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceMathTactic2752 90e738c01 |
+| W21.74 | Replace unused shape 3 by R768 after W21.55 and W21.66 · central pass overlap | neutral | 0 | 2000 | −190 | high | proposed | W21 · ReaderUnusedShape2752 866153e49 |
