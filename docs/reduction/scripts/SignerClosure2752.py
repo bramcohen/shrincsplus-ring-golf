@@ -17,6 +17,121 @@ LOCAL = 'SignLogCapLocalWitness2752'
 SECURITY = 'SecurityClose2752'
 
 
+def sweep(groups, expanded, slots, charge, sample):
+    """Greedy splits preserving module order. Costs in hundredths of a CPU second."""
+    from collections import Counter
+    from decimal import Decimal
+    from hashlib import sha256
+
+    rows = [s for s in sample.read_text().splitlines() if s.count('\t') == 7]
+    assert sha256(('\n'.join(rows)+'\n').encode()).hexdigest() == (
+        'ddda899808896493c049cde4b53fa813e3a2d4f4ec12a6c2b0c6f7bfc54efaf6')
+    cpu = Counter({m: max(0, int(Decimal(c)*100)-576)
+                   for m, _, c, *_ in (r.split() for r in rows)})
+    orig = {m: i for i, group in enumerate(groups) for m in group}
+    deps = {m: set(expanded(m)) for m in orig}
+    pos = {m: i for i, m in enumerate(orig)}
+    assert all(pos[d] < pos[m] for m in orig for d in deps[m] if d in orig)
+    before = {m: deps[m] & orig.keys() for m in orig}
+    after = {m: set() for m in orig}
+    for m in orig:
+        for d in before[m]:
+            after[d].add(m)
+
+    def elapsed(keys, groups, costs, tail, pred):
+        # Two single-thread jobs, exclusive access for every piece of original W055.
+        done, running, pending = set(), {}, set(keys)
+        solo = {i for i in keys if orig[groups[i][0]] == 55}
+        t = 0
+        while pending or running:
+            for i in sorted(list(running)):
+                if running[i] == t:
+                    done.add(i)
+                    del running[i]
+            ready = sorted((i for i in pending if pred[i] <= done), key=lambda i: (-tail[i], i))
+            for i in ready:
+                if len(running) == 2 or (running and (i in solo or solo.intersection(running))):
+                    break
+                running[i] = t+costs[i]
+                pending.remove(i)
+            t = min(running.values(), default=t)
+        return t
+
+    for step in range(17):
+        keys = range(len(groups))
+        index = {m: i for i, group in enumerate(groups) for m in group}
+        costs = [576+sum(cpu[m] for m in group) for group in groups]
+        imports = [{index[d] if d in index else slots.get(d, d)
+                    for m in group for d in deps[m]} - {i} for i, group in enumerate(groups)]
+        size = sum(charge(f'W{x:03}' if isinstance(x, int) else x for x in row)
+                   for row in imports)
+        pred = [{x for x in row if isinstance(x, int)} for row in imports]
+        # Retain all external and S imports. Drop W edges already covered by a sibling.
+        reach = {}
+        reduced = {}
+        for i in keys:
+            indirect = set().union(*(reach[j] for j in pred[i]))
+            reduced[i] = pred[i] - indirect
+            reach[i] = indirect | pred[i]
+            assert reach[i] == reduced[i] | set().union(*(reach[j] for j in reduced[i]))
+        saved = 12*sum(len(pred[i])-len(reduced[i]) for i in keys)
+        succ = [set() for _ in keys]
+        for i in keys:
+            for d in pred[i]:
+                succ[d].add(i)
+        finish = {}
+        tail = {}
+        for i in keys:
+            finish[i] = costs[i]+max((finish[d] for d in pred[i]), default=0)
+        for i in reversed(keys):
+            tail[i] = costs[i]+max((tail[d] for d in succ[i]), default=0)
+        chain = max(finish.values())
+        if not step:
+            base = size
+            assert chain == 482883 and sum(costs) == 532804
+        else:
+            assert chain == expected
+        t = elapsed(keys, groups, costs, tail, pred)
+        if step in (0, 4, 16):
+            for unknown in (576, 1152):
+                alt = [costs[i]+unknown*sum(m not in cpu for m in groups[i]) for i in keys]
+                rem = {}
+                for i in reversed(keys):
+                    rem[i] = alt[i]+max((rem[d] for d in succ[i]), default=0)
+                print('stress', step, unknown/100, elapsed(keys, groups, alt, rem, pred)/100)
+        print('split', step, 'bytes', size-base, 'cpu', sum(costs)/100,
+              'chain', chain/100, 'two', t/100, 'prune', saved)
+        if step == 16:
+            break
+        # Every improved path maximum requires cutting a critical vertex.
+        choices = []
+        for i in keys:
+            if finish[i]+tail[i]-costs[i] != chain or len(groups[i]) < 2:
+                continue
+            bypass = {}
+            for j in keys:
+                if j != i:
+                    bypass[j] = costs[j]+max((bypass[d] for d in pred[j] if d != i), default=0)
+            other = max(bypass.values())
+            group = groups[i]
+            ins = [max((finish[index[d]] for d in before[m] if index[d] != i), default=0)
+                   for m in group]
+            outs = [max((tail[index[d]] for d in after[m] if index[d] != i), default=0)
+                    for m in group]
+            for cut in range(1, len(group)):
+                left, right = group[:cut], group[cut:]
+                a = max(ins[:cut])+576+sum(cpu[m] for m in left)
+                cross = any(before[m].intersection(left) for m in right)
+                b = max(max(ins[cut:]), a if cross else 0)+576+sum(cpu[m] for m in right)
+                choices.append((max(other, a+max(outs[:cut]), b+max(outs[cut:])), i, cut))
+        if not choices or min(choices)[0] >= chain:
+            break
+        expected, i, cut = min(choices)
+        group = groups[i]
+        print('before', orig[group[0]], group[cut])
+        groups[i:i+1] = [group[:cut], group[cut:]]
+
+
 def git(*args):
     return subprocess.check_output(['git', *args], cwd=ROOT).decode()
 
@@ -472,6 +587,10 @@ def boundary(files, get, roots, initial, redirects, folder):
                         raw += change
                         net = raw - grouped - 12 * len(core - skip)
                         print('after-bypass', count, raw, grouped, net, total(core-skip)+change-net)
+                        if '--schedule' in sys.argv:
+                            sweep([[m for m in group if m not in skip] for group in groups],
+                                  expanded, slots, charge,
+                                  Path(sys.argv[sys.argv.index('--schedule') + 1]))
 
         for m in four:
             visit(m)

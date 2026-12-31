@@ -98,3 +98,56 @@ success addresses lie within the old exclusion interval. Relative
 to the manifest, the SignLogOffer files Divide, Half, Counter, Decode
 and Mask grow by 57, 90, 256, 37 and 47 B including diagnostics.
 Allow another 487 B beyond the earlier 205 B until remeasurement.
+
+## Exposing parallel work
+
+Save the wide --paths output to wide.tsv. Append `--schedule wide.tsv`
+to the SignerClosure2752 command in SignerBypass2752. Use the original
+order of survivors from the 117 windows. Treat S as already built.
+A signer job occupies one worker for its launch and residual CPU
+seconds, with h = 5.76. Schedule ready jobs by decreasing longest
+remaining chain, breaking ties by index. Reserve both workers if
+W055 is next, waiting for any running job to finish. This is an
+isolated tail scenario. Overlap with S, import effects, thread
+counts and memory contention can change the integrated result.
+
+Split one group at a time at a member boundary. Minimize the
+resulting maximum path length, breaking ties by group and offset.
+Only a group on a longest path can improve the maximum. For each
+candidate, compare paths avoiding that group, paths through the
+left or right half alone, and paths crossing both halves if there
+is a dependency. Contiguous topological order precludes a path
+leaving the left half and returning to the right via another group.
+Recompute the graph and assert the predicted maximum at each step.
+The two-worker heuristic can get slower even as the maximum path
+shrinks, for example at the eighth split.
+
+| Extra groups | Added import B | CPU s | Longest chain s | Two workers s | Two workers with 5.76 s per unknown | With 11.52 s |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 5328.04 | 4828.83 | 4828.83 | 10951.24 | 17097.16 |
+| 4 | 72 | 5351.08 | 3605.93 | 3968.39 | 9491.85 | 15187.48 |
+| 16 | 360 | 5420.20 | 2707.39 | 3226.11 | 8243.96 | 13421.38 |
+
+First test the four cuts before SignLogKeyFirst2752 in W054,
+SignCounts2752 in W019, SignLogOfferEnter2752 in W058 and
+SignLogCapChildDebitReadback2752 in W068. These add 23.04 CPU s
+for a modeled 860.44 s shorter tail. The 16-cut alternative adds
+92.16 CPU s for 1602.72 s shorter under the same assumptions.
+Both stress columns keep the selected cuts fixed. Source deltas
+charge only import changes with three-digit names and the same
+local sections as OwnerBundles2752. Reprice shared headers before
+combining with SR. Book no elapsed saving without a replay.
+
+## Transitive imports
+
+Independently on the unsplit graph, remove an edge to a W group
+if a different direct predecessor already reaches that group.
+Induction in index order gives identical reachable W groups. The
+script asserts equality at each vertex. Keep every direct S and
+external import. This removes 640 of 763 W edges, saving 7680 B
+of the 13597 B canonical imports. The same test after four splits
+removes 7548 B from 13669 B, a net saving of 7476 B relative to
+the unsplit unpruned graph. After sixteen splits the net saving
+is 7428 − 360 = 7068 B. Use only one variant. Verify public
+visibility, import order, instances and initialization by replay
+before relying on this graph argument. No CPU saving assumed.
