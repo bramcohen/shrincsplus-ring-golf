@@ -39,3 +39,4 @@ theorem marked_tail (w : ι → ℚ) (hw : ∀ i, 0 ≤ w i)
     _ = _ := by rw [sum_const, card_powersetCard, card_univ, Fintype.card_fin, nsmul_eq_mul]
 
 end Uniform2752.Spill
+-- probe 1231b
