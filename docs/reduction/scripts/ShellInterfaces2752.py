@@ -17,12 +17,18 @@ for k, cap in ceilings.items():
 assert len(rows) == 1310 and sum(rows.values()) == 1246076
 delta = sum(rows.values()) - sum(ceilings.values())
 print("total", len(rows), sum(rows.values()), sum(ceilings.values()), delta)
-print("scenario", 35586610 - delta, 35586610 - delta - 2**25)
+print("scenario", 35414366 - delta, 35414366 - delta - 2**25)
 
 # Optional raw source measurements on the indicated stacks.
 import subprocess
 import sys
 if '--direct' in sys.argv:
+    def total_size(ref, paths):
+        data = ''.join(ref+':'+p+'\n' for p in paths)
+        sizes = subprocess.check_output(['git','cat-file','--batch-check=%(objectsize)'],
+                                        input=data,text=True).splitlines()
+        assert len(sizes) == data.count('\n')
+        return sum(map(int,sizes))
     def size(ref, path):
         return int(subprocess.check_output(['git','cat-file','-s',ref+':'+path]))
     def files(ref, names):
@@ -31,7 +37,7 @@ if '--direct' in sys.argv:
         def paths(kind, ref):
             out=subprocess.check_output(['git','diff','--no-renames','--name-only',
                 '--diff-filter='+kind,base,tip,'--','src']).decode().splitlines()
-            return sum(size(ref,p) for p in out if p.endswith('.lean'))
+            return total_size(ref,(p for p in out if p.endswith('.lean')))
         return paths('AM',tip)-paths('DM',base)
     measures=[
         ('1',96000,files('2033e2717','ReaderCarryOwner2752 Uniform2752ReaderFixedLog Uniform2752ReaderPhysicalUniform Uniform2752ReaderRecordedUniform Uniform2752ReaderVisitedUniform')+
@@ -44,8 +50,8 @@ if '--direct' in sys.argv:
         ('5.7',41000,change('711dfa15e','e4b11afe7')+30),
         ('5.8',26000,change('3d72564d9^','3d72564d9')),
         ('5.9',12000,change('3d72564d9','ef8f0414e')),
-        ('5.ranks',0,change('e4b11afe7','ea4fc251d')),
-        ('5.traced',0,change('5a722ceb2','915807da9')),
+        ('5.ranks',0,change('e4b11afe7','95337a98f')),
+        ('5.traced',0,change('5a722ceb2','e616465ac')),
         ('9',65000,change('48f281f1c^','48f281f1c'))]
     for name,cap,n in measures:
         print(name,cap,n,cap-n)
