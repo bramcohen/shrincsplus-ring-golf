@@ -37,7 +37,7 @@ private theorem emitted (c : Case) (a : Data) (t d : ℕ)
     ⟨t%4,List.mem_range.mpr (by omega),hz⟩,rfl⟩
 
 theorem dayOffer (k : Fin 3) (q : ℕ) (c : Case) (a : Data) (b t d : ℕ)
-    (hb : b = c.2.2/4) (ht : t < 44)
+    (hb : c.2.2/4 ≤ b ∧ b ≤ t/4) (ht : t < 44)
     (active : ∀ i < 11, ∃ x, x ∈ a.flags i)
     (low : c.2.2 < t) (high : t ≤ c.2.2 + (if c.1 then 2 else 6))
     (key : d = t-c.2.2 ∨ (d = t-c.2.2+6 ∧
@@ -69,10 +69,10 @@ theorem endpointOffer (k : Fin 3) (q : ℕ) (c : Case) (a : Data) (b : ℕ)
   intro i hi hn
   obtain ⟨hw,ht,op⟩ := live i hi hn
   constructor
-  · exact dayOffer k q c a b (c.2.2+i+1) (i+7) hb ht active (by omega) (by omega)
+  · exact dayOffer k q c a b (c.2.2+i+1) (i+7) (by omega) ht active (by omega) (by omega)
       (Or.inr ⟨by omega,op⟩) fi hf
   · intro j hj
-    exact dayOffer k q c a b (c.2.2+j+1) (j+1) hb (by omega) active (by omega)
+    exact dayOffer k q c a b (c.2.2+j+1) (j+1) (by omega) (by omega) active (by omega)
       (by omega) (Or.inl (by omega)) fi hf
 
 #print axioms dayOffer
