@@ -1,5 +1,5 @@
 import Uniform2754OutsideTripleExceptionOmit
-import Uniform2754OutsideTripleExceptionTable
+import Uniform2754OutsideStoredExceptionTable
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair
 open Finset Contacts Batch
 open _root_.Alias29.Digest (Ticket)

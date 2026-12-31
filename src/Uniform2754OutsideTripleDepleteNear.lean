@@ -1,4 +1,4 @@
-import Uniform2754OutsideTripleDepleteTable
+import Uniform2754OutsideStoredDepleteTable
 import Uniform2754OutsideTripleDepleteChain
 import Uniform2754OutsideTripleHeterogeneous
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair
