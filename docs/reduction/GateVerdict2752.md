@@ -1,16 +1,17 @@
 # Joint gate verdict at 2752
 
 **The paper plan does not fit.** The optimistic source targets
-now clear 32 MiB for the two roots alone by 1566893 B.
-All missing suppliers must fit in that space or displace other code. Even the optimistic coverage scenario with legacy Load removed and
-Product redesigned exceeds ten hours. The historical partial workload exceeds ten hours before enforcing any memory
-scheduling. No whole-verifier memory measurement exists. These are
+now clear 32 MiB for the two roots alone by 1326590 B.
+All missing suppliers must fit in that space or displace other code.
+Even the optimistic coverage scenario with Product redesigned exceeds
+ten hours. The historical partial workload exceeds ten hours before
+enforcing any memory scheduling. No whole-verifier memory measurement exists. These are
 estimates for one proposed design. No trade is authorized or validated
 by this table.
 
 | Gate | Best compatible scenario priced here | Gap to limit | Structural alternative and security price |
 |---|---|---|---|
-| Source ≤ 33554432 B | 31987539 B after S11 and the replacements below | **1566893 B spare** before additional suppliers, forced splits and packaging | All cuts in this subtotal spend 0 μG. Start with the legacy Load cut and shared Alias29Check proofs, the two End rewrites and shared image literals. |
+| Source ≤ 33554432 B | 32227842 B after S11 and the replacements below | **1326590 B spare** before additional suppliers, forced splits and packaging | All cuts in this subtotal spend 0 μG. Start with shared Alias29Check proofs, the two End rewrites and shared image literals. |
 | Clean build, export and replay ≤ 36000 wall s on two CPUs | 114442.56 worker s, ideal 57221.28 wall s, partial workload only | **21221.28 s over** even with perfect overlap. With the six exclusive jobs below, approximately **24793.59 s over** in that scheduling model | Heavy total ≤ 713.49 μG and low changes within the direct balance below. New Product checks target 46574.514 CPU s less at 0 extra μG. |
 | Group ≤ 24 GiB without swap | Six exclusive Product jobs, otherwise pairs. Historical Product process sums ≤ 19.924 GiB. With a hypothetical 4 GiB for all else, ≤ 23.924 GiB | **Unknown** on the whole verifier. Only 0.076 GiB modeled headroom with that allowance. Unrestricted top pair exceeds the gate by 7.442 GiB before sharing | Split scalar cells and FullLow shape checks, or serialize oversized jobs, 0 μG. A single verifier batch has unknown peak. |
 
@@ -32,16 +33,14 @@ nor their byte count implies any checking speedup.
 | InteriorPackedFold after reserving the row 9 share | 93083 | 148362 | medium |
 | Nine route folds replacing **all** of row 12 | 222582 | −74220 | high |
 | Fixed salt layout | 10353 | −84573 | medium |
-| Legacy Load cut replacing row 16 | 200303 | −284876 | medium |
-| Batched Product checks replacing row 1 | 312094 | −596970 | high |
-| [Radius reconstruction](RadiusRebuild2752.md) replacing row 3 | 174561 | −771531 | high |
-| Trim blocks above row 2 | 222847 | −994378 | high |
-| Trim rows | 238158 | −1232536 | high |
-| Outside overlap costs above row 9 | 40918 | −1273454 | medium |
-| Signer block sharing after image trim | 37041 | −1310495 | medium |
-| Residual spacing after exclusions | 153852 | −1464347 | medium |
-| Common open and option commands | 62546 | −1526893 | medium to high |
-| Legacy wrappers beyond Load | 40000 | −1566893 | medium |
+| Batched Product checks replacing row 1 | 312094 | −396667 | high |
+| [Radius reconstruction](RadiusRebuild2752.md) replacing row 3 | 174561 | −571228 | high |
+| Trim blocks above row 2 | 222847 | −794075 | high |
+| Trim rows | 238158 | −1032233 | high |
+| Outside overlap costs above row 9 | 40918 | −1073151 | medium |
+| Signer block sharing after image trim | 37041 | −1110192 | medium |
+| Residual spacing after exclusions | 153852 | −1264044 | medium |
+| Common open and option commands | 62546 | −1326590 | medium to high |
 
 Use SourceStructure2752 at f5ee41038 on bramcohen/astra-w20-census.
 Those twenty sensitivities total 9642000 B. Replace its **entire**
@@ -70,9 +69,13 @@ including directories and the 8 MiB individual limit after all merges.
 
 ### Incremental assumptions
 
-ReaderLoadCut2752 at 080ae0e8d saves a conservative 883839 − 65536 B against
-618000 B already charged. See [the declaration audit](AuditRoute2752.md).
-If 17 and 18 stay, reduce spare space by 289354 B including the full wrapper credit. ProductBatch2752
+**LC pending.** Count no legacy Load removal or related wrapper
+savings until both the baseline and cut have been checked. Row 16
+is the original independent source compression scenario, retaining
+the proofs. If that compression also fails, remove 618000 B of
+headroom. See [the declaration audit](AuditRoute2752.md).
+
+ProductBatch2752
 at 0cc2e83de budgets 1600000 B against 3476094 B of Step after S11.
 Charge the old 1564000 B target in full. Radius reconstruction uses
 Defs only and retains the bank interface. Allow the full old row 3
@@ -183,12 +186,12 @@ and already exhausts that allowance.
 Use a separate model for the larger union in NonceRestGate2752
 at ce555759e. The historical partial workload above omits the Load
 body cost, so never subtract LC there. With launches fixed at 738
-bundles and 5.76 s each, full LC leaves 6897.5847575 + 24824.38
-− 106 × 5.76 − 1043.53 = 30067.8747575 CPU s for Product and omissions,
+bundles and 5.76 s each, 6897.5847575 − 1043.53 = 5854.0547575 CPU s
+remain for Product and omissions with all Load work retained,
 less 7373r for r residual seconds per untimed file. ProductBatch2752
 includes an imputed cell for missing Step and StepG in 10_16.
 At rounded-up costs 34769, 39979 and 47436 CPU s the respective
-deficits are 4701.13, 9911.13 and 17368.13 CPU s even at r = 0,
+deficits are 28914.95, 34124.95 and 41581.95 CPU s even at r = 0,
 before other omissions, extra pilots and idle time. These are
 scenario estimates. ScalarCellsC replacement remains unpriced.
 The historical percentage redesign and PB are alternatives.
@@ -196,11 +199,22 @@ The historical percentage redesign and PB are alternatives.
 The 1043.53 s correction above replaces the old 5040 s regular
 D16 estimate. [AreaMix](AreaMix2752.md) also counts the 60-lane
 candidate, including the short lengths. At 10410.47 s regular,
-the optimistic and central deficits become 9028.07 and 14238.07
+the optimistic and central deficits become 33241.89 and 38451.89
 CPU s. With alignment and sparse reads at 8988.25 s these are
-7605.85 and 12815.85 CPU s. Replace the area price by the mixed
+31819.67 and 37029.67 CPU s. Replace the area price by the mixed
 schedule allowance and charge 24000 B on the supplier if using
 this optimization. Keep all missing-time terms.
+
+AreaVariableWidth2752 at 8501e6379 adds another 12000 B on the
+supplier at unchanged price. Replace 8988.25 by 8127.552 or 8914.858
+for the 150 or 300 μs slope model, each with its own partition.
+The optimistic Product deficits then become 30958.97 or 31746.27
+CPU s before missing work. The memory proxy needs a real group test.
+ReaderFrontPacked2752 at a93aacc5b proposes at most 32 more modeled
+seconds for 6500 B in the corresponding supplier. It is excluded
+until the common G2 front and G4.1 are reconciled. Likewise the
+signer import change in ReaderSignerImports2752 at 0ee8dd0c5 needs
+a count of merged launches that actually lose the import.
 
 ## Memory and replay
 

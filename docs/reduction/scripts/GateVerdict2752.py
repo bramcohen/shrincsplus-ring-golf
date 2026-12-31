@@ -68,7 +68,6 @@ print('missing names', len(product - sizes.keys()))
 assert value == 33469859
 assert {'SignImage2752','SignLogCode2752'} <= sizes.keys()
 for label, extra in [
-    ('LC', 883839-65536-618000),
     ('PB', 3476094-1600000-1564000),
     ('radius', 2568924-1406363-128000-860000),
     ('trim blocks', 735121-512274),
@@ -77,14 +76,14 @@ for label, extra in [
     ('sign blocks', 39089-2048),
     ('spacing', 307705//2),
     ('open and options', 148665+35958-32*766-97565),
-    ('wrappers', 45886-543-5343)
 ]:
     value -= extra
     print(label, extra, value, 32*2**20-value)
-assert value == 31987539
-room = D('6897.5847575') - D('1043.53') + D('24824.38') - 106*D('5.76')
-print('LC room', room, 'PB rounded deficits', [v-room for v in (34769,39979,47436)])
+assert value == 32227842
+room = D('6897.5847575') - D('1043.53')
+print('no LC room', room, 'PB rounded deficits', [v-room for v in (34769,39979,47436)])
 
-for model, area in [('mixed regular', '10410.47'), ('mixed aligned sparse', '8988.25')]:
+for model, area in [('mixed regular', '10410.47'), ('mixed aligned sparse', '8988.25'),
+                    ('variable 150', '8127.552'), ('variable 300', '8914.858')]:
     print(model, 'area CPU', area, 'optimistic and central gaps',
           [v-room + D(area)-D('6083.53') for v in (34769,39979)])
