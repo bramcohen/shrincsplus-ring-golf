@@ -36,3 +36,41 @@ witnesses and drop the membership part of columnIndex. When the
 list is empty choose the first owner (each width has one), sector
 zero and step zero. Eliminate each index of the empty list.
 No step uses label injectivity or identifies sort with toList.
+
+## Observations
+
+Use an indexed optional snapshot and an independent vector L. The
+caller can use the ordinary vector or the focused vector with the
+corresponding present-rank comparison. In Count.Ordered use
+
+~~~lean
+abbrev Table := ∀ p : P, Option (Snapshot p)
+def live {p : P} (r : Snapshot p) (o : Owner p) (t : Fin 6) :=
+  Finset.univ.filter (r.present o t)
+def observe {p : P} (r : Option (Snapshot p)) (l : Width.Labels (width p) Alphabet)
+    (s : Slot) : List Lab × Option Lab :=
+  match r, Block.decode p s with
+  | some a, some c =>
+    let v := l c.owner c.sector c.step
+    (column (live a c.owner c.sector) v,
+      (a.pick c.owner c.sector).map fun i => wireLabel (v i))
+  | _, _ => ([],none)
+def lookup (R : Table) (L : Vectors) (s : Slot) : List Lab × Option Lab :=
+  if h : ∃ p : P, s.p = widen (packed p) then observe (R h.choose) (L h.choose) s
+  else ([],none)
+~~~
+
+For s at p rewrite lookup to observe using position_inj on the
+chosen position. At R p = some r and decode = some c, every present
+i gives membership of its mapped label by mem_sort and mem_map.
+When r.Covered holds, pickExists supplies a present i, so the
+chosen label is some member. For two successful observations with
+equal live sets and picks and equal vector values on live ranks,
+compare a decoded list by columnEq. Use pickExists on the left
+to compare the two picked labels at the same present rank.
+Undecoded slots give reflexivity.
+
+If c.labels s = (lookup R L s).1 for every s and R p = some r,
+then Extracts c p (L p) by columnRanks. Rewrite lookup at p and
+split on decode. Use the empty case or the decoded owner, sector,
+step and live set respectively. These statements need no trace.
