@@ -10,7 +10,7 @@ packed certificate `checkShapeSliceK 120 2344 2 2 0 6` and `checkShapeSliceK_sou
 (at most 700 corners each; pieces in `Uniform2752FinalPProductRankCertKCorners2`). The packed state after each run is an entry of `SK_2_2`
 (`Uniform2752FinalPProductRankCertK_2_2_D`), checked run by run in `Uniform2752FinalPProductRankCertK_2_2_F0`. `checkK_2_2` runs the final check on the stored last state
 (`checkFromStoreK`: the bounds `2·lt < 2^120` and `2·ls < 2^2344`, balanced-digit form, then the accumulator
-against `sharedEBank`, one declaration `grpK_2_2_k_r` per group of `groupList`), which implies the packed
+against `sharedEBank`, one goal per group of `groupList`), which implies the packed
 final check by `checkFromStoreK_sound`. -/
 set_option autoImplicit false
 
@@ -26,48 +26,16 @@ theorem accumK_2_2 : accumCornersK 120 2344 2 2 0 6 = encS 120 2344 (SK_2_2.getD
   rw [show List.range (shapeCap 2 + 2) = [0, 1, 2, 3, 4, 5, 6, 7] from rfl]
   simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil,
     cornersAtK_2_0, cornersAtK_2_1, cornersAtK_2_2, cornersAtK_2_3, cornersAtK_2_4, cornersAtK_2_5, cornersAtK_2_6, cornersAtK_2_7, List.append_assoc, List.foldl_append]
-  rw [foldK_2_2_0, foldK_2_2_1, foldK_2_2_2, foldK_2_2_3, foldK_2_2_4, foldK_2_2_5, foldK_2_2_6, foldK_2_2_7]
+  have e0 := blockK_2_2_0
+  simp only [List.flatten_cons, List.flatten_nil, List.append_nil, List.foldl_append] at e0
+  rw [e0]
 #print axioms accumK_2_2
-
-theorem grpK_2_2_0_0 :
-    checkOneGroup 2 0 (0 + 0) 2 (shapeRadix 2) (finishD 2 0 (SK_2_2.getD 7 default).1).1 (finishD 2 0 (SK_2_2.getD 7 default).1).2 0 = true := by
-  decide +kernel
-#print axioms grpK_2_2_0_0
-
-theorem grpK_2_2_1_0 :
-    checkOneGroup 2 0 (0 + 1) 2 (shapeRadix 2) (finishD 2 0 (SK_2_2.getD 7 default).1).1 (finishD 2 0 (SK_2_2.getD 7 default).1).2 1 = true := by
-  decide +kernel
-#print axioms grpK_2_2_1_0
-
-theorem grpK_2_2_2_0 :
-    checkOneGroup 2 0 (0 + 2) 2 (shapeRadix 2) (finishD 2 0 (SK_2_2.getD 7 default).1).1 (finishD 2 0 (SK_2_2.getD 7 default).1).2 2 = true := by
-  decide +kernel
-#print axioms grpK_2_2_2_0
-
-theorem grpK_2_2_3_0 :
-    checkOneGroup 2 0 (0 + 3) 2 (shapeRadix 2) (finishD 2 0 (SK_2_2.getD 7 default).1).1 (finishD 2 0 (SK_2_2.getD 7 default).1).2 3 = true := by
-  decide +kernel
-#print axioms grpK_2_2_3_0
-
-theorem grpK_2_2_4_0 :
-    checkOneGroup 2 0 (0 + 4) 2 (shapeRadix 2) (finishD 2 0 (SK_2_2.getD 7 default).1).1 (finishD 2 0 (SK_2_2.getD 7 default).1).2 4 = true := by
-  decide +kernel
-#print axioms grpK_2_2_4_0
-
-theorem grpK_2_2_5_0 :
-    checkOneGroup 2 0 (0 + 5) 2 (shapeRadix 2) (finishD 2 0 (SK_2_2.getD 7 default).1).1 (finishD 2 0 (SK_2_2.getD 7 default).1).2 5 = true := by
-  decide +kernel
-#print axioms grpK_2_2_5_0
-
-theorem grpK_2_2_6_0 :
-    checkOneGroup 2 0 (0 + 6) 2 (shapeRadix 2) (finishD 2 0 (SK_2_2.getD 7 default).1).1 (finishD 2 0 (SK_2_2.getD 7 default).1).2 6 = true := by
-  decide +kernel
-#print axioms grpK_2_2_6_0
 
 theorem accK_2_2 : checkFromAcc 2 2 0 6 (finishD 2 0 (SK_2_2.getD 7 default).1) = true := by
   rw [checkFromAcc_eq_groups, show groupList 2 2 0 6 = [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0)] from rfl]
   simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true]
-  exact ⟨grpK_2_2_0_0, grpK_2_2_1_0, grpK_2_2_2_0, grpK_2_2_3_0, grpK_2_2_4_0, grpK_2_2_5_0, grpK_2_2_6_0⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals decide +kernel
 #print axioms accK_2_2
 
 theorem checkK_2_2 : checkFromStoreK 120 2344 2 2 0 6 (SK_2_2.getD 7 default) = true :=
