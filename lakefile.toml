@@ -5006,6 +5006,7 @@ globs = [
   "SignLogReaderLast2752",
   "SignLogReaderLocal2752",
   "SignLogReaderOpening2752",
+  "SignLogReaderPathKeep",
   "SignLogReaderPathWritten",
   "SignLogReaderPlaced2752",
   "SignLogReaderReplay2752",
