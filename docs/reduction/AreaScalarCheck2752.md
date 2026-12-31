@@ -32,7 +32,7 @@ Given r<e and the start inequality, use rows with commutativity and
 apply dom at the same fwdIn. Instantiate price by areaFee at a and
 step by fee. For dom use goodMk, the staticOK check on p and
 unitsAtDigit, decodeSEq, baseSEq and feeRound as at the end of
-swFwdOK in IncompleteAreaForwardSweepOK. In the active branch
+sweepFwdOK in IncompleteAreaForwardSweepOK. In the active branch
 multiply out K e*x, applying feeRound with reflexive input comparison.
 The inactive branch has price zero. There is no masked division, hence
 no packed-product carry or work-width premise. Row zero needs no unit.
