@@ -76,6 +76,7 @@ globs = [
   "Uniform2752InteriorJointColumns",
   "Uniform2752InteriorJointColumnPay",
   "Uniform2752InteriorJointGuardMean",
+  "Uniform2752InteriorJointLabels",
   "Uniform2752InteriorJointReach",
   "Uniform2752InteriorJointGather",
   "Uniform2752InteriorJointCross",
