@@ -81,6 +81,7 @@ globs = [
   "Uniform2752InteriorJointMarginal",
   "Uniform2752InteriorJointHistogram",
   "Uniform2752InteriorJointOrbit",
+  "Uniform2752InteriorJointBits",
   "Uniform2752InteriorJointReach",
   "Uniform2752InteriorJointGather",
   "Uniform2752InteriorJointCross",
