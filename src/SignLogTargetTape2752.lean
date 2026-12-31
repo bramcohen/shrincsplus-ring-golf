@@ -46,9 +46,9 @@ theorem visit_off (sk : SecretKey) (m : Message) (r : Salt) (a : BitVec 256) (p 
 theorem outside (s : MachineState) (h : Hash) (n : ℕ) (w : Fin (2^25) → BitVec 256)
     (q : Query) (out : q ∉ Set.range (message s)) :
     overlay s (SaltWire.hide s h) n w q = h q := by
-  have no : ¬ ∃ i : Fin (2^25), i.val < 2^25 - n ∧ q = index s (SaltWire.hide s h) i.val := by
+  have no : ¬ ∃ i : Fin (2^25), i.val < 2^25 - n ∧ q = SaltWire.index s (SaltWire.hide s h) i.val := by
     rintro ⟨i,_,e⟩
-    rw [index, stream_eq] at e
+    rw [SaltWire.index, SaltWire.stream_eq] at e
     exact out ⟨_,e.symm⟩
   rw [overlay, dif_neg no]
   exact (hidden s h).outside q out
