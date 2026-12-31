@@ -122,7 +122,8 @@ theorem Book.tipRun (a : Book A c L s t) (q : Hash) (data : MenuData h s t)
     unfold OwnerMenu.args
     rw [number]
     exact small (by omega)
-  obtain ⟨u,v,len,M,one,two,out,sub,price⟩ := Append.runBorn (o := o) q data a.cache la lb l r
+  obtain ⟨u,v,len,M,one,two,out,sub,price⟩ := Append.runBorn (o := o) q (oracle := q)
+    (Sides.ProbeReads.single data) (by intro s _ g l r; rfl) a.cache la lb l r
     same own (a.tip leaf hi) left.active.pass right.active.pass twins
   obtain ⟨_,_,x,y,_⟩ := out.calls
   exact ⟨u,v,len,M,⟨(tipPreserves l x).1,(tipPreserves r y).1,⟨len,one,le_rfl⟩,

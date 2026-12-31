@@ -1,3 +1,4 @@
+import ReaderOwnerMenuPair2752
 import Uniform2752NonceDirectGate
 import Uniform2752NonceDependencies
 import SignLogA5MatchWalk2752
@@ -55,6 +56,13 @@ theorem publicRoot (a : OfferAt p s) (g : Cached.Args) (l r : BitVec 64) :
     publicAt p (Cached.query s g l r) := by
   obtain ⟨tag,eq⟩ := Sides.packetRow a g l r
   exact ⟨ownerDirect rfl (.inr (.inl tag)),eq⟩
+
+theorem rootAnswers {q z : ShrincsGolf.Hash} (agree : ∀ Q, publicAt p Q → z Q = q Q) :
+    Sides.RootAnswers q z p := by
+  intro s a g l r
+  exact agree _ (publicRoot a g l r)
+
+#print axioms rootAnswers
 
 theorem publicJoin (tag : (TopHash.header s).toNat % 4096 = 1536)
     (tree : (s.getMem 0x2008).toNat = Packets.pos p) : publicAt p (OwnerMatched.request s) := by
