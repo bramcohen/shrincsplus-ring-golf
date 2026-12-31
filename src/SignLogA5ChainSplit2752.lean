@@ -10,7 +10,7 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open ShrincsGolfCandidate.S2795.Wire (query_word)
 open Signer.MenuChain (Path Triple query packet Prepared)
 open Uniform2752.Digest (Place)
-open Issue (ownerStop)
+open Issue (ownerStop Prefix TracePrefix)
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 3000000
@@ -83,13 +83,26 @@ theorem oldCode : Walk.Placed Signer.image blocks := ⟨Signer.MenuChain.code_at
 theorem newCode : Walk.Placed image blocks :=
   ⟨CodeAt.of_take (by decide) (by decide) (by decide) rfl,trivial⟩
 
+/- NonceMixedChain2752. Keep the actual trace rather than existentially
+closing the list until the insertion is charged. -/
+def Listed (p : Place) (q : Hash) (s t : MachineState) (n : ℕ) (xs : List Query) :=
+  Prefix image q ownerStop s t n ∧ TracePrefix q ownerStop s t n xs ∧
+    ∀ a ∈ xs, permitted (.leaf p) a
+
+theorem Listed.trans {xs ys : List Query} (l : Listed p q s u n xs)
+    (r : Listed p q u t m ys) : Listed p q s t (n+m) (xs ++ ys) :=
+  ⟨l.1.trans r.1,l.2.1.trans r.2.1,fun a h => (List.mem_append.mp h).elim (l.2.2 a) (r.2.2 a)⟩
+
+theorem Listed.goodPath {xs : List Query} (l : Listed p q s t n xs) :
+    good q ownerStop (.leaf p) s t n := ⟨l.1,xs,l.2⟩
+
 theorem quiet (p : Place) (q : Hash) (run : Steps Signer.image s n c t)
     (check : Walk.ownerCheck blocks m s.pc) (le : n ≤ m)
     (out : ¬ Direct.inside Issue.OwnerExit.windows t.pc) :
-    good q ownerStop (.leaf p) s t n := by
+    Listed p q s t n [] := by
   have steps := Walk.ownerSteps oldCode newCode check run le
   have dry := drySteps (Issue.OwnerExit.stopped q steps out) steps
-  exact ⟨dry.1,[],dry.2,by simp⟩
+  exact ⟨dry.1,dry.2,by simp⟩
 
 theorem replay {hdr tag : Word} {x y : Triple} {k : ℕ}
     (a : Path q s n 1 c t) (prep : Steps Signer.image s m d u)
@@ -99,16 +112,18 @@ theorem replay {hdr tag : Word} {x y : Triple} {k : ℕ}
     (stop : ¬ Direct.inside Issue.OwnerExit.windows u.pc) (go : ¬ ownerStop u)
     (len : n = m+1+k) (post : Walk.ownerCheck blocks k (u.pc+4))
     (out : ¬ Direct.inside Issue.OwnerExit.windows t.pc) :
-    good q ownerStop (.leaf p) s t n := by
+    Listed p q s t n [query hdr tag x y] := by
   obtain ⟨w,i,j,f,g,before,old,mode,valid,after,eq⟩ := single a rfl
   obtain ⟨same,count⟩ := sameCall before prep old op
   subst w i
   have key : permitted (.leaf p) (hashInput u) := by rw [packet.input]; exact allowed h
   have pre := quiet p q before start le_rfl stop
   have last := quiet p q after (m := k) post (by omega) out
-  rw [eq]
-  exact goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre
-    (goodHash go op' mode valid key)) last
+  have call : Listed p q u (writeHash u (q (hashInput u))) 1 [hashInput u] :=
+    ⟨Prefix.hash go op' mode valid,TracePrefix.hash go op' mode valid,by simpa using key⟩
+  have path := (pre.trans call).trans last
+  rw [eq,← packet.input]
+  exact path
 
 #print axioms single
 #print axioms sameCall
@@ -116,6 +131,8 @@ theorem replay {hdr tag : Word} {x y : Triple} {k : ℕ}
 #print axioms allowed
 #print axioms oldCode
 #print axioms newCode
+#print axioms Listed.trans
+#print axioms Listed.goodPath
 #print axioms quiet
 #print axioms replay
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain
