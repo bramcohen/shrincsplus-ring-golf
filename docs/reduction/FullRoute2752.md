@@ -1,12 +1,12 @@
 # Full route after the nine fold trials
 
-**The current conditional route is 36,400,310 B, or 2,845,878 B over
+**The current conditional route is 36,303,086 B, or 2,748,654 B over
 32 MiB.** Meeting every original [FoldPlan](FoldPlan2752.md) target
 would still leave 6,164,407 B to save. With the measured source substitutions
 below, matching the accepted shell would put this scenario
-400,912 B under the gate. That would require replacing the entire
+498,136 B under the gate. That would require replacing the entire
 6,555,681 B reduction shell by 3,308,891 B. The unwritten section
-targets alone leave a gap of 2,151,802 B.
+targets alone leave a gap of 2,054,578 B.
 
 The first six lines reconcile the input to the allocation. Sum only
 the rows between the allocation line and the total. All sizes are B.
@@ -22,7 +22,7 @@ column measures a linked submission.
 | [Data cuts](SizeRoutes2752.md) | −13,554,137 | included | included | Conditional |
 | [Replay cuts](ResidualMix2752.md) | −2,955,022 | included | included | Conditional after overlap reserves |
 | **Allocation after cuts** | **58,155,384** | | | Starting ledger |
-| 1 [Front and selection](FrontStatus2752.md) | 6,845,476 | 963,836 | 1,134,493 | Projection before integration overhead |
+| 1 [Front and selection](FrontStatus2752.md) | 6,845,476 | 989,498 | 1,134,493 | Projection before integration overhead |
 | 2 [Chain](ChainStatus2752.md) | 5,436,413 | 1,475,156 | 1,475,156 | Design allowance only |
 | 3 [FinalP and ProductScalar](ProductGroups2752.md) | 5,515,114 | 1,871,212 | 1,711,840 | Rank trial, masks and narrow roots |
 | 4 [Retained arithmetic, donor and rank](RetainedSupply2752.md) | 3,637,490 | 253,097 | 1,294,379 | Generated source and helpers measured, substitution conditional |
@@ -34,12 +34,12 @@ column measures a linked submission.
 | Other few-time proofs | 6,562,741 | 6,111,456 | 6,562,741 | Outside ledger, Concrete and Dated, including 1,367,676 unwritten |
 | Shared fold proofs | 0 | 272,971 | 272,971 | New allowance counted once |
 | Tree and search | 3,955,236 | 1,796,768 | 3,955,236 | Mask core, low runs and Diff |
-| Programs | 11,176,301 | 10,904,527 | 11,176,301 | Frame, word and leaf interfaces |
+| Programs | 11,176,301 | 10,781,641 | 11,176,301 | Frame, word, leaf and image substitutions |
 | Reduction shell | 7,299,387 | 6,555,681 | 7,299,387 | Shell trials including 1,246,076 unwritten |
 | Support | 950,431 | 888,797 | 950,431 | Word and leaf interfaces |
 | Assembly | 161,129 | 161,129 | 161,129 | Includes allowances |
-| **Full route** | **58,155,384** | **36,400,310** | **39,718,839** | Conditional |
-| **Above 33,554,432** | **24,600,952** | **2,845,878** | **6,164,407** | Conditional |
+| **Full route** | **58,155,384** | **36,303,086** | **39,718,839** | Conditional |
+| **Above 33,554,432** | **24,600,952** | **2,748,654** | **6,164,407** | Conditional |
 
 ## Conditional changes since the first four designs
 
@@ -47,6 +47,12 @@ These replace only the allocated residuals. Raw replacement sizes include
 proof code. No extra reduction for minification or shared
 helper reuse. No μG or build-time credit.
 
+* 1. Charge the full 25,662 B for ShortData, SetReplay and six
+  SetsData replacements at b33990c64 in addition to the 963,836
+  design. All six old SetsData checks timed out at 165513edfb.
+  [Closed masks](InterleaveMask2752.md) add 3,120 of these bytes.
+  Exclude pilots and optional [join](InterleaveJoin2752.md). Only keep
+  this charge once if the stream plan replaces the queue lists.
 * 4. [Direct differences](RetainedDelta2752.md) 54f42f48c
   combines the reduced suppliers with the 612 direct checks. Charge
   622,791 for three suppliers, four helpers and their probes, replacing
@@ -207,6 +213,16 @@ for the displaced proofs. No credit for the header trial or removing the conflic
   the leaf and SrStable, again keeping the previous client allocation.
   Both changes need client validation and verification of the linked
   roots. Combined conditional saving is 326,724.
+* [Section words](SectionSlices2752.md) cab824e21 replaces
+  85,076 planned program bytes by 36,908. Keep Alias29Images.
+  [Block payload](PayloadBlocks2752.md) e8da4100f replaces 102,481
+  by 68,504 including the new helper. [Log replay](LogWordReplay2752.md)
+  replaces 47,091 by 6,350. Keep the original literal sources for the
+  reference replays. Apply the last two substitutions only during
+  packaging, after checking the complete image digests, and build
+  the resulting providers. The separate audits at fb9c7c4c6 and
+  1efcc8717 compare to original literals. No separate savings on
+  the shared payload in SignLogCode.
 * [Reader endpoint](FixedReader2752.md) c72dedcbb uses 3,118 of the
   4,000 design bytes for section 1 assembly on the log signer branch.
   This conditional theorem leaves the uniform reader and three numeric
@@ -221,13 +237,13 @@ graph](PrivateReach2752.md). Only a fresh reachable closure can price
 their incremental contribution. No separate cut for old profile
 literals, Fusion, selection witnesses, minification or pruning is added.
 Holding Chain instead of assuming its design allowance raises the
-current gap to 6,807,135 B. Spending the unused Front allowance would
-add another 170,657 B. Compare [roles](RoleComparison2752.md) on the
+current gap to 6,709,911 B. Spending the unused Front allowance would
+add another 144,995 B. Compare [roles](RoleComparison2752.md) on the
 same basis before replacing the shell figure.
 
 Run `python3 -I -B docs/reduction/scripts/FullRoute2752.py`. The 19
 lines have SHA256
-`a81212bcd59c5dcb649177d35974c02bc67edbba58371e9e202be83f9b27827e`.
+`246cb7f2aa5884244be98a53fda89f14e44b3eecc4423b2f3e292d9168dda324`.
 With the Git trees present, append `--recount` for Int3 or
 `--recount --int3b` for the subsequent 86 additions and 13 edits.
 Use `--recount --int3c` for c1134dff0, changing only the scalar E

@@ -42,3 +42,15 @@ edits with the 176 extracted words, and remove the old code before
 naming the replayed list code. Preserve length and layout proofs.
 Compare every output byte and pin both image digests in the generator.
 This claim concerns equality only. No change to the signer or its cost.
+
+Run scripts/LogWordReplay2752.py with a fresh output directory for
+the three Lean files, or no argument to print only the measurements.
+It reads the pinned git objects at e49efa6c6, e8da4100f and 1efcc8717.
+The four output lines have SHA256
+`9601a177700244c7e82075e47bee876463ccbcdeadd0558ccb6b21a331592e1a`.
+In a separate packaging copy at the indicated image revisions,
+replace the two signer providers and add SignerPayloadBlocks2752
+to the module list. Keep the generated files out of the reference
+checkout. Re-run the packaging build on those exact files. Neither
+the source comparison nor the separate equality audit validates
+the layout and dependencies of the packaging copy.

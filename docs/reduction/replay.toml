@@ -2331,7 +2331,7 @@ sha256 = "5054865038b62ecd1064075a35c42b102f25e0302105d473027a2f97a8a321dd"
 [FullRoute2752]
 note = "FullRoute2752.md"
 line_count = 19
-sha256 = "a81212bcd59c5dcb649177d35974c02bc67edbba58371e9e202be83f9b27827e"
+sha256 = "246cb7f2aa5884244be98a53fda89f14e44b3eecc4423b2f3e292d9168dda324"
 
 [ShellTrials2752]
 note = "ShellTrials2752.md"
@@ -2371,7 +2371,7 @@ sha256 = "b99b736371dc6717baf0065c3f1f1ef14c6b0054de2452883690da0481816ce7"
 [ShellInterfaces2752]
 note = "ShellInterfaces2752.md"
 line_count = 7
-sha256 = "5dd48780088e9d5c92753c2da713ab8acbc301d6ac2bc900536b6d795bec089c"
+sha256 = "b3f989a2fe82f5bb690c531c88e99e30c238a0833a27fd707dd75d7c022add15"
 
 [FrameLeaves2752]
 note = "FrameLeaves2752.md"
@@ -2412,3 +2412,7 @@ missing = "Requires frozen OutsideStoredOverlapUnits and OutsideStoredDepleteWho
 [SectionSlices2752]
 note = "SectionSlices2752.md"
 missing = "Requires the original section literals at fea56dd20"
+
+[LogWordReplay2752]
+note = "LogWordReplay2752.md"
+missing = "Requires pinned signer and log replay git objects on the audit branches"
