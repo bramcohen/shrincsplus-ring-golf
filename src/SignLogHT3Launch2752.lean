@@ -12,7 +12,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open HT3.FirstEntry (words Stored)
-open HT3.Launch (Loaded payload_eq)
+open HT3.Launch (payload_eq)
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
@@ -35,7 +35,7 @@ theorem signer {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getReg .x11 = 0)
     ∃ w i j, (∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel+i) s) =
       (evalWithAnswerFn h (Riscv.execute image fuel w)).charge j 380724) ∧
       i ≤ 31226465 ∧ j ≤ 89047877 ∧
-      Loaded .sign h (sk.extractLsb' 128 128) (s.getReg .x1) (s.getReg .x2) w := by
+      HT3.Launch.Loaded .sign h (sk.extractLsb' 128 128) (s.getReg .x1) (s.getReg .x2) w := by
   obtain ⟨v,entry,out⟩ := top_call_code.call pc
   obtain ⟨t,builder,d⟩ := tree out.pc ((out.regs _ (by decide)).trans zero) (out.seed key) h
   have ret : t.pc = 0x5808 + 0x10 := by rw [d.pc,out.ra]; rfl
