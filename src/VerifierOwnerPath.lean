@@ -19,7 +19,9 @@ theorem owner_at : CodeAt image 7420 owner := by
   · decide +kernel
   · decide +kernel
 
-shrincs_block init := symRun {} (owner.take 11) 7420 11
+abbrev init.res : Result := eval% ((symRun {} (owner.take 11) 7420 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem init : (symRun {} (owner.take 11) 7420 11) = some init.res := Eq.refl (some init.res)
+#print axioms init
 
 def scratch :=
   [Reg.x5,.x6,.x7,.x8,.x10,.x11,.x12,.x13,.x14,.x15,.x16,.x17,

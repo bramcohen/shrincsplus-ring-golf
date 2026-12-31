@@ -33,26 +33,66 @@ theorem signer : CodeAt Signer.image 0x5a3c code :=
 
 def part (i n : Nat) := (code.drop i).take n
 
-shrincs_block rootTest := symRun {} (part 0 1) 0x1000 1
-shrincs_block roomTest := symRun {} (part 1 3) 0x1000 3
-shrincs_block tipTest := symRun {} (part 4 2) 0x1000 2
-shrincs_block children := symRun {} (part 6 9) 0x1000 9
-shrincs_block batchTest := symRun {} (part 15 1) 0x1000 1
-shrincs_block descend := symRun {} (part 16 2) 0x1000 2
-shrincs_block parent := symRun {} (part 18 6) 0x1000 6
-shrincs_block starts := symRun {} (part 24 9) 0x1000 9
-shrincs_block checkDraw := symRun {} (part 33 2) 0x1000 2
-shrincs_block checkEnd := symRun {} (part 35 2) 0x1000 2
-shrincs_block clip := symRun {} (part 37 1) 0x1000 1
-shrincs_block drawLabel := symRun {} (part 38 1) 0x1000 1
-shrincs_block exhausted := symRun {} (part 39 1) 0x1000 1
-shrincs_block compareLabel := symRun {} (part 40 3) 0x1000 3
-shrincs_block putCursor := symRun {} (part 43 2) 0x1000 2
-shrincs_block leftDraw := symRun {} (part 45 3) 0x1000 3
-shrincs_block rightDraw := symRun {} (part 48 3) 0x1000 3
-shrincs_block increment := symRun {} (part 51 4) 0x1000 4
-shrincs_block totals := symRun {} (part 55 9) 0x1000 9
-shrincs_block back := symRun {} (part 64 1) 0x1000 1
+abbrev rootTest.res : Result := eval% ((symRun {} (part 0 1) 0x1000 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rootTest : (symRun {} (part 0 1) 0x1000 1) = some rootTest.res := Eq.refl (some rootTest.res)
+#print axioms rootTest
+abbrev roomTest.res : Result := eval% ((symRun {} (part 1 3) 0x1000 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem roomTest : (symRun {} (part 1 3) 0x1000 3) = some roomTest.res := Eq.refl (some roomTest.res)
+#print axioms roomTest
+abbrev tipTest.res : Result := eval% ((symRun {} (part 4 2) 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem tipTest : (symRun {} (part 4 2) 0x1000 2) = some tipTest.res := Eq.refl (some tipTest.res)
+#print axioms tipTest
+abbrev children.res : Result := eval% ((symRun {} (part 6 9) 0x1000 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem children : (symRun {} (part 6 9) 0x1000 9) = some children.res := Eq.refl (some children.res)
+#print axioms children
+abbrev batchTest.res : Result := eval% ((symRun {} (part 15 1) 0x1000 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem batchTest : (symRun {} (part 15 1) 0x1000 1) = some batchTest.res := Eq.refl (some batchTest.res)
+#print axioms batchTest
+abbrev descend.res : Result := eval% ((symRun {} (part 16 2) 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem descend : (symRun {} (part 16 2) 0x1000 2) = some descend.res := Eq.refl (some descend.res)
+#print axioms descend
+abbrev parent.res : Result := eval% ((symRun {} (part 18 6) 0x1000 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem parent : (symRun {} (part 18 6) 0x1000 6) = some parent.res := Eq.refl (some parent.res)
+#print axioms parent
+abbrev starts.res : Result := eval% ((symRun {} (part 24 9) 0x1000 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem starts : (symRun {} (part 24 9) 0x1000 9) = some starts.res := Eq.refl (some starts.res)
+#print axioms starts
+abbrev checkDraw.res : Result := eval% ((symRun {} (part 33 2) 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem checkDraw : (symRun {} (part 33 2) 0x1000 2) = some checkDraw.res := Eq.refl (some checkDraw.res)
+#print axioms checkDraw
+abbrev checkEnd.res : Result := eval% ((symRun {} (part 35 2) 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem checkEnd : (symRun {} (part 35 2) 0x1000 2) = some checkEnd.res := Eq.refl (some checkEnd.res)
+#print axioms checkEnd
+abbrev clip.res : Result := eval% ((symRun {} (part 37 1) 0x1000 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem clip : (symRun {} (part 37 1) 0x1000 1) = some clip.res := Eq.refl (some clip.res)
+#print axioms clip
+abbrev drawLabel.res : Result := eval% ((symRun {} (part 38 1) 0x1000 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem drawLabel : (symRun {} (part 38 1) 0x1000 1) = some drawLabel.res := Eq.refl (some drawLabel.res)
+#print axioms drawLabel
+abbrev exhausted.res : Result := eval% ((symRun {} (part 39 1) 0x1000 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem exhausted : (symRun {} (part 39 1) 0x1000 1) = some exhausted.res := Eq.refl (some exhausted.res)
+#print axioms exhausted
+abbrev compareLabel.res : Result := eval% ((symRun {} (part 40 3) 0x1000 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem compareLabel : (symRun {} (part 40 3) 0x1000 3) = some compareLabel.res := Eq.refl (some compareLabel.res)
+#print axioms compareLabel
+abbrev putCursor.res : Result := eval% ((symRun {} (part 43 2) 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem putCursor : (symRun {} (part 43 2) 0x1000 2) = some putCursor.res := Eq.refl (some putCursor.res)
+#print axioms putCursor
+abbrev leftDraw.res : Result := eval% ((symRun {} (part 45 3) 0x1000 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem leftDraw : (symRun {} (part 45 3) 0x1000 3) = some leftDraw.res := Eq.refl (some leftDraw.res)
+#print axioms leftDraw
+abbrev rightDraw.res : Result := eval% ((symRun {} (part 48 3) 0x1000 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rightDraw : (symRun {} (part 48 3) 0x1000 3) = some rightDraw.res := Eq.refl (some rightDraw.res)
+#print axioms rightDraw
+abbrev increment.res : Result := eval% ((symRun {} (part 51 4) 0x1000 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem increment : (symRun {} (part 51 4) 0x1000 4) = some increment.res := Eq.refl (some increment.res)
+#print axioms increment
+abbrev totals.res : Result := eval% ((symRun {} (part 55 9) 0x1000 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem totals : (symRun {} (part 55 9) 0x1000 9) = some totals.res := Eq.refl (some totals.res)
+#print axioms totals
+abbrev back.res : Result := eval% ((symRun {} (part 64 1) 0x1000 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem back : (symRun {} (part 64 1) 0x1000 1) = some back.res := Eq.refl (some back.res)
+#print axioms back
 
 def loc (base : Word) (i : Nat) := base + BitVec.ofNat 64 (4*i)
 def out (base : Word) (i : Nat) (r : Result) (s : MachineState) :=

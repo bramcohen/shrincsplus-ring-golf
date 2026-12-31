@@ -8,7 +8,9 @@ set_option maxHeartbeats 215000
 set_option linter.unusedSimpArgs false
 
 def mergeCode := unpack 32 20 Sections.CODE_hash_merge_m
-shrincs_block m0 := symRun {} (mergeCode.take 18) 4096#64 20
+abbrev m0.res : Result := eval% ((symRun {} (mergeCode.take 18) 4096#64 20).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem m0 : (symRun {} (mergeCode.take 18) 4096#64 20) = some m0.res := Eq.refl (some m0.res)
+#print axioms m0
 def mergeState (s : MachineState) (b : Word) := m0.res.st.toState s (pc b 18)
 def request (s : MachineState) (p : Node × Node) :=
   s.getReg .x10 = 0x80003200#64 ∧ s.getReg .x11 = 0#64 ∧

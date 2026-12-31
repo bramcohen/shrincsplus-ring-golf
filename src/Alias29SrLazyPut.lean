@@ -23,10 +23,18 @@ open Alias29.Images.FieldTree Alias29.Images.Dp
 
 set_option maxRecDepth 8000
 
-shrincs_block lpA := symRun {} ((CODE_ms_search.drop 57).take 2) 0x1000#64 2
-shrincs_block lpB := symRun {} ((CODE_ms_search.drop 60).take 1) 0x1000#64 1
-shrincs_block lpC := symRun {} ((CODE_ms_search.drop 64).take 1) 0x1000#64 1
-shrincs_block lpD := symRun {} ((CODE_ms_search.drop 66).take 1) 0x1000#64 1
+abbrev lpA.res : Result := eval% ((symRun {} ((CODE_ms_search.drop 57).take 2) 0x1000#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lpA : (symRun {} ((CODE_ms_search.drop 57).take 2) 0x1000#64 2) = some lpA.res := Eq.refl (some lpA.res)
+#print axioms lpA
+abbrev lpB.res : Result := eval% ((symRun {} ((CODE_ms_search.drop 60).take 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lpB : (symRun {} ((CODE_ms_search.drop 60).take 1) 0x1000#64 1) = some lpB.res := Eq.refl (some lpB.res)
+#print axioms lpB
+abbrev lpC.res : Result := eval% ((symRun {} ((CODE_ms_search.drop 64).take 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lpC : (symRun {} ((CODE_ms_search.drop 64).take 1) 0x1000#64 1) = some lpC.res := Eq.refl (some lpC.res)
+#print axioms lpC
+abbrev lpD.res : Result := eval% ((symRun {} ((CODE_ms_search.drop 66).take 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lpD : (symRun {} ((CODE_ms_search.drop 66).take 1) 0x1000#64 1) = some lpD.res := Eq.refl (some lpD.res)
+#print axioms lpD
 
 variable {image : Image} {b : Word} {T : Tab} {c : Ctx}
 

@@ -99,7 +99,9 @@ theorem call {s : MachineState} (i : Nat) (hi : i < 144) (pc : s.pc = (site i).p
 
 def branchCode : List (BitVec 32) := [0xfff48493, 0xfe049ce3]
 theorem branch_at : CodeAt image 0x6894 branchCode := CodeAt.sub code_at 38 2 (by decide)
-shrincs_block branch := symRun {} branchCode 0x6894 2
+abbrev branch.res : Result := eval% ((symRun {} branchCode 0x6894 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem branch : (symRun {} branchCode 0x6894 2) = some branch.res := Eq.refl (some branch.res)
+#print axioms branch
 
 #print axioms call
 end Alias29.U2752.Signer.PackCommon

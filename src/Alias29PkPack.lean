@@ -72,12 +72,24 @@ theorem outside {st : SymState} (s : MachineState) (p : Word)
   rw [e] at h1
   omega
 
-shrincs_block p47 := symRun ⟨true⟩ (part 47 11) 0x1000#64 60
-shrincs_block p58 := symRun ⟨true⟩ (part 58 9) 0x1000#64 60
-shrincs_block p67 := symRun ⟨true⟩ (part 67 5) 0x1000#64 60
-shrincs_block p72 := symRun ⟨true⟩ (part 72 3) 0x1000#64 60
-shrincs_block p75 := symRun ⟨true⟩ (part 75 2) 0x1000#64 60
-shrincs_block p77 := symRun ⟨true⟩ (part 77 5) 0x1000#64 60
+abbrev p47.res : Result := eval% ((symRun ⟨true⟩ (part 47 11) 0x1000#64 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem p47 : (symRun ⟨true⟩ (part 47 11) 0x1000#64 60) = some p47.res := Eq.refl (some p47.res)
+#print axioms p47
+abbrev p58.res : Result := eval% ((symRun ⟨true⟩ (part 58 9) 0x1000#64 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem p58 : (symRun ⟨true⟩ (part 58 9) 0x1000#64 60) = some p58.res := Eq.refl (some p58.res)
+#print axioms p58
+abbrev p67.res : Result := eval% ((symRun ⟨true⟩ (part 67 5) 0x1000#64 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem p67 : (symRun ⟨true⟩ (part 67 5) 0x1000#64 60) = some p67.res := Eq.refl (some p67.res)
+#print axioms p67
+abbrev p72.res : Result := eval% ((symRun ⟨true⟩ (part 72 3) 0x1000#64 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem p72 : (symRun ⟨true⟩ (part 72 3) 0x1000#64 60) = some p72.res := Eq.refl (some p72.res)
+#print axioms p72
+abbrev p75.res : Result := eval% ((symRun ⟨true⟩ (part 75 2) 0x1000#64 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem p75 : (symRun ⟨true⟩ (part 75 2) 0x1000#64 60) = some p75.res := Eq.refl (some p75.res)
+#print axioms p75
+abbrev p77.res : Result := eval% ((symRun ⟨true⟩ (part 77 5) 0x1000#64 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem p77 : (symRun ⟨true⟩ (part 77 5) 0x1000#64 60) = some p77.res := Eq.refl (some p77.res)
+#print axioms p77
 
 abbrev regs : List Reg := [.x6,.x7,.x13,.x14,.x15,.x16,.x17]
 abbrev triple (s : MachineState) : Nat :=

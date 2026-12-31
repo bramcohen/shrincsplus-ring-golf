@@ -31,8 +31,12 @@ def lists (l : Layer) : Nat → Word
   | 0 => 0xc0000
   | j+1 => advance l j (lists l j)
 
-shrincs_block check0 := symRun {} (part .ht0 7 2) (pc .ht0 7) 2
-shrincs_block update0 := symRun {} (part .ht0 9 2) (pc .ht0 9) 2
+abbrev check0.res : Result := eval% ((symRun {} (part .ht0 7 2) (pc .ht0 7) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem check0 : (symRun {} (part .ht0 7 2) (pc .ht0 7) 2) = some check0.res := Eq.refl (some check0.res)
+#print axioms check0
+abbrev update0.res : Result := eval% ((symRun {} (part .ht0 9 2) (pc .ht0 9) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem update0 : (symRun {} (part .ht0 9 2) (pc .ht0 9) 2) = some update0.res := Eq.refl (some update0.res)
+#print axioms update0
 
 def checkDepth (l : Layer) : Result :=
   { check0.res with
@@ -215,12 +219,24 @@ structure Exit (l : Layer) (s t : MachineState) : Prop where
   kept : RegsPreserved clobber s t
   heap : Heap l (length l) s t
 
-shrincs_block begin0 := symRun {} (part .ht0 0 7) (pc .ht0 0) 7
-shrincs_block begin1 := symRun {} (part .ht1 0 7) (pc .ht1 0) 7
-shrincs_block begin2 := symRun {} (part .ht2 0 7) (pc .ht2 0) 7
-shrincs_block seek0 := symRun {} (part .ht0 111 6) (pc .ht0 111) 6
-shrincs_block seek1 := symRun {} (part .ht1 123 6) (pc .ht1 123) 6
-shrincs_block seek2 := symRun {} (part .ht2 113 6) (pc .ht2 113) 6
+abbrev begin0.res : Result := eval% ((symRun {} (part .ht0 0 7) (pc .ht0 0) 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem begin0 : (symRun {} (part .ht0 0 7) (pc .ht0 0) 7) = some begin0.res := Eq.refl (some begin0.res)
+#print axioms begin0
+abbrev begin1.res : Result := eval% ((symRun {} (part .ht1 0 7) (pc .ht1 0) 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem begin1 : (symRun {} (part .ht1 0 7) (pc .ht1 0) 7) = some begin1.res := Eq.refl (some begin1.res)
+#print axioms begin1
+abbrev begin2.res : Result := eval% ((symRun {} (part .ht2 0 7) (pc .ht2 0) 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem begin2 : (symRun {} (part .ht2 0 7) (pc .ht2 0) 7) = some begin2.res := Eq.refl (some begin2.res)
+#print axioms begin2
+abbrev seek0.res : Result := eval% ((symRun {} (part .ht0 111 6) (pc .ht0 111) 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem seek0 : (symRun {} (part .ht0 111 6) (pc .ht0 111) 6) = some seek0.res := Eq.refl (some seek0.res)
+#print axioms seek0
+abbrev seek1.res : Result := eval% ((symRun {} (part .ht1 123 6) (pc .ht1 123) 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem seek1 : (symRun {} (part .ht1 123 6) (pc .ht1 123) 6) = some seek1.res := Eq.refl (some seek1.res)
+#print axioms seek1
+abbrev seek2.res : Result := eval% ((symRun {} (part .ht2 113 6) (pc .ht2 113) 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem seek2 : (symRun {} (part .ht2 113 6) (pc .ht2 113) 6) = some seek2.res := Eq.refl (some seek2.res)
+#print axioms seek2
 
 def init (l : Layer) := choose l begin0.res begin1.res begin2.res
 def seek (l : Layer) := choose l seek0.res seek1.res seek2.res

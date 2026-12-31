@@ -76,7 +76,9 @@ def code : List (BitVec 32) := [
   0x00129313, 0x0064b333, 0xfff30313, 0x0062f2b3,
   0x405489b3, 0x006a0a33]
 
-shrincs_block init := symRun {} code 0x1000#64 15
+abbrev init.res : Result := eval% ((symRun {} code 0x1000#64 15).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem init : (symRun {} code 0x1000#64 15) = some init.res := Eq.refl (some init.res)
+#print axioms init
 
 theorem counts : code.length = 14 ∧ init.res.steps = 14 ∧ init.res.cycles = 14 :=
   ⟨rfl, rfl, rfl⟩

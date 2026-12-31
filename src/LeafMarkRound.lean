@@ -17,11 +17,21 @@ set_option maxHeartbeats 1100000
 def plainCode : List (BitVec 32) := [0x00d4ba13, 0x0e0a1063]
 def postCode (m : Mode) := replyCode ++ [if m = .sign then 0xebdff06f else 0xed1ff06f]
 
-shrincs_block plainK := symRun {} plainCode 6328 2
-shrincs_block plainS := symRun {} plainCode 24492 2
-shrincs_block pack := symRun {} headerCode 0x1000 7
-shrincs_block postK := symRun {} (postCode .keygen) 6588 11
-shrincs_block postS := symRun {} (postCode .sign) 24752 11
+abbrev plainK.res : Result := eval% ((symRun {} plainCode 6328 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem plainK : (symRun {} plainCode 6328 2) = some plainK.res := Eq.refl (some plainK.res)
+#print axioms plainK
+abbrev plainS.res : Result := eval% ((symRun {} plainCode 24492 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem plainS : (symRun {} plainCode 24492 2) = some plainS.res := Eq.refl (some plainS.res)
+#print axioms plainS
+abbrev pack.res : Result := eval% ((symRun {} headerCode 0x1000 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pack : (symRun {} headerCode 0x1000 7) = some pack.res := Eq.refl (some pack.res)
+#print axioms pack
+abbrev postK.res : Result := eval% ((symRun {} (postCode .keygen) 6588 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem postK : (symRun {} (postCode .keygen) 6588 11) = some postK.res := Eq.refl (some postK.res)
+#print axioms postK
+abbrev postS.res : Result := eval% ((symRun {} (postCode .sign) 24752 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem postS : (symRun {} (postCode .sign) 24752 11) = some postS.res := Eq.refl (some postS.res)
+#print axioms postS
 
 def selection : Mode → Result | .keygen => plainK.res | .sign => plainS.res
 def after : Mode → Result | .keygen => postK.res | .sign => postS.res

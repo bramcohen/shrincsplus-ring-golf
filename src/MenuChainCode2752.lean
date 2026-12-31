@@ -32,12 +32,24 @@ theorem code_at : CodeAt image 28712 code :=
 
 def part (k n : Nat) := (code.drop k).take n
 
-shrincs_block pairPrep := symRun {} (part 0 31) 28712#64 31
-shrincs_block pairRead := symRun {} (part 32 12) 28840#64 12
-shrincs_block unaryPrep := symRun {} (part 44 14) 28888#64 14
-shrincs_block unaryRead := symRun {} (part 59 10) 28948#64 10
-shrincs_block saveMark := symRun {} (part 70 3) 28992#64 3
-shrincs_block finish := symRun {} (part 74 5) 29008#64 5
+abbrev pairPrep.res : Result := eval% ((symRun {} (part 0 31) 28712#64 31).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pairPrep : (symRun {} (part 0 31) 28712#64 31) = some pairPrep.res := Eq.refl (some pairPrep.res)
+#print axioms pairPrep
+abbrev pairRead.res : Result := eval% ((symRun {} (part 32 12) 28840#64 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pairRead : (symRun {} (part 32 12) 28840#64 12) = some pairRead.res := Eq.refl (some pairRead.res)
+#print axioms pairRead
+abbrev unaryPrep.res : Result := eval% ((symRun {} (part 44 14) 28888#64 14).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem unaryPrep : (symRun {} (part 44 14) 28888#64 14) = some unaryPrep.res := Eq.refl (some unaryPrep.res)
+#print axioms unaryPrep
+abbrev unaryRead.res : Result := eval% ((symRun {} (part 59 10) 28948#64 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem unaryRead : (symRun {} (part 59 10) 28948#64 10) = some unaryRead.res := Eq.refl (some unaryRead.res)
+#print axioms unaryRead
+abbrev saveMark.res : Result := eval% ((symRun {} (part 70 3) 28992#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem saveMark : (symRun {} (part 70 3) 28992#64 3) = some saveMark.res := Eq.refl (some saveMark.res)
+#print axioms saveMark
+abbrev finish.res : Result := eval% ((symRun {} (part 74 5) 29008#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem finish : (symRun {} (part 74 5) 29008#64 5) = some finish.res := Eq.refl (some finish.res)
+#print axioms finish
 
 variable {s t : MachineState} {hdr p : Word} {base d nonce n : Nat}
 

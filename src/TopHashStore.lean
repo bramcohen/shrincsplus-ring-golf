@@ -13,7 +13,9 @@ set_option autoImplicit false
 set_option maxRecDepth 8500
 set_option maxHeartbeats 1600000
 
-shrincs_block store := symRun {noAlias := true} ((code.drop 59).take 18) 4096 18
+abbrev store.res : Result := eval% ((symRun {noAlias := true} ((code.drop 59).take 18) 4096 18).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem store : (symRun {noAlias := true} ((code.drop 59).take 18) 4096 18) = some store.res := Eq.refl (some store.res)
+#print axioms store
 
 def slot (s : MachineState) := (extractWord32 (s.getMem (s.getReg .x4)) 1).zeroExtend 64
 def start (s : MachineState) := (extractWord32 (s.getMem (s.getReg .x4)) 0).zeroExtend 64

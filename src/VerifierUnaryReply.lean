@@ -97,7 +97,9 @@ theorem written (dst : s.getReg .x12 = 4160) (a : BitVec 256) :
     simp only [MachineState.getMem_setPC,MachineState.writeWords]
     repeat' rw [MachineState.getMem_setMem_ne (by rintro rfl; exact absurd hp (by decide))]
 
-shrincs_block loadReply := symRun {} (part 125 11) (pc 125) 11
+abbrev loadReply.res : Result := eval% ((symRun {} (part 125 11) (pc 125) 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem loadReply : (symRun {} (part 125 11) (pc 125) 11) = some loadReply.res := Eq.refl (some loadReply.res)
+#print axioms loadReply
 
 /-- Consume the three reply words used by the image. The branch is
 unsigned and compares the base and the already decremented serial. -/

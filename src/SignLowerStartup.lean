@@ -26,7 +26,9 @@ private def entryCode (l : Layer) : List (BitVec 32) :=
 private theorem entry_at (l : Layer) : CodeAt image (treePC l) (entryCode l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block enter0 := symRun {} (entryCode .ht0) (treePC .ht0) 4
+abbrev enter0.res : Result := eval% ((symRun {} (entryCode .ht0) (treePC .ht0) 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem enter0 : (symRun {} (entryCode .ht0) (treePC .ht0) 4) = some enter0.res := Eq.refl (some enter0.res)
+#print axioms enter0
 
 def enter (l : Layer) : Result :=
   { enter0.res with
@@ -73,9 +75,15 @@ private def portCode (l : Layer) : List (BitVec 32) :=
 private theorem port_at (l : Layer) : CodeAt image (resumePC l) (portCode l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block ports0 := symRun {} (portCode .ht0) (resumePC .ht0) 10
-shrincs_block ports1 := symRun {} (portCode .ht1) (resumePC .ht1) 10
-shrincs_block ports2 := symRun {} (portCode .ht2) (resumePC .ht2) 10
+abbrev ports0.res : Result := eval% ((symRun {} (portCode .ht0) (resumePC .ht0) 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem ports0 : (symRun {} (portCode .ht0) (resumePC .ht0) 10) = some ports0.res := Eq.refl (some ports0.res)
+#print axioms ports0
+abbrev ports1.res : Result := eval% ((symRun {} (portCode .ht1) (resumePC .ht1) 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem ports1 : (symRun {} (portCode .ht1) (resumePC .ht1) 10) = some ports1.res := Eq.refl (some ports1.res)
+#print axioms ports1
+abbrev ports2.res : Result := eval% ((symRun {} (portCode .ht2) (resumePC .ht2) 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem ports2 : (symRun {} (portCode .ht2) (resumePC .ht2) 10) = some ports2.res := Eq.refl (some ports2.res)
+#print axioms ports2
 
 def ports (l : Layer) := choose l ports0.res ports1.res ports2.res
 

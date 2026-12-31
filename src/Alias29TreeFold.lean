@@ -180,19 +180,43 @@ def rfAdd : List (BitVec 32) := (CODE_run_fold.drop 72).take 1
 def rfEnd : List (BitVec 32) := (CODE_run_fold.drop 73).take 2
 def rfFin : List (BitVec 32) := (CODE_run_fold.drop 75).take 3
 
-shrincs_block rfHeadS := symRun {} rfHead 0x1000#64 8
-shrincs_block rfSelS := symRun {} rfSel 0x1000#64 4
-shrincs_block rfIniS := symRun {} rfIni 0x1000#64 8
-shrincs_block rfPairS := symRun { noAlias := true } rfPair 0x1000#64 20
-shrincs_block rfBeqS := symRun {} rfBeq 0x1000#64 4
-shrincs_block rfSetS := symRun {} rfSet 0x1000#64 30
-shrincs_block rfPreS := symRun {} rfPre 0x1000#64 10
-shrincs_block rfPostS := symRun {} rfPost 0x1000#64 16
-shrincs_block rfAddS := symRun {} rfAdd 0x1000#64 4
-shrincs_block rfEndS := symRun {} rfEnd 0x1000#64 4
-shrincs_block rfFinS := symRun {} rfFin 0x1000#64 6
+abbrev rfHeadS.res : Result := eval% ((symRun {} rfHead 0x1000#64 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rfHeadS : (symRun {} rfHead 0x1000#64 8) = some rfHeadS.res := Eq.refl (some rfHeadS.res)
+#print axioms rfHeadS
+abbrev rfSelS.res : Result := eval% ((symRun {} rfSel 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rfSelS : (symRun {} rfSel 0x1000#64 4) = some rfSelS.res := Eq.refl (some rfSelS.res)
+#print axioms rfSelS
+abbrev rfIniS.res : Result := eval% ((symRun {} rfIni 0x1000#64 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rfIniS : (symRun {} rfIni 0x1000#64 8) = some rfIniS.res := Eq.refl (some rfIniS.res)
+#print axioms rfIniS
+abbrev rfPairS.res : Result := eval% ((symRun { noAlias := true } rfPair 0x1000#64 20).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rfPairS : (symRun { noAlias := true } rfPair 0x1000#64 20) = some rfPairS.res := Eq.refl (some rfPairS.res)
+#print axioms rfPairS
+abbrev rfBeqS.res : Result := eval% ((symRun {} rfBeq 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rfBeqS : (symRun {} rfBeq 0x1000#64 4) = some rfBeqS.res := Eq.refl (some rfBeqS.res)
+#print axioms rfBeqS
+abbrev rfSetS.res : Result := eval% ((symRun {} rfSet 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rfSetS : (symRun {} rfSet 0x1000#64 30) = some rfSetS.res := Eq.refl (some rfSetS.res)
+#print axioms rfSetS
+abbrev rfPreS.res : Result := eval% ((symRun {} rfPre 0x1000#64 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rfPreS : (symRun {} rfPre 0x1000#64 10) = some rfPreS.res := Eq.refl (some rfPreS.res)
+#print axioms rfPreS
+abbrev rfPostS.res : Result := eval% ((symRun {} rfPost 0x1000#64 16).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rfPostS : (symRun {} rfPost 0x1000#64 16) = some rfPostS.res := Eq.refl (some rfPostS.res)
+#print axioms rfPostS
+abbrev rfAddS.res : Result := eval% ((symRun {} rfAdd 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rfAddS : (symRun {} rfAdd 0x1000#64 4) = some rfAddS.res := Eq.refl (some rfAddS.res)
+#print axioms rfAddS
+abbrev rfEndS.res : Result := eval% ((symRun {} rfEnd 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rfEndS : (symRun {} rfEnd 0x1000#64 4) = some rfEndS.res := Eq.refl (some rfEndS.res)
+#print axioms rfEndS
+abbrev rfFinS.res : Result := eval% ((symRun {} rfFin 0x1000#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rfFinS : (symRun {} rfFin 0x1000#64 6) = some rfFinS.res := Eq.refl (some rfFinS.res)
+#print axioms rfFinS
 def fbBody : List (BitVec 32) := CODE_fold_buf.take 6
-shrincs_block fbS := symRun {} fbBody 0x1000#64 10
+abbrev fbS.res : Result := eval% ((symRun {} fbBody 0x1000#64 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem fbS : (symRun {} fbBody 0x1000#64 10) = some fbS.res := Eq.refl (some fbS.res)
+#print axioms fbS
 /-! ### `fold_go`, `fold_buf` -/
 
 theorem foldGo_of {image : Image} {b rc : Word} (h : FoldAt image b rc) : FoldGo image b rc := by

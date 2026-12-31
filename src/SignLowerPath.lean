@@ -16,15 +16,33 @@ set_option maxHeartbeats 1600000
 section
 variable {l : Layer} {s t : MachineState} {r : Nat} {p : Pairs} {m d x y z : Word}
 
-shrincs_block begin2 := symRun {} ((carry .ht2).take 3) 0x1d34 3
-shrincs_block begin1 := symRun {} ((carry .ht1).take 3) 0x1ed8 3
-shrincs_block begin0 := symRun {} ((carry .ht0).take 3) 0x2020 3
-shrincs_block save2 := symRun {} (((carry .ht2).drop 3).take 5) 0x1d40 5
-shrincs_block save1 := symRun {} (((carry .ht1).drop 3).take 5) 0x1ee4 5
-shrincs_block save0 := symRun {} (((carry .ht0).drop 3).take 5) 0x202c 5
-shrincs_block end2 := symRun {} ((carry .ht2).drop 8) 0x1d54 5
-shrincs_block end1 := symRun {} ((carry .ht1).drop 8) 0x1ef8 5
-shrincs_block end0 := symRun {} ((carry .ht0).drop 8) 0x2040 5
+abbrev begin2.res : Result := eval% ((symRun {} ((carry .ht2).take 3) 0x1d34 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem begin2 : (symRun {} ((carry .ht2).take 3) 0x1d34 3) = some begin2.res := Eq.refl (some begin2.res)
+#print axioms begin2
+abbrev begin1.res : Result := eval% ((symRun {} ((carry .ht1).take 3) 0x1ed8 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem begin1 : (symRun {} ((carry .ht1).take 3) 0x1ed8 3) = some begin1.res := Eq.refl (some begin1.res)
+#print axioms begin1
+abbrev begin0.res : Result := eval% ((symRun {} ((carry .ht0).take 3) 0x2020 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem begin0 : (symRun {} ((carry .ht0).take 3) 0x2020 3) = some begin0.res := Eq.refl (some begin0.res)
+#print axioms begin0
+abbrev save2.res : Result := eval% ((symRun {} (((carry .ht2).drop 3).take 5) 0x1d40 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem save2 : (symRun {} (((carry .ht2).drop 3).take 5) 0x1d40 5) = some save2.res := Eq.refl (some save2.res)
+#print axioms save2
+abbrev save1.res : Result := eval% ((symRun {} (((carry .ht1).drop 3).take 5) 0x1ee4 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem save1 : (symRun {} (((carry .ht1).drop 3).take 5) 0x1ee4 5) = some save1.res := Eq.refl (some save1.res)
+#print axioms save1
+abbrev save0.res : Result := eval% ((symRun {} (((carry .ht0).drop 3).take 5) 0x202c 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem save0 : (symRun {} (((carry .ht0).drop 3).take 5) 0x202c 5) = some save0.res := Eq.refl (some save0.res)
+#print axioms save0
+abbrev end2.res : Result := eval% ((symRun {} ((carry .ht2).drop 8) 0x1d54 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem end2 : (symRun {} ((carry .ht2).drop 8) 0x1d54 5) = some end2.res := Eq.refl (some end2.res)
+#print axioms end2
+abbrev end1.res : Result := eval% ((symRun {} ((carry .ht1).drop 8) 0x1ef8 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem end1 : (symRun {} ((carry .ht1).drop 8) 0x1ef8 5) = some end1.res := Eq.refl (some end1.res)
+#print axioms end1
+abbrev end0.res : Result := eval% ((symRun {} ((carry .ht0).drop 8) 0x2040 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem end0 : (symRun {} ((carry .ht0).drop 8) 0x2040 5) = some end0.res := Eq.refl (some end0.res)
+#print axioms end0
 
 private theorem invokeCarry (pc : s.pc = atOp l 23) :
     ∃ t, Steps image s 3 3 t ∧ t.pc = 0x151c ∧ t.getReg .x1 = atOp l 26 ∧ regs t = regs s ∧

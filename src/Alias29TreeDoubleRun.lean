@@ -45,10 +45,18 @@ def dbA : List (BitVec 32) := (dblC0.drop 0).take 4
 def dbB : List (BitVec 32) := (dblC1.drop 0).take 22
 def dbC : List (BitVec 32) := (dblC1.drop 23).take 1
 def dbD : List (BitVec 32) := (dblC2.drop 0).take 5
-shrincs_block dbAS := symRun {} dbA 0x1000#64 30
-shrincs_block dbBS := symRun { noAlias := true } dbB 0x1000#64 60
-shrincs_block dbCS := symRun {} dbC 0x1000#64 30
-shrincs_block dbDS := symRun {} dbD 0x1000#64 30
+abbrev dbAS.res : Result := eval% ((symRun {} dbA 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dbAS : (symRun {} dbA 0x1000#64 30) = some dbAS.res := Eq.refl (some dbAS.res)
+#print axioms dbAS
+abbrev dbBS.res : Result := eval% ((symRun { noAlias := true } dbB 0x1000#64 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dbBS : (symRun { noAlias := true } dbB 0x1000#64 60) = some dbBS.res := Eq.refl (some dbBS.res)
+#print axioms dbBS
+abbrev dbCS.res : Result := eval% ((symRun {} dbC 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dbCS : (symRun {} dbC 0x1000#64 30) = some dbCS.res := Eq.refl (some dbCS.res)
+#print axioms dbCS
+abbrev dbDS.res : Result := eval% ((symRun {} dbD 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dbDS : (symRun {} dbD 0x1000#64 30) = some dbDS.res := Eq.refl (some dbDS.res)
+#print axioms dbDS
 
 section
 variable {image : Image} {T : TreeEnt} (hT : DoubleAt image T)

@@ -23,8 +23,12 @@ structure LeafExit (s t : MachineState) (sign : Bool) : Prop where
   ends : t.getReg .x28 = 0x6000
   ptrs : sign = true → t.getReg .x24 = base (s.getReg .x4) ∧ t.getReg .x6 = extra (s.getReg .x4)
 
-shrincs_block leafK := symRun {} (leafCode false) 6204 2
-shrincs_block leafS := symRun {} (leafCode true) 24316 10
+abbrev leafK.res : Result := eval% ((symRun {} (leafCode false) 6204 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem leafK : (symRun {} (leafCode false) 6204 2) = some leafK.res := Eq.refl (some leafK.res)
+#print axioms leafK
+abbrev leafS.res : Result := eval% ((symRun {} (leafCode true) 24316 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem leafS : (symRun {} (leafCode true) 24316 10) = some leafS.res := Eq.refl (some leafS.res)
+#print axioms leafS
 
 variable {sign : Bool} {s t : MachineState}
 

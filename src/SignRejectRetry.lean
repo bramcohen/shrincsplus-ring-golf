@@ -31,8 +31,12 @@ def resumeCode : List (BitVec 32) :=
 private theorem resume_at : CodeAt image 0x11cc resumeCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block slots := symRun {} retryCode 0x1450 2
-shrincs_block resume := symRun {} resumeCode 0x11cc 21
+abbrev slots.res : Result := eval% ((symRun {} retryCode 0x1450 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem slots : (symRun {} retryCode 0x1450 2) = some slots.res := Eq.refl (some slots.res)
+#print axioms slots
+abbrev resume.res : Result := eval% ((symRun {} resumeCode 0x11cc 21).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem resume : (symRun {} resumeCode 0x11cc 21) = some resume.res := Eq.refl (some resume.res)
+#print axioms resume
 
 def loadedPaid (s : MachineState) := slots.res.toState s
 def resumed (s : MachineState) := resume.res.toState s

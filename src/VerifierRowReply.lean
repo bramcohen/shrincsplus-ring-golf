@@ -18,7 +18,9 @@ def decode (a : BitVec 256) : Label :=
    ((a.extractLsb' 64 64 <<< (7 : Nat)) >>> (7 : Nat)) ||| (d <<< (57 : Nat)),
    d >>> (7 : Nat)⟩
 
-shrincs_block consume := symRun {} (part 166 10) (pc 166) 10
+abbrev consume.res : Result := eval% ((symRun {} (part 166 10) (pc 166) 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem consume : (symRun {} (part 166 10) (pc 166) 10) = some consume.res := Eq.refl (some consume.res)
+#print axioms consume
 
 variable {s t u : MachineState} {i n : Nat} {w : Word}
 

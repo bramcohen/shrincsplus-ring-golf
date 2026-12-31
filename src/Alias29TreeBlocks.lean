@@ -22,17 +22,39 @@ theorem straight {i n fuel : Nat} {cfg : Config} {r : Result}
 
 def callSite (m : Mode) (i : Nat) (dst : Word) (s : MachineState) :=
   (s.setReg .x1 (pos m (i+1))).setPC dst
-shrincs_block b0 := symRun {noAlias:=true} (segment 0 20) 4096#64 24
-shrincs_block b20 := symRun {noAlias:=true} (segment 20 3) 4096#64 24
-shrincs_block b23 := symRun {noAlias:=true} (segment 23 4) 4096#64 24
-shrincs_block b27 := symRun {noAlias:=true} (segment 27 5) 4096#64 24
-shrincs_block b33 := symRun {noAlias:=true} (segment 33 1) 4096#64 24
-shrincs_block b40 := symRun {noAlias:=true} (segment 40 2) 4096#64 24
-shrincs_block b43 := symRun {noAlias:=true} (segment 43 7) 4096#64 24
-shrincs_block b51 := symRun {noAlias:=true} (segment 51 5) 4096#64 24
-shrincs_block b57 := symRun {noAlias:=true} (segment 57 13) 4096#64 24
-shrincs_block b70 := symRun {noAlias:=true} (segment 70 3) 4096#64 24
-shrincs_block b74 := symRun {noAlias:=true} (segment 74 12) 4096#64 24
+abbrev b0.res : Result := eval% ((symRun {noAlias:=true} (segment 0 20) 4096#64 24).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b0 : (symRun {noAlias:=true} (segment 0 20) 4096#64 24) = some b0.res := Eq.refl (some b0.res)
+#print axioms b0
+abbrev b20.res : Result := eval% ((symRun {noAlias:=true} (segment 20 3) 4096#64 24).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b20 : (symRun {noAlias:=true} (segment 20 3) 4096#64 24) = some b20.res := Eq.refl (some b20.res)
+#print axioms b20
+abbrev b23.res : Result := eval% ((symRun {noAlias:=true} (segment 23 4) 4096#64 24).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b23 : (symRun {noAlias:=true} (segment 23 4) 4096#64 24) = some b23.res := Eq.refl (some b23.res)
+#print axioms b23
+abbrev b27.res : Result := eval% ((symRun {noAlias:=true} (segment 27 5) 4096#64 24).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b27 : (symRun {noAlias:=true} (segment 27 5) 4096#64 24) = some b27.res := Eq.refl (some b27.res)
+#print axioms b27
+abbrev b33.res : Result := eval% ((symRun {noAlias:=true} (segment 33 1) 4096#64 24).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b33 : (symRun {noAlias:=true} (segment 33 1) 4096#64 24) = some b33.res := Eq.refl (some b33.res)
+#print axioms b33
+abbrev b40.res : Result := eval% ((symRun {noAlias:=true} (segment 40 2) 4096#64 24).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b40 : (symRun {noAlias:=true} (segment 40 2) 4096#64 24) = some b40.res := Eq.refl (some b40.res)
+#print axioms b40
+abbrev b43.res : Result := eval% ((symRun {noAlias:=true} (segment 43 7) 4096#64 24).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b43 : (symRun {noAlias:=true} (segment 43 7) 4096#64 24) = some b43.res := Eq.refl (some b43.res)
+#print axioms b43
+abbrev b51.res : Result := eval% ((symRun {noAlias:=true} (segment 51 5) 4096#64 24).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b51 : (symRun {noAlias:=true} (segment 51 5) 4096#64 24) = some b51.res := Eq.refl (some b51.res)
+#print axioms b51
+abbrev b57.res : Result := eval% ((symRun {noAlias:=true} (segment 57 13) 4096#64 24).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b57 : (symRun {noAlias:=true} (segment 57 13) 4096#64 24) = some b57.res := Eq.refl (some b57.res)
+#print axioms b57
+abbrev b70.res : Result := eval% ((symRun {noAlias:=true} (segment 70 3) 4096#64 24).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b70 : (symRun {noAlias:=true} (segment 70 3) 4096#64 24) = some b70.res := Eq.refl (some b70.res)
+#print axioms b70
+abbrev b74.res : Result := eval% ((symRun {noAlias:=true} (segment 74 12) 4096#64 24).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b74 : (symRun {noAlias:=true} (segment 74 12) 4096#64 24) = some b74.res := Eq.refl (some b74.res)
+#print axioms b74
 
 def Mode.coefs : Mode → Word | .key => Keygen.PC_CODE_coefs | .sign => Sign.PC_CODE_coefs
 theorem jump32 (hp : s.pc = pos m 32) :
@@ -77,6 +99,8 @@ theorem leafPosAt (m : Mode) : CodeAt m.image m.leaf_pos (unpack 32 7 Sections.C
   cases m
   · exact Sections.keygen_CODE_leaf_pos_at
   · exact Sections.sign_CODE_leaf_pos_at
-shrincs_block lp := symRun {} ((unpack 32 7 Sections.CODE_leaf_pos).take 6) 4096#64 10
+abbrev lp.res : Result := eval% ((symRun {} ((unpack 32 7 Sections.CODE_leaf_pos).take 6) 4096#64 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lp : (symRun {} ((unpack 32 7 Sections.CODE_leaf_pos).take 6) 4096#64 10) = some lp.res := Eq.refl (some lp.res)
+#print axioms lp
 #print axioms jump73
 end Alias29.Images.Tree

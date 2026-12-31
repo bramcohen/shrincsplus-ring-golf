@@ -16,11 +16,21 @@ private def dm128Sub  : List (BitVec 32) := (CODE_divmod_128_64.drop 10).take 2
 private def dm128Tail : List (BitVec 32) := (CODE_divmod_128_64.drop 12).take 2
 private def dm128Fin  : List (BitVec 32) := (CODE_divmod_128_64.drop 14).take 3
 
-shrincs_block dm128InitSym := symRun {} dm128Init 0x1000#64 8
-shrincs_block dm128PreSym  := symRun {} dm128Pre  0x1000#64 10
-shrincs_block dm128SubSym  := symRun {} dm128Sub  0x1000#64 6
-shrincs_block dm128TailSym := symRun {} dm128Tail 0x1000#64 6
-shrincs_block dm128FinSym  := symRun {} dm128Fin  0x1000#64 6
+abbrev dm128InitSym.res : Result := eval% ((symRun {} dm128Init 0x1000#64 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dm128InitSym : (symRun {} dm128Init 0x1000#64 8) = some dm128InitSym.res := Eq.refl (some dm128InitSym.res)
+#print axioms dm128InitSym
+abbrev dm128PreSym.res : Result := eval% ((symRun {} dm128Pre  0x1000#64 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dm128PreSym : (symRun {} dm128Pre  0x1000#64 10) = some dm128PreSym.res := Eq.refl (some dm128PreSym.res)
+#print axioms dm128PreSym
+abbrev dm128SubSym.res : Result := eval% ((symRun {} dm128Sub  0x1000#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dm128SubSym : (symRun {} dm128Sub  0x1000#64 6) = some dm128SubSym.res := Eq.refl (some dm128SubSym.res)
+#print axioms dm128SubSym
+abbrev dm128TailSym.res : Result := eval% ((symRun {} dm128Tail 0x1000#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dm128TailSym : (symRun {} dm128Tail 0x1000#64 6) = some dm128TailSym.res := Eq.refl (some dm128TailSym.res)
+#print axioms dm128TailSym
+abbrev dm128FinSym.res : Result := eval% ((symRun {} dm128Fin  0x1000#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dm128FinSym : (symRun {} dm128Fin  0x1000#64 6) = some dm128FinSym.res := Eq.refl (some dm128FinSym.res)
+#print axioms dm128FinSym
 
 private theorem dm128IndepInit : allPcIndep dm128Init = true := rfl
 private theorem dm128IndepPre  : allPcIndep dm128Pre  = true := rfl

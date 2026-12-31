@@ -32,8 +32,12 @@ def OutsideCoeffs (a : Word) := OutsideAnswers a ∧ (a.toNat < 0x5000 ∨ 0x525
 
 private def clearCode := (coefCode false).take 4
 private def storeCode := ((coefCode false).drop 9).take 6
-shrincs_block clearPart := symRun {} clearCode 0x1000 4
-shrincs_block storePart := symRun {} storeCode 0x1000 6
+abbrev clearPart.res : Result := eval% ((symRun {} clearCode 0x1000 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem clearPart : (symRun {} clearCode 0x1000 4) = some clearPart.res := Eq.refl (some clearPart.res)
+#print axioms clearPart
+abbrev storePart.res : Result := eval% ((symRun {} storeCode 0x1000 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem storePart : (symRun {} storeCode 0x1000 6) = some storePart.res := Eq.refl (some storePart.res)
+#print axioms storePart
 
 variable {sign : Bool} {site : Site} {s : MachineState} {i n k : Nat}
 

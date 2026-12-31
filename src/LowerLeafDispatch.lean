@@ -28,12 +28,24 @@ private theorem advance_at (l : Layer) : CodeAt Signer.image (tailPC l + 84) (ad
 private theorem tail_at (l : Layer) : CodeAt Signer.image (tailPC l + 88) (tailCode l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block advance0 := symRun {} (advanceCode .ht0) (tailPC .ht0 + 84) 1
-shrincs_block advance1 := symRun {} (advanceCode .ht1) (tailPC .ht1 + 84) 1
-shrincs_block advance2 := symRun {} (advanceCode .ht2) (tailPC .ht2 + 84) 1
-shrincs_block next0 := symRun {} (tailCode .ht0) (tailPC .ht0 + 88) 2
-shrincs_block next1 := symRun {} (tailCode .ht1) (tailPC .ht1 + 88) 2
-shrincs_block next2 := symRun {} (tailCode .ht2) (tailPC .ht2 + 88) 2
+abbrev advance0.res : Result := eval% ((symRun {} (advanceCode .ht0) (tailPC .ht0 + 84) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem advance0 : (symRun {} (advanceCode .ht0) (tailPC .ht0 + 84) 1) = some advance0.res := Eq.refl (some advance0.res)
+#print axioms advance0
+abbrev advance1.res : Result := eval% ((symRun {} (advanceCode .ht1) (tailPC .ht1 + 84) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem advance1 : (symRun {} (advanceCode .ht1) (tailPC .ht1 + 84) 1) = some advance1.res := Eq.refl (some advance1.res)
+#print axioms advance1
+abbrev advance2.res : Result := eval% ((symRun {} (advanceCode .ht2) (tailPC .ht2 + 84) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem advance2 : (symRun {} (advanceCode .ht2) (tailPC .ht2 + 84) 1) = some advance2.res := Eq.refl (some advance2.res)
+#print axioms advance2
+abbrev next0.res : Result := eval% ((symRun {} (tailCode .ht0) (tailPC .ht0 + 88) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem next0 : (symRun {} (tailCode .ht0) (tailPC .ht0 + 88) 2) = some next0.res := Eq.refl (some next0.res)
+#print axioms next0
+abbrev next1.res : Result := eval% ((symRun {} (tailCode .ht1) (tailPC .ht1 + 88) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem next1 : (symRun {} (tailCode .ht1) (tailPC .ht1 + 88) 2) = some next1.res := Eq.refl (some next1.res)
+#print axioms next1
+abbrev next2.res : Result := eval% ((symRun {} (tailCode .ht2) (tailPC .ht2 + 88) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem next2 : (symRun {} (tailCode .ht2) (tailPC .ht2 + 88) 2) = some next2.res := Eq.refl (some next2.res)
+#print axioms next2
 
 def testLeaf : Layer → Result | .ht0 => advance0.res | .ht1 => advance1.res | .ht2 => advance2.res
 def testGroup : Layer → Result | .ht0 => next0.res | .ht1 => next1.res | .ht2 => next2.res

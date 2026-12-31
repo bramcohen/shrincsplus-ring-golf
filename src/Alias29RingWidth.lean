@@ -10,13 +10,27 @@ open Dp (MemEqOutside)
 set_option linter.unusedSimpArgs false
 open ShrincsGolfCandidate.S2795.Scheme
 
-shrincs_block go := symRun {} (part 55 8) (pc 55) 60
-shrincs_block countSites := symRun {} (part 63 6) (pc 63) 60
-shrincs_block limitSites := symRun {} (part 69 1) (pc 69) 60
-shrincs_block configure := symRun {} (part 70 14) (pc 70) 60
-shrincs_block lastRow := symRun {} (part 84 7) (pc 84) 60
-shrincs_block switchRow := symRun {} (part 209 8) (pc 209) 60
-shrincs_block leave := symRun {} (part 217 3) (pc 217) 60
+abbrev go.res : Result := eval% ((symRun {} (part 55 8) (pc 55) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem go : (symRun {} (part 55 8) (pc 55) 60) = some go.res := Eq.refl (some go.res)
+#print axioms go
+abbrev countSites.res : Result := eval% ((symRun {} (part 63 6) (pc 63) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem countSites : (symRun {} (part 63 6) (pc 63) 60) = some countSites.res := Eq.refl (some countSites.res)
+#print axioms countSites
+abbrev limitSites.res : Result := eval% ((symRun {} (part 69 1) (pc 69) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem limitSites : (symRun {} (part 69 1) (pc 69) 60) = some limitSites.res := Eq.refl (some limitSites.res)
+#print axioms limitSites
+abbrev configure.res : Result := eval% ((symRun {} (part 70 14) (pc 70) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem configure : (symRun {} (part 70 14) (pc 70) 60) = some configure.res := Eq.refl (some configure.res)
+#print axioms configure
+abbrev lastRow.res : Result := eval% ((symRun {} (part 84 7) (pc 84) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lastRow : (symRun {} (part 84 7) (pc 84) 60) = some lastRow.res := Eq.refl (some lastRow.res)
+#print axioms lastRow
+abbrev switchRow.res : Result := eval% ((symRun {} (part 209 8) (pc 209) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem switchRow : (symRun {} (part 209 8) (pc 209) 60) = some switchRow.res := Eq.refl (some switchRow.res)
+#print axioms switchRow
+abbrev leave.res : Result := eval% ((symRun {} (part 217 3) (pc 217) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem leave : (symRun {} (part 217 3) (pc 217) 60) = some leave.res := Eq.refl (some leave.res)
+#print axioms leave
 
 def width (h j : Nat) := min (2^(h+j+1)) 2049
 def Height (h : Nat) := 4 ≤ h ∧ h ≤ 6

@@ -1,5 +1,6 @@
 import Alias29StartBase
-import Alias29RvTactic
+import Alias29RvPath
+import Mathlib.Tactic.Eval
 
 /-! Relocatable RV64 reference for the candidate quotient gate.
 x12 still points at the HASH output. x18 through x23 hold the two
@@ -21,7 +22,9 @@ def code : List (BitVec 32) :=
    0x0166b8b3, 0x01187833,                         -- SLTU, AND into x16
    0x0376d7b3, 0x0376f8b3]                         -- DIVU x15, REMU x17
 
-shrincs_block gate := symRun {} code 0x1000#64 19
+abbrev gate.res : Result := eval% ((symRun {} code 0x1000#64 19).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem gate : (symRun {} code 0x1000#64 19) = some gate.res := Eq.refl (some gate.res)
+#print axioms gate
 
 def result (s : MachineState) := gate.res.st.toState s (s.pc + 76#64)
 def clobbered : List Reg := [.x6,.x7,.x10,.x11,.x13,.x14,.x15,.x16,.x17]

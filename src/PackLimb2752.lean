@@ -23,7 +23,9 @@ theorem code_at : CodeAt image 27032 code :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
 def body := (code.drop 2).take 8
-shrincs_block bodyRun := symRun {} body 27040#64 8
+abbrev bodyRun.res : Result := eval% ((symRun {} body 27040#64 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bodyRun : (symRun {} body 27040#64 8) = some bodyRun.res := Eq.refl (some bodyRun.res)
+#print axioms bodyRun
 
 def clobbered : List Reg := [.x14,.x16,.x17,.x18,.x19,.x20,.x21]
 

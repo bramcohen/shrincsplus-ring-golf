@@ -20,11 +20,21 @@ set_option maxRecDepth 8000
 
 variable {image : Image} {b : Word} {T : Tab}
 
-shrincs_block rd1 := symRun { noAlias := true } (CODE_ms_read.take 2) 0x1000#64 2
-shrincs_block rd2 := symRun {} ((CODE_ms_read.drop 3).take 2) 0x1000#64 2
-shrincs_block rd3 := symRun {} ((CODE_ms_read.drop 5).take 1) 0x1000#64 1
-shrincs_block rd4 := symRun {} ((CODE_ms_read.drop 6).take 2) 0x1000#64 2
-shrincs_block rd5 := symRun { noAlias := true } ((CODE_ms_read.drop 9).take 20) 0x1000#64 20
+abbrev rd1.res : Result := eval% ((symRun { noAlias := true } (CODE_ms_read.take 2) 0x1000#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rd1 : (symRun { noAlias := true } (CODE_ms_read.take 2) 0x1000#64 2) = some rd1.res := Eq.refl (some rd1.res)
+#print axioms rd1
+abbrev rd2.res : Result := eval% ((symRun {} ((CODE_ms_read.drop 3).take 2) 0x1000#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rd2 : (symRun {} ((CODE_ms_read.drop 3).take 2) 0x1000#64 2) = some rd2.res := Eq.refl (some rd2.res)
+#print axioms rd2
+abbrev rd3.res : Result := eval% ((symRun {} ((CODE_ms_read.drop 5).take 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rd3 : (symRun {} ((CODE_ms_read.drop 5).take 1) 0x1000#64 1) = some rd3.res := Eq.refl (some rd3.res)
+#print axioms rd3
+abbrev rd4.res : Result := eval% ((symRun {} ((CODE_ms_read.drop 6).take 2) 0x1000#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rd4 : (symRun {} ((CODE_ms_read.drop 6).take 2) 0x1000#64 2) = some rd4.res := Eq.refl (some rd4.res)
+#print axioms rd4
+abbrev rd5.res : Result := eval% ((symRun { noAlias := true } ((CODE_ms_read.drop 9).take 20) 0x1000#64 20).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rd5 : (symRun { noAlias := true } ((CODE_ms_read.drop 9).take 20) 0x1000#64 20) = some rd5.res := Eq.refl (some rd5.res)
+#print axioms rd5
 
 theorem NodeK.congr {s t : MachineState} {i rd : Nat} {es : List PEnt} (h : NodeK T s i rd es) (h0 : t.getMem (BitVec.ofNat 64 (Tab.sa i)) = s.getMem (BitVec.ofNat 64 (Tab.sa i)))
     (h1 : Eqr s t (T.eb i) (T.eb i + 24 * es.length)) (h2 : Eqr s t (T.lb i) (T.lb i + 8 * 2 ^ T.bt i)) : NodeK T t i rd es :=

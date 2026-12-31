@@ -258,32 +258,84 @@ set_option maxRecDepth 8000
 
 abbrev ss (i n : Nat) : List (BitVec 32) := (CODE_sort.drop i).take n
 
-shrincs_block bA := symRun {} (ss 0 2) 0x1000#64 9
-shrincs_block bB := symRun {} (ss 2 2) 0x1000#64 2
-shrincs_block bF := symRun {} (ss 4 4) 0x1000#64 9
-shrincs_block bG := symRun {} (ss 8 1) 0x1000#64 1
-shrincs_block bP := symRun {} (ss 9 1) 0x1000#64 9
-shrincs_block bP2 := symRun {} (ss 10 1) 0x1000#64 1
-shrincs_block bR1 := symRun {} (ss 11 2) 0x1000#64 9
-shrincs_block bR2 := symRun {} (ss 13 1) 0x1000#64 1
-shrincs_block bR3 := symRun {} (ss 14 2) 0x1000#64 9
-shrincs_block bR4 := symRun {} (ss 16 1) 0x1000#64 1
-shrincs_block bR5 := symRun {} (ss 17 7) 0x1000#64 7
-shrincs_block bS1 := symRun {} (ss 24 3) 0x1000#64 9
-shrincs_block bS2 := symRun {} (ss 27 1) 0x1000#64 9
-shrincs_block bS3 := symRun {} (ss 28 3) 0x1000#64 9
-shrincs_block bS4 := symRun {} (ss 31 1) 0x1000#64 9
-shrincs_block bS5 := symRun {} (ss 32 3) 0x1000#64 9
-shrincs_block bL := symRun {} (ss 35 3) 0x1000#64 3
-shrincs_block bQ := symRun {} (ss 40 2) 0x1000#64 9
-shrincs_block bRt := symRun {} (ss 38 4) 0x1000#64 9
-shrincs_block bE := symRun {} (ss 42 1) 0x1000#64 9
-shrincs_block bW := symRun {} (ss 43 5) 0x1000#64 5
-shrincs_block bT0 := symRun {} (ss 48 5) 0x1000#64 5
-shrincs_block bT1 := symRun {} (ss 53 1) 0x1000#64 9
-shrincs_block bT2 := symRun {} (ss 54 6) 0x1000#64 9
-shrincs_block bT3 := symRun {} (ss 60 3) 0x1000#64 9
-shrincs_block bT4 := symRun { noAlias := true } (ss 63 8) 0x1000#64 8
+abbrev bA.res : Result := eval% ((symRun {} (ss 0 2) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bA : (symRun {} (ss 0 2) 0x1000#64 9) = some bA.res := Eq.refl (some bA.res)
+#print axioms bA
+abbrev bB.res : Result := eval% ((symRun {} (ss 2 2) 0x1000#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bB : (symRun {} (ss 2 2) 0x1000#64 2) = some bB.res := Eq.refl (some bB.res)
+#print axioms bB
+abbrev bF.res : Result := eval% ((symRun {} (ss 4 4) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bF : (symRun {} (ss 4 4) 0x1000#64 9) = some bF.res := Eq.refl (some bF.res)
+#print axioms bF
+abbrev bG.res : Result := eval% ((symRun {} (ss 8 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bG : (symRun {} (ss 8 1) 0x1000#64 1) = some bG.res := Eq.refl (some bG.res)
+#print axioms bG
+abbrev bP.res : Result := eval% ((symRun {} (ss 9 1) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bP : (symRun {} (ss 9 1) 0x1000#64 9) = some bP.res := Eq.refl (some bP.res)
+#print axioms bP
+abbrev bP2.res : Result := eval% ((symRun {} (ss 10 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bP2 : (symRun {} (ss 10 1) 0x1000#64 1) = some bP2.res := Eq.refl (some bP2.res)
+#print axioms bP2
+abbrev bR1.res : Result := eval% ((symRun {} (ss 11 2) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bR1 : (symRun {} (ss 11 2) 0x1000#64 9) = some bR1.res := Eq.refl (some bR1.res)
+#print axioms bR1
+abbrev bR2.res : Result := eval% ((symRun {} (ss 13 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bR2 : (symRun {} (ss 13 1) 0x1000#64 1) = some bR2.res := Eq.refl (some bR2.res)
+#print axioms bR2
+abbrev bR3.res : Result := eval% ((symRun {} (ss 14 2) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bR3 : (symRun {} (ss 14 2) 0x1000#64 9) = some bR3.res := Eq.refl (some bR3.res)
+#print axioms bR3
+abbrev bR4.res : Result := eval% ((symRun {} (ss 16 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bR4 : (symRun {} (ss 16 1) 0x1000#64 1) = some bR4.res := Eq.refl (some bR4.res)
+#print axioms bR4
+abbrev bR5.res : Result := eval% ((symRun {} (ss 17 7) 0x1000#64 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bR5 : (symRun {} (ss 17 7) 0x1000#64 7) = some bR5.res := Eq.refl (some bR5.res)
+#print axioms bR5
+abbrev bS1.res : Result := eval% ((symRun {} (ss 24 3) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bS1 : (symRun {} (ss 24 3) 0x1000#64 9) = some bS1.res := Eq.refl (some bS1.res)
+#print axioms bS1
+abbrev bS2.res : Result := eval% ((symRun {} (ss 27 1) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bS2 : (symRun {} (ss 27 1) 0x1000#64 9) = some bS2.res := Eq.refl (some bS2.res)
+#print axioms bS2
+abbrev bS3.res : Result := eval% ((symRun {} (ss 28 3) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bS3 : (symRun {} (ss 28 3) 0x1000#64 9) = some bS3.res := Eq.refl (some bS3.res)
+#print axioms bS3
+abbrev bS4.res : Result := eval% ((symRun {} (ss 31 1) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bS4 : (symRun {} (ss 31 1) 0x1000#64 9) = some bS4.res := Eq.refl (some bS4.res)
+#print axioms bS4
+abbrev bS5.res : Result := eval% ((symRun {} (ss 32 3) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bS5 : (symRun {} (ss 32 3) 0x1000#64 9) = some bS5.res := Eq.refl (some bS5.res)
+#print axioms bS5
+abbrev bL.res : Result := eval% ((symRun {} (ss 35 3) 0x1000#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bL : (symRun {} (ss 35 3) 0x1000#64 3) = some bL.res := Eq.refl (some bL.res)
+#print axioms bL
+abbrev bQ.res : Result := eval% ((symRun {} (ss 40 2) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bQ : (symRun {} (ss 40 2) 0x1000#64 9) = some bQ.res := Eq.refl (some bQ.res)
+#print axioms bQ
+abbrev bRt.res : Result := eval% ((symRun {} (ss 38 4) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bRt : (symRun {} (ss 38 4) 0x1000#64 9) = some bRt.res := Eq.refl (some bRt.res)
+#print axioms bRt
+abbrev bE.res : Result := eval% ((symRun {} (ss 42 1) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bE : (symRun {} (ss 42 1) 0x1000#64 9) = some bE.res := Eq.refl (some bE.res)
+#print axioms bE
+abbrev bW.res : Result := eval% ((symRun {} (ss 43 5) 0x1000#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bW : (symRun {} (ss 43 5) 0x1000#64 5) = some bW.res := Eq.refl (some bW.res)
+#print axioms bW
+abbrev bT0.res : Result := eval% ((symRun {} (ss 48 5) 0x1000#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bT0 : (symRun {} (ss 48 5) 0x1000#64 5) = some bT0.res := Eq.refl (some bT0.res)
+#print axioms bT0
+abbrev bT1.res : Result := eval% ((symRun {} (ss 53 1) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bT1 : (symRun {} (ss 53 1) 0x1000#64 9) = some bT1.res := Eq.refl (some bT1.res)
+#print axioms bT1
+abbrev bT2.res : Result := eval% ((symRun {} (ss 54 6) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bT2 : (symRun {} (ss 54 6) 0x1000#64 9) = some bT2.res := Eq.refl (some bT2.res)
+#print axioms bT2
+abbrev bT3.res : Result := eval% ((symRun {} (ss 60 3) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bT3 : (symRun {} (ss 60 3) 0x1000#64 9) = some bT3.res := Eq.refl (some bT3.res)
+#print axioms bT3
+abbrev bT4.res : Result := eval% ((symRun { noAlias := true } (ss 63 8) 0x1000#64 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bT4 : (symRun { noAlias := true } (ss 63 8) 0x1000#64 8) = some bT4.res := Eq.refl (some bT4.res)
+#print axioms bT4
 
 variable {image : Image} {b : Word}
 

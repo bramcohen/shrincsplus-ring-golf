@@ -38,10 +38,18 @@ set_option maxHeartbeats 1800000
 set_option maxRecDepth 8000
 
 def part (i n : Nat) := (code.drop i).take n
-shrincs_block sumBlock := symRun ⟨true⟩ (part 0 11) 4096#64 12
-shrincs_block mulBlock := symRun ⟨true⟩ (part 11 9) 4096#64 10
-shrincs_block carryBlock := symRun ⟨true⟩ (part 20 5) 4096#64 6
-shrincs_block storeBlock := symRun ⟨true⟩ (part 25 9) 4096#64 10
+abbrev sumBlock.res : Result := eval% ((symRun ⟨true⟩ (part 0 11) 4096#64 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem sumBlock : (symRun ⟨true⟩ (part 0 11) 4096#64 12) = some sumBlock.res := Eq.refl (some sumBlock.res)
+#print axioms sumBlock
+abbrev mulBlock.res : Result := eval% ((symRun ⟨true⟩ (part 11 9) 4096#64 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mulBlock : (symRun ⟨true⟩ (part 11 9) 4096#64 10) = some mulBlock.res := Eq.refl (some mulBlock.res)
+#print axioms mulBlock
+abbrev carryBlock.res : Result := eval% ((symRun ⟨true⟩ (part 20 5) 4096#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem carryBlock : (symRun ⟨true⟩ (part 20 5) 4096#64 6) = some carryBlock.res := Eq.refl (some carryBlock.res)
+#print axioms carryBlock
+abbrev storeBlock.res : Result := eval% ((symRun ⟨true⟩ (part 25 9) 4096#64 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem storeBlock : (symRun ⟨true⟩ (part 25 9) 4096#64 10) = some storeBlock.res := Eq.refl (some storeBlock.res)
+#print axioms storeBlock
 
 variable {im : Image} {base : Word}
 

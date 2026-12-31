@@ -24,8 +24,12 @@ private theorem seed_at : CodeAt image 0x1154 seedCode :=
 private theorem finish_at : CodeAt image 0x11a4 finishCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block prepare := symRun {} seedCode 0x1154 20
-shrincs_block finish := symRun {} finishCode 0x11a4 10
+abbrev prepare.res : Result := eval% ((symRun {} seedCode 0x1154 20).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem prepare : (symRun {} seedCode 0x1154 20) = some prepare.res := Eq.refl (some prepare.res)
+#print axioms prepare
+abbrev finish.res : Result := eval% ((symRun {} finishCode 0x11a4 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem finish : (symRun {} finishCode 0x11a4 10) = some finish.res := Eq.refl (some finish.res)
+#print axioms finish
 
 def request (s : MachineState) := prepare.res.toState s
 def reply (s : MachineState) (a : BitVec 256) := writeHash (request s) a

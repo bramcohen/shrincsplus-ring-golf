@@ -155,9 +155,15 @@ def body (row : Option Word) : List (BitVec 32) := pack ++ [0x73] ++ answer row
 def update := answer none
 def code := body none
 
-shrincs_block pre := symRun {} pack 0x1000#64 8
-shrincs_block post := symRun {} update 0x1000#64 12
-shrincs_block post2 := symRun {} (answer (some 0)) 0x1000#64 12
+abbrev pre.res : Result := eval% ((symRun {} pack 0x1000#64 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pre : (symRun {} pack 0x1000#64 8) = some pre.res := Eq.refl (some pre.res)
+#print axioms pre
+abbrev post.res : Result := eval% ((symRun {} update 0x1000#64 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem post : (symRun {} update 0x1000#64 12) = some post.res := Eq.refl (some post.res)
+#print axioms post
+abbrev post2.res : Result := eval% ((symRun {} (answer (some 0)) 0x1000#64 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem post2 : (symRun {} (answer (some 0)) 0x1000#64 12) = some post2.res := Eq.refl (some post2.res)
+#print axioms post2
 
 /-- Share the symbolic state for the ten instructions before ADDI.
 The symbolic executor checks both concrete encodings below. -/

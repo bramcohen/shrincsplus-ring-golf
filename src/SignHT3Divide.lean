@@ -13,11 +13,21 @@ set_option autoImplicit false
 set_option maxRecDepth 14000
 set_option maxHeartbeats 1300000
 
-shrincs_block mode := symRun {} (part 40 3) 0x1be8 3
-shrincs_block strip := symRun {} (part 43 3) 0x1bf4 3
-shrincs_block callDiv := symRun {} (part 46 1) 0x1c00 1
-shrincs_block branch := symRun {} (part 47 1) 0x1c04 1
-shrincs_block scale := symRun {} (part 48 8) 0x1c08 8
+abbrev mode.res : Result := eval% ((symRun {} (part 40 3) 0x1be8 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mode : (symRun {} (part 40 3) 0x1be8 3) = some mode.res := Eq.refl (some mode.res)
+#print axioms mode
+abbrev strip.res : Result := eval% ((symRun {} (part 43 3) 0x1bf4 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem strip : (symRun {} (part 43 3) 0x1bf4 3) = some strip.res := Eq.refl (some strip.res)
+#print axioms strip
+abbrev callDiv.res : Result := eval% ((symRun {} (part 46 1) 0x1c00 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem callDiv : (symRun {} (part 46 1) 0x1c00 1) = some callDiv.res := Eq.refl (some callDiv.res)
+#print axioms callDiv
+abbrev branch.res : Result := eval% ((symRun {} (part 47 1) 0x1c04 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem branch : (symRun {} (part 47 1) 0x1c04 1) = some branch.res := Eq.refl (some branch.res)
+#print axioms branch
+abbrev scale.res : Result := eval% ((symRun {} (part 48 8) 0x1c08 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem scale : (symRun {} (part 48 8) 0x1c08 8) = some scale.res := Eq.refl (some scale.res)
+#print axioms scale
 
 theorem divide_at : CodeAt image 0x151c CODE_divmod_128_64 :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

@@ -11,9 +11,15 @@ set_option autoImplicit false
 set_option maxRecDepth 15000
 set_option maxHeartbeats 1100000
 
-shrincs_block choose := symRun {} (part 176 5) (pc 176) 5
-shrincs_block swap := symRun {} (part 181 6) (pc 181) 6
-shrincs_block back := symRun {} (part 187 4) (pc 187) 4
+abbrev choose.res : Result := eval% ((symRun {} (part 176 5) (pc 176) 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem choose : (symRun {} (part 176 5) (pc 176) 5) = some choose.res := Eq.refl (some choose.res)
+#print axioms choose
+abbrev swap.res : Result := eval% ((symRun {} (part 181 6) (pc 181) 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem swap : (symRun {} (part 181 6) (pc 181) 6) = some swap.res := Eq.refl (some swap.res)
+#print axioms swap
+abbrev back.res : Result := eval% ((symRun {} (part 187 4) (pc 187) 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem back : (symRun {} (part 187 4) (pc 187) 4) = some back.res := Eq.refl (some back.res)
+#print axioms back
 
 def orderCost (w : Word) := if direction w = 0 then 15 else 9
 def rightLabel (w : Word) (owner sib : Label) := if direction w = 0 then sib else owner

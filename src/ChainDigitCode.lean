@@ -130,10 +130,18 @@ def finish : List (BitVec 32) := [0x00030513, 0x00038593, 0x000f8613]
 def code : List (BitVec 32) :=
   setup ++ [0x04080663] ++ pack ++ [0x73] ++ update ++ [0xfb9ff06f] ++ finish ++ [0x8067]
 
-shrincs_block initRun := symRun {} setup 0x1000#64 18
-shrincs_block pre := symRun {} pack 0x1000#64 6
-shrincs_block post := symRun {} update 0x1000#64 12
-shrincs_block outRun := symRun {} finish 0x1000#64 4
+abbrev initRun.res : Result := eval% ((symRun {} setup 0x1000#64 18).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem initRun : (symRun {} setup 0x1000#64 18) = some initRun.res := Eq.refl (some initRun.res)
+#print axioms initRun
+abbrev pre.res : Result := eval% ((symRun {} pack 0x1000#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pre : (symRun {} pack 0x1000#64 6) = some pre.res := Eq.refl (some pre.res)
+#print axioms pre
+abbrev post.res : Result := eval% ((symRun {} update 0x1000#64 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem post : (symRun {} update 0x1000#64 12) = some post.res := Eq.refl (some post.res)
+#print axioms post
+abbrev outRun.res : Result := eval% ((symRun {} finish 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem outRun : (symRun {} finish 0x1000#64 4) = some outRun.res := Eq.refl (some outRun.res)
+#print axioms outRun
 
 theorem counts : initRun.res.steps = 17 ∧ initRun.res.cycles = 17 ∧
     pre.res.steps = 5 ∧ pre.res.cycles = 5 ∧ post.res.steps = 11 ∧ post.res.cycles = 14 ∧

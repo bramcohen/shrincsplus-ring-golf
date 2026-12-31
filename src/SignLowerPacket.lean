@@ -31,7 +31,9 @@ def code : List (BitVec 32) :=
 private theorem code_at (l : Layer) : CodeAt image (tipPC l) code := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block block := symRun { noAlias := true } code (tipPC .ht0) 31
+abbrev block.res : Result := eval% ((symRun { noAlias := true } code (tipPC .ht0) 31).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem block : (symRun { noAlias := true } code (tipPC .ht0) 31) = some block.res := Eq.refl (some block.res)
+#print axioms block
 
 def prepare (l : Layer) := { block.res with pc := .c (tipPC l + 120) }
 def request (l : Layer) (t : MachineState) := (prepare l).toState t

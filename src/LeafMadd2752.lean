@@ -43,10 +43,18 @@ def reduce (a : Triple) (d : Word) : Word × Triple :=
 def madd (a : Triple) (x : Word) (b : Triple) (d : Word) := reduce (product a x b) d
 def maddRegs : List Reg := [.x13,.x14,.x15,.x20,.x21,.x22,.x25]
 
-shrincs_block mulPart := symRun {} (maddCode.take 16) 0x1000 16
-shrincs_block splitPart := symRun {} ((maddCode.drop 16).take 18) 0x1000 18
-shrincs_block fixPart := symRun {} ((maddCode.drop 34).take 5) 0x1000 5
-shrincs_block packPart := symRun {} ((maddCode.drop 40).take 5) 0x1000 5
+abbrev mulPart.res : Result := eval% ((symRun {} (maddCode.take 16) 0x1000 16).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mulPart : (symRun {} (maddCode.take 16) 0x1000 16) = some mulPart.res := Eq.refl (some mulPart.res)
+#print axioms mulPart
+abbrev splitPart.res : Result := eval% ((symRun {} ((maddCode.drop 16).take 18) 0x1000 18).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem splitPart : (symRun {} ((maddCode.drop 16).take 18) 0x1000 18) = some splitPart.res := Eq.refl (some splitPart.res)
+#print axioms splitPart
+abbrev fixPart.res : Result := eval% ((symRun {} ((maddCode.drop 34).take 5) 0x1000 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem fixPart : (symRun {} ((maddCode.drop 34).take 5) 0x1000 5) = some fixPart.res := Eq.refl (some fixPart.res)
+#print axioms fixPart
+abbrev packPart.res : Result := eval% ((symRun {} ((maddCode.drop 40).take 5) 0x1000 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem packPart : (symRun {} ((maddCode.drop 40).take 5) 0x1000 5) = some packPart.res := Eq.refl (some packPart.res)
+#print axioms packPart
 
 variable {sign : Bool} {site : Site} {s : MachineState}
 

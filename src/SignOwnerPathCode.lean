@@ -87,9 +87,15 @@ structure Cursor (l : Height) (r j : Nat) (p : Pairs) (m d : Word) (s : MachineS
   table : s.getReg .x21 = m
   dest : s.getReg .x22 = d
 
-shrincs_block init4 := symRun {} (setup .h4) 0x71a4 5
-shrincs_block init5 := symRun {} (setup .h5) 0x725c 5
-shrincs_block init6 := symRun {} (setup .h6) 0x7314 5
+abbrev init4.res : Result := eval% ((symRun {} (setup .h4) 0x71a4 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem init4 : (symRun {} (setup .h4) 0x71a4 5) = some init4.res := Eq.refl (some init4.res)
+#print axioms init4
+abbrev init5.res : Result := eval% ((symRun {} (setup .h5) 0x725c 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem init5 : (symRun {} (setup .h5) 0x725c 5) = some init5.res := Eq.refl (some init5.res)
+#print axioms init5
+abbrev init6.res : Result := eval% ((symRun {} (setup .h6) 0x7314 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem init6 : (symRun {} (setup .h6) 0x7314 5) = some init6.res := Eq.refl (some init6.res)
+#print axioms init6
 
 theorem start (pc : s.pc = entry l) (base : s.getReg .x2 = 0x18d0)
     (row : s.getMem 4368 = word r) (path : s.getMem 0x1908 = d)

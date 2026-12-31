@@ -21,7 +21,9 @@ def polyPC (sign : Bool) := chain sign + 36
 variable {sign : Bool} {site : Site} {s t : MachineState} {i : Nat}
 
 private def readCode := ((chainCode false).drop 9).take 4
-shrincs_block readPart := symRun {} readCode 0x1000 4
+abbrev readPart.res : Result := eval% ((symRun {} readCode 0x1000 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem readPart : (symRun {} readCode 0x1000 4) = some readPart.res := Eq.refl (some readPart.res)
+#print axioms readPart
 
 namespace Site
 

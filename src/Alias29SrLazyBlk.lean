@@ -209,11 +209,21 @@ open Alias29.Images.Pk (allClob)
 
 set_option maxRecDepth 8000
 
-shrincs_block l1 := symRun {} ((CODE_ms_search.drop 42).take 4) 0x1000#64 9
-shrincs_block l2 := symRun {} ((CODE_ms_search.drop 46).take 2) 0x1000#64 9
-shrincs_block l3 := symRun {} ((CODE_ms_search.drop 48).take 2) 0x1000#64 9
-shrincs_block l4 := symRun {} ((CODE_ms_search.drop 50).take 6) 0x1000#64 9
-shrincs_block l5 := symRun {} ((CODE_ms_search.drop 61).take 1) 0x1000#64 9
+abbrev l1.res : Result := eval% ((symRun {} ((CODE_ms_search.drop 42).take 4) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem l1 : (symRun {} ((CODE_ms_search.drop 42).take 4) 0x1000#64 9) = some l1.res := Eq.refl (some l1.res)
+#print axioms l1
+abbrev l2.res : Result := eval% ((symRun {} ((CODE_ms_search.drop 46).take 2) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem l2 : (symRun {} ((CODE_ms_search.drop 46).take 2) 0x1000#64 9) = some l2.res := Eq.refl (some l2.res)
+#print axioms l2
+abbrev l3.res : Result := eval% ((symRun {} ((CODE_ms_search.drop 48).take 2) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem l3 : (symRun {} ((CODE_ms_search.drop 48).take 2) 0x1000#64 9) = some l3.res := Eq.refl (some l3.res)
+#print axioms l3
+abbrev l4.res : Result := eval% ((symRun {} ((CODE_ms_search.drop 50).take 6) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem l4 : (symRun {} ((CODE_ms_search.drop 50).take 6) 0x1000#64 9) = some l4.res := Eq.refl (some l4.res)
+#print axioms l4
+abbrev l5.res : Result := eval% ((symRun {} ((CODE_ms_search.drop 61).take 1) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem l5 : (symRun {} ((CODE_ms_search.drop 61).take 1) 0x1000#64 9) = some l5.res := Eq.refl (some l5.res)
+#print axioms l5
 
 variable {image : Image} {b : Word} {T : Tab} {c : Ctx} {s : MachineState}
 

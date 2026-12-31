@@ -18,14 +18,30 @@ private def rcBlkPre   : List (BitVec 32) := (CODE_run_chain.drop 22).take 5
 private def rcBlkPost  : List (BitVec 32) := (CODE_run_chain.drop 28).take 13
 private def rcBlkFin   : List (BitVec 32) := (CODE_run_chain.drop 41).take 3
 
-shrincs_block rcSym0      := symRun {} rcBlk0      0x1000#64 4
-shrincs_block rcSymSetup  := symRun {} rcBlkSetup  0x1000#64 20
-shrincs_block rcSymChk7   := symRun {} rcBlkChk7   0x1000#64 4
-shrincs_block rcSymSet241 := symRun {} rcBlkSet241 0x1000#64 4
-shrincs_block rcSymInitW0 := symRun {} rcBlkInitW0 0x1000#64 8
-shrincs_block rcSymPre    := symRun {} rcBlkPre    0x1000#64 8
-shrincs_block rcSymPost   := symRun {} rcBlkPost   0x1000#64 20
-shrincs_block rcSymFin    := symRun {} rcBlkFin    0x1000#64 8
+abbrev rcSym0.res : Result := eval% ((symRun {} rcBlk0      0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rcSym0 : (symRun {} rcBlk0      0x1000#64 4) = some rcSym0.res := Eq.refl (some rcSym0.res)
+#print axioms rcSym0
+abbrev rcSymSetup.res : Result := eval% ((symRun {} rcBlkSetup  0x1000#64 20).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rcSymSetup : (symRun {} rcBlkSetup  0x1000#64 20) = some rcSymSetup.res := Eq.refl (some rcSymSetup.res)
+#print axioms rcSymSetup
+abbrev rcSymChk7.res : Result := eval% ((symRun {} rcBlkChk7   0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rcSymChk7 : (symRun {} rcBlkChk7   0x1000#64 4) = some rcSymChk7.res := Eq.refl (some rcSymChk7.res)
+#print axioms rcSymChk7
+abbrev rcSymSet241.res : Result := eval% ((symRun {} rcBlkSet241 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rcSymSet241 : (symRun {} rcBlkSet241 0x1000#64 4) = some rcSymSet241.res := Eq.refl (some rcSymSet241.res)
+#print axioms rcSymSet241
+abbrev rcSymInitW0.res : Result := eval% ((symRun {} rcBlkInitW0 0x1000#64 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rcSymInitW0 : (symRun {} rcBlkInitW0 0x1000#64 8) = some rcSymInitW0.res := Eq.refl (some rcSymInitW0.res)
+#print axioms rcSymInitW0
+abbrev rcSymPre.res : Result := eval% ((symRun {} rcBlkPre    0x1000#64 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rcSymPre : (symRun {} rcBlkPre    0x1000#64 8) = some rcSymPre.res := Eq.refl (some rcSymPre.res)
+#print axioms rcSymPre
+abbrev rcSymPost.res : Result := eval% ((symRun {} rcBlkPost   0x1000#64 20).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rcSymPost : (symRun {} rcBlkPost   0x1000#64 20) = some rcSymPost.res := Eq.refl (some rcSymPost.res)
+#print axioms rcSymPost
+abbrev rcSymFin.res : Result := eval% ((symRun {} rcBlkFin    0x1000#64 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rcSymFin : (symRun {} rcBlkFin    0x1000#64 8) = some rcSymFin.res := Eq.refl (some rcSymFin.res)
+#print axioms rcSymFin
 
 private theorem rcIndep0      : allPcIndep rcBlk0      = true := rfl
 private theorem rcIndepSetup  : allPcIndep rcBlkSetup  = true := rfl

@@ -25,18 +25,42 @@ private def foC3b : List (BitVec 32) := (CODE_fold_ok.drop 20).take 2
 private def foC3c : List (BitVec 32) := (CODE_fold_ok.drop 22).take 1
 private def foFail : List (BitVec 32) := (CODE_fold_ok.drop 23).take 1
 private def foOk : List (BitVec 32) := (CODE_fold_ok.drop 25).take 1
-shrincs_block foHeadS := symRun {} foHead 0x1000#64 12
-shrincs_block foC1aS := symRun {} foC1a 0x1000#64 4
-shrincs_block foC1bS := symRun {} foC1b 0x1000#64 4
-shrincs_block foC1cS := symRun {} foC1c 0x1000#64 4
-shrincs_block foC2aS := symRun {} foC2a 0x1000#64 4
-shrincs_block foC2bS := symRun {} foC2b 0x1000#64 4
-shrincs_block foC2cS := symRun {} foC2c 0x1000#64 4
-shrincs_block foC3aS := symRun {} foC3a 0x1000#64 4
-shrincs_block foC3bS := symRun {} foC3b 0x1000#64 4
-shrincs_block foC3cS := symRun {} foC3c 0x1000#64 4
-shrincs_block foFailS := symRun {} foFail 0x1000#64 4
-shrincs_block foOkS := symRun {} foOk 0x1000#64 4
+abbrev foHeadS.res : Result := eval% ((symRun {} foHead 0x1000#64 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem foHeadS : (symRun {} foHead 0x1000#64 12) = some foHeadS.res := Eq.refl (some foHeadS.res)
+#print axioms foHeadS
+abbrev foC1aS.res : Result := eval% ((symRun {} foC1a 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem foC1aS : (symRun {} foC1a 0x1000#64 4) = some foC1aS.res := Eq.refl (some foC1aS.res)
+#print axioms foC1aS
+abbrev foC1bS.res : Result := eval% ((symRun {} foC1b 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem foC1bS : (symRun {} foC1b 0x1000#64 4) = some foC1bS.res := Eq.refl (some foC1bS.res)
+#print axioms foC1bS
+abbrev foC1cS.res : Result := eval% ((symRun {} foC1c 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem foC1cS : (symRun {} foC1c 0x1000#64 4) = some foC1cS.res := Eq.refl (some foC1cS.res)
+#print axioms foC1cS
+abbrev foC2aS.res : Result := eval% ((symRun {} foC2a 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem foC2aS : (symRun {} foC2a 0x1000#64 4) = some foC2aS.res := Eq.refl (some foC2aS.res)
+#print axioms foC2aS
+abbrev foC2bS.res : Result := eval% ((symRun {} foC2b 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem foC2bS : (symRun {} foC2b 0x1000#64 4) = some foC2bS.res := Eq.refl (some foC2bS.res)
+#print axioms foC2bS
+abbrev foC2cS.res : Result := eval% ((symRun {} foC2c 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem foC2cS : (symRun {} foC2c 0x1000#64 4) = some foC2cS.res := Eq.refl (some foC2cS.res)
+#print axioms foC2cS
+abbrev foC3aS.res : Result := eval% ((symRun {} foC3a 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem foC3aS : (symRun {} foC3a 0x1000#64 4) = some foC3aS.res := Eq.refl (some foC3aS.res)
+#print axioms foC3aS
+abbrev foC3bS.res : Result := eval% ((symRun {} foC3b 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem foC3bS : (symRun {} foC3b 0x1000#64 4) = some foC3bS.res := Eq.refl (some foC3bS.res)
+#print axioms foC3bS
+abbrev foC3cS.res : Result := eval% ((symRun {} foC3c 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem foC3cS : (symRun {} foC3c 0x1000#64 4) = some foC3cS.res := Eq.refl (some foC3cS.res)
+#print axioms foC3cS
+abbrev foFailS.res : Result := eval% ((symRun {} foFail 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem foFailS : (symRun {} foFail 0x1000#64 4) = some foFailS.res := Eq.refl (some foFailS.res)
+#print axioms foFailS
+abbrev foOkS.res : Result := eval% ((symRun {} foOk 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem foOkS : (symRun {} foOk 0x1000#64 4) = some foOkS.res := Eq.refl (some foOkS.res)
+#print axioms foOkS
 /-! ### `fold_ok` -/
 
 private theorem foNat (l : Nat) (hl : l < 4) : (htL l = 21 ∧ foldA l = 18 ∧ foldM l = 9 ∧ htW l = 54 ∧ l % 2 = 0) ∨ (htL l = 22 ∧ foldA l = 19 ∧ foldM l = 10 ∧ htW l = 43 ∧ l % 2 = 1) := by

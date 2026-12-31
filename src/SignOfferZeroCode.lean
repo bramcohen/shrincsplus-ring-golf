@@ -31,16 +31,36 @@ theorem at_region (pc : Word) (n : Nat)
 theorem divAt : CodeAt program 0x151c Alias29.Images.Startup.CODE_divmod_128_64 :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block estimate := symRun {} (region 0x2134 38) 4096 38
-shrincs_block adjust := symRun {} (region 0x21d8 5) 4096 5
-shrincs_block cutoff := symRun {} (region 0x21ec 5) 4096 5
-shrincs_block carry := symRun {} (region 0x2200 5) 4096 5
-shrincs_block hit := symRun {} (region 0x221c 5) 4096 5
-shrincs_block bucket := symRun {} (region 0x2230 4) 4096 4
-shrincs_block advance := symRun {} (region 0x224c 7) 4096 7
-shrincs_block prepareDiv := symRun {} (region 0x2268 3) 4096 3
-shrincs_block prepareLeft := symRun {} (region 0x2278 4) 4096 4
-shrincs_block prepareRight := symRun {} (region 0x228c 3) 4096 3
+abbrev estimate.res : Result := eval% ((symRun {} (region 0x2134 38) 4096 38).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem estimate : (symRun {} (region 0x2134 38) 4096 38) = some estimate.res := Eq.refl (some estimate.res)
+#print axioms estimate
+abbrev adjust.res : Result := eval% ((symRun {} (region 0x21d8 5) 4096 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem adjust : (symRun {} (region 0x21d8 5) 4096 5) = some adjust.res := Eq.refl (some adjust.res)
+#print axioms adjust
+abbrev cutoff.res : Result := eval% ((symRun {} (region 0x21ec 5) 4096 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cutoff : (symRun {} (region 0x21ec 5) 4096 5) = some cutoff.res := Eq.refl (some cutoff.res)
+#print axioms cutoff
+abbrev carry.res : Result := eval% ((symRun {} (region 0x2200 5) 4096 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem carry : (symRun {} (region 0x2200 5) 4096 5) = some carry.res := Eq.refl (some carry.res)
+#print axioms carry
+abbrev hit.res : Result := eval% ((symRun {} (region 0x221c 5) 4096 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem hit : (symRun {} (region 0x221c 5) 4096 5) = some hit.res := Eq.refl (some hit.res)
+#print axioms hit
+abbrev bucket.res : Result := eval% ((symRun {} (region 0x2230 4) 4096 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bucket : (symRun {} (region 0x2230 4) 4096 4) = some bucket.res := Eq.refl (some bucket.res)
+#print axioms bucket
+abbrev advance.res : Result := eval% ((symRun {} (region 0x224c 7) 4096 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem advance : (symRun {} (region 0x224c 7) 4096 7) = some advance.res := Eq.refl (some advance.res)
+#print axioms advance
+abbrev prepareDiv.res : Result := eval% ((symRun {} (region 0x2268 3) 4096 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem prepareDiv : (symRun {} (region 0x2268 3) 4096 3) = some prepareDiv.res := Eq.refl (some prepareDiv.res)
+#print axioms prepareDiv
+abbrev prepareLeft.res : Result := eval% ((symRun {} (region 0x2278 4) 4096 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem prepareLeft : (symRun {} (region 0x2278 4) 4096 4) = some prepareLeft.res := Eq.refl (some prepareLeft.res)
+#print axioms prepareLeft
+abbrev prepareRight.res : Result := eval% ((symRun {} (region 0x228c 3) 4096 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem prepareRight : (symRun {} (region 0x228c 3) 4096 3) = some prepareRight.res := Eq.refl (some prepareRight.res)
+#print axioms prepareRight
 
 #print axioms divAt
 end Alias29.U2752.Signer.OfferZero

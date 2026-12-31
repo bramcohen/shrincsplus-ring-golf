@@ -30,10 +30,18 @@ theorem pair_load : CodeAt image 0x13b4 [0x0009c303] := CodeAt.sub code_at 12 1 
 theorem pair_branch : CodeAt image 0x13b8 [0x01437333, 0xe60312e3] :=
   CodeAt.sub code_at 13 2 (by decide)
 
-shrincs_block rowSetup := symRun {} rowCode 0x1384 2
-shrincs_block rowTest := symRun {} [0xe80318e3] 0x1390 1
-shrincs_block pairSetup := symRun {} pairCode 0x1394 8
-shrincs_block pairTest := symRun {} [0x01437333, 0xe60312e3] 0x13b8 2
+abbrev rowSetup.res : Result := eval% ((symRun {} rowCode 0x1384 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rowSetup : (symRun {} rowCode 0x1384 2) = some rowSetup.res := Eq.refl (some rowSetup.res)
+#print axioms rowSetup
+abbrev rowTest.res : Result := eval% ((symRun {} [0xe80318e3] 0x1390 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem rowTest : (symRun {} [0xe80318e3] 0x1390 1) = some rowTest.res := Eq.refl (some rowTest.res)
+#print axioms rowTest
+abbrev pairSetup.res : Result := eval% ((symRun {} pairCode 0x1394 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pairSetup : (symRun {} pairCode 0x1394 8) = some pairSetup.res := Eq.refl (some pairSetup.res)
+#print axioms pairSetup
+abbrev pairTest.res : Result := eval% ((symRun {} [0x01437333, 0xe60312e3] 0x13b8 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pairTest : (symRun {} [0x01437333, 0xe60312e3] 0x13b8 2) = some pairTest.res := Eq.refl (some pairTest.res)
+#print axioms pairTest
 
 #print axioms row_at
 #print axioms pair_branch

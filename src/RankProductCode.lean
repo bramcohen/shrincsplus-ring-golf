@@ -78,11 +78,21 @@ def finish : List (BitVec 32) := [0x408686b3, 0x40970733, 0x0036d693, 0x00375713
 
 def code := setup ++ test ++ [0x0115ee63] ++ skip ++ gate ++ [0xfc971ae3] ++ finish
 
-shrincs_block setupRun := symRun {} setup 0x1000#64 4
-shrincs_block testRun := symRun {} test 0x1000#64 6
-shrincs_block skipRun := symRun {} skip 0x1000#64 5
-shrincs_block gateRun := symRun {} gate 0x1000#64 2
-shrincs_block finishRun := symRun {} finish 0x1000#64 5
+abbrev setupRun.res : Result := eval% ((symRun {} setup 0x1000#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setupRun : (symRun {} setup 0x1000#64 4) = some setupRun.res := Eq.refl (some setupRun.res)
+#print axioms setupRun
+abbrev testRun.res : Result := eval% ((symRun {} test 0x1000#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem testRun : (symRun {} test 0x1000#64 6) = some testRun.res := Eq.refl (some testRun.res)
+#print axioms testRun
+abbrev skipRun.res : Result := eval% ((symRun {} skip 0x1000#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem skipRun : (symRun {} skip 0x1000#64 5) = some skipRun.res := Eq.refl (some skipRun.res)
+#print axioms skipRun
+abbrev gateRun.res : Result := eval% ((symRun {} gate 0x1000#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem gateRun : (symRun {} gate 0x1000#64 2) = some gateRun.res := Eq.refl (some gateRun.res)
+#print axioms gateRun
+abbrev finishRun.res : Result := eval% ((symRun {} finish 0x1000#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem finishRun : (symRun {} finish 0x1000#64 5) = some finishRun.res := Eq.refl (some finishRun.res)
+#print axioms finishRun
 
 def clobber : List Reg := [.x10,.x11,.x12,.x13,.x14,.x15,.x16,.x17,.x18]
 

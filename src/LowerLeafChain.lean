@@ -42,12 +42,24 @@ theorem leaf_at (l : Layer) : CodeAt Signer.image (leafPC l) (leafCode l) := by
 theorem packet_at (l : Layer) : CodeAt Signer.image (chainPC l + 60) (packetCode l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block leaf0 := symRun {} (leafCode .ht0) 0x3efc 5
-shrincs_block leaf1 := symRun {} (leafCode .ht1) 0x4a14 5
-shrincs_block leaf2 := symRun {} (leafCode .ht2) 0x5518 5
-shrincs_block pkt0 := symRun {} (packetCode .ht0) 0x3f4c 11
-shrincs_block pkt1 := symRun {} (packetCode .ht1) 0x4a64 11
-shrincs_block pkt2 := symRun {} (packetCode .ht2) 0x5568 11
+abbrev leaf0.res : Result := eval% ((symRun {} (leafCode .ht0) 0x3efc 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem leaf0 : (symRun {} (leafCode .ht0) 0x3efc 5) = some leaf0.res := Eq.refl (some leaf0.res)
+#print axioms leaf0
+abbrev leaf1.res : Result := eval% ((symRun {} (leafCode .ht1) 0x4a14 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem leaf1 : (symRun {} (leafCode .ht1) 0x4a14 5) = some leaf1.res := Eq.refl (some leaf1.res)
+#print axioms leaf1
+abbrev leaf2.res : Result := eval% ((symRun {} (leafCode .ht2) 0x5518 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem leaf2 : (symRun {} (leafCode .ht2) 0x5518 5) = some leaf2.res := Eq.refl (some leaf2.res)
+#print axioms leaf2
+abbrev pkt0.res : Result := eval% ((symRun {} (packetCode .ht0) 0x3f4c 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pkt0 : (symRun {} (packetCode .ht0) 0x3f4c 11) = some pkt0.res := Eq.refl (some pkt0.res)
+#print axioms pkt0
+abbrev pkt1.res : Result := eval% ((symRun {} (packetCode .ht1) 0x4a64 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pkt1 : (symRun {} (packetCode .ht1) 0x4a64 11) = some pkt1.res := Eq.refl (some pkt1.res)
+#print axioms pkt1
+abbrev pkt2.res : Result := eval% ((symRun {} (packetCode .ht2) 0x5568 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pkt2 : (symRun {} (packetCode .ht2) 0x5568 11) = some pkt2.res := Eq.refl (some pkt2.res)
+#print axioms pkt2
 
 private def leafResult : Layer → Result | .ht0 => leaf0.res | .ht1 => leaf1.res | .ht2 => leaf2.res
 private def packetResult : Layer → Result | .ht0 => pkt0.res | .ht1 => pkt1.res | .ht2 => pkt2.res

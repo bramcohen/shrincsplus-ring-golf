@@ -13,9 +13,15 @@ set_option maxRecDepth 7200
 set_option maxHeartbeats 1200000
 
 private def prepCode (l : Layer) := ((code l).drop 17).take (setupLen l)
-shrincs_block prep0 := symRun { noAlias := true } (prepCode .ht0) 4096#64 14
-shrincs_block prep1 := symRun { noAlias := true } (prepCode .ht1) 4096#64 15
-shrincs_block prep2 := symRun { noAlias := true } (prepCode .ht2) 4096#64 15
+abbrev prep0.res : Result := eval% ((symRun { noAlias := true } (prepCode .ht0) 4096#64 14).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem prep0 : (symRun { noAlias := true } (prepCode .ht0) 4096#64 14) = some prep0.res := Eq.refl (some prep0.res)
+#print axioms prep0
+abbrev prep1.res : Result := eval% ((symRun { noAlias := true } (prepCode .ht1) 4096#64 15).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem prep1 : (symRun { noAlias := true } (prepCode .ht1) 4096#64 15) = some prep1.res := Eq.refl (some prep1.res)
+#print axioms prep1
+abbrev prep2.res : Result := eval% ((symRun { noAlias := true } (prepCode .ht2) 4096#64 15).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem prep2 : (symRun { noAlias := true } (prepCode .ht2) 4096#64 15) = some prep2.res := Eq.refl (some prep2.res)
+#print axioms prep2
 
 private def prep : Layer → Result | .ht0 => prep0.res | .ht1 => prep1.res | .ht2 => prep2.res
 

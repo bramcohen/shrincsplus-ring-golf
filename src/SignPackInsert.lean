@@ -39,9 +39,15 @@ def spillCode : List (BitVec 32) :=
 def pairCode : List (BitVec 32) :=
   [0x0008bb03, 0x012b6b33, 0x0168b023, 0x0088bb03, 0x013b6b33, 0x0168b423]
 
-shrincs_block setup := symRun {} setupCode 0x6948#64 7
-shrincs_block spill := symRun {} spillCode 0x6964#64 7
-shrincs_block pair := symRun {} pairCode 0x6980#64 6
+abbrev setup.res : Result := eval% ((symRun {} setupCode 0x6948#64 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun {} setupCode 0x6948#64 7) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
+abbrev spill.res : Result := eval% ((symRun {} spillCode 0x6964#64 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem spill : (symRun {} spillCode 0x6964#64 7) = some spill.res := Eq.refl (some spill.res)
+#print axioms spill
+abbrev pair.res : Result := eval% ((symRun {} pairCode 0x6980#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pair : (symRun {} pairCode 0x6980#64 6) = some pair.res := Eq.refl (some pair.res)
+#print axioms pair
 
 private theorem code_at : CodeAt image 0x6948 (setupCode ++ spillCode ++ pairCode) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

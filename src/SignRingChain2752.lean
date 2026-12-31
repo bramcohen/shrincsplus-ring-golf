@@ -12,11 +12,21 @@ set_option maxHeartbeats 1100000
 
 variable {s t : MachineState}
 
-shrincs_block cmpPath := symRun {} (part 193 1) (pc 193) 1
-shrincs_block putPath := symRun {} (part 194 3) (pc 194) 3
-shrincs_block cmpGuard := symRun {} (part 197 1) (pc 197) 1
-shrincs_block putGuard := symRun {} (part 198 4) (pc 198) 4
-shrincs_block cmpLoop := symRun {} (part 202 1) (pc 202) 1
+abbrev cmpPath.res : Result := eval% ((symRun {} (part 193 1) (pc 193) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cmpPath : (symRun {} (part 193 1) (pc 193) 1) = some cmpPath.res := Eq.refl (some cmpPath.res)
+#print axioms cmpPath
+abbrev putPath.res : Result := eval% ((symRun {} (part 194 3) (pc 194) 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem putPath : (symRun {} (part 194 3) (pc 194) 3) = some putPath.res := Eq.refl (some putPath.res)
+#print axioms putPath
+abbrev cmpGuard.res : Result := eval% ((symRun {} (part 197 1) (pc 197) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cmpGuard : (symRun {} (part 197 1) (pc 197) 1) = some cmpGuard.res := Eq.refl (some cmpGuard.res)
+#print axioms cmpGuard
+abbrev putGuard.res : Result := eval% ((symRun {} (part 198 4) (pc 198) 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem putGuard : (symRun {} (part 198 4) (pc 198) 4) = some putGuard.res := Eq.refl (some putGuard.res)
+#print axioms putGuard
+abbrev cmpLoop.res : Result := eval% ((symRun {} (part 202 1) (pc 202) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cmpLoop : (symRun {} (part 202 1) (pc 202) 1) = some cmpLoop.res := Eq.refl (some cmpLoop.res)
+#print axioms cmpLoop
 
 /-- Room for the three 64-bit limbs, in the path area or either row. -/
 def Room (a : Word) := a.toNat % 8 = 0 ∧

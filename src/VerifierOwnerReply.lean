@@ -22,7 +22,9 @@ structure Reduced (s t : MachineState) (ans : BitVec 256) : Prop where
   regs : RegsPreserved changed s t
   mem : ∀ p, Away p → t.getMem p = s.getMem p
 
-shrincs_block reduce := symRun {} (part 221 10) (pc 221) 10
+abbrev reduce.res : Result := eval% ((symRun {} (part 221 10) (pc 221) 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem reduce : (symRun {} (part 221 10) (pc 221) 10) = some reduce.res := Eq.refl (some reduce.res)
+#print axioms reduce
 
 variable {s t u : MachineState} {ans : BitVec 256}
 

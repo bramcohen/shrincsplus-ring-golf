@@ -21,7 +21,9 @@ def packetCode : List (BitVec 32) :=
 private theorem packet_at : CodeAt image 0x20ec packetCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block pack := symRun {noAlias := true} packetCode 0x20ec#64 18
+abbrev pack.res : Result := eval% ((symRun {noAlias := true} packetCode 0x20ec#64 18).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pack : (symRun {noAlias := true} packetCode 0x20ec#64 18) = some pack.res := Eq.refl (some pack.res)
+#print axioms pack
 
 def words (s : MachineState) : Nat → Word
   | 0 => (s.getMem 4328 <<< (12 : Nat)) ||| 4
