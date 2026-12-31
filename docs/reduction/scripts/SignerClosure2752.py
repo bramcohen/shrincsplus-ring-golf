@@ -312,6 +312,141 @@ def boundary(files, get, roots, initial, redirects, folder):
         used.update(inc)
     if used != owner:
         raise ValueError('unexpected owner path')
+    if '--upper' in sys.argv:
+        def avoid(blocked):
+            todo, seen = list(four), set()
+            while todo:
+                m = todo.pop()
+                if m in seen or m in blocked or m not in core:
+                    continue
+                seen.add(m)
+                todo.extend(redirects.get((m, d), d) for d in get(m)[1])
+            return seen
+
+        upper = 'SignLogUpperAssembly2752'
+        carry = 'SignLogOwnerReferenceCarry2752'
+        a, b = [reach([m], redirects)[0] for m in [upper, carry]]
+        assert b-a == {carry}
+        for group in [a, b, a & b, a-b, b-a]:
+            print('upper-set', len(group), total(group))
+        for other in [set(), {*FLOOR, LOCAL, 'SignLogS11Complete2752', 'SignLogOwnerPhysical2752'}]:
+            for cut in [set(), {upper}, {carry}, {upper, carry}]:
+                mods = avoid(other | cut)
+                print('upper-avoid', len(other), sorted(cut), len(mods), total(mods))
+
+    def bypass():
+        from functools import cache
+        skip = set(Path(__file__).with_name('SignerBypass2752.txt').read_text().split())
+        assert len(skip) == 58 and skip <= owner and not skip & roots
+
+        def direct(m):
+            return {redirects.get((m, d), d) for d in get(m)[1]}
+
+        @cache
+        def frontier(m):
+            if m not in skip:
+                return {m}
+            return set().union(*(frontier(d) for d in direct(m)))
+
+        def expanded(m):
+            if m not in owner or m in skip:
+                return direct(m)
+            return set().union(*(frontier(d) for d in direct(m)))
+
+        def walk(names):
+            todo = list(names)
+            seen, hits = set(), set()
+            while todo:
+                m = todo.pop()
+                if m in sizes:
+                    hits.add(m)
+                elif m not in seen and m in all_mods:
+                    seen.add(m)
+                    todo.extend(expanded(m))
+            return seen, hits
+
+        def charge(ds):
+            return sum(len(f'import {d}\n'.encode()) for d in ds)
+
+        change = 0
+        for m in sorted(owner - skip):
+            ds, new = direct(m), expanded(m)
+            if ds != new:
+                change += charge(new) - charge(ds)
+                if '--edits' in sys.argv:
+                    print('replace', m, *sorted(ds-new), 'with', *sorted(new-ds))
+        for label, names in [('owner', [ENTRY]), ('four', four), ('cited', roots)]:
+            old, hits = reach(names, redirects)
+            new, ends = walk(names)
+            assert hits == ends and old - skip <= new <= old
+            print('bypass', label, len(new), total(new)+change, 'gross', total(old-new),
+                  'imports', change, 'net', total(old-new)-change, 'retained', sorted(new & skip))
+        for m in sorted(skip):
+            print('bypass-path', m, files[m], get(m)[0], sep='\t')
+
+    if '--bypass' in sys.argv:
+        bypass()
+
+    def bundles(window):
+        if hashlib.sha256(window.read_bytes()).hexdigest() != (
+                '6a73152d19401fac81cf8dbbd7ab89f7e227bf616146ee553b949c0f8d312359'):
+            raise ValueError('S bundles changed')
+        slots = {}
+        for row in window.read_text().splitlines():
+            name, *members = row.split()
+            for m in members:
+                assert m not in slots
+                slots[m] = name
+        assert slots.keys() == sizes.keys() and len(set(slots.values())) == 780
+        order, active, deps = [], set(), {}
+
+        def visit(m):
+            if m in active:
+                raise ValueError('cycle at ' + m)
+            if m in deps or m not in all_mods:
+                return
+            active.add(m)
+            ds = sorted({redirects.get((m, d), d) for d in get(m)[1]})
+            for d in ds:
+                visit(d)
+            deps[m] = ds
+            order.append(m)
+            active.remove(m)
+
+        def price(label):
+            imports = sum(len(('import ' + d + '\n').encode()) for m in order for d in get(m)[1])
+            base = total(order)
+            for cap in (12, 16, 20, 24, 32):
+                groups = []
+                for m in order:
+                    if not groups or len(groups[-1]) >= cap or total(groups[-1]) + get(m)[0] > 131072:
+                        groups.append([])
+                    groups[-1].append(m)
+                owner_id = slots.copy()
+                emitted = []
+                for i, group in enumerate(groups):
+                    key = f'W{i:03}'
+                    owner_id.update(dict.fromkeys(group, key))
+                    needs = {owner_id.get(d, d) for m in group for d in deps[m]} - {key}
+                    assert all(d in owner_id or d.partition('.')[0] in EXTERNAL_ROOTS
+                               for m in group for d in deps[m])
+                    emitted.append(sum(len(('import ' + d + '\n').encode()) for d in needs))
+                cost = base - imports + sum(emitted) + len(order) * len('section\nend\n')
+                print('bundle', label, cap, len(groups), imports, sum(emitted), cost,
+                      base - cost, round(5.76 * (len(order) - len(groups)), 2))
+
+        for m in four:
+            visit(m)
+        assert set(order) == core
+        price('four')
+        for m in sorted(roots):
+            visit(m)
+        assert set(order) == all_mods
+        price('cited')
+
+    if '--bundles' in sys.argv:
+        bundles(Path(sys.argv[sys.argv.index('--bundles') + 1]))
+
     types = Counter()
     digest = hashlib.sha256()
     with subprocess.Popen(['git', 'cat-file', '--batch'], cwd=ROOT,
