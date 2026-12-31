@@ -3925,6 +3925,11 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## 7. Image and signer
 
+The [A5 signer census](StepCensusA52752.md) traces the installed and
+reserve paths across separate revisions. Its 631 rows include this
+section’s 530 IDs and 101 additional steps. Only the rows below count
+toward the overall totals.
+
 | id | statement | consumed by | stage | owner | risk | size | evidence | next branch and commit | class | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|---|
 | 7 | Assemble the reader and companion certificate from the installed signer fields | 1.5 | 4 | W2 | med | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md · FS R-Cert×1 1265 B / 2.473 s / 6.33 GiB | none | proof | — | @G7 | @G7 | @G7 | — |
@@ -4736,7 +4741,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | budget | scope or estimate | verdict | next branch and commit | class | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 10 | Check the two roots plus the four signer roots against 32 MiB | 0 | 2 | W23 | high | L | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · SheetCosts2752 a5f17f5ab1 · conditional on both replacements and cacheall1 | 27,852 KiB | 35,357,969 B modeled | 1,803,537 B over | — | measurement | — | @G0 | @G0 | @G0 | — |
+| 10 | Check the two roots plus the four signer roots against 32 MiB | 0 | 2 | W23 | high | L | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · SheetCosts2752 a5f17f5ab1 · conditional on both replacements and cacheall1 · [Writing plan](WritingPlan2752.md#priority-table) for source savings | 27,852 KiB | 35,357,969 B modeled | 1,803,537 B over | — | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.1 | Freeze the union at the 213 signer boundary names | 10 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | 8695 + 2077 modules before bundling | measure | — | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.1.1 | Freeze the submitted root and complete import map | 10.1 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · int3m and int3n running at d567274d44 · 41 roots across 9,194 distinct source modules excluding probe wrappers · A5 and final root pending | included in 10.7 | pending | measure | — | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.1.2 | Include all private dependencies and generated Lean under their deployed names | 10.1 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | — | measurement | — | @G0 | @G0 | @G0 | — |
@@ -4971,7 +4976,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | budget | scope or estimate | verdict | next branch and commit | class | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 11 | Check the complete contest closure in under ten hours | 0 | 2 | W23 | high | L | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · int3m and int3n d567274d44 share cached work · include fresh build, export and replay | 30,600 s | indeterminate | rerun clean | — | measurement | — | @G0 | @G0 | @G0 | — |
+| 11 | Check the complete contest closure in under ten hours | 0 | 2 | W23 | high | L | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · int3m and int3n d567274d44 share cached work · include fresh build, export and replay · [Writing plan](WritingPlan2752.md#reading-the-time-ranges) for assumptions behind CPU ranges | 30,600 s | indeterminate | rerun clean | — | measurement | — | @G0 | @G0 | @G0 | — |
 | 11.1 | Reconcile successful jobs with both roots and the signer closure | 11 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · int3m and int3n d567274d44 share cached work · include fresh build, export and replay | 30,600 s | indeterminate | rerun clean | — | measurement | — | @G0 | @G0 | @G0 | — |
 | 11.1.1 | Identify the measured modules and distinguish stopped jobs | 11.1 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | 30,600 s | indeterminate | rerun clean | — | measurement | — | @G0 | @G0 | @G0 | — |
 | 11.1.2 | Separate time in reused dependencies from time in the submitted closure | 11.1 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 11.5 | pending | measure | — | measurement | — | @G0 | @G0 | @G0 | — |
