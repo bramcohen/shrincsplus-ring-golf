@@ -127,7 +127,7 @@ theorem Inv.tip (inv : Inv b r M (.seek k) s c st cur)
   have nr : s.getReg .x4 ≠ s.getReg .x6 := by
     rw [ptr, x6]; intro e; have := congrArg BitVec.toNat e
     rw [frame_nat (by omega), frame_nat (by decide)] at this; omega
-  obtain ⟨t, u, v, kk, run, hkk, exit, vpc, keep, x4t, _, _, saved⟩ :=
+  obtain ⟨t, u, v, kk, run, hkk, exit, vpc, keep, x4t, saved⟩ :=
     tip_event seek tips twins inv.pc nr inv.mode span roomW tipW ready space fit modEq
       aligned entries slotRoom fa before hash
   have store : Store s t u v (c k) (TopSeek.loc b 65 + 308) :=
@@ -146,7 +146,7 @@ theorem Inv.tip (inv : Inv b r M (.seek k) s c st cur)
     simpa [Point.frame] using this
   have ne1 : otherChild (k/2) (st (k/2)) ≠ k := by
     have hc := child; unfold drawChild at hc; unfold otherChild; omega
-  refine ⟨v, 6 + (79 + kk), run.fixed, by omega, ⟨inv.shape, hv, ?_, inv.rootReg, inv.ports, ?_, vpc,
+  refine ⟨v, 6 + (79 + kk), run, by omega, ⟨inv.shape, hv, ?_, inv.rootReg, inv.ports, ?_, vpc,
     ?_, ⟨by simp only [Point.frame]; omega, hk, fun _ h => by cases h; exact k2⟩, inv.path, ?_, inv.fresh, ?_, ?_,
     ?_⟩, ?_, ?_⟩
   · intro i hi; rw [regs i (kept_store hi)]; exact inv.regs i hi
