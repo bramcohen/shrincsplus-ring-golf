@@ -9067,6 +9067,7 @@ globs = [
   "Uniform2752WalkGuardUpSum",
   "Uniform2752WalkGuardWsumK",
   "Uniform2752WalkGuardWsumTotal",
+  "Uniform2752WarmAge",
   "Uniform2752WarmFastFee",
   "Uniform2752WarmFastStart",
   "Uniform2752WarmProduct",
