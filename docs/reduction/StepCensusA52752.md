@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 320. Stages 0 (0), 1 (4), 2 (28), 3 (38), 4 (0), 5 (243), 6 (7). Risk low (143), med (141), high (36).
+Total 320. Stages 0 (0), 1 (0), 2 (32), 3 (38), 4 (0), 5 (243), 6 (7). Risk low (143), med (139), high (38).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -18,12 +18,12 @@ The search covered main notes and reviews including CHECKLIST, CARRIED_ARGUMENTS
 OpenMath2752 and WrittenCoverage2752, plus unmerged source and note revisions.
 Main S8–10, S12 and A-budget use WrittenCoverage2752 and unchanged source since
 `8acfc7a880`. The switched verifier still has a separate transfer step.
-Rows at stage 1 cite the available approach or interface only. The owner walk
+The owner walk
 has a paper argument with local Lean results. A complete physical walk remains open.
 
 The paper refinements and estimates are in SignerCensusEstimates2752.md
-at `246a10be9`. Stage 2 for a gate records a partial measurement. No
-gate has passed on a final build. The physical inequalities behind the
+at `7d9904a83`. Stage 2 for a gate records a partial measurement. No
+gate has passed on a final build. Sections 10–12 own final measurements. The physical inequalities behind the
 average are separated from the scalar account choices.
 
 The size figures count each present src module once from the named root by
@@ -339,17 +339,17 @@ are already counted. Neither measurement certifies the final release.
 | 7.9.2.3.2 | Transport the cycle ceiling and compression bound through the image switch | 7.9.2.3 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogAdmission2752.lean |
 | 7.9.2.4 | Import the parent security conclusion only for final assembly | 7.9.2 | 3 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
 | 7.9.2.5 | Supply termination by 7.7 with the reserve prices given the universal witness | 7.9.2 | 5 | w2 | high | S | bramcohen/w12-cap-reserve ccebffd66 SignLogCapReserveWitness2752.lean |
-| 7.10 | Check release gates on a single integrated proof closure | 7 | 2 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
-| 7.10.1 | Check closure size within 32 MiB after pruning the oversized candidate imports | 7.10 | 2 | w2 | high | S | main 9b5586cc3 ReaderCostAudit2752.md |
-| 7.10.1.1 | Count transitive project imports once per module for the candidate completeness root | 7.10.1 | 2 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
-| 7.10.1.2 | Compare present candidate source bytes to 33554432 and count the excess | 7.10.1 | 2 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
-| 7.10.1.3 | Count 59833334 raw source bytes in 11540 present imports of SignLogOwnerComplete2752 including itself | 7.10.1 | 2 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerComplete2752.lean (static import count) |
-| 7.10.1.4 | Isolate 44870440 bytes in SecurityClose2752 reached through SignLogComplete2752 | 7.10.1 | 2 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogComplete2752.lean (static import count) |
-| 7.10.1.5 | Reduce the combined closure before a final size check | 7.10.1 | 1 | w2 | high | M | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
-| 7.10.1.6 | Check every generated dependency and the final union of sources at integration | 7.10.1 | 1 | w2 | high | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md (final integrated closure searched, none) |
-| 7.10.2 | Check the complete build within 10 hours | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
-| 7.10.2.1 | Record clean shared-service start and successful completion on the integrated commit | 7.10.2 | 1 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md (final run searched, none) |
-| 7.10.2.2 | Compare observed incomplete run duration with 36000 seconds | 7.10.2 | 2 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
-| 7.10.3 | Check every module within 24 GiB | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
-| 7.10.3.1 | Collect peak memory per module on the same successful build | 7.10.3 | 1 | w2 | med | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md (final peaks searched, none) |
-| 7.10.3.2 | Compare the available maximum resident set measurements with 25769803776 bytes | 7.10.3 | 2 | w2 | low | S | bramcohen/w2-a5-census 246a10be9 SignerCensusEstimates2752.md |
+| 7.10 | Check release gates on a single integrated proof closure | 7 | 2 | w2 | high | M | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md |
+| 7.10.1 | Check closure size within 32 MiB after pruning the oversized candidate imports | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md |
+| 7.10.1.1 | Count transitive project imports once per module for the candidate completeness root | 7.10.1 | 2 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md |
+| 7.10.1.2 | Compare present candidate source bytes to 33554432 and count the excess | 7.10.1 | 2 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md |
+| 7.10.1.3 | Count 59833334 raw source bytes in 11540 present imports of SignLogOwnerComplete2752 including itself | 7.10.1 | 2 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (static import count) |
+| 7.10.1.4 | Isolate 44870440 bytes in SecurityClose2752 reached through SignLogComplete2752 | 7.10.1 | 2 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (static import count) |
+| 7.10.1.5 | Reduce the isolated signer closure and account for the unchanged combined security dependencies | 7.10.1 | 2 | w2 | high | M | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md |
+| 7.10.1.6 | Account for generated dependencies and the full source union at integration | 7.10.1 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final integrated closure searched, none) |
+| 7.10.2 | Check the complete build within 10 hours | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md |
+| 7.10.2.1 | Check elapsed time through successful completion on the integrated commit using the signer time estimate | 7.10.2 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final run searched, none) |
+| 7.10.2.2 | Compare observed incomplete run duration with 36000 seconds | 7.10.2 | 2 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md |
+| 7.10.3 | Check every module within 24 GiB | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md |
+| 7.10.3.1 | Check per-module peaks on the integrated run using the available signer RSS estimates | 7.10.3 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final peaks searched, none) |
+| 7.10.3.2 | Compare the available maximum resident set measurements with 25769803776 bytes | 7.10.3 | 2 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md |
