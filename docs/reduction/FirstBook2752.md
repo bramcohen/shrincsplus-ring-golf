@@ -60,3 +60,23 @@ Before the shared helper and integration costs this gives 811,457 B
 in the [stage 5 scenario](InteriorDictionary2752.md) and 1,781,069 B
 in stage 6, respectively 145,136 and 763,766 over target. The kernel
 checks are outstanding. The scaled route also needs its own adapter.
+
+## Adapter for the emitted arity
+
+The script calls `stream q z u d word`. The recursive definition above
+would instead take that word as the number of dates, leaving a function.
+For example word zero would give the constant empty list function.
+Rename that recursive definition and recursive call to `streamAux`.
+Expose the following interface, including the missing date count.
+
+```lean
+def stream (q z u d word : Nat) := streamAux q z u d 44 word
+
+theorem stream_book {q z u d : Nat} {xs : List (List Nat × List Nat)}
+    (ok : good q z u d xs = true) : Book q z u d := witnessed ok
+```
+
+The general theorem specializes to the theorem above by substitution,
+independently of how the proposals are evaluated. Every generated call
+still checks the entire list. The correction leaves all output hashes
+of FirstBook2752.py unchanged.
