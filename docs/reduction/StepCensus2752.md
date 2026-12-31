@@ -2,7 +2,7 @@
 
 **5088 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 348 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 344 steps at stages 0–3 still block it.
 
 **Run checks pending** 120 of 120 across 54 supplier and 66 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,968 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 348 |
+| Blocking steps | 0 | 0 | 0 | 344 |
 
 ## Resource totals
 
@@ -45,6 +45,10 @@ These are the contest’s submission limits.
 | WF384 · flat | parent cuts plus 59,392 | −45,050.34 CPU s | unknown | 69,392.22 CPU s, 36,455–36,660 wall s at 20.5 GiB active. |
 | WF416 · flat | parent cuts plus 59,392 | −44,749.54 CPU s | unknown | 69,693.02 CPU s, 37,525–38,017 wall s at 20 GiB active. |
 | WF364 · empirical | parent cuts plus 59,392 | −33,930.96 CPU s | unknown | 80,511.60 CPU s, 42,283–42,303 wall s at 20.875 GiB active. |
+| WF364 · TR14 C56 | parent cuts | −42,125.23 CPU s | unknown | Four-group projection 72,317.33 CPU s before omissions. |
+| WF364 · TR14 C60 | parent cuts | −41,022.12 CPU s | unknown | Four-group projection 73,420.44 CPU s before omissions. |
+
+TR14 uses NonceTimeRoot2752 at 532cb5907 with either C56 or C60.
 
 [PairIdle2752](PairIdle2752.md) bounds these WF wall times assuming proportional body costs and 9.40 CPU s per launch. WholeFresh2752 at 0e1231541 includes 710 additional observations. The fixed plans all miss ten hours even before extra work. The active caps are scheduling assumptions.
 
@@ -63,8 +67,8 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 120 | 120 |
-| 3 | Paper written | 348 | 0 | 348 |
-| 4 | Paper audited | 2406 | 0 | 2406 |
+| 3 | Paper written | 344 | 0 | 344 |
+| 4 | Paper audited | 2410 | 0 | 2410 |
 | 5 | Lean written | 1425 | 0 | 1425 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
@@ -4433,13 +4437,13 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 8.2.4.4 | Prove the line formula with baseOf and the counter | 8.2.4 | 5 | W12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledPanel2752 and ReaderInstalledEvidence2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.4.5 | Identify sign after recording the opening history | 8.2.4 | 5 | W12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledPanel2752 and ReaderInstalledEvidence2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.4.6 | Identify the panel with TicketRow.panel using the same table and base | 8.2.4 | 5 | W12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledPanel2752 and ReaderInstalledEvidence2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.5 | For the ordinary panel derive OutputRows from the issued receipt, scan and Genuine | 8.2 | 3 | W12 | low | S | bramcohen/astra-w21-measure `1b70ad8cc` ReaderLookupSupport2752 §8 outputOfIssued | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.5 | For the ordinary panel derive OutputRows from the issued receipt, scan and Genuine | 8.2 | 4 | W12 | low | S | bramcohen/astra-w21-measure `1b70ad8cc` ReaderLookupSupport2752 §8 outputOfIssued · [IssuedStage2752](IssuedStage2752.md) 55c0a5479 conditional audit with ReaderLookupSupport2752 122f4b7af | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.1 | Use the masked installation projections and OnIssued for the same message | 8.2.5 | 4 | W12 | med | M | bramcohen/astra-w21-measure ReaderMaskPlan2752 at `053469025` and [AuditReaderMask](AuditReaderMask2752.md) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.2 | Take d.top from that installation for the successful scan equation | 8.2.5 | 5 | W12 | low | S | R9aPaymentPanel2752 at `1b70ad8cc` InstalledAt.top | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.5.3 | Obtain Genuine for the labels at the same inverse member given the exposure hypotheses | 8.2.5 | 3 | W12 | low | S | bramcohen/astra-w21-measure `1b70ad8cc` ReaderLookupSupport2752 §6 and 4.5.3 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.5.4 | Use one traced OnIssued witness per kept output given a fixed catalog and the field comparisons | 8.2.5 | 3 | W12 | low | S | bramcohen/astra-w21-measure `1b70ad8cc` ReaderLookupSupport2752 §§7–9 and 4.5.4 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.5.3 | Obtain Genuine for the labels at the same inverse member given the exposure hypotheses | 8.2.5 | 4 | W12 | low | S | bramcohen/astra-w21-measure `1b70ad8cc` ReaderLookupSupport2752 §6 and 4.5.3 · [IssuedStage2752](IssuedStage2752.md) 55c0a5479 conditional audit with ReaderLookupSupport2752 122f4b7af | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.5.4 | Use one traced OnIssued witness per kept output given a fixed catalog and the field comparisons | 8.2.5 | 4 | W12 | low | S | bramcohen/astra-w21-measure `1b70ad8cc` ReaderLookupSupport2752 §§7–9 and 4.5.4 · [IssuedStage2752](IssuedStage2752.md) 55c0a5479 conditional audit with ReaderLookupSupport2752 122f4b7af | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.4.1 | Obtain the catalog lookup at the issued key given normalized records of all selected paths | 8.2.5.4 | 3 | W12 | high | M | ReaderLookupSupport2752 §§8–11 at bramcohen/astra-w21-measure `47df30acd` and 4.5.4 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.2.5.4.2 | Use Matches at the traced retained record given its numeric projections | 8.2.5.4 | 3 | W12 | high | M | ReaderLookupSupport2752 §§8–11 at bramcohen/astra-w21-measure `47df30acd` and 4.5.4 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.2.5.4.2 | Use Matches at the traced retained record given its numeric projections | 8.2.5.4 | 4 | W12 | high | M | ReaderLookupSupport2752 §§8–11 at bramcohen/astra-w21-measure `47df30acd` and 4.5.4 · [IssuedStage2752](IssuedStage2752.md) 55c0a5479 conditional audit with ReaderLookupSupport2752 122f4b7af | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.4.2.1 | Identify ordinary sibling comparisons via earlier Source | 8.2.5.4.2 | 4 | W12 | low | S | [ReadPathFields](ReadPathFields2752.md) · reviewed by W21 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.4.2.2 | Transport ordinary siblings to the retained observation | 8.2.5.4.2 | 4 | W12 | low | S | [ReadPathFields](ReadPathFields2752.md) · reviewed by W21 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.2.5.4.2.3 | Identify HT3 tip inputs at the observed state | 8.2.5.4.2 | 4 | W12 | low | S | [ReadPathFields](ReadPathFields2752.md) · reviewed by W21 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
@@ -5109,7 +5113,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 11.5.9.6 | Build and replay allocation · Other FinalP and columns | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 500 s | 375 s · C | redo | proof | — | @G9.6 | @G9.6 | @G9.6 | — |
 | 11.5.9.7 | Build and replay allocation · Transport and outside | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 750 s | 43 s · C | redo | proof | — | @G9.7 | @G9.7 | @G9.7 | — |
 | 11.5.9.8 | Build and replay allocation · Shared dependencies and remaining roots | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 1,312 s | 290 s · C | redo | proof | — | @G9.8 | @G9.8 | @G9.8 | — |
-| 11.8 | Measure three isolated table shards · wall, user, system and peak per file | 11 | 2 | W20 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · §11.8 · NonceTimeSplit2752 03b21c12e | 276.32 CPU s comparison | TR6 103.02 vs TR7 276.32 CPU s · 129 members across B003, B032 and B009 | pending pilot | measurement | 0 | @G0 | @G0 | @G0 | — |
+| 11.8 | Measure three isolated table shards · wall, user, system and peak per file | 11 | 2 | W20 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · §11.8 · NonceTimeSplit2752 03b21c12e · WholePilot2752 4fd523b6f on bramcohen/astra-w20-wbpilot | 276.32 CPU s comparison | TR6 103.02 vs TR7 276.32 CPU s · 129 members across B003, B032 and B009 | pending pilot | measurement | 0 | @G0 | @G0 | @G0 | — |
 
 ## 12. Peak memory
 
@@ -5333,7 +5337,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 339 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 348 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5680,3 +5684,12 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | WF364 | Split six tables · 364 launches vs 517 at 9.40 · 20.875 GiB active | neutral | 0 | 59392 | −1438.2 | high | proposed | W20 · WholeFresh2752 0e1231541 · [PairIdle2752](PairIdle2752.md) a4dc93f65 |
 | WF384 | Split six tables · 384 launches vs 517 at 9.40 · 20.5 GiB active | neutral | 0 | 59392 | −1250.2 | high | proposed | W20 · WholeFresh2752 0e1231541 · [PairIdle2752](PairIdle2752.md) a4dc93f65 |
 | WF416 | Split six tables · 416 launches vs 517 at 9.40 · 20 GiB active | neutral | 0 | 59392 | −949.4 | high | proposed | W20 · WholeFresh2752 0e1231541 · [PairIdle2752](PairIdle2752.md) a4dc93f65 |
+| W22.T18 | TopAllowanceCheck 68 segments instead of W2.27 | neutral | 0 | 16000 | −22.6 | high | proposed | W22 · NonceTimeRoot2752 532cb5907 |
+| W22.T19 | TopAllowanceRows capped counter and two recurrences | neutral | 0 | 18000 | −40 | high | proposed | W22 · NonceTimeFees2752 def150646 |
+| W19.27 | Packed SmallV diagonal in place of W19.26 | neutral | 0 | 19000 | 0 | high | proposed | W19 · ReaderSmallPacked2752 43fe80c81 |
+| W21.60 | Signed moments replacing T5 plus GM · skip final divisions after range check | neutral | 0 | 24000 | −1000 | high | proposed | W21 · ReaderMoment2752 ecdf0ce9d |
+| W17.AT60 | Share exact history after A60 · too few common rows | neutral | 0 | 16000 | −0.291252 | high | rejected | W17 · AreaTrie2752 f86b925f6 |
+| W17.AT56 | Share exact history after A56 · too few common rows | neutral | 0 | 16000 | −0.189936 | high | rejected | W17 · AreaTrie2752 f86b925f6 |
+| W17.AS5 | Area stride 5 after A60 only · select one stride | spend | 4.439 | 4000 | −340.897256 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill |
+| W17.AS30 | Area stride 30 after A60 only · select one stride | spend | 28.69 | 4000 | −660.904458 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill |
+| W17.AS150 | Area stride 150 after A60 only · select one stride | spend | 146.625 | 4000 | −899.328062 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill |

@@ -103,7 +103,9 @@ results. The memory column is the original bundle screen in bytes.
 Charge one 3.00 user plus 6.40 system launch per bundle. Per member
 TR6 adds 0.58 user and zero system. TR7 adds the empirical clipped
 mean (80906.19 − 56804.815242 − 517 × 9.40) / 10004 CPU seconds
-from NonceTimeSplit2752 at 03b21c12e. TR7 gives no coordinate split.
+from NonceTimeSplit2752 at 03b21c12e. WholePilot2752 on bramcohen/astra-w20-wbpilot at 4fd523b6f
+splits this into 2405.33 / 1573 user and 620.16 / 1573 system
+per member. Compute totals before rounding.
 Serial wall proxy equals CPU assuming a fully occupied worker.
 Both models treat all members as unknown for this comparison.
 These are predictions, including for memory. No parallel admission
@@ -113,3 +115,7 @@ For the primary comparison sum max(0,user−3) + max(0,system−6.4)
 per bundle and compare the total to 74.82 and 248.12 seconds by
 absolute error. Report both errors and raw times. Three selected
 bundles cannot calibrate the entire submission.
+
+The wrapped sources at 4fd523b6f have sizes 253212, 188348 and
+90006 B in table order. Compare queue inputs to the three hashes
+in WholePilot2752, retaining 21, 60 and 66 axiom commands respectively.
