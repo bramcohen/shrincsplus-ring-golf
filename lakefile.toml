@@ -10057,6 +10057,7 @@ globs = [
   "Uniform2752NonceTopOptional",
   "Uniform2752NonceTopPicks",
   "Uniform2752NonceTopPopulation",
+  "Uniform2752NonceTopReturn",
   "Uniform2752NonceTopStep",
   "Uniform2752NonceTopTrace",
   "Uniform2752NonceTopWalk",
