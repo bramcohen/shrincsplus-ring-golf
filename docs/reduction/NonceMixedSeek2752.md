@@ -85,4 +85,4 @@ Uniform2752NonceMixedData implements initialization and transport.
 Its imageWord lemma uses the high-memory argument of ReaderPhysicalAcross2752
 at 62e02bb5d on each sign input. It preserves the data image when removing
 the two input writes, so the synthetic input can be fixed independently
-of the physical record. Row extraction and traversal remain separate.
+of the physical record. MixedData.loads extracts both ordered operands from each bank. The traversal remains separate.

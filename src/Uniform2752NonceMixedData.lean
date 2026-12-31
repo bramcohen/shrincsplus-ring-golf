@@ -62,6 +62,48 @@ theorem mixedData {x : Paid} {d w b₀ : MachineState} {y : ℕ}
   have init : x.entry = initialState legacy2752 .sign (x.sk,x.m) := legacy_initial _
   rw [high q hq,left,init,imageWord input q hq,imageWord (x.sk,x.m) q hq]
 
+open Signer.MenuMiss (row)
+open Signer.MenuChain (load)
+
+theorem MixedData.loads {p : Uniform2752.Digest.Place} {y o i j : ℕ}
+    (f : MixedData (height p) a b s t) (r : LocalSeek p y b)
+    (ho : o < (height p).count) (hi : i < 2) (hj : j < 2) :
+    load s (row o i j) = load a (row o i j) ∧
+    load s (row o i j + 32) = load a (row o i j + 32) ∧
+    load t (row o i j) = Signer.MenuChain.zero ∧ load t (row o i j + 32) = Signer.MenuChain.zero := by
+  have atIndex {s t : MachineState} (labels : SameLabels (height p).value.toNat s t)
+      (m : ℕ) (hm : m < 8*(height p).count) :
+      load t (Row2.dst .labels m) = load s (Row2.dst .labels m) := by
+    have eq := labels m hm
+    have z := eq 0 (.inl rfl)
+    rw [BitVec.add_zero] at z
+    unfold load
+    rw [show t.getMem (Row2.dst .labels m) = s.getMem (Row2.dst .labels m) from z,
+      show t.getMem (Row2.dst .labels m+8) = s.getMem (Row2.dst .labels m+8)
+        from eq 8 (.inr (.inl rfl)),
+      show t.getMem (Row2.dst .labels m+16) = s.getMem (Row2.dst .labels m+16)
+        from eq 16 (.inr (.inr rfl))]
+  let m := 2*(4*o+2*i+j)
+  have left : row o i j = Row2.dst .labels m := by
+    unfold row Signer.MenuMiss.w Row2.dst Row2.word
+    congr 1
+    unfold m
+    omega
+  have right : row o i j + 32 = Row2.dst .labels (m+1) := by
+    change Signer.MenuMiss.w _ + Signer.MenuMiss.w 32 = _
+    rw [Signer.MenuMiss.add,Row2.dst]
+    unfold Signer.MenuMiss.w Row2.word
+    congr 1
+    unfold m
+    omega
+  rw [right,left]
+  have lo : m < 8*(height p).count := by unfold m; omega
+  have up : m+1 < 8*(height p).count := by unfold m; omega
+  exact ⟨atIndex f.left m lo,atIndex f.left (m+1) up,
+    (atIndex f.right m lo).trans (r.zeros m lo),
+    (atIndex f.right (m+1) up).trans (r.zeros (m+1) up)⟩
+
+#print axioms MixedData.loads
 #print axioms MixedData.move
 #print axioms imageWord
 #print axioms mixedData
