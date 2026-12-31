@@ -66,6 +66,7 @@ globs = [
   "Uniform2752InteriorJointScalar",
   "Uniform2752InteriorJointFloor",
   "Uniform2752InteriorJointEdges",
+  "Uniform2752InteriorJointCodes",
   "Uniform2752InteriorJointReach",
   "Uniform2752InteriorJointGather",
   "Uniform2752InteriorJointCross",
