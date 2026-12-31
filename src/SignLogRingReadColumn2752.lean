@@ -30,6 +30,14 @@ structure Computed (h : Hash) (s t : MachineState) (j i n : ℕ) : Prop where
   read : ∀ m, m ≤ 46 → ∀ k, k ≤ n → target s j m (w (initial i j+256*k)) →
     closeAt h (s.getMem 4096) (w (initial i j)) (capRad s n k) k (atWord t (cell m)) =
       labelAt t j i
+  paint : ∀ X : ℕ → Node,
+    (s.getReg .x31 = 0 →
+      Unary.decode (h (pairQuery (s.getMem 4096) (w (initial i j+256*n))
+        (labelPair s j i).1 (labelPair s j i).2)) 131 = X n) →
+    (s.getReg .x31 ≠ 0 → ∀ v, SeedPort s v i j → seedRegs h v = X n) →
+    Follows h (s.getMem 4096) (initial i j) n (capRad s n) X →
+    ∀ m, m ≤ 46 → ∀ k, k ≤ n → target s j m (w (initial i j+256*k)) →
+      atWord t (cell m) = X k
 
 theorem ColumnStart.parent {a : MachineState} (start : ColumnStart h s a i j n)
     (site : Site d j i n s) (pad : s.getMem 4112 = 0)
@@ -58,7 +66,7 @@ theorem ColumnWay.result (way : ColumnWay h d j i n s t) (hi : i < 2049)
   obtain ⟨a,e,start,f,l,rfl,path⟩ := way.steps
   have site := way.site.keep (f.trans l)
   have run := path pad
-  refine ⟨⟨?_,?_,?_⟩,?_⟩
+  refine ⟨⟨?_,?_,?_,?_⟩,?_⟩
   · intro zero
     have final := run.endValue
     rw [f.mem 4096 (by decide),start.rad zero,cond.pair zero,closePlain,
@@ -78,6 +86,20 @@ theorem ColumnWay.result (way : ColumnWay h d j i n s t) (hi : i < 2049)
     rw [f.mem 4096 (by decide),rad] at endAt
     rw [savedCell site hi hm]
     exact endAt.trans (saveRead site).symm
+  · intro X parent fresh follows m hm k hk hit
+    have rad : stepRadix a n = capRad s n := by
+      funext q
+      by_cases zero : s.getReg .x31 = 0
+      · simp [stepRadix,capRad,zero,start.rad zero,cond.pair zero]
+      · simp [stepRadix,capRad,zero,start.seed zero]
+    rw [savedCell site hi hm]
+    refine run.paint X ?_ ?_ m hm k hk ((target.move f).mpr hit)
+    · by_cases zero : s.getReg .x31 = 0
+      · exact (start.parent way.site pad zero (cond.pair zero)).trans (parent zero)
+      · obtain ⟨v,port,out⟩ := start.fresh zero
+        exact out.trans (fresh zero v port)
+    · rw [f.mem 4096 (by decide),rad]
+      exact follows
   · intro m hm no
     exact (savedCell site hi hm).trans ((run.keep m hm
       (fun k hk hit => no k hk ((target.move f).mp hit))).trans (offCell start.off m hm))
