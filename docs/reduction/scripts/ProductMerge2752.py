@@ -27,7 +27,7 @@ def join(left, right):
     return max(a,c), (x & mask) | (y & ~mask)
 
 
-def cell(q, u, scalar, edges):
+def cell(q, u, scalar, edges, *, observe=None):
     values, radius = p.scalar(q,u,scalar)
     pages = [{(k,0,0,0,0) for k in range(1,min(q,8)+1)}]
     actions = []
@@ -85,6 +85,8 @@ def cell(q, u, scalar, edges):
                         panel += wt*((r >> (256*(shift+4))) & b.PANEL_MASK)
                     assert top+2**68 <= 2**256
                     val = -(-top >> 68), ((panel+b.ROUND_68) >> 68) & b.OUT_PANEL_MASK
+                if observe is not None:
+                    observe(j,state,*val)
                 idx = key(*state)
                 page[idx] = join(page[idx],val) if idx in page else val
             contract.cache_clear()
@@ -103,6 +105,8 @@ def cell(q, u, scalar, edges):
                 fee += weight*(a if u == 16 else F(15*a+67*c,82))
                 mean += weight*t
         return fee,mean,total
+    if observe is not None:
+        return run(KEYS["full"])
     return {name:run(key) for name,key in KEYS.items()}
 
 
