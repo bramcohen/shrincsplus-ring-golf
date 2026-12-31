@@ -53,4 +53,29 @@ def sortedRows (i : Nat) : Rows := Id.run do
       if !ls.isEmpty then rows := (m,e,ls) :: rows
   return rows.reverse
 
+theorem goodNine {i : Nat} {rows : Rows}
+    (h00 : goodE i rows 0 0 = true)
+    (h01 : goodE i rows 0 1 = true)
+    (h02 : goodE i rows 0 2 = true)
+    (h10 : goodE i rows 1 0 = true)
+    (h11 : goodE i rows 1 1 = true)
+    (h12 : goodE i rows 1 2 = true)
+    (h20 : goodE i rows 2 0 = true)
+    (h21 : goodE i rows 2 1 = true)
+    (h22 : goodE i rows 2 2 = true) : good i rows := by
+  intro eta' he part hp
+  rcases (by omega : eta' = 0 ∨ eta' = 1 ∨ eta' = 2) with rfl | rfl | rfl <;>
+    rcases (by omega : part = 0 ∨ part = 1 ∨ part = 2) with rfl | rfl | rfl
+  · exact h00
+  · exact h01
+  · exact h02
+  · exact h10
+  · exact h11
+  · exact h12
+  · exact h20
+  · exact h21
+  · exact h22
+
+#print axioms goodNine
+
 end Uniform2752InteriorBandSieveBinsTab

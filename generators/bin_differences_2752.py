@@ -17,9 +17,12 @@ for i in range(34):
     output = header.replace('import Uniform2752InteriorBandSieveBinsTab', 'import BinDifferences2752')
     output += 'set_option maxHeartbeats 120000000\n'
     output += f'noncomputable def rows : Rows := (eval% sortedRows {i})\n\n'
-    output += 'theorem' + checks
+    _, rest = checks.split('theorem rows_good')
+    claim, _ = rest.split(' := by', 1)
+    output += 'theorem rows_good' + claim + ' := by\n  apply goodNine <;> decide +kernel\n\n'
+    output += 'end Uniform' + rest.split('end Uniform')[1]
     names = re.findall(r'^theorem (\w+)', output, re.M)
-    assert len(names) == 10
+    assert names == ['rows_good']
     output = output.replace('\nend Uniform', '\n' + ''.join('#print axioms ' + n + '\n' for n in names)
                             + '\nend Uniform').encode()
     print(sha256(output).hexdigest(), '  ', path, sep='')
