@@ -904,3 +904,131 @@ and the conditional mixed traversal and eligibleCut. The live
 decision on other source decorations and any baseline sets not
 computed by these rules must still be checked in the coarse
 cylinder of NonceCylinder2752.
+
+## 12. Coarse record and the actual readback test
+
+Use the conditional source construction of ReaderMixture2752
+§§2–4. Fix one column for the Room calculation. Fix the source
+key, raw array, private coin, normalized branch of the four
+searches and the conditional record **before** drawing unused
+completions. Keep the lifted prescribed replies, genuine
+substitutions, selected records, nonce and release determinants.
+When there are repeated copies, use the actual branch weight
+and leave in the sum every permitted copy. This is done in
+the forward experiment after summing out the posterior decoder.
+Do not condition on the full preparation tag containing originals.
+
+Here is a coordinate statement in the notation of
+SignLogInstalledGridCapacity2752, with I,V finite and all four
+arrays of type I → V.
+
+```lean
+theorem overlay_compose (A B : I → Prop) (sub : ∀ i, A i → B i)
+    (fixed h z : I → V) :
+    overlay A (overlay B fixed h) z = overlay B fixed (overlay A h z)
+```
+
+Apply funext. If A i, both sides give z i by sub. Otherwise
+both give h i when B i and fixed i when ¬ B i. This is also
+the partial preimage rule when retaining extra probes. In
+particular in the Template route the test at q : D is precisely
+P.mask i j D u q. If true use the unique word at q in the
+physical filler by Template.overlay_eq. Otherwise use
+P.fixedTable i j D u q by the same equation. Neither branch
+asserts that Factory.forward matches a query outside its domain.
+The earlier chain_send sufficient condition is unnecessary here.
+
+Take B to be the following free positions in the normalized
+construction, mapped by the definite packet placement. For the
+step classes exclude the distinguished step, carrying the ordered
+complement by rank. For the three key classes do the same at
+merge and the two repeats. For a successful upper projection
+exclude the recorded calls, merging repetitions. For a disabled
+or singleton upper block exclude the whole block. These latter
+blocks must be entirely prescribed in the upper rule. For deep
+nonseed exclude the genuine operand pair at each location. In
+a seed class keep the independent ordinary complement after
+removing genuine substitutions. For owner R exclude the examined
+records at active places and all R at inactive places. For Q
+exclude the prescribed pair at every examined nonce if active,
+at all five nonces otherwise. For M exclude precisely the
+distinct matched packets of the active candidates. Use the
+normalized owner permutation after the row-two zeros are set.
+Apply the Gen exclusion everywhere. Outside all these domains
+use fixed readback. This list is the baseline mask of
+ReaderMixture §4 with the installed decodes. In particular a
+nonce ≥ 5 is not a Ring, and a query with a different block
+count is not identified by its data words alone.
+
+To check every input, first split Gen as in §9. Then split
+deepAt. For a hit, FreeDeep means seed or unequal operands,
+and its negation reads back the nonseed genuine answer. On a
+miss split gateAt. For a hit use the unique decoding family.
+Q.Presc tests both zeros and pnonce, M.Presc tests existence of
+a matching candidate, R tests its recorded predicate, and U
+uses whole-packet equality on a chain and the fixed test
+elsewhere. Each negative test in a decoded family is free,
+subject to the Gen exclusion. A malformed encoding can miss
+one family and decode another, for example a rejected Q shape
+in a recorded owner block. Use recordedCell with both decodes
+none, never a test of the owner header alone for Q. With no
+gate, use the background, including the nondeep Form branch.
+These are exhaustive option splits. A normalized coordinate
+used at a moved free packet is recovered by its inverse
+permutation. At a prescribed packet the readback is its placed
+reply, not an independent word from the complement. There is
+no obligation to read an unused dummy as a physical input.
+
+## 13. Stability and Room
+
+The probability of any filling of B conditional on this
+reduced record is M^(−|B|). Indeed use the complement count
+at each successful upper cylinder, the independent step and
+key complements, and the singletons at all other upper blocks.
+At deep and owner coordinates use the independent complement
+counts of ReaderMixture §2, with equalities of repeated packets
+already merged. A Gen overwrite or a fixed read outside the
+domain removes one independent filler or no filler, respectively.
+In the former case integrate the unused word to one. The
+normalized decisions and their enablement are constant on the
+coarse cylinder by the successful projection and singleton
+partition. In particular the owner status is that of the
+normalized zero-base invocation, with the same capture decisions
+by the control replay. The source failure sets are exactly
+these four status arrays, including disabled entries with their
+fixed defaults. Their four cardinal tests for usable do not
+depend on any unused completion. Thus a live branch stays live.
+Any private decoration affecting this conclusion must be part
+of the reduced record, not recovered later by testing a fresh
+completion.
+
+Now remove the additional direct, upper-scan, root and owner
+prescriptions, writing A for the final free set. At fixed h on
+this branch change arbitrary words only on A(h). By §12 and
+overlay_compose this stays on the same B cylinder. The removal
+of direct nonchain tag cells depends just on their addresses.
+The initial upper calls and replies in the coarse record are
+fixed. Apply §8 to the additional scan and root computations,
+using their own old prescribed reads. Apply §11 at each place
+to recover E, the support selector, inactive tuple and the
+examined and selected indices using the old attachment. Thus
+each extra recorded predicate is the same, hence A(h') = A(h).
+The layer's grant predicates, the lookup result and the suffix
+tape do not occur in FreeDeep or FreeGate. In particular proving
+this equality needs no invariance of a future issued history.
+This argument uses the physical implementation whose baseline
+mask is §12 and whose further removals are exactly these
+functions. Adding a live test on unused words would invalidate it.
+
+Sum the equal-mass contribution of this branch over reduced
+records. This gives (1) of NonceCylinder2752 at each coin.
+For clarity, if several branches give h with this final mask,
+each still gives h' at the same mass with this mask. Extra
+branches at h' can only increase its mass. Apply resample_one_mask
+and §9 with the ineligible part restored, or discard that part
+for the one-sided Template.prescribed bound. With
+Template.room_of_prescribed the result holds at every tape
+length. This is conditional on the physical projection partition
+and the single-realization supplier hypotheses used in §11.
+No comparison between two arbitrary posterior witnesses has
+been assumed.
