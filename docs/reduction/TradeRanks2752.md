@@ -215,18 +215,21 @@ cannot be claimed from a design that already uses those tightenings.
 | 6.3.1.1.2 | nine stored mantissa bits after prediction | 162,088 | 0 |
 | 5.10.2.3 | direct rows and shared setup | 81,671 | 319.49 |
 | 4 | common AtPair receipt | 80,722 | 429.80 |
-| 7.10.1.13 | 117 added groups before bypass, reprice after cuts 090ff7f46 | 70,406 | 0 |
+| 7.10.1.13 | 117 groups after 7.10.1.12 5a457b65b | 69,465 | 0 |
 | 7.10.1.4 | additional spacing on S after W22 exclusions, medium risk 7eb87f6e8 | 61,469 | 0 |
+| 7.10.1.14 | non-whitespace only before shorter names 5a457b65b | 49,662 | 0 |
+| 7.10.1.15 | replaces 6888 B on 7.10.1.3 4ae463cd3 | 39,734 | 0 |
+| 7.10.1.16 | internal names only 4ae463cd3 | 39,163 | 0 |
 | 7.1.1.2 | share identical signer code blocks after zero trimming, medium risk bf403d3e7 | 37,041 | 0 |
 | 7.10.1.2 | short local names in S after command costs, medium risk 473068e5e | 28,946 | 0 |
 | 7.6.1 | project weaker HT3 walk proofs from event witnesses, high risk 27433c21f | 27,879 | 0 |
 | 2.4.3 | reuse traversal with two tip rules | 24,000 | 66 |
 | 7.6.4 | extract CallTrace.of_run once with 1.4, medium risk f0f84c77e | 20,414 | 0 |
-| 7.10.1.3 | short local names outside S in signer, medium risk 473068e5e | 6,888 | 0 |
 | 3.4 | 2 GiB fallback vs aligned fours | 1,024 | 62 |
 | 6.2.3.2 | drop splits instead of binary profile | 0 | 13.65260 |
 | 7.10.1.10 | retain completeness for reader and certificate 090ff7f46 | 0 | 0 |
 | 7.10.1.11 | upper proof already shared 090ff7f46 | 0 | 0 |
+| 7.10.1.17 | decline model change for 9296 B gross 3cf2c5338 | 0 | 0 |
 | V1 | 81 files in 1 batches | 0 | 460.8 |
 | V3 | 81 files in 3 batches | 0 | 449.28 |
 | V9 | 81 files in 9 batches | 0 | 414.72 |

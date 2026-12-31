@@ -1,16 +1,16 @@
 # Proof steps for security at 2,752 bytes
 
-**5287 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5325 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 529 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 555 steps at stages 0–3 still block it.
 
-**Measurements pending** 179 of 179. Only stage 6 records a completed real-run measurement.
+**Measurements pending** 182 of 182. Only stage 6 records a completed real-run measurement.
 
-The 5,108 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
+The 5,143 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 529 |
+| Blocking steps | 0 | 0 | 0 | 555 |
 
 ## Resource totals
 
@@ -47,17 +47,17 @@ only. Stage 4 on an allocation or argument does not validate a run.
 |---|---|---:|---:|---:|
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
-| 2 | Estimate or numbers checked | 0 | 179 | 179 |
-| 3 | Paper written | 529 | 0 | 529 |
-| 4 | Paper audited | 2369 | 0 | 2369 |
+| 2 | Estimate or numbers checked | 0 | 182 | 182 |
+| 3 | Paper written | 555 | 0 | 555 |
+| 4 | Paper audited | 2378 | 0 | 2378 |
 | 5 | Lean written | 1450 | 0 | 1450 |
 | 6 | Lean validated on main or real run measured | 760 | 0 | 760 |
 
 | Risk of restatement | Steps |
 |---|---:|
 | low | 2844 |
-| med | 1797 |
-| high | 646 |
+| med | 1814 |
+| high | 667 |
 
 ## Coverage by section
 
@@ -66,16 +66,16 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | Section | Steps | Stubs | Written (5) | Validated (6) | High risk | Terminal at 1–5 |
 |---|---:|---:|---:|---:|---:|---:|
 | 0. Scope | 1 | 0 | 0 | 0 | 1 | 0 |
-| 1. Security and its inputs | 835 | 0 | 162 | 452 | 138 | 323 |
+| 1. Security and its inputs | 811 | 0 | 162 | 452 | 114 | 299 |
 | 2. Physical cache and menu | 331 | 0 | 189 | 0 | 7 | 223 |
 | 3. Heavy bill | 517 | 0 | 197 | 25 | 24 | 375 |
-| 4. Measure and lookup | 542 | 0 | 129 | 0 | 157 | 304 |
+| 4. Measure and lookup | 583 | 0 | 129 | 0 | 187 | 340 |
 | 5. Nonce, injection and verifier release | 672 | 0 | 218 | 4 | 2 | 500 |
 | 6. Retained, interior and late bills | 719 | 0 | 73 | 272 | 43 | 350 |
-| 7. Image and signer | 518 | 0 | 372 | 7 | 52 | 395 |
+| 7. Image and signer | 522 | 0 | 372 | 7 | 56 | 399 |
 | 8. Payment and ring read | 154 | 0 | 83 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
-| 10. Source size | 363 | 0 | 7 | 0 | 81 | 334 |
+| 10. Source size | 380 | 0 | 7 | 0 | 92 | 351 |
 | 11. Checking time | 305 | 0 | 3 | 0 | 75 | 279 |
 | 12. Peak memory | 220 | 0 | 3 | 0 | 6 | 198 |
 
@@ -514,33 +514,9 @@ for review and does not authorize spending margin.
 | 1.1.1.13.8 | Given G and its premises, combine gate implications and finite population totals | 1.1.1.13 | 5 | astra-w23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.8.1 | Identify the states and service in installedPath2752_place_pop | 1.1.1.13.8 | 6 | astra-w23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) gridBounds_of_place_pop | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.8.2 | Check the normalized path inequality is precisely GridBounds.path | 1.1.1.13.8 | 6 | astra-w23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) gridBounds_of_place_pop | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9 | Construct a single physical population and G for all usable rows and key halves · no supplied grid assumption | 1.1.1.13 | 3 | astra-w23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:38,129 · AuditReaderMeasure_2752 4332cae998 interfaces only | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.1 | Q · build all row-one degree-seven decoders and prescribed replies, including inactive blocks | 1.1.1.13.9 | 3 | astra-w19 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPhysicalPlaces2752 §4 · ReaderPlace2752:105 · 1.1.1.13.3.5 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.2 | zavail · derive the availability test from processed closure at each actual history | 1.1.1.13.9 | 3 | astra-w19 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPhysicalPlaces2752 §4 · ReaderPlace2752:105 · 1.1.1.13.3.5 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.3 | M · form unary and half candidates from distinct examined requests and lifted full replies | 1.1.1.13.9 | 3 | astra-w19 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPhysicalPlaces2752 §4 · ReaderPlace2752:105 · 1.1.1.13.3.5 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.4 | hid · mark a label hidden exactly when absent from the projected grant | 1.1.1.13.9 | 3 | astra-w19 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPhysicalPlaces2752 §4 · ReaderPlace2752:105 · 1.1.1.13.3.5 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.5 | U · form upper cells and attach the physical live operands on this draw | 1.1.1.13.9 | 3 | astra-w19 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPhysicalPlaces2752 §4 · ReaderPlace2752:105 · 1.1.1.13.3.5 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.6 | R · remove Q and M decoder domains from owner blocks and fix recorded replies | 1.1.1.13.9 | 3 | astra-w19 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPhysicalPlaces2752 §4 · ReaderPlace2752:105 · 1.1.1.13.3.5 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.7 | T · use the completed physical answer map on every query, including off-domain answers | 1.1.1.13.9 | 3 | astra-w19 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPhysicalPlaces2752 §4 · ReaderPlace2752:105 · 1.1.1.13.3.5 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.8 | bg · identify the common deep background and prove the other-service equality | 1.1.1.13.9 | 3 | astra-w19 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPhysicalPlaces2752 §4 · ReaderPlace2752:105 · 1.1.1.13.3.5 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.9 | Certify allSites, VarSel, FixedIn, ValOut, UniqueM, PhysLive, RecShape and UpShape for those data | 1.1.1.13.9 | 3 | astra-w19 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPhysicalPlaces2752 §4 · ReaderPlace2752:105 · 1.1.1.13.3.5 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.10 | Prove Place, hΔ and hk for this G on the place route · Off additionally needs T₀ and Inst | 1.1.1.13.9 | 3 | astra-w19 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPhysicalPlaces2752 §4 · ReaderPlace2752:105 · 1.1.1.13.3.5 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.11 | hD0 · bound the actual HitDQ indicator using this Q and zavail | 1.1.1.13.9 | 3 | astra-w21 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:81–103,172–194 · conditional input 1.1.1.13.7.10 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.12 | hM · bound HitMid for this M and hid by the middle charge | 1.1.1.13.9 | 3 | astra-w21 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:81–103,172–194 · conditional input 1.1.1.13.7.11 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.13 | hA · bound HitUp for this U by A | 1.1.1.13.9 | 3 | astra-w21 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:81–103,172–194 · conditional input 1.1.1.13.7.12 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.14 | eD · sum D0 against H0 over this population and both key halves | 1.1.1.13.9 | 3 | astra-w21 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:81–103,172–194 · conditional input 1.1.1.13.7.19 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.15 | eM · sum the middle charge against readerGamma times Z for the common draw | 1.1.1.13.9 | 3 | astra-w21 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:81–103,172–194 · conditional input 1.1.1.13.7.20 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.16 | eA · bound the total upper charge by the same population total of Hu | 1.1.1.13.9 | 3 | astra-w21 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:81–103,172–194 · conditional input 1.1.1.13.7.21 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.17 | hI · instantiate the launch estimate including the cardinality term and 119808 floorQ times total Kc | 1.1.1.13.9 | 3 | astra-w22 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:81–103,172–194 · conditional input 1.1.1.13.6.1 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.18 | hK · prove the aggregate marker estimate with star, middle charge and ε correction | 1.1.1.13.9 | 3 | astra-w22 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:81–103,172–194 · conditional input 1.1.1.13.6.2 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.19 | hL · prove the link estimate with the same population and six times N times floorQ squared | 1.1.1.13.9 | 3 | astra-w22 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:81–103,172–194 · conditional input 1.1.1.13.6.3 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.20 | CM · realize the exterior mass divided by 2^256 at every column with common usability on the constructed draw | 1.1.1.13.9 | 3 | astra-w21 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderGridTransfer2752 §6 · ReaderMeasureProof2752 §4 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.21 | PM · prove the joint physical table and coin marginal for all columns including unusable draws | 1.1.1.13.9 | 3 | astra-w21 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderGridTransfer2752 §6 · ReaderMeasureProof2752 §4 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.22 | FF · prove uniform free assignments and suffixes in each usable schedule class and both fill identities | 1.1.1.13.9 | 3 | astra-w21 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderGridTransfer2752 §6 · ReaderMeasureProof2752 §4 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.23 | Uniform2752ReaderActiveMenu · supply cache and resume induction, ancestry, injectivity and selection laws | 1.1.1.13.9 | 3 | astra-w21 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderMeasureProof2752 §6 · transcription target absent at this pin | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.24 | Uniform2752ReaderJointSpace · construct the common validated partition, adaptive complement and grouped mass laws | 1.1.1.13.9 | 3 | astra-w21 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderMeasureProof2752 §6 · transcription target absent at this pin | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.25 | Uniform2752ReaderLiveProof · instantiate weighted counting, eligibility, closure and preceding-step interpolation | 1.1.1.13.9 | 3 | astra-w21 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderMeasureProof2752 §6 · transcription target absent at this pin | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9.26 | Discharge the common-row refinement identities and the remaining population premises before applying installedPath2752_place_pop | 1.1.1.13.9 | 3 | astra-w23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:129–195 · 1.1.1.13.4–7 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.9 | Use the single assembled G of 4.7 for the actual population in 1.1.1.13.8 · select the aggregate hK signature in 4.7.5 | 1.1.1.13 | 3 | astra-w23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:38,129 · AuditReaderMeasure_2752 4332cae998 interfaces only | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.9.1 | Prove Place for the joint record of 4.7.1 after expanding and filling the physical table, with the same common background | 1.1.1.13.9 | 3 | astra-w23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPlace2752:105 and 1.1.1.13.3.5.31 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.9.2 | Use pushRow for refinements of that population and separately discharge pointwise premises on usable zero-mass rows | 1.1.1.13.9 | 3 | astra-w23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · 4.7.2–3 and ReaderPopulationGates2752:129–195 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14 | Transfer logWin to the installed score with the same readout and fallback as the path | 1.1.1 | 4 | astra-w23 | high | L | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.1 | Identify win with logWin by transportProgram at images2752 = SignerLog.sub | 1.1.1.14 | 6 | astra-w23 | med | M | [Uniform2752ReaderLogRecord](../../src/Uniform2752ReaderLogRecord.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14.2 | Apply retained_transfer with domain, sites, completeness and footprint coverage | 1.1.1.14 | 6 | astra-w23 | med | M | [Uniform2752ReaderLogAssembly](../../src/Uniform2752ReaderLogAssembly.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -2432,6 +2408,47 @@ for review and does not authorize spending margin.
 | 4.6.5.3.1 | Establish constant E on the initial cylinder before selecting active records | 4.6.5.3 | 4 | astra-w21 | high | M | ReaderPoolLaw2752 §11 d4afbaa6b at bramcohen/astra-w21-measure + AuditReaderRefill2752 cf9315261 at bramcohen/astra-w19-supplier (conditional) | proof | 0 | @4 | @4 | @4 | — |
 | 4.6.5.3.2 | Compare support sets by the shared present ranks of eligible readings | 4.6.5.3 | 4 | astra-w21 | high | M | ReaderPoolLaw2752 §11 d4afbaa6b at bramcohen/astra-w21-measure + AuditReaderRefill2752 cf9315261 at bramcohen/astra-w19-supplier (conditional) | proof | 0 | @4 | @4 | @4 | — |
 | 4.6.5.3.3 | Recover inactive vectors including duplicate failures from the retained tuple | 4.6.5.3 | 4 | astra-w21 | high | M | ReaderPoolLaw2752 §11 d4afbaa6b at bramcohen/astra-w21-measure + AuditReaderRefill2752 cf9315261 at bramcohen/astra-w19-supplier (conditional) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7 | Apply the population gate to the actual installed grid with all physical suppliers | 4 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §§1–4 at 78aa485f9 + ReaderPopulationGates2752:38,129 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1 | Construct G on usable exteriors and both key halves with the actual filled placement | 4.7 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.1 | Q — construct QData at row-one degree-seven pairs, retaining inactive prescriptions | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.2 | zavail — recover the processed closure from the pre-answer history | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.3 | M — build the actual MData candidates and selection from distinct examined requests | 4.7.1 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.4 | hid — use absence from the same projected grant, false on unused indices | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.5 | U — classify physical upper chains and the remaining disjoint upper blocks | 4.7.1 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.6 | R — remove both decoder domains from the actual owner blocks | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.7 | T — prove the placed fixed point and use the decoded spare for the free fill at each column | 4.7.1 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.8 | bg — share the prepared seed background and selector replies with Δ | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.9 | Δ — realize the common service, labels and representatives with AllSites | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.10 | vs — selected variable occurrences satisfy VarSel at the actual menu | 4.7.1 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.11 | fi — every fixed source has membership in the physical exclusion set | 4.7.1 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.12 | vo — the selected label avoids that exclusion set by examined distinctness | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.13 | un — prove UniqueM for matching unary and half requests after deduplication | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.14 | pl — apply PhysLive to this U with the same release history as 9.7.1 | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.15 | ho — construct Δ.other with precisely these four families and background | 4.7.1 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.16 | hb — identify Δ.bg with bg on the same member | 4.7.1 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.17 | rs — verify RecShape for the residual block addresses | 4.7.1 | 3 | astra-w21 | med | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.18 | us — apply UpShape of 9.7.2 to this same classified U | 4.7.1 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.19 | hΔ — transport the exterior layer through the expansion and fill | 4.7.1 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.1.20 | hk — preserve key a s through the expansion and fill | 4.7.1 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.2 | Supply all three mass identities on one physical pre-exchange law | 4.7 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.2.1 | CM — specialize 4.2 to this exterior, including common mask and equal column masses | 4.7.2 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.2.2 | PM — identify physical T on D at fixed key and coin prefix, including unusable leaves | 4.7.2 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.2.3 | FF — specialize 4.3 to joint free words and suffix on each schedule class | 4.7.2 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3 | Instantiate all paid-hit and residual bounds with the assembled G and one set of charges | 4.7 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.1 | hD0 — apply 4.4.1.1 to HitDQ with this Q and zavail | 4.7.3 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.2 | hM — apply 4.4.1.2 to HitMid with this MData and hid | 4.7.3 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.3 | hA — apply 4.4.1.3 to HitUp with this U | 4.7.3 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.4 | eD — apply 4.4.3 to the physical D0 and H0 totals | 4.7.3 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.5 | eM — apply 4.4.4 to physical middle counts and readerGamma times total Z | 4.7.3 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.6 | eA — apply 4.4.5 to the physical A and Hu totals | 4.7.3 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.7 | hI — transport 5.3 and 5.1.2.10 to the installed I and Kc | 4.7.3 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.8 | hK — sum 5.1.2.11 on the same Kc, star and middle counts with the actual unusable fraction | 4.7.3 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.9 | hL — apply 5.9 to the same pre-exchange population with off-mask zeros | 4.7.3 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.4 | Realize the three transcription targets of ReaderMeasureProof2752 §6 even if split across files | 4.7 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.4.1 | ActiveMenu — supply projected replay, ancestry, cache induction and order-indexed menu laws | 4.7.4 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.4.2 | JointSpace — supply the eight-block partition, grouped tags and physical law of 4.7.2 | 4.7.4 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.4.3 | LiveProof — supply weighted context counting and closure for all three live kinds | 4.7.4 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.5 | Select the aggregate hK placement signature or adapt the hKb version without a duplicate declaration name | 4.7 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §1 at 78aa485f9 + ReaderGridPPop2752:38 and ReaderPopulationGates2752:129 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
 
 ## 5. Nonce, injection and verifier release
 
@@ -4337,7 +4354,7 @@ for review and does not authorize spending margin.
 | 7.10.1 | Check closure size within 32 MiB after pruning the oversized candidate imports | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · [MeasurementProtocol](MeasurementProtocol2752.md) G7 | measurement | — | @G7 | @G7 | @G7 | — |
 | 7.10.1.1 | Count transitive project imports once per module for the candidate completeness root | 7.10.1 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | proof | — | @G7 | @G7 | @G7 | — |
 | 7.10.1.2 | Compare present candidate source bytes to 33554432 and count the excess | 7.10.1 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −28946 B · short local names in S after command costs, medium risk 473068e5e |
-| 7.10.1.3 | Count 59833334 raw source bytes in 11540 present imports of SignLogOwnerComplete2752 including itself | 7.10.1 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (static import count) · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −6888 B · short local names outside S in signer, medium risk 473068e5e |
+| 7.10.1.3 | Count 59833334 raw source bytes in 11540 present imports of SignLogOwnerComplete2752 including itself | 7.10.1 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (static import count) · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | proof | — | @G7 | @G7 | @G7 | — |
 | 7.10.1.4 | Isolate 44870440 bytes in SecurityClose2752 reached through SignLogComplete2752 | 7.10.1 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (static import count) · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −61469 B · additional spacing on S after W22 exclusions, medium risk 7eb87f6e8 |
 | 7.10.1.5 | Project two signer import cuts and compute their effect when rejoined to the security graph | 7.10.1 | 4 | w2 | med | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | proof | — | @G7 | @G7 | @G7 | — |
 | 7.10.1.6 | Account for generated dependencies and the full source union at integration | 7.10.1 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final integrated closure searched, none) · [MeasurementProtocol](MeasurementProtocol2752.md) G7 | measurement | — | @G7 | @G7 | @G7 | — |
@@ -4347,7 +4364,11 @@ for review and does not authorize spending margin.
 | 7.10.1.10 | Distinguish the two conditional security roots from the installed completeness supplier | 7.10.1 | 4 | w2 | med | S | bramcohen/w2-a5-census 090ff7f46 SignerBypass2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / 0 B · retain completeness for reader and certificate 090ff7f46 |
 | 7.10.1.11 | Trace both upper consumers to recordBoundEvery and count the shared 6417812 bytes once | 7.10.1 | 4 | w2 | med | S | bramcohen/w2-a5-census 090ff7f46 SignerBypass2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / 0 B · upper proof already shared 090ff7f46 |
 | 7.10.1.12 | Replace 58 signer modules with their surviving imports in 33 clients on the four-root projection | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 090ff7f46 SignerBypass2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −242769 B · four roots only, 227372 B if all cited, reprice headers and bundles 090ff7f46 |
-| 7.10.1.13 | Group the additional four-root suppliers into 117 groups before import bypasses | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 090ff7f46 SignerBypass2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −70406 B · 117 added groups before bypass, reprice after cuts 090ff7f46 |
+| 7.10.1.13 | Group four-root suppliers into 117 groups after filtering 58 bypasses in the frozen order | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 5a457b65b SignerBypass2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −69465 B · 117 groups after 7.10.1.12 5a457b65b |
+| 7.10.1.14 | Screen 164 terminal theorem candidates in surviving modules with pinned client checks | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 5a457b65b SignerBypass2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −49662 B · non-whitespace only before shorter names 5a457b65b |
+| 7.10.1.15 | Reprice local opens in the 117 surviving groups after terminal pruning | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 4ae463cd3 SignerBypass2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −39734 B · replaces 6888 B on 7.10.1.3 4ae463cd3 |
+| 7.10.1.16 | Screen 4500 internal signer names after terminal pruning and cap credit per name | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 4ae463cd3 SignerBypass2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −39163 B · internal names only 4ae463cd3 |
+| 7.10.1.17 | Evaluate a common bounded carry at fromLeaf against installed word equality and rebuild scope | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 3cf2c5338 SignerBypass2752.md | proof | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / 0 B · decline model change for 9296 B gross 3cf2c5338 |
 | 7.10.2 | Check the complete build within 10 hours | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · [MeasurementProtocol](MeasurementProtocol2752.md) G7 | measurement | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.1 | Check elapsed time through successful completion on the integrated commit using the signer time estimate | 7.10.2 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final run searched, none) · [MeasurementProtocol](MeasurementProtocol2752.md) G7 | measurement | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.2 | Compare observed incomplete run duration with 36000 seconds | 7.10.2 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | proof | — | @G7 | @G7 | @G7 | — |
@@ -4954,7 +4975,7 @@ for review and does not authorize spending margin.
 | 10.10.22 | ProductBatch combined design including proof allowances | 10.10 | 3 | astra-w21 | high | M | ReaderCombined2752 0b121828e | included in 10 | estimate | alternative | proof | 0 | -46320 | 0 | — | — |
 | 10.10.23 | W21.19 · Four decisions per theorem after combined design | 10.10 | 3 | astra-w21 | high | M | ReaderQuartet2752 029d8d5e5 | included in 10 | estimate | alternative | proof | 0 | -265088 | 0 | — | — |
 | 10.10.24 | Short local names in S | 10.10 | 3 | bramcohen-w2 | high | M | StepCensusA52752 8820fc177 | included in 10 | estimate | alternative | proof | 0 | -28946 | 0 | — | — |
-| 10.10.25 | Short local names in signer additions | 10.10 | 3 | bramcohen-w2 | high | M | StepCensusA52752 8820fc177 | included in 10 | estimate | alternative | proof | 0 | -6888 | 0 | — | — |
+| 10.10.25 | Short local names in signer additions | 10.10 | 3 | bramcohen-w2 | high | M | StepCensusA52752 8820fc177 | included in 10 | estimate | superseded · excluded | proof | 0 | -6888 | 0 | — | — |
 | 10.10.26 | CW2 WarmBranch · RetainWalkInputs reaches Q3 via ChainWarmProofCarry · withhold 25000 B and 176.69 CPU s | 10.10 | 2 | astra-w20 | med | M | WarmBranch2752 97f17437c · probe 5699d6005 · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10 | pending | hold · recheck reach | measurement | 0 | 0 | 0 | — | — |
 | 10.10.27 | OW slim · 159 modules after full SS11 debit · excludes 90r and launches | 10.10 | 3 | astra-w20 | high | M | OwnerCut2752 1b9f981ff · preserve OwnerLedger lines 28–46 for bookRetain and componentSum | included in 10 | estimate | alternative | proof | 0 | -380000 | -526.7 | — | — |
 | 10.10.28 | OW LaneCore instead of slim · 125 modules · excludes 74r | 10.10 | 3 | astra-w20 | high | M | OwnerCut2752 1b9f981ff · preserve OwnerLedger lines 28–46 for bookRetain and componentSum | included in 10 | estimate | alternative | proof | 0 | -125000 | -340.64 | — | — |
@@ -4976,7 +4997,7 @@ for review and does not authorize spending margin.
 | 10.10.44 | Retain completeness for reader and certificate | 10.10 | 4 | bramcohen-w2 | med | M | SignerBypass2752 090ff7f46 · 7.10.1.10 | included in 10 | estimate | required | proof | 0 | 0 | 0 | — | — |
 | 10.10.45 | Both consumers already use recordBoundEvery · 6417812 B shared once | 10.10 | 4 | bramcohen-w2 | med | M | SignerBypass2752 090ff7f46 · 7.10.1.11 | included in 10 | estimate | REJECTED · no duplicate | proof | 0 | 0 | 0 | — | — |
 | 10.10.46 | Bypass 58 modules in 33 clients · 227372 B if all cited | 10.10 | 4 | bramcohen-w2 | high | M | SignerBypass2752 090ff7f46 · 7.10.1.12 | included in 10 | estimate | signer scenario | proof | 0 | -242769 | 0 | — | — |
-| 10.10.47 | 117 signer bundles before bypass · add 673.92 fixed CPU s plus proofs | 10.10 | 4 | bramcohen-w2 | high | M | SignerBypass2752 090ff7f46 · 7.10.1.13 | included in 10 | estimate | before bypass only | proof | 0 | -70406 | 673.92 | — | — |
+| 10.10.47 | 117 signer bundles before bypass · add 673.92 fixed CPU s plus proofs | 10.10 | 4 | bramcohen-w2 | high | M | SignerBypass2752 090ff7f46 · unfiltered order only | included in 10 | estimate | before bypass only | proof | 0 | -70406 | 673.92 | — | — |
 | 10.10.48 | W19.13 · generate Alias29PinWeightData certificates | 10.10 | 2 | astra-w19 | med | M | ReaderPinWeights2752 · ReaderTradeCensus2752 9dc278e90 · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10 | pending | measurement pending | measurement | 0 | -18000 | 5 | — | — |
 | 10.10.49 | PX · omit ChainPrefixProofCell in ModeKernel and BroadKernel · avoid up to 1622116 raw extra supplier B, seven files unresolved | 10.10 | 2 | astra-w20 | med | M | WalkPrefix2752 2325b277e · 339386afd · ModeKernel and BroadKernel line 3 · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10 | pending | screen only · no credit | measurement | 0 | 0 | 0 | — | — |
 | 10.10.50 | W21.02 · LC alternative with 3444 B bundle deduction before the same credit | 10.10 | 2 | astra-w21 | med | M | 141ee87bb ReaderLoadCut2752.md · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10 | pending | sensitivity · excluded | measurement | 0 | −160303 | −24213.82 | — | — |
@@ -4991,13 +5012,30 @@ for review and does not authorize spending margin.
 | 10.10.59 | W22.N10 · G3.3 remove rank constructor after N9 | 10.10 | 2 | astra-w22 | med | M | NonceRankPrune2752 09513678a · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10 | pending | alternative | measurement | 0 | −3529 | 0 | — | — |
 | 10.10.60 | W22.N11 · G3.3 repair splice callers after N10 | 10.10 | 2 | astra-w22 | med | M | NonceSpliceClosure2752 69ec742f1 · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10 | pending | alternative | measurement | 0 | −4000 | 0 | — | — |
 | 10.10.61 | W22.SR · share contiguous signer headers after SH3 and SH4 | 10.10 | 2 | astra-w22 | high | M | NonceSignerRuns2752 793738c32 · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10 | pending | signer scenario | measurement | 0 | -83458 | 0 | — | — |
-| 10.10.62 | 117 groups after 58 bypasses · 2019 sources · fixed launches plus unpriced proofs | 10.10 | 3 | astra-w23 | high | M | [OwnerBundles2752](OwnerBundles2752.md) 604f04c20 | included in 10 | estimate | signer scenario | proof | 0 | -69465 | 673.92 | — | — |
+| 10.10.62 | 117 groups after 58 bypasses · 2019 sources · fixed launches plus unpriced proofs | 10.10 | 4 | astra-w23 | high | M | [OwnerBundles2752](OwnerBundles2752.md) 604f04c20 · SignerBypass2752 5a457b65b · 7.10.1.13 | included in 10 | estimate | signer scenario | proof | 0 | -69465 | 673.92 | — | — |
 | 10.10.63 | W19.14 · printable cost digits on 90 retained inputs | 10.10 | 2 | astra-w19 | med | M | ReaderCostDigits2752 · ReaderTradeCensus2752 74a59d034 · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10 | pending | measurement pending | measurement | 0 | -180000 | 20 | — | — |
 | 10.10.64 | WF · use WalkGuardGrid · avoid 1244576 additional supplier B after 10000 B reserve | 10.10 | 3 | astra-w20 | med | M | WalkFlight2752 bbca04315 | included in 10 | estimate | outside S | proof | 0 | 0 | 0 | — | — |
 | 10.10.65 | W21.45 · narrow route only · retire wide copies net of S11 and SS6 | 10.10 | 3 | astra-w21 | med | M | ReaderRankCut2752 5a3a968aa | included in 10 | estimate | alternative | proof | 0 | -96000 | 0 | — | — |
 | 10.10.66 | 60 aligned D1 decimal lists · extra supplier cost before compression | 10.10 | 3 | astra-w17 | med | M | AreaOutput2752 e7acd0f40 | included in 10 | estimate | outside S | proof | 0 | 2908839 | 0 | — | — |
 | 10.10.67 | Packed D1 lists · leaves 1645672 B additional supplier cost | 10.10 | 3 | astra-w17 | med | M | AreaOutput2752 e7acd0f40 | included in 10 | estimate | outside S | proof | 0 | -1263167 | 20 | — | — |
 | 10.10.68 | Regenerate D1 instead · leaves 95000 B additional supplier cost | 10.10 | 3 | astra-w17 | high | M | AreaOutput2752 e7acd0f40 | included in 10 | estimate | outside S | proof | 0 | -2813839 | 500 | — | — |
+| 10.10.69 | Screen 164 terminal theorem candidates in surviving modules with pinned client checks | 10.10 | 4 | bramcohen-w2 | high | M | bramcohen/w2-a5-census 5a457b65b SignerBypass2752.md · 7.10.1.14 | included in 10 | estimate | alternative · reprice after pruning | proof | 0 | -49662 | 0 | — | — |
+| 10.10.70 | Reprice local opens in the 117 surviving groups after terminal pruning | 10.10 | 4 | bramcohen-w2 | high | M | bramcohen/w2-a5-census 4ae463cd3 SignerBypass2752.md · 7.10.1.15 | included in 10 | estimate | alternative · reprice after pruning | proof | 0 | -39734 | 0 | — | — |
+| 10.10.71 | Screen 4500 internal signer names after terminal pruning and cap credit per name | 10.10 | 4 | bramcohen-w2 | high | M | bramcohen/w2-a5-census 4ae463cd3 SignerBypass2752.md · 7.10.1.16 | included in 10 | estimate | alternative · reprice after pruning | proof | 0 | -39163 | 0 | — | — |
+| 10.10.72 | W22.SN · shorten internal signer names after bypass · exclude competing name edits | 10.10 | 2 | astra-w22 | high | M | NonceSignerNames2752 9882a9262 · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10 | pending | alternative · pending | measurement | 0 | -40000 | 0 | — | — |
+| 10.10.73 | W22.BC · share SaveTop across five CodeAt sites · retain both 14382 counters | 10.10 | 3 | astra-w22 | med | M | NonceBootCopy2752 e7f88ca9c | included in 10 | estimate | alternative | proof | 0 | -4000 | 0 | — | — |
+| 10.10.74 | W19.15 · sparse PairBatch inputs · preserve fastBlock checks | 10.10 | 2 | astra-w19 | med | M | ReaderPairSparse2752 · ReaderTradeCensus2752 78917af82 · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10 | pending | measurement pending | measurement | 0 | -60000 | 10 | — | — |
+| 10.10.75 | W19.16 · narrower base85 digits on shared Eval and CachedRows beyond S4 | 10.10 | 2 | astra-w19 | med | M | ReaderAliasDigits2752 · ReaderTradeCensus2752 00e8ae8b3 · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10 | pending | measurement pending | measurement | 0 | -230000 | 30 | — | — |
+| 10.10.76 | W21.46 · fold FastRows and MarkRows lists once per pair | 10.10 | 3 | astra-w21 | med | M | ReaderListFold2752 c23724141 | included in 10 | estimate | alternative | proof | 0 | -30000 | 0 | — | — |
+| 10.10.77 | WS · 16/8 cube sheet induction on unchanged decisions | 10.10 | 3 | astra-w20 | high | M | WalkSlices2752 f4174d476 | included in 10 | estimate | alternative | proof | 0 | -20000 | 0 | — | — |
+| 10.10.78 | WS4 · 16/1, 32/1, 64/1 and 16/7 supplier sheets only | 10.10 | 3 | astra-w20 | high | M | WalkSlices2752 f4174d476 | included in 10 | estimate | outside S | proof | 0 | -140000 | 0 | — | — |
+| 10.10.79 | D1 mixed witness cap 128000 B vs aligned decimal lists · 267701 B additional | 10.10 | 3 | astra-w17 | high | M | AreaWitnessMix2752 64cfffef3 | included in 10 | estimate | outside S | proof | 0 | -2641138 | 338.702 | — | — |
+| 10.10.80 | D1 mixed witness cap 256000 B vs aligned decimal lists · 395764 B additional | 10.10 | 3 | astra-w17 | high | M | AreaWitnessMix2752 64cfffef3 | included in 10 | estimate | outside S | proof | 0 | -2513075 | 272.522 | — | — |
+| 10.10.81 | D1 mixed witness cap 512000 B vs aligned decimal lists · 651724 B additional | 10.10 | 3 | astra-w17 | high | M | AreaWitnessMix2752 64cfffef3 | included in 10 | estimate | outside S | proof | 0 | -2257115 | 172.648 | — | — |
+| 10.10.82 | D1 mixed witness cap 1024000 B vs aligned decimal lists · 1163819 B additional | 10.10 | 3 | astra-w17 | high | M | AreaWitnessMix2752 64cfffef3 | included in 10 | estimate | outside S | proof | 0 | -1745020 | 55.446 | — | — |
+| 10.10.83 | Share 60 generated Total bodies independently of witness format | 10.10 | 3 | astra-w17 | med | M | AreaLaneShare2752 73c57dcdd | included in 10 | estimate | outside S | proof | 0 | -88660 | 0 | — | — |
+| 10.10.84 | W22.BT · share token and count placement proofs preserving five independent code sites | 10.10 | 3 | astra-w22 | med | M | NonceBootSites2752 fd3612465 | included in 10 | estimate | alternative | proof | 0 | -2500 | 0 | — | — |
+| 10.10.85 | Common carry rewrite · at most 9296 gross B and 988 clients need Segments | 10.10 | 4 | bramcohen-w2 | high | M | SignerBypass2752 3cf2c5338 · 7.10.1.17 | included in 10 | estimate | REJECTED · retain proof | proof | 0 | 0 | 0 | — | — |
 
 ## 11. Checking time
 
