@@ -21,7 +21,13 @@ columns in 132 independent reductions is the risk. Test the smallest
 row and a central split before committing to a full replay.
 
 The target is still 384789314 incomplete ticks. Adding 723609753 direct
-gives 1108399067, leaving 91171877 below 1199570944. This approach
+gives 1108399067 before projection. The weightedLateAt producer in
+Uniform2754ChainLateProofDpWeightedClose also charges 89609654 projected
+ticks. The total is 1198008721, leaving only 1562223 below 1199570944.
+For example, an incomplete quote of 475961191 would fit a two-item
+ledger exactly but gives 1289180598 on the actual ledger. The largest
+admissible incomplete quote with those two other bounds is 386351537.
+This approach
 preserves the existing proposals exactly. Their validity still requires
 the finite RowChecks. The estimate does not assert those checks ran.
 
