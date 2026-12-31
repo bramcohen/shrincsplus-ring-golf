@@ -618,3 +618,138 @@ decoder multiplicities of §§3–4 multiply by card E to obtain
 allRows. This gives the conditional reduction of 4.6.1. The
 conditional block laws and the live-mask stability for the actual
 selector remain distinct obligations.
+
+## 10. Realizing the stronger joint law by sampling complete blocks
+
+For §9 choose the forward atoms at the level of full blocks, and
+include deterministic decorations by graph restriction. This avoids
+conditioning the ordinary table on the projection the proof still
+needs to price. It also separates the law needed for allRows from
+the assertion that a reduced record suffices for the reader.
+
+The elementary finite statement, with classical instances, is
+
+~~~lean
+theorem graph_mass {A B : Type} [Fintype A] [Fintype B]
+    (p : A → ℚ) (f : A → B) (g : A → ℚ) :
+    (∑ a, ∑ b, if b = f a then p a * g a else 0) =
+    ∑ a, p a * g a
+
+theorem prior_reindex {A B : Type} [Fintype A] [Fintype B]
+    (p : A → ℚ) (e : A → B ≃ B) (g : A → B → ℚ) :
+    (∑ a, p a * ∑ b, g a (e a b)) =
+    ∑ a, p a * ∑ b, g a b
+~~~
+
+For the first sum retain just b = f a. For the second use
+Equiv.sum_comp at each a before summing over a. Both also
+hold if a includes the complete history of a finite chronological
+construction. In particular the second is not a claim about a
+permutation depending on the word being permuted.
+
+Fix the raw and private tickets and source secret. Start with a
+uniform table y on D with independent originals at every site.
+Adjoin independent dummy full words for substitutions below.
+Use the source extraction in ReaderMixture2752 §2. Compute the
+complete physical ordinary background, in this order.
+
+1. In each chain class move the distinguished coordinate to the
+   current true packet and move the ordered complement by rank.
+   The true packet is a function of raw and earlier chain replies.
+   Thus the inverse reads the full reply at the current true packet,
+   puts it at the distinguished coordinate, and restores every
+   other word by inverse rank. The same earlier replies define
+   the next destination in the inverse. This is a permutation on
+   the full class product. The inactive or unused classes can
+   retain identity when no true packet is selected. Outside chain
+   classes keep the full upper block, including all scan and key
+   requests. Evaluate the desired records from those answers.
+   A record, singleton or failure flag added this way sums out by
+   graph_mass. No uniqueness of a signature witness is required
+   for this **marginal**. The reader needs its own comparison of
+   the projected observations.
+2. For a seed location take S from y at the source secret's
+   seedCell and replace that ordinary position with its fresh
+   independent dummy. The inverse reads S into y at that location
+   and takes the dummy from h there. Distinct locations decode
+   separately. If the normalized source uses a designated seed
+   position instead, use the same split at that position. This
+   is the product bijection between original plus dummy and S
+   plus ordinary class. For other deep classes use the full
+   original table. Evaluate the physical operands in descending
+   row and degree order. For a normalized distinguished position
+   use the same rank permutation as in step 1. The location fixes
+   the class regardless of label. Earlier answers determine the
+   two operands. The projection of the resulting distinguished
+   word to a label with r preimages has weight r/M. Given that
+   label the distinguished word is uniform in its fibre. Fill
+   the other representative slots by independent conditional
+   draws. They sum out to one. This produces exactly the joint
+   label and lift law, including at the separated seed answers.
+3. For each owner at given bank use the permutation of physical
+   coordinates sending normalized genuine operand pairs to the
+   actual ones, extended on each finite complement by increasing
+   rank. Here the designated pairs must be distinct with the
+   same identifications in both lists. Equivalently take the
+   existing change of base from ReaderMixture §2. It depends on
+   the bank before reading this block. Apply prior_reindex.
+   Compute every status and record from the full normalized
+   block, also in a failure branch. Their total conditional
+   decoration mass is one, so graph_mass, or summation over a
+   normalized conditional law, leaves the whole block uniform.
+   This argument does not show those records are insensitive
+   to refilling free words. That separate requirement is stable.
+4. For the other classes keep y or substitute independent uniform
+   words. If a noninstalled extension uses a fresh word, the old
+   word is retained as an unused original. For each assignment
+   summing out that original multiplies M^(−2) by M. For private
+   genuine coefficient entries the physical overwrite is deferred
+   to §9. All candidate backgrounds remain in this count.
+
+The operations up to here give, conditional on the three fixed
+inputs, a product of a full uniform nonframe ordinary array and
+uniform S. There is one dummy for each separated seed word even
+when its physical location will be overwritten. In particular
+this product holds before any owner or upper status is fixed.
+Additional random decorations conditional on a block can always
+be retained as part of the atom by multiplying by their conditional
+mass. Summing over them for this calculation must follow integration
+of all later kernels that depend on them.
+
+### Message and salt coordinates
+
+Attach independent uniform high words of 164 bits per message.
+At fixed preceding data let dec be the actual decoder for this
+preparation. On usable keys take selector fib from SF dec, then
+independent starts of 92 bits per message and H from ST dec.
+Use combined fib H at the frame addresses. At a fixed start
+array the two relevant draws are still precisely Fresh.joined dec
+in Uniform2754TransportBottomDriverOuterRawLaw.lean. Take f the
+indicator of any one full assignment in raw_ev. The inner uniform
+mean has one nonzero term, hence mass M^(−N), where
+N = card Message times 2^92 by the frame address equivalence.
+The same mass holds for an unusable key by drawing the frame
+array independently and ignoring the selector. In both cases
+the joint mass with a specified start array is therefore
+2^(−92 · card Message) M^(−N). It is independent of the entire
+preceding preparation, including the source table and highs.
+Use the same independent dummy background at each candidate salt
+site in both cases. Join the starts and highs as in §9.
+
+The fixed source secret now disappears on summing, since the
+product is identical at every secret. Discarding the three
+overwritten subarrays of h has exactly M^(r₀+s₀+m₀) preimages
+per complement. This proves the stronger law of §9 for this
+choice of forward experiment. To compare two target keys, apply
+this count separately at each key. Neither statement conditions
+on the candidate backgrounds being absent from a decoded tag.
+A tag retaining an unused original may well distinguish a swap.
+Changing the prescribed locations after conditioning on that
+tag would require a stronger assertion.
+
+This construction fixes the full law used for the decoder.
+It leaves the physical realization of the record and comparisons
+with the service to the corresponding release, support and mask
+steps. In particular a deterministic projection may preserve the
+full-table marginal while still failing the single-site test
+for the live mask.
