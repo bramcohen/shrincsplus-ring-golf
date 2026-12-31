@@ -1,0 +1,23 @@
+# Kernel-checked execution witnesses without a command elaborator
+
+W22.I25 | stage 2 | astra-w22 | high implementation risk | main 7eb47ddeb | 0 incremental μG | bytes and CPU pending, no savings assumed
+
+## Argument
+
+For each closed execution term t of type Option Result, materialize a candidate r using the existing Mathlib eval% term elaborator and the derived Lean.ToExpr instance for Result. Make candidate selection total by taking the value of a successful result or the fixed record consisting of the initial state, zero program counter, fuel stop and two zero counters. Treat the candidate as arbitrary data.
+
+For example, replace the first command in Alias29Blocks by the following declarations in its original namespace.
+
+```lean
+abbrev b0.res : Result := eval% ((symRun {} c0 p0 13).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b0 : (symRun {} c0 p0 13) = some b0.res := Eq.refl (some b0.res)
+#print axioms b0
+```
+
+The equality proof has inferred type some r = some r. Its expected type is t = some r. The kernel must check definitional equality of t and some r to accept this proof. If t reduces to none then distinct constructors prevent acceptance for every candidate, including the fallback. If t reduces to some v then constructor injectivity gives v = r from the accepted equality. This argument uses no specification or trust assumption for the candidate evaluator. No decision procedure for equality of symbolic results is required. The same argument covers pathRun.
+
+The old declaration builder installs a safe result definition with abbreviation hints and a theorem proved by reflexivity at the right side. Preserve both names, both types, and the execution expression verbatim. Existing uses of the equality theorem continue to receive precisely the same proposition. Existing projections need reduction of the materialized result, so keep it transparent. The new literal may differ in internal expression sharing. Build time, peak memory and reduction at downstream callers require queue validation.
+
+## Coverage
+
+The initial scope table covers 922 calls in 207 modules across revisions. The main tree has 1169 calls in 233 modules, including four pathRun calls in VerifierPositionCode. Its only references to the other commands are inside the retired implementation. Two scope modules containing four calls are absent from main. Apply the same rule when integrating those modules. Replace direct imports of the command module by Alias29RvPath and Mathlib.Tactic.Eval. Drop the command module and its Lake entry when no clients remain. Check all emitted axiom reports before claiming validation.
