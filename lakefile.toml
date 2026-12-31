@@ -7095,6 +7095,7 @@ globs = [
   "Uniform2752FreshScanRank",
   "Uniform2752FreshVisitAvg",
   "Uniform2752FreshVisitAvg2",
+  "Uniform2752FrontMenu",
   "Uniform2752FrontReach",
   "Uniform2752FullBuild",
   "Uniform2752FullJoinFacts",
