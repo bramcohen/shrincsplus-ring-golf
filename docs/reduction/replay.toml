@@ -2124,3 +2124,7 @@ missing = "The historical EndExact78Closed2752 source is an external input"
 [FusionIntervals2752]
 note = "FusionIntervals2752.md"
 missing = "The historical EndExact78Closed2752 source is an external input"
+
+[SyntaxDelta2752]
+note = "SyntaxReach2752.md"
+missing = "The frozen source and two syntax rewrite ledgers are external inputs"
