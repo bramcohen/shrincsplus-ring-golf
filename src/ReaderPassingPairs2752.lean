@@ -67,7 +67,15 @@ theorem tier_calls (d : Live s u l v g g.head.val ys) (h : Hash) :
 
 #print axioms tier_calls
 
-attribute [local irreducible] ends tierCalls
+-- Compare the folds with symbolic length before specializing the three tiers.
+private theorem ends_prior (h : Hash) (s : MachineState) (l : Fin 4) (v : Draw.Entry l.val)
+    (g : Tier) (ys : Ends) (m : Nat) :
+    ends h s l v g ys m = priorEnds (appendEnd h s l v) g ys m := by
+  rfl
+
+#print axioms ends_prior
+
+attribute [local irreducible] ends tierCalls priorEnds
 
 theorem groups_calls (a : Live s u l v .first 0 ys) (h : Hash) :
     ∃ z, Live s z l v .last 9 (allEnds h s l v ys) ∧ Preserved u z l ∧
@@ -82,7 +90,9 @@ theorem groups_calls (a : Live s u l v .first 0 ys) (h : Hash) :
     rw [f₃.preserves (by decide) x w₀ w₁ w₂,m₂ x w₂,
       f₂.preserves (by decide) x w₀ w₁ w₂,m₁ x w₂,f₁.preserves (by decide) x w₀ w₁ w₂]
   · have calls := t₁.trans ((steps_calls h e₁).trans (t₂.trans ((steps_calls h e₂).trans t₃)))
-    simp only [List.nil_append,groupCalls,ends,priorEnds] at calls ⊢
+    simp only [List.nil_append,ends_prior,show Tier.first.length = 4 by rfl,
+      show Tier.middle.length = 2 by rfl,show Tier.last.length = 3 by rfl] at calls
+    unfold groupCalls
     exact calls
 
 #print axioms groups_calls
