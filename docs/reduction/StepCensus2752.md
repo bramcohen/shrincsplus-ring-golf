@@ -2,7 +2,7 @@
 
 **5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 49 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 38 steps at stages 0–3 still block it.
 
 **Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 49 |
+| Blocking steps | 0 | 0 | 0 | 38 |
 
 ## Resource totals
 
@@ -71,8 +71,8 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 124 | 124 |
-| 3 | Paper written | 49 | 0 | 49 |
-| 4 | Paper audited | 2696 | 0 | 2696 |
+| 3 | Paper written | 38 | 0 | 38 |
+| 4 | Paper audited | 2707 | 0 | 2707 |
 | 5 | Lean written | 1444 | 0 | 1444 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
@@ -340,13 +340,13 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 1.1.1.10.7 | owner — Uo₀ hb C ignores both external arguments while retaining its input array | 1.1.1.10 | 6 | W23 | med | M | [FactoryRows](FactoryRows2752.md) and [Uniform2752ReaderRecord](../../src/Uniform2752ReaderRecord.lean) fixedFactors | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.10.8 | Bx — take FineRecord D Unit | 1.1.1.10 | 6 | W23 | med | M | [FactoryRows](FactoryRows2752.md) and [Uniform2752ReaderRecord](../../src/Uniform2752ReaderRecord.lean) fixedFactors | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.10.9 | recMap — use fineMap D with the constant key record | 1.1.1.10 | 6 | W23 | med | M | [FactoryRows](FactoryRows2752.md) and [Uniform2752ReaderRecord](../../src/Uniform2752ReaderRecord.lean) fixedFactors | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.11 | R4 — use one tag law for failures, grid and physical reader | 1.1.1 | 3 | W21 | high | L | [ReaderMeasureProof](ReaderMeasureProof2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.11.1 | Z — choose a finite tag index | 1.1.1.11 | 3 | W21 | med | M | [ReaderMeasureProof](ReaderMeasureProof2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.11.2 | T — install the joint tag law | 1.1.1.11 | 3 | W21 | med | M | [ReaderMeasureProof](ReaderMeasureProof2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.11.3 | rep — represent avgKeys nu (Experiment.original Dm) | 1.1.1.11 | 3 | W21 | med | M | [ReaderMeasureProof](ReaderMeasureProof2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.11.4 | hu — live tags are usable | 1.1.1.11 | 3 | W21 | med | M | [ReaderMeasureProof](ReaderMeasureProof2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.11.5 | full — positive usable mass implies live | 1.1.1.11 | 3 | W21 | med | M | [ReaderMeasureProof](ReaderMeasureProof2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.11.6 | F — identify productFail on L2752 and the installed W2752 | 1.1.1.11 | 3 | W21 | med | M | [ReaderMeasureProof](ReaderMeasureProof2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.11 | R4 — use one tag law for failures, grid and physical reader | 1.1.1 | 4 | W21 | high | L | [ReaderMeasureProof](ReaderMeasureProof2752.md) · [TagReview2752](TagReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.11.1 | Z — choose a finite tag index | 1.1.1.11 | 4 | W21 | med | M | [ReaderMeasureProof](ReaderMeasureProof2752.md) · [TagReview2752](TagReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.11.2 | T — install the joint tag law | 1.1.1.11 | 4 | W21 | med | M | [ReaderMeasureProof](ReaderMeasureProof2752.md) · [TagReview2752](TagReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.11.3 | rep — represent avgKeys nu (Experiment.original Dm) | 1.1.1.11 | 4 | W21 | med | M | [ReaderMeasureProof](ReaderMeasureProof2752.md) · [TagReview2752](TagReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.11.4 | hu — live tags are usable | 1.1.1.11 | 4 | W21 | med | M | [ReaderMeasureProof](ReaderMeasureProof2752.md) · [TagReview2752](TagReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.11.5 | full — positive usable mass implies live | 1.1.1.11 | 4 | W21 | med | M | [ReaderMeasureProof](ReaderMeasureProof2752.md) · [TagReview2752](TagReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.11.6 | F — identify productFail on L2752 and the installed W2752 | 1.1.1.11 | 4 | W21 | med | M | [ReaderMeasureProof](ReaderMeasureProof2752.md) · [TagReview2752](TagReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.12 | Construct logged panels from a fixed ReaderLeaf per tag for empty coordinates | 1.1.1 | 4 | W19 | med | M | [TagPanels](TagPanels2752.md) · reviewed in ReaderPanelAudit2752 at `0f1fb9e32` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.12.1 | Use quietScan at the supplied carry | 1.1.1.12 | 6 | W19 | med | M | [Uniform2752ReaderPanels](../../src/Uniform2752ReaderPanels.lean) and [TagPanels](TagPanels2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.12.2 | Project the definitional pure false branch | 1.1.1.12 | 6 | W19 | med | M | [Uniform2752ReaderPanels](../../src/Uniform2752ReaderPanels.lean) and [TagPanels](TagPanels2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -4644,16 +4644,16 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 9.5.2.2.1.1 | At an inactive point use an empty domain for partial_eM or a Unit dummy with total mass one for request_eM | 9.5.2.2.1 | 4 | W23 | low | S | bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 §3 · [IssuedRecords2752](IssuedRecords2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.2 | Use the other examined labels as exclusions and the lift projection as the request | 9.5.2.2 | 4 | W21 | med | M | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · conditional pass ReaderProbeAudit2752 at `a7511a363` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.3 | Weight each positive class by the nonnegative marginal scale before conditional lifting | 9.5.2.2 | 4 | W21 | med | M | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · conditional pass ReaderProbeAudit2752 at `a7511a363` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.5.2.2.4 | Use 4.4.4.2.1 for the bounds 4 and 24 on examined indices | 9.5.2.2 | 3 | W21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.5.2.2.5 | Apply Request.transport given adjacent-label replay at the selected index | 9.5.2.2 | 3 | W21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5.2.2.4 | Use 4.4.4.2.1 for the bounds 4 and 24 on examined indices | 9.5.2.2 | 4 | W21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 · [TagReview2752](TagReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5.2.2.5 | Apply Request.transport given adjacent-label replay at the selected index | 9.5.2.2 | 4 | W21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 · [TagReview2752](TagReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.5.1 | Use a common background and unchanged full replies to transport the selected winning probe given physical replay | 9.5.2.2.5 | 4 | W23 | high | M | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · conditional pass ReaderProbeAudit2752 at `a7511a363` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.5.1.1 | Compare the edit involution on the box times one allowed set | 9.5.2.2.5.1 | 4 | W23 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · conditional pass ReaderProbeAudit2752 at `a7511a363` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.5.1.2 | Exchange the two atom factors and apply the ceiling bound | 9.5.2.2.5.1 | 4 | W23 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · conditional pass ReaderProbeAudit2752 at `a7511a363` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.5.1.3 | Sum an adjacent transport matrix over only the winning source rows | 9.5.2.2.5.1 | 4 | W23 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · conditional pass ReaderProbeAudit2752 at `a7511a363` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.5.1.4 | Sum lift indicators without duplication by uniqueness of the projected option | 9.5.2.2.5.1 | 4 | W23 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · conditional pass ReaderProbeAudit2752 at `a7511a363` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.2.2.5.1.5 | Average the class inequalities before summing the step charges | 9.5.2.2.5.1 | 4 | W23 | low | S | [ProbeMass](ProbeMass2752.md) and 4.4.4 (ReaderMiddleProbe2752 and ReaderVisibleGrants2752 at `f9d7b4b2d`) · conditional pass ReaderProbeAudit2752 at `a7511a363` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.5.2.2.6 | Derive cover by the marginal identity for the hit indicator and nonnegative scales | 9.5.2.2 | 3 | W21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.5.2.2.7 | Derive charge by the marginal identity for the live kind and nonnegative scales | 9.5.2.2 | 3 | W21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5.2.2.6 | Derive cover by the marginal identity for the hit indicator and nonnegative scales | 9.5.2.2 | 4 | W21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 · [TagReview2752](TagReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.5.2.2.7 | Derive charge by the marginal identity for the live kind and nonnegative scales | 9.5.2.2 | 4 | W21 | med | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752 and ReaderMenuMarginal2752 and bramcohen/astra-w21-measure `ec6fcb778` ReaderMiddleProbe2752 · [TagReview2752](TagReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.5.3 | Identify readerGamma with Probe.ceiling by definitional equality in partial_eM | 9.5 | 5 | W21 | low | M | bramcohen/astra-w23-menu `fea73fa26` ReaderMenuGrid2752.partial_eM | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.6 | Physical upper gate in one trial | 9 | 4 | W23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) §3 · ReaderCommonGateAudit2752 ca2d56a44 conditional on placement, release and packet equations | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.6.1 | Choose UData.cells, the finite upper family | 9.6 | 4 | W23 | med | M | [ReaderPhysicalPlaces](ReaderPhysicalPlaces2752.md) §3 · ReaderCommonGateAudit2752 ca2d56a44 conditional on placement, release and packet equations | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 462 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 463 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5827,3 +5827,4 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.51 | RootGuardCertTables ten-bit columns · retain all checks · minifier overlap | neutral | 0 | −3000 | 5 | med | proposed | W19 · ReaderRootColumns2752 9774dce4f |
 | W21.77 | Regenerate continuation words after ScalarWords · retain radius bank | neutral | 0 | −220000 | 50 | high | proposed | W21 · ReaderEnvelope2752 d1c3893f6 |
 | W19.52 | FastRows and MarkRows atom dictionary excluding W21.46 proofs and dispatchers | neutral | 0 | −6000 | 2 | med | proposed | W19 · ReaderRowAtoms2752 e5b9c1973 |
+| W21.78 | Reverse parity words across degrees after W21.69 | neutral | 0 | 6000 | −10 | high | proposed | W21 · ReaderReverse2752 27c3fbae7 |
