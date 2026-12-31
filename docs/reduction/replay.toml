@@ -2350,3 +2350,7 @@ sha256 = "3fd937f9d261d198127270d5c5c84d879a4a70d6be518e166e0378283f3087cb"
 [ShellContext2752]
 note = "ShellContext2752.md"
 missing = "Requires RoleComparison hand-src and module report"
+
+[MaskCore2752]
+note = "MaskCore2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
