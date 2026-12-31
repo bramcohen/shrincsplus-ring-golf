@@ -8967,6 +8967,7 @@ globs = [
   "Uniform2752TablesAtAttempt",
   "Uniform2752TariffRerun",
   "Uniform2752TariffRerunNew",
+  "Uniform2752TerminalDirect",
   "Uniform2752TerminalMenu",
   "Uniform2752TerminalPairTrace",
   "Uniform2752TerminalPalette",

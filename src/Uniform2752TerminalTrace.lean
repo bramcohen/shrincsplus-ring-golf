@@ -1,4 +1,5 @@
 import Uniform2752TerminalMenu
+import Uniform2754ChainRadiusProofJointShiftLightSixTransfer
 
 /-! Every intermediate price remains valid on the computed Terminal trace. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
@@ -21,12 +22,12 @@ def menuTrace (u q : ℕ) (F : CountFee) : Counter
 
 theorem trace_le {q : ℕ} {i : Fin 3} {W : Counter} {P : Marked → ℕ}
     (ok : TaggedOK q i W P) (m : ℕ) (hm : m ≤ 6) :
-    Vle (menuTrace (Event.width i) q (W 0) m) (W m) := by
+    MenuLe (menuTrace (Event.width i) q (W 0) m) (W m) := by
   induction m with
-  | zero => exact Vle_refl _
+  | zero => exact fun _ _ => le_rfl
   | succ m ih =>
     exact (menu_iff (Event.width i) (6-m) q _ (W (m+1))).mp
-      (step_mono_left (ih (by omega)) (ok.step m (by omega)))
+      (menu_mono_left (ih (by omega)) (ok.step m (by omega)))
 
 theorem trace_valid {q : ℕ} {i : Fin 3} {W : Counter} {P : Marked → ℕ}
     (ok : TaggedOK q i W P) :
@@ -36,7 +37,7 @@ theorem trace_valid {q : ℕ} {i : Fin 3} {W : Counter} {P : Marked → ℕ}
   exact (menu_iff _ _ _ _ _).mpr (fun _ _ => le_rfl)
 
 theorem trace_line (u b q : ℕ) (w : Paired.Window) (i j : Bool) (M : ℕ → ℕ)
-    {F G : CountFee} (fg : Vle F G) (n : ℕ) :
+    {F G : CountFee} (fg : MenuLe F G) (n : ℕ) :
     lineCost u b q w i j M F n ≤ lineCost u b q w i j M G n := by
   unfold lineCost dot
   simp only [sumTo_eq]
@@ -44,19 +45,19 @@ theorem trace_line (u b q : ℕ) (w : Paired.Window) (i j : Bool) (M : ℕ → �
   · gcongr <;> exact fg _ _
   · exact le_rfl
 
-theorem trace_root {X W : Counter} (le : ∀ m ≤ 6, Vle (X m) (W m))
+theorem trace_root {X W : Counter} (le : ∀ m ≤ 6, MenuLe (X m) (W m))
     (u q l : ℕ) : countRoot u q l X ≤ countRoot u q l W := by
   simp only [countRoot, sumTo_eq]
   exact sum_le_sum fun n _ => trace_line _ _ _ _ _ _ _ (le 6 le_rfl) n
 
-theorem trace_stage {X W : Counter} (le : ∀ m ≤ 6, Vle (X m) (W m))
+theorem trace_stage {X W : Counter} (le : ∀ m ≤ 6, MenuLe (X m) (W m))
     (u q : ℕ) (b : Fin 11) (V : Marked → ℕ) :
     countStage u q b V X ≤ countStage u q b V W := by
   simp only [countStage, sumTo_eq]
   exact sum_le_sum fun _ _ => sum_le_sum fun n _ =>
     trace_line _ _ _ _ _ _ _ (le (7-(b.val+1)) (by omega)) n
 
-theorem trace_price {X W : Counter} (le : ∀ m ≤ 6, Vle (X m) (W m))
+theorem trace_price {X W : Counter} (le : ∀ m ≤ 6, MenuLe (X m) (W m))
     (q e t : ℕ) (i : Fin 3) (P : Marked → ℕ) (p : ℕ) :
     price q e t i X P p ≤ price q e t i W P p := by
   simp only [price, sumTo_eq]
