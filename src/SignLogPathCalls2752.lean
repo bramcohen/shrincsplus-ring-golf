@@ -31,7 +31,7 @@ theorem through_result (a : TracePrefix h (stop l) s t n qs)
   exact a.finish go (.inl out.pc) room
 
 theorem clean_tree {L : Type} (f : L → Place) (base i : L) (target : ℕ)
-    (addr : Addr) (trace : queryTrace h (run v l target (f base)) = qs)
+    (addr : Uniform2752.Reuse.Mask.Addr) (trace : queryTrace h (run v l target (f base)) = qs)
     (ok : ∀ q ∈ qs, permitted addr q) :
     Clean h addr (AddressStages.selectLeaf
       (fromLeaf (fun x => run v l target (f x)) base l) i) := by
