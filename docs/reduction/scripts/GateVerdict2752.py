@@ -37,20 +37,44 @@ for label, value in [('S11', start), ('20 plus image', residual),
     print(label, value, value - 32 * 2**20)
 
 removed = re.compile(r'(?:Uniform2752FinalPProductCell|ProductScalar)(?:6_16|7_16|8_16|9_32|10_32|11_32|26_32)(?![0-9])')
-overlap = sizes.keys() & cost.keys()
-pruned = {m for m in overlap if removed.match(m)}
-clean = {m for m in overlap - pruned if cost[m]['rc_ok'] == 'True'}
+def successful(m):
+    log = (logs / (m + '.log')).read_bytes()
+    return (cost[m]['rc_ok']=='True' and (logs / (m+'.olean')).is_file() and
+            not any(marker in log for marker in
+                    (b'terminated abnormally',b'memory_exception',b'error:',b'error(')))
 
+
+prefix = 'Uniform2752FinalPProduct'
+failures = {m for m in cost if not successful(m)}
+placeholder = prefix+'ScalarCellsE'
+assert failures == {prefix+'ScalarCellsC',placeholder}
+assert cost[placeholder]['rc_ok']=='True'
+assert cost[prefix+'ScalarCellsC']['rc_ok']=='False'
+assert len(cost)==846
+for group in (cost.keys(),{m for m in cost if m.startswith(prefix)}):
+    print('report successes and serial seconds',len(group-failures),
+          sum(int(cost[m]['seconds']) for m in group-failures))
+
+# Preserve the historical time-to-failure charge for E as a placeholder only.
 product = {m for m in cost if m.startswith('Uniform2752FinalPProduct')
            and not removed.match(m) and cost[m]['rc_ok'] == 'True'}
-peak, cpu = {}, {}
+peak, cpu, system = {}, {}, {}
 for m in sorted(product):
     log = (logs / (m + '.log')).read_text()
     peak[m] = int(re.findall(r'(\d+)\s+maximum resident set size', log)[-1])
-    cpu[m] = sum(map(D, re.findall(r'([\d.]+) user\s+([\d.]+) sys', log)[-1]))
+    user, system[m] = map(D, re.findall(r'([\d.]+) user\s+([\d.]+) sys', log)[-1])
+    cpu[m] = user+system[m]
+passed = product - failures
+assert len(passed)==588 and sum(cpu[m] for m in passed)==D('82506.79')
+assert sum(system[m] for m in passed)==D('5498.30')
+assert cpu[placeholder]==D('1325.22')
 assert sum(cpu.values()) == D('83832.01')
+print('passed CPU',len(passed),sum(cpu[m] for m in passed))
+print('E failed placeholder',cpu[placeholder],peak[placeholder])
 solo = {m for m in product if peak[m] > 10*GiB}
-print(len(product), len(solo), sum(cpu[m] for m in solo))
+assert len(solo & passed)==5 and sum(cpu[m] for m in solo & passed)==D('5819.41')
+print('passed exclusive',len(solo & passed),sum(cpu[m] for m in solo & passed))
+print('scenario including E placeholder',len(product), len(solo), sum(cpu[m] for m in solo))
 print('largest two GiB',sum(sorted(peak.values())[-2:])/GiB)
 print('controlled peak',max(max(peak.values()), 2*max(peak[m] for m in product-solo))/GiB)
 for m in sorted(solo):
@@ -62,7 +86,7 @@ serial = sum(cpu[m] for m in solo)
 print('exclusive', (worker + serial)/2, (worker + serial)/2 - 36000)
 print('exclusive Product only', (sum(cpu.values())+serial)/2)
 goal = (5328296*60 + 1676323*60 + 577281*50 + 553465*30)/D(10000)
-print('redesign', goal, 72000 - worker + goal - (1950-600-100+5+20+15+16+30+2+100))
+print('redesign', goal, 72000 - worker + goal - (1950-600-100+5+20+15+16+30+2+100-240))
 print('missing names', len(product - sizes.keys()))
 
 assert value == 33469859

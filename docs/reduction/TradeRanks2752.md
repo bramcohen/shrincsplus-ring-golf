@@ -247,10 +247,13 @@ cannot be claimed from a design that already uses those tightenings.
 | Vcopy | Narrow CopyHigh | 0 | 120.11 |
 | Vwide | Wider CopyHigh cut | 0 | 258.01 |
 | Vrow | Closed form for Forward.unpack_row | 0 | 3.61 |
+| 7.5.9 | boot range and address rewrites 93f4e903d | -5 | 0 |
 | 7.8.5.6.5.1.4.5 | handler rewrite with diagnostics 856776f5b | -22 | 0 |
+| 7.5.7 | internal header and both applications 622738b4a | -48 | 0 |
 | 7.10.2.6 | alternative before import pruning and header repricing b6d3b3f5d | -72 | -23.04 |
 | 7.8.5.5.12.17 | three offer pin corrections and diagnostics c93f8e18a | -205 | 0 |
 | 7.8.5.5.12.17.3 | five offer slice corrections and diagnostics 91f803db2 | -487 | 0 |
+| 7.5.8 | attempted memory repair after interpreter failure bbbcaa9d3 | -971 | 0 |
 | 7.10.2.4 | range induction pilot target only 4592acc71 | -2,048 | 15.21 |
 | H565 | 565 sweep brackets | -4,096 | 123 |
 | 7.10.2.3 | skip packed blocks before decoding signer windows, high timing risk 4ceeb2c18 | -6,144 | 4.45 |

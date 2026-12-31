@@ -1,11 +1,17 @@
 # How much time can reordering recover?
 
+**Peak inputs superseded.** Historical Product observations exceed
+the memory estimates used here. All intervals below describe
+the supplied model only. Recheck memory on the actual rewritten
+sources before using any order as evidence of feasibility.
+
 ## Current result with updated memory evidence
 
-All three refreshed plans miss ten hours in the proportional
+All three WholeFresh plans miss ten hours in the proportional
 model. WholeFresh2752 at 0e1231541 adds 710 observations. Its
 revised peak sums disqualify WB360 and WB378. All WB results
-below are conditional checks of superseded inputs only.
+below are conditional checks of superseded inputs only. See the
+WholePacked section below for newer schedules and their reserve test.
 
 Use `python3 -I -B docs/reduction/scripts/PairIdle2752.py --fresh STEM`
 on the WholeFresh schedules with suffixes .364.tsv, .384.tsv and
@@ -206,3 +212,41 @@ once. All wall intervals round outwards in seconds.
 | TR9 C60 | 71477.44 | 37131–37144 |
 | TR10 C56 | 67766.11 | 35201–35212 |
 | TR10 C60 | 68869.22 | 35774–35786 |
+
+## Projected packing with a 4 GiB host reserve
+
+Use `--packed STEM` with WPP.378.tsv and WPP.384.tsv from
+WholePacked2752 at f3fee26a5, supplying the common stem WPP.
+These are different partitions from the WF plans. WPP378
+requires the PC source projection. Both use the refreshed
+observations, projected byte charges, original weights and
+20 GiB active budget. Transferring the same WTF6 body estimate
+unchanged tests just the scheduling effect. This is a conditional
+sensitivity, excluding any added implementation work.
+
+| Plan | CPU s | Certified wall interval s | Necessary active B | Scheduled peak B |
+|---|---:|---:|---:|---:|
+| WPP378 | 69335.82 | 35038–35893 | 21468332032 | 21474172928 |
+| WPP384 | 69392.22 | 35067–35834 | 21467189248 | 21474340864 |
+
+For both plans the cut isolates five bundles of total weight 193.
+They have no partner even at the full budget. The indices are 123,
+126, 156, 215 and either 332 or 340 respectively. Charging launches
+and proportional work gives 1355482966 scaled idle units. The
+ordered recurrence gives the displayed upper endpoints. The
+empirical WTF7 substitution exceeds the CPU budget in both cases.
+
+A uniform underestimate of only 8 MiB in the combined active charge
+of each **pair** defeats both fixed plans under the flat model.
+Indeed, reserve this extra amount for pairs, leaving 21466447872 B.
+This is below both necessary budgets above. The argument does not
+require charging the extra amount to any singleton. A singleton
+may still run alone. It suffices to delete pairs whose total plus
+the reserve exceeds 20 GiB and apply the same cut test. Even
+arbitrary reordering then fails. The current orders themselves
+have only 663552 and 495616 B spare respectively. Validation of
+the additive memory estimate matters more here than the choice
+between the two dispatch orders.
+
+The direct cut test at that reserve gives lower bounds of
+36905.92 and 36337.79 wall seconds respectively (rounded down).

@@ -72,12 +72,13 @@ SHA256 of redirects.tsv is
 The queue report capsplit3_costs.tsv for job
 `P-20261230T032701-primary-capsplit3` has 846 unique module names.
 Sum seconds and maximize peak_GB, keeping the report's units.
-845 successful rows total 140,898 seconds. ScalarCellsC contributes
-1,977 seconds of unsuccessful work. These observations include neither
-a complete build nor a complete replay. The 651 FinalPProduct rows
-alone total 125,184 serial seconds, including the failure. At perfect
-two-way parallelism even the 123,207 successful seconds would take
-61,603.5 seconds. This work would exceed the wall limit before the
+Checking logs and compiled outputs as in WholeStatus2752 at
+2598869cb gives 844 successful rows totaling 139,469 seconds.
+ScalarCellsC and E failed after 1,977 and 1,429 reported seconds.
+E was incorrectly flagged successful. The 651 FinalPProduct rows
+total 125,184 serial seconds including both failures. At perfect
+two-way parallelism even the 121,778 successful seconds would take
+60,889 seconds. This work would exceed the wall limit before the
 rest of the proof. The peak is 16982622208 B in ScalarCellsD.
 Use the [joint verdict](GateVerdict2752.md) for corrected raw RSS
 units, compatible changes and the remaining projected gaps.
@@ -651,6 +652,9 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 6.3.1.1.2 | LateDirectChecked.verified via from_loads bounds acrossDates by directFee for q≥7 | 674.5101623535156 | @6.3 | @6.3 | @6.3 | spend · +0 μG / +0 s / −162088 B · nine stored mantissa bits after prediction |
 | 7 | Assemble the reader and companion certificate from the installed signer fields | — | @G7 | @G7 | @G7 | — |
 | 7.1.1.2 | Compute the selected signing image from SignLogImage2752 and SignLogCode2752 | — | @G7.3 | @G7.3 | @G7.3 | spend · 0 μG / −0 s / −37041 B · share identical signer code blocks after zero trimming, medium risk bf403d3e7 |
+| 7.5.7 | Derive internal frame residue from both row bounds for the S11 owner supplier | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +48 B · internal header and both applications 622738b4a |
+| 7.5.8 | Recover ordered HT3 builder queries for the retained startup prefix | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +971 B · attempted memory repair after interpreter failure bbbcaa9d3 |
+| 7.5.9 | Initialize the zero range using the signing submission input | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +5 B · boot range and address rewrites 93f4e903d |
 | 7.6.1 | Supply boot by physicalBootGoal from bootOfBatch | — | @G7.3 | @G7.3 | @G7.3 | spend · 0 μG / −0 s / −27879 B · project weaker HT3 walk proofs from event witnesses, high risk 27433c21f |
 | 7.6.4 | exec_floor adds the startup and scan lower bounds | — | @G7.3 | @G7.3 | @G7.3 | spend · 0 μG / −0 s / −20414 B · extract CallTrace.of_run once with 1.4, medium risk f0f84c77e |
 | 7.8.5.5 | Bound the actual fresh charge by the HT2 account using all four conditional laws | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −39 s / −2144396 B · exact row runs and endpoint checks, scenario at 3e8401093 |

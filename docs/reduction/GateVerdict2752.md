@@ -16,7 +16,7 @@ by this table.
 | Four roots after signer changes | 42426514 B | **8872082 B over** | 58 bypasses and repriced 117-group schedule, conditional |
 | Two roots alone | 31839427 B | 1715005 B spare before suppliers | All changes in this subtotal spend 0 μG. |
 | Clean build, export and replay ≤ 36000 wall s on two CPUs | 114442.56 worker s, ideal 57221.28 wall s, partial workload only | **21221.28 s over** even with perfect overlap. With the six exclusive jobs below, approximately **24793.59 s over** in that scheduling model | Heavy total ≤ 713.49 μG and low changes within the direct balance below. New Product checks target 46574.514 CPU s less at 0 extra μG. |
-| Group ≤ 24 GiB without swap | Six exclusive Product jobs, otherwise pairs. Historical Product process sums ≤ 19.924 GiB. With a hypothetical 4 GiB for all else, ≤ 23.924 GiB | **Unknown** on the whole verifier. Only 0.076 GiB modeled headroom with that allowance. Unrestricted top pair exceeds the gate by 7.442 GiB before sharing | Split scalar cells and FullLow shape checks, or serialize oversized jobs, 0 μG. A single verifier batch has unknown peak. |
+| Group ≤ 24 GiB without swap | Five exclusive successes and the E placeholder, otherwise pairs. Historical Product process sums ≤ 19.924 GiB. With a hypothetical 4 GiB for all else, ≤ 23.924 GiB | **Unknown** on the whole verifier. Only 0.076 GiB modeled headroom with that allowance. Unrestricted top pair exceeds the gate by 7.442 GiB before sharing | Split scalar cells and FullLow shape checks, or serialize oversized jobs, 0 μG. A single verifier batch has unknown peak. |
 
 The estimates condition on the same proof statements, the S11 case
 selection and no slowdown from the source rewrites. The memory rule
@@ -223,10 +223,16 @@ The additional heavy and low source difference is 268230 − 4096
 ## Time and compatibility
 
 Use NonceTimeGate2752 at 60eb660de on bramcohen/astra-w22-nonce.
-The 589 successful Product names after pruning cost 83832.01 CPU s
-including 5534.65 system. This is 5916.005 ideal wall seconds over
-by itself. The failed ScalarCellsC and its required replacement get
-zero time here. The 387 feasible substitutions on the three Product
+After the WholeStatus2752 correction at 2598869cb, the 588
+successful Product names after pruning cost 82506.79 CPU s including
+5498.30 system. Even those alone exceed the ideal wall limit by
+5253.395 seconds. ScalarCellsE has a true report flag, an interpreter
+memory exception, abnormal termination and no compiled output.
+Its 1325.22 CPU s including 36.35 system and its 16777691136 B peak
+describe a failed run. Keep that amount only as a placeholder in
+the old 83832.01 CPU s scenario and its redesign below. ScalarCellsC
+already failed and has zero time in this scenario. Both still need
+successful replacement measurements. The 387 feasible substitutions on the three Product
 columns supply no faster measured choice. Keep the 33-cell dispatch.
 
 * G2 uses 13760 − 2137 = 11623 s. Use H221, omit 20 and the split
@@ -273,7 +279,7 @@ includes an imputed cell for missing Step and StepG in 10_16.
 At rounded-up costs 34769, 39979 and 47436 CPU s the respective
 deficits are 28914.95, 34124.95 and 41581.95 CPU s even at r = 0,
 before other omissions, extra pilots and idle time. These are
-scenario estimates. ScalarCellsC replacement remains unpriced.
+scenario estimates. C replacement is unpriced and E carries only a placeholder.
 The historical percentage redesign and PB are alternatives.
 
 The 1043.53 s correction above replaces the old 5040 s regular
@@ -335,8 +341,9 @@ or 15.8163 GiB. The rounded peak_GB label cannot be read as decimal
 gigabytes for this row.
 
 For a two-worker schedule reserve the whole machine for each Product
-job above 10 GiB. These are ScalarCellsA, B, D, E and FullLowShape4
-and 5. For every other pair the sum is at most twice the largest
+job above 10 GiB. The five successes are ScalarCellsA, B, D and
+FullLowShape4 and 5, totaling 5819.41 CPU s. The scenario also
+reserves an exclusive slot for the failed E placeholder. For every other pair the sum is at most twice the largest
 remaining peak. Take the maximum of this number and the largest
 exclusive peak. This bounds the sum of simultaneous modeled process
 peaks even if all pages are disjoint. The other 4 GiB must actually
@@ -345,7 +352,7 @@ measurement exists. No claim is made about an uncontrolled schedule.
 
 Each exclusive worker second consumes both slots for one second.
 With total W and exclusive work E, the two-slot capacity inequality
-is 2T ≥ (W−E)+2E = W+E. It gives about 60271.83 seconds with historical
+is 2T ≥ (W−E)+2E = W+E. It gives about 60793.59 seconds with historical
 Product peaks and unchanged durations. Splitting jobs requires new
 measurements of both work and peak. Use the [measurement protocol](MeasurementProtocol2752.md)
 before declaring any gate passed.

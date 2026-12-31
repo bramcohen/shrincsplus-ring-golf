@@ -73,7 +73,7 @@ def check(manifest):
     assert options['10.8.19'][7]=='rejected'
     for n in (small,full+small-2**25,core,added,full,full-2**25,cut,full-cut-2**25,walk,full+walk-2**25):
         assert f'{n:,} B' in summary or f'{n:,} |' in summary,n
-    worker = D('83832.01')+11623+D('2694.082932')+3920-D('42.53485')+12083+D('.53')
+    worker = D('82506.79')+D('1325.22')+11623+D('2694.082932')+3920-D('42.53485')+12083+D('.53')
     worker += D('798.36')-D('460.80')-D('120.11')/81-D('3.61')
     for n in (worker,worker/2,worker/2-36000):
         assert f'{n:,.2f} ' in summary
