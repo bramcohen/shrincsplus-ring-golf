@@ -32,8 +32,10 @@ def check(manifest):
                 if line.startswith(('| id |','|---')):
                     continue
                 assert len(row)==9 and row[7] in {'proposed','audited','queue-tested','adopted','rejected'},row
-                assert row[2] in {'spend','buy','neutral'} and row[8]
-                if row[3] == "0":
+                assert row[2] in {'spend','buy','neutral','buy-time'} and row[8]
+                if row[2] == "buy-time":
+                    assert row[3] == "0" and D(row[4]) > 0 and D(row[5].replace("−", "-")) < 0, row
+                elif row[3] == "0":
                     assert row[2] == "neutral", row
             assert row[0] not in store
             store[row[0]]=row

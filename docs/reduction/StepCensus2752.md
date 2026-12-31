@@ -5384,9 +5384,9 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 507 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 508 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
-Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
+Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time direction adds source bytes to reduce CPU at fixed security. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
 Rows marked **minifier overlap** earn no separate credit alongside MIN. This includes G0 comments and scopes, headers, names and layout, plus structural options touching the same lines. The baseline already includes 2,585,501 B of flagged estimates. The signer alternative includes a further 765,950 B. Remove those estimates before pricing a combined scenario and remeasure structural edits on the same closure. The baseline excludes MIN.
 
@@ -5817,6 +5817,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | WAS | Serial occupancy test on nine Product modules · conditional | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeAsync2752 d4804dbd1 |
 | W19.38 | Project active coordinates for Alias29Eval · checks only | neutral | 0 | 23000 | 0 | high | proposed | W19 · ReaderEvalProjection2752 4081a7be4 |
 | W21.68 | Reuse radius bills for 1 ≤ k ≤ 8 after W21.67 and RadiusRebuild · excludes k zero | neutral | 0 | 14000 | −75 | high | proposed | W21 · ReaderRadBill2752 abdfd5e4d |
+| W22.I20 | Defer build kernel check to required comparator replay · +40 B per enabled file, 1000-file ceiling · 30% build CPU sensitivity | buy-time | 0 | 40000 | −46089.90 | high | proposed | W22 · [NonceKernelCost2752](NonceKernelCost2752.md) · late replay failure risk · no measured credit |
 | W22.I5 | Late small-module comparison with Mathlib · seven controls only · no credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceMathQueue2752 f6a031b9f |
 | WSF189 | Serial packing · 45 singletons and 144 ordinary bundles vs 517 | neutral | 0 | 59392 | −3083.2 | high | proposed | W20 · WholeEntries2752 86988742a |
 | W22.I6 | Eval direct import cut · zero bundled launches removed | neutral | 0 | 1026 | 0 | high | proposed | W22 · NonceMathDirect2752 d7fa60e36 · [central pass overlap](PassBalance2752.md) |
