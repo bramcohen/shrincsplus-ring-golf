@@ -2,7 +2,7 @@
 
 **5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 279 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 275 steps at stages 0–3 still block it.
 
 **Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 279 |
+| Blocking steps | 0 | 0 | 0 | 275 |
 
 ## Resource totals
 
@@ -71,8 +71,8 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 124 | 124 |
-| 3 | Paper written | 279 | 0 | 279 |
-| 4 | Paper audited | 2466 | 0 | 2466 |
+| 3 | Paper written | 275 | 0 | 275 |
+| 4 | Paper audited | 2470 | 0 | 2470 |
 | 5 | Lean written | 1444 | 0 | 1444 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
@@ -2442,13 +2442,13 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 4.7.2.1 | CM — specialize 4.2 to this exterior, including common mask and equal column masses | 4.7.2 | 4 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 · [BeforePool2752](BeforePool2752.md) · conditional on Room and same PoolReadout | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.2.2 | PM — identify physical T on D at fixed key and coin prefix, including unusable leaves | 4.7.2 | 4 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 · [BeforePool2752](BeforePool2752.md) · conditional on Room and same PoolReadout | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.2.3 | FF — specialize 4.3 to joint free words and suffix on each schedule class | 4.7.2 | 4 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 · [BeforePool2752](BeforePool2752.md) · conditional on Room and same PoolReadout | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.3 | Instantiate all paid-hit and residual bounds with the assembled G and one set of charges | 4.7 | 3 | W21 | high | L | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3 | Instantiate all paid-hit and residual bounds with the assembled G and one set of charges | 4.7 | 4 | W21 | high | L | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 · [PaidTotals2752](PaidTotals2752.md) (conditional) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.3.1 | hD0 — apply 4.4.1.1 to HitDQ with this Q and zavail | 4.7.3 | 4 | W21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.3.2 | hM — apply 4.4.1.2 to HitMid with this MData and hid | 4.7.3 | 4 | W21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.3.3 | hA — apply 4.4.1.3 to HitUp with this U | 4.7.3 | 4 | W21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.3.4 | eD — apply 4.4.3 to the physical D0 and H0 totals | 4.7.3 | 3 | W21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.3.5 | eM — apply 4.4.4 to physical middle counts and readerGamma times total Z | 4.7.3 | 3 | W21 | high | L | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.3.6 | eA — apply 4.4.5 to the physical A and Hu totals | 4.7.3 | 3 | W21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.4 | eD — apply 4.4.3 to the physical D0 and H0 totals | 4.7.3 | 4 | W21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 · [PaidTotals2752](PaidTotals2752.md) (conditional) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.5 | eM — apply 4.4.4 to physical middle counts and readerGamma times total Z | 4.7.3 | 4 | W21 | high | L | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 · [PaidTotals2752](PaidTotals2752.md) (conditional) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.6 | eA — apply 4.4.5 to the physical A and Hu totals | 4.7.3 | 4 | W21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 · [PaidTotals2752](PaidTotals2752.md) (conditional) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.3.7 | hI — transfer the physical launch total to the chosen auxiliary count on the same population | 4.7.3 | 4 | W21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (W22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd · NonceGridBounds2752 5c2f51105 with NonceGridBlock2752 b15134d40 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.3.8 | hK — use the physical aggregate with hI to obtain Inputs, then sum the resulting block inequalities for the auxiliary array | 4.7.3 | 4 | W21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (W22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd · NonceGridBounds2752 5c2f51105 with NonceGridBlock2752 b15134d40 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.3.9 | hL — apply 5.9 to the same pre-exchange population with off-mask zeros | 4.7.3 | 4 | W21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (W22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd · NonceGridBounds2752 5c2f51105 with NonceGridBlock2752 b15134d40 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 438 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 442 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5802,4 +5802,8 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.70 | Shorter signer references after W22.SN · minifier overlap | neutral | 0 | −10000 | 0 | high | proposed | W21 · ReaderCrossNames2752 c46c0acec |
 | W17.BG | Late buckets after GM instead of W17.PC | neutral | 0 | 90000 | −32.6965 | high | proposed | W17 · LateBuckets2752 26aa400a9 |
 | W17.PF | Paired flags after fixed-radix BG · excludes K3 and K3R | neutral | 0 | 28000 | −105.393 | high | proposed | W17 · LatePaired2752 57581dcbb |
-| WSP | Separate startup and body occupancy requirements | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeSpeed2752 7ec35c484 |
+| WSP | Separate startup and body occupancy requirements | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeSpeed2752 7d5042a9a · WholePilotReport2752 |
+| W19.41 | Marked moments after W19.36 and W19.39 · no product-loop credit | neutral | 0 | 7000 | 0 | high | proposed | W19 · ReaderMarkMoments2752 e5aa1b29b |
+| W21.71 | Grouped signed updates after W21.65–66 · shapes 4 and 5 | neutral | 0 | 9000 | −80 | high | proposed | W21 · ReaderCenterStep2752 4b6ca4794 |
+| W17.LR | Independent sides after A60 · replaces AM | neutral | 0 | 40000 | −725.164242 | high | proposed | W17 · AreaSides2752 ed9e470cf |
+| W17.LR4 | Independent sides after A60 · replaces AM4 | neutral | 0 | 40000 | −251.784814 | high | proposed | W17 · AreaSides2752 ed9e470cf |
