@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Eval
 import Alias29Alphabet
 import Uniform2754ChainWarmProofTraceCore
 import Lean.Elab.Term
@@ -83,47 +84,39 @@ private def histogram (fs : Array (Array Nat)) (m n start : Nat) : Except String
     bins := bins + (i <<< (11*j))
   return (bins, ⟨rows, freq, tags.size⟩)
 
-private def put {α : Type} (m : Nat) (value : α) (next : Fin 16 → α) : Fin 16 → α :=
-  fun i => if i.val = m then value else next i
+scoped instance binToExpr : Lean.ToExpr Bin where
+  toTypeExpr := mkConst ``Bin
+  toExpr bin := mkApp3 (mkConst ``Bin.mk) (mkRawNatLit bin.rows)
+    (mkRawNatLit bin.freq) (mkRawNatLit bin.size)
 
-private def constant {α : Type} (value : α) : Fin 16 → α := fun _ => value
-
-/-- The slot checks need indices; keep them out of the books used by TraceQuote. -/
-private def generate (u b n : Nat) (withIndices : Bool) : Elab.Term.TermElabM Expr := do
+private def rows (u b n : Nat) (withIndices : Bool) : Except String (List (Nat × Bin)) := do
   let (alphabet,count,start) ←
     match b, u, n with
     | 0, 16, 0 | 0, 16, 2 =>
-      unless withIndices do throwError "band zero is only used by rim slots"
+      unless withIndices do throw "band zero is only used by rim slots"
       pure (Alias29.Alphabet.top, 255, 4)
     | 1, 16, 0 | 1, 16, 2 => pure (Alias29.Alphabet.second, 255, 3)
     | 1, 32, 0 | 1, 32, 2 => pure (Alias29.Alphabet.second, 255, 2)
     | 1, 64, 0 | 1, 64, 2 => pure (Alias29.Alphabet.second, 255, 1)
     | 7, 16, 0 | 7, 16, 2 => pure (Alias29.Alphabet.middle, 1445, 0)
     | 8, 16, 1 => pure (Alias29.Alphabet.last, 2025, 0)
-    | _, _, _ => throwError "unsupported warm book ({u}, {b}, {n})"
+    | _, _, _ => throw "unsupported warm book arguments"
   let words := (Array.range count).map (Alias29.Alphabet.word alphabet)
   let fs := words.map (ranks (grid words))
-  let mut book := none
+  let mut entries := []
   for j in [:16] do
-    let m := 15-j
-    match histogram fs m n start with
-    | .error msg => throwError "{msg}"
-    | .ok (bins, bin) =>
-      let value := mkApp3 (mkConst ``Bin.mk) (mkRawNatLit bin.rows)
-        (mkRawNatLit bin.freq) (mkRawNatLit bin.size)
-      let entry ← if withIndices then Meta.mkAppM ``Prod.mk #[mkRawNatLit bins, value]
-                  else pure value
-      let result ← match book with
-        | none => Meta.mkAppM ``constant #[entry]
-        | some next => Meta.mkAppM ``put #[mkRawNatLit m, entry, next]
-      book := some result
-  let some result := book | throwError "empty warm book"
-  return result
+    let entry ← histogram fs (15-j) n start
+    entries := entry :: entries
+  return entries
 
-elab "warmBook% " width:num band:num phase:num : term =>
-  generate width.getNat band.getNat phase.getNat false
+-- An error produces an empty list, which cannot satisfy the length check.
+def slots (u b n : Nat) : List (Nat × Bin) :=
+  ((rows u b n true).toOption).getD []
 
-elab "rimSlots% " width:num band:num phase:num : term =>
-  generate width.getNat band.getNat phase.getNat true
+def book (u b n : Nat) : List Bin :=
+  (((rows u b n false).toOption).getD []).map Prod.snd
+
+def table {α : Type} (xs : List α) (h : xs.length = 16) : Fin 16 → α :=
+  fun i => xs[i.val]'(by rw [h]; exact i.isLt)
 
 end WarmCore.Generate
