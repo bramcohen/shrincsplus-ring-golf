@@ -1,6 +1,7 @@
 # Installed source and lookup within 222000 new bytes
 
-Use the actual PoolReadout supplied by selectedOfShots. It remembers
+Use the PoolReadout from poolReadout on the final direct sourceRows
+with selector none, as in NonceSplice2752 at 90e738c01. It remembers
 a permutation for every column and both the table and private tape.
 This gives the joint law needed by the security transfer without
 constructing a second back table. The following argument applies to
@@ -36,7 +37,7 @@ differs in the other.
 
 Use Preparation.transfer with scope_log, the actual completeness
 proof and scope_honest. Specialize n to Q-6, D to PopulationScope.domain
-a Q and E to the selected Replicas. Supply nonemptiness using tickets_pos,
+a Q and E to the direct rows’ Replicas. Supply nonemptiness using tickets_pos,
 the replica inhabitant, the constant table and tape and the plan's
 hasSpare. The identity exchange here concerns only Preparation. The two
 permutations used to construct u, live source mass and the pre-exchange
@@ -80,7 +81,10 @@ would invalidate this argument.
 
 Build one ColumnLaw sample on all rows. Show live_eq for every completion
 and law for the joint coin/table atom with its full table multiplicity.
-Use ColumnLaw.room at Q-6 and selectedOfShots. Keep the common exterior
+Use ColumnLaw.room at Q-6 and poolReadout.
+The alternative selectedOfShots supplies the same kind of readout
+for different rows with a salt selector. It cannot be substituted
+for the reached writer with selector none. Keep the common exterior
 and the chosen member fixed before selecting the key halves. Equivalence
 of two completed column laws does not imply equality of their inverse
 members. The lookup proof uses the actual inverse member, one catalog
