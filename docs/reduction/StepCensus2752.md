@@ -1,6 +1,6 @@
 # Proof steps for security at 2,752 bytes
 
-**4775 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**4786 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
 **Milestone A reached. Working toward milestone B.** 385 steps at stages 0–1 still block it.
 
@@ -8,7 +8,7 @@ A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means a
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 385 | 1,038 | 2,146 |
+| Blocking steps | 0 | 385 | 1,038 | 2,153 |
 
 ## Resource totals
 
@@ -28,16 +28,16 @@ are planning targets. Sum sibling allocations only. Each worker has
 | 0 | Unresolved stub | 0 |
 | 1 | Approach known | 385 |
 | 2 | Estimate or numbers checked | 653 |
-| 3 | Paper written | 1108 |
-| 4 | Paper audited | 377 |
+| 3 | Paper written | 1115 |
+| 4 | Paper audited | 381 |
 | 5 | Lean written | 1499 |
 | 6 | Lean validated on main | 753 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 2786 |
+| low | 2796 |
 | med | 1532 |
-| high | 457 |
+| high | 458 |
 
 ## Coverage by section
 
@@ -46,14 +46,14 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | Section | Steps | Stubs | Written (5) | Validated (6) | High risk | Terminal at 1–5 |
 |---|---:|---:|---:|---:|---:|---:|
 | 0. Scope | 1 | 0 | 0 | 0 | 1 | 0 |
-| 1. Security and its inputs | 767 | 0 | 150 | 445 | 92 | 268 |
+| 1. Security and its inputs | 770 | 0 | 150 | 445 | 94 | 270 |
 | 2. Physical cache and menu | 331 | 0 | 192 | 0 | 7 | 223 |
 | 3. Heavy bill | 517 | 0 | 196 | 25 | 24 | 375 |
 | 4. Measure and lookup | 492 | 0 | 140 | 0 | 135 | 263 |
 | 5. Nonce, injection and verifier release | 573 | 0 | 256 | 3 | 49 | 427 |
 | 6. Retained, interior and late bills | 719 | 0 | 81 | 273 | 43 | 349 |
 | 7. Image and signer | 472 | 0 | 350 | 7 | 41 | 360 |
-| 8. Payment and ring read | 139 | 0 | 107 | 0 | 12 | 112 |
+| 8. Payment and ring read | 147 | 0 | 107 | 0 | 11 | 119 |
 | 9. Comparisons between trials | 94 | 0 | 14 | 0 | 51 | 71 |
 | 10. Source size | 230 | 0 | 7 | 0 | 0 | 201 |
 | 11. Checking time | 225 | 0 | 3 | 0 | 2 | 199 |
@@ -387,12 +387,15 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 1.1.1.13.4.6 | x1 — use Draw.score_le everywhere | 1.1.1.13.4 | 5 | w12 | med | M | bramcohen/astra-w22-nonce `0254befc1` SignLogInstalledGridDraw2752 |
 | 1.1.1.13.4.6.1 | Identify X with the trial success indicator even on the fallback table | 1.1.1.13.4.6 | 4 | astra-w23 | high | M | [RowExchange](RowExchange2752.md) · reviewed by astra-w21 |
 | 1.1.1.13.4.7 | hX — combine trial_keep_score with Draw.score_eq | 1.1.1.13.4 | 4 | w12 | med | M | [RowExchange](RowExchange2752.md) · reviewed by astra-w21 |
-| 1.1.1.13.4.8 | Exclude Diff at an agreed active signing visit given advance on the same draw | 1.1.1.13.4 | 3 | w12 | med | M | [SelectedWriter](SelectedWriter2752.md) |
+| 1.1.1.13.4.8 | Exclude Diff at an agreed active signing visit given advance on the same draw | 1.1.1.13.4 | 4 | w12 | med | M | [SelectedWriter](SelectedWriter2752.md) · reviewed by astra-w22 |
 | 1.1.1.13.4.8.1 | Convert grid agreement and Diff to the restricted trial at the simulated Run | 1.1.1.13.4.8 | 4 | astra-w23 | low | S | [TrialScope](TrialScope2752.md) · reviewed by astra-w22 |
 | 1.1.1.13.4.8.2 | Apply activeWriter given InstalledAt and OutputRows at the active sign | 1.1.1.13.4.8 | 3 | astra-w23 | low | S | [ActiveWriter](ActiveWriter2752.md) |
-| 1.1.1.13.4.8.3 | Supply PriorEvidence for the actual transported return rows at every usable node | 1.1.1.13.4.8 | 1 | astra-w23 | high | L | [SelectedWriter](SelectedWriter2752.md) and 5.6–5.7 |
-| 1.1.1.13.4.8.4 | At an agreed step identify successor agreement with absence of trial Diff | 1.1.1.13.4.8 | 3 | astra-w23 | low | S | [SelectedWriter](SelectedWriter2752.md) |
-| 1.1.1.13.4.8.5 | Apply scope_writer and successor agreement at the same index and full oracle | 1.1.1.13.4.8 | 3 | astra-w23 | low | S | [SelectedWriter](SelectedWriter2752.md) |
+| 1.1.1.13.4.8.3 | Derive PriorEvidence at the matched member given the two agreements and matched construction | 1.1.1.13.4.8 | 3 | astra-w23 | high | L | [MatchedPrior](MatchedPrior2752.md) |
+| 1.1.1.13.4.8.3.1 | Supply Salts at the matched source via ShotTransfer on both compatible histories | 1.1.1.13.4.8.3 | 1 | astra-w23 | high | L | 5.6.1.4.5 and 5.7.1 |
+| 1.1.1.13.4.8.3.2 | Supply BytesAgree at the matched source via HeadAgreement on both receipts | 1.1.1.13.4.8.3 | 1 | astra-w23 | high | L | 5.6.1.4.6 and 5.7.4 |
+| 1.1.1.13.4.8.3.3 | Apply the transported runMatch and coefficient and scan equalities to the installed trial | 1.1.1.13.4.8.3 | 3 | astra-w23 | low | S | [MatchedPrior](MatchedPrior2752.md) and [TransportedMember](TransportedMember2752.md) |
+| 1.1.1.13.4.8.4 | At an agreed step identify successor agreement with absence of trial Diff | 1.1.1.13.4.8 | 4 | astra-w23 | low | S | [SelectedWriter](SelectedWriter2752.md) · reviewed by astra-w22 |
+| 1.1.1.13.4.8.5 | Apply scope_writer and successor agreement at the same index and full oracle | 1.1.1.13.4.8 | 4 | astra-w23 | low | S | [SelectedWriter](SelectedWriter2752.md) · reviewed by astra-w22 |
 | 1.1.1.13.4.8.6 | Derive advance for the installed trial from PriorEvidence and coverage | 1.1.1.13.4.8 | 5 | astra-w23 | low | S | ReaderInstalledRunGrid2752 at `0254befc1` and 8.5 |
 | 1.1.1.13.4.9 | fits — apply Trial.fits to the transported exclusions | 1.1.1.13.4 | 4 | w12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 · reviewed by astra-w22 |
 | 1.1.1.13.4.10 | hIL — use scope_launch and Trial.hIL on the original finite trial | 1.1.1.13.4 | 4 | w12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 · reviewed by astra-w22 |
@@ -4184,7 +4187,7 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 8.4.4.3 | At O prove Ready and OwnerFrame with the owner caller link | 8.4.4 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentOwner2752 |
 | 8.4.4.4 | After a resuming callback restore J at its actual endpoint | 8.4.4 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentOwner2752 |
 | 8.4.5 | Split the result into owner failure with zero register or Chosen with arrival | 8.4 | 5 | w12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentOwner2752 |
-| 8.5 | Derive the selected writer on the full draw given advance | 8 | 3 | w12 | low | S | [SelectedWriter](SelectedWriter2752.md) |
+| 8.5 | Derive the selected writer on the full draw given advance | 8 | 4 | w12 | low | S | [SelectedWriter](SelectedWriter2752.md) · reviewed by astra-w22 |
 | 8.5.1 | Extract the active signed result and kept place | 8.5 | 5 | w12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledRunGrid2752 |
 | 8.5.2 | Exclude outerMiss by its incompatible halt | 8.5 | 5 | w12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledRunGrid2752 |
 | 8.5.3 | Recover the scan pair from the successful branch of scanAt | 8.5 | 5 | w12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledRunGrid2752 |
@@ -4196,7 +4199,15 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 8.5.5.4 | Identify the service digest by message_eq | 8.5.5 | 5 | w12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledPanel2752 and ReaderInstalledEvidence2752 |
 | 8.5.5.5 | Rewrite the selected salt and packed response and apply sign_step | 8.5.5 | 5 | w12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledPanel2752 and ReaderInstalledEvidence2752 |
 | 8.5.6 | Specialize returnPrior under ReturnAgreement on the original installed rows | 8.5 | 5 | w12 | low | S | 5.6.1 and Uniform2752NonceReturnPrior at `0254befc1` |
-| 8.5.7 | Carry PriorEvidence to the actual transported rows in 1.1.1.13.4.8.3 | 8.5 | 1 | w12 | high | M | [TransportedMember](TransportedMember2752.md) and 5.6 |
+| 8.5.7 | Specialize matchedPrior to the installed carrier given the two agreements and construction | 8.5 | 3 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) |
+| 8.5.7.1 | Form the return source before installing the selector | 8.5.7 | 3 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) |
+| 8.5.7.2 | Commute installation with the scan pair update | 8.5.7 | 3 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) |
+| 8.5.7.3 | Keep seed vectors and dependent reads fixed through the cache updates | 8.5.7 | 3 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) |
+| 8.5.7.4 | Preserve the compiled menu before setting the service payload | 8.5.7 | 3 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) |
+| 8.5.7.5 | Use indexAt on the installed run to recover the actual signing record | 8.5.7 | 3 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) |
+| 8.5.7.6 | Apply fitted with the successful scan and unchanged salt | 8.5.7 | 3 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) |
+| 8.5.7.7 | Use prior with the agreements at this source | 8.5.7 | 3 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) |
+| 8.5.7.8 | Transport the two agreement propositions along joint tuple equality | 8.5.7 | 3 | w12 | low | S | [MatchedPrior](MatchedPrior2752.md) |
 
 ## 9. Comparisons between trials
 
