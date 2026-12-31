@@ -482,3 +482,41 @@ queue and scope notes where they overlap.
   pending W22 argument note. Replace custom symbolic execution
   commands for 374 signer and 8 written goals only. SCOPE/alias-goals.tsv
   SHA256 561d16af11a8c236069a500ff7fa3620b1036e4111dfaf5546048671c96880d6.
+
+## Update at 07:58 UTC
+
+* Signer witnesses are split by source. Use W22's main rewrite at
+  17a7637b3f86ed378bbd97687202fb3b5bcf5a8f for the 378 calls
+  present on main. On bramcohen/astra-w20-norvtactic-overlay,
+  95fea9e9b3ed481b8132d8c2c982e4cd7d2005bd applies the W22 script
+  to exactly four more goals in SignLogSeekRootRows2752 and
+  SignLogStoreSite2752. Its base is the signer pin
+  3ad7f2a43c69674b7e5419c7a5b88b8a6d04c57c, which supplies all
+  four missing dependencies. The W22 diff for the 80 files passed
+  a temporary index application check on this pin. Avoid copying
+  over SignHalfUpper2752 and SignOfferZeroCode wholesale. See
+  bramcohen/astra-w20-norvtactic at
+  cf9760086c0469c8da5853672b0ad1bbec9a5e94 for the exact audit.
+  All 382 propositions and corresponding axiom commands matched
+  the scope TSV. W17 owns the existing local SignPackSplit macro.
+* Selection materialization on bramcohen/astra-w20-selection is
+  2a54a2d0dd4690a810aca9b38fa59d1732b3fbcc. SelectionWitness2752
+  and its generator cover all eleven historical tables, replacing
+  2119663 raw bytes with 8668. The old source at e9265d769 is the
+  comparison baseline. Do not subtract this raw difference from
+  the modeled route. P-20261231T073426-primary-selection1 probes
+  the eleven tables. Check small and table reports at each coverage.
+  Afterward Uniform2752RetainedSelectionProbe exercises the unchanged
+  aggregator, nine rowsOk endpoint checks and selection_all. The
+  120 added historical supplier modules and eleven historical
+  consumers were verified against their original Git blobs.
+* Text-only duplicate scan on bramcohen/astra-w20-duplicates at
+  1ea72e74b9d376d7c2f40b4393cc710fbc142cef. Use ProofTwins2752
+  with SCOPE and a fresh output path. Thirty ranked groups and
+  five separate controls sent to primary. Review rank 8 first,
+  then rank 5. The 81883 B trial total includes 41457 B of meter
+  context changes. No proof equivalence or savings established.
+  Await W23 and primary before any edits.
+* The primary jobs scalar1, portrim1 and selection1 were all
+  incoming at 07:57 UTC. No core count, timing or pass can be
+  inferred from their queue positions. Continue other assignments.
