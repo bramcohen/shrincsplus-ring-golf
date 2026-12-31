@@ -148,3 +148,12 @@ three jobs. That contrast does not estimate the change from a broad
 to a narrower Mathlib import. The [overlap test](OverlapWindow2752.md)
 uses modeled relief. Only a matched run can establish an actual
 change. Do not stack I3, I4 and I5 savings.
+
+An alternative first comparison is the joint Expand and Alias29PortProb
+edit of NonceMathFrontier2752 at 532ff007a. On Frontier.189 the
+full-import ancestry calculation gives 164 affected launches for the
+pair versus at most ten for any single edit. One remaining ancestor
+can retain the entire umbrella. Hold the other five headers fixed
+in this arm. The +78 B quote is before repairs. Count the 86.92 CPU
+second sensitivity only as an alternative to I3. Recheck the ancestry
+after packaging, including generated imports, for both arms.

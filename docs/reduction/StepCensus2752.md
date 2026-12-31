@@ -1,16 +1,16 @@
 # Proof steps for security at 2,752 bytes
 
-**5100 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 283 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 279 steps at stages 0–3 still block it.
 
 **Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
-The 4,976 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
+The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 283 |
+| Blocking steps | 0 | 0 | 0 | 279 |
 
 ## Resource totals
 
@@ -71,16 +71,16 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 124 | 124 |
-| 3 | Paper written | 283 | 0 | 283 |
-| 4 | Paper audited | 2462 | 0 | 2462 |
-| 5 | Lean written | 1442 | 0 | 1442 |
+| 3 | Paper written | 279 | 0 | 279 |
+| 4 | Paper audited | 2466 | 0 | 2466 |
+| 5 | Lean written | 1444 | 0 | 1444 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
 | Risk of restatement | Steps |
 |---|---:|
 | low | 2837 |
-| med | 1758 |
-| high | 505 |
+| med | 1759 |
+| high | 506 |
 
 ## Coverage by section
 
@@ -95,7 +95,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 4. Measure and lookup | 587 | 0 | 129 | 0 | 189 | 343 |
 | 5. Nonce, injection and verifier release | 672 | 0 | 218 | 4 | 2 | 500 |
 | 6. Retained, interior and late bills | 719 | 0 | 73 | 272 | 43 | 350 |
-| 7. Image and signer | 528 | 0 | 384 | 7 | 53 | 401 |
+| 7. Image and signer | 530 | 0 | 386 | 7 | 54 | 402 |
 | 8. Payment and ring read | 154 | 0 | 92 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
 | 10. Source size | 230 | 0 | 7 | 0 | 1 | 201 |
@@ -2438,10 +2438,10 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 4.7.1.18 | us — apply UpShape of 9.7.2 to this same classified U | 4.7.1 | 4 | W21 | high | M | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.1.19 | hΔ — transport the exterior layer through the expansion and fill | 4.7.1 | 4 | W21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.1.20 | hk — preserve key a s through the expansion and fill | 4.7.1 | 4 | W21 | med | S | ReaderGateSuppliers2752 §2 at 78aa485f9 + ReaderPhysicalPlaces2752 §§3–5 main 339386afd1 + ReaderJointAssembly2752 §5 at 93e7061c0 · [GateReview2752](GateReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.2 | Supply all three mass identities on one physical pre-exchange law | 4.7 | 3 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.2.1 | CM — specialize 4.2 to this exterior, including common mask and equal column masses | 4.7.2 | 3 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.2.2 | PM — identify physical T on D at fixed key and coin prefix, including unusable leaves | 4.7.2 | 3 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.2.3 | FF — specialize 4.3 to joint free words and suffix on each schedule class | 4.7.2 | 3 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.2 | Supply all three mass identities on one physical pre-exchange law | 4.7 | 4 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 · [BeforePool2752](BeforePool2752.md) · conditional on Room and same PoolReadout | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.2.1 | CM — specialize 4.2 to this exterior, including common mask and equal column masses | 4.7.2 | 4 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 · [BeforePool2752](BeforePool2752.md) · conditional on Room and same PoolReadout | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.2.2 | PM — identify physical T on D at fixed key and coin prefix, including unusable leaves | 4.7.2 | 4 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 · [BeforePool2752](BeforePool2752.md) · conditional on Room and same PoolReadout | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.2.3 | FF — specialize 4.3 to joint free words and suffix on each schedule class | 4.7.2 | 4 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 · [BeforePool2752](BeforePool2752.md) · conditional on Room and same PoolReadout | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.3 | Instantiate all paid-hit and residual bounds with the assembled G and one set of charges | 4.7 | 3 | W21 | high | L | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.3.1 | hD0 — apply 4.4.1.1 to HitDQ with this Q and zavail | 4.7.3 | 4 | W21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.3.2 | hM — apply 4.4.1.2 to HitMid with this MData and hid | 4.7.3 | 4 | W21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
@@ -4023,6 +4023,8 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 7.5.8.2 | Combine the refresh and continuation trace with the final short group | 7.5.8 | 5 | W2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.9 | Initialize the zero range using the signing submission input | 7.5 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 93f4e903d SignLogBootBanks2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.9.1 | Cover all three mark words using the buffer address returned by mark_nat | 7.5.9 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 93f4e903d SignLogBootBanks2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.10 | Carry owner menu parameters across installation before specializing to the decoded state | 7.5 | 5 | W2 | high | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.10.1 | Identify the owner profile word with the height selected for the route | 7.5.10 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.6 | successful_sign_calls_of_boot proves at least 3217187 calls on each successful sign | 7 | 5 | W2 | med | L | bramcohen/astra-w17-owner-rows 7861ba0a8 SignCallFloor2752.lean | proof | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.6.1 | Supply boot by physicalBootGoal from bootOfBatch | 7.6 | 5 | W2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | proof | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.6.1.1 | installedBatchInsertion specializes batchOccupied to every in-range batch index | 7.6.1 | 5 | W2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | proof | — | @G7.3 | @G7.3 | @G7.3 | — |
@@ -4703,9 +4705,9 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 10.5.1 | Regenerate the manifest from a clean checkout | 10.5 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.5.2 | Compare hashes of generated sources | 10.5 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.5.3 | Run the official source-size measurement on the submission | 10.5 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
-| 10.6 | Check the file and entry caps on the materialized submission | 10 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W20 WET WholeEntries2752 86988742a | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
-| 10.6.1 | Count all entries ≤ 1,000 · at most 997 helpers with one directory, claim and solution | 10.6 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · [PackageLimits2752](PackageLimits2752.md) · W20 WEN WholeEntries2752 86988742a | 850 entries | 780 + 130 files before directories and splits | measure | measurement | — | @G0 | @G0 | @G0 | — |
-| 10.6.2 | Verify each file ≤ 8,388,608 B and claim.json ≤ 512 B after bundling | 10.6 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · [PackageLimits2752](PackageLimits2752.md) · W20 WEF WholeEntries2752 86988742a | 6.8 MiB | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
+| 10.6 | Check the file and entry caps on the materialized submission | 10 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W20 WET WholeEntries2752 86988742a · W22.I11 NonceMathDirect2752 d7fa60e36 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
+| 10.6.1 | Count all entries ≤ 1,000 · at most 997 helpers with one directory, claim and solution | 10.6 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · [PackageLimits2752](PackageLimits2752.md) · W20 WEN WholeEntries2752 86988742a · W22.I9 NonceMathDirect2752 d7fa60e36 | 850 entries | 780 + 130 files before directories and splits | measure | measurement | — | @G0 | @G0 | @G0 | — |
+| 10.6.2 | Verify each file ≤ 8,388,608 B and claim.json ≤ 512 B after bundling | 10.6 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · [PackageLimits2752](PackageLimits2752.md) · W20 WEF WholeEntries2752 86988742a · W22.I10 NonceMathDirect2752 d7fa60e36 | 6.8 MiB | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.6.3 | Recompute the dependency order and namespace boundaries after bundling | 10.6 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.6.3.1 | Require ASCII identifiers and ordinary import headers to permitted roots or prior helpers · reject prelude, module and public or private imports | 10.6.3 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · [PackageLimits2752](PackageLimits2752.md) · W20 WEH WholeEntries2752 86988742a | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.6.3.2 | Check private names and scoped declarations retain their intended meaning | 10.6.3 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
@@ -5128,7 +5130,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 11.5.9.7 | Build and replay allocation · Transport and outside | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 750 s | 43 s · C | redo | proof | — | @G9.7 | @G9.7 | @G9.7 | — |
 | 11.5.9.8 | Build and replay allocation · Shared dependencies and remaining roots | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 1,312 s | 290 s · C | redo | proof | — | @G9.8 | @G9.8 | @G9.8 | — |
 | 11.8 | Measure three isolated table shards · wall, user, system and peak per file | 11 | 2 | W20 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · §11.8 · NonceTimeSplit2752 03b21c12e · WholePilot2752 4fd523b6f on bramcohen/astra-w20-wbpilot | 276.32 CPU s comparison | TR6 103.02 vs TR7 276.32 CPU s · 129 members across B003, B032 and B009 | pending pilot | measurement | 0 | @G0 | @G0 | @G0 | — |
-| 11.9 | Measure the seven-entry Mathlib cut against a matched full-import control | 11 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | paired G0 | I3 −353.51 CPU s sensitivity on 667 affected launches | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
+| 11.9 | Measure paired Mathlib cuts against matched full-import controls · I12 or I3 | 11 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f · NonceMathFrontier2752 532ff007a | paired G0 | I3 −353.51 CPU s sensitivity on 667 affected launches | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 | 11.9.1 | Check ordinary replacement imports and replay all affected clients with the same statements and axioms | 11.9 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | G0 · 8000 B allowance | seven entry files · no coverage inference from cached names | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 | 11.9.2 | Compare user, system and wall time per affected launch through comparator replay | 11.9 | 2 | W22 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · W22.I3–5 NonceTimeExternal2752 0a92e9c62, NonceMathQueue2752 f6a031b9f | included in 11.9 | 0.53 CPU s per launch sensitivity · I5 gives no marginal credit | pending | measurement | 0 | @G0 | @G0 | @G0 | — |
 
@@ -5355,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 426 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 437 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5616,6 +5618,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | T7.5.7-1 | internal header and both applications 622738b4a | neutral | 0 | +48 | 0 | med | proposed | W2 · step 7.5.7 · bramcohen/w2-a5-integrate 622738b4a SignLogA5InnerHeaders2752.lean |
 | T7.5.8-1 | attempted memory repair after interpreter failure bbbcaa9d3 | neutral | 0 | +971 | 0 | high | proposed | W2 · step 7.5.8 · bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean |
 | T7.5.9-1 | boot range and address rewrites 93f4e903d | neutral | 0 | +5 | 0 | med | proposed | W2 · step 7.5.9 · bramcohen/w2-a5-integrate 93f4e903d SignLogBootBanks2752.lean |
+| T7.5.10-1 | proposed owner installation memory repair 66c62ad3f | neutral | 0 | +758 | 0 | high | proposed | W2 · step 7.5.10 · bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean |
 | T7.6.1-1 | project weaker HT3 walk proofs from event witnesses, high risk 27433c21f | neutral | 0 | −27879 | 0 | med | proposed | W2 · step 7.6.1 · bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean |
 | T7.6.4-1 | extract CallTrace.of_run once with 1.4, medium risk f0f84c77e | neutral | 0 | −20414 | 0 | med | proposed | W2 · step 7.6.4 · bramcohen/astra-w17-owner-rows 7861ba0a8 SignCallFloor2752.lean |
 | T7.8.5.5-1 | exact row runs and endpoint checks, scenario at 3e8401093 | neutral | 0 | −2144396 | −39 | high | proposed | W2 · step 7.8.5.5 · bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md · bramcohen/astra-w20-census ceb1764bb AuditSignerHigh2752.md |
@@ -5789,3 +5792,13 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.68 | Reuse radius bills for 1 ≤ k ≤ 8 after W21.67 and RadiusRebuild · excludes k zero | neutral | 0 | 14000 | −75 | high | proposed | W21 · ReaderRadBill2752 abdfd5e4d |
 | W22.I5 | Late small-module comparison with Mathlib · seven controls only · no credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceMathQueue2752 f6a031b9f |
 | WSF189 | Serial packing · 45 singletons and 144 ordinary bundles vs 517 | neutral | 0 | 59392 | −3083.2 | high | proposed | W20 · WholeEntries2752 86988742a |
+| W22.I6 | Eval direct import cut · zero bundled launches removed | neutral | 0 | 1026 | 0 | high | proposed | W22 · NonceMathDirect2752 d7fa60e36 |
+| W22.I7 | Rim direct import cut · zero bundled launches removed | neutral | 0 | 468 | 0 | high | proposed | W22 · NonceMathDirect2752 d7fa60e36 |
+| W22.I8 | Fraction direct import cut · zero bundled launches removed | neutral | 0 | 812 | 0 | high | proposed | W22 · NonceMathDirect2752 d7fa60e36 |
+| W22.I12 | Expand and Alias29PortProb together · replaces I3 on Frontier.189 | neutral | 0 | 78 | −86.92 | high | proposed | W22 · NonceMathFrontier2752 532ff007a · excludes repairs |
+| W19.39 | Alias29Eval shared powers instead of W19.38 | neutral | 0 | 31000 | 0 | high | proposed | W19 · ReaderEvalMoments2752 2308593b9 |
+| W19.40 | Alias29Eval split updates after W19.39 | neutral | 0 | 3500 | 0 | medium | proposed | W19 · ReaderEvalSplit2752 9e876b2cb |
+| W21.69 | Parity dot products after W21.68 | neutral | 0 | 26000 | −80 | high | proposed | W21 · ReaderParityDot2752 f529a5c0e |
+| W21.70 | Shorter signer references after W22.SN · minifier overlap | neutral | 0 | −10000 | 0 | high | proposed | W21 · ReaderCrossNames2752 c46c0acec |
+| W17.BG | Late buckets after GM instead of W17.PC | neutral | 0 | 90000 | −32.6965 | high | proposed | W17 · LateBuckets2752 26aa400a9 |
+| W17.PF | Paired flags after fixed-radix BG · excludes K3 and K3R | neutral | 0 | 28000 | −105.393 | high | proposed | W17 · LatePaired2752 57581dcbb |

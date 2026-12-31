@@ -253,6 +253,7 @@ cannot be claimed from a design that already uses those tightenings.
 | 7.10.2.6 | alternative before import pruning and header repricing b6d3b3f5d | -72 | -23.04 |
 | 7.8.5.5.12.17 | three offer pin corrections and diagnostics c93f8e18a | -205 | 0 |
 | 7.8.5.5.12.17.3 | five offer slice corrections and diagnostics 91f803db2 | -487 | 0 |
+| 7.5.10 | proposed owner installation memory repair 66c62ad3f | -758 | 0 |
 | 7.5.8 | attempted memory repair after interpreter failure bbbcaa9d3 | -971 | 0 |
 | 7.10.2.4 | range induction pilot target only 4592acc71 | -2,048 | 15.21 |
 | H565 | 565 sweep brackets | -4,096 | 123 |
