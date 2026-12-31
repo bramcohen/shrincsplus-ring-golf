@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 564. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (399), 6 (7). Risk low (214), med (274), high (76).
+Total 568. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (403), 6 (7). Risk low (214), med (278), high (76).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -219,6 +219,8 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.5.9.3 | Resolve the installed HT3 launch state across five modules | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 43f32c7bb SignLogWalkBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +62 B · five launch qualifications vs follow4 43f32c7bb |
 | 7.5.9.4 | Bind the implicit constructor arguments in the three bank traversal files | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 59f23d664 SignLogWalkBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +535 B · constructor binder annotations vs follow4 59f23d664 |
 | 7.5.9.5 | Use the attached route bound at the physical row in the relinked leaf builder | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 4750d1056 SignLogBuilderBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +27 B · attached route qualification 4750d1056 |
+| 7.5.9.6 | Compare the boot trace with the recorded calls at default transparency | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 8d836b54b SignLogIndexedBootProof2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +1 B · boot trace vs follow8 8d836b54b |
+| 7.5.9.7 | Resolve the paid decoder run against the physical Steps relation | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 8d836b54b SignLogRingCompared2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +55 B · paid steps vs follow8 8d836b54b |
 | 7.5.10 | Carry owner menu parameters across installation before specializing to the decoded state | 7.5 | 5 | w2 | high | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +758 B · proposed owner installation memory repair 66c62ad3f |
 | 7.5.10.1 | Identify the owner profile word with the height selected for the route | 7.5.10 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.10.2 | Check salt words before installing the cursor in the owner state | 7.5.10 | 5 | w2 | high | S | bramcohen/w2-a5-integrate 43f32c7bb SignLogOwnerSalt2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +272 B · salt installation repair vs follow4 43f32c7bb |
@@ -261,6 +263,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.7.3.2.5 | Construct OrientedAfter for any leaf builder via lower_search and first_entry | 7.7.3.2 | 5 | w2 | med | M | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerSupply2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.2.5.1 | LogHeap.Meter.finish_entry supplies a metered path with remaining block and ordinary prices | 7.7.3.2.5 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerSupply2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.2.5.1.1 | Resolve the leaf index and its range from SignLowerTipIndex for the metered tip case | 7.7.3.2.5.1 | 5 | w2 | med | S | bramcohen/w2-a5-integrate feafc30c1 SignLogHeapRuleTip2752.lean | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +8898 B · tip index import including 8820 B of extra sources if absent feafc30c1 |
+| 7.7.3.2.5.1.2 | Expand the local reply before comparing tag lengths in the match step | 7.7.3.2.5.1 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 8d836b54b SignLogHeapSearchDet2752.lean | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +2 B · heap match vs follow8 8d836b54b |
 | 7.7.3.2.5.2 | Transfer the frame, padding, stop and Again invariant through lower_search | 7.7.3.2.5 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerSupply2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.2.5.3 | Compute 40 + setupCost l ≤ 200000 and identify the two work prices by cases | 7.7.3.2.5 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerSupply2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.7.3.2.5.4 | Supply the initial meter with b ≤ twice totalRecords and the ordinary price bound | 7.7.3.2.5 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapLowerSupply2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
@@ -450,6 +453,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.8.5.5.12.17.5 | Select UpperScreen costs and answer in screened and finishScreen | 7.8.5.5.12.17 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 7936f0a9d SignLogOfferMask2752.lean | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +135 B · upper screening name repair 7936f0a9d |
 | 7.8.5.5.12.18 | Derive the owner status from the answer and owner table | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerBody2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.19 | Obtain an upper selection or Again with the updated pad and slot bounds | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWin2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.8.5.5.12.19.1 | Use the upper callback index in the rank equality | 7.8.5.5.12.19 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 8d836b54b SignLogOfferBody2752.lean | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +27 B · offer index vs follow8 8d836b54b |
 | 7.8.5.5.12.20 | Iterate the ordered upper callbacks through a winning prefix | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWalk2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.21 | Obtain Done on a winning owner callback under the actual carry and answer | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/w2-a5-integrate f46b0ab4f SignLogOwnerOrdered2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.21.1 | Distinguish ordinary callback completion from a refused return with preserved memory | 7.8.5.5.12.21 | 5 | w2 | med | S | bramcohen/w2-a5-integrate f3084896a SignLogCapIssueRefused2752.lean | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +53 B · callback completion qualification f3084896a |
