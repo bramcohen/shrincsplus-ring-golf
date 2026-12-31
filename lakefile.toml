@@ -3383,6 +3383,8 @@ globs = [
   "HT3WorkspaceGroup",
   "HashCallPositive",
   "HashSwap",
+  "HeavyCuts2752",
+  "HeavyCutsW16Q29J36",
   "High",
   "HighBands",
   "HighBandsKeyed",
