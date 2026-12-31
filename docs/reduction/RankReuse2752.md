@@ -83,3 +83,20 @@ Estimate 16,000 raw B saved from the two repeated proof bodies after
 allowing for wrappers. This is within the repeat screen of ProofBudget.
 Check both kinds of instance separately and inspect axiom reports for
 both declarations in both namespaces.
+
+## Import replay
+
+At 669eb88f6 the joint trial removes 66,127 raw bytes from the four
+edited modules and leaves only R7N outside the earlier closure.
+The [two-root inventory](SPorts2752.md) moves from 8,695 modules at
+53,042,366 B to 8,694 at 52,925,207 B. The 117,159 B difference
+includes the earlier 100,596 B. The absolute gap is still large.
+These are source measurements before pruning. The new Lean proofs
+are queued and no build credit is taken.
+
+Run `python3 -I -B docs/reduction/scripts/RankReuse2752.py DIR` with
+graph.tsv and sizes.tsv from the ResidualMix snapshot. For suffixes
+6, 7, 8 and 8N, place the trial's Uniform2752FinalPProductStepsR
+file under rank in DIR, named by suffix alone with extension .lean.
+The comparison substitutes the four measured file lengths and their
+import lists, then traverses both security roots.

@@ -10,11 +10,12 @@ import sys
 NET_CREDIT = (13125-10373)/100/16
 assert NET_CREDIT == 1.72
 
-def process_cost(original, packed):
+def process_cost(original, packed, gross=9.40):
     assert 0 <= packed <= original
-    return 9.40*original - NET_CREDIT*(original-packed)
+    return gross*original - NET_CREDIT*(original-packed)
 
-PER_FILE = process_cost(16,1)/16
+CONTROL_GROSS = (131.25 - (95.77 - 27.85))/17
+assert abs(67.92 + process_cost(17,1,CONTROL_GROSS) - 103.73)<1e-8
 
 
 DIGEST = {
@@ -93,7 +94,8 @@ def operation(k):
     return 'Wire'
 
 
-def estimate(root, steps):
+def estimate(root, steps, gross=9.40):
+    per_file = process_cost(16,1,gross)/16
     refs = defaultdict(list)
     for c,n,h,b,z,d,t,g in load(root,'refs'):
         refs[c].append((int(z)/int(d),float(t)/int(d),float(g),int(z)/int(b),int(d),n))
@@ -104,7 +106,7 @@ def estimate(root, steps):
         calibration.append((c,len(group),sum(decls),median(ratio),median(decls),names[len(names)//2]))
         for level,q in zip('SML',(.50,.75,.90)):
             b = quantile(size,q)
-            t = quantile(cpu,q)+PER_FILE/median(decls)
+            t = quantile(cpu,q)+per_file/median(decls)
             rates[c,level] = (round(b),round(t,3),round(quantile(rss,.95),2))
     ids = {k for k,v in steps.items() if v[3] in ('3','4','5')}
     parents = {v[2] for v in steps.values()}
@@ -145,7 +147,7 @@ def estimate(root, steps):
         files,layout,proofs,clipped,g = OPERATIONS[op]
         units = {'S':1,'M':2,'L':4}[v[6]]*(.5 if k in parents else 1)
         b = round(layout*units/proofs)
-        t = (clipped+(0 if op=='Cache' else PER_FILE*files))*units/proofs
+        t = (clipped+(0 if op=='Cache' else per_file*files))*units/proofs
         code = ('G' if v[3]=='5' or section==5 else 'R')+'-'+op
         if k.startswith('6.1.3.2.'):
             b = round(int(v[-4])*15297/16535)
@@ -163,14 +165,14 @@ def estimate(root, steps):
             c='R'
         b0,t0,g0 = rates[c,'S']
         if t=='None':
-            cpu = z/b0*(t0-PER_FILE/median(r[4] for r in refs[c]))
+            cpu = z/b0*(t0-per_file/median(r[4] for r in refs[c]))
             g = g0
             src = 'R' if c!='R' or n.startswith('Reader') else 'G'
         else:
             cpu = float(t)
             src = 'M'
         stats[src]+=1
-        cpu += PER_FILE
+        cpu += per_file
         # Existing numeric family prices include these checks. Retain a
         # separate diagnostic total for the replacement calculation.
         if c in ('A','H'):
@@ -193,7 +195,7 @@ def estimate(root, steps):
     # Unresolved imports. Also reserve the announced reader patch once.
     other = [(int(r[6]),float(r[8])) for r in modules if r[4]=='X' and r[8]!='None']
     ledger['imports'][0] += 22*median(z for z,t in other)+202
-    ledger['imports'][1] += 22*(median(t for z,t in other)+PER_FILE)
+    ledger['imports'][1] += 22*(median(t for z,t in other)+per_file)
     prices = load(root,'price')
     residual = sum(float(t) for n,h,c,t in prices if c in ('1','3'))
     return tags,ledger,counts,stats,rates,calibration,residual
@@ -209,7 +211,7 @@ def tariff_check(root):
     print('Tariff split', sum(int(r[2]) for r in data), round(cpu,2), peak)
 
 
-def totals(result):
+def totals(result, gross=9.40):
     tags, cost, counts, stats, rates, calibration, residual = result
     # Shared sensitivity rank at 5%, 50% and 95%. Full costs include
     # a serial export and a separate serial comparator traversal.
@@ -222,7 +224,7 @@ def totals(result):
         core = (46911215-12288)*(1-dead)*(1-layout)+12288
         fixed = 114442.56-11623/2+7199.76-1325.22+2*(1348.24,1448.12,1799.90)[i]
         # Keep the partial last bundle in the process count.
-        extra = residual + process_cost(9277,(9277+15)//16)
+        extra = residual + process_cost(9277,(9277+15)//16,gross)
         base = fixed*(.86,1.,1.4)[i] + extra*(.55,1.,2.0)[i]
         paper = cost['paper']
         written = cost['written']
@@ -411,6 +413,11 @@ if __name__ == '__main__':
         raise ValueError('totals')
     print(headline(result))
     print(result[2],result[3],result[4],result[5])
+    if '--paired' in sys.argv[2:]:
+        alternate = estimate(Path(sys.argv[1]),steps,CONTROL_GROSS)
+        checks = totals(alternate,CONTROL_GROSS)
+        assert checks[4]==totals(result)[4]
+        print('Control gross sensitivity',CONTROL_GROSS,'CPU',checks[7][1],'wall',checks[8][1])
     if '--reach' in sys.argv[2:]:
         reach(Path(sys.argv[1]), steps)
     if '--support' in sys.argv[2:]:

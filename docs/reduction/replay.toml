@@ -2161,3 +2161,7 @@ missing = "The residual ledgers and 16027 pinned source files are external input
 note = "RouteMenu2752.md"
 line_count = 15
 sha256 = "a5ef8e06a5db53af1af1930c652f55bca719e3d920a4fefb656b9af52952aa8b"
+
+[RankReuse2752]
+note = "RankReuse2752.md"
+missing = "The two-root graph, source sizes and four trial modules are external inputs"

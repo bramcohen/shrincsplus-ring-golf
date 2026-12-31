@@ -209,6 +209,14 @@ observed. Do not infer a universal process cost or peak-memory credit.
 The central estimate moves from 201,512 to 323,536 CPU s and from
 157,256 to 250,078 wall s. Source prices are unchanged.
 
+As a sensitivity check, pass `--paired` to the replay. Charge
+63.33/17 = 3.725294 s per original file over clipped body, retaining
+the same 1.72 s net credit. This reproduces the merged control exactly,
+since 67.92 + 63.33 − 16 × 1.72 = 103.73. Under this extrapolation
+the central scenario would use 227,355 CPU s and 176,915 wall s.
+This changes only process terms, leaving measured gross rates intact.
+Even this alternative exceeds the wall limit by 140,915 seconds.
+
 ## CPU and uncertainty
 
 Start with the partial 114,442.56 CPU s scenario. Apply the G2
