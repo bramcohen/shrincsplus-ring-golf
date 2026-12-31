@@ -574,5 +574,30 @@ theorem agreementOfShots
 #print axioms agreementOfShots
 end SignedRow
 
+namespace SignedRow
+open PopulationScope
+variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
+    {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] [Nonempty R]
+    {keys : ProbComp J} (Q : ℕ)
+    (rows : Member F T a (domain a Q) R → SignedRow Supplier.Var)
+    (rules : RawTable → Coins → BaseRules)
+
+theorem selectedOfShots (rep : T.Represents keys)
+    (room : Room (selectedRows Q rows rules) Q (sites a Q))
+    (traceOK : TraceReady rows)
+    (h : ∀ t, let s := returnSource rows rules (bank a Q) Q t
+              s.ShotTransfer (domain a Q) ∧ s.HeadAgreement (domain a Q)) :
+    ∃ (b : LocalPool (Rows T a (domain a Q) R) (domain a Q) (Q-6) →
+          Half → Half → Tables (domain a Q))
+      (u : PoolReadout (installedDraw (selectedRows Q rows rules) Q (sites a Q) b)
+        a (sites a Q) (Replicas (selectedRows Q rows rules) Q (sites a Q))),
+      PoolBounds (scanInput (returnInput rows rules (bank a Q) Q))
+        rules (bank a Q) Q (sites a Q) b (trials a Q) u :=
+  selectedPopulation Q rows rules rep room traceOK
+    (agreementOfShots rows rules (bank a Q) Q h)
+
+#print axioms selectedOfShots
+end SignedRow
+
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
