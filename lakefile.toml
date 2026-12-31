@@ -2189,6 +2189,8 @@ globs = [
   "EveryMessageReadback",
   "EveryMessageUniv",
   "ExactBit",
+  "ExactMaskPatch2752",
+  "ExactMaskReplay2752",
   "ExecCostSound",
   "ExecSimCap",
   "ExecuteHashCycles",
