@@ -60,3 +60,17 @@ Run scripts/NonceFreshKernel2752.py with the builds directory and the timing tab
 Compare all axiom report lines with multiplicities, also recording order. Refuse unexpected axioms and incorrect report counts. The first run on timing table 9c7c2a12f7cf292db467935196b8da1299f1726c1cb68adda785cd3a702e4e29 verified the two transformations in all three bundles and read all 147 original reports. No profiler pair recorded at that snapshot. Output SHA256 53aa504b6d57ccbebde3b58c7d82d1e6a1e0682c204b4af5c23726b345fcc598.
 
 For W22.I21 the same timing snapshot gives 63 additional exact matches over I16, replacing the earlier 38 above. The clipped sum is 28.48 s with 7860 unknowns. Increment SHA256 883c187c0dca1d8a06afee3fcffc142e16a012d417e044d1158c4be05ceb1aa5. The completed amineowner6 job had two timed dependencies, nine blocked modules and two failures, SignLogOwnerRing2752 and SignLogInstalledRows2752. Exclude both failures.
+
+## Full profiler controls
+
+The three P-20261231T051304-primary-prof jobs passed at 476ba3f8db. All 147 axiom reports matched the original unprofiled reports line for line in order. CPU difference is full profiler CPU minus unprofiled CPU. The last two columns are cumulative Lean profiler timers in seconds.
+
+| Bundle | User | System | CPU | Real | RSS bytes | CPU difference | Elaboration | Type checking |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| B003 | 105.64 | 6.56 | 112.20 | 118.26 | 7157219328 | +8.47 | 113 | 113 |
+| B032 | 65.84 | 8.07 | 73.91 | 106.99 | 7149453312 | +16.24 | 62.8 | 13.7 |
+| B009 | 558.47 | 21.01 | 579.48 | 627.17 | 6395379712 | +49.58 | 616 | 694 |
+
+Combined full CPU was 765.59 s versus 691.30 s unprofiled. This comparison includes run variability. Lean 4.33.1 Elab/Tactic/Decide.lean calls mkAuxLemma synchronously in doKernel. AddDecl.lean profiles checking when adding declarations. A single operation can contribute to nested timers. B009 accumulated more checking seconds than elapsed seconds. Do not add these timers or use them to infer a CPU share.
+
+Timing SHA256 dccebfcae22c4f6606469bb7e6de65f6a0fa5c74c4242188c2afe56b610fed19. NonceFreshKernel2752.py output 44b0392352f6ab226db884fad58b4694fb36ea05234d938e51b500b5558ce24f with all full controls and no skip probes. Increment e67789a642cb3d931330577350ebc47bcbd4238d1b91cdbe730e2b9684bf9c6c replaces previous snapshots with 86 additional exact matches over I16, 31.62 clipped seconds and 7837 unknowns. Exclude capsplit4, which failed with a memory exception in Uniform2752FinalPProductScalarCellsE at 16777461760 B and 1253.27 CPU s.
