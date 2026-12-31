@@ -66,6 +66,14 @@ for k in (fusion, all_three):
     net = sum(size[n] for n in lost[k]) - reserve
     print('reserve', k.__name__, net, round(net * ratio), gap - round(net * ratio))
 
+for k in (500, 501, 502, 503, 511, 512, 513, 523, 900):
+    assert f'Uniform2754RimArithmeticScaleAdaptiveCompact{k}' in lost[fusion]
+reserve += 468165 + 576000 + 222582
+assert reserve == 3264716
+for k in (fusion, all_three):
+    net = sum(size[n] for n in lost[k]) - reserve
+    print('eight rows', k.__name__, net, round(net * ratio), gap - round(net * ratio))
+
 from math import comb
 # Compare coefficients of X^a Y^b in two consecutive binomial translations.
 for h in range(29):

@@ -31,6 +31,34 @@ scenario. It assumes all five discounts were taken together.
 Check their actual scope, signer reach and replacement proof cost
 on an integrated tree before claiming any credit.
 
+## Decision table after checking the remaining overlaps
+
+**Use this eight-row sensitivity in place of the five-row estimate
+above.** The earlier comparison omitted 10.8.32, worth 468165 B
+from Fresh28 above S9, and 10.8.23 plus 10.8.35, worth 576000 +
+222582 B on the nine ScaleAdaptiveCompact modules. All nine and
+Fresh28 are in the Fusion removal set. In particular all 3480
+entries of the eight active degree-28 triangles can be recovered
+from degree 34 by dropping the last six entries of the matching
+rows and dividing by (1020 · 32400)^6. This is the already priced
+shared-grid route, not an extra saving.
+
+The eight reserves sum to 3264716 B. This leaves 2666112 raw B
+on Fusion and 4503980 on the union before transferring fractions.
+The individual estimates assume a free substitute and unchanged
+reach elsewhere. They are ceilings for this particular scenario.
+
+| Route | Best identified replacement | Planned saving B | Change in candidate μG | Closed-form assessment |
+|---|---|---:|---:|---|
+| PairedLow with Profile | Direct charge bound or payDirect from 66 Beyond bounds | 1039204 | 0 or −11369672381/75500000 | No uniform proof located |
+| PairedHighQ | Direct largeBill bound or original from Endpoints | 228367 | 0 or −4860823507/151000000 | Endpoint certification open |
+| Fusion | [Integral moments](FusionMoments2752.md), 108 equalities and 51 upper bounds | 1838807 | 0 | Exact formula, direct expansion too large |
+| Union | All zero-loss alternatives, round once | 3106377 | 0 | Remaining gap 24449597 B |
+
+[The interval test](FusionIntervals2752.md) saves only 4137 bits
+of arithmetic width in a hypothetical exact certificate. Keep all
+three ports until a cheaper substitute has a checked consumer.
+
 ## Low and high bills
 
 [PairedBudget](PairedBudget2752.md) proves the price conversions and
