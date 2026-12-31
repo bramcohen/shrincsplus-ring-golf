@@ -73,8 +73,10 @@ theorem taggedStep (c : Matched.Blocks im b) (pc : s.pc = loc b 324)
           by rw [fixed .x18 (by decide),query.right]; exact v.fields.right j live⟩
       have tags : SameLabels t := by
         have equal := query.equal
-        simp only [TopCombine.label,TopCombine.pointed,v.cur.left,v.cur.right,
-          BitVec.add_zero,TopBatch.word_read] at equal
+        simp only [TopCombine.label,TopCombine.pointed,v.cur.left,v.cur.right] at equal
+        rw [show w (g.row i) + 0 = w (g.row i) from BitVec.add_zero _,
+          show w (g.col j) + 0 = w (g.col j) from BitVec.add_zero _,
+          TopBatch.word_read s (g.row i),TopBatch.word_read s (g.col j)] at equal
         rw [SameLabels,fixed .x17 (by decide),fixed .x18 (by decide),query.left,query.right]
         have memEq := same.trans query.mem
         simpa only [TopCombine.read,MachineState.getWord32,MachineState.getMem,memEq] using equal
