@@ -21,20 +21,11 @@ inactive low ring cells and the normalized quarterExam disjunct
 at present active quarters as in ReaderPhysicalNormalizedSource
 d8f0aeca2. Take scanInput of this row with its held top reads
 and pair. Keep both disjuncts on both constructions below.
-Apply sourceRows to these sources. Calling grantSource here
-would rebuild the cache. Use the resulting rows in place of
-scanRows in returnSource. Compute that source first, then
-install the selector and rows in the signing field using
-returnInput. Rebuild with these signing fields while keeping
-the ordinary columns and frozen data fixed. This preserves
-the inputs and seed, the signing pair and salt. In compiled
-the root cells and tree use the pair and ordinary hash, so
-the compiled menu is unchanged. The reply installed through
-signing is allowed to differ. Fits existentially accepts this
-actual signing witness. Use the original signing field in
-Source.prior to conclude PriorNode for the installed signing.
-The update commutes with MenuSource.build since only the
-input is changed by build.
+Set signing.selector to none and signing.rows to the routed
+catalog, preserving the pair and salt as in NoncePanelPrior.
+Apply sourceRows to these sources. Calling grantSource would
+rebuild the cache. Since compiled uses the pair and ordinary
+hash for the root cells, the compiled menu is unchanged.
 
 Use scanOptional on the rebuilt rows by its proof body.
 The held predicate of scanInput is still a disjunct of both
@@ -42,9 +33,8 @@ keep and fixed through cache installation, point update and
 compiled's addition of root cells. Use attachedExpanded and
 lastKeeps on the new rows and installedCoeff at this very
 member. Applying getD to TopReplay.optional gives scanAt.
-Thus the body of returnPrior applies with this scan, runMatch,
-activeTop, fitted and the produced ReturnAgreement. These
-arguments are uniform in the fallback.
+Apply issue_advance from NoncePanelPrior at runMatch for the
+writer. These arguments are uniform in the fallback.
 
 Choose b and u together by poolReadout on
 these rows with Room. Apply destinationAt, secretAt and
@@ -64,8 +54,8 @@ two-trial premise. No synthetic Fill is assumed.
 
 Fix the resulting rows, b and idx = u.index. At the final call
 of SignedRow.runGrid in ReaderInstalledRunGrid2752 keep trace,
-trialOff, the destination rewrite, actualCommon, grid and advance
-verbatim. The scan, prior, site and message hypotheses are those
+trialOff, the destination rewrite, actualCommon and grid
+verbatim. Replace advance by issue_advance. The scan, prior, site and message hypotheses are those
 of 5.2.2, 5.6 and 5.1.2. Build the RunGrid constructor as in
 assembleGrid through sourceRow and installedPay. Use packetPlace
 as loc. For facts, take the marked source choices in that proof.
@@ -110,11 +100,6 @@ the first projection and the old First witnesses of AtSource.
 classified constructs kept via keptEarlier and supplies observe
 using noNewSeed. These conditional Lean consumers remain applicable.
 
-In contrast transfersOfShots takes ShotTransfer. Its two makeShot
-calls alone give no transport of success. Supply that implication
-by the last section of NonceControlAudit starting at l.offer.
-For produced receipts reduce the byte goal with Shared.sameBytes
-after the two traces have been obtained as in NonceHeadAssembly.
-Keep the salt and blocked-stage part of returnsOfShots unchanged.
-This is a specialization of the byte argument. It does not give
-HeadAgreement for all arbitrary receipts.
+The separate transfer through returnsOfShots and HeadAgreement
+would supply a different selector. Use the reached writer above
+for the actual priced service.

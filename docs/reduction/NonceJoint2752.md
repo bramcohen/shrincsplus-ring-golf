@@ -24,14 +24,12 @@ predicate is not an input to this specialization.
 Use the direct sourceRows of NonceSplice with the release of
 NoncePriorRelease and the accepted mask of ReaderMaskPlan.
 Use the normalized controls of ReaderNormalizedStart §§3–5.
-At each return source supply ShotTransfer by the final section
-of NonceControlAudit, starting at the actual receipt, and replace
-HeadAgreement by the produced version in NonceHeadAssembly.
-At its use in returnsOfShots obtain the two traced records before
-comparing the bytes. Use these proofs for ReturnAgreement.
+Set signing.selector to none on every member, with the
+routed rows of ReaderLookupSupport §§10–11. Use the reached
+writer issue_advance of NoncePanelPrior on the priced panel.
 Use poolReadout with Room once on these final rows. Keep
 the same fallback b and readout u throughout. At that pair use
-the scan and prior proofs and the inactive count specialization
+the scan and active writer proofs and the inactive count specialization
 of NonceSplice. With rep apply unusableMass on those rows and b.
 Finish with ReaderAllowance.inputs on the two resulting bounds
 as in the final line of readerPopulation. This bypasses the old
