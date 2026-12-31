@@ -9835,6 +9835,7 @@ globs = [
   "Uniform2752Network",
   "Uniform2752NetworkClash",
   "Uniform2752Node",
+  "Uniform2752NonceAcrossBucket",
   "Uniform2752NonceAcrossBudget",
   "Uniform2752NonceAcrossDeep",
   "Uniform2752NonceAcrossIndex",
