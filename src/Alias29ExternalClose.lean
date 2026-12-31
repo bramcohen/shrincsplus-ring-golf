@@ -26,18 +26,5 @@ theorem headerOK : HeaderBound := by
   unfold header amount
   rw [umean_mul_left]
   exact mul_le_mul_of_nonneg_left (Event.detached k n) (Load.capPos k)
-theorem byTicket {r : ℚ} (h : (w,r) ∈ AllRows.rows)
-    (low : 380688 ≤ q) (edge : w.lo ≤ q ∨ w = tightG) (hw : w ∈ tightTable) (hi : q ≤ w.hi)
-    {a d : ℚ} (total : a+d ≤ 22400) (hd : d ≤ 3200)
-    (mean : g.sumFee Load.linearFee ≤ 40000/10^6)
-    (reg : g.sumFee Load.directFee + reserve ≤ a/10^6)
-    (hc : c.pooledCost + 2/10^16 ≤ d/10^6)
-    (nx : ∀ k n b, 0 ≤ x.score k n b) (ny : ∀ k n b, 0 ≤ y.score k n b)
-    (localPrice : ∀ k n b, regular k n b ≤ x.score k n b + y.score k n b)
-     :
-    ∃ p : ℚ, risk ν G adv q (2^40) ≤ ENNReal.ofReal (p:ℝ) ∧
-      CellChoice.Prefix.loaded q p ≤ q*(1/2^127) := by
-  exact sufficient ν keys adv q w x y h low edge hw hi total hd mean reg hc nx ny localPrice headerOK
-#print axioms byTicket
 end
 end Short2755.Primary.RootGame.Alias29.External

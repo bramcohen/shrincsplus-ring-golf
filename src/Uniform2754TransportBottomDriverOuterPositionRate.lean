@@ -30,45 +30,9 @@ namespace Outer
 namespace Joint
 namespace Adaptive
 variable {P : Type} [Fintype P] [DecidableEq P] {n : ℕ} (ok : P → Finset Table)
-    (z : P → (P → Table) → Config) (blank : Table) (d : Tape n)
-
+ (z : P → (P → Table) → Config) (blank : Table) (d : Tape n)
 def price (r : P → Table) (i : Fin n) :=
-  if ∃ p, debit ok z blank d p r i then Probe.ceiling else 0
-theorem togetherAt (r : P → Table) (trace : Fin n → ℕ) (same : SameTrace ok z blank d r trace)
-    (distinct : Function.Injective fun p => (frozen z blank p r).pos) :
-    (∑ p, rent ok z blank d p r) ≤ ∑ i, price ok z blank d r i := by
-  have nn : 0 ≤ Probe.ceiling := Action.middlePair.ni
-  refine le_trans ?_ (one_per_tick Probe.ceiling (fun p i => debit ok z blank d p r i)
-    (unique ok z blank d r trace same distinct) (price ok z blank d r) ?_ ?_)
-  · apply sum_le_sum
-    intro p _
-    rw [rent]
-    split
-    · rename_i live
-      apply atPrice
-      · intro i; split; exact nn; exact le_rfl
-      intro i a e
-      rw [if_pos (show debit ok z blank d p r i from ⟨live,a,e⟩)]
-    exact sum_nonneg (fun i _ => by split; exact nn; exact le_rfl)
-  · intro i; unfold price; split; exact nn; exact le_rfl
-  intro p i h
-  rw [price,if_pos (show ∃ p, debit ok z blank d p r i from ⟨p,h⟩)]
-theorem adaptive_mean (k : P → Prop) (aligned : ∀ p r, (z p r).good = ok p)
-    (traces : ∀ r, vector ok r = k → ∃ trace, SameTrace ok z blank d r trace)
-    (distinct : ∀ r, Function.Injective fun p => (frozen z blank p r).pos) :
-    (∑ r ∈ fiber (vector ok) k, loss ok z blank d r) / (fiber (vector ok) k).card ≤
-      (∑ r ∈ fiber (vector ok) k, ∑ i, price ok z blank d r i) / (fiber (vector ok) k).card := by
-  refine conditional ok k (loss ok z blank d) (fun r => ∑ i, price ok z blank d r i) ?_
-  refine (atMost ok z blank d k aligned).trans ?_
-  apply RootGame.mono
-  intro r
-  unfold only
-  split
-  · rename_i h
-    obtain ⟨trace,same⟩ := traces r h
-    exact togetherAt ok z blank d r trace same (distinct r)
-  exact le_rfl
-#print axioms adaptive_mean
+ if ∃ p, debit ok z blank d p r i then Probe.ceiling else 0
 end Adaptive
 end Joint
 end Outer

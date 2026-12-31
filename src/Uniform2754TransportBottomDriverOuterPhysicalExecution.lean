@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterPhysicalCancellation
+import Uniform2754TransportBottomDriverOuterPhysicalReceipts
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
 open Windows RateAudit Finset Counter92
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -14,7 +14,7 @@ open _root_.Alias29.U2754.Digest (Answer Carry Ticket Place odds oneDraw exactDr
 open CellChoice.Build
 open KeyTail
 open Distinct Reentry Reentry.Ledger2754 Coverage Credit Shared Grid.Join.CoverageSplit Moment AllRows Gain CellChoice.Prefix
-open Wide.Scan2754 (Input event event_mono collect gathered collect_start atPlace marginal_eq)
+open Wide.Scan2754 (Input event event_mono collect gathered)
 open Final2754
 open ShrincsGolf (Message)
 open Projection
@@ -34,9 +34,9 @@ open _root_.Uniform2754.Compiler.Tape (gate)
 set_option backward.isDefEq.respectTransparency false
 
 open Stopped.Reader
-open _root_.Uniform2754.Compiler.Tape (fair meanOf)
+open _root_.Uniform2754.Compiler.Tape (fair)
 
-open _root_.Uniform2754.Compiler.Tape.Outer.Joint.Services (mean mean_nn Family)
+open _root_.Uniform2754.Compiler.Tape.Outer.Joint.Services (Family)
 open _root_.Uniform2754.Compiler.Tape (fair)
 variable {E : Type} [Fintype E] (ξ : Law E) (dec : E → BitVec 256 → Option Answer) (x : E → Scene)
 
@@ -48,9 +48,6 @@ set_option linter.constructorNameAsVariable false
 variable {Q : ℕ} (p : E → Basis) (f : Failures) (v : E → Dispatch Q)
 local notation "StepTape" => _root_.Uniform2754.Compiler.Tape (Q-2)
 
-def surcharge (e : E × FibTab) (r : Starts) (H : DigTab) (T : Table) (d : StepTape) : ℚ :=
-  if h : usable f then directDebit (originalScenes (f:=f) p) Q (fun e => (v e).applyAt)
-    h (fun e => (p e).t) e.1 r T d e.2 H else 1
 def clear (e : E × FibTab) (r : Starts) (H : DigTab) (T : Table) (d : StepTape) :=
   let δ := config ((p e.1).scene f).game
   let z := (v e.1).applyAt T
@@ -70,30 +67,6 @@ structure Execution (e : E × FibTab) (r : Starts) (H : DigTab) where
     ∀ T ∈ S, ∀ d : StepTape, ∀ W ∈ S, Coupled c ss T d W → ¬x.tag g r H T d →
       clear p f v e r H T d → x.wins sk oracle W →
       OutsideOK c ss T d sk (oracle W) ∧ ¬ Certified c ss Q sk oracle T d W
-def supply (a : ∀ e r H, Execution p f v e r H) (e : E × FibTab) (r : Starts) (H : DigTab) :
-    (plan v e).Inputs ((p e.1).scene f).game r H where
-  sk := (a e r H).sk
-  oracle := (a e r H).oracle
-  valid := (a e r H).valid
-  fee := surcharge p f v e r H
-  nn T d := by
-    unfold surcharge
-    split
-    · exact debit_ge _ _ _ _ _ _ _ _
-    · exact zero_le_one
-  compare := by
-    intro R k
-    have cmp := (a e r H).compare R k
-    dsimp only at cmp ⊢
-    generalize chunk (plan v e).status R k = S at cmp ⊢
-    intro T t d W w cp n u
-    refine cmp T t d W w cp n ?_
-    unfold surcharge at u
-    split at u
-    · rename_i h
-      exact ⟨h,clean h (p e.1).t (config ((p e.1).scene f).game) r (Q-2) (direct ((v e.1).applyAt T) Q T d (sampled ((v e.1).applyAt T))) e.2 H u⟩
-    exact (lt_irrefl _ u).elim
-#print axioms supply
 
 end Fresh
 end

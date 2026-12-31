@@ -30,45 +30,12 @@ namespace Outer
 namespace Joint
 namespace Services
 variable {sz : Sizes} {D K A : Type} {n : ℕ}
-theorem dropped (p : Place) (x y : Panel sz) (h : ∀ q, q ≠ p → x q = y q) :
-    omitRow x p = omitRow y p := by
-  funext q
-  by_cases e : q = p
-  · subst q; simp only [omitRow,Function.update_self]
-  simp only [omitRow,Function.update_of_ne e,h q e]
 variable (c : Common sz) (ss : Place → Spec sz) (d : Tape n)
 def assemble (r : Place → Table) : Panel sz := fun p => entry c (ss p) p (r p) d
 def family (p : Place) (r : Place → Table) := mounted c (ss p) p (assemble c ss d r)
 def bits (p : Place) := (core c (ss p) p).good
-theorem fitting (p : Place) (r : Place → Table) :
-    (family c ss d p r).good = bits c ss p := by rfl
-theorem freeze (p : Place) (r : Place → Table) (b : Table) :
-    Adaptive.frozen (family c ss d) b p r = family c ss d p r := by
-  have h : omitRow (assemble c ss d (Function.update r p b)) p = omitRow (assemble c ss d r) p := by
-    apply dropped
-    intro q hq
-    simp only [assemble,Function.update_of_ne hq]
-  simp only [Adaptive.frozen,family,mounted,suppliedService,h]
 def commonRun (r : Place → Table) :=
-  (joined c.fallback c.choice (assemble c ss d r)).driver c.tree
-theorem supplied (r : Place → Table) (b : Table) (p : Place) :
-    let cfg := Adaptive.frozen (family c ss d) b p r
-    ∀ y h, Run.Meets (Adaptive.machineView d cfg (r p) y h) (commonRun c ss d r) n := by
-  rw [freeze]
-  exact serves c (ss p) p (r p) d _ rfl
-#print axioms supplied
-theorem global_rate (b : Table) (k : Place → Prop) :
-    let g := family c ss d
-    let ok := bits c ss
-    let S := fiber (vector ok) k
-    (∑ r ∈ S, Adaptive.loss ok g b d r) / S.card ≤
-      (∑ r ∈ S, ∑ i, Adaptive.price ok g b d r i) / S.card := by
-  refine Adaptive.from_calls (bits c ss) (family c ss d) b d k (fitting c ss d) ?_ ?_
-  · intro r _
-    exact ⟨commonRun c ss d r,fun p _ => supplied c ss d r b p⟩
-  intro r p q h
-  exact h
-#print axioms global_rate
+ (joined c.fallback c.choice (assemble c ss d r)).driver c.tree
 end Services
 end Joint
 end Outer

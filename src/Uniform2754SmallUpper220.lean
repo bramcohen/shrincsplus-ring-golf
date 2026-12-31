@@ -22,8 +22,8 @@ def v2207 : List ℤ := eval% Generator.hintUpper 32 1 2 0 7
 theorem p2207 : page 2 2 0 7 = v2207 := by decide +kernel
 def a220 : List ℤ := eval% stack 2 [v2200,v2201,v2202,v2203,v2204,v2205,v2206,v2207]
 theorem b220 : band 2 2 0 = a220 := by
-  change stack 2 [page 2 2 0 0,page 2 2 0 1,page 2 2 0 2,page 2 2 0 3,page 2 2 0 4,page 2 2 0 5,page 2 2 0 6,page 2 2 0 7] = _
-  rw [p2200,p2201,p2202,p2203,p2204,p2205,p2206,p2207]
-  decide +kernel
+ change stack 2 [page 2 2 0 0,page 2 2 0 1,page 2 2 0 2,page 2 2 0 3,page 2 2 0 4,page 2 2 0 5,page 2 2 0 6,page 2 2 0 7] = _
+ rw [p2200,p2201,p2202,p2203,p2204,p2205,p2206,p2207]
+ decide +kernel
 #print axioms b220
 end Uniform2754.Small.Digits.Upper

@@ -21,17 +21,9 @@ local notation "T" => afterwards 7 g defer r
 
 namespace LatePair
 
-abbrev J (i : Fin 4) := ceilingDepth i
-abbrev C (i : Fin 4) := History2754.catalogue i (J i)
-def levelsAt (i : Fin 4) : Finset ℕ :=
-  if i.val < 2 then {0,2,6,14,30,62,126,254,510} else {0,4,12,28,60,124,252,508}
 
-theorem menuHeights (i : Fin 4) : heights (J i) (C i) = levelsAt i := by
-  fin_cases i <;> decide +kernel
 
-theorem extra (j : ℕ) : (Pilot.actual j).ctx.extra = 0 := by rfl
 
-#print axioms menuHeights
 
 end LatePair
 end Duty

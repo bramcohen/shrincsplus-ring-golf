@@ -67,40 +67,8 @@ open Final2754
 
 variable [Fintype Msg]
 
-theorem price_main (he : (U).law.ev (early P a u adv q w) ≤ earlyCharge a q w) :
-    Pr[detBad (event P) | detGame (config (game P a u)) adv q (2^40)] ≤
-      ENNReal.ofReal (cost P a q w : ℝ) := by
-  refine (pay (game P a u) adv q (2^40) w).trans (ENNReal.ofReal_le_ofReal ((Rat.cast_le (K:=ℝ)).mpr ?_))
-  refine (RootGame.mono _ (g:=fun i =>
-    q * (Alt131.c + _root_.Uniform2754.Calls.DigestP.acceptance P * density P a (history P a u adv q w i)) +
-      early P a u adv q w i) ?_).trans ?_
-  · intro i
-    let z := history P a u adv q w i
-    obtain ⟨l,b,_⟩ := rates (game P a u) z
-    exact add_le_add ((PrefixMean.bounds ((by decide +kernel : 0 ≤ floorQ).trans l) b q).2.1.trans
-      (mul_le_mul_of_nonneg_left (fresh P a u z) (Nat.cast_nonneg q))) le_rfl
-  rw [RootGame.add,RootGame.mul,RootGame.add,RootGame.const,RootGame.mul,density_mean]
-  exact add_le_add le_rfl he
 
-theorem choose (hi : q ≤ 2^127) :
-    ∃ w, (q > 2^48 → w ∈ tightTable ∧ w.lo ≤ q) ∧ 2^40+w.cap ≤ Weak.Nmax ∧
-      Pr[detBad (event P) | detGame (config (game P a u)) adv q (2^40)] ≤
-        ENNReal.ofReal (cost P a q w : ℝ) := by
-  by_cases small : q ≤ 2^48
-  · refine ⟨Sm.w, fun h => by omega, by decide +kernel, price_main _ _ _ _ _ _ ?_⟩
-    rw [earlyCharge,if_pos small]
-    exact short _ _ _ _ _ _ rfl small
-  obtain ⟨z,hz,l,h⟩ := tightCovered q (by omega) hi
-  have := (PrefixMean.numeric z hz).1
-  exact ⟨z,fun _ => ⟨hz,l⟩,by unfold Weak.Nmax; omega,
-    price_main _ _ _ _ _ _ (reg _ _ _ _ _ _ hz (by omega) h)⟩
 
-def weakBill {f : Failures} (h : usable f) (q : ℕ) (w : Row)
-    (t : _root_.Alias29.U2754.DigestP.Carry P) (n : ℕ) :=
-  q*(Alt131.c + _root_.Uniform2754.Calls.DigestP.acceptance P * Wide.mean (Wide.data h) (2^40+w.cap))
-    + Final2754.earlyCharge (Wide.data h) q w + (1-(tries P h t)^n)
 
-#print axioms price_main
-#print axioms choose
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P

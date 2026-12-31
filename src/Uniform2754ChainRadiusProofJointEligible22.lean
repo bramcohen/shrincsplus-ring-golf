@@ -22,21 +22,8 @@ local notation "T" => afterwards 7 g defer r
 namespace LatePair
 namespace Joint
 open Bands.Cohorts.ChainRim
-theorem pilotMask22 : ({0} : Mask) ∈ Bands.first 0 := by decide +kernel
 
-theorem pilotPossible22 : Possible 22 0 ⟨8,0,4,3,0,2,2⟩ 6 0 freq22 := by
-  constructor
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-  intro c hc
-  simp [ten] at hc
-  rcases hc with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;>
-    unfold permitted <;> decide +kernel
 
-#print axioms pilotMask22
-#print axioms pilotPossible22
 end Joint
 end LatePair
 end Duty

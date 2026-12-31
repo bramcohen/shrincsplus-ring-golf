@@ -39,22 +39,6 @@ local notation "U" => top w a u draw pg g c δ L init (n:=n)
 open Short2755.Primary.RootGame.Alias29.External.Stopped
 def charged (i : Fin n) (j : Ω) := feeAt w a u (B i j (Fin.last i.val))
 local notation "C" => charged w a u draw pg g c δ L init (n:=n)
-theorem priceCaps (i : Fin n) (j : Ω) :
-    0 ≤ C i j ∧ C i j ≤ floorQ ∧ C i j + U i j ≤ Menu.c := by
-  have lo := div_nonneg Menu.exact_limits.1 (sub_pos.mpr Menu.exact_limits.2.1).le
-  have cap : U i j ≤ Menu.m := by
-    unfold top
-    split
-    · exact le_rfl
-    exact Menu.exact_limits.1
-  have h : 0 ≤ C i j ∧ C i j ≤ Menu.Transport.Probe.ceiling := by
-    unfold charged feeAt
-    split
-    · exact ⟨le_rfl,lo⟩
-    split
-    · exact ⟨lo,le_rfl⟩
-    exact ⟨le_rfl,lo⟩
-  exact ⟨h.1,h.2.trans Menu.exact_limits.2.2.1,(add_le_add h.2 cap).trans Menu.exact_limits.2.2.2.1⟩
 variable (x : ℚ)
 structure CausalStep (i : Fin n) (p r : Frame Ω) where
   predict : Segment i sz K → ℚ
@@ -69,28 +53,5 @@ structure CausalStep (i : Fin n) (p r : Frame Ω) where
   drop : (μ).ev (fun j => p.surv j - r.surv j - p.surv j * M i j) ≤
     (μ).ev (fun j => p.surv j * output j)
 
-def causal_step (safe : pg.Safe L) (hx : Menu.c ≤ x) (i : Fin n) (p r : Frame Ω)
-    (a1 : CausalStep w a u draw pg g c δ L init x i p r) :
-    Step μ x p r where
-  g j := C i j + a1.input j
-  h j := U i j + a1.output j
-  guesses := a1.account
-  hidden j := by
-    rcases a1.spare j with h|h
-    · rw [h.1,zero_add]; exact a1.low j
-    rw [h.1,add_zero]; exact (priceCaps w a u draw pg g c δ L init i j).2.1
-  total j := by
-    rcases a1.spare j with h|h
-    · rw [h.1,h.2,zero_add,zero_add]; exact a1.both j
-    rw [h.1,h.2,add_zero,add_zero]
-    exact (priceCaps w a u draw pg g c δ L init i j).2.2.trans hx
-  outputs := by
-    have h := a1.drop
-    rw [RootGame.sub,RootGame.sub] at h
-    simp only [mul_add,RootGame.add]
-    refine (sub_le_iff_le_add'.mp h).trans (add_le_add ?_ le_rfl)
-    simp only [a1.earlier]
-    exact fixed_rate w a u draw pg g c δ L init safe i a1.predict a1.nn
-#print axioms causal_step
 end
 end Uniform2754.Compiler.Tape

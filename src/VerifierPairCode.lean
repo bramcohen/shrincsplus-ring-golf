@@ -1,8 +1,5 @@
 import VerifierLayerCode
 import PairWriteTier
-
-/-! Locate the pair constructor and its parity branch in the verifier.
-The extra two instructions test x3 after the first six slots. -/
 namespace Alias29.U2752.Verifier.Pairs
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -13,41 +10,34 @@ open LayerDraw (part partAt)
 set_option autoImplicit false
 set_option maxRecDepth 12000
 set_option maxHeartbeats 1200000
-
 shrincs_block parity := symRun {} (part 354 2) 9592 2
 shrincs_block raiseLimit := symRun {} (part 369 1) 9652 1
-
 def extra (l : Fin 4) := if oddRow l then 1 else 0
 def cost (l : Fin 4) := cycles l 0 + 2
-
 theorem sixAt (odd : Bool) : CodeAt image 9232 (blocks odd 0 6) := by
-  cases odd <;> exact partAt 264 90 (by decide)
-
+ cases odd <;> exact partAt 264 90 (by decide)
 theorem paddedAt (l : Fin 4) :
-    CodeAt image (if oddRow l then 9600 else 9652) (blocks (oddRow l) 6 (extra l)) := by
-  unfold extra
-  cases oddRow l
-  · exact partAt 369 0 (by decide)
-  · exact partAt 356 13 (by decide)
-
+  CodeAt image (if oddRow l then 9600 else 9652) (blocks (oddRow l) 6 (extra l)) := by
+ unfold extra
+ cases oddRow l
+ · exact partAt 369 0 (by decide)
+ · exact partAt 356 13 (by decide)
 theorem layout (l : Fin 4) :
-    6 + extra l = slots l 0 ∧
-    97 + (blocks (oddRow l) 6 (extra l)).length = cost l ∧
-    bump (if oddRow l then 9600 else 9652) (blocks (oddRow l) 6 (extra l)).length = 9652 := by
-  revert l
-  decide +kernel
-
+  6 + extra l = slots l 0 ∧
+  97 + (blocks (oddRow l) 6 (extra l)).length = cost l ∧
+  bump (if oddRow l then 9600 else 9652) (blocks (oddRow l) 6 (extra l)).length = 9652 := by
+ revert l
+ decide +kernel
 theorem branch {s : MachineState} {l : Fin 4} (pc : s.pc = 9592)
-    (count : s.getReg .x3 = BitVec.ofNat 64 (layer l.val).plain) :
-    Steps image s 2 2 (parity.res.toState s) ∧
-    (parity.res.toState s).pc = (if oddRow l then 9600 else 9652) ∧
-    RegsPreserved [.x5] s (parity.res.toState s) := by
-  refine ⟨symRun_sound parity (partAt 354 2 (by decide)) s pc trivial,?_,
-    SymState.regsPreserved (st := parity.res.st) (by decide) s _⟩
-  change (if (s.getReg .x3 &&& 1#64) == 0#64 then (9652 : Word) else 9600) = _
-  rw [count]
-  rcases shape l with ⟨p,_,odd⟩|⟨p,_,odd⟩ <;> rw [p,odd] <;> rfl
-
+  (count : s.getReg .x3 = BitVec.ofNat 64 (layer l.val).plain) :
+  Steps image s 2 2 (parity.res.toState s) ∧
+  (parity.res.toState s).pc = (if oddRow l then 9600 else 9652) ∧
+  RegsPreserved [.x5] s (parity.res.toState s) := by
+ refine ⟨symRun_sound parity (partAt 354 2 (by decide)) s pc trivial,?_,
+  SymState.regsPreserved (st := parity.res.st) (by decide) s _⟩
+ change (if (s.getReg .x3 &&& 1#64) == 0#64 then (9652 : Word) else 9600) = _
+ rw [count]
+ rcases shape l with ⟨p,_,odd⟩|⟨p,_,odd⟩ <;> rw [p,odd] <;> rfl
 #print axioms sixAt
 #print axioms paddedAt
 #print axioms layout

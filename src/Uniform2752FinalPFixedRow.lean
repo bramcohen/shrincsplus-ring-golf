@@ -1,8 +1,12 @@
 import Alias29ColumnStopped
 import Uniform2752FinalPWindow
-import Uniform2752FinalPEarly
-import Uniform2752FinalPRowTape
+import Uniform2752FinalPMarks
+import Uniform2752FinalPAverage
+import Uniform2752FinalPMeanCap
 import Uniform2752FinalPInterval
+import Uniform2754FinalPStrong
+import Alias29ExternalLedger
+import Uniform2752FinalPRowTape
 import Uniform2754FinalPReplay
 import Uniform2754FinalPLocal
 /-!
@@ -69,52 +73,8 @@ local notation "T" => (fun k => Wide.Scan2754P.Input.t (Spec.toInput (u k)))
 local notation "Ix" => Space G adv q (2^40) w
 local notation "Tr" => trial ν G adv q (2^40) w
 
-/-- The `hF` of `Draw2754P.Window.bound` for the trial of `ν`, `u`, `adv`, `q`, `w`. -/
-def HeaderForecast (R : ℚ) : Prop :=
-  ∀ y' : Place → Ix → ℚ, (∀ j, (Tr).tape.ev (y' j) ≤ ν.ev fun k =>
-      batch (Draw2754P.conditionalDraw P (M k) (T k)) (Draw2754P.readHeader P (M k) j)
-        (2^40+w.cap) (fun _ => 0) default) → (Tr).tape.ev (sumAt y') ≤ R
 
 
-theorem fixedRow {H : ℕ} (hE : MeanCapEnds H) (hK : InScanH H P) (cap heavy lin R : ℚ)
-    (hv : Draw2754P.Funded.ValidAt P cap heavy lin) (R0 : 0 ≤ R)
-    {a d : ℚ} (L : External.Ledger actualLaw largeLaw a d)
-    (total : a+d ≤ cap) (hd : d ≤ heavy)
-    (mean : Draw2754P.ratio P*actualGrid.sumFee Load.linearFee ≤ lin/10^6)
-    (regular : Draw2754P.ratio P*actualGrid.sumFee Load.directFee + R ≤ a/10^6)
-    (high : Draw2754P.ratio P*(actualHeavy.pooledCost + 2/10^16) ≤ d/10^6)
-    (hF : HeaderForecast P ν u adv q w R)
-    {r : ℚ} (h : (w,r) ∈ AllRows.rows)
-    (low : 380688 ≤ q) (edge : w.lo ≤ q ∨ w = tightG) (hw : w ∈ tightTable) (hi : q ≤ w.hi) :
-    Stopped.splitBill ν G adv q (2^40) w ≤ allowanceAt q := by
-  let box : Draw2754P.Window P Whole Ix K q (Stopped.splitBill ν G adv q (2^40) w) :=
-    ⟨Tr,w,r,h,edge,ordinary P u adv q w actualLaw,
-      fun j i => positive (u i.1) actualLaw.score lowPos j (path P u adv q w i),
-      ν,M,actualGrid,actualLaw,actualHeavy,largeLaw,T,ordinary_replay P ν u adv q w actualLaw,
-      _root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.high P u adv q w largeLaw,high_replay P ν u adv q w largeLaw,
-      headers P u adv q w,headers_ev P ν u adv q w,point P ν u adv q w,
-      early hE P hK L ν u adv q w h low edge hw hi,Stopped.split_trial ν G adv q (2^40) w⟩
-  exact Draw2754P.Window.bound P cap heavy lin R hv R0 box low total hd mean regular high hF
 
-theorem singleRow {H : ℕ} (hE : MeanCapEnds H) (hK : InScanH H P) (cap heavy lin R : ℚ)
-    (hv : Draw2754P.Funded.ValidAt P cap heavy lin) (R0 : 0 ≤ R)
-    {a₀ d : ℚ} (L : External.Ledger actualLaw largeLaw a₀ d)
-    (total : a₀+d ≤ cap) (hd : d ≤ heavy)
-    (mean : Draw2754P.ratio P*actualGrid.sumFee Load.linearFee ≤ lin/10^6)
-    (regular : Draw2754P.ratio P*actualGrid.sumFee Load.directFee + R ≤ a₀/10^6)
-    (high : Draw2754P.ratio P*(actualHeavy.pooledCost + 2/10^16) ≤ d/10^6)
-    (v : Spec P) (a : Adv Salt Msg Answer)
-    (hF : HeaderForecast P oneKey (fun _ => v) (fun _ => a) q w R)
-    {r : ℚ} (h : (w,r) ∈ AllRows.rows)
-    (low : 380688 ≤ q) (edge : w.lo ≤ q ∨ w = tightG) (hw : w ∈ tightTable) (hi : q ≤ w.hi) :
-    (sample v.game a q (2^40) w).law.ev (Stopped.charge v.game a q (2^40) w) ≤ allowanceAt q := by
-  have t := fixedRow P oneKey (fun _ => v) (fun _ => a) q w hE hK cap heavy lin R hv R0 L total hd
-    mean regular high hF h low edge hw hi
-  rw [Stopped.splitBill,law,jointLaw.ev] at t
-  change oneKey.ev (fun _ => (sample v.game a q (2^40) w).law.ev (Stopped.charge v.game a q (2^40) w)) ≤ allowanceAt q at t
-  rw [RootGame.const] at t
-  exact t
-#print axioms fixedRow
-#print axioms singleRow
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

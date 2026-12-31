@@ -31,28 +31,11 @@ def sharedCount : FactorialCount μ q :=
 def observe (z : Σ k, (tapeSample T (acc k) (dist k) (oth k) (adv k) q (2^40) w.cap).I) :=
   (z.1,transcript (dist z.1) (read z.1) T (acc z.1) (oth z.1) (adv z.1) q (2^40) w.cap z.2)
 
-theorem sharedScan (h : ∀ k, Gives (draw (a k)) (dist k) (read k)) :
-    Assemble.scanMarginal (CountCert.scans ν a F o) w μ (observe w T q acc dist oth adv read) := by
-  intro g
-  rw [CountCert.conditioned _ _ (CountCert.positive ν a F o w),model,mixEv,shared,jointLaw.ev]
-  apply congrArg (key ν a F o w).ev
-  funext k
-  exact streamProjection (draw (a k)) (dist k) (read k) T (acc k) (oth k) (adv k)
-    q (2^40) w.cap (h k) k g
 
-theorem digestGives (b : Bad) : Gives (draw b) (digest b) id :=
-  fun f hf => digestMean b f hf
 
 variable (strategy : K → Adv Salt Msg (P × Choice))
 
-theorem decodedScan :
-    Assemble.scanMarginal (CountCert.scans ν a F o) w
-      (shared ν a F o w T q acc (fun k => digest (a k)) oth strategy)
-      (observe w T q acc (fun k => digest (a k)) oth strategy (fun _ => id)) :=
-  sharedScan ν a F o w T q acc _ oth strategy _ (fun _ => digestGives _)
 
 #print axioms sharedCount
-#print axioms sharedScan
-#print axioms decodedScan
 end
 end Short2755.Primary.RootGame.Counter92

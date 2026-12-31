@@ -1,8 +1,5 @@
 import Images2752
 import WordMem
-
-/-! HT3 code from twins through the final branch after saved.
-Both images use this window and the same relative jump targets. -/
 namespace Alias29.U2752.TopTwins
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -10,16 +7,7 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 set_option autoImplicit false
 set_option maxRecDepth 8500
 set_option maxHeartbeats 1200000
-
-/-- Start at the twins test after storing a fresh entry. -/
 def code : List (BitVec 32) := (Keygen.Image2752.treeWords.drop 283).take 17
-
-theorem keygen : CodeAt (images2752.image .keygen) 0x15b4 code :=
-  CodeAt.sub Keygen.Image2752.tree_at 283 17 (by decide)
-
-theorem signer : CodeAt (images2752.image .sign) 0x5c74 code :=
-  CodeAt.of_take (by decide) (by decide) (by decide) rfl
-
 shrincs_block test := symRun {} (code.take 1) 4096 1
 shrincs_block low := symRun {} ((code.drop 1).take 2) 4096 2
 shrincs_block high := symRun {} ((code.drop 3).take 2) 4096 2
@@ -28,143 +16,5 @@ shrincs_block older := symRun {} ((code.drop 9).take 2) 4096 2
 shrincs_block save := symRun {} ((code.drop 11).take 3) 4096 3
 shrincs_block again := symRun {} ((code.drop 14).take 2) 4096 2
 shrincs_block jump := symRun {} ((code.drop 16).take 1) 4096 1
-
-structure Ready (s : MachineState) (n : Nat) : Prop where
-  aligned : (s.getReg .x16).toNat % 8 = 0
-  entries : (s.getReg .x16).toNat + 32*n = (s.getReg .x8).toNat
-  room : (s.getReg .x8).toNat + 32 ≤ MEMORY_BYTES
-
 variable {s t u : MachineState} {im : Image} {base : Word} {n : Nat}
-
-theorem valid (p : Word) (align : p.toNat%8=0) (bound : p.toNat+32 ≤ MEMORY_BYTES)
-    (d : Word) (w : Nat) (fits : d.toNat+w ≤ 32) (aligned : d.toNat%w=0)
-    (width : w=4 ∨ w=8) : accessValid (p+d) w = true := by
-  have small : MEMORY_BYTES < 2^64 := by decide
-  rw [accessValid,rangeValid,BitVec.toNat_add_of_lt (by omega),Bool.and_eq_true,
-    decide_eq_true_eq,decide_eq_true_eq]
-  rcases width with rfl | rfl <;> constructor <;> omega
-
-theorem Ready.ne (h : Ready s (n+1)) : s.getReg .x16 ≠ s.getReg .x8 := by
-  intro e
-  have eq := h.entries
-  rw [e] at eq
-  omega
-
-theorem Ready.alignedEnd (h : Ready s n) : (s.getReg .x8).toNat % 8 = 0 := by
-  obtain ⟨a,e,_⟩ := h
-  omega
-
-theorem Ready.bound (h : Ready s n) : (s.getReg .x16).toNat + 32 ≤ MEMORY_BYTES := by
-  obtain ⟨_,e,r⟩ := h
-  omega
-
-theorem Ready.validLow (h : Ready s n) : low.res.obligs s := by
-  exact valid _ h.aligned h.bound 0 8 (by decide) (by decide) (by decide)
-
-theorem Ready.validHigh (h : Ready s n) : high.res.obligs s := by
-  exact valid _ h.aligned h.bound 8 8 (by decide) (by decide) (by decide)
-
-theorem Ready.validMark (h : Ready s (n+1)) : mark.res.obligs s := by
-  have sep : s.getReg .x8 + 24 ≠ s.getReg .x16 + 24 :=
-    fun e => h.ne ((BitVec.add_left_inj _).mp e.symm)
-  refine ⟨sep, h.alignedEnd, valid _ h.alignedEnd h.room 28 4 ?_ ?_ ?_,
-    h.aligned, valid _ h.aligned h.bound 28 4 ?_ ?_ ?_⟩ <;> decide
-
-/-- Only the first eleven instructions are needed for the twin loop.
-The owner and lower trees change the subsequent dispatch targets. -/
-abbrev ScanAt (im : Image) (base : Word) := CodeAt im base (code.take 11)
-
-theorem scanAt (block : CodeAt im base code) : ScanAt im base := by
-  have h := CodeAt.sub block 0 11 (by decide)
-  rw [show BitVec.ofNat 64 (4*0) = 0#64 from rfl, BitVec.add_zero] at h
-  exact h
-
-theorem testSteps_shared (block : ScanAt im base) (pc : s.pc = base) :
-    Steps im s 1 1 (test.res.st.toState s
-      (base + if s.getReg .x16 = s.getReg .x8 then 44 else 4)) := by
-  have run := symRun_reloc test rfl (CodeAt.sub block 0 1 (by decide)) s
-    (pc.trans (BitVec.add_zero _).symm) trivial
-  have tgt : test.res.pc.eval s = if s.getReg .x16 = s.getReg .x8 then 4140 else 4100 := by
-    simp only [test.res, E.eval, CmpOp.eval, beq_iff_eq]
-    rfl
-  rw [tgt] at run
-  by_cases e : s.getReg .x16 = s.getReg .x8
-  · rw [if_pos e, bv_reloc_off _ _ _ 44 (by decide)] at run
-    rw [if_pos e]
-    exact run
-  · rw [if_neg e, bv_reloc_off _ _ _ 4 (by decide)] at run
-    rw [if_neg e]
-    exact run
-
-theorem testSteps (block : CodeAt im base code) (pc : s.pc = base) :
-    Steps im s 1 1 (test.res.st.toState s
-      (base + if s.getReg .x16 = s.getReg .x8 then 44 else 4)) :=
-  testSteps_shared (scanAt block) pc
-
-theorem Ready.lowSteps_shared (h : Ready s n) (block : ScanAt im base) (pc : s.pc = base+4) :
-    Steps im s 2 2 (low.res.st.toState s
-      (base + if s.getMem (s.getReg .x16) ≠ s.getReg .x13 then 36 else 12)) := by
-  have run := symRun_reloc low rfl (CodeAt.sub block 1 2 (by decide)) s pc h.validLow
-  have tgt : low.res.pc.eval s = if s.getMem (s.getReg .x16) ≠ s.getReg .x13 then 4128 else 4104 := by
-    simp only [low.res, E.eval, CmpOp.eval, bne_iff_ne]
-    rfl
-  rw [tgt] at run
-  by_cases e : s.getMem (s.getReg .x16) ≠ s.getReg .x13
-  · rw [if_pos e, bv_reloc_off _ _ _ 36 (by decide)] at run
-    rw [if_pos e]
-    exact run
-  · rw [if_neg e, bv_reloc_off _ _ _ 12 (by decide)] at run
-    rw [if_neg e]
-    exact run
-
-theorem Ready.lowSteps (h : Ready s n) (block : CodeAt im base code) (pc : s.pc = base+4) :
-    Steps im s 2 2 (low.res.st.toState s
-      (base + if s.getMem (s.getReg .x16) ≠ s.getReg .x13 then 36 else 12)) :=
-  h.lowSteps_shared (scanAt block) pc
-
-theorem Ready.highSteps_shared (h : Ready s n) (block : ScanAt im base) (pc : s.pc = base+12) :
-    Steps im s 2 2 (high.res.st.toState s
-      (base + if s.getMem (s.getReg .x16 + 8) ≠ s.getReg .x15 then 36 else 20)) := by
-  have run := symRun_reloc high rfl (CodeAt.sub block 3 2 (by decide)) s pc h.validHigh
-  have tgt : high.res.pc.eval s =
-      if s.getMem (s.getReg .x16 + 8) ≠ s.getReg .x15 then 4120 else 4104 := by
-    simp only [high.res, E.eval, CmpOp.eval, bne_iff_ne]
-    rfl
-  rw [tgt] at run
-  by_cases e : s.getMem (s.getReg .x16 + 8) ≠ s.getReg .x15
-  · rw [if_pos e, bv_reloc_off _ _ _ 36 (by decide)] at run
-    rw [if_pos e]
-    exact run
-  · rw [if_neg e, bv_reloc_off _ _ _ 20 (by decide)] at run
-    rw [if_neg e]
-    exact run
-
-theorem Ready.highSteps (h : Ready s n) (block : CodeAt im base code) (pc : s.pc = base+12) :
-    Steps im s 2 2 (high.res.st.toState s
-      (base + if s.getMem (s.getReg .x16 + 8) ≠ s.getReg .x15 then 36 else 20)) :=
-  h.highSteps_shared (scanAt block) pc
-
-theorem Ready.markSteps_shared (h : Ready s (n+1)) (block : ScanAt im base) (pc : s.pc = base+20) :
-    Steps im s 4 4 (mark.res.st.toState s (base+44)) := by
-  have run := symRun_reloc mark rfl (CodeAt.sub block 5 4 (by decide)) s pc h.validMark
-  rw [bv_reloc_off _ _ _ 44 (by simp [mark.res, E.eval])] at run
-  exact run
-
-theorem Ready.markSteps (h : Ready s (n+1)) (block : CodeAt im base code) (pc : s.pc = base+20) :
-    Steps im s 4 4 (mark.res.st.toState s (base+44)) :=
-  h.markSteps_shared (scanAt block) pc
-
-theorem olderSteps_shared (block : ScanAt im base) (pc : s.pc = base+36) :
-    Steps im s 2 2 (older.res.st.toState s base) := by
-  have run := symRun_reloc older rfl (CodeAt.sub block 9 2 (by decide)) s pc trivial
-  rw [bv_reloc_off _ _ _ 0#64 (by simp [older.res, E.eval]), BitVec.add_zero] at run
-  exact run
-
-theorem olderSteps (block : CodeAt im base code) (pc : s.pc = base+36) :
-    Steps im s 2 2 (older.res.st.toState s base) :=
-  olderSteps_shared (scanAt block) pc
-
-#print axioms keygen
-#print axioms signer
-#print axioms Ready.markSteps
 end Alias29.U2752.TopTwins

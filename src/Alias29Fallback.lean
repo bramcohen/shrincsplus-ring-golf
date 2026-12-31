@@ -12,12 +12,6 @@ def overflow (b s k a c B : ℕ) :=
   (radix b * evalAll (aligned 0) B)^k *
   (radix b * evalAll (cohort s 2 false) B)^a *
   (radix b * evalAll (cohort s 2 true) B)^c
-theorem formulas :
-    evalAll (aligned 0) largeBase = 15+largeBase ∧
-    evalAll (cohort 0 2 false) largeBase = 122+6*largeBase ∧
-    evalAll (cohort 1 2 false) largeBase = 60+4*largeBase ∧
-    (∀ s < 3, evalAll (cohort s 2 true) largeBase = 104+24*largeBase) ∧
-    evalAll (cohort 3 2 true) largeBase = 48+16*largeBase := by decide +kernel
 
 variable {H : Type} [Fintype H] [DecidableEq H] (b : ℕ) (l : H → List Atom)
 theorem allRows (B : ℕ) :

@@ -29,10 +29,6 @@ theorem productMatch (v : ℕ) (t : _root_.Alias29.CDF.Quad) :
   rw [Fintype.prod_sum_type,Fintype.prod_sum_type]
   simp only [profiles,Sum.elim_inl,Sum.elim_inr,prod_const,card_univ,Fintype.card_fin,
     productAt,mul_assoc]
-theorem weighted :
-    billAt b L 1 id =
-    (gridValue b id (productAt b 1 start m k a c):ℚ) := by
-  rw [synthetic,funext (productMatch b start m k a c e 1)]
 theorem decoded (hs : start ≤ 4) (hm : m=0 ∨ m=2) (ht : k+a+c ≤ 6)
     (u : ℕ) (hu : u ≤ 6) (i : Fin 12) :
     unpack base (code b start m k a c).toNat (i.val+12*u) =
@@ -47,7 +43,6 @@ theorem decoded (hs : start ≤ 4) (hm : m=0 ∨ m=2) (ht : k+a+c ≤ 6)
   intro s
   refine le_trans (b:=∑ _ : H, 1) ?_ (by simpa using hsize)
   exact sum_le_sum fun j _ => properProfiles start m k a c hs (by omega) (e j) _ (List.get_mem _ _)
-#print axioms weighted
 #print axioms decoded
 end
 end Short2755.Primary.RootGame.Alias29.Paths

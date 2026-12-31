@@ -9,6 +9,6 @@ set_option profiler true
 set_option Elab.async false
 theorem donePage : Daily.page 22 64 0 = true := by decide +kernel
 theorem paidPage : page 22 64 0 = true :=
-  (page_eq 22 64 0).trans ((Daily.pageEq 22 64 0).symm.trans donePage)
+ (page_eq 22 64 0).trans ((Daily.pageEq 22 64 0).symm.trans donePage)
 #print axioms paidPage
 end Uniform2754.Small.Panel.Book.P22_64_0

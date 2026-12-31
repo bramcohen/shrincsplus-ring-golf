@@ -24,39 +24,9 @@ namespace RankPacking
 open _root_.Alias29.Radix
 open _root_.Alias29.CDF
 
-theorem rootGrid (t : _root_.Alias29.CDF.Quad) (R : ℕ) (ht : ∀ i,t i ≤ Paths.cap 8 + 1) :
-    polynomial R (gridPair .centered False False t) = 4096 * centerDigits 8 t R := by
-  rw [←centerDigitsEq 8 t R 0 false ht]
-  have menu : Paired.menu .centered 0 8 =
-      [.initial 0,.initial 1,.initial 2,.initial 3,.initial 4] := rfl
-  have g (j : ℕ) : Cohorts.gate .centered False False (.initial j) := by
-    simp [Cohorts.gate,Status.live]
-  have e (j : ℕ) : fromGrid .centered False False t (.initial j) =
-      4096 * ((Run.initial j).atom 1).copies * oneCount 8 (.plain (.initial j)) t := by
-    rw [fromGrid,if_pos (g j),copies]
-    rfl
-  simp only [gridPair,polynomial,booth,Paired.offers,menu,List.map_cons,List.map_nil,List.sum_cons,
-    List.sum_nil,List.toFinset_cons,List.toFinset_nil]
-  simp [e,sliceNum,rawNum,Paired.band,Status.live,Choice.shape,Choice.radius,
-    Run.wide,Cohorts.still,Run.atSlot,Event.live,stayNum]
-  ring
 
-set_option maxHeartbeats 100000000 in
-set_option maxRecDepth 31000 in
-set_option exponentiation.threshold 300000 in
-theorem rawZero :
-    _root_.Alias29.PairLite.calcSum 0 8 1 (fun _ => 0) true 0 (fun _ => false) (fun _ => false)
-      = 5496032 := by decide +kernel
 
-set_option maxHeartbeats 100000000 in
-set_option maxRecDepth 31000 in
-set_option exponentiation.threshold 300000 in
-theorem rawOne :
-    _root_.Alias29.PairLite.calcSum 0 8 1 (fun _ => 0) true 1 (fun _ => false) (fun _ => false)
-      = 5705552 := by decide +kernel
 
-#print axioms rawZero
-#print axioms rootGrid
 end RankPacking
 end Duty
 end

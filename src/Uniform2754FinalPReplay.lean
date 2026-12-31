@@ -62,16 +62,6 @@ theorem high_replay (j : Place) :
   intro k
   exact (Draw2754P.all_collected P (u k).m (u k).t (b.readAt M k j) (u k).oth (adv k)
     q (2^40) w.cap).le
-/-- The same bound in the raw form: the live conditional draw is the raw one for any raw carry. -/
-theorem high_replay_raw (old : K → _root_.Alias29.Digest.Carry) (j : Place) :
-    (R).tape.ev (high P u adv q w b j) ≤ ν.ev fun k =>
-      batch (Load.conditionalDraw (M k) (old k)) (b.readAt M k j)
-        (2^40+w.cap) (fun _ => 0) default := by
-  have h := high_replay P ν u adv q w b j
-  have e : ∀ k, Draw2754P.conditionalDraw P (M k) (T k) = Load.conditionalDraw (M k) (old k) :=
-    fun k => Draw2754P.same_draw P (M k) (T k) (old k)
-  simp only [e] at h
-  exact h
 #print axioms ordinary_replay
 #print axioms high_replay
 end

@@ -41,29 +41,6 @@ variable (V : Tape n → Channel sz (K × Coord))
 
 local notation "AA" => players w a u draw pg (gate w) c (n:=n)
 local notation "RR" => fun t : Tape n => middleReward w a u draw pg (gate w) t c
-theorem middle_fixed (row : Row) (safe : pg.Safe L) (quiet : game.oth = pure false) :
-    FixedLists (fair n) game AA n L row RR := by
-  intro b e _ _
-  let y : State := initSt b e
-  let V := fun t : Tape n => wrapped w a u draw (gate w) t c
-  have bound := bounded w a u game (b++e) quiet n pg L [] (fun _ => false) y False V
-    (wrapped_timed w a u draw c)
-  have he : ¬ seenMain game.covered (b++e) y := by simp [y,initSt,seenMain,emptyCore]
-  rw [reserve,if_neg (by simp [he])] at bound
-  refine le_trans ?_ bound
-  unfold pathAvg
-  apply avg_mono
-  intro t
-  unfold path EV
-  apply expectedValue_mono
-  intro z
-  exact (active_eq w a u draw pg t c game L b e safe z).symm.le
 
-theorem middle_averaged (row : Row) (safe : pg.Safe L) (quiet : game.oth = pure false)
-    (dd : ProbComp (Option _root_.Alias29.Digest.Answer)) (eq : 𝒮[accDist (config game)] = 𝒮[dd]) :
-    avg (fair n) (fun t => tables game dd (AA t) n L ((RR) t)) ≤
-      avg (fair n) (Stopped.Reader.posted game AA n L row) :=
-  averaged _ _ _ _ _ _ _ _ eq (middle_fixed w a u draw pg c game L row safe quiet)
-#print axioms middle_averaged
 end
 end Uniform2754.Compiler.Tape

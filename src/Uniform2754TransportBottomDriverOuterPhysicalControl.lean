@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterPhysicalRetry
+import Uniform2754TransportBottomDriverOuterPhysicalRaw
 namespace Uniform2754.Compiler.Tape
 open ShrincsGolf OracleComp OracleSpec
 open _root_.Alias29.Contest
@@ -28,20 +28,12 @@ open OracleComp.EvalDist
 open scoped ENNReal
 namespace Outer
 namespace Joint
-
 namespace Services.Network
 attribute [local irreducible] frame opening
 set_option maxRecDepth 900
 variable (z : Network) (q : ℕ) (U : Table) (d : Tape q)
-    (g : History z.sz → Query → Option _root_.Alias29.Digest.Answer → BitVec 256)
+ (g : History z.sz → Query → Option _root_.Alias29.Digest.Answer → BitVec 256)
 def substitute : Network := {z with fallback := ⟨z.fallback.issue,g⟩}
-def issued (decode : Query → Option (Salt × Message)) (es : History z.sz) (m : Message) (y : Ticket) :=
-  (response (z.runtime q baseH (fun _ => y) decode) (z.rows baseH (fun _ => y)) U (fun _ : Fin q => 0)).sign es m
-theorem same_abstract (decode : Query → Option (Salt × Message)) (es : History z.sz) (m : Message) (y : Ticket) :
-    (z.substitute g).issued q U decode es m y = z.issued q U decode es m y := by
-  exact fallback_sign (z.runtime q baseH (fun _ => y) decode) (z.rows baseH (fun _ => y)) U (fun _ : Fin q => 0)
-    ((z.substitute g).runtime q baseH (fun _ => y) decode).fallback es m rfl
-#print axioms same_abstract
 end Services.Network
 end Joint
 end Outer

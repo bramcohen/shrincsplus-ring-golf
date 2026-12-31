@@ -148,16 +148,7 @@ theorem early_bound {H : ℕ} (hK : _root_.Short2755.Primary.RootGame.Alias29.Ex
   exact t.trans (mul_le_mul hq raw nn (by positivity))
 end
 
-/-- The `K = 5713` instance of `scale_le`. -/
-theorem scale_le_5713 (P : _root_.Alias29.U2754.DigestP.Point) (hK : _root_.Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval.InScan5713 P) :
-    _root_.Short2755.Primary.Grid.Join.Measure.scale ≤ _root_.Short2755.Primary.RootGame.Alias29.External.Final2754P.scaled P :=
-  scale_le P hK
 
-/-- The `K = 5713` instance of `raw_of_live`. -/
-theorem raw_of_live_5713 (P : _root_.Alias29.U2754.DigestP.Point) (hK : _root_.Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval.InScan5713 P) {x : ℚ}
-    (h : x ≤ 1/2/_root_.Short2755.Primary.RootGame.Alias29.External.Final2754P.scaled P) :
-    x ≤ 1/2/_root_.Short2755.Primary.Grid.Join.Measure.scale :=
-  raw_of_live P hK h
 
 section
 variable (P : _root_.Alias29.U2754.DigestP.Point) {Msg : Type} [DecidableEq Msg] (q : ℕ) (w : Row)
@@ -167,20 +158,10 @@ local notation "G" => (fun k => Spec.game (keys k))
 local notation "I" => Space G policy q (2^40) w
 local notation "R" => trial ν G policy q (2^40) w
 local notation "C" => counts ν G policy q (2^40) w
-/-- The `K = 5713` instance of `early_bound`. -/
-theorem early_bound_5713 (hK : _root_.Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval.InScan5713 P)
-    (hw : w ∈ tightTable) (low : 380688 ≤ q)
-    (l : w.lo ≤ q ∨ w = tightG) (h : q ≤ w.hi)
-    (live : ν.ev (fun k => average (keys k).key (2^40+w.cap)) ≤
-      1/2/_root_.Short2755.Primary.RootGame.Alias29.External.Final2754P.scaled P) :
-    (R).tape.ev (terminalCost (R).count.n w (R).earlyScore) ≤ q*PrefixMean.fee w :=
-  early_bound P q w ν keys policy hK hw low l h live
 end
 #print axioms scale_le
 #print axioms raw_of_live
 #print axioms early_bound
-#print axioms scale_le_5713
-#print axioms early_bound_5713
 end Long
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

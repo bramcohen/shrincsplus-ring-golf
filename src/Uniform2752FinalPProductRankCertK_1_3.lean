@@ -1,81 +1,56 @@
 import Uniform2752FinalPProductRankCertK_1_3_F0
 import Uniform2752FinalPProductRankCertKStore
 import Uniform2752FinalPProductRankCertKCorners1
-
-/-! Statement and proofs; built by the lead before landing.
-
-New module (no old counterpart): `sliceK_1_3 : checkShapeSlice 1 3 0 5 = true` through the
-packed certificate `checkShapeSliceK 120 2560 1 3 0 5` and `checkShapeSliceK_sound`
-(`Uniform2752FinalPProductRankCertKSound`). The corner list is cut into 8 runs of corner pieces
-(at most 700 corners each; pieces in `Uniform2752FinalPProductRankCertKCorners1`). The packed state after each run is an entry of `SK_1_3`
-(`Uniform2752FinalPProductRankCertK_1_3_D`), checked run by run in `Uniform2752FinalPProductRankCertK_1_3_F0`. `checkK_1_3` runs the final check on the stored last state
-(`checkFromStoreK`: the bounds `2·lt < 2^120` and `2·ls < 2^2560`, balanced-digit form, then the accumulator
-against `sharedEBank`, one declaration `grpK_1_3_k_r` per group of `groupList`), which implies the packed
-final check by `checkFromStoreK_sound`. -/
 set_option autoImplicit false
-
 namespace Uniform2754.ChainDetailed.Product.RankCert
-
 set_option Elab.async false
 set_option maxHeartbeats 0
 set_option maxRecDepth 64000
-
 set_option simprocs false in
 theorem accumK_1_3 : accumCornersK 120 2560 1 3 0 5 = encS 120 2560 (SK_1_3.getD 7 default) := by
-  unfold accumCornersK buildCornersC
-  rw [show List.range (shapeCap 1 + 2) = [0, 1, 2, 3, 4, 5, 6, 7] from rfl]
-  simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil,
-    cornersAtK_1_0, cornersAtK_1_1, cornersAtK_1_2, cornersAtK_1_3, cornersAtK_1_4, cornersAtK_1_5, cornersAtK_1_6, cornersAtK_1_7, List.append_assoc, List.foldl_append]
-  rw [foldK_1_3_0, foldK_1_3_1, foldK_1_3_2, foldK_1_3_3, foldK_1_3_4, foldK_1_3_5, foldK_1_3_6, foldK_1_3_7]
+ unfold accumCornersK buildCornersC
+ rw [show List.range (shapeCap 1 + 2) = [0, 1, 2, 3, 4, 5, 6, 7] from rfl]
+ simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil,
+  cornersAtK_1_0, cornersAtK_1_1, cornersAtK_1_2, cornersAtK_1_3, cornersAtK_1_4, cornersAtK_1_5, cornersAtK_1_6, cornersAtK_1_7, List.append_assoc, List.foldl_append]
+ rw [foldK_1_3_0, foldK_1_3_1, foldK_1_3_2, foldK_1_3_3, foldK_1_3_4, foldK_1_3_5, foldK_1_3_6, foldK_1_3_7]
 #print axioms accumK_1_3
-
 theorem grpK_1_3_0_0 :
-    checkOneGroup 1 0 (0 + 0) 3 (shapeRadix 1) (finishD 3 0 (SK_1_3.getD 7 default).1).1 (finishD 3 0 (SK_1_3.getD 7 default).1).2 0 = true := by
-  decide +kernel
+  checkOneGroup 1 0 (0 + 0) 3 (shapeRadix 1) (finishD 3 0 (SK_1_3.getD 7 default).1).1 (finishD 3 0 (SK_1_3.getD 7 default).1).2 0 = true := by
+ decide +kernel
 #print axioms grpK_1_3_0_0
-
 theorem grpK_1_3_1_0 :
-    checkOneGroup 1 0 (0 + 1) 3 (shapeRadix 1) (finishD 3 0 (SK_1_3.getD 7 default).1).1 (finishD 3 0 (SK_1_3.getD 7 default).1).2 1 = true := by
-  decide +kernel
+  checkOneGroup 1 0 (0 + 1) 3 (shapeRadix 1) (finishD 3 0 (SK_1_3.getD 7 default).1).1 (finishD 3 0 (SK_1_3.getD 7 default).1).2 1 = true := by
+ decide +kernel
 #print axioms grpK_1_3_1_0
-
 theorem grpK_1_3_2_0 :
-    checkOneGroup 1 0 (0 + 2) 3 (shapeRadix 1) (finishD 3 0 (SK_1_3.getD 7 default).1).1 (finishD 3 0 (SK_1_3.getD 7 default).1).2 2 = true := by
-  decide +kernel
+  checkOneGroup 1 0 (0 + 2) 3 (shapeRadix 1) (finishD 3 0 (SK_1_3.getD 7 default).1).1 (finishD 3 0 (SK_1_3.getD 7 default).1).2 2 = true := by
+ decide +kernel
 #print axioms grpK_1_3_2_0
-
 theorem grpK_1_3_3_0 :
-    checkOneGroup 1 0 (0 + 3) 3 (shapeRadix 1) (finishD 3 0 (SK_1_3.getD 7 default).1).1 (finishD 3 0 (SK_1_3.getD 7 default).1).2 3 = true := by
-  decide +kernel
+  checkOneGroup 1 0 (0 + 3) 3 (shapeRadix 1) (finishD 3 0 (SK_1_3.getD 7 default).1).1 (finishD 3 0 (SK_1_3.getD 7 default).1).2 3 = true := by
+ decide +kernel
 #print axioms grpK_1_3_3_0
-
 theorem grpK_1_3_4_0 :
-    checkOneGroup 1 0 (0 + 4) 3 (shapeRadix 1) (finishD 3 0 (SK_1_3.getD 7 default).1).1 (finishD 3 0 (SK_1_3.getD 7 default).1).2 4 = true := by
-  decide +kernel
+  checkOneGroup 1 0 (0 + 4) 3 (shapeRadix 1) (finishD 3 0 (SK_1_3.getD 7 default).1).1 (finishD 3 0 (SK_1_3.getD 7 default).1).2 4 = true := by
+ decide +kernel
 #print axioms grpK_1_3_4_0
-
 theorem grpK_1_3_5_0 :
-    checkOneGroup 1 0 (0 + 5) 3 (shapeRadix 1) (finishD 3 0 (SK_1_3.getD 7 default).1).1 (finishD 3 0 (SK_1_3.getD 7 default).1).2 5 = true := by
-  decide +kernel
+  checkOneGroup 1 0 (0 + 5) 3 (shapeRadix 1) (finishD 3 0 (SK_1_3.getD 7 default).1).1 (finishD 3 0 (SK_1_3.getD 7 default).1).2 5 = true := by
+ decide +kernel
 #print axioms grpK_1_3_5_0
-
 theorem accK_1_3 : checkFromAcc 1 3 0 5 (finishD 3 0 (SK_1_3.getD 7 default).1) = true := by
-  rw [checkFromAcc_eq_groups, show groupList 1 3 0 5 = [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0)] from rfl]
-  simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true]
-  exact ⟨grpK_1_3_0_0, grpK_1_3_1_0, grpK_1_3_2_0, grpK_1_3_3_0, grpK_1_3_4_0, grpK_1_3_5_0⟩
+ rw [checkFromAcc_eq_groups, show groupList 1 3 0 5 = [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0)] from rfl]
+ simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true]
+ exact ⟨grpK_1_3_0_0, grpK_1_3_1_0, grpK_1_3_2_0, grpK_1_3_3_0, grpK_1_3_4_0, grpK_1_3_5_0⟩
 #print axioms accK_1_3
-
 theorem checkK_1_3 : checkFromStoreK 120 2560 1 3 0 5 (SK_1_3.getD 7 default) = true :=
-  checkFromStoreK_of 120 2560 1 3 0 5 _ (by decide +kernel) (by decide +kernel)
-    (by decide +kernel) accK_1_3
+ checkFromStoreK_of 120 2560 1 3 0 5 _ (by decide +kernel) (by decide +kernel)
+  (by decide +kernel) accK_1_3
 #print axioms checkK_1_3
-
 theorem sliceK_1_3 : checkShapeSlice 1 3 0 5 = true := by
-  refine checkShapeSliceK_sound 120 2560 1 3 0 5 ?_
-  unfold checkShapeSliceK
-  rw [accumK_1_3]
-  exact checkFromStoreK_sound 120 2560 1 3 0 5 _ checkK_1_3
-
+ refine checkShapeSliceK_sound 120 2560 1 3 0 5 ?_
+ unfold checkShapeSliceK
+ rw [accumK_1_3]
+ exact checkFromStoreK_sound 120 2560 1 3 0 5 _ checkK_1_3
 #print axioms sliceK_1_3
-
 end Uniform2754.ChainDetailed.Product.RankCert

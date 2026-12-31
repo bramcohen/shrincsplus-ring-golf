@@ -23,19 +23,7 @@ local notation "C" => tapeCount (2^26) (pass a u.t) (dist a u.t) u.oth adv q (2^
 open Final2754
 
 variable [Fintype Msg]
-theorem fixedCost (he : (U).law.ev (early a u adv q w) ≤ earlyCharge a q w) :
-    (U).law.ev (Stopped.charge (game a u) adv q (2^40) w) ≤ cost a q w := by
-  refine (RootGame.mono _ (g:=fun i =>
-    q * (Alt131.c + Draw2754.acceptance * density a (history a u adv q w i)) + early a u adv q w i) ?_).trans ?_
-  · intro i
-    let z := history a u adv q w i
-    obtain ⟨l,b,_⟩ := rates (game a u) z
-    exact add_le_add ((Stopped.bounds l b q).2.trans
-      (mul_le_mul_of_nonneg_left (fresh a u z) (Nat.cast_nonneg q))) le_rfl
-  rw [RootGame.add,RootGame.mul,RootGame.add,RootGame.const,RootGame.mul,density_mean]
-  exact add_le_add le_rfl he
 
 
-#print axioms fixedCost
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754

@@ -1,19 +1,9 @@
 import Uniform2752FinalPProductStepsR3
-/-!
-Statement and proofs; built by the lead before landing.
-
-Part 4 of 8 of the StepsR chain: a port of `Uniform2752FinalPProductStepsV2` (carbon-a1, never
-built) with the one-block rank step taken as the NAMED INPUT `[Fact (RankStepHolds sharedEBank)]`
-(`Uniform2752FinalPProductRankStep`) in place of `RanksV2.rankGroup_step_le`, from
-`retained_sector_step_le` (part 6) on. Namespace `Uniform2754.ChainDetailed.Product.StepsR`.
--/
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 30000
-
 namespace Uniform2754.ChainDetailed.Product
-
 open Finset
 open Uniform2754.ChainCompact
 open Short2755.Primary.RootGame
@@ -24,11 +14,7 @@ open Uniform2754.ChainDetailed.Product.SharedEBank
 open Uniform2754.ChainDetailed.Product.RankStep
 open scoped Classical BigOperators NNRat
 noncomputable section
-
 namespace StepsR
-
-/-- 11-block `Moment.fee` peeling theorem: peels `m_from` and `θ_from` from block `j` to `11`
-    into `foldRowFrom` via `binFee`, `fee_sigma0_split`, and `laneTheta_cl_le`. -/
 theorem fee_peel_from {u q : ℕ} (R : Fin 11 → Fin q → Reentry.Run) (K : Finset (Fin q))
     (hvp : ValidPrefix u K R) (ys : Reentry.Strip (Fin q))
     (v_q k_end : ℕ) {g_val : ℚ} (hg : 0 ≤ g_val) :
@@ -153,7 +139,7 @@ theorem fee_peel_from {u q : ℕ} (R : Fin 11 → Fin q → Reentry.Run) (K : Fi
         rw [hins, Finset.sum_insert hnot]
       rw [foldRowFrom_step _ _ _ _ _ hj, hm_split]
       by_cases hret_b : ¬ Reentry.ChainBins.retained (R b)
-      · -- Block `j` is not retained: `θ_from j r' = 0` and continuation switches to lane 0
+      ·
         have hnall : ¬ (∀ b' : Fin 11, j ≤ b'.val → Reentry.ChainBins.retained (R b')) :=
           fun hall => hret_b (hall b le_rfl)
         have hθ0 : θ_from j r' = 0 := if_pos hnall
@@ -172,10 +158,10 @@ theorem fee_peel_from {u q : ℕ} (R : Fin 11 → Fin q → Reentry.Run) (K : Fi
         rw [hθ_next0, Draw2754P.DiagLemmas.fee_zero hz₁] at hih0
         exact mul_le_mul_of_nonneg_left hih0
           (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
-      · -- Block `j` is retained
+      ·
         have hret_b' : Reentry.ChainBins.retained (R b) := Classical.not_not.mp hret_b
         by_cases hsuf : ¬ (∀ b' : Fin 11, j + 1 ≤ b'.val → Reentry.ChainBins.retained (R b'))
-        · -- Suffix `≥ j + 1` is not retained: `θ_from j r' = 0` and `θ_from (j + 1) r'' = 0` for all `r''`
+        ·
           have hnall : ¬ (∀ b' : Fin 11, j ≤ b'.val → Reentry.ChainBins.retained (R b')) :=
             fun hall => hsuf (fun b' hb' => hall b' (by omega))
           have hθ0 : θ_from j r' = 0 := if_pos hnall
@@ -192,7 +178,7 @@ theorem fee_peel_from {u q : ℕ} (R : Fin 11 → Fin q → Reentry.Run) (K : Fi
             (R b) (ys b) z₁ (fun h0 => hb0_cap ⟨j, hj⟩ h0)]
           exact rowV2_mono j _ r' _ (R b) (ys b) (fun _ => z₁) _
             (fun h0 => hb0_cap ⟨j, hj⟩ h0) hih_const
-        · -- Both block `j` and suffix `≥ j + 1` are retained
+        ·
           have hsuf' : ∀ b' : Fin 11, j + 1 ≤ b'.val → Reentry.ChainBins.retained (R b') :=
             Classical.not_not.mp hsuf
           have hall_j : ∀ b' : Fin 11, j ≤ b'.val → Reentry.ChainBins.retained (R b') := by
@@ -207,7 +193,7 @@ theorem fee_peel_from {u q : ℕ} (R : Fin 11 → Fin q → Reentry.Run) (K : Fi
           unfold rowV2
           rw [if_neg hret_b]
           by_cases hj0 : j = 0
-          · -- Block `0`: `binFee` + `fee_sigma0_split` + `laneTheta_cl_le`
+          ·
             subst hj0
             rw [if_pos rfl]
             have hk₁_ge1 : 1 ≤ k₁ := by
@@ -274,7 +260,7 @@ theorem fee_peel_from {u q : ℕ} (R : Fin 11 → Fin q → Reentry.Run) (K : Fi
             exact add_le_add
               (mul_le_mul_of_nonneg_left (hshift_le (sigmaShift k₁)) hlo_nn)
               (mul_le_mul_of_nonneg_left (hshift_le (sigmaShift k₁ + 1)) hhi_nn)
-          · -- Blocks `1 ≤ j ≤ 10`: `binFee` + `laneTheta_cl_le`
+          ·
             rw [if_neg hj0]
             let m_b := noncentralActCount K R b
             let e_b := RankStep.wideCount (R b)
@@ -329,9 +315,6 @@ theorem fee_peel_from {u q : ℕ} (R : Fin 11 → Fin q → Reentry.Run) (K : Fi
                     rw [hexp_eq]; ring
             exact (Draw2754P.DiagLemmas.fee_antitone
               (hθ_nn (j + 1) (cl r' d_sh)) hθ_next_cl hz₁).trans (ih _)
-
-/-- Base Case (`j = 11`) of the stopped-tree induction: bounds any complete 11-block valid plain-run
-    record `R` by `prefixFactor k K R * prefixApply u K R (scaledCst k q Oe 11 s₁₁) r`. -/
 theorem complete_record_leaf_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
     {q : ℕ} (hq2 : 2 ≤ q) (hq28 : q ≤ 28) (Oe : ExactOffers) (hOe_nn : OffersNonneg Oe)
     (z : Reentry.Core k) {K : Finset (Fin q)} (hK1 : 1 ≤ K.card)
@@ -364,7 +347,6 @@ theorem complete_record_leaf_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
       · exact le_rfl
     have hm_R_nn : ∀ ys, 0 ≤ m_R ys := fun _ =>
       Finset.prod_nonneg fun _ _ => div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-    -- On `piFinset (recSet 11)`, `suffixMass` = `m_R ys` and `blockThetaV2` yields `θ₀ * chiQuota`
     have ha_score : ∀ a ∈ Fintype.piFinset (recSet k z K R 11),
         (suffixScoreAtV2 k a v 0 r : ℚ) =
           Reentry.avg (fun ys : Reentry.Strip (Fin q) =>
@@ -417,7 +399,6 @@ theorem complete_record_leaf_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
           rw [if_neg hret_all, zero_mul]
       exact congrArg (Reentry.guardLaw (Fin q)).ev (funext hfee_eq)
     rw [Finset.sum_congr rfl ha_score]
-    -- Swap `∑ a` and `Reentry.avg` over `ys : Strip (Fin q)`
     have hswap_avg :
         (∑ a ∈ Fintype.piFinset (recSet k z K R 11),
           Reentry.avg (fun ys : Reentry.Strip (Fin q) =>
@@ -432,7 +413,6 @@ theorem complete_record_leaf_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
       unfold Reentry.avg
       rw [← Finset.sum_div, Finset.sum_comm]
     rw [hswap_avg]
-    -- Apply `record_quota_fee_le` + `fee_peel_from` inside each `ys`, then average and bound leaf
     let w_R := recordWitness k z K R
     let normW : ℚ := ((rhoNN ^ witnessNPend w_R : ℚ≥0) : ℚ) / (witnessDen k w_R : ℚ)
     have hnormW_nn : 0 ≤ normW := div_nonneg (NNRat.coe_nonneg _) (NNRat.coe_nonneg _)
@@ -472,7 +452,6 @@ theorem complete_record_leaf_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
         have h3 := quotaStepWt_nonneg_u hu_16_32 hq2 hq28 (seenAtThree K R) (idx := 3) (by norm_num) v_q
         linarith
       refine mul_le_mul_of_nonneg_left ?_ hana_nn
-      -- Peel 11 blocks on each `(a', col)` via `fee_peel_from` at `j = 0`
       have hpeel_each : ∀ a' ∈ witnessSupport k w_R,
           (Reentry.guardLaw (Fin q)).ev (fun col =>
             Moment.fee ((2 : ℚ) ^ v_q.val * θ₀)
@@ -582,7 +561,7 @@ theorem complete_record_leaf_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
           ring
     exact (mul_le_mul_of_nonneg_left hpre_le hBase_nn).trans
       (mul_le_mul_of_nonneg_right hbase_le hpre_nn)
-  · -- Empty slot: `piFinset = ∅`, LHS = 0 ≤ RHS
+  ·
     obtain ⟨h₀, hh₀⟩ := Classical.not_forall.mp hne
     rw [Finset.not_nonempty_iff_eq_empty] at hh₀
     have hemp : Fintype.piFinset (recSet k z K R 11) = ∅ := by
@@ -596,10 +575,8 @@ theorem complete_record_leaf_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
     exact mul_nonneg (prefixFactor_nonneg k K R)
       (prefixApply_nonneg u hu_16_32 hq2 hq28 K R hvp _
         (fun r' _ => div_nonneg (cstPhysV2_nonneg_all k q Oe hOe_nn 11 _ r') (by positivity)) hr)
-
 #print axioms fee_peel_from
 #print axioms complete_record_leaf_le
-
 end StepsR
 end
 end Uniform2754.ChainDetailed.Product

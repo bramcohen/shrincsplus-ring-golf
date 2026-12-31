@@ -28,50 +28,5 @@ theorem fire_nonneg (h : w ∈ tightTable) : 0 ≤ Grid.Join.Measure.Cap.F w := 
   simp [tightTable] at h
   rcases h with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
 
-theorem withMean {r : ℚ} (h : (w,r) ∈ AllRows.rows)
-    (low : 380688 ≤ q) (edge : w.lo ≤ q ∨ w = tightG) (hw : w ∈ tightTable) (hi : q ≤ w.hi)
-    {a d : ℚ} (total : a+d ≤ 22400) (hd : d ≤ 3200)
-    (mean : g.sumFee Load.linearFee ≤ 40000/10^6)
-    (reg : g.sumFee Load.directFee + reserve ≤ a/10^6)
-    (hc : c.pooledCost + 2/10^16 ≤ d/10^6)
-    (nx : ∀ k n b, 0 ≤ x.score k n b) (ny : ∀ k n b, 0 ≤ y.score k n b)
-    (localPrice : ∀ k n b, regular k n b ≤ x.score k n b + y.score k n b)
-    (hh : HeaderBound) :
-    ν.ev (fun k => average (keys k) (2^40+w.cap)) ≤ 1/2/Grid.Join.Measure.scale ∧
-    ∃ p : ℚ, risk ν G adv q (2^40) ≤ ENNReal.ofReal (p:ℝ) ∧
-      CellChoice.Prefix.loaded q p ≤ q*(1/2^127) := by
-  refine finish ν keys adv q w h low edge hw hi total hd g x
-    (forecast_nn keys adv q w x.score nx) mean (excess keys adv q w y) reserve reserve
-    (le_mul_of_one_le_left (by decide +kernel) (schedule w r h).1) ?_ ?_ reg c hc y ?_
-  · intro i
-    have py : 0 ≤ sumAt Y i := sum_nonneg (fun j _ => forecast_nn keys adv q w y.score ny j i)
-    have pe : 0 ≤ sumAt E i := sum_nonneg (fun j _ => forecast_nn keys adv q w header header_nn j i)
-    unfold excess
-    linarith only [py,pe]
-  · intro i
-    have z := sum_le_sum (s:=univ) (fun j _ => local_le (keys i.1) x.score y.score localPrice j
-      (history (keys i.1) (adv i.1) q w i.2))
-    rw [←mul_sum,sum_add_distrib,sum_add_distrib] at z
-    change 2^127 * unmax keys adv q w i ≤ sumAt X i + sumAt Y i + sumAt E i at z
-    unfold excess
-    linarith only [z]
-  · have e := header_forecast ν keys adv q w hw hh
-    change (R).tape.ev (sumAt E) ≤ reserve at e
-    unfold excess
-    rw [RootGame.div,RootGame.sub,RootGame.add,RootGame.const]
-    linarith only [e,fire_nonneg w hw]
-theorem sufficient {r : ℚ} (h : (w,r) ∈ AllRows.rows)
-    (low : 380688 ≤ q) (edge : w.lo ≤ q ∨ w = tightG) (hw : w ∈ tightTable) (hi : q ≤ w.hi)
-    {a d : ℚ} (total : a+d ≤ 22400) (hd : d ≤ 3200)
-    (mean : g.sumFee Load.linearFee ≤ 40000/10^6)
-    (reg : g.sumFee Load.directFee + reserve ≤ a/10^6)
-    (hc : c.pooledCost + 2/10^16 ≤ d/10^6)
-    (nx : ∀ k n b, 0 ≤ x.score k n b) (ny : ∀ k n b, 0 ≤ y.score k n b)
-    (localPrice : ∀ k n b, regular k n b ≤ x.score k n b + y.score k n b)
-    (hh : HeaderBound) :
-    ∃ p : ℚ, risk ν G adv q (2^40) ≤ ENNReal.ofReal (p:ℝ) ∧
-      CellChoice.Prefix.loaded q p ≤ q*(1/2^127) := by
-  exact (withMean ν keys adv q w x y h low edge hw hi total hd mean reg hc nx ny localPrice hh).2
-#print axioms sufficient
 end
 end Short2755.Primary.RootGame.Alias29.External

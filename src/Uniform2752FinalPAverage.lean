@@ -70,34 +70,7 @@ theorem finishMeanS (S : ℚ) {r : ℚ} (h : (w,r) ∈ AllRows.rows) (hw : w ∈
   exact (compare_mean ν keys adv q w).trans (e.trans
     ((newAlgebraP (mix.ordinaryMean.trans hm) y).trans hS))
 
-theorem finishMeanP {H : ℕ} (hE : MeanCapEnds H) (P : _root_.Alias29.U2754.DigestP.Point)
-    (hK : InScanH H P)
-    {r : ℚ} (h : (w,r) ∈ AllRows.rows) (hw : w ∈ tightTable)
-    (g : Load.Grid B) (localLaw : Load.TableLaw g)
-    (mean : g.sumFee Load.linearFee ≤ 40000/10^6)
-    (other : I → ℚ)
-    (point : ∀ i, unmax keys adv q w i ≤ sumAt (ordinary U adv q w localLaw) i/2^127
-      + reserve/2^127 + other i)
-    (c : Load.Charges) (hc : c.pooledCost + 2/10^16 ≤ 3200/10^6)
-    (big : Load.HighLaw c)
-    (excess : (R).tape.ev other ≤ (R).tape.ev (sumAt (high U adv q w big))/2^127 + Cap.F w) :
-    ν.ev (fun k => average (keys k) (2^40+w.cap)) ≤ 1/2/Final2754P.scaled P :=
-  finishMeanS ν keys adv q w (Final2754P.scaled P) h hw (tighterMeanCapP hE P hK w r h)
-    g localLaw mean other point c hc big excess
 
-/-- The `K = 5713` instance. -/
-theorem finishMeanP_5713 (P : _root_.Alias29.U2754.DigestP.Point) (hK : InScan5713 P)
-    {r : ℚ} (h : (w,r) ∈ AllRows.rows) (hw : w ∈ tightTable)
-    (g : Load.Grid B) (localLaw : Load.TableLaw g)
-    (mean : g.sumFee Load.linearFee ≤ 40000/10^6)
-    (other : I → ℚ)
-    (point : ∀ i, unmax keys adv q w i ≤ sumAt (ordinary U adv q w localLaw) i/2^127
-      + reserve/2^127 + other i)
-    (c : Load.Charges) (hc : c.pooledCost + 2/10^16 ≤ 3200/10^6)
-    (big : Load.HighLaw c)
-    (excess : (R).tape.ev other ≤ (R).tape.ev (sumAt (high U adv q w big))/2^127 + Cap.F w) :
-    ν.ev (fun k => average (keys k) (2^40+w.cap)) ≤ 1/2/Final2754P.scaled P :=
-  finishMeanP ν keys adv q w meanCapEnds_5713 P hK h hw g localLaw mean other point c hc big excess
 
 variable {g : Load.Grid B} (x : Load.TableLaw g) {c : Load.Charges} (y : Load.HighLaw c)
 local notation "X" => ordinary U adv q w x
@@ -143,22 +116,7 @@ theorem scaledMeanP {H : ℕ} (hE : MeanCapEnds H) (P : _root_.Alias29.U2754.Dig
   scaledMeanS ν keys adv q w x y (Final2754P.scaled P) h low edge hw hi
     (tighterMeanCapP hE P hK w r h) mean hc nx ny localPrice hh
 
-include adv in
-/-- The `K = 5713` instance. -/
-theorem scaledMeanP_5713 (P : _root_.Alias29.U2754.DigestP.Point) (hK : InScan5713 P)
-    {r : ℚ} (h : (w,r) ∈ AllRows.rows)
-    (low : 380688 ≤ q) (edge : w.lo ≤ q ∨ w = tightG) (hw : w ∈ tightTable) (hi : q ≤ w.hi)
-    (mean : g.sumFee Load.linearFee ≤ 40000/10^6)
-    (hc : c.pooledCost + 2/10^16 ≤ 3200/10^6)
-    (nx : ∀ k n b, 0 ≤ x.score k n b) (ny : ∀ k n b, 0 ≤ y.score k n b)
-    (localPrice : ∀ k n b, regular k n b ≤ x.score k n b + y.score k n b)
-    (hh : HeaderBound) :
-    ν.ev (fun k => average (keys k) (2^40+w.cap)) ≤ 1/2/Final2754P.scaled P :=
-  scaledMeanP ν keys adv q w x y meanCapEnds_5713 P hK h low edge hw hi mean hc nx ny localPrice hh
 
-#print axioms finishMeanP
 #print axioms scaledMeanP
-#print axioms finishMeanP_5713
-#print axioms scaledMeanP_5713
 end
 end Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval

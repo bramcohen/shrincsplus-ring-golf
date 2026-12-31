@@ -31,36 +31,17 @@ namespace Joint
 namespace Services
 attribute [local irreducible] frame opening
 structure Family (E : Type) (Q : ℕ) where
-  x : E → Table → Network
-  game : E → DigGame
-  ans : E → ProbComp (Option _root_.Alias29.Digest.Answer)
-  same : ∀ e, 𝒮[accDist (config (game e))] = 𝒮[ans e]
-  quiet : ∀ e, (game e).oth = pure false
-  trial : ∀ e r H, Trial Q (x e) (game e) r H
-  trigger : ∀ e U r H L, permitted (Q-2) L → ∀ d, (trial e r H).tag U d →
-    let v := x e U
-    alarm (v.start (Q-2)) v.specs U Q d (v.feed (Q-2) U) (game e) r H L
+ x : E → Table → Network
+ game : E → DigGame
+ ans : E → ProbComp (Option _root_.Alias29.Digest.Answer)
+ same : ∀ e, 𝒮[accDist (config (game e))] = 𝒮[ans e]
+ quiet : ∀ e, (game e).oth = pure false
+ trial : ∀ e r H, Trial Q (x e) (game e) r H
+ trigger : ∀ e U r H L, permitted (Q-2) L → ∀ d, (trial e r H).tag U d →
+  let v := x e U
+  alarm (v.start (Q-2)) v.specs U Q d (v.feed (Q-2) U) (game e) r H L
 namespace Family
 variable {E : Type} {Q : ℕ} (a : Family E Q)
-def audit : Audit E (InputAt E) Q where
-  supply e := ⟨(config (a.game e)).r0Dist,a.ans e⟩
-  emit e r H := (e,r,H)
-  block e U := (a.x e U).machine (Q-2) U
-  mask i := (a.trial i.1 i.2.1 i.2.2).mask
-  reward i := (a.trial i.1 i.2.1 i.2.2).reward
-  side i := feeMean Q (a.trial i.1 i.2.1 i.2.2).fee
-  main i := (a.trial i.1 i.2.1 i.2.2).due
-  accepted i := (a.trial i.1 i.2.1 i.2.2).witnessed
-
-theorem rated (L : ℕ) (perm : permitted (Q-2) L) : a.audit.rated a.game L := by
-  refine ⟨?_,?_,fun _ => rfl,a.same,a.quiet,?_⟩
-  · intro y U
-    exact (a.x y.1 U).nonnegative Q (a.game y.1) y.2.1 y.2.2 (a.trial y.1 y.2.1 y.2.2).tag U
-  · intro e U
-    exact (a.x e U).capped Q U L perm
-  intro e U r H
-  exact (a.x e U).payable Q (a.game e) r H (a.trial e r H).tag U L perm (a.trigger e U r H L perm)
-#print axioms rated
 end Family
 end Services
 end Joint

@@ -51,11 +51,6 @@ theorem mass_mean [Fintype Msg] :
   exact mul_le_mul_of_nonneg_right (odds_lo _) (avg_nn _ _)
 
 open Coverage Credit Shared Grid.Join.CoverageSplit Moment AllRows Gain CellChoice.Prefix Distinct
-theorem allowance (w : Row) (r : ℚ) (h : (w,r) ∈ AllRows.rows) :
-    (r*40000/10^6 + ceiling r)/2^127 + Cap.F w ≤ (Alt131.acc/2)*(1/2/scale) := by
-  simp only [AllRows.rows,List.mem_cons,List.not_mem_nil,or_false,Prod.mk.injEq] at h
-  rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide +kernel
-#print axioms allowance
 #print axioms mass_mean
 end
 end Short2755.Primary.RootGame.Alias29.External

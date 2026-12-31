@@ -1,4 +1,4 @@
-import Alias29ColumnClose
+import Alias29ColumnPublic
 namespace Short2755.Primary.RootGame.Alias29.External.Stopped
 open Windows RateAudit Finset Counter92
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -32,12 +32,7 @@ def permitted (q L : ℕ) := L = 2^40 ∨ (L = q ∧ q ≤ 2^40)
 def posted (u : Game D) (a : Adv Salt Msg D) (q : ℕ) : ℝ≥0∞ :=
   ⨅ L, ⨅ _ : permitted q L, ⨅ w : Row,
     ENNReal.ofReal ((sample u a q L w).law.ev (charge u a q L w):ℝ)
-theorem posted_le (u : Game D) (a : Adv Salt Msg D) (h : permitted q L) :
-    posted u a q ≤ ENNReal.ofReal ((sample u a q L w).law.ev (charge u a q L w):ℝ) := by
-  exact iInf_le_of_le L (iInf_le_of_le h (iInf_le _ w))
 
-def splitRisk :=
-  ∑ k, ENNReal.ofReal (ν.wt k:ℝ) * posted (g k) (adv k) q
 def splitBill := (law ν g adv q L w).ev (fun i => charge (g i.1) (adv i.1) q L w i.2)
 local notation "t" => trial ν g adv q L w
 theorem split_trial :
@@ -46,20 +41,6 @@ theorem split_trial :
   rw [←RootGame.add]
   exact le_rfl
 
-theorem split_le (h : permitted q L) :
-    splitRisk ν g adv q ≤ ENNReal.ofReal (splitBill ν g adv q L w:ℝ) := by
-  rw [splitBill,law,jointLaw.ev,Law.ev,Rat.cast_sum]
-  have nn (k : K) : 0 ≤ (sample (g k) (adv k) q L w).law.ev (charge (g k) (adv k) q L w) := by
-    refine sum_nonneg fun i _ => mul_nonneg ((sample (g k) (adv k) q L w).law.pos i) ?_
-    let z := (sample (g k) (adv k) q L w).out i
-    have b := rates (g k) (z.1++z.2.1)
-    exact add_nonneg (bounds b.1 b.2.1 q).1 (leaveNN _ _ _ _ _ _)
-  rw [ENNReal.ofReal_sum_of_nonneg (fun k _ => Rat.cast_nonneg.mpr (mul_nonneg (ν.pos k) (nn k)))]
-  apply sum_le_sum
-  intro k _
-  rw [Rat.cast_mul,ENNReal.ofReal_mul (Rat.cast_nonneg.mpr (ν.pos k))]
-  exact mul_le_mul' le_rfl (posted_le q L w _ _ h)
-#print axioms split_le
 #print axioms split_trial
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped

@@ -47,34 +47,5 @@ def top (i : Fin n) (j : Ω) : ℚ :=
 local notation "M" => marked w a u draw pg g c δ L init (n:=n)
 local notation "U" => top w a u draw pg g c δ L init (n:=n)
 
-theorem fixed_rate (safe : pg.Safe L) (i : Fin n) (W : Segment i sz K → ℚ)
-    (nn : ∀ p, 0 ≤ W p) :
-    (μ).ev (fun j => W (B i j) * M i j) ≤ (μ).ev (fun j => W (B i j) * U i j) := by
-  have e := live_rate w a u draw pg g c δ L init i safe (fun p => ENNReal.ofReal (W p:ℝ))
-  unfold liveAvg at e
-  let left := fun z : Tape n × State =>
-    W (before w a u draw pg g z.1 c i z.2.core) *
-      flag (struck w a u g i (before w a u draw pg g z.1 c i z.2.core) (z.1 i))
-  let right := fun z : Tape n × State =>
-    W (before w a u draw pg g z.1 c i z.2.core) *
-      (if (target w a u g i (before w a u draw pg g z.1 c i z.2.core)).isSome then Menu.m else 0)
-  have l (z) : 0 ≤ left z := mul_nonneg (nn _) (by unfold flag; split <;> decide)
-  have h (z) : 0 ≤ right z := mul_nonneg (nn _) (by split; exact Menu.exact_limits.1; exact le_rfl)
-  have move (f : Tape n × State → ℚ) (nf : ∀ z, 0 ≤ f z) :
-      avg (fair n) (fun t => expectedValue (P t) (fun y => ENNReal.ofReal (f (t,y) : ℝ))) =
-        ENNReal.ofReal ((μ).ev (fun j => f (Mixed.event P S j)) : ℝ) := by
-    exact (Mixed.exact_law (fair n) P S (fun z => ENNReal.ofReal (f z:ℝ))).trans
-      (avg_nonneg _ _ (fun j => nf _))
-  have cap (o : Option Query) :
-      (if o.isSome then ENNReal.ofReal (Menu.m:ℝ) else 0) =
-        ENNReal.ofReal ((if o.isSome then Menu.m else 0 : ℚ):ℝ) := by split <;> simp
-  have a1 := move left l
-  have a2 := move right h
-  simp only [left,right,games,Rat.cast_mul,ENNReal.ofReal_mul (Rat.cast_nonneg.mpr (nn _))] at a1 a2
-  simp only [outLimit,cap] at e
-  have z := a1.symm.le.trans (e.trans a2.le)
-  exact Rat.cast_le.mp ((ENNReal.ofReal_le_ofReal_iff (Rat.cast_nonneg.mpr
-    (sum_nonneg (fun j _ => mul_nonneg ((μ).pos j) (h _))))).mp z)
-#print axioms fixed_rate
 end
 end Uniform2754.Compiler.Tape

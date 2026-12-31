@@ -15,5 +15,5 @@ def mixed (u b q D : Nat) (B : Rates) (f k x y z : Nat) :=
           else sparse registered u b B f k x r d e))) (d+1)
     else skip (H / R^d % R) (peak (sharing registered u b B false true f k 0 0 d) d)) n
 def jointStep (u b q D : Nat) (B : Rates) := memo (fun w f k x y z =>
-  if w then broad registered u b q B f k else mixed u b q D B f k x y z)
+ if w then broad registered u b q B f k else mixed u b q D B f k x y z)
 end Alias29.PairLite.Tape.P1

@@ -1,19 +1,9 @@
 import Uniform2752FinalPProductRankBridge2
-
-/-!
-Statement and proofs; built by the lead before landing.
-
-Port of part 3 of carbon-a1 `Uniform2752FinalPProductRanksV2` (lines 1532-1976):
-trinomial expansion over finite helper subsets (`subsetTriSum`, carbon §4b). Namespace `Uniform2754.ChainDetailed.Product.RankCert`, on the definitions of
-`Uniform2752FinalPProductRankCertDefs`. Zero open inputs.
--/
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 24000
 set_option exponentiation.threshold 100000
-
 namespace Uniform2754.ChainDetailed.Product.RankCert
-
 open Finset
 open Uniform2754.ChainCompact
 open Short2755.Primary.RootGame
@@ -22,61 +12,50 @@ open Short2755.Primary.RootGame.Alias29
 open Uniform2754.ChainDetailed.Product.CellCommon
 open Uniform2754.ChainDetailed.Product.SharedEBank
 open scoped Classical BigOperators
-
-/-! #### Trinomial Expansion Over Finite Helper Subsets -/
-
 private local instance kindFiniteV2 : Fintype Reentry.Paired.ChainHistory.Kind :=
-  ⟨{.center, .one, .two, .fresh, .older, .free}, fun c => by cases c <;> simp⟩
-
+ ⟨{.center, .one, .two, .fresh, .older, .free}, fun c => by cases c <;> simp⟩
 def OutKind (c : Reentry.Paired.ChainHistory.Kind) : Prop :=
-  c = .two ∨ c = .one ∨ c = .center
-
+ c = .two ∨ c = .one ∨ c = .center
 instance (c : Reentry.Paired.ChainHistory.Kind) : Decidable (OutKind c) := by
-  unfold OutKind; infer_instance
-
+ unfold OutKind; infer_instance
 def triAt (t : ℤ × ℤ × ℤ) : Reentry.Paired.ChainHistory.Kind → ℤ
-  | .two => t.1
-  | .one => t.2.1
-  | .center => t.2.2
-  | _ => 0
-
-/-- Sum over output assignments `y : H → Kind` supported on `S` (`y = .free` outside `S`)
-    with `a` two-block exits and `b` one-block exits. -/
+ | .two => t.1
+ | .one => t.2.1
+ | .center => t.2.2
+ | _ => 0
 def subsetTriSum {H : Type} [Fintype H] [DecidableEq H]
     (S : Finset H) (tri : H → ℤ × ℤ × ℤ) (a b : ℕ) : ℤ :=
-  ∑ y : H → Reentry.Paired.ChainHistory.Kind,
-    if (∀ x ∈ S, OutKind (y x)) ∧ (∀ x, x ∉ S → y x = .free) ∧
-       Reentry.Paired.ChainHistory.population y .two = a ∧
-       Reentry.Paired.ChainHistory.population y .one = b then
-      ∏ x ∈ S, triAt (tri x) (y x)
-    else 0
-
+ ∑ y : H → Reentry.Paired.ChainHistory.Kind,
+   if (∀ x ∈ S, OutKind (y x)) ∧ (∀ x, x ∉ S → y x = .free) ∧
+      Reentry.Paired.ChainHistory.population y .two = a ∧
+      Reentry.Paired.ChainHistory.population y .one = b then
+    ∏ x ∈ S, triAt (tri x) (y x)
+   else 0
 theorem subsetTriSum_empty {H : Type} [Fintype H] [DecidableEq H]
-    (tri : H → ℤ × ℤ × ℤ) (a b : ℕ) :
-    subsetTriSum (∅ : Finset H) tri a b = evalPolyAB [(0, 1)] (16 * a + b) := by
-  unfold subsetTriSum
-  let y₀ : H → Reentry.Paired.ChainHistory.Kind := fun _ => .free
-  have hpop2 : Reentry.Paired.ChainHistory.population y₀ .two = 0 := by
-    unfold Reentry.Paired.ChainHistory.population
-    rw [Finset.card_eq_zero, filter_eq_empty_iff']
-    intro _ _; decide
-  have hpop1 : Reentry.Paired.ChainHistory.population y₀ .one = 0 := by
-    unfold Reentry.Paired.ChainHistory.population
-    rw [Finset.card_eq_zero, filter_eq_empty_iff']
-    intro _ _; decide
-  rw [Finset.sum_eq_single y₀]
-  · simp only [y₀, Finset.notMem_empty, IsEmpty.forall_iff, implies_true, true_and,
-      Finset.prod_empty, hpop2, hpop1, evalPolyAB_cons, evalPolyAB_nil, add_zero]
-    by_cases hab : a = 0 ∧ b = 0
-    · obtain ⟨rfl, rfl⟩ := hab; simp
-    · have hne : 0 ≠ 16 * a + b := by omega
-      rw [if_neg (by tauto), if_neg hne]
-  · intro y _ hne
-    refine if_neg ?_
-    rintro ⟨_, hall, _, _⟩
-    exact hne (funext fun x => hall x (Finset.notMem_empty x))
-  · intro hna; exact (hna (Finset.mem_univ y₀)).elim
-
+  (tri : H → ℤ × ℤ × ℤ) (a b : ℕ) :
+  subsetTriSum (∅ : Finset H) tri a b = evalPolyAB [(0, 1)] (16 * a + b) := by
+ unfold subsetTriSum
+ let y₀ : H → Reentry.Paired.ChainHistory.Kind := fun _ => .free
+ have hpop2 : Reentry.Paired.ChainHistory.population y₀ .two = 0 := by
+  unfold Reentry.Paired.ChainHistory.population
+  rw [Finset.card_eq_zero, filter_eq_empty_iff']
+  intro _ _; decide
+ have hpop1 : Reentry.Paired.ChainHistory.population y₀ .one = 0 := by
+  unfold Reentry.Paired.ChainHistory.population
+  rw [Finset.card_eq_zero, filter_eq_empty_iff']
+  intro _ _; decide
+ rw [Finset.sum_eq_single y₀]
+ · simp only [y₀, Finset.notMem_empty, IsEmpty.forall_iff, implies_true, true_and,
+    Finset.prod_empty, hpop2, hpop1, evalPolyAB_cons, evalPolyAB_nil, add_zero]
+   by_cases hab : a = 0 ∧ b = 0
+   · obtain ⟨rfl, rfl⟩ := hab; simp
+   · have hne : 0 ≠ 16 * a + b := by omega
+     rw [if_neg (by tauto), if_neg hne]
+ · intro y _ hne
+   refine if_neg ?_
+   rintro ⟨_, hall, _, _⟩
+   exact hne (funext fun x => hall x (Finset.notMem_empty x))
+ · intro hna; exact (hna (Finset.mem_univ y₀)).elim
 theorem pop_update_free {H : Type} [Fintype H] [DecidableEq H]
     {y : H → Reentry.Paired.ChainHistory.Kind} {x₀ : H}
     (hx₀ : y x₀ = .free) (c₀ target : Reentry.Paired.ChainHistory.Kind)
@@ -95,7 +74,6 @@ theorem pop_update_free {H : Type} [Fintype H] [DecidableEq H]
     Finset.sum_congr rfl fun j hj => by
       rw [Function.update_of_ne (Finset.mem_erase.mp hj).1]
   rw [hrest, Function.update_self, hx₀, if_neg (Ne.symm ht), Nat.zero_add, Nat.add_comm]
-
 theorem subsetTriSum_insert {H : Type} [Fintype H] [DecidableEq H]
     {S : Finset H} {x₀ : H} (hx₀ : x₀ ∉ S)
     (tri : H → ℤ × ℤ × ℤ) {deg : ℕ} (hd14 : deg ≤ 14) {p : PolyAB}
@@ -332,7 +310,6 @@ theorem subsetTriSum_insert {H : Type} [Fintype H] [DecidableEq H]
     show (Reentry.Paired.ChainHistory.Kind.center = .one) = False by decide,
     show (Reentry.Paired.ChainHistory.Kind.one = .two) = False by decide,
     ite_false, ite_true]
-
 theorem subsetTriSum_union_const {H : Type} [Fintype H] [DecidableEq H]
     (tri : H → ℤ × ℤ × ℤ) (cTri : ℤ × ℤ × ℤ) :
     ∀ (E S₀ : Finset H) {p₀ : PolyAB},
@@ -381,7 +358,6 @@ theorem subsetTriSum_union_const {H : Type} [Fintype H] [DecidableEq H]
         tauto
       rw [hunion] at hevF
       exact ⟨hdegF, hevF⟩
-
 theorem subsetTriSum_eq_coe_sum {H : Type} [Fintype H] [DecidableEq H]
     (P : Finset H) (tri : H → ℤ × ℤ × ℤ) (a b : ℕ) :
     subsetTriSum P tri a b =
@@ -482,10 +458,7 @@ theorem subsetTriSum_eq_coe_sum {H : Type} [Fintype H] [DecidableEq H]
         dsimp only [extY]
         rw [dif_pos x.property]
     · rfl
-
-
 #print axioms subsetTriSum_insert
 #print axioms subsetTriSum_union_const
 #print axioms subsetTriSum_eq_coe_sum
-
 end Uniform2754.ChainDetailed.Product.RankCert

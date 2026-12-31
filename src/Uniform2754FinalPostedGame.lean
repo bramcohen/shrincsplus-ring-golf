@@ -18,34 +18,17 @@ open _root_.Alias29.U2754.Digest (Answer Carry Ticket Place odds oneDraw exactDr
 open CellChoice.Build
 open KeyTail
 open Distinct Reentry Reentry.Ledger2754 Coverage Credit Shared Grid.Join.CoverageSplit Moment AllRows Gain CellChoice.Prefix
-open Wide.Scan2754 (Input event event_mono collect gathered collect_start atPlace marginal_eq)
+open Wide.Scan2754 (Input event event_mono collect gathered)
 open Final2754
 variable {Msg : Type} [Fintype Msg] [DecidableEq Msg]
-    (u : Spec) (adv : Adv Salt Msg Answer) (q : ℕ)
+ (u : Spec) (adv : Adv Salt Msg Answer) (q : ℕ)
 def postedChanceAt :=
-  Stopped.posted u.game adv q
-
-theorem postedFixed {room : ℚ} (fit : Fits room) (ok : 0 ≤ room+Draw2754.gain)
-    (lo : 1 ≤ q) (hi : q ≤ 2^127) :
-    postedChanceAt u adv q ≤ ENNReal.ofReal (allowanceAt q:ℝ) := by
-  by_cases large : 380688 ≤ q
-  · have t := postedLongGame oneKey (fun _ => u) (fun _ => adv) q fit ok large hi
-    unfold Stopped.splitRisk at t
-    rw [Fintype.sum_unique,show oneKey.wt default = 1 from rfl,Rat.cast_one,ENNReal.ofReal_one,one_mul] at t
-    exact t
-  · have m := short_price oneKey (fun _ => u.key) q lo (by omega)
-      (short_mean fit ok oneKey (fun _ => u.key))
-    unfold Sm.avg at m
-    rw [RootGame.const] at m
-    exact (postedShortGame u adv q (by omega)).trans (ENNReal.ofReal_le_ofReal (Rat.cast_le.mpr m))
-
+ Stopped.posted u.game adv q
 def postedMasked (v : Input) (f : Failures) (h : strong f) : Spec :=
-  ⟨v,⟨f.leaf,f.branch,f.suffix,f.top,h.1,h.2.1,h.2.2.1,Nat.eq_zero_of_le_zero h.2.2.2,
-    Fintype.card_fin _⟩⟩
-
+ ⟨v,⟨f.leaf,f.branch,f.suffix,f.top,h.1,h.2.1,h.2.2.1,Nat.eq_zero_of_le_zero h.2.2.2,
+   Fintype.card_fin _⟩⟩
 def postedTotal (v : Input) (policy : Adv Salt Msg Answer) (l n : ℕ) (f : Failures) :=
-  if h : strong f then postedChanceAt (postedMasked v f h) policy l
-  else if w : usable f then Wide.Scan2754.postedCharge w v policy l n else 1
-#print axioms postedFixed
+ if h : strong f then postedChanceAt (postedMasked v f h) policy l
+ else if w : usable f then Wide.Scan2754.postedCharge w v policy l n else 1
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

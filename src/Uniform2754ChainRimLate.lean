@@ -1,5 +1,43 @@
 import Uniform2754ChainRimUnit
-import Uniform2754ChainRimCases
+import Uniform2754ChainRimVacant
+import Uniform2754ChainRimTariff
+import Uniform2754OrdinaryHistoryProbePickBandsMatrix
+import Uniform2754FinalBalance21
+import Uniform2754ChainRimBridge
+import Uniform2754OrdinaryHistoryProbePickNetTable
+import Uniform2754OrdinaryHistoryProbePickMarket
+import Uniform2754OrdinaryHistoryProbeSwap
+import Uniform2754OrdinaryHistoryEvidenceReplay
+import Uniform2754OrdinaryReplayBill
+import Uniform2754OrdinaryHistoryOmitWhole
+import Uniform2754FinalOccurrence21
+import Uniform2754RimArithmeticEndIntervalBridge
+import Uniform2754RimArithmeticDefReducedAtoms
+import Uniform2754RimArithmeticDef
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Uniform2754RimArithmeticDefRank
+import Mathlib.Algebra.Polynomial.Eval.Degree
+import Mathlib.Algebra.Polynomial.Inductions
+import Uniform2754RimArithmeticScalePool
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Data.Nat.Choose.Sum
+import Uniform2754RimArithmeticDefCore
+import Uniform2754HighSourceRollingSeal
+import Uniform2754HighSourceRollingSparseBook
+import Uniform2754RimArithmeticEndExact78
+import Mathlib.Data.List.Nodup
+import Mathlib.Data.Nat.ModEq
+import Uniform2754RimArithmeticDefTwoCore
+import Mathlib.Data.List.Sort
+import Uniform2754RimArithmeticEndCubicCore
+import Uniform2754RimArithmeticDefNormalize
+import Mathlib.Algebra.Group.ForwardDiff
+import Uniform2754HighSourceOrbitDualRim
+import Uniform2754RimArithmeticScaleAdaptivePlain
+import Mathlib.Data.Int.Basic
+import Uniform2754ChainRimLayout
+import Uniform2754ChainRimLabels
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
@@ -30,35 +68,7 @@ local notation "y0" => (Assignment.pack B x)
 local notation "f0" => (unitFee d root score A Z y0 u g)
 local notation "cost" => (earlyMenu d root score A Z y0)
 
-theorem commonEnd {i : Z.D} (mem : back r b y0 i ∈ Assignment.common r b)
-    (w : ℕ) : endMenu A Z y0 w i = menu (Z.menu i) lateUnit := by
-  have off : i ∉ Assignment.fresh y0 := fun hh =>
-    (mem_sdiff.mp ((extraIff (y:=y0) i).mpr hh)).2 mem
-  funext flag
-  simp only [endMenu,if_neg off]
 
-theorem lateQuote (base : ↥(Assignment.common r b) → ℚ)
-    (ready : ∀ n : ↥(Assignment.common r b),startsAt u (g n.val) d (base n))
-    (pos : ∀ n,0 ≤ base n)
-    (ok : (picks A Z).Nonempty) (lo : ∀ i,∀ t ∈ A.menu i,d.val ≤ t.d.val)
-    (w : ℕ) (high : ∀ j ∈ Assignment.extra r b,∀ t : Wide.Ticket,
-      t.rate u 8 (status g r b j) ≤ (slotUnits w t : ℚ) / 2048)
-    (k R : ℕ) (i : Z.D) :
-    quoted k (f0 (back r b y0 i))
-      (ChainRim.multiplier (support x) (earlyShared x) x.1 (pool h) (fun a => padded R (cost a)) base
-        (later h y0 i),padded k (endMenu A Z y0 w i)) := by
-  refine lateCases h B x (fun a => padded R (cost a)) base
-    (fun a => quoted k (f0 (back r b y0 i)) (a,padded k (endMenu A Z y0 w i))) i ?_ ?_ ?_
-  · intro a e
-    rw [commonEnd A Z B x (i:=i) (by rw [←e];exact (x.1 a).property) w,←e]
-    exact pairedQuote (earlyAll root score (y:=y0) ready ok lo a) ok i e k
-  · intro n e off
-    rw [commonEnd A Z B x (i:=i) (by rw [←e]; exact n.property) w,←e]
-    have fresh := offBoth (y:=y0) (j:=n.val) off
-    exact nonsharedLate fresh.1 fresh.2 ok i e (by rw [commonStatus g n.property]; exact ready n) (pos n) k
-  intro he
-  exact ticketPrice root score w i he ok (fun t _ => high _ he t) k
 
-#print axioms lateQuote
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

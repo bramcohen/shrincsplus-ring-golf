@@ -1,5 +1,4 @@
 import Alias29TreeHash
-/- Adapted from 2756 Match/Machine/TreeLeafField and S2795/Machine helpers. -/
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -17,7 +16,6 @@ private def rcBlkInitW0 : List (BitVec 32) := (CODE_run_chain.drop 18).take 4
 private def rcBlkPre   : List (BitVec 32) := (CODE_run_chain.drop 22).take 5
 private def rcBlkPost  : List (BitVec 32) := (CODE_run_chain.drop 28).take 13
 private def rcBlkFin   : List (BitVec 32) := (CODE_run_chain.drop 41).take 3
-
 shrincs_block rcSym0      := symRun {} rcBlk0      0x1000#64 4
 shrincs_block rcSymSetup  := symRun {} rcBlkSetup  0x1000#64 20
 shrincs_block rcSymChk7   := symRun {} rcBlkChk7   0x1000#64 4
@@ -26,7 +24,6 @@ shrincs_block rcSymInitW0 := symRun {} rcBlkInitW0 0x1000#64 8
 shrincs_block rcSymPre    := symRun {} rcBlkPre    0x1000#64 8
 shrincs_block rcSymPost   := symRun {} rcBlkPost   0x1000#64 20
 shrincs_block rcSymFin    := symRun {} rcBlkFin    0x1000#64 8
-
 private theorem rcIndep0      : allPcIndep rcBlk0      = true := rfl
 private theorem rcIndepSetup  : allPcIndep rcBlkSetup  = true := rfl
 private theorem rcIndepChk7   : allPcIndep rcBlkChk7   = true := rfl
@@ -35,14 +32,11 @@ private theorem rcIndepInitW0 : allPcIndep rcBlkInitW0 = true := rfl
 private theorem rcIndepPre    : allPcIndep rcBlkPre    = true := rfl
 private theorem rcIndepPost   : allPcIndep rcBlkPost   = true := rfl
 private theorem rcIndepFin    : allPcIndep rcBlkFin    = true := rfl
-
 def runChainClob : List Reg := [.x5, .x6, .x7, .x10, .x11, .x12, .x13, .x14, .x16, .x17, .x28, .x29, .x30, .x31]
 private theorem rcPres0      : regFilePreserved runChainClob rcSym0.res.st.regs      = true := rfl
 private theorem rcPres0All   : regFilePreserved []           rcSym0.res.st.regs      = true := rfl
 private theorem rcPresSetup  : regFilePreserved runChainClob rcSymSetup.res.st.regs  = true := rfl
-private theorem rcPresChk7   : regFilePreserved runChainClob rcSymChk7.res.st.regs   = true := rfl
 private theorem rcPresChk7All : regFilePreserved []          rcSymChk7.res.st.regs   = true := rfl
-private theorem rcPresSet241 : regFilePreserved runChainClob rcSymSet241.res.st.regs = true := rfl
 private theorem rcPresSet241Only : regFilePreserved [.x14]   rcSymSet241.res.st.regs = true := rfl
 private theorem rcPresInitW0 : regFilePreserved runChainClob rcSymInitW0.res.st.regs = true := rfl
 private theorem rcPresPre    : regFilePreserved runChainClob rcSymPre.res.st.regs    = true := rfl
@@ -54,7 +48,6 @@ private theorem rcMemNilSet241 : rcSymSet241.res.st.mem = [] := rfl
 private theorem rcMemNilInitW0 : rcSymInitW0.res.st.mem = [] := rfl
 private theorem rcMemNilPost   : rcSymPost.res.st.mem   = [] := rfl
 private theorem rcMemNilFin    : rcSymFin.res.st.mem    = [] := rfl
-
 private theorem runChain_loop {image : Image} {base : Word}
     (hcode : CodeAt image base CODE_run_chain)
     (kind layer idx1 idx2 word1 : Nat) (useStep1 : Bool) :
@@ -331,7 +324,6 @@ private theorem runChain_loop {image : Image} {base : Word}
         (fun _ h => h) (fun _ h => h)
     · simp only [ExecCost.add, wireCircuit, mkQuery_blocks, rcSymPre.res, rcSymPost.res]
       congr 1 <;> ring
-
 theorem runChain_spec {image : Image} {base : Word}
     (hcode : CodeAt image base CODE_run_chain) (s : MachineState) (hpc : s.pc = base)
     (kind layer idx1 idx2 word1 start steps : Nat) (useStep1 : Bool) (nd : Node)
@@ -404,7 +396,6 @@ theorem runChain_spec {image : Image} {base : Word}
         (intro heq; have := congrArg BitVec.toNat heq; simp [Addr.eval] at this; omega)
     have hu0_regs : ∀ r, u0.getReg r = s.getReg r := fun r =>
       SymState.regsPreserved rcPres0All s _ r (by simp)
-    -- Advance from u1 to pc = base + 4*18 (rc_init_w0), resolving the 2-way first-step radix check!
     have hreach18 : ∃ u2 : MachineState, ∃ k18 cyc18 : Nat,
         k18 ≤ 2 ∧ cyc18 ≤ 2 ∧
         Steps image u1 k18 cyc18 u2 ∧
@@ -528,8 +519,5 @@ theorem runChain_spec {image : Image} {base : Word}
     · simp [ExecCost.add, rcSym0.res, rcSymSetup.res, rcSymInitW0.res, rcSymFin.res]; omega
     · simp [ExecCost.add]
     · simp [ExecCost.add]
-
-
 #print axioms runChain_spec
-
 end Alias29.Images.FieldTree

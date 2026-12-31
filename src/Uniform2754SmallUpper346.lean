@@ -22,8 +22,8 @@ def v3467 : List ℤ := eval% Generator.hintUpper 64 1 4 6 7
 theorem p3467 : page 3 4 6 7 = v3467 := by decide +kernel
 def a346 : List ℤ := eval% stack 4 [v3460,v3461,v3462,v3463,v3464,v3465,v3466,v3467]
 theorem b346 : band 3 4 6 = a346 := by
-  change stack 4 [page 3 4 6 0,page 3 4 6 1,page 3 4 6 2,page 3 4 6 3,page 3 4 6 4,page 3 4 6 5,page 3 4 6 6,page 3 4 6 7] = _
-  rw [p3460,p3461,p3462,p3463,p3464,p3465,p3466,p3467]
-  decide +kernel
+ change stack 4 [page 3 4 6 0,page 3 4 6 1,page 3 4 6 2,page 3 4 6 3,page 3 4 6 4,page 3 4 6 5,page 3 4 6 6,page 3 4 6 7] = _
+ rw [p3460,p3461,p3462,p3463,p3464,p3465,p3466,p3467]
+ decide +kernel
 #print axioms b346
 end Uniform2754.Small.Digits.Upper

@@ -25,20 +25,8 @@ namespace LatePair
 namespace Joint
 open Bands.Cohorts.ChainRim
 set_option exponentiation.threshold 320000
-theorem payments22 (p : ℕ) (hp : p≤6) (D : ℕ) (hl : 2≤D) (hd : D≤8-p) :
-    _root_.RadiusMini.Trial.ok p D := by
-  exact packedPayment p hp D hl hd
 
-theorem done22 :
-    histTotal 22 16 0 {0} freq22 8 0 ≤ (_root_.RadiusMini.R22Grid.answer:ℚ) / ((2^320 : ℕ):ℚ) :=
-  ceiling22 pilotPossible22 pilotMask22 (fromPayments payments22)
-theorem upper22 :
-    histTotal 22 16 0 {0} freq22 8 0 ≤ (33110271504962765 : ℚ) / 10^25 := by
-  refine done22.trans ?_
-  norm_num [_root_.RadiusMini.R22Grid.answer]
 
-#print axioms done22
-#print axioms upper22
 end Joint
 end LatePair
 end Duty

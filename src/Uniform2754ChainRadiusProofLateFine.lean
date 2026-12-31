@@ -21,38 +21,9 @@ local notation "T" => afterwards 7 g defer r
 
 namespace LatePair
 
-def slots (p : Fin 4 → Prop) := ([0,1,2,3] : List (Fin 4)).filter fun i => decide (p i)
 
-theorem memFirst (p : Fin 4 → Prop) (ds : List (Fin 4)) {i : Fin 4}
-    (h : History2754.firstLoss p ds = some i) : p i := by
-  induction ds with
-  | nil => contradiction
-  | cons d ds ih =>
-    rw [History2754.firstLoss] at h
-    split at h
-    · cases h;assumption
-    exact ih h
 
-theorem squash (p : Fin 4 → Prop) (G : Cards → ℚ) (lim : ∀ a : Cards, 2 < a.length → G a=0) :
-    PackedRow.fine 3 (Ordinary2754.cap 3) 3 1 p (f 3) 521 G = trace (slots p) G := by
-  have t := expand 3 (fun i => cut3 i 3 (Or.inr rfl)) (slots p) G lim
-  unfold PackedRow.fine
-  cases e : History2754.firstLoss p [0,1,2,3] with
-  | none => exact t
-  | some i =>
-    dsimp only
-    by_cases a : 2 ≤ i.val ∧ (∀ j,p j → j=i)
-    · rw [if_pos a]
-      have eq : slots p = [i] := by
-        have h (j : Fin 4) : p j ↔ j=i := ⟨a.2 j,fun z => z.symm ▸ memFirst p _ e⟩
-        unfold slots
-        fin_cases i <;> simp [h]
-      rw [eq]
-      exact roll (cut3 i 1 (Or.inl rfl)) G lim
-    rw [if_neg a]
-    exact t
 
-#print axioms squash
 
 end LatePair
 end Duty

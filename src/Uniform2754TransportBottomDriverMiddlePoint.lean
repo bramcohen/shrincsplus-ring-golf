@@ -1,5 +1,6 @@
 import Uniform2754TransportBottomDriverMiddleBlock
-import Uniform2754TransportBottomDriverUnderReadout
+import Uniform2754TransportBottomDriverMiddleReadout
+import Uniform2754TransportBottomDriverUnderCap
 namespace Uniform2754.Compiler.Tape
 open ShrincsGolf OracleComp OracleSpec
 open _root_.Alias29.Contest
@@ -56,36 +57,8 @@ def block (cut : z.adv = underCap adv n) (perm : permitted n L)
   safe := by rw [cut]; exact under_safe _ _ _ _ _ _ perm
   quiet := quiet
 
-theorem expense_nn : 0 ≤ z.expense d T := by
-  unfold expense get
-  split
-  · apply sum_nonneg
-    intro i _
-    unfold Action.rent Menu.Transport.Probe.rent
-    split
-    · exact div_nonneg Menu.exact_limits.1 (sub_pos.mpr Menu.exact_limits.2.1).le
-    exact le_rfl
-  exact le_rfl
 
 local notation "B" => z.block T out h c game row L adv dist cut perm law quiet (n:=n)
-theorem payment_eq (source : (z.cfg T out h).1 = c.responding frame H (opening (config game) r H)) :
-    (B).payment d r H =
-      ENNReal.ofReal ((z.expense d T +
-        flag (signal game ((B).terminal d r H) ∨ z.outputs d T = 1) : ℚ):ℝ) := by
-  have outEq := z.under_readout d T out h c (config game) r H emptyCore
-    (tinv_empty _ _ _) adv cut L perm source
-  let f := (B).terminal d r H
-  let R := (B).reward d
-  let y := {f with otherBad := false}
-  have ho : z.outputs d T = flag (R.hit y) := outEq.1
-  have hf : R.fee y = ENNReal.ofReal (z.expense d T : ℝ) := outEq.2
-  change (if signal game f ∨ R.hit y then (1:ENNReal) else 0) + R.fee y = _
-  have hn (p) : 0 ≤ flag p := by unfold flag; split <;> decide
-  rw [Rat.cast_add, ENNReal.ofReal_add (Rat.cast_nonneg.mpr (z.expense_nn d T))
-    (Rat.cast_nonneg.mpr (hn _)),add_comm,hf,ho]
-  change _ = _ + ENNReal.ofReal (flag (signal game f ∨ flag (R.hit y) = 1) : ℝ)
-  by_cases u : R.hit y <;> by_cases v : signal game f <;> simp [flag,u,v]
-#print axioms payment_eq
 end Config
 end
 end Uniform2754.Compiler.Tape

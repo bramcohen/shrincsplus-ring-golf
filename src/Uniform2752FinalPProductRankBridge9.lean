@@ -1,19 +1,9 @@
 import Uniform2752FinalPProductRankBridge8
-
-/-!
-Statement and proofs; built by the lead before landing.
-
-Port of part 9 of carbon-a1 `Uniform2752FinalPProductRanksV2` (lines 4941-5435):
-`sigmaSplitSpec`, `slotWeightAt`, `checkRowAgainstEdges` domination (carbon §5b). Namespace `Uniform2754.ChainDetailed.Product.RankCert`, on the definitions of
-`Uniform2752FinalPProductRankCertDefs`. Zero open inputs.
--/
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 24000
 set_option exponentiation.threshold 100000
-
 namespace Uniform2754.ChainDetailed.Product.RankCert
-
 open Finset
 open Uniform2754.ChainCompact
 open Short2755.Primary.RootGame
@@ -22,75 +12,69 @@ open Short2755.Primary.RootGame.Alias29
 open Uniform2754.ChainDetailed.Product.CellCommon
 open Uniform2754.ChainDetailed.Product.SharedEBank
 open scoped Classical BigOperators
-
 private local instance kindFiniteV2 : Fintype Reentry.Paired.ChainHistory.Kind :=
-  ⟨{.center, .one, .two, .fresh, .older, .free}, fun c => by cases c <;> simp⟩
-
-/-! #### `sigmaSplitSpec`, `slotWeightAt`, and `checkRowAgainstEdges` Domination -/
-
+ ⟨{.center, .one, .two, .fresh, .older, .free}, fun c => by cases c <;> simp⟩
 theorem sigmaSplitSpec_props {sh i : ℕ} (hi8 : i ≤ 8) :
-    let sp := sigmaSplitSpec sh i
-    0 < sp.2 ∧
-      (sp.1.map Prod.snd).sum = sp.2 ∧
-      (sh ≠ 0 → sp = ([(0, 1)], 1)) ∧
-      (sh = 0 → 1 ≤ i →
-        ∀ g : ℤ → ℚ,
-          (sp.1.map fun sw => ((sw.2 : ℚ) / (sp.2 : ℚ)) * g sw.1).sum =
-            sigmaLoWt i * g (sigmaShift i) + sigmaHiWt i * g (sigmaShift i + 1)) := by
-  intro sp
-  simp only [sp]
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · unfold sigmaSplitSpec
-    by_cases hsh : (sh == 0) = true
-    · rw [if_pos hsh]
-      by_cases hi1 : (i == 1) = true
-      · rw [if_pos hi1]; norm_num
-      · rw [if_neg hi1]
-        by_cases hi3 : 3 ≤ i
-        · rw [if_pos hi3]; dsimp only; omega
-        · rw [if_neg hi3]; norm_num
-    · rw [if_neg hsh]; norm_num
-  · unfold sigmaSplitSpec
-    by_cases hsh : (sh == 0) = true
-    · rw [if_pos hsh]
-      by_cases hi1 : (i == 1) = true
-      · rw [if_pos hi1]; rfl
-      · rw [if_neg hi1]
-        by_cases hi3 : 3 ≤ i
-        · rw [if_pos hi3]
-          by_cases hi4 : i ≤ 4 <;>
-            simp only [hi4, ite_true, ite_false, List.map_cons, List.map_nil,
-              List.sum_cons, List.sum_nil] <;> omega
-        · rw [if_neg hi3]; rfl
-    · rw [if_neg hsh]; rfl
-  · intro hne
-    unfold sigmaSplitSpec
-    have hfb : (sh == 0) = false := beq_eq_false_iff_ne.mpr hne
-    rw [if_neg (by simpa [hfb])]
-  · intro hsh0 hi1 g
-    subst hsh0
-    interval_cases i <;>
-      unfold sigmaSplitSpec sigmaLoWt sigmaHiWt sigmaShift Reentry.sigma0 <;>
-      norm_num [sigmaShift] <;> ring
-
+  let sp := sigmaSplitSpec sh i
+  0 < sp.2 ∧
+    (sp.1.map Prod.snd).sum = sp.2 ∧
+    (sh ≠ 0 → sp = ([(0, 1)], 1)) ∧
+    (sh = 0 → 1 ≤ i →
+      ∀ g : ℤ → ℚ,
+        (sp.1.map fun sw => ((sw.2 : ℚ) / (sp.2 : ℚ)) * g sw.1).sum =
+         sigmaLoWt i * g (sigmaShift i) + sigmaHiWt i * g (sigmaShift i + 1)) := by
+ intro sp
+ simp only [sp]
+ refine ⟨?_, ?_, ?_, ?_⟩
+ · unfold sigmaSplitSpec
+   by_cases hsh : (sh == 0) = true
+   · rw [if_pos hsh]
+     by_cases hi1 : (i == 1) = true
+     · rw [if_pos hi1]; norm_num
+     · rw [if_neg hi1]
+       by_cases hi3 : 3 ≤ i
+       · rw [if_pos hi3]; dsimp only; omega
+       · rw [if_neg hi3]; norm_num
+   · rw [if_neg hsh]; norm_num
+ · unfold sigmaSplitSpec
+   by_cases hsh : (sh == 0) = true
+   · rw [if_pos hsh]
+     by_cases hi1 : (i == 1) = true
+     · rw [if_pos hi1]; rfl
+     · rw [if_neg hi1]
+       by_cases hi3 : 3 ≤ i
+       · rw [if_pos hi3]
+         by_cases hi4 : i ≤ 4 <;>
+          simp only [hi4, ite_true, ite_false, List.map_cons, List.map_nil,
+           List.sum_cons, List.sum_nil] <;> omega
+       · rw [if_neg hi3]; rfl
+   · rw [if_neg hsh]; rfl
+ · intro hne
+   unfold sigmaSplitSpec
+   have hfb : (sh == 0) = false := beq_eq_false_iff_ne.mpr hne
+   rw [if_neg (by simpa [hfb])]
+ · intro hsh0 hi1 g
+   subst hsh0
+   interval_cases i <;>
+    unfold sigmaSplitSpec sigmaLoWt sigmaHiWt sigmaShift Reentry.sigma0 <;>
+    norm_num [sigmaShift] <;> ring
 theorem foldl_sp_eq (targetM beta d idx : ℕ) :
-    ∀ (xs : List (ℤ × ℕ)) (init : ℕ),
-      xs.foldl (fun acc2 sw =>
-        if (5 : ℤ) + (beta : ℤ) - (targetM : ℤ) + sw.1 == (idx : ℤ) then
-          acc2 + sw.2 * d
-        else acc2) init =
-      init + (xs.map fun sw =>
-        if (5 : ℤ) + (beta : ℤ) - (targetM : ℤ) + sw.1 = (idx : ℤ) then
-          sw.2 * d
-        else 0).sum
-  | [], init => by simp
-  | sw :: rest, init => by
-      rw [List.foldl_cons, foldl_sp_eq targetM beta d idx rest]
-      simp only [List.map_cons, List.sum_cons]
-      by_cases he : (5 : ℤ) + (beta : ℤ) - (targetM : ℤ) + sw.1 = (idx : ℤ)
-      · rw [if_pos (beq_iff_eq.mpr he), if_pos he]; omega
-      · rw [if_neg (mt beq_iff_eq.mp he), if_neg he]; omega
-
+  ∀ (xs : List (ℤ × ℕ)) (init : ℕ),
+    xs.foldl (fun acc2 sw =>
+     if (5 : ℤ) + (beta : ℤ) - (targetM : ℤ) + sw.1 == (idx : ℤ) then
+      acc2 + sw.2 * d
+     else acc2) init =
+    init + (xs.map fun sw =>
+     if (5 : ℤ) + (beta : ℤ) - (targetM : ℤ) + sw.1 = (idx : ℤ) then
+      sw.2 * d
+     else 0).sum
+ | [], init => by simp
+ | sw :: rest, init => by
+    rw [List.foldl_cons, foldl_sp_eq targetM beta d idx rest]
+    simp only [List.map_cons, List.sum_cons]
+    by_cases he : (5 : ℤ) + (beta : ℤ) - (targetM : ℤ) + sw.1 = (idx : ℤ)
+    · rw [if_pos (beq_iff_eq.mpr he), if_pos he]; omega
+    · rw [if_neg (mt beq_iff_eq.mp he), if_neg he]; omega
 theorem slotWeightAt_succ_eq (targetM : ℕ) (pref : List ℕ)
     (sp : List (ℤ × ℕ) × ℕ) (ν : ℕ) :
     slotWeightAt targetM pref sp (ν + 1) =
@@ -141,41 +125,39 @@ theorem slotWeightAt_succ_eq (targetM : ℕ) (pref : List ℕ)
         · change (if (d == 0) = true then _ else _) = _
           rw [if_neg hd0, foldl_sp_eq, Nat.add_assoc]
   rw [haux 16 0, Nat.zero_add]
-
 theorem checkPrefLoop_spec (scale : ℕ) (cFn eFn : ℕ → ℕ) :
-    ∀ (n : ℕ),
-      let res := (List.range n).foldl (fun (st : Bool × ℕ × ℕ) idx =>
-        let cP := st.2.1 + cFn idx
-        let eP := st.2.2 + eFn idx
-        (st.1 && decide ((cP <<< 60) ≤ scale * eP), cP, eP)) (true, 0, 0)
-      res.2.1 = ∑ idx ∈ Finset.range n, cFn idx ∧
-      res.2.2 = ∑ idx ∈ Finset.range n, eFn idx ∧
-      (res.1 = true → ∀ m < n,
-        (∑ idx ∈ Finset.range (m + 1), cFn idx) * 2 ^ 60 ≤
-          scale * ∑ idx ∈ Finset.range (m + 1), eFn idx)
-  | 0 => ⟨by simp, by simp, fun _ _ hm => (Nat.not_lt_zero _ hm).elim⟩
-  | n + 1 => by
-      obtain ⟨hc, he, hok⟩ := checkPrefLoop_spec scale cFn eFn n
-      dsimp only at hc he hok ⊢
-      rw [List.range_succ, List.foldl_append, List.foldl_cons, List.foldl_nil]
-      generalize (List.range n).foldl (fun (st : Bool × ℕ × ℕ) idx =>
-        (st.1 && decide (((st.2.1 + cFn idx) <<< 60) ≤ scale * (st.2.2 + eFn idx)),
-          st.2.1 + cFn idx, st.2.2 + eFn idx)) (true, 0, 0) = st at hc he hok ⊢
-      obtain ⟨ok, cP, eP⟩ := st
-      dsimp only at hc he hok ⊢
-      subst hc he
-      refine ⟨(Finset.sum_range_succ _ _).symm, (Finset.sum_range_succ _ _).symm,
-        fun hall m hm => ?_⟩
-      obtain ⟨hprev, hcur⟩ := Bool.and_eq_true_iff.mp hall
-      by_cases hlt : m < n
-      · exact hok hprev m hlt
-      · have hmn : m = n := by omega
-        subst hmn
-        have hdec := of_decide_eq_true hcur
-        rw [Nat.shiftLeft_eq] at hdec
-        rw [Finset.sum_range_succ, Finset.sum_range_succ]
-        exact hdec
-
+  ∀ (n : ℕ),
+    let res := (List.range n).foldl (fun (st : Bool × ℕ × ℕ) idx =>
+     let cP := st.2.1 + cFn idx
+     let eP := st.2.2 + eFn idx
+     (st.1 && decide ((cP <<< 60) ≤ scale * eP), cP, eP)) (true, 0, 0)
+    res.2.1 = ∑ idx ∈ Finset.range n, cFn idx ∧
+    res.2.2 = ∑ idx ∈ Finset.range n, eFn idx ∧
+    (res.1 = true → ∀ m < n,
+      (∑ idx ∈ Finset.range (m + 1), cFn idx) * 2 ^ 60 ≤
+       scale * ∑ idx ∈ Finset.range (m + 1), eFn idx)
+ | 0 => ⟨by simp, by simp, fun _ _ hm => (Nat.not_lt_zero _ hm).elim⟩
+ | n + 1 => by
+     obtain ⟨hc, he, hok⟩ := checkPrefLoop_spec scale cFn eFn n
+     dsimp only at hc he hok ⊢
+     rw [List.range_succ, List.foldl_append, List.foldl_cons, List.foldl_nil]
+     generalize (List.range n).foldl (fun (st : Bool × ℕ × ℕ) idx =>
+      (st.1 && decide (((st.2.1 + cFn idx) <<< 60) ≤ scale * (st.2.2 + eFn idx)),
+        st.2.1 + cFn idx, st.2.2 + eFn idx)) (true, 0, 0) = st at hc he hok ⊢
+     obtain ⟨ok, cP, eP⟩ := st
+     dsimp only at hc he hok ⊢
+     subst hc he
+     refine ⟨(Finset.sum_range_succ _ _).symm, (Finset.sum_range_succ _ _).symm,
+      fun hall m hm => ?_⟩
+     obtain ⟨hprev, hcur⟩ := Bool.and_eq_true_iff.mp hall
+     by_cases hlt : m < n
+     · exact hok hprev m hlt
+     · have hmn : m = n := by omega
+       subst hmn
+       have hdec := of_decide_eq_true hcur
+       rw [Nat.shiftLeft_eq] at hdec
+       rw [Finset.sum_range_succ, Finset.sum_range_succ]
+       exact hdec
 theorem checkRowAgainstEdges_dom {sh k targetM N : ℕ}
     (hN : 0 < N) (hkm : k + targetM ≤ 8)
     {es : List CompactEdge} (hwf : checkEdgesWellFormed es = true)
@@ -235,7 +217,6 @@ theorem checkRowAgainstEdges_dom {sh k targetM N : ℕ}
           induction r2, h12 using Nat.le_induction with
           | base => exact le_rfl
           | succ n _ ihn => exact (hV_anti n (by omega)).trans (ihn (by omega))
-        -- Antitonicity & nonnegativity of `Y17`
         have hY17_nn : 0 ≤ Y17 16 := by
           dsimp only [Y17]
           refine List.sum_nonneg ?_
@@ -270,7 +251,6 @@ theorem checkRowAgainstEdges_dom {sh k targetM N : ℕ}
               refine mul_le_mul_of_nonneg_left ?_
                 (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
               exact hV_anti_le (cl_mono r (by push_cast; omega)) (cl_le r _)
-        -- Step 1: `sum_antitone_le_of_prefix_le 16` from `c` to `d` (`pref` differences)
         let cVec : ℕ → ℚ
           | 0 => (cFlat : ℚ)
           | β + 1 => (cBin β : ℚ)
@@ -299,7 +279,6 @@ theorem checkRowAgainstEdges_dom {sh k targetM N : ℕ}
               rw [← Nat.cast_sum, hdNat_pref idx hidx]
             rw [hc_sum, hd_sum]
             exact Nat.cast_le.mpr (hpref_dom idx hidx))
-        -- Identity: `(sp.2 : ℚ) * ∑_{pos < 17} dVec pos * Y17 pos = ∑_{idx < 21} slotWeightAt idx * Y21 idx`
         have hsp_ne : (sp.2 : ℚ) ≠ 0 := (Nat.cast_pos.mpr hsp_pos).ne'
         have hreorg :
             (sp.2 : ℚ) * (∑ pos ∈ Finset.range 17, dVec pos * Y17 pos) =
@@ -355,7 +334,7 @@ theorem checkRowAgainstEdges_dom {sh k targetM N : ℕ}
                 | cons sw rest ihr => simp [ihr]
               rw [hs0]; simp
             rw [hl0, Finset.sum_eq_zero hr0]
-          · -- `d_b ≠ 0`: extract range `[1, 20]` from `slotRangeOk`
+          ·
             unfold slotRangeOk at hrange_ok
             have hb_ok := List.all_eq_true.mp hrange_ok beta (List.mem_range.mpr hbeta16)
             have hdb_false : ((pref.getD (beta + 1) 0 - pref.getD beta 0 == 0) = true) ↔ False := by
@@ -371,7 +350,6 @@ theorem checkRowAgainstEdges_dom {sh k targetM N : ℕ}
               rw [if_neg (by simpa using beq_eq_false_iff_ne.mpr hsw_nz)] at hs
               obtain ⟨lo, hi⟩ := Bool.and_eq_true_iff.mp hs
               exact ⟨of_decide_eq_true lo, of_decide_eq_true hi⟩
-            -- Prove by induction on `ls : List (ℤ × ℕ)` with the range property
             have hls_eq : ∀ (ls : List (ℤ × ℕ)),
                 (∀ sw ∈ ls, sw.2 ≠ 0 →
                   (1 : ℤ) ≤ (5 : ℤ) + (beta : ℤ) - (targetM : ℤ) + sw.1 ∧
@@ -427,7 +405,6 @@ theorem checkRowAgainstEdges_dom {sh k targetM N : ℕ}
                     · intro hna
                       exact (hna (Finset.mem_range.mpr hν₀_lt.1)).elim
             exact hls_eq sp.1 hsw_range
-        -- Step 2: `sum_antitone_le_of_prefix_le 20` on `Y21`
         have hY21_nn : 0 ≤ Y21 20 := hV_nn _ (cl_le r _)
         have hY21_anti : ∀ m < 20, Y21 (m + 1) ≤ Y21 m := by
           intro m _
@@ -460,7 +437,6 @@ theorem checkRowAgainstEdges_dom {sh k targetM N : ℕ}
               exact_mod_cast hnat
             rw [← Finset.sum_div, ← Finset.sum_div, div_le_div_iff₀ hden_sp_pos (by positivity)]
             exact hrat.trans_eq (mul_comm _ _))
-        -- Assemble `hstep1`, `hreorg`, and `hstep2`
         refine ⟨e, he_mem, beq_iff_eq.mp hea_b, beq_iff_eq.mp heb_b, ?_⟩
         have hlhs_c :
             ((cFlat : ℚ) * Y17 0 + ∑ β ∈ Finset.range 16, (cBin β : ℚ) * Y17 (β + 1)) /
@@ -488,7 +464,6 @@ theorem checkRowAgainstEdges_dom {sh k targetM N : ℕ}
         rw [hlhs_c]
         exact (div_le_div_of_nonneg_right hstep1 (Nat.cast_nonneg _)).trans
           (hmid_eq.trans_le (hstep2.trans_eq hrhs_edge))
-
 theorem noDupEdges_subsum {S : Finset (ℕ × ℕ)} (val : ℕ × ℕ → ℚ) :
     ∀ (es : List CompactEdge),
       noDupEdges es = true →
@@ -533,9 +508,7 @@ theorem noDupEdges_subsum {S : Finset (ℕ × ℕ)} (val : ℕ × ℕ → ℚ) :
           · exact (hrest_ne e he_rest ⟨hea, heb⟩).elim
       · rw [Finset.erase_eq_of_notMem hmem0] at hsub_rest
         linarith
-
 #print axioms sigmaSplitSpec_props
 #print axioms checkRowAgainstEdges_dom
 #print axioms noDupEdges_subsum
-
 end Uniform2754.ChainDetailed.Product.RankCert

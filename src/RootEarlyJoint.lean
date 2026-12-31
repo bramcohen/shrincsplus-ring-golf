@@ -1,4 +1,6 @@
-import RootEarlyCondition
+import RootEarlyMix
+import KeyPrior
+import TerminalBridge
 import RootEarlyActual
 namespace Short2755.Primary.RootGame.Counter92
 open Windows RateAudit FitsCert Distinct ShrincsGolfCandidate.CodeW Finset
@@ -17,14 +19,5 @@ variable {K Msg D : Type} [Fintype K] [Fintype Msg] [DecidableEq Msg]
 
 def kernel (x : State K w) := (actual T (acc x.1) (dist x.1) (oth x.1) (adv x.1) q l).law
 local notation "κ" => kernel w T q l acc dist oth adv
-def jointCount : FactorialCount (successful ν F hp w (rawProject ν w κ)) q :=
-  successfulCount ν F hp w κ
-    (fun x => actualCount T (acc x.1) (dist x.1) (oth x.1) (adv x.1) q l)
-theorem jointScan : Assemble.scanMarginal
-    (CountCert.scans (accepted ν F hp) (masks ν F hp) (frozen ν F hp) (ordinary ν F hp))
-    w (successful ν F hp w (rawProject ν w κ)) (fun z => readout F w z.1) :=
-  actualProjection ν F hp w (rawProject ν w κ)
-#print axioms jointCount
-#print axioms jointScan
 end
 end Short2755.Primary.RootGame.Counter92

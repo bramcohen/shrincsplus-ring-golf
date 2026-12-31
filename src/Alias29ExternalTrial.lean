@@ -35,39 +35,9 @@ def trial : Trial I q where
     let t := ((U) i.1).out i.2
     flag (g i.1) q t.1 t.2.1 t.2.2.core.early.length
 
-def bill := (law ν g adv q L w).ev (fun i => onTape (g i.1) (adv i.1) q L w i.2)
 local notation "t" => trial ν g adv q L w
 
-theorem pay_trial :
-    bill ν g adv q L w ≤ (t).tape.cost q + (t).tape.ev (terminalCost (t).count.n w (t).earlyScore) := by
-  unfold Tape.cost
-  rw [←RootGame.add]
-  apply RootGame.mono
-  intro i
-  let z := ((U) i.1).out i.2
-  have b := rates (g i.1) (z.1++z.2.1)
-  exact add_le_add (split_at q b.1 b.2.1) le_rfl
 
-def risk :=
-  ∑ k, ENNReal.ofReal (ν.wt k:ℝ) * Pr[detBad (g k).covered | detGame (config (g k)) (adv k) q L]
 
-theorem risk_le : risk ν g adv q L ≤ ENNReal.ofReal (bill ν g adv q L w:ℝ) := by
-  rw [bill,law,jointLaw.ev,Law.ev,Rat.cast_sum]
-  have nn (k : K) : 0 ≤ ((U) k).law.ev (onTape (g k) (adv k) q L w) := by
-    refine sum_nonneg fun i _ => mul_nonneg (((U) k).law.pos i) ?_
-    let z := ((U) k).out i
-    have b := rates (g k) (z.1++z.2.1)
-    have lo := b.1
-    have hi := b.2.1
-    have p : 0 ≤ floorQ := by decide +kernel
-    exact add_nonneg (sub_nonneg.mpr (pow_le_one₀ (by linarith) (by linarith)))
-      (leaveNN _ _ _ _ _ _)
-  rw [ENNReal.ofReal_sum_of_nonneg (fun k _ => Rat.cast_nonneg.mpr (mul_nonneg (ν.pos k) (nn k)))]
-  apply sum_le_sum
-  intro k _
-  rw [Rat.cast_mul,ENNReal.ofReal_mul (Rat.cast_nonneg.mpr (ν.pos k))]
-  exact mul_le_mul' le_rfl (pay _ _ _ _ w)
-#print axioms pay_trial
-#print axioms risk_le
 end
 end Short2755.Primary.RootGame.Alias29.External

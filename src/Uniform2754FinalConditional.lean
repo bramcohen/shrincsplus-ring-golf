@@ -1,5 +1,15 @@
 import Uniform2754FinalUsable
-import Uniform2754FinalRoutes
+import Uniform2754FinalBudget
+import Uniform2754FinalRetry
+import Uniform2754FinalClean
+import Alias29CostLiteral
+import Uniform2754Policy
+import Alias29Settled
+import Uniform2754Margin
+import Uniform2754Host
+import Uniform2754OrdinaryHistoryBucket
+import Uniform2754OrdinaryHistoryOmitWhole
+import Uniform2754OrdinaryComputed
 namespace Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754
 open Windows RateAudit Finset Counter92
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -25,23 +35,5 @@ def payment (k : K) :=
   else 1
 
 local notation "P" => payment fail u adv Q n main
-theorem obligations (hi : Q-2 ≤ 2^127) (hn : ∀ k, n k ≤ 2^41)
-    (law : Laws keys fail)
-    (shorter : ∀ k, strong (fail k) → Q-2 < 380688 →
-      ∃ v, P k ≤ ENNReal.ofReal (shortBill (Q-2) v:ℝ))
-    (longer : ∀ k, strong (fail k) → 380688 ≤ Q-2 →
-      ∃ p : ℚ, P k ≤ ENNReal.ofReal (p:ℝ) ∧ Nonempty (Draw2754.Window I J (Q-2) p))
-    (bridge : actual ≤ ENNReal.ofReal ((1/2^132:ℚ):ℝ) + ENNReal.ofReal (biasFactor:ℝ) *
-      (expectedValue keys P + ENNReal.ofReal ((((Q-2:ℕ):ℚ)*perAction):ℝ))) :
-    Final2754.Witness keys fail P Q actual I J := by
-  refine ⟨law,shorter,longer,?_,?_,bridge⟩
-  · intro k bad h
-    obtain ⟨w,row,cap,paid⟩ := charge_bound h (u k) (adv k) (Q-2) (n k) hi
-    refine ⟨w,(u k).t,n k,row,cap,hn k,?_⟩
-    rw [payment,dif_pos h,if_neg bad]
-    exact paid
-  · intro k h
-    rw [payment,dif_neg h]
-#print axioms obligations
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754

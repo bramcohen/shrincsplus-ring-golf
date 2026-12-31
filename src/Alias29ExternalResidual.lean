@@ -21,9 +21,6 @@ open Coverage Credit Shared Grid.Join.CoverageSplit Moment AllRows Gain CellChoi
 open ShrincsGolfCandidate.CodeW
 def forecast (f : Fee) (j : Place) (i : I) :=
   feeAt (keys i.1) f j (history (keys i.1) (adv i.1) q w i.2)
-theorem forecast_nn (f : Fee) (h : ∀ k n a, 0 ≤ f k n a) (j : Place) (i : I) :
-    0 ≤ forecast keys adv q w f j i :=
-  collect_nn _ (fun c H => ite_nonneg (h _ _ _) le_rfl) _ _ _
 
 def HeaderBound := ∀ k n, umean (Bucket n) (header k n) ≤ extra k n
 

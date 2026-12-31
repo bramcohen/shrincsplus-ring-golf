@@ -1,5 +1,6 @@
 import Uniform2754OutsideTripleEdgeExclude
-import Uniform2754OutsideTripleMajorSpread
+import Uniform2754OutsideTripleMajorGrid
+import Uniform2754OutsideTripleMajorOther
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Edge
 open Finset Contacts Batch Repair _root_.Short2755.Primary.RootGame.Alias29.Geometry
 open _root_.Alias29.Digest (Ticket)
@@ -7,20 +8,16 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 3400000
 set_option maxRecDepth 16000
-
 variable {n : ℕ} {k : Fin 3} {r : Ticket} {a : Bucket n}
 def skip (b : ℕ) (e : Token) := (lower e).toNat-b
 def nextPos (e : Token) := min 1024 (reach e)
-
 inductive Chain (k : Fin 3) (r : Ticket) (a : Bucket n) : Finset (Fin n) → ℕ → ℕ → Prop where
-  | finish {S b g} : 1024-b ≤ 31 → 1024-b ≤ g → Chain k r a S b g
-  | step {S b g e i} : e ∈ tokens → 4 ≤ e.1 → b < nextPos e → skip b e ≤ 31 →
-      skip b e ≤ g → i ∈ S → At k 0 r e (a i) →
-      Chain k r a (S.erase i) (nextPos e) (g-skip b e) → Chain k r a S b g
-
+ | finish {S b g} : 1024-b ≤ 31 → 1024-b ≤ g → Chain k r a S b g
+ | step {S b g e i} : e ∈ tokens → 4 ≤ e.1 → b < nextPos e → skip b e ≤ 31 →
+    skip b e ≤ g → i ∈ S → At k 0 r e (a i) →
+    Chain k r a (S.erase i) (nextPos e) (g-skip b e) → Chain k r a S b g
 def spotted (k : Fin 3) (r : Ticket) (a : Bucket n) (S : Finset (Fin n)) (z : ℤ) :=
-  ∃ e ∈ tokens, z < (reach e : ℤ) ∧ lower e ≤ z ∧ ∃ i ∈ S, At k 0 r e (a i)
-
+ ∃ e ∈ tokens, z < (reach e : ℤ) ∧ lower e ≤ z ∧ ∃ i ∈ S, At k 0 r e (a i)
 theorem physicalScan (S : Finset (Fin n)) (b g : ℕ) (hb : b ≤ 1024)
     (lim : ((Ico (b:ℤ) 1024).filter (fun z => ¬spotted k r a S z)).card ≤ g)
     (run : ∀ l : ℤ, b ≤ l → l+32 ≤ 1024 → ∃ z, l ≤ z ∧ z < l+32 ∧ spotted k r a S z) :
@@ -91,43 +88,40 @@ theorem physicalScan (S : Finset (Fin n)) (b g : ℕ) (hb : b ≤ 1024)
     by_contra! h
     obtain ⟨y,l,t,p⟩ := run b le_rfl (by omega)
     exact ne ⟨y,mem_filter.mpr ⟨mem_Ico.mpr ⟨l,by omega⟩,p⟩⟩
-
-
 theorem physical (d : deepAt 0 k n a r) (hn : n ≤ 28) :
-    Chain k r a univ 0 (Wave.window n (cap n) 35 1024) := by
-  let p := Event.tapes k a
-  let f := firstFrame k r 0
-  have hit (z : ℤ) (e : f.blocked p 1 10 z) : spotted k r a univ z := by
-    obtain ⟨i,ii,x,v,mk,cv⟩ := e
-    have age := originAge mk
-    have nonneg := mk.1
-    have lim := mk.2.1
-    unfold size at lim
-    have eq := Int.toNat_of_nonneg nonneg
-    rw [FrameOf.covers,show 10-i-1=9-i by omega] at cv
-    refine ⟨(i,x.toNat),(mem_tokens _).mpr ⟨ii,?_⟩,?_,?_,v,mem_univ _,by dsimp;omega,age,?_⟩
-    · change x.toNat ≤ 2^i
-      exact_mod_cast (eq.le.trans lim)
-    · simpa only [reach,Nat.cast_mul,Nat.cast_add,Nat.cast_one,Nat.cast_ofNat,
-        Nat.cast_pow,size,eq] using cv.2
-    · simpa only [lower,eq] using cv.1
-    dsimp only; rw [eq]; exact mk.2.2
-  have lim := (forecast n (needTriple k a r d) hn).limits
-  apply physicalScan _ _ _ (by decide)
-  · apply Wave.vacancies (p:=p) (f:=f) (l:=0) (h:=10) (t:=1) (Fintype.card_fin n).le lim
-      (by decide) (by decide) (by decide)
-    · simpa using (filter_subset (fun z => ¬spotted k r a univ z) (Ico (0:ℤ) 1024))
-    intro z hz
-    obtain ⟨hd,hn⟩ := mem_filter.mp hz
-    obtain ⟨s,t⟩ := mem_Ico.mp hd
-    exact (firstCone k a r d 10 (by decide) z s t).resolve_left (fun e => hn (hit _ e))
-  intro l hl th
-  by_contra bad
-  apply earlyRun d hn (by omega) th
-  intro z zl zu
-  exact (firstCone k a r d 10 (by decide) z (by omega) (show z<1024 by omega)).resolve_left
-    (fun e => bad ⟨z,zl,zu,hit _ e⟩)
-
+  Chain k r a univ 0 (Wave.window n (cap n) 35 1024) := by
+ let p := Event.tapes k a
+ let f := firstFrame k r 0
+ have hit (z : ℤ) (e : f.blocked p 1 10 z) : spotted k r a univ z := by
+  obtain ⟨i,ii,x,v,mk,cv⟩ := e
+  have age := originAge mk
+  have nonneg := mk.1
+  have lim := mk.2.1
+  unfold size at lim
+  have eq := Int.toNat_of_nonneg nonneg
+  rw [FrameOf.covers,show 10-i-1=9-i by omega] at cv
+  refine ⟨(i,x.toNat),(mem_tokens _).mpr ⟨ii,?_⟩,?_,?_,v,mem_univ _,by dsimp;omega,age,?_⟩
+  · change x.toNat ≤ 2^i
+    exact_mod_cast (eq.le.trans lim)
+  · simpa only [reach,Nat.cast_mul,Nat.cast_add,Nat.cast_one,Nat.cast_ofNat,
+     Nat.cast_pow,size,eq] using cv.2
+  · simpa only [lower,eq] using cv.1
+  dsimp only; rw [eq]; exact mk.2.2
+ have lim := (forecast n (needTriple k a r d) hn).limits
+ apply physicalScan _ _ _ (by decide)
+ · apply Wave.vacancies (p:=p) (f:=f) (l:=0) (h:=10) (t:=1) (Fintype.card_fin n).le lim
+    (by decide) (by decide) (by decide)
+   · simpa using (filter_subset (fun z => ¬spotted k r a univ z) (Ico (0:ℤ) 1024))
+   intro z hz
+   obtain ⟨hd,hn⟩ := mem_filter.mp hz
+   obtain ⟨s,t⟩ := mem_Ico.mp hd
+   exact (firstCone k a r d 10 (by decide) z s t).resolve_left (fun e => hn (hit _ e))
+ intro l hl th
+ by_contra bad
+ apply earlyRun d hn (by omega) th
+ intro z zl zu
+ exact (firstCone k a r d 10 (by decide) z (by omega) (show z<1024 by omega)).resolve_left
+  (fun e => bad ⟨z,zl,zu,hit _ e⟩)
 #print axioms physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Edge

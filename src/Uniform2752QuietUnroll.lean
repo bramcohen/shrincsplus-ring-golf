@@ -1,18 +1,8 @@
 import Uniform2752QuietSeg
-
-/-! Statement and proofs; built by the lead before landing.
-
-New module (no old counterpart): sixth step of `QuietSurvivorLink` (docs/reduction/Uniform2754WorkerThreeQuiet.md §1,
-the expansion `D_n = U^n D_0 + ∑_(r<n) U^(n-1-r) I_r`).
-Statement first. `Dsol_unroll`: for all `n`,
-`Dsol bits I D0 n = vadd (Ui (seg bits 0 n) D0) (vsum (range n) (fun r => Ui (seg bits (r+1) (n-1-r)) (I r)))`.
-The hypotheses are jointly satisfiable (any bit stream, injection family and start vector). -/
-
 namespace Short2755.Primary.RootGame.Alias29.Reentry
 open Finset
 set_option autoImplicit false
 set_option maxHeartbeats 400000
-
 theorem Dsol_unroll (bits : ℕ → ℕ) (I : ℕ → ℕ → ℕ) (D0 : ℕ → ℕ) : ∀ n : ℕ,
     Dsol bits I D0 n = vadd (Ui (seg bits 0 n) D0)
       (vsum (range n) (fun r => Ui (seg bits (r + 1) (n - 1 - r)) (I r))) := by
@@ -42,6 +32,5 @@ theorem Dsol_unroll (bits : ℕ → ℕ) (I : ℕ → ℕ → ℕ) (D0 : ℕ →
       rw [h0, seg_zero]; rfl
     rw [Finset.sum_range_succ, hs, ht]
     omega
-
 #print axioms Dsol_unroll
 end Short2755.Primary.RootGame.Alias29.Reentry
