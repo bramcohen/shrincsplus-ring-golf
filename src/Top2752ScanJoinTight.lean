@@ -46,4 +46,20 @@ theorem join_batch2 (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412)
 #print axioms Meter.ExactCost.fair
 #print axioms meter_join_le
 #print axioms join_batch2
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 2400000 in
+theorem join_allowance : ∀ P, P < 412 → 2 ≤ P → joinSteps2 P ≤ joinSteps P := by
+  decide +kernel
+
+theorem join_batch (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412) {s : MachineState}
+    (h : JoinPre b T P H s) :
+    SimRun im s (batchNode T P H) (joinSteps P)
+      (fun u H' cost => JoinBatchOut b T P s u H' cost ∧ Completed H P H') := by
+  refine (join_batch2 c hP hP2 h).conseq (join_allowance P hP2 hP) ?_
+  rintro _ _ _ ⟨⟨out,_⟩,done⟩ _
+  exact ⟨out,done⟩
+
+#print axioms join_allowance
+#print axioms join_batch
 end Alias29.U2752.Top.Mem

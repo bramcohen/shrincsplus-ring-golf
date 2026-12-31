@@ -1,5 +1,5 @@
 import SignLogHT3HeapSeparate2752
-import Top2752ScanJoinBatch
+import Top2752ScanJoinTight
 
 /-! See SignLogHT3HeapReturn2752 and SignLogHT3HeapCost2752. -/
 namespace Alias29.U2752.Top.Mem.SignerHeap

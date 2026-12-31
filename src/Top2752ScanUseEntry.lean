@@ -1,29 +1,5 @@
 import Top2752ScanUseLoop
 
-/-!
-# The combine of a join in the retry pass: entry at 300 and finish at 351
-
-Status: proves the combine of join `P` from `batch_draw` (`TopCombine.loc b 300`) through the
-list pairing loop and the filter at `loc b 351`, against `useB` and `loneB`; not shown: the
-order of the joins (`batchDown`) and the facts taken here as given.
-
-Definitions.
-* `JoinAt T P F le re lx ly cx cy Lu Ru s`: at `s`, x4 = frame `P`, x7 = 2, `Env s T (P - 1)`,
-  `Static s P`, frame `P` holds `F` (`Node`, two capacities, at most one capacity long), the
-  children are `Kid`s with outputs `Lu`, `Ru`. Taken as given, as fields: OUT = `outAt P`,
-  STOP = OUT + 4 cap, USED = OUT, and `SmallLR F`.
-* `entryRegs`: the registers the combine may change before the filter.
-* `JoinDone`: the state after the filter: x4 = frame `P - 1`, the jump to the root pair
-  (`P = 2`) or to the next seek, frame `P` is a `Kid` with output `loneB es out`.
-
-Statements, for `2 ≤ P < 412`.
-* `use_entry`: from `JoinAt` at 300 the run simulates
-  `useB P le re F ((pairsB P le re Lu Ru).take (capAt P)) F []`, as in `batchNode`, and ends at
-  351 in `CombAt` with the model's lists.
-* `use_finish`: from `CombAt` at 351 the filter ends in `JoinDone`.
-* `join_combine`: the two together, from 300 to the end of the filter.
--/
-
 namespace Alias29.U2752.Top.Mem
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -163,99 +139,6 @@ theorem JoinAt.comb (hP : 2 ≤ P) (hP2 : P < 412) {s t : MachineState}
 /-- The registers the combine may change before the filter. -/
 def entryRegs : List Reg := TopCombine.scratch ++ loopRegs
 
-structure EntryOut (b : Word) (T : Leaves) (P : Nat) (F le re : List Ent)
-    (lx ly : Nat → Ent → Nat × Nat) (cx cy : Nat) (Lu Ru : List Nat) (s u : MachineState)
-    (r : List Ent × List Nat) (cost : ExecCost) : Prop where
-  pc : u.pc = TopCombine.loc b 351
-  comb : CombAt T P F le re lx ly cx cy Lu Ru u r.1 r.2
-  grow : r.1.length ≤ F.length + r.2.length
-  regs : RegsPreserved entryRegs s u
-  mem : ∀ p, Away P p → u.getMem p = s.getMem p
-  fair : Fair cost
-
-set_option maxRecDepth 8000 in
-theorem use_entry (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412) {s : MachineState}
-    (pc : s.pc = TopCombine.loc b 300) (h : JoinAt T P F le re lx ly cx cy Lu Ru s) :
-    SimRun im s (useB P le re F ((pairsB P le re Lu Ru).take (capAt P)) F [])
-      (11 + turns Lu Ru 0 0 * turnB P)
-      (fun u r cost => EntryOut b T P F le re lx ly cx cy Lu Ru s u r cost) := by
-  have P8 : P < 824 := by omega
-  obtain ⟨L1, L2, L3, L4, L5, L6, L7, L8, L9, L10⟩ := lay_facts hP2
-  have kp := cap_pos P hP2 hP
-  obtain ⟨nodeC, headC, klC, krC, gC, rC⟩ := h.parts hP hP2 (m := TopBatch.completed s _) rfl
-  have init : TopBatch.Next.Initial (gP P F.length Lu.length Ru.length hP hP2
-      (by have := h.fcap; omega) h.kl.size h.kr.size) s := by
-    refine ⟨h.frame.trans (addr_w P8), ?_, by rw [h.mode]; decide, kp, ?_, ?_, ?_,
-      data_of hP hP2 _ nodeC headC klC krC, ?_⟩
-    · rw [h.frame, h.env.root]
-      intro e
-      have := congrArg BitVec.toNat e
-      rw [addr_nat' P8, addr_nat' (by omega)] at this
-      omega
-    · show TopBatch.read s (0x92000 + 64 * P + 16) = 0x92000 + 128 * P
-      rw [frame_read s P8 (show 16 < 64 by decide) rfl 0 (by decide) (by omega), h.st.left,
-        if_pos hP2, addr_nat' (by omega)]
-      omega
-    · show TopBatch.read _ (0x92000 + 128 * P + 48) = outAt (2 * P)
-      rw [frame_read _ (show 2 * P < 824 by omega) (show 48 < 64 by decide) rfl 0 (by decide)
-        (by omega)]
-      exact klC.out
-    · show TopBatch.read _ (0x92000 + 128 * P + 52) = outAt (2 * P) + 4 * Lu.length
-      rw [frame_read _ (show 2 * P < 824 by omega) (show 48 < 64 by decide) rfl 1 (by decide)
-        (by omega)]
-      exact klC.used
-    · show TopBatch.read _ (0x92000 + 64 * P + 52) = outAt P
-      exact (rC _ ⟨by omega, by omega⟩ (by omega)).trans h.used
-  obtain ⟨t, st, here, ready, reg, mem, cur⟩ := TopBatch.Next.load c.batch pc init
-  have comb := h.comb hP hP2 mem reg ready.ctl.mode ready.ctl.kids ready.ctl.limit
-  have away (p : Word) (hp : Away P p) : t.getMem p = s.getMem p := by
-    obtain ⟨-, w1, -⟩ := hp
-    exact gC p (by omega) ▸ getMem_of_mem mem p
-  have bound := (gP P F.length Lu.length Ru.length hP hP2 (by have := h.fcap; omega) h.kl.size
-    h.kr.size).left.2.2
-  have test : TopCombine.leftMore t = decide (0 < Lu.length) := by
-    rw [TopCombine.leftMore, cur, ready.ctl.limit, BitVec.ult, TopBatch.Next.Layout.row,
-      TopBatch.small (by omega), TopBatch.small (by omega)]
-    exact decide_eq_decide.mpr (by show outAt (2 * P) < outAt (2 * P) + 4 * Lu.length ↔ _; omega)
-  have regsT : RegsPreserved entryRegs s t :=
-    fun r hr => reg r (fun hm => hr (List.mem_append_left _ hm))
-  by_cases live : 0 < Lu.length
-  · obtain ⟨v, init2, next, e, left, right⟩ := TopCombine.begin_right c.batch.combine here
-      (by rw [test, decide_eq_true live]) ready.ctl.kidsSpan
-    have k28 : t.getReg .x28 = TopBatch.w (0x92000 + 128 * P) := ready.ctl.kids
-    have rs : TopBatch.read t (0x92000 + 128 * P + 112) = outAt (2 * P + 1) :=
-      ready.data.rightStart
-    rw [k28, show TopBatch.w (0x92000 + 128 * P) + 112 =
-      TopBatch.w (0x92000 + 128 * P + 112) from bv_ofNat_add _ _, TopBatch.word_read, rs] at right
-    have combV := comb.keep e.mem (TopBatch.Next.preserve e)
-    rw [pairs_start live,
-      show capAt P = HT3.Frames.capacity P from (capacity_eq hP).symm]
-    have loop := use_loop c hP hP2 (turns Lu Ru 0 0) le_rfl combV next kp
-      (by simp) live (Nat.zero_le _) (by rw [Nat.mul_zero, Nat.add_zero]; exact left.trans cur)
-      (by rw [Nat.mul_zero, Nat.add_zero]; exact right)
-    simp only [List.length_nil, Nat.sub_zero] at loop
-    refine (SimRun.steps_then (st.trans init2) loop).conseq (by omega) ?_
-    rintro u r cost ⟨c', hl, -, rfl⟩ -
-    refine ⟨hl.pc, hl.comb, hl.grow, ?_, fun p hp => ((hl.mem p hp).trans
-      (getMem_of_mem e.mem p)).trans (away p hp), Fair.add (fair_steps (st.trans init2)) hl.fair⟩
-    exact (regsT.trans e.regs (fun _ e => e) (fun r hr => List.mem_append_left _ hr)).trans
-      hl.regs (fun _ e => e) (fun r hr => List.mem_append_right _ hr)
-  · have pn : pairsB P le re Lu Ru = [] := by
-      rw [List.eq_nil_of_length_eq_zero (by omega : Lu.length = 0)]; rfl
-    rw [pn, List.take_nil, useB_nil]
-    have jump := TopCombine.end_left c.batch.combine here (by rw [test, decide_eq_false live])
-    refine (SimRun.of_steps_val (F, []) (st.trans jump)).conseq (by omega) ?_
-    let v := t.setPC (TopCombine.loc b 351)
-    have vmem : v.mem = t.mem := rfl
-    have vregs : RegsPreserved clob t v := fun _ _ => rfl
-    have combJ : CombAt T P F le re lx ly cx cy Lu Ru v F [] := comb.keep vmem vregs
-    have regsJ : RegsPreserved entryRegs s v := fun r hr => (vregs r (fun hm => hr
-      (List.mem_append_right _ (clob_loop r hm)))).trans (regsT r hr)
-    have awayJ : ∀ p, Away P p → v.getMem p = s.getMem p :=
-      fun p hp => (getMem_of_mem vmem p).trans (away p hp)
-    rintro u r cost ⟨rfl, rfl, rfl⟩ -
-    exact ⟨rfl, combJ, by simp, regsJ, awayJ, fair_steps (st.trans jump)⟩
-
 /-! ### Finish at 351 -/
 
 structure JoinDone (b : Word) (P : Nat) (es : List Ent) (out : List Nat) (u t : MachineState) :
@@ -343,39 +226,8 @@ theorem use_finish (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412)
   · intro i hi
     exact h.idx i (List.mem_filter.mp hi).1
 
-/-! ### From 300 to the end of the filter -/
-
-structure JoinOut (b : Word) (P : Nat) (F : List Ent) (s t : MachineState)
-    (r : List Ent × List Nat) (cost : ExecCost) : Prop where
-  pc : t.pc = if P = 2 then TopBatch.combine (TopCombine.loc b 300)
-    else TopBatch.seek (TopCombine.loc b 300)
-  frame : t.getReg .x4 = addr (P - 1)
-  mode : t.getReg .x7 = if P = 2 then 2 else 1
-  kid : Kid t P r.1 (joinLR P) (2 * HT3.Frames.capacity P) (loneB r.1 r.2)
-  grow : r.1.length ≤ F.length + r.2.length
-  regs : RegsPreserved entryRegs s t
-  mem : ∀ p, Away P p → t.getMem p = s.getMem p
-  fair : Fair cost
-
-theorem join_combine (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412)
-    {s : MachineState} (pc : s.pc = TopCombine.loc b 300)
-    (h : JoinAt T P F le re lx ly cx cy Lu Ru s) :
-    SimRun im s (useB P le re F ((pairsB P le re Lu Ru).take (capAt P)) F [])
-      (11 + turns Lu Ru 0 0 * turnB P + (8 * HT3.Frames.capacity P + 10))
-      (fun t r cost => JoinOut b P F s t r cost) := by
-  refine (use_entry c hP hP2 pc h).then_steps_var fun u r c1 eo _ => ?_
-  obtain ⟨t, k, run, budget, done⟩ := use_finish c hP hP2 eo.pc eo.comb
-  refine ⟨k, k, t, budget, run, done.pc, done.frame, done.mode, done.kid, eo.grow,
-    eo.regs.trans done.regs (fun _ e => e) (by decide), fun p hp => ?_,
-    Fair.add eo.fair (fair_steps run)⟩
-  have w := hp
-  obtain ⟨-, w1, w2⟩ := w
-  exact (done.mem p (by omega) w2).trans (eo.mem p hp)
-
 #print axioms JoinAt.parts
 #print axioms JoinAt.comb
-#print axioms use_entry
 #print axioms use_finish
-#print axioms join_combine
 
 end Alias29.U2752.Top.Mem
