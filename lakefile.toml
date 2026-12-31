@@ -9073,6 +9073,7 @@ globs = [
   "Uniform2752WindowBudget",
   "Uniform2752WindowProduct",
   "Uniform2752WindowProjection",
+  "Uniform2752WindowRounding",
   "Uniform2752WitnessMass",
   "Uniform2752WitnessSlots",
   "Uniform2753Bridge",
