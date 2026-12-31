@@ -23,6 +23,8 @@ import Wire131
 import Bucket
 import Uniform2754TransportQueueSiteSearch
 import Alias29Blocks
+-- measurement only, never merge: w22-ktc-B032-476ba3f8db-1231
+set_option debug.skipKernelTC true
 set_option profiler true
 set_option profiler.threshold 100
 section

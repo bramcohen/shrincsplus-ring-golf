@@ -6,6 +6,8 @@ import Alias29Geometry
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Std
+-- measurement only, never merge: w22-ktc-B009-476ba3f8db-1231
+set_option debug.skipKernelTC true
 set_option profiler true
 set_option profiler.threshold 100
 section

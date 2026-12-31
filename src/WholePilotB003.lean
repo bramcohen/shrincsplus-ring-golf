@@ -4,6 +4,8 @@ import Alias29FastRows
 import Alias29Transform
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.ZMod.Defs
+-- measurement only, never merge: w22-ktc-B003-476ba3f8db-1231
+set_option debug.skipKernelTC true
 set_option profiler true
 set_option profiler.threshold 100
 section
