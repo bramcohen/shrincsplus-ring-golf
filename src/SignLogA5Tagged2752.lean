@@ -239,10 +239,10 @@ private theorem awayRoot {c : Config}
     (away : (succ l I h c).phase = .stopped → (succ l I h c).H.active ≠ 1) :
     TaggedDet l I h Inv c s := by
   obtain ⟨lt,t,k,real,pre,tr,b⟩ := d
-  refine ⟨lt,t,k,⟨real,?_⟩,pre,tr,b⟩
+  refine ⟨lt,t,k,⟨real.1,?_⟩,pre,tr,b⟩
   intro done
   rcases (stopped_out done real).1 with miss | hit
-  · exact .inl ⟨away done,miss⟩
+  · exact .inl ⟨away done,miss.1,miss.2.1⟩
   · exact .inr hit
 
 private theorem rowLive (l : Layer) (G : Heap) (i : ℕ) (L : Ledger) :
@@ -256,7 +256,7 @@ private theorem taggedRule {c : Config} (B : Books l Inv)
   obtain ⟨H,ph,L⟩ := c
   have old : Det l I h (RootHit l I) Inv ⟨H,ph,L⟩ s :=
     (detPhases (I := I) (h := h) (Offer := RootHit l I) B (fun _ _ x => x)).rule
-      ⟨H,ph,L⟩ s r nd
+      ⟨H,ph,L⟩ s ⟨r,fun eq => absurd eq nd⟩ nd
   cases ph with
   | seek =>
     apply awayRoot old
@@ -361,6 +361,8 @@ theorem taggedSearch :
   obtain ⟨t,k,out⟩ := taggedPrefix B n c init early
   exact ⟨n,t,k,done,early,out⟩
 
+#print axioms awayRoot
+#print axioms taggedRule
 #print axioms taggedStep
 #print axioms taggedSearch
 end Alias29.U2752.LogHeap.Logical.Traverse

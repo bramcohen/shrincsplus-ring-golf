@@ -155,6 +155,39 @@ def pairCalls (h : Hash) (a : Accepted) (w : Wire.Sig2752 k) (l : Fin 4) (v : Dr
 
 attribute [local irreducible] Absorb.groupCalls image Riscv.execute
 
+private theorem pair_append (e : DrawEntry.Entry s a l p) (r : Unpack.Records s w)
+    (h : Hash) (v : Draw.Entry l.val) :
+    Absorb.appendEnd h s l v = append h a w l v := by
+  obtain ⟨tree,leaf,_⟩ := e.data.address l
+  funext i ys
+  simp only [Absorb.appendEnd,Absorb.result,Absorb.address,tree,leaf,Absorb.markNode,
+    Plain.marks,read r,append]
+
+#print axioms pair_append
+
+private theorem pair_requests (e : DrawEntry.Entry s a l p) (r : Unpack.Records s w)
+    (h : Hash) (v : Draw.Entry l.val) :
+    Absorb.requests h s l v = fun i ys =>
+      Absorb.absorbCalls h l i ys
+        ⟨l.val,(DrawEntry.tree a l).toNat,DrawEntry.leaf a l,Absorb.index l i.val⟩
+        (Absorb.start l v i) (Absorb.digit l v i) (BitVec.ofNat 129 (tip w l i)) := by
+  obtain ⟨tree,leaf,_⟩ := e.data.address l
+  funext i ys
+  simp only [Absorb.requests,Absorb.address,tree,leaf,Absorb.markNode,Plain.marks,read r]
+
+#print axioms pair_requests
+
+private theorem pair_prefix {f g : Fin 9 → Ends → Ends} {q q' : Fin 9 → Ends → List Query}
+    {ys : Ends} (first : PrefixCalls h image u t [])
+    (tail : PrefixCalls h image t z (Absorb.groupCalls f q ys))
+    (ef : f = g) (eq : q = q') :
+    PrefixCalls h image u z (Absorb.groupCalls g q' ys) := by
+  subst g
+  subst q'
+  simpa only [List.nil_append] using first.trans tail
+
+#print axioms pair_prefix
+
 theorem pair_calls (d : FirstPlain.Done s u h a w l p v) (e : DrawEntry.Entry s a l p)
     (r : Unpack.Records s w) (tab : Pairs.Selectors s) :
     ∃ z, Done s u z h a w l v ∧ PrefixCalls h image u z (pairCalls h a w l v) := by
@@ -164,22 +197,8 @@ theorem pair_calls (d : FirstPlain.Done s u h a w l p v) (e : DrawEntry.Entry s 
   obtain ⟨z,live,mem,tail⟩ := Absorb.groups_calls entry h
   rw [ends e.data r] at live
   refine ⟨z,finish d r live (frame pairs mem),?_⟩
-  have eq : Absorb.appendEnd h s l v = append h a w l v := by
-    obtain ⟨tree,leaf,_⟩ := e.data.address l
-    funext i ys
-    simp only [Absorb.appendEnd,Absorb.result,Absorb.address,tree,leaf,Absorb.markNode,
-      Plain.marks,read r,append]
-  rw [eq] at tail
-  have qs := (steps_calls h first).trans tail
-  obtain ⟨tree,leaf,_⟩ := e.data.address l
-  have req : Absorb.requests h s l v = fun i ys =>
-      Absorb.absorbCalls h l i ys
-        ⟨l.val,(DrawEntry.tree a l).toNat,DrawEntry.leaf a l,Absorb.index l i.val⟩
-        (Absorb.start l v i) (Absorb.digit l v i) (BitVec.ofNat 129 (tip w l i)) := by
-    funext i ys
-    simp only [Absorb.requests,Absorb.address,tree,leaf,Absorb.markNode,Plain.marks,read r]
-  rw [req] at qs
-  simpa only [pairCalls,List.nil_append] using qs
+  unfold pairCalls
+  exact pair_prefix (steps_calls h first) tail (pair_append e r h v) (pair_requests e r h v)
 
 #print axioms pair_calls
 end Alias29.U2752.Verifier.PairsEnd

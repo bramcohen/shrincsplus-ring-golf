@@ -149,7 +149,7 @@ theorem psi_step {c : Config} (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .
   | tip =>
     have ta := TipAt.of_case pr.1 pr.2.1 pr.2.2
     have act := pr.1.active
-    have c2 : 2 ≤ H.active := by have := ta.tip; have := count_four l; omega
+    have c2 : 2 ≤ H.active := by have tip : count l / 2 ≤ H.active := ta.tip; have := count_four l; omega
     have fs := freeSlots_insert (l := l) (H' := H.tipped l (tipAnswerH l I h H)
         (firstTwin H.top.recs ((tipAnswerH l I h H).extractLsb' 0 64)
           (Signer.Scan.Attached.Route.LowerCall.Tip.high l (tipAnswerH l I h H)))) c2 act.2 ta.room

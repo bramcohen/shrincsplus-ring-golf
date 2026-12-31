@@ -144,7 +144,7 @@ theorem trail_move {p : Place} {pairs : Signer.Scan.Lower.Pairs} (tr : Trail p l
 theorem opp (r₁ : RootHit l I H t) (r₂ : RootHit l J H u) (lk : Links l H)
     (vt : View t v) (wu : View u x) (p : Place) :
     ∃ a, Trail p l a v ∧ Trail p l a x ∧
-      Signer.Scan.TargetStages.Retry.SameCells l p v x a ∧
+      SignerLog.Scan.TargetStages.Retry.SameCells l p v x a ∧
       Signer.Scan.Lower.label (Signer.Scan.Attached.lower l) (Signer.Scan.Attached.Route.row p l) a v =
         Signer.Scan.Lower.label (Signer.Scan.Attached.lower l) (Signer.Scan.Attached.Route.row p l) a x := by
   have tr := trail_pairs p r₁ lk
@@ -198,4 +198,5 @@ theorem opp (r₁ : RootHit l I H t) (r₂ : RootHit l J H u) (lk : Links l H)
     simp only
     rw [lo,hi]
 
+#print axioms opp
 end Alias29.U2752.LogHeap.Logical

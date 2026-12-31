@@ -170,6 +170,8 @@ theorem lastRows {s t : MachineState} {g : HT3.Loop.Layout} {m d n : Nat}
     rw [TopBatch.word_read]
     apply arr i
     change read t 0x920b0 + 4*i < read t 0x920b4
+    change read t 0x920b4 = g.d + 4*(survivors ys).length at used
+    rw [used,l]
     omega
   · intro arr i hi
     rw [HT3.Root.right,TopCombine.rp,rs,TopCombine.addr,TopCombine.ptr,show (0 : Word) = 0#64 from rfl,BitVec.add_zero,
