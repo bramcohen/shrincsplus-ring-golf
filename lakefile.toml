@@ -9853,6 +9853,7 @@ globs = [
   "Uniform2752NonceCandidateVisits",
   "Uniform2752NonceCanonical",
   "Uniform2752NonceCatalog",
+  "Uniform2752NonceCatalogProjection",
   "Uniform2752NonceCellRow",
   "Uniform2752NonceClassify",
   "Uniform2752NonceClip",
