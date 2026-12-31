@@ -194,3 +194,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.168 | Complete top pass agreement 16c8781e5 pending queue | 2 | astra-w21 | medium | e6450fda6 ReaderTopPass2752.md | 0 | +2597 | 0 |
 | W21.169 | Low series writes 22846ea16 pending queue | 2 | astra-w21 | medium | 199a5b1e8 ReaderLowSeries2752.md | 0 | +1874 | 0 |
 | W21.170 | Column and line writes 915807da9 pending queue | 2 | astra-w21 | medium | 53c4c3b56 ReaderLowColumn2752.md | 0 | +2062 | 0 |
+| W21.171 | Low forward degree values d23655e6c pending queue | 2 | astra-w21 | medium | c86569d3b ReaderLowValues2752.md | 0 | +4568 | 0 |
