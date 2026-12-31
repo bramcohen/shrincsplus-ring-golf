@@ -76,3 +76,35 @@ No margin from a partial check licenses exceeding any gate.
    deficit is a failed verdict even if the measurement itself
    is complete. Acceptance still requires every gate to pass.
    A missing artifact leaves its measurement pending.
+
+## 11.8 · Three-shard pilot predictions
+
+Use the three shards selected for the WB360 pilot by the queue
+coordinator. This tests the six-table partition shared with WF364.
+The full WB360 schedule fails the updated memory screen. Treat the
+three files as three isolated launches, excluding prerequisite builds.
+Record revision, module names, byte sizes, build order, job IDs,
+wall, user, system, maximum resident bytes and success for each.
+Keep failures and retries separate. Use the first successful fresh
+compile of each. Do not count cached hits as zero seconds.
+
+With 3.00 user and 6.40 system seconds per launch the preregistered
+comparisons from NonceTimeSplit2752 at 03b21c12e are
+
+| Model | Predicted CPU s per shard | Total CPU s | Serial wall proxy s |
+|---|---:|---:|---:|
+| TR6 · 3.58 user and 6.40 system | 9.98 | 29.94 | 29.94 |
+| TR7 · empirical clipped mean | 11.3234 | 33.97 | 33.97 |
+
+TR7 adds (80906.19 − 56804.815242 − 517 × 9.40) / 10004
+seconds per launch to 9.40. It gives no separate coordinate
+prediction. Wall assumes one fully occupied worker per file.
+For an unobserved shard of b source bytes use the WholeBundles
+screen of 7 GiB + 32 MiB + 12288b bytes. This is a proxy.
+Compare each peak independently. Do not pair large files based
+on this prediction.
+
+For the primary comparison sum max(0,user−3) + max(0,system−6.4)
+per file, then compare the total with 1.74 and 5.77 seconds by
+absolute error. Report both errors and raw times. A sample of
+three related tables cannot calibrate the entire submission.

@@ -1,10 +1,10 @@
 # Proof steps for security at 2,752 bytes
 
-**5087 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5088 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
 **Milestone C reached. Working toward milestone D.** 370 steps at stages 0–3 still block it.
 
-**Run checks pending** 119 of 119 across 54 supplier and 65 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
+**Run checks pending** 120 of 120 across 54 supplier and 66 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
 The 4,968 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
 
@@ -41,10 +41,7 @@ These are the contest’s submission limits.
 | TR5 · 20 per group | parent cuts | −46,609.37 + 8,431r CPU s | unknown | 67,833.19 CPU s plus r seconds per missing body. |
 | TR6 · median | parent cuts | −44,862.47 CPU s | unknown | 69,580.09 CPU s at 517 launches. |
 | TR7 · empirical | parent cuts | −33,536.37 CPU s | unknown | 80,906.19 CPU s at 517 launches. |
-| WB360 · split six tables | parent cuts plus 59,392 | −46,338.27 CPU s | 20.875 GiB active limit | TR6 distributed by weight, 35,377–35,388 wall s. |
-| WB378 · split six tables | parent cuts plus 59,392 | −46,169.07 CPU s | 20.5 GiB active limit | TR6 distributed by weight, 35,472–35,837 wall s. |
 
-[PairIdle2752](PairIdle2752.md) gives these conditional wall bounds before omitted work. WB replaces the parent launch model. Both fixed plans fail at 20 GiB active, and TR7 exceeds the CPU budget. The active limits are scheduling assumptions. Integrated memory deltas remain unknown.
 
 TR1–3 replace the partial inventory and assume ProductBatch, Fuse and conditional LC. They use the displayed rounded baseline. LC needs caller validation. See NonceTimeRank2752 at da60e4f09 on bramcohen/astra-w22-nonce.
 
@@ -60,7 +57,7 @@ are targets. Observations from the same run are shared across checks.
 |---|---|---:|---:|---:|
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
-| 2 | Estimate or numbers checked | 0 | 119 | 119 |
+| 2 | Estimate or numbers checked | 0 | 120 | 120 |
 | 3 | Paper written | 370 | 0 | 370 |
 | 4 | Paper audited | 2384 | 0 | 2384 |
 | 5 | Lean written | 1425 | 0 | 1425 |
@@ -70,7 +67,7 @@ are targets. Observations from the same run are shared across checks.
 |---|---:|
 | low | 2837 |
 | med | 1753 |
-| high | 497 |
+| high | 498 |
 
 ## Coverage by section
 
@@ -89,7 +86,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 8. Payment and ring read | 154 | 0 | 83 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
 | 10. Source size | 230 | 0 | 7 | 0 | 1 | 201 |
-| 11. Checking time | 218 | 0 | 3 | 0 | 3 | 195 |
+| 11. Checking time | 219 | 0 | 3 | 0 | 4 | 196 |
 | 12. Peak memory | 215 | 0 | 3 | 0 | 1 | 193 |
 
 
@@ -5107,6 +5104,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 11.5.9.6 | Build and replay allocation · Other FinalP and columns | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 500 s | 375 s · C | redo | proof | — | @G9.6 | @G9.6 | @G9.6 | — |
 | 11.5.9.7 | Build and replay allocation · Transport and outside | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 750 s | 43 s · C | redo | proof | — | @G9.7 | @G9.7 | @G9.7 | — |
 | 11.5.9.8 | Build and replay allocation · Shared dependencies and remaining roots | 11.5.9 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 1,312 s | 290 s · C | redo | proof | — | @G9.8 | @G9.8 | @G9.8 | — |
+| 11.8 | Measure three isolated table shards · wall, user, system and peak per file | 11 | 2 | W20 | high | S | [MeasurementProtocol](MeasurementProtocol2752.md) G0 · §11.8 · NonceTimeSplit2752 03b21c12e | 33.97 CPU s comparison | TR6 29.94 vs TR7 33.97 CPU s · three launches | pending pilot | measurement | 0 | @G0 | @G0 | @G0 | — |
 
 ## 12. Peak memory
 
@@ -5659,8 +5657,8 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | WB377 | Split two tables · 377 launches vs 517 at 9.40 · 20.25 GiB active | neutral | 0 | 4096 | −1316 | high | proposed | W20 · WholeBundles2752 424231ae0 · [PairIdle2752](PairIdle2752.md) 81d571db6 |
 | WB393 | Split two tables · 393 launches vs 517 at 9.40 · 20 GiB active | neutral | 0 | 4096 | −1165.6 | high | proposed | W20 · WholeBundles2752 424231ae0 · [PairIdle2752](PairIdle2752.md) 81d571db6 |
 | WB376K | Keep LC and signer · 376 launches vs 517 at 9.40 · 21.625 GiB active | neutral | 0 | 4096 | −1325.4 | high | proposed | W20 · WholeBundles2752 424231ae0 · [PairIdle2752](PairIdle2752.md) 81d571db6 |
-| WB360 | Split six tables · 360 launches vs 517 at 9.40 · 20.875 GiB active | neutral | 0 | 59392 | −1475.8 | high | proposed | W20 · WholeShards2752 d1f75214f · [PairIdle2752](PairIdle2752.md) 81d571db6 |
-| WB378 | Split six tables · 378 launches vs 517 at 9.40 · 20.5 GiB active | neutral | 0 | 59392 | −1306.6 | high | proposed | W20 · WholeShards2752 d1f75214f · [PairIdle2752](PairIdle2752.md) 81d571db6 |
+| WB360 | Split six tables · 360 launches vs 517 at 9.40 · 20.875 GiB active | neutral | 0 | 59392 | −1475.8 | high | rejected | W20 · WholeShards2752 d1f75214f · [PairIdle2752](PairIdle2752.md) 81d571db6 · WholeFresh2752 0e1231541 · updated active sums exceed 24 GiB |
+| WB378 | Split six tables · 378 launches vs 517 at 9.40 · 20.5 GiB active | neutral | 0 | 59392 | −1306.6 | high | rejected | W20 · WholeShards2752 d1f75214f · [PairIdle2752](PairIdle2752.md) 81d571db6 · WholeFresh2752 0e1231541 · updated active sums exceed 24 GiB |
 | W19.24 | Supplier only · direction and certificate proofs, 33 bytes per value | neutral | 0 | −290000 | 90 | high | proposed | W19 · ReaderQuoteForms2752 1f47b5791 |
 | W21.57 | Default arithmetic proofs after 58 signer bypasses | neutral | 0 | −25000 | 18 | high | proposed | W21 · ReaderDefaultProof2752 fe12bac02 |
 | W21.58 | Default arithmetic proofs in S excluding five families | neutral | 0 | −22000 | 17 | high | proposed | W21 · ReaderDefaultProof2752 fe12bac02 |

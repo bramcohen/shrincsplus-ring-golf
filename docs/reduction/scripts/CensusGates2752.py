@@ -50,7 +50,7 @@ def check(manifest):
     if blockers:
         assert f'{blockers} steps at stages 0–3' in census
     runs = [k for k,r in steps.items() if r[-6]=='measurement']
-    assert len(runs)==119 and sum(int(k.split('.')[0])<10 for k in runs)==54
+    assert len(runs)==120 and sum(int(k.split('.')[0])<10 for k in runs)==54
     assert f'**{len(steps)} steps**' in census and f'These {len(options)} options' in appendix
 
     def total(prefix, column):
