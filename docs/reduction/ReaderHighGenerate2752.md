@@ -113,3 +113,46 @@ folds. The binary P payload is 4993831 B before object overhead.
 That variant has no extra source or CPU credit and needs
 separate peak and artifact accounting. Pilot 28B7 high checks
 and a complete downstream Run. These timings are unmeasured.
+
+## 4. Smaller checking change with explicit base rows
+
+W21.54 is an alternative to W21.53 and w20 PH. Retain only
+the 42 k = 0 rows for b = 7 and divide their g parameter
+by 1445^(d+1). Every division is exact. Leave n, w, mask and z
+unchanged. Pass the target stride s, including k, to restore.
+This avoids evaluating any maximum in Lean and keeps the old
+restore routine. The array of §1 is now stored as compact data.
+
+Run `python3 -I -B docs/reduction/scripts/ReaderHighBase2752.py`
+for the 42 arms of basePair, between the match and the default.
+
+```lean
+def basePair (s d : Nat) (i : Bool) : Nat × Nat :=
+  match d,i with
+  -- insert the 42 emitted arms here
+  | _,_ => (0,0)
+
+def highFromZero (b k d : Nat) (i : Bool) : Nat × Nat :=
+  let s := stride k d
+  let p := basePair s d i
+  let r := (FastRows.radix b)^(k+d+1)
+  (r*16^k*p.1, r*(15+2^(6*s))^k*p.2)
+```
+
+Use the same domain guards and dispatcher as §1. In particular
+restrict highFromZero at each call to high, since returning a
+nonzero value outside the original table changes the function.
+The first component of basePair is twice the sum of the
+normalized entries. Its second component already contains the
+factor 1+X. The extra two factors in highFromZero therefore
+give precisely §1. The script compares both components directly
+on all 444 rows without using the maxima calculation.
+
+The 42 lines including LF occupy 50258 B with SHA256
+`6a102656aa87af7fd6b11669a76e952141aa566fd12104f5677b4135894afcb8`.
+From 584489 B subtract that and 14231 B of overhead and overlap,
+leaving 520000 B saved at 0 μG. Medium integration risk. At
+25 ms per expansion add 12 CPU s rounded up, assuming each
+row expands once. This spends 30000 B relative to W21.53 to
+avoid the modeled 18 s of base generation. Actual reuse and
+large multiplication time still require a pilot.
