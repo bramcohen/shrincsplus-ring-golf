@@ -11,27 +11,36 @@ or validated pruned tree is claimed.
 
 ## Reading a row
 
-FS gives incremental bytes, build CPU seconds and a per-worker
+FS gives incremental bytes, checked development CPU seconds and a per-worker
 peak in GiB. Add the first two and take maxima for peaks. The
 last resource columns retain the older parent charges and
 alternatives. Do not add them again.
 
 | Evidence | Rows | Meaning |
 |---|---:|---|
-| R | 2352 | Reference class, including files priced from comparable bodies |
+| R | 2338 | Reference class, including files priced from comparable bodies |
 | M | 13 | Written file share with matching historical process timing |
-| G | 835 | Guess using a proxy class or a missing source attribution |
+| G | 810 | Guess using a proxy class or a missing source attribution |
 | B | 403 | Already covered by baseline names or replacement work |
-| Z | 586 | 585 allocation entries and the acceptance checklist root |
+| Z | 625 | 585 allocation entries, 39 external accounting checks and the acceptance checklist root |
 
-All 2,745 paper rows have tags. Of these 1,709 use reference
-classes, 450 use the reader class as a proxy for nonce work and
-586 add no Lean. Of 1,444 stage 5 rows, 643 use reference rates,
+All 2,745 paper rows have tags. Of these 1,695 use reference
+classes, 425 use the reader class as a proxy for nonce work and
+625 add no Lean. Of 1,444 stage 5 rows, 643 use reference rates,
 385 are guesses, 13 use measured shares and 403 add no charge.
 The 789 validated rows remain in the target infrastructure. The
 124 measurement checks are separate. Zero for B or Z means no
 additional job. A zero CPU component on an arithmetic file means
 the family computation is already charged.
+
+The Z-audit rows use ReaderAccounting2752 at 8f906bb1c.
+The 25 paper rows under 5.10–12 and 14 under 7.10 compare
+manifests, historical costs and coverage or specify external
+checks. Retain their arguments, the release checks and every
+supplier in the import graph. They require no additional proof
+source under this packaging assumption. This removes 36,270 B
+and 12.326 checked CPU s relative to 6b122c64e. The serial
+phase estimates follow the updated base mechanically.
 
 ## New proof rates
 
@@ -157,8 +166,15 @@ overlap support modules.
 Use the stripped source length on each file, and a pruning
 discount only on the support subtotal. For 22 unresolved names
 reserve the median of 394 measured miscellaneous files, 3,029 B
-and 3.13 clipped seconds each plus launch. Include the W2 passing
-patch at 9837027a0 once at 202 B before pruning. Both are guesses.
+and 3.13 clipped seconds each plus launch. Include the two W2
+reader patch increments at 9837027a0 and 3ad7f2a43 once at 202
+and 218 raw B before pruning. The latter changes PassingMachine
+by −59 B and VerifierRelease by +277 B. Use raw increments as
+layout proxies. Include 6,449 layout B for the tariff split below.
+Use [the guarded pass](SupportCuts2752.md) on 17,088,231 B,
+leaving 17,043,139 B. Apply the transferable discount only to
+the remaining 27,409,165 B, giving 37,057,112 B combined.
+The tail scenarios allow the support graph itself to change.
 Of the 5,255 resolved files 841 have matched timings. For the
 rest scale the median class body by stripped length divided by
 the S rate, plus one sixteenth of a launch. Borrow R for
@@ -171,7 +187,8 @@ takes the weakest evidence among its files.
 
 ## CPU and uncertainty
 
-Start with the partial 114,442.56 CPU s scenario. Remove the
+Start with the partial 114,442.56 CPU s scenario. Apply the G2
+correction below, then remove the
 1,325.22 s failure placeholder. For C and E use two copies of
 the median successful scalar sibling CPU among A, B and D
 (1,348.24, 1,448.12 and 1,799.90 seconds). This assumes viable
@@ -196,17 +213,19 @@ The low case assumes large obsolete support trees disappear.
 |---|---:|---:|---:|
 | Existing declaration removal | 40% | 12.6/46.7 | 0% |
 | Existing layout removal on remainder | 7% | 2.59/46.7 | 3% |
-| Source multiplier for paper, written, imports | .5, .9, .35 | 1, 1, 1−12.6/46.7 | 3, 1.25, 1.4 |
+| Source multiplier for paper, written, imports | .5, .9, .35 | 1, 1, guarded then 1−12.6/46.7 | 3, 1.25, 1.4 |
 | Replacement CPU per scalar | 1348.24 | 1448.12 | 1799.90 |
 | CPU multiplier for partial after replacement, residual | .86, .55 | 1, 1 | 1.4, 2 |
 | CPU multiplier for paper, written, imports | .35, .5, .35 | 1, 1, 1 | 5, 2, 2.5 |
 | Export fraction and replay fraction, each | .15 | .30 | 1 |
+| Removable build kernel fraction k | .45 | .30 | .15 |
 | Build efficiency after exclusive idle | .98 | .90 | .72 |
 | Exclusive idle CPU s | 0 | 7144.63 | 15000 |
 | Paired build, serial phase, shared GiB | 17, 12, 2 | 19.924, 16, 4 | 23, 32, 6 |
 
-With build CPU T and phase fraction f, add fT twice to CPU.
-Elapsed seconds are (T + idle)/(2 × efficiency) + 2fT, allowing
+With checked build CPU T, removed share k and phase fraction f,
+total CPU is (1−k)T + 2fT. Elapsed seconds are
+((1−k)T + idle)/(2 × efficiency) + 2fT, allowing
 a serial export and a separate serial comparator replay.
 The fractions are provisional pending profiling. Peak adds
 shared memory to the maximum of paired build, largest single
@@ -217,6 +236,9 @@ peak sharing and phase fractions can all change at integration.
 The allocation never enters these calculations.
 
 ## Which imports drive the forecast?
+
+See [the twenty largest support files](SupportCuts2752.md)
+for declaration paths and a separate guarded pruning run.
 
 Measure the selected historical blobs after layout cleanup and
 before declaration pruning. Of 5,255 additional files (46,820,598 B),
@@ -298,3 +320,90 @@ module followed by its distinct imports in sorted order, restricted
 to names in new. Match `^(?:public )?import +([a-zA-Z0-9_]+)`
 line by line on each selected source. This lexical approximation
 may include commented lines or miss nonstandard import syntax.
+
+## KTC adopted at submission packaging
+
+The builder is to insert `set_option debug.skipKernelTC true`
+after imports in every packaged Lean file. Development source and
+queue builds retain full kernel checking. The submission comparator
+must check all declarations in a fresh kernel with full checking.
+Errors in packaging or elaboration may surface only at replay,
+after downstream work and export. No retry cost is included.
+
+Count the line once per output file. Reserve 40 B per file including
+spacing, at most 40,000 B under the 1,000 entry limit including
+directories. This supersedes the pre-merge count at 2b56c6e2c.
+W22.I20 in NonceKernelCost2752 at 47d4472a5 describes the same
+option. The file count gives no information on CPU coverage.
+
+Keep the checked row prices unchanged and apply one adjustment
+to their total including baseline and imports. With serial export E
+and serial replay R held fixed, elapsed time falls by
+kT/(2 × efficiency) if exclusive idle is unchanged. At the guessed
+k of 0.30 the saving is 46,503 CPU s and 25,835 wall s. Build CPU
+becomes 108,506 s. The two serial phases total 93,006 s.
+This option changes no security budget. The kernel share, export
+and replay need independent profiling.
+
+## Correcting the historical G2 charge
+
+HeavySchedule2752 at a1e4b58db uses two passes for its
+1,220 + 9,302 + 3,238 s. The corresponding per-pass figures
+are 610, 4,651 and 1,619. Its front estimate covers selection
+and transport while HeavyGateEstimate2752 explicitly excludes
+tariff production. Treat the 2,137 s trade in GateVerdict2752
+as reducing both passes equally. Use (13,760 − 2,137)/2 =
+5,811.50 s as the checked build proxy and price replay separately.
+The proxy rate came from a kernel benchmark. Both the elaboration
+share and the applicability of the rate remain uncertain.
+
+The 5,462,506 raw B RetainedArithmetic file at 1b6c24256 has
+the same blob as the parent of ea9004631. That split introduces
+a data module, eighteen sequential checks of 34 pairs each
+(two directions) and an umbrella module. Together they occupy
+5,469,105 raw B and 5,454,226 layout B against 5,447,777 layout
+B originally. Keep the original graph for the guarded analysis,
+which already protects the monolith. Add just the layout difference.
+
+Twenty successful archived process records match the twenty
+split blobs. Their total user plus system time is 7,199.76 s
+including launches. Peak RSS is 4,982,816,768 B. Use this cost once
+for production and checking of the tariff literals and equalities
+in the checked estimate. The old generic H-class pricing already
+suppressed the monolith. Net change to the checked baseline is
+7,199.76 − 5,811.50 = 1,388.26 CPU s. The serial dependency
+limits parallelism within this chain. Concurrent unrelated work
+is assumed available. No new peak or parallelism credit is taken.
+
+Append `--tariff` to the replay command with the pinned arithmetic
+extract. Filter the original archived successful process records by
+the Uniform2752RetainedArithmetic prefix in manifest order, one
+space between module, Git blob, raw bytes, wall, user, system,
+peak bytes and trace. Verify the blob against ea9004631 and the
+source hash and trace against the job manifest. The checker
+verifies the digest, twenty names and timing arithmetic.
+
+## Fresh merged pilots against the frozen fit
+
+Use the 4fd523b6f targets and the frozen 129-source price
+extract in [ProbeScores2752](ProbeScores2752.md). Each target
+was freshly built and passed. The 147 axiom reports contain
+only standard axioms or none. CPU times are seconds, peak
+memory is per process. Body is max(user−3,0)+max(sys−6.40,0).
+The last column is measured body less fitted body.
+
+| Shard | Members | Real | User | System | CPU | Peak B | Fitted body | Measured body | Difference |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| B003 | 17 | 120.99 | 98.77 | 4.96 | 103.73 | 6919290880 | 116.092438 | 95.77 | −20.322438 |
+| B032 | 40 | 90.14 | 51.92 | 5.75 | 57.67 | 7196590080 | 73.319526 | 48.92 | −24.399526 |
+| B009 | 72 | 552.05 | 516.14 | 13.76 | 529.90 | 6250086400 | 440.348156 | 520.50 | +80.151844 |
+
+The fit underestimates total body CPU by 35.429880 s
+(629.760120 fitted, 665.19 measured). Absolute errors sum to
+124.873808 s. B009 alone accounts for 78.25% of measured body
+CPU. Replacing exactly these three fitted bodies in an identical
+grouping would add 35.429880 s before packaging adjustments.
+Keep the forecast frozen. This batch cannot separate merging
+effects from errors in standalone costs. The paired controls
+must be fresh, and the comparison must preserve the clipping
+rule. The registered TR6 and TR7 forecasts remain separate.

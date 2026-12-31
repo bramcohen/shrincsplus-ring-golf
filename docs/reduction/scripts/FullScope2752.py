@@ -7,6 +7,9 @@ import re
 import sys
 
 DIGEST = {
+    'arithmetic': '687954385c70a6d96a46ec8c516ebe793d9c08ed79ccd4520adcb10e3a824586',
+    'checked.tsv': '928550a8ab0a6dd12a75d8dba96ce218b1b09d3331497f34d87f2bc73d239da7',
+    'cuts': '095f2f2861e65ee1691c1627fe6db1e7b5f71e68ae9b2c683d1321d3b38f1f09',
     'edges': '3aacc37dd5712f2ef4ab8221c16061c3607d1845510e8aa195a4a38aef17a2f6',
     'refs': '302350f2f1bc7ec8e1f7cb590c70f01c01f6d83932184c7f39c7875b24e8ad40',
     'new': '07c8d8e8a44404f058fe56d2a0c7ed18022254da9c70d50d541809f3f67f2d0c',
@@ -117,10 +120,12 @@ def estimate(root, steps):
     for k in sorted(ids):
         v = steps[k]
         section = int(k.split('.')[0])
+        if v[3]=='4' and '.'.join(k.split('.')[:2]) in {'5.10','5.11','5.12','7.10'}:
+            charge(k,'Z-audit',0,0,0)
+            continue
         if section>=10 or not section:
             charge(k,'Z' if v[3]!='5' else 'B',0,0,0)
             continue
-        c = 'RP HRA SS'.replace(' ','')[0] if False else {1:'R',2:'P',3:'H',4:'R',5:'R',6:'A',7:'S',8:'P',9:'P'}[section]
         if v[3]=='5' and mapping[k]:
             if not written.intersection(mapping[k]):
                 charge(k,'B',0,0,0)
@@ -183,6 +188,16 @@ def estimate(root, steps):
     return tags,ledger,counts,stats,rates,calibration,residual
 
 
+def tariff_check(root):
+    data = load(root,'arithmetic')
+    suffixes = ['', 'Data'] + [f'{j:02}' for j in range(1,19)]
+    assert len(data)==20 and {r[0] for r in data}=={'Uniform2752RetainedArithmetic'+s for s in suffixes}
+    cpu = sum(float(r[4])+float(r[5]) for r in data)
+    peak = max(int(r[6]) for r in data)
+    assert round(cpu,2)==7199.76 and peak==4982816768
+    print('Tariff split', sum(int(r[2]) for r in data), round(cpu,2), peak)
+
+
 def totals(result):
     tags, cost, counts, stats, rates, calibration, residual = result
     # Shared sensitivity rank at 5%, 50% and 95%. Full costs include
@@ -194,24 +209,32 @@ def totals(result):
         replay = (.15,.30,1.)[i]
         efficiency = (.98,.90,.72)[i]
         core = (46911215-12288)*(1-dead)*(1-layout)+12288
-        fixed = 114442.56-1325.22+2*(1348.24,1448.12,1799.90)[i]
+        fixed = 114442.56-11623/2+7199.76-1325.22+2*(1348.24,1448.12,1799.90)[i]
         # Every residual bundle has 16 members in the launch allowance.
         extra = residual + 9.4*((9277+15)//16)
         base = fixed*(.86,1.,1.4)[i] + extra*(.55,1.,2.0)[i]
         paper = cost['paper']
         written = cost['written']
         imports = cost['imports']
+        # The guarded subset has a specific central cut. Leave the
+        # wider substitution scenarios intact for the two tails.
+        import_size = imports[0]+6449+218
+        support = (import_size*.35,
+                   17043139+(import_size-17088231)*(1-dead),
+                   import_size*1.4)[i]
         add = (paper[0]*(.5,1.,3.)[i]+written[0]*(.9,1.,1.25)[i]
-               +imports[0]*(.35,1-dead,1.40)[i])
+               +support)
         work = (paper[1]*(.35,1.,5.)[i]+written[1]*(.5,1.,2.)[i]
                 +imports[1]*(.35,1.,2.5)[i])
-        build = base+work
-        cpu = build*(1+2*replay)
+        checked = base+work
+        build = checked*(1-(.45,.30,.15)[i])
+        phase = replay*checked
+        cpu = build+2*phase
         idle = (0,7144.63,15000)[i]
-        wall = (build+idle)/(2*efficiency)+2*replay*build
+        wall = (build+idle)/(2*efficiency)+2*phase
         peak = max((17.,19.924,23.)[i],max(v[2] for v in cost.values()),
                    (12.,16.,32.)[i])+(2,4,6)[i]
-        scenarios.append((core,base,add,work,core+add,build,replay*build,cpu,wall,peak))
+        scenarios.append((core,base,add,work,core+add+40000,build,phase,cpu,wall,peak))
     return list(zip(*scenarios))
 
 
@@ -226,7 +249,7 @@ def headline(result):
 | Full submission | Central estimate (judgmental 90% range) | Limit | Central gap |
 |---|---:|---:|---:|
 | Source B | {band(size)} | 33,554,432 | {size[1]-33554432:+,.0f} |
-| Build CPU s | {band(build)} | — | — |
+| Packaged build CPU s, elaboration | {band(build)} | — | — |
 | Export CPU s | {band(phase)} | — | — |
 | Comparator replay CPU s | {band(phase)} | — | — |
 | Total CPU s | {band(cpu)} | — | — |
@@ -235,7 +258,7 @@ def headline(result):
 
 **Planning estimates only.** The ranges use common scenario assumptions, not measured coverage probabilities. Peak remains unresolved. See [rates, accounting and assumptions](FullScope2752.md).
 
-| Scope | Source B | Build CPU s | Peak GiB and scope |
+| Scope | Source B | CPU s before KTC adjustment | Peak GiB and scope |
 |---|---:|---:|---|
 | Raw S plus four signer roots and allowance | 64,638,172 | — | — |
 | Existing modules after structural cuts, overlapping credits withheld | 46,911,215 | {base[1]:,.0f} | 23.924 group model |
@@ -244,9 +267,12 @@ def headline(result):
 | Written outside the inventory, direct | {cost['written'][0]:,.0f} | {cost['written'][1]:,.0f} | {cost['written'][2]:.2f} worker |
 | Additional import support | {add[1]-cost['written'][0]-cost['paper'][0]:,.0f} | {cost['imports'][1]:,.0f} | {cost['imports'][2]:.2f} worker |
 | Proofs still to write | {cost['paper'][0]:,.0f} | {cost['paper'][1]:,.0f} | {cost['paper'][2]:.2f} worker |
+| KTC at packaging, once | +40,000 | {build[1]-base[1]-work[1]:+,.0f} | no credit |
 | Allocation for comparison only | 28,520,448 | 30,600 including export and replay | 10 per worker plus 4 shared |
 
-The [row tags](FullScope2752.md) cover {len(tags):,} steps including {counts['G']:,} guesses. The allocation is a target. The historical estimates below have narrower scope."""
+The [row tags](FullScope2752.md) cover {len(tags):,} steps including {counts['G']:,} guesses. The allocation is a target. The historical estimates below have narrower scope.
+
+**KTC adopted for submission packaging only.** Development builds keep full kernel checking. The packaged build defers checking to compulsory fresh comparator replay. With a placeholder 30% share removed, projected wall falls by {.30*(base[1]+work[1])/1.8:,.0f} s. A replay failure can still invalidate the submission."""
 
 
 def reach(root, steps):
@@ -295,6 +321,65 @@ def reach(root, steps):
             print(part, *measure({n for n in exclusive if part in n}))
 
 
+def support_audit(root, steps, original):
+    import json
+    from collections import deque
+
+    def report(path, digest, *alternatives):
+        data = path.read_bytes()
+        if sha256(data).hexdigest() not in (digest, *alternatives):
+            raise ValueError(path.name)
+        return json.loads(data)['per_module']
+
+    existing = report(original,
+                      '26e7ea63a93deed238d06639aa3022415a8e86888373e9a69e41cdf97903260c',
+                      '96960b74958c11762397813307287bce39482737771453a7bcc9ce65f073eb67')
+    guarded = report(root/'guarded.json', 'd18bedd65ff63a665488951302e1be908487e2514fa9a4cfc51e99b584188f47')
+    rows = {r[1]:r for r in load(root,'new')}
+    support = set(rows)
+    for k,*ms in load(root,'mapping'):
+        if steps[k][3]=='5':
+            support.difference_update(ms)
+    assert rows.keys() == guarded.keys() and not support.intersection(existing)
+    deps = {n:ms for n,*ms in load(root,'edges')}
+    protected = {n for n,r in guarded.items() if not r[4]}
+    todo = list(protected)
+    while todo:
+        for n in deps[todo.pop()]:
+            if n not in protected:
+                protected.add(n)
+                todo.append(n)
+    for group in (support, support-protected, support & protected):
+        print(len(group),sum(int(rows[n][6]) for n in group),
+              sum(guarded[n][0]-guarded[n][1] for n in group),
+              sum(guarded[n][3] for n in group))
+    info, graph, paths = {}, {}, {}
+    for i,n,d,l,e,*targets in load(root,'checked.tsv'):
+        info[i] = (n,d.split('.')[-1],l)
+        graph[i] = targets
+        if rows[n][-1]=='1':
+            paths[i] = [i]
+    queue = deque(sorted(paths))
+    while queue:
+        i = queue.popleft()
+        for j in graph[i]:
+            if j not in paths:
+                paths[j] = paths[i]+[j]
+                queue.append(j)
+    top = sorted(support,key=lambda n:(-int(rows[n][6]),n))[:20]
+    print('Top twenty',sum(int(rows[n][6]) for n in top))
+    for n in top:
+        options = [path for j,path in paths.items() if info[j][0]==n]
+        chain = min(options,key=len,default=[])
+        print(n,rows[n][6], ' -> '.join(':'.join(info[j]) for j in chain) or 'source inspection')
+
+    cuts = {n:list(map(int,r)) for n,*r in load(root,'cuts')}
+    assert cuts.keys() == support-protected
+    for n,r in cuts.items():
+        assert r[:5] == guarded[n] and r[5] == int(rows[n][6])
+    print('Layout difference',sum(r[5]-r[6] for r in cuts.values()))
+
+
 def census(path):
     rows = {}
     for line in path.read_text().splitlines():
@@ -317,3 +402,7 @@ if __name__ == '__main__':
     print(result[2],result[3],result[4],result[5])
     if '--reach' in sys.argv[2:]:
         reach(Path(sys.argv[1]), steps)
+    if '--support' in sys.argv[2:]:
+        support_audit(Path(sys.argv[1]), steps, Path(sys.argv[sys.argv.index('--support')+1]))
+    if '--tariff' in sys.argv[2:]:
+        tariff_check(Path(sys.argv[1]))

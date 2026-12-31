@@ -1,6 +1,6 @@
 # Measurement protocol for the integrated submission
 
-Every measurement in the [census](StepCensus2752.md) is pending
+Each measurement in the [census](StepCensus2752.md) remains pending
 until a real run at the submitted revision supplies the evidence
 below. Historical counts, computations and estimates named on
 these rows are baselines to recheck. Keep them attached to the
@@ -120,6 +120,29 @@ bundles cannot calibrate the entire submission.
 The wrapped sources at 4fd523b6f have sizes 253212, 188348 and
 90006 B in table order. Compare queue inputs to the three hashes
 in WholePilot2752, retaining 21, 60 and 66 axiom commands respectively.
+
+### First fresh results for 11.8
+
+All three passed at 4fd523b6f86c7a495f31254fd762e377de77f5c6.
+The job ID prefix is P-20261231T042812-primary-pilot followed
+by the suffix shown. Submission order was B003, B032, B009.
+The target logs completed in order B003, B009, B032. Each
+target had state build. The wrapped hashes, manifest traces,
+artifacts and all 147 axiom reports passed the checks in
+[ProbeScores2752](ProbeScores2752.md). Only the isolated
+measurement advances to stage 6.
+
+| Suffix | Wall s | User s | System s | Peak B | CPU s | Clipped s |
+|---|---:|---:|---:|---:|---:|---:|
+| B003 | 120.99 | 98.77 | 4.96 | 6919290880 | 103.73 | 95.77 |
+| B032 | 90.14 | 51.92 | 5.75 | 7196590080 | 57.67 | 48.92 |
+| B009 | 552.05 | 516.14 | 13.76 | 6250086400 | 529.90 | 520.50 |
+
+Total CPU is 691.30 s and clipped work 665.19 s. The registered
+absolute errors are 590.37 s for TR6 and 417.07 s for TR7.
+TR7 is closer on this comparison. B009 alone exceeds both
+predictions for the whole triple. No inference about general
+merging cost follows without the separate controls.
 
 ## 11.9 and 12.7 · Narrow Mathlib imports
 

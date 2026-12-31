@@ -130,7 +130,136 @@ def report(mode, path, plan, rows):
               'MAE',round(sum(map(abs,e))/len(e),4),'RMSE',round((sum(x*x for x in e)/len(e)).sqrt(),4))
 
 
+def contrast(root, jobs):
+    """Score available pilots separately, never certify an incomplete batch."""
+    def lines(file, digest):
+        raw = (root/file).read_bytes()
+        if sha256(raw).hexdigest() != digest:
+            raise ValueError(file)
+        return [r.split() for r in raw.decode().splitlines()]
+
+    price = {(n,h):D(t) for n,h,g,t in lines('price',
+        '5a3c927db7191254ceca5b449a6549055080c64491bcdd484d8229f4eb97be46')}
+    members = lines('members',
+        'a9a36bea83ba2d35a6de67168fc06ded39751c030298e691dc76bf311418b5a8')
+    for name in PILOTS:
+        group = [(n,h,int(b),int(c)) for k,n,h,b,c in members if name=='WholePilot'+k]
+        print(name,len(group),sum(b for n,h,b,c in group),
+              sum(c for n,h,b,c in group),sum(price[n,h] for n,h,b,c in group))
+    seen = set()
+    for directory in jobs:
+        with (directory/'MANIFEST.tsv').open() as src:
+            record, = [r for r in csv.DictReader(src,delimiter='\t') if r['module'] in PILOTS]
+        name = record['module']
+        summary = (directory/'build.out').read_text()
+        if name in seen or not re.search(r'^built \d+ failed 0 ',summary,re.M):
+            raise ValueError('duplicate or unfinished pilot')
+        seen.add(name)
+        if record['sha256'] != PILOTS[name][0]:
+            raise ValueError('different pilot')
+        counts = dict(zip(PILOTS,(21,60,66)))
+        source = (directory/(name+'.lean')).read_text()
+        if len(re.findall(r'^\s*#print axioms ',source,re.M)) != counts[name]:
+            raise ValueError('different probe count')
+        _,_,w,u,s,r,_ = launch(directory,name,record)
+        print(name,w,u,s,r,D(u)+D(s),max(0,D(u)-3)+max(0,D(s)-D('6.4')))
+    if len(jobs)==1:
+        return name,members,(D(u),D(s),int(r))
+
+
+def control(root, merged, separate):
+    from collections import Counter
+    name, members, observed = contrast(root,[merged])
+    shard = name[-4:]
+    if shard not in ('B003','B032'):
+        raise ValueError('unsupported control')
+    if not re.search(r'^built \d+ failed 0 ',(separate/'build.out').read_text(),re.M):
+        raise ValueError('incomplete control')
+    with (separate/'MANIFEST.tsv').open() as f:
+        records = list(csv.DictReader(f,delimiter='\t'))
+    index = {r['module']:r for r in records}
+    if len(index)!=len(records):
+        raise ValueError('duplicate manifest entry')
+
+    def probes(directory, module):
+        pattern = r"'([^'\n]+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])"
+        matches = re.findall(pattern,(directory/(module+'.log')).read_text())
+        return Counter((n,tuple(sorted(a.strip() for a in names.split(',') if a.strip()))) for n,names in matches)
+
+    separate_reports = Counter()
+    readings = []
+    for key,n,h,b,c in members:
+        if key != shard:
+            continue
+        source = (separate/(n+'.lean')).read_bytes()
+        suffix = f'-- probe orig{shard[1:]} 1231\n'.encode()
+        raw = source[:int(b)]
+        if sha1(b'blob %d\0'%len(raw)+raw).hexdigest() != h:
+            raise ValueError('different original '+n)
+        if source != raw+(b'' if raw.endswith(b'\n') else b'\n')+suffix:
+            raise ValueError('different control comment '+n)
+        _,_,w,u,s,r,_ = launch(separate,n,index[n])
+        separate_reports.update(probes(separate,n))
+        readings.append((D(u),D(s),int(r)))
+    if separate_reports != probes(merged,name):
+        raise ValueError('axiom reports differ')
+
+    def costs(values):
+        gross = sum(u+s for u,s,r in values)
+        clipped = sum(max(0,u-3)+max(0,s-D('6.4')) for u,s,r in values)
+        return gross,clipped,max(r for u,s,r in values)
+
+    a,b,peak = costs(readings)
+    x,y,rss = costs([observed])
+    print('Separate count, CPU, clipped, peak',len(readings),a,b,peak)
+    print('Merged minus separate CPU, clipped, peak',x-a,y-b,rss-peak)
+    print('Break-even uniform launch CPU',(a-x)/(len(readings)-1))
+
+
+def import_pair(mode, control, treatment):
+    from statistics import median
+    digest = {'i14':'5e2951c50277086150fbe6184ee1d7a068f4964a37c291820142fc05d4ccfbf3',
+              'i15':'a17bf8313e9f7835d5fc5235b7a20345ea91c4c73fe237213faa85eee5019223'}
+    names = 'Alias29PortProb Expand Uniform2752CoupledExchange Uniform2752PlayerPathCount Uniform2752SpillTail'.split()
+    if mode=='i15':
+        names += ['ReaderPMCopies2752','ReaderPMTuple2752']
+    names += ['Uniform2752MarkedTail','Uniform2752ReaderExchange']
+    manifests = []
+    for directory in (control,treatment):
+        if not re.search(r'^built \d+ failed 0 ',(directory/'build.out').read_text(),re.M):
+            raise ValueError('failed or incomplete import arm')
+        with (directory/'MANIFEST.tsv').open() as f:
+            rows = list(csv.DictReader(f,delimiter='\t'))
+        index = {r['module']:r for r in rows}
+        if len(index)!=len(rows):
+            raise ValueError('duplicate manifest entry')
+        manifests.append(index)
+    encoded = ''.join(n+' '+manifests[0][n]['sha256']+' '+manifests[1][n]['sha256']+'\n' for n in names)
+    if sha256(encoded.encode()).hexdigest()!=digest[mode]:
+        raise ValueError('different import arms')
+    deltas = []
+    for n in names:
+        pair = []
+        for d,manifest in zip((control,treatment),manifests):
+            _,_,w,u,s,peak,_ = launch(d,n,manifest[n])
+            pair.append((D(u),D(s),D(u)+D(s),D(w),int(peak)))
+        deltas.append([b-a for a,b in zip(*pair)])
+    print('Treatment minus control: user, system, CPU, wall, peak bytes')
+    for n,row in zip(names,deltas):
+        print(n,*row)
+    print('Summed process CPU, median peak change',sum(r[2] for r in deltas),median(r[4] for r in deltas))
+
+
 if __name__ == '__main__':
+    if len(sys.argv)==4 and sys.argv[1] in ('i14','i15'):
+        import_pair(sys.argv[1],Path(sys.argv[2]),Path(sys.argv[3]))
+        raise SystemExit(0)
+    if len(sys.argv)==5 and sys.argv[1]=='control':
+        control(*map(Path,sys.argv[2:]))
+        raise SystemExit(0)
+    if len(sys.argv)>=3 and sys.argv[1]=='contrast':
+        contrast(Path(sys.argv[2]), list(map(Path,sys.argv[3:])))
+        raise SystemExit(0)
     if len(sys.argv) not in (3,4):
         raise SystemExit('usage: ProbeScores2752.py forty|fortyb|pilot baseline.tsv [rerun.tsv]')
     mode = sys.argv[1]
