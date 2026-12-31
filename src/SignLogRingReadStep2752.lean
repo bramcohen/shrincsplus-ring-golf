@@ -38,7 +38,7 @@ theorem Series.succ (turn : Turn s t) (hj : j ≤ 45) (pos : s.getReg .x30 = slo
     rw [read.reset,closePlain,read.step,hold.mem 4096 (by decide),turn.mem 4096 (by decide),
       turn.serial,tag,tagDown fit,val.regs_eq,val.radix] at eq
     exact eq
-  refine ⟨(turn.wide hj pos).trans ((show Wide t u from fun q hq => off q (by omega)).trans tail.wide),endAt,?_,?_⟩
+  refine ⟨(turn.wide hj pos).trans ((show Wide t u from fun q hq => off q (by omega)).trans tail.wide),endAt,?_,?_,?_⟩
   · intro m hm k hk hit
     by_cases same : k = n+1
     · subst k
@@ -62,6 +62,33 @@ theorem Series.succ (turn : Turn s t) (hj : j ≤ 45) (pos : s.getReg .x30 = slo
     have hit : ¬ target s j m (s.getReg .x28) := by rw [tag]; exact no _ le_rfl
     exact (tail.keep m hm (fun k hk e => no k (by omega) ((target.move hold).mp e))).trans
       ((offCell off m hm).trans ((turn.read hj pos m hm).2.2 hit))
+  · intro X seed follows m hm k hk hit
+    by_cases same : k = n+1
+    · subst k
+      have keep : atWord v (cell m) = atWord u (cell m) := by
+        apply tail.keep m hm
+        intro k hk h'
+        have e := target.tag_unique hit ((target.move hold).mp h')
+        have nat := congrArg BitVec.toNat e
+        rw [w,w,BitVec.toNat_ofNat,BitVec.toNat_ofNat,Nat.mod_eq_of_lt fit,
+          Nat.mod_eq_of_lt (by omega)] at nat
+        omega
+      rw [← tag] at hit
+      rw [keep,offCell off m hm,(turn.read hj pos m hm).2.1 hit]
+      exact seed
+    · have step := follows n (Nat.lt_succ_self n)
+      rw [stepRadix,if_pos rfl] at step
+      have init : regs u = X n := by
+        rw [read.step,turn.mem 4096 (by decide),turn.serial,tag,tagDown fit,
+          val.regs_eq,val.radix,seed]
+        exact step
+      have rest : Follows h (u.getMem 4096) b n (stepRadix u n) X := by
+        intro e he
+        have eq := follows e (by omega)
+        rw [stepRadix,if_neg (by omega)] at eq
+        rw [hold.mem 4096 (by decide)]
+        simpa only [stepRadix,read.reset,ite_self] using eq
+      exact tail.paint X init rest m hm k (by omega) ((target.move hold).mpr hit)
 
 #print axioms offCell
 #print axioms target.tag_unique
