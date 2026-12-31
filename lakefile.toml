@@ -9965,6 +9965,8 @@ globs = [
   "Uniform2752NoncePrior",
   "Uniform2752NonceProduced",
   "Uniform2752NonceProduct",
+  "Uniform2752NoncePublicPhase",
+  "Uniform2752NoncePublicTogether",
   "Uniform2752NoncePush",
   "Uniform2752NonceQuarterCase",
   "Uniform2752NonceQuarterLoads",
