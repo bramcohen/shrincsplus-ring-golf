@@ -2216,3 +2216,31 @@ digest. No equality of startup states across messages is asserted.
 
 ReaderInstalledOfferOrder2752 transcribes ReturnedOffer.paidOrder
 and orderAtOffer. Verification pending.
+
+## 53. Equality of carries from selected upper paths
+
+Write base and chosen for the two model places of a layer, and let
+the path place of the chosen model be the actual paid place. Then
+
+```lean
+theorem selectedResult
+    (left : Selected x.h x.v l (input x l) (baseAt x.p l) (baseAt x.p l) b a qs)
+    (right : Selected x.h x.v l (input x l) (chosenAt x.p l) x.p t d qs) :
+    (result x l).2 = (true,readTarget (evalWithAnswerFn x.h
+      (run x.v l (input x l) (chosenAt x.p l))).1)
+```
+
+The two finish lemmas identify each query trace with qs. Thus the
+chosen trace is covered by the base trace. Apply Issue.trace_subset
+and leaf_eval with the layer's indexing map. The decision is true
+by the base finish and the stored target is the chosen run's target.
+
+Now take the same hypotheses on a second payment y, using its own
+trace and its own answers. Assume x.p = y.p, the chosen paths use
+the same pairs d and SameCells l x.p t v d for their two returns.
+Then (result x l).2 = (result y l).2. Rewrite the second chosen
+path place to x.p. The two trails, reflexive pair equality, common
+child links and the two sibling words supply Issue.Descent. Its
+target equality applies to the two Lower.Output proofs from finish.
+This argument uses no equality of the two total query traces between
+payments, and makes no statement about equality of costs.
