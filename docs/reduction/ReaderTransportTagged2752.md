@@ -18,3 +18,22 @@ ServiceBudget above ServiceBill in the dependency order. There is one
 direct importer of the old budget on this base. Check the raw source
 delta for the union of MeterSavings and MeterTrial imports separately
 from the source delta when the optional root is included.
+
+## Raw source measurement
+
+Compare 0c9c2a448 to 942aeba0a. Traverse the local src imports once
+per module from each root combination and sum file byte lengths
+before minification, including all headers and print queries.
+
+| Outer roots | Before | After | Delta |
+|---|---:|---:|---:|
+| MeterTrial | 12847775 | 12838454 | −9321 |
+| MeterSavings and MeterTrial | 12876188 | 12866021 | −10167 |
+| Both plus ServiceBudget | 12876188 | 12876147 | −41 |
+
+Only ServiceBudget leaves the tagged union, from 3572 to 3571
+modules. The two-root delta comprises −2875 for the old budget,
+−6656 for Mark, Joint, Cover, Finish and Bill together, +210 for
+Union and −846 for Trim. The optional budget now occupies 10126 B.
+The three scenarios overlap. No compressed or final allocation
+credit follows from the raw byte counts.
