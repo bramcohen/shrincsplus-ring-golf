@@ -106,3 +106,22 @@ All figures are design limits on raw additions, including queries.
 The readout proof is a conditional bridge. It does not produce the
 column law, lookup, physical source, comparison or gate inputs.
 No numerical or runtime change is assumed.
+
+## Direct transfer specialization
+
+In the Installed namespace open Strong2754P for logWin and ReaderCharge
+for gridMean and castQ. With the preceding finite Ω, E and arbitrary V
+and n, the direct specialization at 144905187 is
+
+```lean
+theorem PoolReadout.scopeTransfer {Q : ℕ}
+    {B : Draw Ω Empty V n (PopulationScope.domain a Q)}
+    (u : PoolReadout B a (PopulationScope.sites a Q) E)
+    (complete : sub.Completeness) :
+    logWin a Q ≤ FAILURE + castQ biasFactor * castQ (gridMean (B.score a Q))
+```
+
+Apply (u.preparation Q).transfer with scope_log and scope_honest
+at PopulationScope.extra a Q. No new assumption on the relation
+between n and Q is needed for transfer. The application at the
+reader still sets n to Q-6.
