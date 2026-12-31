@@ -18,21 +18,16 @@ theorem q2LL : Tree.test a2 t2.left.left = true :=
 #print axioms q2LL
 
 theorem q2LR : Tree.test a2 t2.left.right = true :=
-  Tree.join _ t2.left.right
-    (Tree.join _ t2.left.right.left
-      (prefixTest A2 Alias29Check18.s2 (by decide) (by decide +kernel))
-      (Tree.join _ t2.left.right.left.right
-        (prefixTest A2 Alias29Check18.s2 (by decide) (by decide +kernel))
-        (by apply Tree.join <;> decide +kernel)))
+  routeTest A2 Alias29Check18.s2 (by decide)
     (by apply four <;> apply Tree.join <;> decide +kernel)
 #print axioms q2LR
 
 theorem q2RL : Tree.test a2 t2.right.left = true := by
-  apply four <;> apply four <;> decide +kernel
+  apply four <;> apply Tree.join <;> decide +kernel
 #print axioms q2RL
 
 theorem q2RR : Tree.test a2 t2.right.right = true := by
-  apply four <;> apply four <;> decide +kernel
+  apply four <;> apply Tree.join <;> decide +kernel
 #print axioms q2RR
 
 theorem q2 : Tree.test a2 t2 = true :=

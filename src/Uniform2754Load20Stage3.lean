@@ -16,23 +16,20 @@ theorem A3 : a3 = phase 16 20 3 := phaseNext 16 20 2 _ _ V2 C2
 #print axioms A3
 
 theorem q3LL : Tree.test a3 t3.left.left = true :=
-  Tree.join _ t3.left.left
-    (prefixTest A3 Alias29Check20.s3 (by decide) (by decide +kernel))
-    (Tree.join _ t3.left.left.right
-      (prefixTest A3 Alias29Check20.s3 (by decide) (by decide +kernel))
-      (by apply four <;> decide +kernel))
+  routeTest A3 Alias29Check20.s3 (by decide)
+    (by apply four <;> apply Tree.join <;> decide +kernel)
 #print axioms q3LL
 
 theorem q3LR : Tree.test a3 t3.left.right = true := by
-  apply four <;> apply four <;> decide +kernel
+  apply four <;> apply Tree.join <;> decide +kernel
 #print axioms q3LR
 
 theorem q3RL : Tree.test a3 t3.right.left = true := by
-  apply four <;> apply four <;> decide +kernel
+  apply four <;> apply Tree.join <;> decide +kernel
 #print axioms q3RL
 
 theorem q3RR : Tree.test a3 t3.right.right = true := by
-  apply four <;> apply four <;> decide +kernel
+  apply four <;> apply Tree.join <;> decide +kernel
 #print axioms q3RR
 
 theorem q3 : Tree.test a3 t3 = true :=

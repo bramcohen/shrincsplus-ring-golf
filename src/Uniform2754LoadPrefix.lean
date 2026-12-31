@@ -12,6 +12,15 @@ theorem prefixTest {q d : Nat} {a : Nat → Nat}
   rw [e]
   exact h
 
+theorem routeTest {q d : Nat} {a : Nat → Nat}
+    (ha : a = phase 16 q d) (s : CheckedStage q d) (hd : d ≤ 3) {t : Tree}
+    (h : Tree.test (fun k => if k < 2^(23-d) then s.c k else a k) t = true) :
+    Tree.test a t = true := by
+  have e : s.c = a := ((ha.trans (lastThree 16 q d hd)).trans s.C.symm).symm
+  simpa only [e, ite_self] using h
+
+#print axioms routeTest
+
 theorem children (f : Nat → Nat) (t : Tree)
     (h : Tree.test f t = true) :
     Tree.test f t.left = true ∧ Tree.test f t.right = true := by
