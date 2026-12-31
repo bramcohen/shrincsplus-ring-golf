@@ -15,8 +15,8 @@ Use the same frozen prices in both modes. For [the pilot](MeasurementProtocol275
 give the SHA-256 of each wrapped file as in WholePilotReport2752 at
 7d5042a9a. Use seconds for the three times and bytes for peak RSS.
 Only mark a row `fresh-pass` after checking the source, successful
-fresh compile, output artifact and axiom report. The script checks
-the supplied fields, not the underlying logs. Record failures and
+fresh compile, output artifact and axiom report. In TSV mode the script
+checks only the supplied fields. Record failures and
 cached jobs separately. Incomplete batches have no aggregate score.
 
 The fitted prices printed to milliseconds sum to 470.862 s. The
@@ -39,3 +39,20 @@ of the initial total. The other 8,188 prices stay fixed. This is
 a sensitivity calculation without extrapolating the selected sample.
 The sum of process walls does not give elapsed verifier time, and
 a process peak cannot certify the group memory cap.
+
+## Direct queue check
+
+For either forty mode a job directory can replace each TSV.
+The script reads the manifest, build summary and files in that
+directory. It requires a successful summary, all forty entries
+with state build, matching source and trace, nonempty olean and
+one timing and peak per log. It matches printed declarations to
+the source commands in order and checks the reported axiom sets
+against propext, Quot.sound and Classical.choice. In the replacement
+sources 24 files request 34 reports and 16 have no such commands.
+Silence on a file with no commands supplies no axiom evidence.
+
+The script checks the batch of source IDs before reporting costs.
+For a paired run verify the thread settings separately. Pilot
+jobs remain under the three-directory check of WholePilotReport2752
+before TSV conversion.
