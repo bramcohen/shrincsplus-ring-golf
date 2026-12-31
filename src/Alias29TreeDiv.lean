@@ -1,4 +1,4 @@
-import Alias29TreePoly
+import Alias29TreeDigits
 /- Adapted from 2756 Match/Machine/TreeLeafField and S2795/Machine helpers. -/
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
@@ -14,15 +14,7 @@ theorem bv_shr_ofNat_eq (n k : Nat) (hn : n < 2 ^ 64) :
     BitVec.ofNat 64 n >>> k = BitVec.ofNat 64 (n / 2 ^ k) := by
   apply BitVec.eq_of_toNat_eq
   rw [bv_shr_ofNat_toNat n k hn, bv_ofNat_toNat_of_lt (lt_of_le_of_lt (Nat.div_le_self _ _) hn)]
-theorem accessValid_of_align8 {a : Nat} (h8 : a % 8 = 0) (hhi : a + 8 ≤ MEMORY_BYTES) :
-    accessValid (BitVec.ofNat 64 a) 8 = true :=
-  accessValid_of_nat (BitVec.ofNat 64 a) 8
-    (by rw [bv_ofNat_toNat_of_lt (by unfold MEMORY_BYTES at hhi; omega)]; exact hhi)
-    (by rw [bv_ofNat_toNat_of_lt (by unfold MEMORY_BYTES at hhi; omega)]; exact h8)
 abbrev FIELD_coefs := 0xc8#64
-def coefsOf : Nat → Nat → List Nat
-  | 0, _ => []
-  | n + 1, X => X % P_F :: coefsOf n (X / P_F)
 /-! ### Arithmetic -/
 
 /-- One limb as two half limbs. -/

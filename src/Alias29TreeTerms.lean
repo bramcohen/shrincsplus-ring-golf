@@ -1,4 +1,4 @@
-import Alias29TreeCoef
+import Alias29TreeGroups
 
 namespace Alias29.Images.Tree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64

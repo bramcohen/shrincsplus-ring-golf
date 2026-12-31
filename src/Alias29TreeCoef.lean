@@ -65,13 +65,6 @@ theorem packHdr0_prfHt (layer lf pair : Nat) (hly : layer < 16) (hlf : lf < 4096
       (BitVec.ofNat 64 pair <<< 28) = packHdr0 TAG_PRF 0 layer lf pair 0 0 := by
   have h := packHdr0_or_fields TAG_PRF 0 layer lf pair 0 (by decide) (by decide) hly hlf hp (by decide)
   simpa [TAG_PRF] using h
-def grpLeaves (l g : Nat) : Nat := min 12 (htN l - 12 * g)
-def grpCalls (l g : Nat) : Nat := grpLeaves l g + 1
-def grpCoefs (l g : Nat) : Nat := 2 * grpLeaves l g + 1
-def nGrps (l : Nat) : Nat := (htN l + 11) / 12
-def coefsM (seed : BitVec 128) (l tree g : Nat) : OracleComp HashSpec (List Nat) := do
-  let as ← seqM (fun c => hQuery (wirePrfHt l tree g c seed)) (grpCalls l g) 0
-  pure (coefsOf (grpCoefs l g) (joinAns as))
 private def cfA1 : List (BitVec 32) := coefsC.take 13
 private def cfA2 : List (BitVec 32) := (coefsC.drop 13).take 1
 private def cfA3 : List (BitVec 32) := (coefsC.drop 14).take 25
