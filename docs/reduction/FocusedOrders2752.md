@@ -52,14 +52,15 @@ Instead use the following two equations.
     response p g = fun j => BitVec.ofFin ((sp.equiv v).2 j)
 
 For the first apply atom_read to f and check E on the image of
-B. For tip and merge, Atom.fields gives residues 1280 and 1536
+B. For tip and merge, reuse the calculations in tipFields and
+mergeFields to get residues 1280 and 1536
 modulo 65536 and hence modulo 4096. The first word differs
 from 3. Atom.row supplies both the exact row and the implication
 required by permitted. For a half pair the row is zero, and
 every unary continuation from Named.finish has degree below
 seven. For a quarter input the two operands are zero by load.
-To bound its site, strengthen the induction for subtreeAt k j
-to membership in the interval
+Use Named.span for the site bound, inducting only to retain
+the zero operand property. The interval at subtreeAt k j is
 
     [j × 2^(k+2), (j+1) × 2^(k+2)).
 

@@ -78,3 +78,44 @@ down gives 81671. The time proxy saves 8 × 694.29 / 21 + 55 =
 setup-only option. It is conditional on keeping every needed
 definition and all proofs within the allowance. No resource
 limit has been verified by that calculation.
+
+## Top scan
+
+Conditional pass on ReaderTopCylinder2752 at 49bb6e08d. The
+unrestricted join field of ScanQueries in SignLogKeyFirst2752
+does quantify over 1. Substituting 1 and two zero nodes into
+Top2752Scan.joinQuery and Alias29TreePackets.packHdr0 gives
+2 × 256 + 3 × 4096 + 8 × 2^28 = 0x80003200. This is the
+exceptional merge. For 2 ≤ j < 412, log2 j ≥ 1 so the second
+index is at most 7. The field widths are sufficient since
+the first index is at most j. tipQuery puts both unbounded
+arguments only in packHdr0, which reduces them modulo 4096 and
+128. In firstPass, fillP at 1 calls the generators at 2 and 3,
+then decide1 consumes their state. Only nextP on an internal
+child asks the join. In recovery batchDown uses n+2 and the
+branch at 412 and above generates tips. The restricted induction
+therefore covers both passes.
+
+For matching readings, prove equality of calls together with
+the value by induction over the computation at fixed input.
+In the query case apply agreement at the head to identify the
+reply, restrict agreement to the tail and prepend the common
+head. This remains valid for repeats. Use the glued hash twice.
+Equality of the selected full subtrees gives both sibling words
+by the cited descent over indices 2 through 823. Retain the
+hypothesis identifying the actual input leaves and the full
+scan-call answers. This does not establish the physical endpoint
+placement required to produce those hypotheses.
+
+## Reached and synthetic owner inputs
+
+At a1238fcfea, SignLogCapChildSharedEntry2752.OwnerBoot.sharedEntry
+uses one reference reach, owner return and setup to choose the
+bank and carry before v. In the proof, entry.ofNamed consumes
+the installed ring, selectors, loads, agreement, Good and the
+overflow exclusion. Its use inside the universal v binder yields
+Prepared at that replacement. This is alternate evidence for
+the reached branch of 7.5.2. It cannot supply the isolated
+synthetic start in [FocusedOrders](FocusedOrders2752.md) as
+written. OwnerEntry includes Primed and normPoint requires
+Context. A separate physical step proof remains necessary there.

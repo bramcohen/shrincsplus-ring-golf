@@ -212,3 +212,30 @@ This partitions source bytes but says nothing about the peak
 resident set. The 4096 MiB residual requires the two slot bounds
 and all remaining charges to hold simultaneously. No estimate
 here supplies a final resource measurement.
+
+## Presence in the installed history
+
+Conditional pass on NoncePresent2752 at 12c869b3a. In
+ReaderVerifierRelease2752 the present field is an implication
+to equality at the salt and message of the very same decoded
+object. The actual answer a supplies y = a.toFin. At the low
+byte 3 message query, membership in D, attachment and Keeps
+give H q = h q by ReaderInstalledMessage2752.message_eq. For a
+restricted trial use the domain equality first. With pick
+returning p, R9aPaymentPlace2752.read_pick identifies the
+digest place. With held accepted p from the recovered HT0 issue
+the table bind reduces to some y. If held is false the bind
+instead returns none, even with the identical read. The
+independent earlier activity witness matters here.
+
+Use the terminal history as allEvents in ReaderGrantClosure2752.
+The suffix relation follows by induction on later transitions.
+A step either preserves the list or prepends an event. Apply
+grant_mem at the actual strict table and this suffix. The
+result uses the gathered set of the terminal history, and
+requires neither uniqueness of digests nor a change of profile
+or cap. In the Installed writer field instantiate the exact
+steps from (rows actual).steps actual. Equality of the two
+lists alone would leave the dependent steps unspecified. These
+checks assume the recovered upper outputs, the local panel
+comparison and the remaining rows and writer proofs.

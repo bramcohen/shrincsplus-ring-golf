@@ -8,7 +8,7 @@ A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means a
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 722 | 1,889 |
+| Blocking steps | 0 | 0 | 722 | 1,887 |
 
 ## Resource totals
 
@@ -28,8 +28,8 @@ are planning targets. Sum sibling allocations only. Each worker has
 | 0 | Unresolved stub | 0 |
 | 1 | Approach known | 0 |
 | 2 | Estimate or numbers checked | 722 |
-| 3 | Paper written | 1167 |
-| 4 | Paper audited | 919 |
+| 3 | Paper written | 1165 |
+| 4 | Paper audited | 921 |
 | 5 | Lean written | 1480 |
 | 6 | Lean validated on main | 760 |
 
@@ -275,11 +275,11 @@ for review and does not authorize spending margin.
 | 1.1.1.8.8.2 | Use the model on zero loads at the genuine numbered ports, with overflow on full raw children | 1.1.1.8.8 | 3 | astra-w23 | high | M | [FocusedOrders](FocusedOrders2752.md) and 230eb322a ReaderOwnerPrepared2752.model_short, ReaderOwnerIssue2752.ownerOfOrders | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.8.8.3 | Apply model_short to the embedded ports to bound the union by loss 0 | 1.1.1.8.8 | 5 | astra-w23 | high | M | [FocusedOrders](FocusedOrders2752.md) and 230eb322a ReaderOwnerPrepared2752.model_short, ReaderOwnerIssue2752.ownerOfOrders | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.8.8.4 | Use return_of_order with the actual 1150000 counter and at_return assuming the physical step invariant | 1.1.1.8.8 | 3 | astra-w23 | high | M | [FocusedOrders](FocusedOrders2752.md) and 230eb322a ReaderOwnerPrepared2752.model_short, ReaderOwnerIssue2752.ownerOfOrders | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.8.8.4.1 | Retain the E test at every numbered atom and every header response | 1.1.1.8.8.4 | 3 | astra-w23 | high | M | [FocusedOrders](FocusedOrders2752.md) and ReaderIssueBuckets2752 §3, R3oOwner2752 §3 at 230eb322a | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.8.8.4.1 | Retain the E test at every numbered atom and every header response | 1.1.1.8.8.4 | 4 | astra-w23 | high | M | [FocusedOrders](FocusedOrders2752.md) · ReaderFocusedOrdersAudit2752 b87da0340 and AuditFocusedOrders2752 6b04ba3d0 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.8.8.4.2 | Use the zero-loaded canonical quarters in rawPhys and compare both successful child lists | 1.1.1.8.8.4 | 3 | astra-w23 | high | M | [FocusedOrders](FocusedOrders2752.md) and ReaderIssueBuckets2752 §3, R3oOwner2752 §3 at 230eb322a | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.8.8.4.3 | Realize each pending matching strip at the isolated seek with counters, heads, stack and callback table preserved | 1.1.1.8.8.4 | 2 | astra-w23 | high | L | [FocusedOrders](FocusedOrders2752.md) and ReaderIssueBuckets2752 §3, R3oOwner2752 §3 at 230eb322a · at most 1150000 paid offers and 24500 root half-steps | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.8.8.4.4 | Rebase cache preservation on every resume and restore the saved successor with the actual pad | 1.1.1.8.8.4 | 3 | astra-w23 | high | M | [FocusedOrders](FocusedOrders2752.md) and ReaderIssueBuckets2752 §3, R3oOwner2752 §3 at 230eb322a | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.8.8.4.5 | Use Ready.execute, winning and Done.exit to reach Back one then use first-return uniqueness | 1.1.1.8.8.4 | 3 | astra-w23 | high | M | [FocusedOrders](FocusedOrders2752.md) and ReaderIssueBuckets2752 §3, R3oOwner2752 §3 at 230eb322a | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.8.8.4.5 | Use Ready.execute, winning and Done.exit to reach Back one then use first-return uniqueness | 1.1.1.8.8.4 | 4 | astra-w23 | high | M | [FocusedOrders](FocusedOrders2752.md) · ReaderFocusedOrdersAudit2752 b87da0340 and AuditFocusedOrders2752 6b04ba3d0 | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.9 | rows — construct RowsPremise on the four installed predicates | 1.1.1 | 3 | astra-w23 | med | M | [ReaderAssembly](ReaderAssembly2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.9.1 | B₀ — choose a common record space | 1.1.1.9 | 3 | astra-w23 | med | M | [ReaderAssembly](ReaderAssembly2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.9.2 | record — define the joint observation | 1.1.1.9 | 3 | astra-w23 | med | M | [ReaderAssembly](ReaderAssembly2752.md) | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -3911,7 +3911,7 @@ for review and does not authorize spending margin.
 | 7.5.1.1 | Supply launch paths at every successful root from 7.4.1 | 7.5.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogUpperAssembly2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.1.2 | Fix D, cover, all one-block queries, table u, pair and top equality | 7.5.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogUpperAssembly2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.1.3 | Fix sa, digest a and p with Digest.pick at the returned mark | 7.5.1 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogUpperAssembly2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
-| 7.5.2 | physicalOwners proves OwnerAt when row 0 is reached | 7.5 | 5 | w2 | med | L | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerPhysicalRows2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.2 | physicalOwners proves OwnerAt when row 0 is reached | 7.5 | 5 | w2 | med | L | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerPhysicalRows2752.lean · alternate bramcohen/w8-child-insert-b a1238fcfea SignLogCapChildSharedEntry2752 OwnerBoot.sharedEntry with SignLogCapChildNamedPrepared2752 OwnerEntry.ofNamed, one bank for all replacements given reference reach and return, [AuditPaidScope](AuditPaidScope2752.md) | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.2.1 | Carry.ownerReferenceBound uses paths, top and reach to place c below newCT 0 | 7.5.2 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerPhysicalRows2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.2.2 | Isolated.actualReady uses ret, top, pick, sa and c to fix inputs before replacement | 7.5.2 | 5 | w2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerPhysicalRows2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.2.3 | Compute the three height widths 16, 32 and 64 and reduce physicalNumber to fixedPorts | 7.5.2 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerPhysicalRows2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
