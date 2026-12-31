@@ -41,3 +41,41 @@ slack for the upward rounding. In particular for n nonempty entries
 the test succeeds if 2^b (B − ∑ x) ≥ n B and ∑ x ≤ B. Increase b
 on failure, falling back to x itself if necessary. None of these
 proposal heuristics enter the proof of grant_sum.
+
+## Direct scaled consumer
+
+On InteriorQuotas at dfd1a2fcb, import Uniform2752InteriorShares at
+518f03380. The original zero branch remains available in quota_tickets.
+For the narrower consumer choose B = quota even at zero weight. This
+is sufficient and all weights in the tested grid are positive.
+
+```lean
+theorem grant_tickets (a : Fin 3 → ℕ → ℕ × ℕ → ℕ)
+    (data : ∀ (k : Fin 3) (i : Fin 28) (lo : 4 ≤ i.val+1),
+      ∃ rate : ℕ,
+        let q := i.val+1
+        let S := fromTickets k q lo i.isLt (menuAt q rate)
+        let C := cases selected k q
+        let key := bandKey k q
+        ∀ g ∈ C.image key,
+          (∑ c ∈ C.filter (fun c => key c = g),
+            ∑ x ∈ S.family.toPaths.members selected c,
+              avg (fun a => avg (S.family.toPaths.mass x a))) ≤
+            handoff * ((grant (C.image key) (quota k q) (a k q) g : ℚ) / denom k q)) :
+    Ordinary2754.Triple.Repair.Lag.Physical.totalCost
+      Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 4271/2
+```
+
+Apply quota_tickets. At each k,i,lo choose rate from data and use
+grant on the actual image with the stated arguments. The member field
+is the hypothesis by reduction and the second field is Or.inr of
+grant_sum. No per-case price and no weighted cap remain.
+
+A compact proposal uses row number 3(q−4)+k.val and per-group tag
+32·previous+endpoint. Each endpoint is at most 28. The previous
+endpoint is at most 12 because every nonfinal endpoint belongs to
+a menu. Thus nine low bits suffice for tag. Store a share in the
+next 21 bits and the concatenated row offsets in ten-bit fields.
+A missing tag returns zero. This lookup only proposes a, so a
+misdecoded value still has to pass the member bill. The data must
+never determine which groups are checked.
