@@ -4,6 +4,11 @@ from hashlib import sha256
 from pathlib import Path
 import sys
 
+packed_plans = {
+ 378: (160, 'c6fcc504deb01f6f743067eed27ee4809f138f7f89c5846ec06674404101afbf'),
+ 384: (160, '94fc70332a304c7b9f7fe636757cd276295b89aa911880eb5ca046f7db394c19')
+}
+
 fresh_plans = {
  364: (167, '35d9502a11668071f759db0a8b1551c834183ddb9a8516be8fc5cd70d90cf97f'),
  384: (164, '7c10f6e0275dd3da89a684a54aad43ba2e47b015556cb0ae207646f7ae479c18'),
@@ -73,8 +78,8 @@ def bound(pair, weight):
     return idle, sorted(A), sorted(B)
 
 
-def report(n, stem, fresh=False):
-    units,digest = (fresh_plans if fresh else plans)[n]
+def report(n, stem, fresh=False, packed=False):
+    units,digest = (packed_plans if packed else fresh_plans if fresh else plans)[n]
     data = Path(f'{stem}.{n}.tsv').read_bytes()
     assert sha256(data).hexdigest()==digest
     limit = units * 2**27
@@ -109,11 +114,13 @@ def report(n, stem, fresh=False):
         times = [940*sum(work)+body*x for x in work]
         idle,A,B = bound(pair,times)
         total = sum(times)
-        if n in (360,378):
-            for cap in (160,164):
+        if packed or n in (360,378):
+            for cap in ((159,159.9375,160) if packed else (160,164)):
                 restricted = [{j for j in pair[i] if peak[i]+peak[j]<=cap*2**27}
                               for i in range(n)]
                 extra,_,_ = bound(restricted,times)
+                if cap == 159.9375:
+                    assert total+extra >= 72000*scale
                 print(n,'cap',cap/8,'idle',extra,'wall',(total+extra)/(2*scale))
             # Find the first pair threshold where the cut no longer rules out ten hours.
             caps = sorted({peak[i]+peak[j] for i in range(n) for j in pair[i]})
@@ -172,6 +179,10 @@ def report(n, stem, fresh=False):
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions')
+    if sys.argv[1]=='--packed':
+        for n in packed_plans:
+            report(n,sys.argv[2],True,True)
+        sys.exit(0)
     if sys.argv[1]=='--fresh':
         for n in fresh_plans:
             report(n,sys.argv[2],True)
