@@ -4488,6 +4488,7 @@ globs = [
   "ReaderPlacement2752",
   "ReaderPopSuppliers2752",
   "ReaderPopulation2752",
+  "ReaderProbeClasses2752",
   "ReaderProbeFlow2752",
   "ReaderProbeMass2752",
   "ReaderReleaseRows2752",

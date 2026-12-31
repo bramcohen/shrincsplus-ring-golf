@@ -41,22 +41,22 @@ def requests (r : Y → Option (D × Label)) (j : D) (u : Label) :=
 def part (a : Y → ℚ) (r : Y → Option (D × Label)) (j : D) (u : Label) :=
   ∑ i ∈ requests r j u, a i
 
-def wins (x : D → Label) (c : ℚ) : Option (D × Label) → ℚ
+def winningMass (x : D → Label) (c : ℚ) : Option (D × Label) → ℚ
   | none => 0
   | some (j,u) => if u = x j then c else 0
 
 theorem winningPart (x : D → Label) (a : Y → ℚ) (r : Y → Option (D × Label)) :
-    (∑ j, part a r j (x j)) = ∑ i, wins x (a i) (r i) := by
+    (∑ j, part a r j (x j)) = ∑ i, winningMass x (a i) (r i) := by
   simp only [part,requests,sum_filter]
   rw [Finset.sum_comm]
   apply sum_congr rfl
   intro i _
   cases e : r i with
-  | none => simp [wins]
+  | none => simp [winningMass]
   | some pair =>
     obtain ⟨j,u⟩ := pair
     rw [sum_eq_single j]
-    · simp [wins]
+    · simp [winningMass]
     · intro k _ ne
       simp [Ne.symm ne]
     · simp
@@ -87,7 +87,7 @@ theorem flow_average (E : D → Finset Label) (small : ∀ j, (E j).card ≤ 24)
     (flow : ∀ x ∈ box E, ∀ j u, u ∈ allowed E j →
       let y := Function.update x j u
       CanMove (K x) (K y) (requests (r x) j (x j)) (requests (r y) j (x j))) :
-    (∑ x ∈ box E, weight E x * ∑ i, wins x (K x i) (r x i)) ≤
+    (∑ x ∈ box E, weight E x * ∑ i, winningMass x (K x i) (r x i)) ≤
       (∑ x ∈ box E, weight E x * ∑ i, if (r x i).isSome then K x i else 0) * ceiling := by
   have bound := mass_average E small (fun x => part (K x) (r x))
     (fun x hx _ _ => sum_nonneg (fun i _ => pos x hx i))
