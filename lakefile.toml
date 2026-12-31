@@ -60,6 +60,7 @@ name = "Uniform2754"
 srcDir = "src"
 roots = ["Uniform2754Roots"]
 globs = [
+  "ImageStreamFields2752",
   "SearchProposal2752",
   "AlphabetRuns2752",
   "CacheSliceSource2752",
