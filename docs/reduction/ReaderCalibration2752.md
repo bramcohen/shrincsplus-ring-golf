@@ -161,3 +161,38 @@ Only the size denominator changes. No validation of the
 transformed sources or claim of CPU savings is implied.
 Keep this five-pass reference separate from any project
 table including additional passes.
+
+## Project table reconciliation
+
+The per-module inventory has 10195 rows and SHA-256
+58ecbfc97fa9346e151b6eecd47fb97c04f60606f3b00b5c9b37a741b2d75c71.
+No row has a Reader or Uniform2752Reader prefix. Thus
+none of the 24 timed files has an observed project pruning
+ratio. Presence in the input source directory alone does
+not establish membership in this closure. Missing files
+cannot receive a zero size. For requested live proof units
+take the pre-layout size equal to the measured input size,
+then use the matched five passes above.
+
+For a separate comparison take all 1102 Uniform2752 modules
+with positive bytes after dead declaration removal and
+rewiring. Compare only the five subsequent passes. The
+first column below is the input to comment removal.
+
+| Cohort | Input B | Comments | Docs | Trail | Blank | Indent |
+|---|---:|---:|---:|---:|---:|---:|
+| 24 measured | 92842 | 92842 | 87318 | 87318 | 86963 | 85197 |
+| 1102 survivors | 16085570 | 16075988 | 15193978 | 15193486 | 15174636 | 14759387 |
+
+The project comparison fraction 14759387/16085570 gives
+85188 B on the measured input after rounding. This close
+aggregate match gives no individual guarantee. Keep the
+direct 85197 B, 692.7 B per theorem or 364.1 B per header
+for the 234 FullScope headers in W21.95. Original timing
+per layout KB remains 2.567 s. No additional discount is
+applied to the trimmed FullScope proxy.
+
+Run python3 -I -B docs/reduction/scripts/ReaderPerModule2752.py
+with permodule.tsv to check membership and both pass totals.
+This completes the size restatement for W21.92, at zero
+additional charge.
