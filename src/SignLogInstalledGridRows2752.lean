@@ -58,24 +58,29 @@ structure ReadsGrid (s : MachineState) (D : Finset Query) (n : ℕ) (h g : Hash)
 
 def gridTape (h : Hash) (j : Fin (2^25)) : Ans := h (index s h j.val)
 
+attribute [local irreducible] index
+
 /-- Transport a read through seed equality before specializing to the finite table. -/
-private theorem read_index (h g k : Hash) (i : ℕ) (word : h (seed s) = k (seed s)) :
-    g (index s h i) = g (index s k i) :=
-  congrArg (fun a => g (stream s a (BitVec.ofNat 64 i))) word
+private theorem read_index (h k : Hash) (i : ℕ) (word : h (seed s) = k (seed s)) :
+    index s h i = index s k i := by
+  rw [index,index,word]
 
 private theorem visible_grid (h g : Hash) (hs : seed s ∈ D)
-    (eq : ∀ e : D, u e = h e.val)
-    (vis : Refresh.Visible s n (u,gridTape s h) g) :
+    {x : Refresh.Env D (2^25)} (eq : ∀ e : D, x.1 e = h e.val)
+    (tape_eq : x.2 = gridTape s h) (vis : Refresh.Visible s n x g) :
     ReadsGrid s D n h g := by
-  have onD (e : D) : extend D ∅ u e.val = h e.val := (readD u e).trans (eq e)
+  have onD (e : D) : extend D ∅ x.1 e.val = h e.val := (readD x.1 e).trans (eq e)
   refine ⟨fun e off => (vis.outside e.val off).trans (onD e), ?_⟩
   intro j lt
-  have word : h (seed s) = extend D ∅ u (seed s) := (onD ⟨_,hs⟩).symm
-  exact (read_index s h g (extend D ∅ u) j.val word).trans (vis.salt j lt)
+  have word : h (seed s) = extend D ∅ x.1 (seed s) := (onD ⟨_,hs⟩).symm
+  rw [read_index s h (extend D ∅ x.1) j.val word]
+  have seen := vis.salt j lt
+  rw [tape_eq,gridTape] at seen
+  exact seen
 
 theorem retry_grid (h : Hash) (hs : seed s ∈ D) :
     ReadsGrid s D n h (RetryPrefix.table s ((fun e : D => h e.val),gridTape s h)) :=
-  visible_grid s n (fun e : D => h e.val) h _ hs (fun _ => rfl)
+  visible_grid s n h _ hs (x := ((fun e : D => h e.val),gridTape s h)) (fun _ => rfl) rfl
     (table_visible (s := s) (by decide) n _)
 
 theorem installed_grid (h : Hash) (hs : seed s ∈ D) (k : Fin 4) (q : Place) :
@@ -93,7 +98,7 @@ theorem installed_grid (h : Hash) (hs : seed s ∈ D) (k : Fin 4) (q : Place) :
         rintro ⟨j,rfl⟩
         exact mem j.property
       exact dif_neg away
-  exact visible_grid s n y h _ hs eq
+  exact visible_grid s n h _ hs (x := (y,gridTape s h)) eq rfl
     (Refresh.prefix_visible (N := 2^25) (by decide) s n (y,gridTape s h))
 
 #print axioms oracle_row
