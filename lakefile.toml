@@ -8411,6 +8411,7 @@ globs = [
   "Uniform2752LowTables2P2",
   "Uniform2752LowTables2P3",
   "Uniform2752LowTables2Root",
+  "Uniform2752LowTripleReplay",
   "Uniform2752LowerCall",
   "Uniform2752LowerChain",
   "Uniform2752LowerChain2",

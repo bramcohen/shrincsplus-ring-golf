@@ -64,3 +64,13 @@ the reconstructed values with that source.
 
 These checks update the existing option rows. Queue cost and packaged
 size remain unmeasured.
+
+## LR pilot
+
+Run `python3 -I -B docs/reduction/scripts/LowTripleReplay2752.py 2P1 2P3`
+from the repository root. SHA256 of stdout is
+`51d528f4e3df5f9d6067c4c64830790345b771f41d23b3dee4fcbf8dd0cd024c`. Add `--write` to
+regenerate the two sources. The minimum endpoint is 135 and the maximum
+is 10,988. The shared executable function traverses lines and counts.
+The old list of lines and the evaluator read the same input. Only the
+row list is quoted. The certificate checks remain on its quoted result.
