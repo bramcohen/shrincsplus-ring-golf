@@ -1,0 +1,92 @@
+import Uniform2752NonceReachedCatalog
+
+/-! Use the same reached catalog at each marked sign. See NonceDispatchMask2752. -/
+namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+open ShrincsGolf OracleComp Uniform2754.Compiler
+open Uniform2754.Menu.Transport.QueueSite Uniform2754.Menu.Transport.QueueSite.Layout
+open CappedWriter (size programs)
+open Channel Channel.Live Uniform2752.Reader.PM
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
+open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
+open _root_.Uniform2752.Reader.Prep (Tags)
+open _root_.Alias29.U2754.Images
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 24000
+set_option exponentiation.threshold 10000
+set_option synthInstance.maxSize 35000
+set_option synthInstance.maxHeartbeats 200000
+attribute [local irreducible] Bank.book
+
+namespace SignedRow
+variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
+    {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
+    (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆ D) (Q : ℕ)
+    (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
+    (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
+    (inside : trialSites a Q ⊆ D) {E : Type}
+
+abbrev catalogRows := directRows (withReachedCatalog d hb Q) hb
+
+variable (u : PoolReadout (installedDraw (catalogRows d hb Q) Q sites back) a sites E)
+
+def ReachedInputs : Prop :=
+  let rs := catalogRows d hb Q
+  let B := installedDraw rs Q sites back
+  let tr := runTrial rs Q sites back inside
+  let base := fun z => (u.index z).1
+  let calc := compute (C := PoolReadout.Basis a E) (D := D) PoolReadout.secret
+  ∀ (z : carrier rs Q sites × Half × Half) (uz : B.usable z.1)
+    (i : GridMarks base (lastTableAt B) hb calc tr z)
+    (w : VisitWitness (tr z) D (PoolReadout.Basis a E) i.val),
+    AtSource base (lastTableAt B) calc tr z w → ∀ s : SourceRow B base tr z w,
+    let G := s.g.G
+    let H := B.gate ⟨z.1,uz⟩ z.2.1 z.2.2
+    let t := indexAt rs Q sites back ⟨z.1,uz⟩
+    let r := (rs t).signing
+    let b := issuedSource d hb Q t
+    let v := tr z
+    ∀ n < w.stop,
+      (∀ addr es, Ask w.old.p w.old.tree w.old.x n addr es →
+        ∀ q, G.U.chain q → G.U.uavail es q = H.U.uavail es q) ∧
+      (∀ m k es rel, Run v.p v.tree v.x n = ((Raw.sign m k,es),rel) →
+        ∀ y, b.Reached D v m y → v.Agree n → v.Active n →
+        let f := F (T.key t.val.1.1)
+        let p := v.place m y
+        r.accepted = BankHistory.acceptedAt f ∧ BankHistory.DispatchCuts v m r.pair y f ∧
+        p ∉ f.leaf ∧ p.2 ∉ f.branch ∧ p.2.2 ∉ f.suffix ∧ p.2.2.2 ∉ f.top ∧
+        (∃ l : ReturnChoice.Source.Receipt, l.At b v m (issuedKey v m y) y ∧
+          ReturnChoice.Source.Traced l) ∧ b.ReachedComparisons D)
+
+theorem reachedInputs (h : ReachedInputs d hb Q sites back inside u) :
+    MarkedInputs (withReachedCatalog d hb Q) hb Q sites back inside u := by
+  unfold MarkedInputs
+  intro rs B tr base calc z uz i w src s G H n lt
+  have pair := h z uz i w src s n lt
+  refine ⟨?_,pair.1⟩
+  unfold IssuedInputs
+  intro rows v t r b ag act fit m k es rel node y out kept
+  have reach : (issuedSource d hb Q t).Reached D v m y :=
+    ⟨fit,⟨n,k,es,rel,ag,act,node⟩,out,kept⟩
+  obtain ⟨tag,cuts,l,j,c,o,produce,compare⟩ := pair.2 m k es rel node y reach ag act
+  exact ⟨tag,cuts,l,j,c,o,catalogAtMember d hb Q t reach produce compare⟩
+
+theorem reachedAtDraw [Fintype E] [Nonempty R] {keys : ProbComp J}
+    (rep : T.Represents keys) (messages : ∀ r m, msg r m ∈ D)
+    (agreement : DirectAgreement (withReachedCatalog d hb Q) hb Q sites back inside u)
+    (links : ReadoutRanks (catalogRows d hb Q) Q sites back inside hb u
+      (directCache (withReachedCatalog d hb Q) hb Q sites back inside u agreement))
+    (h : ReachedInputs d hb Q sites back inside u) :
+    AtDraw (catalogRows d hb Q) Q sites back inside :=
+  inputsAtDraw (withReachedCatalog d hb Q) hb Q sites back inside u rep messages agreement links
+    (reachedInputs d hb Q sites back inside u h)
+
+#print axioms reachedAtDraw
+#print axioms reachedInputs
+end SignedRow
+end
+end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
