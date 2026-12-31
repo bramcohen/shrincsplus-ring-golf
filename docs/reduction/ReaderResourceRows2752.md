@@ -96,3 +96,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.70 | Shorter signer labels and capped cross-file references beyond W22.SN only | 2 | astra-w21 | high | c46c0acec ReaderCrossNames2752.md | 0 | −10000 | 0 |
 | W21.71 | Advance FullLow grouped outer moments by signed small multipliers after W21.65 and W21.66 | 3 | astra-w21 | high | 4b6ca4794 ReaderCenterStep2752.md | 0 | +9000 | −80 |
 | W21.72 | Use external signer aliases on WPT670 after withholding 10.10.25 | 2 | astra-w21 | high | 4221c2007 ReaderBundleAlias2752.md | 0 | −30000 | 0 |
+| W21.73 | Test W21.55, 62–66 and 71 against WholeSpeed serial budgets without additional credit | 2 | astra-w21 | high | 413845117 ReaderPilotWindow2752.md | 0 | 0 | 0 |
