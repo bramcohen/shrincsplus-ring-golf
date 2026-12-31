@@ -1,6 +1,6 @@
 # Legacy load audit
 
-LC at c8fae0282 passes as a conditional declaration cut. At
+LC at c8fae0282 requires the expanded selection at 080ae0e8d. At
 445934e31 the type of images2752_security_of_bills takes exactly
 the stated reader function and two inequalities. For each a,Q
 and the bounds apply Classical.choice to its Nonempty witness,
@@ -40,3 +40,26 @@ extra. Alternatively start from the projected family 883839 B
 and reserve the entire 65536 B again, giving **200303 B** extra
 conservatively. Use only one of these two figures. Do not add
 further savings on the removed scopes or commands.
+
+## Revised scope at 080ae0e8d
+
+My initial consumer check missed the unqualified uses of flexible.
+The earlier list is insufficient. At cae8a714ff both RaisedLedger
+and Remaining have screenedFits using it. FinalBudget.two_loads
+calls ClosedHigh.screenedFits directly, so even if threeOK were
+supplied independently that earlier theorem could not remain as
+written. Remove lines 36–54 including both local include commands,
+keeping screen. I checked the six additional mixed ranges in
+the correction against the declaration boundaries. In particular
+ChainBinsLedger.charges and ChainBinsBlend.costLe retain their
+axiom reports and the removed pooled results do not.
+
+I reran the lexical scan with unqualified flexible, screenedFits,
+combinedScreened, their totals, tightTotal, replayFits, replayPooled,
+pooledDetailed, fundedDetailed and pooledMemo. ReplayForecast
+uses replayPooled and is already omitted. AllRows.flexible concerns
+layers indexed by Fin 31 and is unrelated. Keep the unrelated
+PairedHighPrice and OrdinaryGapLimits uses noted in the correction.
+The expanded 124 whole and 20 mixed plan is consistent with these
+checks, conditional on queue validation. Take no extra savings
+for the expanded omissions.
