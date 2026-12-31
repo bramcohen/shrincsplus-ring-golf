@@ -145,20 +145,29 @@ set_option maxRecDepth 20000
 
 variable {p : P} {r : Snapshot p} {sk : SecretKey} {q : Hash}
 
-theorem Snapshot.peerReturn (real : r.Realized sk q) :
-    ∃ (x : Paid) j, x.sk = sk ∧ x.h = q ∧ x.p = p ∧ (∃ v t, ReturnedOffer x v t) ∧ ModelRun x j ∧ r.Returns j := by
-  obtain ⟨_,_,x,a,b,i,A,c,key,hsh,pos,hit,view,_⟩ := real
-  obtain ⟨v,last,out,_⟩ := hit.run
+theorem Snapshot.ForPaid.peer {x : Paid} (shot : r.ForPaid x) (pos : x.p = p) :
+    ∃ j, ModelRun x j ∧ r.Returns j := by
+  obtain ⟨a,b,i,A,c,hit,view⟩ := shot
   obtain ⟨t,j,_,roots,book,done,_,run⟩ := hit.peer
   have peer : PeerView x r.height A c r.kept r.after t j :=
     ⟨hit.height,view,roots,book,done⟩
-  refine ⟨x,j,key,hsh,pos,⟨v,last,out⟩,run,fun o u => peer.flags (r.owner o,u),?_,?_⟩
+  refine ⟨j,run,fun o u => peer.flags (r.owner o,u),?_,?_⟩
   · intro o u k side hot
     exact peer.links (halfSlot (r.owner o) u k) (by simp only [halfSlot]; omega) hot side
   · intro o u
     have eq := peer.halfAt (r.owner o) u
     rw [pos] at eq
     exact eq
+
+theorem Snapshot.peerReturn (real : r.Realized sk q) :
+    ∃ (x : Paid) j, x.sk = sk ∧ x.h = q ∧ x.p = p ∧ (∃ v t, ReturnedOffer x v t) ∧ ModelRun x j ∧ r.Returns j := by
+  obtain ⟨_,_,x,a,b,i,A,c,key,hsh,pos,hit,view,_⟩ := real
+  obtain ⟨v,last,out,_⟩ := hit.run
+  have shot : r.ForPaid x := ⟨a,b,i,A,c,hit,view⟩
+  obtain ⟨j,run,ret⟩ := shot.peer pos
+  exact ⟨x,j,key,hsh,pos,⟨v,last,out⟩,run,ret⟩
+
+#print axioms Snapshot.ForPaid.peer
 
 def modelEntry (x : Paid) := model x (Payment.result x .ht0).2.2
 

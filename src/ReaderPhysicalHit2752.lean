@@ -113,7 +113,7 @@ open ShrincsGolf RiscvZkvm.Rv64
 open Short2755.Primary.RootGame.FitsCert (P)
 open _root_.Alias29.U2752.Signer.Scan.Attached.Route (height)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (Packets)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Chain Live OrdinaryRows Front Retained CallbackAt)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Chain Live OrdinaryRows Front Retained CallbackAt ReturnedOffer)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (History)
 noncomputable section
 set_option autoImplicit false
@@ -132,9 +132,12 @@ def Snapshot.Realized {p : P} (r : Snapshot p) (sk : SecretKey) (q : Hash) : Pro
       Live.OwnerView x A c r.kept r.after ∧ OrdinaryRows x r.before ∧
       ∃ d w z s i₀, Nonempty (Retained x d w z s i₀)
 
-theorem snapshotOfOffer {sk : SecretKey} {q : Hash} {p : P} (out : Offered sk q p) :
-    ∃ r : Snapshot p, r.Realized sk q := by
-  obtain ⟨x,v,t,rfl,rfl,rfl,_,receipt⟩ := out
+def Snapshot.ForPaid {p : P} (r : Snapshot p) (x : Paid) : Prop :=
+  ∃ a b i A c, CallbackAt x a b i r.after r.height A c r.kept ∧
+    Live.OwnerView x A c r.kept r.after
+
+theorem snapshotOfReturned {x : Paid} {v t : MachineState} (receipt : ReturnedOffer x v t) :
+    ∃ r : Snapshot x.p, r.Realized x.sk x.h ∧ r.ForPaid x := by
   obtain ⟨d,w,_,z,_,_,_,_,ret,_⟩ := receipt.keptHead
   obtain ⟨a,b,i,j,hit,modelRun,run⟩ := receipt.pairedHit
   obtain ⟨h,A,c,L,s,other,eq,view,held,roots,reads,done,yes,book,otherDone,ok⟩ := hit
@@ -147,8 +150,17 @@ theorem snapshotOfOffer {sk : SecretKey} {q : Hash} {p : P} (out : Offered sk q 
     unfold Chain.Header H
     rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
   have size : (width x.p).owners = h.count := eq.symm ▸ snapshotSize x.p
-  exact ⟨⟨h,size,before,s,H,L⟩,tag,hist,x,a,b,i,A,c,rfl,rfl,rfl,keep,view,ordinary,d,w,z,v,t,⟨ret⟩⟩
+  exact ⟨⟨h,size,before,s,H,L⟩,
+    ⟨tag,hist,x,a,b,i,A,c,rfl,rfl,rfl,keep,view,ordinary,d,w,z,v,t,⟨ret⟩⟩,
+    a,b,i,A,c,keep,view⟩
 
+theorem snapshotOfOffer {sk : SecretKey} {q : Hash} {p : P} (out : Offered sk q p) :
+    ∃ r : Snapshot p, r.Realized sk q := by
+  obtain ⟨x,v,t,rfl,rfl,rfl,_,receipt⟩ := out
+  obtain ⟨r,real,_⟩ := snapshotOfReturned receipt
+  exact ⟨r,real⟩
+
+#print axioms snapshotOfReturned
 #print axioms snapshotSize
 #print axioms snapshotOfOffer
 end
