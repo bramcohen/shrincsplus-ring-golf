@@ -115,6 +115,9 @@ def audit(args, proc):
     tasks = defaultdict(list)
     owners = {}
     groups = set(args.group.split("+"))
+    small_support = groups == {"small", "fieldtags"}
+    if small_support:
+        groups = {"small", "outside"}
     if not groups <= PINS.keys():
         raise ValueError("unknown group")
     for group in GROUPS + sorted(groups - set(GROUPS)):
@@ -124,6 +127,8 @@ def audit(args, proc):
             raise ValueError("unexpected manifest " + group)
         with manifest.open() as f:
             for i, row in enumerate(csv.DictReader(f, delimiter="\t"), 2):
+                if small_support and group == "outside" and row["target"] != "ShrinkFieldTags2752":
+                    continue
                 if group == "review" and row["action"] != "RECOVER":
                     continue
                 name = row["target"]
@@ -275,7 +280,7 @@ def audit(args, proc):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("group", help="one or more names joined with + from " + ", ".join(PINS))
+    parser.add_argument("group", help="one or more names joined with + from " + ", ".join(PINS) + " or small+fieldtags")
     parser.add_argument("rev", nargs="?", help="omit for reference-only preflight")
     parser.add_argument("--coordinated", action="store_true",
                         help="require coordinated Profile, Rim namespace and Fusion edits per SPorts")

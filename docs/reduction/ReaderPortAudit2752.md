@@ -127,3 +127,28 @@ in ChainRimAccepted. Strict mode still flags these extra edits.
   Line 11 adds an allFront22 definition. Other differences on lines
   17, 59–96, 98 and 101 are added axiom reports. The checker continues
   to flag these differences.
+
+## High and small delivery
+
+Both ports start at cee444f0abf4f09f2509f38dac20fcf8d441ef0a.
+Use that revision with `--main` to reproduce each check. Scope
+includes only the targets and the sorted Lake glob additions.
+
+| Group | Revision | Rows | Exact copies | Import edits by file | Direct roots |
+|---|---|---:|---:|---:|---:|
+| high | cd37e839801f1dee6f5641b8bc59468b7136750b | 343 | 343 − 27 = 316 | 27 | 31 |
+| small+fieldtags | 27636d24dd704bd1b4e306e52e0569cdbe1c3090 | 81 | 37 | 16 | 15 |
+
+Both pass the checker, including all source hashes, byte comparisons,
+scope, Lake and static name checks. In small+fieldtags the only extra
+row is outside line 2. Its blob agrees with the outside port. High
+retains the original trailing space at PairedHighBoundary line 9.
+For each port leanscan reported zero on all targets and phantom.py
+reported no phantom names in a Git view containing only the base
+and port. Adding the high tip via `--supplier` to the previous
+916-row check resolves the outstanding schedule name.
+
+The roots here are target modules with no direct import from another
+target in that port. Each list went to the build queue under porthigh21
+or portsmall21. These are static results pending build and axiom reports.
+There is no incremental resource claim.
