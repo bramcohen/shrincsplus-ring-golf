@@ -1,6 +1,6 @@
 import RetainWidthProof2752
 import Uniform2752WalkGuardGrid
-import Uniform2754LightLargeTickets
+import Uniform2754LightJoinedSplit
 import Uniform2754ChainRadiusProofJointShiftLightPriceThree
 import Uniform2754ChainRadiusProofJointShiftLightFourOnce
 import Uniform2754ChainRadiusProofJointShiftLightFiveTotal
@@ -37,13 +37,19 @@ def sourceCuts (t : Fin 28) : Thresholds :=
 def WidthRows : Prop := ∀ t : Fin 28, 6 ≤ t.val+1 → ∀ i : Fin 3,
   widthCost (sourceCuts t) t i ≤ (widthTicks (t.val+1) i : ℚ) / 10^9
 
+private theorem joinedMeasured (t : Fin 28) (lo : 19 ≤ t.val) :
+    joined t = measured t := by
+  obtain ⟨v, hv⟩ := t
+  change 19 ≤ v at lo
+  interval_cases v <;> rfl
+
 theorem source_joined (rows : WidthRows) (t : Fin 28) (ht : 6 ≤ t.val+1) :
     joined t ≤ refinedCap t := by
   have structural : joined t ≤ ∑ p ∈ range 8, subtotal grid (sourceCuts t) t p := by
     by_cases low : t.val ≤ 18
     · rw [sourceCuts,if_pos low]
       exact (joined_eq_sum t (by omega) low).le
-    rw [Sources.joined_large t (by omega)]
+    rw [joinedMeasured t (by omega)]
     exact entire grid (sourceCuts t) t (flightUpper grid validated _ t
       (check_grid (sourceCuts t) t) (ready_grid (sourceCuts t) t))
   refine glue (sourceCuts t) t (widthTicks (t.val+1) 0) (widthTicks (t.val+1) 1)
@@ -69,6 +75,7 @@ theorem source_walk (rows : WidthRows) :
   · rw [refinedSum]
     norm_num
 
+#print axioms joinedMeasured
 #print axioms source_joined
 #print axioms source_walk
 end
