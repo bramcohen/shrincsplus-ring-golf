@@ -94,3 +94,59 @@ by ownerCount and owner_cases in slotRanks, site and degree zero,
 and Fin.elim0 for the embedding, its injectivity and the value proof.
 Use this same selector in all consumers. No equivalence of caches
 under the old and new success predicates follows.
+
+## Eligibility transfer
+
+Conditional pass for ReaderPhysicalEligible2752 at the same revision,
+2.1.6.5, .5.2, .6, .6.2, .7 and .7.1–3, plus the firstHash
+transport at 2.4.3.2.1.3 and 2.4.3.5.2.2. Take DirectGate from
+3fa634e06 on bramcohen/astra-w22-nonce. In particular require Fixed
+on each attached menu and Scheduled on the actual trial. This
+checks transfer given these premises, including the raw and secret
+equalities and the away hypothesis.
+
+For T the installed hash, K its key and H ordinary, extract the
+intermediate equation of actualZeros before projecting site pairs.
+Use a.quarter to rewrite G.Q.Z. The proof is seed_congr followed by
+the symmetric labels_eq, using readSeed and symmetric readDeep
+with coverage from hb. Apply at any location of p, including
+every row-two selector used in the initial labels. DirectGate.read
+has conclusion T q = H q for Direct q using exactly Fixed,
+Attached, Keeps and book containment. At an actual payment
+substitute its key, hash and place, then take the given CoeffAt,
+Scheduled, the pointwise deep equation and this direct read.
+No inactive premise is needed until obtaining such a payment.
+
+For firstHash apply localLabels at D = Bank.book with containment
+by reflexivity. LocalReads asks for permitted (.leaf p), whose
+first conjunct is precisely the hypothesis of firstHash_off.
+For a Direct query use word_zero and reduction modulo 256,
+since 256 divides 2^64. Either low byte 0 or 4 contradicts
+word zero being 3. Thus firstHash_off composes with the same
+DirectGate.read. For Scheduled the list is fixed by r and H.
+A classified query belongs to G2752 by UpperWalk.step, excluding
+the changed framed message. The coefficient requests are excluded
+by the same reasoning using commonCell. This proof uses Keeps at
+T only. It gives no general Keeps assertion for firstHash.
+
+For two members write mix R H with R = rawRef r. On the query
+list at mix R H, the equality to mix R T is reflexive on none
+and the symmetry of Scheduled on some. Use UpperWalk.onList in
+that direction. Rewrite the common raw table and use mixEq with
+the exceptional place z between the installed hashes. Reverse
+the list equality on the second member. For a classified entry
+on this shared list the two ordinary replies are equal through
+the two installed replies by Scheduled, step, bank and hG.
+Therefore the unchanged payment hash meets the transported
+Scheduled clause. This does not compare arbitrary off-list
+ordinary replies.
+
+At p distinct from z use readsOff with inequality p ≠ z and
+localLabels at the common installed key. Compose on both sides
+with the actual deep equations. For PublicAt use its Away z
+component, the block-zero projection for Bank.included, and the
+two DirectGate.read equations. The place field is unchanged
+and CoeffAt rewrites by raw equality. All these equalities reverse,
+giving the required equivalence for each fixed payment. It would
+be too strong to infer that two different payments use that same
+key or that they produce the same owner control.
