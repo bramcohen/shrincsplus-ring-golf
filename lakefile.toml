@@ -4444,6 +4444,7 @@ globs = [
   "ReaderOwnerQuarterFill2752",
   "ReaderOwnerQuarterPair2752",
   "ReaderOwnerRootAt2752",
+  "ReaderOwnerSideReads2752",
   "ReaderOwnerSideRoute2752",
   "ReaderOwnerSides2752",
   "ReaderOwnerSlots2752",
