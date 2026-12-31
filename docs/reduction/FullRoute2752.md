@@ -1,12 +1,12 @@
 # Full route after the nine fold trials
 
-**The current conditional route is 35,414,366 B, or 1,859,934 B over
+**The current conditional route is 35,340,187 B, or 1,785,755 B over
 32 MiB.** Meeting every original [FoldPlan](FoldPlan2752.md) target
 would still leave 6,164,407 B to save. With the measured source substitutions
 below, matching the accepted shell would put this scenario
-1,312,738 B under the gate. That would require replacing the entire
-6,481,563 B reduction shell by 3,308,891 B. The unwritten section
-targets alone leave a gap of 1,165,858 B.
+1,386,919 B under the gate. That would require replacing the entire
+6,481,565 B reduction shell by 3,308,891 B. The unwritten section
+targets alone leave a gap of 1,091,679 B.
 
 The first eight lines reconcile the input to the allocation. Sum only
 the rows between the allocation line and the total. All sizes are B.
@@ -33,15 +33,15 @@ column measures a linked submission.
 | 7 OrdinaryHistory and OutsideTriple | 1,613,817 | 1,507,258 | 952,501 | Edge replacement and history helper |
 | 8 IncompleteD and LatePrefix | 848,793 | 584,562 | 597,820 | Packed ranks and two helpers |
 | 9 Cached execution and PairedLow/High | 695,072 | 394,967 | 490,830 | Cache proposals, paired costs held |
-| Other few-time proofs | 6,562,741 | 6,043,401 | 6,562,741 | Outside ledger, Concrete and Dated, including 1,367,676 unwritten |
+| Other few-time proofs | 6,562,741 | 6,033,475 | 6,562,741 | Outside ledger, Concrete and Dated, including 1,367,676 unwritten |
 | Shared fold proofs | 0 | 272,971 | 272,971 | New allowance counted once |
 | Tree and search | 3,955,236 | 1,673,099 | 3,955,236 | Mask core, low runs, Diff and scan |
-| Programs | 11,176,301 | 10,583,722 | 11,176,301 | Frame, word, leaf and image substitutions |
-| Reduction shell | 7,299,387 | 6,481,563 | 7,299,387 | Shell trials including 1,246,076 unwritten |
-| Support | 950,431 | 663,122 | 950,431 | Word, leaf and Alias checks |
+| Programs | 11,176,301 | 10,560,194 | 11,176,301 | Frame, word, leaf and image substitutions |
+| Reduction shell | 7,299,387 | 6,481,565 | 7,299,387 | Shell trials including 1,246,076 unwritten |
+| Support | 950,431 | 622,395 | 950,431 | Word, leaf and Alias checks |
 | Assembly | 161,129 | 161,129 | 161,129 | Includes allowances |
-| **Full route** | **58,155,384** | **35,414,366** | **39,718,839** | Conditional |
-| **Above 33,554,432** | **24,600,952** | **1,859,934** | **6,164,407** | Conditional |
+| **Full route** | **58,155,384** | **35,340,187** | **39,718,839** | Conditional |
+| **Above 33,554,432** | **24,600,952** | **1,785,755** | **6,164,407** | Conditional |
 
 ## Conditional changes since the first four designs
 
@@ -282,6 +282,17 @@ for the displaced proofs. No credit for the header trial or removing the conflic
   Support, adds 1,831 and saves 3 in the same row. The tree row
   saves another 26. Both steps require the layout proofs to remain
   outside the linked roots. Keep the flat bind in the keygen path.
+* [Tree terms](TreeTerms2752.md) 0f8c9c2ba removes 23,529 program
+  and 4,703 support bytes. Save two import bytes in each row and
+  add 684 in Support. The remaining three imports are equal in size.
+* [Coefficient groups](TreeGroups2752.md) b09e0797a removes 40,140
+  in Support. Add 819, 2,611 and four import bytes there, three
+  in Programs and two in Reduction. The two coefficient changes
+  save 64,253 conditional bytes. Check both execution clients and
+  the independent computational path.
+* [Exact readouts](ExactReadout2752.md) b3f5c657f replaces 31,438
+  in other few-time proofs by 21,512. The raw file was 45,916.
+  Count only 9,926 saved. All 33 nonzero checks remain.
 * [Section words](SectionSlices2752.md) cab824e21 replaces
   85,076 planned program bytes by 36,908. Keep Alias29Images.
   [Hot windows](SectionSlices2752.md) c321d5cdb separately replaces
@@ -308,13 +319,13 @@ graph](PrivateReach2752.md). Only a fresh reachable closure can price
 their incremental contribution. No separate cut for old profile
 literals, Fusion, selection witnesses, minification or pruning is added.
 Holding Chain instead of assuming its design allowance raises the
-current gap to 5,821,191 B. Spending the unused Front allowance would
+current gap to 5,747,012 B. Spending the unused Front allowance would
 add another 144,995 B. Compare [roles](RoleComparison2752.md) on the
 same basis before replacing the shell figure.
 
 Run `python3 -I -B docs/reduction/scripts/FullRoute2752.py`. The 19
 lines have SHA256
-`031ceb8b569b554b6141ca2ceca2d6c6b8c45e34ba27a7c54a9579f0f6b4aa0f`.
+`bd4254300e16668dbfbd36aa71b33d65338bcbf79e9a613c0a8a78f0c51aff74`.
 With the Git trees present, append `--recount` for Int3 or
 `--recount --int3b` for the subsequent 86 additions and 13 edits.
 Use `--recount --int3c` for c1134dff0, changing only the scalar E
