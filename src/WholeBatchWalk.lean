@@ -74,6 +74,9 @@ theorem rate4L3 : ∀ n j : Fin 5, 3+n.val ≤ 4 → j.val ≤ 3+n.val →
 theorem rate4L4 : ∀ n j : Fin 5, 4+n.val ≤ 4 → j.val ≤ 4+n.val →
     majorant (A3 (Event.width 0)) 6 4 n.val j.val = tab 4 4 n.val j.val := by decide +kernel
 #print axioms rate4L4
+end FourPool
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight
 end
 section
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight
@@ -227,4 +230,7 @@ theorem rear0At0 : Rear 0 (masked 0) := by
   simp [Tabulated.test,BatchMenu.back,Wide.History2754.firstLoss,PhysicalSum.ChainRim.PackedRow.MenuDP.menuSlots]
   decide +kernel
 #print axioms rear0At0
+end FourPool
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight
 end
