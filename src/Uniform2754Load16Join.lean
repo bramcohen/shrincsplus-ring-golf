@@ -20,27 +20,22 @@ theorem V3 : v3 = uniform 16 16 3 := cached _ _ _ w3 B3
 theorem C3 : c3 = phase 16 16 3 := cached _ _ _ q3 A3
 theorem A4 : a4 = phase 16 16 4 := phaseNext 16 16 3 _ _ V3 C3
 theorem B4 : b4 = uniform 16 16 4 := by unfold b4; rw [V3];rfl
-theorem w4 : Tree.test b4 z4 = true := by decide +kernel
 theorem V4 : v4 = uniform 16 16 4 := cached _ _ _ w4 B4
 theorem C4 : c4 = phase 16 16 4 := cached _ _ _ q4 A4
 theorem A5 : a5 = phase 16 16 5 := phaseNext 16 16 4 _ _ V4 C4
 theorem B5 : b5 = uniform 16 16 5 := by unfold b5; rw [V4];rfl
-theorem w5 : Tree.test b5 z5 = true := by decide +kernel
 theorem V5 : v5 = uniform 16 16 5 := cached _ _ _ w5 B5
 theorem C5 : c5 = phase 16 16 5 := cached _ _ _ q5 A5
 theorem A6 : a6 = phase 16 16 6 := phaseNext 16 16 5 _ _ V5 C5
 theorem B6 : b6 = uniform 16 16 6 := by unfold b6; rw [V5];rfl
-theorem w6 : Tree.test b6 z6 = true := by decide +kernel
 theorem V6 : v6 = uniform 16 16 6 := cached _ _ _ w6 B6
 theorem C6 : c6 = phase 16 16 6 := cached _ _ _ q6 A6
 theorem A7 : a7 = phase 16 16 7 := phaseNext 16 16 6 _ _ V6 C6
 theorem B7 : b7 = uniform 16 16 7 := by unfold b7; rw [V6];rfl
-theorem w7 : Tree.test b7 z7 = true := by decide +kernel
 theorem V7 : v7 = uniform 16 16 7 := cached _ _ _ w7 B7
 theorem C7 : c7 = phase 16 16 7 := cached _ _ _ q7 A7
 theorem A8 : a8 = phase 16 16 8 := phaseNext 16 16 7 _ _ V7 C7
 theorem B8 : b8 = uniform 16 16 8 := by unfold b8; rw [V7];rfl
-theorem w8 : Tree.test b8 z8 = true := by decide +kernel
 theorem V8 : v8 = uniform 16 16 8 := cached _ _ _ w8 B8
 theorem C8 : c8 = phase 16 16 8 := cached _ _ _ q8 A8
 theorem A9 : a9 = phase 16 16 9 := phaseNext 16 16 8 _ _ V8 C8
