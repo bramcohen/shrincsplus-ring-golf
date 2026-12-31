@@ -20,6 +20,15 @@ def StableAt : Prop :=
 
 def wins (x : D → Label) : Prop := ∃ j, r x = some (j, x j)
 
+theorem reuseFiber {A B : Type} (s : Finset A) (f : A → Finset B)
+    (u v : A → Prop) [DecidablePred u] [DecidablePred v]
+    {p : Σ _ : A, B} (hp : p ∈ (s.filter u).sigma f) (hv : v p.1) :
+    p ∈ (s.filter v).sigma f := by
+  rw [mem_sigma, mem_filter] at hp ⊢
+  exact ⟨⟨hp.1.1, hv⟩, hp.2⟩
+
+#print axioms reuseFiber
+
 theorem partial_average (small : ∀ i, (E i).card ≤ 24)
     (stable : StableAt E r) :
     (∑ x ∈ (box E).filter (wins r), weight E x) ≤
@@ -37,15 +46,15 @@ theorem partial_average (small : ∀ i, (E i).card ≤ 24)
       edit q p ∈ box E ∧ r (edit q p) ≠ none ∧
       (⟨Function.update (edit q p) (q (edit q p)).1 (q (edit q p)).2,
         edit q p (q (edit q p)).1⟩ : Pair D) = p := by
+    have fiber := hp
     unfold starts at hp
     rw [mem_sigma, mem_filter] at hp
-    obtain ⟨⟨hx,j,hj⟩,hu⟩ := hp
+    obtain ⟨⟨hx,j,hj⟩,_⟩ := hp
     have hq : q p.1 = (j,p.1 j) := by simp [q,hj]
     have valid : edit q p ∈ box E := by
-      apply legal E q
-      unfold edits
-      rw [mem_sigma, mem_filter]
-      exact ⟨⟨hx,by simp [hit,hq]⟩,hu⟩
+      have hhit : hit q p.1 := by simp [hit,hq]
+      exact legal E q (p := p) (reuseFiber (box E) (fun x => allowed E (q x).1)
+        (wins r) (hit q) (p := p) fiber hhit)
     have eq := stable p.1 hx j (p.1 j) hj (edit q p) valid (by
       intro k hk
       simp [edit,hq,Function.update_of_ne hk])
