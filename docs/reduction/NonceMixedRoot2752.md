@@ -71,3 +71,24 @@ the equalities with the two quarter roots. Apply halfRank separately
 and mixedNode at zero to get the two half roots equal. This uses
 no history on the synthetic side and does not assert that the
 two banks have equal quarter operands.
+
+## Connecting the quarter arms
+
+Use the two Arm objects at the same o,i,k,j,n,H from
+QuarterPath.fillBorn, with starts s,t and launches u,v.
+For a physical owner o and sector t₀ below two, take i = t₀.val,
+j = flag.toNat and n = Width.coord k flag at a legal k. The
+childFill at this flag is quarterFill with these indices. As in
+Snapshot.childSlot, split the Boolean to check the quotient and
+remainder after subtracting two, then use Fin.ext on the nonce.
+
+For MixedData at s,t apply move along the copies from both Arm.hold
+frames. Keep the two loads from each bank equal to their initial
+values, leaving the zero simplification to syntheticQuarter. Use
+Arm.left and Arm.right to rewrite registers 6 and 7 in spec.
+Each resulting walk starts from its own quarterFill.start. Rewrite
+the first projection by Fill.walk_zero, once per degree, and apply
+mixedQuarter at the child rank in reverse order. This gives the
+right spec root equal to the left spec root. Equality of marks
+does not follow, since degree one and degree two both satisfy
+the degree bound. Use smallSpec separately in Paired.fillAcross.
