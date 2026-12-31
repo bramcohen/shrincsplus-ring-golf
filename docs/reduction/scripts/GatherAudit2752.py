@@ -1,7 +1,7 @@
 """Check the six packet modules and six index callers from archived logs."""
 from collections import Counter
 from pathlib import Path
-import json, re, runpy, subprocess, sys
+import csv, hashlib, json, re, runpy, subprocess, sys
 
 pair = runpy.run_path(str(Path(__file__).with_name("NonceKernelPairs2752.py")))
 base = "e5218de4e6e82e71d16cc62501eff15100042dc3"
@@ -32,13 +32,27 @@ def main(root):
             raise ValueError(m)
     old = root/"P-20261231T065249-primary-portalias1"
     control = audit(old, base, quads[0])
-    for m in quads[1:4]:
-        if (old/(m+".lean")).read_bytes()!=source(base, m):
-            raise ValueError(m)
-        if not re.search(r"(?m)^"+m+r" rc 124 ", (old/"build.out").read_text()):
-            raise ValueError("missing timeout")
-        t = pair["parse"]((old/(m+".log")).read_text(), keep_failure=True)
-        print(m, "censored CPU real RSS", t[2]/100, t[3]/100, t[4])
+    traces = {}
+    for folder, rev in [(old, base), (root/"P-20261231T072222-primary-portint2",
+                                      "f480d41e26707500e8d8d0ca9d27c11e183e5109")]:
+        with (folder/"MANIFEST.tsv").open() as f:
+            rows = {r["module"]:r for r in csv.DictReader(f, delimiter="\t")}
+        for m in quads+[prefix, prefix+"Cell", "ShrinkGather2752"]:
+            raw = source(rev, m)
+            sig = (rows[m]["sha256"], rows[m]["trace"])
+            if sig[0]!=hashlib.sha256(raw).hexdigest() or traces.setdefault(m,sig)!=sig:
+                raise ValueError(("source or trace mismatch", m))
+            if m not in quads[1:4]:
+                continue
+            if rows[m]["state"]!="build" or (folder/(m+".lean")).read_bytes()!=raw:
+                raise ValueError(m)
+            if not re.search(r"(?m)^"+m+r" rc 124 ", (folder/"build.out").read_text()):
+                raise ValueError("missing timeout")
+            log = (folder/(m+".log")).read_text()
+            if (folder/(m+".olean")).exists() or "axioms" in log:
+                raise ValueError(("inspect partial output", m))
+            t = pair["parse"](log, keep_failure=True)
+            print(folder.name, m, "censored CPU real RSS", t[2]/100, t[3]/100, t[4])
     count = 0
     for n, targets in [(1,quads[1:2]), (2,quads[:1]+quads[2:]+indices)]:
         job = "20261231T100020-primary-gathercache"+str(n)
