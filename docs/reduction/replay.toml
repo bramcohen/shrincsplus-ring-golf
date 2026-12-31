@@ -2456,3 +2456,7 @@ missing = "Requires the RoleComparison module report and count inventory"
 [TreeTerms2752]
 note = "TreeTerms2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[TreeGroups2752]
+note = "TreeGroups2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
