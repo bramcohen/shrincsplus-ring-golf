@@ -1,9 +1,9 @@
 # Reader measure and lookup steps at 2,752 bytes
 
-Section 4 has 513 steps. Milestone A has 0 unresolved stubs. Milestone B has 0 steps remaining.
-Milestone C has 0 steps remaining. Milestone D has 262 steps remaining.
-Stage counts from 0 through 6 are 0, 0, 0, 262, 122, 129, 0.
-Restatement risk is low for 211, medium for 151 and high for 151.
+Section 4 has 532 steps. Milestone A has 0 unresolved stubs. Milestone B has 0 steps remaining.
+Milestone C has 0 steps remaining. Milestone D has 281 steps remaining.
+Stage counts from 0 through 6 are 0, 0, 0, 281, 122, 129, 0.
+Restatement risk is low for 216, medium for 162 and high for 154.
 
 [ReaderMeasureBudget2752](ReaderMeasureBudget2752.md) gives the shared
 G3.2 planning scenario. Zero means no incremental charge.
@@ -71,8 +71,27 @@ success at the active prefix. Row 4.5.6.5.3 tracks this change.
 | 4.2.1.1.3 | Include HT2, HT1, HT0 needs by projecting the three lower disjuncts | 4.2.1.1 | 5 | astra-w21 | low | S | ReaderMeasureFoot2752 Policy.kept (bramcohen/astra-w21-measure 113930c70) | 0 | @4 | @4 | @4 | — |
 | 4.2.1.1.4 | Include the unfiltered owner need at every clear place by the lastLayer disjunct | 4.2.1.1 | 5 | astra-w21 | low | S | ReaderMeasureFoot2752 Policy.kept (bramcohen/astra-w21-measure 113930c70) | 0 | @4 | @4 | @4 | — |
 | 4.2.1.2 | Preserve focused footprint and decision given the upper cylinders and focused local replacement | 4.2.1 | 4 | astra-w21 | low | S | FocusedOwner2752 e1d14797b (w23) + ReaderNormalizedStart2752 §6 d69baf2a9 | 0 | @4 | @4 | @4 | — |
-| 4.2.1.2.1 | Compare upper successes on intersecting requests via the projected machine state | 4.2.1.2 | 3 | astra-w21 | high | L | ReaderRowsLog2752 §3.3 83fca6ed5 + ReaderStageSweep2752 acd2dd16a (projected state required, not supplied by need_iff) | 0 | @4 | @4 | @4 | — |
-| 4.2.1.2.1.1 | Compute the next request from the equal prefix and use the recorded reply at its index | 4.2.1.2.1 | 3 | astra-w21 | high | L | ReaderRowsLog2752 §3.3 83fca6ed5 + ReaderStageSweep2752 acd2dd16a (projected state required, not supplied by need_iff) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1 | Compare upper successes on intersecting requests via the projected machine state | 4.2.1.2 | 3 | astra-w21 | high | L | ReaderTopCylinder2752 + ReaderPaidCylinder2752 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1 | Compare HT3 success maps and labels using the actual two-pass scan | 4.2.1.2.1 | 3 | astra-w21 | high | L | ReaderTopCylinder2752 + ReaderPaidCylinder2752 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.1 | Classify tip queries by reducing the two header fields modulo their widths | 4.2.1.2.1.1 | 3 | astra-w21 | low | S | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.2 | Exclude pkMerge at joins from 2 through 411 by the height field | 4.2.1.2.1.1 | 3 | astra-w21 | low | S | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.3 | Carry the join range through shape recursion and firstPass | 4.2.1.2.1.1 | 3 | astra-w21 | med | M | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.4 | Use the batchDown lower bound and batchNode branch test for recovery | 4.2.1.2.1.1 | 3 | astra-w21 | med | M | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.5 | Lift calls to J_HT3 using Bank.book and QAll on the static footprint | 4.2.1.2.1.1 | 3 | astra-w21 | low | S | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.6 | Glue agreeing answers and replay the OracleComp list and exact selected pair | 4.2.1.2.1.1 | 3 | astra-w21 | low | S | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.7 | Identify all decoded saved sibling labels via the two selectedTop witnesses of §4.5.2.1.2 | 4.2.1.2.1.1 | 3 | astra-w21 | med | M | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.1.8 | Supply top selection given placed terminal chain projections and unchanged scan calls | 4.2.1.2.1.1 | 3 | astra-w21 | med | M | ReaderTopCylinder2752 §§1–3 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2 | Compare paid successes at the seek and separate actual tagged misses | 4.2.1.2.1 | 3 | astra-w21 | high | L | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.1 | Derive Shared from TaggedLeaf using tagged_source and tagged_bit | 4.2.1.2.1.2 | 3 | astra-w21 | med | M | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.2 | Obtain equal Side fields from the common address and incoming target at both requests | 4.2.1.2.1.2 | 3 | astra-w21 | med | M | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.3 | Synchronize both search suffixes under a comparison hash via together | 4.2.1.2.1.2 | 3 | astra-w21 | med | M | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.4 | Strengthen the path window induction to exclude a second resultPC after success | 4.2.1.2.1.2 | 3 | astra-w21 | high | L | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.5 | Replay and compare the result endpoints and query lists at equal fuel | 4.2.1.2.1.2 | 3 | astra-w21 | med | M | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.6 | Identify the full Opp array by shared trails and Descent.label at every row | 4.2.1.2.1.2 | 3 | astra-w21 | med | M | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.7 | Glue compatible successful maps and specialize comparison to a matching failed hash | 4.2.1.2.1.2 | 3 | astra-w21 | med | M | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.8 | Retain exact row membership through the heap and callback recursions | 4.2.1.2.1.2 | 3 | astra-w21 | high | L | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.9 | Finish physical paths within reportSteps and use path_target to identify outCarry | 4.2.1.2.1.2 | 3 | astra-w21 | med | M | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
+| 4.2.1.2.1.2.10 | Install paidHit and paidVisit together in the three Paid fields | 4.2.1.2.1.2 | 3 | astra-w21 | low | S | ReaderPaidCylinder2752 §§1–7 (bramcohen/astra-w21-measure 49bb6e08d) | 0 | @4 | @4 | @4 | — |
 | 4.2.1.2.2 | Compare the focused first decisions including no return at the common carry | 4.2.1.2 | 4 | astra-w21 | low | S | FocusedOwner2752 e1d14797b (w23) + ReaderNormalizedStart2752 §6 d69baf2a9 | 0 | @4 | @4 | @4 | — |
 | 4.2.1.2.2.1 | For fixed hashes deduce touched_eq and first_retained from Retained | 4.2.1.2.2 | 5 | astra-w21 | low | S | ReaderMeasureLive2752 first_retained and ReaderMeasureOwnerNeed2752 touched_eq (113930c70) | 0 | @4 | @4 | @4 | — |
 | 4.2.1.3 | Replacement.same_failure gives equal decisions for any two secrets given Replacement | 4.2.1 | 5 | astra-w21 | low | S | ReaderMeasureMask2752 same_failure (bramcohen/astra-w21-measure 113930c70) | 0 | @4 | @4 | @4 | — |
