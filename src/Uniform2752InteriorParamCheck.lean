@@ -35,7 +35,7 @@ theorem sourceSlices {S : Source k q} {u : Program.Trace State 11}
       (Finset (Fin q) × Offsets)) :=
   ⟨((guardStrings (g := g) (w := w) S.bounds live (offsets k) d.law d.fit d.code d.price).rows live).toSlices⟩
 
-structure SourceCheck (S : Source k q) (c : Case) (f : Kernel) where
+structure ExactSource (S : Source k q) (c : Case) where
   p : Inputs
   rate : ℕ → ℚ
   w : ℕ → State → State → ℚ
@@ -55,19 +55,31 @@ structure SourceCheck (S : Source k q) (c : Case) (f : Kernel) where
     (scaled (program (16*2^k.val) q (guardRate rate) w) firstDate handoff) addr firstDate.val s
   other : ∀ b, b < 11 → b ≠ firstDate.val → ∀ s,
     PhysicalDate phys H p (program (16*2^k.val) q (guardRate rate) w) addr b s
+
+structure SourceCheck (S : Source k q) (c : Case) (f : Kernel) extends ExactSource S c where
   recur : RecurTarget p.den p.front p.T0 p.T4 p.blocks p.initial
   eval : p.roundedValue = some (f k q c (previous k q c))
 
+theorem ExactSource.bound {S : Source k q} (d : ExactSource S c) :
+    avg (fun b => avg (S.family.toPaths.sched selected c b)) ≤
+      handoff * (d.p.exactValue / ((16 * 2^k.val : ℚ)^q * 2^200)) := by
+  refine schedule_exact d.firstDate _ d.ends S.size (guardRate_nonneg d.pos) d.fit d.mix d.nn
+    (full_of_slices (guardRate_nonneg d.pos) ?_) d.first d.other
+  intro u
+  by_cases live : supported S.family c u
+  · obtain ⟨B,fin,⟨x⟩⟩ := d.slices u live
+    exact ⟨B,fin,Finset (Fin q) × Offsets,sourceSlices live x⟩
+  · exact ⟨fun _ => Unit,inferInstance,Empty,inactive live _ d.nn⟩
+
 theorem SourceCheck.bound {S : Source k q} (d : SourceCheck S c f) :
     avg (fun b => avg (S.family.toPaths.sched selected c b)) ≤ handoff * kernelCost f k q c := by
-  have cert : Certificate S.family c f := by
-    refine ⟨d.p,guardRate d.rate,d.w,d.phys,d.H,d.firstDate,d.atDate,d.ends,
-      guardRate_nonneg d.pos,d.fit,d.mix,d.nn,?_,d.first,d.other,d.recur,d.eval⟩
-    intro u live
-    obtain ⟨B,fin,⟨x⟩⟩ := d.slices u live
-    exact ⟨B,fin,Finset (Fin q) × Offsets,sourceSlices live x⟩
-  exact cert.bound S.size
+  refine d.toExactSource.bound.trans ?_
+  unfold kernelCost
+  exact mul_le_mul_of_nonneg_left
+    (div_le_div_of_nonneg_right (d.p.rounded d.recur d.eval) (by positivity))
+    (by norm_num [handoff])
 
+#print axioms ExactSource.bound
 #print axioms sourceSlices
 #print axioms SourceCheck.bound
 end

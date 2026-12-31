@@ -119,6 +119,24 @@ theorem mixture_scaled (ds : List Change) (rate : ℕ → ℚ) (w : Change → X
 variable {k : Fin 3} {q : ℕ} {F : Family k q} {c : Case} {p : Inputs}
     {v e : ℕ → State → ℚ} {f : Kernel}
 
+theorem scaled_exact (a : Program State) (hr : 0 < r)
+    (hm : a.mark = mark) (full : FullPayment F c a)
+    (len : p.blocks.length = 11)
+    (checked : (scaled a i r).Checked p State v e) :
+    avg (fun b => avg (F.toPaths.sched selected c b)) ≤ r * (p.exactValue / ((16 * 2^k.val : ℚ)^q * 2^200)) := by
+  have summed := (scaled a i r).fiber_bound (F.toPaths.members selected c)
+    (trace c) (fun x => fee F x / r) (by
+      intro u
+      rw [← sum_div, charge_scaled]
+      exact div_le_div_of_nonneg_right (marked_payment F c a hm full u) hr.le)
+  have bound := checked.exact_bound
+  rw [len] at bound
+  have h := summed.trans bound
+  simp only [fee, ← sum_div, ← sum_mul] at h
+  rw [PathsAt.average, ← mul_div_assoc, le_div_iff₀ (by positivity)]
+  rw [mul_comm r]
+  exact (div_le_iff₀ hr).mp h
+
 theorem scaled_bound (a : Program State) (hr : 0 < r)
     (hm : a.mark = mark) (full : FullPayment F c a)
     (len : p.blocks.length = 11)
@@ -126,22 +144,15 @@ theorem scaled_bound (a : Program State) (hr : 0 < r)
     (recur : RecurTarget p.den p.front p.T0 p.T4 p.blocks p.initial)
     (ev : p.roundedValue = some (f k q c (previous k q c))) :
     avg (fun b => avg (F.toPaths.sched selected c b)) ≤ r * kernelCost f k q c := by
-  have summed := (scaled a i r).fiber_bound (F.toPaths.members selected c)
-    (trace c) (fun x => fee F x / r) (by
-      intro u
-      rw [← sum_div, charge_scaled]
-      exact div_le_div_of_nonneg_right (marked_payment F c a hm full u) hr.le)
-  have bound := checked.value_bound recur ev
-  rw [len] at bound
-  have h := summed.trans bound
-  simp only [fee, ← sum_div, ← sum_mul] at h
-  rw [PathsAt.average, kernelCost, ← mul_div_assoc, le_div_iff₀ (by positivity)]
-  rw [mul_comm r]
-  exact (div_le_iff₀ hr).mp h
+  refine (scaled_exact i r a hr hm full len checked).trans ?_
+  unfold kernelCost
+  exact mul_le_mul_of_nonneg_left
+    (div_le_div_of_nonneg_right (p.rounded recur ev) (by positivity)) hr.le
 
 #print axioms path_scaled
 #print axioms charge_scaled
 #print axioms mixture_scaled
+#print axioms scaled_exact
 #print axioms scaled_bound
 end
 

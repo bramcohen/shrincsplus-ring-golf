@@ -159,6 +159,26 @@ theorem mode_bound {α : Type} (S : Finset α) (w cost upper : α → ℚ)
 #print axioms share_bound
 #print axioms mode_bound
 
+theorem schedule_exact {p : Inputs} {phys : PhysicalRow} {H : ℕ → ℕ → ℕ → ℚ}
+    (i : Fin 11) (n : ℕ) (h : Ends n q p G) (hq : q ≤ 28) (pos : ∀ a b, 0 ≤ G a b)
+    (fit : EntryFit p.den p.blocks phys) (mix : MixFit p.front p.blocks H)
+    (w0 : ∀ b s x, b < 11 → 0 ≤ w b s x)
+    (full : FullPayment F c (program n q G w))
+    (first : ∀ s, PhysicalDate phys H p (scaled (program n q G w) i handoff) addr i.val s)
+    (other : ∀ b, b < 11 → b ≠ i.val → ∀ s, PhysicalDate phys H p (program n q G w) addr b s) :
+    avg (fun b => avg (F.toPaths.sched selected c b)) ≤ handoff * (p.exactValue / ((16 * 2^k.val : ℚ)^q * 2^200)) := by
+  have hr : 0 < handoff := by norm_num [handoff]
+  refine scaled_exact i handoff (program n q G w) hr rfl full h.blocks
+    (program_checked (w := (scaled (program n q G w) i handoff).w) h hq (pos 0 0) fit mix ?_ ?_)
+  · intro b s x hb
+    change 0 ≤ w b s x / (if b = i.val then handoff else 1)
+    exact div_nonneg (w0 b s x hb) (by split <;> first | exact hr.le | exact zero_le_one)
+  · intro b hb s
+    by_cases e : b = i.val
+    · subst b
+      exact first s
+    · exact scaled_other e (other b hb e s)
+
 theorem schedule_bound {p : Inputs} {phys : PhysicalRow} {H : ℕ → ℕ → ℕ → ℚ}
     (i : Fin 11) (n : ℕ) (h : Ends n q p G) (hq : q ≤ 28) (pos : ∀ a b, 0 ≤ G a b)
     (fit : EntryFit p.den p.blocks phys) (mix : MixFit p.front p.blocks H)
@@ -169,19 +189,12 @@ theorem schedule_bound {p : Inputs} {phys : PhysicalRow} {H : ℕ → ℕ → �
     (recur : RecurTarget p.den p.front p.T0 p.T4 p.blocks p.initial)
     (ev : p.roundedValue = some (f k q c (previous k q c))) :
     avg (fun b => avg (F.toPaths.sched selected c b)) ≤ handoff * kernelCost f k q c := by
-  have hr : 0 < handoff := by norm_num [handoff]
-  refine scaled_bound i handoff (program n q G w) hr rfl full h.blocks
-    (program_checked (w := (scaled (program n q G w) i handoff).w) h hq (pos 0 0) fit mix ?_ ?_)
-    recur ev
-  · intro b s x hb
-    change 0 ≤ w b s x / (if b = i.val then handoff else 1)
-    exact div_nonneg (w0 b s x hb) (by split <;> first | exact hr.le | exact zero_le_one)
-  · intro b hb s
-    by_cases e : b = i.val
-    · subst b
-      exact first s
-    · exact scaled_other e (other b hb e s)
+  refine (schedule_exact i n h hq pos fit mix w0 full first other).trans ?_
+  unfold kernelCost
+  exact mul_le_mul_of_nonneg_left
+    (div_le_div_of_nonneg_right (p.rounded recur ev) (by positivity)) (by norm_num [handoff])
 
+#print axioms schedule_exact
 #print axioms schedule_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
