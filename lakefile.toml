@@ -8872,6 +8872,7 @@ globs = [
   "Uniform2752RetainFee",
   "Uniform2752RetainFeeGrid",
   "Uniform2752RetainFeeTickets",
+  "Uniform2752RetainInvoice",
   "Uniform2752RetainJointDefs",
   "Uniform2752RetainLateRates",
   "Uniform2752RetainMajorant",
