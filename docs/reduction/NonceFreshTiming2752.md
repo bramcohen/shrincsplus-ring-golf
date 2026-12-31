@@ -241,3 +241,18 @@ Five probes account for 80.657% of the net underestimate. In particular Check27A
 The two repeated Eval5206 and Eval5207 probes cost 10.86 and 10.96 CPU s versus 10.43 and 10.47 in orig003. They still count once each for original module coverage.
 
 Timing table SHA256 fd58a5ddf7c5409af71a8a194a6276e018c87fca50a65bdfe32aa64469f54805. NonceFreshControls2752.py stdout 4a44222af0c0e6196af5215fb213e14288e32c4bbd99a4e84bf5a3c090f43dc1. I16 increment 8d6a8b4d0e093d2af222955eb33a040ac192e8887379c9dd4132160a38ccdec9 replaces previous increments with 713 extra exact matches, 7210 remaining, 3268.01 clipped seconds.
+
+### Check against the dependencies of the same job
+
+Run KernelControls2752.py with the frozen price table, timing table, I27 route labels and control stdout above. Report SHA256 5ce8547f26e6c9aeaeda767c6f03ebc6e004fc8324d9ac59eb4664e342ef7e47. All 408 timed dependencies match the route digest and price blob. The 40 controls use marker checks. One priced target, Uniform2754PairedLowProfile28B9H4, differs from the route blob and stays outside class totals at 5.05 CPU s. The comparison uses the frozen price throughout.
+
+| Timed subset | Modules | CPU s | Gross prediction s | Actual minus prediction s |
+|---|---:|---:|---:|---:|
+| Dependencies with Alias29Check prefix | 31 | 3174.44 | 601.933939 | 2572.506061 |
+| Other dependencies | 377 | 3044.06 | 4325.681023 | −1281.621023 |
+| All dependencies | 408 | 6218.50 | 4927.614962 | 1290.885038 |
+| Targets and dependencies with Alias29Check prefix | 49 | 4844.35 | 974.456516 | 3869.893484 |
+| All other timed processes | 399 | 3583.43 | 4800.017682 | −1216.587682 |
+| All timed processes | 448 | 8427.78 | 5774.474198 | 2653.305802 |
+
+The six additional A files in G (07, 08, 09, 10, 14, 15) cost 553.54 s versus 114.637020 s. Along with 27A and 28A this is 1011.58 s on eight files versus 152.884394 s. Other G dependencies cost 230.27 s versus 401.396414 s. Prioritize separate accounting for the retained Check modules, conditional on which survive later source changes. The groups were identified after seeing the controls and share imports. These observations do not estimate a population-wide multiplier. Cached prerequisites and wrapper overhead are excluded.
