@@ -1162,3 +1162,29 @@ reverse implication with the original salt. This supplies Transfers.
 Only the two paid shots need comparison. The two secret keys may
 differ, so a same-key change of a single unrelated leaf does not
 by itself give this premise.
+
+### Rowwise hKb from the population estimates
+
+ReaderGridPPop2752.installedPath2752_place_pop uses the auxiliary
+rational array Kc only in hI_pop and hKb. The first is a population
+inequality. The second must hold at each exterior. The Kc in
+PoolBounds counts marked places and comes with a population inequality.
+Passing its second inequality directly to hKb would be invalid. For
+example scores (2,0) and allowances (1,1) have equal sum, but fail
+the first row comparison.
+
+Take the auxiliary array for this consumer to be
+
+    allowance o i j =
+      (star o i j + 119808 * mid o i j + 3115008 * 2^40 * ind (¬ live o)) / 119808.
+
+Then 119808 times its double sum is exactly the right hand side of
+hKb, using the two factors of card Half for the constant term.
+Summing the identities over o counts the unusable rows exactly by
+unusableMass. The result is precisely the right hand side of the
+second PoolBounds inequality. Divide the comparison by the positive
+119808. Monotonicity with multiplier 119808 * floorQ yields hI_pop
+for allowance from hI_pop for the original count. This also works
+for an empty exterior type, and leaves star and mid unchanged. Use
+the original count only in the internal proof. No rowwise inference
+is drawn from a comparison of two sums with the old count fixed.
