@@ -1,10 +1,12 @@
-"""Check two-slot overlap bounds from the four WholeBundles schedules."""
+"""Check two-slot overlap bounds from the WholeBundles and WholeShards schedules."""
 from collections import deque
 from hashlib import sha256
 from pathlib import Path
 import sys
 
 plans = {
+ 360: (167, '2ee62543f95207bcb1afd7a3072aaba83ce05fc2d78730e775d334b31ff0ec24'),
+ 378: (164, '70f24885e583dab1d5f64ac95dcdb0ccc95bb2db8e7a9596ab1db6e93a5517b9'),
  364: (164, 'e05fda426bebb057c20ae7540b523e371923439e32a1c2bdc8ef8c7dab9b75b0'),
  377: (162, 'd2a8682a4329d73b7a08e34eaed067e6f9f7f8dd750472870bbc029cb2bf851e'),
  393: (160, '33d42ca018c495dc502f615f90106da5ea90fe2d106f9c35f8a298de1bd47c1d'),
@@ -101,6 +103,32 @@ def report(n, stem):
         times = [940*sum(work)+body*x for x in work]
         idle,A,B = bound(pair,times)
         total = sum(times)
+        if n in (360,378):
+            for cap in (160,164):
+                restricted = [{j for j in pair[i] if peak[i]+peak[j]<=cap*2**27}
+                              for i in range(n)]
+                extra,_,_ = bound(restricted,times)
+                print(n,'cap',cap/8,'idle',extra,'wall',(total+extra)/(2*scale))
+            # Find the first pair threshold where the cut no longer rules out ten hours.
+            caps = sorted({peak[i]+peak[j] for i in range(n) for j in pair[i]})
+            lo,hi = -1,len(caps)-1
+            assert total+idle < 72000*scale
+            while hi-lo>1:
+                mid = (lo+hi)//2
+                restricted = [{j for j in pair[i] if peak[i]+peak[j]<=caps[mid]}
+                              for i in range(n)]
+                deficit,_,_ = bound(restricted,times)
+                if total+deficit >= 72000*scale:
+                    lo = mid
+                else:
+                    hi = mid
+            print(n,'necessary bytes',caps[hi],caps[hi]/2**30)
+        end = {}
+        for i in sorted(range(n),key=start.__getitem__):
+            end[i] = times[i]+max((end[j] for j in end if stop[j]<=start[i]),default=0)
+        upper = max(end.values())
+        assert total+idle<=2*upper
+        print(n,'ordered',upper,upper/scale)
         print(n,'TR6',total, idle, scale, 'wall', (total+idle)/(2*scale),
               'idle',idle/scale,'A',len(A),'B',len(B))
 
@@ -109,4 +137,8 @@ if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions')
     for n in plans:
-        report(n,sys.argv[1])
+        if n in (360,378):
+            if len(sys.argv)>2:
+                report(n,sys.argv[2])
+        else:
+            report(n,sys.argv[1])

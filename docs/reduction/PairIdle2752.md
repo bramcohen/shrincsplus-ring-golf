@@ -88,3 +88,45 @@ Run `python3 -I -B docs/reduction/scripts/PairIdle2752.py STEM`
 on the four WholeBundles outputs STEM.364.tsv, STEM.377.tsv,
 STEM.393.tsv and STEM.376.tsv. The script verifies the hashes,
 the supplied weighted schedule and the cut inequalities.
+
+## Split tables change the answer
+
+Supply a second stem for the two WholeShards2752 outputs at
+d1f75214f, with suffixes .360.tsv and .378.tsv. These plans
+repartition six tables. For the same TR6 sensitivity use weight
+sum 18111 in place of 18091 and scale 1811100. The bounds below
+round outwards to whole seconds. The last column gives a necessary
+active memory budget in bytes to finish strictly before 36000 s.
+
+| Plan | Weighted wall lower | Weighted wall supplied | TR6 CPU s | TR6 wall interval | Necessary bytes |
+|---|---:|---:|---:|---:|---:|
+| WB360 | 9421 | 9424 | 68104.29 | 35377–35388 | 22412054528 |
+| WB378 | 9422 | 9518 | 68273.49 | 35472–35837 | 22010077184 |
+
+The upper endpoints are constructive at the original active limits
+20.875 and 20.5 GiB respectively. Index bundles by increasing
+original start. For each, set its new start to the maximum new finish
+among bundles that ended at or before its original start, taking zero
+for an empty maximum. Add the new duration to obtain its finish.
+This preserves every ordered disjoint pair by induction, hence
+every dependency. New simultaneous bundles must have pairwise
+intersecting original half-open intervals. Their latest original
+start lies in all of them. The original schedule therefore contained
+them simultaneously, so the new schedule respects both the worker
+count and the same memory screen. The two maximum finishes in
+scaled units are 64090831176 and 64903493982.
+
+For the necessary budget restrict each partner set by the proposed
+active limit. Raising that limit only adds pairs, so the maximum
+flow cannot decrease and the cut deficit cannot increase. Search
+the sorted distinct pair sums for the first at which work plus
+deficit is strictly below twice the deadline. A smaller budget
+fails the cut test. This is a necessary condition only. In particular
+at 20 GiB the respective scaled deficits 121934183721 and
+122171118057 force at least 67715 and 67865 seconds. Keeping
+4 GiB for the host thus rules out these *fixed* plans under this
+model. Changing the partition calls for a fresh screen.
+
+The model omits unpriced work and assumes the body distribution
+above. WB360 leaves less than 623 wall seconds even at the lower
+bound. The empirical TR7 estimate already exceeds 72000 CPU s.

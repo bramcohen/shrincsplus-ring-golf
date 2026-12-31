@@ -2031,4 +2031,4 @@ missing = "Replay requires the signer closure manifest and its content-addressed
 
 [PairIdle2752]
 note = "PairIdle2752.md"
-missing = "The four WholeBundles schedule TSVs at 424231ae0 are external inputs"
+missing = "WholeBundles and WholeShards schedule TSVs are external inputs"
