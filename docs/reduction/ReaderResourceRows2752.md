@@ -107,3 +107,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.81 | Test W21.73 plus 74, 75 and 80 against the WSR283 replay allowance with optional 79 | 2 | astra-w21 | high | 484053cb9 ReaderReplayBudget2752.md | 0 | 0 | 0 |
 | W21.82 | Collapse equal terminal guard reads inside contracts after W21.63 | 3 | astra-w21 | high | cd573c2b1 ReaderGuardContract2752.md | 0 | +18000 | −150 |
 | W21.83 | Extend Product batches to ten and nine cells after W21.82 with seven low paired slots | 3 | astra-w21 | high | 3e892d9cb ReaderTen2752.md | 0 | +12000 | −500 |
+| W21.84 | Combine both widened Product runs after W21.83 with cap 22 contracts | 3 | astra-w21 | high | ff1d7f888 ReaderNineteen2752.md | 0 | +18000 | −600 |
