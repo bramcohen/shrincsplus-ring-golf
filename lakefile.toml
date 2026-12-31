@@ -4117,6 +4117,7 @@ globs = [
   "MenuChainSpec2752",
   "Middle2049",
   "Midpoint",
+  "MinimalReplay2752",
   "Mixed",
   "MixedChainBudget",
   "MixedChainCost",
