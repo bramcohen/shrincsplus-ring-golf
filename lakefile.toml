@@ -60,6 +60,9 @@ name = "Uniform2754"
 srcDir = "src"
 roots = ["Uniform2754Roots"]
 globs = [
+  "Uniform2752ProductBasis",
+  "Uniform2752ProductEdges",
+  "Uniform2752ProductSupport",
   "Active",
   "ActiveCells",
   "Actual",

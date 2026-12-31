@@ -3,7 +3,7 @@
 Apply EBankDefs and RankCertDefs together from 2e6db970a above
 4765749ac. ProductBasis owns the common definitions. Installing
 it beside the old RankCertDefs would introduce duplicate names.
-All 43 old definitions occur with whitespace-normalized identical
+All 43 old rank definitions occur with whitespace-normalized identical
 bodies across the split. Both replaced files declare no theorems.
 Only the old EBankDefs refers to sharedRawRankGroup in src.
 
@@ -50,5 +50,5 @@ only. Carry this supplier group and its lakefile entries alone.
 Take the two replacement definition files and three shared
 modules from 52888222a together. Preserve all caller statements
 by leaving caller files unchanged and checking each old definition
-against the new import closure. Exercise the 24 roots that reach
+in the rank module against the new import closure. Exercise the 24 roots that reach
 the bank or the rank basis.
