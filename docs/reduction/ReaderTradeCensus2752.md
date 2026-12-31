@@ -258,3 +258,12 @@ downstream modules lack an index in these jobs. At a4cf2683b
 W23 changed precisely that call, redirected the import to R6N
 and added the prefix_tree_bound axiom print. The replacement
 job r7share1 is queued.
+
+The updated four-file trial at 669eb88f6 reproduces W23's
+RankReuse2752 replay of 117,159 raw bytes in the frozen S graph.
+Applying the same four import lists to Int2 f480d41e and
+following the mounted recovered sources, the two security module
+closures lose only R7N, from 9,493 to 9,492 available names.
+The same high-schedule source is unavailable before and after.
+This compares module reach only. Neither the trial's Lean
+status nor the resource figures change here.
