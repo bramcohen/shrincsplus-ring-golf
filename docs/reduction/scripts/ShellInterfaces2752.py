@@ -17,7 +17,7 @@ for k, cap in ceilings.items():
 assert len(rows) == 1310 and sum(rows.values()) == 1246076
 delta = sum(rows.values()) - sum(ceilings.values())
 print("total", len(rows), sum(rows.values()), sum(ceilings.values()), delta)
-print("scenario", 35252958 - delta, 35252958 - delta - 2**25)
+print("scenario", 35108615 - delta, 35108615 - delta - 2**25)
 
 # Optional raw source measurements on the indicated stacks.
 import subprocess
@@ -39,6 +39,20 @@ if '--direct' in sys.argv:
                 '--diff-filter='+kind,base,tip,'--','src']).decode().splitlines()
             return total_size(ref,(p for p in out if p.endswith('.lean')))
         return paths('AM',tip)-paths('DM',base)
+    def shared(a,b,c,d):
+        def touched(u,v):
+            paths=subprocess.check_output(['git','diff','--name-only',u,v,'--','src'],text=True)
+            return {x for x in paths.splitlines() if x.endswith('.lean')}
+        same = sorted(touched(a,b)&touched(c,d))
+        assert same
+        def tree(ref):
+            return subprocess.check_output(['git','ls-tree','-l',ref,'--',*same],text=True)
+        assert tree(a)==tree(c) and tree(b)==tree(d)
+        def amount(ref):
+            return sum(int(x.split()[3]) for x in tree(ref).splitlines())
+        print('overlap',len(same),amount(a),amount(b))
+        return amount(b)-amount(a)
+    overlap=shared('e4b11afe7','2006cacb9','5a722ceb2','b43b3f1af')
     measures=[
         ('1',96000,files('2033e2717','ReaderCarryOwner2752 Uniform2752ReaderFixedLog Uniform2752ReaderPhysicalUniform Uniform2752ReaderRecordedUniform Uniform2752ReaderVisitedUniform')+
             files('2033e2717','ReaderMeasureDescent2752')-files('09fb8e3a4','ReaderMeasureDescent2752')+
@@ -50,8 +64,9 @@ if '--direct' in sys.argv:
         ('5.7',41000,change('711dfa15e','e4b11afe7')+30),
         ('5.8',26000,change('3d72564d9^','3d72564d9')),
         ('5.9',12000,change('3d72564d9','ef8f0414e')),
-        ('5.ranks',0,change('e4b11afe7','5d19ce313')),
-        ('5.traced',0,change('5a722ceb2','400a12d8b')),
+        ('5.ranks',0,change('e4b11afe7','2006cacb9')),
+        ('5.traced',0,change('5a722ceb2','b43b3f1af')),
+        ('5.shared',0,-overlap),
         ('9',65000,change('48f281f1c^','48f281f1c'))]
     for name,cap,n in measures:
         print(name,cap,n,cap-n)
