@@ -73,24 +73,37 @@ theorem strip_old : CodeAt Signer.image 0x621c strip :=
 
 theorem strip_ok : checkWords 0x621c strip = true := by decide +kernel
 
-theorem lift_one {s t : MachineState} {i : Instruction} (ok : Safe s)
-    (op : fetch Signer.image s = some i) (step : ordinaryStep s i = some t) :
-    fetch image s = some i ∧ (Safe t ∨ t.pc = 0x74ac) := by
+theorem control {old : Image} (source : CodeAt old 0x621c strip) {s : MachineState} {i : Instruction} (ok : Safe s)
+    (op : fetch old s = some i) :
+    fetch image s = some i ∧ i ≠ .base .ECALL ∧ ∀ t, ordinaryStep s i = some t → Safe t ∨ t.pc = 0x74ac := by
   obtain ⟨j,hj,pc,eq⟩ := index_of_fetch (of_decide_eq_true ok.pc) op
   have len : j < strip.length := by rw [strip_length]; exact hj
   have word : strip[j]? = some strip[j] := List.getElem?_eq_getElem len
-  have dec := (CodeAt.fetch_at strip_old j _ word s pc).symm.trans op
+  have dec := (CodeAt.fetch_at source j _ word s pc).symm.trans op
   refine ⟨(CodeAt.fetch_at strip_here j _ word s pc).trans dec,?_⟩
   have test := checkWords_at strip_ok word
   rw [checkWord,dec,eq] at test
   cases e : classify i with
   | none => simp [e] at test
   | some m =>
+    refine ⟨?_,?_⟩
+    · intro ec
+      subst i
+      change (none : Option Micro) = some m at e
+      contradiction
+    intro t step
     apply ok.next (m := m)
     · simpa [e] using test
     · rw [classify_sound e] at step
       exact step
 
+theorem lift_one {s t : MachineState} {i : Instruction} (ok : Safe s)
+    (op : fetch Signer.image s = some i) (step : ordinaryStep s i = some t) :
+    fetch image s = some i ∧ (Safe t ∨ t.pc = 0x74ac) := by
+  obtain ⟨eq,_,next⟩ := control strip_old ok op
+  exact ⟨eq,next t step⟩
+
+#print axioms control
 #print axioms strip_length
 #print axioms strip_here
 #print axioms strip_old

@@ -67,9 +67,41 @@ theorem drySteps (p : Prefix image h ownerStop s t n) (run : Steps image s n c t
   exact out
 end
 
-private theorem dryMiss (branches : MissBranches image) (code : Branches image) (l : Height) (s : MachineState) (h : Hash)
+section
+variable {s t : MachineState} {n : ℕ}
+/- ReaderPhysicalUnique2752.md. No positive prefix of the packing suffix
+can reach another successful owner return. -/
+structure FinalDry (h : Hash) (s t : MachineState) (n : ℕ) : Prop where
+  run : Dry h s t n
+  away : ∀ k, 0 < k → k ≤ n → ∀ l, (Issue.observe image h ownerStop k s).1.pc ≠ resume l
+
+theorem FinalDry.refl (h : Hash) (s : MachineState) : FinalDry h s s 0 :=
+  ⟨Dry.refl,fun _ a b => False.elim (by omega)⟩
+
+theorem FinalDry.step {h : Hash} (d : Dry h s t 1)
+    (avoid : ∀ l, t.pc ≠ OwnerPath.resume l) : FinalDry h s t 1 := by
+  refine ⟨d,?_⟩
+  intro k pos le
+  have eq : (Issue.observe image h ownerStop k s).1 = t := by
+    rw [show k = 0+1 by omega,d.1 0]
+    rfl
+  rw [eq]
+  exact avoid
+
+theorem FinalDry.trans {h : Hash} {u : MachineState} {m : ℕ}
+    (a : FinalDry h s t n) (b : FinalDry h t u m) : FinalDry h s u (n+m) := by
+  refine ⟨a.run.trans b.run,?_⟩
+  intro k pos le
+  by_cases low : k ≤ n
+  · exact a.away k pos low
+  · rw [show k = k-n+n by omega,a.run.1 (k-n)]
+    exact b.away _ (by omega) (by omega)
+
+end
+
+theorem dryMiss (branches : MissBranches image) (code : Branches image) (l : Height) (s : MachineState) (h : Hash)
     (pc : s.pc = resume l) (ok : s.getReg .x10 = 0) :
-    Dry h s (missed s) 4 := by
+    FinalDry h s (missed s) 4 := by
   have a := code.test l
   have b := code.hit l
   let u := (s.setReg .x6 4).setPC (resume l + 4)
@@ -111,8 +143,28 @@ private theorem dryMiss (branches : MissBranches image) (code : Branches image) 
     change some ((s.setReg .x6 4).setPC (resume l + 16 + signExtend21 off)) = _
     rw [target]
     rfl
-  exact (((Dry.ordinary g load one).trans (Dry.ordinary gu test two)).trans
-    (Dry.ordinary gv test' three)).trans (Dry.ordinary gy (op y rfl) jump)
+  have fa := FinalDry.step (h := h) (Dry.ordinary g load one) (by
+    intro r
+    rw [show u.pc = resume l + 4 from rfl]
+    cases l <;> cases r <;> decide)
+  have fb := FinalDry.step (h := h) (Dry.ordinary gu test two) (by
+    intro r
+    rw [show v.pc = resume l + 12 from rfl]
+    cases l <;> cases r <;> decide)
+  have fc := FinalDry.step (h := h) (Dry.ordinary gv test' three) (by
+    intro r
+    rw [show y.pc = resume l + 16 from rfl]
+    cases l <;> cases r <;> decide)
+  have fd := FinalDry.step (h := h) (Dry.ordinary gy (op y rfl) jump) (by
+    intro r
+    rw [show (missed s).pc = 0x8ce8 from rfl]
+    cases l <;> cases r <;> decide)
+  exact ((fa.trans fb).trans fc).trans fd
+
+#print axioms FinalDry.refl
+#print axioms FinalDry.step
+#print axioms FinalDry.trans
+#print axioms dryMiss
 
 private theorem ownerHeight (r : Row) (owner : failedStage r = .owner) :
     ∃ l : Height, r.caller = resume l := by
@@ -132,14 +184,14 @@ private theorem cutAt {s : MachineState} {f : Stage} {k : ℕ}
     exact ⟨s,Dry.refl,pc,rfl,⟨fun _ _ => rfl,fun _ _ => rfl⟩,fun _ _ => rfl,fun _ _ => rfl⟩
   | zero r pc zero =>
     obtain ⟨l,same⟩ := ownerHeight r owner
-    exact ⟨missed s,dryMiss miss_code branch_code l s h (pc.trans same) zero,
+    exact ⟨missed s,(dryMiss miss_code branch_code l s h (pc.trans same) zero).run,
       rfl,rfl,⟨fun _ _ => rfl,fun _ _ => rfl⟩,fun _ _ => rfl,fun _ _ => rfl⟩
   | refused r pc four base link =>
     obtain ⟨l,same⟩ := ownerHeight r owner
     have beginPath := drySteps (refusal_return (h := h) r pc four base link)
       (r.returns pc four base link)
     have last := dryMiss miss_code branch_code l (returned r s) h same rfl
-    exact ⟨_,beginPath.trans last,rfl,rfl,⟨fun _ _ => rfl,fun _ _ => rfl⟩,fun _ _ => rfl,fun _ _ => rfl⟩
+    exact ⟨_,beginPath.trans last.run,rfl,rfl,⟨fun _ _ => rfl,fun _ _ => rfl⟩,fun _ _ => rfl,fun _ _ => rfl⟩
 
 theorem ownerCutKept (h : Hash) (s : MachineState) (k : ℕ) (cut : RetryCut s .owner k) :
     ∃ t, Prefix image h ownerStop s t (k-45) ∧

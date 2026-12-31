@@ -43,19 +43,26 @@ structure Windows (im : Image) : Prop where
   h5 : CodeAt im 0x725c (window 0x725c 40)
   h6 : CodeAt im 0x7314 (window 0x7314 102)
 
-theorem lift_one {im : Image} (shared : Windows im) {s t : MachineState} {i : Instruction} (ok : Here s)
-    (op : fetch Signer.image s = some i) (step : ordinaryStep s i = some t) :
-    fetch im s = some i ∧ Next t := by
+theorem control {old im : Image} (source : Windows old) (shared : Windows im) {s : MachineState} {i : Instruction} (ok : Here s)
+    (op : fetch old s = some i) :
+    fetch im s = some i ∧ i ≠ .base .ECALL ∧ ∀ t, ordinaryStep s i = some t → Next t := by
   rcases ok with main | aux
   · have orig : Here s := Or.inl main
     simp only [pathPC,decide_eq_true_eq] at main
     rcases main with a|a|a
-    · exact four.step shared.h4 (by decide) a.1 a.2 orig op step
-    · exact five.step shared.h5 (by decide) a.1 a.2 orig op step
-    · exact six.step shared.h6 (by decide) a.1 a.2 orig op step
+    · exact four.control source.h4 shared.h4 (by decide) a.1 a.2 orig op
+    · exact five.control source.h5 shared.h5 (by decide) a.1 a.2 orig op
+    · exact six.control source.h6 shared.h6 (by decide) a.1 a.2 orig op
   · have band : 0x151c ≤ s.pc.toNat ∧ s.pc.toNat < 0x1564 := of_decide_eq_true aux.1
-    exact helper.step shared.div (by decide) band.1 band.2 (Or.inr aux) op step
+    exact helper.control source.div shared.div (by decide) band.1 band.2 (Or.inr aux) op
 
+theorem lift_one {im : Image} (shared : Windows im) {s t : MachineState} {i : Instruction} (ok : Here s)
+    (op : fetch Signer.image s = some i) (step : ordinaryStep s i = some t) :
+    fetch im s = some i ∧ Next t := by
+  obtain ⟨eq,_,next⟩ := control (old := Signer.image) ⟨helper.legacy,four.legacy,five.legacy,six.legacy⟩ shared ok op
+  exact ⟨eq,next t step⟩
+
+#print axioms control
 #print axioms helper
 #print axioms four
 #print axioms five

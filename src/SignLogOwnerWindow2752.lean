@@ -42,11 +42,12 @@ structure Checked (a n : ℕ) : Prop where
   legacy : CodeAt Signer.image (BitVec.ofNat 64 a) (window a n)
   test : checkWords a (window a n) = true
 
-theorem Checked.step {a n : ℕ} (check : Checked a n) {im : Image}
-    (log : CodeAt im (BitVec.ofNat 64 a) (window a n)) {s t : MachineState} {i : Instruction}
+theorem Checked.control {a n : ℕ} (check : Checked a n) {old im : Image}
+    (orig : CodeAt old (BitVec.ofNat 64 a) (window a n))
+    (log : CodeAt im (BitVec.ofNat 64 a) (window a n)) {s : MachineState} {i : Instruction}
     (align : a % 4 = 0) (lower : a ≤ s.pc.toNat) (upper : s.pc.toNat < a+4*n)
-    (ok : Here s) (op : fetch Signer.image s = some i) (step : ordinaryStep s i = some t) :
-    fetch im s = some i ∧ Next t := by
+    (ok : Here s) (op : fetch old s = some i) :
+    fetch im s = some i ∧ i ≠ .base .ECALL ∧ ∀ t, ordinaryStep s i = some t → Next t := by
   have aligned : s.pc.toNat % 4 = 0 := by
     unfold fetch at op
     split at op
@@ -61,17 +62,32 @@ theorem Checked.step {a n : ℕ} (check : Checked a n) {im : Image}
   have pc : s.pc = BitVec.ofNat 64 a + BitVec.ofNat 64 (4*j) := by
     rw [← eq,BitVec.ofNat_add]
   have word : (window a n)[j]? = some (window a n)[j] := List.getElem?_eq_getElem len
-  have dec := (CodeAt.fetch_at check.legacy j _ word s pc).symm.trans op
+  have dec := (CodeAt.fetch_at orig j _ word s pc).symm.trans op
   refine ⟨(CodeAt.fetch_at log j _ word s pc).trans dec,?_⟩
   have test := checkWords_at check.test word
   rw [checkWord,dec,eq] at test
   cases e : classify i with
   | none => simp [e] at test
   | some m =>
+    refine ⟨?_,?_⟩
+    · intro ec
+      subst i
+      change (none : Option Micro) = some m at e
+      contradiction
+    intro t step
     apply ok.next (m := m)
     · simpa [e] using test
     · rw [classify_sound e] at step
       exact step
 
+theorem Checked.step {a n : ℕ} (check : Checked a n) {im : Image}
+    (log : CodeAt im (BitVec.ofNat 64 a) (window a n)) {s t : MachineState} {i : Instruction}
+    (align : a % 4 = 0) (lower : a ≤ s.pc.toNat) (upper : s.pc.toNat < a+4*n)
+    (ok : Here s) (op : fetch Signer.image s = some i) (step : ordinaryStep s i = some t) :
+    fetch im s = some i ∧ Next t := by
+  obtain ⟨eq,_,next⟩ := check.control check.legacy log align lower upper ok op
+  exact ⟨eq,next t step⟩
+
+#print axioms Checked.control
 #print axioms Checked.step
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

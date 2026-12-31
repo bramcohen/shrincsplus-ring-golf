@@ -15,35 +15,6 @@ set_option maxRecDepth 24000
 set_option maxHeartbeats 2600000
 variable {s t : MachineState} {n c : ℕ}
 
-/- ReaderPhysicalUnique2752.md. No positive prefix of the packing suffix
-can reach another successful owner return. -/
-private structure FinalDry (h : Hash) (s t : MachineState) (n : ℕ) : Prop where
-  run : Dry h s t n
-  away : ∀ k, 0 < k → k ≤ n → ¬ Typed (Issue.observe image h ownerStop k s).1
-
-private theorem FinalDry.refl (h : Hash) (s : MachineState) : FinalDry h s s 0 :=
-  ⟨Dry.refl,fun _ a b => False.elim (by omega)⟩
-
-private theorem FinalDry.step {h : Hash} (d : Dry h s t 1)
-    (avoid : ∀ l, t.pc ≠ OwnerPath.resume l) : FinalDry h s t 1 := by
-  refine ⟨d,?_⟩
-  intro k pos le
-  have eq : (Issue.observe image h ownerStop k s).1 = t := by
-    rw [show k = 0+1 by omega,d.1 0]
-    rfl
-  rw [eq]
-  rintro ⟨l,_,_,_,_,_,entry,_⟩
-  exact avoid l entry.pc
-
-private theorem FinalDry.trans {h : Hash} {u : MachineState} {m : ℕ}
-    (a : FinalDry h s t n) (b : FinalDry h t u m) : FinalDry h s u (n+m) := by
-  refine ⟨a.run.trans b.run,?_⟩
-  intro k pos le
-  by_cases low : k ≤ n
-  · exact a.away k pos low
-  · rw [show k = k-n+n by omega,a.run.1 (k-n)]
-    exact b.away _ (by omega) (by omega)
-
 private theorem stripAvoid (ok : Issue.Pack.Safe t ∨ t.pc = 0x74ac) :
     ∀ l, t.pc ≠ OwnerPath.resume l := by
   intro l eq
@@ -54,7 +25,7 @@ private theorem stripAvoid (ok : Issue.Pack.Safe t ∨ t.pc = 0x74ac) :
   · rw [eq] at pc
     cases l <;> exact absurd pc (by decide)
 
-private theorem nextAvoid (ok : Next t) : ∀ l, t.pc ≠ OwnerPath.resume l := by
+theorem nextAvoid (ok : Next t) : ∀ l, t.pc ≠ OwnerPath.resume l := by
   rcases ok with (main | ⟨aux,_⟩) | safe | reject
   · intro l eq
     rw [eq] at main
@@ -67,7 +38,7 @@ private theorem nextAvoid (ok : Next t) : ∀ l, t.pc ≠ OwnerPath.resume l := 
     rw [eq] at reject
     cases l <;> exact absurd reject (by decide)
 
-private theorem dryDispatch (code : Branches image) (l : Height) (s : MachineState) (h : Hash)
+theorem dryDispatch (code : Branches image) (l : Height) (s : MachineState) (h : Hash)
     (pc : s.pc = OwnerPath.resume l) (ok : s.getReg .x10 = 1) :
     FinalDry h s (dispatched l s) 3 := by
   have a := code.test l
@@ -225,14 +196,18 @@ theorem noLaterTyped (h : Hash) (typed : Typed s) (k : ℕ) (pos : 0 < k) :
   obtain ⟨x,n,beginPath,_,pc,ok⟩ := dryPath log_layout typed h
   have run := beginPath.trans (dryTail tail_code pc ok)
   by_cases le : k ≤ n+3
-  · exact run.away _ pos le
+  · rintro ⟨l,_,_,_,_,_,entry,_⟩
+    exact run.away _ pos le l entry.pc
   · have done : Endpoint image ownerStop (packedState x) :=
       .inr ⟨packed_fetch tail_code x,rfl⟩
     have avoid := run.away (n+3) (by omega) le_rfl
     rw [run.run.1.finish done le_rfl] at avoid
     rw [run.run.1.finish done (by omega : n+3 ≤ k)]
-    exact avoid
+    rintro ⟨l,_,_,_,_,_,entry,_⟩
+    exact avoid l entry.pc
 
+#print axioms nextAvoid
+#print axioms dryDispatch
 #print axioms noLaterTyped
 
 theorem packed (h : Hash) (s : MachineState) (typed : Typed s) :
