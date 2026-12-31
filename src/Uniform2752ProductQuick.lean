@@ -1,5 +1,5 @@
 import Uniform2752ProductNative
-import Uniform2752ProductPacked
+import Uniform2752ProductPadding
 
 namespace Uniform2754.ChainDetailed.Product.Generated
 open Uniform2754.ChainCompact Short2755.Primary.RootGame
@@ -9,7 +9,7 @@ open Uniform2754.ChainDetailed.Product.SharedEBank
 open Uniform2752ProductFold (row)
 set_option autoImplicit false
 set_option maxHeartbeats 3000000
-open Uniform2752ProductBorrow (decreasing anti enough step anti_eq step_eq)
+open Uniform2752ProductBorrow (decreasing anti enough step anti_eq step_eq pads originalPads pads_eq)
 
 def quickWell (q : ℕ) (sBank : NatBank) (j : ℕ) (b : PairBank) (rnk : ℕ) : Bool :=
   let s := getState sBank rnk
@@ -17,9 +17,7 @@ def quickWell (q : ℕ) (sBank : NatBank) (j : ℕ) (b : PairBank) (rnk : ℕ) :
     let tp := b.get rnk
     decide (tp.1 < R144) &&
     (decreasing tp || anti tp) &&
-    (List.range 72).all (fun k =>
-      decide (fieldAt 144 tp.2 k =
-        pairLane tp (if k < 4 then 0 else min 48 (k - 3))))
+    (pads tp || originalPads tp)
   else true
 
 def quickStep (q u capN : ℕ) (rad : ℕ → ℕ → ℕ → ℕ) (quota : ℕ → List (ℕ × ℕ × ℕ))
@@ -54,7 +52,7 @@ def quickTests (q u : Nat) (A : Nat → PairBank) : Bool :=
 
 theorem well_exact : quickWell = checkWellFormedAt := by
   funext q S j A i
-  simp only [quickWell, anti_eq] <;> rfl
+  simp only [quickWell, anti_eq, pads_eq] <;> rfl
 
 theorem step_exact : quickStep = checkStepAt := by
   funext q u n R Q S E o m j A B i
