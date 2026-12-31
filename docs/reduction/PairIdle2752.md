@@ -130,3 +130,48 @@ model. Changing the partition calls for a fresh screen.
 The model omits unpriced work and assumes the body distribution
 above. WB360 leaves less than 623 wall seconds even at the lower
 bound. The empirical TR7 estimate already exceeds 72000 CPU s.
+
+## How much CPU can fit?
+
+Vary total CPU in increments of 0.01 s while holding 9.40 s
+per launch fixed. For n bundles with total price c in hundredths
+of a second, give weight x the scaled duration
+
+    940 × 18111 + (c − 940n) × x.
+
+This is a sensitivity analysis. In particular the direct timing
+of a bundle could differ even if its total work estimate is right.
+
+| Plan | Constructive through CPU s | Impossible from CPU s |
+|---|---:|---:|
+| WB360 | 69280.82 | 69301.82 |
+| WB378 | 68584.59 | 69286.82 |
+
+The two tests are monotone. Earlier finishes follow inductively
+when durations decrease in the ordered recurrence. For a fixed
+certificate A,B the doubled wall lower bound is total + w(A)
+− w(B). The duration coefficients are 2 on A, 0 on B and 1
+elsewhere. They are nonnegative, even when the maximizing sets
+change. Thus binary search with a strict ten-hour deadline is
+valid for both tests. On WB360 the constructive boundary has
+scaled finish 65199593048 below 65199600000. At 69301.82 CPU s
+the doubled lower bound 130399216204 exceeds 130399200000.
+The unresolved interval spans less than 21 CPU seconds between
+the last constructive and last cut-feasible prices. Neither
+threshold licenses omission of extra work.
+
+Here are the same bounds applied to WT6–7 in WholeTime2752 at
+e05ab6760 and TR8–10 in NonceTimeRefresh2752 at 5c497794a with the
+WB360 plan. The latter rows include the selected section 6 cuts
+once. All wall intervals round outwards in seconds.
+
+| Inventory | CPU s | Wall interval |
+|---|---:|---:|
+| WT6 | 67676.08 | 35154–35165 |
+| WT7 | 76768.17 | 39883–39897 |
+| TR8 C56 | 70663.41 | 36708–36720 |
+| TR8 C60 | 71766.52 | 37282–37294 |
+| TR9 C56 | 70374.33 | 36557–36570 |
+| TR9 C60 | 71477.44 | 37131–37144 |
+| TR10 C56 | 67766.11 | 35201–35212 |
+| TR10 C60 | 68869.22 | 35774–35786 |

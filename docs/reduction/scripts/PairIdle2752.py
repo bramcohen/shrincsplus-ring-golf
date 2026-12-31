@@ -123,10 +123,36 @@ def report(n, stem):
                 else:
                     hi = mid
             print(n,'necessary bytes',caps[hi],caps[hi]/2**30)
-        end = {}
-        for i in sorted(range(n),key=start.__getitem__):
-            end[i] = times[i]+max((end[j] for j in end if stop[j]<=start[i]),default=0)
-        upper = max(end.values())
+        order = sorted(range(n),key=start.__getitem__)
+        before = [[j for j in order if stop[j]<=start[i]] for i in range(n)]
+        def ordered(durations):
+            end = {}
+            for i in order:
+                end[i] = durations[i] + max((end[j] for j in before[i]),default=0)
+            return max(end.values())
+        upper = ordered(times)
+        if n in (360,378):
+            def price(cents):
+                return [940*sum(work)+(cents-940*n)*x for x in work]
+            def lower(durations):
+                return sum(durations)+bound(pair,durations)[0]
+            def last_pass(test,threshold):
+                lo,hi = 940*n,7200000
+                assert test(price(lo))<threshold<=test(price(hi))
+                while hi-lo>1:
+                    mid = (lo+hi)//2
+                    if test(price(mid))<threshold:
+                        lo = mid
+                    else:
+                        hi = mid
+                return lo
+            safe = last_pass(ordered,36000*scale)
+            possible = last_pass(lower,72000*scale)
+            print(n,'CPU cents',safe,possible,'checks',ordered(price(safe)),lower(price(possible+1)))
+            if n==360:
+                for cents in [6767608,7676817,7066341,7176652,7037433,7147744,6776611,6886922]:
+                    w = price(cents)
+                    print(n,cents,'interval',lower(w)//(2*scale),-(-ordered(w)//scale))
         assert total+idle<=2*upper
         print(n,'ordered',upper,upper/scale)
         print(n,'TR6',total, idle, scale, 'wall', (total+idle)/(2*scale),
