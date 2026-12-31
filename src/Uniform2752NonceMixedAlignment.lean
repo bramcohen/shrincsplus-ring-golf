@@ -58,17 +58,18 @@ open OracleComp Uniform2754.Compiler
 open Uniform2754.Menu.Transport.QueueSite
 open Uniform2754.Menu.Transport.QueueSite.Layout
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
 open CappedWriter (size)
 open Channel Channel.Live Installed
 open _root_.Alias29.U2754.Images
 attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
-theorem activeAlignment {V : Type} {d : Menu V} {S : Loc → BitVec 256} {h : Hash}
+theorem activeAlignment {V : Type} {d : Installed.Menu V} {S : Loc → BitVec 256} {h : Hash}
     {G : ReaderGateP size Empty V} {D : Finset Query}
     (paid : r.ForPaid x) (real : r.Realized x.sk x.h)
     (start : LocalSeek x.p (Payment.result x .ht0).2.2 b)
     (high : Stores.Menu.High (initialState legacy2752 .sign input) b)
-    (a : Attached d S h x.sk G) (keep : Keeps G D x.h) (hb : Bank.book ⊆ D)
+    (a : Installed.Attached d S h x.sk G) (keep : Installed.Keeps G D x.h) (hb : Bank.book ⊆ D)
     (fixed : DirectGate.Fixed d)
     (ok : Ordered.observed x.p (ordinaryZeros S h x.p) h b U = some e)
     (seen : ∀ o t i, e.present o t i → ExaminedRank d S h x.p o t i) :
