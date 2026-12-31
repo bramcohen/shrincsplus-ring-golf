@@ -26,6 +26,7 @@ if '--direct' in sys.argv:
         return sum(int(subprocess.check_output(['git','cat-file','-s',
             ref+':src/'+prefix+n+'.lean'])) for n in names.split())
     parts=' '.join(f'Tables{i}P{j}' for i,n in enumerate((3,6,3)) for j in range(1,n+1))
+    print('diff',measure('02751b106','SearchDiffProposal2752 '+' '.join('Alias29Diff'+str(i) for i in range(8))))
     print('low',measure('93328f60f',parts+' TripleReplay','Uniform2752Low'))
     print('words',measure('55ad2c65f','Alias29JointCarry Alias29JointDefinitions Alias29ColumnFamilyTopWire Uniform2752FinalPExtMeterRates VerifierLayerWire'))
     print('leaves',measure('952daf053','Alias29SrLeafValues Alias29SrStable'))
@@ -57,7 +58,7 @@ rows=[
 ]
 for name,n in [('Tree',3955236),('Programs',11176301),('Reduction',7299387),
                ('Support',950431),('Assembly',161129)]:
-    change={'Tree':3218-30973-1968165+83934,
+    change={'Tree':3218-30973-1968165+83934-sum([26621,53649,28503,58235,20115,21214,21989,62320])+46164,
             'Programs':-6684-159036+18741-128851+4056,
             'Support':-19442-42192,
             'Reduction':-209880+35569-113270+15159-127728-37898-35522+205-5580+7483+2471+6528-5297-6079-3674+9965-74170+13584-70646+4063-79568+30773-34857+63506-117419+26382-37806}
