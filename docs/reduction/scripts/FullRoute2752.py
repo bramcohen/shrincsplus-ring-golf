@@ -21,6 +21,16 @@ if '--recount' in sys.argv:
           sum(a[f][1] for f in changed if f in a),sum(b[f][1] for f in changed))
     sys.exit()
 
+if '--direct' in sys.argv:
+    def measure(ref, names, prefix=''):
+        return sum(int(subprocess.check_output(['git','cat-file','-s',
+            ref+':src/'+prefix+n+'.lean'])) for n in names.split())
+    print('trio',measure('9f2138d9b','LatestWide FaceWide ModelFinish Extensions ExtensionSplit TwinJoint'))
+    print('nonce',measure('144905187','PoolScope TopStep ReturnChoice ReturnPack ReturnRelation Allowance ReaderInputs','Uniform2752Nonce'))
+    print('reader',measure('cca222e11','ReaderResidual2752 ReaderPopSuppliers2752'))
+    print('tickets',measure('5e33aa9c9','OrderedTickets Suffix','Uniform2752Interior'))
+    sys.exit()
+
 gate=2**25
 before=74664543-13554137-2955022
 assert before==58155384
@@ -29,7 +39,7 @@ rows=[
     ('Chain',5436413,1475156,1475156),
     ('Product',5515114,2031433-61971,1711840),
     ('Retained',3637490,845345,1294379),
-    ('Interior',1583554,1583554-215376+65286-576341+1809+10436+19067+13544-98669+42438+3499+1114+3444+1442+1440+1191+4896,666321),
+    ('Interior',1583554,1583554-215376+65286-576341+1809+10436+15857+13537-98669+42438+3499+1114+3444+1442+1440+1191+4896,666321),
     ('First',1874430,1874430-138888+45527+2268+913,1017303),
     ('History',1613817,1613817-28238+5172+3396,952501),
     ('Gap',848793,848793-401259+140513+2652+955,597820),
@@ -40,7 +50,7 @@ rows=[
 for name,n in [('Tree',3955236),('Programs',11176301),('Reduction',7299387),
                ('Support',950431),('Assembly',161129)]:
     change={'Tree':3218-30973,
-            'Reduction':-37898-35522+205-5580+7483+2471+6528-5297-6079-3674+9965-74170+13584-70646+4063-79568+986-5945}
+            'Reduction':-37898-35522+205-5580+7483+2471+6528-5297-6079-3674+9965-74170+13584-70646+4063-79568+30773-34857+63506-117419+26382-37806}
     rows.append((name,n,n+change.get(name,0),n))
 for row in rows:
     print(*row)

@@ -1,10 +1,10 @@
 # Full route after the nine fold trials
 
-**The current conditional route is 40,552,938 B, or 6,998,506 B over
+**The current conditional route is 40,485,259 B, or 6,930,827 B over
 32 MiB.** Meeting every original [FoldPlan](FoldPlan2752.md) target
 would still leave 6,164,407 B to save. With the measured source substitutions
 below, matching the accepted shell would still leave
-3,287,104 B to save.
+3,283,887 B to save.
 
 The first six lines reconcile the input to the allocation. Sum only
 the rows between the allocation line and the total. All sizes are B.
@@ -24,7 +24,7 @@ column measures a linked submission.
 | 2 [Chain](ChainStatus2752.md) | 5,436,413 | 1,475,156 | 1,475,156 | Design allowance only |
 | 3 [FinalP and ProductScalar](ProductGroups2752.md) | 5,515,114 | 1,969,462 | 1,711,840 | Rank trial plus mask cut |
 | 4 [Retained arithmetic, donor and rank](RetainedSupply2752.md) | 3,637,490 | 845,345 | 1,294,379 | Generated source and helpers measured, substitution conditional |
-| 5 InteriorBand and InteriorFold | 1,583,554 | 862,774 | 666,321 | Pool and scaled adapter, conditional |
+| 5 InteriorBand and InteriorFold | 1,583,554 | 859,557 | 666,321 | Pool and scaled adapter, conditional |
 | 6 LargeFirst and HighSource | 1,874,430 | 1,784,250 | 1,017,303 | Book proposals and shared decoder |
 | 7 OrdinaryHistory and OutsideTriple | 1,613,817 | 1,594,147 | 952,501 | Edge replacement and history helper |
 | 8 IncompleteD and LatePrefix | 848,793 | 591,654 | 597,820 | Packed ranks and two helpers |
@@ -33,11 +33,11 @@ column measures a linked submission.
 | Shared fold proofs | 0 | 272,971 | 272,971 | New allowance counted once |
 | Tree and search | 3,955,236 | 3,927,481 | 3,955,236 | Smaller mask core |
 | Programs | 11,176,301 | 11,176,301 | 11,176,301 | Held |
-| Reduction shell | 7,299,387 | 7,020,293 | 7,299,387 | Shell trials including 1,246,076 unwritten |
+| Reduction shell | 7,299,387 | 6,955,831 | 7,299,387 | Shell trials including 1,246,076 unwritten |
 | Support | 950,431 | 950,431 | 950,431 | Held |
 | Assembly | 161,129 | 161,129 | 161,129 | Includes allowances |
-| **Full route** | **58,155,384** | **40,552,938** | **39,718,839** | Conditional |
-| **Above 33,554,432** | **24,600,952** | **6,998,506** | **6,164,407** | Conditional |
+| **Full route** | **58,155,384** | **40,485,259** | **39,718,839** | Conditional |
+| **Above 33,554,432** | **24,600,952** | **6,930,827** | **6,164,407** | Conditional |
 
 ## Conditional changes since the first four designs
 
@@ -53,13 +53,15 @@ helper reuse. No μG or build-time credit.
   dfd1a2fcb and 1,442 for [grants](InteriorShares2752.md) 518f03380.
   At 13f413ef6 charge 1,440 for the grant consumer, 1,191 for the
   concrete proposal and 4,896 for the share word.
-  Replace the earlier 10,565 pool allowance by 44,856. Against
+  Replace the earlier 10,565 pool allowance by 41,639. Against
   13f413ef6 the eight edits through 1a647b632 cost 1,809 net.
   [Draw rate](InteriorDrawRate2752.md), MenuTrace, FrontQuote and
-  FrozenQuote (15c95e212) cost 10,436. PrefixBill, OrderedPool,
+  FrozenQuote (15c95e212) cost 10,436. OrderedPool,
   [OrderedTickets](InteriorOrderedTickets2752.md), BandLinearRow,
-  PlainPrefix and ShiftRows (d3a9074ff) cost 19,067. Suffix, SuffixFlag,
-  SuffixBlock and [CutRead](InteriorCutRead2752.md) cost 13,544.
+  PlainPrefix and ShiftRows (d3a9074ff) cost 15,857 with
+  [direct payment](InteriorDirectMembers2752.md) at 5e33aa9c9 excluding
+  the optional PrefixBill. Suffix, SuffixFlag,
+  SuffixBlock and [CutRead](InteriorCutRead2752.md) cost 13,537.
   Concrete member witnesses and final wiring remain unpriced. Exclude the optional [fallback](InteriorSeparate2752.md).
 * 6. [FirstBook](FirstBook2752.md) replaces 138,888 by 45,527.
   Charge the 913 B decoder at 0f0858b95 once across stages
@@ -80,13 +82,25 @@ In this scenario, replace the previous planned charges by the new
 raw files. Require successful validation and no independent need
 for the displaced proofs. No credit for the header trial or removing the conflicting reader roots.
 
-* [Trio](TrioReuse2752.md) c666ba424 replaces 5,945 by 986 if the
-  two narrower finishes are optional.
+* [Dependent Trio estimates](TrioFaceOnly2752.md) 9f2138d9b replace
+  34,857 by 30,773 across the six clients and two optional finishes.
+  Use this instead of the previous 4,959 saving. It charges all four
+  callers at their actual new sizes.
+* [Direct receipts](NonceDirectCut2752.md) 144905187 replace 117,419
+  by 63,506. This counts 31 folded files plus Allowance and ReaderInputs
+  against the five bodies and those two consumers. Retain GrantCount,
+  GrantSource, VectorCount and the physical trial allowance pending
+  final reachability. No other header or selector discount. The
+  2,031-byte readout specialization b4b025ae2 consumes part of the
+  existing section 4 estimate. Keep that estimate in full.
 * [One path](ReaderOnePath2752.md) b1b3122f5 saves 35,522 B across
   seven files. Also charge the 205 B increase for an off-plan caller.
   [Gate conversion](ReaderGateFold2752.md) e865aa370 saves 5,580 more
   in Population. Replace 15,050 by 16,482 in GateOff, GridP and Place.
   The incremental change is a saving of 4,148.
+  [Direct residual](ReaderDirectResidual2752.md) cca222e11 replaces
+  32,440 already charged for Residual plus 5,366 for PopSuppliers
+  by 26,382, assuming the alternative marker proof is optional.
 * [Transport](TransportTagged2752.md) 942aeba0a saves 10,167 raw
   bytes across eight modules excluding the optional budget. At 19,595
   versus 17,435 planned this still needs 2,160 further savings to fit.
@@ -110,15 +124,18 @@ graph](PrivateReach2752.md). Only a fresh reachable closure can price
 their incremental contribution. No separate cut for old profile
 literals, Fusion, selection witnesses, minification or pruning is added.
 Holding Chain instead of assuming its design allowance raises the
-current gap to 10,959,763 B. Spending the unused Front allowance would
+current gap to 10,892,084 B. Spending the unused Front allowance would
 add another 170,657 B. Compare [roles](RoleComparison2752.md) on the
 same basis before replacing the shell figure.
 
 Run `python3 -I -B docs/reduction/scripts/FullRoute2752.py`. The 19
 lines have SHA256
-`e54b7b039db4666d9fadc1fc4f9be05e260eb69b94a3bc651441bf9953c20258`.
+`c66238ca90ca4297768f819864ffd071b6e10d182a6f57cf4027b4259ac8d27b`.
 With the Git trees present, append `--recount` for Int3 or
 `--recount --int3b` for the subsequent 86 additions and 13 edits.
 Use `--recount --int3c` for c1134dff0, changing only the scalar E
 wrapper to the eight imports at 6e0acc182. Its cut dependencies
 were already on the integration branch and in the forecast.
+
+Use `--direct` for the four recent Git size checks. See the separate
+[unwritten interfaces](ShellInterfaces2752.md) for design limits.
