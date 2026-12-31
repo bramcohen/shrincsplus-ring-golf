@@ -2187,3 +2187,29 @@ with paidSplitForward recovered by projection.
 ReaderInstalledReceiptSelect through ReaderInstalledReceiptSplit now
 carry the model order and derive paidOrdered. The previous interface
 paidSplitForward follows by projection. Verification pending.
+
+## 52. Recover a winning order from any returned offer
+
+```lean
+theorem ReturnedOffer.paidOrder (out : ReturnedOffer x v t) : PaidOrder x
+```
+
+Use the endpoint comparison of ReaderPhysicalHit2752. Preserve the
+selected offer and unpack the outer ring cut. The selected witness
+gives Typed at the physical return, hence a dry pack to an issued
+endpoint. Prepend the two pieces of the given split and the front
+prefix, obtaining a complete run from the cut. From the very same
+cut apply firstSeeksForward and §40, then the strengthened receipt
+of §51. Its successful case already supplies PaidOrder. A retry
+extends via ownerCut to an endpoint at 0x8ce8. Prefix.finish at the
+sum of the two lengths makes the endpoints identical, contradicting
+log_not_issued. This extracts a fact about x alone. It needs no
+equality between the two existential front witnesses.
+
+For any trial w and message m with top scan pair, suppose x has that
+key and message, x.p = p and a returned offer. If x.h = w.h or
+x.h = firstHash w.sk m w.h x.a, then OrderAt w m pair p. Identify
+the root pair by top scan determinism (using §47 in the second case).
+The selected predicate in Paid gives the pick. Transport both parts
+of PaidOrder by §48 in the second case and keep the actual salt and
+digest. No equality of startup states across messages is asserted.
