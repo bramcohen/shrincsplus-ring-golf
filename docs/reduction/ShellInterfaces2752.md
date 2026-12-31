@@ -87,8 +87,10 @@ elsewhere and do not imply linked savings. All ceilings still apply.
 | 5.9 | 4,106 | 7,894 | ef8f0414e |
 | 5 ranks and observations | 191,886 | pooled | e4b11afe7 to 5748845e0 |
 | 5 traced comparison | 291,829 | pooled | 5748845e0 to f5eb03ca3 |
-| 9 | 3,379 | 61,621 | 48f281f1c |
-| Partial total | 602,583 | −50,583 | Already over all ceilings combined before section 2 |
+| 9 shared gate | 3,379 | 8,621 | 48f281f1c |
+| 9.3 | 5,447 | 553 | f5eb03ca3 to 599254744 |
+| 9.4 | 6,615 | 16,385 | 599254744 to c8962d076 |
+| Partial total | 614,645 | −62,645 | Already over all ceilings combined before section 2 |
 
 The first line includes the 35 byte reduction in ReaderMeasureDescent
 against 09fb8e3a4 for reusing the existing carry. The owner and
@@ -112,3 +114,30 @@ at 0ed8bff50 costs 4,625 B and raises that gap to 1,295,760 B.
 This still needs a physical proof of pooled stability. Do not assume this is a final cost. Reconcile shared
 payment work with its producer allocation and measure the integrated
 imports. No unmeasured row is certified to fit.
+
+## Issued comparison progress
+
+The partial section 9 total is 15,441, leaving 49,559 before
+any cost for 9.2, 9.5 and remaining proofs. Zero in the script
+means unmeasured. The branch sources below are pending validation.
+Keep the original stage counts as a frozen coverage snapshot.
+
+* For 9.3.2 the common row is already available in Receipt.Shared.row.
+  [IssuedRoots](IssuedRoots2752.md) at 2021458f8 exposes both calls,
+  the common row and guard for the issued alternative to 9.3.1.
+  [IssuedPaths](IssuedPaths2752.md) at 599254744 supplies
+  related_observed for 9.3.3 and togetherDown and pairedWords for
+  9.3.4. It requires replay at corresponding memory locations.
+* For 9.4.1 and 9.4.2.2 use [SelectedResidue](SelectedResidue2752.md)
+  at 5efca5964. It assumes the two successful selections on each
+  side. For 9.4.3.6–7 use [MixedControl](MixedControl2752.md) at
+  17ecd2385, retaining the suffix, typed return and realization
+  premises. For 9.4.4 [IssuedUnique](IssuedUnique2752.md) at c8962d076
+  gives the uniqueness criterion. Its equalPacked duplicates the
+  elementary sameTicket argument at 48f281f1c. Both are charged.
+* The 1,652 B helper used in the IssuedRoots overlay is in 9.3
+  here. Subtract only once. If the other ceilings hold, section 5
+  stops at the measured partial total and the 48 files can be
+  removed, the gap would be 1,111,097 B before reconnections.
+  This subtracts 180,038 from 1,291,135. It assumes the helpers
+  fit inside the unchanged section 9 ceiling.
