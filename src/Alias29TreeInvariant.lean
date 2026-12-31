@@ -86,7 +86,7 @@ theorem Inv.move (h : Inv m sk s t i xs) (r : Regs m i u) (f : Fixed m t u) (c :
     have b := range (show j < 412 by have := h.len;have := h.bound;omega)
     have a := h.leaves j hj
     unfold stored address at *
-    refine ⟨(c _ ?_ ?_).trans a.1,(c _ ?_ ?_).trans a.2.1,(c _ ?_ ?_).trans a.2.2⟩ <;> natw <;> omega
+    refine ⟨(c _ ?_ ?_).trans a.1,(c _ ?_ ?_).trans a.2.1,(c _ ?_ ?_).trans a.2.2⟩ <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega
 #print axioms start
 #print axioms Inv.move
 end Alias29.Images.Tree

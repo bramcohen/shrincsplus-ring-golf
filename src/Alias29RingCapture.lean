@@ -63,7 +63,7 @@ theorem sibling (hp : s.pc = pc 193) (w : s.getReg .x30 = BitVec.ofNat 64 a)
     have f := run 194 3 setSib (by decide) _ p (by
       have ww : (checkSib.res.toState s).getReg .x30 = BitVec.ofNat 64 a := w
       obtain ⟨i,j⟩ := v
-      rp setSib.res
+      simp only [Result.toState_getMem,Result.obligs,Oblig.all,Oblig.holds,Addr.eval,E.eval,BinOp.eval, Result.toState_getReg,RegFile.get,memEval,setSib.res,and_true,true_and]
       simp only [checkSib.res,E.eval,w,bv_ofNat_add,BitVec.add_zero]
       exact ⟨Pre.accN0 (by omega) (by omega),Pre.accN0 (by omega) (by omega),Pre.accN0 (by omega) (by omega)⟩)
     refine ⟨_,_,e.trans f,by decide,rfl,?_,valueWrite b v ?_⟩

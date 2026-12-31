@@ -106,7 +106,7 @@ theorem cf_save {image : Image} {p : Word} (hc : CodeAt image p coefsC) (s : Mac
   obtain ⟨hs1, hs2, hs3⟩ := hsp
   have s1 := symRun_reloc cfSymA1 cfIndA1 (by have h := CodeAt.sub hc 0 13 (by decide); rwa [show p + BitVec.ofNat 64 (4 * 0) = p from BitVec.add_zero p] at h) s hpc (by
     simp only [Result.obligs, cfSymA1.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> lane_acc)
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> (apply accessValid_of_nat <;> simp only [wadd, wof] <;> omega))
   have hd : BitVec.ofNat 64 H - BitVec.ofNat 64 g * 12#64 = BitVec.ofNat 64 (H - 12 * g) := by
     apply BitVec.eq_of_toNat_eq
     simp only [BitVec.toNat_sub, BitVec.toNat_mul, BitVec.toNat_ofNat]
@@ -125,7 +125,7 @@ theorem cf_save {image : Image} {p : Word} (hc : CodeAt image p coefsC) (s : Mac
     have h0 := hm _ (List.mem_singleton_self _)
     simp only [stk] at h0
     simp only [cfSymA1.res, List.mem_cons, List.not_mem_nil, or_false] at hkv
-    rcases hkv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [Addr.eval, E.eval] <;> lane_ne
+    rcases hkv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [Addr.eval, E.eval] <;> (intro h; replace h := congrArg BitVec.toNat h; simp only [wadd, wof] at h; omega)
   have p1 : (cfSymA1.res.st.toState s (cfSymA1.res.pc.eval s + (p - 0x1000#64))).pc = p + BitVec.ofNat 64 (4 * if H - 12 * g < 12 then 14 else 13) := by
     have e : (BitVec.ofNat 64 (H - 12 * g)).ult 12#64 = decide (H - 12 * g < 12) := by
       rw [bv_ult_eq, bv_ofNat_toNat_of_lt (by omega)]; rfl
@@ -163,7 +163,7 @@ theorem cf_init {image : Image} {p : Word} (hc : CodeAt image p coefsC) (s : Mac
     replace h := congrArg BitVec.toNat h; simp only [wadd, wof] at h; omega
   have s1 := symRun_reloc cfSymA3 cfIndA3 (CodeAt.sub hc 14 25 (by decide)) s hpc (by
     simp only [Result.obligs, cfSymA3.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, h14]
-    exact ⟨hA 24 (by decide), hA 16 (by decide), by lane_acc⟩)
+    exact ⟨hA 24 (by decide), hA 16 (by decide), by (apply accessValid_of_nat <;> simp only [wadd, wof] <;> omega)⟩)
   have e6 : BitVec.ofNat 64 m <<< 6 = BitVec.ofNat 64 (32 * (2 * m)) := by
     rw [bv_shl_ofNat_eq m 6 (by decide) (by omega)]; congr 1; omega
   generalize hq1 : cfSymA3.res.pc.eval s + (p + BitVec.ofNat 64 (4 * 14) - 0x1000#64) = q1 at *
@@ -189,7 +189,7 @@ theorem cf_init {image : Image} {p : Word} (hc : CodeAt image p coefsC) (s : Mac
     have h2 := hm _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))
     simp only at h1 h2
     simp only [cfSymA3.res, List.mem_cons, List.not_mem_nil, or_false] at hkv
-    rcases hkv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [Addr.eval, E.eval, h14] <;> lane_ne
+    rcases hkv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [Addr.eval, E.eval, h14] <;> (intro h; replace h := congrArg BitVec.toNat h; simp only [wadd, wof] at h; omega)
 
 /-- Restores the registers and returns. -/
 theorem cf_exit {image : Image} {p : Word} (hc : CodeAt image p coefsC) (s0 s : MachineState) (hpc : s.pc = p + BitVec.ofNat 64 (4 * 70)) (hsp : StackOK s0 80)
@@ -201,7 +201,7 @@ theorem cf_exit {image : Image} {p : Word} (hc : CodeAt image p coefsC) (s0 s : 
   obtain ⟨w1, w9, w18, w19, w20, w21, w22, w23⟩ := hS
   have s1 := symRun_reloc cfSymE cfIndE (CodeAt.sub hc 70 9 (by decide)) s hpc (by
     simp only [Result.obligs, cfSymE.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, h2]
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> lane_acc)
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> (apply accessValid_of_nat <;> simp only [wadd, wof] <;> omega))
   generalize hq1 : cfSymE.res.pc.eval s + (p + BitVec.ofNat 64 (4 * 70) - 0x1000#64) = q1 at *
   have v1 : ∀ r ∈ [Reg.x1, .x2, .x9, .x18, .x19, .x20, .x21, .x22, .x23], (cfSymE.res.st.toState s q1).getReg r = s0.getReg r := by
     intro r hr

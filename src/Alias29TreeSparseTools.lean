@@ -163,10 +163,6 @@ theorem frR {r : Result} {cl : List Reg} (h : regFilePreserved cl r.st.regs = tr
   ⟨SymState.regsPreserved h s _, fun a _ => SymState.memEq_of_nil hm s _ a⟩
 
 open Lean.Parser.Tactic in
-/-- Evaluate the registers, checks and jumps of a block; addresses become sums of numbers. -/
-macro "ev " "[" xs:simpLemma,* "]" : tactic =>
-  `(tactic| simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get,
-    BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, $xs,*])
 
 theorem Nd.w0 {a b : Nat} {nd : Node} (h : Nd s a nd) (e : b = a) : s.getMem (BitVec.ofNat 64 b) = nodeLo0 nd := e ▸ h.1
 theorem Nd.w1 {a b : Nat} {nd : Node} (h : Nd s a nd) (e : b = a + 8) : s.getMem (BitVec.ofNat 64 b) = nodeLo1 nd := e ▸ h.2.1

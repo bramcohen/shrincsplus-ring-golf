@@ -46,7 +46,7 @@ theorem leafTail_spec {image : Image} {T : TreeEnt} {pad : Word} (hT : TreeLayou
     rcases layer_cases hl with rfl | rfl | rfl | rfl <;> exact hashArgumentsValid_of t1 _ ADDR_HOUT 1 x10 x11 x12 (by decide) (by decide) (by decide) (by decide) (by decide)
   have hq : hashInput t1 = wireFoldLeaf l tree lf ((xs.drop (foldA l)).map Prod.fst) := by
     unfold wireFoldLeaf wireCircuit
-    apply hashInput_eq_mkQuery t1 (BitVec.ofNat 64 (0x15d0 + 16 * htL l)) 1 (by decide) _ x10 x11 (by natw; omega) (by natw; omega)
+    apply hashInput_eq_mkQuery t1 (BitVec.ofNat 64 (0x15d0 + 16 * htL l)) 1 (by decide) _ x10 x11 (by simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; omega) (by simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; omega)
     intro j hj
     rw [← BitVec.ofNat_add]
     by_cases hj0 : j = 0
@@ -55,7 +55,7 @@ theorem leafTail_spec {image : Image} {T : TreeEnt} {pad : Word} (hT : TreeLayou
     · subst hj1
       rw [show 0x15d0 + 16 * htL l + 8 * 1 = 0x15d8 + 16 * htL l by omega]; exact g8
     simp only [hj0, hj1, if_false]
-    rw [m1 _ (by simp only [List.forall_mem_singleton]; natw; omega)]
+    rw [m1 _ (by simp only [List.forall_mem_singleton]; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; omega)]
     unfold nodesPayloadWord
     have hge : ((xs.drop (foldA l)).map Prod.fst)[(j - 2) / 2]? = some (xs.getD (foldA l + (j - 2) / 2) 0).1 := by
       rw [List.getElem?_map, List.getElem?_drop, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by omega)]; rfl
@@ -122,7 +122,7 @@ theorem leafTail_spec {image : Image} {T : TreeEnt} {pad : Word} (hT : TreeLayou
   · exact (r5 _ (by decide)).trans v4.2.2
   · have := hw h0
     refine (I.opened h0 j hj).of_memEqOutside (fun a ha => (m5 a).trans (M4 a ha)) ?_ ?_ ?_ <;>
-      simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] <;> natw <;> omega
+      simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega
   · have hd := dblN_le l
     unfold Cost at k4
     unfold Cost ExecCost.add

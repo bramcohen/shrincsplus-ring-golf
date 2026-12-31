@@ -33,7 +33,7 @@ theorem Inv.place (h : Inv m sk s t i xs) (hi : i < 412) (r : Regs m (i+1) u)
       have c := h.leaves j q
       unfold stored at *
       refine ⟨(preservation mem _ ?_).trans c.1,(preservation mem _ ?_).trans c.2.1,
-        (preservation mem _ ?_).trans c.2.2⟩ <;> unfold address <;> natw <;> omega
+        (preservation mem _ ?_).trans c.2.2⟩ <;> unfold address <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega
     · have eq : j = xs.length := by simp only [List.length_append,List.length_singleton] at hj;omega
       subst j
       rw [List.getElem_append_right le_rfl]
