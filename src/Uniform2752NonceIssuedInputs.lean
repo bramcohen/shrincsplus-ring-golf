@@ -107,8 +107,10 @@ def IssuedInputs (z : carrier (directRows d hb) Q sites × Half × Half)
     ∀ m k es rel, Run w.p w.tree w.x n = ((Raw.sign m k,es),rel) →
     ∀ y, evalWithAnswerFn w.h (programs .sign (w.sk,m)) = some y →
     w.kept (w.place m y) →
-      (∀ p, BankHistory.Blocked w m r.pair p → held r.accepted p = false) ∧
-      held r.accepted (w.place m y) = true ∧
+      let f := F (T.key t.val.1.1)
+      let p := w.place m y
+      r.accepted = BankHistory.acceptedAt f ∧ BankHistory.DispatchCuts w m r.pair y f ∧
+      p ∉ f.leaf ∧ p.2 ∉ f.branch ∧ p.2.2 ∉ f.suffix ∧ p.2.2.2 ∉ f.top ∧
       s.CatalogProof D w m y r.rows
 
 theorem issuedOfInputs (messages : ∀ r m, msg r m ∈ D)
@@ -118,14 +120,17 @@ theorem issuedOfInputs (messages : ∀ r m, msg r m ∈ D)
     IssuedService d hb Q sites back inside z uz n := by
   unfold IssuedService
   intro rs w t r s ag act fit m k es rel node y out kept l atKey
-  obtain ⟨fails,live,project⟩ := inputs ag act fit m k es rel node y out kept
+  obtain ⟨tag,cuts,leaf,branch,suffix,top,project⟩ := inputs ag act fit m k es rel node y out kept
+  have live : held r.accepted (w.place m y) = true := by
+    rw [tag]
+    exact BankHistory.maskLive leaf branch suffix top
   let ω : {o // (installedDraw rs Q sites back).usable o} := ⟨z.1,uz⟩
   have scan := directScan d hb Q sites back ω z.2.1 z.2.2
   have x := runMatch rs Q sites back ω z.2.1 z.2.2 inside hb scan
     (fun m => hb (Bank.included (saltWire (key z.2.1 z.2.2) m).1.1)) messages
   refine ⟨Signing.Match.maskOpening (r := r) (d := s.menu) (h := s.hash)
     (S := s.seed) (B := installedDraw rs Q sites back) (ω := ω) (i := z.2.1) (j := z.2.2)
-    (v := w) x rfl rfl rfl fit.2.2.2.1 out fails live,?_⟩
+    (v := w) x rfl rfl rfl fit.2.2.2.1 out tag cuts live,?_⟩
   exact project.pack
 
 def MarkedInputs : Prop :=
