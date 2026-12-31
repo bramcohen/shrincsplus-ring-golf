@@ -39,6 +39,7 @@ R = 1<<256
 digest = sha256()
 stats = Counter()
 tables = {}
+raw_tables = {}
 
 
 def combine(rows):
@@ -103,6 +104,7 @@ for s,(u,b,L,cut) in enumerate(pilot["cases"]):
     table = [(x,y,w) for (x,y),w in grouped.items() if w]
     assert combine(raw)==sorted(table)
     tables[s] = table
+    raw_tables[s] = raw
     print(s,len(raw),len(grouped),len(table))
     for k in range(9):
         for m in range(9-k):
