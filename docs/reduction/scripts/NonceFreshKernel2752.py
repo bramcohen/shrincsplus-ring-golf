@@ -66,6 +66,7 @@ def report(k, a, b):
     print(k, "full minus probe CPU", a-b, "share", f"{(a-b)/a:.3%}", "difference from 30% in seconds", a-b-a*D("0.30"))
 
 pairs = []
+unprofiled = []
 for k, n in (("B003", 21), ("B032", 60), ("B009", 66)):
     m = "WholePilot"+k
     old, a, b = [source(ref, m) for ref in (original, full, probe)]
@@ -78,12 +79,18 @@ for k, n in (("B003", 21), ("B032", 60), ("B009", 66)):
     y = read(probe, m, n, b)
     if x and y:
         compare(x[1], y[1])
-        report(k, x[0], y[0])
+        report(k+" profB matched", x[0], y[0])
         pairs.append((x[0], y[0]))
     else:
         print(k, "missing", "full" if not x else "", "probe" if not y else "")
+    if ref and y:
+        report(k+" pilotB mixed profiler settings", ref[0], y[0])
+        compare(ref[1], y[1])
+        unprofiled.append((ref[0], y[0]))
     if ref and x:
         print(k, "profiler minus original CPU", x[0]-ref[0])
         compare(ref[1], x[1])
 if len(pairs)==3:
-    report("pooled", *map(sum, zip(*pairs)))
+    report("pooled profB matched", *map(sum, zip(*pairs)))
+if len(unprofiled)==3:
+    report("pooled pilotB mixed profiler settings", *map(sum, zip(*unprofiled)))

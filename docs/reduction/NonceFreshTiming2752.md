@@ -159,3 +159,18 @@ Both jobs passed. Every target compiled fresh. The two manifests have exactly th
 Measured gross CPU fell 20.97%. Dividing the net saving by 16 eliminated processes gives 1.72 s per process in this case. The launch-only prediction overstates the saving by 122.88 s. All 17 original system times were below the 6.4 s clipping threshold. The amount subtracted by clipping fell from 63.33 to 7.96 s, a difference of 55.37 s, partly offset by the 27.85 s increase in clipped CPU. These are accounting identities. They do not isolate actual startup cost. The largest original RSS came from Alias29Eval4207, which also had the largest gross CPU at 16.57 s. Sum real does not measure parallel completion time.
 
 Timing snapshot 55c5a3f25117a220fce88b68a18e99ac5bf5e9c8914dc6f731e6eaf825bc6ad2. Control report df5799414c02d4c08e6ae397d5e8916b81e08e2259acac85d21e57337614e2b2 includes 30 provisional untimed40b records excluded from this comparison. I16 incremental report 0f49d0b0622bb045f64b4600da6ad833a2f2966baef5b55e12c8ffa37db06052 gives 163 new exact matches, 3047.27 clipped seconds and 7760 unknowns.
+
+## Two kernel-share denominators
+
+At primary's request use both the profB and pilotB references. For each bundle let K be measured ktcB CPU. NonceFreshKernel2752.py reports 1 − K/F using the matching profiler control F, then 1 − K/U using the earlier unprofiled control U. The latter comparison changes two settings. Use it as a sensitivity check. Preserve signed differences and compare the axiom lines to both references. Do not combine clipped CPU with gross CPU.
+
+| Bundle | F | U | K for 30% of F saved | K for 30% of U saved |
+|---|---:|---:|---:|---:|
+| B003 | 112.20 | 103.73 | 78.540 | 72.611 |
+| B032 | 73.91 | 57.67 | 51.737 | 40.369 |
+| B009 | 579.48 | 529.90 | 405.636 | 370.930 |
+| Pooled | 765.59 | 691.30 | 535.913 | 483.910 |
+
+The last two columns are thresholds, not observations. For the selected sample the pooled estimate is 1 − sum(K)/765.59 and the sensitivity result is 1 − sum(K)/691.30. B009 contributes about 76% of the matched control CPU, so include individual shares with the pooled value. Do not average the three percentages equally. A failed job or changed axiom report requires separate review before any forecast update.
+
+The matched minifier control is P-20261231T075148-primary-minctl1. Use that job ID as argument four of NonceMinTest2752.py.
