@@ -10,6 +10,8 @@ For 3.2.3.3.6 use the single public branch `bramcohen/opus-e1-transport` at `1b6
 * Uniform2752LargeFirstTotals.lean gives `FirstCover.fourth 1 29 = true`. In Uniform2752MarkedExits.lean, `MiddleBand.endpoints false true` uses 33 for the final endpoint and adds 4. Hence e is one of 1, 2, 3, 4, 5, 8, 13, 20, 33.
 * For each such numeral n, Uniform2752RetainedTransportRows<n>.lean gives `Board.triples<n>` proving `triplesOk n (List.range 36) = true`. Substitute the endpoint equality. In [Uniform2752RetainedTransportCheck.lean](https://github.com/bramcohen/shrincsplus-ring-golf/blob/1b6c2425612319496d2788a0e18fea44dd1d123e/src/Uniform2752RetainedTransportCheck.lean), apply `Board.spec_of_triples` to this proof, `List.mem_range.mpr hj` for hj : j < 36, and the original hb : FirstCover.supported 1 j b. The result is exactly `TransportSpec e j b`. The supported premise excludes the skipped case b true and j < 4.
 
+The dispatch itself is `Board.transportSpec_all` in [Uniform2752RetainedTransportAll.lean, lines 16–33](https://github.com/bramcohen/shrincsplus-ring-golf/blob/1b6c2425612319496d2788a0e18fea44dd1d123e/src/Uniform2752RetainedTransportAll.lean#L16-L33). It converts hj at line 22, splits the nine endpoints at line 24 and passes each certificate to `spec_of_triples` (Uniform2752RetainedTransportCheck.lean, lines 68–81 for the test and elimination). The field in Uniform2752RetainedWireBounds.lean, lines 21–22, orders its arguments differently. Its witness is `fun e j b he hj hb => Board.transportSpec_all e he j hj b hb`.
+
 No extension of the endpoint or flag set is needed. These are source references for a paper implication. The assembled project still needs validation.
 
 ## Physical indices
