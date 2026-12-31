@@ -223,3 +223,21 @@ Run KernelCoverage2752.py with the I27 route classification, 05:30 archive and f
 K accounts for 48.96% of selected bytes and 75.33% of observed CPU. The latter weight applies only to the timed subset. Leave the other 11330 modules unestimated here. Use the forecast owner's class-specific projections for the entire route.
 
 Fresh table SHA256 6ca46706042c2ce49eb6b026ea5136f4f191152c180923d73854981868423162. Coverage stdout SHA256 e59d0b02f2f833da9a3ce72052b10293a2714bf3b2127f8fc6b7ab3ba585b48a. For the separate I21 comparison against I16 the same timing table gives 632 new exact matches, 7291 remaining and 3251.04 clipped s, replacing earlier increments. Increment SHA256 6ad27711dd8bef5629b31a3e702b4e81d9e0bed87c5f74a7ee1bc7298d396c3b.
+
+## Completed 40 original controls
+
+W22.I21 and I27 | stage 2 | astra-w22 | high extrapolation risk | 0 incremental μG, B or CPU credit
+
+The untimed40b job at 70f8e96ee passed all 40 targets. The probe marker checks above pass. Target user 2022.75 s, system 186.53 s, CPU 2209.28 s, summed wall 2521.89 s. Largest target RSS 9243099136 B in Alias29ContactsPairSmall4W2. The gross prediction of 846.859236 s was low by 1362.420764 s. Clipping launch costs separately gives 1973.86 s against the predicted body 470.859236 s.
+
+| Selected targets | Count | Gross prediction s | CPU s | Actual minus prediction s |
+|---|---:|---:|---:|---:|
+| Alias29Check27A and 28A, C, D, E | 5 | 98.590028 | 1197.48 | 1098.889972 |
+| Other Alias29Check | 13 | 273.932549 | 472.43 | 198.497451 |
+| Remaining controls | 22 | 474.336659 | 539.37 | 65.033341 |
+
+Five probes account for 80.657% of the net underestimate. In particular Check27A and Check28A cost 226.03 and 232.01 CPU s despite their 790 B original sources. I27 labels both as glue. Each has one kernel decision for six theorem headers. Neither short length nor low evaluation density rules out expensive work. G1 has zero counted evaluations in all four files. Do not apply G1 as an unqualified estimate to the 35 G files with evaluations (34332 B including 22 Alias29Check files). Preserve the original strata for reporting and flag this subgroup separately. Timing alone does not identify which phase consumed that CPU.
+
+The two repeated Eval5206 and Eval5207 probes cost 10.86 and 10.96 CPU s versus 10.43 and 10.47 in orig003. They still count once each for original module coverage.
+
+Timing table SHA256 fd58a5ddf7c5409af71a8a194a6276e018c87fca50a65bdfe32aa64469f54805. NonceFreshControls2752.py stdout 4a44222af0c0e6196af5215fb213e14288e32c4bbd99a4e84bf5a3c090f43dc1. I16 increment 8d6a8b4d0e093d2af222955eb33a040ac192e8887379c9dd4132160a38ccdec9 replaces previous increments with 713 extra exact matches, 7210 remaining, 3268.01 clipped seconds.
