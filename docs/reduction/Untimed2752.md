@@ -190,3 +190,9 @@ theorem untimed_ceiling (n T wall : Nat)
 
 The proof substitutes the launch lower bound and the deadline
 and cancels 67152075204 on both sides.
+
+The 701 floor applies to the original 12,075 vertices. WholePrune2752
+at b3fa1a481 deletes 101 zero-body vertices and changes the floor to
+662 under seven consumer rewrites. With the same other hypotheses the
+ceiling then rises by 39 × 9.40 to 5214.524796 seconds, still below
+0.634 per untimed module. At 670 launches it is 5139.324796 seconds.
