@@ -2,7 +2,7 @@
 
 **5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 29 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 25 steps at stages 0–3 still block it.
 
 **Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 29 |
+| Blocking steps | 0 | 0 | 0 | 25 |
 
 ## Resource totals
 
@@ -71,8 +71,8 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 124 | 124 |
-| 3 | Paper written | 29 | 0 | 29 |
-| 4 | Paper audited | 2716 | 0 | 2716 |
+| 3 | Paper written | 25 | 0 | 25 |
+| 4 | Paper audited | 2720 | 0 | 2720 |
 | 5 | Lean written | 1444 | 0 | 1444 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
@@ -458,7 +458,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 1.1.1.13.3.8.10.3.5 | Use total grant and hidden functions with the revised member release on all histories | 1.1.1.13.3.8.10.3 | 3 | W23 | high | M | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §§4.5, 5.1.2.7, [TransportedMember](TransportedMember2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.3.8.10.4 | Evaluate prepare on the matched table with the same seed, salt and packet tree | 1.1.1.13.3.8.10 | 3 | W23 | high | M | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §§4.5, 5.1.2.7, [TransportedMember](TransportedMember2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.3.8.10.5 | Identify the ordinary table at the inverse member by matching the original background ticket | 1.1.1.13.3.8.10 | 3 | W23 | high | M | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §§4.5, 5.1.2.7, [TransportedMember](TransportedMember2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.4 | Assemble lastWriter, fits and hIL on the installed trial with the prior comparison of §5.6 | 1.1.1.13 | 3 | W12 | high | L | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and [TrialScope](TrialScope2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.4 | Assemble lastWriter, fits and hIL on the installed trial with the prior comparison of §5.6 | 1.1.1.13 | 4 | W12 | high | L | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and [TrialScope](TrialScope2752.md) · [TrajectoryReview2752](TrajectoryReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.4.1 | Keep — take Trial.Keep, equal to Draw.keep for the installed constructor | 1.1.1.13.4 | 4 | W12 | med | M | [RowExchange](RowExchange2752.md) · reviewed by W21 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.4.2 | I — take Trial.I on usable rows | 1.1.1.13.4 | 4 | W12 | med | M | [TrialScope](TrialScope2752.md) and bramcohen/astra-w22-nonce `0254befc1` ReaderWriterLaunch2752 · reviewed by W22 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.4.3 | Use the §5.9 linked event on live rows of P.space and false elsewhere, retaining the spare through exchange | 1.1.1.13.4 | 4 | W12 | med | M | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §5.9.1–4 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -487,7 +487,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 1.1.1.13.5.4 | yA — project the final digest from that same pair | 1.1.1.13.5 | 4 | W22 | med | M | [ReleaseChoice](ReleaseChoice2752.md) · reviewed by W22 in NonceAssemblyAudit2752 at `0008d6dd7` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.5.5 | so — take StepsOff from release_pair with fixed list and answer | 1.1.1.13.5 | 5 | W22 | med | M | bramcohen/astra-w22-nonce `0254befc1` ReaderVerifierRelease2752.release_pair | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.5.6 | signal — take the event implication from the same release_pair | 1.1.1.13.5 | 5 | W22 | med | M | bramcohen/astra-w22-nonce `0254befc1` ReaderVerifierRelease2752.release_pair | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.5.7 | Use one successful verifier history and the same issued rows for Machine and Installed under the six premises | 1.1.1.13.5 | 3 | W23 | high | L | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §5.8, [ReleaseChoice](ReleaseChoice2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.5.7 | Use one successful verifier history and the same issued rows for Machine and Installed under the six premises | 1.1.1.13.5 | 4 | W23 | high | L | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and §5.8, [ReleaseChoice](ReleaseChoice2752.md) · [TrajectoryReview2752](TrajectoryReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.5.8 | Choose the empty list and zero whenever the six supplier antecedents do not all hold | 1.1.1.13.5 | 4 | W23 | low | S | [ReleaseChoice](ReleaseChoice2752.md) · reviewed by W22 in NonceAssemblyAudit2752 at `0008d6dd7` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.5.9 | Use the actual pair and contradict Fail with the fifth antecedent on the successful branch | 1.1.1.13.5 | 4 | W23 | low | S | [ReleaseChoice](ReleaseChoice2752.md) · reviewed by W22 in NonceAssemblyAudit2752 at `0008d6dd7` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.6 | R9c — combine population launch, marker and linked estimates | 1.1.1.13 | 4 | W22 | med | L | [ReaderR9Proof](ReaderR9Proof2752.md) · [PopulationReview2752](PopulationReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -4402,7 +4402,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | class | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|
-| 8 | Transport the sign agreement, fits and launch implications together from the trial at the installed table given the reached opening and catalog supply in 5.6.4 | 1.1 | 3 | W12 | high | L | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and [TrialScope](TrialScope2752.md) and §5.6 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8 | Transport the sign agreement, fits and launch implications together from the trial at the installed table given the reached opening and catalog supply in 5.6.4 | 1.1 | 4 | W12 | high | L | [AuditJointPopulation](AuditJointPopulation2752.md) and ReaderJointAssembly2752 1f8852536, NonceJoint2752 40047e9e7 and [TrialScope](TrialScope2752.md) and §5.6 · [TrajectoryReview2752](TrajectoryReview2752.md) (conditional) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1 | Set the visit predicates and call budget of the capped trial | 8 | 5 | W12 | low | S | bramcohen/astra-w21-measure `a7220268a` ReaderWriterLaunch2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.1 | Realize an agreed signing step on the actual draw from OnDraw and advance | 8.1 | 4 | W12 | low | S | [SelectedWriter](SelectedWriter2752.md) · reviewed by W22 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.1.1.1 | Use Common.on_cell at the underlying reference row and chosen column | 8.1.1 | 5 | W12 | low | S | [RowGate](RowGate2752.md) and ReaderMeasureDestination2752 at `db06cde4d` | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
@@ -4535,7 +4535,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 8.4.4.3 | Use k.move and the linked budget to keep the endpoints through retries | 8.4.4 | 4 | W12 | low | S | [IssuedAdvance](IssuedAdvance2752.md) and NoncePanelPrior2752 82f9d3cd9, ReaderLookupSupport2752 §11 at 36b31c4b1 · NonceAdvanceAudit2752 728f4c69d and ReaderIssuedAdvanceAudit2752 2731554a0 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.4.4.4 | Pair the head and searches with Held and the log before transporting loggedPaidHit | 8.4.4 | 4 | W12 | low | S | [IssuedAdvance](IssuedAdvance2752.md) and NoncePanelPrior2752 82f9d3cd9, ReaderLookupSupport2752 §11 at 36b31c4b1 · NonceAdvanceAudit2752 728f4c69d and ReaderIssuedAdvanceAudit2752 2731554a0 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.4.5 | Split the result into owner failure with zero register or Chosen with arrival | 8.4 | 4 | W12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentOwner2752 · NonceAdvanceAudit2752 728f4c69d and ReaderIssuedAdvanceAudit2752 2731554a0 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.5 | Derive the reached sign advance on the priced panel given opening and catalog comparisons | 8 | 3 | W12 | low | S | [IssuedAdvance](IssuedAdvance2752.md) and NoncePanelPrior2752 82f9d3cd9, ReaderLookupSupport2752 §11 at 36b31c4b1 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.5 | Derive the reached sign advance on the priced panel given opening and catalog comparisons | 8 | 4 | W12 | low | S | [IssuedAdvance](IssuedAdvance2752.md) and NoncePanelPrior2752 82f9d3cd9, ReaderLookupSupport2752 §11 at 36b31c4b1 · [TrajectoryReview2752](TrajectoryReview2752.md) (conditional) | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.5.1 | Extract the active signed result and kept place | 8.5 | 5 | W12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledRunGrid2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.5.2 | Exclude outerMiss by its incompatible halt | 8.5 | 5 | W12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledRunGrid2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.5.3 | Recover the scan pair from the successful branch of scanAt | 8.5 | 5 | W12 | low | S | bramcohen/astra-w22-nonce `0254befc1` ReaderInstalledRunGrid2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 468 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 469 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5833,3 +5833,4 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W17.J3 | Kernel pilot sum4_28_false including replay | neutral | 0 | 8000 | −8.28 | high | proposed | W17 · KernelPilots2752 64c8fd4a8 |
 | W19.53 | SmallBuilt arms and SmallReplay proofs outside SmallV and ChainBinsPlane | neutral | 0 | −11000 | 5 | med | proposed | W19 · ReaderSmallArms2752 1d0a7c47a |
 | W21.79 | Group quota shifts at stage three after W21.64 | neutral | 0 | 24000 | −150 | high | proposed | W21 · ReaderShiftMerge2752 5cd3b58a9 |
+| W19.54 | Compact SmallReplay after W19.53 outside checkedPlane | neutral | 0 | 12000 | 0 | med | proposed | W19 · ReaderTradeCensus2752 485abbcf1 |
