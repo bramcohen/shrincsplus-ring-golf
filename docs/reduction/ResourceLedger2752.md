@@ -122,3 +122,13 @@ largest shared group would require about 18.16 GiB. Bytes per emission
 and measured peak remain unknown. For the heavy size estimate,
 14,466,734 bytes is a filename inventory, with 14,623,406 bytes in
 the proposed scenario before wiring. Neither is a closure measurement.
+
+SignerCensusEstimates2752 at `bramcohen/w2-a5-census` `7d9904a83`
+reports 15,018,450 incremental present bytes against its SecurityClose2752
+graph. This projection uses different cuts from S. The isolated signer
+sample contains 596 timed modules totaling 24,644.02 serial seconds and
+606 RSS observations with a maximum of 7,747,715,072 bytes. Its 4,628
+present modules include shared dependencies. The time comparison flags
+a risk to the overall gate and cannot measure incremental signer cost.
+The signer and separate file-set figures replace the corresponding
+partial family views in the census. Do not add them to S or C.
