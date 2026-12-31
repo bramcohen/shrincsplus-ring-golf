@@ -80,3 +80,16 @@ elaboration and −18 replay at 30% replay. Add 22000 B and zero
 With unshared wide expansions this option could lose time. Pilot
 BinsData4 and a main consumer before adoption. No Lean result
 or measured CPU saving is claimed.
+
+## W21.109 independent arithmetic audit
+
+The second pass of the same script compares the unmasked rowSum
+with clipProduct before the key predicate and maximum-gap cutoff.
+It builds the two encB words at widths 72 and 288, uses the
+proposed slice verbatim on the latter and evaluates the wt sum
+from the former using the same recurrence vectors. It checks all
+37485 distinct (e,c,M-i,i) combinations with saturating subtraction,
+of which 13380 have nonzero unmasked sums. All match. Over the
+fixed-length little-endian output words in script order the SHA256 is
+fbd4232d4f257f8fe4da00e749d0beb4823fc6564721c4b33aacc10bf5945393.
+This updates evidence for W21.109 only and leaves its prices unchanged.

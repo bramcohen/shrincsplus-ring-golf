@@ -18,9 +18,11 @@ B=1<<288
 L=B**129
 E=[1]+[0]*128
 R={}
+V={}
 for i in range(34):
     assert sum(E)==109**i<2**224
     R[i]=sum(v<<(288*(128-d)) for d,v in enumerate(E))
+    V[i]=E
     F=[0]*129
     for d,v in enumerate(E):
         for s,k in [(4,63),(8,31),(16,15)]:
@@ -59,3 +61,31 @@ for i in range(34):
                         fields+=1
 assert not ref
 print(words,live,fields,terms)
+
+# Compare the unmasked rowSum separately at both aggregate widths.
+def encB(w,d,t):
+    if d==0 or len(t)<2:
+        return sum(v<<(w*k) for k,v in t)
+    return encB(w,d-1,t[:len(t)//2])+encB(w,d-1,t[len(t)//2:])
+from hashlib import sha256
+D=sha256()
+words=live=0
+for e in range(3):
+    for c in range(21):
+        t=[(129*m+g,v) for (h,d,m,g),v in a.items() if h==e and d==c]
+        assert t==sorted(t,reverse=True)
+        wide,narrow=[encB(w,12,t) for w in (288,72)]
+        for m in range(34):
+            y=(narrow>>(72*129*m))&((1<<(72*129))-1)
+            gaps=[(g,(y>>(72*g))%2**72) for g in range(129) if (y>>(72*g))%2**72]
+            for i in range(34-m):
+                x=((wide>>(288*(129*m+i)))&((1<<(288*(129-i)))-1))<<(288*i)
+                p=x*R[i]
+                actual=(p>>(288*129))*B+(p&(L-1))%(B-1)
+                E=V[i]
+                expected=sum(v*(sum(E[g:])+sum(E[g-l]<<(288*l) for l in range(1,g+1))) for g,v in gaps if g>=i)
+                assert expected==actual,(i,m,e,c)
+                D.update(actual.to_bytes(288*129//8,'little'))
+                words+=1
+                live+=bool(actual)
+print(words,live,D.hexdigest())
