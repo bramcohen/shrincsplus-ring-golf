@@ -146,3 +146,38 @@ def check_lower(i, part, siblings, setup):
 check_lower(0, 3, ('c8', 'c8'), 570411)
 check_lower(1, 6, ('c9', 'c16'), 917683)
 check_lower(2, 3, ('c8', 'c8'), 570411)
+
+
+# The half-open heap bands follow Uniform2752Trees.ht0, ht1, ht2.
+# For HT1 the short groups at 248 and 496 are separate bands.
+def pairs(n):
+    return n*(n-1)//2
+
+
+for width, half, bottom in [(16, 25, [616]), (32, 17, [162, 274]), (64, 15, [162, 77, 211])]:
+    counts = [12250, 2640, 1250, *bottom, half, 5]
+    count = sum((2 << depth)*pairs(n)*(8 if depth >= len(counts)-2 else 1)
+                for depth, n in enumerate(counts))
+    assert count < 2**30
+    print('owner', width, 'pairs', count)
+
+for i, bands in enumerate((
+        [(4, 11800), (8, 2540), (16, 1214), (32, 448), (64, 293),
+         (128, 129), (256, 74), (512, 64), (1024, 8)],
+        [(4, 9270), (8, 2283), (16, 1185), (32, 627), (64, 344), (128, 140),
+         (248, 81), (256, 81), (496, 69), (992, 9), (1984, 3)],
+        [(4, 10988), (8, 2482), (16, 1237), (32, 458), (64, 293),
+         (128, 135), (256, 105), (512, 64), (1024, 8)])):
+    start = 2
+    count = 0
+    for stop, n in bands:
+        count += (stop-start)*pairs(n)
+        start = stop
+    assert count < 2**(29 if i == 0 else 28)
+    print('HT', i, 'pairs', count)
+
+for e in [41, 46, 52]:
+    incomplete = Q(1023*21976*512, 2**119)
+    assert Q(255*1023, 2**(e+10)) + incomplete < Q(1, 2**(e-8))
+for fixed, fee, target in zip([780143, 793974, 807293], [31132, 34612, 45472], PRICES[1:4]):
+    assert fixed + 97 + fee == target
