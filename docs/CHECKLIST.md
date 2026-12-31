@@ -161,7 +161,7 @@ snapshots. The totals and stages below follow the main census only.
 | Section | 0 | 1 | 2 | 3 | 4 | 5 | 6 | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0. Scope | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
-| 1. Security and its inputs | 0 | 0 | 0 | 0 | 184 | 132 | 497 | 813 |
+| 1. Security and its inputs | 0 | 0 | 0 | 0 | 199 | 132 | 482 | 813 |
 | 2. Physical cache and menu | 0 | 0 | 10 | 0 | 132 | 189 | 0 | 331 |
 | 3. Heavy bill | 0 | 0 | 24 | 0 | 271 | 197 | 25 | 517 |
 | 4. Measure and lookup | 0 | 0 | 0 | 0 | 458 | 129 | 0 | 587 |
@@ -173,7 +173,7 @@ snapshots. The totals and stages below follow the main census only.
 | 10. Source size | 0 | 0 | 28 | 0 | 195 | 7 | 0 | 230 |
 | 11. Checking time | 0 | 0 | 24 | 0 | 195 | 3 | 1 | 223 |
 | 12. Peak memory | 0 | 0 | 18 | 0 | 195 | 3 | 0 | 216 |
-| **Total** | **0** | **0** | **128** | **1** | **2,723** | **1,413** | **842** | **5,107** |
+| **Total** | **0** | **0** | **128** | **1** | **2,738** | **1,413** | **827** | **5,107** |
 
 [Stages](PROCESS.md#stages) run from 0 (stub), 1 (approach), 2 (estimate),
 3 (paper written) and 4 (independent audit) to 5 (Lean written) and
@@ -182,7 +182,7 @@ has been checked. A branch build alone cannot promote a proof to stage 6.
 
 **Five proof steps block milestone D.** Of the 4,982 proof steps,
 four are at stage 2 (6.2.2.10–13), one is at stage 3 (6.3),
-2,723 are at stage 4, 1,413 at stage 5 and 841 at stage 6.
+2,738 are at stage 4, 1,413 at stage 5 and 826 at stage 6.
 Of 125 measurement rows, 124 are at stage 2 and one is at stage 6. The 54 supplier checks and 71 submission checks
 include shared and parent measurements. They need not each run separately.
 
