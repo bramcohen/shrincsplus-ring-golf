@@ -78,6 +78,66 @@ def ReachedPaidCells (s : Source V) (D : Finset Query) : Prop :=
       l.Calls → r.Calls → PaidKept l.x → PaidKept r.x → l.Shared r →
         l.x.rowIndex = r.x.rowIndex → l.PaidCells r
 
+/- ReaderOwnerCarry2752. The owner carry precedes comparison of the offer. -/
+theorem Receipt.At.active (al : l.At s w m q z) (left : s.Reached D w m z) :
+    s.menu.active l.x.p := by
+  rw [al.place,← left.fit.2.1]
+  exact left.kept
+
+theorem Receipt.At.upperAndCarry (al : l.At s w m q z) (ar : r.At s v n q y)
+    (left : s.Reached D w m z) (right : s.Reached D v n y)
+    (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
+    (pack : s.menu.chainPacket = (UpperWalk.undo s.raw s.hash D).packet hb)
+    (tl : l.Calls) (tr : r.Calls) (same : l.Shared r) :
+    (HT3.nonceValue l.d l.x.p.2.2.2.val = HT3.nonceValue r.d r.x.p.2.2.2.val ∧
+      HT3.label l.d l.x.p.2.2.2.val = HT3.label r.d r.x.p.2.2.2.val) ∧
+    (∀ j, j < PathWire.topCount (profile l.x.p) →
+      PathWire.topNode l.x.p l.d j = PathWire.topNode r.x.p r.d j) ∧
+    (result l.x .ht0).2.2 = (result r.x .ht0).2.2 ∧
+    ∀ k : Attached.Layer, ∃ (I J : Inputs) (G : Heap),
+      Won k I G (l.stop k) ∧ Won k J G (r.stop k) := by
+  have dl := al.directReads left.fit hb fixed
+  have dr := ar.directReads right.fit hb fixed
+  have pass : evalWithAnswerFn l.x.h (Top.fullPass (inputLeaves l.x.h l.x.sk)) =
+      evalWithAnswerFn r.x.h (Top.fullPass (inputLeaves r.x.h r.x.sk)) := by
+    unfold inputLeaves
+    rw [al.commonTop ar left right hb pack]
+    exact TopReplay.passRead _ _ _ (fun t h => (dl t h).trans (dr t h).symm)
+  obtain ⟨top,topPath⟩ := topFields l.launch r.launch same.place pass
+  have target : l.mid.getMem 0x18f0 = r.mid.getMem 0x18f0 := by
+    rw [l.launch.top.target,r.launch.top.target,top.2]
+  obtain ⟨cx,sx⟩ := al.setupBuilder left hb pack
+  obtain ⟨cy,sy⟩ := ar.setupBuilder right hb pack
+  have step (k : Attached.Layer) (inc : input l.x k = input r.x k) :
+      (∃ (I J : Inputs) (G : Heap), Won k I G (l.stop k) ∧ Won k J G (r.stop k)) ∧
+        (result l.x k).2 = (result r.x k).2 := by
+    obtain ⟨_,_,search,one,_⟩ := tl k
+    obtain ⟨_,_,other,two,_⟩ := tr k
+    obtain ⟨⟨I,G,u,b⟩,eq⟩ := search.commonWon other one two l.launch r.launch same.place cx cy sx sy
+      (fun t h => (dr t h.1).trans (dl t h.1).symm) target inc
+    exact ⟨⟨I,I,G,u,b⟩,eq⟩
+  have high := step .ht2 rfl
+  have mid := step .ht1 (congrArg Prod.snd high.2)
+  have low := step .ht0 (congrArg Prod.snd mid.2)
+  refine ⟨top,topPath,congrArg Prod.snd low.2,?_⟩
+  intro k
+  cases k with
+  | ht2 => exact high.1
+  | ht1 => exact mid.1
+  | ht0 => exact low.1
+
+theorem Receipt.At.ownerCarry (al : l.At s w m q z) (ar : r.At s v n q y)
+    (left : s.Reached D w m z) (right : s.Reached D v n y)
+    (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
+    (pack : s.menu.chainPacket = (UpperWalk.undo s.raw s.hash D).packet hb)
+    (tl : l.Calls) (tr : r.Calls) (same : l.Shared r) :
+    (result l.x .ht0).2.2 = (result r.x .ht0).2.2 :=
+  (al.upperAndCarry ar left right hb fixed pack tl tr same).2.2.1
+
+#print axioms Receipt.At.active
+#print axioms Receipt.At.upperAndCarry
+#print axioms Receipt.At.ownerCarry
+
 theorem paidComparisons (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
     (pack : s.menu.chainPacket = (UpperWalk.undo s.raw s.hash D).packet hb)
     (cells : s.ReachedPaidCells D) : s.ReachedComparisonsBy D paidReceipt := by
@@ -89,34 +149,9 @@ theorem paidComparisons (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
   obtain ⟨sel,bank⟩ := al.allSelected ar left right hb pack pl pr (al.selectedMarks ar left right hb pack same)
   have dl := al.directReads left.fit hb fixed
   have dr := ar.directReads right.fit hb fixed
-  have pass : evalWithAnswerFn l.x.h (Top.fullPass (inputLeaves l.x.h l.x.sk)) =
-      evalWithAnswerFn r.x.h (Top.fullPass (inputLeaves r.x.h r.x.sk)) := by
-    unfold inputLeaves
-    rw [al.commonTop ar left right hb pack]
-    exact TopReplay.passRead _ _ _ (fun t h => (dl t h).trans (dr t h).symm)
-  obtain ⟨top,topPath⟩ := topFields l.launch r.launch same.place pass
-  have target : l.mid.getMem 0x18f0 = r.mid.getMem 0x18f0 := by
-    rw [l.launch.top.target,r.launch.top.target,top.2]
-  have matched : l.MatchedChoices r := by
-    refine ⟨c.owner,?_⟩
-    obtain ⟨cx,sx⟩ := al.setupBuilder left hb pack
-    obtain ⟨cy,sy⟩ := ar.setupBuilder right hb pack
-    have step (k : Attached.Layer) (inc : input l.x k = input r.x k) :
-        (∃ (I J : Inputs) (G : Heap), Won k I G (l.stop k) ∧ Won k J G (r.stop k)) ∧
-          (result l.x k).2 = (result r.x k).2 := by
-      obtain ⟨_,_,search,one,_⟩ := Receipt.callsOf tl k
-      obtain ⟨_,_,other,two,_⟩ := Receipt.callsOf tr k
-      obtain ⟨⟨I,G,u,b⟩,eq⟩ := search.commonWon other one two l.launch r.launch same.place cx cy sx sy
-        (fun t h => (dr t h.1).trans (dl t h.1).symm) target inc
-      exact ⟨⟨I,I,G,u,b⟩,eq⟩
-    have high := step .ht2 rfl
-    have mid := step .ht1 (congrArg Prod.snd high.2)
-    have low := step .ht0 (congrArg Prod.snd mid.2)
-    intro k
-    cases k with
-    | ht2 => exact high.1
-    | ht1 => exact mid.1
-    | ht0 => exact low.1
+  obtain ⟨top,topPath,_,upperHits⟩ := al.upperAndCarry ar left right hb fixed pack
+    (Receipt.callsOf tl) (Receipt.callsOf tr) same
+  have matched : l.MatchedChoices r := ⟨c.owner,upperHits⟩
   have a : l.RemainingCells r :=
     ⟨al.lowWords ar left.fit right.fit hb rl rr same,c.left,c.right,bank,c.ring,top,topPath,c.ownerPath,matched,sel⟩
   obtain ⟨answer,upper⟩ := same.callbacks dl dr matched.pairs sel
