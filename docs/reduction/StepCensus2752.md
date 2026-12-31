@@ -28,6 +28,8 @@ These are the contest’s submission limits.
 
 | Scenario | Source Δ B | Checking delta | Peak delta | Scope |
 |---|---:|---|---|---|
+| W22.I14 · paired imports, five entries | +195 | −2.17 user, −1.54 system, −3.71 CPU s | −2913959936 B median paired RSS | [Preregistered](NonceMathPilot2752.md) for seven launches only. Zero schedule credit. |
+| W22.I15 · paired imports, seven entries | +273 | −2.79 user, −1.98 system, −4.77 CPU s | −2913959936 B median paired RSS | [Preregistered](NonceMathPilot2752.md) for nine launches with matched restored controls. Overlaps I14. |
 | Signer bypass and 117 groups | −1,008,719 | +673.92 CPU s plus proofs | unknown | 58 bypasses with repriced headers and grouping. Still 8,872,082 B over. |
 | Signer with matched bodies | −1,008,719 | +5,328.04 CPU s | unknown | 673.92 launches plus 4,654.12 for 823 matched bodies at 5.76 s startup. 1,196 unknown. SignerTiming2752 91f803db2. |
 | Signer plus Walk | +1,036,509 | +1,036.80 fixed CPU s before body changes | unknown | Signer option plus CW3, OW, PX, WF and 63 Walk groups. Ten absent files estimated. Still 10,917,310 B over. |
