@@ -127,3 +127,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.101 | Use a depth ten guard bank and prove inflation equal to the original depth twelve builder | 3 | astra-w21 | high | 42e6fa4cb ReaderSmallGuard2752.md | 0 | +10000 | −10 |
 | W21.102 | Give external accounting rows in sections 5 and 7 zero extra proof cost while retaining the gates | 2 | astra-w21 | medium | 8f906bb1c ReaderAccounting2752.md | 0 | −36270 | −12.326 |
 | W21.103 | Pack retained front ColGroups separately from W17.SSC CS and BP on the surviving expression baseline | 3 | astra-w21 | high | 31cfd936f ReaderGroupPages2752.md | 0 | −340000 | +160 |
+| W21.104 | Use one packed membership test per retained column request after W21.103 | 3 | astra-w21 | high | 5ebd55984 ReaderGroupMember2752.md | 0 | +14000 | −20 |
