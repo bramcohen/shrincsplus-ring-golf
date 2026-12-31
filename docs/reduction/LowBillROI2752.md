@@ -6,16 +6,19 @@ arithmetic of the models, with no claim of timing precision. All
 rates and the source allowances for new proofs are estimates.
 The ledger entry at dd87168cb lists the overruns before changes.
 
-| Group | Choice | Δ μG | Δ s | Δ B |
-|---|---|---:|---:|---:|
-| G4.1 | D open from six | +0.028091 | −168.117936 | +20000 |
-| G4.2 | R broad 6/5 and hot 1 | included in RP below | −63243.93168 | +95000 |
-| G4.2 | P pool at seven on R | included in RP below | −443.34255 outside broad | +25000 |
-| G4.2 | RP both together | +0.924123373 | see below | +120000 |
-| G5 | B strict binary | +47 allowance | −42.53485 | −15000 |
-| G5 | S remove 23 splits | 0 | −13.65260 | 0 |
-| G6.1 | E predictor, eleven bits | 0 | +12.96620 | −808473 |
-| G6.1 | M nine bits on E | 0 | 0 | −162088 |
+| Group | Direction | Choice | Δ μG | Δ s | Δ B |
+|---|---|---|---:|---:|---:|
+| G4.1 | spend | D open from six | +0.028091 | −168.117936 | +20000 |
+| G4.2 | spend | R broad 6/5 and hot 1 | +0.866222806 | −63243.93168 | +95000 |
+| G4.2 | spend | P pool at seven on R | +0.057900567 | −443.34255 outside broad | +25000 |
+| G4.2 | spend | RP both together | +0.924123373 | see below | +120000 |
+| G5 | spend | B strict binary | +47 allowance | −42.53485 | −15000 |
+| G5 | neutral | S remove 23 splits | 0 | −13.65260 | 0 |
+| G6.1 | neutral | E predictor, eleven bits | 0 | +12.96620 | −808473 |
+| G6.1 | neutral | M nine bits on E | 0 | 0 | −162088 |
+
+See [WalkRankSweep](WalkRankSweep2752.md) for the split prices and
+[LowBillMix](LowBillMix2752.md) for the buys and package search.
 
 ## Which changes can be combined
 
