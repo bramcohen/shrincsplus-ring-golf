@@ -83,9 +83,9 @@ def wireIndex : Layer → Fin 4
 
 def sourceBounds (p : Place) (l : Layer) (s : MachineState)
     (pairs : Lower.Pairs) : Prop :=
-  (Lower.nonce s (Lower.chosen (lower l) (row p l) 0 pairs)).toNat <
+  (Lower.nonce s (Lower.chosen (lower l) (Attached.Route.row p l) 0 pairs)).toNat <
     Wire.leafNonceR (wireIndex l) ∧
-  Lower.label (lower l) (row p l) pairs s <
+  Lower.label (lower l) (Attached.Route.row p l) pairs s <
     131 * 2^HeadTrail.width (wireIndex l) ∧
   ∀ j, j < Attached.count l →
     (OwnerCodec.bytes (markValue l s j)).toNat < 2^121 * 131
