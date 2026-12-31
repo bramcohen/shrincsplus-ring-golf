@@ -9971,6 +9971,7 @@ globs = [
   "Uniform2752NonceReturnReceipt",
   "Uniform2752NonceReturnRelation",
   "Uniform2752NonceReturnSalts",
+  "Uniform2752NonceReturnSingle",
   "Uniform2752NonceReturnWinner",
   "Uniform2752NonceReverse",
   "Uniform2752NonceRisk",
