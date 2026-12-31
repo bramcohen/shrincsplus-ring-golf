@@ -1,4 +1,5 @@
 import SignLogOwnerFront2752
+import SignLogOwnerJump2752
 import SignLogPackPrefix2752
 import SignMenuParameters2752
 
@@ -18,17 +19,6 @@ set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
 variable {v : MachineState} {sa : Salt} {a : BitVec 256} {p : Place}
-
-theorem owner_jump (s : MachineState) (h : Hash) (pc : s.pc = 0x20ac) :
-    Prefix image h ownerStop s (s.setPC 0x69cc) 1 := by
-  have code : CodeAt image 0x20ac [0x1210406f] :=
-    CodeAt.of_take (by decide) (by decide) (by decide) rfl
-  have op : fetch image s = some (.base (.JAL .x0 0x4920)) :=
-    (CodeAt.fetch code s pc).trans rfl
-  apply Prefix.ordinary (by unfold ownerStop; rw [pc]; decide) op
-  change some (s.setPC (s.pc + signExtend21 0x4920)) = _
-  rw [pc]
-  rfl
 
 theorem owner_parameters (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (keep : High (initialState legacy2752 .sign input) v)
@@ -55,6 +45,5 @@ theorem owner_parameters (input : ShrincsGolf.Input legacy2752.sizes .sign)
   intro x lo
   exact install_above _ _ _ _ x (by omega)
 
-#print axioms owner_jump
 #print axioms owner_parameters
 end Alias29.U2752.SignerLog.Scan.TargetStages
