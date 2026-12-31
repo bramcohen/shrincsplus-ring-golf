@@ -36,6 +36,7 @@ R = 1<<40
 hi = 1102492706220
 lo = hi-1
 calls = Counter()
+prices = []
 
 
 def up(a,b):
@@ -77,7 +78,10 @@ def price(q,u,h,e,j):
     l = exp(lim)
     B = (u-1)*R//u+up((l-R)*m,2048*lim)+up(exp(g)*extra+l*fringe,2048*R)
     s = t*max(0,w[0]*b-g*(h+e)-e*2*w[6])//(4*w[6])
-    return up(B**n*2**200*R**(s%256),R**n*2**(s//256)*lo**(s%256))
+    x,y,r = B**n*2**200,40*n+s//256,s%256
+    result = up(x*R**r,2**y*lo**r)
+    prices.append((x,y,r,result))
+    return result
 
 
 rates = [[0]*3 for _ in range(16)]
