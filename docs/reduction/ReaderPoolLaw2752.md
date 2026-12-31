@@ -663,8 +663,14 @@ complete physical ordinary background, in this order.
    the next destination in the inverse. This is a permutation on
    the full class product. The inactive or unused classes can
    retain identity when no true packet is selected. Outside chain
-   classes keep the full upper block, including all scan and key
-   requests. Evaluate the desired records from those answers.
+   classes keep the full upper block. For physical key requests
+   use identity. For normalized key requests apply the same
+   distinguished-to-true permutation separately in merge, repeat
+   zero, repeat one order. The top pair or its default specifies
+   merge. Its full reply determines repeat zero, whose full reply
+   determines repeat one. Each inverse therefore knows the next
+   location. Keep identity on the scan block. Evaluate the desired
+   records from those answers.
    A record, singleton or failure flag added this way sums out by
    graph_mass. No uniqueness of a signature witness is required
    for this **marginal**. The reader needs its own comparison of

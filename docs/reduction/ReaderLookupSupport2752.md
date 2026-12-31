@@ -255,3 +255,133 @@ They are approaches, with the following premises still open.
    in Uniform2752ReaderRowsLog. Matching the actual normalized
    owner entry, retry and every common request to that Calls
    value still uses the R1 and R3 suppliers.
+
+## 6. Common member, label projection and physical order
+
+Use the definitions at 3d8d25f60 and the one-sided support
+selector in ReaderPhysicalSupport2752 on bramcohen/astra-w19-supplier
+at 231be21b3. In the namespace Installed.SignedRow use the
+variables of ReaderInstalledCompiled2752 and opens of
+ReaderInstalledGenuine2752 and ReaderInstalledRoot2752.
+
+~~~lean
+theorem genuineAt (hb : Bank.book ⊆ D) :
+    let B := installedDraw rows Q sites back
+    let u := indexAt rows Q sites back ω
+    Genuine (extend D ∅ (B.lastTable ω.val i j)) (key i j)
+      (U (rows u).seed (extend D ∅ u.val.2.2.1))
+~~~
+
+Write P for plan (compiled rows Q) sites, t for (P.link (Q−6)).symm ω,
+u for t.1. Under the eligibility transport of ReaderPoolLaw §4
+take t **after** applying that transport. The inverse is applied
+to ω alone. Projecting t.1 gives the same member for every pair
+of columns. In particular the ordinary H = extend D ∅ u.val.2.2.1
+and S = (rows u).seed are common. For every deep cell c the query
+is in D by hb (Bank.included rfl), since deepQuery has block
+index zero. Apply attachedExpanded (prepare (compiled rows Q))
+at ω,i,j. Its menu is the compiled signing menu at H, its seed
+is S by reduction, and its background argument is H. Apply
+lastKeeps B ω i j, then genuine at these three proofs. This is
+the statement displayed above. At an exposed location l the
+same attachment's quarter equation identifies the gate's Q.Z l
+with U S H l by definition of the quarter construction. For the
+stronger comparison to the sampled physical table, use seed_congr
+on readSeed and labels_eq in reverse on readDeep, exactly as
+in actualZeros of Uniform2752NonceSupplierBlocks at e10bcd73c.
+This gives function equality before projection to the two zeros.
+No scan success or owner success is a hypothesis of genuineAt.
+
+The common tree is treeAt a Q (coinAt T a D R u.val)
+(packetKey H (rows u).signing.pair). Labels have domain Empty ×
+Coord. The opening and payload in Signing.menu use the same
+signing record, salt, active function and digest table at H.
+The active lookup is the same selection at each place from the
+ordinary vector, since it is computed on u before a key is supplied.
+For two histories supplied as a common argument, the release,
+examined and hidden functions use the same menu record. This
+is equality of functions, independent of whether the histories
+that two executions actually reach agree. More explicitly, compiled
+only extends keep and fixed with the same rootCells and supplies
+the tree just displayed. SignedRow.menu sets the same point.
+Signing.menu replaces payload. GenuineSource.template constructs
+the gate from this one ordinary record. installedGate changes the
+answer table of gateAtKey, whose families, release and other
+ordinary fields come unchanged from that record. Attached.full
+for the final swap keeps these projections. Thus at arbitrary
+columns these data agree. The two keys, lastTable and actual
+genuine addresses need not agree.
+
+### Returning an order at the requested message
+
+Use FirstTrial and HasOffer from ReaderPhysicalSuccess2752 and
+the opens of orderAtOffer. A sufficient remaining interface is
+
+~~~lean
+theorem orderOfFirstTransfer {w : Trial Empty} {m : Message}
+    {pair : Node × Node} {p : Uniform2752.Digest.Place}
+    (top : evalWithAnswerFn w.h (Top.root Top.scanFull w.sk) = some pair)
+    (transfer : ∀ (y : Paid) (a : BitVec 256),
+      FirstTrial y w.sk m w.h pair a p → HasOffer y) :
+    OrderAt w m pair p
+~~~
+
+Take the digest a from picked_at (mark pair) p and apply firstPaid
+m top to that pick. Its ten fields in order give FirstTrial y.
+Apply transfer y a to obtain v,t,out. Now apply orderAtOffer at
+top with the key, message and place fields of FirstTrial and the
+right branch of the hash disjunction. For that branch rewrite y.a
+by the digest field and use the hash field. The arbitrary salt
+and digest of the reference do not enter this witness.
+
+Here is the reduction of transfer to the owner comparison. It
+uses a common member satisfying the hypotheses of ReaderPhysicalFitted2752
+and ReaderPhysicalEligible2752, including DirectGate.Fixed, CoeffAt,
+Scheduled, Attached and Keeps. Let p be kept in w. Use the actual
+trialKept equality or the Fits active projection to read ordinary
+activity. In the new selector activity requires success and the
+distinctness checks. Success yields the one chosen reading B at
+p. Unpack OnSupport for that B to get x, Eligible x, Shot x B
+and the equations on every present rank. The key and hash are
+the first two components of B by Shot. Its place is p. Its
+digest is x.a and picks p by selectPhys_some x.selected.
+There is no requirement that this hash be the actual completion
+at the current column.
+
+By Shot.success unpack ReturnedOffer x v t. Keep the launch and
+cut from that very existential, with its Front and AtSelection.
+For y use physicalLaunchGoal at y and its FirstTrial.bank. The
+step bound is 5833 and the cycle bound 6058. The steps give
+Arrived at the right launch by the ordinary step constructor
+as in paidSplit. The hash field puts y under firstHash. Changing
+the one message preserves CoeffAt and Scheduled since it is
+framed and both request classes are in G2752. The deep and
+PublicAt equations are preserved by firstHash_off by permission
+and bytes 0,4 respectively. This is precisely the firstHash
+qualification in ReaderPhysicalEligible. Hence y is eligible at
+the same member. Apply eligibleCut of NonceTopAudit2752 at
+745f07621 to those two launches, left cut, right arrival and
+the two eligibility proofs. Retain the right cut and equal carry.
+
+For the owner use the two U equations of eligibility at p and
+the common ordinary vector. On every present rank of B the left
+physical vector agrees by OnSupport and the right one by fitted
+ReplayLive at firstHash. Restrict the latter only after deriving
+it at the actual right completion. The physical comparison now
+starts at these two cuts with the same carry. Both initial flags
+are cleared as specified by the respective front construction.
+No equality of the whole physical caches is asserted. Apply the
+one-sided synchronized suffix premise of ReaderPhysicalFitted
+with this reference reading and these rank equalities. Its retry
+alternative would contradict the retained left ReturnedOffer
+by sameOwnerEnd. Its success alternative has enough budget since
+1 + 33688579 + n + 84845 ≤ CYCLE_LIMIT follows from its stated
+bound. ModelRun.won contradicts the right failure branch of ringSplit
+using the three flags of the transferred cut. Thus HasOffer y,
+as needed.
+
+The synchronized suffix, including mixed traversal outside the
+two sides, is still a section 2 input. This argument discharges
+the matching of its two endpoints and the use of its conclusion.
+In particular it never tries to project this unconditional
+transfer from ShotTransfer restricted to an already issued receipt.
