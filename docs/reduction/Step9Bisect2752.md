@@ -72,3 +72,30 @@ the actual accumulated environment and export data. The 24 GiB
 zero-swap cgroup is the acceptance condition. Report a killed run
 with the last active declaration and memory event counts. Phase
 timing for the resource gate comes from the uninstrumented run.
+
+## Linux pilot result
+
+At `02d1bcb26a`, both arms built at `-M 24000` with 77 modules
+and zero failures. Their dependency source hashes and traces match.
+The helper built in the first arm and was cached in the second, so
+the table uses only the target process logs.
+
+| Target | User s | System s | Elapsed s | Peak RSS KiB |
+|---|---:|---:|---:|---:|
+| Control | 1.24 | 0.18 | 1.52 | 1,590,484 |
+| Bisect | 1.37 | 0.17 | 1.59 | 1,546,044 |
+
+The bisect reduced RSS by 44,440 KiB (2.79%) in this one trial.
+The control and two half checks used `[propext]`. The composed
+proof used `[propext, Quot.sound]`. SHA256 of the control log
+is `b557c4f513d61e7f543e1225d0a9d974f09cd202a962bf1c22129a872d726290`.
+SHA256 of the bisect log is
+`f57dd3a0a30ac1f571d106375d40a534802111402996ad7c160634a355a60628`.
+
+Both arms have the same Run dependency trace as the historical full
+Step9 trial that reached 37.976 GiB. The last length-18 check alone
+uses about 1.52 GiB before any split. A different theorem can be
+expensive, or memory may accumulate across the 24 checks. Test the
+original bodies in four groups of six to distinguish those cases
+before applying window bisection broadly. Comparator replay remains
+unmeasured.
