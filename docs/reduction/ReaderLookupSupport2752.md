@@ -666,3 +666,162 @@ the canonical array from the Scheduled and CoeffAt comparison and
 the selected physical buffer calculation, as in NonceBuilder2752
 and NonceUpperMarks2752. Only the selected entries are read into
 the catalog, regardless of the larger range used in this proof.
+
+## 10. The concrete exposed catalog
+
+Use ReaderNormalizedControl2752 at 0302c3a56 for this route.
+This specializes §8 and supersedes the universal OrderAt
+requirement by ReaderMaskPlan2752 at 053469025. Use the
+successful-pack convention of ReaderVisibleGrants2752 rather
+than granting an absent response as in the early §3 discussion.
+
+At each member take the upper successful projections and
+singletons in the fixed partition of UpperLaw §§3–4. Store
+the ordered successful tree and judge data once at their
+address, conditional on enablement by the ancestor records.
+The HT3 projection contains the winning pair. Go down from
+HT3 to HT0. At an enabled child calculate the parent path
+on the selected tree and its target. This gives the unique
+input e of the child block. Use the recorded successful
+projection at that input, absent on the singleton branch
+with no success. For each owner use the normalized trace
+at the resulting target. Store its winning pointer tree,
+linked lists and selected full offer answer on success.
+These are finite data extracted at the prepared member.
+Neither extraction searches the installed completions.
+
+Given p and key (u,y), convert y to its 256-bit word.
+Reject unless pick on the exposed pair gives p and p is
+active. Compute the four indices from the consecutive place
+fields, the profile, row and turns from the route, and cuts
+from the rank as in ReaderVisibleGrants §6. Require the four
+successful records on this path and the selected owner
+ancestry. Require the successful screen certificates and
+bounds for all requested indices. Missing records give none.
+There is at most one selected record per address because
+the upper partition uses one copy of each successful
+projection and the owner trace has a unique first exit.
+Repeated physical visits are not separate catalog entries.
+
+Construct q : Pieces as follows.
+
+* At the selected owner entry follow side 1−u₀ and read its
+  node at digit zero's degree into half. Follow side u₀ and
+  then quarter 1−u₁ at digit one's degree into quarter. Here
+  u₀,u₁ are the first two turn bits. Use the three limbs in
+  memory order of §9. At degree zero of a half take the
+  fixed endpoint. Set ring to the nonce of quarter u₁ under
+  side u₀. Pointer arithmetic is not used as an index across
+  physical runs.
+* Set answer to the full accepted owner reply. At j : Fin 21
+  set bank j k to the §9 triple at the selected leaf's
+  column j if k = 53 − decoded answer j, and the zero triple
+  otherwise. Set upper.answer l to the full accepted answer
+  of the child invocation for layer l. Define upper.bank
+  similarly for j < Attached.count l at
+  Attached.width l j − 1 − selectedDigit l (upper.answer l) j.
+  For every other argument use the zero triple. This
+  totalization does not inspect an undisclosed mark.
+* Use the four path tip nonces in the order of nonces r.pr
+  and the two words of each opposite tip in the order of
+  labels r.pr. Follow the HT3, HT2, HT1, HT0 and owner paths
+  in descent order, writing the opposite word pair at
+  index 35−i of path for the ith ordinary sibling. The
+  five lengths in §3 sum to 36, so this assigns exactly
+  one value to each path position. Apply Pieces.parts.
+  The remaining low entries and the public root projection
+  are supplied by assemble at this same key as in §8.
+
+For a formal uniqueness interface in the opens of
+ReaderInstalledPieces2752 use the following, with the
+namespace of Pieces in scope.
+
+```lean
+theorem parts_ext {a b : Pieces}
+    (up : a.upper = b.upper)
+    (lh : a.half = b.half) (rq : a.quarter = b.quarter)
+    (ans : a.answer = b.answer)
+    (bk : ∀ j, a.bank j (a.cut j) = b.bank j (b.cut j))
+    (ring : a.ring = b.ring) (nonce : a.nonce = b.nonce)
+    (tip : ∀ j, HT3.value (a.tip j).1 (a.tip j).2 =
+      HT3.value (b.tip j).1 (b.tip j).2)
+    (path : a.path = b.path) :
+    a.parts = b.parts
+```
+
+By path the pathValue functions are equal. Split on the
+common bound. The absent case is reflexive. In the present
+case use congruence of some and of the Parts constructor.
+Use up, lh, rq, ring and nonce by substitution in their
+fields, funext and bk in bank, funext and tip followed by
+division congruence in leaf, and Subtype.ext in siblings.
+The ans premise is redundant given bk as stated. For up
+use equality of the three accepted answers. This gives
+equal cuts, so at each bank argument either the common
+default applies or the two reads are at that cut.
+
+## 11. Match the chosen receipt and compare two copies
+
+Fix the traced receipt of §8 at an actual successful kept
+output. The initial scan gives a success cylinder at HT3
+on the actual whole table. Under the placement agreement
+the completed table lies in the prepared success cylinder
+if one was recorded, since every listed request was fixed.
+A singleton kept the entire table, so a genuine success
+would itself supply a success projection there and exclude
+the unsuccessful singleton. Two different successful
+projections intersecting this completed table have identical
+ordered histories by UpperLaw §3.2. Thus the stored path is
+the actual path. This is an argument about completed trials,
+not a test during catalog construction.
+
+Induct down the other three upper levels. The parent path and
+target just identified give the actual input e. Use the same
+intersection argument on the child, retaining the full accepted
+judge answer, the side order and the selected ancestry. At
+each stage the initial endpoints agree by scheduled calls,
+and the order of trials and callbacks up to the winner agrees
+by the common-request argument. The selected child supplies
+the judge answer for its parent. In particular LastAccepted
+in ReaderUpperAcross §9 identifies the winning **full** word,
+so the actual Completed and Back witnesses supply
+AlignedUpper.selected. Apply §9 here to the bank read at
+each selected cut, using Reveal.Top.offset on the short top
+column too. This gives AlignedUpper.cells.
+
+At the reached owner use Rebase §4.1 on the very launch of
+this receipt with the incoming target just identified.
+ReaderNormalizedControl §3 yields the selected indices and
+the same final offer reply. Apply the one-sided pointer
+calculation of NonceOwnerMenu2752 at f6c10d262. The two
+half pointers, then the two child links, are those of the
+winning entry. History.halfStored and quarterStored identify
+the two marks at the actual capture degrees, and Unchanged
+at 48 identifies the nonce. The input bits and degrees
+are exactly §6 of ReaderVisibleGrants. This gives left,
+right, ring and answer of Matches. Apply §9 here at the
+owner cut for bank. The ordinary sibling branch of
+NonceOwnerMenu and the four earlier paths of §8 give
+path at every index by the reversed indexing above.
+The corresponding tip and nonce calculations in §8 give
+the remaining two fields. Thus Matches.project also
+proves the path guard succeeds. The assembled low fields
+use Genuine and LoggedAt as in outputOfIssued. This
+yields the actual selected entry even if a hypothetical
+unissued ticket would have failed an index guard.
+
+With two supported copies at the same exposed member and
+ticket apply this argument separately at their own launches
+and scan states. Both read the uniquely indexed catalog.
+The required comparison is through that value, using
+parts_ext when stored words have other unused extensions.
+Only tip values need agree before division. No equality of
+scratch pointers, elapsed times or unused bank entries is
+inferred. At equal literal ticket the same digest fixes the
+same primitive sends. Low marks are the guard and mates,
+middle marks are the two sends of ReaderVisibleGrants §6,
+and upper marks are the four winning cuts. A successful
+current issue therefore authorizes every nonpublic mark it
+uses. The availability predicate for a prior successful
+issue is precisely the union of these same suffixes. Failed
+and unissued tickets contribute no prior release.
