@@ -54,6 +54,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.43 | S FastRows compact count grid shared across marked and unmarked | 2 | astra-w19 | high | ReaderEvalGrid2752.md and scripts/ReaderEvalGrid2752.py | 0 | +13500 | 0 |
 | W19.44 | S unmarked packed signed scan instead of W19.38–40 | 2 | astra-w19 | medium | ReaderEvalSigned2752.md and scripts/ReaderEvalSigned2752.py | 0 | +7500 | 0 |
 | W19.45 | S marked difference construction by four face sums | 2 | astra-w19 | high | ReaderMarkFaces2752.md and scripts/ReaderMarkFaces2752.py | 0 | +11500 | 0 |
+| W19.46 | S compact signed bins with two-stage spreading instead of W19.44 | 2 | astra-w19 | high | ReaderEvalScatter2752.md and scripts/ReaderEvalScatter2752.py | 0 | +18000 | 0 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
