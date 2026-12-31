@@ -91,6 +91,7 @@ globs = [
   "Uniform2752InteriorJointFar",
   "Uniform2752InteriorJointForestPins",
   "Uniform2752InteriorJointPlainPins",
+  "Uniform2752InteriorJointWordTable",
   "Uniform2752InteriorJointTrim",
   "Uniform2752InteriorJointStride",
   "Uniform2752InteriorJointMaskSound",
