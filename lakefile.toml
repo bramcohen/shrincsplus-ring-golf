@@ -9841,6 +9841,7 @@ globs = [
   "Uniform2752NonceAcrossIndex",
   "Uniform2752NonceAcrossOffer",
   "Uniform2752NonceAcrossProgress",
+  "Uniform2752NonceAcrossRoot",
   "Uniform2752NonceAcrossScan",
   "Uniform2752NonceAcrossSeek",
   "Uniform2752NonceActivePath",

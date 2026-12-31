@@ -55,26 +55,28 @@ theorem RootInput.prepare (a : RootInput x h A s n) (eq : h = height x.p)
     (f.regs _ (by decide)).trans a.ports.bytes,(f.regs _ (by decide)).trans a.ports.dst,
     (f.regs _ (by decide)).trans a.ports.radix⟩
 
-structure RootBucket (x : Paid) (h : Height) (A c : ℕ → ℕ) (L : Finset (Slot h))
+structure RootBucketFor (D : MenuRelation) (x : Paid) (h : Height) (A c : ℕ → ℕ) (L : Finset (Slot h))
     (s t : MachineState) (n : ℕ) : Prop where
   carry : RootCarry h s t n
-  context : Context h x.p s t
+  context : ContextFor D h x.p s t
   dir : Directory A c s t
   rest : Resting h A c s t 1
   start : ∃ xs q, Reload.BucketState h c s t xs q ∧ Evidence A c L s t xs
 
-theorem rootPair (eq : h = height x.p) (d : Drawn c 1 n)
+abbrev RootBucket := RootBucketFor MenuData
+
+theorem rootPair {D : MenuRelation} [MenuMoves D] (eq : h = height x.p) (d : Drawn c 1 n)
     (l : RootInput x h A s n) (r : RootInput x h A t n)
-    (ok : Sound A c L s t) (ctx : Context h x.p s t) (heads : HeadRoom s)
+    (ok : Sound A c L s t) (ctx : ContextFor D h x.p s t) (heads : HeadRoom s)
     (dir : Directory A c s t) (rest : Resting h A c s t 1)
-    (twins : t.getReg .x26 = s.getReg .x26) (more : Stores.OwnerOffer.count s ≠ 0) :
-    ∃ u v, OwnerWalk x.h x.p s t u v 15 ∧ Update s u 1 0 ∧ OffCursor s u ∧ RootBucket x h A c L u v n := by
+    (twins : t.getReg .x26 = s.getReg .x26) (more : Stores.OwnerOffer.count s ≠ 0) (oracle : Hash := x.h) :
+    ∃ u v, OwnerWalk x.h x.p s t u v 15 oracle ∧ Update s u 1 0 ∧ OffCursor s u ∧ RootBucketFor D x h A c L u v n := by
   obtain ⟨u,go,f,one,left,ports⟩ := l.prepare eq ok.book.left d
   obtain ⟨v,go',g,two,right,ports'⟩ := r.prepare eq ok.book.right d
   have a : OffCursor s u := fun z _ => congrFun f.mem z
   have b : OffCursor t v := fun z _ => congrFun g.mem z
-  have walk : OwnerWalk x.h x.p s t u v 15 := by
-    apply OwnerWalk.ordinary x.h x.p (cursorStable a) (cursorStable b) go go' le_rfl le_rfl
+  have walk : OwnerWalk x.h x.p s t u v 15 oracle := by
+    apply OwnerWalkFor.ordinary x.h oracle x.p (cursorStable a) (cursorStable b) go go' le_rfl le_rfl
     · rw [f.pc]; cases h <;> decide
     · exact g.pc.trans f.pc.symm
   have next := ctx.off a b
