@@ -35,3 +35,30 @@ including the auxiliary words and block counts. Charge the codec
 only if FrontReplayPrice2752 has not already charged it. Exclude
 reference audits, which would reintroduce the original providers
 if linked as separate literal witnesses. No Alphabet credit here.
+
+## Ordered alphabet overlay
+
+At ee4770113 the consumers cost 11821 and 2571 B. Add 1666 for
+the payload helper, 19907 for fields and 15700 for chunks. This is
+51665 against 120362, saving 68697 with the decoder in Front.
+Keep the original reference branch for the alphabet equality tests.
+
+For each of top, second, middle, last and guard replace just the
+right side of its Nat declaration in Alias29.Alphabet by the same
+name in Alias29.Alphabet.Runs. Keep the original valid and validGuard
+statements, five checks and total unchanged. The equality proofs in
+AlphabetAudit2752 on the reference branch establish substitution
+under every word index. Equal lengths and digit validity alone would
+allow a permutation and do not suffice. In the data image the five
+byte intervals have lengths 510, 510, 2890, 4050 and 510. The ordered
+concatenation therefore occupies precisely [24576,33046).
+
+Run python3 -I -B docs/reduction/scripts/ImageOverlay2752.py. It
+checks both streams against the pinned input, expands all five
+multiplicity words, compares each packed value and rebuilds every
+payload byte in the six disjoint intervals with zero fill elsewhere.
+The 40960 B payload matches the literal input and its SHA-256
+e7bd7fd10419f30a8eaf81206573ab6ff5a2d9e343ee070a1e657e538db42e6b.
+No original literal needs to enter the packaging closure for this
+test. Do not apply the separate alphabet saving until charging its
+consumer and the full enumeration helper against 12481 B.
