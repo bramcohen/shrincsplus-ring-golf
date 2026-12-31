@@ -116,3 +116,51 @@ or 13155.84 worker s versus unbundled additional suppliers. The gate
 has no such unbundled allowance to refund. Extra fixed charges at
 that rate are 673.92 and 840.96 worker s respectively before proof
 work. Validate private names, section scopes and peak RSS before use.
+
+## After bypass in the same 117 groups
+
+With both --bypass and --bundles, the after-bypass line uses the
+pre-cut group identifiers and ordering, filtered exactly as for
+NonceSignerRuns2752 at 793738c32. With --order the lines starting
+with W and three digits give the original membership. Every group
+remains nonempty. At 107290 B of canonical source imports after
+redirect allowances for the bypass edits, 13597 B of grouped imports
+and 24228 B of wrappers, save 69465 B. Replace the previous 70406 B.
+This leaves 11271284 B before W22 headers and layout. No extra
+credit for sharing section scopes. Recheck these dependencies when
+actual replacement sources appear.
+
+## Terminal proof screen
+
+Run `python3 -IB docs/reduction/scripts/SignerTerminal2752.py manifest.tsv`
+on just the 2430 four-field manifest lines. Read the entire original
+inventory, including the 58 bypassed modules, and scan 23195 further
+distinct Lean source blobs from main 339386afd, integration a2a21a3d0
+and owner 7861ba0a8 for potential uses. Restrict candidates to
+surviving four-root files. Protect all four roots, directly cited
+modules at 8b8208eba and 32769899c, and likely public names.
+As in ReaderTerminals2752, match the last name component conservatively,
+including unqualified calls. Require a plain theorem or lemma block.
+Count tokens in comments as potential uses too. Ignore only standalone
+axiom print commands in the manifest for reference counting. Count
+no diagnostic bytes as savings. Any actual edit must keep diagnostics
+for surviving declarations, removing stale references only together
+with their deleted declaration.
+
+At each round take declarations whose name occurs only at the
+declaration itself, then remove those blocks from the token counts.
+The output records the round, module, original line, name, raw and
+whitespace-free bytes for each. The first 152 candidates contribute
+45638 B excluding all whitespace. Subsequent rounds add 3767, 209
+and 48 B. The 164 candidates total 63958 raw or 49662 non-whitespace B.
+Examples include sourcePrepared and sourceModel. These are inside
+retained modules and exclude the 58 bypass files. This screen leaves
+the floor theorem successful_sign_calls_of_boot intact even though
+its final client is external to the pinned closure.
+
+Use 49662 B before any further identifier shortening, 0 μG and 0 s.
+This excludes spacing, indentation and comments. Reprice any shorter
+names in the selected proofs. No removal has been validated against
+future clients, syntax extensions, proof attributes, generated references
+or elaboration. Treat every later round as dependent on the preceding
+deletions. This is a search list for the integrated build.

@@ -384,8 +384,10 @@ def boundary(files, get, roots, initial, redirects, folder):
         for m in sorted(skip):
             print('bypass-path', m, files[m], get(m)[0], sep='\t')
 
+        return skip, expanded, charge, change
+
     if '--bypass' in sys.argv:
-        bypass()
+        skip, expanded, charge, change = bypass()
 
     def bundles(window):
         if hashlib.sha256(window.read_bytes()).hexdigest() != (
@@ -434,6 +436,27 @@ def boundary(files, get, roots, initial, redirects, folder):
                 cost = base - imports + sum(emitted) + len(order) * len('section\nend\n')
                 print('bundle', label, cap, len(groups), imports, sum(emitted), cost,
                       base - cost, round(5.76 * (len(order) - len(groups)), 2))
+
+                if cap == 20 and label == 'four':
+                    frozen = ''.join(f'W{i:03}\t' + ' '.join(group) + '\n'
+                                     for i, group in enumerate(groups))
+                    assert hashlib.sha256(frozen.encode()).hexdigest() == (
+                        'de5afe7718468d6440280763fea42531db5e17733a00855ca9300b0488194315')
+                    if '--order' in sys.argv:
+                        print(frozen, end='')
+                    if '--bypass' in sys.argv:
+                        # Same order and group identifiers as W22's SH/SR measurements.
+                        raw = grouped = count = 0
+                        for i, group in enumerate(groups):
+                            keep = set(group) - skip
+                            count += int(bool(keep))
+                            needs = {owner_id.get(d, d) for m in keep for d in expanded(m)}
+                            needs.discard(f'W{i:03}')
+                            grouped += charge(needs)
+                            raw += sum(charge(get(m)[1]) for m in keep)
+                        raw += change
+                        net = raw - grouped - 12 * len(core - skip)
+                        print('after-bypass', count, raw, grouped, net, total(core-skip)+change-net)
 
         for m in four:
             visit(m)
