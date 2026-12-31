@@ -359,6 +359,8 @@ respectively, so the required reductions to fit a slot are about
 4.96 and 4.86 GB. The C run failed, so its figure is only an
 observed threshold. The largest C sample overall is 15.8 GB.
 
+[Allocation proof and reproducible check](AllocationProof2752.md) cover planning totals and shared slots. Measurements and gate decisions remain separate.
+
 ## Cost and trade register
 
 Read each G number against the matching suffix of census rows 10.7,
