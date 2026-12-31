@@ -267,3 +267,24 @@ closures lose only R7N, from 9,493 to 9,492 available names.
 The same high-schedule source is unavailable before and after.
 This compares module reach only. Neither the trial's Lean
 status nor the resource figures change here.
+
+### TrialUnion inputs and the Int3 integration boundary
+
+Checked the 36 source blobs in W23's TrialUnion2752 at
+cf2709a5b against its pinned digest. None shares a target
+path with the High or Small TSV. The Low runs, short sieve
+and rank-sharing trials have all their direct local imports
+available from the 36 trial files or Int2.
+
+The selection trial has one direct import outside those
+sets and outside the High/Small TSVs,
+Uniform2752RetainedSelectionCheck. This is 11,637 bytes at
+2a54a2d0d, blob 85fa49fa37c5486a86cd69a6e38b061e7fd671b7.
+It imports Uniform2752RetainedSelection, also outside Int2
+and the two TSVs. Following the trial's source imports until
+the existing or projected source boundary finds 120 further
+local source names, including those two files. The pinned
+selection revision has source for every name. This is a
+port boundary check. The planned inventory may already
+account for those files, and no additional charge or credit
+is recorded here.
