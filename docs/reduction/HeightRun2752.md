@@ -44,3 +44,14 @@ load 45 statement is still
 All 42 original kernel checks remain. Even malformed input or insufficient
 fuel cannot establish a Book without passing good. The generator also
 checks equality of the recovered numeral before the original scan replay.
+
+The combined hash for each family uses the generator order and the
+filename, zero byte, source and zero byte for each member. Running
+`python3 -I -B generators/FirstBook2752.py` reproduces these results.
+
+```
+InteriorFoldBook 17126 141875 34279 9aecba5fc8b24ecd530c9f800f9219fb269bb22bf358609a06f4ae1a08720f19
+LargeFirstBook 24539 191903 27756 917ea6b08bc653586d94bd10e47c9608d15817b4ec461f751db78022f2873c8e
+```
+
+The shared reader is 1466 bytes, giving 63501 bytes total.

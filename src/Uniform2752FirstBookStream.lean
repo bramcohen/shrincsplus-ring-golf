@@ -1,5 +1,22 @@
+import Mathlib.Tactic.Eval
 import Uniform2754HighSourceOrbitFirstScreen
 namespace Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
+private def heightAux : Nat → Nat → Nat → Nat → Nat
+  | 0, _, _, acc => acc
+  | fuel+1, word, prev, acc =>
+    if word ≤ 1 then acc else
+    let t := word % 16
+    let (d,n,b) := if t%4 < 3 then (1,t%4+1,2)
+      else if t = 3 then (6,2,4)
+      else if t = 7 then (1,4,4)
+      else if t = 11 then (2,word/16%32+1,9)
+      else (word/16%16,word/256%32+1,13)
+    let h := (prev+d)%16
+    let p := 16^n
+    heightAux fuel (word >>> b) h (acc*p+h*((p-1)/15))
+
+def unpackHeights (word : Nat) := heightAux 402 word 0 0
+
 noncomputable section
 set_option autoImplicit false
 
