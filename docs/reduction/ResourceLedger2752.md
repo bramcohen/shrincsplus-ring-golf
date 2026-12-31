@@ -669,6 +669,10 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 7.10.1.17 | Evaluate a common bounded carry at fromLeaf against installed word equality and rebuild scope | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / 0 B · decline model change for 9296 B gross 3cf2c5338 |
 | 7.10.1.18 | Specialize tip_any and pair_idx to three existing scan interfaces | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −17873 B · mode and capacity specialization 4592acc71 |
 | 7.10.1.19 | Project descendLogged to descendStamped and reorder its eight later dependencies | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −14018 B · remove private stamped induction 4592acc71 |
+| 7.10.1.20 | Retire the single-capacity recovery loop while retaining the common helpers | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −9440 B · narrow LoopB only f03f53795 |
+| 7.10.1.21 | Screen 198 more terminal proofs on the selected source per module excluding RetainedIssue | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −53318 B · one source per module after 7.10.1.14–16 f03f53795 |
+| 7.10.1.22 | Estimate proof-local binder shortening on surviving signer sources | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −50138 B · local signer binders only 94d8a0238 |
+| 7.10.1.23 | Bound the separate local binder saving on residual security sources | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −1901 B · residual S local binders 94d8a0238 |
 | 7.10.2.3 | Sum 607 matching durations in the projected increment and count missing observations | — | @G7 | @G7 | @G7 | spend · 0 μG / −4.45 s / +6144 B · skip packed blocks before decoding signer windows, high timing risk 4ceeb2c18 |
 | 7.10.2.4 | Price a common pointer induction over distinct lower and heap capacity schedules | — | @G7 | @G7 | @G7 | spend · 0 μG / −15.21 s / +2048 B · range induction pilot target only 4592acc71 |
 

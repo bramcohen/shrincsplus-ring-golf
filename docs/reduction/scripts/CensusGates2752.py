@@ -33,6 +33,8 @@ def check(manifest):
                     continue
                 assert len(row)==9 and row[7] in {'proposed','audited','queue-tested','adopted','rejected'},row
                 assert row[2] in {'spend','buy','neutral'} and row[8]
+                if row[3] == "0":
+                    assert row[2] == "neutral", row
             assert row[0] not in store
             store[row[0]]=row
     assert not steps.keys() & options.keys()

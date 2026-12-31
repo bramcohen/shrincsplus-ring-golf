@@ -217,6 +217,8 @@ cannot be claimed from a design that already uses those tightenings.
 | 4 | common AtPair receipt | 80,722 | 429.80 |
 | 7.10.1.13 | 117 groups after 7.10.1.12 5a457b65b | 69,465 | 0 |
 | 7.10.1.4 | additional spacing on S after W22 exclusions, medium risk 7eb87f6e8 | 61,469 | 0 |
+| 7.10.1.21 | one source per module after 7.10.1.14–16 f03f53795 | 53,318 | 0 |
+| 7.10.1.22 | local signer binders only 94d8a0238 | 50,138 | 0 |
 | 7.10.1.14 | non-whitespace only before shorter names 5a457b65b | 49,662 | 0 |
 | 7.10.1.15 | replaces 6888 B on 7.10.1.3 4ae463cd3 | 39,734 | 0 |
 | 7.10.1.16 | internal names only 4ae463cd3 | 39,163 | 0 |
@@ -227,6 +229,8 @@ cannot be claimed from a design that already uses those tightenings.
 | 7.6.4 | extract CallTrace.of_run once with 1.4, medium risk f0f84c77e | 20,414 | 0 |
 | 7.10.1.18 | mode and capacity specialization 4592acc71 | 17,873 | 0 |
 | 7.10.1.19 | remove private stamped induction 4592acc71 | 14,018 | 0 |
+| 7.10.1.20 | narrow LoopB only f03f53795 | 9,440 | 0 |
+| 7.10.1.23 | residual S local binders 94d8a0238 | 1,901 | 0 |
 | 3.4 | 2 GiB fallback vs aligned fours | 1,024 | 62 |
 | 6.2.3.2 | drop splits instead of binary profile | 0 | 13.65260 |
 | 7.10.1.10 | retain completeness for reader and certificate 090ff7f46 | 0 | 0 |
