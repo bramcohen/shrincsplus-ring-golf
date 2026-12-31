@@ -105,3 +105,23 @@ These checks leave stages and resource figures unchanged.
 
 The same runner passed the 12 scripts for W19.53–W19.64 at
 315d20a4c. All 12 entries pin the full output digest.
+
+For W19.35–W19.52 the 18 rows cite 16 distinct scripts.
+The five below require the external S sizes.tsv manifest with
+SHA-256 430bf47e3e789fffa19e2c315da9b6a3e0c020190e531a96d465ed75f369cf13.
+The standard runner records those five as skips. Passing that
+manifest as the first argument reproduced these stdout digests
+locally. EvalMoments covers both W19.39 and W19.40, and EvalScatter
+covers both W19.46 and W19.47.
+
+| Script | SHA-256 of stdout |
+|---|---|
+| ReaderEvalProjection2752.py | 60265bf20ea75d4cc2b6e09f0c3ad5fb93a33cfb70946b7a3b60f429cf545bb7 |
+| ReaderEvalMoments2752.py | d582455681547b2e6f3e38e1d2630beb910d5d0c6f662782dcd175b69c54f5d3 |
+| ReaderEvalSigned2752.py | f2e3c0a2fb9bbb5089e06c5f0ef66f4fdced18e59024da55766f403164eb663f |
+| ReaderEvalScatter2752.py | 4985133bc6d70c33a32c04d5cf53f8a068241f79473f21d0a1af5a7d6c54168b |
+| ReaderEvalForms2752.py | dc9e1b451a221779396cbd8442186ca467c9ebd8a86fb6b37709fc54854ede49 |
+
+The other 11 passed the standard runner at 315d20a4c, with
+full output digests pinned in replay.toml. This batch leaves
+the proposal stages and resource figures unchanged.

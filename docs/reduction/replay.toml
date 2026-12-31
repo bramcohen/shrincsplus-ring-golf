@@ -2251,3 +2251,100 @@ needs = ["git"]
 commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
 line_count = 6
 sha256 = "6948ec295b9247bf77bace018ee52dcd8c3ca265eed9d3b0571d724e74e796f7"
+
+[ReaderMarkSupport2752]
+note = "ReaderMarkSupport2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 1
+sha256 = "c09b80022b0ae8dce89a521440d64c21e5ec7c5f61c62d8bf15717f9aea6f6c7"
+
+[ReaderMarkSparse2752]
+note = "ReaderMarkSparse2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 4
+sha256 = "100b1652e6cf3fe38d93408c50149a39c0980054d21d2f55d27545a84877b49f"
+
+[ReaderMarkForms2752]
+note = "ReaderMarkForms2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 5
+sha256 = "822c75a83ffbbf394859658d68099b87767b717d3d83c7baff70f5b10a7de556"
+
+[ReaderEvalProjection2752]
+note = "ReaderEvalProjection2752.md"
+missing = "the external S sizes.tsv with SHA-256 430bf47e3e789fffa19e2c315da9b6a3e0c020190e531a96d465ed75f369cf13"
+
+[ReaderEvalMoments2752]
+note = "ReaderEvalSplit2752.md"
+missing = "the external S sizes.tsv with SHA-256 430bf47e3e789fffa19e2c315da9b6a3e0c020190e531a96d465ed75f369cf13"
+
+[ReaderMarkMoments2752]
+note = "ReaderMarkMoments2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 26
+sha256 = "9d376dc0c7543566f6ef90e2f03603a3c77e0cff8fb4c09a67a7a66690265179"
+
+[ReaderEvalPair2752]
+note = "ReaderEvalPair2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 2
+sha256 = "76309ab0ab341b29c5e90861a2b8d1545cb4252c61a4a2f2e770ac58c9bc3d24"
+
+[ReaderEvalGrid2752]
+note = "ReaderEvalGrid2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 5
+sha256 = "07fd73a4e3330dd4645dfc9f7bfee061e814b93f15004d78e77b8b09a5dc021b"
+
+[ReaderEvalSigned2752]
+note = "ReaderEvalSigned2752.md"
+missing = "the external S sizes.tsv with SHA-256 430bf47e3e789fffa19e2c315da9b6a3e0c020190e531a96d465ed75f369cf13"
+
+[ReaderMarkFaces2752]
+note = "ReaderMarkFaces2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 4
+sha256 = "05affbe28cc42a027fb574ead0cfd0d6d23b2587fa3fcc57385e075b63af1d75"
+
+[ReaderEvalScatter2752]
+note = "ReaderEvalPlanes2752.md"
+missing = "the external S sizes.tsv with SHA-256 430bf47e3e789fffa19e2c315da9b6a3e0c020190e531a96d465ed75f369cf13"
+
+[ReaderCacheForms2752]
+note = "ReaderCacheForms2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 1
+sha256 = "f1eb1f13f42056aaf47c5e978ea8593c4461a3b559bedfdb301e8173dc376e32"
+
+[ReaderEvalForms2752]
+note = "ReaderEvalForms2752.md"
+missing = "the external S sizes.tsv with SHA-256 430bf47e3e789fffa19e2c315da9b6a3e0c020190e531a96d465ed75f369cf13"
+
+[ReaderWarmTokens2752]
+note = "ReaderWarmTokens2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 1
+sha256 = "2a6adba7c7d8d5d7f06c420a69cca4a51c37f05a01363e56e51a4c8a331d72b5"
+
+[ReaderRootColumns2752]
+note = "ReaderRootColumns2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 1
+sha256 = "4cfde036b42c7ec63174ef83bbf5a65b538ff88357185103224938e96fd15cb0"
+
+[ReaderRowAtoms2752]
+note = "ReaderRowAtoms2752.md"
+needs = ["git"]
+commits = ["315d20a4c3fd2e91085b340eaacfafb9e81ff30a"]
+line_count = 1
+sha256 = "6c86e91a460bebbb320046497e94ed4d6ffdef048c9e051b217860438f9d5c2f"
