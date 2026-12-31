@@ -36,7 +36,6 @@ theorem coef_frame {rs : List (Nat × Nat)} {s t : MachineState} {a : Nat} {cs :
   · have := hr r hrm
     rw [show (800#64 : Word) = BitVec.ofNat 64 800 from rfl, ofN (by omega)]; omega
 
-macro "rng" : tactic => `(tactic| simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true])
 theorem fr {rs : List (Nat × Nat)} {s t : MachineState} (hm : MemEqOutside rs s t) {a : Nat} (ha : a < 2 ^ 64) (hr : ∀ rng ∈ rs, a < rng.1 ∨ rng.2 ≤ a) :
     t.getMem (BitVec.ofNat 64 a) = s.getMem (BitVec.ofNat 64 a) := hm _ fun r h => by rw [bv_ofNat_toNat_of_lt ha]; exact hr r h
 /-- The metadata row stays where nothing is written. -/
