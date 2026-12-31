@@ -91,6 +91,30 @@ def main(root):
                 if m in controls:
                     print(m, "CPU saved", (controls[m][2]-t[2])/100)
     print("validated source and trace combinations", len(accepted))
+    # Verify individual completed processes even if unrelated roots are still open.
+    folder = root/"P-20261231T121056-primary-int3e"
+    rev = "c36213ee2f8f7970f7d70bade277c6b8540d0e5b"
+    with (folder/"MANIFEST.tsv").open() as f:
+        records = {r["module"]:r for r in csv.DictReader(f, delimiter="\t")}
+    savings = 0
+    for m in quads[:4]+row3:
+        row = records[m]
+        raw = source(rev,m)
+        if raw!=source(positive,m) or row["sha256"]!=hashlib.sha256(raw).hexdigest():
+            raise ValueError(m)
+        if not (folder/(m+".olean")).is_file():
+            raise ValueError(("no compiled object",m))
+        if row["state"]=="cached":
+            if (m,row["sha256"],row["trace"]) not in accepted:
+                raise ValueError(("unverified cache",m))
+            print("Int3e",m,"verified cache")
+            continue
+        t = audit(folder,rev,m)
+        if m in controls:
+            delta = controls[m][2]-t[2]
+            print("Int3e",m,"CPU saved",delta/100)
+            savings += delta
+    print("Int3e joint Quad00 and Quad36 CPU saved",savings/100)
 
 if __name__=="__main__":
     main(Path(sys.argv[1]))

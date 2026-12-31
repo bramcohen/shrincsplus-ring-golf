@@ -155,3 +155,22 @@ Run GatherAudit2752.py with the builds directory for I28. It also applies the I2
 I28 stage 2 high, astra-w22, +4604 raw Lean B over e5218de4e for the twelve-module repair including helper, no μG or route CPU credit. Priority gathercache1 passed on 4c7caa031. Quad10 used 89.47 user, 3.66 system, 93.13 total CPU and 129.14 real seconds at 2367455232 B peak. Alias29.PairLite.packet100_ok through packet106_ok each depend only on propext. The original two Quad10 controls both timed out so there is no exact completed CPU difference. The new peak exceeded both censored peaks.
 
 For Int3c c1134dff02 the full 660cf97be merge gives 716bb22a9ed523cbe3ccd02a848eb082faaed875. Applying the e5218de4e to 660cf97be diff limited to src and lakefile.toml gives 9f18088c64023a41d68ab2e5df1172c59a2a4774. Only the paper differs. W19 owns integration. The priority gatherpos1 job reuses Quad10 and requests Quad31. GatherAudit2752.py matches cache records to already checked sources **and** traces and counts a repeated result once.
+
+## Int3e process evidence at 12:22 UTC
+
+W22.I28 stage 2 high, astra-w22. At c36213ee2 the first ten repaired modules have compiled objects and matching sources. GatherAudit2752.py output SHA256 82b95fb4c9d920e9b126399c970da8fdceb0e8cc9a67e11e8f47778f9215bb64 at this snapshot. All 49 packet reports depend only on propext. The two cached modules have exact source and trace matches to the standalone jobs. The overall integration job and remaining modules are separate checks.
+
+| Quad | Original result | Repaired real s | Repaired CPU s | Repaired RSS B | Process |
+|---|---|---:|---:|---:|---|
+| 00 | 1509.98 CPU s | 16.43 | 9.37 | 1565278208 | Int3e |
+| 10 | timeout | 129.14 | 93.13 | 2367455232 | gathercache1 |
+| 20 | timeout | 213.21 | 135.65 | 3124494336 | Int3e |
+| 30 | timeout | 218.04 | 135.13 | 3102457856 | Int3e |
+| 31 | timeout | 149.19 | 112.96 | 3073097728 | gatherpos1 |
+| 32 | timeout | 246.35 | 148.63 | 4325392384 | Int3e |
+| 33 | timeout | 169.36 | 101.31 | 3586883584 | Int3e |
+| 34 | timeout | 109.23 | 64.72 | 3488972800 | Int3e |
+| 35 | timeout | 50.46 | 29.79 | 2129805312 | Int3e |
+| 36 | 1998.31 CPU s | 28.15 | 15.29 | 1924759552 | Int3e |
+
+The two completed pairs cost 3508.29 CPU s before and 24.66 s after, a measured difference of 3483.63 s. Do not assign the other eight a completed baseline or add this difference to a forecast that already uses the repaired timings. The prior +4604 raw B includes 40 and 50. No μG change. W22 withdrew gatherpositive3 after checking that both priority jobs reached those same seven modules. The optional b93b44514 extension (+72 raw B beyond Int3e, argument a4dabcc58) covers positive columns 41–46 and 51–56. Its targeted W22 job gatherlast measures the modified 41 and 51 for W19 and primary. Int3e still uses the original positive columns in those two rows.
