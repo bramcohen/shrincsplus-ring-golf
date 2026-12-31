@@ -17,7 +17,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.06 | H G4.1 Gaps linear shape | 2 | astra-w19 | medium | a93aacc5b ReaderFrontPacked2752.md | 0 | +2900 | −17 |
 | W19.07 | Historical H G5.2 generate ticks and fold | 2 | astra-w19 | medium | 669d1dfaf ReaderTickFold2752.md | 0 | −59000 | −247 |
 | W19.08 | Residual S internal names | 2 | astra-w19 | high | 9ee1ead29 ReaderShortNames2752.md | 0 | −100000 | 0 |
-| W19.09 | G2 two passes of twenty front rates, overlaps W19.05 | 2 | astra-w19 | high | a6435d803 ReaderFrontRates2752.md | 0 | +90000 | −2600 |
+| W19.09 | G2 two passes of twenty front rates, overlaps W19.05 | 2 | astra-w19 | high | a6435d803 ReaderFrontRates2752.md and ReaderFrontWalk2752.md with scripts/ReaderFrontWalk2752.py | 0 | +90000 | −2600 |
 | W19.10 | S MorePairs diagnostic table | 2 | astra-w19 | medium | b4cc862d6 ReaderPairErase2752.md | 0 | −108000 | 0 |
 | W19.11 | S 1.6.3 share exact column checks | 2 | astra-w19 | low | 6c774c9ce ReaderColumnWeakening2752.md | 0 | −16000 | 0 |
 | W19.12 | S proof leaves excluding W19.10 and W19.11 | 2 | astra-w19 | high | 04d849eef ReaderLeaf2752.md | 0 | −25000 | 0 |
