@@ -170,3 +170,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.144 | Actual kept bank producer 1ad5fd4d7 pending queue | 2 | astra-w21 | medium | de18c7504 ReaderPaidProducer2752.md | 0 | +8796 | 0 |
 | W21.145 | Builder inputs and schedule 4de58acaa pending queue | 2 | astra-w21 | medium | 012d8e4f0 ReaderStageInputs2752.md | 0 | +6575 | 0 |
 | W21.146 | Listed reference walk 1ef7780de pending queue | 2 | astra-w21 | medium | bcc630997 ReaderBuilderWalk2752.md | 0 | +4185 | 0 |
+| W21.147 | Lower reference coefficients a13dfba9c pending queue | 2 | astra-w21 | medium | b91f632c8 ReaderBuilderCoefficients2752.md | 0 | +3469 | 0 |
