@@ -80,3 +80,5 @@ Its byte delta remains open pending shared decoder costs.
 | W21.54 | Retain 42 literal high base rows instead of W21.53, after W21.52 reversal, no maximum generation | 3 | astra-w21 | medium | c194bd9e3 ReaderHighGenerate2752.md | 0 | −520000 | +12 |
 | W21.55 | Generate all six FullLow trees from existing planes net of S5 10.8.6 | 3 | astra-w21 | high | da49d0daf ReaderKeyTree2752.md | 0 | −420000 | +20 |
 | W21.56 | Encode EBank positive weights in two-bit units after S10 and 96384 B SS6 allocation | 3 | astra-w21 | medium | 86586ea57 ReaderEdgePack2752.md | 0 | −70000 | +10 |
+| W21.57 | Default arithmetic proof arguments in signer after bypasses | 3 | astra-w21 | high | fe12bac02 ReaderDefaultProof2752.md | 0 | −25000 | +18 |
+| W21.58 | Default arithmetic proof arguments in S after family exclusions | 3 | astra-w21 | high | fe12bac02 ReaderDefaultProof2752.md | 0 | −22000 | +17 |
