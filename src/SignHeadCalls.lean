@@ -20,7 +20,7 @@ attribute [local irreducible] SaltWire.index SaltWire.hide RingRows.price
 
 variable {entry tree old d s t : MachineState} {h : Hash} {mark : Mark}
   {p : Place} {n b : Nat} {l : Layer} {a : BitVec 256} {st : St} {w : Work}
-  {input : ShrincsGolf.Input images2752.sizes .sign}
+  {input : ShrincsGolf.Input legacy2752.sizes .sign}
 
 /-- Keep both memory frames with the report of the very same run. -/
 theorem Runs.framed (r : Runs h entry tree old mark p n b w)
@@ -56,13 +56,13 @@ theorem Runs.saltCalls (r : Runs h entry tree old mark p n b w)
 /-- Charge the leaf and search work, five initial tip blocks, the
 three offer counters and the ring. Earlier retries retain their
 actual debit through the same endpoint predicate. -/
-theorem Runs.to_head (r : Runs h (initialState images2752 .sign input) tree old mark p n b w)
-    (live : Live (initialState images2752 .sign input) h mark
-      (inv (initialState images2752 .sign input) h mark) (n+1) (b+1) st old)
+theorem Runs.to_head (r : Runs h (initialState legacy2752 .sign input) tree old mark p n b w)
+    (live : Live (initialState legacy2752 .sign input) h mark
+      (inv (initialState legacy2752 .sign input) h mark) (n+1) (b+1) st old)
     (select : Digest.select mark st.1 a = some p)
     (pay : Paying old s (2^25 - (n+1)) a p)
-    (start : Data (initialState images2752 .sign input) tree old mark) :
-    let z := initialState images2752 .sign input
+    (start : Data (initialState legacy2752 .sign input) tree old mark) :
+    let z := initialState legacy2752 .sign input
     let limit := w.total + 3316765 + RingRows.price (height p).value.toNat 44
     Piece image h (Endpoint h s limit (fun t =>
       (∃ d u, AttachedEntry z h old d n b a p ∧

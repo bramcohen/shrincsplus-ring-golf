@@ -223,8 +223,9 @@ the root-child 256-bucket check adjoined for `SignLogCode2752`):
    $x \bmod 256$ at deepest owner joins and $(x \bmod 2^{120}) \bmod \text{mod}_{\text{parent}}$
    elsewhere):
    * Enumerate matching pairs of the two length-$m$ child lists $L_{\text{ch}}, R_{\text{ch}}$
-     in alternating square order `Match.disc agree L_ch R_ch (2 * m)`
-     ([SignLogCapNondraw2752.lean](../../src/Uniform2752JoinTails.lean),
+     in alternating square order `disc agree L_ch R_ch (2 * m)`
+     ([Alias29PortDisc.lean](../../src/Alias29PortDisc.lean); cf.
+     `src/SignLogCapNondraw2752.lean` on `(a worker branch, 1554cf5e30)` and
      [Uniform2754WorkerThreeLocalRows](Uniform2754WorkerThreeLocalRows.md) §2.2).
    * If fewer than $u$ matches exist, declare **join shortage**.
    * Otherwise take the first $u$ matched pairs, hash each via `.htMerkle` or
@@ -274,12 +275,21 @@ root offers:
    so `END < LIMIT` holds at every non-root frame (`Full` is never entered), and
    every generated list is a prefix of the `Nodup` list of §2.2 (`x26` stays `0`,
    and no root-child twin ever occurs).
-3. At the two root children, at most $c_1$ entries are inserted into the 128
-   residue buckets, so by step 3 every bucket contains at most `256` entries
-   (`x17` in `0x3c54` never decrements to `0`), and each bucket chain holds the
-   exact subsequence of prior entries of that residue in emission order, so
-   `scan` at `0x3c18` yields the exact same ordered pairs as `Match.disc` on
-   $L_1, R_1$. $\square$
+3. At each of the two root children (`LEFT` and `LEFT + 64`), `Init` (`0x3be8`)
+   clears a fixed **128-word (512-byte) head-pointer table** at
+   `[LIMIT(frame), LIMIT(frame) + 512)` (`0x11c300 / 0x1eb9c0` in `HT0`,
+   `0x1086c0 / 0x1ab5f0` in `HT1`, `0x115d80 / 0x1d6fe0` in `HT2`, and
+   `0x163b40 / 0x23b090` in `Owner 16/32/64`), of which `Scan` (`0x3c18`) and
+   `Append` (`0x3c54`) index the first
+   **$m_0(\ell) = (\text{data }\ell).\text{modulus} \in \{128, 124, 78, 90\}$
+   active residue buckets** via `LIMIT(frame) + 4 · label` for
+   $\text{label} = (\text{val} \bmod 2^{120}) \bmod m_0(\ell) < m_0(\ell) \le 128$
+   (slots $m_0(\ell) \dots 127$ remain unused at `0` when $m_0(\ell) < 128$).
+   Because at most $c_1$ entries are inserted, step 3 guarantees that every
+   active bucket $r < m_0(\ell)$ holds at most `256` entries (`x17` in `0x3c54`
+   never decrements to `0`), and each bucket chain holds the exact subsequence
+   of prior entries of residue $r$ in emission order, so `Scan` at `0x3c18`
+   yields the exact same ordered pairs as `disc` on $L_1, R_1$. $\square$
 
 ---
 
@@ -343,18 +353,52 @@ every first stop in $\text{short}_{\text{slot}}(\omega)$ implies at least one of
    (`144,008,104` `HT2`; `108,604,602` `HT1`; `134,653,466` `HT0`; `112,897,970`,
    `111,270,690`, `111,633,538` `Owner` $16, 32, 64$), so
    $\text{pr}(E_{\text{rep}}) \le P_{\text{rep}} / 2^{119} < 2^{28} / 2^{119} = 2^{-91}$.
-4. **`E_ovf(ω)` (root-child 256-bucket overflow):** at one of the two root
-   children (size $c_1 = \text{oldCap}_1(\ell) \in \{9667, 10611, 9270, 10988\}$)
-   and some residue $r \in \{0, \dots, m_0 - 1\}$ ($m_0 \in \{128, 124, 78, 90\}$),
-   $X_{b, r} := \sum_{k=0}^{c_1 - 1} \mathbf{1}[(\omega(t_{b, k}).\text{toNat} \bmod 2^{120}) \bmod m_0 = r] \ge 257$.
+4. **`E_ovf(ω)` (root-child 256-bucket overflow):** in every tree (`HT0/1/2`
+   with $N_l \in \{512, 992, 512\}$ leaves, and `Owner` with $n \in \{16, 32, 64\}$
+   owners), the two root children (heap indices $2 + b$ for $b \in \{0, 1\}$,
+   $2 + b < 16 \le \min(N_l, n)$) are internal join nodes that produce each of
+   their $c_1 = \text{oldCap}_1(\ell) \in \{9667, 10611, 9270, 10988\}$ entries
+   via a dedicated `.htMerkle` or `.bgsMerkle` random-oracle `HASH` call
+   (`joinPacket`). In the fixed topological schedule of Lemma 3.1, root child
+   $2 + b$ owns a **deterministic, non-random injective slot map**
+   $\text{slot}_b : \text{Fin } c_1 \hookrightarrow \text{Fin } T_{\text{slot}}$
+   ($t_{b, k} := \text{slot}_b(k)$). Prior to any `Nodup` failure or join
+   shortage at deeper levels, root child $2 + b$'s two child lists pass `Nodup`,
+   so `disc` feeds $c_1$ pairwise distinct 256-bit operand pairs under root
+   child $2 + b$'s unique site header `(kind, layer, tnum, height, side = b)`,
+   making its $c_1$ physical queries in `sp.N` pairwise distinct and disjoint
+   from all earlier queries; hence the stopped-prefix bijection of Lemma 3.1
+   maps root child $2 + b$'s $k$-th hash reply before the first stop directly to
+   $\omega(\text{slot}_b(k))$. Event `E_ovf(ω)` holds when for some $b \in \{0, 1\}$
+   and residue $r \in \{0, \dots, m_0 - 1\}$ ($m_0 \in \{128, 124, 78, 90\}$),
+   $$X_{b, r}(\omega) := \sum_{k=0}^{c_1 - 1} \mathbf{1}\big[(\omega(\text{slot}_b(k)).\text{toNat} \bmod 2^{120}) \bmod m_0 = r\big] \ge 257.$$
 
 ### Lemma 3.3 (Exponential-moment bound on `E_ovf`)
 
-For fixed side $b \in \{0, 1\}$ and residue $r < m_0$, the $c_1$ indicators in
-$X_{b, r}$ are independent Bernoullis of parameter
-$p \le p_0 := m_0^{-1} + 2^{-120}$ (`CapRowBounds.label120_pr_le`). Therefore
-$\mathbb{E}[2^{X_{b, r}}] \le (1 + p_0)^{c_1}$, and Markov's inequality at $2^{257}$
-with a union bound over $2 m_0$ buckets gives
+Fix side $b \in \{0, 1\}$ and residue $r < m_0$ on the uniform finite product
+space $\Omega = (\text{Fin } T_{\text{slot}} \to \text{Ans})$, and set
+$P_{b, r}(v) \iff (v.\text{toNat} \bmod 2^{120}) \bmod m_0 = r$. Across
+$v \in \text{Ans} = \text{BitVec } 256$, each low 120-bit residue occurs at most
+$\lceil 2^{120} / m_0 \rceil$ times with $2^{136}$ free upper bits, so
+$\text{pr}_{\text{Ans}}(P_{b, r}) \le \lceil 2^{120} / m_0 \rceil \cdot 2^{136} / 2^{256} \le m_0^{-1} + 2^{-120} =: p_0$
+(`CapRowBounds.label120_pr_le`).
+
+For $0 \le m \le c_1$, define
+$G_m(\omega) := \prod_{k=0}^{m-1} 2^{\mathbf{1}[P_{b, r}(\omega(\text{slot}_b(k)))]}$.
+Because $\text{slot}_b : \text{Fin } c_1 \hookrightarrow \text{Fin } T_{\text{slot}}$
+is a fixed injection, coordinate $a := \text{slot}_b(m)$ does not appear in
+$\{\text{slot}_b(0), \dots, \text{slot}_b(m - 1)\}$, so
+$G_m(\text{Function.update }\omega\;a\;v) = G_m(\omega)$ for every $v \in \text{Ans}$.
+Refreshing coordinate $a$ under the uniform product measure on $\Omega$
+($\mathbb{E}_\omega[F(\omega)] = \mathbb{E}_\omega[\mathbb{E}_{v \in \text{Ans}}[F(\text{Function.update }\omega\;a\;v)]]$,
+`CapRowBounds.ex_update` / `exp2_step_le`) gives
+
+$$\mathbb{E}_\omega[G_{m + 1}(\omega)] = \mathbb{E}_\omega\!\Big[G_m(\omega) \cdot \mathbb{E}_{v \in \text{Ans}}\big[2^{\mathbf{1}[P_{b, r}(v)]}\big]\Big] = \big(1 + \text{pr}_{\text{Ans}}(P_{b, r})\big)\,\mathbb{E}_\omega[G_m(\omega)] \le (1 + p_0)\,\mathbb{E}_\omega[G_m(\omega)].$$
+
+Inducting from $G_0 \equiv 1$ to $m = c_1$ yields
+$\mathbb{E}_\omega[2^{X_{b, r}}] = \mathbb{E}_\omega[G_{c_1}] \le (1 + p_0)^{c_1}$.
+Applying Markov's inequality at $2^{257}$ and a union bound over the $2 m_0$
+active `(side, residue)` pairs gives
 
 $$\text{pr}(E_{\text{ovf}}) \;\le\; \delta_{\text{old}}(\ell) := 2 m_0 \frac{\text{powUp}_{192}(1 + m_0^{-1} + 2^{-120},\; c_1)}{2^{257}}.$$
 
