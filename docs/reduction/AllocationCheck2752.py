@@ -30,7 +30,7 @@ def require(test, message):
 
 def check():
     ledger = read_rows("ResourceLedger", r"G\d+(?:\.\d+)*", 7)
-    census = read_rows("StepCensus", r"(?:10\.7|11\.5|12\.5)(?:\.\d+)*", 17)
+    census = read_rows("StepCensus", r"(?:10\.7|11\.5|12\.5)(?:\.\d+)*", 18)
     allocated = {}
     children = defaultdict(list)
     roots = ("10.7", "11.5", "12.5")
@@ -52,13 +52,13 @@ def check():
             item = census[key]
             require(item[8] == limit, f"{key} needs {limit}, found {item[8]}")
             require(item[2] == key.rsplit(".", 1)[0], f"{key} wrong parent")
-            require(item[13:16] == ["@" + group] * 3, f"{key} wrong charge")
+            require(item[14:17] == ["@" + group] * 3, f"{key} wrong charge")
             consumed.add(key)
     for root in roots:
         for sub in (1, 2):
             key = f"{root}.3.1.{sub}"
             require(census[key][8] == f"shared with sibling under {root}.3.1", key)
-            require(census[key][13:16] == ["@G3.1"] * 3, f"{key} wrong shared charge")
+            require(census[key][14:17] == ["@G3.1"] * 3, f"{key} wrong shared charge")
             require(census[key][2] == root + ".3.1", key)
             consumed.add(key)
     require(consumed == set(census), "unassigned group rows")

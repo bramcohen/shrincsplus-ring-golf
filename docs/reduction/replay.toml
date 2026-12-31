@@ -2140,3 +2140,7 @@ missing = "The ten pinned FullScope ledgers and selected supplier sources are ex
 [SignerRepeat2752]
 note = "SignerRepeat2752.md"
 missing = "The selected signer and support ledgers and their historical sources are external inputs"
+
+[BranchCoverage2752]
+note = "BranchCoverage2752.md"
+missing = "The frozen remote tips, module maps and source ledger are external inputs"
