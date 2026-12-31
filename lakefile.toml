@@ -7680,6 +7680,7 @@ globs = [
   "Uniform2752InteriorParamTranslate",
   "Uniform2752InteriorParamTriple",
   "Uniform2752InteriorParamWitness",
+  "Uniform2752InteriorPlainPrefix",
   "Uniform2752InteriorPrefixBill",
   "Uniform2752InteriorQuotas",
   "Uniform2752InteriorScaled",
