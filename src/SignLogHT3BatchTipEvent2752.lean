@@ -1,3 +1,4 @@
+import SignLogLiveSegment2752
 import SignLogHT3WalkTip2752
 
 /-!
@@ -16,6 +17,44 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Uniform2752.JoinLabel
 
 variable {im : Image} {b : Word} {s t : MachineState} {m n : Nat}
+
+section
+open Alias29.U2752.TopHash
+variable {base : Word}
+set_option maxHeartbeats 2400000
+
+private theorem live_tip_saved (h : TipReady s) (block : CodeAt im base TopHash.code) (pc : s.pc = base)
+    (space : Space s) (fit : Fits m) (eq : modulus s = divisor m) (hash : Hash) :
+    ∃ u, LiveSegment im hash (Eq u) s 1 79 ∧ u.pc = base+308 ∧
+      Saved s u (hash (hashInput (tipState s base))) (nonce s) 0 m := by
+  have call := h.call block pc
+  let a := hash (hashInput (tipState s base))
+  obtain ⟨reply, rpc, data⟩ := h.reply block pc a
+  obtain ⟨room, pos, md⟩ := space.move data.toFrame
+  have store := room.steps block rpc
+  let u := TopHash.stored (TopHash.tipResult s base a) base
+  refine ⟨u, ?_, rfl, ⟨_, data, pos, data.entry room fit (md.trans eq) base⟩⟩
+  have blocks : (hashInput (tipState s base)).blocks = 1 := by rw [call.input]; rfl
+  have path : LiveSegment im hash (Eq u) s (hashInput (tipState s base)).blocks 79 :=
+    LiveSegment.steps call.prep (LiveSegment.hash call.op call.ports.mode call.valid
+    (LiveSegment.steps reply (LiveSegment.steps store (.next rfl))))
+  rw [blocks] at path
+  exact path
+
+private theorem live_then_twins {b o n : Nat} {hash : Hash} {u : MachineState}
+    (run : LiveSegment im hash (Eq u) s b o) (twins : CodeAt im (base+308) TopTwins.code)
+    (pc : u.pc = base+308) (lay : TopTwins.Layout u n) :
+    ∃ t k, LiveSegment im hash (Eq t) s b (o+k) ∧ k ≤ 7*n+8 ∧ TopTwins.Exit u t n (base+308) := by
+  obtain ⟨t, k, steps, le, out⟩ := lay.run twins pc
+  refine ⟨t, k, ?_, le, out⟩
+  have path := run.bind (final := Eq t) (b' := 0) (o' := k) fun v e => by
+    subst e
+    simpa using LiveSegment.steps steps (.next rfl)
+  simpa using path
+
+#print axioms live_tip_saved
+#print axioms live_then_twins
+end
 
 theorem tip_event_any (seek : CodeAt im b TopSeek.code)
     (tips : CodeAt im (TopSeek.loc b 65) TopHash.code)
@@ -56,7 +95,7 @@ theorem tip_event_any (seek : CodeAt im b TopSeek.code)
     · exact frame
     all_goals exact keep.regs _ (by decide)
   obtain ⟨vt, vs, vm⟩ := same_view keep.mem regs
-  obtain ⟨u, path, upc, saved⟩ := tip_saved (vt ready) tips tpc (vs space) fit (vm.trans eq) hash
+  obtain ⟨u, path, upc, saved⟩ := live_tip_saved (vt ready) tips tpc (vs space) fit (vm.trans eq) hash
   have g (p : Word) : t.getMem p = s.getMem p := by
     simp only [MachineState.getMem, keep.mem]
   have st : TopHash.start t = TopHash.start s := by rw [TopHash.start, TopHash.start, frame, g]
@@ -64,7 +103,7 @@ theorem tip_event_any (seek : CodeAt im b TopSeek.code)
   obtain ⟨lay, x7u⟩ := saved_layout saved (by rw [frame]; exact ready.nodeFrame.lo)
     (by rw [st]; exact aligned) (by rw [st, sl]; exact entries) (by rw [sl]; exact slotRoom)
     (by rw [frame]; exact frameAligned) (by rw [frame, st]; exact before)
-  obtain ⟨v, k, path2, le, exit⟩ := then_twins path twins upc lay
+  obtain ⟨v, k, path2, le, exit⟩ := live_then_twins path twins upc lay
   refine ⟨t, u, v, k, LiveSegment.steps visit path2, le, exit, ?_, keep, frame, ((vt ready).call tips tpc).input, vm.trans eq, saved⟩
   rw [exit.pc, x7u, keep.regs .x7 (by decide)]
 theorem target_one (b : Word) : TopTwins.target (TopSeek.loc b 65 + 308) 1 = b := by
