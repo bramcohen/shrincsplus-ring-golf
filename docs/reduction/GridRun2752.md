@@ -4,8 +4,11 @@ At 339386afd1, ReaderPopulationGates2752 lines 38 and 129 accept
 a function G. The two equalities hΔ and hk identify the deep
 reader and the key. They do not construct G. In particular a proof
 of an implication at arbitrary G may survive even when the set of
-admissible installations is empty. The target here is the place
-route. The off route additionally needs T₀ and Inst with the
+admissible installations is empty. Use the place route in ReaderGridPPop2752 line 38 at the
+installed callers ReaderPopulation2752 lines 146, 287 and 372.
+It has the same name as the aggregate declaration in
+ReaderPopulationGates2752 but requires hε and hKb per exterior.
+The parallel off-table pair also shares a name. The off route additionally needs T₀ and Inst with the
 off-table conditions in ReaderGateOff2752 lines 195–210.
 
 ## A check on joining separate witnesses
@@ -56,7 +59,11 @@ comparisons use D0 and H0, the middle *charge* and readerGamma
 times Z, and A and Hu. The charge M and fee T here are distinct
 from the middle record and the physical answer table G.T. Preserve
 the same population in the launch hI, marker hK and link hL
-bounds at lines 186–194. Where a refinement is used, apply pushRow
+bounds. Start with ReaderGridPPop2752 lines 93–101. Only after
+proving the per-exterior marker bound may one sum and use hε
+to get the aggregate at ReaderPopulationGates2752 lines 186–194.
+See ReaderGateSuppliers2752 §5 at dd42e9cdd for a counterexample
+to the converse. Where a refinement is used, apply pushRow
 to both sides with the actual counting masses. Scale constants by
 the same cardinality factor, including the unusable correction.
 Do not replace readerGamma in eM by the budget's readerGamma'.

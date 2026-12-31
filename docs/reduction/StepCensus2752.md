@@ -1,16 +1,16 @@
 # Proof steps for security at 2,752 bytes
 
-**5325 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5332 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 555 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 562 steps at stages 0–3 still block it.
 
 **Measurements pending** 182 of 182. Only stage 6 records a completed real-run measurement.
 
-The 5,143 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
+The 5,150 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 555 |
+| Blocking steps | 0 | 0 | 0 | 562 |
 
 ## Resource totals
 
@@ -48,7 +48,7 @@ only. Stage 4 on an allocation or argument does not validate a run.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 182 | 182 |
-| 3 | Paper written | 555 | 0 | 555 |
+| 3 | Paper written | 562 | 0 | 562 |
 | 4 | Paper audited | 2378 | 0 | 2378 |
 | 5 | Lean written | 1450 | 0 | 1450 |
 | 6 | Lean validated on main or real run measured | 760 | 0 | 760 |
@@ -56,8 +56,8 @@ only. Stage 4 on an allocation or argument does not validate a run.
 | Risk of restatement | Steps |
 |---|---:|
 | low | 2844 |
-| med | 1814 |
-| high | 667 |
+| med | 1817 |
+| high | 671 |
 
 ## Coverage by section
 
@@ -69,13 +69,13 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 1. Security and its inputs | 811 | 0 | 162 | 452 | 114 | 299 |
 | 2. Physical cache and menu | 331 | 0 | 189 | 0 | 7 | 223 |
 | 3. Heavy bill | 517 | 0 | 197 | 25 | 24 | 375 |
-| 4. Measure and lookup | 583 | 0 | 129 | 0 | 187 | 340 |
+| 4. Measure and lookup | 587 | 0 | 129 | 0 | 189 | 343 |
 | 5. Nonce, injection and verifier release | 672 | 0 | 218 | 4 | 2 | 500 |
 | 6. Retained, interior and late bills | 719 | 0 | 73 | 272 | 43 | 350 |
 | 7. Image and signer | 522 | 0 | 372 | 7 | 56 | 399 |
 | 8. Payment and ring read | 154 | 0 | 83 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
-| 10. Source size | 380 | 0 | 7 | 0 | 92 | 351 |
+| 10. Source size | 383 | 0 | 7 | 0 | 94 | 354 |
 | 11. Checking time | 305 | 0 | 3 | 0 | 75 | 279 |
 | 12. Peak memory | 220 | 0 | 3 | 0 | 6 | 198 |
 
@@ -514,7 +514,7 @@ for review and does not authorize spending margin.
 | 1.1.1.13.8 | Given G and its premises, combine gate implications and finite population totals | 1.1.1.13 | 5 | astra-w23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.8.1 | Identify the states and service in installedPath2752_place_pop | 1.1.1.13.8 | 6 | astra-w23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) gridBounds_of_place_pop | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.8.2 | Check the normalized path inequality is precisely GridBounds.path | 1.1.1.13.8 | 6 | astra-w23 | low | S | [ReaderPopulation2752](../../src/ReaderPopulation2752.lean) gridBounds_of_place_pop | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 1.1.1.13.9 | Use the single assembled G of 4.7 for the actual population in 1.1.1.13.8 · select the aggregate hK signature in 4.7.5 | 1.1.1.13 | 3 | astra-w23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:38,129 · AuditReaderMeasure_2752 4332cae998 interfaces only | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 1.1.1.13.9 | Apply the single G of 4.7 using block hKb and hε at the three calls on route 5.1.1 | 1.1.1.13 | 3 | astra-w23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPopulationGates2752:38,129 · AuditReaderMeasure_2752 4332cae998 interfaces only · ReaderPopulation2752:146,287,372 · ReaderGridPPop2752:38 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.9.1 | Prove Place for the joint record of 4.7.1 after expanding and filling the physical table, with the same common background | 1.1.1.13.9 | 3 | astra-w23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · ReaderPlace2752:105 and 1.1.1.13.3.5.31 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.13.9.2 | Use pushRow for refinements of that population and separately discharge pointwise premises on usable zero-mass rows | 1.1.1.13.9 | 3 | astra-w23 | high | M | [GridRun2752](GridRun2752.md) 2f1454953 · 339386afd1 · 4.7.2–3 and ReaderPopulationGates2752:129–195 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.14 | Transfer logWin to the installed score with the same readout and fallback as the path | 1.1.1 | 4 | astra-w23 | high | L | [ReadoutBefore](ReadoutBefore2752.md) · NonceBeforeAudit2752 fc2ae67d4 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -2448,7 +2448,11 @@ for review and does not authorize spending margin.
 | 4.7.4.1 | ActiveMenu — supply projected replay, ancestry, cache induction and order-indexed menu laws | 4.7.4 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.4.2 | JointSpace — supply the eight-block partition, grouped tags and physical law of 4.7.2 | 4.7.4 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.4.3 | LiveProof — supply weighted context counting and closure for all three live kinds | 4.7.4 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.5 | Select the aggregate hK placement signature or adapt the hKb version without a duplicate declaration name | 4.7 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §1 at 78aa485f9 + ReaderGridPPop2752:38 and ReaderPopulationGates2752:129 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.5 | Use block hKb and hε at the installed callers · exclude same-name aggregate wrappers | 4.7 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §1 at 78aa485f9 + ReaderGridPPop2752:38 and ReaderPopulationGates2752:129 main 339386afd1 · ReaderGateSuppliers2752 §5 dd42e9cdd | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.5.1 | Use block signatures for both same-name pairs at the three ReaderPopulation2752 calls on route 5.1.1 | 4.7.5 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §5 at dd42e9cdd + ReaderPopulation2752:146,287,372 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.5.2 | hε — instantiate the unusable cardinality equality from the same expanded population | 4.7.5 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §5 at dd42e9cdd + ReaderPopulation2752:146,287,372 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.5.3 | hKb — apply 5.1.2.11 at every installed exterior before summing to 4.7.3.8 | 4.7.5 | 3 | astra-w21 | high | M | ReaderGateSuppliers2752 §5 at dd42e9cdd + ReaderPopulation2752:146,287,372 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.5.4 | Exclude the aggregate-only variants on the block route, 22984 B gross only if both files present, zero S credit | 4.7.5 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §5 at dd42e9cdd + ReaderPopulation2752:146,287,372 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
 
 ## 5. Nonce, injection and verifier release
 
@@ -4976,7 +4980,7 @@ for review and does not authorize spending margin.
 | 10.10.23 | W21.19 · Four decisions per theorem after combined design | 10.10 | 3 | astra-w21 | high | M | ReaderQuartet2752 029d8d5e5 | included in 10 | estimate | alternative | proof | 0 | -265088 | 0 | — | — |
 | 10.10.24 | Short local names in S | 10.10 | 3 | bramcohen-w2 | high | M | StepCensusA52752 8820fc177 | included in 10 | estimate | alternative | proof | 0 | -28946 | 0 | — | — |
 | 10.10.25 | Short local names in signer additions | 10.10 | 3 | bramcohen-w2 | high | M | StepCensusA52752 8820fc177 | included in 10 | estimate | superseded · excluded | proof | 0 | -6888 | 0 | — | — |
-| 10.10.26 | CW2 WarmBranch · RetainWalkInputs reaches Q3 via ChainWarmProofCarry · withhold 25000 B and 176.69 CPU s | 10.10 | 2 | astra-w20 | med | M | WarmBranch2752 97f17437c · probe 5699d6005 · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10 | pending | hold · recheck reach | measurement | 0 | 0 | 0 | — | — |
+| 10.10.26 | CW2 WarmBranch · RetainWalkInputs reaches Q3 via ChainWarmProofCarry · withhold 25000 B and 176.69 CPU s | 10.10 | 3 | astra-w20 | med | M | WarmBranch2752 550587baa · 339386afd | included in 10 | pending | REJECTED · Q3 remains | proof | 0 | 0 | 0 | — | — |
 | 10.10.27 | OW slim · 159 modules after full SS11 debit · excludes 90r and launches | 10.10 | 3 | astra-w20 | high | M | OwnerCut2752 1b9f981ff · preserve OwnerLedger lines 28–46 for bookRetain and componentSum | included in 10 | estimate | alternative | proof | 0 | -380000 | -526.7 | — | — |
 | 10.10.28 | OW LaneCore instead of slim · 125 modules · excludes 74r | 10.10 | 3 | astra-w20 | high | M | OwnerCut2752 1b9f981ff · preserve OwnerLedger lines 28–46 for bookRetain and componentSum | included in 10 | estimate | alternative | proof | 0 | -125000 | -340.64 | — | — |
 | 10.10.29 | W22.IN1 · IN1 rank leading indentations in S | 10.10 | 2 | astra-w22 | high | M | NonceIndent2752 c8cd36270 · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10 | pending | alternative | measurement | 0 | -108904 | 0 | — | — |
@@ -5036,6 +5040,9 @@ for review and does not authorize spending margin.
 | 10.10.83 | Share 60 generated Total bodies independently of witness format | 10.10 | 3 | astra-w17 | med | M | AreaLaneShare2752 73c57dcdd | included in 10 | estimate | outside S | proof | 0 | -88660 | 0 | — | — |
 | 10.10.84 | W22.BT · share token and count placement proofs preserving five independent code sites | 10.10 | 3 | astra-w22 | med | M | NonceBootSites2752 fd3612465 | included in 10 | estimate | alternative | proof | 0 | -2500 | 0 | — | — |
 | 10.10.85 | Common carry rewrite · at most 9296 gross B and 988 clients need Segments | 10.10 | 4 | bramcohen-w2 | high | M | SignerBypass2752 3cf2c5338 · 7.10.1.17 | included in 10 | estimate | REJECTED · retain proof | proof | 0 | 0 | 0 | — | — |
+| 10.10.86 | CW3 · retain Rows, Invoice and base · redirect TraceTotal to FourPrice and remove old tails | 10.10 | 3 | astra-w20 | high | M | WarmBranch2752 550587baa | included in 10 | estimate | alternative | proof | 0 | -15000 | -163.97 | — | — |
+| 10.10.87 | W19.17 · fold repeated PairBatch triples · timing unpriced | 10.10 | 2 | astra-w19 | high | M | ReaderPairFold2752 · ReaderTradeCensus2752 b34d1ad8e · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10 | pending | measurement pending | measurement | 0 | 6000 | 0 | — | — |
+| 10.10.88 | W21.47 · exclude aggregate wrappers from block route · 22984 B gross outside S | 10.10 | 3 | astra-w21 | med | M | ReaderGateSuppliers2752 dd42e9cdd · 4.7.5.4 | included in 10 | estimate | outside S | proof | 0 | 0 | 0 | — | — |
 
 ## 11. Checking time
 
