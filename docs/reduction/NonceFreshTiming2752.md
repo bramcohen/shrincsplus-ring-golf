@@ -39,4 +39,12 @@ Sum the frozen body prices for field seven of WB.360.tsv, counting each of the 1
 
 B003 and B032 used less than 6.4 s of system time, explaining the distinction between body and gross differences. The 5.07% combined gross overrun partly cancels sizable individual errors. It is unsuitable as a general adjustment factor. Only paired measurements can separate the observed cost of merging from pricing error.
 
-Run scripts/NonceFreshScope2752.py with WB.360.tsv, the FullScope price file and the timing TSV. It checks the frozen input digests and member coverage. Output SHA256 a88cc70366f865705f72c4cf9104a0400b0367293e11b15dc50cf490a3d7b772. This updates W22.I21 without changing census charges.
+Run scripts/NonceFreshScope2752.py with WB.360.tsv, the FullScope price file and the timing TSV. It checks the frozen input digests and member coverage. All 129 price blobs match the original source blobs at 4fd523b6f, and all three timed hashes match the corresponding merged sources at that revision. Output SHA256 a88cc70366f865705f72c4cf9104a0400b0367293e11b15dc50cf490a3d7b772. This updates W22.I21 without changing census charges.
+
+## Original module controls
+
+The 17 orig003 targets at e6ad88d47 have a frozen body prediction of 116.092438 s and a gross prediction of 275.892438 s. The expected merged saving from 16 fewer launches alone is 150.40 s. Report measured original CPU minus 103.73 s for the observed saving. Subtract 150.40 s from that saving to test the launch-only prediction.
+
+The 40 untimed40b targets at 70f8e96ee have a frozen body prediction of 470.859236 s and a gross prediction of 846.859236 s. Alias29Eval5206 and Alias29Eval5207 occur in both control sets. This gives 55 distinct original modules. Retain both measurements of the two repeats for within-module variation. Count each original only once for coverage.
+
+For each target the probe source equals the corresponding frozen price blob followed by the job-specific suffix, including one preceding line break for untimed40b. This establishes body identity without claiming an exact source digest match to the historical blob. Run scripts/NonceFreshControls2752.py with price and the timing TSV. The first table snapshot gives SHA256 d95acaf3c231c92959a13228feaf00b303171cfe7f9d4a017e743e49ab027ce3 with no controls timed yet. The script reports cost differences only for measured targets and sums only complete sets. Check queue status separately before accepting a pair.
