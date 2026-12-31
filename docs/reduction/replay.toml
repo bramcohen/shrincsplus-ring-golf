@@ -2156,3 +2156,8 @@ missing = "The frozen module sizes and twelve low table sources are external inp
 [ProofHeaders2752]
 note = "ProofHeaders2752.md"
 missing = "The residual ledgers and 16027 pinned source files are external inputs"
+
+[RouteMenu2752]
+note = "RouteMenu2752.md"
+line_count = 15
+sha256 = "a5ef8e06a5db53af1af1930c652f55bca719e3d920a4fefb656b9af52952aa8b"
