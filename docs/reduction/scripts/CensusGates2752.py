@@ -38,18 +38,29 @@ def check(manifest):
             assert row[0] not in store
             store[row[0]]=row
     assert not steps.keys() & options.keys()
-    assert all(k=='0' or r[2] in steps for k,r in steps.items())
+    for key,row in steps.items():
+        assert row[3] in ('0','1','2','3','4','5','6')
+        seen = set()
+        while key != '0':
+            assert key not in seen, key
+            seen.add(key)
+            key = steps[key][2]
+    assert '0' in steps
     proof = [r for r in steps.values() if r[-6]=='proof']
     table = census.split('| Stage | Evidence | Proof | Measurement | All |')[1].split('\n\n')[0]
     for stage in range(7):
         count = sum(int(r[3]) == stage for r in proof)
         heading, = (s for s in table.splitlines()
                     if s.startswith(f'| {stage} |') and len(s.split('|')) == 7)
-        assert int(heading.split('|')[3].strip()) == count
-    blockers = sum(int(r[3]) < 4 for r in proof)
-    if blockers:
-        assert f'{blockers} steps at stages 0–3' in census
+        measured = sum(int(r[3]) == stage and r[-6]=='measurement' for r in steps.values())
+        assert list(map(int,heading.split('|')[3:6])) == [count,measured,count+measured]
+    blocked = [sum(int(r[3]) < cutoff for r in proof) for cutoff in range(1,5)]
+    assert '| Blocking steps | '+' | '.join(f'{n:,}' for n in blocked)+' |' in census
+    assert ('**Milestone D reached.**' in census) == (blocked[-1] == 0)
     runs = [k for k,r in steps.items() if r[-6]=='measurement']
+    assert all(steps[k][3] in ('2','6') for k in runs)
+    pending = sum(steps[k][3]=='2' for k in runs)
+    assert f'**Run checks pending** {pending} of {len(runs)} ' in census
     assert len(runs)==124 and sum(int(k.split('.')[0])<10 for k in runs)==54
     assert f'**{len(steps)} steps**' in census and f'These {len(options)} options' in appendix
 
@@ -73,6 +84,12 @@ def check(manifest):
     assert options['10.8.19'][7]=='rejected'
     for n in (small,full+small-2**25,core,added,full,full-2**25,cut,full-cut-2**25,walk,full+walk-2**25):
         assert f'{n:,} B' in summary or f'{n:,} |' in summary,n
+    extra = [options[f'10.8.{i}'] for i in (8,45,50,55,58,59)]
+    bypass = options['10.10.46']
+    assert all('minifier overlap' not in r[1] for r in extra+[bypass])
+    assert -sum(int(r[4].replace('−','-')) for r in extra)==890481
+    assert int(bypass[4].replace('−','-'))==-242769
+    assert full+2585501+890481 == full-cut+2585501+890481+765950+242769 == 46911215
     worker = D('82506.79')+D('1325.22')+11623+D('2694.082932')+3920-D('42.53485')+12083+D('.53')
     worker += D('798.36')-D('460.80')-D('120.11')/81-D('3.61')
     for n in (worker,worker/2,worker/2-36000):

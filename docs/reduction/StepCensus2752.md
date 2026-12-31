@@ -2,7 +2,7 @@
 
 **5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 1 steps at stages 0–3 still block it.
+**Milestone D reached.** All proof rows are at stage 4 or higher. Integrated Lean verification and resource checks remain separate.
 
 **Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 1 |
+| Blocking steps | 0 | 0 | 0 | 0 |
 
 ## Resource totals
 
@@ -71,8 +71,8 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 124 | 124 |
-| 3 | Paper written | 1 | 0 | 1 |
-| 4 | Paper audited | 2744 | 0 | 2744 |
+| 3 | Paper written | 0 | 0 | 0 |
+| 4 | Paper audited | 2745 | 0 | 2745 |
 | 5 | Lean written | 1444 | 0 | 1444 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
@@ -198,7 +198,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | class | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|
-| 1 | Supply Alias29.U2752.images2752_security with no remaining named inputs | 0 | 3 | W23 | high | L | [RootWitness](RootWitness2752.md) conditional assembly from §§1.1–1.7, low and high caps 10375 and 713.58 μG, see §§3 and 6 for remaining inputs · [RootApplication2752](RootApplication2752.md) on planned SignerLog image | proof | — | @G0 | @G0 | @G0 | — |
+| 1 | Supply Alias29.U2752.images2752_security with no remaining named inputs | 0 | 4 | W23 | high | L | [RootWitness](RootWitness2752.md) conditional assembly from §§1.1–1.7, low and high caps 10375 and 713.58 μG, see §§3 and 6 for remaining inputs · [RootApplication2752](RootApplication2752.md) on planned SignerLog image · D independently reviewed the planned application and image identity | proof | — | @G0 | @G0 | @G0 | — |
 | 1.1 | Choose a reader separately for every admissible a and Q from the inhabited physical construction | 1 | 4 | W23 | high | L | [RootWitness](RootWitness2752.md) · AuditRootWitness2752 at `d219d3aa2` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1 | Construct Reader2752 from the stated row, panel, grid and transfer premises by physicalReader | 1.1 | 5 | W23 | med | M | Uniform2752ReaderPhysical.physicalReader | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.1 | Use not_lt.mp hs on the large branch to supply 380724 ≤ Q | 1.1.1 | 5 | W23 | low | S | Uniform2752SecurityImages2752.security_images2752 lines 155–160 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 487 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 493 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5852,3 +5852,9 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.86 | Bound Product donor coverage outside ScalarCells after WholeBatch · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W21 · ReaderDonors2752 da8bd29ba |
 | W19.61 | HeaderNumeric final price ratio independently of W19.59–60 | neutral | 0 | 8500 | 0 | med | proposed | W19 · ReaderTradeCensus2752 3e5ab300e |
 | W21.87 | Check eight surviving theorem modules beyond seven WholePrune graph users · require compatible suppliers | neutral | 0 | 0 | 0 | high | proposed | W21 · ReaderTrimUses2752 408907efb |
+| W19.62 | PairNumbers from 36 existing pair constants | neutral | 0 | −5000 | 4 | med | proposed | W19 · ReaderTradeCensus2752 ae3df4d4f |
+| W19.63 | Alias29WaveNumbers and WaveGaps generated witnesses | neutral | 0 | −13000 | 5 | med | proposed | W19 · ReaderTradeCensus2752 98bcef2d8 |
+| W21.88 | S11 narrow dispatcher through columnsD with existing fallback · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W21 · ReaderChosen2752 a74d7f0a9 |
+| W21.89 | Omit six GBankQ7 and Q8 modules after W21.88 · minifier overlap | neutral | 0 | −10000 | −10 | high | proposed | W21 · ReaderSmallBank2752 e24eddc3f |
+| W22.I16 | Exact archive replacement vs flat only · alternative to I17 | neutral | 0 | 0 | 185.59 | high | proposed | W22 · NonceArchive2752 04cc3692e |
+| W22.I17 | Exact archive replacement vs frozen fit · alternative to I16 | neutral | 0 | 0 | −317.06 | high | proposed | W22 · NonceArchiveFit2752 feb82585f |
