@@ -48,8 +48,8 @@ theorem sameSearch (rows : Rows L s t a n) (lo hi : Word) :
     rw [search,search]
     simp only [Same,probeCost,low,high,ih tail]
 
-theorem samePlan (rows : Rows L s t a n) (eq : reply q t v f a n = reply q s u f a n) :
-    plan q t v f a n = plan q s u f a n := by
+theorem samePlan {z : Hash} (rows : Rows L s t a n) (eq : reply z t v f a n = reply q s u f a n) :
+    plan z t v f a n = plan q s u f a n := by
   unfold plan
   rw [eq]
   exact sameSearch rows _ _
