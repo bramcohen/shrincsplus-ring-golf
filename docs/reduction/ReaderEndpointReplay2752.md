@@ -119,3 +119,116 @@ second side. All old payload equations survive by otherSlots.
 Both the slot set and its order of first insertions agree by
 induction, and every membership test used the flag before any
 possible inspection of cold payload.
+
+## 4. Tip replies and resumed search
+
+For this comparison use a common clear seek with the same
+descriptors, public data and cache inputs as in
+ReaderPhysicalTraversal. At subsequent boundaries keep the
+following projections of its relation. Retain both PCs, stack
+and counters, the compared descriptor and directory data, the
+row words used by Book.tag and Book.agree, twin and pointer
+fields, membership of both links of each kept menu row and
+the high bytes. Replace the cache component by §1 with its
+two stored equations. Retain the list of first insertions and
+the common order of comparisons, including the index selected
+on each hit. No equality of mark words at +24 is asserted.
+Take the left path as a reference, including its actual tip
+indices. Only the control and selected indices are wanted, so
+there is no need for the time component of AcrossBudget.
+
+Induct as in ReaderPhysicalTraversal on the same decreasing
+boundary value. Its initial data are the clear flags and empty
+rows. Here are all uses of cache information in the induction.
+
+* The two tip side tests address actual half slots by halfSlot.
+  Their second indices are at least 20. After §3 use root twice
+  on these slots, identifying Cached.query by the position and
+  the two load triples. The public equality thus gives equal
+  answers. Run root separately, and rewrite the four selector
+  equations and common arguments as in ReaderPhysicalPublic.
+  Move the relation through the two keeps by §1. This gives
+  equal replies and the same two slot pointers.
+* At append use sameSearch on the prior rows with that reply.
+  The two plans agree including the found index. On old rows
+  prior preserves each earlier link and its target membership
+  persists by inclusion. The new address is the common base
+  plus 32 times the old count. Use the common reply for the
+  two root fields and label, the plan for twin and the two
+  slot pointers for its links. The pass word and old x7 agree,
+  so the resume index is common in both plan cases.
+* Every frame outside a cache call preserves Hot and the live
+  words, hence §1 and its stored equations. In particular the
+  empty moves, link writes in the directory and offer frames
+  are outside live menu payload. Use Keep.offer at every live
+  singleton on return. No frame reads the equality of two
+  quarter loads to establish any of these preservations.
+
+For clarity, the recurrence on the remaining data is as follows.
+The same count and limit decide full and the common root exception.
+A full miss gives the two retry cuts. At idle descend with the
+same n, source and pushed frame. At pause restore n,k and the
+partner at offset 28. A completed tip increments only its own
+count and pops to the supplied parent with the same child.
+At a fresh scan start at zero. At a paused scan start at k.
+At each remaining index both comparisons of Lazy.equal have
+the same truth by the source and peer tag equations. Induction
+on the remaining count gives the same first success or exhaustion.
+In particular duplicate tags do not authorize choosing different
+matches. Exhaustion returns to seek with zero cursor. Success
+at k+r saves k+r+1 on both sides and continues to a join.
+
+At a deep join the common pointers, header and children give
+one public request. The two responses give the same new row
+and the same increment. At an indexed join the same calculation
+gives one childTag key. The terminal link and ordered list at
+that key are common. The bound 256 test either fails on both
+or appends the common new address to both lists, updates the end
+to that address plus 28 and leaves other keys untouched. Commit
+the count only after this success. Pop to the root with the
+same supplying tag and start its cursor at zero.
+
+Induct on the remaining bucket list. Empty restores seek with
+no increment. At a head the two scans advance to its +28
+link, and the common source, side bit and twins yield the same
+two stations. Use the offer comparison of ReaderPhysicalPublic
+with the public equality hypothesis, retaining just the status,
+the two continuation indices and the common record address.
+On resume reload the tail. On retry stop on both sides. On
+accept retain this head and the two matched pointers. This
+proves equality of the *first* return, including when a later
+head might also be acceptable. All recursive boundary decreases
+are the same ones as in ReaderPhysicalTraversal, since the
+counts, frame tags, cursor positions and remaining lists are
+identical and no decrease uses a quarter root value.
+
+Follow the chosen pointers back through the paired links.
+At a tip use the two equal half slot indices. At each half
+use Meta.2 for its two equal child indices. This recovers
+selected ancestry and, from the common insertion log, every
+present rank. The two snapshots may have different mark
+payloads. The proof establishes a control comparison between
+the two indexed realizations. Use the one-hash physical
+certificate independently within each realization whenever a
+full Payload or PairedHit is required.
+
+## 5. Box application
+
+To prescribe only on an existing trace, expose the ordered list
+of first visits and the selected indices of its first successful
+return. Keep public replies and all half endpoints fixed. At a
+different allowed assignment install the full replies of §2 at
+the recomputed packet addresses in this list. Packet separation
+makes the prescription single valued. During the induction
+the next left request fixes the right visit index before its
+reply is read. Therefore each needed prescription is already
+in that list. The terminal comparison proves equality of the
+entire list and the same selected indices. Applying the argument
+in reverse proves both inclusions of the trace conditions.
+This avoids conditioning an independent right sample on an
+extra successful run. It also supplies the visit and ancestry
+hypotheses in ReaderVisibleGrants2752 §4 at a fixed reference.
+Transport of these hypotheses to the chosen supported reading
+uses the single-realization comparison in ReaderPhysicalAssembly
+on each side. In particular no common-vector comparison is
+applied across the two changed assignments.
