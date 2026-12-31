@@ -31,3 +31,38 @@ are unchanged. The five-pass outputs have no new timing or Lean check.
 Use these rates only with matching byte estimates. In particular global
 name shortening could alter them further. The module ratio ledger
 was unavailable for this provisional comparison.
+
+## Comparison to the delivered project ledger
+
+The 10195 names in permodule.tsv (SHA256
+`58ecbfc97fa9346e151b6eecd47fb97c04f60606f3b00b5c9b37a741b2d75c71`)
+have **zero** overlap with the 28 measured modules. No per-module
+dead-code or import-rewrite ratio from that ledger applies directly.
+Keep the measured 1258850 five-pass bytes above for local minification.
+Do not infer zero retained bytes from missing names.
+
+For the separate FullScope2752 forecast at d747509267, strip block and
+line comments, trim each surviving line and omit blank lines. This is
+the census layout estimate, unsuitable as compilable text. The result
+is 1239165 B. I matched the source Git blob, raw and layout lengths
+against the census writer's broad and reference inventories for 27
+modules. Uniform2754ChainLateProofTicks had no matching entry there.
+All 28 lengths are computed directly from the archived queue sources.
+
+| Class | FS layout B | CPU s/layout kB | Body s/layout kB |
+|---|---:|---:|---:|
+| bounds | 46574 | 27.446 | 26.639 |
+| front | 174066 | 1.912 | 1.785 |
+| prefix | 12012 | 2.860 | 0.107 |
+| ticks | 123180 | 0.921 | 0.616 |
+| rates | 22327 | 18.574 | 16.890 |
+| walk | 14921 | 3.541 | 1.021 |
+| late | 9068 | 3.077 | 1.004 |
+| concrete | 212266 | 0.150 | 0.106 |
+| rank | 624751 | 2.205 | 2.190 |
+
+Run scripts/WholeRatesLayout2752.py with the builds directory and
+permodule.tsv. The sample and summary TSV digests are
+
+    13dae06ac1e5e4bc05f8e2782cbab89b2399561c68ffa0e5aae8ab2340741ade
+    58b493ec59180dfc3f2438bc118380efbf01796d3f3558d181d6beda8d97934f
