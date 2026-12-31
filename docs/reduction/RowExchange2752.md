@@ -64,11 +64,11 @@ Unfold Trial.Keep and Draw.keep. For y = B.lastTable z.1 z.2.1 z.2.2
 the restriction of extend D ∅ y to D is y by funext and dif_pos on
 each argument's membership proof. Rewrite this only in failed.
 For the second conjunct unfold counted, programs and wins. To equate
-the two continuations, unfold Compiler.Tape.after and InstallGame.after.
+the two continuations, unfold Uniform2754.Compiler.after and InstallGame.after.
 Use congruence at the keygen bind and split on its optional result.
 The failure branches return false. On success use congruence at the
 interact bind and destruct its pair into final and log. Unfold
-Compiler.Tape.resolve and split on final. Both continuations return
+Uniform2754.Compiler.resolve and split on final. Both continuations return
 false on none. On some they perform the same checkForgery and return
 the same conjunction with decide log.WithinLifetime. Apply congruence
 of count and execute to this continuation equality. The same
