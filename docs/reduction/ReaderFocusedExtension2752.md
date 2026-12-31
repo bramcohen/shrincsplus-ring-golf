@@ -86,3 +86,50 @@ substituted into the population or the event estimate. This
 argument supplies neither OwnerEntry nor Typed for an isolated
 state and needs the indicated position, selector and load facts
 at the state used for RowModel.
+
+## 4. The isolated start supplies all three machine premises
+
+Use the opens of OwnerBoot.selectors and §2 with OfferAt from
+SignLogA5Offers2752 at 113930c70.
+
+```lean
+theorem isolated_fields {p : Place} {t : MachineState}
+    {input : ShrincsGolf.Input legacy2752.sizes .sign}
+    (atP : OfferAt p t)
+    (high : Menu.High (initialState legacy2752 .sign input) t)
+    (zero : ∀ a : Word, 0x44000 ≤ a.toNat → a.toNat < 0x48000 →
+      t.getMem a = 0) :
+    (t.getMem 4320).toNat = Keys.pos p ∧ Selectors t ∧
+    AtLoad (height p) t (fun _ => (0,0))
+```
+
+Rewrite by atP.pos. The expression in SignLogPacketClass2752
+has coefficients 1, 2^9, 2^19 and 2^28. Distributing the
+multipliers 512,1024,512 in SignLogKeys2752 gives exactly
+these coefficients, so omega closes after unfolding both.
+
+For Selectors use the last part of OwnerBoot.selectors directly.
+At n < 616 and i < 2 rewrite the right side backwards by
+PairOrder.initialCoord input hn hi. Unfold the two selectByte
+and MachineState.getByte calls. Apply high to the aligned
+word. Its lower bound follows by alignToDword_toNat and
+Signer.OwnerTip.w with bv_ofNat_toNat_of_lt, exactly the
+calculation after keep in SignLogCapChildPairSeek2752.
+The proof uses no earlier part of OwnerBoot.selectors.
+
+For j : Fin 256 the two load addresses in readBank are the
+encodings of 0x44000 + 64*j.val and that number plus 32.
+The six word offsets from the first address are 0,8,16,32,40,48.
+The maximum is 0x44000 + 64*255 + 48 = 0x47ff0, strictly
+below the endpoint, and all sums are below 2^64. Thus all
+six word reads vanish by zero. After unfolding MenuChain.load
+both triples are MenuChain.zero. Each of the eight packet
+words for header and serial zero reduces to zero by the shifts
+and bitwise unions in MenuChain.packet. Thus payload is zero
+and both components of NamedCalls.fields are zero by Fin.ext.
+This proves AtLoad even without using the live-site bound.
+
+Apply this theorem to b from ReaderNormalizedStart2752 §1
+and then apply §2 at b. This identifies the row model at the
+initial seek. Later queries still require a frame preserving
+the appropriate lanes, selector bytes and position.
