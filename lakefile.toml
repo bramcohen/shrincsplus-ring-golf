@@ -5018,6 +5018,7 @@ globs = [
   "SignLogReaderStep2752",
   "SignLogReaderSupply2752",
   "SignLogReaderTrace2752",
+  "SignLogReaderTraceFrame",
   "SignLogReaderWinner2752",
   "SignLogRefusal2752",
   "SignLogRefusalRegionBand",
