@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 555. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (390), 6 (7). Risk low (214), med (267), high (74).
+Total 556. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (391), 6 (7). Risk low (214), med (268), high (74).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -444,6 +444,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.8.5.5.12.19 | Obtain an upper selection or Again with the updated pad and slot bounds | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWin2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.20 | Iterate the ordered upper callbacks through a winning prefix | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWalk2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.21 | Obtain Done on a winning owner callback under the actual carry and answer | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/w2-a5-integrate f46b0ab4f SignLogOwnerOrdered2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.8.5.5.12.21.1 | Distinguish ordinary callback completion from a refused return with preserved memory | 7.8.5.5.12.21 | 5 | w2 | med | S | bramcohen/w2-a5-integrate f3084896a SignLogCapIssueRefused2752.lean | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +53 B · callback completion qualification f3084896a |
 | 7.8.5.5.12.22 | Remove one slot and preserve Wins on every continuing owner callback | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerGate2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.23 | Derive a typed return from the ordered owner prefix | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerFirstPass2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.24 | Identify the exact draw count up to selection including a hit on the last slot | 7.8.5.5.12 | 4 | w2 | med | S | bramcohen/w2-a5-census d4964fd07 SignerCarryGate2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
