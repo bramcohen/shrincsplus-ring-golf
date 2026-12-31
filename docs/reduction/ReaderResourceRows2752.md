@@ -189,3 +189,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.163 | First pass top trees 86c6072ff pending queue | 2 | astra-w21 | medium | b06555d73 ReaderTopFirst2752.md | 0 | +7644 | 0 |
 | W21.164 | Top walk trees 5b689e61b pending queue | 2 | astra-w21 | medium | 43b34b876 ReaderTopWalk2752.md | 0 | +8496 | 0 |
 | W21.165 | Returned selected trees 38f69f360 pending queue | 2 | astra-w21 | medium | 66b37ffca ReaderTopReturn2752.md | 0 | +2635 | 0 |
+| W21.166 | Original top source slots 623a585a4 pending queue | 2 | astra-w21 | medium | a9e284cff ReaderTopSource2752.md | 0 | +2333 | 0 |
