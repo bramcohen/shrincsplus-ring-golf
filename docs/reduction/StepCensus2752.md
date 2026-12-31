@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 448 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 451 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5372,7 +5372,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | 10.8.5 | Base · S4 · Share Eval and CachedRows constants | neutral | 0 | −1192231 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
 | 10.8.6 | Base · S5 · Rebuild FullLow | neutral | 0 | −653039 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
 | 10.8.7 | Base · S6 · Compact EndExact78 | neutral | 0 | −640097 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
-| 10.8.8 | Base · S11 · Prune seven unused Product cases after S | neutral | 0 | −569136 | 0 | high | proposed | W20 · ProductTrades2752 274ff40cd |
+| 10.8.8 | Base · S11 · Prune seven unused Product cases after S | neutral | 0 | −569136 | 0 | high | proposed | W20 · ProductTrades2752 274ff40cd · [central pass overlap](PassBalance2752.md) |
 | 10.8.9 | Base · S7 · Shorten repeated bundle scopes · minifier overlap | neutral | 0 | −500000 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
 | 10.8.10 | Base · S8 · Compact FusionEarly34Data | neutral | 0 | −409411 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
 | 10.8.11 | Base · S9 · Compact EndIntervalFresh28 | neutral | 0 | −218553 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
@@ -5409,21 +5409,21 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | 10.8.42 | Base · Signer blocks after image trim | neutral | 0 | −37041 | 0 | med | proposed | W2 · SignerResourceTrade2752 bf403d3e7 |
 | 10.8.43 | Base · W22.Nspace · Residual spacing after exclusions · minifier overlap | neutral | 0 | −153852 | 0 | med | proposed | W22 · NonceSpacing2752 9a50903ef |
 | 10.8.44 | Base · W21.06 · Common opens and options · minifier overlap | neutral | 0 | −62546 | 0 | med | proposed | W21 · ReaderOpen2752 4882cd10b |
-| 10.8.45 | Base · Unused expected lists above SS2 | neutral | 0 | −114345 | 0 | med | proposed | W17 · RimUnusedExpected2752 a93f585b4 · 10.7.9.3 / 11.5.9.3 |
+| 10.8.45 | Base · Unused expected lists above SS2 | neutral | 0 | −114345 | 0 | med | proposed | W17 · RimUnusedExpected2752 a93f585b4 · 10.7.9.3 / 11.5.9.3 · [central pass overlap](PassBalance2752.md) |
 | 10.8.46 | Base · Share dispatcher and stripe constructors | neutral | 0 | −219452 | 30 | med | proposed | W17 · RimRankShare2752 77cf0efc4 |
 | 10.8.47 | Base · Rim buckets above SS18 | neutral | 0 | −60006 | 0 | high | proposed | W17 · RimBucketShare2752 5a3ef33a6 · 10.7.9.4 / 11.5.9.4 |
 | 10.8.48 | Base · Edge tables above SS9 | neutral | 0 | −35763 | 2 | med | proposed | W17 · EdgeBlockFold2752 70a505627 · 10.7.9.7 / 11.5.9.7 |
 | 10.8.49 | Base · Scalar suffix beyond SS7 | neutral | 0 | −145000 | 0 | med | proposed | W23 · ScalarSuffix2752 1bbf9c39c |
-| 10.8.50 | Base · Terminal proof bodies outside structured families | neutral | 0 | −50000 | 0 | high | proposed | W23 · ResidualProof2752 7850b5d27 |
+| 10.8.50 | Base · Terminal proof bodies outside structured families | neutral | 0 | −50000 | 0 | high | proposed | W23 · ResidualProof2752 7850b5d27 · [central pass overlap](PassBalance2752.md) |
 | 10.8.51 | Base · W22.ND · Short names outside terminal modules · minifier overlap | neutral | 0 | −41714 | 0 | high | proposed | W22 · NonceNames2752 fcd5ddcb4 |
 | 10.8.52 | Base · Operator spacing · minifier overlap | neutral | 0 | −61469 | 0 | med | proposed | W2 · SignerResourceTrade2752 7eb87f6e8 |
 | 10.8.53 | Base · Pack scalar rows after suffix | neutral | 0 | −90000 | 100 | high | proposed | W23 · ScalarWords2752 54a7651b9 |
 | 10.8.54 | Base · Retain Load and Alias checks above SS16 and SS17 | neutral | 0 | −40000 | 0 | high | proposed | W23 · ProjectionTrees2752 cc72bfe98 |
-| 10.8.55 | Base · W22.HP · Trim profiling commands | neutral | 0 | −35000 | 0 | med | proposed | W22 · NonceHeaders2752 348288344 |
+| 10.8.55 | Base · W22.HP · Trim profiling commands | neutral | 0 | −35000 | 0 | med | proposed | W22 · NonceHeaders2752 348288344 · [central pass overlap](PassBalance2752.md) |
 | 10.8.56 | Base · W22.HC · Shared noncomputable sections · minifier overlap | neutral | 0 | −9386 | 0 | med | proposed | W22 · NonceHeaderOrder2752 b9e1cbe4a |
 | 10.8.57 | Base · ChainRim and Outside scopes · minifier overlap | neutral | 0 | −18280 | 0 | med | proposed | W17 · AreaScopeShare2752 872e2fab0 |
-| 10.8.58 | Base · W22.AH · Omit Alt130 and Alt131Long only | neutral | 0 | −14000 | 0 | med | proposed | W22 · NonceAltBranches2752 475e630e9 |
-| 10.8.59 | Base · W19.10 · Remove unused MorePairs diagnostic | neutral | 0 | −108000 | 0 | med | proposed | W19 · ReaderPairErase2752 b4cc862d6 |
+| 10.8.58 | Base · W22.AH · Omit Alt130 and Alt131Long only | neutral | 0 | −14000 | 0 | med | proposed | W22 · NonceAltBranches2752 475e630e9 · [central pass overlap](PassBalance2752.md) |
+| 10.8.59 | Base · W19.10 · Remove unused MorePairs diagnostic | neutral | 0 | −108000 | 0 | med | proposed | W19 · ReaderPairErase2752 b4cc862d6 · [central pass overlap](PassBalance2752.md) |
 | 10.10.1 | Signer union of 164 citations and roots with HT · replaces 10.9 · replacement cost | neutral | 0 | 13160520 | ? | high | proposed | W2 · SignerBoundary2752 90c049b9e |
 | 10.10.2 | Boot alone · 6560036 B closure shares all but at most 591540 B · shared imports | neutral | 0 | −6560036 | 0 | high | rejected | W23 · OwnerReach2752 8d9d60151 |
 | 10.10.3 | SS20 · 115 K slices total only 360904 B before discounts · insufficient scope | neutral | 0 | −363000 | 0 | high | rejected | W20 · SourceStructure2752 f5ee41038 |
@@ -5469,7 +5469,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | 10.10.43 | W19.08 · Residual S internal names · minifier overlap | neutral | 0 | −100000 | 0 | high | proposed | W19 · 9ee1ead29 ReaderShortNames2752.md |
 | 10.10.44 | Retain completeness for reader and certificate | neutral | 0 | 0 | 0 | med | audited | W2 · SignerBypass2752 090ff7f46 · 7.10.1.10 |
 | 10.10.45 | Both consumers already use recordBoundEvery · 6417812 B shared once · no duplicate | neutral | 0 | 0 | 0 | med | rejected | W2 · SignerBypass2752 090ff7f46 · 7.10.1.11 |
-| 10.10.46 | Signer · Bypass 58 modules in 33 clients · 227372 B if all cited | neutral | 0 | −242769 | 0 | high | audited | W2 · SignerBypass2752 090ff7f46 · 7.10.1.12 |
+| 10.10.46 | Signer · Bypass 58 modules in 33 clients · 227372 B if all cited | neutral | 0 | −242769 | 0 | high | audited | W2 · SignerBypass2752 090ff7f46 · 7.10.1.12 · [central pass overlap](PassBalance2752.md) |
 | 10.10.47 | 117 signer bundles before bypass · add 673.92 fixed CPU s plus proofs · minifier overlap | neutral | 0 | −70406 | 673.92 | high | rejected | W2 · SignerBypass2752 090ff7f46 · unfiltered order only |
 | 10.10.48 | W19.13 · generate Alias29PinWeightData certificates | neutral | 0 | −18000 | 5 | med | proposed | W19 · ReaderPinWeights2752 · ReaderTradeCensus2752 9dc278e90 |
 | 10.10.49 | PX · omit ChainPrefixProofCell in ModeKernel and BroadKernel · avoid up to 1622116 raw extra supplier B, seven files unresolved | neutral | 0 | 0 | 0 | med | proposed | W20 · WalkPrefix2752 2325b277e · 339386afd · ModeKernel and BroadKernel line 3 |
@@ -5700,7 +5700,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W22.T15 | Bypass Outside13 after WB · recheck source sizes | neutral | 0 | −15000 | −9.72 | high | proposed | W22 · NonceTimeBypass2752 e7177e993 |
 | W22.T16 | Bypass Ranks2 after WB · recheck source sizes | neutral | 0 | −2500 | −0.08 | high | proposed | W22 · NonceTimeBypass2752 e7177e993 |
 | W22.T17 | Bypass Final4 after WB · recheck source sizes | neutral | 0 | −7000 | −7.76 | high | proposed | W22 · NonceTimeBypass2752 e7177e993 |
-| MIN | Central pass on comments, docstrings, blank lines, indentation and long namespaces · replaces overlapping credits | neutral | 0 | ? | ? | high | proposed | Closure measurement pending |
+| MIN | Central pass on comments, docstrings, blank lines, indentation and long namespaces · replaces overlapping credits | neutral | 0 | ? | ? | high | proposed | [PassBalance2752](PassBalance2752.md) · closure measurement pending |
 | W21.59 | Share narrow and owner screen execution after W21.57 | neutral | 0 | −1500 | 0 | med | proposed | W21 · ReaderImageSteps2752 f2e8e95c3 |
 | W19.25 | SmallV wide dot recurrence · time pilot pending | neutral | 0 | 14000 | 0 | high | proposed | W19 · ReaderSmallMoments2752 95cfc9cf3 |
 | W19.26 | SmallV selection diagonal · time pilot pending | neutral | 0 | 13000 | 0 | high | proposed | W19 · ReaderSmallDiagonal2752 18bc8fae6 |
@@ -5744,8 +5744,8 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.32 | SmallV two turns after W19.31 · excludes W19.26/27 | neutral | 0 | 15000 | 0 | high | proposed | W19 · ReaderSmallTwoTurns2752 7460f49d2 |
 | W19.33 | SmallV declaration bodies · reprice after W19.29–32 and central minification | neutral | 0 | −45000 | 28 | medium | proposed | W19 · ReaderSmallForms2752 0ace6f0a4 |
 | W21.63 | Restrict Product splits after W21.62 · retain full PM support | neutral | 0 | 24000 | −300 | high | proposed | W21 · ReaderSplitInterval2752 09c8de377 |
-| W22.I1 | Minimize direct imports preserving reachability | neutral | 0 | 0 | 0 | medium | proposed | W22 · NonceTimeImports2752 736d2e291 |
-| W22.I2 | Use archived references to prune imports | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceTimeImports2752 736d2e291 |
+| W22.I1 | Minimize direct imports preserving reachability | neutral | 0 | 0 | 0 | medium | proposed | W22 · NonceTimeImports2752 736d2e291 · [central pass overlap](PassBalance2752.md) |
+| W22.I2 | Use archived references to prune imports | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceTimeImports2752 736d2e291 · [central pass overlap](PassBalance2752.md) |
 | W17.K1 | Early gap filter · single donor sensitivity | neutral | 0 | 18000 | −31.875 | high | proposed | W17 · LowBillKernel2752 6216bd8de |
 | W17.K2 | Histogram · single donor sensitivity | neutral | 0 | 16000 | −5.614 | high | proposed | W17 · LowBillKernel2752 6216bd8de |
 | W17.K3 | Power ladder · single donor sensitivity | neutral | 0 | 11000 | −48.303 | high | proposed | W17 · LowBillKernel2752 6216bd8de |
@@ -5759,7 +5759,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | WPT710 | Prune 101 Product vertices · 710 launches vs 517 · requires seven consumer rewrites | neutral | 0 | 59392 | 1814.2 | high | rejected | W20 · WholePrune2752 b3fa1a481 · WholeIsolated2752 b5249597a |
 | WPI | Six forced solos exclude five fixed WPT plans | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeIsolated2752 b5249597a |
 | W17.FH | Front histogram replaces K2 only when aggregate trees charged | neutral | 0 | −63880 | −16.132 | high | proposed | W17 · FrontHistogram2752 622f680e4 |
-| W22.I3 | Narrow seven Mathlib imports · sensitivity on Trim.670 | neutral | 0 | 8000 | −353.51 | high | proposed | W22 · NonceTimeExternal2752 0a92e9c62 |
+| W22.I3 | Narrow seven Mathlib imports · sensitivity on Trim.670 | neutral | 0 | 8000 | −353.51 | high | proposed | W22 · NonceTimeExternal2752 0a92e9c62 · [central pass overlap](PassBalance2752.md) |
 | W19.35 | Alias29MEval coordinate cancellations · excludes W21.46 list bridges | neutral | 0 | 18000 | 0 | medium | proposed | W19 · ReaderMarkSupport2752 175300af5 |
 | WPC674 | Split four Shape jobs · 674 launches vs 517 · fails C56 with missing work outside both exclusive windows | neutral | 0 | 59392 | 1475.8 | high | rejected | W20 · WholeCompanion2752 cae8cb175 |
 | WPC679 | Split four Shape jobs · 679 launches vs 517 · fails unchanged C56 | neutral | 0 | 59392 | 1522.8 | high | rejected | W20 · WholeCompanion2752 cae8cb175 |
@@ -5792,10 +5792,10 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.68 | Reuse radius bills for 1 ≤ k ≤ 8 after W21.67 and RadiusRebuild · excludes k zero | neutral | 0 | 14000 | −75 | high | proposed | W21 · ReaderRadBill2752 abdfd5e4d |
 | W22.I5 | Late small-module comparison with Mathlib · seven controls only · no credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceMathQueue2752 f6a031b9f |
 | WSF189 | Serial packing · 45 singletons and 144 ordinary bundles vs 517 | neutral | 0 | 59392 | −3083.2 | high | proposed | W20 · WholeEntries2752 86988742a |
-| W22.I6 | Eval direct import cut · zero bundled launches removed | neutral | 0 | 1026 | 0 | high | proposed | W22 · NonceMathDirect2752 d7fa60e36 |
-| W22.I7 | Rim direct import cut · zero bundled launches removed | neutral | 0 | 468 | 0 | high | proposed | W22 · NonceMathDirect2752 d7fa60e36 |
-| W22.I8 | Fraction direct import cut · zero bundled launches removed | neutral | 0 | 812 | 0 | high | proposed | W22 · NonceMathDirect2752 d7fa60e36 |
-| W22.I12 | Expand and Alias29PortProb plus eight client imports · replaces I3 on Frontier.189 | neutral | 0 | 362 | −86.92 | high | proposed | W22 · NonceMathClients2752 e82999175 supersedes 532ff007a |
+| W22.I6 | Eval direct import cut · zero bundled launches removed | neutral | 0 | 1026 | 0 | high | proposed | W22 · NonceMathDirect2752 d7fa60e36 · [central pass overlap](PassBalance2752.md) |
+| W22.I7 | Rim direct import cut · zero bundled launches removed | neutral | 0 | 468 | 0 | high | proposed | W22 · NonceMathDirect2752 d7fa60e36 · [central pass overlap](PassBalance2752.md) |
+| W22.I8 | Fraction direct import cut · zero bundled launches removed | neutral | 0 | 812 | 0 | high | proposed | W22 · NonceMathDirect2752 d7fa60e36 · [central pass overlap](PassBalance2752.md) |
+| W22.I12 | Expand and Alias29PortProb plus eight client imports · replaces I3 on Frontier.189 | neutral | 0 | 362 | −86.92 | high | proposed | W22 · NonceMathClients2752 e82999175 supersedes 532ff007a · [central pass overlap](PassBalance2752.md) |
 | W19.39 | Alias29Eval shared powers instead of W19.38 | neutral | 0 | 31000 | 0 | high | proposed | W19 · ReaderEvalMoments2752 2308593b9 |
 | W19.40 | Alias29Eval split updates after W19.39 | neutral | 0 | 3500 | 0 | medium | proposed | W19 · ReaderEvalSplit2752 9e876b2cb |
 | W21.69 | Parity dot products after W21.68 | neutral | 0 | 26000 | −80 | high | proposed | W21 · ReaderParityDot2752 f529a5c0e |
@@ -5813,3 +5813,6 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.44 | Signed scan for unmarked queries instead of W19.38–40 | neutral | 0 | 7500 | 0 | med | proposed | W19 · ReaderEvalSigned2752 d5297ee52 |
 | W19.45 | Four face sums replace W19.36 grid check · separate from W19.43 | neutral | 0 | 11500 | 0 | high | proposed | W19 · ReaderMarkFaces2752 6ea85fad6 |
 | W19.46 | Compact signed bins instead of W19.44 · total cost | neutral | 0 | 18000 | 0 | high | proposed | W19 · ReaderEvalScatter2752 0a13c596e |
+| W19.47 | Compact plane passes after W19.46 | neutral | 0 | 6500 | 0 | high | proposed | W19 · ReaderEvalPlanes2752 2df0123bb |
+| W17.GC | D16 replacement by mixed 60 · choose GC or GX once · 5.85 conditional on new fit | spend | 5.85 | 295000 | −5696.322782 | high | proposed | W17 · LowBillGateBridge2752 b465178a1 |
+| W17.GX | D16 replacement by mixed 60 · choose GC or GX once · 5.85 conditional on new fit | spend | 5.85 | 493000 | −6787.854304 | high | proposed | W17 · LowBillGateBridge2752 b465178a1 |
