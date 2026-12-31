@@ -14,6 +14,7 @@ open FoldRound (Node Address)
 open PairSelector hiding row
 open Pairs (selectorBase Selectors)
 set_option autoImplicit false
+set_option Elab.async false
 set_option maxRecDepth 9500
 set_option maxHeartbeats 950000
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease
@@ -34,6 +35,8 @@ def groupCalls (f : Fin 9 → Ends → Ends) (q : Fin 9 → Ends → List Query)
   let c := priorEnds f .middle b 2
   tierCalls f q .first ys 4 ++ (tierCalls f q .middle b 2 ++ tierCalls f q .last c 3)
 
+attribute [local irreducible] image Riscv.execute appendEnd requests
+
 theorem tier_prefix (d : Live s u l v g g.head.val ys) (h : Hash)
     (m : Nat) (cap : g.head.val+m ≤ g.stop) :
     ∃ z, Frame u z l g.head.val (g.head.val+m) ∧
@@ -52,6 +55,8 @@ theorem tier_prefix (d : Live s u l v g g.head.val ys) (h : Hash)
     rw [next,tierCalls,dif_pos ok]
     exact ⟨z,f.trans fr (by omega) (by omega),b,go.trans run⟩
 
+#print axioms tier_prefix
+
 theorem tier_calls (d : Live s u l v g g.head.val ys) (h : Hash) :
     ∃ z, Frame u z l g.head.val g.stop ∧ Live s z l v g g.stop (ends h s l v g ys g.length) ∧
       PrefixCalls h image u z (tierCalls (appendEnd h s l v) (requests h s l v) g ys g.length) := by
@@ -59,6 +64,10 @@ theorem tier_calls (d : Live s u l v g g.head.val ys) (h : Hash) :
   have out := tier_prefix d h g.length done.le
   rw [done] at out
   exact out
+
+#print axioms tier_calls
+
+attribute [local irreducible] ends tierCalls
 
 theorem groups_calls (a : Live s u l v .first 0 ys) (h : Hash) :
     ∃ z, Live s z l v .last 9 (allEnds h s l v ys) ∧ Preserved u z l ∧
@@ -72,10 +81,10 @@ theorem groups_calls (a : Live s u l v .first 0 ys) (h : Hash) :
   · intro x w₀ w₁ w₂
     rw [f₃.preserves (by decide) x w₀ w₁ w₂,m₂ x w₂,
       f₂.preserves (by decide) x w₀ w₁ w₂,m₁ x w₂,f₁.preserves (by decide) x w₀ w₁ w₂]
-  · exact t₁.trans ((steps_calls h e₁).trans (t₂.trans ((steps_calls h e₂).trans t₃)))
+  · have calls := t₁.trans ((steps_calls h e₁).trans (t₂.trans ((steps_calls h e₂).trans t₃)))
+    simp only [List.nil_append,groupCalls,ends,priorEnds] at calls ⊢
+    exact calls
 
-#print axioms tier_prefix
-#print axioms tier_calls
 #print axioms groups_calls
 end Alias29.U2752.Verifier.Absorb
 namespace Alias29.U2752.Verifier.PairsEnd
@@ -85,6 +94,7 @@ open Uniform2752.Digest (Accepted)
 open Keygen.RootPackets (Pair)
 open PairWrite (Ends)
 set_option autoImplicit false
+set_option Elab.async false
 set_option maxRecDepth 11000
 set_option maxHeartbeats 1100000
 
@@ -101,6 +111,8 @@ def pairCalls (h : Hash) (a : Accepted) (w : Wire.Sig2752 k) (l : Fin 4) (v : Dr
       ⟨l.val,(DrawEntry.tree a l).toNat,DrawEntry.leaf a l,Absorb.index l i.val⟩
       (Absorb.start l v i) (Absorb.digit l v i) (BitVec.ofNat 129 (tip w l i)))
     (FirstPlain.endpoints h a w l v)
+
+attribute [local irreducible] Absorb.groupCalls image Riscv.execute
 
 theorem pair_calls (d : FirstPlain.Done s u h a w l p v) (e : DrawEntry.Entry s a l p)
     (r : Unpack.Records s w) (tab : Pairs.Selectors s) :
@@ -119,8 +131,14 @@ theorem pair_calls (d : FirstPlain.Done s u h a w l p v) (e : DrawEntry.Entry s 
   rw [eq] at tail
   have qs := (steps_calls h first).trans tail
   obtain ⟨tree,leaf,_⟩ := e.data.address l
-  simpa only [pairCalls,Absorb.requests,Absorb.address,tree,leaf,Absorb.markNode,
-    Plain.marks,read r,List.nil_append] using qs
+  have req : Absorb.requests h s l v = fun i ys =>
+      Absorb.absorbCalls h l i ys
+        ⟨l.val,(DrawEntry.tree a l).toNat,DrawEntry.leaf a l,Absorb.index l i.val⟩
+        (Absorb.start l v i) (Absorb.digit l v i) (BitVec.ofNat 129 (tip w l i)) := by
+    funext i ys
+    simp only [Absorb.requests,Absorb.address,tree,leaf,Absorb.markNode,Plain.marks,read r]
+  rw [req] at qs
+  simpa only [pairCalls,List.nil_append] using qs
 
 #print axioms pair_calls
 end Alias29.U2752.Verifier.PairsEnd
