@@ -230,3 +230,264 @@ The inventory leaves 53,747 bytes. The timed subset alone exceeds the
 joint allocation by 281.87 s. Any signer inventory containing these
 same modules must drop that overlap before combining costs. Reachability
 and the remaining timings require the integrated manifest.
+
+### Supplement to group 3.1
+
+ReaderPhysicalTime2752 at `bramcohen/astra-w19-supplier` `c696231f7`
+adds one matching SignMenuRouteKeyed and repeats 18 of the 20 R
+files. The following figures replace the 20-file comparison for the
+split in the census. Leave all parent samples unchanged.
+
+| Selection | Files | Source bytes | Real seconds | CPU seconds |
+|---|---:|---:|---:|---:|
+| R plus RouteKeyed once | 21 | 152,900 | 804.08 | 203.78 |
+| Per-file minima across both samples | 21 | 152,900 | 694.29 | 193.57 |
+
+The first total is 771.87 + 32.21. The second takes each minimum
+independently by metric and file. The two columns may select different
+runs. The highest sampled resident set across the retained 21 files
+is still 6,438,633,472 B. The 18 repeated files took 713.18 s and
+893.91 s elapsed for 174.64 s and 171.35 s of CPU. Queue conditions
+matter even with matched source.
+
+The optimistic elapsed sum exceeds 490 s by 204.29 s before counting
+the remaining 16 SignMenu files and 53 reader files. Holding the
+first sample's CPU work fixed, the remaining 317,641 bytes have
+286.22 CPU seconds available in a serial model with one fully used
+core and no replay overhead. This requires at most 0.9011 ms/B on
+average, versus 1.3328 ms/B in the sample. That is a reduction
+of about 32.4 percent in CPU cost per byte for the remaining files.
+This is a break-even calculation. The files differ in imports and
+proof content, so it gives no measured time or RSS for the 53 reader
+files. Recompute after deduplicating actual reachable modules.
+
+## Cost and trade register
+
+Read each G number against the matching suffix of census rows 10.7,
+11.5 and 12.5. G0 covers the whole plan. Source and time use the
+shared target followed by the S or C sample where present. Only the
+targets partition the allocation. C is partial, includes unsuccessful
+work and excludes some suppliers. Peak shows the per-process target.
+The queue's peak_GB field stays in its original units in section 12.
+Supplementary R estimates are in the individual gate rows. A target
+alone gives no observation. @ followed by a number refers to a census
+step. Each referenced cap applies once to the entire bill. A dash
+means no independent charge or no recorded candidate. See
+[the census](StepCensus2752.md#cost-and-trade-columns) for conventions.
+
+For the low bill, [hM1_of_balance](../../src/Uniform2752LocalFourHM1Fold.lean)
+requires F + J + L ≤ 4711.5, with retained limit F + 0.123.
+Keeping the proposed joint bound J = 2135.5 at F = 1136 and L = 1144
+would leave 296 μG inside this balance. This conditional difference
+assumes direct use of the balance theorem, before weakening J to
+2530580843 / 2^20. Charge it once across these three lines. It is
+neither an established saving nor an increment to the global security
+budget. In particular the 10375 low cap already includes these costs.
+
+The D8 to D16 candidate comes from [AreaBlocks](AreaBlocks2752.md)
+§§2 and 6. Its price difference is 36.4 − 9.25 = 27.15 μG on the
+incomplete line. Assume the D-dependent work halves on doubling D
+and use 56 lanes at 180 seconds each as a D8 scenario. This gives
+5,040 CPU seconds saved with no source credit because the lane count
+is unchanged. The same note also reports similar lane times at both
+widths, so a zero saving is possible. Measure both widths on the same
+lanes before ranking. No margin is committed. The zero-cost ideas
+are separate from ratios with positive denominators. The window
+estimate uses the difference 53,042,366 − 52,504,112 from
+[BundlePlan](BundlePlan2752.md), before packaging extras.
+
+| Group | Family | μG | source B | check s | peak GiB | trade |
+|---|---|---|---:|---:|---:|---|
+| G0 | Allocation | — | 28520448 · S 53042366 | 30600 · C 142875 | 10 target | 0 μG / ? s / −538254 B · window bundling |
+| G1 | FinalPProduct | — | 7340032 · S 13809798 | 6500 · C 125184 | 10 target | — |
+| G1.1 | Product cells excluding guard bundles | — | 3932160 · S 8321647 | 4000 · C 89206 | 10 target | 0 μG · pack comparisons, savings ? |
+| G1.1.1 | Load 6 width 16 · 1.6.2.1 | — | 98304 · S 386581 | 100 | 10 target | — |
+| G1.1.2 | Load 7 width 16 · 1.6.2.2 | — | 98304 · S 74108 | 100 · C 516 | 10 target | — |
+| G1.1.3 | Load 8 width 16 · 1.6.2.3 | — | 98304 · S 97123 | 100 · C 724 | 10 target | — |
+| G1.1.4 | Load 9 width 16 · 1.6.2.4 | — | 98304 · S 160455 | 100 · C 2019 | 10 target | — |
+| G1.1.5 | Load 10 width 16 · 1.6.2.5 | — | 98304 · S 165986 | 100 · C 50 | 10 target | — |
+| G1.1.6 | Load 11 width 16 · 1.6.2.6 | — | 98304 · S 182159 | 100 · C 2047 | 10 target | — |
+| G1.1.7 | Load 12 width 16 · 1.6.2.7 | — | 98304 · S 186959 | 100 · C 2441 | 10 target | — |
+| G1.1.8 | Load 13 width 16 · 1.6.2.8 | — | 98304 · S 192216 | 100 · C 2364 | 10 target | — |
+| G1.1.9 | Load 14 width 16 · 1.6.2.9 | — | 98304 · S 196723 | 100 · C 2190 | 10 target | — |
+| G1.1.10 | Load 15 width 16 · 1.6.2.10 | — | 98304 · S 201020 | 100 · C 2028 | 10 target | — |
+| G1.1.11 | Load 16 width 16 · 1.6.2.11 | — | 98304 · S 205492 | 100 · C 2113 | 10 target | — |
+| G1.1.12 | Load 17 width 16 · 1.6.2.12 | — | 98304 · S 209871 | 100 · C 1931 | 10 target | — |
+| G1.1.13 | Load 18 width 16 · 1.6.2.13 | — | 98304 · S 214104 | 100 · C 2008 | 10 target | — |
+| G1.1.14 | Load 19 width 16 · 1.6.2.14 | — | 98304 · S 218223 | 100 · C 2214 | 10 target | — |
+| G1.1.15 | Load 20 width 16 · 1.6.2.15 | — | 98304 · S 221533 | 100 · C 2406 | 10 target | — |
+| G1.1.16 | Load 21 width 16 · 1.6.2.16 | — | 98304 · S 225603 | 100 · C 2627 | 10 target | — |
+| G1.1.17 | Load 22 width 16 · 1.6.2.17 | — | 98304 · S 229147 | 100 · C 2861 | 10 target | — |
+| G1.1.18 | Load 23 width 16 · 1.6.2.18 | — | 98304 · S 232612 | 100 · C 3025 | 10 target | — |
+| G1.1.19 | Load 24 width 16 · 1.6.2.19 | — | 98304 · S 235292 | 100 · C 3748 | 10 target | — |
+| G1.1.20 | Load 25 width 16 · 1.6.2.20 | — | 98304 · S 237614 | 100 · C 2649 | 10 target | — |
+| G1.1.21 | Load 26 width 16 · 1.6.2.21 | — | 98304 · S 240897 | 100 · C 2665 | 10 target | — |
+| G1.1.22 | Load 27 width 16 · 1.6.2.22 | — | 98304 · S 243696 | 100 · C 2860 | 10 target | — |
+| G1.1.23 | Load 9 width 32 · 1.6.2.23 | — | 98304 · S 160575 | 100 · C 2102 | 10 target | — |
+| G1.1.24 | Load 10 width 32 · 1.6.2.24 | — | 98304 · S 166126 | 100 · C 53 | 10 target | — |
+| G1.1.25 | Load 11 width 32 · 1.6.2.25 | — | 98304 · S 182350 | 100 · C 2066 | 10 target | — |
+| G1.1.26 | Load 12 width 32 · 1.6.2.26 | — | 98304 · S 187213 | 100 · C 2460 | 10 target | — |
+| G1.1.27 | Load 13 width 32 · 1.6.2.27 | — | 98304 · S 192468 | 100 · C 2346 | 10 target | — |
+| G1.1.28 | Load 14 width 32 · 1.6.2.28 | — | 98304 · S 197026 | 100 · C 2054 | 10 target | — |
+| G1.1.29 | Load 15 width 32 · 1.6.2.29 | — | 98304 · S 201310 | 100 · C 2109 | 10 target | — |
+| G1.1.30 | Load 16 width 32 · 1.6.2.30 | — | 98304 · S 205863 | 100 · C 2140 | 10 target | — |
+| G1.1.31 | Load 17 width 32 · 1.6.2.31 | — | 98304 · S 210266 | 100 · C 2003 | 10 target | — |
+| G1.1.32 | Load 18 width 32 · 1.6.2.32 | — | 98304 · S 214548 | 100 · C 2091 | 10 target | — |
+| G1.1.33 | Load 19 width 32 · 1.6.2.33 | — | 98304 · S 218701 | 100 · C 2275 | 10 target | — |
+| G1.1.34 | Load 20 width 32 · 1.6.2.34 | — | 98304 · S 222025 | 100 · C 2667 | 10 target | — |
+| G1.1.35 | Load 21 width 32 · 1.6.2.35 | — | 98304 · S 226157 | 100 · C 2467 | 10 target | — |
+| G1.1.36 | Load 22 width 32 · 1.6.2.36 | — | 98304 · S 229751 | 100 · C 3156 | 10 target | — |
+| G1.1.37 | Load 23 width 32 · 1.6.2.37 | — | 98304 · S 233193 | 100 · C 2789 | 10 target | — |
+| G1.1.38 | Load 24 width 32 · 1.6.2.38 | — | 98304 · S 235928 | 100 · C 5760 | 10 target | — |
+| G1.1.39 | Load 25 width 32 · 1.6.2.39 | — | 98304 · S 238872 | 100 · C 2511 | 10 target | — |
+| G1.1.40 | Load 26 width 32 · 1.6.2.40 | — | 98304 · S 241861 | 100 · C 2671 | 10 target | — |
+| G1.2 | Cell guard bundles | — | 327680 · S 1305599 | 400 · C 22036 | 10 target | — |
+| G1.2.1 | Load 6 width 16 · 1.6.2.1 guard | — | 8192 · S 11815 | 10 | 10 target | — |
+| G1.2.2 | Load 7 width 16 · 1.6.2.2 guard | — | 8192 · S 30198 | 10 · C 421 | 10 target | — |
+| G1.2.3 | Load 8 width 16 · 1.6.2.3 guard | — | 8192 · S 41584 | 10 · C 602 | 10 target | — |
+| G1.2.4 | Load 9 width 16 · 1.6.2.4 guard | — | 8192 · S 32941 | 10 · C 630 | 10 target | — |
+| G1.2.5 | Load 10 width 16 · 1.6.2.5 guard | — | 8192 · S 33032 | 10 | 10 target | — |
+| G1.2.6 | Load 11 width 16 · 1.6.2.6 guard | — | 8192 · S 33032 | 10 · C 627 | 10 target | — |
+| G1.2.7 | Load 12 width 16 · 1.6.2.7 guard | — | 8192 · S 33032 | 10 · C 698 | 10 target | — |
+| G1.2.8 | Load 13 width 16 · 1.6.2.8 guard | — | 8192 · S 33032 | 10 · C 567 | 10 target | — |
+| G1.2.9 | Load 14 width 16 · 1.6.2.9 guard | — | 8192 · S 33032 | 10 · C 550 | 10 target | — |
+| G1.2.10 | Load 15 width 16 · 1.6.2.10 guard | — | 8192 · S 33032 | 10 · C 556 | 10 target | — |
+| G1.2.11 | Load 16 width 16 · 1.6.2.11 guard | — | 8192 · S 33032 | 10 · C 545 | 10 target | — |
+| G1.2.12 | Load 17 width 16 · 1.6.2.12 guard | — | 8192 · S 33032 | 10 · C 537 | 10 target | — |
+| G1.2.13 | Load 18 width 16 · 1.6.2.13 guard | — | 8192 · S 33032 | 10 · C 549 | 10 target | — |
+| G1.2.14 | Load 19 width 16 · 1.6.2.14 guard | — | 8192 · S 33032 | 10 · C 579 | 10 target | — |
+| G1.2.15 | Load 20 width 16 · 1.6.2.15 guard | — | 8192 · S 33032 | 10 · C 632 | 10 target | — |
+| G1.2.16 | Load 21 width 16 · 1.6.2.16 guard | — | 8192 · S 33032 | 10 · C 719 | 10 target | — |
+| G1.2.17 | Load 22 width 16 · 1.6.2.17 guard | — | 8192 · S 33032 | 10 · C 676 | 10 target | — |
+| G1.2.18 | Load 23 width 16 · 1.6.2.18 guard | — | 8192 · S 33032 | 10 · C 709 | 10 target | — |
+| G1.2.19 | Load 24 width 16 · 1.6.2.19 guard | — | 8192 · S 33032 | 10 · C 587 | 10 target | — |
+| G1.2.20 | Load 25 width 16 · 1.6.2.20 guard | — | 8192 · S 33032 | 10 · C 569 | 10 target | — |
+| G1.2.21 | Load 26 width 16 · 1.6.2.21 guard | — | 8192 · S 33032 | 10 · C 549 | 10 target | — |
+| G1.2.22 | Load 27 width 16 · 1.6.2.22 guard | — | 8192 · S 33032 | 10 · C 637 | 10 target | — |
+| G1.2.23 | Load 9 width 32 · 1.6.2.23 guard | — | 8192 · S 32941 | 10 · C 632 | 10 target | — |
+| G1.2.24 | Load 10 width 32 · 1.6.2.24 guard | — | 8192 · S 33032 | 10 | 10 target | — |
+| G1.2.25 | Load 11 width 32 · 1.6.2.25 guard | — | 8192 · S 33032 | 10 · C 612 | 10 target | — |
+| G1.2.26 | Load 12 width 32 · 1.6.2.26 guard | — | 8192 · S 33032 | 10 · C 644 | 10 target | — |
+| G1.2.27 | Load 13 width 32 · 1.6.2.27 guard | — | 8192 · S 33032 | 10 · C 554 | 10 target | — |
+| G1.2.28 | Load 14 width 32 · 1.6.2.28 guard | — | 8192 · S 33032 | 10 · C 559 | 10 target | — |
+| G1.2.29 | Load 15 width 32 · 1.6.2.29 guard | — | 8192 · S 33032 | 10 · C 550 | 10 target | — |
+| G1.2.30 | Load 16 width 32 · 1.6.2.30 guard | — | 8192 · S 33032 | 10 · C 503 | 10 target | — |
+| G1.2.31 | Load 17 width 32 · 1.6.2.31 guard | — | 8192 · S 33032 | 10 · C 491 | 10 target | — |
+| G1.2.32 | Load 18 width 32 · 1.6.2.32 guard | — | 8192 · S 33032 | 10 · C 548 | 10 target | — |
+| G1.2.33 | Load 19 width 32 · 1.6.2.33 guard | — | 8192 · S 33032 | 10 · C 565 | 10 target | — |
+| G1.2.34 | Load 20 width 32 · 1.6.2.34 guard | — | 8192 · S 33032 | 10 · C 518 | 10 target | — |
+| G1.2.35 | Load 21 width 32 · 1.6.2.35 guard | — | 8192 · S 33032 | 10 · C 721 | 10 target | — |
+| G1.2.36 | Load 22 width 32 · 1.6.2.36 guard | — | 8192 · S 33032 | 10 · C 689 | 10 target | — |
+| G1.2.37 | Load 23 width 32 · 1.6.2.37 guard | — | 8192 · S 33032 | 10 · C 725 | 10 target | — |
+| G1.2.38 | Load 24 width 32 · 1.6.2.38 guard | — | 8192 · S 33032 | 10 · C 600 | 10 target | — |
+| G1.2.39 | Load 25 width 32 · 1.6.2.39 guard | — | 8192 · S 33032 | 10 · C 628 | 10 target | — |
+| G1.2.40 | Load 26 width 32 · 1.6.2.40 guard | — | 8192 · S 33032 | 10 · C 558 | 10 target | — |
+| G1.3 | Shared GBankQ banks | — | 258048 · S 225915 | 420 · C 2786 | 10 target | — |
+| G1.3.1 | Shared bank for load 7 | — | 12288 · S 10685 | 20 · C 146 | 10 target | — |
+| G1.3.2 | Shared bank for load 8 | — | 12288 · S 10685 | 20 · C 123 | 10 target | — |
+| G1.3.3 | Shared bank for load 9 | — | 12288 · S 10685 | 20 · C 159 | 10 target | — |
+| G1.3.4 | Shared bank for load 10 | — | 12288 · S 10770 | 20 | 10 target | — |
+| G1.3.5 | Shared bank for load 11 | — | 12288 · S 10770 | 20 · C 108 | 10 target | — |
+| G1.3.6 | Shared bank for load 12 | — | 12288 · S 10770 | 20 · C 119 | 10 target | — |
+| G1.3.7 | Shared bank for load 13 | — | 12288 · S 10770 | 20 · C 117 | 10 target | — |
+| G1.3.8 | Shared bank for load 14 | — | 12288 · S 10770 | 20 · C 123 | 10 target | — |
+| G1.3.9 | Shared bank for load 15 | — | 12288 · S 10770 | 20 · C 158 | 10 target | — |
+| G1.3.10 | Shared bank for load 16 | — | 12288 · S 10770 | 20 · C 168 | 10 target | — |
+| G1.3.11 | Shared bank for load 17 | — | 12288 · S 10770 | 20 · C 111 | 10 target | — |
+| G1.3.12 | Shared bank for load 18 | — | 12288 · S 10770 | 20 · C 139 | 10 target | — |
+| G1.3.13 | Shared bank for load 19 | — | 12288 · S 10770 | 20 · C 161 | 10 target | — |
+| G1.3.14 | Shared bank for load 20 | — | 12288 · S 10770 | 20 · C 164 | 10 target | — |
+| G1.3.15 | Shared bank for load 21 | — | 12288 · S 10770 | 20 · C 189 | 10 target | — |
+| G1.3.16 | Shared bank for load 22 | — | 12288 · S 10770 | 20 · C 117 | 10 target | — |
+| G1.3.17 | Shared bank for load 23 | — | 12288 · S 10770 | 20 · C 160 | 10 target | — |
+| G1.3.18 | Shared bank for load 24 | — | 12288 · S 10770 | 20 · C 125 | 10 target | — |
+| G1.3.19 | Shared bank for load 25 | — | 12288 · S 10770 | 20 · C 88 | 10 target | — |
+| G1.3.20 | Shared bank for load 26 | — | 12288 · S 10770 | 20 · C 161 | 10 target | — |
+| G1.3.21 | Shared bank for load 27 | — | 12288 · S 10770 | 20 · C 150 | 10 target | — |
+| G1.4 | Scalar checks | — | 262144 · S 85428 | 400 · C 8344 | 10 target | 0 μG · fold scalar checks, savings ? |
+| G1.5 | Rank certificates and bridges | — | 655360 · S 897187 | 320 | 10 target | — |
+| G1.6 | FullLow and EBank | — | 1433600 · S 1845398 | 620 · C 2719 | 10 target | — |
+| G1.7 | Dispatch and shared Product lemmas | — | 471040 · S 1128624 | 340 · C 93 | 10 target | — |
+| G2 | Heavy bills | @1.3 | 4718592 | 6900 | 10 target | — |
+| G2.1 | H3 | @1.3 | 2662400 | 4000 | 10 target | — |
+| G2.2 | H2m | @1.3 | 786432 | 1100 | 10 target | — |
+| G2.3 | H2 | @1.3 | 655360 | 1000 | 10 target | — |
+| G2.4 | H1 | @1.3 | 614400 | 800 | 10 target | — |
+| G3 | Reader and comparisons | — | 2621440 · S 24973 | 2400 · C 672 | 10 target | — |
+| G3.1 | Physical cache and menu | — | 524288 | 490 | 10 target | — |
+| G3.2 | Measure and lookup | — | 524288 | 460 | 10 target | — |
+| G3.3 | Nonce and release | — | 524288 | 490 | 10 target | — |
+| G3.4 | Payment and ring read | — | 524288 | 490 | 10 target | — |
+| G3.5 | Grid, comparisons and assembly | — | 524288 · S 24973 | 470 · C 672 | 10 target | — |
+| G4 | Retained bill | @6.1 | 1048576 | 1400 | 10 target | — |
+| G4.1 | Direct cases | @6.1 | 262144 | 300 | 10 target | — |
+| G4.2 | Walk cases | @6.1 | 786432 | 1100 | 10 target | — |
+| G5 | Interior bill | @6.2 | 2097152 · S 283189 | 2700 | 10 target | — |
+| G5.1 | First profiles | @6.2 | 786432 | 900 | 10 target | — |
+| G5.2 | Ordinary transitions | @6.2 | 786432 | 1200 | 10 target | — |
+| G5.3 | History, tags and readout | @6.2 | 524288 · S 283189 | 600 | 10 target | — |
+| G6 | Late bill | @6.3 | 1572864 | 2100 | 10 target | — |
+| G6.1 | Direct | @6.3 | 524288 | 600 | 10 target | — |
+| G6.2 | Incomplete | @6.3 | 786432 | 1200 | 10 target | +27.15 μG / −5040 s / 0 B · D8→16 model |
+| G6.3 | WalkGuardGrid and totals | @6.3 | 262144 | 300 | 10 target | — |
+| G7 | Signer | — | 2097152 · S 465981 | 1400 | 10 target | — |
+| G7.1 | A5 and lower builders | — | 917504 | 600 | 10 target | — |
+| G7.2 | Cap and owner walk | — | 786432 | 500 | 10 target | — |
+| G7.3 | Issue wire and signer closure | — | 393216 · S 465981 | 300 | 10 target | — |
+| G8 | Image, keygen and verifier | — | 1048576 · S 1622357 | 900 | 10 target | — |
+| G8.1 | Image and switch | — | 393216 · S 403877 | 300 | 10 target | — |
+| G8.2 | Keygen | — | 262144 · S 144213 | 200 | 10 target | — |
+| G8.3 | Verifier | — | 393216 · S 1074267 | 400 | 10 target | — |
+| G9 | Shared infrastructure and final assembly | — | 5976064 · S 36836068 | 6300 · C 17019 | 10 target | — |
+| G9.1 | Aligned cell applications | — | 90112 | 88 | 10 target | — |
+| G9.1.1 | Aligned load 1, width 16 · 1.6.6.1 | — | 2048 | 2 | 10 target | — |
+| G9.1.2 | Aligned load 2, width 16 · 1.6.6.2 | — | 2048 | 2 | 10 target | — |
+| G9.1.3 | Aligned load 3, width 16 · 1.6.6.3 | — | 2048 | 2 | 10 target | — |
+| G9.1.4 | Aligned load 4, width 16 · 1.6.6.4 | — | 2048 | 2 | 10 target | — |
+| G9.1.5 | Aligned load 5, width 16 · 1.6.6.5 | — | 2048 | 2 | 10 target | — |
+| G9.1.6 | Aligned load 28, width 16 · 1.6.6.6 | — | 2048 | 2 | 10 target | — |
+| G9.1.7 | Aligned load 1, width 32 · 1.6.6.7 | — | 2048 | 2 | 10 target | — |
+| G9.1.8 | Aligned load 2, width 32 · 1.6.6.8 | — | 2048 | 2 | 10 target | — |
+| G9.1.9 | Aligned load 3, width 32 · 1.6.6.9 | — | 2048 | 2 | 10 target | — |
+| G9.1.10 | Aligned load 4, width 32 · 1.6.6.10 | — | 2048 | 2 | 10 target | — |
+| G9.1.11 | Aligned load 5, width 32 · 1.6.6.11 | — | 2048 | 2 | 10 target | — |
+| G9.1.12 | Aligned load 6, width 32 · 1.6.6.12 | — | 2048 | 2 | 10 target | — |
+| G9.1.13 | Aligned load 7, width 32 · 1.6.6.13 | — | 2048 | 2 | 10 target | — |
+| G9.1.14 | Aligned load 8, width 32 · 1.6.6.14 | — | 2048 | 2 | 10 target | — |
+| G9.1.15 | Aligned load 27, width 32 · 1.6.6.15 | — | 2048 | 2 | 10 target | — |
+| G9.1.16 | Aligned load 28, width 32 · 1.6.6.16 | — | 2048 | 2 | 10 target | — |
+| G9.1.17 | Aligned load 1, width 64 · 1.6.6.17 | — | 2048 | 2 | 10 target | — |
+| G9.1.18 | Aligned load 2, width 64 · 1.6.6.18 | — | 2048 | 2 | 10 target | — |
+| G9.1.19 | Aligned load 3, width 64 · 1.6.6.19 | — | 2048 | 2 | 10 target | — |
+| G9.1.20 | Aligned load 4, width 64 · 1.6.6.20 | — | 2048 | 2 | 10 target | — |
+| G9.1.21 | Aligned load 5, width 64 · 1.6.6.21 | — | 2048 | 2 | 10 target | — |
+| G9.1.22 | Aligned load 6, width 64 · 1.6.6.22 | — | 2048 | 2 | 10 target | — |
+| G9.1.23 | Aligned load 7, width 64 · 1.6.6.23 | — | 2048 | 2 | 10 target | — |
+| G9.1.24 | Aligned load 8, width 64 · 1.6.6.24 | — | 2048 | 2 | 10 target | — |
+| G9.1.25 | Aligned load 9, width 64 · 1.6.6.25 | — | 2048 | 2 | 10 target | — |
+| G9.1.26 | Aligned load 10, width 64 · 1.6.6.26 | — | 2048 | 2 | 10 target | — |
+| G9.1.27 | Aligned load 11, width 64 · 1.6.6.27 | — | 2048 | 2 | 10 target | — |
+| G9.1.28 | Aligned load 12, width 64 · 1.6.6.28 | — | 2048 | 2 | 10 target | — |
+| G9.1.29 | Aligned load 13, width 64 · 1.6.6.29 | — | 2048 | 2 | 10 target | — |
+| G9.1.30 | Aligned load 14, width 64 · 1.6.6.30 | — | 2048 | 2 | 10 target | — |
+| G9.1.31 | Aligned load 15, width 64 · 1.6.6.31 | — | 2048 | 2 | 10 target | — |
+| G9.1.32 | Aligned load 16, width 64 · 1.6.6.32 | — | 2048 | 2 | 10 target | — |
+| G9.1.33 | Aligned load 17, width 64 · 1.6.6.33 | — | 2048 | 2 | 10 target | — |
+| G9.1.34 | Aligned load 18, width 64 · 1.6.6.34 | — | 2048 | 2 | 10 target | — |
+| G9.1.35 | Aligned load 19, width 64 · 1.6.6.35 | — | 2048 | 2 | 10 target | — |
+| G9.1.36 | Aligned load 20, width 64 · 1.6.6.36 | — | 2048 | 2 | 10 target | — |
+| G9.1.37 | Aligned load 21, width 64 · 1.6.6.37 | — | 2048 | 2 | 10 target | — |
+| G9.1.38 | Aligned load 22, width 64 · 1.6.6.38 | — | 2048 | 2 | 10 target | — |
+| G9.1.39 | Aligned load 23, width 64 · 1.6.6.39 | — | 2048 | 2 | 10 target | — |
+| G9.1.40 | Aligned load 24, width 64 · 1.6.6.40 | — | 2048 | 2 | 10 target | — |
+| G9.1.41 | Aligned load 25, width 64 · 1.6.6.41 | — | 2048 | 2 | 10 target | — |
+| G9.1.42 | Aligned load 26, width 64 · 1.6.6.42 | — | 2048 | 2 | 10 target | — |
+| G9.1.43 | Aligned load 27, width 64 · 1.6.6.43 | — | 2048 | 2 | 10 target | — |
+| G9.1.44 | Aligned load 28, width 64 · 1.6.6.44 | — | 2048 | 2 | 10 target | — |
+| G9.2 | Quiet and guard infrastructure | — | 458752 · S 471373 | 600 | 10 target | — |
+| G9.3 | Rim arithmetic | — | 1048576 · S 7494016 | 1250 | 10 target | — |
+| G9.4 | Chain outside Product | — | 786432 · S 3067407 | 900 · C 16311 | 10 target | — |
+| G9.5 | Paired and ordinary | — | 786432 · S 3934162 | 900 | 10 target | — |
+| G9.6 | Other FinalP and columns | — | 524288 · S 969669 | 500 · C 375 | 10 target | — |
+| G9.7 | Transport and outside | — | 655360 · S 2451802 | 750 · C 43 | 10 target | — |
+| G9.8 | Shared dependencies and remaining roots | — | 1626112 · S 18447639 | 1312 · C 290 | 10 target | — |
