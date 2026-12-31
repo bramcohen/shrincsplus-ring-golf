@@ -32,18 +32,18 @@ private theorem miss (cold : quarterSlot o i j n ∉ L)
   rw [Hot,quarterAddr,ne_eq,not_not] at zero
   rw [r.next,branch,flag,if_pos zero]
 
-theorem pairedBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
-    (data : MenuData h s t) (cache : Paired L s t) (cold : halfSlot o i k ∉ L)
+theorem pairedBorn (q : Hash) {g : Hash} {p : Place} (tag : Chain.Header p hdr)
+    (data : SideReads q g p o i k L s t) (cache : Paired L s t) (cold : halfSlot o i k ∉ L)
     (left : Live o.val i.val k.val hdr s) (right : Live o.val i.val k.val hdr t)
     (lp : s.pc = pc (9+26*j.val)) (rp : t.pc = pc (9+26*j.val))
     (key : nonce s k.val j.val = n.val) (hd : degree s 1 ≤ 7) :
-    ∃ a b len M, good q ownerStop (.leaf p) s a len ∧ good q ownerStop (.leaf p) t b len ∧
+    ∃ a b len M, good q ownerStop (.leaf p) s a len ∧ good g ownerStop (.leaf p) t b len ∧
       Paired M a b ∧ Cache.Growth q p L M s a ∧ L ⊆ M ∧ quarterSlot o i j n ∈ M ∧ halfSlot o i k ∉ M ∧
       len + credit M ≤ 26 + credit L ∧
       Returned o.val i.val k.val j.val n.val s a ∧ Returned o.val i.val k.val j.val n.val t b := by
   have key' := (commonNonce data.high k.isLt j.isLt).trans key
   obtain ⟨u,pre,l⟩ := turn q p left lp j.isLt key n.isLt
-  obtain ⟨v,pre',r⟩ := turn q p right rp j.isLt key' n.isLt
+  obtain ⟨v,pre',r⟩ := turn g p right rp j.isLt key' n.isLt
   have stage := cache.move
     (Cache.Keep.coldStore (t := u) cold (by rw [halfAddr]; exact l.away))
     (Cache.Keep.coldStore (t := v) cold (by rw [halfAddr]; exact r.away))
@@ -52,9 +52,10 @@ theorem pairedBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
   by_cases live : quarterSlot o i j n ∈ L
   · exact ⟨u,v,11,L,pre,pre',stage,grow,fun _ hx => hx,live,cold,by omega,
       hot live cache.left l,hot live cache.right r⟩
-  have after := heldData data left.ho l.hold r.hold
+  have after := data.move (copy l.hold.mem left.ho) (copy r.hold.mem left.ho) grow
   obtain ⟨a,b,post,post',cert,more,pa,pb,ha,hb,ma,mb⟩ :=
-    coldRunBorn q tag after stage live l.state r.state (miss live cache.left l)
+    coldRunBorn (j := j) (n := n) q tag ((l.hold.mem.nonce_eq left.ho k.isLt j.isLt).trans key)
+      after stage live l.state r.state (miss live cache.left l)
       (miss live cache.right r) (by rw [l.hold.mem.degree_eq]; exact hd)
   have diff : halfSlot o i k ≠ quarterSlot o i j n := by
     intro eq

@@ -23,14 +23,14 @@ variable {h : Height} {L : Finset (Slot h)} {s t u v : MachineState} {hdr : Word
 
 variable   {o : Fin h.count} {i : Fin 2} {k : Fin 25} {l r : Fin 5}
 
-theorem completeBorn (q : Hash) (tag : Chain.Header p hdr)
-    (data : MenuData h s t) (cache : Paired L s t) (cold : halfSlot o i k ∉ L)
+theorem completeBorn (q : Hash) {g : Hash} (tag : Chain.Header p hdr)
+    (data : SideReads q g p o i k L s t) (cache : Paired L s t) (cold : halfSlot o i k ∉ L)
     (a : Live o.val i.val k.val hdr s) (b : Live o.val i.val k.val hdr t)
     (pcA : s.pc = pc 61) (pcB : t.pc = pc 61) (hd : degree s 0 ≤ 7)
     (hl : quarterSlot o i 0 l ∈ L) (hr : quarterSlot o i 1 r ∈ L)
     (ptsA : Linked o i k l r s) (ptsB : Linked o i k l r t)
     (nl : nonce s k.val 0 = l.val) (nr : nonce s k.val 1 = r.val) :
-    ∃ u v, good q ownerStop (.leaf p) s u 254 ∧ good q ownerStop (.leaf p) t v 254 ∧
+    ∃ u v, good q ownerStop (.leaf p) s u 254 ∧ good g ownerStop (.leaf p) t v 254 ∧
       Paired (insert (halfSlot o i k) L) u v ∧
       Cache.Growth q p L (insert (halfSlot o i k) L) s u ∧ u.pc = 0x6f50 ∧ v.pc = 0x6f50 ∧
       Hold o.val i.val s u ∧ Hold o.val i.val t v ∧ Linked o i k l r u ∧ Linked o i k l r v ∧
@@ -38,16 +38,14 @@ theorem completeBorn (q : Hash) (tag : Chain.Header p hdr)
   have cx := quarter_cell a.ho a.hi (show 0 < 2 by decide) l.isLt
   have cy := quarter_cell a.ho a.hi (show 1 < 2 by decide) r.isLt
   obtain ⟨w,u,run,pu,hu,lu,mw,lw,rw',out⟩ := call q tag a pcA hd cx cy ptsA
-  obtain ⟨z,v,run',pv,hv,lv,mz,lz,rz,out'⟩ := call q tag b pcB
+  obtain ⟨z,v,run',pv,hv,lv,mz,lz,rz,out'⟩ := call g tag b pcB
     (data.degrees 0 (by decide)) cx cy ptsB
   have same : Paired L w z := cache.move
     (Cache.Keep.region _ (fun x _ _ => congrFun mw x))
     (Cache.Keep.region _ (fun x _ _ => congrFun mz x))
-  have ll := (same.live _ hl).root
-  have rr := (same.live _ hr).root
-  rw [quarterAddr] at ll rr
-  have eq := Chain.sameRoot (s := w) (t := z) q hdr (parent o.val i.val) (degree s 0) (degree t 0) 0
-    (by rw [lw,lz]; exact ll) (by rw [rw',rz]; exact rr)
+  have idc : KeptCopy s s := ⟨fun _ _ => rfl,fun _ _ _ => rfl⟩
+  have eq := data.link (u := w) (v := z) (l := l) (r := r)
+    (Cache.Growth.stay idc (fun _ _ _ _ => rfl)) cache tag nl nr hl hr ptsA ptsB mw mz lw rw' lz rz
   have flagA := out.flag
   have flagB := out'.flag
   rw [← halfAddr o i k] at out out'

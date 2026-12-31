@@ -98,7 +98,7 @@ theorem routeBorn (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
   have same := data.move (heapCopy x) (heapCopy y)
   have ok := bounds (heapCopy x) valid size
   obtain ⟨l',r',len,M,pre,post,pair,more,sub,live,cost,first,second⟩ :=
-    HalfPath.fillBothBorn q same stage hit left right l r lk rk
+    HalfPath.fillBothBorn q (g := q) (SideReads.single same) stage hit left right l r lk rk
       (la.move (heapCopy x).inputs) (lb.move (heapCopy y).inputs) (ok.nonce k.val k.isLt) ok.degree
   exact ⟨l',r',len,M,pre,post,pair,grow.trans more,sub,live,cost,arrive a.side owner first,arrive b.side owner second⟩
 

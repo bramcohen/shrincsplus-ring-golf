@@ -1,4 +1,4 @@
-import ReaderOwnerGrowth2752
+import ReaderOwnerSideReads2752
 import SignLogA5QuarterFill2752
 
 /-! See ReaderOwnerCache2752.md. -/
@@ -32,13 +32,14 @@ private theorem meta (l : Arm o.val i.val k.val j.val n.val hdr s u)
   · intro ge
     omega
 
-private theorem fillBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
-    (data : MenuData h s t) (cache : Paired L s t) (cold : quarterSlot o i j n ∉ L)
+private theorem fillBorn (q : Hash) {g : Hash} {p : Place} (tag : Chain.Header p hdr)
+    (key : nonce s k.val j.val = n.val)
+    (data : SideReads q g p o i k L s t) (cache : Paired L s t) (cold : quarterSlot o i j n ∉ L)
     (left : Quarter o.val i.val k.val j.val n.val hdr s)
     (right : Quarter o.val i.val k.val j.val n.val hdr t)
     (l : Arm o.val i.val k.val j.val n.val hdr s u)
     (r : Arm o.val i.val k.val j.val n.val hdr t v) :
-    ∃ a b, good q ownerStop (.leaf p) u a 243 ∧ good q ownerStop (.leaf p) v b 243 ∧
+    ∃ a b, good q ownerStop (.leaf p) u a 243 ∧ good g ownerStop (.leaf p) v b 243 ∧
       Paired (insert (quarterSlot o i j n) L) a b ∧
       Cache.Growth q p L (insert (quarterSlot o i j n) L) s a ∧
       a.pc = pc (35+26*j.val) ∧ b.pc = pc (35+26*j.val) ∧
@@ -48,12 +49,10 @@ private theorem fillBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
   have stage := cache.move
     (Cache.Keep.coldStore (t := u) cold (by rw [quarterAddr]; exact l.away))
     (Cache.Keep.coldStore (t := v) cold (by rw [quarterAddr]; exact r.away))
-  have same := heldData data left.ho l.hold r.hold
-  obtain ⟨xl,xr⟩ := same.loads o.isLt i.isLt j.isLt
-  have eq := Chain.sameRoot (s := u) (t := v) q hdr (serial o.val i.val j.val) (degree s 1) (degree t 1) n.val
-    (by rw [l.left,r.left]; exact xl) (by rw [l.right,r.right]; exact xr)
+  have idc (x : MachineState) : KeptCopy x x := ⟨fun _ _ => rfl,fun _ _ _ => rfl⟩
+  have eq := data.arm (j := j) (n := n) (idc s) (idc t) tag key l r
   obtain ⟨a,pathA,outA⟩ := Chain.run q l.ready tag (l.dryLink j.isLt)
-  obtain ⟨b,pathB,outB⟩ := Chain.run q r.ready tag (r.dryLink j.isLt)
+  obtain ⟨b,pathB,outB⟩ := Chain.run g r.ready tag (r.dryLink j.isLt)
   obtain ⟨pa,ha,ma⟩ := l.finish left outA
   obtain ⟨pb,hb,mb⟩ := r.finish right outB
   rw [← quarterAddr o i j n] at outA outB
@@ -67,12 +66,13 @@ private theorem fillBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
   intro start old
   exact .inl ⟨o,i,j,n,k.val,hdr,s,u,a,rfl,tag,old.copy,l,outA,fun _ _ => rfl⟩
 
-theorem coldRunBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
-    (data : MenuData h s t) (cache : Paired L s t) (cold : quarterSlot o i j n ∉ L)
+theorem coldRunBorn (q : Hash) {g : Hash} {p : Place} (tag : Chain.Header p hdr)
+    (key : nonce s k.val j.val = n.val)
+    (data : SideReads q g p o i k L s t) (cache : Paired L s t) (cold : quarterSlot o i j n ∉ L)
     (left : Quarter o.val i.val k.val j.val n.val hdr s)
     (right : Quarter o.val i.val k.val j.val n.val hdr t)
     (lp : s.pc = pc (20+26*j.val)) (rp : t.pc = pc (20+26*j.val)) (hd : degree s 1 ≤ 7) :
-    ∃ a b, good q ownerStop (.leaf p) s a 258 ∧ good q ownerStop (.leaf p) t b 258 ∧
+    ∃ a b, good q ownerStop (.leaf p) s a 258 ∧ good g ownerStop (.leaf p) t b 258 ∧
       Paired (insert (quarterSlot o i j n) L) a b ∧
       Cache.Growth q p L (insert (quarterSlot o i j n) L) s a ∧
       a.pc = pc (35+26*j.val) ∧ b.pc = pc (35+26*j.val) ∧
@@ -80,8 +80,8 @@ theorem coldRunBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
       a.getMem (links o.val i.val k.val) = s.getMem (links o.val i.val k.val) ∧
       b.getMem (links o.val i.val k.val) = t.getMem (links o.val i.val k.val) := by
   obtain ⟨u,pre,l⟩ := arm q p left lp hd
-  obtain ⟨v,pre',r⟩ := arm q p right rp (data.degrees 1 (by decide))
-  obtain ⟨a,b,post,post',rest⟩ := fillBorn q tag data cache cold left right l r
+  obtain ⟨v,pre',r⟩ := arm g p right rp (data.degrees 1 (by decide))
+  obtain ⟨a,b,post,post',rest⟩ := fillBorn q tag key data cache cold left right l r
   exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre post,goodTrans _ _ _ _ _ _ _ _ pre' post',rest⟩
 
 #print axioms fillBorn

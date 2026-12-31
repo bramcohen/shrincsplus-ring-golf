@@ -30,19 +30,21 @@ private theorem finishedHalf {a b c : ℕ} (first : Begin a b c s t)
   intro z hz
   exact (holds.reg z (fun h => hz (List.mem_cons_of_mem _ h))).trans (first.regs z hz)
 
-theorem fillBothBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
+theorem fillBothBorn (q : Hash) {g : Hash} (data : SideReads q g p o i k L s t) (cache : Paired L s t)
     (cold : halfSlot o i k ∉ L) (a : Input o.val i.val k.val s) (b : Input o.val i.val k.val t)
     (pcA : s.pc = 0x6e30) (pcB : t.pc = 0x6e30)
     (keyA : s.getReg .x8 = w k.val) (keyB : t.getReg .x8 = w k.val)
     (localA : OfferAt p s) (localB : OfferAt p t)
     (hn : ∀ j < 2, nonce s k.val j < 5) (hd : ∀ j < 2, degree s j ≤ 7) :
-    ∃ u v len M, good q ownerStop (.leaf p) s u len ∧ good q ownerStop (.leaf p) t v len ∧
+    ∃ u v len M, good q ownerStop (.leaf p) s u len ∧ good g ownerStop (.leaf p) t v len ∧
       Paired M u v ∧ Cache.Growth q p L M s u ∧ L ⊆ M ∧ halfSlot o i k ∈ M ∧ len + credit M ≤ 72 + credit L ∧
       Filled o.val i.val k.val s u ∧ Filled o.val i.val k.val t v := by
   obtain ⟨x,pre,A⟩ := beginRun q p pcA a keyA
-  obtain ⟨y,pre',B⟩ := beginRun q p pcB b keyB
+  obtain ⟨y,pre',B⟩ := beginRun g p pcB b keyB
   have stage := cache.move (A.cache L) (B.cache L)
-  have same := data.move (QuarterPath.copy A.frame a.ho) (QuarterPath.copy B.frame b.ho)
+  have g0 : Cache.Growth q p L L s x :=
+    Cache.Growth.stay (QuarterPath.copy A.frame a.ho) (A.cache L).body
+  have same := data.move (QuarterPath.copy A.frame a.ho) (QuarterPath.copy B.frame b.ho) g0
   have tag := Chain.header localA
   have equal : header t = header s := BitVec.eq_of_toNat_eq ((Chain.header localB).trans tag.symm)
   have rb := B.live
@@ -53,7 +55,7 @@ theorem fillBothBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
     linkBothBorn (l := m) (r := n) q tag same stage cold A.live rb A.pcAt B.pcAt
       (A.frame.nonce_eq a.ho a.hk (by decide)) (A.frame.nonce_eq a.ho a.hk (by decide))
       (by rw [A.frame.degree_eq]; exact hd 1 (by decide))
-  have next := QuarterPath.heldData same a.ho hc he
+  have next := same.move (QuarterPath.copy hc.mem a.ho) (QuarterPath.copy he.mem a.ho) g1
   obtain ⟨u,v,post,post',cert,g2,pu,pv,hu,hv,lu,lv,fu,fv⟩ :=
     completeBorn q tag next mid free (A.live.keep hc) (rb.keep he) pcC pcD
       (by rw [hc.mem.degree_eq,A.frame.degree_eq]; exact hd 0 (by decide)) hl hr lc ld
@@ -61,8 +63,6 @@ theorem fillBothBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
         (A.frame.nonce_eq a.ho a.hk (by decide : 0 < 2)))
       ((hc.mem.nonce_eq a.ho a.hk (by decide : 1 < 2)).trans
         (A.frame.nonce_eq a.ho a.hk (by decide : 1 < 2)))
-  have g0 : Cache.Growth q p L L s x :=
-    Cache.Growth.stay (QuarterPath.copy A.frame a.ho) (A.cache L).body
   have price := Cache.consume free
   refine ⟨u,v,9+len+254,insert (halfSlot o i k) N,
     goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre one) post,
