@@ -21,6 +21,7 @@ theorem Inside.no_stop (here : Inside l s) (r : Word) :
   rw [here.active]
   have range : 0x3000 ≤ s.pc.toNat ∧ s.pc.toNat < 0x6000 := by
     have low : 0x3000 ≤ (base l).toNat := by cases l <;> decide
+    have helperLow : 0x3000 ≤ (tailPC l).toNat + 100 := by cases l <;> decide
     have high : (tailPC l).toNat + 284 ≤ 0x6000 := by cases l <;> decide
     rcases here with a | ⟨a,_⟩
     · simp only [body,decide_eq_true_eq] at a
@@ -114,5 +115,6 @@ theorem build_prefix (h : Hash) (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0
     rw [start] at first
     exact ⟨v,w,ready,group,first,middle,(linked_part iw r z).2,keep,stored.values,stored.marks⟩
 
+#print axioms Inside.no_stop
 #print axioms build_prefix
 end Alias29.U2752.SignerLog.Leaf
