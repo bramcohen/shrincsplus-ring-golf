@@ -1,12 +1,12 @@
 # Full route after the nine fold trials
 
-**The current conditional route is 36,595,197 B, or 3,040,765 B over
+**The current conditional route is 36,499,393 B, or 2,944,961 B over
 32 MiB.** Meeting every original [FoldPlan](FoldPlan2752.md) target
 would still leave 6,164,407 B to save. With the measured source substitutions
 below, matching the accepted shell would put this scenario
-206,025 B under the gate. That would require replacing the entire
+301,829 B under the gate. That would require replacing the entire
 6,555,681 B reduction shell by 3,308,891 B. The unwritten section
-targets alone leave a gap of 2,346,689 B.
+targets alone leave a gap of 2,250,885 B.
 
 The first six lines reconcile the input to the allocation. Sum only
 the rows between the allocation line and the total. All sizes are B.
@@ -31,15 +31,15 @@ column measures a linked submission.
 | 7 OrdinaryHistory and OutsideTriple | 1,613,817 | 1,594,147 | 952,501 | Edge replacement and history helper |
 | 8 IncompleteD and LatePrefix | 848,793 | 591,654 | 597,820 | Packed ranks and two helpers |
 | 9 Cached execution and PairedLow/High | 695,072 | 394,967 | 490,830 | Cache proposals, paired costs held |
-| Other few-time proofs | 6,562,741 | 6,306,343 | 6,562,741 | Outside ledger, Concrete and Dated, including 1,367,676 unwritten |
+| Other few-time proofs | 6,562,741 | 6,210,539 | 6,562,741 | Outside ledger, Concrete and Dated, including 1,367,676 unwritten |
 | Shared fold proofs | 0 | 272,971 | 272,971 | New allowance counted once |
 | Tree and search | 3,955,236 | 1,796,768 | 3,955,236 | Mask core, low runs and Diff |
 | Programs | 11,176,301 | 10,904,527 | 11,176,301 | Frame, word and leaf interfaces |
 | Reduction shell | 7,299,387 | 6,555,681 | 7,299,387 | Shell trials including 1,246,076 unwritten |
 | Support | 950,431 | 888,797 | 950,431 | Word and leaf interfaces |
 | Assembly | 161,129 | 161,129 | 161,129 | Includes allowances |
-| **Full route** | **58,155,384** | **36,595,197** | **39,718,839** | Conditional |
-| **Above 33,554,432** | **24,600,952** | **3,040,765** | **6,164,407** | Conditional |
+| **Full route** | **58,155,384** | **36,499,393** | **39,718,839** | Conditional |
+| **Above 33,554,432** | **24,600,952** | **2,944,961** | **6,164,407** | Conditional |
 
 ## Conditional changes since the first four designs
 
@@ -100,6 +100,13 @@ helper reuse. No μG or build-time credit.
   threshold tests. No additional credit for the original literals.
 * 7. Replace 28,238 by 5,172 for [backward edges](OutsideBackward2752.md)
   25db2a550 and charge 3,396 for the history helper 9a90e5fb3.
+* [Probe paths](OutsidePaths2752.md) 7f2f4b745 and
+  [overlap prices](OverlapRows2752.md) 3ccb87e8f replace
+  62,537 + 5,023 + 36,979 B of OutsideStored, charged to other
+  few-time proofs, with 2,087 + 2,693 + 3,955 B. The conditional
+  saving of 95,804 requires the three computed providers to replace
+  the archived ones. Keep the four independent test slices, their
+  assembly and the digits consumer. No saving for InteriorFuture.
 * 8. Replace 401,259 by 140,513 for [rank suppliers](IncompletePacked2752.md)
   96a650fc4 and charge 2,652 and 955 for 434ccedfe and a9d7c0ed6.
   Count only one late budget proof.
@@ -208,13 +215,13 @@ graph](PrivateReach2752.md). Only a fresh reachable closure can price
 their incremental contribution. No separate cut for old profile
 literals, Fusion, selection witnesses, minification or pruning is added.
 Holding Chain instead of assuming its design allowance raises the
-current gap to 7,002,022 B. Spending the unused Front allowance would
+current gap to 6,906,218 B. Spending the unused Front allowance would
 add another 170,657 B. Compare [roles](RoleComparison2752.md) on the
 same basis before replacing the shell figure.
 
 Run `python3 -I -B docs/reduction/scripts/FullRoute2752.py`. The 19
 lines have SHA256
-`590733e3ea539ad8147f9bc412f1e629a398d9390fc8652662af738ed3c392a9`.
+`1fa981198487207c5dcde0160f4e46bd7fd6849ec63ff5be660f0b308120f035`.
 With the Git trees present, append `--recount` for Int3 or
 `--recount --int3b` for the subsequent 86 additions and 13 edits.
 Use `--recount --int3c` for c1134dff0, changing only the scalar E
