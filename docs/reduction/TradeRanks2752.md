@@ -160,7 +160,7 @@ cannot be claimed from a design that already uses those tightenings.
 | 6.1.2 | open ranks from six entrants | 0.028091 | 168.117936 | -20,000 | 5,984.76 |
 | H221 | 221 sweep brackets | 0.493100 | 840 | -4,096 | 1,703.51 |
 | H194 | 194 sweep brackets | 1.786750 | 896 | -4,096 | 501.47 |
-| 10.7.6.2 | D8→16 model | 27.15 | 5,040 | 0 | 185.64 |
+| 10.7.6.2 | D8→16 regular rows, 56 lanes | 27.15 | 3,996.47 | 0 | 147.20 |
 | 3.4.4 | raise four projected cuts by two | 0.708087 | 48 | 0 | 67.79 |
 | 3.2.4 | drop split including middle, compare to tight split | 1.476013 | 60 | 0 | 40.65 |
 | 6.2.3 | 27 removals | 0.961780548095703125 | 13.33428 | -4,096 | 13.86 |
@@ -175,7 +175,7 @@ cannot be claimed from a design that already uses those tightenings.
 | 6.2 | strict binary profile | 47 | 42.53485 | 15,000 | 319.15 |
 | 3.2.4 | drop split including middle, compare to tight split | 1.476013 | 60 | 0 | 0.00 |
 | 3.4.4 | raise four projected cuts by two | 0.708087 | 48 | 0 | 0.00 |
-| 10.7.6.2 | D8→16 model | 27.15 | 5,040 | 0 | 0.00 |
+| 10.7.6.2 | D8→16 regular rows, 56 lanes | 27.15 | 3,996.47 | 0 | 0.00 |
 | H194 | 194 sweep brackets | 1.786750 | 896 | -4,096 | -2,292.43 |
 | 6.2.3 | 27 removals | 0.961780548095703125 | 13.33428 | -4,096 | -4,258.77 |
 | H221 | 221 sweep brackets | 0.493100 | 840 | -4,096 | -8,306.63 |

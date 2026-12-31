@@ -55,7 +55,7 @@ print('largest two GiB',sum(sorted(peak.values())[-2:])/GiB)
 print('controlled peak',max(max(peak.values()), 2*max(peak[m] for m in product-solo))/GiB)
 for m in sorted(solo):
     print(m, cpu[m], peak[m], peak[m]/GiB)
-worker = sum(cpu.values()) + D(11623) + D('2694.082932') + 3920 - D('42.53485') + 6000 + 5040
+worker = sum(cpu.values()) + D(11623) + D('2694.082932') + 3920 - D('42.53485') + 6000 + D('6083.53')
 worker += D('798.36') - D('460.80') - D('120.11')/81 - D('3.61')
 print('ideal', worker, worker/2, worker/2 - 36000)
 serial = sum(cpu[m] for m in solo)
@@ -82,5 +82,9 @@ for label, extra in [
     value -= extra
     print(label, extra, value, 32*2**20-value)
 assert value == 31987539
-room = D('6897.5847575') + D('24824.38') - 106*D('5.76')
+room = D('6897.5847575') - D('1043.53') + D('24824.38') - 106*D('5.76')
 print('LC room', room, 'PB rounded deficits', [v-room for v in (34769,39979,47436)])
+
+for model, area in [('mixed regular', '10410.47'), ('mixed aligned sparse', '8988.25')]:
+    print(model, 'area CPU', area, 'optimistic and central gaps',
+          [v-room + D(area)-D('6083.53') for v in (34769,39979)])

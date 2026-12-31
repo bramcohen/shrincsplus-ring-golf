@@ -390,9 +390,10 @@ budget. In particular the 10375 low cap already includes these costs.
 
 The D8 to D16 candidate comes from [AreaBlocks](AreaBlocks2752.md)
 §§2 and 6. Its price difference is 36.4 − 9.25 = 27.15 μG on the
-incomplete line. Assume the D-dependent work halves on doubling D
-and use 56 lanes at 180 seconds each as a D8 scenario. This gives
-5,040 CPU seconds saved with no source credit because the lane count
+incomplete line. Use 56 lanes at 180 seconds each for D8.
+The regular D16 row ratio is 17536/29056 by [AreaMix](AreaMix2752.md).
+At constant time per row this saves 3996.47 CPU seconds rounded down
+with no source credit because the lane count
 is unchanged. The same note also reports similar lane times at both
 widths, so a zero saving is possible. Measure both widths on the same
 lanes before ranking. No margin is committed. The zero-cost ideas
@@ -532,7 +533,7 @@ estimate uses the difference 53,042,366 − 52,504,112 from
 | G5.3 | History, tags and readout | @6.2 | 524288 · S 283189 | 600 · model 2846.10 s | 10 target · model 8.930 GiB | — |
 | G6 | Late bill | @6.3 | 1572864 | 2100 | 10 target | — |
 | G6.1 | Direct | @6.3 | 524288 | 600 | 10 target | — |
-| G6.2 | Incomplete | @6.3 | 786432 | 1200 · model 10080 s | 10 target · model 8.3 GB lane | spend · +27.15 μG / −5040 s / 0 B · D8→16 model |
+| G6.2 | Incomplete | @6.3 | 786432 | 1200 · model 10080 s | 10 target · model 8.3 GB lane | spend · +27.15 μG / −3996.47 s / 0 B · D8→16 regular rows, 56 lanes |
 | G6.3 | WalkGuardGrid and totals | @6.3 | 262144 | 300 | 10 target | — |
 | G7 | Signer | — | 2097152 · S 465981 | 1400 | 10 target | — |
 | G7.1 | A5 and lower builders | — | 917504 | 600 | 10 target | — |

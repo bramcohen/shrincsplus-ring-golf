@@ -11,7 +11,7 @@ by this table.
 | Gate | Best compatible scenario priced here | Gap to limit | Structural alternative and security price |
 |---|---|---|---|
 | Source ≤ 33554432 B | 31987539 B after S11 and the replacements below | **1566893 B spare** before additional suppliers, forced splits and packaging | All cuts in this subtotal spend 0 μG. Start with the legacy Load cut and shared Alias29Check proofs, the two End rewrites and shared image literals. |
-| Clean build, export and replay ≤ 36000 wall s on two CPUs | 113399.03 worker s, ideal 56699.51 wall s, partial workload only | **20699.51 s over** even with perfect overlap. With the six exclusive jobs below, approximately **24271.83 s over** in that scheduling model | Heavy total ≤ 713.49 μG and low changes within the direct balance below. New Product checks target 46574.514 CPU s less at 0 extra μG. |
+| Clean build, export and replay ≤ 36000 wall s on two CPUs | 114442.56 worker s, ideal 57221.28 wall s, partial workload only | **21221.28 s over** even with perfect overlap. With the six exclusive jobs below, approximately **24793.59 s over** in that scheduling model | Heavy total ≤ 713.49 μG and low changes within the direct balance below. New Product checks target 46574.514 CPU s less at 0 extra μG. |
 | Group ≤ 24 GiB without swap | Six exclusive Product jobs, otherwise pairs. Historical Product process sums ≤ 19.924 GiB. With a hypothetical 4 GiB for all else, ≤ 23.924 GiB | **Unknown** on the whole verifier. Only 0.076 GiB modeled headroom with that allowance. Unrestricted top pair exceeds the gate by 7.442 GiB before sharing | Split scalar cells and FullLow shape checks, or serialize oversized jobs, 0 μG. A single verifier batch has unknown peak. |
 
 The estimates condition on the same proof statements, the S11 case
@@ -157,7 +157,7 @@ columns supply no faster measured choice. Keep the 33-cell dispatch.
 * G4 direct and joint Walk use 2694.082932 s including residual fees.
   The increments 0.028091 and 0.924123373 consume part of the
   4.579066021 μG before weakening. G5 binary uses 3920 − 42.53485 s
-  and G6 uses 6000 + 5040 s assuming the full D16 saving. Charge
+  and G6 uses 6000 + 6083.53 s for regular D16 on 56 long lanes. Charge
   47 + 27.15 μG against the 296 difference at the direct balance
   lemma. This requires new handoffs. Keep these accounts separate
   from heavy. Neither late decoder nor split removal in G5 is added.
@@ -173,7 +173,7 @@ guard representatives with per-pair validation, the folded maximum
 and reduced imports. Applying the percentages before rounding gives
 46574.514 CPU s. The remaining family pilots have 1950 − 600 − 100 + 5 + 20 + 15 + 16 = 1306
 extra seconds of ceilings. If all those ceilings are used and all
-speed targets hold, only 3869.49 CPU seconds remain for omissions
+speed targets hold, only 2825.96 CPU seconds remain for omissions
 and scheduling losses. Recompute the six exclusive durations after
 the redesign. Leaving them unchanged costs 7144.63 idle CPU seconds
 and already exhausts that allowance.
@@ -184,14 +184,23 @@ Use a separate model for the larger union in NonceRestGate2752
 at ce555759e. The historical partial workload above omits the Load
 body cost, so never subtract LC there. With launches fixed at 738
 bundles and 5.76 s each, full LC leaves 6897.5847575 + 24824.38
-− 106 × 5.76 = 31111.4047575 CPU s for Product and omissions,
+− 106 × 5.76 − 1043.53 = 30067.8747575 CPU s for Product and omissions,
 less 7373r for r residual seconds per untimed file. ProductBatch2752
 includes an imputed cell for missing Step and StepG in 10_16.
 At rounded-up costs 34769, 39979 and 47436 CPU s the respective
-deficits are 3657.60, 8867.60 and 16324.60 CPU s even at r = 0,
+deficits are 4701.13, 9911.13 and 17368.13 CPU s even at r = 0,
 before other omissions, extra pilots and idle time. These are
 scenario estimates. ScalarCellsC replacement remains unpriced.
 The historical percentage redesign and PB are alternatives.
+
+The 1043.53 s correction above replaces the old 5040 s regular
+D16 estimate. [AreaMix](AreaMix2752.md) also counts the 60-lane
+candidate, including the short lengths. At 10410.47 s regular,
+the optimistic and central deficits become 9028.07 and 14238.07
+CPU s. With alignment and sparse reads at 8988.25 s these are
+7605.85 and 12815.85 CPU s. Replace the area price by the mixed
+schedule allowance and charge 24000 B on the supplier if using
+this optimization. Keep all missing-time terms.
 
 ## Memory and replay
 
