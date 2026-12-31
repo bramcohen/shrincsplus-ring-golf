@@ -9954,6 +9954,7 @@ globs = [
   "Uniform2752NonceReadScan",
   "Uniform2752NonceReadSplit",
   "Uniform2752NonceReadStart",
+  "Uniform2752NonceReaderInputs",
   "Uniform2752NonceRealOperands",
   "Uniform2752NonceRecipe",
   "Uniform2752NonceRecorded",
