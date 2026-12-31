@@ -44,7 +44,7 @@ structure Signer64 (sk : SecretKey) (h : Hash) (entry s v x z y : MachineState)
 /-- No hypothesis on the key, initial memory, HASH answers or the
 branch taken. The original route still exposes both child records. -/
 theorem signer_route64_values (sk : SecretKey) (msg : Message) (h : Hash) :
-    let entry := initialState images2752 .sign (sk,msg)
+    let entry := initialState legacy2752 .sign (sk,msg)
     ∃ s v x z y p q i j n, Signer64 sk h entry s v x z y p q i j n := by
   obtain ⟨s,a,b,front,ha,hb,first,marks,space,pads,zero,leaves⟩ :=
     loaded_signer_leaves sk msg h

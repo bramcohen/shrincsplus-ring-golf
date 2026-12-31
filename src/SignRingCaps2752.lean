@@ -47,14 +47,14 @@ theorem Caps.transfer {s t : MachineState} (caps : Caps s)
     (frame : ∀ a, RetryWord a → t.getMem a = s.getMem a) : Caps t :=
   caps.of_frame fun a lo _ _ => frame a (.inr (by omega))
 
-theorem Caps.loaded (input : ShrincsGolf.Input images2752.sizes .sign) :
-    Caps (initialState images2752 .sign input) :=
+theorem Caps.loaded (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    Caps (initialState legacy2752 .sign input) :=
   Caps.of_data (initial_data input)
 
-theorem from_loaded (h : Hash) (input : ShrincsGolf.Input images2752.sizes .sign)
+theorem from_loaded (h : Hash) (input : ShrincsGolf.Input legacy2752.sizes .sign)
     {s : MachineState} {d : Nat}
     (keep : ∀ a : Word, 0xfffd38 ≤ a.toNat → a.toNat < 0xfffd65 → a.toNat % 8 = 0 →
-      s.getMem a = (initialState images2752 .sign input).getMem a)
+      s.getMem a = (initialState legacy2752 .sign input).getMem a)
     (pc : s.pc = 0x69cc) (state : s.getReg .x2 = 0x18d0)
     (ht : (s.getMem 4376).toNat = d) (lo : 4 ≤ d) (hi : d ≤ 6) :
     ∃ t, Run h s t (price d 44) ∧ MenuReady d s t :=
