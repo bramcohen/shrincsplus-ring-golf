@@ -9926,6 +9926,7 @@ globs = [
   "Uniform2752NonceLiveReplay",
   "Uniform2752NonceLiveSource",
   "Uniform2752NonceLocalZeros",
+  "Uniform2752NonceLowPaint",
   "Uniform2752NonceLowValues",
   "Uniform2752NonceMachineAddress",
   "Uniform2752NonceMachineFill",
