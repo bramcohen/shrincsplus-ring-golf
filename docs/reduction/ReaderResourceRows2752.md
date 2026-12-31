@@ -160,3 +160,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.134 | Guarded reached catalog and provenance 5a722ceb2 pending queue section 5.7 raw addition | 2 | astra-w21 | medium | 8cc593f10 ReaderReachedCatalog2752.md | 0 | +7185 | 0 |
 | W21.135 | Actual traced receipt and paired owner induction e7c45c1e7 pending queue raw source change | 2 | astra-w21 | medium | 863e1facc ReaderTracedReceipt2752.md | 0 | +23890 | 0 |
 | W21.136 | Reached physical reads comparison 109d2a969 pending queue raw addition section 5.7.4 | 2 | astra-w21 | medium | 2bba01daf ReaderReachedReads2752.md | 0 | +10009 | 0 |
+| W21.137 | Selected queries via installed direct menu 16da4d978 pending queue section 5.7.4 | 2 | astra-w21 | medium | 402905d5f ReaderSelectedQueries2752.md | 0 | +7325 | 0 |
