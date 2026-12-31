@@ -6542,6 +6542,7 @@ globs = [
   "SignTailLowerNext",
   "SignTailLowerRepeats",
   "SignTailLowerRoute",
+  "SignTailLowerSiblingLevel",
   "SignTailLowerSource",
   "SignTailNonce",
   "SignTailOwnerDirectionBit",
