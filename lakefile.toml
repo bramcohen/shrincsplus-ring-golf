@@ -8885,6 +8885,7 @@ globs = [
   "Uniform2752RetainThermalGrid",
   "Uniform2752RetainTicketTwins",
   "Uniform2752RetainTransfer",
+  "Uniform2752RetainedFeeWord",
   "Uniform2752RetainedFrontAgg0",
   "Uniform2752RetainedFrontAgg1",
   "Uniform2752RetainedFrontAgg2",
