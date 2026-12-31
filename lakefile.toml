@@ -6170,6 +6170,7 @@ globs = [
   "SignWinningVerify2752",
   "SignWireTopField",
   "Signal",
+  "SignerLogReplay2752",
   "Signing131",
   "Signing2755",
   "SigningTraversal",
