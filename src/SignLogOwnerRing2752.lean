@@ -14,6 +14,7 @@ open Uniform2752.Digest (Place Mark)
 open Stores.Menu (High Degrees Parameters)
 open Issue (Prefix ownerStop)
 set_option autoImplicit false
+set_option Elab.async false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
@@ -29,6 +30,28 @@ theorem owner_jump (s : MachineState) (h : Hash) (pc : s.pc = 0x20ac) :
   change some (s.setPC (s.pc + signExtend21 0x4920)) = _
   rw [pc]
   rfl
+
+#print axioms owner_jump
+
+private theorem profile_link (p : Place) : HT3.word (OwnerPath.height (PathWire.owner (PathWire.profile p))) =
+      (Attached.Route.height p).value := by
+    simp only [Attached.Route.height,PathWire.profile,Stores.profileNumber]
+    split_ifs <;> rfl
+
+#print axioms profile_link
+
+private theorem installed_parameters (d : MachineState) (target cursor : ℕ) (pc : Word)
+    (p : Place) (params : Parameters d)
+    (height : d.getMem 4376 = (Attached.Route.height p).value)
+    (base : d.getReg .x2 = 0x18d0) :
+    Parameters (install d target cursor pc) ∧
+      (install d target cursor pc).getMem 4376 = (Attached.Route.height p).value ∧
+      (install d target cursor pc).getReg .x2 = 0x18d0 := by
+  refine ⟨params.keep ?_ rfl, height, base⟩
+  intro x lo
+  exact install_above d target cursor pc x (by omega)
+
+#print axioms installed_parameters
 
 theorem owner_parameters (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (keep : High (initialState legacy2752 .sign input) v)
@@ -47,14 +70,10 @@ theorem owner_parameters (input : ShrincsGolf.Input legacy2752.sizes .sign)
   rw [eq] at degrees height base
   have params : Parameters (decode u) := Parameters.of_loaded input
     (keep.trans fun x lo => decode_above v sa a p x (by omega)) degrees
-  have link : HT3.word (OwnerPath.height (PathWire.owner (PathWire.profile p))) =
-      (Attached.Route.height p).value := by
-    simp only [Attached.Route.height,PathWire.profile,Stores.profileNumber]
-    split_ifs <;> rfl
-  refine ⟨params.keep ?_ rfl,height.trans link,base⟩
-  intro x lo
-  exact install_above _ _ _ _ x (by omega)
+  rw [ownerStart]
+  exact installed_parameters (decode u) target
+    (Attached.Route.cursor p .ht0 + Attached.Route.depth p .ht0) (Attached.afterReveal .ht0)
+    p params (height.trans (profile_link p)) base
 
-#print axioms owner_jump
 #print axioms owner_parameters
 end Alias29.U2752.SignerLog.Scan.TargetStages
