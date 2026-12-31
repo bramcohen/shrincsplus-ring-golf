@@ -20,6 +20,7 @@ tips={b.removeprefix('refs/heads/'):h for h,b in map(str.split,open(p/'tips'))}
 refs={b:ms for names,ms in map(json.loads,open(p/'tipindex')) for b in names}
 assert tips.keys()==refs.keys() and len(refs)==3134
 mods={k:ms for k,*ms in map(str.split,open(p/'mapping'))}
+mods["2.3.3"] = ["ReaderPhysicalHit2752", "ReaderOwnerCache2752"]
 source={n:b for n,k,b,z,hits in map(json.loads,open(p/'all-commands'))}
 path=Path(__file__).resolve().parents[1]/'StepCensus2752.md'
 stats=Counter()

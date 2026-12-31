@@ -2148,3 +2148,7 @@ missing = "The frozen remote tips, module maps and source ledger are external in
 [ProofBudget2752]
 note = "ProofBudget2752.md"
 missing = "The residual model, main tree and pinned 16027 source files are external inputs"
+
+[LowRuns2752]
+note = "LowRuns2752.md"
+missing = "The frozen module sizes and twelve low table sources are external inputs"
