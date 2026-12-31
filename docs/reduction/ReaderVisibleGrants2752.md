@@ -142,3 +142,115 @@ hypothesis of menu_prefix is now equality of these two next states
 when merge omits the varied label. This construction makes no
 claim that a PublicRun with an arbitrary next satisfies that
 hypothesis. The local comparisons below supply it.
+
+## 4. The local step on a middle box
+
+Use the following hypotheses of the physical comparison. Couple
+each independent selected lift by fixing one representative for
+each possible value at that slot, with the conditional fibre law
+of ReaderPoolLaw2752 §6. Thus off the varied slot the *full*
+scheduled replies agree at corresponding visits, even if an input
+packet moved. Fix the same complement table pointwise outside
+the union of prescribed packets of both executions. This can be
+implemented by a full independent background restricted separately
+to each complement. Each restriction is uniform and the unwanted
+entries have total conditional weight one. A permutation between
+the two complements that moved a visible free word would not do.
+
+Assume the same active places, visits in the same order by index,
+selected ancestry, no collisions between different visited indices
+at a slot, identical other records and deep and upper data, and
+the successful issue identification of §§1–2. These are hypotheses
+on the box, not consequences of public replay. Use variables only
+for selected entries at active places. For every selected half
+top its two linked quarter entries are selected. For a selected
+unary output its predecessor on the same visit is selected. The
+row-zero degree-zero endpoint is fixed. At inactive places fix
+all replies. These conditions also specify which operands may
+move when the one slot a j changes.
+
+Here is the concrete list goal for the two painted data M and N,
+using the names of ReaderMenuScan2752.
+
+```lean
+List.Forall₂
+  (fun (c d : List (Src V) × BitVec 256) =>
+    c.1 = d.1 ∧ (¬ Skipped hid es c → c.2 = d.2))
+  (M.cands r) (N.cands r)
+```
+
+Split on Physical.kind. For none use nil. For unary induct on
+the common ordered indices of one (nextSlot r), for half on those
+of pair (child r false) (child r true). Use cons at each visit.
+Expanding Examined.singles or pairs, middleData and paint, the
+source tags coincide by index, including fixed labels. A hidden
+variable in the list supplies Skipped directly. Otherwise the
+two mapped source lists agree by cases on each tag. In the
+variable case the tag cannot be a j since merge was false and
+the old history hides a j. Thus Match has the same truth value.
+False gives two painted zeros. True identifies ringQuery r with
+the scheduled packet on both sides. The nonce and padding are
+fixed by isUnary or isHalf. At a repeated visit use the original
+visit's cache index. Distinct matching entries cannot disagree
+by packet separation on each side.
+
+The only remaining way the two scheduled words could differ is
+that their output slot is a j. In the unary case its selected
+input at degree e+1 is released. In the half case both selected
+quarter zeros are released. By §3 unary descent or join at row
+zero with cap seven the output is released, contradicting the
+hidden hypothesis. This proves the head implication and completes
+the induction. Apply MData.ans_replay at a j, using the common
+hidden function from §3, off-coordinate equality and common kind.
+
+For QData.ans both zeros and their availability are unchanged.
+If either is unavailable both answers skip. If Presc fails both
+skip, since pnonce depends only on which indices were examined
+at this ring. For a matching active quarter the two zeros at
+locator are precisely the row-two children by childZero. Use
+position_inj to identify their place witnesses in available.
+Joining at row one gives release of degree seven. Consequently
+even here the output cannot be the varied slot. A matching
+inactive quarter has a fixed table word.
+
+To see why the complement coupling suffices, enumerate the
+symmetric difference of the prescriptions and the changed common
+words. A changed quarter top is at a fitted row-one degree-seven
+ring, so decodes Q. Moved or changed unary packets are at a
+valid active place with degree below seven, nonce zero and y
+zero. A half join has row zero, degree seven and nonce zero at
+such a place. Both old and new packets therefore decode M. This
+argument includes the moved *input* to a degree-zero endpoint.
+The root reads the fixed endpoint. There are no other changed
+prescriptions by the physical comparison. A malformed query
+equal to one of these packets would have the very same decode
+by substitution, so cannot bypass the gates. recordedCell
+excludes both decodes. Upper and deep are disjoint by shape.
+All four decode domains are common since they depend on shapes
+and active places. Identify the chosen gate by gateAt_some and
+family disjointness, without equating dependent choice proofs
+from different family types. The R, upper, deep and background
+branches now use identical words and tests.
+
+## 5. Prefix and projected probe
+
+On a reached state with merge false, signs agree by §2. On an
+ask use §4 and the common tape at the common clock on a skip.
+Any repeat answered from the stored history has the same entry
+by equality of the state. Constant and stopped branches use the
+same public transition. Thus the entire next state agrees,
+including the tree continuation and updated history. Apply
+menu_prefix at the pre-answer index using §3. Only the run up
+to this index is compared.
+
+For an active request on this prefix prove Request.Same on the
+ambient V. Activity and ring follow from the same pending ask
+and decode. Hidden follows from §3, kind from common active,
+selU and sel by the selected indices at nextSlot and child,
+and E by exclusion of the selected entry and equality of all
+other labels at each slot. The default dummy is fixed too.
+Apply Request.transport to the probe at (a j,guess) and project
+by ReaderMiddleProbe2752 §3. No ambient slot outside the image
+needs a coordinate of the smaller box. This proves the adjacent
+comparison required by partial_eM conditional on the physical
+hypotheses above.
