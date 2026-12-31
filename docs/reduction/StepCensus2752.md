@@ -2,13 +2,13 @@
 
 **4889 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone A reached. Working toward milestone B.** 171 steps at stages 0–1 still block it.
+**Milestone A reached. Working toward milestone B.** 155 steps at stages 0–1 still block it.
 
 A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means all paper arguments have been audited.
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 171 | 872 | 1,934 |
+| Blocking steps | 0 | 155 | 872 | 1,934 |
 
 ## Resource totals
 
@@ -26,8 +26,8 @@ are planning targets. Sum sibling allocations only. Each worker has
 | Stage | Evidence | Steps |
 |---|---|---:|
 | 0 | Unresolved stub | 0 |
-| 1 | Approach known | 171 |
-| 2 | Estimate or numbers checked | 701 |
+| 1 | Approach known | 155 |
+| 2 | Estimate or numbers checked | 717 |
 | 3 | Paper written | 1062 |
 | 4 | Paper audited | 680 |
 | 5 | Lean written | 1515 |
@@ -4432,7 +4432,7 @@ for review and does not authorize spending margin.
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | budget | measured | verdict | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|---|---|
-| 10 | Make the final merged source closure strictly smaller than 33,554,432 bytes | 0 | 1 | astra-w23 | low | L | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) | 27,852 KiB | 53,042,366 B · S | serious | — | @G0 | @G0 | @G0 | — |
+| 10 | Make the final merged source closure strictly smaller than 33,554,432 bytes | 0 | 2 | astra-w23 | low | L | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · window projection 52,504,112 B | 27,852 KiB | 53,042,366 B · S | serious | — | @G0 | @G0 | @G0 | — |
 | 10.1 | Identify the contest closure | 10 | 2 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [BundlePlan](BundlePlan2752.md) | included in 10.7 | 8,695 modules · S | redo | — | @G0 | @G0 | @G0 | — |
 | 10.1.1 | Freeze the submitted root and complete import map | 10.1 | 2 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [BundlePlan](BundlePlan2752.md) | included in 10.7 | 2 roots, 18,084 edges · S | redo | — | @G0 | @G0 | @G0 | — |
 | 10.1.2 | Include all private dependencies and generated Lean under their deployed names | 10.1 | 2 | astra-w23 | med | M | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [BundlePlan](BundlePlan2752.md) | included in 10.7 | 56 private modules, 653,116 B · S | redo | — | @G0 | @G0 | @G0 | — |
@@ -4667,7 +4667,7 @@ for review and does not authorize spending margin.
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | budget | measured | verdict | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|---|---|
-| 11 | Check the complete contest closure in under ten hours | 0 | 1 | astra-w23 | low | L | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) | 30,600 s | 142,875 s · C incl. failure | serious | — | @G0 | @G0 | @G0 | — |
+| 11 | Check the complete contest closure in under ten hours | 0 | 2 | astra-w23 | low | L | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · two-worker name model 62,838.5 s before replay | 30,600 s | 142,875 s · C incl. failure | serious | — | @G0 | @G0 | @G0 | — |
 | 11.1 | Characterize the measured module costs | 11 | 2 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 | 30,600 s | 142,875 s · C incl. failure | serious | — | @G0 | @G0 | @G0 | — |
 | 11.1.1 | Identify the measured modules and distinguish stopped jobs | 11.1 | 2 | astra-w23 | med | M | capsplit3_costs.tsv · direct computation over rc_ok, seconds and peak_GB | 30,600 s | 142,875 s · C incl. failure | serious | — | @G0 | @G0 | @G0 | — |
 | 11.1.2 | Separate time in reused dependencies from time in the submitted closure | 11.1 | 2 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 · [measurement method](#resource-checks) · [BundlePlan](BundlePlan2752.md) | included in 11.5 | 664 names, 125,677 s in common · S and C | redo | — | @G0 | @G0 | @G0 | — |
@@ -4804,12 +4804,12 @@ for review and does not authorize spending margin.
 | 11.5.1.3.20 | Build and replay · Shared bank for load 26 | 11.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 20 s | 161 s · C | serious | — | @G1.3.20 | @G1.3.20 | @G1.3.20 | — |
 | 11.5.1.3.21 | Build and replay · Shared bank for load 27 | 11.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 20 s | 150 s · C | serious | — | @G1.3.21 | @G1.3.21 | @G1.3.21 | — |
 | 11.5.1.4 | Build and replay · Scalar checks | 11.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 400 s | 8,344 s · C incl. failure | serious | — | @G1.4 | @G1.4 | @G1.4 | — |
-| 11.5.1.5 | Build and replay · Rank certificates and bridges | 11.5.1 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 320 s | not measured | redo | — | @G1.5 | @G1.5 | @G1.5 | — |
+| 11.5.1.5 | Build and replay · Rank certificates and bridges | 11.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · 3083.94 s | 320 s | not measured | serious | — | @G1.5 | @G1.5 | @G1.5 | — |
 | 11.5.1.6 | Build and replay · FullLow and EBank | 11.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 620 s | 2,719 s · C | serious | — | @G1.6 | @G1.6 | @G1.6 | — |
 | 11.5.1.7 | Build and replay · Dispatch and shared Product lemmas | 11.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 340 s | 93 s · C | redo | — | @G1.7 | @G1.7 | @G1.7 | — |
-| 11.5.2 | Build and replay · Heavy bills | 11.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyGateEstimate2752 at `756a6b068` | 6,900 s | not measured | serious | @1.3 | @G2 | @G2 | @G2 | — |
+| 11.5.2 | Build and replay · Heavy bills | 11.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyGateEstimate2752 at `756a6b068` · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · 13760 s partial | 6,900 s | not measured | serious | @1.3 | @G2 | @G2 | @G2 | — |
 | 11.5.2.1 | Build and replay · H3 | 11.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyGateEstimate2752 at `756a6b068` · HeavyLeanPlan2752 `9b010da33` 1,691–3,238 s proxy | 4,000 s | not measured | redesign | @1.3 | @G2.1 | @G2.1 | @G2.1 | — |
-| 11.5.2.2 | Build and replay · H2m | 11.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 1,100 s | not measured | redo | @1.3 | @G2.2 | @G2.2 | @G2.2 | — |
+| 11.5.2.2 | Build and replay · H2m | 11.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · shared 9302 + 3238 s | 1,100 s | not measured | redo | @1.3 | @G2.2 | @G2.2 | @G2.2 | — |
 | 11.5.2.3 | Build and replay · H2 | 11.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · 4,380 s front proxy alone | 1,000 s | not measured | serious | @1.3 | @G2.3 | @G2.3 | @G2.3 | — |
 | 11.5.2.4 | Build and replay · H1 | 11.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · 446–5,516 s dense proxy | 800 s | not measured | redesign | @1.3 | @G2.4 | @G2.4 | @G2.4 | — |
 | 11.5.3 | Build and replay · Reader and comparisons | 11.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 2,400 s | 672 s · C | redo | — | @G3 | @G3 | @G3 | — |
@@ -4826,10 +4826,10 @@ for review and does not authorize spending margin.
 | 11.5.5 | Build and replay · Interior bill | 11.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` · 3,919 s dense at 10 μs | 2,700 s | not measured | redesign | @6.2 | @G5 | @G5 | @G5 | — |
 | 11.5.5.1 | Build and replay · First profiles | 11.5.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` · H source-matched logs | 900 s | 3,863.28 s · H 42/115 | serious | @6.2 | @G5.1 | @G5.1 | @G5.1 | — |
 | 11.5.5.2 | Build and replay · Ordinary transitions | 11.5.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` · H source-matched logs | 1,200 s | 2,244.04 s · H 41/523 | redesign | @6.2 | @G5.2 | @G5.2 | @G5.2 | — |
-| 11.5.5.3 | Build and replay · History, tags and readout | 11.5.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` | 600 s | not measured | redo | @6.2 | @G5.3 | @G5.3 | @G5.3 | — |
+| 11.5.5.3 | Build and replay · History, tags and readout | 11.5.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · 2846.10 s | 600 s | not measured | serious | @6.2 | @G5.3 | @G5.3 | @G5.3 | — |
 | 11.5.6 | Build and replay · Late bill | 11.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · about 3,000 s isolated sample | 2,100 s | not measured | redesign | @6.3 | @G6 | @G6 | @G6 | — |
 | 11.5.6.1 | Build and replay · Direct | 11.5.6 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · 2,489.11 s pooled families alone | 600 s | not measured | serious | @6.3 | @G6.1 | @G6.1 | @G6.1 | — |
-| 11.5.6.2 | Build and replay · Incomplete | 11.5.6 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 1,200 s | not measured | redo | @6.3 | @G6.2 | @G6.2 | @G6.2 | — |
+| 11.5.6.2 | Build and replay · Incomplete | 11.5.6 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · 10080 s | 1,200 s | not measured | serious | @6.3 | @G6.2 | @G6.2 | @G6.2 | — |
 | 11.5.6.3 | Build and replay · WalkGuardGrid and totals | 11.5.6 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · H source-matched logs | 300 s | 170.89 s · H 1/6 | redo | @6.3 | @G6.3 | @G6.3 | @G6.3 | — |
 | 11.5.7 | Build and replay · Signer | 11.5 | 2 | astra-w23 | low | S | SignerCensusEstimates2752 · bramcohen/w2-a5-census `7d9904a83` | 1,400 s | 24,644.02 serial s · 596 matched, incl. shared · SignerCensusEstimates2752 | serious | — | @G7 | @G7 | @G7 | — |
 | 11.5.7.1 | Build and replay · A5 and lower builders | 11.5.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 600 s | 766.29 s · R 20/444 | redesign | — | @G7.1 | @G7.1 | @G7.1 | — |
@@ -4886,7 +4886,7 @@ for review and does not authorize spending margin.
 | 11.5.9.1.43 | Build and replay · Aligned load 27, width 64 · 1.6.6.43 | 11.5.9.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · S model, 0 separate launches | 2 s | not measured | redo | — | @G9.1.43 | @G9.1.43 | @G9.1.43 | — |
 | 11.5.9.1.44 | Build and replay · Aligned load 28, width 64 · 1.6.6.44 | 11.5.9.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · S model, 0 separate launches | 2 s | not measured | redo | — | @G9.1.44 | @G9.1.44 | @G9.1.44 | — |
 | 11.5.9.2 | Build and replay · Quiet and guard infrastructure | 11.5.9 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · H source-matched logs | 600 s | 78.42 s · H 2/89 | redo | — | @G9.2 | @G9.2 | @G9.2 | — |
-| 11.5.9.3 | Build and replay · Rim arithmetic | 11.5.9 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 1,250 s | not measured | redo | — | @G9.3 | @G9.3 | @G9.3 | — |
+| 11.5.9.3 | Build and replay · Rim arithmetic | 11.5.9 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · 5763.87 s | 1,250 s | not measured | serious | — | @G9.3 | @G9.3 | @G9.3 | — |
 | 11.5.9.4 | Build and replay · Chain outside Product | 11.5.9 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 900 s | 16,311 s · C | serious | — | @G9.4 | @G9.4 | @G9.4 | — |
 | 11.5.9.5 | Build and replay · Paired and ordinary | 11.5.9 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · H source-matched logs | 900 s | 210.77 s · H 5/743 | redo | — | @G9.5 | @G9.5 | @G9.5 | — |
 | 11.5.9.6 | Build and replay · Other FinalP and columns | 11.5.9 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 500 s | 375 s · C | redo | — | @G9.6 | @G9.6 | @G9.6 | — |
@@ -4897,7 +4897,7 @@ for review and does not authorize spending margin.
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | budget | measured | verdict | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|---|---|
-| 12 | Keep every checked module within the 24 GiB limit | 0 | 1 | astra-w23 | low | L | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) | 20 GiB shared | 15.8 GB · C incl. failure | redesign | — | @G0 | @G0 | @G0 | — |
+| 12 | Keep every checked module within the 24 GiB limit | 0 | 2 | astra-w23 | low | L | [Gate plan](../Uniform2754GatePlan.md) and [Checklist §4](../CHECKLIST.md) · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · two concurrent C maxima would be 31.6 GB before sharing | 20 GiB shared | 15.8 GB · C incl. failure | redesign | — | @G0 | @G0 | @G0 | — |
 | 12.1 | Measure peak memory per module | 12 | 2 | astra-w23 | med | M | bramcohen/astra-w23-product `1430b5574` ProductCuts2752 | 10 GiB per process | 15.8 GB · C incl. failure | redesign | — | @G0 | @G0 | @G0 | — |
 | 12.1.1 | Review capsplit3 failures separately from completed modules | 12.1 | 2 | astra-w23 | med | M | capsplit3_costs.tsv · direct computation over rc_ok, seconds and peak_GB | included in 12.5 | not measured | redo | — | @G0 | @G0 | @G0 | — |
 | 12.1.2 | Largest successful peak in capsplit3_costs.tsv is 15.8 reported GB for ProductScalarCellsD | 12.1 | 2 | astra-w23 | med | M | capsplit3_costs.tsv · direct computation over rc_ok, seconds and peak_GB | 10 GiB per process | 15.8 GB · C incl. failure | redesign | — | @G0 | @G0 | @G0 | — |
@@ -5024,14 +5024,14 @@ for review and does not authorize spending margin.
 | 12.5.1.3.20 | Peak · Shared bank for load 26 | 12.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.4 GB · C | redo | — | @G1.3.20 | @G1.3.20 | @G1.3.20 | — |
 | 12.5.1.3.21 | Peak · Shared bank for load 27 | 12.5.1.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.4 GB · C | redo | — | @G1.3.21 | @G1.3.21 | @G1.3.21 | — |
 | 12.5.1.4 | Peak · Scalar checks | 12.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 15.8 GB · C incl. failure | redesign | — | @G1.4 | @G1.4 | @G1.4 | — |
-| 12.5.1.5 | Peak · Rank certificates and bridges | 12.5.1 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo | — | @G1.5 | @G1.5 | @G1.5 | — |
+| 12.5.1.5 | Peak · Rank certificates and bridges | 12.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · 6.411 GiB | 10 GiB per process | not measured | redo | — | @G1.5 | @G1.5 | @G1.5 | — |
 | 12.5.1.6 | Peak · FullLow and EBank | 12.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 11.5 GB · C | redesign | — | @G1.6 | @G1.6 | @G1.6 | — |
 | 12.5.1.7 | Peak · Dispatch and shared Product lemmas | 12.5.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.5 GB · C | redo | — | @G1.7 | @G1.7 | @G1.7 | — |
-| 12.5.2 | Peak · Heavy bills | 12.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 10 GiB per process | not measured | redo | @1.3 | @G2 | @G2 | @G2 | — |
+| 12.5.2 | Peak · Heavy bills | 12.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · 6.15 GiB component | 10 GiB per process | not measured | redo | @1.3 | @G2 | @G2 | @G2 | — |
 | 12.5.2.1 | Peak · H3 | 12.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · HeavyGateEstimate2752 at `756a6b068` · HeavyLeanPlan2752 `9b010da33` 3.59 GiB proxy before overhead | 10 GiB per process | not measured | redesign | @1.3 | @G2.1 | @G2.1 | @G2.1 | — |
-| 12.5.2.2 | Peak · H2m | 12.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 10 GiB per process | not measured | redo | @1.3 | @G2.2 | @G2.2 | @G2.2 | — |
+| 12.5.2.2 | Peak · H2m | 12.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · shared 6.15 GiB | 10 GiB per process | not measured | redo | @1.3 | @G2.2 | @G2.2 | @G2.2 | — |
 | 12.5.2.3 | Peak · H2 | 12.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · 6.6 GB cached front component | 10 GiB per process | not measured | redo | @1.3 | @G2.3 | @G2.3 | @G2.3 | — |
-| 12.5.2.4 | Peak · H1 | 12.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 10 GiB per process | not measured | redo | @1.3 | @G2.4 | @G2.4 | @G2.4 | — |
+| 12.5.2.4 | Peak · H1 | 12.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · 0.0095 GiB payload | 10 GiB per process | not measured | redo | @1.3 | @G2.4 | @G2.4 | @G2.4 | — |
 | 12.5.3 | Peak · Reader and comparisons | 12.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.5 GB · C | redo | — | @G3 | @G3 | @G3 | — |
 | 12.5.3.1 | Peak · Physical cache and menu | 12.5.3 | 2 | astra-w19 | low | S | [Resource ledger](ResourceLedger2752.md) · R split below, charged once · ReaderPhysicalTime2752 at `c696231f7` | 10 GiB per process | 6,438,633,472 B · R plus RouteKeyed 21/90 | redo | — | @G3.1 | @G3.1 | @G3.1 | — |
 | 12.5.3.1.1 | Peak · SignMenu · legacy signer menu | 12.5.3.1 | 2 | astra-w19 | med | S | [Resource ledger](ResourceLedger2752.md) · ReaderPhysicalEstimate2752 at `95cbbf0fd` · ReaderPhysicalTime2752 at `c696231f7` | shared with sibling under 12.5.3.1 | 6,438,633,472 B · R plus RouteKeyed 21/37 | redo | — | @G3.1 | @G3.1 | @G3.1 | — |
@@ -5046,10 +5046,10 @@ for review and does not authorize spending margin.
 | 12.5.5 | Peak · Interior bill | 12.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` · 314,376,832 B dense payload | 10 GiB per process | not measured | redo | @6.2 | @G5 | @G5 | @G5 | — |
 | 12.5.5.1 | Peak · First profiles | 12.5.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` · H source-matched logs | 10 GiB per process | 6,680,920,064 B · H 42/115 | redo | @6.2 | @G5.1 | @G5.1 | @G5.1 | — |
 | 12.5.5.2 | Peak · Ordinary transitions | 12.5.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` · H source-matched logs | 10 GiB per process | 9,588,834,304 B · H 41/523 | redo | @6.2 | @G5.2 | @G5.2 | @G5.2 | — |
-| 12.5.5.3 | Peak · History, tags and readout | 12.5.5 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` | 10 GiB per process | not measured | redo | @6.2 | @G5.3 | @G5.3 | @G5.3 | — |
+| 12.5.5.3 | Peak · History, tags and readout | 12.5.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · LowBillDimensions2752 at `0c7ff8993` · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · 8.930 GiB | 10 GiB per process | not measured | redo | @6.2 | @G5.3 | @G5.3 | @G5.3 | — |
 | 12.5.6 | Peak · Late bill | 12.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · 6,112 MiB isolated sample | 10 GiB per process | not measured | redo | @6.3 | @G6 | @G6 | @G6 | — |
 | 12.5.6.1 | Peak · Direct | 12.5.6 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · 6,112 MiB pooled sample | 10 GiB per process | not measured | redo | @6.3 | @G6.1 | @G6.1 | @G6.1 | — |
-| 12.5.6.2 | Peak · Incomplete | 12.5.6 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo | @6.3 | @G6.2 | @G6.2 | @G6.2 | — |
+| 12.5.6.2 | Peak · Incomplete | 12.5.6 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · 8.3 GB lane | 10 GiB per process | not measured | redo | @6.3 | @G6.2 | @G6.2 | @G6.2 | — |
 | 12.5.6.3 | Peak · WalkGuardGrid and totals | 12.5.6 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · H source-matched logs | 10 GiB per process | 7,809,499,136 B · H 1/6 | redo | @6.3 | @G6.3 | @G6.3 | @G6.3 | — |
 | 12.5.7 | Peak · Signer | 12.5 | 2 | astra-w23 | low | S | SignerCensusEstimates2752 · bramcohen/w2-a5-census `7d9904a83` | 10 GiB per process | 7,747,715,072 B RSS · 606 matched · SignerCensusEstimates2752 | redo | — | @G7 | @G7 | @G7 | — |
 | 12.5.7.1 | Peak · A5 and lower builders | 12.5.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6,543,245,312 B · R 20/444 | redo | — | @G7.1 | @G7.1 | @G7.1 | — |
@@ -5106,7 +5106,7 @@ for review and does not authorize spending margin.
 | 12.5.9.1.43 | Peak · Aligned load 27, width 64 · 1.6.6.43 | 12.5.9.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · S model, 0 separate processes | 10 GiB per process | not measured | redo | — | @G9.1.43 | @G9.1.43 | @G9.1.43 | — |
 | 12.5.9.1.44 | Peak · Aligned load 28, width 64 · 1.6.6.44 | 12.5.9.1 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · S model, 0 separate processes | 10 GiB per process | not measured | redo | — | @G9.1.44 | @G9.1.44 | @G9.1.44 | — |
 | 12.5.9.2 | Peak · Quiet and guard infrastructure | 12.5.9 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · H source-matched logs | 10 GiB per process | 7,597,490,176 B · H 2/89 | redo | — | @G9.2 | @G9.2 | @G9.2 | — |
-| 12.5.9.3 | Peak · Rim arithmetic | 12.5.9 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo | — | @G9.3 | @G9.3 | @G9.3 | — |
+| 12.5.9.3 | Peak · Rim arithmetic | 12.5.9 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · [ResourceLedger](ResourceLedger2752.md) §Sensitivity checks · 7.076 GiB | 10 GiB per process | not measured | redo | — | @G9.3 | @G9.3 | @G9.3 | — |
 | 12.5.9.4 | Peak · Chain outside Product | 12.5.9 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 11.6 GB · C | redesign | — | @G9.4 | @G9.4 | @G9.4 | — |
 | 12.5.9.5 | Peak · Paired and ordinary | 12.5.9 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · H source-matched logs | 10 GiB per process | 6,653,280,256 B · H 5/743 | redo | — | @G9.5 | @G9.5 | @G9.5 | — |
 | 12.5.9.6 | Peak · Other FinalP and columns | 12.5.9 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.4 GB · C | redo | — | @G9.6 | @G9.6 | @G9.6 | — |

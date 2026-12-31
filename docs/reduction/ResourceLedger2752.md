@@ -261,6 +261,39 @@ This is a break-even calculation. The files differ in imports and
 proof content, so it gives no measured time or RSS for the 53 reader
 files. Recompute after deduplicating actual reachable modules.
 
+## Sensitivity checks
+
+The following estimates fill gaps in the gate rows. Each one tests
+a specified workload. None measures the final submission.
+
+* For rank bridges G1.5, interior history G5.3 and rim arithmetic
+  G9.3, use a nearby H sample in the same allocation family. Multiply
+  the number of R files by elapsed seconds per timed donor file.
+  Carry the donor maximum RSS unchanged for a single job. The
+  arithmetic is 162 × 57.11 / 3, 52 × 2244.04 / 41 and
+  147 × 78.42 / 2 respectively. Donors are G1.3.4, G5.2 and G9.2.
+  File count captures repeated setup. It misses differences in
+  computation and file size, especially for rim arithmetic where
+  S includes far more bytes. Even this model exceeds all three time
+  allocations. Replay remains extra.
+* In the HeavySchedule scenario below, G2 uses 1220 + 9302 + 3238
+  seconds, with largest reported component 6.15 GiB. G2.2 takes
+  results from both of the latter two jobs. Its incremental modeled
+  computation is zero if both tables can be reused, excluding proof
+  wiring. The G2.4 payload of 0.0095 GiB excludes Lean overhead.
+* [AreaBlocks](AreaBlocks2752.md) §6 gives a lane peak of 8.3 GB
+  and similar times for both widths. For G6.2 take 56 × 180 seconds
+  before additional lanes. Treat zero savings as the observed-width
+  scenario and 5040 seconds as an optimistic sensitivity only.
+
+At the root, the window model exceeds the source cap by 18,949,680
+bytes. Even perfect division of the overlapping names' serial time
+between two workers exceeds ten hours by 26,838.5 seconds. This
+assumes unchanged timings on those names. Two simultaneous jobs at
+the C maximum would sum to 31.6 decimal GB or about 29.43 GiB.
+Scheduling, shared pages and the rest of the verifier can change
+that figure. It is a stress case, with no evidence the jobs overlap.
+
 ## Cost and trade register
 
 Read each G number against the matching suffix of census rows 10.7,
@@ -405,14 +438,14 @@ estimate uses the difference 53,042,366 − 52,504,112 from
 | G1.3.20 | Shared bank for load 26 | — | 12288 · S 10770 | 20 · C 161 | 10 target | — |
 | G1.3.21 | Shared bank for load 27 | — | 12288 · S 10770 | 20 · C 150 | 10 target | — |
 | G1.4 | Scalar checks | — | 262144 · S 85428 | 400 · C 8344 | 10 target | 0 μG · fold scalar checks, savings ? |
-| G1.5 | Rank certificates and bridges | — | 655360 · S 897187 | 320 | 10 target | — |
+| G1.5 | Rank certificates and bridges | — | 655360 · S 897187 | 320 · model 3083.94 s | 10 target · model 6.411 GiB | — |
 | G1.6 | FullLow and EBank | — | 1433600 · S 1845398 | 620 · C 2719 | 10 target | — |
 | G1.7 | Dispatch and shared Product lemmas | — | 471040 · S 1128624 | 340 · C 93 | 10 target | — |
-| G2 | Heavy bills | @1.3 | 4718592 | 6900 | 10 target | — |
+| G2 | Heavy bills | @1.3 | 4718592 | 6900 · model 13760 s partial | 10 target · model 6.15 GiB component | — |
 | G2.1 | H3 | @1.3 | 2662400 | 4000 | 10 target | — |
-| G2.2 | H2m | @1.3 | 786432 | 1100 | 10 target | — |
+| G2.2 | H2m | @1.3 | 786432 | 1100 · model shared 9302 + 3238 s | 10 target · model shared 6.15 GiB | — |
 | G2.3 | H2 | @1.3 | 655360 | 1000 | 10 target | — |
-| G2.4 | H1 | @1.3 | 614400 | 800 | 10 target | — |
+| G2.4 | H1 | @1.3 | 614400 | 800 · model 1220 s | 10 target · model 0.0095 GiB payload | — |
 | G3 | Reader and comparisons | — | 2621440 · S 24973 | 2400 · C 672 | 10 target | — |
 | G3.1 | Physical cache and menu | — | 524288 | 490 | 10 target | — |
 | G3.2 | Measure and lookup | — | 524288 | 460 | 10 target | — |
@@ -425,10 +458,10 @@ estimate uses the difference 53,042,366 − 52,504,112 from
 | G5 | Interior bill | @6.2 | 2097152 · S 283189 | 2700 | 10 target | — |
 | G5.1 | First profiles | @6.2 | 786432 | 900 | 10 target | — |
 | G5.2 | Ordinary transitions | @6.2 | 786432 | 1200 | 10 target | — |
-| G5.3 | History, tags and readout | @6.2 | 524288 · S 283189 | 600 | 10 target | — |
+| G5.3 | History, tags and readout | @6.2 | 524288 · S 283189 | 600 · model 2846.10 s | 10 target · model 8.930 GiB | — |
 | G6 | Late bill | @6.3 | 1572864 | 2100 | 10 target | — |
 | G6.1 | Direct | @6.3 | 524288 | 600 | 10 target | — |
-| G6.2 | Incomplete | @6.3 | 786432 | 1200 | 10 target | +27.15 μG / −5040 s / 0 B · D8→16 model |
+| G6.2 | Incomplete | @6.3 | 786432 | 1200 · model 10080 s | 10 target · model 8.3 GB lane | +27.15 μG / −5040 s / 0 B · D8→16 model |
 | G6.3 | WalkGuardGrid and totals | @6.3 | 262144 | 300 | 10 target | — |
 | G7 | Signer | — | 2097152 · S 465981 | 1400 | 10 target | — |
 | G7.1 | A5 and lower builders | — | 917504 | 600 | 10 target | — |
@@ -485,7 +518,7 @@ estimate uses the difference 53,042,366 − 52,504,112 from
 | G9.1.43 | Aligned load 27, width 64 · 1.6.6.43 | — | 2048 | 2 | 10 target | — |
 | G9.1.44 | Aligned load 28, width 64 · 1.6.6.44 | — | 2048 | 2 | 10 target | — |
 | G9.2 | Quiet and guard infrastructure | — | 458752 · S 471373 | 600 | 10 target | — |
-| G9.3 | Rim arithmetic | — | 1048576 · S 7494016 | 1250 | 10 target | — |
+| G9.3 | Rim arithmetic | — | 1048576 · S 7494016 | 1250 · model 5763.87 s | 10 target · model 7.076 GiB | — |
 | G9.4 | Chain outside Product | — | 786432 · S 3067407 | 900 · C 16311 | 10 target | — |
 | G9.5 | Paired and ordinary | — | 786432 · S 3934162 | 900 | 10 target | — |
 | G9.6 | Other FinalP and columns | — | 524288 · S 969669 | 500 · C 375 | 10 target | — |
