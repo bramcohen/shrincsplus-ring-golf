@@ -80,3 +80,9 @@ equations are the corresponding label frame. Thus the left
 loads equal the original left loads. The right loads equal
 the originals on the right and hence zero by LocalSeek.zeros.
 The labels on opposite sides are never equated.
+
+Uniform2752NonceMixedData implements initialization and transport.
+Its imageWord lemma uses the high-memory argument of ReaderPhysicalAcross2752
+at 62e02bb5d on each sign input. It preserves the data image when removing
+the two input writes, so the synthetic input can be fixed independently
+of the physical record. Row extraction and traversal remain separate.
