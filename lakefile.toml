@@ -1991,6 +1991,7 @@ globs = [
   "BuildTrial",
   "ByOwner",
   "CacheBatch2752",
+  "CacheSlices2752",
   "CandidateHonestReadback",
   "CandidateKeygenCharge",
   "CandidateKeygenReadback",
