@@ -3425,6 +3425,7 @@ globs = [
   "HT3WalkJoinOutputReads",
   "HT3WalkJoinPending",
   "HT3WalkJoinRightPtr",
+  "HT3WalkJoinRootControl",
   "HT3WalkJoinSaved",
   "HT3WalkJoinStack",
   "HT3WalkLeafClear",
