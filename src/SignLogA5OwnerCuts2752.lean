@@ -73,7 +73,7 @@ variable {s t : MachineState} {n : ℕ}
 can reach another successful owner return. -/
 structure FinalDry (h : Hash) (s t : MachineState) (n : ℕ) : Prop where
   run : Dry h s t n
-  away : ∀ k, 0 < k → k ≤ n → ∀ l, (Issue.observe image h ownerStop k s).1.pc ≠ resume l
+  away : ∀ k, 0 < k → k ≤ n → ∀ l, (Issue.observe image h ownerStop k s).1.pc ≠ OwnerPath.resume l
 
 theorem FinalDry.refl (h : Hash) (s : MachineState) : FinalDry h s s 0 :=
   ⟨Dry.refl,fun _ a b => False.elim (by omega)⟩
@@ -181,8 +181,8 @@ private theorem cutAt {s : MachineState} {f : Stage} {k : ℕ}
     ∃ t, Dry h s t (k-45) ∧ t.pc = 0x8ce8 ∧ t.getReg .x2 = s.getReg .x2 ∧
       LowerFrame s t ∧ countFrame s t ∧ Kept s t := by
   cases cut with
-  | handler stage pc =>
-    subst stage
+  | handler _ pc =>
+    rw [owner] at pc
     exact ⟨s,Dry.refl,pc,rfl,⟨fun _ _ => rfl,fun _ _ => rfl⟩,fun _ _ => rfl,fun _ _ => rfl⟩
   | zero r pc zero =>
     obtain ⟨l,same⟩ := ownerHeight r owner

@@ -19,7 +19,7 @@ open Scan.TargetStages (S visit model launch ownerStart Covers C R)
 variable {sk : SecretKey} {m : Message} {h : Hash} {p : Place}
   {sa : Salt} {a : BitVec 256} {retained : Place → Bool} {mark : Mark}
 
-open Uniform2752.Digest (Packet layout)
+open Uniform2752.Digest (Packet)
 open Uniform2752.GiveUp.Phys (ReplayFacts)
 
 theorem picked_at (mark : Mark) (p : Place) : ∃ a, pick mark a = some p := by
@@ -27,12 +27,12 @@ theorem picked_at (mark : Mark) (p : Place) : ∃ a, pick mark a = some p := by
     unfold Alias29.rawMass Alias29.multiplicity
     split_ifs <;> decide
   let x : Packet := ⟨p,0,⟨0,bound⟩,(0,0),0,0⟩
-  let y := layout.symm (x,mark x)
+  let y := Uniform2752.Digest.layout.symm (x,mark x)
   refine ⟨y.val,?_⟩
   unfold pick
   rw [dif_pos y.property]
-  change (if (layout y).2 = mark (layout y).1 then some (layout y).1.1 else none) = some p
-  rw [show layout y = (x,mark x) from layout.apply_symm_apply _,if_pos rfl]
+  change (if (Uniform2752.Digest.layout y).2 = mark (Uniform2752.Digest.layout y).1 then some (Uniform2752.Digest.layout y).1.1 else none) = some p
+  rw [show Uniform2752.Digest.layout y = (x,mark x) from Uniform2752.Digest.layout.apply_symm_apply _,if_pos rfl]
 
 def repair (mark : Mark) (a : BitVec 256) (p : Place) : BitVec 256 :=
   if pick mark a = some p then a else Classical.choose (picked_at mark p)

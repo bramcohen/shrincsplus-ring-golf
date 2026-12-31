@@ -81,7 +81,7 @@ theorem ContextFor.childPairFor {D : MenuRelation} [MenuMoves D]
     (matchReady z.hit z.row lo z.before.ports) right
   have tag : (TopHash.header s).toNat % 4096 = 1536 := by
     rw [TopHash.header,l.hit.ptr,header]
-    exact JoinHeaders.residue (JoinHeaders.plan h) hi
+    exact JoinHeaders.residue (JoinHeaders.plan h) hi (by omega)
   rw [eq,answers tag f.left.tree] at two
   have allowed : permitted (.leaf p) (request t) := by
     rw [eq]

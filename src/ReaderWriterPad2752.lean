@@ -48,7 +48,7 @@ theorem At.ofSign {u : Raw sz Bool} (atI : At p t x i u) (sg : IsSign p t x i) :
     ∃ m k, u = Raw.sign m k := by
   obtain ⟨es,rel,e⟩ := atI
   obtain ⟨m,k,es',rel',s⟩ := sg
-  exact ⟨m,k,congrArg (fun z : RunState sz (K × Coord) => z.1.1) (e.symm.trans s)⟩
+  exact ⟨m,k,(Prod.mk.inj (Prod.mk.inj (e.symm.trans s)).1).1⟩
 
 theorem At.block {u : Raw sz Bool} {B : ℕ} (atJ : At p t x j (reads starQuery u B)) :
     At p t x (j+B) u ∧ ∀ b < B, Star p t x (j+b) := by
