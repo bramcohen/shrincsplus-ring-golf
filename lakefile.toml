@@ -7640,6 +7640,7 @@ globs = [
   "Uniform2752InteriorOrderedPool",
   "Uniform2752InteriorOrderedTickets",
   "Uniform2752InteriorSuffix",
+  "Uniform2752InteriorSuffixBlock",
   "Uniform2752InteriorParamAmount",
   "Uniform2752InteriorParamBlock",
   "Uniform2752InteriorParamBook",
