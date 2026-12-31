@@ -103,3 +103,31 @@ qualified names. Do not include the probes in submission size accounting.
 
 Source preservation alone does not establish successful elaboration,
 axiom equality or timing. Those require queue results.
+
+## Memory exposure in the full tree
+
+At 20:51 UTC on 31 December, ten further unsplit low checks had
+recorded peaks above 11 GiB on the int3m trace. The following groups
+each have 64 members. Names omit Uniform2754PairedLowWidthRun and
+Closed2752. These peaks are for individual original jobs.
+
+| Entry | Checks | Peak bytes in order | Outcome |
+|---|---|---|---|
+| 256 | 17B8 | 11920621568 | success |
+| 273 | 16B7,17B7,18B7,19B7 | 14930608128,16303865856,15019868160,15429271552 | success |
+| 290 | 16B6,17B6,18B6,19B6 | 16785899520,18713493504,18598985728,16777691136 | abort |
+| 354 | 15B6 | 16792420352 | abort |
+
+Taking the union of predecessor sets in the Pack41 plan places all
+four entries under 40 of the 41 roots, including SecurityClose2752
+(881 helpers). Uniform2752HeavyBillParts (194 helpers) is the only
+exception. The pilot avoids all four. These failures make a full
+timing run risky even if the pilot passes. The branch retains low16
+as requested. No sum of individual peaks is used to predict a packed
+peak.
+
+The 596 pilot originals all had cached entries in int3n. Int3m had
+593 of them, also cached. No retained fresh successful log matched
+both the original source SHA256 and trace for any of these members
+at 20:40 UTC. Record pilot elapsed time separately from the aggregate
+of process times. A matched speedup comparison requires cold originals.
