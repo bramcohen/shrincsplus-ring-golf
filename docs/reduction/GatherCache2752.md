@@ -47,3 +47,20 @@ theorem packet310_ok (i o : Bool) : agrees 64 1 1 0 i o (packet310 i o) := by
 ```
 
 Only the candidate constructor and import change. The kernel checks all 84 Bool cases against the original get. The change adds 21 times two bytes in constructor names and saves one byte per import, for +36 B relative to the six zero-column repair. Probe Quad31 and Quad36 for censored and completed comparisons, respectively. The original jobs on 4c7caa031 cannot validate this extension.
+
+## Positive columns in rows 4 and 5
+
+Stage 2 high, W22.I28, astra-w22, +72 raw Lean B beyond 660cf97be, 0 incremental μG or CPU credit.
+
+The priority checks passed Quad10 and Quad31. For Quad31 the old result was censored at 3600.08 wall seconds. The changed source completed in 149.19 real and 112.96 CPU seconds with peak RSS 3073097728 B. Each of packet310_ok through packet315_ok used only propext. Quad10 was a cache hit in that job, matching its earlier successful source and trace.
+
+A structural risk remains for rows 4 and 5. The start count s is at least two for rows 0, 1 and 2. Then both low summands vanish and the reserved product vanishes if either of the first two mask bits is set. Otherwise the false role count is zero. Thus for e positive either the reserved product is zero or the low power is zero. The free test can bypass the nested cost sum. Row 3 has s = 1. Rows 4 and 5 have s = 0, so the same forced vanishing argument no longer applies. Also their radix values 1445 and 2025 exceed 255. This predicts risk only, without requiring a time bound or a nonzero assertion.
+
+Use the first argument at (u,b) equal to (16,2) and (16,9), e from 1 to 6 and l from 0 to 6−e. Each tag and Boolean case again uses the same two inputs by substitution. The existing packet410_ok and packet510_ok goals for example remain
+
+```lean
+theorem packet410_ok (i o : Bool) : agrees 16 2 1 0 i o (packet410 i o)
+theorem packet510_ok (i o : Bool) : agrees 16 9 1 0 i o (packet510 i o)
+```
+
+These are 42 additional unchanged theorem statements, each checked on four cases. Relative to 660cf97be the 42 constructor replacements cost 84 B and twelve import changes save 12 B. The two complete rows are independent of one another. Keep the earlier 18 successful positive-column modules untouched.
