@@ -128,3 +128,67 @@ its cap. Sum source and time deltas with the same sign convention.
 A missing time estimate leaves the time comparison open. Peak memory
 still needs per-module checks. This section has no priced buy to fund
 a spend elsewhere.
+
+## Two import changes
+
+Run `python3 -IB docs/reduction/scripts/SignerClosure2752.py --cuts`.
+Add `--paths` to list the affected blobs. This uses the 164 primary
+Lean citations at 8b8208eba, the four signer roots and both security
+roots, taking the cited version of SignLogA5Returns2752. The static
+union has 11885 modules. The 485 unresolved import names stay the
+same through both changes. This is an estimate on a mixed source
+graph, conditional on those missing sources and other suppliers
+requiring no removed imports. It is not a checked release manifest.
+
+| Row | Direction | Δ μG | Gross B removed | Added allowance B | Δ B | Δ s credited | Risk |
+|---|---|---:|---:|---:|---:|---:|---|
+| 7.8.5.5.12.15 | spend | 0 | 1269041 | 4096 | −1264945 | 0 | medium |
+| 7.6.4 | spend | 0 | 24510 | 4096 | −20414 | 0 | medium |
+
+### Direct refusal
+
+At 7861ba0a8 SignDirectList2752 uses two paths. The physical
+SignLogRowLimits2752 and SignLogCapGate2752 need the generic one.
+Keep listSeries, matchOffer, strictHit, hit_offer and refusal. The
+old owner_refusal specialization to gate, screenedRanks and offer
+has no other source reference in that tree. Keep it with the old
+owner development outside the submission.
+
+Replace the import of Uniform2752OwnerStops by Uniform2752CarryPath
+and Alias29Refusal and keep Uniform2752MaskRows. Move only
+exhausted_eq_lost from Uniform2752OwnerStops lines 148–190 into the
+light import path. This induction uses the Visit, Decision and
+exhausted definitions plus lost. The tape index after a cons is
+Fin.succ. In the issue branch the gate is true, in the retry branch
+only the offer is true and k decreases, and in the skip branch both
+are false and the budget is unchanged. The unitPolicy.step_accept
+argument already in refusal supplies all three cases. There is no
+use of the owner-specific signer_hdec in this proof. Preserve the
+old theorem name and have the old owner module import its extraction
+if both are built. Check downstream unqualified names for reliance
+on transitive opens or instances when rebuilding.
+
+The single removed edge disconnects 236 modules, including the Sr
+proofs. This avoids a supplier addition. Do not subtract it from
+the current two-root S estimate without checking the merged graph.
+
+### Ordered call prefix
+
+Move calls_split and CallTrace.of_run at HT3LaunchImageCalls lines
+17–65 into a small module importing HT3LaunchCallTrace. Its proof
+splits the interpreter at an unfinished prefix and substitutes the
+state equality from Runs at fuel zero. It needs no AfterAppend
+witness. Change the imports in Uniform2752KeygenPrefix,
+SignLogA5TraceBound2752 and SignLogHT3LeafPart2752 together. Retain
+HT3FirstEntry2752 and HT3Descent2752 explicitly for the keygen
+call. Keep the original readout results off this path and import
+the new module from their file if they remain in use elsewhere.
+
+The two security roots alone at 9b5586cc3 would lose 99 modules
+and 530266 gross bytes. With the signer present count just five
+modules, namely HT3LaunchImageCalls, HT3LaunchAfterAppendCalls,
+HT3LaunchAfterAppendLoaded2752, HT3LaunchAfterAppend2752 and
+HT3LaunchRefill1282752. Count this saving once across 1.4 and 7.6.
+Neither cut changes SignImage2752 or the literal HT row lists.
+The script checks the two changes sequentially. Recompute on the
+union with other owners before combining. No timing is promised.

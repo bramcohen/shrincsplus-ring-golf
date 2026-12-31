@@ -65,16 +65,17 @@ def measurements(closure, files, folder):
     return times, rss
 
 
-def census(files, excluded, get, walk, roots):
+def census(files, excluded, get, walk, roots, cuts=False):
     """Static source projection. Pin the original table so later rows cannot change it."""
     import collections
-    rows = git('show', 'ca560c8be:docs/reduction/StepCensusA52752.md')
+    pin = '8b8208eba' if cuts else 'ca560c8be'
+    rows = git('show', pin + ':docs/reduction/StepCensusA52752.md')
     refs = collections.defaultdict(set)
     for line in rows.splitlines():
         if line.startswith('| 7') and '.lean' in line.split('|')[8]:
             _, ref, path, *_ = line.split('|')[8].split()
             assert path.endswith('.lean')
-            refs[path[:-5]].add(ref)
+            refs[path[:-5]].add('5f12e83796' if ref == '5f12e8379' else ref)
     revisions = [BASE, '5f12e83796', WALK, 'd4afffb0a', 'ccebffd66', '86debc546',
                  '06ca3c7e4', '9b5586cc3']
     trees = {r: sources(r) for r in revisions}
@@ -88,7 +89,7 @@ def census(files, excluded, get, walk, roots):
             print("conflicting citations", m, *sorted(cited))
         origin[m] = next(r for r in revisions if r in cited)
     for m in trees[revisions[1]]:
-        if m.startswith('SignLogA5'):
+        if m.startswith('SignLogA5') and (not cuts or m not in refs):
             origin[m] = revisions[1]
     files.clear()
     files.update({m: trees[r][m] for m, r in origin.items()})
@@ -97,6 +98,8 @@ def census(files, excluded, get, walk, roots):
     for m, cited in refs.items():
         if all(files[m] != trees[r][m] for r in cited):
             print('overrides citation', m)
+    if cuts:
+        return set(roots).union(refs, [SECURITY, 'SecurityBands2752'])
     security, holes = walk([SECURITY])
     base_holes = holes & excluded.keys()
 
@@ -214,6 +217,37 @@ def ledger(extra, files, get, roots, folder):
                   rss.get(m, '?'), sep='\t')
 
 
+def cuts(files, excluded, get, walk, redirects):
+    """Sequential import substitutions. Keep all direct evidence and both security roots."""
+    roots = census(files, excluded, get, walk, (ENTRY, *FLOOR, LOCAL), cuts=True)
+    original, gaps = walk(roots)
+    print('baseline', len(original), 'unresolved', len(gaps))
+    current = original
+    for title, old, new, callers, needed in [
+        ('list', 'Uniform2752OwnerStops', 'Uniform2752CarryPath',
+         {'SignDirectList2752'}, {'Alias29Refusal'}),
+        ('calls', 'HT3LaunchImageCalls', 'HT3LaunchCallTrace',
+         {'Uniform2752KeygenPrefix', 'SignLogA5TraceBound2752', 'SignLogHT3LeafPart2752'},
+         {'HT3FirstEntry2752', 'HT3Descent2752'}),
+    ]:
+        actual = {m for m in current if old in get(m)[1]}
+        if callers != actual:
+            raise ValueError((old, sorted(actual)))
+        for m in callers:
+            redirects[m, old] = new
+        roots.update(needed)
+        kept, now = walk(roots)
+        if now != gaps or kept - current or old in kept:
+            raise ValueError((title, sorted(now ^ gaps), sorted(kept - current)))
+        removed = current - kept
+        gross = sum(get(m)[0] for m in removed)
+        print(title, len(removed), 'gross', gross, 'net', gross - 4096)
+        if '--paths' in sys.argv:
+            for m in sorted(removed):
+                print(title, m, files[m], get(m)[0], sep='\t')
+        current = kept
+
+
 def inventory():
     table = csv.DictReader(io.StringIO(git('show', BASE + ':tables/EXCLUDED.csv')))
     excluded = {r['module']: int(r['bytes']) for r in table}
@@ -259,6 +293,10 @@ def inventory():
                   len(tables), sum(excluded[m] for m in tables), len(missing))
             return missing
 
+        if sys.argv[1:2] == ['--cuts']:
+            cuts(files, excluded, get, walk, redirects)
+            reader.stdin.close()
+            return
         if sys.argv[1:2] == ['--census']:
             extra = census(files, excluded, get, walk, (ENTRY, *FLOOR, LOCAL))
             if len(sys.argv) >= 3 and sys.argv[2] != '--paths' and '--ledger' not in sys.argv:
