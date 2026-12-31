@@ -57,7 +57,7 @@ for filename,digest in [
 with (job / 'MANIFEST.tsv').open() as f:
     manifest = {r['module']:r for r in csv.DictReader(f, delimiter='\t')}
 out = (job/'build.out').read_text()
-failed = dict(re.findall(r'^(\w+) rc (\d+) ',out,re.M))
+failed = dict(re.findall(r'^(\w+) rc (-?\d+) ',out,re.M))
 measured = {}
 for log in job.glob('*.log'):
     n = log.stem

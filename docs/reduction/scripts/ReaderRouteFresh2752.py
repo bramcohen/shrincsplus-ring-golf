@@ -30,7 +30,7 @@ for suffix, (probes, members) in zip('mn', groups):
     with (job / 'MANIFEST.tsv').open() as f:
         rows = {r['module']:r for r in csv.DictReader(f, delimiter='\t')}
     out = (job / 'build.out').read_text()
-    codes = dict(re.findall(r'^(\w+) rc (\d+) ', out, re.M))
+    codes = dict(re.findall(r'^(\w+) rc (-?\d+) ', out, re.M))
     for n in members:
         assert rows[n]['trace']==base['sources'][n][0]['trace']
         states[n].append(rows[n]['state'])
