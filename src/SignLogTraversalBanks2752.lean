@@ -17,7 +17,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-open HT3.Launch (Loaded)
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
@@ -69,19 +68,19 @@ theorem WalkWrites.preserve (path : WalkWrites r s) (init : Pool r) :
     exact ⟨step.1,ih.2.trans step.2⟩
 
 theorem WalkWrites.afterHeap (path : WalkWrites s t)
-    (a : Loaded .sign h seed ra sp r) (heap : Heap r s c st cur) :
+    (a : HT3.Launch.Loaded .sign h seed ra sp r) (heap : Heap r s c st cur) :
     BankFrame r t :=
   (heap.bankFrame a).trans (path.preserve (heap.pool a)).2
 
-theorem WalkWrites.fromSeek (path : WalkWrites r t) (a : Loaded .sign h seed ra sp r) :
+theorem WalkWrites.fromSeek (path : WalkWrites r t) (a : HT3.Launch.Loaded .sign h seed ra sp r) :
     BankFrame r t := path.afterHeap a (HT3.Launch.Layout.walkHeap a)
 
-theorem WalkWrites.copied (path : WalkWrites r t) (a : Loaded .sign h seed ra sp r)
+theorem WalkWrites.copied (path : WalkWrites r t) (a : HT3.Launch.Loaded .sign h seed ra sp r)
     (boot : StartupBanks r) (done : HT3.Root.Copied t u i j) : StartupBanks u :=
   boot.move ((path.fromSeek a).trans fun q lo _ => done.prior q (by omega))
 
 theorem WalkWrites.saved {m n : Nat} {src : Nat → Word} (path : WalkWrites r t)
-    (a : Loaded .sign h seed ra sp r) (boot : StartupBanks r)
+    (a : HT3.Launch.Loaded .sign h seed ra sp r) (boot : StartupBanks r)
     (hit : HT3.Root.Accepted t u 0x1010 m n i j)
     (done : Signer.SaveTop.Done (u.setPC 0x1018) v src) : StartupBanks v := by
   apply boot.move

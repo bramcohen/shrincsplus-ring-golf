@@ -53,6 +53,7 @@ theorem descend (h : Hash) (k : Nat) (hk : k ≤ 44) (r : Start d (k+1) s)
     rw [blocks]
     refine ⟨t,(a.trans b).weaken ?_,pt,rt,f.trans g⟩
     unfold allowance
+    rw [show k + 1 + 1 = k + 2 from rfl]
     omega
 
 #print axioms one_row

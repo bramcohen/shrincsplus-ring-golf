@@ -304,13 +304,12 @@ theorem walk_to_scan_writes (seek : CodeAt im b TopSeek.code)
 end
 
 section
-open HT3.Launch (Loaded)
 open HT3.Launch.Layout (walkStart walkCapacity walkHeap walkRegisters walkShape
   initialCount initialStep start roundtrip)
 open HT3.Frames (addr capacity)
 variable {im : Image} {r : MachineState} {seed : BitVec 128} {ra sp : Word} {h : Hash}
 
-theorem loaded_used (a : Loaded .sign h seed ra sp r) {j : Nat} (lo : 2 ≤ j) (hi : j < 824) :
+theorem loaded_used (a : HT3.Launch.Loaded .sign h seed ra sp r) {j : Nat} (lo : 2 ≤ j) (hi : j < 824) :
     TopBatch.read r (node j + 52) = start j + 64 * capacity j := by
   obtain ⟨_,_,u,_,_,_,_,_,_,_,_,record,par⟩ := a.trace
   obtain ⟨orig,v,init,mem⟩ := record.snapshot.init
@@ -334,7 +333,7 @@ theorem loaded_used (a : Loaded .sign h seed ra sp r) {j : Nat} (lo : 2 ≤ j) (
   rw (config := { transparency := .default }) [fields.used,outputWord,roundtrip (by omega)]
   rw [HT3.Frames.w,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
 
-theorem loaded_outs (a : Loaded .sign h seed ra sp r) : Outs r := by
+theorem loaded_outs (a : HT3.Launch.Loaded .sign h seed ra sp r) : Outs r := by
   have pool := (walkHeap a).pool a
   constructor
   · intro j lo hi
@@ -358,7 +357,7 @@ theorem loaded_outs (a : Loaded .sign h seed ra sp r) : Outs r := by
     rw [walkStart a (by omega) hi, walkCapacity lo]
     exact (allocation hi).2.trans (by decide)
 
-theorem loaded_free (a : Loaded .sign h seed ra sp r) : ¬ Written r 0xb2000 := by
+theorem loaded_free (a : HT3.Launch.Loaded .sign h seed ra sp r) : ¬ Written r 0xb2000 := by
   rintro (port | ⟨j, _, hi, eq | eq⟩ | ⟨j, lo, hi, bounds⟩)
   · exact (by unfold portArea; decide : ¬ portArea 0xb2000) port
   · have e := congrArg BitVec.toNat eq
@@ -379,7 +378,7 @@ theorem walk_loaded_writes (seek : CodeAt im 0x5a3c TopSeek.code)
     (twins : CodeAt im (TopSeek.loc 0x5a3c 65 + 308) TopTwins.code)
     (batch : CodeAt im (TopSeek.loc 0x5a3c 159) TopBatch.code)
     (comb : HT3.Matched.Blocks im 0x5808) (ret : TopCall.Code im 0x5808)
-    (a : Loaded .sign h seed ra sp r) :
+    (a : HT3.Launch.Loaded .sign h seed ra sp r) :
     LiveSegment im h (AtScanOrReturned 0x5808 ra r) r 132938 3674825977 := by
   obtain ⟨x4, x6, x7, ports, _, _⟩ := walkRegisters a
   refine walk_to_scan_writes (c₀ := initialCount) (st₀ := initialStep)

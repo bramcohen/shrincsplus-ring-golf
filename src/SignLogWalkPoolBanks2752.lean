@@ -7,7 +7,6 @@ namespace Alias29.U2752.SignerLog.HT3Walk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open HT3.Launch (Loaded)
 open HT3.Launch.Layout (start mono last walkShape walkStart list_word roundtrip)
 open HT3.Frames (capacity addr)
 open TopBatch (read)
@@ -56,7 +55,7 @@ theorem stopWord (j : Nat) :
   rw [show start j + 68 * capacity j = start j + 64 * capacity j + capacity j * 4 by omega]
   simp only [HT3.Frames.w,BitVec.shiftLeft_eq_mul_twoPow,BitVec.ofNat_add,BitVec.ofNat_mul] <;> rfl
 
-theorem Heap.pool (heap : Heap r s c st cur) (a : Loaded .sign h seed ra sp r) :
+theorem Heap.pool (heap : Heap r s c st cur) (a : HT3.Launch.Loaded .sign h seed ra sp r) :
     Pool s := by
   intro i lo hi
   refine ⟨(readStart s hi).trans ((heap.start i (by omega) hi).trans
