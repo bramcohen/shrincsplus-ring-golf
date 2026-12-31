@@ -4,7 +4,7 @@ Start from [FullRoute](FullRoute2752.md) after the Walk and execution changes. T
 following as targets for new Lean source, including helper imports
 and axiom queries. The conditional saving is 694076 bytes if every
 target holds and all required dependencies are already allocated.
-That scenario still exceeds 32 MiB by 860107 bytes. No change to
+That scenario still exceeds 32 MiB by 861976 bytes. No change to
 FullRoute, μG or time is booked here.
 
 | Section | Rows | Forecast B | Ceiling B | Difference B |
@@ -65,7 +65,7 @@ verifying the full import closure.
 
 Run `python3 -I -B docs/reduction/scripts/ShellInterfaces2752.py`
 against this census. Seven lines, SHA256
-`b7c8c98aa7e842f49eda8939e870169b73499dd09dc70aea35706abe6b9ec136`.
+`3a0f8bdbccde3d0ffac853769a5e397f94453fb660365c7895279e80ead3c78a`.
 
 ## Partial raw measurements
 
@@ -85,28 +85,30 @@ elsewhere and do not imply linked savings. All ceilings still apply.
 | 5.7 | 40,521 | 479 | through e4b11afe7 |
 | 5.8 | 4,628 | 21,372 | 3d72564d9 |
 | 5.9 | 4,106 | 7,894 | ef8f0414e |
-| 5 ranks and observations | 191,798 | pooled | e4b11afe7 to 2006cacb9 |
-| 5 traced comparison | 285,168 | pooled | 5a722ceb2 to b43b3f1af |
-| 5 shared | −14,444 | pooled | Four identical deltas, charged once |
+| 5 ranks and observations | 191,886 | pooled | e4b11afe7 to 5748845e0 |
+| 5 traced comparison | 291,829 | pooled | 5748845e0 to f5eb03ca3 |
 | 9 | 3,379 | 61,621 | 48f281f1c |
-| Partial total | 581,390 | −29,390 | Already over all ceilings combined before section 2 |
+| Partial total | 602,583 | −50,583 | Already over all ceilings combined before section 2 |
 
 The first line includes the 35 byte reduction in ReaderMeasureDescent
 against 09fb8e3a4 for reusing the existing carry. The owner and
 measure stacks themselves must be retained separately. Section 5.7
 includes both catalog helpers exactly once and excludes an unrelated
 30 byte cleanup. The first six section 5 entries total 90,444 of 145,000.
-Four files occur in both increments. The before and after blobs agree
-across the two branches. Deduct the difference 22,295 minus 7,851
-once for ReaderPhysicalExit2752, ReaderPhysicalReturn2752,
-Uniform2752NonceEndpointControl and Uniform2752NonceMixedPeer. Charge the later ranks, observations,
+The second tree now includes the rank work. Take the difference
+between the two tips on 76 files. Both tips include the namespace
+fix. Add the rank increment once. The sum is the single difference
+of 483,715 from e4b11afe7 to f5eb03ca3. No separate overlap
+deduction remains. The direct release and tape files in 5.8–9 are
+absent from this tree and still charged separately. Charge the later ranks, observations,
 traced receipt and comparisons in full, including the ordered lookup
-and the payment changes. This puts section 5 at 552,966 raw bytes,
-407,966 over target and 264,292 above the FullRoute forecast even
+and the payment changes. This puts section 5 at 574,159 raw bytes,
+429,159 over target and 285,485 above the FullRoute forecast even
 before the remaining physical witnesses.
+At the other original forecasts this makes the gap 1,841,537 B.
 If the other targets hold and section 5 stops here, the gap becomes
-1,268,073 B. Adding the optional [mask permutation](MaskPermutation2752.md)
-at 0ed8bff50 costs 4,625 B and raises that gap to 1,272,698 B.
+1,291,135 B. Adding the optional [mask permutation](MaskPermutation2752.md)
+at 0ed8bff50 costs 4,625 B and raises that gap to 1,295,760 B.
 This still needs a physical proof of pooled stability. Do not assume this is a final cost. Reconcile shared
 payment work with its producer allocation and measure the integrated
 imports. No unmeasured row is certified to fit.

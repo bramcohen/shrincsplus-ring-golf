@@ -1,12 +1,12 @@
 # Full route after the nine fold trials
 
-**The current conditional route is 35,108,615 B, or 1,554,183 B over
+**The current conditional route is 35,110,484 B, or 1,556,052 B over
 32 MiB.** Meeting every original [FoldPlan](FoldPlan2752.md) target
 would still leave 6,164,407 B to save. With the measured source substitutions
 below, matching the accepted shell would put this scenario
-1,554,145 B under the gate. That would require replacing the entire
-6,417,219 B reduction shell by 3,308,891 B. The unwritten section
-targets alone leave a gap of 860,107 B.
+1,553,179 B under the gate. That would require replacing the entire
+6,418,122 B reduction shell by 3,308,891 B. The unwritten section
+targets alone leave a gap of 861,976 B.
 
 [Owner inventory](OwnerInventory2752.md) checks the d92a4a6c3 landing.
 Of 332 additions outside its combined test roots, 239 remain charged
@@ -40,12 +40,12 @@ column measures a linked submission.
 | Other few-time proofs | 6,562,741 | 5,928,464 | 6,562,741 | Outside ledger, Concrete and Dated, including 1,367,676 unwritten |
 | Shared fold proofs | 0 | 272,971 | 272,971 | New allowance counted once |
 | Tree and search | 3,955,236 | 1,662,690 | 3,955,236 | Mask core, low runs, Diff and scan |
-| Programs | 11,176,301 | 10,552,898 | 11,176,301 | Frame, word, leaf and image substitutions |
-| Reduction shell | 7,299,387 | 6,417,219 | 7,299,387 | Shell trials including 1,246,076 unwritten |
+| Programs | 11,176,301 | 10,553,864 | 11,176,301 | Frame, word, leaf and image substitutions |
+| Reduction shell | 7,299,387 | 6,418,122 | 7,299,387 | Shell trials including 1,246,076 unwritten |
 | Support | 950,431 | 600,607 | 950,431 | Word, leaf and Alias checks |
 | Assembly | 161,129 | 161,129 | 161,129 | Includes allowances |
-| **Full route** | **58,155,384** | **35,108,615** | **39,718,839** | Conditional |
-| **Above 33,554,432** | **24,600,952** | **1,554,183** | **6,164,407** | Conditional |
+| **Full route** | **58,155,384** | **35,110,484** | **39,718,839** | Conditional |
+| **Above 33,554,432** | **24,600,952** | **1,556,052** | **6,164,407** | Conditional |
 
 ## Conditional changes since the first four designs
 
@@ -319,6 +319,13 @@ for the displaced proofs. No credit for the header trial or removing the conflic
   in Programs by 6,998 plus 13,057 and six import bytes. Check
   both execution paths. The general modules must remain off the
   timed verifier path.
+* [Archive provider](OwnerCompletenessAudit2752.md) 5ea7ad0ca adds
+  966 in Programs for SignLogRetainedResume2752. SignLogA5History2752
+  uses ArchiveAt. Keep this charge until the combined closure confirms
+  that another allocation already includes the provider.
+* [Source repairs](SourceNormalization2752.md) e1a7cf9c0 reserves
+  903 more in Reduction. Take the full raw increments of 9, 31,
+  33, 179 and 651 over 9526854db in note order pending validation.
 * [Walk default](WalkMeasured2752.md) 9526854db removes 62,717
   other few-time and 64,346 reduction bytes after ResidualImports.
   In other few-time proofs also replace the 2,864 client by 3,295.
@@ -350,13 +357,13 @@ graph](PrivateReach2752.md). Only a fresh reachable closure can price
 their incremental contribution. No separate cut for old profile
 literals, Fusion, selection witnesses, minification or pruning is added.
 Holding Chain instead of assuming its design allowance raises the
-current gap to 5,515,440 B. Spending the unused Front allowance would
+current gap to 5,517,309 B. Spending the unused Front allowance would
 add another 144,995 B. Compare [roles](RoleComparison2752.md) on the
 same basis before replacing the shell figure.
 
 Run `python3 -I -B docs/reduction/scripts/FullRoute2752.py`. The 19
 lines have SHA256
-`98ed111778d23aace5040050d435b63147426480a32e1da1b5f6cdb458109db0`.
+`f72f50efd5d08cef040b5febd5d95ed05c8611ee9a16a9d8510edb3e02ac4553`.
 With the Git trees present, append `--recount` for Int3 or
 `--recount --int3b` for the subsequent 86 additions and 13 edits.
 Use `--recount --int3c` for c1134dff0, changing only the scalar E
