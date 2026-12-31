@@ -198,7 +198,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | class | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|
-| 1 | Supply Alias29.U2752.images2752_security with no remaining named inputs | 0 | 3 | W23 | high | L | [RootWitness](RootWitness2752.md) conditional assembly from §§1.1–1.7, low and high caps 10375 and 713.58 μG, see §§3 and 6 for remaining inputs | proof | — | @G0 | @G0 | @G0 | — |
+| 1 | Supply Alias29.U2752.images2752_security with no remaining named inputs | 0 | 3 | W23 | high | L | [RootWitness](RootWitness2752.md) conditional assembly from §§1.1–1.7, low and high caps 10375 and 713.58 μG, see §§3 and 6 for remaining inputs · [RootApplication2752](RootApplication2752.md) on planned SignerLog image | proof | — | @G0 | @G0 | @G0 | — |
 | 1.1 | Choose a reader separately for every admissible a and Q from the inhabited physical construction | 1 | 4 | W23 | high | L | [RootWitness](RootWitness2752.md) · AuditRootWitness2752 at `d219d3aa2` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1 | Construct Reader2752 from the stated row, panel, grid and transfer premises by physicalReader | 1.1 | 5 | W23 | med | M | Uniform2752ReaderPhysical.physicalReader | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 1.1.1.1 | Use not_lt.mp hs on the large branch to supply 380724 ≤ Q | 1.1.1 | 5 | W23 | low | S | Uniform2752SecurityImages2752.security_images2752 lines 155–160 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -5357,7 +5357,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 479 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 481 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5844,3 +5844,5 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.57 | SmallReplay signed 128/160-bit evaluation with W19.54–56 | neutral | 0 | 15000 | 0 | med | proposed | W19 · ReaderTradeCensus2752 a86fa4d06 |
 | W21.83 | Extend Product to ten and nine cells after W21.82 · memory pilot required | neutral | 0 | 12000 | −500 | high | proposed | W21 · ReaderTen2752 3e892d9cb |
 | W19.58 | Alias29Bundle safe constructors conditional on retaining SizeBundle · minifier overlap | neutral | 0 | −7000 | 2 | med | proposed | W19 · ReaderTradeCensus2752 d313fae00 |
+| W21.84 | Combine widened Product runs after W21.83 with cap 22 contracts | neutral | 0 | 18000 | −600 | high | proposed | W21 · ReaderNineteen2752 ff1d7f888 |
+| W17.ET | Exact tree at rank three replaces K2R/FH/CS | neutral | 0 | 20000 | −7.228 | high | proposed | W17 · ExactTree2752 c39688a00 |
