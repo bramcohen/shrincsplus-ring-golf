@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 532. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (144), 5 (374), 6 (7). Risk low (215), med (254), high (63).
+Total 535. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (145), 5 (376), 6 (7). Risk low (215), med (256), high (64).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -426,6 +426,8 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.8.5.5.12.17 | Derive the upper status from the answer and decode table | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 61835d698 SignLogOfferBody2752.lean | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +205 B · three offer pin corrections and diagnostics c93f8e18a |
 | 7.8.5.5.12.17.1 | Qualify upper-offer frame preservation through ordinary and decision returns | 7.8.5.5.12.17 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 61835d698 SignLogOfferDecision2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.17.2 | Decrement the lower callback slot count using the explicit slot definition | 7.8.5.5.12.17 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 61835d698 SignLogOfferEnd2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.8.5.5.12.17.3 | Check the stop condition on the actual division slice | 7.8.5.5.12.17 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 42d70567f SignLogOfferDivide2752.lean | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +487 B · five offer slice corrections and diagnostics 91f803db2 |
+| 7.8.5.5.12.17.4 | Check the stop condition on the actual half decode slice | 7.8.5.5.12.17 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 42d70567f SignLogOfferHalf2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.18 | Derive the owner status from the answer and owner table | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerBody2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.19 | Obtain an upper selection or Again with the updated pad and slot bounds | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWin2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.20 | Iterate the ordered upper callbacks through a winning prefix | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWalk2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
@@ -585,8 +587,9 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.10.2.2 | Compare observed incomplete run duration with 36000 seconds | 7.10.2 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.3 | Sum 607 matching durations in the projected increment and count missing observations | 7.10.2 | 4 | w2 | low | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −4.45 s / +6144 B · skip packed blocks before decoding signer windows, high timing risk 4ceeb2c18 |
 | 7.10.2.4 | Price a common pointer induction over distinct lower and heap capacity schedules | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census 4592acc71 SignerSpecialize2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −15.21 s / +2048 B · range induction pilot target only 4592acc71 |
-| 7.10.2.5 | Measure partial signer proof cost beyond the 117 launches on 533 matched service outputs | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census c93f8e18a SignerTiming2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / +2552.07 s / 0 B · partial CPU scenario beyond group launches c93f8e18a |
+| 7.10.2.5 | Measure partial signer proof cost beyond 117 launches on 823 matched service outputs | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census 91f803db2 SignerTiming2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / +4654.12 s / 0 B · wide partial CPU beyond group launches 91f803db2 |
 | 7.10.3 | Check every module within 24 GiB | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.1 | Check per-module peaks on the integrated run using the available signer RSS estimates | 7.10.3 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final peaks searched, none) | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.2 | Compare the available maximum resident set measurements with 25769803776 bytes | 7.10.3 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.3 | Check the maximum of 616 sampled peaks in the projected increment | 7.10.3 | 4 | w2 | low | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7 | @G7 | @G7 | — |
+| 7.10.3.4 | Describe the largest memory measurements among 823 timed signer modules | 7.10.3 | 4 | w2 | high | S | bramcohen/w2-a5-census 91f803db2 SignerTiming2752.md | — | @G7 | @G7 | @G7 | — |
