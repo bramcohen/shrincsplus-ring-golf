@@ -42,7 +42,7 @@ new manifest without repeating the selection.
 
 ## Reproduction
 
-Run `python3 -I -B docs/reduction/scripts/ResidualProof2752.py PROJECTION --list`.
+Run `python3 -I -B docs/reduction/scripts/ResidualProof2752.py PROJECTION SNAPSHOTS --list`.
 There are 2509 eligible files. The six passes give counts
 211, 51, 23, 9, 3, 2 and byte estimates 74811, 20345, 8836,
 5047, 1507, 657. Total 299 candidates in 185 modules, 111203 B.
@@ -56,3 +56,5 @@ every numbered line from the list above. This leaves 5408 labels
 and 83428 same-file bytes, of which 41714 are credited. Digest
 70b4a635451a064fcb3a1ac4f5847ede92e51c85211aee426384af8171b0a7d7.
 No other name, binder or qualification cut is included here.
+
+SNAPSHOTS contains one directory per revision, each containing its src folder. Use cae8a714ff, 6263f64d0, 315d20a4c, 339386afd, 11712f7af and a2a21a3d0.

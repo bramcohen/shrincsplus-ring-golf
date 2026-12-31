@@ -2,7 +2,6 @@
 from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
-import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools'))
@@ -16,22 +15,18 @@ redirect = {'Uniform2752OwnerStops': 'Uniform2752CarryPath',
             'HT3LaunchImageCalls': 'HT3LaunchCallTrace',
             'Uniform2752JoinLeafDet': 'Uniform2752JoinLeafBuild'}
 edges, sizes, source = {}, {}, {}
-with subprocess.Popen(['git','cat-file','--batch'],
-                      stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
-    for line in lines:
-        role, m, h, b = line.decode().split()
-        if role == 'extra':
-            continue
-        proc.stdin.write((h+'\n').encode())
-        proc.stdin.flush()
-        assert proc.stdout.readline().split() == [h.encode(), b'blob', b.encode()]
-        sizes[m] = int(b)
-        source[m] = proc.stdout.read(int(b)).decode()
-        imports = header_imports(source[m])
-        assert proc.stdout.read(1) == b'\n'
-        edges[m] = {redirect.get(i,i) for i in imports}
-    proc.stdin.close()
-assert proc.returncode == 0
+from hashlib import sha1
+blobs = Path(sys.argv[2])
+for line in lines:
+    role, m, h, b = line.decode().split()
+    if role == 'extra':
+        continue
+    data = (blobs / h).read_bytes()
+    assert len(data) == int(b)
+    assert sha1(f'blob {b}\0'.encode() + data).hexdigest() == h
+    sizes[m] = int(b)
+    source[m] = data.decode()
+    edges[m] = {redirect.get(i,i) for i in header_imports(source[m])}
 for v in edges.values():
     v.intersection_update(sizes)
 

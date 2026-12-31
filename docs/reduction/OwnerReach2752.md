@@ -42,8 +42,8 @@ bound since real replacements can have positive cost and imports.
 At SignerBoundary2752 revision 90c049b9e capture the full stdout
 from SignerClosure2752.py with --cuts --boundary S --manifest.
 Pass the output file to
-`python3 -I -B docs/reduction/scripts/OwnerReach2752.py` in a
-repository with the pinned objects. The script checks the manifest
+`python3 -I -B docs/reduction/scripts/OwnerReach2752.py manifest BLOBS` with
+one raw file per owner or four entry in BLOBS, named by its Git blob ID. The script checks the manifest
 digest, reads the headers, reapplies the three redirects and
 restricts edges to the four-root union. O, B, F and L denote
 SignLogOwnerComplete2752, SignLogBootComplete2752,

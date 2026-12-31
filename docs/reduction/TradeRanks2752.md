@@ -236,7 +236,7 @@ cannot be claimed from a design that already uses those tightenings.
 | 7.10.1.10 | retain completeness for reader and certificate 090ff7f46 | 0 | 0 |
 | 7.10.1.11 | upper proof already shared 090ff7f46 | 0 | 0 |
 | 7.10.1.17 | decline model change for 9296 B gross 3cf2c5338 | 0 | 0 |
-| 7.10.2.5 | partial CPU scenario beyond group launches c93f8e18a | 0 | -2,552.07 |
+| 7.10.2.5 | wide partial CPU beyond group launches 91f803db2 | 0 | -4,654.12 |
 | V1 | 81 files in 1 batches | 0 | 460.8 |
 | V3 | 81 files in 3 batches | 0 | 449.28 |
 | V9 | 81 files in 9 batches | 0 | 414.72 |
@@ -245,6 +245,7 @@ cannot be claimed from a design that already uses those tightenings.
 | Vwide | Wider CopyHigh cut | 0 | 258.01 |
 | Vrow | Closed form for Forward.unpack_row | 0 | 3.61 |
 | 7.8.5.5.12.17 | three offer pin corrections and diagnostics c93f8e18a | -205 | 0 |
+| 7.8.5.5.12.17.3 | five offer slice corrections and diagnostics 91f803db2 | -487 | 0 |
 | 7.10.2.4 | range induction pilot target only 4592acc71 | -2,048 | 15.21 |
 | H565 | 565 sweep brackets | -4,096 | 123 |
 | 7.10.2.3 | skip packed blocks before decoding signer windows, high timing risk 4ceeb2c18 | -6,144 | 4.45 |

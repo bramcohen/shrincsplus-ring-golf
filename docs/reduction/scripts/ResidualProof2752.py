@@ -4,7 +4,6 @@ import csv
 from hashlib import sha256
 from pathlib import Path
 import re
-import subprocess
 import sys
 
 revs = ('cae8a714ff','6263f64d0','315d20a4c','339386afd','11712f7af','a2a21a3d0')
@@ -16,28 +15,20 @@ ident = re.compile(r"[A-Za-z_][A-Za-z_0-9']{4,}")
 decl = re.compile(r"^theorem ([A-Za-z_][A-Za-z_0-9']{4,})(?=\s|:).*?(?=^\S|\Z)",re.S|re.M)
 
 
-def tree(ref):
-    data = subprocess.check_output(['git','ls-tree','-l',ref+':src'],text=True)
-    for line in data.splitlines():
-        meta,p = line.split('\t')
-        if p.endswith('.lean'):
-            yield p[:-5],int(meta.split()[3]),meta.split()[2]
-
-
 def sources():
+    from hashlib import sha1
     seen = set()
-    with subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE) as p:
-        for ref in revs:
-            for m,n,o in tree(ref):
-                if (m,o) in seen:
-                    continue
-                seen.add((m,o))
-                p.stdin.write((o+'\n').encode())
-                p.stdin.flush()
-                assert int(p.stdout.readline().split()[2]) == n
-                t = p.stdout.read(n).decode()
-                assert p.stdout.read(1) == b'\n'
-                yield m,n,o,t
+    for ref in revs:
+        folder = Path(sys.argv[2]) / ref / 'src'
+        if not folder.is_dir():
+            raise FileNotFoundError(folder)
+        for p in sorted(folder.glob('*.lean')):
+            data = p.read_bytes()
+            oid = sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()
+            if (p.stem, oid) in seen:
+                continue
+            seen.add((p.stem, oid))
+            yield p.stem, len(data), oid, data.decode()
 
 
 def main(base):

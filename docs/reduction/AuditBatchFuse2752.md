@@ -53,7 +53,7 @@ from Uniform2754WorkerThreeColumns.py --rows. The first script
 writes an instrumented copy of the pinned replay to the pipe.
 
 ```sh
-python3 -I -B docs/reduction/scripts/AuditBatchFuse2752.py |
+python3 -I -B docs/reduction/scripts/AuditBatchFuse2752.py ProductBatch2752.py |
   python3 -I -B - "$report" --fuse
 ```
 
@@ -78,3 +78,5 @@ The stated sensitivity is (33/32)·55749.16·1.5·206530/(4·4572309)
 The reported Python runs do not establish a Lean speedup. Spend
 0 μG, reserve 16000 B inside PB or charge separately if needed,
 moderate additional proof risk. No Lean validation here.
+
+Supply the original ProductBatch2752.py from docs/reduction/scripts at 1ae4bcd6d. The generator checks its digest before transforming the text.

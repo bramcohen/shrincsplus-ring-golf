@@ -34,7 +34,7 @@ all summaries, axiom reports and consumers unchanged.
 
 ## Reproduction and price
 
-Run `python3 -I -B docs/reduction/scripts/ProjectionTrees2752.py sizes.tsv`
+Run `python3 -I -B docs/reduction/scripts/ProjectionTrees2752.py sizes.tsv SRCcae`
 on the frozen S manifest. It checks each header, path and proof,
 counts all nodes in each complete local tree, and rejects other
 path-name occurrences in the selected files. Ordered input digest
@@ -53,3 +53,5 @@ local names. Queue peak memory and heartbeat tests for the 16
 and 8 decision blocks. Reprice at smaller caps or keep original
 proofs if needed. This assumes all Load checks remain. Deleting
 that family supersedes its entire line including the increment.
+
+SRCcae is the src directory at cae8a714ff.

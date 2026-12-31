@@ -3,15 +3,10 @@ import csv
 from hashlib import sha256
 from pathlib import Path
 import re
-import subprocess
 import sys
 
 ref = '080ae0e8d077220c40628abd01ec4af46eb0b5ae'
 pin = 'cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f'
-
-
-def blob(name):
-    return subprocess.check_output(['git', 'show', name])
 
 
 def expand(line):
@@ -27,7 +22,7 @@ def main(path):
     raw = Path(path).read_bytes()
     assert sha256(raw).hexdigest() == '430bf47e3e789fffa19e2c315da9b6a3e0c020190e531a96d465ed75f369cf13'
     sizes = {r['module']: int(r['bytes']) for r in csv.DictReader(raw.decode().splitlines(), delimiter='\t')}
-    note = blob(ref + ':docs/reduction/ReaderLoadCut2752.md').decode().split('## Exact selection')[1]
+    note = Path(sys.argv[2]).read_text().split('## Exact selection')[1]
     whole = {n for block in re.findall(r'```text\n(.*?)```', note, re.S)
              for line in block.split() for n in expand(line)}
     mixed = dict(re.findall(r'^\|(\w+)\|([\d–, ]+)\|', note, re.M))
@@ -41,7 +36,7 @@ def main(path):
     skipped = set()
     for n in sorted(whole.union(mixed)-load):
         m = 'Uniform2754' + n
-        data = blob(pin + ':src/' + m + '.lean')
+        data = (Path(sys.argv[3]) / (m + '.lean')).read_bytes()
         if len(data) != sizes[m]:
             skipped.add(n)
             print('size mismatch', n, len(data), sizes[m])

@@ -59,7 +59,7 @@ if each individual decision succeeds.
 
 ## Reproduction and reserve
 
-Run `python3 -I -B docs/reduction/scripts/ScalarWords2752.py SIZES`
+Run `python3 -I -B docs/reduction/scripts/ScalarWords2752.py SIZES SRC626`
 with the frozen S sizes.tsv. The 73 selected files match their S
 sizes and total 1440662 B. The script checks all 5697 retained
 entries, the first out-of-range lookup of each row and all shared
@@ -78,3 +78,5 @@ reports and escapes. This leaves 842000 B in place of 607000 and
 or local proofs are slow retain the earlier suffix model. Even
 one extra second for each ten private checks would exhaust almost
 all the pilot allowance. Time the kernel and replay together.
+
+SRC626 is the src directory at 6263f64d0.

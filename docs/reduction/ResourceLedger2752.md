@@ -163,7 +163,7 @@ the endpoints. For the Product sample see [Product work](ProductWork2752.md).
 ## Supplementary sample R
 
 Run [ResourceSamples2752.py](scripts/ResourceSamples2752.py) with the
-queue builds directory as its one argument. The report SHA256 is
+queue builds directory followed by SNAPSHOTS (one src folder under each nine-character prefix from GROUPS in the script, including MAIN, PRODUCT and SIGN). The report SHA256 is
 `10ba0adf26583b15b61fe37f3e2a1b38dc64d218af25aa67be700642b8ec13e3`.
 The script pins three jobs and each source revision. Its group numbers
 are the suffixes after 10.7, 11.5 or 12.5. The filenames are disjoint
@@ -657,6 +657,7 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 7.8.5.5.12.11 | Carry the target agreement through productOfReturns | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / −712697 B · split lower leaf comparisons from old join in signer overlay, medium risk 7ff9406e1 |
 | 7.8.5.5.12.15 | Identify matchOffer and strictHit with the actual cutoff, carry and unrank tests | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / −1264945 B · extract exhausted_eq_lost in signer overlay, medium risk f0f84c77e |
 | 7.8.5.5.12.17 | Derive the upper status from the answer and decode table | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +205 B · three offer pin corrections and diagnostics c93f8e18a |
+| 7.8.5.5.12.17.3 | Check the stop condition on the actual division slice | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / +487 B · five offer slice corrections and diagnostics 91f803db2 |
 | 7.10.1.2 | Compare present candidate source bytes to 33554432 and count the excess | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −28946 B · short local names in S after command costs, medium risk 473068e5e |
 | 7.10.1.4 | Isolate 44870440 bytes in SecurityClose2752 reached through SignLogComplete2752 | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −61469 B · additional spacing on S after W22 exclusions, medium risk 7eb87f6e8 |
 | 7.10.1.7 | Deduplicate 146 cited modules and four roots against the unchanged security graph in the projected overlay | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −165649 B · additional signer spacing outside S, medium risk 7eb87f6e8 |
@@ -676,7 +677,7 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 7.10.1.23 | Bound the separate local binder saving on residual security sources | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −1901 B · residual S local binders 94d8a0238 |
 | 7.10.2.3 | Sum 607 matching durations in the projected increment and count missing observations | — | @G7 | @G7 | @G7 | spend · 0 μG / −4.45 s / +6144 B · skip packed blocks before decoding signer windows, high timing risk 4ceeb2c18 |
 | 7.10.2.4 | Price a common pointer induction over distinct lower and heap capacity schedules | — | @G7 | @G7 | @G7 | spend · 0 μG / −15.21 s / +2048 B · range induction pilot target only 4592acc71 |
-| 7.10.2.5 | Measure partial signer proof cost beyond the 117 launches on 533 matched service outputs | — | @G7 | @G7 | @G7 | spend · 0 μG / +2552.07 s / 0 B · partial CPU scenario beyond group launches c93f8e18a |
+| 7.10.2.5 | Measure partial signer proof cost beyond 117 launches on 823 matched service outputs | — | @G7 | @G7 | @G7 | spend · 0 μG / +4654.12 s / 0 B · wide partial CPU beyond group launches 91f803db2 |
 
 Section 2 at `b338fc2e1` on `bramcohen/astra-w19-supplier` uses
 ReaderPhysicalBudget2752. The 2,975.53 s figure is a sensitivity
@@ -732,7 +733,7 @@ under [MeasurementProtocol](MeasurementProtocol2752.md).
 ### H · historical checks matched by source
 
 Run [ResourceHistory2752.py](scripts/ResourceHistory2752.py) on the
-queue builds directory and S sizes.tsv. The optional --detail flag
+queue builds directory, SNAPSHOTS and S sizes.tsv in that order. The optional --detail flag
 writes per-module observations to standard error. The report SHA256
 is `cb591c01cc353d5aa46ae33d343971826d80be65e12b9f870d843e0b4d563a20`.
 The detail SHA256 is

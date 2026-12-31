@@ -1,6 +1,6 @@
 # Disjoint additions for Walk and signer
 
-Run `python3 -I -B docs/reduction/scripts/WalkSigner2752.py manifest window780.tsv PROJECTION`
+Run `python3 -I -B docs/reduction/scripts/WalkSigner2752.py manifest BLOBS window780.tsv SignerBypass2752.txt PROJECTION SRC275 SRC339 EXCLUDED.csv`
 using the inputs of OwnerBundles2752 and the S ledger. This checks
 the CW3, OW, PX and WF graph from WalkUnion2752 at 6ecad79b0 with
 the repository header reader and a common module namespace.
@@ -83,3 +83,5 @@ and 25000 WQG from 1749503 B. The resulting delta is +310784 B,
 giving 43746017 B or 10191585 B over. Exclude WU until regrouped.
 These estimates require the changed implementations to preserve
 their interfaces and the surviving source edits to remain disjoint.
+
+BLOBS is the [signer source directory](OwnerReach2752.md). Use SignerBypass2752.txt from docs/reduction/scripts at 090ff7f46. SRC275 and SRC339 are the src directories at 275c88ebb and 339386afd respectively. Supply tables/EXCLUDED.csv from 339386afd.

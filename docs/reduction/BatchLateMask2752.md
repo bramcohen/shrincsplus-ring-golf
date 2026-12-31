@@ -84,7 +84,7 @@ The pipe carries the modified replay source, SHA256
 385479bcd18aac9f3652213ec39d7e1b6c00a1c6795295bf9deadcd1b734024a.
 
 ```sh
-python3 -I -B docs/reduction/scripts/BatchLateMask2752.py |
+python3 -I -B docs/reduction/scripts/BatchLateMask2752.py ProductBatch2752.py |
   python3 -I -B - "$report"
 ```
 
@@ -108,3 +108,5 @@ each net microsecond per removed mask after extra work would save
 1.593257 CPU s per pass. Four live accumulators instead of one and
 the upper-mask extraction can erase this advantage. Compare memory
 and time including kernel replay before paying the source cost.
+
+Supply the original ProductBatch2752.py from docs/reduction/scripts at 1ae4bcd6d. The generator checks its digest before transforming the text.

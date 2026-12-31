@@ -1,9 +1,9 @@
 """Compare scalar continuations by evaluating the nested guards at every admissible input."""
+import sys
 from hashlib import sha256
 from pathlib import Path
 import re
 import runpy
-import subprocess
 
 reader = runpy.run_path(str(Path(__file__).with_name('RadiusRebuild2752.py')))
 pin = reader['pin']
@@ -12,14 +12,14 @@ evaluate = reader['evaluate']
 
 def main():
     assert __debug__
-    files = subprocess.check_output(['git','grep','-l','^def valT_[0-9]',pin,'--','src'],text=True)
+
     tables = {}
-    for file in files.splitlines():
-        tag = re.search(r'ProductScalar(\d+_\d+)Cuts2752',file)[1]
+    for path in reader['scalar_files'](Path(sys.argv[1])):
+        tag = re.search(r'ProductScalar(\d+_\d+)Cuts2752', path.name)[1]
         q,u = map(int,tag.split('_'))
         if not 12 <= q <= 25 or u not in (16,32):
             continue
-        raw = subprocess.check_output(['git','show',file],text=True)
+        raw = path.read_text()
         body = raw.split('def valT_'+tag,1)[1].split('theorem',1)[0]
         assert (q,u) not in tables
         tables[q,u] = body,evaluate(body,q)

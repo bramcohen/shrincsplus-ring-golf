@@ -1,10 +1,10 @@
 """Write a per-slot cross-check of the pinned ProductBatchFuse replay to stdout."""
+import sys
 from hashlib import sha256
 from pathlib import Path
-import subprocess
 
 pin = '1ae4bcd6d4d188600f211ec576c11dc47422b052'
-raw_source = subprocess.check_output(['git', 'show', pin + ':docs/reduction/scripts/ProductBatch2752.py'])
+raw_source = Path(sys.argv[1]).read_bytes()
 assert sha256(raw_source).hexdigest() == 'd6ad1a65449cc365fefa15cb850e364208dcd103fd5601c233b9385317274994'
 for suffix, digest in [
         ('Columns', 'ac8be9f1d27eeada923d7d72782da855adc8d206fcabdaff74aab4fc47cf267b'),

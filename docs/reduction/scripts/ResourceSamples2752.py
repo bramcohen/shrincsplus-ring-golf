@@ -5,7 +5,6 @@ from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 import re
-from subprocess import check_output
 import sys
 
 MAIN = "9b5586cc323edc13f7acf9ece4db75b94dcc9767"
@@ -42,11 +41,14 @@ JOBS = ["P-20261229T232229-primary-capsplit2", "P-20261230T032701-primary-capspl
 @lru_cache(None)
 def tree(rev):
     files = {}
-    for line in check_output(["git", "ls-tree", "-l", rev + ":src"], text=True).splitlines():
-        info, path = line.split("\t", 1)
-        if path.endswith(".lean"):
-            _, _, blob, size = info.split()
-            files[path[:-5]] = (blob, int(size))
+    from hashlib import sha1
+    folder = Path(sys.argv[2]) / rev[:9] / 'src'
+    if not folder.is_dir():
+        raise FileNotFoundError(folder)
+    for p in sorted(folder.glob('*.lean')):
+        data = p.read_bytes()
+        blob = sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()
+        files[p.stem] = (blob, len(data))
     return files
 
 
@@ -58,7 +60,7 @@ def main(root):
             if re.match(pattern, name):
                 assert name not in names, name
                 names.add(name)
-                groups[code][name] = entry
+                groups[code][name] = (rev, entry[1])
     logs = defaultdict(list)
     for job in JOBS:
         for log in (root / job).glob("*.log"):
@@ -67,10 +69,10 @@ def main(root):
     print("group files bytes largest timed seconds rss_count max_RSS_bytes")
     for code, files in groups.items():
         times, peaks = {}, {}
-        for name, (blob, size) in files.items():
+        for name, (rev, size) in files.items():
             if not logs[name]:
                 continue
-            digest = sha256(check_output(["git", "cat-file", "blob", blob])).digest()
+            digest = sha256((Path(sys.argv[2])/rev[:9]/'src'/(name+'.lean')).read_bytes()).digest()
             for log in logs[name]:
                 src = log.with_suffix(".lean")
                 if not src.exists() or sha256(src.read_bytes()).digest() != digest:

@@ -3,7 +3,7 @@
 ## What the queue sample can establish
 
 Run [ProductWork2752.py](scripts/ProductWork2752.py) with Python 3 and
-`--queue capsplit3_costs.tsv MANIFEST.tsv` using the report and manifest
+`--queue capsplit3_costs.tsv MANIFEST.tsv SRC626` using the report and manifest
 of P-20261230T032701-primary-capsplit3. The output SHA256 is
 `b47106aa673983ee878a87ad5bedccdda6a8576eaa3c98665a4271d653635ba4`.
 The script compares SHA256 of each Product source blob at
@@ -103,3 +103,5 @@ exactly. No equality of terminal pairs across states is assumed.
 These transformations leave the original scalar obligations and bank
 lookups in the specification. They require a Lean equivalence proof
 and fresh queue timings. Fewer tests alone give no speed guarantee.
+
+SRC626 is the src directory at 6263f64d0.

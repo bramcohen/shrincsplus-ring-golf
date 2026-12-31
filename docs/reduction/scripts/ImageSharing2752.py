@@ -1,11 +1,11 @@
 """Count repeated Nat literal bytes, retaining fixed-length unpacking."""
+from pathlib import Path
+import sys
 import re
-import subprocess
 
 
 def source(name):
-    path = f'src/{name}.lean'
-    return subprocess.check_output(['git', 'show', '6263f64d0:' + path], text=True)
+    return (Path(sys.argv[1]) / f'{name}.lean').read_text()
 
 
 images = source('Alias29Images')

@@ -4,7 +4,6 @@ from pathlib import Path
 import csv
 import hashlib
 import re
-import subprocess
 import sys
 
 main = '339386afd172a8757d2d44c12a1465f0d8a734ff'
@@ -16,13 +15,14 @@ core = ['SecurityBands2752', 'SecurityClose2752']
 roots = core + ['SourceFinalCheck2752']
 
 
-def index(ref):
-    return {line.split()[3][4:-5].replace('/','.'):  line.split()[2] for line in
-            subprocess.check_output(['git','ls-tree','-r',ref,'src/']).decode().splitlines()
-            if line.endswith('.lean')}
+def index(folder):
+    if not folder.is_dir():
+        raise FileNotFoundError(folder)
+    return {'.'.join(p.relative_to(folder).with_suffix('').parts): p
+            for p in folder.rglob('*.lean')}
 
 
-def run(folder, reader):
+def run(folder, older, newer, excluded_path):
     def ledger(filename,digest):
         path = folder / filename
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
@@ -32,7 +32,7 @@ def run(folder, reader):
         'e926aea76d2a81cb516b8241fb8d4cf8cab6ecbd74ca9e7223985ee68f9ce5fc')}
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]/'tools'))
     from build import header_imports, EXTERNAL_ROOTS
-    objects = index(source) | index(main)
+    objects = index(older) | index(newer)
     raw = {}
 
     @lru_cache(None)
@@ -41,10 +41,7 @@ def run(folder, reader):
             return fixed[m]
         if m not in objects:
             return []
-        reader.stdin.write((objects[m]+'\n').encode())
-        reader.stdin.flush()
-        data = reader.stdout.read(int(reader.stdout.readline().split()[2]))
-        assert reader.stdout.read(1)==b'\n'
+        data = objects[m].read_bytes()
         raw[m] = len(data)
         return [d for d in header_imports(data.decode()) if d.partition('.')[0] not in EXTERNAL_ROOTS]
 
@@ -96,7 +93,7 @@ def run(folder, reader):
     missing = extra-raw.keys()
     reentered = (both-base)&fixed.keys()
     assert (len(extra),len(missing),len(reentered)) == ((594,4,48) if small else (776,10,86))
-    excluded = subprocess.check_output(['git','show',main+':tables/EXCLUDED.csv'],text=True)
+    excluded = excluded_path.read_text()
     prices = {r['module']:int(r['bytes']) for r in csv.DictReader(excluded.splitlines())}
     estimated = sum(prices[m] for m in missing)
     measured = sum(raw[m] for m in extra-missing)
@@ -127,10 +124,7 @@ def run(folder, reader):
         if m not in raw:
             loaded[m] = ''
         else:
-            reader.stdin.write((objects[m]+'\n').encode())
-            reader.stdin.flush()
-            data = reader.stdout.read(int(reader.stdout.readline().split()[2]))
-            assert reader.stdout.read(1)==b'\n'
+            data = objects[m].read_bytes()
             loaded[m] = data.decode()
         heads[m],tail[m] = (),0
         if m in omitted or re.fullmatch(warm+'TraceSlice(16B1|32B1|64B1|16B7)Q[0-9]+',m):
@@ -207,11 +201,9 @@ def run(folder, reader):
         print('imports',before,after,'net',before-after-12*len(other))
         size = max(sum(weight[m] for m in g) for g in packs)
         print('grouping',count,len(packs),780+117+len(packs),size,max(map(len,packs)))
-    reader.stdin.close()
 
 
 if __name__ == '__main__':
     import runpy
     assert __debug__
-    with subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
-        run(Path(sys.argv[3]),proc)
+    run(*map(Path, sys.argv[5:9]))

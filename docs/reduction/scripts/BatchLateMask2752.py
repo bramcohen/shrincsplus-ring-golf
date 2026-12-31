@@ -1,9 +1,10 @@
 """Generate a PB Fuse replay with masking after the weighted sums."""
+from pathlib import Path
+import sys
 from hashlib import sha256
-import subprocess
 
 pin = '1ae4bcd6d4d188600f211ec576c11dc47422b052'
-raw = subprocess.check_output(['git', 'show', pin + ':docs/reduction/scripts/ProductBatch2752.py'])
+raw = Path(sys.argv[1]).read_bytes()
 assert sha256(raw).hexdigest() == 'd6ad1a65449cc365fefa15cb850e364208dcd103fd5601c233b9385317274994'
 s = raw.decode().replace('str(Path(__file__).resolve().parent)', "str(Path.cwd() / 'docs/reduction/scripts')")
 s = s.replace("FUSE = '--fuse' in sys.argv", 'FUSE = True').replace('TOP_SHIFT = B*51','TOP_SHIFT = B*53')

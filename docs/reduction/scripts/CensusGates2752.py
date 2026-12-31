@@ -63,6 +63,11 @@ def check(manifest):
     worker += D('798.36')-D('460.80')-D('120.11')/81-D('3.61')
     for n in (worker,worker/2,worker/2-36000):
         assert f'{n:,.2f} ' in summary
+    for i, price in enumerate(('96762.09','120752.34','83150.08','91474.87',
+                               '67833.19','69580.09','80906.19'), 1):
+        row, = (line for line in summary.splitlines() if line.startswith(f'| TR{i} ·'))
+        delta = D(price) - round(worker, 2)
+        assert f'{delta:+,.2f}'.replace('-', '−') in row and f'{D(price):,.2f}' in row
     peak = D('19.924')+4
     for n in (peak,24-peak):
         assert str(n)+' GiB' in summary

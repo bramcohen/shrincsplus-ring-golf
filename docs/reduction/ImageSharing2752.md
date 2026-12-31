@@ -8,7 +8,7 @@ the twenty sensitivity families of SourceStructure2752 at
 f5ee41038 and the Alias29Eval and Alias29CachedRows sharing of
 SizeTrades2752. Reprice it if another cut rewrites these files.
 
-Run `python3 -I -B docs/reduction/scripts/ImageSharing2752.py`.
+Run `python3 -I -B docs/reduction/scripts/ImageSharing2752.py SRC626`.
 The script compares actual literals and prices only the replaced
 characters. It does not verify a Lean submission.
 
@@ -62,7 +62,7 @@ may be reduced more than once.
 
 ## A separate calibration inside Product steps
 
-Run `python3 -I -B docs/reduction/scripts/StepReferences2752.py`.
+Run `python3 -I -B docs/reduction/scripts/StepReferences2752.py SRC626`.
 Among the 33 retained Product cells a restricted scan finds
 759 checkRange_of_cuts applications and 20541 named fast or
 well-formedness leaf references. The tuple lines take 172842 B
@@ -89,3 +89,5 @@ prefix. Inductively checkRange_join extends the certificate at
 each step, with an empty base at zero. Use the original predicate
 and recheck each interval, including the clipped last one. This
 does not support replacing the leaf tests by an unchecked digest.
+
+SRC626 is the src directory at 6263f64d0.

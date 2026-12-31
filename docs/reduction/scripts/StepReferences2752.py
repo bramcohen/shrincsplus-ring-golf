@@ -1,24 +1,21 @@
 """Additional bytes in cut lists and reference tuples after replacing private checks."""
+from pathlib import Path
+import sys
 from collections import Counter
 import re
-import subprocess
 
 rev = "6263f64d0"
 pruned = {'6_16', '7_16', '8_16', '9_32', '10_32', '11_32', '26_32'}
-names = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', rev, 'src'], text=True)
+folder = Path(sys.argv[1])
 total = Counter()
 cells = set()
-reader = subprocess.Popen(['git', 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-for name in names.splitlines():
+for path in sorted(folder.glob('Uniform2752FinalPProductCell*Step*.lean')):
+    name = 'src/' + path.name
     match = re.fullmatch(r'src/Uniform2752FinalPProductCell(\d+_\d+)Step\w+.lean', name)
     if not match or match[1] in pruned:
         continue
     cells.add(match[1])
-    reader.stdin.write((rev + ':' + name + '\n').encode())
-    reader.stdin.flush()
-    size = int(reader.stdout.readline().split()[2])
-    source = reader.stdout.read(size).decode()
-    assert reader.stdout.read(1) == b'\n'
+    source = path.read_text()
     lines = source.splitlines(keepends=True)
     for i, line in enumerate(lines):
         found = re.fullmatch(r'    ⟨((?:s[FW]\d+_\d+, )+)trivial⟩\n', line)
@@ -39,6 +36,5 @@ for name in names.splitlines():
             assert source.count('private theorem ' + ref + ' :') == 1
         total.update(groups=1, leaves=len(refs), tuple_bytes=len(line.encode()),
                      cut_bytes=len(lines[i-1].encode()))
-reader.stdin.close()
-assert reader.wait() == 0
+assert cells
 print(len(cells), total)

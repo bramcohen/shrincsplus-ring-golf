@@ -3,7 +3,6 @@ from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 import re
-import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
@@ -15,7 +14,13 @@ pruned = {'6_16', '7_16', '8_16', '9_32', '10_32', '11_32', '26_32'}
 
 
 def source(name):
-    return subprocess.check_output(['git', 'show', f'{pin}:src/{name}.lean'], text=True)
+    return (Path(sys.argv[1]) / f'{name}.lean').read_text()
+
+
+def scalar_files(folder):
+    for path in sorted(folder.glob('ProductScalar*Cuts2752*.lean')):
+        if re.search(r'^def valT_[0-9]', path.read_text(), re.M):
+            yield path
 
 
 def survivor(sh):
@@ -73,15 +78,15 @@ def main():
     if not __debug__:
         raise ValueError("assertions required")
     tables = {sh: survivor(sh) for sh in (0, 1, 2, 4, 5)}
-    files = subprocess.check_output(['git', 'grep', '-l', '^def valT_[0-9]', pin, '--', 'src'], text=True)
+
     total = Counter()
     digest = sha256()
-    for file in files.splitlines():
-        tag = re.search(r'ProductScalar(\d+_\d+)Cuts2752', file)[1]
+    for path in scalar_files(Path(sys.argv[1])):
+        tag = re.search(r'ProductScalar(\d+_\d+)Cuts2752', path.name)[1]
         if tag in pruned:
             continue
         q, u = map(int, tag.split('_'))
-        text = subprocess.check_output(['git', 'show', file], text=True)
+        text = path.read_text()
         tree = text.split('def valT_' + tag, 1)[1].split('theorem', 1)[0]
         # True branches visit high halves first in the generated balanced tree.
         vals = [int(z, 16) for z in reversed(re.findall(r'0x([0-9a-f]+)', tree))]

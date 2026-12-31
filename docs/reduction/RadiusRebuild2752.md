@@ -64,7 +64,7 @@ T. Its validity as a continuation comes from the separate checks.
 
 ## Independent feasibility check
 
-Run `python3 -I -B docs/reduction/scripts/RadiusRebuild2752.py`
+Run `python3 -I -B docs/reduction/scripts/RadiusRebuild2752.py SRC626`
 from the repository. The script parses both branch conventions of
 the balanced T tree, checks all in-range coordinates against the
 leaf order, regenerates unmarked survivor coefficients a using
@@ -87,3 +87,5 @@ subtree to build and the downstream certificates are essential.
 At two passes the pilot allowance corresponds to about 348 μs per
 summand including overhead. Measure generation, kernel checking,
 export and replay before adopting the cut.
+
+SRC626 is the src directory at 6263f64d0.

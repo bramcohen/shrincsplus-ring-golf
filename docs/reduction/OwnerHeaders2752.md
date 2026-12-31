@@ -1,7 +1,7 @@
 # Sharing initial scope commands in the signer closure
 
 Use the four-root input of [OwnerReach](OwnerReach2752.md) and
-run `python3 -I -B docs/reduction/scripts/OwnerHeaders2752.py manifest`.
+run `python3 -I -B docs/reduction/scripts/OwnerHeaders2752.py manifest BLOBS`.
 Only signer additions are priced. Read S as a fixed import boundary.
 A joint ordering with new S consumers is still required.
 
@@ -64,3 +64,5 @@ high risk. Keep imports charged separately at original size, with
 no credit here for pointer comments or bundling. Recompute if the
 signer closure changes. No conclusion about the whole graph,
 memory or time follows from this internal topological order.
+
+BLOBS is the [signer source directory](OwnerReach2752.md).

@@ -15,7 +15,7 @@ original trees return zero. Within each row both return zero at
 k > q. Alternatively define a total splice as below, taking its
 second argument to be the extracted low-rows function.
 
-Run `python3 -I -B docs/reduction/scripts/ScalarSuffix2752.py`.
+Run `python3 -I -B docs/reduction/scripts/ScalarSuffix2752.py SRC626`.
 The existing parser evaluates all guards independently in the
 two original trees. All 1911 entries of rows 5 through 11 agree,
 including zero entries. Row 4 differs for every q, so sharing
@@ -81,3 +81,5 @@ Equality to the old constants is a replay check only. On the new
 data the transport proof is parametric in a and low. It requires
 the actual width-16 certificate, the width-32 low checks and the
 existing scalar root and bank proofs. No hash substitutes for these.
+
+SRC626 is the src directory at 6263f64d0.

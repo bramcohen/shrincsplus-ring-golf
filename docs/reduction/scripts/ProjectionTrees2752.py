@@ -4,7 +4,6 @@ import csv
 from hashlib import sha256
 from pathlib import Path
 import re
-import subprocess
 import sys
 
 
@@ -19,7 +18,7 @@ def main(path):
         if not re.match(r'Alias29Check\d\d[A-I]$|Uniform2754Load(1[5-9]|2[01])Stage',m):
             continue
         f = 'Alias' if m.startswith('Alias29') else 'Load'
-        text = subprocess.check_output(['git','show','cae8a714ff:src/'+m+'.lean'])
+        text = (Path(sys.argv[2]) / (m+'.lean')).read_bytes()
         assert len(text)==int(row['bytes']),m
         groups = defaultdict(dict)
         for line in text.decode().splitlines(True):

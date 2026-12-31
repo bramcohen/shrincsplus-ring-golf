@@ -5,7 +5,6 @@ from pathlib import Path
 import csv
 import re
 import runpy
-import subprocess
 import sys
 
 reader = runpy.run_path(str(Path(__file__).with_name('RadiusRebuild2752.py')))
@@ -26,7 +25,7 @@ def main(path):
             continue
         tag = found[1]
         q,u = map(int,tag.split('_'))
-        data = subprocess.check_output(['git','show',pin+':src/'+m+'.lean'])
+        data = (Path(sys.argv[2]) / (m+'.lean')).read_bytes()
         assert len(data) == int(row['bytes'])
         text = data.decode()
         stats.update(files=1,total=len(data))

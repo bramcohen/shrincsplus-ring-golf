@@ -32,7 +32,7 @@ changed typeclass search, new private collisions or altered scopes.
 
 ## Count
 
-Run `python3 -I -B docs/reduction/scripts/OwnerBundles2752.py manifest window780.tsv`
+Run `python3 -I -B docs/reduction/scripts/OwnerBundles2752.py manifest BLOBS window780.tsv SignerBypass2752.txt`
 using the full stdout specified in [OwnerReach](OwnerReach2752.md).
 Charge one canonical import line per distinct external name or
 predecessor group, plus 12 B per retained module for a section.
@@ -55,3 +55,5 @@ is retained even where SR also budgets a section. The separate
 130-group header route is excluded. Starting from GateVerdict2752
 with SS8 excluded gives 42426514 B or 8872082 B over before other
 suppliers. No credit for raw closure deletions outside this scope.
+
+BLOBS is the [signer source directory](OwnerReach2752.md). Use SignerBypass2752.txt from docs/reduction/scripts at 090ff7f46.

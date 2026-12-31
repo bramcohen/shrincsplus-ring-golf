@@ -1,12 +1,12 @@
 # Proof steps for security at 2,752 bytes
 
-**5085 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5087 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
 **Milestone C reached. Working toward milestone D.** 399 steps at stages 0–3 still block it.
 
 **Run checks pending** 119 of 119 across 54 supplier and 65 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
-The 4,966 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
+The 4,968 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
@@ -27,7 +27,7 @@ These are the contest’s submission limits.
 | Scenario | Source Δ B | Checking delta | Peak delta | Scope |
 |---|---:|---|---|---|
 | Signer bypass and 117 groups | −1,008,719 | +673.92 CPU s plus proofs | unknown | 58 bypasses with repriced headers and grouping. Still 8,872,082 B over. |
-| Signer with matched bodies | −1,008,719 | +3,225.99 CPU s | unknown | 673.92 launches plus 2,552.07 for 533 matched bodies at 5.76 s startup. 1,486 unknown. SignerTiming2752 c93f8e18a. |
+| Signer with matched bodies | −1,008,719 | +5,328.04 CPU s | unknown | 673.92 launches plus 4,654.12 for 823 matched bodies at 5.76 s startup. 1,196 unknown. SignerTiming2752 91f803db2. |
 | Signer plus Walk | +1,036,509 | +1,036.80 fixed CPU s before body changes | unknown | Signer option plus CW3, OW, PX, WF and 63 Walk groups. Ten absent files estimated. Still 10,917,310 B over. |
 | Signer plus small Walk | +310,784 | +979.20 fixed CPU s before body changes | unknown | LT, WQ, WQB, WS5 and 53 groups. Four absent files estimated. Still 10,191,585 B over. |
 | All citations with HT | +1,564,714 | unknown | unknown | Replaces the four-root signer inventory. Still 11,445,515 B over. |
@@ -37,8 +37,14 @@ These are the contest’s submission limits.
 | TR1 · family estimates | unchanged | −17,680.47 CPU s | unknown | 96,762.09 CPU s using planning floors for residual families. |
 | TR2 · coverage estimate | unchanged | +6,309.78 CPU s | unknown | 120,752.34 CPU s including extrapolated untimed jobs. |
 | TR3 · untimed work free | unchanged | −31,292.48 CPU s | unknown | 83,150.08 CPU s, still 5,575.04 wall s over at ideal overlap. |
+| TR4 · CPU estimates | unchanged | −22,967.69 CPU s | unknown | 91,474.87 CPU s before additional cuts. |
+| TR5 · 20 per group | parent cuts | −46,609.37 + 8,431r CPU s | unknown | 67,833.19 CPU s plus r seconds per missing body. |
+| TR6 · median | parent cuts | −44,862.47 CPU s | unknown | 69,580.09 CPU s at 517 launches. |
+| TR7 · empirical | parent cuts | −33,536.37 CPU s | unknown | 80,906.19 CPU s at 517 launches. |
 
 TR1–3 replace the partial inventory and assume ProductBatch, Fuse and conditional LC. They use the displayed rounded baseline. LC needs caller validation. See NonceTimeRank2752 at da60e4f09 on bramcohen/astra-w22-nonce.
+
+TR4–7 use NonceTimeDonors2752 at 813b2db09 and NonceTimeSplit2752 at 03b21c12e. TR5–7 assume PC and W22.T1, T4, T9 and T10 with unpriced joint source effects. TR6–7 assume 3 user and 6.4 system CPU seconds per launch. The median model fits under ideal scheduling. The empirical model exceeds the limit by 4,453.10 wall seconds at the same launch price.
 
 
 The [options](#options) are outside the step count. The [joint verdict](GateVerdict2752.md)
@@ -53,13 +59,13 @@ are targets. Observations from the same run are shared across checks.
 | 2 | Estimate or numbers checked | 0 | 119 | 119 |
 | 3 | Paper written | 399 | 0 | 399 |
 | 4 | Paper audited | 2355 | 0 | 2355 |
-| 5 | Lean written | 1452 | 0 | 1452 |
+| 5 | Lean written | 1454 | 0 | 1454 |
 | 6 | Lean validated on main or real run measured | 760 | 0 | 760 |
 
 | Risk of restatement | Steps |
 |---|---:|
 | low | 2838 |
-| med | 1750 |
+| med | 1752 |
 | high | 497 |
 
 ## Coverage by section
@@ -75,7 +81,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 4. Measure and lookup | 587 | 0 | 129 | 0 | 189 | 343 |
 | 5. Nonce, injection and verifier release | 672 | 0 | 218 | 4 | 2 | 500 |
 | 6. Retained, interior and late bills | 719 | 0 | 73 | 272 | 43 | 350 |
-| 7. Image and signer | 518 | 0 | 374 | 7 | 50 | 394 |
+| 7. Image and signer | 520 | 0 | 376 | 7 | 50 | 396 |
 | 8. Payment and ring read | 154 | 0 | 83 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
 | 10. Source size | 230 | 0 | 7 | 0 | 1 | 201 |
@@ -3204,7 +3210,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 6.1.3.1.1.1 | Extract each width by the protected weights in the triple check | 6.1.3.1.1 | 5 | W17 | low | S | bramcohen/astra-w23-source 275c88ebb SourceCertificate2752 | proof | @6.1.3 | @6.1 | @6.1.3 | @6.1 | — |
 | 6.1.3.1.1.1.1 | separateWalk_eq follows by unionScore_eq and expansion of the three protected weights | 6.1.3.1.1.1 | 5 | W17 | low | S | bramcohen/astra-w23-source 275c88ebb SourceCertificate2752 | proof | @6.1.3 | @6.1 | @6.1.3 | @6.1 | — |
 | 6.1.3.1.2 | FixedUnit.content_score identifies each scoreContent with its total | 6.1.3.1 | 5 | W17 | low | S | bramcohen/astra-w23-source 275c88ebb SourceNatural2752 | proof | @6.1.3 | @6.1 | @6.1.3 | @6.1 | — |
-| 6.1.3.2 | All active finalWidths conjuncts by load and width | 6.1.3 | 4 | W17 | med | S | bramcohen/astra-w17-census db287dedf WalkPanelCounts2752 (separate terminal estimate), [Uniform2754WorkerThreeWalkBill2752](Uniform2754WorkerThreeWalkBill2752.md), [RetainRefinedCaps2752](../../src/RetainRefinedCaps2752.lean), bramcohen/astra-w20-census 0e64869bb AuditRetainNumerators2752 | proof | @6.1.3 | 523775 | 64453 | 7 | — |
+| 6.1.3.2 | All active finalWidths conjuncts by load and width | 6.1.3 | 4 | W17 | med | S | bramcohen/astra-w17-census db287dedf WalkPanelCounts2752 (separate terminal estimate), [Uniform2754WorkerThreeWalkBill2752](Uniform2754WorkerThreeWalkBill2752.md), [RetainRefinedCaps2752](../../src/RetainRefinedCaps2752.lean), bramcohen/astra-w20-census 0e64869bb AuditRetainNumerators2752 · all 69 pairs matched LowBillAll2752 39ee4d59e | proof | @6.1.3 | 523775 | 64453 | 7 | — |
 | 6.1.3.2.1 | q=6, width 16 check singleWalk t 0 ≤ firstLimit t 0 from packed pilot by load-specific transport | 6.1.3.2 | 4 | W17 | med | S | bramcohen/astra-w23-source 275c88ebb SourceFinalWalk2752 probe and SourceCertificate2752, bramcohen/astra-w17-census ffee14b9b LowBillPremises2752 · AuditLowBillPremises2752 b8b74ed69 and NonceLowAudit2752 8c64cd9da conditional on supplier evidence | proof | 0.000218599 | 7591 | 0.015120 | 7 | — |
 | 6.1.3.2.2 | q=6, width 32 check singleWalk t 1 ≤ firstLimit t 1 from packed pilot by load-specific transport | 6.1.3.2 | 4 | W17 | med | S | bramcohen/astra-w23-source 275c88ebb SourceFinalWalk2752 probe and SourceCertificate2752, bramcohen/astra-w17-census ffee14b9b LowBillPremises2752 · AuditLowBillPremises2752 b8b74ed69 and NonceLowAudit2752 8c64cd9da conditional on supplier evidence | proof | 0.000013499 | 7591 | 0.015120 | 7 | — |
 | 6.1.3.2.3 | q=6, width 64 check singleWalk t 2 ≤ firstLimit t 2 from packed pilot by load-specific transport | 6.1.3.2 | 4 | W17 | med | S | bramcohen/astra-w23-source 275c88ebb SourceFinalWalk2752 probe and SourceCertificate2752, bramcohen/astra-w17-census ffee14b9b LowBillPremises2752 · AuditLowBillPremises2752 b8b74ed69 and NonceLowAudit2752 8c64cd9da conditional on supplier evidence | proof | 0.000000111 | 7591 | 0.015120 | 7 | — |
@@ -4210,9 +4216,11 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 7.8.5.5.12.14 | Derive the owner heap from the emission and resumption fields | 7.8.5.5.12 | 5 | W2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapOfferModels2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.15 | Identify matchOffer and strictHit with the actual cutoff, carry and unrank tests | 7.8.5.5.12 | 5 | W2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapGate2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.16 | Keep a nonempty winning suffix after a miss or a nonterminal refusal | 7.8.5.5.12 | 5 | W2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapGate2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
-| 7.8.5.5.12.17 | Derive the upper status from the answer and decode table | 7.8.5.5.12 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 61835d698 SignLogOfferBody2752.lean · +205 B across three repairs · c93f8e18a | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.8.5.5.12.17 | Derive the upper status from the answer and decode table | 7.8.5.5.12 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 61835d698 SignLogOfferBody2752.lean · +205 B across three repairs · c93f8e18a · +487 B for two slice checks 42d70567f | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.17.1 | Qualify upper-offer frame preservation through ordinary and decision returns | 7.8.5.5.12.17 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 61835d698 SignLogOfferDecision2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.17.2 | Decrement the lower callback slot count using the explicit slot definition | 7.8.5.5.12.17 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 61835d698 SignLogOfferEnd2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.8.5.5.12.17.3 | Check the stop condition on the actual division slice | 7.8.5.5.12.17 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 42d70567f SignLogOfferDivide2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.8.5.5.12.17.4 | Check the stop condition on the actual half decode slice | 7.8.5.5.12.17 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 42d70567f SignLogOfferHalf2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.18 | Derive the owner status from the answer and owner table | 7.8.5.5.12 | 5 | W2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerBody2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.19 | Obtain an upper selection or Again with the updated pad and slot bounds | 7.8.5.5.12 | 5 | W2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWin2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.20 | Iterate the ordered upper callbacks through a winning prefix | 7.8.5.5.12 | 5 | W2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWalk2752.lean | proof | — | @G7.2 | @G7.2 | @G7.2 | — |
@@ -4355,11 +4363,11 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 7.10.1.9 | Identify 64 potential shared menu and reader paths for group 3.1 before merging ledgers | 7.10.1 | 4 | W2 | med | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | proof | — | @G7 | @G7 | @G7 | — |
 | 7.10.1.10 | Distinguish the two conditional security roots from the installed completeness supplier | 7.10.1 | 4 | W2 | med | S | bramcohen/w2-a5-census 090ff7f46 SignerBypass2752.md | proof | — | @G7 | @G7 | @G7 | — |
 | 7.10.1.11 | Trace both upper consumers to recordBoundEvery and count the shared 6417812 bytes once | 7.10.1 | 4 | W2 | med | S | bramcohen/w2-a5-census 090ff7f46 SignerBypass2752.md | proof | — | @G7 | @G7 | @G7 | — |
-| 7.10.2 | Check the complete build within 10 hours | 7.10 | 2 | W2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · [MeasurementProtocol](MeasurementProtocol2752.md) G7 · SignerTiming2752 c93f8e18a · 533 matched bodies, 1486 unknown | measurement | — | @G7 | @G7 | @G7 | — |
+| 7.10.2 | Check the complete build within 10 hours | 7.10 | 2 | W2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · [MeasurementProtocol](MeasurementProtocol2752.md) G7 · SignerTiming2752 91f803db2 · 823 bodies, 1196 unknown | measurement | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.1 | Check elapsed time through successful completion on the integrated commit using the signer time estimate | 7.10.2 | 2 | W2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final run searched, none) · [MeasurementProtocol](MeasurementProtocol2752.md) G7 | measurement | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.2 | Compare observed incomplete run duration with 36000 seconds | 7.10.2 | 4 | W2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | proof | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.3 | Sum 607 matching durations in the projected increment and count missing observations | 7.10.2 | 4 | W2 | low | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | proof | — | @G7 | @G7 | @G7 | — |
-| 7.10.3 | Check every module within 24 GiB | 7.10 | 2 | W2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · [MeasurementProtocol](MeasurementProtocol2752.md) G7 | measurement | — | @G7 | @G7 | @G7 | — |
+| 7.10.3 | Check every module within 24 GiB | 7.10 | 2 | W2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · [MeasurementProtocol](MeasurementProtocol2752.md) G7 · SignerTiming2752 91f803db2 · W055 alone first, TopAllowanceCheck 14578647040 B · Rows 12074696704 B · W114 depends on W055 | measurement | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.1 | Check per-module peaks on the integrated run using the available signer RSS estimates | 7.10.3 | 2 | W2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final peaks searched, none) · [MeasurementProtocol](MeasurementProtocol2752.md) G7 | measurement | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.2 | Compare the available maximum resident set measurements with 25769803776 bytes | 7.10.3 | 4 | W2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | proof | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.3 | Check the maximum of 616 sampled peaks in the projected increment | 7.10.3 | 4 | W2 | low | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | proof | — | @G7 | @G7 | @G7 | — |
@@ -5318,7 +5326,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 282 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 296 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5355,7 +5363,7 @@ Positive deltas add cost and negative deltas save it. Buy reduces the security b
 | 10.8.29 | Base · SS18 · ChainRim · Parameterize the histogram and mask checks on the same bucket limits. No merging across different masks. | neutral | 0 | −169000 | 0 | med | proposed | W20 · SourceStructure2752 f5ee41038 |
 | 10.8.30 | Base · SS19 · FinalP · Share top and guard readout arguments while keeping the terminal events distinct. | neutral | 0 | −122000 | 0 | high | proposed | W20 · SourceStructure2752 f5ee41038 |
 | 10.8.31 | Base · Exact78 support beyond S6 | neutral | 0 | −1111862 | 0 | med | proposed | W17 · RimSupport2752 0a584f5b2 |
-| 10.8.32 | Base · Fresh28 beyond S9 | neutral | 0 | −468165 | 0 | med | proposed | W17 · RimSharedGrid2752 c228d1101 |
+| 10.8.32 | Base · Fresh28 beyond S9 | neutral | 0 | −468165 | 0 | med | proposed | W17 · RimSharedGrid2752 c228d1101 · GridProject2752 f6893a57d |
 | 10.8.33 | Base · Share equal image words | neutral | 0 | −128000 | 0 | med | proposed | W23 · ImageSharing2752 d8fe4be9f |
 | 10.8.34 | Base · Interior packing net of SS9 | neutral | 0 | −93083 | 5 | med | proposed | W17 · InteriorPackedFold2752 fb563383e · 10.7.5 / 11.5.5 |
 | 10.8.35 | Base · Nine route folds above SS12 | neutral | 0 | −222582 | 20 | high | proposed | W17 · RimRouteFold2752 20d0e7601 |
@@ -5482,9 +5490,9 @@ Positive deltas add cost and negative deltas save it. Buy reduces the security b
 | 11.7.6 | W22.PD · Dense top | neutral | 0 | 8000 | 0 | high | proposed | W22 · NonceProductDense2752 0e28f3032 |
 | 11.7.7 | Offer cache | neutral | 0 | 18000 | 0 | high | proposed | W21 · ReaderOffer2752 142b24661 |
 | 11.7.8 | Guard packing | neutral | 0 | 16000 | 0 | high | proposed | W21 · ReaderGuard2752 6208ecc23 |
-| 11.7.9 | Combined central · replaces PB in full · replacement cost | neutral | 0 | 1553680 | 30452.08 | high | proposed | W21 · ReaderCombined2752 0b121828e |
+| 11.7.9 | Combined central · replaces PB in full · replacement cost | neutral | 0 | 1553680 | 30452.08 | high | proposed | W21 · ReaderCombined2752 0b121828e · W22 T2, T3 and T8 NonceTimeCuts2752 5a25dd03a |
 | 11.7.10 | Variable 150 equal runs · adverse case +198.104 s | neutral | 0 | 14000 | −349.977 | high | proposed | W17 · AreaUnitRuns2752 3ad409e59 · 10.7.6.2 / 11.5.6.2 |
-| 11.7.11 | W19.09 · Shared front rates · two passes only | neutral | 0 | 90000 | −2600 | high | proposed | W19 · ReaderFrontRates2752 a6435d803 · 20 rates at 3ebc95883 |
+| 11.7.11 | W19.09 · Shared front rates · two passes only | neutral | 0 | 90000 | −2600 | high | proposed | W19 · ReaderFrontRates2752 a6435d803 · 20 rates at 3ebc95883 · W22 T1 NonceTimeCuts2752 5a25dd03a |
 | 11.7.12 | Signer checks · provisional | neutral | 0 | 6144 | −4.45 | high | proposed | W2 · StepCensusA52752 3e68fde7a |
 | 11.7.13 | W21.44 · Implicit 239 and deletion 20 vs tight 624 | buy | −10891 ticks | ? | −1973 | high | proposed | W23 · ImplicitSweep2752 e4d24fb1c · 271b49ae3 ReaderSweep2752.md |
 | 11.7.14 | WalkCombinedAge · 21301 vs 1100 loop seconds · slower | spend | ? | ? | 20201 | high | rejected | W17 · WalkCombinedCost2752 e7750f708 · LowBillTrades2752 23ed56d2e |
@@ -5601,8 +5609,22 @@ Positive deltas add cost and negative deltas save it. Buy reduces the security b
 | W21.51 | Generate Alias29Eval and CachedRows after full S4 · 20 μs per visit | neutral | 0 | −500000 | 41 | high | proposed | W21 · ReaderCacheGenerate2752 bec1895ce |
 | W17.DN | Parametric saved link descent | neutral | 0 | −3497 | 0 | high | proposed | W17 · S11DownPick2752 676463e9e |
 | W17.RP | Parametric root selection after DN | neutral | 0 | −3109 | 0 | high | proposed | W17 · S11DownPick2752 676463e9e |
-| WQ | Widen Walk to loads 3–5 after WalkNames · supplier only, three unmeasured triples | neutral | 0 | −352918 | 0 | high | proposed | W20 · WalkSmall2752 019abcaef |
+| WQ | Widen Walk to loads 3–5 after WalkNames · supplier only, three unmeasured triples | neutral | 0 | −352918 | 0 | high | proposed | W20 · WalkSmall2752 019abcaef · WalkSmallUpper2752 77aefcd6e arithmetic audit |
 | WQB | Remove 38 S modules after CW3 and WQ · gross time with one unknown | neutral | 0 | −10000 | −474.52 | high | proposed | W20 · WalkSmall2752 81e76727b · excludes scopes and setup |
 | WQT | Tighten Walk subtotal only in WQ · no endpoint credit | buy | −1.382498951 | 0 | 0 | high | proposed | W20 · WalkSmall2752 019abcaef |
 | WQP | Keep exact glue with padded first width instead of WQT · same cut as WQ counted once | neutral | 0 | 0 | 0 | high | proposed | W23 · [WalkPadding2752](WalkPadding2752.md) 2d58e6319 |
 | WQG | Group WQ supplier in 53 packs · 523 scope groups, launch cost before proofs, replaces retained 63-pack plan | neutral | 0 | −25000 | 305.28 | high | proposed | W23 · [WalkSigner2752](WalkSigner2752.md) small variant |
+| WU | Use flight_grid for small settings after WQ or WQP · reprice groups | neutral | 0 | −18000 | 0 | high | proposed | W20 · WalkFlight2752 2b6d98d12 |
+| W19.19 | Supplier only · sparse arms and mainTab if front inventory retained | neutral | 0 | −750000 | 75 | med | proposed | W19 · ReaderFrontPayload2752 c6a529342 |
+| W19.20 | Supplier only · LawBox trees if ArithmeticData retained | neutral | 0 | −2300000 | 180 | high | proposed | W19 · ReaderLawBox2752 b0183a456 |
+| PH | Select high profile restore arms by Bool | neutral | 0 | −250000 | 30 | high | proposed | W20 · ProfileShared2752 88e40becd |
+| PHZ | Limb decoding after PH only | neutral | 0 | −60000 | 30 | high | proposed | W20 · ProfileShared2752 9ed27aee0 |
+| W21.53 | Shared high profile generator instead of PH or W21.54 | neutral | 0 | −550000 | 30 | high | proposed | W21 · ReaderHighGenerate2752 eb18d0329 |
+| W21.54 | 42 literal zero-k arms instead of PH or W21.53 | neutral | 0 | −520000 | 12 | med | proposed | W21 · ReaderHighGenerate2752 c194bd9e3 |
+| W17.BW | Share nine word conversions at 164 Boot sites | neutral | 0 | −2683 | 0 | high | proposed | W17 · BootWord2752 7e227ab8b |
+| W17.HT | Share 16 Boot declarations and heap transfer after BW debit | neutral | 0 | −5519 | 0 | high | proposed | W17 · BootHeapTransfer2752 b0a74151f |
+| W22.T4 | Align D16 ends conditional on 56 | neutral | 0 | 24000 | −804.84 | high | proposed | W22 · NonceTimeCuts2752 5a25dd03a |
+| W22.T5 | Share opposite sign axes | neutral | 0 | 12000 | 0 | med | proposed | W22 · NonceTimeCuts2752 5a25dd03a |
+| W22.T7 | Derive tail cross from margin | neutral | 0 | 6000 | 0 | med | proposed | W22 · NonceTimeCuts2752 5a25dd03a |
+| W22.T9 | Residual bundle cap 20 | neutral | 0 | 0 | −1532.16 | high | proposed | W22 · NonceTimeCuts2752 5a25dd03a |
+| W22.T10 | Absorb two interior maxima | neutral | 0 | 8000 | −852.97 | med | proposed | W22 · NonceTimeCuts2752 5a25dd03a |

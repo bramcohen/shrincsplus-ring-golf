@@ -1928,3 +1928,103 @@ note = "RetainDemand2752.md"
 line_count = 4
 sha256 = "b72604c184dd15a0dd0a39143a4c7bda2a44ccf23cf7fe756bc54e714dd1573b"
 
+# Resource and proof census replays
+
+[AreaMix2752]
+note = "AreaMix2752.md"
+line_count = 15
+sha256 = "92896cbb2173d3d3444581ffa72fd0edee8a8c53bae4a9143151585c874a3ea2"
+
+[AuditBatchFuse2752]
+note = "AuditBatchFuse2752.md"
+missing = "Replay requires ProductBatch2752.py at 1ae4bcd6d and the column report"
+
+[BatchLateMask2752]
+note = "BatchLateMask2752.md"
+missing = "Replay requires ProductBatch2752.py at 1ae4bcd6d and the column report"
+
+[BundlePlan2752]
+note = "BundlePlan2752.md"
+missing = "Replay requires the frozen projection ledger"
+
+[CensusGates2752]
+note = "StepCensus2752.md"
+missing = "Replay requires the frozen projection ledger"
+
+[GateOverlap2752]
+note = "ResourceLedger2752.md"
+missing = "Replay requires the frozen projection and build reports"
+
+[GateVerdict2752]
+note = "GateVerdict2752.md"
+missing = "Replay requires the frozen projection and build reports"
+
+[ImageSharing2752]
+note = "ImageSharing2752.md"
+missing = "Replay requires the source directory at 6263f64d0"
+
+[ImplicitSweep2752]
+note = "ImplicitSweep2752.md"
+lines = ["f37c2588e50fe6a9e270f54345f7e1485471fe5b742b93322d6ed40c40e9bace"]
+
+[LoadWrapper2752]
+note = "AuditRoute2752.md"
+missing = "Replay requires the projected sizes, ReaderLoadCut2752.md and source snapshot cae8a714ff"
+
+[OwnerBundles2752]
+note = "OwnerBundles2752.md"
+missing = "Replay requires the signer closure manifest and its content-addressed source files"
+
+[OwnerHeaders2752]
+note = "OwnerHeaders2752.md"
+missing = "Replay requires the signer closure manifest and its content-addressed source files"
+
+[OwnerReach2752]
+note = "OwnerReach2752.md"
+missing = "Replay requires the signer closure manifest and its content-addressed source files"
+
+[ProductWork2752]
+note = "ProductWork2752.md"
+line_count = 5
+sha256 = "f357c20f0b0cbbe215db3205e8aac4d4491b255c63b786dcc06c9036bbf6e2ad"
+
+[ProjectionTrees2752]
+note = "ProjectionTrees2752.md"
+missing = "Replay requires the projected sizes and source directory at cae8a714ff"
+
+[RadiusRebuild2752]
+note = "RadiusRebuild2752.md"
+missing = "Replay requires the source directory at 6263f64d0"
+
+[ResidualProof2752]
+note = "ResidualProof2752.md"
+missing = "Replay requires the projection and six source directories"
+
+[ResourceHistory2752]
+note = "ResourceLedger2752.md"
+missing = "Replay requires the build logs and nine pinned source directories"
+
+[ResourceSamples2752]
+note = "ResourceLedger2752.md"
+missing = "Replay requires the build logs and nine pinned source directories"
+
+[ScalarSuffix2752]
+note = "ScalarSuffix2752.md"
+missing = "Replay requires the source directory at 6263f64d0"
+
+[ScalarWords2752]
+note = "ScalarWords2752.md"
+missing = "Replay requires the source directory at 6263f64d0"
+
+[StepReferences2752]
+note = "ImageSharing2752.md"
+missing = "Replay requires the source directory at 6263f64d0"
+
+[TradeRanks2752]
+note = "TradeRanks2752.md"
+line_count = 170
+sha256 = "67a38e63d4ee1dc55ebeb10e82675c93001173629b5d08fd8c4e9c6be48fe312"
+
+[WalkSigner2752]
+note = "WalkSigner2752.md"
+missing = "Replay requires the signer closure manifest and its content-addressed source files"

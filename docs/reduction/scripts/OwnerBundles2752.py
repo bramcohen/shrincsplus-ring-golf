@@ -3,15 +3,15 @@ from functools import cache
 from hashlib import sha256
 from pathlib import Path
 import runpy
-import subprocess
 import sys
 
 data = runpy.run_path(str(Path(__file__).with_name('OwnerReach2752.py')))
 src, sizes, redirect, imports = (data[k] for k in ('source','sizes','redirect','header_imports'))
-skip = set(subprocess.check_output(['git','show','090ff7f46:docs/reduction/scripts/SignerBypass2752.txt'],
-                                   text=True).split())
+bypass = Path(sys.argv[4]).read_bytes()
+assert sha256(bypass).hexdigest() == 'bf92a6154f692ac2b734ef1837b478ba2ad20928ccd06ea884ac9198e0c07c13'
+skip = set(bypass.decode().split())
 assert len(skip)==58 and skip <= data['groups']['O']
-window = Path(sys.argv[2]).read_bytes()
+window = Path(sys.argv[3]).read_bytes()
 assert sha256(window).hexdigest()=='6a73152d19401fac81cf8dbbd7ab89f7e227bf616146ee553b949c0f8d312359'
 slots = {}
 for line in window.decode().splitlines():

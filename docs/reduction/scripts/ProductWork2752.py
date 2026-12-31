@@ -1,4 +1,5 @@
 """Count supported Product checks and compare matching source blobs in a queue report."""
+import sys
 import argparse
 import csv
 import hashlib
@@ -6,7 +7,6 @@ from itertools import product
 from math import comb
 from pathlib import Path
 import re
-import subprocess
 
 PREFIX = "Uniform2752FinalPProduct"
 REV = "6263f64d0bab010f015a326d050f72f4b62a9686"
@@ -31,27 +31,18 @@ def read_tsv(path):
         return list(csv.DictReader(file, delimiter="\t"))
 
 
-def compare(costs, manifest):
+def compare(costs, manifest, src):
     hashes = {r["module"]: r["sha256"] for r in read_tsv(manifest)}
     report = [r for r in read_tsv(costs) if r["module"].startswith(PREFIX)]
     assert len(report) == len({r["module"] for r in report})
     matches = []
-    with subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE,
-                          stdout=subprocess.PIPE) as proc:
-        for r in report:
-            name = r["module"]
-            if not re.fullmatch(r"[A-Za-z0-9_]+", name):
-                raise ValueError(name)
-            proc.stdin.write(f"{REV}:src/{name}.lean\n".encode())
-            proc.stdin.flush()
-            _, kind, size = proc.stdout.readline().split()
-            assert kind == b"blob"
-            data = proc.stdout.read(int(size))
-            assert proc.stdout.read(1) == b"\n"
-            if hashlib.sha256(data).hexdigest() == hashes[name]:
-                matches.append(r)
-        proc.stdin.close()
-        assert proc.wait() == 0
+    for r in report:
+        name = r["module"]
+        if not re.fullmatch(r"[A-Za-z0-9_]+", name):
+            raise ValueError(name)
+        data = (src / f"{name}.lean").read_bytes()
+        if hashlib.sha256(data).hexdigest() == hashes[name]:
+            matches.append(r)
     for title, rows in (("all", report), ("matched", matches)):
         print(title, len(rows), sum(int(r["seconds"]) for r in rows),
               max(float(r["peak_GB"]) for r in rows),
@@ -63,7 +54,7 @@ def compare(costs, manifest):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--queue", nargs=2, type=Path, metavar=("COSTS", "MANIFEST"))
+    parser.add_argument("--queue", nargs=3, type=Path, metavar=("COSTS", "MANIFEST", "SRC"))
     args = parser.parse_args()
     # The specialized 6/16 route is outside the generic fast check.
     totals = [0] * 5

@@ -79,8 +79,8 @@ exclude implicit elaboration dependencies or certify build time.
 
 LC at 080ae0e8d counts only the 106 Load modules. Its corrected
 selection also removes 18 complete wrappers and ranges in 20 other
-files. Run `python3 -I -B docs/reduction/scripts/LoadWrapper2752.py`
-with the S sizes.tsv path. The script expands the two selection lists
+files. Run `python3 -I -B docs/reduction/scripts/LoadWrapper2752.py sizes.tsv ReaderLoadCut2752.md SRCcae`
+using the selection note at 080ae0e8d. The script expands the two selection lists
 and applies the corrected FinalBudget range at cae8a714ff. It skips
 Limited, RaisedLedger, Remaining, RetainedLedger and TightLedger for
 sizing because the lengths differ from S. They still require the
@@ -98,3 +98,5 @@ price this at 40000 B saved, 0 μG, 0 s credited, medium integration
 risk. This credit is conditional on full LC. Restore it in full
 if retaining 17 and 18, or if the selection fails. It may never
 be added to a fresh manifest that already excludes these wrappers.
+
+SRCcae is the src directory at cae8a714ff.
