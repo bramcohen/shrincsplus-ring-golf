@@ -25,3 +25,18 @@ W22.I21 | Fresh process timing coverage | stage 2 | astra-w22 | high extrapolati
 At e6ad88d47 each of the 17 original files differs from its parent only by the final probe marker. Removing those markers and applying the recorded section wrapper order with a first-use external import union reconstructs WholePilotB003 at 4fd523b6f byte for byte. This verifies the source comparison before considering timing. The job logs contain all 147 expected axiom reports. Of these, 79 require none, 3 use propext, 4 use propext and Quot.sound, and 61 use all three standard axioms. No other axiom was reported. Run scripts/NonceFreshAxioms2752.py with the queue builds directory and a fresh output path for the module, declaration and axiom table, SHA256 b3641cf1ffc7573ac89f57a75f469354da24e7c92421aef4f7f8335255ca043e.
 
 Compare CPU with the two prior predictions in WholePilot2752 at 4fd523b6f. The larger TR7 estimates of 42.10, 86.34 and 147.88 differ from observed B003, B032 and B009 by +61.63, −28.67 and +382.02 seconds respectively (actual minus predicted). B009 consumed 5.11 times B003 CPU despite 36% of its source size. Treat these as selected cases. They do not estimate population rates.
+
+## Frozen FullScope comparison
+
+Sum the frozen body prices for field seven of WB.360.tsv, counting each of the 129 original members once. Compare with the merged process using the FullScope clipping rule, max(user − 3, 0) + max(system − 6.4, 0). For gross CPU add one 9.4 s launch per bundle to the prediction. Differences are measured minus predicted in seconds.
+
+| Bundle | Members | Predicted body | Clipped body | Body difference | Predicted CPU | CPU | CPU difference |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| B003 | 17 | 116.09 | 95.77 | −20.32 | 125.49 | 103.73 | −21.76 |
+| B032 | 40 | 73.32 | 48.92 | −24.40 | 82.72 | 57.67 | −25.05 |
+| B009 | 72 | 440.35 | 520.50 | +80.15 | 449.75 | 529.90 | +80.15 |
+| Total | 129 | 629.76 | 665.19 | +35.43 | 657.96 | 691.30 | +33.34 |
+
+B003 and B032 used less than 6.4 s of system time, explaining the distinction between body and gross differences. The 5.07% combined gross overrun partly cancels sizable individual errors. It is unsuitable as a general adjustment factor. Only paired measurements can separate the observed cost of merging from pricing error.
+
+Run scripts/NonceFreshScope2752.py with WB.360.tsv, the FullScope price file and the timing TSV. It checks the frozen input digests and member coverage. Output SHA256 a88cc70366f865705f72c4cf9104a0400b0367293e11b15dc50cf490a3d7b772. This updates W22.I21 without changing census charges.
