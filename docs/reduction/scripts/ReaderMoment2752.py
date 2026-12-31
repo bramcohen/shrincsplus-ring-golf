@@ -147,19 +147,21 @@ def stream(s):
     return values
 headers, body = map(stream, table.split('body j :='))
 assert len(headers) == 62 and len(body) == 447
-print('table', len(headers), len(body))
-f = 0
-for name, n, c, starts in [('second', 255, 6, [3, 2, 1]), ('middle', 1445, 8, [0]), ('last', 2025, 7, [0])]:
-    rows = list(profiles(name, n, c))
-    t = c + 1
-    C = rows[0][-1]
-    print(name, len(rows), len({(a, b) for _, _, a, b, _ in rows}))
-    for s in starts:
-        f += 1
-        stats = Counter()
-        for d, i in product(range(29), range(2)):
-            run(f, rows, n, t, s, d, i, 17, 31)
-            R = budget(n, t, C, s, d, i)
-            stats.update(run(f, rows, n, t, s, d, i, R, R ** 29))
-        assert stats['checks'] == 34220
-        print(s, stats)
+
+if __name__ == '__main__':
+    print('table', len(headers), len(body))
+    f = 0
+    for name, n, c, starts in [('second', 255, 6, [3, 2, 1]), ('middle', 1445, 8, [0]), ('last', 2025, 7, [0])]:
+        rows = list(profiles(name, n, c))
+        t = c + 1
+        C = rows[0][-1]
+        print(name, len(rows), len({(a, b) for _, _, a, b, _ in rows}))
+        for s in starts:
+            f += 1
+            stats = Counter()
+            for d, i in product(range(29), range(2)):
+                run(f, rows, n, t, s, d, i, 17, 31)
+                R = budget(n, t, C, s, d, i)
+                stats.update(run(f, rows, n, t, s, d, i, R, R ** 29))
+            assert stats['checks'] == 34220
+            print(s, stats)
