@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterServiceBudget
+import Uniform2754TransportBottomDriverOuterServiceMark
 namespace Uniform2754.Compiler.Tape
 open ShrincsGolf OracleComp OracleSpec
 open _root_.Alias29.Contest
@@ -42,24 +42,6 @@ theorem recover {X : Type} (S : Finset X) (f g : X → ℚ)
   rcases S.eq_empty_or_nonempty with e | e
   · simp [e]
   exact (div_le_div_iff_of_pos_right (Nat.cast_pos.mpr (card_pos.mpr e) : (0:ℚ) < S.card)).mp h
-def combined : ℚ := loss c ss d b U + (1-alive c ss U d n)
-theorem joint_budget (R : Table) (k : Place → Prop) (n : ℕ) (x : ℚ)
-    (hx : Menu.c ≤ x) (lo : floorQ ≤ x) (hi : x ≤ 1) :
-    let S := accepted R c ss k
-    (∑ U ∈ S, (fair n).ev (fun d => combined c ss U d b)) ≤ S.card * cost x n := by
-  let S := accepted R c ss k
-  dsimp only
-  rw [←commuteEv]
-  let f := fun (d : Tape n) (U : Table) => (∑ i, price c ss d b U i) + (1-alive c ss U d n)
-  refine le_trans (b := (fair n).ev (fun d => ∑ U ∈ S, f d U)) (RootGame.mono _ ?_) ?_
-  · intro t
-    simp only [combined,f,sum_add_distrib]
-    exact add_le_add_left (recover S (loss c ss t b) (fun U => ∑ i, price c ss t b U i)
-      (charge R c ss t b k)) _
-  rw [commuteEv]
-  refine le_trans (sum_le_sum (g := fun _ => cost x n) (fun U _ => both c ss U b n x hx lo hi)) ?_
-  rw [sum_const,nsmul_eq_mul]
-#print axioms joint_budget
 end Services
 end Joint
 end Outer

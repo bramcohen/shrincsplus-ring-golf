@@ -56,27 +56,6 @@ theorem total (cap : ℚ) (each : ∀ R k, let S := chunk mask R k
   simp only [filter_true,card_univ] at h
   rw [counting_ev]
   exact (div_le_iff₀ (Nat.cast_pos.mpr Fintype.card_pos)).mpr h
-variable (n : ℕ)
-def Covered : Prop := ∀ R k, (∀ U ∈ chunk mask R k, f U ≤ 0) ∨
-  ∃ (sz : Sizes) (c : Common sz) (ss : Place → Spec sz) (b : Table),
-    (∀ U ∈ surroundings R, actualMask c ss U = k ↔ mask R U = k) ∧
-    ∀ U ∈ chunk mask R k, f U ≤ (fair n).ev (fun d => combined c ss U d b)
-theorem global_bound (x : ℚ) (hx : Menu.c ≤ x) (lo : floorQ ≤ x) (hi : x ≤ 1)
-    (nn : 0 ≤ cost x n) (ok : Covered mask f n) :
-    (counting Table).ev f ≤ cost x n := by
-  apply total mask
-  intro R k
-  rcases ok R k with idle | ⟨sz,c,ss,b,active,cover⟩
-  · exact (sum_nonpos idle).trans (mul_nonneg (Nat.cast_nonneg _) nn)
-  have he : accepted R c ss k = chunk mask R k := by
-    ext U
-    simp only [accepted,chunk,sliceGood,mem_filter]
-    exact and_congr_right (active U)
-  have h := joint_budget c ss b R k n x hx lo hi
-  dsimp only at h
-  rw [he] at h
-  exact (sum_le_sum cover).trans h
-#print axioms global_bound
 end Services
 end Joint
 end Outer

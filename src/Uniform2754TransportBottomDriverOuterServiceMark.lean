@@ -43,15 +43,6 @@ def nextLabel (s : Session sz) : Option Label :=
   | _ => none
 def mark (i : Fin n) := nextLabel c ss U (snapshot c ss U d i.val) = some (Menu.label (d i))
 def alive (j : ℕ) := flag (∀ i : Fin n, i.val < j → ¬mark c ss U d i)
-theorem preservedAt (i : Fin n) (z : Menu.Answer) :
-    alive c ss U (Function.update d i z) i.val = alive c ss U d i.val := by
-  have e (j : Fin n) (h : j.val < i.val) :
-      mark c ss U (Function.update d i z) j ↔ mark c ss U d j := by
-    have hne : j ≠ i := by intro eq; subst j;omega
-    unfold mark
-    rw [unaffected c ss U d i z j.val h.le,Function.update_of_ne hne]
-  exact congrArg flag (propext (forall_congr' fun j => forall_congr' fun h => not_congr (e j h)))
-
 theorem targetRate (a : Option Label) :
     (∑ z : Menu.Answer, flag (a = some (Menu.label z))) / (2^256:ℚ) ≤ Menu.m := by
   cases a with
@@ -62,40 +53,9 @@ theorem targetRate (a : Option Label) :
       ext i; simp [Menu.fiber,eq_comm]
     rw [e]
     exact Menu.mass_le v
-theorem stepDiff (i : Fin n) :
-    alive c ss U d i.val - alive c ss U d (i.val+1) =
-      alive c ss U d i.val * flag (mark c ss U d i) := by
-  let P := fun j => mark c ss U d j
-  have eq : (∀ j : Fin n, j.val < i.val+1 → ¬P j) ↔
-      (∀ j : Fin n, j.val < i.val → ¬P j) ∧ ¬P i := by
-    constructor
-    · exact fun h => ⟨fun j hj => h j (by omega),h i (by omega)⟩
-    intro h j hj
-    by_cases e : j = i
-    · exact e.symm ▸ h.2
-    exact h.1 j (by omega)
-  unfold P at eq
-  unfold alive
-  rw [eq]
-  unfold flag
-  split_ifs <;> norm_num <;> tauto
 theorem intervalAt (j : ℕ) : 0 ≤ alive c ss U d j ∧ alive c ss U d j ≤ 1 := by
   unfold alive flag
   split <;> decide
-theorem oneOutput (i : Fin n) :
-    (fair n).ev (fun d => alive c ss U d i.val) -
-      (fair n).ev (fun d => alive c ss U d (i.val+1)) ≤
-    (fair n).ev (fun d => alive c ss U d i.val * Menu.m) := by
-  rw [←Short2755.Primary.RootGame.sub,fair_ev,fair_ev]
-  simp only [stepDiff]
-  refine div_le_div_of_nonneg_right ?_ (Nat.cast_nonneg _)
-  rw [resample i (fun t => alive c ss U t i.val * flag (mark c ss U t i))]
-  refine sum_le_sum ?_
-  intro t _
-  simp only [preservedAt,mark,unaffected c ss U t i _ i.val le_rfl,
-    Function.update_self,←mul_sum,mul_div_assoc]
-  exact mul_le_mul_of_nonneg_left (targetRate _) (intervalAt c ss U t i.val).1
-#print axioms oneOutput
 end Services
 end Joint
 end Outer

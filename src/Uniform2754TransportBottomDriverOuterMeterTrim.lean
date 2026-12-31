@@ -59,31 +59,14 @@ theorem exact_pay (b : Table) (a : SignalEvents c ss Q sk oracle S f fee tag)
     linarith only [cap]
   rw [if_neg h,max_eq_left (sub_nonpos.mpr (le_of_not_ge h)),sub_zero]
   exact inclusive c ss Q sk oracle U d V S f fee tag b a e g cp
-theorem signal_trim (b : Table) (a : SignalEvents c ss Q sk oracle S f fee tag)
-    (op : Exchange.OpenOn S (fun T => assignment c ss T (Q-2))) :
-    (∑ T ∈ S, f T) ≤ ∑ T ∈ S, (fair (Q-2)).ev
-      (fun t => loss c ss t b T + premium c ss Q T t tag + remaining c ss Q T t fee tag b) := by
-  refine averageCompare S (fun T => assignment c ss T (Q-2)) op f
-    (fun T t => loss c ss t b T + premium c ss Q T t tag + remaining c ss Q T t fee tag b) ?_
-  intro T e t W g same copied
-  exact exact_pay c ss Q sk oracle T t W S f fee tag b a e g ⟨same,copied⟩
 def net (b : Table) (T : Table) := (fair (Q-2)).ev (fun t => remaining c ss Q T t fee tag b)
 theorem trimmed (b R : Table) (k : Mask)
     (a : SignalEvents c ss Q sk oracle (accepted R c ss k) f fee tag) :
     let A := accepted R c ss k
     (∑ T ∈ A, (f T - net c ss Q fee tag b T)) ≤ ∑ T ∈ A, (fair (Q-2)).ev (fun t => bill c ss Q T t tag b) := by
-  intro A
-  have h := signal_trim c ss Q sk oracle A f fee tag b a (opened c ss R k (Q-2))
-  rw [sum_sub_distrib,sub_le_iff_le_add]
-  simp only [RootGame.add,sum_add_distrib] at h
-  refine h.trans (add_le_add ?_ le_rfl)
-  unfold bill
-  simp only [RootGame.add,sum_add_distrib]
-  refine add_le_add ?_ le_rfl
-  rw [←commuteEv,←commuteEv]
-  apply RootGame.mono
-  intro t
-  exact recover A (loss c ss t b) (fun T => ∑ i, price c ss t b T i) (charge R c ss t b k)
+  refine pay_with c ss Q f tag b R k (fun T t => remaining c ss Q T t fee tag b) ?_
+  intro T e t W g cp
+  exact exact_pay c ss Q sk oracle T t W (accepted R c ss k) f fee tag b a e g cp
 #print axioms trimmed
 end Services
 end Joint

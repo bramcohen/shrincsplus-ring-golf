@@ -91,26 +91,6 @@ variable (b : Table)
 theorem low_input : 0 ≤ loss c ss d b U := by
   unfold loss Adaptive.loss
   split <;> decide
-theorem low_both : 0 ≤ combined c ss U d b :=
-  add_nonneg (low_input c ss Q U d b) (sub_nonneg.mpr (intervalAt c ss U d (Q-2)).2)
-theorem clean (cp : Coupled c ss U d V) (ok : Passed c ss Q sk oracle V)
-    (ext : OutsideOK c ss U d sk (oracle V)) (small : combined c ss U d b < 1) :
-    Certified c ss Q sk oracle U d V := by
-  have calm : quiet c ss U d b := by
-    intro e
-    unfold combined at small
-    rw [e] at small
-    exact (not_le.mpr small) (le_add_of_nonneg_right (sub_nonneg.mpr (intervalAt c ss U d (Q-2)).2))
-  apply certify c ss Q sk oracle U d V (finish c ss Q sk oracle U d V b cp ok calm ext)
-  have e : alive c ss U d (Q-2) = 0 ∨ alive c ss U d (Q-2) = 1 := by
-    unfold alive flag
-    split <;> simp
-  rcases e with e|e
-  · unfold combined at small
-    rw [e,sub_zero] at small
-    exact (not_le.mpr small (le_add_of_nonneg_left (low_input c ss Q U d b))).elim
-  exact e
-#print axioms clean
 end Services
 end Joint
 end Outer
