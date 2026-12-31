@@ -1087,7 +1087,7 @@ KeptHead.buffer with Paid.rootWords and rewrite the terminal buffer.
 
 Given two receipts for q, the salt fields agree by Paid.salt_eq.
 Equality of x.a.toFin implies equality of the 256 bit words by
-BitVec.toNat_eq and Fin.val. Retained.digest and subtype extensionality
+BitVec.eq_of_toNat_eq and Fin.val. Retained.digest and subtype extensionality
 identify both accepted packets. Consequently profileIndex agrees and
 Retained.place gives equality of places. The two root pairs are both
 s.pair. Thus Paid.across is identical by unfolding its conditional,
@@ -1104,3 +1104,30 @@ then rewrite both successful payloads to obtain byte equality. No
 comparison at two different tickets is used. For saved slots one may
 apply saved_pair on the two head trails, callback pairs and overlapping
 low runs. The receipt retains the states and front needed for this.
+
+### Single-place replay across compatible columns
+
+In Blocked keep the restricted visit failure from paidSplit as well
+as FailedAt. Both are available at the same step. This distinction
+matters because FailedAt alone only states the unrestricted outcome.
+
+For a single trial let p have an actual successful restricted witness
+with a word picked at p. A blocker x at this trial of the same message
+and pair cannot exclude p. To prove this instantiate planOfRetained
+at x.top and x.returned with retention exactly equality to p and the
+constant word and salt streams x.a and x.r. The sole live obligation
+is our witness. At index zero, x.selected gives the pick at x.p and
+the restricted failure gives plan.failed by planOfRetained_failed.
+Plan.excludes at the shared address would force p not to be retained,
+contradicting reflexivity.
+
+For a compatible retained return take receiptOf. Its selected word
+picks its place and ReturnedOffer.visitSuccess gives a successful
+restricted visit, both at its actual payment. It suffices to transfer
+this one visit to the other compatible trial for the same message,
+word, salt and place. Use the first trial's mark, since both roots
+are the same. Apply the singleton argument there. This proves
+Exclusion under a single visit transfer, with no global witness choice
+and no assumption about other successful places. In particular identical
+secret and hash need no further hypothesis. For different trials this
+transfer still has to be established.
