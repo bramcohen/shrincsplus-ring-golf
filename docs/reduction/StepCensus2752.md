@@ -5330,21 +5330,23 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 331 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 332 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
+Rows marked **minifier overlap** earn no separate credit alongside MIN. This includes G0 comments and scopes, headers, names and layout, plus structural options touching the same lines. The baseline already includes 2,585,501 B of flagged estimates. The signer alternative includes a further 765,950 B. Remove those estimates before pricing a combined scenario and remeasure structural edits on the same closure. The baseline excludes MIN.
+
 | id | what it changes | direction | μG | bytes | CPU s | risk | status | evidence |
 |---|---|---|---:|---:|---:|---|---|---|
-| 10.8.1 | Base · Window bundling · 780 files before suppliers | neutral | 0 | −538254 | 0 | med | proposed | W23 · BundlePlan2752 cb765a623 |
+| 10.8.1 | Base · Window bundling · 780 files before suppliers · minifier overlap | neutral | 0 | −538254 | 0 | med | proposed | W23 · BundlePlan2752 cb765a623 |
 | 10.8.2 | Base · S1 · Share step proof combinators | neutral | 0 | −1803139 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
 | 10.8.3 | Base · S2 · Indexed rawRad | neutral | 0 | −1406363 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
-| 10.8.4 | Base · S3 · Trim standalone narrative in submission copy | neutral | 0 | −1200000 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
+| 10.8.4 | Base · S3 · Trim standalone narrative in submission copy · minifier overlap | neutral | 0 | −1200000 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
 | 10.8.5 | Base · S4 · Share Eval and CachedRows constants | neutral | 0 | −1192231 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
 | 10.8.6 | Base · S5 · Rebuild FullLow | neutral | 0 | −653039 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
 | 10.8.7 | Base · S6 · Compact EndExact78 | neutral | 0 | −640097 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
 | 10.8.8 | Base · S11 · Prune seven unused Product cases after S | neutral | 0 | −569136 | 0 | high | proposed | W20 · ProductTrades2752 274ff40cd |
-| 10.8.9 | Base · S7 · Shorten repeated bundle scopes | neutral | 0 | −500000 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
+| 10.8.9 | Base · S7 · Shorten repeated bundle scopes · minifier overlap | neutral | 0 | −500000 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
 | 10.8.10 | Base · S8 · Compact FusionEarly34Data | neutral | 0 | −409411 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
 | 10.8.11 | Base · S9 · Compact EndIntervalFresh28 | neutral | 0 | −218553 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
 | 10.8.12 | Base · S10 · Rebuild EBank edges | neutral | 0 | −180239 | 0 | high | proposed | W20 · SizeTrades2752 b2173cee2 |
@@ -5378,21 +5380,21 @@ Positive deltas add cost and negative deltas save it. Buy reduces the security b
 | 10.8.40 | Base · Trim rows | neutral | 0 | −238158 | 0 | high | proposed | W17 · RimTrimRow2752 c33a216dd · 10.7.9.3 / 11.5.9.3 |
 | 10.8.41 | Base · Outside costs beyond SS9 | neutral | 0 | −40918 | 16 | med | proposed | W17 · OverlapCostFold2752 11af4a4b2 · 10.7.9.7 / 11.5.9.7 |
 | 10.8.42 | Base · Signer blocks after image trim | neutral | 0 | −37041 | 0 | med | proposed | W2 · SignerResourceTrade2752 bf403d3e7 |
-| 10.8.43 | Base · W22.Nspace · Residual spacing after exclusions | neutral | 0 | −153852 | 0 | med | proposed | W22 · NonceSpacing2752 9a50903ef |
-| 10.8.44 | Base · W21.06 · Common opens and options | neutral | 0 | −62546 | 0 | med | proposed | W21 · ReaderOpen2752 4882cd10b |
+| 10.8.43 | Base · W22.Nspace · Residual spacing after exclusions · minifier overlap | neutral | 0 | −153852 | 0 | med | proposed | W22 · NonceSpacing2752 9a50903ef |
+| 10.8.44 | Base · W21.06 · Common opens and options · minifier overlap | neutral | 0 | −62546 | 0 | med | proposed | W21 · ReaderOpen2752 4882cd10b |
 | 10.8.45 | Base · Unused expected lists above SS2 | neutral | 0 | −114345 | 0 | med | proposed | W17 · RimUnusedExpected2752 a93f585b4 · 10.7.9.3 / 11.5.9.3 |
 | 10.8.46 | Base · Share dispatcher and stripe constructors | neutral | 0 | −219452 | 30 | med | proposed | W17 · RimRankShare2752 77cf0efc4 |
 | 10.8.47 | Base · Rim buckets above SS18 | neutral | 0 | −60006 | 0 | high | proposed | W17 · RimBucketShare2752 5a3ef33a6 · 10.7.9.4 / 11.5.9.4 |
 | 10.8.48 | Base · Edge tables above SS9 | neutral | 0 | −35763 | 2 | med | proposed | W17 · EdgeBlockFold2752 70a505627 · 10.7.9.7 / 11.5.9.7 |
 | 10.8.49 | Base · Scalar suffix beyond SS7 | neutral | 0 | −145000 | 0 | med | proposed | W23 · ScalarSuffix2752 1bbf9c39c |
 | 10.8.50 | Base · Terminal proof bodies outside structured families | neutral | 0 | −50000 | 0 | high | proposed | W23 · ResidualProof2752 7850b5d27 |
-| 10.8.51 | Base · W22.ND · Short names outside terminal modules | neutral | 0 | −41714 | 0 | high | proposed | W22 · NonceNames2752 fcd5ddcb4 |
-| 10.8.52 | Base · Operator spacing | neutral | 0 | −61469 | 0 | med | proposed | W2 · SignerResourceTrade2752 7eb87f6e8 |
+| 10.8.51 | Base · W22.ND · Short names outside terminal modules · minifier overlap | neutral | 0 | −41714 | 0 | high | proposed | W22 · NonceNames2752 fcd5ddcb4 |
+| 10.8.52 | Base · Operator spacing · minifier overlap | neutral | 0 | −61469 | 0 | med | proposed | W2 · SignerResourceTrade2752 7eb87f6e8 |
 | 10.8.53 | Base · Pack scalar rows after suffix | neutral | 0 | −90000 | 100 | high | proposed | W23 · ScalarWords2752 54a7651b9 |
 | 10.8.54 | Base · Retain Load and Alias checks above SS16 and SS17 | neutral | 0 | −40000 | 0 | high | proposed | W23 · ProjectionTrees2752 cc72bfe98 |
 | 10.8.55 | Base · W22.HP · Trim profiling commands | neutral | 0 | −35000 | 0 | med | proposed | W22 · NonceHeaders2752 348288344 |
-| 10.8.56 | Base · W22.HC · Shared noncomputable sections | neutral | 0 | −9386 | 0 | med | proposed | W22 · NonceHeaderOrder2752 b9e1cbe4a |
-| 10.8.57 | Base · ChainRim and Outside scopes | neutral | 0 | −18280 | 0 | med | proposed | W17 · AreaScopeShare2752 872e2fab0 |
+| 10.8.56 | Base · W22.HC · Shared noncomputable sections · minifier overlap | neutral | 0 | −9386 | 0 | med | proposed | W22 · NonceHeaderOrder2752 b9e1cbe4a |
+| 10.8.57 | Base · ChainRim and Outside scopes · minifier overlap | neutral | 0 | −18280 | 0 | med | proposed | W17 · AreaScopeShare2752 872e2fab0 |
 | 10.8.58 | Base · W22.AH · Omit Alt130 and Alt131Long only | neutral | 0 | −14000 | 0 | med | proposed | W22 · NonceAltBranches2752 475e630e9 |
 | 10.8.59 | Base · W19.10 · Remove unused MorePairs diagnostic | neutral | 0 | −108000 | 0 | med | proposed | W19 · ReaderPairErase2752 b4cc862d6 |
 | 10.10.1 | Signer union of 164 citations and roots with HT · replaces 10.9 · replacement cost | neutral | 0 | 13160520 | ? | high | proposed | W2 · SignerBoundary2752 90c049b9e |
@@ -5402,29 +5404,29 @@ Positive deltas add cost and negative deltas save it. Buy reduces the security b
 | 10.10.5 | W21.01 · LC route21 · remove 106 legacy modules only if lcbase1 and lccut1 pass · 821747 B less 658000 already counted · paired queue results pending | neutral | 0 | −163747 | −24213.82 | med | proposed | W21 · ReaderLoadCut2752 080ae0e8d · AuditRoute2752 ff86f84 · 141ee87bb ReaderLoadCut2752.md |
 | 10.10.6 | Wrapper cleanup only with full LC | neutral | 0 | −40000 | 0 | med | proposed | W23 · AuditRoute2752 ff86f84 |
 | 10.10.7 | CW1 WarmBranch · S only · paidThree requires BulkFronts, Rears and Cell · integrated route | neutral | 0 | −40000 | −651.21 | med | rejected | W20 · WarmBranch2752 97f17437c |
-| 10.10.8 | Signer headers · 130 blocks of 16 · replaces SH3–5 | neutral | 0 | −100000 | 0 | high | proposed | W23 · OwnerHeaders2752 c46b596f5 |
-| 10.10.9 | Signer · W22.SH1 · Signer SH1 · module docs after 58 bypasses | neutral | 0 | −294981 | 0 | low | proposed | W22 · NonceSignerHeaders2752 8b8e4c06a · NonceSignerRuns2752 793738c32 |
-| 10.10.10 | Signer · W22.SH2 · Signer SH2 · declaration docs after 58 bypasses | neutral | 0 | −113227 | 0 | med | proposed | W22 · NonceSignerHeaders2752 8b8e4c06a · NonceSignerRuns2752 793738c32 |
-| 10.10.11 | Signer · W22.SH3 · Signer SH3 · simple opens after 58 bypasses | neutral | 0 | −14000 | 0 | med | proposed | W22 · NonceSignerHeaders2752 8b8e4c06a · NonceSignerRuns2752 793738c32 |
-| 10.10.12 | Signer · W22.SH4 · Signer SH4 · restricted opens after 58 bypasses | neutral | 0 | −13000 | 0 | med | proposed | W22 · NonceSignerHeaders2752 8b8e4c06a · NonceSignerRuns2752 793738c32 |
-| 10.10.13 | Signer · W22.SH5 · Signer SH5 · autoImplicit per bundle after 58 bypasses | neutral | 0 | −50000 | 0 | med | proposed | W22 · NonceSignerHeaders2752 8b8e4c06a · NonceSignerRuns2752 793738c32 |
+| 10.10.8 | Signer headers · 130 blocks of 16 · replaces SH3–5 · minifier overlap | neutral | 0 | −100000 | 0 | high | proposed | W23 · OwnerHeaders2752 c46b596f5 |
+| 10.10.9 | Signer · W22.SH1 · Signer SH1 · module docs after 58 bypasses · minifier overlap | neutral | 0 | −294981 | 0 | low | proposed | W22 · NonceSignerHeaders2752 8b8e4c06a · NonceSignerRuns2752 793738c32 |
+| 10.10.10 | Signer · W22.SH2 · Signer SH2 · declaration docs after 58 bypasses · minifier overlap | neutral | 0 | −113227 | 0 | med | proposed | W22 · NonceSignerHeaders2752 8b8e4c06a · NonceSignerRuns2752 793738c32 |
+| 10.10.11 | Signer · W22.SH3 · Signer SH3 · simple opens after 58 bypasses · minifier overlap | neutral | 0 | −14000 | 0 | med | proposed | W22 · NonceSignerHeaders2752 8b8e4c06a · NonceSignerRuns2752 793738c32 |
+| 10.10.12 | Signer · W22.SH4 · Signer SH4 · restricted opens after 58 bypasses · minifier overlap | neutral | 0 | −13000 | 0 | med | proposed | W22 · NonceSignerHeaders2752 8b8e4c06a · NonceSignerRuns2752 793738c32 |
+| 10.10.13 | Signer · W22.SH5 · Signer SH5 · autoImplicit per bundle after 58 bypasses · minifier overlap | neutral | 0 | −50000 | 0 | med | proposed | W22 · NonceSignerHeaders2752 8b8e4c06a · NonceSignerRuns2752 793738c32 |
 | 10.10.14 | W19.11 · Share 33 column comparisons | neutral | 0 | −16000 | 0 | low | proposed | W19 · ReaderColumnWeakening2752 6c774c9ce |
 | 10.10.15 | W19.12 · Terminal proof screen · reprice with residual proof | neutral | 0 | −25000 | 0 | high | proposed | W19 · ReaderLeaf2752 04d849eef |
 | 10.10.16 | Suffix fees after SS9 | neutral | 0 | −33028 | 25 | high | proposed | W17 · OutsideSuffix2752 519321907 · 10.7.9.7 / 11.5.9.7 |
 | 10.10.17 | Regenerate grid instead of stored SS2 | neutral | 0 | −360917 | 1000 | high | proposed | W17 · RimGridRadius2752 9b0af9492 |
 | 10.10.18 | Packed tree after SS2 | neutral | 0 | −2836 | 0 | high | proposed | W20 · TrimTree2752 a979d9519 |
-| 10.10.19 | Qualified names · check overlap | neutral | 0 | −20000 | 0 | high | proposed | W20 · ShortPaths2752 b65f61c79 |
+| 10.10.19 | Qualified names · check overlap · minifier overlap | neutral | 0 | −20000 | 0 | high | proposed | W20 · ShortPaths2752 b65f61c79 |
 | 10.10.20 | W22.DB19 · Nineteen modules · verify instances | neutral | 0 | −12000 | 0 | high | proposed | W22 · NonceDeadBranches2752 eba423c02 |
 | 10.10.21 | W21.12 · Alias depth five instead of cap four | neutral | 0 | −20000 | 0 | high | rejected | W21 · ReaderCheckedTree2752 09a9a1060 |
 | 10.10.22 | ProductBatch combined design including proof allowances | neutral | 0 | −46320 | 0 | high | proposed | W21 · ReaderCombined2752 0b121828e |
 | 10.10.23 | W21.19 · Four decisions per theorem after combined design | neutral | 0 | −265088 | 0 | high | proposed | W21 · ReaderQuartet2752 029d8d5e5 |
-| 10.10.24 | Short local names in S | neutral | 0 | −28946 | 0 | high | proposed | W2 · StepCensusA52752 8820fc177 |
-| 10.10.25 | Short local names in signer additions | neutral | 0 | −6888 | 0 | high | rejected | W2 · StepCensusA52752 8820fc177 |
+| 10.10.24 | Short local names in S · minifier overlap | neutral | 0 | −28946 | 0 | high | proposed | W2 · StepCensusA52752 8820fc177 |
+| 10.10.25 | Short local names in signer additions · minifier overlap | neutral | 0 | −6888 | 0 | high | rejected | W2 · StepCensusA52752 8820fc177 |
 | 10.10.26 | CW2 WarmBranch · RetainWalkInputs reaches Q3 via ChainWarmProofCarry · withhold 25000 B and 176.69 CPU s · Q3 remains | neutral | 0 | 0 | 0 | med | rejected | W20 · WarmBranch2752 550587baa · 339386afd |
 | 10.10.27 | OW slim · 157 modules · retain LanePolynomial, LaneLift and LaneCore · excludes 90r | neutral | 0 | −380000 | −515.97 | high | proposed | W20 · OwnerCut2752 ab981388a · preserve OwnerLedger lines 28–46, import Sparse and copy whenHigh |
 | 10.10.28 | OW fallback · 123 modules · retain LanePolynomial, LaneLift and LaneCore · excludes 74r | neutral | 0 | −125000 | −329.91 | high | proposed | W20 · OwnerCut2752 ab981388a · preserve OwnerLedger lines 28–46, import Sparse and copy whenHigh |
-| 10.10.29 | W22.IN1 · IN1 rank leading indentations in S | neutral | 0 | −108904 | 0 | high | proposed | W22 · NonceIndent2752 c8cd36270 |
-| 10.10.30 | Signer · W22.IN2 · IN2 rank leading indentations in four signer roots after 58 bypasses | neutral | 0 | −127819 | 0 | high | proposed | W22 · NonceIndent2752 c8cd36270 · NonceSignerRuns2752 793738c32 |
+| 10.10.29 | W22.IN1 · IN1 rank leading indentations in S · minifier overlap | neutral | 0 | −108904 | 0 | high | proposed | W22 · NonceIndent2752 c8cd36270 |
+| 10.10.30 | Signer · W22.IN2 · IN2 rank leading indentations in four signer roots after 58 bypasses · minifier overlap | neutral | 0 | −127819 | 0 | high | proposed | W22 · NonceIndent2752 c8cd36270 · NonceSignerRuns2752 793738c32 |
 | 10.10.31 | E on original banks only | neutral | 0 | −808473 | 12.9662 | high | proposed | W17 · LowBillROI2752.md d4db32c43 · 10.7.6.1 / 11.5.6.1 |
 | 10.10.32 | M on E | neutral | 0 | −162088 | 0 | high | proposed | W17 · LowBillROI2752.md d4db32c43 · 10.7.6.1 / 11.5.6.1 |
 | 10.10.33 | Exact78 after SS4 | neutral | 0 | −154230 | 0 | high | proposed | W17 · RimSupport2752.md 0a584f5b2 · 10.7.9.3 / 11.5.9.3 |
@@ -5435,13 +5437,13 @@ Positive deltas add cost and negative deltas save it. Buy reduces the security b
 | 10.10.38 | Share Stripe constructors | neutral | 0 | −78890 | 0 | high | proposed | W17 · RimRankShare2752.md 77cf0efc4 · 10.7.9.3 / 11.5.9.3 |
 | 10.10.39 | Batch after both Stripe changes | neutral | 0 | −41043 | 5 | high | proposed | W17 · RimRankBatch2752.md b8f2624b2 · 10.7.9.3 / 11.5.9.3 |
 | 10.10.40 | Stored radius vs S8 | neutral | 0 | −316458 | 1 | high | proposed | W17 · RimGridRadius2752.md 9b0af9492 · 10.7.9.3 / 11.5.9.3 |
-| 10.10.41 | Openings outside BinsU | neutral | 0 | −13732 | 0 | high | proposed | W17 · AreaScopeShare2752.md 872e2fab0 · 10.7.9.4 / 11.5.9.4 |
-| 10.10.42 | Outside openings after SS9 | neutral | 0 | −4548 | 0 | high | proposed | W17 · AreaScopeShare2752.md 872e2fab0 · 10.7.9.7 / 11.5.9.7 |
-| 10.10.43 | W19.08 · Residual S internal names | neutral | 0 | −100000 | 0 | high | proposed | W19 · 9ee1ead29 ReaderShortNames2752.md |
+| 10.10.41 | Openings outside BinsU · minifier overlap | neutral | 0 | −13732 | 0 | high | proposed | W17 · AreaScopeShare2752.md 872e2fab0 · 10.7.9.4 / 11.5.9.4 |
+| 10.10.42 | Outside openings after SS9 · minifier overlap | neutral | 0 | −4548 | 0 | high | proposed | W17 · AreaScopeShare2752.md 872e2fab0 · 10.7.9.7 / 11.5.9.7 |
+| 10.10.43 | W19.08 · Residual S internal names · minifier overlap | neutral | 0 | −100000 | 0 | high | proposed | W19 · 9ee1ead29 ReaderShortNames2752.md |
 | 10.10.44 | Retain completeness for reader and certificate | neutral | 0 | 0 | 0 | med | audited | W2 · SignerBypass2752 090ff7f46 · 7.10.1.10 |
 | 10.10.45 | Both consumers already use recordBoundEvery · 6417812 B shared once · no duplicate | neutral | 0 | 0 | 0 | med | rejected | W2 · SignerBypass2752 090ff7f46 · 7.10.1.11 |
 | 10.10.46 | Signer · Bypass 58 modules in 33 clients · 227372 B if all cited | neutral | 0 | −242769 | 0 | high | audited | W2 · SignerBypass2752 090ff7f46 · 7.10.1.12 |
-| 10.10.47 | 117 signer bundles before bypass · add 673.92 fixed CPU s plus proofs | neutral | 0 | −70406 | 673.92 | high | rejected | W2 · SignerBypass2752 090ff7f46 · unfiltered order only |
+| 10.10.47 | 117 signer bundles before bypass · add 673.92 fixed CPU s plus proofs · minifier overlap | neutral | 0 | −70406 | 673.92 | high | rejected | W2 · SignerBypass2752 090ff7f46 · unfiltered order only |
 | 10.10.48 | W19.13 · generate Alias29PinWeightData certificates | neutral | 0 | −18000 | 5 | med | proposed | W19 · ReaderPinWeights2752 · ReaderTradeCensus2752 9dc278e90 |
 | 10.10.49 | PX · omit ChainPrefixProofCell in ModeKernel and BroadKernel · avoid up to 1622116 raw extra supplier B, seven files unresolved | neutral | 0 | 0 | 0 | med | proposed | W20 · WalkPrefix2752 2325b277e · 339386afd · ModeKernel and BroadKernel line 3 |
 | 10.10.50 | W21.02 · LC alternative with 3444 B bundle deduction before the same credit | neutral | 0 | −160303 | −24213.82 | med | proposed | W21 · 141ee87bb ReaderLoadCut2752.md |
@@ -5451,22 +5453,22 @@ Positive deltas add cost and negative deltas save it. Buy reduces the security b
 | 10.10.54 | W21.08 · Hdr common binder prefixes, reprice after proof edits | neutral | 0 | −15000 | 0 | med | proposed | W21 · 72bb1c825 ReaderHeaders2752.md |
 | 10.10.55 | W21.09 · N residual names, superseded by 10.10.24 | neutral | 0 | −40000 | 0 | high | rejected | W21 · 2fdb3a58b ReaderNames2752.md |
 | 10.10.56 | W21.10 · TT old terminal screen, rejected in favor of W21.11 | neutral | 0 | −120000 | 0 | high | rejected | W21 · eb6e9b388 ReaderTerminals2752.md |
-| 10.10.57 | W21.11 · TTbase terminal screen instead of 10.8.50, recompute name overlap | neutral | 0 | −100000 | 0 | high | proposed | W21 · 696297768 ReaderTerminals2752.md |
+| 10.10.57 | W21.11 · TTbase terminal screen instead of 10.8.50, recompute name overlap · minifier overlap | neutral | 0 | −100000 | 0 | high | proposed | W21 · 696297768 ReaderTerminals2752.md |
 | 10.10.58 | W22.N9 · 5.10.2.3 group nonce files | neutral | 0 | −66415 | −80 proxy | med | proposed | W22 · NonceBundle2752 62fcb4bf7 |
 | 10.10.59 | W22.N10 · G3.3 remove rank constructor after N9 | neutral | 0 | −3529 | 0 | med | proposed | W22 · NonceRankPrune2752 09513678a |
 | 10.10.60 | W22.N11 · G3.3 repair splice callers after N10 | neutral | 0 | −4000 | 0 | med | proposed | W22 · NonceSpliceClosure2752 69ec742f1 |
-| 10.10.61 | Signer · W22.SR · share contiguous signer headers after SH3 and SH4 | neutral | 0 | −83458 | 0 | high | proposed | W22 · NonceSignerRuns2752 793738c32 |
-| 10.10.62 | Signer · 117 groups after 58 bypasses · 2019 sources · fixed launches plus unpriced proofs | neutral | 0 | −69465 | 673.92 | high | audited | W23 · [OwnerBundles2752](OwnerBundles2752.md) 604f04c20 · SignerBypass2752 5a457b65b · 7.10.1.13 |
+| 10.10.61 | Signer · W22.SR · share contiguous signer headers after SH3 and SH4 · minifier overlap | neutral | 0 | −83458 | 0 | high | proposed | W22 · NonceSignerRuns2752 793738c32 |
+| 10.10.62 | Signer · 117 groups after 58 bypasses · 2019 sources · fixed launches plus unpriced proofs · minifier overlap | neutral | 0 | −69465 | 673.92 | high | audited | W23 · [OwnerBundles2752](OwnerBundles2752.md) 604f04c20 · SignerBypass2752 5a457b65b · 7.10.1.13 |
 | 10.10.63 | W19.14 · printable cost digits on 90 retained inputs | neutral | 0 | −180000 | 20 | med | proposed | W19 · ReaderCostDigits2752 · ReaderTradeCensus2752 74a59d034 |
 | 10.10.64 | Supplier · WF · use WalkGuardGrid · avoid 1244576 additional supplier B after 10000 B reserve | neutral | 0 | 0 | 0 | med | proposed | W20 · WalkFlight2752 bbca04315 · WalkFlight2752 34ec74167 · ready_settingsAt requires ready_grid |
 | 10.10.65 | W21.45 · narrow route only · retire wide copies net of S11 and SS6 | neutral | 0 | −96000 | 0 | med | proposed | W21 · ReaderRankCut2752 5a3a968aa |
 | 10.10.66 | Supplier · 60 aligned D1 decimal lists · extra supplier cost before compression | neutral | 0 | 2908839 | 0 | med | proposed | W17 · AreaOutput2752 e7acd0f40 |
 | 10.10.67 | Supplier · Packed D1 lists · leaves 1645672 B additional supplier cost | neutral | 0 | −1263167 | 20 | med | proposed | W17 · AreaOutput2752 e7acd0f40 |
 | 10.10.68 | Supplier · Regenerate D1 instead · leaves 95000 B additional supplier cost | neutral | 0 | −2813839 | 500 | high | proposed | W17 · AreaOutput2752 e7acd0f40 |
-| 10.10.69 | Screen 164 terminal theorem candidates in surviving modules with pinned client checks | neutral | 0 | −49662 | 0 | high | audited | W2 · bramcohen/w2-a5-census 5a457b65b SignerBypass2752.md · 7.10.1.14 |
-| 10.10.70 | Reprice local opens in the 117 surviving groups after terminal pruning | neutral | 0 | −39734 | 0 | high | audited | W2 · bramcohen/w2-a5-census 4ae463cd3 SignerBypass2752.md · 7.10.1.15 |
-| 10.10.71 | Screen 4500 internal signer names after terminal pruning and cap credit per name | neutral | 0 | −39163 | 0 | high | audited | W2 · bramcohen/w2-a5-census 4ae463cd3 SignerBypass2752.md · 7.10.1.16 |
-| 10.10.72 | W22.SN · shorten internal signer names after bypass · exclude competing name edits | neutral | 0 | −40000 | 0 | high | proposed | W22 · NonceSignerNames2752 9882a9262 |
+| 10.10.69 | Screen 164 terminal theorem candidates in surviving modules with pinned client checks · minifier overlap | neutral | 0 | −49662 | 0 | high | audited | W2 · bramcohen/w2-a5-census 5a457b65b SignerBypass2752.md · 7.10.1.14 |
+| 10.10.70 | Reprice local opens in the 117 surviving groups after terminal pruning · minifier overlap | neutral | 0 | −39734 | 0 | high | audited | W2 · bramcohen/w2-a5-census 4ae463cd3 SignerBypass2752.md · 7.10.1.15 |
+| 10.10.71 | Screen 4500 internal signer names after terminal pruning and cap credit per name · minifier overlap | neutral | 0 | −39163 | 0 | high | audited | W2 · bramcohen/w2-a5-census 4ae463cd3 SignerBypass2752.md · 7.10.1.16 |
+| 10.10.72 | W22.SN · shorten internal signer names after bypass · exclude competing name edits · minifier overlap | neutral | 0 | −40000 | 0 | high | proposed | W22 · NonceSignerNames2752 9882a9262 |
 | 10.10.73 | W22.BC · share SaveTop across five CodeAt sites · retain both 14382 counters | neutral | 0 | −4000 | 0 | med | proposed | W22 · NonceBootCopy2752 e7f88ca9c |
 | 10.10.74 | W19.15 · sparse PairBatch inputs · preserve fastBlock checks | neutral | 0 | −60000 | 10 | med | proposed | W19 · ReaderPairSparse2752 · ReaderTradeCensus2752 78917af82 |
 | 10.10.75 | W19.16 · narrower base85 digits on shared Eval and CachedRows beyond S4 | neutral | 0 | −230000 | 30 | med | proposed | W19 · ReaderAliasDigits2752 · ReaderTradeCensus2752 00e8ae8b3 |
@@ -5563,9 +5565,9 @@ Positive deltas add cost and negative deltas save it. Buy reduces the security b
 | 12.6.2 | Six exclusive jobs and 4 GiB other use · 23.924 GiB | neutral | 0 | 0 | 7144.63 | high | proposed | W23 · [GateVerdict2752](GateVerdict2752.md) 02b9886df · ProjectionTrees2752 cc72bfe98 · ReaderQuartet2752 029d8d5e5 |
 | 12.6.3 | Split scalar cells and FullLow shape checks · ? GiB | neutral | 0 | 0 | 0 | high | proposed | W23 · [GateVerdict2752](GateVerdict2752.md) 02b9886df · ProjectionTrees2752 cc72bfe98 · ReaderQuartet2752 029d8d5e5 |
 | 12.6.4 | Check worst packed Product quartet and Load blocks · ? GiB | neutral | 0 | 0 | 0 | high | proposed | W23 · [GateVerdict2752](GateVerdict2752.md) 02b9886df · ProjectionTrees2752 cc72bfe98 · ReaderQuartet2752 029d8d5e5 |
-| 10.10.92 | Walk WH · share complete matching initial scopes after CW3, OW, PX and WF | neutral | 0 | −120000 | 0 | high | proposed | W20 · WalkHeaders2752 6ecad79b0 |
-| 10.10.93 | Walk WD · remove standalone documentation blocks outside sheet files | neutral | 0 | −70000 | 0 | med | proposed | W20 · WalkHeaders2752 6ecad79b0 |
-| 10.10.94 | Walk grouping · 63 files for 622 scope groups, fixed launches before proofs | neutral | 0 | −40000 | 362.88 | high | proposed | W23 · [WalkSigner2752](WalkSigner2752.md) e7d025d5c |
+| 10.10.92 | Walk WH · share complete matching initial scopes after CW3, OW, PX and WF · minifier overlap | neutral | 0 | −120000 | 0 | high | proposed | W20 · WalkHeaders2752 6ecad79b0 |
+| 10.10.93 | Walk WD · remove standalone documentation blocks outside sheet files · minifier overlap | neutral | 0 | −70000 | 0 | med | proposed | W20 · WalkHeaders2752 6ecad79b0 |
+| 10.10.94 | Walk grouping · 63 files for 622 scope groups, fixed launches before proofs · minifier overlap | neutral | 0 | −40000 | 362.88 | high | proposed | W23 · [WalkSigner2752](WalkSigner2752.md) e7d025d5c |
 | 10.10.95 | Supplier · LT · joined_large only via LightJoinedSplit · replaces retained ticket route | neutral | 0 | −219807 | 0 | med | proposed | W20 · WalkFlight2752 34ec74167 |
 | 10.10.96 | W17.BTS · pair 29 capacity and square blocks in Boot | neutral | 0 | −3565 | 0 | high | proposed | W17 · BootTwinSum2752 53633dfae |
 | 10.10.97 | W21.48 · regenerate Alias29Diff and Uniform2754V levels instead of W19.14 | neutral | 0 | −475000 | 50 | high | proposed | W21 · ReaderLevelRegen2752 ff28306d2 |
@@ -5591,8 +5593,8 @@ Positive deltas add cost and negative deltas save it. Buy reduces the security b
 | T7.8.5.5-1 | exact row runs and endpoint checks, scenario at 3e8401093 | neutral | 0 | −2144396 | −39 | high | proposed | W2 · step 7.8.5.5 · bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md · bramcohen/astra-w20-census ceb1764bb AuditSignerHigh2752.md |
 | T7.8.5.5.12.11-1 | split lower leaf comparisons from old join in signer overlay, medium risk 7ff9406e1 | neutral | 0 | −712697 | 0 | med | proposed | W2 · step 7.8.5.5.12.11 · bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogA5Returns2752.lean |
 | T7.8.5.5.12.15-1 | extract exhausted_eq_lost in signer overlay, medium risk f0f84c77e | neutral | 0 | −1264945 | 0 | low | proposed | W2 · step 7.8.5.5.12.15 · bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapGate2752.lean |
-| T7.10.1.4-1 | additional spacing on S after W22 exclusions, medium risk 7eb87f6e8 | neutral | 0 | −61469 | 0 | low | proposed | W2 · step 7.10.1.4 · bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (static import count) · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md |
-| T7.10.1.7-1 | additional signer spacing outside S, medium risk 7eb87f6e8 | neutral | 0 | −165649 | 0 | med | proposed | W2 · step 7.10.1.7 · bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md |
+| T7.10.1.4-1 | additional spacing on S after W22 exclusions, medium risk 7eb87f6e8 · minifier overlap | neutral | 0 | −61469 | 0 | low | proposed | W2 · step 7.10.1.4 · bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (static import count) · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md |
+| T7.10.1.7-1 | additional signer spacing outside S, medium risk 7eb87f6e8 · minifier overlap | neutral | 0 | −165649 | 0 | med | proposed | W2 · step 7.10.1.7 · bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md |
 | T10.7.1.1-1 | pack comparisons, savings ? | neutral | 0 | ? | ? | low | proposed | W23 · step 10.7.1.1 · [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only |
 | T10.7.1.4-1 | fold scalar checks, savings ? | neutral | 0 | ? | ? | low | proposed | W23 · step 10.7.1.4 · [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only |
 | T11.2.2 | Batch the fast step lane comparisons | neutral | 0 | ? | ? | med | audited | W23 · bramcohen/astra-w23-product `1430b5574` ProductCuts2752 · AuditProductCuts2752 8e5ea6c33 sufficient test |
@@ -5600,24 +5602,24 @@ Positive deltas add cost and negative deltas save it. Buy reduces the security b
 | T11.2.4 | Check repeated endpoint padding | neutral | 0 | ? | ? | med | audited | W23 · bramcohen/astra-w23-product `1430b5574` ProductCuts2752 · AuditProductCuts2752 8e5ea6c33 sufficient test |
 | T7.10.1.20 | Retire the single-capacity recovery loop while retaining the common helpers | neutral | 0 | −9440 | 0 | high | audited | W2 · bramcohen/w2-a5-census f03f53795 SignerSpecialize2752.md |
 | T7.10.1.21 | Screen 198 more terminal proofs on the selected source per module excluding RetainedIssue | neutral | 0 | −53318 | 0 | high | audited | W2 · bramcohen/w2-a5-census f03f53795 SignerSpecialize2752.md |
-| T7.10.1.22 | Estimate proof-local binder shortening on surviving signer sources · reprice after pruning | neutral | 0 | −50138 | 0 | high | audited | W2 · bramcohen/w2-a5-census 94d8a0238 SignerSpecialize2752.md |
-| T7.10.1.23 | Bound the separate local binder saving on residual security sources · reprice after pruning | neutral | 0 | −1901 | 0 | high | audited | W2 · bramcohen/w2-a5-census 94d8a0238 SignerSpecialize2752.md |
+| T7.10.1.22 | Estimate proof-local binder shortening on surviving signer sources · reprice after pruning · minifier overlap | neutral | 0 | −50138 | 0 | high | audited | W2 · bramcohen/w2-a5-census 94d8a0238 SignerSpecialize2752.md |
+| T7.10.1.23 | Bound the separate local binder saving on residual security sources · reprice after pruning · minifier overlap | neutral | 0 | −1901 | 0 | high | audited | W2 · bramcohen/w2-a5-census 94d8a0238 SignerSpecialize2752.md |
 | Fresh | Replace eligibility at 4.7.5.2 on the direct transfer route only · retain the decoded leaf in decorations, record and fibres and keep both column permutations | neutral | 0 | 0 | 0 | high | audited | W22 · NonceFreshCarrier2752 12c774beb · conditional on decoder marginal per ReaderJointAssembly2752 §6 1e1f0b7aa |
 | W17.BCA | Combine three PC checks at 242 Boot sites · charge 22 B per further overlap | neutral | 0 | −4262 | 0 | high | proposed | W17 · BootCodeAt2752 1dfe2109f · after residual file exclusions |
 | W17.BP | Share fixed and live Boot duplicate lines via conditional PairMove | neutral | 0 | −2309 | 0 | high | proposed | W17 · BootPairShare2752 1dfe2109f · after local name deduction |
 | WS5 | Share TraceRootRates digits outside S · 58 cases and default matched, integration pending | neutral | 0 | −58000 | 0 | high | proposed | W20 · WalkDigits2752 81e76727b |
-| WN | Shorten Walk names outside S after LT | neutral | 0 | −30000 | 0 | high | proposed | W20 · WalkNames2752 10f5f705f |
-| WSpace | Compress Walk spacing outside S after LT | neutral | 0 | −70000 | 0 | high | proposed | W20 · WalkNames2752 10f5f705f |
+| WN | Shorten Walk names outside S after LT · minifier overlap | neutral | 0 | −30000 | 0 | high | proposed | W20 · WalkNames2752 10f5f705f |
+| WSpace | Compress Walk spacing outside S after LT · minifier overlap | neutral | 0 | −70000 | 0 | high | proposed | W20 · WalkNames2752 10f5f705f |
 | W17.FL | Flatten S11 induction · interface costs exceed second induction | neutral | 0 | 0 | 0 | high | rejected | W17 · S11Flatten2752 1dfe2109f |
 | W19.18 | Share 38 tariff words if rowL retained | neutral | 0 | −10000 | 5 | med | proposed | W19 · ReaderFrontCases2752 33f612f59 |
 | W21.51 | Generate Alias29Eval and CachedRows after full S4 · 20 μs per visit | neutral | 0 | −500000 | 41 | high | proposed | W21 · ReaderCacheGenerate2752 bec1895ce |
 | W17.DN | Parametric saved link descent | neutral | 0 | −3497 | 0 | high | proposed | W17 · S11DownPick2752 676463e9e |
 | W17.RP | Parametric root selection after DN | neutral | 0 | −3109 | 0 | high | proposed | W17 · S11DownPick2752 676463e9e |
-| WQ | Widen Walk to loads 3–5 after WalkNames · supplier only, three unmeasured triples | neutral | 0 | −352918 | 0 | high | proposed | W20 · WalkSmall2752 019abcaef · WalkSmallUpper2752 77aefcd6e arithmetic audit |
+| WQ | Widen Walk to loads 3–5 after WalkNames · supplier only, three unmeasured triples · minifier overlap | neutral | 0 | −352918 | 0 | high | proposed | W20 · WalkSmall2752 019abcaef · WalkSmallUpper2752 77aefcd6e arithmetic audit |
 | WQB | Remove 38 S modules after CW3 and WQ · gross time with one unknown | neutral | 0 | −10000 | −474.52 | high | proposed | W20 · WalkSmall2752 81e76727b · excludes scopes and setup |
 | WQT | Tighten Walk subtotal only in WQ · no endpoint credit | buy | −1.382498951 | 0 | 0 | high | proposed | W20 · WalkSmall2752 019abcaef |
 | WQP | Keep exact glue with padded first width instead of WQT · same cut as WQ counted once | neutral | 0 | 0 | 0 | high | proposed | W23 · [WalkPadding2752](WalkPadding2752.md) 2d58e6319 |
-| WQG | Group WQ supplier in 53 packs · 523 scope groups, launch cost before proofs, replaces retained 63-pack plan | neutral | 0 | −25000 | 305.28 | high | proposed | W23 · [WalkSigner2752](WalkSigner2752.md) small variant |
+| WQG | Group WQ supplier in 53 packs · 523 scope groups, launch cost before proofs, replaces retained 63-pack plan · minifier overlap | neutral | 0 | −25000 | 305.28 | high | proposed | W23 · [WalkSigner2752](WalkSigner2752.md) small variant |
 | WU | Use flight_grid for small settings after WQ or WQP · reprice groups | neutral | 0 | −18000 | 0 | high | proposed | W20 · WalkFlight2752 2b6d98d12 |
 | W19.19 | Supplier only · sparse arms and mainTab if front inventory retained | neutral | 0 | −750000 | 75 | med | proposed | W19 · ReaderFrontPayload2752 c6a529342 |
 | W19.20 | Supplier only · LawBox trees if ArithmeticData retained | neutral | 0 | −2300000 | 180 | high | proposed | W19 · ReaderLawBox2752 b0183a456 |
@@ -5635,12 +5637,12 @@ Positive deltas add cost and negative deltas save it. Buy reduces the security b
 | W17.ST | Single coordinate interior recurrence after T10 · dense only | neutral | 0 | 16000 | −605.1115 | high | proposed | W17 · InteriorSingleTag2752 40b1483ab |
 | W17.A56 | Direct area induction at 56 after T4 instead of A60 | neutral | 0 | 140000 | −2479.716524 | high | proposed | W17 · AreaScalarCheck2752 a7beb5c16 |
 | W17.A60 | Direct area induction at 60 against mixed 8127.552 instead of A56 | neutral | 0 | 140000 | −4225.471268 | high | proposed | W17 · AreaScalarCheck2752 a7beb5c16 |
-| W2.24 | Remove 640 transitive W imports in 117 unsplit groups | neutral | 0 | −7680 | 0 | high | audited | W2 · SignerTiming2752 b6d3b3f5d · SignerClosure2752 6f9688bba |
-| W2.25 | Remove 1918 redundant B to B imports | neutral | 0 | −23016 | 0 | high | audited | W2 · SignerTiming2752 e31bbc6bd · SignerClosure2752 6f9688bba |
-| W2.26 | Remove 324 redundant W to B imports | neutral | 0 | −3888 | 0 | high | audited | W2 · SignerTiming2752 e31bbc6bd · SignerClosure2752 6f9688bba |
-| W2.S4 | Split signer groups four times with W055 exclusive · reprice transitive imports | neutral | 0 | 72 | 23.04 | high | audited | W2 · SignerTiming2752 b6d3b3f5d |
-| W2.S16 | Sixteen splits including repriced W import cuts instead of W2.24 and W2.S4 | neutral | 0 | −7068 | 92.16 | high | audited | W2 · SignerTiming2752 b6d3b3f5d |
-| PS | Proof indentation in seven excluded families after 500 reversions | neutral | 0 | −70000 | 0 | high | proposed | W20 · ProofSpace2752 d561afda6 |
+| W2.24 | Remove 640 transitive W imports in 117 unsplit groups · minifier overlap | neutral | 0 | −7680 | 0 | high | audited | W2 · SignerTiming2752 b6d3b3f5d · SignerClosure2752 6f9688bba |
+| W2.25 | Remove 1918 redundant B to B imports · minifier overlap | neutral | 0 | −23016 | 0 | high | audited | W2 · SignerTiming2752 e31bbc6bd · SignerClosure2752 6f9688bba |
+| W2.26 | Remove 324 redundant W to B imports · minifier overlap | neutral | 0 | −3888 | 0 | high | audited | W2 · SignerTiming2752 e31bbc6bd · SignerClosure2752 6f9688bba |
+| W2.S4 | Split signer groups four times with W055 exclusive · reprice transitive imports · minifier overlap | neutral | 0 | 72 | 23.04 | high | audited | W2 · SignerTiming2752 b6d3b3f5d |
+| W2.S16 | Sixteen splits including repriced W import cuts instead of W2.24 and W2.S4 · minifier overlap | neutral | 0 | −7068 | 92.16 | high | audited | W2 · SignerTiming2752 b6d3b3f5d |
+| PS | Proof indentation in seven excluded families after 500 reversions · minifier overlap | neutral | 0 | −70000 | 0 | high | proposed | W20 · ProofSpace2752 d561afda6 |
 | W19.21 | Supplier only · regenerate RankPacking profiles if retained | neutral | 0 | −350000 | 60 | med | proposed | W19 · ReaderRankProfiles2752 593f0b286 |
 | W22.T11 | 413 residual blocks instead of T9 or T12 · against 783 launches | neutral | 0 | 0 | −1313.28 | high | proposed | W22 · NonceTimePlan2752 4aa7e4866 |
 | W22.T12 | 213 residual blocks instead of T9 or T11 · against 783 launches | neutral | 0 | 0 | −2465.28 | high | proposed | W22 · NonceTimePlan2752 4aa7e4866 |
@@ -5667,3 +5669,4 @@ Positive deltas add cost and negative deltas save it. Buy reduces the security b
 | W22.T15 | Bypass Outside13 after WB · recheck source sizes | neutral | 0 | −15000 | −9.72 | high | proposed | W22 · NonceTimeBypass2752 e7177e993 |
 | W22.T16 | Bypass Ranks2 after WB · recheck source sizes | neutral | 0 | −2500 | −0.08 | high | proposed | W22 · NonceTimeBypass2752 e7177e993 |
 | W22.T17 | Bypass Final4 after WB · recheck source sizes | neutral | 0 | −7000 | −7.76 | high | proposed | W22 · NonceTimeBypass2752 e7177e993 |
+| MIN | Central pass on comments, docstrings, blank lines, indentation and long namespaces · replaces overlapping credits | neutral | 0 | ? | ? | high | proposed | Closure measurement pending |

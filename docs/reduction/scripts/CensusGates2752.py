@@ -58,6 +58,10 @@ def check(manifest):
         assert selected and all(r[7]!='rejected' and r[3]=='0' for r in selected)
         return sum(D(r[column].replace('−','-')) for r in selected)
 
+    flagged = [r for r in options.values() if 'minifier overlap' in r[1]]
+    for prefix,expected in [('Base',2585501),('Signer',765950)]:
+        removed = -sum(int(r[4].replace('−','-')) for r in flagged if r[1].startswith(prefix+' · '))
+        assert removed == expected and f'{removed:,} B' in appendix
     core = raw + total('Base',4)
     added = 11568931+14587+12288
     full = core + added
