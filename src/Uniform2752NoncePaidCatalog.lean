@@ -1,4 +1,4 @@
-import Uniform2752NonceBuilderSelected
+import Uniform2752NoncePhysicalPair
 
 /-! Compare the paid receipts used to back this particular catalog.
 See ReaderBackedPredicate2752. -/
@@ -11,6 +11,7 @@ open _root_.Alias29.U2752
 open _root_.Alias29.U2752.Signer.Scan
 open _root_.Alias29.U2752.Signer.Scan.Attached (threeWords)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (PaidKept)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (input)
 open _root_.Alias29.U2754.Images
 open ReaderService (TicketRow)
 open scoped Classical
@@ -45,7 +46,9 @@ structure Receipt.PaidCells (l r : Receipt) : Prop where
     topNode l.x.p l.d j = topNode r.x.p r.d j
   ownerPath : ∀ j, j ≤ OwnerPath.top (PathWire.owner (profile l.x.p)) →
     l.ownNode j = r.ownNode j
-  matched : l.MatchedChoices r
+  owner : Stores.OwnerOffer.query l.v = Stores.OwnerOffer.query r.v
+  target : l.mid.getMem 0x18f0 = r.mid.getMem 0x18f0
+  incoming : ∀ k, input l.x k = input r.x k
 
 def ReachedPaidCells (s : Source V) (D : Finset Query) : Prop :=
   ∀ (w v : Trial Empty) m n z y, s.Reached D w m z → s.Reached D v n y →
@@ -61,10 +64,21 @@ theorem paidComparisons (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
   have c := cells w v m n z y left right q e f l r al ar
     (Receipt.callsOf tl) (Receipt.callsOf tr) pl pr same same.row
   obtain ⟨sel,bank⟩ := al.allSelected ar left right hb pack pl pr (al.selectedMarks ar left right hb pack same)
+  have dl := al.directReads left.fit hb fixed
+  have dr := ar.directReads right.fit hb fixed
+  have matched : l.MatchedChoices r := by
+    refine ⟨c.owner,?_⟩
+    intro k
+    obtain ⟨cx,sx⟩ := al.setupBuilder left hb pack
+    obtain ⟨cy,sy⟩ := ar.setupBuilder right hb pack
+    obtain ⟨_,_,search,one,_⟩ := Receipt.callsOf tl k
+    obtain ⟨_,_,other,two,_⟩ := Receipt.callsOf tr k
+    obtain ⟨I,G,u,b⟩ := search.commonWon other one two l.launch r.launch same.place cx cy sx sy
+      (fun t h => (dr t h.1).trans (dl t h.1).symm) c.target (c.incoming k)
+    exact ⟨I,I,G,u,b⟩
   have a : l.RemainingCells r :=
-    ⟨c.saved,c.left,c.right,bank,c.ring,c.top,c.topPath,c.ownerPath,c.matched,sel⟩
-  obtain ⟨answer,upper⟩ := same.callbacks (al.directReads left.fit hb fixed)
-    (ar.directReads right.fit hb fixed) c.matched.pairs sel
+    ⟨c.saved,c.left,c.right,bank,c.ring,c.top,c.topPath,c.ownerPath,matched,sel⟩
+  obtain ⟨answer,upper⟩ := same.callbacks dl dr matched.pairs sel
   exact same.compareRemaining a answer upper
 
 theorem Reached.paidCatalog (a : s.Reached D w m z)
