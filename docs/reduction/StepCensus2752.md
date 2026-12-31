@@ -2,7 +2,7 @@
 
 **5102 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 17 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 12 steps at stages 0–3 still block it.
 
 **Run checks pending** 124 of 124 across 54 supplier and 70 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 17 |
+| Blocking steps | 0 | 0 | 0 | 12 |
 
 ## Resource totals
 
@@ -71,8 +71,8 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 124 | 124 |
-| 3 | Paper written | 17 | 0 | 17 |
-| 4 | Paper audited | 2728 | 0 | 2728 |
+| 3 | Paper written | 12 | 0 | 12 |
+| 4 | Paper audited | 2733 | 0 | 2733 |
 | 5 | Lean written | 1444 | 0 | 1444 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
@@ -4561,7 +4561,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | class | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|
-| 9 | Combine the conditional builder comparison, paid projections and common installed column law | 1.1 | 3 | W23 | high | L | [SharedBuilder](SharedBuilder2752.md) and 4.5.2.2.3, [AuditJointPopulation](AuditJointPopulation2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9 | Combine the conditional builder comparison, paid projections and common installed column law | 1.1 | 4 | W23 | high | L | [SharedBuilder](SharedBuilder2752.md) and 4.5.2.2.3, [AuditJointPopulation](AuditJointPopulation2752.md) · [ComparisonReview2752](ComparisonReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1 | Cross-secret upper gate at fixed usable exterior | 9 | 4 | W23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by W21 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.1 | Fix one usable exterior ω and a single Deep record Δω ω before choosing either key half | 9.1 | 4 | W23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by W21 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.1.1 | Fix the exterior data determining the common rule without projecting a key | 9.1.1 | 4 | W23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by W21 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -4580,7 +4580,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 9.1.3.6 | Identify Deep.other with the exterior field for every history, query and view via 9.2.2 | 9.1.3 | 4 | W23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by W21 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.3.7 | Identify Deep.grant with the exterior field for every history, message and coordinate | 9.1.3 | 4 | W23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by W21 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.1.3.8 | Identify Deep.sign with the exterior field for every history, message and view | 9.1.3 | 4 | W23 | high | M | [RowGate](RowGate2752.md) and bramcohen/astra-w21-measure `db06cde4d` ReaderMeasureMean2752 · reviewed by W21 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.2 | Keep same-member column equations separate from the two reached builder inputs and search comparison | 9 | 3 | W23 | high | M | [SharedBuilder](SharedBuilder2752.md) and 4.5.2.2.3, [AuditJointPopulation](AuditJointPopulation2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.2 | Keep same-member column equations separate from the two reached builder inputs and search comparison | 9 | 4 | W23 | high | M | [SharedBuilder](SharedBuilder2752.md) and 4.5.2.2.3, [AuditJointPopulation](AuditJointPopulation2752.md) · [ComparisonReview2752](ComparisonReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.2.1 | Transport Shared on every right output via the common tree and nine words per valid leaf given builderAcross | 9.2 | 4 | W22 | high | M | [SharedBuilder](SharedBuilder2752.md) and AuditFocusedShotBuilder2752 09b42c692 · [AuditPhysicalInterfaces](AuditPhysicalInterfaces2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.2.2 | Identify gateOther extensionally at every history, query and view, even off the execution path | 9.2 | 4 | W23 | high | M | [RowGate](RowGate2752.md) and [CommonGate](CommonGate2752.md) · reviewed by W21 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.2.2.1 | Compare the default answer some (bg q) at gateAt = none | 9.2.2 | 4 | W23 | high | M | [CommonGate](CommonGate2752.md) · ReaderCommonGateAudit2752 ca2d56a44 conditional on placement, release and packet equations | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
@@ -4609,10 +4609,10 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 9.3.3.2 | Induct on the distance to the top, using the chosen pair one level higher | 9.3.3 | 4 | W23 | low | S | [TicketPaths](TicketPaths2752.md) · reviewed by W19 at `bbab84d69` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.3.3.3 | Transport child closure to the next two observations via observed_next | 9.3.3 | 4 | W23 | low | S | [TicketPaths](TicketPaths2752.md) · reviewed by W19 at `bbab84d69` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.3.3.4 | Split once on the common bit and permute both pairs in the same order | 9.3.3 | 4 | W23 | low | S | [TicketPaths](TicketPaths2752.md) · reviewed by W19 at `bbab84d69` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.3.4 | Construct the entry relation by common bit strings from the two root registers given the paired replay hypotheses | 9.3 | 3 | W23 | high | M | bramcohen/astra-w19-supplier `bbab84d69` AuditReaderTicket2752 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.4 | Compare the upper result and owner control separately under their respective replay hypotheses | 9 | 3 | W23 | high | M | [SelectedResidue](SelectedResidue2752.md) and [MixedControl](MixedControl2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.3.4 | Construct the entry relation by common bit strings from the two root registers given the paired replay hypotheses | 9.3 | 4 | W23 | high | M | bramcohen/astra-w19-supplier `bbab84d69` AuditReaderTicket2752 · [ComparisonReview2752](ComparisonReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.4 | Compare the upper result and owner control separately under their respective replay hypotheses | 9 | 4 | W23 | high | M | [SelectedResidue](SelectedResidue2752.md) and [MixedControl](MixedControl2752.md) · [ComparisonReview2752](ComparisonReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.4.1 | Keep digest, place and chosen path local and compare the layer result by residues given both pairs of selections | 9.4 | 4 | W23 | high | M | [SelectedResidue](SelectedResidue2752.md) · reviewed in ReaderResidueAudit2752 at `f9efc4968` | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
-| 9.4.2 | Use the common-place four-model construction with equal keys, top and layer inputs and agreement off tag 3 | 9.4 | 3 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and [SelectedResidue](SelectedResidue2752.md) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
+| 9.4.2 | Use the common-place four-model construction with equal keys, top and layer inputs and agreement off tag 3 | 9.4 | 4 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and [SelectedResidue](SelectedResidue2752.md) · [ComparisonReview2752](ComparisonReview2752.md) (conditional) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.4.2.1 | selectedAcross identifies the result pair given equal places, four selected traces and SameCells | 9.4.2 | 5 | W23 | low | S | bramcohen/astra-w21-measure `54313f539` ReaderInstalledSelectedResult2752 | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.4.2.1.1 | Use the common place hypothesis on the right chosen selection | 9.4.2.1 | 4 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 · [SelectedReview2752](SelectedReview2752.md) (given four successful models) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
 | 9.4.2.1.2 | Use Won.shared on the left base with itself then ModelRun.selected | 9.4.2.1 | 4 | W23 | high | M | ReaderUpperAcross2752 §§1–5 at bramcohen/astra-w21-measure `ba6f06536` and 4.5.2.2 · [SelectedReview2752](SelectedReview2752.md) (given four successful models) | proof | — | @G3.5 | @G3.5 | @G3.5 | — |
