@@ -6,14 +6,20 @@ import re
 
 def read_rows(name, key, width):
     rows = {}
-    for line in Path(__file__).with_name(name + "2752.md").read_text().splitlines():
-        if not line.startswith("| "):
+    data = Path(__file__).with_name(name + "2752.md").read_text()
+    if name == "ResourceLedger":
+        data = data.split("| Group | Family |", 1)[1].split("\n\n", 1)[0]
+    for line in data.splitlines():
+        line = line.strip()
+        if not line.startswith("|"):
             continue
-        fields = [x.strip() for x in re.split(r"(?<!\\)\|", line)[1:-1]]
-        if len(fields) == width and re.fullmatch(key, fields[0]):
+        fields = [x.strip() for x in re.split(r"(?<!\\)\|", line)[1:]]
+        if re.fullmatch(key, fields[0]):
+            require(fields[-1] == "" and len(fields) == width + 1,
+                    f"wrong width for {fields[0]}")
             if fields[0] in rows:
                 raise ValueError(f"duplicate row {fields[0]}")
-            rows[fields[0]] = fields
+            rows[fields[0]] = fields[:-1]
     return rows
 
 
@@ -46,11 +52,13 @@ def check():
             item = census[key]
             require(item[8] == limit, f"{key} needs {limit}, found {item[8]}")
             require(item[2] == key.rsplit(".", 1)[0], f"{key} wrong parent")
+            require(item[12:15] == ["@" + group] * 3, f"{key} wrong charge")
             consumed.add(key)
     for root in roots:
         for sub in (1, 2):
             key = f"{root}.3.1.{sub}"
             require(census[key][8] == f"shared with sibling under {root}.3.1", key)
+            require(census[key][12:15] == ["@G3.1"] * 3, f"{key} wrong shared charge")
             require(census[key][2] == root + ".3.1", key)
             consumed.add(key)
     require(consumed == set(census), "unassigned group rows")

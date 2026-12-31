@@ -62,3 +62,34 @@ This supplies a step inside a known occupied bucket for
 [FocusedOrders](FocusedOrders2752.md). It gives neither the
 next strip after exhaustion nor zero x26 across a lower append.
 Keep the outer traversal open.
+
+## Distinguished final step
+
+Conditional pass for ReaderBuilderEndpoint2752 §§5–6 at 36b31c4b1.
+In Uniform2752ReaderPlaceLayers, chainsLs requests widthL − 1
+answers and chainL returns one extra node, namely the initial
+node. Its final query has index widthL − 2. For even layers the
+terminal digits range over 18 through 20 with index 52. For
+odd layers they range over 19 through 21 with index 41. The
+special width 42 at layer 3 digit 0 affects the offset through
+idxL but never the final step index here. The preceding steps
+are nonempty in all these cases. On a zero hash they remove
+the dependence on startOf for the last query. All earlier
+chains also have positive length, so every appended last node
+is zero. In particular the input and the two scheduled nodes
+of the terminal packet are zero simultaneously.
+
+Use the class order twice, once for this zero walk to identify
+the distinguished query, once for the real placed walk to
+identify the demanded query. The two queries need not coincide.
+In Uniform2752NonceUndoWalk at 82f9d3cd9, sameWalk transfers
+membership of the mixed query to the placed walk and undoPlaced
+transfers its value at the same class. Thus the displayed inverse
+identity holds. For the forward version take the class swap.
+A transposition exchanging a and b restricts to a bijection
+from the complement of a onto the complement of b because its
+inverse sends b to a. This includes a = b by using the identity.
+A separately chosen rank bijection can disagree on that complement.
+Only the swap gives the stated identification with this inverse
+without a further permutation argument. Scheduled and the PRF
+coefficient comparison remain required.
