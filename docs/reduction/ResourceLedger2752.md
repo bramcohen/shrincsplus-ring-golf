@@ -1,0 +1,124 @@
+# Resource allocations for the 2,752-byte proof
+
+[Step census](StepCensus2752.md) rows 10.7, 11.5 and 12.5 are the
+three views of one allocation. Read the same suffix in all three.
+Other rows check or reduce those totals and consume no second allocation.
+The targets are planning choices. They do not demonstrate feasibility.
+
+## Accounting
+
+The [gate plan](../Uniform2754GatePlan.md) gives 32 MiB, 1,000
+entries, 8 MiB per file, 600 minutes on two CPUs and 24 GiB with
+no swap. Allocate 27,852 KiB, 850 entries and 6.8 MiB per file.
+Cap the sum of planned serial work at 30,600 seconds including export
+and kernel replay, leaving 5,400 seconds without relying on parallel
+speedup. Actual elapsed time still needs a clean verifier run. Reserve
+4 GiB and assign two concurrent processes at most 10 GiB each.
+The same slots are reused across all families. Adding peaks across
+sequential jobs would not estimate the verifier peak. Measure the
+whole process group, including mapped files, separately.
+
+The heavy, retained, interior and late targets cover suppliers that
+are absent or only partly represented in the two-root model. The
+shared allocation absorbs the remaining dependency cone. One numbered
+cell receives one budget even if its implementation shares a module.
+Shared code has its own line. Reconcile these allocations against
+the actual merged manifest before treating any margin as available.
+
+* **accept** means the evidence covers the allocated scope within budget.
+* **redo** calls for a complete comparable measurement.
+* **redesign** calls for a smaller representation or cheaper check.
+* **serious** flags a threat to a gate, including a measured cost at
+  least twice the target or a modeled workload that could exhaust it.
+
+## S · projected source bytes
+
+Use ShrinkExcluded2752.py at `bramcohen/astra-w23-shrink`
+`315d20a4c`, with the full ShrinkRunWidth2752 tree and the listed
+excluded inputs. Keep its base `cae8a714ff` and two roots SecurityClose2752
+and SecurityBands2752. In extended_projection use `315d20a4c` as RECENT
+and append these redirects, using the script's u and rim prefixes.
+
+```python
+swap(rim,'OneData','OneMade')
+swap(rim,'ScaleStage','ScaleBuilt')
+swap(rim,'ScaleTwo','ScaleDuo')
+swap(u+'ChainRadiusProofJoint','Base22','Rows22')
+swap(u,'U','V','456')
+swap(rim+'Reduced','Bank','Rank','0123')
+swap(u+'ChainDetailed','Mean','Odds')
+swap(u+'ChainDetailed','Data','Bits')
+```
+
+In the final graph traversal read all modules whose paths occur in
+`git diff --name-only 9b5586cc3 6263f64d0 -- src` directly from
+`bramcohen/astra-w23-product` at `6263f64d0`, in preference to any
+cached row. Apply redirects to their imports too. Deduplicate by module,
+check acyclicity and count the import length changes. This produces
+8,695 modules, 998 redirected edges and 53,042,366 bytes. The 56 private
+modules total 653,116 bytes. Even deleting every private byte leaves
+18,834,818 bytes above the gate. Source bundling and the outstanding
+supplier implementations are outside this model.
+
+SHA256 of sizes.tsv is
+`430bf47e3e789fffa19e2c315da9b6a3e0c020190e531a96d465ed75f369cf13`.
+SHA256 of redirects.tsv is
+`b015389242554292d940aec9436f35c6af95b2e8bf09d31a77696f3b0bc5766a`.
+
+## C · partial queue costs
+
+The queue report capsplit3_costs.tsv for job
+`P-20261230T032701-primary-capsplit3` has 846 unique module names.
+Sum seconds and maximize peak_GB, keeping the report's units.
+845 successful rows total 140,898 seconds. ScalarCellsC contributes
+1,977 seconds of unsuccessful work. These observations include neither
+a complete build nor a complete replay. The 651 FinalPProduct rows
+alone total 125,184 serial seconds, including the failure. At perfect
+two-way parallelism even the 123,207 successful seconds would take
+61,603.5 seconds. This work would exceed the wall limit before the
+rest of the proof. The peak is 15.8 reported GB in ScalarCellsD.
+The scalar split and folded checks need their own measurement.
+
+Use the same first-match partition for S and C. Under the prefix
+Uniform2752FinalPProduct, assign numbered Cell modules by load and
+width. Assign StepG modules to the guard specialization at that pair.
+They may also check radius and well-formedness. This is whole-module
+accounting. GBankQ is shared by load. Split the remainder by Scalar,
+Rank, FullLow or EBank, then residual Product. Outside this prefix,
+match in order Reader or Coupled, Keygen, Verif, Image, Sign, Interior,
+LateSum or WalkGuardGrid, Quiet or FinalPGuard, RimArithmetic, Chain,
+Paired or Ordinary, FinalP or Columns, Transport or Outside, then
+residual. The ledger groups these names under the corresponding
+families. Neither file provides isolated measurements for the 44
+applications of the generic aligned bounds. An absent match has
+unknown cost. The two snapshots have different module sets.
+
+## Separate workload estimates
+
+These are planning scenarios and must not be added to S or C.
+
+* H3 has 741,603,853 modeled emissions for 408 dates. At 19,000 to
+  52,000 emissions per second one pass would take about 3.96 to
+  10.84 CPU hours. The proxy rate comes from another kernel.
+  The 4,000-second target needs at least 185,401 emissions per
+  second even with no other costs. See HeavyResourceChecks2752 at
+  `bramcohen/astra-w20-census` `1dd482577` and the front inventory
+  at `3ebc95883`.
+* LowBillDimensions2752 at `bramcohen/astra-w17-census` `0c7ff8993`
+  counts 1,818,374 bytes for retained and source families,
+  22,533,051 for interior and history, and 16,177,836 for late
+  and fold. The filters include unused modules and omit dependencies.
+  For the interior, 391,919,734 dense products must average at most
+  6.89 microseconds each to fit 2,700 seconds before setup or replay.
+  Even 10 microseconds would require 3,919 seconds. A sparse or
+  shared calculation needs a measured comparison.
+
+HeavyGateEstimate2752 and HeavyDateCosts2752.csv at
+`bramcohen/astra-w20-census` `756a6b068` give the 408-date breakdown.
+At 52,000 emissions per second two passes take about 28,523 seconds
+for the direct count or 15,407 seconds for 400,584,212 packed emissions.
+Both threaten the H3 allocation. At one KiB retained per emission the
+largest shared group would require about 18.16 GiB. Bytes per emission
+and measured peak remain unknown. For the heavy size estimate,
+14,466,734 bytes is a filename inventory, with 14,623,406 bytes in
+the proposed scenario before wiring. Neither is a closure measurement.
