@@ -2468,3 +2468,7 @@ missing = "Requires the RoleComparison module report and count inventory"
 [SeedPrefix2752]
 note = "SeedPrefix2752.md"
 missing = "Requires the integrated source object 07cc29e1e."
+
+[WalkMeasured2752]
+note = "WalkMeasured2752.md"
+missing = "Requires the RoleComparison module report and count inventories."
