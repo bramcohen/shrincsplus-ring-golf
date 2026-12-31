@@ -70,23 +70,26 @@ theorem mixedHalf (o : Owner x.p) (ht : t.val < 2) (i : Rank x.p t)
     (l : (halfFill v H o.val ⟨t.val,ht⟩ ptr).left = (halfFill s H o.val ⟨t.val,ht⟩ ptr).left)
     (u : (halfFill v H o.val ⟨t.val,ht⟩ ptr).right = (halfFill s H o.val ⟨t.val,ht⟩ ptr).right) :
     (halfFill s H o.val ⟨t.val,ht⟩ ptr).node x.h 0 =
-    (halfFill v H o.val ⟨t.val,ht⟩ ptr).node g 0 := by
+    (halfFill v H o.val ⟨t.val,ht⟩ ptr).node g 0 ∧
+    AtRank g (Ordered.canonical x.p) o t i (halfFill v H o.val ⟨t.val,ht⟩ ptr) := by
   have hi (j : Bool) : 2 ≤ (Width.child t ht j).val := by simp only [Width.child]; omega
   have eq (j : Bool) : (childFill a H o ht i j).node x.h 0 =
       (childFill b H o ht i j).node g 0 :=
     mixedQuarter rows r tag same o (hi j) (branchIndex ht i j)
-  refine mixedNode (o := o) (i := i) same
-    (halfRank (s := s) (ptr := ptr) (child := childFill a H o ht i) ht tag ?_ left right)
-    (halfRank (s := v) (ptr := ptr) (child := childFill b H o ht i) ht tag ?_
-      (l.trans (left.trans (eq false))) (u.trans (right.trans (eq true)))) 0 (by decide)
-  · intro j
-    have h := physicalQuarter rows tag o (hi j) (branchIndex ht i j)
-    rw [AtRank,dif_neg (Nat.not_lt.mpr (hi j))] at h
-    exact h
-  · intro j
+  have site : AtRank g (Ordered.canonical x.p) o t i (halfFill v H o.val ⟨t.val,ht⟩ ptr) := by
+    refine halfRank (child := childFill b H o ht i) ht tag ?_
+      (l.trans (left.trans (eq false))) (u.trans (right.trans (eq true)))
+    intro j
     have h := syntheticQuarter r tag g o (hi j) (branchIndex ht i j)
     rw [AtRank,dif_neg (Nat.not_lt.mpr (hi j))] at h
     exact h
+  refine ⟨mixedNode same
+    (halfRank (s := s) (ptr := ptr) (child := childFill a H o ht i) ht tag ?_ left right)
+    site 0 (by decide),site⟩
+  intro j
+  have h := physicalQuarter rows tag o (hi j) (branchIndex ht i j)
+  rw [AtRank,dif_neg (Nat.not_lt.mpr (hi j))] at h
+  exact h
 
 #print axioms syntheticQuarter
 #print axioms physicalQuarter

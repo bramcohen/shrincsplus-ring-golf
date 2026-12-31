@@ -73,14 +73,16 @@ private theorem remainingInput (f : Fill) (g : Hash) (n : ℕ) (le : n ≤ 7) (q
     · exact ⟨n,by omega,by rw [Fill.input,if_neg (by omega : n ≠ 7)]; exact eq⟩
     · exact ih (by omega) tail
 
-theorem listedAt {h : Height} {K : Slot h → Prop} {z : Slot h} {s u : MachineState}
-    (a : AtRank g (Ordered.canonical p) o t i f) (born : Birth o t i z) (live : K z)
-    (left : load s (s.getReg .x6) = f.left) (right : load s (s.getReg .x7) = f.right)
-    (path : Chain.Listed p g s u 243 (Chain.requests g s f.header f.base f.nonce)) :
-    GoodAt p g K s u 243 := by
-  refine ⟨path.1,_,path.2.1,?_⟩
+def InsertCalls {p : P} {h : Height} (g : Hash) (z : Slot h)
+    (xs : List Query) : Prop :=
+  ∀ q ∈ xs, ∃ (o : Owner p) t i k, Birth o t i z ∧
+    q = ringQuery (Ordered.dependency (vectorAt p (Ordered.canonical p) g) o t i k)
+
+theorem insertCalls {h : Height} {z : Slot h} {s : MachineState}
+    (a : AtRank g (Ordered.canonical p) o t i f) (born : Birth o t i z)
+    (left : load s (s.getReg .x6) = f.left) (right : load s (s.getReg .x7) = f.right) :
+    InsertCalls (p := p) g z (Chain.requests g s f.header f.base f.nonce) := by
   intro q mem
-  refine ⟨path.2.2 q mem,.inr ?_⟩
   have existsInput : ∃ e, e ≤ 7 ∧ q = f.input g e := by
     rw [Chain.requests,List.mem_cons,initial,left,right] at mem
     rcases mem with eq|tail
@@ -90,8 +92,17 @@ theorem listedAt {h : Height} {K : Slot h → Prop} {z : Slot h} {s u : MachineS
       exact tail
   obtain ⟨e,le,eq⟩ := existsInput
   obtain ⟨k,addr⟩ := rankPacket a e le
-  exact ⟨o,t,i,k,z,born,live,eq.trans addr⟩
+  exact ⟨o,t,i,k,born,eq.trans addr⟩
 
+theorem listedAt {h : Height} {K : Slot h → Prop} {z : Slot h} {s u : MachineState}
+    {xs : List Query} {n : ℕ} (calls : InsertCalls (p := p) g z xs) (live : K z)
+    (path : Chain.Listed p g s u n xs) : GoodAt p g K s u n := by
+  refine ⟨path.1,_,path.2.1,?_⟩
+  intro q mem
+  obtain ⟨o,t,i,k,born,eq⟩ := calls q mem
+  exact ⟨path.2.2 q mem,.inr ⟨o,t,i,k,z,born,live,eq⟩⟩
+
+#print axioms insertCalls
 #print axioms rankPacket
 #print axioms remainingInput
 #print axioms listedAt

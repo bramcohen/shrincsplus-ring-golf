@@ -1,3 +1,4 @@
+import Uniform2752NonceMixedPackets
 import Uniform2752NonceMixedQuarter
 import Uniform2752NonceMixedData
 import SignLogA5QuarterTurn2752
@@ -9,7 +10,7 @@ open Short2755.Primary.RootGame.FitsCert (P)
 open _root_.Alias29.U2752.Signer.Scan.Attached.Route (height)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
   (Chain LocalSeek MixedData Paid OrdinaryRows QuarterPath)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill quarterFill)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill quarterFill quarterSlot)
 open _root_.Alias29.U2752.Signer.MenuChain (spec load)
 open _root_.Alias29.U2752.Signer.MenuMiss (serial degree row)
 open MenuRisk (Width)
@@ -46,7 +47,11 @@ theorem mixedArm {x : Paid} {y : ℕ} {g : Hash}
     (l : QuarterPath.Arm o.val t.val i.val j.toNat n.val H s u)
     (m : QuarterPath.Arm o.val t.val i.val j.toNat n.val H v w) :
     (spec g w H (serial o.val t.val j.toNat) (degree v 1) n.val).1 =
-    (spec x.h u H (serial o.val t.val j.toNat) (degree s 1) n.val).1 := by
+    (spec x.h u H (serial o.val t.val j.toNat) (degree s 1) n.val).1 ∧
+    InsertCalls (p := x.p) g
+      (quarterSlot (d := height x.p) ⟨o.val,by rw [← snapshotSize]; exact o.isLt⟩
+        ⟨t.val,ht⟩ ⟨j.toNat,by cases j <;> decide⟩ n)
+      (Chain.requests g w H (serial o.val t.val j.toNat) n.val) := by
   have bound : o.val < (height x.p).count := (snapshotSize x.p) ▸ o.isLt
   have ho : o.val < 64 := bound.trans_le (by cases height x.p <;> decide)
   have d := data.move (QuarterPath.copy l.hold.mem ho) (QuarterPath.copy m.hold.mem ho)
@@ -57,9 +62,25 @@ theorem mixedArm {x : Paid} {y : ℕ} {g : Hash}
   rw [childFill_eq a H o ht i j n eq,childFill_eq b H o ht i j n eq] at root
   change load u (row o.val t.val j.toNat + _root_.Alias29.U2752.Signer.MenuMiss.w 32) = _ at lr
   change load w (row o.val t.val j.toNat + _root_.Alias29.U2752.Signer.MenuMiss.w 32) = _ at mr
-  simp only [spec,l.left,l.right,m.left,m.right,ll,lr,ml,mr]
-  rw [← Fill.walk_zero,← Fill.walk_zero]
-  exact root.symm
+  constructor
+  · simp only [spec,l.left,l.right,m.left,m.right,ll,lr,ml,mr]
+    rw [← Fill.walk_zero,← Fill.walk_zero]
+    exact root.symm
+  have hi : 2 ≤ (Width.child t ht j).val := by simp only [Width.child]; omega
+  have site : AtRank g (Ordered.canonical x.p) o (Width.child t ht j)
+      (branchIndex ht i j) (childFill b H o ht i j) :=
+    syntheticQuarter r tag g o hi (branchIndex ht i j)
+  rw [childFill_eq b H o ht i j n eq] at site
+  let ref := Ordered.endpoint x.p b b
+  refine insertCalls (s := w) site (z := quarterSlot (ref.owner o) ⟨t.val,ht⟩
+    ⟨j.toNat,by cases j <;> decide⟩ n) ?_ ?_ ?_
+  · refine ⟨ref.owner o,rfl,?_⟩
+    rw [dif_neg (Nat.not_lt.mpr hi)]
+    exact (ref.childSlot o ht i j n eq).symm
+  · rw [m.left]
+    exact ml
+  · rw [m.right]
+    exact mr
 
 #print axioms childFill_eq
 #print axioms mixedArm

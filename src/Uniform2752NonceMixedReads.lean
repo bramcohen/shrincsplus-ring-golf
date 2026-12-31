@@ -33,16 +33,16 @@ theorem mixedReads {x : Paid} {y : ℕ} {g : Hash} {L : Finset (Slot (height x.p
       ⟨copyLabels _ hist.copy,data.right,data.high,data.degrees⟩
     have eq := key.symm.trans (commonNonce l.tableHigh k.isLt j'.isLt)
     rcases show j' = 0 ∨ j' = 1 by omega with rfl|rfl
-    · exact mixedArm rows start tag same (base.move l r) own ht ix false n
-        (eq.trans (sq k false)) left right
-    · exact mixedArm rows start tag same (base.move l r) own ht ix true n
-        (eq.trans (sq k true)) left right
+    · exact (mixedArm rows start tag same (base.move l r) own ht ix false n
+        (eq.trans (sq k false)) left right).1
+    · exact (mixedArm rows start tag same (base.move l r) own ht ix true n
+        (eq.trans (sq k true)) left right).1
   · intro M c d u w H l r grow cache tag nl nr hl hr ls lv mw mz lw rw' lz rz
     have next := grow.advance hist
     have ok : SquareTable.Correct c := SquareTable.preserve sq (fun z lo _ =>
       (next.copy.tableHigh z (by omega)).trans (hist.copy.tableHigh z (by omega)).symm)
-    exact mixedHalfCall rows start tag same next cache own.isLt ix
-      (nl.symm.trans (ok k false)) (nr.symm.trans (ok k true)) hl hr ls lv mw mz lw rw' lz rz
+    exact (mixedHalfCall rows start tag same next cache own.isLt ix rfl
+      (nl.symm.trans (ok k false)) (nr.symm.trans (ok k true)) hl hr ls lv mw mz lw rw' lz rz).1
 
 #print axioms mixedReads
 
