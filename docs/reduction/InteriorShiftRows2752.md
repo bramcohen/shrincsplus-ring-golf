@@ -60,3 +60,31 @@ since a flag below 2^b shifts to one below 2^(b+1), with reduction
 modulo eight at saturation. Use child8_pair to apply linear_upper.
 The row comparisons must still be checked at the same child bit,
 count and mark. Comparing totals alone does not suffice.
+
+## Finite check on the selected matrices
+
+Run `python3 -I -B docs/reduction/scripts/InteriorShiftRows2752.py`
+from the repository root. For each group take a case of maximal
+first date, so its plain prefix spans the whole shared range. The
+equality of the plain matrices across cases of that group was
+checked separately in InteriorPool2752. In a prefix block b the
+relative day is 4 and the late switch is false. Block zero has
+29 input rows per flag, with no extra row for count 29. Block one
+has eight including the overflow row, and later blocks five.
+
+The check adds the four terms of linearEntry by successor flag,
+destination count and mark, combining coincident keys. For each
+reachable flag f and every reachable g containing f, it checks the
+shift permutation on each positive coefficient, verifies reachability
+and bit inclusion at the successor, and compares against the
+coefficient at g with zero as the default. Counts include reflexive
+comparisons. The digest is over the flattened rows in plan order.
+This verifies integer comparisons in the proposed evaluator only.
+
+For 631 groups and 2,472 prefix applications the check visits
+144,692 component rows, with 1,185,387 nonzero coefficients.
+All 361,724 row comparisons and 3,291,445 coefficient comparisons
+pass. Row digest
+`979a35391d7f9365db0ec09d3e0516f940ca640294db29bafd82b43888424d2b`.
+The two stdout lines have SHA256
+`b99b736371dc6717baf0065c3f1f1ef14c6b0054de2452883690da0481816ce7`.

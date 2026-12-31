@@ -2362,3 +2362,8 @@ missing = "Requires the strict InteriorPool2752.py --bills replay"
 [InteriorSeparate2752]
 note = "InteriorSeparate2752.md"
 missing = "Requires the strict InteriorPool2752.py --bills replay and independently generated case log"
+
+[InteriorShiftRows2752]
+note = "InteriorShiftRows2752.md"
+line_count = 2
+sha256 = "b99b736371dc6717baf0065c3f1f1ef14c6b0054de2452883690da0481816ce7"
