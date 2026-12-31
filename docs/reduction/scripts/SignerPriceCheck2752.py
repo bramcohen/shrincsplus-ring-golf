@@ -86,27 +86,48 @@ for i, (_, old, nx, ns, good, carries, mult, _) in enumerate(DATA):
     a.append(ordinary[i]*Q(mult, 10**10) + hard[i]*bad)
     f.append(hard[i]*(failure if i < 2 else bad+veto))
 
-v = Q(1)
-for j in range(14, -1, -1):
-    value = price(154)
-    repeats = Q(0)
-    for k in range(4):
-        value = a[k]*value + f[k]*v
-        if k < 3:
-            term = SHARED[k]*value
-            for factor in hard[k+1:]:
-                term *= factor
-            repeats += term
-    paid = RATE*ACCEPT*(value + Q(6*j, 5)*repeats)
-    skip = RATE*(1-ACCEPT+ACCEPT*Q(j, 360))
-    assert 0 <= skip < 1
-    v = ceiling(paid/(1-skip), 10**6)
-    assert v >= 1 and paid + skip*v <= v
-    print('j', j, 'value in millionths', int(v*10**6))
 
-assert v <= Q(20323937922, 10**6) < 20324
+def continuation(terminal_blocks, extra_per_payment=0, verbose=False):
+    """Uniform additive charge before HT2 on every paid attempt, including failures."""
+    v = Q(1)
+    for j in range(14, -1, -1):
+        value = price(terminal_blocks)
+        repeats = Q(0)
+        for k in range(4):
+            value = a[k]*value + f[k]*v
+            if k < 3:
+                term = SHARED[k]*value
+                for factor in hard[k+1:]:
+                    term *= factor
+                repeats += term
+        paid = RATE*ACCEPT*price(extra_per_payment)*(value + Q(6*j, 5)*repeats)
+        skip = RATE*(1-ACCEPT+ACCEPT*Q(j, 360))
+        assert 0 <= skip < 1
+        v = ceiling(paid/(1-skip), 10**6)
+        assert v >= 1 and paid + skip*v <= v
+        if verbose:
+            print('j', j, 'value in millionths', int(v*10**6))
+    return v
+
+
+v = continuation(154, verbose=True)
+assert v == Q(20323937922, 10**6) < 20324
 assert price(395261)*v <= Q(65517501596, 10**6) < 65536
 print('moment in upper millionths', int(ceiling(price(395261)*v, 10**6)*10**6))
+
+for extra, start, moment in [
+        (0, 20314671253, 65487628990),
+        (154, 20323951537, 65517545486),
+        (155, 20324011813, 65517739796),
+        (248, 20329618213, 65535812933),
+        (249, 20329678505, 65536007294)]:
+    revised = continuation(0, extra)
+    upper = ceiling(price(395261)*revised, 10**6)
+    assert revised == Q(start, 10**6) and upper == Q(moment, 10**6)
+    assert (revised <= 20324) == (extra <= 154)
+    assert (upper <= 65536) == (extra <= 248)
+    print('zero tail, extra per payment', extra, 'V0 and moment in upper millionths',
+          int(revised*10**6), int(upper*10**6))
 
 
 # Match the screened offer rates to the three actual child/root certificates.
