@@ -168,3 +168,18 @@ lines. Its stdout SHA-256 was
 2713be75159bb2fcf460e731f3f4df9388b1a7f2c6dd4ab6ad22b94239fe9383,
 identical to the inherited manifest. The ordinary runner still
 selects the current fixture. No change was made to that entry.
+
+### Reader manifest composition check
+
+W19 at 1a605580d has 64 Reader manifest tables. W21 at
+b69d44682 has 99. Their six common names are ReaderExchange2752,
+ReaderFirstPass2752, ReaderMeasureProof2752, ReaderR9Proof2752,
+ReaderRowsShortLog2752 and ReaderTop2752. Each common table
+has equal parsed values at both pins. Shared cited notes and
+script paths are byte-identical across the two snapshots.
+
+A temporary reader-only overlay combined the 157 unique
+manifest tables and 301 cited note and script paths.
+The standard runner's --check accepted all 157 names.
+This checks manifest composition, citations and helper
+registration. It adds no new replay, Lean or resource result.
