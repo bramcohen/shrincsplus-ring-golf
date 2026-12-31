@@ -162,3 +162,65 @@ is being inferred. This supplies the first-pass implication
 without a new strip induction, subject to the cited Cap and
 focused port results. It gives no equality between physical
 and synthetic writer outputs.
+
+## 5. Exact row adapter
+
+Use the namespace of ReaderMeasureOwner2752 with the opens
+of ReaderMeasureDescent2752 and ReaderOwnerLayout2752 at
+230eb322a. Open Uniform2752.GiveUp.LogRows.Orders and its
+OwnerModel namespace. Here Row is the type in ReaderMeasureOwner,
+and zeroExit and focus are the definitions of ReaderNormalizedStart.
+Do not substitute the older FirstOne predicate for first zeroExit.
+
+```lean
+def callsAt {D : Finset Query} (C : Calls D)
+    (entry : P → Fin (newCT 0) → MachineState)
+    (G : ∀ p, Row D p → Hash) : Calls D :=
+  { C with ownerExitOne := fun p k v => first zeroExit (G p v) (entry p k) }
+
+noncomputable def factsAt {D : Finset Query}
+    (hb : Bank.book ⊆ D) (C : Calls D)
+    (entry : P → Fin (newCT 0) → MachineState)
+    (G : ∀ p, Row D p → Hash) (p : P) (x : D → Ans)
+    (sp : DrawSplit ((layoutDeep D).leaf.J p))
+    {w : ℕ} (hw : w = 16 ∨ w = 32 ∨ w = 64)
+    (e : Ports w ↪ sp.N)
+    (ready : ∀ v : Row D p,
+      let z := (sp.equiv v).1
+      let c := ownerCarry hb C p x
+      let M := model w e
+      (M.rootOf z).Good 0 → ¬ M.ovfOf z →
+      Prepared (G p v) c (fun j => BitVec.ofFin ((sp.equiv v).2 j))
+        ((M.rootOf z).order 0) (entry p c)) :
+    OwnerFacts (Uo₀ hb (callsAt C entry G)) p x
+```
+
+Here Prepared is LogCap.OwnerPass.Prepared. Apply ownerOfOrders
+to the displayed Uo₀, p, x, sp, ownerCarry hb C p x,
+(model w e).rootOf and (model w e).ovfOf. The probability
+premise is model_short hw e. For run introduce v,good,ok,won.
+Rewrite nb_install at this same callsAt. The target reduces to
+
+    p = p ∧ first zeroExit (G p v) (entry p (ownerCarry hb C p x)).
+
+Indeed rec0 only projects ht3, ht2, ht1 and ht0. All four
+projections of callsAt reduce to the original calls. This is
+also why the carry is computed at x, independently of v.
+Use reflexivity and §4 on ready v good ok with won. This
+constructs data of type OwnerFacts, hence the use of def.
+
+To specialize, take entry from the joint initializer, G p v =
+extend p (focus E p v), sp and e the split and composite port
+embedding in FocusedOrders2752. In §3 take the atom embedding
+A.cells hdr one x, so the whole port embedding reduces to e.
+At the identity permutation the unfocused read on an installed
+row equals extend p v. On a block coordinate both sides read
+v by freshness and on_row. Conversely any query in D of row
+some (.leaf p) has coord, so away from block coordinates both
+sides are zero. Apply focused. On each numbered port the E test
+passes by FocusedOrders, so atom_read gives read. On each draw
+packet the same test passes by Header.member and the public
+byte test. Thus draw_response gives the equality of functions
+needed to rewrite answer g p 0 in §3. This supplies ready
+for every v, including those having no actual payment.
+No event is charged for extending the nondraw answers.
