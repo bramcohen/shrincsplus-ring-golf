@@ -26,26 +26,9 @@ open _root_.Uniform2752.Reuse.Mask.LogRows
 
 open _root_.Uniform2752.GiveUp.LogRows.Orders.OwnerModel (orderCalls orderOwner J)
 
-theorem domainForRows (a : ShrincsGolf.Adversary SignerLog.sub.sizes)
-    (extra : Finset ShrincsGolf.Query) :
-    ∃ D : Finset ShrincsGolf.Query, logDomain a ⊆ D ∧ extra ⊆ D ∧
-      ∀ q : ShrincsGolf.Query, q.1 = 0 → q ∈ D := by
-  let W := (Finset.univ : Finset (ShrincsGolf.Bytes 64)).image
-    (fun y => (⟨0,y⟩ : ShrincsGolf.Query))
-  refine ⟨(logDomain a ∪ extra) ∪ W, ?_, ?_, ?_⟩
-  · intro q h
-    exact Finset.mem_union.mpr (.inl (Finset.mem_union.mpr (.inl h)))
-  · intro q h
-    exact Finset.mem_union.mpr (.inl (Finset.mem_union.mpr (.inr h)))
-  · rintro ⟨n,y⟩ hn
-    change n = 0 at hn
-    subst n
-    exact Finset.mem_union.mpr (.inr (Finset.mem_image.mpr ⟨y, Finset.mem_univ _, rfl⟩))
-
 theorem visitedUniform {I : Type} (a : ShrincsGolf.Adversary SignerLog.sub.sizes)
     (Q : ℕ) (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127)
     (D : Finset ShrincsGolf.Query) (domain : logDomain a ⊆ D)
-    (one : ∀ q : ShrincsGolf.Query, q.1 = 0 → q ∈ D)
     (base : LogRows.Calls D) (visits : PaidVisits base)
     (σ : ∀ p, Fin (Uniform2752.CountScreen.newCT 0) → Equiv.Perm (J D p))
     (input : ShrincsGolf.Input legacy2752.sizes .sign) :
@@ -67,11 +50,10 @@ theorem visitedUniform {I : Type} (a : ShrincsGolf.Adversary SignerLog.sub.sizes
     ⟨visits.records.top, visits.records.suffix, visits.records.branch⟩
   exact physicalUniform a Q low hi D domain C
     (recordedTop C hb runs) (recordedSuffix C hb runs) (recordedBranch C hb runs)
-    (orderOwner hb base σ input one)
+    (orderOwner hb base σ input (fun _ h => hb (_root_.Alias29.U2754.Images.Bank.included h)))
     (decisionRows D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
       (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C))
 
-#print axioms domainForRows
 #print axioms visitedUniform
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
