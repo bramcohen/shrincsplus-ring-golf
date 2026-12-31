@@ -51,17 +51,17 @@ theorem Roots.accepted (roots : Roots (Alias29.U2752.HT3.Root.chosen s i j) c)
 /-- From the root scan through the first admitted opening. In particular
 the source validity, startup tokens and copied heap all follow from the
 representation before the signer returns from the root routine. -/
-theorem Roots.from_root_preserved {input : ShrincsGolf.Input images2752.sizes .sign}
+theorem Roots.from_root_preserved {input : ShrincsGolf.Input legacy2752.sizes .sign}
     (roots : Roots (Alias29.U2752.HT3.Root.chosen s i j) (S.chosen t.out))
     (ready : Alias29.U2752.HT3.Root.Ready s 0x5808 0x1010 m n)
     (first : TopCombine.First (TopBatch.prepared s) m n i j)
-    (space : Workspace (initialState images2752 .sign input) s)
+    (space : Workspace (initialState legacy2752 .sign input) s)
     (limit : r < 2^25)
     (skip : ∀ l, l < r → Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h l)) = none)
+      (h (SaltWire.index (initialState legacy2752 .sign input) h l)) = none)
     (hit : Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h r)) = some p) :
-    let z := initialState images2752 .sign input
+      (h (SaltWire.index (initialState legacy2752 .sign input) h r)) = some p) :
+    let z := initialState legacy2752 .sign input
     ∃ tree v k c, Accepted s tree 0x1010 m n i j ∧ Roots tree (S.chosen t.out) ∧
       Preserved s z tree v S t h (2^25 - (r+1)) 25 [] p ∧
       k ≤ successCost n i j + 61341 + 249*(r+1) ∧ c ≤ successCost n i j + 61713 + 378*(r+1) ∧
@@ -80,17 +80,17 @@ theorem Roots.from_root_preserved {input : ShrincsGolf.Input images2752.sizes .s
       rw [← Nat.add_assoc, (run.trans next).execute, evalWithAnswerFn_map, exec, charge_charge,
         Nat.zero_add]⟩
 
-theorem Roots.from_root_kept {input : ShrincsGolf.Input images2752.sizes .sign}
+theorem Roots.from_root_kept {input : ShrincsGolf.Input legacy2752.sizes .sign}
     (roots : Roots (Alias29.U2752.HT3.Root.chosen s i j) (S.chosen t.out))
     (ready : Alias29.U2752.HT3.Root.Ready s 0x5808 0x1010 m n)
     (first : TopCombine.First (TopBatch.prepared s) m n i j)
-    (space : Workspace (initialState images2752 .sign input) s)
+    (space : Workspace (initialState legacy2752 .sign input) s)
     (limit : r < 2^25)
     (skip : ∀ l, l < r → Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h l)) = none)
+      (h (SaltWire.index (initialState legacy2752 .sign input) h l)) = none)
     (hit : Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h r)) = some p) :
-    let z := initialState images2752 .sign input
+      (h (SaltWire.index (initialState legacy2752 .sign input) h r)) = some p) :
+    let z := initialState legacy2752 .sign input
     ∃ tree v k c, Accepted s tree 0x1010 m n i j ∧ Roots tree (S.chosen t.out) ∧
       Admitted z tree v S t h (2^25 - (r+1)) 25 [] p ∧ Kept s v ∧
       k ≤ successCost n i j + 61341 + 249*(r+1) ∧ c ≤ successCost n i j + 61713 + 378*(r+1) ∧
@@ -100,17 +100,17 @@ theorem Roots.from_root_kept {input : ShrincsGolf.Input images2752.sizes .sign}
     roots.from_root_preserved ready first space limit skip hit
   exact ⟨tree, v, k, c, out, data, done.admitted, done.kept, hk, hc, run⟩
 
-theorem Roots.from_root {input : ShrincsGolf.Input images2752.sizes .sign}
+theorem Roots.from_root {input : ShrincsGolf.Input legacy2752.sizes .sign}
     (roots : Roots (Alias29.U2752.HT3.Root.chosen s i j) (S.chosen t.out))
     (ready : Alias29.U2752.HT3.Root.Ready s 0x5808 0x1010 m n)
     (first : TopCombine.First (TopBatch.prepared s) m n i j)
-    (space : Workspace (initialState images2752 .sign input) s)
+    (space : Workspace (initialState legacy2752 .sign input) s)
     (limit : r < 2^25)
     (skip : ∀ l, l < r → Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h l)) = none)
+      (h (SaltWire.index (initialState legacy2752 .sign input) h l)) = none)
     (hit : Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h r)) = some p) :
-    let z := initialState images2752 .sign input
+      (h (SaltWire.index (initialState legacy2752 .sign input) h r)) = some p) :
+    let z := initialState legacy2752 .sign input
     ∃ tree v k c, Accepted s tree 0x1010 m n i j ∧ Roots tree (S.chosen t.out) ∧
       Admitted z tree v S t h (2^25 - (r+1)) 25 [] p ∧
       k ≤ successCost n i j + 61341 + 249*(r+1) ∧ c ≤ successCost n i j + 61713 + 378*(r+1) ∧
