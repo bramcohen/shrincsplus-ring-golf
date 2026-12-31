@@ -22,6 +22,9 @@ theorem short_arith (base a b i : Nat) (ha : a < 1024) (hb : b < 1024) (hi : i �
   rw [Nat.add_assoc _ 1024, Nat.mod_add_mod]
   intro eq
   obtain ⟨u,v,h⟩ := congruent _ _ eq
+  have aligned : base + (a + 2049*u) = base + (b + (1024+i) + 2049*v) := by
+    simpa only [Nat.add_assoc] using h
+  have same := Nat.add_left_cancel aligned
   rcases Nat.lt_or_ge v u with lt|le
   · have small : b+(1024+i) < 2049 :=
       Nat.add_lt_add_of_lt_of_le hb (Nat.add_le_add_left hi 1024)
