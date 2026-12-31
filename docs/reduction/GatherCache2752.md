@@ -28,3 +28,7 @@ theorem packet100_ok (i o : Bool) : agrees 16 1 0 0 i o (packet100 i o) := by
 ```
 
 For each input pair the kernel decides the original three equalities against get at tags 0, 1 and 2. No equality about the candidate evaluator is used as a premise. A bad triple cannot satisfy these checks. The packet remains a trio, so its values at other tags continue to equal its third component. Keep all existing theorem statements and proof bodies byte-identical. Only the eval% arguments in the six first-column modules change. No new theorem is needed. The kernel still incurs the full cost of the original check. A separate queue probe must determine whether caching the candidate is enough.
+
+## Candidate implementation
+
+The dedicated GatherCache2752 module imports ShrinkGather2752. This keeps the 36 positive-column files and their imports untouched. Only the six zero-column modules import the new helper. Reversing the import change and the 42 substitutions from gatherData to gatherCached restores those six files byte for byte. All 42 checks and print commands remain. The seven changed Lean sources pass leanscan. Raw Lean delta +4568 B, no measured saving yet. Compare Quad10 against the timeout first, then check all six modules and their GatherIndex callers.
