@@ -2520,3 +2520,374 @@ uncited = true
 
 [SignLogTipReply2752]
 uncited = true
+[ReplayRoutes2752]
+note = "ReplayRoutes2752.md"
+missing = "The two frozen S graph and size ledgers are external inputs"
+
+[FusionMoments2752]
+note = "FusionMoments2752.md"
+missing = "The historical EndExact78Closed2752 source is an external input"
+
+[FusionIntervals2752]
+note = "FusionIntervals2752.md"
+missing = "The historical EndExact78Closed2752 source is an external input"
+
+[SyntaxDelta2752]
+note = "SyntaxReach2752.md"
+missing = "The frozen source and two syntax rewrite ledgers are external inputs"
+
+[FusionGrid2752]
+note = "FusionGrid2752.md"
+missing = "The two historical Fusion grid sources are external inputs"
+
+[ResidualMix2752]
+note = "ResidualMix2752.md"
+missing = "The ten pinned FullScope ledgers and selected supplier sources are external inputs"
+
+[SignerRepeat2752]
+note = "SignerRepeat2752.md"
+missing = "The selected signer and support ledgers and their historical sources are external inputs"
+
+[BranchCoverage2752]
+note = "BranchCoverage2752.md"
+missing = "The frozen remote tips, module maps and source ledger are external inputs"
+
+[ProofBudget2752]
+note = "ProofBudget2752.md"
+missing = "The residual model, main tree and pinned 16027 source files are external inputs"
+
+[LowRuns2752]
+note = "LowRuns2752.md"
+missing = "The frozen module sizes and twelve low table sources are external inputs"
+
+[ProofHeaders2752]
+note = "ProofHeaders2752.md"
+missing = "The residual ledgers and 16027 pinned source files are external inputs"
+
+[RouteMenu2752]
+note = "RouteMenu2752.md"
+line_count = 15
+sha256 = "a5ef8e06a5db53af1af1930c652f55bca719e3d920a4fefb656b9af52952aa8b"
+
+[RankReuse2752]
+note = "RankReuse2752.md"
+missing = "The two-root graph, source sizes and four trial modules are external inputs"
+
+[TrialUnion2752]
+note = "TrialUnion2752.md"
+missing = "The residual and trial sources are external inputs"
+
+[RoleComparison2752]
+note = "RoleComparison2752.md"
+missing = "The two pinned count ledgers and residual extracts are external inputs"
+
+[FoldPlan2752]
+note = "FoldPlan2752.md"
+missing = "RoleComparison uses external source counts and residual ledgers"
+
+[FrontStream2752]
+note = "FrontStream2752.md"
+line_count = 4
+sha256 = "7af5ef266d27489a2a41a5dfc2f415186c314dbfdb1cb120dbb93ca92ea38c33"
+
+[FrontMask2752]
+note = "FrontMask2752.md"
+line_count = 5
+sha256 = "b63e387de28f9f1ab2031efe4386da4468f0851c947c1d6476722e28a6b9700d"
+
+[FrontWork2752]
+note = "FrontWork2752.md"
+line_count = 15
+sha256 = "1d3ea81e904d1640be136942d8aa7c07b60c42cae01a2c728c1dffdc08182a26"
+
+[TerminalThree2752]
+note = "TerminalThree2752.md"
+line_count = 8
+sha256 = "0d5faf92f08821d259fe5f54fcfba156ee0a050b5bbec147d9e59b37733390a2"
+
+[TerminalNormalized2752]
+note = "TerminalNormalized2752.md"
+line_count = 5
+sha256 = "45f4bed4fc601d5112b74c226c75b8a5025e036a5f8c11c7ae9f090163d00ba5"
+
+[FoldReview2752]
+note = "FoldReview2752.md"
+line_count = 2
+sha256 = "71ffd544cd17ccff8390d2a6cbfa1cbc52029f3b9092befb614354112760b7c3"
+
+[TerminalPacked2752]
+note = "TerminalPacked2752.md"
+line_count = 2
+sha256 = "d6eb7d990160fc6951444a9d82f0db5d759adbecfa0d717db688077858aa9a20"
+
+[InteriorPool2752]
+note = "InteriorPool2752.md"
+line_count = 2
+sha256 = "39d61e3b530d2e9aa6f81dffe485ec6ea91f2938b0030420f8e8cc9859a35c2e"
+
+[InteriorSix2752]
+note = "InteriorSix2752.md"
+line_count = 2
+sha256 = "df9692155040fd091024e3990404fe25cc0f2aed4e653ddb7349cd48c6db2016"
+
+[InteriorTiming2752]
+note = "InteriorSix2752.md"
+line_count = 32
+sha256 = "9382dd1fa8c62bf25aed5386fa7c280829d888114b9df27bef1f8a3857dd4f2b"
+
+[ChainPacket2752]
+note = "ChainPacket2752.md"
+line_count = 11
+sha256 = "afb93c88f348ad6debd30c7865609be8e28b1eebe44bdde1288776331b1fb240"
+
+[ChainOrdered2752]
+note = "ChainOrdered2752.md"
+line_count = 26
+sha256 = "06b1ef3d115f2358b57143472f71b5ff6bd5b1ae0fae5074d45237192e2cdd95"
+
+[ChainPeak2752]
+note = "ChainPeak2752.md"
+line_count = 44
+sha256 = "cb9e6357dbf8fd45ae6902ea425ccd2805590d2657359846b7ba3f0370b567d1"
+
+[FrontReach2752]
+note = "FrontReach2752.md"
+line_count = 6
+sha256 = "215fc27262104892a1deded0fcb7ab5f219df8721b3720d6f62e72ceeee70e10"
+
+[FrontMenu2752]
+note = "FrontMenu2752.md"
+line_count = 3
+sha256 = "8b87ce70e8790e7efca62aee08f3ce7833d24e0bd95b8baba125a847eecc3923"
+
+[FrontPrices2752]
+note = "FrontMenu2752.md"
+missing = "Requires RetainedDated and RetainedArithmetic at 2a54a2d0d"
+
+[FrontSelect2752]
+note = "FrontSelect2752.md"
+missing = "Requires the literal selection witnesses at e9265d769"
+
+[FrontTotal2752]
+note = "FrontTotal2752.md"
+missing = "Requires the twenty MainR modules at 3ebc95883"
+
+[FrontSplit2752]
+note = "FrontSplit2752.md"
+missing = "Requires the main and extra arms and rowL at 3ebc95883"
+
+[ProductScalarFold2752]
+note = "ProductScalarFold2752.md"
+missing = "Requires Product cuts 06edbfa74 plus generated ChainGuardSeeds"
+
+[ProductMerge2752]
+note = "ProductMerge2752.md"
+line_count = 45
+sha256 = "ca30a92f2fd32a3d2b6ca7d71f827881a087cc8515e2cd23fb593736b12d203e"
+
+[ProductEdges2752]
+note = "ProductEdges2752.md"
+line_count = 3
+sha256 = "5172e7e98fb1481151dd8044bd97fe3e04c6dd6d63bca5276c5b38f304c19513"
+
+[DonorScale2752]
+note = "DonorScale2752.md"
+missing = "Requires Dated, Arithmetic and Donor at 1b6c24256"
+
+[LawRebuild2752]
+note = "LawRebuild2752.md"
+missing = "Requires Arithmetic and RankPacking at 1b6c24256"
+
+[RetainedFeeWord2752]
+note = "RetainedFeeWord2752.md"
+missing = "Requires Dated and Arithmetic at 1b6c24256"
+
+[RankFlag2752]
+note = "RankFlag2752.md"
+missing = "Requires Alphabet and RankPacking at 1b6c24256"
+
+[RetainedSupply2752]
+note = "RetainedSupply2752.md"
+missing = "Requires retained suppliers and Alphabet at 1b6c24256"
+
+[ProductSweep2752]
+note = "ProductSparse2752.md"
+line_count = 43
+sha256 = "420b38ea5d0c3a024000b986016622fbb3f83bb3393c3f7ae72024c3e1ef1161"
+
+[ProductNarrow2752]
+note = "ProductNative2752.md"
+line_count = 45
+sha256 = "32d940aefbfe99d27682156093d9623c9c350d58775f381af4b3ff46116613e4"
+
+[ProductProposal2752]
+note = "ProductProposal2752.md"
+line_count = 41
+sha256 = "e1a5e363fd686defc9738756faad02b8d86ca501372b6f332a88e1f556e9720a"
+
+[ProductSegments2752]
+note = "ProductSegments2752.md"
+line_count = 18
+sha256 = "90a9ed37910eadf3ccc2c7ba2e075c2e08648e2b14da0a5f9bb38d504971989b"
+
+[ProductGroups2752]
+note = "ProductGroups2752.md"
+line_count = 23
+sha256 = "5054865038b62ecd1064075a35c42b102f25e0302105d473027a2f97a8a321dd"
+
+[FullRoute2752]
+note = "FullRoute2752.md"
+line_count = 19
+sha256 = "f72f50efd5d08cef040b5febd5d95ed05c8611ee9a16a9d8510edb3e02ac4553"
+
+[ShellTrials2752]
+note = "ShellTrials2752.md"
+missing = "Requires the RoleComparison hand-src snapshot including SignLogCapPhysical2752"
+
+[InteriorDictionary2752]
+note = "InteriorDictionary2752.md"
+line_count = 2
+sha256 = "c040373eb2a10f50f082e4d57cacb2d24fbde4f060bd0d7e6f4f9cba0bf87fe5"
+
+[FirstBook2752]
+note = "FirstBook2752.md"
+line_count = 2
+sha256 = "3fd937f9d261d198127270d5c5c84d879a4a70d6be518e166e0378283f3087cb"
+
+[ShellContext2752]
+note = "ShellContext2752.md"
+missing = "Requires RoleComparison hand-src and module report"
+
+[MaskCore2752]
+note = "MaskCore2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[InteriorShares2752]
+note = "InteriorShares2752.md"
+missing = "Requires the strict InteriorPool2752.py --bills replay"
+
+[InteriorSeparate2752]
+note = "InteriorSeparate2752.md"
+missing = "Requires the strict InteriorPool2752.py --bills replay and independently generated case log"
+
+[InteriorShiftRows2752]
+note = "InteriorShiftRows2752.md"
+line_count = 2
+sha256 = "b99b736371dc6717baf0065c3f1f1ef14c6b0054de2452883690da0481816ce7"
+
+[ShellInterfaces2752]
+note = "ShellInterfaces2752.md"
+line_count = 7
+sha256 = "3a0f8bdbccde3d0ffac853769a5e397f94453fb660365c7895279e80ead3c78a"
+
+[FrameLeaves2752]
+note = "FrameLeaves2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[OutsideLedger2752]
+note = "OutsideLedger2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[LivePick2752]
+note = "LivePick2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[JointDefinitions2752]
+note = "JointDefinitions2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[LeafValues2752]
+note = "LeafValues2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[LaterPolynomial2752]
+note = "LaterPolynomial2752.md"
+missing = "Requires original RetainedArithmetic and RetainedDated at 1db8df402"
+
+[DonorMaximum2752]
+note = "DonorMaximum2752.md"
+missing = "Requires original retained donor, dated and arithmetic tables at 1db8df402"
+
+[OutsidePaths2752]
+note = "OutsidePaths2752.md"
+missing = "Requires the frozen OutsideStoredInteriorPacked source"
+
+[OverlapRows2752]
+note = "OverlapRows2752.md"
+missing = "Requires frozen OutsideStoredOverlapUnits and OutsideStoredDepleteWholeTable sources"
+
+[SectionSlices2752]
+note = "SectionSlices2752.md"
+missing = "Requires the original section literals at fea56dd20"
+
+[LogWordReplay2752]
+note = "LogWordReplay2752.md"
+missing = "Requires pinned signer and log replay git objects on the audit branches"
+
+[ProbeExceptions2752]
+note = "ProbeExceptions2752.md"
+missing = "Requires frozen OutsideStored DepleteTable, ExceptionTable and FutureTable"
+
+[SignerFrontier2752]
+note = "SignerFrontier2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[SignerInterior2752]
+note = "SignerInterior2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[FoldImports2752]
+note = "FoldImports2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[HistoryImports2752]
+note = "HistoryImports2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[OffsetImports2752]
+note = "OffsetImports2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[ResidualImports2752]
+note = "ResidualImports2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[TreeInputs2752]
+note = "TreeInputs2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[FoldHeader2752]
+note = "FoldHeader2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[TreeTerms2752]
+note = "TreeTerms2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[TreeGroups2752]
+note = "TreeGroups2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[PolynomialInputs2752]
+note = "PolynomialInputs2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[SeedPrefix2752]
+note = "SeedPrefix2752.md"
+missing = "Requires the integrated source object 07cc29e1e."
+
+[WalkMeasured2752]
+note = "WalkMeasured2752.md"
+missing = "Requires the RoleComparison module report and count inventories."
+
+[OwnerInventory2752]
+note = "OwnerInventory2752.md"
+missing = "Requires the planned module inventory and landing and signer Git objects."
+
+[OwnerCompletenessAudit2752]
+note = "OwnerCompletenessAudit2752.md"
+missing = "Requires the owner and landing trees and planned inventory."
+
+[IssuedRoots2752]
+note = "IssuedRoots2752.md"
+missing = "Requires the RoleComparison module report and count inventory"

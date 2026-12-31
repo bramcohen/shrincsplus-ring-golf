@@ -46,3 +46,66 @@ sorted module order with SHA256
 `fb48a117c2744aa0327fd5d74391f4ed143dcf8ab138b337b5a9532007b50eb9`.
 The generator checks Git blob identities. The report prints each
 flagged module, source group, line numbers and command kinds.
+
+## Chain port follow-up
+
+The W17 supplement f561b5a87 records the private inputs. At
+ddc0c08df on bramcohen/astra-w17-port-chain the two files no
+longer define those three commands. FrontAll22 evaluates allFront22
+with `eval%` and consumers such as Late22x2Big evaluate
+RadiusMini.Propose.isolate directly. Across the 72 Lean paths
+changed from 1c37db3f2, no line starts with an elab or macro
+command under the scan above. A separate literal search for
+`eval%` matches 319 lines in 45 files, including histogram
+construction. This counts matching lines, not distinct elaborators.
+Restrict the comparison to the changed paths. Other modules in
+the checkout still define commands, including terminalWords in
+Uniform2754ChainRadiusProofJointPropose22. Keep the frozen table
+unchanged until the integrated selection is measured.
+
+## Two overlapping rewrites
+
+At 7eb47ddeb the two tips 6a69d62ea (W17) and 17a7637b3 (W22)
+have a clean trial merge, tree b0da9f7f769351fbede0428486542bfda19423dd.
+Applying NoRvTactic2752.py from the latter tip to the former's 493
+changed Lean files gives exactly their merged bytes. Of these files,
+481 have selected names, and all 481 old blobs match the frozen
+selection. They increase by 172987 B before the W22 rewrite.
+The 11 shared selected files contain 88 calls. In each such file the
+increment for W22 after W17 equals the increment on the original.
+
+| W22 selected group | Changed clients | Calls | Direct imports | Raw increase B | Of which new axiom prints |
+|---|---:|---:|---:|---:|---:|
+| S | 128 | 540 | 7 | 92081 | 10852 |
+| Signer | 83 | 374 | 4 | 65331 | 7751 |
+| Written | 1 | 8 | 0 | 1487 | 172 |
+| Total | 212 | 922 | 11 | 158899 | 18775 |
+
+The W22 net is 152176 B after retiring Alias29RvTactic (6723 B).
+The combined change is **+325163 raw B**. This sensitivity includes
+the prints, leaves the private Chain changes separate, and does
+not update the packaged forecast. The full main rewrite of 1169 calls
+has a different perimeter. Four selected calls are absent on main.
+Apply the rewrite to SignLogSeekRootRows2752 (sideTest, leftPair,
+rightPair, +562 B) and SignLogStoreSite2752 (storeHead, +209 B)
+when integrating those pins. Those bytes are already in the table.
+The projected call sites comprise 918 symRun and four pathRun.
+Keep both the equality name and its .res definition. In particular
+VerifierPositionBoxes.first refers to box0 and box0.res.
+
+The 35 scoped W17 command sites, four W22 sites and three private
+Chain sites account for the 42 original findings. This arithmetic
+does not validate the integrated syntax, elaboration or axioms.
+Rerun the gate after all port edits.
+
+Run [SyntaxDelta2752.py](scripts/SyntaxDelta2752.py) with python3 -I -B
+on the directory containing all-commands and the following extracts.
+For rv-cost.tsv apply the W22 rewrite to the frozen selected inputs
+excluding the retired file. Emit one tab-separated row per changed
+file in module order with name, group, blob, call count, old import
+indicator, net UTF-8 increase and byte size of inserted print lines
+including LF. For merge17 use Git path order for the 493 W17 changes.
+Emit space-separated module, old blob, W17 blob, merged blob,
+respective three byte counts and number of W22 rewrites after W17.
+The script checks the ledger identities and arithmetic. Byte comparison
+against the trial merge was a separate source check.
