@@ -1,4 +1,4 @@
-import SignLogHeapLinks2752
+import SignLogHeapTraversalLinks2752
 
 /-!
 Every search step keeps `Links` (`SignLogHeapBounded2752.md` §4, `linksStepGoal`).

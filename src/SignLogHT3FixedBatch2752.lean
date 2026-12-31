@@ -1,5 +1,6 @@
 import SignLogLiveSegment2752
 import HT3LoopFull2752
+import SignLogHT3TaggedStep2752
 
 /-! See docs/reduction/SignLogHT3FixedBatch2752.md. Adapted from HT3FinalState2752 and HT3FinalWalk2752. -/
 namespace Alias29.U2752.HT3.FixedBatch
@@ -55,7 +56,7 @@ theorem Reports.ask {bound : Nat} (call : TopHash.Call im s t 13 (TopHash.pairWo
 /-! See SignLogRetainedBatchTrace2752.md. -/
 open TopBatch.Next (Ready Action)
 open Loop (Fields refresh)
-inductive Exact (oracle : Hash) (im : Image) (b : Word) (g : Layout) (p m : Nat) :
+inductive Exact (oracle : Hash) (im : Image) (b : Word) (g : Loop.Layout) (p m : Nat) :
     Nat → MachineState → Items → MachineState → Items → ExecCost → Prop where
   | finish {n : Nat} {s t : MachineState} {xs : Items}
       (pc : s.pc = loc b 351) (ready : Ready g s xs) (fields : Fields g p m n s)
@@ -79,7 +80,7 @@ inductive Exact (oracle : Hash) (im : Image) (b : Word) (g : Layout) (p m : Nat)
         ((ExecCost.mk 14 143 1 1).add ((ExecCost.mk k (k+18) 0 0).add c))
 
 
-def Actual (oracle : Hash) (im : Image) (b : Word) (g : Layout) (p m : Nat)
+def Actual (oracle : Hash) (im : Image) (b : Word) (g : Loop.Layout) (p m : Nat)
     (s t : MachineState) (ys : Items) (c : ExecCost) : Prop :=
   ∃ u d, Steps im s (Loop.setup g) (Loop.setup g) u ∧
     Exact oracle im b g p m g.r u [] t ys d ∧ c = (ExecCost.mk (Loop.setup g) (Loop.setup g) 0 0).add d
@@ -109,7 +110,7 @@ theorem LiveReports.ask {bound : Nat} (call : TopHash.Call im s t 13 (TopHash.pa
     (tail : ∀ a, a = oracle (TopHash.packet (TopHash.pairWords s)) → LiveReports oracle im (writeHash t a) limit
       (fun u xs c => P u xs ((ExecCost.mk 14 143 1 1).add c))) :
     LiveReports oracle im s bound P := by
-  obtain ⟨u,zs,c,o,post,steps,price,path⟩ := tail _ (congrArg oracle call.input)
+  obtain ⟨u,zs,c,o,post,steps,price,path⟩ := tail (oracle (hashInput t)) (congrArg oracle call.input)
   refine ⟨u,zs,_,13+o,post,?_,?_,?_⟩
   · exact (Nat.add_le_add_left steps 14).trans le
   · simp only [ExecCost.add]; omega
@@ -238,7 +239,7 @@ theorem walk (code : Matched.Blocks im b) (pc : s.pc = loc b 324)
     have := v.cur.col
     unfold turns at le; omega
   | succ fuel ih =>
-    obtain ⟨u,ys,k,st,bound,action,regs,frame,dest⟩ := Loop.step code pc h v
+    obtain ⟨u,ys,k,st,bound,action,regs,frame,dest⟩ := Loop.taggedStep code pc h v
     refine turn pc v st bound action regs frame ?_
     cases dest with
     | again here live count drop => exact ih here live (by omega)
