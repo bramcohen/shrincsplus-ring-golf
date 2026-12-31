@@ -94,4 +94,4 @@ timing or Lean validation is claimed.
 | 10.7.5 and 11.6.4 W17.SSC | 3 | astra-w17 | FrontPayload2752 replaces SS on cleaned layout | 0 | −3044956 | +17.1224 |
 | 10.7.5 and 11.6.4 W17.CS | 3 | astra-w17 | same, survival evidence only, original delta unchanged | 0 | 0 | 0 |
 | 10.7.5 and 11.6.4 W17.BF | 2 | astra-w17 | FrontPayload2752 stores counts | 0 | −1421542 | +112.74336 |
-| 10.7.5 and 11.6.4 W17.BP | 2 | astra-w17 | FrontPayload2752 positions only instead of BF | 0 | −4556883 | +425.27136 |
+| 10.7.5 and 11.6.4 W17.BP2 | 2 | astra-w17 | FrontPayload2752 positions only instead of BF | 0 | −4556883 | +425.27136 |

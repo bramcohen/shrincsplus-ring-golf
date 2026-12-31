@@ -1,0 +1,128 @@
+# The exact retained front interface
+
+Pin the consumer to 1b6c2425612319496d2788a0e18fea44dd1d123e.
+The supplier root is the historical RetainedFrontBound blob
+8094f0511934f17a8e8b054f0d1b22bd21e299dd. It is absent from
+that consumer revision. No link or compile is assumed.
+
+## Required facts
+
+In Uniform2752RetainedWireBounds the front field of Recorded.Tables
+supplies physical_of_tables on j in [0,26) and [26,36). Both
+ranges together use all j below 36. In Uniform2752LargeFirstReadWireConcrete
+the premise Board.frontCheck is exactly
+
+    ∀ i : Fin 7, (upperRef 29 (Recorded.firstRate e j b) (5-j) b Q29.K).getD i.val 0 ≤
+      (Recorded.price e j b).front i
+
+under the endpoint and support hypotheses of Tables.front.
+concrete_funding uses front_price at zero and each successor. No
+comparison of totals can replace the pointwise comparisons. For
+example swapping two unequal entries preserves the sum and
+violates one direction at one entry.
+
+The endpoint reduction in Recorded.all gives 1,2,3,4,5,8,13,20,33.
+Support at k=1 is automatic for false and j≥4 for true. Write
+r=firstRate e j b and f=min (5−j) 2 using Nat subtraction.
+The following is an exact reduction of the demand at these
+revisions. The lookup and grouping facts below still need finite
+Lean checks on the integrated blobs.
+
+* True has 288 calls. Let x be ceildiv of r(r−1)(r−2)·2^224
+  by 2048^3. At j=4 only index 2 needs x. At j≥5 index 1
+  needs x and index 2 needs 2x. All other left sides are zero.
+  The only (r,1) is (30,1), and (r,0) uses all twenty rates.
+  There are 41 nontrivial comparisons after sharing. This branch
+  uses no sieve theorem.
+* False has 324 calls but only the following 38 distinct (r,f).
+
+| f values | r |
+|---|---|
+| 2 only | 30 |
+| 0,1,2 | 31,32,33,34,35,38,43,50,63 |
+| 0 only | 36,37,40,41,45,46,52,53,65,66 |
+
+For each false pair choose the recorded front vector at any one
+witness. Denote it by P r f. Prove by closed lookup that every
+call lands in this menu and its recorded front equals that
+representative. The script finds exactly one packed word per
+class and distinct words for all 59 classes across both branches.
+Alternatively compare the seven digits directly. The raw tariff
+projection is Raw.front, taking digit z of width 225. The
+remaining numerical supplier consists of just these 266 facts,
+expressed as one family for the listed pairs and z < 7:
+
+    ((sieveRef 29 r Q29.K).getD f []).getD z 0 ≤ P r f z
+
+Necessity follows by instantiating one witness and Fin index.
+Sufficiency follows by substitution and the true branch above.
+This is a count of distinct requested comparisons, not a lower
+bound on the number of proof steps. Middle and transport remain
+separate. Neither rowL, rowB, HBr, tree structure nor a literal
+table of all 420 values is part of the consumer type.
+
+For an alternative supplier use capsOf 29 Q29.K = caps29. The
+five windows have maximum 202 by the three-word book lookup, so
+adding 29·(2^(k+2)−1) gives [289,405,637,1101,2029]. By the range
+map lookup for f and z and foldl max, the 266 inequalities are
+equivalent to
+
+    ∀ h < 8, ((List.range 3).map fun a =>
+      if f ≤ a then HRef 29 r caps29 h (7*a+z) else 0).sum ≤ P r f z
+
+for the same indices. Induct on a list to show that a maximum
+fold is at most P exactly when its initial value and all members
+are at most P. Zero is automatic. For rate 30 only columns 14
+through 20 occur. Each other rate needs all columns through
+the f=0 sum. In particular the maximum is taken **after** adding
+the applicable columns at a common h. Independent maxima can
+increase the bill. The existing supplier gives the seven bounds
+by sieve_le followed by rowB_eq. All 4284 comparisons using rowL
+or the true formula are exact equalities to the recorded price.
+This leaves no upward rounding room on those intermediate bounds.
+It does not prove tightness of sieveRef itself.
+
+## Input audit
+
+Run python3 -I -B docs/reduction/scripts/FrontConsumer2752.py DIR.
+Use FrontPayload2752's frozen front.tsv and cuts plus FullScope's
+edges. SHA256 of stdout
+0e2f22da880b822498630d0da5aed68a7ef70cc75f0fa3e05931c9f67229f932.
+Omit DIR to audit only the numerical seam. The parser uses the
+datedRow branch digits at j+1 through j+9 or j+2 for false or
+true respectively. Round the maximum up by division by 32.
+The Raw selector lines are checked by index and support flag.
+The audit uses the stored rowL, not an independent proof of HRef.
+
+In the frozen graph the evidence root has no incoming edges.
+Taking the twenty ExtraR seeds directly still reaches all 154
+other exclusive files. All rates occur with false. Thus removing
+only the top file can release at most 33661 cleaned bytes before
+pricing a bridge. The guarded screen removes 39458 B elsewhere.
+Keep the top file intact as it is outside the cuts extract.
+The resulting 16986704 B split as follows.
+
+| Historical dependency | B |
+|---|---:|
+| BinsData | 4997844 |
+| ColData | 4240154 |
+| SetsData and ShortData | 3693737 |
+| ColGroups | 674911 |
+| FrontMainR | 1431577 |
+| FrontExtraR | 303266 |
+| FrontAgg and FrontMenus | 505488 |
+| FrontBound | 33661 |
+| Other support | 1106066 |
+
+With SSC, CS and BP2 at their full source assumptions the
+residual becomes 6964293 B, including FrontBound and before new
+wire code. This arithmetic excludes changes in the common imports
+of the consumer and cannot be added to a fractional pruning
+estimate. Dropping the 155 files requires a new supplier of the
+266 facts and rechecking the whole dependency graph. The new
+one-kernel-pass policy supersedes the earlier two-pass timing
+sensitivities. No time saving is booked for this audit.
+
+| Parent and key | Stage | Owner | Evidence | ΔμG | ΔB | Δ CPU s |
+|---|---:|---|---|---:|---:|---:|
+| 3.2.3.1 W17.FC | 4 arithmetic | astra-w17 | FrontConsumer2752 current interface, no replacement credit | 0 | 0 | 0 |
