@@ -1,6 +1,6 @@
 # Independent audit of the high-risk signer rows
 
-Scope is [StepCensusA52752 at 8787256763](https://github.com/bramcohen/shrincsplus-ring-golf/blob/8787256763/docs/reduction/StepCensusA52752.md). The 40 high-risk entries comprise 33 paper rows and seven stage-2 release checks. I count a conditional argument only with its hypotheses. An audit of the paper does not validate a combined Lean build.
+Scope is [StepCensusA52752 at 8787256763](https://github.com/bramcohen/shrincsplus-ring-golf/blob/8787256763/docs/reduction/StepCensusA52752.md). The 40 high-risk entries comprise 32 stage-3 paper rows, the already stage-5 termination row 7.9.2.5 and seven stage-2 release checks. I count a conditional argument only with its hypotheses. An audit of the paper does not validate a combined Lean build.
 
 ## Termination and cache
 

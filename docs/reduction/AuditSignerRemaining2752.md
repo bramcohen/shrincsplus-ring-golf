@@ -1,11 +1,14 @@
-# Independent audit of the other 71 signer paper rows
+# Independent audit of the other 72 signer paper rows
 
 I use StepCensusA52752 at 8787256763. The scope is exactly section 7 rows
 at stage 3 of medium or low risk. Numbers below use the suffixes relative
-to the indicated parent. See AuditSignerHigh2752 for the other 33 paper
+to the indicated parent. See AuditSignerHigh2752 for the other 32 stage-3 paper
 rows and seven unmeasured release checks. Verdict **sound under the
-cited inputs** for all 71, with the interpretation of the historical
-measurements below. This is a paper review.
+cited inputs** for all 72, with the interpretation of the historical
+measurements below. This is a paper review. I checked the expanded ID sets against the
+pinned table. The seven verdict groups below cover 9 + 4 + 10 + 4 + 23 +
+15 + 7 = 72 rows, comprising 45 medium and 27 low. The high-risk
+review additionally inspected 7.9.2.5, already stage 5.
 
 ## Image, scope and certificate
 
