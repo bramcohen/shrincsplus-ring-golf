@@ -1,5 +1,5 @@
+import Uniform2754IncompleteSideWideRates
 import Uniform2754IncompleteSidePlaneBits
-import Uniform2754IncompleteSidePlaneRange
 namespace Uniform2754.SideEval.Wide
 open Finset Alias29.Radix
 set_option maxHeartbeats 1800000

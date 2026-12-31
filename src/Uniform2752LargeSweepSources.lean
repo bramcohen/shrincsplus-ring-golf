@@ -1,4 +1,4 @@
-import Uniform2752LargeSweepPair
+import Uniform2752LargeSweepOrdinary
 
 set_option autoImplicit false
 namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

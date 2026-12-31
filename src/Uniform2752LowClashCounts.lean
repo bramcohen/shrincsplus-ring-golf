@@ -1,5 +1,5 @@
+import Uniform2752Trees
 import Uniform2752LowClash
-import Uniform2752TreeSites
 
 /-! Cardinality facts of the candidate trees that feed `LowClash.tree_low` (draft, not built).
 

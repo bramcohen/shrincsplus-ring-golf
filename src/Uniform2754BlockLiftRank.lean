@@ -1,4 +1,4 @@
-import Uniform2754BlockLiftComputed
+import Uniform2754BlockLiftMask
 
 namespace Alias29.U2754.BlockLift
 open Finset

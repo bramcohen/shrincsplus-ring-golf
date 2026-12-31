@@ -1,5 +1,5 @@
+import Alias29Product
 import Alias29HeavySum
-import Alias29Connect
 namespace Short2755.Primary.RootGame.Alias29.Load
 open Coverage Credit Shared Grid.Join.CoverageSplit AllRows Gain
 open _root_.Short2755.Primary.Grid.Join.Measure

@@ -1,5 +1,7 @@
+import Alias29PinEndMature
+import Alias29PinEndSimple
+import Alias29PinEndWindow
 import Alias29PinAllLive
-import Alias29PinEndReady
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Partial
 open Contacts Cover PhysicalRanks Paired Finset
 open scoped Classical

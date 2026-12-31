@@ -1,5 +1,6 @@
+import NetCap
+import NetMean
 import PrefixCap
-import NetFinish
 import SeventeenFinish
 namespace Short2755.Primary.RootGame.CellChoice
 open Windows Coverage Credit Shared RateAudit Grid.Join.CoverageSplit Finset FitsCert

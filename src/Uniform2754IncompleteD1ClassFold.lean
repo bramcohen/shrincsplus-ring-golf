@@ -1,4 +1,4 @@
-import Uniform2754IncompleteD1UpperScale
+import Uniform2754IncompleteD1Population
 
 namespace Uniform2754.D1.Fresh
 open Finset

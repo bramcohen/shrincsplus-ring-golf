@@ -1,6 +1,7 @@
+import Uniform2752ReaderSelectorDraw
+import Uniform2752ReaderTagBlock
 import Uniform2752ReaderTagSupport
 import Uniform2752ReaderTagRoot
-import Uniform2752ReaderTagCoordinates
 
 /-! ReaderTagLaw2752 §§2–3. The finite construction for the key of
 preparedReader. Both distribution statements refer to a projection

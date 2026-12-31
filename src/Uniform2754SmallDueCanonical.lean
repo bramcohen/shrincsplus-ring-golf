@@ -1,4 +1,4 @@
-import Uniform2754SmallDueTenBill
+import Uniform2754SmallDueCodes
 import Uniform2754SmallDueEligible
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 open Finset Contacts Cover Batch Paths

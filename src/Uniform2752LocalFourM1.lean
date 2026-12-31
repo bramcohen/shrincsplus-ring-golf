@@ -1,5 +1,5 @@
+import Uniform2752M1
 import Uniform2752LocalFourNatural
-import Uniform2752PhysicalFour
 
 /-! Statement and proofs; built by the lead before landing.
 

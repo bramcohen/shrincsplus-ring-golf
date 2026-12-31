@@ -1,4 +1,4 @@
-import HT3LaunchFifthLoaded2752
+import HT3LaunchFifth2752
 
 /-! Static address conditions for fresh HT3 nodes. Recover the live
 table, ports, parent modulus and empty-tip inputs from the actual heap. -/

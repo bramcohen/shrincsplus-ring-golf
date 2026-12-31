@@ -1,4 +1,4 @@
-import Uniform2752WalkGuardWsumTotal
+import Uniform2752WalkGuardBridge
 
 /-! Statement and proofs; built by the lead before landing.
 

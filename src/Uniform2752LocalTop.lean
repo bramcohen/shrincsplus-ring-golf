@@ -1,4 +1,4 @@
-import Uniform2752LocalLow
+import Uniform2752LocalRows
 
 /-! The two top degrees of row 45 (Uniform2754WorkerThreeLowerDescent.md §5.3) on the deep rule.
 

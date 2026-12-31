@@ -1,4 +1,5 @@
-import StageFinish
+import CappedFinish
+import ShiftRows
 import StageRealization
 namespace Short2755.Primary.Trio.Track.Both
 open Windows ShrincsGolfCandidate.CodeW Credit Coverage Finset

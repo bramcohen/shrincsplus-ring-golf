@@ -1,5 +1,5 @@
+import Uniform2752ReaderGridTop
 import Uniform2752ReaderAtoms
-import Uniform2752ReaderPopulation
 
 /-! A charge on a usable copy uses one signal-or-mark indicator. Its
 fee can be any lower bound for the sum of the actual timed suffix fees. -/

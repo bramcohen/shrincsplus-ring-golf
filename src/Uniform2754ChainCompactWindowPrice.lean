@@ -1,6 +1,6 @@
+import Uniform2754SmallPinPooled
 import Uniform2754ChainCompactWindowShift
 import Uniform2754OutsideTripleRepairPivot
-import Uniform2754SmallPinWhole
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Length
 open Finset Contacts Batch Function Interior.Traffic
 open _root_.Alias29.Digest (Ticket)

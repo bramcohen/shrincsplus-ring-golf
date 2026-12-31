@@ -1,5 +1,5 @@
+import RootPrefixWindow
 import RootMainDetached
-import RootPrefixAll
 import PrefixFlat
 namespace Short2755.Primary.RootGame.CellChoice.Build
 open Windows Coverage Credit Shared RateAudit Grid.Join.CoverageSplit Finset FitsCert

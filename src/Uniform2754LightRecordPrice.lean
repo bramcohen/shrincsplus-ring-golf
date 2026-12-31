@@ -1,4 +1,8 @@
-import Uniform2754LightSourceChecks
+import Uniform2754ChainRadiusProofJointShiftCharge
+import Uniform2754LightCostBridge
+import Uniform2754LightSlotMenu
+import Uniform2754LightSlotTail
+import Uniform2754T2Sources
 
 /-! UNTESTED. Exact integer expansion of one first-payment transition.
 The six menu groups and four hits include the saturated hit at s = k+n.
