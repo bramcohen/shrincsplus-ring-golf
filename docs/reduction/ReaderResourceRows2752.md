@@ -99,3 +99,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.73 | Test W21.55, 62–66 and 71 against WholeSpeed serial budgets without additional credit | 2 | astra-w21 | high | 413845117 ReaderPilotWindow2752.md | 0 | 0 | 0 |
 | W21.74 | Replace Product shape 3 by R768 after W21.55 and W21.66 | 3 | astra-w21 | high | 866153e49 ReaderUnusedShape2752.md | 0 | +2000 | −190 |
 | W21.75 | Clip five remaining FullLow triangles after W21.65–66, 71 and 74 | 3 | astra-w21 | high | 4da06e37a ReaderClip2752.md | 0 | +5000 | −10 |
+| W21.76 | Certify one selector endpoint after W21.67–68 on 4804 rows | 3 | astra-w21 | high | 841bb0c6d ReaderEndpoint2752.md | 0 | +16000 | −40 |
