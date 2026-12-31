@@ -2084,3 +2084,7 @@ missing = "The FullScope ledgers, transport sources and historical tree data are
 [MarkStripe2752]
 note = "MarkStripe2752.md"
 missing = "The frozen alphabet source blob is an external input"
+
+[SPorts2752]
+note = "SPorts2752.md"
+missing = "The frozen source and header manifests and three S graph ledgers are external inputs"

@@ -44,6 +44,25 @@ The [row tags](FullScope2752.md) cover 4,189 steps including 810 guesses. The al
 
 **KTC adopted for submission packaging only.** Development builds keep full kernel checking. The packaged build defers checking to compulsory fresh comparator replay. With a placeholder 30% share removed, projected wall falls by 25,835 s. A replay failure can still invalidate the submission.
 
+### Main reach versus the S forecast
+
+| Scope | Source B | Gap to 33,554,432 B | Requires S |
+|---|---:|---:|---|
+| Main 1c37db3f2, current two-root reach after layout | 158,812,405 | +125,257,973 | No |
+| S, planned two-root graph before structural cuts and minification | 53,042,366 | +19,487,934 | Yes |
+| Full central submission above | 74,664,543 | +41,110,111 | Yes |
+| Full central after all ranked cuts, conditional | 61,110,406 | +27,555,974 | Yes |
+
+The first two rows use different processing passes. Their difference is
+not a measured saving. [Current reach](PrivateReach2752.md) includes
+28,313,352 public and 130,499,053 private bytes. [S ports](SPorts2752.md)
+are prerequisites for the 53,042,366 B component of raw S plus signer
+(11,595,806 B additional), hence for the combined 46,911,215 B structural
+and 32,358,288 B net lines. The 2,446,856 B direct and 37,057,112 B
+support lines deduplicate against S and must be recomputed if S changes.
+The 2,762,287 B proof allowance and 40,000 B packaging charge carry no
+direct S saving. No full main packaging measurement is available.
+
 ### Historical partial baseline
 
 | Limit | Current baseline estimate | Gap | What the baseline includes |
@@ -5387,7 +5406,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 553 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 554 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5948,3 +5967,4 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W23.DR | Donor row deltas before overlap · conditional forecast saving 460139 B | neutral | 0 | −850000 | ? | med | proposed | W23 · [SizeRoutes2752](SizeRoutes2752.md) |
 | W21.112 | Aggregate-only integer audit of all 600 walks and block payloads | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderWalkAudit2752 4e4ed642f |
 | W23.MS | Row equality certificate within W19.36 instead of W19.45 · reprice on integration | neutral | 0 | 0 | 0 | high | proposed | W23 · [MarkStripe2752](MarkStripe2752.md) |
+| W21.113 | ScalarSplit audit and original axiom command gaps | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderSplitAudit2752 5a7457bae and ReaderScalarLogs2752 52202ea81 |
