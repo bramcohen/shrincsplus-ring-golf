@@ -1,8 +1,8 @@
 # Reader measure and lookup steps at 2,752 bytes
 
-Section 4 has 487 steps. Milestone A has 0 unresolved stubs. Milestone B has 99 steps remaining.
-Stage counts from 0 through 6 are 0, 99, 2, 160, 86, 140, 0.
-Restatement risk is low for 213, medium for 144 and high for 130.
+Section 4 has 492 steps. Milestone A has 0 unresolved stubs. Milestone B has 83 steps remaining.
+Stage counts from 0 through 6 are 0, 83, 2, 181, 86, 140, 0.
+Restatement risk is low for 213, medium for 144 and high for 135.
 
 Evidence uses main at 9b5586cc3 and the branch snapshots in the table.
 Stage 5 includes unvalidated transcriptions. Conditional results leave
@@ -167,18 +167,19 @@ success at the active prefix. Row 4.5.6.5.3 tracks this change.
 | 4.4.2.1.1 | Compute class mass by summing the indicators of each distinct finite key | 4.4.2.1 | 4 | astra-w21 | low | S | ReaderMeasureProof2752 §5.1 + ReaderMeasureRecheck2752 |
 | 4.4.2.2 | Sum the fixed-guess inequalities over classes and steps including empty classes | 4.4.2 | 4 | astra-w21 | low | S | ReaderMeasureProof2752 §5.1 + ReaderMeasureRecheck2752 |
 | 4.4.2.2.1 | Distribute the rate over the class sum and interchange the finite sums | 4.4.2.2 | 4 | astra-w21 | low | S | ReaderMeasureProof2752 §5.1 + ReaderMeasureRecheck2752 |
-| 4.4.2.3 | Transfer both sides through 4.2.3 using the same selected row and suffix | 4.4.2 | 1 | astra-w21 | med | M | ReaderGridTransfer2752 §6 + ReaderLiveCounts2752 §2 |
-| 4.4.2.3.1 | Compare the actual suffix state, usage flag and observer on each copy with the weighted sample | 4.4.2.3 | 1 | astra-w21 | med | M | ReaderGridTransfer2752 §6 + ReaderLiveCounts2752 §2 |
-| 4.4.3 | eD bounds total HitDQ by total H0 | 4.4 | 1 | astra-w21 | med | L | ReaderLiveCounts2752 §3 D + ReaderInputLaws2752 |
+| 4.4.2.3 | Transfer both sides through 4.2.3 using the same selected row and suffix | 4.4.2 | 3 | astra-w21 | med | M | ReaderSuffixCharges2752 §§1 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.2.3.1 | Compare the actual suffix state, usage flag and observer on each copy with the weighted sample | 4.4.2.3 | 3 | astra-w21 | med | M | ReaderSuffixCharges2752 §§1 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.3 | eD bounds total HitDQ by total H0 | 4.4 | 3 | astra-w21 | med | L | ReaderSuffixCharges2752 §§4–5 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
 | 4.4.3.1 | Choose deep miss or first unavailable quarter zero without inspecting the guessed value | 4.4.3 | 4 | astra-w21 | med | S | ReaderMeasureProof2752 §5.2 D + ReaderMeasureRecheck2752 |
 | 4.4.3.1.1 | Compute miss by unary or pair degree, and split quarter availability in left then right order | 4.4.3.1 | 4 | astra-w21 | low | S | ReaderMeasureProof2752 §5.2 D + ReaderMeasureRecheck2752 |
-| 4.4.3.2 | Supply the physical uniform input kernel, preserving usability | 4.4.3 | 1 | astra-w21 | high | M | ReaderMeasureProof2752 §5.2 D + ReaderLocalInputs2752 |
+| 4.4.3.2 | Supply the physical uniform input kernel, preserving usability | 4.4.3 | 3 | astra-w21 | high | M | ReaderSuffixCharges2752 §§4–5 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
 | 4.4.3.2.1 | Compare a replaced deep input with the original preparation including downstream packet moves | 4.4.3.2 | 3 | astra-w21 | high | M | ReaderLiveCounts2752 §3 D + ReaderMeasureProof2752 §5.2 |
 | 4.4.3.2.2 | Compare a replaced quarter zero with the original preparation including the owner record | 4.4.3.2 | 3 | astra-w21 | high | M | ReaderLiveCounts2752 §3 D + ReaderMeasureProof2752 §5.2 |
-| 4.4.3.2.3 | Count each replacement fibre by replacing back the one tested coordinate | 4.4.3.2 | 3 | astra-w21 | low | S | ReaderMeasureProof2752 §5.2 D + ReaderLocalInputs2752 |
+| 4.4.3.2.3 | Count each replacement fibre by replacing back the one tested coordinate | 4.4.3.2 | 3 | astra-w21 | low | S | ReaderSuffixCharges2752 §§4–5 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.3.2.4 | Compare the normalized supplier law and usable decision on changing a deep projection, before physical placement | 4.4.3.2 | 1 | astra-w21 | high | M | ReaderSuffixCharges2752 at bramcohen/astra-w21-measure 18c7ca6ad (supplier application open) |
 | 4.4.3.3 | Two such trials have equal prior service prefix, selection and submitted operand | 4.4.3 | 3 | astra-w21 | med | M | ReaderMeasureProof2752 §5.2 D + ReaderMeasureRecheck2752 |
-| 4.4.3.3.1 | Earlier available uses or sign grants imply release at the present step | 4.4.3.3 | 1 | astra-w21 | med | M | ReaderMeasureProof2752 §5.2 D + ReaderMeasureRecheck2752 |
-| 4.4.3.3.1.1 | Check actual availability propagation through each deep and quarter history constructor | 4.4.3.3.1 | 1 | astra-w21 | med | M | ReaderMeasureProof2752 §5.2 + ReaderLocalInputs2752 |
+| 4.4.3.3.1 | Earlier available uses or sign grants imply release at the present step | 4.4.3.3 | 3 | astra-w21 | med | M | ReaderSuffixCharges2752 §§4–5 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.3.3.1.1 | Check actual availability propagation through each deep and quarter history constructor | 4.4.3.3.1 | 3 | astra-w21 | med | M | ReaderSuffixCharges2752 §§4–5 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
 | 4.4.3.3.2 | Unavailable earlier checks skip before comparing, and cached replies agree | 4.4.3.3 | 3 | astra-w21 | med | S | ReaderMeasureProof2752 §5.2 D + ReaderMeasureRecheck2752 |
 | 4.4.3.3.2.1 | Evaluate the service branches on a common prefix and identical suffix draw | 4.4.3.3.2 | 3 | astra-w21 | low | S | ReaderMeasureProof2752 §5.2 D + ReaderMeasureRecheck2752 |
 | 4.4.3.4 | Apply 4.4.2 with the three projection ceilings for the missing input | 4.4.3 | 4 | astra-w21 | low | S | ReaderMeasureProof2752 §5.2 D + ReaderMeasureRecheck2752 |
@@ -251,35 +252,39 @@ success at the active prefix. Row 4.5.6.5.3 tracks this change.
 | 4.4.4.5.6.1 | Evaluate HitMid at the actual suffix state against the constructed request | 4.4.4.5.6 | 3 | astra-w21 | med | S | ReaderMiddleProbe2752 §1 at bramcohen/astra-w21-measure ec6fcb778 |
 | 4.4.4.5.7 | count pays one middle charge for every active request | 4.4.4.5 | 3 | astra-w21 | med | S | ReaderMiddleProbe2752 §§1–3 at bramcohen/astra-w21-measure ec6fcb778 |
 | 4.4.4.5.7.1 | Evaluate the selected live kind when the request is active | 4.4.4.5.7 | 3 | astra-w21 | med | S | ReaderMiddleProbe2752 §1 at bramcohen/astra-w21-measure ec6fcb778 |
-| 4.4.5 | eA bounds total HitUp by total Hu | 4.4 | 1 | astra-w21 | high | L | ReaderLiveCounts2752 §3 A + ReaderMeasureFinal2752 |
+| 4.4.5 | eA bounds total HitUp by total Hu | 4.4 | 3 | astra-w21 | high | L | ReaderSuffixCharges2752 §§6–8 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
 | 4.4.5.1 | Select a chain start or interior by membership and unavailability alone | 4.4.5 | 4 | astra-w21 | med | S | ReaderMeasureProof2752 §5.2 case 3a + ReaderMeasureRecheck2752 |
 | 4.4.5.1.1 | Split the chain index at zero and its last valid endpoint W−1 | 4.4.5.1 | 4 | astra-w21 | low | S | ReaderMeasureProof2752 §5.2 case 3a + ReaderMeasureRecheck2752 |
-| 4.4.5.2 | Interior inputs have conditional atom at most rateC | 4.4.5 | 1 | astra-w21 | high | M | ReaderMeasureProof2752 §5.2 case 3a + ReaderMeasureRecheck2752 |
+| 4.4.5.2 | Interior inputs have conditional atom at most rateC | 4.4.5 | 3 | astra-w21 | high | M | ReaderSuffixCharges2752 §§6–8 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
 | 4.4.5.2.1 | Establish the physical independent preceding word law with a separate final coordinate | 4.4.5.2 | 3 | astra-w21 | high | M | Uniform2754WorkerThreeUpperLaw + ReaderMeasureProof2752 §5.2 |
-| 4.4.5.2.2 | Compare two interior words with the moved packets, preserving eligibility and earlier replies | 4.4.5.2 | 1 | astra-w21 | high | M | ReaderMeasureProof2752 §5.2 case 3a + ReaderMeasureRecheck2752 |
-| 4.4.5.2.2.1 | Check skip before physical equality and that no earlier released cut reads the varied coordinate | 4.4.5.2.2 | 1 | astra-w21 | high | M | ReaderLiveCounts2752 §3 A + ReaderMeasureRecheck2752 |
-| 4.4.5.2.3 | Compute the C ceiling in 4.4.3.4.1 and compare m to rateC | 4.4.5.2 | 3 | astra-w21 | low | S | ReaderMeasureProof2752 §5.2 case 3a + ReaderMeasureRecheck2752 |
+| 4.4.5.2.2 | Compare two interior words with the moved packets, preserving eligibility and earlier replies | 4.4.5.2 | 3 | astra-w21 | high | M | ReaderSuffixCharges2752 §§6–8 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.5.2.2.1 | Check skip before physical equality and that no earlier released cut reads the varied coordinate | 4.4.5.2.2 | 3 | astra-w21 | high | M | ReaderSuffixCharges2752 §§6–8 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.5.2.3 | Compute the C ceiling in 4.4.3.4.1 and compare m to rateC | 4.4.5.2 | 3 | astra-w21 | low | S | ReaderSuffixCharges2752 §§6–8 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
 | 4.4.5.3 | Starts have conditional atom at most rateP0 on the evaluation fibre | 4.4.5 | 3 | astra-w21 | med | M | ReaderMeasureFinal2752 + Uniform2754WorkerThreeUpperLaw §§1,5–6 |
-| 4.4.5.3.1 | Sum raw representatives first to recover independent layout coefficients in the actual group | 4.4.5.3 | 1 | astra-w21 | high | M | ReaderMeasureFinal2752 + Uniform2754WorkerThreeUpperLaw §§1,5–6 |
-| 4.4.5.3.1.1 | Verify the layout bijection with the coefficient blocks, including the last short group | 4.4.5.3.1 | 1 | astra-w21 | high | M | Uniform2754WorkerThreeUpperLaw + ReaderMeasureFinal2752 |
+| 4.4.5.3.1 | Sum raw representatives first to recover independent layout coefficients in the actual group | 4.4.5.3 | 3 | astra-w21 | high | M | ReaderSuffixCharges2752 §§6–8 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.5.3.1.1 | Verify the layout bijection with the coefficient blocks, including the last short group | 4.4.5.3.1 | 3 | astra-w21 | high | M | ReaderSuffixCharges2752 §§6–8 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.5.3.1.2 | Compare usable decision and suffix observations on two raw representatives of one layout | 4.4.5.3.1 | 1 | astra-w21 | high | M | ReaderSuffixCharges2752 at bramcohen/astra-w21-measure 18c7ca6ad (supplier application open) |
 | 4.4.5.3.2 | The previously opened list has t ≤ 2g distinct points and omits the tested point | 4.4.5.3 | 4 | astra-w21 | med | S | ReaderMeasureFinal2752 + Uniform2754WorkerThreeUpperLaw §§1,5–6 |
-| 4.4.5.3.2.1 | Compare repeated openings of the same leaf for agreement of screened answer and at most two zero cuts | 4.4.5.3.2 | 1 | astra-w21 | med | M | ReaderMeasureFinal2752 + Uniform2754WorkerThreeUpperLaw §§1,5–6 |
-| 4.4.5.3.2.1.1 | Read both cuts from the actual upper placement and check release on the selected history | 4.4.5.3.2.1 | 1 | astra-w21 | med | M | ReaderLiveCounts2752 §3 A + ReaderMeasureFinal2752 |
+| 4.4.5.3.2.1 | Compare repeated openings of the same leaf for agreement of screened answer and at most two zero cuts | 4.4.5.3.2 | 3 | astra-w21 | med | M | ReaderSuffixCharges2752 §§6–8 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.5.3.2.1.1 | Read both cuts from the actual upper placement and check release on the selected history | 4.4.5.3.2.1 | 3 | astra-w21 | med | M | ReaderSuffixCharges2752 §§6–8 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.5.3.2.1.2 | Identify repeated qualifying issues with the same saved screened record for their leaf | 4.4.5.3.2.1 | 1 | astra-w21 | high | M | ReaderSuffixCharges2752 at bramcohen/astra-w21-measure 18c7ca6ad (supplier application open) |
 | 4.4.5.3.2.2 | Recover both bounded indices from point 22r+c+1 by division with remainder | 4.4.5.3.2 | 4 | astra-w21 | low | S | ReaderMeasureFinal2752 + Uniform2754WorkerThreeUpperLaw §§1,5–6 |
 | 4.4.5.3.3 | Two polynomials agreeing on ordered prior openings reproduce the same prefix and test | 4.4.5.3 | 4 | astra-w21 | med | M | ReaderMeasureFinal2752 + Uniform2754WorkerThreeUpperLaw §§1,5–6 |
-| 4.4.5.3.3.1 | Compare the recomputed physical addresses at each step without freezing the service on arbitrary histories | 4.4.5.3.3 | 1 | astra-w21 | med | M | ReaderMeasureFinal2752 + Uniform2754WorkerThreeUpperLaw §§1,5–6 |
-| 4.4.5.3.3.1.1 | Evaluate each available and unavailable service case on the concrete upper record | 4.4.5.3.3.1 | 1 | astra-w21 | med | M | ReaderMeasureFinal2752 + ReaderServiceRule2752 |
+| 4.4.5.3.3.1 | Compare the recomputed physical addresses at each step without freezing the service on arbitrary histories | 4.4.5.3.3 | 3 | astra-w21 | med | M | ReaderSuffixCharges2752 §§6–8 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.5.3.3.1.1 | Evaluate each available and unavailable service case on the concrete upper record | 4.4.5.3.3.1 | 3 | astra-w21 | med | M | ReaderSuffixCharges2752 §§6–8 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.5.3.3.1.2 | Compare qualification, other commands and usable decision under upper start or interior replacement at fixed endpoints | 4.4.5.3.3.1 | 1 | astra-w21 | high | M | ReaderSuffixCharges2752 at bramcohen/astra-w21-measure 18c7ca6ad (supplier application open) |
 | 4.4.5.3.4 | Interpolate at t and t+1 distinct points to count the evaluation fibre | 4.4.5.3 | 4 | astra-w21 | low | S | ReaderMeasureFinal2752 |
 | 4.4.5.3.4.1 | Count free coefficients of the multiple of the vanishing polynomial as 2g+1−t and 2g−t | 4.4.5.3.4 | 4 | astra-w21 | low | S | ReaderMeasureFinal2752 |
 | 4.4.5.3.4.2 | Divide the two powers for rate 1/F, taking zero for an invalid encoding | 4.4.5.3.4 | 4 | astra-w21 | low | S | ReaderMeasureFinal2752 |
-| 4.4.5.4 | Sum the start and interior rates via 4.4.2 by disjoint case split | 4.4.5 | 3 | astra-w21 | low | S | ReaderLiveCounts2752 §3 A + ReaderMeasureFinal2752 |
-| 4.4.6 | budget bounds floorQ·Jx + H0 + readerGamma'·Z + Hu + floorQ·star by fee pointwise | 4.4 | 1 | astra-w21 | med | M | ReaderLiveCounts2752 §1 + ReaderStepFees2752 |
+| 4.4.5.4 | Sum the start and interior rates via 4.4.2 by disjoint case split | 4.4.5 | 3 | astra-w21 | low | S | ReaderSuffixCharges2752 §§6–8 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.6 | budget bounds floorQ·Jx + H0 + readerGamma'·Z + Hu + floorQ·star by fee pointwise | 4.4 | 3 | astra-w21 | med | M | ReaderSuffixCharges2752 §§2–3 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
 | 4.4.6.1 | Identify Jx with liveJ on the actual suffix | 4.4.6 | 3 | astra-w21 | med | S | ReaderLiveCounts2752 §1 + ReaderService2752 §4 |
-| 4.4.6.1.1 | Compare uncached Salt, Coef and Bottom forms with First at every step | 4.4.6.1 | 1 | astra-w21 | med | S | ReaderLiveCounts2752 §1 + ReaderService2752 §4 |
-| 4.4.6.1.1.1 | Evaluate the concrete classifier on the three forms and on repeats | 4.4.6.1.1 | 1 | astra-w21 | med | S | ReaderLiveCounts2752 §1 + ReaderService2752 §4 |
-| 4.4.6.2 | Match live kinds to active R6 fee rows before testing operand equality | 4.4.6 | 1 | astra-w21 | med | M | ReaderLiveCounts2752 §§1,5 + ReaderService2752 §4 |
-| 4.4.6.2.1 | Check seed, deep, guard, low, middle, upperI, upperS, suffix map to 6,2,8,7,1,9,10,6 in the installed service | 4.4.6.2 | 1 | astra-w21 | med | M | ReaderLiveCounts2752 §1 + ReaderService2752 §4 |
-| 4.4.6.2.2 | Compute zero charge on none using dummy row zero, including halted and unusable steps | 4.4.6.2 | 3 | astra-w21 | low | S | ReaderLiveCounts2752 §§1,5 + ReaderService2752 §4 |
+| 4.4.6.1.1 | Compare uncached Salt, Coef and Bottom forms with First at every step | 4.4.6.1 | 3 | astra-w21 | med | S | ReaderSuffixCharges2752 §§2–3 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.6.1.1.1 | Evaluate the concrete classifier on the three forms and on repeats | 4.4.6.1.1 | 3 | astra-w21 | med | S | ReaderSuffixCharges2752 §§2–3 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.6.2 | Match live kinds to active R6 fee rows before testing operand equality | 4.4.6 | 3 | astra-w21 | med | M | ReaderSuffixCharges2752 §§2–3 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.6.2.1 | Check seed, deep, guard, low, middle, upperI, upperS, suffix map to 6,2,8,7,1,9,10,6 in the installed service | 4.4.6.2 | 3 | astra-w21 | med | M | ReaderSuffixCharges2752 §§2–3 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.6.2.2 | Compute zero charge on none using dummy row zero, including halted and unusable steps | 4.4.6.2 | 3 | astra-w21 | low | S | ReaderSuffixCharges2752 §§2–3 at bramcohen/astra-w21-measure 18c7ca6ad (conditional) |
+| 4.4.6.2.3 | Recover the simultaneous selectors on the priced panel from exposed records alone | 4.4.6.2 | 1 | astra-w21 | high | M | ReaderSuffixCharges2752 at bramcohen/astra-w21-measure 18c7ca6ad (supplier application open) |
 | 4.4.6.3 | Apply budget_of_kinds after the row match | 4.4.6 | 3 | astra-w21 | low | S | ReaderLiveFees2752.lean budget_of_kinds |
 | 4.4.6.3.1 | Check each actionTable2752 price by rational arithmetic and sum stepCharge_split | 4.4.6.3 | 3 | astra-w21 | low | S | ReaderLiveFees2752.lean budget_of_kinds |
 | 4.4.7 | R8 source compares mean fee plus marker with the weighted restAt on exactly these copies | 4.4 | 1 | astra-w21 | med | M | SignLogInstalledGridSource2752 §6 count equations + Uniform2752ReaderSource.lean (bramcohen/astra-w21-measure 113930c70) |
