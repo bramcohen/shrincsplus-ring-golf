@@ -1586,6 +1586,14 @@ note = "ReaderR9Proof2752.md"
 line_count = 1
 sha256 = "132189c30631ab25a6550012696636240903b1eedc9bff13d4efaf2e9722ed69"
 
+[ReaderRouteFresh2752]
+note = "ReaderRouteTime2752.md"
+missing = "Requires the external Int3i, Int3k, Int3m and Int3n queue manifests, probe lists, staged sources, logs and artifacts"
+
+[ReaderRouteTime2752]
+note = "ReaderRouteTime2752.md"
+missing = "Requires the external Int3i and Int3k logs and artifacts plus the Int3m and Int3n manifests, probe lists and staged sources"
+
 [ReaderRowsShortLog2752]
 note = "ReaderShortListsLog2752.md"
 line_count = 15
