@@ -200,3 +200,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.174 | Low saved triples 54bb5935b pending queue | 2 | astra-w21 | medium | fc5a41e4f ReaderLowSaved2752.md | 0 | +4006 | 0 |
 | W21.175 | Low receipt agreement e616465ac pending queue | 2 | astra-w21 | medium | 885f8556a ReaderLowReceipt2752.md | 0 | +1450 | 0 |
 | W21.176 | Owner query at return 629cec0ca pending queue | 2 | astra-w21 | medium | 6b1f8bb57 ReaderOwnerQuery2752.md | 0 | +2778 | 0 |
+| W21.177 | Owner selectors and degrees c6384572c pending queue | 2 | astra-w21 | medium | 6197293d9 ReaderOwnerTurns2752.md | 0 | +3591 | 0 |
