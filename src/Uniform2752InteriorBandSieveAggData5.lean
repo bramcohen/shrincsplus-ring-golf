@@ -1,35 +1,12 @@
 import AggregateReplay2752
 
-/-! `minimal()` times `fee` for last age `z1 = 5`, by least age and missing
-endpoints, as sparse tables over `m·129 + g`, with the check that they pack to
-the fee-weighted sum of the minimal tables. -/
-
 namespace Uniform2752InteriorBandSieveAggData5
 open Uniform2752InteriorBandSieveBinsRef Uniform2752InteriorBandSieveMinimalLookup Uniform2752InteriorBandSievePacked
 set_option maxRecDepth 100000
 set_option maxHeartbeats 120000000
 
-def d00 : List (Nat × Nat) := (eval% aggregateRows 5 0 0)
-def d01 : List (Nat × Nat) := (eval% aggregateRows 5 0 1)
-def d02 : List (Nat × Nat) := (eval% aggregateRows 5 0 2)
-def d10 : List (Nat × Nat) := (eval% aggregateRows 5 1 0)
-def d11 : List (Nat × Nat) := (eval% aggregateRows 5 1 1)
-def d12 : List (Nat × Nat) := (eval% aggregateRows 5 1 2)
-def d20 : List (Nat × Nat) := (eval% aggregateRows 5 2 0)
-def d21 : List (Nat × Nat) := (eval% aggregateRows 5 2 1)
-def d22 : List (Nat × Nat) := (eval% aggregateRows 5 2 2)
-
-def tab : Nat → Nat → List (Nat × Nat)
-  | 0, 0 => d00
-  | 0, 1 => d01
-  | 0, 2 => d02
-  | 1, 0 => d10
-  | 1, 1 => d11
-  | 1, 2 => d12
-  | 2, 0 => d20
-  | 2, 1 => d21
-  | 2, 2 => d22
-  | _, _ => []
+private def computed : List (List (Nat × Nat)) := (eval% replayAggregate 5)
+def tab := Uniform2752InteriorBandSieveMinimal.select3 3 computed
 
 theorem tab_ok : ∀ e < 3, ∀ eta' < 3, Desc 4386 (tab e eta') = true ∧ (tab e eta').all (fun x => decide (x.2 < 2 ^ 50)) = true ∧
     (∀ a1 < 7, (minTab 5 a1 e).all (fun x => decide (x.2 < 2 ^ 34)) = true) ∧

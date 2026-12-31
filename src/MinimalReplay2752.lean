@@ -38,4 +38,8 @@ def replayMinimal (z : Nat) : List (List (Nat × Nat)) :=
     let r := firstRoot z a t
     (List.range 3).map fun e => sparseRoot 100000 (pick e r)
 
+def select3 (height : Nat) (rows : List (List (Nat × Nat)))
+    (r c : Nat) : List (Nat × Nat) :=
+  if r < height ∧ c < 3 then rows.getD (3*r+c) [] else []
+
 end Uniform2752InteriorBandSieveMinimal

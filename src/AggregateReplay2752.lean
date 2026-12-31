@@ -10,4 +10,7 @@ def aggregateRows (z e h : Nat) : List (Nat × Nat) :=
     (((List.range 7).map fun a =>
       if eta a z = h then fee a z * encB 72 12 (minTab z a e) else 0).sum)
 
+def replayAggregate (z : Nat) : List (List (Nat × Nat)) :=
+  (List.range 3).flatMap fun e => (List.range 3).map fun h => aggregateRows z e h
+
 end Uniform2752InteriorBandSieveMinimalLookup
