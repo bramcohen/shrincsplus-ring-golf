@@ -92,3 +92,30 @@ mixedQuarter at the child rank in reverse order. This gives the
 right spec root equal to the left spec root. Equality of marks
 does not follow, since degree one and degree two both satisfy
 the degree bound. Use smallSpec separately in Paired.fillAcross.
+
+## Loads of a half call
+
+Use the common owner o, side t and legal rank i, with actual left
+and right child nonce indices l,r given by Width.coord on i. Let
+ptr be the half slot address. Assume the two quarter memberships,
+both Linked proofs, Paired, and History from the physical bank
+to the current physical state. With the two launch memories equal
+to their respective current memories and registers 6 and 7 equal
+to the two quarter addresses as in HalfPath.call, the target is
+
+~~~lean
+(spec g z H (parent o.val t.val) d₂ 0).1 =
+  (spec x.h w H (parent o.val t.val) d₁ 0).1
+~~~
+
+Here w,z are the launches. This is the half case in
+ReaderPhysicalCold2752. At either current state linkedReads with
+reflexive metadata identifies the two operands of halfFill.
+History.quarterStored identifies the left loads using the common
+header. Apply childFill_eq at the two nonce equations. Paired.live
+at the two memberships supplies both right-to-left load equalities.
+Hence mixedHalf applies. Finally unfold spec, rewrite the register
+equations, apply copyLoad on the two memory frames and identify
+each load by linkedReads. Fill.walk_zero at each degree gives the
+claim by symmetry. The argument permits either or both quarters to
+have been present before the current half began.
