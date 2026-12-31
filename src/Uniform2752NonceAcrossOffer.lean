@@ -1,8 +1,46 @@
+import Uniform2752NonceMixedTrace
 import Uniform2752NonceAcrossBudget
 import Uniform2752NonceOwnerPublic
 import Uniform2752NonceMixedSeek
 
-/-! Retain the actual callback exits. See NonceAcrossOffer2752. -/
+/-! Retain the actual callback exits. See NonceAcrossOffer2752 and NonceMixedHit2752. -/
+namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
+open ShrincsGolf RiscvZkvm.Rv64
+open Alias29.U2752.Signer.Scan
+open Stores.Owner (Height)
+open Stores.OwnerOffer (Tree query)
+open Stores.OwnerOffer.Callback (Done)
+open Cache (Slot Paired Hot)
+open Uniform2752.Digest (Place)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (Ordered)
+set_option autoImplicit false
+set_option maxRecDepth 22000
+set_option maxHeartbeats 2200000
+
+variable {p : Place} {g : Hash} {h : Height} {s t i j : MachineState} {n : ℕ}
+
+theorem GoodAt.singleton {K : Slot h → Prop} {q : Query}
+    (path : Chain.Listed p g t j n [q]) (pub : Ordered.publicAt p q) :
+    GoodAt p g K t j n := by
+  refine ⟨path.1,[q],path.2.1,?_⟩
+  intro a mem
+  obtain rfl := List.mem_singleton.mp mem
+  exact ⟨path.2.2 _ mem,.inl pub⟩
+
+theorem GoodAt.offerHit {L : Finset (Slot h)} {l : Tree} {ans : BitVec 256}
+    (pair : Paired L s t) (done : Done l s i ans) (loc : OfferAt p t)
+    (path : Chain.Listed p g t j n [query t]) :
+    (∀ z ∈ L, Hot i z) ∧ GoodAt p g (Hot (d := h) i) t j n := by
+  refine ⟨?_,GoodAt.singleton path (Ordered.publicOffer loc)⟩
+  intro z mem
+  unfold Hot
+  rw [(Cache.Keep.offer L done.frame).flags]
+  exact (pair.left z).mpr mem
+
+#print axioms GoodAt.singleton
+#print axioms GoodAt.offerHit
+end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
+
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 open ShrincsGolf RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
