@@ -3396,6 +3396,7 @@ globs = [
   "HT3WalkFillTwinOffer",
   "HT3WalkFillTwinPrefix",
   "HT3WalkFillTwinRestart",
+  "HT3WalkFillTwinSuffix",
   "HT3WalkFinishedJoinNodes",
   "HT3WalkFinishedLayout",
   "HT3WalkFinishedLists",
