@@ -144,3 +144,32 @@ by the current wire. This replay starts at lit and litE. It
 does not validate the main or extra certificates generating
 those inequalities. The timing, source and price entries for
 W17.FC are unchanged.
+
+## Bin replay from the reference chains
+
+Run python3 -I -B docs/reduction/scripts/FrontBinsReplay2752.py DIR
+with the same front.tsv as above. Output SHA256
+2b14bcca3ce35e796edb4aa489a5e4b2ff60f323b5819558b004a93080b5c5ef.
+This checks the input to the 600 walks in FrontRound2752 on main
+at 1c37db3f2. It uses the original definitions at 3ebc95883 and
+checks each consumed table blob against the inventory.
+
+The driver replays SieveRef.arcs, minList_eq and stepKey with
+multiplicities and cached subcalls. All 29073 keys in the seven
+MinimalTable files agree, counting 9727949421136 chains. Applying
+SieveBinsRef.fee, eta and the column numbering gives the same
+13680 nonzero AggData cells. The 102 gap lists match, including
+the explicit exception at size 3 and gap zero.
+
+For each i from 0 through 33 the erasures recursion uses ages
+3,4,5 and clips the new length at 128. The driver applies the
+original bins formula with truncated subtraction, summing all
+erasures d at least g into low zero when eligible. It checks
+the entire sparse dictionary, unique key and column indices,
+strictly decreasing lows and the 288-bit field condition. All
+156588 nonzero cells and 9238224 zero positions agree. The
+largest count uses 224 bits. The digest of the sorted nonzero
+cells uses five bytes for i,M,eta,low,col followed by 36 bytes
+little endian for the count. This is arithmetic evidence on
+W17.FC only, with no change to source or timing estimates. No
+extra-part menu or kernel proof is established by this check.
