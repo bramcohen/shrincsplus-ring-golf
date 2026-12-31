@@ -11,9 +11,15 @@ set_option maxHeartbeats 2500000
 
 variable {s t u : MachineState} {pc : Word} {n : Nat}
 
-shrincs_block gate := symRun {} (words 0x621c 2) 4096 2
-shrincs_block setup := symRun {} (words 0x6224 9) 4096 9
-shrincs_block accum := symRun {} (words 0x6254 3) 4096 3
+abbrev gate.res : Result := eval% ((symRun {} (words 0x621c 2) 4096 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem gate : (symRun {} (words 0x621c 2) 4096 2) = some gate.res := Eq.refl (some gate.res)
+#print axioms gate
+abbrev setup.res : Result := eval% ((symRun {} (words 0x6224 9) 4096 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun {} (words 0x6224 9) 4096 9) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
+abbrev accum.res : Result := eval% ((symRun {} (words 0x6254 3) 4096 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem accum : (symRun {} (words 0x6254 3) 4096 3) = some accum.res := Eq.refl (some accum.res)
+#print axioms accum
 
 theorem gateSteps (p : s.pc = 0x621c) :
     Steps program s 2 2 (gate.res.st.toState s

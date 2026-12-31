@@ -12,7 +12,9 @@ set_option autoImplicit false
 set_option maxRecDepth 15000
 set_option maxHeartbeats 750000
 
-shrincs_block readPair := symRun {} (part 99 9) (pc 99) 9
+abbrev readPair.res : Result := eval% ((symRun {} (part 99 9) (pc 99) 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem readPair : (symRun {} (part 99 9) (pc 99) 9) = some readPair.res := Eq.refl (some readPair.res)
+#print axioms readPair
 
 def decode (a : BitVec 256) : Label :=
   let digit := rv64_remu (a.extractLsb' 128 64) 131

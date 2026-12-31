@@ -76,10 +76,18 @@ private def cfA1 : List (BitVec 32) := coefsC.take 13
 private def cfA2 : List (BitVec 32) := (coefsC.drop 13).take 1
 private def cfA3 : List (BitVec 32) := (coefsC.drop 14).take 25
 private def cfE : List (BitVec 32) := (coefsC.drop 70).take 9
-shrincs_block cfSymA1 := symRun {} cfA1 0x1000#64 30
-shrincs_block cfSymA2 := symRun {} cfA2 0x1000#64 30
-shrincs_block cfSymA3 := symRun { noAlias := true } cfA3 0x1000#64 30
-shrincs_block cfSymE := symRun {} cfE 0x1000#64 30
+abbrev cfSymA1.res : Result := eval% ((symRun {} cfA1 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cfSymA1 : (symRun {} cfA1 0x1000#64 30) = some cfSymA1.res := Eq.refl (some cfSymA1.res)
+#print axioms cfSymA1
+abbrev cfSymA2.res : Result := eval% ((symRun {} cfA2 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cfSymA2 : (symRun {} cfA2 0x1000#64 30) = some cfSymA2.res := Eq.refl (some cfSymA2.res)
+#print axioms cfSymA2
+abbrev cfSymA3.res : Result := eval% ((symRun { noAlias := true } cfA3 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cfSymA3 : (symRun { noAlias := true } cfA3 0x1000#64 30) = some cfSymA3.res := Eq.refl (some cfSymA3.res)
+#print axioms cfSymA3
+abbrev cfSymE.res : Result := eval% ((symRun {} cfE 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cfSymE : (symRun {} cfE 0x1000#64 30) = some cfSymE.res := Eq.refl (some cfSymE.res)
+#print axioms cfSymE
 private theorem cfIndA1 : allPcIndep cfA1 = true := rfl
 private theorem cfIndA2 : allPcIndep cfA2 = true := rfl
 private theorem cfIndA3 : allPcIndep cfA3 = true := rfl

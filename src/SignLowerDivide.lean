@@ -13,13 +13,27 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 1600000
 
 section
-shrincs_block mode := symRun {} (HT3.part 40 3) 0x1000 3
-shrincs_block strip := symRun {} (HT3.part 43 3) 0x1000 3
-shrincs_block check := symRun {} (HT3.part 47 1) 0x1000 1
-shrincs_block scale := symRun {} (HT3.part 48 8) 0x1000 8
-shrincs_block call2 := symRun {} [jump .ht2] 0x1cf0 1
-shrincs_block call1 := symRun {} [jump .ht1] 0x1e94 1
-shrincs_block call0 := symRun {} [jump .ht0] 0x1fdc 1
+abbrev mode.res : Result := eval% ((symRun {} (HT3.part 40 3) 0x1000 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mode : (symRun {} (HT3.part 40 3) 0x1000 3) = some mode.res := Eq.refl (some mode.res)
+#print axioms mode
+abbrev strip.res : Result := eval% ((symRun {} (HT3.part 43 3) 0x1000 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem strip : (symRun {} (HT3.part 43 3) 0x1000 3) = some strip.res := Eq.refl (some strip.res)
+#print axioms strip
+abbrev check.res : Result := eval% ((symRun {} (HT3.part 47 1) 0x1000 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem check : (symRun {} (HT3.part 47 1) 0x1000 1) = some check.res := Eq.refl (some check.res)
+#print axioms check
+abbrev scale.res : Result := eval% ((symRun {} (HT3.part 48 8) 0x1000 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem scale : (symRun {} (HT3.part 48 8) 0x1000 8) = some scale.res := Eq.refl (some scale.res)
+#print axioms scale
+abbrev call2.res : Result := eval% ((symRun {} [jump .ht2] 0x1cf0 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem call2 : (symRun {} [jump .ht2] 0x1cf0 1) = some call2.res := Eq.refl (some call2.res)
+#print axioms call2
+abbrev call1.res : Result := eval% ((symRun {} [jump .ht1] 0x1e94 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem call1 : (symRun {} [jump .ht1] 0x1e94 1) = some call1.res := Eq.refl (some call1.res)
+#print axioms call1
+abbrev call0.res : Result := eval% ((symRun {} [jump .ht0] 0x1fdc 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem call0 : (symRun {} [jump .ht0] 0x1fdc 1) = some call0.res := Eq.refl (some call0.res)
+#print axioms call0
 
 variable {l : Layer} {s t : MachineState} {x y w f : Word}
 
@@ -154,8 +168,12 @@ private theorem loadMod (pc : s.pc = descend l + 36) (hi : i < 9)
     LoadKind.width,if_pos valid,pc]
   cases l <;> rfl
 
-shrincs_block testLast := symRun {} (HT3.part 37 2) 0x1e70 2
-shrincs_block useOne := symRun {} (HT3.part 39 1) 0x1e78 1
+abbrev testLast.res : Result := eval% ((symRun {} (HT3.part 37 2) 0x1e70 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem testLast : (symRun {} (HT3.part 37 2) 0x1e70 2) = some testLast.res := Eq.refl (some testLast.res)
+#print axioms testLast
+abbrev useOne.res : Result := eval% ((symRun {} (HT3.part 39 1) 0x1e78 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem useOne : (symRun {} (HT3.part 39 1) 0x1e78 1) = some useOne.res := Eq.refl (some useOne.res)
+#print axioms useOne
 
 private theorem last (pc : s.pc = descend l + 40) (hj : j < 9)
     (mask : s.getReg .x20 = word (2^j)) (entry : s.getReg .x12 = modAt l s i) :

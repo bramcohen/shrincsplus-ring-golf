@@ -162,10 +162,18 @@ theorem side_at : CodeAt image 0x6e00 sideCode := CodeAt.sub first_at 22 12 (by 
 theorem next_at : CodeAt image 0x6f50 nextCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block enter := symRun {} enterCode 0x6da8#64 22
-shrincs_block index := symRun {} ((sideCode.drop 1).take 8) 0x6e04#64 8
-shrincs_block check := symRun {} ((sideCode.drop 10).take 2) 0x6e28#64 2
-shrincs_block advance := symRun {} nextCode 0x6f50#64 4
+abbrev enter.res : Result := eval% ((symRun {} enterCode 0x6da8#64 22).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem enter : (symRun {} enterCode 0x6da8#64 22) = some enter.res := Eq.refl (some enter.res)
+#print axioms enter
+abbrev index.res : Result := eval% ((symRun {} ((sideCode.drop 1).take 8) 0x6e04#64 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem index : (symRun {} ((sideCode.drop 1).take 8) 0x6e04#64 8) = some index.res := Eq.refl (some index.res)
+#print axioms index
+abbrev check.res : Result := eval% ((symRun {} ((sideCode.drop 10).take 2) 0x6e28#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem check : (symRun {} ((sideCode.drop 10).take 2) 0x6e28#64 2) = some check.res := Eq.refl (some check.res)
+#print axioms check
+abbrev advance.res : Result := eval% ((symRun {} nextCode 0x6f50#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem advance : (symRun {} nextCode 0x6f50#64 4) = some advance.res := Eq.refl (some advance.res)
+#print axioms advance
 
 variable {s : MachineState}
 

@@ -21,7 +21,9 @@ private theorem packetAt : CodeAt image 11116 Order.beforeHash :=
 private theorem replyAt : CodeAt image 11212 (parent.drop 37) :=
   CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl
 
-shrincs_block result := symRun {} (parent.drop 37) 11212 13
+abbrev result.res : Result := eval% ((symRun {} (parent.drop 37) 11212 13).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem result : (symRun {} (parent.drop 37) 11212 13) = some result.res := Eq.refl (some result.res)
+#print axioms result
 
 def request (t : MachineState) := Order.packet.res.st.toState t 11208
 

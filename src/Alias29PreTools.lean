@@ -66,8 +66,12 @@ structure UBFAt (s : MachineState) (tr lf cr : Nat) (m : Word) : Prop where
   refused : s.getMem (ubA 120) = BitVec.ofNat 64 SKIP_K
   state : s.getMem (ubA 144) = 0#64
 def CODE_open_pad := unpack 32 36 Sections.CODE_open_pad
-shrincs_block lowCheck := symRun {} (CODE_open_pad.take 2) Sign.PC_CODE_open_pad 60
-shrincs_block lowJump := symRun {} ((CODE_open_pad.drop 2).take 1) (Sign.PC_CODE_open_pad + 8#64) 60
+abbrev lowCheck.res : Result := eval% ((symRun {} (CODE_open_pad.take 2) Sign.PC_CODE_open_pad 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lowCheck : (symRun {} (CODE_open_pad.take 2) Sign.PC_CODE_open_pad 60) = some lowCheck.res := Eq.refl (some lowCheck.res)
+#print axioms lowCheck
+abbrev lowJump.res : Result := eval% ((symRun {} ((CODE_open_pad.drop 2).take 1) (Sign.PC_CODE_open_pad + 8#64) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lowJump : (symRun {} ((CODE_open_pad.drop 2).take 1) (Sign.PC_CODE_open_pad + 8#64) 60) = some lowJump.res := Eq.refl (some lowJump.res)
+#print axioms lowJump
 
 theorem lowRoute {l : Nat} (hl : l < 3) : FullRoute Sign.image entSG l := by
   intro s hp h8

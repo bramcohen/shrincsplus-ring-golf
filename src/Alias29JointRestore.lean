@@ -14,11 +14,21 @@ open Alias29.Images.Ring (code)
 def CODE_restore := unpack 32 15 Sections.CODE_restore
 def postClob := Reg.x3 :: Reg.x4 :: callerClob
 def rdClob : List Reg := postClob ++ [.x8, .x9, .x18, .x19, .x20, .x21, .x22, .x23]
-shrincs_block bQ := symRun {} ((code.drop 240).take 2) 0x3250#64 40
-shrincs_block bN := symRun {} ((code.drop 242).take 7) 0x3258#64 40
-shrincs_block bE := symRun {} ((code.drop 261).take 9) 0x32a4#64 40
-shrincs_block bF := symRun {} ((code.drop 268).take 2) 0x32c0#64 40
-shrincs_block bX := symRun {} ((CODE_restore.drop 3).take 12) 0x33c4#64 40
+abbrev bQ.res : Result := eval% ((symRun {} ((code.drop 240).take 2) 0x3250#64 40).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bQ : (symRun {} ((code.drop 240).take 2) 0x3250#64 40) = some bQ.res := Eq.refl (some bQ.res)
+#print axioms bQ
+abbrev bN.res : Result := eval% ((symRun {} ((code.drop 242).take 7) 0x3258#64 40).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bN : (symRun {} ((code.drop 242).take 7) 0x3258#64 40) = some bN.res := Eq.refl (some bN.res)
+#print axioms bN
+abbrev bE.res : Result := eval% ((symRun {} ((code.drop 261).take 9) 0x32a4#64 40).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bE : (symRun {} ((code.drop 261).take 9) 0x32a4#64 40) = some bE.res := Eq.refl (some bE.res)
+#print axioms bE
+abbrev bF.res : Result := eval% ((symRun {} ((code.drop 268).take 2) 0x32c0#64 40).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bF : (symRun {} ((code.drop 268).take 2) 0x32c0#64 40) = some bF.res := Eq.refl (some bF.res)
+#print axioms bF
+abbrev bX.res : Result := eval% ((symRun {} ((CODE_restore.drop 3).take 12) 0x33c4#64 40).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bX : (symRun {} ((CODE_restore.drop 3).take 12) 0x33c4#64 40) = some bX.res := Eq.refl (some bX.res)
+#print axioms bX
 /-- The frame at `q` and the registers it keeps. -/
 def saves (q : Nat) (s : MachineState) : List (Nat × Word) :=
   [(q + 72, s.getReg .x24), (q + 64, s.getReg .x23), (q + 56, s.getReg .x22), (q + 48, s.getReg .x21), (q + 40, s.getReg .x20), (q + 32, s.getReg .x19),

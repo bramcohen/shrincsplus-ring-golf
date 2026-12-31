@@ -19,7 +19,9 @@ open Alias29.Images.Pk (allClob)
 
 set_option maxRecDepth 8000
 
-shrincs_block l6 := symRun {} ((CODE_ms_search.drop 57).take 2) 0x1000#64 9
+abbrev l6.res : Result := eval% ((symRun {} ((CODE_ms_search.drop 57).take 2) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem l6 : (symRun {} ((CODE_ms_search.drop 57).take 2) 0x1000#64 9) = some l6.res := Eq.refl (some l6.res)
+#print axioms l6
 
 variable {image : Image} {b : Word} {T : Tab} {c : Ctx}
 

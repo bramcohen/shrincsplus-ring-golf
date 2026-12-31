@@ -17,8 +17,12 @@ private theorem end_at (m : Mode) : CodeAt m.image m.endpoint (ending m) := by
   | keygen => exact CodeAt.sub (tail_at .keygen) 19 9 (by decide)
   | sign => exact CodeAt.sub (tail_at .sign) 19 9 (by decide)
 
-shrincs_block endK := symRun {} (ending .keygen) 6632 9
-shrincs_block endS := symRun {} (ending .sign) 24796 9
+abbrev endK.res : Result := eval% ((symRun {} (ending .keygen) 6632 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem endK : (symRun {} (ending .keygen) 6632 9) = some endK.res := Eq.refl (some endK.res)
+#print axioms endK
+abbrev endS.res : Result := eval% ((symRun {} (ending .sign) 24796 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem endS : (symRun {} (ending .sign) 24796 9) = some endS.res := Eq.refl (some endS.res)
+#print axioms endS
 
 def finishing : Mode → Result | .keygen => endK.res | .sign => endS.res
 

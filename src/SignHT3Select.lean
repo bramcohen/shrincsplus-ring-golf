@@ -28,12 +28,24 @@ theorem code_at : CodeAt image 0x1b48 code :=
 
 def part (i n : Nat) := (code.drop i).take n
 
-shrincs_block setup := symRun {} (part 0 8) 0x1b48 8
-shrincs_block shorten := symRun {} (part 8 2) 0x1b68 2
-shrincs_block init := symRun {} (part 10 3) 0x1b70 3
-shrincs_block choose := symRun {} (part 13 2) 0x1b7c 2
-shrincs_block swap := symRun {} (part 15 3) 0x1b84 3
-shrincs_block read := symRun {} (part 18 4) 0x1b90 4
+abbrev setup.res : Result := eval% ((symRun {} (part 0 8) 0x1b48 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun {} (part 0 8) 0x1b48 8) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
+abbrev shorten.res : Result := eval% ((symRun {} (part 8 2) 0x1b68 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem shorten : (symRun {} (part 8 2) 0x1b68 2) = some shorten.res := Eq.refl (some shorten.res)
+#print axioms shorten
+abbrev init.res : Result := eval% ((symRun {} (part 10 3) 0x1b70 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem init : (symRun {} (part 10 3) 0x1b70 3) = some init.res := Eq.refl (some init.res)
+#print axioms init
+abbrev choose.res : Result := eval% ((symRun {} (part 13 2) 0x1b7c 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem choose : (symRun {} (part 13 2) 0x1b7c 2) = some choose.res := Eq.refl (some choose.res)
+#print axioms choose
+abbrev swap.res : Result := eval% ((symRun {} (part 15 3) 0x1b84 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem swap : (symRun {} (part 15 3) 0x1b84 3) = some swap.res := Eq.refl (some swap.res)
+#print axioms swap
+abbrev read.res : Result := eval% ((symRun {} (part 18 4) 0x1b90 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem read : (symRun {} (part 18 4) 0x1b90 4) = some read.res := Eq.refl (some read.res)
+#print axioms read
 
 def word (n : Nat) : Word := BitVec.ofNat 64 n
 def ptr (i : Nat) := word (0x50000 + 32*i)

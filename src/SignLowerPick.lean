@@ -119,11 +119,21 @@ structure Cursor (l : Layer) (r j : Nat) (p : Pairs) (m d : Word) (s : MachineSt
   table : s.getReg .x21 = m
   dest : s.getReg .x22 = d
 
-shrincs_block init2 := symRun {} (setup .ht2) 0x1c9c 5
-shrincs_block init0 := symRun {} (setup .ht0) 0x1f88 5
-shrincs_block test1 := symRun {} ((setup .ht1).take 4) 0x1e24 4
-shrincs_block short1 := symRun {} (((setup .ht1).drop 4).take 2) 0x1e34 2
-shrincs_block init1 := symRun {} ((setup .ht1).drop 6) 0x1e3c 3
+abbrev init2.res : Result := eval% ((symRun {} (setup .ht2) 0x1c9c 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem init2 : (symRun {} (setup .ht2) 0x1c9c 5) = some init2.res := Eq.refl (some init2.res)
+#print axioms init2
+abbrev init0.res : Result := eval% ((symRun {} (setup .ht0) 0x1f88 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem init0 : (symRun {} (setup .ht0) 0x1f88 5) = some init0.res := Eq.refl (some init0.res)
+#print axioms init0
+abbrev test1.res : Result := eval% ((symRun {} ((setup .ht1).take 4) 0x1e24 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem test1 : (symRun {} ((setup .ht1).take 4) 0x1e24 4) = some test1.res := Eq.refl (some test1.res)
+#print axioms test1
+abbrev short1.res : Result := eval% ((symRun {} (((setup .ht1).drop 4).take 2) 0x1e34 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem short1 : (symRun {} (((setup .ht1).drop 4).take 2) 0x1e34 2) = some short1.res := Eq.refl (some short1.res)
+#print axioms short1
+abbrev init1.res : Result := eval% ((symRun {} ((setup .ht1).drop 6) 0x1e3c 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem init1 : (symRun {} ((setup .ht1).drop 6) 0x1e3c 3) = some init1.res := Eq.refl (some init1.res)
+#print axioms init1
 
 private theorem short_key (h : ¬r < 960) :
     word r + 0xfffffffffffffe20#64 = word (route .ht1 r) := by
@@ -202,9 +212,15 @@ the mask and branch either to the table read or to the carry. -/
 section
 variable {l : Layer} {s : MachineState} {r j : Nat} {p : Pairs} {m d : Word}
 
-shrincs_block choose := symRun {} (HT3.part 13 2) 0x1000 2
-shrincs_block swap := symRun {} (HT3.part 15 3) 0x1000 3
-shrincs_block read := symRun {} (HT3.part 18 3) 0x1000 3
+abbrev choose.res : Result := eval% ((symRun {} (HT3.part 13 2) 0x1000 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem choose : (symRun {} (HT3.part 13 2) 0x1000 2) = some choose.res := Eq.refl (some choose.res)
+#print axioms choose
+abbrev swap.res : Result := eval% ((symRun {} (HT3.part 15 3) 0x1000 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem swap : (symRun {} (HT3.part 15 3) 0x1000 3) = some swap.res := Eq.refl (some swap.res)
+#print axioms swap
+abbrev read.res : Result := eval% ((symRun {} (HT3.part 18 3) 0x1000 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem read : (symRun {} (HT3.part 18 3) 0x1000 3) = some read.res := Eq.refl (some read.res)
+#print axioms read
 
 theorem depth_bound (l : Layer) (r : Nat) : 8 ≤ depth l r ∧ depth l r ≤ 9 := by
   unfold depth

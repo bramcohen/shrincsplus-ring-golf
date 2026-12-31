@@ -65,7 +65,9 @@ structure Request (s t : MachineState) (serial : Word) : Prop where
   exact : hashInput t = query (s.getMem 4096) serial (node s)
   kept : Kept s t
 
-shrincs_block packet := symRun {} (part 151 15) (pc 151) 15
+abbrev packet.res : Result := eval% ((symRun {} (part 151 15) (pc 151) 15).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem packet : (symRun {} (part 151 15) (pc 151) 15) = some packet.res := Eq.refl (some packet.res)
+#print axioms packet
 
 theorem prepare (a : Cursor s i w (n+1)) :
     ∃ t, Steps image s 14 14 t ∧ Request s t (tag i w n) := by

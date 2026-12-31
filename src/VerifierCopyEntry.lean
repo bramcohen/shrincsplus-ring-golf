@@ -20,7 +20,9 @@ theorem pointers_at : CodeAt image 5912 pointers :=
 theorem divide_at : CodeAt image 5936 divide :=
   CodeAt.sub unpack_at 20 17 (by decide +kernel)
 
-shrincs_block prepare := symRun {} pointers 5912 6
+abbrev prepare.res : Result := eval% ((symRun {} pointers 5912 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem prepare : (symRun {} pointers 5912 6) = some prepare.res := Eq.refl (some prepare.res)
+#print axioms prepare
 
 structure AtDivision (s t : MachineState) : Prop extends Copied s t 204 where
   pc : t.pc = 5936

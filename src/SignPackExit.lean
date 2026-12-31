@@ -22,8 +22,12 @@ private theorem call_at : CodeAt image 0x74a4 callCode := CodeAt.sub caller_at 0
 private theorem check_at : CodeAt image 0x74ac checkCode := CodeAt.sub caller_at 2 2 (by decide)
 private theorem exit_at : CodeAt image 0x74b4 exitCode := CodeAt.sub caller_at 4 3 (by decide)
 
-shrincs_block call := symRun {} callCode 0x74a4 2
-shrincs_block success := symRun {} exitCode 0x74b4 3
+abbrev call.res : Result := eval% ((symRun {} callCode 0x74a4 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem call : (symRun {} callCode 0x74a4 2) = some call.res := Eq.refl (some call.res)
+#print axioms call
+abbrev success.res : Result := eval% ((symRun {} exitCode 0x74b4 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem success : (symRun {} exitCode 0x74b4 3) = some success.res := Eq.refl (some success.res)
+#print axioms success
 
 variable {s t : MachineState}
 

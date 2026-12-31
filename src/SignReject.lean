@@ -63,7 +63,9 @@ theorem advanceMarked_steps (pc : s.pc = 0x137c) (ix : s.getReg .x25 = BitVec.of
     split <;> rfl
   exact .step plus rfl (.step op step (.refl _))
 
-shrincs_block restore := symRun {} restoreCode 0x1220 6
+abbrev restore.res : Result := eval% ((symRun {} restoreCode 0x1220 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem restore : (symRun {} restoreCode 0x1220 6) = some restore.res := Eq.refl (some restore.res)
+#print axioms restore
 
 def restored (s : MachineState) := restore.res.toState s
 

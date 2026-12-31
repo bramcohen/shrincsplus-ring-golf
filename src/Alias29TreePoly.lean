@@ -133,10 +133,18 @@ private def paA : List (BitVec 32) := polyAtC.take 10
 private def paB : List (BitVec 32) := (polyAtC.drop 10).take 3
 private def paC : List (BitVec 32) := (polyAtC.drop 14).take 2
 private def paD : List (BitVec 32) := (polyAtC.drop 16).take 4
-shrincs_block paSymA := symRun { noAlias := true } paA 0x1000#64 30
-shrincs_block paSymB := symRun {} paB 0x1000#64 30
-shrincs_block paSymC := symRun {} paC 0x1000#64 30
-shrincs_block paSymD := symRun {} paD 0x1000#64 30
+abbrev paSymA.res : Result := eval% ((symRun { noAlias := true } paA 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem paSymA : (symRun { noAlias := true } paA 0x1000#64 30) = some paSymA.res := Eq.refl (some paSymA.res)
+#print axioms paSymA
+abbrev paSymB.res : Result := eval% ((symRun {} paB 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem paSymB : (symRun {} paB 0x1000#64 30) = some paSymB.res := Eq.refl (some paSymB.res)
+#print axioms paSymB
+abbrev paSymC.res : Result := eval% ((symRun {} paC 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem paSymC : (symRun {} paC 0x1000#64 30) = some paSymC.res := Eq.refl (some paSymC.res)
+#print axioms paSymC
+abbrev paSymD.res : Result := eval% ((symRun {} paD 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem paSymD : (symRun {} paD 0x1000#64 30) = some paSymD.res := Eq.refl (some paSymD.res)
+#print axioms paSymD
 private theorem paIndA : allPcIndep paA = true := rfl
 private theorem paIndB : allPcIndep paB = true := rfl
 private theorem paIndC : allPcIndep paC = true := rfl

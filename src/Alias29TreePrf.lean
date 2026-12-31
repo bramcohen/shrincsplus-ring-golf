@@ -43,8 +43,12 @@ theorem joinAns_limb : ∀ (as : List (BitVec 256)) (j i : Nat), j < as.length �
 
 private def cfP1 : List (BitVec 32) := (coefsC.drop 39).take 1
 private def cfP2 : List (BitVec 32) := (coefsC.drop 41).take 5
-shrincs_block cfSymP1 := symRun {} cfP1 0x1000#64 30
-shrincs_block cfSymP2 := symRun {} cfP2 0x1000#64 30
+abbrev cfSymP1.res : Result := eval% ((symRun {} cfP1 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cfSymP1 : (symRun {} cfP1 0x1000#64 30) = some cfSymP1.res := Eq.refl (some cfSymP1.res)
+#print axioms cfSymP1
+abbrev cfSymP2.res : Result := eval% ((symRun {} cfP2 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cfSymP2 : (symRun {} cfP2 0x1000#64 30) = some cfSymP2.res := Eq.refl (some cfSymP2.res)
+#print axioms cfSymP2
 private theorem cfIndP1 : allPcIndep cfP1 = true := rfl
 private theorem cfIndP2 : allPcIndep cfP2 = true := rfl
 

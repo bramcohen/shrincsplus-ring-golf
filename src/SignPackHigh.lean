@@ -29,10 +29,18 @@ theorem next_at : CodeAt image 0x68c8 nextCode := CodeAt.sub code_at 5 3 (by dec
 theorem ok_at : CodeAt image 0x68d4 okCode := CodeAt.sub code_at 8 2 (by decide)
 theorem fail_at : CodeAt image 0x68dc failCode := CodeAt.sub code_at 10 2 (by decide)
 
-shrincs_block setup := symRun {} setupCode 0x68b4 3
-shrincs_block advance := symRun {} nextCode 0x68c8 3
-shrincs_block good := symRun {} okCode 0x68d4 2
-shrincs_block bad := symRun {} failCode 0x68dc 2
+abbrev setup.res : Result := eval% ((symRun {} setupCode 0x68b4 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun {} setupCode 0x68b4 3) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
+abbrev advance.res : Result := eval% ((symRun {} nextCode 0x68c8 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem advance : (symRun {} nextCode 0x68c8 3) = some advance.res := Eq.refl (some advance.res)
+#print axioms advance
+abbrev good.res : Result := eval% ((symRun {} okCode 0x68d4 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem good : (symRun {} okCode 0x68d4 2) = some good.res := Eq.refl (some good.res)
+#print axioms good
+abbrev bad.res : Result := eval% ((symRun {} failCode 0x68dc 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem bad : (symRun {} failCode 0x68dc 2) = some bad.res := Eq.refl (some bad.res)
+#print axioms bad
 
 def src (i : Nat) := BitVec.ofNat 64 (0x72000+i)
 def dst (i : Nat) := BitVec.ofNat 64 (2629+i)

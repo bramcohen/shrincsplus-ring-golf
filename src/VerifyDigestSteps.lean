@@ -1,5 +1,6 @@
 import Alias29Reloc
-import Alias29RvTactic
+import Alias29RvPath
+import Mathlib.Tactic.Eval
 import SaltBlockSteps
 
 /-! A relocatable, single-block verifier digest. The two salt words
@@ -23,7 +24,9 @@ def prep : List (BitVec 32) :=
 
 def code := prep ++ [0x00000073]
 
-shrincs_block setup := symRun {} prep 0x1000 17
+abbrev setup.res : Result := eval% ((symRun {} prep 0x1000 17).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun {} prep 0x1000 17) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
 
 def atHash (s : MachineState) := setup.res.st.toState s (s.pc + 68)
 

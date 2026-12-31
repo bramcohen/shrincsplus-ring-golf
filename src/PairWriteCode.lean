@@ -83,9 +83,15 @@ def padded : List (BitVec 32) := [
 
 def block (pad : Bool) := if pad then padded else full
 
-shrincs_block initRun := symRun {} setup 0x1000#64 6
-shrincs_block fullRun := symRun {} full 0x1000#64 16
-shrincs_block padRun := symRun {} padded 0x1000#64 14
+abbrev initRun.res : Result := eval% ((symRun {} setup 0x1000#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem initRun : (symRun {} setup 0x1000#64 6) = some initRun.res := Eq.refl (some initRun.res)
+#print axioms initRun
+abbrev fullRun.res : Result := eval% ((symRun {} full 0x1000#64 16).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem fullRun : (symRun {} full 0x1000#64 16) = some fullRun.res := Eq.refl (some fullRun.res)
+#print axioms fullRun
+abbrev padRun.res : Result := eval% ((symRun {} padded 0x1000#64 14).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem padRun : (symRun {} padded 0x1000#64 14) = some padRun.res := Eq.refl (some padRun.res)
+#print axioms padRun
 
 def written (s : MachineState) (pad : Bool) :=
   let st := if pad then padRun.res.st else fullRun.res.st

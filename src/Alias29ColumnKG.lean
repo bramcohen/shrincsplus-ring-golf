@@ -11,7 +11,9 @@ set_option linter.unusedSimpArgs false
 def c_launch := window CODE_kg_start 0 8
 theorem at_launch : CodeAt Keygen.image 4096#64 c_launch :=
   CodeAt_sub keygen_CODE_kg_start_at 0 8 (by decide)
-shrincs_block b_launch := symRun { noAlias := true } c_launch 4096#64 9
+abbrev b_launch.res : Result := eval% ((symRun { noAlias := true } c_launch 4096#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b_launch : (symRun { noAlias := true } c_launch 4096#64 9) = some b_launch.res := Eq.refl (some b_launch.res)
+#print axioms b_launch
 def launch (s : MachineState) := b_launch.res.toState s
 theorem run_launch (s : MachineState) (hp : s.pc = 4096#64) (ho : b_launch.res.obligs s) :
     Steps Keygen.image s b_launch.res.steps b_launch.res.cycles (launch s) :=
@@ -20,7 +22,9 @@ theorem run_launch (s : MachineState) (hp : s.pc = 4096#64) (ho : b_launch.res.o
 def c_setup := window CODE_ht_tree 0 23
 theorem at_setup : CodeAt Keygen.image 8348#64 c_setup :=
   CodeAt_sub keygen_CODE_ht_tree_at 0 23 (by decide)
-shrincs_block b_setup := symRun { noAlias := true } c_setup 8348#64 24
+abbrev b_setup.res : Result := eval% ((symRun { noAlias := true } c_setup 8348#64 24).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b_setup : (symRun { noAlias := true } c_setup 8348#64 24) = some b_setup.res := Eq.refl (some b_setup.res)
+#print axioms b_setup
 def setup (s : MachineState) := b_setup.res.toState s
 theorem run_setup (s : MachineState) (hp : s.pc = 8348#64) (ho : b_setup.res.obligs s) :
     Steps Keygen.image s b_setup.res.steps b_setup.res.cycles (setup s) :=
@@ -29,7 +33,9 @@ theorem run_setup (s : MachineState) (hp : s.pc = 8348#64) (ho : b_setup.res.obl
 def c_group := window CODE_ht_tree 23 4
 theorem at_group : CodeAt Keygen.image 8440#64 c_group :=
   CodeAt_sub keygen_CODE_ht_tree_at 23 4 (by decide)
-shrincs_block b_group := symRun { noAlias := true } c_group 8440#64 5
+abbrev b_group.res : Result := eval% ((symRun { noAlias := true } c_group 8440#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b_group : (symRun { noAlias := true } c_group 8440#64 5) = some b_group.res := Eq.refl (some b_group.res)
+#print axioms b_group
 def group (s : MachineState) := b_group.res.toState s
 theorem run_group (s : MachineState) (hp : s.pc = 8440#64) (ho : b_group.res.obligs s) :
     Steps Keygen.image s b_group.res.steps b_group.res.cycles (group s) :=
@@ -38,7 +44,9 @@ theorem run_group (s : MachineState) (hp : s.pc = 8440#64) (ho : b_group.res.obl
 def c_load := window CODE_ht_tree 27 6
 theorem at_load : CodeAt Keygen.image 8456#64 c_load :=
   CodeAt_sub keygen_CODE_ht_tree_at 27 6 (by decide)
-shrincs_block b_load := symRun { noAlias := true } c_load 8456#64 7
+abbrev b_load.res : Result := eval% ((symRun { noAlias := true } c_load 8456#64 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b_load : (symRun { noAlias := true } c_load 8456#64 7) = some b_load.res := Eq.refl (some b_load.res)
+#print axioms b_load
 def load (s : MachineState) := b_load.res.toState s
 theorem run_load (s : MachineState) (hp : s.pc = 8456#64) (ho : b_load.res.obligs s) :
     Steps Keygen.image s b_load.res.steps b_load.res.cycles (load s) :=
@@ -47,7 +55,9 @@ theorem run_load (s : MachineState) (hp : s.pc = 8456#64) (ho : b_load.res.oblig
 def c_save := window CODE_coefs 0 13
 theorem at_save : CodeAt Keygen.image 7480#64 c_save :=
   CodeAt_sub keygen_CODE_coefs_at 0 13 (by decide)
-shrincs_block b_save := symRun { noAlias := true } c_save 7480#64 14
+abbrev b_save.res : Result := eval% ((symRun { noAlias := true } c_save 7480#64 14).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b_save : (symRun { noAlias := true } c_save 7480#64 14) = some b_save.res := Eq.refl (some b_save.res)
+#print axioms b_save
 def save (s : MachineState) := b_save.res.toState s
 theorem run_save (s : MachineState) (hp : s.pc = 7480#64) (ho : b_save.res.obligs s) :
     Steps Keygen.image s b_save.res.steps b_save.res.cycles (save s) :=
@@ -56,7 +66,9 @@ theorem run_save (s : MachineState) (hp : s.pc = 7480#64) (ho : b_save.res.oblig
 def c_seed := window CODE_coefs 13 28
 theorem at_seed : CodeAt Keygen.image 7532#64 c_seed :=
   CodeAt_sub keygen_CODE_coefs_at 13 28 (by decide)
-shrincs_block b_seed := symRun { noAlias := true } c_seed 7532#64 29
+abbrev b_seed.res : Result := eval% ((symRun { noAlias := true } c_seed 7532#64 29).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b_seed : (symRun { noAlias := true } c_seed 7532#64 29) = some b_seed.res := Eq.refl (some b_seed.res)
+#print axioms b_seed
 def seed (s : MachineState) := b_seed.res.toState s
 theorem run_seed (s : MachineState) (hp : s.pc = 7532#64) (ho : b_seed.res.obligs s) :
     Steps Keygen.image s b_seed.res.steps b_seed.res.cycles (seed s) :=
@@ -68,7 +80,9 @@ theorem fetch_seed (s : MachineState) (ho : b_seed.res.obligs s) :
 def c_back := window CODE_coefs 41 5
 theorem at_back : CodeAt Keygen.image 7644#64 c_back :=
   CodeAt_sub keygen_CODE_coefs_at 41 5 (by decide)
-shrincs_block b_back := symRun { noAlias := true } c_back 7644#64 6
+abbrev b_back.res : Result := eval% ((symRun { noAlias := true } c_back 7644#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b_back : (symRun { noAlias := true } c_back 7644#64 6) = some b_back.res := Eq.refl (some b_back.res)
+#print axioms b_back
 def back (s : MachineState) := b_back.res.toState s
 theorem run_back (s : MachineState) (hp : s.pc = 7644#64) (ho : b_back.res.obligs s) :
     Steps Keygen.image s b_back.res.steps b_back.res.cycles (back s) :=
@@ -77,7 +91,9 @@ theorem run_back (s : MachineState) (hp : s.pc = 7644#64) (ho : b_back.res.oblig
 def c_slot := window CODE_coefs 39 2
 theorem at_slot : CodeAt Keygen.image 7636#64 c_slot :=
   CodeAt_sub keygen_CODE_coefs_at 39 2 (by decide)
-shrincs_block b_slot := symRun { noAlias := true } c_slot 7636#64 3
+abbrev b_slot.res : Result := eval% ((symRun { noAlias := true } c_slot 7636#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem b_slot : (symRun { noAlias := true } c_slot 7636#64 3) = some b_slot.res := Eq.refl (some b_slot.res)
+#print axioms b_slot
 def slot (s : MachineState) := b_slot.res.toState s
 theorem run_slot (s : MachineState) (hp : s.pc = 7636#64) (ho : b_slot.res.obligs s) :
     Steps Keygen.image s b_slot.res.steps b_slot.res.cycles (slot s) :=

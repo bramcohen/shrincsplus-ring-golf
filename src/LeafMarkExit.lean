@@ -20,7 +20,9 @@ theorem copy_at (m : Mode) : CodeAt m.image m.tailPC copyCode := by
   | keygen => exact CodeAt.sub (tail_at .keygen) 28 21 (by decide)
   | sign => exact CodeAt.sub (tail_at .sign) 28 21 (by decide)
 
-shrincs_block copy := symRun {noAlias := true} copyCode 0x1000 21
+abbrev copy.res : Result := eval% ((symRun {noAlias := true} copyCode 0x1000 21).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem copy : (symRun {noAlias := true} copyCode 0x1000 21) = some copy.res := Eq.refl (some copy.res)
+#print axioms copy
 
 theorem triples_nat (hf : f < 412) : (triples f).toNat = 0x80000 + 72*f :=
   Nat.mod_eq_of_lt (by omega)

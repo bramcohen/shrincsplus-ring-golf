@@ -17,10 +17,18 @@ def exitCode : Code := [0x00000513, 0x0001b083, 0x00008067]
 def rejectTest : Code := [0x00400313, 0x00651463]
 def retryTest : Code := [0x00051463]
 
-shrincs_block miss := symRun {} [0x00000513] 0x1000#64 1
-shrincs_block load := symRun {} [0x0001b083] 0x1000#64 1
-shrincs_block testStop := symRun {} rejectTest 0x1000#64 2
-shrincs_block testMiss := symRun {} retryTest 0x1000#64 1
+abbrev miss.res : Result := eval% ((symRun {} [0x00000513] 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem miss : (symRun {} [0x00000513] 0x1000#64 1) = some miss.res := Eq.refl (some miss.res)
+#print axioms miss
+abbrev load.res : Result := eval% ((symRun {} [0x0001b083] 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem load : (symRun {} [0x0001b083] 0x1000#64 1) = some load.res := Eq.refl (some load.res)
+#print axioms load
+abbrev testStop.res : Result := eval% ((symRun {} rejectTest 0x1000#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem testStop : (symRun {} rejectTest 0x1000#64 2) = some testStop.res := Eq.refl (some testStop.res)
+#print axioms testStop
+abbrev testMiss.res : Result := eval% ((symRun {} retryTest 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem testMiss : (symRun {} retryTest 0x1000#64 1) = some testMiss.res := Eq.refl (some testMiss.res)
+#print axioms testMiss
 
 private theorem exit_at (h : Height) : CodeAt image h.miss exitCode := by
   cases h <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl

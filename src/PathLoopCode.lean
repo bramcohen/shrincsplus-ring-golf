@@ -114,8 +114,12 @@ theorem layout {im : Image} {base : Word} (hc : CodeAt im base program) :
     exact sub
   · exact CodeAt.sub hc 29 24 (by decide)
 
-shrincs_block reader := symRun {} readRow 0x1000#64 12
-shrincs_block flip := symRun {} swap 0x1000#64 10
+abbrev reader.res : Result := eval% ((symRun {} readRow 0x1000#64 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem reader : (symRun {} readRow 0x1000#64 12) = some reader.res := Eq.refl (some reader.res)
+#print axioms reader
+abbrev flip.res : Result := eval% ((symRun {} swap 0x1000#64 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem flip : (symRun {} swap 0x1000#64 10) = some flip.res := Eq.refl (some flip.res)
+#print axioms flip
 
 theorem size : program.length = 53 ∧ reader.res.steps = 11 ∧ reader.res.cycles = 11 ∧
     flip.res.steps = 9 ∧ flip.res.cycles = 9 := ⟨rfl,rfl,rfl,rfl,rfl⟩

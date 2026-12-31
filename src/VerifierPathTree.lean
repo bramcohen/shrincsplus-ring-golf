@@ -11,9 +11,15 @@ set_option maxRecDepth 12000
 set_option maxHeartbeats 1400000
 
 def part (i n : ℕ) := (tree.drop i).take n
-shrincs_block pick := symRun {} (part 0 8) 11008 8
-shrincs_block adjust := symRun {} (part 8 3) 11040 3
-shrincs_block load := symRun {} (part 11 3) 11052 3
+abbrev pick.res : Result := eval% ((symRun {} (part 0 8) 11008 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pick : (symRun {} (part 0 8) 11008 8) = some pick.res := Eq.refl (some pick.res)
+#print axioms pick
+abbrev adjust.res : Result := eval% ((symRun {} (part 8 3) 11040 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem adjust : (symRun {} (part 8 3) 11040 3) = some adjust.res := Eq.refl (some adjust.res)
+#print axioms adjust
+abbrev load.res : Result := eval% ((symRun {} (part 11 3) 11052 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem load : (symRun {} (part 11 3) 11052 3) = some load.res := Eq.refl (some load.res)
+#print axioms load
 
 private theorem pickAt : CodeAt image 11008 (part 0 8) :=
   CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl

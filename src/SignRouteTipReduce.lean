@@ -37,9 +37,15 @@ private theorem tail_at (l : Layer) : CodeAt image (finalPC l) (tailCode l) := b
 private theorem reduce_at (l : Layer) : CodeAt image (reducePC l) reduceCode := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block short := symRun {} (tailCode .ht0) (finalPC .ht0) 3
-shrincs_block long := symRun {} (tailCode .ht1) (finalPC .ht1) 3
-shrincs_block reduce := symRun {} reduceCode 0x1000 10
+abbrev short.res : Result := eval% ((symRun {} (tailCode .ht0) (finalPC .ht0) 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem short : (symRun {} (tailCode .ht0) (finalPC .ht0) 3) = some short.res := Eq.refl (some short.res)
+#print axioms short
+abbrev long.res : Result := eval% ((symRun {} (tailCode .ht1) (finalPC .ht1) 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem long : (symRun {} (tailCode .ht1) (finalPC .ht1) 3) = some long.res := Eq.refl (some long.res)
+#print axioms long
+abbrev reduce.res : Result := eval% ((symRun {} reduceCode 0x1000 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem reduce : (symRun {} reduceCode 0x1000 10) = some reduce.res := Eq.refl (some reduce.res)
+#print axioms reduce
 
 def tail (l : Layer) :=
   { (choose l short.res long.res long.res) with pc := .c (reducePC l) }

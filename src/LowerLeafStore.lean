@@ -27,7 +27,9 @@ def markDispatch : Layer → List (BitVec 32)
 theorem stores_at (l : Layer) : CodeAt Signer.image (markPC l) (saves ++ markDispatch l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block store := symRun {} (saves.drop 1) 4096#64 4
+abbrev store.res : Result := eval% ((symRun {} (saves.drop 1) 4096#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem store : (symRun {} (saves.drop 1) 4096#64 4) = some store.res := Eq.refl (some store.res)
+#print axioms store
 
 variable {l : Layer} {s t : MachineState} {flag : Word} {i d k : Nat}
 

@@ -53,10 +53,18 @@ private def mmA : List (BitVec 32) := mulmodC.take 16
 private def mmB : List (BitVec 32) := (mulmodC.drop 16).take 7
 private def mmC : List (BitVec 32) := (mulmodC.drop 23).take 11
 private def mmD : List (BitVec 32) := (mulmodC.drop 34).take 15
-shrincs_block mmSymA := symRun {} mmA 0x1000#64 30
-shrincs_block mmSymB := symRun {} mmB 0x1000#64 30
-shrincs_block mmSymC := symRun {} mmC 0x1000#64 30
-shrincs_block mmSymD := symRun {} mmD 0x1000#64 30
+abbrev mmSymA.res : Result := eval% ((symRun {} mmA 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mmSymA : (symRun {} mmA 0x1000#64 30) = some mmSymA.res := Eq.refl (some mmSymA.res)
+#print axioms mmSymA
+abbrev mmSymB.res : Result := eval% ((symRun {} mmB 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mmSymB : (symRun {} mmB 0x1000#64 30) = some mmSymB.res := Eq.refl (some mmSymB.res)
+#print axioms mmSymB
+abbrev mmSymC.res : Result := eval% ((symRun {} mmC 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mmSymC : (symRun {} mmC 0x1000#64 30) = some mmSymC.res := Eq.refl (some mmSymC.res)
+#print axioms mmSymC
+abbrev mmSymD.res : Result := eval% ((symRun {} mmD 0x1000#64 30).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mmSymD : (symRun {} mmD 0x1000#64 30) = some mmSymD.res := Eq.refl (some mmSymD.res)
+#print axioms mmSymD
 
 def mulmodClob : List Reg := [.x5, .x6, .x7, .x10, .x11, .x12, .x17, .x28, .x29, .x30, .x31]
 

@@ -15,12 +15,24 @@ set_option maxHeartbeats 2400000
 
 variable {s : MachineState} {l : Layer} {j : Nat} {p first level : Word}
 
-shrincs_block inner0 := symRun {} (part .ht0 83 10) (pc .ht0 83) 10
-shrincs_block inner1 := symRun {} (part .ht1 93 11) (pc .ht1 93) 11
-shrincs_block inner2 := symRun {} (part .ht2 83 11) (pc .ht2 83) 11
-shrincs_block triples0 := symRun {} (part .ht0 98 8) (pc .ht0 98) 8
-shrincs_block triples1 := symRun {} (part .ht1 109 9) (pc .ht1 109) 9
-shrincs_block triples2 := symRun {} (part .ht2 99 9) (pc .ht2 99) 9
+abbrev inner0.res : Result := eval% ((symRun {} (part .ht0 83 10) (pc .ht0 83) 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem inner0 : (symRun {} (part .ht0 83 10) (pc .ht0 83) 10) = some inner0.res := Eq.refl (some inner0.res)
+#print axioms inner0
+abbrev inner1.res : Result := eval% ((symRun {} (part .ht1 93 11) (pc .ht1 93) 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem inner1 : (symRun {} (part .ht1 93 11) (pc .ht1 93) 11) = some inner1.res := Eq.refl (some inner1.res)
+#print axioms inner1
+abbrev inner2.res : Result := eval% ((symRun {} (part .ht2 83 11) (pc .ht2 83) 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem inner2 : (symRun {} (part .ht2 83 11) (pc .ht2 83) 11) = some inner2.res := Eq.refl (some inner2.res)
+#print axioms inner2
+abbrev triples0.res : Result := eval% ((symRun {} (part .ht0 98 8) (pc .ht0 98) 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem triples0 : (symRun {} (part .ht0 98 8) (pc .ht0 98) 8) = some triples0.res := Eq.refl (some triples0.res)
+#print axioms triples0
+abbrev triples1.res : Result := eval% ((symRun {} (part .ht1 109 9) (pc .ht1 109) 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem triples1 : (symRun {} (part .ht1 109 9) (pc .ht1 109) 9) = some triples1.res := Eq.refl (some triples1.res)
+#print axioms triples1
+abbrev triples2.res : Result := eval% ((symRun {} (part .ht2 99 9) (pc .ht2 99) 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem triples2 : (symRun {} (part .ht2 99 9) (pc .ht2 99) 9) = some triples2.res := Eq.refl (some triples2.res)
+#print axioms triples2
 
 def parentNode (l : Layer) := choose l inner0.res inner1.res inner2.res
 def triples (l : Layer) := choose l triples0.res triples1.res triples2.res
@@ -89,9 +101,15 @@ private theorem link_steps
       · subst off; rfl
       · simp only [if_neg fresh]
 
-shrincs_block close0 := symRun {} (part .ht0 106 5) (pc .ht0 106) 5
-shrincs_block close1 := symRun {} (part .ht1 118 5) (pc .ht1 118) 5
-shrincs_block close2 := symRun {} (part .ht2 108 5) (pc .ht2 108) 5
+abbrev close0.res : Result := eval% ((symRun {} (part .ht0 106 5) (pc .ht0 106) 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem close0 : (symRun {} (part .ht0 106 5) (pc .ht0 106) 5) = some close0.res := Eq.refl (some close0.res)
+#print axioms close0
+abbrev close1.res : Result := eval% ((symRun {} (part .ht1 118 5) (pc .ht1 118) 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem close1 : (symRun {} (part .ht1 118 5) (pc .ht1 118) 5) = some close1.res := Eq.refl (some close1.res)
+#print axioms close1
+abbrev close2.res : Result := eval% ((symRun {} (part .ht2 108 5) (pc .ht2 108) 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem close2 : (symRun {} (part .ht2 108 5) (pc .ht2 108) 5) = some close2.res := Eq.refl (some close2.res)
+#print axioms close2
 
 def closeRow (l : Layer) := choose l close0.res close1.res close2.res
 

@@ -10,10 +10,18 @@ set_option autoImplicit false
 set_option maxRecDepth 7000
 set_option maxHeartbeats 1200000
 
-shrincs_block beginHeap := symRun {} (part 0 7) (pc 0) 7
-shrincs_block checkDepth := symRun {} (part 7 2) (pc 7) 2
-shrincs_block newDepth := symRun {} (part 9 2) (pc 9) 2
-shrincs_block seek := symRun {} (part 122 6) (pc 122) 6
+abbrev beginHeap.res : Result := eval% ((symRun {} (part 0 7) (pc 0) 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem beginHeap : (symRun {} (part 0 7) (pc 0) 7) = some beginHeap.res := Eq.refl (some beginHeap.res)
+#print axioms beginHeap
+abbrev checkDepth.res : Result := eval% ((symRun {} (part 7 2) (pc 7) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem checkDepth : (symRun {} (part 7 2) (pc 7) 2) = some checkDepth.res := Eq.refl (some checkDepth.res)
+#print axioms checkDepth
+abbrev newDepth.res : Result := eval% ((symRun {} (part 9 2) (pc 9) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem newDepth : (symRun {} (part 9 2) (pc 9) 2) = some newDepth.res := Eq.refl (some newDepth.res)
+#print axioms newDepth
+abbrev seek.res : Result := eval% ((symRun {} (part 122 6) (pc 122) 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem seek : (symRun {} (part 122 6) (pc 122) 6) = some seek.res := Eq.refl (some seek.res)
+#print axioms seek
 
 def origin (j : Nat) := w (2 ^ Nat.log2 j)
 def level (j : Nat) := 8#64 - w (Nat.log2 j)

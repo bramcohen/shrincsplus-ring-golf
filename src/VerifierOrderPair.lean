@@ -13,9 +13,15 @@ set_option maxRecDepth 8000
 set_option maxHeartbeats 800000
 
 def part (i n : ℕ) := (orderPair.drop i).take n
-shrincs_block select := symRun {} (part 0 4) 4096 4
-shrincs_block swap := symRun {} (part 4 5) 4096 5
-shrincs_block keep := symRun {} (part 9 4) 4096 4
+abbrev select.res : Result := eval% ((symRun {} (part 0 4) 4096 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem select : (symRun {} (part 0 4) 4096 4) = some select.res := Eq.refl (some select.res)
+#print axioms select
+abbrev swap.res : Result := eval% ((symRun {} (part 4 5) 4096 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem swap : (symRun {} (part 4 5) 4096 5) = some swap.res := Eq.refl (some swap.res)
+#print axioms swap
+abbrev keep.res : Result := eval% ((symRun {} (part 9 4) 4096 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem keep : (symRun {} (part 9 4) 4096 4) = some keep.res := Eq.refl (some keep.res)
+#print axioms keep
 
 def scratch : List Reg := [.x5,.x12,.x13,.x14,.x15,.x16,.x17]
 def cost (dir : Word) := if dir.toNat % 2 = 0 then 8 else 9

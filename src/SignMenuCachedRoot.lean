@@ -23,8 +23,12 @@ def rootCode : List (BitVec 32) :=
 theorem root_at : CodeAt image 0x6f60 rootCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block header := symRun {} (rootCode.take 6) 0x6f60#64 6
-shrincs_block packet := symRun {} (rootCode.drop 8) 0x6f80#64 16
+abbrev header.res : Result := eval% ((symRun {} (rootCode.take 6) 0x6f60#64 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem header : (symRun {} (rootCode.take 6) 0x6f60#64 6) = some header.res := Eq.refl (some header.res)
+#print axioms header
+abbrev packet.res : Result := eval% ((symRun {} (rootCode.drop 8) 0x6f80#64 16).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem packet : (symRun {} (rootCode.drop 8) 0x6f80#64 16) = some packet.res := Eq.refl (some packet.res)
+#print axioms packet
 
 variable {s t u : MachineState} {g : Args} {i : Nat}
 
@@ -224,8 +228,12 @@ def replyCode : List (BitVec 32) :=
 theorem reply_at : CodeAt image 0x6fc0 replyCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block reduce := symRun {} (replyCode.take 12) 0x6fc0#64 12
-shrincs_block restore := symRun {noAlias := true} (replyCode.drop 12) 0x6ff0#64 14
+abbrev reduce.res : Result := eval% ((symRun {} (replyCode.take 12) 0x6fc0#64 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem reduce : (symRun {} (replyCode.take 12) 0x6fc0#64 12) = some reduce.res := Eq.refl (some reduce.res)
+#print axioms reduce
+abbrev restore.res : Result := eval% ((symRun {noAlias := true} (replyCode.drop 12) 0x6ff0#64 14).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem restore : (symRun {noAlias := true} (replyCode.drop 12) 0x6ff0#64 14) = some restore.res := Eq.refl (some restore.res)
+#print axioms restore
 
 def low (a : BitVec 256) := a.extractLsb' 0 64
 def high (a : BitVec 256) :=

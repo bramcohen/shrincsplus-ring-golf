@@ -1,5 +1,6 @@
 import SaltBlockSteps
-import Alias29RvTactic
+import Alias29RvPath
+import Mathlib.Tactic.Eval
 import InputLayout2752
 
 /-! A worked example of the two HASH prefixes. The instructions here are
@@ -35,9 +36,15 @@ def scanCode : List (BitVec 32) :=
   [0x00001537, 0x04000593, 0x04050613, 0x012402b3, 0x00553423, 0x0082b2b3,
    0x005482b3, 0x02429293, 0x0242d293, 0x00553823, 0x00000293, 0x00000073]
 
-shrincs_block seedBlock := symRun {} seedCode 0x1000 20
-shrincs_block setupBlock := symRun {} setupCode 0x1050 8
-shrincs_block scanBlock := symRun {} scanCode 0x1070 12
+abbrev seedBlock.res : Result := eval% ((symRun {} seedCode 0x1000 20).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem seedBlock : (symRun {} seedCode 0x1000 20) = some seedBlock.res := Eq.refl (some seedBlock.res)
+#print axioms seedBlock
+abbrev setupBlock.res : Result := eval% ((symRun {} setupCode 0x1050 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setupBlock : (symRun {} setupCode 0x1050 8) = some setupBlock.res := Eq.refl (some setupBlock.res)
+#print axioms setupBlock
+abbrev scanBlock.res : Result := eval% ((symRun {} scanCode 0x1070 12).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem scanBlock : (symRun {} scanCode 0x1070 12) = some scanBlock.res := Eq.refl (some scanBlock.res)
+#print axioms scanBlock
 
 variable {im : Image} {entry s : MachineState} {h : Hash} {i : Nat}
 

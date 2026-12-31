@@ -12,8 +12,12 @@ set_option autoImplicit false
 set_option maxRecDepth 15000
 set_option maxHeartbeats 750000
 
-shrincs_block startPair := symRun {} (part 65 11) (pc 65) 11
-shrincs_block inject := symRun {} (part 76 1) (pc 76) 1
+abbrev startPair.res : Result := eval% ((symRun {} (part 65 11) (pc 65) 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem startPair : (symRun {} (part 65 11) (pc 65) 11) = some startPair.res := Eq.refl (some startPair.res)
+#print axioms startPair
+abbrev inject.res : Result := eval% ((symRun {} (part 76 1) (pc 76) 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem inject : (symRun {} (part 76 1) (pc 76) 1) = some inject.res := Eq.refl (some inject.res)
+#print axioms inject
 
 structure Ports (s : MachineState) : Prop where
   radix : s.getReg .x3 = 131

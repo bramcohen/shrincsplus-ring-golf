@@ -12,14 +12,30 @@ set_option maxHeartbeats 1500000
 
 def part (i n : ℕ) := (sibling.drop i).take n
 
-shrincs_block dispatch := symRun {} (part 0 7) 4096 7
-shrincs_block divide := symRun {} (part 7 16) 4096 16
-shrincs_block residue := symRun {} (part 23 11) 4096 11
-shrincs_block multiply := symRun {} (part 34 7) 4096 7
-shrincs_block test := symRun {} (part 41 2) 4096 2
-shrincs_block deny := symRun {} (part 43 2) 4096 2
-shrincs_block insert := symRun {} (part 46 3) 4096 3
-shrincs_block masked := symRun {} (part 49 8) 4096 8
+abbrev dispatch.res : Result := eval% ((symRun {} (part 0 7) 4096 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem dispatch : (symRun {} (part 0 7) 4096 7) = some dispatch.res := Eq.refl (some dispatch.res)
+#print axioms dispatch
+abbrev divide.res : Result := eval% ((symRun {} (part 7 16) 4096 16).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem divide : (symRun {} (part 7 16) 4096 16) = some divide.res := Eq.refl (some divide.res)
+#print axioms divide
+abbrev residue.res : Result := eval% ((symRun {} (part 23 11) 4096 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem residue : (symRun {} (part 23 11) 4096 11) = some residue.res := Eq.refl (some residue.res)
+#print axioms residue
+abbrev multiply.res : Result := eval% ((symRun {} (part 34 7) 4096 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem multiply : (symRun {} (part 34 7) 4096 7) = some multiply.res := Eq.refl (some multiply.res)
+#print axioms multiply
+abbrev test.res : Result := eval% ((symRun {} (part 41 2) 4096 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem test : (symRun {} (part 41 2) 4096 2) = some test.res := Eq.refl (some test.res)
+#print axioms test
+abbrev deny.res : Result := eval% ((symRun {} (part 43 2) 4096 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem deny : (symRun {} (part 43 2) 4096 2) = some deny.res := Eq.refl (some deny.res)
+#print axioms deny
+abbrev insert.res : Result := eval% ((symRun {} (part 46 3) 4096 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem insert : (symRun {} (part 46 3) 4096 3) = some insert.res := Eq.refl (some insert.res)
+#print axioms insert
+abbrev masked.res : Result := eval% ((symRun {} (part 49 8) 4096 8).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem masked : (symRun {} (part 49 8) 4096 8) = some masked.res := Eq.refl (some masked.res)
+#print axioms masked
 
 /-- The repeated edge and final handoff in owner and layers. -/
 def Site (pc : Word) : Prop :=

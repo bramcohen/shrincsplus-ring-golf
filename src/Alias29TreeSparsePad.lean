@@ -24,16 +24,36 @@ theorem block {i n : Nat} {r : Result} (b : symRun {} (cut i n) (pc i) 60 = some
     Steps Sign.image s r.steps r.cycles (r.toState s) :=
   symRun_sound b (CodeAt.sub Sections.sign_CODE_open_pad_at i n len) s hp h
 
-shrincs_block saveB := symRun {} (cut 14 3) (pc 14) 60
-shrincs_block checkB := symRun {} (cut 17 2) (pc 17) 60
-shrincs_block loadB := symRun {} (cut 19 7) (pc 19) 60
-shrincs_block clipB := symRun {} (cut 26 1) (pc 26) 60
-shrincs_block nextB := symRun {} (cut 27 2) (pc 27) 60
-shrincs_block jumpB := symRun {} (cut 30 1) (pc 30) 60
-shrincs_block popB := symRun {} (cut 31 4) (pc 31) 60
-shrincs_block startB := symRun {} (cut 6 8) (pc 6) 60
-shrincs_block pushB := symRun {} (cut 3 3) (pc 3) 60
-shrincs_block entryB := symRun {} (cut 0 2) (pc 0) 60
+abbrev saveB.res : Result := eval% ((symRun {} (cut 14 3) (pc 14) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem saveB : (symRun {} (cut 14 3) (pc 14) 60) = some saveB.res := Eq.refl (some saveB.res)
+#print axioms saveB
+abbrev checkB.res : Result := eval% ((symRun {} (cut 17 2) (pc 17) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem checkB : (symRun {} (cut 17 2) (pc 17) 60) = some checkB.res := Eq.refl (some checkB.res)
+#print axioms checkB
+abbrev loadB.res : Result := eval% ((symRun {} (cut 19 7) (pc 19) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem loadB : (symRun {} (cut 19 7) (pc 19) 60) = some loadB.res := Eq.refl (some loadB.res)
+#print axioms loadB
+abbrev clipB.res : Result := eval% ((symRun {} (cut 26 1) (pc 26) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem clipB : (symRun {} (cut 26 1) (pc 26) 60) = some clipB.res := Eq.refl (some clipB.res)
+#print axioms clipB
+abbrev nextB.res : Result := eval% ((symRun {} (cut 27 2) (pc 27) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem nextB : (symRun {} (cut 27 2) (pc 27) 60) = some nextB.res := Eq.refl (some nextB.res)
+#print axioms nextB
+abbrev jumpB.res : Result := eval% ((symRun {} (cut 30 1) (pc 30) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem jumpB : (symRun {} (cut 30 1) (pc 30) 60) = some jumpB.res := Eq.refl (some jumpB.res)
+#print axioms jumpB
+abbrev popB.res : Result := eval% ((symRun {} (cut 31 4) (pc 31) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem popB : (symRun {} (cut 31 4) (pc 31) 60) = some popB.res := Eq.refl (some popB.res)
+#print axioms popB
+abbrev startB.res : Result := eval% ((symRun {} (cut 6 8) (pc 6) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem startB : (symRun {} (cut 6 8) (pc 6) 60) = some startB.res := Eq.refl (some startB.res)
+#print axioms startB
+abbrev pushB.res : Result := eval% ((symRun {} (cut 3 3) (pc 3) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem pushB : (symRun {} (cut 3 3) (pc 3) 60) = some pushB.res := Eq.refl (some pushB.res)
+#print axioms pushB
+abbrev entryB.res : Result := eval% ((symRun {} (cut 0 2) (pc 0) 60).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem entryB : (symRun {} (cut 0 2) (pc 0) 60) = some entryB.res := Eq.refl (some entryB.res)
+#print axioms entryB
 
 theorem saveRun {a : Nat} {x : Node} (hi : a + 24 ≤ 2^24) (al : a % 8 = 0)
     (hp : s.pc = pc 14) (h19 : s.getReg .x19 = W a) (h : NodeRegs s .x10 .x11 .x12 x) :

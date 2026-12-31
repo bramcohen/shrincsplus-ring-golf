@@ -14,7 +14,9 @@ set_option maxRecDepth 12000
 set_option maxHeartbeats 1200000
 
 def test := (layers.drop 880).take 2
-shrincs_block chooseLast := symRun {} test 11696 2
+abbrev chooseLast.res : Result := eval% ((symRun {} test 11696 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem chooseLast : (symRun {} test 11696 2) = some chooseLast.res := Eq.refl (some chooseLast.res)
+#print axioms chooseLast
 
 private theorem testAt : CodeAt image 11696 test :=
   CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl

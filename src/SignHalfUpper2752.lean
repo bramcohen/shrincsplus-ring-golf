@@ -28,11 +28,21 @@ private def testCode := (code.drop 3).take 2
 private def skipCode := (code.drop 5).take 3
 private def emitCode := (code.drop 8).take 6
 
-shrincs_block start := symRun {} startCode 0x20b0 1
-shrincs_block down := symRun {} downCode 0x20b4 2
-shrincs_block test := symRun {} testCode 0x20bc 2
-shrincs_block skipPart := symRun {} skipCode 0x20c4 3
-shrincs_block emit := symRun {} emitCode 0x20d0 6
+abbrev start.res : Result := eval% ((symRun {} startCode 0x20b0 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem start : (symRun {} startCode 0x20b0 1) = some start.res := Eq.refl (some start.res)
+#print axioms start
+abbrev down.res : Result := eval% ((symRun {} downCode 0x20b4 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem down : (symRun {} downCode 0x20b4 2) = some down.res := Eq.refl (some down.res)
+#print axioms down
+abbrev test.res : Result := eval% ((symRun {} testCode 0x20bc 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem test : (symRun {} testCode 0x20bc 2) = some test.res := Eq.refl (some test.res)
+#print axioms test
+abbrev skipPart.res : Result := eval% ((symRun {} skipCode 0x20c4 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem skipPart : (symRun {} skipCode 0x20c4 3) = some skipPart.res := Eq.refl (some skipPart.res)
+#print axioms skipPart
+abbrev emit.res : Result := eval% ((symRun {} emitCode 0x20d0 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem emit : (symRun {} emitCode 0x20d0 6) = some emit.res := Eq.refl (some emit.res)
+#print axioms emit
 
 def clobber : List Reg := [.x5,.x6,.x10,.x11,.x13,.x14,.x28]
 def loop (k : Nat) : Word := if k = 0 then 0x20e8 else 0x20b4

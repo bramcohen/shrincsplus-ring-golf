@@ -14,7 +14,9 @@ set_option maxRecDepth 12000
 set_option maxHeartbeats 1500000
 
 def beforeHash := (parent.drop 13).take 24
-shrincs_block packet := symRun {} (beforeHash.take 23) 4096 23
+abbrev packet.res : Result := eval% ((symRun {} (beforeHash.take 23) 4096 23).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem packet : (symRun {} (beforeHash.take 23) 4096 23) = some packet.res := Eq.refl (some packet.res)
+#print axioms packet
 
 def header (s : MachineState) : Word :=
   (s.getReg .x26 ||| ((s.getReg .x22 >>> 1) <<< 16)) ||| (s.getReg .x28 <<< 28)

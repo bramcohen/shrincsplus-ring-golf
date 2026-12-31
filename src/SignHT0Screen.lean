@@ -25,9 +25,15 @@ private theorem count_at : CodeAt image 0x22b0 countCode :=
 private theorem check_at : CodeAt image 0x22c8 checkCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block setup := symRun {} setupCode 0x229c 5
-shrincs_block count := symRun {} countCode 0x22b0 6
-shrincs_block check := symRun {} checkCode 0x22c8 2
+abbrev setup.res : Result := eval% ((symRun {} setupCode 0x229c 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun {} setupCode 0x229c 5) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
+abbrev count.res : Result := eval% ((symRun {} countCode 0x22b0 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem count : (symRun {} countCode 0x22b0 6) = some count.res := Eq.refl (some count.res)
+#print axioms count
+abbrev check.res : Result := eval% ((symRun {} checkCode 0x22c8 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem check : (symRun {} checkCode 0x22c8 2) = some check.res := Eq.refl (some check.res)
+#print axioms check
 
 def below (d : Nat → Nat) : Nat → Nat
   | 0 => 0
@@ -152,9 +158,15 @@ private theorem mask_at : CodeAt image 0x261c maskCode :=
 private theorem refuse_at : CodeAt image 0x262c refuseCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block reset := symRun {} resetCode 0x22d0 1
-shrincs_block maskCheck := symRun {} maskCode 0x261c 2
-shrincs_block refuse := symRun {} refuseCode 0x262c 5
+abbrev reset.res : Result := eval% ((symRun {} resetCode 0x22d0 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem reset : (symRun {} resetCode 0x22d0 1) = some reset.res := Eq.refl (some reset.res)
+#print axioms reset
+abbrev maskCheck.res : Result := eval% ((symRun {} maskCode 0x261c 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem maskCheck : (symRun {} maskCode 0x261c 2) = some maskCheck.res := Eq.refl (some maskCheck.res)
+#print axioms maskCheck
+abbrev refuse.res : Result := eval% ((symRun {} refuseCode 0x262c 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem refuse : (symRun {} refuseCode 0x262c 5) = some refuse.res := Eq.refl (some refuse.res)
+#print axioms refuse
 
 theorem screen (atPC : entry.pc = 0x229c) :
     ∃ t, Steps image entry (screeningCost (digits entry)) (screeningCost (digits entry)) t ∧

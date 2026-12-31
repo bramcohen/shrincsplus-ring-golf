@@ -24,7 +24,9 @@ private theorem startup_at :
     CodeAt image 0x1000 (callCode ++ [0x00051463, 0x3580006f]) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block setup := symRun {} callCode 0x1000 4
+abbrev setup.res : Result := eval% ((symRun {} callCode 0x1000 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun {} callCode 0x1000 4) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
 
 def treeState (s : MachineState) := setup.res.toState s
 

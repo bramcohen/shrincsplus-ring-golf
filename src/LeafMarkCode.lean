@@ -1,7 +1,8 @@
 import SignImage2752
 import KeygenImage2752
 import Alias29StartBase
-import Alias29RvTactic
+import Alias29RvPath
+import Mathlib.Tactic.Eval
 
 /-! HT3 leaf entry, chain marks and endpoints from the two deployed
 images. Only the signer advances the two arrays of retained marks. -/
@@ -77,10 +78,18 @@ theorem test_at (m : Mode) : CodeAt m.image m.test testCode := by
 theorem tail_at (m : Mode) : CodeAt m.image m.header (tailCode m) := by
   cases m <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block start := symRun {} startCode 6204 2
-shrincs_block init := symRun {} initCode 24316 10
-shrincs_block storeLo := symRun {} loCode 24468 2
-shrincs_block inc := symRun {} incCode 24480 2
+abbrev start.res : Result := eval% ((symRun {} startCode 6204 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem start : (symRun {} startCode 6204 2) = some start.res := Eq.refl (some start.res)
+#print axioms start
+abbrev init.res : Result := eval% ((symRun {} initCode 24316 10).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem init : (symRun {} initCode 24316 10) = some init.res := Eq.refl (some init.res)
+#print axioms init
+abbrev storeLo.res : Result := eval% ((symRun {} loCode 24468 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem storeLo : (symRun {} loCode 24468 2) = some storeLo.res := Eq.refl (some storeLo.res)
+#print axioms storeLo
+abbrev inc.res : Result := eval% ((symRun {} incCode 24480 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem inc : (symRun {} incCode 24480 2) = some inc.res := Eq.refl (some inc.res)
+#print axioms inc
 
 #print axioms init_at
 #print axioms test_at

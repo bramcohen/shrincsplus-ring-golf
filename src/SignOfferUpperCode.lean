@@ -32,18 +32,42 @@ def Level.left : Level → Word
 def Level.right : Level → Word
   | .one => 0x26e60 | .two => 0x3cf90 | .three => 0x26e68
 
-shrincs_block est1 := symRun {} (region 0x2690 38) 0x2690 38
-shrincs_block est2 := symRun {} (region 0x2c58 38) 0x2c58 38
-shrincs_block est3 := symRun {} (region 0x31b4 38) 0x31b4 38
-shrincs_block cut1 := symRun {} (region 0x2748 5) 0x2748 5
-shrincs_block cut2 := symRun {} (region 0x2d10 5) 0x2d10 5
-shrincs_block cut3 := symRun {} (region 0x326c 5) 0x326c 5
-shrincs_block carry1 := symRun {} (region 0x275c 5) 0x275c 5
-shrincs_block carry2 := symRun {} (region 0x2d24 5) 0x2d24 5
-shrincs_block carry3 := symRun {} (region 0x3280 5) 0x3280 5
-shrincs_block hit1 := symRun {} (region 0x2778 5) 0x2778 5
-shrincs_block hit2 := symRun {} (region 0x2d40 5) 0x2d40 5
-shrincs_block hit3 := symRun {} (region 0x329c 5) 0x329c 5
+abbrev est1.res : Result := eval% ((symRun {} (region 0x2690 38) 0x2690 38).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem est1 : (symRun {} (region 0x2690 38) 0x2690 38) = some est1.res := Eq.refl (some est1.res)
+#print axioms est1
+abbrev est2.res : Result := eval% ((symRun {} (region 0x2c58 38) 0x2c58 38).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem est2 : (symRun {} (region 0x2c58 38) 0x2c58 38) = some est2.res := Eq.refl (some est2.res)
+#print axioms est2
+abbrev est3.res : Result := eval% ((symRun {} (region 0x31b4 38) 0x31b4 38).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem est3 : (symRun {} (region 0x31b4 38) 0x31b4 38) = some est3.res := Eq.refl (some est3.res)
+#print axioms est3
+abbrev cut1.res : Result := eval% ((symRun {} (region 0x2748 5) 0x2748 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cut1 : (symRun {} (region 0x2748 5) 0x2748 5) = some cut1.res := Eq.refl (some cut1.res)
+#print axioms cut1
+abbrev cut2.res : Result := eval% ((symRun {} (region 0x2d10 5) 0x2d10 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cut2 : (symRun {} (region 0x2d10 5) 0x2d10 5) = some cut2.res := Eq.refl (some cut2.res)
+#print axioms cut2
+abbrev cut3.res : Result := eval% ((symRun {} (region 0x326c 5) 0x326c 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem cut3 : (symRun {} (region 0x326c 5) 0x326c 5) = some cut3.res := Eq.refl (some cut3.res)
+#print axioms cut3
+abbrev carry1.res : Result := eval% ((symRun {} (region 0x275c 5) 0x275c 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem carry1 : (symRun {} (region 0x275c 5) 0x275c 5) = some carry1.res := Eq.refl (some carry1.res)
+#print axioms carry1
+abbrev carry2.res : Result := eval% ((symRun {} (region 0x2d24 5) 0x2d24 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem carry2 : (symRun {} (region 0x2d24 5) 0x2d24 5) = some carry2.res := Eq.refl (some carry2.res)
+#print axioms carry2
+abbrev carry3.res : Result := eval% ((symRun {} (region 0x3280 5) 0x3280 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem carry3 : (symRun {} (region 0x3280 5) 0x3280 5) = some carry3.res := Eq.refl (some carry3.res)
+#print axioms carry3
+abbrev hit1.res : Result := eval% ((symRun {} (region 0x2778 5) 0x2778 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem hit1 : (symRun {} (region 0x2778 5) 0x2778 5) = some hit1.res := Eq.refl (some hit1.res)
+#print axioms hit1
+abbrev hit2.res : Result := eval% ((symRun {} (region 0x2d40 5) 0x2d40 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem hit2 : (symRun {} (region 0x2d40 5) 0x2d40 5) = some hit2.res := Eq.refl (some hit2.res)
+#print axioms hit2
+abbrev hit3.res : Result := eval% ((symRun {} (region 0x329c 5) 0x329c 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem hit3 : (symRun {} (region 0x329c 5) 0x329c 5) = some hit3.res := Eq.refl (some hit3.res)
+#print axioms hit3
 
 theorem branches (l : Level) :
     OfferZero.Compare (l.entry + 152) (l.entry + 184) .x8 .x9 32 24 := by

@@ -283,13 +283,27 @@ set_option maxRecDepth 8000
 abbrev bs (i n : Nat) : List (BitVec 32) := (CODE_ms_search.drop i).take n
 abbrev bm (i n : Nat) : List (BitVec 32) := (CODE_ms_mark.drop i).take n
 
-shrincs_block ms2F := symRun {} (bs 132 4) 0x1000#64 9
-shrincs_block ms2Z := symRun {} (bs 175 3) 0x1000#64 9
-shrincs_block ms2T := symRun {} (bs 284 3) 0x1000#64 9
-shrincs_block ms2H := symRun {} (bs 188 1) 0x1000#64 9
-shrincs_block ms2H1 := symRun {} (bs 189 11) 0x1000#64 11
-shrincs_block ms2M := symRun {} (bm 9 1) 0x1000#64 9
-shrincs_block ms2M1 := symRun { noAlias := true } (bm 10 17) 0x1000#64 17
+abbrev ms2F.res : Result := eval% ((symRun {} (bs 132 4) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem ms2F : (symRun {} (bs 132 4) 0x1000#64 9) = some ms2F.res := Eq.refl (some ms2F.res)
+#print axioms ms2F
+abbrev ms2Z.res : Result := eval% ((symRun {} (bs 175 3) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem ms2Z : (symRun {} (bs 175 3) 0x1000#64 9) = some ms2Z.res := Eq.refl (some ms2Z.res)
+#print axioms ms2Z
+abbrev ms2T.res : Result := eval% ((symRun {} (bs 284 3) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem ms2T : (symRun {} (bs 284 3) 0x1000#64 9) = some ms2T.res := Eq.refl (some ms2T.res)
+#print axioms ms2T
+abbrev ms2H.res : Result := eval% ((symRun {} (bs 188 1) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem ms2H : (symRun {} (bs 188 1) 0x1000#64 9) = some ms2H.res := Eq.refl (some ms2H.res)
+#print axioms ms2H
+abbrev ms2H1.res : Result := eval% ((symRun {} (bs 189 11) 0x1000#64 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem ms2H1 : (symRun {} (bs 189 11) 0x1000#64 11) = some ms2H1.res := Eq.refl (some ms2H1.res)
+#print axioms ms2H1
+abbrev ms2M.res : Result := eval% ((symRun {} (bm 9 1) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem ms2M : (symRun {} (bm 9 1) 0x1000#64 9) = some ms2M.res := Eq.refl (some ms2M.res)
+#print axioms ms2M
+abbrev ms2M1.res : Result := eval% ((symRun { noAlias := true } (bm 10 17) 0x1000#64 17).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem ms2M1 : (symRun { noAlias := true } (bm 10 17) 0x1000#64 17) = some ms2M1.res := Eq.refl (some ms2M1.res)
+#print axioms ms2M1
 
 variable {image : Image} {b : Word}
 

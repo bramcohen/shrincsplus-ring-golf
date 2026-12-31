@@ -29,14 +29,30 @@ theorem partAt (off len : ℕ) (bound : off + len ≤ 69) :
     CodeAt image (12000#64 + BitVec.ofNat 64 (4*off)) (part off len) :=
   CodeAt.sub here off len (by rw [show top.length = 69 by decide +kernel]; exact bound)
 
-shrincs_block loadToken := symRun {} (part 0 17) 12000#64 17
-shrincs_block restoreDigit := symRun {} (part 17 19) 12068#64 19
-shrincs_block expand := symRun {} (part 36 7) 12144#64 7
-shrincs_block check := symRun {} (part 43 7) 12172#64 7
-shrincs_block deny := symRun {} (part 50 3) 12200#64 3
-shrincs_block order := symRun {} (part 53 7) 12212#64 7
-shrincs_block otherFirst := symRun {} (part 60 5) 12240#64 5
-shrincs_block currentFirst := symRun {} (part 65 4) 12260#64 4
+abbrev loadToken.res : Result := eval% ((symRun {} (part 0 17) 12000#64 17).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem loadToken : (symRun {} (part 0 17) 12000#64 17) = some loadToken.res := Eq.refl (some loadToken.res)
+#print axioms loadToken
+abbrev restoreDigit.res : Result := eval% ((symRun {} (part 17 19) 12068#64 19).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem restoreDigit : (symRun {} (part 17 19) 12068#64 19) = some restoreDigit.res := Eq.refl (some restoreDigit.res)
+#print axioms restoreDigit
+abbrev expand.res : Result := eval% ((symRun {} (part 36 7) 12144#64 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem expand : (symRun {} (part 36 7) 12144#64 7) = some expand.res := Eq.refl (some expand.res)
+#print axioms expand
+abbrev check.res : Result := eval% ((symRun {} (part 43 7) 12172#64 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem check : (symRun {} (part 43 7) 12172#64 7) = some check.res := Eq.refl (some check.res)
+#print axioms check
+abbrev deny.res : Result := eval% ((symRun {} (part 50 3) 12200#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem deny : (symRun {} (part 50 3) 12200#64 3) = some deny.res := Eq.refl (some deny.res)
+#print axioms deny
+abbrev order.res : Result := eval% ((symRun {} (part 53 7) 12212#64 7).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem order : (symRun {} (part 53 7) 12212#64 7) = some order.res := Eq.refl (some order.res)
+#print axioms order
+abbrev otherFirst.res : Result := eval% ((symRun {} (part 60 5) 12240#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem otherFirst : (symRun {} (part 60 5) 12240#64 5) = some otherFirst.res := Eq.refl (some otherFirst.res)
+#print axioms otherFirst
+abbrev currentFirst.res : Result := eval% ((symRun {} (part 65 4) 12260#64 4).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem currentFirst : (symRun {} (part 65 4) 12260#64 4) = some currentFirst.res := Eq.refl (some currentFirst.res)
+#print axioms currentFirst
 
 #print axioms partAt
 #print axioms loadToken

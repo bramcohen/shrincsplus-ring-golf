@@ -30,8 +30,12 @@ set_option maxHeartbeats 850000 in
 private theorem counts_at : CodeAt image 5216 CODE_build_dp0_only :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block call₁ := symRun {} first 4332#64 5
-shrincs_block call₂ := symRun {} second 4352#64 5
+abbrev call₁.res : Result := eval% ((symRun {} first 4332#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem call₁ : (symRun {} first 4332#64 5) = some call₁.res := Eq.refl (some call₁.res)
+#print axioms call₁
+abbrev call₂.res : Result := eval% ((symRun {} second 4352#64 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem call₂ : (symRun {} second 4352#64 5) = some call₂.res := Eq.refl (some call₂.res)
+#print axioms call₂
 
 def clobbered : List Reg := .x1 :: leafClob
 

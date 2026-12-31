@@ -14,7 +14,9 @@ set_option maxRecDepth 6000
 /-- SLLI x16,x16,1 and ADD x16,x8,x16. -/
 def init : List (BitVec 32) := [0x00181813, 0x01040833]
 
-shrincs_block first := symRun {} init 0x1000#64 3
+abbrev first.res : Result := eval% ((symRun {} init 0x1000#64 3).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem first : (symRun {} init 0x1000#64 3) = some first.res := Eq.refl (some first.res)
+#print axioms first
 
 def started (s : MachineState) := first.res.st.toState s (s.pc + 8#64)
 

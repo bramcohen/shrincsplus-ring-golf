@@ -68,7 +68,9 @@ theorem Site.keep (r : Site d j i n s) (f : Hold s t) : Site d j i n t := by
   · rw [f.mem _ (by decide),r.height]
   · rw [f.reg _ (by decide),f.reg _ (by decide)]; exact r.choice
 
-shrincs_block save := symRun {} (part 203 6) (pc 203) 6
+abbrev save.res : Result := eval% ((symRun {} (part 203 6) (pc 203) 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem save : (symRun {} (part 203 6) (pc 203) 6) = some save.res := Eq.refl (some save.res)
+#print axioms save
 
 theorem commit (hp : s.pc = pc 203) (r : Site d j i n s) (hi : i < width d j) :
     ∃ t, Steps image s 6 6 t ∧ t.pc = (if i+1 < width d j then pc 91 else pc 209) ∧

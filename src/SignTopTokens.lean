@@ -101,9 +101,15 @@ private theorem body_at : CodeAt image 0x107c (startCode ++ nextCode ++ endCode)
 theorem divide_at : CodeAt image 0x151c Startup.CODE_divmod_128_64 :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block start := symRun {} startCode 0x107c 9
-shrincs_block middle := symRun { noAlias := true } nextCode 0x10a0 14
-shrincs_block lastPart := symRun {} endCode 0x10d8 5
+abbrev start.res : Result := eval% ((symRun {} startCode 0x107c 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem start : (symRun {} startCode 0x107c 9) = some start.res := Eq.refl (some start.res)
+#print axioms start
+abbrev middle.res : Result := eval% ((symRun { noAlias := true } nextCode 0x10a0 14).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem middle : (symRun { noAlias := true } nextCode 0x10a0 14) = some middle.res := Eq.refl (some middle.res)
+#print axioms middle
+abbrev lastPart.res : Result := eval% ((symRun {} endCode 0x10d8 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem lastPart : (symRun {} endCode 0x10d8 5) = some lastPart.res := Eq.refl (some lastPart.res)
+#print axioms lastPart
 
 private theorem rejoin (n : Nat) (bound : n < 2^128) :
     n % 2^64 + (BitVec.ofNat 64 (n / 2^64)).toNat * 2^64 = n := by

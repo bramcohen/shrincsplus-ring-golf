@@ -26,18 +26,42 @@ set_option linter.unusedSimpArgs false
 
 abbrev bG (i n : Nat) : List (BitVec 32) := (CODE_ms_go.drop i).take n
 
-shrincs_block kGj67 := symRun {} (bS 67 1) 0x1000#64 1
-shrincs_block kGj82 := symRun {} (bS 82 1) 0x1000#64 1
-shrincs_block kGj116 := symRun {} (bS 116 1) 0x1000#64 1
-shrincs_block kGj312 := symRun {} (bS 312 1) 0x1000#64 1
-shrincs_block kGa0 := symRun {} (bG 0 2) 0x1000#64 9
-shrincs_block kGa4 := symRun {} (bG 4 3) 0x1000#64 9
-shrincs_block kGa8 := symRun {} (bG 8 3) 0x1000#64 9
-shrincs_block kGa12 := symRun {} (bG 12 2) 0x1000#64 9
-shrincs_block kGb2 := symRun {} (bG 2 2) 0x1000#64 2
-shrincs_block kGb7 := symRun {} (bG 7 1) 0x1000#64 1
-shrincs_block kGb11 := symRun {} (bG 11 1) 0x1000#64 1
-shrincs_block kGb14 := symRun {} (bG 14 2) 0x1000#64 2
+abbrev kGj67.res : Result := eval% ((symRun {} (bS 67 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem kGj67 : (symRun {} (bS 67 1) 0x1000#64 1) = some kGj67.res := Eq.refl (some kGj67.res)
+#print axioms kGj67
+abbrev kGj82.res : Result := eval% ((symRun {} (bS 82 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem kGj82 : (symRun {} (bS 82 1) 0x1000#64 1) = some kGj82.res := Eq.refl (some kGj82.res)
+#print axioms kGj82
+abbrev kGj116.res : Result := eval% ((symRun {} (bS 116 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem kGj116 : (symRun {} (bS 116 1) 0x1000#64 1) = some kGj116.res := Eq.refl (some kGj116.res)
+#print axioms kGj116
+abbrev kGj312.res : Result := eval% ((symRun {} (bS 312 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem kGj312 : (symRun {} (bS 312 1) 0x1000#64 1) = some kGj312.res := Eq.refl (some kGj312.res)
+#print axioms kGj312
+abbrev kGa0.res : Result := eval% ((symRun {} (bG 0 2) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem kGa0 : (symRun {} (bG 0 2) 0x1000#64 9) = some kGa0.res := Eq.refl (some kGa0.res)
+#print axioms kGa0
+abbrev kGa4.res : Result := eval% ((symRun {} (bG 4 3) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem kGa4 : (symRun {} (bG 4 3) 0x1000#64 9) = some kGa4.res := Eq.refl (some kGa4.res)
+#print axioms kGa4
+abbrev kGa8.res : Result := eval% ((symRun {} (bG 8 3) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem kGa8 : (symRun {} (bG 8 3) 0x1000#64 9) = some kGa8.res := Eq.refl (some kGa8.res)
+#print axioms kGa8
+abbrev kGa12.res : Result := eval% ((symRun {} (bG 12 2) 0x1000#64 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem kGa12 : (symRun {} (bG 12 2) 0x1000#64 9) = some kGa12.res := Eq.refl (some kGa12.res)
+#print axioms kGa12
+abbrev kGb2.res : Result := eval% ((symRun {} (bG 2 2) 0x1000#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem kGb2 : (symRun {} (bG 2 2) 0x1000#64 2) = some kGb2.res := Eq.refl (some kGb2.res)
+#print axioms kGb2
+abbrev kGb7.res : Result := eval% ((symRun {} (bG 7 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem kGb7 : (symRun {} (bG 7 1) 0x1000#64 1) = some kGb7.res := Eq.refl (some kGb7.res)
+#print axioms kGb7
+abbrev kGb11.res : Result := eval% ((symRun {} (bG 11 1) 0x1000#64 1).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem kGb11 : (symRun {} (bG 11 1) 0x1000#64 1) = some kGb11.res := Eq.refl (some kGb11.res)
+#print axioms kGb11
+abbrev kGb14.res : Result := eval% ((symRun {} (bG 14 2) 0x1000#64 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem kGb14 : (symRun {} (bG 14 2) 0x1000#64 2) = some kGb14.res := Eq.refl (some kGb14.res)
+#print axioms kGb14
 
 variable {image : Image} {b : Word}
 

@@ -73,21 +73,51 @@ theorem yes_at (l : Layer) : CodeAt image (maskPC l + 8) (endCode 1) := by
 theorem stop_at (l : Layer) : CodeAt image (refusePC l + 20) (endCode 4) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block begin1 := symRun {} (setupCode .one) (entryPC .one) 5
-shrincs_block begin2 := symRun {} (setupCode .two) (entryPC .two) 5
-shrincs_block begin3 := symRun {} (setupCode .three) (entryPC .three) 5
-shrincs_block turn1 := symRun {} (loopCode .one) (countPC .one) 6
-shrincs_block turn2 := symRun {} (loopCode .two) (countPC .two) 6
-shrincs_block turn3 := symRun {} (loopCode .three) (countPC .three) 9
-shrincs_block check1 := symRun {} (checkCode .one) (checkPC .one) 2
-shrincs_block check2 := symRun {} (checkCode .two) (checkPC .two) 2
-shrincs_block check3 := symRun {} (checkCode .three) (checkPC .three) 2
-shrincs_block mask1 := symRun {} (maskCode .one) (maskPC .one) 2
-shrincs_block mask2 := symRun {} (maskCode .two) (maskPC .two) 2
-shrincs_block mask3 := symRun {} (maskCode .three) (maskPC .three) 2
-shrincs_block refuse1 := symRun {} (refusalCode .one) (refusePC .one) 5
-shrincs_block refuse2 := symRun {} (refusalCode .two) (refusePC .two) 5
-shrincs_block refuse3 := symRun {} (refusalCode .three) (refusePC .three) 5
+abbrev begin1.res : Result := eval% ((symRun {} (setupCode .one) (entryPC .one) 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem begin1 : (symRun {} (setupCode .one) (entryPC .one) 5) = some begin1.res := Eq.refl (some begin1.res)
+#print axioms begin1
+abbrev begin2.res : Result := eval% ((symRun {} (setupCode .two) (entryPC .two) 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem begin2 : (symRun {} (setupCode .two) (entryPC .two) 5) = some begin2.res := Eq.refl (some begin2.res)
+#print axioms begin2
+abbrev begin3.res : Result := eval% ((symRun {} (setupCode .three) (entryPC .three) 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem begin3 : (symRun {} (setupCode .three) (entryPC .three) 5) = some begin3.res := Eq.refl (some begin3.res)
+#print axioms begin3
+abbrev turn1.res : Result := eval% ((symRun {} (loopCode .one) (countPC .one) 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem turn1 : (symRun {} (loopCode .one) (countPC .one) 6) = some turn1.res := Eq.refl (some turn1.res)
+#print axioms turn1
+abbrev turn2.res : Result := eval% ((symRun {} (loopCode .two) (countPC .two) 6).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem turn2 : (symRun {} (loopCode .two) (countPC .two) 6) = some turn2.res := Eq.refl (some turn2.res)
+#print axioms turn2
+abbrev turn3.res : Result := eval% ((symRun {} (loopCode .three) (countPC .three) 9).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem turn3 : (symRun {} (loopCode .three) (countPC .three) 9) = some turn3.res := Eq.refl (some turn3.res)
+#print axioms turn3
+abbrev check1.res : Result := eval% ((symRun {} (checkCode .one) (checkPC .one) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem check1 : (symRun {} (checkCode .one) (checkPC .one) 2) = some check1.res := Eq.refl (some check1.res)
+#print axioms check1
+abbrev check2.res : Result := eval% ((symRun {} (checkCode .two) (checkPC .two) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem check2 : (symRun {} (checkCode .two) (checkPC .two) 2) = some check2.res := Eq.refl (some check2.res)
+#print axioms check2
+abbrev check3.res : Result := eval% ((symRun {} (checkCode .three) (checkPC .three) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem check3 : (symRun {} (checkCode .three) (checkPC .three) 2) = some check3.res := Eq.refl (some check3.res)
+#print axioms check3
+abbrev mask1.res : Result := eval% ((symRun {} (maskCode .one) (maskPC .one) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mask1 : (symRun {} (maskCode .one) (maskPC .one) 2) = some mask1.res := Eq.refl (some mask1.res)
+#print axioms mask1
+abbrev mask2.res : Result := eval% ((symRun {} (maskCode .two) (maskPC .two) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mask2 : (symRun {} (maskCode .two) (maskPC .two) 2) = some mask2.res := Eq.refl (some mask2.res)
+#print axioms mask2
+abbrev mask3.res : Result := eval% ((symRun {} (maskCode .three) (maskPC .three) 2).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem mask3 : (symRun {} (maskCode .three) (maskPC .three) 2) = some mask3.res := Eq.refl (some mask3.res)
+#print axioms mask3
+abbrev refuse1.res : Result := eval% ((symRun {} (refusalCode .one) (refusePC .one) 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem refuse1 : (symRun {} (refusalCode .one) (refusePC .one) 5) = some refuse1.res := Eq.refl (some refuse1.res)
+#print axioms refuse1
+abbrev refuse2.res : Result := eval% ((symRun {} (refusalCode .two) (refusePC .two) 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem refuse2 : (symRun {} (refusalCode .two) (refusePC .two) 5) = some refuse2.res := Eq.refl (some refuse2.res)
+#print axioms refuse2
+abbrev refuse3.res : Result := eval% ((symRun {} (refusalCode .three) (refusePC .three) 5).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem refuse3 : (symRun {} (refusalCode .three) (refusePC .three) 5) = some refuse3.res := Eq.refl (some refuse3.res)
+#print axioms refuse3
 
 variable {s t : MachineState}
 

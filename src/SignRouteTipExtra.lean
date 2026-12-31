@@ -48,7 +48,9 @@ private theorem code_at (more : l ≠ .ht0) : CodeAt image (tipPC l + 124) secon
   · exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
   · exact (more rfl).elim
 
-shrincs_block extra := symRun {noAlias := true} secondCode (tipPC .ht1 + 124) 16
+abbrev extra.res : Result := eval% ((symRun {noAlias := true} secondCode (tipPC .ht1 + 124) 16).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem extra : (symRun {noAlias := true} secondCode (tipPC .ht1 + 124) 16) = some extra.res := Eq.refl (some extra.res)
+#print axioms extra
 
 def pack (l : Layer) := { extra.res with pc := .c (tipPC l + 184) }
 def packet (l : Layer) (s : MachineState) := (pack l).toState s

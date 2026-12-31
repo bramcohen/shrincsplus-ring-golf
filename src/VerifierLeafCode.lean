@@ -17,8 +17,12 @@ set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1450000
 
-shrincs_block setup := symRun { noAlias := true } (LayerDraw.part 649 34) 10772 34
-shrincs_block finish := symRun {} (LayerDraw.part 697 11) 10964 11
+abbrev setup.res : Result := eval% ((symRun { noAlias := true } (LayerDraw.part 649 34) 10772 34).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem setup : (symRun { noAlias := true } (LayerDraw.part 649 34) 10772 34) = some setup.res := Eq.refl (some setup.res)
+#print axioms setup
+abbrev finish.res : Result := eval% ((symRun {} (LayerDraw.part 697 11) 10964 11).getD ⟨.init, .c 0, .fuel, 0, 0⟩)
+theorem finish : (symRun {} (LayerDraw.part 697 11) 10964 11) = some finish.res := Eq.refl (some finish.res)
+#print axioms finish
 
 theorem dispatch : CodeAt image 10908 LeafDispatch.code :=
   LayerDraw.partAt 683 14 (by decide)
