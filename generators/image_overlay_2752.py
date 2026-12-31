@@ -43,3 +43,13 @@ sign = sign[:sign.index('  blocks 32 64 [')] + '''  blocks 32 64 (Alias29.Stream
 ''' + sign[sign.index('def payload :'):]
 install('SignImage2752', sign)
 install('SignerPayloadBlocks2752', literal('SignerPayloadBlocks2752'))
+alphabet = 'import AlphabetRuns2752\n' + literal('Alias29Alphabet')
+for key in ['top', 'second', 'middle', 'last', 'guard']:
+    alphabet, count = re.subn('def ' + key + ' : Nat := 0x[0-9a-f]+',
+                              'def ' + key + ' : Nat := Runs.' + key, alphabet)
+    assert count == 1
+alphabet = alphabet.replace('#print axioms middleOK', '''#print axioms topOK
+#print axioms secondOK
+#print axioms total
+#print axioms middleOK''')
+install('Alias29Alphabet', alphabet)
