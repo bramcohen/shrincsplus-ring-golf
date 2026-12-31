@@ -166,6 +166,7 @@ print('measured',sum(rss[m]>0 for m in g),sum(rss[m]>7*G for m in g),sum(max(0,r
 print('top',sorted([(round(rss[m]/G,3),m) for m in g],reverse=True)[:9])
 print('raw',len(graph),sum(sizes[m] for m in graph),len(g.keys()-core))
 # Source-aligned shards for the six large numerical files.
+chunks=set()
 def split_tables():
     prefix='Uniform2754RimArithmetic'
     product='Uniform2752FinalPProduct'
@@ -196,6 +197,7 @@ def split_tables():
             key=m if hi==ends[-1] else m+'Chunk'+str(i)
             sizes[key]=hi-lo+2048
             if key!=m:
+                chunks.add(key)
                 assert key not in g
                 g[key]=old.copy()
                 if i:g[key].add(m+'Chunk0')
@@ -234,23 +236,51 @@ bottom={}
 for m in reversed(order):
     bottom[m]=weight[m]+max((bottom[k] for k in post[m]),default=0)
 
+resident=sizes.copy()
+packed=next((a.split('=',1)[1] for a in sys.argv if a.startswith('--packed=')),None)
+if '--pc' in sys.argv:assert packed
+if packed:
+    assert shard and refresh
+    projected={m:int(n) for m,n in map(str.split,lines(packed,
+        '3290c67306bd7bdfb0f9eef3d634944e4b2083feddc8dbfce4ab7f747ea06075'))}
+    assert projected.keys()==fixed.keys()
+    steps=sorted(m for m in projected if re.fullmatch(r'Uniform2752FinalPProductCell\d+_\d+Step[A-G][12]?[ab]?',m))
+    total=sum(projected[m] for m in steps)
+    assert total==3476094 and len(steps)==524
+    def distribute(keys,weights,target):
+        denom=sum(weights)
+        acc=0
+        for m,w in zip(keys,weights,strict=True):
+            yield m, ((acc+w)*target)//denom-(acc*target)//denom
+            acc+=w
+    if '--pc' in sys.argv:
+        projected.update(distribute(steps,[projected[m] for m in steps],1553680))
+    for m in sorted(fixed.keys()&g.keys()):
+        family=sorted(v for v in chunks if v.startswith(m+'Chunk'))+[m]
+        reserve=2048 if len(family)>1 else 0
+        for v,n in distribute(family,[sizes[k]-reserve for k in family],projected[m]):
+            resident[v]=n+reserve+12*len(g[v])
+    print('resident',sum(resident[m] for m in g),sum(max(0,rss[m]-7*G)+32*M+12288*resident[m] for m in g)/G)
+
 def plan(factor,limit,cap,tail):
-    peak={m:max(0,rss[m]-7*G)+32*M+factor*sizes[m] for m in g}
+    peak={m:max(0,rss[m]-7*G)+32*M+factor*resident[m] for m in g}
     wait={m:len(g[m]) for m in g}
     heap=[(-bottom[m],m) for m in g if not wait[m]]
     heapq.heapify(heap)
     packs=[]
-    # Build independent pairs by postponing unlocks across the pair.
+    # Within a round each newly ready member can only use its predecessors' lane.
+    # Four independent lanes give two workers more choices when durations vary.
+    lanes=4 if packed else 2
     while heap:
         start=len(packs)
-        local=[[],[]]
-        score=[0,0]
-        load=[0,0]
+        local=[[] for _ in range(lanes)]
+        score=[0]*lanes
+        load=[0]*lanes
         locks={}
         delayed=[]
         while heap:
             key,m=heapq.heappop(heap)
-            allowed=[i for i in range(2) if (m not in locks or locks[m]==i) and
+            allowed=[i for i in range(lanes) if (m not in locks or locks[m]==i) and
                      len(local[i])<cap and (not local[i] or load[i]+peak[m]<=limit)]
             if not allowed:
                 delayed.append((key,m))
@@ -330,5 +360,6 @@ def report(lim):
 limits = [3.8125] if '--keep' in sys.argv else [3.25,3,3.125]
 if shard:
     limits = [3.0,3.25,3.4375] if refresh else [3.25,3.4375]
+if packed:limits=[3.0]
 for lim in limits:
     report(lim)

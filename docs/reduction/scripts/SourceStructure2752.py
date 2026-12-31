@@ -134,6 +134,8 @@ def main(folder):
     for m,c in table.items():
         c['setup']+=13+c.pop('scope',0)+c.pop('comment',0)
         grouped[family(m)].update(c)
+    if len(sys.argv)>2:
+        Path(sys.argv[2]).write_text(''.join(f'{m} {sum(c.values())}\n' for m,c in sorted(table.items())))
     grouped['BundleEdges']['setup']+=12*3199
     total=sum(grouped.values(),Counter())
     assert sum(total.values())==43731904
