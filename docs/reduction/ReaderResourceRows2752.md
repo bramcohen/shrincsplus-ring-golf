@@ -140,3 +140,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.114 | Static audit of the five batch one ports | 2 | astra-w21 | medium | 9fea16cef ReaderPortAudit2752.md | 0 | 0 | 0 |
 | W21.115 | High port cd37e8398 with 343 verified rows and 31 direct roots | 2 | astra-w21 | medium | f2e3d46b1 ReaderPortAudit2752.md | 0 | 0 | 0 |
 | W21.116 | Small port 27636d24d with 80 rows plus field tags and 15 direct roots | 2 | astra-w21 | medium | f2e3d46b1 ReaderPortAudit2752.md | 0 | 0 | 0 |
+| W21.117 | Claim and verdict audit of Product Support Quota Guard Merge and Leaf | 2 | astra-w21 | medium | 86db69933 ReaderProductAudit2752.md | 0 | 0 | 0 |
