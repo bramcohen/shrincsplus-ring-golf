@@ -53,3 +53,9 @@ by 28.216727 μG. Dropping entrant count 4 alone raises it by
 exactly. Either change on its own exceeds the 0.808046 μG available
 under the current fee ceiling. This rules out those isolated changes,
 without excluding a different payment or compensating savings.
+
+Pilot output for tags 26_16 and 27_16 contains ten modules. SHA256
+over lexicographically sorted module name, NUL, source triples is
+`a720da191c3878c9463ccf2e01c27fc01a617094622be7dcee2cd1281d55d1d4`.
+The row cuts are 2, 5, 9, 15 and q+1. Each cell separates the
+continuation and seed, blocks 0–3, 4–7, 8–10, and final assembly.
