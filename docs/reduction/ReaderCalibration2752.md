@@ -117,3 +117,47 @@ to reproduce the tables from the adjacent TSV. Supply the
 queue builds directory as the first argument to verify
 all raw records against the manifests, sources and logs.
 Minified sizes await the per-module table.
+
+## Matched-source layout baseline
+
+This extends W21.92, still zero incremental charges. Of
+the 24 timed sources, 14 had byte-identical counterparts
+in the minifier input snapshot. The other ten were
+IssueCache, IssueChain, IssueLoop, IssueStrip, MatchProduct,
+Nonce, FibreLaw, JointMean, Agreement and DeepRead.
+To have one consistent denominator across the whole sample,
+apply the same five text passes to the original queue bytes
+for all 24. Use the SHA-256 column above via the adjacent
+ReaderCalibration2752.tsv to identify the sources.
+
+For reproduction copy those modules to a fresh input
+directory, retaining their Lean filenames. The project
+minify.py used here has SHA-256
+2bf34e5ebaa19eed11206193847747573b8d4241601cea2081c4e07341f3cd75.
+Use the following invocation with paths substituted.
+
+~~~sh
+python3 -I -B minify.py input output --passes comments,docs,trail,blank,indent --stats ReaderCalibrationLayout2752.tsv
+~~~
+
+The original 92842 B become 87318 after removing docs,
+86963 after blank lines and 85197 after indentation.
+No other passes are included. Per-module sizes at each
+step are in scripts/ReaderCalibrationLayout2752.tsv.
+Run the adjacent Python script to regenerate this table.
+
+| Class | Raw B | Layout B | Ratio | Layout B/thm | CPU s/layout KB | File min / median / max |
+|---|---:|---:|---:|---:|---:|---|
+| Assembly | 31059 | 28770 | 0.9263 | 928.1 | 1.506 | 0.707 / 2.577 / 3.094 |
+| Cache | 10597 | 9399 | 0.8869 | 552.9 | 0.997 | 0.710 / 1.084 / 1.269 |
+| Compare | 11451 | 10361 | 0.9048 | 575.6 | 3.800 | 2.640 / 4.256 / 6.067 |
+| Count | 14752 | 13550 | 0.9185 | 521.2 | 3.238 | 1.720 / 4.174 / 6.414 |
+| Law | 11144 | 10245 | 0.9193 | 931.4 | 3.942 | 3.002 / 4.117 / 4.835 |
+| Read | 13839 | 12872 | 0.9301 | 643.6 | 3.291 | 1.432 / 5.279 / 6.461 |
+| All | 92842 | 85197 | 0.9177 | 692.7 | 2.567 | 0.707 / 3.048 / 6.461 |
+
+These figures reuse observed CPU for the original build.
+Only the size denominator changes. No validation of the
+transformed sources or claim of CPU savings is implied.
+Keep this five-pass reference separate from any project
+table including additional passes.
