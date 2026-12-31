@@ -60,6 +60,8 @@ name = "Uniform2754"
 srcDir = "src"
 roots = ["Uniform2754Roots"]
 globs = [
+  "Uniform2752LateDiagonal",
+  "Uniform2752LateFormula",
   "Active",
   "ActiveCells",
   "Actual",
