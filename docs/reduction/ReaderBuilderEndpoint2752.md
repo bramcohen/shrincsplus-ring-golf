@@ -281,9 +281,14 @@ queryList_bind as there. Its class follows from cls_step,
 so the preceding equation and chainNodeOf give tau at that
 leaf by §2's limb arithmetic. This directly supplies storesTri.
 Alternatively apply §4 when the physical trace is already
-classified into scheduled queries. For HT3 apply TopReplay.trueLeaf
-on the same reference and use the three terminal members in
-layerLeaves 0 3 0. The top equality is one of lists via triples,
+classified into scheduled queries. For HT3 use scheduledLeaves in w17 AuditTerminalPlacement2752
+(0fa860315). The full TopReplay.trueLeaf also takes Attached,
+Keeps, bank inclusion and a packet equality. Instead rewrite by
+leavesEval at the supplied CoeffAt, reverse the equality and
+apply evalList. For each reference query firstTree gives full
+walk membership. At cls = none both mixed hashes return rawRef r.
+At cls = some i apply the symmetric Scheduled equation there.
+Use the three terminal members in layerLeaves 0 3 0. The top equality is one of lists via triples,
 as in ReaderTopCylinder2752 §3. Both applications require the
 member's coefficient and Scheduled facts. The inverse-walk
 identity alone gives no relation for a query outside the walk.
