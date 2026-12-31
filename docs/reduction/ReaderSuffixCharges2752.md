@@ -348,3 +348,142 @@ are the normalized independent step words, a common screened
 record per qualified leaf, and invariance of other command inputs,
 qualification and usability with endpoints fixed as in UpperLaw.
 These are required on reached histories only.
+
+## 9. Variations on the exposed source
+
+This is the application of §§5–8 for a normalized source as
+in ReaderNormalizedControl2752 or a saturated selector as in
+ReaderSaturationAudit2752. The required property of the
+implementation is that the control and examinations factor
+through the indicated normalized data. It is not enough to
+compare the outputs of two realized witnesses when existence
+is tested afresh at a specific raw and deep array.
+
+Use the following successful issue convention throughout
+§§4–8. Inspect the current ticket in answering a sign. Add
+its sends and upper suffixes to the persistent release only
+if the pack succeeds. A failure adds neither. This corrects
+the absent-response clauses of §§4 and 7. The presence test
+is invariant by ReaderVisibleGrants2752 §§1–2. Use the
+distinct digest mask and cache activity of ReaderMaskPlan2752.
+The tests below all use the unfiltered reader with its own
+responses, including when a physical sign would differ.
+
+First sum the posterior and unused decorations, as in §5.
+Fix the exposed nonchain upper projections, all public
+controls and reply coordinates, complete independent
+normalized owner blocks, selectors, starting salts, options
+and tape by their generative indices. When varying a middle
+label replace the owner block by its symbolic record and
+complement sampling as in ReaderEndpointReplay2752 §5.
+For upper or deep variations the entire normalized owner
+block stays fixed. The following comparisons concern the
+service and charged observations. They make no assertion
+that the physical table itself stays fixed.
+
+* For a changed deep projection keep the upper labels and
+  all nonchain records. In particular the tree endpoints
+  and every incoming owner target are identical. At each
+  owner displace the valid zero-base quarter pairs to the
+  newly computed ordinary zeros, permuting the complement
+  as in ReaderPoolLaw2752 §10. Reading back the normalized
+  pair at every valid site and nonce gives the old reply.
+  Every later unary node and both linked half operands
+  are therefore identical by induction on the chain, for
+  all indices, not just those examined. Hence the full
+  projected T, Pub and the upper inputs of the saturated
+  alternative agree as well. The normalized success and
+  duplicate decisions agree before any usability test.
+  For suffix inquiries at a physical ring packet Q, the
+  special comparison at a changed pair is the availability
+  test in §4. Rejected operands cannot become a public
+  background read, since Q decoding ignores operands.
+  Malformed packets outside that permutation are unchanged.
+* For two representatives of one layout use the same
+  independent background at ordinary coefficient addresses,
+  including an unused background for the genuine overwrite.
+  The installed raw values need not agree. In the priced
+  suffix the rule for those packets is the ordinary Form
+  reply. The start polynomials, all live chain words, their
+  true packet addresses and their endpoints agree. Thus
+  the higher input e and the common success partition
+  agree. This uses the zero predicate ranging over **all**
+  representatives in UpperLaw §5.1, not one family of
+  predicates per raw. The four decisions, all carries, the
+  owner data and all exposed marks are identical. Neither
+  the selector nor the private adversary tape depends on
+  the representative after the stipulated independent
+  extension. The tree and functions on annotated histories
+  therefore coincide. Apply Service.next induction to get
+  the same observations, including the terminal marker.
+* For a changed upper start or internal step use the
+  independent full step replies and move addresses as in
+  §8. The endpoint projection of every chain is constant.
+  In particular the other operand of a folded step is
+  unchanged. The HT3 and all lower branches use the same
+  input e and the same block by downward induction. A
+  successful projection fixes the same return, absent
+  projections use the same singleton block and all higher
+  defaults agree. Consequently every stored judge answer,
+  path and incoming owner carry agrees. Neither Pub nor
+  a normalized owner reply has a moved chain address.
+  Thus no activity, retention or duplicate decision changes.
+  Only the chain values consulted at an authorized cut
+  can change. For an interior use §8 at the witness step.
+  For a start variation condition on the earlier disclosed
+  evaluations of the same group. Every earlier authorized
+  start is then equal. Nonzero cuts use the fixed independent
+  preceding replies, even if the first step address moved.
+  Unavailable steps skip for all addresses in their class.
+  This gives the required earlier observation equality.
+
+In all three cases compute the upper W* bits from their
+projection or singleton at the same input, and the owner
+failure bit from the same normalized first exit. The four
+failure sets and usable are exactly equal. The probability
+of a fixed conditional selector index is unchanged since
+the failure sets, carry and scan are fixed. This proves the
+kernel and branch comparisons, not just agreement of a
+projection under the unconditional physical law.
+
+## 10. Repeated upper qualification
+
+For an issue qualifying at (l,t,f) take the stored successful
+projection at that address in ReaderLookupSupport2752 §§10–11.
+At layer l fix σ_l by the pair (t,f). Its quotient by the
+corresponding radix determines the next higher index. Iterating
+gives precisely the same ancestors, regardless of the lower
+fields of the place. Starting at the selected HT3 pair, these
+ancestors give the same target at each descent. For l > 0 the
+child invocation whose judge supplies the digits of this
+leaf is at tree number σ_l. Its projection, including the
+accepted callback and full reply, is determined by that
+number and the common input. This is the induction of UpperInputs
+§6. At l = 0 the address determines the full p, hence the
+same accepted owner callback by normalized control. Apply
+AlignedUpper.digit in the former case or decoded at the
+common answer in the latter. This proves per-column equality
+before subtracting from width minus one. It includes every
+successful annotated ticket with this route, not only those
+seen in a particular physical sign. Absent replies never
+qualify. In particular a successful repeated issue may use
+different lower marks without adding another start of this
+group. This supplies the common-record premise of §7.
+
+## 11. Scope of the two small counterexamples
+
+For row 4.2.3.1.1.4.3 take the uniform space Bool × Bool.
+The independent ticket and pool bits disagree at (false,true)
+and (true,false) and agree on the other two points. Conditioning
+on ticket = true leaves equal masses on pool = false and
+pool = true. The diagonal has agreement probability one, so
+substitution would change the event by one half.
+
+For row 4.4.4.5.3.1.3.1 use the same four points for label
+and lift. A probe reading just the lift has probability one
+half to equal the label. Choosing lift = label at each label
+preserves support and changes the hit probability to one.
+ReaderPoolLaw2752 §6 avoids the error by integrating the joint
+choice with the conditional fibre weights and verifying the
+comparison under the selected coupling. Neither example is
+a claim of a failure of a physical implementation.
