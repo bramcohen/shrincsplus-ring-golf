@@ -1,4 +1,4 @@
-import Uniform2754HighSourceOrbitRankEdge
+import Uniform2754HighSourceOrbitRankAveraged
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last.RankLaw
 open Finset Contacts Batch
 open scoped Classical

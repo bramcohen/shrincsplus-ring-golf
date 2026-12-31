@@ -1,4 +1,4 @@
-import Uniform2754HighSourceReduced
+import Uniform2754HighSourceMinimum
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 open Cover Finset
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry

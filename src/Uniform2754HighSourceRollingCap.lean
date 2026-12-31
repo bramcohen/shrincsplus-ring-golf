@@ -1,5 +1,5 @@
+import Uniform2754HighSourceRolling
 import Uniform2754HighSourceRollingRecurrence
-import Uniform2754HighSourceRollingPhysical
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 open Finset
 noncomputable section

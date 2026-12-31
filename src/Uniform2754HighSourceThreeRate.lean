@@ -1,4 +1,4 @@
-import Uniform2754HighSourceSurvivor
+import Uniform2754HighSourceResidue
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 open Contacts Finset Batch Paired
 open _root_.Alias29.Digest (Ticket)

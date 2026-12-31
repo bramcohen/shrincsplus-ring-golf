@@ -1,4 +1,4 @@
-import Uniform2754HighSourceOrbitDualRim
+import Uniform2754HighSourceOrbitDual
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask
 open Finset Contacts Batch
 open _root_.Alias29.Digest (Ticket)
