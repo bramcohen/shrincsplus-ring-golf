@@ -32,7 +32,7 @@ def lastTail {n : ℕ} (k : Fin 3) (p : Fin 44) (hn : 0 < n) :=
   avg (fun x => ∑ m ∈ Icc 11 n, lastPrice k p hn x m) * leafFactor n (p.val+1)
 
 theorem physical_tail {n : ℕ} (k : Fin 3) (p : Fin 44) (hn : 0 < n) (lo : 36 ≤ p.val) :
-    piece k n p.val 8 ≤ Load.unitCap k * lastTail k p hn := by
+    _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical.piece k n p.val 8 ≤ Load.unitCap k * lastTail k p hn := by
   have step (x : Ticket) (m : ℕ) (_ : m ∈ sizes n (span p.val) 8) :
       probability (bySize k x p.val (span p.val) m (prior k p.val x (n:=n))) ≤
         lastPrice k p hn x m := by

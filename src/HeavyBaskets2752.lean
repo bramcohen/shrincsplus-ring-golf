@@ -48,7 +48,7 @@ theorem close_heavy (k : Fin 3) (hn : 0 < n) (lo : 40 ≤ p.val) :
 
 theorem fourth_heavy (k : Fin 3) (hn : 0 < n) (lo : 36 ≤ p.val) (hi : p.val < 40)
     (m : Fin 9) (hm : m.val < 8) :
-    outerWeight k n * piece k n p.val m ≤ W k n * avg (Fourth.aggregate40 k p m hn) := by
+    outerWeight k n * _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical.piece k n p.val m ≤ W k n * avg (Fourth.aggregate40 k p m hn) := by
   have ord : ordered p m := Or.inr (by rw [if_neg (by omega : ¬ p.val ≤ 35)]; omega)
   rw [show W k n = outerWeight k n * Load.unitCap k by
     unfold W outerWeight weightW; simp only [mul_assoc],mul_assoc (outerWeight k n) (Load.unitCap k)]

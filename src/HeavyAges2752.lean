@@ -31,7 +31,7 @@ theorem dated_old {j r : ℕ} (d : ℤ) (lo : 36 ≤ j) (hi : j < 44)
 
 theorem dated_bound (j r : ℕ) (d : ℤ) : dated (j+1) r d ≤ 8 := by
   refine (min_le_left _ _).trans ?_
-  unfold baseFee priorFee
+  simp only [baseFee,priorFee]
   split_ifs <;> decide
 
 theorem guard_bound (r : ℕ) : guardUnits r ≤ 16 := by

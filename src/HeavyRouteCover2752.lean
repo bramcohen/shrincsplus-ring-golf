@@ -16,12 +16,12 @@ open Reentry.Uniform2754.HighSource
 def edge (h : ℕ) (r : ℤ) (i : ℕ) := R h i (tile h r i).2
 
 def fee (h : ℕ) (F : ℕ → ℕ) : ℕ → ℤ → ℤ → ℕ
-  | 0, l, r => ∑ i ∈ range h, if legal h l r i then
+  | 0, l, r => ∑ i ∈ range h, if Cover.legal h l r i then
       (if edge h r i = size h then F i else 0) else 0
-  | m+1, l, r => ∑ i ∈ range h, if legal h l r i then fee h F m r (edge h r i) else 0
+  | m+1, l, r => ∑ i ∈ range h, if Cover.legal h l r i then fee h F m r (edge h r i) else 0
 
 def branch (h b m : ℕ) (l r : ℤ) (i : ℕ) :=
-  if legal h l r i then
+  if Cover.legal h l r i then
     (routes h b m r (edge h r i)).toFinset.image (tile h r i :: ·)
   else ∅
 
@@ -36,7 +36,7 @@ theorem split_fee (h b m : ℕ) (l r : ℤ) (hb : b ≤ h) (F : ℕ → ℕ) :
     rw [routes,List.mem_flatMap] at e
     obtain ⟨i,hi,a⟩ := e
     have hi' := mem_range.mpr ((List.mem_range.mp hi).trans_le hb)
-    by_cases ok : legal h l r i
+    by_cases ok : Cover.legal h l r i
     · rw [if_pos ok] at a
       obtain ⟨tail,ht,rfl⟩ := List.mem_map.mp a
       have u : tile h r i :: tail ∈ branch h b m l r i := by

@@ -52,7 +52,7 @@ theorem terminal (h : ℕ) (F : ℕ → ℕ) : Valid h F (0 + 2^h) (fun _ _ => 0
   intro l r a b
   have e : r = size h := le_antisymm b (by simpa [size] using a)
   subst r
-  have no (i : ℕ) : ¬legal h l (size h) i :=
+  have no (i : ℕ) : ¬Cover.legal h l (size h) i :=
     fun u => (not_lt_of_ge (min_le_left _ _)) u.2.2
   rw [recurrence _ _ _ _ 44,fee]
   simp [no]

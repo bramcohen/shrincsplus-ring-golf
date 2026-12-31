@@ -41,7 +41,8 @@ theorem bounds {r : Row} {s : State} {p : Profile} (h : fits r s p) :
     simp only [slot, if_pos b]
     cases ht : s.flags.testBit 0 <;> simp [ht] at h <;> omega
   · have e : r.last ≠ r.block := by unfold Row.block; omega
-    simp [compatible,b,e] at h
+    have hb : (r.last % 4 == 0) = false := beq_eq_false_iff_ne.mpr b
+    simp [compatible,hb,e] at h
     simp only [slot,if_neg b,floorHigh]
     cases ht : s.flags.testBit 1 <;> simp [ht] at h <;> omega
 

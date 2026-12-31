@@ -21,7 +21,7 @@ theorem routes_le (h b : ℕ) (hb : b ≤ h) (F : ℕ → ℕ) (m : ℕ) (l r : 
     rw [fee]
     apply sum_le_sum
     intro i _
-    by_cases a : legal h l r i
+    by_cases a : Cover.legal h l r i
     · by_cases e : edge h r i = size h <;>
         simp [branch,a,routes,e,generation,tile]
     · simp [branch,a]
@@ -30,7 +30,7 @@ theorem routes_le (h b : ℕ) (hb : b ≤ h) (F : ℕ → ℕ) (m : ℕ) (l r : 
     rw [fee]
     apply sum_le_sum
     intro i _
-    by_cases a : legal h l r i
+    by_cases a : Cover.legal h l r i
     · rw [branch,if_pos a,if_pos a,sum_image (by
         intro g _ t _ e
         exact (List.cons.inj e).2)]
