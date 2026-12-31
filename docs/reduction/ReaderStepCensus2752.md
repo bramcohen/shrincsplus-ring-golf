@@ -1,9 +1,9 @@
 # Reader measure and lookup steps at 2,752 bytes
 
-Section 4 has 587 steps. Milestone A has 0 unresolved stubs. Milestone B has 0 steps remaining.
-Milestone C has 0 steps remaining. Milestone D has 114 steps remaining.
-Stage counts from 0 through 6 are 0, 0, 0, 114, 344, 129, 0.
-Restatement risk is low for 217, medium for 181 and high for 189.
+Section 4 has 591 steps. Milestone A has 0 unresolved stubs. Milestone B has 0 steps remaining.
+Milestone C has 0 steps remaining. Milestone D has 117 steps remaining.
+Stage counts from 0 through 6 are 0, 0, 0, 117, 345, 129, 0.
+Restatement risk is low for 217, medium for 181 and high for 193.
 
 [ReaderMeasureBudget2752](ReaderMeasureBudget2752.md) gives the shared
 G3.2 planning scenario. Zero means no incremental charge.
@@ -627,6 +627,10 @@ success at the active prefix. Row 4.5.6.5.3 tracks this change.
 | 4.7.4.3 | LiveProof — supply weighted context counting and closure for all three live kinds | 4.7.4 | 3 | astra-w21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | 0 | @4 | @4 | @4 | — |
 | 4.7.5 | Select the aggregate hK placement signature or adapt the hKb version without a duplicate declaration name | 4.7 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §1 at 78aa485f9 + ReaderGridPPop2752:38 and ReaderPopulationGates2752:129 main 339386afd1 | 0 | @4 | @4 | @4 | — |
 | 4.7.5.1 | Use the block signature at ReaderPopulation2752:287 with new Kc, no pointwise claim for line 146 | 4.7.5 | 3 | astra-w21 | med | S | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (w22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd | 0 | @4 | @4 | @4 | — |
-| 4.7.5.2 | hε — apply SignedRow.unusableMass to the same expanded carrier, including dead copies | 4.7.5 | 3 | astra-w21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (w22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd | 0 | @4 | @4 | @4 | — |
+| 4.7.5.2 | hε — use SignedRow.unusableMass on old ready or the fresh decoder count below on the same expanded carrier | 4.7.5 | 3 | astra-w21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (w22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd | 0 | @4 | @4 | @4 | — |
+| 4.7.5.2.1 | Direct eligibility alternative — count dead rows and obtain live support given the decoder and sourceLeaf marginal | 4.7.5.2 | 4 | astra-w21 | high | M | NonceFreshCarrier2752 12c774beb (w22) audited in ReaderJointAssembly2752 §6 at 1e1f0b7aa (conditional) | 0 | @4 | @4 | @4 | — |
+| 4.7.5.2.2 | Realize that marginal on the actual decoder by retaining forward leaves through every normalized decoration | 4.7.5.2 | 3 | astra-w21 | high | M | ReaderJointAssembly2752 §§1,6 at 1e1f0b7aa | 0 | @4 | @4 | @4 | — |
+| 4.7.5.2.3 | Use the decoded leaf throughout fresh_usable_record on the generalized member subtype | 4.7.5.2 | 3 | astra-w21 | high | M | ReaderJointAssembly2752 §6 at 1e1f0b7aa | 0 | @4 | @4 | @4 | — |
+| 4.7.5.2.4 | Replace the predicate coherently in link, before_eq, fibres, Room, lookup and source while retaining the two column permutations | 4.7.5.2 | 3 | astra-w21 | high | L | NonceFreshCarrier2752 12c774beb (w22) + ReaderJointAssembly2752 §6 at 1e1f0b7aa | 0 | @4 | @4 | @4 | — |
 | 4.7.5.3 | hKb — instantiate ReaderAllowance.inputs on physical marker total and use its count for both bounds | 4.7.5 | 3 | astra-w21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (w22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd | 0 | @4 | @4 | @4 | — |
 | 4.7.5.4 | Exclude the aggregate-only variants on the block route, 22984 B gross only if both files present, zero S credit | 4.7.5 | 3 | astra-w21 | med | S | ReaderGateSuppliers2752 §5 at dd42e9cdd + ReaderPopulation2752:146,287,372 main 339386afd1 | 0 | @4 | @4 | @4 | — |
