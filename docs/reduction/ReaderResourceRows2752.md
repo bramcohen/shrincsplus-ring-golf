@@ -174,3 +174,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.148 | Exact chain start 71d1dccc5 pending queue | 2 | astra-w21 | medium | 0ad93912f ReaderBuilderStart2752.md | 0 | +1941 | 0 |
 | W21.149 | Arbitrary flag physical packets 374dddb96 pending queue | 2 | astra-w21 | medium | 1c96d4952 ReaderBuilderPacket2752.md | 0 | +8122 | 0 |
 | W21.150 | Exact saved rounds ad6e3b59b pending queue | 2 | astra-w21 | medium | 8e2bda81d ReaderBuilderRounds2752.md | 0 | +5627 | 0 |
+| W21.151 | All builder chains 5814df104 pending queue | 2 | astra-w21 | medium | 3b3f3b7f4 ReaderBuilderChains2752.md | 0 | +6475 | 0 |
