@@ -21,7 +21,7 @@ set_option maxHeartbeats 1600000
 attribute [local irreducible] SaltWire.index
 
 variable {entry tree s t : MachineState} {h : Hash} {n k : Nat} {token : Mark}
-  {st : St} {input : ShrincsGolf.Input images2752.sizes .sign}
+  {st : St} {input : ShrincsGolf.Input legacy2752.sizes .sign}
 
 private theorem outside (i : Fin 36) : Outside (pad i) := by
   have hi : 4192 ≤ (pad i).toNat := by rw [pad_nat]; omega
@@ -40,9 +40,9 @@ theorem unpad (l : Live entry h token (paddedInv entry h token) n k st s) :
   ⟨l.project (P := padded entry token) (Q := VisitData.memory entry token)
     (fun _ keep => keep.1),l.tables.2.2⟩
 
-theorem selected_setup (choice : Chosen (initialState images2752 .sign input) token tree)
+theorem selected_setup (choice : Chosen (initialState legacy2752 .sign input) token tree)
     (zero : ZeroPads tree) (h : Hash) :
-    let z := initialState images2752 .sign input
+    let z := initialState legacy2752 .sign input
     ∃ v j c, Runs .sign h (tree.setPC 0x1018) v j c 1 ∧ j ≤ 55507 ∧ c ≤ 55654 ∧
       Live z h token (paddedInv z h token) (2^25) 26 ([],fun _ => 0) v ∧ SamePads tree v := by
   obtain ⟨u,j,c,hj,hc,run,⟨_,counts⟩,saved,counted,keep⟩ := choice.run_counts_high
@@ -61,9 +61,9 @@ theorem root_setup {m i j : Nat}
     (ready : Alias29.U2752.HT3.Root.Ready s 0x5808 0x1010 m n)
     (first : TopCombine.First (TopBatch.prepared s) m n i j)
     (safe : Readable s i j)
-    (space : Workspace (initialState images2752 .sign input) s)
+    (space : Workspace (initialState legacy2752 .sign input) s)
     (zero : ZeroPads s) (h : Hash) :
-    let z := initialState images2752 .sign input
+    let z := initialState legacy2752 .sign input
     ∃ v a c, Runs .sign h s v a c 1 ∧ a ≤ successCost n i j + 55508 ∧
       c ≤ successCost n i j + 55655 ∧ SamePads s v ∧
       Live z h (mark s i j) (paddedInv z h (mark s i j)) (2^25) 26 ([],fun _ => 0) v := by
