@@ -96,3 +96,11 @@ intact. Use a separate scalar store namespace for the LP route
 and change the B, C, V positive branches together. The original
 literal certificate is already required for the other 51 cells.
 This avoids assuming a receipt for any of the old aligned pages.
+
+The static traversal on the base plus both changes drops 950 names
+and adds 86, of which 84 are split cells. The reachable ChainBins
+count falls from 245 to 38, with zero of the 110 timed ones left.
+The only dropped Uniform2752 modules are FinalPCellDiagAligned,
+FinalPCellDiagAlignedMain and FinalPProductAssemblyStore. The old
+loose-fee Store remains independently available. The theorem
+quotes_empty exposes all three negative branches together.

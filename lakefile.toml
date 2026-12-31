@@ -4307,6 +4307,7 @@ globs = [
   "ProductScalar8_16Cuts2752",
   "ProductScalar9_16Cuts2752",
   "ProductScalar9_32Cuts2752",
+  "ProductScalarStore2752",
   "Program",
   "ProgramPrice",
   "ProgramRows",
