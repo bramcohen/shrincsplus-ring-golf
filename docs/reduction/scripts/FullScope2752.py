@@ -248,7 +248,9 @@ def headline(result):
 | Proofs still to write | {cost['paper'][0]:,.0f} | {cost['paper'][1]:,.0f} | {cost['paper'][2]:.2f} worker |
 | Allocation for comparison only | 28,520,448 | 30,600 including export and replay | 10 per worker plus 4 shared |
 
-The [row tags](FullScope2752.md) cover {len(tags):,} steps including {counts['G']:,} guesses. The allocation is a target. The historical estimates below have narrower scope."""
+The [row tags](FullScope2752.md) cover {len(tags):,} steps including {counts['G']:,} guesses. The allocation is a target. The historical estimates below have narrower scope.
+
+**Optional KTC scenario** at a guessed 30% in-build kernel share. Defer that check to compulsory fresh replay. Keeping export and replay unchanged gives {cpu[1]-.30*build[1]:,.0f} CPU s and {wall[1]-.30*build[1]/1.8:,.0f} wall s for about +641,080 B. Replay may reveal failures late. No credit in the central estimate."""
 
 
 def reach(root, steps):

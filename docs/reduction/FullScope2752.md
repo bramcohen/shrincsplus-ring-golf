@@ -301,3 +301,26 @@ module followed by its distinct imports in sorted order, restricted
 to names in new. Match `^(?:public )?import +([a-zA-Z0-9_]+)`
 line by line on each selected source. This lexical approximation
 may include commented lines or miss nonstandard import syntax.
+
+## KTC time option
+
+The lead proposed `set_option debug.skipKernelTC true` during
+elaboration, conditional on an independent comparator replay of
+the complete proof in a fresh kernel with full checking enabled.
+This is a planning alternative only. No submission setting changes
+here. A build can appear to succeed while producing terms that
+fail at replay. Errors can surface only after downstream work
+and export. Require a successful full comparator check for every
+candidate, including pilot comparisons. Price any retries separately.
+
+Let T be the original build CPU and k the fraction removable from
+that build. With serial export E and serial replay R held fixed,
+CPU is (1−k)T + E + R and wall falls by kT/(2 × efficiency)
+if exclusive idle is unchanged. With k guessed at 0.30, the saving
+is 46,090 CPU s and 25,606 wall s. Build CPU becomes 107,543 s.
+The two serial phases still total 92,180 s. The resulting 155,895
+wall s exceed the limit by 119,895 s. At 40 B per file on the
+8,695 + 2,077 + 5,255 known modules reserve 641,080 B. The file
+count needs adjustment after merging, pruning and adding paper
+proofs. This option changes no security budget. Profile the
+removable share directly before relying on it.

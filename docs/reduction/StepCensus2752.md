@@ -41,6 +41,8 @@ This forecast covers the existing core and signer, additional written modules an
 
 The [row tags](FullScope2752.md) cover 4,189 steps including 835 guesses. The allocation is a target. The historical estimates below have narrower scope.
 
+**Optional KTC scenario** at a guessed 30% in-build kernel share. Defer that check to compulsory fresh replay. Keeping export and replay unchanged gives 199,723 CPU s and 155,895 wall s for about +641,080 B. Replay may reveal failures late. No credit in the central estimate.
+
 ### Historical partial baseline
 
 | Limit | Current baseline estimate | Gap | What the baseline includes |
@@ -5384,9 +5386,9 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 507 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 521 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
-Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
+Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
 Rows marked **minifier overlap** earn no separate credit alongside MIN. This includes G0 comments and scopes, headers, names and layout, plus structural options touching the same lines. The baseline already includes 2,585,501 B of flagged estimates. The signer alternative includes a further 765,950 B. Remove those estimates before pricing a combined scenario and remeasure structural edits on the same closure. The baseline excludes MIN.
 
@@ -5899,3 +5901,17 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.94 | Reader join support sensitivity | neutral | 0 | 0 | 0 | high | proposed | W21 · ReaderJoinRate2752 6c2047280 |
 | W21.95 | Reader holdout sensitivity only | neutral | 0 | 21579 | 22.595 | med | proposed | W21 · ReaderHoldout2752 eae963da5 |
 | W19.69 | Alias29Alphabet multiplicities outside W19.68 | neutral | 0 | −10000 | 3 | med | proposed | W19 · ReaderAlphabetForms2752 6080030e7 |
+| W21.96 | Reader transfer mix sensitivity | neutral | 0 | 0 | 58.633 | high | proposed | W21 · ReaderTransferRate2752 3edb06cd6 |
+| W21.97 | Report removal counted in central pass | neutral | 0 | 0 | 0 | med | audited | W21 · ReaderReportRepair2752 f8035da89 |
+| W21.98 | Omit Ticket job · alternative to W21.95 | neutral | 0 | 43520 | 166.013 | med | proposed | W21 · ReaderJobRates2752 2a2fc0d7b |
+| W21.99 | Pool extra Wire and Read · alternative to W21.98 | neutral | 0 | 480918 | 113.416 | high | proposed | W21 · ReaderExtra2752 378ac6920 |
+| W19.70 | FinalP guard Hist | neutral | 0 | −30000 | 10 | med | proposed | W19 · ReaderGuardHist2752 7c1f495bd |
+| W19.71 | FinalP guard Tables | neutral | 0 | −3000 | 2 | med | proposed | W19 · ReaderGuardTables2752 bddc83f10 |
+| W19.72 | FinalP guard Projection | neutral | 0 | 13500 | 0 | high | proposed | W19 · ReaderGuardProjection2752 e9845330e |
+| W19.73 | FinalP guard Marginals | neutral | 0 | 12500 | 0 | high | proposed | W19 · ReaderGuardMarginals2752 92daab816 |
+| W20.FP1 | ShortData packing · add 20000 B once without FP1 | neutral | 0 | −382709 | 25.3035 | high | proposed | W20 · WholeFrontPack2752 612491fd0 · pilot needed |
+| W20.FP2 | SetsData packing · add 20000 B once without FP1 | neutral | 0 | −2000843 | 29.6785 | high | proposed | W20 · WholeFrontPack2752 612491fd0 · pilot needed |
+| W20.FP3 | BinsData packing · add 20000 B once without FP1 | neutral | 0 | −788052 | 54.2452 | high | proposed | W20 · WholeFrontPack2752 612491fd0 · pilot needed |
+| W20.FP4 | ColData packing · add 20000 B once without FP1 | neutral | 0 | −1754268 | 95.7519 | high | proposed | W20 · WholeFrontPack2752 612491fd0 · pilot needed |
+| KTC | Defer build kernel checking to mandatory fresh comparator replay · about 40 B per module · late failure risk | buy-time | 0 | 641080 | −46090 | high | proposed | [FullScope2752](FullScope2752.md) · 30% placeholder only |
+| W19.74 | Guard g1 prefix and suffix after W19.73 | neutral | 0 | 7500 | 0 | med | proposed | W19 · ReaderGuardStair2752 b59f417b9 |
