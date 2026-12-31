@@ -5914,6 +5914,7 @@ globs = [
   "SignLogReaderQuarterWrite",
   "SignLogReaderReplay2752",
   "SignLogReaderRetained2752",
+  "SignLogReaderRetainsFrame",
   "SignLogReaderSite2752",
   "SignLogReaderStep2752",
   "SignLogReaderSupply2752",
