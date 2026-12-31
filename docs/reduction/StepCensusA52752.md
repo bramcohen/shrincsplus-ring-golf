@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 563. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (398), 6 (7). Risk low (214), med (273), high (76).
+Total 564. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (399), 6 (7). Risk low (214), med (274), high (76).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -218,6 +218,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.5.9.2 | Expand the excluded end range before using the mark address and distinguish successive layers by constructors | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate bac0d552a LowerLeafBankProof.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +20 B · lower bank proof elaboration repair bac0d552a |
 | 7.5.9.3 | Resolve the installed HT3 launch state across five modules | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 43f32c7bb SignLogWalkBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +62 B · five launch qualifications vs follow4 43f32c7bb |
 | 7.5.9.4 | Bind the implicit constructor arguments in the three bank traversal files | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 59f23d664 SignLogWalkBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +535 B · constructor binder annotations vs follow4 59f23d664 |
+| 7.5.9.5 | Use the attached route bound at the physical row in the relinked leaf builder | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 4750d1056 SignLogBuilderBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +27 B · attached route qualification 4750d1056 |
 | 7.5.10 | Carry owner menu parameters across installation before specializing to the decoded state | 7.5 | 5 | w2 | high | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +758 B · proposed owner installation memory repair 66c62ad3f |
 | 7.5.10.1 | Identify the owner profile word with the height selected for the route | 7.5.10 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.10.2 | Check salt words before installing the cursor in the owner state | 7.5.10 | 5 | w2 | high | S | bramcohen/w2-a5-integrate 43f32c7bb SignLogOwnerSalt2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +272 B · salt installation repair vs follow4 43f32c7bb |
