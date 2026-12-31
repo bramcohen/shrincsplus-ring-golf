@@ -183,6 +183,12 @@ def estimate(root, steps):
     return tags,ledger,counts,stats,rates,calibration,residual
 
 
+# W22.I20 applies only to the packaged submission. Keep reference timings
+# and both serial phases on the original, fully checked development basis.
+KERNEL_SHARE = 0.30
+PACKAGING_BYTES = 40 * 1000
+
+
 def totals(result):
     tags, cost, counts, stats, rates, calibration, residual = result
     # Shared sensitivity rank at 5%, 50% and 95%. Full costs include
@@ -205,13 +211,15 @@ def totals(result):
                +imports[0]*(.35,1-dead,1.40)[i])
         work = (paper[1]*(.35,1.,5.)[i]+written[1]*(.5,1.,2.)[i]
                 +imports[1]*(.35,1.,2.5)[i])
-        build = base+work
-        cpu = build*(1+2*replay)
+        checked = base+work
+        build = (1-KERNEL_SHARE)*checked
+        phase = replay*checked
+        cpu = build+2*phase
         idle = (0,7144.63,15000)[i]
-        wall = (build+idle)/(2*efficiency)+2*replay*build
+        wall = (build+idle)/(2*efficiency)+2*phase
         peak = max((17.,19.924,23.)[i],max(v[2] for v in cost.values()),
                    (12.,16.,32.)[i])+(2,4,6)[i]
-        scenarios.append((core,base,add,work,core+add,build,replay*build,cpu,wall,peak))
+        scenarios.append((core,base,add,work,core+add+PACKAGING_BYTES,build,phase,cpu,wall,peak))
     return list(zip(*scenarios))
 
 
@@ -221,7 +229,7 @@ def headline(result):
     def band(v,d=0):
         lo,mid,hi = v
         return f'{mid:,.{d}f} ({lo:,.{d}f}–{hi:,.{d}f})'
-    return f"""This forecast covers the existing core and signer, additional written modules and imports, all outstanding proof rows, export and fresh kernel replay, with provisional minification applied once.
+    return f"""This forecast covers the existing core and signer, additional written modules and imports, all outstanding proof rows, export and fresh kernel replay, with provisional minification applied once. Packaging defers kernel checking to comparator replay. The provisional {KERNEL_SHARE:.0%} build reduction leaves export and replay costs unchanged.
 
 | Full submission | Central estimate (judgmental 90% range) | Limit | Central gap |
 |---|---:|---:|---:|
@@ -238,15 +246,16 @@ def headline(result):
 | Scope | Source B | Build CPU s | Peak GiB and scope |
 |---|---:|---:|---|
 | Raw S plus four signer roots and allowance | 64,638,172 | — | — |
-| Existing modules after structural cuts, overlapping credits withheld | 46,911,215 | {base[1]:,.0f} | 23.924 group model |
+| Existing modules after structural cuts, overlapping credits withheld | 46,911,215 | {(1-KERNEL_SHARE)*base[1]:,.0f} | 23.924 group model |
 | Minifier on existing modules, provisional | {core[1]-46911215:+,.0f} | 0 credit | 0 credit |
-| Existing modules net | {core[1]:,.0f} | {base[1]:,.0f} | 23.924 group model |
-| Written outside the inventory, direct | {cost['written'][0]:,.0f} | {cost['written'][1]:,.0f} | {cost['written'][2]:.2f} worker |
-| Additional import support | {add[1]-cost['written'][0]-cost['paper'][0]:,.0f} | {cost['imports'][1]:,.0f} | {cost['imports'][2]:.2f} worker |
-| Proofs still to write | {cost['paper'][0]:,.0f} | {cost['paper'][1]:,.0f} | {cost['paper'][2]:.2f} worker |
+| Existing modules net | {core[1]:,.0f} | {(1-KERNEL_SHARE)*base[1]:,.0f} | 23.924 group model |
+| Written outside the inventory, direct | {cost['written'][0]:,.0f} | {(1-KERNEL_SHARE)*cost['written'][1]:,.0f} | {cost['written'][2]:.2f} worker |
+| Additional import support | {add[1]-cost['written'][0]-cost['paper'][0]:,.0f} | {(1-KERNEL_SHARE)*cost['imports'][1]:,.0f} | {cost['imports'][2]:.2f} worker |
+| Proofs still to write | {cost['paper'][0]:,.0f} | {(1-KERNEL_SHARE)*cost['paper'][1]:,.0f} | {cost['paper'][2]:.2f} worker |
+| Packaging option allowance, 40 B per file ceiling | {PACKAGING_BYTES:,} | already reflected | no credit |
 | Allocation for comparison only | 28,520,448 | 30,600 including export and replay | 10 per worker plus 4 shared |
 
-The [row tags](FullScope2752.md) cover {len(tags):,} steps including {counts['G']:,} guesses. The allocation is a target. The historical estimates below have narrower scope."""
+The [row tags](FullScope2752.md) cover {len(tags):,} steps including {counts['G']:,} guesses. Row CPU tags retain fully checked development costs. The submission forecast removes the provisional kernel share once. The allocation is a target. The historical estimates below have narrower scope."""
 
 
 def reach(root, steps):

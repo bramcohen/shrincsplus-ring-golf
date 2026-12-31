@@ -11,7 +11,7 @@ or validated pruned tree is claimed.
 
 ## Reading a row
 
-FS gives incremental bytes, build CPU seconds and a per-worker
+FS gives incremental bytes, fully checked development CPU seconds and a per-worker
 peak in GiB. Add the first two and take maxima for peaks. The
 last resource columns retain the older parent charges and
 alternatives. Do not add them again.
@@ -205,9 +205,23 @@ The low case assumes large obsolete support trees disappear.
 | Exclusive idle CPU s | 0 | 7144.63 | 15000 |
 | Paired build, serial phase, shared GiB | 17, 12, 2 | 19.924, 16, 4 | 23, 32, 6 |
 
-With build CPU T and phase fraction f, add fT twice to CPU.
-Elapsed seconds are (T + idle)/(2 × efficiency) + 2fT, allowing
-a serial export and a separate serial comparator replay.
+Use T for fully checked development build CPU, f for each serial
+phase fraction and k for the removable build kernel share. Under
+[W22.I20](NonceKernelCost2752.md) take k = 0.30 in all three
+scenarios pending the profiler pilots. Build CPU becomes (1 − k)T.
+Export and comparator replay each remain fT. The comparator checks
+the proofs once in the submission run. Wall seconds become
+((1 − k)T + idle)/(2 × efficiency) + 2fT. The launch and
+elaboration costs remain in the non-kernel remainder. FS tags
+and historical partial scenarios retain their original basis.
+
+Reserve 40000 B once across the packaged submission for 40 B per
+file at the entry cap. Insert the setting after ordinary imports
+in every submitted Lean file at packaging only. Development source
+and queue builds keep kernel checking for validation and axiom probes.
+A packaging build alone cannot establish acceptance. Complete fresh
+comparator replay is required and may expose errors late.
+
 The fractions are provisional pending profiling. Peak adds
 shared memory to the maximum of paired build, largest single
 worker and serial phase. An estimate above the hard cap describes

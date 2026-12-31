@@ -14,16 +14,16 @@ The 4,978 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 ## Resource totals
 
-This forecast covers the existing core and signer, additional written modules and imports, all outstanding proof rows, export and fresh kernel replay, with provisional minification applied once.
+This forecast covers the existing core and signer, additional written modules and imports, all outstanding proof rows, export and fresh kernel replay, with provisional minification applied once. Packaging defers kernel checking to comparator replay. The provisional 30% build reduction leaves export and replay costs unchanged.
 
 | Full submission | Central estimate (judgmental 90% range) | Limit | Central gap |
 |---|---:|---:|---:|
-| Source B | 70,090,507 (45,355,093–119,245,509) | 33,554,432 | +36,536,075 |
-| Build CPU s | 153,633 (118,019–247,943) | — | — |
+| Source B | 70,130,507 (45,395,093–119,285,509) | 33,554,432 | +36,576,075 |
+| Build CPU s | 107,543 (82,614–173,560) | — | — |
 | Export CPU s | 46,090 (17,703–247,943) | — | — |
 | Comparator replay CPU s | 46,090 (17,703–247,943) | — | — |
-| Total CPU s | 245,813 (153,425–743,829) | — | — |
-| Wall s on two CPUs | 181,501 (95,620–678,486) | 36,000 | +145,501 |
+| Total CPU s | 199,723 (118,019–669,446) | — | — |
+| Wall s on two CPUs | 155,895 (77,556–626,831) | 36,000 | +119,895 |
 | Peak GiB | 23.924 (19.000–38.000) | 24 | -0.076 |
 
 **Planning estimates only.** The ranges use common scenario assumptions, not measured coverage probabilities. Peak remains unresolved. See [rates, accounting and assumptions](FullScope2752.md).
@@ -31,15 +31,16 @@ This forecast covers the existing core and signer, additional written modules an
 | Scope | Source B | Build CPU s | Peak GiB and scope |
 |---|---:|---:|---|
 | Raw S plus four signer roots and allowance | 64,638,172 | — | — |
-| Existing modules after structural cuts, overlapping credits withheld | 46,911,215 | 141,772 | 23.924 group model |
+| Existing modules after structural cuts, overlapping credits withheld | 46,911,215 | 99,240 | 23.924 group model |
 | Minifier on existing modules, provisional | -14,552,927 | 0 credit | 0 credit |
-| Existing modules net | 32,358,288 | 141,772 | 23.924 group model |
-| Written outside the inventory, direct | 2,446,856 | 674 | 8.79 worker |
-| Additional import support | 32,486,806 | 9,705 | 14.45 worker |
-| Proofs still to write | 2,798,557 | 1,482 | 10.26 worker |
+| Existing modules net | 32,358,288 | 99,240 | 23.924 group model |
+| Written outside the inventory, direct | 2,446,856 | 472 | 8.79 worker |
+| Additional import support | 32,486,806 | 6,794 | 14.45 worker |
+| Proofs still to write | 2,798,557 | 1,038 | 10.26 worker |
+| Packaging option allowance, 40 B per file ceiling | 40,000 | already reflected | no credit |
 | Allocation for comparison only | 28,520,448 | 30,600 including export and replay | 10 per worker plus 4 shared |
 
-The [row tags](FullScope2752.md) cover 4,189 steps including 835 guesses. The allocation is a target. The historical estimates below have narrower scope.
+The [row tags](FullScope2752.md) cover 4,189 steps including 835 guesses. Row CPU tags retain fully checked development costs. The submission forecast removes the provisional kernel share once. The allocation is a target. The historical estimates below have narrower scope.
 
 ### Historical partial baseline
 
@@ -5817,7 +5818,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | WAS | Serial occupancy test on nine Product modules · conditional | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeAsync2752 d4804dbd1 |
 | W19.38 | Project active coordinates for Alias29Eval · checks only | neutral | 0 | 23000 | 0 | high | proposed | W19 · ReaderEvalProjection2752 4081a7be4 |
 | W21.68 | Reuse radius bills for 1 ≤ k ≤ 8 after W21.67 and RadiusRebuild · excludes k zero | neutral | 0 | 14000 | −75 | high | proposed | W21 · ReaderRadBill2752 abdfd5e4d |
-| W22.I20 | Defer build kernel check to required comparator replay · +40 B per enabled file, 1000-file ceiling · 30% build CPU sensitivity | buy-time | 0 | 40000 | −46089.90 | high | proposed | W22 · [NonceKernelCost2752](NonceKernelCost2752.md) · late replay failure risk · no measured credit |
+| W22.I20 | Defer build kernel check to required comparator replay · +40 B per enabled file, 1000-file ceiling · 30% build CPU sensitivity | buy-time | 0 | 40000 | −46089.90 | high | adopted | W22 · [NonceKernelCost2752](NonceKernelCost2752.md) · packaging only, late replay failure risk · included in forecast |
 | W22.I5 | Late small-module comparison with Mathlib · seven controls only · no credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceMathQueue2752 f6a031b9f |
 | WSF189 | Serial packing · 45 singletons and 144 ordinary bundles vs 517 | neutral | 0 | 59392 | −3083.2 | high | proposed | W20 · WholeEntries2752 86988742a |
 | W22.I6 | Eval direct import cut · zero bundled launches removed | neutral | 0 | 1026 | 0 | high | proposed | W22 · NonceMathDirect2752 d7fa60e36 · [central pass overlap](PassBalance2752.md) |
