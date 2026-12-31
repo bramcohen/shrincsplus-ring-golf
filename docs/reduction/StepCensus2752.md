@@ -1,16 +1,16 @@
 # Proof steps for security at 2,752 bytes
 
-**5091 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5094 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 315 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 304 steps at stages 0–3 still block it.
 
 **Run checks pending** 120 of 120 across 54 supplier and 66 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
-The 4,971 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
+The 4,974 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 315 |
+| Blocking steps | 0 | 0 | 0 | 304 |
 
 ## Resource totals
 
@@ -69,16 +69,16 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 120 | 120 |
-| 3 | Paper written | 315 | 0 | 315 |
-| 4 | Paper audited | 2430 | 0 | 2430 |
-| 5 | Lean written | 1437 | 0 | 1437 |
+| 3 | Paper written | 304 | 0 | 304 |
+| 4 | Paper audited | 2441 | 0 | 2441 |
+| 5 | Lean written | 1440 | 0 | 1440 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
 | Risk of restatement | Steps |
 |---|---:|
 | low | 2837 |
 | med | 1756 |
-| high | 498 |
+| high | 501 |
 
 ## Coverage by section
 
@@ -93,7 +93,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 4. Measure and lookup | 587 | 0 | 129 | 0 | 189 | 343 |
 | 5. Nonce, injection and verifier release | 672 | 0 | 218 | 4 | 2 | 500 |
 | 6. Retained, interior and late bills | 719 | 0 | 73 | 272 | 43 | 350 |
-| 7. Image and signer | 523 | 0 | 379 | 7 | 50 | 398 |
+| 7. Image and signer | 526 | 0 | 382 | 7 | 53 | 400 |
 | 8. Payment and ring read | 154 | 0 | 92 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
 | 10. Source size | 230 | 0 | 7 | 0 | 1 | 201 |
@@ -2439,24 +2439,24 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 4.7.2.2 | PM — identify physical T on D at fixed key and coin prefix, including unusable leaves | 4.7.2 | 3 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.2.3 | FF — specialize 4.3 to joint free words and suffix on each schedule class | 4.7.2 | 3 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderGridTransfer2752 §6 and ReaderMeasureProof2752 §4 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.3 | Instantiate all paid-hit and residual bounds with the assembled G and one set of charges | 4.7 | 3 | W21 | high | L | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.3.1 | hD0 — apply 4.4.1.1 to HitDQ with this Q and zavail | 4.7.3 | 3 | W21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.3.2 | hM — apply 4.4.1.2 to HitMid with this MData and hid | 4.7.3 | 3 | W21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.3.3 | hA — apply 4.4.1.3 to HitUp with this U | 4.7.3 | 3 | W21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.1 | hD0 — apply 4.4.1.1 to HitDQ with this Q and zavail | 4.7.3 | 4 | W21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.2 | hM — apply 4.4.1.2 to HitMid with this MData and hid | 4.7.3 | 4 | W21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.3 | hA — apply 4.4.1.3 to HitUp with this U | 4.7.3 | 4 | W21 | med | S | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.3.4 | eD — apply 4.4.3 to the physical D0 and H0 totals | 4.7.3 | 3 | W21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.3.5 | eM — apply 4.4.4 to physical middle counts and readerGamma times total Z | 4.7.3 | 3 | W21 | high | L | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.3.6 | eA — apply 4.4.5 to the physical A and Hu totals | 4.7.3 | 3 | W21 | high | M | ReaderGateSuppliers2752 §4 at 78aa485f9 + ReaderPopulationGates2752:172–194 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.3.7 | hI — transfer the physical launch total to the chosen auxiliary count on the same population | 4.7.3 | 3 | W21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (W22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd · NonceGridBounds2752 5c2f51105 with NonceGridBlock2752 b15134d40 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.3.8 | hK — use the physical aggregate with hI to obtain Inputs, then sum the resulting block inequalities for the auxiliary array | 4.7.3 | 3 | W21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (W22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd · NonceGridBounds2752 5c2f51105 with NonceGridBlock2752 b15134d40 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.3.9 | hL — apply 5.9 to the same pre-exchange population with off-mask zeros | 4.7.3 | 3 | W21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (W22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd · NonceGridBounds2752 5c2f51105 with NonceGridBlock2752 b15134d40 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.7 | hI — transfer the physical launch total to the chosen auxiliary count on the same population | 4.7.3 | 4 | W21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (W22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd · NonceGridBounds2752 5c2f51105 with NonceGridBlock2752 b15134d40 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.8 | hK — use the physical aggregate with hI to obtain Inputs, then sum the resulting block inequalities for the auxiliary array | 4.7.3 | 4 | W21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (W22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd · NonceGridBounds2752 5c2f51105 with NonceGridBlock2752 b15134d40 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.3.9 | hL — apply 5.9 to the same pre-exchange population with off-mask zeros | 4.7.3 | 4 | W21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (W22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd · NonceGridBounds2752 5c2f51105 with NonceGridBlock2752 b15134d40 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.4 | Realize the three transcription targets of ReaderMeasureProof2752 §6 even if split across files | 4.7 | 3 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.4.1 | ActiveMenu — supply projected replay, ancestry, cache induction and order-indexed menu laws | 4.7.4 | 3 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.4.2 | JointSpace — supply the eight-block partition, grouped tags and physical law of 4.7.2 | 4.7.4 | 3 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | proof | 0 | @4 | @4 | @4 | — |
 | 4.7.4.3 | LiveProof — supply weighted context counting and closure for all three live kinds | 4.7.4 | 3 | W21 | high | L | ReaderGateSuppliers2752 §3 at 78aa485f9 + ReaderMeasureProof2752 §§1–6 main 339386afd1 (target filename absent) | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.5 | Use block hKb and hε at the installed callers · exclude same-name aggregate wrappers | 4.7 | 3 | W21 | med | S | ReaderGateSuppliers2752 §1 at 78aa485f9 + ReaderGridPPop2752:38 and ReaderPopulationGates2752:129 main 339386afd1 · ReaderGateSuppliers2752 §5 dd42e9cdd | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.5.1 | Use the block signature at ReaderPopulation2752:287 with new Kc, no pointwise claim for line 146 | 4.7.5 | 3 | W21 | med | S | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (W22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd · NonceGridBounds2752 5c2f51105 with NonceGridBlock2752 b15134d40 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.5.2 | hε — use SignedRow.unusableMass on the expanded ready population | 4.7.5 | 3 | W21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (W22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd · NonceGridBounds2752 5c2f51105 with NonceGridBlock2752 b15134d40 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.5.3 | hKb — apply ReaderAllowance.row after replacing Kc in both launch and block bounds at line 287 | 4.7.5 | 3 | W21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (W22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd · NonceGridBounds2752 5c2f51105 with NonceGridBlock2752 b15134d40 | proof | 0 | @4 | @4 | @4 | — |
-| 4.7.5.4 | Exclude the aggregate-only variants on the block route, 22984 B gross only if both files present, zero S credit | 4.7.5 | 3 | W21 | med | S | ReaderGateSuppliers2752 §5 at dd42e9cdd + ReaderPopulation2752:146,287,372 main 339386afd1 | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.5 | Use block hKb and hε at the installed callers · exclude same-name aggregate wrappers | 4.7 | 4 | W21 | med | S | ReaderGateSuppliers2752 §1 at 78aa485f9 + ReaderGridPPop2752:38 and ReaderPopulationGates2752:129 main 339386afd1 · ReaderGateSuppliers2752 §5 dd42e9cdd · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.5.1 | Use the block signature at ReaderPopulation2752:287 with new Kc, no pointwise claim for line 146 | 4.7.5 | 4 | W21 | med | S | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (W22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd · NonceGridBounds2752 5c2f51105 with NonceGridBlock2752 b15134d40 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.5.2 | hε — use SignedRow.unusableMass on the expanded ready population | 4.7.5 | 4 | W21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (W22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd · NonceGridBounds2752 5c2f51105 with NonceGridBlock2752 b15134d40 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.5.3 | hKb — apply ReaderAllowance.row after replacing Kc in both launch and block bounds at line 287 | 4.7.5 | 4 | W21 | high | M | NonceGridBlock2752 b15134d40 + NonceGridBounds2752 5c2f51105 (W22) + ReaderGateSuppliers2752 §§4–5 dd42e9cdd · NonceGridBounds2752 5c2f51105 with NonceGridBlock2752 b15134d40 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
+| 4.7.5.4 | Exclude the aggregate-only variants on the block route, 22984 B gross only if both files present, zero S credit | 4.7.5 | 4 | W21 | med | S | ReaderGateSuppliers2752 §5 at dd42e9cdd + ReaderPopulation2752:146,287,372 main 339386afd1 · [BlockReview2752](BlockReview2752.md) | proof | 0 | @4 | @4 | @4 | — |
 
 ## 5. Nonce, injection and verifier release
 
@@ -4014,6 +4014,9 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 7.5.7 | Derive internal frame residue from both row bounds for the S11 owner supplier | 7.5 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 622738b4a SignLogA5InnerHeaders2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.7.1 | Supply the lower bound from child index two or three | 7.5.7 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 622738b4a SignLogA5ChildPair2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.7.2 | Supply the lower bound from deep index at least four | 7.5.7 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 622738b4a SignLogA5DescriptorMoves2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.8 | Recover ordered HT3 builder queries for the retained startup prefix | 7.5 | 5 | W2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.8.1 | Factor three abstract oracle binds before expanding a leaf walk step | 7.5.8 | 5 | W2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.8.2 | Combine the refresh and continuation trace with the final short group | 7.5.8 | 5 | W2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.6 | successful_sign_calls_of_boot proves at least 3217187 calls on each successful sign | 7 | 5 | W2 | med | L | bramcohen/astra-w17-owner-rows 7861ba0a8 SignCallFloor2752.lean | proof | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.6.1 | Supply boot by physicalBootGoal from bootOfBatch | 7.6 | 5 | W2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | proof | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.6.1.1 | installedBatchInsertion specializes batchOccupied to every in-range batch index | 7.6.1 | 5 | W2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | proof | — | @G7.3 | @G7.3 | @G7.3 | — |
@@ -5342,7 +5345,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 389 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 394 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5601,6 +5604,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | T6.2.3.1-1 | strict pair ceilings | buy | −6285115/1048576 | +4096 | +2 | low | proposed | W17 · step 6.2.3.1 · [InteriorJointClosure2752](InteriorJointClosure2752.md) §4.4, [InteriorJointReview2752](InteriorJointReview2752.md), bramcohen/astra-w20-census ef5f15b29 AuditInteriorCertificates2752 |
 | T6.2.3.2-1 | drop splits instead of binary profile | neutral | 0 | 0 | −13.65260 | med | proposed | W17 · step 6.2.3.2 · bramcohen/astra-w17-census 67f707f2a InteriorDropBands2752 (trade), bramcohen/astra-w17-census 23ed56d2e LowBillTrades2752 (scenario), [InteriorJointClosure2752](InteriorJointClosure2752.md) §4.4, [InteriorJointReview2752](InteriorJointReview2752.md), bramcohen/astra-w20-census ef5f15b29 AuditInteriorCertificates2752 |
 | T7.5.7-1 | internal header and both applications 622738b4a | neutral | 0 | +48 | 0 | med | proposed | W2 · step 7.5.7 · bramcohen/w2-a5-integrate 622738b4a SignLogA5InnerHeaders2752.lean |
+| T7.5.8-1 | attempted memory repair after interpreter failure bbbcaa9d3 | neutral | 0 | +971 | 0 | high | proposed | W2 · step 7.5.8 · bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean |
 | T7.6.1-1 | project weaker HT3 walk proofs from event witnesses, high risk 27433c21f | neutral | 0 | −27879 | 0 | med | proposed | W2 · step 7.6.1 · bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean |
 | T7.6.4-1 | extract CallTrace.of_run once with 1.4, medium risk f0f84c77e | neutral | 0 | −20414 | 0 | med | proposed | W2 · step 7.6.4 · bramcohen/astra-w17-owner-rows 7861ba0a8 SignCallFloor2752.lean |
 | T7.8.5.5-1 | exact row runs and endpoint checks, scenario at 3e8401093 | neutral | 0 | −2144396 | −39 | high | proposed | W2 · step 7.8.5.5 · bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md · bramcohen/astra-w20-census ceb1764bb AuditSignerHigh2752.md |
@@ -5734,8 +5738,12 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W17.K4 | Five parallel populations · single donor sensitivity | neutral | 0 | 19000 | −25.779 | high | proposed | W17 · LowBillKernel2752 6216bd8de |
 | W17.KP | Rank projected low bill suppliers · no time credit | neutral | 0 | 0 | 0 | high | proposed | W17 · LowBillProjected2752 1f26e61a0 |
 | W19.34 | SmallV terminal literals outside W19.33 | neutral | 0 | −18000 | 3 | low | proposed | W19 · ReaderSmallTerminal2752 03a952513 |
-| WPT670 | Prune 101 Product vertices · 670 launches vs 517 · requires seven consumer rewrites | neutral | 0 | 59392 | 1438.2 | high | proposed | W20 · WholePrune2752 b3fa1a481 |
-| WPT675 | Prune 101 Product vertices · 675 launches vs 517 · requires seven consumer rewrites | neutral | 0 | 59392 | 1485.2 | high | proposed | W20 · WholePrune2752 b3fa1a481 |
-| WPT683 | Prune 101 Product vertices · 683 launches vs 517 · requires seven consumer rewrites | neutral | 0 | 59392 | 1560.4 | high | proposed | W20 · WholePrune2752 b3fa1a481 |
-| WPT699 | Prune 101 Product vertices · 699 launches vs 517 · requires seven consumer rewrites | neutral | 0 | 59392 | 1710.8 | high | proposed | W20 · WholePrune2752 b3fa1a481 |
-| WPT710 | Prune 101 Product vertices · 710 launches vs 517 · requires seven consumer rewrites | neutral | 0 | 59392 | 1814.2 | high | rejected | W20 · WholePrune2752 b3fa1a481 |
+| WPT670 | Prune 101 Product vertices · 670 launches vs 517 · requires seven consumer rewrites | neutral | 0 | 59392 | 1438.2 | high | rejected | W20 · WholePrune2752 b3fa1a481 · WholeIsolated2752 b5249597a |
+| WPT675 | Prune 101 Product vertices · 675 launches vs 517 · requires seven consumer rewrites | neutral | 0 | 59392 | 1485.2 | high | rejected | W20 · WholePrune2752 b3fa1a481 · WholeIsolated2752 b5249597a |
+| WPT683 | Prune 101 Product vertices · 683 launches vs 517 · requires seven consumer rewrites | neutral | 0 | 59392 | 1560.4 | high | rejected | W20 · WholePrune2752 b3fa1a481 · WholeIsolated2752 b5249597a |
+| WPT699 | Prune 101 Product vertices · 699 launches vs 517 · requires seven consumer rewrites | neutral | 0 | 59392 | 1710.8 | high | rejected | W20 · WholePrune2752 b3fa1a481 · WholeIsolated2752 b5249597a |
+| WPT710 | Prune 101 Product vertices · 710 launches vs 517 · requires seven consumer rewrites | neutral | 0 | 59392 | 1814.2 | high | rejected | W20 · WholePrune2752 b3fa1a481 · WholeIsolated2752 b5249597a |
+| WPI | Six forced solos exclude five fixed WPT plans | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeIsolated2752 b5249597a |
+| W17.FH | Front histogram replaces K2 only when aggregate trees charged | neutral | 0 | −63880 | −16.132 | high | proposed | W17 · FrontHistogram2752 622f680e4 |
+| W22.I3 | Narrow seven Mathlib imports · sensitivity on Trim.670 | neutral | 0 | 8000 | −353.51 | high | proposed | W22 · NonceTimeExternal2752 0a92e9c62 |
+| W19.35 | Alias29MEval coordinate cancellations · excludes W21.46 list bridges | neutral | 0 | 18000 | 0 | medium | proposed | W19 · ReaderMarkSupport2752 175300af5 |

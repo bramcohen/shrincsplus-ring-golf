@@ -196,3 +196,9 @@ at b3fa1a481 deletes 101 zero-body vertices and changes the floor to
 662 under seven consumer rewrites. With the same other hypotheses the
 ceiling then rises by 39 × 9.40 to 5214.524796 seconds, still below
 0.634 per untimed module. At 670 launches it is 5139.324796 seconds.
+
+For the specific Trim.670 partition WholeIsolated2752 at b5249597a
+raises forced idle to 5935.87 s. Using that displayed rounded figure
+reduces the 670-launch allowance to about 3897.37 seconds. Even
+flat pricing needs 4772.24. This stronger test depends on fixed
+bundles and their precedence edges.

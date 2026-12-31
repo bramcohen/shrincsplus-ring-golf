@@ -652,6 +652,7 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 7 | Assemble the reader and companion certificate from the installed signer fields | — | @G7 | @G7 | @G7 | — |
 | 7.1.1.2 | Compute the selected signing image from SignLogImage2752 and SignLogCode2752 | — | @G7.3 | @G7.3 | @G7.3 | spend · 0 μG / −0 s / −37041 B · share identical signer code blocks after zero trimming, medium risk bf403d3e7 |
 | 7.5.7 | Derive internal frame residue from both row bounds for the S11 owner supplier | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +48 B · internal header and both applications 622738b4a |
+| 7.5.8 | Recover ordered HT3 builder queries for the retained startup prefix | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +971 B · attempted memory repair after interpreter failure bbbcaa9d3 |
 | 7.6.1 | Supply boot by physicalBootGoal from bootOfBatch | — | @G7.3 | @G7.3 | @G7.3 | spend · 0 μG / −0 s / −27879 B · project weaker HT3 walk proofs from event witnesses, high risk 27433c21f |
 | 7.6.4 | exec_floor adds the startup and scan lower bounds | — | @G7.3 | @G7.3 | @G7.3 | spend · 0 μG / −0 s / −20414 B · extract CallTrace.of_run once with 1.4, medium risk f0f84c77e |
 | 7.8.5.5 | Bound the actual fresh charge by the HT2 account using all four conditional laws | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −39 s / −2144396 B · exact row runs and endpoint checks, scenario at 3e8401093 |
