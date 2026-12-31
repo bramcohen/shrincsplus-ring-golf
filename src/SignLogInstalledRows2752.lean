@@ -86,8 +86,10 @@ def active (work : Installed sk m) (cover : LogCapTail.Covers D)
     LogCapTail.ActiveCappedRows sub visit S sk m μ D where
   first i _ fs x _ ready a p sel k _ w := by
     let s := initialState sub .sign (sk,m)
-    obtain ⟨r,top,mark⟩ := paint_pair (sk := sk) (μ := μ) (u := x.1) s fs w ready.2.2
-    have pick : Digest.pick (Signer.TopTokens.mark r) a = some p := by
+    have pp := paint_pair (sk := sk) (μ := μ) (u := x.1) s fs w ready.2.2
+    have top := pp.choose_spec.1
+    have mark := pp.choose_spec.2
+    have pick : Digest.pick (Signer.TopTokens.mark pp.choose) a = some p := by
       rw [mark]
       exact (selectPhys_some sel).1
     exact (price work cover one top pick s (LogCapPrefix.remFuel i) x k).pass
