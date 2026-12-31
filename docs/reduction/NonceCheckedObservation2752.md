@@ -88,3 +88,37 @@ checkedReplay with the answer equality on the left allowed set
 and this transport. The raw result has no dependency on this
 validation. The full answers remain to be supplied by the
 installation comparison.
+
+## Focused input
+
+In Count.Ordered implement ReaderNormalizedStart2752 §2 on the
+full ordinary hash before taking the decision. Use
+
+~~~lean
+def canonical (p : P) : Zeros p := fun _ => (0,0)
+def lowAt (p : P) (q : Query) :=
+  ∃ r : Ring, r.p = widen (packed p) ∧ (r.row = 0 ∨ r.degree.val < 7) ∧ q = ringQuery r
+
+def focused (p : P) (z : Zeros p) (h : Hash) : Hash := fun q =>
+  if e : ∃ j, ringQuery (packets p (canonical p) j) = q then
+    h (ringQuery (packets p z e.choose))
+  else if publicAt p q ∨ lowAt p q then h q else 0
+~~~
+
+The first test has a unique index by ring_inj and injectivity
+of packets. A quarter has row one and degree seven, so cannot be
+low. A ring has low byte 231 by ring_low and Ring.bound, whereas
+a direct query has low byte zero or four. Thus the focused hash
+has exactly the genuine full quarter answers at canonical packets
+and the original full public and low answers. All other entries
+are zero by construction. Use leafLabels with the low comparison
+and substitute the full tuple to get vectorAt equality at every
+rank. No relation between different installations is used here.
+
+Under Attached, Keeps, bank inclusion, DirectGate.Fixed, inactivity
+and RecordsLeaf, rewrite physicalZeros by actualZeros and the
+quarter equation. Compare focused functions pointwise. At the
+canonical test use inactiveQuarter, at public use DirectGate.read,
+at low use readRecorded with inRecord and RecordsLeaf, and otherwise
+use reflexivity. Equality of inputs works even for absent,
+unsuccessful or rejected observations.
