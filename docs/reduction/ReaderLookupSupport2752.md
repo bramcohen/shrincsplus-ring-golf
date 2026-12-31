@@ -199,3 +199,59 @@ miss path. In the some case the equality is the required pair
 identity. Pass this successful equation to orderWitness's order
 supplier, topAgreement and the output proof in §2. This avoids
 assuming success on a usable row where no sign is issued.
+
+## 5. Remaining two-trial checks and the row interface
+
+Here are the proof searches that the supplier comparisons require.
+They are approaches, with the following premises still open.
+
+1. For an active representative take the selected Shot from
+   OnSupport at the ordinary place, with E holding for that record.
+   On the actual hash force the chosen place at the first banked
+   payment by firstPaidAt. Compare the recorded upper result with
+   that forced payment. The E witness must carry a successful
+   upper prefix compatible with this ordinary record. In particular
+   it must certify availability of its successful calls, not just
+   an implication conditioned on a second success. Otherwise the
+   argument cannot start. Compare builders, then transfer each
+   successful search to obtain the same terminal owner carry.
+   Compare the two owner runs up to the first different demand.
+   At a common cold demand the successful left run supplies a
+   present rank. Its reply is prescribed at the physical address
+   for this place, hence the right run has the required projection
+   even before its success is known. For warm demands use the
+   earlier paired miss. Continue through retries, then use the
+   common selected status. This is the one-sided version of the
+   intersection argument. Agreement restricted to two successful
+   traces cannot establish the existence of the second success.
+2. For equal secrets and different messages compare the two
+   Returned.trace prefixes with their own treeState starts.
+   At the common leaf index k = HT3.sibling p.2.2.2.val 0 use
+   HT3.sibling_bounds and the two SavedPath.Data.saved equations
+   to reduce label equality to the two low/high source words of
+   SaveTop.source. This is the proof of savedLabel with distinct
+   trees and an explicit equality of their source words. Prove
+   the latter by comparing the leaf arrays from beforeTip and
+   the selected scan path. The secret buffer agrees, common
+   trace packets avoid tag 3, and the scan must preserve the
+   compared slots. It is insufficient to equate chosenPair alone.
+   For different keys one needs common triples from the exposed
+   upper supplier instead of secret-buffer equality.
+3. heapAllowed in SignLogA5Packets2752 gives permitted, hence
+   avoidance of tag 3 for the same-key comparison. For different
+   keys this fact alone does not imply equality. Use a finer
+   invariant on **finish** requests, tracing each offer back to
+   its one-block header with low byte 4. Apply DirectGate.offer
+   and DirectGate.read on both sides with Fixed, Attached, Keeps,
+   common ordinary reply and domain inclusion. Separate build
+   requests, where the supplier compares stored triples instead.
+   Do not assume heapAllowed implies the offer header condition.
+4. For the row test, project Ut₀, Us₀, Ub₀ and Uo₀ at the same
+   Calls value. Expand the nested Step.prev in suffix and branch.
+   The two tree indices are s₁ + 512s₂ and
+   b₁ + 1024(b₂ + 512b₃). Compute the owner carry by mapping
+   outCarry over rec0 and taking the default zero on none.
+   Project nb through nb_install. This handles the row definitions
+   in Uniform2752ReaderRowsLog. Matching the actual normalized
+   owner entry, retry and every common request to that Calls
+   value still uses the R1 and R3 suppliers.
