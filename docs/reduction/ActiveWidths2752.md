@@ -12,7 +12,7 @@ theorem widthBatch_sound (h : widthBatch = true) : WalkNumerators
 ```
 
 For fixed t, keep the same ledger, tables, protected weights and
-source cuts in all five equalities. Rewrite finalUnion to scanUnion,
+source cuts in all six equalities. Rewrite finalUnion to scanUnion,
 then selectedUnion, adaptiveUnion, laneUnion and shiftUnion, then
 apply shiftUnion_eq. This is exactly the input to checkWidths by
 the definition of separateWalk. The existing checkWidths_iff extracts

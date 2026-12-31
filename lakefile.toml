@@ -5432,6 +5432,7 @@ globs = [
   "SmallMoment",
   "SmallStep",
   "SmallWindow",
+  "SourceActiveWidths2752",
   "SourceAdaptive2752",
   "SourceAdaptiveBundle2752",
   "SourceAdaptiveCertificate2752",
