@@ -152,3 +152,16 @@ The roots here are target modules with no direct import from another
 target in that port. Each list went to the build queue under porthigh21
 or portsmall21. These are static results pending build and axiom reports.
 There is no incremental resource claim.
+
+### Axiom probe coverage
+
+For the newly added files, compare the column-one theorem and lemma names
+with the same files' axiom print commands. High has 901 such declarations
+and 877 commands. The 24 remaining names belong to Boundary, Budget, Caps,
+Menu, Probe, Starts and Terminal in the PairedHigh family. The separate
+probe child e2353d8a64ca659e95b9d75072074f1bd64cf9a1 supplies those
+commands in Uniform2754PairedHighAxiomProbe. It leaves the port sources
+untouched. The replacement submission porthigh21ax includes all 31
+original roots and that probe. The original porthigh21 was withdrawn.
+Small has 141 such declarations and 141 matching commands. This inventory
+counts commands and leaves actual axiom lists to queue output.
