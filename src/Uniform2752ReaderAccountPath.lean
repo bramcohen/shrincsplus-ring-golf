@@ -1,4 +1,4 @@
-import ReaderPath2752
+import ReaderPathPop2752
 import Uniform2752ReaderAccountTotals
 
 /-! Use the concrete account on the R10 path. The common service
@@ -77,7 +77,11 @@ theorem account_path {Ω₀ : Type} [Fintype Ω₀] (Us : Ω₀ → Prop) (N : �
         ((Fintype.card Ω₀ : ℚ) * (2^128 * 2^128)) * launchDelta ε +
         ((Fintype.card Ω₀ : ℚ) * (2^128 * 2^128)) * (6 * N * Short2755.Windows.floorQ^2) := by
   let seeds := fun ω : {ω // Us ω} => J (states (xx ω) (pp ω) (tt ω) N)
-  exact installedPath2752 Us N pg X x1 hh pp tt xx Keep I L η InputEvent P y
+  have c128 : ((2^128 : ℕ) : ℚ) = 2^128 := by norm_num
+  have hi := hI_pop_of_blocks (2^128) I Kc hIb
+  have hl := hL_pop_of_blocks (2^128) N L hLb
+  rw [c128] at hi hl
+  exact installedPath2752_pop Us N pg X x1 hh pp tt xx Keep I L η InputEvent P y
     (fun ω a s => (acc ω a s).D0) (fun ω a s => (acc ω a s).M)
     (fun ω a s => (acc ω a s).A) (fun ω a s => (acc ω a s).H0)
     (fun ω a s => (acc ω a s).Z) (fun ω a s => (acc ω a s).Hu)
@@ -87,7 +91,8 @@ theorem account_path {Ω₀ : Type} [Fintype Ω₀] (Us : Ω₀ → Prop) (N : �
     (fun ω a s => (nn ω a s).1) (fun ω a s => (nn ω a s).2.1)
     (fun ω a s => (nn ω a s).2.2.1) (fun ω a s => (nn ω a s).2.2.2.1)
     (ReaderService.Account.shared_nn Us seeds)
-    eD eM eA (ReaderService.Account.shared_budget Us seeds acc T nn hJ paid) hε hIb hKb hLb
+    eD eM eA (ReaderService.Account.shared_budget Us seeds acc T nn hJ paid) hε hi hKb hl
 
+#print axioms account_path
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed

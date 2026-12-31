@@ -1,27 +1,6 @@
 import ReaderGrid2752
 
-/-! R9 residual bounds (`PlayerResidual2752.md` §§3–6, `ReaderGuards2752.md` §4,
-`Uniform2754WorkerThreeReaderLinks.md` §§3–5, `Uniform2754WorkerThreeNonceRisk.md` §1).
-
-* `hitMid_iff_mid`, `ind_hitMid_le_middleCount`: `HitMid` of `ReaderGrid2752` is `Mid` of
-  `Uniform2752PlayerResidual`, and on usable copies `ind (∃ i < N, HitMid … i) ≤ middleCount … N`,
-  discharging `hM` at `M = middleCount`.
-* `hKb` (`kc_unusable_le`, `kc_usable_le`, `hKb_of_markers`): per-exterior projected-marker bound
-  `119808 * ∑ Kc ≤ ∑ star + 119808 * ∑ M + 3115008 * 2^40 * H^2 * ind (¬ Us ω)`, from the
-  `(2^40, 26)` sign/launch injection off usability and the disjoint `3115008`-`Star` interval +
-  injective `Mid`-slot partition on usability.
-* `hLb` (`card_target2_le`, `card_target3_le`, `linked_scalar_bound`, `tape_linked_sum`, `hL_of_tapes`):
-  exact 256-bit target cardinalities (`h₂ = 4m`, `h₃ = 5f + 6f²`), adaptive `Equiv.piSplitAt`
-  filtration bounds on `Tp N` covering fresh nonterminal target matches and all four out-of-order
-  2-stage and 3-stage cases (`v < u`, `w < v`, `v < w < u`, `v < u < w`) without a third time
-  factor, proving `N f² + C(N, 2) f² (h₂ + 3h₃) ≤ 6 N f²` for `N ≤ 2^127`.
-* `hIb` (`hI_of_vp_fibers`): `V_p`-deletion projection integration over places `p` outside a bad set
-  of density `≤ 2⁻¹⁵⁰⁰` with conditional repeat rate `≤ 119808 · floorQ`.
-* `installedPath2752_pop`, `installedPath2752_gates_pop`: `installedPath2752` /
-  `installedPath2752_gates` consuming the population-summed `hI_pop` and `hL_pop` (where the tape
-  `d` and `V_p` vary across `Ω₀`, as in `ReaderGuards2752.md` §4 and `residual_sum`) alongside
-  per-exterior `hKb`, yielding the identical `GridBounds.path` conclusion.
--/
+/-! Shared support for the population reader path. -/
 
 set_option autoImplicit false
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
@@ -42,7 +21,7 @@ set_option exponentiation.threshold 550
 
 variable {sz : Sizes} {K : Type}
 
-/-! ### `HitMid` vs `middleCount` -/
+/-! Shared support for the population reader path. -/
 
 theorem hitMid_iff_mid (Δ : Deep sz K) (x : K × Coord → Label) {n : ℕ} (t : Raw sz Bool)
     (d : Tp n) {V : Type} (M : MData V) (hid : History sz → V → Prop) (i : ℕ) :
@@ -71,7 +50,7 @@ theorem ind_hitMid_le_middleCount (Δ : Deep sz K) (x : K × Coord → Label) {N
     rw [if_neg h]
     exact sum_nonneg fun j _ => ind_nn _
 
-/-! ### Marker count bound `hKb` (PlayerResidual §3) -/
+/-! Shared support for the population reader path. -/
 
 def kcOf {P : Type} [Fintype P] (Pp : P → Prop) : ℚ :=
   ∑ p : P, ind (Pp p)
@@ -190,7 +169,7 @@ theorem hKb_of_markers {Ω₀ P : Type} [Fintype P] {H : ℕ} (Us : Ω₀ → Pr
     have hm : 0 ≤ ∑ a, ∑ s, M ω a s := sum_nonneg fun a _ => sum_nonneg fun s _ => m0 ω a s
     linarith
 
-/-! ### Linked-exception bound `hLb` (PlayerResidual §5 & ReaderLinks §§3–5) -/
+/-! Shared support for the population reader path. -/
 
 def h2_2752 : ℚ := 4 * readerM
 def h3_2752 : ℚ := 5 * Short2755.Windows.floorQ + 6 * Short2755.Windows.floorQ^2
@@ -513,7 +492,7 @@ theorem hL_of_tapes {Ω₀ E₀ : Type} [Fintype Ω₀] [Fintype E₀] {H N : �
         simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, hcard]
         ring
 
-/-! ### Inactive-issue launch bound `hIb` via `V_p`-deletion fibers (PlayerResidual §4, NonceRisk §1) -/
+/-! Shared support for the population reader path. -/
 
 set_option exponentiation.threshold 1600 in
 theorem hI_of_vp_fibers {Z P : Type} [Fintype Z] [Fintype P]
@@ -585,7 +564,7 @@ theorem hI_of_vp_fibers {Z P : Type} [Fintype Z] [Fintype P]
         rw [← mul_sum, sum_comm]
         rfl
 
-/-! ### Population-summed residual and grid path theorems (`ReaderGuards2752.md` §4) -/
+/-! Shared support for the population reader path. -/
 
 set_option exponentiation.threshold 1600 in
 theorem residual_pop {Ω₀ : Type} [Fintype Ω₀] (H : ℕ) (Us : Ω₀ → Prop)
@@ -617,150 +596,6 @@ theorem residual_pop {Ω₀ : Type} [Fintype Ω₀] (H : ℕ) (Us : Ω₀ → Pr
     linarith
   · linarith
 
-set_option exponentiation.threshold 1600 in
-/-- `installedPath2752_gates` consuming population-summed `hI_pop` and `hL_pop` + per-`ω` `hKb`,
-outputting the identical `GridBounds.path` bound. -/
-theorem installedPath2752_gates_pop {V : Type} {Ω₀ : Type} [Fintype Ω₀] (Us : Ω₀ → Prop) (N : ℕ)
-    (pg : Programs sz)
-    (X : Ω₀ → Fin (2^128) → Fin (2^128) → ℚ) (x1 : ∀ ω a s, X ω a s ≤ 1)
-    (Δω : {ω // Us ω} → Deep sz K) (dω : {ω // Us ω} → Tp N) (tω : {ω // Us ω} → Raw sz Bool)
-    (xω : {ω // Us ω} → K × Coord → Label)
-    (G : {ω // Us ω} → Fin (2^128) → Fin (2^128) → ReaderGateOff sz K V)
-    (hΔ : ∀ ω a s, (G ω a s).Δ = Δω ω) (hk : ∀ ω a s, (G ω a s).sk = key a s)
-    (Keep I L η : Ω₀ → Fin (2^128) → Fin (2^128) → Prop)
-    (P : _root_.Alias29.U2754.DigestP.Point) (y : _root_.Alias29.U2754.Digest.Answer)
-    (Active Fits : {ω // Us ω} → Fin (2^128) → Fin (2^128) → ℕ → Prop)
-    (xsA : {ω // Us ω} → Fin (2^128) → Fin (2^128) → List _root_.Alias29.U2754.Digest.Answer)
-    (yA : {ω // Us ω} → Fin (2^128) → Fin (2^128) → _root_.Alias29.U2754.Digest.Answer)
-    (D0 M A H0 Z Hu T Kc star : Ω₀ → Fin (2^128) → Fin (2^128) → ℚ) (Jx : Ω₀ → ℚ) (ε : ℚ)
-    (hX : ∀ (ω : {ω // Us ω}) a s, X ω.1 a s ≤ ind (Keep ω.1 a s))
-    (lastWriter : ∀ (ω : {ω // Us ω}) a s, Keep ω.1 a s →
-      ¬ IGen (key a s) (gridService Δω dω ω) (tω ω) (xω ω) N →
-      (¬ ∃ j < N, gridIE Δω dω tω xω G ω a s j) →
-      ∀ i < N, real pg (key a s) (gridDest Δω dω tω xω G ω a s) (gridService Δω dω ω) (tω ω) i =
-          Run (gridService Δω dω ω) (tω ω) (xω ω) i →
-        IsSign (gridService Δω dω ω) (tω ω) (xω ω) i → Active ω a s i →
-        ¬ Diff pg (key a s) (gridDest Δω dω tω xω G ω a s) (gridService Δω dω ω) (tω ω) (xω ω)
-          (Run (gridService Δω dω ω) (tω ω) (xω ω) i))
-    (fits : ∀ (ω : {ω // Us ω}) a s, Keep ω.1 a s →
-      ¬ IGen (key a s) (gridService Δω dω ω) (tω ω) (xω ω) N →
-      (¬ ∃ j < N, gridIE Δω dω tω xω G ω a s j) →
-      ∀ i < N, IsSign (gridService Δω dω ω) (tω ω) (xω ω) i → Fits ω a s i)
-    (hIL : ∀ (ω : {ω // Us ω}) a s, ILaunch pg (key a s) (gridDest Δω dω tω xω G ω a s)
-      (gridService Δω dω ω) (tω ω) (xω ω) N (gridIE Δω dω tω xω G ω a s) (Active ω a s)
-      (Fits ω a s) → I ω.1 a s)
-    (so : ∀ (ω : {ω // Us ω}) a s, StepsOff pg (key a s) (gridDest Δω dω tω xω G ω a s)
-      (gridService Δω dω ω) (tω ω) (xω ω) (fun _ => 1) (Keep ω.1 a s) (gridIE Δω dω tω xω G ω a s)
-      (IGen (key a s) (gridService Δω dω ω) (tω ω) (xω ω) N) False (I ω.1 a s ∨ L ω.1 a s) False
-      (η ω.1 a s) P (xsA ω a s) (yA ω a s) N)
-    (signal : ∀ (ω : {ω // Us ω}) a s, Keep ω.1 a s →
-      ¬ IGen (key a s) (gridService Δω dω ω) (tω ω) (xω ω) N →
-      (¬ ∃ j < N, gridIE Δω dω tω xω G ω a s j) →
-      (∀ i ≤ N, real pg (key a s) (gridDest Δω dω tω xω G ω a s) (gridService Δω dω ω) (tω ω) i =
-          Run (gridService Δω dω ω) (tω ω) (xω ω) i) →
-      Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P.event P (xsA ω a s) (yA ω a s) →
-      η ω.1 a s)
-    (hD0 : ∀ (ω : {ω // Us ω}) a s,
-      ind (∃ i < N, HitDQ (Δω ω) (xω ω) (tω ω) (dω ω) (G ω a s).Q (G ω a s).zavail i) ≤ D0 ω.1 a s)
-    (hM : ∀ (ω : {ω // Us ω}) a s,
-      ind (∃ i < N, HitMid (Δω ω) (xω ω) (tω ω) (dω ω) (G ω a s).M (G ω a s).hid i) ≤ M ω.1 a s)
-    (hA : ∀ (ω : {ω // Us ω}) a s,
-      ind (∃ i < N, HitUp (Δω ω) (xω ω) (tω ω) (dω ω) (G ω a s).U i) ≤ A ω.1 a s)
-    (hJ : ∀ ω : {ω // Us ω},
-      (J (states (xω ω) (gridService Δω dω ω) (tω ω) N) : ℚ) ≤ Jx ω.1)
-    (d0 : ∀ ω a s, 0 ≤ D0 ω a s) (m0 : ∀ ω a s, 0 ≤ M ω a s) (a0 : ∀ ω a s, 0 ≤ A ω a s)
-    (z0 : ∀ ω a s, 0 ≤ Z ω a s) (j0 : ∀ ω, 0 ≤ Jx ω)
-    (eD : (∑ ω, ∑ a, ∑ s, D0 ω a s) ≤ ∑ ω, ∑ a, ∑ s, H0 ω a s)
-    (eM : (∑ ω, ∑ a, ∑ s, M ω a s) ≤ readerGamma * ∑ ω, ∑ a, ∑ s, Z ω a s)
-    (eA : (∑ ω, ∑ a, ∑ s, A ω a s) ≤ ∑ ω, ∑ a, ∑ s, Hu ω a s)
-    (budget : ∀ ω a s, Short2755.Windows.floorQ * Jx ω + H0 ω a s + readerGamma' * Z ω a s +
-      Hu ω a s + Short2755.Windows.floorQ * star ω a s ≤ T ω a s)
-    (hε : (Fintype.card {ω // ¬ Us ω} : ℚ) = ε * Fintype.card Ω₀)
-    (hI_pop : (∑ ω, ∑ a, ∑ s, ind (I ω a s)) ≤
-      ((Fintype.card Ω₀ : ℚ) * (2^128 * 2^128)) / 2^1500 +
-        119808 * Short2755.Windows.floorQ * ∑ ω, ∑ a, ∑ s, Kc ω a s)
-    (hKb : ∀ ω, 119808 * (∑ a, ∑ s, Kc ω a s) ≤ (∑ a, ∑ s, star ω a s) +
-      119808 * (∑ a, ∑ s, M ω a s) +
-        3115008 * 2^40 * ((2^128 : ℕ) * (2^128 : ℕ) : ℚ) * ind (¬ Us ω))
-    (hL_pop : (∑ ω, ∑ a, ∑ s, ind (L ω a s)) ≤
-      ((Fintype.card Ω₀ : ℚ) * (2^128 * 2^128)) * (6 * N * Short2755.Windows.floorQ^2)) :
-    (∑ ω, ∑ a, ∑ s, X ω a s) ≤
-      (Fintype.card {ω // ¬ Us ω} : ℚ) * (2^128 * 2^128) +
-        (∑ ω, ∑ a, ∑ s, (T ω a s + ind (η ω a s))) +
-        ((Fintype.card Ω₀ : ℚ) * (2^128 * 2^128)) * launchDelta ε +
-        ((Fintype.card Ω₀ : ℚ) * (2^128 * 2^128)) * (6 * N * Short2755.Windows.floorQ^2) := by
-  have c128 : ((2^128 : ℕ) : ℚ) = 2^128 := by norm_num
-  have A1 : (∑ ω, ∑ a, ∑ s, X ω a s) ≤ (∑ ω : {ω // Us ω}, ∑ a, ∑ s, X ω.1 a s) +
-      (Fintype.card {ω // ¬ Us ω} : ℚ) * (2^128 * 2^128) := by
-    have := usable_split Us (2^128) X x1
-    rwa [c128] at this
-  have A2 : (∑ ω : {ω // Us ω}, ∑ a, ∑ s, X ω.1 a s) ≤
-      ∑ ω : {ω // Us ω}, ∑ a, ∑ s, ind (Keep ω.1 a s) :=
-    sum_le_sum fun ω _ => sum_le_sum fun a _ => sum_le_sum fun s _ => hX ω a s
-  have split : ∀ (ω : {ω // Us ω}) a s, SignSplitKG pg (key a s) (gridDest Δω dω tω xω G ω a s)
-      (gridService Δω dω ω) (tω ω) (xω ω) (fun _ => 1) (Keep ω.1 a s) (gridIE Δω dω tω xω G ω a s)
-      (I ω.1 a s) False N := fun ω a s =>
-    signSplitKG_mono _ _ _ _ _ _ _ _ _ N (hIL ω a s)
-      (signSplitKG_launch pg (key a s) _ _ (tω ω) (xω ω) N _ _ (Active ω a s) (Fits ω a s)
-        (lastWriter ω a s) (fits ω a s))
-  have descent : ∀ (ω : {ω // Us ω}) a s, DescentK pg (key a s) (gridDest Δω dω tω xω G ω a s)
-      (gridService Δω dω ω) (tω ω) (xω ω) (fun _ => 1) (Keep ω.1 a s) (gridIE Δω dω tω xω G ω a s)
-      (IGen (key a s) (gridService Δω dω ω) (tω ω) (xω ω) N) False (I ω.1 a s ∨ L ω.1 a s) False
-      (η ω.1 a s) P [] y N := fun ω a s =>
-    descentK_reader pg (key a s) _ _ (tω ω) (xω ω) N _ _ _ _ _ P (xsA ω a s) (yA ω a s) y
-      (so ω a s) (signal ω a s)
-  have cnt : ∀ (ω : {ω // Us ω}) a s,
-      ind (∃ i < N, gridIE Δω dω tω xω G ω a s i) ≤ D0 ω.1 a s + M ω.1 a s + A ω.1 a s := by
-    intro ω a s
-    have c := cnt_four (Δω ω) (xω ω) (tω ω) (dω ω) (G ω a s).U (G ω a s).R (G ω a s).Q
-      (G ω a s).zavail (G ω a s).M (G ω a s).hid (G ω a s).vs (G ω a s).fi (G ω a s).vo
-      (G ω a s).un (G ω a s).pl N
-    have := hD0 ω a s; have := hM ω a s; have := hA ω a s
-    unfold gridIE; linarith
-  have A3 := reader_pay N pg (gridDest Δω dω tω xω G) (gridService Δω dω) tω xω
-    (fun ω => Keep ω.1) (gridIE Δω dω tω xω G) (fun ω => I ω.1) (fun ω => L ω.1) (fun ω => η ω.1)
-    P y (fun ω => D0 ω.1) (fun ω => M ω.1) (fun ω => A ω.1)
-    (coupled_grid Δω dω tω xω G pg hΔ hk) split descent cnt
-  rw [c128] at A3
-  have B1 := sum3_sub_le Us (fun ω a s => ind (residualR (I ω a s) (L ω a s))) (fun _ _ _ => ind_nn _)
-  have B2 := sum3_sub_le Us (fun ω a s => D0 ω a s + M ω a s + A ω a s)
-    (fun ω a s => by have := d0 ω a s; have := m0 ω a s; have := a0 ω a s; linarith)
-  have B3 := sum3_sub_le Us (fun ω a s => ind (η ω a s)) (fun _ _ _ => ind_nn _)
-  have B4 : (∑ ω : {ω // Us ω}, (J (states (xω ω) (gridService Δω dω ω) (tω ω) N) : ℚ)) ≤
-      ∑ ω, Jx ω := (sum_le_sum fun ω _ => hJ ω).trans (sum_sub_le Us Jx j0)
-  have C1 := residual_pop (2^128) Us I L Kc star M ε N hε (by rwa [c128]) hKb (by rwa [c128])
-  rw [c128] at C1
-  have F1 := sum_le_sum fun ω (_ : ω ∈ univ) =>
-    sum_le_sum fun a (_ : a ∈ univ) => sum_le_sum fun s (_ : s ∈ univ) => budget ω a s
-  simp only [sum_add_distrib] at F1
-  have Fj : (∑ ω, ∑ a : Fin (2^128), ∑ s : Fin (2^128), Short2755.Windows.floorQ * Jx ω) =
-      2^128 * ∑ ω, Jx ω := by
-    rw [mul_sum]; exact sum_congr rfl fun ω _ => sum_floor_const (Jx ω)
-  have Fz : (∑ ω, ∑ a, ∑ s, readerGamma' * Z ω a s) = readerGamma' * ∑ ω, ∑ a, ∑ s, Z ω a s := by
-    simp only [mul_sum]
-  have Fs : (∑ ω, ∑ a, ∑ s, Short2755.Windows.floorQ * star ω a s) =
-      Short2755.Windows.floorQ * ∑ ω, ∑ a, ∑ s, star ω a s := by
-    simp only [mul_sum]
-  rw [Fj, Fz, Fs] at F1
-  have G1 : (∑ ω, ∑ a, ∑ s, (D0 ω a s + M ω a s + A ω a s)) =
-      (∑ ω, ∑ a, ∑ s, D0 ω a s) + (∑ ω, ∑ a, ∑ s, M ω a s) + ∑ ω, ∑ a, ∑ s, A ω a s := by
-    simp only [sum_add_distrib]
-  have G2 : (∑ ω, ∑ a, ∑ s, (T ω a s + ind (η ω a s))) =
-      (∑ ω, ∑ a, ∑ s, T ω a s) + ∑ ω, ∑ a, ∑ s, ind (η ω a s) := by
-    simp only [sum_add_distrib]
-  obtain ⟨g0, gab⟩ := gamma_absorb
-  have zs : 0 ≤ ∑ ω, ∑ a, ∑ s, Z ω a s :=
-    sum_nonneg fun ω _ => sum_nonneg fun a _ => sum_nonneg fun s _ => z0 ω a s
-  have cf : 0 ≤ 1 + 119808 * Short2755.Windows.floorQ := by
-    unfold Short2755.Windows.floorQ; norm_num
-  have H1 := mul_le_mul_of_nonneg_left eM cf
-  have H2 := mul_le_mul_of_nonneg_right gab zs
-  have e1 : (1 + 119808 * Short2755.Windows.floorQ) * (readerGamma * ∑ ω, ∑ a, ∑ s, Z ω a s) =
-      (1 + 119808 * Short2755.Windows.floorQ) * readerGamma * ∑ ω, ∑ a, ∑ s, Z ω a s := by ring
-  rw [G2]
-  have j2 := mul_le_mul_of_nonneg_left B4 (by norm_num : (0 : ℚ) ≤ 2^128)
-  linarith [A1, A2, A3, B1, B2, B3, C1, F1, G1, eD, eA, H1, H2, e1, j2]
-
 #print axioms ind_hitMid_le_middleCount
 #print axioms kc_unusable_le
 #print axioms kc_usable_le
@@ -773,6 +608,11 @@ theorem installedPath2752_gates_pop {V : Type} {Ω₀ : Type} [Fintype Ω₀] (U
 #print axioms hL_of_tapes
 #print axioms hI_of_vp_fibers
 #print axioms residual_pop
-#print axioms installedPath2752_gates_pop
+#print axioms hitMid_iff_mid
+#print axioms kcOf_eq_card
+#print axioms sub_count_eq_starCount
+#print axioms sub_count_eq_middleCount
+#print axioms sum_range_double
+#print axioms card_lt_pairs
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
