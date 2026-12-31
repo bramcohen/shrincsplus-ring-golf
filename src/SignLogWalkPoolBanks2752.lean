@@ -34,12 +34,12 @@ theorem allocation (hi : j < 824) :
 theorem readAt (s : MachineState) (hi : j < 824) (k : Nat) :
     read s (node j+k) = (TopSeek.word s (addr j) k).toNat := by
   have al : (addr j).toNat % 8 = 0 := by rw [HT3.Frames.addr_nat (by omega)]; omega
-  rw [TopSeek.word_eq_getWord32 al,toNat_zext32,read,TopBatch.w,BitVec.ofNat_add] <;> rfl
+  rw [TopSeek.word_eq_getWord32 al,toNat_zext32,TopBatch.read,TopBatch.w,BitVec.ofNat_add] <;> rfl
 
 theorem readStart (s : MachineState) (hi : j < 824) :
     read s (node j) = listStart s j := by
   have eq := readAt s hi 0
-  rw [Nat.add_zero,TopSeek.word,show alignToDword (BitVec.ofNat 64 0) = 0 from rfl,
+  rw [Nat.add_zero,TopSeek.word,show alignToDword (BitVec.ofNat 64 0) = 0#64 from rfl,
     BitVec.add_zero,toNat_zext32] at eq
   exact eq
 
