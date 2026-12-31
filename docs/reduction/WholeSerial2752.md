@@ -16,7 +16,8 @@ one CPU idle. No timing or memory pass is claimed.
 
 ## Isolation rule
 
-Use WholePrune2752, including its seven consumer obligations.
+Use WholePrune2752, including its seven direct importers and
+the additional proof obligations in its scope correction.
 Keep the old maximum observation per name and raise C and E to
 at least their observed failure peaks in WholeStatus2752.
 A singleton is mandatory if its projected standalone screen

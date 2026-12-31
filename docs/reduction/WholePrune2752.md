@@ -21,12 +21,35 @@ Remove all ProductCell and ProductScalar names for 6_16, 7_16,
 imputed work in the PC total. Timing placement still uses
 the 589 donor weights, so the imputed work remains spread.
 None of the 101 names appears in those weights or the 10380
-residual bills. This leaves 11974 members. Seven users must
-change, all under Uniform2752FinalPProduct, namely CellsAll,
+residual bills. This leaves 11974 members. Seven direct importers
+need rewiring, all under Uniform2752FinalPProduct, namely CellsAll,
 ModelCongr and ScalarCellsA through E. Contract removed paths
 onto first surviving prerequisites. This preserves reachability
 between survivors by replacing each maximal removed subpath
-with a single edge. Rewriting those seven proofs remains open.
+with a single edge. Rewiring imports alone does not preserve declarations.
+
+## Proof obligations beyond the seven importers
+
+ReaderTrimUses2752 at `408907efb8a93b31b6dcef4cd3556c17aa510936`
+gives a counterexample. I checked it against the S revision
+`cae8a714ff12afbe5e04d2c7ca754b8be88a2c0f`. In graph.tsv, with
+the common Uniform2752FinalPProduct prefix omitted except on the
+distinct Columns module, one path following imports is
+
+    RootCostV2 → RootCostV1 → Uniform2752ColumnsCellData
+    → ScalarAllV2 → CellsAll → Cell7_16V2 → Cell7_16Data → Cell7_16StepC
+
+RootCostV2 line 33 rewrites by Cell7_16.gBankQ7_eq. Its declaration
+is in the removed StepC at line 202. Keeping every surviving path
+without providing this result leaves that rewrite unresolved.
+
+Audit ScalarAllV2, RootCostV2 through V4, their three N variants and
+RootCostV5N in addition to the seven direct importers. All eight
+source blobs agree between S and 6263f64d0. Either supply compatible
+declarations or retarget the uses with proofs covering the seven
+redirected cases. This is a minimum audit list. Recompute graph,
+bytes, memory and time after repair. All schedules using this cut
+remain conditional, with no additional savings from this observation.
 
 Redistribute the whole 1553680 PC allowance over 462 surviving
 Step files, previously 3233007 B before PC, with the same
