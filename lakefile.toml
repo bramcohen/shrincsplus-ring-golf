@@ -5894,6 +5894,7 @@ globs = [
   "SignLogReaderCap2752",
   "SignLogReaderFields2752",
   "SignLogReaderFinalOfMem",
+  "SignLogReaderFinalPrefix",
   "SignLogReaderFinalValue",
   "SignLogReaderGrid2752",
   "SignLogReaderHeadFrame",
