@@ -258,7 +258,8 @@ They are approaches, with the following premises still open.
 
 ## 6. Common member, label projection and physical order
 
-Rows 4.2.3.2, 4.2.3.2.1, 4.5.1.1.2, 4.5.1.3.2 and 4.5.1.3.2.1
+Rows 4.2.3.2, 4.2.3.2.1, 4.5.1.1.2, 4.5.1.3.1, 4.5.1.3.1.1,
+4.5.1.3.2, 4.5.1.3.2.1 and 4.5.3.1.1
 use paper proposals genuineAt and orderOfFirstTransfer below. The
 cut comparison requires the section 2 suffix, both eligible cuts
 and common carry and cache. eligibleCut is a paper interface in
@@ -409,12 +410,14 @@ following changes when combined with the newer reader definitions.
 
 ### Order of construction
 
-For rows 4.5.4, 4.5.4.2.8.1 and 4.5.4.2.8.1.2 the following
+For rows 4.5.4, 4.5.4.2.8.1, 4.5.4.2.8.1.2 and 4.5.6 the following
 scan_route and §8's Trial-indexed OnIssued and outputOfIssued are
 proposed interfaces. The argument requires the traced receipt and
 comparisons on that very issuance. On bramcohen/astra-w22-nonce
 at 9882a9262b use Uniform2752NoncePoolIndex.lean lines 90, 95 and
-101 for destinationAt, secretAt and commonCoins. Uniform2752NoncePoolCount
+101 for destinationAt, secretAt and commonCoins. The earlier
+4.5.6 pin 0273e681c also has destinationAt in that file at line 90.
+Uniform2752NoncePoolCount
 uses these results. ReaderInstalledRunGrid2752 line 50 supplies
 activeTop there. The picked_words step in NonceLowerCallback2752
 and NonceLowerReceipt2752 is on paper. TransportedMember2752 and

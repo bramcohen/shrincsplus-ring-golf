@@ -59,6 +59,24 @@ summand witnesses positive mass.
 
 ## 2. One decoded point
 
+For row 4.5.3.1, use TransportedMember2752 and PoolTransport2752
+as notes on bramcohen/astra-w23-census at fded24cc4. The proposed
+sourceWith, agreeWith, attachedWith and expandedWith use a
+transported table. For their Lean ingredients use the separate
+bramcohen/astra-w21-measure revision 1f8852536.
+
+* SignLogInstalledGridColumn2752 line 88 defines GenuineSource.template.
+  Its gate uses installedGate on the very record supplied at u.
+* SignLogInstalledGridGenuine2752 line 95 proves Ordinary.installed_seed
+  given Gen, the deepAt identification and coordinate zero.
+  ReaderInstalledSource2752 lines 78–84 show the application at
+  key i j for the original table. For attachedWith apply the same
+  lemma to the new record, retaining those three hypotheses.
+* SignLogInstalledGridCarrier2752 line 91 defines fullGate.
+  ReaderInstalledSource2752 lines 40 and 49 give Attached and
+  Attached.full. The transported use still requires the selected
+  ordinary table agreement at that same member.
+
 At b = (l,i) use ReaderPricedReplay2752 §2 for the logged
 slot. Carry, tape of private coins, public pair, quote, grant
 rule, ticket reader and ordinary padding are functions of l.
