@@ -185,6 +185,42 @@ def run(folder, reader, launches=None, tickets=False):
           hashlib.sha256(''.join(' '.join(g)+'\n' for g in schedule).encode()).hexdigest())
     print('absent',sorted(other-raw.keys()))
     docs = 0
+    # Estimate an injective rename of long declaration names only.
+    from collections import Counter
+    counts = Counter()
+    decls = Counter()
+    uses = Counter()
+    files = 0
+    for m,x in loaded.items():
+        if m in omitted or m.startswith(warm+'TraceSlice') or m==warm+'TraceLight':
+            continue
+        x = re.sub(r'(?ms)^/-((?!/-|-/).)*?-/', '--',x)
+        if '/-' in x or '-/' in x or '"""' in x:
+            continue
+        files += bool(x)
+        for l in x.splitlines():
+            if l.startswith(('import ','namespace ','section','end','set_option ','open ','noncomputable section','local notation ')) or any(t in l for t in ('--','"',chr(96),'«','\t','syntax','macro','notation')):
+                continue
+            match = re.match(r'^(?:(?:private|noncomputable|protected) )*(?:theorem|def|abbrev|lemma) ([a-z][A-Za-z0-9_]{5,})(?=[ (:])',l)
+            if match:
+                decls[match[1]]+=1
+            uses.update(re.findall(r"\b[a-z][A-Za-z0-9_]{5,}\b(?!')",l))
+            if l.startswith('#'):
+                continue
+            counts['lines']+=1
+            if not l.strip():
+                counts['blank']+=len(l)+1
+                continue
+            counts['indent']+=(len(l)-len(l.lstrip(' ')))//2
+            counts['comma']+=l.count(', ')
+            counts['colon']+=len(re.findall(r'(?<=[\w)\]}]) :(?= )',l))
+            counts['assign']+=2*len(re.findall(r'(?<=[\w)\]}]) := (?=[\w(\[])',l))
+            counts['symbols']+=2*len(re.findall(r'(?<=[\w)\]}]) (?:→|↔|∧|∨|≤|≥|≠|=|\+|\*|<|>|∈|∩|∪|⇒|=>) (?=[\w(\[])',l))
+    candidates = sorted(k for k,v in decls.items() if v==1)
+    print('WN',files,len(candidates),sum(len(k)-4 for k in candidates),
+          sum((len(k)-4)*uses[k] for k in candidates),
+          sum((len(k)-4)*min(4,uses[k]) for k in candidates))
+    print('spaces',counts,sum(counts.values())-counts['lines'])
     docs_files = 0
     for m,x in loaded.items():
         if m in omitted or m.startswith(warm+'TraceSlice'):
