@@ -12,14 +12,14 @@ import Uniform2752FinalPProductRankCertK_2_3_D
 import Uniform2752FinalPProductRankCertK_2_4_D
 import Uniform2752FinalPProductRankCertK_4_0_D
 import Uniform2752FinalPProductRankCertK_4_1_D
-import Uniform2752FinalPProductRankCertK_4_2_D
-import Uniform2752FinalPProductRankCertK_4_3_D
-import Uniform2752FinalPProductRankCertK_4_4_D
+import Uniform2752FinalPProductRankCertK_4_2_D2
+import Uniform2752FinalPProductRankCertK_4_3_D2
+import Uniform2752FinalPProductRankCertK_4_4_D2
 import Uniform2752FinalPProductRankCertK_5_0_D
 import Uniform2752FinalPProductRankCertK_5_1_D
 import Uniform2752FinalPProductRankCertK_5_2_D
 import Uniform2752FinalPProductRankCertK_5_3_D
-import Uniform2752FinalPProductRankCertK_5_4_D
+import Uniform2752FinalPProductRankCertK_5_4_D1
 import Mathlib.Tactic.Eval
 
 /-! Reuse the executable rank scans for the proposed edges. The materialized
@@ -49,14 +49,14 @@ private def source : Nat → Nat → List StoreK
   | 2, 4 => PSK_2_4
   | 4, 0 => PSK_4_0
   | 4, 1 => PSK_4_1
-  | 4, 2 => PSK_4_2
-  | 4, 3 => PSK_4_3
-  | 4, 4 => PSK_4_4
+  | 4, 2 => PSK_4_2_2
+  | 4, 3 => PSK_4_3_2
+  | 4, 4 => PSK_4_4_2
   | 5, 0 => PSK_5_0
   | 5, 1 => PSK_5_1
   | 5, 2 => PSK_5_2
   | 5, 3 => PSK_5_3
-  | 5, 4 => PSK_5_4
+  | 5, 4 => PSK_5_4_1
   | _, _ => []
 
 private def finish (m : Nat) : Nat → List PolyAB → List PolyAB

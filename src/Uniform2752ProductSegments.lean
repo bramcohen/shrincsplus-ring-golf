@@ -1,0 +1,31 @@
+import Uniform2752FinalPProductRankCertKGroups
+
+namespace Uniform2754.ChainDetailed.Product.RankCert
+set_option autoImplicit false
+
+def Run {α β : Type} (f : α → β → α) (T : Nat → α)
+    (i j : Nat) (xs : List (List β)) : Prop :=
+  xs.flatten.foldl f (T i) = T j
+
+theorem Run.empty {α β : Type} {f : α → β → α} {T : Nat → α} (i : Nat) :
+    Run f T i i [] := rfl
+
+theorem Run.cons {α β : Type} {f : α → β → α} {T : Nat → α}
+    {i j : Nat} {x : List β} {xs : List (List β)}
+    (h : x.foldl f (T i) = T (i+1)) (tail : Run f T (i+1) j xs) :
+    Run f T i j (x :: xs) := by
+  unfold Run
+  rw [List.flatten_cons, List.foldl_append, h]
+  exact tail
+
+theorem Run.join {α β : Type} {f : α → β → α} {T : Nat → α}
+    {i j k : Nat} {xs ys : List (List β)}
+    (a : Run f T i j xs) (b : Run f T j k ys) :
+    Run f T i k (xs ++ ys) := by
+  unfold Run at *
+  rw [List.flatten_append, List.foldl_append, a, b]
+
+#print axioms Run.empty
+#print axioms Run.cons
+#print axioms Run.join
+end Uniform2754.ChainDetailed.Product.RankCert
