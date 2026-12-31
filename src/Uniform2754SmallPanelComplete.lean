@@ -24,37 +24,28 @@ open Reentry
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 28000
 set_option Elab.async false
-
 theorem pendingPaid : Pending := by
-  intro q lo hi
-  interval_cases q
-  · exact Book.load9
-  · exact Book.load10
-  · exact Book.load11
-  · exact Book.load12
-  · exact Book.load13
-  · exact Book.load14
-  · exact Book.load15
-  · exact Book.load16
-  · exact Book.load17
-  · exact Book.load18
-  · exact Book.load19
-  · exact Book.load20
-  · exact Book.load21
-  · exact Book.load22
-  · exact Book.load23
-  · exact Book.load24
-  · exact Book.load25
-  · exact Book.load26
-  · exact Book.load27
-
+ intro q lo hi
+ interval_cases q
+ · exact Book.load9
+ · exact Book.load10
+ · exact Book.load11
+ · exact Book.load12
+ · exact Book.load13
+ · exact Book.load14
+ · exact Book.load15
+ · exact Book.load16
+ · exact Book.load17
+ · exact Book.load18
+ · exact Book.load19
+ · exact Book.load20
+ · exact Book.load21
+ · exact Book.load22
+ · exact Book.load23
+ · exact Book.load24
+ · exact Book.load25
+ · exact Book.load26
+ · exact Book.load27
 theorem allPages : ChainDetailed.Checks Page.Dataset.store := checked pendingPaid
-
-theorem allPagesFit {lo hi : ℚ}
-    (screened : Ledger2754.ClosedHigh.Screened lo hi)
-    (high : hi ≤ 273258277/10^5) (pool : lo+hi ≤ 62378397285/10^7) :
-    ∃ room, Ledger2754.Fits room ∧ 0 ≤ room + Draw2754.gain :=
-  checkedFits pendingPaid screened high pool
 #print axioms allPages
-#print axioms allPagesFit
 end Uniform2754.Small.Panel

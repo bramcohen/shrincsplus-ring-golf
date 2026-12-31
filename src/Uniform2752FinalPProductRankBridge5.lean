@@ -1,19 +1,9 @@
 import Uniform2752FinalPProductRankBridge4
-
-/-!
-Statement and proofs; built by the lead before landing.
-
-Port of part 5 of carbon-a1 `Uniform2752FinalPProductRanksV2` (lines 2379-3036):
-tower indexing and `accumCorners_spec` (carbon §4d). Namespace `Uniform2754.ChainDetailed.Product.RankCert`, on the definitions of
-`Uniform2752FinalPProductRankCertDefs`. Zero open inputs.
--/
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 24000
 set_option exponentiation.threshold 100000
-
 namespace Uniform2754.ChainDetailed.Product.RankCert
-
 open Finset
 open Uniform2754.ChainCompact
 open Short2755.Primary.RootGame
@@ -22,201 +12,189 @@ open Short2755.Primary.RootGame.Alias29
 open Uniform2754.ChainDetailed.Product.CellCommon
 open Uniform2754.ChainDetailed.Product.SharedEBank
 open scoped Classical BigOperators
-
 private local instance kindFiniteV2 : Fintype Reentry.Paired.ChainHistory.Kind :=
-  ⟨{.center, .one, .two, .fresh, .older, .free}, fun c => by cases c <;> simp⟩
-
-/-! #### Tower Indexing, `accumCorners` Evaluation, and 8-Mask Send-Shifted Integral -/
-
+ ⟨{.center, .one, .two, .fresh, .older, .free}, fun c => by cases c <;> simp⟩
 theorem powTri_succ_right (c10 c01 c00 : ℤ) :
-    ∀ (n : ℕ) (p : PolyAB),
-      mulTri (powTri n c10 c01 c00 p) c10 c01 c00 = powTri (n + 1) c10 c01 c00 p
-  | 0, _ => rfl
-  | n + 1, p => powTri_succ_right c10 c01 c00 n (mulTri p c10 c01 c00)
-
+  ∀ (n : ℕ) (p : PolyAB),
+    mulTri (powTri n c10 c01 c00 p) c10 c01 c00 = powTri (n + 1) c10 c01 c00 p
+ | 0, _ => rfl
+ | n + 1, p => powTri_succ_right c10 c01 c00 n (mulTri p c10 c01 c00)
 theorem buildTotKTower_spec (c : ℤ × ℤ × ℤ) (cs : ℤ) (kLo : ℕ) :
-    ∀ (rem kCur : ℕ) (poly : PolyAB),
-      (buildTotKTower c cs kLo rem kCur poly).length = (kCur + rem + 1) - max kLo kCur ∧
-      ∀ k, max kLo kCur ≤ k → k ≤ kCur + rem →
-        (buildTotKTower c cs kLo rem kCur poly).getD (k - max kLo kCur) [] =
-          scalePoly cs (powTri (k - kCur) c.1 c.2.1 c.2.2 poly)
-  | 0, kCur, poly => by
-      unfold buildTotKTower
-      by_cases hlo : kLo ≤ kCur
-      · rw [if_pos hlo, Nat.max_eq_right hlo]
-        refine ⟨by simp <;> omega, fun k hk1 hk2 => ?_⟩
-        have hk : k = kCur := by omega
-        subst hk
-        simp [powTri]
-      · rw [if_neg hlo, Nat.max_eq_left (by omega)]
-        refine ⟨by simp; omega, fun k hk1 hk2 => by omega⟩
-  | rem + 1, kCur, poly => by
-      unfold buildTotKTower
-      obtain ⟨ih_len, ih_get⟩ :=
-        buildTotKTower_spec c cs kLo rem (kCur + 1) (mulTri poly c.1 c.2.1 c.2.2)
-      by_cases hlo : kLo ≤ kCur
-      · rw [if_pos hlo, Nat.max_eq_right hlo]
-        have hmax1 : max kLo (kCur + 1) = kCur + 1 := Nat.max_eq_right (by omega)
-        rw [hmax1] at ih_len ih_get
-        refine ⟨by simp [ih_len]; omega, fun k hk1 hk2 => ?_⟩
-        by_cases hk0 : k = kCur
-        · subst hk0; simp [powTri]
-        · have hk_gt : kCur + 1 ≤ k := by omega
-          have hidx : k - kCur = (k - (kCur + 1)) + 1 := by omega
-          rw [hidx, List.getD_cons_succ, ih_get k hk_gt (by omega)]
-          have hpow : powTri (k - (kCur + 1)) c.1 c.2.1 c.2.2 (mulTri poly c.1 c.2.1 c.2.2) =
-              powTri ((k - (kCur + 1)) + 1) c.1 c.2.1 c.2.2 poly := rfl
-          rw [hpow, ← hidx]
-      · rw [if_neg hlo]
-        have hle1 : kCur + 1 ≤ kLo := by omega
-        have hmax0 : max kLo kCur = kLo := Nat.max_eq_left (by omega)
-        have hmax1 : max kLo (kCur + 1) = kLo := Nat.max_eq_left hle1
-        rw [hmax0]
-        rw [hmax1] at ih_len ih_get
-        refine ⟨by omega, fun k hk1 hk2 => ?_⟩
-        rw [ih_get k hk1 (by omega)]
-        have hsub : k - kCur = (k - (kCur + 1)) + 1 := by omega
-        rw [hsub]
-        try rfl
-
-theorem buildShfMaskKTower_spec (c : ℤ × ℤ × ℤ) (sgn : ℤ) (targetM kLo : ℕ) :
-    ∀ (rem kCur : ℕ) (poly : PolyAB),
-      (buildShfMaskKTower c sgn targetM kLo rem kCur poly).length =
-        (kCur + rem + 1) - max kLo kCur ∧
-      ∀ k, max kLo kCur ≤ k → k ≤ kCur + rem →
-        (buildShfMaskKTower c sgn targetM kLo rem kCur poly).getD (k - max kLo kCur) [] =
-          (if k == 0 then []
-           else filterActiveAB (k + targetM) sgn
-             (powTri (k - kCur) c.1 c.2.1 c.2.2 poly))
-  | 0, kCur, poly => by
-      unfold buildShfMaskKTower
-      by_cases hlo : kLo ≤ kCur
-      · rw [if_pos hlo, Nat.max_eq_right hlo]
-        refine ⟨by simp <;> omega, fun k hk1 hk2 => ?_⟩
-        have hk : k = kCur := by omega
-        subst hk
-        simp [powTri]
-      · rw [if_neg hlo, Nat.max_eq_left (by omega)]
-        refine ⟨by simp; omega, fun k hk1 hk2 => by omega⟩
-  | rem + 1, kCur, poly => by
-      unfold buildShfMaskKTower
-      obtain ⟨ih_len, ih_get⟩ :=
-        buildShfMaskKTower_spec c sgn targetM kLo rem (kCur + 1)
-          (mulTri poly c.1 c.2.1 c.2.2)
-      by_cases hlo : kLo ≤ kCur
-      · rw [if_pos hlo, Nat.max_eq_right hlo]
-        have hmax1 : max kLo (kCur + 1) = kCur + 1 := Nat.max_eq_right (by omega)
-        rw [hmax1] at ih_len ih_get
-        refine ⟨by simp [ih_len]; omega, fun k hk1 hk2 => ?_⟩
-        by_cases hk0 : k = kCur
-        · subst hk0; simp [powTri]
-        · have hk_gt : kCur + 1 ≤ k := by omega
-          have hidx : k - kCur = (k - (kCur + 1)) + 1 := by omega
-          rw [hidx, List.getD_cons_succ, ih_get k hk_gt (by omega)]
-          have hpow : powTri (k - (kCur + 1)) c.1 c.2.1 c.2.2 (mulTri poly c.1 c.2.1 c.2.2) =
-              powTri ((k - (kCur + 1)) + 1) c.1 c.2.1 c.2.2 poly := rfl
-          rw [hpow, ← hidx]
-      · rw [if_neg hlo]
-        have hle1 : kCur + 1 ≤ kLo := by omega
-        have hmax0 : max kLo kCur = kLo := Nat.max_eq_left (by omega)
-        have hmax1 : max kLo (kCur + 1) = kLo := Nat.max_eq_left hle1
-        rw [hmax0]
-        rw [hmax1] at ih_len ih_get
-        refine ⟨by omega, fun k hk1 hk2 => ?_⟩
-        rw [ih_get k hk1 (by omega)]
-        have hsub : k - kCur = (k - (kCur + 1)) + 1 := by omega
-        rw [hsub]
-        try rfl
-
-def HasShape (nB len : ℕ) (bases : List (List PolyAB)) : Prop :=
-  bases.length = nB ∧ ∀ tw ∈ bases, tw.length = len
-
-theorem addList_eq_len_getD {α : Type} (op : α → α → α) (dflt : α) :
-    ∀ (l1 l2 : List α), l1.length = l2.length →
-      (addList op l1 l2).length = l1.length ∧
-      ∀ i < l1.length, (addList op l1 l2).getD i dflt = op (l1.getD i dflt) (l2.getD i dflt)
-  | [], [], _ => ⟨rfl, fun _ h => (Nat.not_lt_zero _ h).elim⟩
-  | [], _ :: _, h => by simp at h
-  | _ :: _, [], h => by simp at h
-  | a :: as, b :: bs, h => by
-      have hlen : as.length = bs.length := Nat.succ.inj h
-      obtain ⟨ih_len, ih_get⟩ := addList_eq_len_getD op dflt as bs hlen
-      refine ⟨by simp [addList, ih_len], fun i hi => ?_⟩
-      cases i with
-      | zero => rfl
-      | succ i => exact ih_get i (Nat.lt_of_succ_lt_succ hi)
-
-theorem getD_out_of_bounds {α : Type} :
-    ∀ (xs : List α) {i : ℕ} (dflt : α), xs.length ≤ i → xs.getD i dflt = dflt
-  | [], _, _, _ => rfl
-  | _ :: xs, i + 1, dflt, h => getD_out_of_bounds xs dflt (Nat.le_of_succ_le_succ h)
-  | _ :: _, 0, _, h => by simp at h
-
-theorem addBasisTowers_spec {nB len : ℕ} {A B : List (List PolyAB)}
-    (hA : HasShape nB len A) (hB : HasShape nB len B) :
-    HasShape nB len (addBasisTowers A B) ∧
-      ∀ bIdx kIdx, kIdx < len →
-        getBasisPoly (addBasisTowers A B) bIdx kIdx =
-          mergeAddPoly (getBasisPoly A bIdx kIdx) (getBasisPoly B bIdx kIdx) := by
-  have hlenAB : A.length = B.length := hA.1.trans hB.1.symm
-  obtain ⟨hlen_out, hget_out⟩ := addList_eq_len_getD addTower [] A B hlenAB
-  have hABdef : addList addTower A B = addBasisTowers A B := rfl
-  rw [hABdef] at hlen_out hget_out
-  have htw_len : ∀ tw ∈ addBasisTowers A B, tw.length = len := by
-    intro tw htw
-    rw [List.mem_iff_getElem] at htw
-    obtain ⟨i, hi, rfl⟩ := htw
-    have hiA : i < A.length := by rw [← hlen_out]; exact hi
-    have hget_eq : (addBasisTowers A B)[i] = (addBasisTowers A B).getD i [] := by
-      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi]; rfl
-    rw [hget_eq, hget_out i hiA]
-    have hAi_mem : A.getD i [] ∈ A := by
-      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hiA]
-      exact List.getElem_mem hiA
-    have hiB : i < B.length := hlenAB ▸ hiA
-    have hBi_mem : B.getD i [] ∈ B := by
-      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hiB]
-      exact List.getElem_mem hiB
-    have hAl := hA.2 _ hAi_mem
-    have hBl := hB.2 _ hBi_mem
-    exact (addList_eq_len_getD mergeAddPoly [] _ _ (hAl.trans hBl.symm)).1.trans hAl
-  refine ⟨⟨hlen_out.trans hA.1, htw_len⟩, fun bIdx kIdx hk => ?_⟩
-  by_cases hb : bIdx < nB
-  · have hbA : bIdx < A.length := hA.1 ▸ hb
-    have hbB : bIdx < B.length := hB.1 ▸ hb
-    unfold getBasisPoly
-    rw [hget_out bIdx hbA]
-    have hAi_mem : A.getD bIdx [] ∈ A := by
-      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hbA]
-      exact List.getElem_mem hbA
-    have hBi_mem : B.getD bIdx [] ∈ B := by
-      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hbB]
-      exact List.getElem_mem hbB
-    have hAl := hA.2 _ hAi_mem
-    have hBl := hB.2 _ hBi_mem
-    exact (addList_eq_len_getD mergeAddPoly [] _ _ (hAl.trans hBl.symm)).2 kIdx (hAl ▸ hk)
-  · unfold getBasisPoly
-    rw [getD_out_of_bounds (addBasisTowers A B) [] (by rw [hlen_out, hA.1]; omega),
-      getD_out_of_bounds A [] (by rw [hA.1]; omega),
-      getD_out_of_bounds B [] (by rw [hB.1]; omega)]
-    try rfl
-
-theorem initBases_spec (nB len : ℕ) :
-    HasShape nB len (List.replicate nB (List.replicate len ([] : PolyAB))) ∧
-      (∀ bIdx kIdx,
-        getBasisPoly (List.replicate nB (List.replicate len ([] : PolyAB))) bIdx kIdx = []) := by
-  refine ⟨⟨List.length_replicate .., fun tw htw => ?_⟩, fun bIdx kIdx => ?_⟩
-  · rw [List.eq_of_mem_replicate htw, List.length_replicate]
-  · unfold getBasisPoly
-    by_cases hb : bIdx < nB
-    · rw [replicate_eq_map_range _ nB, map_range_getD _ nB [] hb]
-      by_cases hk : kIdx < len
-      · rw [replicate_eq_map_range _ len, map_range_getD _ len [] hk]
-      · exact getD_out_of_bounds _ [] (by rw [List.length_replicate]; omega)
-    · rw [getD_out_of_bounds (List.replicate nB (List.replicate len ([] : PolyAB))) []
-        (by rw [List.length_replicate]; omega)]
+  ∀ (rem kCur : ℕ) (poly : PolyAB),
+    (buildTotKTower c cs kLo rem kCur poly).length = (kCur + rem + 1) - max kLo kCur ∧
+    ∀ k, max kLo kCur ≤ k → k ≤ kCur + rem →
+      (buildTotKTower c cs kLo rem kCur poly).getD (k - max kLo kCur) [] =
+       scalePoly cs (powTri (k - kCur) c.1 c.2.1 c.2.2 poly)
+ | 0, kCur, poly => by
+     unfold buildTotKTower
+     by_cases hlo : kLo ≤ kCur
+     · rw [if_pos hlo, Nat.max_eq_right hlo]
+       refine ⟨by simp <;> omega, fun k hk1 hk2 => ?_⟩
+       have hk : k = kCur := by omega
+       subst hk
+       simp [powTri]
+     · rw [if_neg hlo, Nat.max_eq_left (by omega)]
+       refine ⟨by simp; omega, fun k hk1 hk2 => by omega⟩
+ | rem + 1, kCur, poly => by
+    unfold buildTotKTower
+    obtain ⟨ih_len, ih_get⟩ :=
+     buildTotKTower_spec c cs kLo rem (kCur + 1) (mulTri poly c.1 c.2.1 c.2.2)
+    by_cases hlo : kLo ≤ kCur
+    · rw [if_pos hlo, Nat.max_eq_right hlo]
+      have hmax1 : max kLo (kCur + 1) = kCur + 1 := Nat.max_eq_right (by omega)
+      rw [hmax1] at ih_len ih_get
+      refine ⟨by simp [ih_len]; omega, fun k hk1 hk2 => ?_⟩
+      by_cases hk0 : k = kCur
+      · subst hk0; simp [powTri]
+      · have hk_gt : kCur + 1 ≤ k := by omega
+        have hidx : k - kCur = (k - (kCur + 1)) + 1 := by omega
+        rw [hidx, List.getD_cons_succ, ih_get k hk_gt (by omega)]
+        have hpow : powTri (k - (kCur + 1)) c.1 c.2.1 c.2.2 (mulTri poly c.1 c.2.1 c.2.2) =
+         powTri ((k - (kCur + 1)) + 1) c.1 c.2.1 c.2.2 poly := rfl
+        rw [hpow, ← hidx]
+    · rw [if_neg hlo]
+      have hle1 : kCur + 1 ≤ kLo := by omega
+      have hmax0 : max kLo kCur = kLo := Nat.max_eq_left (by omega)
+      have hmax1 : max kLo (kCur + 1) = kLo := Nat.max_eq_left hle1
+      rw [hmax0]
+      rw [hmax1] at ih_len ih_get
+      refine ⟨by omega, fun k hk1 hk2 => ?_⟩
+      rw [ih_get k hk1 (by omega)]
+      have hsub : k - kCur = (k - (kCur + 1)) + 1 := by omega
+      rw [hsub]
       try rfl
-
+theorem buildShfMaskKTower_spec (c : ℤ × ℤ × ℤ) (sgn : ℤ) (targetM kLo : ℕ) :
+  ∀ (rem kCur : ℕ) (poly : PolyAB),
+    (buildShfMaskKTower c sgn targetM kLo rem kCur poly).length =
+     (kCur + rem + 1) - max kLo kCur ∧
+    ∀ k, max kLo kCur ≤ k → k ≤ kCur + rem →
+      (buildShfMaskKTower c sgn targetM kLo rem kCur poly).getD (k - max kLo kCur) [] =
+       (if k == 0 then []
+        else filterActiveAB (k + targetM) sgn
+         (powTri (k - kCur) c.1 c.2.1 c.2.2 poly))
+ | 0, kCur, poly => by
+     unfold buildShfMaskKTower
+     by_cases hlo : kLo ≤ kCur
+     · rw [if_pos hlo, Nat.max_eq_right hlo]
+       refine ⟨by simp <;> omega, fun k hk1 hk2 => ?_⟩
+       have hk : k = kCur := by omega
+       subst hk
+       simp [powTri]
+     · rw [if_neg hlo, Nat.max_eq_left (by omega)]
+       refine ⟨by simp; omega, fun k hk1 hk2 => by omega⟩
+ | rem + 1, kCur, poly => by
+    unfold buildShfMaskKTower
+    obtain ⟨ih_len, ih_get⟩ :=
+     buildShfMaskKTower_spec c sgn targetM kLo rem (kCur + 1)
+      (mulTri poly c.1 c.2.1 c.2.2)
+    by_cases hlo : kLo ≤ kCur
+    · rw [if_pos hlo, Nat.max_eq_right hlo]
+      have hmax1 : max kLo (kCur + 1) = kCur + 1 := Nat.max_eq_right (by omega)
+      rw [hmax1] at ih_len ih_get
+      refine ⟨by simp [ih_len]; omega, fun k hk1 hk2 => ?_⟩
+      by_cases hk0 : k = kCur
+      · subst hk0; simp [powTri]
+      · have hk_gt : kCur + 1 ≤ k := by omega
+        have hidx : k - kCur = (k - (kCur + 1)) + 1 := by omega
+        rw [hidx, List.getD_cons_succ, ih_get k hk_gt (by omega)]
+        have hpow : powTri (k - (kCur + 1)) c.1 c.2.1 c.2.2 (mulTri poly c.1 c.2.1 c.2.2) =
+         powTri ((k - (kCur + 1)) + 1) c.1 c.2.1 c.2.2 poly := rfl
+        rw [hpow, ← hidx]
+    · rw [if_neg hlo]
+      have hle1 : kCur + 1 ≤ kLo := by omega
+      have hmax0 : max kLo kCur = kLo := Nat.max_eq_left (by omega)
+      have hmax1 : max kLo (kCur + 1) = kLo := Nat.max_eq_left hle1
+      rw [hmax0]
+      rw [hmax1] at ih_len ih_get
+      refine ⟨by omega, fun k hk1 hk2 => ?_⟩
+      rw [ih_get k hk1 (by omega)]
+      have hsub : k - kCur = (k - (kCur + 1)) + 1 := by omega
+      rw [hsub]
+      try rfl
+def HasShape (nB len : ℕ) (bases : List (List PolyAB)) : Prop :=
+ bases.length = nB ∧ ∀ tw ∈ bases, tw.length = len
+theorem addList_eq_len_getD {α : Type} (op : α → α → α) (dflt : α) :
+  ∀ (l1 l2 : List α), l1.length = l2.length →
+    (addList op l1 l2).length = l1.length ∧
+    ∀ i < l1.length, (addList op l1 l2).getD i dflt = op (l1.getD i dflt) (l2.getD i dflt)
+ | [], [], _ => ⟨rfl, fun _ h => (Nat.not_lt_zero _ h).elim⟩
+ | [], _ :: _, h => by simp at h
+ | _ :: _, [], h => by simp at h
+ | a :: as, b :: bs, h => by
+     have hlen : as.length = bs.length := Nat.succ.inj h
+     obtain ⟨ih_len, ih_get⟩ := addList_eq_len_getD op dflt as bs hlen
+     refine ⟨by simp [addList, ih_len], fun i hi => ?_⟩
+     cases i with
+     | zero => rfl
+     | succ i => exact ih_get i (Nat.lt_of_succ_lt_succ hi)
+theorem getD_out_of_bounds {α : Type} :
+  ∀ (xs : List α) {i : ℕ} (dflt : α), xs.length ≤ i → xs.getD i dflt = dflt
+ | [], _, _, _ => rfl
+ | _ :: xs, i + 1, dflt, h => getD_out_of_bounds xs dflt (Nat.le_of_succ_le_succ h)
+ | _ :: _, 0, _, h => by simp at h
+theorem addBasisTowers_spec {nB len : ℕ} {A B : List (List PolyAB)}
+  (hA : HasShape nB len A) (hB : HasShape nB len B) :
+  HasShape nB len (addBasisTowers A B) ∧
+   ∀ bIdx kIdx, kIdx < len →
+     getBasisPoly (addBasisTowers A B) bIdx kIdx =
+      mergeAddPoly (getBasisPoly A bIdx kIdx) (getBasisPoly B bIdx kIdx) := by
+ have hlenAB : A.length = B.length := hA.1.trans hB.1.symm
+ obtain ⟨hlen_out, hget_out⟩ := addList_eq_len_getD addTower [] A B hlenAB
+ have hABdef : addList addTower A B = addBasisTowers A B := rfl
+ rw [hABdef] at hlen_out hget_out
+ have htw_len : ∀ tw ∈ addBasisTowers A B, tw.length = len := by
+  intro tw htw
+  rw [List.mem_iff_getElem] at htw
+  obtain ⟨i, hi, rfl⟩ := htw
+  have hiA : i < A.length := by rw [← hlen_out]; exact hi
+  have hget_eq : (addBasisTowers A B)[i] = (addBasisTowers A B).getD i [] := by
+   rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi]; rfl
+  rw [hget_eq, hget_out i hiA]
+  have hAi_mem : A.getD i [] ∈ A := by
+   rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hiA]
+   exact List.getElem_mem hiA
+  have hiB : i < B.length := hlenAB ▸ hiA
+  have hBi_mem : B.getD i [] ∈ B := by
+   rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hiB]
+   exact List.getElem_mem hiB
+  have hAl := hA.2 _ hAi_mem
+  have hBl := hB.2 _ hBi_mem
+  exact (addList_eq_len_getD mergeAddPoly [] _ _ (hAl.trans hBl.symm)).1.trans hAl
+ refine ⟨⟨hlen_out.trans hA.1, htw_len⟩, fun bIdx kIdx hk => ?_⟩
+ by_cases hb : bIdx < nB
+ · have hbA : bIdx < A.length := hA.1 ▸ hb
+   have hbB : bIdx < B.length := hB.1 ▸ hb
+   unfold getBasisPoly
+   rw [hget_out bIdx hbA]
+   have hAi_mem : A.getD bIdx [] ∈ A := by
+    rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hbA]
+    exact List.getElem_mem hbA
+   have hBi_mem : B.getD bIdx [] ∈ B := by
+    rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hbB]
+    exact List.getElem_mem hbB
+   have hAl := hA.2 _ hAi_mem
+   have hBl := hB.2 _ hBi_mem
+   exact (addList_eq_len_getD mergeAddPoly [] _ _ (hAl.trans hBl.symm)).2 kIdx (hAl ▸ hk)
+ · unfold getBasisPoly
+   rw [getD_out_of_bounds (addBasisTowers A B) [] (by rw [hlen_out, hA.1]; omega),
+    getD_out_of_bounds A [] (by rw [hA.1]; omega),
+    getD_out_of_bounds B [] (by rw [hB.1]; omega)]
+   try rfl
+theorem initBases_spec (nB len : ℕ) :
+  HasShape nB len (List.replicate nB (List.replicate len ([] : PolyAB))) ∧
+   (∀ bIdx kIdx,
+     getBasisPoly (List.replicate nB (List.replicate len ([] : PolyAB))) bIdx kIdx = []) := by
+ refine ⟨⟨List.length_replicate .., fun tw htw => ?_⟩, fun bIdx kIdx => ?_⟩
+ · rw [List.eq_of_mem_replicate htw, List.length_replicate]
+ · unfold getBasisPoly
+   by_cases hb : bIdx < nB
+   · rw [replicate_eq_map_range _ nB, map_range_getD _ nB [] hb]
+     by_cases hk : kIdx < len
+     · rw [replicate_eq_map_range _ len, map_range_getD _ len [] hk]
+     · exact getD_out_of_bounds _ [] (by rw [List.length_replicate]; omega)
+   · rw [getD_out_of_bounds (List.replicate nB (List.replicate len ([] : PolyAB))) []
+      (by rw [List.length_replicate]; omega)]
+     try rfl
 theorem buildBases_spec (useMarked : Bool) (targetM : ℕ) (hm1 : useMarked = true → 1 ≤ targetM)
     (f : ℤ × ℤ × ℤ)
     (sl : (ℤ × ℤ × ℤ) × (ℤ × ℤ × ℤ) × (ℤ × ℤ × ℤ) × (ℤ × ℤ × ℤ)) :
@@ -262,8 +240,6 @@ theorem buildBases_spec (useMarked : Bool) (targetM : ℕ) (hm1 : useMarked = tr
     | 3 => exact hmul _ _ _
     | 4 => exact hmul _ _ _
     | _ + 5 => exact polyDeg_nil targetM
-
-/-- Exact evaluation and `PolyDeg` invariant of `accumCorners sh targetM kLo kHi` at `k ∈ kLo..kHi`. -/
 theorem accumCorners_spec (sh targetM kLo kHi : ℕ)
     {k : ℕ} (hklo : kLo ≤ k) (hkhi : k ≤ kHi) (hkm : k + targetM ≤ 8) :
     let (totBases, shfBases) := accumCorners sh targetM kLo kHi
@@ -669,7 +645,6 @@ theorem accumCorners_spec (sh targetM kLo kHi : ℕ)
         intro acc hs1 hs2 hdeg
         obtain ⟨hs1', hs2', hdeg', _, _⟩ := hstep_inv acc pt hs1 hs2 hdeg
         exact ih (stepPt acc pt) hs1' hs2' hdeg'
-  -- For `evalPolyAB`, lift `(HasShape, PolyDeg)` into a subtype so `buildCorners_foldl_eq` applies directly!
   let ValState : Type :=
     { acc : List (List PolyAB) × List (List PolyAB) //
         HasShape nB len acc.1 ∧ HasShape nB len acc.2 ∧
@@ -724,9 +699,7 @@ theorem accumCorners_spec (sh targetM kLo kHi : ℕ)
     rw [hc]
     change evalPolyAB (getBasisPoly initB bIdx kIdx) ab + _ = _
     rw [hinit_get, evalPolyAB_nil, zero_add]
-
 #print axioms accumCorners_spec
 #print axioms buildBases_spec
 #print axioms addBasisTowers_spec
-
 end Uniform2754.ChainDetailed.Product.RankCert

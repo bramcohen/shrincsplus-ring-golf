@@ -31,31 +31,16 @@ namespace Joint
 namespace Services
 open Channel
 variable {sz : Sizes} {K : Type} {n : ℕ} (c : Common sz) (ss : Place → Spec sz) (U : Table) (d : Tape n)
-
 structure Feed (sz : Sizes) where
-  issue : History sz → Message → Option (Salt × _root_.Alias29.Digest.Answer) → Option (Signature sz)
-  digest : History sz → Query → Option _root_.Alias29.Digest.Answer → BitVec 256
+ issue : History sz → Message → Option (Salt × _root_.Alias29.Digest.Answer) → Option (Signature sz)
+ digest : History sz → Query → Option _root_.Alias29.Digest.Answer → BitVec 256
 variable (f : Feed sz)
 def channel : Channel sz (Empty × Coord) where
-  grant _ _ _ := false
-  payload es m _ := f.issue es m
-  fiber es q _ := f.digest es q
-  other es q _ := (response c ss U d).read es q
-theorem immediate (es : History sz) (q : Query) (i : Fin n)
-    (at_i : es.length = i.val) (e : Tape n) (same : d i = e i) :
-    (response c ss U d).read es q = (response c ss U e).read es q := by
-  have ok : es.length < n := at_i.trans_lt i.isLt
-  have he : (⟨es.length,ok⟩ : Fin n) = i := Fin.ext at_i
-  simp only [response,joined,panel,assemble,entry]
-  split
-  · simp only [sb,readout,portion,dif_pos ok,he,same]
-  rfl
-theorem in_time : Timed (fun t : Tape n => channel c ss U t f) 0 := by
-  constructor
-  intro i es at_i v w same
-  exact ⟨rfl,rfl,rfl,funext fun q => funext fun _ => immediate c ss U v es q i (by simpa using at_i) w same⟩
+ grant _ _ _ := false
+ payload es m _ := f.issue es m
+ fiber es q _ := f.digest es q
+ other es q _ := (response c ss U d).read es q
 def zeroLabel : Empty × Coord → Label := fun _ => (0,0)
-#print axioms in_time
 end Services
 end Joint
 end Outer

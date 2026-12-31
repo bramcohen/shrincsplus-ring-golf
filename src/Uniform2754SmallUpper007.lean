@@ -24,8 +24,8 @@ def v0078 : List ℤ := eval% Generator.hintUpper 16 0 0 7 8
 theorem p0078 : page 0 0 7 8 = v0078 := by decide +kernel
 def a007 : List ℤ := eval% stack 0 [v0070,v0071,v0072,v0073,v0074,v0075,v0076,v0077,v0078]
 theorem b007 : band 0 0 7 = a007 := by
-  change stack 0 [page 0 0 7 0,page 0 0 7 1,page 0 0 7 2,page 0 0 7 3,page 0 0 7 4,page 0 0 7 5,page 0 0 7 6,page 0 0 7 7,page 0 0 7 8] = _
-  rw [p0070,p0071,p0072,p0073,p0074,p0075,p0076,p0077,p0078]
-  decide +kernel
+ change stack 0 [page 0 0 7 0,page 0 0 7 1,page 0 0 7 2,page 0 0 7 3,page 0 0 7 4,page 0 0 7 5,page 0 0 7 6,page 0 0 7 7,page 0 0 7 8] = _
+ rw [p0070,p0071,p0072,p0073,p0074,p0075,p0076,p0077,p0078]
+ decide +kernel
 #print axioms b007
 end Uniform2754.Small.Digits.Upper

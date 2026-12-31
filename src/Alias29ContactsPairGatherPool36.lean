@@ -13,10 +13,10 @@ def packet360_11 := trio 0x0 0x0 0x0
 theorem packet360_11_ok : agrees 64 1 6 0 true true packet360_11 := by decide +kernel
 def packet360 (i o : Bool) := if i then (if o then packet360_11 else packet360_10) else (if o then packet360_01 else packet360_00)
 theorem packet360_ok (i o : Bool) : agrees 64 1 6 0 i o (packet360 i o) := by
-  cases i <;> cases o
-  · exact packet360_00_ok
-  · exact packet360_01_ok
-  · exact packet360_10_ok
-  · exact packet360_11_ok
+ cases i <;> cases o
+ · exact packet360_00_ok
+ · exact packet360_01_ok
+ · exact packet360_10_ok
+ · exact packet360_11_ok
 #print axioms packet360_ok
 end Alias29.PairLite

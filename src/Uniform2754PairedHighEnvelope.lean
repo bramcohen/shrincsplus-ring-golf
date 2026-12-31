@@ -6,39 +6,33 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 24000
-
 theorem sideSurrogate {u b : ℕ} (hu : Width u) (hb : b < 11) (g : Status) (d : Bool) :
-    sideRate g u b (some d) ≤ sideRate g (Integer.firstWidth u b) b (some d) := by
-  cases g <;> simp [sideRate,Status.live,Status.rate,commonRate hu hb]
-
+  sideRate g u b (some d) ≤ sideRate g (Integer.firstWidth u b) b (some d) := by
+ cases g <;> simp [sideRate,Status.live,Status.rate,commonRate hu hb]
 theorem branchSurrogate {q b u : ℕ} {g : Fin q → Status} {w : Window}
-    (h : Fits b g w) (hu : Width u) (hb : b<11) (wide : Bool) :
-    Capacity g u b q (branchBase wide w (Integer.firstWidth u b) b q)
-      (branchCode wide w (Integer.firstWidth u b) b q) (branchDen wide (Integer.firstWidth u b) b) := by
-  obtain ⟨p,size,rho,e,c,z⟩ := branchCapacity h (firstValid hu b) hb wide
-  exact ⟨p,size,rho,fun j d => (mul_le_mul_of_nonneg_right
-    (sideSurrogate hu hb _ _) (Nat.cast_nonneg _)).trans (e j d),c,z⟩
-
+  (h : Fits b g w) (hu : Width u) (hb : b<11) (wide : Bool) :
+  Capacity g u b q (branchBase wide w (Integer.firstWidth u b) b q)
+   (branchCode wide w (Integer.firstWidth u b) b q) (branchDen wide (Integer.firstWidth u b) b) := by
+ obtain ⟨p,size,rho,e,c,z⟩ := branchCapacity h (firstValid hu b) hb wide
+ exact ⟨p,size,rho,fun j d => (mul_le_mul_of_nonneg_right
+  (sideSurrogate hu hb _ _) (Nat.cast_nonneg _)).trans (e j d),c,z⟩
 theorem offersSurrogate (u b : ℕ) (g : Status) (f : Fin 4 → Bool) :
-    offers g (Integer.firstWidth u b) b f = offers g u b f := by
-  funext r
-  cases r <;> simp [offers,menu,sameStart]
-
+  offers g (Integer.firstWidth u b) b f = offers g u b f := by
+ funext r
+ cases r <;> simp [offers,menu,sameStart]
 theorem dynamicSurrogate (u b q s blast burst cut : ℕ) (wide : Bool) (D : Bool → Bill)
-    (i j : Bool) (w : Window) :
-    dynamic (Integer.firstWidth u b) b q s blast burst cut wide D i j w =
-    dynamic u b q s blast burst cut wide D i j w := by
-  funext e l
-  simp only [dynamic,scheduleAt,subtotal,coefficient,unitCoeff,fullCoeff,freeCode,natCode,
-    integralCode,codeTerm,seat,booth,offersSurrogate]
-
+  (i j : Bool) (w : Window) :
+  dynamic (Integer.firstWidth u b) b q s blast burst cut wide D i j w =
+  dynamic u b q s blast burst cut wide D i j w := by
+ funext e l
+ simp only [dynamic,scheduleAt,subtotal,coefficient,unitCoeff,fullCoeff,freeCode,natCode,
+  integralCode,codeTerm,seat,booth,offersSurrogate]
 structure EnvelopeRoll (u q s blast burst cut : ℕ) (B : Pricing) : Prop where
-  guard : ∀ wide i j w, validState w q → active blast 11 wide w →
-    totalInt w q i j * (s:ℤ) ≤ (B 11 wide i j w:ℤ)*totalDen q
-  step : ∀ b, b<11 → ∀ wide i j w, validState w q → active blast b wide w →
-    row q (branchBase wide w (Integer.firstWidth u b) b q) (branchCode wide w (Integer.firstWidth u b) b q) (branchDen wide (Integer.firstWidth u b) b)
-      (dynamic (Integer.firstWidth u b) b q s blast burst cut wide (B (b+1)) i j w) ≤ bill s (B b wide) i j w
-
+ guard : ∀ wide i j w, validState w q → active blast 11 wide w →
+  totalInt w q i j * (s:ℤ) ≤ (B 11 wide i j w:ℤ)*totalDen q
+ step : ∀ b, b<11 → ∀ wide i j w, validState w q → active blast b wide w →
+  row q (branchBase wide w (Integer.firstWidth u b) b q) (branchCode wide w (Integer.firstWidth u b) b q) (branchDen wide (Integer.firstWidth u b) b)
+   (dynamic (Integer.firstWidth u b) b q s blast burst cut wide (B (b+1)) i j w) ≤ bill s (B b wide) i j w
 variable {u q s blast burst cut : ℕ} {B : Pricing}
 theorem EnvelopeRoll.bound (h : EnvelopeRoll u q s blast burst cut B) (hs : 0<s) (hu : Width u)
     (n : ℕ) (l : n≤11) (i j : Bool) (g : Fin q → Status) (w : Window)
@@ -89,41 +83,39 @@ theorem EnvelopeRoll.bound (h : EnvelopeRoll u q s blast burst cut B) (hs : 0<s)
     · exact div_nonneg (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) (Nat.cast_nonneg _)
     exact le_rfl
 theorem EnvelopeRoll.scalar (hu : Width u) (hs : 0<s) (h : EnvelopeRoll u q s blast burst cut B) (seen : Bool) :
-    normalized u seen (exactFee u (H:=Fin q)) ≤ starting u q seen (bill s (B 0 false)) := by
-  let F := bill s (B 0 false)
-  let f (k : ℕ) := ((u-1:ℕ):ℚ)^(q-k) * F false seen (origin k)
-  have z : starting u q seen F = (∑ K : Finset (Fin q), f K.card) / (u:ℚ)^q := by
-    rw [←powerset_univ,sum_powerset_apply_card]
-    simp [starting,f,nsmul_eq_mul]
-  rw [normalized,z,Fintype.card_fin]
-  apply div_le_div_of_nonneg_right _ (by positivity)
-  apply sum_le_sum
-  intro K _
-  simp only [Fintype.card_fin,f]
-  have a : active blast 0 false (origin K.card) := by
-    exact ⟨⟨fun _ => rfl,fun _ => rfl, fun _ => rfl⟩,rfl,Or.inr (Or.inl rfl)⟩
-  exact mul_le_mul_of_nonneg_left (h.bound hs hu 11 le_rfl _ _ _ _ (rootFits K) false a) (by positivity)
-
+  normalized u seen (exactFee u (H:=Fin q)) ≤ starting u q seen (bill s (B 0 false)) := by
+ let F := bill s (B 0 false)
+ let f (k : ℕ) := ((u-1:ℕ):ℚ)^(q-k) * F false seen (origin k)
+ have z : starting u q seen F = (∑ K : Finset (Fin q), f K.card) / (u:ℚ)^q := by
+  rw [←powerset_univ,sum_powerset_apply_card]
+  simp [starting,f,nsmul_eq_mul]
+ rw [normalized,z,Fintype.card_fin]
+ apply div_le_div_of_nonneg_right _ (by positivity)
+ apply sum_le_sum
+ intro K _
+ simp only [Fintype.card_fin,f]
+ have a : active blast 0 false (origin K.card) := by
+  exact ⟨⟨fun _ => rfl,fun _ => rfl, fun _ => rfl⟩,rfl,Or.inr (Or.inl rfl)⟩
+ exact mul_le_mul_of_nonneg_left (h.bound hs hu 11 le_rfl _ _ _ _ (rootFits K) false a) (by positivity)
 theorem viaEnvelope (k : Fin 3) (h : EnvelopeRoll (Event.width k) q (2^192) blast burst cut B)
-    (p : firstSum (Event.width k) q true (B 0 false) ≤ a * (Event.width k)^q) :
-    HighRow.Upper k q a := by
-  have t := exactProof (H:=Fin q) (Event.width k)
-  refine ⟨exactFee _,⟨fun _ _ _ _ => t.zero ..,fun _ l _ _ _ _ => t.step _ l _ _ _⟩,
-    (h.scalar (widthOK k) (by positivity) true).trans ?_⟩
-  have y : 0 < Event.width k := by
-    have z := widthOK k
-    rcases z with z|z|z <;> omega
-  have e : starting (Event.width k) q true (bill (2^192) (B 0 false)) =
-      (firstSum (Event.width k) q true (B 0 false):ℚ) / (Event.width k:ℚ)^q / (2:ℚ)^192 := by
-    simp only [starting,firstSum,bill,Nat.cast_sum,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,sum_div]
-    apply sum_congr rfl
-    intro l _
-    ring
-  rw [e]
-  apply div_le_div_of_nonneg_right _ (by positivity)
-  rw [div_le_iff₀ (by positivity)]
-  exact_mod_cast p
-
+  (p : firstSum (Event.width k) q true (B 0 false) ≤ a * (Event.width k)^q) :
+  HighRow.Upper k q a := by
+ have t := exactProof (H:=Fin q) (Event.width k)
+ refine ⟨exactFee _,⟨fun _ _ _ _ => t.zero ..,fun _ l _ _ _ _ => t.step _ l _ _ _⟩,
+  (h.scalar (widthOK k) (by positivity) true).trans ?_⟩
+ have y : 0 < Event.width k := by
+  have z := widthOK k
+  rcases z with z|z|z <;> omega
+ have e : starting (Event.width k) q true (bill (2^192) (B 0 false)) =
+   (firstSum (Event.width k) q true (B 0 false):ℚ) / (Event.width k:ℚ)^q / (2:ℚ)^192 := by
+  simp only [starting,firstSum,bill,Nat.cast_sum,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,sum_div]
+  apply sum_congr rfl
+  intro l _
+  ring
+ rw [e]
+ apply div_le_div_of_nonneg_right _ (by positivity)
+ rw [div_le_iff₀ (by positivity)]
+ exact_mod_cast p
 #print axioms viaEnvelope
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterMeterComplete
+import Uniform2754TransportBottomDriverOuterMeterFamily
 namespace Uniform2754.Compiler.Tape
 open ShrincsGolf OracleComp OracleSpec
 open _root_.Alias29.Contest
@@ -32,25 +32,9 @@ namespace Services
 attribute [local irreducible] frame opening
 namespace Network
 variable (x : Network) (Q : ℕ) (g : DigGame) (r : Starts) (h : DigTab)
-    (U : Table) (d : Tape (Q-2))
+ (U : Table) (d : Tape (Q-2))
 def seen (U : Table) := actualMask (x.start (Q-2)) x.specs U
-theorem seen_same :
-    actualMask (x.observed Q g r h) (x.cells g r h) U = x.seen Q U := by
-  funext p
-  apply propext
-  simp only [actualMask,bits,Config.good,core,successes,observed,cells,seen,start,specs,rows,runtime]
 def tag := alarm (x.start (Q-2)) x.specs U Q d (x.feed (Q-2) U) g r h (2^40)
-theorem tagged (L : ℕ) (perm : permitted (Q-2) L) :
-    x.tag Q g r h U d →
-      alarm (x.start (Q-2)) x.specs U Q d (x.feed (Q-2) U) g r h L := by
-  rcases perm with e|⟨e,hq⟩
-  · subst L; exact id
-  subst L
-  unfold tag alarm endingAt Channel.ending
-  rw [Scene.both (Q-2) r h _ _ (2^40) (Q-2) _ hq le_rfl]
-  exact id
-#print axioms seen_same
-#print axioms tagged
 end Network
 end Services
 end Joint

@@ -31,29 +31,16 @@ namespace Joint
 namespace Services
 attribute [local irreducible] frame opening
 structure Dispatch (Q : ℕ) where
-  select : Table → Mask → Network
-  exterior : ∀ R U, (∀ l, ¬LocalKey l → U l = R l) → ∀ k, select U k = select R k
-  consistent : ∀ R U, (∀ l, ¬LocalKey l → U l = R l) → ∀ k,
-    (select R k).seen Q U = (select R (fun _ => False)).seen Q U
+ select : Table → Mask → Network
+ exterior : ∀ R U, (∀ l, ¬LocalKey l → U l = R l) → ∀ k, select U k = select R k
+ consistent : ∀ R U, (∀ l, ¬LocalKey l → U l = R l) → ∀ k,
+  (select R k).seen Q U = (select R (fun _ => False)).seen Q U
 namespace Dispatch
 variable {Q : ℕ} (x : Dispatch Q)
 def status (R : Table) := (x.select R (fun _ => False)).seen Q
 def applyAt (U : Table) := x.select U (x.status U U)
-theorem uniform (R : Table) (k : Mask) (U : Table)
-    (mem : U ∈ chunk x.status R k) : x.applyAt U = x.select R k := by
-  simp only [chunk,sliceGood,mem_filter,status,surroundings_mem] at mem
-  unfold applyAt status
-  simp only [x.exterior R U mem.1,mem.2]
 variable (g : DigGame) (r : Starts) (h : DigTab)
-theorem exact_mask (R : Table) (k : Mask) :
-    let v := x.select R k
-    accepted R (v.observed Q g r h) (v.cells g r h) k = chunk x.status R k := by
-  ext U
-  simp only [accepted,chunk,sliceGood,mem_filter,status,surroundings_mem]
-  exact and_congr_right (fun hU => by rw [Network.seen_same,x.consistent R U hU])
 def tag (U : Table) := (x.applyAt U).tag Q g r h U
-#print axioms uniform
-#print axioms exact_mask
 end Dispatch
 end Services
 end Joint

@@ -15,14 +15,12 @@ open _root_.Alias29.U2754.Digest (Answer Ticket Place)
 open CellChoice.Build
 open KeyTail
 open Distinct
-
 structure Spec (P : _root_.Alias29.U2754.DigestP.Point) extends Wide.Scan2754P.Input P where
-  m : Mask (Fin 512)
+ m : Mask (Fin 512)
 def Spec.key {P : _root_.Alias29.U2754.DigestP.Point} (u : Spec P) : Key :=
-  ⟨u.m,fun _ _ _ _ _ => 0,u.oth,u.other⟩
+ ⟨u.m,fun _ _ _ _ _ => 0,u.oth,u.other⟩
 def Spec.game {P : _root_.Alias29.U2754.DigestP.Point} (u : Spec P) : Game Answer :=
-  ⟨Draw2754P.pass P u.m u.t,Draw2754P.dist P u.m u.t,u.oth,Wide.Scan2754P.event P,
-    Wide.Scan2754P.event_mono P,u.other⟩
+ ⟨Draw2754P.pass P u.m u.t,Draw2754P.dist P u.m u.t,u.oth,Wide.Scan2754P.event P,
+   Wide.Scan2754P.event_mono P,u.other⟩
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P
--- probe mintest 1231

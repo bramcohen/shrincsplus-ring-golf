@@ -22,8 +22,8 @@ def v1167 : List ℤ := eval% Generator.hintUpper 16 1 1 6 7
 theorem p1167 : page 1 1 6 7 = v1167 := by decide +kernel
 def a116 : List ℤ := eval% stack 1 [v1160,v1161,v1162,v1163,v1164,v1165,v1166,v1167]
 theorem b116 : band 1 1 6 = a116 := by
-  change stack 1 [page 1 1 6 0,page 1 1 6 1,page 1 1 6 2,page 1 1 6 3,page 1 1 6 4,page 1 1 6 5,page 1 1 6 6,page 1 1 6 7] = _
-  rw [p1160,p1161,p1162,p1163,p1164,p1165,p1166,p1167]
-  decide +kernel
+ change stack 1 [page 1 1 6 0,page 1 1 6 1,page 1 1 6 2,page 1 1 6 3,page 1 1 6 4,page 1 1 6 5,page 1 1 6 6,page 1 1 6 7] = _
+ rw [p1160,p1161,p1162,p1163,p1164,p1165,p1166,p1167]
+ decide +kernel
 #print axioms b116
 end Uniform2754.Small.Digits.Upper

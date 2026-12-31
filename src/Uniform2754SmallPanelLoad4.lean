@@ -27,44 +27,44 @@ theorem p4_64_2 : page 4 64 2 = true := by decide +kernel
 theorem p4_64_3 : page 4 64 3 = true := by decide +kernel
 theorem p4_64_4 : page 4 64 4 = true := by decide +kernel
 theorem load4 : complete 4 = true := by
-  simp only [complete,Bool.and_eq_true]
-  refine ⟨⟨⟨?_,?_⟩,?_⟩,?_⟩
-  · apply List.all_eq_true.mpr
-    intro j hj
-    have hb := List.mem_range.mp hj
-    interval_cases j
-    · exact p4_16_0
-    · exact p4_16_1
-    · exact p4_16_2
-    · exact p4_16_3
-    · exact p4_16_4
-  · apply List.all_eq_true.mpr
-    intro j hj
-    have hb := List.mem_range.mp hj
-    interval_cases j
-    · exact p4_32_0
-    · exact p4_32_1
-    · exact p4_32_2
-    · exact p4_32_3
-    · exact p4_32_4
-  · apply List.all_eq_true.mpr
-    intro j hj
-    have hb := List.mem_range.mp hj
-    interval_cases j
-    · exact p4_64_0
-    · exact p4_64_1
-    · exact p4_64_2
-    · exact p4_64_3
-    · exact p4_64_4
-  · apply List.all_eq_true.mpr
-    intro j hj
-    have hb := List.mem_range.mp hj
-    interval_cases j
-    · exact p4_16_5
-    · exact p4_16_6
-    · exact p4_16_7
-    · exact p4_16_8
-    · exact p4_16_9
-    · exact p4_16_10
+ simp only [complete,Bool.and_eq_true]
+ refine ⟨⟨⟨?_,?_⟩,?_⟩,?_⟩
+ · apply List.all_eq_true.mpr
+   intro j hj
+   have hb := List.mem_range.mp hj
+   interval_cases j
+   · exact p4_16_0
+   · exact p4_16_1
+   · exact p4_16_2
+   · exact p4_16_3
+   · exact p4_16_4
+ · apply List.all_eq_true.mpr
+   intro j hj
+   have hb := List.mem_range.mp hj
+   interval_cases j
+   · exact p4_32_0
+   · exact p4_32_1
+   · exact p4_32_2
+   · exact p4_32_3
+   · exact p4_32_4
+ · apply List.all_eq_true.mpr
+   intro j hj
+   have hb := List.mem_range.mp hj
+   interval_cases j
+   · exact p4_64_0
+   · exact p4_64_1
+   · exact p4_64_2
+   · exact p4_64_3
+   · exact p4_64_4
+ · apply List.all_eq_true.mpr
+   intro j hj
+   have hb := List.mem_range.mp hj
+   interval_cases j
+   · exact p4_16_5
+   · exact p4_16_6
+   · exact p4_16_7
+   · exact p4_16_8
+   · exact p4_16_9
+   · exact p4_16_10
 #print axioms load4
 end Uniform2754.Small.Panel.Book

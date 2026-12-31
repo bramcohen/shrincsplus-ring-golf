@@ -1,5 +1,5 @@
-import Uniform2754TransportBottomDriverOuterRaw
-import Alias29ColumnSplit
+import Uniform2754TransportBottomDriverOuterRetry
+import Alias29ColumnDraws
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
 open Windows RateAudit Finset Counter92
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -15,29 +15,15 @@ open _root_.Alias29.U2754.Digest (Answer Carry Ticket Place odds oneDraw exactDr
 open CellChoice.Build
 open KeyTail
 open Distinct Reentry Reentry.Ledger2754 Coverage Credit Shared Grid.Join.CoverageSplit Moment AllRows Gain CellChoice.Prefix
-open Wide.Scan2754 (Input event event_mono collect gathered collect_start atPlace marginal_eq)
+open Wide.Scan2754 (Input event event_mono gathered)
 open Final2754
 open ShrincsGolf (Message)
 open Projection
 namespace Fresh
-
 open _root_.Alias29.Contest ShrincsGolf
 attribute [local irreducible] frame msg
-
-def locate (z : Message × Salt) := msg z.2 z.1
-theorem locate_inj : Function.Injective locate := by
-  rintro ⟨m,r⟩ ⟨l,s⟩ eq
-  have h := msg_inj (show msg r m = msg s l from eq)
-  exact Prod.ext h.2 h.1
-def frames : Finset Query := univ.image locate
-def address : Message × Salt ≃ ↥frames := imageEquiv locate locate_inj
-def rowEquiv : (↥frames → BitVec 256) ≃ Rows :=
-  (Equiv.arrowCongr address.symm BitVec.equivFin.toEquiv).trans (Equiv.curry Message Salt Answer)
-def readRows (g : Hash) : Rows := fun m r => (g (address (m,r)).val).toFin
 def combined (fib : FibTab) (H : DigTab) : Rows :=
-  fun m r => (fib ((r,m),H (r,m))).toFin
-
-#print axioms rowEquiv
+ fun m r => (fib ((r,m),H (r,m))).toFin
 end Fresh
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

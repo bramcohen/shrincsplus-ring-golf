@@ -1,32 +1,15 @@
 import Uniform2752FinalPProductFullLowDefs
-
-/-!
-Statement and proofs; built by the lead before landing.
-
-Statement first. Base-`2 ^ 768` kernel certificate `collapsedRows768_3` and exact template
-identity `fullLow_template_eq_3` for shape `3` across all `k + m ≤ 28` and `i ≤ k + m`,
-verified against `Reentry.ChainBins.Spill.plane3`.
-Namespace `Uniform2754.ChainDetailed.Product`.
-Status of pieces: all declarations in this module are status (a) (zero open inputs).
--/
 set_option autoImplicit false
 set_option maxHeartbeats 40000000
 set_option maxRecDepth 64000
 set_option exponentiation.threshold 100000
-
 namespace Uniform2754.ChainDetailed.Product
-
 set_option Elab.async false
 open Short2755.Primary.RootGame.Alias29
-
-/-- Collapsed `(ok, IntTree)` pair for `Dense.S3.data` at shape `3`. -/
 def col3 : Bool × IntTree :=
-  collapsePlane 11 kt3 (planeSide 3) Uniform2754.Small.Packed.Dense.S3.data
-
+ collapsePlane 11 kt3 (planeSide 3) Uniform2754.Small.Packed.Dense.S3.data
 theorem wf3_ok : KeyTree.wf 11 kt3 = true := by decide +kernel
-
 theorem col3_ok : col3.1 = true := by decide +kernel
-
 theorem row3_0 : checkCenterRow768 11 kt3 col3.2 fullLow 3 0 = true := by decide +kernel
 theorem row3_1 : checkCenterRow768 11 kt3 col3.2 fullLow 3 1 = true := by decide +kernel
 theorem row3_2 : checkCenterRow768 11 kt3 col3.2 fullLow 3 2 = true := by decide +kernel
@@ -56,55 +39,48 @@ theorem row3_25 : checkCenterRow768 11 kt3 col3.2 fullLow 3 25 = true := by deci
 theorem row3_26 : checkCenterRow768 11 kt3 col3.2 fullLow 3 26 = true := by decide +kernel
 theorem row3_27 : checkCenterRow768 11 kt3 col3.2 fullLow 3 27 = true := by decide +kernel
 theorem row3_28 : checkCenterRow768 11 kt3 col3.2 fullLow 3 28 = true := by decide +kernel
-
 theorem row3_all (k : ℕ) (hk : k < 29) :
-    checkCenterRow768 11 kt3 col3.2 fullLow 3 k = true := by
-  interval_cases k
-  · exact row3_0
-  · exact row3_1
-  · exact row3_2
-  · exact row3_3
-  · exact row3_4
-  · exact row3_5
-  · exact row3_6
-  · exact row3_7
-  · exact row3_8
-  · exact row3_9
-  · exact row3_10
-  · exact row3_11
-  · exact row3_12
-  · exact row3_13
-  · exact row3_14
-  · exact row3_15
-  · exact row3_16
-  · exact row3_17
-  · exact row3_18
-  · exact row3_19
-  · exact row3_20
-  · exact row3_21
-  · exact row3_22
-  · exact row3_23
-  · exact row3_24
-  · exact row3_25
-  · exact row3_26
-  · exact row3_27
-  · exact row3_28
-
-/-- Full base-`2 ^ 768` survivor certificate for shape `3`. -/
+  checkCenterRow768 11 kt3 col3.2 fullLow 3 k = true := by
+ interval_cases k
+ · exact row3_0
+ · exact row3_1
+ · exact row3_2
+ · exact row3_3
+ · exact row3_4
+ · exact row3_5
+ · exact row3_6
+ · exact row3_7
+ · exact row3_8
+ · exact row3_9
+ · exact row3_10
+ · exact row3_11
+ · exact row3_12
+ · exact row3_13
+ · exact row3_14
+ · exact row3_15
+ · exact row3_16
+ · exact row3_17
+ · exact row3_18
+ · exact row3_19
+ · exact row3_20
+ · exact row3_21
+ · exact row3_22
+ · exact row3_23
+ · exact row3_24
+ · exact row3_25
+ · exact row3_26
+ · exact row3_27
+ · exact row3_28
 theorem collapsedRows768_3 :
-    checkCollapsedRows768 11 kt3
-      (collapsePlane 11 kt3 (planeSide 3) Uniform2754.Small.Packed.Dense.S3.data)
-      fullLow 3 = true :=
-  collapsedRows768_of_parts wf3_ok col3_ok row3_all
-
+  checkCollapsedRows768 11 kt3
+   (collapsePlane 11 kt3 (planeSide 3) Uniform2754.Small.Packed.Dense.S3.data)
+   fullLow 3 = true :=
+ collapsedRows768_of_parts wf3_ok col3_ok row3_all
 noncomputable section
-
-/-- Exact template equality `Spill.template 3 k m i = fullLow 3 k m i` for all `k + m ≤ 28`, `i ≤ k + m`. -/
 theorem fullLow_template_eq_3 {k m : ℕ} (hk : k + m ≤ 28) {i : ℕ} (hi : i ≤ k + m) :
-    Reentry.ChainBins.Spill.template 3 k m i = fullLow 3 k m i :=
-  template_eq_of_collapsedRows768 (by norm_num : 3 < 6)
-    Reentry.ChainBins.Spill.plane3 collapsedRows768_3 hk hi
-
+  Reentry.ChainBins.Spill.template 3 k m i = fullLow 3 k m i :=
+ template_eq_of_collapsedRows768 (by norm_num : 3 < 6)
+  Reentry.ChainBins.Spill.plane3 collapsedRows768_3 hk hi
 #print axioms collapsedRows768_3
 #print axioms fullLow_template_eq_3
 end

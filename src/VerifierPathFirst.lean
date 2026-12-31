@@ -1,8 +1,4 @@
 import VerifierPathTree
-
-/-! The parent preceding the repeating climb uses the separate leaf
-sibling. The packet is identical to the one prepared in the loop, but
-there is no cursor increment or loop branch on this edge. -/
 namespace Alias29.U2752.Verifier.PathBudget
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -11,35 +7,27 @@ open ShrincsGolfCandidate.S2795.Wire (mkQuery)
 set_option autoImplicit false
 set_option maxRecDepth 12000
 set_option maxHeartbeats 1600000
-
 private theorem orderAt : CodeAt image 11064 orderPair :=
-  CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl
-
+ CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl
 private theorem packetAt : CodeAt image 11116 Order.beforeHash :=
-  CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl
-
+ CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl
 private theorem replyAt : CodeAt image 11212 (parent.drop 37) :=
-  CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl
-
+ CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl
 shrincs_block result := symRun {} (parent.drop 37) 11212 13
-
 def request (t : MachineState) := Order.packet.res.st.toState t 11208
-
 structure First (s v : MachineState) (a : BitVec 256) : Prop where
-  pc : v.pc = 11264
-  node : v.getReg .x21 ++ v.getReg .x20 = PathMerge.parent a
-  height : v.getReg .x28 = s.getReg .x28 + 1
-  index : v.getReg .x22 = s.getReg .x22 >>> 1
-  ptr : v.getReg .x24 = s.getReg .x24
-  bound : v.getReg .x25 = s.getReg .x25
-  control : v.getReg .x4 = s.getReg .x4
-  layer : v.getReg .x23 = s.getReg .x23
-  kind : v.getReg .x26 = s.getReg .x26
-  position : v.getReg .x27 = s.getReg .x27
-  mem : ∀ w : Word, w.toNat < 4096 ∨ 4192 ≤ w.toNat → v.getMem w = s.getMem w
-
+ pc : v.pc = 11264
+ node : v.getReg .x21 ++ v.getReg .x20 = PathMerge.parent a
+ height : v.getReg .x28 = s.getReg .x28 + 1
+ index : v.getReg .x22 = s.getReg .x22 >>> 1
+ ptr : v.getReg .x24 = s.getReg .x24
+ bound : v.getReg .x25 = s.getReg .x25
+ control : v.getReg .x4 = s.getReg .x4
+ layer : v.getReg .x23 = s.getReg .x23
+ kind : v.getReg .x26 = s.getReg .x26
+ position : v.getReg .x27 = s.getReg .x27
+ mem : ∀ w : Word, w.toNat < 4096 ∨ 4192 ≤ w.toNat → v.getMem w = s.getMem w
 variable {s t : MachineState}
-
 private theorem frame (o : Order.ResultAt s t) (a : BitVec 256)
     (w : Word) (hw : w.toNat < 4096 ∨ 4192 ≤ w.toNat) :
     (writeHash (request t) a).getMem w = s.getMem w := by
@@ -61,9 +49,6 @@ private theorem frame (o : Order.ResultAt s t) (a : BitVec 256)
     rw [eq] at hw
     omega
   all_goals exact far _ (by decide) (by decide)
-
-/-- The exact query, the destination and the two ordinary traces
-on either side of the single HASH at 11208. -/
 theorem first_steps (pc : s.pc = 11064) :
     let n := Order.cost (s.getReg .x22) + 23
     ∃ u, Steps image s n n u ∧ fetch image u = some (.base .ECALL) ∧
@@ -98,17 +83,15 @@ theorem first_steps (pc : s.pc = 11064) :
       congrArg (fun x : Word => x >>> (1 : ℕ)) (o.regs .x22 (by decide)),
       o.regs .x24 (by decide), o.regs .x25 (by decide), o.regs .x4 (by decide),
       o.regs .x23 (by decide), o.regs .x26 (by decide), o.regs .x27 (by decide), frame o a⟩
-
 theorem first (pc : s.pc = 11064) : Segment image (fun v => ∃ a, First s v a) s 1 48 := by
-  obtain ⟨u, steps, op, mode, valid, _, eq, next⟩ := first_steps pc
-  have hash : Segment image (fun v => ∃ a, First s v a) u ((hashInput u).blocks + 0) 16 := by
-    refine .hash op mode valid ?_
-    intro a
-    obtain ⟨_, out, done⟩ := next a
-    exact .steps out (.next ⟨a, done⟩)
-  rw [eq] at hash
-  exact (Segment.steps steps hash).weaken le_rfl (by unfold Order.cost; split <;> decide)
-
+ obtain ⟨u, steps, op, mode, valid, _, eq, next⟩ := first_steps pc
+ have hash : Segment image (fun v => ∃ a, First s v a) u ((hashInput u).blocks + 0) 16 := by
+  refine .hash op mode valid ?_
+  intro a
+  obtain ⟨_, out, done⟩ := next a
+  exact .steps out (.next ⟨a, done⟩)
+ rw [eq] at hash
+ exact (Segment.steps steps hash).weaken le_rfl (by unfold Order.cost; split <;> decide)
 #print axioms first_steps
 #print axioms first
 end Alias29.U2752.Verifier.PathBudget

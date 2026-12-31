@@ -21,14 +21,14 @@ theorem r700Eq : r700 = make Page.Rows.blob 0 7 0 0 := beq_iff_eq.mp (by decide 
 def r800 : List Item := (eval% make Page.Rows.blob 0 8 0 0)
 theorem r800Eq : r800 = make Page.Rows.blob 0 8 0 0 := beq_iff_eq.mp (by decide +kernel)
 def row (k r m : ℕ) : {w : List Item // w = make Page.Rows.blob 0 k r m} :=
-  match k,r,m with
-  | 1,0,0 => ⟨r100,r100Eq⟩
-  | 2,0,0 => ⟨r200,r200Eq⟩
-  | 3,0,0 => ⟨r300,r300Eq⟩
-  | 4,0,0 => ⟨r400,r400Eq⟩
-  | 5,0,0 => ⟨r500,r500Eq⟩
-  | 6,0,0 => ⟨r600,r600Eq⟩
-  | 7,0,0 => ⟨r700,r700Eq⟩
-  | 8,0,0 => ⟨r800,r800Eq⟩
-  | _,_,_ => ⟨_,rfl⟩
+ match k,r,m with
+ | 1,0,0 => ⟨r100,r100Eq⟩
+ | 2,0,0 => ⟨r200,r200Eq⟩
+ | 3,0,0 => ⟨r300,r300Eq⟩
+ | 4,0,0 => ⟨r400,r400Eq⟩
+ | 5,0,0 => ⟨r500,r500Eq⟩
+ | 6,0,0 => ⟨r600,r600Eq⟩
+ | 7,0,0 => ⟨r700,r700Eq⟩
+ | 8,0,0 => ⟨r800,r800Eq⟩
+ | _,_,_ => ⟨_,rfl⟩
 end Uniform2754.ChainCompact.Full.Prepared.S0

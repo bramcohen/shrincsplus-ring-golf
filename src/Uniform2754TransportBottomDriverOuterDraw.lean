@@ -28,34 +28,10 @@ open OracleComp.EvalDist
 open scoped ENNReal
 namespace Outer
 variable {I J E : Type} [Fintype I] [Fintype J] [Fintype E]
-
 structure Supply where
-  salt : ProbComp Salt
-  answer : ProbComp (Option _root_.Alias29.Digest.Answer)
-def Supply.draw (a : Supply) : ProbComp (Starts × DigTab) := do
-  let r ← tab (fun (_ : Message) => a.salt)
-  let H ← tab (fun (_ : Salt × Message) => a.answer)
-  return (r,H)
+ salt : ProbComp Salt
+ answer : ProbComp (Option _root_.Alias29.Digest.Answer)
 variable (ξ : Law E) (u : E → Supply) (emit : E → Starts → DigTab → I)
-def inputs : Law I :=
-  let p := fun e => (u e).draw
-  let s := fun e => Mixed.fixedSample (p e)
-  project (Mixed.law ξ p s) fun z => emit z.1 ((s z.1).out z.2).1 ((s z.1).out z.2).2
-theorem inputs_avg (f : I → ℝ≥0∞) :
-    avg (inputs ξ u emit) f = avg ξ fun e =>
-      expectedValue (tab (fun (_ : Message) => (u e).salt)) fun r =>
-        expectedValue (tab (fun (_ : Salt × Message) => (u e).answer)) fun H => f (emit e r H) := by
-  let p := fun e => (u e).draw
-  let s := fun e => Mixed.fixedSample (p e)
-  unfold inputs
-  rw [project_avg]
-  have eq := Mixed.exact_law ξ p s (fun z => f (emit z.1 z.2.1 z.2.2))
-  refine eq.symm.trans ?_
-  apply congrArg (avg ξ)
-  funext e
-  simp only [p,Supply.draw,expectedValue_bind,expectedValue_pure]
-#print axioms inputs_avg
-
 end Outer
 end
 end Uniform2754.Compiler.Tape

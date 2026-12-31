@@ -8,8 +8,8 @@ def rates : List (List ℕ) := [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 
 def ticket (q k : ℕ) := rates[q]?.getD [] |>.getD k 0
 def tilt (q i : ℕ) := tilts.getD (q-16) 0 / 512^i % 512
 def computed (q : ℕ) :=
-  [price q 16 0 0 (tilt q 0),price q 32 0 0 (tilt q 1),
-    row q (fun h e => tilt q (2+3*h+e))]
+ [price q 16 0 0 (tilt q 0),price q 32 0 0 (tilt q 1),
+   row q (fun h e => tilt q (2+3*h+e))]
 theorem cert16 : computed 16 = rates.getD 16 [] := by decide +kernel
 theorem cert17 : computed 17 = rates.getD 17 [] := by decide +kernel
 theorem cert18 : computed 18 = rates.getD 18 [] := by decide +kernel
@@ -74,72 +74,71 @@ theorem cert76 : computed 76 = rates.getD 76 [] := by decide +kernel
 theorem cert77 : computed 77 = rates.getD 77 [] := by decide +kernel
 theorem cert78 : computed 78 = rates.getD 78 [] := by decide +kernel
 theorem checks {q : ℕ} (lo : 16 ≤ q) (hi : q ≤ 78) :
-    computed q = rates.getD q [] := by
-  interval_cases q
-  · exact cert16
-  · exact cert17
-  · exact cert18
-  · exact cert19
-  · exact cert20
-  · exact cert21
-  · exact cert22
-  · exact cert23
-  · exact cert24
-  · exact cert25
-  · exact cert26
-  · exact cert27
-  · exact cert28
-  · exact cert29
-  · exact cert30
-  · exact cert31
-  · exact cert32
-  · exact cert33
-  · exact cert34
-  · exact cert35
-  · exact cert36
-  · exact cert37
-  · exact cert38
-  · exact cert39
-  · exact cert40
-  · exact cert41
-  · exact cert42
-  · exact cert43
-  · exact cert44
-  · exact cert45
-  · exact cert46
-  · exact cert47
-  · exact cert48
-  · exact cert49
-  · exact cert50
-  · exact cert51
-  · exact cert52
-  · exact cert53
-  · exact cert54
-  · exact cert55
-  · exact cert56
-  · exact cert57
-  · exact cert58
-  · exact cert59
-  · exact cert60
-  · exact cert61
-  · exact cert62
-  · exact cert63
-  · exact cert64
-  · exact cert65
-  · exact cert66
-  · exact cert67
-  · exact cert68
-  · exact cert69
-  · exact cert70
-  · exact cert71
-  · exact cert72
-  · exact cert73
-  · exact cert74
-  · exact cert75
-  · exact cert76
-  · exact cert77
-  · exact cert78
+  computed q = rates.getD q [] := by
+ interval_cases q
+ · exact cert16
+ · exact cert17
+ · exact cert18
+ · exact cert19
+ · exact cert20
+ · exact cert21
+ · exact cert22
+ · exact cert23
+ · exact cert24
+ · exact cert25
+ · exact cert26
+ · exact cert27
+ · exact cert28
+ · exact cert29
+ · exact cert30
+ · exact cert31
+ · exact cert32
+ · exact cert33
+ · exact cert34
+ · exact cert35
+ · exact cert36
+ · exact cert37
+ · exact cert38
+ · exact cert39
+ · exact cert40
+ · exact cert41
+ · exact cert42
+ · exact cert43
+ · exact cert44
+ · exact cert45
+ · exact cert46
+ · exact cert47
+ · exact cert48
+ · exact cert49
+ · exact cert50
+ · exact cert51
+ · exact cert52
+ · exact cert53
+ · exact cert54
+ · exact cert55
+ · exact cert56
+ · exact cert57
+ · exact cert58
+ · exact cert59
+ · exact cert60
+ · exact cert61
+ · exact cert62
+ · exact cert63
+ · exact cert64
+ · exact cert65
+ · exact cert66
+ · exact cert67
+ · exact cert68
+ · exact cert69
+ · exact cert70
+ · exact cert71
+ · exact cert72
+ · exact cert73
+ · exact cert74
+ · exact cert75
+ · exact cert76
+ · exact cert77
+ · exact cert78
 theorem high : ∀ q : Fin 20, ∀ k : Fin 3,
-    ticket (79+q.val) k = avoid (79+q.val) (16*2^k.val) := by decide +kernel
-theorem low : ∀ q : Fin 16, ∀ k : Fin 3, ticket q k = 0 := by decide +kernel
+ ticket (79+q.val) k = avoid (79+q.val) (16*2^k.val) := by decide +kernel
 end Alias29.Header.Price

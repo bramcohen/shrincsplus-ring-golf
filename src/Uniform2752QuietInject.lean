@@ -1,49 +1,33 @@
 import Uniform2752QuietSite
 import Uniform2752QuietSilStart
 import Alias29ContactsSparse
-
-/-! Statement and proofs; built by the lead before landing.
-
-New module (no old counterpart): thirty-fifth step of `QuietSurvivorLink` (docs/reduction/Uniform2754WorkerThreeQuiet.md §1,
-"distinct quiet helpers have distinct unreduced prefixes, so their number is at most the number of silent prefixes").
-Statement first. `tl_inj`: `tl x0 c t = tl y0 d t → x0 = y0 ∧ ∀ s < t, c s = d s`.
-`count_sil`: `∑ r ∈ range 2049, cntSil z0 c u t r = ((range (u * 2^t)).filter (Sil z0 c t)).card`.
-`inject_le`: for a family of paths `p : X → Path` with `Sparse p key S 0 (2^44)`, equal start and equal first `44`
-directions forcing equality (`hext`) and equal start forcing equal key (`hkey`), starts below `u`, and every member off the
-target start and silent at every step `s < 44` against `w`:
-`S.card ≤ ∑ r ∈ range 2049, cntSil (w.site 0).val w.dir u 44 r`.
-The hypotheses are jointly satisfiable (for example `S = ∅`). -/
-
 namespace Short2755.Primary.RootGame.Alias29.Reentry
 open Finset Contacts
 open scoped Classical
 set_option autoImplicit false
 set_option maxHeartbeats 400000
-
 theorem toNat_inj (b b' : Bool) (h : b.toNat = b'.toNat) : b = b' := by
-  cases b <;> cases b' <;> simp_all
-
+ cases b <;> cases b' <;> simp_all
 theorem tl_inj (x0 y0 : ℕ) (c d : ℕ → Bool) :
-    ∀ t, tl x0 c t = tl y0 d t → x0 = y0 ∧ ∀ s, s < t → c s = d s := by
-  intro t
-  induction t with
-  | zero =>
-    intro h
-    exact ⟨h, fun s hs => absurd hs (Nat.not_lt_zero _)⟩
-  | succ t ih =>
-    intro h
-    have h' : 2 * tl x0 c t + (c t).toNat = 2 * tl y0 d t + (d t).toNat := h
-    have hb := toNat_le (c t)
-    have hb' := toNat_le (d t)
-    have e1 : tl x0 c t = tl y0 d t := by omega
-    have e2 : (c t).toNat = (d t).toNat := by omega
-    obtain ⟨h0, hd⟩ := ih e1
-    refine ⟨h0, fun s hs => ?_⟩
-    rcases Nat.lt_succ_iff_lt_or_eq.mp hs with h3 | h3
-    · exact hd s h3
-    · rw [h3]
-      exact toNat_inj _ _ e2
-
+  ∀ t, tl x0 c t = tl y0 d t → x0 = y0 ∧ ∀ s, s < t → c s = d s := by
+ intro t
+ induction t with
+ | zero =>
+   intro h
+   exact ⟨h, fun s hs => absurd hs (Nat.not_lt_zero _)⟩
+ | succ t ih =>
+   intro h
+   have h' : 2 * tl x0 c t + (c t).toNat = 2 * tl y0 d t + (d t).toNat := h
+   have hb := toNat_le (c t)
+   have hb' := toNat_le (d t)
+   have e1 : tl x0 c t = tl y0 d t := by omega
+   have e2 : (c t).toNat = (d t).toNat := by omega
+   obtain ⟨h0, hd⟩ := ih e1
+   refine ⟨h0, fun s hs => ?_⟩
+   rcases Nat.lt_succ_iff_lt_or_eq.mp hs with h3 | h3
+   · exact hd s h3
+   · rw [h3]
+     exact toNat_inj _ _ e2
 theorem count_sil (z0 : ℕ) (c : ℕ → Bool) (u t : ℕ) :
     ∑ r ∈ range 2049, cntSil z0 c u t r = ((range (u * 2 ^ t)).filter (fun n => Sil z0 c t n)).card := by
   unfold cntSil
@@ -56,7 +40,6 @@ theorem count_sil (z0 : ℕ) (c : ℕ → Bool) (u t : ℕ) :
     rw [Finset.sum_congr rfl (fun r _ => hrw r), Finset.sum_ite_eq,
       if_pos (Finset.mem_range.mpr (dif_lt _ _)), if_pos hS]
   · simp [hS]
-
 theorem inject_le {X K : Type} [DecidableEq X] (p : X → Path) (key : X → K) (S : Finset X) (u : ℕ) (w : Path)
     (hs : Sparse p key S 0 ((2 : ℚ) ^ 44))
     (hkey : ∀ x y, (p x).site 0 = (p y).site 0 → key x = key y)
@@ -103,7 +86,6 @@ theorem inject_le {X K : Type} [DecidableEq X] (p : X → Path) (key : X → K) 
     have hc := hs {x, y} hsub hT
     rw [Finset.card_pair hne] at hc
     norm_num at hc
-
 #print axioms tl_inj
 #print axioms count_sil
 #print axioms inject_le

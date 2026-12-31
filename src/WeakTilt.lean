@@ -9,19 +9,16 @@ set_option maxRecDepth 12000
 set_option exponentiation.threshold 10000
 def ratio : ℚ := Z / (Second.Zw : ℚ)
 theorem ratioOne : 1 ≤ ratio := by decide +kernel
-
 theorem unit (f : ℕ → ℚ) (hf : ∀ j, 0 ≤ f j ∧ f j ≤ 1) {p : ℚ} (hp : 0 ≤ p)
-    (hu : p ≤ 1) (n i : ℕ) : 0 ≤ single p f n i ∧ single p f n i ≤ 1 := by
-  induction n generalizing i with
-  | zero => exact hf i
-  | succ n ih =>
-    rw [single]
-    have a := sub_nonneg.mpr hu
-    exact ⟨add_nonneg (mul_nonneg a (ih i).1) (mul_nonneg hp (ih _).1),
-      (add_le_add (mul_le_mul_of_nonneg_left (ih i).2 a)
-        (mul_le_mul_of_nonneg_left (ih _).2 hp)).trans_eq (by ring)⟩
-
--- Spend one likelihood factor on each hit, and charge the d-th hit in full.
+  (hu : p ≤ 1) (n i : ℕ) : 0 ≤ single p f n i ∧ single p f n i ≤ 1 := by
+ induction n generalizing i with
+ | zero => exact hf i
+ | succ n ih =>
+   rw [single]
+   have a := sub_nonneg.mpr hu
+   exact ⟨add_nonneg (mul_nonneg a (ih i).1) (mul_nonneg hp (ih _).1),
+    (add_le_add (mul_le_mul_of_nonneg_left (ih i).2 a)
+      (mul_le_mul_of_nonneg_left (ih _).2 hp)).trans_eq (by ring)⟩
 theorem changeRate (f : ℕ → ℚ) (hf : ∀ j, 0 ≤ f j ∧ f j ≤ 1)
     {p t : ℚ} (ht : 0 ≤ t) (le : t ≤ p) (hu : p ≤ 1) (bound : p ≤ ratio*t)
     (n i d : ℕ) :
@@ -64,16 +61,15 @@ theorem changeRate (f : ℕ → ℚ) (hf : ∀ j, 0 ≤ f j ∧ f j ≤ 1)
           rw [pow_succ ratio, pow_succ p (d+1)]
           linarith only [y,z]
       linarith only [x,x1,x2,y]
-
 def tail : ℚ := ((2^40+71761947897:ℚ) * (36/Second.Zw))^94 / (Nat.factorial 94:ℚ)
 theorem tailBound {n : ℕ} (hn : n ≤ 2^40+71761947897) {p : ℚ}
-    (hp : 0 ≤ p) (pu : p ≤ 36/Second.Zw) :
-    (n.choose 94 : ℚ)*p^94 ≤ tail := by
-  have h : (n.choose 94 : ℚ) ≤ (n:ℚ)^94 / (Nat.factorial 94:ℚ) := Nat.choose_le_pow_div 94 n
-  apply (mul_le_mul_of_nonneg_right h (pow_nonneg hp _)).trans
-  rw [div_mul_eq_mul_div,←mul_pow]
-  apply div_le_div_of_nonneg_right _ (by positivity)
-  exact pow_le_pow_left₀ (by positivity) (mul_le_mul (by exact_mod_cast hn) pu hp (by positivity)) _
+  (hp : 0 ≤ p) (pu : p ≤ 36/Second.Zw) :
+  (n.choose 94 : ℚ)*p^94 ≤ tail := by
+ have h : (n.choose 94 : ℚ) ≤ (n:ℚ)^94 / (Nat.factorial 94:ℚ) := Nat.choose_le_pow_div 94 n
+ apply (mul_le_mul_of_nonneg_right h (pow_nonneg hp _)).trans
+ rw [div_mul_eq_mul_div,←mul_pow]
+ apply div_le_div_of_nonneg_right _ (by positivity)
+ exact pow_le_pow_left₀ (by positivity) (mul_le_mul (by exact_mod_cast hn) pu hp (by positivity)) _
 #print axioms changeRate
 #print axioms tailBound
 end

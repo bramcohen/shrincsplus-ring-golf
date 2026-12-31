@@ -1,19 +1,9 @@
 import Uniform2752FinalPProductStepsR6N
-/-!
-Statement and proofs; built by the lead before landing.
-
-Narrow copy of `Uniform2752FinalPProductStepsR7`: every declaration of it that takes the named input is restated and
-reproved here verbatim, with the input `[Fact (RankStepHolds sharedEBank)]` replaced by
-`[Fact (RankStepHoldsNarrow sharedEBank)]` (`Uniform2752FinalPProductRankStepNarrow`; role 1: `A = ∅`,
-`|W| = 1`, `L = ∅`). Namespace `Uniform2754.ChainDetailed.Product.StepsR.Narrow`.
--/
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 30000
-
 namespace Uniform2754.ChainDetailed.Product
-
 open Finset
 open Uniform2754.ChainCompact
 open Short2755.Primary.RootGame
@@ -24,12 +14,9 @@ open Uniform2754.ChainDetailed.Product.SharedEBank
 open Uniform2754.ChainDetailed.Product.RankStep
 open scoped Classical BigOperators NNRat
 noncomputable section
-
 namespace StepsR
 namespace Narrow
-
 variable [Fact (RankStepHoldsNarrow sharedEBank)]
-
 theorem mix_foldl_val_gen (m role older w1 d1 s1 e1 : ℕ)
     (mix : List (ℕ × ℕ × ℕ)) (a3 : List ExactRawTerm)
     (cv : ℕ → ℕ → ℕ → ℕ → ℚ) (hd1 : d1 ≠ 0) (he1 : e1 ≠ 0)
@@ -69,91 +56,84 @@ theorem mix_foldl_val_gen (m role older w1 d1 s1 e1 : ℕ)
         simp only [List.map_cons, List.sum_cons]
         rw [key]
         ring
-
 theorem chord_foldl_val_gen (m role w1 d1 : ℕ)
-    (chord mix : List (ℕ × ℕ × ℕ)) (a2 : List ExactRawTerm)
-    (cv : ℕ → ℕ → ℕ → ℕ → ℚ) (hd1 : d1 ≠ 0)
-    (hch_den : ∀ ch ∈ chord, ch.2.2 ≠ 0) (hmx_den : ∀ mx ∈ mix, mx.2.2 ≠ 0) :
-    ((chord.foldl (fun acc ch =>
-      if ch.2.1 = 0 then acc else
-      mix.foldl (fun a3 mx =>
-        if mx.2.1 = 0 then a3 else
-        let wtNum := (w1 * ch.2.1 * mx.2.1) <<< 20
-        let wtDen := d1 * ch.2.2 * mx.2.2
-        (m, role, ch.1, mx.1, wtNum, wtDen) :: a3) acc) a2).map
-        (fun tm => ((tm.2.2.2.2.1 : ℚ) / (tm.2.2.2.2.2 : ℚ)) *
-          cv tm.1 tm.2.1 tm.2.2.1 tm.2.2.2.1)).sum =
-    (a2.map (fun tm => ((tm.2.2.2.2.1 : ℚ) / (tm.2.2.2.2.2 : ℚ)) *
-        cv tm.1 tm.2.1 tm.2.2.1 tm.2.2.2.1)).sum +
-      (((w1 : ℚ) * (2 : ℚ) ^ 20) / (d1 : ℚ)) *
-        (chord.map (fun ch =>
-          ((ch.2.1 : ℚ) / (ch.2.2 : ℚ)) *
-            (mix.map (fun mx => ((mx.2.1 : ℚ) / (mx.2.2 : ℚ)) * cv m role ch.1 mx.1)).sum)).sum := by
-  induction chord generalizing a2 with
-  | nil => simp
-  | cons ch chs ih =>
-      have hch0 : ch.2.2 ≠ 0 := hch_den ch (List.mem_cons_self ..)
-      have hchs : ∀ c ∈ chs, c.2.2 ≠ 0 := fun c hc => hch_den c (List.mem_cons_of_mem _ hc)
-      rw [List.foldl_cons, List.map_cons, List.sum_cons]
-      by_cases h0 : ch.2.1 = 0
-      · rw [if_pos h0, ih a2 hchs, h0]; simp
-      · rw [if_neg h0, ih _ hchs,
-          mix_foldl_val_gen m role ch.1 w1 d1 ch.2.1 ch.2.2 mix a2 cv hd1 hch0 hmx_den]
-        try ring
-
+  (chord mix : List (ℕ × ℕ × ℕ)) (a2 : List ExactRawTerm)
+  (cv : ℕ → ℕ → ℕ → ℕ → ℚ) (hd1 : d1 ≠ 0)
+  (hch_den : ∀ ch ∈ chord, ch.2.2 ≠ 0) (hmx_den : ∀ mx ∈ mix, mx.2.2 ≠ 0) :
+  ((chord.foldl (fun acc ch =>
+    if ch.2.1 = 0 then acc else
+    mix.foldl (fun a3 mx =>
+     if mx.2.1 = 0 then a3 else
+     let wtNum := (w1 * ch.2.1 * mx.2.1) <<< 20
+     let wtDen := d1 * ch.2.2 * mx.2.2
+     (m, role, ch.1, mx.1, wtNum, wtDen) :: a3) acc) a2).map
+    (fun tm => ((tm.2.2.2.2.1 : ℚ) / (tm.2.2.2.2.2 : ℚ)) *
+      cv tm.1 tm.2.1 tm.2.2.1 tm.2.2.2.1)).sum =
+  (a2.map (fun tm => ((tm.2.2.2.2.1 : ℚ) / (tm.2.2.2.2.2 : ℚ)) *
+    cv tm.1 tm.2.1 tm.2.2.1 tm.2.2.2.1)).sum +
+   (((w1 : ℚ) * (2 : ℚ) ^ 20) / (d1 : ℚ)) *
+    (chord.map (fun ch =>
+      ((ch.2.1 : ℚ) / (ch.2.2 : ℚ)) *
+       (mix.map (fun mx => ((mx.2.1 : ℚ) / (mx.2.2 : ℚ)) * cv m role ch.1 mx.1)).sum)).sum := by
+ induction chord generalizing a2 with
+ | nil => simp
+ | cons ch chs ih =>
+    have hch0 : ch.2.2 ≠ 0 := hch_den ch (List.mem_cons_self ..)
+    have hchs : ∀ c ∈ chs, c.2.2 ≠ 0 := fun c hc => hch_den c (List.mem_cons_of_mem _ hc)
+    rw [List.foldl_cons, List.map_cons, List.sum_cons]
+    by_cases h0 : ch.2.1 = 0
+    · rw [if_pos h0, ih a2 hchs, h0]; simp
+    · rw [if_neg h0, ih _ hchs,
+       mix_foldl_val_gen m role ch.1 w1 d1 ch.2.1 ch.2.2 mix a2 cv hd1 hch0 hmx_den]
+      try ring
 theorem raw_foldl_val_gen (m : ℕ)
-    (raw chord mix : List (ℕ × ℕ × ℕ)) (a1 : List ExactRawTerm)
-    (cv : ℕ → ℕ → ℕ → ℕ → ℚ)
-    (hrw_den : ∀ rw0 ∈ raw, rw0.2.2 ≠ 0)
-    (hch_den : ∀ ch ∈ chord, ch.2.2 ≠ 0)
-    (hmx_den : ∀ mx ∈ mix, mx.2.2 ≠ 0) :
-    ((raw.foldl (fun acc rw0 =>
-      if rw0.2.1 = 0 then acc else
-      chord.foldl (fun a2 ch =>
-        if ch.2.1 = 0 then a2 else
-        mix.foldl (fun a3 mx =>
-          if mx.2.1 = 0 then a3 else
-          let wtNum := (rw0.2.1 * ch.2.1 * mx.2.1) <<< 20
-          let wtDen := rw0.2.2 * ch.2.2 * mx.2.2
-          (m, rw0.1, ch.1, mx.1, wtNum, wtDen) :: a3) a2) acc) a1).map
-        (fun tm => ((tm.2.2.2.2.1 : ℚ) / (tm.2.2.2.2.2 : ℚ)) *
-          cv tm.1 tm.2.1 tm.2.2.1 tm.2.2.2.1)).sum =
-    (a1.map (fun tm => ((tm.2.2.2.2.1 : ℚ) / (tm.2.2.2.2.2 : ℚ)) *
-        cv tm.1 tm.2.1 tm.2.2.1 tm.2.2.2.1)).sum +
-      (raw.map (fun rw0 =>
-        (((rw0.2.1 : ℚ) * (2 : ℚ) ^ 20) / (rw0.2.2 : ℚ)) *
-          (chord.map (fun ch =>
-            ((ch.2.1 : ℚ) / (ch.2.2 : ℚ)) *
-              (mix.map (fun mx =>
-                ((mx.2.1 : ℚ) / (mx.2.2 : ℚ)) * cv m rw0.1 ch.1 mx.1)).sum)).sum)).sum := by
-  induction raw generalizing a1 with
-  | nil => simp
-  | cons rw0 rws ih =>
-      have hrw0 : rw0.2.2 ≠ 0 := hrw_den rw0 (List.mem_cons_self ..)
-      have hrws : ∀ r' ∈ rws, r'.2.2 ≠ 0 := fun r' hr' => hrw_den r' (List.mem_cons_of_mem _ hr')
-      rw [List.foldl_cons, List.map_cons, List.sum_cons]
-      by_cases h0 : rw0.2.1 = 0
-      · rw [if_pos h0, ih a1 hrws, h0]; simp
-      · rw [if_neg h0, ih _ hrws,
-          chord_foldl_val_gen m rw0.1 rw0.2.1 rw0.2.2 chord mix a1 cv hrw0 hch_den hmx_den]
-        try ring
-
+  (raw chord mix : List (ℕ × ℕ × ℕ)) (a1 : List ExactRawTerm)
+  (cv : ℕ → ℕ → ℕ → ℕ → ℚ)
+  (hrw_den : ∀ rw0 ∈ raw, rw0.2.2 ≠ 0)
+  (hch_den : ∀ ch ∈ chord, ch.2.2 ≠ 0)
+  (hmx_den : ∀ mx ∈ mix, mx.2.2 ≠ 0) :
+  ((raw.foldl (fun acc rw0 =>
+    if rw0.2.1 = 0 then acc else
+    chord.foldl (fun a2 ch =>
+     if ch.2.1 = 0 then a2 else
+     mix.foldl (fun a3 mx =>
+      if mx.2.1 = 0 then a3 else
+      let wtNum := (rw0.2.1 * ch.2.1 * mx.2.1) <<< 20
+      let wtDen := rw0.2.2 * ch.2.2 * mx.2.2
+      (m, rw0.1, ch.1, mx.1, wtNum, wtDen) :: a3) a2) acc) a1).map
+    (fun tm => ((tm.2.2.2.2.1 : ℚ) / (tm.2.2.2.2.2 : ℚ)) *
+      cv tm.1 tm.2.1 tm.2.2.1 tm.2.2.2.1)).sum =
+  (a1.map (fun tm => ((tm.2.2.2.2.1 : ℚ) / (tm.2.2.2.2.2 : ℚ)) *
+    cv tm.1 tm.2.1 tm.2.2.1 tm.2.2.2.1)).sum +
+   (raw.map (fun rw0 =>
+     (((rw0.2.1 : ℚ) * (2 : ℚ) ^ 20) / (rw0.2.2 : ℚ)) *
+      (chord.map (fun ch =>
+        ((ch.2.1 : ℚ) / (ch.2.2 : ℚ)) *
+         (mix.map (fun mx =>
+             ((mx.2.1 : ℚ) / (mx.2.2 : ℚ)) * cv m rw0.1 ch.1 mx.1)).sum)).sum)).sum := by
+ induction raw generalizing a1 with
+ | nil => simp
+ | cons rw0 rws ih =>
+    have hrw0 : rw0.2.2 ≠ 0 := hrw_den rw0 (List.mem_cons_self ..)
+    have hrws : ∀ r' ∈ rws, r'.2.2 ≠ 0 := fun r' hr' => hrw_den r' (List.mem_cons_of_mem _ hr')
+    rw [List.foldl_cons, List.map_cons, List.sum_cons]
+    by_cases h0 : rw0.2.1 = 0
+    · rw [if_pos h0, ih a1 hrws, h0]; simp
+    · rw [if_neg h0, ih _ hrws,
+       chord_foldl_val_gen m rw0.1 rw0.2.1 rw0.2.2 chord mix a1 cv hrw0 hch_den hmx_den]
+      try ring
 theorem sum_items_reverse_gen {α : Type} (xs : List α) (g : α → ℚ) :
-    (xs.reverse.map g).sum = (xs.map g).sum := by
-  induction xs with
-  | nil => simp
-  | cons x xs ih =>
-      rw [List.reverse_cons, List.map_append, List.sum_append, ih]
-      simp [add_comm]
-
-/-- Grouped sector sum across all `(a, q_w, l)` is bounded by `scaledCst k q Oe j st r_j`
-    for all `0 ≤ j < 11` and `r_j ≤ 48`. -/
+  (xs.reverse.map g).sum = (xs.map g).sum := by
+ induction xs with
+ | nil => simp
+ | cons x xs ih =>
+    rw [List.reverse_cons, List.map_append, List.sum_append, ih]
+    simp [add_comm]
 theorem lsum_div {β : Type} (M : List β) (f : β → ℚ) (D : ℚ) :
-    (M.map fun x => f x / D).sum = (M.map f).sum / D := by
-  induction M with
-  | nil => simp
-  | cons x xs ih => simp only [List.map_cons, List.sum_cons, ih, add_div]
-
+  (M.map fun x => f x / D).sum = (M.map f).sum / D := by
+ induction M with
+ | nil => simp
+ | cons x xs ih => simp only [List.map_cons, List.sum_cons, ih, add_div]
 theorem grouped_sectors_le_scaledCst {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
     {q : ℕ} {rad : ℕ → ℕ → ℕ → ℕ} {quota : ℕ → List (ℕ × ℕ × ℕ)}
     (hquota : checkQuotaTable (Event.width k) q quota = true)
@@ -230,7 +210,6 @@ theorem grouped_sectors_le_scaledCst {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
     omega
   have hw_le_n : st.w ≤ n := by omega
   have hnf_sub : n_free = n - st.w := by omega
-  -- Evaluate `stepSum` on `exactOffersOf`
   let sh := shapeOf u j
   let cv (m' role older shift : ℕ) : ℚ :=
     (((sharedEBank.get (groupIdx sh role st.k m')).map fun e =>
@@ -315,7 +294,6 @@ theorem grouped_sectors_le_scaledCst {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
       (((Nat.choose st.h l' * 40 ^ m' * mult : ℕ) : ℚ) * (2 : ℚ) ^ 20 / ((39 : ℚ) ^ m')) *
         cmVal m' rem' t' role
   let F_sel (t' : ℕ) : ℚ := ((List.range (st.h + 1)).map (singleTL t')).sum
-  -- Exact evaluation of `(2^68 * CstPhysV2 k q Oe j st r_j)`
   have hstep_exact :
       (2 : ℚ) ^ 68 * CstPhysV2 k q Oe j st r_j =
         Uniform2754.Small.many 2 st.w (Uniform2754.Small.many R_alpha n_free F_sel) 0 +
@@ -500,8 +478,6 @@ theorem grouped_sectors_le_scaledCst {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
         exact if_neg (fun h1 => Nat.succ_ne_zero l' h1.2)
       rw [htail, add_zero]
       by_cases ht1 : t' = 1 <;> simp [ht1]
-    -- Notice: if `z_t = 0` in `sel`, then `j = 0` (since `j ≥ 1` has all `z_t > 0`),
-    -- and when `j = 0`, `aNum = 0` and `st.w = 0`, so `aff10 = 0`!
     have hz0_aff0 : ∀ z_t ∈ sel, z_t = 0 → aff10 = 0 := by
       intro z_t hmem hz0
       rcases Nat.eq_zero_or_pos j with hj0 | hj_pos
@@ -628,7 +604,6 @@ theorem grouped_sectors_le_scaledCst {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
       rw [h1]
       simp only [evalSelList, Nat.cast_one, one_mul, add_zero]
     rw [heval_eq]
-  -- Now divide `hstep_exact` by `2 ^ (p_j + 68)` and compare pointwise via `Small.grouped_mono`!
   have hp_prec : prec = p_j + 68 := by dsimp only [prec, p_j]; omega
   have hp_244 : prec ≤ 244 := by dsimp only [prec]; omega
   have hp_60 : p_j + 68 = 20 + (60 + p_j1) := by dsimp only [p_j, p_j1]; omega
@@ -799,7 +774,7 @@ theorem grouped_sectors_le_scaledCst {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
   have hp_pow60 : (2 : ℚ) ^ (p_j + 68) = (2 : ℚ) ^ 20 * ((2 : ℚ) ^ 60 * (2 : ℚ) ^ p_j1) := by
     rw [hp_60, pow_add, pow_add]
   by_cases hdrop : st.k + (a_c + w_c + l') > 8 ∨ (a_c + w_c + l') > 4 ∨ q - n + (a_c + w_c) > 9
-  · -- Failing / drop sector: exact equality with `basic R_alpha unitTL`, and `excFree = exceptional = 0`
+  ·
     have hexc0 : excFree (cFree / (2 : ℚ) ^ (p_j + 68)) a_c w_c l' = 0 := by
       dsimp only [excFree]
       by_cases hc : a_c = 1 ∧ w_c = 0 ∧ l' = 0
@@ -865,9 +840,9 @@ theorem grouped_sectors_le_scaledCst {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
     push_cast
     field_simp [h100_ne1, h100_ne2, h100_ne3, h39_ne, h2a_ne, h2b_ne]
     try ring
-  · -- Retained sector (`¬ hdrop`)
+  ·
     by_cases h100 : a_c = 1 ∧ w_c = 0 ∧ l' = 0
-    · -- Free single entry `(1, 0, 0)`
+    ·
       rcases h100 with ⟨rfl, rfl, rfl⟩
       have hd10 : ¬ dropCond 1 0 := hdrop
       have hu0 : unitTL 0 (1 + 0) = 0 := by
@@ -902,7 +877,7 @@ theorem grouped_sectors_le_scaledCst {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
         field_simp [haDen_ne, h2_20, h2_60, h2_p1]
         try ring
     · by_cases h010 : a_c = 0 ∧ w_c = 1 ∧ l' = 0
-      · -- Marked-older single entry `(0, 1, 0)`: `1 ≤ st.w` implies `1 ≤ j`, hence `1 ≤ R_alpha`!
+      ·
         rcases h010 with ⟨rfl, rfl, rfl⟩
         have hd10 : ¬ dropCond 1 0 := hdrop
         have hj_pos : 1 ≤ j := by
@@ -949,7 +924,7 @@ theorem grouped_sectors_le_scaledCst {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
           mul_nonneg (by unfold rho; norm_num)
             (div_nonneg (hcmVal_nn 1 st.h 1 1) (by positivity))
         simpa only [one_mul, zero_add] using mul_le_mul_of_nonneg_right hR1 hfac_nn
-      · -- Generic retained sector (`¬ (t' = 1 ∧ l' = 0)`)
+      ·
         have hn10 : ¬ (a_c + w_c = 1 ∧ l' = 0) := by
           rintro ⟨ht1, rfl⟩
           have hcases : (a_c = 1 ∧ w_c = 0) ∨ (a_c = 0 ∧ w_c = 1) := by omega
@@ -1012,14 +987,12 @@ theorem grouped_sectors_le_scaledCst {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
         push_cast
         field_simp [h39_ne, h2_20, h2_60, h2_p1]
         try ring
-
 #print axioms mix_foldl_val_gen
 #print axioms chord_foldl_val_gen
 #print axioms raw_foldl_val_gen
 #print axioms sum_items_reverse_gen
 #print axioms lsum_div
 #print axioms grouped_sectors_le_scaledCst
-
 end Narrow
 end StepsR
 end

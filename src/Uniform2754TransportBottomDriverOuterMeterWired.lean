@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterMeterDirect
+import Uniform2754TransportBottomDriverOuterMeterNetwork
 namespace Uniform2754.Compiler.Tape
 open ShrincsGolf OracleComp OracleSpec
 open _root_.Alias29.Contest
@@ -31,39 +31,21 @@ namespace Joint
 namespace Services.Network
 open Channel
 variable (x : Network) (q : ℕ) (h : DigTab) (o : Message → Ticket) (U : Table)
-
 set_option maxRecDepth 1400
 attribute [local irreducible] frame opening
 variable (es : History x.sz) (k : Query)
 def lookup (idx : Option (Salt × Message)) :=
-  match idx with
-  | none => x.c.fallback.read es k
-  | some j => x.fallback.digest es k (h j)
+ match idx with
+ | none => x.c.fallback.read es k
+ | some j => x.fallback.digest es k (h j)
 def runtime (decode : Query → Option (Salt × Message)) : Common x.sz :=
-  { x.c with adv := underCap x.c.adv q
-             fallback := ⟨fun hst k => x.lookup h hst k (decode k),
-               fun hst m => x.fallback.issue hst m (o m)⟩ }
+ { x.c with adv := underCap x.c.adv q
+            fallback := ⟨fun hst k => x.lookup h hst k (decode k),
+             fun hst m => x.fallback.issue hst m (o m)⟩ }
 variable (decode : Query → Option (Salt × Message))
-theorem fixed (e : decode k = none) :
-    (x.runtime q h o decode).fallback.read es k = x.c.fallback.read es k := by
-  change x.lookup h es k (decode k) = _
-  rw [e]
-  rfl
-theorem fixed2 (j : Salt × Message) (e : decode k = some j) :
-    (x.runtime q h o decode).fallback.read es k = x.fallback.digest es k (h j) := by
-  change x.lookup h es k (decode k) = _
-  rw [e]
-  rfl
-
 variable (d : Tape q)
-theorem entry_rt (p : Place) :
-    entry (x.runtime q h o decode) (x.rows h o p) p U d =
-    if ht : x.has U p then some (x.branch q h o U d p ht) else none := by rfl
 def start := x.runtime q baseH (fun _ => none) frame
 def machine : Engine := ⟨x.sz,x.start q,x.specs,x.feed q U⟩
-#print axioms fixed
-#print axioms fixed2
-#print axioms entry_rt
 end Services.Network
 end Joint
 end Outer

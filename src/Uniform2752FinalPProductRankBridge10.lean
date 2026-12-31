@@ -1,30 +1,10 @@
 import Uniform2752FinalPProductRankBridge9
 import Uniform2752FinalPProductRankStepNarrow
-
-/-!
-Statement and proofs; built by the lead before landing.
-
-Final part of the port of carbon-a1 `Uniform2752FinalPProductRanksV2` (§1 dispatch, lines 91-122 and
-a rewritten `certified_group_ok`; `rankGroup_step_le`, lines 5579-6056). `rowV2` is main's
-`RankStep.rowV2` (identical to carbon's, lines 5441-5457).
-
-* `RankCert.fullSlices`, `RankCert.FullSlicesHold` and `RankStepHoldsNarrow` are defined in
-  `Uniform2752FinalPProductRankStepNarrow`. `FullSlicesHold` (`checkShapeSlice` is `true` on the 21
-  full slices `(sh, m, 0, 8 - m)`) is the one NAMED INPUT here, taken as a hypothesis; it is to be
-  discharged by the per-slice kernel certificates.
-* The `hzero` premise of `decodeOneAB_exact_counts` (bins vanish outside `0 < k' ∧ ea + eb < k' + m`)
-  is discharged by `htrueBin_zero`, from `ChainActive.pattern` and conservation. The bound
-  `fBin β < uBaseNat` is not a hypothesis: `decodeOneAB_exact_counts` derives it from the decoder's
-  own `allBins.toNat < uBaseNat` check, i.e. from `hdec`.
-* `rankStepHoldsNarrow_of_slices : FullSlicesHold → RankStepHoldsNarrow sharedEBank`.
--/
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 24000
 set_option exponentiation.threshold 100000
-
 namespace Uniform2754.ChainDetailed.Product
-
 open Finset
 open Uniform2754.ChainCompact
 open Short2755.Primary.RootGame
@@ -35,138 +15,127 @@ open Uniform2754.ChainDetailed.Product.SharedEBank
 open Uniform2754.ChainDetailed.Product.RankCert
 open RankStep (rowV2)
 open scoped Classical BigOperators
-
 private local instance kindFiniteV2 : Fintype Reentry.Paired.ChainHistory.Kind :=
-  ⟨{.center, .one, .two, .fresh, .older, .free}, fun c => by cases c <;> simp⟩
-
+ ⟨{.center, .one, .two, .fresh, .older, .free}, fun c => by cases c <;> simp⟩
 theorem RankCert.extract_slice {sh m kLo kHi k outR : ℕ}
-    (hslice : checkShapeSlice sh m kLo kHi = true)
-    (hlo : kLo ≤ k) (hhi : k ≤ kHi)
-    (hr : if sh < 4 ∨ m = 0 then outR = 0 else outR < 3) :
-    checkOneGroup sh outR k m (shapeRadix sh)
-      (accumCorners sh m kLo kHi).1 (accumCorners sh m kLo kHi).2 (k - kLo) = true := by
-  unfold checkShapeSlice at hslice
-  dsimp only at hslice
-  have hkIdx : k - kLo ∈ List.range (kHi + 1 - kLo) :=
-    List.mem_range.mpr (by omega)
-  have hallR := List.all_eq_true.mp hslice (k - kLo) hkIdx
-  have hk_eq : kLo + (k - kLo) = k := by omega
-  rw [hk_eq] at hallR
-  have hmemR : outR ∈ (if sh < 4 || m == 0 then [0] else [0, 1, 2]) := by
-    by_cases hc : sh < 4 ∨ m = 0
-    · rw [if_pos hc] at hr
-      have hcb : (decide (sh < 4) || (m == 0)) = true := by
-        rcases hc with h1 | h2
-        · rw [decide_eq_true h1, Bool.true_or]
-        · subst h2; simp
-      change outR ∈ (if (decide (sh < 4) || (m == 0)) = true then [0] else [0, 1, 2])
-      rw [if_pos hcb, hr]
-      simp
-    · rw [if_neg hc] at hr
-      have hcb : ¬ ((decide (sh < 4) || (m == 0)) = true) := by
-        intro hb
-        rcases Bool.or_eq_true_iff.mp hb with h1 | h2
-        · exact hc (Or.inl (of_decide_eq_true h1))
-        · exact hc (Or.inr (beq_iff_eq.mp h2))
-      change outR ∈ (if (decide (sh < 4) || (m == 0)) = true then [0] else [0, 1, 2])
-      rw [if_neg hcb]
-      interval_cases outR <;> simp
-  exact List.all_eq_true.mp hallR outR hmemR
-
+  (hslice : checkShapeSlice sh m kLo kHi = true)
+  (hlo : kLo ≤ k) (hhi : k ≤ kHi)
+  (hr : if sh < 4 ∨ m = 0 then outR = 0 else outR < 3) :
+  checkOneGroup sh outR k m (shapeRadix sh)
+   (accumCorners sh m kLo kHi).1 (accumCorners sh m kLo kHi).2 (k - kLo) = true := by
+ unfold checkShapeSlice at hslice
+ dsimp only at hslice
+ have hkIdx : k - kLo ∈ List.range (kHi + 1 - kLo) :=
+  List.mem_range.mpr (by omega)
+ have hallR := List.all_eq_true.mp hslice (k - kLo) hkIdx
+ have hk_eq : kLo + (k - kLo) = k := by omega
+ rw [hk_eq] at hallR
+ have hmemR : outR ∈ (if sh < 4 || m == 0 then [0] else [0, 1, 2]) := by
+  by_cases hc : sh < 4 ∨ m = 0
+  · rw [if_pos hc] at hr
+    have hcb : (decide (sh < 4) || (m == 0)) = true := by
+     rcases hc with h1 | h2
+     · rw [decide_eq_true h1, Bool.true_or]
+     · subst h2; simp
+    change outR ∈ (if (decide (sh < 4) || (m == 0)) = true then [0] else [0, 1, 2])
+    rw [if_pos hcb, hr]
+    simp
+  · rw [if_neg hc] at hr
+    have hcb : ¬ ((decide (sh < 4) || (m == 0)) = true) := by
+     intro hb
+     rcases Bool.or_eq_true_iff.mp hb with h1 | h2
+     · exact hc (Or.inl (of_decide_eq_true h1))
+     · exact hc (Or.inr (beq_iff_eq.mp h2))
+    change outR ∈ (if (decide (sh < 4) || (m == 0)) = true then [0] else [0, 1, 2])
+    rw [if_neg hcb]
+    interval_cases outR <;> simp
+ exact List.all_eq_true.mp hallR outR hmemR
 theorem RankCert.certified_group_ok (hS : RankCert.FullSlicesHold) {sh outR k m : ℕ}
-    (hsh : sh = 0 ∨ sh = 1 ∨ sh = 2 ∨ sh = 4 ∨ sh = 5)
-    (hm4 : m ≤ 4) (h0 : sh = 0 → m = 0) (hkm : k + m ≤ 8)
-    (hr : if sh < 4 ∨ m = 0 then outR = 0 else outR < 3) :
-    ∃ kLo kHi : ℕ, kLo ≤ k ∧ k ≤ kHi ∧
-      checkOneGroup sh outR k m (shapeRadix sh)
-        (accumCorners sh m kLo kHi).1 (accumCorners sh m kLo kHi).2 (k - kLo) = true := by
-  have hmem : (sh, m, 0, 8 - m) ∈ RankCert.fullSlices := by
-    rcases hsh with rfl | rfl | rfl | rfl | rfl
-    · rw [h0 rfl]; decide
-    all_goals (interval_cases m <;> decide)
-  exact ⟨0, 8 - m, Nat.zero_le k, by omega,
-    RankCert.extract_slice (hS _ hmem) (Nat.zero_le k) (by omega) hr⟩
-
-/-- Rearrangement for the retained branch of `rankGroup_step_le`. -/
+  (hsh : sh = 0 ∨ sh = 1 ∨ sh = 2 ∨ sh = 4 ∨ sh = 5)
+  (hm4 : m ≤ 4) (h0 : sh = 0 → m = 0) (hkm : k + m ≤ 8)
+  (hr : if sh < 4 ∨ m = 0 then outR = 0 else outR < 3) :
+  ∃ kLo kHi : ℕ, kLo ≤ k ∧ k ≤ kHi ∧
+    checkOneGroup sh outR k m (shapeRadix sh)
+     (accumCorners sh m kLo kHi).1 (accumCorners sh m kLo kHi).2 (k - kLo) = true := by
+ have hmem : (sh, m, 0, 8 - m) ∈ RankCert.fullSlices := by
+  rcases hsh with rfl | rfl | rfl | rfl | rfl
+  · rw [h0 rfl]; decide
+  all_goals (interval_cases m <;> decide)
+ exact ⟨0, 8 - m, Nat.zero_le k, by omega,
+  RankCert.extract_slice (hS _ hmem) (Nat.zero_le k) (by omega) hr⟩
 theorem RankCert.retained_rearrange {Z : Type} [Fintype Z] (M D1 c d : ℚ) (C : Z → ℕ → ℚ)
-    (Y : ℕ → ℚ) (hD1 : D1 ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0) :
-    M / D1 * ((∑ z, ∑ β ∈ Finset.range 16, C z β * Y β) / c / d) =
-      (∑ β ∈ Finset.range 16, (∑ z, M * C z β) * Y β) / (D1 * (d * c)) := by
-  simp only [Finset.sum_mul]
-  rw [Finset.sum_comm (s := Finset.range 16)]
-  have hM : (∑ z, ∑ β ∈ Finset.range 16, M * C z β * Y β) =
-      M * ∑ z, ∑ β ∈ Finset.range 16, C z β * Y β := by
-    simp only [Finset.mul_sum, mul_assoc]
-  rw [hM]
-  field_simp
-
-/-- The role-combined basis polynomial of `checkOneGroup` (role row `rr`). -/
+  (Y : ℕ → ℚ) (hD1 : D1 ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0) :
+  M / D1 * ((∑ z, ∑ β ∈ Finset.range 16, C z β * Y β) / c / d) =
+    (∑ β ∈ Finset.range 16, (∑ z, M * C z β) * Y β) / (D1 * (d * c)) := by
+ simp only [Finset.sum_mul]
+ rw [Finset.sum_comm (s := Finset.range 16)]
+ have hM : (∑ z, ∑ β ∈ Finset.range 16, M * C z β * Y β) =
+   M * ∑ z, ∑ β ∈ Finset.range 16, C z β * Y β := by
+  simp only [Finset.mul_sum, mul_assoc]
+ rw [hM]
+ field_simp
 def RankCert.polyT (tb : List (List PolyAB)) (kIdx rr : ℕ) : PolyAB :=
-  combineRolePoly rr (getBasisPoly tb 0 kIdx) (getBasisPoly tb 1 kIdx) (getBasisPoly tb 2 kIdx)
-    (getBasisPoly tb 3 kIdx) (getBasisPoly tb 4 kIdx)
-
-/-- What a passing `checkOneGroup` gives: well-formed edges, and a row list `rows` that passes
-`checkRowAgainstEdges` and is produced by `pairPrefs` (merged over `rr = 2..5` for role 2). -/
+ combineRolePoly rr (getBasisPoly tb 0 kIdx) (getBasisPoly tb 1 kIdx) (getBasisPoly tb 2 kIdx)
+  (getBasisPoly tb 3 kIdx) (getBasisPoly tb 4 kIdx)
 theorem RankCert.checkOneGroup_spec {sh outR k targetM N : ℕ} {tb sb : List (List PolyAB)}
-    {kIdx : ℕ} (h : checkOneGroup sh outR k targetM N tb sb kIdx = true) :
-    checkEdgesWellFormed (sharedEBank.get (groupIdx sh outR k targetM)) = true ∧
-    ∃ rows : List (ℕ × List ℕ),
-      (∀ pr ∈ rows, checkRowAgainstEdges sh k targetM
-        (2048 * N * ((16 * N) ^ k) * ((32768 * N) ^ targetM))
-        (sharedEBank.get (groupIdx sh outR k targetM)) pr.1 pr.2 = true) ∧
-      (outR = 0 → pairPrefs k targetM (getBasisPoly tb 0 kIdx) (getBasisPoly sb 0 kIdx) =
-        some rows) ∧
-      (outR = 1 → pairPrefs k targetM (RankCert.polyT tb kIdx 1) (RankCert.polyT sb kIdx 1) =
-        some rows) ∧
-      (outR ≠ 0 → outR ≠ 1 → ∃ r2 r3 r4 r5,
-        pairPrefs k targetM (RankCert.polyT tb kIdx 2) (RankCert.polyT sb kIdx 2) = some r2 ∧
-        pairPrefs k targetM (RankCert.polyT tb kIdx 3) (RankCert.polyT sb kIdx 3) = some r3 ∧
-        pairPrefs k targetM (RankCert.polyT tb kIdx 4) (RankCert.polyT sb kIdx 4) = some r4 ∧
-        pairPrefs k targetM (RankCert.polyT tb kIdx 5) (RankCert.polyT sb kIdx 5) = some r5 ∧
-        rows = mergeMaxPref (mergeMaxPref r2 r3) (mergeMaxPref r4 r5)) := by
-  unfold checkOneGroup at h
-  dsimp only at h
-  by_cases hwf : checkEdgesWellFormed (sharedEBank.get (groupIdx sh outR k targetM)) = true
-  · rw [if_neg (by simp [hwf])] at h
-    refine ⟨hwf, ?_⟩
-    split at h
-    · exact absurd h (by decide)
-    · rename_i rows hopt
-      refine ⟨rows, fun pr hpr => List.all_eq_true.mp h pr hpr, ?_, ?_, ?_⟩
-      · intro h0
-        subst h0
-        simpa using hopt
-      · intro h1
-        subst h1
-        simpa [RankCert.polyT] using hopt
-      · intro h0 h1
-        rw [if_neg (by simpa using h0), if_neg (by simpa using h1)] at hopt
-        generalize e2 : pairPrefs k targetM
-          (combineRolePoly 2 (getBasisPoly tb 0 kIdx) (getBasisPoly tb 1 kIdx) (getBasisPoly tb 2 kIdx)
-            (getBasisPoly tb 3 kIdx) (getBasisPoly tb 4 kIdx))
-          (combineRolePoly 2 (getBasisPoly sb 0 kIdx) (getBasisPoly sb 1 kIdx) (getBasisPoly sb 2 kIdx)
-            (getBasisPoly sb 3 kIdx) (getBasisPoly sb 4 kIdx)) = o2 at hopt
-        generalize e3 : pairPrefs k targetM
-          (combineRolePoly 3 (getBasisPoly tb 0 kIdx) (getBasisPoly tb 1 kIdx) (getBasisPoly tb 2 kIdx)
-            (getBasisPoly tb 3 kIdx) (getBasisPoly tb 4 kIdx))
-          (combineRolePoly 3 (getBasisPoly sb 0 kIdx) (getBasisPoly sb 1 kIdx) (getBasisPoly sb 2 kIdx)
-            (getBasisPoly sb 3 kIdx) (getBasisPoly sb 4 kIdx)) = o3 at hopt
-        generalize e4 : pairPrefs k targetM
-          (combineRolePoly 4 (getBasisPoly tb 0 kIdx) (getBasisPoly tb 1 kIdx) (getBasisPoly tb 2 kIdx)
-            (getBasisPoly tb 3 kIdx) (getBasisPoly tb 4 kIdx))
-          (combineRolePoly 4 (getBasisPoly sb 0 kIdx) (getBasisPoly sb 1 kIdx) (getBasisPoly sb 2 kIdx)
-            (getBasisPoly sb 3 kIdx) (getBasisPoly sb 4 kIdx)) = o4 at hopt
-        generalize e5 : pairPrefs k targetM
-          (combineRolePoly 5 (getBasisPoly tb 0 kIdx) (getBasisPoly tb 1 kIdx) (getBasisPoly tb 2 kIdx)
-            (getBasisPoly tb 3 kIdx) (getBasisPoly tb 4 kIdx))
-          (combineRolePoly 5 (getBasisPoly sb 0 kIdx) (getBasisPoly sb 1 kIdx) (getBasisPoly sb 2 kIdx)
-            (getBasisPoly sb 3 kIdx) (getBasisPoly sb 4 kIdx)) = o5 at hopt
-        rcases o2 with _ | r2 <;> rcases o3 with _ | r3 <;> rcases o4 with _ | r4 <;>
-          rcases o5 with _ | r5 <;> simp only [Option.some.injEq, reduceCtorEq] at hopt
-        exact ⟨r2, r3, r4, r5, e2, e3, e4, e5, hopt.symm⟩
-  · rw [if_pos (by simp [hwf])] at h
-    exact absurd h (by decide)
-
+  {kIdx : ℕ} (h : checkOneGroup sh outR k targetM N tb sb kIdx = true) :
+  checkEdgesWellFormed (sharedEBank.get (groupIdx sh outR k targetM)) = true ∧
+  ∃ rows : List (ℕ × List ℕ),
+    (∀ pr ∈ rows, checkRowAgainstEdges sh k targetM
+      (2048 * N * ((16 * N) ^ k) * ((32768 * N) ^ targetM))
+      (sharedEBank.get (groupIdx sh outR k targetM)) pr.1 pr.2 = true) ∧
+    (outR = 0 → pairPrefs k targetM (getBasisPoly tb 0 kIdx) (getBasisPoly sb 0 kIdx) =
+      some rows) ∧
+    (outR = 1 → pairPrefs k targetM (RankCert.polyT tb kIdx 1) (RankCert.polyT sb kIdx 1) =
+      some rows) ∧
+    (outR ≠ 0 → outR ≠ 1 → ∃ r2 r3 r4 r5,
+      pairPrefs k targetM (RankCert.polyT tb kIdx 2) (RankCert.polyT sb kIdx 2) = some r2 ∧
+      pairPrefs k targetM (RankCert.polyT tb kIdx 3) (RankCert.polyT sb kIdx 3) = some r3 ∧
+      pairPrefs k targetM (RankCert.polyT tb kIdx 4) (RankCert.polyT sb kIdx 4) = some r4 ∧
+      pairPrefs k targetM (RankCert.polyT tb kIdx 5) (RankCert.polyT sb kIdx 5) = some r5 ∧
+      rows = mergeMaxPref (mergeMaxPref r2 r3) (mergeMaxPref r4 r5)) := by
+ unfold checkOneGroup at h
+ dsimp only at h
+ by_cases hwf : checkEdgesWellFormed (sharedEBank.get (groupIdx sh outR k targetM)) = true
+ · rw [if_neg (by simp [hwf])] at h
+   refine ⟨hwf, ?_⟩
+   split at h
+   · exact absurd h (by decide)
+   · rename_i rows hopt
+     refine ⟨rows, fun pr hpr => List.all_eq_true.mp h pr hpr, ?_, ?_, ?_⟩
+     · intro h0
+       subst h0
+       simpa using hopt
+     · intro h1
+       subst h1
+       simpa [RankCert.polyT] using hopt
+     · intro h0 h1
+       rw [if_neg (by simpa using h0), if_neg (by simpa using h1)] at hopt
+       generalize e2 : pairPrefs k targetM
+        (combineRolePoly 2 (getBasisPoly tb 0 kIdx) (getBasisPoly tb 1 kIdx) (getBasisPoly tb 2 kIdx)
+          (getBasisPoly tb 3 kIdx) (getBasisPoly tb 4 kIdx))
+        (combineRolePoly 2 (getBasisPoly sb 0 kIdx) (getBasisPoly sb 1 kIdx) (getBasisPoly sb 2 kIdx)
+          (getBasisPoly sb 3 kIdx) (getBasisPoly sb 4 kIdx)) = o2 at hopt
+       generalize e3 : pairPrefs k targetM
+        (combineRolePoly 3 (getBasisPoly tb 0 kIdx) (getBasisPoly tb 1 kIdx) (getBasisPoly tb 2 kIdx)
+          (getBasisPoly tb 3 kIdx) (getBasisPoly tb 4 kIdx))
+        (combineRolePoly 3 (getBasisPoly sb 0 kIdx) (getBasisPoly sb 1 kIdx) (getBasisPoly sb 2 kIdx)
+          (getBasisPoly sb 3 kIdx) (getBasisPoly sb 4 kIdx)) = o3 at hopt
+       generalize e4 : pairPrefs k targetM
+        (combineRolePoly 4 (getBasisPoly tb 0 kIdx) (getBasisPoly tb 1 kIdx) (getBasisPoly tb 2 kIdx)
+          (getBasisPoly tb 3 kIdx) (getBasisPoly tb 4 kIdx))
+        (combineRolePoly 4 (getBasisPoly sb 0 kIdx) (getBasisPoly sb 1 kIdx) (getBasisPoly sb 2 kIdx)
+          (getBasisPoly sb 3 kIdx) (getBasisPoly sb 4 kIdx)) = o4 at hopt
+       generalize e5 : pairPrefs k targetM
+        (combineRolePoly 5 (getBasisPoly tb 0 kIdx) (getBasisPoly tb 1 kIdx) (getBasisPoly tb 2 kIdx)
+          (getBasisPoly tb 3 kIdx) (getBasisPoly tb 4 kIdx))
+        (combineRolePoly 5 (getBasisPoly sb 0 kIdx) (getBasisPoly sb 1 kIdx) (getBasisPoly sb 2 kIdx)
+          (getBasisPoly sb 3 kIdx) (getBasisPoly sb 4 kIdx)) = o5 at hopt
+       rcases o2 with _ | r2 <;> rcases o3 with _ | r3 <;> rcases o4 with _ | r4 <;>
+        rcases o5 with _ | r5 <;> simp only [Option.some.injEq, reduceCtorEq] at hopt
+       exact ⟨r2, r3, r4, r5, e2, e3, e4, e5, hopt.symm⟩
+ · rw [if_pos (by simp [hwf])] at h
+   exact absurd h (by decide)
 theorem rankGroup_step_le (hS : RankCert.FullSlicesHold)
     {H : Type} [Fintype H] [DecidableEq H]
     {u b : ℕ} (hu : u = 16 ∨ u = 32) (hb : b < 11)
@@ -215,7 +184,6 @@ theorem rankGroup_step_le (hS : RankCert.FullSlicesHold)
   rw [hN] at hgrp_ok
   let den := 2048 * N * ((16 * N) ^ k') * ((32768 * N) ^ m)
   let es := sharedEBank.get (groupIdx sh outR k' m)
-  -- Partition LHS over exit pairs `(ea, eb) ∈ exitPairs` (`ea + eb ≤ k' + m`)
   let exitPairs : Finset (ℕ × ℕ) :=
     ((Finset.range (k' + m + 1)) ×ˢ (Finset.range (k' + m + 1))).filter
       fun ab => ab.1 + ab.2 ≤ k' + m
@@ -256,7 +224,6 @@ theorem rankGroup_step_le (hS : RankCert.FullSlicesHold)
       rintro ⟨e1, e2⟩
       exact hne (Prod.ext e1.symm e2.symm)
     · intro hna; exact (hna hmem_p).elim
-  -- Rewrite `pickVal ea eb` in terms of `trueFlat` and `trueBin`
   have hpickVal_eq : ∀ ea eb, ea + eb ≤ k' + m →
       let i := k' + m - ea - eb
       let sp := sigmaSplitSpec sh i
@@ -302,7 +269,7 @@ theorem rankGroup_step_le (hS : RankCert.FullSlicesHold)
             rowV2 b m r vShift (Uniform2754.ChainActive.runs p) z (V_exit ea eb)) /
             (N : ℚ) ^ P.card) = _
       by_cases hret : Reentry.ChainBins.retained (Uniform2754.ChainActive.runs p)
-      · -- Retained pick
+      ·
         simp only [hab, hret, and_self, not_true_eq_false, and_false, ite_false, ite_true,
           zero_mul, zero_add]
         have hlive_card :
@@ -400,7 +367,7 @@ theorem rankGroup_step_le (hS : RankCert.FullSlicesHold)
         rw [hden_eq]
         exact RankCert.retained_rearrange _ _ _ _ _ _ (by positivity) (mul_ne_zero hN_ne (by norm_num))
           (pow_ne_zero _ hN_ne)
-      · -- Unretained (`flat`) pick
+      ·
         simp only [hab, hret, not_false_eq_true, and_self, and_false, ite_true, ite_false,
           zero_mul, Finset.sum_const_zero, add_zero]
         have hper_z : ∀ z : ↥P → Fin N,
@@ -420,7 +387,6 @@ theorem rankGroup_step_le (hS : RankCert.FullSlicesHold)
         field_simp
         try rfl
     · rcases not_and_or.mp hab with h | h <;> simp [h]
-  -- Extract `checkEdgesWellFormed es` and the rows from `checkOneGroup`
   obtain ⟨hwf_es, rows0, hrows_chk, hrow0, hrow1, hrow2⟩ := RankCert.checkOneGroup_spec hgrp_ok
   replace hwf_es : checkEdgesWellFormed es = true := hwf_es
   obtain ⟨hnd_es, hall_shifts⟩ := Bool.and_eq_true_iff.mp hwf_es
@@ -459,7 +425,7 @@ theorem rankGroup_step_le (hS : RankCert.FullSlicesHold)
               ∑ β ∈ Finset.range idx, RankCert.trueBin u b s P sw sh_bool d ea eb β ≤
             pref.getD idx 0) := by
     rcases hmode with ⟨rfl, _, _⟩ | ⟨rfl, _, _, _, _, _⟩ | ⟨rfl, _, _, _⟩
-    · -- `outR = 0`
+    ·
       have hpp := hrow0 rfl
       obtain ⟨_, hmem_vp, hpos_lu⟩ := RankCert.pairPrefsFuel_spec _ k' m _ _ rows0
         le_rfl ht_deg.1 hs_deg.1 hpp
@@ -474,7 +440,7 @@ theorem rankGroup_step_le (hS : RankCert.FullSlicesHold)
         (RankCert.trueBin u b s P sw sh_bool d ea eb)
         (ht_ev ea eb heb16) (hs_ev ea eb) (htrueBin_zero ea eb) hdec
       exact ⟨pref, hmem, fun idx hidx => (hexact idx hidx).symm.le⟩
-    · -- `outR = 1`
+    ·
       have hpp := hrow1 rfl
       obtain ⟨_, hmem_vp, hpos_lu⟩ := RankCert.pairPrefsFuel_spec _ k' m _ _ rows0
         le_rfl ht_deg.1 hs_deg.1 hpp
@@ -489,7 +455,7 @@ theorem rankGroup_step_le (hS : RankCert.FullSlicesHold)
         (RankCert.trueBin u b s P sw sh_bool d ea eb)
         (ht_ev ea eb heb16) (hs_ev ea eb) (htrueBin_zero ea eb) hdec
       exact ⟨pref, hmem, fun idx hidx => (hexact idx hidx).symm.le⟩
-    · -- `outR = 2` (4 fresh peak profiles `2, 3, 4, 5` merged by `mergeMaxPref`)
+    ·
       obtain ⟨r2, r3, r4, r5, hp2, hp3, hp4, hp5, hrows0⟩ := hrow2 (by decide) (by decide)
       let tR (rr : ℕ) := combineRolePoly rr
         (getBasisPoly ac.1 0 (k' - kLo)) (getBasisPoly ac.1 1 (k' - kLo))
@@ -528,7 +494,6 @@ theorem rankGroup_step_le (hS : RankCert.FullSlicesHold)
       have hposZ : 0 < RankCert.evalPolyAB (tR (2 + d.val)) (16 * ea + eb) :=
         lt_of_lt_of_eq (show (0 : ℤ) < (RankCert.trueTotal u b s P sw sh_bool d ea eb : ℤ) by exact_mod_cast htot_pos)
           (ht_ev ea eb heb16).symm
-      -- Dispatch `d : Fin 4` (`2 + d.val ∈ {2, 3, 4, 5}`)
       have hfind_d : ∃ pref_d,
           decodeOneAB k' m (16 * ea + eb)
             (RankCert.evalPolyAB (tR (2 + d.val)) (16 * ea + eb))
@@ -560,7 +525,6 @@ theorem rankGroup_step_le (hS : RankCert.FullSlicesHold)
       exact ⟨pref_m, hmem_m, fun idx hidx =>
         (hexact idx hidx).symm.le.trans (hle_dm idx hidx)⟩
   obtain ⟨rows, hrows_ok, hrows_lu⟩ := hrow_exists
-  -- Conclude by `noDupEdges_subsum` across `(ea, eb) ∈ exitPairs`
   rw [hlhs_part]
   have hsum_div :
       (((es.map fun e =>
@@ -609,15 +573,12 @@ theorem rankGroup_step_le (hS : RankCert.FullSlicesHold)
     refine ⟨e, he_mem, hea, heb, ?_⟩
     rw [hpickVal_eq ab.1 ab.2 heab]
     simpa only [hea, heb] using hdom_e
-
 theorem rankStepHoldsNarrow_of_slices (hS : RankCert.FullSlicesHold) :
-    RankStepHoldsNarrow sharedEBank := by
-  intro H _ _ u b hu hb s A W L hA hW hL outR sw sh_bool hmode hkm hm4 vShift hb0 hrole d r hr
-    V_exit hV_nn hV_anti
-  exact rankGroup_step_le hS hu hb s hA hW hL hmode hkm hm4 hb0 hrole d hr V_exit hV_nn hV_anti
-
+  RankStepHoldsNarrow sharedEBank := by
+ intro H _ _ u b hu hb s A W L hA hW hL outR sw sh_bool hmode hkm hm4 vShift hb0 hrole d r hr
+  V_exit hV_nn hV_anti
+ exact rankGroup_step_le hS hu hb s hA hW hL hmode hkm hm4 hb0 hrole d hr V_exit hV_nn hV_anti
 #print axioms RankCert.certified_group_ok
 #print axioms rankGroup_step_le
 #print axioms rankStepHoldsNarrow_of_slices
-
 end Uniform2754.ChainDetailed.Product
