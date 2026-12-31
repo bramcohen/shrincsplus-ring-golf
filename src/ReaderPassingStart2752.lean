@@ -78,6 +78,7 @@ theorem message_first {h : Hash} {m : Message} (d : Reference.Decoded h m) (pk :
   rw [hi]
   change msg (SaltReader.salt (Wire.pack d.fields) 0 64 64 28) m :: _ = _
   rw [salt_pack_cast]
+  rfl
 
 #print axioms parsed_calls
 #print axioms message_first
