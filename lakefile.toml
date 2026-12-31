@@ -9869,6 +9869,7 @@ globs = [
   "Uniform2752NonceDirectCache",
   "Uniform2752NonceDirectGate",
   "Uniform2752NonceDirectRelease",
+  "Uniform2752NonceDirectTape",
   "Uniform2752NonceDraw",
   "Uniform2752NonceDrawCharge",
   "Uniform2752NonceEarliest",
