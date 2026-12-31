@@ -205,3 +205,21 @@ W22.I27 | stage 2 | astra-w22 | high extrapolation risk | 13 paired probes | no 
 Design and module lists are in KernelStrata2752.md on bramcohen/astra-w22-strata at 3e77e9ed8e6297b29e762475914b7e78e7fad858. Fetch bramcohen/astra-w22-strata-measure-only at 5a6c407d7a5dbe2c290e1bf5b60402e8667ce20a for the input objects without merging it. Use scripts/NonceKernelPairs2752.py with the queue builds directory as the sole argument. The script reads only completed jobs for the pinned SHA and requires a separate successful fresh target in each arm. It verifies the paired payloads, manifests, dependency trace and source triples, timing records, object presence, strict per-process 8000000000 B cutoff and all axiom report counts and multisets. It retains signed shares. A missing or excluded pair suppresses the combined estimate.
 
 The initial report SHA256 is 6acef9eacf909feb15a8379f45cdc5e042e515adafff690675048393821292f7 with no results. Parser regression on the three earlier plain pilots reproduced their timing tuples, dependency counts 19, 857 and 9, and axiom counts 21, 60 and 66. A synthetic 30% share in all 13 pairs returned 30% in every class and both aggregates. The route-byte calculation uses the original 112971588 B class inventory. Neither this calculation nor the unweighted sample CPU ratio substitutes for measured route CPU weights.
+
+### Coverage for class weighting at 10:08 UTC
+
+W22.I27 | stage 2 | astra-w22 | high extrapolation risk | 0 incremental μG, B or CPU credit
+
+Run KernelCoverage2752.py with the I27 route classification, 05:30 archive and fresh timing table. It retains successful single-process timings matching the module name and source digest, with a matching manifest, and deduplicates overlapping extracts by job and module. Each measured module contributes its median CPU seconds across observations. Summing the individual minima or maxima gives 154844.54 or 163256.38 seconds. These describe dispersion from repeated observations of 2184 modules. Imported objects, machine load and build conditions may differ even for identical sources.
+
+| Class | Timed / total | Timed raw B | Class B covered | Sum median CPU s | Measured CPU weight |
+|---|---:|---:|---:|---:|---:|
+| K | 1174 / 4030 | 15786389 | 28.54% | 119411.380 | 75.331% |
+| T | 3208 / 10571 | 16903723 | 36.67% | 34237.785 | 21.599% |
+| D | 48 / 84 | 6714301 | 72.25% | 1892.925 | 1.194% |
+| G | 267 / 1342 | 489984 | 21.55% | 2974.525 | 1.876% |
+| All | 4697 / 16027 | 39894397 | 35.31% | 158516.615 | 100% |
+
+K accounts for 48.96% of selected bytes and 75.33% of observed CPU. The latter weight applies only to the timed subset. Leave the other 11330 modules unestimated here. Use the forecast owner's class-specific projections for the entire route.
+
+Fresh table SHA256 6ca46706042c2ce49eb6b026ea5136f4f191152c180923d73854981868423162. Coverage stdout SHA256 e59d0b02f2f833da9a3ce72052b10293a2714bf3b2127f8fc6b7ab3ba585b48a. For the separate I21 comparison against I16 the same timing table gives 632 new exact matches, 7291 remaining and 3251.04 clipped s, replacing earlier increments. Increment SHA256 6ad27711dd8bef5629b31a3e702b4e81d9e0bed87c5f74a7ee1bc7298d396c3b.
