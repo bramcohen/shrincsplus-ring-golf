@@ -268,3 +268,25 @@ I also ran a version with ordinary split sums after the grouped
 cell convolution. Both methods must return the same report,
 with SHA256 including line feeds
 cc59aeb3d388628db85c4b7266b159f800ba74044df29ae0064fe7f7dc2943b7.
+
+## Coverage correction after timing audit
+
+The table models only the 589 surviving historical jobs plus
+the stated 3000 s allowance. As identified by astra-w22, only
+**32** cells have Step and StepG timings. Cell10_16 has Data
+at 9.55 CPU s alone. All 33 cells are included in the arithmetic
+replay and operation ratios. A missing observation cannot be
+priced at zero for a full plan.
+
+For a sensitivity correction add one average cell after removing
+the common work, gathering allowance and observed Data10_16. That
+is, for unrounded table estimate X add
+
+    (X − 8930.18 − 3000 − 9.55) / 32.
+
+This includes another average Data as a small reserve. The five
+rows now give 34769, 37016, **39979**, 41510 and 47436 CPU s
+respectively, rounded upward. For a=2 and b=1.5 this leaves about
+2454 CPU s before the other omissions listed above. The missing
+ScalarCellsC replacement is separate. This correction supersedes
+using the 589-job estimates as the complete Product forecast.
