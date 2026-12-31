@@ -513,25 +513,49 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 
 | Step | Scope | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---:|---:|---|
+| 2 | Physical cache and menu for the installed reader, including success transport to lookup and to compatible signing trials | 0 | 470541 | 2975.53 | 10 | — |
+| 2.4.3 | Construct a synchronized owner induction with two answer functions | 0 | @2 | @2 | @2 | +0 μG / −66 s / −24000 B · reuse traversal with two tip rules |
 | 3 | Close hH1 by LargePort.heavy_of_retained with 10^6 × largeBill coreHeavy ≤ 71358/100 | 711.717263898 | 14928558 | 13760 | ? | — |
 | 3.1 | sweepRetained for 78 live rows q ≥ 46 including sweepCharge | 5.039516449 | 273951 | 1220 | 0.0095 | — |
 | 3.2 | firstRetained for 51 live rows q < 46 summing j < 26 with spillS | 372.402800560 | 12653262 | 9302 | 6.15 | — |
 | 3.3 | middleRetained via FirstSource.middle on j ∈ [26,36) for 51 live rows without spill | 8.856187821 | @3.4 | ? | ? | — |
 | 3.4 | finalDate via RouteDigits.final_of_paired for 408 unrestricted date cells | 225.802865029 | 2001345 | 3238 | 3.59 | +0 μG / −62 s / −1024 B · 2 GiB fallback vs aligned fours |
 | 3.5 | Assemble the four estimates with heavy_of_retained | 99.615894040 | ? | ? | ? | — |
+| 4 | Realize the source law, common exterior, free completions, live fees and physical lookup on one installed population | 0 | 502048 | 4595.54 | 10 | 0 μG / −165.31 s / −300 B · group short files |
+| 5 | Instantiate the nonce, service and verifier inputs of installedPath2752_place_pop for the switched programs | 0 | 791701 | 7108.21 | 10 | — |
+| 5.10.2.3 | Reproduce group 3.3 at 791701 bytes for 215 files and compare to 512 KiB | 0 | @5 | @5 | @5 | +0 μG / −63 s / −66685 B · share repeated setup |
 | 6 | Supply retain, joint and late to images2752_low_bill_of_bands | 10375 | 40529261 | 75687 | 7.2 | — |
 | 6.1 | retain via retain_of_numerators at F=1136 gives ∑ retainedAt ≤ 1136.123 | 1136 | 1818374 | 65767 | 7 | — |
 | 6.1.2 | DirectNumerators for t=q−1 from final_sound.1 and 6.1.4 | 1016.573717 | @6.1 | 1314 | @6.1 | +0.1 μG / −168 s / +20000 B · open ranks from six entrants |
 | 6.1.3 | WalkNumerators for t=q−1 from final_sound.2 and 6.1.4 | 113.464697411 | @6.1 | 64453 | @6.1 | +2 μG / −63244 s / +95000 B · broad rank envelope and one late entrant |
+| 6.1.3.2 | All active finalWidths conjuncts by load and width | @6.1.3 | @6.1 | @6.1.3 | @6.1 | +0.14 μG / −443 s / +25000 B · terminal panel pooling at seven |
 | 6.2 | joint gives 2^20·totalCost exactRows ≤ 2530580843 via ticketJoint at 4271/2 | 2135.5 | 22533051 | 3920 | 7.2 | +47 μG / −42 s / −15000 B · strict binary profile |
 | 6.3 | late via Uniform2752LatePort.lateSum2752 gives lateSum ≤ 1144 | 1144 | 16177836 | 6000 | 6 | — |
 | 6.3.1.1.2 | LateDirectChecked.verified via from_loads bounds acrossDates by directFee for q≥7 | 674.5101623535156 | @6.3 | @6.3 | @6.3 | +9 μG / −0 s / −162077 B · nine stored mantissa bits |
+| 7 | Assemble the reader and companion certificate from the installed signer fields | — | @G7 | @G7 | @G7 | — |
+| 7.8.5.5 | Bound the actual fresh charge by the HT2 account using all four conditional laws | — | @G7.2 | @G7.2 | @G7.2 | 0 μG / −39 s / −2144396 B · exact row runs and endpoint checks, scenario at 3e8401093 |
 
 Section 2 at `b338fc2e1` on `bramcohen/astra-w19-supplier` uses
 ReaderPhysicalBudget2752. The 2,975.53 s figure is a sensitivity
 scenario and 10 GiB is a ceiling. Reusing the traversal in 2.4.3
 would avoid prospective duplication outside the inventory. It does
 not shrink the bytes already counted.
+
+The measure and nonce scenarios use ReaderMeasureBudget2752 at
+`27e769f47` and NonceResources2752 at `3b62b5bfd`. Both use a
+per-process ceiling, with serial time modeled before replay.
+The saved setup in 5.10.2.3 can overlap other bundling changes.
+For 6.1.3.2 the additional terminal calculation is outside the
+broad rank model and assumes its rank and hot caps. The estimate
+for pooling at seven still needs all-load verification.
+
+SignerResourceTrade2752 at `bramcohen/w2-a5-census` `3e8401093`
+prices 650 affine runs instead of 58,287 literal rows. Subtracting
+16,384 B for a helper from 2,160,780 B gross gives 2,144,396 B
+potential net savings. Charge once against the included literals
+in the signer overlay. There is no timing sample for these 15
+modules and the seconds are a sensitivity estimate. This does
+not reduce the G7 target.
 
 ### H · historical checks matched by source
 
