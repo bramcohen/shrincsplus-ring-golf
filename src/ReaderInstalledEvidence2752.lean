@@ -52,7 +52,7 @@ open CappedWriter (programs)
 namespace Signing
 def Evidence (r : Signing) (w : Trial Empty) (m : Message) : Prop :=
   (∀ p, w.kept p → ∃ t, Witness w.sk m (mark r.pair) w.h p t) ∧
-    OutputRows w r.rows m
+    OutputRows w r.rows m ∧ r.LegacyCells w m
 
 def AtNode (r : Signing) (w : Trial Empty) (u : ℕ) : Prop :=
   ∀ m k es rel, Run w.p w.tree w.x u = ((Raw.sign m k,es),rel) → r.Evidence w m
@@ -101,11 +101,11 @@ include x point top
 theorem Match.activeRows (off : r.selector = none) {u : ℕ} (data : r.AtNode w u) :
     ActiveRows w (x.panel off) r.rows u := by
   intro m k es rel node
-  obtain ⟨live,visits⟩ := data m k es rel node
+  obtain ⟨live,visits,legacy⟩ := data m k es rel node
   obtain ⟨tree,boot⟩ := (topAgreement w.sk m w.h r.pair top).returned
   have ht : w.P.h = 197 := by rw [point] <;> rfl
   have tok : w.P.T = 75723 := by rw [point] <;> rfl
-  exact ⟨⟨r.pair,tree,x.install off m ht tok top boot live⟩,visits⟩
+  exact ⟨⟨r.pair,tree,x.install off m ht tok top boot live legacy⟩,visits⟩
 
 theorem Match.prior {u : ℕ} (data : r.PriorNode w u)
     (ag : w.Agree u) (active : w.Active u) (sign : IsSign w.p w.tree w.x u) :
