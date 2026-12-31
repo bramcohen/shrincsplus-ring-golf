@@ -2112,3 +2112,411 @@ missing = "The S task list, graph, supplier blobs and recorded main reference in
 [SyntaxReach2752]
 note = "SyntaxReach2752.md"
 missing = "The frozen S, signer, support, main scan and command manifests are external inputs"
+
+[LogCapOwnerMeter2752]
+note = "LogCapOwnerMeter2752.md"
+lines = ["4 54916 9856 23224848 23209640 1742776 623781480", "ordinary margin 15168175"]
+
+[SignLogBootFront2752]
+uncited = true
+
+[SignLogBootSpan2752]
+uncited = true
+
+[SignLogBootTop2752]
+note = "SignLogBootTop2752.md"
+missing = "the earlier SignLogImage2752.lean with an inline code list (now in SignLogCode2752.lean)"
+
+[SignLogCapActive2752]
+uncited = true
+
+[SignLogCapActiveTail2752]
+uncited = true
+
+[SignLogCapAdvance2752]
+uncited = true
+
+[SignLogCapAlternation2752]
+uncited = true
+
+[SignLogCapAppend2752]
+uncited = true
+
+[SignLogCapBankArrival2752]
+uncited = true
+
+[SignLogCapBankFreeze2752]
+uncited = true
+
+[SignLogCapBanks2752]
+uncited = true
+
+[SignLogCapBoot2752]
+note = "SignLogCapBoot2752.md"
+missing = "a module-level read helper in SignLogHeadClear2752.py (currently local to check)"
+
+[SignLogCapBoundary2752]
+uncited = true
+
+[SignLogCapBucket2752]
+uncited = true
+
+[SignLogCapBucketRun2752]
+uncited = true
+
+[SignLogCapCarried2752]
+uncited = true
+
+[SignLogCapChildControl2752]
+uncited = true
+
+[SignLogCapChildMenu2752]
+note = "SignLogCapChildMenu2752.md"
+lines = ["314 identical words, 243 steps per chain, at most 1706 menu steps"]
+
+[SignLogCapChildSteps2752]
+uncited = true
+
+[SignLogCapChildSuccessorBanks2752]
+uncited = true
+
+[SignLogCapChildTipSelectors2752]
+note = "SignLogCapChildTipSelectors2752.md"
+lines = ["5 by 5, first 25 pairs agree", "15 by 15, first 211 pairs agree"]
+
+[SignLogCapControl2752]
+uncited = true
+
+[SignLogCapCountRows2752]
+note = "SignLogCapCountRows2752.md"
+lines = ["718329201 715253559 3075642", "671974160 668898373 3075787"]
+
+[SignLogCapCountedAssembly2752]
+note = "SignLogCapCountedAssembly2752.md"
+lines = ["HT2 builder 570411 blocks, 50701339 ordinary", "HT0 builder 570411 blocks, 50701296 ordinary"]
+
+[SignLogCapCountedPaid2752]
+note = "SignLogCapCountedPaid2752.md"
+lines = ["718329201 remaining 0", "671974160 remaining 3075787"]
+
+[SignLogCapDirectory2752]
+uncited = true
+
+[SignLogCapDual2752]
+uncited = true
+
+[SignLogCapFixed2752]
+uncited = true
+
+[SignLogCapForest2752]
+uncited = true
+
+[SignLogCapFresh2752]
+uncited = true
+
+[SignLogCapFreshList2752]
+uncited = true
+
+[SignLogCapGate2752]
+uncited = true
+
+[SignLogCapHalfSteps2752]
+uncited = true
+
+[SignLogCapInsertionArrival2752]
+uncited = true
+
+[SignLogCapJunction2752]
+uncited = true
+
+[SignLogCapLand2752]
+uncited = true
+
+[SignLogCapLiveSuffix2752]
+uncited = true
+
+[SignLogCapLowerDraw2752]
+uncited = true
+
+[SignLogCapLowerRows2752]
+note = "SignLogCapLowerRows2752.md"
+lines = ["992 middle rows, maximum 7388, totals 8924590 2773897842"]
+
+[SignLogCapLowerSweep2752]
+uncited = true
+
+[SignLogCapMachine2752]
+uncited = true
+
+[SignLogCapMeeting2752]
+uncited = true
+
+[SignLogCapMenuRebase2752]
+uncited = true
+
+[SignLogCapMenuScope2752]
+uncited = true
+
+[SignLogCapNewTag2752]
+uncited = true
+
+[SignLogCapNext2752]
+uncited = true
+
+[SignLogCapNextDemand2752]
+uncited = true
+
+[SignLogCapNormalize2752]
+uncited = true
+
+[SignLogCapOrders2752]
+uncited = true
+
+[SignLogCapOwnerAppend2752]
+uncited = true
+
+[SignLogCapOwnerDraw2752]
+uncited = true
+
+[SignLogCapOwnerFrame2752]
+uncited = true
+
+[SignLogCapOwnerHeap2752]
+uncited = true
+
+[SignLogCapOwnerMachine2752]
+uncited = true
+
+[SignLogCapOwnerRest2752]
+uncited = true
+
+[SignLogCapOwnerSweep2752]
+uncited = true
+
+[SignLogCapPacket2752]
+uncited = true
+
+[SignLogCapPhysical2752]
+uncited = true
+
+[SignLogCapPhysicalLists2752]
+uncited = true
+
+[SignLogCapPick2752]
+uncited = true
+
+[SignLogCapPickBank2752]
+uncited = true
+
+[SignLogCapPop2752]
+uncited = true
+
+[SignLogCapPriced2752]
+uncited = true
+
+[SignLogCapProjection2752]
+uncited = true
+
+[SignLogCapReach2752]
+uncited = true
+
+[SignLogCapRead2752]
+uncited = true
+
+[SignLogCapReenter2752]
+uncited = true
+
+[SignLogCapReframe2752]
+uncited = true
+
+[SignLogCapReload2752]
+uncited = true
+
+[SignLogCapReplant2752]
+uncited = true
+
+[SignLogCapResident2752]
+uncited = true
+
+[SignLogCapResumed2752]
+uncited = true
+
+[SignLogCapRetain2752]
+uncited = true
+
+[SignLogCapReturnChild2752]
+uncited = true
+
+[SignLogCapRootPoint2752]
+uncited = true
+
+[SignLogCapRootWindow2752]
+uncited = true
+
+[SignLogCapRoute2752]
+uncited = true
+
+[SignLogCapRowBoot2752]
+uncited = true
+
+[SignLogCapSelect2752]
+uncited = true
+
+[SignLogCapStable2752]
+uncited = true
+
+[SignLogCapStream2752]
+uncited = true
+
+[SignLogCapSweep2752]
+uncited = true
+
+[SignLogCapTailWord2752]
+uncited = true
+
+[SignLogCapTopEnter2752]
+uncited = true
+
+[SignLogCapTraversal2752]
+uncited = true
+
+[SignLogCapTree2752]
+uncited = true
+
+[SignLogCapTreeFrame2752]
+uncited = true
+
+[SignLogCapTwoBanks2752]
+uncited = true
+
+[SignLogCapWalk2752]
+uncited = true
+
+[SignLogCapWin2752]
+uncited = true
+
+[SignLogHeadAppend2752]
+uncited = true
+
+[SignLogHeadCalls2752]
+note = "SignLogHeadCalls2752.md"
+missing = "a module-level read helper in SignLogHeadClear2752.py (currently local to check)"
+
+[SignLogHeadClear2752]
+uncited = true
+
+[SignLogHeadDispatch2752]
+note = "SignLogHeadDispatch2752.md"
+missing = "a module-level read helper in SignLogHeadClear2752.py (currently local to check)"
+
+[SignLogHeadInstall2752]
+note = "SignLogHeadInstall2752.md"
+missing = "a module-level read helper in SignLogHeadClear2752.py (currently local to check)"
+
+[SignLogHeadRequest2752]
+note = "SignLogHeadRequest2752.md"
+missing = "a module-level read helper in SignLogHeadClear2752.py (currently local to check)"
+
+[SignLogHeadSeek2752]
+note = "SignLogHeadSeek2752.md"
+missing = "a module-level read helper in SignLogHeadClear2752.py (currently local to check)"
+
+[SignLogHigh2752]
+uncited = true
+
+[SignLogIndexedBootProof2752]
+uncited = true
+
+[SignLogIndexedCost2752]
+uncited = true
+
+[SignLogIndexedCover2752]
+uncited = true
+
+[SignLogIndexedPrice2752]
+uncited = true
+
+[SignLogInstaller2752]
+uncited = true
+
+[SignLogLeafOpen2752]
+uncited = true
+
+[SignLogNonroot2752]
+uncited = true
+
+[SignLogOfferBack2752]
+uncited = true
+
+[SignLogOfferBody2752]
+uncited = true
+
+[SignLogOfferBuilder2752]
+note = "SignLogOfferBuilder2752.md"
+lines = ["ht2 (2100738, 718329201) 16703961306", "ht0 (1866859, 671974160) 13910541023"]
+
+[SignLogOfferCost2752]
+uncited = true
+
+[SignLogOfferDraw2752]
+uncited = true
+
+[SignLogOfferEnter2752]
+uncited = true
+
+[SignLogOfferLoop2752]
+uncited = true
+
+[SignLogOfferSpan2752]
+note = "SignLogOfferSpan2752.md"
+lines = ["ht2 builder 51271754 search 16652689552 total 16703961306", "ht0 builder 51271711 search 13859269312 total 13910541023"]
+
+[SignLogOrders2752]
+note = "SignLogOrders2752.md"
+lines = ["512 match matrices checked, repeat budgets below 2^30"]
+
+[SignLogOwnerFirstPass2752]
+uncited = true
+
+[SignLogOwnerOrdered2752]
+uncited = true
+
+[SignLogOwnerRows2752]
+note = "SignLogRingComparison2752.md"
+lines = ["height 4 heads 0x163b40 0x23b090 end 0x4c9520", "height 6 heads 0x163b40 0x23b090 end 0x562520"]
+
+[SignLogPath2752]
+note = "SignLogPath2752.md"
+missing = "the earlier SignLogImage2752.lean with an inline code list (now in SignLogCode2752.lean)"
+
+[SignLogRefusalFixture2752]
+note = "SignLogTarget2752.md"
+missing = "the earlier SignLogImage2752.lean with an inline code list (now in SignLogCode2752.lean)"
+
+[SignLogRetryImports2752]
+uncited = true
+
+[SignLogReveal2752]
+note = "SignLogReveal2752.md"
+missing = "the earlier SignLogImage2752.lean with an inline code list (now in SignLogCode2752.lean)"
+
+[SignLogRingComparison2752]
+note = "SignLogRingComparison2752.md"
+lines = ["1007636 column checks, 4235 alphabet words in range", "8470 alphabet bytes matched, radix 274941996890625"]
+
+[SignLogSeekRow2752]
+uncited = true
+
+[SignLogSwitch2752]
+note = "SignLogSwitch2752.md"
+lines = ["134 changed words, 94 shared HT3 words, 190832 bytes"]
+
+[SignLogTargetFixture2752]
+note = "SignLogTarget2752.md"
+missing = "the earlier SignLogImage2752.lean with an inline code list (now in SignLogCode2752.lean)"
+
+[SignLogTipDraw2752]
+uncited = true
+
+[SignLogTipReply2752]
+uncited = true
