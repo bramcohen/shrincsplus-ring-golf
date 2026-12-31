@@ -222,3 +222,129 @@ premises. Uniformity of the completed ordinary table alone cannot
 supply either. For instance an independent fair bit observed only
 when zero has conditional mass one after that usability test.
 This leaves an application check on the particular supplier.
+
+## 6. Actual coefficient population
+
+In Sampling of SignLogInstalledGridPool2752 open the full
+Alias29.U2754.Images namespace. The needed sum, with representative
+independence factored into the choice of f, is
+
+```lean
+theorem raw_layout_sum (f : (Packet → List ℕ) → ℚ) :
+    (∑ r : RawTable, rawMass unpackCoefficients r * f (unpackCoefficients r)) =
+      (∑ a : FieldTable, f (layoutOf a)) / fieldCount
+```
+
+Group the left sum by unpackCoefficients over its image layouts.
+For each layout L, the fibre cardinal n is positive by mem_image.
+Every term is (1/n/layouts.card) * f L. Summing cancels n in ℚ.
+Factor out division by layouts.card, substitute layouts_card and
+use layout_image followed by sum_image with layout_inj from
+Uniform2754FinalLayouts21. The left side can also be used with
+a function of raw that factors through layout **after** integrating
+the unused decorations. For this variant group the integrated
+summand by the same fibres.
+
+FieldTable is the full dependent product over Packet. At packet
+(l,t,k), the coordinate is Fin (P_F ^ (2*g+1)), g = min 12
+(htN l − 12*k). Projecting by coefsOf gives all vectors of 2*g+1
+field digits once each. Induct on length. At length zero the only
+integer is zero. At successor n+1 split v into remainder and quotient
+by P_F. The inverse of (r,q) is r + P_F*q, strictly below P_F^(n+1)
+since r < P_F and q < P_F^n. These are exactly the head and recursive
+input of coefsOf. Thus the product uniform measure is independent
+uniform digits. There is one packet per layer, tree and group,
+with no column index. For leaf lf the quotient by 12 is k and
+the remainder is less than g by lf < htN l. Conversely for r < g
+the leaf 12*k+r is in bounds and has these quotient and remainder.
+Uniform2754ImagesLayout.layout and tailSize give 43,83,43,35
+groups and last sizes 8,8,8,4 respectively. The last dimensions
+are therefore 17,17,17,9, with 25 in each full group.
+
+Apply after §1 and posterior summation. Genuine coefficient reads of
+the installed table can depend on the raw representative. For this
+application the suffix uses the independent ordinary background
+on such form requests. The hypothesis on the remaining panel is
+that its usable decision and its observations in the three sums
+factor through layout with the independent exterior of UpperLaw.
+No assertion of representative independence is made for the
+installed table, a physical success event, or an arbitrary panel.
+
+## 7. Repeated qualification and cuts
+
+Index the qualified data by the actual (l,t,lf) and use one optional
+screened digit word per index, as in IssuedLeaves §2.1. The route
+may fail, in which case it contributes no cuts. For two qualifying
+tickets at one index, evaluate the same stored function there.
+If its value is some d and some d' then Option.some.inj gives d = d'.
+This is where the comparison to the common child result and saved
+screened record is needed for any implementation computing the words
+separately. A bound of two starts per issue alone would be insufficient.
+
+By Uniform2753CountScreen.start the cut is widths c − 1 − d c.
+Substitute the widths of Uniform2752ScreenCensus, unchanged by
+replacing target s. They agree with widthL for even l (54),
+ordinary odd columns (43), and l = 3, c = 0 (42). Thus b = 0
+is exactly start d c = 0, even on the short column. Apply
+(screened_iff hl s d).mp to the stored screen and take its final
+conjunct. Its filtered set has cardinal at most two. Each opening
+of this leaf grants the same suffix of each chain beginning at b.
+In the cons induction of §4, the available set for the leaf changes
+from empty to those suffixes on first qualification and is unchanged
+on every later qualification. Endpoints are separately public.
+Consequently the union of start slots over any processed history
+in one packet has at most 2*g elements, by summing those cardinalities
+over its g leaves. Use this union even for tickets with absent payloads
+when the route qualifies. Its ordered list in time of first grant
+records every possibly read evaluation.
+
+## 8. Replay of moved chain packets
+
+Write X(0) for a start and X(s+1) for chainNodeOf the independent
+word at idxL l t lf c s. By clsK a step exists exactly in the valid
+index ranges with s+1 < W = widthL l c. Its physical address stepL
+uses X(s), and on a folded column pairL of the endpoints. Other
+coordinates in the address are indices. Membership of a query in
+the step class uses the header, independent of its operands. For
+UData.ans on the upper domain:
+
+* Outside the chain branch compare fixedP and the fixed reply.
+* On a chain with uavail false the result is none for the entire
+  class. Neither W at that packet nor phys needs to agree.
+* On a chain with uavail true compare the reconstructed stepL to
+  the common query. Equal addresses give the same truth value
+  for phys. On false both answers are none. On true use the word
+  at the common index.
+
+For an interior test s ≥ 1 vary the word at s−1. Since s+1 < W,
+X(s) is not a final endpoint, so pairL for every column is fixed.
+Only step s−1 changes its reply and only step s changes its address.
+On a witness history with step s unavailable, every earlier
+qualification of this leaf has b > s in this column by §7. Both
+steps use the unavailable branch above. A sign disclosing X(b)
+uses the fixed word at b−1 ≥ s. Thus both the preceding answer
+and the moved address are hidden, including when s is the last
+step. The normalized independent word gives the C atom of §4.4.5.2.3.
+
+For a start vary the group polynomial subject to agreement on the
+ordered prior grants in §7. No endpoint or step word changes.
+Only start addresses may change. Every available start has its
+evaluation recorded, so the address test agrees there. An earlier
+qualified sign uses either the recorded start at b = 0 or the
+unchanged word at b−1. The test point is absent from the list,
+since 22*r+c+1 recovers r,c by quotient and remainder after
+subtracting one, using chainsL_le. Apply ReaderMeasureRecheck2752
+to the uniform vector of §6. A valid guess leaves the fraction
+1/P_F and an invalid one leaves zero.
+
+In both comparisons use induction up to the tested index. A common
+prefix gives the same next command. Repeats use its cache and failed
+prescriptions use its tape index. For other commands use the fixed
+exterior and the sign argument above. This also proves that no
+new earlier grant is introduced by the comparison. The tested
+class, operand and availability are therefore unchanged. Apply
+§4.4.2 separately to the two rates and add. The physical hypotheses
+are the normalized independent step words, a common screened
+record per qualified leaf, and invariance of other command inputs,
+qualification and usability with endpoints fixed as in UpperLaw.
+These are required on reached histories only.
