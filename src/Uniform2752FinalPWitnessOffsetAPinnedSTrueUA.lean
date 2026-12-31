@@ -1,5 +1,6 @@
+import Uniform2752FinalPWindowBoundOffsetATrue
+import Uniform2752FinalPWitnessPinned
 import Uniform2752FinalPWitnessUA
-import Uniform2752FinalPWitnessOffsetAPinnedTrue
 
 /-!
 Statement and proofs; built by the lead before landing.
