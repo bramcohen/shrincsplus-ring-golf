@@ -1,41 +1,67 @@
-import ShrinkMaskCut2752
-import ShrinkMaskColumns2752
-import Uniform2754PairedLowProfile17B7
-import Uniform2754PairedLowDigitCore
-import Uniform2754PairedLowTrim
-import Uniform2754PairedLowWidthRun14B6Closed2752
+import Uniform2754PairedLowWidthRun14B5Rows0To1Check2752
+import Uniform2754PairedLowWidthRun14B5Rows1To2Check2752
+import Uniform2754PairedLowWidthRun14B5Rows2To3Check2752
+import Uniform2754PairedLowWidthRun14B5Rows3To4Check2752
+import Uniform2754PairedLowWidthRun14B5Rows4To5Check2752
+import Uniform2754PairedLowWidthRun14B5Rows5To6Check2752
+import Uniform2754PairedLowWidthRun14B5Rows6To7Check2752
+import Uniform2754PairedLowWidthRun14B5Rows7To8Check2752
+import Uniform2754PairedLowWidthRun14B5Rows8To9Check2752
+import Uniform2754PairedLowWidthRun14B5Rows9To10Check2752
+import Uniform2754PairedLowWidthRun14B5Rows10To11Check2752
+import Uniform2754PairedLowWidthRun14B5Rows11To12Check2752
+import Uniform2754PairedLowWidthRun14B5Rows12To13Check2752
+import Uniform2754PairedLowWidthRun14B5Rows13To14Check2752
+import Uniform2754PairedLowWidthRun14B5Rows14To15Check2752
+import Uniform2754PairedLowWidthRun14B5Rows15To16Check2752
+import Uniform2754PairedLowWidthRun14B5Rows16To17Check2752
+import Uniform2754PairedLowWidthRun14B5Rows17To18Check2752
+import Uniform2754PairedLowWidthRun14B5Rows18To21Check2752
+import Uniform2754PairedLowWidthRun14B5Rows21To24Check2752
+import Uniform2754PairedLowWidthRun14B5Rows24To27Check2752
+import Uniform2754PairedLowWidthRun14B5Rows27To30Check2752
+import Uniform2754PairedLowWidthRun14B5Rows30To33Check2752
+import Uniform2754PairedLowWidthRun14B5Rows33To36Check2752
+import Uniform2754PairedLowWidthRun14B5Rows36To39Check2752
+import Uniform2754PairedLowWidthRun14B5Rows39To42Check2752
+import Uniform2754PairedLowWidthRun14B5Rows42To45Check2752
+import Uniform2754PairedLowWidthRun14B5Rows45To48Check2752
+import Uniform2754PairedLowWidthRun14B5Rows48To51Check2752
+import Uniform2754PairedLowWidthRun14B5Rows51To54Check2752
+import Uniform2754PairedLowWidthRun14B5Rows54To57Check2752
+import Uniform2754PairedLowWidthRun14B5Rows57To60Check2752
+import Uniform2754PairedLowWidthRun14B5Rows60To63Check2752
+import Uniform2754PairedLowWidthRun14B5Rows63To66Check2752
+import Uniform2754PairedLowWidthRun14B5Rows66To69Check2752
+import Uniform2754PairedLowWidthRun14B5Rows69To72Check2752
+import Uniform2754PairedLowWidthRun14B5Rows72To75Check2752
+import Uniform2754PairedLowWidthRun14B5Rows75To78Check2752
+import Uniform2754PairedLowWidthRun14B5Rows78To81Check2752
 namespace Alias29.PairLite.Tape.P1.Compact.WidthRun14B5
 open FastRows
 set_option maxRecDepth 66000
 set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
-def source := WidthRun14B6.result
-def raw := trimStage Profile17B7.data 14 8 5 source
-def mask : Nat := 0x20800000000000c30000000000030c00000020000c30000021c30c71c00821c71c73cf0000000000000000000000000020000000000021800000020001870000021c21871c00000020001860000021801871c20861c71c73cf0861873c61cf3c00000000000000000000000020c00000000000830000000800871c00001c31c31c70000021c01c71c00801831831c70870c71c71c73c21c71c73c73cf00000000000208000000200018600000008208618000008600618600218618618e38000000400410400218618418e38618638e38e38e18638e38c39e7800000000000c70000021c21871c00001831c31c70020871c61cf3c21c31c73c73cf0861c73c61cf3c21c71c71c73cf1c71cf3cf3cf3c73c73cf3cf3df00000000000410000000400010400000410410c30000010400430c00410c30c30c30000000000020800410430030c30430c30c30c71c10c30c70831c70000000000018600000218018638000018618618600218618418e38218638638638e00010430010c30018638e10638e18e18e38e38e78638e38e30e79e0000021861871c00821871873cf0060871c71cf3c61871cf18f3cf1871cf3cf3cf3c618638e10e79e18f1cf3ce3cf3cf3cf3cf7cf7df3cf3df7de7df7c000018618638e00418638638e38018638e38e38e18638e38c39e78638e38e78e79e10c30c70031c70638e38e30e79e38e39e79e79e78e78e79e71e79e
-def offers : Columns := MaskColumns.offers mask raw
-def enormous := MaskColumns.enormous raw 14
-def result := layer 14 raw offers enormous
-theorem wideFits : MaskColumns.fits (MaskColumns.wideDigit raw) (3*(14+1)) = true := by decide +kernel
-#print axioms wideFits
-theorem broadOK : wideTest 14 raw enormous = true :=
-  MaskColumns.wide_of_fits wideFits
-#print axioms broadOK
-theorem fits0 : MaskColumns.fitsSlice mask raw 0 1 = true := by decide +kernel
+theorem fits0 : MaskColumns.fitsSlice mask raw 0 1 = true :=
+  MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join (MaskColumns.rows_join rows0To1 rows1To2) (MaskColumns.rows_join rows2To3 rows3To4)) (MaskColumns.rows_join (MaskColumns.rows_join rows4To5 rows5To6) (MaskColumns.rows_join rows6To7 (MaskColumns.rows_join rows7To8 rows8To9))))
 #print axioms fits0
 theorem part0 : test raw offers 0 1 = true :=
   MaskColumns.slice_of_fits fits0 (by decide)
 #print axioms part0
-theorem fits1 : MaskColumns.fitsSlice mask raw 1 2 = true := by decide +kernel
+theorem fits1 : MaskColumns.fitsSlice mask raw 1 2 = true :=
+  MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join (MaskColumns.rows_join (MaskColumns.rows_join rows9To10 rows10To11) (MaskColumns.rows_join rows11To12 rows12To13)) (MaskColumns.rows_join (MaskColumns.rows_join rows13To14 rows14To15) (MaskColumns.rows_join rows15To16 (MaskColumns.rows_join rows16To17 rows17To18)))) (MaskColumns.rows_join rows18To21 (MaskColumns.rows_join rows21To24 rows24To27)))
 #print axioms fits1
 theorem part1 : test raw offers 1 2 = true :=
   MaskColumns.slice_of_fits fits1 (by decide)
 #print axioms part1
-theorem fits3 : MaskColumns.fitsSlice mask raw 3 3 = true := by decide +kernel
+theorem fits3 : MaskColumns.fitsSlice mask raw 3 3 = true :=
+  MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join (MaskColumns.rows_join rows27To30 rows30To33) (MaskColumns.rows_join rows33To36 rows36To39)) (MaskColumns.rows_join (MaskColumns.rows_join rows39To42 rows42To45) (MaskColumns.rows_join rows45To48 (MaskColumns.rows_join rows48To51 rows51To54))))
 #print axioms fits3
 theorem part3 : test raw offers 3 3 = true :=
   MaskColumns.slice_of_fits fits3 (by decide)
 #print axioms part3
-theorem fits6 : MaskColumns.fitsSlice mask raw 6 3 = true := by decide +kernel
+theorem fits6 : MaskColumns.fitsSlice mask raw 6 3 = true :=
+  MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join (MaskColumns.rows_join rows54To57 rows57To60) (MaskColumns.rows_join rows60To63 rows63To66)) (MaskColumns.rows_join (MaskColumns.rows_join rows66To69 rows69To72) (MaskColumns.rows_join rows72To75 (MaskColumns.rows_join rows75To78 rows78To81))))
 #print axioms fits6
 theorem part6 : test raw offers 6 3 = true :=
   MaskColumns.slice_of_fits fits6 (by decide)

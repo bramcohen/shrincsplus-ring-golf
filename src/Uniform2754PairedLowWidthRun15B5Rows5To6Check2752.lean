@@ -1,0 +1,9 @@
+import Uniform2754PairedLowWidthRun15B5Wide2752
+namespace Alias29.PairLite.Tape.P1.Compact.WidthRun15B5
+open FastRows
+set_option maxRecDepth 66000
+set_option maxHeartbeats 250000000
+set_option exponentiation.threshold 750000
+theorem rows5To6 : MaskColumns.fitsRows mask raw 5 6 = true := by decide +kernel
+#print axioms rows5To6
+end Alias29.PairLite.Tape.P1.Compact.WidthRun15B5
