@@ -4372,6 +4372,7 @@ globs = [
   "ReaderInstalledSalt2752",
   "ReaderInstalledSaved2752",
   "ReaderInstalledSeed2752",
+  "ReaderInstalledSelectedResult2752",
   "ReaderInstalledSequence2752",
   "ReaderInstalledSites2752",
   "ReaderInstalledSource2752",

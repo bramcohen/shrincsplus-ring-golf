@@ -2244,3 +2244,6 @@ child links and the two sibling words supply Issue.Descent. Its
 target equality applies to the two Lower.Output proofs from finish.
 This argument uses no equality of the two total query traces between
 payments, and makes no statement about equality of costs.
+
+ReaderInstalledSelectedResult2752 transcribes selectedLeafResult,
+selectedResult and selectedAcross. Verification pending.
