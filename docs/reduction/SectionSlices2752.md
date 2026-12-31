@@ -39,3 +39,23 @@ the old numerals directly. It checks all three unpack inputs and the
 No new trust in the evaluator is needed for the image or window proofs.
 
 Output SHA256 `d47d4121561aa4804fd616a26474184043a1a7f3f12dfe3ce545a52ec4b61621`.
+
+## The 22 hot windows
+
+Apply the same identity at cab824e21 in Alias29.Images.Hot.
+Keep the existing imports and add Mathlib.Tactic.Eval. There is
+no need for the other section proofs here.
+
+```lean
+def packed := eval% (Sign.code.foldr (fun x a => x.toNat + (a <<< 32)) 0)
+theorem hotWords : Sign.image.code = unpack 32 3322 packed := by
+  simp only [Sign.image, Sign.code, packed]
+```
+
+The fold is exactly repack with the word list specialized before
+evaluation. At n = 3322 the image input fits by the comparison above.
+Use hotWords in all 22 codeWindow applications. The offsets, lengths
+and symbolic execution checks stay unchanged. The previous literal
+in Alias29Blocks equals the original Sign input in Alias29Images by
+direct hexadecimal comparison. This is a third occurrence distinct
+from both the executable and the old Sections literal.
