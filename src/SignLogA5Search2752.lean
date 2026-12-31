@@ -1,6 +1,7 @@
+import SignLogCapScan2752
+import SignLogRingTwinSearch2752
 import SignHeadTransfer
 import SignLogA5Seek2752
-import SignLogRingPaidSearch2752
 
 /-! A charged comparison, with permissions and preservation at its own
 endpoints. See SignLogA5Rows2752.md and SignLogA5Install2752.md. -/

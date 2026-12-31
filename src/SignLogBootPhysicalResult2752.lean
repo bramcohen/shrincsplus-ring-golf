@@ -1,5 +1,6 @@
+import SignCallFloor2752
+import SignLogIndexedBootPaths2752
 import SignLogBootRootTransfer2752
-import SignLogFloorBoot2752
 
 /-! Two projections of the physical boot. See SignLogPhysicalBoot2752.md. -/
 namespace Alias29.U2752.LogCap.BootProof

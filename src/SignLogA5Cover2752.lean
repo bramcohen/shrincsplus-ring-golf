@@ -1,5 +1,6 @@
+import SignLogCapTail2752
+import SignLogIndexedBoot2752
 import SignLogA5Stopped2752
-import SignLogIndexedCover2752
 
 /-! Apply the stopped-driver constructor to SignLogA5Fuel2752.md. -/
 namespace Alias29.U2752.LogCap

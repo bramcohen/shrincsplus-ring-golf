@@ -1,6 +1,7 @@
+import SignLogOwnerReturn2752
+import SignOwnerReturned
 import SignLogOwnerGate2752
 import SignLogOwnerOutcome2752
-import SignLogOwnerTyped2752
 
 /-! See docs/reduction/SignLogOwnerFirstPass2752.md. -/
 namespace Alias29.U2752.LogCap.OwnerPass

@@ -1,4 +1,8 @@
-import SignLogIndexedFirst2752
+import SignFirstScan
+import SignLogCapInstalled2752
+import SignLogCapRestore2752
+import SignLogExitLink2752
+import SignLogPaid2752
 import SignLogIndexedFuel2752
 import SignLogCapBootFront2752
 import SignLogStoppedLink2752

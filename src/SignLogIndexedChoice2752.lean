@@ -1,6 +1,8 @@
+import SignLogCapFrame2752
+import SignLogChoicePair2752
+import SignLogOwnerChoice2752
 import SignLogIndexedRetry2752
 import SignLogIndexedStopped2752
-import SignLogCapChoices2752
 
 /-! Use the successful and failed halves of the same HT2 comparison.
 See docs/reduction/SignLogIndexedCover2752.md. -/

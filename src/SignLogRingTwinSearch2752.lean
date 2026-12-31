@@ -1,5 +1,5 @@
+import SignLogMenuSeek2752
 import SignLogRingAfterClear2752
-import SignLogRingSearch2752
 import SignLogRingLegal2752
 
 /-! Compare fixed packer inputs and owner labels on the same executions

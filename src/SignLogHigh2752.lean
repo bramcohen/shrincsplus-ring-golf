@@ -1,4 +1,5 @@
-import SignLogSavedHT22752
+import SignLogToHT22752
+import SignSavedPath
 import SignMenuDigits2752
 
 /-! See docs/reduction/SignLogHigh2752.md. -/
