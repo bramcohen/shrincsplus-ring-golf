@@ -197,3 +197,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.171 | Low forward degree values d23655e6c pending queue | 2 | astra-w21 | medium | c86569d3b ReaderLowValues2752.md | 0 | +4568 | 0 |
 | W21.172 | Signer row writes 813587930 pending queue | 2 | astra-w21 | medium | cebbfe771 ReaderLowPaint2752.md | 0 | +4794 | 0 |
 | W21.173 | Guard and sibling descent 00863fc2f pending queue | 2 | astra-w21 | medium | 00d935190 ReaderLowDescent2752.md | 0 | +6514 | 0 |
+| W21.174 | Low saved triples 54bb5935b pending queue | 2 | astra-w21 | medium | fc5a41e4f ReaderLowSaved2752.md | 0 | +4006 | 0 |
