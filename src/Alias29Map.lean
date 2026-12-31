@@ -111,3 +111,5 @@ theorem row_bound (y : Fin 412) :
  refine le_trans (row_sum id y).le ?_
  split <;> decide
 end Alias29
+
+-- Paired timing sample of twenty modules.

@@ -35,3 +35,5 @@ theorem guardOK : ∀ i < 255, validGuard (word guard i) := by
 #print axioms lastOK
 #print axioms guardOK
 end Alias29.Alphabet
+
+-- Paired timing sample of twenty modules.

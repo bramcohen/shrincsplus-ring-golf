@@ -88,3 +88,5 @@ theorem pairCounts : block 0 165 = 71034368512 + 18446744073709551616 * 12975168
  rw [batch0]
 #print axioms pairCounts
 end Short2755.Primary.RootGame.Alias29.FastPairs
+
+-- Paired timing sample of twenty modules.

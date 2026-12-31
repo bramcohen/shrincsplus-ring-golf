@@ -13,3 +13,5 @@ theorem meval4100 : markValue 2 0 1 1 0 1 base = (0x0:Int) ∧
  markValue 2 0 1 1 1 2 base = (0x18e13e41070c1e00000000000000000000f77c74e855fa088000:Int) := by decide +kernel
 #print axioms meval4100
 end Alias29.FastRows
+
+-- Paired timing sample of twenty modules.

@@ -97,3 +97,5 @@ theorem pick {s' : Stream q} {v : Fin q → Ω} (hm : aligned s d s' v) (a : ℕ
  exact prod_le_prod (fun _ _ => pow_nonneg (zero_le_one.trans (ge q a)) _) (fun i _ => copy_fee v hz ha t e ht he i (ok i) a)
 end
 end Alias29.Header.Price
+
+-- Paired timing sample of twenty modules.

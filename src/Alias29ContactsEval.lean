@@ -57,3 +57,5 @@ theorem first32 : evaluate (mono 3 2) 165 = 12022966364305697052 := by decide +k
 theorem first33 : evaluate (mono 3 3) 165 = 84847606515483360614420 := by decide +kernel
 #print axioms first33
 end Short2755.Primary.RootGame.Alias29.FastPairs
+
+-- Paired timing sample of twenty modules.
