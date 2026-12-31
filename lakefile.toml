@@ -3435,6 +3435,7 @@ globs = [
   "HT3WalkLeafZeroPads",
   "HT3WalkListsOfNodes",
   "HT3WalkOccupiedOfNodes",
+  "HT3WalkOutputEnd",
   "HT3WalkPickedChild",
   "HT3WalkPickedFinish",
   "HT3WalkPickedLeftInList",
