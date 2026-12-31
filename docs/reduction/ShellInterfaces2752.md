@@ -1,10 +1,10 @@
 # Interfaces for the unwritten reduction rows
 
-Start from [FullRoute](FullRoute2752.md) after the metered scan. Treat the
+Start from [FullRoute](FullRoute2752.md) after the indexed pair. Treat the
 following as targets for new Lean source, including helper imports
 and axiom queries. The conditional saving is 694076 bytes if every
 target holds and all required dependencies are already allocated.
-That scenario still exceeds 32 MiB by 1855746 bytes. No change to
+That scenario still exceeds 32 MiB by 1808287 bytes. No change to
 FullRoute, μG or time is booked here.
 
 | Section | Rows | Forecast B | Ceiling B | Difference B |
@@ -65,7 +65,7 @@ verifying the full import closure.
 
 Run `python3 -I -B docs/reduction/scripts/ShellInterfaces2752.py`
 against this census. Seven lines, SHA256
-`b1b5ef51838cde136961667a70459097705b9ff8d9f36c74a76a596a8be5ea52`.
+`b55e0f53f90f08f2bf688d5d9472662a7b098b15d9fc79e8f6fccb3e68375d03`.
 
 ## Partial raw measurements
 
@@ -85,10 +85,10 @@ elsewhere and do not imply linked savings. All ceilings still apply.
 | 5.7 | 40,521 | 479 | through e4b11afe7 |
 | 5.8 | 4,628 | 21,372 | 3d72564d9 |
 | 5.9 | 4,106 | 7,894 | ef8f0414e |
-| 5 ranks and observations | 94,590 | pooled | e4b11afe7 to 5746de13c |
-| 5 traced comparison | 131,726 | pooled | 5a722ceb2 to 7cd021ff3 |
+| 5 ranks and observations | 99,605 | pooled | e4b11afe7 to 5a75d4f9d |
+| 5 traced comparison | 144,976 | pooled | 5a722ceb2 to 555d8d848 |
 | 9 | 3,379 | 61,621 | 48f281f1c |
-| Partial total | 345,184 | 206,816 | Includes the entire 24,000 reserve for section 2 in room |
+| Partial total | 363,449 | 188,551 | Includes the entire 24,000 reserve for section 2 in room |
 
 The first line includes the 35 byte reduction in ReaderMeasureDescent
 against 09fb8e3a4 for reusing the existing carry. The owner and
@@ -98,11 +98,11 @@ includes both catalog helpers exactly once and excludes an unrelated
 The next two increments touch disjoint sets of Lean files. Both
 descend from the same catalog. Charge the later ranks, observations,
 traced receipt and comparisons in full, including the ordered lookup
-and the payment changes. This puts section 5 at 316,760 raw bytes,
-171,760 over target even before the remaining physical witnesses.
+and the payment changes. This puts section 5 at 335,025 raw bytes,
+190,025 over target even before the remaining physical witnesses.
 If the other targets hold and section 5 stops here, the gap becomes
-2,027,506 B. Adding the optional [mask permutation](MaskPermutation2752.md)
-at 0ed8bff50 costs 4,625 B and raises that gap to 2,032,131 B.
+1,998,312 B. Adding the optional [mask permutation](MaskPermutation2752.md)
+at 0ed8bff50 costs 4,625 B and raises that gap to 2,002,937 B.
 This still needs a physical proof of pooled stability. Do not assume this is a final cost. Reconcile shared
 payment work with its producer allocation and measure the integrated
 imports. No unmeasured row is certified to fit.
