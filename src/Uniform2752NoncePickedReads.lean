@@ -12,10 +12,12 @@ open _root_.Alias29.U2752
 open _root_.Alias29.U2752.Signer.Scan
 open _root_.Alias29.U2752.Signer.Scan.Attached (Layer selectedWords lower)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-open _root_.Alias29.U2752.Signer.PackValue (addr)
-open PathWire (profile topNode)
+open _root_.Alias29.U2752.Signer.PackValue (addr triple)
+open PathWire (profile topNode observed)
 open Reveal.Opening (quarter)
 open OwnerFinish (winningMark)
+open Uniform2752.CountScreen (newCT)
+open _root_.Alias29.U2752.Signer.Scan.Attached.Route.HeadTrail (fieldOf labels nonces four)
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
@@ -123,10 +125,98 @@ structure Receipt.RemainingCells (l r : Receipt) : Prop where
   selected : ∀ k j, j < _root_.Alias29.U2752.Signer.Scan.Attached.count k →
     selectedWords k (l.stop k) (r.stop k) j
 
-theorem Receipt.RemainingCells.matchedCells (c : l.RemainingCells r) (same : l.Shared r) :
-    l.MatchedCells r :=
-  ⟨c.saved,c.left,c.right,c.bank,c.ring,c.matched.tips same,c.top,c.topPath,
-    c.matched.lowerPath same,c.ownerPath,c.matched,c.selected⟩
+namespace Receipt
+theorem RemainingCells.lowSaved (a : l.RemainingCells r) (j : ℕ)
+    (hj : j = 1 ∨ 4 ≤ j ∧ j < 48) : l.r.reads.saved j = r.r.reads.saved j := by
+  obtain ⟨x,y,z⟩ := a.saved j hj
+  change l.v.mem (addr j) = r.v.mem (addr j) at x
+  change l.v.mem (addr j+8) = r.v.mem (addr j+8) at y
+  change l.v.mem (addr j+16) = r.v.mem (addr j+16) at z
+  change (triple l.v.mem j).toNat = (triple r.v.mem j).toNat
+  unfold triple
+  rw [x,y,z]
+
+theorem highSavedAt (k : Layer) (pair : callbackPairAt k (l.stop k) (r.stop k))
+    (i : ℕ) (hi : i < _root_.Alias29.U2752.Signer.Scan.Attached.count k) :
+    l.r.reads.saved (fieldOf k+i) = r.r.reads.saved (fieldOf k+i) := by
+  obtain ⟨_,_,_,c,hc,b,hb,cells⟩ := pair
+  have eq := _root_.Alias29.U2752.Signer.Scan.Attached.selected_record c hc b hb i hi (cells i hi)
+  change (triple l.v.mem (fieldOf k+i)).toNat = (triple r.v.mem (fieldOf k+i)).toNat
+  rw [l.head.fixedMark k i hi,r.head.fixedMark k i hi]
+  exact congrArg (fun x => (OwnerCodec.bytes x).toNat) eq
+
+theorem RemainingCells.layers (a : l.RemainingCells r) (same : l.Shared r) :
+    ∀ j, l.r.reads.nonce j = r.r.reads.nonce j ∧ l.r.reads.leaf j = r.r.reads.leaf j := by
+  have eq : ∀ j, nonces l.r.pr j = nonces r.r.pr j ∧ labels l.r.pr j = labels r.r.pr j := by
+    apply four
+    · exact a.matched.tips same .ht0
+    · exact a.matched.tips same .ht1
+    · exact a.matched.tips same .ht2
+    · exact a.top
+  intro j
+  exact ⟨congrArg BitVec.toNat (eq j).1,congrArg (fun n => n / newCT j.val) (eq j).2⟩
+
+theorem RemainingCells.paths (a : l.RemainingCells r) (same : l.Shared r) (i : Fin 36) :
+    l.r.o.val i = r.r.o.val i := by
+  have pk : profile l.x.p = profile r.x.p := congrArg profile same.place
+  have usePair (u v : Word × Word)
+      (hu : l.r.pr.earlier.Source l.x.rowIndex (observed (profile l.x.p) l.x.rowIndex l.v) i u)
+      (hv : r.r.pr.earlier.Source r.x.rowIndex (observed (profile r.x.p) r.x.rowIndex r.v) i v)
+      (eq : u = v) : l.r.o.val i = r.r.o.val i := by
+    rw [l.r.source i u hu,r.r.source i v hv,eq]
+  rcases PathWire.cover (profile l.x.p) i with ⟨j,hj,e⟩ | ⟨k,j,hj,e⟩ | ⟨j,hj,e⟩
+  · have sameNode := a.topPath j hj
+    refine usePair _ _ ?_ ?_ sameNode
+    · exact .inl ⟨j,hj,e,rfl⟩
+    · rw [pk] at hj
+      exact .inl ⟨j,hj,e,rfl⟩
+  · have sameNode := a.matched.lowerPath same k j hj
+    refine usePair _ _ ?_ ?_ sameNode
+    · exact .inr (.inl ⟨k,j,hj,e,rfl⟩)
+    · rw [pk] at hj e
+      exact .inr (.inl ⟨k,j,hj,e,rfl⟩)
+  · have sameNode := a.ownerPath j hj
+    refine usePair _ _ ?_ ?_ sameNode
+    · exact .inr (.inr ⟨j,hj,e,rfl⟩)
+    · rw [pk] at hj e
+      exact .inr (.inr ⟨j,hj,e,rfl⟩)
+
+theorem Shared.compareRemaining (same : l.Shared r) (a : l.RemainingCells r)
+    (answer : l.replyAt = r.replyAt) (upper : ∀ k, callbackPairAt k (l.stop k) (r.stop k)) :
+    l.Comparisons r := by
+  refine ⟨a.lowSaved 1 (.inl rfl),fun j lo hi => a.lowSaved j (.inr ⟨lo,hi⟩),
+    ?_,?_,?_,?_,?_,?_,?_,a.layers same,a.paths same⟩
+  · intro j lo hi
+    have e := highSavedAt .ht0 (upper .ht0) (j-69) (by simp only [_root_.Alias29.U2752.Signer.Scan.Attached.count]; omega)
+    rwa [show fieldOf .ht0 + (j-69) = j by simp only [fieldOf]; omega] at e
+  · intro j lo hi
+    have e := highSavedAt .ht1 (upper .ht1) (j-91) (by simp only [_root_.Alias29.U2752.Signer.Scan.Attached.count]; omega)
+    rwa [show fieldOf .ht1 + (j-91) = j by simp only [fieldOf]; omega] at e
+  · intro j lo hi
+    have e := highSavedAt .ht2 (upper .ht2) (j-112) (by simp only [_root_.Alias29.U2752.Signer.Scan.Attached.count]; omega)
+    rwa [show fieldOf .ht2 + (j-112) = j by simp only [fieldOf]; omega] at e
+  · simp only [Retained.reads,OwnerFinish.collect,l.tipEq,r.tipEq]
+    exact congrArg (fun v => (OwnerCodec.bytes v).toNat) (menuRecord a.left)
+  · simp only [Retained.reads,OwnerFinish.collect,l.tipEq,r.tipEq]
+    exact congrArg (fun v => (OwnerCodec.bytes v).toNat) (menuRecord a.right)
+  · intro j
+    simp only [Retained.reads,OwnerFinish.collect,l.tipEq,r.tipEq]
+    have bank : Reveal.lowerValue l.tipAt (winningMark l.replyAt j) =
+        Reveal.lowerValue r.tipAt (winningMark r.replyAt j) := by
+      have h := a.bank j
+      rw [← answer]
+      unfold Reveal.lowerValue
+      rw [h.1,h.2.1,h.2.2]
+    exact congrArg (fun v => (OwnerCodec.bytes v).toNat) bank
+  · simp only [Retained.reads,OwnerFinish.collect,l.tipEq,r.tipEq]
+    exact congrArg BitVec.toNat a.ring
+
+#print axioms RemainingCells.lowSaved
+#print axioms highSavedAt
+#print axioms RemainingCells.layers
+#print axioms RemainingCells.paths
+#print axioms Shared.compareRemaining
+end Receipt
 
 def ReachedRemaining (s : Source V) (D : Finset Query) : Prop :=
   ∀ (w v : Trial Empty) m n z y, s.Reached D w m z → s.Reached D v n y →
@@ -134,21 +224,20 @@ def ReachedRemaining (s : Source V) (D : Finset Query) : Prop :=
     ∀ l r : Receipt, l.At s w m q z → r.At s v n q y →
       l.Calls → r.Calls → l.Shared r → l.x.rowIndex = r.x.rowIndex → l.RemainingCells r
 
-theorem ReachedRemaining.matchesAt (a : s.ReachedRemaining D) : s.ReachedMatches D :=
-  fun w v m n z y left right q e f l r al ar tl tr same row =>
-    (a w v m n z y left right q e f l r al ar tl tr same row).matchedCells same
-
 theorem reachedComparisonsOfRemaining (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
-    (fixed : DirectGate.Fixed s.menu) (a : s.ReachedRemaining D) : s.ReachedComparisons D :=
-  reachedComparisonsOfMatches hb fixed a.matchesAt
+    (fixed : DirectGate.Fixed s.menu) (a : s.ReachedRemaining D) : s.ReachedComparisons D := by
+    intro w v m n z y left right q e f l r al ar tl tr same
+    have c := a w v m n z y left right q e f l r al ar
+      (Receipt.callsOf tl) (Receipt.callsOf tr) same same.row
+    obtain ⟨answer,upper⟩ := same.callbacks (al.directReads left.fit hb fixed)
+      (ar.directReads right.fit hb fixed) c.matched.pairs c.selected
+    exact same.compareRemaining c answer upper
 
 #print axioms Receipt.pickedAt
 #print axioms Receipt.MatchedChoices.atDepth
 #print axioms Receipt.MatchedChoices.siblingWords
 #print axioms Receipt.MatchedChoices.tips
 #print axioms Receipt.MatchedChoices.lowerPath
-#print axioms Receipt.RemainingCells.matchedCells
-#print axioms ReachedRemaining.matchesAt
 #print axioms reachedComparisonsOfRemaining
 end ReturnChoice.Source
 end

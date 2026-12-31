@@ -13,10 +13,6 @@ open _root_.Alias29.U2752.Signer.Scan.Attached (Layer selectedWords)
 open _root_.Alias29.U2752.Signer.Scan.Attached.Route.LowerCall (parent Preserved kept)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets (w0)
-open _root_.Alias29.U2752.Signer.PackValue (addr)
-open PathWire (profile topNode)
-open Reveal.Opening (quarter)
-open OwnerFinish (winningMark)
 open Stores.UpperOffer.Callback (Completed Back)
 open ShrincsGolfCandidate.S2795.Wire (query_word)
 open Verifier.DrawEntry (request)
@@ -97,58 +93,11 @@ theorem Receipt.Shared.callbacks {h : Hash} (same : l.Shared r)
     rw [same.accepted,pairs] at c
     exact ⟨u,t,_,c,hit,d,other,cells k⟩
 
-open Receipt (menuWords)
-structure Receipt.SelectedCells (l r : Receipt) : Prop where
-  saved : ∀ j, j = 1 ∨ 4 ≤ j ∧ j < 48 → _root_.Alias29.U2752.Signer.Scan.Attached.threeWords l.v r.v (addr j)
-  left : menuWords l.tipAt r.tipAt l.leftPtr r.leftPtr
-  right : menuWords l.tipAt r.tipAt l.rightPtr r.rightPtr
-  bank : ∀ j, _root_.Alias29.U2752.Signer.Scan.Attached.threeWords l.tipAt r.tipAt (winningMark l.replyAt j)
-  ring : l.tipAt.getWord32 (quarter l.tipAt + 48) = r.tipAt.getWord32 (quarter r.tipAt + 48)
-  lower : ∀ k, l.lowerNonce k = r.lowerNonce k ∧ l.lowerLabel k = r.lowerLabel k
-  top : HT3.nonceValue l.d l.x.p.2.2.2.val = HT3.nonceValue r.d r.x.p.2.2.2.val ∧
-    HT3.label l.d l.x.p.2.2.2.val = HT3.label r.d r.x.p.2.2.2.val
-  topPath : ∀ j, j < PathWire.topCount (profile l.x.p) →
-    topNode l.x.p l.d j = topNode r.x.p r.d j
-  lowPath : ∀ k j, j < PathWire.count (profile l.x.p) k → l.lowNode k j = r.lowNode k j
-  ownerPath : ∀ j, j ≤ OwnerPath.top (PathWire.owner (profile l.x.p)) →
-    l.ownNode j = r.ownNode j
-  pairs : ∀ i, l.r.pair i = r.r.pair i
-  selected : ∀ k j, j < _root_.Alias29.U2752.Signer.Scan.Attached.count k →
-    selectedWords k (l.stop k) (r.stop k) j
-
-theorem Receipt.SelectedCells.reads {h : Hash} (c : l.SelectedCells r)
-    (same : l.Shared r) (left : l.DirectReads h) (right : r.DirectReads h) :
-    l.PhysicalReads r := by
-  obtain ⟨answer,upper⟩ := same.callbacks left right c.pairs c.selected
-  exact ⟨c.saved,upper,c.left,c.right,answer,c.bank,c.ring,c.lower,c.top,
-    c.topPath,c.lowPath,c.ownerPath⟩
-
-def ReachedCells (s : Source V) (D : Finset Query) : Prop :=
-  ∀ (w v : Trial Empty) m n z y, s.Reached D w m z → s.Reached D v n y →
-    ∀ q, q = issuedKey w m z → q = issuedKey v n y →
-    ∀ l r : Receipt, l.At s w m q z → r.At s v n q y →
-      l.Calls → r.Calls → l.Shared r → l.x.rowIndex = r.x.rowIndex → l.SelectedCells r
-
-theorem reachedComparisonsOfCells (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
-    (cells : s.ReachedCells D) : s.ReachedComparisons D := by
-  apply reachedComparisonsOfReads
-  intro w v m n z y a b q eq eq' l r atL atR tl tr same row
-  exact (cells w v m n z y a b q eq eq' l r atL atR tl tr same row).reads same
-    (atL.directReads a.fit hb fixed) (atR.directReads b.fit hb fixed)
-
-theorem Reached.catalogOfCells (a : s.Reached D w m z)
-    (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu) (cells : s.ReachedCells D) :
-    s.CatalogProof D w m z (s.reachedTable D) :=
-  a.catalogOfComparisons (reachedComparisonsOfCells hb fixed cells)
-
 #print axioms directAtAddress
 #print axioms Receipt.At.directReads
 #print axioms Receipt.ownerReply
 #print axioms Receipt.upperAt
 #print axioms Receipt.Shared.callbacks
-#print axioms Receipt.SelectedCells.reads
-#print axioms reachedComparisonsOfCells
-#print axioms Reached.catalogOfCells
 end ReturnChoice.Source
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
