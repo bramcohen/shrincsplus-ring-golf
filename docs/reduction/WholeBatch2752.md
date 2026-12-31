@@ -83,3 +83,13 @@ below 30320.497602 s. Four is minimal under this design only.
 Combining classes with a shared assumed ratio changes the question.
 No finite number of these donor jobs establishes 50% direct coverage
 of work that has yet to be implemented.
+
+## Scope correction before submission
+
+Both Walk originals implicitly close FourPool, a noncomputable
+section and the outer namespace at EOF. The first wrapper supplied
+only a single end. The generator now closes all three explicitly
+before closing the wrapper, so the second member starts at root.
+Use Walk SHA256
+`2a3b30b213122648635558feffd18af3fd6c7755c5b4d11b8e9ab68da942cb3f`.
+Membership, screening inputs and all predictions stay fixed.

@@ -32,7 +32,7 @@ expected = {
     'Contract':'63ea0320111abd7ca07951b9929a999838be879a95dd8a9cfaa1b397f8482acc',
     'Guard':'963defe8937f5f7dc56e40b04d2dfa3af289c5b61a5112ce333be447fa94386e',
     'Shape':'51ed90fca20940e900782ff241e12e4d8c6d30a920ea9a8066de86f313263740',
-    'Walk':'8da498dc1aefa0f9bae0ef20570383449b14333c726b2da23f75fb58ad8d5c51',
+    'Walk':'2a3b30b213122648635558feffd18af3fd6c7755c5b4d11b8e9ab68da942cb3f',
 }
 blobs = {name[4:-5].replace('/', '.'):meta.split()[2]
          for line in subprocess.check_output(['git','ls-tree','-r',base,'src/'],text=True).splitlines()
@@ -69,6 +69,12 @@ def bundle(group):
             else:
                 imports[d] = None
         body = re.sub(pattern,'',text)
+        if m.startswith(walk):
+            # Both originals rely on EOF to close these scopes.
+            scopes = re.findall(r'(?m)^(?:namespace |noncomputable section|section|end).*$', body)
+            assert scopes[1:]==['noncomputable section','namespace FourPool']
+            assert scopes[0].startswith('namespace Short2755.')
+            body = body.rstrip()+'\nend FourPool\nend\nend '+scopes[0].split()[1]+'\n'
         sections.append('section\n'+body.rstrip('\n')+'\nend\n')
         seen.add(m)
     # An indirect import of an original would redeclare its constants.
