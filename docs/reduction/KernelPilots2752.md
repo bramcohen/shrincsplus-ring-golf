@@ -70,3 +70,5 @@ Stage 2 until matched measurements.
 | 11.6.5 W17.J3 | 2 | astra-w17 | KernelPilots2752 sum4_28_false | 0 | +8000 | −8.280 |
 
 J1 is in SieveKeptPilot2752.lean. Its imported sl5 is the original literal. No original proof is used. Queue confirmation is pending.
+
+J2 is in LatePowersPilot2752.lean. The rateEq function equality rewrites the partially applied reader before the closed check. Queue confirmation is pending.
