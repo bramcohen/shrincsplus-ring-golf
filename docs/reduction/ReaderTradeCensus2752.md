@@ -65,6 +65,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.54 | S compact SmallReplay slots after W19.53 | 2 | astra-w19 | medium | ReaderSmallSparse2752.md and scripts/ReaderSmallSparse2752.py | 0 | +12000 | 0 |
 | W19.55 | S merge SmallReplay bases 0–2 after W19.54 | 2 | astra-w19 | medium | ReaderSmallGroup2752.md and scripts/ReaderSmallGroup2752.py | 0 | +14000 | 0 |
 | W19.56 | S factor SmallReplay by one coordinate after W19.54–55 | 2 | astra-w19 | high | ReaderSmallFibers2752.md and scripts/ReaderSmallFibers2752.py | 0 | +17000 | 0 |
+| W19.57 | S SmallReplay signed 128/160-bit evaluation | 2 | astra-w19 | medium | ReaderSmallRadix2752.md and scripts/ReaderSmallRadix2752.py | 0 | +15000 | 0 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
