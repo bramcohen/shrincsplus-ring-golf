@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Eval
 import Alias29AdjustedTree
 import Lean
 namespace Alias29.Integer
@@ -102,11 +103,9 @@ def eval (u q : Nat) (small : Bool) : List Tree := Id.run do
 def expr : Tree → Expr
   | .leaf k v => mkApp2 (Lean.mkConst ``Tree.leaf) (mkRawNatLit k) (mkRawNatLit v)
   | .split i l r => mkApp3 (Lean.mkConst ``Tree.split) (mkRawNatLit i) (expr l) (expr r)
-elab "suggestTables" u:num q:num : term => do
-  let data := eval u.getNat q.getNat (q.getNat<7)
-  let T := Lean.mkConst ``Tree
-  return data.foldr (fun t r => mkApp3 (Lean.mkConst ``List.cons [.zero]) T (expr t) r)
-    (mkApp (Lean.mkConst ``List.nil [.zero]) T)
+scoped instance treeToExpr : Lean.ToExpr Tree where
+  toTypeExpr := Lean.mkConst ``Tree
+  toExpr := expr
 end Suggest
 def fetch : List Tree → Nat → Tree
   | [],_ => .leaf 0 0
