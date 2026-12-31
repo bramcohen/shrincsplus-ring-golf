@@ -9069,6 +9069,7 @@ globs = [
   "Uniform2752WalkGuardWsumTotal",
   "Uniform2752WarmFastFee",
   "Uniform2752WarmFastStart",
+  "Uniform2752WarmProduct",
   "Uniform2752Wide",
   "Uniform2752WindowBudget",
   "Uniform2752WitnessMass",
