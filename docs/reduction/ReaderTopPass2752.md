@@ -3,7 +3,7 @@
 W21.168 on 55723d205, specializing NonceFullPass2752. In TopReplay use
 
 ~~~lean
-theorem passRead (T : Top.Leaves) (h g : Hash)
+theorem passRead (T : Top.Mem.Leaves) (h g : Hash)
     (eq : ∀ q, DirectGate.Direct q → h q = g q) :
     evalWithAnswerFn h (Top.fullPass T) = evalWithAnswerFn g (Top.fullPass T)
 ~~~
