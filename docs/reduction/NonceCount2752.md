@@ -1188,3 +1188,32 @@ for allowance from hI_pop for the original count. This also works
 for an empty exterior type, and leaves star and mid unchanged. Use
 the original count only in the internal proof. No rowwise inference
 is drawn from a comparison of two sums with the old count fixed.
+
+### Same reply at every offer, including failed callbacks
+
+Use the following presecret menu choice. For a query q of one block
+with low byte 4 or 0 and no chain class, set both recorded and fixed
+to true, leaving keep unchanged. This extends only those two Boolean
+tests in the original input. The raw table, prescribed chain rule,
+quarter and middle tests, requests and active predicate are unchanged.
+Room must hold for this choice. No assertion of that law follows from
+the pointwise calculation.
+
+For any Attached row with Keeps on a domain containing the one-block
+book, each such q has H q = h q. If q is recorded, the family at 2
+decodes q by membership and its prescription is recorded q. Apply
+readFamily. If upper, the chain test is false and the prescription
+is fixed q. Apply upperRead. In neither family, gate_none_low excludes
+a decoded gate (the byte is not 231). The same Shape test as in low_bg
+works because the low byte differs from 1, 2 and 231. Thus shape_disj
+excludes deep and generation. By not_mem_N0 the cell is outside the
+free mask. Use Keeps followed by Place.2.2 and the attached layer's
+background. The proof applies whether or not this callback returns.
+
+For low byte 4 of word zero, word_zero gives the corresponding full
+packet congruence. Packets.classify_of and Packets.offer_class give
+an offer, hence clsK is none. This applies to every one-block offer.
+For OwnerOffer.query use OfferAt.tag in the word-zero calculation of
+OfferAt.allowed, obtaining tag * 4096 + 4. Finally firstHash_off
+preserves each answer since this word differs from 3. Consequently
+all paired normalized trials and both actual runs agree there.
