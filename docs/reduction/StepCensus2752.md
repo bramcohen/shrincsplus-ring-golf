@@ -5938,4 +5938,4 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W23.FC | Rate-independent field cap · remove 600 width-zero walks, keep width 320 | neutral | 0 | ? | ? | high | proposed | W23 · [FrontCap2752](FrontCap2752.md) 142383db8 |
 | W21.108 | Dominated sum for goodE after W17.BP2 and W21.107 · require distinct columns | neutral | 0 | 18000 | −25 | high | proposed | W21 · ReaderBinBalance2752 9ebc243b2 |
 | W19.81 | Single denominator per 84-term contact bill if retained | neutral | 0 | 5000 | 0 | med | proposed | W19 · ReaderContactBill2752 826ba7b72 |
-| W21.109 | Clipped erasure product per live BP2 column · require g≤d | neutral | 0 | 22000 | −60 | high | proposed | W21 · ReaderBinProduct2752 8a15d37f8 |
+| W21.109 | Clipped erasure product per live BP2 column · fold g≤d into field zero | neutral | 0 | 22000 | −60 | high | proposed | W21 · ReaderBinProduct2752 060b80020 · BinSharing2752 |

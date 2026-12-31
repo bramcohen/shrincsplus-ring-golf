@@ -2060,3 +2060,7 @@ missing = "Frozen source, citation, reference class and timing extracts are exte
 [FrontCap2752]
 note = "FrontCap2752.md"
 missing = "The exclusive front manifest and thirty bin source blobs are external inputs"
+
+[BinSharing2752]
+note = "BinSharing2752.md"
+missing = "The exclusive front manifest and seven aggregate data blobs are external inputs"
