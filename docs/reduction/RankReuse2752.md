@@ -47,3 +47,39 @@ At this pin the wide source is 55,323 B through the entire proof and
 the bridge, application and diagnostics. This targets 48,075 raw B saved
 at 0 μG. Do not count a saving if the wide proof is already removed by
 pruning. Check both axiom reports and the downstream prefix induction.
+
+## Sharing the backward induction
+
+At efcbe30b5 the earlier bridge and [grouped proof](ProofHeaders2752.md)
+are submitted for checking. The R6 source fell from 55,323 to 5,647 B.
+With the changed R7 and R8N files and the 51,032 B R7N no longer
+reachable, the raw two-root reduction is 100,596 B. This is a graph
+comparison, with the unused file still present on the branch.
+
+The next two statements have the following exact specifications.
+Keep the theorem headers of `StepsR.prefix_tree_bound` and
+`StepsR.CstPhysV2_congr_supported` at cee444f0a, including their
+wide section instance. The Narrow counterparts have the same explicit
+headers with the narrow instance. Move the two Narrow declarations
+from R8N into a closed Narrow section in R8 before declaring the wide
+instance. This is possible because R7 imports R6 which imports R6N,
+and the grouped bound no longer needs the wide instance. In particular
+the retained call in the induction resolves in Narrow while the
+grouped bound resolves in StepsR. Neither proof needs a later result
+of R8. All remaining R8N declarations import these names via R8.
+
+For each wide statement let the local narrow instance be the bridge
+of its wide fact. For the first, apply the narrow theorem to hk, hq2,
+hq28, hlow, hcell, hquota, z, hK1, hr, j and hj11. This leaves a
+universal quantifier over exactly the same prefix and its validity
+proof, with identical suffixScoreAtV2 sum and identical prefixApply
+bound. For the second, apply narrow congruence to k, hOe₁, hpay and
+hitems, leaving precisely the same quantifiers over supported states
+and lanes. Neither step reorders the sum or changes a bound. Since the
+wide instance is introduced only after closing the Narrow section, it
+cannot enter the narrow induction through implicit instance inclusion.
+
+Estimate 16,000 raw B saved from the two repeated proof bodies after
+allowing for wrappers. This is within the repeat screen of ProofBudget.
+Check both kinds of instance separately and inspect axiom reports for
+both declarations in both namespaces.

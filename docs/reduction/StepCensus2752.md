@@ -5409,7 +5409,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 569 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 570 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5962,7 +5962,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W19.81 | Single denominator per 84-term contact bill if retained | neutral | 0 | 5000 | 0 | med | proposed | W19 · ReaderContactBill2752 826ba7b72 |
 | W21.109 | Clipped erasure product per live BP2 column · fold g≤d into field zero | neutral | 0 | 22000 | −60 | high | proposed | W21 · ReaderBinProduct2752 060b80020 · BinSharing2752 |
 | W21.110 | Textual axiom command coverage only | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderProbeCoverage2752 b148036f5 |
-| W22.I21 | Fresh timing and merged pilot reconstruction · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 8acdf6a0b · 9c7c2a12 · NonceFreshTiming2752 ffbe816a0 · i14ctl 7/7 a2fd7db0 · 126 exact at 5b849dbc4 |
+| W22.I21 | Fresh timing and merged pilot reconstruction · no incremental credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceFreshTiming2752 8acdf6a0b · 9c7c2a12 · NonceFreshTiming2752 ffbe816a0 · i14ctl 7/7 a2fd7db0 · 126 exact at 5b849dbc4 · c8dfc4000 orig003 131.25 vs 103.73 CPU s +2593161216 B peak, no extrapolation |
 | W23.FM | Aggregate mass cap instead of FC · omit zero-width checks and walk at 288 | neutral | 0 | ? | ? | high | audited | W23 · [FrontMass2752](FrontMass2752.md) · independent paper audit e1f9423dda |
 | W23.FR | Parallel ceiling division after FM · replace scalar rounding in W21.105 | neutral | 0 | ? | ? | high | audited | W23 · [FrontRound2752](FrontRound2752.md) · independent paper audit e1f9423dda |
 | W21.111 | Reader replay inventory · no build credit | neutral | 0 | 0 | 0 | med | proposed | W21 · ReaderReplayAudit2752 d732e7153 |
@@ -5985,4 +5985,5 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W23.SR | Share private owner result across three signer proofs before overlap | neutral | 0 | −8359 | 0 | med | proposed | W23 · [SignerRepeat2752](SignerRepeat2752.md) |
 | W23.LR | LowTables bill reconstruction from line run lengths | neutral | 0 | −1884231 | 230 | high | proposed | W23 · [LowRuns2752](LowRuns2752.md) replaces LC, trial allowance · W17 93328f60f queued 83934 raw B, residual saving 1884231 B if accepted |
 | W22.I26 | Ten main controls minifier sample only | neutral | 0 | −191448 | 0 | high | proposed | W22 · NonceFreshTiming2752 fcb23270b raw sample overlaps pruning · d62c2bb4d marker control 959def9a3 |
-| W23.PH | Share file headers across consecutive modules in dependency order | neutral | 0 | −713060 | 0 | high | proposed | W23 · [ProofHeaders2752](ProofHeaders2752.md) overlaps packing and renames · R7N references corroborated be84f8ee5 |
+| W23.PH | Share file headers across consecutive modules in dependency order | neutral | 0 | −713060 | 0 | high | proposed | W23 · [ProofHeaders2752](ProofHeaders2752.md) overlaps packing and renames · R7N references corroborated be84f8ee5 · ed7d46f01 nine downstream indexes |
+| W23.RS | Share retained-sector proof and grouped lemma across rank inputs | neutral | 0 | −100596 | 0 | high | proposed | W23 · [RankReuse2752](RankReuse2752.md) efcbe30b5 raw reach, overlaps repeats |
