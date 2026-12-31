@@ -760,3 +760,147 @@ with the service to the corresponding release, support and mask
 steps. In particular a deterministic projection may preserve the
 full-table marginal while still failing the single-site test
 for the live mask.
+
+## 11. One-sided refills and the changed support selector
+
+This addresses §4.6.5.3 using ReaderPhysicalAssembly2752 at
+a8a7db619 and the nonce sources at faa71a361. It is important that
+the second ordinary assignment need not yet be a usable trial.
+
+### A completion of the first gate
+
+Fix one live member, a key K, ordinary H, raw r and separated
+seed vector S. Let G be its attached gate before free filling.
+Let A = D ∩ freeP G.fams G.Δ G.sk. Let H' agree with H off A
+and leave all decorations fixed except those deterministically
+recomputed below. Define a hash T **using the old gate** by
+
+    T q = if q ∈ D ∧ q ∉ A then G.T q else H' q.
+
+Thus Keeps G D T follows by reduction on the two tests. No
+attachment on H' is needed. For every nongenuine q one has
+T q = H' q. In the only nontrivial branch use the fixed result
+of §9 on H followed by agreement outside A. Conversely genuine
+queries never belong to A. This construction makes no claim
+that G.T at a free cell is the ordinary word.
+
+By readDeep with Keeps at T, for every nonseed in-domain
+location the answer at packet (U S H) l equals H there.
+That packet is nongenuine by the nonseed argument in §9.
+Consequently H' agrees there too. Apply labels_eq to obtain
+U S H = U S H'. Apply actualZeros at G,T and rewrite by
+the attachment's quarter field. This gives for every p
+
+    physicalZeros K T p = ordinaryZeros S H p = ordinaryZeros S H' p.
+
+Every ringQuery is nongenuine by ring_shape in Uniform2752CoupledDisj,
+since Salt and Coef have different low bytes and Bottom has row
+45. Hence T = H' on every ring packet, even the unused ones.
+Unfold vectorAt and substitute both function equalities to obtain
+
+    A(K,T) p = vectorAt p (ordinaryZeros S H' p) H'.
+
+Here A(K,T) denotes the physical vector of ReaderPhysicalAssembly,
+distinct from the address set A. The equality is on the full
+vector. It does not say that the **old** vector agrees in full.
+
+### Equality of E before selecting anything at H'
+
+Apply DirectGate.read with the same Keeps proof to all PublicAt
+queries. They are nongenuine by the 4 or 0 low byte, so H' and H
+agree there. For the classified calls of the allTrees list of H,
+use the chain prescription of §8 and upperRead at T. They are
+nongenuine by upper shape. Thus H and H' agree at those calls.
+Apply upper_trace_fixed. Both lists coincide, so Scheduled at
+any fixed witness hash is equivalent in both environments, by
+substitution of the list and equality of the classified answers.
+The raw projection in CoeffAt is unchanged. Combine with the
+full U equality and the PublicAt equality. Applying propext and
+funext gives the same Eligible predicate on Paid at every place.
+The argument uses only original prescriptions. It works in
+particular if the eligible hash has a different secret key than K.
+
+### A common endpoint for every qualifying reading
+
+At p write L for the old vector and M for the new. Let R(V)
+be the set of readings satisfying OnSupport E V. If the old
+place is active let B be the selected reading, with witness x.
+Apply rankMembers and examinedVector as in ReaderPhysicalFitted
+§1 at G with Keeps for T. They give L = A(K,T) = M on **all
+degrees** at each rank present in B. Thus B belongs to R(M).
+
+We need equality of the two sets, stronger than equality of the
+controls of the two selected readings. Use the following
+single-environment consequence of ReaderPhysicalAssembly.
+For V equal to either L or M and any C in R(V), B and C have
+the same presence predicate. To see this fix one right launch,
+cut and model seek for x. For V = L take the preceding construction
+of T with H' = H. For V = M use T as constructed above. In
+either case take this single T as the suffix hash g. It agrees
+on the public inputs with H and has the original deep labels by
+readSeed, seed_congr and readDeep. Its vector equals V, hence
+agrees with B and C on their respective supports. For C take its
+own eligible witness and its own cut. Apply eligibleCut against
+the fixed right launch. Its resulting carry equality concerns
+Payment.result, so it applies to the fixed right cut too.
+Use the one-reference argument of ReaderPhysicalAssembly twice
+with these support equations. It uses the shot and support of
+each reading but does not require selection of C by the old
+cache. Use typedUnique from the common right seek at T and
+Vectors.controlOfReturn. This gives SameControl, in particular
+the required presence equality. The right model prefix before
+the seek need not run with T.
+
+Here is the finite set lemma for this argument, for arbitrary
+types of readings R, coordinates I and labels Y. The support
+predicate can include the degree as a redundant coordinate.
+
+```lean
+theorem support_sets {R I Y : Type} (e : R → Prop)
+    (s : R → I → Prop) (v : R → I → Y) (l m : I → Y)
+    (b : R)
+    (same : ∀ i, s b i → l i = m i)
+    (ctrl : ∀ f, f = l ∨ f = m → ∀ c, e c →
+      (∀ i, s c i → v c i = f i) → ∀ i, s c i → s b i) :
+    (fun c => e c ∧ ∀ i, s c i → v c i = l i) =
+    (fun c => e c ∧ ∀ i, s c i → v c i = m i)
+```
+
+Apply funext, propext and both implications. Preserve e.
+Transport each stored equality along same at the membership
+given by ctrl, using f = l forward and f = m in reverse.
+In particular the argument never asks a mixed traversal to
+compare two arbitrary trials just from equality on the intersection
+of their supports. It provides a concrete full vector V for each
+of the two comparisons.
+
+Use one fixed choice on the predicate R(V), as in NonceCylinder2752.
+The predicate equality gives the identical selected reading, by
+congruence and proof irrelevance. Its matched values on present
+ranks agree by the first comparison. Consequently the lists
+filtered by presence, rank indices, picks and duplicate tests agree.
+For a selected half use presentBranch for both children, including
+any previously completed child. No selector is allowed to inspect
+the unfiltered array as an independent tie breaker.
+
+### Inactive places
+
+With off for the old menu use inactiveVector at G,T with
+RecordsLeaf. The old retained low ring cells give LeafStable and
+the old genuine quarter tuple agrees by inactiveQuarter. Thus
+L = A(K,T) = M everywhere. Because E agrees as well, every
+successful witness, the chosen reading if any, and all duplicate
+tests are unchanged. This includes a failed active decision after
+a successful search. No target inactivity assumption occurs in
+this argument.
+
+It follows that extraRecorded is unchanged, as are the visits
+computed solely from active, present ranks, selected links and
+the prescribed operands. For the latter use equal zero tuples and
+equal labels on the respective present ranks. The additional
+scan and root sets are handled in §8. This calculation requires
+the original direct, active and inactive retention conditions,
+and the conditional mixed traversal and eligibleCut. The live
+decision on other source decorations and any baseline sets not
+computed by these rules must still be checked in the coarse
+cylinder of NonceCylinder2752.
