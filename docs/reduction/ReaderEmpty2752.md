@@ -86,7 +86,7 @@ python3 -I -B docs/reduction/scripts/ReaderEmptyCuts2752.py
 ~~~
 
 The transformed replay digest is
-2f4645438836b729d6b8bd44336293807a4832ebbfc00d4021c9932afdb9a37.
+92f4645438836b729d6b8bd44336293807a4832ebbfc00d4021c9932afdb9a37.
 The output digest is
 11e94c970346ab9c3269f5493627b9415b0c23efb908325b067e6e39c0f580af.
 All 33 rows and targets match. The full 84-row totals are
