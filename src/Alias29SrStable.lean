@@ -1,4 +1,4 @@
-import Alias29SrValues
+import Alias29SrLeafValues
 import Alias29SrWire
 
 namespace Alias29.Images.Tree
@@ -78,6 +78,7 @@ theorem topLeavesSite (sk : SecretKey) {h g : Hash} (e : ∀ q : Query, q ∉ si
 theorem topLeavesFinal (sk : SecretKey) {h g : Hash} (e : ∀ q : Query, q ∉ Alias29.Shortage.Final.book → h q = g q) :
     topLeaves sk h = topLeaves sk g :=
   FixedLeaf.all (fun q a => e q a.outside.2) sk
+#print axioms FixedLeaf.all
 #print axioms topLeavesSite
 #print axioms topLeavesFinal
 end

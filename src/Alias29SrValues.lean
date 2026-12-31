@@ -1,3 +1,4 @@
+import Alias29SrLeafValues
 import Alias29SrExecution
 import Alias29SrRef5
 namespace Alias29.Images.Tree
@@ -7,14 +8,6 @@ open FieldTree FieldTree.Sr
 noncomputable section
 set_option maxRecDepth 4200
 set_option maxHeartbeats 140000
-
-def coefficients (sk : SecretKey) (h : Hash) (i : Nat) :=
-  evalWithAnswerFn h (coefsM (seed128 sk) 3 0 (i/12))
-
-def topLeaf (sk : SecretKey) (h : Hash) (i : Nat) :=
-  (evalWithAnswerFn h (htLeafM 3 0 i (coefficients sk h i) [])).1
-
-def topLeaves (sk : SecretKey) (h : Hash) := (List.range 412).map (topLeaf sk h)
 
 theorem evalNodes (d : Routines) (h : Hash) (k i : Nat) (co : List Nat) (xs : List Value)
     (warm : i%12 ≠ 0 → co = evalWithAnswerFn h (d.coeff (i/12))) :

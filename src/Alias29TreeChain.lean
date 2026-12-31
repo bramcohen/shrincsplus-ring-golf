@@ -1,4 +1,4 @@
-import Alias29TreeHash
+import Alias29TreeInputs
 /- Adapted from 2756 Match/Machine/TreeLeafField and S2795/Machine helpers. -/
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
@@ -8,7 +8,6 @@ set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
 open ShrincsGolfCandidate.S2795.Wire ShrincsGolfCandidate.S2795.Scheme
 open Pk (hashBufRange writeHash_getMem_ne writeHash_getMem_words writeHash_regsPreserved)
-def CODE_run_chain := unpack 32 45 Sections.CODE_run_chain
 private def rcBlk0     : List (BitVec 32) := CODE_run_chain.take 1
 private def rcBlkSetup : List (BitVec 32) := (CODE_run_chain.drop 1).take 15
 private def rcBlkChk7  : List (BitVec 32) := (CODE_run_chain.drop 16).take 1

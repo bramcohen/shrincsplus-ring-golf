@@ -229,9 +229,6 @@ def CODE_sort : List (BitVec 32) := [
   0x00000893#32, 0x00c50633#32, 0xff860613#32, 0x00100f93#32, 0x030f9f93#32, 0x04c57463#32, 0x00053e83#32, 0x00853f03#32, 0x00850513#32, 0x000eb283#32, 0x000f3303#32, 0xfe6294e3#32,
   0x008eb283#32, 0x008f3303#32, 0xfc629ee3#32, 0x00100893#32, 0x010eb283#32, 0x01f2e2b3#32, 0x005eb823#32, 0x010f3283#32, 0x01f2e2b3#32, 0x005f3823#32, 0xfbdff06f#32, 0x00008067#32]
 
-/-- Address of instruction `i` of a routine at `b`. -/
-abbrev ad (b : Word) (i : Nat) : Word := b + BitVec.ofNat 64 (4 * i)
-
 /-- The words at `a`, `a + 8`, .. are the numbers `ps`. -/
 def Arr (s : MachineState) (a : Nat) (ps : List Nat) : Prop := ∀ i (h : i < ps.length), s.getMem (BitVec.ofNat 64 (a + 8 * i)) = BitVec.ofNat 64 ps[i]
 

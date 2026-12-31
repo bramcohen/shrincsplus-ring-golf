@@ -1,3 +1,4 @@
+import Alias29TreeLeafModel
 import Alias29TreeLeafTail
 /- Adapted from 2756 Match/Machine/TreeLeafField and S2795/Machine helpers. -/
 namespace Alias29.Images.FieldTree
@@ -12,18 +13,6 @@ open Alias29.Images.Tree (htN below_sp coefBufA coefBufB)
 open Alias29.Images.Tree (shl_ofNat)
 def slotA (i : Nat) : Nat := 0x2000 + 32 * i
 def htChainOff : Nat → Nat | 0 => 46 | l + 1 => htChainOff l + htL l
-def htLeafM (l tree lf : Nat) (coefs ds : List Nat) : OracleComp HashSpec (Node × List Node) := do
-  let cs ← seqM (fun c => do
-    let mid ← htChainM l tree lf c 0 (htW l - 1 - ds.getD c 0) (startOf coefs lf c)
-    let fin ← htChainM l tree lf c (htW l - 1 - ds.getD c 0) (ds.getD c 0) mid
-    pure (fin, mid)) (foldA l) 0
-  let ts ← seqM (fun c => do
-    let mid ← foldChainM l tree lf c (cs.map Prod.fst) 0 (htW l - 1 - ds.getD c 0) (startOf coefs lf c)
-    let fin ← foldChainM l tree lf c (cs.map Prod.fst) (htW l - 1 - ds.getD c 0) (ds.getD c 0) mid
-    pure (fin, mid)) 3 (foldA l)
-  let ans ← hQuery (wireFoldLeaf l tree lf (ts.map Prod.fst))
-  let nd ← leafFinM l tree lf ans
-  pure (nd, (cs ++ ts).map Prod.snd)
 /-- `ht_leaf`: all chains of one leaf and the leaf hash. With `sv ≠ 0` it also saves the values that the word `ds` opens. -/
 theorem htLeaf_layout {image : Image} {E : TreeEnt} {pad : Word} (hT : TreeLayout image E pad) (hD : DoubleAt image E) (s : MachineState) (hpc : s.pc = E.ht_leaf)
     (l tree lf : Nat) (cs ds : List Nat) (cb : Word) (sv : Nat) (hl : l < 4) (route : FullRoute image E l) (hlf : lf < htN l) (hcb : CBuf cb)
