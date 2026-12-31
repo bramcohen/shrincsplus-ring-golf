@@ -626,6 +626,7 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 6.1 | retain via retain_of_numerators at F=1136 gives ∑ retainedAt ≤ 1136.123 | 1136 | 1818374 | 65767 | 7 | — |
 | 6.1.2 | DirectNumerators for t=q−1 from final_sound.1 and 6.1.4 | 1016.573717 | @6.1 | 1314 | @6.1 | +0.028091 μG / −168 s / +20000 B · open ranks from six entrants |
 | 6.1.3 | WalkNumerators for t=q−1 from final_sound.2 and 6.1.4 | 113.464697411 | @6.1 | 64453 | @6.1 | +2 μG / −63244 s / +95000 B · broad rank envelope and one late entrant |
+| 6.1.3.1 | walk_checked converts WalkChecks to FixedUnit.total ≤ firstLimit | @6.1.3 | @6.1 | @6.1.3 | @6.1 | +33 μG / −63909 s / +190000 B · projected age and width merge, 544 s remaining rank work, replaces both Walk trades |
 | 6.1.3.2 | All active finalWidths conjuncts by load and width | @6.1.3 | @6.1 | @6.1.3 | @6.1 | +0.14 μG / −443 s / +25000 B · terminal panel pooling at seven |
 | 6.2 | joint gives 2^20·totalCost exactRows ≤ 2530580843 via ticketJoint at 4271/2 | 2135.5 | 22533051 | 3920 | 7.2 | +47 μG / −42 s / −15000 B · strict binary profile |
 | 6.2.3.2 | Bound W·pairY / ((16·2^k)^q·2^200) by cs75 over 75 pairs | 2117.889636039734 | @6.2 | @6.2 | @6.2 | +0 μG / −14 s / +0 B · drop splits instead of binary profile |
