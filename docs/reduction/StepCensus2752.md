@@ -1,14 +1,14 @@
 # Proof steps for security at 2,752 bytes
 
-**4670 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**4692 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone A reached. Working toward milestone B.** 447 steps at stages 0–1 still block it.
+**Milestone A reached. Working toward milestone B.** 449 steps at stages 0–1 still block it.
 
 A requires every step at stage 1 or higher, B at 2, C at 3 and D at 4. D means all paper arguments have been audited.
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 447 | 1,068 | 2,121 |
+| Blocking steps | 0 | 449 | 1,074 | 2,131 |
 
 ## Resource totals
 
@@ -26,18 +26,18 @@ are planning targets. Sum sibling allocations only. Each worker has
 | Stage | Evidence | Steps |
 |---|---|---:|
 | 0 | Unresolved stub | 0 |
-| 1 | Approach known | 447 |
-| 2 | Estimate or numbers checked | 621 |
-| 3 | Paper written | 1053 |
+| 1 | Approach known | 449 |
+| 2 | Estimate or numbers checked | 625 |
+| 3 | Paper written | 1057 |
 | 4 | Paper audited | 364 |
-| 5 | Lean written | 1432 |
+| 5 | Lean written | 1444 |
 | 6 | Lean validated on main | 753 |
 
 | Risk of restatement | Steps |
 |---|---:|
-| low | 2743 |
-| med | 1477 |
-| high | 450 |
+| low | 2746 |
+| med | 1493 |
+| high | 453 |
 
 ## Coverage by section
 
@@ -52,12 +52,12 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 4. Measure and lookup | 487 | 0 | 140 | 0 | 130 | 258 |
 | 5. Nonce, injection and verifier release | 556 | 0 | 256 | 3 | 50 | 413 |
 | 6. Retained, interior and late bills | 719 | 0 | 81 | 273 | 43 | 349 |
-| 7. Image and signer | 420 | 0 | 306 | 7 | 39 | 313 |
+| 7. Image and signer | 436 | 0 | 318 | 7 | 40 | 327 |
 | 8. Payment and ring read | 126 | 0 | 85 | 0 | 13 | 101 |
 | 9. Comparisons between trials | 94 | 0 | 14 | 0 | 51 | 71 |
-| 10. Source size | 228 | 0 | 7 | 0 | 0 | 200 |
-| 11. Checking time | 223 | 0 | 3 | 0 | 0 | 198 |
-| 12. Peak memory | 213 | 0 | 3 | 0 | 0 | 192 |
+| 10. Source size | 230 | 0 | 7 | 0 | 0 | 201 |
+| 11. Checking time | 225 | 0 | 3 | 0 | 2 | 199 |
+| 12. Peak memory | 215 | 0 | 3 | 0 | 0 | 193 |
 
 
 ## Reading the census
@@ -3758,6 +3758,10 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 7.7.3.3.2.6 | Deduce termination from positive instruction progress and the uniform prefix bound | 7.7.3.3.2 | 3 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 LogCapOwnerMeter2752.md |
 | 7.7.3.3.2.7 | Derive Walk from initial states and progress of the live edge relation | 7.7.3.3.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkEntry2752.lean |
 | 7.7.3.3.2.8 | Clear both owner banks and preserve the peer across publication | 7.7.3.3.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkBank2752.lean |
+| 7.7.3.3.2.9 | Transport W8 active validity through the W12 counted walk | 7.7.3.3.2 | 3 | w2 | high | M | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md |
+| 7.7.3.3.2.9.1 | Keep the depth word for Store.leaf and pass its owner bound through Slots.tip | 7.7.3.3.2.9 | 3 | w2 | med | S | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md |
+| 7.7.3.3.2.9.2 | Rewrite activity at Cached.args and pass through both advancePrice calls | 7.7.3.3.2.9 | 3 | w2 | med | S | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md |
+| 7.7.3.3.2.9.3 | Apply the quarter key activity argument in WalkHalf.halfPrice | 7.7.3.3.2.9 | 3 | w2 | med | S | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md |
 | 7.7.3.3.3 | Apply close on Returned and compose the owner continuation | 7.7.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean |
 | 7.7.3.3.3.1 | On selection compose selected_segment with log_layout, tail_code and the installed reject path | 7.7.3.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean |
 | 7.7.3.3.3.2 | On retry restore the link PC and stack at status 0 or 4 and close by exit | 7.7.3.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean |
@@ -3926,7 +3930,19 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 7.8.7.2.4.1.2 | Identify the first and second HT tip coordinates by band and nonce | 7.8.7.2.4.1 | 3 | w2 | med | S | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
 | 7.8.7.2.4.1.3 | Recover ring fields from packets using Ring.unique | 7.8.7.2.4.1 | 5 | w2 | low | S | main 9b5586cc3 Uniform2754CallsAddress.lean |
 | 7.8.7.2.4.1.4 | Separate owner offer packets from the ring and root blocks | 7.8.7.2.4.1 | 5 | w2 | low | S | main 9b5586cc3 Uniform2754CallsUpper.lean |
-| 7.8.7.2.4.1.5 | Preserve the logical cache key and endpoint through hits and later fills | 7.8.7.2.4.1 | 3 | w2 | high | M | main 9b5586cc3 Uniform2754WorkerThreeLowerInputs.md |
+| 7.8.7.2.4.1.5 | Preserve the logical cache key and endpoint through hits and later fills | 7.8.7.2.4.1 | 3 | w2 | high | M | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md |
+| 7.8.7.2.4.1.5.1 | Bound cleared flags by 128 times the current owner count | 7.8.7.2.4.1.5 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignStoreOwnerClear.lean |
+| 7.8.7.2.4.1.5.2 | Recover each supported key from its address using Key.unique | 7.8.7.2.4.1.5 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuKey2752.lean |
+| 7.8.7.2.4.1.5.3 | Locate each active flag inside the installed clear via Key.flagSlot | 7.8.7.2.4.1.5 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuScope2752.lean |
+| 7.8.7.2.4.1.5.4 | Initialize only the active cache by cacheAtSeek | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuScope2752.lean |
+| 7.8.7.2.4.1.5.5 | Supply depth and seek data at the installed search start | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapChildInstalledStart2752.lean |
+| 7.8.7.2.4.1.5.6 | Preserve validity on retained keys when no new flag is live | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuKeep2752.lean |
+| 7.8.7.2.4.1.5.7 | Extend validity and retain earlier entries by CacheOK.fill | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuKeep2752.lean |
+| 7.8.7.2.4.1.5.8 | Show a silent transition supplies both keep premises | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuSilent2752.lean |
+| 7.8.7.2.4.1.5.9 | Transport active keys and links under a reference state change | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuRekey2752.lean |
+| 7.8.7.2.4.1.5.10 | Recover active owner j minus width from frame offset 40 | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapChildFramesTip2752.lean |
+| 7.8.7.2.4.1.5.11 | Use activity to read the live quarter payloads in halfPrefix | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuHalf2752.lean |
+| 7.8.7.2.4.1.5.12 | Propagate the active bound through the unpriced menuPrefix | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuComplete2752.lean |
 | 7.8.7.2.4.1.6 | Distinguish unary arguments using the preceding degree at the same site | 7.8.7.2.4.1 | 3 | w2 | med | S | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
 | 7.8.7.2.4.1.7 | Resume from slot plus 28 to enumerate exactly the next matching partner | 7.8.7.2.4.1 | 3 | w2 | med | S | main 9b5586cc3 ReaderIssueBuckets2752.md |
 | 7.8.7.2.4.1.8 | Assign the unique ordered child input at each join and at every issued callback | 7.8.7.2.4.1 | 3 | w2 | med | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
@@ -4353,7 +4369,9 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 10.7.2.3 | Source · H2 | 10.7.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 640 KiB | 2,362,983 B · front | serious |
 | 10.7.2.4 | Source · H1 | 10.7.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 600 KiB | 273,951 B · sweep | redo |
 | 10.7.3 | Source · Reader and comparisons | 10.7 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 2,560 KiB | 24,973 B · S | redo |
-| 10.7.3.1 | Source · Physical cache and menu | 10.7.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 512 KiB | 470,541 B · R 90 files | redo |
+| 10.7.3.1 | Source · Physical cache and menu | 10.7.3 | 2 | astra-w19 | low | S | [Resource ledger](ResourceLedger2752.md) · R split below, charged once | 512 KiB | 470,541 B · R 90 files | redo |
+| 10.7.3.1.1 | Source · SignMenu · legacy signer menu | 10.7.3.1 | 2 | astra-w19 | med | S | [Resource ledger](ResourceLedger2752.md) · ReaderPhysicalEstimate2752 at `95cbbf0fd` | shared with sibling under 10.7.3.1 | 256,035 B · R 37 files | redo |
+| 10.7.3.1.2 | Source · ReaderPhysical, ReaderOwner and ReaderMenu | 10.7.3.1 | 2 | astra-w19 | med | S | [Resource ledger](ResourceLedger2752.md) · ReaderPhysicalEstimate2752 at `95cbbf0fd` | shared with sibling under 10.7.3.1 | 214,506 B · R 53 files | redo |
 | 10.7.3.2 | Source · Measure and lookup | 10.7.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 512 KiB | 502,048 B · R 139 files | redo |
 | 10.7.3.3 | Source · Nonce and release | 10.7.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 512 KiB | 791,701 B · R 215 files | redesign |
 | 10.7.3.4 | Source · Payment and ring read | 10.7.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 512 KiB | 238,009 B · R 50 files | redo |
@@ -4581,7 +4599,9 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 11.5.2.3 | Build and replay · H2 | 11.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · 4,380 s front proxy alone | 1,000 s | not measured | serious |
 | 11.5.2.4 | Build and replay · H1 | 11.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · 446–5,516 s dense proxy | 800 s | not measured | redesign |
 | 11.5.3 | Build and replay · Reader and comparisons | 11.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 2,400 s | 672 s · C | redo |
-| 11.5.3.1 | Build and replay · Physical cache and menu | 11.5.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 490 s | 771.87 s · R 20/90 | redesign |
+| 11.5.3.1 | Build and replay · Physical cache and menu | 11.5.3 | 2 | astra-w19 | low | S | [Resource ledger](ResourceLedger2752.md) · R split below, charged once | 490 s | 771.87 s · R 20/90 | redesign |
+| 11.5.3.1.1 | Build and replay · SignMenu · legacy signer menu | 11.5.3.1 | 2 | astra-w19 | high | S | [Resource ledger](ResourceLedger2752.md) · ReaderPhysicalEstimate2752 at `95cbbf0fd` | shared with sibling under 11.5.3.1 | 771.87 s · R 20/37 | redesign |
+| 11.5.3.1.2 | Build and replay · ReaderPhysical, ReaderOwner and ReaderMenu | 11.5.3.1 | 1 | astra-w19 | high | S | [Resource ledger](ResourceLedger2752.md) · ReaderPhysicalEstimate2752 at `95cbbf0fd` | shared with sibling under 11.5.3.1 | not measured · R 0/53 | redo |
 | 11.5.3.2 | Build and replay · Measure and lookup | 11.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 460 s | not measured | redo |
 | 11.5.3.3 | Build and replay · Nonce and release | 11.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 490 s | not measured | redo |
 | 11.5.3.4 | Build and replay · Payment and ring read | 11.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 490 s | not measured | redo |
@@ -4799,7 +4819,9 @@ leaves the measurement open. A method at stage 1 supplies no measurement.
 | 12.5.2.3 | Peak · H2 | 12.5.2 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` · 6.6 GB cached front component | 10 GiB per process | not measured | redo |
 | 12.5.2.4 | Peak · H1 | 12.5.2 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) · HeavyResourceChecks2752 at `1dd482577` | 10 GiB per process | not measured | redo |
 | 12.5.3 | Peak · Reader and comparisons | 12.5 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6.5 GB · C | redo |
-| 12.5.3.1 | Peak · Physical cache and menu | 12.5.3 | 2 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | 6,438,633,472 B · R 20/90 | redo |
+| 12.5.3.1 | Peak · Physical cache and menu | 12.5.3 | 2 | astra-w19 | low | S | [Resource ledger](ResourceLedger2752.md) · R split below, charged once | 10 GiB per process | 6,438,633,472 B · R 20/90 | redo |
+| 12.5.3.1.1 | Peak · SignMenu · legacy signer menu | 12.5.3.1 | 2 | astra-w19 | med | S | [Resource ledger](ResourceLedger2752.md) · ReaderPhysicalEstimate2752 at `95cbbf0fd` | shared with sibling under 12.5.3.1 | 6,438,633,472 B · R 20/37 | redo |
+| 12.5.3.1.2 | Peak · ReaderPhysical, ReaderOwner and ReaderMenu | 12.5.3.1 | 1 | astra-w19 | med | S | [Resource ledger](ResourceLedger2752.md) · ReaderPhysicalEstimate2752 at `95cbbf0fd` | shared with sibling under 12.5.3.1 | not measured · R 0/53 | redo |
 | 12.5.3.2 | Peak · Measure and lookup | 12.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
 | 12.5.3.3 | Peak · Nonce and release | 12.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |
 | 12.5.3.4 | Peak · Payment and ring read | 12.5.3 | 1 | astra-w23 | low | S | [Resource ledger](ResourceLedger2752.md) | 10 GiB per process | not measured | redo |

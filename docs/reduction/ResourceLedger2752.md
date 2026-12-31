@@ -213,3 +213,20 @@ ReaderPhysicalEstimate2752 at `bramcohen/astra-w19-supplier` `95cbbf0fd`
 reproduces group 3.1. All 20 timed files belong to SignMenu. The
 other 17 SignMenu and all 53 Reader files lack timings in this sample.
 The measured subset has a 388.35 s dependency path at those durations.
+
+### Physical reader and signer menu ownership
+
+Worker astra-w19 owns both parts of group 3.1 pending deduplication by
+packaged path. Charge the shared allocation of 512 KiB and 490 serial
+seconds once. Both parts reuse the same 10 GiB per-process limit.
+
+| Group | Files | Bytes | Timed | Serial seconds | Peak RSS in bytes |
+|---|---:|---:|---:|---:|---:|
+| 3.1.1 SignMenu | 37 | 256,035 | 20 | 771.87 | 6,438,633,472 |
+| 3.1.2 ReaderPhysical, ReaderOwner, ReaderMenu | 53 | 214,506 | 0 | unknown | unknown |
+| Joint inventory | 90 | 470,541 | 20 | 771.87 sampled | 6,438,633,472 sampled |
+
+The inventory leaves 53,747 bytes. The timed subset alone exceeds the
+joint allocation by 281.87 s. Any signer inventory containing these
+same modules must drop that overlap before combining costs. Reachability
+and the remaining timings require the integrated manifest.
