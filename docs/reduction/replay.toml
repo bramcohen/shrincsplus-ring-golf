@@ -2336,3 +2336,8 @@ sha256 = "a00d9ceef20e360a5dac82c49c673f22ca9fa3d02f80ad85768e70be90cfed07"
 [ShellTrials2752]
 note = "ShellTrials2752.md"
 missing = "Requires the RoleComparison hand-src snapshot including SignLogCapPhysical2752"
+
+[InteriorDictionary2752]
+note = "InteriorDictionary2752.md"
+line_count = 2
+sha256 = "c040373eb2a10f50f082e4d57cacb2d24fbde4f060bd0d7e6f4f9cba0bf87fe5"
