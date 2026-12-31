@@ -44,7 +44,16 @@ def main(root, manifest):
     costs, peaks = {}, {}
     jobs = []
     cpu = {}
+    frozen = None
+    if "--jobs" in sys.argv:
+        names = Path(sys.argv[sys.argv.index("--jobs")+1]).read_text().splitlines()
+        frozen = set(names)
+        digest = sha256("\n".join(sorted(frozen)).encode()).hexdigest()
+        if digest != "eeeea8989b533462547ee712ccd70675527c71d748da293a051d3ad98d7090ff":
+            raise ValueError("expected the 702-job ledger inventory")
     for folder in sorted(root.iterdir()):
+        if frozen is not None and folder.name not in frozen:
+            continue
         key = folder.name.removeprefix("P-")
         if not re.match(r"\d{8}T\d{6}-", key) or key[:15] >= CUTOFF:
             continue
@@ -73,6 +82,8 @@ def main(root, manifest):
                     costs[name] = real
                     pair = re.findall(r"([0-9.]+) user\s+([0-9.]+) sys", data)
                     cpu[name] = tuple(map(Decimal, pair[0])) if len(pair) == 1 else None
+    if frozen is not None and set(jobs) != frozen:
+        raise ValueError("incomplete job directory")
     if "--cpu" in sys.argv:
         for name in sorted(costs):
             if cpu[name] is not None:

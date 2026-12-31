@@ -39,6 +39,16 @@ def check(manifest):
             store[row[0]]=row
     assert not steps.keys() & options.keys()
     assert all(k=='0' or r[2] in steps for k,r in steps.items())
+    proof = [r for r in steps.values() if r[-6]=='proof']
+    table = census.split('| Stage | Evidence | Proof | Measurement | All |')[1].split('\n\n')[0]
+    for stage in range(7):
+        count = sum(int(r[3]) == stage for r in proof)
+        heading, = (s for s in table.splitlines()
+                    if s.startswith(f'| {stage} |') and len(s.split('|')) == 7)
+        assert int(heading.split('|')[3].strip()) == count
+    blockers = sum(int(r[3]) < 4 for r in proof)
+    if blockers:
+        assert f'{blockers} steps at stages 0–3' in census
     runs = [k for k,r in steps.items() if r[-6]=='measurement']
     assert len(runs)==119 and sum(int(k.split('.')[0])<10 for k in runs)==54
     assert f'**{len(steps)} steps**' in census and f'These {len(options)} options' in appendix

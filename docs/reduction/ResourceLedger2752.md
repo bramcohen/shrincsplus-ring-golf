@@ -733,7 +733,10 @@ under [MeasurementProtocol](MeasurementProtocol2752.md).
 ### H · historical checks matched by source
 
 Run [ResourceHistory2752.py](scripts/ResourceHistory2752.py) on the
-queue builds directory, SNAPSHOTS and S sizes.tsv in that order. The optional --detail flag
+queue builds directory, SNAPSHOTS and S sizes.tsv in that order. For the published sample append `--jobs JOBS`, one directory
+name per line. The script verifies the 702-name digest and requires every
+selected directory. Without that argument, jobs submitted before the cutoff
+but finished later can enter the live sample. The optional --detail flag
 writes per-module observations to standard error. The report SHA256
 is `cb591c01cc353d5aa46ae33d343971826d80be65e12b9f870d843e0b4d563a20`.
 The detail SHA256 is
