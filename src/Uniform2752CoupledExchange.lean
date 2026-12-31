@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Tactic
+import Mathlib.Data.Nat.Bitwise
 
 /-! The free-word exchange of §6 in `docs/reduction/Uniform2754WorkerThreeReplayLaw.md`.  It
 is generic over cells `Q` and answers `A`.
