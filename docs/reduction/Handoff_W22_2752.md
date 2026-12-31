@@ -174,3 +174,17 @@ W22.I28 stage 2 high, astra-w22. At c36213ee2 the first ten repaired modules hav
 | 36 | 1998.31 CPU s | 28.15 | 15.29 | 1924759552 | Int3e |
 
 The two completed pairs cost 3508.29 CPU s before and 24.66 s after, a measured difference of 3483.63 s. Do not assign the other eight a completed baseline or add this difference to a forecast that already uses the repaired timings. The prior +4604 raw B includes 40 and 50. No μG change. W22 withdrew gatherpositive3 after checking that both priority jobs reached those same seven modules. The optional b93b44514 extension (+72 raw B beyond Int3e, argument a4dabcc58) covers positive columns 41–46 and 51–56. Its targeted W22 job gatherlast measures the modified 41 and 51 for W19 and primary. Int3e still uses the original positive columns in those two rows.
+
+## Gather evidence through 12:55 UTC
+
+W22.I28 stage 2 high, astra-w22. The 24 changed Quads at int3i 07cc29e1e5 use the same repairs as b93b44514. Undoing the two substitutions in each file recovers the original e5218de4e source. The script now checks all 24 against the i and j manifests and counts repeated fresh processes only once. The latest output digest is c5393f051c6525329c42e5e9fe3e7e387b2e5e6bbdb871fe137126f04f52f7a0. A later run may include more results.
+
+| Quad | Original result | Repaired real s | Repaired CPU s | Repaired RSS B | Process |
+|---|---|---:|---:|---:|---|
+| 40 | timeout | 356.18 | 237.03 | 4711383040 | Int3e |
+| 41 | timeout | 374.85 | 206.75 | 4795957248 | Int3i |
+| 43 | no comparison | 518.29 | 287.52 | 6037422080 | Int3i |
+
+Including the earlier ten, 13 distinct repaired modules have checked objects and 66 packet reports using only propext. Total CPU cost is 1577.28 s. The ten with old timeouts cost 1265.10 s after repair. Keep those observations separate from the two completed pairs above. Quad42 still has only the old timeout in this snapshot. Total change remains +4676 raw B, zero μG. No new Lean or resource credit.
+
+For reader evidence, astra-w22-reader-a5follow8 f264ea81c updates rows 5.8.2.2 and 5.8.2.3. Owner passed follow11 and Pairs reported through groups_calls, then exhausted memory before printing pair_calls. W2 owns the follow12 change.

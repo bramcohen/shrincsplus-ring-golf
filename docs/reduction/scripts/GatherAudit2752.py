@@ -97,7 +97,7 @@ def main(root):
     with (folder/"MANIFEST.tsv").open() as f:
         records = {r["module"]:r for r in csv.DictReader(f, delimiter="\t")}
     savings = 0
-    for m in quads[:4]+row3:
+    for m in quads[:5]+row3:
         row = records[m]
         raw = source(rev,m)
         if raw!=source(positive,m) or row["sha256"]!=hashlib.sha256(raw).hexdigest():
@@ -110,11 +110,62 @@ def main(root):
             print("Int3e",m,"verified cache")
             continue
         t = audit(folder,rev,m)
+        accepted.add((m,row["sha256"],row["trace"]))
         if m in controls:
             delta = controls[m][2]-t[2]
             print("Int3e",m,"CPU saved",delta/100)
             savings += delta
     print("Int3e joint Quad00 and Quad36 CPU saved",savings/100)
+
+    # Compare all edited Quads against a single original and final source.
+    final = "07cc29e1e5e1d7d8eef4ea0a636fadfc868e3cfd"
+    targets = quads + [prefix+"Quad"+str(i)+str(j) for i in range(3,6) for j in range(1,7)]
+    with (old/"MANIFEST.tsv").open() as f:
+        before = {r["module"]:r for r in csv.DictReader(f, delimiter="\t")}
+    old_build = (old/"build.out").read_text()
+    combined = {}
+    for arm in "ij":
+        folder = root/("P-20261231T123730-primary-int3"+arm)
+        if not (folder/"MANIFEST.tsv").is_file():
+            continue
+        with (folder/"MANIFEST.tsv").open() as f:
+            records = {r["module"]:r for r in csv.DictReader(f, delimiter="\t")}
+        for m in targets:
+            raw = source(final,m)
+            original = source(base,m)
+            if raw.replace(b"import GatherCache2752", b"import ShrinkGather2752").replace(
+                    b"eval% gatherCached ", b"eval% gatherData ") != original:
+                raise ValueError(("unexpected edit", m))
+            row = records[m]
+            if row["sha256"]!=hashlib.sha256(raw).hexdigest():
+                raise ValueError(m)
+            trace = row["trace"]
+            if m in combined and combined[m][0] != trace:
+                raise ValueError(("trace mismatch",m))
+            if row["state"]=="cached":
+                print(arm,m,"prior trace checked" if (m,row["sha256"],trace) in accepted else "cached")
+                continue
+            if not (folder/(m+".olean")).is_file() or not (folder/(m+".log")).is_file():
+                print(arm,m,"no fresh completed object and log")
+                continue
+            t = audit(folder,final,m)
+            accepted.add((m,row["sha256"],trace))
+            if m in combined:
+                print(arm,m,"repeat excluded from totals")
+                continue
+            timed = bool(re.search(r"(?m)^"+m+r" rc 124 ",old_build))
+            if timed:
+                if before[m]["sha256"] != hashlib.sha256(original).hexdigest() or (
+                        old/(m+".lean")).read_bytes()!=original:
+                    raise ValueError(("control source mismatch",m))
+                log = (old/(m+".log")).read_text()
+                if (old/(m+".olean")).exists() or "axioms" in log:
+                    raise ValueError(("inspect control",m))
+                print(m,"old timeout CPU_cs real_cs RSS_B",pair["parse"](log,keep_failure=True)[2:5])
+            combined[m] = (trace,t[2],timed)
+    print("fresh IJ unique",len(combined),"CPU",sum(v[1] for v in combined.values())/100,
+          "old timeouts",sum(v[2] for v in combined.values()))
+
 
 if __name__=="__main__":
     main(Path(sys.argv[1]))
