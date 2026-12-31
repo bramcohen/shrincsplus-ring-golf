@@ -95,7 +95,8 @@ sides by the two flag equivalences at the same membership.
 The existing cache moves through the test and Growth.stay gives
 the updated history. The price is 11 on a hit and 269 on a miss,
 with 267 credit consumed exactly on a miss. This gives the
-pairedBorn bound 13 plus the old credit after charging new credit.
+sharper bound 11 plus the old credit after charging new credit,
+hence the published pairedBorn bound of 26.
 
 ## Halves
 
