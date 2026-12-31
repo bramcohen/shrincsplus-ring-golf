@@ -27,6 +27,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.16 | S G9.8 incremental above shared Eval and CachedRows S4 | 2 | astra-w19 | medium | ReaderAliasDigits2752.md | 0 | −230000 | +30 |
 | W19.17 | S PairBatch repeated triple fold | 2 | astra-w19 | high | ReaderPairFold2752.md | 0 | +6000 | 0 |
 | W19.18 | G2 share 38 tariff words with rowL | 2 | astra-w19 | medium | ReaderFrontCases2752.md and scripts/ReaderFrontCases2752.py | 0 | −10000 | +5 |
+| W19.19 | G2 supplier sparse arms and mainTab, outside S | 2 | astra-w19 | medium | ReaderFrontPayload2752.md and scripts/ReaderFrontPayload2752.py | 0 | −750000 | +75 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
