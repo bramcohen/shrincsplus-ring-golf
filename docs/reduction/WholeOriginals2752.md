@@ -58,3 +58,32 @@ change inclusive of export and imported-environment effects. Report
 the preregistered clipped contrast separately. Repeat under similar
 load to quantify noise. A cheaper first probe is one large Eval and
 one small Eval, but it cannot identify the full contrast.
+
+## All three plain results, December 31
+
+MeasurementProtocol2752 §11.8 at d747509267. Each job ID starts
+with P-20261231T042812-primary-pilot followed by the row suffix.
+Target log timestamps in UTC order were B003 at 05:49:24, B009 at
+05:59:05 and B032 at 06:02:23. Each queue job reports PASS and
+private 0. Each target has manifest state build at
+`4fd523b6f86c7a495f31254fd762e377de77f5c6`. Exclude prerequisite
+timings. Sizes are merged source bytes. All statistics are per target.
+
+| Suffix | B | Wall s | User | System | Gross | Clipped | RSS B | Probes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| B003 | 253212 | 120.99 | 98.77 | 4.96 | 103.73 | 95.77 | 6919290880 | 21 |
+| B032 | 188348 | 90.14 | 51.92 | 5.75 | 57.67 | 48.92 | 7196590080 | 60 |
+| B009 | 90006 | 552.05 | 516.14 | 13.76 | 529.90 | 520.50 | 6250086400 | 66 |
+
+All three peaks are below the old individual screens. This cannot
+establish safe concurrent use. Gross CPU is 691.30 s. Primary score
+665.19 clipped gives TR6 absolute error 590.37 and TR7 absolute error
+417.07. TR7 wins this comparison but misses B009 badly and overprices
+B032. B009 is the smallest source and has the most work. The two
+largest files combined have only 144.69 clipped seconds. Do not
+extrapolate by count or bytes alone.
+
+Run scripts/WholePilotReport2752.py with the three job directories
+in **table order**. Stdout includes the 147 individual axiom reports.
+All are standard-only or empty. SHA256 with LF
+`f1cf3096d9c6f3cfeca2bcf14473ae08e2052dd01f442160c1e419c435bedb51`.
