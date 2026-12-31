@@ -72,7 +72,7 @@ open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin
   (SeedPort seedPacket keyRegs readSeedValue seedRegs)
 open _root_.Alias29.U2752.SignerLog (sub layout_ok size_lt_limit)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-  (Paid beforeOwner)
+  (Paid beforeOwner OrdinaryRows)
 open _root_.Alias29.U2752.Verifier (Unpack)
 open Installed (U seedCell sampled)
 variable {x : Paid} {d w₀ z s t u a b v m : MachineState} {y k : ℕ}
@@ -89,14 +89,19 @@ theorem physicalRowZeros (sk : SecretKey) (g : Hash) (p : P) :
     rowNodes,dif_pos (show 2 ≤ 2 ∧ 2 ≤ 45 by decide)]
   exact ⟨limbsSmall _,projectLimbs _,projectLimbs _⟩
 
+theorem Snapshot.beforeOperands (r : Snapshot x.p) (rows : OrdinaryRows x r.before) :
+    r.Operands (physicalZeros x.sk x.h x.p) := by
+  apply r.ofCopies _ _ _ (physicalRowZeros x.sk x.h x.p)
+  rw [numOwners]
+  exact beforeOwner rows
+
 theorem Snapshot.realOperands {p : P} (r : Snapshot p) {sk : SecretKey} {g : Hash}
     (real : r.Realized sk g) : r.Operands (physicalZeros sk g p) := by
   obtain ⟨_,_,paid,_,_,_,_,_,rfl,rfl,rfl,_,_,ordinary,d',w',z',s',t',⟨ret⟩⟩ := real
-  apply r.ofCopies _ _ _ (physicalRowZeros paid.sk paid.h paid.p)
-  rw [numOwners]
-  exact beforeOwner ordinary
+  exact r.beforeOperands ordinary
 
 #print axioms physicalRowZeros
+#print axioms Snapshot.beforeOperands
 #print axioms Snapshot.realOperands
 
 end
