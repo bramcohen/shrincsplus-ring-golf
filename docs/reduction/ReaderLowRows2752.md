@@ -49,3 +49,24 @@ per scalar. The 8 GiB target is unverified for both sets of parts.
 Probe the two joins and their direct clients Uniform2754PairedLowSeven
 and Uniform2754PairedLowWidthRun10B3Closed2752. W21.203 takes no
 resource credit pending measurement.
+
+## Widths eleven and twelve, block five
+
+Int3m also reached broadOK and then hit an interpreter memory
+exception before reporting fits0 on WidthRun11B5 and WidthRun12B5.
+Apply the same argument to both namespaces. The exact endpoints
+are as follows.
+
+| Module | Original (lo,n) | Row intervals |
+|---|---|---|
+| WidthRun11B5 | (0,2), (2,3), (5,4) | [0,18), [18,45), [45,81) |
+| WidthRun12B5 | (0,1), (1,2), (3,3), (6,3) | [0,9), [9,27), [27,54), [54,81) |
+
+Check each of rows 0 through 17 separately and use triples thereafter.
+These cuts refine every displayed interval. For each subinterval [r,s)
+use the closed theorem with statement
+`MaskColumns.fitsRows mask raw r s = true`. Join within each original
+slice and apply slice_of_rows once. No declaration in the wide check
+or downstream proof changes statement. The two direct clients are
+WidthRun11B4Closed2752 and WidthRun12B4Closed2752 with prefix
+Uniform2754PairedLow.
