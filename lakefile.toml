@@ -8547,6 +8547,7 @@ globs = [
   "Uniform2752ProductFold",
   "Uniform2752ProductScalarFold",
   "Uniform2752ProductSupport",
+  "Uniform2752ProductTail",
   "Uniform2752Profile",
   "Uniform2752Profiles",
   "Uniform2752Protected",
