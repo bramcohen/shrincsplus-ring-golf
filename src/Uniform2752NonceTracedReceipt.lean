@@ -1,3 +1,4 @@
+import R9aPaymentKept2752
 import Uniform2752NonceReachedCatalog
 import R9aPaymentTraced2752
 
@@ -21,10 +22,10 @@ variable {K V M : Type} (w : Trial K)
 open RiscvZkvm.Rv64
 open _root_.Alias29.U2752
 open _root_.Alias29.U2752.LogCap (tailEntry answer saltAt)
-open _root_.Alias29.U2752.SignerLog.CapIssue (Arrived dispatch_banked)
+open _root_.Alias29.U2752.SignerLog.CapIssue (Arrived dispatch_kept_exact)
 open _root_.Alias29.U2752.SignerLog.CapIssue.Writer (from_offer from_result live_cut)
 open _root_.Alias29.U2752.SignerLog.History (im)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid ScanB tracedPaidSplit TracedOffer)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid ScanKept PaidKept tracedPaidSplit TracedOffer)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (visit)
 open _root_.Alias29.U2752.Signer.TopTokens (mark)
 open _root_.Alias29.U2752.Top (root scanFull)
@@ -48,7 +49,7 @@ def TracedWinner (m : Message) (b : Node × Node) (z : Signature CappedWriter.si
   ∃ i < 2^25, Signer.IssueWire.wire.salt z = saltAt (tailEntry w.sk m) w.h i ∧
     picked w m b i = some (w.place m z) ∧ Earlier w m b i ∧
     ∃ (x : Paid) v t, x.sk = w.sk ∧ x.h = w.h ∧ x.m = m ∧ x.roots = b ∧
-      x.i = i ∧ x.p = w.place m z ∧ Arrived x.entry x.h x.t ∧ TracedOffer x v t
+      x.i = i ∧ x.p = w.place m z ∧ Arrived x.entry x.h x.t ∧ PaidKept x ∧ TracedOffer x v t
 
 theorem bankTracedWinner (height : w.P.h = 197) (token : w.P.T = 75723)
     (top : evalWithAnswerFn w.h (root scanFull w.sk) = some pair)
@@ -58,7 +59,7 @@ theorem bankTracedWinner (height : w.P.h = 197) (token : w.P.T = 75723)
     (buf : ShrincsGolf.readOutput SignerLog.sub.sizes SignerLog.sub.layout .sign T = z)
     (fuel : ℕ) {i j : ℕ} {fs : Uniform2752.Loop.History P} {s : MachineState}
     (bound : i + fuel = 2^25) (arr : Arrived (tailEntry w.sk m) w.h s)
-    (scan : ScanB (tailEntry w.sk m) tree w.h (mark pair) fs i j s) (prior : Past w m pair i fs) :
+    (scan : ScanKept (tailEntry w.sk m) tree w.h (mark pair) fs i j s) (prior : Past w m pair i fs) :
     TracedWinner w m pair z := by
   induction fuel generalizing i j fs s with
   | zero =>
@@ -66,17 +67,17 @@ theorem bankTracedWinner (height : w.P.h = 197) (token : w.P.T = 75723)
     omega
   | succ n ih =>
     have hi : i < 2^25 := by omega
-    obtain ⟨_,_,u,step,_,route⟩ := dispatch_banked scan
+    obtain ⟨_,_,u,step,_,route⟩ := dispatch_kept_exact scan
     have here := arr.scan scan.1 step
     rcases route with ⟨miss,cut⟩ | ⟨p,sel,pay⟩
     · exact ih (by omega) here (live_cut here run halt cut) (prior.skip miss)
     change selectPhys (mark pair) fs (answer (tailEntry w.sk m) w.h i) = some p at sel
     obtain ⟨_,_,start,front⟩ := boot.arrivedBank top
     let x : Paid := ⟨w.sk,m,w.h,pair,tree,fs,i,j,s,u,p,top,boot,front,start,scan.1,sel,pay⟩
-    rcases tracedPaidSplit x scan.2 with ⟨row,t,failed,bad⟩ | ⟨v,t,out⟩
+    rcases tracedPaidSplit x scan.2.small with ⟨row,t,failed,kept,bad⟩ | ⟨v,t,out⟩
     · have save := failed
       obtain ⟨path,back,zero,bank,_⟩ := failed
-      obtain ⟨e,again,cut⟩ := back.zero_banked LogCap.installed bank zero
+      obtain ⟨e,again,cut⟩ := back.zero_kept_exact LogCap.installed (scan.2.move kept.kept) zero
       have atE := (here.trans path).trans again
       have next := live_cut atE run halt cut
       exact ih (i := i+1) (by omega) atE next (prior.fail sel (failedStage row)
@@ -84,7 +85,7 @@ theorem bankTracedWinner (height : w.P.h = 197) (token : w.P.T = 75723)
     · obtain ⟨_,_,_,_,salt⟩ := from_offer run halt (here.trans out.1.arrived) out.1.offer
       rw [buf] at salt
       have pos := selectedPlace w height token hi sel salt
-      refine ⟨i,hi,salt,?_,prior.past,x,v,t,rfl,rfl,rfl,rfl,rfl,pos.symm,here,out⟩
+      refine ⟨i,hi,salt,?_,prior.past,x,v,t,rfl,rfl,rfl,rfl,rfl,pos.symm,here,⟨scan.2⟩,out⟩
       rw [pos]
       exact (selectPhys_some sel).1
 
@@ -96,7 +97,7 @@ theorem issuedTracedWinner (height : w.P.h = 197) (token : w.P.T = 75723)
     TracedWinner w m pair z := by
   obtain ⟨T,_,_,_,run,halt,buf,_,_⟩ := from_result physicalBootGoal out
   obtain ⟨tree,boot⟩ := (topAgreement w.sk m w.h pair top).returned
-  obtain ⟨arr,scan,_,_⟩ := boot.arrivedBank top
+  obtain ⟨arr,scan,_,_⟩ := boot.arrivedKept top
   exact bankTracedWinner w height token top boot run halt buf (2^25) (i := 0) rfl arr scan start
 
 #print axioms bankTracedWinner
@@ -150,18 +151,18 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.Ca
 
 
 namespace ReturnChoice.Source
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid PaidKept)
 open _root_.Alias29.U2752.SignerLog.CapIssue (Arrived)
 open _root_.Alias29.U2752.SignerLog.CapIssue.Writer (from_result)
 open _root_.Alias29.U2752.LogCap.BootProof (physicalBootGoal)
 variable {V : Type} {D : Finset Query} {s : Source V} {w : Trial Empty}
     {m : Message} {z : Signature size}
 
-theorem tracedAtTop (height : w.P.h = 197) (token : w.P.T = 75723)
+theorem paidAtTop (height : w.P.h = 197) (token : w.P.T = 75723)
     (top : evalWithAnswerFn w.h (Top.root Top.scanFull w.sk) = some s.pair)
     (out : evalWithAnswerFn w.h (programs .sign (w.sk,m)) = some z) :
-    ∃ l : Receipt, l.At s w m (issuedKey w m z) z ∧ Traced l := by
-  obtain ⟨j,hj,salt,_,_,x,v,i,sk,h,em,roots,idx,pos,here,offer,details⟩ :=
+    ∃ l : Receipt, l.At s w m (issuedKey w m z) z ∧ Traced l ∧ PaidKept l.x := by
+  obtain ⟨j,hj,salt,_,_,x,v,i,sk,h,em,roots,idx,pos,here,paid,offer,details⟩ :=
     BankHistory.issuedTracedWinner w height token top out
   obtain ⟨d,g,u,z₀,a,b,right,y,r,head,front,launch,held,trace⟩ := details
   obtain ⟨T,_,_,_,run,halt,buf,_,_⟩ := from_result physicalBootGoal out
@@ -171,11 +172,23 @@ theorem tracedAtTop (height : w.P.h = 197) (token : w.P.T = 75723)
     exact run
   have bytes := head.buffer front launch held x.rootWords path halt (here.trans offer.arrived)
   let l : Receipt := ⟨x,d,g,u,z₀,a,b,v,i,right,y,r,here,offer,head,front,launch,held⟩
-  refine ⟨l,⟨sk,h,em,roots,pos,?_,?_,bytes.trans (congrArg some buf)⟩,trace⟩
+  refine ⟨l,⟨sk,h,em,roots,pos,?_,?_,bytes.trans (congrArg some buf)⟩,trace,paid⟩
   · change x.r = Signer.IssueWire.wire.salt z
     rw [Paid.r,Paid.entry,sk,h,em,idx,salt]
   · change x.a.toFin = (w.h (msg (Signer.IssueWire.wire.salt z) m)).toFin
     rw [Paid.a,Paid.entry,sk,h,em,idx,salt,queryAt w m hj] <;> rfl
+
+theorem tracedAtTop (height : w.P.h = 197) (token : w.P.T = 75723)
+    (top : evalWithAnswerFn w.h (Top.root Top.scanFull w.sk) = some s.pair)
+    (out : evalWithAnswerFn w.h (programs .sign (w.sk,m)) = some z) :
+    ∃ l : Receipt, l.At s w m (issuedKey w m z) z ∧ Traced l := by
+  obtain ⟨l,atQ,trace,_⟩ := paidAtTop (s := s) height token top out
+  exact ⟨l,atQ,trace⟩
+
+theorem Reached.producePaid (a : s.Reached D w m z) :
+    ∃ l : Receipt, l.At s w m (issuedKey w m z) z ∧ Traced l ∧ PaidKept l.x :=
+  paidAtTop (s := s) (w := w) (m := m) (z := z)
+    (by rw [a.fit.1] <;> rfl) (by rw [a.fit.1] <;> rfl) a.fit.2.2.2.1 a.out
 
 theorem tracedOf (fit : s.Fits D w)
     (out : evalWithAnswerFn w.h (programs .sign (w.sk,m)) = some z) :
@@ -190,6 +203,8 @@ theorem Reached.catalogOfComparisons (a : s.Reached D w m z)
     (compare : s.ReachedComparisons D) : s.CatalogProof D w m z (s.reachedTable D) :=
   a.catalog (tracedOf a.fit a.out) compare
 
+#print axioms paidAtTop
+#print axioms Reached.producePaid
 #print axioms tracedAtTop
 #print axioms tracedOf
 #print axioms produceReached

@@ -69,12 +69,11 @@ theorem paidComparisons (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
   exact same.compareRemaining a answer upper
 
 theorem Reached.paidCatalog (a : s.Reached D w m z)
-    (produce : ∃ l : Receipt, l.At s w m (issuedKey w m z) z ∧ Traced l ∧ PaidKept l.x)
     (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
     (pack : s.menu.chainPacket = (UpperWalk.undo s.raw s.hash D).packet hb)
     (cells : s.ReachedPaidCells D) :
     s.CatalogProof D w m z (s.reachedTableBy D paidReceipt) :=
-  a.catalogBy (rule := paidReceipt) produce (paidComparisons hb fixed pack cells)
+  a.catalogBy (rule := paidReceipt) a.producePaid (paidComparisons hb fixed pack cells)
 
 #print axioms paidComparisons
 #print axioms Reached.paidCatalog

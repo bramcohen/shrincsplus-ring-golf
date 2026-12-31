@@ -230,7 +230,7 @@ def TracedOffer (x : Paid) (v t : MachineState) : Prop :=
     SearchTrace x d w r.pr
 
 theorem tracedRingSplit (launch : Launch x d w) (cut : TracedCut x d w u) :
-    (∃ r t, FailedAt x r t) ∨ ∃ v t, TracedOffer x v t := by
+    (∃ r t, FailedAt x r t ∧ BankFrom x.old t) ∨ ∃ v t, TracedOffer x v t := by
   obtain ⟨past,ready,bits,h1⟩ := cut.1.facts
   obtain ⟨s,a,b,f,rows⟩ := firstSeeksWithRows launch ready
   obtain ⟨t,v,i,j,left,right,alt⟩ := f.pairReceipts launch ready rows
@@ -244,31 +244,31 @@ theorem tracedRingSplit (launch : Launch x d w) (cut : TracedCut x d w u) :
   · subst k
     obtain ⟨r,ownerRow,pc,zero⟩ := zeroCaller c
     have frame := (LogCap.ring_frame x.scan f.ring f.table).move (frameAtReturn fr cf) sp
-    refine .inl ⟨r,t,join past (arrived_of_prefix (f.pre.trans left.1)),
-      frame.back x.scan ownerRow pc,zero,(f.topBank.move kept).small,?_⟩
+    refine .inl ⟨r,t,⟨join past (arrived_of_prefix (f.pre.trans left.1)),
+      frame.back x.scan ownerRow pc,zero,(f.topBank.move kept).small,?_⟩,f.topBank.move kept⟩
     have miss : ((stages x).r0 x.h x.p).2 = none := modelZero right other room
     change ((stages x).r3 x.h x.p).2.1 = true ∧ ((stages x).r2 x.h x.p).2.1 = true at bits
     change ((stages x).r1 x.h x.p).2.1 = true at h1
     rw [ownerRow,Stages.outcome,if_pos bits.1,if_pos bits.2,if_pos h1,miss]
 
 theorem tracedLaunchSplit (launch : Launch x d w) (arr : Arrived x.t x.h w) :
-    (∃ r t, FailedAt x r t) ∨ ∃ v t, TracedOffer x v t := by
+    (∃ r t, FailedAt x r t ∧ BankFrom x.old t) ∨ ∃ v t, TracedOffer x v t := by
   rcases tracedChain launch arr with ⟨l,t,zero⟩ | ⟨u,cut⟩
   · obtain ⟨past,back,tag,bad⟩ := zero.facts
     obtain ⟨_,_,_,record,_⟩ := zero
-    exact .inl ⟨_,t,past,back,tag,record.top.small,bad⟩
+    exact .inl ⟨_,t,⟨past,back,tag,record.top.small,bad⟩,record.top⟩
   · exact tracedRingSplit launch cut
 
 /-- A caller zero gives the failure of the restricted visit at this invocation.
 The successful arm keeps the physical search through the selected offer. -/
 theorem tracedPaidSplit (x : Paid) (bank : TopBank x.old) :
-    (∃ r t, FailedAt x r t ∧
+    (∃ r t, FailedAt x r t ∧ BankFrom x.old t ∧
       evalWithAnswerFn x.h (visit x.sk x.m x.r x.a x.p) = Sum.inl (failedStage r)) ∨
     ∃ v t, TracedOffer x v t := by
   obtain ⟨d,w,n,c,steps,_,_,launch⟩ := LogCap.BootProof.physicalLaunchGoal x bank
-  rcases tracedLaunchSplit launch (.steps steps (.next rfl)) with ⟨r,t,fail⟩|out
+  rcases tracedLaunchSplit launch (.steps steps (.next rfl)) with ⟨r,t,fail,kept⟩|out
   · have clean := (launchVisit launch).1
-    refine .inl ⟨r,t,fail,?_⟩
+    refine .inl ⟨r,t,fail,kept,?_⟩
     rw [compose,Stages.compose_eval,x.started.result clean]
     exact fail.2.2.2.2
   · exact .inr out
