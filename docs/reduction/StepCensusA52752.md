@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 535. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (145), 5 (376), 6 (7). Risk low (215), med (256), high (64).
+Total 537. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (147), 5 (376), 6 (7). Risk low (215), med (256), high (66).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -582,12 +582,14 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.10.1.21 | Screen 198 more terminal proofs on the selected source per module excluding RetainedIssue | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census f03f53795 SignerSpecialize2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −53318 B · one source per module after 7.10.1.14–16 f03f53795 |
 | 7.10.1.22 | Estimate proof-local binder shortening on surviving signer sources | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 94d8a0238 SignerSpecialize2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −50138 B · local signer binders only 94d8a0238 |
 | 7.10.1.23 | Bound the separate local binder saving on residual security sources | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census 94d8a0238 SignerSpecialize2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −1901 B · residual S local binders 94d8a0238 |
+| 7.10.1.24 | Remove redundant signer imports in the 117 surviving groups | 7.10.1 | 4 | w2 | high | S | bramcohen/w2-a5-census b6d3b3f5d SignerTiming2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −0 s / −7680 B · 640 transitive W imports on unsplit graph b6d3b3f5d |
 | 7.10.2 | Check the complete build within 10 hours | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.1 | Check elapsed time through successful completion on the integrated commit using the signer time estimate | 7.10.2 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final run searched, none) | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.2 | Compare observed incomplete run duration with 36000 seconds | 7.10.2 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.2.3 | Sum 607 matching durations in the projected increment and count missing observations | 7.10.2 | 4 | w2 | low | S | bramcohen/w2-a5-census 14c47cd85 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −4.45 s / +6144 B · skip packed blocks before decoding signer windows, high timing risk 4ceeb2c18 |
 | 7.10.2.4 | Price a common pointer induction over distinct lower and heap capacity schedules | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census 4592acc71 SignerSpecialize2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −15.21 s / +2048 B · range induction pilot target only 4592acc71 |
 | 7.10.2.5 | Measure partial signer proof cost beyond 117 launches on 823 matched service outputs | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census 91f803db2 SignerTiming2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / +4654.12 s / 0 B · wide partial CPU beyond group launches 91f803db2 |
+| 7.10.2.6 | Split four signer groups to expose independent work on two workers | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census b6d3b3f5d SignerTiming2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / +23.04 s / +72 B · alternative before import pruning and header repricing b6d3b3f5d |
 | 7.10.3 | Check every module within 24 GiB | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.1 | Check per-module peaks on the integrated run using the available signer RSS estimates | 7.10.3 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final peaks searched, none) | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.2 | Compare the available maximum resident set measurements with 25769803776 bytes | 7.10.3 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7 | @G7 | @G7 | — |
