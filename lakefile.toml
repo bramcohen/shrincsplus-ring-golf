@@ -9943,6 +9943,7 @@ globs = [
   "Uniform2752NoncePreColumn",
   "Uniform2752NoncePrefix",
   "Uniform2752NoncePrior",
+  "Uniform2752NonceProduced",
   "Uniform2752NonceProduct",
   "Uniform2752NoncePush",
   "Uniform2752NonceQuarterCase",
