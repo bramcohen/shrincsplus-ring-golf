@@ -146,3 +146,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.120 | Late kernel pad_iff and late_iff transcription a9d7c0ed6 | 2 | astra-w21 | medium | 34c2be065 ReaderLateBudget2752.md | 0 | 0 | 0 |
 | W21.121 | Pair proposal 32b94b58f with 36 unchanged checks overlapping W19.15 and W19.17 | 2 | astra-w21 | medium | b14dc49b2 ReaderPairProposal2752.md | 0 | 0 | 0 |
 | W21.122 | Trio wide reuse c666ba424 if both optional finishes leave planned reach less 986 B added | 3 | astra-w21 | medium | d6f73d4cf ReaderTrioReuse2752.md | 0 | −4959 | 0 |
+| W21.123 | Interior menu_split drawSource and draw_length transcription 529f4ba74 | 2 | astra-w21 | medium | bb52c80ce ReaderDrawRate2752.md | 0 | 0 | 0 |
