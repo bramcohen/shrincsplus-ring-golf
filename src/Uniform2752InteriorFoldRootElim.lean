@@ -384,28 +384,21 @@ def T (M : Model ι ρ) (v : ρ) (N : Finset ι) (y : ι) : Finset (Option ι) :
 theorem prod_tails (a : ι → ℚ) (g : ι → Option ι)
     (inj : ∀ y y' x, g y = some x → g y' = some x → y = y') :
     ∏ x ∈ tails g, a x = ∏ y, (g y).elim 1 a := by
-  have e : ∏ y, (g y).elim 1 a = ∏ y ∈ univ.filter (fun y => g y ≠ none), (g y).elim 1 a := by
-    rw [prod_filter]
-    refine prod_congr rfl fun y _ => ?_
-    by_cases hy : g y = none
-    · simp [hy]
-    · simp [hy]
-  rw [e]
-  symm
-  refine prod_bij (fun y hy => (g y).get (Option.isSome_iff_ne_none.mpr (mem_filter.mp hy).2))
-    ?_ ?_ ?_ ?_
-  · intro y hy
-    simp only [tails, mem_filter, mem_univ, true_and]
-    exact ⟨y, (Option.some_get _).symm⟩
-  · intro y₁ h₁ y₂ h₂ e
-    exact inj y₁ y₂ _ (Option.some_get _).symm (by rw [e]; exact (Option.some_get _).symm)
-  · intro x hx
-    obtain ⟨y, hy⟩ := (mem_filter.mp hx).2
-    refine ⟨y, mem_filter.mpr ⟨mem_univ _, by rw [hy]; simp⟩, ?_⟩
-    exact Option.some_injective _ ((Option.some_get _).trans hy)
-  · intro y hy
-    obtain ⟨x, hx⟩ := Option.ne_none_iff_exists'.mp (mem_filter.mp hy).2
-    simp [hx]
+  have ex : ∀ x ∈ tails g, ∃ y, g y = some x := fun _ hx => (mem_filter.mp hx).2
+  choose f hf using ex
+  refine prod_bij_ne_one (fun x hx _ => f x hx) (fun _ _ _ => mem_univ _) ?_ ?_ ?_
+  · intro x hx _ z hz _ e
+    exact Option.some.inj ((hf x hx).symm.trans ((congrArg g e).trans (hf z hz)))
+  · intro y _ hn
+    cases e : g y with
+    | none => simp [e] at hn
+    | some x =>
+      have hx : x ∈ tails g := mem_filter.mpr ⟨mem_univ _, y, e⟩
+      exact ⟨x, hx, by simpa [e] using hn, inj _ _ _ (hf x hx) e⟩
+  · intro x hx _
+    simp [hf x hx]
+
+#print axioms prod_tails
 
 theorem phi_nonneg (h : M.Hyp H P) {N : Finset ι} {b : ι → ℚ} (b0 : ∀ y, 0 ≤ b y) (y : ι)
     (o : Option ι) : 0 ≤ phi M N b y o := by
@@ -449,38 +442,13 @@ theorem inner_le (h : M.Hyp H P) (P0 : ∀ y, 0 ≤ P y) (v : ρ) (N : Finset ι
           · split_ifs
             · exact term_nonneg h b0 p
             · exact le_rfl
-  have s2 : ∑ p ∈ M.Mon v ×ˢ Gset M v N, (if tails p.2 ⊆ p.1 then term M v N b p else 0) =
-      ∑ g ∈ Gset M v N, (∑ m ∈ (M.Mon v).filter (fun m => tails g ⊆ m),
-        M.κ v m * ∏ s ∈ m, b s / M.B) * ∏ y, phi M N b y (g y) := by
-    rw [sum_product_right]
-    refine sum_congr rfl fun g _ => ?_
-    rw [sum_mul, sum_filter]
-    rfl
+  rw [sum_product_right] at s1
   let χ : ι → Option ι → ℚ := fun y o => o.elim 1 M.a * phi M N b y o
   have χ0 : ∀ y o, 0 ≤ χ y o := fun y o => by
     refine mul_nonneg ?_ (phi_nonneg h b0 y o)
     cases o with
     | none => exact zero_le_one
     | some x => exact h.a0 x
-  have s3 : ∀ g ∈ Gset M v N, (∑ m ∈ (M.Mon v).filter (fun m => tails g ⊆ m),
-      M.κ v m * ∏ s ∈ m, b s / M.B) * ∏ y, phi M N b y (g y) ≤ H v * ∏ y, χ y (g y) := by
-    intro g hg
-    have hg' := (mem_filter.mp hg).2
-    have tsub : tails g ⊆ M.sitesOf v := by
-      intro x hx
-      obtain ⟨y, hy⟩ := (mem_filter.mp hx).2
-      exact (hg'.1 y x hy).1
-    have sel : ∑ m ∈ (M.Mon v).filter (fun m => tails g ⊆ m), M.κ v m * ∏ s ∈ m, b s / M.B ≤
-        H v * ∏ x ∈ tails g, M.a x := by
-      refine le_trans (sum_le_sum fun m _ => mul_le_mul_of_nonneg_left
-        (prod_le_prod (fun s _ => div_nonneg (b0 s) h.B0.le)
-          (fun s _ => div_le_div_of_nonneg_right (bP s) h.B0.le)) (h.κ0 v m)) ?_
-      exact h.sel v (tails g) tsub
-    have ph0 : 0 ≤ ∏ y, phi M N b y (g y) := prod_nonneg fun y _ => phi_nonneg h b0 y _
-    calc _ ≤ (H v * ∏ x ∈ tails g, M.a x) * ∏ y, phi M N b y (g y) :=
-          mul_le_mul_of_nonneg_right sel ph0
-      _ = H v * ∏ y, χ y (g y) := by
-          rw [prod_tails M.a g hg'.2, mul_assoc, ← prod_mul_distrib]
   have s4 : ∑ g ∈ Gset M v N, H v * ∏ y, χ y (g y) ≤
       H v * ∑ g ∈ Fintype.piFinset (T M v N), ∏ y, χ y (g y) := by
     rw [← mul_sum]
@@ -510,12 +478,28 @@ theorem inner_le (h : M.Hyp H P) (P0 : ∀ y, 0 ≤ P y) (v : ρ) (N : Finset ι
       ring
     · rw [if_neg hy, if_neg hy, sum_singleton]
       simp [χ, phi, hy]
-  calc ∑ cv ∈ C, term M v N b cv ≤ _ := s1
-    _ = _ := s2
-    _ ≤ ∑ g ∈ Gset M v N, H v * ∏ y, χ y (g y) := sum_le_sum s3
-    _ ≤ H v * ∑ g ∈ Fintype.piFinset (T M v N), ∏ y, χ y (g y) := s4
-    _ = H v * ∏ y, ∑ o ∈ T M v N y, χ y o := by rw [prod_univ_sum]
-    _ = _ := by rw [prod_congr rfl fun y _ => s5 y]
+  refine s1.trans (le_trans ?_ (s4.trans_eq ?_))
+  · refine sum_le_sum fun g hg => ?_
+    rw [← sum_filter]
+    simp only [term]
+    rw [← sum_mul]
+    have hg' := (mem_filter.mp hg).2
+    have tsub : tails g ⊆ M.sitesOf v := by
+      intro x hx
+      obtain ⟨y, hy⟩ := (mem_filter.mp hx).2
+      exact (hg'.1 y x hy).1
+    have sel : ∑ m ∈ (M.Mon v).filter (fun m => tails g ⊆ m), M.κ v m * ∏ s ∈ m, b s / M.B ≤
+        H v * ∏ x ∈ tails g, M.a x := by
+      refine le_trans (sum_le_sum fun m _ => mul_le_mul_of_nonneg_left
+        (prod_le_prod (fun s _ => div_nonneg (b0 s) h.B0.le)
+          (fun s _ => div_le_div_of_nonneg_right (bP s) h.B0.le)) (h.κ0 v m)) ?_
+      exact h.sel v (tails g) tsub
+    have ph0 : 0 ≤ ∏ y, phi M N b y (g y) := prod_nonneg fun y _ => phi_nonneg h b0 y _
+    calc _ ≤ (H v * ∏ x ∈ tails g, M.a x) * ∏ y, phi M N b y (g y) :=
+          mul_le_mul_of_nonneg_right sel ph0
+      _ = H v * ∏ y, χ y (g y) := by
+          rw [prod_tails M.a g hg'.2, mul_assoc, ← prod_mul_distrib]
+  · rw [prod_univ_sum, prod_congr rfl fun y _ => s5 y]
 
 /-- **The elimination step.** -/
 theorem step (h : M.Hyp H P) (P0 : ∀ y, 0 ≤ P y) (hlt : ∀ t ∈ I', v < t) (hv : v ∉ I')

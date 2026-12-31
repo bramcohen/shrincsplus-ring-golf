@@ -1,4 +1,4 @@
-# Reindex the nonunit factors of a partial parent map
+# Reindex the factors different from one in a partial parent map
 
 In Contacts.RootElim.Model preserve the statements at 9d3caf2bf.
 
@@ -16,7 +16,7 @@ theorem inner_le (h : M.Hyp H P) (P0 : ∀ y, 0 ≤ P y) (v : ρ) (N : Finset ι
 
 For each x in tails g choose f x with g (f x) = some x. Equality
 of chosen heads forces equality of their tails by applying g. For
-surjectivity on nonunit factors, a head y contributing a value other
+surjectivity on factors different from one, a head y contributing a value other
 than one cannot map to none. If g y = some x, then x is in tails g,
 a x differs from one, and injectivity on occupied edges gives f x = y.
 The corresponding factors are equal even if a x is zero. Apply
