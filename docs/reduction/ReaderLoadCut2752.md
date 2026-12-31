@@ -134,3 +134,71 @@ SecurityBands, the live low, high, Product and reader suppliers,
 then the final term and axiom reports. Do not replace any evaluation
 by an unverified literal, assume an old price, or count this
 saving twice against a separate load speedup.
+
+## Exact selection and validation roots
+
+All names in the following two lists take the literal prefix
+Uniform2754. For S, omit these **120 complete modules** (brace
+alternatives denote Cartesian products).
+
+```text
+Load{15,16,17,18,19,20,21}{A,Defs,Join,Sizes,Stage1,Stage2,Stage3,Stage4,Stage5,Stage6,Stage7,Stage8,Stage9,Stage10}
+Load{15,21}Stage1{LL,LR,RL,RR}
+Certified
+ReplayVerified{15,16,19,20,21}
+Final{Joined21,Direct21,Slips21,Calibrated21,Dispatch21,Reviewed21,Forest}
+ReplayForecast
+```
+
+For the mixed files the following inclusive line ranges refer
+to the unmodified sources at cae8a714ff, identical at 445934e31.
+Apply them before any header rewiring. Preserve all other
+declarations. If another file still uses the previous module
+boundary, a forwarding module with the shared prerequisites
+and no removed declarations is equivalent for this test.
+
+|Module|Omit lines|Retained example|
+|---|---|---|
+|FinalNetBudget21|54–95, 97|noExtra|
+|FinalPhysicalNet21|92–117, 119|mean_gap_le|
+|FinalProgram21|54–99|programLoss|
+|FinalRows21|25–90|outside_bound|
+|Ledger|29–81|mono|
+|HeaderLedger|58–62, 65|ledgerFunded|
+|PairedLowSix|39–48, 50|certifyLater|
+|ReplayThree|11–22, 29|threePrice|
+|ReplayFour|11–18, 25|fourPrice|
+|ReplayFive|11–19, 26|fivePrice|
+|FinalBudget|44–52, 54|two_loads|
+|FinalRoutes|28–59|Route|
+|FinalAll|26–48, 62|allBudgets|
+|FinalPostedMixed|47–62|postedCombined|
+
+For the queue test start with the security roots below. These
+are the fully named modules without an implicit prefix.
+
+* SecurityClose2752, Alias29.U2752.images2752_security and
+  images2752_complete. The first has four inputs R, hM1, hH1,
+  hkg. Preserve the input types, instance and axiom output.
+* SecurityBands2752, images2752_security_of_bills and
+  images2752_security_of_bands. Check Uniform2752KeygenPrefix
+  KeygenFloor.hkg and LowBalance2752 images2752_low_bill_of_bands.
+* Uniform2752FinalPProductRootCostV5N, Strong2754P.Narrow.security_images2752_rankStep.
+  Uniform2752FinalPProductRankSlicesAll, RankCert.fullSlicesHold,
+  rankStepHoldsNarrow_fact and SecurityInputsNarrow.security_inputs_certified.
+  Keep the actual product and rank proof, including sharedEBank.
+* Uniform2752ReaderPhysical, ReaderCharge.physicalReader, which
+  RootWitness uses, and Uniform2752ReaderLogAssembly, the separate
+  ReaderCharge.Log.physicalReader. Include the active reader supplier
+  roots on the integration branch.
+* Uniform2752LargeDirect, LargePort.heavy_of_pointwise as a smoke
+  test, and the actual revised large_rows supplier. Check the
+  retained, joint and late proof roots used by the chosen low
+  supplier. A successful build of a theorem taking R, hM1 or hH1
+  as an argument cannot establish independence of its argument
+  producer. Finally test the closed theorem when available.
+
+Preserve exact retained statements and compare axiom lists. A
+missing shared definition after a whole-module cut calls for
+restoring its defining source or its visibility, not restoring a
+legacy estimate by assumption.
