@@ -85,3 +85,28 @@ whole original files also check other columns and would overstate
 the savings. Compare only fresh module launches, excluding the
 common import build. Record each axiom report. No new census row
 or source credit for measurement-only controls outside the entry.
+
+## Matched audit
+
+Run python3 -I -B docs/reduction/scripts/KernelPilots2752.py.
+Source-only output SHA256
+b0f3bedb0de8b7699a6af4bc1c0fe0eaf7a688bf5121db67d500ddeff35a8b50.
+It checks the original proof text against the control, pilot
+statement text against the control, initial headers modulo
+namespaces and one print command per theorem. The paired source
+differences are +2649, +2235 and +2417 B for J1, J2 and J3.
+These compare isolated modules. Keep the prior integration
+reserves until measuring the combined source.
+
+Optionally pass the completed control and pilot job directories
+in that order. Require both jobs to have succeeded and check the
+queue settings separately. The script requires matching source,
+a nonempty compiled artifact, one log time and peak per module,
+and exactly one permitted axiom report per theorem, including
+multiline lists. Missing fresh logs cannot be scored. It prints
+wall, user, system, peak bytes and the pilot minus control CPU
+difference for compilation alone. The difference includes helper
+proofs and system work. Comparator replay is unmeasured. Do not
+double the result or count the old multi-proof module time.
+The two jobs run separately and may have different load and
+cache conditions. Repeat any marginal result under matched load.
