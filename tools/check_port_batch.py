@@ -1,0 +1,228 @@
+"""Compare batch 1 TSVs to Git objects. No Lean, Lake or checkout required."""
+import argparse
+import csv
+import hashlib
+import re
+import subprocess
+import tomllib
+from collections import defaultdict
+from pathlib import Path
+
+BASE = "1c37db3f2295bb15074ce1b23556db22157264b1"
+GROUPS = "profile width high product small".split()
+PINS = dict(zip(GROUPS, [
+    "e95bd9a25f29bca678f46828a246214f7a4ba65d0137416a5d3fa75c0f0a3ce9",
+    "35728107d99e09612781ecc34e868bcd18df9cb4b569eff264d1da1a9ba85969",
+    "f906c9204c2ae5f3884584d080ee3a6330835e26286a36c57cb5e3f8356160fd",
+    "c910f607d05a85d19019c0874b4d640259321903540aab1f257169f51cf5a877",
+    "2a721479886a4b4ffa939c187650a1aef79089bd6b1998d78055894d623642cd",
+], strict=True))
+EXTERNAL = set("VCVio RiscvZkvm Mathlib Lean Init Std Batteries Aesop Qq Plausible ProofWidgets ImportGraph LeanSearchClient".split())
+IMPORT = re.compile(rb"^(import[ \t]+)([^ \t\r\n]+)", re.M)
+HEADER = re.compile(rb"^(?:[ \t]*(?:@\[[^\n]*?\]|private|protected|unsafe|partial|noncomputable|local|scoped|nonrec)[ \t]+)*[ \t]*(?:theorem|lemma|def|abbrev)\s+\S+", re.M)
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args]).decode().splitlines()
+
+
+def blob(data):
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def read(proc, spec):
+    proc.stdin.write(spec.encode() + b"\n")
+    proc.stdin.flush()
+    fields = proc.stdout.readline().split()
+    if fields[-1] == b"missing":
+        raise FileNotFoundError(spec)
+    oid, kind, size = fields
+    data = proc.stdout.read(int(size))
+    if proc.stdout.read(1) != b"\n" or kind != b"blob" or blob(data) != oid.decode():
+        raise ValueError(spec)
+    return data
+
+
+def inventory(rev):
+    return {path[4:-5].replace("/", "."): meta.split()[2]
+            for line in git("ls-tree", "-r", rev, "src")
+            for meta, path in [line.split("\t", 1)] if path.endswith(".lean")}
+
+
+def signatures(data):
+    # Diagnostic lexical diff. The acceptance test also compares the full bytes.
+    for match in HEADER.finditer(data):
+        depth = 0
+        for token in DELIMS.finditer(data, match.end()):
+            value = token.group()
+            if value in (b"(", b"[", b"{"):
+                depth += 1
+            elif value in (b")", b"]", b"}"):
+                depth -= 1
+            elif not depth:
+                yield data[match.start():token.start()].strip()
+                break
+
+
+DELIMS = re.compile(rb":=|\bwhere\b|[(){}\[\]]|\n[ \t]*\|")
+
+
+def transform(data, rows, report):
+    edits = {}
+    for r in rows:
+        action = r["action"]
+        if action in {"REDIRECT", "RENAME", "WIDTH"}:
+            key = r["old"].encode()
+            if key in edits:
+                report("duplicate edit " + r["old"])
+            edits[key] = r["new"].encode()
+        elif action == "GENERATE+EXPORT":
+            data, n = re.subn(rb"^((?:namespace|end) \S+\.PairedLow)\.WidthReplay$", rb"\1", data, flags=re.M)
+            if n != 2:
+                report("export count %d" % n)
+        elif action not in {"GENERATE", "RECONCILE", "RECOVER", "ADD"}:
+            report("unknown action " + action)
+    before = {name for _, name in IMPORT.findall(data)}
+    data = IMPORT.sub(lambda m: m[1] + edits.get(m[2], m[2]), data)
+    after = {m[1] for m in IMPORT.findall(data)}
+    for old, new in edits.items():
+        if old not in before or old in after or new not in after:
+            report("unapplied " + old.decode() + " -> " + new.decode())
+    return data
+
+
+def lake(data):
+    config = tomllib.loads(data.decode())
+    lib = next(x for x in config["lean_lib"] if x["name"] == "Uniform2754")
+    return config, lib.pop("globs")
+
+
+def audit(args, proc):
+    tasks = defaultdict(list)
+    owners = {}
+    for group in GROUPS:
+        manifest = args.directory / (group + ".tsv")
+        if hashlib.sha256(manifest.read_bytes()).hexdigest() != PINS[group]:
+            raise ValueError("unexpected manifest " + group)
+        with manifest.open() as f:
+            for i, row in enumerate(csv.DictReader(f, delimiter="\t"), 2):
+                name = row["target"]
+                if owners.setdefault(name, group) != group:
+                    raise ValueError("overlapping groups " + name)
+                if group == args.group:
+                    tasks[name].append((i, row))
+    issues = []
+    review = args.directory.parent / "batch2" / "review.tsv"
+    if hashlib.sha256(review.read_bytes()).hexdigest() != "f05e7c92e8e6e9dcd046d85e5358850f94e17cc1917d0f39033af06b9b1217c9":
+        raise ValueError("unexpected review manifest")
+    with review.open() as f:
+        drift = list(csv.DictReader(f, delimiter="\t"))
+    base = inventory(BASE)
+    tip = git("rev-parse", "--verify", args.rev + "^{commit}")[0] if args.rev else None
+    actual = inventory(tip) if tip else dict.fromkeys(tasks) | base
+    if tip:
+        fork = git("merge-base", tip, args.main)[0]
+        allowed = {"src/" + name + ".lean" for name in tasks} | {"lakefile.toml"}
+        paths = set(git("log", "--first-parent", "--diff-merges=first-parent",
+                        "--no-renames", "--format=", "--name-only", fork + ".." + tip))
+        paths.update(git("diff", "--no-renames", "--name-only", fork, tip))
+        issues.extend("outside scope " + path for path in sorted(paths - allowed - {""}))
+        config, old = lake(read(proc, fork + ":lakefile.toml"))
+        changed, new = lake(read(proc, tip + ":lakefile.toml"))
+        if config != changed or len(set(new)) != len(new):
+            issues.append("unrelated Lake settings or duplicate globs")
+        issues.extend("removed glob " + m for m in sorted(set(old) - set(new)))
+        issues.extend("unlisted glob " + m for m in sorted(set(new) - set(old) - tasks.keys()))
+        added = (actual.keys() - inventory(fork).keys()) | ((tasks.keys() & actual.keys()) - base.keys())
+        issues.extend("missing glob " + m for m in sorted(added - set(new)))
+    for i, row in enumerate(drift, 2):
+        name = row["target"]
+        prefix = f"review:{i} {name} "
+        path = row["source"] + ".lean"
+        try:
+            source = ((args.recovered / path).read_bytes() if row["action"] == "RECOVER"
+                      else read(proc, row["ref"] + ":src/" + path))
+        except FileNotFoundError:
+            issues.append(prefix + "missing input")
+            continue
+        if blob(source) != row["blob"] or base.get(name, "-") != row["mainBlob"]:
+            issues.append(prefix + "input drift")
+        if row["action"] == "RECONCILE" or name == "SignLogCode2752":
+            if actual.get(name) != base.get(name):
+                issues.append(prefix + "signer drift from main")
+            if args.verbose and name in base:
+                old = list(signatures(source))
+                current = list(signatures(read(proc, base[name])))
+                print(prefix + ("signature drift" if current != old else "same lexical signatures"))
+        elif name in actual and actual[name] != row["blob"]:
+            issues.append(prefix + "recovered input changed")
+    count = raw = edited = declarations = 0
+    for name, group in tasks.items():
+        rows = [r for _, r in group]
+        r = rows[0]
+        prefix = ",".join(str(i) for i, _ in group) + " " + name + " "
+        def report(msg):
+            issues.append(prefix + msg)
+        if any(len({x[key] for x in rows}) != 1 for key in ("ref", "source", "blob", "mainBlob", "Sbytes")):
+            report("inconsistent rows")
+        if base.get(name, "-") != r["mainBlob"]:
+            report("mainBlob mismatch")
+        path = r["source"] + ".lean"
+        try:
+            if any(x["action"].startswith("GENERATE") for x in rows):
+                data = (args.generated / path).read_bytes()
+            elif r["ref"] == "recovered-src":
+                data = (args.recovered / path).read_bytes()
+            else:
+                data = read(proc, r["ref"] + ":src/" + path)
+        except FileNotFoundError as exc:
+            report("missing source " + str(exc))
+            continue
+        if blob(data) != r["blob"]:
+            report("source hash " + blob(data) + " expected " + r["blob"])
+        expected = transform(data, rows, report)
+        if len(expected) != int(r["Sbytes"]) - 10 * sum(x["action"] == "RENAME" for x in rows):
+            report("Sbytes discrepancy " + str(len(expected) - int(r["Sbytes"])))
+        if name not in actual:
+            report("absent")
+            continue
+        result = read(proc, tip + ":src/" + name + ".lean") if tip else expected
+        if result != expected:
+            report("output hash " + blob(result) + " expected " + blob(expected))
+        elif data == result:
+            raw += 1
+        else:
+            edited += 1
+        if r["mainBlob"] != "-" or result != expected:
+            src = list(signatures(data))
+            dst = list(signatures(result))
+            declarations += len(src)
+            if src != dst:
+                report("signature diff %d -> %d" % (len(src), len(dst)))
+        for line in re.findall(rb"^(?:(?:public|meta|private)[ \t]+)*import[ \t]+([^\n]*)", result, re.M):
+            for word in line.split(b"--")[0].split():
+                if word.startswith(b"/-"):
+                    break
+                mod = word.decode()
+                if mod != "all" and mod not in actual and mod.split(".")[0] not in EXTERNAL:
+                    report("missing name " + mod + " supplier " + owners.get(mod, "?"))
+        count += len(rows)
+    print(args.group, tip or "reference", count, "rows", raw, "raw", edited, "edited",
+          declarations, "source signatures", len(issues), "issues")
+    for issue in issues:
+        print(issue)
+    return bool(issues)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("group", choices=GROUPS)
+    parser.add_argument("rev", nargs="?", help="omit for reference-only preflight")
+    parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--main", default=BASE)
+    parser.add_argument("--generated", type=Path, default=Path("generated"))
+    parser.add_argument("--recovered", type=Path, default=Path("recovered-src"))
+    with subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE) as objects:
+        raise SystemExit(audit(parser.parse_args(), objects))
