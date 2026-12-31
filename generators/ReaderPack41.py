@@ -61,7 +61,7 @@ TOKENS = re.compile(r'/-|-/|--[^\n]*|"(?:\\.|[^"\\])*"|«[^»]*»'.encode())
 COMMENT = re.compile(rb'/-|-/')
 DECL = re.compile(
     r'^(?:(?:noncomputable|private|protected|unsafe|partial|scoped|local|nonrec|meta|public)\s+)*'
-    r'(def|theorem|lemma|abbrev|opaque|class|structure|inductive|axiom|instance)\s+([^\s({\[⦃]+)?')
+    r'(def|theorem|lemma|abbrev|opaque|class|structure|inductive|axiom|instance)\s+([^\s({:\[⦃]+)?')
 PARSER = re.compile(r'^(?:(?:local|scoped) )?(?:syntax|macro|elab|notation|infix\w*|prefix|postfix|initialize)\b')
 
 

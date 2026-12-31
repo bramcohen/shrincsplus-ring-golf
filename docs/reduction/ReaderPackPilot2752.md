@@ -54,3 +54,27 @@ generator retains those lines in their original member scope.
 | Row | Evidence | Stage | Owner | Risk | Source | μG | Bytes | Seconds |
 |---|---|---|---|---|---|---:|---:|---:|
 | W21.211 | Pack41 pilot pending queue, no forecast credit | 2 | astra-w21 | high | ReaderPackPilot2752.md | 0 | 0 | 0 |
+
+## Full mode
+
+With --full, classify an anonymous instance colon as punctuation. This
+avoids treating distinct anonymous instances as declarations named
+with the colon. Entry 519 and all its dependencies are byte-identical
+to the pilot. All 961 ordered groups match the raw Pack41 plan.
+
+| Members | Helpers | Bytes | Occurrences of local notation | Axiom report directives |
+|---:|---:|---:|---:|---:|
+| 9683 | 961 | 408792316 | 743 | 20749 |
+
+Full digest under the same convention
+
+```
+f1b44e7bead9fb93ebf70c2631a31ef26f42665388cd20b81776bf0d15d2e4e5
+```
+
+The full tree needs queue review before use. Of 77 scanner matches, 51
+are in 28 isolated parser providers. The remaining 26 are in entries
+112, 223, 252, 580, 585, 595, 608 and 624. Those are identifier
+substrings relab and extern, including public theorem names. Preserve
+the names and the original parser definitions pending review. The
+full digest describes generated source, without a build result.
