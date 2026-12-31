@@ -9948,6 +9948,7 @@ globs = [
   "Uniform2752NonceOrdered",
   "Uniform2752NonceOrdinal",
   "Uniform2752NonceOverwrite",
+  "Uniform2752NonceOwnerAligned",
   "Uniform2752NonceOwnerCache",
   "Uniform2752NonceOwnerCells",
   "Uniform2752NonceOwnerCommon",
