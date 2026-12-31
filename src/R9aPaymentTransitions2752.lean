@@ -34,7 +34,7 @@ theorem Front.transitions (f : Front x d w y u s a b) (launch : Launch x d w)
   · subst k
     obtain ⟨r,ownerRow,pc,zero⟩ := zeroCaller c
     have frame := start.move (frameAtReturn fr cf) sp
-    exact atRing f.ring.pc (arrived_of_prefix left)
+    exact atRing f.ring.pc (arrived_of_prefix left.1)
       (.inl ⟨r,ownerRow,pc,frame,.inl zero⟩)
 
 open SignerLog.CapIssue.Payment (ReturnAt Chosen)

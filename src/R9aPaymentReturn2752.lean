@@ -32,7 +32,7 @@ theorem Front.receipts (f : Front x d w y u s a b) (launch : Launch x d w)
     (ready : nextReady x d w .ht0 y u) (rows : OrdinaryRows x a) :
     receiptBudget x.h x.p (AtSelection x) s (model x y) 700000000 CYCLE_LIMIT := by
   have tail := Live.pairedReceipts f rows launch ready (startupBanksOfPaid x).2
-  obtain ⟨i,left,il⟩ := f.left
+  obtain ⟨i,left,il⟩ := f.actualTrace
   obtain ⟨j,path,jl⟩ := f.permittedRun
   have room : 33688580 ≤ CYCLE_LIMIT := by decide
   have both := goodTrans x.h ownerStop (.leaf x.p) _ _ _ _ _ f.jump path

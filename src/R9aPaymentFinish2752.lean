@@ -30,7 +30,7 @@ structure SelectedSpan (h : Hash) (s v u : MachineState) (n m i : ℕ) : Prop wh
       (h (Alias29.U2752.Signer.Scan.Stores.OwnerOffer.query v)) ∧ u.getReg .x10 = 1
 
 def receiptBudget (h : Hash) (p : Place) (P : MachineState → MachineState → Prop) (s t : MachineState) (L R : ℕ) : Prop :=
-  ∃ u w i j, Prefix image h ownerStop s u i ∧ good h ownerStop (.leaf p) t w j ∧
+  ∃ u w i j, good h ownerStop (.leaf p) s u i ∧ good h ownerStop (.leaf p) t w j ∧
     (((∃ v n m, Prefix image h ownerStop s v n ∧ Prefix image h ownerStop v u m ∧
         SelectedSpan h s v u n m i ∧ P v u) ∧ Typed w ∧ i+84845 ≤ L ∧ j+84845 ≤ R) ∨
       ∃ k l, (RetryCut u .owner k ∧ k = 49) ∧ RetryCut w .owner l ∧
@@ -39,14 +39,14 @@ def receiptBudget (h : Hash) (p : Place) (P : MachineState → MachineState → 
 
 theorem receiptBudget.prepend {P : MachineState → MachineState → Prop} {h : Hash} {p : Place} {s t a b : MachineState}
     {i j L R M N : ℕ} (tail : receiptBudget h p P a b L R)
-    (left : Prefix image h ownerStop s a i) (fr : LowerFrame s a) (cf : countFrame s a) (kept : Kept s a)
+    (left : good h ownerStop (.leaf p) s a i) (fr : LowerFrame s a) (cf : countFrame s a) (kept : Kept s a)
     (right : good h ownerStop (.leaf p) t b j) (ml : i+L ≤ M) (nr : j+R ≤ N) :
     receiptBudget h p P s t M N := by
   obtain ⟨u,w,m,n,pl,pr,alt⟩ := tail
-  refine ⟨u,w,i+m,j+n,left.trans pl,goodTrans h ownerStop (.leaf p) _ _ _ _ _ right pr,?_⟩
+  refine ⟨u,w,i+m,j+n,goodTrans _ _ _ _ _ _ _ _ left pl,goodTrans h ownerStop (.leaf p) _ _ _ _ _ right pr,?_⟩
   rcases alt with ⟨a,b,c,d⟩ | ⟨k,l,ck,cl,sp,f,g,kp,c,d⟩
   · obtain ⟨v,j,r,path,last,span,sel⟩ := a
-    exact .inl ⟨⟨v,i+j,r,left.trans path,last,
+    exact .inl ⟨⟨v,i+j,r,left.1.trans path,last,
       ⟨by have := span.length; omega,fr.trans span.lower,
         countTrans _ _ _ cf span.counts,span.selected⟩,sel⟩,b,by omega,by omega⟩
   · exact .inr ⟨k,l,ck,cl,sp,fr.trans f,countTrans _ _ _ cf g,kept.trans kp,by omega,by omega⟩
@@ -95,7 +95,7 @@ variable {s t u v a b : MachineState} {h : Hash} {p : Place} {n m L R : ℕ}
 theorem OwnerWalk.prependReceipt {P : MachineState → MachineState → Prop} (f : OwnerWalk h p s t u v n)
     (tail : receiptBudget h p P u v (L + credit u) (R + credit v)) :
     receiptBudget h p P s t (L+n + credit s) (R+n + credit t) := by
-  obtain ⟨i,pl,li⟩ := f.physical
+  obtain ⟨i,pl,li⟩ := f.physicalRun
   obtain ⟨j,pr,rj⟩ := f.modelRun
   rw [f.left.quiet.cost,f.right.quiet.cost] at tail
   exact tail.prepend pl f.left.region.lower f.left.quiet.tables f.left.kept pr (by omega) (by omega)
@@ -123,7 +123,7 @@ theorem heapZero {P : MachineState → MachineState → Prop} (h : Hash) (p : Pl
   obtain ⟨u,dry,back,sp,mem⟩ := left.dry h
   obtain ⟨v,path,other,_,_⟩ := right.dry h
   have f : HeapOnly s u := fun q _ => congrFun mem q
-  exact ⟨u,v,3,3,dry.1,⟨path.1,[],path.2,by simp⟩,
+  exact ⟨u,v,3,3,⟨dry.1,[],dry.2,by simp⟩,⟨path.1,[],path.2,by simp⟩,
     .inr ⟨49,49,⟨retryOfBack back,rfl⟩,retryOfBack other,sp,f.stable.region.lower,
       f.stable.quiet.tables,f.stable.kept,ml,mr⟩⟩
 
