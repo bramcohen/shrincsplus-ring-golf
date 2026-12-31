@@ -29,3 +29,10 @@ following Lean files with prefix Uniform2752.
 * 93328f60f, LowTables parts and LowTripleReplay, thirteen files.
 * 165513edf, InteriorBandSieveSetReplay, six SetsData files and ShortData.
 * 669eb88f6, FinalPProductStepsR files 6, 7, 8 and 8N.
+
+An independent W17 header audit matched all 217 old theorem statements
+in order and namespace across the thirty replaced table modules.
+It used 125 low and 70 sieve declarations at cee444f0a plus 22
+selection declarations at e9265d769. These are the same thirty blobs as
+the frozen inventory. This is stronger than matching marker counts but
+leaves elaboration and kernel checking open.

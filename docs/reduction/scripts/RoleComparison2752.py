@@ -1,4 +1,4 @@
-"""Compare role allocations using count-only inventories. No Lean sources are loaded from the accepted tree."""
+"""Compare role allocations using count-only inventories. Optional recount reads a stream without extraction to disk."""
 from collections import Counter, defaultdict
 from contextlib import redirect_stdout
 from hashlib import sha256
@@ -11,6 +11,7 @@ import sys
 
 p = Path(sys.argv[1])
 detail = '--files' in sys.argv
+recount = '--recount' in sys.argv
 sys.argv=sys.argv[:2]
 with redirect_stdout(StringIO()):
     model=runpy.run_path(str(Path(__file__).with_name('ResidualMix2752.py')))
@@ -24,6 +25,41 @@ def load(name,digest):
 leader=load('leadercounts','fd7c25a66ffe044c58078aa3107da897d41cded90378e0af29dd1adda9c07e21')
 meta=load('ourcounts','0a729e6d64ee1b0942611f146b847e65c2bf5b1ce7ec73651c0fb12dce46b19d')
 assert len(leader)==984 and len(meta)==16027
+
+def literallen(data):
+    return sum(len(m[0]) for m in re.finditer(rb'0x[\da-fA-F]+|[0-9]+|"[^"\n]{100,}"',data))
+
+def names(t,tag):
+    return re.findall(r"^(?:(?:private|protected|noncomputable) +)*(?:"+tag+r") +([\w.']+)",t,re.M)
+
+if recount:
+    # Read the pinned accepted submission only as an in-memory archive stream.
+    import tarfile
+    expected={r[0]:r for r in leader}
+    with tarfile.open(fileobj=sys.stdin.buffer,mode='r|') as tree:
+        for entry in tree:
+            if entry.isdir():
+                continue
+            assert entry.isfile() and entry.name in expected
+            data=tree.extractfile(entry).read()
+            t=data.decode()
+            row=[entry.name,len(data),literallen(data),
+                 sum(len(l) for l in data.splitlines() if len(l)>900),
+                 re.findall(r'^(?:public )?import\s+([\w.]+)',t,re.M),
+                 names(t,'theorem|lemma'),names(t,'def|abbrev|structure|inductive')]
+            assert expected.pop(entry.name)==row
+    assert not expected
+    from hashlib import sha1
+    blobs={n:b for n,k,b,z,hits in map(json.loads,open(p/'all-commands'))}
+    for n,ns,im,m,a in meta:
+        data=(p/'hand-src'/(n+'.lean')).read_bytes()
+        assert sha1(b'blob %d\0'%len(data)+data).hexdigest()==blobs[n]
+        t=data.decode()
+        assert ns==re.findall(r'^namespace +([\w.]+)',t,re.M)[:2]
+        assert im==re.findall(r'^(?:public )?import +([\w.]+)',t,re.M)
+        assert m==len(re.findall(r'\b(?:MachineState|RiscvZkvm|RV64|rv64|Riscv|MemPred|RegFile|byteAt|runBlock|loadWord|execInstr|Machine)\b',t))
+        assert a==literallen(data)
+    print('Recounted',len(leader),len(meta))
 
 def accepted(path,imports):
     folder,_,file=path.rpartition('/')
@@ -89,8 +125,16 @@ groups=Counter()
 rolefolders=defaultdict(Counter)
 family=model['family']
 markers=Counter()
+splits=defaultdict(Counter)
+filecounts=Counter()
 for path,z,a,long,imports,th,defs in leader:
     k=accepted(path,imports)
+    filecounts['accepted',k]+=1
+    if k=='count':
+        folder,file=path.split('/')[-2:]
+        label=folder if folder!='Match' else next((v for v in ('Paired','CodeW','Path','J') if file.startswith(v)),'other')
+        splits['accepted',label]['tables' if a*4>=z else 'other']+=z
+        splits['accepted',label]['files']+=1
     inclusive[0][k]+=z
     rolefolders[path.rpartition('/')[0]][k]+=z
     if a*4>=z:
@@ -103,6 +147,7 @@ for n,ns,imports,hits,a in meta:
         continue
     assert int(parts[n][0])==a
     k=ours(n,ns,imports,hits)
+    filecounts['plan',k]+=1
     inclusive[1][k]+=cost[n]
     if k=='count':
         f=family(n)
@@ -111,6 +156,8 @@ for n,ns,imports,hits,a in meta:
         if f.startswith('FinalP') or f=='ProductScalar':
             f='FinalP and ProductScalar'
         groups[f]+=cost[n]
+        splits['plan',f]['tables' if a*4>=raw[n] else 'other']+=cost[n]
+        splits['plan',f]['files']+=1
     if k=='reduction' and n.startswith(('Reader','Uniform2752Reader','Uniform2752Nonce','Uniform2754Transport')):
         markers['reader/nonce/transport']+=cost[n]
     if 'Fusion' in n:
@@ -144,3 +191,8 @@ print('sensitivity',inclusive[1]['count']-paper['count']-inclusive[0]['count']-i
 print('gap',sum(right.values())-sum(left.values()))
 for folder,v in rolefolders.items():
     print(folder,dict(v))
+
+print(filecounts)
+for k,v in sorted(splits.items()):
+    if v['tables']+v['other']>800000:
+        print(*k,v['files'],v['tables'],v['other'])

@@ -82,6 +82,33 @@ and contacts. [PairedBudget](PairedBudget2752.md) and
 [RouteMenu](RouteMenu2752.md) explain why numerical room cannot be
 spent on each case independently.
 
+## Where a shorter argument would matter
+
+The estimates below split selected FTS families by the literal-byte rule.
+No row identifies a one-to-one substitute. The leader also spends several
+megabytes on its own paired proofs. The main difference is how many
+separate expensive families our design needs.
+
+| Family | Files | Table-heavy B | Other B |
+|---|---:|---:|---:|
+| Accepted Match/Paired | 195 | 753,457 | 4,172,180 |
+| Accepted S54W | 28 | 3,489,032 | 127,552 |
+| Accepted S2795 FTS subset | 171 | 112,551 | 2,150,237 |
+| Accepted Match/CodeW | 67 | 56,548 | 1,588,532 |
+| Planned Chain | 2,136 | 542,578 | 4,893,835 |
+| Planned FinalP and ProductScalar | 1,122 | 1,841,868 | 3,673,246 |
+| Planned Front sieve | 155 | 5,010,136 | 274,157 |
+| Planned RetainedArithmetic | 1 | 2,767,777 | 0 |
+| Planned RetainedSelection | 24 | 1,546,839 | 14,344 |
+
+Prioritize proof design in Chain and FinalP, and exact data regeneration
+in Front and Retained. Even eliminating every table-heavy FTS file at
+zero replacement cost would leave 9,222,845 B over the gate. The FTS
+allocation contains 8,346 existing modules against 495 accepted files.
+Merging small files alone cannot explain the difference. For comparison
+the program allocation has 3,097 modules against 189 accepted files
+with almost the same total bytes. The counts exclude unwritten proofs.
+
 ## Three things to try
 
 1. **Generate regular tables once.** Their table/check split suggests
@@ -137,3 +164,17 @@ imports, theorem names and definition names in Git tree order. The plan
 ledger records module, leading namespaces, imports, machine token count
 and literal bytes. These are external count extracts. No accepted source
 was copied, executed or built.
+
+
+To verify both extracts against their inputs, provide the pinned plan
+modules in hand-src as in ProofBudget. Pipe the accepted Git tree as an
+uncompressed read-only archive stream, without unpacking anything.
+
+```sh
+git -C "$ACCEPTED" archive --format=tar a0ba3289:submission |
+  python3 -I -B docs/reduction/scripts/RoleComparison2752.py "$DIR" --recount
+```
+
+The recount matches 984 records in the accepted tree and all 16,027
+input records before cost filtering in the planned tree. No submission
+commands run in this check.
