@@ -9,6 +9,7 @@ import base64
 import hashlib
 from pathlib import Path
 import re
+import subprocess
 
 SRC = Path(__file__).resolve().parents[1] / 'src'
 FIELDS = (4480, 1424, 128, 5428, 13288, 7372)
@@ -20,13 +21,18 @@ PINS = {
 }
 
 
+def reference(name):
+    base = '027fe2d8420f1a2b85bbc220dced730450510188'
+    return subprocess.check_output(['git', 'show', base + ':src/' + name], cwd=SRC).decode()
+
+
 def originals():
-    fields = (SRC / 'Alias29Images.lean').read_text()
+    fields = reference('Alias29Images.lean')
     matches = re.findall(r'unpack (\d+) (\d+) (0x[\da-f]+)', fields)
     assert tuple(int(w)*int(n)//8 for w, n, _ in matches) == FIELDS
     yield 'fields', b''.join(int(x, 16).to_bytes(size, 'little')
                              for (_, _, x), size in zip(matches, FIELDS, strict=True))
-    sign = (SRC / 'SignImage2752.lean').read_text()
+    sign = reference('SignImage2752.lean')
     code = sign.split('def code :')[1].split('def payload')[0]
     blocks = re.findall('0x[0-9a-f]+', code)
     yield 'chunks', b''.join(int(x, 16).to_bytes(size, 'little')
