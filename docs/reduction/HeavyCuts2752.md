@@ -31,3 +31,14 @@ witness is selected before the date cases. Apply final_of_paired with
 Packed.valid_bare. No new μG, no pooling across dates, and no change
 to the nine individual group ceilings. An external transcript match
 does not imply the kernel checks fit their memory or time budgets.
+
+## Reproduction
+
+Run `python3 -I -B generators/HeavyCuts2752.py` in the checkout.
+It emits 408 individual kernel decisions and three width modules.
+For each generated module in generation order hash its name without
+extension, LF and its UTF-8 contents in one SHA-256 stream. Expected
+digest `94989ddc4f89f04913dc7e7718770bddb4a435a088067ca58271b124fac0a8b0`.
+The literal cut list is in HeavyCuts2752. The overall root is
+HeavyCutsInstalled2752. The width roots HeavyCutsWidth16,
+HeavyCutsWidth32 and HeavyCutsWidth64 can be checked separately.
