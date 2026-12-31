@@ -71,3 +71,6 @@ Its byte delta remains open pending shared decoder costs.
 | W21.45 | Narrow route only, retire wide copies net of 10.8.8 and SS6 allowance in 10.8.17 | 3 | astra-w21 | medium | 5a3a968aa ReaderRankCut2752.md | 0 | −96000 | 0 |
 | W21.46 | FastRows and MarkRows shared list fold, reprice residual name and proof overlap | 3 | astra-w21 | medium | c23724141 ReaderListFold2752.md | 0 | −30000 | 0 |
 | W21.47 | Block population route only, exclude aggregate-only pair if both included, 22984 gross outside S, 4.7.5.4 | 3 | astra-w21 | medium | dd42e9cdd ReaderGateSuppliers2752.md | 0 | 0 | 0 |
+| W21.48 | Generate all 87 S price levels, keep owners and existing checks, 10 μs per visit sensitivity | 3 | astra-w21 | high | ff28306d2 ReaderLevelRegen2752.md | 0 | −475000 | +50 |
+| W21.49 | Generate 80 levels instead of W21.48, keep seven expensive vectors literal | 3 | astra-w21 | high | ff28306d2 ReaderLevelRegen2752.md | 0 | −390000 | +36 |
+| W21.50 | Generate 52 levels instead of W21.48, threshold ten | 3 | astra-w21 | high | ff28306d2 ReaderLevelRegen2752.md | 0 | −205000 | +14 |
