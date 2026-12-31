@@ -110,3 +110,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.84 | Combine both widened Product runs after W21.83 with cap 22 contracts | 3 | astra-w21 | high | ff1d7f888 ReaderNineteen2752.md | 0 | +18000 | −600 |
 | W21.85 | Test WholeBatch half coverage and WSR283 all-45 timing jointly after Product cuts | 2 | astra-w21 | high | 4b561a0c9 ReaderCoverage2752.md | 0 | 0 | 0 |
 | W21.86 | Bound donor coverage outside ScalarCells after the WholeBatch transfers | 2 | astra-w21 | high | da8bd29ba ReaderDonors2752.md | 0 | 0 | 0 |
+| W21.87 | Audit eight surviving theorem modules beyond seven WholePrune rewire names | 3 | astra-w21 | high | 408907efb ReaderTrimUses2752.md | 0 | 0 | 0 |
