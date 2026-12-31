@@ -2416,3 +2416,7 @@ missing = "Requires the original section literals at fea56dd20"
 [LogWordReplay2752]
 note = "LogWordReplay2752.md"
 missing = "Requires pinned signer and log replay git objects on the audit branches"
+
+[ProbeExceptions2752]
+note = "ProbeExceptions2752.md"
+missing = "Requires frozen OutsideStored DepleteTable, ExceptionTable and FutureTable"
