@@ -33,5 +33,5 @@ SearchStart proofs. Use the original front and OrdinaryRows on the
 left for Origins.empty. Use mixedInitial for frames and the directory,
 mixedDescriptors with mixedData for the new context, the two ready
 controls and their twin equations, and the left fresh counter.
-Both root pointers are one by vacancy. The common width bound and
+Both root pointers are framePtr 1 by vacancy. The common width bound and
 initialResting complete SeekingFor at one.

@@ -38,9 +38,9 @@ theorem scanControl (a : Control x s) (f : Deep.Outcome h s u j n k result) (bou
   ⟨(f.change.regs .x3 (by decide)).trans a.ctrl,
     (f.change.outside bound _ (by decide)).trans a.link⟩
 
-theorem Both.scan (w : Both x A c L s t) (lo : 1 < j) (hi : j < h.count)
+theorem BothFor.scan {D : MenuRelation} [MenuMoves D] (w : BothFor D x A c L s t) (lo : 1 < j) (hi : j < h.count)
     (f : Deep.Outcome h s u j n k result) (g : Deep.Outcome h t v j n k result) :
-    Both x A c L u v := by
+    BothFor D x A c L u v := by
   have := width h
   have bound : j < 128 := by omega
   have a := scanUpdate bound f.change
@@ -49,7 +49,7 @@ theorem Both.scan (w : Both x A c L s t) (lo : 1 < j) (hi : j < h.count)
     ⟨w.ok.book.scan lo.le hi f g,
     w.ok.fit.transport w.ok.book.left (fun z hz => f.change.outside bound z (by omega))⟩,
     ⟨w.ctx.desc.move (Transfer.scan bound f.change) (Transfer.scan bound g.change),
-      w.ctx.data.move (scanCopy f bound) (scanCopy g bound)⟩,
+      MenuMoves.move w.ctx.data (scanCopy f bound) (scanCopy g bound)⟩,
     w.dir.scan w.ok.book.left bound f.change g.change,headUpdate w.heads a,
     f.active w.left lo.le hi,g.active w.right lo.le hi,w.space.update a,w.other.update b,
     scanControl w.ctrl f bound,scanControl w.ctrl' g bound,?_,?_⟩
@@ -89,6 +89,6 @@ structure Scanning (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
 
 #print axioms scanCopy
 #print axioms scanControl
-#print axioms Both.scan
+#print axioms BothFor.scan
 #print axioms scanRoom
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

@@ -30,10 +30,10 @@ open Reserve (rank suffix)
 variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {x : Paid} {a b : MachineState}
   {B M : ℕ}
 
-structure Both (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) (s t : MachineState) : Prop where
+structure BothFor (D : MenuRelation) (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) (s t : MachineState) : Prop where
   origins : Origins x h A c L s
   ok : Sound A c L s t
-  ctx : Context h x.p s t
+  ctx : ContextFor D h x.p s t
   dir : Directory A c s t
   heads : HeadRoom s
   left : Active h s c
@@ -45,9 +45,9 @@ structure Both (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) (s t : Machi
   twins : t.getReg .x26 = s.getReg .x26
   more : Stores.OwnerOffer.count s ≠ 0
 
-structure Seeking (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
+structure SeekingFor (D : MenuRelation) (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
     (s t : MachineState) (j : ℕ) : Prop where
-  both : Both x A c L s t
+  both : BothFor D x A c L s t
   lo : 1 ≤ j
   hi : j < 2*h.count
   pc : s.pc = h.seek
@@ -57,9 +57,9 @@ structure Seeking (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
   spine : Spine h c s t j
   rest : Resting h A c s t 0
 
-structure NewRow (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
+structure NewRowFor (D : MenuRelation) (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
     (s t : MachineState) (j n : ℕ) : Prop where
-  both : Both x A c L s t
+  both : BothFor D x A c L s t
   deep : 1 < j
   hi : j < h.count
   room : endAt s j < limitAt s j
@@ -70,6 +70,13 @@ structure NewRow (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
   right : Deep.Ready h t j n
   spine : Spine h c s t j
   rest : Resting h A c s t j
+
+abbrev Both (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) :=
+  BothFor MenuData x A c L
+abbrev Seeking (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) :=
+  SeekingFor MenuData x A c L
+abbrev NewRow (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) :=
+  NewRowFor MenuData x A c L
 
 inductive Boundary (x : Paid) (h : Height) (s t : MachineState) : ℕ → Prop where
   | seek {A c : ℕ → ℕ} {L : Finset (Slot h)} {j : ℕ} (atNode : Seeking x A c L s t j) :
