@@ -2152,3 +2152,7 @@ missing = "The residual model, main tree and pinned 16027 source files are exter
 [LowRuns2752]
 note = "LowRuns2752.md"
 missing = "The frozen module sizes and twelve low table sources are external inputs"
+
+[ProofHeaders2752]
+note = "ProofHeaders2752.md"
+missing = "The residual ledgers and 16027 pinned source files are external inputs"

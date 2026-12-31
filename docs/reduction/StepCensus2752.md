@@ -4069,7 +4069,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 7.5.7 | Derive internal frame residue from both row bounds for the S11 owner supplier | 7.5 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 622738b4a SignLogA5InnerHeaders2752.lean · FS B 0 B / 0.000 s / 0.00 GiB | bramcohen/astra-w22-s11 16470c1ec7 | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.7.1 | Supply the lower bound from child index two or three | 7.5.7 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 622738b4a SignLogA5ChildPair2752.lean · FS B 0 B / 0.000 s / 0.00 GiB | bramcohen/astra-w22-s11 16470c1ec7 | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.7.2 | Supply the lower bound from deep index at least four | 7.5.7 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 622738b4a SignLogA5DescriptorMoves2752.lean · FS B 0 B / 0.000 s / 0.00 GiB | bramcohen/astra-w22-a5reach f07aeb3b33 | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
-| 7.5.8 | Recover ordered HT3 builder queries for the retained startup prefix | 7.5 | 5 | W2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean · FS B 0 B / 0.000 s / 0.00 GiB | bramcohen/astra-w22-s11 16470c1ec7 | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.8 | Recover ordered HT3 builder queries for the retained startup prefix | 7.5 | 5 | W2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean · W2 a5follow4 3ad7f2a43 pass builderCalls 6445531136 B RSS 8.44 s CPU · FS B 0 B / 0.000 s / 0.00 GiB | bramcohen/astra-w22-s11 16470c1ec7 | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.8.1 | Factor three abstract oracle binds before expanding a leaf walk step | 7.5.8 | 5 | W2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean · FS B 0 B / 0.000 s / 0.00 GiB | bramcohen/astra-w22-s11 16470c1ec7 | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.8.2 | Combine the refresh and continuation trace with the final short group | 7.5.8 | 5 | W2 | high | S | bramcohen/w2-a5-integrate bbbcaa9d3 SignLogA5LeafCalls2752.lean · FS B 0 B / 0.000 s / 0.00 GiB | bramcohen/astra-w22-s11 16470c1ec7 | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.9 | Initialize the zero range using the signing submission input | 7.5 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 93f4e903d SignLogBootBanks2752.lean · W2 subrow 7.5.9.2 a99836920 signer bank +20 B bac0d552a unbuilt · FS B 0 B / 0.000 s / 0.00 GiB | bramcohen/astra-w18-r9a 0e6085813e | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
@@ -5409,7 +5409,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 567 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 569 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. The buy-time variant keeps μG fixed and spends bytes to reduce CPU. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5984,3 +5984,5 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W23.IS | Short sets and stable interleavings above SSC | neutral | 0 | −573781 | 340 | high | proposed | W23 · [ResidualMix2752](ResidualMix2752.md) CPU trial allowance |
 | W23.SR | Share private owner result across three signer proofs before overlap | neutral | 0 | −8359 | 0 | med | proposed | W23 · [SignerRepeat2752](SignerRepeat2752.md) |
 | W23.LR | LowTables bill reconstruction from line run lengths | neutral | 0 | −1831921 | 230 | high | proposed | W23 · [LowRuns2752](LowRuns2752.md) replaces LC, trial allowance |
+| W22.I26 | Ten main controls minifier sample only | neutral | 0 | −191448 | 0 | high | proposed | W22 · NonceFreshTiming2752 fcb23270b raw sample overlaps pruning |
+| W23.PH | Share file headers across consecutive modules in dependency order | neutral | 0 | −713060 | 0 | high | proposed | W23 · [ProofHeaders2752](ProofHeaders2752.md) overlaps packing and renames |
