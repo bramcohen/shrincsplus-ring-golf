@@ -1066,3 +1066,41 @@ earlier clause and hence is blocked, a contradiction. Exchange the
 two runs for the opposite strict inequality. At equal indices the
 salt formulas agree. No comparison of successful visits at unused
 places, or of failures against other failures, enters the argument.
+
+### Two physical outputs on one ticket
+
+Keep a dependent record of the selected Paid x, ReturnedOffer x v i,
+its retained data r, the head, front, launch and held facts, and
+arrival at x.t. Call this record a Receipt. For a compatible return
+at key q and bytes z choose such a receipt with
+
+    x.sk = w.sk, x.h = w.h, x.m = m, x.roots = s.pair,
+    x.p = w.place m z, x.r = q.1, x.a.toFin = q.2,
+    r.payload = some z.
+
+Use winnerOf for the index j and the payment. Rewrite x.r using its
+index, hash, secret and message, then apply the winner salt equation.
+For x.a use queryAt at j and substitute the same salt. For the payload
+use from_result and rewrite its terminal arrival to start at x.entry
+with x.h. Append ReturnedOffer.arrived to the reached prefix; apply
+KeptHead.buffer with Paid.rootWords and rewrite the terminal buffer.
+
+Given two receipts for q, the salt fields agree by Paid.salt_eq.
+Equality of x.a.toFin implies equality of the 256 bit words by
+BitVec.toNat_eq and Fin.val. Retained.digest and subtype extensionality
+identify both accepted packets. Consequently profileIndex agrees and
+Retained.place gives equality of places. The two root pairs are both
+s.pair. Thus Paid.across is identical by unfolding its conditional,
+so the root quotient field agrees too. The comparison left on these
+two actual retained heads consists of
+
+* saved slots, left and right labels, the 21 bank values and ring nonce,
+* the four leaf nonces and four leaf labels,
+* equality of sibling values at every index.
+
+Together with salt and root these fields give Reads.Agree. Apply
+Agree.packed at the common profile with the second successful payload,
+then rewrite both successful payloads to obtain byte equality. No
+comparison at two different tickets is used. For saved slots one may
+apply saved_pair on the two head trails, callback pairs and overlapping
+low runs. The receipt retains the states and front needed for this.
