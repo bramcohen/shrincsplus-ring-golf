@@ -1035,6 +1035,24 @@ theorem StoreKind.isD_iff (k : StoreKind) : k.isD = true ↔ k = .d := by
 def nextPc (s : MachineState) (pc : Word) : Option E → Word
   | none => pc + 4
   | some t => t.eval s
+theorem subRead_sound {cfg : Config} {σ σ₁ σ₂ : SymState} {a key : Addr}
+    {w bo : Nat} {v : E} {os : List Oblig}
+    (hc : checkValid σ a w = some σ₁) (hk : subKey σ₁ a = (σ₂,key,bo))
+    (hr : readMem cfg key σ₂.mem = some (v,os)) (s : MachineState)
+    (ho : ∀ o ∈ (σ₂.addObls os).obl, o.holds s) :
+    σ.obl ⊆ (σ₂.addObls os).obl ∧ accessValid (a.eval s) w = true ∧
+    key.eval s = alignToDword (a.eval s) ∧ bo = byteOffset (a.eval s) ∧
+    memEval s σ.mem (alignToDword (a.eval s)) = v.eval s ∧
+    σ₂.regs = σ.regs ∧ σ₂.mem = σ.mem := by
+  have sub := SymState.addObls_sub σ₂ os
+  obtain ⟨keyEq, off, r₂, m₂, s₂⟩ := subKey_sound hk s (fun o h => ho o (sub h))
+  obtain ⟨ok, r₁, m₁, s₁⟩ := checkValid_sound hc s (fun o h => ho o (sub (s₂ h)))
+  have read := readMem_sound hr s (fun o h => ho o (SymState.addObls_mem_obl σ₂ os o h))
+  rw [keyEq, m₂, m₁] at read
+  exact ⟨List.Subset.trans s₁ (List.Subset.trans s₂ sub), ok, keyEq, off, read,
+    r₂.trans r₁, m₂.trans m₁⟩
+
+#print axioms subRead_sound
 set_option maxHeartbeats 1000000 in
 theorem symMicro_sound {cfg : Config} {pc : Word} {σ σ' : SymState} {m : Micro} {ctl : Option E}
     (h : symMicro cfg pc σ m = some (σ', ctl)) (s : MachineState)
@@ -1042,8 +1060,7 @@ theorem symMicro_sound {cfg : Config} {pc : Word} {σ σ' : SymState} {m : Micro
     σ.obl ⊆ σ'.obl ∧ m.exec (σ.toState s pc) = some (σ'.toState s (nextPc s pc ctl)) := by
   cases m with
   | alu rd op a b =>
-    simp only [symMicro, Option.some.injEq, Prod.mk.injEq] at h
-    obtain ⟨rfl, rfl⟩ := h
+    obtain ⟨rfl, rfl⟩ := Prod.mk.inj (Option.some.inj h)
     refine ⟨List.Subset.refl _, ?_⟩
     simp only [Micro.exec, SymState.toState_pc, ← Src.sym_eval, ← mkBin_eval,
       SymState.toState_setReg, SymState.toState_setPC, nextPc]
@@ -1063,8 +1080,7 @@ theorem symMicro_sound {cfg : Config} {pc : Word} {σ σ' : SymState} {m : Micro
         split at h
         · cases h
         · rename_i v os hr
-          simp only [Option.some.injEq, Prod.mk.injEq] at h
-          obtain ⟨rfl, rfl⟩ := h
+          obtain ⟨rfl, rfl⟩ := Prod.mk.inj (Option.some.inj h)
           have hsub2 := SymState.addObls_sub σ₁ os
           have hobl1 : ∀ o ∈ σ₁.obl, o.holds s := fun o ho => hobl o (hsub2 ho)
           obtain ⟨hv, hr1, hm1, hs1⟩ := checkValid_sound hcv s hobl1
@@ -1090,27 +1106,18 @@ theorem symMicro_sound {cfg : Config} {pc : Word} {σ σ' : SymState} {m : Micro
         split at h
         · cases h
         · rename_i w os hr
-          simp only [Option.some.injEq, Prod.mk.injEq] at h
-          obtain ⟨rfl, rfl⟩ := h
-          have hsub3 := SymState.addObls_sub σ₂ os
-          have hobl2 : ∀ o ∈ σ₂.obl, o.holds s := fun o ho => hobl o (hsub3 ho)
-          obtain ⟨hkey, hbo, hr2, hm2, hs2⟩ := subKey_sound hsk s hobl2
-          have hobl1 : ∀ o ∈ σ₁.obl, o.holds s := fun o ho => hobl2 o (hs2 ho)
-          obtain ⟨hv, hr1, hm1, hs1⟩ := checkValid_sound hcv s hobl1
-          have hos : ∀ o ∈ os, o.holds s := fun o ho =>
-            hobl o (SymState.addObls_mem_obl σ₂ os o ho)
-          have hread := readMem_sound hr s hos
-          refine ⟨List.Subset.trans hs1 (List.Subset.trans hs2 hsub3), ?_⟩
-          rw [haddr] at hv hkey hbo
-          rw [hkey, hm2, hm1] at hread
+          obtain ⟨rfl, rfl⟩ := Prod.mk.inj (Option.some.inj h)
+          obtain ⟨hs, hv, hkey, hbo, hread, hr2, hm2⟩ := subRead_sound hcv hsk hr s hobl
+          refine ⟨hs, ?_⟩
+          rw [haddr] at hv hkey hbo hread
           simp only [Micro.exec, hv, if_true, SymState.toState_pc]
           rw [LoadKind.read_sub _ _ _ hk', SymState.toState_getMem, hread, ← hbo,
             show k.fromWord (w.eval s) bo = (mkUn (.ld k bo) w).eval s by rw [mkUn_eval]; rfl,
             SymState.toState_setReg, SymState.toState_setPC]
           congr 1
           apply SymState.toState_congr
-          · simp [SymState.addObls_regs, hr1, hr2]
-          · simp [SymState.addObls_mem, hm1, hm2]
+          · simp [SymState.addObls_regs, hr2]
+          · simp [SymState.addObls_mem, hm2]
   | store k rs1 rs2 off =>
     simp only [symMicro] at h
     split at h
@@ -1123,8 +1130,7 @@ theorem symMicro_sound {cfg : Config} {pc : Word} {σ σ' : SymState} {m : Micro
       · rename_i hk
         have hk' : k = .d := (StoreKind.isD_iff k).mp hk
         subst hk'
-        simp only [Option.some.injEq, Prod.mk.injEq] at h
-        obtain ⟨rfl, rfl⟩ := h
+        obtain ⟨rfl, rfl⟩ := Prod.mk.inj (Option.some.inj h)
         obtain ⟨hv, hr1, hm1, hs1⟩ := checkValid_sound hcv s hobl
         refine ⟨hs1, ?_⟩
         rw [haddr] at hv
@@ -1143,19 +1149,10 @@ theorem symMicro_sound {cfg : Config} {pc : Word} {σ σ' : SymState} {m : Micro
         split at h
         · cases h
         · rename_i old os hr
-          simp only [Option.some.injEq, Prod.mk.injEq] at h
-          obtain ⟨rfl, rfl⟩ := h
-          have hsub3 := SymState.addObls_sub σ₂ os
-          have hobl2 : ∀ o ∈ σ₂.obl, o.holds s := fun o ho => hobl o (hsub3 ho)
-          obtain ⟨hkey, hbo, hr2, hm2, hs2⟩ := subKey_sound hsk s hobl2
-          have hobl1 : ∀ o ∈ σ₁.obl, o.holds s := fun o ho => hobl2 o (hs2 ho)
-          obtain ⟨hv, hr1, hm1, hs1⟩ := checkValid_sound hcv s hobl1
-          have hos : ∀ o ∈ os, o.holds s := fun o ho =>
-            hobl o (SymState.addObls_mem_obl σ₂ os o ho)
-          have hread := readMem_sound hr s hos
-          refine ⟨List.Subset.trans hs1 (List.Subset.trans hs2 hsub3), ?_⟩
-          rw [haddr] at hv hkey hbo
-          rw [hkey, hm2, hm1] at hread
+          obtain ⟨rfl, rfl⟩ := Prod.mk.inj (Option.some.inj h)
+          obtain ⟨hs, hv, hkey, hbo, hread, hr2, hm2⟩ := subRead_sound hcv hsk hr s hobl
+          refine ⟨hs, ?_⟩
+          rw [haddr] at hv hkey hbo hread
           simp only [Micro.exec, hv, if_true, SymState.toState_pc]
           rw [StoreKind.write_sub _ _ _ _ hk', SymState.toState_getMem, hread, ← hbo, ← hkey,
             show k.merge (old.eval s) bo ((σ.toState s pc).getReg rs2) =
@@ -1163,31 +1160,24 @@ theorem symMicro_sound {cfg : Config} {pc : Word} {σ σ' : SymState} {m : Micro
             SymState.toState_setMem, SymState.toState_setPC]
           congr 1
           apply SymState.toState_congr
-          · simp [SymState.addObls_regs, hr1, hr2]
-          · simp [memEval_writeMem, SymState.addObls_mem, hm1, hm2]
+          · simp [SymState.addObls_regs, hr2]
+          · simp [memEval_writeMem, SymState.addObls_mem, hm2]
   | branch op r1 r2 off =>
-    simp only [symMicro, Option.some.injEq, Prod.mk.injEq] at h
-    obtain ⟨rfl, rfl⟩ := h
+    obtain ⟨rfl, rfl⟩ := Prod.mk.inj (Option.some.inj h)
     refine ⟨List.Subset.refl _, ?_⟩
     simp only [Micro.exec, nextPc, mkIte_eval, SymState.toState_getReg, SymState.toState_pc,
       SymState.toState_setPC, E.eval]
-  | jal rd off =>
-    simp only [symMicro, Option.some.injEq, Prod.mk.injEq] at h
-    obtain ⟨rfl, rfl⟩ := h
-    refine ⟨List.Subset.refl _, ?_⟩
-    simp only [Micro.exec, nextPc, SymState.toState_pc, E.eval]
-    rw [show pc + 4 = (E.c (pc + 4)).eval s from rfl, SymState.toState_setReg,
-      SymState.toState_setPC]
-    rfl
-  | jalr rd rs off =>
-    simp only [symMicro, Option.some.injEq, Prod.mk.injEq] at h
-    obtain ⟨rfl, rfl⟩ := h
+  | _ =>
+    obtain ⟨rfl, rfl⟩ := Prod.mk.inj (Option.some.inj h)
     refine ⟨List.Subset.refl _, ?_⟩
     simp only [Micro.exec, nextPc, SymState.toState_pc, mkBin_eval, mkAdd_eval, E.eval,
       SymState.toState_getReg, BinOp.eval]
     rw [show pc + 4 = (E.c (pc + 4)).eval s from rfl, SymState.toState_setReg,
       SymState.toState_setPC]
     rfl
+
+#print axioms symMicro_sound
+
 theorem getElem?_of_prefix_drop {l : List (BitVec 32)} {i : Nat} {w : BitVec 32}
     {ws : List (BitVec 32)} (h4 : w :: ws <+: List.drop i l) : l[i]? = some w := by
   obtain ⟨t, ht⟩ := h4
