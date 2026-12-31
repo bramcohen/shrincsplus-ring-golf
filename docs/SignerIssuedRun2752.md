@@ -31,7 +31,7 @@ conclusion follows when the observed cycle charge is below the limit.
 ## The honest run
 
 [Readback.honest](../src/SignIssuedHonest.lean) characterizes success
-of `images2752.honest sk m` on this path. Signing must finish, key
+of `legacy2752.honest sk m` on this path. Signing must finish, key
 generation must return a public key, and the reference computation
 on those decoded fields must return that very key. The verification
 call then accepts with exactly 2,257 compressions. This uses the

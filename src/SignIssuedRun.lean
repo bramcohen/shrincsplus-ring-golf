@@ -20,12 +20,12 @@ variable {s u t v old d entry : MachineState} {p : Place} {a : BitVec 256}
 variable {z : Verifier.Reference.Decoded h m}
 
 theorem Readback.accepted (r : Readback sk m mark f h z v n c b)
-    (ok : (evalWithAnswerFn h (images2752.honest sk m)).success = true) :
-    let sign := evalWithAnswerFn h (images2752.run .sign (sk,m))
+    (ok : (evalWithAnswerFn h (legacy2752.honest sk m)).success = true) :
+    let sign := evalWithAnswerFn h (legacy2752.run .sign (sk,m))
     sign.output = some z.encode ∧ sign.cycles = c ∧ sign.compressions = b ∧
-    ∃ pk, (evalWithAnswerFn h (images2752.run .keygen sk)).output = some pk ∧
+    ∃ pk, (evalWithAnswerFn h (legacy2752.run .keygen sk)).output = some pk ∧
       candidate h z.digest z.fields pk = some pk ∧
-      let verify := evalWithAnswerFn h (images2752.run .verify (m,pk,z.encode))
+      let verify := evalWithAnswerFn h (legacy2752.run .verify (m,pk,z.encode))
       verify.output = some () ∧ verify.compressions = 2257 := by
   obtain ⟨done,pk,key,matchKey⟩ := r.honest.mp ok
   rcases r.result with ⟨out,cycles,blocks,_⟩|⟨_,wait,_⟩
@@ -36,13 +36,13 @@ theorem Readback.accepted (r : Readback sk m mark f h z v n c b)
 /-- On this path any under-limit observed charge suffices to exclude
 cutoff. There is no need to know the length of the prefix. -/
 theorem Readback.under (r : Readback sk m mark f h z v n c b)
-    (small : (evalWithAnswerFn h (images2752.run .sign (sk,m))).cycles < CYCLE_LIMIT) :
-    (evalWithAnswerFn h (images2752.run .sign (sk,m))).output = some z.encode ∧
-    ((evalWithAnswerFn h (images2752.honest sk m)).success = true ↔
-      ∃ pk, (evalWithAnswerFn h (images2752.run .keygen sk)).output = some pk ∧
+    (small : (evalWithAnswerFn h (legacy2752.run .sign (sk,m))).cycles < CYCLE_LIMIT) :
+    (evalWithAnswerFn h (legacy2752.run .sign (sk,m))).output = some z.encode ∧
+    ((evalWithAnswerFn h (legacy2752.honest sk m)).success = true ↔
+      ∃ pk, (evalWithAnswerFn h (legacy2752.run .keygen sk)).output = some pk ∧
         candidate h z.digest z.fields pk = some pk) := by
   rcases r.result with ⟨out,_,_,finished⟩|⟨_,_,high,_⟩
-  · have stop : (images2752.exec h .sign (sk,m)).exit ≠ .unfinished := by
+  · have stop : (legacy2752.exec h .sign (sk,m)).exit ≠ .unfinished := by
       rw [finished]
       change Exit.success ≠ Exit.unfinished
       decide
@@ -50,8 +50,8 @@ theorem Readback.under (r : Readback sk m mark f h z v n c b)
   · exact (small.not_ge high).elim
 
 theorem Issued.from_entry (issued : Issued f h m mark s b)
-    (pre : LeafMark.Runs .sign h (initialState images2752 .sign (sk,m)) s k c j) :
-    (evalWithAnswerFn h (images2752.run .sign (sk,m))).compressions ≤ j+b ∧
+    (pre : LeafMark.Runs .sign h (initialState legacy2752 .sign (sk,m)) s k c j) :
+    (evalWithAnswerFn h (legacy2752.run .sign (sk,m))).compressions ≤ j+b ∧
       ∃ z v steps cost, Readback sk m mark f h z v steps cost (j+b) := by
   obtain ⟨z,v,n,total,read⟩ := (issued.prefix pre).readback
   exact ⟨read.compression,z,v,n,total,read⟩

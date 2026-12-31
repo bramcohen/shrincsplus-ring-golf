@@ -22,11 +22,11 @@ variable {z : Verifier.Reference.Decoded h m}
 namespace Readback
 
 theorem compression (r : Readback sk m mark f h z v n c b) :
-    (evalWithAnswerFn h (images2752.run .sign (sk,m))).compressions ≤ b := r.bound.2
+    (evalWithAnswerFn h (legacy2752.run .sign (sk,m))).compressions ≤ b := r.bound.2
 
 theorem finish (r : Readback sk m mark f h z v n c b)
     (room : n ≤ CYCLE_LIMIT ∨ c < CYCLE_LIMIT) :
-    let out := evalWithAnswerFn h (images2752.run .sign (sk,m))
+    let out := evalWithAnswerFn h (legacy2752.run .sign (sk,m))
     out.output = some z.encode ∧ out.cycles = c ∧ out.compressions = b := by
   rcases r.result with ⟨sig,cycles,blocks,_⟩|⟨_,_,high,late⟩
   · exact ⟨sig,cycles,blocks⟩
@@ -34,18 +34,18 @@ theorem finish (r : Readback sk m mark f h z v n c b)
     omega
 
 theorem honest (r : Readback sk m mark f h z v n c b) :
-    (evalWithAnswerFn h (images2752.honest sk m)).success = true ↔
-      (images2752.exec h .sign (sk,m)).exit ≠ .unfinished ∧
-      ∃ pk, (evalWithAnswerFn h (images2752.run .keygen sk)).output = some pk ∧
+    (evalWithAnswerFn h (legacy2752.honest sk m)).success = true ↔
+      (legacy2752.exec h .sign (sk,m)).exit ≠ .unfinished ∧
+      ∃ pk, (evalWithAnswerFn h (legacy2752.run .keygen sk)).output = some pk ∧
         candidate h z.digest z.fields pk = some pk := by
-  rw [images2752.honest_success_iff h sk m]
+  rw [legacy2752.honest_success_iff h sk m]
   constructor
   · rintro ⟨pk,sig,key,sign,yes⟩
     rcases r.result with ⟨out,_,_,run⟩|⟨out,_⟩
     · have eq := Option.some.inj (sign.symm.trans out)
       subst sig
       refine ⟨by rw [run]; change Exit.success ≠ Exit.unfinished; decide,pk,key,(r.check pk).1.mp ?_⟩
-      cases hres : (evalWithAnswerFn h (images2752.run .verify (m,pk,z.encode))).output with
+      cases hres : (evalWithAnswerFn h (legacy2752.run .verify (m,pk,z.encode))).output with
       | none => rw [hres] at yes; contradiction
       | some u => cases u; rfl
     · rw [out] at sign
