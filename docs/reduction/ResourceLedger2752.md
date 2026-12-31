@@ -5,6 +5,8 @@ three views of one allocation. Read the same suffix in all three.
 Other rows check or reduce those totals and consume no second allocation.
 The targets are planning choices. They do not demonstrate feasibility.
 
+The [return tables](TradeRanks2752.md) rank alternatives by seconds and bytes per μG after milestone C.
+
 ## Accounting
 
 The [gate plan](../Uniform2754GatePlan.md) gives 32 MiB, 1,000

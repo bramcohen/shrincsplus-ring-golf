@@ -2,7 +2,7 @@
 
 **5038 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 672 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 666 steps at stages 0–3 still block it.
 
 **Measurements pending** 119 of 119. Only stage 6 records a completed real-run measurement.
 
@@ -10,7 +10,7 @@ The 4,919 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 672 |
+| Blocking steps | 0 | 0 | 0 | 666 |
 
 ## Resource totals
 
@@ -30,8 +30,8 @@ are planning targets. Sum sibling allocations only. Each worker has
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 119 | 119 |
-| 3 | Paper written | 672 | 0 | 672 |
-| 4 | Paper audited | 2037 | 0 | 2037 |
+| 3 | Paper written | 666 | 0 | 666 |
+| 4 | Paper audited | 2043 | 0 | 2043 |
 | 5 | Lean written | 1450 | 0 | 1450 |
 | 6 | Lean validated on main or real run measured | 760 | 0 | 760 |
 
@@ -165,7 +165,7 @@ for review and does not authorize spending margin.
 
 | id | statement | consumed by | stage | owner | risk | size | evidence | class | μG | source B | check s | peak GiB | trade |
 |---|---|---|---:|---|---|---|---|---|---|---|---|---|---|
-| 0 | Assemble acceptance given the fixed admitted image, closed theorem, allowed axioms and all actual gates at one revision | — | 3 | astra-w23 | high | L | [ClosureChecks](ClosureChecks2752.md) · [ResourceLedger](ResourceLedger2752.md) §§10–12 scenarios 52504112 B, 62838.5 s before replay, 31.6 GB concurrent before sharing, all outside limits | proof | — | @G0 | @G0 | @G0 | — |
+| 0 | Assemble acceptance given the fixed admitted image, closed theorem, allowed axioms and all actual gates at one revision | — | 4 | astra-w23 | high | L | [ClosureChecks](ClosureChecks2752.md) · [ResourceLedger](ResourceLedger2752.md) §§10–12 scenarios 52504112 B, 62838.5 s before replay, 31.6 GB concurrent before sharing, all outside limits · AuditClosureChecks2752 1b0abbca1 | proof | — | @G0 | @G0 | @G0 | — |
 
 ## 1. Security and its inputs
 
@@ -832,10 +832,10 @@ for review and does not authorize spending margin.
 | 1.6.3.33.2 | Bound weighted Phi at 2 by its column target at load 25, width 32 for CellDataV.tbounds | 1.6.3.33 | 6 | astra-w23 | low | S | [Uniform2752ColumnsTBoundsCells](../../src/Uniform2752ColumnsTBoundsCells.lean) | proof | — | @G1 | @G1 | @G1 | — |
 | 1.6.3.33.3 | Bound feeRoot by its column target at load 25, width 32 for CellDataV.tbounds | 1.6.3.33 | 6 | astra-w23 | low | S | [Uniform2752ColumnsTBoundsCells](../../src/Uniform2752ColumnsTBoundsCells.lean) | proof | — | @G1 | @G1 | @G1 | — |
 | 1.6.4 | Use the three column sums of ColumnsTargets | 1.6 | 6 | astra-w23 | low | S | [Uniform2752ColumnsTargets](../../src/Uniform2752ColumnsTargets.lean) | proof | — | @G1 | @G1 | @G1 | — |
-| 1.6.5 | Preserve the scalar and store proof interfaces on both roots given the cell checks, with real validation at 10.4 and 11.4 | 1.6 | 3 | astra-w23 | med | S | [ClosureChecks](ClosureChecks2752.md) · bramcohen/astra-w23-product `6263f64d0` · ProductCuts2752 at `1430b5574` and [ResourceLedger](ResourceLedger2752.md) · 40 scalar cells with 11 blocks each | proof | — | @G1.4 | @G1.4 | @G1.4 | — |
-| 1.6.5.1 | Derive the exported scalar statements with the folded selector and interval cuts given the original comparisons | 1.6.5 | 3 | astra-w23 | low | S | [ClosureChecks](ClosureChecks2752.md) · bramcohen/astra-w23-product `6263f64d0` · ProductCuts2752 at `1430b5574` and [ResourceLedger](ResourceLedger2752.md) · 4,067,228 selector pairs in the folded model | proof | — | @G1.4 | @G1.4 | @G1.4 | — |
-| 1.6.5.2 | Identify the three assembled rates at the empty aligned set by proof irrelevance and pointwise reduction | 1.6.5 | 3 | astra-w23 | low | S | [ClosureChecks](ClosureChecks2752.md) · bramcohen/astra-w23-product `6263f64d0` · ProductCuts2752 at `1430b5574` and [ResourceLedger](ResourceLedger2752.md) · three empty-set equations with 110 timed names eliminated in S | proof | — | @G1.4 | @G1.4 | @G1.4 | — |
-| 1.6.5.3 | Supply the same Narrow rank instance at both consumers and specialize the keygen argument | 1.6.5 | 3 | astra-w23 | low | S | [ClosureChecks](ClosureChecks2752.md) · bramcohen/astra-w23-product `6263f64d0` · ProductCuts2752 at `1430b5574` and [ResourceLedger](ResourceLedger2752.md) · two roots sharing Uniform2752FinalPProductRankSlicesAll in S | proof | — | @G1.4 | @G1.4 | @G1.4 | — |
+| 1.6.5 | Preserve the scalar and store proof interfaces on both roots given the cell checks, with real validation at 10.4 and 11.4 | 1.6 | 4 | astra-w23 | med | S | [ClosureChecks](ClosureChecks2752.md) · bramcohen/astra-w23-product `6263f64d0` · ProductCuts2752 at `1430b5574` and [ResourceLedger](ResourceLedger2752.md) · 40 scalar cells with 11 blocks each · AuditClosureChecks2752 1b0abbca1 | proof | — | @G1.4 | @G1.4 | @G1.4 | — |
+| 1.6.5.1 | Derive the exported scalar statements with the folded selector and interval cuts given the original comparisons | 1.6.5 | 4 | astra-w23 | low | S | [ClosureChecks](ClosureChecks2752.md) · bramcohen/astra-w23-product `6263f64d0` · ProductCuts2752 at `1430b5574` and [ResourceLedger](ResourceLedger2752.md) · 4,067,228 selector pairs in the folded model · AuditClosureChecks2752 1b0abbca1 | proof | — | @G1.4 | @G1.4 | @G1.4 | — |
+| 1.6.5.2 | Identify the three assembled rates at the empty aligned set by proof irrelevance and pointwise reduction | 1.6.5 | 4 | astra-w23 | low | S | [ClosureChecks](ClosureChecks2752.md) · bramcohen/astra-w23-product `6263f64d0` · ProductCuts2752 at `1430b5574` and [ResourceLedger](ResourceLedger2752.md) · three empty-set equations with 110 timed names eliminated in S · AuditClosureChecks2752 1b0abbca1 | proof | — | @G1.4 | @G1.4 | @G1.4 | — |
+| 1.6.5.3 | Supply the same Narrow rank instance at both consumers and specialize the keygen argument | 1.6.5 | 4 | astra-w23 | low | S | [ClosureChecks](ClosureChecks2752.md) · bramcohen/astra-w23-product `6263f64d0` · ProductCuts2752 at `1430b5574` and [ResourceLedger](ResourceLedger2752.md) · two roots sharing Uniform2752FinalPProductRankSlicesAll in S · AuditClosureChecks2752 1b0abbca1 | proof | — | @G1.4 | @G1.4 | @G1.4 | — |
 | 1.6.6 | Apply the aligned table estimates outside isProductCell | 1.6 | 6 | astra-w23 | low | S | [Uniform2752FinalPProductAssemblyStore](../../src/Uniform2752FinalPProductAssemblyStore.lean) | proof | — | @G9.1 | @G9.1 | @G9.1 | — |
 | 1.6.6.1 | Aligned cell at load 1, width 16 uses the direct table bounds | 1.6.6 | 6 | astra-w23 | low | S | [Uniform2752FinalPProductAssemblyStore](../../src/Uniform2752FinalPProductAssemblyStore.lean) | proof | — | @G9.1.1 | @G9.1.1 | @G9.1.1 | — |
 | 1.6.6.1.1 | aligned_mean bounds the linear fee at load 1, width 16 | 1.6.6.1 | 6 | astra-w23 | low | S | [Uniform2752FinalPProductAssemblyStore](../../src/Uniform2752FinalPProductAssemblyStore.lean) | proof | — | @G9.1.1 | @G9.1.1 | @G9.1.1 | — |
@@ -978,7 +978,7 @@ for review and does not authorize spending margin.
 | 1.6.7.6 | Apply the supported cell guard fee | 1.6.7 | 6 | astra-w23 | low | S | [Uniform2752QuietHGVFinal](../../src/Uniform2752QuietHGVFinal.lean) | proof | — | @G9.2 | @G9.2 | @G9.2 | — |
 | 1.6.7.7 | Sum slot masses | 1.6.7 | 6 | astra-w23 | low | S | [Uniform2752QuietHGVFinal](../../src/Uniform2752QuietHGVFinal.lean) | proof | — | @G9.2 | @G9.2 | @G9.2 | — |
 | 1.7 | Specialize the three-input theorem after freeing the target name, given the three closed suppliers | 1 | 4 | astra-w23 | low | S | [RootWitness](RootWitness2752.md) · AuditRootWitness2752 at `d219d3aa2` | proof | — | @G9 | @G9 | @G9 | — |
-| 1.7.1 | Derive the exact closed target and containment of its axioms given closed suppliers, with the actual export check at 11.4.4.2 | 1.7 | 3 | astra-w23 | low | S | [ClosureChecks](ClosureChecks2752.md) · [RootWitness](RootWitness2752.md) and 11.4.4.2 · one target and three closed suppliers | proof | — | @G9 | @G9 | @G9 | — |
+| 1.7.1 | Derive the exact closed target and containment of its axioms given closed suppliers, with the actual export check at 11.4.4.2 | 1.7 | 4 | astra-w23 | low | S | [ClosureChecks](ClosureChecks2752.md) · [RootWitness](RootWitness2752.md) and 11.4.4.2 · one target and three closed suppliers · AuditClosureChecks2752 1b0abbca1 | proof | — | @G9 | @G9 | @G9 | — |
 
 ## 2. Physical cache and menu
 
