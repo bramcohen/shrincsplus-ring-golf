@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 568. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (403), 6 (7). Risk low (214), med (278), high (76).
+Total 571. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (406), 6 (7). Risk low (214), med (281), high (76).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -221,6 +221,8 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.5.9.5 | Use the attached route bound at the physical row in the relinked leaf builder | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 4750d1056 SignLogBuilderBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +27 B · attached route qualification 4750d1056 |
 | 7.5.9.6 | Compare the boot trace with the recorded calls at default transparency | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 8d836b54b SignLogIndexedBootProof2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +1 B · boot trace vs follow8 8d836b54b |
 | 7.5.9.7 | Resolve the paid decoder run against the physical Steps relation | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 8d836b54b SignLogRingCompared2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +55 B · paid steps vs follow8 8d836b54b |
+| 7.5.9.8 | Check installed tag, position and target on a symbolic state before applying the decoder | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 42e21e30f SignLogRingSeek2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +423 B · installed fields vs follow8 42e21e30f |
+| 7.5.9.9 | Qualify the bank read and match the zero offset at width 64 | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 42e21e30f SignLogWalkPoolBanks2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +12 B · pool reads vs follow8 42e21e30f |
 | 7.5.10 | Carry owner menu parameters across installation before specializing to the decoded state | 7.5 | 5 | w2 | high | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +758 B · proposed owner installation memory repair 66c62ad3f |
 | 7.5.10.1 | Identify the owner profile word with the height selected for the route | 7.5.10 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.10.2 | Check salt words before installing the cursor in the owner state | 7.5.10 | 5 | w2 | high | S | bramcohen/w2-a5-integrate 43f32c7bb SignLogOwnerSalt2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +272 B · salt installation repair vs follow4 43f32c7bb |
@@ -481,6 +483,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.8.5.6.5.1.4.4 | Preserve left.goodTotal in all three offer branches before projection | 7.8.5.6.5.1.4 | 4 | w2 | med | S | bramcohen/w2-a5-census 68603da1e SignerPhysicalCalls2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.5.1.4.5 | Use the handler owner equality and ownerCutKept for the empty retry tail through PC 0x8ce8 | 7.8.5.6.5.1.4 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 856776f5b SignLogA5OwnerCuts2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +22 B · handler rewrite with diagnostics 856776f5b |
 | 7.8.5.6.5.1.4.6 | Use the opening dispatch on a typed owner return during the empty packing trace | 7.8.5.6.5.1.4 | 5 | w2 | med | S | bramcohen/w2-a5-integrate e4561e5f0 SignLogA5Packed2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +37 B · packing dispatch qualification e4561e5f0 |
+| 7.8.5.6.5.1.4.7 | Specialize endpoint determinism to the log image at the installed dispatch | 7.8.5.6.5.1.4 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 42e21e30f SignLogA5OwnerCounters2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +414 B · dispatch endpoint vs follow8 42e21e30f |
 | 7.8.5.6.5.1.5 | Concatenate the issued lists on continuing failures and skips by induction on the counter | 7.8.5.6.5.1 | 4 | w2 | med | S | bramcohen/w2-a5-census 68603da1e SignerPhysicalCalls2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.6 | Apply the history filter with the bitmap, limits and log premises | 7.8.5.6 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapScan2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.6.7 | Identify the installed filter with selectPhys | 7.8.5.6 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogLoop2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
