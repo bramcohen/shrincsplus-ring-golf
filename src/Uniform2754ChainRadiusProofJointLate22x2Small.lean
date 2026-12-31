@@ -1,4 +1,4 @@
-import Uniform2754ChainWarmProofMiniLate
+import Uniform2754ChainWarmProofMiniGrid
 import Uniform2754ChainRadiusProofJointSpecial22
 namespace WarmMini.Tail.Late22x2Small
 set_option maxHeartbeats 100000000
