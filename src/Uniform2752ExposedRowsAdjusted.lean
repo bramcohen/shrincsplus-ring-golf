@@ -7,7 +7,7 @@ import VCVio.EvalDist.Expectation
 
 Addresses two open mathematical obligations on `docs/CHECKLIST.md` (lines 198 and 220), built
 entirely on the table-free (`buildable`) layer so `tools/build.py` and CI `lean-smoke` compile and
-axiom-check every theorem directly:
+check the axioms of every theorem directly:
 
 1. **`StepCensus2752.md` `1.1.1.9` (`1.1.1.9.1 .. 1.1.1.9.15`), `ReaderRowsPremiseAudit2752.md`, and
    `InstalledRowsPremise` (`CHECKLIST.md:198`, `UpperLaw.md:585-591`):**
