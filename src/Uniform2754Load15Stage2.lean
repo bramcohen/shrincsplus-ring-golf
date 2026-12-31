@@ -1,4 +1,5 @@
 import Uniform2754Load15Defs
+set_option debug.skipKernelTC false
 noncomputable section
 namespace Alias29.Integer.Recover.Load15
 set_option maxRecDepth 75000
