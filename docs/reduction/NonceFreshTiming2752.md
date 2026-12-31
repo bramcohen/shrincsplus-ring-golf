@@ -74,3 +74,16 @@ The three P-20261231T051304-primary-prof jobs passed at 476ba3f8db. All 147 axio
 Combined full CPU was 765.59 s versus 691.30 s unprofiled. This comparison includes run variability. Lean 4.33.1 Elab/Tactic/Decide.lean calls mkAuxLemma synchronously in doKernel. AddDecl.lean profiles checking when adding declarations. A single operation can contribute to nested timers. B009 accumulated more checking seconds than elapsed seconds. Do not add these timers or use them to infer a CPU share.
 
 Timing SHA256 dccebfcae22c4f6606469bb7e6de65f6a0fa5c74c4242188c2afe56b610fed19. NonceFreshKernel2752.py output 44b0392352f6ab226db884fad58b4694fb36ea05234d938e51b500b5558ce24f with all full controls and no skip probes. Increment e67789a642cb3d931330577350ebc47bcbd4238d1b91cdbe730e2b9684bf9c6c replaces previous snapshots with 86 additional exact matches over I16, 31.62 clipped seconds and 7837 unknowns. Exclude capsplit4, which failed with a memory exception in Uniform2752FinalPProductScalarCellsE at 16777461760 B and 1253.27 CPU s.
+
+## I14 import pair
+
+Both 052829 primary I14 jobs passed. The direct entries replaced the umbrella Mathlib import by Mathlib.Tactic and Mathlib.Data.Nat.Bitwise. Both clients kept identical source. All seven processes in each arm built fresh. Twelve emitted axiom reports matched by module and text. Pair script output SHA256 c949a5c85a17b8d190a297439e9305b78805af7fd635b2d556a72ea377398c65. Timing snapshot ec653a3bcd1ce4eb80c823b995477d7037f1d1feff91c55442110f8a6ffa53d6. Reproduce with the I14 command in Handoff_W22_2752.md.
+
+| Arm | User | System | CPU | Sum real | Max process RSS B |
+|---|---:|---:|---:|---:|---:|
+| Control 76bdfb28c | 19.76 | 33.25 | 53.01 | 140.82 | 5882593280 |
+| Treatment 5c40f162c | 11.44 | 15.96 | 27.40 | 115.38 | 2993356800 |
+
+W22.I14 | stage 2 | astra-w22 | high extrapolation risk | seven matched processes | 0 μG | +195 B | −25.61 CPU s.
+
+The five direct entries saved 18.82 CPU s and the unchanged MarkedTail and ReaderExchange clients saved 3.60 and 3.19 CPU s. The measured total saving exceeded the 3.71 s preregistered value by 21.90 s. Median paired RSS fell by 2889236480 B, slightly below the predicted 2913959936 B reduction. Four of the seven elapsed times increased. Keep the measured reduction specific to these launches. I15 overlaps this experiment.
