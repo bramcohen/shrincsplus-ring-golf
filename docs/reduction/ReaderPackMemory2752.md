@@ -134,3 +134,27 @@ leading low21 entry is WidthRun17B7Closed2752. On low28 the largest is
 Uniform2754Load20Stage1. The pilot has 38 merged helpers, all without
 measurements in this snapshot. The generator's default 4 GiB addition
 was checked on all 50 pilot rows. The pilot digest remains unchanged.
+
+## Cost of removing forecasts over 16 GiB
+
+With the provisional 4 GiB allowance, every source-matched member
+above 12 GiB raises a merged helper above 16 GiB. None of the
+individual measured members in this snapshot exceeds 16 GiB. Apply
+the same sealed-bin test to the entries below, holding profiles and
+order fixed and recomputing placement each time.
+
+| Scenario | Low21 entries | Low28 entries | Remaining helpers above 16 GiB (21 / 28) |
+|---|---:|---:|---:|
+| Cap three, solo bounds | 998 | 998 | 3 / 2 |
+| Also isolate only the largest member of each flagged helper | 1002 | 1001 | 3 / 2 |
+| Instead isolate all members above 12 GiB in addition to cap and bounds | 1039 | 1033 | 0 / 0 |
+| Default placement plus isolation of all members above 12 GiB | 1007 | 1004 | 0 / 0 |
+
+Low21 entries E284, E674 and E683 initially have leaders WidthRun17B7,
+Load18Stage6 and Load20Stage1. Isolating these exposes WidthRun21B7,
+Load18Stage8 and Load21Stage3 as the next leaders above the threshold.
+The low28 case has just the two Load leaders in each round. There
+are 41 and 35 exact members above 12 GiB respectively. These counts
+are an experiment with the existing planner. They give no lower bound
+for other placements. The case for measuring the three helpers is
+stronger than a claim that any one member accounts for their forecast.
