@@ -66,3 +66,18 @@ CPU times in seconds for the reference were 0.972040, 0.975108 and
 0.963675. The reduced version used 0.864186, 0.867656 and 0.857911.
 The median difference was about 0.108 Python CPU seconds per pass.
 The comparison excludes input preparation and all Lean work.
+
+## Small kernel comparison
+
+[InteriorTiming2752.py](scripts/InteriorTiming2752.py) emits 32 lines,
+1249 UTF-8 bytes, SHA256
+`9382dd1fa8c62bf25aed5386fa7c280829d888114b9df27bef1f8a3857dd4f2b`.
+One standalone file ran under lean -M 8000 with a memory watchdog.
+All twelve decide +kernel examples passed. For seeds 3 through 8,
+alternating which formula ran first on 512 synthetic positive cells,
+the three-product formula took 58, 59, 59, 57, 59, 53 ms and the
+one-or-two-product formula took 64, 62, 66, 60, 60, 59 ms.
+Medians were 58.5 and 61 ms respectively. Peak sampled RSS was
+450052096 bytes and total wall time was 3.372 s. These measurements
+include constructing the cells and reducing their sum modulo a prime.
+There is no evidence here for a Lean speedup on the actual recurrence.
