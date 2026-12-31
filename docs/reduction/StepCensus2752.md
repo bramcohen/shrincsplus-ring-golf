@@ -2,7 +2,7 @@
 
 **5088 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Milestone C reached. Working toward milestone D.** 344 steps at stages 0–3 still block it.
+**Milestone C reached. Working toward milestone D.** 337 steps at stages 0–3 still block it.
 
 **Run checks pending** 120 of 120 across 54 supplier and 66 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
@@ -10,7 +10,7 @@ The 4,968 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measu
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 0 | 344 |
+| Blocking steps | 0 | 0 | 0 | 337 |
 
 ## Resource totals
 
@@ -67,9 +67,9 @@ are targets. Observations from the same run are shared across checks.
 | 0 | Unresolved stub | 0 | 0 | 0 |
 | 1 | Approach known | 0 | 0 | 0 |
 | 2 | Estimate or numbers checked | 0 | 120 | 120 |
-| 3 | Paper written | 344 | 0 | 344 |
+| 3 | Paper written | 337 | 0 | 337 |
 | 4 | Paper audited | 2410 | 0 | 2410 |
-| 5 | Lean written | 1425 | 0 | 1425 |
+| 5 | Lean written | 1432 | 0 | 1432 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
 | Risk of restatement | Steps |
@@ -92,7 +92,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 5. Nonce, injection and verifier release | 672 | 0 | 218 | 4 | 2 | 500 |
 | 6. Retained, interior and late bills | 719 | 0 | 73 | 272 | 43 | 350 |
 | 7. Image and signer | 520 | 0 | 376 | 7 | 50 | 396 |
-| 8. Payment and ring read | 154 | 0 | 83 | 0 | 7 | 125 |
+| 8. Payment and ring read | 154 | 0 | 90 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
 | 10. Source size | 230 | 0 | 7 | 0 | 1 | 201 |
 | 11. Checking time | 219 | 0 | 3 | 0 | 4 | 196 |
@@ -4486,13 +4486,13 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 8.3.2.1 | Use firstSeeksLogged to keep the stamped descent | 8.3.2 | 5 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingReadSeek2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.3.2.2 | Extract the same Front for the read and the loop | 8.3.2 | 5 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingReadSeek2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.3.2.3 | Apply RowRead.fromLog before forgetting the saved writes | 8.3.2 | 5 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingReadSeek2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.3.2.3.1 | Read active and opposite column indices modulo 2049 | 8.3.2.3 | 3 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingRead2752.md | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.3.2.3.2 | Use the selected serial tag to identify each saved triple | 8.3.2.3 | 3 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingRead2752.md | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.3.2.3.3 | Exclude overwrites by other serial steps and columns | 8.3.2.3 | 3 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingRead2752.md | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.3.2.3.4 | Complete the active guard and opposite label at row 45 | 8.3.2.3 | 3 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingRead2752.md | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.3.2.3.5 | Transport the ordered children through the parent equation | 8.3.2.3 | 3 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingRead2752.md | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.3.2.3.6 | Descend to the row 2 pair | 8.3.2.3 | 3 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingRead2752.md | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
-| 8.3.2.3.7 | Preserve the pair through copy, clear and seek frames | 8.3.2.3 | 3 | W12 | low | S | bramcohen/w12-ring-rows `c3cdfcf8e` SignLogRingRead2752.md | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.3.2.3.1 | Read active and opposite column indices modulo 2049 | 8.3.2.3 | 5 | W12 | low | S | bramcohen/w12-ring-rows c3cdfcf8e SignLogRingReadRoute2752.lean · [RingStage2752](RingStage2752.md) 2448c5648 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.3.2.3.2 | Use the selected serial tag to identify each saved triple | 8.3.2.3 | 5 | W12 | low | S | bramcohen/w12-ring-rows c3cdfcf8e SignLogRingReadStep2752.lean · [RingStage2752](RingStage2752.md) 2448c5648 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.3.2.3.3 | Exclude overwrites by other serial steps and columns | 8.3.2.3 | 5 | W12 | low | S | bramcohen/w12-ring-rows c3cdfcf8e SignLogRingReadLine2752.lean · [RingStage2752](RingStage2752.md) 2448c5648 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.3.2.3.4 | Complete the active guard and opposite label at row 45 | 8.3.2.3 | 5 | W12 | low | S | bramcohen/w12-ring-rows c3cdfcf8e SignLogRingReadBoundary2752.lean · [RingStage2752](RingStage2752.md) 2448c5648 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.3.2.3.5 | Transport the ordered children through the parent equation | 8.3.2.3 | 5 | W12 | low | S | bramcohen/w12-ring-rows c3cdfcf8e SignLogRingReadDescent2752.lean · [RingStage2752](RingStage2752.md) 2448c5648 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.3.2.3.6 | Descend to the row 2 pair | 8.3.2.3 | 5 | W12 | low | S | bramcohen/w12-ring-rows c3cdfcf8e SignLogRingReadRun2752.lean · [RingStage2752](RingStage2752.md) 2448c5648 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
+| 8.3.2.3.7 | Preserve the pair through copy, clear and seek frames | 8.3.2.3 | 5 | W12 | low | S | bramcohen/w12-ring-rows c3cdfcf8e SignLogRingReadCopy2752.lean · [RingStage2752](RingStage2752.md) 2448c5648 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.3.3 | Keep OrdinaryRows and the receipt budget through owner progress | 8.3 | 5 | W12 | low | S | bramcohen/w12-r9a-exclusion `608184ede` R9aPaymentInduct2752 | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.3.3.1 | Use Front at the exact seek endpoints | 8.3.3 | 5 | W12 | low | S | 608184ede firstSeeksWithRows in R9aPaymentSplit2752.ringSplit | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
 | 8.3.3.2 | Supply OrdinaryRows at the same first state | 8.3.3 | 5 | W12 | low | S | 608184ede firstSeeksWithRows in R9aPaymentSplit2752.ringSplit | proof | — | @G3.4 | @G3.4 | @G3.4 | — |
@@ -5337,7 +5337,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 348 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 350 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5693,3 +5693,5 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W17.AS5 | Area stride 5 after A60 only · select one stride | spend | 4.439 | 4000 | −340.897256 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill |
 | W17.AS30 | Area stride 30 after A60 only · select one stride | spend | 28.69 | 4000 | −660.904458 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill |
 | W17.AS150 | Area stride 150 after A60 only · select one stride | spend | 146.625 | 4000 | −899.328062 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill |
+| W19.28 | SmallV packed wide dot table instead of W19.25 | neutral | 0 | 21000 | 0 | high | proposed | W19 · ReaderSmallPackedMoments2752 553e186e3 |
+| W22.T20 | Isolate FullLow shapes and four ScalarCells bundles · 375 launches, partial span only | neutral | 0 | 16000 | 103.4 | high | proposed | W22 · NonceTimeSpan2752 86febb2f9 |
