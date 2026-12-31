@@ -128,3 +128,172 @@ there, use Search.carry to supply the final HandedAt, then package
 low and this handoff into RingCut. The last second projection is
 the required carry equality. This uses three right searches and
 requires no success hypothesis on the right.
+
+## 6. Retaining the selected top trees
+
+The pair of root words loses the path when equal values have different
+children. Retain the **Tree** pair produced by fullPass before taking
+scanFull.pair. Use Top.Mem.SignerHeap, the opens of SignLogHT3HeapPath2752,
+Top and Alias29.Images.FieldTree. Use the following recursive predicate,
+with half from Top2752ScanRep and ptr from Signer.SaveTop.
+
+~~~lean
+def atTree (s : MachineState) (j : ℕ) (p : Word) : Tree → Prop
+  | .low v k n =>
+    j = k ∧ 412 ≤ j ∧ j < 824 ∧
+    s.getMem p = nodeLo0 v ∧ s.getMem (p+8) = nodeLo1 v ∧
+    half s (p+16) 0 = n
+  | .up v k a b =>
+    j = k ∧ 2 ≤ j ∧ j < 412 ∧
+    s.getMem p = nodeLo0 v ∧ s.getMem (p+8) = nodeLo1 v ∧
+    atTree s (2*j) (Signer.SaveTop.ptr (s.getMem (p+16)) 0) a ∧
+    atTree s (2*j+1) (Signer.SaveTop.ptr (s.getMem (p+16)) 1) b
+
+def atPair (s : MachineState) (a : Tree × Tree) : Prop :=
+  atTree s 2 (s.getReg .x17) a.1 ∧ atTree s 3 (s.getReg .x18) a.2
+
+theorem atPick {s : MachineState} {S : Shape} {z : St} {i : ℕ}
+    (wf : Wf S) (rep : Rep s S z) (ix : Indexed S z) (hi : i < z.es.length) :
+    atTree s S.top (slotAt S.top i) (pick S z i)
+
+theorem atPickH {s : MachineState} {H : Heap} {j i f : ℕ}
+    (store : Store s H) (links : Links H) (lo : 2 ≤ j) (hi : j < 824)
+    (room : 412 ≤ j * 2^f) (valid : i < (H j).es.length) :
+    atTree s j (slotAt j i) (pickH H f j i)
+~~~
+
+For atPick induct on S generalizing z and i. Incompatible constructors
+are excluded by Rep. Put e = z.es[i]. Rewrite getD by hi, including
+the one inside St.at'. At a tip the three memory equalities are
+Node.slots i hi projected to lo, hi and left, since tipLR i e = (i,0).
+At a join use the same first two projections. The other projections
+give the two child addresses as naturals by joinLR. Convert each
+to a Word equality by BitVec.eq_of_toNat_eq and zero extension of
+the 32-bit extract, as in link_word of SignLogHT3HeapStore2752.
+The Indexed bound at e gives PairOk, hence valid indices e.li and
+e.ri. Use the two recursive hypotheses on the child Rep and Indexed
+proofs, rewriting their tops by Wf.
+
+For atPickH induct on f generalizing j and i. At zero room forces
+a tip. At positive f split at 412. In either tip case Store at j
+gives the same tipLR equations as above. Below 412 it gives joinLR,
+and Links at e gives both child bounds. For either b < 2,
+2 ≤ 2*j+b < 824 and (2*j+b)*2^f ≥ j*2^(f+1). Apply the two
+induction hypotheses. In both theorems reindex the Slot only after
+rewriting the actual list read. A default entry is never used.
+Also atTree transfers along equality of memory by structural
+induction, rewriting each ptr before descending. Consequently atPair
+transfers given the same memory and the two register equalities.
+
+### First pass and recovery
+
+Strengthen SignLogHT3HeapFirst2752.Extra in its picked branch by
+conjoining atPair t (a,c). In root_indexed after runFill keep ix
+(HalfIndexed for y). The two retry branches have unchanged goals.
+In the picked branch the rewrite d identifies both trees with
+pick at the heads p.1 and p.2. Apply atPick with root_kids.wl,
+h.left, ix.1, p1 and with root_kids.wr, h.right, ix.2.1, p2.
+Rewrite the two tops to 2,3 using root_kids.tl,tr. The equations
+t17 and t18 give the slotAt pointers. The final setPC changes
+neither register nor memory. Specialize as in first_indexed.
+
+Strengthen SignLogHT3HeapOffer2752.Offer and Exit with
+∀ a, o = some a → atPair t a. For State.offer the miss is vacuous.
+On success the head computed by first_head selects the two use
+entries at the indices of pair.first. For each side rewrite getD
+by its index bound and apply Kid.idx to the list membership of
+that entry. This is a valid index into es. Apply atPickH with
+store_final v.finished, v.links and f = 9 at 2 and 3, since
+2 * 512 ≥ 412. Transfer along kept.mem and use the register
+equations pair.left.trans (lay.left i hi) and the corresponding
+right equation, as in selected. Finish with Offer.finish using
+out.mem and out.regs at x17,x18. These are also exactly the
+transfers needed for the first pass offer.
+
+Use these strengthened results in SignLogHT3HeapWalk2752.root_exit,
+recovery and walk. Project old fields anywhere an earlier result
+is required. The first pass success now supplies both access and
+atPair. The retry still supplies HalfIndexed to retry_start and
+State.down already supplies Links. The postcondition alone changes.
+There are no new machine steps, hash calls or retained signature bytes.
+
+## 7. Identifying the actual saved path
+
+~~~lean
+theorem selectedTop (x : Paid) {a : Tree × Tree}
+    (got : evalWithAnswerFn x.h (fullPass (inputLeaves x.h x.sk)) = some a) :
+    ∃ t, LogCap.BootProof.Returned x.sk x.m x.h x.roots t ∧ atPair t a
+~~~
+
+Follow returned_path in SignLogHT3HeapPath2752 using
+(signer_seek x.sk x.m x.h).arrival and strengthened walk with
+top_blocks matched_blocks and top_call top_call_code. Use top_path
+with code_length and Exit.pc, then append this path to the arrival.
+The resulting Path has a LivePath, observed prefix and trace on
+the concatenated lists. Exit now gives atPair by got. Exit.success
+with x.top gives hit, pair, chosen and Front. For the length use
+the following argument to avoid assuming a separate FixedSegment.
+
+Induction on LivePath gives a Prefix at returnedPC. At refl use
+Prefix.refl. At step or hash prepend Prefix.ordinary or Prefix.hash
+using the constructor's inequality against 0x1010 and its instruction
+data, rewriting n+1 as 1+n. If the length is n, take the length k
+from pricedReturn in SignLogA5JointReturn2752. Apply dualTrace to
+its firstCut prefix and take the returnedPC component. Both finish
+at returnedPC by Exit.pc and the WalkReturn pc field respectively.
+Prefix.finish at common fuel n+k and congrArg Prod.snd give n = k
+as in agreementFromPrefix. Thus n ≤ 4118992405 ≤ 4416094483.
+Use calls_root for the trace and top_of_front followed by
+Returned.of_top_back as in SignLogHT3LeafReturned2752. This proves
+selectedTop.
+
+The original x.returned.trace only excludes the two later boot
+stops. We do not infer equality of its tree state from those
+prefixes. Instead use Returned.boot for each Returned. Both
+BootFrame.path proofs have the very same second argument
+(evalWithAnswerFn x.h (bothRun x.sk x.m)).1. For every i in
+[2,824), apply saved at i on both and compose low and high
+through this common state. This gives equality of the two words
+at their respective SaveTop.source pointers. At i ≥ 412 compose
+leaf too for +16. Use the same comparison through x.tree to
+(lx.hit.saved x.scan.carry.path).saved i. Thus at the launch the
+copied low and high words and the leaf nonce word equal the ones
+read from the selectedTop witness.
+
+## 8. Comparing the top targets
+
+~~~lean
+theorem targetAcross {x y : Paid} {d w e f : MachineState} {a : Tree × Tree}
+    (lx : Launch x d w) (ly : Launch y e f) (place : x.p = y.p)
+    (gx : evalWithAnswerFn x.h (fullPass (inputLeaves x.h x.sk)) = some a)
+    (gy : evalWithAnswerFn y.h (fullPass (inputLeaves y.h y.sk)) = some a) :
+    w.getMem 0x18f0 = f.getMem 0x18f0
+~~~
+
+Take the two selectedTop witnesses s,t. For every 2 ≤ i < 824
+there exists a common subtree b with atTree on both sides at i
+and the respective SaveTop.source pointers. By strong induction
+at 2,3 use atPair. At i ≥ 4 recurse at i/2, which lies in [2,412).
+The subtree cannot be low by the bound in atTree. Choose the left
+child for even i and the right for odd i. The two pointer expressions
+are exactly SaveTop.source by its defining recursive equation.
+This proves the claim. Project low and high in either constructor,
+and for i ≥ 412 project the nonce index by half as well.
+
+Transport these two words to d,e by §7. Rewrite both launch.top.target
+equations and place, use HT3.sibling_bounds at depth zero and unfold
+HT3.label. At this sibling the two input words to HT3.value agree.
+This proves targetAcross. The argument also gives equality of every
+other saved HT3 sibling label and of HT3.nonceValue at the same
+row, since HT3.leaf_bounds places its index in [412,824). It needs
+no equality of secret keys once gx,gy are available.
+
+For ringAcrossOfTarget of §1 the extra premise can now be dropped.
+SignerHeap.answer_root x.top supplies gx. By qall_leaves_common and
+LostBound.eval_eq_of_qall, same on common.1 and key give equal
+inputLeaves. On the common triple list use scan_queries scan_common
+and the same eval lemma for fullPass. This gives gy including the
+actual selected trees, before any narrowing. Apply targetAcross and
+then ringAcrossOfTarget. This establishes the fixed-key ringAcross
+of ReaderLookupSupport2752. In the different-key application the
+two fullPass hypotheses still have to come from the upper supplier.
