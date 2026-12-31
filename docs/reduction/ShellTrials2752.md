@@ -84,3 +84,32 @@ before. This is beta reduction of PhysicalRows.search and cap_input.
 It retires the duplicated CapSearch quantification, leaving packet_mem,
 CapLocal, CapReached and all bounds intact. Both the snapshot provider
 and cap modules are billed to machine correctness in this allocation.
+
+## Measurement on the hand sources
+
+| Interface | Smaller boundary | Raw B saved | Full-plan interpretation | μG |
+|---|---|---:|---|---:|
+| Population and both physical readers | grid_path and preparedReader | 22,984 + 4,632 | 20,756 planned B for two complete files, wrapper savings unpriced | 0 |
+| reassemble | normalized on the same filter | 1,338 | Part of Normalized, already discounted | 0 |
+| snapshotOfReturned | Keep one snapshot with both proofs | 0 | Machine provider unchanged | 0 |
+| CapReached | PhysicalRows.input | 983 | Program correctness, outside shell | 0 |
+
+The first two rows give **28,954 raw B** in the shell. Of these, 22,984
+come from whole files priced at 13,063 and 7,693 B in the full ledger.
+The remainder is a raw trial only. The last change drops 1,447 B in
+Active and adds 464 in Physical. Allow for restoring caller arguments
+if required. None of these reductions is booked against FullRoute.
+The 445 kB sensitivity in RoleComparison is unsupported by these four
+trials. In particular one cannot remove all 64,270 planned B of
+SignLogCapNondraw just by hiding the intermediate reached predicate.
+
+Run `python3 -I -B docs/reduction/scripts/ShellTrials2752.py DIR/hand-src`
+with the RoleComparison snapshot. Optionally pass a fresh directory for
+the five proposed replacements. Two other modules are omitted. The
+ten-line report has SHA256
+`869fefc78bee3c4d0e02aa0408dfe72c5dd62c79732e55967d2dc5da216eba8b`.
+The sorted module name, NUL, replacement text, NUL records including
+empty omissions have SHA256
+`cfb11a8a82e12b882b83ca283f03bbc5bc4ad355d2449eaf8975ed63c4476901`.
+This measures source transformations before kernel checks, graph pruning
+and packing. The program files require the archived graph.
