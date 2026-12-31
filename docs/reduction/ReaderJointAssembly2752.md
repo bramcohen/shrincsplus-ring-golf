@@ -166,3 +166,30 @@ the four calculations from the same full mean. Applying the
 overlay involution inside the fibre of a particular observed
 tag would require invariance the construction does not claim.
 The assembly adds zero incremental μG to the child bills.
+
+## 4. Audit of ReadoutBefore2752
+
+Pass on bramcohen/astra-w23-census b629c488f, against PoolReadout
+at bramcohen/astra-w22-nonce 8410d0eee. The two components of
+Draw.free are pointwise and unrestricted, including on the complement
+of the plan domain. At fixed i,j take its witness ρ. In Lean the
+arguments for physicalOfPool are the equivalence
+ρ.symm.trans (u.pool i j) and two equations. For each w take
+h (ρ.symm w) and simplify only Equiv.apply_symm_apply in that pair
+of equalities. Transitivity of its first component with u.last
+(ρ.symm w) i j works by unfolding source and Equiv.trans_apply.
+Transitivity of the second with u.coins (ρ.symm w) i j works by
+Equiv.trans_apply. This type of readout includes the same fallback
+on both sides of the free exchange. A conditional coins equation
+restricted to retained points would leave physicalOfPool.privateCoin
+unproved.
+
+The choice of ρ can depend on i,j. Draw.transfer quantifies over
+i,j and then over the reward, and its second premise has the same
+column quantification. For the first premise eliminate the Nonempty
+in the equality goal and apply Draw.physical. For the second premise
+use Draw.free directly. Thus neither a joint permutation across all
+columns nor a change of variables inside the tagged posterior is
+required. This check assumes the readout, freeData, inhabited finite
+replicas and the separate domain, completeness and footprint facts
+of Draw.transfer. It supplies no new bound on their construction.
