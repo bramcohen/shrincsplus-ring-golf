@@ -29,7 +29,7 @@ theorem PlainRun.run {q : ChainDigit.Address} (f : PlainRun h q st n x z) :
     rw [ChainDigit.ideal,evalWithAnswerFn_pure]
     exact f
   | succ n ih =>
-    rw [PlainRun] at f
+    change PlainRun h q (st+1) n (ChainDigit.advance (h (q.query st x))) z at f
     rw [ChainDigit.ideal,evalWithAnswerFn_bind,evalWithAnswerFn_hQuery]
     exact ih f
 
@@ -63,7 +63,8 @@ theorem Filled.run {q : FoldRound.Address} (f : Filled h l i Y q st n x z)
     rw [Absorb.ideal_zero]
     exact f
   | succ n ih =>
-    rw [Filled] at f
+    change Filled h l i Y q (st+1) n
+      (FoldRound.result (h (Absorb.query l i Y q st n x))) z at f
     rw [Absorb.ideal_step,Absorb.query,e.pair n]
     exact ih f
 
