@@ -1,5 +1,8 @@
 # Per-process headroom and partial proof timings at 20 GiB
 
+**Peak update.** Withdraw the memory feasibility inference. See
+[WholePressure2752](WholePressure2752.md) for omitted observations.
+
 | ID | Stage | Owner | Evidence | μG | B | CPU s |
 |---|---|---|---|---:|---:|---:|
 | WPS378 | 2 high | astra-w20 | WholeSpan2752.py 13 MiB | 0 | +59392 | −1306.60 |

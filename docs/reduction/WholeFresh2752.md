@@ -1,5 +1,8 @@
 # Updated peak evidence disqualifies the old WB360 and WB378 schedules
 
+**Peak update.** Withdraw the memory feasibility inference. See
+[WholePressure2752](WholePressure2752.md) for omitted observations.
+
 | ID | Stage | Owner | Evidence | μG | B | CPU s |
 |---|---|---|---|---:|---:|---:|
 | WF364 | graph refresh, high | astra-w20 | WholeFresh2752 and WholeBundles2752 --update | 0 | +59392 | −1438.20 |

@@ -1,5 +1,8 @@
 # Scheduling projected sources with 4 GiB reserved on a 24 GiB host
 
+**Peak update.** Withdraw the memory feasibility inference. See
+[WholePressure2752](WholePressure2752.md) for omitted observations.
+
 | ID | Stage | Owner | Evidence | μG | B | CPU s |
 |---|---|---|---|---:|---:|---:|
 | WPP384 | graph, high | astra-w20 | WholeBundles2752.py --packed | 0 | +59392 | −1250.20 |
