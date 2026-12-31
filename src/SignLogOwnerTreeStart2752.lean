@@ -45,7 +45,7 @@ private theorem outside (s : MachineState) (a : Word) (ha : OutsideTree a) :
   simp only [List.mem_cons,List.not_mem_nil,or_false] at h
   rcases h with e|e|e|e <;> rw [e]
   · exact ha.1
-  all_goals rintro rfl; exact absurd ha.2.1 (by decide)
+  all_goals rintro rfl; exact absurd ha.2.1 (by simp only [Addr.eval]; decide)
 
 def Beyond (a : Word) := a.toNat < 0x104000 ∨ 0x800200 ≤ a.toNat
 
@@ -65,8 +65,9 @@ theorem installedHead (nodes : Nodes (caps h) 1 0x104000 s) (j : Nat) (hj : j < 
 theorem installedSlot (nodes : Nodes (caps h) 1 0x104000 s) (j : Nat) (hj : j < 2)
     (i : Nat) (hi : i < 64) :
     (LogHeads.slot (headPtr s (2+j)) i).toNat < 0x800000 := by
-  rw [LogHeads.slot,BitVec.toNat_add,installedHead nodes j hj,BitVec.toNat_ofNat]
-  omega
+  rw [LogHeads.slot,BitVec.toNat_add,installedHead nodes j hj,BitVec.toNat_ofNat,
+    Nat.mod_eq_of_lt (show 8*i < 2^64 by omega)]
+  exact lt_of_le_of_lt (Nat.mod_le _ _) (by omega)
 
 structure Ready (h : Height) (s t : MachineState) : Prop where
   seek : Seeking h t
