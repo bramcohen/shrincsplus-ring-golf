@@ -17,4 +17,4 @@ for k, cap in ceilings.items():
 assert len(rows) == 1310 and sum(rows.values()) == 1246076
 delta = sum(rows.values()) - sum(ceilings.values())
 print("total", len(rows), sum(rows.values()), sum(ceilings.values()), delta)
-print("scenario", 40485259 - delta, 40485259 - delta - 2**25)
+print("scenario", 40107477 - delta, 40107477 - delta - 2**25)
