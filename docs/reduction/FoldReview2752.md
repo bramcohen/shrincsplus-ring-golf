@@ -5,10 +5,10 @@ standalone candidates. This evaluation grants no build or ledger credit.
 
 | Module | Intended replacement | Bytes or CPU saved | Δ μG | Verdict |
 |---|---|---:|---:|---|
-| Uniform2752RetainMajorant | Full tag triple in the natural Walk | 64 to 8 tags for three occupied ages, +36,319 B standalone, no measured Lean saving | Reprice with RefinedGate below | Use the state projection, adapt the walk |
+| Uniform2752RetainMajorant | Full tag triple in the natural Walk | 64 to 8 tags for three occupied ages, +36,319 B standalone, no measured Lean saving | +33.157333101 at q=16–28 | Keep full tags unless funded |
 | Uniform2752SignSheet15 | Signing quote powers and 15-level numeric witness | 0 B currently, even removing a 5,663 B table for 40,457 B costs 34,794 B | 0 | Extract the numeric certificate at the existing Sheet |
-| Uniform2752HM1Balance | Interior prefixes and Walk repeated pushes | 0 s booked, +16,903 B. Walk sample saved 4.33 Python CPU s at q=15 | 0 for exact pushes, Interior unproved | Take the push identity if needed, reject the proposed Interior inference |
-| Uniform2752ExposedRowsAdjusted | RowsPremiseSchema in exposed resampling | 0 B credited, +28,392 B standalone | 0 | Adopt the installed requirement with fixed exposure, keep it through consumption |
+| Uniform2752HM1Balance | Interior prefixes and Walk repeated pushes | 0 s booked, +16,903 B. Walk sample saved 4.33 Python CPU s at q=15 | 0 for exact pushes and replayed pair ceilings | Use [ordered pooling](InteriorPool2752.md) for the joint bill |
+| Uniform2752ExposedRowsAdjusted | RowsPremiseSchema in exposed resampling | 0 B credited, +28,392 B standalone | 0 | Reject the universal installed requirement, check supported fibers |
 
 ## Retained walk
 
@@ -47,6 +47,37 @@ spares and the ordinary width ceilings. At q=6 it gives 297565
 against 232209 and at q=12 it gives 741831515 against 599609169,
 in billionths of a μG. Compare prices before adding the unchanged
 paid low-load allowance.
+
+### Corrected tail replay
+
+At loads 16 through 28 the 39 projected width ceilings sum to
+**139.026279329 μG**, a ratio of 1.3131922465 to baseline.
+Leaving every lower load unchanged gives 146.622030512 μG for
+6–28 and **148.004550080 μG** including the paid loads 3–5.
+The extra 33.157333101 μG needs independent funding.
+
+| Load | Full | Projected | Increase |
+|---:|---:|---:|---:|
+| 16 | 4,577,893,331 | 5,684,368,584 | 1,106,475,253 |
+| 17 | 5,852,787,859 | 7,306,525,544 | 1,453,737,685 |
+| 18 | 7,267,472,297 | 9,142,196,622 | 1,874,724,325 |
+| 19 | 8,447,677,820 | 10,802,211,439 | 2,354,533,619 |
+| 20 | 9,528,364,816 | 12,196,011,949 | 2,667,647,133 |
+| 21 | 10,463,003,838 | 13,824,023,756 | 3,361,019,918 |
+| 22 | 10,651,948,268 | 13,921,506,137 | 3,269,557,869 |
+| 23 | 9,743,584,476 | 12,675,781,648 | 2,932,197,172 |
+| 24 | 9,469,675,749 | 12,757,284,140 | 3,287,608,391 |
+| 25 | 9,009,925,063 | 12,258,178,916 | 3,248,253,853 |
+| 26 | 6,951,793,842 | 9,094,293,567 | 2,142,499,725 |
+| 27 | 7,952,519,518 | 11,158,782,942 | 3,206,263,424 |
+| 28 | 5,952,299,351 | 8,205,114,085 | 2,252,814,734 |
+
+Units are billionths of a μG. Recomputing the width prices from
+all 39 raw pairs reproduced the integers. The 13 walk lines in
+ascending order, each terminated by LF, have SHA-256
+`834fd5cfe3063c094a4c3b2cefa90d55e06af928edff6b8619c7cebcd4b2b26d`.
+A fresh run through the published --input interface at 17 also
+matched its line byte for byte.
 
 ## Signing
 
@@ -88,6 +119,13 @@ process measured 11.97 versus 7.64 CPU seconds. This excludes Lean
 and the remainder of the Walk.
 
 ## Exposed rows
+
+For the actual installation see [InstalledRowsTest](InstalledRowsTest2752.md).
+Refilling from the same answer table recovers any y, so the requested
+universal factorization forces key independence at fixed y. Use the
+[supported fiber criterion](PhysicalRows2752.md) with the physical
+observation and joint law. The following abstract test by itself
+cannot justify adoption.
 
 Fix install and exposed at the intended experiment before asking for
 the installed premise. For a constant installation, one raw Boolean,

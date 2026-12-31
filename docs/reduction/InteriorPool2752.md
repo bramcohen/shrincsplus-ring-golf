@@ -123,3 +123,18 @@ target. For the tighter pair caps use `--strict` without load arguments,
 which uses Cheap.terminal(g, False) at both guards and Cheap.blend as
 in InteriorStrictPairs2752 at ee78985fa. That mode checks the two
 integer ceilings of each pair against the corresponding joint cap.
+
+## Strict grid result
+
+The full --strict replay passed 631 groups and 9,704 cases. All 75
+pair ceilings were identical between pooled and separate evaluation.
+Six equalled their table caps and 69 were strictly smaller. The sum
+was 2,220,522,489 ticks on both sides against 2,220,768,243 in
+[InteriorJointClosure](InteriorJointClosure2752.md). With 3,752,528
+spill ticks this gives 2,224,275,017 ticks (about 2121.233956 μG),
+leaving 14,959,031 ticks under 2135.5 μG at unit share. The difference
+of 245,754 ticks to the table is present before pooling and cannot
+be counted as a pooling saving. This is a numerical check. The
+physical link and the formal group certificates are still needed.
+SHA-256 of 709 LF-terminated output lines is
+`ad9fff8e7c42fa8a36a4081cf5b3e130b6e33e2d8ef52327f88f2283d1f201d4`.
