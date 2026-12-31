@@ -60,6 +60,9 @@ name = "Uniform2754"
 srcDir = "src"
 roots = ["Uniform2754Roots"]
 globs = [
+  "Uniform2752InteriorRoundedLists",
+  "Uniform2752InteriorRoundedRows",
+  "Uniform2752InteriorJointRecur",
   "Uniform2752InteriorNaturalRoom",
   "Uniform2752InteriorJointPool",
   "Uniform2752InteriorTraceMenu",
