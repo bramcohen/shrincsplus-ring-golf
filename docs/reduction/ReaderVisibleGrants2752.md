@@ -254,3 +254,79 @@ by ReaderMiddleProbe2752 §3. No ambient slot outside the image
 needs a coordinate of the smaller box. This proves the adjacent
 comparison required by partial_eM conditional on the physical
 hypotheses above.
+
+## 6. From the accepted word to the two sends
+
+Work in Uniform2752.Digest.Payment with the installed parameter
+of R9aPaymentPlace2752. Open Alias29.U2752.Verifier and
+Short2755.Primary.RootGame.Alias29. The following strengthens
+the first projection used by read_pick.
+
+```lean
+theorem read_ticket (a : Accepted) :
+    Draw2754P.read installed a.val.toFin =
+      (RingDigits.positions a, RingDigits.routeOf a, RingDigits.rankOf a)
+
+theorem first_cuts (a : Accepted) (j : ℕ) (hj : j < 2) :
+    Event.digits (RingDigits.routeOf a, RingDigits.rankOf a) j =
+      Forward.value a j
+```
+
+For read_ticket unfold read and use dif_pos with a.property,
+as in picked. For the first projection use layout_eq a.val
+a.property. Both remaining projections are definitional.
+More explicitly, after parsing write the low fields as
+(x,y,b,c,r), top fields as (d,e,u,v,z), split field as
+(h,i), and remaining fields as j,s,t. Both permutations retain
+r and send (u,v,s,t,z) through ranks.symm. DigestP.order and
+the installed packet have different dependent labels on the
+rectangle, but neither alters r or these ranks. Prod.ext twice
+therefore suffices, with reflexivity on route and rank separately.
+The point in grantHide is installed by extensionality on h and T
+as in read_pick. Given the concrete pick of §1, its acceptance
+proof gives this same a by Subtype.ext on the 256-bit word.
+The first projection is the picked p by read_pick.
+
+For first_cuts split j into zero and one by hj. Expand digits,
+Paths.ordinary, Paths.splitRanks and Paths.digitAt. In both
+cases the vector uses index zero, so by Paths.vector and lookup
+the left side is Alphabet.digit of Alphabet.word Alphabet.top
+(Alphabet.decode (RingDigits.rankOf a)).1.val at j. Unfold
+Forward.value and RingDigits.digit. The branch j = 46 is false
+and symbol at zero gives the identical expression. These are
+two reflexivity checks after substituting j. No assertion about
+the guard alphabet is needed.
+
+Let b be the ticket in read_ticket and k = Census.tier p.
+Then (Event.owner k b).val = Forward.seed a. To see this,
+split at 960 and 312 in the two coordinates of positions a.
+By multiplicity, rawMass, Census.label the four cases give
+745,820,820,828 and hence tiers 0,1,1,2. Event.width is
+16,32,32,64 respectively, precisely two to the power of
+Forward.depth by Fields.height. Both seeds reduce to the
+same remainder of b.1.1.val. Retained.rowSeed thus identifies
+the actual row o. Also Event.turn b j is decide of
+Forward.direction (Forward.route a) j = 1 by definition.
+At j = 0,1 apply the two byte equations from Retained.menuTurns
+or its restricted copy proof in NonceOwnerMenu2752 f6c10d262.
+BitVec.toNat_injective and the unchanged tip bytes give exactly
+the Row.side booleans u,v. Apply Retained.menuDegrees and
+first_cuts for the degrees.
+
+After successful packing the new ticket subtype contains b by
+§1. Use that subtype element in the primitive mate alternative
+of Grant at depth one. Unfold tapes, path and step. At j = 0
+the site value is 2*o+(!u).toNat. At j = 1 it is
+4*o+2*u.toNat+(!v).toNat. The reductions modulo 2049 are
+identities because o < 64 and each bit is below two. The degrees
+are Forward.value a 0 and Forward.value a 1 by mateDeg and
+first_cuts. These sites index precisely the opposite half and
+the opposite quarter of the chosen half in the common-rank
+calculation of NonceOwnerMenu2752. In particular the first
+turn in the second expression is **not** complemented. Supply
+the site itself for the Fin 2049 witness in grantHide. A half
+cut of zero uses the fixed endpoint and needs no variable.
+Every other such cut is released by this witness, including
+a quarter cut of zero. This proves the two middle send tests
+for a required receipt. For a defaulted route retain the index
+test of §2 before ever reading either mark.
