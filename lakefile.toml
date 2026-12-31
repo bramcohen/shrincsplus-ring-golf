@@ -5397,6 +5397,7 @@ globs = [
   "SignLogOwnerInventory2752",
   "SignLogOwnerIsolated2752",
   "SignLogOwnerIssue2752",
+  "SignLogOwnerJump2752",
   "SignLogOwnerJumpCode2752",
   "SignLogOwnerLayout2752",
   "SignLogOwnerLive2752",
