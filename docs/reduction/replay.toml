@@ -2256,3 +2256,7 @@ sha256 = "8b87ce70e8790e7efca62aee08f3ce7833d24e0bd95b8baba125a847eecc3923"
 [FrontPrices2752]
 note = "FrontMenu2752.md"
 missing = "Requires RetainedDated and RetainedArithmetic at 2a54a2d0d"
+
+[FrontSelect2752]
+note = "FrontSelect2752.md"
+missing = "Requires the literal selection witnesses at e9265d769"
