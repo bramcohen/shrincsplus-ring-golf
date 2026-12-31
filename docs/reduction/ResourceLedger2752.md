@@ -1,5 +1,12 @@
 # Resource allocations for the 2,752-byte proof
 
+**Scalar memory screen failed.** At 007627568d the queue lead
+reported interpreter memory exceptions under `lean -M 16000`
+for ScalarCellsC after 1,603 user s and ScalarCellsE after 1,402
+user s. Both unsplit modules remain blocked pending measured W11
+replacements. The older timing figures below retain their historical
+meaning. See [the affected bundles](ScalarScreen2752.md).
+
 [Step census](StepCensus2752.md) rows 10.7, 11.5 and 12.5 are the
 three views of one allocation. Read the same suffix in all three.
 Other rows check or reduce those totals and consume no second allocation.
@@ -361,8 +368,8 @@ for all additional resident charges. For the q = 26 and 27 width
 16 pilots compare each of five modules per cell to the same slot
 limit. The C and E parent peaks were 15.67 and 15.63 GiB
 respectively, so the required reductions to fit a slot are about
-5.67 and 5.63 GiB. The C run failed, so its figure is only an
-observed threshold. The largest C sample overall is 15.82 GiB.
+5.67 and 5.63 GiB. Both runs failed, so their figures describe
+only the aborted processes. The largest C sample overall is 15.82 GiB.
 
 [Allocation proof and reproducible check](AllocationProof2752.md) cover planning totals and shared slots. Measurements and gate decisions remain separate.
 

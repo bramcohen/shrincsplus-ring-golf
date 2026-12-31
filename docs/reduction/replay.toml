@@ -2048,3 +2048,7 @@ missing = "The five frozen serial and trimmed schedules are external inputs"
 [ProbeScores2752]
 note = "ProbeScores2752.md"
 missing = "Fresh source-verified measurement TSVs are external inputs"
+
+[ScalarScreen2752]
+note = "ScalarScreen2752.md"
+missing = "Frozen archive of 93 bundle schedules is an external input"

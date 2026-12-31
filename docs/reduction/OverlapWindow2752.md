@@ -1,5 +1,12 @@
 # How much of one long job can its partners cover?
 
+**Scalar memory screen failed.** At 007627568d the queue lead
+reported interpreter memory exceptions under `lean -M 16000`
+for ScalarCellsC after 1,603 user s and ScalarCellsE after 1,402
+user s. Both unsplit modules remain blocked pending measured W11
+replacements. The older timing figures below retain their historical
+meaning. See [the affected bundles](ScalarScreen2752.md).
+
 On Trim.670, assuming flat C56 and no unplaced work inside the
 partner sets below, a ten-hour run needs at least **829374464 B**
 peak relief per process as a common ceiling without time credit,
