@@ -22,7 +22,7 @@ theorem oneRow (i : Fin 31) (hi : i ∈ range13) :
   rw [←exactInteractions,splitInteractions,retainedElse,add_assoc]
   apply add_le_add (twinUpperWide i hl (by omega))
   rw [show keep = lawTrim from rfl]
-  exact (chargeRowFace i hl (by omega)).trans (add_le_add (amountCover i) le_rfl)
+  exact (chargeRowFace i hl (by unfold Window.WideLoad; omega)).trans (add_le_add (amountCover i) le_rfl)
 
 theorem markAll : (∑ i ∈ range13, markFeeFace i) ≤ 918174429/10^12 := by decide +kernel
 

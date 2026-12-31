@@ -5863,6 +5863,7 @@ globs = [
   "TrioMate",
   "TrioMove",
   "TrioObstacle",
+  "TrioOptionalWide",
   "TrioPath",
   "TrioPattern",
   "TrioPrice",

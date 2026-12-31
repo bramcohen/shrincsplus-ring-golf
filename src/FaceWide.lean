@@ -170,7 +170,7 @@ theorem estimateFreshFace (h : freshGoalWide i) : momentGoalFace i := by
     (h D (mem_powersetCard.mp hD).2)).trans
   rw [sum_const,nsmul_eq_mul,show T.card=(load i).choose 4 by simp [T],markCostFace]
   exact le_of_eq (by ring)
-theorem estimatePrefixFace (hi : layer i=0) (hq : load i=10 ∨ load i=11 ∨ load i=12 ∨ load i=13 ∨ load i=14 ∨ load i=15 ∨ load i=16 ∨ load i=17 ∨ load i=18 ∨ load i=19 ∨ load i=20 ∨ load i=21 ∨ load i=22)
+theorem estimatePrefixFace (hi : layer i=0) (hq : WideLoad (load i))
     (h : prefixGoalWide i) : momentGoalFace i := by
   apply estimateFreshFace
   intro E hE P hp
@@ -182,12 +182,12 @@ theorem estimatePrefixFace (hi : layer i=0) (hq : load i=10 ∨ load i=11 ∨ lo
   rw [swap (fun Y => productSquare i (mix E P Y))]
   apply le_trans _ (umean_const (Matrix (load i)) _).le
   exact umean_mono fun S => integrateTailWide i E P S hi hq hE (h E hE P hp S)
-theorem estimateEarlyFace (hi : layer i=0) (hq : load i=10 ∨ load i=11 ∨ load i=12 ∨ load i=13 ∨ load i=14 ∨ load i=15 ∨ load i=16 ∨ load i=17 ∨ load i=18 ∨ load i=19 ∨ load i=20 ∨ load i=21 ∨ load i=22)
+theorem estimateEarlyFace (hi : layer i=0) (hq : WideLoad (load i))
     (h : earlyGoalWide i) : momentGoalFace i := by
   apply estimatePrefixFace i hi hq
   intro E hE P hp S
   exact integrateBridgeWide i E P S hi hE (h E hE P hp S)
-theorem momentClosedFace (hi : layer i=0) (hq : load i=10 ∨ load i=11 ∨ load i=12 ∨ load i=13 ∨ load i=14 ∨ load i=15 ∨ load i=16 ∨ load i=17 ∨ load i=18 ∨ load i=19 ∨ load i=20 ∨ load i=21 ∨ load i=22) :
+theorem momentClosedFace (hi : layer i=0) (hq : WideLoad (load i)) :
     momentGoalFace i := estimateEarlyFace i hi hq (Early.earlyClosedWide i hi hq)
 def markFeeFace := Cells.weight Windows.G i * (markCostFace (load i) * d .equal)
 theorem jointAllowanceFace (h : momentGoalFace i) :
@@ -205,51 +205,21 @@ theorem jointAllowanceFace (h : momentGoalFace i) :
   by_cases hp : relay 4 0 B
   · simpa only [fourthEarlier,jointMass,if_pos hp,zero_add] using jointCap i B R
   simp only [fourthEarlier,jointMass,if_neg hp,zero_mul,add_zero,le_refl]
-theorem chargeRowFace (hi : layer i=0) (hq : load i=10 ∨ load i=11 ∨ load i=12 ∨ load i=13 ∨ load i=14 ∨ load i=15 ∨ load i=16 ∨ load i=17 ∨ load i=18 ∨ load i=19 ∨ load i=20 ∨ load i=21 ∨ load i=22) :
+theorem chargeRowFace (hi : layer i=0) (hq : WideLoad (load i)) :
     amount i (fullEarlier lawTrim i) ≤ amount i (fourthEarlier i) + markFeeFace i :=
   jointAllowanceFace i (momentClosedFace i hi hq)
-theorem fee10 :
-    amount 0 (fullEarlier lawTrim 0) ≤ amount 0 (fourthEarlier 0) + 6479604/10^12 :=
-  (chargeRowFace 0 (by decide) (by decide)).trans (add_le_add le_rfl (by decide +kernel))
-theorem fee11 :
-    amount 1 (fullEarlier lawTrim 1) ≤ amount 1 (fourthEarlier 1) + 14370647/10^12 :=
-  (chargeRowFace 1 (by decide) (by decide)).trans (add_le_add le_rfl (by decide +kernel))
-theorem fee12 :
-    amount 2 (fullEarlier lawTrim 2) ≤ amount 2 (fourthEarlier 2) + 27314055/10^12 :=
-  (chargeRowFace 2 (by decide) (by decide)).trans (add_le_add le_rfl (by decide +kernel))
-theorem fee13 :
-    amount 3 (fullEarlier lawTrim 3) ≤ amount 3 (fourthEarlier 3) + 45438821/10^12 :=
-  (chargeRowFace 3 (by decide) (by decide)).trans (add_le_add le_rfl (by decide +kernel))
-theorem fee14 :
-    amount 4 (fullEarlier lawTrim 4) ≤ amount 4 (fourthEarlier 4) + 67018777/10^12 :=
-  (chargeRowFace 4 (by decide) (by decide)).trans (add_le_add le_rfl (by decide +kernel))
-theorem fee15 :
-    amount 5 (fullEarlier lawTrim 5) ≤ amount 5 (fourthEarlier 5) + 88583979/10^12 :=
-  (chargeRowFace 5 (by decide) (by decide)).trans (add_le_add le_rfl (by decide +kernel))
-theorem fee16 :
-    amount 6 (fullEarlier lawTrim 6) ≤ amount 6 (fourthEarlier 6) + 106090768/10^12 :=
-  (chargeRowFace 6 (by decide) (by decide)).trans (add_le_add le_rfl (by decide +kernel))
-theorem fee17 :
-    amount 7 (fullEarlier lawTrim 7) ≤ amount 7 (fourthEarlier 7) + 115840691/10^12 :=
-  (chargeRowFace 7 (by decide) (by decide)).trans (add_le_add le_rfl (by decide +kernel))
-theorem fee18 :
-    amount 8 (fullEarlier lawTrim 8) ≤ amount 8 (fourthEarlier 8) + 116180573/10^12 :=
-  (chargeRowFace 8 (by decide) (by decide)).trans (add_le_add le_rfl (by decide +kernel))
-theorem fee19 :
-    amount 9 (fullEarlier lawTrim 9) ≤ amount 9 (fourthEarlier 9) + 107715889/10^12 :=
-  (chargeRowFace 9 (by decide) (by decide)).trans (add_le_add le_rfl (by decide +kernel))
-theorem fee20 :
-    amount 10 (fullEarlier lawTrim 10) ≤ amount 10 (fourthEarlier 10) + 92735986/10^12 :=
-  (chargeRowFace 10 (by decide) (by decide)).trans (add_le_add le_rfl (by decide +kernel))
-theorem fee21 :
-    amount 11 (fullEarlier lawTrim 11) ≤ amount 11 (fourthEarlier 11) + 74395333/10^12 :=
-  (chargeRowFace 11 (by decide) (by decide)).trans (add_le_add le_rfl (by decide +kernel))
-theorem fee22 :
-    amount 12 (fullEarlier lawTrim 12) ≤ amount 12 (fourthEarlier 12) + 56009306/10^12 :=
-  (chargeRowFace 12 (by decide) (by decide)).trans (add_le_add le_rfl (by decide +kernel))
+theorem chargeThree :
+    amount 6 (fullEarlier lawTrim 6) + amount 7 (fullEarlier lawTrim 7) +
+      amount 8 (fullEarlier lawTrim 8) ≤
+    amount 6 (fourthEarlier 6) + amount 7 (fourthEarlier 7) +
+      amount 8 (fourthEarlier 8) + 352614/10^9 := by
+  have h : markFeeFace 6 + markFeeFace 7 + markFeeFace 8 ≤
+      352614/10^9 := by decide +kernel
+  linarith only [h, chargeRowFace 6 (by decide) (by decide),
+    chargeRowFace 7 (by decide) (by decide), chargeRowFace 8 (by decide) (by decide)]
+#print axioms chargeThree
 #print axioms exactTotal
 #print axioms faceRate
-#print axioms fee22
 end Window.Latest
 end
 end Short2755.Primary.TrioCross
