@@ -68,6 +68,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.57 | S SmallReplay signed 128/160-bit evaluation | 2 | astra-w19 | medium | ReaderSmallRadix2752.md and scripts/ReaderSmallRadix2752.py | 0 | +15000 | 0 |
 | W19.58 | S Alias29Bundle safe constructors only | 2 | astra-w19 | medium | ReaderSafeBundle2752.md and scripts/ReaderSafeBundle2752.py | 0 | −7000 | +2 |
 | W19.59 | S Alias29HeaderTickets tilt stream and rates | 2 | astra-w19 | medium | ReaderHeaderRates2752.md and scripts/ReaderHeaderRates2752.py | 0 | −10000 | +10 |
+| W19.60 | S HeaderNumeric powUp residue bank | 2 | astra-w19 | medium | ReaderHeaderPowers2752.md and scripts/ReaderHeaderPowers2752.py | 0 | +6500 | 0 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
