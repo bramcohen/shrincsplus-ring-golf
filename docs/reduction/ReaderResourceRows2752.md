@@ -162,3 +162,4 @@ Its byte delta remains open pending shared decoder costs.
 | W21.136 | Reached physical reads comparison 109d2a969 pending queue raw addition section 5.7.4 | 2 | astra-w21 | medium | 2bba01daf ReaderReachedReads2752.md | 0 | +10009 | 0 |
 | W21.137 | Selected queries via installed direct menu 16da4d978 pending queue section 5.7.4 | 2 | astra-w21 | medium | 402905d5f ReaderSelectedQueries2752.md | 0 | +7325 | 0 |
 | W21.138 | Matched owner query and common root heap pairs c8f5683c7 pending queue section 5.7.4 | 2 | astra-w21 | medium | 3edfac938 ReaderReachedPairs2752.md | 0 | +6847 | 0 |
+| W21.139 | All picked words a8c56387c and reached lower tip and path reads f7efecacb pending queue section 5.7.4 | 2 | astra-w21 | medium | bff8aaa9c ReaderPickedWords2752.md | 0 | +10221 | 0 |
