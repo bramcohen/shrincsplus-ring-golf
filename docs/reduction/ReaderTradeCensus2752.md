@@ -51,6 +51,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.40 | S Alias29Eval split updates incremental on W19.39 | 2 | astra-w19 | medium | ReaderEvalSplit2752.md and scripts/ReaderEvalMoments2752.py | 0 | +3500 | 0 |
 | W19.41 | S marked moment elimination incremental on W19.36 and W19.39 | 2 | astra-w19 | high | ReaderMarkMoments2752.md and scripts/ReaderMarkMoments2752.py | 0 | +7000 | 0 |
 | W19.42 | S Alias29FastRows two-field multi in unmarked table setup | 2 | astra-w19 | medium | ReaderEvalPair2752.md and scripts/ReaderEvalPair2752.py | 0 | +4500 | 0 |
+| W19.43 | S FastRows compact count grid shared across marked and unmarked | 2 | astra-w19 | high | ReaderEvalGrid2752.md and scripts/ReaderEvalGrid2752.py | 0 | +13500 | 0 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
