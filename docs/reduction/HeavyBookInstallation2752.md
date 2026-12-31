@@ -14,7 +14,7 @@ No extension of the endpoint or flag set is needed. These are source references 
 
 ## Physical indices
 
-Use [the common picks](https://github.com/bramcohen/shrincsplus-ring-golf/blob/7ec35c48413eacd9c859de918ec1430b761e135e/docs/reduction/HeavyCommonPicks2752.md) and [ordinary pins](https://github.com/bramcohen/shrincsplus-ring-golf/blob/7ec35c48413eacd9c859de918ec1430b761e135e/docs/reduction/HeavyOrdinaryPins2752.md). Write C for the image of the first key on the nonempty trial fibre. Use the given physical target p. For a large or small pick let i be its age and z its coordinate. The large arc bound and Small.inside respectively give 0 ≤ z ≤ 2^i. Write s for the target site at j and d for its direction. Assign role first j i with point congruent modulo 2049 to
+Use [the common picks](HeavyCommonPicks2752.md) and [ordinary pins](HeavyOrdinaryPins2752.md). Write C for the image of the first key on the nonempty trial fibre. Use the given physical target p. For a large or small pick let i be its age and z its coordinate. The large arc bound and Small.inside respectively give 0 ≤ z ≤ 2^i. Write s for the target site at j and d for its direction. Assign role first j i with point congruent modulo 2049 to
 
     2^(i+1) s + 1024 + (if d then z else 2^(i+1)−z).
 
