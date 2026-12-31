@@ -1,0 +1,44 @@
+# Front short sets and interleaving replay
+
+This implements IS from ResidualMix2752 at 2ca6c797ac on the seven
+original sources at cee444f0abf4f09f2509f38dac20fcf8d441ef0a.
+
+For j from 0 through 23 evaluate `chunkA arcsL j` as a proposed list.
+Retain every kernel equality, beginning with
+
+```lean
+theorem c0 : chunkA arcsL 0 = sl0 := by decide +kernel
+```
+
+Keep `slOf`, `chunk_eq` and `shortSets_lit` unchanged. For each block
+keep the original expression for `pc`. Compute the proposed columns from
+the same drop and take on the executable chunk. By the corresponding
+chunk equality, this is the same slice. For j from 0 through 20, filter
+the slice by `colOfA arcsL p = j` in order and pair each retained path
+with `profileA arcsL p`. Keep the existing 44 checks, starting with
+
+```lean
+theorem il0 : interleave (colOfA arcsL) (profileA arcsL) pc0 L0 = true := by decide +kernel
+```
+
+After consuming any prefix, each queue equals the profiled stable
+filter on the unconsumed suffix. At a nonempty suffix, its head occurs
+first in the selected queue. Removing it changes exactly that queue,
+so the invariant holds on the tail. At the empty suffix all queues are
+empty. An out-of-range column would return the empty default and fail
+the head check. Thus the existing checks constrain both order and
+profiles, including every terminal empty queue.
+
+Run `python3 -I -B docs/reduction/scripts/FrontShortReplay2752.py` from
+the repository root. The independent replay enumerates the chains
+from the original arc list, counts the residue bits for every gap union
+and compares the original lists in full, including empty columns.
+It prints `24 44 42806`. The slice concatenation matches the ordered
+short sets. The existing column, weight and key consumers stay intact.
+
+| ID | Stage | Owner | Evidence | μG | Raw bytes before | Seconds |
+|---|---|---|---|---|---:|---|
+| IS | 2 | astra-w17 | 24 chunks and 44 blocks on cee444f0a | 0 projected | 3782888 | unmeasured |
+
+The residual allocation is 648781 bytes after previous cuts. Raw source
+savings cannot be added to the prior short-stream estimate.
