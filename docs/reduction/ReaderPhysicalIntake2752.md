@@ -33,3 +33,33 @@ This identifies shared paths to reconcile at integration. No
 package manifest, final roots, declaration closure or Lean build
 was available in this check. Keep 2.7.2 at stage 2 and book no
 source saving from the shared blobs.
+
+## Provenance of the five differing paths
+
+For each path, the W21 blob equals the blob in the parent of the
+identified W19 commit. The W19 snapshot blob equals the blob in
+that commit. Both equalities were checked byte for byte with
+git show. The 422-byte difference is between these duplicate
+paths across snapshots and does not describe final package size.
+
+| Path | W19 commit | Extra bytes | Changed text |
+|---|---|---:|---|
+| ReaderMenuStart2752 | 76cdb6fa4 | 4 | OwnerView.rowsStart destructures two additional TipRead fields. |
+| ReaderOwnerCache2752 | f960b5ae2 | 104 | HalfBorn records both child nonce equations. History.weaken carries them. |
+| ReaderOwnerHalf2752 | f960b5ae2 | 238 | fillBothBorn passes both nonce equations to completeBorn. |
+| ReaderOwnerHalfChain2752 | f960b5ae2 | 72 | completeBorn takes the two equations and saves them in HalfBorn. |
+| ReaderOwnerHalfRead2752 | f960b5ae2 | 4 | History.halfRead skips the two extra fields during destructuring. |
+
+The TipRead change is in SignLogRetainedOwnerTip2752, outside
+the inventory prefixes. It adds the tip capacity bound and
+Stores.Menu.High. OwnerView.tipSite returns TipRead and has the
+same source text at the two pins. The source of that bridge
+alone therefore cannot distinguish the dependency versions.
+
+The extra HalfBorn fields are used in the W19-only
+ReaderPhysicalChildren2752 file added at f960b5ae2.
+History.squareChildren extracts both equations and combines
+each with commonNonce and the square table's correctness
+equation. Its result gives the ordered child indices used by
+the live rank route. These are source dependencies and
+statement changes, with no new build evidence.
