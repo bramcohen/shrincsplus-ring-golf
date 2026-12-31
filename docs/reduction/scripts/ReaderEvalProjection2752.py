@@ -81,31 +81,34 @@ assert sha256(sizes).hexdigest() == "430bf47e3e789fffa19e2c315da9b6a3e0c020190e5
 cache_values = {tuple(map(int,args.split(","))):int(z,16) for args,z in
                 re.findall(r"\.entry ⟨false,([\d,]+)⟩ \((-?0x[0-9a-f]+):Int\)",source("CachedRows"))}
 evals = {}
+modules = {}
 grouped = defaultdict(list)
 for module in re.findall(r"^Alias29(Eval\d+)\t",sizes.decode(),re.M):
     for args,z in re.findall(r"\bcode ([\d ]+) = \((0x[0-9a-f]+):Int\)",source(module)):
         q = tuple(map(int,args.split()))
         assert q not in evals and sum(q[3:])<=6
+        modules[q] = module
         evals[q] = int(z,16)
         grouped[q[:3],tuple(bool(e) for e in q[3:])].append(q)
 assert len(evals) == 396 and evals == cache_values
-digest = sha256()
-for (params,active),queries in sorted(grouped.items()):
-    table = Counter()
-    terms = triples(*params)
-    stats["input"] += len(terms)
-    stats["visits"] += len(terms)*len(queries)
-    for amount,values in terms:
-        key = tuple(v if use else 1 for use,v in zip(active,values,strict=True))
-        if all(key):
-            table[key] += amount
-            stats["before grouping"] += len(queries)
-    live = [(key,h) for key,h in table.items() if h]
-    stats["stored"] += len(live)
-    stats["products"] += len(live)*len(queries)
-    for q in sorted(queries):
-        answer = sum(h*prod(expand(v)**e for v,e in zip(key,q[3:],strict=True))
-                     for key,h in live)
-        assert answer == evals[q]
-        digest.update(f"{q} {answer:#x}\n".encode())
-print(len(evals),len(grouped),stats,digest.hexdigest())
+if __name__ == "__main__":
+    digest = sha256()
+    for (params,active),queries in sorted(grouped.items()):
+        table = Counter()
+        terms = triples(*params)
+        stats["input"] += len(terms)
+        stats["visits"] += len(terms)*len(queries)
+        for amount,values in terms:
+            key = tuple(v if use else 1 for use,v in zip(active,values,strict=True))
+            if all(key):
+                table[key] += amount
+                stats["before grouping"] += len(queries)
+        live = [(key,h) for key,h in table.items() if h]
+        stats["stored"] += len(live)
+        stats["products"] += len(live)*len(queries)
+        for q in sorted(queries):
+            answer = sum(h*prod(expand(v)**e for v,e in zip(key,q[3:],strict=True))
+                         for key,h in live)
+            assert answer == evals[q]
+            digest.update(f"{q} {answer:#x}\n".encode())
+    print(len(evals),len(grouped),stats,digest.hexdigest())

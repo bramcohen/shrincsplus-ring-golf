@@ -47,6 +47,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.36 | S Alias29MEval residual signed tables after W19.35 | 2 | astra-w19 | high | ReaderMarkSparse2752.md and scripts/ReaderMarkSparse2752.py | 0 | +26000 | 0 |
 | W19.37 | S Alias29MEval generated declarations with original checks | 2 | astra-w19 | high | ReaderMarkForms2752.md and scripts/ReaderMarkForms2752.py | 0 | −32000 | +45 |
 | W19.38 | S Alias29Eval active coordinate projection for checking | 2 | astra-w19 | high | ReaderEvalProjection2752.md and scripts/ReaderEvalProjection2752.py | 0 | +23000 | 0 |
+| W19.39 | S Alias29Eval shared power sums instead of W19.38 | 2 | astra-w19 | high | ReaderEvalMoments2752.md and scripts/ReaderEvalMoments2752.py | 0 | +31000 | 0 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
