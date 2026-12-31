@@ -8,7 +8,7 @@ def s : Setup := âŸ¨16,9,1,446421126969192798349467,Cube16B1.data,Cube16B7.dataâ
 def w0 := s.state 0
 def d0 := s.old 0
 theorem h0 : Saved s 0 w0 d0 := beginAt s
-def cached0 : Bank := warmStage 16 9 1 446421126969192798349467 0 dummy
+def cached0 : Bank := Proposal.retrieve (eval% (Proposal.stageGrid s 0 (fun _ _ _ _ _ => 0)))
 def r0 := patch s.q (s.rank 0 w0) cached0
 def w1 := clip s.late r0
 def d1 := nextLoss s 0 w0 r0 d0
