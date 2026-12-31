@@ -18,3 +18,5 @@ theorem A1 : a1 = phase 16 27 1 := phaseNext 16 27 0 _ _ V0 A0
 def b1 := fun k => broad 16 27 10 k (memo v0)
 theorem B1 : b1 = uniform 16 27 1 := by unfold b1; rw [V0];rfl
 end Alias29.Integer.Alias29Check27
+
+-- probe untimed40 1231

@@ -20,3 +20,5 @@ theorem s10k39f1 : runHit stage10 z10 39 12 1 = true := by decide +kernel
 theorem s10k39f2 : runHit stage10 z10 39 12 2 = true := by decide +kernel
 #print axioms s10k39f2
 end Alias29.PairLite.Tape.P2Kernel.M
+
+-- probe untimed40 1231

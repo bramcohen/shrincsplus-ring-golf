@@ -9,3 +9,5 @@ theorem highOK4 : ∀ (k : Fin 2) (d : Fin 29) (i : Bool),
     coversMatrix 16 9 (k.val+4) d.val i (high (k.val+4) d.val i).1
       (high (k.val+4) d.val i).2 = true := by decide +kernel
 end Alias29.PairLite.Tape.P1.Compact.Profile28B9
+
+-- probe untimed40 1231

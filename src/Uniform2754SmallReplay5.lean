@@ -26,3 +26,5 @@ theorem passed (k : ℕ) (hk : k ≤ 8) : replay 5 9 data k = true := by
   · exact row8
 #print axioms passed
 end Uniform2754.Small.Packed.Dense.S5
+
+-- probe untimed40 1231

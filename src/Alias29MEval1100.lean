@@ -13,3 +13,5 @@ theorem meval1100 : markValue 1 3 1 1 0 1 base = (0x0:Int) ∧
   markValue 1 3 1 2 0 3 base = (0x0:Int) := by decide +kernel
 #print axioms meval1100
 end Alias29.FastRows
+
+-- probe untimed40 1231

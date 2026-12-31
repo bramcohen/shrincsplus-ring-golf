@@ -38,3 +38,5 @@ theorem pairHT2_7 : pT (Fin 8) 64 64 105 ≤ 1023 / 2 ^ (52 + 10) :=
   modulus_sound 8 64 104 72231 3651 95 52 (by decide) certHT2_7
 
 end ShrincsGolfCandidate.Match.Num.Cap2752
+
+-- probe untimed40 1231

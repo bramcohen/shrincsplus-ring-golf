@@ -41,3 +41,5 @@ theorem q9 : Tree.test a9 t9 = true := Tree.join _ t9 q9L q9R
 def c9 := Tree.read a9 t9
 theorem C9 : c9 = phase 16 8 9 := cached _ _ _ q9 A9
 end Alias29.Integer.Alias29Check08
+
+-- probe untimed40 1231

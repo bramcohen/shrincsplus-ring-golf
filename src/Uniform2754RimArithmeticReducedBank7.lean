@@ -141,3 +141,5 @@ def bBank74080 : {r : Record // Good r} := ⟨rBank74080,sound (quickRanks_eq rB
 def rBank74084 : Record := ⟨frontPattern 4084, 1, [0x7e9, 0x478830674b838, 0x0, 0]⟩
 def bBank74084 : {r : Record // Good r} := ⟨rBank74084,sound (quickRanks_eq rBank74084.p) (by decide +kernel)⟩
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Reduced
+
+-- probe untimed40 1231

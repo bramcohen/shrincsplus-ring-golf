@@ -60,3 +60,5 @@ theorem result : finishAt 64 15 0 = 29561204086574807275064220363776752376724373
 #print axioms result
 end W64
 end Alias29.Integer.Alias29Check15
+
+-- probe untimed40 1231

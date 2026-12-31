@@ -33,3 +33,5 @@ theorem load09 (k : Fin 3) : LiteralProof k 8 := by
   · exact cell09w64
 #print axioms load09
 end Short2755.Primary.RootGame.Alias29.Reentry
+
+-- probe untimed40 1231

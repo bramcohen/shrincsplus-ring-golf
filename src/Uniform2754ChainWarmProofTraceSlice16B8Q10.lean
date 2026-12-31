@@ -32,3 +32,5 @@ theorem bounds : layerOK (last book16_8_1) 10 sheet := by
   unfold layerOK sheet
   exact (addOK p10 (addOK p9 (addOK p8 (addOK p7 (addOK p6 (addOK p5 (addOK p4 (addOK p3 (addOK p2 (addOK p1 (addOK p0 (nilOK _ _))))))))))))
 #print axioms bounds
+
+-- probe untimed40 1231
