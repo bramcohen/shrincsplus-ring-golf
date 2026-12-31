@@ -28,7 +28,7 @@ For every family allow 10 GiB per worker in two slots, plus
 binary GiB. A component estimate cannot bound process RSS.
 The whole-run time scenario differs from the serial costs.
 The actual global limits are those in the [gate plan](../Uniform2754GatePlan.md).
-The 32 MiB and ten hour comparisons use strict inequalities.
+The source cap is inclusive. Reserve time for replay within ten hours.
 No margin from a partial check licenses exceeding any gate.
 
 ## Evidence to retain
@@ -45,7 +45,8 @@ No margin from a partial check licenses exceeding any gate.
 2. For source checks use the deployed tree, count all submitted
    entries including directories and record raw file lengths.
    Verify at most 1000 entries, each file at most 8388608 bytes,
-   and the official total strictly below 33554432 bytes. Compare
+   claim.json at most 512 bytes, and the total at most 33554432 bytes.
+   See [packaging](PackageLimits2752.md) for ordinary import requirements. Compare
    that total to the sum by path, including generated and private
    dependencies and packaging files. Record differences from
    the baseline by path. Attribute a shared file once in the

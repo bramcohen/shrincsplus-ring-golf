@@ -727,7 +727,7 @@ compares the §6 scenarios with the eight terminal allocations.
 G5 and G6 account for 35040871 B of the excess. G4 includes
 64453 s for the dense Walk broad rank proxy alone. Even if all
 other groups cost zero, the displayed scenario requires at least
-6974830 B of reduction to clear the strict source gate and at
+6974829 B of reduction to reach the inclusive source cap and at
 least 37843.5 s on two fully occupied serial lanes before changes.
 Treat the latter as a stress calculation assuming each interval
 occupies one lane. The 7.2 GiB component scenario leaves aggregate

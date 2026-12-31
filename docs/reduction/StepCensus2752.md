@@ -162,7 +162,9 @@ independent proofs or build time.
 ## Resource checks
 
 The [gate plan](../Uniform2754GatePlan.md) specifies 32 MiB total,
-8 MiB per file and 1,000 entries including directories. Build, export
+8 MiB per file and 1,000 entries including directories. [Packaging](PackageLimits2752.md)
+requires bundling to at most 997 flat helpers plus the solution,
+claim and one directory. Only ordinary import headers are eligible. Build, export
 and kernel replay share 36,000 wall seconds on two CPUs and a 24 GiB
 memory cap with no swap. Section 12 tracks both individual module peaks
 and the concurrent verifier group. No complete
@@ -4702,10 +4704,10 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 10.5.2 | Compare hashes of generated sources | 10.5 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.5.3 | Run the official source-size measurement on the submission | 10.5 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.6 | Check the file and entry caps on the materialized submission | 10 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
-| 10.6.1 | Count directories and files together and verify at most 1,000 entries | 10.6 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | 850 entries | 780 + 130 files before directories and splits | measure | measurement | — | @G0 | @G0 | @G0 | — |
-| 10.6.2 | Check the maximum size of any submitted file is at most 8,388,608 bytes | 10.6 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | 6.8 MiB | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
+| 10.6.1 | Count all entries ≤ 1,000 · at most 997 helpers with one directory, claim and solution | 10.6 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · [PackageLimits2752](PackageLimits2752.md) | 850 entries | 780 + 130 files before directories and splits | measure | measurement | — | @G0 | @G0 | @G0 | — |
+| 10.6.2 | Verify each file ≤ 8,388,608 B and claim.json ≤ 512 B after bundling | 10.6 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · [PackageLimits2752](PackageLimits2752.md) | 6.8 MiB | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.6.3 | Recompute the dependency order and namespace boundaries after bundling | 10.6 | 2 | W23 | med | M | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
-| 10.6.3.1 | Check bundled imports only point to earlier bundles or permitted libraries | 10.6.3 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
+| 10.6.3.1 | Require ASCII identifiers and ordinary import headers to permitted roots or prior helpers · reject prelude, module and public or private imports | 10.6.3 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 · [PackageLimits2752](PackageLimits2752.md) | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.6.3.2 | Check private names and scoped declarations retain their intended meaning | 10.6.3 | 2 | W23 | low | S | [GateVerdict2752](GateVerdict2752.md) 02b9886df · [MeasurementProtocol](MeasurementProtocol2752.md) G0 | included in 10.7 | pending | measure | measurement | — | @G0 | @G0 | @G0 | — |
 | 10.7 | Source allocation · Total | 10 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only · [GateVerdict2752](GateVerdict2752.md) 02b9886df | 27,852 KiB | 43,144,233 B modeled | 9,589,801 B over | proof | — | @G0 | @G0 | @G0 | — |
 | 10.7.1 | Source allocation · FinalPProduct | 10.7 | 4 | W23 | low | S | [Resource ledger](ResourceLedger2752.md) · [AllocationProof](AllocationProof2752.md) · ReaderAllocationAudit2752 e0fae8193 accounting only | 7,168 KiB | 13,809,798 B · S | redesign | proof | — | @G1 | @G1 | @G1 | — |
@@ -5349,7 +5351,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 407 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 422 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5764,3 +5766,18 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W21.65 | Transpose FullLowShape4/5 · extra idle benefit only if isolated | neutral | 0 | 30000 | −400 | high | proposed | W21 · ReaderCenter2752 1a848a9ca |
 | W21.66 | Group FullLowShape0–3 by entrant | neutral | 0 | 16000 | −350 | high | proposed | W21 · ReaderEntrant2752 9e9bef727 |
 | WST | Require clean log and compiled artifact · E is a failed run | neutral | 0 | 0 | 0 | high | audited | W20 · WholeStatus2752 2598869cb |
+| W17.K1R | Full kernel fraction both passes · replaces W17.K1 | neutral | 0 | 18000 | −63.75 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
+| W17.K2R | Full kernel fraction both passes · replaces W17.K2 | neutral | 0 | 16000 | −11.228 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
+| W17.K3R | Full kernel fraction both passes · replaces W17.K3 | neutral | 0 | 11000 | −96.606 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
+| W17.K4R | Full kernel fraction both passes · replaces W17.K4 | neutral | 0 | 19000 | −51.558 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
+| W17.PC | Point cache for families 4 and 5 | neutral | 0 | 90000 | −22.4 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
+| W17.OD | Shifted factors | neutral | 0 | 5343 | 0 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
+| W17.TG | Tagged tables | neutral | 0 | 11886 | 0 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
+| W17.PR | Computed projection | neutral | 0 | 2000 | 0 | high | proposed | W17 · LowBillKernelPass2752 815e16b88 |
+| W17.CS | Column slots instead of K2 or FH · only with original sieve trees | neutral | 0 | −2420572 | −175.9792 | high | proposed | W17 · ColumnSlots2752 fd544f2c9 |
+| WSR499 | Serial jobs on two CPUs · 499 launches vs 517 · isolate at 9 GiB | neutral | 0 | 59392 | −169.2 | high | proposed | W20 · WholeSerial2752 565d3a29c |
+| WSR283 | Serial jobs on two CPUs · 283 launches vs 517 · isolate at 10 GiB | neutral | 0 | 59392 | −2199.6 | high | proposed | W20 · WholeSerial2752 565d3a29c |
+| WSR529 | Serial jobs on two CPUs · 529 launches vs 517 · isolate at 9 GiB | neutral | 0 | 59392 | 112.8 | high | proposed | W20 · WholeSerial2752 565d3a29c |
+| WSR371 | Serial jobs on two CPUs · 371 launches vs 517 · isolate at 10 GiB | neutral | 0 | 59392 | −1372.4 | high | proposed | W20 · WholeSerial2752 565d3a29c |
+| W21.67 | Scalar totals per choice after ScalarSuffix · selectorBill only | neutral | 0 | 18000 | −150 | high | proposed | W21 · ReaderSelector2752 b672fff03 |
+| WAS | Serial occupancy test on nine Product modules · conditional | neutral | 0 | 0 | 0 | high | proposed | W20 · WholeAsync2752 d4804dbd1 |

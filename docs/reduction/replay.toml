@@ -2040,3 +2040,7 @@ missing = "Frozen timing table, source blobs and Git tree listing are external i
 [OverlapWindow2752]
 note = "OverlapWindow2752.md"
 missing = "Trim schedule, timing inventory, product times and external imports are external inputs"
+
+[PackageLimits2752]
+note = "PackageLimits2752.md"
+missing = "The five frozen serial and trimmed schedules are external inputs"
