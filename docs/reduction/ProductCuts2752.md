@@ -68,3 +68,31 @@ definitions and the ten pilot modules match exactly. Loads below
 18 keep whole blocks. Loads 18 and higher use the five cuts, adding
 1,045 private interval checks. Loads 22 and higher split the cell
 across five modules. The five old module names remain dispatchers.
+
+## Removing the timed ChainBins dependency without a new hypothesis
+
+Use the existing scalar cell to cover membership in A, so the
+general proof still works for an arbitrary A. For each (k,i) let
+d = Reentry.ScalarCell.scalarCell k i. Put
+
+    M k i = repairRate k i + Load.unitCap k * d.meanRoot
+    F k i = repairRate k i + Load.unitCap k * d.feeRoot
+    H k i = Load.unitCap k * d.diagRoot.
+
+Then tableRead Load.linearFee k i ≤ M k i,
+tableRead Draw2754P.trueDirectFee k i ≤ F k i, and
+rd k i Draw2754P.ordDiag ≤ H k i are d.bounds.1, d.bounds.2.1,
+and d.bounds.2.2 respectively. In each store assembly take these
+quotes in the positive branches of the three dependent conditionals.
+The negative branches still use the supplied cell's bounds. This
+proves the three new table inequalities by cases on membership.
+At A = ∅, dif_neg eliminates the new quotes identically, proving
+pointwise equality with the previous formulas. In particular the
+weighted cost change is exactly 0 μG in all three columns. No claim
+of unchanged prices for nonempty A is intended.
+
+Keep the old general AssemblyStore and its legacy loose-fee consumer
+intact. Use a separate scalar store namespace for the LP route
+and change the B, C, V positive branches together. The original
+literal certificate is already required for the other 51 cells.
+This avoids assuming a receipt for any of the old aligned pages.
