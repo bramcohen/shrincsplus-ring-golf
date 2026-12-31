@@ -1,5 +1,10 @@
 # How much time can reordering recover?
 
+**Peak inputs superseded.** Historical Product observations exceed
+the memory estimates used here. All intervals below describe
+the supplied model only. Recheck memory on the actual rewritten
+sources before using any order as evidence of feasibility.
+
 ## Current result with updated memory evidence
 
 All three WholeFresh plans miss ten hours in the proportional

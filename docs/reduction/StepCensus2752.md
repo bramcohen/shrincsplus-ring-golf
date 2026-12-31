@@ -1,12 +1,12 @@
 # Proof steps for security at 2,752 bytes
 
-**5088 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5091 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
 **Milestone C reached. Working toward milestone D.** 337 steps at stages 0–3 still block it.
 
 **Run checks pending** 120 of 120 across 54 supplier and 66 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
-The 4,968 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
+The 4,971 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
@@ -44,13 +44,13 @@ These are the contest’s submission limits.
 | WF364 · flat | parent cuts plus 59,392 | −45,238.34 CPU s | unknown | 69,204.22 CPU s, 36,339–36,356 wall s at 20.875 GiB active. |
 | WF384 · flat | parent cuts plus 59,392 | −45,050.34 CPU s | unknown | 69,392.22 CPU s, 36,455–36,660 wall s at 20.5 GiB active. |
 | WF416 · flat | parent cuts plus 59,392 | −44,749.54 CPU s | unknown | 69,693.02 CPU s, 37,525–38,017 wall s at 20 GiB active. |
-| WPP378 · flat with PC | parent cuts plus 59,392 | −45,106.74 CPU s | unknown | 69,335.82 CPU s, 35,038–35,893 wall s at 20 GiB active. An 8 MiB pair reserve forces at least 36,905 s. |
-| WPP384 · flat without PC | parent cuts plus 59,392 | −45,050.34 CPU s | unknown | 69,392.22 CPU s, 35,067–35,834 wall s at 20 GiB active. An 8 MiB pair reserve forces at least 36,337 s. |
 | WF364 · empirical | parent cuts plus 59,392 | −33,930.96 CPU s | unknown | 80,511.60 CPU s, 42,283–42,303 wall s at 20.875 GiB active. |
 | WF364 · TR14 C56 | parent cuts | −42,125.23 CPU s | unknown | Four-group projection 72,317.33 CPU s before omissions. |
 | WF364 · TR14 C60 | parent cuts | −41,022.12 CPU s | unknown | Four-group projection 73,420.44 CPU s before omissions. |
 
 TR14 uses NonceTimeRoot2752 at 532cb5907 with either C56 or C60.
+
+[Untimed2752](Untimed2752.md) estimates 21,849.10 CPU s for the same residual pool versus 17,232.54 in TR14. At 364 launches this gives approximately 76,934 and 78,037 CPU s for C56 and C60. The later holdout was underpredicted by 849.93 CPU s. The packing inputs for earlier wall estimates have been superseded by higher Product peaks.
 
 [PairIdle2752](PairIdle2752.md) bounds these WF wall times assuming proportional body costs and 9.40 CPU s per launch. WholeFresh2752 at 0e1231541 includes 710 additional observations. The fixed plans all miss ten hours even before extra work. The active caps are scheduling assumptions.
 
@@ -71,13 +71,13 @@ are targets. Observations from the same run are shared across checks.
 | 2 | Estimate or numbers checked | 0 | 120 | 120 |
 | 3 | Paper written | 337 | 0 | 337 |
 | 4 | Paper audited | 2410 | 0 | 2410 |
-| 5 | Lean written | 1432 | 0 | 1432 |
+| 5 | Lean written | 1435 | 0 | 1435 |
 | 6 | Lean validated on main or real run measured | 789 | 0 | 789 |
 
 | Risk of restatement | Steps |
 |---|---:|
 | low | 2837 |
-| med | 1753 |
+| med | 1756 |
 | high | 498 |
 
 ## Coverage by section
@@ -93,7 +93,7 @@ The last column counts rows at stages 1 through 5 with no children. These requir
 | 4. Measure and lookup | 587 | 0 | 129 | 0 | 189 | 343 |
 | 5. Nonce, injection and verifier release | 672 | 0 | 218 | 4 | 2 | 500 |
 | 6. Retained, interior and late bills | 719 | 0 | 73 | 272 | 43 | 350 |
-| 7. Image and signer | 520 | 0 | 376 | 7 | 50 | 396 |
+| 7. Image and signer | 523 | 0 | 379 | 7 | 50 | 398 |
 | 8. Payment and ring read | 154 | 0 | 90 | 0 | 7 | 125 |
 | 9. Comparisons between trials | 110 | 0 | 14 | 0 | 53 | 84 |
 | 10. Source size | 230 | 0 | 7 | 0 | 1 | 201 |
@@ -4011,6 +4011,9 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 | 7.5.6.3 | Enlarge any input D by TargetStages.tableBound at N = 2^64 | 7.5.6 | 5 | W2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogInstalledRows2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.6.4 | Obtain rateDomain_covers on the enlarged table | 7.5.6 | 5 | W2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogInstalledRows2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.6.5 | Obtain rateDomain_one for every one-block query on the same table | 7.5.6 | 5 | W2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogInstalledRows2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.7 | Derive internal frame residue from both row bounds for the S11 owner supplier | 7.5 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 622738b4a SignLogA5InnerHeaders2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.7.1 | Supply the lower bound from child index two or three | 7.5.7 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 622738b4a SignLogA5ChildPair2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.5.7.2 | Supply the lower bound from deep index at least four | 7.5.7 | 5 | W2 | med | S | bramcohen/w2-a5-integrate 622738b4a SignLogA5DescriptorMoves2752.lean | proof | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.6 | successful_sign_calls_of_boot proves at least 3217187 calls on each successful sign | 7 | 5 | W2 | med | L | bramcohen/astra-w17-owner-rows 7861ba0a8 SignCallFloor2752.lean | proof | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.6.1 | Supply boot by physicalBootGoal from bootOfBatch | 7.6 | 5 | W2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | proof | — | @G7.3 | @G7.3 | @G7.3 | — |
 | 7.6.1.1 | installedBatchInsertion specializes batchOccupied to every in-range batch index | 7.6.1 | 5 | W2 | med | M | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean | proof | — | @G7.3 | @G7.3 | @G7.3 | — |
@@ -5339,7 +5342,7 @@ See [Options](#options) for proposed changes. Shared @G costs refer to the [reso
 
 ## Options
 
-These 361 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
+These 371 options do not count as proof steps or run checks. Base labels identify assumptions used to estimate the two roots. Signer labels identify the nine changes in the signer scenario. A modeled saving does not imply adoption. An audited option has a reviewed argument, with no implied timing result.
 
 Positive deltas add cost and negative deltas save it. Buy reduces the security bill, spend consumes it and neutral keeps it fixed. Replacement costs substitute for the named component. Supplier savings require the corresponding extra inventory. A question mark means unpriced. Do not sum mutually exclusive variants.
 
@@ -5597,6 +5600,7 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | T6.2.3-1 | 27 removals | spend | +0.961780548095703125 | +4096 | −13.33428 | med | proposed | W17 · step 6.2.3 · [InteriorJointClosure2752](InteriorJointClosure2752.md) §4.4, [InteriorJointReview2752](InteriorJointReview2752.md), bramcohen/astra-w20-census ef5f15b29 AuditInteriorCertificates2752 |
 | T6.2.3.1-1 | strict pair ceilings | buy | −6285115/1048576 | +4096 | +2 | low | proposed | W17 · step 6.2.3.1 · [InteriorJointClosure2752](InteriorJointClosure2752.md) §4.4, [InteriorJointReview2752](InteriorJointReview2752.md), bramcohen/astra-w20-census ef5f15b29 AuditInteriorCertificates2752 |
 | T6.2.3.2-1 | drop splits instead of binary profile | neutral | 0 | 0 | −13.65260 | med | proposed | W17 · step 6.2.3.2 · bramcohen/astra-w17-census 67f707f2a InteriorDropBands2752 (trade), bramcohen/astra-w17-census 23ed56d2e LowBillTrades2752 (scenario), [InteriorJointClosure2752](InteriorJointClosure2752.md) §4.4, [InteriorJointReview2752](InteriorJointReview2752.md), bramcohen/astra-w20-census ef5f15b29 AuditInteriorCertificates2752 |
+| T7.5.7-1 | internal header and both applications 622738b4a | neutral | 0 | +48 | 0 | med | proposed | W2 · step 7.5.7 · bramcohen/w2-a5-integrate 622738b4a SignLogA5InnerHeaders2752.lean |
 | T7.6.1-1 | project weaker HT3 walk proofs from event witnesses, high risk 27433c21f | neutral | 0 | −27879 | 0 | med | proposed | W2 · step 7.6.1 · bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogBootComplete2752.lean |
 | T7.6.4-1 | extract CallTrace.of_run once with 1.4, medium risk f0f84c77e | neutral | 0 | −20414 | 0 | med | proposed | W2 · step 7.6.4 · bramcohen/astra-w17-owner-rows 7861ba0a8 SignCallFloor2752.lean |
 | T7.8.5.5-1 | exact row runs and endpoint checks, scenario at 3e8401093 | neutral | 0 | −2144396 | −39 | high | proposed | W2 · step 7.8.5.5 · bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md · bramcohen/astra-w20-census ceb1764bb AuditSignerHigh2752.md |
@@ -5697,8 +5701,8 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W17.AS150 | Area stride 150 after A60 only · select one stride | spend | 146.625 | 4000 | −899.328062 | high | proposed | W17 · AreaStride2752 2591f5ba2 · historical bill |
 | W19.28 | SmallV packed wide dot table instead of W19.25 | neutral | 0 | 21000 | 0 | high | proposed | W19 · ReaderSmallPackedMoments2752 553e186e3 |
 | W22.T20 | Isolate FullLow shapes and four ScalarCells bundles · 375 launches, partial span only | neutral | 0 | 16000 | 103.4 | high | proposed | W22 · NonceTimeSpan2752 86febb2f9 |
-| WPP378 | Pack 378 projected bundles with PC · replaces WF416 · 20 GiB active | neutral | 0 | 59392 | −1306.6 | high | proposed | W20 · WholePacked2752 f3fee26a5 · [PairIdle2752](PairIdle2752.md) 6888cf1e5 |
-| WPP384 | Pack 384 projected bundles without PC · replaces WF416 · 20 GiB active | neutral | 0 | 59392 | −1250.2 | high | proposed | W20 · WholePacked2752 f3fee26a5 · [PairIdle2752](PairIdle2752.md) 6888cf1e5 |
+| WPP378 | Pack 378 projected bundles with PC · replaces WF416 · 20 GiB active | neutral | 0 | 59392 | −1306.6 | high | rejected | W20 · WholePacked2752 f3fee26a5 · [PairIdle2752](PairIdle2752.md) 6888cf1e5 · superseded peak inputs |
+| WPP384 | Pack 384 projected bundles without PC · replaces WF416 · 20 GiB active | neutral | 0 | 59392 | −1250.2 | high | rejected | W20 · WholePacked2752 f3fee26a5 · [PairIdle2752](PairIdle2752.md) 6888cf1e5 · superseded peak inputs |
 | W21.61 | Factor short prefix masks and check signed fields before digit combination | neutral | 0 | 27000 | −150 | high | proposed | W21 · ReaderFine2752 f18238765 |
 | W19.29 | SmallV scalar initial check · exclude date zero from W19.25–28 | neutral | 0 | 9000 | 0 | medium | proposed | W19 · ReaderSmallInitial2752 cfa3c04eb |
 | W19.30 | SmallV positive dates · use W19.26/27 only for mixed rows | neutral | 0 | 15000 | 0 | medium | proposed | W19 · ReaderSmallEndpoints2752 1f7f6fd7e |
@@ -5708,3 +5712,12 @@ Rows marked **minifier overlap** earn no separate credit alongside MIN. This inc
 | W17.AN50 | Area anchors 50 after A60 · choose one in place of AS | spend | 49.86 | 12000 | −1902.563658 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill |
 | W17.AN100 | Area anchors 100 after A60 · choose one in place of AS | spend | 98.958 | 12000 | −2156.504112 | high | proposed | W17 · AreaAnchor2752 1c9445dea · historical bill |
 | W17.SG | Walk singleton cold domination after PT | neutral | 0 | 22000 | −114.57367 | high | proposed | W17 · WalkSingleton2752 d31c2d164 |
+| WPS378 | Split Product hubs after PC · replaces WPP378 | neutral | 0 | 59392 | −1306.6 | high | rejected | W20 · WholeSpan2752 c264e393f · superseded peak inputs |
+| WPS379 | Split Product hubs after PC · replaces WPP378 | neutral | 0 | 59392 | −1297.2 | high | rejected | W20 · WholeSpan2752 c264e393f · superseded peak inputs |
+| WPS380 | Split Product hubs after PC · replaces WPP378 | neutral | 0 | 59392 | −1287.8 | high | rejected | W20 · WholeSpan2752 c264e393f · superseded peak inputs |
+| W22.TR15 | Repeat minimum sensitivity C56/60 · 72,082.78/73,185.88 CPU s · no RSS credit | neutral | 0 | 0 | 0 | high | proposed | W22 · NonceTimeRepeat2752 840261128 |
+| W22.T21 | Split ScalarCells A and E on WPP378 · partial wall only | neutral | 0 | 4000 | 18.8 | high | rejected | W22 · NonceTimeRepeat2752 840261128 · superseded peak inputs |
+| W21.62 | Flat Product groups after PC and PQ | neutral | 0 | −10000 | −400 | high | proposed | W21 · ReaderEmpty2752 68992108b |
+| W19.31 | SmallV single turn after W19.30 | neutral | 0 | 16000 | 0 | high | proposed | W19 · ReaderSmallTurn2752 b48da1ac8 |
+| W17.AM | Area merge after A60 · replaces AS or AN on same lanes | neutral | 0 | 30000 | −673.93677 | high | proposed | W17 · AreaMerge2752 f3580a72b |
+| W17.AM4 | Area merge after A60 · replaces AS or AN on same lanes | neutral | 0 | 30000 | −230.621728 | high | proposed | W17 · AreaMerge2752 f3580a72b |
