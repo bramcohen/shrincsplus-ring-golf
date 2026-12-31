@@ -88,6 +88,7 @@ globs = [
   "Uniform2752InteriorJointStarts",
   "Uniform2752InteriorJointPinned",
   "Uniform2752InteriorJointRoster",
+  "Uniform2752InteriorJointFar",
   "Uniform2752InteriorJointReach",
   "Uniform2752InteriorJointGather",
   "Uniform2752InteriorJointCross",
