@@ -62,3 +62,5 @@ This gives H3 at 225.8028650284 µG rounded up and total heavy at
 With 2061523 block opportunities the two-pass 4000 s limit requires 1031 blocks/s or 11579 runs/s including overhead. The 52000 and 19000 runs/s scenarios give 891 and 2438 seconds respectively. At 4200 runs/s it takes 11028 seconds rounded up. The worst group gives 3.59 GiB rounded up at 1 KiB/run before overhead. These planning figures still require kernel measurement.
 
 The final experiment was repeated with checked Boost 512-bit weights in place of the standalone eight-word weights. Both the raw digest and all 1080 layer counter records agreed.
+
+Run `python3 -I -B docs/reduction/scripts/heavy_projected.py` from the repository root with the same C++17 and Boost headers used by the original prefix generator. It combines the common evaluator through Activation with [the projected suffix](scripts/heavy_projected.inc) in a temporary directory. It checks the final digest, coverage, tick total, counters and rational heavy bill, which comes to 56344867949/79167488 µG. The counters describe scalar evaluation with packed opportunities counted, not a packed kernel benchmark.

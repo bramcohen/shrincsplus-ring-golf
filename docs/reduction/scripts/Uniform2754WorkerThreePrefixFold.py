@@ -282,7 +282,7 @@ def step(u, n, j, t, s, mass, centers=False):
     return +out
 
 
-def compile_program(program):
+def compile_program(program, *, source=None):
     inc = (
         ["-isystem", "/opt/homebrew/include"]
         if Path("/opt/homebrew/include/boost").is_dir()
@@ -294,7 +294,7 @@ def compile_program(program):
             "-std=c++17",
             "-O3",
             *inc,
-            Path(__file__).with_suffix(".cpp"),
+            source if source is not None else Path(__file__).with_suffix(".cpp"),
             "-o",
             program,
         ],
@@ -453,10 +453,10 @@ def inflate(spec, raw):
     return row, error
 
 
-def generate(program, requests, centers=False):
+def generate(program, requests, centers=False, *, stderr=None):
     """Yield the raw integer transcript for each row in order."""
     with subprocess.Popen(
-        [program], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True
+        [program], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=stderr, text=True
     ) as proc:
         try:
             proc.stdin.write(header())

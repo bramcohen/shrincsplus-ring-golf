@@ -243,7 +243,7 @@ def coeff(n, a, h, z):
     return e
 
 
-def check(spec, line):
+def price(spec, line):
     u, n, j, cut = spec
     vals = list(map(int, line.split()))
     k = (16, 32, 64).index(u)
@@ -284,6 +284,13 @@ def check(spec, line):
             )
         total[min(d, 11)] += m * fac(d) * term
     result = [ceil(total[d] * w / 2**256) for d in range(3, 12)]
+    return result
+
+
+def check(spec, line):
+    u, n, j, _ = spec
+    k = (16, 32, 64).index(u)
+    result = price(spec, line)
     assert sum(result) == caps[3 * (j - 36) + k][n - 29], (
         u,
         n,
