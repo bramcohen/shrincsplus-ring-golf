@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Tactic
+import Mathlib.Data.Nat.Bitwise
 namespace Short2755.Primary.ExactJoint
 open Finset
 variable {I W J : Type} [Fintype I] [DecidableEq I] [Fintype W]
