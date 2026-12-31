@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 539. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (149), 5 (376), 6 (7). Risk low (215), med (256), high (68).
+Total 540. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (150), 5 (376), 6 (7). Risk low (214), med (257), high (69).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -431,7 +431,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.8.5.5.12.18 | Derive the owner status from the answer and owner table | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerBody2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.19 | Obtain an upper selection or Again with the updated pad and slot bounds | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWin2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.20 | Iterate the ordered upper callbacks through a winning prefix | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapWalk2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
-| 7.8.5.5.12.21 | Obtain Done on a winning owner callback under the actual carry and answer | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerOrdered2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
+| 7.8.5.5.12.21 | Obtain Done on a winning owner callback under the actual carry and answer | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/w2-a5-integrate f46b0ab4f SignLogOwnerOrdered2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.22 | Remove one slot and preserve Wins on every continuing owner callback | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerGate2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.23 | Derive a typed return from the ordered owner prefix | 7.8.5.5.12 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogOwnerFirstPass2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.5.12.24 | Identify the exact draw count up to selection including a hit on the last slot | 7.8.5.5.12 | 4 | w2 | med | S | bramcohen/w2-a5-census d4964fd07 SignerCarryGate2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7.2 | @G7.2 | @G7.2 | — |
@@ -453,7 +453,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.8.5.6.5.1.4.2 | Preserve whole Append.run witness for actual menu fills | 7.8.5.6.5.1.4 | 4 | w2 | med | S | bramcohen/w2-a5-census 68603da1e SignerPhysicalCalls2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.5.1.4.3 | Transport singleton permission across childEntry and deep match request equalities | 7.8.5.6.5.1.4 | 4 | w2 | med | S | bramcohen/w2-a5-census 68603da1e SignerPhysicalCalls2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.5.1.4.4 | Preserve left.goodTotal in all three offer branches before projection | 7.8.5.6.5.1.4 | 4 | w2 | med | S | bramcohen/w2-a5-census 68603da1e SignerPhysicalCalls2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7.1 | @G7.1 | @G7.1 | — |
-| 7.8.5.6.5.1.4.5 | Use ownerCutKept for the empty retry tail through PC 0x8ce8 | 7.8.5.6.5.1.4 | 5 | w2 | low | S | bramcohen/a5follow-1231 5f12e8379 SignLogA5OwnerCuts2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
+| 7.8.5.6.5.1.4.5 | Use the handler owner equality and ownerCutKept for the empty retry tail through PC 0x8ce8 | 7.8.5.6.5.1.4 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 856776f5b SignLogA5OwnerCuts2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +22 B · handler rewrite with diagnostics 856776f5b |
 | 7.8.5.6.5.1.5 | Concatenate the issued lists on continuing failures and skips by induction on the counter | 7.8.5.6.5.1 | 4 | w2 | med | S | bramcohen/w2-a5-census 68603da1e SignerPhysicalCalls2752.md · bramcohen/astra-w20-census 38d5c9522 AuditSignerSupplement2752.md | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.8.5.6.6 | Apply the history filter with the bitmap, limits and log premises | 7.8.5.6 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapScan2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
 | 7.8.5.6.7 | Identify the installed filter with selectPhys | 7.8.5.6 | 5 | w2 | low | S | bramcohen/w12-cap-walk df3dfa691 SignLogLoop2752.lean | — | @G7.2 | @G7.2 | @G7.2 | — |
@@ -592,6 +592,7 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.10.2.4 | Price a common pointer induction over distinct lower and heap capacity schedules | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census 4592acc71 SignerSpecialize2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −15.21 s / +2048 B · range induction pilot target only 4592acc71 |
 | 7.10.2.5 | Measure partial signer proof cost beyond 117 launches on 823 matched service outputs | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census 91f803db2 SignerTiming2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / +4654.12 s / 0 B · wide partial CPU beyond group launches 91f803db2 |
 | 7.10.2.6 | Split four signer groups to expose independent work on two workers | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census b6d3b3f5d SignerTiming2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / +23.04 s / +72 B · alternative before import pruning and header repricing b6d3b3f5d |
+| 7.10.2.7 | Check 48 joint runs of affine prices for the TopAllowanceCheck pilot | 7.10.2 | 4 | w2 | high | S | bramcohen/w2-a5-census d460cb516 SignerTiming2752.md | — | @G7 | @G7 | @G7 | spend · 0 μG / −16.43 s / +6144 B · sensitivity only at 25% variable CPU d460cb516 |
 | 7.10.3 | Check every module within 24 GiB | 7.10 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.1 | Check per-module peaks on the integrated run using the available signer RSS estimates | 7.10.3 | 2 | w2 | high | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md (final peaks searched, none) | — | @G7 | @G7 | @G7 | — |
 | 7.10.3.2 | Compare the available maximum resident set measurements with 25769803776 bytes | 7.10.3 | 4 | w2 | low | S | bramcohen/w2-a5-census 7d9904a83 SignerCensusEstimates2752.md · bramcohen/astra-w20-census 08e072ed6 AuditSignerRemaining2752.md | — | @G7 | @G7 | @G7 | — |
