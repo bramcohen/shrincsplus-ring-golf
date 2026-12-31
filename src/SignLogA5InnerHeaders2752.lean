@@ -43,7 +43,7 @@ theorem plan (h : Height) : Plan (rows h) 1 h.count := by
     | exact False.elim (by revert lt; decide)
     | rw [Plan]; decide
 
-theorem residue {rs : List Row} (ok : Plan rs i n) (hi : j < n) :
+theorem residue {rs : List Row} (ok : Plan rs i n) (hi : j < n) (lo : i ≤ j) :
     (header rs i j).toNat % 4096 = 1536 := by
   induction rs generalizing i with
   | nil => rw [Plan] at ok; omega
@@ -53,7 +53,7 @@ theorem residue {rs : List Row} (ok : Plan rs i n) (hi : j < n) :
     split
     · rw [initialWord,atByte,atByte,← BitVec.ofNat_add,BitVec.toNat_ofNat]
       omega
-    · exact ih ok.2
+    · exact ih ok.2 (by omega)
 
 theorem prep {ws : Code} (e : Effect ws s t) (ok : seeded ws d) :
     t.getReg .x18 = initialWord d ∧ t.getReg .x19 = 65536 := by

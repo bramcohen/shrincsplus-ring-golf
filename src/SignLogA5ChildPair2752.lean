@@ -80,7 +80,7 @@ theorem Context.childPair (ctx : Context h p s t) (ok : Sound A c L s t) (oracle
     rw [eq]
     refine joinAllowed ?_ f.left.tree
     rw [TopHash.header,l.hit.ptr,header]
-    exact JoinHeaders.residue (JoinHeaders.plan h) hi
+    exact JoinHeaders.residue (JoinHeaders.plan h) hi (by omega)
   have walk : OwnerWalk oracle p s t u v 42 := by
     refine ⟨one.stable,two.stable,⟨42,path,le_rfl⟩,42,⟨path',[request t],trace,?_⟩,le_rfl⟩
     intro query mem

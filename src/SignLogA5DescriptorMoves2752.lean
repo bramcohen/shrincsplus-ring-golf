@@ -78,7 +78,7 @@ theorem Descriptors.matchPair (f : Descriptors h p s t) (ok : Sound A c L s t) (
   have header := f.left.headers j (by omega) hi
   have tag : (s.getMem (framePtr j+32)).toNat % 4096 = 1536 := by
     rw [header]
-    exact JoinHeaders.residue (JoinHeaders.plan h) hi
+    exact JoinHeaders.residue (JoinHeaders.plan h) hi (by omega)
   obtain ⟨u,v,walk,book,one,two,veto⟩ :=
     ok.matchPair oracle p l z deep hi draw room (f.limits j (by omega) (by omega))
       (f.divisors (j/2) (by omega) (by omega))
