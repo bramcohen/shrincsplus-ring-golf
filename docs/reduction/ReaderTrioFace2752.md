@@ -17,3 +17,18 @@ are in digitsWide with WideLoad in scope. Split on this hypothesis
 and both Booleans. Check literal order, the two linked roots and
 query preservation. Compare to the reuse commit without booking
 the same discount twice.
+
+## Raw linked comparison against c666ba424
+
+At 9f2138d9b LatestWide occupies 10732 B and FaceWide 10356 B,
+together 21088 B versus 33549 B. This is 1115 below the 22203
+allocation before accounting for clients. Extensions and TwinJoint
+add a net 22 B. Counting each local src import once, TwinJoint
+alone grows from 2098412 to 2101887 B by picking up FaceWide and
+ExtensionSplit. Extensions includes TwinJoint. Their union shrinks
+from 2130409 to 2117970 B across the same 533 modules, a 12439 B
+raw reduction. The optional 10004 B TrioOptionalWide is outside
+both roots. Combined with that module the raw reduction is 2435 B.
+The multiset of axiom queries across the two wide files and the
+optional file matches the original. All 78 literals were taken
+in ascending key order. No additional allocation credit claimed.
