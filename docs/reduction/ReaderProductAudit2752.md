@@ -63,3 +63,14 @@ values up to 2^188−1. The rounding check compares 336 results at
 zero, unit, around 2^68 and at the accumulator limit. All agree.
 The arrival generator gives mass 79872^(h+w+f) for all 4495 triples
 whose sum is at most 28.
+
+## Full numerical replay
+
+Running `python3 -I -B docs/reduction/scripts/ProductMerge2752.py` on
+the pinned census revision reproduced SHA-256
+ca30a92f2fd32a3d2b6ca7d71f827881a087cc8515e2cd23fb593736b12d203e.
+All 40 cell lines and five summary rows are covered by this digest.
+The full-key total is 9445.010844633 μG fee and 27802.602123923 μG
+mean. The least expensive tested coarsening merges the blocked pair,
+adding 7335.096150343 μG fee. This passes the published numerical
+claim for that script and grid.
