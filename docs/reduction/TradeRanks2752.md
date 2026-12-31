@@ -9,7 +9,13 @@ in the census. No proposed saving counts toward a passed gate.
 ## Decisions to prioritize
 
 1. **Keep the heavy split and test deletion of endpoint 20.**
-   This leads both priced rankings. It saves an estimated
+   From the tight 624 baseline use [implicit 239](ImplicitSweep2752.md)
+   with this deletion. Together they buy 10891 ticks, save 1973 s
+   and release 264134 B. With endpoint 20 already gone at 287,
+   move to implicit 235 alone for 10395 ticks and 108 s saved.
+   The two starting points are alternatives.
+
+   Deletion alone leads both priced rankings. It saves an estimated
    268230 B and 1170 s at three ticks. The table uses the
    conservative 0.000003 μG. Deleting 13 instead costs more,
    saves fewer bytes and has the same time estimate. Deleting
@@ -102,6 +108,12 @@ alone is 2694.082932 s, still over 1400 s.
 
 ### Purchases from the tight 624 baseline
 
+I239 uses the full 4096 B allowance from bare 624. I235 instead
+starts from 287 with the interpreter in place. Negative added time
+is a saving, so no per-added-second ratio is reported for those
+rows. The pairs with endpoint deletion require that endpoint to be
+present initially. Neither implicit option stacks with extra cuts.
+
 Use HeavyBuy2752 at a4d6e6833 on bramcohen/astra-w20-census.
 B4one inserts 4 at width 32 and load 46. Row 3.1.3.1 is B4eight,
 inserting 4 at widths 16 and 32 on loads 46–49. B4all, B6all and
@@ -184,10 +196,12 @@ cannot be claimed from a design that already uses those tightenings.
 | 3.2.3.2.5 | selection term dictionary | 2,024,184 | 0 |
 | S1 G1.1/2 | Share step proof combinators | 1,803,139 | — |
 | S2 G1.1 | Indexed rawRad | 1,406,363 | — |
+| 7.8.5.5.12.15 | extract exhausted_eq_lost in signer overlay, medium risk f0f84c77e | 1,264,945 | 0 |
 | S3 G0 | Trim standalone narrative in submission copy | 1,200,000 | — |
 | S4 G9.8 | Share Eval and CachedRows constants | 1,192,231 | — |
 | 6.3.1.1 | lossless exponent predictor on shared banks | 808,473 | -12.96620 |
 | 3.2.3.2 | donor dictionary by date | 713,310 | 0 |
+| 7.8.5.5.12.11 | split lower leaf comparisons from old join in signer overlay, medium risk 7ff9406e1 | 712,697 | 0 |
 | S5 G1.6 | Rebuild FullLow | 653,039 | — |
 | S6 G9.3 | Compact EndExact78 | 640,097 | — |
 | S11 | Prune seven unused Product cases after S | 569,136 | — |
@@ -199,7 +213,10 @@ cannot be claimed from a design that already uses those tightenings.
 | 6.3.1.1.2 | nine stored mantissa bits after prediction | 162,088 | 0 |
 | 5.10.2.3 | direct rows and shared setup | 81,671 | 319.49 |
 | 4 | common AtPair receipt | 80,722 | 429.80 |
+| 7.1.1.2 | share identical signer code blocks after zero trimming, medium risk bf403d3e7 | 37,041 | 0 |
+| 7.6.1 | project weaker HT3 walk proofs from event witnesses, high risk 27433c21f | 27,879 | 0 |
 | 2.4.3 | reuse traversal with two tip rules | 24,000 | 66 |
+| 7.6.4 | extract CallTrace.of_run once with 1.4, medium risk f0f84c77e | 20,414 | 0 |
 | 3.4 | 2 GiB fallback vs aligned fours | 1,024 | 62 |
 | 6.2.3.2 | drop splits instead of binary profile | 0 | 13.65260 |
 | V1 | 81 files in 1 batches | 0 | 460.8 |
@@ -217,6 +234,8 @@ By positive time estimate, the zero-cost order is V1 (460.8 s), V3 (449.28 s), 4
 
 | Buy | Alternative | μG bought | Added s | Added B | μG/s | μG/B |
 |---|---|---:|---:|---:|---:|---:|
+| I239 | tight 624 to implicit 239 | 0.0103893280029296875 | -803 | 4096 | — | 0.000002536 |
+| I235 | old 287 to implicit 235 | 0.00991344451904296875 | -108 | 0 | — | — |
 | Ledger | tighten existing split | 1.45575428009033203125 | 0 | 0 | — | — |
 | 6.2.3.1 | strict pair ceilings | 5.99395275115966796875 | 2 | 4096 | 2.996976376 | 0.001463367 |
 | 6.1 | retain sum before weakening | 4.579066021 | 2 | 4096 | 2.289533010 | 0.001117936 |
@@ -239,6 +258,7 @@ By positive time estimate, the zero-cost order is V1 (460.8 s), V3 (449.28 s), 4
 |---|---|---:|---:|---:|
 | H624 | 3.2.3.1 | 50,807 | 467 | 272,326 |
 | H624 | H13 | 14,122 | 467 | 269,215 |
+| I235 | 3.2.3.1 | 10,392 | 1,278 | 268,230 |
 | Ledger | 3.2.3.1 | 1,526,466 | 1,170 | 268,230 |
 | 3.2.4 | 3.2.3.1 | 1,547,708 | 1,110 | 268,230 |
 | H345 | 3.2.3.1 | 40,476 | 1,049 | 268,230 |
@@ -249,6 +269,7 @@ By positive time estimate, the zero-cost order is V1 (460.8 s), V3 (449.28 s), 4
 | H345 | H13 | 3,791 | 1,049 | 265,119 |
 | 3.1.3 | H13 | 13,084 | 861 | 265,119 |
 | H565 | H13 | 14,122 | 590 | 265,119 |
+| I239 | 3.2.3.1 | 10,891 | 1,973 | 264,134 |
 | B4one | 3.2.3.1 | 141,785 | 1,167 | 263,110 |
 | 3.1.3.1 | 3.2.3.1 | 270,814 | 1,153 | 263,110 |
 | B4all | 3.2.3.1 | 271,519 | 1,144 | 263,110 |

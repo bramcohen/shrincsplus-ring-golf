@@ -649,7 +649,12 @@ scenarios. Adding them to G2 or G4–G6 would double count costs.
 | 6.3.1.1 | lateDirect2752 uses Six.weighted to give pooled direct ≤ 723609753 | 690.0880365371704 | @6.3 | @6.3 | @6.3 | spend · +0 μG / +12.96620 s / −808473 B · lossless exponent predictor on shared banks |
 | 6.3.1.1.2 | LateDirectChecked.verified via from_loads bounds acrossDates by directFee for q≥7 | 674.5101623535156 | @6.3 | @6.3 | @6.3 | spend · +0 μG / +0 s / −162088 B · nine stored mantissa bits after prediction |
 | 7 | Assemble the reader and companion certificate from the installed signer fields | — | @G7 | @G7 | @G7 | — |
+| 7.1.1.2 | Compute the selected signing image from SignLogImage2752 and SignLogCode2752 | — | @G7.3 | @G7.3 | @G7.3 | spend · 0 μG / −0 s / −37041 B · share identical signer code blocks after zero trimming, medium risk bf403d3e7 |
+| 7.6.1 | Supply boot by physicalBootGoal from bootOfBatch | — | @G7.3 | @G7.3 | @G7.3 | spend · 0 μG / −0 s / −27879 B · project weaker HT3 walk proofs from event witnesses, high risk 27433c21f |
+| 7.6.4 | exec_floor adds the startup and scan lower bounds | — | @G7.3 | @G7.3 | @G7.3 | spend · 0 μG / −0 s / −20414 B · extract CallTrace.of_run once with 1.4, medium risk f0f84c77e |
 | 7.8.5.5 | Bound the actual fresh charge by the HT2 account using all four conditional laws | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −39 s / −2144396 B · exact row runs and endpoint checks, scenario at 3e8401093 |
+| 7.8.5.5.12.11 | Carry the target agreement through productOfReturns | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / −712697 B · split lower leaf comparisons from old join in signer overlay, medium risk 7ff9406e1 |
+| 7.8.5.5.12.15 | Identify matchOffer and strictHit with the actual cutoff, carry and unrank tests | — | @G7.2 | @G7.2 | @G7.2 | spend · 0 μG / −0 s / −1264945 B · extract exhausted_eq_lost in signer overlay, medium risk f0f84c77e |
 
 Section 2 at `b338fc2e1` on `bramcohen/astra-w19-supplier` uses
 ReaderPhysicalBudget2752. The 2,975.53 s figure is a sensitivity

@@ -77,6 +77,8 @@ def read():
             ('B6all', 90133, 26, 1024), ('B10all', 6777, 26, 1024),
             ('B4610', 368436, 76, 2048)]:
         buys[k] = ('extra cuts on 624, interpreter shared', gain, time, cost)
+    buys['I239'] = 'tight 624 to implicit 239', 5284316 - 5273422, 417 - 1220, 4096
+    buys['I235'] = 'old 287 to implicit 235', 5335126 - 5324731, 409 - 517, 0
     buys['Ledger'] = 'tighten existing split', 1526469, 0, 0
     buys['H624'] = 'restore 624 from 287', 50810, 703, -4096
     buys['Cuts'] = 'restore four cuts from raised', 742482, 48, 0
@@ -101,6 +103,8 @@ def combinations(entries, buys):
         raise ValueError('sweep baseline changed')
     common = {'3.2.3.1', 'H13', '3.4.4'}
     compatible = {'3.2.4': common | sweep.keys(), '3.1.3': common | {'3.2.4'}}
+    for k in ('I239', 'I235'):
+        compatible[k] = {'3.2.3.1'}
     compatible['Ledger'] = compatible['3.2.4']
     compatible['Cuts'] = {'H221 after H287'}
     ticks['H221 after H287'] = ticks['H221'] - ticks['3.1.3']
@@ -175,11 +179,11 @@ def tables():
     yield '### Purchases by margin per added second\n'
     yield '| Buy | Alternative | μG bought | Added s | Added B | μG/s | μG/B |'
     yield '|---|---|---:|---:|---:|---:|---:|'
-    for key in sorted(buys, key=lambda k: D(buys[k][1]) / buys[k][2] if buys[k][2] else D('Infinity'), reverse=True):
+    for key in sorted(buys, key=lambda k: D(buys[k][1]) / buys[k][2] if buys[k][2] > 0 else D('Infinity'), reverse=True):
         desc, gain, time, cost = buys[key]
         price = D(gain) / 2**20
         per_byte = f'{price / cost:.9f}' if cost > 0 else '—'
-        per_second = f'{price / time:.9f}' if time else '—'
+        per_second = f'{price / time:.9f}' if time > 0 else '—'
         yield f'| {key} | {desc} | {price} | {time} | {cost} | {per_second} | {per_byte} |'
     yield ''
     yield '### Compatible pairs with a net saving\n'
