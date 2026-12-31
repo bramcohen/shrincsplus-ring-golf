@@ -1,71 +1,57 @@
-import SignRingRow2
-import SignMenuParameters2752
-import SignLogAppend2752
+import SignLogRingRows2752
 
-/-! The failure-log signer copies the guard, 44 sibling triples and
-the active labels before entering the clear at 0x6d8c. The copy loops
-preserve the log between the label and sibling destinations. -/
-namespace Alias29.U2752.SignerLog.RingCopy
+/-! Transfer each ten-instruction copy. Identify the endpoint of the
+reference walk by determinism. See SignLogRingComparison2752.md. -/
+namespace Alias29.U2752.Signer.Scan.Row2.LogCharge
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open ShrincsGolfCandidate.S2795.Machine.Base
-open Signer.Scan
-open Signer.Scan.Stores
-open Signer.Scan.Stores.Owner
-open Uniform2752.Digest (Place)
-open Uniform2752.Loop (History)
+open Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow (Charge short_run)
 set_option autoImplicit false
-set_option maxRecDepth 28000
-set_option maxHeartbeats 2600000
+set_option maxRecDepth 16000
+set_option maxHeartbeats 1800000
 
-theorem installed : Row2.Installed image :=
-  CodeAt.of_take (by decide) (by decide) (by decide) rfl
+variable {s t u : MachineState} {a n i : Nat} {m : Mode}
 
-def cost (h : Height) := 457 + 80*h.count
+theorem same_end {k c d : Nat} (r : Steps image s k c t) (q : Steps image s k d u) :
+    t = u := by
+  induction r generalizing d with
+  | refl => cases q; rfl
+  | step op step _ ih =>
+    cases q with
+    | step op' step' tail =>
+      cases Option.some.inj (op.symm.trans op')
+      cases Option.some.inj (step.symm.trans step')
+      exact ih tail
 
-theorem costs : (cost .four,cost .five,cost .six) = (1737,3017,5577) := by decide
+theorem charge_short (h : Hash) (run : Steps image s n n t)
+    (low : 0x6a8c ≤ s.pc.toNat) (high : s.pc.toNat+4*n ≤ 0x6d98) (lim : n ≤ 40) :
+    Charge h s t 0 n := by
+  obtain ⟨path,pre⟩ := short_run h run low high lim
+  exact ⟨fun post ok => .steps path (.next ok),n,pre,by omega⟩
 
-structure Done (h : Height) (s t : MachineState) : Prop extends Row2.Output s t h.value.toNat where
-  height : t.getMem 4376 = h.value
-  count : (t.getReg .x26).toNat = h.count
+theorem charge_walk (h : Hash) (left : Nat) (data : Input a n m) (eq : i+left = n)
+    (cur : Cursor m a n i s) (run : Steps image s (10*left) (10*left) t) :
+    Charge h s t 0 (10*left) := by
+  induction left generalizing s i with
+  | zero =>
+    rw [Nat.mul_zero] at run ⊢
+    cases run
+    exact ⟨fun _ ok => .next ok,0,Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Prefix.refl,le_rfl⟩
+  | succ left ih =>
+    have hi : i < n := by omega
+    have pc := cur.pc.trans (if_pos hi)
+    obtain ⟨u,step,r⟩ := turn pc (by rw [cur.read,cur.write]; exact safe data hi)
+    have one := charge_short h step (by rw [pc]; cases m <;> decide)
+      (by rw [pc]; cases m <;> decide) (by decide)
+    have next := r.advance data cur hi
+    obtain ⟨v,path,_,_⟩ := walk left data (by omega : i+1+left = n) next
+    have joined : Steps image s (10*(left+1)) (10*(left+1)) v :=
+      (step.trans path).of_eq (by omega) (by omega)
+    have last : v = t := same_end joined run
+    subst v
+    exact (one.trans (ih (by omega : i+1+left = n) next path)).weaken (by omega)
 
-variable {s t : MachineState} {h : Height}
-
-theorem run (pc : s.pc = 0x6cf8) (base : s.getReg .x2 = 0x18d0)
-    (ht : s.getMem 4376 = h.value) (work : 0x80000 ≤ (s.getReg .x19).toNat)
-    (aligned : (s.getReg .x19).toNat % 8 = 0)
-    (bound : (s.getReg .x19).toNat + 32*(8*h.count) ≤ 2^24) :
-    ∃ t, Steps image s (cost h) (cost h) t ∧ Done h s t := by
-  have hi : h.value.toNat ≤ 6 := by cases h <;> decide
-  obtain ⟨t,path,out⟩ := Row2.run_at installed pc base (congrArg BitVec.toNat ht)
-    (by cases h <;> decide) hi work aligned bound
-  refine ⟨t,path,out,(out.keep hi _ (.inr (.inr (by decide)))).trans ht,?_⟩
-  rw [out.owners]
-  cases h <;> rfl
-
-variable (r : Done h s t)
-include r
-
-theorem Done.params (p : Menu.Parameters s) : Menu.Parameters t := by
-  have hi : h.value.toNat ≤ 6 := by cases h <;> decide
-  apply p.keep _ (r.keep hi _ (.inr (.inr (by decide))))
-  intro a ha
-  apply r.other
-  intro written
-  have := written.bounds (Row2.height_bounds (by cases h <;> decide) hi).2
-  omega
-
-theorem Done.log {fs : History Place} (inv : Keys.LogInv fs s) : Keys.LogInv fs t := by
-  apply inv.frame
-  intro i hi
-  apply r.other
-  intro written
-  have cap : 8*2^h.value.toNat ≤ 512 := by cases h <;> decide
-  have := written.bounds cap
-  rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)] at this
-  omega
-
-#print axioms run
-#print axioms Done.params
-#print axioms Done.log
-end Alias29.U2752.SignerLog.RingCopy
+#print axioms same_end
+#print axioms charge_short
+#print axioms charge_walk
+end Alias29.U2752.Signer.Scan.Row2.LogCharge

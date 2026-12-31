@@ -50,7 +50,7 @@ Here is why there are no further debits.
   a zero-block return, including exhaustion and stop. A retry through
   the outer scan begins another answer. It never rehashes the seed
   or the old digest inside this owner visit.
-* In the failure-log image, [RingCopy.run](../../src/SignLogRingCopy2752.lean)
+* In the failure-log image, [RingCopy.run](../../src/SignLogRingCopyUncapped2752.lean)
   covers 0x6cf8 to 0x6d8c. With x2 at 0x18d0 and x19 pointing to
   the aligned source buffer at or above 0x80000 within the 24-bit
   address space, the two loops copy 44 sibling triples and

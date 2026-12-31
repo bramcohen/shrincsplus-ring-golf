@@ -37,14 +37,14 @@ structure BeforeSeed (entry s : MachineState) : Prop where
   bitmap : Bitmap.inv [] (Bitmap.mem s)
   table : Alias29.Images.Hot.Table s
 
-theorem BeforeSeed.initial (input : ShrincsGolf.Input images2752.sizes .sign) :
-    let z := initialState images2752 .sign input
+theorem BeforeSeed.initial (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    let z := initialState legacy2752 .sign input
     BeforeSeed z z := by
-  have base : dataBase (images2752.image .sign) = 0xff6000 := base_eq
-  have len : (images2752.image .sign).data.length = 40960 := data_length
+  have base : dataBase (legacy2752.image .sign) = 0xff6000 := base_eq
+  have len : (legacy2752.image .sign).data.length = 40960 := data_length
   refine ⟨fun _ _ => rfl, ?_, ?_, Coordinates.initial input, Bitmap.initial input, initial_table input⟩
   all_goals
-    exact initialState_sign_getMem_zero images2752 input _ rfl rfl (by decide)
+    exact initialState_sign_getMem_zero legacy2752 input _ rfl rfl (by decide)
       (by rw [base]; decide) (by rw [base, len]; decide)
 
 theorem BeforeSeed.keep (d : BeforeSeed entry s)
@@ -209,15 +209,15 @@ theorem Counted.cost {Out : Type} {T : Tariff}
     {visit : SaltWire.Salt → BitVec 256 → Place → OracleComp HashSpec (Stage ⊕ Out)}
     {top : MachineState → Prop} {blocks : Nat}
     (sk : SecretKey) (m : Message) (h : Hash) (fee : T.skip = 1)
-    (tree : ∀ u, Entry.Invocation sk m (initialState images2752 .sign (sk,m)) u →
+    (tree : ∀ u, Entry.Invocation sk m (initialState legacy2752 .sign (sk,m)) u →
       Piece image h (fun t => t.pc = 0x1010 ∧ (t.getReg .x10 ≠ 0 → top t)) u blocks)
     (save : ∀ t : MachineState, t.pc = 0x1010 → t.getReg .x10 ≠ 0 → top t →
-      Piece image h (Counted (initialState images2752 .sign (sk,m)) mark) (t.setPC 0x1018) 0)
+      Piece image h (Counted (initialState legacy2752 .sign (sk,m)) mark) (t.setPC 0x1018) 0)
     (fits : blocks + 1 ≤ T.setup)
-    (paid : let z := initialState images2752 .sign (sk,m)
+    (paid : let z := initialState legacy2752 .sign (sk,m)
             PaidOnly z h mark (savedHistory z h) (bridge2 T mark visit m z (SaltWire.hide z h))) :
-    let z := initialState images2752 .sign (sk,m)
-    (evalWithAnswerFn h (images2752.run .sign (sk,m))).compressions ≤
+    let z := initialState legacy2752 .sign (sk,m)
+    (evalWithAnswerFn h (legacy2752.run .sign (sk,m))).compressions ≤
       count z h (2^25) 26 (bridge2 T mark visit m z (SaltWire.hide z h)) := by
   apply PaidOnly.cost sk m h fee (records_saved _ _) _ paid
   have front := Entry.startup sk m tree save (budget := blocks) (by omega)
