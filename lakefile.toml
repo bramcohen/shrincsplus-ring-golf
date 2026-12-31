@@ -24332,6 +24332,7 @@ globs = [
   "VerifierGuard2752",
   "VerifierGuardCall",
   "VerifierGuardLanes",
+  "VerifierHT3DeepDirection",
   "VerifierImage2752",
   "VerifierImageChains",
   "VerifierImageCode",
