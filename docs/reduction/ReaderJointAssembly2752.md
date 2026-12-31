@@ -322,6 +322,8 @@ the exact target after this generalization is
 
 ```lean
 theorem Template.fresh_usable_record
+    (law : ∀ z, (Fintype.card {r : Rows T a D R // leaf r = z} : ℚ) =
+      (Fintype.card (Rows T a D R) : ℚ) * T.p z)
     (full : ∀ k, usable (F k) → 0 < T.toLeaves.mass k → T.live k)
     (ω : {w // (P.expanded n back).usable w}) :
     let B := P.expanded n back
@@ -338,7 +340,7 @@ theorem Template.fresh_usable_record
         (swapCells t.2.1 (P.decode i j u t.2.2.1).2).2)
 ```
 
-Include law as a section hypothesis in the theorem. Apply
+Apply
 decoded_live_key leaf law full u.val u.property. This gives the
 first and third conjuncts. The middle one is u.property itself.
 The rest is exactly the definitional expansion in §5. P.decode
