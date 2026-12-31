@@ -240,3 +240,43 @@ for byte. No service logs or job lists are checked in.
 For just the unsplit local import reduction, pass `--prune` in
 place of `--schedule wide.tsv`. This works without service history
 and reproduces all three original and reduced counts for 117 groups.
+
+## Submission phases after kernel deferral
+
+Development builds retain the full kernel check. The timings above
+remain checked development costs. Packaging alone defers kernel
+checking to the compulsory comparator replay. This section applies
+the phase fractions in FullScope2752 at 09e8e20a4 to the isolated
+partial signer sample. It does not add another signer to FullScope,
+which already has its own signer proxy and launch assumptions.
+
+Use the same --schedule command and read the phases rows. For the
+middle scenario scale each checked job by 70% for the packaged
+build, recompute its remaining path and rerun the two-worker
+schedule with W055 exclusive. Charge export and comparator replay
+at 30% each of checked CPU in series. Use ideal worker efficiency
+during execution, with the actual idle periods from this model.
+No separate global idle or efficiency charge is included here.
+
+| Groups | Checked CPU s | Build CPU s | Build elapsed s | Export s | Replay s | Total CPU s | Total elapsed s |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 117 | 5328.04 | 3729.63 | 3380.18 | 1598.41 | 1598.41 | 6926.45 | 6577.01 |
+| 121 | 5351.08 | 3745.76 | 2777.87 | 1605.32 | 1605.32 | 6956.40 | 5988.52 |
+| 133 | 5420.20 | 3794.14 | 2258.28 | 1626.06 | 1626.06 | 7046.26 | 5510.40 |
+
+Thus four cuts cost 23.04 checked CPU s or 29.952 total CPU s.
+Modeled elapsed falls by 588.484 s including the two serial phases.
+Sixteen cuts cost 92.16 checked or 119.808 total CPU s for a
+1066.608 s shorter model. The fixed rows leave the 5.76 CPU s
+launch in the build and apply all fractions only to the residual
+proof work. That changes the four-cut saving to 629.956 s. The
+other rows vary the removed share and both serial fractions with
+the same workload. Neither timings nor memory are verified for
+this packaging. The 1196 missing proof costs remain unpriced.
+
+With the 40 B per file reserve from FullScope, the signer shares
+are 4680, 4840 and 5320 B. Charge no second reserve if the full
+40000 B is already booked. Against 117 groups the four cuts add
+232 B before pruning or 352 B after pruning, including the 160 B
+reserve increment, before repricing shared headers. Keep the
+original +72 B import delta in the raw development inventory.

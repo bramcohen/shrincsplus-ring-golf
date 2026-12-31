@@ -124,6 +124,20 @@ def sweep(groups, expanded, slots, charge, sample, graph):
         t = elapsed(keys, groups, costs, tail, pred)
         if step in (0, 4, 16):
             combined_imports(graph, groups, slots, expanded, charge)
+            # Hold selected cuts fixed. Fractions follow FullScope2752 at 09e8e20a4.
+            # The second scenario protects launch CPU from both deferral and replay.
+            for fixed in (False, True):
+                for removed, phase in ((45, 15), (30, 30), (15, 100)):
+                    startup = 576 if fixed else 0
+                    packaged = [100*startup+(c-startup)*(100-removed) for c in costs]
+                    rem = {}
+                    for i in reversed(keys):
+                        rem[i] = packaged[i]+max((rem[d] for d in succ[i]), default=0)
+                    wall = elapsed(keys, groups, packaged, rem, pred)
+                    serial = phase*(sum(costs)-startup*len(groups))
+                    times = [sum(packaged), wall, serial, sum(packaged)+2*serial, wall+2*serial]
+                    print('phases', len(groups), 'fixed' if fixed else 'all', removed, phase,
+                          *(f'{v/10000:.4f}' for v in times), 'allowance', 40*len(groups))
             for unknown in (576, 1152):
                 alt = [costs[i]+unknown*sum(m not in cpu for m in groups[i]) for i in keys]
                 rem = {}
