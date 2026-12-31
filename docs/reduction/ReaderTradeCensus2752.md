@@ -30,6 +30,7 @@ no credit claimed. These rows are alternatives, not a total.
 | W19.19 | G2 supplier sparse arms and mainTab, outside S | 2 | astra-w19 | medium | ReaderFrontPayload2752.md and scripts/ReaderFrontPayload2752.py | 0 | −750000 | +75 |
 | W19.20 | Retained ArithmeticData LawBox trees, outside S | 2 | astra-w19 | high | ReaderLawBox2752.md and scripts/ReaderLawBox2752.py | 0 | −2300000 | +180 |
 | W19.21 | Retained RankPacking generated profiles, outside S | 2 | astra-w19 | medium | ReaderRankProfiles2752.md and scripts/ReaderRankProfiles2752.py | 0 | −350000 | +60 |
+| W19.22 | Retained arithmetic cross-tree references incremental on W19.20, outside S | 2 | astra-w19 | high | ReaderLawReuse2752.md and scripts/ReaderLawReuse2752.py | 0 | −380000 | +45 |
 
 Use half the W19.09 CPU delta for one pass. Keep the historical
 H and current S populations separate. W19.10 through W19.12
