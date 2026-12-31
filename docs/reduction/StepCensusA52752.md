@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 420. Stages 0 (0), 1 (0), 2 (7), 3 (100), 4 (0), 5 (306), 6 (7). Risk low (195), med (186), high (39).
+Total 436. Stages 0 (0), 1 (0), 2 (7), 3 (104), 4 (0), 5 (318), 6 (7). Risk low (198), med (198), high (40).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -33,6 +33,9 @@ and the upper directory under the walk invariant. SignerReplayPrice2752.md at `e
 SignerHTPrice2752.md at `a99b5562b` prices the old HT arrays.
 SignerFreshArrays2752.md at `e2055d5c3` supplies the paper comparison
 conditional on the installed packet, cache, cursor and judge invariants.
+
+SignerActiveCache2752.md at `0e21823da` identifies the active owner
+premise required to combine the counted and unpriced menu lemmas.
 
 The size figures count each present src module once from the named root by
 following import lines at `7861ba0a8`. They exclude external dependencies and
@@ -252,6 +255,10 @@ are already counted. Neither measurement certifies the final release.
 | 7.7.3.3.2.6 | Deduce termination from positive instruction progress and the uniform prefix bound | 7.7.3.3.2 | 3 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 LogCapOwnerMeter2752.md |
 | 7.7.3.3.2.7 | Derive Walk from initial states and progress of the live edge relation | 7.7.3.3.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkEntry2752.lean |
 | 7.7.3.3.2.8 | Clear both owner banks and preserve the peer across publication | 7.7.3.3.2 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapWalkBank2752.lean |
+| 7.7.3.3.2.9 | Transport W8 active validity through the W12 counted walk | 7.7.3.3.2 | 3 | w2 | high | M | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md |
+| 7.7.3.3.2.9.1 | Keep the depth word for Store.leaf and pass its owner bound through Slots.tip | 7.7.3.3.2.9 | 3 | w2 | med | S | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md |
+| 7.7.3.3.2.9.2 | Rewrite activity at Cached.args and pass through both advancePrice calls | 7.7.3.3.2.9 | 3 | w2 | med | S | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md |
+| 7.7.3.3.2.9.3 | Apply the quarter key activity argument in WalkHalf.halfPrice | 7.7.3.3.2.9 | 3 | w2 | med | S | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md |
 | 7.7.3.3.3 | Apply close on Returned and compose the owner continuation | 7.7.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean |
 | 7.7.3.3.3.1 | On selection compose selected_segment with log_layout, tail_code and the installed reject path | 7.7.3.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean |
 | 7.7.3.3.3.2 | On retry restore the link PC and stack at status 0 or 4 and close by exit | 7.7.3.3.3 | 5 | w2 | med | S | bramcohen/w12-cap-walk df3dfa691 SignLogCapOwnerClose2752.lean |
@@ -420,7 +427,19 @@ are already counted. Neither measurement certifies the final release.
 | 7.8.7.2.4.1.2 | Identify the first and second HT tip coordinates by band and nonce | 7.8.7.2.4.1 | 3 | w2 | med | S | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
 | 7.8.7.2.4.1.3 | Recover ring fields from packets using Ring.unique | 7.8.7.2.4.1 | 5 | w2 | low | S | main 9b5586cc3 Uniform2754CallsAddress.lean |
 | 7.8.7.2.4.1.4 | Separate owner offer packets from the ring and root blocks | 7.8.7.2.4.1 | 5 | w2 | low | S | main 9b5586cc3 Uniform2754CallsUpper.lean |
-| 7.8.7.2.4.1.5 | Preserve the logical cache key and endpoint through hits and later fills | 7.8.7.2.4.1 | 3 | w2 | high | M | main 9b5586cc3 Uniform2754WorkerThreeLowerInputs.md |
+| 7.8.7.2.4.1.5 | Preserve the logical cache key and endpoint through hits and later fills | 7.8.7.2.4.1 | 3 | w2 | high | M | bramcohen/w2-a5-census 0e21823da SignerActiveCache2752.md |
+| 7.8.7.2.4.1.5.1 | Bound cleared flags by 128 times the current owner count | 7.8.7.2.4.1.5 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignStoreOwnerClear.lean |
+| 7.8.7.2.4.1.5.2 | Recover each supported key from its address using Key.unique | 7.8.7.2.4.1.5 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuKey2752.lean |
+| 7.8.7.2.4.1.5.3 | Locate each active flag inside the installed clear via Key.flagSlot | 7.8.7.2.4.1.5 | 5 | w2 | low | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuScope2752.lean |
+| 7.8.7.2.4.1.5.4 | Initialize only the active cache by cacheAtSeek | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuScope2752.lean |
+| 7.8.7.2.4.1.5.5 | Supply depth and seek data at the installed search start | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapChildInstalledStart2752.lean |
+| 7.8.7.2.4.1.5.6 | Preserve validity on retained keys when no new flag is live | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuKeep2752.lean |
+| 7.8.7.2.4.1.5.7 | Extend validity and retain earlier entries by CacheOK.fill | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuKeep2752.lean |
+| 7.8.7.2.4.1.5.8 | Show a silent transition supplies both keep premises | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuSilent2752.lean |
+| 7.8.7.2.4.1.5.9 | Transport active keys and links under a reference state change | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuRekey2752.lean |
+| 7.8.7.2.4.1.5.10 | Recover active owner j minus width from frame offset 40 | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapChildFramesTip2752.lean |
+| 7.8.7.2.4.1.5.11 | Use activity to read the live quarter payloads in halfPrefix | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuHalf2752.lean |
+| 7.8.7.2.4.1.5.12 | Propagate the active bound through the unpriced menuPrefix | 7.8.7.2.4.1.5 | 5 | w2 | med | S | bramcohen/astra-w17-owner-rows 7861ba0a8 SignLogCapMenuComplete2752.lean |
 | 7.8.7.2.4.1.6 | Distinguish unary arguments using the preceding degree at the same site | 7.8.7.2.4.1 | 3 | w2 | med | S | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
 | 7.8.7.2.4.1.7 | Resume from slot plus 28 to enumerate exactly the next matching partner | 7.8.7.2.4.1 | 3 | w2 | med | S | main 9b5586cc3 ReaderIssueBuckets2752.md |
 | 7.8.7.2.4.1.8 | Assign the unique ordered child input at each join and at every issued callback | 7.8.7.2.4.1 | 3 | w2 | med | M | bramcohen/w2-a5-census d1b8ba14b SignerFreshArrays2752.md |
