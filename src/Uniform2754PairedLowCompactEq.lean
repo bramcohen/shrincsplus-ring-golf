@@ -1,5 +1,5 @@
 import Uniform2754PairedLowCompact
-import Uniform2754PairedLowDigitTest
+import Uniform2754PairedLowDigitCore
 import Uniform2754PairedLowCompareEq
 import Uniform2754PairedLowCompose
 namespace Alias29.PairLite.Tape.P1.Compact
