@@ -224,3 +224,11 @@ byte test. Thus draw_response gives the equality of functions
 needed to rewrite answer g p 0 in §3. This supplies ready
 for every v, including those having no actual payment.
 No event is charged for extending the nondraw answers.
+
+For integration keep just one definition of LogRows.ownerCarry.
+ReaderMeasureDescent2752 and Uniform2752ReaderCarryLog at 53fba08db
+both define the second projection of (Uo₀ hb C).t p x. As
+noted by w19 in AuditReaderFactsAt2752 at 160247c8e, derive
+ownerCarry_hi directly from congrArg Prod.snd on (Uo₀ hb C).t_hi
+when using the measure version. If both source files are needed,
+share the declaration and retain the upper Step.carry lemmas.

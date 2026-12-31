@@ -8,7 +8,8 @@ The retained transfer still requires Completeness.
 ## One domain for all the projections
 
 Use the namespace and opens of Uniform2752NoncePoolScope,
-opening the parent Log namespace for logDomain and
+opening Short2755.Primary.RootGame.Alias29.External.Strong2754P
+for logDomain and
 Uniform2752.Reuse.Mask for runDomain2752. In PopulationScope
 the statement is
 
