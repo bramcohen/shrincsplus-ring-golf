@@ -11547,6 +11547,7 @@ globs = [
   "Uniform2752SweepDonorCert64",
   "Uniform2752SweepSelection",
   "Uniform2752SweepSelectionCert",
+  "Uniform2752SweepSelectionSound",
   "Uniform2752SweepTransfer",
   "Uniform2752SweepTransferGraph",
   "Uniform2752SweepTransferSound",
