@@ -49,8 +49,10 @@ def WidthBound (i : ℕ) (j : Level) (g : D → BitVec 256) (w : Width) : Prop :
 
 theorem hfresh (i : ℕ) (j : Level)
     (run : Alias29.U2752.TreeQuery.Tree top)
-    (entry : ∀ h, EntryGap sk top m tree0 mark0 h)
-    (step : ∀ h, StepGap sk top m tree0 mark0 h)
+    (entry : ∀ h, liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i ((m,h) : Sample D) = some j →
+      EntryGap sk top m tree0 mark0 h)
+    (step : ∀ h, liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i ((m,h) : Sample D) = some j →
+      StepGap sk top m tree0 mark0 h)
     (seed : ∀ g, liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i ((m, g) : Sample D) = some j →
       SeedSeen sk top m tree0 mark0 i g)
     (width : ∀ g, liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i ((m, g) : Sample D) = some j →
