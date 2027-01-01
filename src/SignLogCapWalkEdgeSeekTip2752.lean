@@ -15,7 +15,12 @@ import SignLogCapWalkHeadKeep2752
 * `edge_tip`: serves a tip row via `Store.leaf`, bumping the ghost account and
   returning to the waiting parent cut `.back`.
 
-Hypotheses: none. -/
+Hypotheses:
+* `edge_seek`: none beyond the live predicate of `.seek r depth`.
+* `edge_tip`: takes two fixed entry-state premises on `t₀` not carried in `LiveAt`
+  (both constant across the walk and supplied at walk entry):
+  - `tab : Signer.Scan.Stores.Menu.Table t₀`
+  - `degree : ∀ k < 2, Signer.MenuMiss.degree t₀ k ≤ 7` -/
 namespace Alias29.U2752.LogCap.OwnerWalk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -365,7 +370,9 @@ theorem edge_seek
           ⟨a, .scan r depth step off (partnerWord h r step off), phys', ret', regs.of_kept keep',
             ⟨stkT, othT, pcT, lo, inner, room, scanT, ⟨u, row, atRow⟩⟩, ok_least H _ _⟩
 
-/-- Edge rule for the `.tip r depth` cut (CERT.8.2.4.1). -/
+/-- Edge rule for the `.tip r depth` cut (CERT.8.2.4.1).
+Takes the fixed entry-state premises `tab : Menu.Table t₀` and
+`degree : ∀ k < 2, MenuMiss.degree t₀ k ≤ 7` (not carried in `LiveAt`, constant across the walk). -/
 theorem edge_tip
     (phys : Physical (height p) q t₀ a u)
     (ret : Retained z tree q mark fs i j p t₀ u)
