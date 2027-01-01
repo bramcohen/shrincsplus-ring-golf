@@ -818,3 +818,55 @@ the event. The raw and coin ticket factors then use the
 already defined tickets_mean on the indicators of their
 required values. This argument keeps the coin index even
 when two indices have identical physical tapes.
+
+## Kernel and row count with a specified carry reader
+
+Use a function `readCarry : RawTable → Tables D → Carry point2752`
+to write the finite construction. Its only table argument in the
+construction is `cleanTab h`. In particular no factorization
+hypothesis on this function is needed. The choice of this function
+for the physical scan remains a separate obligation.
+
+Define the following, with the paidBase, book, and message presence
+inputs fixed as above.
+
+```lean
+bell r h := quietScan (readCarry r (cleanTab h))
+decAt r h := decoderP point2752 (bell r h) (LogRows.decisions hb C h)
+kernel r h := posteriorProductWt
+  (fun seed => decide (usable (LogRows.decisions hb C (phiShift D book seed h))))
+  (fun seed => decAt r (phiShift D book seed h))
+  (msgWords present h)
+decoded := mkDecodedKernel kernel kernel_nonneg kernel_sum_one
+```
+
+The two proof fields of decoded are pointwise applications of
+posteriorProductWt_nonneg and posteriorProductWt_sum_one. For each raw
+key, table, seed, and salt table,
+`posteriorProductWt_seed_salt_mass` gives the reciprocal of seed
+cardinality times salt-table cardinality. Apply
+`DecodedKernel.seed_count_of_seed_salt_mass` with the last three
+coordinates grouped as one product. The first coordinate of a
+decoded slot then has uniform count `N / card Seed`. This leaves all
+four auxiliary coordinates independent before conditioning on the
+option fiber.
+
+For a live forward leaf with key `k`, the selector is the product of
+the positive support of `(coinSample a).law` and
+`sfDraw (decoderP point2752 (bell k.1 k.2.2) (LogRows.failure hb C k))`.
+The failure projection uses the same C as the forward law. The
+first selector coordinate samples exactly the positive coin tickets,
+and the second samples positive fiber tables of the key's decoder.
+Use this selector in tagInputs2752 with the four row adapters above.
+
+The row equality is `forward_decoded_same D hb C sel a decoded
+Prod.fst (phiShiftEquiv D book) decoded_seed_count`. The left set
+uses `oldEligible (LogRows.failure hb C)` and the right uses
+`decide (usable (LogRows.decisions hb C shifted))`. Both share the
+base consisting of raw key, installed public key, and coin. This
+proves equality for every base and both Boolean values. It does not
+require identifying the carry with a physical panel. The panel
+built with carry `readCarry k.1 (cleanTab k.2.2)` has input
+`bell k.1 k.2.2` by the definition of `ReaderLeaf.physical`.
+An equality about an already-fixed independent panel requires a
+justification that its carry is this same value.
