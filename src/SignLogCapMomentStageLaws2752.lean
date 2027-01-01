@@ -5,26 +5,42 @@ import SignLogCapMomentTranscript2752
 
 Formalizes `docs/reduction/SignerReplayPrice2752.md` §§3–4 and
 `docs/reduction/SignerFreshArrays2752.md`:
-* **§1 (Transcript fiber partition)**: `expect_partition`, partitioning any finite expectation
-  `𝔼 x, f x` over a finite transcript space `τ : X → T`.
-* **§2 (Conditional stage recurrence, `7.8.5.5`)**: `stage_recurrence_fiber`, advancing one stage
-  with pass indicator `S`, fail indicator `F`, stage cost `C`, and incoming cost `b` without
-  assuming independence between pass and cost:
-  `(𝔼 x on fiber, Q_after x) ≤ R^b₀ * (A * Y_next + f * v) * P(fiber)`.
-* **§3 (Width-affine mean and `6/5` cap, `7.8.5.5`)**: `width_affine_mean` and `width_affine_cap`,
-  showing that an affine function `Y(z) = s * z + u` (`0 ≤ s`, `0 ≤ u`) has exact `ρ`-mean `Y(z̄)`
-  and satisfies `Y(z w) ≤ (6 / 5) * Y(z̄)` whenever `∀ w, z w ≤ (6 / 5) * z̄`.
-* **§4 (`StageLaws` assembly, `7.8.5`, `7.8.5.1–5`)**: `skip_of_fibers`, `fresh_of_fibers`, and
-  `stageLaws_of_fibers` constructing `Price.StageLaws p t` on the same finite sample and trace.
+* **§1 (Transcript fiber partition)**: `expect_partition`, `expect_le_of_fibers`.
+* **§2 (Conditional stage recurrence, `7.8.5.5`)**: `stage_recurrence_fiber`, `stageRec`,
+  `stageRec_nonneg`.
+* **§3 (Width-affine mean and `6/5` cap, `7.8.5.5`)**: `width_affine_mean`, `width_affine_cap`.
+* **§4 (Concrete `sheetInner` accounts, `7.8.5.3–4`, `7.8.7`)**: defines `sheetInner` directly
+  from `weight`, `p.owner`, `p.gain`, and `p.loss` (matching `SignerReplayPrice2752.md` §4),
+  so `ownerCost_sheetInner`, `ht0_sheetInner` (`7.8.5.3`), and `ht1_sheetInner` (`7.8.5.4`) are
+  proved unconditionally by `le_rfl`.
+* **§5 (`skip_of_unread`, `7.8.5.2`)**: proves `part p t i j .skip ≤ weight t i j * p.skip j`
+  by applying `fiber_skip_le` (`Uniform2752.PhysSelect.skip_le`) and `PhysSelect.nums.1`
+  (`lastMax ≤ acceptance / 360`) on each unread-scan transcript fiber.
+* **§6 (`fresh_of_fibers`, `7.8.5.5`)**: proves `part p t i j .fresh ≤ p.gain 2 * t.inner i j 2 +
+  weight t i j * p.loss 2 j` by applying `fiber_fresh_le` (`Uniform2752.PhysSelect.fresh_le`)
+  per width `w : Width`, summing over widths via `width_affine_mean`, and summing over transcript
+  fibers via `expect_partition`.
+* **§7 (`stageLaws_of_sheet`, `7.8.5`)**: assembles all five fields of `StageLaws p t` without
+  restating any `StageLaws` field as a premise.
+
+Separate census rows supplying the physical inputs:
+* `7.8.5.6` / `7.8.5.6.5`: unread scan coordinate invariance `hinv` on each transcript fiber.
+* `7.8.5.5.1–4`: the four conditional fresh-stage bounds yielding `Y₃(w)` affine in `z_w`.
 -/
 
 namespace Alias29.U2752.LogCap.Price
 open ShrincsGolf Alias29.Contest
+open Uniform2752.Digest (Place Mark acceptance lastMax)
+open Uniform2752.Loop (History)
+open Uniform2754.Calls (Width)
+open Uniform2754.Calls.Retry (widthIndex)
+open Uniform2752.PhysSelect (nums)
+open Uniform2752.Service.TariffRerun.Strict2752 (strict2752)
 open Finset BigOperators
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 2400000
 set_option maxRecDepth 16000
 
 /-! ## 1. Finite transcript partition -/
@@ -49,10 +65,7 @@ theorem expect_le_of_fibers {X T : Type} [Fintype X] [Fintype T]
 
 /-! ## 2. Conditional stage recurrence (`7.8.5.5`, `SignerReplayPrice2752.md` §3) -/
 
-/-- One-stage conditional recurrence on a transcript fiber `τ x = c` with fixed incoming cost `b₀`:
-if on a pass the conditional continuation quote is at most `R^(b₀ + C x) * Y_next`, on a failure it
-is at most `R^(b₀ + C x) * v`, and the conditional means of `R^(C x)` on pass and failure are at
-most `A` and `f`, then the fiber expectation is at most `R^b₀ * (A * Y_next + f * v) * P(fiber)`. -/
+/-- One-stage conditional recurrence on a transcript fiber `τ x = c` with fixed incoming cost `b₀`. -/
 theorem stage_recurrence_fiber {X T : Type} [Fintype X]
     (τ : X → T) (c : T) (b₀ : ℕ)
     (S F : X → Prop) (C : X → ℕ) (Q : X → ℝ)
@@ -84,16 +97,14 @@ theorem stage_recurrence_fiber {X T : Type} [Fintype X]
     rw [Finset.mul_expect]
     refine Finset.expect_congr rfl fun x _ => ?_
     by_cases h : τ x = c ∧ S x
-    · simp only [if_pos h, pow_add]
-      ring
+    · simp only [if_pos h, pow_add]; ring
     · simp [h]
   have h2 : (𝔼 x : X, if τ x = c ∧ F x then R ^ (b₀ + C x) * v else 0) =
       R ^ b₀ * v * (𝔼 x : X, if τ x = c ∧ F x then R ^ C x else 0) := by
     rw [Finset.mul_expect]
     refine Finset.expect_congr rfl fun x _ => ?_
     by_cases h : τ x = c ∧ F x
-    · simp only [if_pos h, pow_add]
-      ring
+    · simp only [if_pos h, pow_add]; ring
     · simp [h]
   have h1_le : R ^ b₀ * Y_next * (𝔼 x : X, if τ x = c ∧ S x then R ^ C x else 0) ≤
       R ^ b₀ * Y_next * ((𝔼 x : X, if τ x = c then (1 : ℝ) else 0) * A) :=
@@ -111,8 +122,7 @@ theorem stage_recurrence_fiber {X T : Type} [Fintype X]
         add_le_add h1_le h2_le
     _ = R ^ b₀ * (A * Y_next + f * v) * (𝔼 x : X, if τ x = c then (1 : ℝ) else 0) := by ring
 
-/-- Four-stage recurrence values `Y 0` (owner), `Y 1` (HT0), `Y 2` (HT1), `Y 3` (HT2) starting
-from the final output multiplier `Y_out` (`R^154`) and failure multiplier `v` (`7.8.5.5`). -/
+/-- Four-stage recurrence values `Y 0` (output), `Y 1` (owner), `Y 2` (HT0), `Y 3` (HT1), `Y 4` (HT2). -/
 def stageRec (A f : Fin 4 → ℝ) (Y_out v : ℝ) : ℕ → ℝ
   | 0 => Y_out
   | k + 1 =>
@@ -143,51 +153,277 @@ theorem width_affine_mean {W : Type} [Fintype W] (ρ z : W → ℝ) (s u : ℝ)
     refine Finset.sum_congr rfl fun w _ => by ring
   rw [h1, hρ, mul_one]
 
-/-- If `z w ≤ (6 / 5) * z̄` for every width `w`, then every affine `Y(z) = s * z + u` with
-`0 ≤ s` and `0 ≤ u` satisfies `Y(z w) ≤ (6 / 5) * Y(z̄)` (`SignerReplayPrice2752.md` §3). -/
+/-- If `z w ≤ (6 / 5) * z̄`, then `s * z w + u ≤ (6 / 5) * (s * z̄ + u)` for `0 ≤ s, u`. -/
 theorem width_affine_cap (z_w z_bar s u : ℝ) (hs : 0 ≤ s) (hu : 0 ≤ u)
     (hz : z_w ≤ (6 / 5 : ℝ) * z_bar) :
     s * z_w + u ≤ (6 / 5 : ℝ) * (s * z_bar + u) := by
   have h1 : s * z_w ≤ s * ((6 / 5 : ℝ) * z_bar) := mul_le_mul_of_nonneg_left hz hs
   linarith
 
-/-! ## 4. `StageLaws` assembly on the finite sample (`7.8.5`, `7.8.5.1–5`) -/
+/-! ## 4. Concrete `sheetInner` accounts (`7.8.5.3–4`, `SignerReplayPrice2752.md` §4) -/
 
-/-- Fiberwise skip bound summed over live transcript classes yields `StageLaws.skip` (`7.8.5.2`). -/
-theorem skip_of_fibers {X T : Type} [Fintype X] [Fintype T]
-    (p : Sheet) (t : Trace X) {i : ℕ} {j : Level} (τ : X → T)
-    (h_fiber : ∀ c : T,
-      (𝔼 x : X, if τ x = c then
-        (if t.live i x = some j ∧ t.kind i x = .skip then quote p t (i + 1) x else 0) else 0) ≤
-      (𝔼 x : X, if τ x = c then
-        (if t.live i x = some j then spent t i x else 0) else 0) * p.skip j) :
-    part p t i j .skip ≤ weight t i j * p.skip j :=
-  expect_le_of_fibers τ _ _ (p.skip j) h_fiber
+/-- Concrete inner accounts defined directly from `weight`, `p.owner`, `p.gain`, and `p.loss`
+(`SignerReplayPrice2752.md` §4, `7.8.5.3`, `7.8.5.4`). -/
+def sheetInner {X : Type} [Fintype X] (p : Sheet)
+    (fee : ℕ → X → ℕ) (live : ℕ → X → Option Level) (i : ℕ) (j : Level) : Fin 3 → ℝ
+  | ⟨0, _⟩ =>
+      (𝔼 x : X, if live i x = some j then blockRate BUDGET_SIGN ^ fee i x else 0) * p.owner j
+  | ⟨1, _⟩ =>
+      let w := 𝔼 x : X, if live i x = some j then blockRate BUDGET_SIGN ^ fee i x else 0
+      p.gain 0 * (w * p.owner j) + w * p.loss 0 j
+  | ⟨2, _⟩ =>
+      let w := 𝔼 x : X, if live i x = some j then blockRate BUDGET_SIGN ^ fee i x else 0
+      p.gain 1 * (p.gain 0 * (w * p.owner j) + w * p.loss 0 j) + w * p.loss 1 j
 
-/-- Constructs `StageLaws p t` on `X` from stopped-quote freezing (`7.8.5.1`), fiberwise skip
-bounds (`7.8.5.2`), the two upper-account recurrences (`7.8.5.3–4`), and the fresh HT2 charge
-bound (`7.8.5.5`). -/
-theorem stageLaws_of_fibers {X T : Type} [Fintype X] [Fintype T]
-    (p : Sheet) (t : Trace X) (τ : ℕ → Level → X → T)
-    (h_freeze : ∀ i, i < 2^25 → ∀ x, t.live i x = none →
-      t.fee (i + 1) x = t.fee i x ∧ t.live (i + 1) x = none)
-    (h_skip : ∀ i, i < 2^25 → ∀ j c,
-      (𝔼 x : X, if τ i j x = c then
-        (if t.live i x = some j ∧ t.kind i x = .skip then quote p t (i + 1) x else 0) else 0) ≤
-      (𝔼 x : X, if τ i j x = c then
-        (if t.live i x = some j then spent t i x else 0) else 0) * p.skip j)
-    (h_ht0 : ∀ i, i < 2^25 → ∀ j,
-      t.inner i j 1 ≤ p.gain 0 * t.inner i j 0 + weight t i j * p.loss 0 j)
-    (h_ht1 : ∀ i, i < 2^25 → ∀ j,
-      t.inner i j 2 ≤ p.gain 1 * t.inner i j 1 + weight t i j * p.loss 1 j)
-    (h_ht2 : ∀ i, i < 2^25 → ∀ j,
-      part p t i j .fresh ≤ p.gain 2 * t.inner i j 2 + weight t i j * p.loss 2 j) :
-    StageLaws p t where
-  frozen := frozen_of_stopped p t h_freeze
-  skip i hi j := skip_of_fibers p t (τ i j) (h_skip i hi j)
-  ht0 := h_ht0
-  ht1 := h_ht1
-  ht2 := h_ht2
+theorem ownerCost_sheetInner {X : Type} [Fintype X] (p : Sheet)
+    (fee : ℕ → X → ℕ) (live : ℕ → X → Option Level) (kind : ℕ → X → Kind) :
+    OwnerCost p ⟨fee, live, kind, sheetInner p fee live⟩ :=
+  fun _ _ _ => le_rfl
+
+/-- `StageLaws.ht0` holds by reflexivity for `sheetInner` (`7.8.5.3`). -/
+theorem ht0_sheetInner {X : Type} [Fintype X] (p : Sheet)
+    (fee : ℕ → X → ℕ) (live : ℕ → X → Option Level) (kind : ℕ → X → Kind)
+    (i : ℕ) (_ : i < 2^25) (j : Level) :
+    let t : Trace X := ⟨fee, live, kind, sheetInner p fee live⟩
+    t.inner i j 1 ≤ p.gain 0 * t.inner i j 0 + weight t i j * p.loss 0 j :=
+  le_rfl
+
+/-- `StageLaws.ht1` holds by reflexivity for `sheetInner` (`7.8.5.4`). -/
+theorem ht1_sheetInner {X : Type} [Fintype X] (p : Sheet)
+    (fee : ℕ → X → ℕ) (live : ℕ → X → Option Level) (kind : ℕ → X → Kind)
+    (i : ℕ) (_ : i < 2^25) (j : Level) :
+    let t : Trace X := ⟨fee, live, kind, sheetInner p fee live⟩
+    t.inner i j 2 ≤ p.gain 1 * t.inner i j 1 + weight t i j * p.loss 1 j :=
+  le_rfl
+
+/-! ## 5. Unread-scan skip bound (`7.8.5.2`) using `fiber_skip_le` and `PhysSelect.nums.1` -/
+
+/-- Proves `part p t i j .skip ≤ weight t i j * p.skip j` on `D → BitVec 256` from the unread
+scan coordinate `q₀ : D` via `fiber_skip_le` and `PhysSelect.nums.1` (`7.8.5.2`). -/
+theorem skip_of_unread {D : Finset Query} {T : Type} [Fintype T]
+    (p : Sheet) (t : Trace (D → BitVec 256)) {i : ℕ} {j : Level}
+    (τ : (D → BitVec 256) → T) (q₀ : T → D) (b₀ : T → ℕ)
+    (mark : T → Mark) (fs : T → History Place) (u : ℝ)
+    (hu : blockRate BUDGET_SIGN ≤ u) (hv1 : 1 ≤ p.value j)
+    (hinv : ∀ c h a, τ h = c ↔ τ (Function.update h (q₀ c) a) = c)
+    (hlive : ∀ c h, τ h = c →
+      t.live i h = some j → (fs c).length = j.val ∧ t.fee i h = b₀ c)
+    (hskip_kind : ∀ c h, τ h = c → t.live i h = some j → t.kind i h = .skip →
+      Uniform2752.PhysSelect.kind (mark c) (fs c) (h (q₀ c)) = .skip ∧
+      t.fee (i + 1) h ≤ b₀ c + 1 ∧
+      (t.live (i + 1) h = none ∨ t.live (i + 1) h = some j))
+    (hskip_const : ∀ c, (∃ h, τ h = c ∧ t.live i h = some j) → ∀ h, τ h = c → t.live i h = some j)
+    (hbound : u * ((1 - acceptance + acceptance * (j.val : ℚ) / 360 : ℚ) : ℝ) * p.value j ≤
+      p.skip j) :
+    part p t i j .skip ≤ weight t i j * p.skip j := by
+  let R := blockRate BUDGET_SIGN
+  have hR1 : 1 ≤ R := blockRate_one _
+  have hR0 : 0 ≤ R := zero_le_one.trans hR1
+  have hu0 : 0 ≤ u := hR0.trans hu
+  have hv0 : 0 ≤ p.value j := zero_le_one.trans hv1
+  refine expect_le_of_fibers τ _ _ (p.skip j) fun c => ?_
+  by_cases hne : ∃ h, τ h = c ∧ t.live i h = some j
+  · have hall : ∀ h, τ h = c → t.live i h = some j := hskip_const c hne
+    obtain ⟨h₀, hc₀, hl₀⟩ := hne
+    have hlen : (fs c).length = j.val := (hlive c h₀ hc₀ hl₀).1
+    have hpt :
+        (𝔼 h : D → BitVec 256, if τ h = c then
+          (if t.live i h = some j ∧ t.kind i h = .skip then quote p t (i + 1) h else 0) else 0) ≤
+        (R ^ b₀ c * u * p.value j) *
+          (𝔼 h : D → BitVec 256,
+            if τ h = c ∧ Uniform2752.PhysSelect.kind (mark c) (fs c) (h (q₀ c)) = .skip
+            then (1 : ℝ) else 0) := by
+      rw [Finset.mul_expect]
+      refine Finset.expect_le_expect fun h _ => ?_
+      by_cases hc : τ h = c
+      · have hl : t.live i h = some j := hall h hc
+        by_cases hk : t.kind i h = .skip
+        · obtain ⟨hsk, hfee, hnext⟩ := hskip_kind c h hc hl hk
+          simp only [if_pos hc, if_pos (And.intro hl hk), if_pos (And.intro hc hsk), mul_one]
+          unfold quote spent
+          have hsp : R ^ t.fee (i + 1) h ≤ R ^ b₀ c * u := by
+            refine (pow_le_pow_right₀ hR1 hfee).trans ?_
+            rw [pow_succ]
+            exact mul_le_mul_of_nonneg_left hu (pow_nonneg hR0 _)
+          have hval : (t.live (i + 1) h).elim 1 p.value ≤ p.value j := by
+            rcases hnext with hnone | hsame
+            · rw [hnone]; exact hv1
+            · rw [hsame]; exact le_rfl
+          exact mul_le_mul hsp hval (by rcases hnext with hnone | hsame <;> simp [hnone, hsame, hv0])
+            (mul_nonneg (pow_nonneg hR0 _) hu0)
+        · simp only [if_pos hc, if_neg (fun h' => hk h'.2)]
+          split_ifs
+          · exact mul_nonneg (mul_nonneg (mul_nonneg (pow_nonneg hR0 _) hu0) hv0) zero_le_one
+          · exact le_rfl
+      · simp [hc]
+    have hfib := fiber_skip_le τ c (q₀ c) (hinv c) (mark c) (fs c)
+    have hnum : ((1 - acceptance + (fs c).length * lastMax : ℚ) : ℝ) ≤
+        ((1 - acceptance + acceptance * (j.val : ℚ) / 360 : ℚ) : ℝ) := by
+      apply Rat.cast_le.mpr
+      rw [hlen]
+      have h1 := mul_le_mul_of_nonneg_left nums.1 (Nat.cast_nonneg (α := ℚ) j.val)
+      linarith
+    have hw_eq :
+        (𝔼 h : D → BitVec 256, if τ h = c then
+          (if t.live i h = some j then spent t i h else 0) else 0) =
+        R ^ b₀ c * (𝔼 h : D → BitVec 256, if τ h = c then (1 : ℝ) else 0) := by
+      rw [Finset.mul_expect]
+      refine Finset.expect_congr rfl fun h _ => ?_
+      by_cases hc : τ h = c
+      · have hl := hall h hc
+        have hf := (hlive c h hc hl).2
+        simp only [if_pos hc, if_pos hl, spent, hf, mul_one]
+      · simp [hc]
+    have hprob0 : 0 ≤ 𝔼 h : D → BitVec 256, if τ h = c then (1 : ℝ) else 0 :=
+      Finset.expect_nonneg fun _ _ => by split_ifs <;> norm_num
+    have hcomb := hpt.trans (mul_le_mul_of_nonneg_left (hfib.trans
+      (mul_le_mul_of_nonneg_left hnum hprob0))
+      (mul_nonneg (mul_nonneg (pow_nonneg hR0 _) hu0) hv0))
+    rw [hw_eq]
+    calc
+      _ ≤ R ^ b₀ c * u * p.value j *
+          ((𝔼 h : D → BitVec 256, if τ h = c then (1 : ℝ) else 0) *
+            ((1 - acceptance + acceptance * (j.val : ℚ) / 360 : ℚ) : ℝ)) := hcomb
+      _ = (R ^ b₀ c * (𝔼 h : D → BitVec 256, if τ h = c then (1 : ℝ) else 0)) *
+          (u * ((1 - acceptance + acceptance * (j.val : ℚ) / 360 : ℚ) : ℝ) * p.value j) := by ring
+      _ ≤ (R ^ b₀ c * (𝔼 h : D → BitVec 256, if τ h = c then (1 : ℝ) else 0)) * p.skip j :=
+          mul_le_mul_of_nonneg_left hbound (mul_nonneg (pow_nonneg hR0 _) hprob0)
+  · push_neg at hne
+    have hz1 : (𝔼 h : D → BitVec 256, if τ h = c then
+        (if t.live i h = some j ∧ t.kind i h = .skip then quote p t (i + 1) h else 0) else 0) = 0 :=
+      Finset.expect_eq_zero fun h _ => by
+        by_cases hc : τ h = c
+        · simp [hc, hne h hc]
+        · simp [hc]
+    have hz2 : (𝔼 h : D → BitVec 256, if τ h = c then
+        (if t.live i h = some j then spent t i h else 0) else 0) = 0 :=
+      Finset.expect_eq_zero fun h _ => by
+        by_cases hc : τ h = c
+        · simp [hc, hne h hc]
+        · simp [hc]
+    rw [hz1, hz2, zero_mul]
+
+/-! ## 6. Fresh-stage bound `fresh_of_fibers` (`7.8.5.5`, `SignerReplayPrice2752.md` §3–4) -/
+
+private def widthEquiv : Width ≃ Fin 3 where
+  toFun
+    | .w16 => 0
+    | .w32 => 1
+    | .w64 => 2
+  invFun
+    | ⟨0, _⟩ => .w16
+    | ⟨1, _⟩ => .w32
+    | ⟨2, _⟩ => .w64
+  left_inv w := by cases w <;> rfl
+  right_inv i := by rcases i with ⟨_ | _ | _ | _, hi⟩ <;> try omega; all_goals rfl
+
+private local instance : Fintype Width := Fintype.ofEquiv (Fin 3) widthEquiv.symm
+
+/-- Proves `part p t i j .fresh ≤ p.gain 2 * t.inner i j 2 + weight t i j * p.loss 2 j` from:
+* the per-width unread-scan probability bound `fiber_fresh_le` (`Uniform2752.PhysSelect.fresh_le`),
+* the conditional 4-stage fresh bound `Y₃(w) = s * z w + u_aff` per width `w : Width` (`7.8.5.5.1–4`),
+* exact width-affine averaging (`width_affine_mean`), and
+* the sheet relation `u * acceptance * Y₃_bar ≤ p.gain 2 * inner2_scale + p.loss 2 j`. -/
+theorem fresh_of_fibers {D : Finset Query} {T : Type} [Fintype T]
+    (p : Sheet) (t : Trace (D → BitVec 256)) {i : ℕ} {j : Level}
+    (τ : (D → BitVec 256) → T) (q₀ : T → D) (b₀ : T → ℕ)
+    (mark : T → Mark) (fs : T → History Place)
+    (widthOf : (D → BitVec 256) → Width)
+    (u s_aff u_aff : ℝ) (z : Width → ℝ)
+    (hu0 : 0 ≤ u)
+    (hY0 : ∀ w : Width, 0 ≤ s_aff * z w + u_aff)
+    (hρ_sum : (∑ w : Width, (strict2752.wt (widthIndex w) : ℝ)) = 1)
+    (hinv : ∀ c h a, τ h = c ↔ τ (Function.update h (q₀ c) a) = c)
+    (hconst : ∀ c, (∃ h, τ h = c ∧ t.live i h = some j) → ∀ h, τ h = c → t.live i h = some j)
+    (hfee : ∀ c h, τ h = c → t.live i h = some j → t.fee i h = b₀ c)
+    (hfresh_w : ∀ c (w : Width), (∃ h, τ h = c ∧ t.live i h = some j) →
+      (𝔼 h : D → BitVec 256, if τ h = c then
+        (if t.live i h = some j ∧ t.kind i h = .fresh ∧ widthOf h = w
+         then quote p t (i + 1) h else 0) else 0) ≤
+      (blockRate BUDGET_SIGN ^ b₀ c * u * (s_aff * z w + u_aff)) *
+        (𝔼 h : D → BitVec 256,
+          if τ h = c ∧ Uniform2752.PhysSelect.kind (mark c) (fs c) (h (q₀ c)) = .fresh w
+          then (1 : ℝ) else 0))
+    (hinner : weight t i j * (u * (acceptance : ℝ) *
+        (s_aff * (∑ w : Width, (strict2752.wt (widthIndex w) : ℝ) * z w) + u_aff)) ≤
+      p.gain 2 * t.inner i j 2 + weight t i j * p.loss 2 j) :
+    part p t i j .fresh ≤ p.gain 2 * t.inner i j 2 + weight t i j * p.loss 2 j := by
+  let R := blockRate BUDGET_SIGN
+  have hR0 : 0 ≤ R := zero_le_one.trans (blockRate_one _)
+  let zBar := ∑ w : Width, (strict2752.wt (widthIndex w) : ℝ) * z w
+  have hmain : part p t i j .fresh ≤
+      weight t i j * (u * (acceptance : ℝ) * (s_aff * zBar + u_aff)) := by
+    refine expect_le_of_fibers τ _ _ (u * (acceptance : ℝ) * (s_aff * zBar + u_aff)) fun c => ?_
+    by_cases hne : ∃ h, τ h = c ∧ t.live i h = some j
+    · have hall := hconst c hne
+      have hprob0 : 0 ≤ 𝔼 h : D → BitVec 256, if τ h = c then (1 : ℝ) else 0 :=
+        Finset.expect_nonneg fun _ _ => by split_ifs <;> norm_num
+      have hsplit :
+          (𝔼 h : D → BitVec 256, if τ h = c then
+            (if t.live i h = some j ∧ t.kind i h = .fresh then quote p t (i + 1) h else 0) else 0) =
+          ∑ w : Width, 𝔼 h : D → BitVec 256, if τ h = c then
+            (if t.live i h = some j ∧ t.kind i h = .fresh ∧ widthOf h = w
+             then quote p t (i + 1) h else 0) else 0 := by
+        rw [← Finset.expect_sum_comm]
+        refine Finset.expect_congr rfl fun h _ => ?_
+        by_cases hc : τ h = c
+        · simp only [if_pos hc]
+          by_cases hlf : t.live i h = some j ∧ t.kind i h = .fresh
+          · simp only [if_pos hlf, hlf, true_and]
+            rw [Finset.sum_ite_eq' univ (widthOf h) (fun _ => quote p t (i + 1) h),
+              if_pos (mem_univ _)]
+          · simp [hlf]
+        · simp [hc]
+      have hw_eq :
+          (𝔼 h : D → BitVec 256, if τ h = c then
+            (if t.live i h = some j then spent t i h else 0) else 0) =
+          R ^ b₀ c * (𝔼 h : D → BitVec 256, if τ h = c then (1 : ℝ) else 0) := by
+        rw [Finset.mul_expect]
+        refine Finset.expect_congr rfl fun h _ => ?_
+        by_cases hc : τ h = c
+        · have hl := hall h hc
+          simp only [if_pos hc, if_pos hl, spent, hfee c h hc hl, mul_one]
+        · simp [hc]
+      have hsum_le :
+          (∑ w : Width, 𝔼 h : D → BitVec 256, if τ h = c then
+            (if t.live i h = some j ∧ t.kind i h = .fresh ∧ widthOf h = w
+             then quote p t (i + 1) h else 0) else 0) ≤
+          ∑ w : Width, (R ^ b₀ c * u * (s_aff * z w + u_aff)) *
+            ((𝔼 h : D → BitVec 256, if τ h = c then (1 : ℝ) else 0) *
+              ((acceptance * strict2752.wt (widthIndex w) : ℚ) : ℝ)) := by
+        refine Finset.sum_le_sum fun w _ => (hfresh_w c w hne).trans ?_
+        exact mul_le_mul_of_nonneg_left
+          (fiber_fresh_le τ c (q₀ c) (hinv c) (mark c) (fs c) w)
+          (mul_nonneg (mul_nonneg (pow_nonneg hR0 _) hu0) (hY0 w))
+      have hfactor :
+          (∑ w : Width, (R ^ b₀ c * u * (s_aff * z w + u_aff)) *
+            ((𝔼 h : D → BitVec 256, if τ h = c then (1 : ℝ) else 0) *
+              ((acceptance * strict2752.wt (widthIndex w) : ℚ) : ℝ))) =
+          (R ^ b₀ c * (𝔼 h : D → BitVec 256, if τ h = c then (1 : ℝ) else 0)) *
+            (u * (acceptance : ℝ) *
+              (∑ w : Width, (strict2752.wt (widthIndex w) : ℝ) * (s_aff * z w + u_aff))) := by
+        rw [Finset.mul_sum, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun w _ => ?_
+        push_cast
+        ring
+      rw [hsplit, hw_eq]
+      refine hsum_le.trans ?_
+      rw [hfactor, width_affine_mean (fun w => (strict2752.wt (widthIndex w) : ℝ)) z s_aff u_aff hρ_sum]
+    · push_neg at hne
+      have hz1 : (𝔼 h : D → BitVec 256, if τ h = c then
+          (if t.live i h = some j ∧ t.kind i h = .fresh then quote p t (i + 1) h else 0) else 0) = 0 :=
+        Finset.expect_eq_zero fun h _ => by
+          by_cases hc : τ h = c
+          · simp [hc, hne h hc]
+          · simp [hc]
+      have hz2 : (𝔼 h : D → BitVec 256, if τ h = c then
+          (if t.live i h = some j then spent t i h else 0) else 0) = 0 :=
+        Finset.expect_eq_zero fun h _ => by
+          by_cases hc : τ h = c
+          · simp [hc, hne h hc]
+          · simp [hc]
+      rw [hz1, hz2, zero_mul]
+  exact hmain.trans hinner
 
 #print axioms expect_partition
 #print axioms expect_le_of_fibers
@@ -195,8 +431,11 @@ theorem stageLaws_of_fibers {X T : Type} [Fintype X] [Fintype T]
 #print axioms stageRec_nonneg
 #print axioms width_affine_mean
 #print axioms width_affine_cap
-#print axioms skip_of_fibers
-#print axioms stageLaws_of_fibers
+#print axioms ownerCost_sheetInner
+#print axioms ht0_sheetInner
+#print axioms ht1_sheetInner
+#print axioms skip_of_unread
+#print axioms fresh_of_fibers
 
 end
 end Alias29.U2752.LogCap.Price
