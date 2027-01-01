@@ -79,6 +79,35 @@ def dag(args):
                     yield asm, "uncovered", *sorted(missing)
 
 
+def lake_issues(config, modules):
+    exact, prefixes = set(), set()
+    for lib in config["lean_lib"]:
+        if lib.get("srcDir", config.get("srcDir", ".")) != "src":
+            continue
+        roots = set(lib.get("roots", [lib["name"]]))
+        for name in sorted(roots - modules):
+            yield "missing root", name
+        exact.update(roots)
+        for glob in lib.get("globs", [r + ".*" for r in roots]):
+            if glob.endswith((".*", ".+")):
+                prefixes.add(glob[:-1])
+                if glob.endswith(".*"):
+                    exact.add(glob[:-2])
+            else:
+                exact.add(glob)
+                if glob not in modules and glob not in roots:
+                    yield "missing glob", glob
+    for module in sorted(modules - exact):
+        if not module.startswith(tuple(prefixes)):
+            yield "uncovered", module
+
+
+def lake(args):
+    sha = revision(args.bundle)
+    config = tomllib.loads(git("show", sha + ":lakefile.toml").decode())
+    yield from lake_issues(config, set(inventory(sha)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(required=True)
@@ -94,6 +123,9 @@ def main():
     p = commands.add_parser("dag")
     p.add_argument("checklist", type=Path)
     p.set_defaults(run=dag)
+    p = commands.add_parser("lake")
+    p.add_argument("bundle", nargs="?", default="HEAD")
+    p.set_defaults(run=lake)
     args = parser.parse_args()
     found = False
     for row in args.run(args):

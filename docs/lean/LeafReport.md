@@ -108,3 +108,5 @@ source alone does not validate its imports.
 `provenance BUNDLE BASE OWNER...` prints changed Lean paths whose blob at the same path matches no owner tip. Deletions require an owner tip without the path.
 
 `dag CHECKLIST` reports missing references, cycle members, groups with no reachable leaves and assembly leaves that fail to reach sibling leaves through transitive premises. Groups are expanded through their children.
+
+`lake [TIP]` compares tracked src modules with the src libraries in lakefile.toml at the same revision. Exact names, roots, inclusive .* and descendants-only .+ are checked. The default revision is HEAD.
