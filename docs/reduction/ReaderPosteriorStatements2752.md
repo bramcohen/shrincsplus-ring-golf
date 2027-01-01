@@ -1,0 +1,209 @@
+# R.13.2.2 posterior kernel statements
+
+Paper reference [Carbon3PosteriorKernelR13.md](https://github.com/bramcohen/shrincsplus-ring-golf/blob/0193e4ac5180e53bf8e4e516ba66f74c4f89282c/docs/reduction/Carbon3PosteriorKernelR13.md),
+Stage 2 §§5.1–5.5. The statements below are a transcription
+interface. This branch is based on main at 0b4d812b83. The Lean
+declarations from R.13.2.1 used in the signatures are on
+integration-0101 at 752b4c1cab. No proof is added here.
+
+## Common types and definitions
+
+The public inputs are `a : Adversary SignerLog.sub.sizes`, `Q : ℕ`
+and `input : ShrincsGolf.Input legacy2752.sizes .sign`. Use the
+same signing input as the rest of the installed population. The
+following abbreviations describe the scope of each statement.
+
+```lean
+D := PopulationScope.domain a Q
+hb := PopulationScope.bank a Q
+book := fun r (_ : isQuarter r) => hb (Bank.included (q := ringQuery r) rfl)
+C := paidBase hb input
+F := LogRows.failure hb C
+M := (Finset.univ : Finset (Salt × Message)).image (fun rm => msg rm.1 rm.2)
+X := (Loc → BitVec 256) × (Message → BitVec 256) × SecretKey ×
+  (↥M → BitVec 256) × Option FibTab
+```
+
+The definition of paidBase is on the normalized branch in
+Uniform2752NoncePaidBase. This corrects the paper's application of
+paidFocusedCalls to bank inclusion. Use the raw/secret-constant
+functions `fun _ _ => Ut₀ hb C` and its Us₀, Ub₀, Uo₀ variants
+when forming tagInputs2752. These agree with LogRows.failure, and
+LogRows.at_key identifies the failure at each forward key with
+LogRows.decisions hb C of its table.
+
+Use the paper's cleanTab, spliceMsg and carryOf in the following
+definitions. The intended concrete carryOf uses the normalized scan
+on the cleaned table and a carry constructor for its result.
+The constructor referred to as carryOfTop needs a supplied Lean
+definition and a paper statement of its valid scan scope. Passing a
+carry and its alignment law as hypotheses would leave the concrete
+leaf open.
+
+For `r : RawTable`, `h : Tables D` and `x : X` define
+`shifted := phiShift D book x.1 h`,
+`f := LogRows.decisions hb C shifted`,
+`dec := decoderP point2752 (quietScan (carryOf r shifted)) f`.
+Define `msgWords h rm := h ⟨msg rm.1 rm.2, PopulationScope.messages a Q rm.1 rm.2⟩`.
+Let `auxWt` be the inverse of the rational cardinality of the first
+four factors of X. Define the following operations.
+
+```lean
+unifFiberWt (dec : BitVec 256 → Option Answer) (o : Option Answer)
+    (w : BitVec 256) : ℚ
+sfWeight (dec : BitVec 256 → Option Answer) (fib : FibTab) : ℚ
+posteriorWt (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) (fib : FibTab) : ℚ
+ker (r : RawTable) (h : Tables D) (x : X) : ℚ
+```
+
+unifFiberWt uses reciprocal fiber size on a nonempty fiber and
+uniform word mass on an empty fiber. sfWeight is the product of
+those weights over `(Salt × Message) × Option Answer`.
+posteriorWt pins each observed entry to its actual word and uses
+unifFiberWt on the other entries. In ker multiply auxWt by the
+following mass. If usable f and `x.2.2.2.2 = some fib), use
+`posteriorWt dec (msgWords h) fib`. If unusable f and the optional
+fiber is none, use one. Use zero in the other two cases.
+
+## Normalization, decoder and congruence
+
+```lean
+theorem unifFiberWt_nonneg (dec : BitVec 256 → Option Answer)
+    (o : Option Answer) (w : BitVec 256) :
+    0 ≤ unifFiberWt dec o w
+
+theorem unifFiberWt_sum_one (dec : BitVec 256 → Option Answer)
+    (o : Option Answer) :
+    (∑ w : BitVec 256, unifFiberWt dec o w) = 1
+
+theorem sfWeight_sum_one (dec : BitVec 256 → Option Answer) :
+    (∑ fib : FibTab, sfWeight dec fib) = 1
+
+theorem posteriorWt_sum_one (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) :
+    (∑ fib : FibTab, posteriorWt dec words fib) = 1
+
+theorem ker_nonneg (r : RawTable) (h : Tables D) (x : X) :
+    0 ≤ ker r h x
+
+theorem ker_sum_one (r : RawTable) (h : Tables D) :
+    (∑ x : X, ker r h x) = 1
+
+theorem ker_seed_salt_mass (r : RawTable) (h : Tables D)
+    (S : Loc → BitVec 256) (salt : Message → BitVec 256) :
+    (∑ x : SecretKey × (↥M → BitVec 256) × Option FibTab,
+      ker r h (S, salt, x.1, x.2.1, x.2.2)) =
+      ((Fintype.card (Loc → BitVec 256) : ℚ) *
+       (Fintype.card (Message → BitVec 256) : ℚ))⁻¹
+
+def dk : DecodedKernel ker := mkDecodedKernel ker ker_nonneg ker_sum_one
+
+theorem decoded_seed_card (r : RawTable) (h : Tables D)
+    (S : Loc → BitVec 256) :
+    (Fintype.card {s : Fin dk.N // (dk.dec r h s).1 = S} : ℚ) =
+      (dk.N : ℚ) / Fintype.card (Loc → BitVec 256)
+
+theorem ker_congr_of_preserved (r : RawTable) (h g : Tables D) (x : X)
+    (decisions_eq : LogRows.decisions hb C (phiShift D book x.1 g) =
+      LogRows.decisions hb C (phiShift D book x.1 h))
+    (carry_eq : carryOf r g = carryOf r h)
+    (msg_eq : msgWords g = msgWords h) :
+    ker r g x = ker r h x
+```
+
+The two-coordinate mass statement stops the paper's seed marginal
+sum before summing salt, as required by ReaderColumnInputs2752.
+It adds no independence hypothesis. For the decoder statement,
+sum dk.count over all decoded outputs with the specified seed.
+The congruence uses carryOf's cleanTab factorization. A concrete
+proof of carry_eq under the free-mask overlay belongs to R.14.1.
+
+## Fresh rows and exact counts
+
+Define sel on each forward live leaf as prodDraw of the positive
+coin-ticket draw and the positive sfWeight draw at its decoder.
+Write `T := (tagInputs2752 … hb C sel).T` with the four row
+functions above. Let `R := Fin dk.N`,
+`RP := Tp (min 4 (Q - 2)) × R`,
+`Base := Tickets (rawMass unpackCoefficients) × Tickets (coinSample a).law.wt`.
+Let `decZero h := decide (usable (LogRows.decisions hb C h))`
+and `tableCount l := Fintype.card {h : Tables D // decZero h = l}`.
+Here are the exact row interfaces.
+
+```lean
+def fresh' (e : Rows T a D R) : Bool :=
+  decZero (phiShift D book (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2).1 e.2.2.1)
+
+def fresh_prefixed (e : Rows T a D RP) : Bool :=
+  fresh' (stripPrefix T a D Q R e).1
+
+theorem oldEligible_base_card (b : Base) (l : Bool) :
+    Fintype.card {e : Rows T a D R //
+      rowBase T a D R e = b ∧ oldEligible F T a D R e = l} =
+      Fintype.card (Tickets T.p) * tableCount l * dk.N
+
+theorem fresh_base_card (b : Base) (l : Bool) :
+    Fintype.card {e : Rows T a D R //
+      rowBase T a D R e = b ∧ fresh' e = l} =
+      Fintype.card (Tickets T.p) * tableCount l * dk.N
+
+theorem same' (b : Base) (l : Bool) :
+    Fintype.card {e : Rows T a D R //
+      rowBase T a D R e = b ∧ oldEligible F T a D R e = l} =
+    Fintype.card {e : Rows T a D R //
+      rowBase T a D R e = b ∧ fresh' e = l}
+
+theorem same_prefixed (b : Base) (l : Bool) :
+    Fintype.card {e : Rows T a D RP //
+      rowBase T a D RP e = b ∧ oldEligible F T a D RP e = l} =
+    Fintype.card {e : Rows T a D RP //
+      rowBase T a D RP e = b ∧ fresh_prefixed e = l}
+
+def tagRow_fresh (e : Rows T a D R) : Option T.B
+def obsHead_fresh (e : Rows T a D R) : Starts × DigTab
+
+theorem hdead (e : Rows T a D R) (dead : fresh' e = false) :
+    tagRow_fresh e = none
+```
+
+tagRow_fresh on a live row returns the tag for the raw word,
+decoded dummy secret, and shifted table spliced with the decoded
+dummy messages, together with the row's coin and decoded fiber.
+The positive kernel mass at a realized decoder slot rules out
+none and a zero-weight fiber on a live row. The coin ticket supplies
+positive weight. The splice invariance supplies the live-leaf
+evidence. On a dead row tagRow_fresh returns none.
+obsHead_fresh always returns the starts of its decoded salt and
+the decoder applied to the original message words. Those are
+definitions of the two observables, including for unusable rows.
+
+The slot-facing count uses precisely the field from
+ReaderConcretePopulation2752, with T and F corrected as above.
+Here panels must be the concrete panel map whose scan and selected
+game yield the same decoder and start laws. A general-purpose
+theorem with agreement of those laws as inputs is a useful helper
+and does not meet the final leaf by itself.
+
+```lean
+theorem freshRowCount (b₀ b : T.B) (r : Starts) (H : DigTab) :
+    castQ (((Finset.univ.filter fun e : Rows T a D R =>
+      tagRow_fresh e = some b ∧ obsHead_fresh e = (r, H)).card : ℚ) /
+      (Fintype.card (Rows T a D R) : ℚ)) =
+      castQ (T.w b) *
+        Pr[= r | tab (fun _ : Message =>
+          (config (ReaderCharge.gameAt F T Q
+            (slots T a Q panels b₀) tg.hu b)).r0Dist)] *
+        Pr[= H | tab (fun _ : Salt × Message =>
+          ReaderCharge.optionsAt F T Q (slots T a Q panels b₀) b)]
+```
+
+The leaf theorem posterior_kernel_same_and_rows will return the
+old and fresh base-count equalities, the two matching equalities,
+hdead and the slot-facing freshRowCount over these definitions.
+Use the existing liftedPerm2752 for downstream reindexing. The
+checklist currently lists only R.13.2.1. Supplying an arbitrary
+paid base, carry, panel agreement or message-invariance proof as a
+new hypothesis does not close the leaf. The base and input wiring
+and the concrete carry and panel links need review before that
+assembly. This note makes no build or closure claim.
