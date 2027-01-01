@@ -121,12 +121,9 @@ theorem installed {rs : List Row} {ms cs : List Nat} (trace : RowsTrace rs i s t
   have a := installed_at trace valid values check pos heap id lo hi
   exact ⟨_,a⟩
 
-theorem modulus_of_rows {rs : List Row} {cs ms : List Nat} {v w : MachineState}
-    (trace : RowsTrace rs 1 v w) (sizes : Schedule rs cs 1)
-    (fields : SetupFields rs ms) (check : Checks rs ms 1 h.count)
-    (heap : v.getReg .x13 = 0x101000) (id : v.getReg .x14 = 0)
-    (mem : t.mem = w.mem) (lo : 1 ≤ j) (hi : j < h.count) : Modulus t j := by
-  obtain ⟨m,fit,f⟩ := installed trace sizes fields check
+theorem modulus (e : Installed h t) (lo : 1 ≤ j) (hi : j < h.count) : Modulus t j := by
+  obtain ⟨_,_,trace,_,heap,id,_,_,mem⟩ := e
+  obtain ⟨m,fit,f⟩ := installed trace (schedule h) (setupFields h) (checks h)
     (by decide) heap (fun _ => id) lo hi
   have prior : Prior (j+1) _ t := fun x _ => congrFun mem x
   have value := (prior.innerFields (by omega) f).modulus
@@ -136,10 +133,6 @@ theorem modulus_of_rows {rs : List Row} {cs ms : List Nat} {v w : MachineState}
   rw [BitVec.zeroExtend,BitVec.truncate_eq_setWidth,BitVec.toNat_setWidth_of_le (by decide),
     BitVec.toNat_setWidth,atByte,divisor,BitVec.toNat_ofNat,Nat.mod_eq_of_lt
       (show m < 2^64 by omega),Nat.mod_eq_of_lt (by omega)]
-
-theorem modulus (e : Installed h t) (lo : 1 ≤ j) (hi : j < h.count) : Modulus t j := by
-  obtain ⟨_,_,trace,_,heap,id,_,_,mem⟩ := e
-  exact modulus_of_rows trace (schedule h) (setupFields h) (checks h) heap id mem lo hi
 
 #print axioms installed_at
 #print axioms installed
