@@ -327,7 +327,7 @@ scoped instance instFintypeWidth : Fintype Width := Fintype.ofEquiv (Fin 3) widt
 * the conditional 4-stage fresh bound `Y₃(w) = s * z w + u_aff` per width `w : Width` (`7.8.5.5.1–4`),
 * exact width-affine averaging (`width_affine_mean`), and
 * the sheet relation `u * acceptance * Y₃_bar ≤ p.gain 2 * inner2_scale + p.loss 2 j`. -/
-theorem fresh_of_fibers {D : Finset Query} {T : Type} [Fintype T]
+theorem fresh_of_live_fibers {D : Finset Query} {T : Type} [Fintype T]
     (p : Sheet) (t : Trace (D → BitVec 256)) {i : ℕ} {j : Level}
     (τ : (D → BitVec 256) → T) (q₀ : T → D) (b₀ : T → ℕ)
     (mark : T → Mark) (fs : T → History Place)
@@ -336,7 +336,8 @@ theorem fresh_of_fibers {D : Finset Query} {T : Type} [Fintype T]
     (hu0 : 0 ≤ u)
     (hY0 : ∀ w : Width, 0 ≤ s_aff * z w + u_aff)
     (hρ_sum : (∑ w : Width, (strict2752.wt (widthIndex w) : ℝ)) = 1)
-    (hinv : ∀ c h a, τ h = c ↔ τ (Function.update h (q₀ c) a) = c)
+    (hinv : ∀ c, (∃ h, τ h = c ∧ t.live i h = some j) →
+      ∀ h a, τ h = c ↔ τ (Function.update h (q₀ c) a) = c)
     (hconst : ∀ c, (∃ h, τ h = c ∧ t.live i h = some j) → ∀ h, τ h = c → t.live i h = some j)
     (hfee : ∀ c h, τ h = c → t.live i h = some j → t.fee i h = b₀ c)
     (hfresh_w : ∀ c (w : Width), (∃ h, τ h = c ∧ t.live i h = some j) →
@@ -396,7 +397,7 @@ theorem fresh_of_fibers {D : Finset Query} {T : Type} [Fintype T]
               ((acceptance * strict2752.wt (widthIndex w) : ℚ) : ℝ)) := by
         refine Finset.sum_le_sum fun w _ => (hfresh_w c w hne).trans ?_
         exact mul_le_mul_of_nonneg_left
-          (fiber_fresh_le τ c (q₀ c) (hinv c) (mark c) (fs c) w)
+          (fiber_fresh_le τ c (q₀ c) (hinv c hne) (mark c) (fs c) w)
           (mul_nonneg (mul_nonneg (pow_nonneg hR0 _) hu0) (hY0 w))
       have hfactor :
           (∑ w : Width, (R ^ b₀ c * u * (s_aff * z w + u_aff)) *
@@ -427,6 +428,34 @@ theorem fresh_of_fibers {D : Finset Query} {T : Type} [Fintype T]
           · simp [hc]
       rw [hz1, hz2, zero_mul]
   exact hmain.trans hinner
+
+/-- The fresh bound for a partition invariant on every class. -/
+theorem fresh_of_fibers {D : Finset Query} {T : Type} [Fintype T]
+    (p : Sheet) (t : Trace (D → BitVec 256)) {i : ℕ} {j : Level}
+    (τ : (D → BitVec 256) → T) (q₀ : T → D) (b₀ : T → ℕ)
+    (mark : T → Mark) (fs : T → History Place)
+    (widthOf : (D → BitVec 256) → Width)
+    (u s_aff u_aff : ℝ) (z : Width → ℝ)
+    (hu0 : 0 ≤ u)
+    (hY0 : ∀ w : Width, 0 ≤ s_aff * z w + u_aff)
+    (hρ_sum : (∑ w : Width, (strict2752.wt (widthIndex w) : ℝ)) = 1)
+    (hinv : ∀ c h a, τ h = c ↔ τ (Function.update h (q₀ c) a) = c)
+    (hconst : ∀ c, (∃ h, τ h = c ∧ t.live i h = some j) → ∀ h, τ h = c → t.live i h = some j)
+    (hfee : ∀ c h, τ h = c → t.live i h = some j → t.fee i h = b₀ c)
+    (hfresh_w : ∀ c (w : Width), (∃ h, τ h = c ∧ t.live i h = some j) →
+      (𝔼 h : D → BitVec 256, if τ h = c then
+        (if t.live i h = some j ∧ t.kind i h = .fresh ∧ widthOf h = w
+         then quote p t (i + 1) h else 0) else 0) ≤
+      (blockRate BUDGET_SIGN ^ b₀ c * u * (s_aff * z w + u_aff)) *
+        (𝔼 h : D → BitVec 256,
+          if τ h = c ∧ Uniform2752.PhysSelect.kind (mark c) (fs c) (h (q₀ c)) = .fresh w
+          then (1 : ℝ) else 0))
+    (hinner : weight t i j * (u * (acceptance : ℝ) *
+        (s_aff * (∑ w : Width, (strict2752.wt (widthIndex w) : ℝ) * z w) + u_aff)) ≤
+      p.gain 2 * t.inner i j 2 + weight t i j * p.loss 2 j) :
+    part p t i j .fresh ≤ p.gain 2 * t.inner i j 2 + weight t i j * p.loss 2 j :=
+  fresh_of_live_fibers (i := i) (j := j) p t τ q₀ b₀ mark fs widthOf u s_aff u_aff z hu0 hY0 hρ_sum
+    (fun c _ => hinv c) hconst hfee hfresh_w hinner
 
 /-! ## 7. Full `StageLaws` assembly (`stageLaws_of_sheet`, `7.8.5`) -/
 
@@ -509,6 +538,7 @@ theorem stageLaws_of_sheet {D : Finset Query} {T : Type} [Fintype T]
 #print axioms ht0_sheetInner
 #print axioms ht1_sheetInner
 #print axioms skip_of_unread
+#print axioms fresh_of_live_fibers
 #print axioms fresh_of_fibers
 #print axioms stageLaws_of_sheet
 
