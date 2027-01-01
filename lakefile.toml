@@ -24861,6 +24861,7 @@ globs = [
   "Uniform2754WorkerThreeSparse",
   "UnitLabel",
   "UnpackSpec",
+  "UpperPairReady2752",
   "Verification2752",
   "VerificationAcross",
   "VerificationBlockCount",
