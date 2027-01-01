@@ -654,3 +654,43 @@ fiber_card_mul_unifFiberWt. Reinsert the factor at o. This argument
 includes an empty o-fiber. Expand the independent coordinate
 product by Fintype.prod_sum and regroup the entire selector product
 as sfWeight. The uniform message-table divisor is separate.
+
+### Message coordinates in the row count
+
+Use msg_inj to identify Salt × Message with the image defining
+msgCoordinates. For each domain D holding those addresses, split
+the table at that image. Write
+
+```lean
+def msgIndex : (Salt × Message) ≃ ↥msgCoordinates
+abbrev OffMessage (D : Finset Query) := {q : ↥D // q.val ∉ msgCoordinates}
+def msgWords (present : ∀ rm : Salt × Message, msg rm.1 rm.2 ∈ D)
+    (h : Tables D) : Salt × Message → BitVec 256
+def tableMessageEquiv (present : ∀ rm : Salt × Message, msg rm.1 rm.2 ∈ D) :
+    Tables D ≃ ((OffMessage D → BitVec 256) × (Salt × Message → BitVec 256))
+theorem msgWords_phiShift (present : ∀ rm : Salt × Message, msg rm.1 rm.2 ∈ D)
+    (book : ∀ r, isQuarter r → ringQuery r ∈ D)
+    (S : Loc → BitVec 256) (h : Tables D) :
+    msgWords present (phiShift D book S h) = msgWords present h
+theorem spliceMsg_eq_iff
+    (h y : Tables D) (dummy : ↥msgCoordinates → BitVec 256) :
+    spliceMsg h dummy = y ↔
+      (∀ q : OffMessage D, h q.val = y q.val) ∧
+      (∀ q : ↥D, ∀ held : q.val ∈ msgCoordinates, dummy ⟨q.val, held⟩ = y q)
+```
+
+The image membership witness proves surjectivity of msgIndex;
+msg_inj proves both projections agree for injectivity.
+tableMessageEquiv restricts at off-message queries and uses
+msgWords for the second projection. Reconstruct by testing
+membership in msgCoordinates. For a query in the image its
+message index is uniquely recovered by msgIndex.symm, and the
+query reassembled by present has the same value. For a query
+outside the image the first projection recovers its word
+directly. Conversely, a query constructed from rm has index rm
+by the other inverse law. These pointwise equations prove both
+inverse laws of tableMessageEquiv. Check phiShift at each message
+query with phiShift_off_quarter. All ring queries have low byte
+231 and every msg query has low byte 3, so such an equality is
+impossible. Finally, function extensionality reduces the splice
+equivalence to the two branches of the membership test.
