@@ -46,17 +46,7 @@ KEYWORDS = frozenset({
     "open", "namespace", "section", "end", "variable", "universe", "import",
     "set_option", "attribute", "export", "private", "protected", "noncomputable",
     "partial", "unsafe", "local", "scoped", "deriving", "extends", "Type",
-    "Prop", "Sort", "true", "false", "rfl", "exact", "apply", "rw", "simp",
-    "simp_all", "dsimp", "intro", "intros", "refine", "obtain", "rcases",
-    "cases", "induction", "constructor", "use", "exists", "omega", "linarith",
-    "nlinarith", "ring", "ring_nf", "norm_num", "positivity", "decide",
-    "unfold", "change", "calc", "funext", "congr", "ext", "split", "split_ifs",
-    "by_cases", "by_contra", "contradiction", "exfalso", "trivial", "assumption",
-    "push_cast", "exact_mod_cast", "norm_cast", "field_simp", "aesop", "tauto",
-    "left", "right", "next", "generalize", "subst", "clear", "rename_i",
-    "revert", "specialize", "haveI", "letI", "classical", "all_goals",
-    "any_goals", "first", "repeat", "done", "sorry", "admit", "at", "only",
-    "using", "generalizing", "renaming", "hiding", "as", "of", "and", "or",
+    "Prop", "Sort", "true", "false", "calc",
 })
 
 DECL_KEYWORDS = frozenset({
@@ -327,6 +317,9 @@ def extract_ident_tokens(stripped_block: str) -> set[str]:
                 sub = ".".join(parts[k:])
                 if sub not in KEYWORDS:
                     toks.add(sub)
+                pre = ".".join(parts[:k])
+                if pre not in KEYWORDS:
+                    toks.add(pre)
     for m in DOT_FIELD_RE.finditer(stripped_block):
         f = m.group(1)
         if f not in KEYWORDS:
@@ -619,9 +612,12 @@ def shake(
         if pm.has_effects:
             effect_mods_mask |= 1 << mod_id[m]
 
-    # Index declarations by token -> (mod_mask, {mod_idx: [decl_idx, ...]})
+    # Index declarations by token -> (mod_mask, {mod_idx: [decl_idx, ...]}).
+    # R4+: `private` non-effect declarations are only visible within their defining module.
     tok_mod_mask: dict[str, int] = defaultdict(int)
     tok_mod_decls: dict[str, dict[int, list[int]]] = defaultdict(lambda: defaultdict(list))
+    priv_mod_decls: dict[int, dict[str, list[int]]] = defaultdict(lambda: defaultdict(list))
+    _priv_re = re.compile(r"^(?:@\[[^\]]*\]\s*)*(?:(?:protected|noncomputable|unsafe|partial)\s+)*private\b")
     for m, pm in parsed.items():
         mid = mod_id[m]
         mbit = 1 << mid
@@ -634,9 +630,14 @@ def shake(
                 parts = fq.split(".")
                 for k in range(1, len(parts)):
                     keys.add(".".join(parts[k:]))
-            for key in keys:
-                tok_mod_mask[key] |= mbit
-                tok_mod_decls[key][mid].append(idx)
+            is_priv = bool(_priv_re.match(b.stripped.lstrip())) and not b.is_effect
+            if is_priv:
+                for key in keys:
+                    priv_mod_decls[mid][key].append(idx)
+            else:
+                for key in keys:
+                    tok_mod_mask[key] |= mbit
+                    tok_mod_decls[key][mid].append(idx)
 
     live_decls: set[tuple[str, int]] = set()
     live_mods: set[str] = set()
@@ -694,8 +695,14 @@ def shake(
     while q:
         m, idx = q.popleft()
         b = parsed[m].blocks[idx]
+        mid_m = mod_id[m]
         allowed_mask = trans_mask[m]
+        local_priv = priv_mod_decls.get(mid_m)
         for tok in b.tokens:
+            if local_priv and tok in local_priv:
+                for cidx in local_priv[tok]:
+                    if (m, cidx) not in live_decls:
+                        mark_decl(m, cidx)
             if tok not in tok_mod_mask:
                 continue
             mt = (m, tok)
@@ -779,6 +786,108 @@ def shake(
         fwd_cache[mod] = out
         return out
 
+    # Track defined vs live namespaces and per-namespace declared names so we can
+    # prune `open DeadNs` and `open Ns (deadDecl ...)` directives safely.
+    defined_ns: set[str] = set()
+    live_ns: set[str] = set()
+    defined_ns_names: dict[str, set[str]] = defaultdict(set)
+    live_ns_names: dict[str, set[str]] = defaultdict(set)
+
+    def _add_ns_prefixes(target: set[str], ns: str) -> None:
+        if not ns:
+            return
+        parts = ns.split(".")
+        for k in range(1, len(parts) + 1):
+            target.add(".".join(parts[:k]))
+
+    for m, pm in parsed.items():
+        for idx, b in enumerate(pm.blocks):
+            if b.kind == "scope_open" and b.keyword == "namespace" and b.scope_name:
+                _add_ns_prefixes(defined_ns, b.ns_prefix)
+                _add_ns_prefixes(defined_ns, b.scope_name)
+            if b.kind in ("decl", "effect"):
+                _add_ns_prefixes(defined_ns, b.ns_prefix)
+                is_live = (m, idx) in live_decls
+                if is_live:
+                    _add_ns_prefixes(live_ns, b.ns_prefix)
+                for fn in b.full_names:
+                    if "." in fn:
+                        ns_part, leaf = fn.rsplit(".", 1)
+                        _add_ns_prefixes(defined_ns, ns_part)
+                        defined_ns_names[ns_part].add(leaf)
+                        if is_live:
+                            _add_ns_prefixes(live_ns, ns_part)
+                            live_ns_names[ns_part].add(leaf)
+                if b.ns_prefix:
+                    for nm in b.names:
+                        defined_ns_names[b.ns_prefix].add(nm)
+                        if is_live:
+                            live_ns_names[b.ns_prefix].add(nm)
+
+    dead_ns = defined_ns - live_ns
+    _open_paren_re = re.compile(r'^(\s*open\s+)([A-Za-z0-9_.\']+)\s*\(([^)]*)\)(\s*)$')
+
+    def _is_dead_ns(ns: str, cur_ns: str) -> bool:
+        if ns in dead_ns:
+            return True
+        if cur_ns:
+            parts = cur_ns.split(".")
+            for k in range(len(parts), 0, -1):
+                cand = ".".join(parts[:k]) + "." + ns
+                if cand in live_ns:
+                    return False
+                if cand in dead_ns:
+                    return True
+        return False
+
+    def _resolve_defined_ns(ns: str, cur_ns: str) -> str | None:
+        if ns in defined_ns_names:
+            return ns
+        if cur_ns:
+            parts = cur_ns.split(".")
+            for k in range(len(parts), 0, -1):
+                cand = ".".join(parts[:k]) + "." + ns
+                if cand in defined_ns_names:
+                    return cand
+        return None
+
+    def _prune_open_block(b: Block) -> str:
+        s = b.stripped.strip()
+        if not s.startswith("open ") or s.startswith("open scoped ") or " in " in s or " renaming " in s or " hiding " in s:
+            return b.text
+        lines_out = []
+        for raw_line in b.text.splitlines(keepends=True):
+            ls = raw_line.strip()
+            if not ls.startswith("open ") or ls.startswith("open scoped "):
+                lines_out.append(raw_line)
+                continue
+            mp = _open_paren_re.match(raw_line.rstrip("\r\n"))
+            if mp:
+                prefix, ns, inside, trail = mp.groups()
+                if _is_dead_ns(ns, b.ns_prefix):
+                    continue
+                rns = _resolve_defined_ns(ns, b.ns_prefix)
+                if rns is not None:
+                    dead_leaves = defined_ns_names[rns] - live_ns_names[rns]
+                    kept_names = [x for x in inside.split() if x not in dead_leaves]
+                    if not kept_names:
+                        continue
+                    lines_out.append(f"{prefix}{ns} ({' '.join(kept_names)}){trail}\n")
+                else:
+                    lines_out.append(raw_line)
+                continue
+            if "(" not in ls and ")" not in ls:
+                toks = ls.split()
+                if toks and toks[0] == "open":
+                    kept_ns = [ns for ns in toks[1:] if not _is_dead_ns(ns, b.ns_prefix)]
+                    if not kept_ns:
+                        continue
+                    indent = raw_line[:len(raw_line) - len(raw_line.lstrip())]
+                    lines_out.append(f"{indent}open {' '.join(kept_ns)}\n")
+                    continue
+            lines_out.append(raw_line)
+        return "".join(lines_out)
+
     for m, pm in parsed.items():
         if family_prefix and not m.startswith(family_prefix):
             continue
@@ -817,11 +926,18 @@ def shake(
                         if target != m and target not in seen_imps:
                             seen_imps.add(target)
                             out_parts.append(f"import {target}\n")
-            elif b.kind in ("scope_open", "scope_close", "context"):
+            elif b.kind in ("scope_open", "scope_close"):
                 out_parts.append(b.text)
+            elif b.kind == "context":
+                out_parts.append(_prune_open_block(b))
             elif b.kind == "diag":
                 if m in root_mods:
-                    out_parts.append(b.text)
+                    if root_decl_set is None:
+                        out_parts.append(b.text)
+                    else:
+                        toks = b.stripped.split()
+                        if len(toks) >= 3 and toks[2].split(".")[-1] in root_decl_set:
+                            out_parts.append(b.text)
             elif b.kind in ("decl", "effect"):
                 if (m, idx) in live_decls:
                     out_parts.append(b.text)

@@ -17,34 +17,35 @@ All packed runs use `tools/pack2752.py` (`R4 decl-shake → R3 Base-85 → R1 mi
 | + `C1` (`Part 0` + `C1a` + `C1c` + `fastRank` + `C1e` on 33 cells) | `98183fe479` | `51,877,053` B `[meas.]` | `10,915` | `37,366,061` B `[meas.]` | `35.635` | `0.721` | `494 / 1,000` | `1,297,998` B | `+3.635` MiB | `Pack2752C1ProductSummary.json` |
 | + `C6` (`PairedHighFast2752`, 61 files / 548 `runHit` thms; fixes `Step9` 37.98 GiB OOM) | `e11e753680` | `51,966,656` B `[meas.]` | `10,917` | *(measured with B6-5d/e)* | — | — | — | — | — | — |
 | + **`B6-5d` + `B6-5e`** (`Early34.grid` `eval%` + `ScaleAdaptiveCompact500..900` `buildClaims`/`RTree`) | `907bcf4ece` | `49,979,669` B `[meas.]` | `10,918` | `36,042,724` B `[meas.]` | `34.373` | `0.722` | `495 / 1,000` | `1,297,992` B | `+2.373` MiB | `Pack2752B65deSummary.json` |
-| + **`B6-3`** (`FullLowDefs` `eval%` `KeyTree` from `S0..S5.data`, `-1.10 MB` raw / `-1.05 MiB` packed) | **`e8566377eb`** | **`48,877,338` B `[meas.]`** | **`10,918`** | **`34,940,625` B `[meas.]`** | **`33.322`** | **`0.715`** | **`495 / 1,000`** | **`835,560` B** | **`+1.322` MiB** | `Pack2752B63Summary.json` |
+| + **`B6-3`** (`FullLowDefs` `eval%` `KeyTree` from `S0..S5.data`, `-1.10 MB` raw / `-1.05 MiB` packed) | `e8566377eb` | `48,877,338` B `[meas.]` | `10,918` | `34,940,625` B `[meas.]` | `33.322` | `0.715` | `495 / 1,000` | `835,560` B | `+1.322` MiB | `Pack2752B63Summary.json` |
+| + **`C3` + `R4+/R1+/R2+` (`pack2752` v2)** (`private`-local `R4+` + `open`/`diag` prune + dot-prefix/tactic-keyword fix, `R1+` internal-namespace rename + safe indent compress + binop tighten + `min_len=4`, `R2+` pack-top `set_option` hoist; live Lean 4.33.1 clean build verified on 83-mod pure-Std packed tree) | **`629c5ed02a`** | **`48,960,545` B `[meas.]`** | **`10,918`** | **`32,469,281` B `[meas.]`** | **`30.965`** | **`0.664`** | **`493 / 1,000`** | **`742,318` B** | **`-1.035` MiB (CLEARS!)** | `Pack2752R14PlusSummary.json` |
 
 ---
 
-## 2. Full-Scope Packed Size and Entry Range (Anchored on `e8566377eb`)
+## 2. Full-Scope Packed Size and Entry Range (Anchored on `629c5ed02a` + `pack2752` v2)
 
 ### Method and Pack Ratios
-1. **Base (`int3` + landed cuts)**: exact `tools/pack2752.py` measurement on `bramcohen/neon-3-b6-3-fulllow` @ `e8566377eb` (`34,940,625` B = `33.322` MiB, `495 / 1,000` entries, `0.715` packed/raw ratio).
-2. **Existing addition branches**: exact `git ls-tree -r -l` byte sum of `src/*.lean` files added relative to `merge-base` and **not already present** in `907bcf4ece`'s `10,925`-module closure (deduplicated across sibling branches so shared modules are counted once).
+1. **Base (`int3` + landed cuts + `R4+/R1+/R2+`)**: exact `tools/pack2752.py` v2 measurement on `bramcohen/neon-3-c3-alias29check` @ `629c5ed02a` (`32,469,281` B = **`30.965` MiB**, `493 / 1,000` entries, **`0.664`** packed/raw ratio — `-2.357` MiB packed tool-only saving vs `pack2752` v1 `33.322` MiB; live Lean 4.33.1 clean build verified on 83-module pure-Std packed tree in 24.1s).
+2. **Existing addition branches**: exact `git ls-tree -r -l` byte sum of `src/*.lean` files added relative to `merge-base` and **not already present** in `629c5ed02a`'s `10,925`-module closure (deduplicated across sibling branches so shared modules are counted once).
 3. **Unwritten remaining glue**: explicit `[est.]` ranges from each workstream's current handoff/plan.
-4. **Packed-to-raw ratio applied to additions**:
-   - **Low (`0.60`)**: table/literal-heavy additions under `R4 + R3 Base-85 + R1 minsyntax + R2`.
-   - **Central (`0.72`)**: matches the measured `0.721–0.722` packed/raw ratio on `98183fe479` and `907bcf4ece` (after dense hex tables are already pruned).
-   - **High (`0.82`)**: pure-proof modules with fewer dead declarations and no hex literals.
-5. **Supersessions**: legacy modules already in `907bcf4ece` that drop out once compact replacements land (currently `543` `Late` modules = `1,646,932` B `[meas.]` in `907bcf4ece`).
+4. **Packed-to-raw ratio applied to additions (updated to `pack2752` v2 measured `0.664`)**:
+   - **Low (`0.56`)**: table/literal-heavy additions under `R4+ + R3 Base-85 + R1+ + R2+`.
+   - **Central (`0.66`)**: matches the measured `0.664` packed/raw ratio on `629c5ed02a`.
+   - **High (`0.76`)**: pure-proof modules with fewer dead declarations and no hex literals.
+5. **Supersessions**: legacy modules already in `629c5ed02a` that drop out once compact replacements land (currently `543` `Late` modules = `1,646,932` B `[meas.]` in `629c5ed02a`).
 
 ### Full-Scope Ledger
 
-| # | Component | Source / Anchor | Measured Raw Delta | Estimated Unwritten Raw | Total Raw Delta | Packed Low (`0.60`) | Packed Central (`0.72`) | Packed High (`0.82`) |
+| # | Component | Source / Anchor | Measured Raw Delta | Estimated Unwritten Raw | Total Raw Delta | Packed Low (`0.56`) | Packed Central (`0.66`) | Packed High (`0.76`) |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| 0 | **Base `int3 + cuts + C1 + C6 + B6-5d/e + B6-3`** | `e8566377eb` | `48.85` MB (`10,918` mods) `[meas.]` | `0` | `48.85` MB | **`33.32` MiB** `[meas.]` | **`33.32` MiB** `[meas.]` | **`33.32` MiB** `[meas.]` |
-| 1 | **`Heavy`** (`3.1–3.4`, excl. `SieveBins` = `0` B) | `neon-1-heavy-s1b` (`70a1f40249`: `Sweep*` `4.61` MB + `S1bLoad*/FinalDate` `8.67` MB) + `Uniform2752SweepDonor.lean` | `+13.27` MB (`+1,261` mods) `[meas.]` | `+0.03..0.10` MB `[est.]` | `+13.30..13.37` MB | `+7.61` MiB | `+9.14` MiB | `+10.45` MiB |
-| 2 | **`reader-calls`** (`M1–M5`) | `neon-2-reader-calls` (`a9b0ebcf9f`) | `+0.20` MB (`+40` mods) `[meas.]` | `0` | `+0.20` MB | `+0.11` MiB | `+0.14` MiB | `+0.16` MiB |
-| 3 | **`Reader.bounds/agree`** | Dedup union of `neon-2-reader-{agree,partial,cheap-inputs}` + `neon-1-AgreeNextReady2752` (excl. `reader-calls`) + remaining glue | `+2.32` MB (`+643` mods) `[meas.]` | `+0.30..1.20` MB `[est.]` | `+2.62..3.52` MB | `+1.50` MiB | `+2.10` MiB | `+2.75` MiB |
-| 4 | **`Low.joint`** | Dedup union of `carbon-2-joint-glue` + `opus-b1-joint-staged` + `neon-1-joint-prefix` (`+223` mods / `0.98` MB) + `neon-2-low-rows-terminal` extra (`+117` mods / `0.33` MB) + glue | `+1.31` MB (`+340` mods) `[meas.]` | `+0.10..0.50` MB `[est.]` | `+1.41..1.81` MB | `+0.81` MiB | `+1.10` MiB | `+1.41` MiB |
-| 5 | **Compact `Low.late`** (`C4+`, net of supersession) | `neon-2-late-swap` + `astra-w23-m1-late` + `latefast-c41/c43` (`+22` mods / `0.36` MB `[meas.]`) + wiring (`+0.10..0.30` MB `[est.]`), minus `~0.80..1.40` MB superseded from `543` `Late` mods (`1.65` MB `[meas.]`) in `907bcf4ece` | `+0.36` MB add / `1.65` MB pool `[meas.]` | `-0.80..-1.40` MB net `[est.]` | `-0.94..-0.14` MB | `-0.70` MiB | `-0.40` MiB | `-0.10` MiB |
-| **Total** | **Full-scope packed submission** | **All 5 additions over `e8566377eb`** | **`+17.46` MB raw adds `[meas.]`** | **`-0.37..+0.40` MB net `[est.]`** | **`65.2..67.4` MB raw** | **`42.65` MiB** | **`45.40` MiB** | **`47.99` MiB** |
-| **Gap** | **Remaining gap to `32.000` MiB (`33,554,432` B)** | | | | | **`+10.65` MiB OVER** | **`+13.40` MiB OVER** | **`+15.99` MiB OVER** |
+| 0 | **Base `int3 + cuts + C1 + C6 + B6-5d/e + B6-3 + C3` (`pack2752` v2)** | `629c5ed02a` | `48.93` MB (`10,918` mods) `[meas.]` | `0` | `48.93` MB | **`30.97` MiB** `[meas.]` | **`30.97` MiB** `[meas.]` | **`30.97` MiB** `[meas.]` |
+| 1 | **`Heavy`** (`3.1–3.4`, pre-`neon-1` byte cut; `0` `SieveBins`) | `neon-1-heavy-s1b` (`70a1f40249`: `Sweep*` `4.61` MB + `S1bLoad*/FinalDate` `8.67` MB) + `Uniform2752SweepDonor.lean` | `+13.27` MB (`+1,261` mods) `[meas.]` | `+0.03..0.10` MB `[est.]` | `+13.30..13.37` MB | `+7.10` MiB | `+8.38` MiB | `+9.69` MiB |
+| 2 | **`reader-calls`** (`M1–M5`) | `neon-2-reader-calls` (`a9b0ebcf9f`) | `+0.20` MB (`+40` mods) `[meas.]` | `0` | `+0.20` MB | `+0.11` MiB | `+0.13` MiB | `+0.14` MiB |
+| 3 | **`Reader.bounds/agree`** | Dedup union of `neon-2-reader-{agree,partial,cheap-inputs}` + `neon-1-AgreeNextReady2752` (excl. `reader-calls`) + remaining glue | `+2.32` MB (`+643` mods) `[meas.]` | `+0.30..1.20` MB `[est.]` | `+2.62..3.52` MB | `+1.40` MiB | `+1.93` MiB | `+2.55` MiB |
+| 4 | **`Low.joint`** | Dedup union of `carbon-2-joint-glue` + `opus-b1-joint-staged` + `neon-1-joint-prefix` (`+223` mods / `0.98` MB) + `neon-2-low-rows-terminal` extra (`+117` mods / `0.33` MB) + glue | `+1.31` MB (`+340` mods) `[meas.]` | `+0.10..0.50` MB `[est.]` | `+1.41..1.81` MB | `+0.75` MiB | `+1.01` MiB | `+1.31` MiB |
+| 5 | **Compact `Low.late`** (`C4+`, net of supersession) | `neon-2-late-swap` + `astra-w23-m1-late` + `latefast-c41/c43` (`+22` mods / `0.36` MB `[meas.]`) + wiring (`+0.10..0.30` MB `[est.]`), minus `~0.80..1.40` MB superseded from `543` `Late` mods (`1.65` MB `[meas.]`) in `629c5ed02a` | `+0.36` MB add / `1.65` MB pool `[meas.]` | `-0.80..-1.40` MB net `[est.]` | `-0.94..-0.14` MB | `-0.65` MiB | `-0.36` MiB | `-0.09` MiB |
+| **Total** | **Full-scope packed (pre-`neon-1` Heavy cut)** | **All 5 additions over `629c5ed02a`** | **`+17.46` MB raw adds `[meas.]`** | **`-0.37..+0.40` MB net `[est.]`** | **`65.3..67.5` MB raw** | **`39.68` MiB** | **`42.06` MiB** | **`44.57` MiB** |
+| **Gap** | **Remaining gap to `32.000` MiB (pre-Heavy cut / post-Heavy `-4.7` MiB est.)** | | | | | **`+7.68` / `+3.0` MiB** | **`+10.06` / `+5.4` MiB** | **`+12.57` / `+7.9` MiB** |
 
 ### Venue Entries (Filesystem Count)
 - Base `907bcf4ece`: **`495 / 1,000` entries** (`492` pack files + `3` fixed entries) for `10,240` live modules (~`20.8` modules/pack).

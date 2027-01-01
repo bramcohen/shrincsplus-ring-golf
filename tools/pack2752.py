@@ -235,6 +235,13 @@ def main():
         args.out_dir.mkdir(parents=True, exist_ok=True)
         digest = hashlib.sha256()
         pack_sizes = {}
+        _opt_hb_re = re.compile(rb'^set_option maxHeartbeats (\d+)\s*$')
+        _opt_rd_re = re.compile(rb'^set_option maxRecDepth (\d+)\s*$')
+        _opt_ex_re = re.compile(rb'^set_option exponentiation\.threshold (\d+)\s*$')
+        _opt_drop = {
+            b'set_option Elab.async false',
+            b'set_option linter.unusedVariables false',
+        }
         for i in sorted(groups):
             group = groups[i]
             header = dict.fromkeys(
@@ -244,8 +251,47 @@ def main():
             parts = [('import ' + d + '\n').encode() for d in header]
             if opt_lines:
                 parts.extend(opt_lines)
+            # R2+: hoist standalone per-member set_option lines to pack top
+            max_hb: int | None = None
+            max_rd: int | None = None
+            max_ex: int | None = None
+            has_lint_false = False
+            hoisted_bodies: list[tuple[str, bytes]] = []
             for m in group:
-                parts.extend([b'section\n', bodies[m], b'\n', ends[m], b'end\n'])
+                kept = []
+                for line in bodies[m].splitlines():
+                    s = line.strip()
+                    if s in _opt_drop:
+                        if s == b'set_option linter.unusedVariables false':
+                            has_lint_false = True
+                        continue
+                    if mm := _opt_hb_re.match(s):
+                        v = int(mm.group(1))
+                        if v == 0 or max_hb == 0:
+                            max_hb = 0
+                        else:
+                            max_hb = v if max_hb is None else max(max_hb, v)
+                        continue
+                    if mm := _opt_rd_re.match(s):
+                        v = int(mm.group(1))
+                        max_rd = v if max_rd is None else max(max_rd, v)
+                        continue
+                    if mm := _opt_ex_re.match(s):
+                        v = int(mm.group(1))
+                        max_ex = v if max_ex is None else max(max_ex, v)
+                        continue
+                    kept.append(line)
+                hoisted_bodies.append((m, b'\n'.join(kept)))
+            if has_lint_false:
+                parts.append(b'set_option linter.unusedVariables false\n')
+            if max_hb is not None:
+                parts.append(f'set_option maxHeartbeats {max_hb}\n'.encode())
+            if max_rd is not None:
+                parts.append(f'set_option maxRecDepth {max_rd}\n'.encode())
+            if max_ex is not None:
+                parts.append(f'set_option exponentiation.threshold {max_ex}\n'.encode())
+            for m, body_b in hoisted_bodies:
+                parts.extend([b'section\n', body_b, b'\n', ends[m], b'end\n'])
             data = b''.join(parts)
             if len(data) > LIMIT_FILE:
                 raise ValueError(f'{rp.entry(i)} exceeds 8 MiB: {len(data):,} B')

@@ -35,9 +35,21 @@ LEAN_KEYWORDS = frozenset({
     'split', 'split_ifs', 'by_cases', 'by_contra', 'contradiction', 'exfalso', 'absurd',
     'congr', 'funext', 'ext', 'ring', 'linarith', 'nlinarith', 'norm_num', 'positivity',
     'field_simp', 'push_neg', 'change', 'unfold', 'delta', 'subst', 'clear', 'revert',
-    'rename_i', 'specialize', 'generalize', 'injection', 'nomatch', 'all_goals',
-    'any_goals', 'first', 'repeat', 'try', 'done', 'sorry', 'admit', 'kernel', 'eval',
-    'print', 'axioms', 'check', 'reduce', 'whnf', '_root_',
+    'rename_i', 'specialize', 'generalize', 'injection', 'injections', 'nomatch',
+    'nofun', 'discriminate', 'all_goals', 'any_goals', 'first', 'repeat', 'try',
+    'done', 'sorry', 'admit', 'kernel', 'eval', 'print', 'axioms', 'check',
+    'reduce', 'whnf', '_root_',
+    # Additional Lean 4 / Std / Mathlib tactics & tactic combinators
+    'left', 'right', 'next', 'case', 'symm', 'trans', 'assumption', 'tauto',
+    'itauto', 'aesop', 'grind', 'gcongr', 'conv', 'ac_rfl', 'abel', 'fin_cases',
+    'interval_cases', 'simpa', 'simp_rw', 'rwa', 'rintro', 'swap', 'rotate_left',
+    'rotate_right', 'pick_goal', 'skip', 'fail', 'wlog', 'choose', 'lift', 'set',
+    'replace', 'inhabit', 'classical', 'contrapose', 'push_cast', 'norm_cast',
+    'exact_mod_cast', 'zify', 'qify', 'rify', 'ring_nf', 'lia', 'haveI', 'letI',
+    'focus', 'on_goal', 'trace', 'guard_target', 'guard_hyp', 'beta_reduce',
+    'eta_reduce', 'linear_combination', 'polyrith', 'nontriviality', 'peel',
+    'filter_upwards', 'measurability', 'fun_prop', 'continuity', 'bound', 'mono',
+    'convert', 'congr_arg', 'refine_lift', 'apply_fun', 'rcases', 'rfl',
 })
 
 IDENT_START = re.compile(r'[A-Za-z_]')
@@ -166,23 +178,47 @@ def short_name_gen(used: set[str]):
             yield cand
 
 
+EXTERNAL_NS = frozenset({
+    'ShrincsGolf', 'ShrincsGolfCandidate', 'Mathlib', 'Std', 'Init', 'Lean',
+    'Batteries', 'Aesop', 'Qq', 'VCVio', 'RiscvZkvm', 'Alias29', 'U2752',
+    'Finset', 'Classical', 'BigOperators', 'ENNReal', 'OracleComp', 'OracleSpec',
+    'Riscv', 'EvalDist', 'List', 'Nat', 'Int', 'Array', 'String', 'Option',
+    'Subtype', 'Fin', 'BitVec', 'Function', 'Set', 'Prod', 'Bool', 'Char',
+    'UInt8', 'UInt32', 'UInt64', 'Rat', 'Real', 'Complex', 'PMF', 'MeasureTheory',
+    'Base85Codec2752', 'scoped', 'section',
+})
+
+
+def short_ns_gen(used: set[str]):
+    """Yield short Uppercase-start identifiers (A0..Z9, Aa..Zz, ...) not in `used`."""
+    uppers = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+    rest = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
+    for u in uppers:
+        for r in rest:
+            cand = u + r
+            if cand not in used and cand not in LEAN_KEYWORDS:
+                used.add(cand)
+                yield cand
+    for u in uppers:
+        for r1 in rest:
+            for r2 in rest:
+                cand = u + r1 + r2
+                if cand not in used and cand not in LEAN_KEYWORDS:
+                    used.add(cand)
+                    yield cand
+
+
 def collect_rename_map(
     files: dict[str, str],
     frozen_symbols: set[str],
     frozen_files: set[str],
-    min_len: int = 6,
+    min_len: int = 4,
+    rename_namespaces: bool = True,
 ) -> dict[str, str]:
-    """Build a safe global leaf-identifier rename map for internal def/theorem/lemma/abbrev.
-
-    A leaf identifier `name` is eligible iff:
-    1. Declared as top-level `def`/`theorem`/`lemma`/`abbrev` in a non-frozen file (not dotted).
-    2. Not in LEAN_KEYWORDS or frozen_symbols, and len(name) >= min_len.
-    3. Never appears as a structure/inductive/class name, after `#print axioms`,
-       as a field binder (`name :=` inside `{...}` or `(...)`), or as a dot-projection
-       on a lowercase local (`x.name` where `x` is lowercase).
-    4. Appears at least twice across the closure (so renaming actually saves bytes).
-    """
+    """Build a safe global leaf-identifier + internal-namespace rename map."""
     candidates = set()
+    ns_candidates = set()
+    decl_names = set()
     forbidden = set(LEAN_KEYWORDS) | set(frozen_symbols)
     all_idents = Counter()
     used_idents = set()
@@ -212,22 +248,29 @@ def collect_rename_map(
             if m := STRUCT_OR_IND_RE.match(s):
                 for seg in m.group(2).split('.'):
                     forbidden.add(seg)
+                    decl_names.add(seg)
+                continue
+            if s.startswith('namespace '):
+                ns_path = s.split()[1]
+                for seg in ns_path.split('.'):
+                    if mod in frozen_files:
+                        forbidden.add(seg)
+                    elif len(seg) >= 4 and seg[0].isupper() and seg not in EXTERNAL_NS:
+                        ns_candidates.add(seg)
                 continue
             if mod not in frozen_files:
                 if m := DECL_RE.match(s):
                     decl_name = m.group(2)
-                    # Only rename simple (non-dotted) top-level names to avoid breaking
-                    # dot-notation methods like `Foo.bar` called as `x.bar`.
+                    for seg in decl_name.split('.'):
+                        decl_names.add(seg)
                     if '.' not in decl_name and len(decl_name) >= min_len:
                         candidates.add(decl_name)
             else:
                 if m := DECL_RE.match(s):
                     for seg in m.group(2).split('.'):
                         forbidden.add(seg)
+                        decl_names.add(seg)
 
-        # Forbid any identifier used as a named arg / struct field (`ident :=`)
-        # or dot-projection after a lowercase/closing token (`x.ident`, `).ident`, `].ident`),
-        # or as a binder parameter (`(ident :` / `{ident :` / `fun ident =>` / `let ident :=`).
         non_ws = [(k, t) for k, t in toks if k not in ('ws', 'nl', 'comment')]
         for idx, (k, t) in enumerate(non_ws):
             if k != 'ident':
@@ -237,8 +280,6 @@ def collect_rename_map(
             if next_t == ':=' and prev_t not in ('def', 'theorem', 'lemma', 'abbrev'):
                 forbidden.add(t)
             if prev_t == '.':
-                # Could be namespace qualification (`Ns.foo`) or dot-projection (`x.foo` / `).foo`).
-                # Allow if preceded by an Uppercase identifier (namespace); forbid otherwise!
                 pp_k, pp_t = non_ws[idx - 2] if idx >= 2 else (None, '')
                 if not (pp_k == 'ident' and pp_t[0].isupper()):
                     forbidden.add(t)
@@ -246,16 +287,29 @@ def collect_rename_map(
                 forbidden.add(t)
             if prev_t == 'attribute':
                 forbidden.add(t)
-            # Forbid names appearing inside `import ...`
             if prev_t == 'import':
                 forbidden.add(t)
+
+    mod_stems = {seg for mod in files for seg in mod.split('.')}
 
     eligible = sorted(
         (c for c in candidates if c not in forbidden and all_idents[c] >= 2),
         key=lambda c: -(all_idents[c] * (len(c) - 2)),
     )
     gen = short_name_gen(used_idents)
-    return {c: next(gen) for c in eligible}
+    rmap = {c: next(gen) for c in eligible}
+
+    if rename_namespaces:
+        ns_eligible = sorted(
+            (c for c in ns_candidates
+             if c not in forbidden and c not in decl_names and c not in EXTERNAL_NS
+             and c not in mod_stems and c not in rmap and all_idents[c] >= 3),
+            key=lambda c: -(all_idents[c] * (len(c) - 2)),
+        )
+        ns_gen = short_ns_gen(used_idents)
+        for c in ns_eligible:
+            rmap[c] = next(ns_gen)
+    return rmap
 
 
 SAFE_BEFORE_ASSIGN = frozenset({'ident', 'num', 'qident', 'str', 'char'})
@@ -263,16 +317,24 @@ SAFE_CLOSE = frozenset({')', ']', '}', '⟩'})
 SAFE_OPEN = frozenset({'(', '[', '⟨'})
 NO_SPACE_BEFORE = frozenset({')', ']', '⟩', ',', ';'})
 NO_SPACE_AFTER = frozenset({'(', '[', '⟨', ','})
+SAFE_BINOP = frozenset({
+    '=', '≠', '≤', '≥', '∧', '∨', '↔', '→', '↦', '=>',
+    '+', '*', '&&', '||', '==', '!=', '++', '::', '<<<', '>>>', '&&&', '|||',
+})
 
 
-def minify_source(src: str, rename_map: dict[str, str], *, tighten_delims: bool = True) -> str:
-    """Strip comments/blanks, tighten non-layout delimiters, and apply rename_map."""
+def minify_source(
+    src: str,
+    rename_map: dict[str, str],
+    *,
+    tighten_delims: bool = True,
+    compress_indent: bool = True,
+) -> str:
+    """Strip comments/blanks, tighten non-layout delimiters, compress safe indents, and apply rename_map."""
     toks = tokenize_lean(src)
-    # 1. Drop comments, collapse spaces, apply rename_map
     cleaned = []
     for k, t in toks:
         if k == 'comment':
-            # Preserve a single space if needed to separate adjacent tokens
             cleaned.append(('ws', ' '))
             continue
         if k == 'ident' and t in rename_map:
@@ -280,7 +342,6 @@ def minify_source(src: str, rename_map: dict[str, str], *, tighten_delims: bool 
         else:
             cleaned.append((k, t))
 
-    # 2. Split into lines and process line-by-line (preserving indentation semantics)
     lines = []
     cur = []
     for k, t in cleaned:
@@ -292,9 +353,8 @@ def minify_source(src: str, rename_map: dict[str, str], *, tighten_delims: bool 
     if cur:
         lines.append(cur)
 
-    out_lines = []
+    parsed_lines: list[tuple[int, str]] = []
     for line in lines:
-        # Strip leading/trailing whitespace
         indent = 0
         start = 0
         while start < len(line) and line[start][0] == 'ws':
@@ -308,7 +368,6 @@ def minify_source(src: str, rename_map: dict[str, str], *, tighten_delims: bool 
         if not body:
             continue
 
-        # Collapse consecutive ws tokens to a single space
         collapsed = []
         for k, t in body:
             if k == 'ws':
@@ -317,37 +376,56 @@ def minify_source(src: str, rename_map: dict[str, str], *, tighten_delims: bool 
             else:
                 collapsed.append((k, t))
 
-        # Preserve exact leading indentation so `·` bullets and layout blocks stay aligned
-        new_indent = indent
-
-        # Tighten non-layout delimiter spaces
         if tighten_delims:
             tight = []
             for idx, (k, t) in enumerate(collapsed):
                 if k == 'ws':
                     prev_k, prev_t = tight[-1] if tight else (None, '')
                     next_k, next_t = collapsed[idx + 1] if idx + 1 < len(collapsed) else (None, '')
-                    # Never drop space between two ident/num tokens
                     if prev_k in ('ident', 'num') and next_k in ('ident', 'num'):
                         tight.append((k, t))
                         continue
-                    # Drop space after `(`, `[`, `⟨`, `,` (except `,` before `-`? no, `,-` is fine)
                     if prev_k == 'op' and prev_t in NO_SPACE_AFTER:
                         continue
-                    # Drop space before `)`, `]`, `⟩`, `,`, `;`
                     if next_k == 'op' and next_t in NO_SPACE_BEFORE:
                         continue
-                    # Drop space around `:=` when adjacent to safe non-operator tokens
                     if next_k == 'op' and next_t == ':=' and (prev_k in SAFE_BEFORE_ASSIGN or prev_t in SAFE_CLOSE):
                         continue
                     if prev_k == 'op' and prev_t == ':=' and (next_k in SAFE_BEFORE_ASSIGN or next_t in SAFE_OPEN):
+                        continue
+                    # R1+: drop spaces around unambiguous binary operators when adjacent to atom/bracket
+                    if next_k == 'op' and next_t in SAFE_BINOP and (prev_k in SAFE_BEFORE_ASSIGN or prev_t in SAFE_CLOSE):
+                        continue
+                    if prev_k == 'op' and prev_t in SAFE_BINOP and (next_k in SAFE_BEFORE_ASSIGN or next_t in SAFE_OPEN):
                         continue
                     tight.append((k, t))
                 else:
                     tight.append((k, t))
             collapsed = tight
 
-        out_lines.append(' ' * new_indent + ''.join(t for _, t in collapsed))
+        parsed_lines.append((indent, ''.join(t for _, t in collapsed)))
+
+    if not compress_indent:
+        return '\n'.join(' ' * ind + txt for ind, txt in parsed_lines) + '\n'
+
+    out_lines = []
+    i = 0
+    n = len(parsed_lines)
+    while i < n:
+        j = i + 1
+        while j < n and parsed_lines[j][0] > 0:
+            j += 1
+        block = parsed_lines[i:j]
+        has_bullet = any('·' in txt for _, txt in block)
+        if has_bullet or len(block) <= 1:
+            for ind, txt in block:
+                out_lines.append(' ' * ind + txt)
+        else:
+            levels = sorted({ind for ind, _ in block})
+            imap = {lv: idx for idx, lv in enumerate(levels)}
+            for ind, txt in block:
+                out_lines.append(' ' * imap[ind] + txt)
+        i = j
 
     return '\n'.join(out_lines) + '\n'
 
