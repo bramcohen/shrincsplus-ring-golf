@@ -4960,6 +4960,7 @@ globs = [
   "SignLogCapWalkMiss2752",
   "SignLogCapWalkMove2752",
   "SignLogCapWalkOffer2752",
+  "SignLogCapWalkOfferLeft2752",
   "SignLogCapWalkPair2752",
   "SignLogCapWalkPairRun2752",
   "SignLogCapWalkPairScan2752",
