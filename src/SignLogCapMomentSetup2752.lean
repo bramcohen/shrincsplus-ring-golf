@@ -128,12 +128,46 @@ theorem frozen_of_segments {X : Type} (p : Sheet)
   rw [hnone]
   exact le_rfl
 
+/-- Assembles `SetupTrace signer sk d t` on `Sample D` for the segment trace
+`t := ⟨segmentFee fee0 stepFee (segmentLive live0 nextLive), segmentLive live0 nextLive, kind, inner⟩`,
+combining `setup_of_builder_scan` (`7.8.3.1–2`), initial status (`7.8.3.3`), `terminal_of_guard`
+(`7.8.3.4`), and terminal dominance (`7.8.3.5`). -/
+theorem setupTrace_of_segments {A : Type} {signer : Submission} {sk : SecretKey}
+    {d : Keygen.Plan A} {D : Finset Query}
+    (fee0 : Sample D → ℕ) (stepFee : ℕ → Sample D → ℕ)
+    (live0 : Sample D → Option Level) (nextLive : ℕ → Sample D → Level → Option Level)
+    (kind : ℕ → Sample D → Kind) (inner : ℕ → Level → Fin 3 → ℝ)
+    (hmodel : ∀ x : Sample D,
+      compBlocks (extend D ∅ x.2) (root scanFull sk) = treeCost d sk x)
+    (builderBlocks exitBlocks : Sample D → ℕ) (scanQs : Sample D → List Query)
+    (hfee0 : ∀ x, fee0 x ≤ builderBlocks x + listBlocks (scanQs x) + exitBlocks x)
+    (hbuilder : ∀ x, builderBlocks x ≤ 380723)
+    (hscan : ∀ x, scanQs x = calls (extend D ∅ x.2)
+      (fullPass (triples (evalWithAnswerFn (extend D ∅ x.2) (leaves sk)))))
+    (hexit : ∀ x, exitBlocks x ≤ 1)
+    (hinit : ∀ x, live0 x = none ∨ live0 x = some 0)
+    (hguard : ∀ i x j, segmentLive live0 nextLive i x = some j → i + 2^21 * j.val < 2^25)
+    (hdom : ∀ x, actual signer sk x ≤
+      segmentFee fee0 stepFee (segmentLive live0 nextLive) (2^25) x) :
+    SetupTrace signer sk d
+      ⟨segmentFee fee0 stepFee (segmentLive live0 nextLive),
+       segmentLive live0 nextLive, kind, inner⟩ where
+  setup x := by
+    change fee0 x ≤ treeCost d sk x + 1
+    rw [← hmodel x]
+    exact (hfee0 x).trans (setup_of_builder_scan (extend D ∅ x.2) sk
+      (builderBlocks x) (exitBlocks x) (scanQs x) (hbuilder x) (hscan x) (hexit x))
+  initial := hinit
+  terminal := terminal_of_guard (segmentLive live0 nextLive) hguard
+  dominates := hdom
+
 #print axioms listBlocks_append
 #print axioms compBlocks_eq_listBlocks
 #print axioms root_blocks_eq_listBlocks
 #print axioms setup_of_builder_scan
 #print axioms terminal_of_guard
 #print axioms frozen_of_segments
+#print axioms setupTrace_of_segments
 
 end
 end Alias29.U2752.LogCap.Price

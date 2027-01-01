@@ -9,10 +9,11 @@ Formalizes `docs/reduction/SignerReplayPrice2752.md` §§3–4 and
 * **§2 (Conditional stage recurrence, `7.8.5.5`)**: `stage_recurrence_fiber`, `stageRec`,
   `stageRec_nonneg`.
 * **§3 (Width-affine mean and `6/5` cap, `7.8.5.5`)**: `width_affine_mean`, `width_affine_cap`.
-* **§4 (Concrete `sheetInner` accounts, `7.8.5.3–4`, `7.8.7`)**: defines `sheetInner` directly
-  from `weight`, `p.owner`, `p.gain`, and `p.loss` (matching `SignerReplayPrice2752.md` §4),
-  so `ownerCost_sheetInner`, `ht0_sheetInner` (`7.8.5.3`), and `ht1_sheetInner` (`7.8.5.4`) are
-  proved unconditionally by `le_rfl`.
+* **§4 (Concrete `sheetInner` plumbing)**: defines `sheetInner` directly from `weight`,
+  `p.owner`, `p.gain`, and `p.loss` so `ownerCost_sheetInner`, `ht0_sheetInner`, and
+  `ht1_sheetInner` hold by `le_rfl`. Note: this is interface plumbing only — the actual
+  mathematical obligations of `7.8.5.3`, `7.8.5.4`, `7.8.5.5.1–4`, and `7.8.7` sit in `hfresh_w`
+  and `hinner`.
 * **§5 (`skip_of_unread`, `7.8.5.2`)**: proves `part p t i j .skip ≤ weight t i j * p.skip j`
   by applying `fiber_skip_le` (`Uniform2752.PhysSelect.skip_le`) and `PhysSelect.nums.1`
   (`lastMax ≤ acceptance / 360`) on each unread-scan transcript fiber.
@@ -20,12 +21,14 @@ Formalizes `docs/reduction/SignerReplayPrice2752.md` §§3–4 and
   weight t i j * p.loss 2 j` by applying `fiber_fresh_le` (`Uniform2752.PhysSelect.fresh_le`)
   per width `w : Width`, summing over widths via `width_affine_mean`, and summing over transcript
   fibers via `expect_partition`.
-* **§7 (`stageLaws_of_sheet`, `7.8.5`)**: assembles all five fields of `StageLaws p t` without
-  restating any `StageLaws` field as a premise.
+* **§7 (`stageLaws_of_sheet`, `7.8.5`)**: assembles all five fields of `StageLaws p t` on
+  `D → BitVec 256` by wiring `frozen_of_segments`, `skip_of_unread`, `ht0_sheetInner`,
+  `ht1_sheetInner`, and `fresh_of_fibers`.
 
 Separate census rows supplying the physical inputs:
 * `7.8.5.6` / `7.8.5.6.5`: unread scan coordinate invariance `hinv` on each transcript fiber.
-* `7.8.5.5.1–4`: the four conditional fresh-stage bounds yielding `Y₃(w)` affine in `z_w`.
+* `7.8.5.3`, `7.8.5.4`, `7.8.5.5.1–4`, `7.8.7`: the four conditional fresh-stage bounds and
+  owner cost yielding `hfresh_w` and `hinner`.
 -/
 
 namespace Alias29.U2752.LogCap.Price
@@ -425,6 +428,77 @@ theorem fresh_of_fibers {D : Finset Query} {T : Type} [Fintype T]
       rw [hz1, hz2, zero_mul]
   exact hmain.trans hinner
 
+/-! ## 7. Full `StageLaws` assembly (`stageLaws_of_sheet`, `7.8.5`) -/
+
+/-- Assembles `StageLaws p t` for the segment trace with `sheetInner` on `D → BitVec 256`,
+wiring `frozen_of_segments`, `skip_of_unread`, `ht0_sheetInner`, `ht1_sheetInner`, and
+`fresh_of_fibers`. -/
+theorem stageLaws_of_sheet {D : Finset Query} {T : Type} [Fintype T]
+    (p : Sheet)
+    (fee0 : (D → BitVec 256) → ℕ) (stepFee : ℕ → (D → BitVec 256) → ℕ)
+    (live0 : (D → BitVec 256) → Option Level)
+    (nextLive : ℕ → (D → BitVec 256) → Level → Option Level)
+    (kind : ℕ → (D → BitVec 256) → Kind)
+    (τ : ℕ → Level → (D → BitVec 256) → T)
+    (q₀ : ℕ → Level → T → D) (b₀ : ℕ → Level → T → ℕ)
+    (mark : ℕ → Level → T → Mark) (fs : ℕ → Level → T → History Place)
+    (widthOf : ℕ → Level → (D → BitVec 256) → Width)
+    (u : ℝ) (s_aff u_aff : ℕ → Level → ℝ) (z : ℕ → Level → Width → ℝ)
+    (hu : blockRate BUDGET_SIGN ≤ u)
+    (hv1 : ∀ j, 1 ≤ p.value j)
+    (hY0 : ∀ i j w, 0 ≤ s_aff i j * z i j w + u_aff i j)
+    (hρ_sum : (∑ w : Width, (strict2752.wt (widthIndex w) : ℝ)) = 1)
+    (hinv : ∀ i j c h a, τ i j h = c ↔ τ i j (Function.update h (q₀ i j c) a) = c)
+    (hconst : ∀ i j c,
+      (∃ h, τ i j h = c ∧ segmentLive live0 nextLive i h = some j) →
+      ∀ h, τ i j h = c → segmentLive live0 nextLive i h = some j)
+    (hlive : ∀ i j c h, τ i j h = c → segmentLive live0 nextLive i h = some j →
+      (fs i j c).length = j.val ∧
+      segmentFee fee0 stepFee (segmentLive live0 nextLive) i h = b₀ i j c)
+    (hskip_kind : ∀ i, i < 2^25 → ∀ j c h, τ i j h = c →
+      segmentLive live0 nextLive i h = some j → kind i h = .skip →
+      Uniform2752.PhysSelect.kind (mark i j c) (fs i j c) (h (q₀ i j c)) = .skip ∧
+      segmentFee fee0 stepFee (segmentLive live0 nextLive) (i + 1) h ≤ b₀ i j c + 1 ∧
+      (segmentLive live0 nextLive (i + 1) h = none ∨
+       segmentLive live0 nextLive (i + 1) h = some j))
+    (hskip_bound : ∀ j,
+      u * ((1 - acceptance + acceptance * (j.val : ℚ) / 360 : ℚ) : ℝ) * p.value j ≤ p.skip j)
+    (hfresh_w : ∀ i, i < 2^25 → ∀ j c (w : Width),
+      (∃ h, τ i j h = c ∧ segmentLive live0 nextLive i h = some j) →
+      let live := segmentLive live0 nextLive
+      let fee := segmentFee fee0 stepFee live
+      let t : Trace (D → BitVec 256) := ⟨fee, live, kind, sheetInner p fee live⟩
+      (𝔼 h : D → BitVec 256, if τ i j h = c then
+        (if live i h = some j ∧ kind i h = .fresh ∧ widthOf i j h = w
+         then quote p t (i + 1) h else 0) else 0) ≤
+      (blockRate BUDGET_SIGN ^ b₀ i j c * u * (s_aff i j * z i j w + u_aff i j)) *
+        (𝔼 h : D → BitVec 256,
+          if τ i j h = c ∧
+            Uniform2752.PhysSelect.kind (mark i j c) (fs i j c) (h (q₀ i j c)) = .fresh w
+          then (1 : ℝ) else 0))
+    (hinner : ∀ i, i < 2^25 → ∀ j,
+      let live := segmentLive live0 nextLive
+      let fee := segmentFee fee0 stepFee live
+      let t : Trace (D → BitVec 256) := ⟨fee, live, kind, sheetInner p fee live⟩
+      weight t i j * (u * (acceptance : ℝ) *
+        (s_aff i j * (∑ w : Width, (strict2752.wt (widthIndex w) : ℝ) * z i j w) + u_aff i j)) ≤
+      p.gain 2 * t.inner i j 2 + weight t i j * p.loss 2 j) :
+    let live := segmentLive live0 nextLive
+    let fee := segmentFee fee0 stepFee live
+    StageLaws p ⟨fee, live, kind, sheetInner p fee live⟩ where
+  frozen i _ x hnone := frozen_of_segments p fee0 stepFee live0 nextLive kind
+    (sheetInner p (segmentFee fee0 stepFee (segmentLive live0 nextLive))
+      (segmentLive live0 nextLive)) i x hnone
+  skip i hi j := skip_of_unread p _ (τ i j) (q₀ i j) (b₀ i j) (mark i j) (fs i j) u
+    hu (hv1 j) (hinv i j) (hlive i j) (hskip_kind i hi j) (hconst i j) (hskip_bound j)
+  ht0 i hi j := ht0_sheetInner p _ _ _ i hi j
+  ht1 i hi j := ht1_sheetInner p _ _ _ i hi j
+  ht2 i hi j := fresh_of_fibers p _ (τ i j) (q₀ i j) (b₀ i j) (mark i j) (fs i j)
+    (widthOf i j) u (s_aff i j) (u_aff i j) (z i j)
+    ((zero_le_one.trans (blockRate_one _)).trans hu)
+    (hY0 i j) hρ_sum (hinv i j) (hconst i j)
+    (fun c h hc hl => (hlive i j c h hc hl).2) (hfresh_w i hi j) (hinner i hi j)
+
 #print axioms expect_partition
 #print axioms expect_le_of_fibers
 #print axioms stage_recurrence_fiber
@@ -436,6 +510,7 @@ theorem fresh_of_fibers {D : Finset Query} {T : Type} [Fintype T]
 #print axioms ht1_sheetInner
 #print axioms skip_of_unread
 #print axioms fresh_of_fibers
+#print axioms stageLaws_of_sheet
 
 end
 end Alias29.U2752.LogCap.Price
