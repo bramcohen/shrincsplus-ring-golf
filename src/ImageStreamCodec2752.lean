@@ -44,6 +44,30 @@ private def inflate (src : ByteArray) (limit : Nat) : ByteArray := Id.run do
     if pos ≥ src.size then break
     let t := src[pos]!.toNat
     pos := pos+1
+    if t < 128 then
+      if pos+t+1 > src.size then return ByteArray.empty
+      for j in [:(t+1)] do
+        out := out.push src[pos+j]!
+      pos := pos+t+1
+    else
+      if pos+2 > src.size then return ByteArray.empty
+      let d := 256*src[pos]!.toNat + src[pos+1]!.toNat
+      pos := pos+2
+      if d == 0 || d > out.size then return ByteArray.empty
+      for _ in [:(t-125)] do
+        let x := out[out.size-d]!
+        out := out.push x
+    if out.size > limit then return ByteArray.empty
+  if out.size != limit then return ByteArray.empty
+  return out
+
+private def inflateShort (src : ByteArray) (limit : Nat) : ByteArray := Id.run do
+  let mut out := ByteArray.empty
+  let mut pos := 0
+  for _ in [:src.size] do
+    if pos ≥ src.size then break
+    let t := src[pos]!.toNat
+    pos := pos+1
     if t < 32 then
       if pos+t+1 > src.size then return ByteArray.empty
       for j in [:(t+1)] do
@@ -64,8 +88,7 @@ private def inflate (src : ByteArray) (limit : Nat) : ByteArray := Id.run do
   if out.size != limit then return ByteArray.empty
   return out
 
-def decode (s : String) (lengths : List Nat) : List Nat := Id.run do
-  let bytes := inflate (un85 s) lengths.sum
+private def unpack (bytes : ByteArray) (lengths : List Nat) : List Nat := Id.run do
   if bytes.size != lengths.sum then return []
   let mut offset := 0
   let mut result := []
@@ -76,5 +99,11 @@ def decode (s : String) (lengths : List Nat) : List Nat := Id.run do
     result := v :: result
     offset := offset+n
   return result.reverse
+
+def decode (s : String) (lengths : List Nat) : List Nat :=
+  unpack (inflate (un85 s) lengths.sum) lengths
+
+def decodeShort (s : String) (lengths : List Nat) : List Nat :=
+  unpack (inflateShort (un85 s) lengths.sum) lengths
 
 end Alias29.Streams

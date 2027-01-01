@@ -13,10 +13,6 @@ structure Upper (R : Rates) : Prop where
   nn : ∀ k j i, i ≤ k+j → 0 ≤ R k j i
   mass : ∀ k j, (∑ i ∈ range (k+j+1), R k j i) ≤ 6^j
 
-theorem egNN (j : ℕ) : 0 ≤ eg x j := by
-  have := xp
-  unfold eg
-  positivity
 
 theorem run_bound {R : Rates} (a : Upper R) (k j : ℕ)
     (f : ℕ → ℚ) (M : ℚ) (nn : 0 ≤ M) (cap : ∀ i ≤ k+j, f i ≤ M) :

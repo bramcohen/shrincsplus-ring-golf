@@ -1,4 +1,4 @@
-import Uniform2753OpenJoin
+import Uniform2753OpenCore
 import Uniform2754ChainPrefixProofOpenScale
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open Finset Contacts Cover Batch

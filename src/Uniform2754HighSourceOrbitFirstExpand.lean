@@ -1,4 +1,4 @@
-import Uniform2754HighSourceOrbitFirstPricing
+import Uniform2754HighSourceOrbitFirstEvent
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits
 open Finset Contacts Cover Batch
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry

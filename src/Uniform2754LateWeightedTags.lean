@@ -1,5 +1,5 @@
 import Uniform2754LateWeightedValid
-import Uniform2754LateExactPrefixSignals
+import Uniform2752LateExactPrefixAll
 
 /-! A block pays its tariff just once, including an unfinished last block. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
