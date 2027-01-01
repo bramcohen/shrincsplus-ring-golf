@@ -18,14 +18,15 @@ All packed runs use `tools/pack2752.py` (`R4 decl-shake → R3 Base-85 → R1 mi
 | + `C6` (`PairedHighFast2752`, 61 files / 548 `runHit` thms; fixes `Step9` 37.98 GiB OOM) | `e11e753680` | `51,966,656` B `[meas.]` | `10,917` | *(measured with B6-5d/e)* | — | — | — | — | — | — |
 | + **`B6-5d` + `B6-5e`** (`Early34.grid` `eval%` + `ScaleAdaptiveCompact500..900` `buildClaims`/`RTree`) | `907bcf4ece` | `49,979,669` B `[meas.]` | `10,918` | `36,042,724` B `[meas.]` | `34.373` | `0.722` | `495 / 1,000` | `1,297,992` B | `+2.373` MiB | `Pack2752B65deSummary.json` |
 | + **`B6-3`** (`FullLowDefs` `eval%` `KeyTree` from `S0..S5.data`, `-1.10 MB` raw / `-1.05 MiB` packed) | `e8566377eb` | `48,877,338` B `[meas.]` | `10,918` | `34,940,625` B `[meas.]` | `33.322` | `0.715` | `495 / 1,000` | `835,560` B | `+1.322` MiB | `Pack2752B63Summary.json` |
-| + **`C3` + `R4+/R1+/R2+` (`pack2752` v2)** (`private`-local `R4+` + `open`/`diag` prune + dot-prefix/tactic-keyword fix, `R1+` internal-namespace rename + safe indent compress + binop tighten + `min_len=4`, `R2+` pack-top `set_option` hoist; live Lean 4.33.1 clean build verified on 83-mod pure-Std packed tree) | **`629c5ed02a`** | **`48,960,545` B `[meas.]`** | **`10,918`** | **`32,469,281` B `[meas.]`** | **`30.965`** | **`0.664`** | **`493 / 1,000`** | **`742,318` B** | **`-1.035` MiB (CLEARS!)** | `Pack2752R14PlusSummary.json` |
+| + **`C3` + `R4+/R1+/R2+` (`pack2752` v2)** (`private`-local `R4+` + `open`/`diag` prune + dot-prefix/tactic-keyword fix, `R1+` internal-namespace rename + safe indent compress + binop tighten + `min_len=4`, `R2+` pack-top `set_option` hoist; live Lean 4.33.1 clean build verified on 83-mod pure-Std packed tree) | `629c5ed02a` | `48,960,545` B `[meas.]` | `10,918` | `32,469,281` B `[meas.]` | `30.965` | `0.664` | `493 / 1,000` | `742,318` B | `-1.035` MiB (CLEARS!) | `Pack2752R14PlusSummary.json` |
+| + **`CellStep` `navEqRange` fold** (`PairBank.navEqRange` / `join4` / `join8` across all 312 closure `Cell*Step*` mods, `-2.202` MB raw / `-1.432` MiB packed; also fixes `Cell9_16`/`10_16` `StepB2` `(8,7,128)`) | **`6bb2220176`** | **`46,758,927` B `[meas.]`** | **`10,918`** | **`30,967,853` B `[meas.]`** | **`29.533`** | **`0.663`** | **`493 / 1,000`** | **`462,161` B** | **`-2.467` MiB (CLEARS!)** | `Pack2752CellStepSummary.json` |
 
 ---
 
-## 2. Full-Scope Packed Size and Entry Range (Anchored on `629c5ed02a` + `pack2752` v2)
+## 2. Full-Scope Packed Size and Entry Range (Anchored on `6bb2220176` + `pack2752` v2)
 
 ### Method and Pack Ratios
-1. **Base (`int3` + landed cuts + `R4+/R1+/R2+`)**: exact `tools/pack2752.py` v2 measurement on `bramcohen/neon-3-c3-alias29check` @ `629c5ed02a` (`32,469,281` B = **`30.965` MiB**, `493 / 1,000` entries, **`0.664`** packed/raw ratio — `-2.357` MiB packed tool-only saving vs `pack2752` v1 `33.322` MiB; live Lean 4.33.1 clean build verified on 83-module pure-Std packed tree in 24.1s).
+1. **Base (`int3` + landed cuts + `CellStep` + `R4+/R1+/R2+`)**: exact `tools/pack2752.py` v2 measurement on `bramcohen/neon-3-c1-cellstep` @ `6bb2220176` (`30,967,853` B = **`29.533` MiB**, `493 / 1,000` entries, **`0.663`** packed/raw ratio — `-1.432` MiB from `CellStep` on top of `-2.357` MiB from `pack2752` v2; live Lean 4.33.1 clean build verified on 83-module pure-Std packed tree in 24.1s).
 2. **Existing addition branches**: exact `git ls-tree -r -l` byte sum of `src/*.lean` files added relative to `merge-base` and **not already present** in `629c5ed02a`'s `10,925`-module closure (deduplicated across sibling branches so shared modules are counted once).
 3. **Unwritten remaining glue**: explicit `[est.]` ranges from each workstream's current handoff/plan.
 4. **Packed-to-raw ratio applied to additions (updated to `pack2752` v2 measured `0.664`)**:
@@ -38,14 +39,14 @@ All packed runs use `tools/pack2752.py` (`R4 decl-shake → R3 Base-85 → R1 mi
 
 | # | Component | Source / Anchor | Measured Raw Delta | Estimated Unwritten Raw | Total Raw Delta | Packed Low (`0.56`) | Packed Central (`0.66`) | Packed High (`0.76`) |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| 0 | **Base `int3 + cuts + C1 + C6 + B6-5d/e + B6-3 + C3` (`pack2752` v2)** | `629c5ed02a` | `48.93` MB (`10,918` mods) `[meas.]` | `0` | `48.93` MB | **`30.97` MiB** `[meas.]` | **`30.97` MiB** `[meas.]` | **`30.97` MiB** `[meas.]` |
+| 0 | **Base `int3 + cuts + C1 + C6 + B6-5d/e + B6-3 + C3 + CellStep` (`pack2752` v2)** | `6bb2220176` | `46.76` MB (`10,918` mods) `[meas.]` | `0` | `46.76` MB | **`29.53` MiB** `[meas.]` | **`29.53` MiB** `[meas.]` | **`29.53` MiB** `[meas.]` |
 | 1 | **`Heavy`** (`3.1–3.4`, pre-`neon-1` byte cut; `0` `SieveBins`) | `neon-1-heavy-s1b` (`70a1f40249`: `Sweep*` `4.61` MB + `S1bLoad*/FinalDate` `8.67` MB) + `Uniform2752SweepDonor.lean` | `+13.27` MB (`+1,261` mods) `[meas.]` | `+0.03..0.10` MB `[est.]` | `+13.30..13.37` MB | `+7.10` MiB | `+8.38` MiB | `+9.69` MiB |
 | 2 | **`reader-calls`** (`M1–M5`) | `neon-2-reader-calls` (`a9b0ebcf9f`) | `+0.20` MB (`+40` mods) `[meas.]` | `0` | `+0.20` MB | `+0.11` MiB | `+0.13` MiB | `+0.14` MiB |
 | 3 | **`Reader.bounds/agree`** | Dedup union of `neon-2-reader-{agree,partial,cheap-inputs}` + `neon-1-AgreeNextReady2752` (excl. `reader-calls`) + remaining glue | `+2.32` MB (`+643` mods) `[meas.]` | `+0.30..1.20` MB `[est.]` | `+2.62..3.52` MB | `+1.40` MiB | `+1.93` MiB | `+2.55` MiB |
 | 4 | **`Low.joint`** | Dedup union of `carbon-2-joint-glue` + `opus-b1-joint-staged` + `neon-1-joint-prefix` (`+223` mods / `0.98` MB) + `neon-2-low-rows-terminal` extra (`+117` mods / `0.33` MB) + glue | `+1.31` MB (`+340` mods) `[meas.]` | `+0.10..0.50` MB `[est.]` | `+1.41..1.81` MB | `+0.75` MiB | `+1.01` MiB | `+1.31` MiB |
 | 5 | **Compact `Low.late`** (`C4+`, net of supersession) | `neon-2-late-swap` + `astra-w23-m1-late` + `latefast-c41/c43` (`+22` mods / `0.36` MB `[meas.]`) + wiring (`+0.10..0.30` MB `[est.]`), minus `~0.80..1.40` MB superseded from `543` `Late` mods (`1.65` MB `[meas.]`) in `629c5ed02a` | `+0.36` MB add / `1.65` MB pool `[meas.]` | `-0.80..-1.40` MB net `[est.]` | `-0.94..-0.14` MB | `-0.65` MiB | `-0.36` MiB | `-0.09` MiB |
-| **Total** | **Full-scope packed (pre-`neon-1` Heavy cut)** | **All 5 additions over `629c5ed02a`** | **`+17.46` MB raw adds `[meas.]`** | **`-0.37..+0.40` MB net `[est.]`** | **`65.3..67.5` MB raw** | **`39.68` MiB** | **`42.06` MiB** | **`44.57` MiB** |
-| **Gap** | **Remaining gap to `32.000` MiB (pre-Heavy cut / post-Heavy `-4.7` MiB est.)** | | | | | **`+7.68` / `+3.0` MiB** | **`+10.06` / `+5.4` MiB** | **`+12.57` / `+7.9` MiB** |
+| **Total** | **Full-scope packed (pre-`neon-1` Heavy cut)** | **All 5 additions over `6bb2220176`** | **`+17.46` MB raw adds `[meas.]`** | **`-0.37..+0.40` MB net `[est.]`** | **`63.1..65.3` MB raw** | **`38.24` MiB** | **`40.62` MiB** | **`43.13` MiB** |
+| **Gap** | **Remaining gap to `32.000` MiB (pre-Heavy cut / post-Heavy `-4.7` MiB est.)** | | | | | **`+6.24` / `+1.5` MiB** | **`+8.62` / `+3.9` MiB** | **`+11.13` / `+6.4` MiB** |
 
 ### Venue Entries (Filesystem Count)
 - Base `907bcf4ece`: **`495 / 1,000` entries** (`492` pack files + `3` fixed entries) for `10,240` live modules (~`20.8` modules/pack).
