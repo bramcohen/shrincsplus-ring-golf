@@ -241,6 +241,49 @@ theorem core_le (K : Consts) (M : MatIn) (den c_in j : ℕ) (m t : Bool) (S : Fi
     rw [right, List.map_append, List.sum_append]
     exact add_le_add row ih
 
+/-! ### List sums as finite sums -/
+
+theorem sum_map_range (f : ℕ → ℚ) : ∀ N : ℕ, ((List.range N).map f).sum = ∑ i ∈ range N, f i
+  | 0 => rfl
+  | N + 1 => by
+    rw [List.range_succ, List.map_append, List.sum_append, sum_map_range f N,
+      Finset.sum_range_succ]
+    simp
+
+theorem sum_flatMap {α β : Type} (f : α → List β) (g : β → ℚ) :
+    ∀ L : List α, ((L.flatMap f).map g).sum = (L.map fun a => ((f a).map g).sum).sum
+  | [] => rfl
+  | a :: L => by
+    rw [List.flatMap_cons, List.map_append, List.sum_append, sum_flatMap f g L,
+      List.map_cons, List.sum_cons]
+
+theorem sum_filterMap {α β : Type} (g : α → Option β) (G : β → ℚ) :
+    ∀ L : List α, ((L.filterMap g).map G).sum = (L.map fun a => (g a).elim 0 G).sum
+  | [] => rfl
+  | a :: L => by
+    have ih := sum_filterMap g G L
+    cases e : g a with
+    | none => simp [List.filterMap_cons, e, ih]
+    | some r => simp [List.filterMap_cons, e, ih]
+
+theorem sum_zipIdx_take (φ : ℕ → ℕ → ℚ) (zero : ∀ i, φ 0 i = 0) :
+    ∀ (v : List ℕ) (N k : ℕ),
+      (((v.take N).zipIdx k).map fun p => φ p.1 p.2).sum =
+        ∑ i ∈ range N, φ (v.getD i 0) (k + i)
+  | [], N, k => by
+    simp only [List.take_nil, List.zipIdx_nil, List.map_nil, List.sum_nil, List.getD_nil, zero,
+      sum_const_zero]
+  | _ :: _, 0, k => by simp
+  | a :: t, N + 1, k => by
+    have ih := sum_zipIdx_take φ zero t N (k + 1)
+    rw [List.take_succ_cons, List.zipIdx_cons, List.map_cons, List.sum_cons, ih,
+      Finset.sum_range_succ']
+    simp only [List.getD_cons_succ, List.getD_cons_zero, add_zero]
+    rw [add_comm]
+    congr 1
+    refine sum_congr rfl fun i _ => ?_
+    rw [show k + 1 + i = k + (i + 1) by omega]
+
 /-! ### Fibre sums -/
 
 theorem fiber_le {X : Type} (A : Finset X) (key : X → ℕ) (G : X → ℚ) (F : ℕ → ℚ)
