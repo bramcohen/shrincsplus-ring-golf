@@ -25,15 +25,17 @@ private def part (i k n : Nat) := ((OwnerMatched.code i).drop k).take n
 private theorem installed (h : Site b i) :
     TopTwins.ScanAt image (loc b (i+43)) ∧ CodeAt image (loc b (i+54)) (part i 54 3) ∧
     CodeAt image (loc b (i+57)) (part i 57 2) ∧ CodeAt image (loc b (i+59)) (part i 59 1) := by
-  have all : CodeAt image (loc b i) (OwnerMatched.code i) := by
+  -- The cap changes word 42. The scan starts at word 43.
+  have suffix : CodeAt image (loc b (i+43)) ((OwnerMatched.code i).drop 43) := by
     cases h with
     | owner h => cases h <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
     | lower h => cases h <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
-  have sub (k n : Nat) (hk : k+n ≤ 60) : CodeAt image (loc b (i+k)) (part i k n) := by
-    have p := CodeAt.sub all k n (by rw [OwnerMatched.code_length]; exact hk)
-    rw [shift] at p
+  have sub (k n : Nat) (hk : k+n ≤ 17) :
+      CodeAt image (loc b (i+(43+k))) (part i (43+k) n) := by
+    have p := CodeAt.sub suffix k n (by rw [List.length_drop,OwnerMatched.code_length]; exact hk)
+    rw [shift,Nat.add_assoc,List.drop_drop] at p
     exact p
-  exact ⟨sub 43 11 (by decide),sub 54 3 (by decide),sub 57 2 (by decide),sub 59 1 (by decide)⟩
+  exact ⟨sub 0 11 (by decide),sub 11 3 (by decide),sub 14 2 (by decide),sub 16 1 (by decide)⟩
 
 private def write (b : Word) (i : Nat) : Result :=
   { save.res with pc := .ite .eq (.reg .x7) (.c 0) (.c (loc b 18)) (.c (loc b (i+57))) }

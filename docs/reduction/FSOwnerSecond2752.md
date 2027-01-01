@@ -140,10 +140,13 @@ advances by one 32-byte entry and LIMIT is START + 32·cap. This is
 the base disjunct of Blocked.
 
 [Twins.scan](../../src/SignLogTwinScan2752.lean) verifies the END
-advance for a matched pair on the log image, given the live layout
-at the first twin test. At all six sites it checks up to n previous
-entries in at most 7n + 2 ordinary steps. A hit flags the first
-equal entry and the new one. A miss leaves the flags and x26 alone.
+advance for a matched pair on the capped log image, given the live
+layout at the first twin test. At all six sites the cap changes
+the instruction at word offset 42 in the matched block. The proof
+checks offsets 43–59, which cover the scan and all three exits.
+The scan checks up to n previous entries in at most 7n + 2 ordinary
+steps. A hit flags the first equal entry and the new one. A miss
+leaves the flags and x26 alone.
 The END store preserves START and advances END by 32 in both cases.
 Including that store, the exit takes 3 more steps in mode zero, 5 in
 mode one and 6 otherwise. Establishing the layout and relating the
