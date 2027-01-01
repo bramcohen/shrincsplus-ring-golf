@@ -23,8 +23,8 @@ inspection. No kernel replay is claimed here.
 | Quote16 | 1 | Quote16S1 first step, replacement rows below | Complete the CountChecked steps and check PerWidth16.day0 through day7 and priced |
 | Quote32 | 1 | Replacement rows below, original unknown | Check the width-specific fee transitions and PerWidth32.day0 through day7 and priced |
 | Quote64 | 1 | Replacement rows below, original unknown | Check the width-specific fee transitions and PerWidth64.day0 through day7 and priced |
-| Four | 5 | No mask menu source identified | FourEvens, FourOdds, FourOddsB and FourG4At2 check Front and Rear cases. MenuTrial.covered requires test evidence |
-| FourCore | 2 | No complete core identified | FourEndpoints.checkThin, initialCheck and billQ4, then FourPrice assembly |
+| Four | 5 | Replacement menu data below | FourEvens, FourOdds, FourOddsB and FourG4At2 check Front and Rear cases. MenuTrial.covered requires test evidence |
+| FourCore | 2 | Replacement panel and ledger below | FourEndpoints.checkThin, initialCheck and billQ4, then FourPrice assembly |
 | FourRates | 2 | Replacement rates below, original unknown | FourVerify0.rate0L0 through rate0L4 and FourRootRates rate families, then FourPrice |
 | TraceRootRates | 2 | Regenerated digits below, matched TraceLight | TraceRootStage.laneRead and TraceUsable.usable. The latter requires Correct D |
 
@@ -188,3 +188,72 @@ t = 0 through n. Sum the flags except for the suppressed true flag
 at j = q and take the largest sum. Measured by integer comparison,
 all 275 results agreed. Both methods share the pricing specification,
 so agreement checks the transcription only.
+
+## Load-four menus and ledger
+
+**Approach.** Take coordinatewise maxima within each mask cardinality,
+then apply the same finite sums as the consumers. The script uses
+`Uniform2754WorkerThreeMenuRows` for the individual tickets. Agreement
+with the Lean ticket functions remains an obligation.
+
+**Estimate.** At load four, the front domain comprises 15 nonempty
+masks and five counts. The rear domain comprises 16 masks at zero
+and two additional limits for each of masks 4 and 8. The panel has
+six (c,v) pairs with 0 ≤ v ≤ c ≤ 2, each at four front cardinalities.
+Three widths times eight ledger stages times five live counts give
+120 cutoffs before sharing.
+
+**Argument.** Group front rows by (cardinality, degree, index) and
+rear rows by (cardinality, spent, degree, index), including each
+permitted count or limit. Round each positive maximum up to the next
+power of two, retaining powers of two unchanged. Zeros stay zero.
+Use the resulting bounds in FourCell.upperCell. Its two raiseTicket
+multipliers cancel against the common denominator in FourCell.bound,
+leaving a factor of 2^(42(a+e)+11s) in the denominator for degrees a
+and e and spent count s. The sleeping fee is the binomial expansion
+of repeated mixing with (1,8/2048). Compute each tail with exact
+fractions, then bound the four first-mask sums by their maximum.
+For each stage apply the nonnegative fallback sum to the preceding
+cutoffs. The binomial weights in banded are the coefficients of
+(1+4X)^t (1+2X)^(n−t), where t = min(n,2). Check the final rational
+invoice using rootMix with the zero-live entry suppressed, as in the
+load-three ledger. The charge and rounding claims still require the
+Lean checks listed above.
+
+The template for this calculation is the public load-three proof at
+the probe pin. In a preliminary check, rounding front maxima up to
+powers of two reproduced all 11 nonzero `Bulk.upF` values. The same
+operation on rear maxima reproduced only 21 of the 32 nonzero
+`Bulk.upG` values. All 11 mismatches were at s = 1 and precisely a
+factor of 2048 below the stored value. The candidate generator therefore
+multiplies the rear maxima by 2048^s before rounding. This increases
+the bounds and reproduces all 32 load-three entries. It is a choice of
+upper bound inferred from the reference data.
+
+Round each panel entry, initial maximum and sweep cutoff upward to
+multiples of 2^−360, matching the denominator of the load-three
+tables. With the stored load-three front and rear values, I measured
+agreement by rational comparison with all 12 panel entries and all
+96 ledger entries in `Q3Panel` and `Q3Data` at the probe pin,
+expanding shared cases and zero defaults. This cross-check tests the
+recurrence independently of the replacement load-four menu data.
+
+### Menu and ledger replay
+
+Run `python3 -IB docs/reduction/scripts/warm_four_2752.py` in this
+checkout. Use `--out` with a new directory for the four tables. To
+repeat the load-three check, add `--reference` with the path to the
+probe pin's `src` directory. The two sparse tables list nonzero
+coordinates followed by the integer value, with zero elsewhere.
+The panel uses (c,v,f) and the cutoff uses (width,stage,live).
+Both end with an exact rational. The replay manifest records the
+stream digests.
+
+Measured by this replay, there are 26 nonzero front and 93 nonzero
+rear entries, 24 panel values and 120 cutoffs. The ceiling of the
+computed invoice multiplied by 10^9 is **37,353,308**. This leaves
+one unit at that scale under the **37,353,309** target in
+`FourEndpoints.billQ4`. The check uses exact fractions. The replay
+provides candidate data for Four and FourCore. Kernel checks for
+Front, Rear, panelChecks, initialCheck, allRolls and billQ4 remain
+open, as does the identification of the original generators.

@@ -41,12 +41,15 @@ def ranks(b):
 
 
 @cache
-def catalogue(u, b, mode):
+def catalogue(u, b, mode, wanted):
     # Uniform2754ChainRimHistGen.lanes, combining equal signed rows.
     start = 4 if b == 0 else {16: 3, 32: 2, 64: 1}[u] if b == 1 else 0
     rows = Counter()
     for f in ranks(b):
         for m in range(16):
+            if m & wanted != wanted:
+                continue
+
             def entrants(first):
                 stop = carry = 0
                 for i in range(first, 4):
@@ -64,18 +67,18 @@ def catalogue(u, b, mode):
                 return stop, carry
             left = sum((8 >> i)*f[m & ((1 << i)-1)] for i in range(4) if not (m >> i) & 1)
             row = left, f[m], *entrants(start), *entrants(max(start, 2))
-            rows[row] += (-1)**m.bit_count()
+            rows[row] += (-1)**(m ^ wanted).bit_count()
     return [(r, v) for r, v in rows.items() if v]
 
 
 @cache
-def column(u, b, l, n, t, mode):
+def column(u, b, l, n, t, mode, wanted):
     q = l+n
     # No carries within a product. The largest row sum is at most 620000
     # and 620000^28 < 2^560. Accumulate the signed coefficients separately.
     result = [0]*(q+1)
     mask = (1 << 560)-1
-    for row, mult in catalogue(u, b, mode):
+    for row, mult in catalogue(u, b, mode, wanted):
         if sum(row) > 620000 or q > 28:
             raise ValueError("coefficient bound")
         a, c, d, e, g, h = row
@@ -86,11 +89,11 @@ def column(u, b, l, n, t, mode):
     return result
 
 
-def lanes(u, b, l, n, t, j):
+def lanes(u, b, l, n, t, j, wanted=0):
     r = len(ranks(b))
     den = (16*r)**(l+n) * 4096**n * r
-    cost = column(u, b, l, n, t, 0)[j]
-    diff = column(u, b, l, n, t, 2)[j] - cost
+    cost = column(u, b, l, n, t, 0, wanted)[j]
+    diff = column(u, b, l, n, t, 2, wanted)[j] - cost
 
     def up(value, scale):
         return ((max(value, 0) << 500) + scale-1)//scale
