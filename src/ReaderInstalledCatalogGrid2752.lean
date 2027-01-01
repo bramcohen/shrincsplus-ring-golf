@@ -47,6 +47,7 @@ variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     (get : Member F T a D R → Routed.Catalog) (Q : ℕ)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
+variable [MemberTab (Member F T a D R) D]
 
 def catalogLookup (t : Member F T a D R) : Routed.Lookup :=
   Routed.assemble (labels t) (Routed.supply (get t))

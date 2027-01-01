@@ -36,10 +36,8 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     (inside : trialSites a Q ⊆ D)
 
 def winnerData : DirectData (Member F T a D R) :=
-  { d with row := fun t =>
-      let r := d.row t
-      let s := issuedSource (paidOrderedData d (offerInputs input f) hb Q) hb Q t
-      { r with signing := { r.signing with accepted := s.Wins D } } }
+  { d with accepted := fun t =>
+      (issuedSource (paidOrderedData d (offerInputs input f) hb Q) hb Q t).Wins D }
 
 theorem winnerSource (t : Member F T a D R) :
     issuedSource (paidOrderedData (winnerData input d f hb Q) (offerInputs input f) hb Q) hb Q t =

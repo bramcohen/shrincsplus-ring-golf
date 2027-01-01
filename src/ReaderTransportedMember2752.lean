@@ -46,6 +46,7 @@ variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
   {T : Tags J Z} {a : Adversary CappedWriter.size} {D : Finset Query} {R : Type}
   (rows : Member F T a D R → Row V)
   (tab : Member F T a D R → Tables D)
+variable [MemberTab (Member F T a D R) D]
 
 /-- `GenuineSource` evaluated on an explicit matched ordinary table `tab u` (`1.1.1.13.3.8.10.4`). -/
 def sourceWith : GenuineSource F T a D R Empty V where

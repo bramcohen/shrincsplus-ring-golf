@@ -78,6 +78,7 @@ variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     (rows : Member F T a D R → SignedRow V) (Q : ℕ)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
+variable [MemberTab (Member F T a D R) D]
 
 variable (inside : trialSites a Q ⊆ D)
 
