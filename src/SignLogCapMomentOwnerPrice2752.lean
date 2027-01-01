@@ -66,7 +66,7 @@ theorem owner_ideal_bound (w : Width)
     (hx : (𝔼 v, if acc v then (1 : ℝ) else 0) =
       ((Uniform2754.Alt131.KH * Uniform2752.StrictGate.NSs : ℕ) : ℝ) / Tt) :
     blockRate BUDGET_SIGN ^ (ownerFixedBlocks w + 97) *
-      Uniform2754.Weighted.offered π res Uniform2754.Owner.ftsWeight acc
+      Weighted.offered π res Uniform2754.Owner.ftsWeight acc
         (blockRate BUDGET_SIGN) (Uniform2754.Calls.shape w)
         (Uniform2754.Calls.limits w).length ≤
     zWidth w * ((Uniform2752.CountScreen.data 0).multiplier : ℝ) / 10 ^ 10 := by
@@ -82,7 +82,7 @@ theorem owner_ideal_bound (w : Width)
     norm_num [Uniform2752.Service.TariffRerun.Strict2752.strict2752,
       Uniform2752.Bridge.strict, Uniform2752.CountScreen.data]
   rw [hR_eq, hsr] at hp
-  have hoff : Uniform2754.Weighted.offered π res Uniform2754.Owner.ftsWeight acc
+  have hoff : Weighted.offered π res Uniform2754.Owner.ftsWeight acc
       (blockRate BUDGET_SIGN) (Uniform2754.Calls.shape w)
       (Uniform2754.Calls.limits w).length ≤
       (((Uniform2752.CountScreen.data 0).multiplier : ℝ) / 10 ^ 10) *
@@ -98,7 +98,7 @@ theorem owner_ideal_bound (w : Width)
     rw [← pow_add, ownerFixed_add_fee w]
   calc
     blockRate BUDGET_SIGN ^ (ownerFixedBlocks w + 97) *
-        Uniform2754.Weighted.offered π res Uniform2754.Owner.ftsWeight acc
+        Weighted.offered π res Uniform2754.Owner.ftsWeight acc
           (blockRate BUDGET_SIGN) (Uniform2754.Calls.shape w)
           (Uniform2754.Calls.limits w).length
         ≤ blockRate BUDGET_SIGN ^ (ownerFixedBlocks w + 97) *

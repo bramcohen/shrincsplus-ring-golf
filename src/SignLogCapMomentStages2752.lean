@@ -197,7 +197,7 @@ theorem hstage0_of_coupling (m : Message) {i : ℕ} {j : Level}
         (𝔼 g : D → BitVec 256, if E₀' g ∧ succ0 g ∧ Good0 g
           then blockRate BUDGET_SIGN ^ costOwn s sk m st g else 0) ≤
         (blockRate BUDGET_SIGN ^ (ownerFixedBlocks w + 97) *
-          Uniform2754.Weighted.offered π res Uniform2754.Owner.ftsWeight acc
+          Weighted.offered π res Uniform2754.Owner.ftsWeight acc
             (blockRate BUDGET_SIGN) (Uniform2754.Calls.shape w)
             (Uniform2754.Calls.limits w).length) *
           (𝔼 g : D → BitVec 256, if E₀' g then (1 : ℝ) else 0))
