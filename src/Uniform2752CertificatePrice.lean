@@ -1,5 +1,6 @@
 import SignLogCapMomentSetup2752
 import SignLogCapMomentLift2752
+import SignLogCapMomentWitness2752
 import SignAdaptiveMoment2752
 
 /-! Per-key inputs of the price premise of Uniform2752Certificate2752. -/
@@ -48,6 +49,25 @@ structure CertificateSegments (X : Type) where
 def CertificateSegments.trace {X : Type} (s : CertificateSegments X) : Trace X :=
   let live := segmentLive s.live0 s.nextLive
   ⟨segmentFee s.fee0 s.stepFee live, live, s.kind, fun _ _ _ => 0⟩
+
+/-- The installed signer segments with the keyed top state and mark on the certificate domain. -/
+def certificateSegments2752 (sk : SecretKey) (m : Message) :
+    CertificateSegments (certificate_domain sk → BitVec 256) :=
+  let tree := treeK (D := certificate_domain sk) sk
+  let mark := markK (D := certificate_domain sk) sk
+  let ready := readyOf SignerLog.sub sk tree mark
+  { fee0 := fun g => fee0 SignerLog.sub sk ready (m, g)
+    stepFee := fun i g => stepFee SignerLog.sub sk ready i (m, g)
+    live0 := fun g => live0 SignerLog.sub sk ready (m, g)
+    nextLive := fun i g level => nextLive SignerLog.sub sk ready i (m, g) level
+    kind := fun i g => kindAt SignerLog.sub sk tree mark i (m, g) }
+
+theorem certificateSegments2752_trace (sk : SecretKey) (m : Message) :
+    (certificateSegments2752 sk m).trace =
+      msgTrace SignerLog.sub sk (treeK sk) (markK sk) m (fun _ _ _ => 0) :=
+  rfl
+
+#print axioms certificateSegments2752_trace
 
 theorem CertificateSegments.frozen {X : Type} [Fintype X] (s : CertificateSegments X)
     (p : Sheet) (i : ℕ) (x : X) (halt : s.trace.live i x = none) :

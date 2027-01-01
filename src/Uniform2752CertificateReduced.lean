@@ -1,5 +1,6 @@
 import Uniform2752CertificateLow
 import Uniform2752CertificatePrice
+import SignLogCapMomentFresh2752
 import Uniform2752CertificateJoint
 import Uniform2752CertificateWalk
 
@@ -55,5 +56,27 @@ theorem certificate_reduced (p : Sheet)
     (fun sk m i _ => (segments sk m).frozen p i) skip fresh replay) reader
     (certificate_joint data pairBound_all_75) (LogCap.OwnerWalk.walk_with_initial offer)
 
+/-- The reduced certificate on the checked sheet and the installed keyed execution. -/
+theorem certificate_reduced_concrete
+    (setup : ∀ sk, SetupTrace images2752 sk KeygenTie.plan
+      (traceOfMsg (fun m => sheet_trace sheet15Flow (certificateSegments2752 sk m).trace)))
+    (skip : ∀ sk m i, i < 2^25 → ∀ j,
+      let t := sheet_trace sheet15Flow (certificateSegments2752 sk m).trace
+      part sheet15Flow t i j .skip ≤ weight t i j * sheet15Flow.skip j)
+    (fresh : ∀ sk m i, i < 2^25 → ∀ j,
+      let t := sheet_trace sheet15Flow (certificateSegments2752 sk m).trace
+      part sheet15Flow t i j .fresh ≤ sheet15Flow.gain 2 * t.inner i j 2 +
+        weight t i j * sheet15Flow.loss 2 j)
+    (replay : ∀ sk m, Replay sheet15Flow (sheet_trace sheet15Flow (certificateSegments2752 sk m).trace))
+    (reader : ∀ (a : ShrincsGolf.Adversary images2752.sizes) (Q : ℕ),
+      380724 ≤ Q → Q - 2 ≤ 2^127 → Nonempty (ReaderCharge.Log.ReaderInputs a Q))
+    (data : CertificateSources)
+    (pairBound_all_75 : CertificatePairs)
+    (offer : LogCap.OwnerWalk.OfferEdge) :
+    ShrincsGolf.Certificate images2752 502029 :=
+  certificate_reduced sheet15Flow certificateSegments2752 setup skip fresh replay
+    reader data pairBound_all_75 offer
+
+#print axioms certificate_reduced_concrete
 #print axioms certificate_reduced
 end Uniform2752Certificate2752
