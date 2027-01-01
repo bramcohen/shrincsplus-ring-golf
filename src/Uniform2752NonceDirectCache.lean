@@ -1,3 +1,4 @@
+import Uniform2752NonceAtDraw
 import Uniform2752NonceTopInstalled
 import Uniform2752NoncePoolRaw
 import Uniform2752NonceVectorSource
@@ -145,12 +146,59 @@ def directCache (ok : DirectAgreement d hb Q sites back inside u) :
     let t := indexAt (directRows d hb) Q sites back ⟨z.1,good⟩
     exact (directSource d t).supplied hb (MemberTab.tab t)
 
+/-- The two producer facts of NonceReadoutRanks2752. -/
+def InactiveOffers : Prop :=
+  let rs := directRows d hb
+  ∀ (z : carrier rs Q sites × Half × Half)
+    (ok : (installedDraw rs Q sites back).usable z.1) (p : P),
+    let t := indexAt rs Q sites back ⟨z.1,ok⟩
+    let w := runTrial rs Q sites back inside z
+    ¬ (rs t).menu.active p → Offered w.sk w.h p → (d.cache t).success p
+
+open Physical in
+theorem directRanks [Fintype E] (ok : DirectAgreement d hb Q sites back inside u)
+    (offers : InactiveOffers d hb Q sites back inside)
+    (extract : ∀ t p, (d.cache t).success p →
+      Count.Extracts (d.cache t) p (ordinaryVector (directRows d hb) t p)) :
+    ReadoutRanks (directRows d hb) Q sites back inside hb u
+      (directCache d hb Q sites back inside u ok) := by
+  refine ranksOfOffer (directRows d hb) Q sites back inside
+    (A := fun _ : PoolReadout.Basis a E => Tab D) (Aux := fun _ _ => Unit)
+    PoolReadout.split PoolReadout.identity PoolReadout.shuffle PoolReadout.seed
+    (PoolReadout.cover sites) PoolReadout.raw u.index hb PoolReadout.secret
+    u.destinationAt u.secretAt (directCache d hb Q sites back inside u ok) ?_ ?_
+  · intro t p off r pos low
+    exact Or.inr ⟨p,off,r,pos,low,rfl⟩
+  · intro z good p t w off out _
+    have yes := offers z good p off out
+    exact ⟨yes,extract t p yes⟩
+
+#print axioms directRanks
+
 #print axioms directFixed
 #print axioms directOptional
 #print axioms directScan
 #print axioms directRaw
 #print axioms directCache
 end
+
+open PopulationScope
+variable [Nonempty R] {keys : ProbComp J} (Q : ℕ) [MemberTab (Member F T a (domain a Q) R) (domain a Q)]
+    (d : DirectData (Member F T a (domain a Q) R))
+    (b : LocalPool (Rows T a (domain a Q) R) (domain a Q) (Q-6) → Half → Half → Tables (domain a Q))
+    {E : Type} [Fintype E]
+    (u : PoolReadout (installedDraw (directRows d (bank a Q)) Q (sites a Q) b) a (sites a Q) E)
+
+theorem directPopulation (rep : T.Represents keys)
+    (ok : DirectAgreement d (bank a Q) Q (sites a Q) b (trials a Q) u)
+    (links : ReadoutRanks (directRows d (bank a Q)) Q (sites a Q) b (trials a Q) (bank a Q) u
+      (directCache d (bank a Q) Q (sites a Q) b (trials a Q) u ok))
+    (grid : ReadoutGrid (directRows d (bank a Q)) Q (sites a Q) b (trials a Q) (bank a Q) u) :
+    AtDraw (directRows d (bank a Q)) Q (sites a Q) b (trials a Q) :=
+  atReadout (directRows d (bank a Q)) Q (sites a Q) b (trials a Q) (bank a Q) u rep
+    (directCache d (bank a Q) Q (sites a Q) b (trials a Q) u ok) links grid
+
+#print axioms directPopulation
 
 end SignedRow
 end
