@@ -37,8 +37,8 @@ theorem Parameters.priced (a : Parameters s) (q : Hash)
     PaidSign.Piece image q (Returned (Cached.args s) s) s (price (Cached.args s) s) :=
   Menu.priced q pc p v (a.bounds v)
 
-theorem Parameters.of_loaded (input : ShrincsGolf.Input images2752.sizes .sign)
-    (f : High (initialState images2752 .sign input) s) (d : Degrees s) : Parameters s :=
+theorem Parameters.of_loaded (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (f : High (initialState legacy2752 .sign input) s) (d : Degrees s) : Parameters s :=
   ⟨(initial input).high f,d,(RingRows.Caps.loaded input).of_frame
     (fun x lo _ _ => f x (by omega))⟩
 
@@ -85,8 +85,8 @@ variable {entry : MachineState} {h : Hash} {n k : ℕ} {mark : Mark}
   {p : Place} {a : BitVec 256} {inv : Invariant} {st : St}
 
 theorem Live.menu_parameters (live : Live entry h mark inv (n+1) (k+1) st s)
-    (input : ShrincsGolf.Input images2752.sizes .sign)
-    (keep : Stores.Menu.High (initialState images2752 .sign input) s)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (keep : Stores.Menu.High (initialState legacy2752 .sign input) s)
     (select : Digest.select mark st.1 a = some p)
     (pay : Paying s t (2^25 - (n+1)) a p) :
     ∃ u, Steps image t 310 424 u ∧ AttachedEntry entry h s u n k a p ∧

@@ -49,7 +49,7 @@ structure LeafReturn (sk : SecretKey) (h : Hash) (z w : MachineState) (n c : Nat
 /-- Start at the loaded image. The parent sees the untouched caller workspace
 and zero path padding on the very run that supplies all the retained marks. -/
 theorem loaded_signer_leaves (sk : SecretKey) (msg : Message) (h : Hash) :
-    let z := initialState images2752 .sign (sk,msg)
+    let z := initialState legacy2752 .sign (sk,msg)
     ∃ w i j, Runs .sign h z w i j 380724 ∧ i ≤ 31226469 ∧ j ≤ 89047881 ∧
       First sk h w ∧ Retained.Range h z w 0 389340 i ∧ Root.Workspace z w ∧
       SamePads z w ∧ ZeroPads w ∧ LeafReturn sk h z w i j := by
@@ -62,13 +62,13 @@ theorem loaded_signer_leaves (sk : SecretKey) (msg : Message) (h : Hash) :
   obtain ⟨t,r,leaves⟩ := LeafAll.tree .sign out.pc ((out.regs _ (by decide)).trans inv.index)
     (out.seed key) h
   have ret : t.pc = 0x5818 := by rw [leaves.pc,out.ra]; rfl
-  obtain ⟨i,j,hi,hj,run⟩ := FirstEntry.exact_run_index TopCall.signer ret TopHash.signer
+  obtain ⟨i,j,hi,hj,run⟩ := FirstEntry.exact_run_index TopCall.signer ret TopHash.signerLegacy
     Frames.signer_firstTip
   obtain ⟨u,path,here,store,above,below,tree,savedIndex⟩ := TreeLeaf.fixed_prefix
     (cost := ⟨i,j,1,1⟩)
     (P := fun u a => u.pc = 0x5c74 ∧ Stored t u a ∧ AboveRecord t u ∧ BelowHeap t u ∧
       u.getMem 0x2008 = t.getMem 0xb2008 ∧ u.getMem 0xb2008 = t.getMem 0xb2008) run h
-  obtain ⟨w,k,scans,le,parent,done⟩ := FirstEntry.resume TopTwins.signer TopSeek.signer
+  obtain ⟨w,k,scans,le,parent,done⟩ := FirstEntry.resume TopTwins.signerLegacy TopSeek.signer
     rfl here store
   have keep : ∀ x, CallerWord x → w.getMem x = z.getMem x := by
     intro x hx
@@ -125,7 +125,7 @@ theorem loaded_signer_leaves (sk : SecretKey) (msg : Message) (h : Hash) :
     omega
 
 theorem loaded_signer_pads (sk : SecretKey) (msg : Message) (h : Hash) :
-    let z := initialState images2752 .sign (sk,msg)
+    let z := initialState legacy2752 .sign (sk,msg)
     ∃ w i j, Runs .sign h z w i j 380724 ∧ i ≤ 31226469 ∧ j ≤ 89047881 ∧
       First sk h w ∧ Retained.Range h z w 0 389340 i ∧ Root.Workspace z w ∧
       SamePads z w ∧ ZeroPads w := by

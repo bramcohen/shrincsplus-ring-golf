@@ -36,7 +36,7 @@ theorem Loaded.first_table_frame (r : Loaded m h seed ra sp s) :
   have twins : CodeAt m.image (seek m + 0x238) TopTwins.code := by
     cases m with
     | keygen => exact TopTwins.keygen
-    | sign => exact TopTwins.signer
+    | sign => exact TopTwins.signerLegacy
   have layout : TopTwins.Layout u 0 := by
     refine ⟨⟨?_,?_,?_⟩,?_,?_⟩ <;> simp only [e.cursor,e.slot,e.frame] <;> decide
   obtain ⟨x,run,out⟩ := empty_twins layout twins e.pc mode
