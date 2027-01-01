@@ -5,11 +5,12 @@ See ReaderPosteriorFixedMass2752. -/
 namespace Uniform2752.Reader.ConcreteKernel
 open Finset ShrincsGolf
 open _root_.Alias29.U2752 (legacy2752)
+open _root_.Alias29.Digest (Answer)
 open _root_.Alias29.U2754.DigestP (Carry)
 open _root_.Alias29.U2754.Images (RawTable Bank)
 open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
-open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab DigTab msg)
+open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab DigTab Starts msg start)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open Uniform2752.Reader.PaidCylinder (paidBase)
 open Uniform2752.Reader.QuarterShift (phiShift phiShiftEquiv)
@@ -105,6 +106,81 @@ theorem posterior_fixed_mass {D : Finset Query}
     else 0) = _
   simp only [oneSeed, sum_const, nsmul_eq_mul, card_univ, wordsMass]
 
+private theorem digest_fraction (dec : BitVec 256 → Option Answer) (obs : DigTab) :
+    (∏ rm : Salt × Message, ((univ.filter fun w => dec w = obs rm).card : ℚ)) /
+      (Fintype.card (↥msgCoordinates → BitVec 256) : ℚ) =
+      ∏ rm : Salt × Message,
+        (((univ.filter fun w => dec w = obs rm).card : ℚ) / Fintype.card (BitVec 256)) := by
+  let words : (↥msgCoordinates → BitVec 256) ≃ (Salt × Message → BitVec 256) :=
+    { toFun := fun f rm => f (msgIndex rm)
+      invFun := fun f q => f (msgIndex.symm q)
+      left_inv := fun f => funext fun q => congrArg f (msgIndex.apply_symm_apply q)
+      right_inv := fun f => funext fun rm => congrArg f (msgIndex.symm_apply_apply rm) }
+  have card : (Fintype.card (↥msgCoordinates → BitVec 256) : ℚ) =
+      ∏ _ : Salt × Message, (Fintype.card (BitVec 256) : ℚ) := by
+    rw [Fintype.card_congr words, Fintype.card_fun, Nat.cast_pow, Finset.prod_const, card_univ]
+  rw [card, ← Finset.prod_div_distrib]
+
+theorem posterior_fixed_start_fraction {D : Finset Query}
+    (hb : Bank.book ⊆ D) (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (readCarry : RawTable → Tables D → Carry point2752)
+    (book : ∀ r, isQuarter r → ringQuery r ∈ D)
+    (present : ∀ rm : Salt × Message, msg rm.1 rm.2 ∈ D)
+    (raw : RawTable) (target : Tables D) (sk : SecretKey)
+    (fib : FibTab) (r : Starts) (obs : DigTab)
+    (live : posteriorGood hb input target = true) :
+    let dec := posteriorDecoderAt hb input readCarry raw target
+    (∑ salt : {s : Message → BitVec 256 // (fun m => start (s m)) = r},
+      ∑ seed : PosteriorSeed, ∑ p : (↥msgCoordinates → BitVec 256) × Tables D,
+        if spliceMsg (phiShift D book seed p.2) p.1 = target then
+          if (fun rm => dec (msgWords present p.2 rm)) = obs then
+            posteriorKernel hb input readCarry book present raw p.2 (seed, salt.val, sk, p.1, some fib)
+          else 0
+        else 0) / (Fintype.card (Tables D) : ℚ) =
+      (Fintype.card SecretKey : ℚ)⁻¹ * (Fintype.card (Tables D) : ℚ)⁻¹ *
+        (Fintype.card Starts : ℚ)⁻¹ * sfWeight dec fib *
+        ∏ rm : Salt × Message,
+          (((univ.filter fun w => dec w = obs rm).card : ℚ) / Fintype.card (BitVec 256)) := by
+  let dec := posteriorDecoderAt hb input readCarry raw target
+  let SaltFiber := {s : Message → BitVec 256 // (fun m => start (s m)) = r}
+  let fiberProduct := ∏ rm : Salt × Message, ((univ.filter fun w => dec w = obs rm).card : ℚ)
+  have seedNe : (Fintype.card PosteriorSeed : ℚ) ≠ 0 := by positivity
+  have saltNe : (Fintype.card (Message → BitVec 256) : ℚ) ≠ 0 := by positivity
+  have secretNe : (Fintype.card SecretKey : ℚ) ≠ 0 := by positivity
+  have dummyNe : (Fintype.card (↥msgCoordinates → BitVec 256) : ℚ) ≠ 0 := by positivity
+  have tablesNe : (Fintype.card (Tables D) : ℚ) ≠ 0 := by positivity
+  have perSalt (salt : SaltFiber) :
+      (∑ seed : PosteriorSeed, ∑ p : (↥msgCoordinates → BitVec 256) × Tables D,
+        if spliceMsg (phiShift D book seed p.2) p.1 = target then
+          if (fun rm => dec (msgWords present p.2 rm)) = obs then
+            posteriorKernel hb input readCarry book present raw p.2 (seed, salt.val, sk, p.1, some fib)
+          else 0
+        else 0) =
+        (Fintype.card PosteriorSeed : ℚ) * (auxiliaryWeight * (sfWeight dec fib * fiberProduct)) :=
+    posterior_fixed_mass hb input readCarry book present raw target salt.val sk fib obs live
+  change (∑ salt : SaltFiber, ∑ seed : PosteriorSeed,
+    ∑ p : (↥msgCoordinates → BitVec 256) × Tables D,
+      if spliceMsg (phiShift D book seed p.2) p.1 = target then
+        if (fun rm => dec (msgWords present p.2 rm)) = obs then
+          posteriorKernel hb input readCarry book present raw p.2 (seed, salt.val, sk, p.1, some fib)
+        else 0
+      else 0) / (Fintype.card (Tables D) : ℚ) = _
+  simp only [perSalt, sum_const, nsmul_eq_mul, card_univ]
+  calc
+    _ = (Fintype.card SecretKey : ℚ)⁻¹ * (Fintype.card (Tables D) : ℚ)⁻¹ *
+          ((Fintype.card SaltFiber : ℚ) / Fintype.card (Message → BitVec 256)) *
+          sfWeight dec fib * (fiberProduct / Fintype.card (↥msgCoordinates → BitVec 256)) := by
+        unfold auxiliaryWeight
+        field_simp [seedNe, saltNe, secretNe, dummyNe, tablesNe] <;> ring
+    _ = _ := by
+      change (Fintype.card SecretKey : ℚ)⁻¹ * (Fintype.card (Tables D) : ℚ)⁻¹ *
+        ((Fintype.card {s : Message → BitVec 256 // (fun m => start (s m)) = r} : ℚ) /
+          Fintype.card (Message → BitVec 256)) *
+        sfWeight dec fib * (fiberProduct / Fintype.card (↥msgCoordinates → BitVec 256)) = _
+      unfold fiberProduct
+      rw [start_table_fiber_fraction, digest_fraction]
+
 #print axioms posterior_fixed_mass
+#print axioms posterior_fixed_start_fraction
 end
 end Uniform2752.Reader.ConcreteKernel
