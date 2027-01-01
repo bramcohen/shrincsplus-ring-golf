@@ -1,27 +1,21 @@
 # neon-3 handoff
 
 ## Current branch
-- `bramcohen/neon-3-c1-product` (branched from `906c04f8b9`, `bramcohen/neon-3-int3-cuts`).
+- `bramcohen/neon-3-c6-pairedhigh` (branched from `98183fe479`, `bramcohen/neon-3-c1-product`).
 
-## Done (Stage 1 + Stage 2 pushed)
-1. **Stage 1 (`74de474b1f`)**:
-   - **Part 0**: retired 7 unchosen Product cells (`6_16, 7_16, 8_16, 9_32, 10_32, 11_32, 26_32`) from `int3` closure (`-109` closure files, `-1.75 MB`).
-   - **C1a + C1c + fastRank (`C1b.2`)** across all 33 chosen cells (`u=16` `q=9..27`, `u=32` `q=12..25`): added `Uniform2752FinalPProductC1cProto.lean` + 19 shared `GBankQ{9..27}Guard.lean`; shared `rad` (`j≥4`), `bank5..11`, and `cBank_4` across 14 `u=32` loads; deleted 150 obsolete `Step*` files (`33 StepG` + `98 u=32 StepC..F` + `19 u=16 StepF1`).
-2. **Stage 2 (`C1e` scalar `valT` + `rad` synthesis)**:
-   - Added pure computable `Uniform2752FinalPProductScalarCMat.lean` (`selDiag`, `stackStepRow`, `stackAllRows`, `buildValTBank`, `buildRadBankFromValT`, `buildRadBankLowFromValT`).
-   - Replaced all `rawRad` hex tables across 33 `Cell*Defs.lean` files and all `valT` hex trees across 33 `ProductScalar*Cuts2752*.lean` files with `eval% buildValTBank` / `eval% buildRadBankFromValT` / `abbrev valT_* := Cell*.valT_*`.
-   - Zero new proofs/tactics added in Stage 2; all existing `checkCellScalar` / `fullRadius` / `scalarRootBound` theorems remain unchanged.
-3. Static checks:
-   - `SignLogCompleteAssembly2752` closure: `10,922` local modules, `0` missing local imports, `DAG_ok=True` (`10922/10922`), `0` repo-wide dangling imports.
-   - `python3 tools/build.py --source-size SignLogCompleteAssembly2752`: `51,877,053` B (`49.474` MiB) across `10,928` entries (`-6,901,106` B / `-6.581` MiB, `-238` modules vs `906c04f8b9` `58,778,159` B).
-   - `python3 tools/buildable.py --check-globs`: OK (`26,767` entries).
-   - Forbidden-token scan across all Stage 1 + Stage 2 Lean files: 0 hits.
-
-## In progress
-- Running `tools/pack2752.py` (from `bramcohen/neon-3-size-cuts`) against this pushed `bramcohen/neon-3-c1-product` SHA to measure packed bytes, venue entries, and gap to 32 MiB.
+## Done (C6 pushed)
+1. **C6 (`PairedHighFast2752` from `853fbb9636` + proto `ca2f395755`)**:
+   - Confirmed `PairedHigh` is 100% in `98183fe479` closure (`368` modules / `577` KB).
+   - Added `Uniform2754PairedHighSlabKernelProto.lean` and `Uniform2754PairedHighSlabSoundProto.lean` from `ca2f395755`.
+   - Rewrote all **61** `PairedHigh` wide/medium stage and tile `*Wide` modules (`14` wide `q=73` `Step2..9`/`StepU16..64`/`S10K9..45`, `12` medium `q=50` `MediumStep2..10`/`MediumStepU16..64`, `35` `Q{30,34,44}B*Wide`; **`548` `runHit` theorems**) to use `runHit_of_scalarRunHit rfl (by decide +kernel : scalarRunHit ... = true)` — eliminating all 1.62-megabit `slab * forward` convolutions and fixing `PairedHighStep9`'s 37.98 GiB Linux OOM.
+2. Static checks:
+   - `SignLogCompleteAssembly2752` closure: `10,924` local modules, `0` missing imports, `DAG_ok=True`.
+   - `python3 tools/build.py --source-size SignLogCompleteAssembly2752`: `51,966,656` B (`+89,603` B for the 2 shared soundness/kernel modules; C6 is a VM-time + 37.98 GiB OOM cut).
+   - `python3 tools/buildable.py --check-globs`: OK (`26,769` entries).
 
 ## Next step
-- Report SHA, `pack2752` numbers, and probes to `primary` (copying `Census:` to `neon-2`), then wait for next assignment (or `C1b.1` / `C1d` if needed).
+- Report `bramcohen/neon-3-c6-pairedhigh` SHA + probes to `primary` (copying `Census:` to `neon-2`).
+- Proceed immediately to **B6-5d** (`carbon-3-base-tables` `d4faa00115`, `-4.88 MB` raw byte cut!) on `bramcohen/neon-3-b6-5d-rim` branched from this commit, then `C2` and `C3`.
 
 ## Open questions
 - None.

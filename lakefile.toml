@@ -23117,6 +23117,8 @@ globs = [
   "Uniform2754PairedHighS10K45",
   "Uniform2754PairedHighS10K9",
   "Uniform2754PairedHighShared",
+  "Uniform2754PairedHighSlabKernelProto",
+  "Uniform2754PairedHighSlabSoundProto",
   "Uniform2754PairedHighSlices",
   "Uniform2754PairedHighSpan",
   "Uniform2754PairedHighSplit",
