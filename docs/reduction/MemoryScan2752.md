@@ -14,7 +14,7 @@ Script: `tools/memscan/estimator.py` (plus `closure.py`, `triage.py`, `make_repo
 - Rows marked stale have no post-C6/C3 measurement yet; their current-source estimate comes only from the static fit and is weak. Real post-C6 peaks for Step9, StepU64 and PairedHighComplete are queued (memsplit3).
 
 ## Result
-- Above 14 GiB: 4 modules, of which 0 above 20 GiB. Imports alone above 12 GiB: none (largest import load 6.6 GiB).
+- Above 11 GiB (per-module target: lake builds 2 modules at once under the 24 GiB venue cap): 4 modules, of which 0 above 20 GiB. Imports alone above 12 GiB: none (largest import load 6.6 GiB).
 
 
 ### Above 20 GiB
@@ -24,7 +24,7 @@ Script: `tools/memscan/estimator.py` (plus `closure.py`, `triage.py`, `make_repo
 
 ### Rows whose evidence is pre-C6/C3 (stale): 99 modules
 
-These have, or sit next to, a Linux measurement taken on the old sources. Those figures were: Step9 38.0, StepU64 26.1, Alias29Check28B 23.3, 28C 20.7, 28D 16.6, 10B 16.6, 28E 16.4, 15B 16.3 GiB. Until post-C6/C3 peaks exist they cannot be ruled out or in. Current-source estimate for the first 12 by old evidence:
+These have, or sit next to, a Linux measurement taken on the old sources. Those figures were: Step9 38.0, StepU64 26.1, Alias29Check28B 23.3, 28C 20.7, 28D 16.6, 10B 16.6, 28E 16.4, 15B 16.3 GiB. All eight were above 11 GiB before C6/C3, so against the 11 GiB target every one of the 99 stale rows stays open until a post-C6/C3 Linux peak exists. Current-source estimate for the first 12 by old evidence:
 
 | module | current-source est GiB | basis |
 |---|---|---|
@@ -41,7 +41,7 @@ These have, or sit next to, a Linux measurement taken on the old sources. Those 
 | Uniform2754PairedHighStepU64 | 5.1 | current-source fit; pre-C6/C3 measured 26.1 GiB (stale) |
 | Alias29Check10E | 2.7 | current-source fit; same-letter sibling(s) measured pre-C6/C3 at 16.4 GiB (stale) |
 
-### Between 14 and 20 GiB
+### Between 11 and 20 GiB
 
 | module | est GiB | load GiB | kernel s | basis |
 |---|---|---|---|---|
@@ -49,6 +49,13 @@ These have, or sit next to, a Linux measurement taken on the old sources. Those 
 | ReserveCompare | 15.3 | 2.7 | 650 | timing |
 | FlowFixed | 15.2 | 2.7 | 641 | timing |
 | LatestWide | 15.2 | 2.3 | 658 | timing |
+
+### Near the 11 GiB threshold (8 to 11 GiB, current-source estimate)
+
+| module | est GiB | basis |
+|---|---|---|
+| Alias29PinFlexEntry | 10.6 | timing |
+| Alias29ContactsTarget | 8.2 | timing |
 
 ### Unmeasured, worth measuring (source-only, top 25 by estimate)
 

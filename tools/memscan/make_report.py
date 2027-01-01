@@ -2,7 +2,8 @@
 # make_report.py: writes MemoryScan2752.md from estimates.tsv
 import csv
 r=list(csv.DictReader(open('estimates.tsv'),delimiter='\t')); G=lambda x:float(x['est_peak_MiB'])/1024
-hi=[x for x in r if G(x)>14]; top=[x for x in hi if G(x)>20]
+TH=11.0
+hi=[x for x in r if G(x)>TH]; top=[x for x in hi if G(x)>20]
 stale=[x for x in r if 'stale' in x['basis']]
 o=["""# MemoryScan2752: estimated Linux peak per module
 
@@ -20,14 +21,17 @@ Script: `tools/memscan/estimator.py` (plus `closure.py`, `triage.py`, `make_repo
 - Rows marked stale have no post-C6/C3 measurement yet; their current-source estimate comes only from the static fit and is weak. Real post-C6 peaks for Step9, StepU64 and PairedHighComplete are queued (memsplit3).
 
 ## Result
-- Above 14 GiB: %d modules, of which %d above 20 GiB. Imports alone above 12 GiB: none (largest import load %.1f GiB).
+- Above 11 GiB (per-module target: lake builds 2 modules at once under the 24 GiB venue cap): %d modules, of which %d above 20 GiB. Imports alone above 12 GiB: none (largest import load %.1f GiB).
 """%(len(hi),len(top),max(float(x['load_MiB']) for x in r)/1024),"\n### Above 20 GiB\n\n| module | est GiB | basis |\n|---|---|---|"]
 for x in top: o.append("| %s | %.1f | %s |"%(x['module'],G(x),x['basis']))
-o.append("\n### Rows whose evidence is pre-C6/C3 (stale): %d modules\n\nThese have, or sit next to, a Linux measurement taken on the old sources. Those figures were: Step9 38.0, StepU64 26.1, Alias29Check28B 23.3, 28C 20.7, 28D 16.6, 10B 16.6, 28E 16.4, 15B 16.3 GiB. Until post-C6/C3 peaks exist they cannot be ruled out or in. Current-source estimate for the first 12 by old evidence:\n\n| module | current-source est GiB | basis |\n|---|---|---|"%len(stale))
+o.append("\n### Rows whose evidence is pre-C6/C3 (stale): %d modules\n\nThese have, or sit next to, a Linux measurement taken on the old sources. Those figures were: Step9 38.0, StepU64 26.1, Alias29Check28B 23.3, 28C 20.7, 28D 16.6, 10B 16.6, 28E 16.4, 15B 16.3 GiB. All eight were above 11 GiB before C6/C3, so against the 11 GiB target every one of the 99 stale rows stays open until a post-C6/C3 Linux peak exists. Current-source estimate for the first 12 by old evidence:\n\n| module | current-source est GiB | basis |\n|---|---|---|"%len(stale))
 for x in stale[:12]: o.append("| %s | %.1f | %s |"%(x['module'],G(x),x['basis']))
-o.append("\n### Between 14 and 20 GiB\n\n| module | est GiB | load GiB | kernel s | basis |\n|---|---|---|---|---|")
+o.append("\n### Between 11 and 20 GiB\n\n| module | est GiB | load GiB | kernel s | basis |\n|---|---|---|---|---|")
 for x in hi:
     if G(x)<=20: o.append("| %s | %.1f | %.1f | %.0f | %s |"%(x['module'],G(x),float(x['load_MiB'])/1024,float(x['kernel_s']),x['basis']))
+o.append("\n### Near the 11 GiB threshold (8 to 11 GiB, current-source estimate)\n\n| module | est GiB | basis |\n|---|---|---|")
+for x in r:
+    if 8<G(x)<=TH: o.append("| %s | %.1f | %s |"%(x['module'],G(x),x['basis']))
 o.append("\n### Unmeasured, worth measuring (source-only, top 25 by estimate)\n\n| module | est GiB | static score |\n|---|---|---|")
 for x in [x for x in r if x['basis']=='source-only'][:25]: o.append("| %s | %.1f | %s |"%(x['module'],G(x),x['static_score']))
 open('MemoryScan2752.md','w').write('\n'.join(o)+'\n'); print(len(hi),len(top))
