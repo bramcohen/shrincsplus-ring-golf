@@ -9513,6 +9513,8 @@ globs = [
   "Uniform2752OpenWeightedFastDP",
   "Uniform2752NativeChart41Fast",
   "Uniform2752LateProfilesFastDP",
+  "Uniform2752LateWeightedRankTables",
+  "Uniform2752LateExactPrefixAll",
   "FastEndBook2752",
   "FastEndBookCore2752",
   "FastEndBookSlice00",

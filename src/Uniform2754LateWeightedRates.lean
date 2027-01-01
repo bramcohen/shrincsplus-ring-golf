@@ -1,4 +1,4 @@
-import Uniform2754LateExactPrefixSlots
+import Uniform2752LateExactPrefixAll
 import Uniform2754LateWeightedReserve
 
 /-! When the inactive count exceeds the remaining number of slots, all
