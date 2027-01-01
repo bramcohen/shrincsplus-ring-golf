@@ -1,6 +1,6 @@
 # Sharing closed table inputs in Gather witness construction
 
-W22.I28 | stage 2 | astra-w22 | high runtime risk | portalias1 on e5218de4e | 0 μG | bytes pending | 0 CPU credit
+W22.I28 | stage 2 | bramcohen/astra-w22 | high runtime risk | portalias1 on e5218de4e | 0 μG | bytes pending | 0 CPU credit
 
 ## Observations
 
@@ -35,7 +35,7 @@ The dedicated GatherCache2752 module imports ShrinkGather2752. This keeps the 36
 
 ## Positive columns in row 3
 
-W22.I28 | stage 2 | high runtime risk | astra-w22 | 0 incremental μG and CPU credit
+W22.I28 | stage 2 | high runtime risk | bramcohen/astra-w22 | 0 incremental μG and CPU credit
 
 Later portalias1 logs show that the first 18 successful positive-column modules were an unrepresentative subset. Quad31 through Quad35 each exited 124 after 3600 wall seconds. Their CPU costs to termination were 3542.08, 3536.04, 3523.18, 3403.21 and 3260.44 seconds. Quad36 completed at 1998.31 CPU s with packet360_ok depending only on propext. All six use u = 64 and b = 1. The earlier successful rows use (16,0), (16,1) and (32,1). The start count for row 3 is one, compared to four, three and two. This affects which terms are nonzero. No timing attribution follows from the distinction alone.
 

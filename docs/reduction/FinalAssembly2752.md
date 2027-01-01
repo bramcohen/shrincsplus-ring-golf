@@ -33,10 +33,10 @@ hM1 side, in the structure `LowInputs` (4 inputs):
 
 | Field | Statement | Census | Stage | Branch with work |
 |---|---|---|---|---|
-| `rows` | `CommonPairRows`: `commonPairRow t ≤ pairCap t` at the 26 charged loads | 6.1.1 | 5 | astra-w23-source 275c88ebb6 |
-| `terminal` | `dutyPrice (Radius.naturalDeck gridUnit) ≤ 117578906/10^6` | 6.1.2–6.1.4 | 4–5 | astra-w23-source 275c88ebb6 |
+| `rows` | `CommonPairRows`: `commonPairRow t ≤ pairCap t` at the 26 charged loads | 6.1.1 | 5 | bramcohen/astra-w23-source 275c88ebb6 |
+| `terminal` | `dutyPrice (Radius.naturalDeck gridUnit) ≤ 117578906/10^6` | 6.1.2–6.1.4 | 4–5 | bramcohen/astra-w23-source 275c88ebb6 |
 | `late` | `lateSum ≤ 1144`; proved by `lateSum2752` (Uniform2752LatePort), whose closure reaches 290 private-only modules (215 in excluded-src, 75 in recovered-src, about 16.5 MB), so it is held as an input until they are ported | 6.3 | 6 | main |
-| `joint` | `2^20 · totalCost exactRows ≤ 2530580843`; producer `Bands.joint_of_kernel` needs a kernel and schedule with `pos`, `dom`, `Sound` and `Certified` | 6.2.1–6.2.4 (6.2.2 high risk) | 4 | astra-w22-interior f403bea406 (support) |
+| `joint` | `2^20 · totalCost exactRows ≤ 2530580843`; producer `Bands.joint_of_kernel` needs a kernel and schedule with `pos`, `dom`, `Sound` and `Certified` | 6.2.1–6.2.4 (6.2.2 high risk) | 4 | bramcohen/astra-w22-interior f403bea406 (support) |
 
 hH1 side, in the structure `HeavyInputs` (4 inputs, the premises of `heavy_of_retained`):
 
@@ -44,8 +44,8 @@ hH1 side, in the structure `HeavyInputs` (4 inputs, the premises of `heavy_of_re
 |---|---|---|---|---|
 | `sweepRetained` | 78 live rows with q ≥ 46, including `sweepCharge` | 3.1 | 4 | none |
 | `firstRetained` | 51 live rows with q < 46, j < 26, with `spillS` | 3.2 | 4 | w11-physical-supplier 2c1b0c3c05 (3.2.3) |
-| `middleRetained` | 51 live rows, j ∈ [26, 36) | 3.3 (3.3.2 high risk) | 5 | astra-w20-heavy aa5d12e5ad |
-| `finalDate` | 408 date cells with j ∈ [36, 44) | 3.4 | 5 | astra-w20-heavy aa5d12e5ad |
+| `middleRetained` | 51 live rows, j ∈ [26, 36) | 3.3 (3.3.2 high risk) | 5 | bramcohen/astra-w20-heavy aa5d12e5ad |
+| `finalDate` | 408 date cells with j ∈ [36, 44) | 3.4 | 5 | bramcohen/astra-w20-heavy aa5d12e5ad |
 
 R side, in the structure `ReaderInputs a Q` for each admissible `a` and `Q` (14 inputs: the 13
 premises of `physicalReader` plus the record factors):
@@ -53,12 +53,12 @@ premises of `physicalReader` plus the record factors):
 | Field | Census | Stage | Branch with work |
 |---|---|---|---|
 | `domain : logDomain a ⊆ D` | 1.1.1.3 | 4 | none |
-| `ft`, `fs`, `fb` (UpperFacts at levels 3, 2, 1) | 1.1.1.5–7 (high risk) | 5 | astra-w17-reader-calls a4561e2197 |
-| `fo` (OwnerFacts) | 1.1.1.8 (high risk) | 5 | astra-w19-r3o 37e1044fca |
+| `ft`, `fs`, `fb` (UpperFacts at levels 3, 2, 1) | 1.1.1.5–7 (high risk) | 5 | bramcohen/astra-w17-reader-calls a4561e2197 |
+| `fo` (OwnerFacts) | 1.1.1.8 (high risk) | 5 | bramcohen/astra-w19-r3o 37e1044fca |
 | `rows : RowsPremise` | 1.1.1.9 | 4 | none |
 | `T`, `rep`, `hu`, `full` (one tag law) | 1.1.1.11 (high risk) | 4 | none |
 | `panels` | 1.1.1.12 | 4 | none |
-| `bounds : GridBounds` | 1.1.1.13 (high risk) | 5 | astra-w22-nonce 90e738c019 |
+| `bounds : GridBounds` | 1.1.1.13 (high risk) | 5 | bramcohen/astra-w22-nonce 90e738c019 |
 | `transfer : logWin a Q ≤ FAILURE + …` | 1.1.1.14 (high risk) | 4 | none |
 | `factors : RowFactors` | 1.1.1.10 | 4 | none (`fixedFactors` for constant rows) |
 
