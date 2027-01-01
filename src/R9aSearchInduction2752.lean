@@ -1,0 +1,60 @@
+import R9aSearchTipReturn2752
+import SignLogA5Induction2752
+
+/-! See R9aTraversal2752.md. -/
+namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open Alias29.U2752.Signer.Scan
+open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
+open Cache (Slot Paired addrOf)
+open Signer.OwnerTip (w read small)
+open WordMem
+set_option autoImplicit false
+set_option maxRecDepth 24000
+set_option maxHeartbeats 2400000
+
+open Uniform2752.Digest (Place)
+open Attached.Route (height)
+open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.Heap (width)
+open TopSeek (word)
+
+variable {h : Height} {s t u v : MachineState} {j i k n : ℕ} {p : Place}
+
+open Stores.Owner.Heap (Active)
+open Alias29.U2752.LogCap.OwnerPass (slots credit)
+open Reserve (rank suffix)
+variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {x : Duo} {a b : MachineState}
+  {B M : ℕ}
+
+theorem SeekingAcross.run (atNode : SeekingAcross x A c L s t j) (f : Starting x a b) (eq : h = height x.p)
+    (held : Held a b s t) (ih : SmallerAcross x h a b (rank A c L s j)) :
+    WithinAcross x s t (rank A c L s j) := by
+  have lo := atNode.lo
+  have size : 3 < h.count := by cases h <;> decide
+  by_cases room : j = 1 ∨ endAt s j < limitAt s j
+  · by_cases inner : j < h.count
+    · cases atNode.rest j lo inner (by omega) with
+      | idle l r => exact atNode.descend inner room l r ih held
+      | paused deep draw seen l r =>
+        exact atNode.paused inner room deep draw seen l r held ih (handleMatchAcross f eq ih)
+    · exact atNode.tip (by omega) (by omega) f held ih
+  · exact atNode.full eq (by omega) (by omega)
+
+theorem progressAcross (f : Starting x a b) (eq : h = height x.p) : ProgressAcross x h a b := by
+  intro s t B ih held atCut
+  cases atCut with
+  | seek node => exact node.run f eq held ih
+  | fresh row => exact row.run held ih (handleMatchAcross f eq ih)
+
+theorem pairedSeeksAcross (f : Starting x a b) :
+    pairBudget x.h x.p a b 666311421 (CYCLE_LIMIT - 33688580) :=
+  initialBudgetAcross f (progressAcross f rfl)
+
+#print axioms SeekingAcross.run
+#print axioms progressAcross
+#print axioms pairedSeeksAcross
+end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
