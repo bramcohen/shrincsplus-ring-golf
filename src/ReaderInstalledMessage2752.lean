@@ -48,8 +48,11 @@ theorem msg_low (m : Message) (r : ZMod (2^92)) :
   change q.2.toNat % 256 = 3
   omega
 
-theorem message_eq (a : Attached d S h sk G) (keep : Keeps G D H)
-    (q : Query) (mem : q ∈ D) (low : q.2.toNat % 256 = 3) : H q = h q := by
+/-- Tag-three queries lie outside the installed gate's free domain. -/
+theorem message_off_gate (a : Attached d S h sk G)
+    (q : Query) (low : q.2.toNat % 256 = 3) :
+    q ∉ N0 G.Δ (N1 G.fams) ∧
+      q ∉ (d.R S h).cells ∧ q ∉ (d.upper h).cells := by
   have hr : q ∉ (d.R S h).cells := by
     intro m
     have := Physical.recorded_low (d.Q S h) (d.M h) (d.rawR h) q m
@@ -71,6 +74,11 @@ theorem message_eq (a : Attached d S h sk G) (keep : Keeps G D H)
     · rintro ⟨s,e,_⟩
       rw [gate] at e
       cases e
+  exact ⟨off, hr, hu⟩
+
+theorem message_eq (a : Attached d S h sk G) (keep : Keeps G D H)
+    (q : Query) (mem : q ∈ D) (low : q.2.toNat % 256 = 3) : H q = h q := by
+  obtain ⟨off, hr, hu⟩ := message_off_gate a q low
   have pc : Place (d.four S h) G.Δ G.bg G.sk G.T := by
     rw [← a.families]
     exact G.place
@@ -101,6 +109,7 @@ theorem release_eq (a : Attached d S h sk G) (keep : Keeps G D H)
   rw [same es]
 
 #print axioms msg_low
+#print axioms message_off_gate
 #print axioms message_eq
 #print axioms release_eq
 end
