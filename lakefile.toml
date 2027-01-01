@@ -60,6 +60,20 @@ name = "Uniform2754"
 srcDir = "src"
 roots = ["Uniform2754Roots"]
 globs = [
+  "Uniform2754HighSourceOrbitFirstBranch",
+  "Uniform2754HighSourceOrbitFirstEvent",
+  "Uniform2754HighSourceOrbitFirstSlots",
+  "Uniform2754ChainRepairOuterCore",
+  "Uniform2754ChainRepairFourCut",
+  "Uniform2753OpenCore",
+  "Uniform2753ResidualCore",
+  "Uniform2754ChainLateProofDpWeightedCloseCore",
+  "Uniform2754ChainLateProofDirectCharge",
+  "Uniform2754ChainLateProofDpPooledCore",
+  "Uniform2754ChainPrefixProofPooledCore",
+  "Uniform2754ChainPrefixProofReceipt",
+  "Uniform2754ChainRepairPhysicalPartition",
+  "Uniform2754ChainLateProofCell",
   "Active",
   "ActiveCells",
   "Actual",
