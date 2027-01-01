@@ -98,7 +98,7 @@ theorem AppendTip.offer (b : AppendTip m u j a d n) (h : Hash) :
   have code : CodeAt m.image (rightPC m) TopHash.code := by
     cases m with
     | keygen => exact TopHash.keygen
-    | sign => exact TopHash.signer
+    | sign => exact TopHash.signerLegacy
   have sim := ready.saved code here room (m := 1) (by unfold Fits; decide) mod
   rw [words,nonce,b.nonce] at sim
   obtain ⟨v,path,dest,saved⟩ := TreeLeaf.fixed_prefix (cost := ⟨62,209,1,1⟩)

@@ -140,7 +140,7 @@ private theorem build {a : Word} {ds : List Nat}
     rw [owner,extend_nat _ (by omega),small]
     omega
 
-theorem initial_of_nodes {cs : List Nat} {a : Word}
+theorem read {cs : List Nat} {a : Word}
     (nodes : Nodes cs i a s) (fit : FitsRows cs i a h.count)
     (low : i ≤ j) (hi : j < 2*h.count) :
     Bounds h s j 0 ∧ s.getMem (framePtr j+24) = 0 := by
@@ -155,10 +155,10 @@ theorem initial_of_nodes {cs : List Nat} {a : Word}
       exact ih nodes.2 fit.2.2.2.2 (by omega)
 
 theorem initial (e : Installed h s) (lo : 1 ≤ j) (hi : j < 2*h.count) :
-    Bounds h s j 0 := (initial_of_nodes e.nodes (fitsRows h) lo hi).1
+    Bounds h s j 0 := (read e.nodes (fitsRows h) lo hi).1
 
 theorem initial_step (e : Installed h s) (lo : 1 ≤ j) (hi : j < 2*h.count) :
-    s.getMem (framePtr j+24) = 0 := (initial_of_nodes e.nodes (fitsRows h) lo hi).2
+    s.getMem (framePtr j+24) = 0 := (read e.nodes (fitsRows h) lo hi).2
 
 #print axioms initial
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap

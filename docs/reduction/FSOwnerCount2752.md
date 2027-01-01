@@ -158,7 +158,7 @@ of a full execution realizing all maxima.
 instructions at 0x74c0, 0x7c28 and 0x840c. Setup stores 1,150,000 in
 the low word at 0x100010 and leaves the upper word unchanged. The
 first three nonroot capacities are 12,250, 2,640 and 1,250.
-[Built.arena and Built.funds](../../src/SignLogOwnerInventory2752.lean)
+[Built.arena and Built.funds](../../src/SignLogOwnerInventoryUncapped2752.lean)
 read the final allocation pointer and the first-pass allowance at seek
 entry. Each inner slot contributes one unit and each leaf slot 49.
 
