@@ -214,3 +214,42 @@ Inputs taken as given (named premises of `htail_concrete`):
 The conclusion is htail_fiber with Y_tail := back N A f v Yout 0, for
 A, f chosen per post-prefix class (the width is fixed there). Any
 s_aff z_max + u_aff ≥ Y_tail then gives the Replay form.
+
+## What SignLogCapMomentTail2752 proves
+
+Fix sk, the keygen computation top, keyed-view data tree0 and mark0, a
+message m, a cut i, a level j, a stratum st and an entry event r0 on
+tables. The stage pass predicates `Next n` are arbitrary. The stage
+context is ctxOf g = (keyView, h(seed), h(index i), r0 g). It holds the
+two replies that the stops read, through repHash and the congruence
+lemmas. So the stops are functions of (time, run state, context).
+
+* Stop of stage n at t: not (t < L and unfinished), or Next n, or a cut
+  state for cut i+1 at j or j+1 (readyC). Pass: unfinished before L,
+  Next n, not a cut state. Fail: not unfinished before L, or a cut state.
+  A stop always exists (t = L), so hcover holds.
+* quietC: if live i = j and the earlier stages passed, no unfinished
+  state before L strictly between cut i and the stage end is Ready for cut
+  i+1. Before the prefix end this is prefix_quiet (the first hit of
+  hitAt). After it, it is stage_quiet.
+* hpass: a pass end is quiet and not a cut state. So by fee_ge the blocks
+  there are at most fee (i+1) = Cuts.cut (i+1) (feeAt_succ_cut).
+* hfail at the end t:
+  * t ≥ L: fee_le_late.
+  * Stopped before L: fee_le_exit (runOpen_down, runBlocks_stable).
+  * A Ready state: t > cut i (a scan state of cut i is not Ready for cut
+    i+1, by its x25 register), next_at and status_of_ready give a live cut
+    i+1 at t. So fee = comp t (fee_at).
+  * A limit state (not Active, pc 0x136c): hclosing says no blocks follow
+    it, so fee ≤ comp t.
+
+Inputs taken as given in `tail_concrete`:
+
+* hlive (r0 implies live i = j);
+* hclosing (no blocks after a limit state, an open question);
+* hfailV (V ≤ v after a failure);
+* the stage laws hS and hF on the stageObs classes;
+* hend (the owner output).
+
+`htail_concrete` restates the stage-0 bound on class sets, with Prefix's
+tailCost, in the htail_fiber form.
