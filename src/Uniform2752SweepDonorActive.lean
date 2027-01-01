@@ -157,9 +157,277 @@ def activeRoot (e : RootMarker → RootMarker → ℚ) (he : ∀ x y, 0 ≤ e x 
   ha _ := by positivity
   hh := by positivity
 
+private theorem weightIdx_small_getD (w : ℕ) (hw : w ∈ smallWeights) :
+    smallWeights.getD (SweepTransfer.weightIdx w) 1 = w ∧ SweepTransfer.weightIdx w < 7 := by
+  simp only [smallWeights, List.mem_cons, List.not_mem_nil, or_false] at hw
+  rcases hw with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+private theorem one_getD_match (one : List ℕ) (w : ℕ) (hw : w ∈ smallWeights) :
+    (match w with
+      | 1 => one.getD 0 0 | 2 => one.getD 1 0 | 4 => one.getD 2 0
+      | 8 => one.getD 3 0 | 16 => one.getD 4 0 | 32 => one.getD 5 0
+      | _ => one.getD 6 0) = one.getD (SweepTransfer.weightIdx w) 0 := by
+  simp only [smallWeights, List.mem_cons, List.not_mem_nil, or_false] at hw
+  rcases hw with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+
+private theorem mem_smallMultisets_of_sorted (d : ℕ) (l : List ℕ)
+    (hne : l ≠ []) (hlen : l.length ≤ d) (hsort : l.Pairwise (· ≤ ·))
+    (hmem : ∀ w ∈ l, w ∈ smallWeights)
+    (hcnt : ∀ w ∈ smallWeights, (l.filter (· == w)).length ≤
+      match w with | 1 => 127 | 2 => 65 | 4 => 33 | 8 => 17 | 16 => 9 | 32 => 5 | _ => 3) :
+    l ∈ smallMultisets d := by
+  induction d generalizing l with
+  | zero =>
+    have : l = [] := List.eq_nil_of_length_eq_zero (Nat.le_zero.mp hlen)
+    exact (hne this).elim
+  | succ d ih =>
+    by_cases hlen' : l.length ≤ d
+    · cases d with
+      | zero =>
+        have : l = [] := List.eq_nil_of_length_eq_zero (Nat.le_zero.mp hlen')
+        exact (hne this).elim
+      | succ d' =>
+        exact List.mem_append_left _ (ih l hne hlen' hsort hmem hcnt)
+    · have heq : l.length = d + 1 := by omega
+      cases d with
+      | zero =>
+        rcases l with _ | ⟨w, _ | _⟩
+        · exact (hne rfl).elim
+        · exact List.mem_map.mpr ⟨w, hmem w (by simp), rfl⟩
+        · simp at heq
+      | succ d' =>
+        -- Split `l = init ++ [last]`
+        have hlne : l ≠ [] := hne
+        let init := l.dropLast
+        let last := l.getLast hlne
+        have hsplit : l = init ++ [last] := (List.dropLast_append_getLast hlne).symm
+        have hinit_len : init.length = d' + 1 := by
+          have := congrArg List.length hsplit
+          simp only [List.length_append, List.length_singleton] at this
+          omega
+        have hinit_ne : init ≠ [] := by intro h; simp [h] at hinit_len
+        have hinit_sort : init.Pairwise (· ≤ ·) := by
+          rw [hsplit] at hsort
+          exact (List.pairwise_append.mp hsort).1
+        have hinit_mem : ∀ w ∈ init, w ∈ smallWeights := fun w hw =>
+          hmem w (by rw [hsplit]; exact List.mem_append_left _ hw)
+        have hinit_cnt : ∀ w ∈ smallWeights, (init.filter (· == w)).length ≤
+            match w with | 1 => 127 | 2 => 65 | 4 => 33 | 8 => 17 | 16 => 9 | 32 => 5 | _ => 3 := by
+          intro w hw
+          have hle := hcnt w hw
+          rw [hsplit, List.filter_append, List.length_append] at hle
+          omega
+        have hinit_in : init ∈ smallMultisets (d' + 1) :=
+          ih init hinit_ne hinit_len.le hinit_sort hinit_mem hinit_cnt
+        refine List.mem_append_right _ (List.mem_flatMap.mpr ⟨init, hinit_in, ?_⟩)
+        refine List.mem_filterMap.mpr ⟨last, ?_, ?_⟩
+        · refine List.mem_filter.mpr ⟨hmem last (by rw [hsplit]; simp), decide_eq_true ?_⟩
+          rw [hsplit] at hsort
+          have hall := (List.pairwise_append.mp hsort).2.2
+          have hgl : init.getLastD 1 ∈ init := by
+            rw [List.getLastD_eq_getLast_of_ne_nil hinit_ne]
+            exact List.getLast_mem hinit_ne
+          exact hall (init.getLastD 1) hgl last (by simp)
+        · have hlt : (init.filter (· == last)).length <
+              match last with | 1 => 127 | 2 => 65 | 4 => 33 | 8 => 17 | 16 => 9 | 32 => 5 | _ => 3 := by
+            have hle := hcnt last (hmem last (by rw [hsplit]; simp))
+            rw [hsplit, List.filter_append, List.length_append] at hle
+            simp only [List.filter_cons, beq_self_eq_true, ↓reduceIte, List.filter_nil,
+              List.length_cons, List.length_nil] at hle
+            omega
+          simp only [hlt, ↓reduceIte, hsplit]
+
+/-- Complete `Donor.active_acquire` discharge from `ratios_ok` (`checkRatioEntry`) and
+`checkRootSelection` in the active (`0 < c`, `N < denom`) regime. -/
+theorem activeRoot_select_of_cert
+    (e : RootMarker → RootMarker → ℚ) (he : ∀ x y, 0 ≤ e x y)
+    {r d c h rho88 M : ℕ} {A one rNum rDen : List ℕ}
+    (hd1 : 1 ≤ d) (hd4 : d ≤ 4) (hc : 0 < c)
+    (hlt : M + 5 * (r * 2048 ^ (d - 1) * c ^ d) < (2048 * c) ^ d)
+    (hratio : checkRatioEntry r d M one rNum rDen = true)
+    (hsel : checkRootSelection r d c h rho88 A M one rNum rDen = true)
+    (P : RootMarker → ℚ) (hP : ∀ x, 0 ≤ P x)
+    (hlocal : ∀ U, (activeRoot e he c d A rho88).coeff U ≠ 0 → ∀ x ∈ U, P x ≤ (r : ℚ) / 2048)
+    (J : Finset RootMarker) :
+    acquire (activeRoot e he c d A rho88).coeff P J ≤
+      (activeRoot e he c d A rho88).H * ∏ x ∈ J, (activeRoot e he c d A rho88).a x := by
+  -- Unpack `checkRatioEntry`
+  unfold checkRatioEntry at hratio
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hratio
+  obtain ⟨⟨hM_eq, hOne_eq⟩, hAll_ok⟩ := hratio
+  -- Unpack `checkRootSelection_active_sound`
+  obtain ⟨hM_pos, hSingle, hRounded, hScale, hIncome⟩ :=
+    checkRootSelection_active_sound hc hlt hsel
+  -- Evaluate `sweepMarkers.V (r : ℚ) d ∅ = (M : ℚ)`
+  have hV_empty : sweepMarkers.V (r : ℚ) d ∅ = (M : ℚ) := by
+    have hv := sweepMarkers_V_eq r d hd4 ∅ (empty_subset _)
+    simp only [Finset.card_empty, pow_zero, one_mul, Finset.toList_empty, List.map_nil] at hv
+    rw [← hv, hM_eq, Int.cast_natCast]
+  -- Evaluate `sweepMarkers.V (r : ℚ) d {x} = (one.getD (weightIdx (rootMarkerWeight x)) 0 : ℚ)` for `x ∈ sweepSmall`
+  have hV_single : ∀ x ∈ sweepSmall,
+      sweepMarkers.V (r : ℚ) d {x} = (one.getD (SweepTransfer.weightIdx (rootMarkerWeight x)) 0 : ℚ) := by
+    intro x hx
+    obtain ⟨i, _, rfl⟩ := mem_image.mp hx
+    have hw : rootMarkerWeight (.small i) ∈ smallWeights := smallWeightList_mem i
+    obtain ⟨hget, hlt7⟩ := weightIdx_small_getD _ hw
+    have h1 := of_decide_eq_true (List.all_eq_true.mp hOne_eq
+      (SweepTransfer.weightIdx (rootMarkerWeight (.small i))) (List.mem_range.mpr hlt7))
+    rw [hget] at h1
+    have hv := sweepMarkers_V_eq r d hd4 {RootMarker.small i} (singleton_subset_iff.mpr hx)
+    simp only [Finset.card_singleton, pow_one, Finset.toList_singleton, List.map_singleton] at hv
+    rw [h1] at hv
+    push_cast at hv
+    linarith
+  have hN_eq : sweepMarkers.N (r : ℚ) (c : ℚ) d =
+      (M : ℚ) + 5 * ((r : ℚ) * 2048 ^ (d - 1) * (c : ℚ) ^ d) := by
+    unfold Markers.N Markers.Y
+    rw [hV_empty]
+    ring
+  -- Check `rDen[k-1] > 0` for `1 ≤ k ≤ d` using `[1, ..., 1]` of length `k`
+  have hrDen_pos : ∀ k, 1 ≤ k → k ≤ d → 0 < rDen.getD (k - 1) 1 := by
+    intro k hk1 hkd
+    have hrep : List.replicate k 1 ∈ smallMultisets d := by
+      refine mem_smallMultisets_of_sorted d (List.replicate k 1)
+        (by intro h; have := congrArg List.length h; simp at this; omega)
+        (by simp [hkd]) (List.pairwise_replicate.mpr (fun _ => le_rfl))
+        (fun w hw => by rw [List.eq_of_mem_replicate hw]; decide) ?_
+      intro w hw
+      by_cases hw1 : w = 1
+      · subst hw1; simp; omega
+      · have : (List.replicate k 1).filter (· == w) = [] := by
+          rw [List.filter_eq_nil_iff]
+          intro a ha
+          rw [List.eq_of_mem_replicate ha]
+          simp [hw1]
+        rw [this]; simp
+    have hck := List.all_eq_true.mp hAll_ok (List.replicate k 1) hrep
+    unfold checkOneRatio at hck
+    simp only [List.length_replicate, Bool.and_eq_true, decide_eq_true_eq] at hck
+    exact hck.1.1
+  -- Apply `Donor.active_acquire`
+  refine Donor.active_acquire sweepMarkers (r : ℚ) (c : ℚ) (2^23 : ℚ) (h : ℚ) d
+    (fun x => (A.getD (SweepTransfer.weightIdx (rootMarkerWeight x)) 0 : ℚ))
+    (fun k => (rNum.getD (k - 1) 0 : ℚ) / (rDen.getD (k - 1) 1 : ℚ))
+    (by exact_mod_cast hc) (by positivity) (by positivity)
+    (by rw [hN_eq]; positivity) (by rw [hV_empty]; exact hM_pos)
+    (fun _ => by positivity) ?_ ?_ ?_ ?_ ?_
+    (by omega) (by positivity) sweepBig_card sweepBig_disjoint_small
+    (activeRoot e he c d A rho88) P hP (fun _ => le_rfl) hlocal ?_ (fun _ => le_rfl) J
+  · -- `single`
+    intro x hx
+    obtain ⟨i, _, rfl⟩ := mem_image.mp hx
+    have hwi : SweepTransfer.weightIdx (rootMarkerWeight (.big i)) = 7 := rfl
+    rw [hN_eq, hwi]
+    exact hSingle
+  · -- `hv`
+    intro x hx
+    rw [hV_single x hx]
+    positivity
+  · -- `rounded`
+    intro x hx
+    obtain ⟨i, _, rfl⟩ := mem_image.mp hx
+    have hlt7 := (weightIdx_small_getD _ (smallWeightList_mem i)).2
+    rw [hV_single _ hx, hV_empty]
+    exact hRounded _ hlt7
+  · -- `scale`
+    intro k hk1 hkd
+    rw [hN_eq, hV_empty]
+    rcases hScale k hk1 hkd with hok | h0
+    · exact hok
+    · exact absurd h0 (hrDen_pos k hk1 hkd).ne'
+  · -- `ratio`
+    intro T hne hT hTcard
+    let l := T.toList.map rootMarkerWeight
+    let ls := l.mergeSort (· ≤ ·)
+    have hperm : l.Perm ls := (List.mergeSort_perm l (· ≤ ·)).symm
+    have hls_in : ls ∈ smallMultisets d := by
+      refine mem_smallMultisets_of_sorted d ls
+        (by intro h0; have := hperm.length_eq; simp [l, h0] at this; exact hne.ne_empty (Finset.card_eq_zero.mp this))
+        (by rw [← hperm.length_eq]; simp [l, hTcard])
+        (List.pairwise_mergeSort' (· ≤ ·) l)
+        (fun w hw => by
+          have hw' := hperm.mem_iff.mpr hw
+          obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hw'
+          obtain ⟨i, _, rfl⟩ := mem_image.mp (hT (Finset.mem_toList.mp hx))
+          exact smallWeightList_mem i) ?_
+      intro w hw
+      have hfil : (ls.filter (· == w)).length = (l.filter (· == w)).length :=
+        (hperm.symm.filter (· == w)).length_eq
+      rw [hfil, ← smallWeightList_count w hw]
+      have hsub_card : (T.filter fun x => rootMarkerWeight x = w).card ≤
+          (univ.filter fun i : Fin 259 => smallWeightList.getD i.val 1 = w).card := by
+        have hmap : (T.filter fun x => rootMarkerWeight x = w) ⊆
+            (univ.filter fun i : Fin 259 => smallWeightList.getD i.val 1 = w).image RootMarker.small := by
+          intro x hx
+          obtain ⟨hxT, hxw⟩ := mem_filter.mp hx
+          obtain ⟨i, _, rfl⟩ := mem_image.mp (hT hxT)
+          exact mem_image.mpr ⟨i, mem_filter.mpr ⟨mem_univ _, hxw⟩, rfl⟩
+        calc (T.filter fun x => rootMarkerWeight x = w).card
+            ≤ ((univ.filter fun i : Fin 259 => smallWeightList.getD i.val 1 = w).image RootMarker.small).card :=
+              card_le_card hmap
+          _ = (univ.filter fun i : Fin 259 => smallWeightList.getD i.val 1 = w).card :=
+              card_image_of_injective _ (fun _ _ h => RootMarker.small.inj h)
+      have hlist_eq : (l.filter (· == w)).length = (T.filter fun x => rootMarkerWeight x = w).card := by
+        simp only [l, List.filter_map, List.length_map]
+        rw [← Finset.length_toList (T.filter fun x => rootMarkerWeight x = w)]
+        have hp' : (T.toList.filter (fun x => (rootMarkerWeight x == w))).Perm
+            (T.filter fun x => rootMarkerWeight x = w).toList := by
+          refine (List.perm_ext_iff_of_nodup ((T.nodup_toList).filter _) (Finset.nodup_toList _)).mpr ?_
+          intro x; simp [Finset.mem_toList]
+        exact hp'.length_eq
+      rw [hlist_eq]
+      exact hsub_card
+    have hck := List.all_eq_true.mp hAll_ok ls hls_in
+    unfold checkOneRatio at hck
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hck
+    obtain ⟨⟨hrd_pos, _⟩, hle_int⟩ := hck
+    have hlen_eq : ls.length = T.card := by
+      rw [← hperm.length_eq]; simp [l]
+    have hchosen_eq : chosenInt r ls d = chosenInt r l d := chosenInt_perm r d hperm.symm
+    have hV_T := sweepMarkers_V_eq r d hd4 T hT
+    rw [← hchosen_eq] at hV_T
+    have hprod_eq : ((ls.map fun w =>
+        match w with
+        | 1 => one.getD 0 0 | 2 => one.getD 1 0 | 4 => one.getD 2 0
+        | 8 => one.getD 3 0 | 16 => one.getD 4 0 | 32 => one.getD 5 0
+        | _ => one.getD 6 0).prod : ℚ) = ∏ x ∈ T, sweepMarkers.V (r : ℚ) d {x} := by
+      have hp2 := (hperm.symm.map (fun w =>
+        match w with
+        | 1 => one.getD 0 0 | 2 => one.getD 1 0 | 4 => one.getD 2 0
+        | 8 => one.getD 3 0 | 16 => one.getD 4 0 | 32 => one.getD 5 0
+        | _ => one.getD 6 0)).prod_eq
+      rw [hp2]
+      simp only [l, List.map_map, Function.comp_def]
+      have hcongr : (T.toList.map fun x =>
+          match rootMarkerWeight x with
+          | 1 => one.getD 0 0 | 2 => one.getD 1 0 | 4 => one.getD 2 0
+          | 8 => one.getD 3 0 | 16 => one.getD 4 0 | 32 => one.getD 5 0
+          | _ => one.getD 6 0) =
+        T.toList.map (fun x => one.getD (SweepTransfer.weightIdx (rootMarkerWeight x)) 0) := by
+        refine List.map_congr_left fun x hx => ?_
+        obtain ⟨i, _, rfl⟩ := mem_image.mp (hT (Finset.mem_toList.mp hx))
+        exact one_getD_match one _ (smallWeightList_mem i)
+      rw [hcongr]
+      push_cast
+      rw [Finset.prod_toList]
+      exact prod_congr rfl fun x hx => (hV_single x (hT hx)).symm
+    have hle_q : (chosenInt r ls d : ℚ) * (rDen.getD (T.card - 1) 1 : ℚ) ≤
+        (rNum.getD (T.card - 1) 0 : ℚ) * (∏ x ∈ T, sweepMarkers.V (r : ℚ) d {x}) * (2048 : ℚ) ^ T.card := by
+      rw [← hprod_eq]
+      rw [hlen_eq] at hle_int
+      exact_mod_cast hle_int
+    rw [hV_T] at hle_q
+    rw [div_mul_eq_mul_div, le_div_iff₀ (by exact_mod_cast (by rwa [hlen_eq] at hrd_pos : 0 < rDen.getD (T.card - 1) 1))]
+    have hpow_pos : (0 : ℚ) < (2048 : ℚ) ^ T.card := by positivity
+    nlinarith
+  · -- `income`
+    rw [hN_eq]
+    exact hIncome
+
 end
 #print axioms sweepBig_card
 #print axioms sweepBig_disjoint_small
 #print axioms sweepMarkers_V_eq
 #print axioms chosenInt_perm
+#print axioms activeRoot_select_of_cert
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepDonorActive
