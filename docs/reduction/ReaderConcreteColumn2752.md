@@ -1,0 +1,109 @@
+# Proof sources for the concrete column law
+
+Leaf R.14.1 is open on integration-0101 at 752b4c1cab. The
+working paper is [Carbon3ReaderHyp2Kernel.md](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f9d2350a51d6e28c923d09c6bd20a39735cffc76/docs/reduction/Carbon3ReaderHyp2Kernel.md#13-7-layer-livecount-stability-columnofcounts-and-matchedroom2752-on-directrows-k3k4).
+Stage 2 §1.3 gives the count-preserving map on the row subtype for
+the concrete DirectData construction. It also gives the fixed-table
+identity and the unconditional count comparison needed by the
+column law. Section 2 records a finite model test of the route.
+
+The intended conclusion is the one in
+[ConcretePopulationSpec.colLaw](../../src/ReaderConcretePopulation2752.lean),
+with the concrete selector, kernel, live predicate and fresh template
+and without a supplied ConcretePopulationSpec. That structure already
+contains the proof obligations this leaf must discharge. The only
+checklist premise for this leaf is R.13.2.2.
+
+| Paper step | Supplier on 752b4c1cab | Proof still needed at the call site |
+|---|---|---|
+| fixed | Template.fixedTable | Identify the installed gate table of the concrete fresh template with physical. |
+| allRows | [DecodedKernel](../../src/ReaderConcreteKernel2752.lean) and [installed genuine reads](../../src/SignLogInstalledGridGenuine2752.lean) | Count the full auxiliary seed and salt marginal. Exchange the genuine coordinates with those values and account for every decoder slot. |
+| L1 | [freeP](../../src/ReaderPlaceFill2752.lean) and installed genuine reads | Prove the physical table and the original row table agree on the free coordinates. |
+| L2 | [labels_eq](../../src/ReaderInstalledDeep2752.lean) and [phiShift](../../src/ReaderQuarterShift2752.lean) | Apply deep label stability to the quarter-masked tables used by deepZeros. Identify the common cell permutation and the transported agreement set. |
+| L3–L5 | [pinnedRow and directSource](../../src/Uniform2752NonceDirectCache.lean), [extra_scan_fixed and queryList_and_eval_eq](../../src/ReaderFocusedFoot2752.lean) | Derive the protected query sets for the concrete row and identify the resulting scan, walk and packet fields. |
+| L6 | [focused_replace and focusedFoot_same](../../src/ReaderFocusedFoot2752.lean) | Supply agreement on the actual focused footprint and prove that recomputing the row preserves liveness and the mask. |
+| L7 | [message_eq](../../src/ReaderInstalledMessage2752.lean), [DecodedKernel.fiberEquiv](../../src/ReaderConcreteKernel2752.lean) | Extract the local exclusion from N0 in message_eq, using Template.mask and freeP. Show equality of the concrete posterior weight at the decoded value. Move to the corresponding slot of the new table. |
+| Count and column | [columnLaw_of_fiber_shift](../../src/ReaderMenuMaskStable2752.lean) | Supply the concrete projBase, fixed, allRows, phys_on_A, ker_same and shifted_live proofs. The injection and conversion to ColumnLaw are already written. |
+
+The abstract injection in neon-2's 16e5c1846 combines the last
+three inputs to establish the live count inequality. In the current
+integration source, colLaw passes the corresponding structure
+fields directly to columnLaw_of_fiber_shift. For the concrete
+proof, the new slot comes from the fiber equivalence after
+establishing ker_same. Equality of the natural slot numbers is
+unnecessary.
+
+R.13.2.2 names posterior_kernel_same_and_rows in the checklist.
+ReaderConcreteKernel2752 currently supplies the generic decoder and
+the abstract transport helpers. The proof of R.14.1 needs the
+concrete kernel expression and its arguments so that equality of
+the preserved inputs proves ker_same. It also needs the actual
+live_fresh, Q_fresh and physical definitions to phrase shifted_live.
+This is an evidence and interface map for the paper already written.
+It introduces no theorem or additional checklist premise.
+
+## L7 protected coordinate lemma
+
+In the namespace of ReaderInstalledMessage2752, with its existing
+variables, state the reusable intermediate fact as follows.
+
+```lean
+theorem message_off_gate (a : Attached d S h sk G)
+    (q : Query) (low : q.2.toNat % 256 = 3) :
+    q ∉ N0 G.Δ (N1 G.fams) ∧
+      q ∉ (d.R S h).cells ∧ q ∉ (d.upper h).cells
+```
+
+This is the initial segment of message_eq. The recorded and upper
+low-byte restrictions rule out membership in their cell sets.
+gate_none_low then rules out a gate at q. To rule out N0 membership,
+rewrite by a.families and apply not_mem_N0. The deep case has low byte
+231 by deep_low and deepAt_some. The gate case contradicts the
+absence of a gate. Return these three facts. In message_eq, use
+the three projections where the current proof uses off, hr and hu.
+The rest of message_eq is unchanged.
+
+For a message query in the finite domain, specialize with msg_low.
+Unfolding Template.mask reduces free-mask membership to membership
+in freeP. That set is a filter of N0, so the first conclusion rules
+it out. By the definition of overlay the message coordinate keeps
+the original value. The concrete posterior kernel application still
+requires the installed gate to be identified with the attached gate.
+
+## L2 agreement after the quarter permutation
+
+Write `D` for the finite coordinate set, `S` for the label seeds,
+`h` and `g` for the original and modified tables, and `A : D → Prop`
+for the changed coordinates. Abbreviate the two hashes
+`extend D ∅ (PM.mask h)` and `extend D ∅ (PM.mask g)` by `H` and
+`G`. If for every non-out, non-seed location `l`,
+`H (packet (U S H) l) = G (packet (U S H) l)`, then
+`labels_eq S H G` gives equality of the entire label functions.
+Evaluate this equality at the two locator coordinates defining
+`QuarterShift.deepZeros D S`. This identifies both cell permutations.
+It suffices to prove agreement on those required packet queries.
+The entire masked tables may differ.
+
+The resulting exact interface, with `Loc`, `Ring`, `isQuarter` and
+`ringQuery` from ReaderQuarterShift2752 and local namespace aliases
+`QS` for QuarterShift and `DI` for Installed, is as follows.
+
+```lean
+theorem phiShift_agree_off
+    (D : Finset Query) (book : ∀ r, isQuarter r → ringQuery r ∈ D)
+    (S : Loc → BitVec 256) (h g : Tables D) (A : D → Prop)
+    (packetAgree :
+      let H := extend D ∅ (Uniform2752.Reader.PM.mask h)
+      let G := extend D ∅ (Uniform2752.Reader.PM.mask g)
+      ∀ l, DI.form l ≠ .out → DI.form l ≠ .seed →
+        H (DI.packet (DI.U S H) l) = G (DI.packet (DI.U S H) l))
+    (off : ∀ q, ¬ A q → h q = g q)
+    (q : D) (hq : ¬ A (QS.cellSwap book (QS.deepZeros D S h) q)) :
+    QS.phiShift D book S h q = QS.phiShift D book S g q
+```
+
+Unfold phiShift and rewrite the right-hand permutation using the
+common deepZeros. Apply off to the resulting source coordinate.
+At the concrete call site, A is the original free mask and g is
+the overlay. This lemma leaves the concrete packet exclusion and
+the exclusions for each focused footprint query to the layer proof.
