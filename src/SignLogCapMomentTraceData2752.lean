@@ -62,12 +62,57 @@ def feeAt (i : ℕ) (x : Sample D) : ℕ :=
 def cutState (i : ℕ) (x : Sample D) : MachineState :=
   runState s sk x (cutTime s sk (readyOf s sk tree mark) i x)
 
-/-- Failure history of a `ScanAt` at a live cut (empty otherwise). -/
+section Congr
+variable {z tr : MachineState} {h h' : Hash} {mk : Mark}
+
+theorem saved_congr {s : MachineState} (e : @Eq (BitVec 256) (h (SaltWire.seed z)) (h' (SaltWire.seed z)))
+    (d : Signer.Scan.Saved z h s) : Signer.Scan.Saved z h' s where
+  message := d.message
+  lo := by rw [← e]; exact d.lo
+  hi := by rw [← e]; exact d.hi
+  limits := d.limits
+
+theorem carry_congr {s : MachineState} (e : @Eq (BitVec 256) (h (SaltWire.seed z)) (h' (SaltWire.seed z)))
+    (d : LogCap.Carry z tr h mk s) : LogCap.Carry z tr h' mk s where
+  saved := saved_congr e d.saved
+  table := d.table
+  tokens := d.tokens
+  path := d.path
+  high := d.high
+  seed := d.seed
+  counts := d.counts
+  stored := d.stored
+  pads := d.pads
+
+theorem scanAt_congr {fs : History Place} {i j : ℕ} {s : MachineState}
+    (e : @Eq (BitVec 256) (h (SaltWire.seed z)) (h' (SaltWire.seed z))) (d : LogCap.ScanAt z tr h mk fs i j s) :
+    LogCap.ScanAt z tr h' mk fs i j s where
+  live := d.live
+  order := d.order
+  pc := d.pc
+  header := d.header
+  lo := by rw [← e]; exact d.lo
+  hi := by rw [← e]; exact d.hi
+  ix := d.ix
+  bound := d.bound
+  paid := d.paid
+  length := d.length
+  both := d.both
+  target := d.target
+  carry := carry_congr e d.carry
+
+end Congr
+
+/-- The seed reply as a constant hash: `ScanAt` reads the hash only at the seed. -/
+def seedHash (x : Sample D) : Hash := fun _ => hashOf x (SaltWire.seed (entryOf s sk x))
+
+/-- Failure history of a `ScanAt` at a live cut (empty otherwise), chosen over the seed reply
+alone, so that it is a function of the entry, the witness data, the seed reply and the cut state. -/
 def fsAt (i : ℕ) (x : Sample D) : History Place :=
   match liveAt s sk tree mark i x with
   | none => []
   | some j =>
-    if h : ∃ fs, LogCap.ScanAt (entryOf s sk x) (tree x) (hashOf x) (mark x) fs i j.val
+    if h : ∃ fs, LogCap.ScanAt (entryOf s sk x) (tree x) (seedHash s sk x) (mark x) fs i j.val
         (cutState s sk tree mark i x) then Classical.choose h else []
 
 /-- The scan coordinate of scan `i`. -/
@@ -222,13 +267,18 @@ theorem fsAt_scanAt {i : ℕ} {x : Sample D} {j : Level}
     LogCap.ScanAt (entryOf s sk x) (tree x) (hashOf x) (mark x) (fsAt s sk tree mark i x) i j.val
       (cutState s sk tree mark i x) := by
   have hr := (trace_cut_ready s sk (readyOf s sk tree mark) i x j h).2.2
-  have e : ∃ fs, LogCap.ScanAt (entryOf s sk x) (tree x) (hashOf x) (mark x) fs i j.val
+  have e0 : ∃ fs, LogCap.ScanAt (entryOf s sk x) (tree x) (hashOf x) (mark x) fs i j.val
       (cutState s sk tree mark i x) := hr
+  have hs : @Eq (BitVec 256) (hashOf x (SaltWire.seed (entryOf s sk x)))
+      (seedHash s sk x (SaltWire.seed (entryOf s sk x))) := rfl
+  have e : ∃ fs, LogCap.ScanAt (entryOf s sk x) (tree x) (seedHash s sk x) (mark x) fs i j.val
+      (cutState s sk tree mark i x) := e0.imp fun _ d => scanAt_congr hs d
   unfold fsAt
   rw [h]
   simp only [dif_pos e]
-  exact Classical.choose_spec e
+  exact scanAt_congr hs.symm (Classical.choose_spec e)
 
+#print axioms scanAt_congr
 #print axioms onClass_eq
 #print axioms calls_on_calls
 #print axioms hashOf_mem

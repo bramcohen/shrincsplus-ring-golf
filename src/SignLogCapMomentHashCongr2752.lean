@@ -7,7 +7,7 @@ fresh tail read the hash only at the seed `SaltWire.seed z` and at the scan inde
 `SaltWire.index z h i`, and the index reads the hash only at the seed. So two hashes that agree
 at both give the same stops.
 
-* `index_congr`, `scanAt_congr`, `ready_congr`, `cut_congr`, `stageEnd_congr`, `stop_congr`.
+* `index_congr`, `ready_congr` (with `scanAt_congr` of TraceData), `cut_congr`, `stageEnd_congr`, `stop_congr`.
 -/
 
 namespace Alias29.U2752.LogCap.Price
@@ -23,42 +23,6 @@ theorem index_congr (e : @Eq (BitVec 256) (h (SaltWire.seed z)) (h' (SaltWire.se
     SaltWire.index z h i = SaltWire.index z h' i := by
   unfold SaltWire.index
   rw [e]
-
-theorem saved_congr {s : MachineState} (e : @Eq (BitVec 256) (h (SaltWire.seed z)) (h' (SaltWire.seed z)))
-    (d : Signer.Scan.Saved z h s) : Signer.Scan.Saved z h' s where
-  message := d.message
-  lo := by rw [← e]; exact d.lo
-  hi := by rw [← e]; exact d.hi
-  limits := d.limits
-
-theorem carry_congr {s : MachineState} (e : @Eq (BitVec 256) (h (SaltWire.seed z)) (h' (SaltWire.seed z)))
-    (d : LogCap.Carry z tree h mark s) : LogCap.Carry z tree h' mark s where
-  saved := saved_congr e d.saved
-  table := d.table
-  tokens := d.tokens
-  path := d.path
-  high := d.high
-  seed := d.seed
-  counts := d.counts
-  stored := d.stored
-  pads := d.pads
-
-theorem scanAt_congr {fs : History Place} {i j : ℕ} {s : MachineState}
-    (e : @Eq (BitVec 256) (h (SaltWire.seed z)) (h' (SaltWire.seed z))) (d : LogCap.ScanAt z tree h mark fs i j s) :
-    LogCap.ScanAt z tree h' mark fs i j s where
-  live := d.live
-  order := d.order
-  pc := d.pc
-  header := d.header
-  lo := by rw [← e]; exact d.lo
-  hi := by rw [← e]; exact d.hi
-  ix := d.ix
-  bound := d.bound
-  paid := d.paid
-  length := d.length
-  both := d.both
-  target := d.target
-  carry := carry_congr e d.carry
 
 theorem ready_congr (e : @Eq (BitVec 256) (h (SaltWire.seed z)) (h' (SaltWire.seed z))) {i j : ℕ} {s : MachineState} :
     LogCap.Ready z tree h mark i j s ↔ LogCap.Ready z tree h' mark i j s :=
@@ -86,7 +50,6 @@ theorem stop_congr (e : @Eq (BitVec 256) (h (SaltWire.seed z)) (h' (SaltWire.see
   exact or_congr (stageEnd_congr e ei) (or_congr (cut_congr e) (cut_congr e))
 
 #print axioms index_congr
-#print axioms scanAt_congr
 #print axioms ready_congr
 #print axioms cut_congr
 #print axioms stageEnd_congr
