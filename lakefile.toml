@@ -99,6 +99,7 @@ globs = [
   "Uniform2752InteriorJointFirstPayment",
   "Uniform2752InteriorJointConcreteLayout",
   "Uniform2752InteriorJointCrossedRowCost",
+  "Uniform2752InteriorJointSiteTake",
   "Uniform2752InteriorJointFirstIndices",
   "Uniform2752InteriorJointFirstAway",
   "Uniform2752InteriorJointRequestAway",
