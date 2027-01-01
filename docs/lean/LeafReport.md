@@ -121,3 +121,12 @@ compiled declaration check for the fully qualified certificate name.
 Source hits or missing imports fail the check. The root result goes to
 stderr and affects the exit code. Check the exit code before using a report.
 The root declaration's type and premise closure still require independent review.
+
+## Finished job summary
+
+`python3 -I -B tools/job_summary.py JOB_DIRECTORY --summary` writes summary.md
+in the current directory. Give a path after --summary to change it. Run
+outside the job tree with read-only job inputs. The command combines the
+leaf report, trace-matched process timings and measured module RSS. Use
+--artifacts for a separate module tree and --checklist for a specific
+checklist. It never submits work. A partial report returns nonzero.
