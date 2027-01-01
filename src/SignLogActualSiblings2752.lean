@@ -49,7 +49,6 @@ theorem Offer.actual (g : Offer s y (profile p) r h sa) (pr : Prior p d y)
   have same : ∀ j v, pr.earlier.Source r ps j v → o.val j = value v.1 v.2 := by
     intro j v src
     rw [← OwnerCodec.Earlier.source_eq src]
-    rfl
   refine ⟨o,same,?_⟩
   intro path tail
   funext j

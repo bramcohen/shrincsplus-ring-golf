@@ -22,7 +22,7 @@ def Wins {ι : Type} (c : Fin (newCT 0)) (f : ι → Ans) (xs : List ι) (s : Ma
 variable {ι : Type} {c : Fin (newCT 0)} {f : ι → Ans} {x : ι} {xs : List ι}
     {s t : MachineState} {h : Hash} {l : Tree}
 
-theorem debit (done : Done l s t (h (query s))) (size : (x::xs).length ≤ slots s) :
+theorem debit (done : Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Callback.Done l s t (h (query s))) (size : (x::xs).length ≤ slots s) :
     slots t + 1 = slots s := by
   rw [List.length_cons] at size
   have one : 1 ≤ slots s := by omega
@@ -31,7 +31,7 @@ theorem debit (done : Done l s t (h (query s))) (size : (x::xs).length ≤ slots
     show (1 : BitVec 32).toNat = 1 from rfl]
   omega
 
-theorem winning (done : Done l s t (h (query s)))
+theorem winning (done : Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Callback.Done l s t (h (query s)))
     (carry : (s.getMem 0x18f0).toNat = c.val) (small : pad s < 14)
     (safe : status s (h (query s)) = 1 → ¬ Veto s)
     (size : (x::xs).length ≤ slots s) (answer : h (query s) = f x)

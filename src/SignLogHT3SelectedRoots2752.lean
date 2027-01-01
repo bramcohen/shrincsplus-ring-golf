@@ -20,7 +20,7 @@ def SelectedCells (t : MachineState) : Prop :=
     (∃ x, SourceLabel t i x) ∧
     (412 ≤ i → (extractWord32 (t.getMem (SaveTop.source t i + 16)) 0).toNat < 5)
 
-theorem cells_of_lists {t : MachineState} (lists : Lists t) (records : Records t)
+theorem cells_of_lists {t : MachineState} (lists : Lists t) (records : Alias29.U2752.SignerLog.HT3Walk.Records t)
     (left : InList t 2 (t.getReg .x17)) (right : InList t 3 (t.getReg .x18))
     (values : OccupiedValues t) : SelectedCells t := by
   intro i lo hi

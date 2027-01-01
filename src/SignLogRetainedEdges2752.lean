@@ -35,7 +35,7 @@ variable {r : Retained x d w z s i} {g : Fin 5} {R : ℕ → BitVec 128}
 
 def MatchedAt (r : Retained x d w z s i) (g : Fin 5) (R : ℕ → BitVec 128) : Prop :=
   ∀ m, m < width (profileIndex r.a) g → ∀ j : Fin 36,
-    j.val = (start (profileIndex r.a) g).val + m →
+    j.val = (Verifier.PathBudget.start (profileIndex r.a) g).val + m →
     (R m).toNat % 2^120 % Wire.pathMod (profileIndex r.a) j =
       r.physical g m % 2^120 % Wire.pathMod (profileIndex r.a) j
 
@@ -62,8 +62,8 @@ theorem lastCount : ∀ (k g : Fin 4), repeats k g.castSucc < width k g.castSucc
 
 theorem slotStep {k : Fin 4}
     (sum : m + (n+1) = repeats k g)
-    (pos : j.val = (start k g).val + m) (more : 0 < n) :
-    (j+1).val = (start k g).val + (m+1) := by
+    (pos : j.val = (Verifier.PathBudget.start k g).val + m) (more : 0 < n) :
+    (j+1).val = (Verifier.PathBudget.start k g).val + (m+1) := by
   have room := Verifier.PathBudget.room k g
   rw [Fin.val_add,show (1 : Fin 36).val = 1 by rfl,Nat.mod_eq_of_lt (by omega)]
   omega
@@ -74,7 +74,7 @@ theorem shiftStep (d : Word) (m : ℕ) : (d >>> m) >>> (1:ℕ) = d >>> (m+1) := 
 
 theorem MatchedAt.read (hits : MatchedAt r g R) (dir : Word)
     (hm : m < width (profileIndex r.a) g)
-    (pos : j.val = (start (profileIndex r.a) g).val + m) :
+    (pos : j.val = (Verifier.PathBudget.start (profileIndex r.a) g).val + m) :
     Label (profileIndex r.a) r.o j (R m) ∧
       pairAt r.o j (dir >>> m) (R m) = rawPair r g R dir m := by
   unfold Label pairAt
@@ -90,7 +90,7 @@ theorem MatchedAt.handoffRead {l : Fin 4} (hits : MatchedAt r l.castSucc R) (dir
 
 theorem OwnerMade.suffix (made : OwnerMade r R loc dir) (hits : MatchedAt r 0 R)
     (sum : m + n = repeats (profileIndex r.a) 0)
-    (pos : 0 < n → j.val = (start (profileIndex r.a) 0).val + m) :
+    (pos : 0 < n → j.val = (Verifier.PathBudget.start (profileIndex r.a) 0).val + m) :
     Owner x.h (profileIndex r.a) r.o loc n j (dir >>> m) (R m)
       (R (repeats (profileIndex r.a) 0)) := by
   induction n generalizing m j with
@@ -101,7 +101,7 @@ theorem OwnerMade.suffix (made : OwnerMade r R loc dir) (hits : MatchedAt r 0 R)
     have here := pos (by omega)
     have lt : m < repeats (profileIndex r.a) 0 := by omega
     obtain ⟨label,pair⟩ := hits.read dir (lt_of_lt_of_le lt (groupCounts _ _)) here
-    have base : ∀ k : Fin 4, (start k 0).val = 0 := by decide +kernel
+    have base : ∀ k : Fin 4, (Verifier.PathBudget.start k 0).val = 0 := by decide +kernel
     have jm : j.val = m := by rw [here,base,Nat.zero_add]
     rw [Owner]
     refine ⟨label,?_⟩
@@ -111,7 +111,7 @@ theorem OwnerMade.suffix (made : OwnerMade r R loc dir) (hits : MatchedAt r 0 R)
 
 theorem TreeMade.suffix (made : TreeMade r g R kind tree dir H) (hits : MatchedAt r g R)
     (sum : m + n = repeats (profileIndex r.a) g)
-    (pos : 0 < n → j.val = (start (profileIndex r.a) g).val + m) :
+    (pos : 0 < n → j.val = (Verifier.PathBudget.start (profileIndex r.a) g).val + m) :
     Fold x.h (profileIndex r.a) r.o kind tree n j (dir >>> m) (H + BitVec.ofNat 64 m)
       (R m) (R (repeats (profileIndex r.a) g)) := by
   induction n generalizing m j with

@@ -36,7 +36,7 @@ theorem requestBanks (req : Request A old decoded p n k l s)
     intro a lo _
     apply lead.mem <;> rintro rfl <;> exact absurd lo (by decide)
   refine built.banks ?_ (frame.top top) (frame.incoming prev)
-  have lt := row_bound p l
+  have lt := Signer.Scan.Attached.Route.row_bound p l
   rw [lead.mem (LowerLeaf.chosen l) (by cases l <;> decide) (by cases l <;> decide),
     show LowerLeaf.chosen l = Lower.rowSlot (lower l) by cases l <;> rfl,
     req.toSaved.row_index,HT3.word,BitVec.toNat_ofNat,

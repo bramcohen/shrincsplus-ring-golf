@@ -3,7 +3,7 @@ import ReaderInstalledLow2752
 import ReaderInstalledHeader2752
 import ReaderInstalledRealize2752
 import SignStartupGuard
-import LegacyImages2752
+import Images2752
 
 /-! See ReaderInstalledProducer2752 §35. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

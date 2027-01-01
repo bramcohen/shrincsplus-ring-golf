@@ -111,16 +111,16 @@ structure Ready (l : Layer) (n : Nat) (s : MachineState) : Prop where
   tip : TipReady s
   batch : s.getReg .x7 = 0
   space : TopHash.Space s
-  before : (s.getReg .x4).toNat + 64 ≤ (start s).toNat
-  aligned : (start s).toNat % 8 = 0
-  count : (start s).toNat + 32*n = (slot s).toNat
+  before : (s.getReg .x4).toNat + 64 ≤ (TopHash.start s).toNat
+  aligned : (TopHash.start s).toNat % 8 = 0
+  count : (TopHash.start s).toNat + 32*n = (slot s).toNat
   deep : TopHash.parent s ≠ s.getReg .x6
   low : 0x2060 ≤ (s.getReg .x4).toNat
 
 /-- The reduced state keeps every frame field the store reads. -/
 theorem Ready.pending (r : Ready l n s) (d : Tip.Draw.Reduced h l s t) :
     TipStore.Pending l (Tip.Draw.answer l h s) n t ∧ 0x2060 ≤ (t.getReg .x4).toNat ∧
-      start t = start s ∧ slot t = slot s := by
+      TopHash.start t = TopHash.start s ∧ slot t = slot s := by
   have f := d.frame
   have e4 : t.getReg .x4 = s.getReg .x4 := f.regs .x4 (by decide)
   have e6 : t.getReg .x6 = s.getReg .x6 := f.regs .x6 (by decide)
@@ -130,7 +130,7 @@ theorem Ready.pending (r : Ready l n s) (d : Tip.Draw.Reduced h l s t) :
   have small : MEMORY_BYTES < 2^64 := by decide
   have low := r.low
   have m0 : t.getMem (s.getReg .x4) = s.getMem (s.getReg .x4) := f.mem _ (.inr low)
-  have st : start t = start s := by unfold start; rw [e4,m0]
+  have st : TopHash.start t = TopHash.start s := by unfold TopHash.start; rw [e4,m0]
   have m16 : t.getMem (s.getReg .x4 + 16) = s.getMem (s.getReg .x4 + 16) :=
     f.mem _ (.inr (by rw [BitVec.toNat_add_of_lt (by change _ + 16 < _; omega)]; change _ ≤ _ + 16; omega))
   have par : TopHash.parent t = TopHash.parent s := by unfold TopHash.parent; rw [e4,m16]
@@ -145,7 +145,7 @@ theorem tip_run_paid (h : Hash) (r : Ready l n s) :
     ∃ t z k tw, Prefix image h (stop l) s z k ∧ TracePrefix h (stop l) s z k (tipCalls l h s) ∧
       FixedSegment image h (Eq z) s ((tipCalls l h s).map (fun q => q.blocks)).sum (7*n+106) ∧
       k ≤ Tip.drawSteps l + (7*n+30) ∧ z.pc = loc (seekPC l) 18 ∧
-      Tip.Draw.Reduced h l s t ∧ start t = start s ∧ slot t = slot s ∧
+      Tip.Draw.Reduced h l s t ∧ TopHash.start t = TopHash.start s ∧ slot t = slot s ∧
       TipStore.TipStored l t z (Tip.Draw.answer l h s) n tw ∧
       TipStore.TipTwin l t (Tip.Draw.answer l h s) n tw := by
   obtain ⟨t,p1,q1,draw,d,_⟩ := tip_draw_paid h r.pc r.tip
@@ -163,10 +163,12 @@ theorem tip_run_paid (h : Hash) (r : Ready l n s) :
 theorem tip_run (h : Hash) (r : Ready l n s) :
     ∃ t z k tw, Prefix image h (stop l) s z k ∧ TracePrefix h (stop l) s z k (tipCalls l h s) ∧
       k ≤ Tip.drawSteps l + (7*n+30) ∧ z.pc = loc (seekPC l) 18 ∧
-      Tip.Draw.Reduced h l s t ∧ start t = start s ∧ slot t = slot s ∧
+      Tip.Draw.Reduced h l s t ∧ TopHash.start t = TopHash.start s ∧ slot t = slot s ∧
       TipStore.TipStored l t z (Tip.Draw.answer l h s) n tw ∧
       TipStore.TipTwin l t (Tip.Draw.answer l h s) n tw := by
   obtain ⟨t,z,k,tw,p,q,_,rest⟩ := tip_run_paid h r
   exact ⟨t,z,k,tw,p,q,rest⟩
 
+#print axioms Ready.pending
+#print axioms tip_run
 end Alias29.U2752.SignerLog.Scan.PathWindow

@@ -25,7 +25,7 @@ open Uniform2752.CountScreen (layer)
 open Uniform2753.CountScreen (Row)
 open Verifier
 open LowerFold (firstIndex padded)
-variable {i : Fin 9} {ys : Ends}
+variable {i : Fin 9} {ys : PairWrite.Ends}
 open LowerLeaf (AtChain ResultLeaf difference seedWords chosen digits)
 open LowerLeaf.All (Buffer)
 variable {m pos coeff : ℕ}

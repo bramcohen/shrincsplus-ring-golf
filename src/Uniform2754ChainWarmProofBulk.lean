@@ -1,0 +1,81 @@
+import Uniform2754ChainWarmProofPrune
+import Uniform2754ChainWarmProofMenu
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight
+open Finset Contacts Cover Batch Paths
+open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
+open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
+open Wide.History2754.Witness.Discount Paired.History2754Arrival
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 14000
+open Polynomial _root_.Uniform2754.ChainRimPack
+
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+
+open PhysicalSum.ChainRim.PackedRow
+open PhysicalSum.ChainRim.PackedRow.MenuDP
+open PhysicalSum.ChainRim (guide)
+open PhysicalSum.ChainRim.Temperature (jointValid Current)
+
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 26000
+set_option exponentiation.threshold 65536
+open Wide.History2754.Draws
+
+namespace Bulk
+def upF : ℕ → ℕ → ℕ → ℕ
+  | 1, 2, 0 => 154742504910672534362390528
+  | 1, 2, 1 => 604462909807314587353088
+  | 1, 2, 2 => 1180591620717411303424
+  | 1, 3, 0 => 5444517870735015415413993718908291383296
+  | 1, 3, 1 => 42535295865117307932921825928971026432
+  | 1, 3, 2 => 166153499473114484112975882535043072
+  | 1, 3, 3 => 162259276829213363391578010288128
+  | 2, 3, 0 => 680564733841876926926749214863536422912
+  | 2, 3, 1 => 5316911983139663491615228241121378304
+  | 2, 3, 2 => 10384593717069655257060992658440192
+  | 2, 3, 3 => 10141204801825835211973625643008
+  | _, _, _ => 0
+def upG : ℕ → ℕ → ℕ → ℕ → ℕ
+  | 0, 0, 0, 0 => 1
+  | 1, 0, 1, 0 => 4398046511104
+  | 1, 0, 1, 1 => 17179869184
+  | 1, 0, 2, 0 => 154742504910672534362390528
+  | 1, 0, 2, 1 => 2417851639229258349412352
+  | 1, 0, 2, 2 => 9444732965739290427392
+  | 1, 0, 3, 0 => 5444517870735015415413993718908291383296
+  | 1, 0, 3, 1 => 85070591730234615865843651857942052864
+  | 1, 0, 3, 2 => 1329227995784915872903807060280344576
+  | 1, 0, 3, 3 => 2596148429267413814265248164610048
+  | 1, 1, 2, 0 => 633825300114114700748351602688
+  | 1, 1, 2, 1 => 19807040628566084398385987584
+  | 1, 1, 2, 2 => 77371252455336267181195264
+  | 1, 1, 3, 0 => 89202980794122492566142873090593446023921664
+  | 1, 1, 3, 1 => 2787593149816327892691964784081045188247552
+  | 1, 1, 3, 2 => 21778071482940061661655974875633165533184
+  | 1, 1, 3, 3 => 85070591730234615865843651857942052864
+  | 2, 0, 2, 0 => 19342813113834066795298816
+  | 2, 0, 2, 1 => 151115727451828646838272
+  | 2, 0, 2, 2 => 147573952589676412928
+  | 2, 0, 3, 0 => 1361129467683753853853498429727072845824
+  | 2, 0, 3, 1 => 21267647932558653966460912964485513216
+  | 2, 0, 3, 2 => 83076749736557242056487941267521536
+  | 2, 0, 3, 3 => 81129638414606681695789005144064
+  | 2, 1, 3, 0 => 2787593149816327892691964784081045188247552
+  | 2, 1, 3, 1 => 87112285931760246646623899502532662132736
+  | 2, 1, 3, 2 => 680564733841876926926749214863536422912
+  | 2, 1, 3, 3 => 664613997892457936451903530140172288
+  | 3, 0, 3, 0 => 85070591730234615865843651857942052864
+  | 3, 0, 3, 1 => 664613997892457936451903530140172288
+  | 3, 0, 3, 2 => 2596148429267413814265248164610048
+  | 3, 0, 3, 3 => 1267650600228229401496703205376
+  | _, _, _, _ => 0
+
+def Front (d : Fin 4) (m : Mask) : Prop :=
+  ∀ c a h : Fin 4, h.val ≤ a.val → frontRow 3 d c.val m false a.val h.val ≤ upF m.card a.val h.val
+
+def Rear (l : ℕ) (m : Mask) : Prop :=
+  ∀ s : Fin 2, ∀ e j : Fin 4, s.val ≤ e.val → j.val ≤ e.val →
+    backRow 3 l m false s.val e.val j.val ≤ upG m.card s.val e.val j.val
+

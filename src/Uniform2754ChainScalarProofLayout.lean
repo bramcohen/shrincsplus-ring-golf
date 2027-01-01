@@ -1,4 +1,4 @@
-import Uniform2754ChainScalarProofEnd
+import Uniform2754ChainScalarProofEg
 import Alias29PinAllWays
 namespace Uniform2754.ChainScalarProof
 open Short2755.Primary.RootGame.Alias29.Reentry.Partial Finset

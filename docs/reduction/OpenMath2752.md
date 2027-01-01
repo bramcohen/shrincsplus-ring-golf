@@ -1,5 +1,21 @@
 # Open and unrefereed mathematics for `Security` at 2,752 (`be24b005c9`)
 
+## Updates on 30 December 2026, 18:20Z (newest first; read before the 16:40Z block)
+
+Written means paper and Lean source on the named branch, queued in the build queue, not yet validated unless it says landed. Independent audits landed on `main` this afternoon: [AuditNonceRisk_2752](AuditNonceRisk_2752.md), [AuditPhysicalMenu_2752](AuditPhysicalMenu_2752.md), [AuditR2OldWidth_2752](AuditR2OldWidth_2752.md), [AuditR9aFields_2752](AuditR9aFields_2752.md), [AuditR9aTraversal_2752](AuditR9aTraversal_2752.md), [AuditRetainedNotes_2752](AuditRetainedNotes_2752.md). None found a mismatch.
+
+* **§1 PM.** Written with no assumed destination law: `physical_pm`, `compute_deep` and `quarter_book` give the installed marginal and its fixed point on the completed grid (`bramcohen/astra-w20-pm`, ReaderPM2752). The tuple module passed a one-file check with standard axioms.
+* **§1 CM, FF, R4.rep.** In progress: R4.rep directly by point probability, CM and FF by regrouping the same fibres (`bramcohen/astra-w21-measure`).
+* **§1 R10 menu label invariance.** The literal whole-trace claim is **false**: changing a selected quarter zero changes its live slot's first triple, the half's degree-seven packet and, with capture digit 0, the saved mark (audit confirms). The replacement, `StableAt` with a partial probe, feeds the `eM` binder with the same constant `readerGamma`, so no bound changes. `partial_average` and `partial_eM` are written; `cover` and `charge` are derived from one source marginal (ReaderMenuMarginal2752); the prefix induction behind `Request.stable` and the scan replay are being written (`bramcohen/astra-w23-menu`).
+* **§2 nonce bounds (hI, hK).** The NonceRisk argument audits sound with every number recomputed; 15 places per sign node suffices. The physical inputs are now being wired: gate coverage of all five nonces (NonceCoverage2752), local record recovery (LocalRecord*), and `RealFacts`/`ServiceFacts` built from first reads at the PM packets (`bramcohen/astra-w22-nonce`, `bramcohen/astra-w23-menu`).
+* **§2 R9a.** `Indexed.transfer` is now a Lean theorem (`R9aTraversal2752.pickedPresence`; audit supersedes the earlier "not yet proved" line). Fields: local assembly and buffer equality are proved for a retained visit; the route to `Trial.Offered` is the installed ticket projection, with no assumed output agreement (`bramcohen/astra-w21-fields`). Producer side: `R9aPaymentPlace2752` passes the axiom checks; it needs `A5.TopBank` at each payment, which `A5.ScanB` carries (`bramcohen/w12-r9a-exclusion`).
+* **§2 R9b.** Offer, unique tail, sources and draws are constructed from one retained visit, and `Joined`/`SelectedAt` follow from local record tables; `Fit` and the last HT3 endpoint hypothesis are removed (`bramcohen/astra-w17-retained-join`).
+* **§3 R2 old width.** The prose implication "unflagged implies every requested index is below the old cap" is **false** (HT0: 761,952 < 898,520 ≤ 908,041), and no consumer uses it: 0 µG (R2OldWidth2752, audited).
+* **§3 R1 round lift.** Assigned (`bramcohen/astra-w19-r1round`).
+* **§4 H3 and H2m.** Parametric design over the 408 installed cells, no per-cap table (HeavyLean2752); fourteen modules written (`bramcohen/astra-w20-heavy`).
+* **§5 interior Step E.** Parametric over supported traces, no state table (InteriorParametric2752, `bramcohen/astra-w22-interior`).
+* **§6.** A4 is supplied directly by `plan_lost_bound` at `capPlan`; W3 follows from the 69 width comparisons; Z's ticket support and linearity, and exact 74-bit ceilings on all 159 entries, are written (`bramcohen/astra-w23-source`, SourceLean2752).
+
 ## Updates on 30 December 2026, 16:40Z (read before the 29 December ranking)
 
 Everything below is written (paper, Lean source or both) and **not yet validated by the build queue** unless it says landed. Branches are named in full.

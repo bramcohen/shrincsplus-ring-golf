@@ -1,4 +1,4 @@
-import Uniform2754ChainRepairFourJoin
+import Uniform2754ChainRepairFourCut
 import Uniform2754ChainOrderedProofLastFour
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 open Finset Contacts Batch Paths

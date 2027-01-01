@@ -87,16 +87,16 @@ def wireSlot (l : Layer) (k : Fin 4) (m : ℕ) : Fin 36 :=
   ⟨((start k (lowerGroup (lower l))).val + m) % 36,Nat.mod_lt _ (by decide)⟩
 
 theorem edgeCheck (l : Layer) : ∀ k : Fin 4, ∀ m : Fin 9,
-    m.val < width k (lowerGroup (lower l)) →
+    m.val < Verifier.PathBudget.width k (lowerGroup (lower l)) →
     band l (edgeLo l k / 2^(m.val+2)) (edgeHi l k / 2^(m.val+2)) = true ∧
     LogHeap.modulus l (edgeLo l k / 2^(m.val+2)) = Wire.pathMod k (wireSlot l k m.val) := by
   cases l <;> decide +kernel
 
 theorem walkMod (p : Place) (l : Layer) {m : ℕ} {j : Fin 36}
-    (hm : m < width (profile p) (lowerGroup (lower l)))
+    (hm : m < Verifier.PathBudget.width (profile p) (lowerGroup (lower l)))
     (pos : j.val = (start (profile p) (lowerGroup (lower l))).val + m) :
     LogHeap.modulus l (walk l (row p l) (m+2)) = Wire.pathMod (profile p) j := by
-  have cap : ∀ k : Fin 4, width k (lowerGroup (lower l)) ≤ 9 := by cases l <;> decide +kernel
+  have cap : ∀ k : Fin 4, Verifier.PathBudget.width k (lowerGroup (lower l)) ≤ 9 := by cases l <;> decide +kernel
   obtain ⟨safe,eq⟩ := edgeCheck l (profile p) ⟨m,lt_of_lt_of_le hm (cap _)⟩ hm
   have slot : wireSlot l (profile p) m = j := by
     apply Fin.ext

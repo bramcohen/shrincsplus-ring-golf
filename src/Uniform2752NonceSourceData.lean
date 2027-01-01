@@ -40,6 +40,7 @@ namespace SignedRow
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (source : Member F T a D R → MenuSource) (hb : Bank.book ⊆ D) (Q : ℕ)
+variable [MemberTab (Member F T a D R) D]
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
 
@@ -76,7 +77,7 @@ def sourceEvidence (data : SourceData source hb Q sites back inside base raw rel
   supplied := by
     intro z u
     let t := indexAt (sourceRows source hb) Q sites back ⟨z.1,u⟩
-    have eq := (source t).supplied hb t.val.2.2.1
+    have eq := (source t).supplied hb (MemberTab.tab t)
     have prof : (source t).profile = data.profile (base z) := (data.fields z u).2.2.1
     have lim : (source t).cap = data.cap (base z) := (data.fields z u).2.2.2
     rw [prof,lim] at eq

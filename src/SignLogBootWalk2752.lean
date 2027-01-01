@@ -73,7 +73,7 @@ theorem loadedReturn (a : HT3.Launch.Loaded .sign h seed 0x1010 sp r) :
     ∃ t n, WalkReturn h r t ∧ n ≤ 4087765940 ∧ Prefix image h either r t n := by
   have path := walk_loaded_writes liveBlocks.scan liveBlocks.hash liveBlocks.twins
     liveBlocks.batch.batch liveBlocks liveCall a
-  exact (path.bind (terminalLive h)).toPrefix liveSite
+  exact (path.bind (fun _ pre => terminalLive h pre)).toPrefix liveSite
 
 #print axioms liveCall
 #print axioms liveBlocks

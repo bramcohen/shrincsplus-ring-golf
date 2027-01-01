@@ -4,6 +4,9 @@
 [RetainRearBridge2752]
 note = "RetainRearBridge2752.md"
 lines = ["60 height/radius entries, 1020 padding checks, 1656 invoices"]
+[RetainedFrontSieve2752]
+note = "RetainedFrontSieve2752.md"
+missing = "the per-rate and case modules are not yet all in src"
 
 [three_grid_aging]
 note = "ThreeGridAging.md"
@@ -1583,6 +1586,14 @@ note = "ReaderR9Proof2752.md"
 line_count = 1
 sha256 = "132189c30631ab25a6550012696636240903b1eedc9bff13d4efaf2e9722ed69"
 
+[ReaderRouteFresh2752]
+note = "ReaderRouteTime2752.md"
+missing = "Requires the external Int3i, Int3k, Int3m and Int3n queue manifests, probe lists, staged sources, logs and artifacts"
+
+[ReaderRouteTime2752]
+note = "ReaderRouteTime2752.md"
+missing = "Requires the external Int3i and Int3k logs and artifacts plus the Int3m and Int3n manifests, probe lists and staged sources"
+
 [ReaderRowsShortLog2752]
 note = "ReaderShortListsLog2752.md"
 line_count = 15
@@ -1662,6 +1673,16 @@ note = "RetainWitnessReplay2752.md"
 args = ["1", "1"]
 line_count = 25
 sha256 = "877d62f228e5f6799ce7dd4c6c0b3d830dd9785ec6d9da42051bee6371952378"
+[RetainForward2752]
+note = "RetainForward2752.md"
+args = ["6", "192"]
+line_count = 22
+sha256 = "2ee112af688e1f2cfe4af27ea4a4ae7882eb4c501fe4fd83e4db6b1622a8b2ed"
+
+[RetainUpperTarget2752]
+note = "RetainUpperTarget2752.md"
+line_count = 1
+sha256 = "7889a19fc7aac268999d3c28b2328b2424a77bd5578a1c638ce3927d0a3304b1"
 
 [RetainGrid2752]
 note = "RetainGrid2752.md"
@@ -1750,7 +1771,7 @@ sha256 = "ce6a7ff87ed308fcc5b2ada2fce4d58b6570aadcf7b52330a286aea352bc76be"
 [SignLogHT3Clear2752]
 note = "SignLogHT3Clear2752.md"
 line_count = 2
-sha256 = "0cc964ae24be08379d5a82ab74e0c3d92199a071396b608bf93282dd87a8d0bf"
+sha256 = "ff0b71d115a113552116e7358284ef21975c0bb37dc5b7041b7a03bb89e495f6"
 
 [SignLogHT3Launch2752]
 note = "SignLogHT3Launch2752.md"
@@ -1889,11 +1910,220 @@ lines = ["Prefix comparisons 972", "Slot assignments 729"]
 note = "ReaderCoordinates2752.md"
 lines = ["Membership cases 8, left/right selections [892, 190] shared opposite cell 388"]
 
-[RetainForward2752]
-note = "RetainForward2752.md"
-args = ["6", "192"]
-line_count = 22
-sha256 = "2ee112af688e1f2cfe4af27ea4a4ae7882eb4c501fe4fd83e4db6b1622a8b2ed"
+[RetainFrontBridge2752]
+note = "RetainFrontBridge2752.md"
+lines = ["80 height checks, 1576 first-slot positions with positive credit", "distinct pairs 14"]
+
+[RetainWarmLink2752]
+note = "RetainWarmLink2752.md"
+lines = ["118 positive fields, 43122 literal width positions, 64 suffixes, 16 rear masks"]
+
+
+[RetainLastProjection2752]
+note = "RetainLastProjection2752.md"
+line_count = 1
+sha256 = "2e765ea4a5afa4a9a59520d9da01a164e976a3a2852631a52ff00a394b51f62c"
+
+
+[RetainShiftPack2752]
+note = "RetainShiftPack2752.md"
+line_count = 5
+sha256 = "7e122465efa78b2571cc15496f7c4228cdbaf7d7095eefe767c09d79fdef843b"
+
+
+[RetainDemand2752]
+note = "RetainDemand2752.md"
+line_count = 4
+sha256 = "b72604c184dd15a0dd0a39143a4c7bda2a44ccf23cf7fe756bc54e714dd1573b"
+
+# Resource and proof census replays
+
+[AreaMix2752]
+note = "AreaMix2752.md"
+line_count = 15
+sha256 = "92896cbb2173d3d3444581ffa72fd0edee8a8c53bae4a9143151585c874a3ea2"
+
+[AuditBatchFuse2752]
+note = "AuditBatchFuse2752.md"
+missing = "Replay requires ProductBatch2752.py at 1ae4bcd6d and the column report"
+
+[BatchLateMask2752]
+note = "BatchLateMask2752.md"
+missing = "Replay requires ProductBatch2752.py at 1ae4bcd6d and the column report"
+
+[BundlePlan2752]
+note = "BundlePlan2752.md"
+missing = "Replay requires the frozen projection ledger"
+
+[CensusGates2752]
+note = "StepCensus2752.md"
+missing = "Replay requires the frozen projection ledger"
+
+[GateOverlap2752]
+note = "ResourceLedger2752.md"
+missing = "Replay requires the frozen projection and build reports"
+
+[GateVerdict2752]
+note = "GateVerdict2752.md"
+missing = "Replay requires the frozen projection and build reports"
+
+[ImageSharing2752]
+note = "ImageSharing2752.md"
+missing = "Replay requires the source directory at 6263f64d0"
+
+[ImplicitSweep2752]
+note = "ImplicitSweep2752.md"
+lines = ["f37c2588e50fe6a9e270f54345f7e1485471fe5b742b93322d6ed40c40e9bace"]
+
+[LoadWrapper2752]
+note = "AuditRoute2752.md"
+missing = "Replay requires the projected sizes, ReaderLoadCut2752.md and source snapshot cae8a714ff"
+
+[OwnerBundles2752]
+note = "OwnerBundles2752.md"
+missing = "Replay requires the signer closure manifest and its content-addressed source files"
+
+[OwnerHeaders2752]
+note = "OwnerHeaders2752.md"
+missing = "Replay requires the signer closure manifest and its content-addressed source files"
+
+[OwnerReach2752]
+note = "OwnerReach2752.md"
+missing = "Replay requires the signer closure manifest and its content-addressed source files"
+
+[ProductWork2752]
+note = "ProductWork2752.md"
+line_count = 5
+sha256 = "f357c20f0b0cbbe215db3205e8aac4d4491b255c63b786dcc06c9036bbf6e2ad"
+
+[ProjectionTrees2752]
+note = "ProjectionTrees2752.md"
+missing = "Replay requires the projected sizes and source directory at cae8a714ff"
+
+[RadiusRebuild2752]
+note = "RadiusRebuild2752.md"
+missing = "Replay requires the source directory at 6263f64d0"
+
+[ResidualProof2752]
+note = "ResidualProof2752.md"
+missing = "Replay requires the projection and six source directories"
+
+[ResourceHistory2752]
+note = "ResourceLedger2752.md"
+missing = "Replay requires the build logs and nine pinned source directories"
+
+[ResourceSamples2752]
+note = "ResourceLedger2752.md"
+missing = "Replay requires the build logs and nine pinned source directories"
+
+[ScalarSuffix2752]
+note = "ScalarSuffix2752.md"
+missing = "Replay requires the source directory at 6263f64d0"
+
+[ScalarWords2752]
+note = "ScalarWords2752.md"
+missing = "Replay requires the source directory at 6263f64d0"
+
+[StepReferences2752]
+note = "ImageSharing2752.md"
+missing = "Replay requires the source directory at 6263f64d0"
+
+[TradeRanks2752]
+note = "TradeRanks2752.md"
+line_count = 180
+sha256 = "7164c435c7386b56d1641ec8d87688f4f9436d90066cf242537eb243aa66f191"
+
+[WalkSigner2752]
+note = "WalkSigner2752.md"
+missing = "Replay requires the signer closure manifest and its content-addressed source files"
+
+[PairIdle2752]
+note = "PairIdle2752.md"
+missing = "WholePacked, WholeFresh, WholeBundles and WholeShards schedule TSVs are external inputs"
+
+[Untimed2752]
+note = "Untimed2752.md"
+missing = "Frozen timing table, source blobs and Git tree listing are external inputs"
+
+[OverlapWindow2752]
+note = "OverlapWindow2752.md"
+missing = "Trim schedule, timing inventory, product times and external imports are external inputs"
+
+[PackageLimits2752]
+note = "PackageLimits2752.md"
+missing = "The five frozen serial and trimmed schedules are external inputs"
+
+[ProbeScores2752]
+note = "ProbeScores2752.md"
+missing = "Fresh source-verified measurement TSVs are external inputs"
+
+[ScalarScreen2752]
+note = "ScalarScreen2752.md"
+missing = "Frozen archive of 93 bundle schedules is an external input"
+
+[FullScope2752]
+note = "FullScope2752.md"
+missing = "Frozen source, citation, reference class and timing extracts are external inputs"
+
+[FrontCap2752]
+note = "FrontCap2752.md"
+missing = "The exclusive front manifest and thirty bin source blobs are external inputs"
+
+[BinSharing2752]
+note = "BinSharing2752.md"
+missing = "The exclusive front manifest and seven aggregate data blobs are external inputs"
+
+[FrontMass2752]
+note = "FrontMass2752.md"
+missing = "The exclusive front manifest and seven aggregate data blobs are external inputs"
+
+[FrontRound2752]
+note = "FrontRound2752.md"
+missing = "The exclusive front manifest, gaps, thirty bin sources and twenty main rate source blobs are external inputs"
+
+[PrivateReach2752]
+note = "PrivateReach2752.md"
+missing = "The three frozen S ledgers and five private reach snapshots are external inputs"
+
+[SizeRoutes2752]
+note = "SizeRoutes2752.md"
+missing = "The FullScope ledgers, transport sources and historical tree data are external inputs"
+
+[MarkStripe2752]
+note = "MarkStripe2752.md"
+missing = "The frozen alphabet source blob is an external input"
+
+[SPorts2752]
+note = "SPorts2752.md"
+missing = "The frozen source and header manifests and three S graph ledgers are external inputs"
+
+[PairedBudget2752]
+note = "PairedBudget2752.md"
+missing = "The two frozen S graph and size ledgers are external inputs"
+
+[UniformHeavy2752]
+note = "UniformHeavy2752.md"
+missing = "The new, edges, mapping and cuts ledgers for the full support graph are external inputs"
+
+[SPortReach2752]
+note = "SPortReach2752.md"
+missing = "The S task TSV and four main reach snapshots are external inputs"
+
+[RetainReach2752]
+note = "RetainReach2752.md"
+missing = "The retained reference trace, declaration snapshot, S graph and three port lists are external inputs"
+
+[SPortNames2752]
+note = "SPorts2752.md"
+missing = "The S task list, graph, supplier blobs and recorded main reference index are external inputs"
+
+[SyntaxReach2752]
+note = "SyntaxReach2752.md"
+missing = "The frozen S, signer, support, main scan and command manifests are external inputs"
+
+[LogCapOwnerMeter2752]
+note = "LogCapOwnerMeter2752.md"
+lines = ["4 54916 9856 23224848 23209640 1742776 623781480", "ordinary margin 15168175"]
 
 [SignLogBootFront2752]
 uncited = true
@@ -1903,59 +2133,301 @@ uncited = true
 
 [SignLogBootTop2752]
 note = "SignLogBootTop2752.md"
-needs = ["git"]
-git_input = "65b842e45d25b5eabb3d9e939bbb1143a5835860:src/SignLogCode2752.lean"
-args = ["{input}"]
-lines = ["208 unchanged instruction words, 55512 steps outside HT3"]
+missing = "the earlier SignLogImage2752.lean with an inline code list (now in SignLogCode2752.lean)"
+
+[SignLogCapActive2752]
+uncited = true
+
+[SignLogCapActiveTail2752]
+uncited = true
+
+[SignLogCapAdvance2752]
+uncited = true
+
+[SignLogCapAlternation2752]
+uncited = true
+
+[SignLogCapAppend2752]
+uncited = true
+
+[SignLogCapBankArrival2752]
+uncited = true
+
+[SignLogCapBankFreeze2752]
+uncited = true
+
+[SignLogCapBanks2752]
+uncited = true
 
 [SignLogCapBoot2752]
 note = "SignLogCapBoot2752.md"
-lines = ["45 resumes, 33 ordinary instructions each, no hash calls"]
+missing = "a module-level read helper in SignLogHeadClear2752.py (currently local to check)"
+
+[SignLogCapBoundary2752]
+uncited = true
+
+[SignLogCapBucket2752]
+uncited = true
+
+[SignLogCapBucketRun2752]
+uncited = true
+
+[SignLogCapCarried2752]
+uncited = true
+
+[SignLogCapChildControl2752]
+uncited = true
+
+[SignLogCapChildMenu2752]
+note = "SignLogCapChildMenu2752.md"
+lines = ["314 identical words, 243 steps per chain, at most 1706 menu steps"]
+
+[SignLogCapChildSteps2752]
+uncited = true
+
+[SignLogCapChildSuccessorBanks2752]
+uncited = true
+
+[SignLogCapChildTipSelectors2752]
+note = "SignLogCapChildTipSelectors2752.md"
+lines = ["5 by 5, first 25 pairs agree", "15 by 15, first 211 pairs agree"]
+
+[SignLogCapControl2752]
+uncited = true
 
 [SignLogCapCountRows2752]
 note = "SignLogCapCountRows2752.md"
-lines = ["718329201 715253559 3075642"]
+lines = ["718329201 715253559 3075642", "671974160 668898373 3075787"]
 
 [SignLogCapCountedAssembly2752]
 note = "SignLogCapCountedAssembly2752.md"
-lines = ["HT2 builder 570411 blocks, 50701339 ordinary"]
+lines = ["HT2 builder 570411 blocks, 50701339 ordinary", "HT0 builder 570411 blocks, 50701296 ordinary"]
 
 [SignLogCapCountedPaid2752]
 note = "SignLogCapCountedPaid2752.md"
-lines = ["718329201 remaining 0"]
+lines = ["718329201 remaining 0", "671974160 remaining 3075787"]
+
+[SignLogCapDirectory2752]
+uncited = true
+
+[SignLogCapDual2752]
+uncited = true
+
+[SignLogCapFixed2752]
+uncited = true
+
+[SignLogCapForest2752]
+uncited = true
+
+[SignLogCapFresh2752]
+uncited = true
+
+[SignLogCapFreshList2752]
+uncited = true
 
 [SignLogCapGate2752]
+uncited = true
+
+[SignLogCapHalfSteps2752]
+uncited = true
+
+[SignLogCapInsertionArrival2752]
+uncited = true
+
+[SignLogCapJunction2752]
+uncited = true
+
+[SignLogCapLand2752]
+uncited = true
+
+[SignLogCapLiveSuffix2752]
+uncited = true
+
+[SignLogCapLowerDraw2752]
 uncited = true
 
 [SignLogCapLowerRows2752]
 note = "SignLogCapLowerRows2752.md"
 lines = ["992 middle rows, maximum 7388, totals 8924590 2773897842"]
 
+[SignLogCapLowerSweep2752]
+uncited = true
+
+[SignLogCapMachine2752]
+uncited = true
+
+[SignLogCapMeeting2752]
+uncited = true
+
+[SignLogCapMenuRebase2752]
+uncited = true
+
+[SignLogCapMenuScope2752]
+uncited = true
+
+[SignLogCapNewTag2752]
+uncited = true
+
+[SignLogCapNext2752]
+uncited = true
+
+[SignLogCapNextDemand2752]
+uncited = true
+
+[SignLogCapNormalize2752]
+uncited = true
+
+[SignLogCapOrders2752]
+uncited = true
+
+[SignLogCapOwnerAppend2752]
+uncited = true
+
+[SignLogCapOwnerDraw2752]
+uncited = true
+
+[SignLogCapOwnerFrame2752]
+uncited = true
+
+[SignLogCapOwnerHeap2752]
+uncited = true
+
+[SignLogCapOwnerMachine2752]
+uncited = true
+
+[SignLogCapOwnerRest2752]
+uncited = true
+
+[SignLogCapOwnerSweep2752]
+uncited = true
+
+[SignLogCapPacket2752]
+uncited = true
+
+[SignLogCapPhysical2752]
+uncited = true
+
+[SignLogCapPhysicalLists2752]
+uncited = true
+
+[SignLogCapPick2752]
+uncited = true
+
+[SignLogCapPickBank2752]
+uncited = true
+
+[SignLogCapPop2752]
+uncited = true
+
+[SignLogCapPriced2752]
+uncited = true
+
+[SignLogCapProjection2752]
+uncited = true
+
+[SignLogCapReach2752]
+uncited = true
+
+[SignLogCapRead2752]
+uncited = true
+
+[SignLogCapReenter2752]
+uncited = true
+
+[SignLogCapReframe2752]
+uncited = true
+
+[SignLogCapReload2752]
+uncited = true
+
+[SignLogCapReplant2752]
+uncited = true
+
+[SignLogCapResident2752]
+uncited = true
+
+[SignLogCapResumed2752]
+uncited = true
+
+[SignLogCapRetain2752]
+uncited = true
+
+[SignLogCapReturnChild2752]
+uncited = true
+
+[SignLogCapRootPoint2752]
+uncited = true
+
+[SignLogCapRootWindow2752]
+uncited = true
+
+[SignLogCapRoute2752]
+uncited = true
+
+[SignLogCapRowBoot2752]
+uncited = true
+
+[SignLogCapSelect2752]
+uncited = true
+
+[SignLogCapStable2752]
+uncited = true
+
+[SignLogCapStream2752]
+uncited = true
+
+[SignLogCapSweep2752]
+uncited = true
+
+[SignLogCapTailWord2752]
+uncited = true
+
+[SignLogCapTopEnter2752]
+uncited = true
+
+[SignLogCapTraversal2752]
+uncited = true
+
+[SignLogCapTree2752]
+uncited = true
+
+[SignLogCapTreeFrame2752]
+uncited = true
+
+[SignLogCapTwoBanks2752]
+uncited = true
+
+[SignLogCapWalk2752]
+uncited = true
+
+[SignLogCapWin2752]
+uncited = true
+
 [SignLogHeadAppend2752]
 uncited = true
 
 [SignLogHeadCalls2752]
 note = "SignLogHeadCalls2752.md"
-lines = ["9 jumps, 3 miss suffixes, 257 complete cursor traversals"]
+missing = "a module-level read helper in SignLogHeadClear2752.py (currently local to check)"
 
 [SignLogHeadClear2752]
 uncited = true
 
 [SignLogHeadDispatch2752]
 note = "SignLogHeadDispatch2752.md"
-lines = ["256 labels, 2048 scan and 512 append dispatches"]
+missing = "a module-level read helper in SignLogHeadClear2752.py (currently local to check)"
 
 [SignLogHeadInstall2752]
 note = "SignLogHeadInstall2752.md"
-lines = ["HT0 heads 0x11c300, 0x1eb9c0, ceiling 76105 cycles"]
+missing = "a module-level read helper in SignLogHeadClear2752.py (currently local to check)"
 
 [SignLogHeadRequest2752]
 note = "SignLogHeadRequest2752.md"
-lines = ["0x1e00 to 0x41ec, shift 19, link 0x1e10, 4 cycles"]
+missing = "a module-level read helper in SignLogHeadClear2752.py (currently local to check)"
 
 [SignLogHeadSeek2752]
 note = "SignLogHeadSeek2752.md"
-lines = ["HT0 reaches tip 512 in 163 instructions"]
+missing = "a module-level read helper in SignLogHeadClear2752.py (currently local to check)"
 
 [SignLogHigh2752]
 uncited = true
@@ -1963,7 +2435,13 @@ uncited = true
 [SignLogIndexedBootProof2752]
 uncited = true
 
+[SignLogIndexedCost2752]
+uncited = true
+
 [SignLogIndexedCover2752]
+uncited = true
+
+[SignLogIndexedPrice2752]
 uncited = true
 
 [SignLogInstaller2752]
@@ -1983,7 +2461,7 @@ uncited = true
 
 [SignLogOfferBuilder2752]
 note = "SignLogOfferBuilder2752.md"
-lines = ["ht2 (2100738, 718329201) 16703961306"]
+lines = ["ht2 (2100738, 718329201) 16703961306", "ht0 (1866859, 671974160) 13910541023"]
 
 [SignLogOfferCost2752]
 uncited = true
@@ -1999,7 +2477,7 @@ uncited = true
 
 [SignLogOfferSpan2752]
 note = "SignLogOfferSpan2752.md"
-lines = ["ht2 builder 51271754 search 16652689552 total 16703961306"]
+lines = ["ht2 builder 51271754 search 16652689552 total 16703961306", "ht0 builder 51271711 search 13859269312 total 13910541023"]
 
 [SignLogOrders2752]
 note = "SignLogOrders2752.md"
@@ -2013,24 +2491,26 @@ uncited = true
 
 [SignLogOwnerRows2752]
 note = "SignLogRingComparison2752.md"
-lines = ["height 4 heads 0x163b40 0x23b090 end 0x4c9520"]
+lines = ["height 4 heads 0x163b40 0x23b090 end 0x4c9520", "height 6 heads 0x163b40 0x23b090 end 0x562520"]
 
 [SignLogPath2752]
 note = "SignLogPath2752.md"
-lines = ["160 path words, 18 divider words, returns ['0x1cf4', '0x1d40', '0x1e98', '0x1ee4', '0x1fe0', '0x202c']"]
+missing = "the earlier SignLogImage2752.lean with an inline code list (now in SignLogCode2752.lean)"
 
 [SignLogRefusalFixture2752]
 note = "SignLogTarget2752.md"
-needs = ["c++"]
-lines = ["1c88 x10 0 refused 14 offers 14"]
+missing = "the earlier SignLogImage2752.lean with an inline code list (now in SignLogCode2752.lean)"
+
+[SignLogRetryImports2752]
+uncited = true
 
 [SignLogReveal2752]
 note = "SignLogReveal2752.md"
-lines = ["304 [('0x1d68', '0x1e10', 42), ('0x1f0c', '0x1f74', 26), ('0x2054', '0x20b0', 23), ('0x3748', '0x3758', 4), ('0x3e08', '0x3e8c', 33), ('0x41ec', '0x41fc', 4), ('0x491c', '0x49a4', 34), ('0x69cc', '0x6b58', 99), ('0x6b6c', '0x6c08', 39)]"]
+missing = "the earlier SignLogImage2752.lean with an inline code list (now in SignLogCode2752.lean)"
 
 [SignLogRingComparison2752]
 note = "SignLogRingComparison2752.md"
-lines = ["8470 alphabet bytes matched, radix 274941996890625"]
+lines = ["1007636 column checks, 4235 alphabet words in range", "8470 alphabet bytes matched, radix 274941996890625"]
 
 [SignLogSeekRow2752]
 uncited = true
@@ -2041,14 +2521,388 @@ lines = ["134 changed words, 94 shared HT3 words, 190832 bytes"]
 
 [SignLogTargetFixture2752]
 note = "SignLogTarget2752.md"
-needs = ["c++"]
-lines = ["common startup 395521"]
+missing = "the earlier SignLogImage2752.lean with an inline code list (now in SignLogCode2752.lean)"
 
 [SignLogTipDraw2752]
 uncited = true
 
 [SignLogTipReply2752]
 uncited = true
+[ReplayRoutes2752]
+note = "ReplayRoutes2752.md"
+missing = "The two frozen S graph and size ledgers are external inputs"
+
+[FusionMoments2752]
+note = "FusionMoments2752.md"
+missing = "The historical EndExact78Closed2752 source is an external input"
+
+[FusionIntervals2752]
+note = "FusionIntervals2752.md"
+missing = "The historical EndExact78Closed2752 source is an external input"
+
+[SyntaxDelta2752]
+note = "SyntaxReach2752.md"
+missing = "The frozen source and two syntax rewrite ledgers are external inputs"
+
+[FusionGrid2752]
+note = "FusionGrid2752.md"
+missing = "The two historical Fusion grid sources are external inputs"
+
+[ResidualMix2752]
+note = "ResidualMix2752.md"
+missing = "The ten pinned FullScope ledgers and selected supplier sources are external inputs"
+
+[SignerRepeat2752]
+note = "SignerRepeat2752.md"
+missing = "The selected signer and support ledgers and their historical sources are external inputs"
+
+[BranchCoverage2752]
+note = "BranchCoverage2752.md"
+missing = "The frozen remote tips, module maps and source ledger are external inputs"
+
+[ProofBudget2752]
+note = "ProofBudget2752.md"
+missing = "The residual model, main tree and pinned 16027 source files are external inputs"
+
+[LowRuns2752]
+note = "LowRuns2752.md"
+missing = "The frozen module sizes and twelve low table sources are external inputs"
+
+[ProofHeaders2752]
+note = "ProofHeaders2752.md"
+missing = "The residual ledgers and 16027 pinned source files are external inputs"
+
+[RouteMenu2752]
+note = "RouteMenu2752.md"
+line_count = 15
+sha256 = "a5ef8e06a5db53af1af1930c652f55bca719e3d920a4fefb656b9af52952aa8b"
+
+[RankReuse2752]
+note = "RankReuse2752.md"
+missing = "The two-root graph, source sizes and four trial modules are external inputs"
+
+[TrialUnion2752]
+note = "TrialUnion2752.md"
+missing = "The residual and trial sources are external inputs"
+
+[RoleComparison2752]
+note = "RoleComparison2752.md"
+missing = "The two pinned count ledgers and residual extracts are external inputs"
+
+[FoldPlan2752]
+note = "FoldPlan2752.md"
+missing = "RoleComparison uses external source counts and residual ledgers"
+
+[FrontStream2752]
+note = "FrontStream2752.md"
+line_count = 4
+sha256 = "7af5ef266d27489a2a41a5dfc2f415186c314dbfdb1cb120dbb93ca92ea38c33"
+
+[FrontMask2752]
+note = "FrontMask2752.md"
+line_count = 5
+sha256 = "b63e387de28f9f1ab2031efe4386da4468f0851c947c1d6476722e28a6b9700d"
+
+[FrontWork2752]
+note = "FrontWork2752.md"
+line_count = 15
+sha256 = "1d3ea81e904d1640be136942d8aa7c07b60c42cae01a2c728c1dffdc08182a26"
+
+[TerminalThree2752]
+note = "TerminalThree2752.md"
+line_count = 8
+sha256 = "0d5faf92f08821d259fe5f54fcfba156ee0a050b5bbec147d9e59b37733390a2"
+
+[TerminalNormalized2752]
+note = "TerminalNormalized2752.md"
+line_count = 5
+sha256 = "45f4bed4fc601d5112b74c226c75b8a5025e036a5f8c11c7ae9f090163d00ba5"
+
+[FoldReview2752]
+note = "FoldReview2752.md"
+line_count = 2
+sha256 = "71ffd544cd17ccff8390d2a6cbfa1cbc52029f3b9092befb614354112760b7c3"
+
+[TerminalPacked2752]
+note = "TerminalPacked2752.md"
+line_count = 2
+sha256 = "d6eb7d990160fc6951444a9d82f0db5d759adbecfa0d717db688077858aa9a20"
+
+[InteriorPool2752]
+note = "InteriorPool2752.md"
+line_count = 2
+sha256 = "39d61e3b530d2e9aa6f81dffe485ec6ea91f2938b0030420f8e8cc9859a35c2e"
+
+[InteriorSix2752]
+note = "InteriorSix2752.md"
+line_count = 2
+sha256 = "df9692155040fd091024e3990404fe25cc0f2aed4e653ddb7349cd48c6db2016"
+
+[InteriorTiming2752]
+note = "InteriorSix2752.md"
+line_count = 32
+sha256 = "9382dd1fa8c62bf25aed5386fa7c280829d888114b9df27bef1f8a3857dd4f2b"
+
+[ChainPacket2752]
+note = "ChainPacket2752.md"
+line_count = 11
+sha256 = "afb93c88f348ad6debd30c7865609be8e28b1eebe44bdde1288776331b1fb240"
+
+[ChainOrdered2752]
+note = "ChainOrdered2752.md"
+line_count = 26
+sha256 = "06b1ef3d115f2358b57143472f71b5ff6bd5b1ae0fae5074d45237192e2cdd95"
+
+[ChainPeak2752]
+note = "ChainPeak2752.md"
+line_count = 44
+sha256 = "cb9e6357dbf8fd45ae6902ea425ccd2805590d2657359846b7ba3f0370b567d1"
+
+[FrontReach2752]
+note = "FrontReach2752.md"
+line_count = 6
+sha256 = "215fc27262104892a1deded0fcb7ab5f219df8721b3720d6f62e72ceeee70e10"
+
+[FrontMenu2752]
+note = "FrontMenu2752.md"
+line_count = 3
+sha256 = "8b87ce70e8790e7efca62aee08f3ce7833d24e0bd95b8baba125a847eecc3923"
+
+[FrontPrices2752]
+note = "FrontMenu2752.md"
+missing = "Requires RetainedDated and RetainedArithmetic at 2a54a2d0d"
+
+[FrontSelect2752]
+note = "FrontSelect2752.md"
+missing = "Requires the literal selection witnesses at e9265d769"
+
+[FrontTotal2752]
+note = "FrontTotal2752.md"
+missing = "Requires the twenty MainR modules at 3ebc95883"
+
+[FrontSplit2752]
+note = "FrontSplit2752.md"
+missing = "Requires the main and extra arms and rowL at 3ebc95883"
+
+[ProductScalarFold2752]
+note = "ProductScalarFold2752.md"
+missing = "Requires Product cuts 06edbfa74 plus generated ChainGuardSeeds"
+
+[ProductMerge2752]
+note = "ProductMerge2752.md"
+line_count = 45
+sha256 = "ca30a92f2fd32a3d2b6ca7d71f827881a087cc8515e2cd23fb593736b12d203e"
+
+[ProductEdges2752]
+note = "ProductEdges2752.md"
+line_count = 3
+sha256 = "5172e7e98fb1481151dd8044bd97fe3e04c6dd6d63bca5276c5b38f304c19513"
+
+[DonorScale2752]
+note = "DonorScale2752.md"
+missing = "Requires Dated, Arithmetic and Donor at 1b6c24256"
+
+[LawRebuild2752]
+note = "LawRebuild2752.md"
+missing = "Requires Arithmetic and RankPacking at 1b6c24256"
+
+[RetainedFeeWord2752]
+note = "RetainedFeeWord2752.md"
+missing = "Requires Dated and Arithmetic at 1b6c24256"
+
+[RankFlag2752]
+note = "RankFlag2752.md"
+missing = "Requires Alphabet and RankPacking at 1b6c24256"
+
+[RetainedSupply2752]
+note = "RetainedSupply2752.md"
+missing = "Requires retained suppliers and Alphabet at 1b6c24256"
+
+[ProductSweep2752]
+note = "ProductSparse2752.md"
+line_count = 43
+sha256 = "420b38ea5d0c3a024000b986016622fbb3f83bb3393c3f7ae72024c3e1ef1161"
+
+[ProductNarrow2752]
+note = "ProductNative2752.md"
+line_count = 45
+sha256 = "32d940aefbfe99d27682156093d9623c9c350d58775f381af4b3ff46116613e4"
+
+[ProductProposal2752]
+note = "ProductProposal2752.md"
+line_count = 41
+sha256 = "e1a5e363fd686defc9738756faad02b8d86ca501372b6f332a88e1f556e9720a"
+
+[ProductSegments2752]
+note = "ProductSegments2752.md"
+line_count = 18
+sha256 = "90a9ed37910eadf3ccc2c7ba2e075c2e08648e2b14da0a5f9bb38d504971989b"
+
+[ProductGroups2752]
+note = "ProductGroups2752.md"
+line_count = 23
+sha256 = "5054865038b62ecd1064075a35c42b102f25e0302105d473027a2f97a8a321dd"
+
+[FullRoute2752]
+note = "FullRoute2752.md"
+line_count = 19
+sha256 = "f72f50efd5d08cef040b5febd5d95ed05c8611ee9a16a9d8510edb3e02ac4553"
+
+[ShellTrials2752]
+note = "ShellTrials2752.md"
+missing = "Requires the RoleComparison hand-src snapshot including SignLogCapPhysical2752"
+
+[InteriorDictionary2752]
+note = "InteriorDictionary2752.md"
+line_count = 2
+sha256 = "c040373eb2a10f50f082e4d57cacb2d24fbde4f060bd0d7e6f4f9cba0bf87fe5"
+
+[FirstBook2752]
+note = "FirstBook2752.md"
+line_count = 2
+sha256 = "3fd937f9d261d198127270d5c5c84d879a4a70d6be518e166e0378283f3087cb"
+
+[ShellContext2752]
+note = "ShellContext2752.md"
+missing = "Requires RoleComparison hand-src and module report"
+
+[MaskCore2752]
+note = "MaskCore2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[InteriorShares2752]
+note = "InteriorShares2752.md"
+missing = "Requires the strict InteriorPool2752.py --bills replay"
+
+[InteriorSeparate2752]
+note = "InteriorSeparate2752.md"
+missing = "Requires the strict InteriorPool2752.py --bills replay and independently generated case log"
+
+[InteriorShiftRows2752]
+note = "InteriorShiftRows2752.md"
+line_count = 2
+sha256 = "b99b736371dc6717baf0065c3f1f1ef14c6b0054de2452883690da0481816ce7"
+
+[ShellInterfaces2752]
+note = "ShellInterfaces2752.md"
+line_count = 7
+sha256 = "3a0f8bdbccde3d0ffac853769a5e397f94453fb660365c7895279e80ead3c78a"
+
+[FrameLeaves2752]
+note = "FrameLeaves2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[OutsideLedger2752]
+note = "OutsideLedger2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[LivePick2752]
+note = "LivePick2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[JointDefinitions2752]
+note = "JointDefinitions2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[LeafValues2752]
+note = "LeafValues2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[LaterPolynomial2752]
+note = "LaterPolynomial2752.md"
+missing = "Requires original RetainedArithmetic and RetainedDated at 1db8df402"
+
+[DonorMaximum2752]
+note = "DonorMaximum2752.md"
+missing = "Requires original retained donor, dated and arithmetic tables at 1db8df402"
+
+[OutsidePaths2752]
+note = "OutsidePaths2752.md"
+missing = "Requires the frozen OutsideStoredInteriorPacked source"
+
+[OverlapRows2752]
+note = "OverlapRows2752.md"
+missing = "Requires frozen OutsideStoredOverlapUnits and OutsideStoredDepleteWholeTable sources"
+
+[SectionSlices2752]
+note = "SectionSlices2752.md"
+missing = "Requires the original section literals at fea56dd20"
+
+[LogWordReplay2752]
+note = "LogWordReplay2752.md"
+missing = "Requires pinned signer and log replay git objects on the audit branches"
+
+[ProbeExceptions2752]
+note = "ProbeExceptions2752.md"
+missing = "Requires frozen OutsideStored DepleteTable, ExceptionTable and FutureTable"
+
+[SignerFrontier2752]
+note = "SignerFrontier2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[SignerInterior2752]
+note = "SignerInterior2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[FoldImports2752]
+note = "FoldImports2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[HistoryImports2752]
+note = "HistoryImports2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[OffsetImports2752]
+note = "OffsetImports2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[ResidualImports2752]
+note = "ResidualImports2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[TreeInputs2752]
+note = "TreeInputs2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[FoldHeader2752]
+note = "FoldHeader2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[TreeTerms2752]
+note = "TreeTerms2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[TreeGroups2752]
+note = "TreeGroups2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[PolynomialInputs2752]
+note = "PolynomialInputs2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[SeedPrefix2752]
+note = "SeedPrefix2752.md"
+missing = "Requires the integrated source object 07cc29e1e."
+
+[WalkMeasured2752]
+note = "WalkMeasured2752.md"
+missing = "Requires the RoleComparison module report and count inventories."
+
+[OwnerInventory2752]
+note = "OwnerInventory2752.md"
+missing = "Requires the planned module inventory and landing and signer Git objects."
+
+[OwnerCompletenessAudit2752]
+note = "OwnerCompletenessAudit2752.md"
+missing = "Requires the owner and landing trees and planned inventory."
+
+[IssuedRoots2752]
+note = "IssuedRoots2752.md"
+missing = "Requires the RoleComparison module report and count inventory"
+
+[RetainedTablesFront2752]
+note = "RetainedTablesFront2752.md"
+lines = ["pw0_max_bits=276 menus=2938 col_weights=7949 splits420=796 splits266=519 cases=288+324 fronts=38+21"]
 
 [ReaderBinBalance2752]
 note = "ReaderBinBalance2752.md"

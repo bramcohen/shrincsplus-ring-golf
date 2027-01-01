@@ -60,9 +60,9 @@ theorem Via.cells (q : Via l h 0 n d s t) (hn : n ≤ 25)
       have before : slot l d k < slot l (d+1) 0 := by
         cases l <;> simp only [slot,rounds,width] at hk ⊢ <;> omega
       apply rest.frame _ (earlierMark l (slot_lt hd hk) before p hp)
+      unfold awayEnd
       rw [mark_nat l (slot_lt hd hk) p hp]
       have := buf_range l
-      unfold awayEnd
       omega
     · exact ih (c.coeffs hd hn coeffs) ((c.regs .x27 (by decide)).trans ix)
         c.next.digit (by omega)
@@ -109,8 +109,8 @@ theorem All.Built.banks (q : All.Built l h s t)
   refine ⟨q.topBank top,?_,q.bank hf⟩
   cases l with
   | ht2 => exact q.topBank top
-  | ht1 => exact LowerBank.move (l := .ht2) incoming (q.other .ht2 (by decide))
-  | ht0 => exact LowerBank.move (l := .ht1) incoming (q.other .ht1 (by decide))
+  | ht1 => exact LowerBank.move (l := .ht2) incoming (q.other .ht2 (by intro e; cases e))
+  | ht0 => exact LowerBank.move (l := .ht1) incoming (q.other .ht1 (by intro e; cases e))
 
 #print axioms Chain.coeffs
 #print axioms Chain.small

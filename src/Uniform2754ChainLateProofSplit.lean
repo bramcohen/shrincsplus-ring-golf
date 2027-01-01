@@ -1,5 +1,5 @@
-import Uniform2754ChainLateProof
-import Uniform2754ChainRepairPhysicalClasses
+import Uniform2754ChainLateProofCell
+import Uniform2754ChainRepairPhysicalPartition
 import Uniform2754ChainLateProofDefs
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late
 open Finset Contacts Batch Reentry.Uniform2754.HighSource

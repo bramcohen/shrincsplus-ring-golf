@@ -46,7 +46,7 @@ theorem index_at (b : Bounds h s j n) (child : j = 2 ∨ j = 3)
     exact chain
 
 theorem scan_at (hj : j < 128) (node : s.getReg .x8 = framePtr j)
-    (start : saved s = 0) (tag : label s = BitVec.ofNat 64 k.val)
+    (start : Alias29.U2752.LogHeads.Scan.saved s = 0) (tag : label s = BitVec.ofNat 64 k.val)
     (chain : Chain s (cells (headPtr s j) k) xs q) :
     Chain s (selected s) xs q := by
   rw [selected,if_pos start,firstSlot,node,tag,cell_address s hj k]

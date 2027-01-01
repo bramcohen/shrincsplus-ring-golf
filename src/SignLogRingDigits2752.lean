@@ -45,8 +45,8 @@ theorem seq_byte (m n : Mem) (u v i : ℕ) (hi : i < 47) :
   have off : byteOffset (digitAt i) = i%8 := by rw [byteOffset_eq,pos]; omega
   have al : alignToDword (digitAt i) = BitVec.ofNat 64 (5120+8*(i/8)) := by
     apply BitVec.eq_of_toNat_eq
-    rw [alignToDword_toNat, pos, BitVec.toNat_ofNat,
-      Nat.mod_eq_of_lt (by omega : 5120 + 8 * (i / 8) < 2^64)]
+    rw [alignToDword_toNat,pos,BitVec.toNat_ofNat,
+      Nat.mod_eq_of_lt (show 5120+8*(i/8) < 2^64 by omega)]
     omega
   rw [al,off]
   apply BitVec.eq_of_getLsbD_eq

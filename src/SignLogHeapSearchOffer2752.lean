@@ -83,7 +83,7 @@ theorem query_blocks (c : Config) : ∀ q ∈ queries l I h c, q.blocks = 1 := b
     change q ∈ [pairQuery l I H li ri] at m
     rw [List.mem_singleton] at m
     subst m
-    exact ShrincsGolfCandidate.S2795.Wire.mkQuery_blocks _ _ _
+    exact ShrincsGolfCandidate.S2795.Wire.mkQuery_blocks 1 le_rfl _
   | seek | row | resume _ | stopped =>
     intro q m
     exact absurd m (List.not_mem_nil)
@@ -208,4 +208,5 @@ theorem offerSearch (fr : FramedRuns l I h) : Search h p l (Ready l I) := by
     · rw [slots_eq] at ds
       omega
 
+#print axioms query_blocks
 end Alias29.U2752.LogHeap.Logical.Traverse

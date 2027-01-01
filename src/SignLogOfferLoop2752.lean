@@ -52,7 +52,7 @@ def Search (h : Hash) (p : Place) (l : Layer) (I : MachineState → Nat → Nat 
     ∃ u c d left rest, Span h l s u c d (c+d) ∧ c + left ≤ b ∧ d + rest ≤ o ∧
       Transfer s u ∧ pad u = pad s ∧ Stop p l u ∧ (∀ t, Again h l u t → I t left rest)
 
-theorem loop (search : Search h p l I) (start : I s b o) (env : Environment l s)
+theorem loop {s : MachineState} {b o : Nat} (search : Search h p l I) (start : I s b o) (env : Environment l s)
     (pos : 0 < slots s) (small : pad s < 14) :
     ∃ t, Span h l s t (b + slots s) (o + 206 * slots s + reserve s)
       (b + o + 12244 * slots s) ∧ End p l s t := by

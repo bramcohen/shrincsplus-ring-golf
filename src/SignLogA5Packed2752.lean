@@ -131,7 +131,7 @@ private theorem dryPath (shared : Layout image) (typed : Typed s) (h : Hash) :
       t.pc = 0x74ac ∧ t.getReg .x10 ≠ 0 := by
   obtain ⟨l,r,k,p,idx,sig,entry,count,ready,prof,eq⟩ := typed
   have beginRun := dryDispatch shared.dispatch l s h entry.pc entry.ok
-  obtain ⟨u,n,c,body,limit,out⟩ := selected entry
+  obtain ⟨u,n,c,body,limit,out⟩ := Issue.Opening.selected entry
   obtain ⟨w,more,call,values,_,arg⟩ := OwnerCodec.assembled out count ready
   have valid : Signer.PackValid.Valid w.mem idx :=
     Signer.PackValue.fields_valid (values.trans eq)
@@ -151,6 +151,8 @@ private theorem dryPath (shared : Layout image) (typed : Typed s) (h : Hash) :
   have heightBound : height l ≤ 6 := by cases l <;> decide
   refine ⟨_,_,beginRun.trans path,by omega,ret,?_⟩
   exact (show (1 : Word) ≠ 0 by decide)
+
+#print axioms dryPath
 
 variable {h : Hash}
 

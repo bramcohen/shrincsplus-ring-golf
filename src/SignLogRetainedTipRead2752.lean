@@ -38,7 +38,6 @@ open Uniform2752.Digest (Place)
 open Alias29.U2752.LogHeap.Logical.Traverse (treeNumber stepDirection walkHeader maxDepth_eq)
 variable {before out : MachineState} {l : Layer} {m : ℕ}
 open Alias29.U2752.LogHeap.Logical (Heap Inputs TipAt tipLeaf tipAnswerH tipWordsH tipHeaderH)
-open Attached.Route.LowerCall (Tip)
 open Attached.Route.HeadTrail (nonces)
 
 def Retained.tipRead (r : Retained x d w z s i) (l : Layer) (before : MachineState)
@@ -48,10 +47,10 @@ def Retained.tipRead (r : Retained x d w z s i) (l : Layer) (before : MachineSta
   tipLeaf l H = Verifier.DrawEntry.leaf r.a (wireIndex l) ∧
   (∃ b, TipAt l I H b) ∧
   (r.wire.leafNonce (wireIndex l)).val = H.top.recs.length ∧
-  r.tipCell l = Tip.high l (tipAnswerH l I x.h H) ++ (tipAnswerH l I x.h H).extractLsb' 0 64
+  r.tipCell l = Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.high l (tipAnswerH l I x.h H) ++ (tipAnswerH l I x.h H).extractLsb' 0 64
 
 theorem Retained.leafAt (r : Retained x d w z s i) (l : Layer) :
-    Verifier.DrawEntry.leaf r.a (wireIndex l) = row x.p l := by
+    Verifier.DrawEntry.leaf r.a (wireIndex l) = Attached.Route.row x.p l := by
   unfold Verifier.DrawEntry.leaf Verifier.RingDigits.positions
   rw [r.place]
   cases l <;> rfl
@@ -63,7 +62,7 @@ theorem KeptHead.tip (head : KeptHead r) (l : Layer)
   obtain ⟨I,G,st,calls,build,shared,_,tree,arc,_,v,hit,view⟩ := stage.archive
   obtain ⟨H,b,leaf,tip,nonce,value⟩ := arc.selectTip hit view pick
   have nn : nonces r.pr (wireIndex l) = Lower.nonce (r.pr.first (lower l))
-      (Lower.chosen (lower l) (row x.p l) 0 (r.pr.pairs (lower l))) := by cases l <;> rfl
+      (Lower.chosen (lower l) (Attached.Route.row x.p l) 0 (r.pr.pairs (lower l))) := by cases l <;> rfl
   exact ⟨I,H,⟨st,calls,build,shared⟩,BitVec.eq_of_toNat_eq (tree.trans (stage.treeNumberEq r).symm),
     leaf.trans (r.leafAt l).symm,⟨b,tip⟩,
     (head.nonce _).trans ((congrArg BitVec.toNat nn).trans nonce),value⟩

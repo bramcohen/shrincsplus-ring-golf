@@ -63,7 +63,7 @@ theorem Predicts.ordered (P : Predicts l I h o f A) {target : Fin (newCT (parent
     have at0 := again_seek hit same ag sv
     refine ⟨⟨z.H,.seek,L₀⟩,⟨⟨⟨at0,trivial,hit.shape⟩,fun e => by cases e⟩,
       at0.real,links,?_⟩,next,(frame.trans tr'.frame).trans (Signer.Scan.Attached.Route.LowerCall.kept ag.done),
-      (ag.done.frame _ (by unfold Away Outside Unchanged; decide) (by decide)).trans sv,le_rfl⟩
+      (ag.done.frame _ (by unfold Away Signer.Scan.Stores.UpperOffer.Outside Unchanged; decide) (by decide)).trans sv,le_rfl⟩
     change (if z.H.top.cur ≠ 0 then (76 : ℤ) else 18) ≤ 76
     split <;> omega
 

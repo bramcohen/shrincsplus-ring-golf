@@ -11,7 +11,6 @@ set_option maxHeartbeats 2400000
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open Alias29.U2752.Signer.Scan
 open Uniform2752.CountScreen hiding row
-open Verifier (Plain LayerFields Absorb PairsEnd DrawEntry)
 open Verifier.Reference.Selected (PlainRun Filled Columns tipPacket)
 variable {x : Paid} {d w z s i a t : MachineState} {r : Retained x d w z s i}
   {v : Draw.Entry 3} {j : ℕ}
@@ -35,7 +34,7 @@ theorem TopRun.columns (run : TopRun x d a t) (paid : PaidKept x) (head : KeptHe
     obtain ⟨valid,_,len⟩ := got.topStart c
     obtain ⟨es,_,path⟩ := x.topSuffix (j := c.val) c.isLt valid
     rw [len,← run.field paid head got c] at path
-    rw [Plain.start,Plain.digit,dif_pos hj,dif_pos hj,r.topMark lt,head.topTreeZero,r.topIndex]
+    rw [Alias29.U2752.Verifier.Plain.start,Alias29.U2752.Verifier.Plain.digit,dif_pos hj,dif_pos hj,r.topMark lt,head.topTreeZero,r.topIndex]
     exact TopChain.plain (j := c.val) lt path
   · intro b
     let c := Fin.natAdd (layer 3).plain b

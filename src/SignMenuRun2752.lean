@@ -1,4 +1,4 @@
-import LegacyImages2752
+import Images2752
 import SignInitialData
 import SignMenuMiss2752
 import SignMenuCachedRoot

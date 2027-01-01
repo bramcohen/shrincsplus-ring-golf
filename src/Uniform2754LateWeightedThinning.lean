@@ -1,5 +1,5 @@
 import Uniform2754LateWeightedCollapse
-import Uniform2754LateExactPrefixNested
+import Uniform2752LateExactPrefixAll
 
 /-! Apply a common bound for all marked survivor sets of the same size. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

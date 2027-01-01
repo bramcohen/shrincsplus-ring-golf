@@ -43,6 +43,7 @@ namespace SignedRow
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (rows : Member F T a D R → SignedRow Supplier.Var) (Q : ℕ)
+variable [MemberTab (Member F T a D R) D]
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
 
@@ -78,7 +79,7 @@ theorem countedPopulation
     (origin : UpperRows rows Q sites back (fun z => (idx z).1) basis)
     (ev : CacheEvidence rows Q sites back inside (fun z => (idx z).1))
     (links : RankEvidence rows Q sites back inside splitAt perm ψ sd cover r idx hb secret ev)
-    (data : PriorEvidence rows Q sites back inside)
+    (data : IssuedEvidence rows Q sites back inside)
     (ε : ℚ) (size : (Fintype.card {o // ¬ (installedDraw rows Q sites back).usable o} : ℚ) = ε * Fintype.card (carrier rows Q sites)) :
     let π := projection splitAt perm ψ sd cover r idx hb (compute secret)
     let Kc := places π (marked π (clearIssue (runTrial rows Q sites back inside)))

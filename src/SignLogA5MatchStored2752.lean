@@ -7,7 +7,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -45,7 +45,7 @@ theorem Layout.free (l : Layout h A c s) (ptr : s.getReg .x4 = framePtr j)
 theorem Book.equalOld (book : Book A c L s t) (left : s.getReg .x4 = framePtr j)
     (right : t.getReg .x4 = framePtr j) (lo : 1 ≤ j) (hi : j < 2*h.count)
     (lt : i < c j) : equal t a i ↔ equal s a i := by
-  have live : PathWire.Occupied h c s (Lazy.record s j i) := ⟨j,i,lo,hi,lt,rfl⟩
+  have live : PathWire.Occupied h c s (Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.record s j i) := ⟨j,i,lo,hi,lt,rfl⟩
   have same := book.frames.live.label _ live
   rw [book.left.address lo hi lt.le,PathWire.words,PathWire.words] at same
   rw [equal,equal,book.left.oldAddr left lo hi lt.le,book.right.oldAddr right lo hi lt.le]

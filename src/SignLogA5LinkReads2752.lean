@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -26,7 +26,7 @@ def LinkedAt (s u : MachineState) (q : Word) (a : BitVec 32) :=
 theorem committedLink (save : AtSave h t j n) (hi : j < 128)
     (mem : t.mem = (s.setWord32 q a).mem) : LinkedAt s (committed h t) q a := by
   intro z hz
-  have loc := Lazy.frame_nat hi
+  have loc := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat hi
   have off : (4 : Word).toNat = 4 := rfl
   have addr : (alignToDword (t.getReg .x4+4)).toNat < 0x103000 := by
     rw [save.node,alignToDword_toNat,BitVec.toNat_add_of_lt (by omega)]

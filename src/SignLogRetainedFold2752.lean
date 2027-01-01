@@ -25,12 +25,12 @@ open Uniform2752.CountScreen (layer)
 open Uniform2753.CountScreen (Row)
 open Verifier
 open LowerFold (firstIndex padded)
-variable {i : Fin 9} {ys : Ends}
+variable {i : Fin 9} {ys : PairWrite.Ends}
 
 def foldAddr (q : ChainDigit.Address) : FoldRound.Address :=
   ⟨q.layer,q.tree,q.leaf,q.digit⟩
 
-structure FoldAt (q : ChainDigit.Address) (d : ℕ) (ys : Ends) (s : MachineState) : Prop where
+structure FoldAt (q : ChainDigit.Address) (d : ℕ) (ys : PairWrite.Ends) (s : MachineState) : Prop where
   hdr : s.getReg .x30 = HT3.word q.low
   idx : s.getMem 0x2008 = HT3.word q.tree
   earlier : Earlier s d ys

@@ -1,5 +1,6 @@
 import SignLogHeapTraverse2752
 import SignLogTipRun2752
+import SignLowerTipIndex
 
 /-!
 Phase rule 3 of the paid traversal: one tip (cost plan H3, logical side), and the `tip` rule of
@@ -347,6 +348,8 @@ theorem TipAt.keepAway (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
   rw [q,rec_off a.here.active.2 (by omega) (by decide)]
   rfl
 
+#print axioms TipAt.triple
+#print axioms TipAt.ready
 #print axioms TipAt.keepAway
 
 theorem TipAt.keepAt (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)

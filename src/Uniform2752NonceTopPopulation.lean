@@ -86,6 +86,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] [Nonempty R]
     {keys : ProbComp J} (Q : ℕ)
     (rows : Member F T a (domain a Q) R → SignedRow Supplier.Var)
+variable [MemberTab (Member F T a (domain a Q) R) (domain a Q)]
     (rules : RawTable → Coins → BaseRules)
 
 
@@ -96,7 +97,7 @@ theorem scannedPopulation (rep : T.Represents keys)
     ∃ (b : LocalPool (Rows T a (domain a Q) R) (domain a Q) (Q-6) → Half → Half → Tables (domain a Q))
       (u : PoolReadout (installedDraw (scanned Q rows rules) Q (sites a Q) b)
         a (sites a Q) (Replicas (scanned Q rows rules) Q (sites a Q))),
-      PriorEvidence (scanned Q rows rules) Q (sites a Q) b (trials a Q) →
+      IssuedEvidence (scanned Q rows rules) Q (sites a Q) b (trials a Q) →
       PoolBounds (scanInput rows) rules (bank a Q) Q (sites a Q) b (trials a Q) u := by
   obtain ⟨b,u,give⟩ := completePopulation Q (scanInput rows) rules rep room traceOK
   exact ⟨b,u,give (scanOfMembers rows rules (bank a Q) Q (sites a Q) b)⟩

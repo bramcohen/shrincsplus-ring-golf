@@ -42,12 +42,13 @@ namespace SignedRow
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (input : Member F T a D R → MenuSource)
+variable [MemberTab (Member F T a D R) D]
 
 open Uniform2754.Calls.Wire (Ring)
 
 def quarterExam (t : Member F T a D R) (r : Ring) : Prop :=
   let L := initialVector input t
-  let g := extend D ∅ t.val.2.2.1
+  let g := extend D ∅ (MemberTab.tab t)
   ∃ (p : P), L.reads.requests.cache.active p ∧
     ∃ (yes : L.success p) (o : Count.Owner p) (u : Fin 6) (h : 2 ≤ u.val) (i : Count.Rank p u),
       yes.choose.2.2.present o u i ∧
@@ -67,7 +68,7 @@ theorem examinedVisits (hb : Bank.book ⊆ D) (Q : ℕ) :
     LiveVisits (sourceRows (examinedSource input) hb) Q := by
   intro t p active yes o u i mem
   let rows := sourceRows (examinedSource input) hb
-  let g := extend D ∅ t.val.2.2.1
+  let g := extend D ∅ (MemberTab.tab t)
   let d := (compiled rows Q t).menu
   let L := initialVector input t
   let cells := packets p (ordinaryZeros (input t).row.seed g p)

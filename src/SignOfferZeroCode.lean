@@ -1,4 +1,4 @@
-import LegacyImages2752
+import Images2752
 import Alias29StartDiv
 import DrawResidualWords
 import VerificationDrawEstimate

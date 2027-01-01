@@ -45,16 +45,36 @@ theorem advance (f : Cuts h a w pk P D) (i : Fin 3) (next : Pair → Option Publ
     f.edge i
   rw [edge, Option.bind_some]
 
+private theorem dispatch_pass (l : Fin 4) (p : Pair)
+    (v : Uniform2752.CountScreen.Draw.Entry l.val) (next : Children → Option PublicKey)
+    (ok : screen w l (bits h a l p) = some v) :
+    dispatch h a w l p next = next (children h a w l v) := by
+  unfold dispatch
+  rw [ok]
+
+#print axioms dispatch_pass
+
+private theorem compose_cuts
+    (step : Fin 3 → (Pair → Option PublicKey) → Pair → Option PublicKey)
+    (final : Pair → Option PublicKey) (start : Pair)
+    (owner : start = P 0)
+    (edge : ∀ i : Fin 3, ∀ next, step i next (P i.castSucc) = next (P i.succ))
+    (done : final (P 3) = some pk) :
+    step 0 (step 1 (step 2 final)) start = some pk := by
+  rw [owner]
+  have two := (edge 2 final).trans done
+  have one := (edge 1 (step 2 final)).trans two
+  exact (edge 0 (step 1 (step 2 final))).trans one
+
+#print axioms compose_cuts
+
 theorem accepted (f : Cuts h a w pk P D) : candidate h a w pk = some pk := by
-  unfold candidate layers
-  rw [f.owner]
-  have done : last h a w pk (P 3) = some pk := by
-    unfold last dispatch
-    rw [f.pass 3]
-    exact f.root
-  have two := (advance f 2 (last h a w pk)).trans done
-  have one := (advance f 1 (lower h a w 2 (last h a w pk))).trans two
-  exact (advance f 0 (lower h a w 1 (lower h a w 2 (last h a w pk)))).trans one
+  refine compose_cuts (lower h a w) (last h a w pk) (LoadedPath.labels a w h)
+    f.owner (advance f) ?_
+  unfold last
+  exact (dispatch_pass 3 (P 3) (D 3) (fun c =>
+    (PathFull.top h w c.lf c.tree c.leaf c.sibling (Uniform2752.Digest.layout a).2 pk).value)
+    (f.pass 3)).trans f.root
 
 theorem verified (f : Cuts h a w pk P D) (reply : h (msg w.salt.val m) = a.val) :
     (evalWithAnswerFn h (images2752.run .verify (m,pk,Wire.pack w))).output = some () :=

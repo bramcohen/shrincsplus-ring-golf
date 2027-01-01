@@ -23,7 +23,7 @@ variable {x : Paid} {d w z s i a t : MachineState} {r : Retained x d w z s i}
 open Alias29.U2752.LogHeap.Logical.Traverse (stepDirection)
 
 def topPathMod (K : Fin 4) (m : Nat) :=
-  Wire.pathMod K ⟨((start K 4).val + m)%36,Nat.mod_lt _ (by decide)⟩
+  Wire.pathMod K ⟨((Verifier.PathBudget.start K 4).val + m)%36,Nat.mod_lt _ (by decide)⟩
 
 def parentHeader (K : Fin 4) (m i : Nat) : Word :=
   (treeKind 3 ||| (BitVec.ofNat 64 i <<< 16)) |||

@@ -1,5 +1,5 @@
 import Uniform2754PairedHighJoin
-import Uniform2754PairedHighMediumRun
+import Uniform2754PairedHighMediumGen
 import Uniform2754PairedHighMenu
 namespace Alias29.PairLite.Tape.P2M
 open P2 P2Kernel.M

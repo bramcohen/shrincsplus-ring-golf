@@ -69,10 +69,11 @@ def atHash (r : SignedRow V) (h : Hash) : Row V where
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (rows : Member F T a D R → SignedRow V)
+variable [MemberTab (Member F T a D R) D]
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (n : ℕ) (back : LocalPool (Rows T a D R) D n → Half → Half → Tables D)
 
-def prepare (u : Member F T a D R) := (rows u).atHash (extend D ∅ u.val.2.2.1)
+def prepare (u : Member F T a D R) := (rows u).atHash (extend D ∅ (MemberTab.tab u))
 
 abbrev plan := (source (prepare rows)).template sites
 abbrev draw := (plan rows sites).expanded n back
@@ -100,7 +101,7 @@ theorem signingMatch {w : Trial Empty}
     (msgMem : ∀ u m, msg u m ∈ D)
     (active : w.kept = (rows (member rows sites n back ω)).menu.active) :
     let u := member rows sites n back ω
-    (rows u).signing.Match (rows u).menu (extend D ∅ u.val.2.2.1) w
+    (rows u).signing.Match (rows u).menu (extend D ∅ (MemberTab.tab u)) w
       (draw rows sites n back) ω i j (rows u).seed :=
   ⟨grid,attachedExpanded (prepare rows) sites n back ω i j,
     salt rows sites n back ω i j,saltMem,msgMem,active⟩

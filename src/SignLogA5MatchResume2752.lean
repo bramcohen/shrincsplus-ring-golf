@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -48,7 +48,7 @@ theorem WriteAt.packed (d : WriteAt h A c j s u a m p) :
     u.getMem (framePtr j+24) = s.getMem (framePtr j+24) := by
   have := width h
   have := d.hi
-  have frame := Lazy.frame_nat (j := j) (by omega)
+  have frame := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat (j := j) (by omega)
   have val : (24 : Word).toNat = 24 := rfl
   have eq : (framePtr j+24).toNat = 0x101000+64*j+24 := by
     rw [BitVec.toNat_add_of_lt (by omega)]
@@ -57,16 +57,16 @@ theorem WriteAt.packed (d : WriteAt h A c j s u a m p) :
 
 theorem drawnBump (lo : 1 < j) (old : Drawn c j n) : Drawn (bump c j 1) j n := by
   constructor
-  · rw [bump,if_neg (by unfold Lazy.source; omega),old.fromCount]
-  · rw [bump,if_neg (by unfold Lazy.peer; omega),old.otherCount]
+  · rw [bump,if_neg (by unfold Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.source; omega),old.fromCount]
+  · rw [bump,if_neg (by unfold Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.peer; omega),old.otherCount]
 
 structure Returned (h : Height) (A c : ℕ → ℕ) (s u : MachineState) (j n k : ℕ) : Prop where
   active : Active h u (bump c j 1)
   space : Spacing h u
   pc : u.pc = loc h.seek 18
   ptr : u.getReg .x4 = framePtr j
-  row : Lazy.Row u j n k
-  saved : word u (framePtr j) 28 = Lazy.partner u j n k
+  row : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row u j n k
+  saved : word u (framePtr j) 28 = Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.partner u j n k
   update : Update s u j 1
   copy : KeptCopy s u
   tree : u.getMem 0x2008 = s.getMem 0x2008
@@ -75,7 +75,7 @@ structure Returned (h : Height) (A c : ℕ → ℕ) (s u : MachineState) (j n k 
 
 theorem WriteAt.returned (d : WriteAt h A c j s u a m p) (before : Active h s c)
     (space : Spacing h s) (pc : u.pc = loc h.seek 18) (draw : Drawn c j n)
-    (row : Lazy.Row b j n k) (hit : Lazy.Hit h (Deep.linked h b) s j n k r) :
+    (row : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row b j n k) (hit : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Hit h (Deep.linked h b) s j n k r) :
     Returned h A c s u j n (k+r+1) := by
   have := width h
   have := d.hi
@@ -87,7 +87,7 @@ theorem WriteAt.returned (d : WriteAt h A c j s u a m p) (before : Active h s c)
   · rw [word,show alignToDword (BitVec.ofNat 64 24) = 24 from rfl,d.packed]
     exact saved.1.step
   · rw [word,show alignToDword (BitVec.ofNat 64 28) = 24 from rfl,d.packed,
-      Lazy.partner,Lazy.record,d.update.first (by unfold Lazy.peer; omega)]
+      Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.partner,Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.record,d.update.first (by unfold Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.peer; omega)]
     exact saved.2
 
 #print axioms WriteAt.active

@@ -14,8 +14,7 @@ endpoints use Issue.end_unique", the miss case).
   `Row.stopped_zero_trace` with the empty list.
 * `miss_end`: from the heap search's miss label (`LogHeads.missPC l`), with the control word
   `x3 = 0xb2000` and the return word `[0xb2000] = resultPC l`, seven steps with no request reach
-  a state at the failure label `Attached.missPC l`, an endpoint of `stop l`; the stack register
-  and all memory are kept.
+  the endpoint `SignerLog.Scan.TargetStages.missPC l` of `stop l` and preserve register `x2`.
 * `miss_complete`: a prefix `s → t` with list `qs` ending at the miss label extends to a prefix
   `s → z` of length `n + 7` with the same list, ending at that endpoint.
 * `miss_unique`: two such complete runs from one state under one hash have the same end
@@ -136,43 +135,46 @@ variable {l : Layer} {h : Hash} {s t : MachineState}
 
 theorem miss_end (h : Hash) (pc : t.pc = LogHeads.missPC l) (ctrl : t.getReg .x3 = 0xb2000)
     (ra : t.getMem 0xb2000 = resultPC l) :
-    ∃ z, Prefix SignerLog.image h (stop l) t z 7 ∧ TracePrefix h (stop l) t z 7 [] ∧
-      Endpoint SignerLog.image (stop l) z ∧ z.pc = Signer.Scan.Attached.missPC l ∧
+    ∃ z, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) t z 7 ∧ TracePrefix h (SignerLog.Scan.TargetStages.stop l) t z 7 [] ∧
+      Endpoint SignerLog.image (SignerLog.Scan.TargetStages.stop l) z ∧ z.pc = SignerLog.Scan.TargetStages.missPC l ∧
       z.getReg .x2 = t.getReg .x2 := by
   obtain ⟨u,p1,t1,upc,ux10,ux2,_⟩ :=
     SignerLog.Scan.Offers.miss (l := l) h (pc.trans (missPC_eq l)) ctrl ra
   have caller : u.pc = (SignerLog.Scan.lowerRow l).caller := upc.trans (by cases l <;> rfl)
   obtain ⟨z,p2,t2,zpc,zx2,_⟩ :=
     SignerLog.Refusal.Row.stopped_zero_trace h (SignerLog.Scan.lowerRow l) u caller ux10
-  have te : (SignerLog.Scan.lowerRow l).test = stop l := by cases l <;> rfl
+  have te : (SignerLog.Scan.lowerRow l).test = SignerLog.Scan.TargetStages.stop l := by cases l <;> rfl
   rw [te] at p2 t2
-  have miss : z.pc = Signer.Scan.Attached.missPC l := zpc.trans (by cases l <;> rfl)
+  have miss : z.pc = SignerLog.Scan.TargetStages.missPC l := zpc.trans (by cases l <;> rfl)
   refine ⟨z,p1.trans p2,?_,.inl (.inr (.inl miss)),miss,zx2.trans ux2⟩
   have := t1.trans t2
   simpa using this
 
-theorem miss_complete {n : ℕ} {qs : List Query} (pre : Prefix SignerLog.image h (stop l) s t n)
-    (tr : TracePrefix h (stop l) s t n qs) (pc : t.pc = LogHeads.missPC l)
+theorem miss_complete {n : ℕ} {qs : List Query} (pre : Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t n)
+    (tr : TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t n qs) (pc : t.pc = LogHeads.missPC l)
     (ctrl : t.getReg .x3 = 0xb2000) (ra : t.getMem 0xb2000 = resultPC l) :
-    ∃ z, Prefix SignerLog.image h (stop l) s z (n + 7) ∧ TracePrefix h (stop l) s z (n + 7) qs ∧
-      Endpoint SignerLog.image (stop l) z ∧ z.pc = Signer.Scan.Attached.missPC l := by
+    ∃ z, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s z (n + 7) ∧ TracePrefix h (SignerLog.Scan.TargetStages.stop l) s z (n + 7) qs ∧
+      Endpoint SignerLog.image (SignerLog.Scan.TargetStages.stop l) z ∧ z.pc = SignerLog.Scan.TargetStages.missPC l := by
   obtain ⟨z,p,q,e,zpc,_⟩ := miss_end (l := l) h pc ctrl ra
   have := tr.trans q
   rw [List.append_nil] at this
   exact ⟨z,pre.trans p,this,e,zpc⟩
 
 theorem miss_unique {t₁ t₂ : MachineState} {n₁ n₂ : ℕ} {qs₁ qs₂ : List Query}
-    (pre₁ : Prefix SignerLog.image h (stop l) s t₁ n₁) (tr₁ : TracePrefix h (stop l) s t₁ n₁ qs₁)
+    (pre₁ : Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t₁ n₁) (tr₁ : TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t₁ n₁ qs₁)
     (pc₁ : t₁.pc = LogHeads.missPC l) (ctrl₁ : t₁.getReg .x3 = 0xb2000)
     (ra₁ : t₁.getMem 0xb2000 = resultPC l)
-    (pre₂ : Prefix SignerLog.image h (stop l) s t₂ n₂) (tr₂ : TracePrefix h (stop l) s t₂ n₂ qs₂)
+    (pre₂ : Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t₂ n₂) (tr₂ : TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t₂ n₂ qs₂)
     (pc₂ : t₂.pc = LogHeads.missPC l) (ctrl₂ : t₂.getReg .x3 = 0xb2000)
     (ra₂ : t₂.getMem 0xb2000 = resultPC l) :
-    ∃ z, Prefix SignerLog.image h (stop l) s z (n₁ + 7) ∧ TracePrefix h (stop l) s z (n₁ + 7) qs₁ ∧
-      Endpoint SignerLog.image (stop l) z ∧ n₁ = n₂ ∧ qs₁ = qs₂ := by
+    ∃ z, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s z (n₁ + 7) ∧ TracePrefix h (SignerLog.Scan.TargetStages.stop l) s z (n₁ + 7) qs₁ ∧
+      Endpoint SignerLog.image (SignerLog.Scan.TargetStages.stop l) z ∧ n₁ = n₂ ∧ qs₁ = qs₂ := by
   obtain ⟨z₁,p₁,q₁,e₁,_⟩ := miss_complete pre₁ tr₁ pc₁ ctrl₁ ra₁
   obtain ⟨z₂,p₂,q₂,e₂,_⟩ := miss_complete pre₂ tr₂ pc₂ ctrl₂ ra₂
   obtain ⟨_,len,lst⟩ := SignerLog.Scan.TargetStages.Issue.end_unique p₁ e₁ p₂ e₂ q₁ q₂
   exact ⟨z₁,p₁,q₁,e₁,by omega,lst⟩
 
+#print axioms miss_end
+#print axioms miss_complete
+#print axioms miss_unique
 end Alias29.U2752.LogHeap.Logical

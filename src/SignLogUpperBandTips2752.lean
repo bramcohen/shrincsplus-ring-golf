@@ -30,7 +30,7 @@ variable {lo hi b f g u₁ v₁ u₂ v₂ : ℕ}
 open UpperModel (plain deep shallow block htZero htOne htTwo numberZero numberOne numberTwo)
 
 def plainBand : Band .ht0 9 0 0 512 single where
-  name j _ high := plain j (Nat.zero_le _) (by simpa [block] using high)
+  name j _ high := plain j (Nat.zero_le _) (by simpa [UpperModel.block] using high)
   ok j _ high := by
     apply models_single (site := ⟨j,by omega⟩)
     · change 512 ≤ 512+j
@@ -44,7 +44,7 @@ def plainBand : Band .ht0 9 0 0 512 single where
     · rfl
 
 def doubleBand : Band .ht2 9 0 0 512 (double 8) where
-  name j _ high := deep (Nat.le_refl 8) j (Nat.zero_le _) (by simp [block]; omega)
+  name j _ high := deep (Nat.le_refl 8) j (Nat.zero_le _) (by simp [UpperModel.block]; omega)
   ok j _ high := by
     apply models_double (site := ⟨j,by omega⟩) (Nat.le_refl 8) (by decide)
     · change 512 ≤ 512+j
@@ -58,7 +58,7 @@ def doubleBand : Band .ht2 9 0 0 512 (double 8) where
     · decide
 
 def deepBand : Band .ht1 10 0 0 960 (double 3) where
-  name j _ high := deep (by decide : 3 ≤ 8) j (Nat.zero_le _) (by simpa [block] using high)
+  name j _ high := deep (by decide : 3 ≤ 8) j (Nat.zero_le _) (by simpa [UpperModel.block] using high)
   ok j _ high := by
     apply models_double (site := ⟨j,by omega⟩) (by decide : 3 ≤ 8) (by decide)
     · change 992 ≤ 1024+j
@@ -72,7 +72,7 @@ def deepBand : Band .ht1 10 0 0 960 (double 3) where
     · decide
 
 def shallowBand : Band .ht1 9 1 480 512 (double 3) where
-  name j low high := shallow j (by unfold block; omega) (by unfold block; omega)
+  name j low high := shallow j (by unfold UpperModel.block; omega) (by unfold UpperModel.block; omega)
   ok j low high := by
     apply models_double (site := ⟨j+480,by omega⟩) (by decide : 3 ≤ 8) (by decide)
     · change 992 ≤ 512+j

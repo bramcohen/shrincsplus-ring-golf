@@ -104,7 +104,7 @@ theorem draw_calls (h : Hash) (pc : s.pc = 7464) (a : NodeAt s (start k 0) dir t
   refine ⟨v,⟨t,t,c,hand,out⟩,?_,?_⟩
   · rw [pair_eq sig _ index current] at out
     exact out.toPairAt
-  · simpa only [List.append_nil] using run.trans (steps_calls h (read.trans setup))
+  · simpa only [List.append_nil,repeats] using run.trans (steps_calls h (read.trans setup))
 
 def ownerCalls (a : Accepted) (w : Wire.Sig2752 (profileIndex a)) (h : Hash) :=
   OwnerRoot.request (RootWords.payload a w h) ::

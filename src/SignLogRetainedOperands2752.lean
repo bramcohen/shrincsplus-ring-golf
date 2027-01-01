@@ -25,7 +25,7 @@ open Uniform2752.CountScreen (layer)
 open Uniform2753.CountScreen (Row)
 open Verifier
 open LowerFold (firstIndex padded)
-variable {i : Fin 9} {ys : Ends}
+variable {i : Fin 9} {ys : PairWrite.Ends}
 
 def maskOf (X : Node) (T : FoldRound.Pair) : Word :=
   HT3.word (FoldRound.high X + 2*FoldRound.high T.1 + 4*FoldRound.high T.2)
@@ -43,7 +43,7 @@ structure OperandRead (w : MachineState) (X : Node) (T : FoldRound.Pair) : Prop 
   right0 : w.getMem 0x2030 = T.2.extractLsb' 0 64
   right1 : w.getMem 0x2038 = T.2.extractLsb' 64 64
 
-def Earlier (s : MachineState) (d : ℕ) (ys : Ends) : Prop :=
+def Earlier (s : MachineState) (d : ℕ) (ys : PairWrite.Ends) : Prop :=
   ∀ j, j < d → EndRead s j (ys j)
 
 theorem readPair (a : live s X) (p : Earlier s d ys) (fold : LowerLeaf.Folded l j s t)

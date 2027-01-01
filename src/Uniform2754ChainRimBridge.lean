@@ -1,5 +1,5 @@
 import Uniform2754OrdinaryHistoryProbeOwnerFlat
-import Uniform2754RimArithmeticEndExact78
+import Uniform2754RimArithmeticEndExact78Share2752
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 open Pool Signed Reentry.Uniform2754.HighSource.Rolling RimArithmetic
 set_option maxHeartbeats 2000000

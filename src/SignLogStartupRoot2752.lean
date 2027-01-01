@@ -28,6 +28,17 @@ theorem cached_common (sk : SecretKey) : QAll common (cached scanFull sk) :=
   qall_bind _ _ _ (qall_leaves_common sk) fun _ =>
     qall_map _ _ _ (scan_queries scan_common _)
 
+attribute [local irreducible] root
+
+theorem root_calls_common (h : Hash) (sk : SecretKey) :
+    ∀ q ∈ calls h (root scanFull sk), common q := by
+  have transfer {α : Type} (p : OracleComp HashSpec α) (hp : QAll common p) :
+      ∀ q ∈ calls h p, common q :=
+    fun q hq => footprint_of_qall common p hp q (calls_subset_footprint h p q hq)
+  exact transfer (root scanFull sk) (root_common sk)
+
+#print axioms root_calls_common
+
 variable {sk : SecretKey} {m : Message} {h : Hash} {v : MachineState}
 
 theorem started_of_trace (s : MachineState)
@@ -38,7 +49,7 @@ theorem started_of_trace (s : MachineState)
   intro q hq
   rcases trace q hq with rfl | hroot
   · exact common_seed s
-  · exact footprint_of_qall _ _ (root_common sk) q (calls_subset_footprint h _ _ hroot)
+  · exact root_calls_common h sk q hroot
 
 theorem started_of_footprint (s : MachineState)
     (trace : ∀ q ∈ calls h (startup sk m),
@@ -48,7 +59,7 @@ theorem started_of_footprint (s : MachineState)
   intro q hq
   rcases trace q hq with rfl | hroot
   · exact common_seed s
-  · exact footprint_of_qall _ _ (root_common sk) q hroot
+  · exact footprint_of_qall common (root scanFull sk) (root_common sk) q hroot
 
 #print axioms scan_common
 #print axioms root_common

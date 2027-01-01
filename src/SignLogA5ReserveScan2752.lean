@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -63,7 +63,7 @@ theorem ScanBalance.empty (pay : ScanBalance A c L s j n k B)
 theorem ScanBalance.hit (pay : ScanBalance A c L s j n k B)
     (lo : 1 < j) (hi : j < h.count) (a : Update s u j 0)
     (l : Layout h A c u) (draw : Drawn c j n)
-    (row : Lazy.Row u j n (k+r+1)) (ptr : word u (framePtr j) 28 = Lazy.partner u j n (k+r+1)) :
+    (row : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row u j n (k+r+1)) (ptr : word u (framePtr j) 28 = Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.partner u j n (k+r+1)) :
     (rank A c L u j - 40) + (28 + Deep.price n k (some r)) ≤ B := by
   have eq := pay.after a lo hi
   have seen := row.seen
@@ -74,8 +74,8 @@ theorem ScanBalance.hit (pay : ScanBalance A c L s j n k B)
 
 theorem sameOwed (l : Layout h A c s) (next : Layout h A (bump c j 1) u)
     (lo : 1 < j) (hi : j < h.count) (draw : Drawn c j n)
-    (a : Lazy.Row s j n k) (ptr : word s (framePtr j) 28 = Lazy.partner s j n k)
-    (b : Lazy.Row u j n k) (saved : word u (framePtr j) 28 = Lazy.partner u j n k) :
+    (a : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k) (ptr : word s (framePtr j) 28 = Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.partner s j n k)
+    (b : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row u j n k) (saved : word u (framePtr j) 28 = Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.partner u j n k) :
     owed A u j = owed A s j := by
   have d := drawnBump lo draw
   rw [paused l lo hi draw a.seen (pauseRow l hi draw a ptr),

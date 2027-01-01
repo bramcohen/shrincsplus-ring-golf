@@ -16,7 +16,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (bump beginAt endAt limitAt)
 open Signer.OwnerTip (w read small)
 open WordMem
@@ -24,7 +24,6 @@ variable {h : Height} {s t u : MachineState} {A c d f : ℕ → ℕ}
   {j i k b : ℕ} {B : (ℕ → ℕ) → MachineState → ℕ → ℕ → Prop}
 open Uniform2752.Digest (Place)
 open Stores.Owner.Heap (Drawn baseAt)
-open Signer (OwnerMenu OwnerTip)
 open OwnerMatched (request)
 variable {p : Place} {oracle : Hash} {v a z : MachineState} {m n r : ℕ}
 
@@ -38,7 +37,7 @@ def OwnerBorn (oracle : Hash) (p : Place) (h : Height) (A : ℕ → ℕ)
         HT3.Matched.Table s (c j) m ∧ TopHash.slot s = w (A j+32*i) ∧
         HT3.Matched.Record s v (oracle (request s)) m ∧ RowCopy v u (A j+32*i)) ∨
      (h.count ≤ j ∧ Layout h A c s ∧ AtTip h c s j ∧ OfferAt p s ∧ Stores.Menu.High s now ∧
-      Cache.RootAt oracle L s u now h.tip (baseAt j) (A j) i))
+      Cache.RootAt oracle L s u now h.tip (Stores.Owner.Heap.baseAt j) (A j) i))
 
 structure Origins (x : Paid) (h : Height) (A c : ℕ → ℕ) (L : Finset (Cache.Slot h))
     (s : MachineState) : Prop where
@@ -81,7 +80,7 @@ theorem Origins.same (o : Origins x h A c L s) (l : Layout h A c s)
 theorem Origins.tip {oracle : Hash}
     (o : Origins x h A c L s) (l : Layout h A c s)
     (leaf : h.count ≤ j) (hi : j < 2*h.count) (cut : AtTip h c s j)
-    (pos : OfferAt x.p s) (out : Append.BornExtendedFor x.h oracle x.p L M s t u v h.tip (baseAt j) (A j) (c j)) :
+    (pos : OfferAt x.p s) (out : Append.BornExtendedFor x.h oracle x.p L M s t u v h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j)) :
     Origins x h A (bump c j 1) M u := by
   obtain ⟨z,y,back,done,result,_⟩ := out.birth.root.history
   have := Stores.Owner.Heap.width h

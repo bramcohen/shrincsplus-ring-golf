@@ -52,6 +52,7 @@ namespace SignedRow
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (rows : Member F T a D R → SignedRow Supplier.Var)
+variable [MemberTab (Member F T a D R) D]
     (rules : RawTable → Coins → BaseRules)
     (hb : Bank.book ⊆ D) (Q : ℕ)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)

@@ -7,7 +7,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.OwnerTip
-open Signer (OwnerMenu OwnerTip)
 open WordMem
 set_option autoImplicit false
 set_option maxRecDepth 24000
@@ -16,7 +15,7 @@ set_option maxHeartbeats 2500000
 variable {s t u v : MachineState} {p lo hi : Word} {a b n k f : Nat} {im : Image}
 
 open Alias29.U2752.Signer.Scan.Stores
-open OwnerMenu
+open Alias29.U2752.Signer.OwnerMenu
 open Cache (Slot Paired addrOf credit)
 open Uniform2752.Digest (Place)
 variable {q : Hash} {h : Owner.Height} {L M : Finset (Slot h)} {d : Place}

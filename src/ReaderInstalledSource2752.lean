@@ -58,25 +58,26 @@ theorem Attached.full {d : Menu V} {S : Loc → BitVec 256} {h : Hash}
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary CappedWriter.size} {D : Finset Query} {R : Type}
     (rows : Member F T a D R → Row V)
+variable [MemberTab (Member F T a D R) D]
 
 def source : GenuineSource F T a D R Empty V where
-  recordAt u := (rows u).menu.ordinary (rows u).seed (extend D ∅ u.val.2.2.1)
+  recordAt u := (rows u).menu.ordinary (rows u).seed (extend D ∅ (MemberTab.tab u))
   seedAt u := (rows u).seed
   saltAt u := (rows u).salt
   tree u := (rows u).tree
   labels _ x := nomatch x.1
 
 theorem agree (u : Member F T a D R) :
-    (fun q : D => ((source rows).recordAt u).Δ.bg q.val) = u.val.2.2.1 := by
+    (fun q : D => ((source rows).recordAt u).Δ.bg q.val) = (MemberTab.tab u) := by
   funext q
-  change extend D ∅ u.val.2.2.1 q.val = _
+  change extend D ∅ (MemberTab.tab u) q.val = _
   simp only [extend,dif_pos q.property]
   rfl
 
 variable (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
 
 theorem attached (u : Member F T a D R) (i j : Half) :
-    Attached (rows u).menu (rows u).seed (extend D ∅ u.val.2.2.1) (key i j)
+    Attached (rows u).menu (rows u).seed (extend D ∅ (MemberTab.tab u)) (key i j)
       (((source rows).template sites).gate u i j) := by
   refine ⟨rfl,rfl,rfl,rfl,rfl,?_⟩
   intro q g c e y
@@ -89,7 +90,7 @@ variable [Fintype R] (n : ℕ)
 theorem attachedExpanded
     (ω : {o // (((source rows).template sites).expanded n back).usable o}) (i j : Half) :
     let t := (((source rows).template sites).link n).symm ω
-    Attached (rows t.1).menu (rows t.1).seed (extend D ∅ t.1.val.2.2.1) (key i j)
+    Attached (rows t.1).menu (rows t.1).seed (extend D ∅ (MemberTab.tab t.1)) (key i j)
       ((((source rows).template sites).expanded n back).gate ω i j) := by
   let P := (source rows).template sites
   let t := (P.link n).symm ω

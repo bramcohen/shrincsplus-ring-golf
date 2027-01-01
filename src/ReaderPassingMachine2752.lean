@@ -29,7 +29,6 @@ attribute [local irreducible] msg
 
 variable {h : Hash} {sk : SecretKey} {m : Message} {pk : PublicKey} {pg : Programs size}
     {d : Decoded h m} {es : History size} {need : Query → Prop}
-    {P : Point} {xs : List Answer} {y : Answer} {E : Prop}
 open _root_.Alias29.U2752 (images2752)
 open _root_.Alias29.U2752.Verifier.Reference (passing passing_list)
 

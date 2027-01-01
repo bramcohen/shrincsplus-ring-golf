@@ -1,6 +1,7 @@
 import SignLogA5QuarterSlices2752
 
-/-! Read common degree bytes and both row operands. See SignLogA5Quarter2752.md. -/
+/-! Read both row operands and bound the degree bytes of the second state.
+See SignLogA5Quarter2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -34,8 +35,8 @@ theorem MenuData.move (f : MenuData h s t) (l : KeptCopy s u) (r : KeptCopy t v)
   · exact f.degrees.keep (r.inputs 5120 (by decide))
 
 theorem loadsOfLabels (h : Height) (labels : SameLabels h.value.toNat s t) (ho : o < h.count) (hi : i < 2) (hj : j < 2) :
-    load t (row o i j) = load s (row o i j) ∧
-    load t (row o i j + 32) = load s (row o i j + 32) := by
+    load t (Signer.MenuMiss.row o i j) = load s (Signer.MenuMiss.row o i j) ∧
+    load t (Signer.MenuMiss.row o i j + 32) = load s (Signer.MenuMiss.row o i j + 32) := by
   have atIndex (m : ℕ) (hm : m < 8*h.count) :
       load t (Row2.dst .labels m) = load s (Row2.dst .labels m) := by
     have eq := labels m hm
@@ -48,12 +49,12 @@ theorem loadsOfLabels (h : Height) (labels : SameLabels h.value.toNat s t) (ho :
       show t.getMem (Row2.dst .labels m+16) = s.getMem (Row2.dst .labels m+16)
         from eq 16 (.inr (.inr rfl))]
   let m := 2*(4*o+2*i+j)
-  have left : row o i j = Row2.dst .labels m := by
-    unfold row Signer.MenuMiss.w Row2.dst Row2.word
+  have left : Signer.MenuMiss.row o i j = Row2.dst .labels m := by
+    unfold Signer.MenuMiss.row Signer.MenuMiss.w Row2.dst Row2.word
     congr 1
     unfold m
     omega
-  have right : row o i j + 32 = Row2.dst .labels (m+1) := by
+  have right : Signer.MenuMiss.row o i j + 32 = Row2.dst .labels (m+1) := by
     change Signer.MenuMiss.w _ + Signer.MenuMiss.w 32 = _
     rw [Signer.MenuMiss.add,Row2.dst]
     unfold Signer.MenuMiss.w Row2.word

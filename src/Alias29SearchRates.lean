@@ -1,4 +1,4 @@
-import Alias29SearchCost
+import Alias29SearchRows
 import Alias29Powers
 
 /-! Real interpretation of the evaluator power checks. Power lemmas

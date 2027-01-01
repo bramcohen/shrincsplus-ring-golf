@@ -1,5 +1,5 @@
 import Uniform2754RimArithmeticStream
-import Uniform2754RimArithmeticScaleStreamBank
+import Uniform2754RimArithmeticScaleJobInterface2752
 import Uniform2754RimArithmeticCubic
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool
 set_option maxRecDepth 18000

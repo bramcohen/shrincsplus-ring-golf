@@ -68,12 +68,13 @@ theorem from_counts {prev : MachineState} (built : Signer.Counts.Done prev s)
   have record : Stored u p := by
     apply keep_tokens tokens
     intro q lo hi
-    exact (ready.frame q (by omega) (by omega) (by omega)).trans (keep q (by omega))
+    exact (ready.frame q (by omega) (by rintro rfl; exact absurd hi (by decide))
+      (by rintro rfl; exact absurd hi (by decide))).trans (keep q (by omega))
   have here : SignerLog.Scan.CapBootRange.Inside s :=
     SignerLog.Scan.CapBootRange.start (by rw [d.pc]; decide)
-  obtain ⟨prefix,trace⟩ := (SignerLog.Scan.CapBootRange.ordinary here run).sound h
+  obtain ⟨pathRun,trace⟩ := (SignerLog.Scan.CapBootRange.ordinary here run).sound h
   obtain ⟨last,calls⟩ := seed_span pc base pre h
-  refine ⟨u,prefix.trans last,trace.trans calls,
+  refine ⟨u,pathRun.trans last,trace.trans calls,
     ⟨ready.pc,ready.state,ix,paid,log,ready.bitmap pre.bitmap,ready.saved pre.limits,
       ready.table pre.table,record,identity,data,high,low,
       allCounts.from_rows built narrow (fun x hx => ready.high x (by omega))⟩,?_⟩
@@ -97,14 +98,14 @@ theorem from_choice {input : ShrincsGolf.Input sub.sizes .sign} (h : Hash)
   have data : SavedPath.Data tree s :=
     ⟨saved,(PathData.loaded input).transfer fun x lo _ =>
       counts.frame x (.inr (.inr (by omega)))⟩
-  obtain ⟨u,prefix,trace,out,kept⟩ := from_counts built counts (BeforeSeed.initial input)
+  obtain ⟨u,pathRun,trace,out,kept⟩ := from_counts built counts (BeforeSeed.initial input)
     ((frame LOG (by decide)).trans zero) data
     (fun x hx => (frame x (.inl (by rcases hx with rfl|rfl <;> decide))).trans (words x hx))
     tokens pair (fun x lo hi => (frame x (.inr (by omega))).trans (span x lo hi)) h
   have here : SignerLog.Scan.CapBootRange.Inside (tree.setPC 0x1018) :=
     SignerLog.Scan.CapBootRange.start (by change SignerLog.Scan.CapBootRange.body 0x1018 = true; decide)
   obtain ⟨first,quiet⟩ := (SignerLog.Scan.CapBootRange.ordinary here run).sound h
-  exact ⟨u,j,cap,first.trans prefix,quiet.trans trace,out,kept⟩
+  exact ⟨u,j,cap,first.trans pathRun,quiet.trans trace,out,kept⟩
 
 #print axioms from_counts
 #print axioms from_choice

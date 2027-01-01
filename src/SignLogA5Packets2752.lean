@@ -104,8 +104,9 @@ theorem phaseAllowed (p : Place) (l : Layer) (I : Inputs) (h : Hash)
       | ht0 => cases rest
       | ht1 | ht2 =>
         rw [extraH,List.mem_singleton] at rest
-        subst q
-        exact again _
+        · subst q
+          exact again _
+        · intro e; cases e
   | matched li ri =>
     change MatchAt l I H s li ri at real
     intro q mem

@@ -29,8 +29,10 @@ theorem Preserves.frame (f : ∀ q : Word, 8192 ≤ q.toNat → q.toNat < 9700 �
     simp only [cell,w,BitVec.toNat_ofNat]
     omega
   unfold Bounded fits
-  rw [f _ (by rw [BitVec.toNat_add]; omega) (by rw [BitVec.toNat_add]; omega),
-    f (cell k + 8) (by rw [BitVec.toNat_add]; omega) (by rw [BitVec.toNat_add]; omega),
+  rw [f (cell k + 16) (by rw [BitVec.toNat_add,show (16 : Word).toNat = 16 by rfl]; omega)
+      (by rw [BitVec.toNat_add,show (16 : Word).toNat = 16 by rfl]; omega),
+    f (cell k + 8) (by rw [BitVec.toNat_add,show (8 : Word).toNat = 8 by rfl]; omega)
+      (by rw [BitVec.toNat_add,show (8 : Word).toNat = 8 by rfl]; omega),
     f (cell k) base.1 (by omega)]
   exact old
 
@@ -56,7 +58,9 @@ theorem Marked.bounded (m : Marked s t p a) (dest : p = cell j) (hj : j ≤ 46)
       rw [m.memory,if_pos yes]
       apply paintedAt <;> rcases hx with rfl|rfl|rfl <;> intro e <;>
         have h := congrArg BitVec.toNat e <;>
-        simp only [cell,w,BitVec.toNat_add,BitVec.toNat_ofNat] at h <;> omega
+        simp only [cell,w,BitVec.toNat_add,BitVec.toNat_ofNat,
+          show (0 : Word).toNat = 0 by rfl,show (8 : Word).toNat = 8 by rfl,
+          show (16 : Word).toNat = 16 by rfl] at h <;> omega
     unfold Bounded fits
     rw [off (cell k+16) (.inr (.inr rfl)),off (cell k+8) (.inr (.inl rfl)),
       off (cell k) (.inl (by simp))]

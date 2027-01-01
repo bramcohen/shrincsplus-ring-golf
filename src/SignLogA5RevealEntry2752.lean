@@ -63,12 +63,12 @@ private theorem advanceCall (h : Hash) {m : MachineState} {prev : Layer}
   have go : ¬ stop l m := by
     rw [stop,pc]
     rcases next with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide
-  have prefix : Prefix image h (stop l) m t 4 :=
+  have preRun : Prefix image h (stop l) m t 4 :=
     PathWindow.reveal_prefix (fun _ hi => PathWindow.avoid hi l) here go steps
   have toTree : Attached.TreeCall l (shift l) m t := by
     rcases next with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> exact call
   obtain ⟨atPc,link,index,pad⟩ := toTree
-  refine ⟨t,⟨prefix,ordinaryTrace prefix (Direct.transport reveal_valid here steps),
+  refine ⟨t,⟨preRun,ordinaryTrace preRun (Direct.transport reveal_valid here steps),
     atPc,link,stack,tree.trans index.symm,?_,pad⟩,keep⟩
   rw [seed,seedWords,seedWords,keep 24 (by decide),keep 16 (by decide)]
 
@@ -104,6 +104,7 @@ theorem SameCall.build {m : MachineState} (call : SameCall h l s m t n)
   obtain ⟨i,path,tr,lim⟩ := right.path
   exact ⟨b,z,qs,I,left,right,allowed,lhs,rhs,i,call.path.trans path,call.trace.trans tr,lim⟩
 
+#print axioms advanceCall
 #print axioms ordinaryTrace
 #print axioms Entry.revealCall
 #print axioms SameCall.build

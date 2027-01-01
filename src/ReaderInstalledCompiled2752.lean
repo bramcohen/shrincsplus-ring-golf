@@ -41,6 +41,7 @@ namespace SignedRow
 variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (rows : Member F T a D R → SignedRow V) (Q : ℕ)
+variable [MemberTab (Member F T a D R) D]
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
 
@@ -65,7 +66,7 @@ theorem actualDefaultPacket {sk : SecretKey} {H h : Hash} {p : Node × Node}
 
 def compiled (u : Member F T a D R) : SignedRow V :=
   let r := rows u
-  let h := extend D ∅ u.val.2.2.1
+  let h := extend D ∅ (MemberTab.tab u)
   let cells := rootCells h r.signing.pair
   {r with
     input := {r.input with
@@ -90,9 +91,9 @@ def scanAt : Prop :=
 theorem generated (hb : Bank.book ⊆ D) (top : scanAt rows Q sites back ω i j) :
     let u := indexAt rows Q sites back ω
     drawKey (installedDraw rows Q sites back) (ω.val,i,j) =
-      packetKey (extend D ∅ u.val.2.2.1) (rows u).signing.pair := by
+      packetKey (extend D ∅ (MemberTab.tab u)) (rows u).signing.pair := by
   let u := indexAt rows Q sites back ω
-  let h := extend D ∅ u.val.2.2.1
+  let h := extend D ∅ (MemberTab.tab u)
   let B := installedDraw rows Q sites back
   have atRow : Attached (prepare (compiled rows Q) u).menu (rows u).seed h
       (key i j) (B.gate ω i j) :=
@@ -119,7 +120,7 @@ theorem grid (hb : Bank.book ⊆ D) (top : scanAt rows Q sites back ω i j) :
 theorem runMatch (hb : Bank.book ⊆ D) (top : scanAt rows Q sites back ω i j)
     (salts : ∀ m, saltQuery (key i j) m ∈ D) (messages : ∀ r m, msg r m ∈ D) :
     let u := indexAt rows Q sites back ω
-    (rows u).signing.Match (compiled rows Q u).menu (extend D ∅ u.val.2.2.1)
+    (rows u).signing.Match (compiled rows Q u).menu (extend D ∅ (MemberTab.tab u))
       (runTrial rows Q sites back inside (ω.val,i,j)) (installedDraw rows Q sites back)
       ω i j (rows u).seed :=
   signingMatch (compiled rows Q) sites (Q-6) back ω i j

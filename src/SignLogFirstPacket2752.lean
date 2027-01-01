@@ -143,20 +143,20 @@ def replied (l : Layer) (h : Hash) (s t : MachineState) :=
   writeHash (request l t) (h (query l s))
 
 theorem packet_run (h : Hash) (f : LogHeap.First l s t) :
-    Prefix image h (stop l) t (replied l h s t) 31 ∧
-    TracePrefix h (stop l) t (replied l h s t) 31 [query l s] ∧
+    Prefix image h (Alias29.U2752.SignerLog.Scan.TargetStages.stop l) t (replied l h s t) 31 ∧
+    TracePrefix h (Alias29.U2752.SignerLog.Scan.TargetStages.stop l) t (replied l h s t) 31 [query l s] ∧
     LowerFrame t (replied l h s t) := by
   have placed : CodeAt (slice (tipPC l) LowerFrames.Packet.code) (tipPC l) LowerFrames.Packet.code :=
     slice_at (by cases l <;> decide) (by cases l <;> decide) (by cases l <;> decide)
   have clear : ∀ v : MachineState, (tipPC l).toNat ≤ v.pc.toNat →
-      v.pc.toNat < (tipPC l).toNat + 4 * LowerFrames.Packet.code.length → ¬ stop l v := by
+      v.pc.toNat < (tipPC l).toNat + 4 * LowerFrames.Packet.code.length → ¬ Alias29.U2752.SignerLog.Scan.TargetStages.stop l v := by
     intro v lo hi
     have band := And.intro lo hi
     rintro (e|e|e) <;> rw [e] at band <;> cases l <;> exact absurd band (by decide)
   obtain ⟨x,y⟩ := (slice_run (LogHeap.Packet.placed l) clear
     (LogHeap.Packet.run placed f)).2.sound h
   have atHash := LogHeap.Packet.at_hash (LogHeap.Packet.placed l) f
-  have go : ¬ stop l (request l t) := by
+  have go : ¬ Alias29.U2752.SignerLog.Scan.TargetStages.stop l (request l t) := by
     have pc : (request l t).pc = tipPC l + 120 := rfl
     apply clear <;> rw [pc] <;> cases l <;> decide
   have a := Prefix.hash (h := h) go atHash.op atHash.mode atHash.valid
@@ -165,4 +165,5 @@ theorem packet_run (h : Hash) (f : LogHeap.First l s t) :
   exact ⟨x.trans a,y.trans d,LowerFrame.of_full fun p hp =>
     LogHeap.Packet.reply_frame f _ p (away_packet hp)⟩
 
+#print axioms packet_run
 end Alias29.U2752.SignerLog.Scan.PathWindow

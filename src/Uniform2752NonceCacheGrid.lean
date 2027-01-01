@@ -40,6 +40,7 @@ namespace SignedRow
 variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (rows : Member F T a D R → SignedRow V) (Q : ℕ)
+variable [MemberTab (Member F T a D R) D]
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
 
@@ -54,7 +55,7 @@ def cacheGrid (hb : Bank.book ⊆ D) (messages : ∀ r m, msg r m ∈ D)
     (coins : ∀ y z, base y = base z →
       (installedDraw rows Q sites back).coins y.1 = (installedDraw rows Q sites back).coins z.1)
     (locality : CacheLocal rows Q sites back inside base)
-    (data : PriorEvidence rows Q sites back inside) :
+    (data : IssuedEvidence rows Q sites back inside) :
     RunGrid (installedDraw rows Q sites back) base table hb (compute secret)
       (runTrial rows Q sites back inside) := by
   let B := installedDraw rows Q sites back

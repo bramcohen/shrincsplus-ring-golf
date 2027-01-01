@@ -1,4 +1,4 @@
-import Uniform2754ChainWarmProofMiniLate
+import Uniform2754ChainWarmProofMiniGrid
 namespace WarmMini.Tail.Card22x2
 set_option maxHeartbeats 100000000
 set_option maxRecDepth 40000

@@ -26,7 +26,7 @@ open Uniform2752.JoinLabel
 
 variable {im : Image} {base : Word} {s : MachineState} {m : Nat}
 
-theorem tip_saved (h : TipReady s) (block : CodeAt im base code) (pc : s.pc = base)
+theorem tip_saved (h : TipReady s) (block : CodeAt im base TopHash.code) (pc : s.pc = base)
     (space : Space s) (fit : Fits m) (eq : modulus s = divisor m) (hash : Hash) :
     ∃ u, LiveSegment im hash (Eq u) s 1 79 ∧ u.pc = base+308 ∧
       Saved s u (hash (hashInput (tipState s base))) (nonce s) 0 m := by
@@ -35,14 +35,16 @@ theorem tip_saved (h : TipReady s) (block : CodeAt im base code) (pc : s.pc = ba
   obtain ⟨reply, rpc, data⟩ := h.reply block pc a
   obtain ⟨room, pos, md⟩ := space.move data.toFrame
   have store := room.steps block rpc
-  refine ⟨_, ?_, rfl, ⟨_, data, pos, data.entry room fit (md.trans eq) base⟩⟩
+  let u := TopHash.stored (TopHash.tipResult s base a) base
+  refine ⟨u, ?_, rfl, ⟨_, data, pos, data.entry room fit (md.trans eq) base⟩⟩
   have blocks : (hashInput (tipState s base)).blocks = 1 := by rw [call.input]; rfl
-  have path := LiveSegment.steps call.prep (LiveSegment.hash call.op call.ports.mode call.valid
-    (LiveSegment.steps reply (LiveSegment.steps store (.next rfl))))
+  have path : LiveSegment im hash (Eq u) s (hashInput (tipState s base)).blocks 79 :=
+    LiveSegment.steps call.prep (LiveSegment.hash call.op call.ports.mode call.valid
+      (LiveSegment.steps reply (LiveSegment.steps store (.next rfl))))
   rw [blocks] at path
   exact path
 
-theorem pair_saved (h : PairReady s) (block : CodeAt im base code) (pc : s.pc = base+136)
+theorem pair_saved (h : PairReady s) (block : CodeAt im base TopHash.code) (pc : s.pc = base+136)
     (space : Space s) (fit : Fits m) (eq : modulus s = divisor m) (hash : Hash) :
     ∃ u, LiveSegment im hash (Eq u) s 1 60 ∧ u.pc = base+308 ∧
       Saved s u (hash (hashInput (pairState s base))) (s.getReg .x17) (s.getReg .x18) m := by
@@ -51,10 +53,12 @@ theorem pair_saved (h : PairReady s) (block : CodeAt im base code) (pc : s.pc = 
   obtain ⟨reply, rpc, data⟩ := h.reply block pc a
   obtain ⟨room, pos, md⟩ := space.move data.toFrame
   have store := room.steps block rpc
-  refine ⟨_, ?_, rfl, ⟨_, data, pos, data.entry room fit (md.trans eq) base⟩⟩
+  let u := TopHash.stored (TopHash.pairResult s base a) base
+  refine ⟨u, ?_, rfl, ⟨_, data, pos, data.entry room fit (md.trans eq) base⟩⟩
   have blocks : (hashInput (pairState s base)).blocks = 1 := by rw [call.input]; rfl
-  have path := LiveSegment.steps call.prep (LiveSegment.hash call.op call.ports.mode call.valid
-    (LiveSegment.steps reply (LiveSegment.steps store (.next rfl))))
+  have path : LiveSegment im hash (Eq u) s (hashInput (pairState s base)).blocks 60 :=
+    LiveSegment.steps call.prep (LiveSegment.hash call.op call.ports.mode call.valid
+      (LiveSegment.steps reply (LiveSegment.steps store (.next rfl))))
   rw [blocks] at path
   exact path
 

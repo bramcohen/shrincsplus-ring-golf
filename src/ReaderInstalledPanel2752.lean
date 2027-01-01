@@ -55,6 +55,7 @@ structure Signing where
   shell : Panel size Empty
   accepted : P → Prop
   selector : Option (Message → SaltWire.Salt) := none
+  accepted : P → Prop := fun _ => True
 
 namespace Signing
 variable (r : Signing) {V : Type} (d : Menu V) (h : Hash)
@@ -62,6 +63,12 @@ variable (r : Signing) {V : Type} (d : Menu V) (h : Hash)
 def digest (d : Menu V) (h : Hash) : DigTab := fun key =>
   let y := h (msg key.1 key.2)
   (pick (mark r.pair) y).bind fun p => if held r.accepted p then some y.toFin else none
+
+theorem digest_eq_of_accepted_eq_active (same : r.accepted = d.active) :
+    r.digest d h = fun key =>
+      let y := h (msg key.1 key.2)
+      (pick (mark r.pair) y).bind fun p => if held d.active p then some y.toFin else none := by
+  rw [same]; rfl
 
 def issue (m : Message) : Option (Signature size) :=
   (opening (config r.game) (starts r.salt) (r.digest d h) m).bind
@@ -130,7 +137,8 @@ def LegacyCells (w : Trial Empty) (m : Message) : Prop :=
     (pick (mark r.pair) y).bind (fun p => if held r.accepted p then some y.toFin else none) =
     (pick (mark r.pair) y).bind (fun p => if held w.kept p then some y.toFin else none)
 
-theorem Match.install (off : r.selector = none) (m : Message) {tree}
+theorem Match.install (off : r.selector = none) (hacc : r.accepted = d.active)
+    (m : Message) {tree}
     (height : w.P.h = 197) (token : w.P.T = 75723)
     (top : evalWithAnswerFn w.h (root scanFull w.sk) = some r.pair)
     (boot : Returned w.sk m w.h r.pair tree)

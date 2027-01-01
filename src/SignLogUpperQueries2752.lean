@@ -60,7 +60,7 @@ theorem first_query (u : Loaded l I p) (a : TipAt l I H s) :
 theorem second_query (u : Loaded l I p) (a : TipAt l I H s) (v : Ans) :
     query (tipHeaderH l I H) I.tree v =
       (Atom.again (leaf a) (nonce a) v).query (load I) (layerNumber l) p :=
-  read_query (words (tipHeaderH l I H) I.tree v) I (layerNumber l) p (.again (leaf a) (nonce a) v)
+  read_query (Signer.Scan.Attached.Route.LowerCall.Tip.words (tipHeaderH l I H) I.tree v) I (layerNumber l) p (.again (leaf a) (nonce a) v)
     (repeat_header _ _ _ _ _ v (first_word u a)) u.tree (six_answer v)
 
 def readTip (k : Fin 3) (z : Atom → Ans) (j : Fin 1024) (n : Fin 8) : Ans :=

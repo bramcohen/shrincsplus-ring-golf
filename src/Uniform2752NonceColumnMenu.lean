@@ -87,8 +87,9 @@ namespace SignedRow
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (source : Member F T a D R → MenuSource) (hb : Bank.book ⊆ D)
+variable [MemberTab (Member F T a D R) D]
 
-def sourceRows (t : Member F T a D R) := (source t).build hb t.val.2.2.1
+def sourceRows (t : Member F T a D R) := (source t).build hb (MemberTab.tab t)
 
 variable (Q : ℕ) (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
@@ -103,7 +104,7 @@ theorem beforeSource
     BeforeColumns (sourceRows source hb) Q sites back base hb raw release := by
   intro z u
   let t := indexAt (sourceRows source hb) Q sites back ⟨z.1,u⟩
-  exact ⟨spare Unit,_,(source t).column hb t.val.2.2.1 (fields z u).1 (fields z u).2⟩
+  exact ⟨spare Unit,_,(source t).column hb (MemberTab.tab t) (fields z u).1 (fields z u).2⟩
 
 #print axioms beforeSource
 end SignedRow

@@ -26,9 +26,11 @@ theorem Turn.small (r : Turn l h flag d k s t) : SmallAcc t := by
   have val := live.value
   have low := (a.extractLsb' 0 121).isLt
   have rem := Nat.mod_lt (a.extractLsb' 128 64).toNat (by decide : 0 < 131)
-  unfold FoldRound.result at val
-  rw [BitVec.toNat_ofNat] at val
-  unfold SmallAcc LeafPoly.value LeafPoly.acc
+  have small : (FoldRound.result a).toNat < 2^121 * 131 := by
+    rw [FoldRound.result, BitVec.toNat_ofNat]
+    exact lt_of_le_of_lt (Nat.mod_le _ _) (by omega)
+  rw [val] at small
+  dsimp only [SmallAcc, LeafPoly.value, LeafPoly.acc]
   omega
 
 theorem SmallAcc.saved (a : SmallAcc s)
@@ -41,7 +43,7 @@ theorem SmallAcc.saved (a : SmallAcc s)
   rw [BitVec.toNat_append,Nat.or_comm,
     nat_lor_eq_add_of_shift ((s.getReg .x14) ++ (s.getReg .x13)).isLt,
     BitVec.toNat_append,Nat.or_comm,nat_lor_eq_add_of_shift (s.getReg .x13).isLt]
-  unfold SmallAcc LeafPoly.value LeafPoly.acc at a
+  dsimp only [SmallAcc, LeafPoly.value, LeafPoly.acc] at a ⊢
   omega
 
 theorem SmallCell.move (a : SmallCell l s i)

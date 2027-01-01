@@ -42,6 +42,7 @@ namespace SignedRow
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (input : Member F T a D R → MenuSource)
+variable [MemberTab (Member F T a D R) D]
 
 def grantInput (t : Member F T a D R) : MenuSource :=
   let m := input t

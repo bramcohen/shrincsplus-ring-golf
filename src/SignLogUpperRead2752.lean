@@ -29,8 +29,8 @@ open Uniform2752.CountScreen (newCT)
 variable {i : ℕ} {p : Place} {o : MachineState}
 variable {A : Word → Prop} {old decoded : MachineState} {b : ℕ}
 
-theorem fields_safe {q : Word} (hq : Fields q) : Safe q := by
-  unfold Fields at hq
+theorem fields_safe {q : Word} (hq : Signer.Scan.Attached.Route.Fields q) : Safe q := by
+  unfold Signer.Scan.Attached.Route.Fields at hq
   rcases hq with h|h|rfl
   · exact .inl ⟨by omega,by intro e; rw [e] at h; exact absurd h (by decide)⟩
   · exact .inl ⟨by omega,by intro e; rw [e] at h; exact absurd h (by decide)⟩

@@ -23,7 +23,7 @@ set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
 structure Context (p : Place) (a : BitVec 256) (sa : Salt) (s : MachineState) : Prop where
-  prepared : Prepared p a sa s
+  prepared : SignerLog.Scan.TargetStages.Prepared p a sa s
   ring : RingFields (profile p) s
 
 variable {ι : Type} {c : Fin (newCT 0)} {f : ι → Ans} {p : Place} {sa : Salt} {a : BitVec 256}

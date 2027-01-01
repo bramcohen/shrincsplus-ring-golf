@@ -7,7 +7,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.WordMem
-open Signer (MenuChain)
 open Signer.MenuMiss
 set_option autoImplicit false
 set_option maxRecDepth 24000
@@ -107,7 +106,7 @@ theorem save (r : Quarter o i k j n hdr s) (hp : s.pc = pc (20+26*j)) :
 
 theorem launchQuarter (r : Quarter o i k j n hdr s) (hp : s.pc = pc (21+26*j))
     (hd : degree s 1 ≤ 7) :
-    ∃ t, Steps Signer.image s 14 14 t ∧ MenuChain.Ready t hdr (serial o i j) (degree s 1) n
+    ∃ t, Steps Signer.image s 14 14 t ∧ Alias29.U2752.Signer.MenuChain.Ready t hdr (serial o i j) (degree s 1) n
       (quarter o i j n) ∧ t.getReg .x1 = pc (35+26*j) ∧ Hold o i s t ∧ t.mem = s.mem ∧
       t.getReg .x6 = row o i j ∧ t.getReg .x7 = row o i j + w 32 := by
   let t := (launch j).toState s
@@ -148,10 +147,10 @@ theorem launchQuarter (r : Quarter o i k j n hdr s) (hp : s.pc = pc (21+26*j))
     · exact show (pc 35).toNat % 2 = 0 by decide
     · exact show (pc 61).toNat % 2 = 0 by decide
   · rw [left]
-    simp only [MenuChain.Span,row,w,BitVec.toNat_ofNat]
+    simp only [Alias29.U2752.Signer.MenuChain.Span,row,w,BitVec.toNat_ofNat]
     omega
   · rw [right]
-    simp only [MenuChain.Span,row,w,BitVec.toNat_add,BitVec.toNat_ofNat]
+    simp only [Alias29.U2752.Signer.MenuChain.Span,row,w,BitVec.toNat_add,BitVec.toNat_ofNat]
     omega
   · obtain rfl | rfl : j=0 ∨ j=1 := by omega
     all_goals exact r.dstQ
