@@ -4306,6 +4306,7 @@ globs = [
   "ReaderPlaceFill2752",
   "ReaderPlacement2752",
   "ReaderPopSuppliers2752",
+  "ReaderPosteriorWeights2752",
   "ReaderPopulation2752",
   "ReaderPopulationGates2752",
   "ReaderResidual2752",
