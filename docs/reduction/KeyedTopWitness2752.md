@@ -37,3 +37,12 @@ length is at most 31226211 plus `walkBudget`. Check that closed
 number against CYCLE_LIMIT. `calls_root` identifies the concatenated
 queries, and the two `finish` lemmas identify the exact return state
 and query list of `topCall` at its original fuel.
+
+For keygen inclusion, use `Keygen.Local.sim` from the closed
+`KeygenTie.tie` with its step and cycle bounds. Its ordered trace is
+the trace of `KeygenTie.plan.tagged`, by `Ordered.simCalls`. Unfold
+`tagged` and use `Asked.calls_bind`. The first factor is the trace
+of `plan.tree`, with `Option.map narrow` adding no queries. Thus the
+ordered top-tree list is a prefix of actual complete keygen queries.
+This is the §2.1 remark of the worked argument, on the precise
+`Local.sim` interface at the common base.
