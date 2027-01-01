@@ -58,12 +58,16 @@ theorem sweepTimeline_state_last (h : History) (y : ArrivalProfile) :
     ((sweepTimeline h y).state (Fin.last 11)).2 = 0 := by
   simp [sweepTimeline]
 
-/-- Package `SweepParams` into a `FirstCover.Tariff` (`normal = 1`, `free = force = 0`). -/
+/-- Package `SweepParams` into a `FirstCover.Tariff` (`normal = 1`, `free = force = 0`, `price 44 = 2^88`). -/
 def sweepTariff (sp : SweepParams) : FirstCover.Tariff where
   arrive _ s := 32 * sp.pAt ⟨(s / 4) % 11, Nat.mod_lt _ (by decide)⟩
-  price s := sp.rho.getD s 0
+  price s := if s = 44 then 2^88 else sp.rho.getD s 0
   guard _ := sp.guard
   front i := if i = 0 then 2^224 else 0
+
+theorem sweepTariff_price_44 (sp : SweepParams) (k : Fin 3) :
+    ((sweepTariff sp).rates k).price 44 = 1 := by
+  simp [Tariff.rates, sweepTariff]
 
 theorem sweepTariff_blockPrice (sp : SweepParams) (z : Fin 11) (f : Fin 8) :
     (sweepTariff sp).blockPrice z f = sp.pAt z := by
@@ -151,7 +155,8 @@ theorem sweepTariff_entry_le (k : Fin 3) (sp : SweepParams)
         ∏ a : Fin 4, if a ∈ R then (sp.rhoAt z a : ℚ) / 2^88 else 1 := by
       simp only [Slots.toll, if_pos hpass, Option.elim, Slots.weight, prod_ite_mem, univ_inter]
       refine prod_congr rfl fun a _ => ?_
-      rfl
+      have hne : 4 * z.val + a.val ≠ 44 := by have := z.isLt; have := a.isLt; omega
+      simp [s, p, Tariff.rates, sweepTariff, SweepParams.rhoAt, hne]
     rw [htoll]
     have hcnt : s.law.count none i.1 f.1 (y z).val R =
         FirstCover.Rank.Packed.count z (Tariff.support k z) none
