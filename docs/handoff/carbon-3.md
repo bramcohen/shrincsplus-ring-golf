@@ -2,22 +2,24 @@
 
 - **Agent**: `carbon-3` (math-only)
 - **Active Branch**: `bramcohen/carbon-3-stage-coupling` (based on `origin/main` @ `392d49252324b179ae3e5e49eb9ccc72cdf3564f`)
-- **Active Assignment**: `CERT.3.2.6.1–4` stage-coupling premises `hcouple` (`Owner` `s = 0` with `b = 1`; `HT0/HT1/HT2` `s = 1, 2, 3` with `0 ≤ b ≤ htResidueDensity`) against `origin/bramcohen/neon-1-moment78` @ `4c3706104e` (`src/SignLogCapMomentStages2752.lean`) and `origin/bramcohen/opus-d1-moment-tail` @ `de2d11ae25` (`src/SignLogCapMomentTraceData2752.lean`).
-- **Status**: **Stage 1 complete and pushed** (`docs/reduction/Carbon3StageCoupling.md` §Stage 1); **Stage 2** (complete Lean-ready worked proofs + executable falsifier `tools/falsify_stage_coupling.py`) **in progress**.
+- **Deliverables**:
+  - `docs/reduction/Carbon3StageCoupling.md` (**Stage 1 + Stage 2 complete**: audit verdict against `4c3706104e`, keygen-conditioned coordinate-cylinder interface `StageTraceCyl`, and complete Lean-ready worked proofs for all 4 `hcouple` premises `CERT.3.2.6.1–4`)
+  - `tools/falsify_stage_coupling.py` (**`6/6` suites passing in `0.431 s`**, `measured`)
+- **Status**: **Stage 2 complete and pushed; ready for `neon-1` / `opus-d1` Lean wiring**. Next queued task: short Stage-1 audit of **`CERT.3.2.K2`** (`20270101T193244Z-c3f35124c6`).
 
-## Stage 1 Key Findings for `primary`, `neon-1`, and `opus-d1`
+## Exact Lean Wiring Summary for `neon-1` and `opus-d1` (`CERT.3.2.6.1–4`)
 
-1. **RHS Formulas & Constants**: `SignerFreshArrays2752.md` (`d1b8ba14b0`) and `SignerHTPrice2752.md` (`a99b5562b3`) match all four `hcouple` RHS bounds in `4c3706104e:src/SignLogCapMomentStages2752.lean` **verbatim (`0` formula/constant discrepancies)**, using `N = Alias29.Shortage.Node`, `V = Alias29.Shortage.Ans`, `π = merkleNodeOf`, `res = rsd` (`Alias29.Shortage.bal_rsd`), `acc = Draw.accept 0 c₀ screened` (`c₀ := 0` fallback on empty fibers, exact mean `(KH * NSs) / Tt` by `Uniform2752DrawCount.screened_card`), and `b = htResidueDensity` for `HT0..HT2`.
-2. **Concrete-Trace Conditioning & Cylinder Requirements**:
-   - **Keygen `(tree₀, mark₀)` conditioning (`20270101T192845Z-e97fa8b7e5`)**: Because `(tree, mark)` read keygen / top-tree witness queries $S_{\text{key}} \subseteq D$ not all in sign-only `readAt i`, `hcouple` must be stated under an outer keygen cylinder $\text{Cyl}(S_{\text{key}}, v_{\text{key}})$ (`transcriptKey g = c_key`) fixing `(tree₀, mark₀)` and `SaltWire.seed entry` (either conjoined into the fiber at constant `(fun _ => tree₀, fun _ => mark₀)` or included in an extended transcript `(c_key, c)`). Keygen/`common` packets are header-disjoint from all fresh HT2/HT1/HT0 and Owner search packets, so `hcouple` holds with identical RHS constants under **both** options `opus-d1` and `neon-1` are evaluating.
-   - **Stopping times**: Requires `hcov`, `Saved`-locality on `S_key ∪ readAt i`, `st.{tScan, tHT2, tHT1, tHT0}` being stopping times of `runAt` (`cutTime i ≤ tScan`, `readBefore tScan ⊆ readAt i ∪ {q₀}`), and `succ{3,2,1}` measurable at `tHT{2,1,0}`.
-   - **Stage 3 (`E₃`) fresh-reply sub-fibers & post-setup sub-cylinders**: Unlike `d₀, d₁, d₂` (which fix `trScan` and hence `g q₀`), `E₃` allows any `a = g q₀` with `PhysSelect.kind mark₀ fs a = .fresh w`; partitioning $E_3 = \bigsqcup_a (E_3 \wedge g(q_0) = a)$ gives single-place cylinders and sums back without changing `hstage3_of_coupling`'s signature. Within each stage cylinder, exposing setup up to search entry $t_{\text{entry}, s}$ (`≤ setup_s` blocks) fixes Owner row-2 `Bases` even when WOTS/setup words were previously read.
-3. **Existing `main` Reuse**:
-   - `SignLogCapSlotCouple2752.coupleEquiv` (`src/SignLogCapSlotCouple2752.lean:168`) generalizes in ~45 LoC to site-indexed `ordinalCoupleEquiv` + `expect_ordinal_coupled_le`.
-   - `Uniform2754CallsPrice.tape_law` (`src/Uniform2754CallsPrice.lean:18`) + `Uniform2754CallsOffers.prefix_work` ALREADY prove uniform `Tape Node Ans w` marginal (`b = 1`) and `work ≤ needed` for Owner once `Q_rem → Ans` is extended by an independent `aux : Cell → Ans` (`Fair fullDraw`) or two-step ordinal exchange!
-4. **Estimates**:
-   - Binary byte delta: `0` bytes (`[0, 0]`, `measured`).
-   - New Lean glue on top of `4c3706104e`: `3` modules, `340–490` LoC (`estimated`), `65–120 s` VM build (`estimated`).
+1. **Zero Edits Needed to `SignLogCapMomentStages2752.lean` RHS Expressions**:
+   - **Owner (`s = 0`, `hstage0_of_coupling`)**: witness `N := Alias29.Shortage.Node`, `V := Alias29.Shortage.Ans`, `π := Alias29.Shortage.merkleNodeOf`, `res := Alias29.Shortage.rsd` (`hbal` by `Alias29.Shortage.bal_rsd`), `acc := Uniform2752.CountScreen.Draw.accept 0 c₀ (fun d => decide ((Draw.layer 0).Screened d))` with **`c₀ := 0` fallback on empty fibers** (`hx` by `Uniform2752.CountScreen.Draw.screened_card`, `KH = 128070`, `NSs = 3199870010607987969621066592200204`), `b = 1`.
+   - **HT0 / HT1 / HT2 (`s = 1, 2, 3`, `hstage1..3_of_coupling`)**: witness `b := htResidueDensity` (`0 ≤ b ≤ htResidueDensity` by `zero_le_one.trans one_le_htResidueDensity` and `le_rfl`). At `s = 3`, `E₃` allows any `a = g q₀` with `PhysSelect.kind mark₀ fs a = .fresh w`; decompose $E_3 = \bigsqcup_{a \in A_{\text{fresh}}(w)} (E_3 \wedge g(q_0) = a)$ into single-place coordinate cylinders and sum back (since $B_{\text{HT2}}$ is independent of $a$).
+2. **Four Non-Negotiable Concrete-Trace / Definition Guards (All Verified & Ablation-Tested in `tools/falsify_stage_coupling.py`)**:
+   - **Keygen `(tree₀, mark₀)` cylinder (`StageTraceCyl` in §2.1.2)**: Condition on an outer keygen/witness cylinder `Cyl S_key v_key` fixing `(tree₀, mark₀)` and `SaltWire.seed entry` with `∀ q ∈ S_key, TargetStages.common q` (works identically whether conjoined into `E_s'` at constant `(fun _ => tree₀, fun _ => mark₀)` or folded into an extended transcript `(c_key, c)`).
+   - **Post-setup sub-cylinder split (Theorem 2.3)**: Partition each stage cylinder by `transcriptBefore ... (tEntry g) g` (`≤ setup_s` blocks) before invoking `ordinalCoupleEquiv` — this fixes Owner row-2 `Bases` with **zero** requirement that fixed WOTS/ring-row-`2..45` setup queries be unread before stage $s$.
+   - **Two-step Owner coupling via `Fair.fill` (Lemma 2.9)**: Couple physical `Unread S_pre → Ans` via `ordinalCoupleEquiv` to old-profile ordinal `Ans` arrays first, then embed bottom-up into `Uniform2754.Calls.Tape Node Ans w` via `Uniform2754.Calls.Fair.fill` (`Uniform2754CallsFill.lean`). This avoids the `x, y < 2^128` vs `Node = BitVec 129` (`2^129`) domain restriction of `Uniform2752MaskClasses.{join_match, offer_match}` while preserving the exact uniform marginal (`b = 1`).
+   - **Mandatory `offerHitWithin O_s ∧ noRefusal14BeforeHit` inside `Good_s` (Suite `F6`)**: Because `N_0 = 1,150,000 > O_0 = 722,181` and `N_1 = 1,100,000 > O_1 = 898,520`, `Good0` and `Good1` **must** require a screened hit within the first $O_s$ offers before the 14th refusal (`stageBadQ 0..3` already pay `(1 - x_s)^{O_s} + q_s^{14}` alongside `L_s + δ_s`).
+3. **Cost Summary**:
+   - Signer / Verifier RISC-V binary byte delta: `0` bytes (`[0, 0]`, `measured`).
+   - Proposed Lean glue on top of `4c3706104e`: `3` modules (`SignLogCapMoment{Cylinder,HTCouple,OwnerCouple}2752.lean`), `340–490` LoC (`estimated`), `65–120 s` VM build (`estimated`).
 
 ## Prior Completed Deliverables in Session
 - **Census `9.3` (`ReachedPaidCells` + §8 `offerCarry` over `EligiblePaid`), `9.4.2` (`resultAcross`), & `7.8.5.5.1` (`Carbon3HTRootHeadroom785.md`, adopted in `4ef7cfb19e`)**: `bramcohen/carbon-3-reached-paid-cells` @ `a3b8ea00371815cb982a5f9610fc129ebe10b669`.
