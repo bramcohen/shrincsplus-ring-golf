@@ -299,6 +299,71 @@ theorem forward_old_base_card
   exact congrArg (fun n : ℕ => n * Fintype.card R)
     (forward_ticket_table_count D hb C bit l)
 
+/-- Eq. (2) on the reader rows, given the decoder's uniform seed marginal. -/
+theorem fresh_decoded_base_card [Nonempty S]
+    {kernel : RawTable → Tables D → X → ℚ} (dk : DecodedKernel kernel)
+    (seed : X → S) (shift : S → Equiv.Perm (Tables D))
+    (good : Tables D → Bool)
+    (marginal : ∀ raw h y,
+      (Fintype.card {s : Fin dk.N // seed (dk.dec raw h s) = y} : ℚ) =
+        (dk.N : ℚ) / Fintype.card S)
+    (b : PosteriorBase a) (l : Bool) :
+    Fintype.card {e : Rows T a D (Fin dk.N) //
+      rowBase T a D (Fin dk.N) e = b ∧
+      good (shift (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1) = l} =
+      Fintype.card (Tickets T.p) * Fintype.card {h : Tables D // good h = l} * dk.N := by
+  rw [fresh_base_factor T a D (Fin dk.N)
+    (fun r h s => good (shift (seed (dk.dec r h s)) h)) b l,
+    dk.shifted_table_count b.1.1 seed shift good l (marginal b.1.1), Nat.mul_assoc]
+
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
+open Uniform2752.Reader.SourceObservation (stripPrefix)
+
+/-- Reserving prefix tape multiplies each base fiber by the prefix cardinality. -/
+theorem prefixed_base_factor (Q : ℕ) (f : Rows T a D R → Bool)
+    (b : PosteriorBase a) (l : Bool) :
+    Fintype.card {e : Rows T a D (Tp (min 4 (Q - 2)) × R) //
+      rowBase T a D (Tp (min 4 (Q - 2)) × R) e = b ∧
+      f (stripPrefix T a D Q R e).1 = l} =
+      Fintype.card {e : Rows T a D R // rowBase T a D R e = b ∧ f e = l} *
+        Fintype.card (Tp (min 4 (Q - 2))) := by
+  let split := stripPrefix T a D Q R
+  let reindex :
+      {e : Rows T a D (Tp (min 4 (Q - 2)) × R) //
+        rowBase T a D (Tp (min 4 (Q - 2)) × R) e = b ∧ f (split e).1 = l} ≃
+      {e : Rows T a D R // rowBase T a D R e = b ∧ f e = l} ×
+        Tp (min 4 (Q - 2)) :=
+    { toFun := fun z => (⟨(split z.val).1, z.property⟩, (split z.val).2)
+      invFun := fun p => ⟨split.symm (p.1.val, p.2), by
+        change rowBase T a D R (split (split.symm (p.1.val, p.2))).1 = b ∧
+          f (split (split.symm (p.1.val, p.2))).1 = l
+        rw [split.apply_symm_apply]
+        exact p.1.property⟩
+      left_inv := fun z => Subtype.ext (split.symm_apply_apply z.val)
+      right_inv := by
+        rintro ⟨⟨r, hr⟩, tape⟩
+        apply Prod.ext
+        · exact Subtype.ext (congrArg Prod.fst (split.apply_symm_apply (r,tape)))
+        · exact congrArg Prod.snd (split.apply_symm_apply (r,tape)) }
+  rw [Fintype.card_congr reindex, Fintype.card_prod]
+
+theorem same_prefixed_of_same (Q : ℕ) (F : J → Failures)
+    (fresh : Rows T a D R → Bool) (b : PosteriorBase a) (l : Bool)
+    (same :
+      Fintype.card {e : Rows T a D R //
+        rowBase T a D R e = b ∧ oldEligible F T a D R e = l} =
+      Fintype.card {e : Rows T a D R //
+        rowBase T a D R e = b ∧ fresh e = l}) :
+    Fintype.card {e : Rows T a D (Tp (min 4 (Q - 2)) × R) //
+      rowBase T a D (Tp (min 4 (Q - 2)) × R) e = b ∧
+      oldEligible F T a D (Tp (min 4 (Q - 2)) × R) e = l} =
+    Fintype.card {e : Rows T a D (Tp (min 4 (Q - 2)) × R) //
+      rowBase T a D (Tp (min 4 (Q - 2)) × R) e = b ∧ fresh (stripPrefix T a D Q R e).1 = l} := by
+  change Fintype.card {e : Rows T a D (Tp (min 4 (Q - 2)) × R) //
+      rowBase T a D (Tp (min 4 (Q - 2)) × R) e = b ∧
+      oldEligible F T a D R (stripPrefix T a D Q R e).1 = l} = _
+  rw [prefixed_base_factor, prefixed_base_factor, same]
+
 end RowFactors
 
 #print axioms DecodedKernel.projected_count
@@ -308,5 +373,8 @@ end RowFactors
 #print axioms tickets_uniform_right
 #print axioms forward_ticket_table_count
 #print axioms forward_old_base_card
+#print axioms fresh_decoded_base_card
+#print axioms prefixed_base_factor
+#print axioms same_prefixed_of_same
 end
 end Uniform2752.Reader.ConcreteKernel
