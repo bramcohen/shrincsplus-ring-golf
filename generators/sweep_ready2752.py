@@ -14,7 +14,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "docs" / "reduction" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
+sys.path.insert(0, str(ROOT / "generators"))
 import Uniform2754WorkerThreeRetainedH12752 as H  # noqa: E402
+import image_streams_2752 as ISC  # noqa: E402
 
 CONFIGS = {
     16: (0, 23, 69, "Sweep16", "21", "3.1.4.2"),
@@ -52,26 +54,30 @@ def fmt_nat(n: int) -> str:
     return "0" if n == 0 else hex(n)
 
 
-def emit_file(width: int) -> Path:
+def format_ready_lean(width: int, rows: list[list[list[int]]]) -> str:
     k, count, cut, name, entry_num, census_id = CONFIGS[width]
-    weights = H.row_weights()
-    caps = H.take(ROOT / "src", "PortTotals", "def sweepTicks ", "if q < 46", H.LENGTHS)[k]
-    assert len(caps) == count
+    flat = [x for bs in rows for vec in bs for x in vec]
+    assert len(flat) == count * 8 * 30
+    max_b = max(1, max((x.bit_length() + 7) // 8 for x in flat))
+    per_chunk = 60000 // max_b
+    chunks: list[tuple[int, str]] = []
+    for start in range(0, len(flat), per_chunk):
+        sub = flat[start : start + per_chunk]
+        raw = b"".join(x.to_bytes(max_b, "little") for x in sub)
+        enc = ISC.encode(raw)
+        assert ISC.decode(enc) == raw
+        assert '"' not in enc and "\\" not in enc
+        chunks.append((len(sub), enc))
 
-    rows: list[list[list[int]]] = []
-    for idx in range(count):
-        q = 46 + idx
-        bs = compute_bracket_diffs(width, q)
-        init = [comb(q, c) * (width - 1) ** (q - c) for c in range(30)]
-        num = sum(sum(init[c] * b[c] for c in range(30)) for b in bs)
-        w = weights[width, q]
-        sp = H.spill(width, q, 30, 16)
-        lhs = w * (sp + H.F(num, (1 << 176) * width**q))
-        assert lhs <= caps[idx], (width, q, float(lhs), caps[idx])
-        rows.append(bs)
-    H.kernels.cache_clear()
+    chunk_defs = [f'private def chunk{i} : String := "{enc}"' for i, (_, enc) in enumerate(chunks)]
+    decode_expr = " ++\n    ".join(
+        f"Alias29.Streams.decode chunk{i} (List.replicate {cnt} {max_b})"
+        for i, (cnt, _) in enumerate(chunks)
+    )
 
     lines: list[str] = [
+        "import Lean.ToExpr",
+        "import ImageStreamCodec2752",
         "import Uniform2752LargePortTotals",
         "import Uniform2752MarkedSweep",
         "import Amount",
@@ -86,6 +92,8 @@ def emit_file(width: int) -> Path:
         "-/",
         "",
         "set_option autoImplicit false",
+        "set_option maxHeartbeats 0",
+        "set_option maxRecDepth 200000",
         "",
         "open Short2755.Primary.RootGame.Alias29.Reentry",
         "open Short2755.Primary.RootGame.Alias29.Reentry.LargePort",
@@ -93,17 +101,23 @@ def emit_file(width: int) -> Path:
         "",
         f"namespace Ready2752.{name}",
         "",
-        "private def bracketDiffs : List (List (List ℕ)) := [",
-    ]
-    for r_i, bs in enumerate(rows):
-        lines.append("  [")
-        for b_i, vec in enumerate(bs):
-            comma = "," if b_i + 1 < len(bs) else ""
-            lines.append("    [" + ",".join(fmt_nat(x) for x in vec) + "]" + comma)
-        r_comma = "," if r_i + 1 < len(rows) else ""
-        lines.append("  ]" + r_comma)
-    lines.extend([
-        "]",
+        "namespace FastLit",
+        "open Lean",
+        "scoped instance (priority := high) natToExpr : ToExpr Nat where",
+        "  toTypeExpr := .const ``Nat []",
+        "  toExpr n := mkRawNatLit n",
+        "end FastLit",
+        "",
+        *chunk_defs,
+        "",
+        "private def reshape {α : Type} (w : ℕ) : ℕ → List α → List (List α)",
+        "  | 0, _ => []",
+        "  | h + 1, xs => xs.take w :: reshape w h (xs.drop w)",
+        "",
+        "open scoped FastLit in",
+        "private def bracketDiffs : List (List (List ℕ)) := eval%",
+        f"  reshape 8 {count} (reshape 30 {count * 8} (",
+        f"    {decode_expr}))",
         "",
         "private def bracketContract (q : ℕ) (v : List ℕ) : ℕ :=",
         f"  (List.range 30).foldl (fun acc c => acc + fast q c * {width - 1} ^ (q - c) * v.getD c 0) 0",
@@ -148,9 +162,31 @@ def emit_file(width: int) -> Path:
         "",
         f"#print axioms Ready2752.{name}.checked",
         "",
-    ])
+    ]
+    return "\n".join(lines)
+
+
+def emit_file(width: int) -> Path:
+    k, count, cut, name, entry_num, census_id = CONFIGS[width]
+    weights = H.row_weights()
+    caps = H.take(ROOT / "src", "PortTotals", "def sweepTicks ", "if q < 46", H.LENGTHS)[k]
+    assert len(caps) == count
+
+    rows: list[list[list[int]]] = []
+    for idx in range(count):
+        q = 46 + idx
+        bs = compute_bracket_diffs(width, q)
+        init = [comb(q, c) * (width - 1) ** (q - c) for c in range(30)]
+        num = sum(sum(init[c] * b[c] for c in range(30)) for b in bs)
+        w = weights[width, q]
+        sp = H.spill(width, q, 30, 16)
+        lhs = w * (sp + H.F(num, (1 << 176) * width**q))
+        assert lhs <= caps[idx], (width, q, float(lhs), caps[idx])
+        rows.append(bs)
+    H.kernels.cache_clear()
+
     out_path = ROOT / "src" / f"{name}Ready2752.lean"
-    out_path.write_text("\n".join(lines), encoding="utf-8")
+    out_path.write_text(format_ready_lean(width, rows), encoding="utf-8")
     print(f"Wrote {out_path} ({out_path.stat().st_size} bytes)")
     return out_path
 
