@@ -2199,6 +2199,7 @@ globs = [
   "FullGuard",
   "FullTransfer",
   "Gap",
+  "GateFamiliesReady2752",
   "Geometry",
   "GetByteWriteNe",
   "GetByteWriteRange",
