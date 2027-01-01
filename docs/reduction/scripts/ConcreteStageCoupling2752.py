@@ -146,7 +146,7 @@ def verify_coordinate_counts() -> tuple[list[int], list[int], list[int]]:
         half_band = (2 * owners) * 7 * h_cap
         quarter_band = (4 * owners) * 7 * 5
         owner_full_counts.append(owner_site + half_band + quarter_band)
-    assert owner_full_counts == [764_805, 770_613, 783_917] or all(x > 750_000 for x in owner_full_counts)
+    assert owner_full_counts == [785_257, 791_337, 809_481]
 
     # Parse HT0, HT1, HT2 shapes from src/Uniform2752Trees.lean
     trees_txt = (SRC / "Uniform2752Trees.lean").read_text(encoding="utf-8")
