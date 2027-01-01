@@ -136,3 +136,9 @@ checklist. It never submits work. A partial report returns nonzero.
 Use `python3 -I -B tools/replay_notes.py --check --jobs 4` for parallel
 read-only manifest and citation validation. The default stays serial.
 Errors surface in manifest order. Parallel script execution is disabled.
+
+To use a completed Markdown job summary instead of TSV, run
+`python3 -I -B tools/checklist_mark.py docs/lean/checklist.toml --summary summary.md --job JOB --log build.out`.
+Only the checklist leaf table emitted by job_summary.py is accepted.
+The same job-log and checklist identity checks apply. Inspect the diff
+before adding `--write`.

@@ -12,6 +12,26 @@ report = runpy.run_path(str(Path(__file__).with_name("leaf_report.py")))
 JOB = re.compile(r"[A-Za-z0-9_./:+-]+")
 
 
+def summary_rows(text):
+    """Read the job_summary.py leaf table, never the later RSS table."""
+    header = "| Leaf | Status | Module | Name | Evidence | Checklist SHA | CPU s | Wall s |"
+    lines = text.splitlines()
+    if lines.count(header) != 1 or report["FAST"].search(text):
+        raise ValueError("expected one clean job summary leaf table")
+    start = lines.index(header) + 1
+    if lines[start:start+1] != ["|---|---|---|---|---|---|---:|---:|"]:
+        raise ValueError("invalid summary divider")
+    rows = []
+    for line in lines[start+1:]:
+        if not line.strip():
+            break
+        fields = line.split("|")
+        if len(fields) != 10 or fields[0] or fields[-1] or "\t" in line:
+            raise ValueError("malformed summary row")
+        rows.append("\t".join(f.strip().replace("&#124;", "|") for f in fields[1:-1]))
+    return "\n".join(rows)
+
+
 def propose(text, rows, job, log):
     if not JOB.fullmatch(job) or not log.strip() or report["FAST"].search(job + "\n" + log):
         raise ValueError("invalid job, missing log evidence or fast-deps build")
@@ -52,14 +72,17 @@ def propose(text, rows, job, log):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checklist", type=Path)
-    parser.add_argument("report", type=Path)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("report", type=Path, nargs="?")
+    inputs.add_argument("--summary", type=Path, help="Markdown from job_summary.py")
     parser.add_argument("--job", required=True)
     parser.add_argument("--log", type=Path, required=True)
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     old = args.checklist.read_bytes().decode()
     try:
-        new = propose(old, args.report.read_text(), args.job, args.log.read_text(errors="replace"))
+        rows = summary_rows(args.summary.read_text()) if args.summary else args.report.read_text()
+        new = propose(old, rows, args.job, args.log.read_text(errors="replace"))
     except ValueError as exc:
         parser.error(str(exc))
     name = str(args.checklist)
