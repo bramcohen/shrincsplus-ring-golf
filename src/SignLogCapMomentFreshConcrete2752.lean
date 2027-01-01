@@ -157,7 +157,8 @@ theorem costHT2_const (m : Message) (st : StageTimes D)
   have htr2 : transcriptBefore s sk m (st.tHT2 g₁).val g₁ =
       transcriptBefore s sk m (st.tHT2 g₂).val g₂ := congrArg (fun p => p.2.2.2) h
   unfold costHT2
-  rw [← hts, ← ht2] at htrs htr2 ⊢
+  rw [← hts] at htrs ⊢
+  rw [← ht2] at htr2 ⊢
   rw [runBlocks_eq_of_transcriptBefore s sk m (st.tScan g₁).val g₁ g₂
         (hcov _ g₁ (Nat.le_of_lt_succ (st.tScan g₁).isLt)) htrs,
       runBlocks_eq_of_transcriptBefore s sk m (st.tHT2 g₁).val g₁ g₂
@@ -178,7 +179,9 @@ theorem costHT2_HT1_const (m : Message) (st : StageTimes D)
   have htr1 : transcriptBefore s sk m (st.tHT1 g₁).val g₁ =
       transcriptBefore s sk m (st.tHT1 g₂).val g₂ := congrArg (fun p => p.2.2.2.2.2) h
   unfold costHT2 costHT1
-  rw [← hts, ← ht2, ← ht1] at htrs htr2 htr1 ⊢
+  rw [← hts] at htrs ⊢
+  rw [← ht2] at htr2 ⊢
+  rw [← ht1] at htr1 ⊢
   rw [runBlocks_eq_of_transcriptBefore s sk m (st.tScan g₁).val g₁ g₂
         (hcov _ g₁ (Nat.le_of_lt_succ (st.tScan g₁).isLt)) htrs,
       runBlocks_eq_of_transcriptBefore s sk m (st.tHT2 g₁).val g₁ g₂
@@ -206,7 +209,10 @@ theorem costHT2_HT1_HT0_const (m : Message) (st : StageTimes D)
   have htr0 : transcriptBefore s sk m (st.tHT0 g₁).val g₁ =
       transcriptBefore s sk m (st.tHT0 g₂).val g₂ := congrArg (fun p => p.2.2.2.2.2.2.2) h
   unfold costHT2 costHT1 costHT0
-  rw [← hts, ← ht2, ← ht1, ← ht0] at htrs htr2 htr1 htr0 ⊢
+  rw [← hts] at htrs ⊢
+  rw [← ht2] at htr2 ⊢
+  rw [← ht1] at htr1 ⊢
+  rw [← ht0] at htr0 ⊢
   rw [runBlocks_eq_of_transcriptBefore s sk m (st.tScan g₁).val g₁ g₂
         (hcov _ g₁ (Nat.le_of_lt_succ (st.tScan g₁).isLt)) htrs,
       runBlocks_eq_of_transcriptBefore s sk m (st.tHT2 g₁).val g₁ g₂
