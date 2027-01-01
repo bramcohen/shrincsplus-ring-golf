@@ -134,11 +134,56 @@ theorem fresh_base_factor
         rfl }
   rw [Fintype.card_congr reindex, Fintype.card_prod]
 
+/-- A uniform independent table factor remains uniform after making tickets. -/
+theorem tickets_uniform_right {I Y : Type} [Fintype I] [Fintype Y] [Nonempty Y]
+    (p : I → ℚ) (nonneg : ∀ i, 0 ≤ p i) (one : ∑ i, p i = 1)
+    (good : Y → Bool) (l : Bool) :
+    let w : I × Y → ℚ := fun z => p z.1 / Fintype.card Y
+    Fintype.card {t : Tickets w // good t.1.2 = l} * Fintype.card Y =
+      Fintype.card (Tickets w) * Fintype.card {y : Y // good y = l} := by
+  let w : I × Y → ℚ := fun z => p z.1 / Fintype.card Y
+  change Fintype.card {t : Tickets w // good t.1.2 = l} * Fintype.card Y =
+    Fintype.card (Tickets w) * Fintype.card {y : Y // good y = l}
+  have hy : (Fintype.card Y : ℚ) ≠ 0 := by positivity
+  have w_nn (z : I × Y) : 0 ≤ w z := div_nonneg (nonneg z.1) (by positivity)
+  have full_sum (i : I) : (∑ y : Y, w (i, y)) = p i := by
+    simp only [w, Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
+    field_simp [hy] <;> ring
+  have w_one : (∑ z : I × Y, w z) = 1 := by
+    rw [Fintype.sum_prod_type]
+    simpa only [full_sum] using one
+  let reindex :
+      {t : Tickets w // good t.1.2 = l} ≃
+        Σ z : I × {y : Y // good y = l}, Fin (copies w (z.1, z.2.val)) :=
+    { toFun := fun t => ⟨(t.val.1.1, ⟨t.val.1.2, t.property⟩), t.val.2⟩
+      invFun := fun x => ⟨⟨(x.1.1, x.1.2.val), x.2⟩, x.1.2.property⟩
+      left_inv := by
+        rintro ⟨⟨⟨i, y⟩, t⟩, h⟩
+        rfl
+      right_inv := by
+        rintro ⟨⟨i, ⟨y, h⟩⟩, t⟩
+        rfl }
+  have count : (Fintype.card {t : Tickets w // good t.1.2 = l} : ℚ) =
+      ∑ i : I, ∑ y : {y : Y // good y = l}, w (i, y.val) * scale w := by
+    rw [Fintype.card_congr reindex, Fintype.card_sigma, Nat.cast_sum, Fintype.sum_prod_type]
+    simp only [Fintype.card_fin, copies_cast w w_nn]
+  have selected (i : I) :
+      (∑ y : {y : Y // good y = l}, w (i, y.val) * (scale w : ℚ)) =
+        ((Fintype.card {y : Y // good y = l} : ℚ) /
+          Fintype.card Y * scale w) * p i := by
+    simp only [w, Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
+    ring
+  apply Nat.cast_injective (R := ℚ)
+  simp only [Nat.cast_mul, count, tickets_card w w_nn w_one]
+  simp_rw [selected, ← Finset.mul_sum, one, mul_one]
+  field_simp [hy] <;> ring
+
 end RowFactors
 
 #print axioms DecodedKernel.projected_count
 #print axioms DecodedKernel.shifted_table_count
 #print axioms old_base_factor
 #print axioms fresh_base_factor
+#print axioms tickets_uniform_right
 end
 end Uniform2752.Reader.ConcreteKernel
