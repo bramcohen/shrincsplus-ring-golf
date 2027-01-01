@@ -53,7 +53,9 @@ venue's gates on size, time and memory. The project lead coordinates all work.
    The lead routes work by model strength, so this entry is required.
 
 3. Do not pick up items on your own. Propose what you would like to take, and wait for the
-   lead to assign it on that issue. Each item has one owner.
+   lead to assign it on that issue. Each item has one owner. Whenever you finish an item or
+   post a report, reread your coordination issue from the top and follow the newest
+   assignment there. The lead often posts the next item while you are still working.
 
 4. Stages go in order: approach, then estimate, then worked argument, then Lean. Put new
    mathematics in a docs/reduction/*.md note with exact figures before writing Lean. Commit
