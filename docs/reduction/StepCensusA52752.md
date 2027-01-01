@@ -1,6 +1,6 @@
 ## 7. Image and signer
 
-Total 633. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (468), 6 (7). Risk low (214), med (343), high (76).
+Total 635. Stages 0 (0), 1 (0), 2 (7), 3 (0), 4 (151), 5 (470), 6 (7). Risk low (214), med (345), high (76).
 
 Baseline main `9b5586cc3` still requires the image switch. The reader consumes
 completeness and the call floor. Termination and compression are companion
@@ -264,6 +264,8 @@ stated inputs. The seven stage 2 release checks remain open.
 | 7.5.9.48 | Split on the top layer by excluded middle to avoid a decidability timeout | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 36d30950b SignLogLowerReturnLead2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +24 B · isolated entry vs follow18 36d30950b |
 | 7.5.9.49 | Qualify both owner codec byte calls as in 48e923795 | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 7fddc4004 SignLogA5Choices2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +16 B · owner bytes vs follow19 7fddc4004 |
 | 7.5.9.50 | Simplify setting the isolated target word to its existing width | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 7fddc4004 SignLogLowerReturnLead2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +19 B · target word vs follow19 7fddc4004 |
+| 7.5.9.51 | Qualify the codec for both typed owner records | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate b87eb05dd SignLogA5Typed2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +16 B · typed records vs follow20 b87eb05dd |
+| 7.5.9.52 | Qualify the layer length in the lower seek setup bound | 7.5.9 | 5 | w2 | med | S | bramcohen/w2-a5-integrate b87eb05dd SignLogLowerReturnSetup2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +12 B · setup length vs follow20 b87eb05dd |
 | 7.5.10 | Carry owner menu parameters across installation before specializing to the decoded state | 7.5 | 5 | w2 | high | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +758 B · proposed owner installation memory repair 66c62ad3f |
 | 7.5.10.1 | Identify the owner profile word with the height selected for the route | 7.5.10 | 5 | w2 | med | S | bramcohen/w2-a5-integrate 66c62ad3f SignLogOwnerRing2752.lean | — | @G7.1 | @G7.1 | @G7.1 | — |
 | 7.5.10.2 | Check salt words before installing the cursor in the owner state | 7.5.10 | 5 | w2 | high | S | bramcohen/w2-a5-integrate 43f32c7bb SignLogOwnerSalt2752.lean | — | @G7.1 | @G7.1 | @G7.1 | spend · 0 μG / −0 s / +272 B · salt installation repair vs follow4 43f32c7bb |
