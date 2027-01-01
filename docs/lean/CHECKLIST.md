@@ -1,7 +1,7 @@
 # Lean Proof Checklist (`images2752.Security` & `Certificate`)
 
 > Auto-generated from `docs/lean/checklist.toml` (`stage-ii-v3`) via `python3 -B tools/checklist.py --render`.
-> Active auditors: `opus-b1`, `opus-g1`, `opus-e1`, `neon-3`.
+> Active auditors: `opus-b1`, `opus-g1`, `opus-e1`, `neon-3`, `astra-w19`.
 
 ## Headline: **0 / 127 leaves checked**
 
@@ -11,8 +11,8 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | :--- | ---: | :--- |
 | **Checked** | **0** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
-| Audited (awaiting VM build) | 40 | Written + audited `SOUND`, VM job not yet recorded |
-| Written (awaiting VM + audit) | 61 | Written at a recorded `sha`, neither VM-built nor audited |
+| Audited (awaiting VM build) | 41 | Written + audited `SOUND`, VM job not yet recorded |
+| Written (awaiting VM + audit) | 60 | Written at a recorded `sha`, neither VM-built nor audited |
 | Unwritten | 26 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **127** | Organized under 34 grouping nodes rooted at `CERT` |
 
@@ -50,7 +50,7 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 ## Tree View (Groups & Leaves)
 
 - [ ] **`CERT`** *(group: ShrincsGolf.Certificate Alias29.U2752.images2752 (8 fields + assembly) — 0/127 leaves)*
-  - [ ] **`CERT.1`** [xW  B  A] `Images2752.images2752_admission` (owner: `main`)
+  - [ ] **`CERT.1`** [xW  B xA] `Images2752.images2752_admission` (owner: `main`)
   - [ ] **`CERT.2`** *(group: Certificate.completeness (SignLogCompleteRows2752) — 0/8 leaves)*
     - [ ] **`CERT.2.1`** [ W  B  A] `Top2752KeygenTie.keygen_tie_and_budget` (owner: *unowned*)
     - [ ] **`CERT.2.2`** [ W  B  A] `Uniform2752KeyFailure.keygen_empty_root_witness` (owner: *unowned*)
@@ -92,9 +92,9 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
       - [ ] **`CERT.3.2.9`** [xW  B  A] `SignLogCapMomentAverage2752.average_sign_to_adaptive_signPrice` (owner: `neon-1`)
       - [ ] **`CERT.3.2.ASM`** [xW  B  A] `SignLogCapMomentFlow2752.sign_price_le_2_16` (owner: `neon-1`)
     - [ ] **`CERT.3.ASM`** [xW  B xA] `SignAdaptiveMoment2752.images2752_compressionBudgets` (owner: `neon-3`)
-  - [ ] **`CERT.4`** [xW  B  A] `SignLogAdmission2752.images2752_verification_cycles` (owner: `main`)
-  - [ ] **`CERT.5`** [xW  B  A] `SignLogAdmission2752.images2752_verification_cycle_limit` (owner: `main`)
-  - [ ] **`CERT.6`** [xW  B  A] `SignLogAdmission2752.images2752_verification_compression_limit` (owner: `main`)
+  - [ ] **`CERT.4`** [xW  B  A] `VerifierLimits2752.limits_proved` (owner: `main`)
+  - [ ] **`CERT.5`** [xW  B  A] `VerifierLimits2752.limits_proved` (owner: `main`)
+  - [ ] **`CERT.6`** [xW  B  A] `VerifierLimits2752.limits_proved` (owner: `main`)
   - [ ] **`CERT.7`** *(group: Certificate.security (Uniform2752FinalAssembly2752: 22 inputs + size-chain) — 0/71 leaves)*
     - [ ] **`R`** *(group: ReaderInputs (14 inputs of FinalAssembly2752) — 0/37 leaves)*
       - [ ] **`R.1`** [xW  B  A] `SignLogInstalledGridScope2752.scope_log` (owner: `neon-2`)
@@ -190,7 +190,7 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
       - [ ] **`S.3`** [xW  B  A] `ShrinkTrim2752.trim_block_tree_folded` (owner: `neon-3`)
     - [ ] **`CERT.7.ASM`** [xW  B  A] `Uniform2752FinalAssembly2752.images2752_security_of_inputs` (owner: `primary`)
   - [ ] **`CERT.8`** *(group: Certificate.termination (SignLogCapTotalTermination2752) — 0/16 leaves)*
-    - [ ] **`CERT.8.1`** [xW  B  A] `SignLogCapComplete2752.keygen_termination` (owner: `main`)
+    - [ ] **`CERT.8.1`** [xW  B  A] `SignLogCapSubmission2752.verify_terminates` (owner: `main`)
     - [ ] **`CERT.8.2`** *(group: Sign termination & owner walk (census 7.7) — 0/13 leaves)*
       - [ ] **`CERT.8.2.1`** [xW  B  A] `Top2752KeygenTieFull.keyEvidence` (owner: `main`)
       - [ ] **`CERT.8.2.2`** [xW  B xA] `SignLogCapWalkPhi2752.holds_spend_and_offer_budget` (owner: `opus-b1`)
@@ -200,14 +200,14 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
         - [ ] **`CERT.8.2.3.3`** [xW  B xA] `SignLogCapWalkRootSweep2752.root_sweep_preserves_state_inv` (owner: `opus-b1`)
         - [ ] **`CERT.8.2.3.4`** [ W  B  A] `SignLogCapWalkInit2752.live_at_initial_and_budget_hook` (owner: `opus-b1`)
       - [ ] **`CERT.8.2.4`** *(group: Owner walk local edges by cut group (opus-b1) — 0/6 leaves)*
-        - [ ] **`CERT.8.2.4.1`** [xW  B  A] `SignLogCapWalkEdgeSeek2752.edge_nonrootSeek_and_tipAt` (owner: `neon-3`)
+        - [ ] **`CERT.8.2.4.1`** [xW  B  A] `SignLogCapWalkEdgeSeekTip2752.edge_seek` (owner: `neon-3`)
         - [ ] **`CERT.8.2.4.2`** [xW  B xA] `SignLogCapWalkEdgeScan2752.edge_nonrootScan_and_down` (owner: `opus-b1`)
-        - [ ] **`CERT.8.2.4.3`** [xW  B  A] `SignLogCapWalkEdgeDeep2752.edge_nonrootMatch_deep` (owner: `neon-3`)
-        - [ ] **`CERT.8.2.4.4`** [xW  B  A] `SignLogCapWalkEdgeIndexed2752.edge_nonrootMatch_indexed` (owner: `neon-3`)
+        - [ ] **`CERT.8.2.4.3`** [xW  B  A] `SignLogCapWalkEdgePair2752.edge_pair_deep` (owner: `neon-3`)
+        - [ ] **`CERT.8.2.4.4`** [xW  B  A] `SignLogCapWalkEdgePair2752.edge_pair_indexed` (owner: `neon-3`)
         - [ ] **`CERT.8.2.4.5`** [xW  B xA] `SignLogCapWalkEdgeRoot2752.edge_root_and_childBack` (owner: `opus-b1`)
         - [ ] **`CERT.8.2.4.6`** [ W  B  A] `SignLogCapWalkEdgeOffer2752.edge_atOffer_paid_and_empty` (owner: `opus-b1`)
       - [ ] **`CERT.8.2.ASM`** [ W  B  A] `SignLogCapTotalTermination2752.walk_at_top_of_edges` (owner: `opus-b1`)
-    - [ ] **`CERT.8.3`** [xW  B  A] `SignLogCapComplete2752.verify_termination` (owner: `main`)
+    - [ ] **`CERT.8.3`** [xW  B  A] `VerifierLimits2752.limits_proved` (owner: `main`)
     - [ ] **`CERT.8.ASM`** [xW  B  A] `SignLogCapTotalTermination2752.termination_of_walk` (owner: `opus-b1`)
   - [ ] **`CERT.ASM`** [ W  B  A] `Uniform2752Certificate2752.images2752_certificate` (owner: `primary`)
 
@@ -216,10 +216,10 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | Leaf ID | Boxes | Est (d) | Module.Theorem | Premise Leaves | Owner | SHA | Job | Auditor / Verdict | Statement |
 | :--- | :---: | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `CERT.ASM` | `[ W  B  A]` | 0.25 | `Uniform2752Certificate2752.images2752_certificate` | `CERT.1`, `CERT.2.ASM`, `CERT.3.ASM`, `CERT.4`, `CERT.5`, `CERT.6`, `CERT.7.ASM`, `CERT.8.ASM` | `primary` | — | — | — | `CERT assembly: ∃ C, ShrincsGolf.Certificate Alias29.U2752.images2752 C` |
-| `CERT.1` | `[xW  B  A]` | 0.25 | `Images2752.images2752_admission` | — | `main` | `392d492523` | — | — | `Alias29.U2752.images2752.Admission` |
-| `CERT.4` | `[xW  B  A]` | 0.25 | `SignLogAdmission2752.images2752_verification_cycles` | — | `main` | `392d492523` | — | — | `Alias29.U2752.images2752.VerificationCycles C` |
-| `CERT.5` | `[xW  B  A]` | 0.25 | `SignLogAdmission2752.images2752_verification_cycle_limit` | — | `main` | `392d492523` | — | — | `C <= Alias29.U2752.images2752.sizes.signature * ShrincsGolf.VERIFICATION_CYCLES_PER_BYTE` |
-| `CERT.6` | `[xW  B  A]` | 0.25 | `SignLogAdmission2752.images2752_verification_compression_limit` | — | `main` | `392d492523` | — | — | `Alias29.U2752.images2752.VerificationCompressionLimit` |
+| `CERT.1` | `[xW  B xA]` | 0.25 | `Images2752.images2752_admission` | — | `main` | `392d492523` | — | astra-w19 (SOUND) | `Alias29.U2752.images2752.Admission` |
+| `CERT.4` | `[xW  B  A]` | 0.25 | `VerifierLimits2752.limits_proved` | — | `main` | `392d492523` | — | — | `Alias29.U2752.images2752.VerificationCycles 502029 (via VerifierLimits2752.limits_proved, unconditional for any kg sg)` |
+| `CERT.5` | `[xW  B  A]` | 0.25 | `VerifierLimits2752.limits_proved` | — | `main` | `392d492523` | — | — | `502029 <= Alias29.U2752.images2752.sizes.signature * ShrincsGolf.VERIFICATION_CYCLES_PER_BYTE (via VerifierLimits2752.limits_proved)` |
+| `CERT.6` | `[xW  B  A]` | 0.25 | `VerifierLimits2752.limits_proved` | — | `main` | `392d492523` | — | — | `Alias29.U2752.images2752.VerificationCompressionLimit (via VerifierLimits2752.limits_proved)` |
 | `CERT.2.1` | `[ W  B  A]` | 1.00 | `Top2752KeygenTie.keygen_tie_and_budget` | — | — | — | — | — | `∃ b, b.bound < CYCLE_LIMIT ∧ (∀ sk, ∃ T : KeygenTie.Tie sk, KeygenTie.budgetOf T = b ∧ T.mL + (T.mP + (T.mK + T.mR)) ≤ 130 * (T.BL + T.BP + T.BR) + (T.XL + T.XP + T.XR + T.XK))` |
 | `CERT.2.2` | `[ W  B  A]` | 1.00 | `Uniform2752KeyFailure.keygen_empty_root_witness` | `CERT.2.1` | — | — | — | — | `∀ sk, ∃ (D : Finset Query) (x : ∀ j : Site, Draw (D → BitVec 256) j), footprint (liftM (KeygenTie.plan.lost sk)) ⊆ D ∧ (∀ g, evalWithAnswerFn (extend D ∅ g) (KeygenTie.plan.tree sk) = none → EmptyRoot x g)` |
 | `CERT.2.3.1` | `[ W  B  A]` | 0.50 | `SignLogComplete2752.issued_wire_and_accepts` | — | — | — | — | — | `Concrete Issued.Wire images2752.sizes.signature Salt Body, query : Message → Salt → Query, and accepts predicate` |
@@ -259,22 +259,22 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | `S.1` | `[xW  B  A]` | 0.50 | `Alias29CachedRows.cached_rows_and_integer_step` | — | `neon-3` | `8b0dacbaa7` | — | — | `Alias29CachedRows / Alias29Eval* / Alias29IntegerBase feeding Alias29IntegerStep in SecurityClose2752` |
 | `S.2` | `[xW  B  A]` | 0.50 | `Uniform2754ReplayVerified15.load_15_to_21_split` | — | `neon-3` | `8b0dacbaa7` | — | — | `Split Uniform2754Load15..21{Defs,Sizes,Join,Stage1..10} feeding Uniform2754ReplayVerified15..21` |
 | `S.3` | `[xW  B  A]` | 0.50 | `ShrinkTrim2752.trim_block_tree_folded` | — | `neon-3` | `78f735ed25` | — | — | `TrimBlockTree: 525 wrapper modules folded into 15 passZip/answerZip modules (-1.38 MB raw, -510 mods; trim-main @ 78f735ed25)` |
-| `CERT.8.1` | `[xW  B  A]` | 0.25 | `SignLogCapComplete2752.keygen_termination` | — | `main` | `392d492523` | — | — | `∀ h sk, (evalWithAnswerFn h (images2752.run .keygen sk)).cycles < CYCLE_LIMIT` |
+| `CERT.8.1` | `[xW  B  A]` | 0.25 | `SignLogCapSubmission2752.verify_terminates` | — | `main` | `392d492523` | — | — | `∀ h sk, (evalWithAnswerFn h (images2752.run .keygen sk)).cycles < CYCLE_LIMIT (SignLogCapSubmission2752.verify_terminates)` |
 | `CERT.8.2.1` | `[xW  B  A]` | 0.25 | `Top2752KeygenTieFull.keyEvidence` | — | `main` | `2a821cebe9` | — | — | `KeyEvidence images2752 Keygen.RootPackets.Pair unconditionally on main (Top2752KeygenTieFull:131; census 7.7.1)` |
 | `CERT.8.2.2` | `[xW  B xA]` | 1.00 | `SignLogCapWalkPhi2752.holds_spend_and_offer_budget` | — | `opus-b1` | `61ac1c934d` | — | neon-3 (SOUND) | `Owner walk potential (SignLogCapWalkPhi2752 + SignLogCapWalkOfferLeft2752): Holds H (left H x) x, holds_initial, holds_spend, and callback budget premises of paid_edge (census 7.7.3.3.2.1, opus-b1-term77 @ 61ac1c934d, local rc 0)` |
 | `CERT.8.2.3.1` | `[xW  B xA]` | 0.75 | `SignLogCapWalkAccount2752.owner_spine_and_point` | — | `opus-b1` | `61ac1c934d` | — | neon-3 (SOUND) | `OwnerAccount, OwnerControl, OwnerLengths, OwnerIdle, OwnerScanning, OwnerRest, OwnerStack, OwnerPoint + Usage sums (census 7.7.3.3.2.2; revised At takes ownerTop p at 61ac1c934d, pending VM term77)` |
 | `CERT.8.2.3.2` | `[xW  B xA]` | 1.00 | `SignLogCapWalkLive2752.state_inv_and_frame_transport` | `CERT.8.2.3.1` | `opus-b1` | `3aaacffcc0` | — | neon-3 (SOUND) | `SignLogCapWalkUsage2752 + SignLogCapWalkLive2752: WalkCtx, TreeRegs, OfferRegs (W-1/W-2 fixed), RetainedState, PhysicalState, StateInv, usage sums (opus-b1 @ 3aaacffcc0; entry-fix e u for 0x18f8 in walk-main rebase)` |
 | `CERT.8.2.3.3` | `[xW  B xA]` | 1.00 | `SignLogCapWalkRootSweep2752.root_sweep_preserves_state_inv` | `CERT.8.2.3.2` | `opus-b1` | `65082e51bb` | — | neon-3 (SOUND) | `Owner root 0x101040 instantiation of root_fresh_descend, child_return_fresh_scan, reload_resumed_with_step, pop/drained, orient, advance_half_step (opus-b1 @ 65082e51bb, built locally)` |
 | `CERT.8.2.3.4` | `[ W  B  A]` | 0.75 | `SignLogCapWalkInit2752.live_at_initial_and_budget_hook` | `CERT.8.2.2`, `CERT.8.2.3.2` | `opus-b1` | — | — | — | `Initiality Source + Start -> LiveAt ctx (budget H) t0 and BudgetOK accounting hook (census 7.7.3.3.2.2; carbon-3 paper)` |
-| `CERT.8.2.4.1` | `[xW  B  A]` | 1.00 | `SignLogCapWalkEdgeSeek2752.edge_nonrootSeek_and_tipAt` | `CERT.8.2.2`, `CERT.8.2.3.2` | `neon-3` | `eb34ed57d7` | — | — | `Cut 1 (nonrootSeek full exit + nonfull dispatch) and Cut 2 (tipAt Store.leaf) local Edge lemmas (census 7.7.3.3.2.3; neon-3-walk-edges @ eb34ed57d7, rebased on 61ac1c934d)` |
+| `CERT.8.2.4.1` | `[xW  B  A]` | 1.00 | `SignLogCapWalkEdgeSeekTip2752.edge_seek` | `CERT.8.2.2`, `CERT.8.2.3.2` | `neon-3` | `eb34ed57d7` | — | — | `edge_seek & edge_tip: Cut 1 (nonrootSeek full exit + nonfull dispatch) and Cut 2 (tipAt Store.leaf) local Edge lemmas (census 7.7.3.3.2.3; neon-3-walk-edges @ eb34ed57d7)` |
 | `CERT.8.2.4.2` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgeScan2752.edge_nonrootScan_and_down` | `CERT.8.2.2`, `CERT.8.2.3.2` | `opus-b1` | `61ac1c934d` | — | neon-3 (SOUND) | `Cuts 3 & 4 (nonrootScan partner hit & exhaustion + nonrootDown) local Edge lemmas (census 7.7.3.3.2.3; opus-b1 @ 61ac1c934d, local rc 0, 6.8 GB peak)` |
-| `CERT.8.2.4.3` | `[xW  B  A]` | 1.00 | `SignLogCapWalkEdgeDeep2752.edge_nonrootMatch_deep` | `CERT.8.2.2`, `CERT.8.2.3.2` | `neon-3` | `eb34ed57d7` | — | — | `Cut 5 (nonrootMatch deep save 4 <= r < d.count) local Edge lemma (census 7.7.3.3.2.3; neon-3-walk-edges @ eb34ed57d7, rebased on 61ac1c934d)` |
-| `CERT.8.2.4.4` | `[xW  B  A]` | 1.00 | `SignLogCapWalkEdgeIndexed2752.edge_nonrootMatch_indexed` | `CERT.8.2.2`, `CERT.8.2.3.2` | `neon-3` | `eb34ed57d7` | — | — | `Cuts 6a & 6b (nonrootMatch indexed r in {2,3}, Accept and reject) local Edge lemmas (census 7.7.3.3.2.3; neon-3-walk-edges @ eb34ed57d7, rebased on 61ac1c934d)` |
+| `CERT.8.2.4.3` | `[xW  B  A]` | 1.00 | `SignLogCapWalkEdgePair2752.edge_pair_deep` | `CERT.8.2.2`, `CERT.8.2.3.2` | `neon-3` | `eb34ed57d7` | — | — | `Cut 5 (nonrootMatch deep save 4 <= r < d.count) local Edge lemma (census 7.7.3.3.2.3; neon-3-walk-edges @ eb34ed57d7)` |
+| `CERT.8.2.4.4` | `[xW  B  A]` | 1.00 | `SignLogCapWalkEdgePair2752.edge_pair_indexed` | `CERT.8.2.2`, `CERT.8.2.3.2` | `neon-3` | `eb34ed57d7` | — | — | `Cuts 6a & 6b (nonrootMatch indexed r in {2,3}, Accept and reject) local Edge lemmas (census 7.7.3.3.2.3; neon-3-walk-edges @ eb34ed57d7)` |
 | `CERT.8.2.4.5` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgeRoot2752.edge_root_and_childBack` | `CERT.8.2.2`, `CERT.8.2.3.3` | `opus-b1` | `65082e51bb` | — | neon-3 (SOUND) | `Cuts 7a-7d (rootFresh, childBack root & deep, rootPending) local Edge lemmas (opus-b1 @ 65082e51bb, built locally)` |
 | `CERT.8.2.4.6` | `[ W  B  A]` | 1.00 | `SignLogCapWalkEdgeOffer2752.edge_atOffer_paid_and_empty` | `CERT.8.2.2`, `CERT.8.2.3.3` | `opus-b1` | — | — | — | `Cuts 8a-8d & Cut 9 (atOffer paid_edge all 4 judge outcomes & empty_edge miss; includes Bundle H capwalk 8.1.2.1.1.8) (census 7.7.3.3.2.3)` |
 | `CERT.8.2.ASM` | `[ W  B  A]` | 0.50 | `SignLogCapTotalTermination2752.walk_at_top_of_edges` | `CERT.8.2.1`, `CERT.8.2.3.4`, `CERT.8.2.4.1`, `CERT.8.2.4.2`, `CERT.8.2.4.3`, `CERT.8.2.4.4`, `CERT.8.2.4.5`, `CERT.8.2.4.6` | `opus-b1` | — | — | — | `CERT.8.2 assembly: ∀ h x, WalkAtTop h x via OwnerWalk.walk_of_edges (census 7.7.3.3.2)` |
-| `CERT.8.3` | `[xW  B  A]` | 0.25 | `SignLogCapComplete2752.verify_termination` | — | `main` | `392d492523` | — | — | `∀ h x, (evalWithAnswerFn h (images2752.run .verify x)).cycles < CYCLE_LIMIT` |
-| `CERT.8.ASM` | `[xW  B  A]` | 0.25 | `SignLogCapTotalTermination2752.termination_of_walk` | `CERT.8.1`, `CERT.8.2.ASM`, `CERT.8.3` | `opus-b1` | `49d6ba9366` | — | — | `CERT.8 assembly: Alias29.U2752.images2752.Termination via termination_of_walk` |
+| `CERT.8.3` | `[xW  B  A]` | 0.25 | `VerifierLimits2752.limits_proved` | — | `main` | `392d492523` | — | — | `∀ h x, (evalWithAnswerFn h (images2752.run .verify x)).cycles < CYCLE_LIMIT (via VerifierLimits2752.limits_proved)` |
+| `CERT.8.ASM` | `[xW  B  A]` | 0.25 | `SignLogCapTotalTermination2752.termination_of_walk` | `CERT.8.1`, `CERT.8.2.1`, `CERT.8.2.ASM`, `CERT.8.3` | `opus-b1` | `49d6ba9366` | — | — | `CERT.8 assembly: Alias29.U2752.images2752.Termination via termination_of_walk (conditional assembler)` |
 | `R.1` | `[xW  B  A]` | 0.50 | `SignLogInstalledGridScope2752.scope_log` | — | `neon-2` | `6d3d379e0c` | — | — | `logDomain a ⊆ PopulationScope.domain a Q (census 1.1.1.3)` |
 | `R.2` | `[xW  B xA]` | 0.50 | `ReaderPaidCylinder2752.reader_ft` | — | `neon-2` | `e39f851a2b` | — | opus-b1 (SOUND) | `∀ ρ sk t x, UpperFacts (Ut₀ (paidFocusedCalls hb) ρ sk) t x 3 (census 1.1.1.5)` |
 | `R.3` | `[xW  B xA]` | 0.50 | `ReaderPaidCylinder2752.reader_fs` | — | `neon-2` | `e39f851a2b` | — | opus-b1 (SOUND) | `∀ ρ sk s x, UpperFacts (Us₀ (paidFocusedCalls hb) ρ sk) s x 2 (census 1.1.1.6)` |
