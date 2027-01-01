@@ -2600,6 +2600,7 @@ globs = [
   "HT3LazyDown131Cursor",
   "HT3LazyDown131LimitWord",
   "HT3LazyDown131Node",
+  "HT3LazyDown131Room",
   "HT3LazyDown131Start",
   "HT3LazyDown261Cursor",
   "HT3LazyDown261Left",
