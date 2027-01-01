@@ -25,8 +25,8 @@ inspection. No kernel replay is claimed here.
 | Quote64 | 1 | Replacement rows below, original unknown | Check the width-specific fee transitions and PerWidth64.day0 through day7 and priced |
 | Four | 5 | No mask menu source identified | FourEvens, FourOdds, FourOddsB and FourG4At2 check Front and Rear cases. MenuTrial.covered requires test evidence |
 | FourCore | 2 | No complete core identified | FourEndpoints.checkThin, initialCheck and billQ4, then FourPrice assembly |
-| FourRates | 2 | No complete rate source identified | FourVerify0.rate0L0 through rate0L4 and FourRootRates rate families, then FourPrice |
-| TraceRootRates | 2 | TraceLight supplies candidate digits only | TraceRootStage.laneRead and TraceUsable.usable. The latter requires Correct D |
+| FourRates | 2 | Replacement rates below, original unknown | FourVerify0.rate0L0 through rate0L4 and FourRootRates rate families, then FourPrice |
+| TraceRootRates | 2 | Regenerated digits below, matched TraceLight | TraceRootStage.laneRead and TraceUsable.usable. The latter requires Correct D |
 
 ## Recovered source identities
 
@@ -124,3 +124,67 @@ with SHA-256 `11a639a294d3d0c8ffbc73e7aa68b7352dd06f903d91560a7f2197c59192176f`.
 The other 136 entries have no comparison against historical output.
 This is a replacement data generator for Quote16, Quote32 and Quote64.
 It does not recover their original emitters or certify the daily bounds.
+
+## Rate reconstruction
+
+**Approach.** Evaluate the empty-mask catalogue columns used in
+`ChainRimAction.lanes` from the alphabet. Use the definitions of
+`ChainRimBooks.shelf` and `WarmProof.majorant` to select and combine
+the columns. Validate the root path against the tracked TraceLight words.
+
+**Estimate.** The definition of FourPrice.laneId requires five cases,
+represented by (width, catalogue block) = (16,7), (16,1), (32,1),
+(64,1), (16,0). At each total q = l + n from 0 to 4 there are q + 1
+choices of l and q + 1 choices of output j, giving exactly
+5 × (1 + 4 + 9 + 16 + 25) = 275 rates. For root load l from 0 to 28,
+the two flags require 2 × (1 + … + 29) = 870 limbs including zeros.
+
+**Argument.** For each mask the six catalogue entries (a,c,d,e,g,h)
+encode the polynomial
+`(a+cX) + (d+eX)Y + (g+hX)Z`.
+In its q-th power the coefficient of Y^(n−t) Z^t is the product
+of the three linear factors in X raised respectively to l, n−t and t,
+times the multinomial coefficient. Sum over alphabet words with
+multiplicity, then use sign (−1)^popcount(mask) for inclusion-exclusion
+at the empty mask. The multinomial coefficient is also in the positive
+denominator of WarmProofRank.value, so it cancels before rounding.
+For the false lane take the nonnegative part of catalogue zero.
+For the true lane take the nonnegative part of catalogue two minus
+catalogue zero and double the denominator. Apply upward rounding in
+units of 2^−500 to each separately, zeroing the true lane when j = q.
+Maximize their sum over 0 ≤ t ≤ n to obtain FourRates. At block zero
+and n = 0 keep the lanes separate and pack each at stride 560 for
+TraceRootRates. This is a data reconstruction argument. The equality
+proofs in FourVerify0, FourRootRates and the root paid obligation still
+need kernel replay.
+
+### Rate replay
+
+Run `python3 -IB docs/reduction/scripts/warm_rate_rows_2752.py` on main
+with this change. Use `--out` with a new directory to retain the data.
+The script implements the rank queries in
+`generators/Uniform2754ChainRimHistGen.py` and the pricing calculation in
+`generators/Uniform2754ChainWarmProofRank.py` directly in Python integers.
+For the coefficient extraction, each unsigned row polynomial has sum
+at most 620000 (checked during replay). Its powered coefficients are
+bounded by 620000^28 < 2^560. Extract them before signed summation
+to avoid borrowing between limbs.
+
+Measured with this script and `wc -lc`, the TraceRootRates stream is
+58 words and 60,021 bytes. Every word matched TraceLight, including
+zero words. The FourRates stream is 275 rows and 24,692 bytes, with
+SHA-256 `8ce77914f02c60796e00ae6e01915689799a4131e124046012459f37c4f00fae`.
+Its fields are case, l, n, j and the hexadecimal numerator over 2^500.
+Both byte counts describe replay data only. They cannot be used to
+estimate a packed Lean module without accounting for its definitions,
+checks and imports.
+
+For a second calculation I used the original NumPy
+`Uniform2754ChainRimHistGen.lanes` arrays grouped by identical row
+with multiplicity as the histogram input to
+`Uniform2754ChainWarmProofRank.value`. For each case above and each
+(l,n,j), evaluate it at (q,early,late,mask) = (l+n,n−t,t,0) over
+t = 0 through n. Sum the flags except for the suppressed true flag
+at j = q and take the largest sum. Measured by integer comparison,
+all 275 results agreed. Both methods share the pricing specification,
+so agreement checks the transcription only.

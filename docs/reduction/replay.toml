@@ -2912,3 +2912,7 @@ lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
 [quote_counters_2752]
 note = "CertificateTableRecovery2752.md"
 lines = ["Quote16S1 matched, rows 144 sha256 11a639a294d3d0c8ffbc73e7aa68b7352dd06f903d91560a7f2197c59192176f"]
+
+[warm_rate_rows_2752]
+note = "CertificateTableRecovery2752.md"
+lines = ["TraceRootRates 58 9ca89761777ca870d4092355509a2c9adb9e126a27be8f507ca9560da2d69d94", "FourRates 275 8ce77914f02c60796e00ae6e01915689799a4131e124046012459f37c4f00fae"]
