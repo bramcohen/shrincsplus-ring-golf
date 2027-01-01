@@ -177,3 +177,24 @@ and replay_of_unread need a transcript, unread coordinates, fee and
 transition bounds (CERT.3.2.4 and .7). None supplies those witnesses
 for arbitrary segment data. CERT.3.2.6.C at 37b5916acc is a worked
 argument with a script. The Lean coupling and aggregation remain gaps.
+
+## Excluded table provenance
+
+Measured by exact module lookup in the [initial public inventory](https://github.com/bramcohen/shrincsplus-ring-golf/blob/02ff005e56b922f80dbe13a4bb162a81947ffae4/tables/EXCLUDED.csv)
+and tables/EXCLUDED.csv on bundle ba53977386. Sizes are inventory bytes.
+GitHub main path history for each src/<module>.lean returned no commits.
+No matching script was found by module name in generators or
+docs/reduction/scripts. The initial commit records omissions only.
+
+| Module | Bytes | First public inventory | Generator |
+| --- | ---: | --- | --- |
+| Uniform2754ChainRadiusProofJointShiftLightDueMenus | 4320 | 02ff005e56 | unknown |
+| Uniform2754ChainRadiusProofJointShiftLightFiveFlat | 19840 | 02ff005e56 | unknown |
+| Uniform2754ChainRadiusProofJointShiftLightFiveMenus | 6133 | 02ff005e56 | unknown |
+| Uniform2754ChainRadiusProofJointShiftLightQuote16 | 8541 | 02ff005e56 | unknown |
+| Uniform2754ChainRadiusProofJointShiftLightQuote32 | 9584 | 02ff005e56 | unknown |
+| Uniform2754ChainRadiusProofJointShiftLightQuote64 | 9863 | 02ff005e56 | unknown |
+| Uniform2754ChainWarmProofFour | 8821 | 02ff005e56 | unknown |
+| Uniform2754ChainWarmProofFourCore | 17638 | 02ff005e56 | unknown |
+| Uniform2754ChainWarmProofFourRates | 31681 | 02ff005e56 | unknown |
+| Uniform2754ChainWarmProofTraceRootRates | 63578 | 02ff005e56 | unknown |
