@@ -37235,6 +37235,8 @@ globs = [
   "Uniform2752JoinAllocation",
   "Uniform2752JoinAllowance",
   "Uniform2752JoinArrays",
+  "Uniform2752InteriorPair_0_04",
+  "Uniform2752InteriorPair_0_21",
   "Uniform2752JoinArrive",
   "Uniform2752JoinAscend",
   "Uniform2752JoinAsk",
