@@ -1,4 +1,4 @@
-import Alias29ColumnDraws
+import Alias29ColumnSaltSwap
 import Uniform2752ReaderPositiveDraw
 
 /-! Finite weights of the reader posterior. See ReaderPosteriorStatements2752. -/
@@ -6,11 +6,12 @@ namespace Uniform2752.Reader.ConcreteKernel
 open Finset ShrincsGolf
 open _root_.Alias29.Digest (Answer)
 open Short2755.Primary.RootGame.Counter92 (Salt)
-open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab)
+open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab start writeStart writeNat start_write)
 open Uniform2752.Reader.Prep (Draw)
 open scoped Classical BigOperators
 noncomputable section
 set_option autoImplicit false
+set_option exponentiation.threshold 10000
 
 def unifFiberWt (dec : BitVec 256 → Option Answer) (o : Option Answer)
     (w : BitVec 256) : ℚ :=
@@ -38,6 +39,24 @@ theorem unifFiberWt_sum_one (dec : BitVec 256 → Option Answer)
   · simp only [unifFiberWt, if_neg live, Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
     apply mul_inv_cancel₀
     exact_mod_cast (Fintype.card_pos (α := BitVec 256)).ne'
+
+/-- The observed-word identity includes the empty decoder fiber. -/
+theorem fiber_card_mul_unifFiberWt (dec : BitVec 256 → Option Answer)
+    (o : Option Answer) (w : BitVec 256) :
+    ((univ.filter fun v => dec v = o).card : ℚ) * unifFiberWt dec o w =
+      if dec w = o then 1 else 0 := by
+  by_cases hit : dec w = o
+  · have live : (univ.filter fun v => dec v = o).Nonempty :=
+      ⟨w, mem_filter.mpr ⟨mem_univ _, hit⟩⟩
+    simp only [unifFiberWt, if_pos live, if_pos hit]
+    apply mul_inv_cancel₀
+    exact_mod_cast (Finset.card_pos.mpr live).ne'
+  · by_cases live : (univ.filter fun v => dec v = o).Nonempty
+    · simp [unifFiberWt, live, hit]
+    · have empty : (univ.filter fun v => dec v = o).card = 0 := by
+        by_contra nonzero
+        exact live (Finset.card_pos.mp (Nat.pos_of_ne_zero nonzero))
+      simp [unifFiberWt, hit, live, empty]
 
 def sfWeight (dec : BitVec 256 → Option Answer) (fib : FibTab) : ℚ :=
   ∏ k : (Salt × Message) × Option Answer, unifFiberWt dec k.2 (fib k)
@@ -180,8 +199,43 @@ theorem posteriorProductWt_sum_one (U : S → Bool)
 
 end Product
 
+private def highWord (k : Fin (2^164)) : BitVec 256 :=
+  BitVec.ofNat 256 (k.val * 2^92)
+
+private theorem highWord_div (k : Fin (2^164)) :
+    (highWord k).toNat / 2^92 = k.val := by
+  unfold highWord
+  rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by have := k.isLt; omega)]
+  omega
+
+/-- The low 92 bits are fixed and the high 164 bits are free. -/
+theorem start_fiber_card (r : Salt) :
+    Fintype.card {w : BitVec 256 // start w = r} = 2^164 := by
+  let indices : {w : BitVec 256 // start w = r} ≃ Fin (2^164) :=
+    { toFun := fun w => ⟨w.val.toNat / 2^92, by have := w.val.isLt; omega⟩
+      invFun := fun k => ⟨writeStart (highWord k) r, start_write (highWord k) r⟩
+      left_inv := by
+        intro w
+        apply Subtype.ext
+        apply BitVec.eq_of_toNat_eq
+        change (writeStart (highWord ⟨w.val.toNat / 2^92, _⟩) r).toNat = w.val.toNat
+        rw [writeNat, highWord_div]
+        have low : w.val.toNat % 2^92 = r.val := by
+          simpa only [start, ZMod.val_natCast] using congrArg ZMod.val w.property
+        omega
+      right_inv := by
+        intro k
+        apply Fin.ext
+        change (writeStart (highWord k) r).toNat / 2^92 = k.val
+        rw [writeNat, highWord_div]
+        have low := ZMod.val_lt r
+        omega }
+  rw [Fintype.card_congr indices, Fintype.card_fin]
+
 #print axioms unifFiberWt_nonneg
 #print axioms unifFiberWt_sum_one
+#print axioms fiber_card_mul_unifFiberWt
+#print axioms start_fiber_card
 #print axioms sfWeight_nonneg
 #print axioms sfWeight_sum_one
 #print axioms sfDraw
