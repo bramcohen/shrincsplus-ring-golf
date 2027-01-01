@@ -694,3 +694,27 @@ query with phiShift_off_quarter. All ring queries have low byte
 231 and every msg query has low byte 3, so such an equality is
 impossible. Finally, function extensionality reduces the splice
 equivalence to the two branches of the membership test.
+
+### Start table mass
+
+The independent start-table factor of §5.10 is
+
+```lean
+theorem start_table_fiber_fraction (r : Starts) :
+    (Fintype.card {salt : Message → BitVec 256 //
+      (fun m => start (salt m)) = r} : ℚ) /
+      (Fintype.card (Message → BitVec 256) : ℚ) =
+      (Fintype.card Starts : ℚ)⁻¹
+```
+
+Use the equivalence between the function fiber and the dependent
+product of the individual start fibers. It evaluates at each
+message and carries the corresponding pointwise equality. The
+inverse takes the underlying functions and applies function
+extensionality to their equalities. By start_fiber_card each
+factor has size 2^164. The full function table has one 2^256-word
+choice per message. Dividing the powers therefore raises
+2^164 / 2^256 = (2^92)⁻¹ to the message cardinality. This is
+the reciprocal cardinality of Starts, since Salt has 2^92
+elements. The link to the installed game's r0Dist remains a
+separate game agreement.
