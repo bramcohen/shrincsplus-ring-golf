@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[ReaderRemaining44_45Check2752]
+note = "ReaderRemaining44_45_2752.md"
+lines = [
+    "Check 6 (C2 counted-fee repair, #580/#597/#605 desk bounds & D8 usable_tag_of_perm): 514 checks PASS",
+    "ALL 29502 CHECKS PASSED.",
+]
