@@ -6649,6 +6649,7 @@ globs = [
   "SuffixBankLayout",
   "SuffixBankLoad",
   "SuffixBankSplit",
+  "Sweep64Ready2752",
   "Tables",
   "Targets",
   "Tariff",
