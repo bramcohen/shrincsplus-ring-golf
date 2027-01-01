@@ -1,24 +1,21 @@
 import ReaderInstalledEvidence2752
 import ReaderVerifierRelease2752
 
-/-! # Panel issue advance, digest presence, and verifier release choice
-(`5.3.2.3.1–2`, `5.7`, `5.8.7`, `5.9.1.4`)
+/-! # Digest presence, live-link extension, and verifier release choice
+(`5.3.2.3.1–2`, `5.8`, `5.8.7`, `5.9.1.4`)
 
-Formalizes `docs/reduction/NoncePanelPrior2752.md` §3, `docs/reduction/NoncePresent2752.md` §§2–3,
-and `docs/reduction/ReleaseChoice2752.md`:
+Formalizes `docs/reduction/NoncePresent2752.md` §§2–3 and `docs/reduction/ReleaseChoice2752.md`:
 * **§1 (`5.3.2.3.1–2`)**: `point2752_h` (`point2752.h = 197`) and `point2752_T`
   (`point2752.T = 75723`) — 0 premises.
-* **§2 (`5.7` local step)**: `Signing.Match.issue_advance` — local writer advance when
-  `r.selector = none` (`NoncePanelPrior2752.md` §3); `supply` (opening + packed row at
-  `issuedKey`) is owned by `5.7` / `ReaderLookupSupport2752` §§8–11 + `ReaderMaskPlan` §§3–4.
-* **§3 (`5.8` present reduction, `5.9.1.4`)**: `Signing.digest_eq_some` and
-  `Signing.digestAccepted_eq_some` (`hpick` owned by `5.8.4` / `ReaderUpperRecovery`, `hheld`
-  owned by `5.8.3` / `NonceIssue`, `hacc` owned by `ReaderMaskPlan`), plus `liveLinkExt`,
-  `liveLinkExt_off`, `liveLinkExt_iff` (0 extra premises).
-* **§4 (`5.8.7`, `5.8.7.1–3`)**: `release_choose_587` — chooses one `(xs, y)` pair per usable
+* **§2 (`5.8` present reduction, `5.9.1.4`)**: `Signing.digest_eq_some` against the C1-fixed
+  `Signing.digest` (`held r.accepted p`, where `hpick` is owned by `5.8.4` / `ReaderUpperRecovery`
+  and `hheld` is owned by `5.8.3` / `NonceIssue`), plus `liveLinkExt`, `liveLinkExt_off`,
+  `liveLinkExt_iff` (0 extra premises).
+* **§3 (`5.8.7`, `5.8.7.1–3`)**: `release_choose_587` — chooses one `(xs, y)` pair per usable
   triple to discharge both `StepsOff` (`so`) and `signal` via `VerifierRelease.release_pair`;
   `supply` (joint `Machine` + `Installed` witness) is owned by `5.8.1–4` / `1.1.1.13.5.7`.
 
+Note: `Signing.Match.issue_advance` is already provided by `ReaderInstalledIssued2752.lean`.
 Not proved in this file: full `5.3` (`RunGrid` without `Recorded`), `5.7.2`
 (`eligibleResult`/`eligibleRing`), `5.7.4` (two-trial byte equality), and `5.8.1–4`
 (`Machine` + `Installed` construction), which remain separate obligations.
@@ -62,66 +59,24 @@ theorem point2752_h : point2752.h = 197 := rfl
 
 theorem point2752_T : point2752.T = 75723 := rfl
 
-/-! ## 2. Exact local replacement for `advance` at `r.selector = none` (`5.7`, `5.3.2`) -/
+/-! ## 2. Digest presence on one witness (`5.8`, `NoncePresent2752.md` §2) -/
 
 namespace Signing
-variable {V Ω : Type} {N : ℕ} {D : Finset Query} {B : Draw Ω Empty V N D}
-  {ω : {o // B.usable o}} {i j : Half} {w : Trial Empty} {S : Loc → BitVec 256}
-  {r : Signing} {d : Menu V} {h : Hash}
+variable {V : Type}
 
-/-- Local writer advance when `r.selector = none` (`NoncePanelPrior2752.md`, `5.7`, `5.3.2`). -/
-theorem Match.issue_advance
-    (x : r.Match d h w B ω i j S) (off : r.selector = none)
-    {n : ℕ} (ag : w.Agree n) (act : w.Active n)
-    (sign : IsSign w.p w.tree w.x n)
-    (supply : ∀ m k es rel,
-      Run w.p w.tree w.x n = ((Raw.sign m k, es), rel) →
-      ∀ z, evalWithAnswerFn w.h (CappedWriter.programs .sign (w.sk, m)) = some z →
-        w.kept (w.place m z) →
-        opening (config r.game) (starts r.salt) (r.digest d h) m =
-          some (issuedKey w m z) ∧
-        (r.rows (issuedKey w m z)).bind
-          (fun row => row.pack (issuedKey w m z)) = some z) :
-    w.Agree (n + 1) := by
-  obtain ⟨m, k, es, rel, node⟩ := sign
-  obtain ⟨z, out, kept⟩ := act m k es rel node
-  obtain ⟨op, packed⟩ := supply m k es rel node z out kept
-  apply trialNext w ag
-  rw [node]
-  apply (LogStep.sign_step CappedWriter.programs w.sk w.h w.p w.tree w.x m k es rel).mpr
-  refine Eq.trans ?_ out.symm
-  rw [x.grid.service, gridServiceP, ← B.hd ω i j, x.row.layer]
-  change r.reply d h m = some z
-  rw [reply, off]
-  unfold issue
-  rw [op]
-  exact packed
-
-/-! ## 3. Digest presence on one witness (`5.8`, `NoncePresent2752.md` §2) -/
-
-/-- Presence of `r.digest d h (z, m)` from `pick` and `held d.active` (`NoncePresent2752.md`). -/
+/-- Presence of `r.digest d h (z, m)` from `pick` and `held r.accepted` (`NoncePresent2752.md`). -/
 theorem digest_eq_some (r : Signing) (d : Menu V) (h : Hash)
     (z : SaltWire.Salt) (m : Message) (p : P)
     (hpick : pick (mark r.pair) (h (msg z m)) = some p)
-    (hheld : held d.active p) :
+    (hheld : held r.accepted p) :
     r.digest d h (z, m) = some (h (msg z m)).toFin := by
   unfold digest
   rw [hpick]
   simp only [Option.bind_some, if_pos hheld]
 
-/-- Presence of `r.digestAccepted d h (z, m)` from `pick`, `held d.active`, and `r.accepted`. -/
-theorem digestAccepted_eq_some (r : Signing) (d : Menu V) (h : Hash)
-    (z : SaltWire.Salt) (m : Message) (p : P)
-    (hpick : pick (mark r.pair) (h (msg z m)) = some p)
-    (hheld : held d.active p) (hacc : r.accepted p) :
-    r.digestAccepted d h (z, m) = some (h (msg z m)).toFin := by
-  unfold digestAccepted
-  rw [hpick]
-  simp only [Option.bind_some, if_pos ⟨hheld, hacc⟩]
-
 end Signing
 
-/-! ## 4. Live-link extension off usability (`NoncePresent2752.md` §3, `5.9.1.4`) -/
+/-! ## 3. Live-link extension off usability (`NoncePresent2752.md` §3, `5.9.1.4`) -/
 
 /-- Extend a live-subtype link predicate by `False` off usability (`NoncePresent2752.md`). -/
 def liveLinkExt {Ω : Type} (Us : Ω → Prop)
@@ -138,7 +93,7 @@ theorem liveLinkExt_iff {Ω : Type} (Us : Ω → Prop)
     liveLinkExt Us liveLink ω.1 a s ↔ liveLink ω a s :=
   ⟨fun ⟨_, h⟩ => h, fun h => ⟨ω.2, h⟩⟩
 
-/-! ## 5. Single `(xs, y)` choice for `StepsOff` and `signal` (`5.8.7`, `5.8.7.1–3`) -/
+/-! ## 4. Single `(xs, y)` choice for `StepsOff` and `signal` (`5.8.7`, `5.8.7.1–3`) -/
 
 /-- Single choice of `(xs, y)` per usable triple for `5.8.7` (`ReleaseChoice2752.md`). -/
 theorem release_choose_587 {K : Type} (pg : Programs _root_.Alias29.U2752.size) (sk : SecretKey)
@@ -169,9 +124,7 @@ theorem release_choose_587 {K : Type} (pg : Programs _root_.Alias29.U2752.size) 
 
 #print axioms point2752_h
 #print axioms point2752_T
-#print axioms Signing.Match.issue_advance
 #print axioms Signing.digest_eq_some
-#print axioms Signing.digestAccepted_eq_some
 #print axioms liveLinkExt_off
 #print axioms liveLinkExt_iff
 #print axioms release_choose_587
