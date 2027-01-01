@@ -308,7 +308,7 @@ theorem skip_of_unread {D : Finset Query} {T : Type} [Fintype T]
 
 /-! ## 6. Fresh-stage bound `fresh_of_fibers` (`7.8.5.5`, `SignerReplayPrice2752.md` §3–4) -/
 
-private def widthEquiv : Width ≃ Fin 3 where
+def widthEquiv : Width ≃ Fin 3 where
   toFun
     | .w16 => 0
     | .w32 => 1
@@ -320,7 +320,7 @@ private def widthEquiv : Width ≃ Fin 3 where
   left_inv w := by cases w <;> rfl
   right_inv i := by rcases i with ⟨_ | _ | _ | _, hi⟩ <;> try omega; all_goals rfl
 
-private local instance : Fintype Width := Fintype.ofEquiv (Fin 3) widthEquiv.symm
+scoped instance instFintypeWidth : Fintype Width := Fintype.ofEquiv (Fin 3) widthEquiv.symm
 
 /-- Proves `part p t i j .fresh ≤ p.gain 2 * t.inner i j 2 + weight t i j * p.loss 2 j` from:
 * the per-width unread-scan probability bound `fiber_fresh_le` (`Uniform2752.PhysSelect.fresh_le`),
