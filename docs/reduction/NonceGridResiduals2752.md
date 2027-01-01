@@ -24,9 +24,13 @@ Then grid_population_residuals asserts all three inequalities:
   where the subtraction is natural before casting.
 
 Extract the upper basis and rows once from upperRows_iff. Build
-directCache from the given agreement. Use countedPopulation with
+directCache from the given agreement. Use inactivePopulation with
 this cache, the same readout destination, secret and coins, directScan
-and the size equation, projecting its first conjunct. Its second
+and the size equation, projecting its first conjunct. ReadoutRanks
+only gives ranks under inactivity. The unkept first place of a
+clear issue is inactive by the trial retention lemma inside
+inactivePopulation. The stronger winner RankEvidence can always
+supply these ranks by ignoring the additional inactivity proof. Its second
 conjunct is an aggregate and cannot establish the pointwise hKb.
 Instead use cacheOfSupplier with the very same upper rows, then
 cacheGrid with the same destination, secret, coins and issued evidence.
