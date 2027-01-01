@@ -100,7 +100,8 @@ theorem store_mem_at {n : Nat} (ptr : s.getReg .x4 = frame j)
     (llo : 0x9ee00 ≤ listStart r j)
     (ltop : listStart r j + 32 * cap j ≤ 0xff6000) :
     ∀ q, q ≠ frame j → ¬ portArea q → ¬ listArea r j q → v.getMem q = s.getMem q := by
-  fun q ne np nl => store_mem_tree ptr hj room e slotN startN llo ltop q ne (.inl np) nl
+  intro q ne np nl
+  exact store_mem_tree ptr hj room e slotN startN llo ltop q ne (.inl np) nl
 
 theorem store_mem (heap : Heap r s c st cur) (shape : Shape r M) (ptr : s.getReg .x4 = frame j)
     (lo : 2 ≤ j) (hj : j < 824) (room : c j < cap j) (e : Store s t u v (c j) base) :
