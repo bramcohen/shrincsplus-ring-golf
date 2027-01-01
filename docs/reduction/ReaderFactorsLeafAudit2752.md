@@ -14,7 +14,7 @@ representative has type `K → SecretKey`. Each equality replaces
 the raw-table and secret-key arguments by the reference table and
 the representative of `κ sk`. On these constant families both
 sides reduce to the same function. Thus `fun _ => 0` is a
-sufficient representative; the equality proof is reflexive for
+sufficient representative. The equality proof is reflexive for
 each of the four fields. This does not require a right inverse of
 `κ`, and the structure does not request one. The row objects can
 still inspect their internal row inputs. Factorization concerns
