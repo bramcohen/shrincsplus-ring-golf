@@ -57,8 +57,8 @@ theorem message_off_gate (a : Attached d S h sk G)
 This is the initial segment of message_eq. The recorded and upper
 low-byte restrictions rule out membership in their cell sets.
 gate_none_low then rules out a gate at q. To rule out N0 membership,
-rewrite by a.families and apply not_mem_N0. The deep case has byte
-one by deep_low and deepAt_some. The gate case contradicts the
+rewrite by a.families and apply not_mem_N0. The deep case has low byte
+231 by deep_low and deepAt_some. The gate case contradicts the
 absence of a gate. Return these three facts. In message_eq, use
 the three projections where the current proof uses off, hr and hu.
 The rest of message_eq is unchanged.
