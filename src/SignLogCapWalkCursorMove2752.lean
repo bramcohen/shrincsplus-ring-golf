@@ -66,7 +66,7 @@ theorem OneWord.sums (w : OneWord r u t) (hi : r < 128) (h : Height) (a : Accoun
     usage h a t = usage h a u := by
   simp only [usage, w.offers hi, w.padWord hi]
 
-private theorem used_nat {c : Nat → Nat} {i : Nat} (lo : 2 ≤ i) (hi : i ≤ 3) {x : Word}
+theorem used_nat {c : Nat → Nat} {i : Nat} (lo : 2 ≤ i) (hi : i ≤ 3) {x : Word}
     (hx : RowUsed h c i x) : 0x104000 ≤ x.toNat ∧ x.toNat < 0x104000 + 72*24500 := by
   obtain ⟨m, _, cap, eq⟩ := hx
   have caps := root_caps h
@@ -77,14 +77,14 @@ private theorem used_nat {c : Nat → Nat} {i : Nat} (lo : 2 ≤ i) (hi : i ≤ 
   unfold LogHeads.Bucket.Site.ChildInsert.Layout.slot LogHeads.Bucket.Site.ChildInsert.Layout.base
   rcases show i = 2 ∨ i = 3 by omega with rfl | rfl <;> omega
 
-private theorem link_nat {x : Word} (lo : 0x104000 ≤ x.toNat) (hi : x.toNat < 0x104000 + 72*24500) :
+theorem link_nat {x : Word} (lo : 0x104000 ≤ x.toNat) (hi : x.toNat < 0x104000 + 72*24500) :
     0x103008 ≤ (x+28).toNat := by
   rw [BitVec.toNat_add]
   change 0x103008 ≤ (x.toNat + 28) % 2^64
   rw [Nat.mod_eq_of_lt (by omega)]
   omega
 
-private theorem head_low (i : Nat) (lo : 2 ≤ i) (hi : i ≤ 3) (k : Fin 128) :
+theorem head_low (i : Nat) (lo : 2 ≤ i) (hi : i ≤ 3) (k : Fin 128) :
     0x103008 ≤ (head ((childLayout h).limit i) k).toNat := by
   have caps := root_caps h
   have cap : (childLayout h).cap i = 12250 := by

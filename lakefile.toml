@@ -4944,6 +4944,7 @@ globs = [
   "SignLogCapWalkDegree2752",
   "SignLogCapWalkDescent2752",
   "SignLogCapWalkEdgeBack2752",
+  "SignLogCapWalkEdgeRoot2752",
   "SignLogCapWalkEdgeScan2752",
   "SignLogCapWalkEntry2752",
   "SignLogCapWalkExit2752",
