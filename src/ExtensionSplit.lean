@@ -1,4 +1,4 @@
-import TrioLatestFinish
+import LatestWide
 import LatePairs
 namespace Short2755.Primary.TrioCross.Extensions
 open Windows ShrincsGolfCandidate.CodeW Credit Coverage Finset
@@ -45,6 +45,7 @@ theorem splitPairs :
     by_cases e : frontKey 2 p = frontKey 2 q <;> simp [e,h,k]
   by_cases k : late p q <;> by_cases e : frontKey 2 p = frontKey 2 q <;> simp [e,h,k]
 
+#print axioms splitPairs
 theorem nn (P : Phys → Phys → Prop) : 0 ≤ part i B R P := by
   unfold part
   apply sum_nonneg
@@ -55,6 +56,7 @@ theorem nn (P : Phys → Phys → Prop) : 0 ≤ part i B R P := by
   · exact keptPositive i B R p q
   · exact le_rfl
 
+#print axioms nn
 theorem cover :
     fourthEarlier i B R ≤ part i B R together + part i B R late + rest i B R := by
   unfold fourthEarlier rest
@@ -63,6 +65,7 @@ theorem cover :
     exact add_nonneg (nn _ _ _ _) (nn _ _ _ _)
   exact (splitPairs i B R).le
 
+#print axioms cover
 theorem amountCover :
     amount i (fourthEarlier i) ≤
       amount i (fun b r => part i b r together) +
