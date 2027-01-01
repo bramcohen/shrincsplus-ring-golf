@@ -58,6 +58,13 @@ theorem lowAway (t : Query) (h : t.2.toNat % 256 ≠ 3) : unpackWord t.2 0 ≠ 3
 theorem byteAway {w : ℕ} (h : w % 256 = 4 ∨ w % 256 = 0) : w % 256 ≠ 3 := by
   rcases h with e | e <;> rw [e] <;> decide
 
+theorem chainAway {q : Query} {k : ℕ} (ck : cls q = some k) : unpackWord q.2 0 ≠ 3 := by
+  have kind : Physical.chainKind (classifyQuery q) := by
+    unfold cls at ck
+    cases e : classifyQuery q <;> rw [e] at ck <;> first | trivial | contradiction
+  have tag := (Physical.class_cell (q := q) (.inl kind)).2
+  exact lowAway q (byteAway (Or.elim tag (fun l => .inr l.1) (fun r => .inl r.1)))
+
 variable {u : Paid} {y : Signature size}
 
 theorem Reached.firstBackground (reach : s.Reached D w m y)
@@ -77,12 +84,7 @@ theorem Reached.firstBackground (reach : s.Reached D w m y)
   · intro b
     exact (off (request (seed128 w.sk) b) (by rw [request_low]; decide)).trans (coeff b)
   · intro t mem k ck
-    have kind : Physical.chainKind (classifyQuery t) := by
-      unfold cls at ck
-      cases e : classifyQuery t <;> rw [e] at ck <;> first | trivial | contradiction
-    have tag := (Physical.class_cell (q := t) (.inl kind)).2
-    have away := byteAway (w := t.2.toNat) (Or.elim tag (fun l => .inr l.1) (fun r => .inl r.1))
-    exact (off t away).trans (TopReplay.scheduled attach keep hb pack t mem k ck)
+    exact (firstHash_off (chainAway ck)).trans (TopReplay.scheduled attach keep hb pack t mem k ck)
   · intro t dir
     exact (off t (byteAway dir.2.1)).trans (DirectGate.read attach keep hb fixed dir)
 
@@ -98,6 +100,7 @@ theorem Reached.firstRing {v : Trial Empty} {n : Message}
 
 #print axioms lowAway
 #print axioms byteAway
+#print axioms chainAway
 #print axioms Reached.firstBackground
 #print axioms Reached.firstRing
 end ReturnChoice.Source
