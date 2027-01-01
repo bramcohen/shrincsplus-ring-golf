@@ -152,6 +152,20 @@ theorem orderedRoom (pin : Pinned T a Q dk base F fresh same X b d f) :
     (orderedLiveMask T a Q dk base sites F fresh same input hb X b d f pin)
     (orderedLiveFixed T a Q dk base sites F fresh same input hb X b d f pin)
 
+include flat in
+theorem orderedColumnLaw (pin : Pinned T a Q dk base F fresh same X b d f) :
+    letI := liftedMemberTab2752 F T a D Q (Fin dk.N) fresh same
+    Nonempty (ColumnLaw (directPlan hb Q sites (orderedData d (offerInputs input f)))
+      (coinAt T a D _) (originalAt T a D _ installationSeed sites)) := by
+  letI := liftedMemberTab2752 F T a D Q (Fin dk.N) fresh same
+  exact liftedColumnLaw T a Q dk flat base sites (allRowMask T a input hb X b)
+    (fun i j t v => allRowMask_stable T a input hb X b i j t v (sites (key i j)))
+    (allRowMask_safe T a input hb X b)
+    F fresh same (directPlan hb Q sites (orderedData d (offerInputs input f)))
+    (orderedLiveMask T a Q dk base sites F fresh same input hb X b d f pin)
+    (orderedLiveFixed T a Q dk base sites F fresh same input hb X b d f pin)
+
+#print axioms orderedColumnLaw
 #print axioms decodedRawBase_stripPrefix
 #print axioms orderedLiveMask
 #print axioms orderedLiveFixed

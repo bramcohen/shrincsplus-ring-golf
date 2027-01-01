@@ -77,6 +77,22 @@ theorem pinnedRoom :
      fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
   exact ⟨ord, (winnerRoom_iff input d' f' hb Q sites).mpr ord⟩
 
+include flat in
+theorem concrete_columnLaw :
+    letI := liftedMemberTab2752 F T a D Q (Fin dk.N) fresh same
+    let d' := pinData T a Q dk base F fresh same b d
+    let f' := fixedReplies X f
+    Nonempty (ColumnLaw (directPlan hb Q sites (winnerOrdered input d' f' hb Q))
+      (coinAt T a D _) (originalAt T a D _ installationSeed sites)) := by
+  letI := liftedMemberTab2752 F T a D Q (Fin dk.N) fresh same
+  let d' := pinData T a Q dk base F fresh same b d
+  let f' := fixedReplies X f
+  obtain ⟨L⟩ := orderedColumnLaw T a Q dk flat base sites F fresh same input hb X b d' f'
+    ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl,
+     fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
+  exact ⟨winnerColumnLaw input d' f' hb Q sites L⟩
+
+#print axioms concrete_columnLaw
 #print axioms pinnedRoom
 end DirectColumn
 end
