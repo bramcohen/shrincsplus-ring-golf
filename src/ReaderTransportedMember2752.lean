@@ -2,18 +2,15 @@ import ReaderInstalledSource2752
 import ReaderFocusedPrepared2752
 
 /-! # Single ordinary table for every use of a matched member
-(`1.1.1.13.3.8.10.2`, `1.1.1.13.3.8.10.4`, `1.1.1.13.3.8.10.5`)
+(`1.1.1.13.3.8.10.4`, `1.1.1.13.3.8.10.5`)
 
-Formalizes `docs/reduction/TransportedMember2752.md` §§1–2:
+Formalizes `docs/reduction/TransportedMember2752.md` §1:
 * `sourceWith`, `agreeWith`, `attachedWith`, `expandedWith` (`1.1.1.13.3.8.10.4–5`): 0 extra
   premises beyond `(rows, tab, sites, n, back)`; parameterize `GenuineSource` by an explicit
   `tab : Member F T a D R → Tables D`, identify its background hash on `D`, and lift `Attached`
   across `Template.expanded` via `Attached.full`.
-* `transport_dep` (`1.1.1.13.3.8.10.2`): 0 extra premises; dependent substitution along a joint
-  tuple equality.
-* `matched_tuple_eq` (`1.1.1.13.3.8.10.2`, `1.1.1.13.3.8.10.5`): premises `hraw` and `hcoin`
-  (owned by the matching permutation `π` of `4.3.3` / `ReaderConcreteKernel2752`).
 
+Note: `1.1.1.13.3.8.10.2` is covered by `ReaderInstalledTransport2752` on `reader-456`.
 Not proved in this file: `1.1.1.13.3.8.10.3` and `1.1.1.13.3.8.10.3.1–5` (signed menu
 construction from actual cache reads, validated slots, `rootCells`, and total grant/hidden
 functions), which remain separate obligations.
@@ -96,33 +93,10 @@ theorem expandedWith
 
 end WithTab
 
-/-! ## 2. Dependent tuple transport at a matched member (`TransportedMember2752.md` §2) -/
-
-/-- Dependent substitution rule along a tuple equality `h : x = y`: transporting `k x` along `h`
-equals `k y` (`1.1.1.13.3.8.10.2`, `1.1.1.13.3.8.10.5`). -/
-theorem transport_dep {α : Type} {B : α → Type} (k : ∀ t, B t) {x y : α} (h : x = y) :
-    Eq.rec (motive := fun t _ => B t) (k x) h = k y := by
-  cases h
-  rfl
-
-/-- Joint tuple equality `(raw, coin, tab, decoded)` between a member `u` and its matched row
-`e = π u.val` when `π` preserves the raw value and private coins (`1.1.1.13.3.8.10.2`,
-`1.1.1.13.3.8.10.5`). -/
-theorem matched_tuple_eq {J Z R Dec : Type} [Fintype Z] [DecidableEq J]
-    {F : J → Failures} {T : Tags J Z} {a : Adversary CappedWriter.size} {D : Finset Query}
-    (u : Member F T a D R) (e : Rows T a D R) (decoded : Rows T a D R → Dec)
-    (hraw : u.val.2.1.1 = e.2.1.1)
-    (hcoin : coinAt T a D R u.val = coinAt T a D R e) :
-    (u.val.2.1.1, coinAt T a D R u.val, e.2.2.1, decoded e) =
-      (e.2.1.1, coinAt T a D R e, e.2.2.1, decoded e) := by
-  rw [hraw, hcoin]
-
 #print axioms sourceWith
 #print axioms agreeWith
 #print axioms attachedWith
 #print axioms expandedWith
-#print axioms transport_dep
-#print axioms matched_tuple_eq
 
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
