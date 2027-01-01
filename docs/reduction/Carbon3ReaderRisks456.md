@@ -237,3 +237,63 @@ Our codebase grep on `90e738c019` measured the exact blast radius of the two can
    - Eliminates `π` and `tab u`, **but** touches `40+` modules referencing `Member F T a D R` / `eligible F T a D R` / `ready F T a D P.aux n` and cannot reuse `Template.carrierTransfer` or `Assembly.bridge` unchanged (`NonceFreshCarrier2752.md:107–113`).
 
 Hence **Route A (`PoolTransport` + `sourceWith`)** is strictly smaller, modular, and preserves every existing `SignLogInstalledGrid*` and `ReaderAllowance` theorem without signature breakage.
+
+---
+
+## Stage 3 — Concise Paper Argument and Minimal Lean Module Plan
+
+### 1. Concise Paper Proof Closing Risks #4, #5, and #6 Together on `Ω := P.space (Q - 6)`
+
+Fix `D := domain a Q` (`hb : Bank.book ⊆ D`, `Q = 380724 ≥ 6`) and the focused call family `C := paidFocusedCalls … : LogRows.Calls D` from Reader Risks #2–#3 (`bramcohen/carbon-3-reader-risks-2-3` @ `5305702e78`), with `F := LogRows.failure hb C`.
+
+1. **Forward Pre-Selector Law & `TagInputs` (Risk #4 — `1.1.1.11.7`, `4.1`)**:
+   - Construct the finite forward draw `μ` over `(ρ, z_pre)` (`ReaderMeasureProof2752` §3): sample `ρ ← ν`; sample upper tree & active/inactive focused owner traces with `129`-bit ring label weights `ν(ℓ) = b(ℓ)/2²⁵⁶` (`A₁₂₉ = Fin(131 · 2¹²¹)`, `b(ℓ) ∈ {(q₆₄ + 1) · 2⁷¹, q₆₄ · 2⁷¹}` where `2⁶⁴ = 131 · 140814840257324821 + 65`) followed by uniform fiber lifts `Fib(ℓ)` (`b(ℓ)⁻¹`); apply the `Q_p^valid`-restricted quarter-nonce involution `Ψ_{Z(p)}` (`Z(p) ∈ {0,1}` uniform, fixing malformed `.ringQuarter` buffers in `B_p \ Q_p^valid`); sample adaptive 3-stage `pk` words `{pkMerge, pkRepeat0, pkRepeat1}` (`2⁻²⁵⁶·³`) with `( |D_pk| - 3 )`-cell uniform complement on HT3 success and full `|D_pk|`-cell uniform block when HT3 fails; sample genuine `y = 0` bottom seeds `q_bot` (`2⁻²⁵⁶`) while keeping `y ≠ 0` `Gen sk` bottom queries in the uniform background complement (frozen outside `freeP` so `Ordinary.answers` returns `Δ.bg q` and `placeT … = T` holds everywhere); and sample remaining uninspected cells uniformly.
+   - Because `F = LogRows.failure hb C` depends only on the pre-lift coarse failure key `k = L.key z_pre` and every conditional fiber/involution/complement factor sums to `1` (`(b(ℓ)/2²⁵⁶) · b(ℓ)⁻¹ = 2⁻²⁵⁶`), `refine_mass` telescopes all forward decorations to `(ρ, h)` with exact product mass `ν(ρ) · (2⁻²⁵⁶)^{|D|}` (`forwardLeaves_rep : L.Represents (avgKeys nu (Experiment.original D))`). Feeding `(Z, L, forwardLeaves_rep, sel)` into `TagInputs` discharges `T`, `rep`, `hu`, and `full` (`cdb84ff76b`).
+
+2. **Posterior Kernel Decoder, Base-Preserving `π`, and `sourceWith` Transport (Risks #4 & #6 — `1.1.1.11.7`, `1.1.1.11.9`, `1.1.1.13.3.8.10`)**:
+   - Integrate the frame selector (`SF`) and options (`ST`) *before* conditioning on the active tag (`Fresh.raw_ev`), preserving the conditional background marginal
+     $$\Pr[\text{bg} = h \mid \text{base} = (\rho, c)] = (2^{-256})^{|D|} \quad \text{(Eq. 1)}$$
+     and constant per-base usability
+     $$\Pr[\text{usable}(F(L.\text{key}(z))) \mid \text{base} = (\rho, c)] = u \quad \text{(Eq. 2)}$$
+     matching the old-ticket eligibility fraction `u = ∑_{z : usable(F(T.key z))} T.p z`.
+   - Apply `decode_kernel` to the rational posterior `K((\rho, c), h, x)` (`x` packaging `(z_pre, sel_idx, starts, options, seeds, salt)`), clearing finite denominators into `Fin N` (`N > 0`), and set `R := Tp (min 4 (Q - 2)) × Fin N` (reserving the `min 4 (Q - 2)` independent tape prefix).
+   - On `E := Rows T a D R`, let `base e := (e.2.1, e.2.2.2.1)` (`(raw, coin)`), `old e := decide (eligible F T a D R e)` (reading only `e.1`), and `fresh e := usable (F (T.key (sourceLeaf (dec e))))` (ignoring `e.1` and the `Tp (min 4 (Q - 2))` prefix). At every fixed `base = b`, `|{e | base e = b ∧ old e = l}| = |{e | base e = b ∧ fresh e = l}|` for `l ∈ {false, true}` by Eqs. (1)–(2), so `match_rows` yields `π : Equiv.Perm E` with `base (π e) = base e` and `fresh (π e) = old e`.
+   - Define `tab : Member F T a D R → Tables D` by `tab u := (π u.val).2.2.1` and `g u := extend D ∅ (tab u)`. Because `base (π u.val) = base u.val`, the tuple `(u.val.2.1.1, coinAt T a D R u.val, tab u, dec (π u.val))` equals the fresh tuple at `e = π u.val`. Threading `tab` via `sourceWith` (`agreeWith`, `attachedWith`, `expandedWith`) through the exact **16 measured `u.val.2.2.1`-reading modules** aligns `TopReplay.normalized`, `MenuSource.build`, `rootCells`, `packetKey`, `SignedRow.prepare`, and `signingMatch` at `g u` while keeping `Member F T a D R` and `Carrier` unchanged.
+
+3. **Focused Prescription Stability, Swap-Involution `ColumnLaw`, and Transported `Room` (Risks #5 & #6 — `1.1.1.11.8`, `1.1.1.11.9`, `4.6`, `1.1.1.13.3.8.9`)**:
+   - Upgrade `Policy.lastLayer` to `Ready2752.LocalOwnerReplace.localNeed` (`focusedFoot`). By `focused_replace` (`f942b9657d:LocalOwnerReplace.checked`), `upper_trace_fixed`, and `extra_scan_fixed`, modifying `h'` only on free coordinates `A = Q_fresh.mask i j D v` preserves the upper query trace, `TopReplay.normalized` / `keptScan`, active focused owner exits, `fresh` eligibility, `Q_fresh.mask`, and `Q_fresh.fixedTable`.
+   - Although `z ↦ overlay A y z` is `M^{|D \setminus A|}`-to-`1` non-injective, the joint map `(h', z) ↦ (overlay A h' z, overlay A z h')` is an **exact involution** on `Tables D × Tables D` preserving `liveCount`. Thus `columnOfCounts` yields `L_fresh : Sampling.ColumnLaw Q_fresh coins original` on `E`.
+   - Precomposing `Q_fresh` on live members with `move u := π u.val` (`aux := Equiv.refl _`) and applying `prescribed_of_transport` yields `P.prescribed coins original`, hence `SignedRow.Room` (`P.room coins original (Q - 6)`), feeding `SignedRow.poolReadout` / `SignedRow.readerPopulation` (`PM` + `Draw.physical_transfer` `transfer`).
+
+4. **Simultaneous Common Gate `Template.usable_record` and Joint `(tag, obs)` Count on `Ω := P.space (Q - 6)` (Risks #5 & #6 — `4.2`, `4.3`, `1.1.1.13.2.2.7`)**:
+   - On `Ω := P.space (Q - 6)` (`≃ LocalPool (Rows T a D R) D (Q - 6) × P.spare`), `SignedRow.unusableMass` gives `count` (`card {¬usable} = lostMass F T · card Ω`), `Template.fibres` gives `FF` (resampling `(free_words, suffix)` jointly without conditioning on suffix `d`), and `Template.usable_record` gives simultaneous common exterior `(Δ, fams, bg, tree, labels, suffix, usable, T.live)` across all columns `(i, j)` (`CM`, retaining suffix `d`).
+   - Finally, defining `tag` and `obs` on `PairGrid Ω` from the transported decoded draw `dec (π u.val)` and concatenating the reserved prefix `Tp (min 4 (Q - 2))` (inside `R`) with the expanded suffix `Tp (Q - 6)` via `min 4 (Q - 2) + (Q - 6) = Q - 2`, reindexing by `π` leaves the old ticket unrestricted while `Tables D × P.spare × Half × Half` cancels identically from numerator and denominator, proving `observation_count` (equality, hence `≤` in `source_counts`). Paired with `SuffixSource.suffix_bill` and `NonceGridBlock2752` (`ReaderAllowance.inputs`), this discharges all remaining fields of `ReaderInputs`.
+
+---
+
+### 2. Minimal Lean Module Plan (Measured Baselines & Estimated Cost Ranges)
+
+The plan adds **7 small, single-responsibility modules (`N1–N7`)** and threads a backwards-compatible `tab : Member F T a D R → Tables D` parameter through the **16 measured `u.val.2.2.1`-reading modules** (`77,856 B` `measured` baseline total on `90e738c019`: `26,380 B` across `5` `ReaderInstalled*` files + `51,476 B` across `11` `Uniform2752Nonce*` files), with **0 edits** to `SignLogInstalledGrid*` (`15` files), **0 edits** to `ReaderMeasure*` (`18` files), and **0 edits** to the remaining `~200` `Uniform2752Nonce*` files:
+
+| Step | New / Updated Module(s) | Closes Risk / Census Rows | Key Declarations | Source Bytes | Linux VM Check Time |
+|---|---|---|---|---|---|
+| `N1` | `src/ReaderForwardLeaves2752.lean` *(new)* | **#4** (`1.1.1.11.1–3`, `1.1.1.11.7`, `4.1`) | `refine_mass`, `forwardLeaves`, `forwardLeaves_rep`, `tagInputs2752` | `5,200–7,200 B` (`estimated`) | `8–16 s` (`estimated`) |
+| `N2` | `src/ReaderFocusedFoot2752.lean` *(new)* | **#5** (`1.1.1.11.8`, `1.1.1.13.3.8.10.1`) | `focusedCalls`, `focusedFoot`, `focused_replace`, `upper_trace_fixed`, `extra_scan_fixed` | `3,800–5,200 B` (`estimated`) | `6–12 s` (`estimated`) |
+| `N3` | `src/ReaderKernelMatch2752.lean` *(new)* | **#6** (`1.1.1.11.9`, `1.1.1.13.3.8.9`) | `decode_kernel`, `match_rows`, `matchedPerm2752`, `matchedTab2752` | `4,500–6,200 B` (`estimated`) | `6–12 s` (`estimated`) |
+| `N4` | `src/SignLogInstalledGridTransport2752.lean` *(new)* | **#6** (`1.1.1.11.9`, `4.6`, `1.1.1.13.3.8.9`) | `liveCount`, `overlay_swap_involutive`, `columnOfCounts`, `prescribed_of_transport`, `matchedRoom2752` | `4,800–6,600 B` (`estimated`) | `8–15 s` (`estimated`) |
+| `N5a` | `16` existing `u.val.2.2.1` modules (`5` `ReaderInstalled*` + `11` `Uniform2752Nonce*`) *(parameterize `tab`)* | **#4** (`1.1.1.11.7`, `1.1.1.13.3.8.10.3–5`) | `sourceWith`, `agreeWith`, `attachedWith`, `expandedWith`, `prepareWith`, `compiledWith`, `MenuSource.build … (tab t)` | `+1,800–3,400 B` delta (`estimated`) on `77,856 B` (`measured`) | `45–95 s` rebuild across `16` files (`estimated`) |
+| `N5b` | `src/ReaderInstalledTransport2752.lean` *(new)* | **#4** (`1.1.1.11.7`, `1.1.1.13.3.8.10.4–5`) | Dependent tuple transport `(raw, coin, tab u, dec (π u.val))` via `Eq.rec`, feeding `SignedRow.readerPopulation` | `3,600–4,800 B` (`estimated`) | `8–16 s` (`estimated`) |
+| `N6` | `src/SignLogInstalledGridUsableRecord2752.lean` *(new)* | **#5** (`1.1.1.11.8`, `4.2`, `4.3`, `9.1.1.2`) | `Template.usable_record` (simultaneous common exterior `Δ, fams, bg, tree, labels, suffix, usable, T.live` on `P.space (Q - 6)`) | `5,200–7,200 B` (`estimated`) | `10–18 s` (`estimated`) |
+| `N7` | `src/ReaderSourceObservation2752.lean` *(new)* | **#6** (`1.1.1.13.2.2.7`, `ReaderInputs` bridge) | `observation_count` on `PairGrid (P.space (Q - 6))` + `SuffixSource.suffix_bill` + `ReaderInputs` assembly | `6,600–9,300 B` (`estimated`) | `12–22 s` (`estimated`) |
+
+### 3. Cost & Saving Summary
+- **New module count**: `+7` files (`estimated`, `N1, N2, N3, N4, N5b, N6, N7`; fits comfortably inside the `292`-file margin under the `1,000`-file cap).
+- **Existing files modified**: `16` files (`measured` exact grep count on `90e738c019`; `0` `SignLogInstalledGrid*` edits, `0` edits to the other `~200` `Uniform2752Nonce*` files).
+- **Total net source-byte delta**: `+35,500–49,900 B` (`estimated`: `33,700–46,500 B` across `7` new modules + `1,800–3,400 B` across `16` `tab`-parameterized files).
+- **Avoided churn / byte saving vs alternatives**:
+  - Saves **`18,000–32,000 B` (`estimated`) and `24+` file edits (`measured` `40+` `Member`-typed files vs `16` `u.val.2.2.1` files)** compared to rewriting `Member` eligibility across the `Uniform2752Nonce*` / `SignLogInstalledGrid*` stack (`NonceFreshCarrier2752`) or building a second `PM` / `PoolReadout` engine on `ReaderMeasureFactory2752.Factory`.
+- **Total incremental Linux VM check time**: `103–206 s` (`estimated`: `58–111 s` for `N1–N7` + `45–95 s` to re-check the `16` `tab`-parameterized modules).
+- **Dependency DAG (4 parallel waves)**:
+  - **Wave 1 (4-way parallel)**: `N1` (`ReaderForwardLeaves2752`), `N2` (`ReaderFocusedFoot2752`), `N3` (`ReaderKernelMatch2752`), `N6` (`SignLogInstalledGridUsableRecord2752`), and `N5a` (`tab` generalization on the `16` files) have no mutual dependencies!
+  - **Wave 2 (parallel)**: `N4` (`SignLogInstalledGridTransport2752`, depends on `N2 + N3`) and `N5b` (`ReaderInstalledTransport2752`, depends on `N3 + N5a`).
+  - **Wave 3**: `N7` (`ReaderSourceObservation2752`, depends on `N1 + N4 + N5b + N6` + Risk #3's `M5: ReaderPaidCylinder2752`).
