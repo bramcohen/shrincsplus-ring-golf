@@ -4322,6 +4322,7 @@ globs = [
   "RefreshExample2752",
   "RefreshFrame2752",
   "RefreshWire2752",
+  "RelatedObservedReady2752",
   "Relaxed",
   "RepairCap",
   "RepairCross",
