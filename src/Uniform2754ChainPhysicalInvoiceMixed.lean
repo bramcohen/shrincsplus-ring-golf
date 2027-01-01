@@ -1,4 +1,4 @@
-import Uniform2754ChainPhysicalInvoiceFit
+import Uniform2754ChainPhysicalInvoiceSplit
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical
 open Finset Contacts Batch
 open scoped Classical
@@ -14,11 +14,6 @@ theorem mixedRoom :
   unfold mixedTargets Prices.total Prices.targets
   norm_num
 
-theorem mixedFit (h : Inputs mixedTargets)
-    (deep : largeBill (during deepRate) ≤ (1011982/1000) / 10^6) :
-    ∃ room, Ledger2754.Fits room ∧ 0 ≤ room + Draw2754.gain := by
-  refine fit h deep Prices.room.1 ?_
-  linarith only [mixedRoom.2.1,mixedRoom.2.2]
-#print axioms mixedFit
+#print axioms mixedRoom
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical

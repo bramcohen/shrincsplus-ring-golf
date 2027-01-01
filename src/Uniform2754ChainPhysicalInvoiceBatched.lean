@@ -1,5 +1,5 @@
 import Mathlib.Data.Rat.Floor
-import Uniform2754ChainPhysicalInvoiceFit
+import Uniform2754ChainPhysicalInvoiceSplit
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical
 open Finset Contacts Batch
 open scoped Classical
@@ -32,11 +32,7 @@ theorem batchedRoom :
 
 theorem batchedDeepCap : batchedDeep ≤ 273258277/10^5 := by decide +kernel
 
-theorem batchedFit (h : Inputs batchedTargets)
-    (deep : largeBill (during deepRate) ≤ (batchedDeep) / 10^6) :
-    ∃ room, Ledger2754.Fits room ∧ 0 ≤ room + Draw2754.gain := by
-  refine fit h deep batchedDeepCap ?_
-  linarith only [batchedRoom.2.1,batchedRoom.2.2.1,batchedRoom.2.2.2]
-#print axioms batchedFit
+#print axioms batchedRoom
+#print axioms batchedDeepCap
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical

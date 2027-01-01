@@ -1,5 +1,5 @@
 import Uniform2754LightMixedLoads
-import Uniform2754ChainPhysicalInvoiceBatched
+import Uniform2754ChainPhysicalInvoiceFit
 
 /-! UNTESTED. Each load may choose its own certified bank and depth.
 The resulting caps discharge the retained field of the batched invoice. -/

@@ -50,5 +50,14 @@ theorem physicalLow (p : Prices exactRows)
   exact add_le_add (add_le_add three complete) incomplete
 
 #print axioms physicalLow
+
+/-- All five prices are unscaled. The high-load branch is accounted for separately. -/
+structure Inputs (p : Prices exactRows) : Prop where
+  three : totalCost tripleRows ≤ p.three
+  complete : totalCost otherRows ≤ p.complete
+  incomplete : totalCost gapRows ≤ p.gap
+  late : Edge.late * 10^6 ≤ p.late
+  retained : (∑ i : Fin 26, retainedAt i) ≤ p.warm + p.terminal + 123/1000
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical

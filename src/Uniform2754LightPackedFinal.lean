@@ -1,5 +1,5 @@
 import Uniform2754LightPackedAssembly
-import Uniform2754ChainPhysicalInvoiceBatched
+import Uniform2754ChainPhysicalInvoiceFit
 
 /-! UNTESTED. The assembly restated against the real final targets `batchedTargets` and consumed by `batchedFit`.
 The fields `three`, `complete`, `incomplete` and `late` of `Inputs batchedTargets` stay hypotheses named after

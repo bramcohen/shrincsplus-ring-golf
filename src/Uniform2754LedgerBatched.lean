@@ -1,5 +1,5 @@
 import Uniform2754LedgerSecurity
-import Uniform2754ChainPhysicalInvoiceBatched
+import Uniform2754ChainPhysicalInvoiceFit
 
 /-! UNTESTED. The contest statement at the batched targets, the ones the pool actually allows. `Physical.batchedFit` gives
 `Fits room` with `0 <= room + gain` from `Physical.Inputs batchedTargets` (gap 508.13, warm 951.624, late

@@ -14,12 +14,7 @@ theorem factoredRoom :
   unfold factoredTargets Prices.total Prices.targets
   norm_num
 
-theorem factoredFit (h : Inputs factoredTargets)
-    (deep : largeBill (during deepRate) ≤ (1011982/1000) / 10^6) :
-    ∃ room, Ledger2754.Fits room ∧ 0 ≤ room + Draw2754.gain := by
-  refine fit h deep Prices.room.1 ?_
-  linarith only [factoredRoom.2.1,factoredRoom.2.2]
-#print axioms factoredFit
+#print axioms factoredRoom
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical
 
