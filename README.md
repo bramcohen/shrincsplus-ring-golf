@@ -218,6 +218,12 @@ Cycles are printed in import order instead of reporting a size. Missing tables a
 the counts lower bounds, even when already over a limit. This does not check package
 availability, proof correctness, or the layout of a final submission.
 
+To measure the tracked local Lean import closure at a Git revision, run
+`python3 -B tools/closure_size.py REVISION MODULE`. The report uses the revision's
+source bytes, lists the 20 largest files, and names any referenced local paths
+absent from the revision. Exit status 2 indicates missing sources or an invalid
+inventory. The totals apply to the source tree before submission packaging.
+
 ## Proof conventions
 
 - No `sorry`, no `axiom` declarations and no `native_decide`. Every theorem should depend on at
