@@ -67,7 +67,7 @@ theorem grantPopulation
       (installedDraw (sourceRows (grantSource input) hb) Q sites back).coins y.1 = (installedDraw (sourceRows (grantSource input) hb) Q sites back).coins z.1)
     (release : C → History size → Query → Bool)
     (info : GrantData input hb Q sites back (fun z => (idx z).1) r release)
-    (data : PriorEvidence (sourceRows (grantSource input) hb) Q sites back inside)
+    (data : IssuedEvidence (sourceRows (grantSource input) hb) Q sites back inside)
     (ε : ℚ) (size : (Fintype.card {o // ¬ (installedDraw (sourceRows (grantSource input) hb) Q sites back).usable o} : ℚ) = ε * Fintype.card (carrier (sourceRows (grantSource input) hb) Q sites)) :
     let π := projection splitAt perm ψ sd cover r idx hb (compute secret)
     let Kc := places π (marked π (clearIssue (runTrial (sourceRows (grantSource input) hb) Q sites back inside)))

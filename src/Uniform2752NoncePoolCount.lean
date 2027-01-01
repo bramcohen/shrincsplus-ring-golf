@@ -74,7 +74,7 @@ variable [Nonempty R] {keys : ProbComp J}
 theorem poolPopulation (rep : T.Represents keys) (messages : ∀ r m, msg r m ∈ D)
     (top : ∀ ω i j, scanAt (poolRows rows rules hb) Q sites back ω i j)
     (traceOK : TraceReady rows)
-    (data : PriorEvidence (poolRows rows rules hb) Q sites back inside) :
+    (data : IssuedEvidence (poolRows rows rules hb) Q sites back inside) :
     PoolBounds rows rules hb Q sites back inside u :=
   grantPopulation (poolInput rows rules) hb Q sites back inside
     (A := fun _ : PoolReadout.Basis a E => Tab D) (Aux := fun _ _ => Unit)

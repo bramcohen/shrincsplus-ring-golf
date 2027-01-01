@@ -66,7 +66,7 @@ theorem vectorPopulation
       (installedDraw (sourceRows (vectorSource input req) hb) Q sites back).coins y.1 = (installedDraw (sourceRows (vectorSource input req) hb) Q sites back).coins z.1)
     (release : C → History size → Query → Bool)
     (info : SourceData (vectorSource input req) hb Q sites back inside (fun z => (idx z).1) r release)
-    (data : PriorEvidence (sourceRows (vectorSource input req) hb) Q sites back inside)
+    (data : IssuedEvidence (sourceRows (vectorSource input req) hb) Q sites back inside)
     (ε : ℚ) (size : (Fintype.card {o // ¬ (installedDraw (sourceRows (vectorSource input req) hb) Q sites back).usable o} : ℚ) = ε * Fintype.card (carrier (sourceRows (vectorSource input req) hb) Q sites)) :
     let π := projection splitAt perm ψ sd cover r idx hb (compute secret)
     let Kc := places π (marked π (clearIssue (runTrial (sourceRows (vectorSource input req) hb) Q sites back inside)))

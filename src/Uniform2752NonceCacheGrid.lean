@@ -55,7 +55,7 @@ def cacheGrid (hb : Bank.book ⊆ D) (messages : ∀ r m, msg r m ∈ D)
     (coins : ∀ y z, base y = base z →
       (installedDraw rows Q sites back).coins y.1 = (installedDraw rows Q sites back).coins z.1)
     (locality : CacheLocal rows Q sites back inside base)
-    (data : PriorEvidence rows Q sites back inside) :
+    (data : IssuedEvidence rows Q sites back inside) :
     RunGrid (installedDraw rows Q sites back) base table hb (compute secret)
       (runTrial rows Q sites back inside) := by
   let B := installedDraw rows Q sites back

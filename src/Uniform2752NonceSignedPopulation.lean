@@ -64,7 +64,7 @@ theorem signedPopulation
     (coins : ∀ y z, (idx y).1 = (idx z).1 →
       (installedDraw rows Q sites back).coins y.1 = (installedDraw rows Q sites back).coins z.1)
     (locality : CacheLocal rows Q sites back inside (fun z => (idx z).1))
-    (data : PriorEvidence rows Q sites back inside)
+    (data : IssuedEvidence rows Q sites back inside)
     (ε : ℚ) (size : (Fintype.card {o // ¬ (installedDraw rows Q sites back).usable o} : ℚ) = ε * Fintype.card (carrier rows Q sites))
     (bad : (carrier rows Q sites) × Half × Half → Prop)
     (rep : ∀ p, C × Zeros p × Tab D → (Nonces p → BitVec 256) → Prop)

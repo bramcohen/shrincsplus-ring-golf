@@ -1,5 +1,4 @@
 import ReaderInstalledEvidence2752
-import ReaderInstalledRunGrid2752
 
 /-! Reached-output `Signing.IssuedAt` and `Match.issue_advance` on `selector = none`
 (`1.1.1.13.4.8.2,6`, `5.6.4.1`). Replaces `PriorNode` / `selector = some` with direct
@@ -17,11 +16,6 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.Ca
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins msg opening)
 open Short2755.Primary.RootGame.Alias29.External (config)
-open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
-open _root_.Uniform2752.Reader.Prep (Tags)
-open _root_.Alias29.Contest (extend)
-open _root_.Alias29.U2754.Images (Bank request)
-open _root_.Alias29.U2752.LogCap (saltWire)
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
@@ -66,46 +60,5 @@ theorem Match.issue_advance (x : r.Match d h w B ω i j S) {u : ℕ}
 #print axioms Match.issue_advance
 end Signing
 
-namespace SignedRow
-variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
-    {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
-    (rows : Member F T a D R → SignedRow V) (Q : ℕ)
-variable [MemberTab (Member F T a D R) D]
-    (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
-    (back : LocalPool (Rows T a D R) D (Q - 6) → Half → Half → Tables D)
-    (inside : trialSites a Q ⊆ D)
-
-/-- Member-level `IssuedAt` evidence on `selector = none` across all usable grid triples. -/
-def IssuedEvidence : Prop :=
-  ∀ (z : carrier rows Q sites × Half × Half)
-    (u : (installedDraw rows Q sites back).usable z.1),
-    let ω : {o // (installedDraw rows Q sites back).usable o} := ⟨z.1, u⟩
-    let mem := indexAt rows Q sites back ω
-    let r := (rows mem).signing
-    let d := (compiled rows Q mem).menu
-    let h := extend D ∅ (MemberTab.tab mem)
-    let w := runTrial rows Q sites back inside z
-    r.selector = none ∧
-    ∀ t < w.N, w.Agree t → w.Active t → IsSign w.p w.tree w.x t → r.IssuedAt d h w t
-
-/-- Direct one-step walk agreement on `selector = none` without `PriorNode` or `selector = some`. -/
-theorem advance_of_issued
-    (hb : Bank.book ⊆ D) (messages : ∀ r m, msg r m ∈ D)
-    (top : ∀ ω i j, scanAt rows Q sites back ω i j)
-    (data : IssuedEvidence rows Q sites back inside)
-    (z : carrier rows Q sites × Half × Half)
-    (u : (installedDraw rows Q sites back).usable z.1) :
-    let w := runTrial rows Q sites back inside z
-    ∀ t < w.N, w.Agree t → w.Active t → IsSign w.p w.tree w.x t → w.Agree (t + 1) := by
-  intro w t lt ag act sign
-  let ω : {o // (installedDraw rows Q sites back).usable o} := ⟨z.1, u⟩
-  have scan := top ω z.2.1 z.2.2
-  have x := runMatch rows Q sites back ω z.2.1 z.2.2 inside hb scan
-    (fun m => hb (Bank.included (saltWire (key z.2.1 z.2.2) m).1.1)) messages
-  obtain ⟨off, hissued⟩ := data z u
-  exact x.issue_advance off (hissued t lt ag act sign) ag act sign
-
-#print axioms advance_of_issued
-end SignedRow
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed

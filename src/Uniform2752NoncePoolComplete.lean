@@ -60,7 +60,7 @@ theorem completePopulation (rep : T.Represents keys)
       (u : PoolReadout (installedDraw (scopedRows Q rows rules) Q (sites a Q) b)
         a (sites a Q) (Replicas (scopedRows Q rows rules) Q (sites a Q))),
       (∀ ω i j, scanAt (scopedRows Q rows rules) Q (sites a Q) b ω i j) →
-      PriorEvidence (scopedRows Q rows rules) Q (sites a Q) b (trials a Q) →
+      IssuedEvidence (scopedRows Q rows rules) Q (sites a Q) b (trials a Q) →
       PoolBounds rows rules (bank a Q) Q (sites a Q) b (trials a Q) u := by
   obtain ⟨b,⟨u⟩⟩ := poolReadout (scopedRows Q rows rules) Q (sites a Q) room
   exact ⟨b,u,fun top prior => poolPopulation rows rules (bank a Q) Q (sites a Q) b
