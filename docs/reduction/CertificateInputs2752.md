@@ -149,3 +149,12 @@ The projection now also gives the six-bid rate and mark comparison of
 e8fb56ae87 at every game and atom, conditional on pricing its original
 desk. This transports an existing bill. Constructing a feasible priced
 desk and its original balance and coverage remains a gap.
+
+## R.14.1
+
+At ba53977386 the population and direct spec take an explicit signing
+input. The transfer uses the winner population for pinned reads, with
+the ordered-base equality as a gap. The point equalities in
+Uniform2752NoncePinnedPoint concern attached menus off-mask. They do
+not give the population's all-row counts or shifted-live condition.
+The direct spec now takes issued evidence via R.13.4.4.

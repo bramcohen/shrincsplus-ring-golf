@@ -1,3 +1,5 @@
+import Uniform2752NoncePinnedPoint
+import Uniform2752NonceWinnerConcrete
 import Uniform2752NonceSixBill
 import ReaderInstalledSuffixBill2752
 
@@ -19,17 +21,14 @@ set_option exponentiation.threshold 10000
 variable {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
     {lo : 380724 ≤ Q} {hi : Q - 2 ≤ 2^127}
 
-/-- R.13.4.3 supplies the issued field for the very same back table as R.13.5. -/
-theorem certificate_issued {sel proj S} (spec : ConcreteDirectSpec a Q lo hi sel proj S) :
+/-- R.13.4.4 supplies the issued field for the very same back table as R.13.5. -/
+theorem certificate_issued {input sel proj S} (spec : ConcreteDirectSpec a Q lo hi input sel proj S) :
     letI := S.memberTab
-    IssuedEvidence S.rows Q (sites a Q) S.back (trials a Q) := by
-  letI := S.memberTab
-  exact issuedEvidence_of_direct S.d (bank a Q) Q (sites a Q) S.back (trials a Q)
-    (messages a Q) spec.h_catalog spec.h_act_sub spec.h_excl spec.h_prod
+    IssuedEvidence S.rows Q (sites a Q) S.back (trials a Q) := spec.h_issued
 
 #print axioms certificate_issued
 /-- R.13.ASM for every panel in the installed projection. -/
-def certificate_bounds {sel proj S} (spec : ConcreteDirectSpec a Q lo hi sel proj S) :=
+def certificate_bounds {input sel proj S} (spec : ConcreteDirectSpec a Q lo hi input sel proj S) :=
   letI : Nonempty (S.P.space (Q - 6)) := S.neSpace
   fun b₀ => (boundsOpenOfInputs (remainingReaderHypotheses_of_spec spec) b₀).bounds
 
@@ -38,13 +37,13 @@ def certificate_bounds {sel proj S} (spec : ConcreteDirectSpec a Q lo hi sel pro
 open Short2755.Windows (castQ biasFactor)
 
 /-- R.14.ASM for exactly the score used in certificate_bounds. -/
-theorem certificate_transfer {sel proj S} (_spec : ConcreteDirectSpec a Q lo hi sel proj S) :
+theorem certificate_transfer_of_spec {input sel proj S} (_spec : ConcreteDirectSpec a Q lo hi input sel proj S) :
     letI : Nonempty (S.P.space (Q - 6)) := S.neSpace
     logWin a Q ≤ FAILURE + castQ biasFactor * castQ (gridMean (S.B.score a Q)) := by
   letI : Nonempty (S.P.space (Q - 6)) := S.neSpace
   exact S.transfer
 
-#print axioms certificate_transfer
+#print axioms certificate_transfer_of_spec
 
 open Uniform2754.Compiler.Tape.ReaderService (Entry Lookup Bid)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins FibTab)
@@ -112,3 +111,74 @@ theorem installed_source_and_projection {Source B : Type} (v : VisibleRequiremen
 
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
+
+namespace Uniform2752.Reader.ConcretePopulation
+open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
+open Short2755.Windows (castQ biasFactor)
+open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
+open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
+open _root_.Alias29.U2754.Images (RawTable Bank)
+open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Uniform2752.Reader.Prep (Draw Tags)
+open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
+open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
+open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
+open _root_.Uniform2752.Reader.ForwardLeaves (forwardLeaves tagInputs2752)
+open _root_.Uniform2752.Reader.KernelMatch (rowBase oldEligible)
+open _root_.Uniform2752.Reader.ConcreteKernel
+  (DecodedKernel liftedMemberTab2752 liftedMove2752 tagRow_of_perm obsHead_of_perm
+   idle_of_perm rowCount_card_of_perm)
+open _root_.Uniform2752.Reader.MenuMaskStable
+  (replaceTableSlot columnLaw_of_fiber_shift liftedRoom_of_columnLaw)
+open _root_.Uniform2752.Reader.SourceObservation (gridTag)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
+open scoped ENNReal Classical BigOperators
+noncomputable section
+
+namespace ConcretePopulationSpec
+variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+  {input : ShrincsGolf.Input legacy2752.sizes .sign}
+  {sel : (forwardLeaves (domain a Q) (bank a Q)
+      (paidBase (bank a Q) input)).2.2.LiveLeaf
+    (fun k => usable (productFail (L2752 (domain a Q))
+      (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
+        (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
+        (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
+        (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
+  {panels : (tagInputs2752 (domain a Q)
+      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
+      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
+      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
+      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
+      (paidBase (bank a Q) input) sel).T.B →
+    PhysicalTag SignerLog.sub.sizes Empty}
+  (S : ConcretePopulationSpec a Q input sel panels)
+
+attribute [local irreducible] Bank.book
+
+variable
+    (f : OwnerInputs (Member (F a Q input) (tg a Q input sel).T a (domain a Q)
+      (Tp (min 4 (Q - 2)) × Fin S.dk.N)))
+    (ordered : letI := S.memberTab; pinnedBase input S.d f = S.d)
+
+/-- Transfer on the winner population built from layer-six reads. -/
+theorem certificate_transfer :
+    let V := S.winnerSpec (pinnedReads f) ordered
+    letI : Nonempty (V.P.space (Q - 6)) := V.neSpace
+    logWin a Q ≤ FAILURE + castQ biasFactor * castQ (gridMean (V.B.score a Q)) := by
+  let V := S.winnerSpec (pinnedReads f) ordered
+  letI : Nonempty (V.P.space (Q - 6)) := V.neSpace
+  exact V.transfer
+
+#print axioms certificate_transfer
+end ConcretePopulationSpec
+end
+end Uniform2752.Reader.ConcretePopulation
