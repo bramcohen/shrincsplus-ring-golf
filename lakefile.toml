@@ -10408,6 +10408,7 @@ globs = [
   "Uniform2752LateDirectLow6",
   "Uniform2752LateExactPrefixAll",
   "FastEndBook2752",
+  "FastEndSparse9_2752",
   "FastEndBookCore2752",
   "FastEndBookSlice00",
   "FastEndBookSlice01",

@@ -1,4 +1,5 @@
 import Alias29PinAllBank
+import FastEndSparse9_2752
 import Mathlib.Tactic.Eval
 
 /-! Core builder and boolean validator for Cut 2 (FastEnd book8 / book029).
@@ -21,8 +22,8 @@ instance : Lean.ToExpr Book where
 def bookKey (k j d : Nat) : Nat := (k * 29 + j) * 5 + d
 
 def makeLine (k j d : Nat) : Book :=
-  let z := (evaluate k j 9 d 1 + 1).toNat
-  .line k j d z (evaluate k j 9 d z).toNat
+  let z := (fastEvaluate9 k j d 1 + 1).toNat
+  .line k j d z (fastEvaluate9 k j d z).toNat
 
 def buildFromList : List (Nat × Book) → Book
   | [] => .line 0 0 0 0 0
@@ -54,15 +55,16 @@ def build029 : Book :=
 
 def Book.validB : Book → Bool
   | .line k j d z v =>
-    decide (evaluate k j 9 d 1 + 1 = (z : Int)) &&
-    decide (evaluate k j 9 d z = (v : Int))
+    decide (fastEvaluate9 k j d 1 + 1 = (z : Int)) &&
+    decide (fastEvaluate9 k j d z = (v : Int))
   | .fork _ l r => l.validB && r.validB
 
 set_option maxRecDepth 20000 in
 theorem Book.valid_of_validB (b : Book) (h : b.validB = true) : b.valid := by
   induction b with
   | line k j d z v =>
-    simp only [Book.validB, Book.valid, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
+    simp only [Book.validB, Book.valid, Bool.and_eq_true, decide_eq_true_eq,
+      evaluate_eq_fastEvaluate9] at h ⊢
     exact h
   | fork _ l r ihl ihr =>
     simp only [Book.validB, Book.valid, Bool.and_eq_true] at h ⊢
