@@ -8,6 +8,8 @@ import ReaderInstalledTransport2752
 import SignLogInstalledGridUsableRecord2752
 import ReaderSourceObservation2752
 import ReaderConcretePopulation2752
+import Uniform2752NonceVisibleDesk
+import Uniform2752NonceJointBids
 
 /-! # Unified Reader assembly (`Uniform2752ReaderInputs2752`)
 
@@ -137,6 +139,47 @@ def TagLeafProjection.leaf {B : Type} (proj : TagLeafProjection B) (b : B) : Rea
   coins := proj.coins b
   pk := proj.pk b
   desk := proj.desk b
+
+section VisibleProjection
+open Uniform2754.Compiler.Tape.ReaderService
+open Short2755.Primary.RootGame.Alias29.External (Game)
+open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab)
+open _root_.Alias29.Contest (Programs)
+open _root_.Alias29.U2754.Digest (Answer)
+
+/-- Use the responses obtained on one family of raw paths with the original tag data. -/
+theorem TagLeafProjection.of_visible_tests {I B : Type} {n : ℕ}
+    (C : I → VisibleDesk.Copy images2752.sizes B n) (fib : B → FibTab)
+    (bids : B → List (Entry images2752.sizes) → Query → Bid)
+    (carry : B → Carry point2752) (coins : B → Coins) (pk : B → PublicKey)
+    (h : VisibleDesk.Tests C fib) :
+    ∃ p : TagLeafProjection B,
+      p.carry = carry ∧ p.coins = coins ∧ p.pk = pk ∧
+      (∀ b, (p.desk b).selector = fib b) ∧
+      (∀ b, (p.desk b).bid = bids b) ∧
+      ∀ i, (C i).Matches (p.desk (C i).tag) := by
+  obtain ⟨desk, selector, bid, matches⟩ := VisibleDesk.sufficient C fib bids h
+  exact ⟨⟨carry, coins, pk, desk⟩, rfl, rfl, rfl, selector, bid, matches⟩
+
+/-- Install one bid assignment for every copy and retain the response panel of each tag. -/
+theorem TagLeafProjection.with_paid_bids {I B : Type} (p : TagLeafProjection B)
+    (pg : Programs images2752.sizes) (a : Adversary images2752.sizes) (q : ℕ)
+    (tag : I → B) (game : I → Game Answer) (atom : I → ReaderAtom q)
+    (need : I → Prop) (r : B × ReaderLeaf.DeskKey → Fin 14) (cost : I → ℚ)
+    (ok : ReaderLeaf.rowTest pg a q p.leaf tag game atom need r cost) :
+    ∃ p' : TagLeafProjection B,
+      p'.carry = p.carry ∧ p'.coins = p.coins ∧ p'.pk = p.pk ∧
+      (∀ b, (p'.desk b).panel = (p.desk b).panel) ∧
+      (∀ b, Priced (p'.desk b).quote) ∧
+      ReaderLeaf.pays pg a q tag game atom cost p'.leaf ∧
+      ReaderLeaf.marks pg a q tag game atom need p'.leaf := by
+  obtain ⟨A, fit, fee, hit⟩ := ReaderLeaf.sufficient_rows pg a q p.leaf tag game atom need r cost ok
+  let p' : TagLeafProjection B := {p with desk := fun b => (ReaderLeaf.bidding p.leaf A b).desk}
+  exact ⟨p', rfl, rfl, rfl, fun _ => rfl, ReaderLeaf.bid_priced p.leaf A fit, fee, hit⟩
+
+#print axioms TagLeafProjection.of_visible_tests
+#print axioms TagLeafProjection.with_paid_bids
+end VisibleProjection
 
 /-- `panels` induced by a `TagLeafProjection`. -/
 def TagLeafProjection.panels {Z : Type} [Fintype Z] (D : Finset ShrincsGolf.Query)
