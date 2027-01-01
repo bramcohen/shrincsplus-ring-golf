@@ -4145,6 +4145,7 @@ globs = [
   "PackedStores2752",
   "Padded",
   "PaidAbsolutePrices",
+  "PaidMassAverageReady2752",
   "PaidPrefixExample",
   "PaidPrefixMoment",
   "PaidPrefixPrices",
