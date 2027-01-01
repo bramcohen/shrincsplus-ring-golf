@@ -4377,6 +4377,7 @@ globs = [
   "ReaderPhysicalVisits2752",
   "ReaderInstalledNode2752",
   "ReaderInstalledOfferOrder2752",
+  "ReaderReceiptOrders2752",
   "ReaderInstalledOrderBudget2752",
   "ReaderInstalledOrderTrace2752",
   "ReaderInstalledOrders2752",
