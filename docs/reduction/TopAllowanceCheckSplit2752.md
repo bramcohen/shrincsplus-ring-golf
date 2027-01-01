@@ -40,3 +40,10 @@ small certificate with three natural numbers. The total number
 of recurrence steps stays fixed. File launches and proof
 composition add overhead, and the split gives a memory gain
 only if those processes have smaller Linux peaks.
+
+Reproduce the literals with `python3 -I -B generators/ht3_allowance_root.py`.
+The output root total agrees with the earlier 68-segment reference
+calculation. The Lean-source digest is
+`7d3ee6f4ddc6d044837eb082382a198da683250132f80e7f953789f154b5c39c`,
+taking TopAllowanceCheck, TopAllowanceRootChunk, and chunks 00 to 14
+in order, each preceded by its module name and a line feed.
