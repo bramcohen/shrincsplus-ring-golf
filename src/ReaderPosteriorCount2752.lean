@@ -265,35 +265,35 @@ open _root_.Alias29.U2754.Images (Bank)
 theorem forward_old_base_card
     (D : Finset Query) (hb : Bank.book ⊆ D) (C : Calls D)
     (sel : (forwardLeaves D hb C).2.2.LiveLeaf
-      (fun k => usable (LogRows.failure hb C k)) → Draw)
+      (fun k => usable (Uniform2752.Reuse.Mask.LogRows.failure hb C k)) → Draw)
     (a : Adversary SignerLog.sub.sizes) (R : Type) [Fintype R]
     (b : PosteriorBase a) (l : Bool) :
     let T := (tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
       (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel).T
     Fintype.card {e : Rows T a D R //
-      rowBase T a D R e = b ∧ oldEligible (LogRows.failure hb C) T a D R e = l} =
+      rowBase T a D R e = b ∧ oldEligible (Uniform2752.Reuse.Mask.LogRows.failure hb C) T a D R e = l} =
       Fintype.card (Tickets T.p) *
-        Fintype.card {h : Tables D // decide (usable (LogRows.decisions hb C h)) = l} *
+        Fintype.card {h : Tables D // decide (usable (Uniform2752.Reuse.Mask.LogRows.decisions hb C h)) = l} *
         Fintype.card R := by
   let T := (tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
     (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel).T
   let L := (forwardLeaves D hb C).2.2
-  let bit := fun h : Tables D => decide (usable (LogRows.decisions hb C h))
+  let bit := fun h : Tables D => decide (usable (Uniform2752.Reuse.Mask.LogRows.decisions hb C h))
   change Fintype.card {e : Rows T a D R //
-      rowBase T a D R e = b ∧ oldEligible (LogRows.failure hb C) T a D R e = l} =
+      rowBase T a D R e = b ∧ oldEligible (Uniform2752.Reuse.Mask.LogRows.failure hb C) T a D R e = l} =
     Fintype.card (Tickets T.p) * Fintype.card {h : Tables D // bit h = l} * Fintype.card R
   have bit_eq (t : Tickets T.p) :
-      decide (usable (LogRows.failure hb C (T.key t.1))) = bit (L.key t.1).2.2 := by
-    change decide (usable (LogRows.failure hb C (L.key t.1))) = bit (L.key t.1).2.2
+      decide (usable (Uniform2752.Reuse.Mask.LogRows.failure hb C (T.key t.1))) = bit (L.key t.1).2.2 := by
+    change decide (usable (Uniform2752.Reuse.Mask.LogRows.failure hb C (L.key t.1))) = bit (L.key t.1).2.2
     generalize L.key t.1 = k
     obtain ⟨raw, secret, h⟩ := k
     unfold bit
     rw [at_key]
   let reindex :
-      {t : Tickets T.p // decide (usable (LogRows.failure hb C (T.key t.1))) = l} ≃
+      {t : Tickets T.p // decide (usable (Uniform2752.Reuse.Mask.LogRows.failure hb C (T.key t.1))) = l} ≃
         {t : Tickets L.p // bit (L.key t.1).2.2 = l} :=
     (Equiv.refl (Tickets T.p)).subtypeEquiv (fun t => by
-      change decide (usable (LogRows.failure hb C (T.key t.1))) = l ↔ bit (L.key t.1).2.2 = l
+      change decide (usable (Uniform2752.Reuse.Mask.LogRows.failure hb C (T.key t.1))) = l ↔ bit (L.key t.1).2.2 = l
       rw [bit_eq])
   rw [old_base_factor, ← Nat.mul_assoc, Fintype.card_congr reindex]
   exact congrArg (fun n : ℕ => n * Fintype.card R)
