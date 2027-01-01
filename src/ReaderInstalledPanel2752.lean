@@ -54,6 +54,7 @@ structure Signing where
   salt : Message → BitVec 256
   shell : Panel size Empty
   selector : Option (Message → SaltWire.Salt) := none
+  accepted : P → Prop := fun _ => True
 
 namespace Signing
 variable (r : Signing) {V : Type} (d : Menu V) (h : Hash)
@@ -61,6 +62,19 @@ variable (r : Signing) {V : Type} (d : Menu V) (h : Hash)
 def digest : DigTab := fun key =>
   let y := h (msg key.1 key.2)
   (pick (mark r.pair) y).bind fun p => if held d.active p then some y.toFin else none
+
+def digestAccepted : DigTab := fun key =>
+  let y := h (msg key.1 key.2)
+  (pick (mark r.pair) y).bind fun p =>
+    if held d.active p ∧ r.accepted p then some y.toFin else none
+
+theorem digestAccepted_eq_digest (all : ∀ p, r.accepted p) :
+    r.digestAccepted d h = r.digest d h := by
+  funext key
+  unfold digestAccepted digest
+  congr 1
+  funext p
+  simp [all p]
 
 def issue (m : Message) : Option (Signature size) :=
   (opening (config r.game) (starts r.salt) (r.digest d h) m).bind
