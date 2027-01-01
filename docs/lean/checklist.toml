@@ -37,9 +37,9 @@ status = "PASS"
 [[gate]]
 id = "GATE.time"
 criterion = "Full clean Linux build <= 34,500 s wall on 2 CPUs (budget under 36,000 s cap)"
-measured = "Full clean assembly build pending"
+measured = "RISK: latestandalone2 (0f2ed543ee) hit 3,600 s timeout on all 16 FastEndBookSlice00-15 modules; neon-2 investigating"
 owner = "primary"
-status = "PENDING"
+status = "FAIL"
 
 [[gate]]
 id = "GATE.memory"
@@ -89,7 +89,7 @@ id = "CERT.3.2"
 title = "Sign compression moment (neon-1 moment78, census 7.8)"
 children = [
   "CERT.3.2.1", "CERT.3.2.2", "CERT.3.2.3", "CERT.3.2.4", "CERT.3.2.5",
-  "CERT.3.2.6", "CERT.3.2.7", "CERT.3.2.R", "CERT.3.2.K", "CERT.3.2.K2", "CERT.3.2.T", "CERT.3.2.8", "CERT.3.2.9", "CERT.3.2.ASM",
+  "CERT.3.2.6", "CERT.3.2.7", "CERT.3.2.CH", "CERT.3.2.R", "CERT.3.2.K", "CERT.3.2.K2", "CERT.3.2.T", "CERT.3.2.8", "CERT.3.2.9", "CERT.3.2.ASM",
 ]
 
 [[group]]
@@ -517,7 +517,7 @@ id = "CERT.3.2.6.0"
 module = "SignLogCapMomentFresh2752"
 theorem = "hfresh_w_concrete"
 statement = "sheet15Flow bridge, hfresh_w_concrete (neon-1 @ 6f82967f2b / 4c3706104e; neon-3 audit found blocking M1-1: hclass assumes mark constancy on sign-only transcript c; HTPrice @ 4ef7cfb19e PASSED)"
-premises = ["CERT.3.2.1", "CERT.3.2.K", "CERT.3.2.6.1", "CERT.3.2.6.2", "CERT.3.2.6.3", "CERT.3.2.6.4"]
+premises = ["CERT.3.2.1", "CERT.3.2.K", "CERT.3.2.CH", "CERT.3.2.6.1", "CERT.3.2.6.2", "CERT.3.2.6.3", "CERT.3.2.6.4"]
 owner = "neon-1"
 est_days = 0.75
 sha = "6f82967f2b"
@@ -633,7 +633,7 @@ verdict = "SOUND"
 id = "CERT.3.2.6.C"
 module = "SignLogCapMomentCoupling2752"
 theorem = "hcouple_4stages"
-statement = "hcouple (4 stages; math carbon-3 Stage 1 @ d0c4836f97, Lean with neon-1 afterwards)"
+statement = "hcouple (4 stages; math carbon-3 Stage 2 + falsifier @ 55e8226a09, Lean with neon-1 afterwards)"
 premises = []
 owner = "neon-1"
 est_days = 1.0
@@ -644,22 +644,22 @@ verdict = ""
 
 [[leaf]]
 id = "CERT.3.2.K"
-module = "SignLogCapMomentTraceData2752"
+module = "SignLogCapMomentPrefix2752"
 theorem = "keyed_trace_wiring"
-statement = "Keyed instantiation wiring under keygen (tree0, mark0) conditioning resolving M1-1"
+statement = "Keyed instantiation wiring under keygen (tree0, mark0) conditioning resolving M1-1 (opus-d1 @ 1e4f735758)"
 premises = ["CERT.3.2.K2"]
 owner = "opus-d1"
 est_days = 0.75
-sha = ""
+sha = "1e4f735758"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.3.2.K2"
 module = "SignLogCapMomentWitness2752"
 theorem = "witness_at_tree0_mark0"
-statement = "Witness holds at tree0/mark0 for every table g (math: carbon-3 Stage 1 @ d0c4836f97; Lean unowned)"
+statement = "Witness holds at (tree0 sk m kv, mark0 sk kv) across each keyView class (math: carbon-3-cert-k2 Stage 1 @ 85822eb857, 75-120 LoC est; Lean unowned)"
 premises = []
 owner = ""
 est_days = 1.0
@@ -667,6 +667,19 @@ sha = ""
 job = ""
 auditor = ""
 verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.CH"
+module = "SignLogCapMomentChain2752"
+theorem = "stage_chain_fiber"
+statement = "Generic stage_chain_fiber plus concrete stage-end times and keyRead wiring (opus-d1 @ 2cb5cf89f8, Mathlib only, one-file rc 0)"
+premises = ["CERT.3.2.1"]
+owner = "opus-d1"
+est_days = 1.0
+sha = "2cb5cf89f8"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.3.2.R"
@@ -685,8 +698,8 @@ verdict = "SOUND"
 id = "CERT.3.2.7"
 module = "SignLogCapMomentShared2752"
 theorem = "hshared_s_prefix_price"
-statement = "hshared_s prefix price (pinned prefCost/tailCost + htail_fiber + hshared_kind) discharging open premise of Replay (census 7.8.6.1-3; NOTE: hdom holds with equality by construction on c5f84a91a4, so one-transition laws 3.2.2-3.2.7 must bound the closing transition on THIS trace)"
-premises = ["CERT.3.2.1", "CERT.3.2.R"]
+statement = "hshared_s prefix price (hshared_kind written at opus-d1 1e4f735758; pinned prefCost/tailCost + htail_fiber open; NOTE: hdom holds with equality by construction on c5f84a91a4, so 3.2.2-3.2.7 must bound closing transition on THIS trace)"
+premises = ["CERT.3.2.1", "CERT.3.2.R", "CERT.3.2.CH"]
 owner = "opus-d1"
 est_days = 1.0
 sha = ""
@@ -1441,11 +1454,11 @@ verdict = ""
 id = "R.13.8.5"
 module = "ReaderResultAcross2752"
 theorem = "resultAcross"
-statement = "Bundle E (9.4.2): one-hit off-tag-3 resultAcross + ringAcrossOfTarget (90-125 lines; carbon-3 Stage 2 + falsifier @ 2feb9b5ba0)"
+statement = "Bundle E (9.4.2): one-hit off-tag-3 resultAcross + selectedReplay (opus-g1 selreplay @ 8090c78102 on integration-0101, not yet compiled, for next bundle)"
 premises = ["R.13.8.1"]
 owner = "opus-g1"
 est_days = 0.75
-sha = ""
+sha = "8090c78102"
 job = ""
 auditor = ""
 verdict = ""
@@ -1800,7 +1813,7 @@ verdict = ""
 id = "L.4.6"
 module = "Uniform2752LateProductFastDPProof"
 theorem = "late_product_fast_dp"
-statement = "Zero-table BoxPoly29 backward-DP (LateProductFastDPCore + FastDPProof) replacing LateProductCosts/Last/Rows/RateWords"
+statement = "Zero-table BoxPoly29 backward-DP (LateProductFastDPCore + FastDPProof; neon-3 latefast-c43 fix @ b12e999b10)"
 premises = []
 owner = "neon-2"
 est_days = 1.0
