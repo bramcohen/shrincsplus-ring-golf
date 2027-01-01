@@ -33,10 +33,10 @@ Compose these four `TracePrefix` values, all with predicate
 3. The one return-branch step from `BootProof.leave_quiet`.
 4. The selected boot's singleton trace from `BootProof.from_choice`.
 
-The composed trace starts at `z`, has some length `N, and its
+The composed trace starts at `z`, has some length `N`, and its
 call list contains `r`. Choose the comparison fuel
 `L := max CYCLE_LIMIT N`. By `TracePrefix.contains`, the
-stopped run with fuel `L reads every query in the composed list,
+stopped run with fuel `L` reads every query in the composed list,
 including `r`. The fixed-fuel live cut has `T ≤ L` and satisfies
 the same stop predicate. Apply `stopped_calls_prefix` to include
 the stopped call list in the actual calls through `T`. This is
