@@ -29,8 +29,8 @@ from typing import Callable, Dict, FrozenSet, List, Optional, Set, Tuple
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-ASTRA_HEAD = "f18f98d6b4d35e7356b2262a497fcac0ca4e04dd"
-REPLAY_BASE = "7d137fab7062205ac5ce50d004abd5d6d9711ad1"
+ASTRA_HEAD = "d288a6bc0586c0efe3b60fb9cb03879354ca5bbe"
+REPLAY_BASE = "7a34c2691b86de831f099b6d6bb41fda113512c4"
 
 FORBIDDEN_RE = re.compile(
     r"\b(sorry|admit|axiom|skipKernelTC|unsafe|implemented_by|extern)\b"
@@ -73,7 +73,7 @@ def run_suite_g1() -> str:
         ).splitlines()
         if ln.strip()
     ]
-    assert len(diff_files) == 57, f"Expected 57 new/modified Lean modules, found {len(diff_files)}"
+    assert len(diff_files) == 79, f"Expected 79 new/modified Lean modules, found {len(diff_files)}"
 
     lakefile = git_out(["show", f"{head_full}:lakefile.toml"])
     total_loc = 0
@@ -87,10 +87,14 @@ def run_suite_g1() -> str:
         assert m is None, f"Forbidden token {m.group(0)!r} in {rel}"
         assert "#print axioms" in raw, f"Missing #print axioms in {rel}"
 
-    # Verify 7d137fab70 + 12d6ccc9c1 fixed DirectCache.lean:140, DirectData.accepted, and the 4 MemberTab files
+    # Verify all earlier pre-VM compile blockers (DirectCache, MarkedPair, DirectData.accepted, 4 MemberTab files)
+    # are now resolved on d288a6bc05!
     direct_cache = git_out(["show", f"{head_full}:src/Uniform2752NonceDirectCache.lean"])
     assert "(directSource d t).supplied hb (MemberTab.tab t)" in direct_cache
     assert "accepted : M → P → Prop" in direct_cache
+    marked_pair = git_out(["show", f"{head_full}:src/Uniform2752NonceMarkedPair.lean"])
+    assert "val.2.2.1" not in marked_pair
+    assert "(directSource d t).column hb (MemberTab.tab t)" in marked_pair
     for rel in (
         "src/Uniform2752NonceMeasured.lean",
         "src/ReaderInstalledCatalogGrid2752.lean",
@@ -99,21 +103,12 @@ def run_suite_g1() -> str:
     ):
         assert "MemberTab" in git_out(["show", f"{head_full}:{rel}"])
 
-    # Reproduce LAST surviving compile bug B1-rem on f18f98d6b4: MarkedPair.lean:62,66 still uses t.val.2.2.1!
-    marked_pair = git_out(["show", f"{head_full}:src/Uniform2752NonceMarkedPair.lean"])
-    assert "[MemberTab (Member F T a D R) D]" in marked_pair
-    assert "let h := extend D ∅ t.val.2.2.1" in marked_pair
-    assert "(directSource d t).column hb t.val.2.2.1" in marked_pair
-    winner_rel = git_out(["show", f"{head_full}:src/Uniform2752NonceWinnerRelease.lean"])
-    assert "import Uniform2752NonceMarkedPair" in winner_rel and "markedMenu" in winner_rel
-
-    # Verify orderedAfterCatalog = rfl makes winnerAgreement typecheck
     owner_ranks = git_out(["show", f"{head_full}:src/Uniform2752NonceOwnerRanks.lean"])
     assert "orderedData (paidOrderedData d f hb Q) f = paidOrderedData d f hb Q := rfl" in owner_ranks
 
     return (
-        f"57/57 Lean modules ({total_loc} LoC) on f18f98d6b4 clean & in lakefile.toml; "
-        f"confirmed 7d137fab70+12d6ccc9c1 fixes & reproduced last compile bug in MarkedPair.lean:62,66"
+        f"79/79 Lean modules ({total_loc} LoC) on d288a6bc05 clean & in lakefile.toml; "
+        f"confirmed all B1-B3 MemberTab & MarkedPair fixes resolved"
     )
 
 
@@ -542,18 +537,17 @@ def run_suite_g4() -> str:
     assert is_direct(Q_OWNER_DIRECT_P0) and not is_away(0, Q_OWNER_DIRECT_P0)
     assert not is_search_public(Q_OWNER_DIRECT_P0)
 
-    # 1. Verify R.14.1 (overlay A tab z on free coordinates A) preserves BOTH versions 100%
+    # 1. Include ALL dep=False (firstPaid, trial index 0, zero prior scan history) runs in universe_runs!
+    #    Only dep=True (multi-trial runs whose earlier scans i' < x.i touched place p0) restrict xh[Q_OWNER_DIRECT_P0].
     base_h = (1, 2, 3, 1, 2, 0, 0)
     raw = 5
     universe_runs = [
         ModelPaidRun(p, raw, xh, dep)
         for p in (0, 1)
-        for xh in itertools.product(range(3), repeat=5)
+        for xh_head in itertools.product(range(3), repeat=5)
         for dep in (False, True)
-        for xh in [xh + (0, 0)]
-        # A valid Paid run's pre-launch scan prefix on x.h only exists when scan condition holds:
-        # suppose at p=1, a Paid run only launched if x.h[Q_OWNER_DIRECT_P0] == 1 (earlier scan i' < x.i)!
-        if not (p == 1 and xh[Q_OWNER_DIRECT_P0] != 1)
+        for xh in [xh_head + (0, 0)]
+        if (not dep) or not (p == 1 and xh[Q_OWNER_DIRECT_P0] != 1)
     ]
 
     r14_checks = 0
@@ -574,57 +568,62 @@ def run_suite_g4() -> str:
             )
             r14_checks += 1
 
-    # 2. Construct Trap W3 counterexample for R.13.7 (DirectAgreement at p0 = 0, r = 1 != p0):
-    # Trials y and z have identical raw = 5 and agree on ALL Away 0 queries (q != Q_OWNER_DIRECT_P0, Q_FREE_DEEP_P0),
-    # but differ at Q_OWNER_DIRECT_P0 (an owner-p0 offer packet, Direct=True, Away 0=False):
+    # 2. Corrected W3 check (ReaderSearchPublicAudit2752.md & NonceAwayEligibility2752):
+    #    Fixed witness x_y = ModelPaidRun(1, 5, hy, False) loses direct eligibility at hz,
+    #    WHEREAS firstPaid witness x_z = ModelPaidRun(1, 5, hz, False) IS in universe_runs,
+    #    satisfies unmodified DirectGate.Direct EligiblePaid at hz, and has identical leaves 59 & carry 14!
     hy = (1, 2, 0, 1, 2, 0, 0)  # hy[Q_OWNER_DIRECT_P0] = 1
     hz = (1, 2, 0, 2, 2, 0, 0)  # hz[Q_OWNER_DIRECT_P0] = 2 != 1
     for q in ALL_QUERIES:
         if is_away(0, q):
             assert hy[q] == hz[q]
 
-    # Check F0.higher at place r = 1 != p0 under 0f5a48fede's Direct-based EligiblePaid:
-    higher_y_old = any(x.p == 1 and eligible_paid_v_direct(raw, hy, x) for x in universe_runs)
-    higher_z_old = any(x.p == 1 and eligible_paid_v_direct(raw, hz, x) for x in universe_runs)
-    assert higher_y_old is True and higher_z_old is False, (
-        "Expected Trap W3 counterexample to flip F0.higher at r=1 != p0 under unscoped DirectGate.Direct!"
-    )
+    x_y = ModelPaidRun(1, raw, hy, False)
+    x_z = ModelPaidRun(1, raw, hz, False)
+    assert x_y in universe_runs and x_z in universe_runs
+    assert eligible_paid_v_direct(raw, hy, x_y) and not eligible_paid_v_direct(raw, hz, x_y)
+    assert eligible_paid_v_direct(raw, hz, x_z)
+    assert x_y.top_leaves_val() == 59 == x_z.top_leaves_val()
+    assert x_y.ht0_carry() == 14 == x_z.ht0_carry()
 
-    # 3. Exhaustively verify SearchPublic-scoped EligiblePaid restores 100% DirectAgreement
-    # AND preserves EligiblePaid.carry across ALL pairs (hy, hz) agreeing on Away p0!
+    # 3. Exhaustively verify BOTH unmodified DirectGate.Direct EligiblePaid (via firstPaid witness move)
+    #    AND PublicEligible (SearchPublic) satisfy 100% DirectAgreement & existential carry equivalence!
     r13_pairs = 0
     carry_pairs = 0
     for c0, c1, c2 in itertools.product(range(3), repeat=3):
-        # Verify EligiblePaid.carry still holds for ANY two SearchPublic-eligible runs at same place!
-        sample_h = (c0, c1, c2, 0, 0, 0, 0)
-        for p in (0, 1):
-            elig = [x for x in universe_runs if x.p == p and eligible_paid_v_search_public(raw, sample_h, x)]
-            if len(elig) >= 2:
-                carries = {x.ht0_carry() for x in elig}
-                assert len(carries) == 1, "SearchPublic weakening broke EligiblePaid.carry!"
-                carry_pairs += len(elig)
+        for d0, d1 in itertools.product(range(3), repeat=2):
+            sample_h = (c0, c1, c2, d0, d1, 0, 0)
+            for p in (0, 1):
+                elig_dir = [x for x in universe_runs if x.p == p and eligible_paid_v_direct(raw, sample_h, x)]
+                elig_pub = [x for x in universe_runs if x.p == p and eligible_paid_v_search_public(raw, sample_h, x)]
+                carries_dir = {x.ht0_carry() for x in elig_dir}
+                carries_pub = {x.ht0_carry() for x in elig_pub}
+                # NoncePublicClosure2752 existential equivalence: identical attainable carries!
+                assert carries_dir == carries_pub
+                assert len(carries_dir) <= 1
+                carry_pairs += len(elig_dir)
 
-        # Vary owner-p0 cells (Q_OWNER_DIRECT_P0 and Q_FREE_DEEP_P0) arbitrarily between hy and hz
+        # Vary owner-p0 cells (Q_OWNER_DIRECT_P0 and Q_FREE_DEEP_P0) arbitrarily between h_s and h_t
         for p0_y, p0_z, r1_val in itertools.product(range(3), repeat=3):
             h_s = (c0, c1, c2, p0_y, r1_val, 0, 0)
             h_t = (c0, c1, c2, p0_z, r1_val, 2, 1)
             for q in ALL_QUERIES:
                 if is_away(0, q) and q != Q_MSG:
                     assert h_s[q] == h_t[q]
-            # Check place r = 1 != p0: BOTH higher and offerCarry must agree 100%!
-            elig_s = [x for x in universe_runs if x.p == 1 and eligible_paid_v_search_public(raw, h_s, x)]
-            elig_t = [x for x in universe_runs if x.p == 1 and eligible_paid_v_search_public(raw, h_t, x)]
-            assert bool(elig_s) == bool(elig_t), "DirectAgreement F0.higher mismatch under SearchPublic!"
-            carry_s = elig_s[0].ht0_carry() if elig_s else 0
-            carry_t = elig_t[0].ht0_carry() if elig_t else 0
-            assert carry_s == carry_t, "DirectAgreement offerCarry mismatch under SearchPublic!"
+            # Check place r = 1 != p0 under BOTH unmodified Direct AND SearchPublic:
+            for elig_fn in (eligible_paid_v_direct, eligible_paid_v_search_public):
+                elig_s = [x for x in universe_runs if x.p == 1 and elig_fn(raw, h_s, x)]
+                elig_t = [x for x in universe_runs if x.p == 1 and elig_fn(raw, h_t, x)]
+                assert bool(elig_s) == bool(elig_t), "DirectAgreement F0.higher mismatch!"
+                carry_s = elig_s[0].ht0_carry() if elig_s else 0
+                carry_t = elig_t[0].ht0_carry() if elig_t else 0
+                assert carry_s == carry_t, "DirectAgreement offerCarry mismatch!"
             r13_pairs += 1
 
     return (
         f"R.14.1 overlay invariant on {r14_checks}/{r14_checks} checks; "
-        f"Trap W3 counterexample confirmed (unscoped Direct flips F0.higher True->False at r=1!=p0); "
-        f"SearchPublic fix restores 100% DirectAgreement across {r13_pairs}/{r13_pairs} Away-p0 pairs "
-        f"and preserves EligiblePaid.carry across {carry_pairs} runs"
+        f"corrected W3 verified (fixed x_y fails at hz, moved firstPaid x_z gives leaves=59 & carry=14; "
+        f"unmodified Direct & SearchPublic both hold across {r13_pairs}/{r13_pairs} Away-p0 pairs, {carry_pairs} runs)"
     )
 
 
@@ -801,10 +800,27 @@ def run_suite_g5() -> str:
                         assert over_res["free_mask"] == base_res["free_mask"]
                         tested_overlays += 1
 
+    # Also verify Qualification Q1 (NonceOverlayCarry2752 / ReaderSearchPublicAudit2752):
+    # At a genuine salt cell q_gen in D (outside freeP), ordinary h[q_gen]=0 and overlay g[q_gen]=0,
+    # whereas installed G.T[q_gen]=1 -> g does NOT satisfy Keeps directly, whereas auxiliary
+    # H[q] = (g[q] if q in freeP else G.T[q]) DOES satisfy Keeps AND (H[q] == h[q] => g[q] == h[q])!
+    h_ord = {"free": 1, "presc": 2, "gen_salt": 0}
+    g_ov = {"free": 3, "presc": 2, "gen_salt": 0}  # agrees off freeP
+    gate_T = {"free": 1, "presc": 2, "gen_salt": 1}  # installed salt = 1 != 0
+    free_set = {"free"}
+    keeps_g = all(g_ov[k] == gate_T[k] for k in h_ord if k not in free_set)
+    assert not keeps_g, "Ordinary overlay g must NOT satisfy Keeps when genuine salt != ordinary word"
+    H_aux = {k: (g_ov[k] if k in free_set else gate_T[k]) for k in h_ord}
+    keeps_H = all(H_aux[k] == gate_T[k] for k in h_ord if k not in free_set)
+    assert keeps_H
+    for k in h_ord:
+        if H_aux[k] == h_ord[k]:
+            assert g_ov[k] == h_ord[k]
+
     assert trap_w4_vector_changed > 0, "Expected Trap W4 cases where ordinaryVector changes at unexamined ranks"
     return (
-        f"Verified {tested_overlays}/{tested_overlays} overlay shifts (including {trap_w4_vector_changed} "
-        f"Trap W4 cases where ordinaryVector mutates on unexamined active ranks): "
+        f"Verified {tested_overlays}/{tested_overlays} overlay shifts ({trap_w4_vector_changed} "
+        f"Trap W4 unexamined-rank vector mutations) + H-completion genuine-salt check: "
         f"offerCarry, offerInputs, orderedTable, orderedCache, quarterExam, and freeP mask stay 100% invariant"
     )
 
@@ -812,7 +828,7 @@ def run_suite_g5() -> str:
 def main() -> int:
     t0 = time.perf_counter()
     suites: List[Tuple[str, Callable[[], str]]] = [
-        ("G1 (git/Lean hygiene & f18f98d6b4 audit)", run_suite_g1),
+        ("G1 (git/Lean hygiene & d288a6bc05 audit)", run_suite_g1),
         ("G2 (higher/checkedNone & offerInputs)", run_suite_g2),
         ("G3 (GoodAt TrackedSides/Tip/PublicWalk/Across)", run_suite_g3),
         ("G4 (R.14.1 + R.13.7 invariance & SearchPublic)", run_suite_g4),
