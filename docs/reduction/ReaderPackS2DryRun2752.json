@@ -1,0 +1,18 @@
+{
+  "mode": "s2",
+  "venue": true,
+  "coarse_ext": true,
+  "modules": 596,
+  "baseline_packs": 50,
+  "packs": 34,
+  "packs_removed": 16,
+  "singletons": 5,
+  "baseline_mathlib_launches": 50,
+  "mathlib_launches": 34,
+  "mathlib_launches_removed": 16,
+  "non_mathlib_launches": 0,
+  "mutex_edges_added": 0,
+  "max_pack_peak_GiB": 7.5,
+  "max_corun_pair_GiB": 15.0,
+  "co_run_limit_GiB": 22.0
+}
