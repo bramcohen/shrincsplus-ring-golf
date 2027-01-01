@@ -307,6 +307,8 @@ def render_markdown(data: dict, stats: dict) -> str:
             "",
             f"## At-Risk / Refuted Leaves ({len(at_risk_leaves)})",
             "",
+            "See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the reader route risk summary.",
+            "",
             "| Leaf ID | Owner | Module.Theorem | Risk / Refutation |",
             "| :--- | :--- | :--- | :--- |",
         ]
