@@ -42,6 +42,7 @@ open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
 namespace SignedRow
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
+variable [MemberTab (Member F T a D R) D]
 
 variable (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆ D)
     (Q : ℕ) (sites : ∀ sk b, request (installationSeed sk) b ∈ D)

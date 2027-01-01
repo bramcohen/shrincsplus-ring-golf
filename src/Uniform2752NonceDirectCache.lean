@@ -41,6 +41,7 @@ open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
 namespace SignedRow
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
+variable [MemberTab (Member F T a D R) D]
 
 open ReaderService (TicketRow)
 open Uniform2754.Calls.Wire (Ring)
@@ -174,7 +175,7 @@ theorem directRanks [Fintype E] (ok : DirectAgreement d hb Q sites back inside u
 end
 
 open PopulationScope
-variable [Nonempty R] {keys : ProbComp J} (Q : ℕ)
+variable [Nonempty R] {keys : ProbComp J} (Q : ℕ) [MemberTab (Member F T a (domain a Q) R) (domain a Q)]
     (d : DirectData (Member F T a (domain a Q) R))
     (b : LocalPool (Rows T a (domain a Q) R) (domain a Q) (Q-6) → Half → Half → Tables (domain a Q))
     {E : Type} [Fintype E]
