@@ -718,3 +718,48 @@ choice per message. Dividing the powers therefore raises
 the reciprocal cardinality of Starts, since Salt has 2^92
 elements. The link to the installed game's r0Dist remains a
 separate game agreement.
+
+### From rational factors to the decoder's laws
+
+The normalized version of the message observation sum puts
+one uniform word denominator at each coordinate:
+
+```lean
+theorem posteriorWt_observation_fraction (dec : BitVec 256 → Option Answer)
+    (fib : FibTab) (obs : (Salt × Message) → Option Answer) :
+    (∑ words : Salt × Message → BitVec 256,
+      if (fun rm => dec (words rm)) = obs then posteriorWt dec words fib else 0) /
+      (Fintype.card (Salt × Message → BitVec 256) : ℚ) =
+    sfWeight dec fib *
+      ∏ rm : Salt × Message,
+        (((Finset.univ.filter fun w => dec w = obs rm).card : ℚ) /
+          (Fintype.card (BitVec 256) : ℚ))
+```
+
+Divide posteriorWt_observation_mass by the cardinality of the
+message table type. By Fintype.card_fun this cardinality is
+the product of the same word cardinality over the coordinates.
+Distribute the denominator through that product. Each factor
+on the right is the existing rational decP from
+Uniform2754StatusKeyed. The latter file's decP_prob and
+probOutput_tab connect their product to the independent option
+table law once the installed decoder is identified.
+
+The selector's own scalar probability also needs its fallback.
+
+```lean
+theorem unifFiberWt_prob (dec : BitVec 256 → Option Answer)
+    (o : Option Answer) (w : BitVec 256) :
+    Pr[= w | unifFiber dec o] = ENNReal.ofReal (unifFiberWt dec o w : ℝ)
+```
+
+For a nonempty fiber and an element decoding to o, use
+probOutput_unifFiber_self. Cast the reciprocal of the positive
+fiber cardinality to ENNReal. On a nonempty fiber and a word
+decoding elsewhere apply probOutput_unifFiber_ne. Both sides
+are zero. An empty fiber gives the uniform word draw directly
+by unfolding unifFiber; cast the reciprocal of the full word
+cardinality. This verifies the fallback on both sides of the
+scalar law. Taking products by probOutput_tab then identifies
+the sfWeight law with SF, without any premise about the
+installed scan or subsequent mask overlays.
