@@ -103,3 +103,16 @@ premises=["B","missing"]
             self.args.summary = self.args.directory / "summary.md"
             with self.assertRaises(ValueError):
                 job.summary(self.args, [])
+
+    def test_vendored_and_stale_globs_are_distinct(self):
+        vendored = {"ShrincsGolf." + name for name in
+                    ("Oracle", "Parameters", "Programs", "Riscv", "Security", "Statements")}
+        cfg = {"lean_lib": [
+            {"name": "ShrincsGolf", "srcDir": "src", "globs": ["ShrincsGolf.*"]},
+            {"name": "Uniform2754", "srcDir": "src", "roots": ["Root"],
+             "globs": ["Root", "Stale"]}]}
+        modules = vendored | {"Root", "ShrincsGolf", "New"}
+        self.assertEqual(list(audit.lake_issues(cfg, modules)),
+                         [("missing glob", "Stale"), ("uncovered", "New")])
+        cfg["lean_lib"][1]["globs"] = ["Root", "New"]
+        self.assertEqual(list(audit.lake_issues(cfg, modules)), [])

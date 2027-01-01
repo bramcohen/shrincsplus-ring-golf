@@ -54,3 +54,33 @@ class LeafTools(unittest.TestCase):
             jobs = list(probe_plan.jobs(independent, set(independent)))
             self.assertEqual(list(map(len, jobs)), [40, 1])
             self.assertEqual(set().union(*jobs), set(independent))
+
+    def test_mark_from_summary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            checklist, log, md = root / "list.toml", root / "build.out", root / "summary.md"
+            old = '[[leaf]]\nid="x"\nmodule="Example"\ntheorem="ok"\nsha="abcd"\njob=""\n'
+            checklist.write_text(old)
+            log.write_text("Example rc 0\n")
+            text = """# Build report
+| Leaf | Status | Module | Name | Evidence | Checklist SHA | CPU s | Wall s |
+|---|---|---|---|---|---|---:|---:|
+| x | compiled | Example | ok | A.ok [propext] | abcd | 3 | 4 |
+
+## Measured peak RSS by module
+| Example | within | 1 |
+"""
+            md.write_text(text)
+            args = (checklist, "--summary", md, "--job", "test", "--log", log)
+            dry = cli("checklist_mark", *args)
+            self.assertEqual(dry.returncode, 0, dry.stderr)
+            self.assertIn('+job="test"', dry.stdout)
+            self.assertEqual(checklist.read_text(), old)
+            for invalid in (text + text, text.replace("abcd", "ef01"),
+                            text.replace("propext", "sorryAx"), text.replace(" | 4 |", "")):
+                md.write_text(invalid)
+                self.assertNotEqual(cli("checklist_mark", *args, "--write").returncode, 0)
+            md.write_text(text)
+            log.write_text("-Ddebug.byAsSorry=true")
+            self.assertNotEqual(cli("checklist_mark", *args, "--write").returncode, 0)
+            self.assertEqual(checklist.read_text(), old)
