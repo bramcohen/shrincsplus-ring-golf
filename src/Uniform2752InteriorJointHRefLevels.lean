@@ -347,6 +347,81 @@ theorem terms_le_mxOf (q R i : ℕ) (menu : List (ℕ × ℕ × ℤ)) (x : ℕ �
   have := (h j hj).2 x hx
   rwa [getD_append_zeros] at this
 
+/-! ### Bin keys delete at most `MAXM` arcs -/
+
+section
+open Uniform2752InteriorBandSieveShortRef
+
+theorem mem_dedup_sub {α : Type} [BEq α] [LawfulBEq α] :
+    ∀ (l : List α) (a : α), a ∈ dedup l → a ∈ l
+  | [], a, h => by simp [dedup] at h
+  | x :: xs, a, h => by
+    unfold dedup at h
+    split at h
+    · exact List.mem_cons_of_mem _ (mem_dedup_sub xs a h)
+    · rcases List.mem_cons.mp h with h | h
+      · exact h ▸ List.mem_cons_self
+      · exact List.mem_cons_of_mem _ (mem_dedup_sub xs a h)
+
+theorem subs_length : ∀ (l c : List ℕ), c ∈ subs l → c.length ≤ l.length
+  | [], c, h => by simp [subs] at h; simp [h]
+  | x :: xs, c, h => by
+    unfold subs at h
+    rcases List.mem_append.mp h with h | h
+    · have := subs_length xs c h; simp; omega
+    · obtain ⟨d, hd, rfl⟩ := List.mem_map.mp h
+      have := subs_length xs d hd; simp; omega
+
+theorem insertSorted_length (a : ℕ) : ∀ l : List ℕ, (insertSorted a l).length = l.length + 1
+  | [] => rfl
+  | b :: bs => by
+    unfold insertSorted
+    split
+    · rfl
+    · simp [insertSorted_length a bs]
+
+theorem sortNat_length : ∀ l : List ℕ, (sortNat l).length = l.length
+  | [] => rfl
+  | a :: l => by
+    have ih := sortNat_length l
+    unfold sortNat at ih ⊢
+    rw [List.foldr_cons, insertSorted_length, ih, List.length_cons]
+
+theorem chains_length : ∀ (d a b : ℕ) (z : Bool) (p : List ℕ), p ∈ chains d a b z → p.length ≤ d
+  | 0, a, b, z, p, h => by simp [chains] at h; simp [h]
+  | d + 1, a, b, z, p, h => by
+    unfold chains at h
+    rcases List.mem_cons.mp h with h | h
+    · simp [h]
+    · obtain ⟨j, -, hj⟩ := List.mem_flatMap.mp h
+      split at hj
+      · obtain ⟨p', hp', rfl⟩ := List.mem_map.mp hj
+        have := chains_length d _ _ _ p' hp'
+        simp; omega
+      · simp at hj
+
+theorem binKeys_len (k : BinKey) (hk : k ∈ binKeys) : k.2.1.length ≤ MAXM := by
+  have h1 := mem_dedup_sub _ _ hk
+  obtain ⟨e, he, rfl⟩ := List.mem_map.mp h1
+  obtain ⟨p, hp, hpr⟩ := List.mem_flatMap.mp he
+  obtain ⟨r, hd, rfl⟩ := List.mem_map.mp hpr
+  unfold deleteRef at hd
+  obtain ⟨c, hc, rfl⟩ := List.mem_map.mp hd
+  have hp' := (List.mem_filter.mp (List.mem_filter.mp hp).1).1
+  have l1 := chains_length _ _ _ _ _ hp'
+  have l2 := subs_length _ _ hc
+  have l3 : (canDel p).length ≤ p.length := List.length_filter_le _ _
+  simp only [sortNat_length, List.length_map]
+  omega
+
+theorem keys_empty {i : ℕ} (hi : MAXM < i) : keys i = ∅ := by
+  unfold keys
+  refine Finset.filter_false_of_mem fun k hk e => ?_
+  have := binKeys_len k (List.mem_toFinset.mp hk)
+  omega
+
+end
+
 theorem ends_eq {S : Finset Arc} (v : Profile.Valid S) : Small.eta (gaps S) = endsOf S := by
   have e := Profile.ends v.2.1
   unfold gaps
