@@ -114,3 +114,17 @@ and raw traces, the remaining premises of `certificate_reduced` are
 This probe depends on the full-table module. The reader specialization
 can be tested separately while its upstream signatures change. The
 combined result is conditional even if its axiom report is clean.
+
+## Validation boundary
+
+Measured with `tools/build.py` at `8693f9d98a` on the bundle, the combined
+probe reaches 15,442 modules and stops before elaboration at ten excluded
+tables. They are the six `Uniform2754ChainRadiusProofJointShiftLight`
+tables with suffixes `DueMenus`, `FiveFlat`, `FiveMenus`, `Quote16`,
+`Quote32`, `Quote64` and four `Uniform2754ChainWarmProof` tables with
+suffixes `Four`, `FourCore`, `FourRates`, `TraceRootRates`.
+The generator column is unknown in `tables/EXCLUDED.csv`.
+
+The smaller certificate, reader, walk, price and joint modules together
+passed `lake env python3 tools/build.py --check-imports` with no missing
+imports. That check reads imports only. The axiom reports remain unverified.
