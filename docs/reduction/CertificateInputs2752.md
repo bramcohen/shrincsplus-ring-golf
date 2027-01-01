@@ -128,3 +128,10 @@ The generator column is unknown in `tables/EXCLUDED.csv`.
 The smaller certificate, reader, walk, price and joint modules together
 passed `lake env python3 tools/build.py --check-imports` with no missing
 imports. That check reads imports only. The axiom reports remain unverified.
+
+## Live cut adapter
+
+[Uniform2752CertificateCut](../../src/Uniform2752CertificateCut.lean)
+specializes the key-read proof to `Top.root Top.scanFull sk`. The entry
+and step gaps are required only on live samples. Scan-query membership
+in the domain and a live witness for the class remain explicit.

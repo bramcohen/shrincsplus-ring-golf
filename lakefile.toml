@@ -38823,6 +38823,7 @@ globs = [
   "Uniform2752CarryPath",
   "Uniform2752CarryTable",
   "Uniform2752Certificate2752",
+  "Uniform2752CertificateCut",
   "Uniform2752CertificateJoint",
   "Uniform2752CertificateLow",
   "Uniform2752CertificatePrice",
