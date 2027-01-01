@@ -2904,3 +2904,7 @@ missing = "Requires the RoleComparison module report and count inventory"
 note = "SignLogFixedCover2752.md"
 needs = ["c++"]
 lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104091702 2064 72286"]
+
+[Carbon3NonceSlotMarginalAudit2752]
+note = "Carbon3NonceSlotMarginalAudit2752.md"
+lines = ["NonceSlotMarginal2752 SOUND: flat=96/96 slots=2304/2304 splitSlots=4608/4608", "dk_N=144 common_k=24 ablations=3/3"]
