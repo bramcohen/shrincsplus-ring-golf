@@ -177,18 +177,31 @@ last-fuel case. The existing reload at 0x1220 is essential.
 
 ## 3. Local failure and retry
 
-[Live'.failed_memory](../../src/SignLogRetryMemory2752.lean) carries
-a stable memory projection through all four failure handlers and the
-retry join. `Live'.refused_memory` also includes the nine dispatch
-steps from each of the six status-four sites. Both paths spend zero
-HASH blocks. Allow 13 ordinary cycles for the handler and add the
-retry bound of 6, 35 or 32 cycles below.
+### Capped signer
 
-`Live'.failed_saved` keeps the same tree witness and its 822 records.
-`Live'.failed_visit_data` keeps the chosen tree, count tables and menu
-at scan admission. Only a continuing retry requires the extra words
-to have survived to the failure cut. The caller still has to reach
-the cut with its saved values and advanced counters.
+[LogCap.ScanAt.failed_memory](../../src/SignLogRetryMemory2752.lean)
+checks all four handlers on `SignerLog.image`. `refused_memory` starts
+at any of the six status-four sites and includes nine dispatch steps.
+The handlers take at most 13 ordinary cycles, or exactly `r.extra`
+after dispatch. Neither path spends a HASH block.
+
+At 0x1450 the retry reads the advanced paid count `j` first. With
+`j = 15` it closes by rejection in 6 cycles without needing a saved
+index. Otherwise the helper at 0x3bd4 sets the bound for the advanced
+index `i`. If `i + 2^21 * j ≥ 2^25`, rejection takes 40 cycles from
+0x1450. A continuing retry reaches 0x1238 in 37 cycles.
+
+The caller supplies the prior scan, tape prefix and stable projection,
+plus the saved values and a `MemoryFrame` at the failure site. This
+frame requires the stack, the advanced counters read by the retry and
+an unchanged bitmap and log. Only a continuing retry needs valid
+count tables and agreement on `SavedWord` and the projection's support.
+The next scan records the failed stage, extends the tape by the current
+answer and retains the projection. `failed_saved` keeps the same HT3
+tree and its 822 records. Given the original `Chosen` witness,
+`failed_visit_data` also recovers both count tables and the menu.
+
+### Original specification for the earlier signer
 
 Use [FailureAt](../../src/SignHistoryRetry.lean) unchanged on
 third and second. On first and owner require respectively PC
