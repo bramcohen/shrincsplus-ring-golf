@@ -66,6 +66,25 @@ theorem scanRead (held : ∀ q, keptScan r h q → d.keep q ∧ d.fixed q)
   rw [UData.Presc,if_neg nc]
   exact (held q mem).2
 
+include a hb in
+/-- Read the retained scan through a completion of the modified table. -/
+theorem scanRead_of_agrees_off_free
+    (held : ∀ q, keptScan r h q → d.keep q ∧ d.fixed q)
+    (g : Hash)
+    (agree : ∀ x ∈ D, x ∉ freeP G.fams G.Δ G.sk → g x = h x)
+    (q : Query) (mem : keptScan r h q) : g q = h q := by
+  let H' : Hash := fun x => if x ∈ freeP G.fams G.Δ G.sk then g x else G.T x
+  have complete : Keeps G D H' := by
+    intro x _ hx
+    exact if_neg hx
+  by_cases free : q ∈ freeP G.fams G.Δ G.sk
+  · have same : H' q = g q := if_pos free
+    exact same.symm.trans (scanRead a complete hb held q mem)
+  · have kind := treeList (scan r h) h (Top.scan_queries scanTags _) q mem
+    have upper : (Physical.actualUpper d.keep).mem q :=
+      .inr ⟨(held q mem).1,.inl kind.1⟩
+    exact agree q (hb (Bank.included ((Physical.actualUpper d.keep).header q upper).1)) free
+
 include a keep hb in
 theorem optional (atC : CoeffAt sk r H)
     (pack : d.chainPacket = (UpperWalk.undo r h D).packet hb)
@@ -93,6 +112,7 @@ theorem noZeroOne : normalized r h ≠ some (0,1) := by
     (1 : Node).toNat % 2^120 % 2^19) (lowBits yes)
 
 #print axioms scanRead
+#print axioms scanRead_of_agrees_off_free
 #print axioms optional
 #print axioms lowBits
 #print axioms noZeroOne

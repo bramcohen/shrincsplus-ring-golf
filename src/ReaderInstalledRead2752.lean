@@ -36,6 +36,52 @@ variable {V : Type} {d : Menu V} {S : Loc → BitVec 256} {h H : Hash}
 def Keeps (G : ReaderGateP CappedWriter.size Empty V) (D : Finset Query) (H : Hash) :=
   ∀ q ∈ D, q ∉ freeP G.fams G.Δ G.sk → H q = G.T q
 
+/-- The attached gate prescribes the non-seed deep packet. -/
+theorem deep_packet_prescribed (a : Attached d S h sk G)
+    (l : Loc) (ok : form l ≠ .out) (ns : form l ≠ .seed) :
+    let c : DCell := (l, operands (U S h) l)
+    let q := deepQuery c
+    deepAt G.Δ q = some c ∧ kind G.Δ c.1 ≠ .seed ∧
+      c.2 = gen G.Δ c.1 ∧ q ∉ N0 G.Δ (N1 G.fams) := by
+  let c : DCell := (l, operands (U S h) l)
+  let q := deepQuery c
+  have shape : kind G.Δ l = form l := by rw [a.layer]; rfl
+  have ne : kind G.Δ c.1 ≠ .seed := fun e => ns (shape.symm.trans e)
+  have dec : deepAt G.Δ q = some c :=
+    decode G.Δ c (fun e => ok (shape.symm.trans e))
+  have op : c.2 = gen G.Δ c.1 := by rw [a.layer]; rfl
+  have gd : GateDisj G.fams G.Δ :=
+    gate_disj4 G.U G.R G.Q G.zavail G.M G.hid G.vs G.fi G.vo G.un G.pl G.Δ G.rs G.us
+  have off : q ∉ N0 G.Δ (N1 G.fams) := by
+    apply not_mem_N0
+    · rintro ⟨c',dec',bad⟩
+      rw [dec] at dec'
+      cases dec'
+      exact bad.elim ne (fun f => f op)
+    · rintro ⟨s,e,_⟩
+      rw [(gd q s e).1] at dec
+      cases dec
+  exact ⟨dec, ne, op, off⟩
+
+/-- Deep cells have row at least two, while every quarter has row one. -/
+theorem mask_deep_query {D : Finset Query} (t : Tab D)
+    (c : DCell) (mem : deepQuery c ∈ D) :
+    mask t ⟨deepQuery c, mem⟩ = t ⟨deepQuery c, mem⟩ := by
+  unfold mask
+  apply if_neg
+  rintro ⟨r, quarter, same⟩
+  have value : (ringQuery r).2.toNat = r.packet := by
+    unfold ringQuery
+    simp only [BitVec.toNat_ofNat]
+    exact Nat.mod_eq_of_lt (Ring.bound r)
+  have word : r.packet = cellVal c := by
+    rw [encode_eq c, ← same]
+    exact value.symm
+  have row := ring_row r
+  rw [word, quarter.2.1] at row
+  have lo := deep_row c
+  omega
+
 variable (a : Attached d S h sk G) (keep : Keeps G D H)
     (cover : ∀ c, deepQuery c ∈ D)
 include a keep cover
@@ -57,28 +103,15 @@ theorem readDeep (l : Loc) (ok : form l ≠ .out) (ns : form l ≠ .seed) :
     H (packet (U S h) l) = h (packet (U S h) l) := by
   let c : DCell := (l,operands (U S h) l)
   let q := deepQuery c
-  have shape : kind G.Δ l = form l := by rw [a.layer]; rfl
-  have ne : kind G.Δ c.1 ≠ .seed := fun e => ns (shape.symm.trans e)
-  have dec : deepAt G.Δ q = some c :=
-    decode G.Δ c (fun e => ok (shape.symm.trans e))
-  have op : c.2 = gen G.Δ c.1 := by rw [a.layer]; rfl
-  have gd : GateDisj G.fams G.Δ :=
-    gate_disj4 G.U G.R G.Q G.zavail G.M G.hid G.vs G.fi G.vo G.un G.pl G.Δ G.rs G.us
-  have off : q ∉ N0 G.Δ (N1 G.fams) := by
-    apply not_mem_N0
-    · rintro ⟨c',dec',bad⟩
-      rw [dec] at dec'
-      cases dec'
-      exact bad.elim ne (fun f => f op)
-    · rintro ⟨s,e,_⟩
-      rw [(gd q s e).1] at dec
-      cases dec
+  obtain ⟨dec, ne, op, off⟩ := deep_packet_prescribed a l ok ns
   have eq := keep q (cover c) (fun m => off (Finset.mem_filter.mp m).1)
   refine eq.trans ((G.place.1 q c dec ne op).trans ?_)
   rw [a.layer]
   change reply S h (U S h) l = h (packet (U S h) l)
   rw [reply,if_neg ns,if_neg ok]
 
+#print axioms deep_packet_prescribed
+#print axioms mask_deep_query
 #print axioms readSeed
 #print axioms readDeep
 end
