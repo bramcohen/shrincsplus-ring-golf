@@ -80,9 +80,4 @@ def isolate (slot h n : Nat) : Nat :=
     | _ => Specials3.schedule
   let ops := plan n (2^(64*n+32))
   (compute ops ops.size n h).run' {}
-elab "isolatedWord " slot:num h:num n:num : term => do
-  return Lean.mkNatLit (isolate slot.getNat h.getNat n.getNat)
-elab "isolatedWords " slot:num h:num n:num : term => do
-  let xs := (List.range n.getNat).map fun j => Lean.mkNatLit (isolate slot.getNat h.getNat j)
-  return ← Lean.Meta.mkListLit (Lean.mkConst `Nat) xs
 end RadiusMini.Propose
