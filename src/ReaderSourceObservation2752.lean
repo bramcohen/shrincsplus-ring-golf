@@ -334,6 +334,94 @@ theorem observation_count_le
 
 end ObservationCount
 
+section TagCoverage
+
+private theorem castQ_sum_nonneg {α : Type} [Fintype α] (f : α → ℚ) (h : ∀ a, 0 ≤ f a) :
+    castQ (∑ a, f a) = ∑ a, castQ (f a) := by
+  unfold castQ
+  rw [Rat.cast_sum, ENNReal.ofReal_sum_of_nonneg (fun a _ => Rat.cast_nonneg.mpr (h a))]
+
+/-- Exact tag and atom counts cover all usable copies when unusable copies are idle. -/
+theorem unusable_of_exact_tag_counts {X B Y : Type}
+    [Fintype X] [Nonempty X] [Fintype B] [Fintype Y]
+    (tag : X → Option B) (obs : X → Y) (Usable : X → Prop)
+    (loss : ℚ) (w : B → ℚ) (law : B → ProbComp Y)
+    (w0 : ∀ b, 0 ≤ w b) (total : (∑ b, w b) = 1 - loss)
+    (dead : ∀ x, ¬ Usable x → tag x = none)
+    (count : (Fintype.card {x // ¬ Usable x} : ℚ) = loss * Fintype.card X)
+    (atoms : ∀ b y,
+      castQ ((((univ.filter fun x => tag x = some b).filter
+        fun x => obs x = y).card : ℚ) / Fintype.card X) =
+      castQ (w b) * Pr[= y | law b]) :
+    ∀ x, tag x = none → ¬ Usable x := by
+  let N : ℚ := Fintype.card X
+  let tagged := univ.filter fun x => tag x ≠ none
+  let live := univ.filter Usable
+  let bin (b : B) (y : Y) := (univ.filter fun x => tag x = some b).filter fun x => obs x = y
+  let mass (b : B) (y : Y) : ℚ := (bin b y).card / N
+  have hN : 0 < N := by exact_mod_cast (Fintype.card_pos : 0 < Fintype.card X)
+  have partition : tagged.card = ∑ b, ∑ y, (bin b y).card := by
+    have empty : tagged.filter (fun x => tag x = none) = ∅ := by
+      ext x
+      simp [tagged]
+    rw [card_eq_sum_card_fiberwise (f := tag) (t := univ) (fun _ _ => mem_univ _),
+      Fintype.sum_option, empty, card_empty, zero_add]
+    refine sum_congr rfl fun b _ => ?_
+    have same : tagged.filter (fun x => tag x = some b) = univ.filter (fun x => tag x = some b) := by
+      ext x
+      simp only [tagged, mem_filter, mem_univ, true_and]
+      exact ⟨And.right, fun hx => ⟨by simp [hx], hx⟩⟩
+    rw [same]
+    exact card_eq_sum_card_fiberwise (f := obs) (t := univ) (fun _ _ => mem_univ _)
+  have mass_nn (b : B) (y : Y) : 0 ≤ mass b y := by unfold mass; positivity
+  have sum_mass : (∑ b, ∑ y, mass b y) = (tagged.card : ℚ) / N := by
+    simp only [mass, ← sum_div, ← Nat.cast_sum, ← partition]
+  have law_total (b : B) : (∑ y, Pr[= y | law b]) = 1 := by
+    simpa only [expectedValue_def, tsum_fintype, one_mul, mul_one] using (ev_const (law b) (1 : ℝ≥0∞))
+  have cast_mass : castQ ((tagged.card : ℚ) / N) = castQ (1 - loss) := by
+    rw [← sum_mass, castQ_sum_nonneg _ (fun b => sum_nonneg fun y _ => mass_nn b y)]
+    have hbin (b : B) (y : Y) : castQ (mass b y) = castQ (w b) * Pr[= y | law b] := atoms b y
+    calc
+      _ = ∑ b, ∑ y, castQ (mass b y) := sum_congr rfl fun b _ => castQ_sum_nonneg _ (mass_nn b)
+      _ = ∑ b, castQ (w b) := by simp_rw [hbin, ← mul_sum, law_total, mul_one]
+      _ = _ := by rw [← castQ_sum_nonneg w w0, total]
+  have loss_nn : 0 ≤ 1 - loss := by
+    rw [← total]
+    exact sum_nonneg fun b _ => w0 b
+  have hmass_nn : 0 ≤ (tagged.card : ℚ) / N := by positivity
+  have eq := congrArg ENNReal.toReal cast_mass
+  unfold castQ at eq
+  rw [ENNReal.toReal_ofReal (Rat.cast_nonneg.mpr hmass_nn),
+    ENNReal.toReal_ofReal (Rat.cast_nonneg.mpr loss_nn)] at eq
+  have hmass : (tagged.card : ℚ) / N = 1 - loss := by exact_mod_cast eq
+  have tagCard : (tagged.card : ℚ) = (1 - loss) * N := (div_eq_iff (ne_of_gt hN)).mp hmass
+  have liveSub : live.card = Fintype.card {x // Usable x} := by
+    rw [← Fintype.card_coe]
+    exact Fintype.card_congr (Equiv.subtypeEquivRight (fun x => by simp [live]))
+  have splitCard : Fintype.card {x // Usable x} + Fintype.card {x // ¬ Usable x} = Fintype.card X := by
+    rw [← Fintype.card_sum]
+    exact Fintype.card_congr (Equiv.sumCompl Usable)
+  have splitQ : (live.card : ℚ) + (Fintype.card {x // ¬ Usable x} : ℚ) = N := by
+    rw [liveSub]
+    exact_mod_cast splitCard
+  have liveCard : (live.card : ℚ) = (1 - loss) * N := by
+    rw [count] at splitQ
+    linear_combination splitQ
+  have equalCard : tagged.card = live.card := by exact_mod_cast (tagCard.trans liveCard.symm)
+  have sub : tagged ⊆ live := by
+    intro x hx
+    exact mem_filter.mpr ⟨mem_univ x, by_contra fun h => (mem_filter.mp hx).2 (dead x h)⟩
+  have same := eq_of_subset_of_card_le sub equalCard.ge
+  intro x hx hUsable
+  have ht : x ∈ tagged := by
+    rw [same]
+    exact mem_filter.mpr ⟨mem_univ x, hUsable⟩
+  exact (mem_filter.mp ht).2 hx
+
+#print axioms unusable_of_exact_tag_counts
+
+end TagCoverage
+
 /-! ## 4. Suffix-bill bridge (`suffix_bill`) -/
 
 /-- Bridges per-copy `(fee, η)` to `ServiceTag.bill`, discharging `BoundsOpenHypotheses.localPay`
