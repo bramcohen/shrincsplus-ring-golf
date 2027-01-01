@@ -17,7 +17,7 @@ def validB : Cache → Bool
   | .fork _ l r => validB l && validB r
 
 theorem valid_of_validB : ∀ {t : Cache}, t.validB = true → t.valid
-  | .entry _ _, h => of_decide_eq_true h
+  | .entry k v, h => (of_decide_eq_true h : k.compute = v)
   | .fork _ l r, h => by
     rw [validB, Bool.and_eq_true] at h
     exact ⟨valid_of_validB (t := l) h.1, valid_of_validB (t := r) h.2⟩
