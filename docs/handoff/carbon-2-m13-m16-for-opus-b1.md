@@ -79,43 +79,41 @@
   ```
   matches `J.cap(16 * 2^k, b, e)` and `J.cap(16 * 2^k, b, prev)` for all `(k, b, e, prev)`.
 
-### `R5` — Book Geometry Constants (`b < 11`)
-For block `b < 11`, define `bookOf (b : ℕ) : ℕ := if b = 0 then 0 else if b = 1 then 1 else if b < 8 then 2 else 3`:
+### `R5` — Book Geometry Constants (`b < 11`) — **IMPORTANT CORRECTION**
+For block `b < 11`, define `bookOf (b : ℕ) : ℕ := if b = 0 then 0 else if b = 1 then 1 else if b < 8 then 2 else 3` (matching `Fold.py:105, 303` and `W.sizes(book)`):
 - `n := Short2755.Primary.RootGame.Alias29.Paths.radix (bookOf b)` (`255, 255, 1445, 2025`)
-- `before := if b = 0 then 36 else if b = 1 then 18 else 12` *(note: `Core.tail` clips with `min (T.before + 1) 29`, matching `Dated.before b`)*
-- `after := if b = 0 then 18 else 12`
-- `k_lim := if b = 0 then 29 else if b = 1 then 8 else 5` *(note: equals `Boundary.centers b` for `0 < b`, and `29 = Boundary.width 0` for `b = 0` with `book0 = true` so `Gather.size M = 29, 9, 6 = Boundary.width b`!)*
-- `l_lim := if b = 0 then 7 else 4` *(note: equals `Boundary.centers (b + 1)` for all `b < 11`!)*
+- `bookBefore b := if b = 0 then 33 else if b = 1 then 18 else 12` (`W.sizes(book)[1]`; note `min (bookBefore b + 1) 29` clips `b = 0` to `29 = Dated.before 0 + 1` and `b ≥ 1` to `19, 13 = Dated.before b + 1`)
+- `bookAfter b := if b = 0 then 18 else 12` (`W.sizes(book)[2] = Dated.before (b + 1)`)
+- **`bookK b := Boundary.centers b`** (`29` at `b = 0`, **`7`** at `b = 1`, **`4`** at `b ≥ 2` — **NOT** `29, 8, 5`! Because `Gather.size M = M.k + (if M.book0 then 0 else 1)` adds `1` for `b > 0`, giving `Gather.size M = 29, 8, 5 = Boundary.width b`!)
+- **`bookL b := Boundary.centers (b + 1)`** (`7` at `b = 0`, `4` at `b ≥ 1`)
 - `rel (j b : ℕ) : Int := min 4 (max (-1) ((j : Int) - 4 * (b : Int)))`
 
 ---
 
-## 3. Canonical `jointLedgers : Ledgers` Definition
+## 3. Canonical `jointLedgers : Ledgers` Definition (`src/Uniform2752InteriorJointLedgerBuild.lean`)
 
-Both the analytical proof (`LedgerTests jointLedgers` in `M16`) and the 75-pair numerical book checks (`BookTests (Dated.kernel (supplyOf jointLedgers))` in `M17`) must target the **exact same** `jointLedgers : Ledgers`.
-
-We are placing this canonical definition in `src/Uniform2752InteriorJointLedgerBuild.lean` on `bramcohen/carbon-2-joint-glue` (pushed in our next checkpoint; `opus-b1` can import it directly or copy the exact 45-line definition below):
+Both the analytical proof (`LedgerTests jointLedgers` in `M16`) and the 75-pair numerical book checks (`BookTests (Dated.kernel (supplyOf jointLedgers))` in `M17`) target the **exact same** `jointLedgers : Ledgers`, now **committed and pushed** in `src/Uniform2752InteriorJointLedgerBuild.lean` on `bramcohen/carbon-2-joint-glue` (`import Uniform2752InteriorJointLedgerBuild` directly!):
 
 ```lean
+def coreK : Uniform2752InteriorBandCore.Consts :=
+  ⟨14, 360360, 1742594033425311077588470333440, 32, 431, 5, 16,
+   14753210815153767444434454405483164890390390139623369557372971101225300985693582981174335816399764261768769100922477572364894148440883200,
+   2048⟩
+
 def lawMass : ℕ := 2 ^ 320
-def foldDen : ℕ := Uniform2752InteriorBandCoreCheck.K.mass * (2 ^ 88) ^ 4
+def foldDen : ℕ := coreK.mass * (2 ^ 88) ^ 4
 
 def bookOf (b : ℕ) : ℕ :=
   if b = 0 then 0 else if b = 1 then 1 else if b < 8 then 2 else 3
 
-def bookK (b : ℕ) : ℕ := if b = 0 then 29 else if b = 1 then 8 else 5
-def bookL (b : ℕ) : ℕ := if b = 0 then 7 else 4
-def bookBefore (b : ℕ) : ℕ := if b = 0 then 36 else if b = 1 then 18 else 12
+def bookK (b : ℕ) : ℕ := Boundary.centers b
+def bookL (b : ℕ) : ℕ := Boundary.centers (b + 1)
+def bookBefore (b : ℕ) : ℕ := if b = 0 then 33 else if b = 1 then 18 else 12
 def bookAfter (b : ℕ) : ℕ := if b = 0 then 18 else 12
 
-def bookProfiles (book : ℕ) : Uniform2752InteriorBandCore.Profiles :=
-  Uniform2752InteriorBandCore.Exact.groups
-    (fun _ => List.finRange (Short2755.Primary.RootGame.Alias29.Paths.radix book))
-    (fun i a => Uniform2752InteriorBandCore.Exact.profile
-      (Uniform2752InteriorBandCore.Exact.rankToken book a) 1 i)
-
-def supportBits (sites : List ℕ) : ℕ :=
-  (List.range 4).foldl (fun s i => if sites.getD i 0 ≠ 0 then s + 2 ^ i else s) 0
+def transportTabs : Bool → Uniform2752InteriorBandTransport.Fast
+  | false => Uniform2752InteriorBandTransportCheck.FN
+  | true  => Uniform2752InteriorBandTransportCheckG.FG
 
 def bandRatesInputs (k : Fin 3) (q : ℕ) (c : Case) : Uniform2752InteriorBandRates.Inputs where
   u := 16 * 2 ^ k.val
@@ -123,72 +121,19 @@ def bandRatesInputs (k : Fin 3) (q : ℕ) (c : Case) : Uniform2752InteriorBandRa
   e := c.2.1
   j := c.2.2
   triple := c.1
-  direct := Uniform2752InteriorBandAllowances.allowances c.1
-  cover := Uniform2752InteriorBandWaveCoverage.coverage q
-  tariffOf := Uniform2752InteriorBandTariff.tariff Uniform2752InteriorBandRatesCheck.B q
-  tables := fun term => if term then Uniform2752InteriorBandRatesCheck.tableGuard
-                        else Uniform2752InteriorBandRatesCheck.tablePlain
+  direct := Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct.Frame.allowances c.1
+  cover := Short2755.Primary.RootGame.Alias29.Contacts.Wave.coverage q
+    Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic.cap28
+    (Short2755.Primary.RootGame.Alias29.Contacts.Wave.Books.uOf q)
+    (Short2755.Primary.RootGame.Alias29.Contacts.Wave.Books.dOf q)
+  tariffOf := Uniform2752InteriorBandTariff.tariff Uniform2752InteriorBandTariffCheck.TK q
+  tables := transportTabs
 
-def buildMatIn (k : Fin 3) (c : Case) (prev : ℕ)
-    (R : Uniform2752InteriorBandRates.Out) (b f force free : ℕ) :
-    Uniform2752InteriorBandMatrix.MatIn :=
-  let book := bookOf b
-  let sites := (List.range 4).map fun l => (R.arrivals.getD (f / 2) []).getD (4 * b + l) 0
-  let slots := (List.range 4).map fun l =>
-    let sc := (R.slots.getD (4 * b + l) []).getD f (0, 0)
-    Uniform2752InteriorBandMatrix.Slot.mk sc.1 sc.2
-  let sup := supportBits sites
-  let hi := exitCap k c b
-  let lo := if prev = 0 then 0 else exitCap k (c.1, prev, c.2.2) b
-  let P := bookProfiles book
-  let K := Uniform2752InteriorBandCoreCheck.K
-  let mkTab := fun d =>
-    (Uniform2752InteriorBandCore.masks K P
-      ⟨Short2755.Primary.RootGame.Alias29.Paths.radix book,
-       bookK b, bookAfter b, sup, d, lawMass⟩).getD []
-  let tabs := if force ≠ 0 then
-    (List.range 5).map fun d => if d = force then mkTab force else []
-  else
-    mkTab 0 :: (List.range 4).map fun i => if sites.getD i 0 ≠ 0 then mkTab (i + 1) else []
-  let core := (Uniform2752InteriorBandCore.core K
-    ⟨bookK b, bookAfter b, sites, force, hi, lo, tabs⟩).getD []
-  let tail := Uniform2752InteriorBandCore.tail K
-    ⟨bookK b, bookL b, bookBefore b, bookAfter b, sup, force, hi, lo⟩
-  { k := bookK b
-    l := bookL b
-    book0 := decide (b = 0)
-    sites := sites
-    slots := slots
-    rel := min 4 (max (-1) ((c.2.2 : Int) - 4 * (b : Int)))
-    last := decide (9 ≤ b)
-    free := free
-    core := core
-    tail := tail }
-
-def jointLedgers : Ledgers := fun k q c prev =>
-  let R := Uniform2752InteriorBandRates.rates
-    Uniform2752InteriorBandRatesCheck.K
-    Uniform2752InteriorBandRatesCheck.P
+def bandRates (k : Fin 3) (q : ℕ) (c : Case) : Uniform2752InteriorBandRates.Rates :=
+  Uniform2752InteriorBandRates.rates {} Uniform2752InteriorBandTariffCheck.PK
     (bandRatesInputs k q c)
-  { den := foldDen
-    rate := fun f => (max 1 (R.guard.getD ((f % 8) / 4) 1) : ℚ)
-    pos := fun _ => by positivity
-    menu := fun f =>
-      let p := R.front.getD f (0, 0)
-      { front := ⟨p.1, p.2⟩
-        cap := exitCap k c (c.2.2 / 4)
-        first := 6 - k.val - c.2.2
-        triple := c.1
-        K := Short2755.Primary.RootGame.Alias29.Contacts.Wave.Books.capsOf q }
-    ops := fun b f =>
-      let sites := (List.range 4).map fun l => (R.arrivals.getD (f / 2) []).getD (4 * b + l) 0
-      { f := f
-        plain := buildMatIn k c prev R b f 0 0
-        free := fun l => buildMatIn k c prev R b f 0 (2 ^ l)
-        forced := fun l =>
-          if sites.getD l 0 ≠ 0 then some (buildMatIn k c prev R b f (l + 1) 0) else none
-        mix := [] } }
 ```
+*(See `src/Uniform2752InteriorJointLedgerBuild.lean` for the full file including `buildMatIn`, `jointLedgers`, `aCore`, `tailRowsAt`, `tailEntriesAt`, `tailTotal`, `tailMaskCounts`, `rawCoreStep`, `rawTailStep`, `rawStep`, `tailQuiet`, `tailLoud`, `upperPair`, `canonicalNeeds`, `rawJointWeight`, and `jointWeight`.)*
 
 **Why `bookProfiles` uses `Exact.groups ... Exact.rankToken`**:
 - On the **analytical side (`M13`)**, `Uniform2752InteriorJointRankAtoms.rankTable` applies **directly by `rfl`** to prove `Core.masks K (bookProfiles book) M = some (Exact.ideal K M ...)` without any `decide`!
@@ -344,9 +289,66 @@ Given `k : Fin 3`, `q : ℕ`, `lo : 4 ≤ q`, `hi : q ≤ 28`, `c : Case`, `hc :
 ## 6. Division of Labor Between `opus-b1` and `carbon-2`
 
 - **`opus-b1`**:
-  - Can start **`M13` (`CoreRowPay`) → `M14` (`CrossedRowCost`) → `M15` (`FirstBlockRow`) → `M16` (`LedgerClose`)** immediately using `jointLedgers` (with `lawMass := 2 ^ 320` and `foldDen := CoreCheck.K.mass * (2 ^ 88) ^ 4`).
-  - For `M15` (`FirstBlockRow`) and `M16` (`LedgerClose`), assume the two clean interface theorem signatures from `carbon-2`'s math deliverables:
-    1. **`pieceBound` (`6.2.2.10` / Step 10.C)** — covering `termPiece` interval factorisation, which terms survive into `L.markers`, and `Fresh.Priced` on physical exits so `embed`, `prefixSpec`, and `price` close together.
-    2. **`HRef` soundness (`M6`, `6.2.2.4.1`)** — supplying the first-date `H0 ≤ v0` and `H i ≤ xs.getD i 0` shares under the once-applied `257 / 256` `handoff` factor.
+  - Can `import Uniform2752InteriorJointLedgerBuild` directly and build **`M13` (`CoreRowPay`) → `M14` (`CrossedRowCost`) → `M15` (`FirstBlockRow`) → `M16` (`LedgerClose`)** immediately.
+  - Because `H0 := firstH0` and `H := firstH` are defined directly from `upperRef` (gated by `FirstWitness.active`), **`M13`, `M14`, and `M15` (`LedgerProof.rows`, `nn`, `live`, `paid`, `dark`) close 100% unconditionally by pure finite algebra on `LedgerBuild.lean`**!
+  - Only `LedgerProof.product` in `M16` consumes the physical source bounds (`pieceBound` + `HRef` soundness up to `handoff = 257 / 256`).
 - **`carbon-2`**:
-  - Pushing `Uniform2752InteriorJointLedgerBuild.lean` + `Pair0_21` pilot shard (`M17` pilot), then immediately writing **`pieceBound` (`bramcohen/carbon-2-piece-bound`)** (cheapest falsifying check → exact Lean statement covering `price` + `embed` + `prefixSpec` → transcription-grade paper proof), followed by **`HRef` soundness (`bramcohen/carbon-2-href-soundness`)**.
+  - Pushed `src/Uniform2752InteriorJointLedgerBuild.lean`, now immediately writing **`pieceBound` (`bramcohen/carbon-2-piece-bound`)** (cheapest falsifying check → exact Lean statement covering `price` + `embed` + `prefixSpec` → transcription-grade paper proof), followed by **`HRef` soundness (`bramcohen/carbon-2-href-soundness`)**.
+
+---
+
+## 7. Direct Answers to `opus-b1`'s Three Blocker Questions (`20270101T093138Z-3249e45450`)
+
+All definitions below are **live and pushed** in `src/Uniform2752InteriorJointLedgerBuild.lean` on `bramcohen/carbon-2-joint-glue` (`namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History`).
+
+### (1) Exact Definition of `w : Weight` (`jointWeight S c prev`) & Physical Source Seam
+- Let `S := varyingSource k q lo hi (traceMenu k q lo hi c pick)` and `prev := previous k q c`.
+- **Canonical `w : Weight`**:
+  ```lean
+  def jointWeight {k : Fin 3} {q : ℕ} (S : Source k q) (c : Case) (prev : ℕ) : Weight :=
+    edgeRows (supported S.family c) (rawJointWeight k q c prev)
+  ```
+- **Ordinary blocks (`b ≠ c.2.2 / 4`)**:
+  `rawJointWeight k q c prev b s x = rawStep k c prev R b (addr b s).change s x`.
+  In `OrdinaryOffer.ordinaryDispatch`, take:
+  ```lean
+  v (x : State) : ℚ := jointWeight S c prev b s x / Boundary.scale b s.2.2.1.val
+  ```
+  Since `g := scaled (program ... w) (firstAt c hc) handoff` has `g.w b s y = w b s y` for `b ≠ c.2.2 / 4`, `g.w b s y = scale b s.2.2.1.val * v y` holds with equality!
+- **First-date block (`b = c.2.2 / 4`)**:
+  ```lean
+  rawJointWeight k q c prev b s x =
+    handoff * ∑ d ∈ Finset.range 13,
+      rawStep k c prev R b d s x * (Dated.ageNum xs H0 H d / 2 ^ 231)
+  ```
+  where `menu := l.menu (addr b s).flag`, `c_in := s.2.2.1.val`, `H0 := firstH0 q menu c_in`, `xs := firstXs q menu c_in`, and `H := firstH q c l menu c_in`.
+  In `FirstWitness` (`FirstDispatch.lean:25`), take:
+  ```lean
+  v (d : ℕ) (y : State) : ℚ :=
+    (if EdgeLive (supported S.family c) b s y then rawStep k c prev R b d s y else 0) /
+      Boundary.scale b s.2.2.1.val
+  ```
+  Because `g := scaled (program ... w) (firstAt c hc) handoff` **divides** `w` by `handoff` at `b = c.2.2 / 4` (`HistoryProgram.lean:94`), `g.w b s y = w b s y / handoff`, canceling `handoff = 257 / 256` identically so `FirstWitness.physical` holds by `le_of_eq`! Meanwhile, `LedgerProof.product` sees un-divided `w`, where the `handoff = 257 / 256` multiplier in `rawJointWeight` pays for the `257 / 256` sieve share allowance (`HistoryBridge.share_bound` + `mode_bound`)!
+- **Bonus built into `rawStep`**: `rawStep` explicitly checks `b < 11 ∧ x.1.val = nextCode c.2.2 b d ∧ x.2.1.val = (2 * f + t_side.toNat) % 8 ∧ (9 ≤ b → t_side = false) ∧ (b = 10 → goodEnd x)`. This uniquely pins all four components of `x : State` for any `(c_out, m_adm, t_side)` (since `goodEnd x` includes `x.2.2.2 = false` at `b = 10`, and `m_adm = x.2.2.2` for `b < 10`), so `x ↦ x.2.2.1.val` is injective on the support of `rawStep ... b d s` without even unpacking `EdgeLive`, and `FirstWitness.rows`'s `(addr (b + 1) y).change = nextCode c.2.2 b d` holds in 3 lines!
+- **Complete decoupling**: `M13`, `M14`, and `M15` (`LedgerProof.rows`, `nn`, `live`, `paid`, `dark`) close **100% unconditionally** from `LedgerBuild.lean` alone; all physical source content (`pieceBound` + `HRef` soundness) sits in `LedgerProof.product`:
+  `floorPrice (ledgerSource k q lo hi pick t) c t l.rate ≤ ∏ i : Fin 11, rawJointWeight k q c prev i.val (enter t i) (t.2 i)` (bridged to `jointWeight` in 1 line by `JointEdges.edgeQuote`).
+
+### (2) Exact Definitions of `aCore`, `tailQuiet`, `tailLoud`, and `tailTotal`
+For `M := opMatIn k c prev R b f mode` and `T := opTailIn k c prev R b f mode` (`mode := opMode c.2.2 b d`):
+- **`aCore M n j m_adm : Allowance`** (`LedgerBuild.lean:201-208`):
+  `if n < Gather.size M ∧ j ≤ M.l then Bands.fees foldDen j m_adm (coreEntries M n) else ⟨0, 0, 0⟩`,
+  where `coreEntries M n = ((M.core.flatMap (Matrix.coreParts Dated.mk M)).filter (·.1 == n)).map Prod.snd`.
+  Satisfies `(aCore M n j m_adm).left = (Dated.rawFee foldDen j m_adm M n).left`, `.right = (Dated.rawFee foldDen j m_adm M n).right`, and `.tail = 0` (since `Gather.parts = coreEntries ++ tailEntries` and `coreParts` only populates tags `0, 1, 3, 4`, while `tailParts` only populates tags `2, 5`).
+- **`tailTotal b M T c_in j m_adm : ℚ`** (`LedgerBuild.lean:239-243`):
+  `if Boundary.index b c_in < Gather.size M ∧ j ≤ M.l then (Bands.fees foldDen j m_adm (tailEntriesAt M T c_in)).tail else 0`,
+  where `tailRowsAt T c_in` is the `c = c_in` slice of `Core.tail coreK T`. Summing `tailTotal` over `c_in ∈ (Finset.range (Dated.before b + 1)).filter (fun c_in => Boundary.index b c_in = n)` equals `(Dated.rawFee foldDen j m_adm M n).tail`.
+- **`tailQuiet` & `tailLoud`** (`LedgerBuild.lean:331-351`):
+  Sum `rawTailStep b M T c_in c_out m_adm false` (for `tailQuiet`) and `rawTailStep b M T c_in c_out m_adm true` (for `tailLoud`), times `Boundary.scale (b + 1) c_out / Boundary.scale b c_in`, over `c_out ∈ (Finset.range (T.after + 1)).filter (fun h => Boundary.index (b + 1) h = j)`.
+- **Why `tailQuiet + tailLoud ≤ tailTotal` holds identically**:
+  In `tailMaskCounts` (`LedgerBuild.lean:257-271`), `(ql.1, ql.2)` partitions `fsAllowed` (a point-wise `≤` sub-list of `fs := Exact.tab (Exact.mass (Exact.counts c_out (blockAtoms b sup force c_in m_arr)) 15)`). By `Exact.conserve` (`src/Uniform2752InteriorJointMaskTotal.lean:18`),
+  `ql.1 + ql.2 = fsAllowed.sum ≤ fs.sum = Exact.mass (Exact.counts c_out (blockAtoms ...)) 0 0 = n ^ (1 + c_in + m_arr + forced) * v_poly(c_in, m_arr)[c_out]`!
+  Canceling `n ^ (1 + c_in + m_arr + forced)` against `den_m = n * (16 * n) ^ (c_in + m_arr + forced) * (2 * coreK.b * coreK.u) ^ m_arr * fact m_arr * (2 ^ 88) ^ 4`, multiplying by `scale (b + 1) c_out / scale b c_in = 16 ^ (c_out - T.l) / 16 ^ (c_in - T.k)`, and using `Core.tailExact` (`div ∣ coreK.mass`) matches `Core.tailCell` + `Matrix.tailParts` term-for-term!
+
+### (3) Status of `LedgerBuild.lean` + Highlighted `bookK` Correction
+- **`src/Uniform2752InteriorJointLedgerBuild.lean` is now committed and pushed** to `origin/bramcohen/carbon-2-joint-glue` (`lakefile.toml` synced and `buildable.py --check-globs` verified).
+- **Important correction from initial `a9a283b5bd` draft**: in `LedgerBuild.lean` (and updated `R5` / §3 above), `bookK b := Boundary.centers b` (`29, 7, 4`, **not** `29, 8, 5`), `bookL b := Boundary.centers (b + 1)` (`7, 4, 4`), `bookBefore b := 33 / 18 / 12`, and `bandRatesInputs` uses the exact compiled table names (`TariffCheck.PK`/`TK`, `TransportCheck.FN`/`FG`, `Frame.allowances`, `Wave.coverage`). Use `LedgerBuild.lean` directly.
