@@ -46,3 +46,30 @@ fixing the raw and coin tickets and the tag's dummy secret key and
 fiber. Sum the salt-word fiber over the required starts and divide
 by the number of ordinary tables. This stage does not require a
 statement about the installed physical panel.
+
+## Fixed tag factor with the exact start law
+
+Sum the preceding mass over the subtype of salt-word tables
+whose start function equals r and divide by card (Tables D).
+The summand is independent of that subtype. Cancel card
+PosteriorSeed against its factor in the auxiliary denominator.
+Write the result as the product of
+
+* The reciprocal secret-key cardinality.
+* The reciprocal ordinary-table cardinality.
+* The number of salt-word tables with start r divided by the
+  full salt-word-table cardinality.
+* sfWeight for the selected fiber.
+* The product of option fiber sizes divided by the dummy
+  message-table cardinality.
+
+The third factor is `(card Starts)⁻¹` by
+start_table_fiber_fraction. For the fifth factor, precomposition
+with msgIndex is a bijection from the dummy message tables to
+functions on Salt × Message. Consequently the dummy table
+cardinality is the product, once per rm, of card (BitVec 256).
+Divide the option fiber product by this product coordinatewise.
+This gives the product of `decP dec rm (obs rm)` from
+Uniform2754StatusKeyed. The entire identity is rational and
+includes any zero observation factor. The two removed ticket
+factors will contribute the raw-table and coin-index weights.
