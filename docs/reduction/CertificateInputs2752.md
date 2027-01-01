@@ -99,3 +99,18 @@ constant 18 while seek has 51. The down cut alone cannot justify using
 the seek rule at its larger reserve.
 
 `installed_source_and_projection` returns an aligned `TagLeafProjection B` for a fixed source under R.12.1–5. The source-specific interpretation of `VisibleRequirements` and all five facts are gaps. The feasibility predicate must select bids satisfying the balance and mark conditions jointly. This adapter does not establish opening identification for arbitrary sources.
+
+## Combined probe
+
+[Uniform2752CertificateReduced](../../src/Uniform2752CertificateReduced.lean)
+combines the full-table, price, joint and walk paths. For a chosen sheet
+and raw traces, the remaining premises of `certificate_reduced` are
+
+* `setup`, `frozen`, `skip`, `fresh` and `replay` for the sheet trace
+* `reader`, obtainable from the numbered reader leaves
+* `data` and `pairBound_all_75` for the joint kernel
+* `offer` and `down` for the walk.
+
+This probe depends on the full-table module. The reader specialization
+can be tested separately while its upstream signatures change. The
+combined result is conditional even if its axiom report is clean.

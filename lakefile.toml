@@ -38827,6 +38827,7 @@ globs = [
   "Uniform2752CertificateLow",
   "Uniform2752CertificatePrice",
   "Uniform2752CertificateReader",
+  "Uniform2752CertificateReduced",
   "Uniform2752CertificateWalk",
   "Uniform2752ChainPhysicalInvoiceWarm",
   "Uniform2752ChainRimWarmCurrent",
