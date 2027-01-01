@@ -38,3 +38,21 @@ and hides all others.
 
 The stage classes of `hit_chain` are then stageObs built from obsAt,
 paired with a context that is constant in time (see the concrete chain).
+
+## Hash context (SignLogCapMomentHashCongr2752)
+
+The stop predicates of the fresh tail read the hash only at two points:
+
+* ScanAt reads h at SaltWire.seed z (the lo/hi registers and Carry.saved).
+  Ready and Cut go through ScanAt.
+* StageEnd also reads h at SaltWire.index z h i (selectPhys). The index is
+  `stream z (h (seed z)) i`, so it reads h only at the seed.
+
+So two hashes that agree at the seed and at the scan index give the same
+ScanAt, Ready, Cut, StageEnd and Stop. The lemmas are scanAt_congr to
+stop_congr. The equalities are stated at `@Eq (BitVec 256)`, because a
+hash equation at two symbolic queries sends the kernel out of memory.
+
+The stage context of a sample is therefore (keyView, h(seed),
+h(index i)). It is constant in time. The stage classes carry it
+alongside obsAt, so hdet for the pair holds by runAt_det.
