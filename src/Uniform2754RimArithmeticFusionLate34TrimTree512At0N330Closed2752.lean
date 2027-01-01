@@ -1,29 +1,34 @@
 import ShrinkTrim2752
-import Uniform2754RimArithmeticFusionLate34TrimTree512At0N48Closed2752
-import Uniform2754RimArithmeticFusionLate34TrimTree512At48N48Closed2752
-import Uniform2754RimArithmeticFusionLate34TrimTree512At96N48Closed2752
-import Uniform2754RimArithmeticFusionLate34TrimTree512At144N48Closed2752
-import Uniform2754RimArithmeticFusionLate34TrimTree512At192N48Closed2752
-import Uniform2754RimArithmeticFusionLate34TrimTree512At240N48Closed2752
-import Uniform2754RimArithmeticFusionLate34TrimTree512At288N42Closed2752
+import Uniform2754RimArithmeticFusionLate34TrimTree512PartBClosed2752
 
-/-! Shrink2752.md, complete direct support for route 512. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion.ClosedLate34.TrimTree512At0N330
 set_option autoImplicit false
 set_option maxHeartbeats 32000000
 set_option maxRecDepth 30000
 set_option exponentiation.threshold 4096
 
-def support := TrimTree512At0N48.support ++ TrimTree512At48N48.support ++ TrimTree512At96N48.support ++ TrimTree512At144N48.support ++ TrimTree512At192N48.support ++ TrimTree512At240N48.support ++ TrimTree512At288N42.support
-def answer (c h : Nat) := TrimTree512At0N48.answer c h + TrimTree512At48N48.answer c h + TrimTree512At96N48.answer c h + TrimTree512At144N48.answer c h + TrimTree512At192N48.answer c h + TrimTree512At240N48.answer c h + TrimTree512At288N42.answer c h
+def support := Adaptive.Support512.routes
+def answer (c h : Nat) := Direct.answerZip n w 56 Depot.table support TrimTree512PartB.shifts c h
+
+private theorem c0 : Direct.passZip n w 56 Depot.table ((Adaptive.Support512.routes.drop 0).take 16) ((TrimTree512PartB.shifts.drop 0).take 16) = true := by decide +kernel
+private theorem c16 : Direct.passZip n w 56 Depot.table ((Adaptive.Support512.routes.drop 16).take 16) ((TrimTree512PartB.shifts.drop 16).take 16) = true := by decide +kernel
+private theorem c32 : Direct.passZip n w 56 Depot.table ((Adaptive.Support512.routes.drop 32).take 16) ((TrimTree512PartB.shifts.drop 32).take 16) = true := by decide +kernel
+private theorem c48 : Direct.passZip n w 56 Depot.table ((Adaptive.Support512.routes.drop 48).take 16) ((TrimTree512PartB.shifts.drop 48).take 16) = true := by decide +kernel
+private theorem c64 : Direct.passZip n w 56 Depot.table ((Adaptive.Support512.routes.drop 64).take 16) ((TrimTree512PartB.shifts.drop 64).take 16) = true := by decide +kernel
+private theorem c80 : Direct.passZip n w 56 Depot.table ((Adaptive.Support512.routes.drop 80).take 16) ((TrimTree512PartB.shifts.drop 80).take 16) = true := by decide +kernel
+private theorem c96 : Direct.passZip n w 56 Depot.table ((Adaptive.Support512.routes.drop 96).take 16) ((TrimTree512PartB.shifts.drop 96).take 16) = true := by decide +kernel
+private theorem c112 : Direct.passZip n w 56 Depot.table ((Adaptive.Support512.routes.drop 112).take 16) ((TrimTree512PartB.shifts.drop 112).take 16) = true := by decide +kernel
+private theorem c128 : Direct.passZip n w 56 Depot.table ((Adaptive.Support512.routes.drop 128).take 16) ((TrimTree512PartB.shifts.drop 128).take 16) = true := by decide +kernel
+private theorem c144 : Direct.passZip n w 56 Depot.table ((Adaptive.Support512.routes.drop 144).take 16) ((TrimTree512PartB.shifts.drop 144).take 16) = true := by decide +kernel
+
+private theorem passAll : Direct.passZip n w 56 Depot.table support TrimTree512PartB.shifts = true :=
+  (Direct.passZip_drop_split Adaptive.Support512.routes TrimTree512PartB.shifts 0 16 c0 (Direct.passZip_drop_split Adaptive.Support512.routes TrimTree512PartB.shifts 16 16 c16 (Direct.passZip_drop_split Adaptive.Support512.routes TrimTree512PartB.shifts 32 16 c32 (Direct.passZip_drop_split Adaptive.Support512.routes TrimTree512PartB.shifts 48 16 c48 (Direct.passZip_drop_split Adaptive.Support512.routes TrimTree512PartB.shifts 64 16 c64 (Direct.passZip_drop_split Adaptive.Support512.routes TrimTree512PartB.shifts 80 16 c80 (Direct.passZip_drop_split Adaptive.Support512.routes TrimTree512PartB.shifts 96 16 c96 (Direct.passZip_drop_split Adaptive.Support512.routes TrimTree512PartB.shifts 112 16 c112 (Direct.passZip_drop_split Adaptive.Support512.routes TrimTree512PartB.shifts 128 16 c128 (Direct.passZip_drop_split Adaptive.Support512.routes TrimTree512PartB.shifts 144 16 c144 TrimTree512PartB.passTail))))))))))
 
 theorem certified : Chain n w 56 Depot.table (fun c h => c+h+Adaptive.loss (1,2) ≤ n) support answer :=
-  Direct.append (Direct.append (Direct.append (Direct.append (Direct.append (Direct.append (TrimTree512At0N48.certified) TrimTree512At48N48.certified) TrimTree512At96N48.certified) TrimTree512At144N48.certified) TrimTree512At192N48.certified) TrimTree512At240N48.certified) TrimTree512At288N42.certified
+  Direct.chainZip passAll
 
-theorem ready : Chain n w 56 Depot.table (fun c h => c+h+Adaptive.loss (1,2) ≤ n) Adaptive.Support512.routes answer := by
-  have e : Adaptive.Support512.routes = support := rfl
-  rw [e]
-  exact certified
+theorem ready : Chain n w 56 Depot.table (fun c h => c+h+Adaptive.loss (1,2) ≤ n) Adaptive.Support512.routes answer :=
+  certified
 
 theorem transfer (target : Values)
     (e : ∀ c h, c+h ≤ n → c+h+Adaptive.loss (1,2) ≤ n → answer c h = target c h) :
