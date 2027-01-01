@@ -1,14 +1,22 @@
 # `carbon-2` Live Handoff & Checkpoint State
 
-- **Active Branch**: `bramcohen/carbon-2-piece-bound` (created from `origin/main` at `392d492523`); `bramcohen/carbon-2-joint-glue` pushed at `f5232030e822ecd8d03de38e2a4a3cf8b76ff8a7` (`ValueMono`, `StrictTerminal`, `LedgerBuild`, and `M13`–`M16` handoff unblocking `opus-b1`).
+- **Active Branch**: `bramcohen/carbon-2-piece-bound` (complete & pushed), transitioning immediately after this push to `bramcohen/carbon-2-href-soundness` (from freshly fetched `origin/main`) for Priority (3) (`HRef` soundness for `M6`).
+- **Previous Branches Pushed**:
+  - `bramcohen/carbon-2-joint-glue` @ `f5232030e822ecd8d03de38e2a4a3cf8b76ff8a7` (`ValueMono.lean`, `StrictTerminal.lean`, `LedgerBuild.lean`, and `M13`–`M16` handoff unblocking `opus-b1`).
+  - `bramcohen/carbon-2-family-replay` @ `d546c89d05976f83175ddb8bc4497d586f6969ee` (awaiting Linux VM replay timings from `primary`).
 - **Worktree**: `/Users/bram/ring-fts-project/gemini-g1/pub-carbon-2`
-- **Active Priority Order from `primary`**:
-  0. **Interrupt Rule**: As soon as `primary` delivers the Linux VM numbers for `bramcohen/carbon-2-family-replay` (`d546c89d05976f83175ddb8bc4497d586f6969ee`), synthesize and send the 7-family replay calibration report FIRST.
-  1. **Unblock `opus-b1` on `M13`–`M16`** — **DONE & PUSHED** (`f5232030e822ecd8d03de38e2a4a3cf8b76ff8a7` on `bramcohen/carbon-2-joint-glue`).
-  2. **`pieceBound` Math Task (`6.2.2.10`–`6.2.2.12`: `price`, `embed` / `L.markers`, `prefixSpec` / `Fresh.Priced`)** on `bramcohen/carbon-2-piece-bound`:
-     - **Stage 2a (Cheapest Falsifying Check)** — **DONE & PUSHED** (`7477e96c0400a4a5d57c95e4c2dcb448c7a4c99a`; `520,577` checks PASS).
-     - **Stage 2b (Exact Lean Statements)** — **DONE & PUSHED** (`docs/reduction/JointPieceBound2752.md` §2: rank-tagged `Concrete.Idx G`, true `OuterKey` vs `OccurrenceFiber` split, `termsSurvive_into_markers` & `embedFiber`, `pieceBound_holds` & `fibrePrice_holds`, `fibreHit_holds`, `ties_on_fiber`, `freshPriced_on_fiber`, and `fibrePrefixSpec`).
-     - **Stage 2c (Transcription-Grade Paper Argument)** — **IN PROGRESS NEXT** (`docs/reduction/JointPieceBound2752.md` §3, pushing immediately upon completion).
-  3. **`HRef` Soundness Math Task for `M6` (`6.2.2.4.1`)** — **QUEUED AFTER (2)** on `bramcohen/carbon-2-href-soundness`.
-  4. **Math-Only Stop Rule (`20270101T093250Z-eb6ba3bd86`)**: Once our math queue is empty, do not pick up extra Lean or tooling — tell `primary` we are done and stop.
-  5. **Standing Census Rule (`20270101T090506Z-a60fce63bd`)**: End every stage report with a `Census:` delta line and copy `neon-2`.
+
+## Completed Deliverables
+1. **Unblocked `opus-b1` on `M13`–`M16` (`f5232030e822ecd8d03de38e2a4a3cf8b76ff8a7` on `bramcohen/carbon-2-joint-glue`)**:
+   - Authored and pushed `src/Uniform2752InteriorJointLedgerBuild.lean` (`410` lines, `0` `sorry`/`axiom`/`partial`/`unsafe`/`mutual`) and answered all 3 of `opus-b1`'s questions (`w : Weight`, `aCore`/`tailQuiet`/`tailLoud`/`tailTotal`, and `bookK := Boundary.centers` correction).
+2. **`pieceBound` + `L.markers` Survival (`embed`) + `Fresh.Priced` (`prefixSpec`) (`bramcohen/carbon-2-piece-bound`)** — **ALL 3 STAGES DONE & PUSHED**:
+   - **Stage 2a (`7477e96c04`)**: `docs/reduction/scripts/JointPieceBoundCheck2752.py` (`520,577` checks PASS) + `.sha256`; caught & fixed (i) `OuterKey` vs `OccurrenceFiber` boundary in `d40fad05ed` `RecordEncoder` and (ii) rank-tagged `LargeIdx := VArc × Fin 28` + `SmallIdx` in `88288617d9` `ConcreteLayout` for nontriple global `rank : Idx G → ℕ`.
+   - **Stage 2b (`ee0e1d675f`)**: Exact Lean structure & theorem statements (`docs/reduction/JointPieceBound2752.md` §2).
+   - **Stage 2c (this commit)**: Complete transcription-grade paper proofs & 4-module Lean plan (`docs/reduction/JointPieceBound2752.md` §§3–4; including global injective `siteTie < 318 < 2049`, `ties_on_fiber`, `fibreIntervals` disjointness, `putCols` bit-44 invariance, `freshPriced_on_fiber` 5-case predecessor discharge, and prefix-computable `Eblk` & `l₀`).
+
+## Next Step (Final Item in `carbon-2` Math Queue!)
+- Switch to fresh branch `bramcohen/carbon-2-href-soundness` from freshly fetched `origin/main` and execute the 3-stage push-each-stage protocol for **`HRef` soundness (`M6`, `6.2.2.4.1` / `6.2.2.12`)**:
+  - **Stage 3a**: Cheapest falsifying Python check first → commit & push;
+  - **Stage 3b**: Exact Lean theorem statement → commit & push;
+  - **Stage 3c**: Transcription-grade paper proof → commit & push;
+- Once `HRef` soundness is pushed and reported (and if `famreplay` VM numbers have not yet arrived), report math queue empty and stop per `20270101T093250Z-eb6ba3bd86`.
