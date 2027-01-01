@@ -93,8 +93,7 @@ The rational comparison scales the existing bound `4271/2` by `2^20`.
 uses Cedar’s `LivePlus` from `f77e630643`, the seek and tip rules from
 `446e5739a3` and the pair rules from `810c4da2c8`. Ordinary edges keep
 the current entry witness. The offer case can replace it on resume.
-`walk_with_initial` applies the initial supplier. Its gaps are the offer
-and down edges. In `SignLogCapWalkPhi2752.reserve`, down has additive
+`walk_with_initial` applies the initial supplier. Its remaining gap is the offer edge. In `SignLogCapWalkPhi2752.reserve`, down has additive
 constant 18 while seek has 51. The down cut alone cannot justify using
 the seek rule at its larger reserve.
 
@@ -109,7 +108,7 @@ and raw traces, the remaining premises of `certificate_reduced` are
 * `setup`, `frozen`, `skip`, `fresh` and `replay` for the sheet trace
 * `reader`, obtainable from the numbered reader leaves
 * `data` and `pairBound_all_75` for the joint kernel
-* `offer` and `down` for the walk.
+* `offer` for the walk.
 
 This probe depends on the full-table module. The reader specialization
 can be tested separately while its upstream signatures change. The
@@ -135,3 +134,11 @@ imports. That check reads imports only. The axiom reports remain unverified.
 specializes the key-read proof to `Top.root Top.scanFull sk`. The entry
 and step gaps are required only on live samples. Scan-query membership
 in the domain and a live witness for the class remain explicit.
+
+## CERT.8.2.DOWN
+
+The down cut already carries an idle row, space and an internal index.
+Use the paid descent directly. The stack power bound gives m < H.
+Measured from the phase definitions and descendPaid, the decrease is
+64 + 18 − 51 = 31, covering 18 steps with 13 left. The memory and
+register preservation argument is the idle branch of edge_seek.

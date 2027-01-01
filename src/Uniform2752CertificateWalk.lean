@@ -39,17 +39,7 @@ def OfferEdge : Prop :=
       (reserve (height p).value.toNat 0 .atOffer) b →
     Edge h (Returned z tree h mark fs i j p) (LivePlus z tree h mark fs i j p) b u
 
-/-- The scan exhaustion cut has its own reserve. -/
-def DownEdge : Prop :=
-  ∀ {z tree entry u : MachineState} {h : Hash} {mark : Mark} {fs : History Place}
-    {i j r depth step : Nat} {p : Place} {a : Account} {b : Budget},
-    Physical (height p) h entry a u → Retained z tree h mark fs i j p entry u →
-    TreeRegs u → At (height p) (ownerTree p) (ownerTop p) a u (.down r depth step) →
-    OK (height p).value.toNat (usage (height p) a u)
-      (reserve (height p).value.toNat (depth+1) .down) b →
-    Edge h (Returned z tree h mark fs i j p) (LiveAt z tree h mark fs i j p entry) b u
-
-theorem progress_plus (offer : OfferEdge) (down : DownEdge)
+theorem progress_plus (offer : OfferEdge)
     {z tree : MachineState} {h : Hash} {mark : Mark} {fs : History Place}
     {i j : Nat} {p : Place} (b : Budget) (u : MachineState)
     (live : LivePlus z tree h mark fs i j p b u) :
@@ -65,7 +55,7 @@ theorem progress_plus (offer : OfferEdge) (down : DownEdge)
   | seek _ _ => exact lift_edge inc (edge_seek phys ret regs cut ok)
   | tip _ _ => exact lift_edge inc (edge_tip phys ret regs cut ok tab degree)
   | scan _ _ _ _ _ => exact lift_edge inc (edge_scan phys ret regs cut ok)
-  | down _ _ _ => exact lift_edge inc (down phys ret regs cut ok)
+  | down _ _ _ => exact lift_edge inc (edge_down phys ret regs cut ok)
   | pair r _ _ _ =>
     by_cases deep : 4 ≤ r
     · exact lift_edge inc (edge_pair_deep phys ret regs cut ok deep)
@@ -84,17 +74,17 @@ def InitialLive : Prop :=
     Start z tree h mark fs i j p s t →
     LivePlus z tree h mark fs i j p (budget (height p).value.toNat) t
 
-theorem walk_at_top_of_edges (initial : InitialLive) (offer : OfferEdge) (down : DownEdge) :
+theorem walk_at_top_of_edges (initial : InitialLive) (offer : OfferEdge) :
     ∀ h x, Reserve.WalkAtTop h x := by
   intro h x tree mark _ i j
   apply walk_of_edges
   intro fs p s t source start
   exact ⟨LivePlus (initialState SignerLog.sub .sign x) tree h mark fs i j p,
-    initial source start, progress_plus offer down⟩
+    initial source start, progress_plus offer⟩
 
-theorem walk_with_initial (offer : OfferEdge) (down : DownEdge) :
+theorem walk_with_initial (offer : OfferEdge) :
     ∀ h x, Reserve.WalkAtTop h x :=
-  walk_at_top_of_edges (fun src st => live_at_initial_and_budget_hook src st) offer down
+  walk_at_top_of_edges (fun src st => live_at_initial_and_budget_hook src st) offer
 
 #print axioms walk_at_top_of_edges
 #print axioms walk_with_initial

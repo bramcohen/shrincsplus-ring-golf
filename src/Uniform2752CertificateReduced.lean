@@ -52,12 +52,10 @@ theorem certificate_reduced (p : Sheet)
     -- L.3.4.1
     (pairBound_all_75 : CertificatePairs)
     -- CERT.8.2.4.6
-    (offer : LogCap.OwnerWalk.OfferEdge)
-    -- CERT.8.2.4.2
-    (down : LogCap.OwnerWalk.DownEdge) :
+    (offer : LogCap.OwnerWalk.OfferEdge) :
     ShrincsGolf.Certificate images2752 502029 :=
   certificate_of_final_rows (price_of_sheet p raw setup frozen skip fresh replay) reader
-    (certificate_joint data pairBound_all_75) (LogCap.OwnerWalk.walk_with_initial offer down)
+    (certificate_joint data pairBound_all_75) (LogCap.OwnerWalk.walk_with_initial offer)
 
 #print axioms certificate_reduced
 end Uniform2752Certificate2752

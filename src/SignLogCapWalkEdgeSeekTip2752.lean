@@ -205,7 +205,71 @@ private theorem build_records (phys : Physical h q t₀ a u)
   unfold Layout.slot
   omega
 
-/-- Edge rule for the `.seek r depth` cut (CERT.8.2.4.1). -/
+/-- Edge rule for the `.down r depth step` cut (CERT.8.2.DOWN). -/
+theorem edge_down {step : Nat}
+    (phys : Physical (height p) q t₀ a u)
+    (ret : Retained z tree q mark fs i j p t₀ u)
+    (regs : TreeRegs u)
+    (cut : At (height p) (ownerTree p) (ownerTop p) a u (.down r depth step))
+    (ok : OK (height p).value.toNat (usage (height p) a u)
+      (reserve (height p).value.toNat (depth+1) .down) b) :
+    Edge q (Returned z tree q mark fs i j p) (LiveAt z tree q mark fs i j p t₀) b u := by
+  set h := height p
+  set H := h.value.toNat
+  set l := ownerTree p
+  obtain ⟨stk, allRows, pc, ptr, lo, inner, room, idle⟩ := cut
+  have hi : r < 2*h.count := by omega
+  have openRoom : Lazy.openAt u r := by
+    right
+    have win := phys.store.placed.window lo hi
+    rw [BitVec.ult, win.endEq, win.limitEq, decide_eq_true_eq]
+    unfold Layout.slot
+    omega
+  have stepLt : step < 2^64 := by
+    have ccap := phys.valid.cap (supplier r step) (by unfold supplier; omega)
+      (by unfold supplier; omega)
+    have sl := (childLayout h).bound (supplier r step + 1) (by unfold supplier; omega)
+    rw [(childLayout h).step (supplier r step) (by unfold supplier; omega)] at sl
+    have dr := idle.len.draw
+    have hf : slotsF H < 2^30 := by
+      have := supported h
+      rcases this with e | e | e <;> rw [e] <;> decide
+    omega
+  have par := build_parent phys regs lo inner step idle.ctrl.step stepLt
+  obtain ⟨t', run', pc', node', keep'⟩ := par.descendPaid (l := l) (by omega) pc ptr openRoom idle.ctrl.cur
+  obtain ⟨st', rt', ft', ct'⟩ := phys.store.kept keep' regs.ready phys.frozen phys.cache
+  obtain ⟨ret', cnt', pad'⟩ := ret.move_mem keep'.mem
+  obtain ⟨ps2, ends2, hd2⟩ := phys.heads2
+  obtain ⟨ps3, ends3, hd3⟩ := phys.heads3
+  have phys' : Physical h q t₀ a t' :=
+    ⟨phys.valid, st',
+      ⟨ps2, ends2, hd2.move (fun _ => by unfold LogHeads.Append.pointer; rw [WordMem.getWord32_eq, WordMem.getWord32_eq, MachineState.getMem, MachineState.getMem, keep'.mem])
+        (fun _ _ => by unfold LogHeads.Append.pointer; rw [WordMem.getWord32_eq, WordMem.getWord32_eq, MachineState.getMem, MachineState.getMem, keep'.mem])⟩,
+      ⟨ps3, ends3, hd3.move (fun _ => by unfold LogHeads.Append.pointer; rw [WordMem.getWord32_eq, WordMem.getWord32_eq, MachineState.getMem, MachineState.getMem, keep'.mem])
+        (fun _ _ => by unfold LogHeads.Append.pointer; rw [WordMem.getWord32_eq, WordMem.getWord32_eq, MachineState.getMem, MachineState.getMem, keep'.mem])⟩,
+      ct', ft'⟩
+  have stkT : Stack h a t' (supplier r step) (depth + 1 + 1) :=
+    .push (stk.move (fun _ _ => by unfold MachineState.getMem; rw [keep'.mem]) (fun _ _ => rfl) (fun _ _ => rfl))
+      ⟨⟨by omega, inner⟩, idle.ctrl.move (by unfold MachineState.getMem; rw [keep'.mem]),
+        idle.len, fun _ => ⟨idle.swept, room⟩⟩
+  have rowsT : AllRows h a t' := fun x xlo xhi =>
+    (allRows x xlo xhi).move (by unfold MachineState.getMem; rw [keep'.mem]) (fun _ _ => rfl) rfl
+  have dlt : depth + 1 < H := by
+    have pw := stk.pow
+    have hc := height_count_pow h
+    have : 2 ^ (depth + 1) < 2 ^ H := by omega
+    exact (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp this
+  have usg : usage h a t' = usage h a u := by simp only [usage, cnt', pad']
+  have pay := spend_plain ok (y := usage h a t') (r' := reserve H (depth + 1 + 1) .seek) (n := 18)
+    (by rw [usg]) (by rw [usg]) (by rw [usg])
+    (by rw [usg]; unfold phi reserve; omega)
+  exact edge_of_leg (tag := .plain) (Leg.steps q run') pay
+    (by unfold Budget.fuel Budget.blocks Ticket.fee; omega) rfl
+    ⟨a, .seek (supplier r step) (depth + 1), phys', ret', regs.of_kept keep',
+      ⟨stkT, rowsT, pc', node'⟩, ok_least H _ _⟩
+
+#print axioms edge_down
+
 theorem edge_seek
     (phys : Physical (height p) q t₀ a u)
     (ret : Retained z tree q mark fs i j p t₀ u)
