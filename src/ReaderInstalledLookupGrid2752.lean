@@ -45,6 +45,7 @@ variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     (rows : Member F T a D R → SignedRow V) (get : Member F T a D R → Routed.Lookup) (Q : ℕ)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
+variable [MemberTab (Member F T a D R) D]
 
 def routeRows (u : Member F T a D R) : SignedRow V :=
   let r := rows u

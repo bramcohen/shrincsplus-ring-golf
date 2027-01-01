@@ -1,7 +1,12 @@
 import Uniform2752NonceAtDraw
+import Uniform2752NonceTopInstalled
+import Uniform2752NoncePoolRaw
+import Uniform2752NonceVectorSource
+import Uniform2752NonceGrantHide
 import Uniform2752NonceDirectGate
 
-/-! Install the supplied cache once, before expansion. See ShellNonce2752 and NonceDirect2752. -/
+/-! Install the supplied cache once, before expansion (trimmed K0 port from 2e6279743a
+lines 1–145 with `MemberTab` threading, omitting `AtDraw`). -/
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open ShrincsGolf OracleComp
 open Uniform2754.Compiler
@@ -41,7 +46,6 @@ open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
 namespace SignedRow
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
-variable [MemberTab (Member F T a D R) D]
 
 open ReaderService (TicketRow)
 open Uniform2754.Calls.Wire (Ring)
@@ -54,9 +58,11 @@ structure DirectData (M : Type) where
   cap : ℕ → ℕ
   release : M → History size → Query → Bool
   catalog : M → TicketRow.Table
+  accepted : M → P → Prop
 
 section
 variable (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆ D)
+variable [MemberTab (Member F T a D R) D]
 
 def pinnedRow (t : Member F T a D R) : SignedRow Supplier.Var :=
   let r := d.row t
@@ -72,7 +78,8 @@ def directSource (t : Member F T a D R) : MenuSource :=
     profile := d.profile
     cap := d.cap
     hide := grantHide d.profile d.cap (ordinaryHash t)
-    row := {r with signing := {r.signing with selector := none, rows := d.catalog t}}
+    row := {r with signing :=
+      {r.signing with selector := none, rows := d.catalog t, accepted := d.accepted t}}
     raw := t.val.2.1.1
     release := d.release t }
 
@@ -137,7 +144,7 @@ def directCache (ok : DirectAgreement d hb Q sites back inside u) :
   supplied := by
     intro z good
     let t := indexAt (directRows d hb) Q sites back ⟨z.1,good⟩
-    exact (directSource d t).supplied hb t.val.2.2.1
+    exact (directSource d t).supplied hb (MemberTab.tab t)
 
 /-- The two producer facts of NonceReadoutRanks2752. -/
 def InactiveOffers : Prop :=
@@ -167,6 +174,7 @@ theorem directRanks [Fintype E] (ok : DirectAgreement d hb Q sites back inside u
     exact ⟨yes,extract t p yes⟩
 
 #print axioms directRanks
+
 #print axioms directFixed
 #print axioms directOptional
 #print axioms directScan
@@ -191,6 +199,7 @@ theorem directPopulation (rep : T.Represents keys)
     (directCache d (bank a Q) Q (sites a Q) b (trials a Q) u ok) links grid
 
 #print axioms directPopulation
+
 end SignedRow
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
