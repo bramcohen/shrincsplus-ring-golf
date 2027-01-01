@@ -59,11 +59,11 @@ theorem markedOrigin (z : carrier (directRows d hb) Q sites × Half × Half)
   let B := installedDraw rs Q sites back
   let ω : {o // B.usable o} := ⟨z.1,ok⟩
   let t := indexAt rs Q sites back ω
-  let h := extend D ∅ t.val.2.2.1
+  let h := extend D ∅ (MemberTab.tab t)
   let m := (compiled rs Q t).menu
   have atRow : Attached m (rs t).seed h (key z.2.1 z.2.2) (B.gate ω z.2.1 z.2.2) :=
     attachedExpanded (prepare (compiled rs Q)) sites (Q-6) back ω z.2.1 z.2.2
-  have col := (directSource d t).column hb t.val.2.2.1
+  have col := (directSource d t).column hb (MemberTab.tab t)
     (raw := PoolReadout.raw) (release := fun _ => m.upperRelease) (b := (u.index z).1)
     (directRaw d hb Q sites back u z ok) rfl
   have old := preOrigin _ hb col
