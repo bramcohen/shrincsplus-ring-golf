@@ -2899,3 +2899,10 @@ missing = "Requires the owner and landing trees and planned inventory."
 [IssuedRoots2752]
 note = "IssuedRoots2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[LateDirectDecouple2752]
+note = "LateDirectDecouple2752.md"
+lines = [
+  "cut1_chain fit_bytes=1650 callers_bytes=4421 costs=2594940->1229388(-1365552) frames=2591177->1556008(-1035169) tables=994193->597156(-397037)",
+  "cut4_total raw=6180310 packed=3382552 saved=2797758 roundtrip_verified=5203",
+]
