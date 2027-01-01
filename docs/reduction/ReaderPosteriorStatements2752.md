@@ -219,3 +219,43 @@ to make the finite product of sums. The same argument applies to
 sfWeight. Their nonnegativity follows factorwise. Use
 Draw.support of the resulting rational Law to obtain sfDraw.
 This portion uses only declarations already present on main.
+
+### Finite product used by ker
+
+Parameterize the normalization calculation by finite, inhabited
+types S, A, K and X for seed tables, salt tables, dummy secret and
+dummy messages. For U : S → Bool and dec : S → BitVec 256 →
+Option Answer, write x as (seed, salt, dummy, messages, fib).
+Define option mass to have all mass at none when U seed is false,
+and at some fib with mass posteriorWt (dec seed) words fib when
+U seed is true. Its sum on Option FibTab is one by sum_option.
+
+The Lean interface for this part of the kernel is
+
+```lean
+def posteriorProductWt (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256)
+    (x : S × A × K × X × Option FibTab) : ℚ
+
+theorem posteriorProductWt_seed_salt_mass (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) (seed : S) (salt : A) :
+    (∑ x : K × X × Option FibTab,
+      posteriorProductWt U dec words (seed, salt, x.1, x.2.1, x.2.2)) =
+      ((Fintype.card S : ℚ) * (Fintype.card A : ℚ))⁻¹
+
+theorem posteriorProductWt_sum_one (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) :
+    (∑ x : S × A × K × X × Option FibTab,
+      posteriorProductWt U dec words x) = 1
+```
+
+posteriorProductWt is option mass times the inverse of the product
+of the four cast cardinalities. Split the tail product into the
+three sums. Use sum_option for the innermost sum, then cancel the
+two dummy cardinalities. For total mass split off the two leading
+coordinates. The marginal is constant there and sums to one.
+This is exactly the computation of §5.5 specialized to the kernel
+functions once the concrete decoder is supplied.
