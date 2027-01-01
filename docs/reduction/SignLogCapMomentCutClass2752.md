@@ -78,8 +78,8 @@ So the runs agree up to T_i(g), and the ready predicates agree. By
 For `hinv` (τ g = c ↔ τ (update g (q₀ c) a) = c), q₀ c is scanQuery read on
 the class. The forward direction is the claim above, with q₀ c = scanQuery g.
 For the reverse, let g' = update g (q₀ c) a with κ g' = c. Then q₀ c =
-scanQuery g' = scanQuery g, because q₀ c ≠ seed. The claim applied to g'
-with the old value g (q₀ c) gives κ g = κ g'.
+scanQuery g' (c is the class of g'). Apply the claim to g' with the value
+g (q₀ c): update g' (q₀ c) (g (q₀ c)) = g, so κ g = κ g' = c.
 
 ## Inputs taken as given
 
