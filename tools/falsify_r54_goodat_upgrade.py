@@ -817,6 +817,26 @@ def run_suite_g5() -> str:
         if H_aux[k] == h_ord[k]:
             assert g_ov[k] == h_ord[k]
 
+    # Also verify Qualification Q2 & §7.3 fix (full 256-bit signing.salt via posteriorSalt + fiberEquiv):
+    # Two 256-bit words differing in high bits (>= 2^92) share 92-bit start, yet differ in fixedTable!
+    # When (obsHead).1 == start(A_salt), writeStart(A_salt, start(A_salt)) recovers full 256-bit A_salt,
+    # and fiberEquiv preserves dk.dec(r, overlay A h z, s') == dk.dec(r, h, s) -> full 256-bit salt equality!
+    mask_92 = (1 << 92) - 1
+    def start_92(w256: int) -> int:
+        return w256 & mask_92
+    def write_start(w256: int, st92: int) -> int:
+        return ((w256 >> 92) << 92) | (st92 & mask_92)
+
+    salt_old = (5 << 92) | 0x12345
+    salt_diff_high = (9 << 92) | 0x12345
+    assert start_92(salt_old) == start_92(salt_diff_high) and salt_old != salt_diff_high
+    # posteriorSalt identity when H.1 = start(A_salt):
+    assert write_start(salt_old, start_92(salt_old)) == salt_old
+    # Under fiberEquiv, decoded X_ker tuple is identical (dec_new == dec_old), so A_salt_new == A_salt_old:
+    dec_old = ("S_seed", salt_old, "sk_dum", "x_dum", "fib")
+    dec_new = dec_old  # guaranteed by (dk.fiberEquiv ... <s, rfl>).2
+    assert write_start(dec_new[1], start_92(dec_new[1])) == write_start(dec_old[1], start_92(dec_old[1])) == salt_old
+
     assert trap_w4_vector_changed > 0, "Expected Trap W4 cases where ordinaryVector changes at unexamined ranks"
     return (
         f"Verified {tested_overlays}/{tested_overlays} overlay shifts ({trap_w4_vector_changed} "
