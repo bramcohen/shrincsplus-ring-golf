@@ -132,6 +132,29 @@ stageObs 0, r0 = (τ = c ∧ live i = j ∧ shared ∧ strat = s), Ev = (τ = c 
 kind of the class at the scan reply = shared s), r0 ⊆ Ev by
 hshared_kind, and Y = s_aff z_max + u_aff ≥ back 0.
 
+## Next cut (SignLogCapMomentNextCut2752)
+
+Over the abstract run of Cuts, let cut i be at time n with count j. A
+stretch (n, t] is quiet when no unfinished state before L in it is ready
+for cut i+1 (at count j or j+1). Cut i+1 is the first such ready time
+after n, so:
+
+* next_after: after a quiet (n, t], cut i+1, if any, is after t;
+* next_at: if (n, t) is quiet and t is ready, cut i+1 is at t;
+* fee_ge: after a quiet (n, t] with t ≤ L, comp t ≤ fee (i+1). If cut
+  i+1 is not live the fee is comp L ≥ comp t. If it is live, it is comp
+  at a time after t;
+* fee_at: at a first ready t with cut i+1 live, fee (i+1) = comp t;
+* fee_le_late: for t ≥ L, fee (i+1) ≤ comp t. Live cuts are before L;
+* fee_le_exit: if the run stops at t ≤ L (unfinished is closed downward
+  and comp is stable after the stop), and (n, t] is quiet, then
+  fee (i+1) ≤ comp t. A live cut after t would be unfinished.
+
+These give hpass (a pass end is quiet and not ready) and hfail at a
+ready end with a live next cut, at t ≥ L and after a stop. The one case
+left is a ready end whose cut i+1 is not live: there the fee is comp L,
+and hfail needs comp L ≤ comp t (hclosing, an open question to primary).
+
 ## The concrete chain (SignLogCapMomentTail2752)
 
 Fix sk, the keygen computation `top`, keyed-view witness data, a message
