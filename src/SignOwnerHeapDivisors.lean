@@ -21,7 +21,7 @@ variable {h : Height} {s t u : MachineState} {i j k n m r cap : Nat} {c : Nat �
 def Modulus (s : MachineState) (i : Nat) :=
   ∃ m, Uniform2752.JoinLabel.Fits m ∧ word s (framePtr i) 12 = divisor m
 
-private def steady (n : Nat) : Prop :=
+def steady (n : Nat) : Prop :=
   match symRun {} (test false n) 0x1000 (test false n).length with
   | none => False
   | some r => r.st.regs.r15 = .reg .x15
@@ -38,7 +38,7 @@ private theorem preserve (a : Effect (body false) s t) (b : Effect (test false n
   rw [eq]
   rfl
 
-private def Checks : List Row → List Nat → Nat → Nat → Prop
+def Checks : List Row → List Nat → Nat → Nat → Prop
   | [],[],i,lim => lim ≤ i
   | a::as,m::ms,i,lim =>
       (i < lim → a.leaf = false ∧ Uniform2752.JoinLabel.Fits m ∧ steady (2*i)) ∧ Checks as ms (2*i) lim
@@ -72,11 +72,15 @@ private theorem atNode (row : RowTrace false n i k s t)
       rw [show i+(j+1) = i+1+j by omega]
       exact next
 
-private theorem installed {rs : List Row} {ms cs : List Nat} (trace : RowsTrace rs i s t)
+def rowModulus : List Nat → Nat → Nat → Nat
+  | [], _, _ => 0
+  | m::ms, i, j => if j < 2*i then m else rowModulus ms (2*i) j
+
+theorem installed_at {rs : List Row} {ms cs : List Nat} (trace : RowsTrace rs i s t)
     (valid : Schedule rs cs i) (values : SetupFields rs ms) (check : Checks rs ms i k)
     (pos : 0 < i) (heap : s.getReg .x13 = 0x101000)
     (id : cs ≠ [] → s.getReg .x14 = 0) (lo : i ≤ j) (hi : j < k) :
-    ∃ m, Uniform2752.JoinLabel.Fits m ∧ Inner j m 0 t := by
+    Uniform2752.JoinLabel.Fits (rowModulus ms i j) ∧ Inner j (rowModulus ms i j) 0 t := by
   induction trace generalizing ms cs with
   | nil =>
     cases ms with
@@ -100,12 +104,22 @@ private theorem installed {rs : List Row} {ms cs : List Nat} (trace : RowsTrace 
           fun _ => (changed.number active).trans (owner.trans (id (by simp)))
         have frame := changed.base.trans (base.trans heap)
         by_cases here : j < 2*i
-        · have prior := (rest.installed valid (by omega) frame next).1
+        · rw [rowModulus,if_pos here]
+          have prior := (rest.installed valid (by omega) frame next).1
           rw [active] at walk guard
           obtain ⟨a,rfl⟩ := Nat.exists_eq_add_of_le lo
-          exact ⟨m,fit,prior.innerFields here (atNode walk guard steady (base.trans heap) b d
+          exact ⟨fit,prior.innerFields here (atNode walk guard steady (base.trans heap) b d
             (prep.fieldsSet values.1).1 (by omega))⟩
-        · exact ih valid values.2 check.2 (by omega) frame next (by omega)
+        · rw [rowModulus,if_neg here]
+          exact ih valid values.2 check.2 (by omega) frame next (by omega)
+
+theorem installed {rs : List Row} {ms cs : List Nat} (trace : RowsTrace rs i s t)
+    (valid : Schedule rs cs i) (values : SetupFields rs ms) (check : Checks rs ms i k)
+    (pos : 0 < i) (heap : s.getReg .x13 = 0x101000)
+    (id : cs ≠ [] → s.getReg .x14 = 0) (lo : i ≤ j) (hi : j < k) :
+    ∃ m, Uniform2752.JoinLabel.Fits m ∧ Inner j m 0 t := by
+  have a := installed_at trace valid values check pos heap id lo hi
+  exact ⟨_,a⟩
 
 theorem modulus (e : Installed h t) (lo : 1 ≤ j) (hi : j < h.count) : Modulus t j := by
   obtain ⟨_,_,trace,_,heap,id,_,_,mem⟩ := e
@@ -120,5 +134,7 @@ theorem modulus (e : Installed h t) (lo : 1 ≤ j) (hi : j < h.count) : Modulus 
     BitVec.toNat_setWidth,atByte,divisor,BitVec.toNat_ofNat,Nat.mod_eq_of_lt
       (show m < 2^64 by omega),Nat.mod_eq_of_lt (by omega)]
 
+#print axioms installed_at
+#print axioms installed
 #print axioms modulus
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap

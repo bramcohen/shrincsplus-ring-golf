@@ -13,7 +13,7 @@ open Alias29.Contest Alias29.SignRetry
 open Alias29.U2752.Signer.Scan
 open Uniform2752 Uniform2752.GiveUp
 open Uniform2752.Digest (Mark)
-open Scan (Live' initial_sign_eq logInv_nil)
+open Scan (Live' legacy_initial logInv_nil)
 open Log (LOG)
 set_option autoImplicit false
 set_option maxRecDepth 16000
@@ -24,10 +24,10 @@ variable {s t tree u v entry : MachineState} {mark : Mark} {h : Hash}
 
 theorem initial_count (input : ShrincsGolf.Input sub.sizes .sign) :
     (initialState sub .sign input).getMem LOG = 0 := by
-  rw [initial_sign_eq]
-  have base : dataBase (images2752.image .sign) = 0xff6000 := Signer.base_eq
-  have len : (images2752.image .sign).data.length = 40960 := Signer.data_length
-  exact initialState_sign_getMem_zero images2752 input LOG rfl rfl (by decide)
+  rw [legacy_initial]
+  have base : dataBase (legacy2752.image .sign) = 0xff6000 := Signer.base_eq
+  have len : (legacy2752.image .sign).data.length = 40960 := Signer.data_length
+  exact initialState_sign_getMem_zero legacy2752 input LOG rfl rfl (by decide)
     (by rw [base]; decide) (by rw [base,len]; decide)
 
 private theorem pre_seed (d : Counted entry mark s) (init : BeforeSeed entry entry)
@@ -99,7 +99,7 @@ theorem with_data {input : ShrincsGolf.Input sub.sizes .sign}
     let z := initialState sub .sign input
     ∃ v, FirstScan s v h ∧ Live' z h mark (VisitData.inv z h mark) (2^25) 26 ([],fun _ => 0) v := by
   have zero := keep.trans (initial_count input)
-  rw [initial_sign_eq] at choice counted ⊢
+  rw [legacy_initial] at choice counted ⊢
   obtain ⟨t,v,row,mem,path,live⟩ := first counted (BeforeSeed.initial input) zero h
   exact ⟨v,path,live.1.add_memory (VisitData.of_rows choice counted counts saved row mem),live.2⟩
 

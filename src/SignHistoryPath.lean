@@ -208,15 +208,15 @@ theorem PaidOnly.cost {Out : Type} {T : Tariff}
     {visit : SaltWire.Salt → BitVec 256 → Place → OracleComp HashSpec (Stage ⊕ Out)}
     (sk : SecretKey) (m : Message) (h : Hash) (fee : T.skip = 1)
     (record : Records inv)
-    (front : let z := initialState images2752 .sign (sk,m)
+    (front : let z := initialState legacy2752 .sign (sk,m)
              let p := bridge2 T mark visit m z (SaltWire.hide z h)
              Piece image h (Live z h mark inv (2^25) 26 p.start) z T.setup)
-    (paid : let z := initialState images2752 .sign (sk,m)
+    (paid : let z := initialState legacy2752 .sign (sk,m)
             PaidOnly z h mark inv (bridge2 T mark visit m z (SaltWire.hide z h))) :
-    let z := initialState images2752 .sign (sk,m)
-    (evalWithAnswerFn h (images2752.run .sign (sk,m))).compressions ≤
+    let z := initialState legacy2752 .sign (sk,m)
+    (evalWithAnswerFn h (legacy2752.run .sign (sk,m))).compressions ≤
       count z h (2^25) 26 (bridge2 T mark visit m z (SaltWire.hide z h)) := by
-  have msg := (Alias29.Images.StartupGuard.initial_inputs images2752 sk m rfl rfl
+  have msg := (Alias29.Images.StartupGuard.initial_inputs legacy2752 sk m rfl rfl
     layout_ok size_lt_limit).message
   exact Scan.cost sk m h fee ⟨inv,front,PaidOnly.marked paid record msg fee⟩
 
