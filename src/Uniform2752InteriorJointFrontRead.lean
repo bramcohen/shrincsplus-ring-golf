@@ -33,6 +33,7 @@ theorem Cert.firstAge {K : Consts} {P : Uniform2752InteriorBandPrice.Consts}
       omega
     omega
   have bound := h.front u f.val f.isLt s (by omega) hi
+  dsimp only at bound
   have iffCut : s < cut I ↔ s ≤ 4*(I.j/4)+10 := by unfold cut; omega
   by_cases b : s ≤ 4*(I.j/4)+10
   · rw [if_pos b]
