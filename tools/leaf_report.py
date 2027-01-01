@@ -95,15 +95,113 @@ def log_evidence(root):
     return fast, blocked
 
 
+# Match source declarations only, without interpreting examples inside comments
+# or strings. This is a spelling check, not a substitute for the artifact probe.
+BLOCK = re.compile(r"/-|-/")
+TOKEN = re.compile(r'/-|-/|--[^\n]*|"(?:[^"\\]|\\.)*"|[^"/\\-]+|.', re.S)
+DECL = re.compile(
+    r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|public|noncomputable|"
+    r"unsafe|partial|nonrec)\s+)*(?:theorem|lemma|def|abbrev|structure|class|"
+    r"inductive|opaque|instance)\s+([\w.']+)")
+SCOPE = re.compile(r"^\s*(namespace|section|end)\b(?:\s+([\w.']+))?")
+
+
+def source_names(text):
+    # Nested block comments may themselves contain unmatched quotes or --.
+    depth = 0
+    pos = 0
+    code = []
+    while pos < len(text):
+        if depth:
+            marker = BLOCK.search(text, pos)
+            if not marker:
+                break
+            code.append("\n" * text.count("\n", pos, marker.end()))
+            depth += 1 if marker[0] == "/-" else -1
+            pos = marker.end()
+        else:
+            token = TOKEN.match(text, pos)
+            part = token[0]
+            pos = token.end()
+            if part == "/-":
+                depth = 1
+                code.append(" ")
+            elif part.startswith(("--", '"')):
+                code.append(" " + "\n" * part.count("\n"))
+            else:
+                code.append(part)
+    scopes = []
+    names = []
+    for line in "".join(code).splitlines():
+        scope = SCOPE.match(line)
+        if scope:
+            kind, name = scope.groups()
+            if kind == "end":
+                if scopes:
+                    scopes.pop()
+            else:
+                scopes.append(name if kind == "namespace" else "")
+        decl = DECL.match(line)
+        if decl:
+            name = decl[1]
+            if name.startswith("_root_."):
+                names.append(name[7:])
+            else:
+                names.append(".".join([s for s in scopes if s] + [name]))
+    return names
+
+
+def check_names(leaves):
+    cache = {}
+    skipped = mismatches = 0
+    for leaf in leaves:
+        sha, module, theorem = (leaf[k] for k in ("sha", "module", "theorem"))
+        if not sha:
+            skipped += 1
+            continue
+        if not re.fullmatch("[0-9a-fA-F]{4,40}", sha) or not MODULE.fullmatch(module):
+            raise ValueError(f"invalid revision or module for {leaf['id']}")
+        key = sha, module
+        if key not in cache:
+            path = "src/" + module.replace(".", "/") + ".lean"
+            listing = subprocess.run(["git", "ls-tree", sha, "--", path],
+                                     text=True, capture_output=True)
+            if listing.returncode:
+                cache[key] = "revision unavailable"
+            elif not listing.stdout:
+                cache[key] = "missing module"
+            else:
+                blob = subprocess.run(["git", "cat-file", "blob", listing.stdout.split()[2]],
+                                      text=True, capture_output=True)
+                cache[key] = source_names(blob.stdout) if not blob.returncode else "blob unavailable"
+        names = cache[key]
+        if isinstance(names, str):
+            reason = names
+        else:
+            hits = [n for n in names if n == theorem or n.endswith("." + theorem)]
+            if len(hits) == 1:
+                continue
+            reason = "ambiguous name" if hits else "missing declaration"
+        print(leaf["id"], sha, module, theorem, reason, sep="\t")
+        mismatches += 1
+    print(f"{len(leaves) - skipped} recorded, {skipped} without SHA, "
+          f"{mismatches} mismatches or unavailable", file=sys.stderr)
+    return int(bool(mismatches))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checklist", type=Path)
-    parser.add_argument("build", type=Path, help="root of the module tree and build logs")
+    parser.add_argument("build", nargs="?", type=Path, help="root of the module tree and build logs")
+    parser.add_argument("--check-names", action="store_true",
+                        help="check source names at recorded revisions from the repo root")
     args = parser.parse_args()
-    if not args.build.is_dir():
+    if not args.check_names and (not args.build or not args.build.is_dir()):
         parser.error("missing build directory")
     with args.checklist.open("rb") as stream:
         leaves = tomllib.load(stream)["leaf"]
+    if args.check_names:
+        return check_names(leaves)
     fast, blocked = log_evidence(args.build)
     groups = defaultdict(list)
     for leaf in leaves:

@@ -53,3 +53,43 @@ class LeafReport(unittest.TestCase):
             self.assertTrue(fast)
             self.assertEqual({k: v[0] for k, v in blocked.items()},
                              {"A": "import-only", "B": "failed", "D": "failed"})
+
+    def test_source_names(self):
+        self.assertEqual(report.source_names("""
+namespace A.B
+/- -- /- nested -/
+theorem hidden : True := by trivial
+-/
+-- theorem misleading
+def text := "
+theorem fake"
+section
+@[simp] protected theorem go : True := by trivial
+end
+end A.B
+lemma C.done : True := by trivial
+"""), ["A.B.text", "A.B.go", "C.done"])
+
+    def test_recorded_revision(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
+            git("init", "-q")
+            (root / "src").mkdir()
+            source = root / "src" / "Fixture.lean"
+            source.write_text("theorem before : True := by trivial")
+            git("add", "src")
+            sha = git("write-tree")
+            source.write_text("theorem after : True := by trivial")
+            checklist = root / "list.toml"
+            checklist.write_text("".join(
+                f'[[leaf]]\nid="{name}"\nmodule="{module}"\ntheorem="{name}"\nsha="{sha}"\n'
+                for module, name in [("Fixture", "before"), ("Fixture", "after"), ("Gone", "x")]))
+            run = subprocess.run([sys.executable, "-I", "-B", report.__file__,
+                                  "--check-names", str(checklist)], cwd=root,
+                                 text=True, capture_output=True)
+            self.assertEqual(run.returncode, 1, run.stderr)
+            self.assertEqual(run.stdout.splitlines(), [
+                f"after\t{sha}\tFixture\tafter\tmissing declaration",
+                f"x\t{sha}\tGone\tx\tmissing module"])
