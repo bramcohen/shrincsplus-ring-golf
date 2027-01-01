@@ -115,6 +115,7 @@ structure OfferRegs (t₀ u : MachineState) : Prop where
   node : u.getReg .x4 = 0x101040
   root : u.getReg .x6 = 0x101040
   mode : u.getReg .x7 = 0
+  radix : u.getReg .x27 = 131
   posSave : u.getMem 0x100008 = t₀.getMem 4320
 
 structure Retained (z tree : MachineState) (h : Hash) (mark : Mark) (fs : History Place)
