@@ -20,3 +20,20 @@ Offers.lower_supply provides the lower rows for arbitrary tree and
 mark. These are the supplier interfaces to verify when assembling
 the exact keyed Witness. Mark the leaf open until all suppliers are
 linked to established leaves and the bundle is built and audited.
+
+For §2.3, the common base already packages each path with both
+`Prefix` and `TracePrefix` for `topCut`. Induct on its `LivePath`.
+At every positive length, `Prefix.split` supplies the original
+no-cut condition. Cancel the first step from both original prefixes
+and reinsert that same step on the return-PC prefix. In the hash
+case retain the original singleton query head. At length zero use
+`TracePrefix.zero`. This implements the stop change in Lemma 2.4
+using the existing cancellation lemmas. It works on both hit and
+miss paths, independently of the top price and paid continuation.
+
+Use `signer_seek` (keeping its prefix-length bound), `walk` and
+`top_path` to obtain the two composable paths. The resulting
+length is at most 31226211 plus `walkBudget`. Check that closed
+number against CYCLE_LIMIT. `calls_root` identifies the concatenated
+queries, and the two `finish` lemmas identify the exact return state
+and query list of `topCall` at its original fuel.
