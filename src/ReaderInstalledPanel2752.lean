@@ -53,7 +53,6 @@ structure Signing where
   rows : TicketRow.Table
   salt : Message → BitVec 256
   shell : Panel size Empty
-  accepted : P → Prop
   selector : Option (Message → SaltWire.Salt) := none
   accepted : P → Prop := fun _ => True
 
@@ -68,7 +67,7 @@ theorem digest_eq_of_accepted_eq_active (same : r.accepted = d.active) :
     r.digest d h = fun key =>
       let y := h (msg key.1 key.2)
       (pick (mark r.pair) y).bind fun p => if held d.active p then some y.toFin else none := by
-  rw [same]; rfl
+  unfold digest; rw [same]
 
 def issue (m : Message) : Option (Signature size) :=
   (opening (config r.game) (starts r.salt) (r.digest d h) m).bind
@@ -129,23 +128,15 @@ theorem Match.cells (off : r.selector = none) (m : Message) (u : ℕ) (bound : u
     if held r.accepted p then some (h (msg v m)).toFin else none) = _
   rw [eq]
 
-/-- Only the legacy InstalledAt path needs equality with the activity cells.
-A retained inactive ticket can make this fail. The issued writer uses Match.cells directly. -/
-def LegacyCells (w : Trial Empty) (m : Message) : Prop :=
-  ∀ u < 2^25,
-    let y := answer (tailEntry w.sk m) w.h u
-    (pick (mark r.pair) y).bind (fun p => if held r.accepted p then some y.toFin else none) =
-    (pick (mark r.pair) y).bind (fun p => if held w.kept p then some y.toFin else none)
-
 theorem Match.install (off : r.selector = none) (hacc : r.accepted = d.active)
     (m : Message) {tree}
     (height : w.P.h = 197) (token : w.P.T = 75723)
     (top : evalWithAnswerFn w.h (root scanFull w.sk) = some r.pair)
     (boot : Returned w.sk m w.h r.pair tree)
-    (live : ∀ p, w.kept p → ∃ t, Witness w.sk m (mark r.pair) w.h p t)
-    (legacy : r.LegacyCells w m) :
-    w.InstalledAt (x.panel off) m r.pair tree :=
-  ⟨height,token,top,boot,live,fun u hu => (x.cells off m u hu).trans (legacy u hu)⟩
+    (live : ∀ p, w.kept p → ∃ t, Witness w.sk m (mark r.pair) w.h p t) :
+    w.InstalledAt (x.panel off) m r.pair tree := by
+  refine ⟨height,token,top,boot,live,fun u hu => ?_⟩
+  simpa only [hacc, ← x.active] using x.cells off m u hu
 
 #print axioms Match.start
 #print axioms Match.panel
