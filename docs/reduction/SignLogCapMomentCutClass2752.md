@@ -81,7 +81,19 @@ For the reverse, let g' = update g (q₀ c) a with κ g' = c. Then q₀ c =
 scanQuery g' (c is the class of g'). Apply the claim to g' with the value
 g (q₀ c): update g' (q₀ c) (g (q₀ c)) = g, so κ g = κ g' = c.
 
+`cut_hinv` is stated only for a class c that has a live witness (a table of
+c whose cut i is live at level j). Every table of such a class is live
+(`cut_hconst`), so hunread is needed only at live tables. Unrestricted,
+hunread is false: for i ≥ 2^64 with no cut i, the scan query repeats an
+earlier one (g6r7, SignLogScanUnread2752.md). The three fiber bounds of
+`replay_of_unread` use hinv only at classes with a live witness, so
+`replay_of_unread`'s hinv premise must be restricted to match.
+
 ## Inputs taken as given
 
 * hD: the scan query lies in D.
-* hunread and hkey, stated above.
+* hunread: at tables where cut i is live at level j.
+* hkey: proved for the concrete keygen tree. `hkey_of_tree`
+  (SignLogCapMomentKeyRead2752) reduces it to TreeQuery.Tree top, and
+  SignLogCapMomentKeyTree2752 proves that for Top.root Top.scanFull sk and
+  Top.cached Top.scanFull sk.

@@ -399,26 +399,34 @@ theorem cut_hlive (i : ℕ) (j : Level) (c : K D) (g : D → BitVec 256) (hc : k
   rw [cut_hfs i j c g hc hl]
   exact (fsAt_scanAt sub sk (keyedView tree0 top) (keyedView mark0 top) hl).length
 
-/-- **`hinv`**, given `hunread` and `hkey` for every table. -/
-theorem cut_hinv (i : ℕ)
-    (hunread : ∀ g : D → BitVec 256, scanQuery sub sk i ((m, g) : Sample D) ∉
-      Uniform2752.Asked.calls (hashOf ((m, g) : Sample D))
-        (Riscv.execute (sub.image .sign) (cutT sk top m tree0 mark0 i g) (entryOf sub sk ((m, g) : Sample D))))
+/-- **`hinv`** on a class with a live witness, given `hunread` at live tables and `hkey`.
+(`hunread` at every table is false: g6r7, SignLogScanUnread2752.md.) -/
+theorem cut_hinv (i : ℕ) (j : Level)
+    (hunread : ∀ g : D → BitVec 256,
+      liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i ((m, g) : Sample D) = some j →
+      scanQuery sub sk i ((m, g) : Sample D) ∉
+        Uniform2752.Asked.calls (hashOf ((m, g) : Sample D))
+          (Riscv.execute (sub.image .sign) (cutT sk top m tree0 mark0 i g) (entryOf sub sk ((m, g) : Sample D))))
     (hkey : ∀ g : D → BitVec 256, scanQuery sub sk i ((m, g) : Sample D) ∉ keyRead top ((m, g) : Sample D))
-    (c : K D) (g : D → BitVec 256) (a : BitVec 256) :
+    (c : K D) (hex : ∃ g0, kap sk top m tree0 mark0 i g0 = c ∧
+      liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i ((m, g0) : Sample D) = some j)
+    (g : D → BitVec 256) (a : BitVec 256) :
     kap sk top m tree0 mark0 i g = c ↔
       kap sk top m tree0 mark0 i (Function.update g (q0C sk top m tree0 mark0 hD i c) a) = c := by
+  have live := cut_hconst (sk := sk) (top := top) (m := m) (tree0 := tree0) (mark0 := mark0) i j c hex
   constructor
   · intro hc
+    have hl := live g hc
     subst hc
     rw [q0C_eq]
-    exact kap_update sk top m tree0 mark0 (sq sk m hD i g) rfl (hunread g) (hkey g) a
+    exact kap_update sk top m tree0 mark0 (sq sk m hD i g) rfl (hunread g hl) (hkey g) a
   · intro hc
     set q := q0C sk top m tree0 mark0 hD i c with hqdef
     set g' := Function.update g q a with hg'
+    have hl' := live g' hc
     have hq' : q = sq sk m hD i g' := by
       rw [hqdef, ← hc, q0C_eq]
-    have back := kap_update sk top m tree0 mark0 (sq sk m hD i g') rfl (hunread g') (hkey g') (g q)
+    have back := kap_update sk top m tree0 mark0 (sq sk m hD i g') rfl (hunread g' hl') (hkey g') (g q)
     rw [← hq', hg', Function.update_idem, Function.update_eq_self] at back
     rw [back, hc]
 
