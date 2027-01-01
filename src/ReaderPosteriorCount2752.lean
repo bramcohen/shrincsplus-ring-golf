@@ -460,6 +460,7 @@ end RowFactors
 #print axioms old_base_factor
 #print axioms fresh_base_factor
 #print axioms tickets_uniform_right
+#print axioms rawSecret_prior
 #print axioms forward_ticket_table_count
 #print axioms forward_old_base_card
 #print axioms fresh_decoded_base_card

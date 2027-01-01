@@ -41,10 +41,10 @@ private theorem start_table_probability (r : Starts) :
     change (∏ _ : Message, (Fintype.card Salt : ℚ)⁻¹) =
       (Fintype.card (Message → Salt) : ℚ)⁻¹
     simp only [prod_const, card_univ, Fintype.card_fun, Nat.cast_pow, inv_pow]
-  rw [probOutput_tab, pointProduct, castQ, ← ENNReal.ofReal_prod_of_nonneg,
+  rw [probOutput_tab, pointProduct, castQ,
+    ← ENNReal.ofReal_prod_of_nonneg (fun m _ =>
+      Rat.cast_nonneg.mpr (inv_nonneg.mpr (Nat.cast_nonneg _) : 0 ≤ saltP m (r m))),
     ← Rat.cast_prod, weights]
-  intro m _
-  exact Rat.cast_nonneg.mpr (inv_nonneg.mpr (Nat.cast_nonneg _))
 
 private theorem digest_table_probability (dec : BitVec 256 → Option Answer) (obs : DigTab) :
     Pr[= obs | tab (fun _ : Salt × Message => decodeLaw dec)] =
@@ -53,9 +53,11 @@ private theorem digest_table_probability (dec : BitVec 256 → Option Answer) (o
       (∏ rm : Salt × Message, Pr[= obs rm | decodeLaw dec]) =
         ∏ rm : Salt × Message, ENNReal.ofReal (decP dec rm (obs rm) : ℝ) :=
     prod_congr rfl fun rm _ => decP_prob dec rm (obs rm)
-  rw [probOutput_tab, pointProduct, castQ, ← ENNReal.ofReal_prod_of_nonneg, ← Rat.cast_prod]
-  intro rm _
-  exact Rat.cast_nonneg.mpr (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
+  rw [probOutput_tab, pointProduct, castQ,
+    ← ENNReal.ofReal_prod_of_nonneg (fun rm _ =>
+      Rat.cast_nonneg.mpr (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _) :
+        0 ≤ decP dec rm (obs rm))),
+    ← Rat.cast_prod]
 
 variable {D : Finset Query}
     (hb : Bank.book ⊆ D) (input : ShrincsGolf.Input legacy2752.sizes .sign)
