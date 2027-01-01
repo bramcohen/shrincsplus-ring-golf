@@ -61,5 +61,40 @@ theorem fibre_card [Nonempty S] [Nonempty A] (flat : Flat ker)
 #print axioms fibre_mass
 #print axioms fibre_card
 end Marginal
+
+section PosteriorDecoder
+
+open _root_.Alias29.Digest (Answer)
+open Short2755.Primary.RootGame.Counter92 (Salt)
+open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab)
+
+variable {B S A K X : Type} {D : Finset Query}
+variable [Fintype S] [Fintype A] [Fintype K] [Fintype X]
+variable (usable : B → Tables D → S → Bool)
+variable (decode : B → Tables D → S → BitVec 256 → Option Answer)
+variable (words : B → Tables D → Salt × Message → BitVec 256)
+
+/-- Posterior weights on each base and ordinary table. -/
+def posteriorKernel : B → Tables D → S × A × K × X × Option FibTab → ℚ :=
+  fun b h => posteriorProductWt (usable b h) (decode b h) (words b h)
+
+variable [Nonempty S] [Nonempty A] [Nonempty K] [Nonempty X]
+
+/-- Decode the normalized posterior with one slot count across all bases and tables. -/
+def posteriorDecodedKernel [Fintype B] :
+    DecodedKernel (posteriorKernel (A := A) (K := K) (X := X) usable decode words) :=
+  mkDecodedKernel _
+    (fun b h x => posteriorProductWt_nonneg (usable b h) (decode b h) (words b h) x)
+    (fun b h => posteriorProductWt_sum_one (usable b h) (decode b h) (words b h))
+
+/-- The decoded posterior has the seed/salt marginal used in the Room construction. -/
+theorem posteriorKernel_flat :
+    Marginal.Flat (posteriorKernel (A := A) (K := K) (X := X) usable decode words) :=
+  fun b h s a => posteriorProductWt_seed_salt_mass (usable b h) (decode b h) (words b h) s a
+
+#print axioms posteriorDecodedKernel
+#print axioms posteriorKernel_flat
+
+end PosteriorDecoder
 end
 end Uniform2752.Reader.ConcreteKernel
