@@ -2899,3 +2899,11 @@ missing = "Requires the owner and landing trees and planned inventory."
 [IssuedRoots2752]
 note = "IssuedRoots2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[HeavyRetainedFast2752]
+note = "HeavyRetainedFast2752.md"
+lines = [
+  "S1B_INVENTORY sieve_files=115 sieve_bytes=14927750 dead_sieve_bytes=8262560 triples=27744 cell_rates=1010 load_rates=457 false_slots=1075 true_slots=505",
+  "FAST_SUPPLIER i_walks=15320 max_bits=289 univ_groups=15582 univ_entries=32429 menus17=57707 splits=14649 max_cut_bits=219 sweep78_ticks=5284316 final408_resume=16524->6120 shortrate=408->136",
+]
+
