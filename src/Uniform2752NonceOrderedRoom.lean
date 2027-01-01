@@ -49,6 +49,35 @@ open Uniform2754.Compiler
 open _root_.Alias29.U2754.Images
 set_option synthInstance.maxSize 35000
 set_option synthInstance.maxHeartbeats 200000
+
+section AllRowMask
+variable {R : Type}
+    (input : ShrincsGolf.Input legacy2752.sizes .sign) (hb : Bank.book ⊆ D)
+    (X : PointOwner) (b : Menu Supplier.Var)
+
+/-- The nonce mask at fixed ticket and word coordinates, on every table. -/
+def allRowMask (i j : Half) (t : FixedTickets T a R) (v : Words) :
+    Tables D → D → Prop :=
+  AllRow.mask input hb t.2.1.1 { X with seed := v.1 } b (key i j)
+
+theorem allRowMask_stable (i j : Half)
+    (t : FixedTickets T a R) (v : Words)
+    (cover : ∀ k, request (installationSeed (key i j)) k ∈ D) (h z : Tables D) :
+    allRowMask T a input hb X b i j t v (overlay (allRowMask T a input hb X b i j t v h) h z) =
+      allRowMask T a input hb X b i j t v h :=
+  AllRow.stable input hb t.2.1.1 { X with seed := v.1 } b (key i j) cover h z
+
+theorem allRowMask_safe (i j : Half)
+    (t : FixedTickets T a R) (v : Words) (h : Tables D) (q : D)
+    (gen : Gen (key i j) q.val) :
+    ¬ allRowMask T a input hb X b i j t v h q :=
+  AllRow.safe input hb t.2.1.1 { X with seed := v.1 } b (key i j) h q gen
+
+#print axioms allRowMask
+#print axioms allRowMask_stable
+#print axioms allRowMask_safe
+end AllRowMask
+
 variable (input : ShrincsGolf.Input legacy2752.sizes .sign) (hb : Bank.book ⊆ D)
     (X : PointOwner) (b : Menu Supplier.Var)
     (d : DirectData (Member F T a D ((Tp (min 4 (Q - 2))) × Fin dk.N))) (f : OwnerInputs (Member F T a D ((Tp (min 4 (Q - 2))) × Fin dk.N)))
@@ -71,12 +100,9 @@ theorem orderedRoom (pin : Pinned T a Q dk base F fresh same X b d f) :
     Room (directRows (orderedData d (offerInputs input f)) hb) Q sites := by
   letI := liftedMemberTab2752 F T a D Q (Fin dk.N) fresh same
   let O := orderedData d (offerInputs input f)
-  let M := fun (i j : Half) (t : FixedTickets T a (Tp (min 4 (Q - 2)))) (v : Words) =>
-    AllRow.mask input hb t.2.1.1 { X with seed := v.1 } b (key i j)
-  refine liftedRoom T a Q dk flat base sites M
-    (fun i j t v h z => AllRow.stable input hb t.2.1.1 { X with seed := v.1 }
-      b (key i j) (sites (key i j)) h z)
-    (fun i j t v => AllRow.safe input hb t.2.1.1 { X with seed := v.1 } b (key i j))
+  refine liftedRoom T a Q dk flat base sites (allRowMask T a input hb X b)
+    (fun i j t v => allRowMask_stable T a input hb X b i j t v (sites (key i j)))
+    (allRowMask_safe T a input hb X b)
     F fresh same (directPlan hb Q sites O) ?_ ?_
   · intro i j u e
     have r : e.2.1.1 = u.val.2.1.1 :=
