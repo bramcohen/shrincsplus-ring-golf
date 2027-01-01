@@ -4893,6 +4893,7 @@ globs = [
   "Second",
   "SecurityBands2752",
   "SecurityClose2752",
+  "SelectedDigestReady2752",
   "Seven",
   "SevenMix",
   "SeventeenCap",
