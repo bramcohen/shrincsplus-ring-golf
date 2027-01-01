@@ -491,3 +491,32 @@ that count into old_base_factor and the result follows from
 forward_ticket_table_count by associativity. This argument needs
 no splice invariance. The concrete selection of C can be supplied
 when that paper step has been resolved.
+
+### Eq. (2) and the reserved prefix
+
+For the actual Rows type with `R = Fin dk.N`, set
+`fresh e := good (shift (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1)`.
+With the decoded slot marginal from shifted_table_count, the
+fresh-base count is the exact fresh_base_card above with good in
+place of decZero. Instantiate fresh_base_factor with this test.
+At the fixed raw ticket use shifted_table_count and reassociate
+the product. Combining with Eq. (1) gives same' after instantiating
+the same test on forward rows.
+
+For the reserved prefix, an exact intermediate statement is
+
+```lean
+theorem prefixed_base_factor (f : Rows T a D R → Bool)
+    (b : PosteriorBase a) (l : Bool) :
+    Fintype.card {e : Rows T a D RP // rowBase T a D RP e = b ∧
+      f (stripPrefix T a D Q R e).1 = l} =
+    Fintype.card {e : Rows T a D R // rowBase T a D R e = b ∧ f e = l} *
+      Fintype.card (Tp (min 4 (Q - 2)))
+```
+
+The restriction of stripPrefix proves this by preserving rowBase,
+with the inverse given by reconstruction from the row and tape.
+At oldEligible the same restriction preserves the test because
+it keeps the tag ticket. Apply the factorization to the old and
+fresh subtypes. same' replaces the unprefixed count and both sides
+include the same prefix cardinality.
