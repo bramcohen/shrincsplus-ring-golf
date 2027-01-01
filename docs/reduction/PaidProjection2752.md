@@ -1,20 +1,19 @@
-# Paid projection on visible copies
+# Joint paid projection criterion
 
-For RL-06 fix the paid copies before choosing bids. The public inputs are
-carry, coins, key and selector at each tag. The source fixes each copy's
-tag, opening, head and suffix. Use its head and join the supplied prefix
-to that same suffix, as in gridObs. The lengths Q − 2 and Q − 6 are
-measured from the types of gridObs and PaidCopy.
+RL-06 extends VisibleJointProjection2752. Fix the paid copies, opening
+heads, prefixes, selectors, public fields, costs and required marks.
+Use paidAtom and the installed machine programs. The length Q − 2 is
+measured from the type of gridObs. Test the rows on the same response
+family that matches the copies, since changing responses can change fees.
 
-Apply VisibleDesk.sufficient to the sign, word, padding and frame tests.
-This chooses replies on visible histories. The initial bid is immaterial
-to these tests. For pricing, apply sufficient_rows to the resulting leaf
-family and the same copies. Replace only the bid function. Desk.panel
-does not read bid, so the selector, replies and every matched execution
-are unchanged. The new classifier uses the chosen bids. The pricing,
-payment and marking conclusions thus hold on one projection.
+For necessity take the leaves of the witness projection. Read its bid at
+each tag, history and query. Reinstalling these bids gives the original
+leaves by reduction. Apply the forward implication of joint_bids_iff.
+For sufficiency use the reverse implication, project the resulting bids
+and apply projected_paths. The panel ignores bids, so the public data
+and selector do not change. This also gives a priced quote at each tag.
 
-This is conditional. The caller must identify the tag data and opening
-with the intended population, supply the visible tests and prove the
-joint row test for its costs and required marks. An arbitrary family of
-copies need not satisfy these conditions.
+The criterion requires fitting bids at every desk key. Pricing only on
+reachable histories would be a different hypothesis. Identifying the
+actual opening and public fields, covering all installed copies, and
+providing a joint panel and row witness remain gaps.
