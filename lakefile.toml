@@ -4967,6 +4967,7 @@ globs = [
   "SignLogCapWalkPay2752",
   "SignLogCapWalkPhysical2752",
   "SignLogCapWalkPool2752",
+  "SignLogCapWalkPotential2752",
   "SignLogCapWalkPublish2752",
   "SignLogCapWalkReload2752",
   "SignLogCapWalkResolve2752",
