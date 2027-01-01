@@ -54,6 +54,34 @@ theorem fees_side_nonneg (den h : ℕ) (m : Bool) (t : Bool) (L : List Entry) :
   · exact side_rates_nonneg den m e t
   · exact le_rfl
 
+theorem fees_append (den h : ℕ) (m : Bool) :
+    ∀ A B : List Entry, fees den h m (A ++ B) = plus (fees den h m A) (fees den h m B)
+  | [], B => by
+    cases e : fees den h m B
+    simp only [List.nil_append, fees, plus, zero_add]
+    exact e
+  | x :: A, B => by
+    have ih := fees_append den h m A B
+    by_cases hx : h = x.h
+    · simp only [List.cons_append, fees, if_pos hx, ih]
+      cases fees den h m A
+      cases fees den h m B
+      simp only [plus, add_assoc]
+    · simp only [List.cons_append, fees, if_neg hx, ih]
+
+theorem fees_tail (den h : ℕ) (m : Bool) :
+    ∀ L : List Entry,
+      (fees den h m L).tail = (L.map fun e => if e.h = h then (rates den m e).tail else 0).sum
+  | [] => rfl
+  | e :: es => by
+    have ih := fees_tail den h m es
+    by_cases he : e.h = h
+    · simp only [fees, if_pos he.symm, List.map_cons, List.sum_cons, if_pos he, plus, ih]
+    · simp only [fees, if_neg (Ne.symm he), List.map_cons, List.sum_cons, if_neg he, zero_add, ih]
+
+theorem rates_tail_nonneg (den : ℕ) (m : Bool) (e : Entry) : 0 ≤ (rates den m e).tail := by
+  cases m <;> simp only [rates, Bool.false_eq_true, if_false, if_true] <;> positivity
+
 /-! ### Rows of `Core.core` -/
 
 theorem foldlM_inv {α β : Type} (P : β → Prop) (f : List β → α → Option (List β)) :
