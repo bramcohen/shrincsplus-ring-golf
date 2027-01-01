@@ -11,7 +11,7 @@ packed certificate `checkShapeSliceK 144 2144 4 0 0 8` and `checkShapeSliceK_sou
 (at most 700 corners each; pieces in `Uniform2752FinalPProductRankCertKCorners4`). The packed state after each run is an entry of `SK_4_0`
 (`Uniform2752FinalPProductRankCertK_4_0_D`), checked run by run in `Uniform2752FinalPProductRankCertK_4_0_F0`, `Uniform2752FinalPProductRankCertK_4_0_F1`. `checkK_4_0` runs the final check on the stored last state
 (`checkFromStoreK`: the bounds `2·lt < 2^144` and `2·ls < 2^2144`, balanced-digit form, then the accumulator
-against `sharedEBank`, one declaration `grpK_4_0_k_r` per group of `groupList`), which implies the packed
+against `sharedEBank`, one goal per group of `groupList`), which implies the packed
 final check by `checkFromStoreK_sound`. -/
 set_option autoImplicit false
 
@@ -30,55 +30,11 @@ theorem accumK_4_0 : accumCornersK 144 2144 4 0 0 8 = encS 144 2144 (SK_4_0.getD
   rw [foldK_4_0_0, foldK_4_0_1, foldK_4_0_2, foldK_4_0_3, foldK_4_0_4, foldK_4_0_5, foldK_4_0_6, foldK_4_0_7, foldK_4_0_8, foldK_4_0_9, foldK_4_0_10, foldK_4_0_11, foldK_4_0_12]
 #print axioms accumK_4_0
 
-theorem grpK_4_0_0_0 :
-    checkOneGroup 4 0 (0 + 0) 0 (shapeRadix 4) (finishD 0 0 (SK_4_0.getD 12 default).1).1 (finishD 0 0 (SK_4_0.getD 12 default).1).2 0 = true := by
-  decide +kernel
-#print axioms grpK_4_0_0_0
-
-theorem grpK_4_0_1_0 :
-    checkOneGroup 4 0 (0 + 1) 0 (shapeRadix 4) (finishD 0 0 (SK_4_0.getD 12 default).1).1 (finishD 0 0 (SK_4_0.getD 12 default).1).2 1 = true := by
-  decide +kernel
-#print axioms grpK_4_0_1_0
-
-theorem grpK_4_0_2_0 :
-    checkOneGroup 4 0 (0 + 2) 0 (shapeRadix 4) (finishD 0 0 (SK_4_0.getD 12 default).1).1 (finishD 0 0 (SK_4_0.getD 12 default).1).2 2 = true := by
-  decide +kernel
-#print axioms grpK_4_0_2_0
-
-theorem grpK_4_0_3_0 :
-    checkOneGroup 4 0 (0 + 3) 0 (shapeRadix 4) (finishD 0 0 (SK_4_0.getD 12 default).1).1 (finishD 0 0 (SK_4_0.getD 12 default).1).2 3 = true := by
-  decide +kernel
-#print axioms grpK_4_0_3_0
-
-theorem grpK_4_0_4_0 :
-    checkOneGroup 4 0 (0 + 4) 0 (shapeRadix 4) (finishD 0 0 (SK_4_0.getD 12 default).1).1 (finishD 0 0 (SK_4_0.getD 12 default).1).2 4 = true := by
-  decide +kernel
-#print axioms grpK_4_0_4_0
-
-theorem grpK_4_0_5_0 :
-    checkOneGroup 4 0 (0 + 5) 0 (shapeRadix 4) (finishD 0 0 (SK_4_0.getD 12 default).1).1 (finishD 0 0 (SK_4_0.getD 12 default).1).2 5 = true := by
-  decide +kernel
-#print axioms grpK_4_0_5_0
-
-theorem grpK_4_0_6_0 :
-    checkOneGroup 4 0 (0 + 6) 0 (shapeRadix 4) (finishD 0 0 (SK_4_0.getD 12 default).1).1 (finishD 0 0 (SK_4_0.getD 12 default).1).2 6 = true := by
-  decide +kernel
-#print axioms grpK_4_0_6_0
-
-theorem grpK_4_0_7_0 :
-    checkOneGroup 4 0 (0 + 7) 0 (shapeRadix 4) (finishD 0 0 (SK_4_0.getD 12 default).1).1 (finishD 0 0 (SK_4_0.getD 12 default).1).2 7 = true := by
-  decide +kernel
-#print axioms grpK_4_0_7_0
-
-theorem grpK_4_0_8_0 :
-    checkOneGroup 4 0 (0 + 8) 0 (shapeRadix 4) (finishD 0 0 (SK_4_0.getD 12 default).1).1 (finishD 0 0 (SK_4_0.getD 12 default).1).2 8 = true := by
-  decide +kernel
-#print axioms grpK_4_0_8_0
-
 theorem accK_4_0 : checkFromAcc 4 0 0 8 (finishD 0 0 (SK_4_0.getD 12 default).1) = true := by
   rw [checkFromAcc_eq_groups, show groupList 4 0 0 8 = [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0), (8, 0)] from rfl]
   simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true]
-  exact ⟨grpK_4_0_0_0, grpK_4_0_1_0, grpK_4_0_2_0, grpK_4_0_3_0, grpK_4_0_4_0, grpK_4_0_5_0, grpK_4_0_6_0, grpK_4_0_7_0, grpK_4_0_8_0⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals decide +kernel
 #print axioms accK_4_0
 
 theorem checkK_4_0 : checkFromStoreK 144 2144 4 0 0 8 (SK_4_0.getD 12 default) = true :=

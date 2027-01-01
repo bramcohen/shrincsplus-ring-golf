@@ -5,6 +5,15 @@ theorem copy_index {d p i : Nat} (positive : 0 < d) (past : d ≤ p) :
     p + i - d < p + i ∧ p + i - d = p - d + i := by omega
 #print axioms copy_index
 
+theorem short_fields (k d : Nat) (a : 2 ≤ k) (b : k ≤ 25)
+    (c : 1 ≤ d) (e : d ≤ 1024) :
+    let t := 32 + 4 * (k-2) + (d-1) / 256
+    32 ≤ t ∧ t < 128 ∧ (t-32) / 4 + 2 = k ∧
+      256 * (t % 4) + (d-1) % 256 + 1 = d := by
+  dsimp
+  omega
+#print axioms short_fields
+
 private def digits : Array Nat := Id.run do
   let s := "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+-;<=>?@^_`{|}~".toUTF8
   let mut t := Array.replicate 256 85
@@ -52,8 +61,34 @@ private def inflate (src : ByteArray) (limit : Nat) : ByteArray := Id.run do
   if out.size != limit then return ByteArray.empty
   return out
 
-def decode (s : String) (lengths : List Nat) : List Nat := Id.run do
-  let bytes := inflate (un85 s) lengths.sum
+private def inflateShort (src : ByteArray) (limit : Nat) : ByteArray := Id.run do
+  let mut out := ByteArray.empty
+  let mut pos := 0
+  for _ in [:src.size] do
+    if pos ≥ src.size then break
+    let t := src[pos]!.toNat
+    pos := pos+1
+    if t < 32 then
+      if pos+t+1 > src.size then return ByteArray.empty
+      for j in [:(t+1)] do
+        out := out.push src[pos+j]!
+      pos := pos+t+1
+    else
+      let size := if t < 128 then 1 else 2
+      if pos+size > src.size then return ByteArray.empty
+      let d := if t < 128 then 256*(t%4) + src[pos]!.toNat + 1
+        else 256*src[pos]!.toNat + src[pos+1]!.toNat
+      let n := if t < 128 then (t-32)/4 + 2 else t-125
+      pos := pos+size
+      if d == 0 || d > out.size then return ByteArray.empty
+      for _ in [:n] do
+        let x := out[out.size-d]!
+        out := out.push x
+    if out.size > limit then return ByteArray.empty
+  if out.size != limit then return ByteArray.empty
+  return out
+
+private def unpack (bytes : ByteArray) (lengths : List Nat) : List Nat := Id.run do
   if bytes.size != lengths.sum then return []
   let mut offset := 0
   let mut result := []
@@ -64,5 +99,11 @@ def decode (s : String) (lengths : List Nat) : List Nat := Id.run do
     result := v :: result
     offset := offset+n
   return result.reverse
+
+def decode (s : String) (lengths : List Nat) : List Nat :=
+  unpack (inflate (un85 s) lengths.sum) lengths
+
+def decodeShort (s : String) (lengths : List Nat) : List Nat :=
+  unpack (inflateShort (un85 s) lengths.sum) lengths
 
 end Alias29.Streams

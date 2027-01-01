@@ -1,6 +1,5 @@
 import Uniform2752FinalPProductRootCostV2N
 import Uniform2752FinalPProductRootCostV3N
-import Uniform2752FinalPProductRootCostV4N
 import Uniform2752SecurityImagesRootCost
 /-!
 Statement and proofs; built by the lead before landing.
@@ -34,9 +33,6 @@ theorem rootCostV_product (k : Fin 3) (i : Fin 28) (h : (k, i) ∉ alignedCells)
   simp only at hp
   rcases hp with ⟨rfl, hlo, hhi⟩ | ⟨rfl, hlo, hhi⟩
   · interval_cases iv
-    · exact rootCostV_6_16
-    · exact rootCostV_7_16
-    · exact rootCostV_8_16
     · exact rootCostV_9_16
     · exact rootCostV_10_16
     · exact rootCostV_11_16
@@ -57,9 +53,6 @@ theorem rootCostV_product (k : Fin 3) (i : Fin 28) (h : (k, i) ∉ alignedCells)
     · exact rootCostV_26_16
     · exact rootCostV_27_16
   · interval_cases iv
-    · exact rootCostV_9_32
-    · exact rootCostV_10_32
-    · exact rootCostV_11_32
     · exact rootCostV_12_32
     · exact rootCostV_13_32
     · exact rootCostV_14_32
@@ -74,7 +67,6 @@ theorem rootCostV_product (k : Fin 3) (i : Fin 28) (h : (k, i) ∉ alignedCells)
     · exact rootCostV_23_32
     · exact rootCostV_24_32
     · exact rootCostV_25_32
-    · exact rootCostV_26_32
 
 theorem rootCostV_chosen (k : Fin 3) (i : Fin 28) (h : Columns.chosen k i) :
     Columns.RootCostV k i :=

@@ -70,12 +70,5 @@ theorem aggregateRadius34 (covers : AllCovers R E)
       (Finset.mem_range.mp (Finset.mem_product.mp m.1).1)
       (m.2.2.2.trans (by decide))).trans (agrees28 c h mem)
 
-theorem aggregateRadius28 (covers : AllCovers R E)
-    (chains : RadiusChains 28 864 1280 Early28.grid out28 R E)
-    (c h : ℕ) (hc : c < 6) (hh : c+h ≤ 28) :
-    numerator c h = (get (lookup candidate78 c) h : ℤ) :=
-  fillD2 (radiusExact chains covers (by decide) agreesAt28) c h hc hh
-
 #print axioms aggregateRadius34
-#print axioms aggregateRadius28
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion
