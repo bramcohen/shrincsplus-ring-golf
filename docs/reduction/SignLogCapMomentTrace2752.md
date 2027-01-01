@@ -8,11 +8,11 @@ premises are false: with every fee zero, `hdom` fails. Every CERT.3.2
 premise must be proved about the one trace defined here.
 
 The definition follows SignerCensusEstimates2752, sections "Count at the
-first scan (7.8.3)" and "Trace and remaining scans": cut i is the i-th
-ready scan of the physical run, a live cut carries the payment count j,
-one live transition is a scan with its paid continuation up to the next
-ready scan, and the closing transition includes everything after the last
-live cut.
+first scan (7.8.3)" and "Trace and remaining scans". Cut i is the i-th
+ready scan of the physical run, and a live cut carries the payment count
+j. One live transition is a scan with its paid continuation up to the
+next ready scan. The closing transition includes everything after the
+last live cut.
 
 ## The run
 
@@ -27,50 +27,66 @@ for the evaluated run with fuel n. `Submission.run_compressions` gives
 
     actual s sk x = (E CYCLE_LIMIT).compressions.
 
-If `E n` is unfinished, its state is the machine state after n steps. By
-`split_compressions_unfinished` and `split_compressions_terminal`
-(EvaluatedSplitBudget), `(E n).compressions` is monotone in n. It is the
-exact block count of the first n steps, or of the whole run if that ended
+If `E n` is unfinished (`runOpen n`), its state `runState n` is the
+machine state after n steps. By `split_compressions_unfinished` and
+`split_compressions_terminal` (EvaluatedSplitBudget), the block count
+`runBlocks n = (E n).compressions` is monotone in n. It is the exact
+block count of the first n steps, or of the whole run if that ended
 earlier.
 
 ## Ready scans
 
-Time n is a *visit* when n < CYCLE_LIMIT, `E n` is unfinished and its state
-has PC 0x1238, the PC of `ScanAt` (SignLogCapState2752). Only finitely
-many times are visits. Let `vt i = Nat.nth visit i` be the i-th visit and
-`nv = Nat.count visit CYCLE_LIMIT` their number. For i < nv,
-`Nat.nth_lt_of_lt_count` gives vt i < CYCLE_LIMIT, and the visit times
-strictly increase.
+The trace is read along a predicate `ready x i j` on machine states. In
+use it is `LogCap.Ready z tree h mark i j` of SignLogCapState2752, that
+is ∃ fs, `ScanAt z tree h mark fs i j`, with `tree` and `mark` from the
+7.7 witness (`Witness` in SignLogCapLocalWitness2752). The trace and the
+dominance below hold for every predicate, so the trace module imports
+neither the witness nor the physical proofs.
 
-The payment count at visit i is `paid i = ((E (vt i)).state.getMem 0x18d8).toNat`,
-the word that `ScanAt.paid` names. Cut i is *live at level j* when
+Cuts are times of the run, found by first hitting:
 
-    i < nv,  j = paid i,  j < 15  and  i + 2^21 j < 2^25.
+* cut 0 is the least n < CYCLE_LIMIT with `runOpen n` and
+  `ready 0 0 (runState n)`, at payment count 0;
+* if cut i is at time n with count j, cut i+1 is the least m with
+  n < m < CYCLE_LIMIT, `runOpen m`, and `ready (i+1) j` or
+  `ready (i+1) (j+1)` at `runState m`. Its count is j if `ready (i+1) j`
+  holds there and j+1 otherwise;
+* if no such time exists, the cut and all later cuts are absent.
 
-The last two conditions are `LogCap.Active i j` of SignLogCapTermination2752,
-restated to keep that module out of the import closure. Write `status i`
-for `some j` in that case and `none` otherwise.
+This is `Cuts.cutAt`. Cut i is *live at level j* when it exists with count
+j, j < 15 and i + 2^21 j < 2^25. The last two conditions are
+`LogCap.Active i j` of SignLogCapTermination2752. They are restated so that
+module stays out of the import closure. Write `status i` for `some j` in
+that case and `none` otherwise.
+
+By construction a live cut is a ready state of the unfinished run
+(`cut_ready`): at time `cutTime i < CYCLE_LIMIT` the run is unfinished and
+`ready i j` holds. The cut times strictly increase (`cutAt_succ`). First
+hitting matters for the later leaves. A `FixedSegment` path from a ready
+state to the next cut reaches some state with the next predicate, or
+stops. The least such time is no later, so its block count is no
+larger.
 
 ## Fees
 
-Let `cut i` be the blocks through visit i when cut i is live, and the
-blocks of the whole run otherwise:
+Let `cut i` be the blocks through cut i when it is live, and the blocks
+of the whole run otherwise:
 
-    cut i = (E (vt i)).compressions   if status i ≠ none,
-    cut i = (E CYCLE_LIMIT).compressions   otherwise.
+    cut i = runBlocks (cutTime i)   if status i ≠ none,
+    cut i = runBlocks CYCLE_LIMIT    otherwise.
 
 The trace used in `setupTrace_of_segments` is
 
-    fee0 x       = cut 0
-    stepFee i x  = cut (i+1) - cut i
-    live0 x      = status 0
+    fee0 x         = cut 0
+    stepFee i x    = cut (i+1) - cut i
+    live0 x        = status 0
     nextLive i x j = status (i+1).
 
 Thus a live transition i → i+1 charges exactly the blocks executed from
-visit i to visit i+1. A closing transition, where cut i is live and cut
-i+1 is not, charges everything from visit i to the end of the run. This
-covers rejection, the final output, a run that never returns to the scan
-PC, and a run out of fuel.
+cut i to cut i+1. A closing transition, where cut i is live and cut i+1
+is not, charges everything from cut i to the end of the run. That
+includes rejection, the final output, a run that never reaches another
+ready state, and a run out of fuel.
 
 ## Partition lemma
 
@@ -78,16 +94,16 @@ Let `fee = segmentFee fee0 stepFee (segmentLive live0 nextLive)`. For every n:
 
 1. if `segmentLive live0 nextLive n = some j` then `status n = some j`;
 2. `fee n = cut n` when `segmentLive … n ≠ none`, and
-   `fee n = (E CYCLE_LIMIT).compressions` otherwise.
+   `fee n = runBlocks CYCLE_LIMIT` otherwise.
 
 *Proof.* Induction on n. At zero both sides are `status 0` and `cut 0`;
 if status 0 is none, then `cut 0` is the whole run. Assume both claims
 for n. If `segmentLive n = none`, then `segmentLive (n+1) = none` and
 `fee (n+1) = fee n` is the whole run. Otherwise `segmentLive n = some j`,
 so `status n = some j` and `fee (n+1) = cut n + (cut (n+1) - cut n)`.
-Next, cut n ≤ cut (n+1). If cut n+1 is live, then vt n < vt (n+1) and
-the blocks are monotone in fuel. If it is not, cut (n+1) is the whole run
-and vt n < CYCLE_LIMIT. Hence `fee (n+1) = cut (n+1)`, while
+Next, cut n ≤ cut (n+1). If cut n+1 is live, its time is later than cut n
+and the blocks are monotone in fuel. If it is not, cut (n+1) is the whole
+run and cutTime n < CYCLE_LIMIT. Hence `fee (n+1) = cut (n+1)`, while
 `segmentLive (n+1) = status (n+1)`. This gives both claims at n+1. ∎
 
 ## Consequences
@@ -96,28 +112,33 @@ and vt n < CYCLE_LIMIT. Hence `fee (n+1) = cut (n+1)`, while
 at j. Hence `i + 2^21 j < 2^25`. This is the `hguard` premise of
 `setupTrace_of_segments`.
 
+*Ready cuts.* By claim 1 and `cut_ready`, every live segment state is a
+ready state of the run at its cut time (`trace_cut_ready`). With
+`ready = LogCap.Ready z tree h mark` this supplies `ScanAt` at every live
+cut. That is where the live-cut correspondence of SignerReplayPrice2752
+starts.
+
 *Dominance (7.8.3.5, CERT.3.2.8).* The condition i + 2^21 j < 2^25
 fails at i = 2^25 for every j, so `status (2^25) = none` and, by claim 1,
 `segmentLive … (2^25) = none`. By claim 2, `fee (2^25)` is the block count
 of the whole fuel-bounded run, which is `actual s sk x`. Thus `hdom` holds
-with equality for every submission, key and sample.
+with equality for every submission, key, sample and ready predicate.
 
-So `hdom` needs no termination argument and no run specification: the
-closing transition absorbs every block after the last live cut. The cost
-of that choice moves to the laws that bound one transition. Those are
-StageLaws and Replay (CERT.3.2.3–3.2.7) and the setup bound
-(CERT.3.2.2). They must bound the closing transition as well, using the
-scan and paid-cut specification of 7.7 (`LogCap.Local`, `Loop.scan`,
-`Loop.paid`, `Loop.reject`). In particular the correspondence between
-cut i here and `Ready i j` of SignLogCapLocalWitness2752 (one visit to PC
-0x1238 per ready scan, with no extra visit inside a scan or paid segment)
-is an obligation of those leaves, not of this one.
+So `hdom` needs no termination argument: the closing transition absorbs
+every block after the last live cut. The cost of that choice moves to
+the laws that bound one transition. Those are the setup bound (CERT.3.2.2)
+and StageLaws and Replay (CERT.3.2.3–3.2.7). They must bound the closing
+transition as well, using the scan and paid-cut specification of 7.7
+(`LogCap.Loop.scan`, `Loop.paid`, `Loop.reject`) together with first
+hitting above.
 
 ## Lean
 
-`SignLogCapMomentTrace2752` defines `visit`, `nv`, `vt`, `paid`,
-`status`, `cut`, `fee0`, `stepFee`, `live0` and `nextLive` as above. It
-proves the partition lemma (`segment_status`, `segment_fee`), the guard
-(`trace_guard`) and dominance with equality (`trace_fee_terminal`,
-`dominates_7_8_3_5`). Its only new import outside the moment modules is
-EvaluatedSplitBudget.
+`SignLogCapMomentTrace2752` §1 (`Cuts`) defines `cutAt`, `time`,
+`status` and `cut` over an abstract run. It proves `cutAt_spec`,
+`cutAt_succ`, `cut_ready`, `cut_mono`, the partition lemma
+(`segment_status`, `segment_fee`), `terminal_fee` and `guard`. §2
+instantiates them on the sign run: `fee0`, `stepFee`, `live0`,
+`nextLive`, `cutTime`, with `trace_fee_terminal`, `dominates_7_8_3_5`,
+`trace_guard` and `trace_cut_ready`. Its only new import outside the
+moment modules is EvaluatedSplitBudget.
