@@ -623,3 +623,34 @@ The product expressions coincide by card_fin, so their equality
 composes the two count formulas. The prefixed equality is
 same_prefixed_of_same applied to forward_decoded_same, keeping the
 prefix multiplier independent of the matched row.
+
+### Exact message observation mass
+
+The independent coordinate sum from the audited §5.10 is useful
+before providing the installed game and scan bridge. Its unnormalized
+form is
+
+```lean
+theorem posteriorWt_observation_mass (dec : BitVec 256 → Option Answer)
+    (fib : FibTab) (obs : (Salt × Message) → Option Answer) :
+    (∑ words : Salt × Message → BitVec 256,
+      if (fun rm => dec (words rm)) = obs then posteriorWt dec words fib else 0) =
+    sfWeight dec fib *
+      ∏ rm : Salt × Message,
+        ((Finset.univ.filter fun w => dec w = obs rm).card : ℚ)
+```
+
+Regroup posteriorWt over the pair of indices. The observation
+indicator is the product of coordinate tests, so each message
+coordinate contributes its own sum over the actual word. At one
+coordinate rm write o := obs rm and remove o from the product
+over options. If the actual word w decodes to o, the omitted
+factor is the indicator of w = fib (rm,o) and the factors over the
+erased set are selector weights. If w decodes elsewhere the whole
+summand is zero. Summing leaves the product over the erased set
+times the indicator of dec (fib (rm,o)) = o. Replace that indicator
+by fiber cardinality times unifFiberWt using
+fiber_card_mul_unifFiberWt. Reinsert the factor at o. This argument
+includes an empty o-fiber. Expand the independent coordinate
+product by Fintype.prod_sum and regroup the entire selector product
+as sfWeight. The uniform message-table divisor is separate.
