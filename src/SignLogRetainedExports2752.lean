@@ -38,7 +38,6 @@ open Uniform2752.Digest (Place)
 open Alias29.U2752.LogHeap.Logical.Traverse (treeNumber stepDirection walkHeader maxDepth_eq)
 variable {before out : MachineState} {l : Layer} {m : ℕ}
 open Alias29.U2752.LogHeap.Logical (Heap Inputs TipAt tipLeaf tipAnswerH tipWordsH tipHeaderH)
-open Attached.Route.LowerCall (Tip)
 open Attached.Route.HeadTrail (nonces)
 open Verifier.Leaf (Packet)
 open ShrincsGolfCandidate.S2795.Wire (mkQuery)
@@ -62,12 +61,12 @@ def LastEnds (l : Layer) (v : MachineState) (ys : PairWrite.Ends) : Prop :=
 def Retained.exports (r : Retained x d w z s i) (Y : Fin 4 → PairWrite.Ends) : Prop :=
   ∀ l : Layer, ∀ a b,
     ResultLeaf l x.h a b (seedWords (r.lowerStart l)) ((r.lowerStart l).getReg .x11)
-      (row x.p l / 12) (row x.p l % 12) →
-    ∃ v, LowerLeaf.Dispatched l v b (row x.p l / 12) (row x.p l % 12) ∧
+      (Attached.Route.row x.p l / 12) (Attached.Route.row x.p l % 12) →
+    ∃ v, LowerLeaf.Dispatched l v b (Attached.Route.row x.p l / 12) (Attached.Route.row x.p l % 12) ∧
       LastEnds l v (Y (wireIndex l))
 
 theorem LastEnds.packet {v : MachineState} (ends : LastEnds l v (Y (wireIndex l)))
-    (read : ∀ k, k < 9 → I.triple (row x.p l) k = v.getMem (LowerLeaf.source l k)) :
+    (read : ∀ k, k < 9 → I.triple (Attached.Route.row x.p l) k = v.getMem (LowerLeaf.source l k)) :
     TripleAt I (tipPacket r.a r.wire (wireIndex l) (Y (wireIndex l))) := by
   obtain ⟨a,b,c⟩ := ends
   unfold TripleAt

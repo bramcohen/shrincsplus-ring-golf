@@ -224,3 +224,7 @@ Its byte delta remains open pending shared decoder costs.
 | W21.198 | Catalog rank extraction 8d5191e3f pending queue | 2 | astra-w21 | medium | 25aaf4e89 ReaderOwnerRanks2752.md | 0 | +3182 | 0 |
 | W21.199 | Fixed owner start 8a706898c pending queue | 2 | astra-w21 | medium | 5f99442b8 ReaderOwnerStart2752.md | 0 | +3574 | 0 |
 | W21.200 | Private axiom report requests f5eb03ca3 pending queue | 2 | astra-w21 | low | 3f00b08c8 ReaderOwnerReports2752.md | 0 | +323 | 0 |
+| W21.201 | Direct aliases blob 68dc90cab pending queue | 2 | astra-w21 | medium | d567274d4 ReaderDirectTiming2752.md | 0 | +3 | 0 |
+| W21.202 | Medium terminal blob 866a1dfc2 pending queue | 2 | astra-w21 | medium | d567274d4 ReaderMediumWord2752.md | 0 | +615 | 0 |
+| W21.203 | Timing scenarios for 41 integration roots, no verified savings | 2 | astra-w21 | high | 023541dad ReaderRouteTime2752.md | 0 | 0 | 0 |
+| W21.204 | Six h3batch repairs and five downstream name qualifications, pending queue | 2 | astra-w21 | high | f3a607438 HeavyBatchRepair2752.md | 0 | +1207 | 0 |

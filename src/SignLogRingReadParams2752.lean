@@ -25,8 +25,8 @@ open Uniform2754.Calls (cap)
 structure Params (A : Accepted) (z : MachineState) : Prop where
   head : z.getMem 4096 = Unpack.tag A
   pad : z.getMem 4112 = 0
-  rows : ∀ j, j ≤ 45 → Forward.RowWord (z.getMem (addr j)) (Forward.seed A)
-    (Forward.route A) j (if j = 45 then (extractByte (z.getMem (addr j)) 5).toNat else cap j)
+  rows : ∀ j, j ≤ 45 → Forward.RowWord (z.getMem (RingRows.addr j)) (Forward.seed A)
+    (Forward.route A) j (if j = 45 then (extractByte (z.getMem (RingRows.addr j)) 5).toNat else cap j)
     (Forward.value A j)
   last : (z.getByte 5166).toNat = Forward.value A 46
 
@@ -54,9 +54,9 @@ theorem params (r : Retained x d₀ w₀ z₀ s i) (f : Front x d w' y u z a b)
 theorem Params.move (p : Params A s) (f : Frame s v) : Params A v := by
   refine ⟨(f 4096 (by decide)).trans p.head,(f 4112 (by decide)).trans p.pad,?_,?_⟩
   · intro j hj
-    have ok : Safe (addr j) := by
+    have ok : Safe (RingRows.addr j) := by
       right; right; right; left
-      simp only [addr,w,BitVec.toNat_ofNat]
+      simp only [RingRows.addr,w,BitVec.toNat_ofNat]
       omega
     rw [f _ ok]
     exact p.rows j hj

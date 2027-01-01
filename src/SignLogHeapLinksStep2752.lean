@@ -44,7 +44,7 @@ theorem links_recs {H' : Heap} (e : ∀ j, (H'.frame j).recs = (H.frame j).recs)
   intro j j2 jc r m
   rw [e] at m
   obtain ⟨a,b⟩ := lk j j2 jc r m
-  exact ⟨a.mono len,b.mono len⟩
+  exact ⟨Slot.mono len a,Slot.mono len b⟩
 
 theorem links_update {H' : Heap} {a : ℕ} (lk : Links l H)
     (other : ∀ j, j ≠ a → (H'.frame j).recs = (H.frame j).recs)
@@ -64,11 +64,11 @@ theorem links_update {H' : Heap} {a : ℕ} (lk : Links l H)
     rcases here j2 jc r m with ⟨r0,m0,el,er⟩ | n
     · obtain ⟨x,y⟩ := lk j j2 jc r0 m0
       rw [el,er]
-      exact ⟨x.mono len,y.mono len⟩
+      exact ⟨Slot.mono len x,Slot.mono len y⟩
     · exact n
   · rw [other j ja] at m
     obtain ⟨x,y⟩ := lk j j2 jc r m
-    exact ⟨x.mono len,y.mono len⟩
+    exact ⟨Slot.mono len x,Slot.mono len y⟩
 
 theorem mem_set_keep {rs : List Rec} {i : ℕ} {f : Rec → Rec}
     (hf : ∀ r, (f r).left = r.left ∧ (f r).right = r.right) {r : Rec}
@@ -161,18 +161,18 @@ theorem links_insert {H' : Heap} {li ri : ℕ} (lk : Links l H) {rs : List Rec} 
       rw [List.mem_singleton] at m
       subst m
       rw [nl,nr]
-      have kl := room _ (by unfold Heap.lc; omega) (by omega)
-      have kr := room _ (by unfold Heap.lc; omega) lc2
+      have kl := room H.lc (by unfold Heap.lc; omega) (by omega)
+      have kr := room (H.lc+1) (by unfold Heap.lc; omega) lc2
       refine ⟨⟨by omega,by unfold Heap.lc at lc2; omega,li,?_,?_⟩,
         ⟨by omega,by unfold Heap.lc at lc2; omega,ri,?_,?_⟩⟩
       · have : 2 * H.active = H.lc := rfl
         rw [this,e0]; exact hli
-      · rw [trunc_ext (rec_small (by omega) (by omega))]; rfl
+      · rw [trunc_ext (rec_small (l := l) (j := H.lc) (k := li) (by omega) (by omega))]; rfl
       · have : 2 * H.active + 1 = H.lc + 1 := rfl
         rw [this,e1]; exact hri
-      · rw [trunc_ext (rec_small lc2 (by omega))]; rfl
+      · rw [trunc_ext (rec_small (l := l) (k := ri) lc2 (by omega))]; rfl
 
-theorem links_step (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped)
+theorem links_step {c : Config} (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped)
     (lk : Links l c.H) : Links l (succ l I h c).H := by
   obtain ⟨H,ph,L⟩ := c
   cases ph with
@@ -198,17 +198,22 @@ theorem links_step (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped)
     show Links l (matchedNext l I h H li ri L).H
     unfold matchedNext
     split
-    · refine links_insert (li := li) (ri := ri) lk (f := Rec.flagged) (fun _ => ⟨rfl,rfl⟩)
+    · let v := h (pairQuery l I H li ri)
+      let tw := firstTwin H.top.recs (v.extractLsb' 0 64) (TopHash.high v)
+      refine links_insert (li := li) (ri := ri) (rs := H.top.recs)
+        (new := pairRec l H li ri v (LogHeap.modulus l (H.active / 2)) (if tw.isSome then 1 else 0))
+        lk (f := Rec.flagged) (fun _ => ⟨rfl,rfl⟩)
         (firstTwin H.top.recs ((h (pairQuery l I H li ri)).extractLsb' 0 64)
           (TopHash.high (h (pairQuery l I H li ri)))) ?_ rfl rfl a.deep a.join a.hli a.hri room
       intro j
       show ((Function.update H.frame H.active _) j).recs = _
       by_cases ja : j = H.active
       · subst ja; rw [Function.update_self,if_pos rfl]; unfold matchedFrame
-        split <;> rfl
+        dsimp only [tw,v] <;> rfl
       · rw [Function.update_of_ne ja,if_neg ja]
     · split
-      · refine links_insert (li := li) (ri := ri) lk
+      · refine links_insert (li := li) (ri := ri) (rs := H.top.recs)
+          (new := pairRec l H li ri (h (pairQuery l I H li ri)) (LogHeap.modulus l (H.active / 2)) 0) lk
           (f := fun r => r.linked (recAddr l H.active H.top.recs.length)) (fun _ => ⟨rfl,rfl⟩)
           ((tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).getLast?) ?_ rfl rfl
           a.deep a.join a.hli a.hri room
@@ -216,7 +221,8 @@ theorem links_step (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped)
         show ((Function.update H.frame H.active _) j).recs = _
         by_cases ja : j = H.active
         · subst ja; rw [Function.update_self,if_pos rfl]; unfold appendedFrame
-          split <;> rfl
+          dsimp only <;>
+            cases (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).getLast? <;> rfl
         · rw [Function.update_of_ne ja,if_neg ja]
       · exact lk
   | resume n =>
@@ -266,4 +272,8 @@ theorem links_reach {Inv : Heap → Ledger → Prop} (B : Books l Inv)
   exact ((detPhases (I := I) (h := h) B offer).reach (fun c => Links l c.H)
     (fun c s r nd q => links_step r.1.1 nd q) r lk live i hi).1
 
+#print axioms links_recs
+#print axioms links_update
+#print axioms links_insert
+#print axioms links_step
 end Alias29.U2752.LogHeap.Logical.Traverse

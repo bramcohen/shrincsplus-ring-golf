@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -18,7 +18,6 @@ set_option maxHeartbeats 2400000
 variable {h : Height} {s t u v : MachineState} {A c d : ℕ → ℕ} {j i k m n b e : ℕ}
   {L M : Finset (Slot h)} {x : Word}
 
-open Attached.Route.LowerCall (Batch)
 
 private theorem addAt (b n : ℕ) : w b + w n = w (b+n) := by
   unfold w
@@ -31,8 +30,8 @@ theorem Cell.packed (row : Cell A c L s t j b) (al : b%8 = 0) (hi : b+32 ≤ 0x8
     rw [addAt,small (by omega)]
   obtain ⟨_,_,l,r⟩ := row.links 0 (by decide)
   obtain ⟨_,_,l',r'⟩ := row.links 1 (by decide)
-  apply Batch.mem_of_halves
-  · unfold Batch.InMemory
+  apply Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Batch.mem_of_halves
+  · unfold Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Batch.InMemory
     rw [at16]
     omega
   · rw [at16]
@@ -56,7 +55,7 @@ theorem Book.frames (a : Book A c L s t) : PairedInventory h c s t := by
     exact (a.rows j lo hi i lt).packed al bound
 
 theorem Book.tag (a : Book A c L s t) (lo : 1 ≤ j) (hi : j < 2*h.count) (lt : i < c j) :
-    TopSeek.label t (Lazy.record t j i) = TopSeek.label s (Lazy.record s j i) := by
+    TopSeek.label t (Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.record t j i) = TopSeek.label s (Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.record s j i) := by
   obtain ⟨al,_,_,bound⟩ := a.left.span lo hi lt
   have value := (a.rows j lo hi i lt).label
   have eq : t.getWord32 (w (A j+32*i+24)) = s.getWord32 (w (A j+32*i+24)) :=
@@ -68,11 +67,11 @@ theorem Book.tag (a : Book A c L s t) (lo : 1 ≤ j) (hi : j < 2*h.count) (lt : 
 theorem Book.agree (a : Book A c L s t) (lo : 1 ≤ j) (hi : j < h.count)
     (draw : Drawn c j n) (k : ℕ) : Deep.Agree s t j n k := by
   intro i lt
-  have dr := a.tag (j := Lazy.source j n) (i := n/2) (by unfold Lazy.source; omega)
-    (by unfold Lazy.source; omega) (by rw [draw.fromCount]; omega)
-  have peer := a.tag (j := Lazy.peer j n) (i := k+i) (by unfold Lazy.peer; omega)
-    (by unfold Lazy.peer; omega) (by rw [draw.otherCount]; exact lt)
-  unfold Lazy.equal Lazy.drawn Lazy.partner
+  have dr := a.tag (j := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.source j n) (i := n/2) (by unfold Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.source; omega)
+    (by unfold Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.source; omega) (by rw [draw.fromCount]; omega)
+  have peer := a.tag (j := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.peer j n) (i := k+i) (by unfold Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.peer; omega)
+    (by unfold Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.peer; omega) (by rw [draw.otherCount]; exact lt)
+  unfold Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.equal Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.drawn Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.partner
   rw [dr,peer]
 
 #print axioms Cell.packed

@@ -58,13 +58,13 @@ theorem firstBits (l : Fin 4) (n z : ℕ) (hn : n < 4096) (hz : z < 32) :
   omega
 
 theorem firstHeader (p : Place) (l : Layer) :
-    hdr l (walk l (row p l) 1) = mergeHeader 2 (wireIndex l).val
-      ((HT3.word (Lower.route (lower l) (row p l))).toNat / 2)
+    hdr l (walk l (Attached.Route.row p l) 1) = mergeHeader 2 (wireIndex l).val
+      ((HT3.word (Lower.route (lower l) (Attached.Route.row p l))).toNat / 2)
       (shallow (profile p) (wireIndex l)) := by
   have len : 1 ≤ depth p l := by
     unfold depth
     rcases depth_route l (routeBound p l) with ⟨d,_,_⟩|⟨d,_,_⟩ <;> omega
-  have hr : Lower.route (lower l) (row p l) < 1024 := by
+  have hr : Lower.route (lower l) (Attached.Route.row p l) < 1024 := by
     rcases depth_route l (routeBound p l) with ⟨_,d,_⟩|⟨_,d,_⟩ <;> omega
   have int := (walk_internal l (routeBound p l) le_rfl len).2
   obtain ⟨base,lev⟩ := routeFrame p l 1 le_rfl (by omega)
@@ -73,23 +73,23 @@ theorem firstHeader (p : Place) (l : Layer) :
   have height : Alias29.U2752.LogHeap.Logical.Traverse.maxDepth l - (depth p l + 1 - 1) =
       shallow (profile p) (wireIndex l) := by rw [maxDepth_eq]; omega
   have sh : ∀ k q : Fin 4, shallow k q < 32 := by decide +kernel
-  have nat : (HT3.word (Lower.route (lower l) (row p l))).toNat =
-      Lower.route (lower l) (row p l) := by
+  have nat : (HT3.word (Lower.route (lower l) (Attached.Route.row p l))).toNat =
+      Lower.route (lower l) (Attached.Route.row p l) := by
     rw [HT3.word,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
   rw [hdr,LowerFrames.header,if_pos int,base,lev,height,kind,nat]
   exact firstBits _ _ _ (by omega) (sh _ _)
 
 def Retained.tipCell (r : Retained x d w z s i) (l : Layer) :=
-  packCell (r.pr.first (lower l)) (Lower.chosen (lower l) (row x.p l) 0 (r.pr.pairs (lower l)))
+  packCell (r.pr.first (lower l)) (Lower.chosen (lower l) (Attached.Route.row x.p l) 0 (r.pr.pairs (lower l)))
 
 theorem StageReturn.firstMerge (stage : StageReturn x d l before out)
     (r : Retained x d w z s i) {pairs : Lower.Pairs} (pick : Picked x.p l pairs out) :
     let q := wireIndex l
     Verifier.TreeHead.result x.h (profileIndex r.a) q (leafWord r.a q)
       (Verifier.DrawEntry.tree r.a q)
-      (packCell out (Lower.chosen (lower l) (row x.p l) 0 pairs))
-      (BitVec.ofNat 128 (Lower.label (lower l) (row x.p l) pairs out)) =
-      packCell out (Lower.chosen (lower l) (row x.p l) 1 pairs) := by
+      (packCell out (Lower.chosen (lower l) (Attached.Route.row x.p l) 0 pairs))
+      (BitVec.ofNat 128 (Lower.label (lower l) (Attached.Route.row x.p l) pairs out)) =
+      packCell out (Lower.chosen (lower l) (Attached.Route.row x.p l) 1 pairs) := by
   obtain ⟨I,G,_,_,_,_,_,tree,arc,_,v,hit,view⟩ := stage.archive
   have same : I.tree = Verifier.DrawEntry.tree r.a (wireIndex l) :=
     BitVec.eq_of_toNat_eq (tree.trans (stage.treeNumberEq r).symm)
@@ -97,7 +97,7 @@ theorem StageReturn.firstMerge (stage : StageReturn x d l before out)
     unfold depth
     rcases depth_route l (routeBound x.p l) with ⟨d,_,_⟩|⟨d,_,_⟩ <;> omega
   have step := arc.selectedParent hit view pick len
-  have ord := orderCells out (pairs 0) (HT3.word (Lower.route (lower l) (row x.p l))) 0 (by decide)
+  have ord := orderCells out (pairs 0) (HT3.word (Lower.route (lower l) (Attached.Route.row x.p l))) 0 (by decide)
   rw [BitVec.ushiftRight_zero] at ord
   rw [firstHeader,same,← ord] at step
   try dsimp only

@@ -86,10 +86,10 @@ theorem CreationTable.draws (c : CreationTable r) (f : Front x d w y u z a b) (k
 theorem CreationTable.climb (c : CreationTable r) :
     Verifier.Reference.Selected.Owner x.h (profileIndex r.a) r.o
       (Verifier.OwnerRoot.location r.a).val (repeats (profileIndex r.a) 0)
-      (start (profileIndex r.a) 0) (Verifier.LoadedPath.direction r.a)
+      (Verifier.PathBudget.start (profileIndex r.a) 0) (Verifier.LoadedPath.direction r.a)
       (r.nodes 0 0) (r.endpoint r.nodes 0) := by
   have climb := c.owner.suffix (m := 0) (n := repeats (profileIndex r.a) 0)
-    (j := start (profileIndex r.a) 0) (c.matchesAt 0) (Nat.zero_add _) (fun _ => rfl)
+    (j := Verifier.PathBudget.start (profileIndex r.a) 0) (c.matchesAt 0) (Nat.zero_add _) (fun _ => rfl)
   rw [BitVec.ushiftRight_zero] at climb
   exact climb
 
@@ -97,7 +97,7 @@ theorem CreationTable.path (c : CreationTable r) (l : Fin 4) :
     Edges x.h (profileIndex r.a) r.o l (leafWord r.a l) (Verifier.DrawEntry.tree r.a l)
       (r.tipAt c.Y l) (BitVec.ofNat 128 (labels r.pr l)) (r.endpoint r.nodes l.succ) := by
   have fold := (c.trees l).suffix (m := 0) (n := repeats (profileIndex r.a) l.succ)
-    (j := start (profileIndex r.a) l.succ) (c.matchesAt l.succ) (Nat.zero_add _) (fun _ => rfl)
+    (j := Verifier.PathBudget.start (profileIndex r.a) l.succ) (c.matchesAt l.succ) (Nat.zero_add _) (fun _ => rfl)
   rw [BitVec.ushiftRight_zero,show BitVec.ofNat 64 0 = (0 : Word) by rfl,
     BitVec.add_zero] at fold
   rw [Edges,c.leaves l]

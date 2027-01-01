@@ -39,7 +39,7 @@ theorem BootProof.Returned.initialB (ret : BootProof.Returned sk m h p tree)
   subst fs
   have start : Started sk m h (evalWithAnswerFn h (startup sk m)) :=
     ⟨by rw [trace]; exact safe,rfl⟩
-  have body := selected sk m h p tree pair ret (owner_startup d room span) start
+  have body := SignerLog.Scan.TargetStages.Retry.A5.selected sk m h p tree pair ret (owner_startup d room span) start
   refine ⟨_,?_,⟨scan,?_⟩,paidOfSelectedB body start⟩
   · have cost : frontSteps sk m h ≤ 4416150000 := by rw [steps,ticks]; exact room
     have link := stopped_link image h scanStop CYCLE_LIMIT (tailEntry sk m)

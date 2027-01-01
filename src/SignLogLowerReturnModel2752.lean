@@ -36,7 +36,7 @@ structure ModelRun (x : Paid) (l : Layer) (y : ℕ) (h : Hash) (p : Place)
   path : ∃ j, Prefix image h (stop l) (start x.v p y l) t j ∧
     TracePrefix h (stop l) (start x.v p y l) t j qs ∧ j + 7000 ≤ CYCLE_LIMIT
   result : FinishAt h l I tag t
-  index : t.getMem (Lower.rowSlot (lower l)) = HT3.word (row p l)
+  index : t.getMem (Lower.rowSlot (lower l)) = HT3.word (Attached.Route.row p l)
   position : t.getMem 0x1908 = HT3.dst (cursor x.p l)
   table : PathData.Table t
   leaf : (t.getMem 0x1100).toNat < 412
@@ -73,13 +73,13 @@ theorem ModelBuild.run (model : ModelBuild x s l y h qs I p)
 
 theorem ModelRun.selected {G : Heap} {q : Place} {pairs : Lower.Pairs}
     (run : ModelRun x l y h p I (some G) qs t) (pick : Picked q l pairs t)
-    (req : row q l = row p l) (pos : cursor q l = cursor x.p l) :
+    (req : Attached.Route.row q l = Attached.Route.row p l) (pos : cursor q l = cursor x.p l) :
     Selected h x.v l y p q t pairs qs := by
   have won : Won l I G t := run.result.1
   obtain ⟨i,path,trace,cap⟩ := run.path
   have lim : Retry.allowance q l ≤ 7000 := by
     have depth : Attached.Route.depth q l ≤ 9 :=
-      (Lower.depth_bound (lower l) (row q l)).2
+      (Lower.depth_bound (lower l) (Attached.Route.row q l)).2
     unfold Retry.allowance
     omega
   exact ⟨⟨i,path,trace,by omega⟩,won.pc,won.one,won.base,Attached.Route.row_bound q l,

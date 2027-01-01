@@ -7,7 +7,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Stores (atByte)
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open TopSeek
 set_option autoImplicit false
 set_option maxRecDepth 26000
@@ -16,7 +16,6 @@ set_option maxHeartbeats 2800000
 variable {h : Height} {s t u v : MachineState} {j n k i r : Nat}
 
 open Stores.Owner.Heap (Active Waiting Drawn bump menu_update beginAt)
-open Signer (OwnerMenu OwnerTip)
 open Attached.Route (height)
 open Uniform2752.Digest (Place)
 variable {q : Hash} {a b : MachineState}
@@ -25,14 +24,14 @@ def parentIndex (h : Height) := h.count/2
 def firstCounts (h : Height) := bump (fun _ => 0) h.count 1
 
 theorem resumeReady (tip : FirstTip h a s) (vac : Vacant h a)
-    (e : OwnerMenu.Entry s h.tip (Stores.Owner.Heap.baseAt h.count) (beginAt s h.count) 0)
-    (out : OwnerMenu.Result q s u t h.tip (Stores.Owner.Heap.baseAt h.count) (beginAt s h.count) 0) :
+    (e : Alias29.U2752.Signer.OwnerMenu.Entry s h.tip (Stores.Owner.Heap.baseAt h.count) (beginAt s h.count) 0)
+    (out : Alias29.U2752.Signer.OwnerMenu.Result q s u t h.tip (Stores.Owner.Heap.baseAt h.count) (beginAt s h.count) 0) :
     Active h t (firstCounts h) ∧ Ready h t (parentIndex h) 0 ∧
       Drawn (firstCounts h) (parentIndex h) 0 := by
   have width := Stores.Owner.Heap.width h
   have lo : 1 ≤ parentIndex h := by cases h <;> decide
   have hi : parentIndex h < h.count := by cases h <;> decide
-  have src : Lazy.source (parentIndex h) 0 = h.count := by cases h <;> rfl
+  have src : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.source (parentIndex h) 0 = h.count := by cases h <;> rfl
   have v := vac.root.ready.active.kept tip.toKept
   have update := menu_update (j := h.count) (by omega) e out
   have active : Active h t (firstCounts h) :=
@@ -40,20 +39,20 @@ theorem resumeReady (tip : FirstTip h a s) (vac : Vacant h a)
       (out.saved _ (by decide)).trans v.root,(out.saved _ (by decide)).trans v.pass,
       ⟨out.ports.mode,out.ports.src,out.ports.len,out.ports.dst,out.divisor.trans v.ports.radix⟩⟩
   have wait := (vac.waiting _ lo hi).kept tip.toKept
-  have change : Stores.Owner.Heap.Update s t (Lazy.source (parentIndex h) 0) 1 := by
+  have change : Stores.Owner.Heap.Update s t (Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.source (parentIndex h) 0) 1 := by
     rw [src]; exact update
   obtain ⟨step,draw⟩ := wait.fulfilled change lo
   rw [src] at draw
   have link := (active.cells h.count (by omega) (by omega)).parent
   refine ⟨active,⟨active.row lo hi step draw.available (Nat.zero_le _),?_,?_,?_⟩,draw⟩
-  · rw [out.pc,OwnerTip.dispatch,v.pass,if_pos rfl]
+  · rw [out.pc,Alias29.U2752.Signer.OwnerTip.dispatch,v.pass,if_pos rfl]
     cases h <;> rfl
   · rw [src,out.saved _ (by decide),tip.ptr]
   · rw [src]; exact link
 
 structure Restarted (h : Height) (s t : MachineState) : Prop where
   before : Ready h s (parentIndex h) 0
-  out : Lazy.Advanced h (linked h s) t (parentIndex h) 0 0
+  out : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Advanced h (linked h s) t (parentIndex h) 0 0
   active : Active h t (firstCounts h)
   waiting : Waiting t (firstCounts h) (parentIndex h) 1
 

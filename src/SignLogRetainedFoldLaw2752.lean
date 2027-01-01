@@ -25,13 +25,13 @@ open Uniform2752.CountScreen (layer)
 open Uniform2753.CountScreen (Row)
 open Verifier
 open LowerFold (firstIndex padded)
-variable {i : Fin 9} {ys : Ends}
+variable {i : Fin 9} {ys : PairWrite.Ends}
 
-def foldStep (h : Hash) (l : Layer) (i : Fin 9) (ys : Ends) (q : ChainDigit.Address)
+def foldStep (h : Hash) (l : Layer) (i : Fin 9) (ys : PairWrite.Ends) (q : ChainDigit.Address)
     (k : ℕ) (X : Node) :=
   FoldRound.result (h (Absorb.query (wireIndex l) i ys (foldAddr q) k (rounds l-1-k) X))
 
-theorem foldLaw (h : Hash) (q : ChainDigit.Address) (ys : Ends)
+theorem foldLaw (h : Hash) (q : ChainDigit.Address) (ys : PairWrite.Ends)
     (pos : d = LowerLeaf.plain l + i.val) :
     MarkLaw l h d (FoldAt q d ys) (foldStep h l i ys q) := by
   intro k s t X e hk turn p a

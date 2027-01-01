@@ -11,7 +11,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Stores.Owner (Height)
-open Signer (OwnerMenu)
 open Signer.OwnerTip (w read small)
 open Signer.MenuChain (load)
 open Attached.Route (height)
@@ -26,11 +25,11 @@ variable {h : Height} {s t z : MachineState} {A c : ℕ → ℕ}
 namespace Cache
 
 theorem RootQuery.cells (q : RootQuery L t z s f b n)
-    (owner : (OwnerMenu.args t f b n).owner.toNat = x.rowIndex)
-    (ptr : ∀ u, halvesAt x s u = Stores.Cached.ptr (OwnerMenu.args t f b n) t (bitIndex u).val) :
+    (owner : (Alias29.U2752.Signer.OwnerMenu.args t f b n).owner.toNat = x.rowIndex)
+    (ptr : ∀ u, halvesAt x s u = Stores.Cached.ptr (Alias29.U2752.Signer.OwnerMenu.args t f b n) t (bitIndex u).val) :
     HalfCells L x.rowIndex (halvesAt x s) ∧
     ∀ u, tipNode s (halvesAt x s u) =
-      tipNode z (Stores.Cached.ptr (OwnerMenu.args t f b n) t (bitIndex u).val) := by
+      tipNode z (Stores.Cached.ptr (Alias29.U2752.Signer.OwnerMenu.args t f b n) t (bitIndex u).val) := by
   constructor
   · intro u
     obtain ⟨o,k,own,mem,p,_⟩ := q.live (bitIndex u)
@@ -63,7 +62,7 @@ theorem OwnerView.rowsStart (view : OwnerView x A c L s) (eq : h = height x.p)
   obtain ⟨a,hist,ordinary,d₀,w₀,y,u,z₀,v,front⟩ := view.origins.history
   obtain ⟨t,Z,_,_,B,N,_,field,offer,_,_,_,kids,parent,_,q⟩ := view.tipSite eq
   let F := Stores.Owner.Heap.baseAt (h.count+x.rowIndex)
-  let g := OwnerMenu.args t F B N
+  let g := Alias29.U2752.Signer.OwnerMenu.args t F B N
   have name : g.owner = w x.rowIndex := by
     change w (read t (Stores.Owner.Heap.baseAt (h.count+x.rowIndex)+40)) = _
     rw [field,Nat.add_sub_cancel_left]

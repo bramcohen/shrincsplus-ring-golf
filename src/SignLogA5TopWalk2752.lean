@@ -16,8 +16,8 @@ private def walkImage : Image :=
   ⟨(((image.code.set 858 0).set 267 0).set 219 0),image.data⟩
 
 private theorem walkCode : HT3.WalkCode walkImage :=
-  ⟨CodeAt.of_take (by decide) (by decide) (by decide) rfl,
-   CodeAt.of_take (by decide) (by decide) (by decide) rfl⟩
+  ⟨ShrincsGolfCandidate.S2795.Machine.Base.CodeAt.of_take (by decide) (by decide) (by decide) rfl,
+   ShrincsGolfCandidate.S2795.Machine.Base.CodeAt.of_take (by decide) (by decide) (by decide) rfl⟩
 
 private theorem fetchWalk {s : MachineState} {op : Instruction} (read : fetch walkImage s = some op) :
     ¬ stop .ht2 s ∧ fetch image s = some op := by
@@ -33,7 +33,8 @@ private theorem fetchWalk {s : MachineState} {op : Instruction} (read : fetch wa
         rcases hit with rfl|rfl|rfl <;> rfl
       by_contra bad
       have fail := invalid i (by omega)
-      exact Option.noConfusion (read.symm.trans fail)
+      have badRead : some op = none := read.symm.trans fail
+      cases badRead
     obtain ⟨a,b,c⟩ := outside
     constructor
     · rintro (e|e|e) <;> unfold i at a b c <;> rw [e] at a b c
@@ -70,5 +71,7 @@ theorem topWalk (h : Hash) {s : MachineState} {r : ℕ}
   obtain ⟨steps,pre⟩ := transportWalk h run
   exact ⟨t,n,c,steps,pre,ordinaryTrace pre steps,ln,lc,out,fr⟩
 
+#print axioms walkCode
+#print axioms fetchWalk
 #print axioms topWalk
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

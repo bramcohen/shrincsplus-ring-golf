@@ -42,7 +42,6 @@ open Verifier.Reference.Selected (PlainRun Filled)
 variable {ys : PairWrite.Ends} {j k : ℕ} {Y : Fin 4 → PairWrite.Ends}
 open Attached.Route.LowerCall (parent Safe Preserved)
 open Stores.UpperOffer.Callback (drawn_iff)
-open Verifier (LayerFields Plain PairsEnd Absorb)
 open LowerLeaf (markAddr slot)
 variable {v : Draw.Entry (wireIndex l).val}
 
@@ -76,29 +75,29 @@ theorem KeptHead.fieldEq (head : KeptHead r)
   rw [head.markSource f k got j,moved.value,BitVec.ofNat_toNat,BitVec.setWidth_eq]
 
 theorem lowerIndex (l : Layer) (hj : j < (layer (wireIndex l).val).plain + 9) :
-    LayerFields.index (wireIndex l) j < 131 ∧
-    2 + LayerFields.index (wireIndex l) j = Plain.first (wireIndex l) + j := by
-  have geo : ∀ l : Layer, 2 ≤ Plain.first (wireIndex l) ∧
-      Plain.first (wireIndex l) + (layer (wireIndex l).val).plain + 9 ≤ 133 := by
+    Alias29.U2752.Verifier.LayerFields.index (wireIndex l) j < 131 ∧
+    2 + Alias29.U2752.Verifier.LayerFields.index (wireIndex l) j = Alias29.U2752.Verifier.Plain.first (wireIndex l) + j := by
+  have geo : ∀ l : Layer, 2 ≤ Alias29.U2752.Verifier.Plain.first (wireIndex l) ∧
+      Alias29.U2752.Verifier.Plain.first (wireIndex l) + (layer (wireIndex l).val).plain + 9 ≤ 133 := by
     intro m
     cases m <;> decide
   have lim := geo l
-  unfold LayerFields.index
+  unfold Alias29.U2752.Verifier.LayerFields.index
   omega
 
 theorem Retained.lowerMark (r : Retained x d w z s i) (l : Layer)
     (hj : j < (layer (wireIndex l).val).plain + 9) :
-    LayerFields.marks r.wire (wireIndex l) j = BitVec.ofNat 129 (readField r l j) := by
+    Alias29.U2752.Verifier.LayerFields.marks r.wire (wireIndex l) j = BitVec.ofNat 129 (readField r l j) := by
   obtain ⟨small,eq⟩ := lowerIndex l hj
-  rw [LayerFields.marks,dif_pos small,r.markField,eq] <;> rfl
+  rw [Alias29.U2752.Verifier.LayerFields.marks,dif_pos small,r.markField,eq] <;> rfl
 
 theorem Retained.lowerTip (r : Retained x d w z s i) (l : Layer) (c : Fin 9) :
-    PairsEnd.tip r.wire (wireIndex l) c = readField r l (Absorb.index (wireIndex l) c.val) := by
-  have hj : Absorb.index (wireIndex l) c.val < (layer (wireIndex l).val).plain + 9 := by
-    unfold Absorb.index
+    Alias29.U2752.Verifier.PairsEnd.tip r.wire (wireIndex l) c = readField r l (Alias29.U2752.Verifier.Absorb.index (wireIndex l) c.val) := by
+  have hj : Alias29.U2752.Verifier.Absorb.index (wireIndex l) c.val < (layer (wireIndex l).val).plain + 9 := by
+    unfold Alias29.U2752.Verifier.Absorb.index
     omega
   obtain ⟨small,eq⟩ := lowerIndex l hj
-  dsimp only [PairsEnd.tip]
+  dsimp only [Alias29.U2752.Verifier.PairsEnd.tip]
   rw [dif_pos small,r.markField,eq] <;> rfl
 
 #print axioms MarkRead.value

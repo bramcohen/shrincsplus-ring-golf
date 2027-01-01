@@ -165,14 +165,16 @@ theorem lastRows {s t : MachineState} {g : HT3.Loop.Layout} {m d n : Nat}
     exact TopBatch.word_read t 0x920f0
   constructor
   · intro arr i hi
-    rw [HT3.Root.left,TopCombine.lp,x29,TopCombine.addr,TopCombine.ptr,BitVec.add_zero,
+    rw [HT3.Root.left,TopCombine.lp,x29,TopCombine.addr,TopCombine.ptr,show (0 : Word) = 0#64 from rfl,BitVec.add_zero,
       show w (read t 0x920b0) + BitVec.ofNat 64 (4*i) = w (read t 0x920b0+4*i) from bv_ofNat_add _ _]
     rw [TopBatch.word_read]
     apply arr i
     change read t 0x920b0 + 4*i < read t 0x920b4
+    change read t 0x920b4 = g.d + 4*(survivors ys).length at used
+    rw [used,l]
     omega
   · intro arr i hi
-    rw [HT3.Root.right,TopCombine.rp,rs,TopCombine.addr,TopCombine.ptr,BitVec.add_zero,
+    rw [HT3.Root.right,TopCombine.rp,rs,TopCombine.addr,TopCombine.ptr,show (0 : Word) = 0#64 from rfl,BitVec.add_zero,
       show w (read t 0x920f0) + BitVec.ofNat 64 (4*i) = w (read t 0x920f0+4*i) from bv_ofNat_add _ _]
     rw [TopBatch.word_read]
     apply arr i

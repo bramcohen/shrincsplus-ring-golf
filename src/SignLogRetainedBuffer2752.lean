@@ -54,7 +54,7 @@ theorem KeptHead.bufferAt (head : KeptHead r) (l : Layer) :
     ∃ st calls, Builder x.h l (r.lowerStart l) st calls ∧
       LowerLeaf.All.Buffer l st (r.callback l) ∧
       (r.lowerStart l).getReg .x11 = Verifier.DrawEntry.tree r.a (wireIndex l) ∧
-      ((r.lowerStart l).getMem (chosen l)).toNat = row x.p l := by
+      ((r.lowerStart l).getMem (chosen l)).toNat = Attached.Route.row x.p l := by
   have stage := head.stageAt l
   obtain ⟨I,G,st,calls,build,shared,buf,tree,_⟩ := stage.archive
   refine ⟨st,calls,build,buf l,build.tree.symm.trans (shared.1.trans
@@ -66,7 +66,7 @@ theorem KeptHead.bufferAt (head : KeptHead r) (l : Layer) :
   exact Nat.mod_eq_of_lt (by omega)
 
 theorem selectedBound (p : Place) (l : Layer) :
-    row p l < LowerLeaf.count l ∧ row p l < 4096 := by
+    Attached.Route.row p l < LowerLeaf.count l ∧ Attached.Route.row p l < 4096 := by
   have bound := Attached.Route.row_bound p l
   have lim : Lower.limit (lower l) ≤ 992 := by cases l <;> decide
   rw [show LowerLeaf.count l = Lower.limit (lower l) by cases l <;> rfl]
@@ -77,7 +77,7 @@ def Retained.addressAt (r : Retained x d w z s i) (l : Layer) (j : ℕ) : ChainD
     Verifier.DrawEntry.leaf r.a (wireIndex l),j⟩
 
 theorem KeptHead.addressAt (head : KeptHead r) (l : Layer) (j : ℕ) :
-    r.addressAt l j = plainAddr l ((r.lowerStart l).getReg .x11) (row x.p l) j := by
+    r.addressAt l j = plainAddr l ((r.lowerStart l).getReg .x11) (Attached.Route.row x.p l) j := by
   obtain ⟨_,_,_,_,tree,_⟩ := head.bufferAt l
   rw [Retained.addressAt,plainAddr,r.leafAt l,tree]
   cases l <;> rfl

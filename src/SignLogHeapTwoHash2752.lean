@@ -118,7 +118,7 @@ theorem two_hash (c : Config) {n₁ n₂ : ℕ}
       obtain ⟨ec,et⟩ := ih (by omega) (by omega)
       have sc := step_congr (l := l) (I := I) (h₁ := h₁) (h₂ := h₂) ((succ l I h₁)^[m] c)
         (fun q m1 m2 => common q (queries_mem h₁ c (by omega) m1)
-          (queries_mem h₂ c (by omega) (by rw [ec] at m2; exact m2)))
+          (queries_mem h₂ c (m := m) b (by rw [ec] at m2; exact m2)))
       refine ⟨?_,?_⟩
       · rw [Function.iterate_succ_apply',Function.iterate_succ_apply',sc.2,ec]
       · rw [trail_add h₁ m 1,trail_add h₂ m 1,et]
@@ -135,4 +135,5 @@ theorem two_hash (c : Config) {n₁ n₂ : ℕ}
   obtain ⟨a,b⟩ := up n₁ le_rfl le_rfl
   exact ⟨rfl,b,a⟩
 
+#print axioms two_hash
 end Alias29.U2752.LogHeap.Logical.Traverse

@@ -101,7 +101,7 @@ theorem Entry.isolated (entry : Entry x d w l y u s) (launch : Launch x d w) (h 
     (which : p = baseAt x.p l ∨ p = chosenAt x.p l) :
     ∃ t n, SameCall h l s (start x.v p y l) t n ∧ n ≤ 5523 ∧
       CallSide l s t ∧ LogCap.HasCounts t ∧ ModelFields x p t := by
-  by_cases lower : l = .ht2
+  rcases Classical.em (l = .ht2) with lower | lower
   · subst l
     obtain ⟨t,n,c,call,lim,_,_,out,_⟩ := entry.topCall h which
     have low : ∀ q : Word, q.toNat < 0x18f0 → t.getMem q = (modelDecode x p).getMem q := by
@@ -137,7 +137,7 @@ theorem Entry.isolated (entry : Entry x d w l y u s) (launch : Launch x d w) (h 
     rw [mem 0x18f0 (by decide)]
     cases l with
     | ht2 => contradiction
-    | ht1 | ht0 => simp only [start,install_target,← ty,readTarget,BitVec.ofNat_toNat]
+    | ht1 | ht0 => simp only [start,install_target,← ty,readTarget,BitVec.ofNat_toNat,BitVec.setWidth_eq]
   · rw [mem 0x1908 (by decide)]
     cases l with
     | ht2 => contradiction

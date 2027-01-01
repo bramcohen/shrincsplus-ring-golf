@@ -66,7 +66,9 @@ theorem saveBounds (site : Site d j i n s) (hi : i < width d j) :
     split <;> omega
   change painted s (s.getReg .x20) q = s.getMem q
   unfold painted
-  split_ifs <;> first | rfl | (subst q; rw [BitVec.toNat_add] at up; omega)
+  split_ifs <;> first | rfl | (subst q; simp only [BitVec.toNat_add,
+    show (16 : Word).toNat = 16 by rfl, show (8 : Word).toNat = 8 by rfl,
+    show (0 : Word).toNat = 0 by rfl] at up; omega)
 
 structure ColumnInput (d j : ℕ) (s : MachineState) : Prop where
   pair : s.getReg .x31 = 0 → s.getReg .x3 = 131

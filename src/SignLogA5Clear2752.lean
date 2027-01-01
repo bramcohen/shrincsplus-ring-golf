@@ -19,7 +19,6 @@ set_option maxHeartbeats 2000000
 variable {s t : MachineState} {d : Nat}
 
 
-open Alias29.U2752.SignerLog.Scan.TargetStages (Packets)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Quiet good goodTrans)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (ownerStop)
 open Uniform2752.Digest (Place)
@@ -54,11 +53,12 @@ private theorem copyStorageWord (out : Row2.Output s t d) (hi : d ≤ 6)
 
 attribute [local irreducible] price
 
-theorem rowsTraced {p : Place} {v u : MachineState} {k : ℕ} (h : Hash) (lo : 4 ≤ d) (hi : d ≤ 6)
+-- SignLogOwnerDeepReplay2752.md
+theorem rowsTracedWithCopy {p : Place} {v u : MachineState} {k : ℕ} (h : Hash) (lo : 4 ≤ d) (hi : d ≤ 6)
     (pre : Metadata h s v k) (hdr : RowHeader v p) (rows : Stamped h v u (price d 44) (allowance 44 (price d 44)))
     (here : u.pc = pc 218) (out : Start d 1 u) (frame : Frame v u) :
     ∃ t, Charge h s t (price d 44) 32853187 ∧ AtClear d s t ∧ Row2.Output u t d ∧
-      ExtraFrame s t ∧ RowTrace h p d s t := by
+      ExtraFrame s t ∧ RowTrace h p d s t ∧ Quiet h u t (457+80*2^d) := by
   have r := pre.data
   have first := Quiet.ofSteps pre.steps pre.prefixRun
   obtain ⟨work,aligned,bound⟩ := out.short
@@ -74,7 +74,7 @@ theorem rowsTraced {p : Place} {v u : MachineState} {k : ℕ} (h : Hash) (lo : 4
   have low (a : Word) (la : 4192 ≤ a.toNat) (ua : a.toNat < 5552) :
       t.getMem a = v.getMem a :=
     (result.keep hi a (.inr (.inr (by omega)))).trans (frame a (by unfold Safe; omega))
-  refine ⟨t,path.weaken budget,⟨⟨result.pc,result.state,?_,result.owners,?_,?_,?_,u,result⟩,?_,?_,?_⟩,result,?_,?_⟩
+  refine ⟨t,path.weaken budget,⟨⟨result.pc,result.state,?_,result.owners,?_,?_,?_,u,result⟩,?_,?_,?_⟩,result,?_,?_,copy⟩
   · rw [result.keep hi 4376 (Or.inr (Or.inr (by decide))), out.height]
   · intro a ha
     exact (result.keep hi a (.inl ha)).trans ((frame a (safeRetryWord ha)).trans (r.retry a ha))
@@ -117,6 +117,16 @@ theorem rowsTraced {p : Place} {v u : MachineState} {k : ℕ} (h : Hash) (lo : 4
     exact ⟨_,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ beginPath trace) endPath,
       by omega⟩
 
+theorem rowsTraced {p : Place} {v u : MachineState} {k : ℕ} (h : Hash) (lo : 4 ≤ d) (hi : d ≤ 6)
+    (pre : Metadata h s v k) (hdr : RowHeader v p) (rows : Stamped h v u (price d 44) (allowance 44 (price d 44)))
+    (here : u.pc = pc 218) (out : Start d 1 u) (frame : Frame v u) :
+    ∃ t, Charge h s t (price d 44) 32853187 ∧ AtClear d s t ∧ Row2.Output u t d ∧
+      ExtraFrame s t ∧ RowTrace h p d s t := by
+  obtain ⟨t,path,clear,output,extra,trace,_⟩ :=
+    rowsTracedWithCopy h lo hi pre hdr rows here out frame
+  exact ⟨t,path,clear,output,extra,trace⟩
+
+#print axioms rowsTracedWithCopy
 #print axioms ExtraFrame.trans
 #print axioms rowsTraced
 end Alias29.U2752.Signer.Scan.RingRows.LogCharge
@@ -139,11 +149,10 @@ open Alias29.U2752.SignerLog.Scan.TargetStages (RingFields)
 open LogCharge (ExtraFrame RowTrace rowsTraced blocks_price)
 attribute [local irreducible] price
 
-open Alias29.U2752.SignerLog.Scan.TargetStages (Packets)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Quiet good goodTrans)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (ownerStop)
 open Uniform2752.Digest (Place)
-theorem clearTraced (h : Hash) {p : Place} (pos : (s.getMem 4320).toNat = Packets.pos p) {entry : MachineState} (l : Entry d s) (r : Entry d t)
+theorem clearTraced (h : Hash) {p : Place} (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p) {entry : MachineState} (l : Entry d s) (r : Entry d t)
     (lo : 4 ≤ d) (hi : d ≤ 6) (eq : SameInputs s t) (guard : t.getByte 5166 = s.getByte 5166)
     (seed : Seeded entry s) (other : Seeded entry t) (legal : Legal d s)
     (digit : (s.getByte (digitAt 45)).toNat ≤ 13) :
@@ -155,7 +164,7 @@ theorem clearTraced (h : Hash) {p : Place} (pos : (s.getMem 4320).toNat = Packet
   have common := Common.start eq guard seed other first.data second.data
   obtain ⟨x,y,rows,left,right,bounds⟩ := descendStamped h 44 (by decide) start next first.data.entry second.data.entry
     common (fun ne => (ne rfl).elim)
-  have pos2 : (t.getMem 4320).toNat = Packets.pos p := by rw [eq.packedPos,pos]
+  have pos2 : (t.getMem 4320).toNat = Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p := by rw [eq.packedPos,pos]
   rw [blocks_price first.data l.caps 44 le_rfl] at left right
   obtain ⟨u,lu,cu,ou,extra,physical⟩ := rowsTraced h lo hi first (installedHeader first.data pos) left rows.pc rows.l rows.frame
   obtain ⟨v,rv,cv,ov,otherFrame,trace⟩ := rowsTraced h lo hi second (installedHeader second.data pos2) right rows.other rows.r rows.frame'

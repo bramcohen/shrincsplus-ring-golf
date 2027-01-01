@@ -11,7 +11,6 @@ open Alias29.U2752.Signer.Scan
 open Attached (Layer treePC resultPC afterReveal)
 open Attached.Route (shift)
 open Uniform2752.Digest (Place)
-open Uniform2752.Reuse.Mask (Addr)
 open LowerLeaf (seedWords)
 open Issue (Prefix TracePrefix)
 set_option autoImplicit false
@@ -64,12 +63,12 @@ private theorem advanceCall (h : Hash) {m : MachineState} {prev : Layer}
   have go : ¬ stop l m := by
     rw [stop,pc]
     rcases next with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide
-  have prefix : Prefix image h (stop l) m t 4 :=
+  have preRun : Prefix image h (stop l) m t 4 :=
     PathWindow.reveal_prefix (fun _ hi => PathWindow.avoid hi l) here go steps
   have toTree : Attached.TreeCall l (shift l) m t := by
     rcases next with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> exact call
   obtain ⟨atPc,link,index,pad⟩ := toTree
-  refine ⟨t,⟨prefix,ordinaryTrace prefix (Direct.transport reveal_valid here steps),
+  refine ⟨t,⟨preRun,ordinaryTrace preRun (Direct.transport reveal_valid here steps),
     atPc,link,stack,tree.trans index.symm,?_,pad⟩,keep⟩
   rw [seed,seedWords,seedWords,keep 24 (by decide),keep 16 (by decide)]
 
@@ -95,7 +94,7 @@ theorem Entry.revealCall (entry : Entry x d w l y u s) (h : Hash) (lower : l ≠
   | ht0 => exact advanceCall h (prev := .ht1) rfl rfl (.inr ⟨rfl,rfl⟩) tree seed
 
 theorem SameCall.build {m : MachineState} (call : SameCall h l s m t n)
-    (entry : Entry x d w l y u s) (a : Addr) :
+    (entry : Entry x d w l y u s) (a : Uniform2752.Reuse.Mask.Addr) :
     ∃ b z qs I, Builder h l s b qs ∧ Builder h l t z qs ∧
       (∀ q ∈ qs, permitted a q) ∧ Shared l I b ∧ Shared l I z ∧
       ∃ i, Prefix image h (stop l) m z (n+(4+i)) ∧
@@ -105,6 +104,7 @@ theorem SameCall.build {m : MachineState} (call : SameCall h l s m t n)
   obtain ⟨i,path,tr,lim⟩ := right.path
   exact ⟨b,z,qs,I,left,right,allowed,lhs,rhs,i,call.path.trans path,call.trace.trans tr,lim⟩
 
+#print axioms advanceCall
 #print axioms ordinaryTrace
 #print axioms Entry.revealCall
 #print axioms SameCall.build

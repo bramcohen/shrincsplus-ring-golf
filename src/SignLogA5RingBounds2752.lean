@@ -38,9 +38,9 @@ theorem decoder45 {s : MachineState} (base : s.getReg .x2 = 0x18d0) (cs : FieldC
 end SignerLog.Scan.TargetStages.RingDigits
 
 namespace Signer.Scan.RingRows.Twin
-open Stores.RingMeta (digitAt Ordinary item read_digits)
+open Alias29.U2752.Signer.Scan.Stores.RingMeta (digitAt Ordinary item read_digits)
 open LogCharge (siblingTag)
-open Attached.Route.HeadTrail (guard_capacity mark_capacity_all)
+open Alias29.U2752.Signer.Scan.Attached.Route.HeadTrail (guard_capacity mark_capacity_all)
 open SignerLog.Scan.TargetStages (RingFields)
 variable {s t : MachineState} {d i : ℕ}
 

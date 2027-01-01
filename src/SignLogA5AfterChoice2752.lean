@@ -42,8 +42,8 @@ theorem frameAfterCounts (d : Counted z μ s) (initial : BeforeSeed z z)
   have ready : Seed.Ready z h t u := Seed.ready base pre.same h
   have here : SignerLog.Scan.CapBootRange.Inside s :=
     SignerLog.Scan.CapBootRange.start (by rw [d.pc]; decide)
-  have prefix := ((SignerLog.Scan.CapBootRange.ordinary here run).sound h).1
-  refine ⟨u,prefix.trans (seed_span pc base pre h).1,ready.pc,?_⟩
+  have pathRun := ((SignerLog.Scan.CapBootRange.ordinary here run).sound h).1
+  refine ⟨u,pathRun.trans (seed_span pc base pre h).1,ready.pc,?_⟩
   intro x lo hi
   exact (ready.high x (by omega)).trans (keep x (by omega))
 
@@ -55,11 +55,11 @@ theorem frameAfterChoice {input : ShrincsGolf.Input sub.sizes .sign} (h : Hash)
     SignerLog.Scan.legacy_initial input
   rw [same] at d
   obtain ⟨s,j,_,cap,_,run,_,_,counts,_,frame⟩ := selected_counts (input := input) d
-  obtain ⟨u,prefix,out,kept⟩ := frameAfterCounts counts (BeforeSeed.initial input) h
+  obtain ⟨u,pathRun,out,kept⟩ := frameAfterCounts counts (BeforeSeed.initial input) h
   have here : SignerLog.Scan.CapBootRange.Inside (tree.setPC 0x1018) :=
     SignerLog.Scan.CapBootRange.start (by change SignerLog.Scan.CapBootRange.body 0x1018 = true; decide)
   obtain ⟨first,_⟩ := (SignerLog.Scan.CapBootRange.ordinary here run).sound h
-  refine ⟨u,j,cap,first.trans prefix,out,?_⟩
+  refine ⟨u,j,cap,first.trans pathRun,out,?_⟩
   exact BankFrame.trans (fun x lo _ => frame x (.inr (by omega))) kept
 
 theorem banksAfterCounts (d : Counted z μ s) (initial : BeforeSeed z z)

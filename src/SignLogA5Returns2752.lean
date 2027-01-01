@@ -51,7 +51,7 @@ def Aligned (x : Paid) (l : Layer) (y : ℕ) (s t : MachineState) (qs : List Que
 theorem productOfReturns (entry : Entry x d w l y u s)
     (path : Prefix image x.h (stop l) s t i)
     (room : i + Retry.allowance x.p l ≤ reportSteps l)
-    (rep : Report retryExtra x.p l s t) (keep : Preserved s t) (top : BankFrom x.old t)
+    (rep : Report retryExtra x.p l s t) (keep : Attached.Route.LowerCall.Preserved s t) (top : BankFrom x.old t)
     (allowed : heapAllowed x.p l qs) (both : Aligned x l y s t qs) :
     ProductAt x l y s := by
   have tab := keep.counts entry.counts

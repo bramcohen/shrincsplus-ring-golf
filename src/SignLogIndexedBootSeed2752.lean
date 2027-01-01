@@ -75,7 +75,8 @@ theorem seed_span (pc : s.pc = 0x1154) (state : s.getReg .x2 = 0x18d0)
 
 theorem common_seed (z : MachineState) : common (seed z) := by
   refine ⟨?_,seed_row z⟩
-  simp only [seed,block,query_word 1 (by decide) _ (show 0 < 8*1 by decide)]
+  unfold SaltWire.seed SaltWire.block
+  rw [query_word 1 (by decide) _ (show 0 < 8*1 by decide)]
   change (2 : Word) ≠ 3
   decide
 

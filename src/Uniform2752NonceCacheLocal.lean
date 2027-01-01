@@ -61,6 +61,7 @@ namespace SignedRow
 variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (rows : Member F T a D R → SignedRow V) (Q : ℕ)
+variable [MemberTab (Member F T a D R) D]
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
 

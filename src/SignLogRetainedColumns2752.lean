@@ -42,7 +42,6 @@ open Verifier.Reference.Selected (PlainRun Filled)
 variable {ys : PairWrite.Ends} {j k : ℕ} {Y : Fin 4 → PairWrite.Ends}
 open Attached.Route.LowerCall (parent Safe Preserved)
 open Stores.UpperOffer.Callback (drawn_iff)
-open Verifier (LayerFields Plain PairsEnd Absorb)
 open LowerLeaf (markAddr slot)
 variable {v : Draw.Entry (wireIndex l).val}
 
@@ -71,7 +70,7 @@ theorem KeptHead.lowerColumns (head : KeptHead r)
     have field := head.fieldEq f k got c cell
     obtain ⟨start,len⟩ := got.lowerStart c
     rw [len] at run
-    rw [Plain.start,Plain.digit,dif_pos hj,dif_pos hj,r.lowerMark l (by omega)]
+    rw [Alias29.U2752.Verifier.Plain.start,Alias29.U2752.Verifier.Plain.digit,dif_pos hj,dif_pos hj,r.lowerMark l (by omega)]
     change PlainRun x.h (r.addressAt l j) ((layer (wireIndex l).val).start v.word c)
       (v.word c) (BitVec.ofNat 129 (readField r l c.val)) (Y (wireIndex l) j)
     rw [start,field]

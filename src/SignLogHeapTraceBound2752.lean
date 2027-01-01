@@ -40,7 +40,7 @@ theorem freeSlots_pos (ha : 2 ≤ H.active) (hc : H.active < count l)
 theorem extraH_length (hd tr : Word) (a : BitVec 256) : (extraH l hd tr a).length ≤ 1 := by
   cases l <;> simp [extraH]
 
-theorem trace_step (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
+theorem trace_step {c : Config} (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
     (queries l I h c).length + 2 * freeSlots l (succ l I h c).H ≤ 2 * freeSlots l c.H ∨
       ((succ l I h c).phase = .stopped ∧ (succ l I h c).H = c.H ∧
         (queries l I h c).length = 1 ∧ 1 ≤ freeSlots l c.H ∧ c.H.active ≠ 1) := by
@@ -55,7 +55,7 @@ theorem trace_step (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
     left
     have ta := TipAt.of_case pr.1 pr.2.1 pr.2.2
     have act := pr.1.active
-    have c2 : 2 ≤ H.active := by have := ta.tip; have := count_four l; omega
+    have c2 : 2 ≤ H.active := by have tip : count l / 2 ≤ H.active := ta.tip; have := count_four l; omega
     have fs := freeSlots_insert (l := l) (H' := H.tipped l (tipAnswerH l I h H)
         (firstTwin H.top.recs ((tipAnswerH l I h H).extractLsb' 0 64)
           (Signer.Scan.Attached.Route.LowerCall.Tip.high l (tipAnswerH l I h H)))) c2 act.2 ta.room
@@ -145,7 +145,7 @@ theorem trace_le {Inv : Heap → Ledger → Prop} (B : Books l Inv)
         · exact absurd st nd
       obtain ⟨_,t,rt⟩ := D i (by omega)
       rw [trail_succ,List.length_append,Function.iterate_succ_apply']
-      rcases trace_step (h := h) rt.1.1 nd with st | ⟨st,eh,q1,f1,a1⟩
+      rcases trace_step (h := h) (c := (succ l I h)^[i] c) rt.1.1 nd with st | ⟨st,eh,q1,f1,a1⟩
       · left; omega
       · right
         rw [eh,q1]
@@ -154,4 +154,6 @@ theorem trace_le {Inv : Heap → Ledger → Prop} (B : Books l Inv)
   · refine ⟨by split_ifs <;> omega,by omega⟩
   · refine ⟨by rw [if_neg a1]; omega,by omega⟩
 
+#print axioms trace_step
+#print axioms trace_le
 end Alias29.U2752.LogHeap.Logical.Traverse

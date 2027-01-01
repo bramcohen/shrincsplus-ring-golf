@@ -127,8 +127,8 @@ private theorem cutAt {s : MachineState} {f : Stage} {k : ℕ}
     ∃ t, Dry h s t (k-45) ∧ t.pc = 0x8ce8 ∧ t.getReg .x2 = s.getReg .x2 ∧
       LowerFrame s t ∧ countFrame s t ∧ Kept s t := by
   cases cut with
-  | handler stage pc =>
-    subst stage
+  | handler _ pc =>
+    rw [owner] at pc
     exact ⟨s,Dry.refl,pc,rfl,⟨fun _ _ => rfl,fun _ _ => rfl⟩,fun _ _ => rfl,fun _ _ => rfl⟩
   | zero r pc zero =>
     obtain ⟨l,same⟩ := ownerHeight r owner
@@ -140,6 +140,8 @@ private theorem cutAt {s : MachineState} {f : Stage} {k : ℕ}
       (r.returns pc four base link)
     have last := dryMiss miss_code branch_code l (returned r s) h same rfl
     exact ⟨_,beginPath.trans last,rfl,rfl,⟨fun _ _ => rfl,fun _ _ => rfl⟩,fun _ _ => rfl,fun _ _ => rfl⟩
+
+#print axioms cutAt
 
 theorem ownerCutKept (h : Hash) (s : MachineState) (k : ℕ) (cut : RetryCut s .owner k) :
     ∃ t, Prefix image h ownerStop s t (k-45) ∧

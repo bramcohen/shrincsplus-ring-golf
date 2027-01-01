@@ -1,5 +1,6 @@
-import Uniform2754HighSourceOrbitFirstPhysical
 import Uniform2754HighSourceOrbitFirstNumeric
+import Uniform2754HighSourceOrbitFirstEvent
+import Uniform2754HighSourceOrbitFirstPhysical
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits
 open Finset Contacts Cover Batch
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
@@ -18,16 +19,6 @@ theorem subLimit (lo : 29 ≤ n) (hi : n ≤ 73) (l : 12 ≤ t) (u : t < 46)
   simp only [eq,sum_empty,need,Wave.residual,Nat.add_zero,if_neg (ne_of_lt u),
     show size 0=1 by decide,mul_one] at c
   omega
-
-def lengthEvent (j : ℕ) (i : Fin 63) : Occurrence := fun k n a r =>
-  let g := (i.val+1:ℤ)
-  let f := firstFrame k r j
-  let p := Event.tapes k a
-  shortBranch j k n a r ∧
-  g ≤ gapLimit n (j+12) ∧
-  g.toNat ≤ Wave.window n (firstU n) (46-(j+12)) g.toNat ∧
-  ∃ y xs ys, Split f p (j+1) y g xs ys ∧ xs.length + ys.length ≤ n+2 ∧
-    subQuote n (j+1) g f p y
 
 theorem byLength {j : ℕ} {k : Fin 3} {a : Bucket n} {r : Ticket}
     (lo : 29 ≤ n) (hi : n ≤ 73) (early : j < 26) (e : shortBranch j k n a r) :

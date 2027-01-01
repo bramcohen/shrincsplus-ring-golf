@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -70,7 +70,7 @@ theorem Directory.tip (dir : Directory A c s t) (f : Descriptors h p s t)
     (book : Book A c L s t) (la : OfferAt p s)
     {oracle : Hash} {len : ℕ} (walk : OwnerWalk oracle p s t u v len)
     (leaf : h.count ≤ j) (hi : j < 2*h.count) (l : AtTip h c s j) (r : AtTip h c t j)
-    (out : Append.Extended oracle M s t u v h.tip (baseAt j) (A j) (c j)) :
+    (out : Append.Extended oracle M s t u v h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j)) :
     Directory A (bump c j 1) u v := by
   have := width h
   obtain ⟨_,_,one,two,_⟩ := out.calls
@@ -81,7 +81,7 @@ theorem Directory.tip (dir : Directory A c s t) (f : Descriptors h p s t)
     (fun _ hj => r.reads book.right leaf hi two hj)
 
 theorem Directory.scan (dir : Directory A c s t) (layout : Layout h A c s)
-    (hi : j < 128) (l : Lazy.Change (Deep.linked h s) u j) (r : Lazy.Change (Deep.linked h t) v j) :
+    (hi : j < 128) (l : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Change (Deep.linked h s) u j) (r : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Change (Deep.linked h t) v j) :
     Directory A c u v := by
   have size : 3 < h.count := by cases h <;> decide
   exact dir.high layout (fun k child =>

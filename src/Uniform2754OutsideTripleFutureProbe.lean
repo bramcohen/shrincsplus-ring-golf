@@ -1,4 +1,4 @@
-import Uniform2754OutsideTripleFutureTable
+import Uniform2754OutsideStoredFutureTable
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Future
 open Finset Contacts Batch _root_.Short2755.Primary.RootGame.Alias29.Geometry
 open _root_.Alias29.Digest (Ticket)

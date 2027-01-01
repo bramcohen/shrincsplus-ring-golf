@@ -43,8 +43,8 @@ theorem cross_sources (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0)
   obtain ⟨x,qs,_,_,a,b,_,len,_,_,_,c⟩ := Leaf.build_prefix h rpc rsp
   obtain ⟨x',_,_,_,d,e,_,_,_,_,_,j⟩ := Leaf.build_prefix g rpc rsp
   have ok := (LowerLeaf.installedQueries (.leaf p) rpc rpc rsp rsp rfl rfl b b len len).2
-  have end₁ : stop l x := .inr (.inr (c.pc.trans (by rfl)))
-  have end₂ : stop l x' := .inr (.inr (j.pc.trans (by rfl)))
+  have end₁ : SignerLog.Scan.TargetStages.stop l x := .inr (.inr (c.pc.trans (by rfl)))
+  have end₂ : SignerLog.Scan.TargetStages.stop l x' := .inr (.inr (j.pc.trans (by rfl)))
   have eq := (complete_unique a b (.inl end₁) d e (.inl end₂)
     (fun q mem _ => agree q (ok q mem))).1
   subst x'

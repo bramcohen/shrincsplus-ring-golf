@@ -7,7 +7,6 @@ open Alias29.U2752.Signer.Scan
 open Stores.Owner (Height)
 open Reveal.Opening (Row)
 open Signer.MenuChain (load)
-open Signer (MenuMiss)
 open Uniform2752.Digest (Place)
 set_option autoImplicit false
 set_option maxRecDepth 22000
@@ -23,12 +22,12 @@ def belowHalf (s : MachineState) (P : Bool → Word) (b : Bool) :=
   Row.quarter.child s (P b)
 
 structure Levels (q : Hash) (H : Word) (o : ℕ) (a s : MachineState) (P : Bool → Word) : Prop where
-  upper : ∀ b : Bool, Loaded q H (MenuMiss.parent o b.toNat) (MenuMiss.degree a 0) 0 s (P b)
+  upper : ∀ b : Bool, Loaded q H (Alias29.U2752.Signer.MenuMiss.parent o b.toNat) (Alias29.U2752.Signer.MenuMiss.degree a 0) 0 s (P b)
     (load s (belowHalf s P b false)) (load s (belowHalf s P b true))
   lower : ∀ b c : Bool, ∃ n : Fin 5,
     let ptr := belowHalf s P b c
-    let R := MenuMiss.row o b.toNat c.toNat
-    Loaded q H (MenuMiss.serial o b.toNat c.toNat) (MenuMiss.degree a 1) n.val s ptr
+    let R := Alias29.U2752.Signer.MenuMiss.row o b.toNat c.toNat
+    Loaded q H (Alias29.U2752.Signer.MenuMiss.serial o b.toNat c.toNat) (Alias29.U2752.Signer.MenuMiss.degree a 1) n.val s ptr
       (load a R) (load a (R+32)) ∧ (s.getWord32 (ptr+48)).toNat = n.val
 
 variable {h : Height} {L : Finset (Slot h)} {q : Hash} {p : Place} {H : Word}

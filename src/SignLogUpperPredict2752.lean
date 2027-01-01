@@ -84,7 +84,7 @@ theorem Predicts.reach (P : Predicts l I h o f A) (a : Entry l I c s) (front : A
 
 theorem Predicts.search (P : Predicts l I h o f A) (a : Entry l I c s) (front : A c (x::xs)) :
     ∃ z t k, A z (x::xs) ∧ z.phase = .stopped ∧ RootHit l I z.H t ∧ Links l z.H ∧
-      Prefix SignerLog.image h (stop l) s t k ∧ Transfer s t ∧
+      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧ Transfer s t ∧
       t.getMem 0x18f8 = s.getMem 0x18f8 ∧ t.getMem 0xb2008 = s.getMem 0xb2008 ∧
       k + potential l z.H ≤ potential l c.H + 58 := by
   let D := detPhases (I := I) (h := h) (Offer := RootHit l I) (books_true l) (fun _ _ z => z)

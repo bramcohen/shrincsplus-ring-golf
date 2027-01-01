@@ -9,7 +9,6 @@ open Signer.Scan.Attached (Layer)
 open SignerLog.Scan.TargetStages (stop permitted)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
 open SignerLog.Leaf (Invariant relink)
-open Uniform2752.Reuse.Mask (Addr)
 open All
 set_option autoImplicit false
 set_option maxRecDepth 20000
@@ -39,7 +38,7 @@ def Logged (l : Layer) (h : Hash) (r : Word) (s t : MachineState) (xs : List Que
   Invariant l t ∧ ∃ i, Prefix SignerLog.image h (stop l) (relink r s) (relink r t) i ∧
     TracePrefix h (stop l) (relink r s) (relink r t) i xs
 
-def Twin (l : Layer) (h : Hash) (a : Addr) (r z : Word)
+def Twin (l : Layer) (h : Hash) (a : Uniform2752.Reuse.Mask.Addr) (r z : Word)
     (s t v w : MachineState) (b : ℕ) : Prop :=
   ∃ xs : List Query, xs.length = b ∧ (∀ q ∈ xs, permitted a q) ∧
     Logged l h r s t xs ∧ Logged l h z v w xs
@@ -61,11 +60,11 @@ theorem Logged.trans (p : Logged l h r s t xs) (q : Logged l h r t u ys) :
   obtain ⟨inv,j,c,d⟩ := q
   exact ⟨inv,i+j,a.trans c,b.trans d⟩
 
-theorem Twin.ends {a : Addr} (p : Twin l h a r z s t v w b) : Invariant l t ∧ Invariant l w := by
+theorem Twin.ends {a : Uniform2752.Reuse.Mask.Addr} (p : Twin l h a r z s t v w b) : Invariant l t ∧ Invariant l w := by
   obtain ⟨_,_,_,left,right⟩ := p
   exact ⟨left.1,right.1⟩
 
-theorem Twin.trans {a : Addr} {m : MachineState}
+theorem Twin.trans {a : Uniform2752.Reuse.Mask.Addr} {m : MachineState}
     (p : Twin l h a r z s t v w b) (q : Twin l h a r z t u w m c) :
     Twin l h a r z s u v m (b+c) := by
   obtain ⟨x,lx,px,f,g⟩ := p
@@ -73,7 +72,7 @@ theorem Twin.trans {a : Addr} {m : MachineState}
   exact ⟨x ++ y,by rw [List.length_append,lx,ly],
     fun k hk => (List.mem_append.mp hk).elim (px k) (py k),f.trans i,g.trans j⟩
 
-theorem chainQueries (a : Addr) (r z : Word) {f1 f2 : Word} {n : Nat}
+theorem chainQueries (a : Uniform2752.Reuse.Mask.Addr) (r z : Word) {f1 f2 : Word} {n : Nat}
     {s1 s2 t1 t2 : MachineState} (a1 : AtChain l s1 f1 n d) (a2 : AtChain l s2 f2 n d)
     (c1 : Chain l h f1 n d s1 t1) (c2 : Chain l h f2 n d s2 t2)
     (hd : d < chains l) (A : CAgree n d s1 s2) (left : Invariant l s1) (right : Invariant l s2) :
@@ -111,7 +110,7 @@ theorem chainQueries (a : Addr) (r z : Word) {f1 f2 : Word} {n : Nat}
   have ly : Logged l h z s2 v2 xs := y.trans (ys := xs) ⟨iw,_,pw,tw⟩
   exact ⟨xs,len,ok,lx.complete left c1.run len,ly.complete right c2.run len⟩
 
-theorem viaQueries (a : Addr) (r z : Word) {f1 f2 : Word} {n : Nat}
+theorem viaQueries (a : Uniform2752.Reuse.Mask.Addr) (r z : Word) {f1 f2 : Word} {n : Nat}
     (p1 : Via l h f1 n d s t) (hn : n ≤ 25) (p2 : Via l h f2 n d v w)
     (a1 : AtChain l s f1 n d) (a2 : AtChain l v f2 n d) (A : CAgree n d s v)
     (left : Invariant l s) (right : Invariant l v) :
@@ -127,7 +126,7 @@ theorem viaQueries (a : Addr) (r z : Word) {f1 f2 : Word} {n : Nat}
     rw [show chains l - d = (chains l - (d+1))+1 by omega,Nat.mul_succ,Nat.add_comm]
     exact pre.trans tail
 
-theorem resultQueries (a : Addr) (r z : Word)
+theorem resultQueries (a : Uniform2752.Reuse.Mask.Addr) (r z : Word)
     (q1 : ResultLeaf l h s t seed tree g j) (q2 : ResultLeaf l h v w seed tree g j)
     (left : Invariant l s) (right : Invariant l v) :
     Twin l h a r z s t v w (loopCalls l) := by
@@ -160,7 +159,7 @@ theorem resultQueries (a : Addr) (r z : Word)
   have size : xs.length = loopCalls l := len
   exact ⟨xs,size,ok,(x.trans f).complete left q1.run size,(y.trans g').complete right q2.run size⟩
 
-theorem batchQueries (a : Addr) (r z : Word)
+theorem batchQueries (a : Uniform2752.Reuse.Mask.Addr) (r z : Word)
     (q1 : Batch l h seed tree g j s t) (q2 : Batch l h seed tree g j v w)
     (left : Invariant l s) (right : Invariant l v) :
     Twin l h a r z s t v w (loopCalls l * (size l g - j)) := by

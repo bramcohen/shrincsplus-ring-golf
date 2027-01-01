@@ -254,7 +254,7 @@ theorem trail_pairs (p : Place) (r : RootHit l I H t) (lk : Links l H) :
         then (chain l p t i).1 else (chain l p t i).2)
     rw [hb]
     unfold Signer.Scan.Lower.chosen
-    beta_reduce
+    unfold pairsOf
     rw [hi']
   · intro i hi
     have e := ent _ (Nat.sub_le _ (i+1))
@@ -266,4 +266,5 @@ theorem trail_pairs (p : Place) (r : RootHit l I H t) (lk : Links l H) :
 theorem trail_of_links (p : Place) (r : RootHit l I H t) (lk : Links l H) :
     ∃ pairs, Trail p l pairs t := ⟨_,trail_pairs p r lk⟩
 
+#print axioms trail_pairs
 end Alias29.U2752.LogHeap.Logical

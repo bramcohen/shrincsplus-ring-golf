@@ -11,7 +11,6 @@ set_option maxHeartbeats 2400000
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open Alias29.U2752.Signer.Scan
 open Uniform2752.CountScreen hiding row
-open Verifier (Plain LayerFields Absorb PairsEnd DrawEntry)
 open Verifier.Reference.Selected (PlainRun Filled Columns tipPacket)
 variable {x : Paid} {d w z s i a t : MachineState} {r : Retained x d w z s i}
   {v : Draw.Entry 3} {j : ℕ}
@@ -32,26 +31,26 @@ theorem DrawRead.topStart (got : DrawRead r 3 (r.pair 3) v) (c : Fin ((layer 3).
   omega
 
 theorem Retained.topMark (r : Retained x d w z s i) (hj : j < 13) :
-    LayerFields.marks r.wire 3 j = BitVec.ofNat 129 (r.fieldAt (112+j)) := by
-  have idx : LayerFields.index 3 j = 110+j := rfl
-  have lt : LayerFields.index 3 j < 131 := by omega
-  rw [LayerFields.marks,dif_pos lt,r.markField]
-  change BitVec.ofNat 129 (r.fieldAt (2+LayerFields.index 3 j)) = _
-  rw [show 2+LayerFields.index 3 j = 112+j by omega]
+    Alias29.U2752.Verifier.LayerFields.marks r.wire 3 j = BitVec.ofNat 129 (r.fieldAt (112+j)) := by
+  have idx : Alias29.U2752.Verifier.LayerFields.index 3 j = 110+j := rfl
+  have lt : Alias29.U2752.Verifier.LayerFields.index 3 j < 131 := by omega
+  rw [Alias29.U2752.Verifier.LayerFields.marks,dif_pos lt,r.markField]
+  change BitVec.ofNat 129 (r.fieldAt (2+Alias29.U2752.Verifier.LayerFields.index 3 j)) = _
+  rw [show 2+Alias29.U2752.Verifier.LayerFields.index 3 j = 112+j by omega]
 
 theorem Retained.topLast (r : Retained x d w z s i) :
     r.wire.lastTip.val = r.fieldAt 133 := rfl
 
 theorem Retained.topAbsorb (r : Retained x d w z s i) (c : Fin 9) :
-    PairsEnd.tip r.wire 3 c = r.fieldAt (112+Absorb.index 3 c.val) := by
-  have col : Absorb.index 3 c.val = 13+c.val := rfl
-  have idx : LayerFields.index 3 (Absorb.index 3 c.val) = 110+Absorb.index 3 c.val := rfl
-  dsimp only [PairsEnd.tip]
+    Alias29.U2752.Verifier.PairsEnd.tip r.wire 3 c = r.fieldAt (112+Alias29.U2752.Verifier.Absorb.index 3 c.val) := by
+  have col : Alias29.U2752.Verifier.Absorb.index 3 c.val = 13+c.val := rfl
+  have idx : Alias29.U2752.Verifier.LayerFields.index 3 (Alias29.U2752.Verifier.Absorb.index 3 c.val) = 110+Alias29.U2752.Verifier.Absorb.index 3 c.val := rfl
+  dsimp only [Alias29.U2752.Verifier.PairsEnd.tip]
   split
   · rw [r.markField]
-    change r.fieldAt (2+LayerFields.index 3 (Absorb.index 3 c.val)) = _
-    rw [show 2+LayerFields.index 3 (Absorb.index 3 c.val) = 112+Absorb.index 3 c.val by omega]
-  · rw [r.topLast,show 112+Absorb.index 3 c.val = 133 by omega]
+    change r.fieldAt (2+Alias29.U2752.Verifier.LayerFields.index 3 (Alias29.U2752.Verifier.Absorb.index 3 c.val)) = _
+    rw [show 2+Alias29.U2752.Verifier.LayerFields.index 3 (Alias29.U2752.Verifier.Absorb.index 3 c.val) = 112+Alias29.U2752.Verifier.Absorb.index 3 c.val by omega]
+  · rw [r.topLast,show 112+Alias29.U2752.Verifier.Absorb.index 3 c.val = 133 by omega]
 
 theorem TopRun.field (run : TopRun x d a t) (paid : PaidKept x) (head : KeptHead r)
     (got : DrawRead r 3 (r.pair 3) v) (c : Fin ((layer 3).plain+9)) :

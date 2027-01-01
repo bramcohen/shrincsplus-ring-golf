@@ -26,12 +26,12 @@ theorem initial_stored (input : ShrincsGolf.Input legacy2752.sizes .sign) (k : F
       (by rw [base]; omega) (by rw [base,len]; decide)
   apply PathWire.stored_zero
   intro j _
-  have pos : (addr (slot j)).toNat = 0x70000 + 24*(144+(slot j).val) := by
-    rw [addr,HT3.word,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
-  have next : (addr (slot j)+8).toNat = (addr (slot j)).toNat + 8 := by
+  have pos : (PathWire.addr (slot j)).toNat = 0x70000 + 24*(144+(slot j).val) := by
+    rw [PathWire.addr,HT3.word,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
+  have next : (PathWire.addr (slot j)+8).toNat = (PathWire.addr (slot j)).toNat + 8 := by
     rw [BitVec.toNat_add,show (8 : Word).toNat = 8 from rfl,Nat.mod_eq_of_lt (by omega)]
-  exact Prod.ext (empty (addr (slot j)) (by omega) (by omega))
-    (empty (addr (slot j)+8) (by omega) (by omega))
+  exact Prod.ext (empty (PathWire.addr (slot j)) (by omega) (by omega))
+    (empty (PathWire.addr (slot j)+8) (by omega) (by omega))
 
 theorem startup_slots (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (span : Span (initialState legacy2752 .sign input) v)

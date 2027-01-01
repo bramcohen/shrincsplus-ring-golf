@@ -47,7 +47,7 @@ theorem Returned.of_top_back {sk : SecretKey} {m : Message} {h : Hash}
   refine ⟨back.pc,hit,chosen,pair,log,words,span,
     n,calls h (root scanFull sk),price,path,trace,?_⟩
   intro q hq
-  exact footprint_of_qall _ _ (root_common sk) q (calls_subset_footprint h _ _ hq)
+  exact SignerLog.Scan.TargetStages.root_calls_common h sk q hq
 
 #print axioms packed_of_top_back
 #print axioms Returned.of_top_back

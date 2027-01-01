@@ -31,7 +31,7 @@ theorem unpack_calls (kg sg : Image) (input : ShrincsGolf.Input size .verify) (h
   obtain ⟨s,st,loc,_,mem⟩ := Locate.advance pc out g
   have frame := pre.keep mem
   have inp := frame.inputs (loaded .verify input valid.1).inputs
-  have bank := frame.tables (tables kg sg input)
+  have bank := frame.tables (Alias29.U2752.Verifier.tables kg sg input)
   obtain ⟨t,post⟩ := execute loc frame.digest (fromLoader frame)
   refine ⟨s,t,frame,post,VerifyDigest.retain inp ?_,bank.keep ?_,
     run.trans ((steps_calls h st).trans (steps_calls h post.run))⟩

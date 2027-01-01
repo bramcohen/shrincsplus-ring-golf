@@ -18,7 +18,7 @@ variable {s t : MachineState} {sk : SecretKey} {h : Hash}
 def BootZero (s : MachineState) : Prop :=
   ∀ a : Word, 0x800000 ≤ a.toNat → a.toNat < 0x806a50 → s.getMem a = 0
 
-theorem BootZero.initial (sub : Submission) (input : Input sub.sizes .sign)
+theorem BootZero.initial (sub : Submission) (input : ShrincsGolf.Input sub.sizes .sign)
     (hk : sub.layout.secretKey = 0) (hm : sub.layout.message = 48)
     (base : 0x806a50 ≤ Riscv.dataBase (sub.image .sign))
     (data : Riscv.dataBase (sub.image .sign) + (sub.image .sign).data.length + 8 < 2^64) :
@@ -37,7 +37,7 @@ theorem BootZero.lower (z : BootZero s) : LowerBank .ht0 s := by
     apply z
     all_goals
       rw [LowerLeaf.mark_nat .ht0 lt p hp]
-      rw [show LowerLeaf.bufferBase .ht0 = 0x800000 from rfl]
+      rw [show LowerLeaf.buf .ht0 = 0x800000 from rfl]
       omega
   have zero := eq 0 (by decide)
   rw [add_zero] at zero

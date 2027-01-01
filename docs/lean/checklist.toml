@@ -1,0 +1,1822 @@
+# Closed Lean theorem checklist for Alias29.U2752.images2752
+# Leaf-only model (Stage ii-v3, ready for main):
+#   - Units of work are [[leaf]] entries (est_days in (0, 1.0], days_reported <= 1.0).
+#   - [[group]] entries are pure groupings (NO sha, job, owner, auditor, verdict).
+#     A group is checked automatically when all its descendant leaves are checked.
+#   - Real Lean glue assembling a group is its own leaf (<GROUP>.ASM).
+#   - Premise references are leaf IDs ONLY (closed DAG over leaves + Mathlib + frozen ShrincsGolf defs).
+#   - Checked leaf iff written (sha != "") AND VM-built (job != "", rc 0, no sorryAx)
+#     AND independently audited (auditor != "" && auditor != owner && verdict == "SOUND").
+#   - A leaf counts as written only when its own obligations are proved; any open premise
+#     is listed as a separate leaf. Splits/additions go through primary only.
+
+[meta]
+version = "stage-ii-v3"
+root = "CERT"
+base_commit = "392d492523"
+auditors = ["opus-b1", "opus-g1", "opus-e1", "neon-3"]
+
+# ============================================================================
+# GATES (separate short list with measured pass/fail criteria)
+# ============================================================================
+
+[[gate]]
+id = "GATE.size"
+criterion = "Packaged submission tarball <= 33,554,432 B (32.000 MiB)"
+measured = "neon-3 full-scope central 34.99 MiB at 7d3387c6bf (+2.99 MiB); TrimBlockTree cf50b76c7c (-1.38 MB raw, -510 mods) pending full-scope measurement"
+owner = "neon-3"
+status = "FAIL"
+
+[[gate]]
+id = "GATE.files"
+criterion = "Packaged submission file count <= 1,000 files"
+measured = "493 / 1,000 entries on int3 (pack2752 v4)"
+owner = "neon-3"
+status = "PASS"
+
+[[gate]]
+id = "GATE.time"
+criterion = "Full clean Linux build <= 34,500 s wall on 2 CPUs (budget under 36,000 s cap)"
+measured = "Full clean assembly build pending"
+owner = "primary"
+status = "PENDING"
+
+[[gate]]
+id = "GATE.memory"
+criterion = "Peak <= 24 GiB for whole build with lake running 2 jobs (each module <= 11 GiB on Linux)"
+measured = "Per-module split and full-scope peak pending"
+owner = "primary"
+status = "PENDING"
+
+[[gate]]
+id = "GATE.axioms"
+criterion = "Zero sorryAx, zero forbidden keywords (incl. comments), only standard axioms (propext, Classical.choice, Quot.sound), and skipKernelTC verified off at packaging"
+measured = "Checked per-branch; final full-closure and packaging skipKernelTC audit pending"
+owner = "opus-b1"
+status = "PENDING"
+
+# ============================================================================
+# GROUPS (pure groupings — zero work fields; checked iff all descendant leaves checked)
+# ============================================================================
+
+[[group]]
+id = "CERT"
+title = "ShrincsGolf.Certificate Alias29.U2752.images2752 (8 fields + assembly)"
+children = ["CERT.1", "CERT.2", "CERT.3", "CERT.4", "CERT.5", "CERT.6", "CERT.7", "CERT.8", "CERT.ASM"]
+
+[[group]]
+id = "CERT.2"
+title = "Certificate.completeness (SignLogCompleteRows2752)"
+children = ["CERT.2.1", "CERT.2.2", "CERT.2.3", "CERT.2.4", "CERT.2.5", "CERT.2.ASM"]
+
+[[group]]
+id = "CERT.2.3"
+title = "Issued signing and verification agreement (SignLogComplete2752)"
+children = ["CERT.2.3.1", "CERT.2.3.2", "CERT.2.3.3"]
+
+[[group]]
+id = "CERT.3"
+title = "Certificate.compressionBudgets (SignAdaptiveMoment)"
+children = ["CERT.3.1", "CERT.3.2", "CERT.3.ASM"]
+
+[[group]]
+id = "CERT.3.1"
+title = "Keygen compression moment (KeygenAdaptiveMoment)"
+children = ["CERT.3.1.1", "CERT.3.1.2"]
+
+[[group]]
+id = "CERT.3.2"
+title = "Sign compression moment (neon-1 moment78, census 7.8)"
+children = [
+  "CERT.3.2.1", "CERT.3.2.2", "CERT.3.2.3", "CERT.3.2.4", "CERT.3.2.5",
+  "CERT.3.2.6", "CERT.3.2.7", "CERT.3.2.T", "CERT.3.2.8", "CERT.3.2.9", "CERT.3.2.ASM",
+]
+
+[[group]]
+id = "CERT.3.2.6"
+title = "hfresh_w fresh quote bound (sheet15Flow bridge + hstage0..3, census 7.8.5.5.1-4 + 7.8.7)"
+children = ["CERT.3.2.6.0", "CERT.3.2.6.1", "CERT.3.2.6.2", "CERT.3.2.6.3", "CERT.3.2.6.4"]
+
+[[group]]
+id = "CERT.7"
+title = "Certificate.security (Uniform2752FinalAssembly2752: 22 inputs + size-chain)"
+children = ["R", "L", "H", "S", "CERT.7.ASM"]
+
+[[group]]
+id = "CERT.8"
+title = "Certificate.termination (SignLogCapTotalTermination2752)"
+children = ["CERT.8.1", "CERT.8.2", "CERT.8.3", "CERT.8.ASM"]
+
+[[group]]
+id = "CERT.8.2"
+title = "Sign termination & owner walk (census 7.7)"
+children = ["CERT.8.2.1", "CERT.8.2.2", "CERT.8.2.3", "CERT.8.2.4", "CERT.8.2.ASM"]
+
+[[group]]
+id = "CERT.8.2.3"
+title = "Owner walk Live invariant (4 Lean modules by opus-b1; carbon-3 paper)"
+children = ["CERT.8.2.3.1", "CERT.8.2.3.2", "CERT.8.2.3.3", "CERT.8.2.3.4"]
+
+[[group]]
+id = "CERT.8.2.4"
+title = "Owner walk local edges by cut group (opus-b1)"
+children = ["CERT.8.2.4.1", "CERT.8.2.4.2", "CERT.8.2.4.3", "CERT.8.2.4.4", "CERT.8.2.4.5", "CERT.8.2.4.6"]
+
+[[group]]
+id = "S"
+title = "int3 size-chain modules consumed by SecurityClose2752"
+children = ["S.1", "S.2", "S.3"]
+
+[[group]]
+id = "R"
+title = "ReaderInputs (14 inputs of FinalAssembly2752)"
+children = [
+  "R.1", "R.2", "R.3", "R.4", "R.5", "R.6", "R.7",
+  "R.8", "R.9", "R.10", "R.11", "R.12", "R.13", "R.14",
+]
+
+[[group]]
+id = "R.13"
+title = "ReaderInputs.bounds (boundsOpenOfInputs, census 1.1.1.13)"
+children = ["R.13.1", "R.13.2", "R.13.3", "R.13.4", "R.13.5", "R.13.6", "R.13.7", "R.13.8", "R.13.ASM"]
+
+[[group]]
+id = "R.13.8"
+title = "Bundle E (9.*) replay & cell-measure obligations feeding gridBounds_of_place_pop"
+children = ["R.13.8.1", "R.13.8.2", "R.13.8.4", "R.13.8.5", "R.13.8.6", "R.13.8.7"]
+
+[[group]]
+id = "R.13.8.4"
+title = "Bundle E (9.3) offerCarry, Offered -> EligiblePaid, and PaidInactiveSuccess"
+children = ["R.9.3.A", "R.9.3.B", "R.9.3.C", "R.5.4.3.3.7"]
+
+[[group]]
+id = "R.13.2"
+title = "Concrete selector, posterior kernel, and rowCount (K0-K2)"
+children = ["R.13.2.1", "R.13.2.2"]
+
+[[group]]
+id = "R.13.4"
+title = "Step agreement & IssuedEvidence on S.back (census 4.5)"
+children = ["R.13.4.1", "R.13.4.2", "R.13.4.3"]
+
+[[group]]
+id = "R.13.5"
+title = "Concrete GD walk, gates, and live fees (census 4.4)"
+children = ["R.13.5.1", "R.13.5.2"]
+
+[[group]]
+id = "R.13.6"
+title = "Row charges, hit bounds, and pointwise budget (census 4.7)"
+children = ["R.13.6.1", "R.13.6.2"]
+
+[[group]]
+id = "R.14"
+title = "ReaderInputs.transfer (ConcretePopulationSpec.transfer, census 1.1.1.14)"
+children = ["R.14.1", "R.14.2", "R.14.ASM"]
+
+[[group]]
+id = "L"
+title = "LowInputs (4 inputs of FinalAssembly2752)"
+children = ["L.1", "L.2", "L.3", "L.4"]
+
+[[group]]
+id = "L.1"
+title = "LowInputs.rows (CommonPairRows via finalCertificate)"
+children = ["L.1.1", "L.1.2", "L.1.3", "L.1.4", "L.1.ASM"]
+
+[[group]]
+id = "L.2"
+title = "LowInputs.terminal (naturalDeck dutyPrice via finalCertificate)"
+children = ["L.2.ASM"]
+
+[[group]]
+id = "L.3"
+title = "LowInputs.joint (Interior joint bound, census 6.2)"
+children = ["L.3.1", "L.3.2", "L.3.3", "L.3.4", "L.3.ASM"]
+
+[[group]]
+id = "L.3.3"
+title = "Joint nontriple catalog & HRef levels (opus-b1-joint-staged bd3ad22891)"
+children = ["L.3.3.1", "L.3.3.2", "L.3.3.3", "L.3.3.4"]
+
+[[group]]
+id = "L.3.4"
+title = "Interior exact sum bound across 75 priced pairs (census 6.2.3)"
+children = ["L.3.4.0", "L.3.4.1"]
+
+[[group]]
+id = "L.4"
+title = "LowInputs.late (lateSum2752 standalone, census 6.3)"
+children = ["L.4.1", "L.4.2", "L.4.3", "L.4.4", "L.4.5", "L.4.6", "L.4.ASM"]
+
+[[group]]
+id = "H"
+title = "HeavyInputs (4 inputs of FinalAssembly2752)"
+children = ["H.1", "H.2", "H.3", "H.4"]
+
+[[group]]
+id = "H.1"
+title = "HeavyInputs.sweepRetained (census 3.1)"
+children = ["H.1.1", "H.1.2", "H.1.ASM"]
+
+[[group]]
+id = "H.2"
+title = "HeavyInputs.firstRetained (census 3.2)"
+children = ["H.2.1", "H.2.ASM"]
+
+[[group]]
+id = "H.3"
+title = "HeavyInputs.middleRetained (census 3.3)"
+children = ["H.3.ASM"]
+
+[[group]]
+id = "H.4"
+title = "HeavyInputs.finalDate (census 3.4)"
+children = ["H.4.1", "H.4.ASM"]
+
+# ============================================================================
+# LEAVES (units of work — every leaf has est_days <= 1.0, concrete module + theorem)
+# ============================================================================
+
+# --- Certificate top-level & main-branch fields ---
+
+[[leaf]]
+id = "CERT.ASM"
+module = "Uniform2752Certificate2752"
+theorem = "images2752_certificate"
+statement = "CERT assembly: ∃ C, ShrincsGolf.Certificate Alias29.U2752.images2752 C"
+premises = ["CERT.1", "CERT.2.ASM", "CERT.3.ASM", "CERT.4", "CERT.5", "CERT.6", "CERT.7.ASM", "CERT.8.ASM"]
+owner = "primary"
+est_days = 0.25
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.1"
+module = "Images2752"
+theorem = "images2752_admission"
+statement = "Alias29.U2752.images2752.Admission"
+premises = []
+owner = "main"
+est_days = 0.25
+sha = "392d492523"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.4"
+module = "SignLogAdmission2752"
+theorem = "images2752_verification_cycles"
+statement = "Alias29.U2752.images2752.VerificationCycles C"
+premises = []
+owner = "main"
+est_days = 0.25
+sha = "392d492523"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.5"
+module = "SignLogAdmission2752"
+theorem = "images2752_verification_cycle_limit"
+statement = "C <= Alias29.U2752.images2752.sizes.signature * ShrincsGolf.VERIFICATION_CYCLES_PER_BYTE"
+premises = []
+owner = "main"
+est_days = 0.25
+sha = "392d492523"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.6"
+module = "SignLogAdmission2752"
+theorem = "images2752_verification_compression_limit"
+statement = "Alias29.U2752.images2752.VerificationCompressionLimit"
+premises = []
+owner = "main"
+est_days = 0.25
+sha = "392d492523"
+job = ""
+auditor = ""
+verdict = ""
+
+# --- CERT.2: Completeness leaves ---
+
+[[leaf]]
+id = "CERT.2.1"
+module = "Top2752KeygenTie"
+theorem = "keygen_tie_and_budget"
+statement = "∃ b, b.bound < CYCLE_LIMIT ∧ (∀ sk, ∃ T : KeygenTie.Tie sk, KeygenTie.budgetOf T = b ∧ T.mL + (T.mP + (T.mK + T.mR)) ≤ 130 * (T.BL + T.BP + T.BR) + (T.XL + T.XP + T.XR + T.XK))"
+premises = []
+owner = ""
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.2.2"
+module = "Uniform2752KeyFailure"
+theorem = "keygen_empty_root_witness"
+statement = "∀ sk, ∃ (D : Finset Query) (x : ∀ j : Site, Draw (D → BitVec 256) j), footprint (liftM (KeygenTie.plan.lost sk)) ⊆ D ∧ (∀ g, evalWithAnswerFn (extend D ∅ g) (KeygenTie.plan.tree sk) = none → EmptyRoot x g)"
+premises = ["CERT.2.1"]
+owner = ""
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.2.3.1"
+module = "SignLogComplete2752"
+theorem = "issued_wire_and_accepts"
+statement = "Concrete Issued.Wire images2752.sizes.signature Salt Body, query : Message → Salt → Query, and accepts predicate"
+premises = []
+owner = ""
+est_days = 0.5
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.2.3.2"
+module = "SignLogComplete2752"
+theorem = "issued_signing_sound"
+statement = "∀ h sk m pk, (evalWithAnswerFn h (images2752.run .keygen sk)).output = some pk → Issued.Signing images2752 wire h sk m (query m) (accepts h m pk) fuel slots"
+premises = ["CERT.2.3.1"]
+owner = ""
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.2.3.3"
+module = "SignLogComplete2752"
+theorem = "issued_verify_sound"
+statement = "∀ h m pk, Issued.Verify images2752 wire h m pk (query m) (accepts h m pk)"
+premises = ["CERT.2.3.1"]
+owner = ""
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.2.4"
+module = "SignLogMarkTail2752"
+theorem = "target_stages_has_rows"
+statement = "∀ sk m μ, SignerLog.Scan.TargetStages.HasRows sk m μ"
+premises = []
+owner = ""
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.2.5"
+module = "SignLogMarkTail2752"
+theorem = "target_stages_actual_cover"
+statement = "∀ sk m, SignerLog.Scan.TargetStages.ActualCover sk m"
+premises = []
+owner = ""
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.2.ASM"
+module = "SignLogCompleteRows2752"
+theorem = "images2752_complete_rows"
+statement = "CERT.2 assembly: Alias29.U2752.images2752.Completeness via images2752_complete_rows"
+premises = ["CERT.2.1", "CERT.2.2", "CERT.2.3.2", "CERT.2.3.3", "CERT.2.4", "CERT.2.5"]
+owner = ""
+est_days = 0.5
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+# --- CERT.3: CompressionBudgets leaves ---
+
+[[leaf]]
+id = "CERT.3.1.1"
+module = "Top2752KeygenTieFull"
+theorem = "tie"
+statement = "KeygenTie.tie, tie_hm, and tie_fits unconditionally on main (Top2752KeygenTieFull:86-116)"
+premises = []
+owner = "main"
+est_days = 0.5
+sha = "2a821cebe9"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.1.2"
+module = "Top2752KeygenTieFull"
+theorem = "moment_2752"
+statement = "∀ sk : SecretKey, images2752.budgetMoment sk .keygen BUDGET_KEYGEN ≤ (2 : ENNReal)^COMPRESSION_TAIL_PARAMETER (Top2752KeygenTieFull:119; equiv Adaptive.price ≤ 2^16 via SignAdaptiveMoment:77)"
+premises = ["CERT.3.1.1"]
+owner = "main"
+est_days = 0.5
+sha = "2a821cebe9"
+job = ""
+auditor = ""
+verdict = ""
+
+# neon-3 independent audit of neon-1-moment78 @ 1069169216:
+#   SOUND: CERT.3.2.1, CERT.3.2.2, CERT.3.2.4 (+ StageLaws fiber laws & Replay hard-prefix factorization).
+#   DEFECTS blocking CERT.3.2.3/3.2.5/3.2.ASM: M-1 carrier mismatch (D -> BitVec 256 vs Sample D in average);
+#     M-2 missing CERT.3.2.ASM sign_price_le_2_16 / keygen-cache bridge; CERT.3.2.6/7/8 remain open.
+[[leaf]]
+id = "CERT.3.2.1"
+module = "SignLogCapMoment2752"
+theorem = "continuation_room_and_rate"
+statement = "(20324 : ℝ) ≤ value2752 ∧ lower_rate ∧ tree_rate (census 7.8.1-7.8.2)"
+premises = []
+owner = "neon-1"
+est_days = 0.5
+sha = "1069169216"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.2"
+module = "SignLogCapMomentSetup2752"
+theorem = "setup_of_builder_scan"
+statement = "Signing trace block count setup: compBlocks_eq_listBlocks, setup_of_builder_scan, terminal_of_guard, frozen_of_segments (census 7.8.3, C1 fixed)"
+premises = ["CERT.3.2.1", "CERT.3.2.8"]
+owner = "neon-1"
+est_days = 1.0
+sha = "1069169216"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.3"
+module = "SignLogCapMomentStageLaws2752"
+theorem = "stage_laws_and_sheet_inner"
+statement = "Stage recurrence fiber law, width_affine_cap, ownerCost/ht0/ht1_sheetInner, skip_of_unread (census 7.8.5 / 7.8.5.5; M-1 lift SignLogCapMomentLift2752 SOUND by opus-e1 @ 2b597bf710, consumes hfresh_w)"
+premises = ["CERT.3.2.2", "CERT.3.2.6.0"]
+owner = "neon-1"
+est_days = 1.0
+sha = "2b597bf710"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.4"
+module = "SignLogCapMomentTranscript2752"
+theorem = "fiber_skip_and_fresh_le"
+statement = "Transcript conditioning: scan_not_mem_before, expect_fiber_unread, fiber_skip_le, fiber_fresh_le (census 7.8.5.6*)"
+premises = ["CERT.3.2.2"]
+owner = "neon-1"
+est_days = 1.0
+sha = "1069169216"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.5"
+module = "SignLogCapMomentReplay2752"
+theorem = "shared_of_unread"
+statement = "Replay stratum witness and shared_of_unread moment transfer (census 7.8.6; M-1 lift SignLogCapMomentLift2752 SOUND by opus-e1 @ 2b597bf710, consumes hshared_s)"
+premises = ["CERT.3.2.3", "CERT.3.2.4", "CERT.3.2.7"]
+owner = "neon-1"
+est_days = 1.0
+sha = "2b597bf710"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.6.0"
+module = "SignLogCapMomentFresh2752"
+theorem = "hfresh_w_concrete"
+statement = "sheet15Flow bridge, hfresh_w_concrete (retargeted onto concrete trace, constancy discharged at neon-1 @ 6f82967f2b; earlier 4098878e7e SOUND by neon-3)"
+premises = ["CERT.3.2.1", "CERT.3.2.6.1", "CERT.3.2.6.2", "CERT.3.2.6.3", "CERT.3.2.6.4"]
+owner = "neon-1"
+est_days = 0.75
+sha = "6f82967f2b"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.6.1"
+module = "SignLogCapMomentFresh2752"
+theorem = "hstage0"
+statement = "Stage 0 search-array coupling bound feeding hfresh_w_of_stages (census 7.8.5.5.1)"
+premises = ["CERT.3.2.1"]
+owner = "neon-1"
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.6.2"
+module = "SignLogCapMomentFresh2752"
+theorem = "hstage1"
+statement = "Stage 1 search-array coupling bound feeding hfresh_w_of_stages (census 7.8.5.5.2)"
+premises = ["CERT.3.2.1"]
+owner = "neon-1"
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.6.3"
+module = "SignLogCapMomentFresh2752"
+theorem = "hstage2"
+statement = "Stage 2 search-array coupling bound feeding hfresh_w_of_stages (census 7.8.5.5.3)"
+premises = ["CERT.3.2.1"]
+owner = "neon-1"
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.6.4"
+module = "SignLogCapMomentFresh2752"
+theorem = "hstage3"
+statement = "Stage 3 search-array coupling bound feeding hfresh_w_of_stages (census 7.8.5.5.4 + 7.8.7)"
+premises = ["CERT.3.2.1"]
+owner = "neon-1"
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.7"
+module = "SignLogCapMomentShared2752"
+theorem = "hshared_s_prefix_price"
+statement = "hshared_s prefix price (htail_fiber + hshared_kind) discharging open premise of Replay (census 7.8.6.1-3; NOTE: hdom holds with equality by construction on c5f84a91a4, so one-transition laws 3.2.2-3.2.7 must bound the closing transition on THIS trace)"
+premises = ["CERT.3.2.1"]
+owner = "opus-d1"
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.T"
+module = "SignLogCapMomentTrace2752"
+theorem = "concrete_signing_trace_partition"
+statement = "Concrete signing trace partition lemma feeding hdom (census 7.8.3.5; opus-d1-moment-tail @ 400e72a1e8, trace data de2d11ae25, no premises)"
+premises = []
+owner = "opus-d1"
+est_days = 1.0
+sha = "400e72a1e8"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.8"
+module = "SignLogCapMomentSetup2752"
+theorem = "dominates_7_8_3_5"
+statement = "7.8.3.5 dominates (hdom): holds with equality by construction on opus-d1-moment-tail @ 400e72a1e8 (no premises; closing transition price moves to 3.2.2-3.2.7)"
+premises = []
+owner = "opus-d1"
+est_days = 1.0
+sha = "400e72a1e8"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.9"
+module = "SignLogCapMomentAverage2752"
+theorem = "average_sign_to_adaptive_signPrice"
+statement = "AverageSign to adaptive signPrice bridge via traceOfMsg + SignAverageMoment/SignAdaptiveMoment (M-2 fixed at 2b597bf710)"
+premises = ["CERT.3.2.1"]
+owner = "neon-1"
+est_days = 1.0
+sha = "2b597bf710"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.ASM"
+module = "SignLogCapMomentFlow2752"
+theorem = "sign_price_le_2_16"
+statement = "moment assembly: StageLaws/Replay/SetupTrace + AverageSign bridge -> ∀ sk, (𝔼 m, images2752.signPrice sk m) ≤ (2 : ℝ)^16 (M-1/M-2 at 2b597bf710)"
+premises = ["CERT.3.2.1", "CERT.3.2.2", "CERT.3.2.3", "CERT.3.2.4", "CERT.3.2.5", "CERT.3.2.6.0", "CERT.3.2.7", "CERT.3.2.T", "CERT.3.2.8", "CERT.3.2.9"]
+owner = "neon-1"
+est_days = 0.75
+sha = "2b597bf710"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.ASM"
+module = "SignAdaptiveMoment2752"
+theorem = "images2752_compressionBudgets"
+statement = "CERT.3 assembly: Alias29.U2752.images2752.CompressionBudgets via images2752_compressionBudgets_iff (sole premise CERT.3.2.ASM; pending VM P-...23 cert3asm)"
+premises = ["CERT.3.2.ASM"]
+owner = "neon-3"
+est_days = 0.25
+sha = "a9dfa5ee12"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+# --- CERT.7: Security assembly & size-chain leaves ---
+
+[[leaf]]
+id = "CERT.7.ASM"
+module = "Uniform2752FinalAssembly2752"
+theorem = "images2752_security_of_inputs"
+statement = "CERT.7 assembly: Alias29.U2752.images2752.Security from 22 inputs + int3 size-chain (R.7 caveat: preparedReader and physicalReader must be instantiated at constant rows Ut₀ hb C)"
+premises = [
+  "R.1", "R.2", "R.3", "R.4", "R.5", "R.6", "R.7",
+  "R.8", "R.9", "R.10", "R.11", "R.12", "R.13.ASM", "R.14.ASM",
+  "L.1.ASM", "L.2.ASM", "L.3.ASM", "L.4.ASM",
+  "H.1.ASM", "H.2.ASM", "H.3.ASM", "H.4.ASM",
+  "S.1", "S.2", "S.3",
+]
+owner = "primary"
+est_days = 0.5
+sha = "8b0dacbaa7"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "S.1"
+module = "Alias29CachedRows"
+theorem = "cached_rows_and_integer_step"
+statement = "Alias29CachedRows / Alias29Eval* / Alias29IntegerBase feeding Alias29IntegerStep in SecurityClose2752"
+premises = []
+owner = "neon-3"
+est_days = 0.5
+sha = "8b0dacbaa7"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "S.2"
+module = "Uniform2754ReplayVerified15"
+theorem = "load_15_to_21_split"
+statement = "Split Uniform2754Load15..21{Defs,Sizes,Join,Stage1..10} feeding Uniform2754ReplayVerified15..21"
+premises = []
+owner = "neon-3"
+est_days = 0.5
+sha = "8b0dacbaa7"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "S.3"
+module = "ShrinkTrim2752"
+theorem = "trim_block_tree_folded"
+statement = "TrimBlockTree: 525 wrapper modules folded into 15 passZip/answerZip modules (-1.38 MB raw, -510 mods)"
+premises = []
+owner = "neon-3"
+est_days = 0.5
+sha = "cf50b76c7c"
+job = ""
+auditor = ""
+verdict = ""
+
+# --- CERT.8: Termination leaves ---
+
+[[leaf]]
+id = "CERT.8.1"
+module = "SignLogCapComplete2752"
+theorem = "keygen_termination"
+statement = "∀ h sk, (evalWithAnswerFn h (images2752.run .keygen sk)).cycles < CYCLE_LIMIT"
+premises = []
+owner = "main"
+est_days = 0.25
+sha = "392d492523"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.8.2.1"
+module = "Top2752KeygenTieFull"
+theorem = "keyEvidence"
+statement = "KeyEvidence images2752 Keygen.RootPackets.Pair unconditionally on main (Top2752KeygenTieFull:131; census 7.7.1)"
+premises = []
+owner = "main"
+est_days = 0.25
+sha = "2a821cebe9"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.8.2.2"
+module = "SignLogCapWalkPhi2752"
+theorem = "holds_spend_and_offer_budget"
+statement = "Owner walk potential (SignLogCapWalkPhi2752 + SignLogCapWalkOfferLeft2752): Holds H (left H x) x, holds_initial, holds_spend, and callback budget premises of paid_edge (census 7.7.3.3.2.1, opus-b1-term77 @ 61ac1c934d, local rc 0)"
+premises = []
+owner = "opus-b1"
+est_days = 1.0
+sha = "61ac1c934d"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.8.2.3.1"
+module = "SignLogCapWalkAccount2752"
+theorem = "owner_spine_and_point"
+statement = "OwnerAccount, OwnerControl, OwnerLengths, OwnerIdle, OwnerScanning, OwnerRest, OwnerStack, OwnerPoint + Usage sums (census 7.7.3.3.2.2; revised At takes ownerTop p at 61ac1c934d, pending VM term77)"
+premises = []
+owner = "opus-b1"
+est_days = 0.75
+sha = "61ac1c934d"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
+
+# neon-3 audit of opus-b1 @ 3aaacffcc0: W-1/W-2 fixed, EdgeBack (part of 8.2.4.5),
+#   RootOrient (part of 8.2.3.3), and anyCursor PASSED with 0 defects.
+[[leaf]]
+id = "CERT.8.2.3.2"
+module = "SignLogCapWalkLive2752"
+theorem = "state_inv_and_frame_transport"
+statement = "SignLogCapWalkUsage2752 + SignLogCapWalkLive2752: WalkCtx, TreeRegs, OfferRegs (W-1/W-2 fixed), RetainedState, PhysicalState, StateInv, usage sums (census 7.7.3.3.2.2; opus-b1 @ 3aaacffcc0, local rc 0)"
+premises = ["CERT.8.2.3.1"]
+owner = "opus-b1"
+est_days = 1.0
+sha = "3aaacffcc0"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.8.2.3.3"
+module = "SignLogCapWalkRootSweep2752"
+theorem = "root_sweep_preserves_state_inv"
+statement = "Owner root 0x101040 instantiation of root_fresh_descend, child_return_fresh_scan, reload_resumed_with_step, pop/drained, orient, advance_half_step (RootOrient SOUND at 3aaacffcc0; rest open)"
+premises = ["CERT.8.2.3.2"]
+owner = "opus-b1"
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.8.2.3.4"
+module = "SignLogCapWalkInit2752"
+theorem = "live_at_initial_and_budget_hook"
+statement = "Initiality Source + Start -> LiveAt ctx (budget H) t0 and BudgetOK accounting hook (census 7.7.3.3.2.2; carbon-3 paper)"
+premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
+owner = "opus-b1"
+est_days = 0.75
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.8.2.4.1"
+module = "SignLogCapWalkEdgeSeek2752"
+theorem = "edge_nonrootSeek_and_tipAt"
+statement = "Cut 1 (nonrootSeek full exit + nonfull dispatch) and Cut 2 (tipAt Store.leaf) local Edge lemmas (census 7.7.3.3.2.3; neon-3-walk-edges @ eb34ed57d7, rebased on 61ac1c934d)"
+premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
+owner = "neon-3"
+est_days = 1.0
+sha = "eb34ed57d7"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.8.2.4.2"
+module = "SignLogCapWalkEdgeScan2752"
+theorem = "edge_nonrootScan_and_down"
+statement = "Cuts 3 & 4 (nonrootScan partner hit & exhaustion + nonrootDown) local Edge lemmas (census 7.7.3.3.2.3; opus-b1 @ 61ac1c934d, local rc 0, 6.8 GB peak)"
+premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
+owner = "opus-b1"
+est_days = 1.0
+sha = "61ac1c934d"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.8.2.4.3"
+module = "SignLogCapWalkEdgeDeep2752"
+theorem = "edge_nonrootMatch_deep"
+statement = "Cut 5 (nonrootMatch deep save 4 <= r < d.count) local Edge lemma (census 7.7.3.3.2.3; neon-3-walk-edges @ eb34ed57d7, rebased on 61ac1c934d)"
+premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
+owner = "neon-3"
+est_days = 1.0
+sha = "eb34ed57d7"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.8.2.4.4"
+module = "SignLogCapWalkEdgeIndexed2752"
+theorem = "edge_nonrootMatch_indexed"
+statement = "Cuts 6a & 6b (nonrootMatch indexed r in {2,3}, Accept and reject) local Edge lemmas (census 7.7.3.3.2.3; neon-3-walk-edges @ eb34ed57d7, rebased on 61ac1c934d)"
+premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
+owner = "neon-3"
+est_days = 1.0
+sha = "eb34ed57d7"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.8.2.4.5"
+module = "SignLogCapWalkEdgeRoot2752"
+theorem = "edge_root_and_childBack"
+statement = "Cuts 7a-7d (rootFresh, childBack root & deep, rootPending) local Edge lemmas (EdgeBack edge_back_deep SOUND at 3aaacffcc0; rootFresh/rootPending open)"
+premises = ["CERT.8.2.2", "CERT.8.2.3.3"]
+owner = "opus-b1"
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.8.2.4.6"
+module = "SignLogCapWalkEdgeOffer2752"
+theorem = "edge_atOffer_paid_and_empty"
+statement = "Cuts 8a-8d & Cut 9 (atOffer paid_edge all 4 judge outcomes & empty_edge miss; includes Bundle H capwalk 8.1.2.1.1.8) (census 7.7.3.3.2.3)"
+premises = ["CERT.8.2.2", "CERT.8.2.3.3"]
+owner = "opus-b1"
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.8.2.ASM"
+module = "SignLogCapTotalTermination2752"
+theorem = "walk_at_top_of_edges"
+statement = "CERT.8.2 assembly: ∀ h x, WalkAtTop h x via OwnerWalk.walk_of_edges (census 7.7.3.3.2)"
+premises = [
+  "CERT.8.2.1", "CERT.8.2.3.4",
+  "CERT.8.2.4.1", "CERT.8.2.4.2", "CERT.8.2.4.3",
+  "CERT.8.2.4.4", "CERT.8.2.4.5", "CERT.8.2.4.6",
+]
+owner = "opus-b1"
+est_days = 0.5
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.8.3"
+module = "SignLogCapComplete2752"
+theorem = "verify_termination"
+statement = "∀ h x, (evalWithAnswerFn h (images2752.run .verify x)).cycles < CYCLE_LIMIT"
+premises = []
+owner = "main"
+est_days = 0.25
+sha = "392d492523"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.8.ASM"
+module = "SignLogCapTotalTermination2752"
+theorem = "termination_of_walk"
+statement = "CERT.8 assembly: Alias29.U2752.images2752.Termination via termination_of_walk"
+premises = ["CERT.8.1", "CERT.8.2.ASM", "CERT.8.3"]
+owner = "opus-b1"
+est_days = 0.25
+sha = "49d6ba9366"
+job = ""
+auditor = ""
+verdict = ""
+
+# --- ReaderInputs leaves (R.1..R.14) ---
+
+[[leaf]]
+id = "R.1"
+module = "SignLogInstalledGridScope2752"
+theorem = "scope_log"
+statement = "logDomain a ⊆ PopulationScope.domain a Q (census 1.1.1.3)"
+premises = []
+owner = "neon-2"
+est_days = 0.5
+sha = "6d3d379e0c"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.2"
+module = "ReaderPaidCylinder2752"
+theorem = "reader_ft"
+statement = "∀ ρ sk t x, UpperFacts (Ut₀ (paidFocusedCalls hb) ρ sk) t x 3 (census 1.1.1.5)"
+premises = []
+owner = "neon-2"
+est_days = 0.5
+sha = "e39f851a2b"
+job = ""
+auditor = "opus-b1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.3"
+module = "ReaderPaidCylinder2752"
+theorem = "reader_fs"
+statement = "∀ ρ sk s x, UpperFacts (Us₀ (paidFocusedCalls hb) ρ sk) s x 2 (census 1.1.1.6)"
+premises = []
+owner = "neon-2"
+est_days = 0.5
+sha = "e39f851a2b"
+job = ""
+auditor = "opus-b1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.4"
+module = "ReaderPaidCylinder2752"
+theorem = "reader_fb"
+statement = "∀ ρ sk b x, UpperFacts (Ub₀ (paidFocusedCalls hb) ρ sk) b x 1 (census 1.1.1.7)"
+premises = []
+owner = "neon-2"
+est_days = 0.5
+sha = "e39f851a2b"
+job = ""
+auditor = "opus-b1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.5"
+module = "ReaderPaidCylinder2752"
+theorem = "reader_fo"
+statement = "∀ ρ sk p x, OwnerFacts (Uo₀ (paidFocusedCalls hb) ρ sk) p x (census 1.1.1.8)"
+premises = []
+owner = "neon-2"
+est_days = 0.5
+sha = "e39f851a2b"
+job = ""
+auditor = "opus-b1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.6"
+module = "Uniform2752ReaderInputs2752"
+theorem = "reader_rows"
+statement = "RowsPremise D (Ut₀ C) (Us₀ C) (Ub₀ C) (Uo₀ C) (census 1.1.1.9)"
+premises = []
+owner = "neon-2"
+est_days = 0.5
+sha = "6d3d379e0c"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.7"
+module = "Uniform2752ReaderLogRecord"
+theorem = "reader_factors"
+statement = "RowFactors (D := D) κ (Ut₀ C) (Us₀ C) (Ub₀ C) (Uo₀ C) (census 1.1.1.10; pending VM P-...23-primary-r7)"
+premises = []
+owner = "neon-1"
+est_days = 1.0
+sha = "d762d933c8"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.8"
+module = "ReaderForwardLeaves2752"
+theorem = "tagInputs2752_T"
+statement = "Tags (RawTable × Experiment.Seed D) Z for concrete selector sel (census 1.1.1.11a)"
+premises = ["R.13.2.2"]
+owner = "neon-2"
+est_days = 0.5
+sha = "6d3d379e0c"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.9"
+module = "ReaderForwardLeaves2752"
+theorem = "tagInputs2752_rep"
+statement = "T.Represents (avgKeys nu (Experiment.original D)) (census 1.1.1.11b)"
+premises = ["R.8"]
+owner = "neon-2"
+est_days = 0.5
+sha = "6d3d379e0c"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.10"
+module = "ReaderForwardLeaves2752"
+theorem = "tagInputs2752_hu"
+statement = "∀ k, T.live k → usable (productFail (L2752 D) (W2752 Ut Us Ub Uo) k) (census 1.1.1.11c)"
+premises = ["R.8"]
+owner = "neon-2"
+est_days = 0.5
+sha = "6d3d379e0c"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.11"
+module = "ReaderForwardLeaves2752"
+theorem = "tagInputs2752_full"
+statement = "∀ k, usable (productFail (L2752 D) (W2752 Ut Us Ub Uo) k) → 0 < T.mass k → T.live k (census 1.1.1.11d)"
+premises = ["R.8"]
+owner = "neon-2"
+est_days = 0.5
+sha = "6d3d379e0c"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.12"
+module = "Uniform2752ReaderInputs2752"
+theorem = "TagLeafProjection.panels"
+statement = "Concrete TagLeafProjection (carry, coins, pk, desk) producing panels : T.B → PhysicalTag SignerLog.sub.sizes Empty (census 1.1.1.12; Lean unowned)"
+premises = ["R.8", "R.13.2.2"]
+owner = ""
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.1"
+module = "ReaderConcretePopulation2752"
+theorem = "ConcretePopulationSpec.count"
+statement = "(Fintype.card {ω : S.P.space (Q - 6) // ¬ S.B.usable ω} : ℚ) = lostMass F T * Fintype.card (S.P.space (Q - 6)) (census 1.1.1.13.1)"
+premises = ["R.9", "R.13.2.2"]
+owner = "neon-2"
+est_days = 0.5
+sha = "6d3d379e0c"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.2.1"
+module = "ReaderConcreteKernel2752"
+theorem = "prodDraw_and_liftedPerm2752"
+statement = "Concrete selector prodDraw, liftedPerm2752, idle_of_perm, rowCount_card_of_perm, and DecodedKernel.fiberEquiv (K0-K2; Lean written at 6d3d379e0c)"
+premises = []
+owner = ""
+est_days = 0.75
+sha = "6d3d379e0c"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.2.2"
+module = "ReaderConcreteKernel2752"
+theorem = "posterior_kernel_same_and_rows"
+statement = "Concrete posterior kernel K, Φ_S same' / per-base count equality same (Eqs. 1-2, also feeding transportedTuple_eq), tagRow_fresh, and obsHead_fresh instantiating ConcretePopulationSpec (Lean unowned)"
+premises = ["R.13.2.1"]
+owner = ""
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.3"
+module = "ReaderInstalledSuffixBill2752"
+theorem = "localPay_of_suffix_bill"
+statement = "Couple erun suffix steps (joinTape_tail + r.accepted DigTab) to S.B.layer (idle, hfee, hη) discharging BoundsOpenHypotheses.localPay (carbon-2 paper §3 mod 5, 4.4.7; 0f43ad445d fixes D2/D5/D6/D7/D10; D1/D3/D4/D8 open)"
+premises = ["R.12", "R.13.2.2", "R.13.5.1"]
+owner = "neon-3"
+est_days = 1.0
+sha = "0f43ad445d"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.4.1"
+module = "Uniform2752ReaderAgreeStep2752"
+theorem = "agreeStep_of_issued_bridge"
+statement = "Exact BoundsOpenHypotheses.agreeStep from IssuedEvidence via SignedRow.grid, scopeWalk, and Match.issue_advance (D1/D3/D4)"
+premises = ["R.13.2.2", "R.14.2"]
+owner = "neon-2"
+est_days = 0.5
+sha = "6d3d379e0c"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.4.2"
+module = "ReaderMaskAccepted2752"
+theorem = "paidSplit_maskExcludes_and_live"
+statement = "Catch C1 Signing.digest -> held r.accepted; paidSplit stage-f failure -> MaskExcludes (hexcl), hplace, and hlive (carbon-2 paper §3 mod 1, 4.5.7; 0f43ad445d fixes D2/D5/D6/D7/D10; D1/D3/D4/D8 open)"
+premises = ["R.13.2.2", "R.14.2"]
+owner = "neon-3"
+est_days = 0.75
+sha = "0f43ad445d"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.4.3"
+module = "Uniform2752NonceProducedAgreement2752"
+theorem = "produced_agreement_and_issued_evidence"
+statement = "ProducedAgreement (hprod) on Receipt.Traced discharging IssuedEvidence on (S.rows, S.back) (carbon-2 paper §3 mod 2, 4.5.4, 5.7.2-4; 0f43ad445d fixes D2/D5/D6/D7/D10; D1/D3/D4/D8 open)"
+premises = ["R.13.4.2"]
+owner = "neon-3"
+est_days = 1.0
+sha = "0f43ad445d"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.5.1"
+module = "ReaderInstalledWalkGates2752"
+theorem = "concrete_gd_walk_and_gates"
+statement = "Construct concrete GD : GridData, Tf, hΔ, hgate; lift Trial.{x1, hX, fits, hIL} and release_pair (so, signal) across OnDraw + scopeWalk (carbon-2 paper §3 mod 3, 4.5.6; ReaderInstalledWalkGates2752 & named lemmas SOUND)"
+premises = ["R.13.4.1", "R.13.4.3", "R.14.2"]
+owner = "neon-3"
+est_days = 1.0
+sha = "11a7f3a761"
+job = ""
+auditor = "opus-g1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.5.2"
+module = "ReaderInstalledLiveFees2752"
+theorem = "r6_classifier_and_fibre_hits"
+statement = "Concrete 8-kind R6 classifier (D0..Jx, hD0..j0, budget_of_kinds) and fibre_hits/union_hits bounds (eD, eM, eA) on S.B (carbon-2 paper §3 mod 4, 4.4.1-6; 0f43ad445d fixes D2/D5/D6/D7/D10; D1/D3/D4/D8 open)"
+premises = ["R.13.5.1"]
+owner = "neon-3"
+est_days = 1.0
+sha = "0f43ad445d"
+job = ""
+auditor = ""
+verdict = ""
+
+# Partial audit log (neon-3 on Bundle G e33b0f4507 & Bundle I 6b49f8ecc0; opus-e1 re-audit):
+#   SOUND: ReaderGridSplit (1.1.1.13.9.1/.3/.4), ReaderRowGate (9.1.1.1),
+#     sourceWith/agreeWith/attachedWith/expandedWith (1.1.1.13.3.8.10.4-5),
+#     point2752_h/T (5.3.2.3.1-2), liveLinkExt* (5.9.1.4), release_choose_587 (5.8.7);
+#     opus-e1: B1, B2, B3 (popgate47 62021cebcb) SOUND; G-1, I-1, I-2 FIXED (2b5f303e6a, 54a7570a3f).
+#   Note: transportedTuple_eq per-base count equality `same` owned by R.13.2.2.
+#   Audit box stays blank until all leaf theorems are SOUND.
+[[leaf]]
+id = "R.13.6.1"
+module = "ReaderRowCharges2752"
+theorem = "hit_dq_mid_up_j_bounds"
+statement = "HitDQ, HitMid, HitUp, and J bounds (hD0, hM, hA, hJ) on concrete GD (census 4.7)"
+premises = ["R.13.5.2", "R.14.2"]
+owner = "neon-1"
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.6.2"
+module = "ReaderRowCharges2752"
+theorem = "mass_transfer_and_pointwise_budget"
+statement = "Mass transfer (eD, eM, eA, 9.5) and pointwise row budget <= fee (census 1.1.1.13.7; includes Bundle H reader rows)"
+premises = ["R.13.6.1"]
+owner = "neon-1"
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.7"
+module = "Uniform2752NonceInstalledPopulation2752"
+theorem = "grid_population_residuals"
+statement = "Population bounds hI_pop, per-ω hKb (drawCharge_at), and hL_pop (hL_pop_of_preExchange) on shared S.back and S.readout (census 1.1.1.13.5, 5.1)"
+premises = ["R.13.1", "R.13.4.3", "R.13.6.2", "R.14.2"]
+owner = "neon-2"
+est_days = 0.75
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.8.1"
+module = "ReaderMeasureIntegration2752"
+theorem = "measure_to_issued_roots"
+statement = "Bundle E (a): integrate astra-w21-measure into astra-w23-issued-roots feeding ReaderPopulation2752.gridBounds_of_place_pop (opus-g1-replay9 @ e6291aba1d, pending VM replay9warm)"
+premises = []
+owner = "opus-g1"
+est_days = 1.0
+sha = "e6291aba1d"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.8.2"
+module = "ReaderReceiptOrders2752"
+theorem = "receipt_at_orders"
+statement = "Bundle E (b): Receipt.At.orders (census 9.3.2; opus-g1-replay9 @ e6291aba1d)"
+premises = ["R.13.8.1"]
+owner = "opus-g1"
+est_days = 1.0
+sha = "e6291aba1d"
+job = ""
+auditor = ""
+verdict = ""
+
+# Note: ReaderOwnerPathReduce2752 is a spare route (not a leaf on the path);
+# ReachedPaidCells already reduces on the merged line via
+# ReachedObservation.cells <- orderedObservation <- reachedStart_iff <- ReachedCarry.
+[[leaf]]
+id = "R.9.3.A"
+module = "Uniform2752NonceMemberCarry"
+theorem = "paidCells_offer"
+statement = "Bundle E (9.3): offerCarry core (paidCells_offer has no hypothesis; opus-g1 W-draft, not yet compiled)"
+premises = ["R.13.8.1"]
+owner = "opus-g1"
+est_days = 0.5
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.9.3.B"
+module = "Uniform2752NonceMemberCarry"
+theorem = "offered_to_eligiblePaid"
+statement = "Bundle E (9.3): Offered -> EligiblePaid (Theorem 8.4; carbon-3 §8 @ 34d847f253)"
+premises = ["R.9.3.A"]
+owner = "opus-g1"
+est_days = 0.5
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.9.3.C"
+module = "Uniform2752NonceMemberCarry"
+theorem = "paidInactiveSuccess"
+statement = "Bundle E (9.3): PaidInactiveSuccess for offerCarry start (consumes census 5.4.3.3.7)"
+premises = ["R.9.3.A", "R.5.4.3.3.7"]
+owner = ""
+est_days = 0.75
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.5.4.3.3.7"
+module = "ReaderNormalizedStart2752"
+theorem = "deterministic_normalized_observation"
+statement = "Build the deterministic normalized observation before installation (census 5.4.3.3.7; ReaderNormalizedStart2752 / NonceIsolated2752; unowned)"
+premises = ["R.13.8.1"]
+owner = ""
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.8.5"
+module = "ReaderResultAcross2752"
+theorem = "resultAcross"
+statement = "Bundle E (9.4.2): one-hit off-tag-3 resultAcross + ringAcrossOfTarget (90-125 lines; carbon-3 Stage 2 + falsifier @ 2feb9b5ba0)"
+premises = ["R.13.8.1"]
+owner = "opus-g1"
+est_days = 0.75
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.8.6"
+module = "ReaderBuilderAcross2752"
+theorem = "builderAcross_9_2_1"
+statement = "Bundle E (f): 9.2.1 builderAcross (already Lean at opus-g1-replay9 @ e6291aba1d)"
+premises = ["R.13.8.1"]
+owner = "opus-g1"
+est_days = 1.0
+sha = "e6291aba1d"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.8.7"
+module = "ReaderRecordAtDeep2752"
+theorem = "recordAt_eq_deep_record"
+statement = "Bundle E (g): 9.1.3 RowGate/cell_layer and recordAt = Deep record (already Lean at opus-g1-replay9 @ e6291aba1d)"
+premises = ["R.13.8.1"]
+owner = "opus-g1"
+est_days = 1.0
+sha = "e6291aba1d"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.ASM"
+module = "Uniform2752ReaderInputs2752"
+theorem = "boundsOpenOfInputs"
+statement = "R.13 assembly: ∀ b₀, GridBounds (productFail (L2752 D) (W2752 Ut Us Ub Uo)) T Q (slots T a Q panels b₀) hu Usable X fee η (via ReaderPopulation2752.gridBounds_of_place_pop)"
+premises = [
+  "R.13.1", "R.13.2.2", "R.13.3", "R.13.4.1", "R.13.4.3",
+  "R.13.5.1", "R.13.5.2", "R.13.6.2", "R.13.7",
+  "R.13.8.2", "R.9.3.B", "R.9.3.C", "R.13.8.5", "R.13.8.6", "R.13.8.7",
+]
+owner = "neon-2"
+est_days = 0.5
+sha = "6d3d379e0c"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.14.1"
+module = "ReaderMenuMaskStable2752"
+theorem = "concrete_columnLaw"
+statement = "7-layer liveCount stability on DirectData/directRows feeding columnLaw_of_fiber_shift (K3; Lean unowned)"
+premises = ["R.13.2.2"]
+owner = ""
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.14.2"
+module = "ReaderConcretePopulation2752"
+theorem = "ConcretePopulationSpec.back_phys_and_readout"
+statement = "SignedRow.Room via liftedRoom_of_columnLaw and unified S.back giving BOTH Physical and PoolReadout (K3-K4, D5)"
+premises = ["R.9", "R.13.2.2", "R.14.1"]
+owner = "neon-2"
+est_days = 0.5
+sha = "6d3d379e0c"
+job = ""
+auditor = ""
+verdict = ""
+
+# Verified in ReaderConcretePopulation2752.lean:230,396: transfer calls
+# S.B.physical_transfer ... S.complete where complete : SignerLog.sub.Completeness (CERT.2.ASM).
+[[leaf]]
+id = "R.14.ASM"
+module = "ReaderConcretePopulation2752"
+theorem = "ConcretePopulationSpec.transfer"
+statement = "R.14 assembly: logWin a Q ≤ ShrincsGolf.FAILURE + castQ biasFactor * castQ (gridMean (S.B.score a Q))"
+premises = ["R.1", "R.9", "R.14.1", "R.14.2", "CERT.2.ASM"]
+owner = "neon-2"
+est_days = 0.5
+sha = "6d3d379e0c"
+job = ""
+auditor = ""
+verdict = ""
+
+# --- LowInputs leaves (L.1..L.4) ---
+
+[[leaf]]
+id = "L.1.1"
+module = "SourceLowLoad06_2752"
+theorem = "finalRow_loads_00_09"
+statement = "∀ t : Fin 28, t.val < 10 → finalRow t = true (per-load SourceLowLoad00_04 + T05..T09; pending VM P-...23-primary-lowloads)"
+premises = []
+owner = "neon-1"
+est_days = 1.0
+sha = "e731462158"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "L.1.2"
+module = "SourceLowLoad10_2752"
+theorem = "finalRow_loads_10_19"
+statement = "∀ t : Fin 28, 10 ≤ t.val ∧ t.val < 20 → finalRow t = true (per-load SourceLowLoadT10..T19; pending VM P-...23-primary-lowloads)"
+premises = []
+owner = "neon-1"
+est_days = 1.0
+sha = "e731462158"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "L.1.3"
+module = "SourceLowLoad20_2752"
+theorem = "finalRow_loads_20_27"
+statement = "∀ t : Fin 28, 20 ≤ t.val → finalRow t = true (per-load SourceLowLoadT20..T27; pending VM P-...23-primary-lowloads)"
+premises = []
+owner = "neon-1"
+est_days = 1.0
+sha = "e731462158"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "L.1.4"
+module = "SourceLowBridge2752"
+theorem = "finalCertificate_of_rows"
+statement = "finalCertificate = true from per-load finalRow t = true for all t : Fin 28"
+premises = ["L.1.1", "L.1.2", "L.1.3"]
+owner = "neon-2"
+est_days = 0.25
+sha = "4a495fcaa1"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.1.ASM"
+module = "SourceLowBridge2752"
+theorem = "low_rows_of_final"
+statement = "L.1 assembly: CommonPairRows from finalCertificate = true (census 6.1.1)"
+premises = ["L.1.4"]
+owner = "neon-2"
+est_days = 0.25
+sha = "4a495fcaa1"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.2.ASM"
+module = "SourceLowBridge2752"
+theorem = "low_terminal_of_final"
+statement = "L.2 assembly: dutyPrice (Radius.naturalDeck gridUnit) ≤ 117578906 / 10^6 from finalCertificate = true (census 6.1.2-6.1.4)"
+premises = ["L.1.4"]
+owner = "neon-2"
+est_days = 0.25
+sha = "4a495fcaa1"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.3.1"
+module = "Uniform2752InteriorQuotedAssembly"
+theorem = "quoted_slices_75"
+statement = "SourceCheck.slices via QuotedSpec.toQuoted (SortedStrings, ZeroSlice, SweepGeometry, TapePrice) on all 75 pairs (census 6.2.2.5)"
+premises = []
+owner = "neon-2"
+est_days = 0.75
+sha = "7b82f55c1e"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.3.2"
+module = "Uniform2752InteriorHistoryCertificate"
+theorem = "source_check_dates_and_ledgers"
+statement = "SourceCheck.first/other PhysicalDate and M13-M16 canonical jointLedgers closure (census 6.2.2.6, 6.2.2.12-13)"
+premises = ["L.3.3.4"]
+owner = "carbon-2"
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.3.3.1"
+module = "Uniform2752InteriorJointConcreteLayout"
+theorem = "firstRank_and_encoding"
+statement = "Rank-tagged first-root sites (LargeIdx, SmallIdx), firstRank, and small-marker Encoding (opus-b1-joint-staged)"
+premises = []
+owner = "opus-b1"
+est_days = 1.0
+sha = "bd3ad22891"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.3.3.2"
+module = "Uniform2752InteriorJointHRefLevels"
+theorem = "hrefPrices_bill_le"
+statement = "For q ≤ 28, column bill over i ≤ q bounded by HRef via small, levels, mxOf, and hrefPrices_pay (opus-b1-joint-staged)"
+premises = ["L.3.3.1"]
+owner = "opus-b1"
+est_days = 1.0
+sha = "bd3ad22891"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.3.3.3"
+module = "Uniform2752InteriorBandGridBill"
+theorem = "grid_bill"
+statement = "Catalog.grid_bill and InteriorBandGridSweep transfer from model hypotheses to grid bill (opus-b1-joint-staged)"
+premises = ["L.3.3.1"]
+owner = "opus-b1"
+est_days = 0.75
+sha = "bd3ad22891"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.3.3.4"
+module = "Uniform2752InteriorJointNontripleCatalog"
+theorem = "firstNontriple"
+statement = "firstClass_col_mem, classPrices, and firstNontriple column bill bound (opus-b1-joint-staged)"
+premises = ["L.3.3.2", "L.3.3.3"]
+owner = "opus-b1"
+est_days = 1.0
+sha = "bd3ad22891"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.3.4.0"
+module = "Uniform2752InteriorPairBridge2752"
+theorem = "exactSum_le_of_pairBound"
+statement = "cs75_sum = 2220768243, fastJointKernel_eq, pairBound_of_nat, and exactSum_le_of_pairBound bridge (census 6.2.3.1; (k=2,q=4) probe at b85406219b)"
+premises = ["L.3.2"]
+owner = "neon-1"
+est_days = 0.5
+sha = "b85406219b"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.3.4.1"
+module = "Uniform2752InteriorPairAll75"
+theorem = "pairBound_all_75"
+statement = "Generated 75-pair PairBound fastJointKernel cs75 certificates across all 75 priced pairs (census 6.2.3; sharding pending neon-1 probe)"
+premises = ["L.3.1", "L.3.4.0"]
+owner = ""
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.3.ASM"
+module = "Uniform2752InteriorParamIntegrated"
+theorem = "interior_joint_bound"
+statement = "L.3 assembly: 2^20 * Physical.totalCost Physical.exactRows ≤ 2530580843 (census 6.2)"
+premises = ["L.3.1", "L.3.2", "L.3.3.4", "L.3.4.0", "L.3.4.1"]
+owner = "carbon-2"
+est_days = 0.5
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.4.1"
+module = "FastEndDP2752"
+theorem = "fast_end_dp"
+statement = "Zero-table End book8 + List DP replacing 130 Alias29End*/NativeExtraOut* private modules"
+premises = []
+owner = "neon-3"
+est_days = 0.75
+sha = "c37f12d4ff"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.4.2"
+module = "Uniform2753Sides"
+theorem = "Sides.cost_eq"
+statement = "Zero-table flat-array SidesFastDP{,1,2} replacing 28 Uniform2753SidesG01..G28 private modules"
+premises = []
+owner = "neon-2"
+est_days = 0.75
+sha = "0f2ed543ee"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.4.3"
+module = "Uniform2752LateDirectLow6"
+theorem = "low_345_and_6_and_open_weighted"
+statement = "Zero-table LateDirectLow{,345,6} + OpenWeightedFastDP replacing 22 ChainPrefixProof private modules"
+premises = ["L.4.5"]
+owner = "neon-2"
+est_days = 0.75
+sha = "0f2ed543ee"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.4.4"
+module = "Uniform2752LateWeightedRankTables"
+theorem = "late_exact_and_rank_tables"
+statement = "Zero-table LateExactPrefixAll + LateWeightedRankTables replacing 15 projected-branch private modules"
+premises = []
+owner = "neon-2"
+est_days = 0.75
+sha = "0f2ed543ee"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.4.5"
+module = "Uniform2752NativeChart41Fast"
+theorem = "chart41_and_profiles_fast"
+statement = "Zero-table NativeChart41Fast (audit41) + LateProfilesFastDP (shapeBound) replacing 2 micro-caches"
+premises = ["L.4.1"]
+owner = "neon-2"
+est_days = 0.5
+sha = "0f2ed543ee"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.4.6"
+module = "Uniform2752LateProductFastDPProof"
+theorem = "late_product_fast_dp"
+statement = "Zero-table BoxPoly29 backward-DP (LateProductFastDPCore + FastDPProof) replacing LateProductCosts/Last/Rows/RateWords"
+premises = []
+owner = "neon-2"
+est_days = 1.0
+sha = "0f2ed543ee"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "L.4.ASM"
+module = "Uniform2752LatePort"
+theorem = "lateSum2752"
+statement = "L.4 assembly: Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.lateSum ≤ 1144 (census 6.3 / 6.3.2)"
+premises = ["L.4.1", "L.4.2", "L.4.3", "L.4.4", "L.4.5", "L.4.6"]
+owner = "neon-2"
+est_days = 0.5
+sha = "0f2ed543ee"
+job = ""
+auditor = ""
+verdict = ""
+
+# --- HeavyInputs leaves (H.1..H.4) ---
+
+[[leaf]]
+id = "H.1.1"
+module = "Uniform2752SweepDirected"
+theorem = "sweep_of_directed_check"
+statement = "LawBox + 2^200 pure-Nat directed 8-bracket checker over SweepDirected{16,32,64} for all 78 rows (neon-1-heavy-bytes @ 959493032a; pending VM heavy)"
+premises = []
+owner = "neon-1"
+est_days = 1.0
+sha = "959493032a"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "H.1.2"
+module = "Uniform2752SweepTransferGraph"
+theorem = "sweep_ready_and_transfer_graph"
+statement = "Compressed Sweep{16,32,64}Ready2752, SweepWaveBooks, and computed SweepTransferGraph DAG (neon-1-heavy-bytes @ 959493032a; pending VM heavy)"
+premises = []
+owner = "neon-1"
+est_days = 0.75
+sha = "959493032a"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "H.1.ASM"
+module = "Uniform2752SweepBridge"
+theorem = "heavy_sweepRetained"
+statement = "H.1 assembly: heavyInputs_closed.sweepRetained matching FinalAssembly.HeavyInputs (0 open premises; neon-1-heavy-bytes @ 959493032a; pending VM heavy)"
+premises = ["H.1.1", "H.1.2"]
+owner = "neon-1"
+est_days = 0.75
+sha = "959493032a"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "H.2.1"
+module = "Uniform2752S1bCheckLoadFast"
+theorem = "tables_of_load"
+statement = "Factored 17 S1bLoad29..45 slabs (51 cells) + ImageStreamCodec2752 compressed S1bLoad*Data (neon-1-heavy-bytes @ 959493032a; pending VM heavy)"
+premises = []
+owner = "neon-1"
+est_days = 1.0
+sha = "959493032a"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "H.2.ASM"
+module = "Uniform2752S1bAll"
+theorem = "firstRetained_closed"
+statement = "H.2 assembly: heavyInputs_closed.firstRetained matching FinalAssembly.HeavyInputs (0 open premises; neon-1-heavy-bytes @ 959493032a; pending VM heavy)"
+premises = ["H.2.1"]
+owner = "neon-1"
+est_days = 0.5
+sha = "959493032a"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "H.3.ASM"
+module = "Uniform2752S1bAll"
+theorem = "middleRetained_closed"
+statement = "H.3 assembly: heavyInputs_closed.middleRetained matching FinalAssembly.HeavyInputs (0 open premises; neon-1-heavy-bytes @ 959493032a; pending VM heavy)"
+premises = ["H.2.1"]
+owner = "neon-1"
+est_days = 0.5
+sha = "959493032a"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "H.4.1"
+module = "HeavyFinalSlabs0"
+theorem = "final_slabs_0_1_2"
+statement = "HeavyFinalSlabs{0,1,2} closing 36 ≤ j < 44 for all i+1 < 46 (neon-1-heavy-bytes @ 959493032a; pending VM heavy)"
+premises = []
+owner = "neon-1"
+est_days = 0.75
+sha = "959493032a"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "H.4.ASM"
+module = "HeavyFinalDate2752"
+theorem = "finalDate_closed"
+statement = "H.4 assembly: heavyInputs_closed.finalDate matching FinalAssembly.HeavyInputs (0 open premises; neon-1-heavy-bytes @ 959493032a; pending VM heavy)"
+premises = ["H.4.1"]
+owner = "neon-1"
+est_days = 0.5
+sha = "959493032a"
+job = ""
+auditor = "opus-e1"
+verdict = "SOUND"

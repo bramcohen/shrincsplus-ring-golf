@@ -9,9 +9,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Stores.Owner (Height)
-open Stores (Cached Menu)
-open Cached (Args Valid ptr Side WalkRegs)
-open Signer (MenuMiss)
+open Alias29.U2752.Signer.Scan.Stores.Cached (Args Valid ptr Side WalkRegs)
 open Uniform2752.Digest (Place)
 open Issue (ownerStop)
 open Cache (Slot Paired Hot addrOf halfSlot halfAddr credit)
@@ -22,7 +20,6 @@ set_option maxHeartbeats 3000000
 variable {h : Height} {L : Finset (Slot h)} {s t u v : MachineState} {g : Args} {p : Place}
   {o : Fin h.count} {i : Fin 2} {k : Fin 25}
 
-open Signer (OwnerMenu)
 variable {tip : Word} {f a n : ℕ}
 
 private theorem spillCopy (x : Probe.Spill s t) : KeptCopy s t :=
@@ -30,16 +27,16 @@ private theorem spillCopy (x : Probe.Spill s t) : KeptCopy s t :=
 
 def Joint (q : Hash) (p : Place) (L M : Finset (Cache.Slot h)) (s t u v : MachineState)
     (tip : Word) (f a n : ℕ) :=
-  ∃ z w, OwnerMenu.Back q s z u tip f a n ∧ OwnerMenu.Back q t w v tip f a n ∧
-    OwnerMenu.reply q t w f a n = OwnerMenu.reply q s z f a n ∧
+  ∃ z w, Alias29.U2752.Signer.OwnerMenu.Back q s z u tip f a n ∧ Alias29.U2752.Signer.OwnerMenu.Back q t w v tip f a n ∧
+    Alias29.U2752.Signer.OwnerMenu.reply q t w f a n = Alias29.U2752.Signer.OwnerMenu.reply q s z f a n ∧
     Cache.Growth q p L M s z ∧ Cache.RootQuery M s z u f a n ∧
     ∀ x ∈ M, Cache.Unchanged z u x
 
 theorem runBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
-    (la : OfferAt p s) (lb : OfferAt p t) (e : OwnerMenu.Entry s tip f a n)
-    (e' : OwnerMenu.Entry t tip f a n)
-    (same : OwnerMenu.args t f a n = OwnerMenu.args s f a n)
-    (owner : (OwnerMenu.args s f a n).owner.toNat = o.val) :
+    (la : OfferAt p s) (lb : OfferAt p t) (e : Alias29.U2752.Signer.OwnerMenu.Entry s tip f a n)
+    (e' : Alias29.U2752.Signer.OwnerMenu.Entry t tip f a n)
+    (same : Alias29.U2752.Signer.OwnerMenu.args t f a n = Alias29.U2752.Signer.OwnerMenu.args s f a n)
+    (owner : (Alias29.U2752.Signer.OwnerMenu.args s f a n).owner.toNat = o.val) :
     ∃ u v len M, good q ownerStop (.leaf p) s u len ∧ good q ownerStop (.leaf p) t v len ∧
       ResultPair q M s t u v tip f a n ∧ Joint q p L M s t u v tip f a n ∧ L ⊆ M ∧ len + credit M ≤ 255 + credit L := by
   obtain ⟨a₀,start,A⟩ := Probe.setup e
@@ -59,14 +56,14 @@ theorem runBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
       A.pc B.pc A.side side
   have leftPos := (la.move ac.inputs).move U.copy.inputs
   have rightPos := (lb.move bc.inputs).move V.copy.inputs
-  have req := common leftPos rightPos post hx hy (OwnerMenu.args s f a n)
+  have req := common leftPos rightPos post hx hy (Alias29.U2752.Signer.OwnerMenu.args s f a n)
   rw [← same] at V
   obtain ⟨u,one,X⟩ := root q e.valid leftPos U.pc U.ready hl hr U.left U.right (exit e A U)
   obtain ⟨v,two,Y⟩ := root q e'.valid rightPos V.pc V.ready hl hr V.left V.right (exit e' B V)
   obtain ⟨x₁,y₁⟩ := selectors e A U
   obtain ⟨x₂,y₂⟩ := selectors e' B V
-  have eq : OwnerMenu.reply q t r f a n = OwnerMenu.reply q s l f a n := by
-    unfold OwnerMenu.reply Menu.rootRequest
+  have eq : Alias29.U2752.Signer.OwnerMenu.reply q t r f a n = Alias29.U2752.Signer.OwnerMenu.reply q s l f a n := by
+    unfold Alias29.U2752.Signer.OwnerMenu.reply Alias29.U2752.Signer.Scan.Stores.Menu.rootRequest
     rw [x₁,y₁,x₂,y₂,same,req]
   have g0 : Cache.Growth q p L L s a₀ := Cache.Growth.stay ac
     (Cache.Keep.region L (t := a₀) (fun z lo _ => A.spill z (.inr (by omega)))).body

@@ -1,5 +1,5 @@
 import LateDirectSixFees
-import Uniform2754ChainLateProofDpDirectBound
+import Uniform2754ChainLateProofDirectCharge
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows.Six
 open Finset

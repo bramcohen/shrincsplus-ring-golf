@@ -328,7 +328,7 @@ theorem det_match_step_frame (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : S
         (by rw [succ_matched]; unfold matchedNext
             rw [if_neg d4,if_pos (show Fresh l H (h (pairQuery l I H li ri)) from ok)]),rfl,?_,
         ⟨res,B.appendInv H L li ri v inv,
-          sh.insert_update a.two (appended_len l H li ri v) rfl rfl tagA⟩,(by intro e; cases e),pre,trace,hf.weaken (by rw [Ledger.steps_add]; simp only [body,loopsOnly,Ledger.steps,fixedCost]; omega),?_⟩
+          sh.insert_update a.two (appended_len l H li ri v) rfl rfl tagA⟩,(by intro e; cases e),pre,trace,hf.weaken (by rw [Ledger.steps_add]; simp only [v,body,loopsOnly,Ledger.steps,fixedCost]; omega),?_⟩
       · have := remaining_appended (l := l) (li := li) (ri := ri) (v := v) a.two hA room
         exact lex3_fst (show remaining l (H.appended l li ri v) < remaining l H by omega)
       · have cost' : k ≤ 10 * (tagIdx H.top (H.label l v)).length + 59 := cost

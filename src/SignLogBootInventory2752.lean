@@ -68,7 +68,6 @@ namespace Alias29.U2752.SignerLog.HT3Walk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open HT3.Launch (Loaded)
 open HT3.Launch.Layout (initialCount walkHeap walkShape)
 set_option autoImplicit false
 set_option maxRecDepth 20000
@@ -85,7 +84,7 @@ theorem childBelow {lo hi : Word} {a : BitVec 256}
 #print axioms childBelow
 
 theorem initialInventory {s : MachineState} {seed : BitVec 128} {h : Hash} {ra sp : Word}
-    (a : Loaded .sign h seed ra sp s) : Inventory s := by
+    (a : HT3.Launch.Loaded .sign h seed ra sp s) : Inventory s := by
   have shape := walkShape a
   have heap := walkHeap a
   have pool := heap.pool a

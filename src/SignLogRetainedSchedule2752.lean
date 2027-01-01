@@ -25,7 +25,7 @@ open Uniform2752.CountScreen (layer)
 open Uniform2753.CountScreen (Row)
 open Verifier
 open LowerFold (firstIndex padded)
-variable {i : Fin 9} {ys : Ends}
+variable {i : Fin 9} {ys : PairWrite.Ends}
 
 theorem lowerLayer (l : Layer) : LowerFold.row l = layer (wireIndex l).val := by
   cases l <;> rfl
@@ -61,7 +61,7 @@ theorem lowerPad (i : Fin 9) (hk : k < rounds l) :
   simp only [Bool.and_eq_true,decide_eq_true_eq,beq_iff_eq]
   omega
 
-theorem lowerPair (i : Fin 9) (ys : Ends) (hk : k < rounds l) :
+theorem lowerPair (i : Fin 9) (ys : PairWrite.Ends) (hk : k < rounds l) :
     Absorb.pair (wireIndex l) ys ((layer (wireIndex l).val).schedule i (rounds l-1-k)) =
       (ys (firstIndex l i.val k),
         PairWrite.right ys (firstIndex l i.val k) (padded l (firstIndex l i.val k))) := by

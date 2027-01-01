@@ -12,7 +12,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (bump beginAt endAt limitAt)
 open Signer.OwnerTip (w read small)
 open WordMem
@@ -29,10 +29,10 @@ variable {entry call ringState out : MachineState} {r : Retained x entry call ri
 open Stores.Owner.LogRows (rootTag)
 
 theorem OwnerView.memberTag (view : OwnerView x A c L s) (eq : h = height x.p)
-    (lt : m < top (owner (profile x.p))) {ptr : Word}
+    (lt : m < OwnerPath.top (PathWire.owner (profile x.p))) {ptr : Word}
     (mem : At A c j ptr) (same : j / 2 = paidRow x (m+1)) :
     StoredTag (packCell s ptr) (ownerMod (profile x.p) m) (stamp s ptr) := by
-  have le : m+1 ≤ top (owner (profile x.p)) := lt
+  have le : m+1 ≤ OwnerPath.top (PathWire.owner (profile x.p)) := lt
   obtain ⟨lo,_,hi⟩ := paidRange x le
   have inside := hi (by omega)
   have even : h.count % 2 = 0 := by cases h <;> decide
@@ -56,7 +56,7 @@ def CommonStamp (s : MachineState) (M : ℕ) (ps : Word × Word) :=
   ∃ t, StoredTag (packCell s ps.1) M t ∧ StoredTag (packCell s ps.2) M t
 
 theorem OwnerView.comparison (view : OwnerView x A c L s) (eq : h = height x.p)
-    (lt : m < top (owner (profile x.p))) :
+    (lt : m < OwnerPath.top (PathWire.owner (profile x.p))) :
     CommonStamp s (ownerMod (profile x.p) m) (observed (profile x.p) x.rowIndex s m) := by
   have same := (view.parent eq lt).matched
   rw [PathWire.observed_next lt] at same
@@ -74,8 +74,8 @@ theorem stampKey {p : Word} {t : ℕ} (tag : StoredTag (packCell s p) 128 t) :
   omega
 
 theorem OwnerView.rootStamp (view : OwnerView x A c L s) (eq : h = height x.p) :
-    CommonStamp s (ownerMod (profile x.p) (top (owner (profile x.p))))
-      (observed (profile x.p) x.rowIndex s (top (owner (profile x.p)))) := by
+    CommonStamp s (ownerMod (profile x.p) (OwnerPath.top (PathWire.owner (profile x.p))))
+      (observed (profile x.p) x.rowIndex s (OwnerPath.top (PathWire.owner (profile x.p)))) := by
   have size : 3 < h.count := by cases h <;> decide
   have l := (view.origins.inner view.lane.layout (by decide) (by omega) view.first).stored
   have r := (view.origins.inner view.lane.layout (by decide) size view.second).stored

@@ -44,27 +44,36 @@ theorem read_of_list {β : Type} (pg : Programs sz) (sk : SecretKey)
 
 variable (d : Dig) (r : Starts) (T : DigTab)
 
+private def readCore (c : CoreState) : Option (Salt × Message) → CoreState
+  | none => c
+  | some p => askHash d r T p.1 p.2 c
+
 def update (e : Event sz) (c : CoreState) : CoreState :=
   match e with
   | .issue n _ => askSign d r T n c
-  | .read q _ =>
-    match frame q with
-    | none => c
-    | some (u,n) => askHash d r T u n c
+  | .read q _ => readCore d r T c (frame q)
 
 def historyCore : History sz → CoreState
   | [] => emptyCore
   | e :: es => update d r T e (historyCore es)
 
+private theorem read_later {c : CoreState} (hc : TInv d r T c) (opt : Option (Salt × Message)) :
+    Later d r T c (readCore d r T c opt) := by
+  cases opt with
+  | none => exact Later.start hc
+  | some p => exact hash_later p.1 p.2 hc
+
+private theorem read_signed {c : CoreState} (hc : TInv d r T c) (opt : Option (Salt × Message))
+    (hs : IsSignedAt (readCore d r T c opt) m z) : IsSignedAt c m z := by
+  cases opt with
+  | none => exact hs
+  | some p => exact (askHash_ok d r T p.1 p.2 c hc).2.2.1 m z hs
+
 theorem later (e : Event sz) {c : CoreState} (hc : TInv d r T c) :
     Later d r T c (update d r T e c) := by
   cases e with
   | issue n _ => exact sign_later n hc
-  | read q _ =>
-    unfold update
-    cases hf : frame q with
-    | none => exact Later.start hc
-    | some p => exact hash_later p.1 p.2 hc
+  | read q _ => exact read_later d r T hc (frame q)
 
 theorem valid (es : History sz) : TInv d r T (historyCore d r T es) := by
   induction es with
@@ -83,13 +92,7 @@ theorem signed (es : History sz) (hs : IsSignedAt (historyCore d r T es) m z) :
     have ok := valid d r T es
     cases e with
     | read q w =>
-      apply old
-      simp only [historyCore,update] at hs
-      cases hf : frame q with
-      | none => rw [hf] at hs; exact hs
-      | some p =>
-        rw [hf] at hs
-        exact (askHash_ok d r T p.1 p.2 _ ok).2.2.1 m z hs
+      exact old (read_signed d r T ok (frame q) hs)
     | issue n v =>
       rcases (askSign_ok d r T n _ ok).2.2 m z hs with h0 | ⟨rfl,hc⟩
       · exact old h0
@@ -103,7 +106,10 @@ theorem seen (es : History sz) {w : BitVec 256}
   | cons e es ih =>
     have ok := valid d r T es
     rcases List.mem_cons.mp read with rfl | ht
-    · simp only [historyCore,update,frame_msg]
+    · have eq : historyCore d r T (Event.read (msg z m) w :: es) =
+          askHash d r T z m (historyCore d r T es) :=
+        congrArg (readCore d r T (historyCore d r T es)) (frame_msg z m)
+      rw [eq]
       exact (askHash_ok d r T z m _ ok).2.2.2 y present
     · have growth := (later d r T e ok).grows
       exact (ih ht).imp (fun h0 => growth.seen _ h0) (fun h0 => growth.signed _ _ h0)
@@ -122,6 +128,8 @@ theorem signal (g : Game _root_.Alias29.Digest.Answer)
     fun hon => no (from_honest _ m z y hon),covered⟩
 
 #print axioms read_of_list
+#print axioms read_later
+#print axioms read_signed
 #print axioms later
 #print axioms valid
 #print axioms signed

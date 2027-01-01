@@ -26,7 +26,7 @@ theorem headWrite (h : Hash) (p : Place) (heads : HeadRoom s) (frames : PairedIn
     (table : Buckets s t (cells (headPtr s j)) items ends)
     (used : ∀ i, ∀ x ∈ items i, ∃ m, m < c j ∧ x = record s j m) :
     ∃ u v, OwnerWalk h p s t u v 2568 ∧ HeapOnly s u ∧ HeapOnly t v ∧
-      Appended (loaded (appending d s)) (loaded (appending d t)) u v (ends k) (items k) ∧
+      Appended (Alias29.U2752.LogHeads.Append.loaded (appending d s)) (Alias29.U2752.LogHeads.Append.loaded (appending d t)) u v (ends k) (items k) ∧
       (Accept s (items k) 256 → u.pc = d.seek+576 ∧
         Buckets u v (cells (headPtr s j))
           (fun i => if i = k then items k ++ [s.getReg .x8] else items i)
@@ -37,8 +37,8 @@ theorem headWrite (h : Hash) (p : Place) (heads : HeadRoom s) (frames : PairedIn
   rw [← same] at right
   obtain ⟨u,v,i,m,left,right,li,mr,out,yes,no⟩ := both_appends l.pc r.pc
     (l.indexed frames.left child (table.left k)) (r.indexed frames.right child right) a
-  let x := loaded (appending d s)
-  let y := loaded (appending d t)
+  let x := Alias29.U2752.LogHeads.Append.loaded (appending d s)
+  let y := Alias29.U2752.LogHeads.Append.loaded (appending d t)
   have b : Buckets x y (cells (headPtr x j)) items ends :=
     ⟨fun i => (table.left i).keep (t := x) rfl,
       fun i => (table.right i).keep (t := y) rfl,table.apart⟩

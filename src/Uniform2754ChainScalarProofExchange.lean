@@ -1,4 +1,4 @@
-import Uniform2754ChainScalarProofPhysicalEnd
+import Uniform2754ChainScalarProofPhysical
 namespace Uniform2754.ChainScalarProof
 open Short2755.Primary.RootGame.Alias29.Reentry.Partial Finset
 open _root_.Alias29

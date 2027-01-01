@@ -56,7 +56,7 @@ theorem copyMenu (h : Height) (cp : KeptCopy a b) : MenuData h a b := by
 theorem History.quarterRead (history : History q p a L s) (tag : Chain.Header p H)
     (live : quarterSlot o i j l ∈ L) :
     let ptr := addrOf (quarterSlot o i j l)
-    let P := row o.val i.val j.val
+    let P := Signer.MenuMiss.row o.val i.val j.val
     Loaded q H (serial o.val i.val j.val) (degree a 1) l.val s ptr
       (load a P) (load a (P+32)) ∧ (s.getWord32 (ptr+48)).toNat = l.val := by
   rcases history.born _ live with e|e

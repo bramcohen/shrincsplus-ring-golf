@@ -31,16 +31,38 @@ theorem SaltWords.value (salt : SaltWords sa s) : (Signer.PackValue.triple s.mem
   have small := ZMod.val_lt sa
   omega
 
+-- OwnerLateCapacity2752.md
+private def lateFields : List (Nat × Nat) :=
+  (120, 262) :: (List.ofFn (fun i => ((0 : Nat), Wire.leafNonceR i)) ++
+    (0, 5) :: (62, 190214365) :: List.ofFn (fun i => (Wire.leafW i, Wire.leafH i)))
+
+private def fieldSize (m : Nat × Nat) := 2^m.1 * m.2
+
+private theorem latePositive (k : Fin 4) (j : Fin 11) :
+    0 < capacity k (133 + j.val) := by
+  have fixed : ∀ t : Fin 11, 0 < fieldSize ((lateFields[t.val]?).getD (0,0)) := by
+    decide +kernel
+  have shared (tail : List (Nat × Nat)) :
+      0 < fieldSize (((lateFields ++ tail)[j.val]?).getD (0,0)) := by
+    rw [List.getElem?_append_left (show j.val < lateFields.length from j.isLt)]
+    exact fixed j
+  rw [capacity,Wire.layout,show 133 + j.val = 131 + j.val + 1 + 1 by omega,
+    List.getD_cons_succ,List.getD_cons_succ,List.getD_eq_getElem?_getD,
+    List.getElem?_append_right (by rw [List.length_ofFn]; omega),List.length_ofFn,
+    Nat.add_sub_cancel_left]
+  exact shared (List.ofFn (fun i => ((104 : Nat), Verifier.pathRadix (Wire.pathMod k i))))
+
+#print axioms latePositive
+
 private theorem positive (k : Fin 4) (i : ℕ) (lo : 69 ≤ i) (hi : i < 144) :
     0 < capacity k i := by
   by_cases early : i < 133
   · let j : Fin 131 := ⟨i-2,by omega⟩
     rw [show i = 2+j.val by dsimp only [j]; omega,OwnerFinish.mark_capacity]
     decide
-  have late : ∀ m : Fin 4, ∀ j : Fin 11, 0 < capacity m (133+j.val) := by decide +kernel
   let j : Fin 11 := ⟨i-133,by omega⟩
   rw [show i = 133+j.val by dsimp only [j]; omega]
-  exact late k j
+  exact latePositive k j
 
 def RingFields (k : Fin 4) (s : MachineState) :=
   ∀ i, i = 1 ∨ 4 ≤ i ∧ i < 48 → (Signer.PackValue.triple s.mem i).toNat < capacity k i

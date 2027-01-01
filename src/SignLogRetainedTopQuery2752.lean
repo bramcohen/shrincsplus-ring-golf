@@ -12,7 +12,7 @@ open ShrincsGolf OracleComp
 open Alias29.Images.FieldTree (Node chainNodeOf startOf)
 open PairWrite (Ends)
 open Verifier.Reference.Selected (Agree)
-variable {h : Hash} {f c j k n st : ℕ} {es : List Node} {X : Node} {Y : Ends}
+variable {h : Hash} {f c j k n st : ℕ} {es : List Node} {X : Node} {Y : PairWrite.Ends}
 
 open Alias29.Images.FieldTree (packHdr0 hiMaskOf nodeHiBit wireF wireFold)
 open ShrincsGolfCandidate.S2795.Wire (mkQuery packWords packWords_toNat)

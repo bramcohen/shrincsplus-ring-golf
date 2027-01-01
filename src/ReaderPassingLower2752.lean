@@ -103,10 +103,12 @@ theorem lower_prefix {m : Message} (d : Reference.Decoded h m) (pk : PublicKey) 
       lowerCalls d ++ qs := by
   obtain ⟨t,_,i,hi⟩ := through_owner d pk
   refine ⟨queryList h (Riscv.execute image CYCLE_LIMIT t),?_⟩
+  let packed : ShrincsGolf.Input size .verify := (m,pk,d.encode)
+  change queryList h (machinePrograms images2752 .verify packed) = _
   unfold machinePrograms
   rw [map_calls]
   simp only [Submission.run,queryList_bind,queryList_pure,List.append_nil]
-  rw [← calls_stable h _ _ i (images2752_verify_finished h (m,pk,d.encode))]
+  rw [← calls_stable h _ _ i (images2752_verify_finished h packed)]
   exact hi CYCLE_LIMIT
 
 #print axioms to_owner_calls

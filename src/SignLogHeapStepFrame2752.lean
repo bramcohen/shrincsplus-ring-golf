@@ -63,6 +63,7 @@ theorem StepFrame.of_run (head : HeadFrame s t) (keep : SearchMemory s t)
 theorem StepFrame.ordinary (h : Hash) (run : Steps SignerLog.image s k d t)
     (head : HeadFrame s t) (keep : SearchMemory s t) : StepFrame h s t [] d := by
   refine of_run head keep ?_
+  change FixedSegment SignerLog.image h (Eq t) s 0 d
   simpa only [Nat.add_zero] using
     (FixedSegment.steps run (FixedSegment.next (h := h) (post := Eq t) rfl))
 

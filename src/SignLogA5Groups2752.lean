@@ -15,7 +15,6 @@ open SignerLog.Scan.TargetStages (stop permitted)
 open SignerLog.Scan.TargetStages.Packets (w0 prf_permitted)
 open SignerLog.Scan.TargetStages.Issue (TracePrefix)
 open SignerLog.Leaf (Invariant relink Inside)
-open Uniform2752.Reuse.Mask (Addr)
 open LeafMark.Fold (total)
 set_option autoImplicit false
 set_option maxRecDepth 20000
@@ -30,7 +29,7 @@ def groupList (l : Layer) (seed : BitVec 128) (tree : Word) (g : ℕ) : ℕ → 
   | _, 0 => []
   | j, n+1 => wirePrfHt (layer l) tree.toNat g j seed :: groupList l seed tree g (j+1) n
 
-theorem groupListFacts (a : Addr) (l : Layer) (seed : BitVec 128) (tree : Word) (g j n : ℕ) :
+theorem groupListFacts (a : Uniform2752.Reuse.Mask.Addr) (l : Layer) (seed : BitVec 128) (tree : Word) (g j n : ℕ) :
     (groupList l seed tree g j n).length = n ∧
       ∀ q ∈ groupList l seed tree g j n, permitted a q := by
   induction n generalizing j with
@@ -115,7 +114,7 @@ private theorem groupFront (r : Word) (h : Hash) (ready : Ready l s g tree)
   obtain ⟨t,tail⟩ := collectList r h before (by unfold calls size; omega) lead.1
   exact ⟨t,lead.trans tail⟩
 
-theorem groupQueries (a : Addr) (r z : Word) (hg : g < groups l)
+theorem groupQueries (a : Uniform2752.Reuse.Mask.Addr) (r z : Word) (hg : g < groups l)
     (rs : Ready l s g tree) (rv : Ready l v g tree)
     (p : Group l h s t g tree) (q : Group l h v w g tree)
     (seedEq : seedWords s = seedWords v) (left : Invariant l s) (right : Invariant l v) :
@@ -135,7 +134,7 @@ theorem groupQueries (a : Addr) (r z : Word) (hg : g < groups l)
 private theorem stableSeed (f : All.Fixed s t) : seedWords t = seedWords s := by
   rw [seedWords,seedWords,f 24 (.inl (by decide)),f 16 (.inl (by decide))]
 
-private theorem suffixQueries (a : Addr) (r z : Word) (h : Hash) (n : ℕ)
+private theorem suffixQueries (a : Uniform2752.Reuse.Mask.Addr) (r z : Word) (h : Hash) (n : ℕ)
     (cap : g+n = groups l)
     (rs : g < groups l → Ready l s g tree) (rv : g < groups l → Ready l v g tree)
     (sp : s.getReg .x2 = 0x18d0) (sp' : v.getReg .x2 = 0x18d0)
@@ -174,7 +173,7 @@ private theorem lead (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0) (h : Hash
   rw [seedWords,mem 24 (by decide),mem 16 (by decide)]
   rfl
 
-theorem builderQueries (a : Addr) (h : Hash) (pc : s.pc = base l) (pc' : v.pc = base l)
+theorem builderQueries (a : Uniform2752.Reuse.Mask.Addr) (h : Hash) (pc : s.pc = base l) (pc' : v.pc = base l)
     (sp : s.getReg .x2 = 0x18d0) (sp' : v.getReg .x2 = 0x18d0)
     (treeEq : s.getReg .x11 = v.getReg .x11) (seedEq : seedWords s = seedWords v) :
     ∃ t w, Twin l h a (s.getReg .x1) (v.getReg .x1)
@@ -187,7 +186,7 @@ theorem builderQueries (a : Addr) (h : Hash) (pc : s.pc = base l) (pc' : v.pc = 
     (e.trans (seedEq.trans f.symm)) left.1 right.1
   exact ⟨t,w,xs,len,ok,left.trans b,right.trans c⟩
 
-theorem installedQueries (a : Addr) (pc : s.pc = base l) (pc' : v.pc = base l)
+theorem installedQueries (a : Uniform2752.Reuse.Mask.Addr) (pc : s.pc = base l) (pc' : v.pc = base l)
     (sp : s.getReg .x2 = 0x18d0) (sp' : v.getReg .x2 = 0x18d0)
     (treeEq : s.getReg .x11 = v.getReg .x11) (seedEq : seedWords s = seedWords v)
     {xs ys : List Query} {i k : ℕ}

@@ -32,7 +32,7 @@ theorem unpack (lo mid hi : Word) :
   congr 1 <;> apply BitVec.eq_of_toNat_eq <;> rw [BitVec.toNat_ofNat] <;> omega
 
 theorem fromWords (a : MachineState) (j : ℕ) :
-    Unpack.node (triple a.mem j).toNat = ordinaryNode a (addr j) :=
+    Unpack.node (triple a.mem j).toNat = ordinaryNode a (Signer.PackValue.addr j) :=
   unpack _ _ _
 
 variable {x : Paid} {d w z s i a : MachineState}
@@ -55,8 +55,8 @@ theorem guard (r : Retained x d w z s i) (copy : KeptCopy a s) :
 theorem mark (r : Retained x d w z s i) (copy : KeptCopy a s)
     (j : ℕ) (lo : 2 ≤ j) (hi : j ≤ 45) :
     (RingWalk.fields r.a r.wire).mark j = ordinaryNode a (Row2.dst .siblings (j-2)) := by
-  have p : addr (2+j) = Row2.dst .siblings (j-2) := by
-    rw [addr,Row2.dst,Row2.word]
+  have p : Signer.PackValue.addr (2+j) = Row2.dst .siblings (j-2) := by
+    rw [Signer.PackValue.addr,Row2.dst,Row2.word]
     congr 1
     omega
   simp only [RingWalk.fields,dif_pos (show j < 131 by omega),r.markField]

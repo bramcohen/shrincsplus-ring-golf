@@ -6,7 +6,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.OwnerTip
-open Signer (OwnerMenu OwnerTip)
 open WordMem
 set_option autoImplicit false
 set_option maxRecDepth 24000
@@ -15,7 +14,7 @@ set_option maxHeartbeats 2500000
 variable {s t u v : MachineState} {p lo hi : Word} {a b n k f : Nat} {im : Image}
 
 open Alias29.U2752.Signer.Scan.Stores
-open OwnerMenu
+open Alias29.U2752.Signer.OwnerMenu
 open Cache (Slot Paired addrOf credit)
 open Uniform2752.Digest (Place)
 variable {q : Hash} {h : Owner.Height} {L M : Finset (Slot h)} {d : Place}
@@ -55,7 +54,7 @@ theorem samePlan (rows : Rows L s t a n) (eq : reply q t v f a n = reply q s u f
   exact sameSearch rows _ _
 
 theorem keep (e : Entry s p f a n) (back : Back q s u v p f a n)
-    (done : OwnerTip.Done v t p f a n) (L : Finset (Slot h)) : Cache.Keep L v t := by
+    (done : Alias29.U2752.Signer.OwnerTip.Done v t p f a n) (L : Finset (Slot h)) : Cache.Keep L v t := by
   have := e.frame_lo
   have := e.apart
   have := e.room
@@ -77,7 +76,7 @@ structure Prior (s t : MachineState) (b : ℕ) (m : Option ℕ) : Prop where
   links : ∀ j < 2, t.getWord32 (w (b+4*j+16)) = s.getWord32 (w (b+4*j+16))
 
 theorem prior (e : Entry s p f a n) (back : Back q s u v p f a n)
-    (done : OwnerTip.Done v t p f a n) (out : OwnerMenu.Result q s u t p f a n)
+    (done : Alias29.U2752.Signer.OwnerTip.Done v t p f a n) (out : Alias29.U2752.Signer.OwnerMenu.Result q s u t p f a n)
     (k : ℕ) (hk : k < n) :
     Prior s t (a+32*k) (plan q s u f a n).found := by
   have := e.records
@@ -92,7 +91,7 @@ theorem prior (e : Entry s p f a n) (back : Back q s u v p f a n)
     omega
   have readBack (j : ℕ) (hj : j = 24 ∨ j = 28) :
       read v (a+32*k+j) = read s (a+32*k+j) := by
-    rw [OwnerTip.read,OwnerTip.read,getWord32_eq,getWord32_eq,back.mem]
+    rw [Alias29.U2752.Signer.OwnerTip.read,Alias29.U2752.Signer.OwnerTip.read,getWord32_eq,getWord32_eq,back.mem]
     · exact e.outside _ (by rw [alignToDword_toNat,small (by omega)]; omega)
     · rw [alignToDword_toNat,small (by omega)]; omega
   constructor

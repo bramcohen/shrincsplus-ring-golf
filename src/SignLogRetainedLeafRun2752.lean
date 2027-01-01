@@ -38,7 +38,6 @@ open Uniform2752.Digest (Place)
 open Alias29.U2752.LogHeap.Logical.Traverse (treeNumber stepDirection walkHeader maxDepth_eq)
 variable {before out : MachineState} {l : Layer} {m : ℕ}
 open Alias29.U2752.LogHeap.Logical (Heap Inputs TipAt tipLeaf tipAnswerH tipWordsH tipHeaderH)
-open Attached.Route.LowerCall (Tip)
 open Attached.Route.HeadTrail (nonces)
 open Verifier.Leaf (Packet)
 open ShrincsGolfCandidate.S2795.Wire (mkQuery)
@@ -71,22 +70,22 @@ theorem TripleAt.words (tr : TripleAt I P) (a : Alias29.U2752.LogHeap.Logical.Ti
     rfl
 
 theorem repeatedLeaf (P : Packet) (a : BitVec 256) :
-    Tip.query (P.input 0) P.tree a = P.repeatQuery a := by
+    Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.query (P.input 0) P.tree a = P.repeatQuery a := by
   rw [P.repeatQuery_eq]
   apply congrArg (mkQuery 1 le_rfl)
   funext j
   match j with
   | 0 =>
-    rw [Tip.words,Tip.tag,← P.header,BitVec.add_assoc]
+    rw [Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.words,Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.tag,← P.header,BitVec.add_assoc]
     rfl
   | 1 =>
     change P.tree = BitVec.ofNat 64 P.tree.toNat
     rw [BitVec.ofNat_toNat]
   | 2 | 3 | 4 | 5 => rfl
-  | n+6 => simp [Tip.words,Verifier.Leaf.Packet.again]
+  | n+6 => simp [Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.words,Verifier.Leaf.Packet.again]
 
 theorem leafRun (P : Packet) (h : Hash) (l : Layer) (eq : P.layer = wireIndex l) :
-    evalWithAnswerFn h P.run = Tip.reply l h (P.input 0) P.tree (h P.query) := by
+    evalWithAnswerFn h P.run = Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.reply l h (P.input 0) P.tree (h P.query) := by
   rw [Verifier.Leaf.Packet.run,evalWithAnswerFn_bind,evalWithAnswerFn_hQuery,
     Verifier.Leaf.Packet.next,eq]
   cases l with
@@ -119,7 +118,7 @@ theorem extractPair (x : BitVec 129) :
   omega
 
 theorem tipReduction (l : Layer) (a : BitVec 256) :
-    (LeafAnswer.node (wireIndex l) a).extractLsb' 0 128 = Tip.high l a ++ a.extractLsb' 0 64 := by
+    (LeafAnswer.node (wireIndex l) a).extractLsb' 0 128 = Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.high l a ++ a.extractLsb' 0 64 := by
   obtain ⟨lo,hi⟩ := LeafAnswer.parts (wireIndex l) a
   rw [extractPair,lo,hi,LeafAnswer.upper,BitVec.or_comm]
   cases l <;> rfl

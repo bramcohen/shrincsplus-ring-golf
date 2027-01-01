@@ -2,7 +2,7 @@ import Uniform2754ChainPrefixProofRewind
 import Uniform2754ChainPrefixProofNatGrid
 import Uniform2754ChainPrefixProofJoint
 import Uniform2754ChainRepairGapClipGrow
-import Uniform2754ChainPrefixProofSettlement
+import Uniform2754ChainPrefixProofReceipt
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix
 open Contacts Paths Finset Batch
 open scoped Classical

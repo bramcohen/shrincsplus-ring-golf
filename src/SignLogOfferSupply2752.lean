@@ -73,6 +73,8 @@ theorem extra_safe (x : Word) (a : LogCap.extra x) : Safe x := by
     rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
     omega
 
+#print axioms extra_safe
+
 def ResultAt (h : Hash) (p : Place) (l : Layer) (s : MachineState) :=
   ∃ t, Span h l s t (blocks l) (ordinary l) (fuel l) ∧ Report LogCap.extra p l s t
 

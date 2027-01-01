@@ -73,14 +73,14 @@ theorem Spacing.opposite {items : Fin 128 → List Word} {ends : Fin 128 → Wor
     (live : ∀ x ∈ xs, ∃ m, m < c j ∧ x = record s j m)
     (b : Buckets s t (cells (headPtr s k)) items ends)
     (used : ∀ i, ∀ x ∈ items i, ∃ m, m < c k ∧ x = record s k m)
-    (out : Appended (loaded (appending d s)) (loaded (appending d t)) u v q xs) :
+    (out : Appended (Alias29.U2752.LogHeads.Append.loaded (appending d s)) (Alias29.U2752.LogHeads.Append.loaded (appending d t)) u v q xs) :
     Buckets u v (cells (headPtr s k)) items ends := by
   have size : 1 < d.count := by cases d <;> decide
   have active := terminalRange (inv.cells j (by omega) (by omega)) l live
   have both (i : Fin 128) := out.other
-    (l.keep (t := loaded (appending d s)) rfl) (r.keep (t := loaded (appending d t)) rfl)
-    ((b.left i).keep (t := loaded (appending d s)) rfl)
-    ((b.right i).keep (t := loaded (appending d t)) rfl)
+    (l.keep (t := Alias29.U2752.LogHeads.Append.loaded (appending d s)) rfl) (r.keep (t := Alias29.U2752.LogHeads.Append.loaded (appending d t)) rfl)
+    ((b.left i).keep (t := Alias29.U2752.LogHeads.Append.loaded (appending d s)) rfl)
+    ((b.right i).keep (t := Alias29.U2752.LogHeads.Append.loaded (appending d t)) rfl)
     (f.terminals left right ne active
       (terminalRange (inv.cells k (by omega) (by omega)) (b.left i) (used i)))
   exact ⟨fun i => (both i).1,fun i => (both i).2,b.apart⟩

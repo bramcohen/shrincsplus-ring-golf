@@ -1,3 +1,4 @@
+import SignLogHeapSchedule2752
 import SignLogHeapTraceBound2752
 import SignLogHeapTwinAllowance2752
 import SignLogHeapRootAllowance2752
@@ -135,9 +136,9 @@ theorem row_loops (G : Heap) (c : ℕ) (L : Ledger) (a2 : 2 ≤ G.active)
         have s2 : (G.advanced.frame G.active).cur = 0 := by
           rw [Heap.advanced,restate_frame,if_pos rfl]
         have z := cIdx_zero (l := l) s2
+        rw [q0]
         unfold cellQ
         rw [s1,z,past_succ]
-        rw [q0]
         omega)
     show Qpot l G.advanced + (L.loops + 4 * (G.rowEnd - c)) = Qpot l G + L.loops
     have : G.rowEnd = width G.top.step := rfl
@@ -148,7 +149,7 @@ theorem row_loops (G : Heap) (c : ℕ) (L : Ledger) (a2 : 2 ≤ G.active)
     have re : G.rowEnd = width G.top.step := rfl
     rw [re] at hb
     have ot : G.other = G.pa G.active := rfl
-    have tc := twin_cap l G.active
+    have tc := Schedule.twin_cap l G.active
     have oc' : capacity l G.other = capacity l (2 * G.active) := by
       have : G.other = 2 * G.active ∨ G.other = 2 * G.active + 1 := by unfold Heap.other; omega
       rcases this with e | e <;> rw [e]; rw [← tc]
@@ -166,9 +167,9 @@ theorem row_loops (G : Heap) (c : ℕ) (L : Ledger) (a2 : 2 ≤ G.active)
         have z : cIdx l (G.cursored ((recAddr l G.other (c + i + 1)).truncate 32)) G.active =
             c + i + 1 :=
           cIdx_rec (by rw [pe]; exact olt) (by rw [pe,oc']; omega) (by rw [s2,pe])
+        rw [q0]
         unfold cellQ
         rw [s1,z]
-        rw [q0]
         omega)
     show Qpot l (G.cursored _) + (L.loops + 4 * (i + 1)) = Qpot l G + L.loops
     omega
@@ -313,7 +314,10 @@ theorem label_lt {H : Heap} (one : H.active = 2 ∨ H.active = 3) (v : BitVec 25
   have := Nat.mod_lt (v.toNat % 2 ^ 120) m.1
   omega
 
-theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
+noncomputable section
+local instance costPhaseEq : DecidableEq Phase := Classical.typeDecidableEq _
+
+theorem cost_step {c : Config} (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
     (succ l I h c).L.steps + kappa l (succ l I h c) ≤
       c.L.steps + kappa l c +
         (if (succ l I h c).phase = .stopped ∧ (succ l I h c).H.active ≠ 1 then 2627 else 0) := by
@@ -332,27 +336,27 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
     unfold seekNext kappa
     split
     · rename_i e
-      have n1 : H.active ≠ 1 := by intro o; unfold seekCase at e; rw [if_pos o] at e; split_ifs at e
-      show ((L.add head).steps : ℤ) + _ ≤ _
+      have n1 : H.active ≠ 1 := by intro o; unfold seekCase at e; rw [if_pos o] at e; split_ifs at e <;> cases e
+      dsimp only
       have : chi ⟨H,.stopped,L.add head⟩ = 0 := by
         show (if H.active = 1 then (18 : ℤ) else 0) = 0; rw [if_neg n1]
       rw [hs,this,ch0]
       split_ifs <;> push_cast <;> omega
     · rename_i e
       have : chi ⟨H,.tip,L.add head⟩ = 0 := rfl
-      show ((L.add head).steps : ℤ) + _ ≤ _
+      dsimp only
       rw [hs,this,ch0]
       split_ifs <;> push_cast <;> omega
     · rename_i e
       have cu : H.top.cur ≠ 0 := by
         unfold seekCase at e; split_ifs at e <;> first | assumption | cases e
       have : chi ⟨H,.row,L.add head⟩ = 58 := rfl
-      show ((L.add head).steps : ℤ) + _ ≤ _
+      dsimp only
       rw [hs,this,ch0,if_pos cu]
       split_ifs <;> push_cast <;> omega
     · rename_i e
       have cu : H.top.cur = 0 := by
-        unfold seekCase at e; split_ifs at e <;> first | (simp_all) | cases e
+        unfold seekCase at e; split_ifs at e <;> first | (exact of_not_not (by assumption)) | cases e
       have c1 : chi ⟨H.descend,.seek,L.add head⟩ ≤ 76 := by
         show (if H.descend.top.cur ≠ 0 then (76 : ℤ) else 18) ≤ 76; split_ifs <;> omega
       have fs : freeSlots l H.descend = freeSlots l H := rfl
@@ -360,18 +364,18 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
       have lg : Nat.log 2 H.descend.active = Nat.log 2 H.active + 1 := by
         show Nat.log 2 (2 * H.active + H.top.step % 2) = _
         exact log_double a.active.1 (Nat.mod_lt _ (by decide))
-      show ((L.add head).steps : ℤ) + _ ≤ _
+      dsimp only
       rw [hs,fs,lp,lg,ch0,if_neg (by simpa using cu)]
       split_ifs <;> push_cast <;> omega
   | tip =>
     have ta := TipAt.of_case pr.1 pr.2.1 pr.2.2
     have act := pr.1.active
-    have c2' : 4 ≤ H.active := by have := ta.tip; omega
+    have c2' : 4 ≤ H.active := by have tip : count l / 2 ≤ H.active := ta.tip; omega
     have mem : H.active ∈ Finset.Ico 4 (count l) := Finset.mem_Ico.2 ⟨c2',act.2⟩
     set v := tipAnswerH l I h H
     set tw := firstTwin H.top.recs (v.extractLsb' 0 64)
       (Signer.Scan.Attached.Route.LowerCall.Tip.high l v)
-    have fs := freeSlots_insert (l := l) (H' := H.tipped l v tw) (by omega) act.2 ta.room
+    have fs := freeSlots_insert (l := l) (H := H) (H' := H.tipped l v tw) (by omega) act.2 ta.room
       (fun j e => by rw [tipped_frame_other e])
       (by rw [tipped_frame_self]; exact tipFrame_length H _ _)
     have T := allowT_tipped (l := l) (H := H) (v := v) (tw := tw) _ mem ta.room
@@ -379,14 +383,15 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
       allowD_congr (by rw [tipped_frame_other (by omega)]) (by rw [tipped_frame_other (by omega)])
     have Q : Qpot l (H.tipped l v tw) = Qpot l H := Qpot_congr (fun j _ => by
       by_cases e : j = H.active
-      · subst e; rw [tipped_frame_self]; unfold tipFrame; split <;> exact ⟨rfl,rfl⟩
+      · subst e; rw [tipped_frame_self]; exact ⟨rfl,rfl⟩
       · rw [tipped_frame_other e]; exact ⟨rfl,rfl⟩)
     show ((L.add (body (7 * H.top.recs.length))).steps : ℤ) +
         kappa l ⟨H.tipped l v tw,.resume H.top.recs.length,L.add (body (7 * H.top.recs.length))⟩ ≤
-      L.steps + kappa l ⟨H,.tip,L⟩ + (if False then 2627 else 0)
+      L.steps + kappa l ⟨H,.tip,L⟩ + (if Phase.resume H.top.recs.length = .stopped ∧ (H.tipped l v tw).active ≠ 1 then 2627 else 0)
     have hs : (L.add (body (7 * H.top.recs.length))).steps = L.steps + 160 + 7 * H.top.recs.length := by
       rw [Ledger.steps_add]; simp only [body,Ledger.steps,fixedCost]; ring
     unfold kappa loopPot
+    dsimp only
     have ae : (H.tipped l v tw).active = H.active := rfl
     have c134 : chi ⟨H.tipped l v tw,.resume H.top.recs.length,L.add (body (7 * H.top.recs.length))⟩
       = 134 := rfl
@@ -414,7 +419,7 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
         split_ifs at cr with h1 h2 h3 <;> first | omega | cases cr
       obtain ⟨c,c1,cw,ce⟩ := shp.cursor H.active a2 ac cu
       have ot : H.other = H.pa H.active := rfl
-      have tc := twin_cap l H.active
+      have tc := Schedule.twin_cap l H.active
       have olt : H.pa H.active < count l := by unfold Heap.pa; omega
       have ocap : capacity l (H.pa H.active) = capacity l (2 * H.active) := by
         have : H.pa H.active = 2 * H.active ∨ H.pa H.active = 2 * H.active + 1 := by
@@ -424,7 +429,8 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
         have p := shp.partner H.active (by omega) ac
         have rm := hr.real.room (H.pa H.active) (by unfold Heap.pa; omega) olt
         unfold width; rw [← ocap]; have : H.top = H.frame H.active := rfl; rw [this]; omega
-      have ci : cIdx l H H.active = c := cIdx_rec olt (by rw [ocap]; unfold width at cw wm; omega) ce
+      change c ≤ width H.top.step at cw
+      have ci : cIdx l H H.active = c := cIdx_rec olt (by rw [ocap]; exact cw.trans wm) ce
       have idx : H.curIdx l = c := ci
       have sl : H.top.step + 1 ≤ 2 * capacity l (2 * H.active) := by
         have d := shp.drawn H.active (by omega) ac
@@ -438,11 +444,12 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
         have : H.top = H.frame H.active := rfl
         rw [this]; omega
       rw [idx]
-      have RL := row_loops (l := l) H c L a2 ac sl (by unfold width at cw ⊢; omega) ci
+      have RL := row_loops (l := l) H c L a2 ac sl cw ci
       obtain ⟨st,le⟩ := rowNext_steps (l := l) (L := L) H c
       obtain ⟨T,D,F,A⟩ := rowNext_TD (l := l) (L := L) H c
       have chn := rowNext_chi (l := l) (L := L) H c
       unfold kappa loopPot
+      dsimp only
       rw [st,T,D,F,A,c58]
       split_ifs <;> push_cast <;> omega
     · rename_i n2
@@ -454,6 +461,7 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
       have lo : L.loops ≤ (rootNext l H L).L.loops := by
         unfold rootNext; split <;> (show L.loops ≤ L.loops + 4 * 0; omega)
       unfold kappa
+      dsimp only
       rw [st,F,A,c58]
       split_ifs <;> push_cast <;> omega
   | matched li ri =>
@@ -478,15 +486,16 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
         allowD_congr (by rw [matched_frame_other (by omega)]) (by rw [matched_frame_other (by omega)])
       have Q : Qpot l (H.matched l li ri v tw) = Qpot l H := Qpot_congr (fun j _ => by
         by_cases e : j = H.active
-        · subst e; rw [matched_frame_self]; unfold matchedFrame; split <;> exact ⟨rfl,rfl⟩
+        · subst e; rw [matched_frame_self]; exact ⟨rfl,rfl⟩
         · rw [matched_frame_other e]; exact ⟨rfl,rfl⟩)
       have hs : (L.add (body (7 * H.top.recs.length))).steps =
           L.steps + 160 + 7 * H.top.recs.length := by
         rw [Ledger.steps_add]; simp only [body,Ledger.steps,fixedCost]; ring
       show ((L.add (body (7 * H.top.recs.length))).steps : ℤ) +
           kappa l ⟨H.matched l li ri v tw,.resume H.top.recs.length,
-            L.add (body (7 * H.top.recs.length))⟩ ≤ _ + _ + (if False then 2627 else 0)
+            L.add (body (7 * H.top.recs.length))⟩ ≤ _ + _ + (if Phase.resume H.top.recs.length = .stopped ∧ (H.matched l li ri v tw).active ≠ 1 then 2627 else 0)
       unfold kappa loopPot
+      dsimp only
       have ae : (H.matched l li ri v tw).active = H.active := rfl
       have c134 : chi ⟨H.matched l li ri v tw,.resume H.top.recs.length,
         L.add (body (7 * H.top.recs.length))⟩ = 134 := rfl
@@ -517,8 +526,9 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
         show ((L.add (body (10 * (tagIdx H.top (H.label l v)).length + 5))).steps : ℤ) +
             kappa l ⟨H.appended l li ri v,.resume H.top.recs.length,
               L.add (body (10 * (tagIdx H.top (H.label l v)).length + 5))⟩ ≤ _ + _ +
-            (if False then 2627 else 0)
+            (if Phase.resume H.top.recs.length = .stopped ∧ (H.appended l li ri v).active ≠ 1 then 2627 else 0)
         unfold kappa loopPot
+        dsimp only
         have ae : (H.appended l li ri v).active = H.active := rfl
         have c134 : chi ⟨H.appended l li ri v,.resume H.top.recs.length,
           L.add (body (10 * (tagIdx H.top (H.label l v)).length + 5))⟩ = 134 := rfl
@@ -533,6 +543,7 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
         have c0 : chi ⟨H,.stopped,L.add (loopsOnly 2627)⟩ = 0 := by
           show (if H.active = 1 then (18 : ℤ) else 0) = 0; rw [if_neg n1]
         unfold kappa
+        dsimp only
         rw [hs,c0,c18,if_pos ⟨rfl,n1⟩]
         push_cast
         omega
@@ -556,8 +567,8 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
     · rename_i d4
       set P := H.popped
       have pa2 : 2 ≤ P.active := by show 2 ≤ H.active / 2; omega
-      have pac : P.active < count l / 2 := by show H.active / 2 < count l / 2; have := a.active.2; omega
-      have tc := twin_cap l P.active
+      have pac : P.active < count l / 2 := by show H.active / 2 < count l / 2; have := a.active.2; have even := count_even l; omega
+      have tc := Schedule.twin_cap l (H.active / 2)
       have pcur : (P.frame P.active).cur = 0 :=
         (shp.path H.active (UpPath.self _) a.active.1).2.1
       have ci : cIdx l P P.active = 0 := cIdx_zero pcur
@@ -578,10 +589,11 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
       have chn := rowNext_chi (l := l) (L := L) P 0
       have lpP : loopPot l P = Qpot l P + allowT l P (Finset.Ico 4 (count l)) + allowD l P := rfl
       unfold kappa
+      dsimp only
       have : loopPot l (rowNext l P 0 L).H = Qpot l (rowNext l P 0 L).H +
           allowT l (rowNext l P 0 L).H (Finset.Ico 4 (count l)) + allowD l (rowNext l P 0 L).H := rfl
       have lpH : loopPot l H = Qpot l P + allowT l P (Finset.Ico 4 (count l)) + allowD l P := by
-        rw [← lpp]
+        rw [← lpp]; exact lpP
       rw [st,this,T,D,F,A,c134,ap,lpH,fp]
       split_ifs <;> push_cast <;> omega
     · rename_i d4
@@ -595,11 +607,12 @@ theorem cost_step (r : Real l I Offer Inv c s) (go : c.phase ≠ .stopped) :
       have lo : L.loops ≤ (rootNext l H.popped L).L.loops := by
         unfold rootNext; split <;> (show L.loops ≤ L.loops + 4 * 0; omega)
       unfold kappa
+      dsimp only
       rw [st,F,A,fp,c134,ap,← lpp]
       split_ifs <;> push_cast <;> omega
   | stopped => exact absurd rfl go
 
-theorem free_mono (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
+theorem free_mono {c : Config} (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
     freeSlots l (succ l I h c).H ≤ freeSlots l c.H := by
   rcases trace_step (h := h) pr go with e | ⟨_,eh,_⟩
   · omega
@@ -616,7 +629,7 @@ theorem cost_le (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H 
         (if ((succ l I h)^[n] ⟨H,.seek,L⟩).H.active = 1 then 0 else 12 * 320 + 2627) := by
   set c : Config := ⟨H,.seek,L⟩
   have D := (detPhases (I := I) (h := h) B offer).descent (psi l)
-    (fun c s r nd => psi_step r.1.1 nd) r live
+    (fun c s r nd => psi_step (h := h) r.1.1 nd) r live
   have run : ∀ i ≤ n,
       (((succ l I h)^[i] c).L.steps : ℤ) + kappa l ((succ l I h)^[i] c) ≤
         L.steps + kappa l c +
@@ -628,16 +641,20 @@ theorem cost_le (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H 
     | zero =>
       intro _
       refine ⟨?_,le_rfl⟩
-      show (L.steps : ℤ) + kappa l c ≤ L.steps + kappa l c + (if (Phase.seek = .stopped ∧ _) then _ else _)
-      rw [if_neg (by simp)]; omega
+      have nd : ¬ (((succ l I h)^[0] c).phase = .stopped ∧ ((succ l I h)^[0] c).H.active ≠ 1) := by
+        intro e
+        have bad : Phase.seek = .stopped := e.1
+        cases bad
+      rw [if_neg nd, add_zero]
+      exact le_rfl
     | succ i ih =>
       intro hi
       obtain ⟨p,f⟩ := ih (by omega)
       have nd := live i (by omega)
-      rw [if_neg (by simp [nd])] at p
+      simp only [nd, false_and, if_false, add_zero] at p
       obtain ⟨_,t,rt⟩ := D i (by omega)
-      have cs := cost_step (h := h) rt.1 nd
-      have fm := free_mono (h := h) rt.1.1 nd
+      have cs := cost_step (h := h) (c := (succ l I h)^[i] c) rt.1 nd
+      have fm := free_mono (h := h) (c := (succ l I h)^[i] c) rt.1.1 nd
       rw [Function.iterate_succ_apply']
       exact ⟨by omega,le_trans fm f⟩
   obtain ⟨p,f⟩ := run n le_rfl
@@ -658,10 +675,7 @@ theorem cost_le (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H 
   have ph : (potential l H : ℤ) = 320 * (freeSlots l H : ℤ) + loopPot l H := by
     unfold potential loopPot; push_cast; ring
   have hu : chi u = if u.H.active = 1 then 18 else 0 := by
-    show (match u.phase with
-      | .seek => if u.H.top.cur ≠ 0 then 76 else 18
-      | .tip => 0 | .row => 58 | .matched _ _ => 18 | .resume _ => 134
-      | .stopped => if u.H.active = 1 then 18 else 0) = _
+    unfold chi
     rw [stop]
   have goal : ((u.L.steps + potential l u.H : ℕ) : ℤ) ≤
       ((L.steps + potential l H + 58 + (if u.H.active = 1 then 0 else 12 * 320 + 2627) : ℕ) : ℤ) := by
@@ -670,7 +684,7 @@ theorem cost_le (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H 
     by_cases o : u.H.active = 1
     · rw [if_pos o]
       rw [if_pos o] at hu
-      rw [if_neg (by simp [o])] at p
+      simp only [o, ne_eq, not_true_eq_false, and_false, if_false, add_zero] at p
       rw [← ku,hu,o] at p
       simp only [Nat.log_one_right,Nat.cast_zero,mul_zero,sub_zero] at p
       push_cast
@@ -685,4 +699,10 @@ theorem cost_le (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H 
       omega
   exact_mod_cast goal
 
+#print axioms row_loops
+#print axioms cost_step
+#print axioms free_mono
+#print axioms cost_le
+
+end
 end Alias29.U2752.LogHeap.Logical.Traverse

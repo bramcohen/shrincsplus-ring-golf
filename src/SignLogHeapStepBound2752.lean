@@ -48,7 +48,7 @@ def psi (l : Layer) (c : Config) : ℤ :=
   6 * (freeSlots l c.H : ℤ) - 3 * (Nat.log 2 c.H.active : ℤ) + phi c
 
 theorem phi_seek_le (c : Config) (e : c.phase = .seek) : phi c ≤ 3 := by
-  unfold phi; rw [e]; split_ifs <;> omega
+  unfold phi; rw [e]; change (if c.H.top.cur ≠ 0 then (3 : ℤ) else 1) ≤ 3; split_ifs <;> omega
 
 theorem freeSlots_congr (len : ∀ j, (G.frame j).recs.length = (H.frame j).recs.length) :
     freeSlots l G = freeSlots l H :=
@@ -80,8 +80,7 @@ theorem restate_cur (G : Heap) (st : ℕ) (cu : BitVec 32) : (G.restate st cu).t
 
 theorem log_double {a b : ℕ} (ha : 1 ≤ a) (hb : b < 2) : Nat.log 2 (2 * a + b) = Nat.log 2 a + 1 := by
   rw [Nat.log_of_one_lt_of_le (by decide) (by omega)]
-  congr 1
-  omega
+  rw [show (2 * a + b) / 2 = a by omega]
 
 theorem log_half {a : ℕ} (ha : 2 ≤ a) : Nat.log 2 (a / 2) + 1 = Nat.log 2 a := by
   rw [Nat.log_of_one_lt_of_le (b := 2) (n := a) (by decide) ha]
@@ -112,7 +111,7 @@ theorem tipFrame_length (H : Heap) (v : BitVec 256) (tw : Option ℕ) :
     (tipFrame l H v tw).recs.length = H.top.recs.length + 1 := by
   cases tw <;> simp [tipFrame]
 
-theorem psi_step (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
+theorem psi_step {c : Config} (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
     psi l (succ l I h c) + 1 ≤ psi l c := by
   obtain ⟨H,ph,L⟩ := c
   have c8 : 8 ≤ count l := by cases l <;> decide
@@ -125,17 +124,17 @@ theorem psi_step (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
     have p0 : (1 : ℤ) ≤ phi ⟨H,.seek,L⟩ := by
       unfold phi; show (1 : ℤ) ≤ if H.top.cur ≠ 0 then 3 else 1; split_ifs <;> omega
     split
-    · show _ + (0 : ℤ) + 1 ≤ _; omega
-    · show _ + (0 : ℤ) + 1 ≤ _; omega
+    · show _ + (0 : ℤ) + 1 ≤ _; dsimp only; omega
+    · show _ + (0 : ℤ) + 1 ≤ _; dsimp only; omega
     · rename_i e
       have cu : H.top.cur ≠ 0 := by
         unfold seekCase at e; split_ifs at e <;> first | assumption | cases e
       have : phi ⟨H,.seek,L⟩ = 3 := by unfold phi; show (if H.top.cur ≠ 0 then (3 : ℤ) else 1) = 3; rw [if_pos cu]
       show _ + (2 : ℤ) + 1 ≤ _
-      omega
+      dsimp only; omega
     · rename_i e
       have cu : H.top.cur = 0 := by
-        unfold seekCase at e; split_ifs at e <;> first | (simp_all) | cases e
+        unfold seekCase at e; split_ifs at e <;> first | (exact of_not_not (by assumption)) | cases e
       have p1 : phi ⟨H,.seek,L⟩ = 1 := by
         unfold phi; show (if H.top.cur ≠ 0 then (3 : ℤ) else 1) = 1; rw [if_neg (by simpa using cu)]
       have p3 := phi_seek_le (⟨H.descend,.seek,L.add head⟩ : Config) rfl
@@ -143,13 +142,14 @@ theorem psi_step (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
       have lg : Nat.log 2 H.descend.active = Nat.log 2 H.active + 1 := by
         show Nat.log 2 (2 * H.active + H.top.step % 2) = _
         exact log_double a.active.1 (Nat.mod_lt _ (by decide))
+      dsimp only
       rw [fs,lg]
       push_cast
       omega
   | tip =>
     have ta := TipAt.of_case pr.1 pr.2.1 pr.2.2
     have act := pr.1.active
-    have c2 : 2 ≤ H.active := by have := ta.tip; have := count_four l; omega
+    have c2 : 2 ≤ H.active := by have tip : count l / 2 ≤ H.active := ta.tip; have := count_four l; omega
     have fs := freeSlots_insert (l := l) (H' := H.tipped l (tipAnswerH l I h H)
         (firstTwin H.top.recs ((tipAnswerH l I h H).extractLsb' 0 64)
           (Signer.Scan.Attached.Route.LowerCall.Tip.high l (tipAnswerH l I h H)))) c2 act.2 ta.room
@@ -169,9 +169,9 @@ theorem psi_step (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
     have p2 : phi ⟨H,.row,L⟩ = 2 := rfl
     split
     · obtain ⟨e1,e2,e3⟩ := rowNext_shape (l := l) (L := L) H (H.curIdx l)
-      rw [e1,e2,p2]; omega
+      rw [e1,e2,p2]; dsimp only; omega
     · obtain ⟨e1,e2,e3⟩ := rootNext_shape (l := l) (L := L) H
-      rw [e1,e2,p2]; omega
+      rw [e1,e2,p2]; dsimp only; omega
   | matched li ri =>
     have a : MatchAt l I H s li ri := pr
     have act := a.here.active
@@ -187,16 +187,16 @@ theorem psi_step (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
         (fun j e => by simp only [Heap.matched,Function.update_apply,if_neg e])
         (by simp only [Heap.matched,Function.update_self]; exact matchedFrame_length l H _ _ _ _)
       show 6 * (freeSlots l (H.matched l _ _ _ _) : ℤ) - 3 * (Nat.log 2 H.active : ℤ) + 5 + 1 ≤ _
-      omega
+      dsimp only; omega
     · split
       · have fs := freeSlots_insert (l := l) (H' := H.appended l li ri (h (pairQuery l I H li ri)))
           a.deep act.2 a.room
           (fun j e => by rw [appended_frame_other H e])
           (by rw [appended_frame_self,appended_len]; rfl)
         show 6 * (freeSlots l (H.appended l _ _ _) : ℤ) - 3 * (Nat.log 2 H.active : ℤ) + 5 + 1 ≤ _
-        omega
+        dsimp only; omega
       · show 6 * (freeSlots l H : ℤ) - 3 * (Nat.log 2 H.active : ℤ) + 0 + 1 ≤ _
-        omega
+        dsimp only; omega
   | resume n =>
     have a : AtResume l I H s n := pr
     have lg := log_half a.active.1
@@ -211,14 +211,14 @@ theorem psi_step (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
     · obtain ⟨e1,e2,e3⟩ := rowNext_shape (l := l) (L := L) H.popped 0
       rw [e1,e2,fp,ap]
       have : (Nat.log 2 H.active : ℤ) = Nat.log 2 (H.active / 2) + 1 := by rw [← lg]; push_cast; ring
-      omega
+      dsimp only; omega
     · obtain ⟨e1,e2,e3⟩ := rootNext_shape (l := l) (L := L) H.popped
       rw [e1,e2,fp,ap]
       have : (Nat.log 2 H.active : ℤ) = Nat.log 2 (H.active / 2) + 1 := by rw [← lg]; push_cast; ring
-      omega
+      dsimp only; omega
   | stopped => exact absurd rfl go
 
-theorem active_succ (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
+theorem active_succ {c : Config} (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
     (succ l I h c).H.active < count l := by
   obtain ⟨H,ph,L⟩ := c
   have c8 : 8 ≤ count l := by cases l <;> decide
@@ -236,13 +236,7 @@ theorem active_succ (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
       show 2 * H.active + H.top.step % 2 < count l
       have := Nat.mod_lt H.top.step (show 0 < 2 by decide)
       unfold seekCase at e
-      split_ifs at e with h1 h2 h3 h4 h5
-      · omega
-      · omega
-      · omega
-      · omega
-      · omega
-      · omega
+      split_ifs at e <;> omega
   | tip => exact pr.1.active.2
   | row =>
     show (if 2 ≤ H.active then rowNext l H (H.curIdx l) L else rootNext l H L).H.active < count l
@@ -260,6 +254,7 @@ theorem active_succ (pr : PhaseReal l I Offer c s) (go : c.phase ≠ .stopped) :
       · exact a.here.active.2
   | resume n =>
     have a : AtResume l I H s n := pr
+    have hi := a.active.2
     show (if 4 ≤ H.active then rowNext l H.popped 0 L else rootNext l H.popped L).H.active < count l
     split
     · rw [(rowNext_shape (l := l) (L := L) H.popped 0).1]
@@ -303,8 +298,8 @@ theorem steps_le {Inv : Heap → Ledger → Prop} (B : Books l Inv)
     (n : ℤ) + psi l ((succ l I h)^[n] c) ≤ psi l c ∧
       ((succ l I h)^[n] c).H.active < count l := by
   have D := (detPhases (I := I) (h := h) B offer).descent (psi l)
-    (fun c s r nd => psi_step r.1.1 nd) r live
-  refine ⟨by have := (D n le_rfl).1; omega,?_⟩
+    (fun c s r nd => psi_step (h := h) r.1.1 nd) r live
+  refine ⟨by rw [add_comm]; exact (D n le_rfl).1,?_⟩
   cases n with
   | zero =>
     have := r.1.1
@@ -320,7 +315,7 @@ theorem steps_le {Inv : Heap → Ledger → Prop} (B : Books l Inv)
   | succ m =>
     obtain ⟨_,t,rt⟩ := D m (by omega)
     rw [Function.iterate_succ_apply']
-    exact active_succ rt.1.1 (live m (by omega))
+    exact active_succ (h := h) rt.1.1 (live m (by omega))
 
 /-- From the root seek: at most `6 * freeSlots + 33` steps before the first stop. -/
 theorem steps_le_root {Inv : Heap → Ledger → Prop} (B : Books l Inv)
@@ -340,4 +335,9 @@ theorem steps_le_root {Inv : Heap → Ledger → Prop} (B : Books l Inv)
   simp only [Nat.log_one_right,Nat.cast_zero,mul_zero,sub_zero] at b
   omega
 
+#print axioms phi_seek_le
+#print axioms log_double
+#print axioms psi_step
+#print axioms active_succ
+#print axioms steps_le
 end Alias29.U2752.LogHeap.Logical.Traverse

@@ -99,4 +99,6 @@ theorem decision_return (oracle : Hash) (decision : Decision (parent l) s u a)
   exact fun yes => digits_preserved (decision.output yes)
     (fun p hi => mem p (by rintro rfl; exact absurd hi (by decide)))
 
+#print axioms ordinary_return
+#print axioms decision_return
 end Alias29.U2752.SignerLog.Scan.Offers

@@ -1,6 +1,6 @@
 import Uniform2754ChainOrderedProofNativeFactors36
 import Uniform2754ChainOrderedProofNativeFactors40
-import Uniform2754ChainOrderedProofNativeChart41
+import Uniform2752NativeChart41Fast
 import Uniform2754ChainOrderedProofNativeChart44
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending
 open Contacts Paths Finset Batch

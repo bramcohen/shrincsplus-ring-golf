@@ -50,8 +50,12 @@ theorem Fold.eval {kind tree : Word} (f : Fold h k o kind tree n j d b x z)
     obtain ⟨recov,good⟩ := f.1.read eq
     have valid : PathFold.valid sig j x := good
     rw [PathFold.eval, if_pos valid]
-    simp only [PathFold.Report.prepend,PathFold.query,PathFold.children,recov]
-    exact ih f.2
+    have children_eq : PathFold.children sig j d x = pairAt o j d x := by
+      unfold PathFold.children pairAt
+      rw [recov]
+    rw [PathFold.query,children_eq]
+    have step := ih f.2
+    exact step
 
 def Owner (h : Hash) (k : Fin 4) (o : Opp) (tree : ℕ) :
     ℕ → Fin 36 → Word → Node → Node → Prop
@@ -70,8 +74,12 @@ theorem Owner.climb {tree : ℕ} (f : Owner h k o tree n j d x z)
     rw [Owner] at f
     have recov := (f.1.read eq).1
     rw [LoadedPath.climb]
-    simp only [LoadedPath.query,LoadedPath.children,recov]
-    exact ih f.2
+    have children_eq : LoadedPath.children sig j d x = pairAt o j d x := by
+      unfold LoadedPath.children pairAt
+      rw [recov]
+    rw [LoadedPath.query,children_eq]
+    have step := ih f.2
+    exact step
 
 theorem Owner.ordered {tree : ℕ}
     (f : Owner h k o tree (repeats k 0) (start k 0) d x z)

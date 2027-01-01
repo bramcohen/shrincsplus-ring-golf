@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -41,7 +41,7 @@ theorem Directory.insert (dir : Directory A c s t) (space : Spacing h s)
     (fresh : Stores.Owner.LogRows.rootTag (s.getMem (s.getReg .x8)) = tag)
     (preserve : ∀ k, k = 2 ∨ k = 3 → ∀ x, At A (bump c j 1) k x → u.getMem x = s.getMem x)
     (help : HeapOnly s u)
-    (out : Appended (loaded (appending h s)) (loaded (appending h t)) u v (ends tag) (items tag))
+    (out : Appended (Alias29.U2752.LogHeads.Append.loaded (appending h s)) (Alias29.U2752.LogHeads.Append.loaded (appending h t)) u v (ends tag) (items tag))
     (changed : Buckets u v (cells (headPtr s j))
       (fun i => if i = tag then items tag ++ [s.getReg .x8] else items i)
       (fun i => if i = tag then s.getReg .x8+28 else ends i)) :
@@ -82,7 +82,7 @@ theorem Directory.insert (dir : Directory A c s t) (space : Spacing h s)
 
 theorem saveAway (a : AtSave h s j n) (hi : j < 128) (z : Word) (hz : 0x104000 ≤ z.toNat) :
     (committed h s).getMem z = s.getMem z := by
-  have loc := Lazy.frame_nat hi
+  have loc := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat hi
   have off : (4 : Word).toNat = 4 := rfl
   have addr : (alignToDword (s.getReg .x4+4)).toNat < 0x103000 := by
     rw [a.node,alignToDword_toNat,BitVec.toNat_add_of_lt (by omega)]

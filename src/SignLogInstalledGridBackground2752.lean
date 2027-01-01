@@ -218,13 +218,19 @@ def ordinaryWords : Words (Rows T a D R) D (BitVec 256) (eligible F T a D R) whe
   restore _ _ := rfl
   stays _ _ h := h
 
-structure Background (K V : Type) where
+/-- Transported ordinary background table `tab : M → Tables D` on eligible members
+(no global default instance; instantiate via `matchedMemberTab2752` at `(π u.val).2.2.1`). -/
+class MemberTab (M : Type) (D : Finset Query) where
+  tab : M → Tables D
+
+structure Background (K V : Type) [MemberTab {e // eligible F T a D R e} D] where
   recordAt : {e // eligible F T a D R e} → Ordinary SignerLog.sub.sizes K V
-  agree : ∀ u, (fun q : D => (recordAt u).Δ.bg q.val) = u.val.2.2.1
+  agree : ∀ u, (fun q : D => (recordAt u).Δ.bg q.val) = MemberTab.tab u
   tree : {e // eligible F T a D R e} → Raw SignerLog.sub.sizes Bool
   labels : {e // eligible F T a D R e} → K × Coord → Label
 
-variable {F T a D R} {K V : Type} (G : Background F T a D R K V)
+variable {F T a D R} {K V : Type} [MemberTab {e // eligible F T a D R e} D]
+    (G : Background F T a D R K V)
     (σ : SecretKey → BitVec 128) (sites : ∀ sk b, request (σ sk) b ∈ D)
     (high : ∀ sk, (σ sk).toNat = sk.toNat / 2^128)
 
@@ -239,12 +245,13 @@ def Background.template : Template K V (eligible F T a D R) where
 
 variable (i j : Half)
 
-theorem Background.fixed (u : {e // eligible F T a D R e}) :
+theorem Background.fixed (htab : ∀ u : {e // eligible F T a D R e}, MemberTab.tab u = u.val.2.2.1)
+    (u : {e // eligible F T a D R e}) :
     (G.template σ sites high).fixedTable i j D u =
       originalAt T a D R σ sites u.val i j := by
   funext x
   change (G.recordAt u).table D (σ (key i j)) (sites (key i j)) u.val.2.1.1 x.val = _
-  rw [Ordinary.table, dif_pos x.property, G.agree u]
+  rw [Ordinary.table, dif_pos x.property, G.agree u, htab u]
   rfl
 
 theorem Background.unmasked (u : {e // eligible F T a D R e}) (b : Address) :
@@ -255,20 +262,23 @@ theorem Background.unmasked (u : {e // eligible F T a D R e}) (b : Address) :
   change (select (σ (key i j)) D (sites (key i j)) b).val ∈ freeP g.fams g.Δ g.sk at h
   exact (mem_filter.mp h).2 (request_gen (key i j) _ b (high (key i j)))
 
-theorem Background.changed (u : {e // eligible F T a D R e}) (z : Tables D) :
+theorem Background.changed (htab : ∀ u : {e // eligible F T a D R e}, MemberTab.tab u = u.val.2.2.1)
+    (u : {e // eligible F T a D R e}) (z : Tables D) :
     let P := G.template σ sites high
     let W := ordinaryWords F T a D R
     originalAt T a D R σ sites (W.change (P.mask i j D) u z).val i j =
       overlay (P.mask i j D u) (P.fixedTable i j D u) z := by
   intro P W
   have fixed : P.fixedTable i j D u = originalAt T a D R σ sites u.val i j :=
-    G.fixed σ sites high i j u
+    G.fixed σ sites high i j htab u
   rw [fixed]
   let sk := key i j
   let write := install (σ sk) D (sites sk) u.val.2.1.1
   let p := P.mask i j D u
-  let y := u.val.2.2.1
-  change write (chooseAt p y z) = overlay p (write y) z
+  let y := MemberTab.tab u
+  have hy : y = u.val.2.2.1 := htab u
+  change write (chooseAt p u.val.2.2.1 z) = overlay p (write u.val.2.2.1) z
+  rw [← hy]
   funext e
   have skip (b : Address) : ¬ p (select (σ sk) D (sites sk) b) :=
     G.unmasked σ sites high i j u b
@@ -288,6 +298,7 @@ theorem Background.changed (u : {e // eligible F T a D R e}) (z : Tables D) :
 variable [Fintype R]
 
 theorem Background.room (N : ℕ)
+    (htab : ∀ u : {e // eligible F T a D R e}, MemberTab.tab u = u.val.2.2.1)
     (loc : ∀ i j, (ordinaryWords F T a D R).localMask
       ((G.template σ sites high).mask i j D)) :
     (G.template σ sites high).room (coinAt T a D R) (originalAt T a D R σ sites) N := by
@@ -296,7 +307,7 @@ theorem Background.room (N : ℕ)
   have h := (ordinaryWords F T a D R).room (H := Tp N) (P.mask b c D) (loc b c)
     (coinAt T a D R) (fun e => originalAt T a D R σ sites e b c)
     (fun u => overlay (P.mask b c D u) (P.fixedTable b c D u))
-    (fun _ _ => rfl) (G.changed σ sites high b c) y
+    (fun _ _ => rfl) (G.changed σ sites high b c htab) y
   refine le_trans ?_ h
   apply le_of_eq
   apply Fintype.card_congr

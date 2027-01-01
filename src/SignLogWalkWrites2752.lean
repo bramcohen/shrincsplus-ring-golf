@@ -151,13 +151,13 @@ theorem JAt.lazyPrice_bound (h : JAt b r M b f c st cur q s) :
 /-- The right child at the last join, together with the saved root fields. -/
 theorem JAt.last_context (h : JAt b r M (TopSeek.loc b 159) 2 c st cur q s)
     (ctrl : r.getReg .x3 = 0xb2000) (link : r.getMem 0xb2000 = ra)
-    {g : HT3.Loop.Layout} (gf : g.f = (frame 2).toNat) (ga : g.a = listStart q 2)
+    {g : HT3.Loop.Layout} (gf : g.f = (HT3Walk.frame 2).toNat) (ga : g.a = listStart q 2)
     (gd : g.d = outStart q 2) (gc : g.cap = cap 2) :
     ∃ n, n ≤ 7183 ∧ HT3.Last.Context s g ra (outStart q 3) n := by
   obtain ⟨ys, len, used, data, slots⟩ := (h.mem.done 3 (by decide) (by decide)).out
   have al := h.shape.listAlign 3 (by decide) (by decide)
   have top := h.top 3 (by decide) (by decide)
-  have left : TopSeek.word s (frame 1) 16 = frame 2 := by
+  have left : TopSeek.word s (HT3Walk.frame 1) 16 = HT3Walk.frame 2 := by
     rw [word_lo s _ 16 rfl rfl, lo32,
       h.heap.static h.shape (by decide : 1 ≤ 1) (by decide) 16 (by decide) (by decide)
         (by decide) (by decide)]
@@ -169,7 +169,7 @@ theorem JAt.last_context (h : JAt b r M (TopSeek.loc b 159) 2 c st cur q s)
   have out := h.mem.outW 3 (by decide) (by decide)
   refine ⟨ys.length, len.trans (cap_small _), gf, ?_, h.x6, saved, ?_, out, used, ?_, ?_⟩
   · rw [ga]; exact h.above 2 le_rfl (by decide)
-  · change TopBatch.read s ((frame 1).toNat + 16) = (frame 2).toNat
+  · change TopBatch.read s ((HT3Walk.frame 1).toNat + 16) = (HT3Walk.frame 2).toNat
     rw [read_frame s (by decide) 16 (by decide), left]
   · have sep := h.apart 2 3 le_rfl (by decide) (by decide)
     rw [gd, gc]
@@ -304,13 +304,12 @@ theorem walk_to_scan_writes (seek : CodeAt im b TopSeek.code)
 end
 
 section
-open HT3.Launch (Loaded)
 open HT3.Launch.Layout (walkStart walkCapacity walkHeap walkRegisters walkShape
   initialCount initialStep start roundtrip)
 open HT3.Frames (addr capacity)
 variable {im : Image} {r : MachineState} {seed : BitVec 128} {ra sp : Word} {h : Hash}
 
-theorem loaded_used (a : Loaded .sign h seed ra sp r) {j : Nat} (lo : 2 ≤ j) (hi : j < 824) :
+theorem loaded_used (a : HT3.Launch.Loaded .sign h seed ra sp r) {j : Nat} (lo : 2 ≤ j) (hi : j < 824) :
     TopBatch.read r (node j + 52) = start j + 64 * capacity j := by
   obtain ⟨_,_,u,_,_,_,_,_,_,_,_,record,par⟩ := a.trace
   obtain ⟨orig,v,init,mem⟩ := record.snapshot.init
@@ -318,7 +317,7 @@ theorem loaded_used (a : Loaded .sign h seed ra sp r) {j : Nat} (lo : 2 ≤ j) (
   have bounds := (allocation hi).2
   have base := HT3.Frames.addr_nat (j := j) (by omega)
   have nat : (addr j + 48).toNat = 0x92000 + 64*j + 48 := by
-    rw [BitVec.toNat_add_of_lt (by omega),base] <;> rfl
+    rw [BitVec.toNat_add_of_lt (by rw [show (48 : Word).toNat = 48 by rfl]; omega),base] <;> rfl
   have ne : addr j + 48 ≠ addr 512 := by
     intro bad
     rw [bad,HT3.Frames.addr_nat (by decide)] at nat
@@ -334,7 +333,7 @@ theorem loaded_used (a : Loaded .sign h seed ra sp r) {j : Nat} (lo : 2 ≤ j) (
   rw (config := { transparency := .default }) [fields.used,outputWord,roundtrip (by omega)]
   rw [HT3.Frames.w,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
 
-theorem loaded_outs (a : Loaded .sign h seed ra sp r) : Outs r := by
+theorem loaded_outs (a : HT3.Launch.Loaded .sign h seed ra sp r) : Outs r := by
   have pool := (walkHeap a).pool a
   constructor
   · intro j lo hi
@@ -358,7 +357,7 @@ theorem loaded_outs (a : Loaded .sign h seed ra sp r) : Outs r := by
     rw [walkStart a (by omega) hi, walkCapacity lo]
     exact (allocation hi).2.trans (by decide)
 
-theorem loaded_free (a : Loaded .sign h seed ra sp r) : ¬ Written r 0xb2000 := by
+theorem loaded_free (a : HT3.Launch.Loaded .sign h seed ra sp r) : ¬ Written r 0xb2000 := by
   rintro (port | ⟨j, _, hi, eq | eq⟩ | ⟨j, lo, hi, bounds⟩)
   · exact (by unfold portArea; decide : ¬ portArea 0xb2000) port
   · have e := congrArg BitVec.toNat eq
@@ -379,7 +378,7 @@ theorem walk_loaded_writes (seek : CodeAt im 0x5a3c TopSeek.code)
     (twins : CodeAt im (TopSeek.loc 0x5a3c 65 + 308) TopTwins.code)
     (batch : CodeAt im (TopSeek.loc 0x5a3c 159) TopBatch.code)
     (comb : HT3.Matched.Blocks im 0x5808) (ret : TopCall.Code im 0x5808)
-    (a : Loaded .sign h seed ra sp r) :
+    (a : HT3.Launch.Loaded .sign h seed ra sp r) :
     LiveSegment im h (AtScanOrReturned h 0x5808 ra r) r 132938 3674825977 := by
   obtain ⟨x4, x6, x7, ports, _, _⟩ := walkRegisters a
   refine walk_to_scan_writes (c₀ := initialCount) (st₀ := initialStep)

@@ -474,9 +474,9 @@ private theorem descendTrace (h : Hash) (k : ℕ) (hk : k ≤ 44) (l : Start d (
     refine ⟨p,q,?_,?_,last.pc,last.other,last.l,last.r,first.frame.trans last.frame,
       first.frame'.trans last.frame',last.common,first.keep.trans last.keep,last.data,?_,?_⟩
     · rw [blocks]
-      exact left.weaken (by unfold allowance;omega)
+      exact left.weaken (by unfold allowance; rw [show k+1+1 = k+2 from rfl]; omega)
     · rw [blocks]
-      exact right.weaken (by unfold allowance;omega)
+      exact right.weaken (by unfold allowance; rw [show k+1+1 = k+2 from rfl]; omega)
     · intro input
       have row := first.bounded input
       exact rangeSucc hk row (last.bounded
@@ -500,5 +500,6 @@ theorem descendStamped (h : Hash) (k : ℕ) (hk : k ≤ 44)
   exact ⟨u,v,⟨both.left.bill,both.right.bill,both.pc,both.other,both.l,both.r,
     both.frame,both.frame',both.common,both.keep,both.data,both.hit⟩,both.left,both.right,both.bounded⟩
 
+#print axioms descendTrace
 #print axioms descendStamped
 end Alias29.U2752.Signer.Scan.RingRows.Twin

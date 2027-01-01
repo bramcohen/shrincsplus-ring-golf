@@ -17,9 +17,9 @@ theorem OfferAgreement.step {P : MachineState → Prop} {l : Tree} {s u : Machin
     (agree : OfferAgreement s u) (left : Ready l s) (right : Ready l u)
     (loc : OfferAt p s) (otherLoc : OfferAt p u) (small : pad s < 14)
     (ml : 84845 ≤ L) (mr : 84845 ≤ R)
-    (select : ∀ t v, Done l s t (h (query s)) → Done l u v (h (query u)) →
+    (select : ∀ t v, Stores.OwnerOffer.Callback.Done l s t (h (query s)) → Stores.OwnerOffer.Callback.Done l u v (h (query u)) →
       t.getReg .x10 = 1 → v.getReg .x10 = 1 → P t ∧ Typed v)
-    (again : ∀ t v, Done l s t (h (query s)) → Done l u v (h (query u)) →
+    (again : ∀ t v, Stores.OwnerOffer.Callback.Done l s t (h (query s)) → Stores.OwnerOffer.Callback.Done l u v (h (query u)) →
       Resume l s t → Resume l u v → slots t + 1 = slots s → pad t < 14 →
       count v = count t → v.getMem 0x18f8 = t.getMem 0x18f8 →
       pairBudgetFor P h p t v (L + credit t) (R + credit v)) :
