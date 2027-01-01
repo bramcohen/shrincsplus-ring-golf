@@ -59,3 +59,14 @@ sources. The report echoes the checklist SHA, not an artifact digest.
 Only written, clean compiled rows with empty jobs qualify. A changed
 checklist identity, fast-deps marker or missing log stops the proposal.
 No review fields change. Regenerate the Markdown after applying edits.
+
+## Planning probes
+
+Run `python3 -I -B tools/probe_plan.py BRANCH BASE` from the repository root.
+Both revisions are read from Git. Deleted modules are listed separately
+because the branch cannot compile them. Among changed modules, every one
+outside the import closure of all other changed modules must be probed.
+Those roots suffice by transitivity, so the set is minimal for changed-only
+probe candidates. The planner greedily picks the most newly covered changes
+per slot with deterministic ties, grouping up to 40 roots per job. This
+does not optimize wall time. Use a clone with the source blobs available.
