@@ -28,7 +28,8 @@ private theorem waysCard (X Y : Type) [Fintype X] [Fintype Y] :
 theorem familyCard [Fintype K] [Fintype L] (f : K → Fin 4) (g : L → Fin 4) :
     Fintype.card (MatchesBy f g) = ∏ d, ways (Fintype.card (Fibre f d))
       (Fintype.card (Fibre g d)) := by
-  simp only [MatchesBy,Fintype.card_pi,waysCard]
+  simp only [MatchesBy,Fintype.card_pi]
+  exact Finset.prod_congr rfl fun d _ => by convert waysCard (Fibre f d) (Fibre g d)
 
 def assembleBy {f : K → Fin 4} {g : L → Fin 4} (v : MatchesBy f g) : K ≃ L :=
   ((Equiv.sigmaFiberEquiv f).symm.trans (Equiv.sigmaCongrRight v)).trans

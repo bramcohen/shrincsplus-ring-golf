@@ -34,6 +34,7 @@ variable {I : Type} [Fintype I] {B : I → Type} [∀ i, Fintype (B i)]
 
 theorem avg_factors (w : ∀ i, B i → ℚ) :
     avg (fun x : ∀ i, B i => ∏ i, w i (x i)) = ∏ i, avg (w i) := by
+  letI : DecidableEq I := Classical.decEq I
   unfold avg
   rw [← Fintype.prod_sum,Fintype.card_pi,Nat.cast_prod,prod_div_distrib]
 
@@ -47,8 +48,10 @@ theorem avg_intervals (n : I → ℕ) (site : (Σ i, Fin (n i)) → Y)
     (inj : Function.Injective site) (w : ∀ i, Bits (n i) → ℚ) :
     avg (fun b : Y → Bool => ∏ i, w i (fun j => b (site ⟨i,j⟩))) = ∏ i, avg (w i) := by
   let g := fun x : ∀ i, Bits (n i) => ∏ i, w i (x i)
-  exact (avg_restrict site inj (fun b => g (wordsEquiv n b))).trans
-    ((avg_transport (wordsEquiv n) g).trans (avg_factors w))
+  refine (avg_restrict site inj (fun b => g (wordsEquiv n b))).trans ?_
+  refine Eq.trans ?_ ((avg_transport (wordsEquiv n) g).trans (avg_factors w))
+  congr 1
+  exact Subsingleton.elim _ _
 
 theorem avg_prescribed {n : ℕ} (b : Bits n) :
     avg (fun w => if w = b then (1 : ℚ) else 0) = 1 / 2^n := by
@@ -106,8 +109,10 @@ theorem factors (w : ∀ i, Bits (D.len i) → ℚ) :
       ∏ i, avg (w i) := by
   let e : (Λ → Bits T) ≃ (Λ × Fin T → Bool) :=
     ⟨Function.uncurry, Function.curry, fun _ => rfl, fun _ => rfl⟩
-  exact (avg_transport e (fun b => ∏ i, w i (fun j => b (D.slot ⟨i,j⟩)))).trans
-    (avg_intervals D.len D.slot D.injective w)
+  refine (avg_transport e (fun b => ∏ i, w i (fun j => b (D.slot ⟨i,j⟩)))).trans ?_
+  refine Eq.trans ?_ (avg_intervals D.len D.slot D.injective w)
+  congr 1
+  exact Subsingleton.elim _ _
 
 #print axioms injective
 #print axioms factors
@@ -139,12 +144,16 @@ theorem vector_law (label : ∀ i, T i → Fin q) (inj : ∀ i, Function.Injecti
   let f := fun (i : Fin 11) (u : Fin q → Digit i) => g i (fun x => u (label i x))
   have per (a : Fin q → Vector11) : avg (fun r : Vector11 =>
       ∏ i, test i (r i) (fun x => a (label i x) i)) = ∏ i, f i (byBlock q a i) :=
-    avg_factors (B := Digit) (fun i t => test i t (fun x => a (label i x) i))
+    by convert avg_factors (B := Digit) (fun i t => test i t (fun x => a (label i x) i)) using 2 <;> rfl
   simp_rw [per]
-  refine (avg_transport (byBlock q) (fun z => ∏ i, f i (z i))).trans ((avg_factors f).trans ?_)
+  refine (avg_transport (byBlock q) (fun z => ∏ i, f i (z i))).trans ?_
+  have fac := avg_factors f
+  refine Eq.trans ?_ (fac.trans ?_)
+  · congr 1 <;> exact Subsingleton.elim _ _
   refine prod_congr rfl fun i _ => ?_
   haveI : Nonempty (Digit i) := ⟨⟨0,(Paths.limits i.val).1⟩⟩
-  exact avg_restrict (label i) (inj i) (g i)
+  refine Eq.trans ?_ (avg_restrict (label i) (inj i) (g i))
+  congr 1 <;> first | exact Subsingleton.elim _ _ | rfl
 
 #print axioms vector_law
 end

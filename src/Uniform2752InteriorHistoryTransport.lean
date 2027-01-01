@@ -33,7 +33,7 @@ theorem Hyp.prune (h : M.Hyp H P) (live : ι → Prop) :
 
 theorem prune_delta (live : ι → Prop) (t : ρ) (y : ι) :
     (M.prune live).Δ t y = if live y then M.Δ t y else 0 := by
-  by_cases hy : live y <;> simp [Δ,sitesOf,prune,hy]
+  by_cases hy : live y <;> simp [Δ,sitesOf,prune,hy] <;> congr
 
 def cutQuote (live win : ι → Prop) (d : ι → ℚ) (y : ι) :=
   if live y ∧ win y then d y else 0
@@ -79,7 +79,7 @@ theorem RankedFee.cut {R : Finset ρ} {r fee : ℚ} {d : ι → ℚ}
       by_cases ly : live y
       · simp [edge,prune,ly,window _ compat.1.1 x hx y (bad ly)]
       · simp [edge,prune,ly]
-  rw [prod_eq_zero hy zero,mul_zero]
+  rw [prod_eq_zero (f := fun j => (M.prune live).edge (cv.2 j) j) hy zero,mul_zero]
 
 #print axioms Hyp.prune
 #print axioms prune_delta

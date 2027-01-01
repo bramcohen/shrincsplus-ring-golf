@@ -1,4 +1,5 @@
 import Uniform2752InteriorBandFinishRate
+import Uniform2752InteriorBandLagRows
 
 /-! JointFlagProjection2752. -/
 namespace Uniform2752InteriorBandRates
