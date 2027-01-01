@@ -2899,3 +2899,11 @@ missing = "Requires the owner and landing trees and planned inventory."
 [IssuedRoots2752]
 note = "IssuedRoots2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[InteriorJointFourClosure2752]
+note = "InteriorJointFourClosure2752.md"
+sha256 = "ea333c3ed8c807685e839c2140b3d0d08e292be1c6f912637b7ab79d0d84d00e"
+lines = [
+  "BookTests check: 9/9 zero-book y=0, 12/12 smallest pairs (616 bands) pass 257y<=256x, u64q4_256X_257Y=3912409334787857452505998411, max_257y_256x=0.945357",
+  "LocalRows 6.2.2.13 check: 45150 crossed tests pass across 5 extreme bands, exact_zero_ties_unchanged=160, exact_zero_ties_forced=32",
+]
