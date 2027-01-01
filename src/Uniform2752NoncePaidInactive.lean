@@ -1,6 +1,6 @@
 import Uniform2752NonceMemberCarry
 import Uniform2752NonceOwnerRanks
-import Uniform2752NonceNormalizedOffer
+import Uniform2752NonceNormalizedStart
 
 /-! NonceOfferObservation2752. The installed offer uses no receipt. -/
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -36,7 +36,7 @@ open RiscvZkvm.Rv64
 open Physical (Slot)
 open Count (Snapshot Ordered)
 open _root_.Alias29.U2752 (legacy2752)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid NormalizedOffer)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid NormalizedOffer deterministic_normalized_observation)
 open ReturnChoice.Source (EligiblePaid)
 
 variable (input : ShrincsGolf.Input legacy2752.sizes .sign)
@@ -46,7 +46,7 @@ def offerInputs : OwnerInputs (Member F T a D R) :=
   { f.withCarry input offerCarry with
     higher := fun t p => ∃ x : Paid, x.p = p ∧ EligiblePaid t.val.2.1.1 (ordinaryHash t) x }
 
-theorem paidInactiveSuccess (hb : Bank.book ⊆ D) (Q : ℕ)
+theorem paidInactiveSuccessOfObservation (hb : Bank.book ⊆ D) (Q : ℕ)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
     (inside : trialSites a Q ⊆ D) (obs : NormalizedOffer input) :
@@ -76,6 +76,15 @@ theorem paidInactiveSuccess (hb : Bank.book ⊆ D) (Q : ℕ)
   rw [sk,hash] at hit
   exact hit
 
+theorem paidInactiveSuccess (hb : Bank.book ⊆ D) (Q : ℕ)
+    (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
+    (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
+    (inside : trialSites a Q ⊆ D) :
+    PaidInactiveSuccess d (offerInputs input f) hb Q sites back inside :=
+  paidInactiveSuccessOfObservation input d f hb Q sites back inside
+    (deterministic_normalized_observation input)
+
+#print axioms paidInactiveSuccessOfObservation
 #print axioms paidInactiveSuccess
 end SignedRow
 end
