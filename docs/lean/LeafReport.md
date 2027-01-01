@@ -130,3 +130,9 @@ outside the job tree with read-only job inputs. The command combines the
 leaf report, trace-matched process timings and measured module RSS. Use
 --artifacts for a separate module tree and --checklist for a specific
 checklist. It never submits work. A partial report returns nonzero.
+
+## Replay inventory
+
+Use `python3 -I -B tools/replay_notes.py --check --jobs 4` for parallel
+read-only manifest and citation validation. The default stays serial.
+Errors surface in manifest order. Parallel script execution is disabled.
