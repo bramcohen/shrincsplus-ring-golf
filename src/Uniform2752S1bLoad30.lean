@@ -19,78 +19,78 @@ private def endpointsList : List Nat := [1, 2, 3, 5, 8, 13, 20, 33]
 
 private def rateSpecs : List (Nat × List (Nat × Nat) × List (Nat × Nat × Nat)) :=
   [
-    (31, [(0, 2)], [(0, 2, front47)]),
-    (32, [(1, 0), (2, 1), (3, 2)], [(1, 0, front50), (2, 1, front48), (3, 2, front0)]),
-    (33, [(4, 0), (5, 1), (6, 2)], [(4, 0, front54), (5, 1, front53), (6, 2, front52)]),
-    (34, [(7, 0), (8, 1), (9, 2)], [(7, 0, front8), (8, 1, front57), (9, 2, front56)]),
-    (35, [(10, 0), (11, 1), (12, 2)], [(10, 0, front4), (11, 1, front2), (12, 2, front1)]),
-    (36, [(13, 0), (14, 1), (15, 2)], [(13, 0, front11), (14, 1, front10), (15, 2, front9)]),
-    (37, [(16, 0), (17, 1), (18, 2)], [(16, 0, front15), (17, 1, front14), (18, 2, front13)]),
-    (38, [(19, 0)], [(19, 0, front22)]),
-    (39, [(20, 0), (21, 1), (22, 2)], [(20, 0, front19), (21, 1, front18), (22, 2, front17)]),
-    (41, [(23, 0)], [(23, 0, front28)]),
-    (42, [(24, 0), (25, 1), (26, 2)], [(24, 0, front25), (25, 1, front24), (26, 2, front23)]),
-    (44, [(27, 0), (28, 1), (29, 2)], [(27, 0, front60), (28, 1, front59), (29, 2, front58)]),
-    (46, [(30, 0)], [(30, 0, front34)]),
-    (47, [(31, 0), (32, 1), (33, 2)], [(31, 0, front31), (32, 1, front30), (33, 2, front29)]),
-    (51, [(34, 0), (35, 1), (36, 2)], [(34, 0, front64), (35, 1, front63), (36, 2, front62)]),
-    (53, [(37, 0)], [(37, 0, front40)]),
-    (54, [(38, 0), (39, 1), (40, 2)], [(38, 0, front37), (39, 1, front36), (40, 2, front35)]),
-    (64, [(41, 0), (42, 1), (43, 2)], [(41, 0, front68), (42, 1, front67), (43, 2, front66)]),
-    (66, [(44, 0)], [(44, 0, front46)]),
-    (67, [(45, 0), (46, 1), (47, 2)], [(45, 0, front43), (46, 1, front42), (47, 2, front41)])
+    (31, [(0, 2)], [(0, 2, fronts.getD 47 0)]),
+    (32, [(1, 0), (2, 1), (3, 2)], [(1, 0, fronts.getD 50 0), (2, 1, fronts.getD 48 0), (3, 2, fronts.getD 0 0)]),
+    (33, [(4, 0), (5, 1), (6, 2)], [(4, 0, fronts.getD 54 0), (5, 1, fronts.getD 53 0), (6, 2, fronts.getD 52 0)]),
+    (34, [(7, 0), (8, 1), (9, 2)], [(7, 0, fronts.getD 8 0), (8, 1, fronts.getD 57 0), (9, 2, fronts.getD 56 0)]),
+    (35, [(10, 0), (11, 1), (12, 2)], [(10, 0, fronts.getD 4 0), (11, 1, fronts.getD 2 0), (12, 2, fronts.getD 1 0)]),
+    (36, [(13, 0), (14, 1), (15, 2)], [(13, 0, fronts.getD 11 0), (14, 1, fronts.getD 10 0), (15, 2, fronts.getD 9 0)]),
+    (37, [(16, 0), (17, 1), (18, 2)], [(16, 0, fronts.getD 15 0), (17, 1, fronts.getD 14 0), (18, 2, fronts.getD 13 0)]),
+    (38, [(19, 0)], [(19, 0, fronts.getD 22 0)]),
+    (39, [(20, 0), (21, 1), (22, 2)], [(20, 0, fronts.getD 19 0), (21, 1, fronts.getD 18 0), (22, 2, fronts.getD 17 0)]),
+    (41, [(23, 0)], [(23, 0, fronts.getD 28 0)]),
+    (42, [(24, 0), (25, 1), (26, 2)], [(24, 0, fronts.getD 25 0), (25, 1, fronts.getD 24 0), (26, 2, fronts.getD 23 0)]),
+    (44, [(27, 0), (28, 1), (29, 2)], [(27, 0, fronts.getD 60 0), (28, 1, fronts.getD 59 0), (29, 2, fronts.getD 58 0)]),
+    (46, [(30, 0)], [(30, 0, fronts.getD 34 0)]),
+    (47, [(31, 0), (32, 1), (33, 2)], [(31, 0, fronts.getD 31 0), (32, 1, fronts.getD 30 0), (33, 2, fronts.getD 29 0)]),
+    (51, [(34, 0), (35, 1), (36, 2)], [(34, 0, fronts.getD 64 0), (35, 1, fronts.getD 63 0), (36, 2, fronts.getD 62 0)]),
+    (53, [(37, 0)], [(37, 0, fronts.getD 40 0)]),
+    (54, [(38, 0), (39, 1), (40, 2)], [(38, 0, fronts.getD 37 0), (39, 1, fronts.getD 36 0), (40, 2, fronts.getD 35 0)]),
+    (64, [(41, 0), (42, 1), (43, 2)], [(41, 0, fronts.getD 68 0), (42, 1, fronts.getD 67 0), (43, 2, fronts.getD 66 0)]),
+    (66, [(44, 0)], [(44, 0, fronts.getD 46 0)]),
+    (67, [(45, 0), (46, 1), (47, 2)], [(45, 0, fronts.getD 43 0), (46, 1, fronts.getD 42 0), (47, 2, fronts.getD 41 0)])
   ]
 
 private def slotTable : List (Nat × Nat × Nat) :=
   [
-    (31, 2, front47),
-    (32, 0, front50),
-    (32, 1, front48),
-    (32, 2, front0),
-    (33, 0, front54),
-    (33, 1, front53),
-    (33, 2, front52),
-    (34, 0, front8),
-    (34, 1, front57),
-    (34, 2, front56),
-    (35, 0, front4),
-    (35, 1, front2),
-    (35, 2, front1),
-    (36, 0, front11),
-    (36, 1, front10),
-    (36, 2, front9),
-    (37, 0, front15),
-    (37, 1, front14),
-    (37, 2, front13),
-    (38, 0, front22),
-    (39, 0, front19),
-    (39, 1, front18),
-    (39, 2, front17),
-    (41, 0, front28),
-    (42, 0, front25),
-    (42, 1, front24),
-    (42, 2, front23),
-    (44, 0, front60),
-    (44, 1, front59),
-    (44, 2, front58),
-    (46, 0, front34),
-    (47, 0, front31),
-    (47, 1, front30),
-    (47, 2, front29),
-    (51, 0, front64),
-    (51, 1, front63),
-    (51, 2, front62),
-    (53, 0, front40),
-    (54, 0, front37),
-    (54, 1, front36),
-    (54, 2, front35),
-    (64, 0, front68),
-    (64, 1, front67),
-    (64, 2, front66),
-    (66, 0, front46),
-    (67, 0, front43),
-    (67, 1, front42),
-    (67, 2, front41)
+    (31, 2, fronts.getD 47 0),
+    (32, 0, fronts.getD 50 0),
+    (32, 1, fronts.getD 48 0),
+    (32, 2, fronts.getD 0 0),
+    (33, 0, fronts.getD 54 0),
+    (33, 1, fronts.getD 53 0),
+    (33, 2, fronts.getD 52 0),
+    (34, 0, fronts.getD 8 0),
+    (34, 1, fronts.getD 57 0),
+    (34, 2, fronts.getD 56 0),
+    (35, 0, fronts.getD 4 0),
+    (35, 1, fronts.getD 2 0),
+    (35, 2, fronts.getD 1 0),
+    (36, 0, fronts.getD 11 0),
+    (36, 1, fronts.getD 10 0),
+    (36, 2, fronts.getD 9 0),
+    (37, 0, fronts.getD 15 0),
+    (37, 1, fronts.getD 14 0),
+    (37, 2, fronts.getD 13 0),
+    (38, 0, fronts.getD 22 0),
+    (39, 0, fronts.getD 19 0),
+    (39, 1, fronts.getD 18 0),
+    (39, 2, fronts.getD 17 0),
+    (41, 0, fronts.getD 28 0),
+    (42, 0, fronts.getD 25 0),
+    (42, 1, fronts.getD 24 0),
+    (42, 2, fronts.getD 23 0),
+    (44, 0, fronts.getD 60 0),
+    (44, 1, fronts.getD 59 0),
+    (44, 2, fronts.getD 58 0),
+    (46, 0, fronts.getD 34 0),
+    (47, 0, fronts.getD 31 0),
+    (47, 1, fronts.getD 30 0),
+    (47, 2, fronts.getD 29 0),
+    (51, 0, fronts.getD 64 0),
+    (51, 1, fronts.getD 63 0),
+    (51, 2, fronts.getD 62 0),
+    (53, 0, fronts.getD 40 0),
+    (54, 0, fronts.getD 37 0),
+    (54, 1, fronts.getD 36 0),
+    (54, 2, fronts.getD 35 0),
+    (64, 0, fronts.getD 68 0),
+    (64, 1, fronts.getD 67 0),
+    (64, 2, fronts.getD 66 0),
+    (66, 0, fronts.getD 46 0),
+    (67, 0, fronts.getD 43 0),
+    (67, 1, fronts.getD 42 0),
+    (67, 2, fronts.getD 41 0)
   ]
 
 private def slotOfEJ (k : Fin 3) : List (List Nat) :=
@@ -170,54 +170,54 @@ private theorem slot_bound (s : Nat) (hs : s < 48) (z : Nat) (hz : z < 7) :
     ((sieveRef 30 entry.1 Contacts.Sieve.Small.FirstBooks.Q30.K).getD entry.2.1 []).getD z 0 ≤
       FirstCover.Rank.Packed.Raw.read entry.2.2 225 z := by
   interval_cases s
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 31 _ _ (by decide) 0 2 front47 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 32 _ _ (by decide) 1 0 front50 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 32 _ _ (by decide) 2 1 front48 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 32 _ _ (by decide) 3 2 front0 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 33 _ _ (by decide) 4 0 front54 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 33 _ _ (by decide) 5 1 front53 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 33 _ _ (by decide) 6 2 front52 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 34 _ _ (by decide) 7 0 front8 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 34 _ _ (by decide) 8 1 front57 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 34 _ _ (by decide) 9 2 front56 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 35 _ _ (by decide) 10 0 front4 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 35 _ _ (by decide) 11 1 front2 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 35 _ _ (by decide) 12 2 front1 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 36 _ _ (by decide) 13 0 front11 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 36 _ _ (by decide) 14 1 front10 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 36 _ _ (by decide) 15 2 front9 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 37 _ _ (by decide) 16 0 front15 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 37 _ _ (by decide) 17 1 front14 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 37 _ _ (by decide) 18 2 front13 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 38 _ _ (by decide) 19 0 front22 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 39 _ _ (by decide) 20 0 front19 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 39 _ _ (by decide) 21 1 front18 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 39 _ _ (by decide) 22 2 front17 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 41 _ _ (by decide) 23 0 front28 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 42 _ _ (by decide) 24 0 front25 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 42 _ _ (by decide) 25 1 front24 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 42 _ _ (by decide) 26 2 front23 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 44 _ _ (by decide) 27 0 front60 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 44 _ _ (by decide) 28 1 front59 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 44 _ _ (by decide) 29 2 front58 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 46 _ _ (by decide) 30 0 front34 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 47 _ _ (by decide) 31 0 front31 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 47 _ _ (by decide) 32 1 front30 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 47 _ _ (by decide) 33 2 front29 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 51 _ _ (by decide) 34 0 front64 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 51 _ _ (by decide) 35 1 front63 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 51 _ _ (by decide) 36 2 front62 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 53 _ _ (by decide) 37 0 front40 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 54 _ _ (by decide) 38 0 front37 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 54 _ _ (by decide) 39 1 front36 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 54 _ _ (by decide) 40 2 front35 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 64 _ _ (by decide) 41 0 front68 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 64 _ _ (by decide) 42 1 front67 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 64 _ _ (by decide) 43 2 front66 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 66 _ _ (by decide) 44 0 front46 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 67 _ _ (by decide) 45 0 front43 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 67 _ _ (by decide) 46 1 front42 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
-  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 67 _ _ (by decide) 47 2 front41 (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 31 _ _ (by decide) 0 2 (fronts.getD 47 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 32 _ _ (by decide) 1 0 (fronts.getD 50 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 32 _ _ (by decide) 2 1 (fronts.getD 48 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 32 _ _ (by decide) 3 2 (fronts.getD 0 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 33 _ _ (by decide) 4 0 (fronts.getD 54 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 33 _ _ (by decide) 5 1 (fronts.getD 53 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 33 _ _ (by decide) 6 2 (fronts.getD 52 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 34 _ _ (by decide) 7 0 (fronts.getD 8 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 34 _ _ (by decide) 8 1 (fronts.getD 57 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 34 _ _ (by decide) 9 2 (fronts.getD 56 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 35 _ _ (by decide) 10 0 (fronts.getD 4 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 35 _ _ (by decide) 11 1 (fronts.getD 2 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 35 _ _ (by decide) 12 2 (fronts.getD 1 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 36 _ _ (by decide) 13 0 (fronts.getD 11 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 36 _ _ (by decide) 14 1 (fronts.getD 10 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 36 _ _ (by decide) 15 2 (fronts.getD 9 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 37 _ _ (by decide) 16 0 (fronts.getD 15 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 37 _ _ (by decide) 17 1 (fronts.getD 14 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 37 _ _ (by decide) 18 2 (fronts.getD 13 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 38 _ _ (by decide) 19 0 (fronts.getD 22 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 39 _ _ (by decide) 20 0 (fronts.getD 19 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 39 _ _ (by decide) 21 1 (fronts.getD 18 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 39 _ _ (by decide) 22 2 (fronts.getD 17 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 41 _ _ (by decide) 23 0 (fronts.getD 28 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 42 _ _ (by decide) 24 0 (fronts.getD 25 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 42 _ _ (by decide) 25 1 (fronts.getD 24 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 42 _ _ (by decide) 26 2 (fronts.getD 23 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 44 _ _ (by decide) 27 0 (fronts.getD 60 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 44 _ _ (by decide) 28 1 (fronts.getD 59 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 44 _ _ (by decide) 29 2 (fronts.getD 58 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 46 _ _ (by decide) 30 0 (fronts.getD 34 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 47 _ _ (by decide) 31 0 (fronts.getD 31 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 47 _ _ (by decide) 32 1 (fronts.getD 30 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 47 _ _ (by decide) 33 2 (fronts.getD 29 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 51 _ _ (by decide) 34 0 (fronts.getD 64 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 51 _ _ (by decide) 35 1 (fronts.getD 63 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 51 _ _ (by decide) 36 2 (fronts.getD 62 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 53 _ _ (by decide) 37 0 (fronts.getD 40 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 54 _ _ (by decide) 38 0 (fronts.getD 37 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 54 _ _ (by decide) 39 1 (fronts.getD 36 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 54 _ _ (by decide) 40 2 (fronts.getD 35 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 64 _ _ (by decide) 41 0 (fronts.getD 68 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 64 _ _ (by decide) 42 1 (fronts.getD 67 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 64 _ _ (by decide) 43 2 (fronts.getD 66 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 66 _ _ (by decide) 44 0 (fronts.getD 46 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 67 _ _ (by decide) 45 0 (fronts.getD 43 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 67 _ _ (by decide) 46 1 (fronts.getD 42 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
+  · exact CheckFrontFast.rate_slot_bound_fast 30 capsQ slotSplits rateSpecs front_ok 67 _ _ (by decide) 47 2 (fronts.getD 41 0) (by decide) (by decide) (by omega) Contacts.Sieve.Small.FirstBooks.Q30.K caps_K z hz
 
 private theorem endpoints_mem (k : Fin 3) (e : ℕ)
     (he : e ∈ MiddleBand.endpoints false (fourth k 30)) : e ∈ endpointsList := by

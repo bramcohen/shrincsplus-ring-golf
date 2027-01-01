@@ -66,11 +66,15 @@ def render_load_data(data: dict) -> str:
     assert '"' not in encoded and "\\" not in encoded and "\n" not in encoded
     assert IS.decode(encoded) == bytes(raw_bytes)
 
-    front_defs = []
-    for idx, fw in enumerate(front_words):
-        enc = base.encode_front(fw)
-        front_defs.append(f"def front{idx} : Nat := eval% Codec.readFront 0x{enc:x}")
-    fronts_block = "\n".join(front_defs)
+    # Pack all front_words via ImageStreamCodec2752
+    front_ints = [base.encode_front(fw) for fw in front_words]
+    front_b = max(1, max((x.bit_length() + 7) // 8 for x in front_ints))
+    front_raw = b"".join(x.to_bytes(front_b, "little") for x in front_ints)
+    assert len(front_raw) < 65536
+    front_encoded = IS.encode(front_raw)
+    assert '"' not in front_encoded and "\\" not in front_encoded and "\n" not in front_encoded
+    assert IS.decode(front_encoded) == front_raw
+    n_fronts = len(front_ints)
 
     lines = [
         f"import Uniform2752LargeFirstBook{q}",
@@ -152,7 +156,19 @@ def render_load_data(data: dict) -> str:
         "noncomputable def slotSplits : List (List (List (Nat × Nat))) := eval%",
         f"  unpackAll {n_slots} splitCounts (Alias29.Streams.decode splitStream (List.replicate {total_splits} 29))",
         "",
-        fronts_block,
+        f'private def frontStream : String := "{front_encoded}"',
+        "open FastLit in",
+        "def fronts : List Nat := eval%",
+        f"  (Alias29.Streams.decode frontStream (List.replicate {n_fronts} {front_b})).map Codec.readFront",
+        "",
+        "private def decodeAllPrices : Nat → List Nat → List Nat → List (List Nat)",
+        "  | 0, _, _ => []",
+        "  | n + 1, prev, cs =>",
+        "    let cur := List.zipWith decodeDate (cs.take 72) prev",
+        "    cur :: decodeAllPrices n cur (cs.drop 72)",
+        "",
+        "private def epIdx (e : Nat) : Nat :=",
+        "  match e with | 1 => 0 | 2 => 1 | 3 => 2 | 5 => 3 | 8 => 4 | 13 => 5 | 20 => 6 | 33 => 7 | _ => 8",
         "",
     ]
 
@@ -172,17 +188,23 @@ def render_load_data(data: dict) -> str:
         lines.append(f"/-! ### Width `k = {k}` data -/")
         lines.append(f"namespace K{k}")
         prev = [0] * 72
-        last = "List.replicate 72 0"
+        all_codes: list[int] = []
         for e in ENDPOINTS:
             a = dated_by_e[e]
-            codes = [base.encode_date(a[i], prev[i]) for i in range(72)]
-            codes_str = ",".join(hex(c) for c in codes)
-            lines.append(f"private def prices{e} : List Nat := eval% List.zipWith decodeDate [{codes_str}] {last}")
-            lines.append(f"def datedRow{e} (j : Nat) (b : Bool) : Nat := prices{e}.getD (2 * j + b.toNat) 0")
-            last = f"prices{e}"
+            all_codes.extend(base.encode_date(a[i], prev[i]) for i in range(72))
             prev = a
-        dispatch_d = " else ".join(f"if e = {e} then datedRow{e} j b" for e in ENDPOINTS) + " else 0"
-        lines.append(f"def datedRow (e j : Nat) (b : Bool) : Nat := {dispatch_d}")
+        price_b = max(1, max((c.bit_length() + 7) // 8 for c in all_codes))
+        price_raw = b"".join(c.to_bytes(price_b, "little") for c in all_codes)
+        assert len(price_raw) < 65536, f"q={q} k={k} price_raw={len(price_raw)}"
+        price_encoded = IS.encode(price_raw)
+        assert '"' not in price_encoded and "\\" not in price_encoded
+        assert IS.decode(price_encoded) == price_raw
+
+        lines.append(f'private def pricesStream : String := "{price_encoded}"')
+        lines.append("open FastLit in")
+        lines.append("private def allPrices : List (List Nat) := eval%")
+        lines.append(f"  decodeAllPrices 8 (List.replicate 72 0) (Alias29.Streams.decode pricesStream (List.replicate 576 {price_b}))")
+        lines.append("def datedRow (e j : Nat) (b : Bool) : Nat := (allPrices.getD (epIdx e) []).getD (2 * j + b.toNat) 0")
         lines.append("def dated (e j : Nat) (b : Bool) (s : Nat) : Nat := (datedRow e j b >>> (16 * s)) % 65536")
 
         dict_ids: dict[int, int] = {}
@@ -198,45 +220,60 @@ def render_load_data(data: dict) -> str:
                 header_words.append(h)
         dict_packed = sum(bw << (32 * idx) for bw, idx in dict_ids.items())
         headers_packed = sum(h << (126 * idx) for idx, h in enumerate(header_words))
+        early_packed = sum(u << (cell["unit_bits"] * i) for i, u in enumerate(early_units))
+        mid_packed = sum(u << (cell["unit_bits"] * i) for i, u in enumerate(mid_units))
+        ub = cell["unit_bits"]
 
-        lines.append(f"private def blockDict : Nat := 0x{dict_packed:x}")
-        lines.append(f"private def headersData : Nat := 0x{headers_packed:x}")
-        for e in ENDPOINTS:
-            fronts_str = ", ".join(f"front{fi}" for fi in fidx_by_e[e])
-            lines.append("set_option maxHeartbeats 0 in")
-            lines.append(f"private def entries{e} : List (Nat × Nat × Nat) := eval% readRawListQ columns colIndex dated blockDict headersData {min_triple} {e}")
-            lines.append(f"def rates{e} (j : Nat) (b : Bool) : Raw :=")
-            lines.append(f"  let i := caseIdx {min_triple} j b")
-            lines.append(f"  let x := entries{e}.getD i (0, 0, 0)")
-            lines.append(f"  ⟨x.1, x.2.1, x.2.2, [{fronts_str}].getD i 0⟩")
-        dispatch_r = " else ".join(f"if e = {e} then rates{e} j b" for e in ENDPOINTS) + " else rates33 j b"
-        lines.append(f"def rates (e j : Nat) (b : Bool) : Raw := {dispatch_r}")
+        misc_vals = [dict_packed, headers_packed, early_packed, mid_packed]
+        misc_lens = [max(1, (v.bit_length() + 7) // 8) for v in misc_vals]
+        misc_raw = b"".join(v.to_bytes(n, "little") for v, n in zip(misc_vals, misc_lens))
+        assert len(misc_raw) < 65536, f"q={q} k={k} misc_raw={len(misc_raw)}"
+        misc_encoded = IS.encode(misc_raw)
+        assert '"' not in misc_encoded and "\\" not in misc_encoded
+        assert IS.decode(misc_encoded) == misc_raw
+        misc_lens_str = ", ".join(str(n) for n in misc_lens)
+
+        lines.append(f'private def miscStream : String := "{misc_encoded}"')
+        lines.append("open FastLit in")
+        lines.append(f"private def miscNats : List Nat := eval% Alias29.Streams.decode miscStream [{misc_lens_str}]")
+        lines.append("private def blockDict : Nat := miscNats.getD 0 0")
+        lines.append("private def headersData : Nat := miscNats.getD 1 0")
+
+        fidx_rows = ", ".join(
+            "[" + ",".join(str(fi) for fi in fidx_by_e[e]) + "]"
+            for e in ENDPOINTS
+        )
+        lines.append(f"private def fidxTable : List (List Nat) := [{fidx_rows}]")
+        lines.append("set_option maxHeartbeats 0 in")
+        lines.append("open FastLit in")
+        lines.append("private def allEntries : List (List (Nat × Nat × Nat)) := eval%")
+        lines.append(f"  [1, 2, 3, 5, 8, 13, 20, 33].map fun e => readRawListQ columns colIndex dated blockDict headersData {min_triple} e")
+        lines.append("def rates (e j : Nat) (b : Bool) : Raw :=")
+        lines.append("  let ei := min (epIdx e) 7")
+        lines.append(f"  let i := caseIdx {min_triple} j b")
+        lines.append("  let x := (allEntries.getD ei []).getD i (0, 0, 0)")
+        lines.append("  ⟨x.1, x.2.1, x.2.2, fronts.getD ((fidxTable.getD ei []).getD i 0) 0⟩")
 
         lines.append("private def donors (e : Nat) : List Nat :=")
         lines.append("  (List.range 72).map fun i =>")
         lines.append(f"    donorWordQ columns marked colIndex {min_triple} (dated e (i / 2) (decide (i % 2 = 1))) (rates e (i / 2) (decide (i % 2 = 1))).prices e (i / 2) (decide (i % 2 = 1))")
-        for e in ENDPOINTS:
-            lines.append("set_option maxHeartbeats 0 in")
-            lines.append(f"private def words{e} : List Nat := eval% donors {e}")
-            lines.append(f"def donorRow{e} (j : Nat) (b : Bool) : Nat := words{e}.getD (2 * j + b.toNat) 0")
-        dispatch_w = " else ".join(f"if e = {e} then donorRow{e} j b" for e in ENDPOINTS) + " else 0"
-        lines.append(f"def donorRow (e j : Nat) (b : Bool) : Nat := {dispatch_w}")
+        lines.append("set_option maxHeartbeats 0 in")
+        lines.append("open FastLit in")
+        lines.append("private def allWords : List (List Nat) := eval% [1, 2, 3, 5, 8, 13, 20, 33].map donors")
+        lines.append("def donorRow (e j : Nat) (b : Bool) : Nat := (allWords.getD (epIdx e) []).getD (2 * j + b.toNat) 0")
         lines.append("def cellData : CellData := ⟨datedRow, rates, donorRow⟩")
 
-        early_packed = sum(u << (cell["unit_bits"] * i) for i, u in enumerate(early_units))
-        mid_packed = sum(u << (cell["unit_bits"] * i) for i, u in enumerate(mid_units))
-        ub = cell["unit_bits"]
         lines.append("def early : List Item :=")
         lines.append(f"  (List.range (8 * {n_early_per_e})).map fun i =>")
         lines.append(f"    let r := i % {n_early_per_e}")
         lines.append(f"    let j := if r < {min_triple} then r else {min_triple} + (r - {min_triple}) / 2")
         lines.append(f"    let b := decide ({min_triple} ≤ r ∧ (r - {min_triple}) % 2 = 1)")
-        lines.append(f"    ⟨[1, 2, 3, 5, 8, 13, 20, 33].getD (i / {n_early_per_e}) 0, j, b, ((0x{early_packed:x} >>> ({ub} * i)) % 2 ^ {ub}) <<< {shift_amt}⟩")
+        lines.append(f"    ⟨[1, 2, 3, 5, 8, 13, 20, 33].getD (i / {n_early_per_e}) 0, j, b, ((miscNats.getD 2 0 >>> ({ub} * i)) % 2 ^ {ub}) <<< {shift_amt}⟩")
         lines.append("def middle : List Item :=")
         lines.append("  (List.range (8 * 20)).map fun i =>")
         lines.append("    let r := i % 20")
         lines.append("    let t := r + 52")
-        lines.append(f"    ⟨[1, 2, 3, 5, 8, 13, 20, 33].getD (i / 20) 0, t / 2, decide (t % 2 = 1), ((0x{mid_packed:x} >>> ({ub} * i)) % 2 ^ {ub}) <<< {shift_amt}⟩")
+        lines.append(f"    ⟨[1, 2, 3, 5, 8, 13, 20, 33].getD (i / 20) 0, t / 2, decide (t % 2 = 1), ((miscNats.getD 3 0 >>> ({ub} * i)) % 2 ^ {ub}) <<< {shift_amt}⟩")
         lines.append(f"end K{k}")
         lines.append("")
 
@@ -267,11 +304,11 @@ def render_load_check(data: dict) -> str:
     rate_spec_lines = []
     for r in rates_all:
         ms = ", ".join(f"({s_idx}, {first})" for s_idx, first, _ in by_r[r])
-        es = ", ".join(f"({s_idx}, {first}, front{fidx})" for s_idx, first, fidx in by_r[r])
+        es = ", ".join(f"({s_idx}, {first}, fronts.getD {fidx} 0)" for s_idx, first, fidx in by_r[r])
         rate_spec_lines.append(f"    ({r}, [{ms}], [{es}])")
     rate_specs_str = ",\n".join(rate_spec_lines)
 
-    slot_table_lines = [f"    ({r}, {first}, front{fidx})" for (r, first, fidx) in slots]
+    slot_table_lines = [f"    ({r}, {first}, fronts.getD {fidx} 0)" for (r, first, fidx) in slots]
     slot_table_str = ",\n".join(slot_table_lines)
 
     rf_to_slot = data["rf_to_slot"]
@@ -289,7 +326,7 @@ def render_load_check(data: dict) -> str:
     for s_idx, (r, first, fidx) in enumerate(slots):
         slot_cases.append(
             f"  · exact CheckFrontFast.rate_slot_bound_fast {q} capsQ slotSplits rateSpecs front_ok "
-            f"{r} _ _ (by decide) {s_idx} {first} front{fidx} (by decide) (by decide) (by omega) "
+            f"{r} _ _ (by decide) {s_idx} {first} (fronts.getD {fidx} 0) (by decide) (by decide) (by omega) "
             f"Contacts.Sieve.Small.FirstBooks.Q{q}.K caps_K z hz"
         )
     slot_cases_str = "\n".join(slot_cases)
