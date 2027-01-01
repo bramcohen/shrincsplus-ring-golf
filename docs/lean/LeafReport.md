@@ -88,3 +88,11 @@ Imports must resolve to that tree, the Lean installation or an external
 The usual local .build and Lake project output directories are excluded.
 Each unresolved pair is printed as importing module and missing name.
 An unbuilt dependency or an excluded generated table also appears here.
+
+## Memory
+
+`python3 -I -B tools/job_summary.py JOB_DIRECTORY` scans module .log files
+for GNU time maximum RSS in KiB or macOS time maximum RSS in bytes.
+It reports measured peaks over 8 GiB as watch and over 11 GiB as over.
+Missing measurements are unknown. Unknown and over return nonzero.
+These per-process maxima do not certify the aggregate memory gate.
