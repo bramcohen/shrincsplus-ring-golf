@@ -42242,6 +42242,7 @@ globs = [
   "Uniform2752NoncePaidCatalog",
   "Uniform2752NoncePaidInactive",
   "Uniform2752NoncePaidInputs",
+  "Uniform2752NoncePaidProjection",
   "Uniform2752NoncePaidTrace",
   "Uniform2752NoncePairMembers",
   "Uniform2752NoncePairs",
