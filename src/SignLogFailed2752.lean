@@ -1,88 +1,126 @@
-import SignLogJoin2752
-import SignLogWrite2752
+import SignLogCapFailure2752
+import SignLogCapInstalled2752
 
-/-! The failed paid visit from its failure site through the retry join
-(FSOwnerImage2752 §3), including both exhaustion cases. -/
-namespace Alias29.U2752.SignerLog.Scan
+/-! The failed paid visit from its failure site through the capped retry
+join (FSOwnerImage2752 §3), including both exhaustion cases. -/
+namespace Alias29.U2752.LogCap.ScanAt
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open Alias29.Contest Alias29.SignRetry
-open PaidSign (Piece)
-open Uniform2752 Uniform2752.GiveUp
+open Alias29.Contest
+open Uniform2752
 open Uniform2752.Digest (Mark Place)
+open Uniform2752.Loop (History)
 open Uniform2754.Calls.Digest (Stage)
-open Alias29.U2752.Signer.Scan
-open Alias29.U2752.SignerLog.Refusal (Row)
+open Signer.Scan (allCounts)
+open SignerLog (image)
+open SignerLog.Refusal (Region Row)
+open SignerLog.Scan (Both FailureAt' SavedFor failedStage write write_refusal)
 set_option autoImplicit false
-set_option maxRecDepth 6500
-set_option maxHeartbeats 1000000
+set_option maxRecDepth 16000
+set_option maxHeartbeats 1500000
 attribute [local irreducible] SaltWire.index SaltWire.hide
 
-variable {entry s t : MachineState} {h : Hash} {mark : Mark}
-  {n k : Nat} {st : St} {p : Place} {f : Stage}
+variable {entry tree s t u : MachineState} {h : Hash} {mark : Mark}
+  {i j : ℕ} {fs : History Place} {p : Place} {f : Stage}
+  {tape : Fin (2^25) → BitVec 256}
 
-private theorem outside_history {a : Word} (far : a.toNat < 0x58000 ∨ 0xff6000 ≤ a.toNat) :
-    ¬ Refusal.Region a := by
-  rintro (h | h | ⟨i,hi,eq⟩)
-  · omega
-  · omega
-  · rw [eq, BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)] at far
+/-- Only the salt answers before the current scan index have been read. -/
+def TapePrefix (entry : MachineState) (h : Hash) (i : ℕ) (tape : Fin (2^25) → BitVec 256) :=
+  ∀ k : Fin (2^25), k.val < i → tape k = h (SaltWire.index entry h k.val)
+
+private theorem extend (live : Active i j) (seen : TapePrefix entry h i tape) :
+    TapePrefix entry h (i+1)
+      (Function.update tape (Refresh.pos (2^25) (2^25 - (i+1))) (h (SaltWire.index entry h i))) := by
+  let pos := Refresh.pos (2^25) (2^25 - (i+1))
+  have val : pos.val = i := by
+    unfold Active at live
+    change 2^25 - (2^25 - (i+1) + 1) = i
     omega
+  intro k hk
+  change Function.update tape pos _ k = _
+  by_cases same : k = pos
+  · rw [same,Function.update_self,val]
+  · rw [Function.update_of_ne same]
+    have ne : k.val ≠ pos.val := fun e => same (Fin.ext e)
+    exact seen k (by omega)
 
-private theorem retry_outside {a : Word} (word : RetryWord a) : ¬ Refusal.Region a := by
-  apply outside_history
-  rcases word with low | high
-  · left
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at low
-    rcases low with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide
-  · exact .inr high
+/-- Keep the exact failed history and all earlier answers on a continuing
+retry. A scan at either exhausted counter is impossible by `ScanAt.live`. -/
+def AfterFailure (entry tree : MachineState) (h : Hash) (mark : Mark)
+    (fs : History Place) (p : Place) (f : Stage) (i j : ℕ)
+    (tape : Fin (2^25) → BitVec 256) (u : MachineState) : Prop :=
+  ScanAt entry tree h mark ((p,f)::fs) (i+1) (j+1) u ∧
+    TapePrefix entry h (i+1)
+      (Function.update tape (Refresh.pos (2^25) (2^25 - (i+1))) (h (SaltWire.index entry h i)))
 
-/-- A paid miss records its stage, then either rejects or reaches the
-next live state with the refreshed salt in the tape. -/
-theorem Live'.failed (live : Live' entry h mark (savedHistory entry h) (n+1) (k+1) st s)
+private theorem exhausted {post : MachineState → Prop} (pc : u.pc = 0x136c) :
+    FixedSegment image h post u 0 3 :=
+  (reject installed.exit h u pc).bind (b' := 0) (o' := 0) (fun _ no => no.elim)
+
+/-- The history write preserves the counters and carried data. The last
+paid slot goes straight to rejection without using the salt index. -/
+private theorem finish_write (scan : ScanAt entry tree h mark fs i j s)
+    (seen : TapePrefix entry h i tape)
+    (paid : (t.getMem 0x18d8).toNat = j+1)
+    (ix : j+1 < 15 → t.getMem 0x18d0 = BitVec.ofNat 64 (i+1))
+    (counts : allCounts (Signer.Scan.Bitmap.mem t))
+    (keep : ∀ x, SavedWord x ∨ Region x → t.getMem x = s.getMem x)
+    (pc : u.pc = 0x1450) (sp : u.getReg .x2 = 0x18d0)
+    (updated : Both ((p,f)::fs) u) (frame : ∀ x, ¬ Region x → u.getMem x = t.getMem x) :
+    FixedSegment image h (AfterFailure entry tree h mark fs p f i j tape) u 0 40 := by
+  have paid' : (u.getMem 0x18d8).toNat = j+1 := by
+    rw [frame _ (fun r => absurd (history_band r) (by decide)),paid]
+  by_cases more : j+1 < 15
+  · have ix' : u.getMem 0x18d0 = BitVec.ofNat 64 (i+1) :=
+      (frame _ (fun r => absurd (history_band r) (by decide))).trans (ix more)
+    have carry := scan.carry.of_counts counts (fun x hx => keep x (.inl hx))
+    have data : Carry entry tree h mark u := carry.transfer (fun x hx => frame x hx.safe)
+    have hi : i+1 ≤ 2^25 := by have := scan.live; unfold Active at this; omega
+    have a : AfterWrite (fun _ _ => AfterFailure entry tree h mark fs p f i j tape) (i+1) (j+1) u :=
+      ⟨pc,sp,hi,ix',paid',fun live =>
+        ⟨restored_scan sp ix' paid' live (Nat.succ_le_succ scan.order)
+          (congrArg Nat.succ scan.length) updated data,extend scan.live seen⟩⟩
+    refine (a.finish installed h).bind (b' := 0) (o' := 3) ?_
+    rintro v (next|⟨_,stop⟩)
+    · exact (FixedSegment.next next).weaken le_rfl (by decide)
+    · exact exhausted stop
+  · have stop : (retryTarget u).pc = 0x136c := if_neg (by omega)
+    exact (FixedSegment.steps (slot_steps installed.slots pc sp) (exhausted stop)).weaken
+      le_rfl (by decide)
+
+/-- A paid miss records its stage and either rejects or reaches the next
+scan. The 15-visit cap implies room in the 26-entry physical log. -/
+theorem failed (scan : ScanAt entry tree h mark fs i j s) (seen : TapePrefix entry h i tape)
     (site : FailureAt' t p f) (base : t.getReg .x2 = 0x18d0)
-    (paid : (t.getMem 0x18d8).toNat + k = 26)
-    (ix : 0 < k → t.getMem 0x18d0 = BitVec.ofNat 64 (2^25 - n))
-    (keep : ∀ a, RetryWord a ∨ Refusal.Region a → t.getMem a = s.getMem a) :
-    let a := h (SaltWire.index entry h (2^25 - (n+1)))
-    let next : St := ((p,f)::st.1, Function.update st.2 (Refresh.pos (2^25) n) a)
-    Piece image h (after' entry h mark (savedHistory entry h) n k (.retry next)) t 0 := by
-  have old : Both st.1 s := ⟨(saved_iff.mp live.1.tables).2, live.2⟩
-  have ok : Both st.1 t := old.frame (fun a ha => keep a (.inr ha))
-  have room : st.1.length < 26 := by have := live.1.length; omega
-  obtain ⟨_,_,u,steps,pc,sp,updated,frame⟩ := write site base ok room
-  have paid' : (u.getMem 0x18d8).toNat + k = 26 := by
-    rw [frame _ (outside_history (by decide))]
-    exact paid
-  have ix' : 0 < k → u.getMem 0x18d0 = BitVec.ofNat 64 (2^25 - n) := by
-    rw [frame _ (outside_history (by decide))]
-    exact ix
-  obtain ⟨_,path⟩ := live.retryJoin pc sp paid' ix'
-    (fun a ha => (frame _ (retry_outside ha)).trans (keep a (.inl ha))) updated.bitmap updated.log
-  exact ⟨_, .steps steps path⟩
+    (paid : (t.getMem 0x18d8).toNat = j+1)
+    (ix : j+1 < 15 → t.getMem 0x18d0 = BitVec.ofNat 64 (i+1))
+    (counts : allCounts (Signer.Scan.Bitmap.mem t))
+    (keep : ∀ x, SavedWord x ∨ Region x → t.getMem x = s.getMem x) :
+    FixedSegment image h (AfterFailure entry tree h mark fs p f i j tape) t 0 53 := by
+  have old : Both fs t := scan.both.frame (fun x hx => keep x (.inr hx))
+  have room : fs.length < 26 := by rw [scan.length]; have := scan.live.1; omega
+  obtain ⟨k,bound,u,steps,pc,sp,updated,frame⟩ := write site base old room
+  have tail := finish_write scan seen paid ix counts keep pc sp updated frame
+  exact (FixedSegment.steps steps tail).weaken le_rfl (by omega)
 
-/-- A local status four follows the same failed-visit continuation.
-The caller supplies the saved values at the status test, before dispatch. -/
-theorem Live'.refused (live : Live' entry h mark (savedHistory entry h) (n+1) (k+1) st s)
+/-- A local status four follows the same failed-visit continuation at
+each of the six cuts. The caller supplies the values before dispatch. -/
+theorem refused (scan : ScanAt entry tree h mark fs i j s) (seen : TapePrefix entry h i tape)
     (r : Row) (pc : t.pc = r.stop) (four : t.getReg .x10 = 4)
     (base : t.getReg .x3 = r.control) (link : t.getMem r.control = r.caller)
     (stack : t.getReg .x2 = 0x18d0) (saved : SavedFor t p (failedStage r))
-    (paid : (t.getMem 0x18d8).toNat + k = 26)
-    (ix : 0 < k → t.getMem 0x18d0 = BitVec.ofNat 64 (2^25 - n))
-    (keep : ∀ a, RetryWord a ∨ Refusal.Region a → t.getMem a = s.getMem a) :
-    let a := h (SaltWire.index entry h (2^25 - (n+1)))
-    let next : St := ((p,failedStage r)::st.1, Function.update st.2 (Refresh.pos (2^25) n) a)
-    Piece image h (after' entry h mark (savedHistory entry h) n k (.retry next)) t 0 := by
-  obtain ⟨u,steps,miss⟩ := r.refused pc four base link
-  have mem (a : Word) : u.getMem a = t.getMem a := congrFun miss.mem a
-  have site : FailureAt' u p (failedStage r) := by
-    refine ⟨miss.pc.trans (by cases r <;> rfl),?_⟩
-    cases r <;> simp only [failedStage, SavedFor, mem] <;> exact saved
-  obtain ⟨_,path⟩ := live.failed site ((miss.regs .x2 (by decide)).trans stack)
-    (by rw [mem]; exact paid) (by rw [mem]; exact ix)
-    (fun a ha => (mem a).trans (keep a ha))
-  exact ⟨_, .steps steps path⟩
+    (paid : (t.getMem 0x18d8).toNat = j+1)
+    (ix : j+1 < 15 → t.getMem 0x18d0 = BitVec.ofNat 64 (i+1))
+    (counts : allCounts (Signer.Scan.Bitmap.mem t))
+    (keep : ∀ x, SavedWord x ∨ Region x → t.getMem x = s.getMem x) :
+    FixedSegment image h (AfterFailure entry tree h mark fs p (failedStage r) i j tape)
+      t 0 (9 + r.extra + 40) := by
+  have old : Both fs t := scan.both.frame (fun x hx => keep x (.inr hx))
+  have room : fs.length < 26 := by rw [scan.length]; have := scan.live.1; omega
+  obtain ⟨u,steps,atJoin,sp,_,_,updated,frame⟩ :=
+    write_refusal r pc four base link stack saved old room
+  exact .steps steps (finish_write scan seen paid ix counts keep atJoin sp updated frame)
 
-#print axioms Live'.failed
-#print axioms Live'.refused
-end Alias29.U2752.SignerLog.Scan
+#print axioms failed
+#print axioms refused
+end Alias29.U2752.LogCap.ScanAt
