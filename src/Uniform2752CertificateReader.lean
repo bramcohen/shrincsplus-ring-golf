@@ -34,5 +34,16 @@ def certificate_bounds {sel proj S} (spec : ConcreteDirectSpec a Q lo hi sel pro
 
 #print axioms certificate_bounds
 
+open Short2755.Windows (castQ biasFactor)
+
+/-- R.14.ASM for exactly the score used in certificate_bounds. -/
+theorem certificate_transfer {sel proj S} (_spec : ConcreteDirectSpec a Q lo hi sel proj S) :
+    letI : Nonempty (S.P.space (Q - 6)) := S.neSpace
+    logWin a Q ≤ FAILURE + castQ biasFactor * castQ (gridMean (S.B.score a Q)) := by
+  letI : Nonempty (S.P.space (Q - 6)) := S.neSpace
+  exact S.transfer
+
+#print axioms certificate_transfer
+
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log

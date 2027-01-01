@@ -49,3 +49,5 @@ This module depends on the upstream paid-call migration and is separate
 from the certificate probe.
 
 `certificate_bounds` supplies R.13.ASM for every panel from the same spec. The direct spec is still required.
+
+`certificate_transfer` takes that same spec and uses `S.transfer` with `X := S.B.score a Q`. No separate score equality is assumed.
