@@ -1,26 +1,26 @@
-# ShrincsGolf 2,752-byte Lean Proof Checklist — Stage (i) (Top Two Levels)
-#
-# Fixed design rules (per primary / Bram):
-#   1. Each [[item]] is ONE Lean theorem: id, module, theorem, statement, premises, owner, sha, job, auditor, verdict.
-#   2. premises lists ONLY other item ids in this file (plus Mathlib and frozen ShrincsGolf defs).
-#   3. An item is CHECKED iff: sha != "" AND job != "" AND auditor != "" AND auditor != owner AND verdict == "SOUND".
-#   4. Premise pass-throughs get no box at all (sha = "").
-#   5. Changes to the item list go only through primary.
+# Closed Lean theorem checklist for Alias29.U2752.images2752
+# Stage (ii): Full breakdown down to ~1 worker-day leaves with real module + theorem names.
+# Fixed rules (changes go through primary only):
+#   1. One [[item]] = ONE Lean theorem.
+#   2. Allowed premises = ONLY other [[item]] IDs (plus Mathlib and frozen ShrincsGolf defs).
+#   3. Checked iff written (sha != "") AND VM-built (job != "", rc 0, no sorryAx)
+#      AND independently audited (auditor != "" && auditor != owner && verdict == "SOUND").
+#      Premise pass-throughs get sha = "" (no box).
+#   4. Unowned items have owner = "" (primary assigns owners).
 
 [meta]
-version = "stage-i-v1"
-target = "ShrincsGolf.Certificate Alias29.U2752.images2752 C"
-closing_module = "Uniform2752FinalAssembly2752"
-closing_theorem = "Alias29.U2752.images2752_security_of_inputs"
+version = "stage-ii-v1"
+root = "CERT"
+base_commit = "392d492523"
 
 # ============================================================================
-# GATES (separate short list, each with a measured pass/fail criterion)
+# GATES (separate short list with measured pass/fail criteria)
 # ============================================================================
 
 [[gate]]
 id = "GATE.size"
 criterion = "Packaged submission tarball <= 33,554,432 B (32.000 MiB)"
-measured = "int3 28.262 MiB (pack2752 v4); full-scope central 34.09 MiB (+2.09 MiB gap)"
+measured = "neon-3 full-scope central 34.99 MiB at 7d3387c6bf (+2.99 MiB); TrimBlockTree cf50b76c7c (-1.38 MB raw, -510 mods) pending full-scope measurement"
 owner = "neon-3"
 status = "FAIL"
 
@@ -33,27 +33,27 @@ status = "PASS"
 
 [[gate]]
 id = "GATE.time"
-criterion = "Full Linux VM lake build wall time within venue budget"
-measured = "Low.late +55..130 s est; full-scope pending full assembly build"
+criterion = "Full clean Linux build <= 34,500 s wall on 2 CPUs (budget under 36,000 s cap)"
+measured = "Full clean assembly build pending"
 owner = "primary"
 status = "PENDING"
 
 [[gate]]
 id = "GATE.memory"
-criterion = "Peak Linux VM RSS < 24 GiB total and < 14 GiB per single child"
-measured = "memsplit3 queued; Low.late standalone < 1.6 GiB/child est"
+criterion = "Peak <= 24 GiB for whole build with lake running 2 jobs (each module <= 11 GiB on Linux)"
+measured = "Per-module split and full-scope peak pending"
 owner = "primary"
 status = "PENDING"
 
 [[gate]]
 id = "GATE.axioms"
-criterion = "Zero sorryAx, zero forbidden keywords (incl. comments), only standard axioms (propext, Classical.choice, Quot.sound)"
-measured = "Checked per-branch; final full-closure audit pending"
+criterion = "Zero sorryAx, zero forbidden keywords (incl. comments), only standard axioms (propext, Classical.choice, Quot.sound), and skipKernelTC verified off at packaging"
+measured = "Checked per-branch; final full-closure and packaging skipKernelTC audit pending"
 owner = "opus-b1"
 status = "PENDING"
 
 # ============================================================================
-# LEVEL 0: ROOT CERTIFICATE & SECURITY CLOSURE
+# ROOT: ShrincsGolf.Certificate (8 fields, src/ShrincsGolf/Statements.lean)
 # ============================================================================
 
 [[item]]
@@ -68,10 +68,6 @@ job = ""
 auditor = ""
 verdict = ""
 
-# ============================================================================
-# LEVEL 1–2: CERTIFICATE FIELDS (8 FIELDS, BROKEN DOWN ONE LEVEL)
-# ============================================================================
-
 [[item]]
 id = "CERT.1"
 module = "Images2752"
@@ -84,13 +80,17 @@ job = ""
 auditor = ""
 verdict = ""
 
+# ----------------------------------------------------------------------------
+# CERT.2: Completeness (SignLogComplete2752 / SignLogCompleteRows2752)
+# ----------------------------------------------------------------------------
+
 [[item]]
 id = "CERT.2"
-module = "SignLogComplete2752"
-theorem = "images2752_completeness"
+module = "SignLogCompleteRows2752"
+theorem = "images2752_complete_rows"
 statement = "Alias29.U2752.images2752.Completeness"
-premises = ["CERT.2.1", "CERT.2.2"]
-owner = "unassigned"
+premises = ["CERT.2.1", "CERT.2.2", "CERT.2.3", "CERT.2.4", "CERT.2.5"]
+owner = ""
 sha = ""
 job = ""
 auditor = ""
@@ -98,11 +98,11 @@ verdict = ""
 
 [[item]]
 id = "CERT.2.1"
-module = "SignLogComplete2752"
-theorem = "keygen_failure_bound"
-statement = "Keygen failure probability eK bounded so eK + 2^256 * eT <= ShrincsGolf.FAILURE"
+module = "Top2752KeygenTie"
+theorem = "keygen_tie_and_budget"
+statement = "∃ b, b.bound < CYCLE_LIMIT ∧ (∀ sk, ∃ T : KeygenTie.Tie sk, KeygenTie.budgetOf T = b ∧ T.mL + (T.mP + (T.mK + T.mR)) ≤ 130 * (T.BL + T.BP + T.BR) + (T.XL + T.XP + T.XR + T.XK))"
 premises = []
-owner = "unassigned"
+owner = ""
 sha = ""
 job = ""
 auditor = ""
@@ -110,23 +110,63 @@ verdict = ""
 
 [[item]]
 id = "CERT.2.2"
-module = "SignLogCompleteRows2752"
-theorem = "sign_failure_bound"
-statement = "Per-message signing failure probability eT bounded across all messages for fixed sk"
-premises = []
-owner = "unassigned"
+module = "Uniform2752KeyFailure"
+theorem = "keygen_empty_root_witness"
+statement = "∀ sk, ∃ (D : Finset Query) (x : ∀ j : Site, Draw (D → BitVec 256) j), footprint (liftM (KeygenTie.plan.lost sk)) ⊆ D ∧ (∀ g, evalWithAnswerFn (extend D ∅ g) (KeygenTie.plan.tree sk) = none → EmptyRoot x g)"
+premises = ["CERT.2.1"]
+owner = ""
 sha = ""
 job = ""
 auditor = ""
 verdict = ""
 
 [[item]]
+id = "CERT.2.3"
+module = "SignLogComplete2752"
+theorem = "issued_signing_and_verify"
+statement = "∃ (Salt Body : Type) (fuel slots : ℕ) (wire : Issued.Wire images2752.sizes.signature Salt Body) (query : Message → Salt → Query) (accepts : Hash → Message → PublicKey → Body → BitVec 256 → Prop), (∀ h sk m pk, (evalWithAnswerFn h (images2752.run .keygen sk)).output = some pk → Issued.Signing images2752 wire h sk m (query m) (accepts h m pk) fuel slots) ∧ (∀ h m pk, Issued.Verify images2752 wire h m pk (query m) (accepts h m pk))"
+premises = []
+owner = ""
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "CERT.2.4"
+module = "SignLogMarkTail2752"
+theorem = "target_stages_has_rows"
+statement = "∀ sk m μ, SignerLog.Scan.TargetStages.HasRows sk m μ"
+premises = []
+owner = ""
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "CERT.2.5"
+module = "SignLogMarkTail2752"
+theorem = "target_stages_actual_cover"
+statement = "∀ sk m, SignerLog.Scan.TargetStages.ActualCover sk m"
+premises = []
+owner = ""
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+# ----------------------------------------------------------------------------
+# CERT.3: CompressionBudgets (SignAdaptiveMoment / KeygenAdaptiveMoment / moment78)
+# ----------------------------------------------------------------------------
+
+[[item]]
 id = "CERT.3"
 module = "SignAdaptiveMoment"
-theorem = "images2752_compression_budgets"
+theorem = "images2752_compressionBudgets_iff"
 statement = "Alias29.U2752.images2752.CompressionBudgets"
 premises = ["CERT.3.1", "CERT.3.2"]
-owner = "unassigned"
+owner = ""
 sha = ""
 job = ""
 auditor = ""
@@ -134,11 +174,35 @@ verdict = ""
 
 [[item]]
 id = "CERT.3.1"
-module = "SignAdaptiveMoment"
-theorem = "keygen_compression_moment"
-statement = "Honest keygen exponential compression moment E[2^(16 * N_keygen / BUDGET_keygen)] <= 2^16"
-premises = []
-owner = "unassigned"
+module = "KeygenAdaptiveMoment"
+theorem = "images2752_keygen_compression_moment"
+statement = "∀ sk : SecretKey, Adaptive.price (blockRate BUDGET_KEYGEN) (images2752.run .keygen sk) (fun _ _ => 1) ∅ ≤ (2 : ℝ)^16"
+premises = ["CERT.3.1.1", "CERT.3.1.2"]
+owner = ""
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "CERT.3.1.1"
+module = "KeygenTreeMoment"
+theorem = "keygen_local_path"
+statement = "∀ sk : SecretKey, ∃ b d, b.bound < CYCLE_LIMIT ∧ Keygen.Local images2752 b d sk"
+premises = ["CERT.2.1"]
+owner = ""
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "CERT.3.1.2"
+module = "KeygenAdaptiveMoment"
+theorem = "keygen_price_le_2_16"
+statement = "∀ sk : SecretKey, Keygen.Local images2752 b d sk → Adaptive.price (blockRate BUDGET_KEYGEN) (images2752.run .keygen sk) (fun _ _ => 1) ∅ ≤ (2 : ℝ)^16"
+premises = ["CERT.3.1.1"]
+owner = ""
 sha = ""
 job = ""
 auditor = ""
@@ -147,14 +211,90 @@ verdict = ""
 [[item]]
 id = "CERT.3.2"
 module = "SignLogCapMoment2752"
-theorem = "sign_compression_moment"
-statement = "Honest signing exponential compression moment E[2^(16 * N_sign / BUDGET_sign)] <= 2^16 (census 7.8)"
-premises = []
+theorem = "images2752_sign_compression_moment"
+statement = "∀ sk : SecretKey, (𝔼 m, images2752.signPrice sk m) ≤ (2 : ℝ)^16"
+premises = ["CERT.3.2.1", "CERT.3.2.2", "CERT.3.2.3", "CERT.3.2.4", "CERT.3.2.5", "CERT.3.2.6"]
 owner = "neon-1"
 sha = ""
 job = ""
 auditor = ""
 verdict = ""
+
+[[item]]
+id = "CERT.3.2.1"
+module = "SignLogCapMoment2752"
+theorem = "continuation_room_and_rate"
+statement = "(20324 : ℝ) ≤ value2752 ∧ lower_rate ∧ tree_rate (census 7.8.1-7.8.2)"
+premises = []
+owner = "neon-1"
+sha = "1f6708cf69"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "CERT.3.2.2"
+module = "SignLogCapMomentSetup2752"
+theorem = "setup_of_builder_scan"
+statement = "Signing trace block count setup: compBlocks_eq_listBlocks, setup_of_builder_scan, terminal_of_guard, frozen_of_segments (census 7.8.3, C1 fixed)"
+premises = ["CERT.3.2.1"]
+owner = "neon-1"
+sha = "1f6708cf69"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "CERT.3.2.3"
+module = "SignLogCapMomentStageLaws2752"
+theorem = "stage_laws_and_sheet_inner"
+statement = "Stage recurrence fiber law, width_affine_cap, ownerCost/ht0/ht1_sheetInner, skip_of_unread (census 7.8.5 / 7.8.5.5, C2 fixed)"
+premises = ["CERT.3.2.2"]
+owner = "neon-1"
+sha = "1f6708cf69"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "CERT.3.2.4"
+module = "SignLogCapMomentTranscript2752"
+theorem = "fiber_skip_and_fresh_le"
+statement = "Transcript conditioning: scan_not_mem_before, expect_fiber_unread, fiber_skip_le, fiber_fresh_le (census 7.8.5.6*)"
+premises = ["CERT.3.2.2"]
+owner = "neon-1"
+sha = "1f6708cf69"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "CERT.3.2.5"
+module = "SignLogCapMomentReplay2752"
+theorem = "shared_of_unread"
+statement = "Replay stratum witness and shared_of_unread moment transfer (census 7.8.6, C3 fixed)"
+premises = ["CERT.3.2.3", "CERT.3.2.4"]
+owner = "neon-1"
+sha = "1f6708cf69"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "CERT.3.2.6"
+module = "SignLogCapMomentFlow2752"
+theorem = "sign_price_le_2_16"
+statement = "Assemble ∀ sk, (𝔼 m, images2752.signPrice sk m) ≤ (2 : ℝ)^16 from Setup, StageLaws, Transcript, and Replay"
+premises = ["CERT.3.2.1", "CERT.3.2.2", "CERT.3.2.3", "CERT.3.2.4", "CERT.3.2.5"]
+owner = "neon-1"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+# ----------------------------------------------------------------------------
+# CERT.4..6: Verification cycle & compression limits (on main)
+# ----------------------------------------------------------------------------
 
 [[item]]
 id = "CERT.4"
@@ -192,6 +332,10 @@ job = ""
 auditor = ""
 verdict = ""
 
+# ----------------------------------------------------------------------------
+# CERT.7: Security (Uniform2752FinalAssembly2752: 22 inputs + int3 size-chain)
+# ----------------------------------------------------------------------------
+
 [[item]]
 id = "CERT.7"
 module = "Uniform2752FinalAssembly2752"
@@ -201,7 +345,8 @@ premises = [
   "R.1", "R.2", "R.3", "R.4", "R.5", "R.6", "R.7",
   "R.8", "R.9", "R.10", "R.11", "R.12", "R.13", "R.14",
   "L.1", "L.2", "L.3", "L.4",
-  "H.1", "H.2", "H.3", "H.4"
+  "H.1", "H.2", "H.3", "H.4",
+  "S.1", "S.2", "S.3",
 ]
 owner = "primary"
 sha = "8b0dacbaa7"
@@ -209,10 +354,14 @@ job = ""
 auditor = ""
 verdict = ""
 
+# ----------------------------------------------------------------------------
+# CERT.8: Termination (SignLogCapTotalTermination2752 & owner walk)
+# ----------------------------------------------------------------------------
+
 [[item]]
 id = "CERT.8"
-module = "SignLogCapComplete2752"
-theorem = "images2752_termination"
+module = "SignLogCapTotalTermination2752"
+theorem = "termination_of_walk"
 statement = "Alias29.U2752.images2752.Termination"
 premises = ["CERT.8.1", "CERT.8.2", "CERT.8.3"]
 owner = "opus-b1"
@@ -235,10 +384,58 @@ verdict = ""
 
 [[item]]
 id = "CERT.8.2"
-module = "SignLogCapComplete2752"
-theorem = "sign_termination"
-statement = "∀ h x, (evalWithAnswerFn h (images2752.run .sign x)).cycles < CYCLE_LIMIT (census 7.7)"
+module = "SignLogCapTotalTermination2752"
+theorem = "walk_at_top_and_key"
+statement = "KeyEvidence images2752 A ∧ (∀ h x, WalkAtTop h x) (census 7.7)"
+premises = ["CERT.8.2.1", "CERT.8.2.2", "CERT.8.2.3", "CERT.8.2.4"]
+owner = "opus-b1"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "CERT.8.2.1"
+module = "Top2752KeygenTie"
+theorem = "keyEvidence"
+statement = "KeyEvidence images2752 A (census 7.7.1)"
+premises = ["CERT.2.1"]
+owner = ""
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "CERT.8.2.2"
+module = "SignLogCapWalkOfferLeft2752"
+theorem = "holds_spend_and_offer_budget"
+statement = "Owner walk potential: Holds H (left H x) x, holds_initial, holds_spend, and callback budget premises of paid_edge (census 7.7.3.3.2.1, built at aae1cf0410)"
 premises = []
+owner = "opus-b1"
+sha = "aae1cf0410"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "CERT.8.2.3"
+module = "SignLogCapWalkLive2752"
+theorem = "owner_walk_live_invariant"
+statement = "Owner walk Live state preservation across cursor, save, and resume transitions (census 7.7.3.3.2.2)"
+premises = []
+owner = "carbon-3"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "CERT.8.2.4"
+module = "SignLogCapWalkEdges2752"
+theorem = "owner_walk_local_edges"
+statement = "Local paid_edge transitions feeding OwnerWalk.walk_of_edges for every slot (census 7.7.3.3.2.3; includes Bundle H capwalk 8.1.2.1.1.8)"
+premises = ["CERT.8.2.2", "CERT.8.2.3"]
 owner = "opus-b1"
 sha = ""
 job = ""
@@ -258,7 +455,47 @@ auditor = ""
 verdict = ""
 
 # ============================================================================
-# LEVEL 1–2: READER INPUTS (14 OF 22 SECURITY INPUTS, CENSUS 1.1.1)
+# SIZE-CHAIN MODULES CONSUMED BY CERT.7 (int3-final-assembly & TrimBlockTree)
+# ============================================================================
+
+[[item]]
+id = "S.1"
+module = "Alias29CachedRows"
+theorem = "cached_rows_and_integer_step"
+statement = "Alias29CachedRows / Alias29Eval* / Alias29IntegerBase feeding Alias29IntegerStep in SecurityClose2752"
+premises = []
+owner = "neon-3"
+sha = "8b0dacbaa7"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "S.2"
+module = "Uniform2754ReplayVerified15"
+theorem = "load_15_to_21_split"
+statement = "Split Uniform2754Load15..21{Defs,Sizes,Join,Stage1..10} feeding Uniform2754ReplayVerified15..21"
+premises = []
+owner = "neon-3"
+sha = "8b0dacbaa7"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "S.3"
+module = "ShrinkTrim2752"
+theorem = "trim_block_tree_folded"
+statement = "TrimBlockTree: 525 wrapper modules folded into 15 passZip/answerZip modules (-1.38 MB raw, -510 mods)"
+premises = []
+owner = "neon-3"
+sha = "cf50b76c7c"
+job = ""
+auditor = ""
+verdict = ""
+
+# ============================================================================
+# READER INPUTS (14 inputs of Uniform2752FinalAssembly2752.ReaderInputs)
 # ============================================================================
 
 [[item]]
@@ -339,7 +576,7 @@ module = "Uniform2752ReaderLogRecord"
 theorem = "reader_factors"
 statement = "RowFactors (D := D) κ (Ut₀ C) (Us₀ C) (Ub₀ C) (Uo₀ C) (census 1.1.1.10)"
 premises = []
-owner = "unassigned"
+owner = ""
 sha = ""
 job = ""
 auditor = ""
@@ -434,7 +671,31 @@ id = "R.13.2"
 module = "ReaderConcreteKernel2752"
 theorem = "concrete_kernel_and_rowCount"
 statement = "Concrete selector sel = coinPosDraw × sfDraw, posterior kernel K, Φ_S same' (Eqs. 1-2), tagRow/obsHead, idle, and exact rowCount (census 1.1.1.13.2, K1-K2)"
+premises = ["R.13.2.1", "R.13.2.2"]
+owner = "carbon-3"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "R.13.2.1"
+module = "ReaderConcreteKernel2752"
+theorem = "prodDraw_and_liftedPerm2752"
+statement = "Concrete selector prodDraw, liftedPerm2752, idle_of_perm, rowCount_card_of_perm, and DecodedKernel.fiberEquiv (K0-K2)"
 premises = []
+owner = "carbon-3"
+sha = "6d3d379e0c"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "R.13.2.2"
+module = "ReaderConcreteKernel2752"
+theorem = "posterior_kernel_same_and_rows"
+statement = "Concrete posterior kernel K, Φ_S same' (Eqs. 1-2), tagRow_fresh, and obsHead_fresh instantiating ConcretePopulationSpec"
+premises = ["R.13.2.1"]
 owner = "carbon-3"
 sha = ""
 job = ""
@@ -458,6 +719,30 @@ id = "R.13.4"
 module = "Uniform2752ReaderAgreeStep2752"
 theorem = "grid_agreeStep_of_issued"
 statement = "IssuedEvidence on shared S.back (4.5) lifted to exact BoundsOpenHypotheses.agreeStep via OnDraw + scopeWalk (census 1.1.1.13.4.8)"
+premises = ["R.13.4.1", "R.13.4.2"]
+owner = "carbon-2"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "R.13.4.1"
+module = "Uniform2752ReaderAgreeStep2752"
+theorem = "agreeStep_of_issued_bridge"
+statement = "Exact BoundsOpenHypotheses.agreeStep from IssuedEvidence via SignedRow.grid, scopeWalk, and Match.issue_advance (D1/D3/D4)"
+premises = ["R.13.2", "R.14.2"]
+owner = "neon-2"
+sha = "6d3d379e0c"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "R.13.4.2"
+module = "ReaderRemaining45_2752"
+theorem = "issued_evidence_on_back"
+statement = "Catch C1 r.accepted digest fix + paidSplit MaskExcludes + ProducedAgreement on Receipt.Traced giving IssuedEvidence on S.back (census 4.5.8)"
 premises = ["R.13.2", "R.14.2"]
 owner = "carbon-2"
 sha = ""
@@ -470,7 +755,31 @@ id = "R.13.5"
 module = "Uniform2752ReaderInputs2752"
 theorem = "grid_walk_fits_launch"
 statement = "Concrete GD pinned to S.B (hΔ, hgate, hAct), Keep, Active, Fits, hX, fits, hIL, so, signal (census 4.4 / 4.5)"
+premises = ["R.13.5.1", "R.13.5.2"]
+owner = "carbon-2"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "R.13.5.1"
+module = "ReaderRemaining44_2752"
+theorem = "r6_classifier_and_joinTape_coupling"
+statement = "8-kind R6 classifier + joinTape_tail/accepted coupling + countedPopulation/drawCharge_at on S.B (census 4.4.8)"
 premises = ["R.13.4", "R.14.2"]
+owner = "carbon-2"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "R.13.5.2"
+module = "ReaderRemaining44_2752"
+theorem = "concrete_gd_fits_and_signal"
+statement = "Concrete GD pinned to S.B (hΔ, hgate, hAct), Keep, Active, Fits, hX, fits, hIL, so, signal (census 4.4)"
+premises = ["R.13.5.1"]
 owner = "carbon-2"
 sha = ""
 job = ""
@@ -482,7 +791,31 @@ id = "R.13.6"
 module = "ReaderRowCharges2752"
 theorem = "grid_hit_and_budget"
 statement = "HitDQ/HitMid/HitUp/J bounds (hD0, hM, hA, hJ), mass transfer (eD, eM, eA, 9.5), and pointwise budget <= fee (4.7, 1.1.1.13.7)"
+premises = ["R.13.6.1", "R.13.6.2"]
+owner = "neon-1"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "R.13.6.1"
+module = "ReaderRowCharges2752"
+theorem = "hit_dq_mid_up_j_bounds"
+statement = "HitDQ, HitMid, HitUp, and J bounds (hD0, hM, hA, hJ) on concrete GD (census 4.7)"
 premises = ["R.13.5", "R.14.2"]
+owner = "neon-1"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "R.13.6.2"
+module = "ReaderRowCharges2752"
+theorem = "mass_transfer_and_pointwise_budget"
+statement = "Mass transfer (eD, eM, eA, 9.5) and pointwise row budget <= fee (census 1.1.1.13.7; includes Bundle H reader rows)"
+premises = ["R.13.6.1"]
 owner = "neon-1"
 sha = ""
 job = ""
@@ -501,6 +834,8 @@ job = ""
 auditor = ""
 verdict = ""
 
+# Verified in ReaderConcretePopulation2752.lean:230,396: transfer invokes
+# S.B.physical_transfer ... S.complete where complete : SignerLog.sub.Completeness (CERT.2).
 [[item]]
 id = "R.14"
 module = "ReaderConcretePopulation2752"
@@ -538,40 +873,64 @@ auditor = ""
 verdict = ""
 
 # ============================================================================
-# LEVEL 1–2: LOW-BILL INPUTS (4 OF 22 SECURITY INPUTS, CENSUS 6.1–6.3)
+# LOW INPUTS (4 inputs of Uniform2752FinalAssembly2752.LowInputs)
 # ============================================================================
 
 [[item]]
 id = "L.1"
-module = "Uniform2752RetainAssembly"
-theorem = "common_pair_rows"
-statement = "CommonPairRows (census 6.1.1)"
-premises = ["L.1.1", "L.1.2"]
-owner = "amine"
-sha = ""
+module = "SourceLowBridge2752"
+theorem = "low_rows_of_final"
+statement = "CommonPairRows (census 6.1.1; via finalCertificate = true)"
+premises = ["L.1.1"]
+owner = "neon-2"
+sha = "4a495fcaa1"
 job = ""
 auditor = ""
 verdict = ""
 
 [[item]]
 id = "L.1.1"
-module = "Uniform2752PairedLow"
-theorem = "paired_low_profiles"
-statement = "Paired low profile bounds feeding CommonPairRows"
+module = "SourceLowBridge2752"
+theorem = "finalCertificate_of_rows"
+statement = "finalCertificate = true from per-load finalRow t = true for all t : Fin 28"
+premises = ["L.1.1.1", "L.1.1.2", "L.1.1.3"]
+owner = "neon-2"
+sha = "4a495fcaa1"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "L.1.1.1"
+module = "SourceLowLoad06_2752"
+theorem = "finalRow_loads_00_09"
+statement = "∀ t : Fin 28, t.val < 10 → finalRow t = true (Load06 probe written at 4a495fcaa1)"
 premises = []
-owner = "amine"
+owner = ""
 sha = ""
 job = ""
 auditor = ""
 verdict = ""
 
 [[item]]
-id = "L.1.2"
-module = "Uniform2752RetainAssembly"
-theorem = "common_pair_rows_of_profiles"
-statement = "Assemble CommonPairRows from paired low profiles"
-premises = ["L.1.1"]
-owner = "amine"
+id = "L.1.1.2"
+module = "SourceLowLoad10_2752"
+theorem = "finalRow_loads_10_19"
+statement = "∀ t : Fin 28, 10 ≤ t.val ∧ t.val < 20 → finalRow t = true"
+premises = []
+owner = ""
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "L.1.1.3"
+module = "SourceLowLoad20_2752"
+theorem = "finalRow_loads_20_27"
+statement = "∀ t : Fin 28, 20 ≤ t.val → finalRow t = true"
+premises = []
+owner = ""
 sha = ""
 job = ""
 auditor = ""
@@ -579,46 +938,26 @@ verdict = ""
 
 [[item]]
 id = "L.2"
-module = "Uniform2752RetainAssembly"
-theorem = "natural_deck_duty_price"
-statement = "dutyPrice (Radius.naturalDeck gridUnit) ≤ 117578906 / 10^6 (census 6.1.2–6.1.4)"
-premises = ["L.2.1", "L.2.2"]
-owner = "unassigned"
-sha = ""
+module = "SourceLowBridge2752"
+theorem = "low_terminal_of_final"
+statement = "dutyPrice (Radius.naturalDeck gridUnit) ≤ 117578906 / 10^6 (census 6.1.2-6.1.4; via finalCertificate = true)"
+premises = ["L.1.1"]
+owner = "neon-2"
+sha = "4a495fcaa1"
 job = ""
 auditor = ""
 verdict = ""
 
-[[item]]
-id = "L.2.1"
-module = "Uniform2752RetainAssembly"
-theorem = "natural_deck_cell_bounds"
-statement = "Per-cell duty bounds for Radius.naturalDeck gridUnit"
-premises = []
-owner = "unassigned"
-sha = ""
-job = ""
-auditor = ""
-verdict = ""
-
-[[item]]
-id = "L.2.2"
-module = "Uniform2752RetainAssembly"
-theorem = "natural_deck_sum_check"
-statement = "Sum check of naturalDeck cell bounds <= 117578906 / 10^6"
-premises = ["L.2.1"]
-owner = "unassigned"
-sha = ""
-job = ""
-auditor = ""
-verdict = ""
+# ----------------------------------------------------------------------------
+# L.3: Interior Joint (includes opus-b1-joint-staged bd3ad22891)
+# ----------------------------------------------------------------------------
 
 [[item]]
 id = "L.3"
 module = "Uniform2752InteriorParamIntegrated"
 theorem = "interior_joint_bound"
 statement = "2^20 * Physical.totalCost Physical.exactRows ≤ 2530580843 (census 6.2)"
-premises = ["L.3.1", "L.3.2", "L.3.3"]
+premises = ["L.3.1", "L.3.2", "L.3.3", "L.3.4"]
 owner = "carbon-2"
 sha = ""
 job = ""
@@ -632,7 +971,7 @@ theorem = "quoted_slices_75"
 statement = "SourceCheck.slices via QuotedSpec.toQuoted (SortedStrings, ZeroSlice, SweepGeometry, TapePrice) on all 75 pairs (census 6.2.2.5)"
 premises = []
 owner = "neon-2"
-sha = ""
+sha = "7b82f55c1e"
 job = ""
 auditor = ""
 verdict = ""
@@ -642,7 +981,7 @@ id = "L.3.2"
 module = "Uniform2752InteriorHistoryCertificate"
 theorem = "source_check_dates_and_ledgers"
 statement = "SourceCheck.first/other PhysicalDate and M13-M16 canonical jointLedgers closure (census 6.2.2.6, 6.2.2.12-13)"
-premises = []
+premises = ["L.3.3"]
 owner = "carbon-2"
 sha = ""
 job = ""
@@ -651,24 +990,88 @@ verdict = ""
 
 [[item]]
 id = "L.3.3"
+module = "Uniform2752InteriorJointNontripleCatalog"
+theorem = "firstNontriple"
+statement = "First nontriple column bill bound from ConcreteLayout, HRefLevels, and Catalog.grid_bill (opus-b1-joint-staged)"
+premises = ["L.3.3.1", "L.3.3.2", "L.3.3.3", "L.3.3.4"]
+owner = "opus-b1"
+sha = "bd3ad22891"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "L.3.3.1"
+module = "Uniform2752InteriorJointConcreteLayout"
+theorem = "firstRank_and_encoding"
+statement = "Rank-tagged first-root sites (LargeIdx, SmallIdx), firstRank, and small-marker Encoding"
+premises = []
+owner = "opus-b1"
+sha = "bd3ad22891"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "L.3.3.2"
+module = "Uniform2752InteriorJointHRefLevels"
+theorem = "hrefPrices_bill_le"
+statement = "For q ≤ 28, column bill over i ≤ q bounded by HRef via small, levels, mxOf, and hrefPrices_pay"
+premises = ["L.3.3.1"]
+owner = "opus-b1"
+sha = "bd3ad22891"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "L.3.3.3"
+module = "Uniform2752InteriorBandGridBill"
+theorem = "grid_bill"
+statement = "Catalog.grid_bill and InteriorBandGridSweep transfer from model hypotheses to grid bill"
+premises = ["L.3.3.1"]
+owner = "opus-b1"
+sha = "bd3ad22891"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "L.3.3.4"
+module = "Uniform2752InteriorJointNontripleCatalog"
+theorem = "classPrices_and_firstNontriple"
+statement = "firstClass_col_mem, classPrices, and nontriple column pricing assembling firstNontriple"
+premises = ["L.3.3.2", "L.3.3.3"]
+owner = "opus-b1"
+sha = "bd3ad22891"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "L.3.4"
 module = "Uniform2752InteriorParamIntegrated"
 theorem = "interior_exact_sum_bound"
 statement = "257 * exactSum f ≤ 572283269120 across the 75 priced pairs (census 6.2.3)"
-premises = []
-owner = "unassigned"
+premises = ["L.3.1", "L.3.2"]
+owner = ""
 sha = ""
 job = ""
 auditor = ""
 verdict = ""
+
+# ----------------------------------------------------------------------------
+# L.4: Low.late standalone (bramcohen/neon-2-late-standalone @ 0f2ed543ee)
+# ----------------------------------------------------------------------------
 
 [[item]]
 id = "L.4"
 module = "Uniform2752LatePort"
 theorem = "lateSum2752"
 statement = "Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.lateSum ≤ 1144 (census 6.3 / 6.3.2)"
-premises = ["L.4.1", "L.4.2", "L.4.3", "L.4.4", "L.4.5"]
+premises = ["L.4.1", "L.4.2", "L.4.3", "L.4.4", "L.4.5", "L.4.6"]
 owner = "neon-2"
-sha = "d82a6cc73d"
+sha = "0f2ed543ee"
 job = ""
 auditor = ""
 verdict = ""
@@ -692,7 +1095,7 @@ theorem = "Sides.cost_eq"
 statement = "Zero-table flat-array SidesFastDP{,1,2} replacing 28 Uniform2753SidesG01..G28 private modules"
 premises = []
 owner = "neon-2"
-sha = "d82a6cc73d"
+sha = "0f2ed543ee"
 job = ""
 auditor = ""
 verdict = ""
@@ -704,7 +1107,7 @@ theorem = "low_345_and_6_and_open_weighted"
 statement = "Zero-table LateDirectLow{,345,6} + OpenWeightedFastDP replacing 22 ChainPrefixProof private modules"
 premises = ["L.4.5"]
 owner = "neon-2"
-sha = "d82a6cc73d"
+sha = "0f2ed543ee"
 job = ""
 auditor = ""
 verdict = ""
@@ -716,7 +1119,7 @@ theorem = "late_exact_and_rank_tables"
 statement = "Zero-table LateExactPrefixAll + LateWeightedRankTables replacing 15 projected-branch private modules"
 premises = []
 owner = "neon-2"
-sha = "d82a6cc73d"
+sha = "0f2ed543ee"
 job = ""
 auditor = ""
 verdict = ""
@@ -728,59 +1131,131 @@ theorem = "chart41_and_profiles_fast"
 statement = "Zero-table NativeChart41Fast (audit41) + LateProfilesFastDP (shapeBound) replacing 2 micro-caches"
 premises = ["L.4.1"]
 owner = "neon-2"
-sha = "d82a6cc73d"
+sha = "0f2ed543ee"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "L.4.6"
+module = "Uniform2752LateProductFastDPProof"
+theorem = "late_product_fast_dp"
+statement = "Zero-table BoxPoly29 backward-DP (LateProductFastDPCore + FastDPProof) replacing LateProductCosts/Last/Rows/RateWords"
+premises = []
+owner = "neon-2"
+sha = "0f2ed543ee"
 job = ""
 auditor = ""
 verdict = ""
 
 # ============================================================================
-# LEVEL 1–2: HEAVY INPUTS (4 OF 22 SECURITY INPUTS, CENSUS 3.1–3.4)
+# HEAVY INPUTS (4 inputs of Uniform2752FinalAssembly2752.HeavyInputs)
 # ============================================================================
 
 [[item]]
 id = "H.1"
-module = "Uniform2752LargeRetained"
+module = "Uniform2752SweepBridge"
 theorem = "heavy_sweepRetained"
-statement = "∀ k i, i ∈ range 98 → live k i → 46 ≤ i+1 → W k (i+1) * (sweepCharge k (i+1) + prob (i+1) (...)) ≤ sweepTicks k (i+1) (census 3.1)"
+statement = "∀ k i, i ∈ range 98 → live k i → 46 ≤ i+1 → W k (i+1) * (sweepCharge k (i+1) + prob (i+1) (fun a r => Event.regular k a r ∧ sweepAllowed (MiddleBand.physical k (i+1)) a r)) ≤ sweepTicks k (i+1) (census 3.1)"
+premises = ["H.1.1", "H.1.2", "H.1.3"]
+owner = "neon-1"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "H.1.1"
+module = "Uniform2752SweepDirected"
+theorem = "sweep_of_directed_check"
+statement = "LawBox + 2^200 pure-Nat directed 8-bracket checker over SweepDirected{16,32,64} for all 78 rows (neon-1-heavy-bytes)"
 premises = []
-owner = "opus-g1"
-sha = "0cc27f06fe"
+owner = "neon-1"
+sha = "959493032a"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "H.1.2"
+module = "Uniform2752SweepTransferGraph"
+theorem = "sweep_ready_and_transfer_graph"
+statement = "Compressed Sweep{16,32,64}Ready2752, SweepWaveBooks, and computed SweepTransferGraph DAG (neon-1-heavy-bytes)"
+premises = []
+owner = "neon-1"
+sha = "959493032a"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "H.1.3"
+module = "Uniform2752SweepBridge"
+theorem = "sweep_directed_to_retained"
+statement = "Final bridge from sweep_of_directed_check and SweepTransferGraph to HeavyInputs.sweepRetained (all 78 rows, 46 ≤ i+1)"
+premises = ["H.1.1", "H.1.2"]
+owner = "neon-1"
+sha = ""
 job = ""
 auditor = ""
 verdict = ""
 
 [[item]]
 id = "H.2"
-module = "Uniform2752LargeRetained"
-theorem = "heavy_firstRetained"
-statement = "∀ k i, i ∈ range 98 → live k i → i+1 < 46 → W k (i+1) * ((∑ j ∈ range 26, prob ...) + spillS ...) ≤ firstPrice k (i+1) (census 3.2)"
+module = "Uniform2752S1bAll"
+theorem = "firstRetained_closed"
+statement = "∀ k i, i ∈ range 98 → live k i → i+1 < 46 → W k (i+1) * ((∑ j ∈ range 26, prob (i+1) (...)) + spillS (Event.width k) (i+1)) ≤ firstPrice k (i+1) (census 3.2; opus-b1-heavy-audit field match)"
+premises = ["H.2.1"]
+owner = "neon-1"
+sha = "959493032a"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "H.2.1"
+module = "Uniform2752S1bCheckLoadFast"
+theorem = "tables_of_load"
+statement = "Factored 17 S1bLoad29..45 slabs (51 cells) + ImageStreamCodec2752 compressed S1bLoad*Data (neon-1-heavy-bytes)"
 premises = []
-owner = "opus-g1"
-sha = "0cc27f06fe"
+owner = "neon-1"
+sha = "959493032a"
 job = ""
 auditor = ""
 verdict = ""
 
 [[item]]
 id = "H.3"
-module = "Uniform2752LargeRetained"
-theorem = "heavy_middleRetained"
-statement = "∀ k i, i ∈ range 98 → live k i → i+1 < 46 → W k (i+1) * (∑ j ∈ Ico 26 36, prob ...) ≤ midPrice k (i+1) (census 3.3)"
-premises = []
-owner = "opus-g1"
-sha = "0cc27f06fe"
+module = "Uniform2752S1bAll"
+theorem = "middleRetained_closed"
+statement = "∀ k i, i ∈ range 98 → live k i → i+1 < 46 → W k (i+1) * (∑ j ∈ Ico 26 36, prob (i+1) (...)) ≤ midPrice k (i+1) (census 3.3; opus-b1-heavy-audit field match)"
+premises = ["H.2.1"]
+owner = "neon-1"
+sha = "959493032a"
 job = ""
 auditor = ""
 verdict = ""
 
 [[item]]
 id = "H.4"
-module = "Uniform2752LargeRetained"
-theorem = "heavy_finalDate"
-statement = "∀ k i, i ∈ range 98 → live k i → i+1 < 46 → ∀ j ∈ Ico 36 44, W k (i+1) * prob (i+1) (deepAt j k (i+1)) ≤ dateCap k (i+1) j (census 3.4)"
+module = "HeavyFinalDate2752"
+theorem = "finalDate_closed"
+statement = "∀ k i, i ∈ range 98 → live k i → i+1 < 46 → ∀ j ∈ Ico 36 44, W k (i+1) * prob (i+1) (deepAt j k (i+1)) ≤ dateCap k (i+1) j (census 3.4; opus-b1-heavy-audit field match)"
+premises = ["H.4.1"]
+owner = "neon-1"
+sha = "959493032a"
+job = ""
+auditor = ""
+verdict = ""
+
+[[item]]
+id = "H.4.1"
+module = "HeavyFinalSlabs0"
+theorem = "final_slabs_0_1_2"
+statement = "HeavyFinalSlabs{0,1,2} closing 36 ≤ j < 44 for all i+1 < 46 (neon-1-heavy-bytes)"
 premises = []
-owner = "opus-g1"
-sha = "0cc27f06fe"
+owner = "neon-1"
+sha = "959493032a"
 job = ""
 auditor = ""
 verdict = ""

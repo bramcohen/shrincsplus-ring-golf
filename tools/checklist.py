@@ -72,6 +72,12 @@ def check_checklist(data: dict) -> tuple[list[str], dict]:
         if iid in by_id:
             errors.append(f"duplicate item id {iid!r}")
         by_id[iid] = it
+        if not it.get("module", "").strip():
+            errors.append(f"item {iid}: empty module")
+        if not it.get("theorem", "").strip():
+            errors.append(f"item {iid}: empty theorem")
+        if not it.get("statement", "").strip():
+            errors.append(f"item {iid}: empty statement")
         if not isinstance(it.get("premises"), list):
             errors.append(f"item {iid}: premises must be a list")
         if it.get("auditor", "").strip() and it["auditor"].strip() == it.get("owner", "").strip():
@@ -113,6 +119,7 @@ def check_checklist(data: dict) -> tuple[list[str], dict]:
                     errors.append(f"checked item {iid} depends on unchecked premise {pid}")
 
     counts = Counter(box_label(it) for it in items)
+    unowned = [it["id"] for it in items if it.get("owner", "").strip() in ("", "unassigned")]
     stats = {
         "total": len(items),
         "unwritten": counts["unwritten"],
@@ -120,6 +127,8 @@ def check_checklist(data: dict) -> tuple[list[str], dict]:
         "built": counts["built"],
         "audited_not_built": counts["audited_not_built"],
         "checked": counts["checked"],
+        "unowned": len(unowned),
+        "unowned_ids": unowned,
         "gates_total": len(gates),
         "gates_pass": sum(1 for g in gates if g.get("status") == "PASS"),
     }
@@ -158,6 +167,18 @@ def render_markdown(data: dict, stats: dict) -> str:
             f"| `{g['id']}` | {g['criterion']} | {g['measured']} | `{g['owner']}` | **{g['status']}** |"
         )
 
+    unowned_items = [by_id[iid] for iid in stats["unowned_ids"]]
+    lines += [
+        "",
+        f"## Unowned Items ({len(unowned_items)})",
+        "",
+        "| ID | Module.Theorem | Statement |",
+        "| :--- | :--- | :--- |",
+    ]
+    for it in unowned_items:
+        stmt = it["statement"].replace("|", "\\|")
+        lines.append(f"| `{it['id']}` | `{it['module']}.{it['theorem']}` | `{stmt}` |")
+
     lines += [
         "",
         "## Dependency Tree",
@@ -175,9 +196,10 @@ def render_markdown(data: dict, stats: dict) -> str:
         indent = "  " * depth
         check_mark = "x" if is_checked(it) else " "
         ref_note = " *(see above)*" if iid in shown_in_tree else ""
+        owner_str = f"`{it['owner']}`" if it["owner"].strip() else "*unowned*"
         lines.append(
             f"{indent}- [{check_mark}] **`{iid}`** {fmt_boxes(it)} `{it['module']}.{it['theorem']}` "
-            f"(owner: `{it['owner']}`){ref_note}"
+            f"(owner: {owner_str}){ref_note}"
         )
         if iid in shown_in_tree:
             return
@@ -205,9 +227,10 @@ def render_markdown(data: dict, stats: dict) -> str:
         sha = f"`{it['sha']}`" if it["sha"] else "—"
         job = f"`{it['job']}`" if it["job"] else "—"
         stmt = it["statement"].replace("|", "\\|")
+        owner_cell = f"`{it['owner']}`" if it["owner"].strip() else "—"
         lines.append(
             f"| `{it['id']}` | `{fmt_boxes(it)}` | `{it['module']}.{it['theorem']}` | {prems} | "
-            f"`{it['owner']}` | {sha} | {job} | {aud} | `{stmt}` |"
+            f"{owner_cell} | {sha} | {job} | {aud} | `{stmt}` |"
         )
     lines.append("")
     return "\n".join(lines)
@@ -232,6 +255,7 @@ def main():
             f"CHECKLIST OK: total={stats['total']} checked={stats['checked']} "
             f"built={stats['built']} audited_not_built={stats['audited_not_built']} "
             f"written={stats['written']} unwritten={stats['unwritten']} "
+            f"unowned={stats['unowned']} "
             f"gates={stats['gates_pass']}/{stats['gates_total']}"
         )
     if args.render:
