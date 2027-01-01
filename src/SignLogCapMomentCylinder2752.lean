@@ -128,20 +128,6 @@ theorem expect_of_disjoint_cyl_partition {D : Finset Query} {α : Type} [Fintype
 
 /-! ## 2. Prefix call invariance, `StageTraceCyl`, and cylinder fiber theorems -/
 
-/-- Two hashes that agree on the calls of a computation produce the exact same call list. -/
-theorem calls_on_calls {α : Type} (h t : Hash) (p : OracleComp HashSpec α)
-    (agree : ∀ q ∈ Uniform2752.Asked.calls h p, t q = h q) :
-    Uniform2752.Asked.calls t p = Uniform2752.Asked.calls h p := by
-  induction p using OracleComp.inductionOn with
-  | pure a => rfl
-  | query_bind q k ih =>
-    have hq : t q = h q := agree q (List.mem_cons_self ..)
-    change q :: Uniform2752.Asked.calls t (k (t q)) =
-      q :: Uniform2752.Asked.calls h (k (h q))
-    rw [hq]
-    congr 1
-    exact ih (h q) fun r hr => agree r (List.mem_cons_of_mem _ hr)
-
 private theorem calls_map {α β : Type} (h : Hash) (f : α → β) (p : OracleComp HashSpec α) :
     Uniform2752.Asked.calls h (f <$> p) = Uniform2752.Asked.calls h p := by
   rw [map_eq_bind_pure_comp, Uniform2752.Asked.calls_bind]
@@ -204,12 +190,42 @@ theorem mem_domTr_transcriptBefore {D : Finset Query} (s : Submission) (sk : Sec
 
 theorem mem_domTr_transcript {D : Finset Query} (s : Submission) (sk : SecretKey)
     (tree : Sample D → MachineState) (mark : Sample D → Mark)
+    {α : Type} (top : OracleComp HashSpec α)
     (m : Message) (i : ℕ) (g : D → BitVec 256) (q : D) :
-    q ∈ domTr (transcript s sk tree mark i (m, g)) ↔
-      (q : Query) ∈ readAt s sk tree mark i (m, g) := by
+    q ∈ domTr (transcript s sk tree mark top i (m, g)) ↔
+      (q : Query) ∈ readAt s sk tree mark i (m, g) ∨ (q : Query) ∈ keyRead top (m, g) := by
   unfold domTr transcript
   simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-  by_cases h : (q : Query) ∈ readAt s sk tree mark i (m, g) <;> simp [h]
+  by_cases h : (q : Query) ∈ readAt s sk tree mark i (m, g) ∨ (q : Query) ∈ keyRead top (m, g) <;>
+    simp [h]
+
+/-- Agreement on `domTr (keyView top (m, g₁))` fixes `keyRead` and `keyView` (`keyedView`),
+automatically discharging `hkey_const` for `keyedView fTree top` and `keyedView fMark top`. -/
+theorem keyView_eq_of_cyl {D : Finset Query} {α : Type} (top : OracleComp HashSpec α)
+    (m : Message) (g₁ g₂ : D → BitVec 256)
+    (hcyl : Cyl (domTr (keyView top (m, g₁))) (fun q => g₁ q.val) g₂) :
+    keyRead top (m, g₂) = keyRead top (m, g₁) ∧ keyView top (m, g₂) = keyView top (m, g₁) := by
+  have hagreeD : ∀ q : D, (q : Query) ∈ keyRead top (m, g₁) → g₂ q = g₁ q := by
+    intro q hq
+    have hmem : q ∈ domTr (keyView top (m, g₁)) := by
+      unfold domTr keyView
+      simp [hq]
+    exact hcyl ⟨q, hmem⟩
+  have hagree : ∀ q ∈ Uniform2752.Asked.calls (hashOf (m, g₁)) top,
+      hashOf (m, g₂) q = hashOf (m, g₁) q := by
+    intro q hq
+    by_cases hD : q ∈ D
+    · simp only [hashOf, extend, dif_pos hD, hagreeD ⟨q, hD⟩ hq]
+    · simp only [hashOf, extend, dif_neg hD]
+  have hkr : keyRead top (m, g₂) = keyRead top (m, g₁) :=
+    calls_on_calls (hashOf (m, g₁)) (hashOf (m, g₂)) top hagree
+  refine ⟨hkr, ?_⟩
+  funext q
+  unfold keyView
+  rw [hkr]
+  by_cases hq : (q : Query) ∈ keyRead top (m, g₁)
+  · rw [if_pos hq, if_pos hq, hagreeD q hq]
+  · rw [if_neg hq, if_neg hq]
 
 /-- Agreement on `readBefore s sk m n g₁` fixes both `runAt` and `readBefore` at every `k ≤ n`. -/
 theorem runAt_and_readBefore_eq_of_agree {D : Finset Query} (s : Submission) (sk : SecretKey)
@@ -241,11 +257,14 @@ variable (s : Submission) (sk : SecretKey) (tree : Sample D → MachineState)
 /-- Keygen-conditioned coordinate-cylinder and stopping-time trace invariants (`Carbon3StageCoupling.md`
 §2.1.2). Parameterized over `(S_key, v_key, tree₀, mark₀)` until `opus-d1`'s keyed `kread`/`keyView`
 `TraceData` lands. -/
-structure StageTraceCyl (m : Message) (i : ℕ) (j : Level)
+structure StageTraceCyl {α : Type} (top : OracleComp HashSpec α) (m : Message) (i : ℕ) (j : Level)
     (S_key : Finset D) (v_key : S_key → BitVec 256)
     (tree₀ : MachineState) (mark₀ : Mark) (st : StageTimes D)
     (succ3 succ2 succ1 : (D → BitVec 256) → Prop) : Prop where
   hcov : ∀ n g, n ≤ CYCLE_LIMIT → ∀ q ∈ readBefore s sk m n g, q ∈ D
+  hkey_read : ∀ g₁ g₂, Cyl S_key v_key g₁ → Cyl S_key v_key g₂ →
+    keyRead top (m, g₁) = keyRead top (m, g₂) ∧
+    (∀ q : D, (q : Query) ∈ keyRead top (m, g₁) → q ∈ S_key)
   hkey_const : ∀ g, Cyl S_key v_key g → tree (m, g) = tree₀ ∧ mark (m, g) = mark₀
   hscanAt_local : ∀ k ≤ i, ∀ n ≤ CYCLE_LIMIT, ∀ g₁ g₂,
     Cyl S_key v_key g₁ → Cyl S_key v_key g₂ →
@@ -275,11 +294,11 @@ structure StageTraceCyl (m : Message) (i : ℕ) (j : Level)
   hsucc1_meas : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT0 g₁).val =
     runAt s sk (m, g₂) (st.tHT0 g₂).val → (succ1 g₁ ↔ succ1 g₂)
 
-private theorem readyOf_local {m : Message} {i : ℕ} {j : Level}
+private theorem readyOf_local {α : Type} {top : OracleComp HashSpec α} {m : Message} {i : ℕ} {j : Level}
     {S_key : Finset D} {v_key : S_key → BitVec 256}
     {tree₀ : MachineState} {mark₀ : Mark} {st : StageTimes D}
     {succ3 succ2 succ1 : (D → BitVec 256) → Prop}
-    (H : StageTraceCyl s sk tree mark m i j S_key v_key tree₀ mark₀ st succ3 succ2 succ1)
+    (H : StageTraceCyl s sk tree mark top m i j S_key v_key tree₀ mark₀ st succ3 succ2 succ1)
     {k : ℕ} (hk : k ≤ i) {n : ℕ} (hn : n ≤ CYCLE_LIMIT) {g₁ g₂ : D → BitVec 256}
     (hk1 : Cyl S_key v_key g₁) (hk2 : Cyl S_key v_key g₂)
     (hrun : runAt s sk (m, g₁) n = runAt s sk (m, g₂) n) (l : ℕ) :
@@ -288,11 +307,11 @@ private theorem readyOf_local {m : Message} {i : ℕ} {j : Level}
   unfold readyOf LogCap.Ready
   exact exists_congr fun fs => H.hscanAt_local k hk n hn g₁ g₂ hk1 hk2 hrun l fs
 
-private theorem cuts_agree_of_runAt {m : Message} {i : ℕ} {j : Level}
+private theorem cuts_agree_of_runAt {α : Type} {top : OracleComp HashSpec α} {m : Message} {i : ℕ} {j : Level}
     {S_key : Finset D} {v_key : S_key → BitVec 256}
     {tree₀ : MachineState} {mark₀ : Mark} {st : StageTimes D}
     {succ3 succ2 succ1 : (D → BitVec 256) → Prop}
-    (H : StageTraceCyl s sk tree mark m i j S_key v_key tree₀ mark₀ st succ3 succ2 succ1)
+    (H : StageTraceCyl s sk tree mark top m i j S_key v_key tree₀ mark₀ st succ3 succ2 succ1)
     {N : ℕ} (hN : N ≤ CYCLE_LIMIT) {g₁ g₂ : D → BitVec 256}
     (hk1 : Cyl S_key v_key g₁) (hk2 : Cyl S_key v_key g₂)
     (hrun : ∀ n ≤ N, runAt s sk (m, g₂) n = runAt s sk (m, g₁) n)
@@ -303,7 +322,7 @@ private theorem cuts_agree_of_runAt {m : Message} {i : ℕ} {j : Level}
     cutTime s sk (readyOf s sk tree mark) i (m, g₂) =
       cutTime s sk (readyOf s sk tree mark) i (m, g₁) ∧
     liveAt s sk tree mark i (m, g₂) = some j ∧
-    transcript s sk tree mark i (m, g₂) = transcript s sk tree mark i (m, g₁) ∧
+    transcript s sk tree mark top i (m, g₂) = transcript s sk tree mark top i (m, g₁) ∧
     fsAt s sk tree mark i (m, g₂) = fsAt s sk tree mark i (m, g₁) := by
   have hcut_eq : ∀ k ≤ i, ∀ n_k j_k,
       Cuts.cutAt (readyOf s sk tree mark (m, g₁)) (runOpen s sk (m, g₁))
@@ -485,15 +504,19 @@ private theorem cuts_agree_of_runAt {m : Message} {i : ℕ} {j : Level}
     unfold readAt
     rw [hcutTime_eq]
     exact hread _ hcut_le
-  have htr_i : transcript s sk tree mark i (m, g₂) = transcript s sk tree mark i (m, g₁) := by
+  have htr_i : transcript s sk tree mark top i (m, g₂) = transcript s sk tree mark top i (m, g₁) := by
+    obtain ⟨hkr_eq, hkr_sub⟩ := H.hkey_read g₁ g₂ hk1 hk2
     funext q
     unfold transcript
-    rw [hread_i]
-    by_cases hq : (q : Query) ∈ readAt s sk tree mark i (m, g₁)
+    rw [hread_i, ← hkr_eq]
+    by_cases hq : (q : Query) ∈ readAt s sk tree mark i (m, g₁) ∨ (q : Query) ∈ keyRead top (m, g₁)
     · rw [if_pos hq, if_pos hq]
-      have hqN : (q : Query) ∈ readBefore s sk m N g₁ :=
-        readBefore_subset_of_le s sk m hcut_le g₁ q hq
-      exact congrArg some (hagree_N q hqN)
+      rcases hq with hqr | hqk
+      · have hqN : (q : Query) ∈ readBefore s sk m N g₁ :=
+          readBefore_subset_of_le s sk m hcut_le g₁ q hqr
+        exact congrArg some (hagree_N q hqN)
+      · have hqS : q ∈ S_key := hkr_sub q hqk
+        exact congrArg some ((hk2 ⟨q, hqS⟩).trans (hk1 ⟨q, hqS⟩).symm)
     · rw [if_neg hq, if_neg hq]
   have hfs_i : fsAt s sk tree mark i (m, g₂) = fsAt s sk tree mark i (m, g₁) := by
     unfold fsAt
@@ -513,22 +536,22 @@ private theorem cuts_agree_of_runAt {m : Message} {i : ℕ} {j : Level}
 
 /-- **Theorem 2.2(1) — Stage 2 (`fiber_is_cylinder_2`)**: every nonempty post-HT2 fiber
 `F₂ = { g | Cyl S_key v_key g ∧ E₂' g }` is an exact coordinate cylinder `Cyl S₂ v₂`. -/
-theorem fiber_is_cylinder_2 {m : Message} {i : ℕ} {j : Level}
+theorem fiber_is_cylinder_2 {α : Type} {top : OracleComp HashSpec α} {m : Message} {i : ℕ} {j : Level}
     {S_key : Finset D} {v_key : S_key → BitVec 256}
     {tree₀ : MachineState} {mark₀ : Mark} {c : Tr D} {w : Width} {st : StageTimes D}
     {succ3 succ2 succ1 : (D → BitVec 256) → Prop}
-    (H : StageTraceCyl s sk tree mark m i j S_key v_key tree₀ mark₀ st succ3 succ2 succ1)
+    (H : StageTraceCyl s sk tree mark top m i j S_key v_key tree₀ mark₀ st succ3 succ2 succ1)
     {d₂ : Fin (CYCLE_LIMIT + 1) × Fin (CYCLE_LIMIT + 1) × Tr D × Tr D}
     {g_star : D → BitVec 256}
     (hstar : Cyl S_key v_key g_star ∧ τHT2 s sk m st g_star = d₂ ∧
-      transcript s sk tree mark i (m, g_star) = c ∧
+      transcript s sk tree mark top i (m, g_star) = c ∧
       liveAt s sk tree mark i (m, g_star) = some j ∧
       kindAt s sk tree mark i (m, g_star) = .fresh ∧
       widthAt s sk tree mark i (m, g_star) = w ∧ succ3 g_star) :
     let S₂ := S_key ∪ domTr d₂.2.2.2
     let v₂ : S₂ → BitVec 256 := fun q => g_star q.val
     ∀ g, (Cyl S_key v_key g ∧ τHT2 s sk m st g = d₂ ∧
-      transcript s sk tree mark i (m, g) = c ∧
+      transcript s sk tree mark top i (m, g) = c ∧
       liveAt s sk tree mark i (m, g) = some j ∧
       kindAt s sk tree mark i (m, g) = .fresh ∧
       widthAt s sk tree mark i (m, g) = w ∧ succ3 g) ↔ Cyl S₂ v₂ g := by
@@ -614,23 +637,23 @@ theorem fiber_is_cylinder_2 {m : Message} {i : ℕ} {j : Level}
 
 /-- **Theorem 2.2(1) — Stage 1 (`fiber_is_cylinder_1`)**: every nonempty post-HT1 fiber
 `F₁ = { g | Cyl S_key v_key g ∧ E₁' g }` is an exact coordinate cylinder `Cyl S₁ v₁`. -/
-theorem fiber_is_cylinder_1 {m : Message} {i : ℕ} {j : Level}
+theorem fiber_is_cylinder_1 {α : Type} {top : OracleComp HashSpec α} {m : Message} {i : ℕ} {j : Level}
     {S_key : Finset D} {v_key : S_key → BitVec 256}
     {tree₀ : MachineState} {mark₀ : Mark} {c : Tr D} {w : Width} {st : StageTimes D}
     {succ3 succ2 succ1 : (D → BitVec 256) → Prop}
-    (H : StageTraceCyl s sk tree mark m i j S_key v_key tree₀ mark₀ st succ3 succ2 succ1)
+    (H : StageTraceCyl s sk tree mark top m i j S_key v_key tree₀ mark₀ st succ3 succ2 succ1)
     {d₁ : Fin (CYCLE_LIMIT + 1) × Fin (CYCLE_LIMIT + 1) × Fin (CYCLE_LIMIT + 1) ×
       Tr D × Tr D × Tr D}
     {g_star : D → BitVec 256}
     (hstar : Cyl S_key v_key g_star ∧ τHT1 s sk m st g_star = d₁ ∧
-      transcript s sk tree mark i (m, g_star) = c ∧
+      transcript s sk tree mark top i (m, g_star) = c ∧
       liveAt s sk tree mark i (m, g_star) = some j ∧
       kindAt s sk tree mark i (m, g_star) = .fresh ∧
       widthAt s sk tree mark i (m, g_star) = w ∧ succ3 g_star ∧ succ2 g_star) :
     let S₁ := S_key ∪ domTr d₁.2.2.2.2.2
     let v₁ : S₁ → BitVec 256 := fun q => g_star q.val
     ∀ g, (Cyl S_key v_key g ∧ τHT1 s sk m st g = d₁ ∧
-      transcript s sk tree mark i (m, g) = c ∧
+      transcript s sk tree mark top i (m, g) = c ∧
       liveAt s sk tree mark i (m, g) = some j ∧
       kindAt s sk tree mark i (m, g) = .fresh ∧
       widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g) ↔ Cyl S₁ v₁ g := by
@@ -722,16 +745,16 @@ theorem fiber_is_cylinder_1 {m : Message} {i : ℕ} {j : Level}
 
 /-- **Theorem 2.2(1) — Stage 0 (`fiber_is_cylinder_0`)**: every nonempty post-HT0 fiber
 `F₀ = { g | Cyl S_key v_key g ∧ E₀' g }` is an exact coordinate cylinder `Cyl S₀ v₀`. -/
-theorem fiber_is_cylinder_0 {m : Message} {i : ℕ} {j : Level}
+theorem fiber_is_cylinder_0 {α : Type} {top : OracleComp HashSpec α} {m : Message} {i : ℕ} {j : Level}
     {S_key : Finset D} {v_key : S_key → BitVec 256}
     {tree₀ : MachineState} {mark₀ : Mark} {c : Tr D} {w : Width} {st : StageTimes D}
     {succ3 succ2 succ1 : (D → BitVec 256) → Prop}
-    (H : StageTraceCyl s sk tree mark m i j S_key v_key tree₀ mark₀ st succ3 succ2 succ1)
+    (H : StageTraceCyl s sk tree mark top m i j S_key v_key tree₀ mark₀ st succ3 succ2 succ1)
     {d₀ : Fin (CYCLE_LIMIT + 1) × Fin (CYCLE_LIMIT + 1) × Fin (CYCLE_LIMIT + 1) ×
       Fin (CYCLE_LIMIT + 1) × Tr D × Tr D × Tr D × Tr D}
     {g_star : D → BitVec 256}
     (hstar : Cyl S_key v_key g_star ∧ τHT0 s sk m st g_star = d₀ ∧
-      transcript s sk tree mark i (m, g_star) = c ∧
+      transcript s sk tree mark top i (m, g_star) = c ∧
       liveAt s sk tree mark i (m, g_star) = some j ∧
       kindAt s sk tree mark i (m, g_star) = .fresh ∧
       widthAt s sk tree mark i (m, g_star) = w ∧
@@ -739,7 +762,7 @@ theorem fiber_is_cylinder_0 {m : Message} {i : ℕ} {j : Level}
     let S₀ := S_key ∪ domTr d₀.2.2.2.2.2.2.2
     let v₀ : S₀ → BitVec 256 := fun q => g_star q.val
     ∀ g, (Cyl S_key v_key g ∧ τHT0 s sk m st g = d₀ ∧
-      transcript s sk tree mark i (m, g) = c ∧
+      transcript s sk tree mark top i (m, g) = c ∧
       liveAt s sk tree mark i (m, g) = some j ∧
       kindAt s sk tree mark i (m, g) = .fresh ∧
       widthAt s sk tree mark i (m, g) = w ∧
@@ -840,14 +863,14 @@ theorem fiber_is_cylinder_0 {m : Message} {i : ℕ} {j : Level}
 
 /-- **Theorem 2.2(2) (`stage3_slice_is_cylinder`)**: each fresh-reply slice `F₃(a)` of the
 stage-3 fiber `F₃` is an exact coordinate cylinder `Cyl (S_key ∪ domTr c ∪ {q₀}) v_a`. -/
-theorem stage3_slice_is_cylinder {m : Message} {i : ℕ} {j : Level}
+theorem stage3_slice_is_cylinder {α : Type} {top : OracleComp HashSpec α} {m : Message} {i : ℕ} {j : Level}
     {S_key : Finset D} {v_key : S_key → BitVec 256}
     {tree₀ : MachineState} {mark₀ : Mark} {c : Tr D} {w : Width} {st : StageTimes D}
     {succ3 succ2 succ1 : (D → BitVec 256) → Prop}
-    (H : StageTraceCyl s sk tree mark m i j S_key v_key tree₀ mark₀ st succ3 succ2 succ1)
+    (H : StageTraceCyl s sk tree mark top m i j S_key v_key tree₀ mark₀ st succ3 succ2 succ1)
     {g_star : D → BitVec 256} {q₀ : D}
     (hstar : Cyl S_key v_key g_star ∧
-      transcript s sk tree mark i (m, g_star) = c ∧
+      transcript s sk tree mark top i (m, g_star) = c ∧
       liveAt s sk tree mark i (m, g_star) = some j ∧
       kindAt s sk tree mark i (m, g_star) = .fresh ∧
       widthAt s sk tree mark i (m, g_star) = w)
@@ -858,7 +881,7 @@ theorem stage3_slice_is_cylinder {m : Message} {i : ℕ} {j : Level}
     let S₃ := (S_key ∪ domTr c) ∪ {q₀}
     let v_a : S₃ → BitVec 256 := fun q => if q.val = q₀ then a else g_star q.val
     ∀ g, (Cyl S_key v_key g ∧
-      transcript s sk tree mark i (m, g) = c ∧
+      transcript s sk tree mark top i (m, g) = c ∧
       liveAt s sk tree mark i (m, g) = some j ∧
       kindAt s sk tree mark i (m, g) = .fresh ∧
       widthAt s sk tree mark i (m, g) = w ∧
@@ -895,7 +918,7 @@ theorem stage3_slice_is_cylinder {m : Message} {i : ℕ} {j : Level}
       intro q hq
       have hq_dom : q ∈ domTr c := by
         rw [← hstar.2.1, mem_domTr_transcript]
-        exact hq
+        exact Or.inl hq
       have hne : q ≠ q₀ := fun heq => hq₀_fresh (heq ▸ Finset.mem_union_right _ hq_dom)
       have h1 := hcyl ⟨q, Finset.mem_union_left _ (Finset.mem_union_right _ hq_dom)⟩
       simpa [v_a, hne] using h1
@@ -1287,7 +1310,7 @@ theorem expect_ordinal_coupled_le {Q I : Type}
 
 #print axioms expect_cyl_factor
 #print axioms expect_of_disjoint_cyl_partition
-#print axioms calls_on_calls
+#print axioms keyView_eq_of_cyl
 #print axioms calls_execute_subset
 #print axioms fiber_is_cylinder_0
 #print axioms fiber_is_cylinder_1

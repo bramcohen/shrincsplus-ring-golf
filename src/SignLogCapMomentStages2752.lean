@@ -178,14 +178,14 @@ variable (s : Submission) (sk : SecretKey) (tree : Sample D → MachineState)
 /-- Proves `hstage0` on a concrete `τHT0` fiber `d₀` using `owner_ideal_bound w` (exact uniform
 power-of-two residues `b = 1`), the whole-cache hard owner bound `widthBlocks + 1250000`, and
 the `stageBadQ 0` / `stageFailQ 0` defect mass bounds. -/
-theorem hstage0_of_coupling (m : Message) {i : ℕ} {j : Level}
+theorem hstage0_of_coupling {α : Type} (top : OracleComp HashSpec α) (m : Message) {i : ℕ} {j : Level}
     (c : Tr D) (w : Width) (st : StageTimes D)
     (succ3 succ2 succ1 succ0 Good0 : (D → BitVec 256) → Prop)
     (d₀ : Fin (CYCLE_LIMIT + 1) × Fin (CYCLE_LIMIT + 1) × Fin (CYCLE_LIMIT + 1) ×
       Fin (CYCLE_LIMIT + 1) × Tr D × Tr D × Tr D × Tr D)
     (hcouple :
       let E₀' := fun g => τHT0 s sk m st g = d₀ ∧
-        transcript s sk tree mark i (m, g) = c ∧
+        transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g ∧ succ1 g
@@ -202,7 +202,7 @@ theorem hstage0_of_coupling (m : Message) {i : ℕ} {j : Level}
             (Uniform2754.Calls.limits w).length) *
           (𝔼 g : D → BitVec 256, if E₀' g then (1 : ℝ) else 0))
     (hhard : ∀ g, τHT0 s sk m st g = d₀ →
-      transcript s sk tree mark i (m, g) = c →
+      transcript s sk tree mark top i (m, g) = c →
       liveAt s sk tree mark i (m, g) = some j →
       kindAt s sk tree mark i (m, g) = .fresh →
       widthAt s sk tree mark i (m, g) = w →
@@ -210,7 +210,7 @@ theorem hstage0_of_coupling (m : Message) {i : ℕ} {j : Level}
       costOwn s sk m st g ≤ widthBlocks (widthIndex w) + 1250000)
     (hbad :
       let E₀' := fun g => τHT0 s sk m st g = d₀ ∧
-        transcript s sk tree mark i (m, g) = c ∧
+        transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g ∧ succ1 g
@@ -218,14 +218,14 @@ theorem hstage0_of_coupling (m : Message) {i : ℕ} {j : Level}
       (stageBadQ 0 : ℝ) * (𝔼 g : D → BitVec 256, if E₀' g then (1 : ℝ) else 0))
     (hfail :
       let E₀' := fun g => τHT0 s sk m st g = d₀ ∧
-        transcript s sk tree mark i (m, g) = c ∧
+        transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g ∧ succ1 g
       (𝔼 g : D → BitVec 256, if E₀' g ∧ ¬ succ0 g then (1 : ℝ) else 0) ≤
       (stageFailQ 0 : ℝ) * (𝔼 g : D → BitVec 256, if E₀' g then (1 : ℝ) else 0)) :
     let R := blockRate BUDGET_SIGN
-    let E₀ := fun g => transcript s sk tree mark i (m, g) = c ∧
+    let E₀ := fun g => transcript s sk tree mark top i (m, g) = c ∧
       liveAt s sk tree mark i (m, g) = some j ∧
       kindAt s sk tree mark i (m, g) = .fresh ∧
       widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g ∧ succ1 g
@@ -239,7 +239,7 @@ theorem hstage0_of_coupling (m : Message) {i : ℕ} {j : Level}
         (if E₀ g then (1 : ℝ) else 0) else 0) := by
   dsimp only
   let E₀' := fun g : D → BitVec 256 => τHT0 s sk m st g = d₀ ∧
-    transcript s sk tree mark i (m, g) = c ∧
+    transcript s sk tree mark top i (m, g) = c ∧
     liveAt s sk tree mark i (m, g) = some j ∧
     kindAt s sk tree mark i (m, g) = .fresh ∧
     widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g ∧ succ1 g
@@ -275,7 +275,7 @@ theorem hstage0_of_coupling (m : Message) {i : ℕ} {j : Level}
   rw [hcoeff] at hmain
   have heqL :
       (𝔼 g : D → BitVec 256, if τHT0 s sk m st g = d₀ then
-        (if transcript s sk tree mark i (m, g) = c ∧
+        (if transcript s sk tree mark top i (m, g) = c ∧
             liveAt s sk tree mark i (m, g) = some j ∧
             kindAt s sk tree mark i (m, g) = .fresh ∧
             widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g ∧ succ1 g then
@@ -288,7 +288,7 @@ theorem hstage0_of_coupling (m : Message) {i : ℕ} {j : Level}
     Finset.expect_congr rfl fun g _ => by by_cases h1 : τHT0 s sk m st g = d₀ <;> simp [E₀', h1]
   have heqR :
       (𝔼 g : D → BitVec 256, if τHT0 s sk m st g = d₀ then
-        (if transcript s sk tree mark i (m, g) = c ∧
+        (if transcript s sk tree mark top i (m, g) = c ∧
             liveAt s sk tree mark i (m, g) = some j ∧
             kindAt s sk tree mark i (m, g) = .fresh ∧
             widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g ∧ succ1 g then
@@ -303,7 +303,7 @@ theorem hstage0_of_coupling (m : Message) {i : ℕ} {j : Level}
 /-- Proves `hstage1` on a concrete `τHT1` fiber `d₁` using `ht0_salt_step_density_bound`
 (absorbing residue density `b ≤ htResidueDensity` into `(2^40 + 1) / S`), hard bound `1870411`,
 and `stageBadQ 1` / `stageFailQ 1` defect masses. -/
-theorem hstage1_of_coupling (m : Message) {i : ℕ} {j : Level}
+theorem hstage1_of_coupling {α : Type} (top : OracleComp HashSpec α) (m : Message) {i : ℕ} {j : Level}
     (c : Tr D) (w : Width) (st : StageTimes D)
     (succ3 succ2 succ1 Good1 : (D → BitVec 256) → Prop)
     (d₁ : Fin (CYCLE_LIMIT + 1) × Fin (CYCLE_LIMIT + 1) × Fin (CYCLE_LIMIT + 1) ×
@@ -311,7 +311,7 @@ theorem hstage1_of_coupling (m : Message) {i : ℕ} {j : Level}
     (b : ℝ) (hb0 : 0 ≤ b) (hb : b ≤ htResidueDensity)
     (hcouple :
       let E₁' := fun g => τHT1 s sk m st g = d₁ ∧
-        transcript s sk tree mark i (m, g) = c ∧
+        transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g
@@ -323,14 +323,14 @@ theorem hstage1_of_coupling (m : Message) {i : ℕ} {j : Level}
             (ordinate Low2752T0.c8.table) (ordinate Low2752T0.c8.table) t))) *
         (𝔼 g : D → BitVec 256, if E₁' g then (1 : ℝ) else 0))
     (hhard : ∀ g, τHT1 s sk m st g = d₁ →
-      transcript s sk tree mark i (m, g) = c →
+      transcript s sk tree mark top i (m, g) = c →
       liveAt s sk tree mark i (m, g) = some j →
       kindAt s sk tree mark i (m, g) = .fresh →
       widthAt s sk tree mark i (m, g) = w →
       succ3 g → succ2 g → costHT0 s sk m st g ≤ 1870411)
     (hbad :
       let E₁' := fun g => τHT1 s sk m st g = d₁ ∧
-        transcript s sk tree mark i (m, g) = c ∧
+        transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g
@@ -338,14 +338,14 @@ theorem hstage1_of_coupling (m : Message) {i : ℕ} {j : Level}
       (stageBadQ 1 : ℝ) * (𝔼 g : D → BitVec 256, if E₁' g then (1 : ℝ) else 0))
     (hfail :
       let E₁' := fun g => τHT1 s sk m st g = d₁ ∧
-        transcript s sk tree mark i (m, g) = c ∧
+        transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g
       (𝔼 g : D → BitVec 256, if E₁' g ∧ ¬ succ1 g then (1 : ℝ) else 0) ≤
       (stageFailQ 1 : ℝ) * (𝔼 g : D → BitVec 256, if E₁' g then (1 : ℝ) else 0)) :
     let R := blockRate BUDGET_SIGN
-    let E₁ := fun g => transcript s sk tree mark i (m, g) = c ∧
+    let E₁ := fun g => transcript s sk tree mark top i (m, g) = c ∧
       liveAt s sk tree mark i (m, g) = some j ∧
       kindAt s sk tree mark i (m, g) = .fresh ∧
       widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g
@@ -359,7 +359,7 @@ theorem hstage1_of_coupling (m : Message) {i : ℕ} {j : Level}
         (if E₁ g then (1 : ℝ) else 0) else 0) := by
   dsimp only
   let E₁' := fun g : D → BitVec 256 => τHT1 s sk m st g = d₁ ∧
-    transcript s sk tree mark i (m, g) = c ∧
+    transcript s sk tree mark top i (m, g) = c ∧
     liveAt s sk tree mark i (m, g) = some j ∧
     kindAt s sk tree mark i (m, g) = .fresh ∧
     widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g
@@ -391,7 +391,7 @@ theorem hstage1_of_coupling (m : Message) {i : ℕ} {j : Level}
   rw [hcoeff] at hmain
   have heqL :
       (𝔼 g : D → BitVec 256, if τHT1 s sk m st g = d₁ then
-        (if transcript s sk tree mark i (m, g) = c ∧
+        (if transcript s sk tree mark top i (m, g) = c ∧
             liveAt s sk tree mark i (m, g) = some j ∧
             kindAt s sk tree mark i (m, g) = .fresh ∧
             widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g then
@@ -404,7 +404,7 @@ theorem hstage1_of_coupling (m : Message) {i : ℕ} {j : Level}
     Finset.expect_congr rfl fun g _ => by by_cases h1 : τHT1 s sk m st g = d₁ <;> simp [E₁', h1]
   have heqR :
       (𝔼 g : D → BitVec 256, if τHT1 s sk m st g = d₁ then
-        (if transcript s sk tree mark i (m, g) = c ∧
+        (if transcript s sk tree mark top i (m, g) = c ∧
             liveAt s sk tree mark i (m, g) = some j ∧
             kindAt s sk tree mark i (m, g) = .fresh ∧
             widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g then
@@ -419,14 +419,14 @@ theorem hstage1_of_coupling (m : Message) {i : ℕ} {j : Level}
 /-- Proves `hstage2` on a concrete `τHT2` fiber `d₂` using `ht1_salt_step_density_bound`
 (absorbing residue density `b ≤ htResidueDensity`), hard bound `2210765`, and `stageBadQ 2` /
 `stageBadQ 2 + stageVetoQ 2` defect masses. -/
-theorem hstage2_of_coupling (m : Message) {i : ℕ} {j : Level}
+theorem hstage2_of_coupling {α : Type} (top : OracleComp HashSpec α) (m : Message) {i : ℕ} {j : Level}
     (c : Tr D) (w : Width) (st : StageTimes D)
     (succ3 succ2 Good2 : (D → BitVec 256) → Prop)
     (d₂ : Fin (CYCLE_LIMIT + 1) × Fin (CYCLE_LIMIT + 1) × Tr D × Tr D)
     (b : ℝ) (hb0 : 0 ≤ b) (hb : b ≤ htResidueDensity)
     (hcouple :
       let E₂' := fun g => τHT2 s sk m st g = d₂ ∧
-        transcript s sk tree mark i (m, g) = c ∧
+        transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w ∧ succ3 g
@@ -438,14 +438,14 @@ theorem hstage2_of_coupling (m : Message) {i : ℕ} {j : Level}
             (ordinate Low2752T1.c9.table) (ordinate Low2752T1.c16.table) t))) *
         (𝔼 g : D → BitVec 256, if E₂' g then (1 : ℝ) else 0))
     (hhard : ∀ g, τHT2 s sk m st g = d₂ →
-      transcript s sk tree mark i (m, g) = c →
+      transcript s sk tree mark top i (m, g) = c →
       liveAt s sk tree mark i (m, g) = some j →
       kindAt s sk tree mark i (m, g) = .fresh →
       widthAt s sk tree mark i (m, g) = w →
       succ3 g → costHT1 s sk m st g ≤ 2210765)
     (hbad :
       let E₂' := fun g => τHT2 s sk m st g = d₂ ∧
-        transcript s sk tree mark i (m, g) = c ∧
+        transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w ∧ succ3 g
@@ -453,7 +453,7 @@ theorem hstage2_of_coupling (m : Message) {i : ℕ} {j : Level}
       (stageBadQ 2 : ℝ) * (𝔼 g : D → BitVec 256, if E₂' g then (1 : ℝ) else 0))
     (hfail :
       let E₂' := fun g => τHT2 s sk m st g = d₂ ∧
-        transcript s sk tree mark i (m, g) = c ∧
+        transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w ∧ succ3 g
@@ -461,7 +461,7 @@ theorem hstage2_of_coupling (m : Message) {i : ℕ} {j : Level}
       ((stageBadQ 2 + stageVetoQ 2 : ℚ) : ℝ) *
         (𝔼 g : D → BitVec 256, if E₂' g then (1 : ℝ) else 0)) :
     let R := blockRate BUDGET_SIGN
-    let E₂ := fun g => transcript s sk tree mark i (m, g) = c ∧
+    let E₂ := fun g => transcript s sk tree mark top i (m, g) = c ∧
       liveAt s sk tree mark i (m, g) = some j ∧
       kindAt s sk tree mark i (m, g) = .fresh ∧
       widthAt s sk tree mark i (m, g) = w ∧ succ3 g
@@ -475,7 +475,7 @@ theorem hstage2_of_coupling (m : Message) {i : ℕ} {j : Level}
         (if E₂ g then (1 : ℝ) else 0) else 0) := by
   dsimp only
   let E₂' := fun g : D → BitVec 256 => τHT2 s sk m st g = d₂ ∧
-    transcript s sk tree mark i (m, g) = c ∧
+    transcript s sk tree mark top i (m, g) = c ∧
     liveAt s sk tree mark i (m, g) = some j ∧
     kindAt s sk tree mark i (m, g) = .fresh ∧
     widthAt s sk tree mark i (m, g) = w ∧ succ3 g
@@ -506,7 +506,7 @@ theorem hstage2_of_coupling (m : Message) {i : ℕ} {j : Level}
   rw [hcoeff] at hmain
   have heqL :
       (𝔼 g : D → BitVec 256, if τHT2 s sk m st g = d₂ then
-        (if transcript s sk tree mark i (m, g) = c ∧
+        (if transcript s sk tree mark top i (m, g) = c ∧
             liveAt s sk tree mark i (m, g) = some j ∧
             kindAt s sk tree mark i (m, g) = .fresh ∧
             widthAt s sk tree mark i (m, g) = w ∧ succ3 g then
@@ -519,7 +519,7 @@ theorem hstage2_of_coupling (m : Message) {i : ℕ} {j : Level}
     Finset.expect_congr rfl fun g _ => by by_cases h1 : τHT2 s sk m st g = d₂ <;> simp [E₂', h1]
   have heqR :
       (𝔼 g : D → BitVec 256, if τHT2 s sk m st g = d₂ then
-        (if transcript s sk tree mark i (m, g) = c ∧
+        (if transcript s sk tree mark top i (m, g) = c ∧
             liveAt s sk tree mark i (m, g) = some j ∧
             kindAt s sk tree mark i (m, g) = .fresh ∧
             widthAt s sk tree mark i (m, g) = w ∧ succ3 g then
@@ -534,17 +534,17 @@ theorem hstage2_of_coupling (m : Message) {i : ℕ} {j : Level}
 /-- Proves `hstage3` on the concrete scan fiber `c` using `ht2_salt_step_density_bound`
 (absorbing residue density `b ≤ htResidueDensity`), hard bound `2100739`, and `stageBadQ 3` /
 `stageBadQ 3 + stageVetoQ 3` defect masses. -/
-theorem hstage3_of_coupling (m : Message) {i : ℕ} {j : Level}
+theorem hstage3_of_coupling {α : Type} (top : OracleComp HashSpec α) (m : Message) {i : ℕ} {j : Level}
     (c : Tr D) (q₀ : D) (mk : Mark) (fs : History Place) (w : Width) (st : StageTimes D)
     (succ3 Good3 : (D → BitVec 256) → Prop)
     (b : ℝ) (hb0 : 0 ≤ b) (hb : b ≤ htResidueDensity)
-    (hsub : ∀ g, transcript s sk tree mark i (m, g) = c →
+    (hsub : ∀ g, transcript s sk tree mark top i (m, g) = c →
       liveAt s sk tree mark i (m, g) = some j →
       kindAt s sk tree mark i (m, g) = .fresh →
       widthAt s sk tree mark i (m, g) = w →
       Uniform2752.PhysSelect.kind mk fs (g q₀) = .fresh w)
     (hcouple :
-      let E₃ := fun g => transcript s sk tree mark i (m, g) = c ∧
+      let E₃ := fun g => transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w
@@ -555,20 +555,20 @@ theorem hstage3_of_coupling (m : Message) {i : ℕ} {j : Level}
           Uniform2752.Salt.step (blockRate BUDGET_SIGN) (Low2752T2.J.b + 1) Low2752T2.J.C
             (ordinate Low2752T2.c8.table) (ordinate Low2752T2.c8.table) t))) *
         (𝔼 g : D → BitVec 256, if E₃ g then (1 : ℝ) else 0))
-    (hhard : ∀ g, transcript s sk tree mark i (m, g) = c →
+    (hhard : ∀ g, transcript s sk tree mark top i (m, g) = c →
       liveAt s sk tree mark i (m, g) = some j →
       kindAt s sk tree mark i (m, g) = .fresh →
       widthAt s sk tree mark i (m, g) = w →
       costHT2 s sk m st g ≤ 2100739)
     (hbad :
-      let E₃ := fun g => transcript s sk tree mark i (m, g) = c ∧
+      let E₃ := fun g => transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w
       (𝔼 g : D → BitVec 256, if E₃ g ∧ succ3 g ∧ ¬ Good3 g then (1 : ℝ) else 0) ≤
       (stageBadQ 3 : ℝ) * (𝔼 g : D → BitVec 256, if E₃ g then (1 : ℝ) else 0))
     (hfail :
-      let E₃ := fun g => transcript s sk tree mark i (m, g) = c ∧
+      let E₃ := fun g => transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w
@@ -576,7 +576,7 @@ theorem hstage3_of_coupling (m : Message) {i : ℕ} {j : Level}
       ((stageBadQ 3 + stageVetoQ 3 : ℚ) : ℝ) *
         (𝔼 g : D → BitVec 256, if E₃ g then (1 : ℝ) else 0)) :
     let R := blockRate BUDGET_SIGN
-    let E₃ := fun g => transcript s sk tree mark i (m, g) = c ∧
+    let E₃ := fun g => transcript s sk tree mark top i (m, g) = c ∧
       liveAt s sk tree mark i (m, g) = some j ∧
       kindAt s sk tree mark i (m, g) = .fresh ∧
       widthAt s sk tree mark i (m, g) = w
@@ -585,10 +585,10 @@ theorem hstage3_of_coupling (m : Message) {i : ℕ} {j : Level}
         (if succ3 g then (y2AtWidthQ j w : ℝ) else (nextValAt quotes15 j : ℝ))
      else 0) ≤
     (y3AtWidthQ j w : ℝ) *
-      (𝔼 g : D → BitVec 256, if transcript s sk tree mark i (m, g) = c ∧
+      (𝔼 g : D → BitVec 256, if transcript s sk tree mark top i (m, g) = c ∧
         Uniform2752.PhysSelect.kind mk fs (g q₀) = .fresh w then (1 : ℝ) else 0) := by
   dsimp only
-  let E₃ := fun g : D → BitVec 256 => transcript s sk tree mark i (m, g) = c ∧
+  let E₃ := fun g : D → BitVec 256 => transcript s sk tree mark top i (m, g) = c ∧
     liveAt s sk tree mark i (m, g) = some j ∧
     kindAt s sk tree mark i (m, g) = .fresh ∧
     widthAt s sk tree mark i (m, g) = w
@@ -619,7 +619,7 @@ theorem hstage3_of_coupling (m : Message) {i : ℕ} {j : Level}
   rw [hcoeff] at hmain
   have hE3_le :
       (𝔼 g : D → BitVec 256, if E₃ g then (1 : ℝ) else 0) ≤
-      (𝔼 g : D → BitVec 256, if transcript s sk tree mark i (m, g) = c ∧
+      (𝔼 g : D → BitVec 256, if transcript s sk tree mark top i (m, g) = c ∧
         Uniform2752.PhysSelect.kind mk fs (g q₀) = .fresh w then (1 : ℝ) else 0) := by
     refine Finset.expect_le_expect fun g _ => ?_
     by_cases hg : E₃ g
