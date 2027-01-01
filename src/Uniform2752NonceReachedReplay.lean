@@ -1,5 +1,4 @@
-import Uniform2752NoncePrefixMask
-import Uniform2752NonceReturnPrior
+import Uniform2752NonceReplayVisits
 
 /-! NonceWinnerInstallation2752. -/
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -38,20 +37,20 @@ variable {s D}
 
 theorem ReachedShots.replay (tr : s.ReachedShots D) : s.ReachedReplay D := by
   intro w v m n y z left right l pos
-  have hit := pos.picks
+  have hit := (ReplayVisits.picks pos)
   have lt := left.fit.2.2.2.1
   have rt := right.fit.2.2.2.1
-  obtain ⟨x,fx⟩ := makeShot rt hit n
-  obtain ⟨u,fu⟩ := makeShot lt hit m
-  obtain ⟨L,shot⟩ := (normalizedShot fx rt hit l.x.r).mpr pos.won
-  exact (normalizedShot fu lt hit l.x.r).mp
+  obtain ⟨x,fx⟩ := ReplayVisits.makeShot rt hit n
+  obtain ⟨u,fu⟩ := ReplayVisits.makeShot lt hit m
+  obtain ⟨L,shot⟩ := (ReplayVisits.normalizedShot fx rt hit l.x.r).mpr (ReplayVisits.won pos)
+  exact (ReplayVisits.normalizedShot fu lt hit l.x.r).mp
     (tr w v m n y z left right l pos x u fx fu L shot)
 
 theorem ReachedReplay.prefixMask (tr : s.ReachedReplay D) : s.PrefixMask D (s.Wins D) := by
   refine ⟨fun _ h => h,?_⟩
   rintro p ⟨w,m,y,left,i,_,_,_,prior,k,lt,hit⟩ ⟨v,n,z,right,rfl⟩
   obtain ⟨l,pos⟩ := receiptOf right.fit right.out
-  exact notBlocked pos.picks (tr w v m n y z left right l pos) (prior k lt _ hit)
+  exact ReplayVisits.notBlocked (ReplayVisits.picks pos) (tr w v m n y z left right l pos) (prior k lt _ hit)
 
 #print axioms ReachedShots.replay
 #print axioms ReachedReplay.prefixMask
